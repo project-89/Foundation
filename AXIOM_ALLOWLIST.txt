@@ -1,0 +1,17 @@
+# Axioms a `proven` node is permitted to rest on (transitive, via collectAxioms).
+# Gate 2: any axiom in a proven node's basis that is NOT listed here fails CI.
+# Adding a line here is a reviewed event (protect via CODEOWNERS).
+#
+# --- mathlib's blessed three (standard classical foundation) ---
+propext
+Classical.choice
+Quot.sound
+#
+# --- spine axioms (the honest modeling assumptions of COHERENCE_FIRST_FOUNDATION.md) ---
+# Added when their nodes land, each tagged `kind := assumed`:
+#   Foundation.Substrate.A_H        -- coupling energy
+#   Foundation.Substrate.A_phi      -- phase flow
+#   Foundation.Substrate.A_a        -- amplitude reinforcement
+#   Foundation.Substrate.A_K        -- plastic coupling (CLR)
+#   Foundation.Substrate.A_bound    -- finite capacity
+#   Foundation.Substrate.G          -- self-interference / multiplicity

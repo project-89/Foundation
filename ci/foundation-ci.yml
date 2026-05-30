@@ -1,0 +1,37 @@
+# foundation/ anti-drift CI. PLACEMENT: copy/symlink into the repo's real
+# .github/workflows/ (kept here at scaffold time; placement TBD pending repo .github).
+# STATUS: not yet wired / never run.
+name: foundation-ci
+on:
+  pull_request:
+    paths: ['06_intelligence/coherence_lattice/foundation/**']
+  push:
+    branches: [main]
+    paths: ['06_intelligence/coherence_lattice/foundation/**']
+
+defaults:
+  run:
+    working-directory: 06_intelligence/coherence_lattice/foundation
+
+jobs:
+  build-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: mathlib cache
+        run: lake exe cache get || true
+      - name: Gate 0 — build (compiler is the source of truth)
+        run: lake build
+      - name: Gate 1/2/3 — collectAxioms (no undeclared sorry; basis ⊆ allowlist; proven is real)
+        run: lake exe gen_views   # also runs the axiom-basis checks; fails on violation
+      - name: Gate 7 — generated/ is a pure function of the build
+        run: |
+          lake exe gen_views
+          git diff --exit-code generated/ \
+            || (echo "generated/ is stale — run 'lake exe gen_views' and commit" && exit 1)
+      # Gate 4 (numeric certs) / Gate 5 (empirical scripts) / Gate 8 (rung cleanness):
+      # wired no-op until numeric/empirical/multi-rung nodes exist.

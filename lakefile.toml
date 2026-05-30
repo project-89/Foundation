@@ -1,0 +1,23 @@
+# foundation/ — mathlib-only spine (see ARCHITECTURE.md §3 for the toolchain decision).
+# UNVERIFIED until first `lake build` (no Lean toolchain installed when scaffolded 2026-05-30).
+name = "foundation"
+defaultTargets = ["Foundation"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Pin mathlib at the rev that resolves under lean-toolchain (v4.31.0-rc1).
+# On first build run `lake update mathlib` ONCE, then COMMIT lake-manifest.json —
+# the committed manifest is the drift-proof pin. Never float `master`.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.31.0-rc1"
+
+[[lean_lib]]
+name = "Foundation"
+
+[[lean_exe]]
+name = "gen_views"
+root = "Tools.GenViews"
