@@ -38,43 +38,68 @@ The binding methodological fix: **`converged` must actually flip `true`** (rel-c
 met), not "stopped at max_steps." Every prior artifact is `converged:false`; that is the single
 thing this run must change.
 
-## 2. The harness (already exists — verified)
+## 2. The harness — building blocks exist; NO Rust K_bulk-FSS binary exists yet (verified)
 
-`lattice_engine/src/bin/genesis.rs` is the engine. Verified it already provides:
-- Kuramoto phase evolution (the LIVING dynamics, explicitly "not MC") + `shannon_clr_step`
-  (bulk + Fiedler) + dead-bond pruning — the correct operating regime (`2026-04-05` journal).
-- A convergence check: rel-change of `k_bulk` over the last 10 logged windows `< --tol` → sets
-  `converged = true` and breaks.
-- CLI: `--l --steps --seed --k_init --eta --lambda --vortex --tol --out`.
-- `--lambda 0.16969 ≈ 1/5.893` default — already at the r* crossing (r = eta/lambda = 1/lambda
-  at eta=1).
+**Honest finding (the answer to "do we have Rust validation scripts?"): no.** The K_bulk-vs-r
+convergence measurement was only ever done in **Python** (`papers/publication/.../scripts/
+da1_spontaneous_vortex.py` + `kbulk_at_crossing.py`), which is exactly what capped it at L≤8.
+The two Rust physics binaries are *different experiments*:
+- `lattice_engine/src/bin/genesis.rs` — spontaneous **matter genesis** (Kuramoto + BKT-derived
+  noise + frame MC + gauge MC + gauge CLR), measures M_sky / Wilson / dead-fraction. CLI today:
+  `--l --seed --steps --kphi --gauge-every --fast`. It evolves `k_frame = k0·(cosΔφ·cos_dr)` and
+  does **not** measure K_bulk-vs-r, has **no** convergence flag, **no** K_bulk JSON output.
+- `lattice_engine/src/bin/proton_mass.rs` — proton mass via the D9 Kuramoto-bootstrap protocol.
 
-Backing modules (verified present): `clr.rs` (`r0`, `clr_step`, `fiedler_sensitivity`,
-`shannon_clr_step`), `diamond.rs` (`DiamondGraph::cubic_3d`, `count_vortices`), `phase.rs`
-(`init_phases`, `phase_grad`, `k_bulk`).
+So this run needs a **new Rust binary** (e.g. `lattice_engine/src/bin/kbulk_fss.rs`) that
+composes the existing, verified primitives — `graph::DiamondGraph::cubic_3d`,
+`kuramoto::KuramotoSolver`, `clr::ShannonCLR` (bulk + Fiedler), `spectral::*` (Fiedler λ₂/v₂),
+`bessel::r0_fast` — into the **Python da1 co-evolution loop ported to Rust** (Kuramoto phase
+step + Shannon-CLR K-step + dead-bond pruning + the convergence check from
+`da1_spontaneous_vortex.py:261-269`, which uses `Δ⟨K_alive⟩ < tol`). The physics is already
+implemented and unit-tested in `clr.rs`/`kuramoto.rs`/`spectral.rs`; the new bin is **plumbing,
+not new physics** — but it is genuinely new code, not a flag added to genesis. Budget it as
+~a day of Rust, then the L=10/12 runs that Python couldn't finish become tractable.
 
-**Step 0 (unverified — do first):** `cargo build --release --bin genesis` actually compiles and
-runs. If it does not, fixing the build is the first task; do not proceed on assumption.
+Backing modules (verified present, real names): `clr.rs` (`ShannonCLR`, eligibility/Fiedler
+channels — `clr.rs.disabled` is a stale leftover, `clr.rs` is the active module per `lib.rs`),
+`graph.rs` (`DiamondGraph::cubic_3d`), `bessel.rs` (`r0_fast`/`r0_f64`), `fields.rs`
+(`PhaseField`, `CouplingField`), `kuramoto.rs` (`KuramotoSolver`), `spectral.rs` (Fiedler),
+`topology.rs` (hex plaquettes, skyrmion/vortex charge). NB: `genesis.rs` currently computes
+`i_phase`/`k_frame` inline and does **not** yet expose `--seed`-swept `k_bulk` JSON output, a
+per-L convergence flag, or `--vortex`/`--tol`/`--out` — see §3 for the exact driver + small
+flag-gated additions the run needs. (The CLI list in §2 describes the *target* interface to add,
+not all of which exists today; `--l --seed --steps --kphi --gauge-every --fast` are what genesis
+exposes now.)
 
-## 3. What to add (a driver, NOT new physics)
+**Step 0 (do first):** confirm `cargo build --release` on `lattice_engine` compiles, and that the
+Python reference (`da1_spontaneous_vortex.py`) still runs at L=8 to reproduce the 1.597 anchor —
+the Rust port must match the Python at L=6,8 *before* its L=10,12 numbers are trusted. Do not
+proceed on assumption; the Rust result is only credible if it reproduces the Python where they
+overlap.
 
-A thin orchestrator `experiments/fss/run_kbulk_fss.sh` (or `.py` that shells out) that:
-1. Sweeps the grid (below), one `genesis` process per (L, seed, lambda).
-2. Parses each `--out` JSON for `{L, seed, lambda, k_bulk, converged, n_vortex, dead_frac, steps_used}`.
-3. Aggregates per (L): mean ± SEM over seeds **at the per-L r\* crossing**, keeping only
-   `converged:true` runs (report how many of N converged).
-4. Extrapolates `K_bulk(L) → K_bulk(∞)` with a power-law / 1/L² fit + CI; reports whether the CI
-   brackets 1.6211.
-5. Writes `out/fss_kbulk_summary.json` + a one-page report.
+## 3. What to build: a new `kbulk_fss` Rust bin + a thin orchestrator
 
-Two harness gaps the driver must cover (small `genesis.rs` additions, flag-gated, default-off):
-- **`--emit-a1`**: also emit the da₁ spectral weight per step so the da₁=0 crossing r* can be
-  extracted *per L* (the existing L=10 sweeps "detect no seam without it" — see the dig). This
-  lets the run *also* test L-independence of r*=5.8927 beyond L=6,8 — the second open item.
-- **persistent vortex**: confirm `--vortex` seeds a vortex *line* that persists in 3D (it should,
-  per the d≥3 line-defect argument); if it annihilates, the run measures the wrong (trivial)
-  sector — this is the exact trap that produced the false "overshoot to 2.1." Assert
-  `n_vortex ≥ 1` at convergence; discard runs where the vortex died (and log how many).
+**(A) New binary `lattice_engine/src/bin/kbulk_fss.rs`** — the Python da1 co-evolution loop
+ported to Rust (the primitives all exist and are unit-tested; this is plumbing). It must:
+- build `DiamondGraph::cubic_3d(L)`; seed a persistent vortex line (small-K + winding init, the
+  `da1_spontaneous_vortex.py` protocol) — **assert the vortex survives** (`n_vortex ≥ 1` at the
+  end; a dead vortex silently moves you to the wrong/trivial sector — the exact trap behind the
+  false "overshoot to 2.1");
+- co-evolve: `KuramotoSolver` phase step + `ShannonCLR` K-step (bulk + Fiedler via `spectral`)
+  + dead-bond pruning, at coupling cost `λ = 1/r` for the chosen r;
+- run a real **convergence check** (port `da1_spontaneous_vortex.py:261-269`: `Δ⟨K_alive⟩ < tol`
+  over a window → set `converged=true` and break) so `converged` actually flips;
+- emit JSON `{L, seed, r, k_bulk (mean over K>0.1), k_eq (mean over K>0.001, for contrast),
+  converged, steps_used, n_vortex, dead_frac}`;
+- CLI `--l --seed --r --eta --k-init --steps --tol --vortex --emit-a1 --out`.
+- **`--emit-a1`** (optional): also emit the da₁ spectral weight per step so the da₁=0 crossing
+  r* can be extracted *per L* — lets the run also test L-independence of r*=5.8927 beyond L=6,8
+  (the second open item; the existing L=10 sweeps "detect no seam without it").
+
+**(B) Orchestrator** `experiments/fss/run_kbulk_fss.{sh,py}` — sweep the grid (one `kbulk_fss`
+process per (L, seed, r)), parse the JSONs, aggregate per-L mean ± SEM over **converged** runs
+(report converged-fraction), extrapolate `K_bulk(L)→K_bulk(∞)` with a 1/L² fit + CI, report
+whether the CI brackets 1.6211, write `out/fss_kbulk_summary.json` + a one-page report.
 
 ## 4. The grid
 
