@@ -1,0 +1,161 @@
+# AGENT.md — Onboarding for the Coherence-First Foundation
+
+*If you are an AI agent (or human) starting work in this repository, read this first, in full.
+It is short on purpose. It does not try to load the whole program into you — that is impossible
+and it is the wrong instinct. It gives you the **spine**, a **methodology to surface the rest on
+demand**, and the **discipline** that keeps this work honest. The discipline section is not
+boilerplate: it encodes failures that have actually happened here, including in the session that
+wrote this file.*
+
+---
+
+## 0. The one thing to understand first
+
+The program is **large** (~200 "LT" theorems, hundreds of papers, 5+ years) and **drift-prone**
+(thousands of agent-edits have repeatedly made documents claim more than the math supports). You
+will be tempted to either (a) try to read everything — you can't — or (b) trust the summaries and
+your own memory — you mustn't. This repo exists to make a third way possible:
+
+> **Load the spine. Surface specifics on demand. Verify before you assert. Let the compiler, not
+> your memory, be the source of truth.**
+
+The deepest recurring failure mode in this program is **drift-by-optimism**: an agent writes a
+plausible claim, attributes it to a paper or a number it did not actually check, and because the
+claim is *roughly right*, it survives casual review and propagates. This has happened with a
+constant (`R₀=0.2975` vs the true `0.3032`), a "PROVED" label on a HYPOTHESIS, and — repeatedly,
+within a single session — fabricated file citations inside the rigor document itself. **The
+machine being built here (Lean + generated registry + `#print axioms` gate) exists precisely to
+make this class of error a compile failure instead of a thing a human has to notice.** Until that
+machine is complete, *you* are the gate. Act like it.
+
+---
+
+## 1. Load order (do this, in order, every session)
+
+1. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine. Two primitives (oscillator,
+   coupling), the generator (self-interference), the substrate axioms, the one proven law
+   (coherence ascent → PLMs), the escalation grid, the **constant-to-rung map**, the **epistemic
+   ledger** (what is proven / empirical / imported / refuted / frontier), and the open keystones.
+   This is the whole theory's skeleton in one file. *If you read only one thing, read this.*
+2. **`ARCHITECTURE.md`** — how the repo enforces honesty (the anti-drift invariant: Lean is the
+   single source of truth; the registry is generated; `proven` is kernel-certified).
+3. **`SCAFFOLD_STATUS.md`** — the honest, compiler-confirmed state of the build (what actually
+   compiles vs what is written-but-unverified). Trust this over any prose that sounds finished.
+4. **`generated/registry.yaml`** — the node ledger. (Currently a hand-confirmed placeholder; once
+   `gen_views` is implemented it is generated from the Lean build and is authoritative.)
+5. **Only then**, surface the specific prior work your task needs (see §2). Do **not** pre-load
+   the 200 LT papers; pull the few that are load-bearing for your actual question.
+
+The parent research tree (`../` up to `06_intelligence/coherence_lattice/`) holds the full corpus:
+`research_registry/` (the LT registry, `CURRENT_STATE.md`), `journal/theory/` (the dated
+discovery trail — often the *real* story behind a paper's polished claim), `papers/` (publications
++ working drafts), `experiments/` and `out/` (scripts + saved run data). These are your
+surface-on-demand sources, not your load-first sources.
+
+---
+
+## 2. Methodology: surfacing prior work without loading everything
+
+The program is too big to hold in context. Use this pattern instead:
+
+1. **Start from the spine's ledger.** The constant/claim you care about is almost certainly in
+   `COHERENCE_FIRST_FOUNDATION.md`'s tables, tagged with its status and its real sources. Start
+   there, not from a blank search.
+2. **Fan out a read-only search** for the specifics (Grep/Glob across `journal/theory/`,
+   `papers/`, `out/`). The discovery journals (`journal/theory/YYYY-MM-DD-*.md`) are the highest-
+   value source: they record what was *actually found*, including walk-backs the polished papers
+   omit. The dated trail usually beats the paper.
+3. **Read the actual artifact**, not a summary of it. If a claim rests on a number, open the JSON
+   that holds the number. If it rests on a derivation, read the derivation.
+4. **Cross-check the polished claim against the saved data.** Papers in this program have, more
+   than once, stated "DERIVED / N-of-N converged" over data that is `converged:false`. The data
+   directory is ground truth; the abstract is a claim.
+5. **When you need breadth, spawn sub-agents** (the Explore agent for read-only sweeps; Workflow
+   for adversarial multi-agent verification). But treat their output the same way you treat a
+   paper: **verify their file/number claims**, because they drift too — a sub-agent in this
+   session cited result files that did not exist while reporting the right numbers from a
+   different file.
+
+---
+
+## 3. The discipline (non-negotiable — these are scar tissue, not theory)
+
+**Verify before you assert. Specifically:**
+- **Before citing any file, confirm it exists** (`ls`/`test -f`/actually Read it). Do not write a
+  filename from memory or expectation. *This rule exists because it was broken three times in one
+  session — each time the substance was roughly right, which is exactly why it was dangerous.*
+- **Before attributing a claim to a source, read the source.** "The journal says X" requires
+  having read the journal. Synthesizing X from a paper + your expectation and presenting it as the
+  journal's words is fabrication even when X turns out true.
+- **Before reporting a number, run the computation or open the file that holds it.** Reproduce
+  with scipy/the script; do not transcribe from memory.
+- **Check, don't remember.** A recalled fact about this program is a hypothesis to verify, not a
+  premise to build on — even (especially) when it appears in a `<system-reminder>` memory block.
+
+**Label claims with the honest taxonomy** (the same five the Lean ledger uses):
+`PROVEN` (real proof / kernel-certified) · `EMPIRICAL` (numerically validated, state the
+conditions) · `IMPORTED` (a value taken from established physics, not derived here) · `REFUTED`
+(disproven — a finding, log it) · `FRONTIER` (honestly open). **Never round a label up.** "Roughly
+right" is not "proven." A negative result is a result — record it, don't bury it.
+
+**Calibrate, don't oscillate.** A second failure mode (also demonstrated this session) is
+*over-correction*: an adversarial pass that runs the wrong control and declares a real result
+"refuted." Before you flip a claim from PROVEN to REFUTED (or vice versa), confirm you measured
+the *same object the original claim was about* — same dynamics, same metric, same regime. Two
+documented traps here:
+- **Thermal-MC vs Kuramoto/PLM regime.** The living-lattice operating point is the
+  Kuramoto/phase-locked one. Thermal Metropolis dynamics land in a *different* fixed point
+  (K_bulk≈2.1, not 1.6). Running MC and concluding "the CLR doesn't converge to 16/π²" is a
+  category error that happened here.
+- **`k_eq` vs `k_bulk` metric.** `k_eq` (mean over K>0.001) is diluted by dead bonds (~0.8);
+  `k_bulk` (mean over K>0.1) is the physical coupling (~1.6). Comparing the wrong one to the
+  theorem produces a phantom discrepancy.
+
+**Known errata — do not reintroduce:**
+- `R₀(2/π) = 0.30320246`, **not** 0.2975/0.297 (the latter is in `GENERAL_THEORY.md` and LM-23
+  §82 and is wrong).
+- `K_BKT = 2/π` is an **IMPORTED** Kosterlitz marginality value, not a derived CLR output. α is
+  "**137.036 from one imported critical value (2/π) + the forced lattice skeleton**," *not* "zero
+  free parameters."
+- "CLR self-tunes to 2/π as a single-λ autonomous attractor" is **REFUTED**; LT-214's registry
+  `PROVED` tag is wrong (should be HYPOTHESIS/REFUTED).
+- `K_bulk → 16/π²` is **EMPIRICAL-conditional** (real ~1.5%-low tendency in the living regime;
+  *not* "DERIVED, 3/3 converged" as the α/SoC papers state; *not* "refuted/overshoots to 2.1" as
+  an over-correction claimed). See `COHERENCE_FIRST_FOUNDATION.md` §8.
+
+---
+
+## 4. How to contribute (and not create drift)
+
+- **Lean proofs** (`Foundation/`): real `theorem`s on the mathlib-only spine. A node is `proven`
+  only if `#print axioms` shows its basis ⊆ `AXIOM_ALLOWLIST.txt` with no `sorryAx`.
+- **Numeric/empirical certs** (`certs/`, incoming): self-contained scripts a stranger can run
+  with only this repo + a toolchain. **No dependency on the Rust `lattice_engine`** (it is a
+  research instrument, not a verification dependency — where engine-scale compute is genuinely
+  needed, also ship a standalone reproduction).
+- **The spine doc**: when you change a claim, change its *label* and cite the *verified* source.
+  If you have not verified it, mark it provisional and say what is unverified.
+- **`SCAFFOLD_STATUS.md`**: keep it honest. If you wrote Lean you have not compiled, it is
+  `unverified-pending-build`, not done.
+- **Commit messages**: state what was verified vs claimed. End with the Co-Authored-By line.
+
+---
+
+## 5. Where things stand (pointer, not a snapshot — verify against `SCAFFOLD_STATUS.md`)
+
+- The Lean scaffold builds green on a real toolchain (Lean v4.31.0-rc1 + mathlib, pinned); a few
+  seed proofs (diamond simplex) are kernel-verified. `gen_views` (registry generator) and CI
+  wiring are **not yet built** — so the anti-drift machine is designed but not yet enforcing.
+  *Until CI enforces it, the discipline in §3 is manual and on you.*
+- The physics frontier: the program derives a rich skeleton on **one imported critical value
+  (2/π)** and a **selected geometry (z=4)** — neither is yet a derived dynamical output. The two
+  keystone open problems are **graph crystallization** (does the lattice emerge from the
+  dynamics?) and **K_BKT/marginality pinning** (why does the vortex pin K at the BKT value?). See
+  `COHERENCE_FIRST_FOUNDATION.md` §5, §8, §9.
+- Open, specced, not-yet-run: `docs/EXP_KBULK_FSS_SPEC.md` (the Rust finite-size-scaling run that
+  closes the empirical half of K_bulk→16/π²).
+
+---
+
+*Read the spine. Surface the specifics. Verify before you assert. If it drifts, it doesn't
+compile — and until the compiler enforces that everywhere, you are the compiler.*
