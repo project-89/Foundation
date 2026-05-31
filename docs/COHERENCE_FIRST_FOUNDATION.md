@@ -131,12 +131,20 @@ $\lambda$ derivation that, made consistent, repels.**
 > $<-0.387$). And the from-scratch **seeded-vortex 2D reproduction** (L=24, 20k steps): the
 > vortex persists topologically ($n_{\rm vortex}=1$) but the phase field orders to
 > $\cos_{\rm bulk}=0.9995$, so every alive bond floods to the $c{=}1$ bulk value and the radial
-> profile is **flat at 2.17 core-to-edge** — *with a vortex present*, the dynamics still land on
-> the bulk-repulsion value, not $2/\pi$. Three independent lines (analytic single-λ, RG cliff,
-> direct sim) agree. **The "around-vortex → $2/\pi$" founding observation does not reproduce; it
-> was a misremembering** — $2/\pi$ is the vortex *marginality* value (πK−2=0), never a measured
-> bulk mean; the bulk far-field target was always $16/\pi^2$, and that appears only when the
-> phase texture holds $\cos_{\rm bulk}\approx0.89$ (the Fiedler-drained 3D regime), not in 2D.
+> profile is **flat at 2.17 core-to-edge**. Three independent lines (analytic single-λ, RG cliff,
+> this 2D sim) agree that **there is no clean two-sided single-λ Lyapunov attractor at $2/\pi$.**
+>
+> **⚠ SCOPE CORRECTION (2026-05-31) — do not over-read this refutation.** What is refuted is
+> narrow and exact: *"the CLR self-tunes to $2/\pi$ as an autonomous single-λ dynamical
+> attractor."* It does **NOT** refute the separate, real $K_{\rm bulk}\to 16/\pi^2$ observation
+> (see §8, corrected). Two distinct fixed points were conflated here: the **thermal/no-vortex**
+> channel (this box) overshoots to $\approx2.1$–$2.7$; the **Kuramoto/PLM-frozen + vortex**
+> channel (the regime the α derivation actually uses) lands $K_{\rm bulk}\approx1.60$ (verified:
+> 24-run L=8 grid, $1.597\pm0.009$, $-1.5\%$ from $16/\pi^2$). The "flat at 2.17" sim above is the
+> *thermal red herring* — it over-orders to $\cos\approx1$, which is the wrong (dead-stat-mech)
+> operating point, not the living-lattice one. So $2/\pi$ remains the imported *marginality*
+> value (πK−2=0, not a bulk mean), but the claim "$K_{\rm bulk}$ pins near $16/\pi^2$ in the
+> living regime" is **not** refuted — it is a real ~1.5%-consistent tendency (§8).
 
 **Net: $K_{\rm BKT}=2/\pi$ is an IMPORTED Kosterlitz marginality constant — verified exact
 ($R_0(2/\pi)=0.30320246$, πK=2 at the RG separatrix), used self-consistently, but NOT a CLR
@@ -157,10 +165,15 @@ $2/\pi$ is *definitively* imported. Certs: `out/keystone2_*.py`, `clr_vortex_kbu
 **Consequence for α (headline correction — propagate):** the honest claim is **not** "137.036
 from zero free parameters." It is **"137.036 from one imported critical value (the Kosterlitz
 $2/\pi$) plus the forced lattice skeleton."** The scheme-free content remains the 29 ppm
-bare-BKT result; the critical point it sits at is imported, not derived. (The α paper's "this
-closes the single conjectural step" and the `clr_bkt_soc` abstract's "universal convergence to
-$K_{\rm BKT}$" are both **contradicted by the saved + freshly-reproduced data**, which lands at
-2.1–2.17 in every run — errata to fix, see §8.)
+bare-BKT result; the critical point it sits at is imported (the *marginality* value $2/\pi$),
+and the bulk operating point $K_{\rm bulk}\approx16/\pi^2$ is an EMPIRICAL-conditional tendency
+(§8), not a clean theorem. **Calibrated overclaim flags (errata to fix, see §8):** the α paper's
+"this closes the single conjectural step" overstates (the conjectural step — marginality forcing
+the dynamical pinning — is *open*, not closed); and the `clr_bkt_soc` abstract's "universal
+convergence to $K_{\rm BKT}$ independent of initial conditions / geometry / parameters" overstates
+(convergence is *conditional* on the Kuramoto/vortex regime, is ~1.5% low, and is `converged:false`
+in the saved L=8 artifacts). *Note: the bulk well at ~2.1–2.7 is the thermal/no-vortex channel,
+NOT "every run" — the living-regime runs land near 1.60; see §8.*
 
 ---
 
@@ -356,15 +369,59 @@ plus the **$K_{\rm BKT}$-stability** gap — neither yet a theorem.
 - α derivation's "this closes the single conjectural step / 137.036 from zero free parameters"
   is **false as stated**: $K_{\rm BKT}=2/\pi$ is imported, not a CLR output. Correct headline:
   "137.036 from one imported critical value (Kosterlitz $2/\pi$) + the forced lattice skeleton."
-- **The `clr_bkt_soc` "1.59 (L=6) / 1.64 (L=8), bracketing $16/\pi^2$, 3/3 seeds (alpha paper)"
-  claim (paper L589–591) has NO supporting saved artifact (2026-05-30 hunt).** The only saved
-  value near 1.59 is `1.5989` at **L=8, seed 42, labeled "Natural CLR equilibrium (no K_bulk
-  targeting)"** (`out/da1_vs_kbulk_L8_r5.893_s42.json`, dup in `d9_kbulk_sweep.json`) — wrong L,
-  a single untargeted run. **No saved `1.64` exists anywhere; no 3-seed ensemble exists** (single
-  seeds scatter 1.27 / 1.60 / 2.08 / 2.10); the cited alpha paper contains the numbers **nowhere**.
-  The bracketing is one cherry-picked point, not an ensemble result. This is the decisive close:
-  no run in the repo demonstrates $K_{\rm bulk}\to 16/\pi^2$; every reproducible run overshoots to
-  ~2.1.
+- **The $K_{\rm bulk}\to 16/\pi^2$ status — CORRECTED 2026-05-30 from the ACTUAL journals (read
+  directly this time; my prior "cherry-picked / overshoots to 2.1" was WRONG — it measured the
+  wrong dynamics).** Verified sources (these files exist and were read):
+  `journal/theory/2026-03-06-kbulk-crossing-reconciliation.md`,
+  `2026-03-07-kbulk-follows-from-base.md`, `2026-03-08-kbulk-maxent-derivation-attempt.md`,
+  `2026-04-05-kuramoto-not-mc-bkt-operating-point.md`.
+
+  - **The "overshoot to 2.1" is a DIFFERENT DYNAMICS, not a refutation (the key correction).**
+    There are two distinct fixed points: the **MC thermal** one (Gibbs-averaged $\cos\Delta\theta$
+    → $K_{\rm bulk}\approx2.0$–$2.1$) and the **Kuramoto / PLM-frozen** one (phases lock, $\cos$ is
+    the frozen value → $K_{\rm bulk}\approx1.6$). The α derivation legitimately uses the
+    PLM-frozen point (justified by the PLM-Freezing Lemma: a living/CLR lattice settles into
+    phase-locked modes, it is *not* a thermal ensemble). **The 2.1 the simplified scripts and the
+    prior adversarial pass produced is the thermal red herring — they over-ordered to $\cos≈1$ or
+    ran the MC dynamics, not the PLM-frozen operating point.**
+  - **What the Kuramoto/PLM sims actually show:** deterministic Kuramoto+CLR co-evolution lands
+    $K_{\rm bulk}\in[1.59,1.66]$ across seeds at $L=6,8$, center $≈1.62$ — **consistent with
+    $16/\pi^2=1.6211$ at the ~3% level.** Honestly NOT converged to tight tolerance; $L\to\infty$
+    from only two sizes; FSS incomplete.
+  - **The value is DERIVED conditional on ONE physical claim — vortex marginality, $K_{\rm
+    eff}=K_{\rm BKT}=2/\pi$.** The algebra $K_{\rm bulk}=z\,K_{\rm BKT}^2=16/\pi^2$ is *proven*
+    given marginality (via the proven base$=\pi/z$ + bipartite halving). The maxent route gives
+    the same: $K_{\rm bulk}\propto z/\pi^2$ structure derived, but the coefficient $16$ requires
+    the marginal vortex — i.e. *every route (algebra, maxent, sim) reduces to marginality.* The
+    marginality itself is the open dynamical question.
+  - **The $r^*$ coincidence is GENUINE PARTIAL SUPPORT (not back-solving).** FIRST-HAND VERIFIED
+    (`out/lt191_overnight_report.txt`, file confirmed to exist, contents read 2026-05-30):
+    `files=136`, `points_branch_pure=1157`, `delta_omega_zero_cross_r=5.892721` — a spectral
+    $\Delta\omega$ sign-change crossing that does **not** reference $16/\pi^2$. The
+    **thermodynamic** route $\langle K\rangle_{\rm bulk}=16/\pi^2$ gives $r^*=5.905$ (paper.tex:786,
+    verified). They agree to 0.2% from *different observables* — this is the strongest item in the
+    cluster. **Caveats I CAN verify:** it is 0.2% on $r^*$, not on $K_{\rm bulk}$ (which is ~1.5%
+    low, below); both routes share the CLR framework. **A $\lambda$-independence control (vary
+    $\lambda$, check $r^*_{da_1}$ tracks $r^*_{\rm BKT}$) would settle whether the agreement is a
+    genuine coincidence vs an artifact of a tuned $\lambda$ — I PROPOSE this; I have NOT verified
+    whether it was run, and attribute it to no source.**
+
+  **Reconciliation with the $K_{\rm BKT}$-self-tuning refutation (§3):** these are consistent and
+  both correct on their narrow points. The refutation showed there is no clean *two-sided
+  single-λ Lyapunov attractor* at $K_{\rm BKT}$ — true. But the actual mechanism is **not** a
+  two-sided attractor: it is **CLR drive (pushing $K$ up) against the vortex-marginality cap
+  (which forbids a free vortex above $K_{\rm BKT}$)** — a one-sided wall + drive → constrained
+  operating point at the cap. The refutation's own "vortex is NECESSARY (one-sided wall), not
+  sufficient (no two-sided attractor)" finding *is* this picture. So: $K_{\rm BKT}$ is not an
+  unconstrained dynamical output, but $K_{\rm bulk}\approx16/\pi^2$ as the **constrained**
+  operating point (CLR drive ∧ marginality cap) is a real, ~3%-consistent tendency with a
+  suggestive 0.2% independent $r^*$ corroboration.
+
+  **Honest node kind: EMPIRICAL (conditional) / partially-derived.** Value algebraically forced
+  *given* marginality; marginality is a strong physical argument with ~3%-consistent sims and a
+  0.2% spectral coincidence, but lacks (a) a tight multi-seed FSS and (b) the $\lambda$-control
+  for $r^*$ independence. **Stronger than "refuted"; weaker than the α paper's "DERIVED, 3/3
+  converged."** The two open experiments (FSS + $\lambda$-control) are the genuine remaining work.
 - LT-47 (Wilson-Fisher $d_c=3$) is **HYPOTHESIS**-labeled, and the canon reads "d=3: marginal
   (triviality)" — it argues d=3 is the *trivial Gaussian* point, which is a *weaker* and
   arguably *opposite* statement to "the special dimension where matter closes." Do not cite it
