@@ -24,7 +24,7 @@ So "proven means proven" is empirically demonstrated end-to-end. `gen_views` + C
 | `ARCHITECTURE.md` | design + anti-drift invariant + mathlib-only decision | written, current |
 | `lean-toolchain` | pins `v4.31.0-rc1` | **VERIFIED** (resolves, builds) |
 | `lakefile.toml` | mathlib-only, pinned rev | **VERIFIED** (`lake update` ran, manifest committed) |
-| `lake-manifest.json` | the drift-proof pin (mathlib @6c11bb9) | **WRITTEN — must be git-committed** |
+| `lake-manifest.json` | the drift-proof pin (mathlib @d568c8c) | committed (the canonical pin) |
 | `Foundation.lean` | root aggregator | **VERIFIED** (builds) |
 | `Foundation/Meta.lean` | `NodeMeta`/`NodeKind` (name-literal edges) | **VERIFIED** (builds) |
 | `Foundation/Rung2_Matter_3D/Diamond.lean` | 3 SEED proofs | **VERIFIED PROVEN** (build green; axioms ⊆ allowlist; no sorry) |

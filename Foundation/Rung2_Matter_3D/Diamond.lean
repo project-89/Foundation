@@ -6,8 +6,10 @@ These are the simplex facts behind z=4 (the maximally-symmetric Dirac-protected
 R³-spanning coordination): four bond vectors, pairwise inner product -1 (angle
 arccos(-1/3) = 109.47°), each |δ|²=3, zero centroid.
 
-STATUS: unverified-pending-build. Proof tactics are best-effort and WILL be
-iterated against the compiler — do NOT treat as green until CI is live.
+STATUS: builds green on the pinned toolchain (Lean v4.31.0-rc1 + mathlib d568c8c).
+`#print axioms` (run 2026-05-30) = [propext, Classical.choice, Quot.sound], no sorryAx.
+CI is not yet enforcing this (gen_views + CI gates = P0 in STATE.md); until then the
+green status is recorded, not automatically re-checked.
 -/
 import Mathlib
 import Foundation.Meta
@@ -39,6 +41,6 @@ theorem diamond_sum_zero (k : Fin 3) : ∑ i, δ i k = 0 := by
 def node_diamond_simplex : NodeMeta :=
   { decl := ``diamond_dot_offdiag, rung := 2, kind := .proven,
     title := "Diamond tetrahedral simplex: pairwise bond dot = -1",
-    paper := "papers/current/lattice_theory/COHERENCE_FIRST_FOUNDATION.md" }
+    paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md" }
 
 end Foundation.Rung2

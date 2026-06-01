@@ -32,19 +32,29 @@ machine is complete, *you* are the gate. Act like it.
 
 ## 1. Load order (do this, in order, every session)
 
-1. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine. Two primitives (oscillator,
+1. **`STATE.md`** — the live tracker. Current focus, last verified state, **ranked next actions**,
+   open frontiers, errata-to-propagate, recent decisions. Updated in place every session; *this is
+   the handoff* — there is no separate session/global handoff to load. Start here.
+2. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine. Two primitives (oscillator,
    coupling), the generator (self-interference), the substrate axioms, the one proven law
    (coherence ascent → PLMs), the escalation grid, the **constant-to-rung map**, the **epistemic
    ledger** (what is proven / empirical / imported / refuted / frontier), and the open keystones.
-   This is the whole theory's skeleton in one file. *If you read only one thing, read this.*
-2. **`ARCHITECTURE.md`** — how the repo enforces honesty (the anti-drift invariant: Lean is the
+   This is the whole theory's skeleton in one file. *If you read only one theory file, read this.*
+3. **`VISION.md`** — what the program is for and what "done" means (the dream + the honest gap).
+   Read once to load the endeavour; you don't need it every session.
+4. **`docs/METHODOLOGY.md`** — how the program proceeds: the core loop, the four validation modes,
+   the discipline, ledger-as-backlog. Read once; it is the operating manual.
+5. **`ARCHITECTURE.md`** — how the repo enforces honesty (the anti-drift invariant: Lean is the
    single source of truth; the registry is generated; `proven` is kernel-certified).
-3. **`SCAFFOLD_STATUS.md`** — the honest, compiler-confirmed state of the build (what actually
+6. **`SCAFFOLD_STATUS.md`** — the honest, compiler-confirmed state of the build (what actually
    compiles vs what is written-but-unverified). Trust this over any prose that sounds finished.
-4. **`generated/registry.yaml`** — the node ledger. (Currently a hand-confirmed placeholder; once
+7. **`generated/registry.yaml`** — the node ledger. (Currently a hand-confirmed placeholder; once
    `gen_views` is implemented it is generated from the Lean build and is authoritative.)
-5. **Only then**, surface the specific prior work your task needs (see §2). Do **not** pre-load
+8. **Only then**, surface the specific prior work your task needs (see §2). Do **not** pre-load
    the 200 LT papers; pull the few that are load-bearing for your actual question.
+
+*The whole point of this list: you load the spine + the tracker + the method, then surface
+everything else on demand. You do not, and cannot, load the whole corpus — see §2.*
 
 The parent research tree (`../` up to `06_intelligence/coherence_lattice/`) holds the full corpus:
 `research_registry/` (the LT registry, `CURRENT_STATE.md`), `journal/theory/` (the dated
@@ -112,8 +122,9 @@ documented traps here:
   theorem produces a phantom discrepancy.
 
 **Known errata — do not reintroduce:**
-- `R₀(2/π) = 0.30320246`, **not** 0.2975/0.297 (the latter is in `GENERAL_THEORY.md` and LM-23
-  §82 and is wrong).
+- `R₀(2/π) = 0.30320246`, **not** 0.2975/0.297 (the wrong value survives in `research_registry/
+  theorem_registry.yaml` + several `papers/current/lattice_theory/*.md`; **NOT** in
+  GENERAL_THEORY.md, which uses the correct value — re-grep before fixing any named file).
 - `K_BKT = 2/π` is an **IMPORTED** Kosterlitz marginality value, not a derived CLR output. α is
   "**137.036 from one imported critical value (2/π) + the forced lattice skeleton**," *not* "zero
   free parameters."
