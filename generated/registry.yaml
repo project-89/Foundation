@@ -54,3 +54,9 @@ nodes:
     status: VERIFIED
     axiom_basis: [propext, Classical.choice, Quot.sound]
     title: "von Mises Bessel-ratio identity d/dK log I₀(K) = R₀(K) = I₁/I₀ (CLR gradient flow; I₀,I₁ defined by the integral, I₀′=I₁ by differentiation-under-the-integral — NO axiom)"
+  - decl: Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential
+    rung: 0
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "N-CLR-GRAD: bulk Shannon CLR drift K̇=η[c·R₀−2K/r] = −∇_K V, V=η[−c·log I₀+K²/r] (gradient flow, built on the Bessel identity)"

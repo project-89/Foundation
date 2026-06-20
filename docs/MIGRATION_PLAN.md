@@ -21,7 +21,7 @@ numeric/empirical; honest **labels** for imported/refuted/frontier.
 | AX-K-shannon — A_K bulk rule `K̇=η[R₀cosΔφ−2λK]` | 1 | label | axiom | ⏳ |
 | IMP-KBKT — `K_BKT=2/π`; `R₀(2/π)=0.30320246` | 1 | label+cert | **imported** | ⏳ (NOT a CLR output) |
 | Bessel `R₀=I₁/I₀`, `d/dK log I₀ = R₀` | 0 | lean | **proven** | ✅ **DONE, NO AXIOM** (`Rung0_Substrate/Bessel.lean`: I₀,I₁ via von Mises integral, I₀′=I₁ by diff-under-integral; axioms ⊆ allowlist) |
-| N-CLR-GRAD — bulk Shannon CLR **is** `−∇_K V` | 1 | lean | proven | ⏳ (Bessel-ratio identity now in hand → assemble `K̇ = −V′`, `V=η[−log I₀+K²/r]`) |
+| N-CLR-GRAD — bulk Shannon CLR **is** `−∇_K V` | 0 | lean | **proven** | ✅ **DONE** (`Rung0_Substrate/CLR.lean`: `clrDrift = −∇_K V`, axioms ⊆ allowlist; built on the Bessel identity, no axiom in the chain) |
 | N-CLR-FIEDLER — Fiedler channel `Σ S_ij = 0` | 1 | lean | proven | ⏳ (vector-space identity) |
 | N-CLR-REPEL — bulk CLR **repels** from `2/π` | 1 | cert | proven | ⏳ (`out/keystone2_bulk_repulsion_repro.py`) |
 | N-CAP-DEF — `C = I_φ·ρ` | 0 | lean | definition | ✅ **DONE** (`Rung0_Substrate/Capital.lean`) |

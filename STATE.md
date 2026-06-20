@@ -73,9 +73,11 @@ physics frontier (the K_bulk FSS run) while the errata get propagated into the s
 1. **P0 — Migration (Lean-max), IN PROGRESS.** First Rung-0 lap **DONE**: the two primitives +
    the LT-01 **capital algebra** are kernel-certified (see Last verified state). The grounded
    20-node plan + dependency order + open questions live in **`docs/MIGRATION_PLAN.md`** — work it
-   bottom-up. Next nodes: **N-CLR-GRAD** (bulk Shannon CLR `= −∇_K V`; needs a labeled Bessel
-   `axiom` `d/dK log I₀ = R₀`) · **N-CLR-FIEDLER** (`Σ S_ij = 0`) · the **R₀(2/π)=0.30320246 cert**
-   (also the 0.2975 CI guard) · **imported label** `K_BKT=2/π` · **N-LT82-ZBOUND** (`z≥4`).
+   bottom-up. **DONE:** primitives · capital algebra · Bessel (`d/dK log I₀=R₀`, from scratch) ·
+   **N-CLR-GRAD** (`clrDrift = −∇_K V`) — all proven, no axiom. **Next:** `R₀′=1−R₀²−R₀/K` (Bessel
+   follow-on) → **N-CLR-REPEL** (bulk CLR repels from 2/π) · **N-CLR-FIEDLER** (`Σ S_ij=0`) · the
+   **R₀(2/π)=0.30320246 cert** (the 0.2975 CI guard) · **imported label** `K_BKT=2/π` ·
+   **N-LT82-ZBOUND** (`z≥4`).
    Frontier/deferred: **Theorem L** (gated on LaSalle→mathlib), **N-LT01-ASCENT** (conditional on
    A1–A10), **Conjecture S** (the never-run crystallization experiment). The gauge-dressed CLR
    (Rung 3) is mixed: geometric lemmas Lean-able, but its "preserves α" claim is ASSERTED/deferred
@@ -140,8 +142,10 @@ The "4 named errata" pass ran; the real picture was more nuanced than recorded. 
   von Mises integral, R₀=I₁/I₀, and the CLR-gradient-flow identity **`d/dK log I₀(K) = R₀(K)`** proven
   by differentiation-under-the-integral (`I₀′=I₁`). Full build green (8499 jobs); `#print axioms` =
   `[propext, Classical.choice, Quot.sound]`, no `sorryAx`. This **resolves MIGRATION_PLAN open-Q #1**
-  (we proved it, didn't axiomatize it — per the prove-don't-axiom ethos) and hands N-CLR-GRAD its
-  load-bearing fact. Companion `R₀′ = 1−R₀²−R₀/K` (for N-CLR-REPEL) is the next Bessel follow-on.
+  (we proved it, didn't axiomatize it — per the prove-don't-axiom ethos). **N-CLR-GRAD is now also
+  PROVEN** (`Rung0_Substrate/CLR.lean`: bulk Shannon CLR drift `K̇=η[c·R₀−2K/r] = −∇_K V`,
+  `V=η[−c·log I₀+K²/r]`; axioms ⊆ allowlist, no sorryAx — no axiom anywhere in the chain). Next
+  Bessel follow-on: `R₀′ = 1−R₀²−R₀/K` → unlocks N-CLR-REPEL (proof-grade "bulk CLR repels from 2/π").
 - **Remaining (deferred to author/user — see Next actions #4):** `clr_bkt_soc` body reframe;
   corpus-wide "zero free parameters" in ~8 papers; the z=4-selection "PROVED" labels.
 

@@ -31,6 +31,7 @@ So "proven means proven" is empirically demonstrated end-to-end. `gen_views` + C
 | `Foundation/Rung0_Substrate/Primitives.lean` | the 2 primitives (oscillator, coupling) | **VERIFIED** (builds; 2026-06-20) |
 | `Foundation/Rung0_Substrate/Capital.lean` | LT-01 capital def + 3 proven theorems (both-required, product-rule, saturation) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `Foundation/Rung0_Substrate/Bessel.lean` | von Mises I₀/I₁/R₀ + `d/dK log I₀ = R₀` (built from scratch, no axiom; diff-under-integral) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
+| `Foundation/Rung0_Substrate/CLR.lean` | N-CLR-GRAD: bulk Shannon CLR drift = `−∇_K V` (gradient flow, on the Bessel identity) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `Tools/GenViews.lean` | registry generator | **STUB** (algorithm spec'd, not implemented) |
 | `AXIOM_ALLOWLIST.txt` | Gate-2 allowlist | written; **confirmed sufficient** (seed basis ⊆ it) |
 | `.gitignore` | ignores `.lake/` | written |
