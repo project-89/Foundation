@@ -8,6 +8,26 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
 
 ---
 
+## ⇄ SESSION PROTOCOL — read at start, run at end (do this every session)
+
+**ON START:** read `AGENT.md` (load order), then this file top-to-bottom. Pick a task from
+"Next actions" / open frontiers / errata. That is your whole onboarding — do not load the corpus.
+
+**ON CLOSE (before you stop — this is not optional; nothing else enforces it yet):**
+1. **Update this file IN PLACE** — bump `Last updated` + `Updated by`; move done items out of
+   "Next actions"; add what you discovered; re-rank. STATE drifts the moment this is skipped.
+2. **Verify before you wrote anything down** — every file you cited exists (`ls`/Read it); every
+   number you reported was actually run, not remembered. (This program's lived failure mode is
+   citing/quoting from memory — see "Process note" at the bottom. Re-grep named files.)
+3. **Update the ledger** — any claim you proved/reproduced/refuted updates its status + cert in
+   `docs/COHERENCE_FIRST_FOUNDATION.md` (and `generated/registry.yaml` once `gen_views` exists).
+4. **Commit** — message states what was *verified* vs *claimed*; end with the Co-Authored-By line.
+
+*Until `gen_views` + CI land (P0 #1), this checklist is the only thing keeping STATE current —
+it is self-reported, not enforced. The launcher should remind the agent of step ON-CLOSE.*
+
+---
+
 ## Current focus
 
 **Founding the Foundation program**: the repo, the spine, the methodology, and the first

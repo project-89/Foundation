@@ -34,7 +34,10 @@ machine is complete, *you* are the gate. Act like it.
 
 1. **`STATE.md`** — the live tracker. Current focus, last verified state, **ranked next actions**,
    open frontiers, errata-to-propagate, recent decisions. Updated in place every session; *this is
-   the handoff* — there is no separate session/global handoff to load. Start here.
+   the handoff* — there is no separate session/global handoff to load. Start here. **Its
+   "⇄ SESSION PROTOCOL" block at the very top is mandatory: read it on start, and run its ON-CLOSE
+   checklist (update STATE in place + commit) before you stop — nothing else keeps STATE current
+   until CI lands.**
 2. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine. Two primitives (oscillator,
    coupling), the generator (self-interference), the substrate axioms, the one proven law
    (coherence ascent → PLMs), the escalation grid, the **constant-to-rung map**, the **epistemic
