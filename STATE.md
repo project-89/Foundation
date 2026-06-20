@@ -43,8 +43,9 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
   --run`, no native mathlib compile). **Negative test PROVEN:** a sorry'd `proven` node →
   `GATE FAIL … axioms = [sorryAx]`, exit 1. `bash ci/check.sh` runs all gates. Not yet on GitHub
   Actions (no remote — Next #1).
-- **Rung-0/1 substrate migrated, kernel-certified, NO axiom** (each `#print axioms` =
-  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`) — the chain from the two primitives:
+- **Rung-0/1/2 substrate migrated, kernel-certified, NO axiom** (each `#print axioms` =
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 12 nodes in the gated registry) — the
+  chain from the two primitives:
   - **Primitives** (oscillator φ∈S¹+a≥0, coupling K≥0) — `Rung0_Substrate/Primitives.lean`.
   - **Capital (LT-01)** `C=I_φ·ρ` def + both-required + product-rule + saturation — `Capital.lean`.
     *Scope held: this is the product ALGEBRA; the ascent law `dC/dt≥0` (Thm 7.1 / Theorem L) is
@@ -55,6 +56,9 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
   - **N-CLR-FIEDLER** `Σ_i(g_i−⟨g⟩)=0` (structural channel can't move ⟨K⟩) — `Fiedler.lean`.
   - **K_BKT=2/π IMPORTED** label + `π·K_BKT=2` — `Rung1_EM_2D/Critical.lean`.
   - **Diamond simplex** (static tetrahedral geometry; NOT emergence) — `Rung2_Matter_3D/Diamond.lean`.
+  - **Dirac sector (Rung 2)** — chiral grading `{Γ,H}=0` (LT-89, particle-hole symmetry, the
+    Dirac/electron-as-vortex-line structure) + the Clifford `{σx,σy}=0`/`σx²=I` (LT-80, the g=2 root)
+    — `Rung2_Matter_3D/Dirac.lean`.
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (matches 1.7e-9, ≠0.2975 —
   the 0.2975 guard); bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`, well at K≈2.72 ≫ 2/π).
 - **Honest-scope correction (per the verification critic):** the *Lean analytic chain* (Bessel →
@@ -74,11 +78,12 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
    remaining: register a `foundation/` remote (public/private + GitHub org = user's call), drop
    `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative-test on a PR.
    This is the last step to make the discipline fully enforced (not self-reported).
-2. **P1 — Migrate up the rungs (the core loop, `MIGRATION_PLAN.md`).** Next: **N-LT82-ZBOUND**
-   (`z≥4` for 3D bipartite spanning — real graph theory) · Rung-2 **Dirac / g=2** (LT-89 chiral
-   grading `σ_z H+H σ_z=0`; Clifford anticommutator) · the **Theorem-L / LT-01-ascent** frontier
-   nodes (LaSalle-gated) · Rung-3 **gauge-dressed CLR** (mixed — geometric lemmas Lean-able, but its
-   "preserves α" claim is ASSERTED/deferred).
+2. **P1 — Migrate up the rungs (the core loop, `MIGRATION_PLAN.md`).** Rung-2 **Dirac sector
+   STARTED** (chiral grading LT-89 + Clifford g=2 root LT-80 — done). Next: **N-LT82-ZBOUND**
+   (`z≥4` for 3D bipartite spanning — real graph theory) · the **full g=2 magnetic moment** (beyond
+   the Clifford root) · the **α read-out** numeric chain (`R₀⁻⁴` skeleton → 137; a cert) · the
+   **Theorem-L / LT-01-ascent** frontier nodes (LaSalle-gated) · Rung-3 **gauge-dressed CLR** (mixed
+   — geometric lemmas Lean-able, but its "preserves α" claim is ASSERTED/deferred).
 3. **P1 — Extend the gate to numeric/empirical nodes.** Wire `gen_views` Gate 4/5 to re-run certs
    keyed to `NodeMeta.cert`/`.script`, so the `R₀`/repulsion certs are CI-enforced as nodes (today
    `ci/check.sh` runs them but they aren't tied to ledger entries).
