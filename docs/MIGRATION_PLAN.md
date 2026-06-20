@@ -19,10 +19,10 @@ numeric/empirical; honest **labels** for imported/refuted/frontier.
 | AX-G — Axiom G (self-interference → multiplicity) | 0 | label | axiom | ⏳ (emergence sub-claim = Conjecture S, OPEN) |
 | AX-SUB — A_H / A_φ / A_a / A_bound | 1 | label | axiom | ⏳ |
 | AX-K-shannon — A_K bulk rule `K̇=η[R₀cosΔφ−2λK]` | 1 | label | axiom | ⏳ |
-| IMP-KBKT — `K_BKT=2/π`; `R₀(2/π)=0.30320246` | 1 | label+cert | **imported** | ⏳ (NOT a CLR output) |
+| IMP-KBKT — `K_BKT=2/π`; `R₀(2/π)=0.30320246` | 1 | label+cert | **imported** | ✅ **DONE** — `Rung1_EM_2D/Critical.lean` (`K_BKT=2/π` imported label + `π·K_BKT=2` proven); value cert `certs/R0_value/r0_cert.py` (the 0.2975 guard, matches to 1.7e-9) |
 | Bessel `R₀=I₁/I₀`, `d/dK log I₀ = R₀` | 0 | lean | **proven** | ✅ **DONE, NO AXIOM** (`Rung0_Substrate/Bessel.lean`: I₀,I₁ via von Mises integral, I₀′=I₁ by diff-under-integral; axioms ⊆ allowlist) |
 | N-CLR-GRAD — bulk Shannon CLR **is** `−∇_K V` | 0 | lean | **proven** | ✅ **DONE** (`Rung0_Substrate/CLR.lean`: `clrDrift = −∇_K V`, axioms ⊆ allowlist; built on the Bessel identity, no axiom in the chain) |
-| N-CLR-FIEDLER — Fiedler channel `Σ S_ij = 0` | 1 | lean | proven | ⏳ (vector-space identity) |
+| N-CLR-FIEDLER — Fiedler channel `Σ S_ij = 0` | 0 | lean | **proven** | ✅ **DONE** (`Rung0_Substrate/Fiedler.lean`: `Σ_i (g_i−⟨g⟩)=0`; axioms ⊆ allowlist) |
 | Bessel `R₀′ = 1−R₀²−R₀/K` | 0 | lean | **proven** | ✅ **DONE, NO AXIOM** (`Rung0_Substrate/BesselDeriv.lean`: `I₁′=I₀−I₁/K` via integration-by-parts, then quotient rule; axioms ⊆ allowlist) |
 | N-CLR-REPEL — bulk CLR **repels** from `2/π` | 1 | cert + lean | **proven** | ✅ **DONE** — cert `certs/clr_repulsion/repel_cert.py` (`d K̇/dK = +0.143 > 0` at 2/π); the analytic `R₀′` it relies on is now Lean-proven (above). The *value* at the transcendental `2/π` stays cert (interval arithmetic). |
 | N-CAP-DEF — `C = I_φ·ρ` | 0 | lean | definition | ✅ **DONE** (`Rung0_Substrate/Capital.lean`) |

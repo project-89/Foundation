@@ -75,9 +75,11 @@ physics frontier (the K_bulk FSS run) while the errata get propagated into the s
    20-node plan + dependency order + open questions live in **`docs/MIGRATION_PLAN.md`** — work it
    bottom-up. **DONE (all proven, no axiom):** primitives · capital algebra · Bessel `R₀` & `R₀′`
    (from scratch, diff-under-integral + IBP) · **N-CLR-GRAD** (`clrDrift = −∇_K V`) · **N-CLR-REPEL**
-   (cert + the now-proven `R₀′`). **Next:** **N-CLR-FIEDLER** (`Σ S_ij=0`) · the **R₀(2/π)=0.30320246
-   cert** (the 0.2975 CI guard) · **imported label** `K_BKT=2/π` · **N-LT82-ZBOUND** (`z≥4`) · then
-   `gen_views`+CI (P0 #2) to start enforcing all of this.
+   (cert + the now-proven `R₀′`) · **N-CLR-FIEDLER** (`Σ S_ij=0`) · **K_BKT=2/π imported label** +
+   `π·K_BKT=2` + the **R₀(2/π) value cert** (the 0.2975 guard). **Next:** **N-LT82-ZBOUND** (`z≥4` —
+   harder, real graph theory) · the LT-01 conditional-ascent / Theorem-L frontier nodes · then the
+   strategic pivot to **`gen_views`+CI (P0 #2)** to start ENFORCING all of this (it is hand-verified
+   today). STATE is now ~185 lines — **compact it next session** (archive the dated bullets).
    Frontier/deferred: **Theorem L** (gated on LaSalle→mathlib), **N-LT01-ASCENT** (conditional on
    A1–A10), **Conjecture S** (the never-run crystallization experiment). The gauge-dressed CLR
    (Rung 3) is mixed: geometric lemmas Lean-able, but its "preserves α" claim is ASSERTED/deferred

@@ -34,6 +34,9 @@ So "proven means proven" is empirically demonstrated end-to-end. `gen_views` + C
 | `Foundation/Rung0_Substrate/BesselDeriv.lean` | von Mises `R₀′ = 1 − R₀² − R₀/K` (recurrence `I₁′=I₀−I₁/K` via integration-by-parts; built from scratch, no axiom) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `Foundation/Rung0_Substrate/CLR.lean` | N-CLR-GRAD: bulk Shannon CLR drift = `−∇_K V` (gradient flow, on the Bessel identity) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `certs/clr_repulsion/repel_cert.py` | N-CLR-REPEL numeric cert: bulk CLR repels from 2/π (`d K̇/dK=+0.143>0`); validates R₀′ to 1.4e-9 | **VERIFIED (cert runs, PASS)** — standalone numpy+scipy, no engine dep; 2026-06-20 |
+| `Foundation/Rung0_Substrate/Fiedler.lean` | N-CLR-FIEDLER: `Σ_i (g_i − ⟨g⟩) = 0` (structural channel budget-neutral) | **VERIFIED PROVEN** (build green; axioms ⊆ allowlist, no sorry; 2026-06-20) |
+| `Foundation/Rung1_EM_2D/Critical.lean` | `K_BKT = 2/π` IMPORTED label + marginality `π·K_BKT = 2` | **VERIFIED** (builds; `pi_mul_K_BKT` proven, axioms ⊆ allowlist; K_BKT marked imported/assumed; 2026-06-20) |
+| `certs/R0_value/r0_cert.py` | R₀(2/π)=0.30320246 value cert — the 0.2975 erratum guard | **VERIFIED (cert runs, PASS)** — standalone numpy+scipy; matches to 1.7e-9; 2026-06-20 |
 | `Tools/GenViews.lean` | registry generator | **STUB** (algorithm spec'd, not implemented) |
 | `AXIOM_ALLOWLIST.txt` | Gate-2 allowlist | written; **confirmed sufficient** (seed basis ⊆ it) |
 | `.gitignore` | ignores `.lake/` | written |

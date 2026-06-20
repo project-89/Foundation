@@ -60,6 +60,25 @@ nodes:
     status: VERIFIED
     axiom_basis: [propext, Classical.choice, Quot.sound]
     title: "von Mises order-parameter derivative R₀′(K)=1−R₀²−R₀/K (recurrence I₁′=I₀−I₁/K via integration-by-parts; companion for N-CLR-REPEL — NO axiom)"
+  - decl: Foundation.Rung0.fiedler_sum_zero
+    rung: 0
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "N-CLR-FIEDLER budget neutrality: Σ_i (g_i − ⟨g⟩) = 0 (structural channel can't move ⟨K⟩)"
+  # --- Rung 1 (EM/2D): the imported BKT critical value ---
+  - decl: Foundation.Rung1.K_BKT
+    rung: 1
+    kind: assumed        # IMPORTED (closest NodeKind); see title
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "K_BKT = 2/π — IMPORTED Kosterlitz vortex-marginality value (2D-XY); NOT a CLR output"
+  - decl: Foundation.Rung1.pi_mul_K_BKT
+    rung: 1
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "Marginality at K_BKT: π·K_BKT = 2 (πK−2=0, NK separatrix)"
   - decl: Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential
     rung: 0
     kind: proven
