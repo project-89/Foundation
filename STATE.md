@@ -80,12 +80,14 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
    remaining: register a `foundation/` remote (public/private + GitHub org = user's call), drop
    `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative-test on a PR.
    This is the last step to make the discipline fully enforced (not self-reported).
-2. **P1 — Migrate up the rungs (the core loop, `MIGRATION_PLAN.md`).** Rung-2 **Dirac sector
-   STARTED** (chiral grading LT-89 + Clifford g=2 root LT-80 — done). Next: **N-LT82-ZBOUND**
-   (`z≥4` for 3D bipartite spanning — real graph theory) · the **full g=2 magnetic moment** (beyond
-   the Clifford root) · the **α read-out** numeric chain (`R₀⁻⁴` skeleton → 137; a cert) · the
-   **Theorem-L / LT-01-ascent** frontier nodes (LaSalle-gated) · Rung-3 **gauge-dressed CLR** (mixed
-   — geometric lemmas Lean-able, but its "preserves α" claim is ASSERTED/deferred).
+2. **P1 — Migrate up the rungs (the core loop, `MIGRATION_PLAN.md`).** DONE: Rung-2 **Dirac sector**
+   (chiral grading LT-89 + Clifford g=2 root LT-80) · the **α read-out** cert (1/α_BKT=137.032 from R₀).
+   **From the LT-1..20 review (`docs/LT_1_20_REVIEW.md`) — the noise/annealing/lattice-fundamentals
+   band:** top migration picks are **LT-18** (Gibbs entropy–order monotonicity `dE/dβ=−Var≤0` —
+   cleanest proven, the noise/annealing keystone, Lean-able) · **LT-15** (mode-map continuity, Lean) ·
+   **LT-02** (pure-math core: global existence + energy-balance, Lean) · **LT-03** (the `[D_low,D_high]`
+   noise-band keystone, calibration cert). Also: **N-LT82-ZBOUND** (`z≥4`, graph theory) · full g=2
+   magnetic moment · **Theorem-L / LT-01-ascent** frontier (LaSalle-gated) · Rung-3 gauge-dressed CLR (mixed).
 3. **P1 — Extend the gate to numeric/empirical nodes.** Wire `gen_views` Gate 4/5 to re-run certs
    keyed to `NodeMeta.cert`/`.script`, so the `R₀`/repulsion certs are CI-enforced as nodes (today
    `ci/check.sh` runs them but they aren't tied to ledger entries).
@@ -96,6 +98,9 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
    refuted thesis (~11 spots) — author reframe/retract (abstract is flagged). (b) corpus-wide "zero
    free parameters" in ~8 other papers (some about G — different input structure). (c) the "Diamond
    selection PROVED" labels (z=4 soft-selected). The 4-named-errata pass is committed (parent `66ad35b5`).
+   (d) **NEW — 11 LT-1..20 registry drift flags** (`docs/LT_1_20_REVIEW.md`): LT-04/05/07/12/13/14/16/17
+   PROVED→conditional · LT-06 PROVED→EMPIRICAL · LT-20 PROVED→status-map · LT-01 PROVED rounds up the
+   ascent law. A registry-honesty pass, not done here.
 6. **P2 — Upstream LaSalle to mathlib** → promotes Theorem L frontier → proven.
 
 ## Open frontiers (the two deepest — the program's keystones)
