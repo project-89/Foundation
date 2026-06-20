@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# foundation/ NEGATIVE TEST — proves the axiom gate actually bites: a deliberately-`sorry`'d
+# `proven` node MUST make gen_views exit non-zero. If this ever PASSES the gate, the gate is broken.
+# Run from foundation/:  bash ci/negative_test.sh   (self-cleaning; restores the repo on exit)
+set -uo pipefail
+export PATH="$HOME/.elan/bin:$PATH"
+cd "$(dirname "$0")/.."
+
+cleanup() {
+  rm -f Foundation/NegTest.lean
+  [ -f Foundation.lean.negbak ] && mv Foundation.lean.negbak Foundation.lean
+  lake build Foundation >/dev/null 2>&1 || true
+  lake env lean --run Tools/GenViews.lean >/dev/null 2>&1 || true   # regenerate clean
+}
+trap cleanup EXIT
+
+cat > Foundation/NegTest.lean <<'EOF'
+import Mathlib
+import Foundation.Meta
+namespace Foundation.NegTest
+open Foundation.Meta
+/-- NEGATIVE TEST: a fake "proven" theorem backed by `sorry`. The gate MUST reject it. -/
+theorem fake_proven : (0 : Nat) = 1 := by sorry
+def node_fake : NodeMeta :=
+  { decl := ``fake_proven, rung := 0, kind := .proven, title := "NEGATIVE TEST (sorry)", paper := "" }
+end Foundation.NegTest
+EOF
+cp Foundation.lean Foundation.lean.negbak
+printf 'import Foundation.NegTest\n' >> Foundation.lean
+
+lake build Foundation.NegTest Foundation >/dev/null 2>&1 || true
+if lake env lean --run Tools/GenViews.lean; then
+  echo "NEGATIVE TEST FAILED: the gate did NOT reject a sorry'd proven node — the gate is broken!"
+  exit 1
+else
+  echo "NEGATIVE TEST PASS ✓ — gen_views correctly turned RED on a sorry'd proven node."
+  exit 0
+fi

@@ -1,6 +1,8 @@
 # foundation/ anti-drift CI. PLACEMENT: copy/symlink into the repo's real
-# .github/workflows/ (kept here at scaffold time; placement TBD pending repo .github).
-# STATUS: not yet wired / never run.
+# .github/workflows/ (kept here; placement pending the repo .github decision).
+# STATUS: gates implemented + demonstrated locally 2026-06-20 (gen_views axiom gate PASS on the
+# real nodes; negative test confirmed it turns RED on a sorry'd proven node). Not yet running on
+# GitHub Actions (no remote configured yet — STATE.md P2).
 name: foundation-ci
 on:
   pull_request:
@@ -24,14 +26,10 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: mathlib cache
         run: lake exe cache get || true
-      - name: Gate 0 — build (compiler is the source of truth)
-        run: lake build
-      - name: Gate 1/2/3 — collectAxioms (no undeclared sorry; basis ⊆ allowlist; proven is real)
-        run: lake exe gen_views   # also runs the axiom-basis checks; fails on violation
-      - name: Gate 7 — generated/ is a pure function of the build
-        run: |
-          lake exe gen_views
-          git diff --exit-code generated/ \
-            || (echo "generated/ is stale — run 'lake exe gen_views' and commit" && exit 1)
-      # Gate 4 (numeric certs) / Gate 5 (empirical scripts) / Gate 8 (rung cleanness):
-      # wired no-op until numeric/empirical/multi-rung nodes exist.
+      - name: Gates 0/1/2/3/4/7 — build, gen_views axiom gate, generated-is-pure, certs
+        # gen_views runs INTERPRETED (lake env lean --run) — no native mathlib compile needed.
+        run: bash ci/check.sh
+      - name: Negative test — a sorry'd `proven` node MUST turn the gate RED
+        run: bash ci/negative_test.sh
+      # Gate 5 (empirical reproduced runs) / Gate 8 (rung cleanness): wired no-op until
+      # empirical/multi-rung-cross-reference nodes exist.
