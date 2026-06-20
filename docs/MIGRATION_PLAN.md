@@ -23,7 +23,7 @@ numeric/empirical; honest **labels** for imported/refuted/frontier.
 | Bessel `R₀=I₁/I₀`, `d/dK log I₀ = R₀` | 0 | lean | **proven** | ✅ **DONE, NO AXIOM** (`Rung0_Substrate/Bessel.lean`: I₀,I₁ via von Mises integral, I₀′=I₁ by diff-under-integral; axioms ⊆ allowlist) |
 | N-CLR-GRAD — bulk Shannon CLR **is** `−∇_K V` | 0 | lean | **proven** | ✅ **DONE** (`Rung0_Substrate/CLR.lean`: `clrDrift = −∇_K V`, axioms ⊆ allowlist; built on the Bessel identity, no axiom in the chain) |
 | N-CLR-FIEDLER — Fiedler channel `Σ S_ij = 0` | 1 | lean | proven | ⏳ (vector-space identity) |
-| N-CLR-REPEL — bulk CLR **repels** from `2/π` | 1 | cert | proven | ⏳ (`out/keystone2_bulk_repulsion_repro.py`) |
+| N-CLR-REPEL — bulk CLR **repels** from `2/π` | 1 | cert | **proven (cert)** | ✅ **DONE (cert)** `certs/clr_repulsion/repel_cert.py` — reproduces `d K̇/dK = +0.143 > 0` at 2/π, bulk well at K≈2.72; validates `R₀′` to 1.4e-9. Lean `R₀′` closed-form = next (IBP for `I₁′=I₀−I₁/K`) |
 | N-CAP-DEF — `C = I_φ·ρ` | 0 | lean | definition | ✅ **DONE** (`Rung0_Substrate/Capital.lean`) |
 | N-CAP-BOTHREQ — `I_φ=0 ∨ ρ=0 ⇒ C=0` | 0 | lean | **proven** | ✅ **DONE** (`capital_both_required`, axioms ⊆ allowlist) |
 | N-CAP-PRODRULE — `dC/dt = I_φ'·ρ + I_φ·ρ'` | 0 | lean | **proven** | ✅ **DONE** (`capital_deriv`, `deriv_mul`) |

@@ -75,7 +75,7 @@ physics frontier (the K_bulk FSS run) while the errata get propagated into the s
    20-node plan + dependency order + open questions live in **`docs/MIGRATION_PLAN.md`** — work it
    bottom-up. **DONE:** primitives · capital algebra · Bessel (`d/dK log I₀=R₀`, from scratch) ·
    **N-CLR-GRAD** (`clrDrift = −∇_K V`) — all proven, no axiom. **Next:** `R₀′=1−R₀²−R₀/K` (Bessel
-   follow-on) → **N-CLR-REPEL** (bulk CLR repels from 2/π) · **N-CLR-FIEDLER** (`Σ S_ij=0`) · the
+   follow-on, IBP) for the Lean R₀′ · **N-CLR-REPEL repulsion DONE (cert)** · **N-CLR-FIEDLER** (`Σ S_ij=0`) · the
    **R₀(2/π)=0.30320246 cert** (the 0.2975 CI guard) · **imported label** `K_BKT=2/π` ·
    **N-LT82-ZBOUND** (`z≥4`).
    Frontier/deferred: **Theorem L** (gated on LaSalle→mathlib), **N-LT01-ASCENT** (conditional on
@@ -144,8 +144,13 @@ The "4 named errata" pass ran; the real picture was more nuanced than recorded. 
   `[propext, Classical.choice, Quot.sound]`, no `sorryAx`. This **resolves MIGRATION_PLAN open-Q #1**
   (we proved it, didn't axiomatize it — per the prove-don't-axiom ethos). **N-CLR-GRAD is now also
   PROVEN** (`Rung0_Substrate/CLR.lean`: bulk Shannon CLR drift `K̇=η[c·R₀−2K/r] = −∇_K V`,
-  `V=η[−c·log I₀+K²/r]`; axioms ⊆ allowlist, no sorryAx — no axiom anywhere in the chain). Next
-  Bessel follow-on: `R₀′ = 1−R₀²−R₀/K` → unlocks N-CLR-REPEL (proof-grade "bulk CLR repels from 2/π").
+  `V=η[−c·log I₀+K²/r]`; axioms ⊆ allowlist, no sorryAx — no axiom anywhere in the chain).
+- **N-CLR-REPEL repulsion CERTIFIED (2026-06-20).** `certs/clr_repulsion/repel_cert.py` (standalone
+  numpy+scipy, no engine dep — establishes `foundation/certs/`): reproduces `d K̇/dK=+0.143>0` at
+  K_BKT=2/π, bulk well at K≈2.72 ≫ 2/π → the bulk Shannon CLR REPELS from 2/π, confirming 2/π is
+  IMPORTED not a dynamical output (the numeric twin of LT-214-refuted + N-CLR-GRAD). The cert also
+  validates the `R₀′ = 1−R₀²−R₀/K` closed form to 1.4e-9, so the **Lean R₀′ target is de-risked**;
+  it needs an integration-by-parts development (`I₁′=I₀−I₁/K`) — the next Lean lap.
 - **Remaining (deferred to author/user — see Next actions #4):** `clr_bkt_soc` body reframe;
   corpus-wide "zero free parameters" in ~8 papers; the z=4-selection "PROVED" labels.
 
