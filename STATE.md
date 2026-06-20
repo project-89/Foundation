@@ -71,11 +71,11 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
   no-overclaim / math-sound / axiom-clean (critic re-ran `#print axioms` independently). Minor notes
   addressed: the repulsion is robust for all `r>4.63` (not just `r*=6.92`); K_BKT `.assumed` is the
   closest honest NodeKind to IMPORTED.
-- **Grounding / indices:** the 20-node migration DAG + honest statuses + open questions are in
-  **`docs/MIGRATION_PLAN.md`**; the **full index of all 189 LT theorems** (title, summary, registry
-  label, migration status) is **`docs/LT_MAP.md`** (auto-extracted from `theorem_registry.yaml`);
-  the noise/annealing band is reviewed in **`docs/LT_1_20_REVIEW.md`**. Migrated so far: 7 LTs
-  (✓/◐) + 1 refuted, of 189.
+- **Grounding / indices:** **`docs/MIGRATION_STRATEGY.md`** is the master plan — all 189 LTs
+  classified by import mode (~48 lean / ~13 cert / ~96 empirical / ~25 frontier / 6 refuted) into
+  an ordered Lean queue + buckets, with the **next-10 ready-now Lean shortlist**. Inventory:
+  **`docs/LT_MAP.md`** (all 189, title/summary/label/status). Also `docs/MIGRATION_PLAN.md` (the
+  Rung-0 DAG) and `docs/LT_1_20_REVIEW.md` (noise/annealing band). Migrated: 7 LTs (✓/◐) + 1 refuted, of 189.
 
 ## Next actions (ranked)
 
@@ -83,14 +83,15 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
    remaining: register a `foundation/` remote (public/private + GitHub org = user's call), drop
    `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative-test on a PR.
    This is the last step to make the discipline fully enforced (not self-reported).
-2. **P1 — Migrate up the rungs (the core loop, `MIGRATION_PLAN.md`).** DONE: Rung-2 **Dirac sector**
-   (chiral grading LT-89 + Clifford g=2 root LT-80) · the **α read-out** cert (1/α_BKT=137.032 from R₀).
-   **From the LT-1..20 review (`docs/LT_1_20_REVIEW.md`) — the noise/annealing/lattice-fundamentals
-   band:** top migration picks are **LT-18** (Gibbs entropy–order monotonicity `dE/dβ=−Var≤0` —
-   cleanest proven, the noise/annealing keystone, Lean-able) · **LT-15** (mode-map continuity, Lean) ·
-   **LT-02** (pure-math core: global existence + energy-balance, Lean) · **LT-03** (the `[D_low,D_high]`
-   noise-band keystone, calibration cert). Also: **N-LT82-ZBOUND** (`z≥4`, graph theory) · full g=2
-   magnetic moment · **Theorem-L / LT-01-ascent** frontier (LaSalle-gated) · Rung-3 gauge-dressed CLR (mixed).
+2. **P1 — Migrate up the rungs (the core loop).** The whole corpus is now mapped/triaged →
+   **`docs/MIGRATION_STRATEGY.md`** (the master plan). **Lean import queue, ready now (do in order):**
+   **LT-02** (Lyapunov `dH/dt≤0`) · **LT-18** (Gibbs monotonicity `dE/dβ=−Var` — top pick) · LT-03
+   (spectral thresholds) · LT-13 · LT-71 (Furry/Z₂) · LT-12 (Bloom/Doom) · LT-57 (entropy–spectrum,
+   rides Bessel) · LT-04 (NPD Laplacian) · LT-07 · LT-80-extend. Then the Bessel/entropy ridge
+   (LT-57–68), the Clifford/Dirac sector (LT-95/100/101), finite-group rep-theory (LT-87/109/116/118),
+   the hard QFT back-half (LT-41–54, imported uniqueness). **Certs** (~13 headline constants: α done,
+   G, Koide, m_p/m_e, noise law) are independent — knock out in parallel. Empirical bulk (~96) stays
+   provenance; frontier (~25) honest-open; refuted (6) skip.
 3. **P1 — Extend the gate to numeric/empirical nodes.** Wire `gen_views` Gate 4/5 to re-run certs
    keyed to `NodeMeta.cert`/`.script`, so the `R₀`/repulsion certs are CI-enforced as nodes (today
    `ci/check.sh` runs them but they aren't tied to ledger entries).
