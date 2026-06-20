@@ -74,16 +74,24 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
 - **Grounding / indices:** **`docs/MIGRATION_STRATEGY.md`** is the master plan — all 189 LTs
   classified by import mode (~48 lean / ~13 cert / ~96 empirical / ~25 frontier / 6 refuted) into
   an ordered Lean queue + buckets, with the **next-10 ready-now Lean shortlist**. Inventory:
-  **`docs/LT_MAP.md`** (all 189, title/summary/label/status). Also `docs/MIGRATION_PLAN.md` (the
-  Rung-0 DAG) and `docs/LT_1_20_REVIEW.md` (noise/annealing band). Migrated: 7 LTs (✓/◐) + 1 refuted, of 189.
+  **`docs/LT_MAP.md`** (all 189, title/summary/label/status). The **open-gap ledger** is
+  **`docs/OPEN_DERIVATIONS.md`** — every cert/label/conditional/frontier sorted by what it would take
+  (kind-A formalization gap vs kind-B physics gap). Also `docs/MIGRATION_PLAN.md` (Rung-0 DAG) and
+  `docs/LT_1_20_REVIEW.md`. Migrated: 7 LTs (✓/◐) + 1 refuted, of 189.
 
 ## Next actions (ranked)
 
-1. **P0 — Host CI on a remote.** Gates work locally (`ci/check.sh`, `ci/negative_test.sh`);
+1. **P0 — Kind-A flagship: derive `R₀(2/π)` value in Lean (cert → kernel-certified bound).** The
+   marquee "cert → derived" task (`OPEN_DERIVATIONS.md`): (a) prove the integral↔series bridge
+   `(1/π)∫₀^π e^{K cosθ}dθ = Σ(K/2)^{2m}/(m!)²` (term-by-term integration + `∫cos^{2m}=πC(2m,m)/4^m`);
+   (b) series tail bound (`a_{m+1}/a_m ≤ (K/2)²<1/9` → geometric remainder); (c) interval-divide →
+   `\|R₀(2/π)−0.30320246\| < 10⁻⁹` as a `theorem`. ~half-day, no new physics; then α_BKT + the ratios
+   + Bessel roots follow cheaply. Deserves a focused run (it's an interval-arithmetic sub-project).
+2. **P0 — Host CI on a remote.** Gates work locally (`ci/check.sh`, `ci/negative_test.sh`);
    remaining: register a `foundation/` remote (public/private + GitHub org = user's call), drop
    `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative-test on a PR.
    This is the last step to make the discipline fully enforced (not self-reported).
-2. **P1 — Migrate up the rungs (the core loop).** The whole corpus is now mapped/triaged →
+3. **P1 — Migrate up the rungs (the core loop).** The whole corpus is now mapped/triaged →
    **`docs/MIGRATION_STRATEGY.md`** (the master plan). **Lean import queue, ready now (do in order):**
    **LT-02** (Lyapunov `dH/dt≤0`) · **LT-18** (Gibbs monotonicity `dE/dβ=−Var` — top pick) · LT-03
    (spectral thresholds) · LT-13 · LT-71 (Furry/Z₂) · LT-12 (Bloom/Doom) · LT-57 (entropy–spectrum,
@@ -92,20 +100,20 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
    the hard QFT back-half (LT-41–54, imported uniqueness). **Certs** (~13 headline constants: α done,
    G, Koide, m_p/m_e, noise law) are independent — knock out in parallel. Empirical bulk (~96) stays
    provenance; frontier (~25) honest-open; refuted (6) skip.
-3. **P1 — Extend the gate to numeric/empirical nodes.** Wire `gen_views` Gate 4/5 to re-run certs
+4. **P1 — Extend the gate to numeric/empirical nodes.** Wire `gen_views` Gate 4/5 to re-run certs
    keyed to `NodeMeta.cert`/`.script`, so the `R₀`/repulsion certs are CI-enforced as nodes (today
    `ci/check.sh` runs them but they aren't tied to ledger entries).
-4. **P1 — `kbulk_fss.rs` + FSS run.** Spec `docs/EXP_KBULK_FSS_SPEC.md`; step-0: reproduce the Python
+5. **P1 — `kbulk_fss.rs` + FSS run.** Spec `docs/EXP_KBULK_FSS_SPEC.md`; step-0: reproduce the Python
    `1.597` anchor @ L=6,8. Closes the empirical half of K_bulk→16/π² (EMPIRICAL-conditional, ~1.5%
    low, `converged:false` at L=8; spine §8).
-5. **P2 — Errata long tail (author/user calls).** (a) `clr_bkt_soc` BODY prose still asserts the
+6. **P2 — Errata long tail (author/user calls).** (a) `clr_bkt_soc` BODY prose still asserts the
    refuted thesis (~11 spots) — author reframe/retract (abstract is flagged). (b) corpus-wide "zero
    free parameters" in ~8 other papers (some about G — different input structure). (c) the "Diamond
    selection PROVED" labels (z=4 soft-selected). The 4-named-errata pass is committed (parent `66ad35b5`).
    (d) **NEW — 11 LT-1..20 registry drift flags** (`docs/LT_1_20_REVIEW.md`): LT-04/05/07/12/13/14/16/17
    PROVED→conditional · LT-06 PROVED→EMPIRICAL · LT-20 PROVED→status-map · LT-01 PROVED rounds up the
    ascent law. A registry-honesty pass, not done here.
-6. **P2 — Upstream LaSalle to mathlib** → promotes Theorem L frontier → proven.
+7. **P2 — Upstream LaSalle to mathlib** → promotes Theorem L frontier → proven.
 
 ## Open frontiers (the two deepest — the program's keystones)
 
