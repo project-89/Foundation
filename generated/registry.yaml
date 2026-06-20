@@ -27,3 +27,30 @@ nodes:
     status: VERIFIED
     axiom_basis: [propext, Classical.choice, Quot.sound]
     title: "Diamond bonds sum to zero (zero-centroid)"
+  # --- Rung 0 substrate: coherence capital product algebra (LT-01), added 2026-06-20 ---
+  # lake build exit 0 (8498 jobs); #print axioms run live, verbatim basis below, no sorryAx.
+  - decl: Foundation.Rung0.capital_both_required
+    rung: 0
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "Coherence capital both-required: I_φ=0 ∨ ρ=0 ⇒ C=0 (LT-01 product structure)"
+  - decl: Foundation.Rung0.capital_deriv
+    rung: 0
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "Coherence-flux product rule dC/dt = I_φ'·ρ + I_φ·ρ' (LT-01 Prop 2.3)"
+  - decl: Foundation.Rung0.capital_le_of_le
+    rung: 0
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "Coherence capital saturation bound C ≤ I_max·ρ_max (LT-01 Thm 5.3, boundedness step)"
+  # --- Rung 0 substrate: von Mises Bessel functions, built from scratch (no axiom), 2026-06-20 ---
+  - decl: Foundation.Bessel.hasDerivAt_log_I0
+    rung: 0
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "von Mises Bessel-ratio identity d/dK log I₀(K) = R₀(K) = I₁/I₀ (CLR gradient flow; I₀,I₁ defined by the integral, I₀′=I₁ by differentiation-under-the-integral — NO axiom)"

@@ -3,7 +3,7 @@
 *The anti-drift discipline applies to the scaffold itself: this file states exactly
 what is verified vs written-but-unverified, so nothing is mistaken for "done."*
 
-**Last updated:** 2026-05-30. **TOOLCHAIN INSTALLED; SEED BUILDS GREEN; AXIOMS VERIFIED.**
+**Last updated:** 2026-06-20. **TOOLCHAIN INSTALLED; SEED + FIRST RUNG-0 NODES BUILD GREEN; AXIOMS VERIFIED.**
 Lean `v4.31.0-rc1` + mathlib `@d568c8c` (cache pulled, 8477 files). `lake build` = exit 0 (8496 jobs).
 A real `#print axioms` run returned, verbatim, for all three seed theorems:
 `depends on axioms: [propext, Classical.choice, Quot.sound]` — ⊆ AXIOM_ALLOWLIST, **no `sorryAx`**.
@@ -28,6 +28,9 @@ So "proven means proven" is empirically demonstrated end-to-end. `gen_views` + C
 | `Foundation.lean` | root aggregator | **VERIFIED** (builds) |
 | `Foundation/Meta.lean` | `NodeMeta`/`NodeKind` (name-literal edges) | **VERIFIED** (builds) |
 | `Foundation/Rung2_Matter_3D/Diamond.lean` | 3 SEED proofs | **VERIFIED PROVEN** (build green; axioms ⊆ allowlist; no sorry) |
+| `Foundation/Rung0_Substrate/Primitives.lean` | the 2 primitives (oscillator, coupling) | **VERIFIED** (builds; 2026-06-20) |
+| `Foundation/Rung0_Substrate/Capital.lean` | LT-01 capital def + 3 proven theorems (both-required, product-rule, saturation) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
+| `Foundation/Rung0_Substrate/Bessel.lean` | von Mises I₀/I₁/R₀ + `d/dK log I₀ = R₀` (built from scratch, no axiom; diff-under-integral) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `Tools/GenViews.lean` | registry generator | **STUB** (algorithm spec'd, not implemented) |
 | `AXIOM_ALLOWLIST.txt` | Gate-2 allowlist | written; **confirmed sufficient** (seed basis ⊆ it) |
 | `.gitignore` | ignores `.lake/` | written |

@@ -30,6 +30,34 @@ machine is complete, *you* are the gate. Act like it.
 
 ---
 
+## 0.5 The mission: migrate the corpus INTO the foundation — slowly, one claim at a time
+
+The point of this program is **consolidation, not new derivation.** The parent corpus (~200 LT
+theorems plus a vast unnumbered hinterland of papers, scripts, and journals) is brilliant but
+partly unreliable — five years of fast generative work with nothing forcing the bookkeeping
+honest. The Foundation's job is to **walk that corpus into `foundation/`, one claim at a time, at
+the highest rigor each claim admits** — and, in doing so, to *show the whole structure emerges
+logically from a handful of primitives.* Those primitives are an **oscillator** (carrying a phase
+and an amplitude) and a **coupling**; everything downstream is meant to be *derived*, not assumed:
+
+- the **CLR in all its variants** — the **Shannon/bulk CLR** (the working root canon, the version
+  that actually holds up) and the **gauge-dressed SO(3)/SU(2) CLR** (the frame-sector extension) —
+- **coherence capital** $C = I_\varphi\cdot\rho$ (LT-01), the quantity the CLR ascends,
+- the **diamond-lattice geometry itself** — *not posited but crystallizing* as self-interference
+  walks the dimensional ladder (current honest status: z=4 is **soft-selected / emergence-pending**,
+  §5/§9 of the spine — the migration must say so, not overclaim it),
+- and the constants (α, R₀, …) as fingerprints of the crystallization steps.
+
+You migrate with the **four modes** (METHODOLOGY §2): **Lean where the claim is provable — the goal
+is as much Lean as possible** — a **standalone script/cert** where it is numeric or empirical, and
+an honest **`imported` / `refuted` / `frontier`** label where it is none of those. A claim enters
+the Foundation only when re-verified at its mode and migrated at its *honest* status — usually a
+downgrade from what the source paper claimed. **The ledger is the backlog; you empty it by
+migrating, bottom-up from the primitives.** The errata pass and the migration are two halves of one
+job: stop the drift, then build the honest, machine-checked derivation chain upward.
+
+---
+
 ## 1. Load order (do this, in order, every session)
 
 1. **`STATE.md`** — the live tracker. Current focus, last verified state, **ranked next actions**,
