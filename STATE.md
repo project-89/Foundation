@@ -71,8 +71,11 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
   no-overclaim / math-sound / axiom-clean (critic re-ran `#print axioms` independently). Minor notes
   addressed: the repulsion is robust for all `r>4.63` (not just `r*=6.92`); K_BKT `.assumed` is the
   closest honest NodeKind to IMPORTED.
-- **Grounding:** the 20-node migration DAG + honest statuses + open questions are in
-  **`docs/MIGRATION_PLAN.md`** (citation-verified corpus sweep).
+- **Grounding / indices:** the 20-node migration DAG + honest statuses + open questions are in
+  **`docs/MIGRATION_PLAN.md`**; the **full index of all 189 LT theorems** (title, summary, registry
+  label, migration status) is **`docs/LT_MAP.md`** (auto-extracted from `theorem_registry.yaml`);
+  the noise/annealing band is reviewed in **`docs/LT_1_20_REVIEW.md`**. Migrated so far: 7 LTs
+  (✓/◐) + 1 refuted, of 189.
 
 ## Next actions (ranked)
 
