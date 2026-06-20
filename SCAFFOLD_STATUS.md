@@ -38,6 +38,7 @@ So "proven means proven" is empirically demonstrated end-to-end. `gen_views` + C
 | `Foundation/Rung0_Substrate/Fiedler.lean` | N-CLR-FIEDLER: `Σ_i (g_i − ⟨g⟩) = 0` (structural channel budget-neutral) | **VERIFIED PROVEN** (build green; axioms ⊆ allowlist, no sorry; 2026-06-20) |
 | `Foundation/Rung1_EM_2D/Critical.lean` | `K_BKT = 2/π` IMPORTED label + marginality `π·K_BKT = 2` | **VERIFIED** (builds; `pi_mul_K_BKT` proven, axioms ⊆ allowlist; K_BKT marked imported/assumed; 2026-06-20) |
 | `certs/R0_value/r0_cert.py` | R₀(2/π)=0.30320246 value cert — the 0.2975 erratum guard | **VERIFIED (cert runs, PASS)** — standalone numpy+scipy; matches to 1.7e-9; 2026-06-20 |
+| `certs/alpha_readout/alpha_cert.py` | α read-out `1/α_BKT=137.032` from R₀ (R₀⁴·(π/4)^(1/√e+α/2π), self-consistent) | **VERIFIED (cert runs, PASS)** — reproduces 137.032051 (−28.8 ppm); honest: imported 2/π + selected z=4, 137.036 needs open-coeff VP; 2026-06-20 |
 | `Tools/GenViews.lean` | registry generator + axiom gate | **IMPLEMENTED + RUNS** (interpreted `lake env lean --run`; scans env for `NodeMeta`, `collectAxioms`, gates proven⊆allowlist, emits `generated/registry.yaml`; 2026-06-20) |
 | `ci/check.sh` | runnable gate bundle (build · gen_views · generated-pure · certs) | **NEW, runs** (2026-06-20) |
 | `ci/negative_test.sh` | meta-test: sorry'd proven node ⇒ gate RED | **NEW, demonstrated PASS** (2026-06-20) |

@@ -60,7 +60,9 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
     Dirac/electron-as-vortex-line structure) + the Clifford `{σx,σy}=0`/`σx²=I` (LT-80, the g=2 root)
     — `Rung2_Matter_3D/Dirac.lean`.
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (matches 1.7e-9, ≠0.2975 —
-  the 0.2975 guard); bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`, well at K≈2.72 ≫ 2/π).
+  the 0.2975 guard); bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`, well at K≈2.72 ≫ 2/π); the **α
+  read-out** `1/α_BKT=137.032` from R₀ (`R₀⁴·(π/4)^(1/√e+α/2π)`, the z=4 skeleton ~97%; −28.8 ppm —
+  honest: imported 2/π + selected z=4, the measured 137.036 needs an open-coefficient VP step).
 - **Honest-scope correction (per the verification critic):** the *Lean analytic chain* (Bessel →
   R₀′ → N-CLR-GRAD gradient-flow) is axiom-free; the **repulsion SIGN at 2/π is cert-verified
   (numeric), NOT a kernel theorem** — "axiom-free" applies to the analytic identities feeding it,
