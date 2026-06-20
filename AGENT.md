@@ -79,19 +79,34 @@ job: stop the drift, then build the honest, machine-checked derivation chain upw
    single source of truth; the registry is generated; `proven` is kernel-certified).
 6. **`SCAFFOLD_STATUS.md`** — the honest, compiler-confirmed state of the build (what actually
    compiles vs what is written-but-unverified). Trust this over any prose that sounds finished.
-7. **`generated/registry.yaml`** — the node ledger. (Currently a hand-confirmed placeholder; once
-   `gen_views` is implemented it is generated from the Lean build and is authoritative.)
-8. **Only then**, surface the specific prior work your task needs (see §2). Do **not** pre-load
-   the 200 LT papers; pull the few that are load-bearing for your actual question.
+7. **`generated/registry.yaml`** — the node ledger, now **auto-generated** by `gen_views` from the
+   Lean build (regenerate with `lake env lean --run Tools/GenViews.lean`; it also runs the axiom
+   gate). Authoritative: a `proven` node here has a kernel-certified clean basis.
+8. **Only then**, surface the specific prior work your task needs (see §2) — start from the index
+   docs below, not a blank grep. Do **not** pre-load the 200 LT papers.
 
 *The whole point of this list: you load the spine + the tracker + the method, then surface
 everything else on demand. You do not, and cannot, load the whole corpus — see §2.*
 
-The parent research tree (`../` up to `06_intelligence/coherence_lattice/`) holds the full corpus:
-`research_registry/` (the LT registry, `CURRENT_STATE.md`), `journal/theory/` (the dated
-discovery trail — often the *real* story behind a paper's polished claim), `papers/` (publications
-+ working drafts), `experiments/` and `out/` (scripts + saved run data). These are your
-surface-on-demand sources, not your load-first sources.
+**Your map into the corpus — the foundation's own index docs (consult these BEFORE grepping the
+parent tree):**
+- `docs/LT_MAP.md` — the inventory: every one of the **189 LT theorems** (title, summary, registry
+  label, migration status into `foundation/`).
+- `docs/MIGRATION_STRATEGY.md` — the master plan: each LT classified by import mode
+  (lean / numeric-cert / empirical-script / imported-label / frontier / refuted) into an ordered
+  **Lean queue + buckets**, with the **next-10 ready-now** shortlist. Read this to decide what to do.
+- `docs/OPEN_DERIVATIONS.md` — the honest gap ledger: every cert/label/conditional/frontier sorted by
+  **what it would take** — *kind-A* (a formalization gap, derivable in Lean by interval arithmetic)
+  vs *kind-B* (a physics gap, needs a derivation / dynamic theorem; sometimes refuted).
+- `docs/LT_1_20_REVIEW.md` — a deep read of the **noise / annealing / lattice-fundamentals** band.
+
+**Navigating the old repo (parent corpus, `../` up to `06_intelligence/coherence_lattice/`):**
+`research_registry/theorem_registry.yaml` is the 189 LTs — but its `claim_label`s have **DRIFTED**
+(many `PROVED` overclaim); trust `LT_MAP.md`'s *honest_status*, not the registry tag.
+`research_registry/experiment_registry.yaml` holds **235 `EXP-` entries** = the evidence layer (cite
+per-node when a cert needs its reproduction). `journal/theory/YYYY-MM-DD-*.md` is the dated discovery
+trail — often the *real* story behind a paper's polished claim. `papers/` (publications + drafts),
+`out/`/`experiments/` (saved run data). All surface-on-demand, never load-first.
 
 ---
 
@@ -171,10 +186,10 @@ documented traps here:
 
 - **Lean proofs** (`Foundation/`): real `theorem`s on the mathlib-only spine. A node is `proven`
   only if `#print axioms` shows its basis ⊆ `AXIOM_ALLOWLIST.txt` with no `sorryAx`.
-- **Numeric/empirical certs** (`certs/`, incoming): self-contained scripts a stranger can run
-  with only this repo + a toolchain. **No dependency on the Rust `lattice_engine`** (it is a
-  research instrument, not a verification dependency — where engine-scale compute is genuinely
-  needed, also ship a standalone reproduction).
+- **Numeric/empirical certs** (`certs/` — exists: `R0_value`, `clr_repulsion`, `alpha_readout`):
+  self-contained `numpy+scipy` scripts a stranger runs with only this repo + a toolchain, wired into
+  `ci/check.sh`. **No dependency on the Rust `lattice_engine`** (a research instrument, not a
+  verification dependency — where engine-scale compute is needed, also ship a standalone reproduction).
 - **The spine doc**: when you change a claim, change its *label* and cite the *verified* source.
   If you have not verified it, mark it provisional and say what is unverified.
 - **`SCAFFOLD_STATUS.md`**: keep it honest. If you wrote Lean you have not compiled, it is
@@ -183,19 +198,25 @@ documented traps here:
 
 ---
 
-## 5. Where things stand (pointer, not a snapshot — verify against `SCAFFOLD_STATUS.md`)
+## 5. Where things stand (pointer, not a snapshot — verify against `SCAFFOLD_STATUS.md` + `STATE.md`)
 
-- The Lean scaffold builds green on a real toolchain (Lean v4.31.0-rc1 + mathlib, pinned); a few
-  seed proofs (diamond simplex) are kernel-verified. `gen_views` (registry generator) and CI
-  wiring are **not yet built** — so the anti-drift machine is designed but not yet enforcing.
-  *Until CI enforces it, the discipline in §3 is manual and on you.*
-- The physics frontier: the program derives a rich skeleton on **one imported critical value
-  (2/π)** and a **selected geometry (z=4)** — neither is yet a derived dynamical output. The two
-  keystone open problems are **graph crystallization** (does the lattice emerge from the
-  dynamics?) and **K_BKT/marginality pinning** (why does the vortex pin K at the BKT value?). See
-  `COHERENCE_FIRST_FOUNDATION.md` §5, §8, §9.
-- Open, specced, not-yet-run: `docs/EXP_KBULK_FSS_SPEC.md` (the Rust finite-size-scaling run that
-  closes the empirical half of K_bulk→16/π²).
+- **The anti-drift machine is LIVE.** `gen_views` (`Tools/GenViews.lean`, run *interpreted* via
+  `lake env lean --run` — no native mathlib compile) scans the build for `NodeMeta` nodes, runs
+  `collectAxioms`, and GATES every `proven` node (basis ⊆ allowlist, no `sorryAx`, else red).
+  `bash ci/check.sh` runs all gates; `ci/negative_test.sh` proves a sorry'd proven node turns it
+  red. `generated/registry.yaml` is now **auto-generated**. Remaining: host CI on a GitHub remote
+  (until then the §3 discipline is enforced locally but self-reported off-CI).
+- **Migrated, kernel-certified, no axiom (Rung 0–2):** primitives → capital (LT-01 algebra) → von
+  Mises Bessel `R₀`/`R₀′` (built from scratch) → CLR gradient-flow (N-CLR-GRAD) → Fiedler →
+  `K_BKT=2/π` (imported) → Dirac sector (chiral grading LT-89 + g=2 Clifford LT-80). Plus certs:
+  `R₀(2/π)=0.30320246`, the bulk-CLR repulsion, the α read-out (1/α_BKT=137.032). ~12 gated nodes.
+- **The whole corpus is mapped + triaged** — see the index docs above (§1). The next-10 Lean queue
+  is ready (LT-02 Lyapunov, LT-18 Gibbs monotonicity, …); the flagship *cert→derived* task is the
+  `R₀(2/π)` interval-arithmetic bound (`OPEN_DERIVATIONS.md`).
+- The physics frontier is unchanged: the skeleton rests on **one imported critical value (2/π)** +
+  a **selected geometry (z=4)**; the two keystones — **graph crystallization** and **K_BKT pinning**
+  — are open (`OPEN_DERIVATIONS.md` + `COHERENCE_FIRST_FOUNDATION.md` §5,§8,§9). Open, specced,
+  not-yet-run: `docs/EXP_KBULK_FSS_SPEC.md` (the FSS run closing the empirical half of K_bulk→16/π²).
 
 ---
 

@@ -4,7 +4,7 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-20
-- **Updated by:** Claude (Opus 4.8) — Rung-0/1 substrate migrated; the anti-drift machine (gen_views + CI) is LIVE
+- **Updated by:** Claude (Opus 4.8) — Rung-0/1/2 migrated; gen_views+CI LIVE; full corpus mapped/triaged (LT_MAP, MIGRATION_STRATEGY, OPEN_DERIVATIONS)
 
 ---
 

@@ -21,6 +21,7 @@ git diff --exit-code generated/registry.yaml \
 echo "== Gate 4: numeric/empirical certs (standalone; no engine dependency) =="
 python3 certs/R0_value/r0_cert.py
 python3 certs/clr_repulsion/repel_cert.py
+python3 certs/alpha_readout/alpha_cert.py
 
 echo ""
 echo "ALL GATES PASS ✓"
