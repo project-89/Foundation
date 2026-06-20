@@ -23,7 +23,8 @@ numeric/empirical; honest **labels** for imported/refuted/frontier.
 | Bessel `R₀=I₁/I₀`, `d/dK log I₀ = R₀` | 0 | lean | **proven** | ✅ **DONE, NO AXIOM** (`Rung0_Substrate/Bessel.lean`: I₀,I₁ via von Mises integral, I₀′=I₁ by diff-under-integral; axioms ⊆ allowlist) |
 | N-CLR-GRAD — bulk Shannon CLR **is** `−∇_K V` | 0 | lean | **proven** | ✅ **DONE** (`Rung0_Substrate/CLR.lean`: `clrDrift = −∇_K V`, axioms ⊆ allowlist; built on the Bessel identity, no axiom in the chain) |
 | N-CLR-FIEDLER — Fiedler channel `Σ S_ij = 0` | 1 | lean | proven | ⏳ (vector-space identity) |
-| N-CLR-REPEL — bulk CLR **repels** from `2/π` | 1 | cert | **proven (cert)** | ✅ **DONE (cert)** `certs/clr_repulsion/repel_cert.py` — reproduces `d K̇/dK = +0.143 > 0` at 2/π, bulk well at K≈2.72; validates `R₀′` to 1.4e-9. Lean `R₀′` closed-form = next (IBP for `I₁′=I₀−I₁/K`) |
+| Bessel `R₀′ = 1−R₀²−R₀/K` | 0 | lean | **proven** | ✅ **DONE, NO AXIOM** (`Rung0_Substrate/BesselDeriv.lean`: `I₁′=I₀−I₁/K` via integration-by-parts, then quotient rule; axioms ⊆ allowlist) |
+| N-CLR-REPEL — bulk CLR **repels** from `2/π` | 1 | cert + lean | **proven** | ✅ **DONE** — cert `certs/clr_repulsion/repel_cert.py` (`d K̇/dK = +0.143 > 0` at 2/π); the analytic `R₀′` it relies on is now Lean-proven (above). The *value* at the transcendental `2/π` stays cert (interval arithmetic). |
 | N-CAP-DEF — `C = I_φ·ρ` | 0 | lean | definition | ✅ **DONE** (`Rung0_Substrate/Capital.lean`) |
 | N-CAP-BOTHREQ — `I_φ=0 ∨ ρ=0 ⇒ C=0` | 0 | lean | **proven** | ✅ **DONE** (`capital_both_required`, axioms ⊆ allowlist) |
 | N-CAP-PRODRULE — `dC/dt = I_φ'·ρ + I_φ·ρ'` | 0 | lean | **proven** | ✅ **DONE** (`capital_deriv`, `deriv_mul`) |
@@ -55,9 +56,9 @@ numeric/empirical; honest **labels** for imported/refuted/frontier.
 ## Open questions for the human (from the grounding synthesis)
 1. **Bessel API gap — RESOLVED 2026-06-20 by building it, not axiomatizing.** `Rung0_Substrate/Bessel.lean`
    defines `I₀,I₁` by the von Mises integral and proves `d/dK log I₀ = R₀` (kernel-certified, no
-   axiom). Remaining companion for N-CLR-REPEL: `R₀′ = 1 − R₀² − R₀/K` (needs `I₁′` / the recurrence
-   — a follow-on, same integral method). The "axiomatize" default was rejected per the program's
-   prove-don't-axiom ethos.
+   axiom). **The companion `R₀′ = 1 − R₀² − R₀/K` is also now proven** (`BesselDeriv.lean`: `I₁′=I₀−I₁/K`
+   via integration-by-parts, then quotient rule; no axiom). The "axiomatize" default was rejected per
+   the program's prove-don't-axiom ethos — the whole Bessel→CLR→repulsion chain is axiom-free.
 2. **Theorem L / LaSalle** — N-THM-L and N-LT01-ASCENT are proven-on-paper but Lean-gated on
    LaSalle not being in mathlib. Gate as `frontier` now, or invest in a mathlib LaSalle PR?
 3. **A1–A10 encoding** — as explicit hypotheses on the ascent theorem, or a `legality` structure?

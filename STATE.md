@@ -73,11 +73,11 @@ physics frontier (the K_bulk FSS run) while the errata get propagated into the s
 1. **P0 — Migration (Lean-max), IN PROGRESS.** First Rung-0 lap **DONE**: the two primitives +
    the LT-01 **capital algebra** are kernel-certified (see Last verified state). The grounded
    20-node plan + dependency order + open questions live in **`docs/MIGRATION_PLAN.md`** — work it
-   bottom-up. **DONE:** primitives · capital algebra · Bessel (`d/dK log I₀=R₀`, from scratch) ·
-   **N-CLR-GRAD** (`clrDrift = −∇_K V`) — all proven, no axiom. **Next:** `R₀′=1−R₀²−R₀/K` (Bessel
-   follow-on, IBP) for the Lean R₀′ · **N-CLR-REPEL repulsion DONE (cert)** · **N-CLR-FIEDLER** (`Σ S_ij=0`) · the
-   **R₀(2/π)=0.30320246 cert** (the 0.2975 CI guard) · **imported label** `K_BKT=2/π` ·
-   **N-LT82-ZBOUND** (`z≥4`).
+   bottom-up. **DONE (all proven, no axiom):** primitives · capital algebra · Bessel `R₀` & `R₀′`
+   (from scratch, diff-under-integral + IBP) · **N-CLR-GRAD** (`clrDrift = −∇_K V`) · **N-CLR-REPEL**
+   (cert + the now-proven `R₀′`). **Next:** **N-CLR-FIEDLER** (`Σ S_ij=0`) · the **R₀(2/π)=0.30320246
+   cert** (the 0.2975 CI guard) · **imported label** `K_BKT=2/π` · **N-LT82-ZBOUND** (`z≥4`) · then
+   `gen_views`+CI (P0 #2) to start enforcing all of this.
    Frontier/deferred: **Theorem L** (gated on LaSalle→mathlib), **N-LT01-ASCENT** (conditional on
    A1–A10), **Conjecture S** (the never-run crystallization experiment). The gauge-dressed CLR
    (Rung 3) is mixed: geometric lemmas Lean-able, but its "preserves α" claim is ASSERTED/deferred
@@ -149,8 +149,12 @@ The "4 named errata" pass ran; the real picture was more nuanced than recorded. 
   numpy+scipy, no engine dep — establishes `foundation/certs/`): reproduces `d K̇/dK=+0.143>0` at
   K_BKT=2/π, bulk well at K≈2.72 ≫ 2/π → the bulk Shannon CLR REPELS from 2/π, confirming 2/π is
   IMPORTED not a dynamical output (the numeric twin of LT-214-refuted + N-CLR-GRAD). The cert also
-  validates the `R₀′ = 1−R₀²−R₀/K` closed form to 1.4e-9, so the **Lean R₀′ target is de-risked**;
-  it needs an integration-by-parts development (`I₁′=I₀−I₁/K`) — the next Lean lap.
+  validates the `R₀′ = 1−R₀²−R₀/K` closed form to 1.4e-9.
+- **Lean R₀′ now PROVEN, no axiom (2026-06-20).** `Rung0_Substrate/BesselDeriv.lean`: `I₁′=I₀−I₁/K`
+  proven by **integration-by-parts** (`∫ e·sin²θ = (1/K)∫ e·cosθ`, boundary vanishes since
+  `sin 0=sin π=0`), then `R₀′=1−R₀²−R₀/K` by the quotient rule. `#print axioms` ⊆ allowlist, no
+  `sorryAx`. **The entire Bessel→CLR→repulsion chain is now axiom-free** (primitives · capital ·
+  `R₀` · `R₀′` · N-CLR-GRAD all proven; N-CLR-REPEL = those + the interval-value cert).
 - **Remaining (deferred to author/user — see Next actions #4):** `clr_bkt_soc` body reframe;
   corpus-wide "zero free parameters" in ~8 papers; the z=4-selection "PROVED" labels.
 

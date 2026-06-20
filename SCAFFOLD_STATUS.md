@@ -31,6 +31,7 @@ So "proven means proven" is empirically demonstrated end-to-end. `gen_views` + C
 | `Foundation/Rung0_Substrate/Primitives.lean` | the 2 primitives (oscillator, coupling) | **VERIFIED** (builds; 2026-06-20) |
 | `Foundation/Rung0_Substrate/Capital.lean` | LT-01 capital def + 3 proven theorems (both-required, product-rule, saturation) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `Foundation/Rung0_Substrate/Bessel.lean` | von Mises I₀/I₁/R₀ + `d/dK log I₀ = R₀` (built from scratch, no axiom; diff-under-integral) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
+| `Foundation/Rung0_Substrate/BesselDeriv.lean` | von Mises `R₀′ = 1 − R₀² − R₀/K` (recurrence `I₁′=I₀−I₁/K` via integration-by-parts; built from scratch, no axiom) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `Foundation/Rung0_Substrate/CLR.lean` | N-CLR-GRAD: bulk Shannon CLR drift = `−∇_K V` (gradient flow, on the Bessel identity) | **VERIFIED PROVEN** (build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; 2026-06-20) |
 | `certs/clr_repulsion/repel_cert.py` | N-CLR-REPEL numeric cert: bulk CLR repels from 2/π (`d K̇/dK=+0.143>0`); validates R₀′ to 1.4e-9 | **VERIFIED (cert runs, PASS)** — standalone numpy+scipy, no engine dep; 2026-06-20 |
 | `Tools/GenViews.lean` | registry generator | **STUB** (algorithm spec'd, not implemented) |

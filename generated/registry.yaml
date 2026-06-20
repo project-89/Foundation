@@ -54,6 +54,12 @@ nodes:
     status: VERIFIED
     axiom_basis: [propext, Classical.choice, Quot.sound]
     title: "von Mises Bessel-ratio identity d/dK log I₀(K) = R₀(K) = I₁/I₀ (CLR gradient flow; I₀,I₁ defined by the integral, I₀′=I₁ by differentiation-under-the-integral — NO axiom)"
+  - decl: Foundation.Bessel.hasDerivAt_R0
+    rung: 0
+    kind: proven
+    status: VERIFIED
+    axiom_basis: [propext, Classical.choice, Quot.sound]
+    title: "von Mises order-parameter derivative R₀′(K)=1−R₀²−R₀/K (recurrence I₁′=I₀−I₁/K via integration-by-parts; companion for N-CLR-REPEL — NO axiom)"
   - decl: Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential
     rung: 0
     kind: proven
