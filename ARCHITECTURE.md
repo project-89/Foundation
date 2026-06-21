@@ -141,6 +141,7 @@ foundation/
     Rung4_Gravity_DynK/      K as dynamical field, metric, G
     Frontier/                Conjecture S, A_K=∇_K C reduction, l=1, the open keystones
     Certificates/            numeric certs (α, G, g) — interval arithmetic
+  papers/                    RungN_* — migrated PUBLIC exposition, node-cited, gated on proof (§5)
   generated/                 AUTO-GENERATED, do not edit:
     registry.yaml            ← regenerated from the Lean build (replaces the drifted one)
     dependency_graph.dot     ← the DAG
@@ -158,14 +159,37 @@ build breaks.
 
 ---
 
-## 5. Paper / research reorganization — driven BY the DAG
+## 5. Papers: the public exposition layer (migrated rung-native, gated on proof)
 
-Decision: **sort papers after the DAG exists, using it as the key.** Each paper declares the
-foundation node IDs it establishes / depends on; `generated/paper_map.md` is produced from
-that. So the sort is not a second invented scheme that the DAG would later override — the DAG
-*is* the index. A paper that establishes LT-34 files under Rung 1; the α paper files under
-Rung 2 and points at its numeric certificate. Orphan papers (claiming nodes that don't exist)
-and orphan nodes (no paper) both become reports the build emits.
+**Revised 2026-06-20 — the Foundation is the intended PUBLIC repository.** The parent corpus
+stays private (messy, huge, commercially sensitive). So the Foundation must carry not only the
+machine-checked spine but the **human-readable exposition** — otherwise the public sees only
+proofs and certs. Papers therefore DO live in the Foundation, but **migrated, not raw-imported**,
+under the same anti-drift discipline as every other node:
+
+- **Rung-native, not LT-native.** One clean paper per rung (mirroring the module tree), under
+  `foundation/papers/RungN_*/`. ~5 honest papers consolidate the ~200 messy LTs + their drafts —
+  a *reduction* in surface area, not an expansion.
+- **Gated on proof (this keeps the Lean work primary).** A rung paper is written only when its
+  Lean/cert spine is substantial. It narrates the proven chain and **cites the node/cert IDs
+  backing each claim**, and states the open frontiers honestly. You cannot write the paper before
+  the proofs exist — so the exposition layer can never preempt the verification layer.
+- **Mined, not imported.** The old papers are a *quarry*: pull the surviving physical intuition,
+  figures, worked numbers, and still-valid derivation prose; drop the overclaims and the references
+  to private/messy code. The migrated paper is rewritten to honest standard — every claim
+  status-labeled (proven / empirical / imported / frontier) — and is usually *shorter* than the draft.
+- **Foundation = source of truth.** Once a paper is canonical here, the private draft is
+  archived/superseded — never two diverging copies.
+- **Two layers, one repo.** Spine = Lean + standalone certs (independently checkable; §3a holds).
+  Exposition = these papers, *grounded in* the spine. The papers are documentation backed by the
+  checkable nodes, NOT a verification dependency.
+- **Public/private boundary.** Commercial applications, the Rust engine, and unvalidated frontier
+  stay private by default; crossing into the Foundation is an explicit, validated act. The
+  Foundation is a *curated* public subset, not a mirror.
+
+`generated/paper_map.md` is still auto-generated from the nodes' `paper` fields (papers ↔ nodes ↔
+rungs), flagging orphan papers (claim a node that doesn't exist) and orphan nodes (no paper). The
+DAG remains the index.
 
 ---
 

@@ -168,6 +168,14 @@ geometries in flight.
   AGENT §0.5 + VISION wording reconciled. **Keystone work runs as PRE-REGISTRATION** — observable +
   verdict fixed blind before data, with adversarial verification substituting for human blind-approval
   (`EXP_Z4_EMERGENCE_SPEC.md` is the first). Memory: `feedback_foundation_is_rigorous_rederivation_2026_06_20`.
+- **Foundation = the intended PUBLIC repository (2026-06-20, user).** Parent corpus stays private
+  (messy / huge / commercial). Papers DO migrate in — but **rung-native** (one paper per rung, not
+  per-LT), **gated on proof** (written only when the Lean/cert spine is substantial → exposition can
+  never preempt verification), **mined not raw-imported** (rewritten to honest standard, claim-status
+  labeled, node-cited), **Foundation = source of truth** (private draft archived/superseded). Old
+  papers are a quarry; user not attached to them. ARCHITECTURE §5 rewritten + `papers/` added to §4.
+  **Lean-first / papers-deferred until rungs mature** — write rung papers as public-grade checkpoints
+  when a rung ripens; do NOT open a parallel paper track that distracts from the core Lean work.
 - **Mathlib-only Lean spine** (no PhysLean hard dep — version clash; copy the idiom). Certs run
   outside Lean. **Rust is a research instrument, never a verification dependency.**
 - **Four validation modes** (Lean / numeric cert / reproduced run / imported label) — most of the
