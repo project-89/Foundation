@@ -4,7 +4,7 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-20
-- **Updated by:** Claude (Opus 4.8) — z=4 keystone reframed STRUCTURAL; **Bravais floor `z≥d+1`/`z≥4` + SATURATION (z=d+1 achievable; diamond tetrahedron spans ℝ³) LANDED in Lean — 16 gated nodes** (z=4 certified as exact-minimum AND realized); mission reframed rigorous-re-derivation (AGENT §0.5 + VISION reconciled)
+- **Updated by:** Claude (Opus 4.8) — Rung-2 z=4 ladder: **Bravais floor+saturation + CODIM-2 core (point→line→surface) LANDED in Lean — 20 gated nodes**; codim-2 GLOBAL manifold = mathlib gap (FRONTIER); Foundation = intended PUBLIC repo (papers migrate in rung-native/gated-on-proof); mission = rigorous re-derivation
 
 ---
 
@@ -47,12 +47,12 @@ geometries in flight.
 
 - **The anti-drift machine is LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`,
   runs `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx` →
-  else exit 1), emits `generated/registry.yaml` (16 nodes). Runs interpreted (`lake env lean
+  else exit 1), emits `generated/registry.yaml` (20 nodes). Runs interpreted (`lake env lean
   --run`, no native mathlib compile). **Negative test PROVEN:** a sorry'd `proven` node →
   `GATE FAIL … axioms = [sorryAx]`, exit 1. `bash ci/check.sh` runs all gates. Not yet on GitHub
   Actions (no remote — Next #1).
 - **Rung-0/1/2 substrate migrated, kernel-certified, NO axiom** (each `#print axioms` =
-  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 16 nodes in the gated registry) — the
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 20 nodes in the gated registry) — the
   chain from the two primitives:
   - **Primitives** (oscillator φ∈S¹+a≥0, coupling K≥0) — `Rung0_Substrate/Primitives.lean`.
   - **Capital (LT-01)** `C=I_φ·ρ` def + both-required + product-rule + saturation — `Capital.lean`.
@@ -74,6 +74,13 @@ geometries in flight.
     (the (1,1,1)… tetrahedron spans ℝ³, via explicit `eᵢ=−¼(…)` combos). **So z=4 is kernel-certified as BOTH
     the exact minimum (z≥4) AND realized by the diamond (z=4); only the *dynamical selection* of the minimum
     stays FRONTIER (the open complexity free energy).**
+  - **Codim-2 nodal theorem core (Rung 2, NEW 2026-06-20, 4 nodes)** — `Rung2_Matter_3D/CodimTwo.lean`.
+    `codim_two_kernel`: a submersive ℂ-valued constraint (the structure factor's differential at a regular
+    zero) has kernel/tangent dim **d−2** (rank-nullity + `finrank_ℝ ℂ = 2`) — *why band touchings are
+    codim-2*. + the ladder `codim_two_dirac_points`/`_nodal_line`/`_nodal_surface` (d=2→0 POINTS, d=3→1 LINE,
+    d=4→2 SURFACE — honeycomb-points → diamond-lines, the necessity half of the 2D→3D promotion). **GLOBAL
+    `(d−2)`-MANIFOLD statement = MATHLIB GAP (FRONTIER/upstream):** regular-value theorem unformalized + no
+    `Submanifold`/codim notion (local IFT core exists at `HasStrictFDerivAt.implicitToOpenPartialHomeomorph`).
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (matches 1.7e-9, ≠0.2975 —
   the 0.2975 guard); bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`, well at K≈2.72 ≫ 2/π); the **α
   read-out** `1/α_BKT=137.032` from R₀ (`R₀⁴·(π/4)^(1/√e+α/2π)`, the z=4 skeleton ~97%; −28.8 ppm —
@@ -106,9 +113,14 @@ geometries in flight.
    (z=d+1 achievable + the diamond tetrahedron spans ℝ³) PROVEN in Lean — 4 kernel-clean nodes**
    (`Rung2_Matter_3D/BravaisBound.lean`: `bravais_rank_bound`, `diamond_z_ge_four`, `bravais_bound_tight`,
    `diamond_tetrahedron_spans`). **z=4 is now certified as the EXACT minimum AND realized by the diamond.**
-   **NEXT clean Lean derivation:** codim-2 nodal manifold dim = d−2 (LT-85 Thm 4.1; the honeycomb
-   Dirac-*points* → diamond nodal-*lines*, point→line→surface). The SELECTION of z = *exactly* d+1 stays
-   FRONTIER = the open complexity free energy `F = E − T·S_complexity` (LT-82/85 OP2). The
+   **DONE this session too: CODIM-2 CORE** (`Rung2_Matter_3D/CodimTwo.lean`, 4 nodes — `codim_two_kernel`
+   + the point/line/surface ladder; the honeycomb-points → diamond-lines necessity, the 2D→3D forcing
+   half). GLOBAL `(d−2)`-manifold = MATHLIB GAP (FRONTIER, regular-value theorem unformalized). The
+   SELECTION of z = *exactly* d+1 stays FRONTIER = the open complexity free energy `F = E − T·S_complexity`
+   (LT-82/85 OP2). **NEXT clean Lean options:** simplex-equiangularity (`δᵢ·δⱼ=−1/(d+1)`, general-d, quick) ·
+   the **rung-monotonicity gate** in gen_views (makes the rung structure Lean-ENFORCED not honor-system —
+   ARCHITECTURE §4 currently overstates "cross-rung leak fails to compile") · registry-drift fixes
+   (LT-80/89 HYPOTHESIS→proven) · or open **Rung 3** (SO(3)/strong, green-field). The
    dimensional-reduction promotion (diamond = 3 stacked (111) honeycombs, LT-82/85 OP4/5) is the
    candidate route to make z=4 *forced* not selected. **Registry drift to fix:** LT-80/LT-89 tagged
    HYPOTHESIS despite 8/8 PASS (chiral grading is PROVEN in our Lean); "LT-81" collides (2D-honeycomb
