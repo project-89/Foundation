@@ -4,7 +4,7 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-20
-- **Updated by:** Claude (Opus 4.8) — z=4 keystone reframed STRUCTURAL (capital cert degenerated on bipartite); **Bravais rank bound `z≥d+1` + diamond floor `z≥4` LANDED in Lean — 14 gated nodes**; mission reframed rigorous-re-derivation (AGENT §0.5 + VISION reconciled)
+- **Updated by:** Claude (Opus 4.8) — z=4 keystone reframed STRUCTURAL; **Bravais floor `z≥d+1`/`z≥4` + SATURATION (z=d+1 achievable; diamond tetrahedron spans ℝ³) LANDED in Lean — 16 gated nodes** (z=4 certified as exact-minimum AND realized); mission reframed rigorous-re-derivation (AGENT §0.5 + VISION reconciled)
 
 ---
 
@@ -47,12 +47,12 @@ geometries in flight.
 
 - **The anti-drift machine is LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`,
   runs `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx` →
-  else exit 1), emits `generated/registry.yaml` (14 nodes). Runs interpreted (`lake env lean
+  else exit 1), emits `generated/registry.yaml` (16 nodes). Runs interpreted (`lake env lean
   --run`, no native mathlib compile). **Negative test PROVEN:** a sorry'd `proven` node →
   `GATE FAIL … axioms = [sorryAx]`, exit 1. `bash ci/check.sh` runs all gates. Not yet on GitHub
   Actions (no remote — Next #1).
 - **Rung-0/1/2 substrate migrated, kernel-certified, NO axiom** (each `#print axioms` =
-  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 14 nodes in the gated registry) — the
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 16 nodes in the gated registry) — the
   chain from the two primitives:
   - **Primitives** (oscillator φ∈S¹+a≥0, coupling K≥0) — `Rung0_Substrate/Primitives.lean`.
   - **Capital (LT-01)** `C=I_φ·ρ` def + both-required + product-rule + saturation — `Capital.lean`.
@@ -67,10 +67,13 @@ geometries in flight.
   - **Dirac sector (Rung 2)** — chiral grading `{Γ,H}=0` (LT-89, particle-hole symmetry, the
     Dirac/electron-as-vortex-line structure) + the Clifford `{σx,σy}=0`/`σx²=I` (LT-80, the g=2 root)
     — `Rung2_Matter_3D/Dirac.lean`.
-  - **Bravais rank bound (Rung 2, NEW 2026-06-20)** — `z ≥ d+1` for a bipartite 2-site lattice whose
-    NN bonds span ℝ^d (LT-85 Thm 2.1, via `finrank_vectorSpan_range_add_one_le`), + the d=3 floor
-    `z ≥ 4` (LT-82 Thm 3.1) — `bravais_rank_bound` + `diamond_z_ge_four`, `Rung2_Matter_3D/BravaisBound.lean`.
-    **Kernel-certified FLOOR under z=4 (proves z can't be < 4; NOT z = exactly 4 — that selection stays FRONTIER).**
+  - **Bravais rank bound + saturation (Rung 2, NEW 2026-06-20, 4 nodes)** — `Rung2_Matter_3D/BravaisBound.lean`.
+    FLOOR: `z ≥ d+1` for a bipartite 2-site lattice whose NN bonds span ℝ^d (`bravais_rank_bound`, LT-85
+    Thm 2.1, via `finrank_vectorSpan_range_add_one_le`) + d=3 `z ≥ 4` (`diamond_z_ge_four`, LT-82 Thm 3.1).
+    SATURATION: `bravais_bound_tight` (∃ d+1 vectors spanning ℝ^d, the corner simplex) + `diamond_tetrahedron_spans`
+    (the (1,1,1)… tetrahedron spans ℝ³, via explicit `eᵢ=−¼(…)` combos). **So z=4 is kernel-certified as BOTH
+    the exact minimum (z≥4) AND realized by the diamond (z=4); only the *dynamical selection* of the minimum
+    stays FRONTIER (the open complexity free energy).**
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (matches 1.7e-9, ≠0.2975 —
   the 0.2975 guard); bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`, well at K≈2.72 ≫ 2/π); the **α
   read-out** `1/α_BKT=137.032` from R₀ (`R₀⁴·(π/4)^(1/√e+α/2π)`, the z=4 skeleton ~97%; −28.8 ppm —
@@ -99,11 +102,12 @@ geometries in flight.
    so `ρ=C=0` across the whole (bipartite) candidate set — `certs/z4_capital/z4_capital_cert.py` runs
    and honestly reports `EXPERIMENT BLOCKED` (max C/N=2.3e-15). Pivoted to the **structural ladder**
    (honeycomb z=3 → diamond z=4 = the z=d+1 *simplex* family; full LT trail in `EXP_Z4_EMERGENCE_SPEC.md`
-   SOURCING RESULT). **DONE this session: the FLOOR `z ≥ d+1` (LT-85 Thm 2.1) + diamond `z ≥ 4`
-   (LT-82 Thm 3.1) PROVEN in Lean** (`Rung2_Matter_3D/BravaisBound.lean`, kernel-clean). **NEXT clean
-   Lean derivations (in order):** (a) simplex **saturation** — the tetrahedron (`Diamond.lean` δ) spans
-   ℝ³ ⇒ z=4 is *achieved* (`vectorSpan = ⊤`; det of 3 NN-differences = −16 ≠ 0); (b) codim-2 nodal
-   manifold dim = d−2 (LT-85 Thm 4.1; point→line→surface); (c) the SELECTION of z = *exactly* d+1 stays
+   SOURCING RESULT). **DONE this session: the FLOOR (`z≥d+1`/`z≥4`, LT-85 Thm 2.1 / LT-82 Thm 3.1) **AND SATURATION**
+   (z=d+1 achievable + the diamond tetrahedron spans ℝ³) PROVEN in Lean — 4 kernel-clean nodes**
+   (`Rung2_Matter_3D/BravaisBound.lean`: `bravais_rank_bound`, `diamond_z_ge_four`, `bravais_bound_tight`,
+   `diamond_tetrahedron_spans`). **z=4 is now certified as the EXACT minimum AND realized by the diamond.**
+   **NEXT clean Lean derivation:** codim-2 nodal manifold dim = d−2 (LT-85 Thm 4.1; the honeycomb
+   Dirac-*points* → diamond nodal-*lines*, point→line→surface). The SELECTION of z = *exactly* d+1 stays
    FRONTIER = the open complexity free energy `F = E − T·S_complexity` (LT-82/85 OP2). The
    dimensional-reduction promotion (diamond = 3 stacked (111) honeycombs, LT-82/85 OP4/5) is the
    candidate route to make z=4 *forced* not selected. **Registry drift to fix:** LT-80/LT-89 tagged
