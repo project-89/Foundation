@@ -113,9 +113,25 @@ geometries in flight.
   **`docs/LT_MAP.md`** (all 189, title/summary/label/status). The **open-gap ledger** is
   **`docs/OPEN_DERIVATIONS.md`** — every cert/label/conditional/frontier sorted by what it would take
   (kind-A formalization gap vs kind-B physics gap). Also `docs/MIGRATION_PLAN.md` (Rung-0 DAG) and
-  `docs/LT_1_20_REVIEW.md`. Migrated: 7 LTs (✓/◐) + 1 refuted, of 189.
+  `docs/LT_1_20_REVIEW.md`. Migrated: ~8 LTs (✓/◐) + 1 refuted, of 189 — **LT-82 deepened + LT-85
+  added this session** (Bravais `z≥d+1` floor + saturation, codim-2 core, simplex-equiangularity;
+  **+10 Rung-2 nodes, registry 12→22**). **⚠ LT_MAP.md migration-status column NOT yet updated for
+  LT-82/85 — a roadmap follow-up for the next agent.**
 
 ## Next actions (ranked)
+
+**▶ TOP PICKS for the next agent (2026-06-20 close):** (1) **registry-drift fixes** — LT-80/89
+HYPOTHESIS→proven (chiral grading IS proven in our Lean), "LT-81" collision (2D-honeycomb selection
+paper unregistered) — quick honesty win [item 6d] · (2) **LaSalle → mathlib** [item 7] — the
+HIGH-VALUE patch: unlocks the ascent law Theorem L (the program's CENTRAL law `dC/dt≥0→PLMs`);
+deliberate sub-project, NEVER axiomatize · (3) **R₀(2/π) interval bound** [item 1, P1 flagship] ·
+(4) **CI-on-remote** [item 2, P0] · (5) **migrate-rung LT queue** (LT-02/LT-18…) [item 3] · (6) open
+**Rung 3** (SO(3)/strong, green-field). **z=4 structural ladder (Bravais floor+saturation, codim-2
+core, simplex-equiangularity) + the RUNG-MONOTONICITY gate = DONE this session — see "Last verified
+state" above. Item 0 below is now HISTORICAL** (its "NEXT options" wording is stale: simplex + the
+rung gate are DONE; the §4-overstates note is obsolete — §4 was corrected). Only the z=4 *dynamical*
+keystones remain FRONTIER: the complexity free energy `F=E−T·S_complexity` (selection), K_BKT pinning,
+and the codim-2 global manifold (mathlib gap).
 
 0. **P0 — ACTIVE — z=4 keystone, the mission's primary derivation target. Reframed STRUCTURAL this
    session.** The variational route (does native capital maximize at z=4?) **degenerated**: the canon
