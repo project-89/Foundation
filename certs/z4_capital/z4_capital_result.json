@@ -1,0 +1,146 @@
+{
+  "params": {
+    "seeds": 4,
+    "steps": 12000,
+    "noise": 0.2,
+    "r": 6.0,
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/certs/z4_capital/z4_capital_result.json"
+  },
+  "lattices": {
+    "diamond": {
+      "z": 4,
+      "N": 216,
+      "n_bonds": 432,
+      "I_phi": [
+        0.9997237476685459,
+        9.559679247407177e-06
+      ],
+      "K_bar": [
+        0.020098309562124713,
+        7.654368011623819e-08
+      ],
+      "B_fb": [
+        1.1496359419993496e-13,
+        2.0673712130587854e-15
+      ],
+      "NPD": [
+        0.0,
+        0.0
+      ],
+      "rho": [
+        4.941425422230168e-13,
+        8.88634417278042e-15
+      ],
+      "C": [
+        4.940060292376258e-13,
+        8.883681874535387e-15
+      ],
+      "C_per_site": [
+        2.2870649501741935e-15,
+        4.112815682655272e-17
+      ],
+      "mean_K_alive": [
+        2.1706174327099443,
+        8.266717452826639e-06
+      ],
+      "frac_alive": [
+        1.0,
+        0.0
+      ]
+    },
+    "sc": {
+      "z": 6,
+      "N": 216,
+      "n_bonds": 648,
+      "I_phi": [
+        0.9717628539824281,
+        0.0006345323583821609
+      ],
+      "K_bar": [
+        0.024042156424418853,
+        8.835967742631208e-07
+      ],
+      "B_fb": [
+        9.600653605446041e-14,
+        1.3423487087819982e-15
+      ],
+      "NPD": [
+        0.0,
+        0.0
+      ],
+      "rho": [
+        4.936356279442258e-13,
+        6.8940406062391555e-15
+      ],
+      "C": [
+        4.796954341054872e-13,
+        6.6100211018041966e-15
+      ],
+      "C_per_site": [
+        2.220812194932811e-15,
+        3.060194954538986e-17
+      ],
+      "mean_K_alive": [
+        1.731035262558537,
+        6.361896774715719e-05
+      ],
+      "frac_alive": [
+        1.0,
+        0.0
+      ]
+    },
+    "bcc": {
+      "z": 8,
+      "N": 250,
+      "n_bonds": 1000,
+      "I_phi": [
+        0.9501468263585713,
+        0.0005033808761030948
+      ],
+      "K_bar": [
+        0.02141025090565451,
+        1.0002227800254764e-06
+      ],
+      "B_fb": [
+        9.303668946358812e-14,
+        1.0619908546843355e-15
+      ],
+      "NPD": [
+        0.0,
+        0.0
+      ],
+      "rho": [
+        4.930542830766278e-13,
+        5.637487978282789e-15
+      ],
+      "C": [
+        4.684714251484285e-13,
+        5.137594255023939e-15
+      ],
+      "C_per_site": [
+        1.873885700593714e-15,
+        2.0550377020095746e-17
+      ],
+      "mean_K_alive": [
+        1.3381406816036259,
+        6.251392375162446e-05
+      ],
+      "frac_alive": [
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "order_I_phi_low_to_high": [
+    "bcc",
+    "sc",
+    "diamond"
+  ],
+  "order_C_per_site_low_to_high": [
+    "bcc",
+    "sc",
+    "diamond"
+  ],
+  "reversal": false,
+  "verdict": "DEGENERATE / EXPERIMENT BLOCKED: rho=C~0 for ALL lattices (max C/N=2.29e-15, max B_fb=1.15e-13). Cause: B_fb=1-mu_2 vanishes on BIPARTITE graphs (the random walk's -1 eigenvalue gives mu_2=1 => B_fb=0), and the whole candidate set is bipartite (Dirac requirement); NPD=0 additionally because full sync leaves no nested PLM structure. The full-capital comparison CANNOT run until (a) B_fb is redefined to not vanish on bipartite Dirac lattices (e.g. lazy walk P=(I+D^-1 W)/2, or SLEM excluding the -1 mode) AND (b) the regime yields partial order (NPD>0). Only the raw I_phi ranking above is a valid signal from this run."
+}

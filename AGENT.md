@@ -30,9 +30,14 @@ machine is complete, *you* are the gate. Act like it.
 
 ---
 
-## 0.5 The mission: migrate the corpus INTO the foundation — slowly, one claim at a time
+## 0.5 The mission: re-derive the program from the primitives — rigorously, one claim at a time, closing the gaps
 
-The point of this program is **consolidation, not new derivation.** The parent corpus (~200 LT
+The point of this program is **rigorous re-derivation — not *mere* consolidation.** We are
+restarting the program with enough rigor that the **full chain from the primitives actually
+exists**, closing the gaps in the derivation rather than only cataloguing them. The honest
+migration of the parent corpus is the **method, not the ceiling**: it exposes — unforgeably —
+exactly which links are real and which are broken, the precondition for actually *closing* the
+broken ones (what five years of unenforced generative work never had). The parent corpus (~200 LT
 theorems plus a vast unnumbered hinterland of papers, scripts, and journals) is brilliant but
 partly unreliable — five years of fast generative work with nothing forcing the bookkeeping
 honest. The Foundation's job is to **walk that corpus into `foundation/`, one claim at a time, at
@@ -54,7 +59,10 @@ an honest **`imported` / `refuted` / `frontier`** label where it is none of thos
 the Foundation only when re-verified at its mode and migrated at its *honest* status — usually a
 downgrade from what the source paper claimed. **The ledger is the backlog; you empty it by
 migrating, bottom-up from the primitives.** The errata pass and the migration are two halves of one
-job: stop the drift, then build the honest, machine-checked derivation chain upward.
+job: stop the drift, then build the honest, machine-checked derivation chain upward — and where the
+chain has a genuine gap (a `frontier` node such as z=4 emergence or K_BKT pinning), the job is to
+**close it by derivation**, not to leave it labelled. The label is the honest name for unfinished
+work, never permission to stop.
 
 ---
 

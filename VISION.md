@@ -77,14 +77,17 @@ written `0.2975` is actually `0.3032`. A theorem tagged `PROVED` (LT-214) is, on
 refuted. "Zero free parameters" is really "one imported critical value plus a forced skeleton."
 None of these are fraud — they are what *unenforced* accumulation does over thousands of edits.
 
-**The Foundation is the consolidative counterpart.** Its product is not new derivations — it is
-the **honest, machine-checked map of what the program has actually earned.** It works through the
+**The Foundation is where the program is re-derived with rigor.** Its product is the **honest,
+machine-checked derivation chain** — the program rebuilt from the primitives, every claim
+re-verified at the rigor it admits, and the open gaps *closed* rather than only named. The honest
+map of what the program has actually earned is the **method and the starting point**, not the
+product: it shows exactly where the chain is broken so the breaks can be closed. It works through the
 entire scattered corpus — every paper, every finding, every derivation, numbered or not —
 **re-verifies each claim at the rigor level it actually admits, labels it honestly, and migrates
 it at its true status**, which is often a downgrade from its claimed status. Lean is the
 enforcement spine: it makes "proven" mean *kernel-certified*, and it makes drift fail to compile.
 
-This is archaeology as much as formalization. The LT-numbered theorems are just the part someone
+This is archaeology and formalization in service of one re-derivation. The LT-numbered theorems are just the part someone
 already catalogued; findings of equal weight live raw in `out/*.json`, in one-off experiment
 scripts, in journal entries that were never promoted. The job is to excavate all of it, place
 each piece in a dependency tree built upward from the primitive, and certify what survives.
