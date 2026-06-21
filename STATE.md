@@ -4,7 +4,7 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-20
-- **Updated by:** Claude (Opus 4.8) — Rung-0/1/2 migrated; gen_views+CI LIVE; full corpus mapped/triaged (LT_MAP, MIGRATION_STRATEGY, OPEN_DERIVATIONS)
+- **Updated by:** Claude (Opus 4.8) — z=4 keystone reframed STRUCTURAL (capital cert degenerated on bipartite); **Bravais rank bound `z≥d+1` + diamond floor `z≥4` LANDED in Lean — 14 gated nodes**; mission reframed rigorous-re-derivation (AGENT §0.5 + VISION reconciled)
 
 ---
 
@@ -35,16 +35,24 @@ machine enforcing honesty.** Spine + methodology + the enforcement gate are in p
 Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term: keep climbing
 (Rung-1/2 matter sector), host CI on a remote, extend the gate to numeric/empirical certs.
 
+**Mission clarified (2026-06-20, user): this is a *rigorous re-derivation that closes gaps*, not
+mere consolidation — honest labeling is the METHOD that exposes broken links, not a ceiling on
+ambition.** AGENT §0.5 + VISION reconciled to say so. The two keystones (z=4 emergence, K_BKT
+pinning) are now PRIMARY derivation targets, not frontier-to-leave. **ACTIVE:** z=4 graph
+crystallization opened as a PRE-REGISTERED derivation cert (`docs/EXP_Z4_EMERGENCE_SPEC.md`,
+local form) — design locked blind, canon-sourcing of the `I_φ`/`ρ`/PLV functional + candidate
+geometries in flight.
+
 ## Last verified state (receipts — all `bash ci/check.sh` green)
 
 - **The anti-drift machine is LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`,
   runs `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx` →
-  else exit 1), emits `generated/registry.yaml` (10 nodes). Runs interpreted (`lake env lean
+  else exit 1), emits `generated/registry.yaml` (14 nodes). Runs interpreted (`lake env lean
   --run`, no native mathlib compile). **Negative test PROVEN:** a sorry'd `proven` node →
   `GATE FAIL … axioms = [sorryAx]`, exit 1. `bash ci/check.sh` runs all gates. Not yet on GitHub
   Actions (no remote — Next #1).
 - **Rung-0/1/2 substrate migrated, kernel-certified, NO axiom** (each `#print axioms` =
-  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 12 nodes in the gated registry) — the
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 14 nodes in the gated registry) — the
   chain from the two primitives:
   - **Primitives** (oscillator φ∈S¹+a≥0, coupling K≥0) — `Rung0_Substrate/Primitives.lean`.
   - **Capital (LT-01)** `C=I_φ·ρ` def + both-required + product-rule + saturation — `Capital.lean`.
@@ -59,6 +67,10 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
   - **Dirac sector (Rung 2)** — chiral grading `{Γ,H}=0` (LT-89, particle-hole symmetry, the
     Dirac/electron-as-vortex-line structure) + the Clifford `{σx,σy}=0`/`σx²=I` (LT-80, the g=2 root)
     — `Rung2_Matter_3D/Dirac.lean`.
+  - **Bravais rank bound (Rung 2, NEW 2026-06-20)** — `z ≥ d+1` for a bipartite 2-site lattice whose
+    NN bonds span ℝ^d (LT-85 Thm 2.1, via `finrank_vectorSpan_range_add_one_le`), + the d=3 floor
+    `z ≥ 4` (LT-82 Thm 3.1) — `bravais_rank_bound` + `diamond_z_ge_four`, `Rung2_Matter_3D/BravaisBound.lean`.
+    **Kernel-certified FLOOR under z=4 (proves z can't be < 4; NOT z = exactly 4 — that selection stays FRONTIER).**
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (matches 1.7e-9, ≠0.2975 —
   the 0.2975 guard); bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`, well at K≈2.72 ≫ 2/π); the **α
   read-out** `1/α_BKT=137.032` from R₀ (`R₀⁴·(π/4)^(1/√e+α/2π)`, the z=4 skeleton ~97%; −28.8 ppm —
@@ -80,6 +92,23 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
   `docs/LT_1_20_REVIEW.md`. Migrated: 7 LTs (✓/◐) + 1 refuted, of 189.
 
 ## Next actions (ranked)
+
+0. **P0 — ACTIVE — z=4 keystone, the mission's primary derivation target. Reframed STRUCTURAL this
+   session.** The variational route (does native capital maximize at z=4?) **degenerated**: the canon
+   capital's `B_fb = 1−μ₂` is identically 0 on BIPARTITE graphs (the −1 random-walk eigenvalue → μ₂=1),
+   so `ρ=C=0` across the whole (bipartite) candidate set — `certs/z4_capital/z4_capital_cert.py` runs
+   and honestly reports `EXPERIMENT BLOCKED` (max C/N=2.3e-15). Pivoted to the **structural ladder**
+   (honeycomb z=3 → diamond z=4 = the z=d+1 *simplex* family; full LT trail in `EXP_Z4_EMERGENCE_SPEC.md`
+   SOURCING RESULT). **DONE this session: the FLOOR `z ≥ d+1` (LT-85 Thm 2.1) + diamond `z ≥ 4`
+   (LT-82 Thm 3.1) PROVEN in Lean** (`Rung2_Matter_3D/BravaisBound.lean`, kernel-clean). **NEXT clean
+   Lean derivations (in order):** (a) simplex **saturation** — the tetrahedron (`Diamond.lean` δ) spans
+   ℝ³ ⇒ z=4 is *achieved* (`vectorSpan = ⊤`; det of 3 NN-differences = −16 ≠ 0); (b) codim-2 nodal
+   manifold dim = d−2 (LT-85 Thm 4.1; point→line→surface); (c) the SELECTION of z = *exactly* d+1 stays
+   FRONTIER = the open complexity free energy `F = E − T·S_complexity` (LT-82/85 OP2). The
+   dimensional-reduction promotion (diamond = 3 stacked (111) honeycombs, LT-82/85 OP4/5) is the
+   candidate route to make z=4 *forced* not selected. **Registry drift to fix:** LT-80/LT-89 tagged
+   HYPOTHESIS despite 8/8 PASS (chiral grading is PROVEN in our Lean); "LT-81" collides (2D-honeycomb
+   selection paper unregistered).
 
 1. **P0 — Kind-A flagship: derive `R₀(2/π)` value in Lean (cert → kernel-certified bound).** The
    marquee "cert → derived" task (`OPEN_DERIVATIONS.md`): (a) prove the integral↔series bridge
@@ -120,12 +149,21 @@ Rung-0 substrate (primitives → capital → CLR) is kernel-certified. Near-term
 - **Graph crystallization.** Does z=4/d=3 *emerge* from the dynamics, or is it hand-fed? Every
   experiment (incl. `genesis.rs`) runs on a hard-coded diamond; z=4 is SOFT-SELECTED. Decisive
   experiment: CLR on an amorphous initial graph → does z→4 crystallize? (Conjecture S; spine §5,§9.)
+  **→ LOCAL form now PRE-REGISTERED (`docs/EXP_Z4_EMERGENCE_SPEC.md`, 2026-06-20): does the
+  equiangular tetrahedron strictly maximize native capital over the candidate coordinations?
+  Canon-sourcing in flight. The global amorphous-graph form remains the harder, separate experiment.**
 - **Criticality pinning.** Why does the vortex pin K at K_BKT=2/π? Bulk CLR provably repels;
   single-λ self-tuning is REFUTED. Open: derive the vortex free-energy cost from the Kosterlitz RG
   with the BKT value as a one-λ functional minimum — or confirm 2/π is irreducibly imported (spine §3,§8,§9).
 
 ## Recent decisions
 
+- **Mission is rigorous RE-DERIVATION, not mere consolidation (2026-06-20, user).** Closing
+  derivation gaps IS the program; honest labeling is the method that exposes broken links, not a
+  ceiling. The two keystones (z=4 emergence, K_BKT pinning) are PRIMARY targets, not frontier-to-leave.
+  AGENT §0.5 + VISION wording reconciled. **Keystone work runs as PRE-REGISTRATION** — observable +
+  verdict fixed blind before data, with adversarial verification substituting for human blind-approval
+  (`EXP_Z4_EMERGENCE_SPEC.md` is the first). Memory: `feedback_foundation_is_rigorous_rederivation_2026_06_20`.
 - **Mathlib-only Lean spine** (no PhysLean hard dep — version clash; copy the idiom). Certs run
   outside Lean. **Rust is a research instrument, never a verification dependency.**
 - **Four validation modes** (Lean / numeric cert / reproduced run / imported label) — most of the

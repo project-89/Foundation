@@ -11,3 +11,4 @@ import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
+import Foundation.Rung2_Matter_3D.BravaisBound
