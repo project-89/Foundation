@@ -167,9 +167,12 @@ machine-checked spine but the **human-readable exposition** — otherwise the pu
 proofs and certs. Papers therefore DO live in the Foundation, but **migrated, not raw-imported**,
 under the same anti-drift discipline as every other node:
 
-- **Rung-native, not LT-native.** One clean paper per rung (mirroring the module tree), under
-  `foundation/papers/RungN_*/`. ~5 honest papers consolidate the ~200 messy LTs + their drafts —
-  a *reduction* in surface area, not an expansion.
+- **Rung-filed, result-sized — not LT-native, and not rigidly one-per-rung.** Papers live under
+  `foundation/papers/RungN_*/` but are sized to natural *result clusters*, not forced one-per-rung
+  (Rung 2 alone — vortex-persistence + Dirac + z=4 + α + g=2 — is naturally ~2–3 papers). The rung
+  is the organizing namespace; each paper is a coherent publishable unit citing its own nodes.
+  Order-of-ten honest papers consolidate the ~200 messy LTs + their drafts — a *reduction* in
+  surface area, not an expansion.
 - **Gated on proof (this keeps the Lean work primary).** A rung paper is written only when its
   Lean/cert spine is substantial. It narrates the proven chain and **cites the node/cert IDs
   backing each claim**, and states the open frontiers honestly. You cannot write the paper before
