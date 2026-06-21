@@ -125,7 +125,9 @@ unsafe def main : IO UInt32 := do
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := `Foundation }] {} (trustLevel := 1024)
   let allow := parseAllowlist (← IO.FS.readFile "AXIOM_ALLOWLIST.txt")
-  let ctx : Core.Context := { fileName := "<gen_views>", fileMap := default }
+  -- maxHeartbeats 0 = unlimited: this is a TOOL, not a proof; collectAxioms over heavier nodes
+  -- (e.g. the InnerProductSpace simplex theorems) can exceed the default 200k-heartbeat budget.
+  let ctx : Core.Context := { fileName := "<gen_views>", fileMap := default, maxHeartbeats := 0 }
   let (rows, _) ← ((scan allow).run').toIO ctx { env }
   let rows := (rows.toArray.qsort fun a b => a.decl.toString < b.decl.toString).toList
   IO.FS.writeFile "generated/registry.yaml" (renderYaml rows)

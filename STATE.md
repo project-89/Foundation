@@ -4,7 +4,7 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-20
-- **Updated by:** Claude (Opus 4.8) — Rung-2 z=4 ladder: **Bravais floor+saturation + CODIM-2 core (point→line→surface) LANDED in Lean — 20 gated nodes**; codim-2 GLOBAL manifold = mathlib gap (FRONTIER); Foundation = intended PUBLIC repo (papers migrate in rung-native/gated-on-proof); mission = rigorous re-derivation
+- **Updated by:** Claude (Opus 4.8) — Rung-2 z=4 ladder: Bravais floor+saturation + codim-2 + **simplex-equiangularity LANDED — 22 gated nodes**; **RUNG-MONOTONICITY gate LIVE** (rungs now Lean-ENFORCED; `ci/rung_negative_test.sh` bites); codim-2 global manifold = mathlib gap (FRONTIER); Foundation = intended PUBLIC repo; mission = rigorous re-derivation
 
 ---
 
@@ -47,7 +47,7 @@ geometries in flight.
 
 - **The anti-drift machine is LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`,
   runs `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx` →
-  else exit 1), emits `generated/registry.yaml` (20 nodes). Runs interpreted (`lake env lean
+  else exit 1), emits `generated/registry.yaml` (22 nodes). Runs interpreted (`lake env lean
   --run`, no native mathlib compile). **Negative test PROVEN:** a sorry'd `proven` node →
   `GATE FAIL … axioms = [sorryAx]`, exit 1. `bash ci/check.sh` runs all gates. Not yet on GitHub
   Actions (no remote — Next #1).
@@ -59,7 +59,7 @@ geometries in flight.
   → `RUNG LEAK … (rung 2 > 0)`, exit 1. ARCHITECTURE §4 corrected (the enforcement is the gate, not
   the Lean compiler — an upward import compiles fine; the gate catches it).
 - **Rung-0/1/2 substrate migrated, kernel-certified, NO axiom** (each `#print axioms` =
-  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 20 nodes in the gated registry) — the
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 22 nodes in the gated registry) — the
   chain from the two primitives:
   - **Primitives** (oscillator φ∈S¹+a≥0, coupling K≥0) — `Rung0_Substrate/Primitives.lean`.
   - **Capital (LT-01)** `C=I_φ·ρ` def + both-required + product-rule + saturation — `Capital.lean`.
@@ -88,6 +88,13 @@ geometries in flight.
     d=4→2 SURFACE — honeycomb-points → diamond-lines, the necessity half of the 2D→3D promotion). **GLOBAL
     `(d−2)`-MANIFOLD statement = MATHLIB GAP (FRONTIER/upstream):** regular-value theorem unformalized + no
     `Submanifold`/codim notion (local IFT core exists at `HasStrictFDerivAt.implicitToOpenPartialHomeomorph`).
+  - **Simplex equiangularity (Rung 2, NEW 2026-06-20, 2 nodes)** — `Rung2_Matter_3D/Simplex.lean`
+    (sub-namespace `…Simplex` to avoid `Diamond.lean` name clashes). `equiangular_zero_sum_inner`:
+    equal-norm, equiangular, zero-sum d+1 vectors ⇒ **s + d·c = 0** (so c=−s/d) — the maximally-symmetric
+    z=d+1 simplex, coordinate-free (from ‖∑δ‖²=0). + `diamond_equiangular`: the d=3 instance on the actual
+    tetrahedron (s=3, c=−1 ⇒ 3+3(−1)=0), tying `Diamond.lean` to the general theorem. Generalizes the
+    diamond's δᵢ·δⱼ=−1, |δ|²=3 to all d (LT-85 §2.1). *(gen_views `maxHeartbeats 0` to handle the heavier
+    InnerProductSpace nodes.)*
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (matches 1.7e-9, ≠0.2975 —
   the 0.2975 guard); bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`, well at K≈2.72 ≫ 2/π); the **α
   read-out** `1/α_BKT=137.032` from R₀ (`R₀⁴·(π/4)^(1/√e+α/2π)`, the z=4 skeleton ~97%; −28.8 ppm —
