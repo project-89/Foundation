@@ -58,6 +58,57 @@ unsafe def scan (allow : List Name) : MetaM (List NodeRow) := do
                   title := nm.title, axioms := axList, hasSorry, offlist } :: rows
   return rows
 
+/-! ### Rung-monotonicity gate
+
+A node `N` at rung `r_N` may only DEPEND ON nodes at the SAME-OR-LOWER rung. A transitive
+dependency on a HIGHER-rung node is a *cross-rung leak* — the rung ordering is a strict escalation
+grid (`Foundation.Meta.Rung`), so a lower-rung result silently borrowing a higher-rung one breaks
+the foundational ordering and must fail CI. We walk the constant-dependency graph from each node's
+`.decl`, PRUNING at any constant not under the `Foundation` namespace (mathlib/core never reference
+our nodes, so there is no path back into a node through them — this also bounds the walk). -/
+
+/-- BFS-walk the constant-dependency graph of `start`, collecting every transitively-referenced
+constant under the `Foundation` namespace (recursion pruned at non-`Foundation` constants).
+`start` itself is not included. Termination: `seen` never revisits a constant. -/
+partial def foundationDeps (env : Environment) (start : Name) : NameSet :=
+  let rec go (frontier : List Name) (seen : NameSet) (acc : NameSet) : NameSet :=
+    match frontier with
+    | [] => acc
+    | n :: rest =>
+      match env.find? n with
+      | none => go rest seen acc
+      | some ci =>
+        let used := ci.getUsedConstantsAsSet
+        let (frontier', seen', acc') :=
+          used.foldl (init := (rest, seen, acc)) fun (fr, sn, ac) m =>
+            if sn.contains m then (fr, sn, ac)
+            else
+              let sn := sn.insert m
+              if (`Foundation).isPrefixOf m then (m :: fr, sn, ac.insert m)
+              else (fr, sn, ac)
+        go frontier' seen' acc'
+  go [start] (NameSet.empty.insert start) NameSet.empty
+
+/-- A single cross-rung leak: node `decl` (at `rung`) reaches `dep` (at `depRung > rung`). -/
+structure RungLeak where
+  decl    : Name
+  rung    : Nat
+  dep     : Name
+  depRung : Nat
+
+/-- All cross-rung leaks: a transitive Foundation dependency `dep` of node `N` that is itself a node
+decl with `rung(dep) > rung(N)`. -/
+def rungLeaks (env : Environment) (rows : List NodeRow) : List RungLeak :=
+  let rungOf : NameMap Nat := rows.foldl (init := {}) fun m r => m.insert r.decl r.rung
+  rows.foldl (init := []) fun acc r =>
+    let leaks := (foundationDeps env r.decl).toList.filterMap fun m =>
+      if m != r.decl then
+        match rungOf.find? m with
+        | some depRung => if depRung > r.rung then some { decl := r.decl, rung := r.rung, dep := m, depRung } else none
+        | none => none
+      else none
+    leaks ++ acc
+
 def renderRow (r : NodeRow) : String :=
   let axStr := String.intercalate ", " (r.axioms.map toString)
   s!"  - decl: {r.decl}\n    rung: {r.rung}\n    kind: {r.kind}\n    axiom_basis: [{axStr}]\n    sorry: {r.hasSorry}\n    title: \"{r.title}\"\n"
@@ -82,11 +133,16 @@ unsafe def main : IO UInt32 := do
   for v in violations do
     IO.eprintln s!"GATE FAIL: proven node `{v.decl}` has a non-allowlisted basis \
       (sorry={v.hasSorry}, offlist={v.offlist}); axioms = {v.axioms}"
-  if violations.isEmpty then
-    IO.println s!"gen_views OK — {rows.length} nodes; all `proven` nodes ⊆ allowlist, no sorry."
+  -- RUNG-MONOTONICITY GATE: a node may only depend on same-or-lower-rung nodes.
+  let leaks := rungLeaks env rows
+  for l in leaks do
+    IO.eprintln s!"RUNG LEAK: node {l.decl} (rung {l.rung}) depends on {l.dep} (rung {l.depRung} > {l.rung})"
+  if violations.isEmpty && leaks.isEmpty then
+    IO.println s!"gen_views OK — {rows.length} nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks)."
     return 0
   else
-    IO.eprintln s!"gen_views FAILED — {violations.length} proven node(s) violate the axiom gate."
+    IO.eprintln s!"gen_views FAILED — {violations.length} proven node(s) violate the axiom gate; \
+      {leaks.length} cross-rung leak(s)."
     return 1
 
 end GenViews

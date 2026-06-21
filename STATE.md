@@ -51,6 +51,13 @@ geometries in flight.
   --run`, no native mathlib compile). **Negative test PROVEN:** a sorry'd `proven` node →
   `GATE FAIL … axioms = [sorryAx]`, exit 1. `bash ci/check.sh` runs all gates. Not yet on GitHub
   Actions (no remote — Next #1).
+- **RUNG-MONOTONICITY gate LIVE (2026-06-20).** `gen_views` now also walks each node's
+  constant-dependency graph (`getUsedConstantsAsSet`, pruned at non-`Foundation` names) and exits 1
+  on a *cross-rung leak* — a node transitively depending on a HIGHER-rung node. So the rung escalation
+  grid is a **Lean-ENFORCED invariant, not honor-system.** Positive: 20 nodes rung-clean. **Negative
+  test PROVEN** (`ci/rung_negative_test.sh`): a rung-0 node re-exporting the rung-2 `bravais_rank_bound`
+  → `RUNG LEAK … (rung 2 > 0)`, exit 1. ARCHITECTURE §4 corrected (the enforcement is the gate, not
+  the Lean compiler — an upward import compiles fine; the gate catches it).
 - **Rung-0/1/2 substrate migrated, kernel-certified, NO axiom** (each `#print axioms` =
   `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; 20 nodes in the gated registry) — the
   chain from the two primitives:

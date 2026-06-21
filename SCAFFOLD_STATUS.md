@@ -41,9 +41,10 @@ So "proven means proven" is empirically demonstrated end-to-end. `gen_views` + C
 | `Foundation/Rung2_Matter_3D/CodimTwo.lean` | Codim-2 nodal core: a submersive ℂ-valued constraint ⇒ kernel/tangent dim d−2 (`codim_two_kernel`, rank-nullity + finrank_ℝ ℂ=2) + the d=2/3/4 ladder (Dirac POINTS / nodal LINE / nodal SURFACE). GLOBAL `(d−2)`-manifold = mathlib gap (FRONTIER, regular-value thm unformalized) | **VERIFIED PROVEN** (full build green; `#print axioms` = [propext, Classical.choice, Quot.sound], no sorry; **4 gated registry nodes**; 2026-06-20) |
 | `certs/R0_value/r0_cert.py` | R₀(2/π)=0.30320246 value cert — the 0.2975 erratum guard | **VERIFIED (cert runs, PASS)** — standalone numpy+scipy; matches to 1.7e-9; 2026-06-20 |
 | `certs/alpha_readout/alpha_cert.py` | α read-out `1/α_BKT=137.032` from R₀ (R₀⁴·(π/4)^(1/√e+α/2π), self-consistent) | **VERIFIED (cert runs, PASS)** — reproduces 137.032051 (−28.8 ppm); honest: imported 2/π + selected z=4, 137.036 needs open-coeff VP; 2026-06-20 |
-| `Tools/GenViews.lean` | registry generator + axiom gate | **IMPLEMENTED + RUNS** (interpreted `lake env lean --run`; scans env for `NodeMeta`, `collectAxioms`, gates proven⊆allowlist, emits `generated/registry.yaml`; 2026-06-20) |
+| `Tools/GenViews.lean` | registry generator + axiom gate + RUNG-MONOTONICITY gate | **IMPLEMENTED + RUNS** (interpreted `lake env lean --run`; scans env for `NodeMeta`, `collectAxioms` → axiom gate; + walks each node's dep-graph via `getUsedConstantsAsSet` → **rung gate** (any node transitively depending on a higher-rung node = RUNG LEAK, exit 1); emits `generated/registry.yaml`; 2026-06-20) |
 | `ci/check.sh` | runnable gate bundle (build · gen_views · generated-pure · certs) | **NEW, runs** (2026-06-20) |
 | `ci/negative_test.sh` | meta-test: sorry'd proven node ⇒ gate RED | **NEW, demonstrated PASS** (2026-06-20) |
+| `ci/rung_negative_test.sh` | meta-test: cross-rung leak ⇒ gate RED | **NEW, demonstrated PASS** (rung-0 node re-exporting rung-2 `bravais_rank_bound` → `RUNG LEAK … (rung 2 > 0)`, exit 1; 2026-06-20) |
 | `AXIOM_ALLOWLIST.txt` | Gate-2 allowlist | written; **confirmed sufficient** (all 20 node bases ⊆ it) |
 | `.gitignore` | ignores `.lake/` | written |
 | `ci/foundation-ci.yml` | CI gates 0–4,7 + negative test | **gates implemented**; uses interpreted gen_views; not yet on GitHub Actions (no remote) |

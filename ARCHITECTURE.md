@@ -152,10 +152,13 @@ foundation/
 ```
 
 A node lives in the file of its **birth rung**; its dependencies (Lean references) may only
-point to same-or-lower rungs. A cross-rung downward reference = a **cleanness violation**,
-caught at compile time. This is how "EM is genuinely Rung-1 2D" stops being prose and becomes
-a checked property: if `Rung1_EM_2D/Maxwell.lean` ever imports anything from `Rung2`, the
-build breaks.
+point to same-or-lower rungs. A cross-rung *upward* reference = a **cleanness violation**, caught
+by the **gen_views RUNG GATE** (live since 2026-06-20): the gate walks each node's
+constant-dependency graph and exits 1 if any node transitively depends on a *higher*-rung node.
+*(Honest mechanism: an upward `import`/reference compiles **fine** in Lean — the kernel has no rung
+concept — so the enforcement is the gen_views gate, not the Lean build per se. `ci/rung_negative_test.sh`
+proves it bites.)* This is how "EM is genuinely Rung-1 2D" stops being prose and becomes a checked
+property: if a `Rung1_EM_2D` node ever depends on a `Rung2` node, the gate turns red (RUNG LEAK, exit 1).
 
 ---
 
