@@ -71,4 +71,175 @@ theorem W_even (j : ℕ) : W (2 * j) = π * (Nat.centralBinom j : ℝ) / 4 ^ j :
     field_simp
     linear_combination (-2 : ℝ) * hrec
 
+/-! ### Explicit low-order Wallis values (consumed by the Taylor finite sum, Stage 2) -/
+
+theorem W2 : W 2 = π / 2 := by
+  rw [show (2 : ℕ) = 0 + 2 from rfl, W_rec, W_zero]; push_cast; ring
+theorem W4 : W 4 = 3 * π / 8 := by
+  rw [show (4 : ℕ) = 2 + 2 from rfl, W_rec, W2]; push_cast; ring
+theorem W6 : W 6 = 5 * π / 16 := by
+  rw [show (6 : ℕ) = 4 + 2 from rfl, W_rec, W4]; push_cast; ring
+theorem W8 : W 8 = 35 * π / 128 := by
+  rw [show (8 : ℕ) = 6 + 2 from rfl, W_rec, W6]; push_cast; ring
+theorem W10 : W 10 = 63 * π / 256 := by
+  rw [show (10 : ℕ) = 8 + 2 from rfl, W_rec, W8]; push_cast; ring
+
+theorem W3 : W 3 = 0 := W_odd 1
+theorem W5 : W 5 = 0 := W_odd 2
+theorem W7 : W 7 = 0 := W_odd 3
+theorem W9 : W 9 = 0 := W_odd 4
+theorem W11 : W 11 = 0 := W_odd 5
+theorem W12 : W 12 = 231 * π / 1024 := by
+  rw [show (12 : ℕ) = 10 + 2 from rfl, W_rec, W10]; push_cast; ring
+
+/-! ### Stage 2/3 — Taylor-remainder enclosure of I₀ and I₁
+
+`12! · 12 = 5748019200`; the Lagrange-remainder constant for the degree-11 expansion of `exp`. -/
+
+/-- **I₀ enclosure**: `I₀(K)` is within the Lagrange remainder `|K|¹²·13/(12!·12)` of its
+degree-11 Taylor partial sum, which integrates (against the Wallis values) to the even series
+`Σⱼ₌₀..₅ (K/2)^{2j}/(j!)²`. Valid for `|K| ≤ 1` (so `Real.exp_bound` applies uniformly since
+`|K cosθ| ≤ |K| ≤ 1`). -/
+theorem I0_taylor_le {K : ℝ} (hK : |K| ≤ 1) :
+    |I0 K - ∑ j ∈ Finset.range 6, (K / 2) ^ (2 * j) / (Nat.factorial j : ℝ) ^ 2|
+      ≤ |K| ^ 12 * (13 / 5748019200) := by
+  set C : ℝ := |K| ^ 12 * (13 / 5748019200) with hCdef
+  set S0 : ℝ := ∑ j ∈ Finset.range 6, (K / 2) ^ (2 * j) / (Nat.factorial j : ℝ) ^ 2 with hS0def
+  set P : ℝ → ℝ := fun θ => ∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)
+    with hPdef
+  have hexp_int : IntervalIntegrable (fun θ => Real.exp (K * Real.cos θ)) MeasureTheory.volume 0 π :=
+    (by fun_prop : Continuous fun θ => Real.exp (K * Real.cos θ)).intervalIntegrable _ _
+  have hP_int : IntervalIntegrable P MeasureTheory.volume 0 π :=
+    (by rw [hPdef]; fun_prop : Continuous P).intervalIntegrable _ _
+  -- Step 1: pointwise Lagrange-remainder bound, uniform in θ.
+  have hpt : ∀ θ, |Real.exp (K * Real.cos θ) - P θ| ≤ C := by
+    intro θ
+    rw [hPdef]
+    have hxle : |K * Real.cos θ| ≤ |K| := by
+      rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg K) (Real.abs_cos_le_one θ)
+    have hb := Real.exp_bound (x := K * Real.cos θ) (le_trans hxle hK) (n := 12) (by norm_num)
+    have hbP : |Real.exp (K * Real.cos θ) -
+          ∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)|
+        ≤ |K * Real.cos θ| ^ 12 * (13 / 5748019200) := by
+      refine hb.trans (le_of_eq ?_)
+      norm_num [Nat.factorial]
+    refine hbP.trans ?_
+    rw [hCdef]
+    gcongr
+  -- Step 2/3: ∫₀^π P = π · S0  (finite-sum swap + Wallis values).
+  have hPint : ∫ θ in (0:ℝ)..π, P θ = π * S0 := by
+    rw [hPdef, intervalIntegral.integral_finsetSum
+      (fun i _ => (by fun_prop :
+        Continuous fun θ => (K * Real.cos θ) ^ i / (Nat.factorial i : ℝ)).intervalIntegrable _ _)]
+    have hterm : ∀ i ∈ Finset.range 12,
+        (∫ θ in (0:ℝ)..π, (K * Real.cos θ) ^ i / (Nat.factorial i : ℝ))
+          = K ^ i / (Nat.factorial i : ℝ) * W i := by
+      intro i _
+      rw [show (fun θ => (K * Real.cos θ) ^ i / (Nat.factorial i : ℝ))
+            = (fun θ => K ^ i / (Nat.factorial i : ℝ) * Real.cos θ ^ i) from by
+          funext θ; rw [mul_pow]; ring,
+        intervalIntegral.integral_const_mul]
+      rfl
+    rw [Finset.sum_congr rfl hterm, hS0def]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, W_zero, W_one,
+      W2, W3, W4, W5, W6, W7, W8, W9, W10, W11]
+    norm_num [Nat.factorial]
+    ring
+  -- Step 4: ∫₀^π exp = π · I0
+  have hI0int : ∫ θ in (0:ℝ)..π, Real.exp (K * Real.cos θ) = π * I0 K := by
+    unfold I0
+    rw [← mul_assoc, mul_one_div, div_self Real.pi_ne_zero, one_mul]
+  -- Step 5: combine via the constant-bound on the integral of the remainder.
+  have hbound : |∫ θ in (0:ℝ)..π, (Real.exp (K * Real.cos θ) - P θ)| ≤ C * π := by
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const
+      (a := 0) (b := π) (C := C) (f := fun θ => Real.exp (K * Real.cos θ) - P θ)
+      (fun θ _ => by rw [Real.norm_eq_abs]; exact hpt θ)
+    rwa [Real.norm_eq_abs, sub_zero, abs_of_pos Real.pi_pos] at h
+  rw [intervalIntegral.integral_sub hexp_int hP_int, hI0int, hPint,
+    show π * I0 K - π * S0 = π * (I0 K - S0) from by ring, abs_mul, abs_of_pos Real.pi_pos] at hbound
+  rw [mul_comm C π] at hbound
+  exact le_of_mul_le_mul_left hbound Real.pi_pos
+
+/-- Shared uniform Lagrange-remainder bound: `|exp(K cosθ) − (degree-11 Taylor)| ≤ |K|¹²·13/(12!·12)`
+for `|K| ≤ 1` (used by the I₁ enclosure; the I₀ one inlines the same step). -/
+private theorem exp_cos_taylor_le {K : ℝ} (hK : |K| ≤ 1) (θ : ℝ) :
+    |Real.exp (K * Real.cos θ)
+        - ∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)|
+      ≤ |K| ^ 12 * (13 / 5748019200) := by
+  have hxle : |K * Real.cos θ| ≤ |K| := by
+    rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg K) (Real.abs_cos_le_one θ)
+  have hb := Real.exp_bound (x := K * Real.cos θ) (le_trans hxle hK) (n := 12) (by norm_num)
+  have hbP : |Real.exp (K * Real.cos θ)
+        - ∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)|
+      ≤ |K * Real.cos θ| ^ 12 * (13 / 5748019200) := by
+    refine hb.trans (le_of_eq ?_); norm_num [Nat.factorial]
+  refine hbP.trans ?_
+  gcongr
+
+/-- **I₁ enclosure**: `I₁(K)` is within the same Lagrange remainder of the odd Wallis series
+`Σⱼ₌₀..₅ (K/2)^{2j+1}/(j!·(j+1)!)` (the `cosθ`-weighted integrand picks up `W(i+1)`). -/
+theorem I1_taylor_le {K : ℝ} (hK : |K| ≤ 1) :
+    |I1 K - ∑ j ∈ Finset.range 6,
+        (K / 2) ^ (2 * j + 1) / ((Nat.factorial j : ℝ) * Nat.factorial (j + 1))|
+      ≤ |K| ^ 12 * (13 / 5748019200) := by
+  set C : ℝ := |K| ^ 12 * (13 / 5748019200) with hCdef
+  set S1 : ℝ := ∑ j ∈ Finset.range 6,
+      (K / 2) ^ (2 * j + 1) / ((Nat.factorial j : ℝ) * Nat.factorial (j + 1)) with hS1def
+  set Q : ℝ → ℝ := fun θ =>
+      (∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)) * Real.cos θ with hQdef
+  have hexpc_int : IntervalIntegrable (fun θ => Real.exp (K * Real.cos θ) * Real.cos θ)
+      MeasureTheory.volume 0 π :=
+    (by fun_prop : Continuous fun θ => Real.exp (K * Real.cos θ) * Real.cos θ).intervalIntegrable _ _
+  have hQ_int : IntervalIntegrable Q MeasureTheory.volume 0 π :=
+    (by rw [hQdef]; fun_prop : Continuous Q).intervalIntegrable _ _
+  -- Step 1: pointwise bound (the cosθ weight only shrinks the remainder).
+  have hpt : ∀ θ, |Real.exp (K * Real.cos θ) * Real.cos θ - Q θ| ≤ C := by
+    intro θ
+    rw [hQdef,
+      show Real.exp (K * Real.cos θ) * Real.cos θ
+            - (∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)) * Real.cos θ
+          = Real.cos θ * (Real.exp (K * Real.cos θ)
+              - ∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)) from by ring,
+      abs_mul]
+    calc |Real.cos θ| * |Real.exp (K * Real.cos θ)
+              - ∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)|
+        ≤ 1 * C := mul_le_mul (Real.abs_cos_le_one θ) (exp_cos_taylor_le hK θ)
+            (abs_nonneg _) zero_le_one
+      _ = C := one_mul C
+  -- Step 2/3: ∫₀^π Q = π · S1.
+  have hQint : ∫ θ in (0:ℝ)..π, Q θ = π * S1 := by
+    rw [hQdef,
+      show (fun θ => (∑ m ∈ Finset.range 12, (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ)) * Real.cos θ)
+          = (fun θ => ∑ m ∈ Finset.range 12,
+              (K * Real.cos θ) ^ m / (Nat.factorial m : ℝ) * Real.cos θ) from by
+        funext θ; rw [Finset.sum_mul],
+      intervalIntegral.integral_finsetSum
+        (fun i _ => (by fun_prop : Continuous fun θ =>
+          (K * Real.cos θ) ^ i / (Nat.factorial i : ℝ) * Real.cos θ).intervalIntegrable _ _)]
+    have hterm : ∀ i ∈ Finset.range 12,
+        (∫ θ in (0:ℝ)..π, (K * Real.cos θ) ^ i / (Nat.factorial i : ℝ) * Real.cos θ)
+          = K ^ i / (Nat.factorial i : ℝ) * W (i + 1) := by
+      intro i _
+      rw [show (fun θ => (K * Real.cos θ) ^ i / (Nat.factorial i : ℝ) * Real.cos θ)
+            = (fun θ => K ^ i / (Nat.factorial i : ℝ) * Real.cos θ ^ (i + 1)) from by
+          funext θ; rw [mul_pow, pow_succ]; ring,
+        intervalIntegral.integral_const_mul]
+      rfl
+    rw [Finset.sum_congr rfl hterm, hS1def]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero]
+    norm_num [W_one, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, Nat.factorial]
+    ring
+  have hI1int : ∫ θ in (0:ℝ)..π, Real.exp (K * Real.cos θ) * Real.cos θ = π * I1 K := by
+    unfold I1
+    rw [← mul_assoc, mul_one_div, div_self Real.pi_ne_zero, one_mul]
+  have hbound : |∫ θ in (0:ℝ)..π, (Real.exp (K * Real.cos θ) * Real.cos θ - Q θ)| ≤ C * π := by
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const
+      (a := 0) (b := π) (C := C) (f := fun θ => Real.exp (K * Real.cos θ) * Real.cos θ - Q θ)
+      (fun θ _ => by rw [Real.norm_eq_abs]; exact hpt θ)
+    rwa [Real.norm_eq_abs, sub_zero, abs_of_pos Real.pi_pos] at h
+  rw [intervalIntegral.integral_sub hexpc_int hQ_int, hI1int, hQint,
+    show π * I1 K - π * S1 = π * (I1 K - S1) from by ring, abs_mul, abs_of_pos Real.pi_pos] at hbound
+  rw [mul_comm C π] at hbound
+  exact le_of_mul_le_mul_left hbound Real.pi_pos
+
 end Foundation.Bessel
