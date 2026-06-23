@@ -3,8 +3,12 @@
 *Updated IN PLACE every session. Not a per-session handoff — this file IS the handoff. Keep it
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
-- **Last updated:** 2026-06-22
-- **Updated by:** Claude (Opus 4.8) — **R₀(2/π) interval bound COMPLETE (all 4 stages), kernel-certified — the flagship cert→derived task DONE.** `Rung0_Substrate/R0Interval.lean`: Wallis theory + Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le` + **`R0_two_div_pi_bound : R₀(2/π) ∈ (0.3031,0.3033)`** (gated registry node, rung 0, `#print axioms`=blessed three). Kills the 0.2975 erratum at the KERNEL level (not just the cert). **Registry 22→23 nodes; `bash ci/check.sh` green.** Built WITHOUT integral_tsum — finite Taylor + `Real.exp_bound` + Wallis (cleaner than the OPEN_DERIVATIONS plan). Prior: Rung-2 z=4 ladder (Bravais floor+saturation, codim-2, simplex-equiangularity — 22 gated nodes) + RUNG-MONOTONICITY gate LIVE; Foundation = intended PUBLIC repo; mission = rigorous re-derivation. Also: full adversarial re-audit (wf_59f95e64) = **SOUND AND HONEST**, one inherited-and-disclaimed upstream overclaim (LT-82 registry `claim_label: PROVED`, parent `research_registry/theorem_registry.yaml:1562-1564`).
+- **Last updated:** 2026-06-23
+- **Updated by:** Claude (Opus 4.8) — **Theorem-L arc Stages 1–2 LANDED (genuine ascent law): gradient-flow
+  descent (`Ascent.lean`) + LaSalle invariance-principle core (`LaSalle.lean`, on mathlib ω-limit). Registry
+  now 28 nodes.** Scoping found canon Thm 7.1 is CIRCULAR (assumes `dC/dt≥0` as A10.2) — Stages 1–2 are the
+  honest replacement. Stage 3 (`V̇=0⇒∇H=0` on the invariant ω-limit + `I_φ↔−H` bridge) remains. EARLIER this
+  session: **R₀(2/π) interval bound COMPLETE (all 4 stages), kernel-certified — the flagship cert→derived task DONE.** `Rung0_Substrate/R0Interval.lean`: Wallis theory + Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le` + **`R0_two_div_pi_bound : R₀(2/π) ∈ (0.3031,0.3033)`** (gated registry node, rung 0, `#print axioms`=blessed three). Kills the 0.2975 erratum at the KERNEL level (not just the cert). **Registry 22→23 nodes; `bash ci/check.sh` green.** Built WITHOUT integral_tsum — finite Taylor + `Real.exp_bound` + Wallis (cleaner than the OPEN_DERIVATIONS plan). Prior: Rung-2 z=4 ladder (Bravais floor+saturation, codim-2, simplex-equiangularity — 22 gated nodes) + RUNG-MONOTONICITY gate LIVE; Foundation = intended PUBLIC repo; mission = rigorous re-derivation. Also: full adversarial re-audit (wf_59f95e64) = **SOUND AND HONEST**, one inherited-and-disclaimed upstream overclaim (LT-82 registry `claim_label: PROVED`, parent `research_registry/theorem_registry.yaml:1562-1564`).
 
 ---
 
@@ -30,12 +34,15 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
 
 ## Current focus — Theorem-L arc (the genuine ascent law)
 
-**Stage 1 (gradient-flow Lyapunov descent) LANDED** (`Ascent.lean`, 26 nodes, gate green). Next: **Stage 2
-= the LaSalle invariance principle** (convergence to `{∇H=0}` = PLMs), built on mathlib `Dynamics/OmegaLimit`
-(`omegaLimit`, `isInvariant_omegaLimit`, `nonempty_omegaLimit_of_isCompact_absorbing`) + `Dynamics/Flow` +
-`Analysis/ODE/PicardLindelof` (LaSalle absent from mathlib → upstreamable). Then Stage 3 = the `I_φ ↔ −H`
-capital bridge. Finding from scoping: canon Thm 7.1 is CIRCULAR (see Recent decisions) — Stage 1 is the
-honest replacement for its assumed `dC/dt≥0`.
+**Stages 1–2 LANDED** (28 nodes, gate green). **Stage 1** (`Ascent.lean`): gradient-flow descent
+`φ̇=−∇H ⇒ d/dt H(φ)=−‖∇H‖²≤0`. **Stage 2** (`LaSalle.lean`): the LaSalle invariance principle CORE,
+built on mathlib `Dynamics/OmegaLimit` (LaSalle itself absent → upstreamable) — `tendsto_lyapunov_atInf`
+(antitone+bddBelow ⇒ V→inf) + `lasalle_const_on_omegaLimit` (V continuous, `V(ϕ t x)→c` ⇒ V≡c on the
+ω-limit, via a T2 cluster-point argument). With mathlib's `isInvariant_omegaLimit`, the ω-limit is an
+INVARIANT subset of `{V=c}`. **Next: Stage 3** — close the loop: on the invariant ω-limit V is constant
+⇒ `V̇=0` ⇒ (gradient flow) `∇H=0` = phase-locked modes; + the `I_φ ↔ −H` capital bridge. Needs the flow's
+differentiability (PicardLindelof) + "constant on invariant ⇒ derivative 0". Finding: canon Thm 7.1 is
+CIRCULAR (Recent decisions) — Stages 1–2 are the honest, kernel-certified replacement.
 
 ## Older focus
 
@@ -228,11 +235,12 @@ and the codim-2 global manifold (mathlib gap).
   (1) **✅ DONE — Kuramoto/XY gradient-flow descent** `Rung0_Substrate/Ascent.lean`: `gradientFlow_hasDerivAt`
   (`φ̇=−∇H ⇒ d/dt H(φ)=−‖∇H‖²`) + `gradientFlow_descent` (`⇒ d/dt H(φ)≤0`), abstract on any real Hilbert
   space (`HasGradientAt`+`comp_hasDerivAt`+`toDual`), kernel-clean (blessed three), registry **26 nodes**.
-  This is the honest core the circular 7.1 only ASSUMED; (2) **LaSalle invariance principle** built on
-  mathlib (`Dynamics/OmegaLimit` `omegaLimit`/`isClosed_omegaLimit`/`isInvariant_omegaLimit`/
-  `nonempty_omegaLimit_of_isCompact_absorbing`; `Dynamics/Flow` `IsInvariant`/`Flow`; `Analysis/ODE/PicardLindelof`
-  for the flow; `tendsto_atTop_ciSup` for bounded-monotone) — LaSalle/Lyapunov themselves ABSENT, a real
-  upstreamable contribution; (3) relate H-descent to C-ascent (`I_φ ↔ −H`). The honest first node = (1).
+  This is the honest core the circular 7.1 only ASSUMED; (2) **✅ DONE — LaSalle invariance principle (core)**
+  `LaSalle.lean` built on mathlib `Dynamics/OmegaLimit` (`mem_omegaLimit_iff_frequently₂` + `MapClusterPt`
+  + `tendsto_atTop_ciInf`; LaSalle/Lyapunov themselves ABSENT — upstreamable): `lasalle_const_on_omegaLimit`
+  (V≡c on the ω-limit) + `tendsto_lyapunov_atInf`; with `isInvariant_omegaLimit` ⇒ ω-limit = invariant
+  subset of `{V=c}`; (3) ◻ relate H-descent to C-ascent (`I_φ ↔ −H`) + close `V̇=0 ⇒ ∇H=0` on the invariant
+  ω-limit (needs flow differentiability via `Analysis/ODE/PicardLindelof`). Stage 3 = the remaining piece.
 
 - **Mission is rigorous RE-DERIVATION, not mere consolidation (2026-06-20, user).** Closing
   derivation gaps IS the program; honest labeling is the method that exposes broken links, not a
