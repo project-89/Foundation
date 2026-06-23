@@ -207,14 +207,21 @@ and the codim-2 global manifold (mathlib gap).
 
 ## Recent decisions
 
-- **Big next arc = close Theorem L (the ascent law `dC/dt≥0 → PLMs`) (2026-06-22, user).** After the
-  R₀ flagship + α skeleton, the chosen major investment is solidifying Rung 0's CENTRAL law — the spine's
-  "one law" that is currently the only headline NOT in the kernel (proven-CONDITIONAL on A1–A10 + LaSalle).
-  **Scoping result: LaSalle is NOT in mathlib, but the precursors ARE** (`Dynamics/OmegaLimit.lean`
-  `omegaLimit`+`isClosed_omegaLimit`+`mapsTo_omegaLimit`; `Dynamics/Flow.lean` `IsInvariant`/`Flow`) — so
-  Theorem L = build LaSalle on mathlib's ω-limit/invariance scaffolding, then apply to the capital Lyapunov
-  function. A deliberate mathlib-grade sub-project (the next major arc), not a quick cert. Canon proof:
-  `papers/current/lattice_theory/canon/v4_2026-02-14/01_coherence_capital_product_theorem.md` (Thm 7.1 + A1–A10).
+- **Big next arc = close Theorem L (the ascent law) (2026-06-22, user) — but SCOPING FOUND THE CANON
+  STATEMENT IS CIRCULAR (new finding, source-verified).** The canon "Theorem 7.1 (coherence ascent)"
+  (`canon/v4_2026-02-14/01_coherence_capital_product_theorem.md:725-751`) does NOT derive `dC/dt≥0`:
+  its proof line 740 reads *"Item (1) is exactly assumption (A10.2)"*, and A10.2 (line 720) literally
+  assumes `I(t)=dC/dt ≥ δ₊`. So the "central law" bakes ascent into a hypothesis and the theorem is just
+  Lebesgue bookkeeping of A10.1/2/3. **LaSalle is NOT used in 7.1** — the genuine Lyapunov content is the
+  AUXILIARY Thm 7.2 (Lohe/Kuramoto consensus: `V=½Σ‖xᵢ−xⱼ‖²`, `dV/dt ≤ −2κλ₁(L_G)V`). This sharpens the
+  standing LT-01 drift flag (PROVED rounds up the ascent law) with the exact mechanism. **REFRAME:** the
+  arc should target the GENUINE Lyapunov-descent law, not the circular 7.1 —
+  (1) Kuramoto/XY gradient-flow descent `dH/dt = −‖∇_φ H‖² ≤ 0` (LT-02 pure-math core, Prop 3.1 / Thm 6.1;
+  a clean chain-rule lemma, provable NOW, no LaSalle needed); (2) **LaSalle invariance principle** built on
+  mathlib (`Dynamics/OmegaLimit` `omegaLimit`/`isClosed_omegaLimit`/`isInvariant_omegaLimit`/
+  `nonempty_omegaLimit_of_isCompact_absorbing`; `Dynamics/Flow` `IsInvariant`/`Flow`; `Analysis/ODE/PicardLindelof`
+  for the flow; `tendsto_atTop_ciSup` for bounded-monotone) — LaSalle/Lyapunov themselves ABSENT, a real
+  upstreamable contribution; (3) relate H-descent to C-ascent (`I_φ ↔ −H`). The honest first node = (1).
 
 - **Mission is rigorous RE-DERIVATION, not mere consolidation (2026-06-20, user).** Closing
   derivation gaps IS the program; honest labeling is the method that exposes broken links, not a
