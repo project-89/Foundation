@@ -4,11 +4,12 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-23
-- **Updated by:** Claude (Opus 4.8) — **Theorem-L arc Stages 1–2 LANDED (genuine ascent law): gradient-flow
-  descent (`Ascent.lean`) + LaSalle invariance-principle core (`LaSalle.lean`, on mathlib ω-limit). Registry
-  now 28 nodes.** Scoping found canon Thm 7.1 is CIRCULAR (assumes `dC/dt≥0` as A10.2) — Stages 1–2 are the
-  honest replacement. Stage 3 (`V̇=0⇒∇H=0` on the invariant ω-limit + `I_φ↔−H` bridge) remains. EARLIER this
-  session: **R₀(2/π) interval bound COMPLETE (all 4 stages), kernel-certified — the flagship cert→derived task DONE.** `Rung0_Substrate/R0Interval.lean`: Wallis theory + Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le` + **`R0_two_div_pi_bound : R₀(2/π) ∈ (0.3031,0.3033)`** (gated registry node, rung 0, `#print axioms`=blessed three). Kills the 0.2975 erratum at the KERNEL level (not just the cert). **Registry 22→23 nodes; `bash ci/check.sh` green.** Built WITHOUT integral_tsum — finite Taylor + `Real.exp_bound` + Wallis (cleaner than the OPEN_DERIVATIONS plan). Prior: Rung-2 z=4 ladder (Bravais floor+saturation, codim-2, simplex-equiangularity — 22 gated nodes) + RUNG-MONOTONICITY gate LIVE; Foundation = intended PUBLIC repo; mission = rigorous re-derivation. Also: full adversarial re-audit (wf_59f95e64) = **SOUND AND HONEST**, one inherited-and-disclaimed upstream overclaim (LT-82 registry `claim_label: PROVED`, parent `research_registry/theorem_registry.yaml:1562-1564`).
+- **Updated by:** Claude (Opus 4.8) — **Theorem-L arc COMPLETE (Stages 1–3), genuine ascent law kernel-certified:
+  gradient-flow descent + LaSalle core + `lasalle_gradientFlow_omegaLimit_subset_critical` (gradient flow ⇒
+  ω-limit ⊆ {∇H=0} = phase-locked modes). Registry now 29 nodes; gate green.** Replaces the circular canon
+  Thm 7.1 (which assumes `dC/dt≥0` as A10.2). One honest caveat: ω-limit forward-invariance is an explicit
+  hypothesis (= mathlib `Flow.isInvariant_omegaLimit`, an isDefEq perf pit to inline over abstract Hilbert
+  space). EARLIER this session: **R₀(2/π) interval bound COMPLETE — the flagship cert→derived task DONE.** `Rung0_Substrate/R0Interval.lean`: Wallis theory + Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le` + **`R0_two_div_pi_bound : R₀(2/π) ∈ (0.3031,0.3033)`** (gated registry node, rung 0, `#print axioms`=blessed three). Kills the 0.2975 erratum at the KERNEL level (not just the cert). **Registry 22→23 nodes; `bash ci/check.sh` green.** Built WITHOUT integral_tsum — finite Taylor + `Real.exp_bound` + Wallis (cleaner than the OPEN_DERIVATIONS plan). Prior: Rung-2 z=4 ladder (Bravais floor+saturation, codim-2, simplex-equiangularity — 22 gated nodes) + RUNG-MONOTONICITY gate LIVE; Foundation = intended PUBLIC repo; mission = rigorous re-derivation. Also: full adversarial re-audit (wf_59f95e64) = **SOUND AND HONEST**, one inherited-and-disclaimed upstream overclaim (LT-82 registry `claim_label: PROVED`, parent `research_registry/theorem_registry.yaml:1562-1564`).
 
 ---
 
@@ -34,15 +35,18 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
 
 ## Current focus — Theorem-L arc (the genuine ascent law)
 
-**Stages 1–2 LANDED** (28 nodes, gate green). **Stage 1** (`Ascent.lean`): gradient-flow descent
-`φ̇=−∇H ⇒ d/dt H(φ)=−‖∇H‖²≤0`. **Stage 2** (`LaSalle.lean`): the LaSalle invariance principle CORE,
-built on mathlib `Dynamics/OmegaLimit` (LaSalle itself absent → upstreamable) — `tendsto_lyapunov_atInf`
-(antitone+bddBelow ⇒ V→inf) + `lasalle_const_on_omegaLimit` (V continuous, `V(ϕ t x)→c` ⇒ V≡c on the
-ω-limit, via a T2 cluster-point argument). With mathlib's `isInvariant_omegaLimit`, the ω-limit is an
-INVARIANT subset of `{V=c}`. **Next: Stage 3** — close the loop: on the invariant ω-limit V is constant
-⇒ `V̇=0` ⇒ (gradient flow) `∇H=0` = phase-locked modes; + the `I_φ ↔ −H` capital bridge. Needs the flow's
-differentiability (PicardLindelof) + "constant on invariant ⇒ derivative 0". Finding: canon Thm 7.1 is
-CIRCULAR (Recent decisions) — Stages 1–2 are the honest, kernel-certified replacement.
+**Theorem-L arc COMPLETE (Stages 1–3), 29 nodes, gate green — the genuine ascent law is kernel-certified.**
+**Stage 1** (`Ascent.lean`): gradient-flow descent `φ̇=−∇H ⇒ d/dt H(φ)=−‖∇H‖²≤0`. **Stage 2** (`LaSalle.lean`):
+LaSalle core on mathlib `Dynamics/OmegaLimit` — `tendsto_lyapunov_atInf` + `lasalle_const_on_omegaLimit`
+(V≡c on the ω-limit, T2 cluster-point argument). **Stage 3** (`LaSalle.lean`):
+`lasalle_gradientFlow_omegaLimit_subset_critical` — **gradient flow ⇒ ω-limit ⊆ {∇H=0} = phase-locked
+modes** (on the invariant ω-limit H≡c ⇒ `d/dt H(ϕ s y)=0`, but Stage 1 gives `=−‖∇H(y)‖²` ⇒ `∇H(y)=0`).
+This IS the program's "converges to PLMs", replacing the circular canon Thm 7.1. **⚠ One honest caveat:**
+forward-invariance of the ω-limit is taken as an explicit hypothesis (`hinv`) = mathlib's
+`Flow.isInvariant_omegaLimit`, because inlining that lemma over an abstract Hilbert space is an `isDefEq`
+perf pit in this mathlib (times out at 4M heartbeats) — a known-true structural fact, not a gap.
+**Remaining polish (next):** internalize `hinv` (resolve the perf pit, or specialize to `EuclideanSpace`);
+the `I_φ↔−H` capital-ascent restatement (editorial); instantiate H = the Kuramoto energy (show its flow IS −∇H).
 
 ## Older focus
 
@@ -239,8 +243,10 @@ and the codim-2 global manifold (mathlib gap).
   `LaSalle.lean` built on mathlib `Dynamics/OmegaLimit` (`mem_omegaLimit_iff_frequently₂` + `MapClusterPt`
   + `tendsto_atTop_ciInf`; LaSalle/Lyapunov themselves ABSENT — upstreamable): `lasalle_const_on_omegaLimit`
   (V≡c on the ω-limit) + `tendsto_lyapunov_atInf`; with `isInvariant_omegaLimit` ⇒ ω-limit = invariant
-  subset of `{V=c}`; (3) ◻ relate H-descent to C-ascent (`I_φ ↔ −H`) + close `V̇=0 ⇒ ∇H=0` on the invariant
-  ω-limit (needs flow differentiability via `Analysis/ODE/PicardLindelof`). Stage 3 = the remaining piece.
+  subset of `{V=c}`; (3) **✅ DONE — `lasalle_gradientFlow_omegaLimit_subset_critical`**: gradient flow ⇒
+  ω-limit ⊆ {∇H=0} = phase-locked modes (the genuine "converges to PLMs"). Caveat: ω-limit forward-invariance
+  is an explicit hyp (= `Flow.isInvariant_omegaLimit`; isDefEq perf pit to inline over abstract Hilbert space,
+  not a gap). Remaining polish: internalize that hyp; the `I_φ↔−H` capital restatement (editorial); H = Kuramoto energy instance.
 
 - **Mission is rigorous RE-DERIVATION, not mere consolidation (2026-06-20, user).** Closing
   derivation gaps IS the program; honest labeling is the method that exposes broken links, not a

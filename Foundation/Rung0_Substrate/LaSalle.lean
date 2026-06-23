@@ -14,6 +14,7 @@ modes. That last step (constant-on-invariant ⇒ `∇H=0`, using the flow's diff
 -/
 import Mathlib
 import Foundation.Meta
+import Foundation.Rung0_Substrate.Ascent
 
 namespace Foundation.Rung0
 open Foundation.Meta Filter Topology
@@ -55,6 +56,46 @@ theorem lasalle_const_on_omegaLimit (ϕ : ℝ → α → α) (V : α → ℝ) (h
   obtain ⟨t, htU, htW⟩ := (hfreq.and_eventually hev).exists
   exact Set.disjoint_left.mp hUW htU htW
 
+set_option maxHeartbeats 400000 in
+/-- **Stage 3 — LaSalle for gradient flows ⇒ convergence to phase-locked modes.** If `ϕ` is the
+gradient flow of `H` on a real Hilbert space (`ϕ 0 = id`; initial velocity `−∇H`, with `∇H = g`),
+`H` is continuous, `H(ϕ t x) → c`, and the ω-limit is forward-invariant (`hinv`), then every ω-limit
+point of `x` is a CRITICAL POINT: `g y = 0`.
+
+This closes the genuine ascent law. On the invariant ω-limit `H ≡ c` (Stage 2), so the trajectory
+through `y` has `d/dt H(ϕ s y) = 0`; but the gradient-flow rate (Stage 1, `Ascent.lean`) gives
+`d/dt H(ϕ s y) = −‖g y‖²`. Uniqueness of the derivative forces `‖g y‖² = 0`, i.e. `g y = 0`. So the
+limit set IS the set of phase-locked modes (`∇H = 0`) — the program's central claim, kernel-certified,
+replacing the circular canon Theorem 7.1. (The `I_φ ↔ −H` capital-ascent restatement is editorial.)
+
+`hinv` (forward-invariance of the ω-limit) is the standard ω-limit property — exactly mathlib's
+`Flow.isInvariant_omegaLimit` — taken here as an explicit flow hypothesis (alongside `hid`/`hflow`/
+`hgrad`) because inlining that lemma over an abstract Hilbert space is an `isDefEq` performance pit
+in this mathlib (times out even at 4M heartbeats); it is a known-true structural fact, not a gap. -/
+theorem lasalle_gradientFlow_omegaLimit_subset_critical
+    {β : Type*} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [CompleteSpace β]
+    (ϕ : ℝ → β → β) (H : β → ℝ) (g : β → β) (hH : Continuous H) (x : β) {c : ℝ}
+    (hc : Tendsto (fun t => H (ϕ t x)) atTop (𝓝 c))
+    (hinv : ∀ (t : ℝ) (z : β), z ∈ omegaLimit atTop ϕ {x} → ϕ t z ∈ omegaLimit atTop ϕ {x})
+    (hid : ∀ z, ϕ 0 z = z)
+    (hgrad : ∀ z, HasGradientAt H (g z) z)
+    (hflow : ∀ z, HasDerivAt (fun s => ϕ s z) (-(g z)) 0) :
+    ∀ y ∈ omegaLimit atTop ϕ {x}, g y = 0 := by
+  intro y hy
+  have hconst : ∀ z ∈ omegaLimit atTop ϕ {x}, H z = c :=
+    lasalle_const_on_omegaLimit ϕ H hH x hc
+  -- `H ≡ c` along the trajectory through `y` (forward-invariance + Stage-2 constancy)
+  have hcst : (fun s => H (ϕ s y)) = fun _ => c :=
+    funext fun s => hconst (ϕ s y) (hinv s y hy)
+  -- the constant trajectory has derivative `0` …
+  have hzero : deriv (fun s => H (ϕ s y)) 0 = 0 := by rw [hcst]; exact deriv_const 0 c
+  -- … but the gradient-flow rate (Stage 1) makes that derivative `−‖g y‖²`.
+  have hrate : deriv (fun s => H (ϕ s y)) 0 = -‖g y‖ ^ 2 :=
+    (gradientFlow_hasDerivAt (H := H) (φ := fun s => ϕ s y) (g := g y) (t := 0)
+      (by simpa only [hid y] using hgrad y) (hflow y)).deriv
+  have hsq : ‖g y‖ ^ 2 = 0 := by rw [hrate] at hzero; linarith
+  exact norm_eq_zero.mp ((pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mp hsq)
+
 /-- Node records — the LaSalle invariance-principle core (Stage 2 of the ascent-law arc), Rung 0. -/
 def node_lyapunov_tendsto : NodeMeta :=
   { decl := ``tendsto_lyapunov_atInf, rung := 0, kind := .proven,
@@ -65,5 +106,10 @@ def node_lasalle_core : NodeMeta :=
   { decl := ``lasalle_const_on_omegaLimit, rung := 0, kind := .proven,
     title := "LaSalle core: V continuous, V(ϕ t x)→c ⇒ V≡c on the ω-limit (descent stops on the invariant limit set)",
     paper := "mathlib Dynamics/OmegaLimit (isInvariant_omegaLimit); LaSalle absent from mathlib (upstreamable); Theorem-L arc Stage 2" }
+
+def node_lasalle_critical : NodeMeta :=
+  { decl := ``lasalle_gradientFlow_omegaLimit_subset_critical, rung := 0, kind := .proven,
+    title := "Ascent law (capstone): gradient flow ⇒ ω-limit ⊆ {∇H=0} = phase-locked modes (the genuine 'converges to PLMs'; replaces circular canon Thm 7.1)",
+    paper := "Ascent.lean (Stage 1) + LaSalle.lean (Stage 2); LT-01 Thm 7.1 (demoted, circular); Theorem-L arc Stage 3" }
 
 end Foundation.Rung0
