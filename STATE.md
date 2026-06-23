@@ -156,15 +156,15 @@ and the codim-2 global manifold (mathlib gap).
    HYPOTHESIS despite 8/8 PASS (chiral grading is PROVEN in our Lean); "LT-81" collides (2D-honeycomb
    selection paper unregistered).
 
-1. **✅ DONE (P0 flagship) — `R₀(2/π)` value derived in Lean (cert → kernel-certified bound).**
-   All 4 stages landed + gated (`Rung0_Substrate/R0Interval.lean`, node `R0_two_div_pi_bound`,
-   registry 23 nodes): Wallis theory (`W 0..W 12`, closed form `W(2j)=π·C(2j,j)/4ʲ`) → Taylor-remainder
-   enclosures `I0_taylor_le`/`I1_taylor_le` (`Real.exp_bound` + Wallis, NO integral_tsum) →
-   `R₀(2/π)∈(0.3031,0.3033)`. **The 0.2975 erratum is now a KERNEL theorem-violation, not just a cert
-   failure.** **NEXT (cheap follow-ons, now that R₀ machinery exists):** α_BKT=137.032 (rides the same
-   enclosures + a Banach iteration), the LT-186 ratios (`K_cross=8/π²`, `R₀(K_cross)=3/8`), the Bessel
-   roots `r_c=1.528`/`K*=0.97` (IVT + interval eval on R₀/R₀′). Tighten R₀ to the cert's 1e-7 with
-   `pi_gt_d20`/`lt_d20` if wanted (current (0.3031,0.3033) already excludes 0.2975 decisively).
+1. **✅ DONE (P0 flagship) — `R₀(2/π)` value derived in Lean (cert → kernel-certified bound) + α skeleton.**
+   All 4 stages landed + gated (`Rung0_Substrate/R0Interval.lean`, registry **24 nodes**): Wallis theory
+   (`W 0..W 12`, closed form `W(2j)=π·C(2j,j)/4ʲ`) → Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le`
+   (`Real.exp_bound` + Wallis, NO integral_tsum) → `R0_two_div_pi_bound : R₀(2/π)∈(0.3031,0.3033)` →
+   **`inv_R0_pow4_skeleton : 1/R₀(2/π)⁴∈(118.1,118.6)`** (the α `R₀⁻⁴` skeleton, =118.32, ~97% of ln(1/α)).
+   **The 0.2975 erratum is now a KERNEL theorem-violation.** **Remaining α follow-ons (cheap-ish):**
+   full `1/α_BKT=137.032` (needs the `(4/π)^{1/√e+α/2π}` rpow/log/exp step — a separate interval task,
+   NOT trivial), the LT-186 ratios (`K_cross=8/π²`, `R₀(K_cross)=3/8`), the Bessel roots `r_c=1.528`/`K*=0.97`
+   (IVT + interval eval on R₀/R₀′). Tighten R₀ to 1e-7 with `pi_gt_d20`/`lt_d20` if wanted.
 2. **P0 — Host CI on a remote.** Gates work locally (`ci/check.sh`, `ci/negative_test.sh`);
    remaining: register a `foundation/` remote (public/private + GitHub org = user's call), drop
    `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative-test on a PR.
@@ -206,6 +206,15 @@ and the codim-2 global manifold (mathlib gap).
   with the BKT value as a one-λ functional minimum — or confirm 2/π is irreducibly imported (spine §3,§8,§9).
 
 ## Recent decisions
+
+- **Big next arc = close Theorem L (the ascent law `dC/dt≥0 → PLMs`) (2026-06-22, user).** After the
+  R₀ flagship + α skeleton, the chosen major investment is solidifying Rung 0's CENTRAL law — the spine's
+  "one law" that is currently the only headline NOT in the kernel (proven-CONDITIONAL on A1–A10 + LaSalle).
+  **Scoping result: LaSalle is NOT in mathlib, but the precursors ARE** (`Dynamics/OmegaLimit.lean`
+  `omegaLimit`+`isClosed_omegaLimit`+`mapsTo_omegaLimit`; `Dynamics/Flow.lean` `IsInvariant`/`Flow`) — so
+  Theorem L = build LaSalle on mathlib's ω-limit/invariance scaffolding, then apply to the capital Lyapunov
+  function. A deliberate mathlib-grade sub-project (the next major arc), not a quick cert. Canon proof:
+  `papers/current/lattice_theory/canon/v4_2026-02-14/01_coherence_capital_product_theorem.md` (Thm 7.1 + A1–A10).
 
 - **Mission is rigorous RE-DERIVATION, not mere consolidation (2026-06-20, user).** Closing
   derivation gaps IS the program; honest labeling is the method that exposes broken links, not a

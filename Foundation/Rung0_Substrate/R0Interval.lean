@@ -322,4 +322,29 @@ def node_R0_value : NodeMeta :=
     title := "R₀(2/π) ∈ (0.3031,0.3033): kernel-certified value bound (= 0.30320246, ≠ 0.2975 erratum)",
     paper := "foundation/certs/R0_value/r0_cert.py; OPEN_DERIVATIONS.md (kind-A flagship)" }
 
+/-- **The α skeleton (rigid core), kernel-certified.** `1/R₀(2/π)⁴ ∈ (118.1, 118.6)`, containing the
+canonical `118.32` — the integer-rigid `R₀⁻⁴` skeleton that is ~97% of `ln(1/α)` (on the log scale:
+`ln(118.32)/ln(137.036)=0.97`), the part VISION calls "strong and real" (LT-106/187). Rides the R₀
+node. HONEST: this is the SKELETON, not α itself — the full `1/α_BKT=137.032` multiplies by the
+`(4/π)^{1/√e + α/2π}` VP/LCE factor (an rpow step, separate task), and the whole rests on the
+IMPORTED `2/π` + SELECTED `z=4`. The exponent `4` here is the literal power, not yet tied to the
+Rung-2 diamond-coordination node (that linkage is the physics reading, not a Lean dependency). -/
+theorem inv_R0_pow4_skeleton :
+    (118.1 : ℝ) < 1 / R0 (2 / π) ^ 4 ∧ 1 / R0 (2 / π) ^ 4 < 118.6 := by
+  obtain ⟨hlo, hhi⟩ := R0_two_div_pi_bound
+  have hpos : 0 < R0 (2 / π) := by linarith
+  have hp4 : 0 < R0 (2 / π) ^ 4 := pow_pos hpos 4
+  have h4hi : R0 (2 / π) ^ 4 ≤ (0.3033 : ℝ) ^ 4 := pow_le_pow_left₀ hpos.le hhi.le 4
+  have h4lo : (0.3031 : ℝ) ^ 4 ≤ R0 (2 / π) ^ 4 := pow_le_pow_left₀ (by norm_num) hlo.le 4
+  refine ⟨?_, ?_⟩
+  · rw [lt_div_iff₀ hp4]; nlinarith [h4hi]
+  · rw [div_lt_iff₀ hp4]; nlinarith [h4lo]
+
+/-- Node record — the α `R₀⁻⁴` skeleton (rigid core of 1/α). Rung 0 (mechanically just `R₀⁻⁴` at the
+R₀ value; the z=4 physics reading is interpretive, not a Lean dep). -/
+def node_alpha_skeleton : NodeMeta :=
+  { decl := ``inv_R0_pow4_skeleton, rung := 0, kind := .proven,
+    title := "α skeleton 1/R₀(2/π)⁴ ∈ (118.1,118.6) (= 118.32, ~97% of ln(1/α) on log scale; rigid core)",
+    paper := "foundation/certs/alpha_readout/alpha_cert.py; OPEN_DERIVATIONS.md (LT-106/187)" }
+
 end Foundation.Bessel
