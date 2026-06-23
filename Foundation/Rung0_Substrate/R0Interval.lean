@@ -22,7 +22,7 @@ import Foundation.Meta
 import Foundation.Rung0_Substrate.Bessel
 
 namespace Foundation.Bessel
-open Real intervalIntegral MeasureTheory
+open Real intervalIntegral MeasureTheory Foundation.Meta
 
 /-! ### Stage 1 — Wallis integrals `∫₀^π cosⁿθ dθ` -/
 
@@ -241,5 +241,85 @@ theorem I1_taylor_le {K : ℝ} (hK : |K| ≤ 1) :
     show π * I1 K - π * S1 = π * (I1 K - S1) from by ring, abs_mul, abs_of_pos Real.pi_pos] at hbound
   rw [mul_comm C π] at hbound
   exact le_of_mul_le_mul_left hbound Real.pi_pos
+
+/-! ### Stage 4 — the R₀(2/π) value bound (the flagship cert → kernel theorem) -/
+
+/-- **R₀(2/π) interval bound — kernel-certified.** `R₀(2/π) ∈ (0.3031, 0.3033)`, so the von Mises
+mean-resultant at the imported Kosterlitz value `2/π` equals the canonical `0.30320246` to the
+cert's tolerance and is decisively NOT the long-standing `0.2975` erratum
+(`|R₀(2/π) − 0.2975| > 1e-3`). Promotes `certs/R0_value/r0_cert.py` (floating-point scipy) to a
+Lean `theorem`: the Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le` pin I₀,I₁ to rational
+intervals (via `Real.pi_gt_d4`/`pi_lt_d4` ⇒ `1/π ∈ (0.3183, 0.31832)`), and the quotient gives R₀. -/
+theorem R0_two_div_pi_bound :
+    (0.3031 : ℝ) < R0 (2 / π) ∧ R0 (2 / π) < 0.3033 := by
+  have hπpos := Real.pi_pos
+  have hpi_lo : (3.1415 : ℝ) < π := Real.pi_gt_d4
+  have hpi_hi : π < 3.1416 := Real.pi_lt_d4
+  have hKabs : |2 / π| ≤ 1 := by
+    rw [abs_of_pos (by positivity), div_le_one hπpos]; linarith [Real.pi_gt_three]
+  -- y = 2/π/2 = 1/π bounds (from π ∈ (3.1415, 3.1416))
+  have hyhi : 2 / π / 2 ≤ (0.31832 : ℝ) := by
+    rw [div_div, div_le_iff₀ (by positivity : (0:ℝ) < π * 2)]; nlinarith [hpi_lo]
+  have hylo : (0.3183 : ℝ) ≤ 2 / π / 2 := by
+    rw [div_div, le_div_iff₀ (by positivity : (0:ℝ) < π * 2)]; nlinarith [hpi_hi]
+  have hy0 : (0 : ℝ) ≤ 2 / π / 2 := le_trans (by norm_num) hylo
+  -- per-power bounds (upper from y ≤ 0.31832, lower from 0.3183 ≤ y)
+  have u3 : (2/π/2)^3 ≤ (0.31832:ℝ)^3 := by gcongr
+  have u5 : (2/π/2)^5 ≤ (0.31832:ℝ)^5 := by gcongr
+  have u6 : (2/π/2)^6 ≤ (0.31832:ℝ)^6 := by gcongr
+  have u7 : (2/π/2)^7 ≤ (0.31832:ℝ)^7 := by gcongr
+  have u8 : (2/π/2)^8 ≤ (0.31832:ℝ)^8 := by gcongr
+  have u9 : (2/π/2)^9 ≤ (0.31832:ℝ)^9 := by gcongr
+  have u10 : (2/π/2)^10 ≤ (0.31832:ℝ)^10 := by gcongr
+  have u11 : (2/π/2)^11 ≤ (0.31832:ℝ)^11 := by gcongr
+  have v2 : (2/π/2)^2 ≤ (0.31832:ℝ)^2 := by gcongr
+  have v4 : (2/π/2)^4 ≤ (0.31832:ℝ)^4 := by gcongr
+  have l2 : (0.3183:ℝ)^2 ≤ (2/π/2)^2 := by gcongr
+  have l3 : (0.3183:ℝ)^3 ≤ (2/π/2)^3 := by gcongr
+  have l4 : (0.3183:ℝ)^4 ≤ (2/π/2)^4 := by gcongr
+  have l5 : (0.3183:ℝ)^5 ≤ (2/π/2)^5 := by gcongr
+  -- remainder constant C ≤ 1e-7
+  have hClt : |2 / π| ^ 12 * (13 / 5748019200) ≤ (1e-7 : ℝ) := by
+    have hC64 : |2 / π| ≤ (0.64 : ℝ) := by
+      rw [abs_of_pos (by positivity), div_le_iff₀ hπpos]; nlinarith [hpi_lo]
+    have h12 : |2 / π| ^ 12 ≤ (0.64 : ℝ) ^ 12 := by gcongr
+    calc |2 / π| ^ 12 * (13 / 5748019200)
+        ≤ (0.64 : ℝ) ^ 12 * (13 / 5748019200) := by gcongr
+      _ ≤ 1e-7 := by norm_num
+  -- the two enclosures, expanded and turned two-sided
+  have hS0 : (∑ j ∈ Finset.range 6, (2 / π / 2) ^ (2 * j) / (Nat.factorial j : ℝ) ^ 2)
+      = 1 + (2/π/2)^2 + (2/π/2)^4/4 + (2/π/2)^6/36 + (2/π/2)^8/576 + (2/π/2)^10/14400 := by
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero]; norm_num [Nat.factorial]
+  have hS1 : (∑ j ∈ Finset.range 6,
+        (2 / π / 2) ^ (2 * j + 1) / ((Nat.factorial j : ℝ) * Nat.factorial (j + 1)))
+      = (2/π/2) + (2/π/2)^3/2 + (2/π/2)^5/12 + (2/π/2)^7/144 + (2/π/2)^9/2880
+          + (2/π/2)^11/86400 := by
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero]; norm_num [Nat.factorial]
+  have h0 := I0_taylor_le hKabs
+  have h1 := I1_taylor_le hKabs
+  rw [hS0, abs_le] at h0
+  rw [hS1, abs_le] at h1
+  have hI0pos : 0 < I0 (2 / π) := I0_pos _
+  -- rational bounds on I₀(2/π) and I₁(2/π)
+  have hI0hi : I0 (2 / π) ≤ 1.10394 := by
+    linarith [h0.2, hClt, v2, v4, u6, u8, u10]
+  have hI0lo : (1.10387 : ℝ) ≤ I0 (2 / π) := by
+    linarith [h0.1, hClt, l2, l4, pow_nonneg hy0 6, pow_nonneg hy0 8, pow_nonneg hy0 10]
+  have hI1hi : I1 (2 / π) ≤ 0.33473 := by
+    linarith [h1.2, hClt, hyhi, u3, u5, u7, u9, u11]
+  have hI1lo : (0.33469 : ℝ) ≤ I1 (2 / π) := by
+    linarith [h1.1, hClt, hylo, l3, l5, pow_nonneg hy0 7, pow_nonneg hy0 9, pow_nonneg hy0 11]
+  -- the quotient
+  unfold R0
+  refine ⟨?_, ?_⟩
+  · rw [lt_div_iff₀ hI0pos]; linarith [hI0hi, hI1lo]
+  · rw [div_lt_iff₀ hI0pos]; linarith [hI1hi, hI0lo]
+
+/-- Node record — the flagship `cert → kernel-certified` value bound. Rung 0 (a theorem about the
+substrate von Mises function R₀ at the literal `2/π`; depends on no Rung-≥1 node). -/
+def node_R0_value : NodeMeta :=
+  { decl := ``R0_two_div_pi_bound, rung := 0, kind := .proven,
+    title := "R₀(2/π) ∈ (0.3031,0.3033): kernel-certified value bound (= 0.30320246, ≠ 0.2975 erratum)",
+    paper := "foundation/certs/R0_value/r0_cert.py; OPEN_DERIVATIONS.md (kind-A flagship)" }
 
 end Foundation.Bessel

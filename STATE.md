@@ -4,7 +4,7 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-22
-- **Updated by:** Claude (Opus 4.8) — **R₀(2/π) interval bound STAGES 1–3 LANDED, kernel-clean** (`Rung0_Substrate/R0Interval.lean`, wired into `Foundation.lean`; `bash ci/check.sh` green, registry still 22 nodes — no NodeMeta yet, the final R₀ value theorem will be the node). Wallis integrals + both Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le` done; only the Stage-4 numeric finish (R₀=I₁/I₀ interval) remains. Prior: Rung-2 z=4 ladder (Bravais floor+saturation, codim-2, simplex-equiangularity — 22 gated nodes) + RUNG-MONOTONICITY gate LIVE; Foundation = intended PUBLIC repo; mission = rigorous re-derivation. Also: full adversarial re-audit (wf_59f95e64) = **SOUND AND HONEST**, one inherited-and-disclaimed upstream overclaim (LT-82 registry `claim_label: PROVED`, parent `research_registry/theorem_registry.yaml:1562-1564`).
+- **Updated by:** Claude (Opus 4.8) — **R₀(2/π) interval bound COMPLETE (all 4 stages), kernel-certified — the flagship cert→derived task DONE.** `Rung0_Substrate/R0Interval.lean`: Wallis theory + Taylor-remainder enclosures `I0_taylor_le`/`I1_taylor_le` + **`R0_two_div_pi_bound : R₀(2/π) ∈ (0.3031,0.3033)`** (gated registry node, rung 0, `#print axioms`=blessed three). Kills the 0.2975 erratum at the KERNEL level (not just the cert). **Registry 22→23 nodes; `bash ci/check.sh` green.** Built WITHOUT integral_tsum — finite Taylor + `Real.exp_bound` + Wallis (cleaner than the OPEN_DERIVATIONS plan). Prior: Rung-2 z=4 ladder (Bravais floor+saturation, codim-2, simplex-equiangularity — 22 gated nodes) + RUNG-MONOTONICITY gate LIVE; Foundation = intended PUBLIC repo; mission = rigorous re-derivation. Also: full adversarial re-audit (wf_59f95e64) = **SOUND AND HONEST**, one inherited-and-disclaimed upstream overclaim (LT-82 registry `claim_label: PROVED`, parent `research_registry/theorem_registry.yaml:1562-1564`).
 
 ---
 
@@ -156,24 +156,15 @@ and the codim-2 global manifold (mathlib gap).
    HYPOTHESIS despite 8/8 PASS (chiral grading is PROVEN in our Lean); "LT-81" collides (2D-honeycomb
    selection paper unregistered).
 
-1. **P0 — ACTIVE — Kind-A flagship: derive `R₀(2/π)` value in Lean (cert → kernel-certified bound).**
-   The marquee "cert → derived" task (`OPEN_DERIVATIONS.md`), in 4 stages in `Rung0_Substrate/R0Interval.lean`:
-   - **✅ STAGE 1 (Wallis) DONE, kernel-clean** — `W n = ∫₀^π cosⁿθ`: `W 0=π`, `W 1=0`, recursion
-     `W(n+2)=(n+1)/(n+2)·W n` (via `integral_cos_pow`, boundary vanishes on [0,π]), `W_odd=0`,
-     closed form `W(2j)=π·C(2j,j)/4ʲ` (via `Nat.succ_mul_centralBinom_succ`). `#print axioms` = blessed three.
-   - **✅ STAGES 2–3 (enclosure) DONE, kernel-clean** — **better architecture than the integral_tsum
-     plan**: a finite Taylor expansion (degree 11) with `Real.exp_bound`'s Lagrange remainder
-     (uniform since `|K cosθ| ≤ |K| ≤ 1`), integrated term-by-term against the Wallis values — NO
-     dominated-convergence / infinite-sum reindex / summability. `I0_taylor_le` + `I1_taylor_le`:
-     `|I₀(K) − Σⱼ₌₀..₅ (K/2)^{2j}/(j!)²| ≤ |K|¹²·13/(12!·12)` and the odd analogue for I₁
-     (`(K/2)^{2j+1}/(j!(j+1)!)`). `#print axioms` = blessed three. Built on `integral_cos_pow`,
-     `Real.exp_bound`, `intervalIntegral.{integral_finsetSum,integral_const_mul,norm_integral_le_of_norm_le_const}`.
-   - **◻ STAGE 4 (numeric finish):** at K=2/π, bound S₀,S₁ (rationals, via `Real.pi_gt_d2/lt_d2`
-     → 1/π∈(0.3174,0.3185); `pi_gt_d20`/`lt_d20` available if tighter wanted) + the tiny remainder
-     C≈1e-11, then `R₀=I₁/I₀ ∈ (0.302,0.304)` (kills the 0.2975 erratum at kernel level; tighten to the
-     cert's 1e-7 with more π digits) as a `theorem` + a new `NodeMeta` node, wire into `ci/check.sh`.
-     (Cert's true tolerance is 1e-7, true gap 1.67e-9 — the docs' "<1e-9" is itself slightly off.)
-   Then α_BKT + the ratios + Bessel roots follow cheaply.
+1. **✅ DONE (P0 flagship) — `R₀(2/π)` value derived in Lean (cert → kernel-certified bound).**
+   All 4 stages landed + gated (`Rung0_Substrate/R0Interval.lean`, node `R0_two_div_pi_bound`,
+   registry 23 nodes): Wallis theory (`W 0..W 12`, closed form `W(2j)=π·C(2j,j)/4ʲ`) → Taylor-remainder
+   enclosures `I0_taylor_le`/`I1_taylor_le` (`Real.exp_bound` + Wallis, NO integral_tsum) →
+   `R₀(2/π)∈(0.3031,0.3033)`. **The 0.2975 erratum is now a KERNEL theorem-violation, not just a cert
+   failure.** **NEXT (cheap follow-ons, now that R₀ machinery exists):** α_BKT=137.032 (rides the same
+   enclosures + a Banach iteration), the LT-186 ratios (`K_cross=8/π²`, `R₀(K_cross)=3/8`), the Bessel
+   roots `r_c=1.528`/`K*=0.97` (IVT + interval eval on R₀/R₀′). Tighten R₀ to the cert's 1e-7 with
+   `pi_gt_d20`/`lt_d20` if wanted (current (0.3031,0.3033) already excludes 0.2975 decisively).
 2. **P0 — Host CI on a remote.** Gates work locally (`ci/check.sh`, `ci/negative_test.sh`);
    remaining: register a `foundation/` remote (public/private + GitHub org = user's call), drop
    `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative-test on a PR.
