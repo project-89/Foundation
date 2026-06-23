@@ -28,7 +28,16 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
 
 ---
 
-## Current focus
+## Current focus — Theorem-L arc (the genuine ascent law)
+
+**Stage 1 (gradient-flow Lyapunov descent) LANDED** (`Ascent.lean`, 26 nodes, gate green). Next: **Stage 2
+= the LaSalle invariance principle** (convergence to `{∇H=0}` = PLMs), built on mathlib `Dynamics/OmegaLimit`
+(`omegaLimit`, `isInvariant_omegaLimit`, `nonempty_omegaLimit_of_isCompact_absorbing`) + `Dynamics/Flow` +
+`Analysis/ODE/PicardLindelof` (LaSalle absent from mathlib → upstreamable). Then Stage 3 = the `I_φ ↔ −H`
+capital bridge. Finding from scoping: canon Thm 7.1 is CIRCULAR (see Recent decisions) — Stage 1 is the
+honest replacement for its assumed `dC/dt≥0`.
+
+## Older focus
 
 **Founding done; now migrating the corpus into `foundation/` rung by rung, with the anti-drift
 machine enforcing honesty.** Spine + methodology + the enforcement gate are in place, and the
@@ -216,8 +225,10 @@ and the codim-2 global manifold (mathlib gap).
   AUXILIARY Thm 7.2 (Lohe/Kuramoto consensus: `V=½Σ‖xᵢ−xⱼ‖²`, `dV/dt ≤ −2κλ₁(L_G)V`). This sharpens the
   standing LT-01 drift flag (PROVED rounds up the ascent law) with the exact mechanism. **REFRAME:** the
   arc should target the GENUINE Lyapunov-descent law, not the circular 7.1 —
-  (1) Kuramoto/XY gradient-flow descent `dH/dt = −‖∇_φ H‖² ≤ 0` (LT-02 pure-math core, Prop 3.1 / Thm 6.1;
-  a clean chain-rule lemma, provable NOW, no LaSalle needed); (2) **LaSalle invariance principle** built on
+  (1) **✅ DONE — Kuramoto/XY gradient-flow descent** `Rung0_Substrate/Ascent.lean`: `gradientFlow_hasDerivAt`
+  (`φ̇=−∇H ⇒ d/dt H(φ)=−‖∇H‖²`) + `gradientFlow_descent` (`⇒ d/dt H(φ)≤0`), abstract on any real Hilbert
+  space (`HasGradientAt`+`comp_hasDerivAt`+`toDual`), kernel-clean (blessed three), registry **26 nodes**.
+  This is the honest core the circular 7.1 only ASSUMED; (2) **LaSalle invariance principle** built on
   mathlib (`Dynamics/OmegaLimit` `omegaLimit`/`isClosed_omegaLimit`/`isInvariant_omegaLimit`/
   `nonempty_omegaLimit_of_isCompact_absorbing`; `Dynamics/Flow` `IsInvariant`/`Flow`; `Analysis/ODE/PicardLindelof`
   for the flow; `tendsto_atTop_ciSup` for bounded-monotone) — LaSalle/Lyapunov themselves ABSENT, a real
