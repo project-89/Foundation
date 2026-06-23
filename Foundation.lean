@@ -8,6 +8,7 @@ import Foundation.Rung0_Substrate.Bessel
 import Foundation.Rung0_Substrate.BesselDeriv
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.Fiedler
+import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac

@@ -3,8 +3,8 @@
 *Updated IN PLACE every session. Not a per-session handoff — this file IS the handoff. Keep it
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
-- **Last updated:** 2026-06-20
-- **Updated by:** Claude (Opus 4.8) — Rung-2 z=4 ladder: Bravais floor+saturation + codim-2 + **simplex-equiangularity LANDED — 22 gated nodes**; **RUNG-MONOTONICITY gate LIVE** (rungs now Lean-ENFORCED; `ci/rung_negative_test.sh` bites); codim-2 global manifold = mathlib gap (FRONTIER); Foundation = intended PUBLIC repo; mission = rigorous re-derivation
+- **Last updated:** 2026-06-22
+- **Updated by:** Claude (Opus 4.8) — **R₀(2/π) interval bound STAGE 1 (Wallis) LANDED, kernel-clean** (`Rung0_Substrate/R0Interval.lean`, wired into `Foundation.lean`; `bash ci/check.sh` green, registry still 22 nodes — no NodeMeta yet, the final R₀ value theorem will be the node). Prior: Rung-2 z=4 ladder (Bravais floor+saturation, codim-2, simplex-equiangularity — 22 gated nodes) + RUNG-MONOTONICITY gate LIVE; Foundation = intended PUBLIC repo; mission = rigorous re-derivation. Also: full adversarial re-audit (wf_59f95e64) = **SOUND AND HONEST**, one inherited-and-disclaimed upstream overclaim (LT-82 registry `claim_label: PROVED`, parent `research_registry/theorem_registry.yaml:1562-1564`).
 
 ---
 
@@ -156,12 +156,19 @@ and the codim-2 global manifold (mathlib gap).
    HYPOTHESIS despite 8/8 PASS (chiral grading is PROVEN in our Lean); "LT-81" collides (2D-honeycomb
    selection paper unregistered).
 
-1. **P0 — Kind-A flagship: derive `R₀(2/π)` value in Lean (cert → kernel-certified bound).** The
-   marquee "cert → derived" task (`OPEN_DERIVATIONS.md`): (a) prove the integral↔series bridge
-   `(1/π)∫₀^π e^{K cosθ}dθ = Σ(K/2)^{2m}/(m!)²` (term-by-term integration + `∫cos^{2m}=πC(2m,m)/4^m`);
-   (b) series tail bound (`a_{m+1}/a_m ≤ (K/2)²<1/9` → geometric remainder); (c) interval-divide →
-   `\|R₀(2/π)−0.30320246\| < 10⁻⁹` as a `theorem`. ~half-day, no new physics; then α_BKT + the ratios
-   + Bessel roots follow cheaply. Deserves a focused run (it's an interval-arithmetic sub-project).
+1. **P0 — ACTIVE — Kind-A flagship: derive `R₀(2/π)` value in Lean (cert → kernel-certified bound).**
+   The marquee "cert → derived" task (`OPEN_DERIVATIONS.md`), in 4 stages in `Rung0_Substrate/R0Interval.lean`:
+   - **✅ STAGE 1 (Wallis) DONE, kernel-clean** — `W n = ∫₀^π cosⁿθ`: `W 0=π`, `W 1=0`, recursion
+     `W(n+2)=(n+1)/(n+2)·W n` (via `integral_cos_pow`, boundary vanishes on [0,π]), `W_odd=0`,
+     closed form `W(2j)=π·C(2j,j)/4ʲ` (via `Nat.succ_mul_centralBinom_succ`). `#print axioms` = blessed three.
+   - **◻ STAGE 2 (bridge):** `I₀(K)=Σⱼ(K/2)^{2j}/(j!)²`, `I₁(K)=Σⱼ(K/2)^{2j+1}/(j!(j+1)!)`. API found:
+     `Real.exp_eq_exp_ℝ`+`exp_eq_tsum ℝ` (exp series) · `integral_tsum_of_summable_integral_norm`
+     (∑↔∫ swap; bound `Σπ|K|ⁿ/n!=πe^{|K|}`) · `Function.Injective.hasSum_iff`+`W_odd` (even-reindex) ·
+     `choose_mul_factorial_mul_factorial` (C(2j,j)/(2j)!=1/(j!)²). Model: mathlib `Trigonometric/Series.lean`.
+   - **◻ STAGE 3 (enclosure):** partial sum + geometric tail (ratio ≤ (K/2)²=1/π²<1/9 at 2/π).
+   - **◻ STAGE 4 (divide):** `\|R₀(2/π)−0.30320246\| < 10⁻⁹` as a `theorem` + a new `NodeMeta` node.
+   Then α_BKT + the ratios + Bessel roots follow cheaply. Stage 2 (dominated-convergence + even-reindex
+   twice) is the bulk of the budgeted half-day.
 2. **P0 — Host CI on a remote.** Gates work locally (`ci/check.sh`, `ci/negative_test.sh`);
    remaining: register a `foundation/` remote (public/private + GitHub org = user's call), drop
    `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative-test on a PR.
