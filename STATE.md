@@ -3,23 +3,17 @@
 *Updated IN PLACE every session. Not a per-session handoff — this file IS the handoff. Keep it
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
-- **Last updated:** 2026-06-23
-- **Updated by:** Claude (Opus 4.8) — **Ascent-law arc HARDENED + INSTANTIATED on the real Kuramoto energy;
-  registry 29→37 nodes, build + gen_views gate green (all 36 proven ⊆ allowlist, no sorry, rung-clean).**
-  (A) **Stage-4 hardening** (`LaSalle.lean`): `flow_gradientVelocity` (group-law propagation: the Stage-1
-  rate `−‖∇H‖²` now holds at EVERY t, not just 0) → `gradientFlow_antitone` → strengthened capstone
-  `lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow` which **DERIVES** convergence from descent +
-  bounded-below (the assumed `hc` is gone). (B) **Stage-5 Kuramoto instantiation** (NEW `Kuramoto.lean`):
-  `kuramotoEnergy = −∑ K_ij cos(φ_i−φ_j)` on `EuclideanSpace ℝ (Fin n)`; `kuramoto_continuous`,
-  `kuramoto_bddBelow` (H ≥ −∑|K|, makes the capstone's hbdd AUTOMATIC), `kuramoto_hasGradientAt` (∇H via
-  HasFDerivAt chain + Riesz `toDual(eᵢ)=projᵢ`, sign-verified vs corpus LT-02), `kuramoto_gradientFlow_descent`
-  (dH/dt≤0 on the REAL energy), and `kuramoto_lasalle` — **the ascent law for the real Kuramoto system,
-  everything discharged EXCEPT `hflow` (the Flow construction)**. Workflow `wf_62ac20dc-c55` (4-agent
-  research/audit) confirmed: sign correct, arc sound/non-vacuous, mathlib has NO Flow-from-vector-field
-  constructor. (C) **Stage-6 Flow analytic core** (NEW `KuramotoFlow.lean`): `kuramoto_field_lipschitz`
-  (the field `−∇H` is GLOBALLY Lipschitz — `LipschitzWith.of_dist_le_mul` + sin-1-Lipschitz + `PiLp.dist_apply_le`)
-  + `kuramoto_integralCurve_unique` (DETERMINISM: solutions agreeing at one time agree everywhere, via
-  `ODE_solution_unique_univ`). Verified `#print axioms` = the blessed three on both.
+- **Last updated:** 2026-06-24
+- **Updated by:** Claude (Opus 4.8) — **THE ASCENT-LAW ARC IS COMPLETE: the genuine "coherence dynamics
+  converge to phase-locked modes" is now UNCONDITIONAL and kernel-certified on the real Kuramoto system.
+  Registry 29→42 nodes, build + gen_views gate green (all 41 proven ⊆ allowlist, no sorry, rung-clean);
+  `#print axioms kuramoto_converges_to_PLMs` = [propext, Classical.choice, Quot.sound].** Across Stages
+  4–6 (`LaSalle.lean` hardening: convergence DERIVED not assumed; `Kuramoto.lean`: energy instantiated, the
+  abstract law fired on the real `H`; `KuramotoFlow.lean`: field globally Lipschitz + integral-curve
+  uniqueness; `KuramotoFlowGlobal.lean`: the global `Flow` constructed by hand — existence via manifold
+  integral curves + uniform Picard-Lindelöf, group law via determinism, joint continuity via Grönwall —
+  discharging `kuramoto_lasalle`'s last hypothesis). Reusable spinoff: "bounded+globally-Lipschitz field ⇒
+  global `Flow`" is upstreamable. (Construction de-risked by spikes wf_62ac20dc-c55 / wf_5f8b094a-3a2.)
 
 ---
 
@@ -45,20 +39,19 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 ## Current focus
 
-**Spine + flagship arcs in, and the ascent law is now HARDENED + fired on the real Kuramoto energy:
-substrate (Rung 0–2) + R₀(2/π) value + gradient-flow⇒PLMs (convergence DERIVED) + Kuramoto instantiation,
-39 kernel-certified nodes, gate green.** The genuine ascent law now reaches the actual coherence energy
-(`kuramoto_lasalle`) with EVERYTHING discharged except one named frontier — global EXISTENCE of the flow
-+ assembling the `Flow` structure (Stage 6, Next #1). The flow's analytic core is in: the field is
-globally Lipschitz and the dynamics are DETERMINISTIC (unique integral curves). The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two
-keystones — **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
+**Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
+the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
+global `Flow` constructed, no assumed dynamics, kernel-certified), 42 nodes, gate green.** No arc is
+mid-flight; pick the next from "Next actions" (CI-on-remote, then the core migration loop up the rungs).
+The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
+**z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 39 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 42 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (39 nodes). NOT yet on a remote (Next #2).
+  registry.yaml` auto-generated (42 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais
@@ -78,10 +71,14 @@ keystones — **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY fro
   (∇H=∑ K_ij sin(φ_i−φ_j)(eᵢ−eⱼ), HasFDerivAt-chain + Riesz `toDual(eᵢ)=projᵢ`) · `kuramoto_gradientFlow_descent`
   (dH/dt≤0 on the REAL energy) · `kuramoto_lasalle` (ascent law for the real system; hH/hgrad/hbdd discharged,
   only `hflow` = Flow construction remains).
-- **NEW — Stage-6 Flow analytic core** (`KuramotoFlow.lean`): `kuramotoField = −∇H` · `kuramoto_field_lipschitz`
-  (globally Lipschitz, `LipschitzWith.of_dist_le_mul` + `Real.lipschitzWith_sin` + `PiLp.dist_apply_le`) ·
-  `kuramoto_integralCurve_unique` (DETERMINISM via `ODE_solution_unique_univ`). Remaining for the full Flow:
-  global EXISTENCE + group-law/continuity packaging into `Flow`.
+- **Stage-6 Flow analytic core** (`KuramotoFlow.lean`): `kuramotoField = −∇H` · `kuramoto_field_lipschitz`
+  (globally Lipschitz) · `kuramoto_integralCurve_unique` (DETERMINISM via `ODE_solution_unique_univ`).
+- **NEW — Stage-6 capstone: the global `Flow`** (`KuramotoFlowGlobal.lean`): `kuramotoField_contDiff`/`_bounded` ·
+  `kuramoto_exists_global_integralCurve` (manifold route: `contMDiff_vectorSpace_iff_contDiff` +
+  `IsPicardLindelof.of_time_independent` uniform-ε + `exists_isMIntegralCurve_of_isMIntegralCurveOn`) →
+  `kuramoto_exists_global_hasDerivAt` → `kuramotoSol` (solution operator) · Grönwall x-bounds + t-Lipschitz →
+  `joint_cont` · `kuramotoFlow : Flow ℝ E` (group law via determinism) · `kuramotoFlow_velocity` ·
+  **`kuramoto_converges_to_PLMs` — the ascent law UNCONDITIONAL (no hypotheses), `#print axioms` verified.**
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (≠0.2975) · bulk CLR REPELS from
   2/π (`dK̇/dK=+0.143>0`) · α read-out `1/α_BKT=137.032` (honest: imported 2/π + selected z=4).
 - **Indices (consult BEFORE grepping the parent corpus):** `docs/MIGRATION_STRATEGY.md` (189 LTs by import
@@ -91,29 +88,27 @@ keystones — **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY fro
 
 ## Next actions (ranked)
 
-1. **Close the ascent-law arc — global EXISTENCE + the `Flow` packaging (Stage 6, the ONE remaining piece).**
-   Analytic core DONE (`KuramotoFlow.lean`): field globally Lipschitz + integral curves unique (determinism).
-   Remaining: (i) GLOBAL EXISTENCE of a trajectory through every point — **mathlib has NO global-existence on
-   normed spaces** (only LOCAL `PicardLindelof`, or the manifold `IntegralCurve/UniformTime` framework needing
-   `CMDiff` + uniform-ε); the field is bounded + globally Lipschitz so no finite-time blowup. (ii) the cocycle
-   /group law via `kuramoto_integralCurve_unique` + `IsIntegralCurve.comp_add` (`ODE/Transform.lean`). (iii)
-   joint continuity via `dist_le_of_trajectories_ODE` (`Gronwall.lean:228`). Package into `Flow`; then
-   `kuramoto_lasalle`'s `hflow` discharges and "Kuramoto dynamics → phase-locked modes" is unconditional.
-   This is genuine upstream-PR-scale work (the global-existence-on-normed-space gap is the crux).
-2. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
+✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
+(`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,
+group law via determinism, joint continuity via Grönwall) and `kuramoto_converges_to_PLMs` is now
+UNCONDITIONAL and kernel-certified (`#print axioms` = the blessed three). The genuine ascent law holds
+end-to-end on the real Kuramoto system with no assumed dynamics. **Reusable spinoff:** the
+"bounded+globally-Lipschitz autonomous field ⇒ global `Flow`" construction is upstreamable to mathlib.
+
+1. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
    org = user's call), drop `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative
    on a PR. Last step to make the discipline machine-enforced, not self-reported.
-3. **P1 — Migrate up the rungs (the core loop).** Next-10 Lean queue (`MIGRATION_STRATEGY.md`), deps-ready:
+2. **P1 — Migrate up the rungs (the core loop).** Next-10 Lean queue (`MIGRATION_STRATEGY.md`), deps-ready:
    **LT-18** (Gibbs monotonicity `dE/dβ=−Var` — top pick) · **LT-02** (Lyapunov `dH/dt≤0`) · LT-03 · LT-13 ·
    LT-71 · LT-12 · LT-57 (rides Bessel) · LT-04 · LT-07. The ~13 headline-constant certs are independent.
-4. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` (needs the `(4/π)^{1/√e+α/2π}` rpow/log/exp step — a
+3. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` (needs the `(4/π)^{1/√e+α/2π}` rpow/log/exp step — a
    real interval task, not trivial) · LT-186 ratios (`K_cross=8/π²`, `R₀(K_cross)=3/8`) · Bessel roots
    `r_c=1.528`/`K*=0.97`. Tighten R₀ to 1e-7 with `pi_gt_d20` if wanted.
-5. **Registry-drift / errata honesty pass (quick wins):** LT-80/89 HYPOTHESIS→proven (chiral grading IS
+4. **Registry-drift / errata honesty pass (quick wins):** LT-80/89 HYPOTHESIS→proven (chiral grading IS
    proven in our Lean); "LT-81" collision; the 11 LT-1..20 drift flags (`LT_1_20_REVIEW.md`); the parent
    LT-82 "Diamond selection PROVED" overclaim (`research_registry/theorem_registry.yaml:1562-1564`, flagged
    by the adversarial audit, OUTSIDE the Foundation tree).
-6. **P1 — Extend the gate to numeric/empirical nodes** (re-run certs keyed to `NodeMeta.cert`/`.script`) ·
+5. **P1 — Extend the gate to numeric/empirical nodes** (re-run certs keyed to `NodeMeta.cert`/`.script`) ·
    **`kbulk_fss.rs` + FSS run** (`docs/EXP_KBULK_FSS_SPEC.md`; closes the empirical half of K_bulk→16/π²).
 7. **Open Rung 3** (SO(3)/strong, green-field) when ready.
 
