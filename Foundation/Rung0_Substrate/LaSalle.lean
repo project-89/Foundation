@@ -57,42 +57,43 @@ theorem lasalle_const_on_omegaLimit (ϕ : ℝ → α → α) (V : α → ℝ) (h
   exact Set.disjoint_left.mp hUW htU htW
 
 set_option maxHeartbeats 400000 in
-/-- **Stage 3 — LaSalle for gradient flows ⇒ convergence to phase-locked modes.** If `ϕ` is the
-gradient flow of `H` on a real Hilbert space (`ϕ 0 = id`; initial velocity `−∇H`, with `∇H = g`),
-`H` is continuous, `H(ϕ t x) → c`, and the ω-limit is forward-invariant (`hinv`), then every ω-limit
+/-- **Stage 3 — LaSalle for gradient flows ⇒ convergence to phase-locked modes.** Let `ϕ` be a
+genuine flow (mathlib `Flow ℝ β`) on a real Hilbert space that is the gradient flow of `H`
+(initial velocity `−∇H`, with `∇H = g`); `H` continuous and `H(ϕ t x) → c`. Then every ω-limit
 point of `x` is a CRITICAL POINT: `g y = 0`.
 
-This closes the genuine ascent law. On the invariant ω-limit `H ≡ c` (Stage 2), so the trajectory
-through `y` has `d/dt H(ϕ s y) = 0`; but the gradient-flow rate (Stage 1, `Ascent.lean`) gives
-`d/dt H(ϕ s y) = −‖g y‖²`. Uniqueness of the derivative forces `‖g y‖² = 0`, i.e. `g y = 0`. So the
-limit set IS the set of phase-locked modes (`∇H = 0`) — the program's central claim, kernel-certified,
-replacing the circular canon Theorem 7.1. (The `I_φ ↔ −H` capital-ascent restatement is editorial.)
-
-`hinv` (forward-invariance of the ω-limit) is the standard ω-limit property — exactly mathlib's
-`Flow.isInvariant_omegaLimit` — taken here as an explicit flow hypothesis (alongside `hid`/`hflow`/
-`hgrad`) because inlining that lemma over an abstract Hilbert space is an `isDefEq` performance pit
-in this mathlib (times out even at 4M heartbeats); it is a known-true structural fact, not a gap. -/
+This closes the genuine ascent law. The ω-limit is INVARIANT — derived here from the `Flow`
+structure via mathlib's `Flow.isInvariant_omegaLimit` (NB: this needs `ϕ : Flow`, not a bare
+function — ω-limit invariance genuinely requires the flow composition law). On the invariant ω-limit
+`H ≡ c` (Stage 2), so the trajectory through `y` has `d/dt H(ϕ s y) = 0`; but the gradient-flow rate
+(Stage 1, `Ascent.lean`) gives `d/dt H(ϕ s y) = −‖g y‖²`. Uniqueness of the derivative forces
+`‖g y‖² = 0`, i.e. `g y = 0`. So the limit set IS the phase-locked modes (`∇H = 0`) — the program's
+central claim, kernel-certified, replacing the circular canon Theorem 7.1, with NO assumed
+invariance/identity (both come free from `Flow`). (The `I_φ ↔ −H` capital restatement is editorial;
+packaging the coherence gradient flow as a concrete `Flow` is a separate construction.) -/
 theorem lasalle_gradientFlow_omegaLimit_subset_critical
     {β : Type*} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [CompleteSpace β]
-    (ϕ : ℝ → β → β) (H : β → ℝ) (g : β → β) (hH : Continuous H) (x : β) {c : ℝ}
+    (ϕ : Flow ℝ β) (H : β → ℝ) (g : β → β) (hH : Continuous H) (x : β) {c : ℝ}
     (hc : Tendsto (fun t => H (ϕ t x)) atTop (𝓝 c))
-    (hinv : ∀ (t : ℝ) (z : β), z ∈ omegaLimit atTop ϕ {x} → ϕ t z ∈ omegaLimit atTop ϕ {x})
-    (hid : ∀ z, ϕ 0 z = z)
     (hgrad : ∀ z, HasGradientAt H (g z) z)
     (hflow : ∀ z, HasDerivAt (fun s => ϕ s z) (-(g z)) 0) :
     ∀ y ∈ omegaLimit atTop ϕ {x}, g y = 0 := by
   intro y hy
   have hconst : ∀ z ∈ omegaLimit atTop ϕ {x}, H z = c :=
     lasalle_const_on_omegaLimit ϕ H hH x hc
-  -- `H ≡ c` along the trajectory through `y` (forward-invariance + Stage-2 constancy)
+  -- ω-limit invariance — FREE from the `Flow` structure (no assumed hypothesis)
+  have hInvar : IsInvariant ϕ (omegaLimit atTop ϕ {x}) :=
+    Flow.isInvariant_omegaLimit atTop ϕ {x}
+      (fun t => tendsto_atTop_add_const_left atTop t tendsto_id)
+  -- `H ≡ c` along the trajectory through `y` (invariance + Stage-2 constancy)
   have hcst : (fun s => H (ϕ s y)) = fun _ => c :=
-    funext fun s => hconst (ϕ s y) (hinv s y hy)
+    funext fun s => hconst (ϕ s y) (hInvar s hy)
   -- the constant trajectory has derivative `0` …
   have hzero : deriv (fun s => H (ϕ s y)) 0 = 0 := by rw [hcst]; exact deriv_const 0 c
-  -- … but the gradient-flow rate (Stage 1) makes that derivative `−‖g y‖²`.
+  -- … but the gradient-flow rate (Stage 1) makes that derivative `−‖g y‖²` (using `ϕ 0 y = y`).
   have hrate : deriv (fun s => H (ϕ s y)) 0 = -‖g y‖ ^ 2 :=
     (gradientFlow_hasDerivAt (H := H) (φ := fun s => ϕ s y) (g := g y) (t := 0)
-      (by simpa only [hid y] using hgrad y) (hflow y)).deriv
+      (by simpa only [Flow.map_zero, id_eq] using hgrad y) (hflow y)).deriv
   have hsq : ‖g y‖ ^ 2 = 0 := by rw [hrate] at hzero; linarith
   exact norm_eq_zero.mp ((pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mp hsq)
 
