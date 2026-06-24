@@ -97,6 +97,67 @@ theorem lasalle_gradientFlow_omegaLimit_subset_critical
   have hsq : ‖g y‖ ^ 2 = 0 := by rw [hrate] at hzero; linarith
   exact norm_eq_zero.mp ((pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mp hsq)
 
+/-! ### Stage 4 — hardening: convergence is DERIVED, not assumed.
+
+The capstone above takes `hc : H(ϕ t x) → c` as a hypothesis. For the genuine system that is not an
+input — it follows from gradient-flow descent plus `H` bounded below. The two lemmas below close that:
+`flow_gradientVelocity` propagates the Stage-1 rate identity from `t = 0` to EVERY `t` (via the flow
+group law), so `gradientFlow_antitone` gives monotone descent along the whole trajectory; then bounded
+below ⇒ convergent (`tendsto_lyapunov_atInf`). The strengthened capstone trades the assumed `hc` for
+`BddBelow` — which the real Kuramoto energy satisfies GLOBALLY (`H ≥ −Σ|K|`), removing the last
+assumed-dynamics hypothesis from "converges to phase-locked modes". -/
+
+/-- **Flow velocity at every time** (group-law propagation). If `ϕ : Flow ℝ β` has gradient-flow
+velocity `−g z` at time `0` from every basepoint `z`, then along the trajectory from `x` the velocity
+at ANY time `t` is `−g (ϕ t x)`. From the flow law `ϕ s x = ϕ ((s−t)+t) x = ϕ (s−t) (ϕ t x)`: shift
+the base to `ϕ t x`, chain-rule the unit-speed reparametrisation `s ↦ s − t`. This upgrades the
+Stage-1 rate identity from `t = 0` to every `t` — what makes `H` antitone along the whole trajectory. -/
+theorem flow_gradientVelocity {β : Type*} [NormedAddCommGroup β] [NormedSpace ℝ β]
+    (ϕ : Flow ℝ β) {g : β → β}
+    (hflow : ∀ z, HasDerivAt (fun s => ϕ s z) (-(g z)) 0) (x : β) (t : ℝ) :
+    HasDerivAt (fun s => ϕ s x) (-(g (ϕ t x))) t := by
+  have hbase : HasDerivAt (fun u => ϕ u (ϕ t x)) (-(g (ϕ t x))) (t - t) := by
+    rw [sub_self]; exact hflow (ϕ t x)
+  have hstep : HasDerivAt (fun s => ϕ (s - t) (ϕ t x)) (-(g (ϕ t x))) t :=
+    HasDerivAt.comp_sub_const t t hbase
+  have key : (fun s => ϕ s x) = fun s => ϕ (s - t) (ϕ t x) := by
+    funext s
+    have hst : s - t + t = s := by ring
+    rw [← ϕ.map_add, hst]
+  rw [key]; exact hstep
+
+/-- **Gradient-flow descent at all times ⇒ antitone.** Along the trajectory the Lyapunov function `H`
+is non-increasing on all of ℝ: the Stage-1 rate `−‖g‖² ≤ 0` now holds at every `t`
+(`flow_gradientVelocity`), so `antitone_of_deriv_nonpos` applies. -/
+theorem gradientFlow_antitone {β : Type*} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [CompleteSpace β]
+    (ϕ : Flow ℝ β) {H : β → ℝ} {g : β → β}
+    (hgrad : ∀ z, HasGradientAt H (g z) z)
+    (hflow : ∀ z, HasDerivAt (fun s => ϕ s z) (-(g z)) 0) (x : β) :
+    Antitone (fun t => H (ϕ t x)) := by
+  have hderiv : ∀ t, HasDerivAt (fun s => H (ϕ s x)) (-‖g (ϕ t x)‖ ^ 2) t := fun t =>
+    gradientFlow_hasDerivAt (hgrad (ϕ t x)) (flow_gradientVelocity ϕ hflow x t)
+  refine antitone_of_deriv_nonpos (fun t => (hderiv t).differentiableAt) (fun t => ?_)
+  rw [(hderiv t).deriv]
+  exact neg_nonpos_of_nonneg (sq_nonneg _)
+
+/-- **Strengthened ascent-law capstone — convergence DERIVED, not assumed.** Same conclusion as
+`lasalle_gradientFlow_omegaLimit_subset_critical`, but `H(ϕ t x) → c` is no longer a hypothesis: it is
+DERIVED from gradient-flow descent (`gradientFlow_antitone`) + `H` bounded below along the trajectory
+(`tendsto_lyapunov_atInf`). For the real coherence system `H` is GLOBALLY bounded below (Kuramoto
+energy `≥ −Σ|K|`), so `hbdd` is automatic — this removes the last assumed-dynamics hypothesis from the
+genuine "converges to phase-locked modes" law. -/
+theorem lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow
+    {β : Type*} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [CompleteSpace β]
+    (ϕ : Flow ℝ β) (H : β → ℝ) (g : β → β) (hH : Continuous H) (x : β)
+    (hgrad : ∀ z, HasGradientAt H (g z) z)
+    (hflow : ∀ z, HasDerivAt (fun s => ϕ s z) (-(g z)) 0)
+    (hbdd : BddBelow (Set.range fun t => H (ϕ t x))) :
+    ∀ y ∈ omegaLimit atTop ϕ {x}, g y = 0 := by
+  have hanti : Antitone (fun t => H (ϕ t x)) := gradientFlow_antitone ϕ hgrad hflow x
+  have hc : Tendsto (fun t => H (ϕ t x)) atTop (𝓝 (⨅ t, H (ϕ t x))) :=
+    tendsto_lyapunov_atInf ϕ H x hanti hbdd
+  exact lasalle_gradientFlow_omegaLimit_subset_critical ϕ H g hH x hc hgrad hflow
+
 /-- Node records — the LaSalle invariance-principle core (Stage 2 of the ascent-law arc), Rung 0. -/
 def node_lyapunov_tendsto : NodeMeta :=
   { decl := ``tendsto_lyapunov_atInf, rung := 0, kind := .proven,
@@ -112,5 +173,21 @@ def node_lasalle_critical : NodeMeta :=
   { decl := ``lasalle_gradientFlow_omegaLimit_subset_critical, rung := 0, kind := .proven,
     title := "Ascent law (capstone): gradient flow ⇒ ω-limit ⊆ {∇H=0} = phase-locked modes (the genuine 'converges to PLMs'; replaces circular canon Thm 7.1)",
     paper := "Ascent.lean (Stage 1) + LaSalle.lean (Stage 2); LT-01 Thm 7.1 (demoted, circular); Theorem-L arc Stage 3" }
+
+/-- Node records — Stage 4 hardening (rate at all times → antitone → convergence DERIVED), Rung 0. -/
+def node_flow_gradientVelocity : NodeMeta :=
+  { decl := ``flow_gradientVelocity, rung := 0, kind := .proven,
+    title := "Flow velocity at every time: gradient-flow Flow ⇒ d/ds ϕ s x = −g(ϕ t x) at any t (group-law propagation of the Stage-1 rate)",
+    paper := "LaSalle.lean Stage 4; mathlib Dynamics/Flow (map_add) + HasDerivAt.scomp" }
+
+def node_gradientFlow_antitone : NodeMeta :=
+  { decl := ``gradientFlow_antitone, rung := 0, kind := .proven,
+    title := "Gradient-flow descent at all times ⇒ Antitone (fun t => H(ϕ t x)) (the monotone Lyapunov descent feeding convergence)",
+    paper := "LaSalle.lean Stage 4; mathlib antitone_of_deriv_nonpos; Ascent.lean (Stage-1 rate)" }
+
+def node_lasalle_critical_bddBelow : NodeMeta :=
+  { decl := ``lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow, rung := 0, kind := .proven,
+    title := "Ascent law (hardened): gradient flow + H bounded-below ⇒ ω-limit ⊆ {∇H=0} (convergence DERIVED not assumed; hbdd is automatic for Kuramoto H ≥ −Σ|K|)",
+    paper := "LaSalle.lean Stage 4; strengthens lasalle_gradientFlow_omegaLimit_subset_critical (removes assumed hc)" }
 
 end Foundation.Rung0
