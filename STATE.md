@@ -3,8 +3,22 @@
 *Updated IN PLACE every session. Not a per-session handoff — this file IS the handoff. Keep it
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
-- **Last updated:** 2026-06-24
-- **Updated by:** Claude (Opus 4.8 → Fable 5) — **THE ASCENT-LAW ARC IS COMPLETE: the genuine "coherence dynamics
+- **Last updated:** 2026-07-02
+- **Updated by:** Claude (Fable 5) — **LATEST: LT-03 DE-CALIBRATED (all 5 constants resolved — τ_PLM := R₀(K_BKT)
+  identification w/ EXACT collapses D_high=πK/2 & LT-06's 0.64=K_BKT; R_crit DISSOLVED: real constant is
+  topology-derived R_cross=(b/s)·λmax(C_m)/λ₁(S_intra)=2.087, "1.5"/"2.5" were detector knob/grid artifacts;
+  Boltzmann band-criterion VACUOUS ∀N≥4 → replaced by Kramers D_low=ΔH/ln(T_obs/τ₀); A9′ 4/6 window-derived,
+  α_inter=0.3 ILLEGAL by own window, T_consolidate=600 flip RETRODICTS the NPD=1 failure) — cert
+  `certs/lt03_decalibration` (39 rows, CI-enforced) + doc `docs/LT03_DECALIBRATION_2026-06-24.md`.
+  **LEARNING-THERMODYNAMICS SURVEY done** (`docs/LEARNING_THERMODYNAMICS_2026-07-02.md`): the CLR potential
+  IS von Mises free energy + cost (Z_vM=2π·I₀ — kernel-certified, previously unnamed); 5 sector-local F's,
+  no unified F[θ,a,K]; attack order T5 (amplitude=precision, a*=R₀⁻¹(r), converts the 2026-07-01 WS2-B
+  AMP-NEUTRAL null into a PREDICTION; decisive test = heteroscedastic rescue) → T4 (finite-time speed limit;
+  needs σ̇ instrument) → T1-kernel only (Hellmann–Feynman dF/dK node); T2 = honest downgrade (accept rule is
+  greedy zeroth-order, NOT EP); T3 unsupported as stated → restate as band-form. Spine erratum found: A_φ
+  weights a_j but exact gradient is a_i·a_j. Earlier this arc: ascent law UNCONDITIONAL
+  (`kuramoto_converges_to_PLMs`), migration loop (LT-18/15/57 + Iₙ family), 58 nodes, 6 certs, gate green.**
+- **Prior headline (2026-06-24):** **THE ASCENT-LAW ARC IS COMPLETE: the genuine "coherence dynamics
   converge to phase-locked modes" is now UNCONDITIONAL and kernel-certified on the real Kuramoto system.
   Registry 29→42 nodes, build + gen_views gate green (all 41 proven ⊆ allowlist, no sorry, rung-clean);
   `#print axioms kuramoto_converges_to_PLMs` = [propext, Classical.choice, Quot.sound].** Across Stages
@@ -107,8 +121,8 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
   `zpe_hasDerivAt` + `zpe_eq_integral` (**Thm 3.3 ZPE=∫₀^β(1−C)**, full FTC form; `continuous_I1`/
   `continuous_R0` public, reusable). Carried: Iₙ recursion (Thm 4.1, needs general Bessel family),
   full bijection (Thm 3.6/4.2, needs LT-18 continuum f(C)), Third-Law limits (Thm 5.1).
-- **Certs (standalone numpy+scipy, no engine dep — ALL 5 wired into ci/check.sh Gate 4):**
-  `R₀(2/π)=0.30320246` (≠0.2975) · bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`) · α read-out
+- **Certs (standalone numpy+scipy, no engine dep — ALL 6 wired into ci/check.sh Gate 4 (+ lt03_decalibration: 39 rows, τ* collapses exact, R_cross vs onset 2.8%, criterion-A vacuity ∀N≤4096)):**
+  `R₀(2/π)=0.30320246` · CLR repulsion · α read-out
   `1/α_BKT=137.032` (honest: imported 2/π + selected z=4) · **NEW `noise_band` (LT-03):** analytic
   D_low/D_high skeleton reproduces (24 rows OK); 4 findings F1–F4 (doc numbers that DON'T reproduce,
   true values encoded — e.g. R_crit=10.24 not 8.74 given true C8 max eig; kNN-ring λ₁ was the plain-cycle
@@ -150,10 +164,14 @@ frozen protocol, both-way falsifiers, adversarial freeze-gate, mandatory pre-fli
 2. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
    org = user's call), drop `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative
    on a PR. Last step to make the discipline machine-enforced, not self-reported.
-3. **P1 — Migrate up the rungs (the core loop).** Next deps-ready picks: LT-13 · LT-71 · LT-12 · LT-04 ·
-   LT-07 · LT-16 (continuum-limit numeric cert). Remaining headline-constant certs (~8) independent.
-   **Upstream queue (formalization gaps found by the loop): Weyl/Courant–Fischer · LaSalle ·
-   Flow-from-vector-field.**
+3. **P1 — Migrate up the rungs (the core loop).** Next deps-ready picks: **R₀ strict monotonicity (χ>0,
+   T5 prerequisite, short)** · **Hellmann–Feynman `dF/dK = −⟨∂_K u⟩` node (T1-kernel, extends GibbsEntropy)** ·
+   LT-13 · LT-71 · LT-12 · LT-04 · LT-07 · LT-16 (continuum-limit numeric cert). Remaining headline certs (~8)
+   independent. **Upstream queue: Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field.**
+3b. **Learning-thermodynamics follow-ups** (`docs/LEARNING_THERMODYNAMICS_2026-07-02.md`): T5
+   amplitude-as-precision derivation + the WS2-B heteroscedastic-rescue experiment (decisive; locked exp96 rig)
+   · σ̇ entropy-production estimator (T4's instrument) · α_inter=0.08 A/B (decalibration window test) ·
+   spine erratum: A_φ `a_j` → `a_i·a_j` weighting + adjudicate the 3 circulating amplitude laws.
 4. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` in Lean (the `(4/π)^{1/√e+α/2π}` rpow/log/exp
    interval step) · tighten R₀ to 1e-7 with `pi_gt_d20` if wanted. (LT-186 ratios + Bessel roots now
    cert-verified — see bessel_ratios; Lean-interval versions are the promote path.)

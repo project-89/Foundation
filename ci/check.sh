@@ -24,6 +24,7 @@ python3 certs/clr_repulsion/repel_cert.py
 python3 certs/alpha_readout/alpha_cert.py
 python3 certs/noise_band/noise_band_cert.py
 python3 certs/bessel_ratios/bessel_ratios_cert.py
+python3 certs/lt03_decalibration/decalibration_cert.py
 
 echo ""
 echo "ALL GATES PASS ✓"
