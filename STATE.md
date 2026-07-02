@@ -107,8 +107,16 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
   `zpe_hasDerivAt` + `zpe_eq_integral` (**Thm 3.3 ZPE=∫₀^β(1−C)**, full FTC form; `continuous_I1`/
   `continuous_R0` public, reusable). Carried: Iₙ recursion (Thm 4.1, needs general Bessel family),
   full bijection (Thm 3.6/4.2, needs LT-18 continuum f(C)), Third-Law limits (Thm 5.1).
-- **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (≠0.2975) · bulk CLR REPELS from
-  2/π (`dK̇/dK=+0.143>0`) · α read-out `1/α_BKT=137.032` (honest: imported 2/π + selected z=4).
+- **Certs (standalone numpy+scipy, no engine dep — ALL 5 wired into ci/check.sh Gate 4):**
+  `R₀(2/π)=0.30320246` (≠0.2975) · bulk CLR REPELS from 2/π (`dK̇/dK=+0.143>0`) · α read-out
+  `1/α_BKT=137.032` (honest: imported 2/π + selected z=4) · **NEW `noise_band` (LT-03):** analytic
+  D_low/D_high skeleton reproduces (24 rows OK); 4 findings F1–F4 (doc numbers that DON'T reproduce,
+  true values encoded — e.g. R_crit=10.24 not 8.74 given true C8 max eig; kNN-ring λ₁ was the plain-cycle
+  value); 5 calibrations labeled CALIBRATED (R_crit=2.5 headline) — "no free parameters" refuted ·
+  **NEW `bessel_ratios` (LT-186/60/61):** 4/π ratio EXACT; K_cross=8/π² = EMPIRICAL identification (0.57%);
+  **R₀(K_cross)=3/8 NOT exact (0.073%)**; roots r_c=1.5277, K*=0.9698, K_t=2.2807 confirmed to 10 digits;
+  3 doc errors encoded (D1 "2×K_BKT" wrong, D2 "1/63" wrong, D3 r_c formula symbol-slip); ⚠ TWO distinct
+  "R₀" functions in the corpus (von Mises I₁/I₀ vs SO(3) a₁/a₀) — cert keeps both explicit.
 - **Indices (consult BEFORE grepping the parent corpus):** `docs/MIGRATION_STRATEGY.md` (189 LTs by import
   mode + the next-10 Lean queue) · `docs/LT_MAP.md` (inventory, **status column refreshed 2026-06-24:
   14 migrated ✓/◐**) · `docs/OPEN_DERIVATIONS.md` (gap ledger, kind-A formalization vs kind-B physics)
@@ -123,35 +131,45 @@ UNCONDITIONAL and kernel-certified (`#print axioms` = the blessed three). The ge
 end-to-end on the real Kuramoto system with no assumed dynamics. **Reusable spinoff:** the
 "bounded+globally-Lipschitz autonomous field ⇒ global `Flow`" construction is upstreamable to mathlib.
 
-1. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
+✓ **LOWER-WORK WAVE CLOSED (2026-06-24, ultracode).** LT-03 → `certs/noise_band` (4 findings F1–F4,
+5 calibrations labeled) · LT-186/60/61 → `certs/bessel_ratios` (3 doc errors D1–D3; 3/8 NOT exact) ·
+general-Iₙ (`BesselFamily.lean`, LT-57 Thm 4.1 PROMOTED) · registry honesty pass EXECUTED (14 HONEST-STATUS
+notes; LT-06 label downgraded; 0.2975 sweep = NULL, never leaked into the registry; NOTE: LT-80/89 were
+EMPIRICALLY_SUPPORTED not HYPOTHESIS — old item 4 misremembered) · **z=4 keystone PRE-REGISTRATION
+drafted: `docs/KEYSTONE_Z4_PREREG_DRAFT_2026-06-24.md`** (blocker diagnosed structurally: bipartite ⇒
+−1∈spec(P) ⇒ B_fb≡0 on the entire Dirac-constrained set; + C_per_site double-normalization defect found;
+frozen protocol, both-way falsifiers, adversarial freeze-gate, mandatory pre-flight degeneracy audit).
+
+1. **P0 — THE KEYSTONE RUN: z=4 crystallization, local form.** The pre-registration draft is ready
+   (`docs/KEYSTONE_Z4_PREREG_DRAFT_2026-06-24.md`). Next: (i) independent adversarial FREEZE-GATE review
+   (§4.6 step 1 — an agent with no involvement in the draft), (ii) lock competitor coordinates from cited
+   sources, (iii) run the §4.7 pre-flight degeneracy audit, (iv) execute the frozen protocol once. Either
+   outcome is decisive (§4.5 falsifiers both ways). ⚠ disclosure: the blocked run leaked a raw-I_φ living-
+   regime ordering (diamond first — REVERSED from LT-82's MC ordering); blindness preserved via the
+   pre-leak 2026-06-20 lock.
+2. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
    org = user's call), drop `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative
    on a PR. Last step to make the discipline machine-enforced, not self-reported.
-2. **P1 — Migrate up the rungs (the core loop).** DONE this pass: LT-18 (Gibbs entropy) · LT-15
-   (fingerprint kernel; Thm 3.2 = named Weyl gap) · LT-57 (entropy–spectrum dictionary; Iₙ recursion +
-   bijection + Third-Law limits carried) · LT-02 core already in. Next deps-ready picks: **LT-03**
-   (noise-band `D_low/D_high` — `numeric-cert`, calibration not parameter-free; gateway to the A9′
-   noise→consolidate→anneal dynamics) · LT-13 · LT-71 · LT-12 · LT-04 · LT-07 · general-`Iₙ` Bessel
-   extension (unlocks LT-57 Thm 4.1 recursion). The ~13 headline-constant certs are independent.
+3. **P1 — Migrate up the rungs (the core loop).** Next deps-ready picks: LT-13 · LT-71 · LT-12 · LT-04 ·
+   LT-07 · LT-16 (continuum-limit numeric cert). Remaining headline-constant certs (~8) independent.
    **Upstream queue (formalization gaps found by the loop): Weyl/Courant–Fischer · LaSalle ·
    Flow-from-vector-field.**
-3. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` (needs the `(4/π)^{1/√e+α/2π}` rpow/log/exp step — a
-   real interval task, not trivial) · LT-186 ratios (`K_cross=8/π²`, `R₀(K_cross)=3/8`) · Bessel roots
-   `r_c=1.528`/`K*=0.97`. Tighten R₀ to 1e-7 with `pi_gt_d20` if wanted.
-4. **Registry-drift / errata honesty pass (quick wins):** LT-80/89 HYPOTHESIS→proven (chiral grading IS
-   proven in our Lean); "LT-81" collision; the 11 LT-1..20 drift flags (`LT_1_20_REVIEW.md`); the parent
-   LT-82 "Diamond selection PROVED" overclaim (`research_registry/theorem_registry.yaml:1562-1564`, flagged
-   by the adversarial audit, OUTSIDE the Foundation tree).
+4. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` in Lean (the `(4/π)^{1/√e+α/2π}` rpow/log/exp
+   interval step) · tighten R₀ to 1e-7 with `pi_gt_d20` if wanted. (LT-186 ratios + Bessel roots now
+   cert-verified — see bessel_ratios; Lean-interval versions are the promote path.)
 5. **P1 — Extend the gate to numeric/empirical nodes** (re-run certs keyed to `NodeMeta.cert`/`.script`) ·
    **`kbulk_fss.rs` + FSS run** (`docs/EXP_KBULK_FSS_SPEC.md`; closes the empirical half of K_bulk→16/π²).
-7. **Open Rung 3** (SO(3)/strong, green-field) when ready.
+6. **Open Rung 3** (SO(3)/strong, green-field) when ready. (Note the TWO-R₀ naming hazard from
+   bessel_ratios: the SO(3) frame sector's R₀ = a₁/a₀ ≠ von Mises I₁/I₀.)
 
 ## Open frontiers (the two keystones — the mission's PRIMARY targets)
 
 - **Graph crystallization / z=4 emergence.** Structural floor (z≥d+1 + saturation + codim-2 + simplex) is
-  PROVEN in Lean; the open piece is the DYNAMICAL SELECTION of z=exactly d+1 = the complexity free energy
-  `F=E−T·S_complexity`. The native-capital variational route degenerated (`B_fb=1−μ₂≡0` on bipartite graphs;
-  `certs/z4_capital/z4_capital_cert.py` reports EXPERIMENT BLOCKED). Pre-registered local form:
-  `docs/EXP_Z4_EMERGENCE_SPEC.md`. Global form (CLR on amorphous graph → z→4?) is the harder, separate experiment.
+  PROVEN in Lean; the open piece is the DYNAMICAL SELECTION. The B_fb blocker is now structurally DIAGNOSED
+  (bipartite ⇒ −1∈spec(P), an in-principle degeneracy on the whole Dirac-constrained set) and the repaired
+  protocol is PRE-REGISTERED: `docs/KEYSTONE_Z4_PREREG_DRAFT_2026-06-24.md` (supersedes-extends
+  `EXP_Z4_EMERGENCE_SPEC.md`, retains its pre-leak lock) — see Next action #1. Global form (CLR on amorphous
+  graph → z→4?) roadmapped in §6 of the prereg (engine lacks edge-birth machinery — named gap).
 - **Criticality pinning.** Why K_BKT=2/π? Bulk CLR provably repels; single-λ self-tuning REFUTED. Open:
   derive the vortex free-energy cost from the Kosterlitz RG with 2/π a one-λ functional minimum — or confirm
   2/π irreducibly imported (spine §3,§8,§9).
