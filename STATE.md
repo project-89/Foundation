@@ -15,8 +15,11 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
   discharging `kuramoto_lasalle`'s last hypothesis). Reusable spinoff: "bounded+globally-Lipschitz field ⇒
   global `Flow`" is upstreamable. (Construction de-risked by spikes wf_62ac20dc-c55 / wf_5f8b094a-3a2.)
   **Then the migration loop opened: LT-18 (Gibbs Entropy Bridge) migrated** (`GibbsEntropy.lean`, finite-
-  ensemble classical core — fluctuation identity `d⟨u⟩/dβ=Var`, `Var≥0`, order-monotone, `dS_G/dβ=−β·Var≤0`).
-  **42→47 nodes**, gate green, `#print axioms` verified.
+  ensemble classical core — fluctuation identity `d⟨u⟩/dβ=Var`, `Var≥0`, order-monotone, `dS_G/dβ=−β·Var≤0`)
+  **and LT-15 (Mode Extraction, fingerprint kernel) migrated** (`ModeMap.lean` — Thm 3.3 Lipschitz
+  `|c_k(Φ)−c_k(Φ')| ≤ 2k·sup|ΔΦ|` + Cor 8.2 gauge + Cor 8.3 relabeling invariance; **Thm 3.2 = named WEYL
+  GAP**: mathlib has NO Weyl eigenvalue-perturbation / Courant–Fischer — upstreamable like LaSalle).
+  **42→50 nodes**, gate green, `#print axioms` verified on every headline.
 
 ---
 
@@ -44,17 +47,17 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 **Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
 the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
-global `Flow` constructed, no assumed dynamics, kernel-certified), 47 nodes, gate green.** The migration
-loop is open (LT-18 Gibbs Entropy Bridge migrated); pick the next from "Next actions".
+global `Flow` constructed, no assumed dynamics, kernel-certified), 50 nodes, gate green.** The migration
+loop is open (LT-18 Gibbs Entropy + LT-15 fingerprint kernel migrated); pick the next from "Next actions".
 The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
 **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 47 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 50 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (47 nodes). NOT yet on a remote (Next #1).
+  registry.yaml` auto-generated (50 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais
@@ -87,6 +90,11 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
   first→second-moment) · `gibbsVar_nonneg` (Cauchy–Schwarz) · `gibbsMean_monotone` (order ↑ with β, Thm 4.2)
   · `gibbsEntropy_hasDerivAt` (`dS_G/dβ=−β·Var`, Thm 4.1) · `gibbsEntropy_antitoneOn` (entropy ↓, Thm 4.1).
   Carried-not-migrated: continuum T^N measure + §6 heat-capacity + §7 KL extension.
+- **NEW — Migration loop: LT-15 Mode Extraction, fingerprint kernel** (`ModeMap.lean`, Rung 0):
+  `plmFingerprint` (Def 2.3(c)) · `expI_dist_le` (chord bound) · `plmFingerprint_lipschitz` (Thm 3.3,
+  `≤ 2k·sup|ΔΦ|`) · `plmFingerprint_phase_shift` (Cor 8.2 gauge) · `plmFingerprint_perm` (Cor 8.3).
+  Carried: **Thm 3.2 frequency-Lipschitz = the WEYL GAP (mathlib lacks Weyl perturbation +
+  Courant–Fischer; upstreamable)**; Prop 3.1/Thm 4.1/5.2/8.1 ride the M_m slow manifold (LT-14 frontier).
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (≠0.2975) · bulk CLR REPELS from
   2/π (`dK̇/dK=+0.143>0`) · α read-out `1/α_BKT=137.032` (honest: imported 2/π + selected z=4).
 - **Indices (consult BEFORE grepping the parent corpus):** `docs/MIGRATION_STRATEGY.md` (189 LTs by import
@@ -106,12 +114,13 @@ end-to-end on the real Kuramoto system with no assumed dynamics. **Reusable spin
 1. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
    org = user's call), drop `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative
    on a PR. Last step to make the discipline machine-enforced, not self-reported.
-2. **P1 — Migrate up the rungs (the core loop).** DONE: LT-18 (Gibbs entropy); LT-02 Lyapunov core already
-   in (`gradientFlow_descent`). Next deps-ready picks (`MIGRATION_STRATEGY.md` / `LT_1_20_REVIEW.md`):
-   **LT-15** (mode-map continuity/Lipschitz+injectivity — clean `lean`, top pick) · **LT-57** (entropy–spectrum
-   `m=−log C`, `χ=dR₀/dK` — rides the Bessel `R₀` already in tree) · LT-03 (noise-band `D_low/D_high` —
-   `numeric-cert`, calibration not parameter-free) · LT-13 · LT-71 · LT-12 · LT-04 · LT-07. The ~13
-   headline-constant certs are independent.
+2. **P1 — Migrate up the rungs (the core loop).** DONE: LT-18 (Gibbs entropy) · LT-15 (fingerprint kernel;
+   Thm 3.2 = named Weyl gap) · LT-02 Lyapunov core already in (`gradientFlow_descent`). Next deps-ready
+   picks: **LT-57** (entropy–spectrum dictionary — `m=−log C` + `C=e^{−m}` + χ-identity + ZPE, rides the
+   Bessel `R₀` tree; new analytic piece = `I1_pos` via π−θ reflection; recursion/bijection/asymptotics
+   carried) · LT-03 (noise-band `D_low/D_high` — `numeric-cert`, calibration not parameter-free) · LT-13 ·
+   LT-71 · LT-12 · LT-04 · LT-07. The ~13 headline-constant certs are independent. **Upstream queue
+   (formalization gaps found by the loop): Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field.**
 3. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` (needs the `(4/π)^{1/√e+α/2π}` rpow/log/exp step — a
    real interval task, not trivial) · LT-186 ratios (`K_cross=8/π²`, `R₀(K_cross)=3/8`) · Bessel roots
    `r_c=1.528`/`K*=0.97`. Tighten R₀ to 1e-7 with `pi_gt_d20` if wanted.

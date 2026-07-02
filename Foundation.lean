@@ -12,6 +12,7 @@ import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung0_Substrate.Ascent
 import Foundation.Rung0_Substrate.LaSalle
 import Foundation.Rung0_Substrate.GibbsEntropy
+import Foundation.Rung0_Substrate.ModeMap
 import Foundation.Rung0_Substrate.Kuramoto
 import Foundation.Rung0_Substrate.KuramotoFlow
 import Foundation.Rung0_Substrate.KuramotoFlowGlobal
