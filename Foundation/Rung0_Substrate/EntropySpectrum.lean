@@ -24,8 +24,8 @@ MIGRATED HERE (all `.proven`, kernel-certified, no sorry):
                                 under the integral at K = 0).
 
 CARRIED PHYSICS (named, NOT migrated — these live in the corpus, not in this kernel file):
-  • Theorem 4.1's spectral-ratio recursion — needs the general modified Bessel `Iₙ` family, a
-    natural future extension of `Bessel.lean`;
+  • Theorem 4.1's spectral-ratio recursion — needed the general modified Bessel `Iₙ` family
+    (PROMOTED carried→proven: see `BesselFamily.lean`, `spectralRatio_recurrence`);
   • Theorems 3.6 / 4.2 and Corollary 4.3, the full entropy↔spectrum BIJECTION — needs LT-18's
     continuum `f(C)` plus inverse-function machinery;
   • Theorem 5.1's Third-Law limit equivalences — asymptotic analysis, open;
@@ -257,6 +257,6 @@ def node_susceptibility_eq : NodeMeta :=
 def node_zpe_integral : NodeMeta :=
   { decl := ``zpe_eq_integral, rung := 0, kind := .proven,
     title := "LT-57 Thm 3.3: ZPE = ∫₀^β (1−C) — zero-point energy accumulates the coherence deficit (differential form d/dβ ZPE = 1 − C also proven, zpe_hasDerivAt)",
-    paper := "corpus 57_entropy_spectrum_correspondence_theorem.md Thm 3.3; Thm 4.1 recursion / Thm 3.6+4.2+Cor 4.3 bijection / Thm 5.1 Third-Law limits are carried physics, not migrated" }
+    paper := "corpus 57_entropy_spectrum_correspondence_theorem.md Thm 3.3; Thm 4.1 recursion PROMOTED (BesselFamily.lean, spectralRatio_recurrence); Thm 3.6+4.2+Cor 4.3 bijection / Thm 5.1 Third-Law limits are carried physics, not migrated" }
 
 end Foundation.Bessel
