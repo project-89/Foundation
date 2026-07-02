@@ -6,6 +6,7 @@ import Foundation.Rung0_Substrate.Primitives
 import Foundation.Rung0_Substrate.Capital
 import Foundation.Rung0_Substrate.Bessel
 import Foundation.Rung0_Substrate.BesselDeriv
+import Foundation.Rung0_Substrate.EntropySpectrum
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung0_Substrate.R0Interval

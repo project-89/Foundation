@@ -4,7 +4,7 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-06-24
-- **Updated by:** Claude (Opus 4.8) — **THE ASCENT-LAW ARC IS COMPLETE: the genuine "coherence dynamics
+- **Updated by:** Claude (Opus 4.8 → Fable 5) — **THE ASCENT-LAW ARC IS COMPLETE: the genuine "coherence dynamics
   converge to phase-locked modes" is now UNCONDITIONAL and kernel-certified on the real Kuramoto system.
   Registry 29→42 nodes, build + gen_views gate green (all 41 proven ⊆ allowlist, no sorry, rung-clean);
   `#print axioms kuramoto_converges_to_PLMs` = [propext, Classical.choice, Quot.sound].** Across Stages
@@ -18,8 +18,11 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
   ensemble classical core — fluctuation identity `d⟨u⟩/dβ=Var`, `Var≥0`, order-monotone, `dS_G/dβ=−β·Var≤0`)
   **and LT-15 (Mode Extraction, fingerprint kernel) migrated** (`ModeMap.lean` — Thm 3.3 Lipschitz
   `|c_k(Φ)−c_k(Φ')| ≤ 2k·sup|ΔΦ|` + Cor 8.2 gauge + Cor 8.3 relabeling invariance; **Thm 3.2 = named WEYL
-  GAP**: mathlib has NO Weyl eigenvalue-perturbation / Courant–Fischer — upstreamable like LaSalle).
-  **42→50 nodes**, gate green, `#print axioms` verified on every headline.
+  GAP**: mathlib has NO Weyl eigenvalue-perturbation / Courant–Fischer — upstreamable like LaSalle)
+  **and LT-57 (Entropy-Spectrum dictionary) migrated** (`EntropySpectrum.lean` — central identity
+  `m=−log C`, `C=e^{−m}`, χ-identity, `ZPE=∫₀^β(1−C)` full FTC form, + `I1_pos` via π−θ reflection).
+  **42→55 nodes**, gate green, `#print axioms` verified on every headline. `LT_MAP.md` status column
+  refreshed (14 migrated ✓/◐).
 
 ---
 
@@ -47,17 +50,17 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 **Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
 the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
-global `Flow` constructed, no assumed dynamics, kernel-certified), 50 nodes, gate green.** The migration
-loop is open (LT-18 Gibbs Entropy + LT-15 fingerprint kernel migrated); pick the next from "Next actions".
+global `Flow` constructed, no assumed dynamics, kernel-certified), 55 nodes, gate green.** The migration
+loop is running (LT-18 + LT-15 + LT-57 migrated); pick the next from "Next actions".
 The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
 **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 50 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 55 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (50 nodes). NOT yet on a remote (Next #1).
+  registry.yaml` auto-generated (55 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais
@@ -95,12 +98,18 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
   `≤ 2k·sup|ΔΦ|`) · `plmFingerprint_phase_shift` (Cor 8.2 gauge) · `plmFingerprint_perm` (Cor 8.3).
   Carried: **Thm 3.2 frequency-Lipschitz = the WEYL GAP (mathlib lacks Weyl perturbation +
   Courant–Fischer; upstreamable)**; Prop 3.1/Thm 4.1/5.2/8.1 ride the M_m slow manifold (LT-14 frontier).
+- **NEW — Migration loop: LT-57 Entropy-Spectrum dictionary** (`EntropySpectrum.lean`, Rung 0, namespace
+  Foundation.Bessel): `I1_pos` (π−θ reflection) · `massGap_eq_neg_log_R0` (**Thm 3.1 central identity
+  m=−log C**) · `R0_eq_exp_neg_massGap` (Cor 3.2) · `susceptibility_eq` (Thm 3.5, rides hasDerivAt_R0) ·
+  `zpe_hasDerivAt` + `zpe_eq_integral` (**Thm 3.3 ZPE=∫₀^β(1−C)**, full FTC form; `continuous_I1`/
+  `continuous_R0` public, reusable). Carried: Iₙ recursion (Thm 4.1, needs general Bessel family),
+  full bijection (Thm 3.6/4.2, needs LT-18 continuum f(C)), Third-Law limits (Thm 5.1).
 - **Certs (standalone numpy+scipy, no engine dep):** `R₀(2/π)=0.30320246` (≠0.2975) · bulk CLR REPELS from
   2/π (`dK̇/dK=+0.143>0`) · α read-out `1/α_BKT=137.032` (honest: imported 2/π + selected z=4).
 - **Indices (consult BEFORE grepping the parent corpus):** `docs/MIGRATION_STRATEGY.md` (189 LTs by import
-  mode + the next-10 Lean queue) · `docs/LT_MAP.md` (inventory) · `docs/OPEN_DERIVATIONS.md` (gap ledger,
-  kind-A formalization vs kind-B physics) · `docs/MIGRATION_PLAN.md` · `docs/LT_1_20_REVIEW.md`.
-  **⚠ `LT_MAP.md` migration-status column NOT updated for the new R₀/ascent nodes — a roadmap follow-up.**
+  mode + the next-10 Lean queue) · `docs/LT_MAP.md` (inventory, **status column refreshed 2026-06-24:
+  14 migrated ✓/◐**) · `docs/OPEN_DERIVATIONS.md` (gap ledger, kind-A formalization vs kind-B physics)
+  · `docs/MIGRATION_PLAN.md` · `docs/LT_1_20_REVIEW.md`.
 
 ## Next actions (ranked)
 
@@ -114,13 +123,14 @@ end-to-end on the real Kuramoto system with no assumed dynamics. **Reusable spin
 1. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
    org = user's call), drop `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative
    on a PR. Last step to make the discipline machine-enforced, not self-reported.
-2. **P1 — Migrate up the rungs (the core loop).** DONE: LT-18 (Gibbs entropy) · LT-15 (fingerprint kernel;
-   Thm 3.2 = named Weyl gap) · LT-02 Lyapunov core already in (`gradientFlow_descent`). Next deps-ready
-   picks: **LT-57** (entropy–spectrum dictionary — `m=−log C` + `C=e^{−m}` + χ-identity + ZPE, rides the
-   Bessel `R₀` tree; new analytic piece = `I1_pos` via π−θ reflection; recursion/bijection/asymptotics
-   carried) · LT-03 (noise-band `D_low/D_high` — `numeric-cert`, calibration not parameter-free) · LT-13 ·
-   LT-71 · LT-12 · LT-04 · LT-07. The ~13 headline-constant certs are independent. **Upstream queue
-   (formalization gaps found by the loop): Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field.**
+2. **P1 — Migrate up the rungs (the core loop).** DONE this pass: LT-18 (Gibbs entropy) · LT-15
+   (fingerprint kernel; Thm 3.2 = named Weyl gap) · LT-57 (entropy–spectrum dictionary; Iₙ recursion +
+   bijection + Third-Law limits carried) · LT-02 core already in. Next deps-ready picks: **LT-03**
+   (noise-band `D_low/D_high` — `numeric-cert`, calibration not parameter-free; gateway to the A9′
+   noise→consolidate→anneal dynamics) · LT-13 · LT-71 · LT-12 · LT-04 · LT-07 · general-`Iₙ` Bessel
+   extension (unlocks LT-57 Thm 4.1 recursion). The ~13 headline-constant certs are independent.
+   **Upstream queue (formalization gaps found by the loop): Weyl/Courant–Fischer · LaSalle ·
+   Flow-from-vector-field.**
 3. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` (needs the `(4/π)^{1/√e+α/2π}` rpow/log/exp step — a
    real interval task, not trivial) · LT-186 ratios (`K_cross=8/π²`, `R₀(K_cross)=3/8`) · Bessel roots
    `r_c=1.528`/`K*=0.97`. Tighten R₀ to 1e-7 with `pi_gt_d20` if wanted.

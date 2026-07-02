@@ -4,7 +4,9 @@
 *`Summary` = the registry's own title + first key-claim/note (faithful, not re-summarized).*
 *`claim_label` is the REGISTRY's label — several overclaim vs honest status (see `docs/LT_1_20_REVIEW.md`).*
 
-**189 entries** · migrated to `foundation/`: **7** (✓ full / ◐ partial) · refuted: **1**.
+**189 entries** · migrated to `foundation/`: **14** (✓ full / ◐ partial) · refuted: **1**.
+*(Status column refreshed 2026-06-24 against the 55-node registry — R₀-value / ascent-law / Kuramoto-Flow
+arcs + the LT-18/15/57 migration-loop nodes.)*
 
 Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrated · **✗** refuted/recorded · **—** not yet migrated.
 
@@ -12,13 +14,20 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 
 | LT | | Foundation status |
 |---|---|---|
-| **LT-01** | ◐ | capital ALGEBRA proven (Capital.lean); ascent law frontier |
+| **LT-01** | ◐ | capital ALGEBRA proven (Capital.lean); the ascent law itself now genuinely proven for the gradient-flow regime (see LT-02) — canon Thm 7.1 found CIRCULAR, replaced |
+| **LT-02** | ◐ | pure-math core proven, UNCONDITIONAL: gradient-flow descent (Ascent.lean) + LaSalle attractor (LaSalle.lean) + Kuramoto energy/gradient (Kuramoto.lean) + global Flow → `kuramoto_converges_to_PLMs` (KuramotoFlow*.lean); driven/amplitude-conditional dynamics carried |
+| **LT-15** | ◐ | fingerprint kernel proven (ModeMap.lean): Thm 3.3 Lipschitz + Cor 8.2/8.3 invariances; Thm 3.2 = named WEYL GAP (mathlib lacks Weyl/Courant–Fischer); M_m parts ride LT-14 |
+| **LT-18** | ◐ | finite-ensemble Gibbs core proven (GibbsEntropy.lean): fluctuation identity d⟨u⟩/dβ=Var, Var≥0, dS_G/dβ=−β·Var≤0; continuum T^N + §6 + §7 KL carried |
 | **LT-21** | ◐ | CLR bulk gradient-flow proven (CLR.lean); score-identity form not |
-| **LT-60** | ✓ | von Mises R₀=I₁/I₀ + d/dK log I₀=R₀ proven (Bessel.lean) |
+| **LT-57** | ◐ | dictionary core proven (EntropySpectrum.lean): m=−log C (Thm 3.1), C=e^{−m}, χ=1−C²−C/β, ZPE=∫₀^β(1−C), I₁>0; Iₙ recursion / full bijection / Third-Law limits carried |
+| **LT-60** | ✓ | von Mises R₀=I₁/I₀ + d/dK log I₀=R₀ proven (Bessel.lean) + kernel VALUE bound R₀(2/π)∈(0.3031,0.3033) (R0Interval.lean) |
 | **LT-80** | ✓ | Clifford {σx,σy}=0 g=2 root proven (Dirac.lean) |
-| **LT-82** | ◐ | diamond simplex geometry proven (Diamond.lean); z≥4 & emergence NOT |
+| **LT-82** | ◐ | diamond simplex geometry proven (Diamond.lean) + z≥4 floor & tetrahedron-spans (BravaisBound.lean); dynamical emergence NOT (keystone) |
+| **LT-85** | ◐ | z≥d+1 Bravais floor + tightness (BravaisBound.lean) + codim-2 point/line/surface ladder (CodimTwo.lean) + simplex equiangularity (Simplex.lean); dynamical d-selection not |
 | **LT-89** | ✓ | chiral grading {Γ,H}=0 proven (Dirac.lean) |
+| **LT-106** | ◐ | α skeleton 1/R₀⁴∈(118.1,118.6) kernel bound (R0Interval.lean `inv_R0_pow4_skeleton`) |
 | **LT-174** | ◐ | Fiedler Σ S=0 budget-neutrality proven (Fiedler.lean) |
+| **LT-187** | ◐ | α read-out 137.032 numeric cert (certs/alpha_readout, wired into ci/check.sh); the measured 137.036 needs the open VP coefficient |
 | **LT-214** | ✗ | REFUTED (single-λ self-tuning); downgraded in registry + certs |
 
 ## Full index (all 189, sorted by number)
@@ -26,7 +35,7 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | LT | mig | registry label | Summary (title — registry detail) |
 |---|---|---|---|
 | LT-01 | ◐ | PROVED | **Coherence Capital Product Theorem (master chain)** |
-| LT-02 | — | PROVED | **Coherence-Energy-Matter Pure Math Foundation** |
+| LT-02 | ◐ | PROVED | **Coherence-Energy-Matter Pure Math Foundation** |
 | LT-03 | — | PROVED | **Spectral Constants Derivation** |
 | LT-04 | — | PROVED | **NPD Spectral Theorem** |
 | LT-05 | — | PROVED | **NPD Growth Rate Bounds** |
@@ -39,10 +48,10 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | LT-12 | — | PROVED | **Bloom/Doom Bridge** |
 | LT-13 | — | PROVED | **Tightening Supplement** |
 | LT-14 | — | PROVED | **Universal PLM Manifold** |
-| LT-15 | — | PROVED | **Mode Extraction Theorem** |
+| LT-15 | ◐ | PROVED | **Mode Extraction Theorem** |
 | LT-16 | — | PROVED | **Continuum Limit Theorem** |
 | LT-17 | — | PROVED | **Navier-Stokes Bridge Theorem** |
-| LT-18 | — | PROVED | **Entropy Bridge Theorem** |
+| LT-18 | ◐ | PROVED | **Entropy Bridge Theorem** |
 | LT-19 | — | EMPIRICALLY_SUPPORTED | **SE3 Coherence Field Theory** |
 | LT-20 | — | PROVED | **Platonic Canon Rigorous Supplement** |
 | LT-21 | ◐ | PROVED | **Coherent Learning Rule (CLR Formal Derivation)** — Canon Paper 21. Subsumes clr_two_timescale_formalization.md — all 5 proof obligations completed. |
@@ -81,7 +90,7 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | LT-54 | — | PROVED | **Cross-Sector Borel Summability on the Finite Lattice** — Cross-sector Borel summability on the finite lattice. Canon paper 39. Shows the complete coupled SE(3) theory with cross-sector interactions is non-perturbatively Borel s… |
 | LT-55 | — | PROVED | **Uniform Borel Summability in the Continuum Limit (d=1)** — Uniform Borel summability in the continuum limit for d=1 (D=2 spacetime). Canon paper 40. Resolves LT-50 §7 item 1. |
 | LT-56 | — | EMPIRICALLY_SUPPORTED | **Dynamical Origin of Quantum Structure** — Dynamical origin of quantum structure — synthesis of noise necessity, ergodic convergence, and forced quantization. Canon paper 41. |
-| LT-57 | — | PROVED | **Entropy-Spectrum Correspondence on the Coherence Lattice** — Entropy-spectrum correspondence: bijection between entropy-coherence function f(C) and quantum spectrum {lambda_n}. Canon paper 42. |
+| LT-57 | ◐ | PROVED | **Entropy-Spectrum Correspondence on the Coherence Lattice** — Entropy-spectrum correspondence: bijection between entropy-coherence function f(C) and quantum spectrum {lambda_n}. Canon paper 42. |
 | LT-58 | — | PROVED | **Frame Sector Entropy-Spectrum Correspondence on the Coherence Lattice** — Frame sector entropy-spectrum correspondence: extends LT-57 to SO(3). Canon paper 43. |
 | LT-59 | — | PROVED | **Spectral Heat Equation and CLR Thermostat on the Coherence Lattice** — Spectral heat equation: coupling K as spectral time. Canon paper 44. |
 | LT-60 | ✓ | PROVED | **CLR-Spectral Observable Bridge on the Coherence Lattice** — CLR-spectral observable bridge: connects spectrum to physical observables. Canon paper 45. |
@@ -109,7 +118,7 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | LT-82 | ◐ | PROVED | **3D Geometry Selection — Why the Diamond Emerges** — 3D extension of LT-81 geometry selection. Canon paper 82. |
 | LT-83 | — | EMPIRICALLY_SUPPORTED | **Cross-Sector 3D Analysis: Coupled Phase-Frame (S^1 x SO(3)) Lattice** — Cross-sector 3D unification of S^1 phase and SO(3) frame sectors. Canon paper 83. |
 | LT-84 | — | EMPIRICALLY_SUPPORTED | **4D S¹ Vortex Surface Gas on the 4-Torus** — 4D phase sector: hypercubic lattice, 8 neighbors, vortex loops → 2D closed surfaces. Canon paper 84. |
-| LT-85 | — | PROVED | **d-Dimensional Geometry Selection — The Simplex Diamond Hierarchy** — Generalizes LT-81 (2D honeycomb) and LT-82 (3D diamond) to arbitrary dimension d. Canon paper 85. |
+| LT-85 | ◐ | PROVED | **d-Dimensional Geometry Selection — The Simplex Diamond Hierarchy** — Generalizes LT-81 (2D honeycomb) and LT-82 (3D diamond) to arbitrary dimension d. Canon paper 85. |
 | LT-86 | — | EMPIRICALLY_SUPPORTED | **4D SO(3) Frame Sector, Z_2 Vortex Surfaces, and Self-Dual Wegner Duality** — Promotes SO(3) frame sector from 3D (LT-81) to 4D. Canon paper 86. |
 | LT-87 | — | PROVED | **Weyl-Diamond Bridge — Geometry Selection Implies Gauge Group Selection** — Connects d-diamond geometry selection (LT-85) to Weyl denominator bifurcation (LT-62). Canon paper 87. |
 | LT-88 | — | EMPIRICALLY_SUPPORTED | **Dimensional Reduction Tower — d-Diamond to (d-1)-Diamond Under Compactification** — PLANNED. The (d+1)-diamond projected/compactified onto d dimensions should yield the d-diamond. |
@@ -129,7 +138,7 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | LT-102 | — | EMPIRICALLY_SUPPORTED | **Coupled CLR Dynamics, Coherence Ordering Hierarchy, and the Mixed-Phase Learning Regime** — Ordering hierarchy K_c^{S^1} < K_c^{SO(3)} from Weyl denominator mechanism: Bessel ratios I_1/I_0 vs (I_1-I_2)/(I_0-I_1) have different fixed-point structures. |
 | LT-103 | — | EMPIRICALLY_SUPPORTED | **CLR Velocity Redistribution on the Vortex-Dressed 3-Diamond** — Resolves the static-K assumption that forced g < 2 in LT-80 through LT-102. |
 | LT-105 | — | EMPIRICALLY_SUPPORTED | **Vortex CLR Equilibrium from BKT Thermodynamics** — BRANCH 2 of post-LT-103 g-factor program. |
-| LT-106 | — | EMPIRICALLY_SUPPORTED | **Effective Coupling Constant and Vortex Propagator** — BRANCH 4 of post-LT-103 g-factor program. |
+| LT-106 | ◐ | EMPIRICALLY_SUPPORTED | **Effective Coupling Constant and Vortex Propagator** — BRANCH 4 of post-LT-103 g-factor program. |
 | LT-107 | — | EMPIRICALLY_SUPPORTED | **Quantitative Anomalous Magnetic Moment from Vortex-Modified Vertex** — BRANCH 1 of post-LT-103 g-factor program — THE HOLY GRAIL. |
 | LT-108 | — | PLANNED | **X-Point Vortex on the Living Lattice** — BRANCH 3 of post-LT-103 g-factor program. |
 | LT-109 | — | EMPIRICALLY_SUPPORTED | **Excitation Spectrum and S₄ Symmetry Classification on the 3-Diamond** — Phase-frame decoupling EXACT at quadratic order: cross-coupling λ only renormalizes stiffnesses. |
@@ -178,7 +187,7 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | LT-184 | — | HYPOTHESIS | **Running Fine Structure Constant from Vortex-Ring Susceptibility** — G_ring measured at multiple r_clr values (hence multiple K_eq) should reveal alpha_D = R0(K_eq)^4 as a dynamical observable. |
 | LT-185 | — | HYPOTHESIS | **Finite-Size Scaling from Coherence Capital** — All finite-size corrections derive from finite-size corrections to coherence capital C. |
 | LT-186 | — | EMPIRICALLY_SUPPORTED | **Schwinger Formula from K-Cloud Dynamics** — MAJOR FINDING: The Schwinger formula a = α/(2π) emerges from K-cloud dynamics. |
-| LT-187 | — | EMPIRICALLY_SUPPORTED | **Self-Consistent Formula for the Fine Structure Constant** — MAJOR FINDING: α = 1/137.032 from three axioms with 0.003% accuracy. |
+| LT-187 | ◐ | EMPIRICALLY_SUPPORTED | **Self-Consistent Formula for the Fine Structure Constant** — MAJOR FINDING: α = 1/137.032 from three axioms with 0.003% accuracy. |
 | LT-188 | — | HYPOTHESIS | **Bipartite CLR and Emergent r*** — On a bipartite lattice, coherence capital is R₀(K)² (product of sublattices). |
 | LT-189 | — | HYPOTHESIS | **K_cross = 2K_BKT² from Sublattice Doubling** — EMPIRICALLY SUPPORTED: K_cross/K_BKT² = 2.0 observed in simulation (0.56% accuracy). |
 | LT-190 | — | HYPOTHESIS | **1/√e Exponent from BKT Essential Singularity** — EMPIRICALLY SUPPORTED: 1/√e = 0.6065 gives α = 1/137.032 (0.003% accuracy). |
