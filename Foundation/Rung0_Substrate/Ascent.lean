@@ -12,12 +12,15 @@ the gradient of a potential decreases that potential at rate `−‖∇H‖²`. 
 for `H = −Σ Kᵢⱼ cos(φᵢ−φⱼ)`, hence `dH/dt = −‖∇_φ H‖² ≤ 0`.
 
 HONEST SCOPE: this is the ABSTRACT gradient-flow descent (the Lyapunov mechanism), kernel-clean and
-fully general. It is the core the circular canon 7.1 only assumed. The remaining stages of the
-Theorem-L arc (FRONTIER, not here): (i) instantiate `H` as the Kuramoto energy (show the flow IS
-`−∇H`); (ii) the LaSalle invariance principle — convergence to `{∇H = 0}` = phase-locked modes —
-built on mathlib's `Dynamics/OmegaLimit` + `Dynamics/Flow` + `Analysis/ODE/PicardLindelof` (LaSalle
-itself is absent from mathlib, an upstreamable contribution); (iii) the `I_φ ↔ −H` bridge turning
-energy-descent into capital-ascent.
+fully general. It is the core the circular canon 7.1 only assumed. STATUS OF THE ARC (updated
+2026-07-02 — the stages below were frontier when this file was written and are now DONE IN-TREE):
+(i) `H` instantiated as the Kuramoto energy — `Kuramoto.lean` (kuramoto_hasGradientAt etc.);
+(ii) the LaSalle invariance principle PROVEN in `LaSalle.lean` (mathlib lacks LaSalle, so it was
+built here — an upstreamable contribution, NOT an assumption; `#print axioms` on the full chain
+through `kuramoto_converges_to_PLMs` = [propext, Classical.choice, Quot.sound], no sorryAx), and
+the global Kuramoto `Flow` constructed in `KuramotoFlowGlobal.lean` — so energy-descent →
+PLM-convergence is UNCONDITIONAL for the real system. STILL FRONTIER: (iii) the `I_φ ↔ −H` bridge
+turning energy-descent into CAPITAL-ascent (the composite ρ machinery + amplitude/drive sectors).
 -/
 import Mathlib
 import Foundation.Meta

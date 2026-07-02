@@ -17,9 +17,13 @@ HONEST SCOPE (do NOT round up — this is the discipline that defines this repo)
   (I_φ = amplitude-weighted PAS; ρ = N_active·K̄·B_fb·(1+β·NPD)) whose deeper theorems need
   spectral-graph machinery not yet in mathlib. The product-structure content is true for any reals
   and is what we can honestly certify now; we do not smuggle in the unproven spectral pieces.
-- The HEADLINE ascent law `dC/dt ≥ 0` (LT-01 Thm 7.1 / Theorem L) is PROVEN-CONDITIONAL on the
-  modeling assumptions A1–A10 and rests on LaSalle invariance (not yet in mathlib). It is NOT
-  proved here — it is a separate `frontier` node, gated on upstreaming LaSalle. See STATE.md.
+- The HEADLINE ascent law `dC/dt ≥ 0` (LT-01 Thm 7.1 / Theorem L) is NOT proved here. STATUS
+  (updated 2026-07-02): the ENERGY form is now fully proven in-tree — LaSalle was BUILT here
+  (`LaSalle.lean`; mathlib lacks it — an upstreamable contribution, not an assumption) and fires
+  unconditionally on the real Kuramoto system (`kuramoto_converges_to_PLMs`, axiom basis = the
+  blessed three, no sorryAx). What keeps the CAPITAL form frontier is NOT LaSalle: it is the
+  `I_φ ↔ −H` bridge + the composite ρ spectral machinery + the amplitude/drive sectors under the
+  A1–A10 legality conditions (canon Thm 7.1 itself was found CIRCULAR — see Ascent.lean/STATE.md).
 -/
 import Mathlib
 import Foundation.Meta
