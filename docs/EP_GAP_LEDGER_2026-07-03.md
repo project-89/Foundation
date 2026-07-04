@@ -151,8 +151,20 @@ unconditional until then.
    checkable coherence+grounding condition (`E1_DISCHARGE_2026-07-04.md`); the trajectory
    half (reaching a coherent critical point) is the residual named open.
 4. Gap 4 → the two bounds (finite-N bias first — it certifies the existing rig).
-5. Then: EXP-NATIVE-TEACHER (EP-on-L1 vs zeroth-order vs AdamW-cached), pre-registered,
-   with the variance theorem's predicted ordering frozen in advance.
+5. ✔ (first datum, 2026-07-04) The empirical keystone → EP-vehicle verdict: BRANCH 4, EP
+   underperforms BPTT on the recurrent CARRY; equilibrium theorem confirmed; deficit is
+   cross-block TEMPORAL credit (`EP_VEHICLE_VERDICT_2026-07-04.md`).
+6. ▶ **THE TEMPORAL-CREDIT FRONTIER (opened by the verdict): the topological eligibility trace.**
+   Candidate banked in `TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md` — non-abelian (SU(2)/SO(3))
+   holonomy as the temporal-credit variable; central conjecture: ΔHolonomy(free, nudge) = the
+   cross-block temporal gradient, the α-analogue of FiniteTempEP's ΔCorrelation = spatial gradient.
+   GATING QUESTION (in flight): does the α "winding remembers" precedent use U(1) (a counter — no
+   transfer) or non-abelian SO(3)/SU(2) (a sequence recorder — transfers)? Cautions first-class:
+   Wilson-closure scope (was static-weight compression; this is a dynamical role — eyes-open),
+   rhyme-vs-bridge (write the relating theorem or it's vocabulary), integer-vs-continuous robustness
+   in a warm substrate (empirical). STATUS: PROPOSED, nothing proven.
+7. Next prereg (from the verdict): isolate the recurrence (single-block/carry-detached vehicle,
+   predict EP ≈ BPTT) — the clean control that confirms the deficit IS the carry.
 
 ---
 
