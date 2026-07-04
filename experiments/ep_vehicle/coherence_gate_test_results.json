@@ -1,0 +1,341 @@
+{
+  "tau_star": 0.30320246,
+  "0_fd_hessian_convention": {
+    "passed": true,
+    "max_rel_err": 2.038468884774103e-06
+  },
+  "i_coherent_passes": {
+    "passed": true,
+    "min_w": 0.8067486170119275,
+    "min_cos": 0.9990486566933454,
+    "tau_star_margin": 0.6958461966933454,
+    "hessian_min_eig": 0.543120456879231
+  },
+  "ii_antialigned_bond_fails": {
+    "passed": true,
+    "identified_edge": [
+      2,
+      3
+    ],
+    "edge_w": -0.9422223406686581,
+    "min_w": -0.9422223406686581
+  },
+  "iii_detached_component_fails": {
+    "passed": true,
+    "ungrounded_component": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "hessian_min_eig": -4.2232089472179614e-16
+  },
+  "iv_hessian_crosscheck": {
+    "passed": true,
+    "n_instances": 20,
+    "n_gate_pass": 5,
+    "n_gate_fail": 15,
+    "soundness_violations": 0,
+    "gate_fail_but_hessian_pd": 10,
+    "conservatism_rate_fail_but_pd": 0.6666666666666666,
+    "note": "sufficient-not-necessary as predicted (E1_DISCHARGE_2026-07-04.md \u00a74): FAIL-but-PD counts instances the eigencheck would certify but the O(E) sign certificate conservatively skips",
+    "instances": [
+      {
+        "instance": 0,
+        "family": "coherent",
+        "n": 9,
+        "n_clamped": 3,
+        "settled_critical": true,
+        "gate_pass": true,
+        "n_negative_edges": 0,
+        "components_grounded": true,
+        "min_w": 0.5171952546953432,
+        "min_cos": 0.9724409570186998,
+        "hessian_min_eig": 1.185670842817158
+      },
+      {
+        "instance": 1,
+        "family": "frustrated",
+        "n": 14,
+        "n_clamped": 3,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 14,
+        "components_grounded": true,
+        "min_w": -0.3379064418603905,
+        "min_cos": -0.9884695125233796,
+        "hessian_min_eig": 0.3339986588806219
+      },
+      {
+        "instance": 2,
+        "family": "frustrated+anchor",
+        "n": 12,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 6,
+        "components_grounded": true,
+        "min_w": -0.4568008740849127,
+        "min_cos": -0.9878807489939745,
+        "hessian_min_eig": 0.08790616914808297
+      },
+      {
+        "instance": 3,
+        "family": "random-state",
+        "n": 10,
+        "n_clamped": 2,
+        "settled_critical": false,
+        "gate_pass": false,
+        "n_negative_edges": 12,
+        "components_grounded": true,
+        "min_w": -0.43464284202465997,
+        "min_cos": -0.9314212326973563,
+        "hessian_min_eig": -1.1996133889940104
+      },
+      {
+        "instance": 4,
+        "family": "coherent",
+        "n": 13,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": true,
+        "n_negative_edges": 0,
+        "components_grounded": true,
+        "min_w": 0.5077074820199399,
+        "min_cos": 0.9882123086389453,
+        "hessian_min_eig": 1.2178989064830135
+      },
+      {
+        "instance": 5,
+        "family": "frustrated",
+        "n": 11,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 3,
+        "components_grounded": true,
+        "min_w": -0.2187666786317646,
+        "min_cos": -0.9900667088681059,
+        "hessian_min_eig": 0.22226614076604817
+      },
+      {
+        "instance": 6,
+        "family": "frustrated+anchor",
+        "n": 11,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 7,
+        "components_grounded": true,
+        "min_w": -0.12996182160808825,
+        "min_cos": -0.9911704168553754,
+        "hessian_min_eig": 0.0862928858270325
+      },
+      {
+        "instance": 7,
+        "family": "random-state",
+        "n": 8,
+        "n_clamped": 2,
+        "settled_critical": false,
+        "gate_pass": false,
+        "n_negative_edges": 6,
+        "components_grounded": true,
+        "min_w": -0.4526764938023983,
+        "min_cos": -0.9607243685842038,
+        "hessian_min_eig": -0.9542712952390396
+      },
+      {
+        "instance": 8,
+        "family": "coherent",
+        "n": 10,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": true,
+        "n_negative_edges": 0,
+        "components_grounded": true,
+        "min_w": 0.501370545571735,
+        "min_cos": 0.9956784330468371,
+        "hessian_min_eig": 1.0736818898747713
+      },
+      {
+        "instance": 9,
+        "family": "frustrated",
+        "n": 13,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 12,
+        "components_grounded": true,
+        "min_w": -0.42362974690620364,
+        "min_cos": -0.9791629657039818,
+        "hessian_min_eig": 0.0565717698666791
+      },
+      {
+        "instance": 10,
+        "family": "frustrated+anchor",
+        "n": 12,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 8,
+        "components_grounded": true,
+        "min_w": -0.2977771903673824,
+        "min_cos": -0.9754346364070747,
+        "hessian_min_eig": 0.21402882024889194
+      },
+      {
+        "instance": 11,
+        "family": "random-state",
+        "n": 10,
+        "n_clamped": 2,
+        "settled_critical": false,
+        "gate_pass": false,
+        "n_negative_edges": 13,
+        "components_grounded": true,
+        "min_w": -1.3095851675376022,
+        "min_cos": -0.9960336267108513,
+        "hessian_min_eig": -3.198535410851836
+      },
+      {
+        "instance": 12,
+        "family": "coherent",
+        "n": 13,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": true,
+        "n_negative_edges": 0,
+        "components_grounded": true,
+        "min_w": 0.55327267249848,
+        "min_cos": 0.9998115639756335,
+        "hessian_min_eig": 1.1104118445295625
+      },
+      {
+        "instance": 13,
+        "family": "frustrated",
+        "n": 9,
+        "n_clamped": 3,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 4,
+        "components_grounded": true,
+        "min_w": -0.25566365894410753,
+        "min_cos": -0.7955465899113181,
+        "hessian_min_eig": 0.5234432913849998
+      },
+      {
+        "instance": 14,
+        "family": "frustrated+anchor",
+        "n": 12,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 7,
+        "components_grounded": true,
+        "min_w": -0.23715489097122136,
+        "min_cos": -0.8130669358204689,
+        "hessian_min_eig": 0.1703871021322467
+      },
+      {
+        "instance": 15,
+        "family": "random-state",
+        "n": 11,
+        "n_clamped": 2,
+        "settled_critical": false,
+        "gate_pass": false,
+        "n_negative_edges": 11,
+        "components_grounded": false,
+        "min_w": -0.8107957196187278,
+        "min_cos": -0.9984125423573523,
+        "hessian_min_eig": -1.1334723824796984
+      },
+      {
+        "instance": 16,
+        "family": "coherent",
+        "n": 12,
+        "n_clamped": 2,
+        "settled_critical": true,
+        "gate_pass": true,
+        "n_negative_edges": 0,
+        "components_grounded": true,
+        "min_w": 0.511783325358276,
+        "min_cos": 0.9999776320896159,
+        "hessian_min_eig": 1.0910762521365405
+      },
+      {
+        "instance": 17,
+        "family": "frustrated",
+        "n": 14,
+        "n_clamped": 3,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 12,
+        "components_grounded": true,
+        "min_w": -0.2696802116160086,
+        "min_cos": -0.8748157694497984,
+        "hessian_min_eig": 0.44465723351030984
+      },
+      {
+        "instance": 18,
+        "family": "frustrated+anchor",
+        "n": 14,
+        "n_clamped": 3,
+        "settled_critical": true,
+        "gate_pass": false,
+        "n_negative_edges": 9,
+        "components_grounded": true,
+        "min_w": -0.24033298768935568,
+        "min_cos": -0.9255978477270719,
+        "hessian_min_eig": 0.10603350082096512
+      },
+      {
+        "instance": 19,
+        "family": "random-state",
+        "n": 10,
+        "n_clamped": 2,
+        "settled_critical": false,
+        "gate_pass": false,
+        "n_negative_edges": 13,
+        "components_grounded": false,
+        "min_w": -1.1420633336698212,
+        "min_cos": -0.9664700026110059,
+        "hessian_min_eig": -1.4102445930128424
+      }
+    ]
+  },
+  "v_timing_OE": {
+    "passed": true,
+    "table": [
+      {
+        "E": 1000,
+        "N": 125,
+        "gate_pass": true,
+        "best_seconds": 0.0004183750133961439,
+        "us_per_edge": 0.4183750133961439
+      },
+      {
+        "E": 10000,
+        "N": 1250,
+        "gate_pass": true,
+        "best_seconds": 0.0042689580004662275,
+        "us_per_edge": 0.42689580004662275
+      },
+      {
+        "E": 100000,
+        "N": 12500,
+        "gate_pass": true,
+        "best_seconds": 0.04767124983482063,
+        "us_per_edge": 0.4767124983482063
+      },
+      {
+        "E": 300000,
+        "N": 37500,
+        "gate_pass": false,
+        "best_seconds": 0.16152791609056294,
+        "us_per_edge": 0.5384263869685431
+      }
+    ],
+    "per_edge_ratio_max_over_min": 1.2869468054458761
+  },
+  "all_passed": true,
+  "runtime_seconds": 0.83
+}

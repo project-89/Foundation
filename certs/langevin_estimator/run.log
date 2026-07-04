@@ -1,0 +1,69 @@
+==============================================================================
+PART 0 - setup: settled minimum, clamped Hessian, corpus-bound constants
+==============================================================================
+  pattern-0 clamped Hessian min-eig mu = 0.504115660050 (ep_toy stored 0.504115660050, match=True)
+  lambda_1(grounded L_|W|) = 2.282991, d_w = 11.0696
+  corpus bias-rate bound at T=0.02: Hstar 1.818e-05, absW 8.235e-05
+  corpus bias-rate bound at T=0.05: Hstar 1.133e-04, absW 5.133e-04
+  corpus bias-rate bound at T=0.1: Hstar 4.513e-04, absW 2.044e-03
+  corpus bias-rate bound at T=0.2: Hstar 1.789e-03, absW 8.103e-03
+  selected edges (index into PAIRS): [42, 53, 86, 92, 109, 164]
+
+==============================================================================
+PART 0b - deterministic minima census (random restarts)
+==============================================================================
+  2 distinct minima from 160 converged restarts; 39% land in the theta* basin; theta* is METASTABLE (higher by 0.7703)
+
+==============================================================================
+PART A - mixing rate, displaced-vs-stationary CRN coupling, basin-conditioned (V1, V2)
+==============================================================================
+  T=0.02: conditioned nu(slow)=0.5026 (mu ratio 0.997), nu_min=0.4701 vs corpus bound 8.235e-05 (slack 5708x); pairs surviving 100%; global (uncond) nu=0.5026
+  T=0.05: conditioned nu(slow)=0.5280 (mu ratio 1.047), nu_min=0.3329 vs corpus bound 5.133e-04 (slack 649x); pairs surviving 99%; global (uncond) nu=0.5285
+  T=0.1: conditioned nu(slow)=0.5087 (mu ratio 1.009), nu_min=0.3769 vs corpus bound 2.044e-03 (slack 184x); pairs surviving 67%; global (uncond) nu=0.9897
+  T=0.2: conditioned nu(slow)=2.4266 (mu ratio 4.814), nu_min=0.0983 vs corpus bound 8.103e-03 (slack 12x); pairs surviving 21%; global (uncond) nu=None
+  dt control at T=0.05: nu(0.01)=0.5280 nu(0.005)=0.5447 (rel change 3.16%)
+
+==============================================================================
+PART B - Var(A_hat_Ta) vs 1/Ta and the Poincare/Green-Kubo bound (conditioned; V3, V4)
+==============================================================================
+  survivors 476/512 over tau=320.0 (hazard ~2.28e-04/t.u.)
+  Var_pi conditioned: [0.04883, 0.03179, 0.03419, 0.04582, 0.00815, 0.03329]
+  conditioned slopes (Ta>=20): [-0.98, -0.966, -0.971, -0.965, -0.987, -0.969], median -0.970; unconditioned median -0.335
+  worst Var/bound margin (Ta>=10): conditioned 0.744 (gate <= 1.2), unconditioned 26.838 (reported)
+
+==============================================================================
+PART C - composed two-phase EP-gradient error budget at (lambda=0.1, t_b=12.0, T_avg=50.0, T=0.05) — warm-start certified protocol (V5-V8) + cold-start context arm
+==============================================================================
+  cold-start context: 13/32 trials end in the theta* basin (basin splitting from a far start — E1 trajectory face)
+  reference survivors 296/320; valid test trials 46/48
+  ||g_det|| = 1.3643; basin finite-T shift ||g_ref - g_det|| = 0.1809; cos(g_ref, g_det) = 0.9921
+  budget norms: sampling 3.1953 (certified-rate column 218.1), mixing 0.0698, nudge-anchor 0.00273, reference 0.0876
+  per-(trial,edge): 0.000% beyond 3 sigma (gate <= 1.0%)
+  vector: mean||err||^2 = 4.5235 vs budget 10.2225 (margin 0.443)
+  vs exact: ||mean g_hat - g_det|| = 0.3234 vs shift+3SE+mix = 1.6640; cos(mean g_hat, g_det) = 0.9762
+
+==============================================================================
+VERDICTS (gates in the basin-conditioned frame)
+==============================================================================
+      mu = 0.504115660050 vs stored 0.504115660050
+  [PASS] V0_task_identity
+  [PASS] V1_corpus_rate_bound_holds_all_T
+      T=0.02: nu_min 0.4701 vs bound 8.23e-05 (slack 5708x); T=0.05: nu_min 0.3329 vs bound 5.13e-04 (slack 649x); T=0.1: nu_min 0.3769 vs bound 2.04e-03 (slack 184x); T=0.2: nu_min 0.0983 vs bound 8.10e-03 (slack 12x)
+      nu/mu at T=0.02: 0.997, T=0.05: 1.047 (gate 1+/-0.1); dt-halving 3.16% (gate 5.0%)
+  [PASS] V2_local_rate_matches_mu
+      median slope -0.970 (gate (-1.15, -0.85)); per-edge [-0.98, -0.966, -0.971, -0.965, -0.987, -0.969] (gate (-1.3, -0.7)); unconditioned median -0.335 (reported)
+  [PASS] V3_variance_scales_1_over_Ta
+      worst conditioned Var/bound margin (Ta>=10) = 0.744 (gate <= 1.2); unconditioned worst = 26.838 (reported — the local/global split)
+  [PASS] V4_poincare_variance_bound_holds
+  [PASS] V5_composed_per_edge_within_3sigma_budget
+      0.000% of 8050 (trial,edge) samples beyond 3 sigma (gate 1.0%)
+  [PASS] V6_composed_vector_budget_holds
+      mean||g_hat - g_ref||^2 = 4.5235 <= budget 10.2225 (margin 0.443)
+      ||mean g_hat - g_det|| = 0.3234 <= shift 0.1809 + 3SE 1.4134 + mix 0.0698 = 1.6640; cos(mean g_hat, g_det) = 0.9762
+  [PASS] V7_vs_exact_gradient_within_shift_plus_budget
+      46/48 warm-start trials valid (gate >= 36); cold-start context 13/32 in-basin (reported, no gate)
+  [PASS] V8_valid_trial_count
+
+  OVERALL: ALL PASS (exit 0)
+results written to /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/certs/langevin_estimator/langevin_estimator_results.json (187.5 s)
+EXIT=0

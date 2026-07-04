@@ -1,0 +1,46 @@
+{
+  "config": {
+    "T": 0.001,
+    "epochs": 20,
+    "M": 64,
+    "open_seed": 999123,
+    "flagged_cell": {
+      "epoch": 14,
+      "pattern": 2
+    },
+    "schedule": "frozen K schedule from bit-exact replay of the stored T=0.001 arm (seed 1001)"
+  },
+  "single_run_flagged_cell": {
+    "loss_pat_e13": 6.996580069883025,
+    "loss_pat_e14": 6.89449966636418,
+    "lhs_window": 0.10208040351884495,
+    "Q_span_realization": 8.215113211000906e-05,
+    "X_span_realization": 50.90419192150468,
+    "rhs_window": 0.06466712453400714
+  },
+  "ensemble_flagged_cell": {
+    "lhs_window_ensemble": 0.07481419184904325,
+    "rhs_window_ensemble": 0.366817636188846,
+    "ratio": 0.2039547297298629,
+    "Qbar_span_ensemble": 0.002636797596294765,
+    "X_span_ensemble": 51.02977126809045,
+    "se3_window": 0.009949733745506475,
+    "per_clone_diff_mean": -0.07481419184904464,
+    "per_clone_diff_sd": 0.027082291859535784,
+    "per_clone_diff_min": -0.15857476010376725,
+    "per_clone_diff_max": -0.00733925114150491
+  },
+  "verdict": {
+    "ensemble_bound_holds_at_flagged_cell": true,
+    "ensemble_endpoint_check": {
+      "n_hold": 109,
+      "n_viol": 0,
+      "n_beyond_3se": 0,
+      "n_na": 5,
+      "na_cells_with_signal": [],
+      "violations": []
+    },
+    "adjudication": "PROXY-ARTIFACT: the ensemble bound holds at the flagged cell and no ensemble violation beyond 3 SE exists; the single-trajectory flag put a ~1-clone-sd loss excursion on the LHS against a near-zero realization heat on the RHS."
+  },
+  "runtime_seconds": 82.6
+}
