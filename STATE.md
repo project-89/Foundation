@@ -82,17 +82,17 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 **Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
 the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
-global `Flow` constructed, no assumed dynamics, kernel-certified), 67 nodes, gate green.** The migration
+global `Flow` constructed, no assumed dynamics, kernel-certified), 71 nodes, gate green.** The migration
 loop is running (LT-18 + LT-15 + LT-57 migrated); pick the next from "Next actions".
 The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
 **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 67 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 71 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (67 nodes). NOT yet on a remote (Next #1).
+  registry.yaml` auto-generated (71 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais
