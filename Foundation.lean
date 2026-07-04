@@ -17,6 +17,7 @@ import Foundation.Rung0_Substrate.LaSalle
 import Foundation.Rung0_Substrate.GibbsEntropy
 import Foundation.Rung0_Substrate.HellmannFeynman
 import Foundation.Rung0_Substrate.FiniteTempEP
+import Foundation.Rung0_Substrate.KKT
 import Foundation.Rung0_Substrate.ModeMap
 import Foundation.Rung0_Substrate.Kuramoto
 import Foundation.Rung0_Substrate.KuramotoFlow

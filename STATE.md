@@ -82,17 +82,17 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 **Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
 the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
-global `Flow` constructed, no assumed dynamics, kernel-certified), 65 nodes, gate green.** The migration
+global `Flow` constructed, no assumed dynamics, kernel-certified), 67 nodes, gate green.** The migration
 loop is running (LT-18 + LT-15 + LT-57 migrated); pick the next from "Next actions".
 The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
 **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 65 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 67 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (65 nodes). NOT yet on a remote (Next #1).
+  registry.yaml` auto-generated (67 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais
@@ -182,7 +182,7 @@ frozen protocol, both-way falsifiers, adversarial freeze-gate, mandatory pre-fli
 3. **P1 — Migrate up the rungs (the core loop).** DONE 2026-07-03: R₀ strict monotonicity (`R0Monotone.lean`) ·
    Hellmann–Feynman (`HellmannFeynman.lean`) — both PROVEN. Next deps-ready picks: `kkt_stationarity_1d` +
    Gibbs instantiation (UNIFIED G1's remaining item) · LT-13 · LT-71 · LT-12 · LT-04 · LT-07 · LT-16 (numeric
-   cert). **Upstream queue: Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field.**
+   cert). **Upstream queue: Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field · inequality-KKT (absent from mathlib, verified 2026-07-04; LagrangeMultipliers.lean carries the open TODO).**
 3b. **Learning-thermodynamics follow-ups.** ✓ DONE 2026-07-03: T5 derivation + rescue (PRECISION DIES —
    amplitude decorative on exp96 family; 3 escape routes need NEW preregs) · spine A_φ erratum fixed · 3
    amplitude laws adjudicated (one licensed law, two coordinate systems; Axiom 6 retired). REMAINING:
