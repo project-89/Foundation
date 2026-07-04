@@ -7,6 +7,7 @@ import Foundation.Rung0_Substrate.Capital
 import Foundation.Rung0_Substrate.Bessel
 import Foundation.Rung0_Substrate.BesselDeriv
 import Foundation.Rung0_Substrate.EntropySpectrum
+import Foundation.Rung0_Substrate.R0Monotone
 import Foundation.Rung0_Substrate.BesselFamily
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.Fiedler
@@ -14,6 +15,7 @@ import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung0_Substrate.Ascent
 import Foundation.Rung0_Substrate.LaSalle
 import Foundation.Rung0_Substrate.GibbsEntropy
+import Foundation.Rung0_Substrate.HellmannFeynman
 import Foundation.Rung0_Substrate.ModeMap
 import Foundation.Rung0_Substrate.Kuramoto
 import Foundation.Rung0_Substrate.KuramotoFlow
