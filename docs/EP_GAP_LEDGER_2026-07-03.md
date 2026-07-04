@@ -74,16 +74,21 @@ the critical regime ⇒ Morse-type nondegeneracy generically) or every downstrea
 carries "E1 (isolated nondegenerate free minimum)" as a NAMED hypothesis. Nothing gets labeled
 unconditional until then.
 
-## GAP 4 — the two quantitative bounds (certify the rig; license EP over the crude rule). **STATUS: OPEN.**
+## GAP 4 — the two quantitative bounds. **STATUS: ✔ DERIVED (paper-level, E1-conditional) + MEASURED (toy, referee-reproduced bit-exact) — 2026-07-04.** (`EP_BOUNDS_2026-07-03.md` + `ep_bounds.py`, 5/5 pre-set verdicts.)
 
-- **Finite-settling bias:** real runs settle N steps, not ∞. Bound |EP_N − ∇L| decaying in N
-  (truncated-RBP theory is the template). Without it the 3-step rig's estimate is uncertified.
-  (Note the T5 rescue's mechanism finding — 3 settling steps was the suspected weak actuator —
-  makes this bound practically urgent, not academic.)
-- **Variance separation theorem:** zeroth-order (Dec-18/29 accept rule) has gradient-estimate
-  variance growing O(#params); EP first-order is O(1) per update. This is what turns
-  "backprop-free" from *works-but-scales-poorly* into *computes the gradient, locally,
-  provably* — and it quantitatively pre-registers EXP-NATIVE-TEACHER's expected arm ordering.
+- **Finite-settling bias — DERIVED-LOCAL + MEASURED:** |EP_N − EP_∞| ≤ C·e^{−μτN}; fitted decay
+  rates match the clamped-Hessian prediction to 0.4–2.5% (R² ≥ 0.999997), including a
+  second-order discovery (the SOFTER of the two ±β nudged Hessians sets the symmetric rate).
+  **ON THIS INSTANCE (μ,τ,β-specific — do not blanket-generalize): N=3 is truncation-dominated
+  (412× the β-bias floor, 22% gradient magnitude — though still 0.79× exact descent per unit
+  norm, weak-not-dead) and certification needs N ≈ 240–480.** One-sided nudging with unconverged
+  free phase is DESTROYED (cos 0.006) — **symmetric nudging is mandatory for truncated rigs.**
+  The transferable objects are the FORMULAS N*(μ,τ,β), not the instance numbers. E1 carried.
+- **Variance separation — CONFIRMED:** the 1/√P alignment law measured to 0.3% at P=175
+  (0.06020 vs Γ-ratio 0.06040); descent-per-update at matched norm: EP/exact = 1.0000,
+  zeroth-order/exact ≈ 0.06 (= the prediction); 300-update arms: exact −79.6%, EP −90.3%,
+  zo-accept −7.1%. **EXP-NATIVE-TEACHER's arm ordering is now pre-registered with separation
+  factor √(πP/2)** (16.6 at P=175; 125–396 at production P — labeled extrapolation-by-formula).
 
 ## POLISH (genuine, not blockers)
 
