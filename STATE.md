@@ -27,8 +27,11 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
   clamped drive (NOT a position lattice — avoids the exp96 leak), 3 arms (EP-symmetric-nudge / BPTT-through-
   settling ORACLE / zeroth-order). Leak certificate MECHANICAL-PASS; BPTT proven fair oracle (cos 0.99999995);
   N*=2421 self-certified from the clamped Hessian; β=0.003 (amendment A1 — toy β=0.1 branch-hops here).
-  **VERDICT RUN IN FLIGHT** (3 seeds × 25 epochs, ~6.75h; frozen 5-branch rule; ordering EP ≈ BPTT ≫ zo, sep
-  √(πP/2)=27.11).
+  **VERDICT IN: BRANCH 4 (EP UNDERPERFORMS) — pre-registered NEGATIVE, theorem CONFIRMED, deficit CARRY-
+  LOCALIZED.** Held-out EP 0.637 < BPTT-oracle 0.720 ≫ zo 0.205; triage cleared N*+β ⇒ EP-on-recurrent-
+  vehicle REFUTED at this scale; BUT cos(ĝ_EP,implicit)=1.0 (equilibrium gradient EXACT) and carry-ablation
+  localizes the gap to backprop-through-time on the recurrent carry (temporal credit outside equilibrium EP).
+  Engine port GATED on the carry question; next prereg = isolate the recurrence. `docs/EP_VEHICLE_VERDICT_2026-07-04.md`.
   • **THE ONE NEW THEOREM: stochastic estimator certification** (`docs/STOCHASTIC_ESTIMATOR_CERT_2026-07-04.md`
   + `certs/langevin_estimator` 9/9 PASS, commit 9cd8dd2): LSI→mixing→certified thermal-average estimator→
   FiniteTempEP-applies-to-what-the-rig-computes, full (λ,t_b,T) error budget, PROVEN-PAPER + toy-validated.
@@ -201,16 +204,20 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
 
 ## Next actions (ranked)
 
-0. **P0 — CLOSE THE EP FINALIZATION (in flight NOW).** (a) **Verdict adjudication:** the EP-vehicle
-   verdict run (3 seeds × 25 epochs) is executing — on completion, adjudicate by the FROZEN 5-branch rule
-   in `docs/EP_VEHICLE_PREREG_2026-07-04.md` (do NOT reinterpret post-hoc), commit results, report. (b)
-   **T3 note:** full Fisher sweep re-running (interior + hot rows) → finalize `docs/T3_FISHER_DISAMBIGUATION_
-   2026-07-04.md` (§0-1 derivation drafted in scratchpad; add §2 tables + §3 verdict). (c) **Coherence-gate
-   wiring:** as a prereg amendment for the NEXT vehicle run, insert the `coherence_gate.py` call after
-   free-settle / before nudged-settles (skip-and-count on FAIL), with the anchor term passed in (load-bearing).
-   Then the EP claim is finished per Appendix C's end-state. Remaining EP theory (all NAMED, non-blocking):
-   E1 trajectory half (wire-don't-prove decision stands) · SA-convergence full proof (citation-pin first) ·
-   the medium-form speed limit's ORD hypothesis (needs an Ṡ_sys estimator).
+0. **P0 — EP FINALIZATION near-closed.** ✓ (a) **VERDICT ADJUDICATED** (`docs/EP_VEHICLE_VERDICT_2026-07-04.md`):
+   frozen rule fired **BRANCH 4 (EP UNDERPERFORMS)**, stable across leave-one-out. Held-out EP 0.637 <
+   BPTT 0.720 ≫ zo 0.205; triage cleared both suspects (N* held — recert raised depth to 1097/2728/1798,
+   trunc <0.001 ≪ 0.05; β=0.003 clean) ⇒ **EP-on-recurrent-vehicle REFUTED at this scale** (pre-registered
+   NEGATIVE, recorded not softened). The equilibrium THEOREM is CONFIRMED (cos(ĝ_EP,implicit)=1.0, all
+   seeds); the deficit is CARRY-LOCALIZED (ablation 0.083→0.028 — BPTT's edge = backprop-through-time on
+   the recurrent carry, the temporal credit OUTSIDE equilibrium EP). Next prereg (a): isolate the
+   recurrence (single-block vehicle, predict EP≈BPTT); **engine port now GATED on the carry question.**
+   ▶ REMAINING: (b) **T3 note** — full Fisher sweep re-running (interior + hot rows) → finalize
+   `docs/T3_FISHER_DISAMBIGUATION_2026-07-04.md` (§0-1 derivation drafted; add §2 tables + §3 verdict; cold
+   rows already confirm I∝1/T, no informative-hot peak). (c) **Coherence-gate wiring** as a prereg
+   amendment for the NEXT vehicle run (insert `coherence_gate.py` after free-settle / before nudged-settles,
+   skip-and-count on FAIL, anchor term passed in). Remaining EP theory (all NAMED, non-blocking): E1
+   trajectory half (wire-don't-prove) · SA-convergence full proof · speed-limit ORD (needs Ṡ_sys estimator).
 
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,

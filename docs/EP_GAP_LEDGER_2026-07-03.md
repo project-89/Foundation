@@ -120,9 +120,23 @@ unconditional until then.
 
 ## THE TWO NON-DERIVATION ITEMS (keep honest, always)
 
-1. **The empirical keystone:** EP actually learning language on the clean rig at usable
-   efficiency vs the cached AdamW baseline (44%/88%) — requires the L1 nudged-phase build per
-   the Gap-1 decision. Theorems make this a TEST OF A THEORY; they do not substitute for it.
+1. **The empirical keystone — FIRST DATA IN (2026-07-04): a pre-registered NEGATIVE, theorem
+   confirmed, mechanism localized.** The EP-vehicle verdict (`EP_VEHICLE_VERDICT_2026-07-04.md`,
+   frozen rule fired **branch 4 stable across leave-one-out**): on the recurrent vehicle at P=468 /
+   this grammar / 25 epochs / T=0, **EP UNDERPERFORMS the BPTT oracle** (held-out 0.637 vs 0.720)
+   while crushing zeroth-order (0.205). Triage cleared both suspects (N* held — recert raised depth
+   to 1097/2728/1798, trunc < 0.001 ≪ 0.05; β=0.003 clean) ⇒ **EP-on-recurrent-vehicle REFUTED at
+   this scale** (recorded, not softened). BUT: (i) the EQUILIBRIUM THEOREM IS CONFIRMED —
+   cos(ĝ_EP_settled, ĝ_implicit) = 1.0 to 10 digits, all seeds; EP computes the exact equilibrium
+   gradient. (ii) The deficit is CARRY-LOCALIZED — carry ablation shrinks the gap 0.083 → 0.028
+   (BPTT's edge is exact backprop-through-time on the recurrent carry, the cross-block temporal
+   credit OUTSIDE the equilibrium theorem — the QS/adiabatic frontier). **The tension:** Gap-1(b)
+   forced the recurrent vehicle (to avoid the exp96 leak), but EP's equilibrium validity is exactly
+   what the recurrence's temporal credit falls outside of. Next prereg (a): isolate the recurrence
+   (single-block/carry-detached vehicle) — prediction EP ≈ BPTT there. **Engine port (step 3) is now
+   GATED on the carry question — NOT a naive "EP matches backprop" bet.** The cached AdamW 44%/88%
+   were retired as cross-architecture (Appendix B); the fair oracle is BPTT-on-this-vehicle. Theorems
+   make this a TEST OF A THEORY; the theory now has its first honest datum.
 2. **The standing carve-out:** all of this founds HOW the mind learns, not WHAT it means.
    Meaning enters through the data the loss is computed against. (December's four-way result
    stands inside the new theory.)
