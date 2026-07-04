@@ -154,15 +154,21 @@ unconditional until then.
 5. ✔ (first datum, 2026-07-04) The empirical keystone → EP-vehicle verdict: BRANCH 4, EP
    underperforms BPTT on the recurrent CARRY; equilibrium theorem confirmed; deficit is
    cross-block TEMPORAL credit (`EP_VEHICLE_VERDICT_2026-07-04.md`).
-6. ▶ **THE TEMPORAL-CREDIT FRONTIER (opened by the verdict): the topological eligibility trace.**
-   Candidate banked in `TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md` — non-abelian (SU(2)/SO(3))
-   holonomy as the temporal-credit variable; central conjecture: ΔHolonomy(free, nudge) = the
-   cross-block temporal gradient, the α-analogue of FiniteTempEP's ΔCorrelation = spatial gradient.
-   GATING QUESTION (in flight): does the α "winding remembers" precedent use U(1) (a counter — no
-   transfer) or non-abelian SO(3)/SU(2) (a sequence recorder — transfers)? Cautions first-class:
-   Wilson-closure scope (was static-weight compression; this is a dynamical role — eyes-open),
-   rhyme-vs-bridge (write the relating theorem or it's vocabulary), integer-vs-continuous robustness
-   in a warm substrate (empirical). STATUS: PROPOSED, nothing proven.
+6. ✔ **THE TEMPORAL-CREDIT FRONTIER — bridge theorem TESTED, REFUTED-with-redirect (2026-07-04).**
+   `TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md` (verdict box) + `BRIDGE_TEST_2026-07-04.md`
+   (derive→synth→test→referee, referee-reproduced). RESULT: (a) the cross-block gradient IS a
+   path-ordered holonomy G_cross = Σ g_bᵀ Φ_b…Φ_{a+1} B_a (Φ = 𝒯exp(−∫H_FF)) — STANDARD — but that
+   holonomy IS the adjoint = BACKPROP (cos(reverse-costate, forward-transpose)=1.0); the geometric word
+   adds zero computational content. (b) The connection is GL(F,ℝ) tangent-space (J=−H_FF), NOT the
+   SU(2)/SO(3) frame holonomy — same word, different object; the α gating-question answer (U(1), no
+   transfer) is moot because the relevant holonomy isn't the frame one at all. (c) The no-backprop
+   conjecture is REFUTED: single-contrast endpoint R=0 (E1-null); the only local regime is range-1
+   ABELIAN (scalar trace, no non-abelian win); range≥2 order-sensitivity is real (commutator≈0.2) but
+   needs the O(N*) sweep = backprop. (d) THE REDIRECT: the smooth cross-block gradient is exponentially
+   negligible (‖Φ‖≈1e-5); the real carry memory is a DISCRETE BASIN FLIP (within-basin smooth≈0,
+   flip O(1) rad) — a π₀-like attractor-selection quantity, NOT a smooth π₁ holonomy. Temporal credit
+   here is DISCRETE/combinatorial, not smooth-gradient. OPEN (named, non-load-bearing): T>0
+   nonequilibrium correction untested; frame-sector SU(2) as a separate object unexamined.
 7. Next prereg (from the verdict): isolate the recurrence (single-block/carry-detached vehicle,
    predict EP ≈ BPTT) — the clean control that confirms the deficit IS the carry.
 

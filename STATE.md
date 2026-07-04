@@ -220,15 +220,16 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
    skip-and-count on FAIL, anchor term passed in). Remaining EP theory (all NAMED, non-blocking): E1
    trajectory half (wire-don't-prove) · SA-convergence full proof · speed-limit ORD (needs Ṡ_sys estimator).
 
-0b. **FRONTIER OPENED by the verdict — the TOPOLOGICAL ELIGIBILITY TRACE** (`docs/TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md`,
-   ledger next-move #6, STATUS: PROPOSED): non-abelian (SU(2)/SO(3)) holonomy as the temporal-credit variable; conjecture
-   ΔHolonomy(free,nudge) = cross-block temporal gradient (the α-analogue of FiniteTempEP's ΔCorrelation = spatial gradient).
-   Gating Q RESOLVED — α precedent does NOT transfer (α value = U(1)/von-Mises COUNTER; the 0.3032 value is von-Mises, NOT
-   SO(3) — two-R₀ trap sprung); the non-abelian object exists as validated physics-sector CODE (LT-195 SU(2)+Wilson plaquette;
-   engine `--gauge-sector` off-by-default) = engineering head-start, theory green-field (Rung 3 OPEN). Wilson-closure OUTSIDE
-   scope (was frozen-weight compression) but the bridge theorem must PIN THE GAUGE (covariance matched to readout, or it credits
-   an invariant the loss can't see). First moves: gauge-pinned bridge theorem → toy test on the vehicle (carry gap as target)
-   → single-block control.
+0b. **FRONTIER TESTED — the temporal-credit BRIDGE THEOREM is REFUTED-with-redirect** (`docs/TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md`
+   verdict box + `docs/BRIDGE_TEST_2026-07-04.md`, derive→synth→test→referee, referee-reproduced). The cross-block gradient IS a
+   path-ordered holonomy G_cross=Σ g_bᵀΦ_b…Φ_{a+1}B_a (Φ=𝒯exp(−∫H_FF)) — STANDARD — but that holonomy IS the ADJOINT = BACKPROP
+   (cos(reverse-costate,forward-transpose)=1.0 to 4e-16); the connection is GL(F,ℝ) tangent-space J=−H_FF, NOT the SU(2)/SO(3)
+   frame holonomy the proposal named (same word, different object → the α gating answer is moot). No-backprop conjecture REFUTED
+   (single-contrast R=0, E1-null; only range-1 ABELIAN is local, no non-abelian win; range≥2 needs O(N*) sweep). **REDIRECT: the
+   smooth cross-block gradient is exponentially negligible (‖Φ‖≈1e-5); the real carry memory is a DISCRETE BASIN FLIP (π₀-like
+   attractor-selection, NOT smooth π₁ holonomy) — temporal credit here is discrete/combinatorial, not smooth-gradient.** OPEN
+   (named): T>0 nonequilibrium correction untested; frame-sector SU(2) as a separate object unexamined. Next: the discrete
+   basin-selection framing of temporal credit (the redirect) · z=4 keystone · CI-on-remote.
 
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,

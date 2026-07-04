@@ -1,7 +1,44 @@
 # FRONTIER PROPOSAL — the topological eligibility trace: holonomy as the temporal-credit variable (2026-07-04)
 
-**STATUS: PROPOSED / CONJECTURE. Nothing here is proven.** This banks the concrete candidate for
-the temporal-credit frontier that the EP-vehicle verdict opened
+**STATUS: TESTED 2026-07-04 → the no-backprop bridge is REFUTED; a genuine EP piece survives at
+range-1 (abelian); the dominant carry credit is a DISCRETE BASIN FLIP, not a smooth holonomy — which
+REDIRECTS the frontier (see the VERDICT box below).** The original proposal (a hypothesis with a named
+theorem to prove and named ways to fail) is preserved intact below §1; the derive→test→referee result
+sits on top.
+
+> ## VERDICT (bridge theorem, `BRIDGE_TEST_2026-07-04.md`, workflow derive+synth+test+referee, referee-reproduced)
+>
+> **The gauge-pinned bridge theorem is REFUTED as a NO-BACKPROP object — and the refutation is highly
+> informative.** Layered:
+> - **PASS (STANDARD, confirmed cos=1.0):** (A) the within-block *equilibrium* gradient IS a local
+>   free/nudge two-phase contrast, no backprop (FiniteTempEP). (B) the cross-block gradient IS an
+>   adjoint-holonomy expression `G_cross = Σ g_bᵀ Φ_b…Φ_{a+1} B_a`, `Φ = 𝒯exp(−∫H_FF)` the path-ordered
+>   holonomy of the connection `J = −H_FF`. **But this "holonomy" is the ADJOINT — i.e. backprop:** the
+>   test measured `cos(reverse-costate, forward-Jacobian-transpose) = 1.0` to 4e-16. The geometric word
+>   adds zero computational content.
+> - **CRITICAL CORRECTION:** the connection is `J = −H_FF` (minus the E1 grounded weighted Laplacian) —
+>   a **GL(F,ℝ) tangent-space / Jacobi holonomy, NOT the SU(2)/SO(3) frame holonomy** the proposal
+>   named. Same word, different object. The frame-sector SU(2) bridge (§3) is neither used nor delivered.
+> - **REFUTED (the conjecture):** the free/nudge carry-region difference does NOT give `G_cross` locally.
+>   Single-contrast endpoint estimator `R = 0.00` all seeds (the E1 endpoint-null: converged fixed points
+>   forget their carry-in). The only local+no-backprop regime is **range-1 with the symmetric single-step
+>   Jacobian — which is ABELIAN (order-blind), a scalar eligibility trace, zero non-abelian advantage.**
+>   Range ≥2 (where order-sensitivity is real — commutator ≈ 0.2, OPERATIVE) needs the O(N*) sweep =
+>   backprop-in-disguise; no gauge fixes it (the gauge no-go bites).
+> - **THE REDIRECT (the useful finding):** on this deep-basin vehicle the smooth cross-block gradient is
+>   exponentially negligible (`‖Φ‖ ≈ 1e-5`, `‖cross‖/‖diag‖ ≈ 6e-6`). The behavioral carry deficit is a
+>   **DISCRETE BASIN FLIP** — within-basin smooth distance ≈ 0, basin-flip distance O(1) rad, flip rate
+>   0.17–0.5 — captured by NO smooth holonomy (EP or backprop). **Temporal memory here is a discrete
+>   attractor-selection (π₀-like) quantity, not a smooth-path (π₁) winding.** The topological intuition
+>   was right in spirit (memory is discrete/robust/topological) but the object is basin-label, not holonomy.
+> - **OPEN (named):** the T>0 nonequilibrium correction (Angle 2's entropy-production term) is UNTESTED
+>   (T=0 makes it identically zero); the frame-sector SU(2) holonomy remains unexamined as a *separate*
+>   object. Both carried honestly, neither load-bearing for the refutation.
+
+---
+
+**ORIGINAL PROPOSAL (preserved as banked; STATUS at time of writing: PROPOSED / CONJECTURE).** This
+banks the concrete candidate for the temporal-credit frontier that the EP-vehicle verdict opened
 (`EP_VEHICLE_VERDICT_2026-07-04.md`: EP nails the equilibrium gradient — cos(ĝ_EP, implicit)=1.0 —
 but underperforms BPTT specifically on the recurrent CARRY, i.e. cross-block temporal credit, which
 lies outside the equilibrium theorem). Source: LM-side proposal, 2026-07-04, adopted-in-substance.

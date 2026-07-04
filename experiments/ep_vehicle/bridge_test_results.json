@@ -1,0 +1,586 @@
+{
+  "config": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "M": 6,
+    "tol": 1e-06,
+    "beta": 0.003,
+    "P": 468,
+    "N": 32,
+    "frozen_thresholds": {
+      "confirmed": "endpoint cos>=0.90 AND 0.5<=R<=2.0, >=2/3 seeds",
+      "refuted": "endpoint cos<=0.30 OR R<=0.10 at range>=2 WHILE range-1 time-resolved cos>=0.90 AND local shortcut<0.90",
+      "survivor_dead": "range-1 time-resolved cos<0.90",
+      "ambiguous": "endpoint cos in (0.30,0.90) or R in (0.10,0.50)"
+    }
+  },
+  "no_backprop_guard_final": {
+    "reverse_costate_steps": 177310,
+    "linalg_solve": 0
+  },
+  "per_seed": {
+    "42": {
+      "seed": 42,
+      "n_star_live": 491,
+      "mu_min": 0.24259449540195965,
+      "rho": 0.9892601866043961,
+      "rho_pow_Nstar_bound": 0.005,
+      "settle_steps": [
+        1102,
+        1929,
+        1455,
+        2609,
+        3313,
+        1552
+      ],
+      "resid_grad_max": [
+        9.953685846386673e-07,
+        9.946371576363688e-07,
+        9.990976823359698e-07,
+        9.980412615517853e-07,
+        9.996561596836706e-07,
+        9.926508368618414e-07
+      ],
+      "oracle": {
+        "norm_diag": 25.1383327892023,
+        "norm_cross": 0.0001305387675873736,
+        "norm_full": 25.138383601810993,
+        "cross_over_diag_ratio": 5.1928172278570555e-06
+      },
+      "oracle_fd_validation": {
+        "npairs": 12,
+        "full_cos": 0.9999999999998319,
+        "full_relerr": 5.835342618881889e-07,
+        "diag_cos": 0.9999999999998319,
+        "diag_relerr": 5.833173174305771e-07,
+        "cross_cos": 0.9999999966802277,
+        "cross_relerr": 9.217848602066933e-05
+      },
+      "diagonal_ep_vs_oracle_cos": 0.9999999950733003,
+      "phi_spectral_norms": [
+        6.746983855618952e-05,
+        1.1497109564222585e-05,
+        2.175322675206723e-05,
+        9.348399531282316e-06,
+        4.151919360477887e-05,
+        3.703525489231852e-05
+      ],
+      "phi_norm_median": 2.9394240822192876e-05,
+      "e1_null_trend": {
+        "1102": 2.4690145897499916e-06,
+        "1502": 2.3913468985439333e-08,
+        "2302": 2.2432649779199402e-12,
+        "4102": 1.942746191894894e-21
+      },
+      "T3_order": {
+        "median_rel_commutator": 0.19146705085727475,
+        "max_rel_commutator": 0.33771384250637976,
+        "gate_0p05_operative": true
+      },
+      "forward_reciprocity_per_range": {
+        "1": {
+          "lab_recip_cos_mean": -0.19601295230790267,
+          "lab_recip_cos_all": [
+            -0.4499064956887221,
+            -0.5812023836255199,
+            -0.15321160682497556,
+            -0.5200110924752744,
+            0.7242668170749789
+          ],
+          "lab_recip_R_mean": 2.1467536649674623,
+          "svd_gauge_recip_cos_mean": 1.0
+        },
+        "2": {
+          "lab_recip_cos_mean": 0.15661715724276007,
+          "lab_recip_cos_all": [
+            0.8380222779271296,
+            -0.1242895276182942,
+            -0.08447434255915608,
+            -0.00278977877863899
+          ],
+          "lab_recip_R_mean": 5.5031819367837045,
+          "svd_gauge_recip_cos_mean": 0.05571829907310004
+        },
+        "3": {
+          "lab_recip_cos_mean": -0.2621094399034065,
+          "lab_recip_cos_all": [
+            0.028691475572459685,
+            -0.4761124746701285,
+            -0.33890732061255063
+          ],
+          "lab_recip_R_mean": 2.4011103166014656,
+          "svd_gauge_recip_cos_mean": 0.029111655827582326
+        },
+        "4": {
+          "lab_recip_cos_mean": 0.48394267608846275,
+          "lab_recip_cos_all": [
+            0.42801755192138957,
+            0.5398678002555359
+          ],
+          "lab_recip_R_mean": 8.112719684012221,
+          "svd_gauge_recip_cos_mean": 0.00796782570633099
+        },
+        "5": {
+          "lab_recip_cos_mean": 0.8902344912079703,
+          "lab_recip_cos_all": [
+            0.8902344912079703
+          ],
+          "lab_recip_R_mean": 0.5978010260277028,
+          "svd_gauge_recip_cos_mean": 0.007742464161335558
+        }
+      },
+      "reverse_vs_explicit_transport_cos": 1.0000000000000004,
+      "T1_range1_lab_recip_cos": -0.19601295230790267,
+      "T1_range1_svd_gauge_cos": 1.0,
+      "T1_timeresolved_exact_is_reverse_costate": 1.0,
+      "jvp_vs_fd_range1_cos": 0.9999986521972194,
+      "jvp_vs_fd_range1_relerr": 0.0016623014227621403,
+      "T2_endpoint": {
+        "deployed_causal_R": 0.0,
+        "deployed_causal_cos": NaN,
+        "e1null_endpoint_vs_cross_dir_cos_mean": 0.037713455295819945,
+        "e1null_endpoint_vs_cross_dir_cos_all": [
+          -0.3498687389779695,
+          0.13649711389085764,
+          0.16849612136752187,
+          -0.027633625422374863,
+          0.26107640562106454
+        ]
+      },
+      "T5_causality": {
+        "max_abs_upstream_response": 0.0,
+        "machine_eps_times_gnorm": 1.0965288412912108e-15,
+        "one_way_handoff_confirmed": true
+      },
+      "T4_basin": {
+        "warm_cold_rms_dist_per_window": [
+          0.00018840488983502067,
+          2.213447096592604e-06,
+          1.8870544141495357e-06,
+          1.1061138170137272,
+          1.2676764935421194,
+          1.1500281705023419
+        ],
+        "basin_flip_rate": 0.5,
+        "within_basin_smooth_dist_mean": 6.416846378192093e-05,
+        "rho_pow_Nstar_ref": 0.005,
+        "carry_ablation_deltas_ref": [
+          0.026,
+          0.029
+        ]
+      },
+      "delta_EP_T0": {
+        "reverse_vs_explicit_transport_cos": 1.0000000000000004,
+        "deterministic_identity_residual": 4.440892098500626e-16,
+        "beta_squared_floor": 9e-06,
+        "residual_zero_at_T0": true,
+        "note": "T=0 deterministic: \u0394_EP predicted EXACTLY 0. No stochastic entropy-production term exists to correct; the smooth transport is a pure deterministic identity (reverse==forward-explicit). \u0394_EP is a WARM-substrate (T>0) prediction, UNTESTED here by construction."
+      },
+      "deployed_depth_panel": {
+        "cap_Nstar": 491,
+        "resid_grad_max": [
+          0.001179678231616882,
+          0.05193422231305987,
+          0.4374913117728231,
+          0.08608061594708592,
+          0.0768776428241511,
+          0.04591524508662724
+        ],
+        "cross_over_diag_ratio": 0.6984192881363493,
+        "diagonal_ep_vs_oracle_cos": 0.11452397499766062,
+        "note": "deployed N* under-converges cross-basin windows (resid_grad>>tol); its 'cross' is transient-dominated and EP's equilibrium diagonal degrades \u2014 an under-convergence artifact orthogonal to the clean bridge question."
+      }
+    },
+    "43": {
+      "seed": 43,
+      "n_star_live": 1069,
+      "mu_min": 0.10386612315626882,
+      "rho": 0.9950516477158875,
+      "rho_pow_Nstar_bound": 0.005,
+      "settle_steps": [
+        1096,
+        1057,
+        1996,
+        4552,
+        3884,
+        7677
+      ],
+      "resid_grad_max": [
+        9.881705890224524e-07,
+        9.929150969478773e-07,
+        9.991947347576247e-07,
+        9.929248876716645e-07,
+        9.975934432415734e-07,
+        9.994590652595559e-07
+      ],
+      "oracle": {
+        "norm_diag": 35.61382776792804,
+        "norm_cross": 0.00024772462930294043,
+        "norm_full": 35.61380945474899,
+        "cross_over_diag_ratio": 6.955855206500109e-06
+      },
+      "oracle_fd_validation": {
+        "npairs": 12,
+        "full_cos": 0.9999999999898997,
+        "full_relerr": 4.976343201224689e-06,
+        "diag_cos": 0.9999999999898995,
+        "diag_relerr": 4.976281459553501e-06,
+        "cross_cos": 0.9999999995022257,
+        "cross_relerr": 3.172113352969707e-05
+      },
+      "diagonal_ep_vs_oracle_cos": 0.9999992621430663,
+      "phi_spectral_norms": [
+        3.0603615900856606e-05,
+        1.444925965927368e-05,
+        0.00016580249738095136,
+        2.6367273777866267e-05,
+        7.588816673656129e-06,
+        3.260004253613767e-05
+      ],
+      "phi_norm_median": 2.8485444839361435e-05,
+      "e1_null_trend": {
+        "1096": 1.4500859470374363e-05,
+        "1496": 7.56752854218889e-08,
+        "2296": 2.060989947841898e-12,
+        "4096": 1.1043327297258056e-22
+      },
+      "T3_order": {
+        "median_rel_commutator": 0.21444463968587388,
+        "max_rel_commutator": 0.2810054568392699,
+        "gate_0p05_operative": true
+      },
+      "forward_reciprocity_per_range": {
+        "1": {
+          "lab_recip_cos_mean": 0.054416711814583144,
+          "lab_recip_cos_all": [
+            0.706152520332407,
+            -0.16968007909097244,
+            -0.12134792999358128,
+            -0.10021597788441057,
+            -0.042824974290527014
+          ],
+          "lab_recip_R_mean": 1.5391560734001466,
+          "svd_gauge_recip_cos_mean": 1.0
+        },
+        "2": {
+          "lab_recip_cos_mean": -0.029552778297834145,
+          "lab_recip_cos_all": [
+            0.39648501786066304,
+            0.12325758866137314,
+            -0.5693481235867671,
+            -0.06860559612660565
+          ],
+          "lab_recip_R_mean": 1.2539912357728378,
+          "svd_gauge_recip_cos_mean": 0.0547766356344482
+        },
+        "3": {
+          "lab_recip_cos_mean": -0.05769239990073283,
+          "lab_recip_cos_all": [
+            0.20465953645160967,
+            -0.4639049445238083,
+            0.08616820837000018
+          ],
+          "lab_recip_R_mean": 0.9252475543507668,
+          "svd_gauge_recip_cos_mean": 0.03995680872970279
+        },
+        "4": {
+          "lab_recip_cos_mean": -0.26850737975898586,
+          "lab_recip_cos_all": [
+            -0.4475119038572802,
+            -0.08950285566069158
+          ],
+          "lab_recip_R_mean": 2.387382563912258,
+          "svd_gauge_recip_cos_mean": 0.026732679934685498
+        },
+        "5": {
+          "lab_recip_cos_mean": -0.12345252355083354,
+          "lab_recip_cos_all": [
+            -0.12345252355083354
+          ],
+          "lab_recip_R_mean": 0.613183381279797,
+          "svd_gauge_recip_cos_mean": 0.023832167536731813
+        }
+      },
+      "reverse_vs_explicit_transport_cos": 0.9999999999999999,
+      "T1_range1_lab_recip_cos": 0.054416711814583144,
+      "T1_range1_svd_gauge_cos": 1.0,
+      "T1_timeresolved_exact_is_reverse_costate": 1.0,
+      "jvp_vs_fd_range1_cos": 0.9999998542225709,
+      "jvp_vs_fd_range1_relerr": 0.0005411146439463063,
+      "T2_endpoint": {
+        "deployed_causal_R": 0.0,
+        "deployed_causal_cos": NaN,
+        "e1null_endpoint_vs_cross_dir_cos_mean": -0.15692317196598907,
+        "e1null_endpoint_vs_cross_dir_cos_all": [
+          -0.3697273095028835,
+          0.3193588588390923,
+          -0.5125961028094475,
+          -0.1847450366788989,
+          -0.03690626967780779
+        ]
+      },
+      "T5_causality": {
+        "max_abs_upstream_response": 0.0,
+        "machine_eps_times_gnorm": 1.1488538993495885e-15,
+        "one_way_handoff_confirmed": true
+      },
+      "T4_basin": {
+        "warm_cold_rms_dist_per_window": [
+          9.143234577654606e-07,
+          4.806373634576584e-06,
+          2.9793663169861717e-06,
+          1.9168402216752573e-06,
+          1.3716305297907063,
+          5.742500494325187e-06
+        ],
+        "basin_flip_rate": 0.16666666666666666,
+        "within_basin_smooth_dist_mean": 3.271880825065732e-06,
+        "rho_pow_Nstar_ref": 0.005,
+        "carry_ablation_deltas_ref": [
+          0.026,
+          0.029
+        ]
+      },
+      "delta_EP_T0": {
+        "reverse_vs_explicit_transport_cos": 0.9999999999999999,
+        "deterministic_identity_residual": 1.1102230246251565e-16,
+        "beta_squared_floor": 9e-06,
+        "residual_zero_at_T0": true,
+        "note": "T=0 deterministic: \u0394_EP predicted EXACTLY 0. No stochastic entropy-production term exists to correct; the smooth transport is a pure deterministic identity (reverse==forward-explicit). \u0394_EP is a WARM-substrate (T>0) prediction, UNTESTED here by construction."
+      },
+      "deployed_depth_panel": {
+        "cap_Nstar": 1069,
+        "resid_grad_max": [
+          1.4089519217996838e-06,
+          8.653400031255476e-07,
+          0.0006802388992126762,
+          0.009819690193097613,
+          0.003071942131950167,
+          0.009815247621389828
+        ],
+        "cross_over_diag_ratio": 0.046045906422368214,
+        "diagonal_ep_vs_oracle_cos": 0.8082804093430341,
+        "note": "deployed N* under-converges cross-basin windows (resid_grad>>tol); its 'cross' is transient-dominated and EP's equilibrium diagonal degrades \u2014 an under-convergence artifact orthogonal to the clean bridge question."
+      }
+    },
+    "44": {
+      "seed": 44,
+      "n_star_live": 1521,
+      "mu_min": 0.07566100054658663,
+      "rho": 0.9965207944809067,
+      "rho_pow_Nstar_bound": 0.005,
+      "settle_steps": [
+        1025,
+        1195,
+        2108,
+        3048,
+        5603,
+        1259
+      ],
+      "resid_grad_max": [
+        9.8629656075655e-07,
+        9.99673990920158e-07,
+        9.926675200028212e-07,
+        9.975233712933296e-07,
+        9.984069347102054e-07,
+        9.955809776862612e-07
+      ],
+      "oracle": {
+        "norm_diag": 19.254516287415026,
+        "norm_cross": 0.00011616563051502552,
+        "norm_full": 19.254501155977422,
+        "cross_over_diag_ratio": 6.03316275418213e-06
+      },
+      "oracle_fd_validation": {
+        "npairs": 12,
+        "full_cos": 1.0000000000000002,
+        "full_relerr": 6.733929410028859e-10,
+        "diag_cos": 0.9999999999999999,
+        "diag_relerr": 6.756310725795418e-10,
+        "cross_cos": 0.9999999881009728,
+        "cross_relerr": 0.00016139078829958048
+      },
+      "diagonal_ep_vs_oracle_cos": 0.9999999561794922,
+      "phi_spectral_norms": [
+        7.211269992254664e-05,
+        1.1822911501235924e-05,
+        9.063480357691276e-06,
+        1.6675012299369983e-05,
+        1.625290591266878e-05,
+        4.890297397861405e-06
+      ],
+      "phi_norm_median": 1.4037908706952351e-05,
+      "e1_null_trend": {
+        "1025": 8.053636509703134e-07,
+        "1425": 1.49521214240112e-09,
+        "2225": 5.164900015241843e-15,
+        "4025": 2.6575181831279895e-27
+      },
+      "T3_order": {
+        "median_rel_commutator": 0.22602399478789115,
+        "max_rel_commutator": 0.3605860505585737,
+        "gate_0p05_operative": true
+      },
+      "forward_reciprocity_per_range": {
+        "1": {
+          "lab_recip_cos_mean": 0.4521685093317586,
+          "lab_recip_cos_all": [
+            -0.4682029116714164,
+            0.8468294050304824,
+            0.6017577252632003,
+            0.30737646833609195,
+            0.9730818597004349
+          ],
+          "lab_recip_R_mean": 1.5317801998652818,
+          "svd_gauge_recip_cos_mean": 1.0
+        },
+        "2": {
+          "lab_recip_cos_mean": 0.18164273656767366,
+          "lab_recip_cos_all": [
+            -0.4390318964758261,
+            0.7156950699772079,
+            0.8267039227312243,
+            -0.37679614996191146
+          ],
+          "lab_recip_R_mean": 1.6011814143393728,
+          "svd_gauge_recip_cos_mean": 0.050214049896062374
+        },
+        "3": {
+          "lab_recip_cos_mean": 0.5656154659566245,
+          "lab_recip_cos_all": [
+            0.4031027635633298,
+            0.6516719510842779,
+            0.6420716832222656
+          ],
+          "lab_recip_R_mean": 2.6313379640373715,
+          "svd_gauge_recip_cos_mean": 0.026303554477307645
+        },
+        "4": {
+          "lab_recip_cos_mean": 0.5127002798835117,
+          "lab_recip_cos_all": [
+            0.22881268161619625,
+            0.7965878781508273
+          ],
+          "lab_recip_R_mean": 2.9187328244243336,
+          "svd_gauge_recip_cos_mean": 0.024661430932322047
+        },
+        "5": {
+          "lab_recip_cos_mean": 0.1500122587531133,
+          "lab_recip_cos_all": [
+            0.1500122587531133
+          ],
+          "lab_recip_R_mean": 0.6323578270603982,
+          "svd_gauge_recip_cos_mean": 0.024661430932322047
+        }
+      },
+      "reverse_vs_explicit_transport_cos": 1.0,
+      "T1_range1_lab_recip_cos": 0.4521685093317586,
+      "T1_range1_svd_gauge_cos": 1.0,
+      "T1_timeresolved_exact_is_reverse_costate": 1.0,
+      "jvp_vs_fd_range1_cos": 0.9999999612589762,
+      "jvp_vs_fd_range1_relerr": 0.00028855255819323434,
+      "T2_endpoint": {
+        "deployed_causal_R": 0.0,
+        "deployed_causal_cos": NaN,
+        "e1null_endpoint_vs_cross_dir_cos_mean": -0.5082258716387354,
+        "e1null_endpoint_vs_cross_dir_cos_all": [
+          0.29340148452673986,
+          -0.8660233752861108,
+          -0.7023204574807038,
+          -0.4775726540281758,
+          -0.7886143559254264
+        ]
+      },
+      "T5_causality": {
+        "max_abs_upstream_response": 0.0,
+        "machine_eps_times_gnorm": 1.0824199940252816e-15,
+        "one_way_handoff_confirmed": true
+      },
+      "T4_basin": {
+        "warm_cold_rms_dist_per_window": [
+          0.817890260380651,
+          0.003431226149928857,
+          2.7251770680308007e-06,
+          1.3131819262058457,
+          2.2190066225465895e-06,
+          0.7755382491414483
+        ],
+        "basin_flip_rate": 0.5,
+        "within_basin_smooth_dist_mean": 0.001145390111206478,
+        "rho_pow_Nstar_ref": 0.005,
+        "carry_ablation_deltas_ref": [
+          0.026,
+          0.029
+        ]
+      },
+      "delta_EP_T0": {
+        "reverse_vs_explicit_transport_cos": 1.0,
+        "deterministic_identity_residual": 0.0,
+        "beta_squared_floor": 9e-06,
+        "residual_zero_at_T0": true,
+        "note": "T=0 deterministic: \u0394_EP predicted EXACTLY 0. No stochastic entropy-production term exists to correct; the smooth transport is a pure deterministic identity (reverse==forward-explicit). \u0394_EP is a WARM-substrate (T>0) prediction, UNTESTED here by construction."
+      },
+      "deployed_depth_panel": {
+        "cap_Nstar": 1521,
+        "resid_grad_max": [
+          4.0216427410477706e-10,
+          2.1243313608199088e-08,
+          0.00011619637256864157,
+          0.00021626136307681398,
+          0.003076485983339889,
+          8.485996982887656e-08
+        ],
+        "cross_over_diag_ratio": 0.003497850608682205,
+        "diagonal_ep_vs_oracle_cos": 0.9870157031686887,
+        "note": "deployed N* under-converges cross-basin windows (resid_grad>>tol); its 'cross' is transient-dominated and EP's equilibrium diagonal degrades \u2014 an under-convergence artifact orthogonal to the clean bridge question."
+      }
+    }
+  },
+  "frozen_rule_verdict": {
+    "verdict": "REFUTED \u2014 the free/nudge carry-region difference does NOT equal the cross-block gradient as a NO-BACKPROP object at range>=2 (E1-null + causality: single-contrast endpoint R=0). Range-1 survivor holds ONLY via the O(N*) time-resolved / reverse sweep (backprop-in-disguise); the local lab-gauge forward shortcut fails (cos<0.90).",
+    "T2_endpoint_R_per_seed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "T2_endpoint_cos_per_seed": [
+      NaN,
+      NaN,
+      NaN
+    ],
+    "T1_timeresolved_survivor_cos_per_seed": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "T1_lab_recip_cos_per_seed": [
+      -0.19601295230790267,
+      0.054416711814583144,
+      0.4521685093317586
+    ],
+    "T1_svd_gauge_cos_per_seed": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "survivor_holds_via_sweep": true,
+    "local_lab_shortcut_fails_requires_sweep": true,
+    "survivor_dead": false,
+    "endpoint_fails_refute_trigger": true,
+    "T3_order_median_per_seed": [
+      0.19146705085727475,
+      0.21444463968587388,
+      0.22602399478789115
+    ],
+    "order_regime": "OPERATIVE (non-abelian; path-ordering real; gauge no-go bites)",
+    "basin_dominant_per_seed": [
+      true,
+      true,
+      true
+    ]
+  },
+  "runtime_seconds": 89.1
+}
