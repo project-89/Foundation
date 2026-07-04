@@ -97,7 +97,11 @@ unconditional until then.
   (separation — LT-14 frontier), the constrained-functional T-PD statement (H1–H6, stated).
 - **Stochastic-thermodynamic speed limit:** loss-descent rate ≤ entropy-production bound (makes
   the on-device energy budget calculable). Doorway: LT-18 §7 log-Sobolev (carried). Instrument
-  gap: no σ̇ estimator exists yet (LEARNING_THERMODYNAMICS §4).
+  gap CLOSED 2026-07-04: the σ̇ instrument is BUILT and validated (5/5 PASS —
+  equilibrium-zero, first-law closure, quench, Jarzynski, corrected Itô control;
+  `SIGMA_DOT_INSTRUMENT_2026-07-03.md`). The T4 THEOREM itself remains open; the instrument
+  supplies its measurable side. Exploratory scoping: EP learning survives Langevin settling
+  to T=0.1, dies by T=0.3; efficiency η=−ΔL/Q monotone decreasing in T.
 
 ## THE TWO NON-DERIVATION ITEMS (keep honest, always)
 

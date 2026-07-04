@@ -4,21 +4,24 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-07-02
-- **Updated by:** Claude (Fable 5) — **LATEST (2026-07-03, overnight ultracode run + adversarial referee — GO all
-  tracks): T5 EXECUTED END-TO-END: derivation SUCCEEDED (a* = R0^-1(r); three-law adjudication: rig law = Fisher-metric
-  flow of the same F; Axiom 6 REPLACED — provably collapses; homoscedastic degeneracy DERIVED => WS2-B null retrodicted;
-  38-assertion cert) AND the pre-registered heteroscedastic rescue REFUTED the empirical reading (branch 5 PRECISION
-  DIES, 3 seeds, referee re-ran the full protocol bit-identically): amplitude = DECORATIVE on the exp96 family; a===1
-  Lean scope doubly justified. LEAN 58->62: R0Monotone.lean (chi>0 PROVEN, R0_strictMonoOn) + HellmannFeynman.lean
-  (dF/dK = -<∂_K u> PROVEN + linear corollary). UNIFIED CONSTRAINED FUNCTIONAL designed (docs/UNIFIED_FUNCTIONAL_
-  CONSTRAINED_2026-07-02.md): lambda = legality MULTIPLIER; A9' = bang-bang primal-dual; NEW existence-critical result
-  CERT-ENFORCED (certs/annealed_extinction: annealed R0^2 drive has NO positive FP below r_min=8.2023 => the legality
-  constraint is what lets coupling EXIST at r*=6.92). EP-KURAMOTO staged (docs/EP_KURAMOTO_2026-07-02.md): theorem
-  proven paper-level (gauge handled by clamping); toy = the missing NUDGED PHASE in miniature (grad match cos-sim
-  ->1.0 as beta->0; EP training -92.7% vs flat random-sign control); EP update = CONTRASTIVE cos-Hebbian; CLR = the
-  free-phase-only half with ascent sign; LT-21 score identity with task cost = finite-T EP. Dec-18 rule downgrade
-  RECORDED (greedy zeroth-order, NOT EP). Spine A_phi ERRATUM FIXED (a_i*a_j) + A_a status note (REPLACED + decorative).
-  7 certs in ci/check.sh; referee punch list fully applied.**
+- **Updated by:** Claude (Fable 5) — **LATEST (2026-07-04, second overnight run + referees): THE FREE-ENERGY
+  PROGRAM'S THEOREM LAYER IS IN. 62→71 nodes, gate green, 4 new theorem-files, all blessed-three:**
+  **FiniteTempEP.lean** (Gap 2 CLOSED: ∂_K⟨L⟩_free = −∂_λ|₀⟨∂_K u⟩_nudged — "gradient descent via entropy
+  and free energy" is a KERNEL THEOREM; covariance face = LT-21 score identity with task cost) ·
+  **KKT.lean** (G1 CLOSED: "λ IS the legality multiplier" — μ≥0, complementary-slack, μ=0 interior =
+  exp17's regime DERIVED; inequality-KKT verified ABSENT from mathlib → 4th upstream item) ·
+  **ChannelCapacity.lean** (the INFORMATION FACE: C = −log I₀+βR₀ = log2π−S_vM = zpe−β(1−R₀);
+  dC/dβ = βχ>0 KERNEL-REFUTES LT-78 Cor 9.2; at the CLR fixed point V/η = capacity − cost) ·
+  EP GAP LEDGER banked (`docs/EP_GAP_LEDGER_2026-07-03.md` = the EP-line inheritance doc): Gap 1 DECIDED
+  (b) EP=L1-symmetric-continual, L0 frozen (K-symmetry AUDITED: symmetric-in-practice-but-violable, 7
+  writers verified, α_inter k_eff-force trap found, guard specified) · Gap 2 ✔ · Gap 3 = named E1 ·
+  Gap 4 ✔ DERIVED+MEASURED (`EP_BOUNDS`: bias rate = Hessian prediction to 0.4–2.5%; N=3 truncation-
+  dominated ON-INSTANCE, symmetric nudging MANDATORY; 1/√P law to 0.3%; EXP-NATIVE-TEACHER ordering
+  PRE-REGISTERED, factor √(πP/2)). **SHANNON SURVEY** (`SHANNON_INFORMATION_SURVEY`): Shannon-CLR's S_ij
+  is Fiedler/LT-174 NOT Shannon; 3 corpus errors found+propagated to registry (LT-64 7/7-drift + wrong
+  asymptote; LT-78 Cor 9.2 FALSE). **σ̇ INSTRUMENT built+validated** (5/5 PASS, Itô sign fixed;
+  `SIGMA_DOT_INSTRUMENT`): T4's measurement side exists; EP learning survives Langevin to T=0.1.
+  Commits: 6593a28 a025c39 6e72985 f0ba6be 0a79a02 (+registry 580e7e2d).
 - **Prior headline (2026-06-24/07-02):** **LT-03 DE-CALIBRATED (all 5 constants resolved — τ_PLM := R₀(K_BKT)
   identification w/ EXACT collapses D_high=πK/2 & LT-06's 0.64=K_BKT; R_crit DISSOLVED: real constant is
   topology-derived R_cross=(b/s)·λmax(C_m)/λ₁(S_intra)=2.087, "1.5"/"2.5" were detector knob/grid artifacts;
