@@ -61,7 +61,22 @@ simplifies from Δ[aᵢaⱼ cos Δθ] to **contrastive Hebbian on phase alignmen
 CLR's own drive evaluated contrastively. T5 didn't just close a sector; it simplified the
 learning rule.
 
-## GAP 3 — fixed-point convergence (EP's silent precondition). **STATUS: OPEN — carry as named hypothesis.**
+## GAP 3 — fixed-point convergence (EP's silent precondition). **STATUS: HALF-CLOSED 2026-07-04 — the STATE half is a THEOREM under a checkable condition (`docs/E1_DISCHARGE_2026-07-04.md`); the TRAJECTORY half (reaching such a state) stays OPEN.**
+
+**UPDATE 2026-07-04 (E1 discharge, kernel-certified):** E1 no longer needs to be carried as
+an opaque hypothesis. At any clamped critical point whose effective weights
+w_ij = K_ij·cos(θ*_i−θ*_j) are nonnegative on F-incident bonds (τ*-coherent bonds on
+positive couplings pass with margin: cos ≥ R₀(K_BKT) = 0.3032) and whose free components
+are all grounded through positive-weight edges, the clamped Hessian is the grounded
+weighted Laplacian and is POSITIVE DEFINITE ⇒ isolated nondegenerate strict local minimum
+⇒ E1 holds AT that point. Kernel: `GroundedLaplacian.lean` (`grounded_quadform_posDef`,
+`kuramotoLine_secondDeriv`, capstone `kuramoto_coherent_critical_strict`; blessed-three,
+71→74 nodes). Per-instance O(E) sign certificate + the toy's direct eigencheck (0.416–0.667)
+are both live checks. Downstream statements should now carry "(E1: holds at any point
+passing the coherence+grounding check — theorem)" instead of the bare hypothesis.
+REMAINING (unchanged): convergence-to-WHICH-attractor — nothing proven selects a coherent
+minimum over a saddle/incoherent critical point; saddle-avoidance stays generic-initial-
+condition territory.
 
 The transfer theorem needs the free phase to settle to a stable isolated minimum (modulo gauge)
 — not a limit cycle, not a wandering orbit. What IS proven: gradient flow ⇒ ω-limit ⊆ {∇H=0}
@@ -118,7 +133,9 @@ unconditional until then.
 
 1. ✔ Gap 1 → decision (b) taken (this doc); K-symmetry audit attached.
 2. ▶ Gap 2 → `FiniteTempEP.lean` (in flight).
-3. Gap 3 → attempt the nondegeneracy discharge; until then propagate hypothesis E1 by name.
+3. ✔ (state half, 2026-07-04) Gap 3 → nondegeneracy DISCHARGED as a theorem under the
+   checkable coherence+grounding condition (`E1_DISCHARGE_2026-07-04.md`); the trajectory
+   half (reaching a coherent critical point) is the residual named open.
 4. Gap 4 → the two bounds (finite-N bias first — it certifies the existing rig).
 5. Then: EXP-NATIVE-TEACHER (EP-on-L1 vs zeroth-order vs AdamW-cached), pre-registered,
    with the variance theorem's predicted ordering frozen in advance.

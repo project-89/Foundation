@@ -3,8 +3,22 @@
 *Updated IN PLACE every session. Not a per-session handoff — this file IS the handoff. Keep it
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
-- **Last updated:** 2026-07-02
-- **Updated by:** Claude (Fable 5) — **LATEST (2026-07-04, second overnight run + referees): THE FREE-ENERGY
+- **Last updated:** 2026-07-04
+- **Updated by:** Claude (Fable 5) — **LATEST (2026-07-04, E1 discharge): EP GAP 3 HALF-CLOSED — E1
+  ("isolated nondegenerate clamped free minimum") is now a THEOREM under a checkable condition.
+  New `GroundedLaplacian.lean` (71→74 nodes, gate green, all blessed-three): clamped Kuramoto Hessian
+  = GROUNDED WEIGHTED LAPLACIAN (kernel identity `kuramotoLine_secondDeriv` — second directional
+  derivative of the real certified energy, no matrix plumbing) · grounded form PD under coherent
+  weights + grounded free components (`grounded_quadform_posDef`, connectivity = ReflTransGen
+  reachability PROVED) · capstone `kuramoto_coherent_critical_strict` (slope 0 + 2nd-deriv > 0 along
+  every admissible line at a coherent clamped critical point ⇒ Hessian PD ⇒ E1 holds THERE). τ* tie:
+  τ*-coherent bond ⇒ cos ≥ R₀(K_BKT)=0.3032 > 0 ⇒ condition (a) with margin — E1 = the program's own
+  PLM condition wearing a Hessian. Per-instance O(E) sign certificate; toy retrodicted both ways
+  (clamped min-eigs 0.416–0.667 / unclamped zero mode = grounding failing). Doc
+  `docs/E1_DISCHARGE_2026-07-04.md`; ledger Gap 3 updated. STILL OPEN (named): the TRAJECTORY half —
+  reaching a coherent critical point (convergence-to-which-attractor); Morse packaging (PD ⇒ isolated
+  strict min) carried paper-level. Registry regenerated (74 nodes) — NOT committed (parent's call).**
+- **Prior headline (2026-07-04, second overnight run + referees): THE FREE-ENERGY
   PROGRAM'S THEOREM LAYER IS IN. 62→71 nodes, gate green, 4 new theorem-files, all blessed-three:**
   **FiniteTempEP.lean** (Gap 2 CLOSED: ∂_K⟨L⟩_free = −∂_λ|₀⟨∂_K u⟩_nudged — "gradient descent via entropy
   and free energy" is a KERNEL THEOREM; covariance face = LT-21 score identity with task cost) ·
@@ -85,17 +99,17 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 **Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
 the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
-global `Flow` constructed, no assumed dynamics, kernel-certified), 71 nodes, gate green.** The migration
+global `Flow` constructed, no assumed dynamics, kernel-certified), 74 nodes, gate green.** The migration
 loop is running (LT-18 + LT-15 + LT-57 migrated); pick the next from "Next actions".
 The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
 **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 71 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 74 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (71 nodes). NOT yet on a remote (Next #1).
+  registry.yaml` auto-generated (74 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais

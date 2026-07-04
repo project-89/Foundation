@@ -21,6 +21,7 @@ import Foundation.Rung0_Substrate.KKT
 import Foundation.Rung0_Substrate.ChannelCapacity
 import Foundation.Rung0_Substrate.ModeMap
 import Foundation.Rung0_Substrate.Kuramoto
+import Foundation.Rung0_Substrate.GroundedLaplacian
 import Foundation.Rung0_Substrate.KuramotoFlow
 import Foundation.Rung0_Substrate.KuramotoFlowGlobal
 import Foundation.Rung1_EM_2D.Critical
