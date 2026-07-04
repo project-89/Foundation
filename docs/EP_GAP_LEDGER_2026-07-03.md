@@ -158,3 +158,37 @@ unconditional until then.
 **Status: Gap-1's precondition is DISCHARGED-WITH-OBLIGATION** — the deployed configuration is
 EP-eligible today; the guard above must ship with the first EP-on-L1 experiment (it is O(1) +
 O(E) checks, not research).
+
+---
+
+## APPENDIX B — LM-side adjudication feedback (2026-07-04): one flag, one question — both adopted
+
+**FLAG (vehicle correction, adopted): EXP-NATIVE-TEACHER's vehicle is NOT the WS2 rig.** Symmetric
+coupling over token POSITIONS rebuilds the exp96 leak (position t absorbs t+1). The EP vehicle is a
+**recurrent Kuramoto network**: symmetric internal K (EP-valid), tokens streaming in causally as
+DRIVE (future tokens can't leak — they haven't arrived), prediction read from internal state. That
+is L1, as Gap 1(b) intended. CONSEQUENCES: (i) the cached AdamW 44%/88% baselines live on the causal
+position-lattice — a different architecture — and do NOT transfer; the fair oracle baseline is
+**BPTT-through-settling on the same recurrent vehicle**, cached alongside EP and zeroth-order arms;
+the frozen arm ORDERING survives (architecture-relative), the absolute anchors re-cache. (ii) Two
+Gap-4 findings are now HARD BUILD CONSTRAINTS: symmetric ±β nudging mandatory (one-sided destroyed
+at truncated settling); settling depth is a certified ACCURACY knob with the bias bound N*(μ,τ,β)
+to respect, not a speed knob.
+
+**QUESTION (the sharpest unnamed one, adopted as next-action #1): DO THE TWO BANDS OVERLAP?**
+σ̇ scoping: EP learning survives Langevin T = 0.1, dies by T = 0.3 (toy units). The criticality
+program pins the substrate at canonical A9″ D values. NOBODY has converted the engine's canonical D
+into toy temperature units and checked whether the operating point sits inside the EP-viability
+band. If yes: the critical band and the learnability band NEST — self-consistent. If no: "learn
+best at criticality" and "EP dies hot" COLLIDE, and the resolution (annealed nudging / per-phase
+temperature / revising which band is load-bearing) must precede the engine build. Note the live
+resolution hypothesis: A9′ is a CYCLE — if CONSOLIDATE/ANNEAL phases (D = 0 / 0.05) map inside
+EP-viable and the NOISE phase (D = 1.5) maps outside, the answer is "phase-resolved nesting":
+gradient learning in the cold phases, escape in the hot one — the architecture already alternates.
+
+**ADOPTED SEQUENCE:** (1) band-intersection check (unit conversion β = K/D + toy sweep over the
+engine's canonical D range) → (2) miniature-first EP vehicle (Python symmetric recurrent Kuramoto,
+streaming input; arms: EP-symmetric-nudge / BPTT-through-settling oracle / zeroth-order;
+PRE-REGISTERED and prereg GIT-COMMITTED BEFORE the verdict run; settling depth per the certified
+bias bound) → (3) only then the Rust engine port, with the α_inter/k_eff guard wired as an
+assertion. E1 discharge runs in parallel on the foundation side (blocks nothing empirical).
