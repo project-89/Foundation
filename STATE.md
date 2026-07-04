@@ -50,8 +50,9 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
   band-check flagged the stale pre-decalibration value); lib compiles clean.
   • **T3 disambiguation** (`experiments/ep_kuramoto/t3_fisher_sweep.py`): I(D) ∝ 1/D BOTH ends (cold divergent,
   no informative-hot peak) — "accessible beats informative" is a D-noise statement, no K-side collision.
-  Cold rows measured-confirmed (I∝1/T, zero-param variance law); **full sweep re-running now** (interior + hot
-  rows to exclude an interior bump), then the note finalizes.**
+  Cold rows measured-confirmed (I∝1/T, zero-param variance law); **full sweep DONE — I(D) MONOTONE decreasing
+  over the whole band [0.013→0.48], peak cold, NO interior bump (gate G1 PASS); G3 hot-asymptotic law out of
+  accessible range (honest scope). `docs/T3_FISHER_DISAMBIGUATION_2026-07-04.md` finalized.**
 - **Prior headline (2026-07-04, second overnight run + referees): THE FREE-ENERGY
   PROGRAM'S THEOREM LAYER IS IN. 62→71 nodes, gate green, 4 new theorem-files, all blessed-three:**
   **FiniteTempEP.lean** (Gap 2 CLOSED: ∂_K⟨L⟩_free = −∂_λ|₀⟨∂_K u⟩_nudged — "gradient descent via entropy

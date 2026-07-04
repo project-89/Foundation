@@ -248,10 +248,13 @@ descent, proven":
    α_LS ≥ λ₁(L_K)/(1+βKd_max). The stochastic counterpart of the (done) deterministic
    finite-settling bound. Foundation's next theorem (paper-level + toy-validated cert;
    continuum Lean out of scope by standing policy).
-3. **T3 disambiguation (standing flag).** Fisher information of the EP ESTIMATOR as a function
-   of D within the certified frame: is "accessible beats informative" a theorem or a hope? The
-   band nesting resolved WHEN EP can measure, not what the cold gradient is WORTH. One
-   derivation note; prevents a re-collision.
+3. **T3 disambiguation — ✔ SETTLED 2026-07-04** (`T3_FISHER_DISAMBIGUATION_2026-07-04.md`):
+   "accessible beats informative" is a THEOREM of estimator precision, not a hope. I(D) ∝ 1/D at
+   both ends (derived) AND monotone decreasing across the whole accessible band [0.013→0.48] with
+   NO interior bump (measured, gate G1 PASS). It is a D-NOISE statement (fixed K, sweep noise), NOT
+   a K-structure one ⇒ no collision with learn-best-at-criticality (orthogonal axes; A9′
+   time-multiplexes D at fixed K). Cooling pays information down to T*≈1.6e-8 (Gap-4 bias floor).
+   Honest scope: hot ASYMPTOTIC direct-bond law (G3) out of accessible range (β≳2 even hot).
 4. **Principled-completeness pair (correctness doesn't wait):** the two-timescale adiabatic
    theorem (slow K on EP estimates descends θ-averaged F̄; ratio = smallness parameter;
    Hellmann–Feynman in hand; + the QUASI-STATIC FOOTNOTE: streaming input makes the energy
