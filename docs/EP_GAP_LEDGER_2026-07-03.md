@@ -209,3 +209,51 @@ streaming input; arms: EP-symmetric-nudge / BPTT-through-settling oracle / zerot
 PRE-REGISTERED and prereg GIT-COMMITTED BEFORE the verdict run; settling depth per the certified
 bias bound) → (3) only then the Rust engine port, with the α_inter/k_eff guard wired as an
 assertion. E1 discharge runs in parallel on the foundation side (blocks nothing empirical).
+
+---
+
+## APPENDIX C — THE FINALIZATION ROADMAP (2026-07-04, LM-side adjudication; adopted)
+
+The chain is: one wiring decision + one new theorem + one disambiguation + one validation pass,
+plus two principled-completeness theorems. Ordered by what blocks "physics-based gradient
+descent, proven":
+
+1. **E1 trajectory half → WIRE, DON'T PROVE (decision, adopted).** The state half's O(E)
+   certificate converts "prove dynamics always reaches a coherent minimum" (probably FALSE in
+   general — frustrated landscapes have incoherent critical points) into "check τ*-coherence
+   before each EP measurement; skip the update if it fails." Conditional-and-certified beats
+   universal-and-unprovable: IF the settle lands coherent THEN the gradient is exact, verified
+   at runtime for pennies. → coherence gate wired into the vehicle NEXT TO the leak certificate
+   and the A9′ phase-flag gate (post-verdict amendment; the frozen prereg is not touched
+   mid-run). Universal trajectory theorem stays a nice open problem, not a blocker. LaSalle
+   remains on the upstream list for the conditional convergence chain.
+2. **THE ONE NEW THEOREM: stochastic estimator certification.** FiniteTempEP is exact between
+   Gibbs averages; the engine has finite-time Langevin trajectories. Missing link: LSI →
+   exponential mixing → certified thermal-average estimator (quantified bias/variance) →
+   FiniteTempEP applies to what the rig computes. Corpus ingredient: LT-18 §7.3's
+   α_LS ≥ λ₁(L_K)/(1+βKd_max). The stochastic counterpart of the (done) deterministic
+   finite-settling bound. Foundation's next theorem (paper-level + toy-validated cert;
+   continuum Lean out of scope by standing policy).
+3. **T3 disambiguation (standing flag).** Fisher information of the EP ESTIMATOR as a function
+   of D within the certified frame: is "accessible beats informative" a theorem or a hope? The
+   band nesting resolved WHEN EP can measure, not what the cold gradient is WORTH. One
+   derivation note; prevents a re-collision.
+4. **Principled-completeness pair (correctness doesn't wait):** the two-timescale adiabatic
+   theorem (slow K on EP estimates descends θ-averaged F̄; ratio = smallness parameter;
+   Hellmann–Feynman in hand; + the QUASI-STATIC FOOTNOTE: streaming input makes the energy
+   piecewise-constant, each settle at fixed clamp — state it, it licenses per-token EP) and the
+   T4 speed limit (theory catching up to its own σ̇ instrument).
+5. **Validation pass.** RETRODICTION #1 ALREADY LANDED unlabeled: τ* = R₀(K_BKT) = 0.3032 —
+   the hand-tuned PLM threshold from months ago — turned out to be exactly the PD-certificate
+   boundary in E1's state half. The theory retrodicted a constant it was never shown. Run the
+   rest (D bands, λ, clamps) once the layer stabilizes; fix the `spectral.rs:33` τ=0.30
+   hardcode (pre-decalibration value still deployed).
+
+**EXPLICIT DO-NOT LIST (effort must not leak):** directed EP (mooted by Gap 1(b)) · universal
+convergence theorem (superseded by the runtime certificate) · keystone unification
+(learning-F ≡ crystallization-F — the deepest prize, but ABOVE the gradient-descent claim, not
+under it; the freeze-gate takes its time).
+
+**END STATE:** "gradient descent via entropy and free energy" = finished mathematics with its
+scope written into its hypotheses: certified per-measurement, on the symmetric substrate, in
+the cold phase, at certified settling depth. The in-flight verdict run supplies the empirical half.
