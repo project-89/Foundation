@@ -88,8 +88,52 @@ SU(2)/SO(3) holonomy temporal credit needs is a SEPARATE object (living in the f
 that would need its own theorem to connect — same word, not yet same object. If it runs through the
 non-abelian sector, the precedent is much closer to load-bearing.
 
-**[VERDICT: PENDING — under investigation 2026-07-04 (winding-type audit of the α derivation +
-non-abelian inventory). This section is filled from evidence, not recollection.]**
+**VERDICT (2026-07-04, kernel-level audit, file:line evidence): the α value is U(1)/von-Mises — a
+COUNTER. The precedent does NOT transfer. BUT the order-sensitive object exists elsewhere in the
+corpus, and the corpus independently confirms non-abelian = order-sensitive.**
+
+**(i) The α VALUE runs through the abelian U(1)/von-Mises sector — kernel-certified.** The
+`1/R₀⁴ → 118` skeleton uses the von Mises mean-resultant `R₀ = I₁(K)/I₀(K)` (the 2D-XY / U(1)
+function): `Bessel.lean:27` defines it and names it the von Mises order parameter; `R0Interval.lean:332`
+proves `1/R₀⁴ ∈ (118.1,118.6)` on *that* R₀; `bessel_ratios_cert.py:11-15` exists specifically to keep
+it apart from the SO(3) `a₁/a₀` and pins `alpha_D = (I₁/I₀)⁴` to the von Mises one; `paper.tex:167`
+concurs. The α "remembering" object is the **abelian integer vortex winding** `n ∈ ℤ` from
+`π₁(S¹) = ℤ` (`paper.tex:451,523,555`; the VP screening is a sum over closed integer-charge flows,
+character expansion `tₙ = Iₙ/I₀`, hexagon `R₀⁶` vortex). Integer charges commute ⇒ **order-insensitive
+counter**, exactly the too-weak kind.
+
+**(ii) CORRECTION to the framing (the two-R₀ trap, sprung).** The value **0.30320246 is the VON MISES
+(U(1)) `I₁/I₀` at K=2/π** — NOT an SO(3) value. The record does NOT establish that the SO(3) `a₁/a₀`
+equals ~0.3032 at K=2/π (the cert evaluates `a₁/a₀` only at K=0.97, 2.28 — phase-structure roots, not
+α). So "the SO(3) rotor thread (the R₀=0.3032 value)" conflated the two R₀'s — the precise trap
+`bessel_ratios_cert.py:9-16` was built to catch. (There is even a THIRD `a₁` — a Zeeman spectral-flow
+quantity in the g-factor work, `paper.tex:506` — a further glyph collision. The α value uses only the
+von Mises R₀.)
+
+**(iii) Transfer verdict: SAME-WORD, NOT SAME-OBJECT — no direct transfer.** The α "winding remembers"
+precedent is an abelian counter; it does not supply the order-sensitive object. HOWEVER — the
+non-abelian object the proposal needs DOES exist in the corpus, in the **frame/Dirac (SO(3)/SU(2))
+sector**, a genuine path-ordered holonomy: frame holonomy `π₁(SO(3)) = ℤ₂` (`paper.tex:1428`), SU(2)
+parallel transport `U_ijk` (`:497`), WZW face holonomy `W_012 = V_01 V_12 V_20` (ordered product,
+`2026-03-04-wzw...md:160`). But it is a SEPARATE object: (a) not wired into the α value (it is
+*triggered by* the abelian winding and only yields spin-½/g=2), (b) its cross-sector dynamics are
+"deferred to a companion paper" and tree-level decoupled (`paper.tex:443,574`), (c) unproven for this
+or any dynamical role.
+
+**(iv) The encouraging flip side (independent corroboration of the core physics).** The corpus already
+assigns order-sensitivity to exactly the right place: `2026-02-16-abelian-nonabelian-clr-phase-
+structure.md:30-33` — "**Abelian systems: history-independent, unique outcomes / Non-abelian systems:
+hysteresis, multiple attractors**." That is the (c) property, established from CLR phase structure, not
+from this proposal. So while the α VALUE lives in the history-independent abelian sector (correctly —
+a physical constant should not be path-dependent), the corpus has *independently* characterized the
+non-abelian sector as the order-sensitive one. The proposal's core physics claim (non-abelian holonomy
+= order-recording) is corroborated; what is missing is the BRIDGE THEOREM (§7.2) founding that object
+in the temporal-credit role.
+
+**NET:** the α precedent gives vocabulary and an existence proof that non-abelian holonomy lives in
+this substrate — but NOT a head start on the credit theorem. The SU(2)/SO(3) temporal-credit variable
+must be **founded fresh** (frame-sector object, own theorem), not inherited from the α derivation.
+[Wilson-closure scope + full frame-sector status: refined from the companion inventory, §6.1.]
 
 ## 6. Cautions — first-class, per Clean-Rig discipline (this is a theory idea; the discipline still applies)
 
