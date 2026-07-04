@@ -4,7 +4,22 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-07-02
-- **Updated by:** Claude (Fable 5) — **LATEST: LT-03 DE-CALIBRATED (all 5 constants resolved — τ_PLM := R₀(K_BKT)
+- **Updated by:** Claude (Fable 5) — **LATEST (2026-07-03, overnight ultracode run + adversarial referee — GO all
+  tracks): T5 EXECUTED END-TO-END: derivation SUCCEEDED (a* = R0^-1(r); three-law adjudication: rig law = Fisher-metric
+  flow of the same F; Axiom 6 REPLACED — provably collapses; homoscedastic degeneracy DERIVED => WS2-B null retrodicted;
+  38-assertion cert) AND the pre-registered heteroscedastic rescue REFUTED the empirical reading (branch 5 PRECISION
+  DIES, 3 seeds, referee re-ran the full protocol bit-identically): amplitude = DECORATIVE on the exp96 family; a===1
+  Lean scope doubly justified. LEAN 58->62: R0Monotone.lean (chi>0 PROVEN, R0_strictMonoOn) + HellmannFeynman.lean
+  (dF/dK = -<∂_K u> PROVEN + linear corollary). UNIFIED CONSTRAINED FUNCTIONAL designed (docs/UNIFIED_FUNCTIONAL_
+  CONSTRAINED_2026-07-02.md): lambda = legality MULTIPLIER; A9' = bang-bang primal-dual; NEW existence-critical result
+  CERT-ENFORCED (certs/annealed_extinction: annealed R0^2 drive has NO positive FP below r_min=8.2023 => the legality
+  constraint is what lets coupling EXIST at r*=6.92). EP-KURAMOTO staged (docs/EP_KURAMOTO_2026-07-02.md): theorem
+  proven paper-level (gauge handled by clamping); toy = the missing NUDGED PHASE in miniature (grad match cos-sim
+  ->1.0 as beta->0; EP training -92.7% vs flat random-sign control); EP update = CONTRASTIVE cos-Hebbian; CLR = the
+  free-phase-only half with ascent sign; LT-21 score identity with task cost = finite-T EP. Dec-18 rule downgrade
+  RECORDED (greedy zeroth-order, NOT EP). Spine A_phi ERRATUM FIXED (a_i*a_j) + A_a status note (REPLACED + decorative).
+  7 certs in ci/check.sh; referee punch list fully applied.**
+- **Prior headline (2026-06-24/07-02):** **LT-03 DE-CALIBRATED (all 5 constants resolved — τ_PLM := R₀(K_BKT)
   identification w/ EXACT collapses D_high=πK/2 & LT-06's 0.64=K_BKT; R_crit DISSOLVED: real constant is
   topology-derived R_cross=(b/s)·λmax(C_m)/λ₁(S_intra)=2.087, "1.5"/"2.5" were detector knob/grid artifacts;
   Boltzmann band-criterion VACUOUS ∀N≥4 → replaced by Kramers D_low=ΔH/ln(T_obs/τ₀); A9′ 4/6 window-derived,
@@ -17,7 +32,7 @@ tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then
   needs σ̇ instrument) → T1-kernel only (Hellmann–Feynman dF/dK node); T2 = honest downgrade (accept rule is
   greedy zeroth-order, NOT EP); T3 unsupported as stated → restate as band-form. Spine erratum found: A_φ
   weights a_j but exact gradient is a_i·a_j. Earlier this arc: ascent law UNCONDITIONAL
-  (`kuramoto_converges_to_PLMs`), migration loop (LT-18/15/57 + Iₙ family), 58 nodes, 6 certs, gate green.**
+  (`kuramoto_converges_to_PLMs`), migration loop (LT-18/15/57 + Iₙ family), 62 nodes, 7 certs, gate green.**
 - **Prior headline (2026-06-24):** **THE ASCENT-LAW ARC IS COMPLETE: the genuine "coherence dynamics
   converge to phase-locked modes" is now UNCONDITIONAL and kernel-certified on the real Kuramoto system.
   Registry 29→42 nodes, build + gen_views gate green (all 41 proven ⊆ allowlist, no sorry, rung-clean);
@@ -67,17 +82,17 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 **Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
 the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
-global `Flow` constructed, no assumed dynamics, kernel-certified), 58 nodes, gate green.** The migration
+global `Flow` constructed, no assumed dynamics, kernel-certified), 62 nodes, gate green.** The migration
 loop is running (LT-18 + LT-15 + LT-57 migrated); pick the next from "Next actions".
 The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
 **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 58 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 62 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (58 nodes). NOT yet on a remote (Next #1).
+  registry.yaml` auto-generated (62 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais
@@ -164,14 +179,16 @@ frozen protocol, both-way falsifiers, adversarial freeze-gate, mandatory pre-fli
 2. **P0 — CI-on-remote.** Gates work locally; register a `foundation/` remote (public/private + GitHub
    org = user's call), drop `ci/foundation-ci.yml` into `.github/workflows/`, confirm green + red-on-negative
    on a PR. Last step to make the discipline machine-enforced, not self-reported.
-3. **P1 — Migrate up the rungs (the core loop).** Next deps-ready picks: **R₀ strict monotonicity (χ>0,
-   T5 prerequisite, short)** · **Hellmann–Feynman `dF/dK = −⟨∂_K u⟩` node (T1-kernel, extends GibbsEntropy)** ·
-   LT-13 · LT-71 · LT-12 · LT-04 · LT-07 · LT-16 (continuum-limit numeric cert). Remaining headline certs (~8)
-   independent. **Upstream queue: Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field.**
-3b. **Learning-thermodynamics follow-ups** (`docs/LEARNING_THERMODYNAMICS_2026-07-02.md`): T5
-   amplitude-as-precision derivation + the WS2-B heteroscedastic-rescue experiment (decisive; locked exp96 rig)
-   · σ̇ entropy-production estimator (T4's instrument) · α_inter=0.08 A/B (decalibration window test) ·
-   spine erratum: A_φ `a_j` → `a_i·a_j` weighting + adjudicate the 3 circulating amplitude laws.
+3. **P1 — Migrate up the rungs (the core loop).** DONE 2026-07-03: R₀ strict monotonicity (`R0Monotone.lean`) ·
+   Hellmann–Feynman (`HellmannFeynman.lean`) — both PROVEN. Next deps-ready picks: `kkt_stationarity_1d` +
+   Gibbs instantiation (UNIFIED G1's remaining item) · LT-13 · LT-71 · LT-12 · LT-04 · LT-07 · LT-16 (numeric
+   cert). **Upstream queue: Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field.**
+3b. **Learning-thermodynamics follow-ups.** ✓ DONE 2026-07-03: T5 derivation + rescue (PRECISION DIES —
+   amplitude decorative on exp96 family; 3 escape routes need NEW preregs) · spine A_φ erratum fixed · 3
+   amplitude laws adjudicated (one licensed law, two coordinate systems; Axiom 6 retired). REMAINING:
+   constrained-functional program (P1/P2 discriminating experiments, `kkt_stationarity_1d` node, μ-boundedness
+   H4) · EP path: β-annealing in the toy → engine nudged-phase design (8-item gap list, EP doc §4) · σ̇
+   entropy-production estimator (T4's instrument) · α_inter=0.08 A/B (decalibration window test).
 4. **α follow-ons (rides R₀):** full `1/α_BKT=137.032` in Lean (the `(4/π)^{1/√e+α/2π}` rpow/log/exp
    interval step) · tighten R₀ to 1e-7 with `pi_gt_d20` if wanted. (LT-186 ratios + Bessel roots now
    cert-verified — see bessel_ratios; Lean-interval versions are the promote path.)

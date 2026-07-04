@@ -76,10 +76,23 @@ For a multiplicity $\theta = (\vec\varphi, \vec a)$ on the coupling field $K$:
 
 - **A_H (Coupling energy).** $H(\theta) = -\sum_{ij} K_{ij}\, a_i a_j \cos(\varphi_i-\varphi_j)$.
   Minimized by phase alignment. (Kuramoto/XY form.)
-- **A_φ (Phase flow).** $\dot\varphi_i = \omega_i + \sum_j K_{ij} a_j \sin(\varphi_j-\varphi_i) + d_i + \xi_i$
+- **A_φ (Phase flow).** $\dot\varphi_i = \omega_i + \sum_j K_{ij} a_i a_j \sin(\varphi_j-\varphi_i) + d_i + \xi_i$
   — gradient descent on $H$ + intrinsic frequency + drive + bounded noise.
+  *[ERRATUM fixed 2026-07-03: previously written with $a_j$-only weighting, which is NOT the
+  gradient of A_H when amplitudes vary (the exact gradient carries $a_i a_j$ — LT-02:65 always
+  had the product; the $a_j$-only form is a per-site metric-rescaled descent of the same $H$,
+  a different modeling choice). Vacuous at $a\equiv 1$, so the Lean tree is unaffected. Found by
+  the 2026-07-02 amplitude survey; T5 derivation confirms the product form (doubly-noisy channel
+  mean drive $= R_0(\kappa_i)R_0(\kappa_j)\sin\Delta\theta$, MC-verified).]*
 - **A_a (Amplitude reinforcement).** $\dot a_i = \gamma(r_i \bar a - a_i)$, $r_i$ = local coherence.
   Coherent oscillators grow; incoherent ones decay.
+  *[STATUS NOTE 2026-07-03: this law is now REPLACED at derivation level — it provably collapses
+  ($d\bar a/dt = \gamma\bar a(\langle r\rangle - 1)$, no heterogeneous interior fixed point;
+  `T5_AMPLITUDE_PRECISION_2026-07-02.md` §3, cert-verified). The licensed law from the precision
+  reading is $\dot a = \gamma(r - R_0(a))$ in $\kappa$-units — whose Fisher-metric form in
+  resultant units is the engine's $\dot a=\gamma(r-a)$. AND the pre-registered heteroscedastic
+  rescue (2026-07-02) returned PRECISION DIES on the tested rig family: amplitude is behaviorally
+  decorative where tested. The $a\equiv 1$ scope of the formalized substrate stands.]*
 - **A_K (Plastic coupling — the CLR).** *The coupling itself evolves:*
   $$\dot K_{ij} = \eta\big[\,R_0(K_{ij})\cos(\Delta\varphi_{ij}) - 2\lambda K_{ij}\,\big],\qquad R_0(K)=\frac{I_1(K)}{I_0(K)}.$$
   **This is the decisive addition the 2024 foundation lacked** (it had fixed $K$). Plastic
