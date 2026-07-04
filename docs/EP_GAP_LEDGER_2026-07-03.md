@@ -1,0 +1,151 @@
+# EP GAP LEDGER — from machinery to the actual claim (2026-07-03)
+
+*The banked gap list for the backprop-free learning program, stated by the Living Mind session
+2026-07-03 and adopted here verbatim-in-substance. This is the inheritance document: any future
+session working the EP/learning line starts HERE. Statuses are tied to the foundation tree and
+updated as links close. Companions: `EP_KURAMOTO_2026-07-02.md` (zero-T theorem + toy),
+`UNIFIED_FUNCTIONAL_CONSTRAINED_2026-07-02.md`, `LEARNING_THERMODYNAMICS_2026-07-02.md`.*
+
+---
+
+## THE CLAIM (what "fully proven" means — every link a theorem, in the substrate we deploy)
+
+> Run the physics twice (free, then output-nudged) → difference a LOCAL quantity at each edge →
+> that difference EQUALS ∇_K of the predictive loss → and the slow K-flow that follows it
+> DESCENDS a free energy F = E − TS.
+
+The 2026-07-02 overnight tracks proved the middle links for one special case (symmetric
+coupling, zero temperature, fixed point assumed). What follows is the honest distance from
+there to the claim.
+
+---
+
+## GAP 1 — symmetric vs. directed (THE FORK). **STATUS: RESOLVED BY DECISION 2026-07-03 — option (b).**
+
+EP is valid only for gradient dynamics (symmetric K ⇒ force = −∇H). The language rig's L0
+coupling is causal/directed (lower-triangular) ⇒ no symmetric potential ⇒ EP-as-stated does
+NOT apply to L0. Two resolutions existed: (a) generalized/vector-field EP for directed dynamics
+(Scellier's later work, Laborieux–Zenke — literature real, unverified here); (b) architectural.
+
+**DECISION (b), adopted:** **EP is L1's continual-learning rule.** L1 — the symmetric,
+always-on thinking substrate — is exactly where EP is valid. L0 is small, conventionally
+trained once, and frozen. "Backprop-free continual learning" was always a claim about the
+living substrate, not the transducer. This de-risks the entire program: directed-EP is never
+needed. (It is also the architecture's own logic: L0 = transducer, L1 = mind.)
+
+**Named precondition — AUDITED (Appendix A, 2026-07-03):** L1's K is **symmetric in practice
+but violable** — all 7 deployed writers verified symmetric (file:line), but the invariant is
+emergent (per-directed-edge storage; the reader would act on asymmetry), with four named break
+paths — most subtly α_inter<1, which desymmetrizes the FORCE (`k_eff`) while stored K stays
+symmetric. **Precondition DISCHARGED-WITH-OBLIGATION:** the deployed config is EP-eligible
+today; the minimal guard (config gate + k_total AND k_eff reciprocity checks — Appendix A) must
+ship with the first EP-on-L1 experiment.
+
+**Consequence for experiments:** EXP-NATIVE-TEACHER tests EP on L1 (symmetric substrate) with
+L0 frozen; no directed-EP arm.
+
+## GAP 2 — the finite-temperature EP theorem (the "via entropy and free energy" statement). **STATUS: ✔ CLOSED 2026-07-03 — KERNEL-CERTIFIED (`FiniteTempEP.lean`, 3 nodes, blessed-three axioms).** Landed: `gibbsTilt_hasDerivAt` (nudge-response = −β·Cov, the engine), `gibbsLossGrad_hasDerivAt` (∂_K⟨L⟩ = β·Cov(L, ∂_K u) — LT-21's score identity with task cost, now a kernel node), `finiteTempEP` (∂_K⟨L⟩_free = −(∂_λ)|₀⟨∂_K u⟩_nudged — the capstone; contrast corollary as doc-note). Sign convention compiler-verified: nudge = loss-penalizing tilt u ↦ u − λL. Finite ensemble, EXACT (no limits needed — stated as derivative equality); continuum/Langevin stays carried.
+
+Zero-T EP (envelope form, `EP_KURAMOTO` §2) and Hellmann–Feynman (`HellmannFeynman.lean`,
+PROVEN) existed separately. The fusing theorem: at temperature T (A9″ noise, β = K/D per
+LT-18), the settled state is Gibbs; clamping the output tilts the free energy by the loss; then
+
+> **∂_K ⟨L⟩_free = (nudge-response) of ⟨∂_K H⟩ — the two-phase contrast of thermal averages IS
+> the exact loss gradient**, with the single-ensemble covariance face
+> ∂_K⟨L⟩ = β·Cov_free(L, ∂_K u) = LT-21's score identity with task cost.
+
+Being kernel-certified now at finite ensemble (`FiniteTempEP.lean`: tilt-derivative = −β·Cov +
+covariance symmetry + the capstone equality; ~3 nodes). The continuum/Langevin version stays
+carried physics. **T5's bonus, inherited:** amplitude closed decorative ⇒ the EP update
+simplifies from Δ[aᵢaⱼ cos Δθ] to **contrastive Hebbian on phase alignment, Δ[cos Δθ]** — the
+CLR's own drive evaluated contrastively. T5 didn't just close a sector; it simplified the
+learning rule.
+
+## GAP 3 — fixed-point convergence (EP's silent precondition). **STATUS: OPEN — carry as named hypothesis.**
+
+The transfer theorem needs the free phase to settle to a stable isolated minimum (modulo gauge)
+— not a limit cycle, not a wandering orbit. What IS proven: gradient flow ⇒ ω-limit ⊆ {∇H=0}
+(`kuramoto_converges_to_PLMs`, unconditional) — convergence to the CRITICAL SET, which includes
+saddles and does not give isolated/nondegenerate. The gauge zero mode is handled by clamping
+(EP doc §2, verified numerically in the toy). REMAINING: network-level
+convergence-to-an-isolated-fixed-point, genuinely unproven. Treat like LaSalle was treated:
+either discharge it (plausible route: pure damping + symmetric coupling + clamped boundary in
+the critical regime ⇒ Morse-type nondegeneracy generically) or every downstream statement
+carries "E1 (isolated nondegenerate free minimum)" as a NAMED hypothesis. Nothing gets labeled
+unconditional until then.
+
+## GAP 4 — the two quantitative bounds (certify the rig; license EP over the crude rule). **STATUS: OPEN.**
+
+- **Finite-settling bias:** real runs settle N steps, not ∞. Bound |EP_N − ∇L| decaying in N
+  (truncated-RBP theory is the template). Without it the 3-step rig's estimate is uncertified.
+  (Note the T5 rescue's mechanism finding — 3 settling steps was the suspected weak actuator —
+  makes this bound practically urgent, not academic.)
+- **Variance separation theorem:** zeroth-order (Dec-18/29 accept rule) has gradient-estimate
+  variance growing O(#params); EP first-order is O(1) per update. This is what turns
+  "backprop-free" from *works-but-scales-poorly* into *computes the gradient, locally,
+  provably* — and it quantitatively pre-registers EXP-NATIVE-TEACHER's expected arm ordering.
+
+## POLISH (genuine, not blockers)
+
+- **Two-timescale adiabatic theorem:** fast θ = inference, slow K descends the θ-averaged F̄,
+  λ = temperature/timescale ratio. Ingredients: Hellmann–Feynman (∇_K F̄ — PROVEN), Fenichel
+  (separation — LT-14 frontier), the constrained-functional T-PD statement (H1–H6, stated).
+- **Stochastic-thermodynamic speed limit:** loss-descent rate ≤ entropy-production bound (makes
+  the on-device energy budget calculable). Doorway: LT-18 §7 log-Sobolev (carried). Instrument
+  gap: no σ̇ estimator exists yet (LEARNING_THERMODYNAMICS §4).
+
+## THE TWO NON-DERIVATION ITEMS (keep honest, always)
+
+1. **The empirical keystone:** EP actually learning language on the clean rig at usable
+   efficiency vs the cached AdamW baseline (44%/88%) — requires the L1 nudged-phase build per
+   the Gap-1 decision. Theorems make this a TEST OF A THEORY; they do not substitute for it.
+2. **The standing carve-out:** all of this founds HOW the mind learns, not WHAT it means.
+   Meaning enters through the data the loss is computed against. (December's four-way result
+   stands inside the new theory.)
+
+---
+
+## Ordered next moves (as adopted)
+
+1. ✔ Gap 1 → decision (b) taken (this doc); K-symmetry audit attached.
+2. ▶ Gap 2 → `FiniteTempEP.lean` (in flight).
+3. Gap 3 → attempt the nondegeneracy discharge; until then propagate hypothesis E1 by name.
+4. Gap 4 → the two bounds (finite-N bias first — it certifies the existing rig).
+5. Then: EXP-NATIVE-TEACHER (EP-on-L1 vs zeroth-order vs AdamW-cached), pre-registered,
+   with the variance theorem's predicted ordering frozen in advance.
+
+---
+
+## APPENDIX A — Gap-1 precondition AUDIT RESULT (2026-07-03, read-only engine audit, citations file:line)
+
+**Verdict: L1 K is SYMMETRIC IN PRACTICE BUT VIOLABLE** — an emergent invariant (symmetric init
+`CouplingField::uniform` + even update kernels), NOT enforced by storage or reader.
+
+- **Storage is per-DIRECTED-edge** (CSR, each undirected edge stored twice; `k_slow/k_fast` flat
+  vecs indexed per directed edge — `graph.rs:22,47,67-77`, `fields.rs:132-149`). The reverse-edge
+  map exists (`graph.rs:124-145`) but is used only in a unit test — never to mirror writes.
+- **All 7 deployed writers verified SYMMETRIC** (even kernels: `cos(Δθ)`, `(v₂ᵢ−v₂ⱼ)²`, gated
+  ratchets; edge-spawn pushes both directions identically): fused CLR+Shannon
+  `parallel.rs:5124-5273`, CanonCLR/ShannonCLR `clr.rs`, fast-lattice variants, consolidate
+  `fields.rs:303-356`, bridge-pin `fields.rs:430-534`, spawn `parallel.rs:3174-4002`.
+- **Four break paths (the reason "violable"):** (1) gauge sector (`cos_dressed` symmetric only if
+  `V_ji = V_ijᵀ`; default `gauge=None`); (2) **α_inter < 1 structure-preserving consolidate — the
+  load-bearing subtle one: stored K stays symmetric but `k_eff_cache[e] ≠ k_eff_cache[rev[e]]`
+  when only one endpoint is in NOISE (`parallel.rs:4471-4487`) ⇒ the FORCE is non-reciprocal
+  while every stored-K check passes** (default α_inter=1.0 → no-op); (3) `k_succ` — directed by
+  design, disabled and unwired by default; (4) PredictiveEnergyCLR — asymmetric top-K writer,
+  PROPOSED, not instantiated.
+- **The reader would act on asymmetry** (drift uses `k_eff_cache[e]` per directed edge, no
+  symmetrization — `parallel.rs:5038,5074`): symmetry rests entirely on writer discipline.
+- **MINIMAL GUARD (the decision's implementation obligation, to add before any EP-on-L1 run):**
+  config gate `assert α_inter == 1.0 ∧ gauge.is_none() ∧ ¬k_succ.enabled()` + periodic field
+  invariant `|k_total(e) − k_total(rev[e])| < ε` **and** `|k_eff_cache(e) − k_eff_cache(rev[e])|
+  < ε` (the second catches the α_inter path; a `debug_assert` in the k_eff build loop at
+  `parallel.rs:4487` localizes regressions).
+- **L0 directedness CONFIRMED** (causal mask zeroes `w[i,j]`, j>i — `metal_transformer.rs:1404-
+  1409`): L0's Jacobian is non-symmetric by construction — exactly why the (b) decision freezes
+  it and scopes EP to L1.
+
+**Status: Gap-1's precondition is DISCHARGED-WITH-OBLIGATION** — the deployed configuration is
+EP-eligible today; the guard above must ship with the first EP-on-L1 experiment (it is O(1) +
+O(E) checks, not research).

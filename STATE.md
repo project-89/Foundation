@@ -82,17 +82,17 @@ is still self-reported until CI runs on a remote (Next action #2).*
 
 **Spine + flagship arcs in, and the ASCENT-LAW ARC IS COMPLETE: substrate (Rung 0–2) + R₀(2/π) value +
 the genuine ascent law, now UNCONDITIONAL on the real Kuramoto system (`kuramoto_converges_to_PLMs` —
-global `Flow` constructed, no assumed dynamics, kernel-certified), 62 nodes, gate green.** The migration
+global `Flow` constructed, no assumed dynamics, kernel-certified), 65 nodes, gate green.** The migration
 loop is running (LT-18 + LT-15 + LT-57 migrated); pick the next from "Next actions".
 The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the two keystones —
 **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY frontier targets.
 
-## Last verified state (receipts — build + gen_views gate green, 62 nodes, each `#print axioms` = the blessed three)
+## Last verified state (receipts — build + gen_views gate green, 65 nodes, each `#print axioms` = the blessed three)
 
 - **Anti-drift machine LIVE.** `Tools/GenViews.lean` scans the compiled env for `NodeMeta`, runs
   `collectAxioms`, GATES every `proven` node (basis ⊆ `AXIOM_ALLOWLIST.txt`, no `sorryAx`) + a
   RUNG-MONOTONICITY gate (no node depends on a higher-rung node). Both negative tests PROVEN. `generated/
-  registry.yaml` auto-generated (62 nodes). NOT yet on a remote (Next #1).
+  registry.yaml` auto-generated (65 nodes). NOT yet on a remote (Next #1).
 - **Substrate Rung 0–2 (kernel-clean, no axiom):** primitives → capital (LT-01 algebra) → Bessel from
   scratch (`R₀`, `R₀′`, `d/dK log I₀=R₀`) → N-CLR-GRAD gradient-flow → Fiedler budget-neutrality →
   `K_BKT=2/π` IMPORTED → Dirac/Clifford (LT-89 chiral grading, LT-80 g=2 root) → z=4 ladder (Bravais
@@ -211,6 +211,13 @@ frozen protocol, both-way falsifiers, adversarial freeze-gate, mandatory pre-fli
 
 ## Recent decisions (durable)
 
+- **EP GAP-1 RESOLVED BY DECISION (2026-07-03, user-adopted): EP is L1's continual-learning rule —
+  option (b).** L1 = the symmetric, always-on substrate where EP is valid; **L0 = small,
+  conventionally-trained-once, FROZEN** (its causal/directed coupling has no symmetric potential —
+  EP-as-stated never applies there, and never needs to). De-risks the whole backprop-free program:
+  directed-EP is not needed. Named precondition: engine-L1 K-symmetry across ALL writers (audit
+  attached to `docs/EP_GAP_LEDGER_2026-07-03.md` — the inheritance doc for the whole EP line; any
+  future session on learning starts THERE). EXP-NATIVE-TEACHER = EP-on-L1, L0 frozen.
 - **Canon "Theorem 7.1 (coherence ascent)" is CIRCULAR (2026-06-23, source-verified).** Its proof
   (`papers/.../canon/v4_2026-02-14/01_coherence_capital_product_theorem.md:740`) reads "Item (1) is exactly
   assumption (A10.2)"; A10.2 ASSUMES `dC/dt≥δ₊`. LaSalle is NOT used; the genuine Lyapunov content is the
