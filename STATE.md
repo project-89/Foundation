@@ -4,20 +4,51 @@
 tight (~150 lines); archive history, don't accrete it. Read AGENT.md first, then this.*
 
 - **Last updated:** 2026-07-04
-- **Updated by:** Claude (Fable 5) — **LATEST (2026-07-04, E1 discharge): EP GAP 3 HALF-CLOSED — E1
-  ("isolated nondegenerate clamped free minimum") is now a THEOREM under a checkable condition.
-  New `GroundedLaplacian.lean` (71→74 nodes, gate green, all blessed-three): clamped Kuramoto Hessian
-  = GROUNDED WEIGHTED LAPLACIAN (kernel identity `kuramotoLine_secondDeriv` — second directional
-  derivative of the real certified energy, no matrix plumbing) · grounded form PD under coherent
-  weights + grounded free components (`grounded_quadform_posDef`, connectivity = ReflTransGen
-  reachability PROVED) · capstone `kuramoto_coherent_critical_strict` (slope 0 + 2nd-deriv > 0 along
-  every admissible line at a coherent clamped critical point ⇒ Hessian PD ⇒ E1 holds THERE). τ* tie:
-  τ*-coherent bond ⇒ cos ≥ R₀(K_BKT)=0.3032 > 0 ⇒ condition (a) with margin — E1 = the program's own
-  PLM condition wearing a Hessian. Per-instance O(E) sign certificate; toy retrodicted both ways
-  (clamped min-eigs 0.416–0.667 / unclamped zero mode = grounding failing). Doc
-  `docs/E1_DISCHARGE_2026-07-04.md`; ledger Gap 3 updated. STILL OPEN (named): the TRAJECTORY half —
-  reaching a coherent critical point (convergence-to-which-attractor); Morse packaging (PD ⇒ isolated
-  strict min) carried paper-level. Registry regenerated (74 nodes) — NOT committed (parent's call).**
+- **Updated by:** Claude (Fable 5) — **LATEST (2026-07-04, FINALIZATION of "gradient descent via entropy
+  and free energy" — the EP program is now one verdict-run + one note from finished mathematics with its
+  SCOPE WRITTEN INTO ITS HYPOTHESES.** Driven by two LM-side adjudication passes (banked as EP_GAP_LEDGER
+  Appendices B + C). Lean unchanged at 74 nodes (today's work is theory-paper + python certs + the engine
+  fix); everything committed in the nested foundation repo. THE ARC:
+  • **BAND INTERSECTION = PHASE-RESOLVED NESTING** (`docs/BAND_INTERSECTION_2026-07-04.md`, commit 84a2d76):
+  engine D ≡ toy T (same Langevin convention, verified kuramoto.rs:111,114 ≡ instrument:209); invariant
+  β=K/D. NOISE (β 1.08–2.0) maps OUTSIDE EP-viability (β_crit≈2.7–3.4, T_crit=0.152 — refined from the coarse
+  [0.1,0.3] bracket), ANNEAL/CONSOLIDATE far inside; ANNEAL-mapped temp posts the BEST ratio in the sweep
+  (mild settling noise HELPS). Verdict projection-robust (per-bond vs per-node ~16×, same side). ⇒ criticality
+  (K-side) and EP-dies-hot (D-side) are DIFFERENT AXES; the A9′ cycle time-multiplexes D at fixed K — the two
+  headline claims never collide. HARD RULE: EP measurement gates on the A9′ phase flag; **D_noise=1.5 must
+  never host an EP measurement**.
+  • **E1 STATE-HALF DISCHARGED, Lean-FULL** (`GroundedLaplacian.lean`, 71→74 nodes, commit 9f5ec18):
+  clamped Kuramoto Hessian = GROUNDED WEIGHTED LAPLACIAN (`kuramotoLine_secondDeriv`, no matrix plumbing) ·
+  PD under coherent weights + grounded free components (`grounded_quadform_posDef`, ReflTransGen reachability
+  PROVED) · capstone `kuramoto_coherent_critical_strict`. τ* tie: τ*-coherent ⇒ cos ≥ 0.3032 > 0 ⇒ **coherence
+  IS the PD certificate**, an O(E) per-instance check. Trajectory half (REACHING a coherent min) OPEN by name.
+  • **EP VEHICLE built per the recurrent-Kuramoto flag** (`docs/EP_VEHICLE_PREREG_2026-07-04.md` + `experiments/
+  ep_vehicle/`, commit 4c68470 = the prereg-before-verdict gate): symmetric internal K, tokens as causally-
+  clamped drive (NOT a position lattice — avoids the exp96 leak), 3 arms (EP-symmetric-nudge / BPTT-through-
+  settling ORACLE / zeroth-order). Leak certificate MECHANICAL-PASS; BPTT proven fair oracle (cos 0.99999995);
+  N*=2421 self-certified from the clamped Hessian; β=0.003 (amendment A1 — toy β=0.1 branch-hops here).
+  **VERDICT RUN IN FLIGHT** (3 seeds × 25 epochs, ~6.75h; frozen 5-branch rule; ordering EP ≈ BPTT ≫ zo, sep
+  √(πP/2)=27.11).
+  • **THE ONE NEW THEOREM: stochastic estimator certification** (`docs/STOCHASTIC_ESTIMATOR_CERT_2026-07-04.md`
+  + `certs/langevin_estimator` 9/9 PASS, commit 9cd8dd2): LSI→mixing→certified thermal-average estimator→
+  FiniteTempEP-applies-to-what-the-rig-computes, full (λ,t_b,T) error budget, PROVEN-PAPER + toy-validated.
+  FINDING: **LT-18 §7.3's LSI constant is FALSE as a global low-noise statement** (twisted-state counterexample
+  + measured violation; repaired Holley–Stroock / local Bakry–Émery under the E1 PD Hessian) — erratum
+  propagated to registry (parent 4th corpus correction). Toy θ* is METASTABLE ⇒ certified object = basin
+  gradient (matches the coherence-gate frame).
+  • **COMPLETENESS PAIR** (`docs/ADIABATIC_SPEEDLIMIT_2026-07-04.md`, commit 9cd8dd2): two-timescale adiabatic
+  descent lemma PROVEN-PAPER (DERIVED constants, sympy-verified) + SA convergence STATED+SKETCH; QS hypothesis
+  named (piecewise-constant clamps license per-token EP). Speed limit PROVEN-PAPER for TOTAL σ̇ — settles the
+  "which σ̇" ambiguity; checked clean vs the σ̇ instrument's data.
+  • **COHERENCE GATE** (`experiments/ep_vehicle/coherence_gate.py`, commit 9cd8dd2): the O(E) E1 certificate as
+  a runtime module — sound (0 PASS-but-not-PD), measurably conservative (66.7% FAIL-but-PD = the predicted
+  sufficiency slack); wiring = prereg amendment for the NEXT run (in-flight verdict untouched).
+  • **ENGINE FIX** (parent commit 1b46c82b): `spectral.rs` TAU_PLM 0.3 → 0.30320246 = R₀(K_BKT) (the
+  band-check flagged the stale pre-decalibration value); lib compiles clean.
+  • **T3 disambiguation** (`experiments/ep_kuramoto/t3_fisher_sweep.py`): I(D) ∝ 1/D BOTH ends (cold divergent,
+  no informative-hot peak) — "accessible beats informative" is a D-noise statement, no K-side collision.
+  Cold rows measured-confirmed (I∝1/T, zero-param variance law); **full sweep re-running now** (interior + hot
+  rows to exclude an interior bump), then the note finalizes.**
 - **Prior headline (2026-07-04, second overnight run + referees): THE FREE-ENERGY
   PROGRAM'S THEOREM LAYER IS IN. 62→71 nodes, gate green, 4 new theorem-files, all blessed-three:**
   **FiniteTempEP.lean** (Gap 2 CLOSED: ∂_K⟨L⟩_free = −∂_λ|₀⟨∂_K u⟩_nudged — "gradient descent via entropy
@@ -170,6 +201,17 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
 
 ## Next actions (ranked)
 
+0. **P0 — CLOSE THE EP FINALIZATION (in flight NOW).** (a) **Verdict adjudication:** the EP-vehicle
+   verdict run (3 seeds × 25 epochs) is executing — on completion, adjudicate by the FROZEN 5-branch rule
+   in `docs/EP_VEHICLE_PREREG_2026-07-04.md` (do NOT reinterpret post-hoc), commit results, report. (b)
+   **T3 note:** full Fisher sweep re-running (interior + hot rows) → finalize `docs/T3_FISHER_DISAMBIGUATION_
+   2026-07-04.md` (§0-1 derivation drafted in scratchpad; add §2 tables + §3 verdict). (c) **Coherence-gate
+   wiring:** as a prereg amendment for the NEXT vehicle run, insert the `coherence_gate.py` call after
+   free-settle / before nudged-settles (skip-and-count on FAIL), with the anchor term passed in (load-bearing).
+   Then the EP claim is finished per Appendix C's end-state. Remaining EP theory (all NAMED, non-blocking):
+   E1 trajectory half (wire-don't-prove decision stands) · SA-convergence full proof (citation-pin first) ·
+   the medium-form speed limit's ORD hypothesis (needs an Ṡ_sys estimator).
+
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,
 group law via determinism, joint continuity via Grönwall) and `kuramoto_converges_to_PLMs` is now
@@ -228,6 +270,21 @@ frozen protocol, both-way falsifiers, adversarial freeze-gate, mandatory pre-fli
 
 ## Recent decisions (durable)
 
+- **EP VEHICLE = recurrent Kuramoto, NOT a position lattice (2026-07-04, LM-adopted, ledger App. B).**
+  Symmetric coupling over token POSITIONS would rebuild the exp96 leak (t absorbs t+1). The vehicle is a
+  recurrent net: symmetric internal K (EP-valid), tokens streaming causally as CLAMPED DRIVE (future tokens
+  can't leak — not yet arrived), prediction read from internal state. Baselines re-cache on THIS vehicle
+  (cached AdamW 44%/88% live on the causal position-lattice — wrong comparator; fair oracle = BPTT-through-
+  settling). Two Gap-4 findings are HARD CONSTRAINTS: symmetric ±β nudging mandatory; settling depth = a
+  certified ACCURACY knob (bias bound N*(μ,τ,β)), not a speed knob.
+- **PHASE-RESOLVED NESTING (2026-07-04, ledger App. B answered): criticality ⊥ EP-viability.** Criticality
+  is a K-side claim (Fisher-max), EP-viability a D-side claim (β=K/D); the A9′ cycle time-multiplexes D at
+  fixed K, so "learn best at criticality" and "EP dies hot" are about different axes and never collide. EP
+  measurement GATES ON THE A9′ PHASE FLAG (cold phases only; D_noise=1.5 forbidden).
+- **E1 = WIRE, DON'T PROVE (2026-07-04, ledger App. C).** The state-half certificate (coherence ⇒ PD
+  Hessian, O(E) check) REPLACES the probably-false universal "dynamics always reaches a coherent minimum":
+  check τ*-coherence before each EP measurement, skip on FAIL. Conditional-and-certified beats universal-
+  and-unprovable. Universal trajectory theorem stays a nice open problem, not a blocker.
 - **EP GAP-1 RESOLVED BY DECISION (2026-07-03, user-adopted): EP is L1's continual-learning rule —
   option (b).** L1 = the symmetric, always-on substrate where EP is valid; **L0 = small,
   conventionally-trained-once, FROZEN** (its causal/directed coupling has no symmetric potential —
