@@ -71,8 +71,15 @@ readouts of one physics. Correlation-difference → credit through space; holono
 through time. This is precisely a **topological eligibility trace**: the physical/thermodynamic
 eligibility object the ledger flagged as the temporal frontier, now with a concrete form. And it is
 the right *kind* of mechanism by this arc's repeated lesson — the phases in the recurrent vehicle
-ALREADY wind; this reads a quantity the dynamics produce, it does not bolt on a memory. (It is also
-the long-circling §12.8 "PLM/winding readout" candidate, now with a job.)
+ALREADY wind; this reads a quantity the dynamics produce, it does not bolt on a memory. **Precise
+status (companion inventory, Q3):** the substrate PRODUCES winding (PROVED as substrate structure —
+`UNIVERSAL_PLM_MANIFOLD.md:965` Thm 6.3; computed in the physics binaries) but the deployed
+Living-Mind readout DISCARDS it (a thin 2-layer MLP on a `last_phase_delta` scalar — winding never
+reaches logits). So the memory is genuinely in the trajectory (not bolted on), but the READOUT that
+reads it must be BUILT — this is exactly the **§12.8 "PLM/winding readout" sub-direction-1, proposed
+since ~2026-06-01 and never implemented.** The proposal gives that standing open item its first
+concrete job: not just "read winding," but "read the free/nudge holonomy DIFFERENCE as temporal
+credit."
 
 ## 5. THE GATING QUESTION (resolve before anything else)
 
@@ -133,18 +140,48 @@ in the temporal-credit role.
 **NET:** the α precedent gives vocabulary and an existence proof that non-abelian holonomy lives in
 this substrate — but NOT a head start on the credit theorem. The SU(2)/SO(3) temporal-credit variable
 must be **founded fresh** (frame-sector object, own theorem), not inherited from the α derivation.
-[Wilson-closure scope + full frame-sector status: refined from the companion inventory, §6.1.]
+
+### 5.5 What exists to build ON (companion inventory, 2026-07-04, file:line) — an ENGINEERING head-start, not a theorem one
+
+The "founded fresh" is not green-field code — only green-field *theory*. Precise status:
+- **Lean kernel holds the non-abelian GENERATOR ALGEBRA only** — Cl(3)/SU(2) Pauli anticommutators
+  (LT-80 `Dirac.lean:42`, LT-89 chiral grading `:30`), PROVEN, blessed-three. **No connection, no
+  holonomy** in the kernel (`Dirac.lean:9-12` scope guard says so). The SO(3)/SU(2) frame sector is
+  **Rung 3, explicitly OPEN** (`STATE.md:264`; no `Rung3_*` dir).
+- **The connection/holonomy machinery exists in the physics sector, empirically validated:** LT-36
+  SO(3) Yang-Mills bridge, **LT-195 SU(2) gauge links V_ij + Wilson plaquette** (Skyrmion stable,
+  20k sweeps zero drift), LT-203/204 SO(3) gauge connection + curvature. Status EMPIRICAL /
+  PROVED-at-theorem, NOT migrated to Lean.
+- **The engine already implements an su(2)-valued connection:** per-edge SU(2) links + per-node SO(3)
+  frames + Wilson plaquette (`train_metal.rs:664 --gauge-sector`, `topology.rs`, `gauge_ext.rs`) —
+  but **OFF by default and in the α/physics sector, not the learning rule.** So the holonomy *code*
+  exists and is validated; repurposing it for the learning role is an engineering port, not a build.
+- **Caution on a false friend:** the substrate's "Berry phase = π" (LT-89) is the **abelian U(1)**
+  Bloch-band geometric phase — NOT the non-abelian holonomy the proposal needs. Don't mistake it for
+  a head-start; it's the counter again in geometric-phase clothing.
+
+So: **the non-abelian holonomy object exists as validated physics-sector code + theorem-level results;
+what must be founded fresh is (1) its migration into a learning-rule role at Rung 3, and (2) the bridge
+theorem §7.2.** The engineering is a port; the theory is new.
 
 ## 6. Cautions — first-class, per Clean-Rig discipline (this is a theory idea; the discipline still applies)
 
-1. **Wilson holonomy has bitten before (`reference_wilson_closed.md`).** It is marked "do not propose
-   again" — BUT that closure was for holonomy as a COMPRESSION of static/frozen weights (fiber-bundle
-   paper §15.2; all three variants failed, joint W_O+W_Q catastrophic). This is a CATEGORICALLY
-   different role: holonomy as a DYNAMICAL temporal-credit variable in the learning rule, reading a
-   quantity the warm dynamics already produce — not a re-parametrization of frozen weights. Genuinely
-   different use — but we go in EYES-OPEN: the object has failed before, and elegance does not skip
-   the check. [Whether the old failure MODE would also bite the dynamical role is part of the
-   investigation.]
+1. **Wilson holonomy has bitten before — RULING (companion inventory, 2026-07-04): OUTSIDE the closure
+   scope, but Variant C leaves a transferable design constraint.** The closure (`reference_wilson_closed.md`
+   → `WILSON_SURGERY_RESULTS.md`) is scoped precisely to **holonomy as a LINEAR RE-PARAMETRIZATION of
+   FROZEN transformer weights**: all three failed variants (A stacked O-proj, B k-plaquette basis worse
+   as k grows, C joint W_O+W_Q catastrophic at every rank) share that one property. The **compression
+   failure mode does NOT transfer**: it was "the linear holonomy is a lossy SHADOW of a separate
+   nonlinear computation the activation basis already captures" (`WILSON_SURGERY_RESULTS.md:167,206-210`)
+   — but in the dynamical role there IS no separate nonlinear computation being shadowed; the holonomy is
+   read off the *actual* Kuramoto trajectory, so it is not a linear proxy for something richer. So this
+   role is genuinely outside the closure. **BUT Variant C's deeper lesson DOES transfer as a design
+   constraint (new, keep it):** *a quantity invariant under a transformation the behavior does not
+   respect is the wrong credit object.* The dynamical holonomy is gauge-covariant; if its gauge freedom
+   is not matched to what the readout/learning actually consumes, it will credit an invariant the output
+   ignores. **The bridge theorem §7.2 must pin the gauge: the holonomy's covariance has to align with the
+   readout's dependence, or the credit is assigned to a direction the loss can't see.** Eyes-open, and now
+   with the specific failure axis named — not the compression one, the gauge-mismatch one.
 2. **Rhyme vs. bridge (the keystone's own caution).** "Winding remembers in the α work" and "winding
    does temporal credit here" are the same WORD and possibly the same mathematics — but they are NOT
    the same OBJECT until a theorem relates the α-context winding to the credit-assignment integral.
@@ -162,13 +199,15 @@ must be **founded fresh** (frame-sector object, own theorem), not inherited from
 
 ## 7. Next steps (ordered)
 
-1. **Resolve §5** (the gating question) — in flight. It decides whether the α precedent transfers or
-   the SU(2) object must be founded fresh.
-2. **Write the relating theorem (caution 2):** does the free/nudge two-phase difference of the
+1. ✔ **§5 RESOLVED (2026-07-04):** the α precedent does NOT transfer (α value is U(1)/von-Mises,
+   a counter); the SU(2)/SO(3) object exists as validated physics-sector code (engineering head-start)
+   but must be founded fresh in the learning role + given its own bridge theorem (§5, §5.5).
+2. **Write the relating (bridge) theorem (caution 2):** does the free/nudge two-phase difference of the
    non-abelian holonomy equal the cross-block temporal gradient? This is the α-analogue of
-   FiniteTempEP; proving it is what turns the rhyme into a bridge. Likely a paper-level statement
-   first, toy-validated on the recurrent vehicle (where the carry ablation already isolated the
-   target signal).
+   FiniteTempEP; proving it is what turns the rhyme into a bridge. **Must pin the GAUGE (caution 1's
+   transferable lesson):** the holonomy's covariance has to be matched to the readout's dependence, or
+   it credits an invariant the loss can't see. Likely a paper-level statement first, toy-validated on
+   the recurrent vehicle (where the carry ablation already isolated the target signal).
 3. **Toy test on the vehicle:** the recurrent vehicle already produces winding phases and already has
    the carry as the isolated deficit — the cleanest possible testbed. Prediction to pre-register: a
    holonomy-difference temporal-credit term closes the carry gap (0.083 → toward 0) where the scalar
