@@ -220,6 +220,16 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
    skip-and-count on FAIL, anchor term passed in). Remaining EP theory (all NAMED, non-blocking): E1
    trajectory half (wire-don't-prove) · SA-convergence full proof · speed-limit ORD (needs Ṡ_sys estimator).
 
+0b. **FRONTIER OPENED by the verdict — the TOPOLOGICAL ELIGIBILITY TRACE** (`docs/TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md`,
+   ledger next-move #6, STATUS: PROPOSED): non-abelian (SU(2)/SO(3)) holonomy as the temporal-credit variable; conjecture
+   ΔHolonomy(free,nudge) = cross-block temporal gradient (the α-analogue of FiniteTempEP's ΔCorrelation = spatial gradient).
+   Gating Q RESOLVED — α precedent does NOT transfer (α value = U(1)/von-Mises COUNTER; the 0.3032 value is von-Mises, NOT
+   SO(3) — two-R₀ trap sprung); the non-abelian object exists as validated physics-sector CODE (LT-195 SU(2)+Wilson plaquette;
+   engine `--gauge-sector` off-by-default) = engineering head-start, theory green-field (Rung 3 OPEN). Wilson-closure OUTSIDE
+   scope (was frozen-weight compression) but the bridge theorem must PIN THE GAUGE (covariance matched to readout, or it credits
+   an invariant the loss can't see). First moves: gauge-pinned bridge theorem → toy test on the vehicle (carry gap as target)
+   → single-block control.
+
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,
 group law via determinism, joint continuity via Grönwall) and `kuramoto_converges_to_PLMs` is now
