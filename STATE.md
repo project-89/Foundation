@@ -273,6 +273,16 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
    remaining opens = L1 (stiffness identification) + L2 (dynamics/T-PD). ⚠ AGENT FLEET AT MONTHLY SPEND CAP
    (2026-07-05): v2 build + further waves deferred — audit done in-loop; resume fleet when budget resets or
    on a cheaper model at user's call.
+   **V2 VERDICT IN (2026-07-05, opus fleet + in-loop run — `EDGE_MEMORY_V2_VERDICT_2026-07-05.md`):**
+   **COLUMN A: MEMORY CONFIRMED** (frozen token; fresh seeds; bidirectionally-calibrated instrument): β=1.12/1.30/1.60
+   POWER-MARGINAL 3/3 — certified contiguous plateau; **THE DURABLE-VS-DIFFERENTIABLE TENSION IS NOT A LAW** — the QLRO
+   critical phase carries certified scale-free memory (the third kind: durable+smooth+long). v1's NULL = instrument
+   artifact, demonstrated end-to-end. **COLUMN B: JUMP-ELSEWHERE as frozen** — but the helicity leg is under-equilibrated
+   (negative Υ̃ cell, 2× scatter; pair-crossings in noise at g≈0.24) while the per-L universal-line crossings
+   β*(L)=1.080/1.098/1.117/1.209 march onto the lattice's own β_c≈1.12 with β·Υ̃(1.12)≈2/π — the Nelson–Kosterlitz
+   picture SUGGESTED at the true edge, awaiting a clean v3 helicity leg (hardened equilibration, ≥3 seeds). [H-STIFF]
+   propagated (paper.tex:773 + LT-187/LT-214, parent 3db25eb2); L1 scoped (~1% cold, `L1_STIFFNESS_SCOPING`). NEXT:
+   v3 helicity (the single remaining measurement for Column B) · L1/L2 theorem work · z=4 keystone · CI-on-remote.
 
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,
