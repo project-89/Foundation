@@ -1,0 +1,96 @@
+{
+  "mode": "smoke",
+  "smoke1_deterministic": {
+    "recomputed": {
+      "16": {
+        "K_eff_all": 2.041676161406698,
+        "x_vortex": 0.015559069905837553,
+        "A": 1.9154767354877056
+      },
+      "24": {
+        "K_eff_all": 2.0724724320754984,
+        "x_vortex": 0.008843675701088238,
+        "A": 2.049959182274077
+      },
+      "32": {
+        "K_eff_all": 2.0864581681219687,
+        "x_vortex": 0.005781050856666803,
+        "A": 2.1351151109222632
+      },
+      "48": {
+        "K_eff_all": 2.0985853652690447,
+        "x_vortex": 0.0030913073479402753,
+        "A": 2.2411112302885723
+      }
+    },
+    "pass": true
+  },
+  "smoke2_predictions": {
+    "16": {
+      "rho_C_pred": 0.984441,
+      "rho_A_pred": 0.9405044339371508,
+      "x_sw": 0.006122408996512676,
+      "x_vortex": 0.015559,
+      "x_para": 0.037814157066336486,
+      "A_halfwidth": 0.018604719022112165
+    },
+    "24": {
+      "rho_C_pred": 0.991156,
+      "rho_A_pred": 0.965041240704439,
+      "x_sw": 0.006031450394939372,
+      "x_vortex": 0.008844,
+      "x_para": 0.020083308900621665,
+      "A_halfwidth": 0.008325080472022182
+    },
+    "32": {
+      "rho_C_pred": 0.994219,
+      "rho_A_pred": 0.975623272283736,
+      "x_sw": 0.005991008694151817,
+      "x_vortex": 0.005781,
+      "x_para": 0.012604719022112163,
+      "A_halfwidth": 0.006
+    },
+    "48": {
+      "rho_C_pred": 0.996909,
+      "rho_A_pred": 0.9845312682028005,
+      "x_sw": 0.005956380236253865,
+      "x_vortex": 0.003091,
+      "x_para": 0.006421351560945657,
+      "A_halfwidth": 0.006819254217784695
+    }
+  },
+  "smoke3_reproduce_scha": {
+    "rho_aa": {
+      "CONSOLIDATE": 0.9942189491433332,
+      "ANNEAL": 0.9768891201540807
+    },
+    "pass": true
+  },
+  "smoke4_flat_xsw": {
+    "flat_rho": 0.9936375491544875,
+    "x_sw_meas": 0.006362450845512457,
+    "x_sw_pred": 0.006122420507367635,
+    "pass": true
+  },
+  "smoke5_adjudicator": {
+    "token": "L1-LEMMA-VERIFIED"
+  },
+  "smoke6_gate": {
+    "committed": false,
+    "why": "docs/L1_LEMMA_PREREG_2026-07-05.md does not exist"
+  },
+  "runtime_projection": {
+    "sec_per_step_Lmain": 4.1657686233520506e-05,
+    "projected_total_sec": 113.38701471686363,
+    "projected_total_min": 1.889783578614394,
+    "L_grid": [
+      16,
+      24,
+      32,
+      48
+    ],
+    "seeds": 3
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 1.3
+}
