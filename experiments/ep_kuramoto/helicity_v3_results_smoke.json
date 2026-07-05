@@ -1,0 +1,164 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "K_BKT_import_ROLE": "[UNIV-2/pi]/[RENORM-Upsilon] renormalized universal jump (NOT bare coupling)",
+    "JUMP_TARGET_2overpi": 0.6366197723675814,
+    "D_fixed": 1.0,
+    "DT": 0.01,
+    "helicity_L": [
+      32,
+      48,
+      64,
+      96
+    ],
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "beta_grid": [
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.08,
+      1.1,
+      1.12,
+      1.14,
+      1.16,
+      1.18,
+      1.2,
+      1.25,
+      1.35,
+      1.5
+    ],
+    "K_deep_order": 4.0,
+    "n_anneal_order": 15000,
+    "n_burn_min": 20000,
+    "n_burn_max": 60000,
+    "burn_block": 2000,
+    "r_plateau_abs": 0.01,
+    "r_plateau_win": 4,
+    "censor_rule": "NOT(ups_stationary AND non_negative); r-plateau only sizes the burn",
+    "n_samples": 3000,
+    "sample_every": 10,
+    "ups_stat_tol": 0.1,
+    "r_stat_tol": 0.03,
+    "ups_neg_floor": 0.05,
+    "beta_c_lattice_import": 1.12,
+    "beta_c_tol": 0.06,
+    "leg_agree_tol": 0.05,
+    "jump_g_tol": 0.05,
+    "jump_g_slack": 0.06,
+    "wm_spread_tol": 0.04,
+    "sane_c": [
+      -1.0,
+      40.0
+    ],
+    "min_seeds_per_cell": 2,
+    "min_usable_L": 3,
+    "imported_from": "edge_memory_v2.py (FROZEN): lattice_neighbors,x_bonds,grad_H_bonds,bond_energy,run_helicity_cell,_interp_cross,K_BKT,D_FIXED,DT,BETA_BKT_LATTICE_REF",
+    "estimator": "K-reduced Upsilon_tilde = e1 - beta*Var(I_x)/N  (identical to edge_memory_v2.py:583-587)"
+  },
+  "estimator_identity": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "small_L_sanity": {
+    "points": {
+      "0.50": {
+        "beta_upsilon": 0.023202958857258177,
+        "upsilon_tilde": 0.046405917714516354,
+        "r": 0.07999802001361402
+      },
+      "1.00": {
+        "beta_upsilon": 0.26322299062405907,
+        "upsilon_tilde": 0.26322299062405907,
+        "r": 0.42698001320736867
+      },
+      "1.60": {
+        "beta_upsilon": 1.2819741425261457,
+        "upsilon_tilde": 0.801233839078841,
+        "r": 0.7962463966547564
+      }
+    },
+    "pass": true
+  },
+  "stationarity_gate": {
+    "under_burned": {
+      "L": 64,
+      "beta": 1.05,
+      "seed": 101,
+      "N": 4096,
+      "upsilon_tilde": -0.23376917716393253,
+      "beta_upsilon": -0.24545763602212917,
+      "upsilon_first": 0.34676906434174964,
+      "upsilon_second": 0.4080940791845321,
+      "ups_drift": 0.061325014842782466,
+      "r_mean": 0.16698590949877806,
+      "r_first": 0.14228377339001388,
+      "r_second": 0.19168804560754224,
+      "r_drift": 0.049404272217528356,
+      "n_burned": 2000,
+      "r_plateaued": false,
+      "ups_stationary": true,
+      "r_sampling_stationary": false,
+      "non_negative": false,
+      "censored": true,
+      "ordered_start": false,
+      "e1": 0.6669168397906162,
+      "varI_over_N": 0.8577962066233797
+    },
+    "ordered_start_fixed": {
+      "L": 64,
+      "beta": 1.05,
+      "seed": 101,
+      "N": 4096,
+      "upsilon_tilde": 0.5319953253799163,
+      "beta_upsilon": 0.5585950916489122,
+      "upsilon_first": 0.4913639050881867,
+      "upsilon_second": 0.5733309338269081,
+      "ups_drift": 0.08196702873872141,
+      "r_mean": 0.5110011264330064,
+      "r_first": 0.5044233995333438,
+      "r_second": 0.5175788533326691,
+      "r_drift": 0.013155453799325256,
+      "n_burned": 18000,
+      "r_plateaued": true,
+      "ups_stationary": true,
+      "r_sampling_stationary": true,
+      "non_negative": true,
+      "censored": false,
+      "ordered_start": true,
+      "e1": 0.6848593743359412,
+      "varI_over_N": 0.14558480852954758
+    },
+    "pass": true
+  },
+  "adjudicator_wiring": {
+    "token": "JUMP-AT-EDGE-CONFIRMED",
+    "beta_c_WM": 1.12,
+    "beta_star_inf": 1.1076955045839174,
+    "wm_c_star": 6.0,
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_site_step": 3.725290298461914e-08,
+    "steps_per_cell_worst": 105000,
+    "steps_per_cell_typ": 85000,
+    "sum_L2": 16640,
+    "cells_total": 168,
+    "projected_sec_worst": 2733.7074279785156,
+    "projected_min_worst": 45.561790466308594,
+    "projected_min_typ": 36.88335418701172,
+    "budget_min": 90.0,
+    "under_budget": true
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/HELICITY_V3_PREREG_2026-07-05.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/HELICITY_V3_PREREG_2026-07-05.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 12.7
+}

@@ -1,0 +1,105 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "DT": 0.01,
+    "r_star_IMPORTED": 5.905,
+    "K_BKT_ROLE": "NK universal jump (renormalized, NOT bare)",
+    "K_BKT": 0.6366197723675814,
+    "K_eq_uncon_IMPORTED": 2.112,
+    "K_bulk_IMPORTED": 1.6211389382774044,
+    "survive_thresh": 0.1,
+    "arm_D": {
+      "CONSOLIDATE": 0.0,
+      "ANNEAL": 0.05,
+      "NOISE": 1.5
+    },
+    "control_beta": 0.6366197723675814,
+    "control_D": 1.0,
+    "L_main": 32,
+    "L_fss": [
+      16,
+      24,
+      32
+    ],
+    "vav_frac": 0.25,
+    "core_ring": 2,
+    "n_kfp_iters": 60,
+    "n_meas_burn": 4000,
+    "n_meas_samples": 12000,
+    "meas_sample_every": 5,
+    "seeds": [
+      201,
+      202,
+      203
+    ],
+    "n_ctrl_anneal": 25000,
+    "n_ctrl_burn": 25000,
+    "n_ctrl_samples": 12000,
+    "TOL_COLD": 0.02,
+    "NOISE_BREAK_MAX": 0.85,
+    "NOISE_BANDSEL_MIN": 0.95,
+    "CONTROL_RENORM_MAX": 0.8,
+    "STATION_DRIFT_MAX": 0.05,
+    "three_objects": "[BARE-K] frozen field | [EFF-K_eff] mean surviving | [RENORM-Y] measured Upsilon/D",
+    "tokens": "H-STIFF-VERIFIED-COLD | H-STIFF-VIOLATED | UNRESOLVED"
+  },
+  "smoke1_R0": {
+    "R0_2overpi": 0.303202461669737,
+    "monotone_lt1": true,
+    "pass": true
+  },
+  "smoke2_clr_fp": {
+    "K_star_cos1": 2.112050373807051,
+    "expect": 2.112,
+    "pass": true
+  },
+  "smoke3_construction": {
+    "winding_ok": true,
+    "wind_p_after": 1.0000000000000002,
+    "wind_m_after": -1.0000000000000002,
+    "bareK_mean_all": 1.9199812262894977,
+    "bareK_std_all": 0.4634782388473298,
+    "alive_frac": 0.953125,
+    "eff_keff": 2.014406505148626,
+    "core_keff": 1.8474233108301579,
+    "pass": true
+  },
+  "smoke4_equivalence": {
+    "v2_scalar_KR": 0.728487184807841,
+    "perbond_KR": 0.7284871848078399,
+    "abs_diff": 1.1102230246251565e-15,
+    "pass": true
+  },
+  "smoke5_arms": {
+    "arm_rhos": {
+      "CONSOLIDATE": 0.9821774984607508,
+      "ANNEAL": 0.9442697944602442,
+      "NOISE": 0.6875832700732598
+    },
+    "control_rho": 0.057283609210184605,
+    "pass": true
+  },
+  "smoke6_adjudicator": {
+    "token": "H-STIFF-VIOLATED",
+    "noise_regime": "LOCAL-THERMALIZED (NOISE dresses the local bonds; naive prediction)",
+    "pass": true
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/L1_DIRECT_CHECK_PREREG_2026-07-05.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/L1_DIRECT_CHECK_PREREG_2026-07-05.md"
+  },
+  "runtime_projection": {
+    "sec_per_step_Lmain": 4.100600878397624e-05,
+    "projected_total_sec": 34.04682777573665,
+    "projected_total_min": 0.5674471295956108,
+    "seeds": 3,
+    "L_grid": [
+      16,
+      24,
+      32
+    ]
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 0.9
+}
