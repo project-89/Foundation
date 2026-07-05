@@ -83,6 +83,7 @@ import Foundation.Rung0_Substrate.R0Monotone
 import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung0_Substrate.EntropySpectrum
 import Foundation.Rung0_Substrate.CLR
+import Foundation.Rung0_Substrate.VortexMarginality
 
 namespace Foundation.Rung0
 open Foundation.Meta Foundation.Bessel
@@ -296,6 +297,148 @@ theorem scha_fixed_point_exists {c : ℝ} (hc : 2 < c) : ∃ K, 0 < K ∧ K = c 
   linarith [hgK0]
 
 /-! ##########################################################################################
+    PART 3 — SCHA UNIQUENESS (single-valued dressed coupling), reduced to the sharp
+    susceptibility-gap inequality; carried as an explicit hypothesis.
+    ##########################################################################################
+
+The CLR dressed coupling is single-valued iff the self-consistency `K = c·R₀(K)` has AT MOST one
+positive root, i.e. iff `K ↦ R₀(K)/K` is injective. The certified derivative
+`R₀′ = 1 − R₀² − R₀/K` (`hasDerivAt_R0`) gives
+
+    d/dK (R₀(K)/K) = (K·R₀′(K) − R₀(K)) / K²  =  (K(1 − R₀²) − 2R₀) / K²,
+
+so `R₀/K` is strictly DECREASING on `(0,∞)` exactly when the **sharp susceptibility-gap inequality**
+
+    [SCHA-SHARP]   K·(1 − R₀(K)²) < 2·R₀(K)     for all K > 0
+
+holds. This is a genuine sharp special-function fact — equivalently the modified-Bessel Turán
+inequality `I₁(K)² > I₀(K)·I₂(K)` (its `E[cos 2θ] < E[cos θ]²` form under the von Mises measure),
+equivalently that `R₀(K)/K` has its supremum `1/2` at the boundary `K → 0⁺` and strictly decreases
+thereafter. It is LT-61 Thm 3 (the abelian/S¹ contrast: `g_{S¹}(K)=R₀(K)/K ↓`, boundary max `1/2`)
+and is numerically certified (`certs/bessel_ratios/bessel_ratios_cert.py` point 7; the gap goes as
+`K³/8 + O(K⁵)` near 0 — smallest but strictly positive there — rising to `1` as `K → ∞`).
+
+It does NOT reduce to the certified lower bound (`R0_deriv_pos`/`R0_lt_one` give only
+`R₀ < K(1−R₀²)` and `R₀ < 1`), nor to any pointwise/moment inequality (it is tight at BOTH
+endpoints `K→0` and `K→∞`), so it stays HONESTLY CARRIED here as the named hypothesis `hsharp`;
+what is landed is the RIGOROUS REDUCTION — uniqueness / single-valuedness modulo exactly this one
+inequality. -/
+
+/-- **`R₀(K)/K` is strictly decreasing on `(0,∞)`** — GIVEN the sharp susceptibility-gap inequality
+`hsharp : ∀ K>0, K(1−R₀²) < 2R₀` ([SCHA-SHARP] / LT-61 Thm 3, carried; numerically certified). The
+derivative is `(K(1−R₀²) − 2R₀)/K² < 0` (via the certified `hasDerivAt_R0`), so
+`strictAntiOn_of_deriv_neg` on the convex ray `(0,∞)` gives strict antitonicity — the CLR dressed
+coupling dial `R₀/K` is invertible, hence the self-consistent coupling is single-valued. -/
+theorem R0_div_id_strictAntiOn
+    (hsharp : ∀ K : ℝ, 0 < K → K * (1 - R0 K ^ 2) < 2 * R0 K) :
+    StrictAntiOn (fun K => R0 K / K) (Set.Ioi (0:ℝ)) := by
+  have hcontOn : ContinuousOn (fun K => R0 K / K) (Set.Ioi (0:ℝ)) :=
+    continuous_R0.continuousOn.div continuous_id'.continuousOn
+      (fun x hx => (show (0:ℝ) < x from hx).ne')
+  refine strictAntiOn_of_deriv_neg (convex_Ioi 0) hcontOn (fun x hx => ?_)
+  rw [interior_Ioi] at hx
+  have hxpos : (0:ℝ) < x := hx
+  have hxne : x ≠ 0 := hxpos.ne'
+  have hHD : HasDerivAt (fun K => R0 K / K) ((x * (1 - R0 x ^ 2) - 2 * R0 x) / x ^ 2) x := by
+    have h := (hasDerivAt_R0 x hxne).div (hasDerivAt_id' x) hxne
+    convert h using 1
+    field_simp
+    ring
+  rw [hHD.deriv]
+  apply div_neg_of_neg_of_pos
+  · linarith [hsharp x hxpos]
+  · exact pow_pos hxpos 2
+
+/-- **At most one positive self-consistent coupling** — GIVEN [SCHA-SHARP] (`hsharp`, carried). Any
+two positive fixed points `K₁ = c·R₀(K₁)`, `K₂ = c·R₀(K₂)` of the CLR self-consistency coincide:
+both give `R₀(Kᵢ)/Kᵢ = 1/c`, and `R₀/K` is injective by `R0_div_id_strictAntiOn`. -/
+theorem scha_fixed_point_unique
+    (hsharp : ∀ K : ℝ, 0 < K → K * (1 - R0 K ^ 2) < 2 * R0 K)
+    {c : ℝ} (hc : 2 < c)
+    {K1 K2 : ℝ} (h1pos : 0 < K1) (h1 : K1 = c * R0 K1)
+    (h2pos : 0 < K2) (h2 : K2 = c * R0 K2) : K1 = K2 := by
+  have hc0 : (0:ℝ) < c := by linarith
+  have hval : ∀ {K : ℝ}, 0 < K → K = c * R0 K → R0 K / K = 1 / c := by
+    intro K hKpos hK
+    have hmul : R0 K * c = K := by rw [mul_comm]; exact hK.symm
+    have hR0 : R0 K = K / c := eq_div_of_mul_eq hc0.ne' hmul
+    rw [hR0]; field_simp
+  have e1 : R0 K1 / K1 = 1 / c := hval h1pos h1
+  have e2 : R0 K2 / K2 = 1 / c := hval h2pos h2
+  have heq : (fun K => R0 K / K) K1 = (fun K => R0 K / K) K2 := by
+    show R0 K1 / K1 = R0 K2 / K2; rw [e1, e2]
+  exact (R0_div_id_strictAntiOn hsharp).injOn h1pos h2pos heq
+
+/-- **The CLR dressed coupling is WELL-DEFINED (single-valued)** — GIVEN [SCHA-SHARP] (`hsharp`,
+carried; LT-61 Thm 3, numerically certified). For `c = (r/2)cos(Δφ) > 2` there is a UNIQUE positive
+self-consistent coupling `K* = c·R₀(K*)`. Existence is `scha_fixed_point_exists` (unconditional);
+uniqueness is `scha_fixed_point_unique` (`R₀/K` strictly antitone ⇒ the dial `R₀/K = 1/c` has one
+preimage). This makes the CLR fixed-point coupling a single-valued function of `c` on `c > 2`. -/
+theorem scha_fixed_point_existsUnique
+    (hsharp : ∀ K : ℝ, 0 < K → K * (1 - R0 K ^ 2) < 2 * R0 K)
+    {c : ℝ} (hc : 2 < c) : ∃! K, 0 < K ∧ K = c * R0 K := by
+  obtain ⟨K0, hK0pos, hK0fix⟩ := scha_fixed_point_exists hc
+  refine ⟨K0, ⟨hK0pos, hK0fix⟩, ?_⟩
+  rintro K ⟨hKpos, hKfix⟩
+  exact scha_fixed_point_unique hsharp hc hKpos hKfix hK0pos hK0fix
+
+/-! ##########################################################################################
+    PART 4 — the MULTI-DIM (DECOUPLED) reduced ascent, and the composed converge-and-pin.
+    ##########################################################################################
+
+The DECOUPLED (product) case of the reduced L2: each coordinate `Kᵢ` runs its own saturated ascent
+against its own wall `wᵢ`, with NO cross-coupling. The product trajectory converges to the product
+wall coordinatewise. HONEST: this is the decoupled case (rides the 1-D theorem componentwise via
+`tendsto_pi_nhds`); the COUPLED N-body T-PD flow (where the drive on `Kᵢ` depends on the whole
+vector) is NOT this and stays CARRIED FRONTIER (`RG_BRIDGE_IDENTITY_2026-07-05.md`). -/
+
+/-- **Multi-dim DECOUPLED reduced L2: the product ascent converges to the product wall.** If each
+coordinate `Kᵢ : ℝ → ℝ` is a projected/saturated ascent against its own wall `wᵢ` with
+interior-fixed-point-free drive `vᵢ` (the hypotheses of `saturated_ascent_tendsto_wall`, held
+COORDINATEWISE — no cross-coupling), then the product flow `t ↦ (i ↦ Kᵢ t)` converges to the product
+wall `(i ↦ wᵢ)` in the product topology. Proof: `tendsto_pi_nhds` reduces convergence to the
+componentwise 1-D theorem. HONEST: the DECOUPLED case only; the coupled T-PD flow is CARRIED. -/
+theorem product_saturated_ascent_tendsto_wall {ι : Type*}
+    (v : ι → ℝ → ℝ) (K : ι → ℝ → ℝ) (w : ι → ℝ)
+    (hmono : ∀ i, Monotone (K i))
+    (hbdd : ∀ i, ∀ t, K i t ≤ w i)
+    (hstart : ∀ i, K i 0 < w i)
+    (hcont : ∀ i, ContinuousOn (v i) (Set.Icc (K i 0) (w i)))
+    (hpos : ∀ i, ∀ x ∈ Set.Ico (K i 0) (w i), 0 < v i x)
+    (hode : ∀ i, ∀ t, 0 ≤ t → K i t < w i → HasDerivAt (K i) (v i (K i t)) t) :
+    Filter.Tendsto (fun t => fun i => K i t) Filter.atTop (𝓝 (fun i => w i)) := by
+  rw [tendsto_pi_nhds]
+  intro i
+  exact saturated_ascent_tendsto_wall (v i) (K i) (w i)
+    (hmono i) (hbdd i) (hstart i) (hcont i) (hpos i) (hode i)
+
+/-- **The reduced L2 chain, seamless: converges to the wall AND is pinned there with `μ > 0`.**
+Composes `saturated_ascent_tendsto_wall` (DYNAMICS: `K(t) → w`) with `edge_law_pinned` (STATICS: the
+active-constraint KKT multiplier at `w`). The link `hlink : deriv f w = − v w` says the ascent drive
+IS the downhill objective's negative gradient (gradient ascent on `−f`), and `hg' : deriv g w = 1`
+that the saturation constraint `g(K)=K−w` has unit outward slope. Then the static multiplier equals
+the DYNAMICAL drive at the wall: `μ = v w = − deriv f w > 0`. One composed statement tying the L2
+dynamics to the Edge-Law statics (the nonvanishing-gradient hypothesis `hf'` is the repel cert
+`V′(K_BKT) = −0.1192·η ≠ 0`). -/
+theorem reduced_l2_converges_and_pinned
+    (v K f g : ℝ → ℝ) (w : ℝ)
+    (hmono : Monotone K) (hbdd : ∀ t, K t ≤ w) (hstart : K 0 < w)
+    (hcont : ContinuousOn v (Set.Icc (K 0) w))
+    (hpos : ∀ x ∈ Set.Ico (K 0) w, 0 < v x)
+    (hode : ∀ t, 0 ≤ t → K t < w → HasDerivAt K (v (K t)) t)
+    (hf : DifferentiableAt ℝ f w) (hg : DifferentiableAt ℝ g w)
+    (hmin : IsLocalMinOn f {K | g K ≤ 0} w) (hfeas : g w ≤ 0)
+    (hcq : g w = 0 → deriv g w ≠ 0) (hf' : deriv f w ≠ 0)
+    (hlink : deriv f w = - v w) (hg' : deriv g w = 1) :
+    Filter.Tendsto K Filter.atTop (𝓝 w) ∧
+      g w = 0 ∧ ∃ μ : ℝ, 0 < μ ∧ μ = v w ∧ deriv f w + μ * deriv g w = 0 := by
+  refine ⟨saturated_ascent_tendsto_wall v K w hmono hbdd hstart hcont hpos hode, ?_⟩
+  obtain ⟨hg0, μ, hμpos, hstat⟩ := edge_law_pinned f g w hf hg hmin hfeas hcq hf'
+  have hμv : μ = v w := by
+    have h := hstat; rw [hlink, hg'] at h; linarith
+  exact ⟨hg0, μ, hμpos, hμv, hstat⟩
+
+/-! ##########################################################################################
     Node records (unforgeable DAG entries) — 4 new nodes.
     ########################################################################################## -/
 
@@ -322,5 +465,29 @@ def node_R0_lt_one : NodeMeta :=
   { decl := ``R0_lt_one, rung := 0, kind := .proven,
     title := "coherence bounded: R₀(K) < 1 for every K (I₁ < I₀ via ∫₀^π e^{K cosθ}(1−cosθ) dθ > 0, cos θ<1 strictly on (0,π)) — the order parameter never saturates at finite coupling; the 'eventual negativity' ingredient g(c)=c·R₀(c)−c<0 of the SCHA fixed point",
     paper := "supporting fact for scha_fixed_point_exists; von Mises order parameter R₀=I₁/I₀ (Bessel.lean)" }
+
+/-- `R₀(K)/K` strictly antitone on (0,∞) — the invertible dressed-coupling dial (modulo [SCHA-SHARP]). -/
+def node_R0_div_id_strictAntiOn : NodeMeta :=
+  { decl := ``R0_div_id_strictAntiOn, rung := 0, kind := .proven,
+    title := "R₀(K)/K STRICTLY ANTITONE on (0,∞) — GIVEN the sharp susceptibility-gap inequality [SCHA-SHARP] K(1−R₀²)<2R₀ (carried hypothesis hsharp; = the modified-Bessel Turán inequality I₁²>I₀·I₂, = R₀/K boundary-max 1/2 strictly decreasing, LT-61 Thm 3, numerically certified certs/bessel_ratios point 7; gap ~K³/8 near 0, →1 at ∞, tight at BOTH ends so NOT reducible to R0_deriv_pos's lower bound R₀<K(1−R₀²) nor any moment inequality). Proof: d/dK(R₀/K)=(K(1−R₀²)−2R₀)/K²<0 via certified hasDerivAt_R0 + strictAntiOn_of_deriv_neg. The dressed-coupling dial R₀/K=1/c is invertible ⇒ single-valued fixed point",
+    paper := "carried: [SCHA-SHARP] = LT-61 Thm 3 (abelian/S¹ g(K)=R₀/K ↓, boundary max 1/2); certs/bessel_ratios/bessel_ratios_cert.py point 7; rides hasDerivAt_R0 (BesselDeriv) + continuous_R0 (EntropySpectrum)" }
+
+/-- The CLR dressed coupling is single-valued: unique positive SCHA fixed point (modulo [SCHA-SHARP]). -/
+def node_scha_fixed_point_existsUnique : NodeMeta :=
+  { decl := ``scha_fixed_point_existsUnique, rung := 0, kind := .proven,
+    title := "CLR dressed coupling WELL-DEFINED (single-valued): for c=(r/2)cos>2 there is a UNIQUE positive K*=c·R₀(K*) — existence unconditional (scha_fixed_point_exists), uniqueness GIVEN [SCHA-SHARP] (hsharp: K(1−R₀²)<2R₀ ∀K>0, carried; R₀/K strictly antitone ⇒ the dial R₀/K=1/c has one preimage, R0_div_id_strictAntiOn.injOn). RIGOROUS REDUCTION: single-valuedness modulo exactly the one sharp Turán/LT-61-Thm-3 inequality (numerically certified), which stays HONESTLY CARRIED — it is tight at both K→0 and K→∞ and does not reduce to the certified lower bound",
+    paper := "existence: scha_fixed_point_exists; uniqueness carried on [SCHA-SHARP]=LT-61 Thm 3 (certs/bessel_ratios point 7); makes K* a single-valued function of c on c>2" }
+
+/-- Multi-dim DECOUPLED reduced L2: the product ascent converges to the product wall (coupled CARRIED). -/
+def node_product_saturated_ascent_tendsto_wall : NodeMeta :=
+  { decl := ``product_saturated_ascent_tendsto_wall, rung := 0, kind := .proven,
+    title := "multi-dim DECOUPLED reduced L2: coordinatewise saturated ascents (each Kᵢ monotone, wall-bounded, drive vᵢ>0 on [Kᵢ0,wᵢ), no cross-coupling) ⇒ the product flow t↦(i↦Kᵢ t) → the product wall (i↦wᵢ) in the product topology (tendsto_pi_nhds reduces to the componentwise 1-D saturated_ascent_tendsto_wall). HONEST: the DECOUPLED/product case ONLY; the coupled N-body T-PD flow (drive on Kᵢ depends on the whole vector) is NOT this and stays CARRIED FRONTIER",
+    paper := "foundation/docs/RG_BRIDGE_IDENTITY_2026-07-05.md (L2/T-PD scoping — coupled case CARRIED); rides saturated_ascent_tendsto_wall componentwise via mathlib tendsto_pi_nhds" }
+
+/-- Composed reduced L2: converges to the wall AND pinned there with μ = v(w) = −f′(w) > 0. -/
+def node_reduced_l2_converges_and_pinned : NodeMeta :=
+  { decl := ``reduced_l2_converges_and_pinned, rung := 0, kind := .proven,
+    title := "reduced L2 SEAMLESS (dynamics+statics in one statement): under the saturated-ascent hypotheses PLUS the Edge-Law/KKT hypotheses at the wall w, with the link deriv f w = −v w (drive = downhill objective's negative gradient) and deriv g w = 1 (unit outward constraint slope): K(t)→w AND the constraint is active (g w=0) with the KKT multiplier equal to the DYNAMICAL drive at the wall, μ = v w = −deriv f w > 0. Composes saturated_ascent_tendsto_wall (dynamics) with edge_law_pinned (statics); the nonvanishing-gradient hf' is the repel cert V′(K_BKT)=−0.1192·η≠0",
+    paper := "foundation/docs/L2_PRECHECK_2026-07-05.md; EDGE_LAW_PINNING_2026-07-04.md §2,4,7; composes saturated_ascent_tendsto_wall + VortexMarginality.edge_law_pinned; certs/clr_repulsion/repel_cert.py" }
 
 end Foundation.Rung0
