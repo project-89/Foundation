@@ -13,6 +13,7 @@ import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung0_Substrate.BandEdge
+import Foundation.Rung0_Substrate.VortexMarginality
 import Foundation.Rung0_Substrate.Ascent
 import Foundation.Rung0_Substrate.LaSalle
 import Foundation.Rung0_Substrate.GibbsEntropy

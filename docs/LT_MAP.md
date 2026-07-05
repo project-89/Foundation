@@ -4,9 +4,10 @@
 *`Summary` = the registry's own title + first key-claim/note (faithful, not re-summarized).*
 *`claim_label` is the REGISTRY's label — several overclaim vs honest status (see `docs/LT_1_20_REVIEW.md`).*
 
-**189 entries** · migrated to `foundation/`: **14** (✓ full / ◐ partial) · refuted: **1**.
-*(Status column refreshed 2026-06-24 against the 55-node registry — R₀-value / ascent-law / Kuramoto-Flow
-arcs + the LT-18/15/57 migration-loop nodes.)*
+**189 entries** · migrated to `foundation/`: **15** (✓ full / ◐ partial) · refuted: **1**.
+*(Status column refreshed 2026-07-05 against the 81-node registry — adds the free-energy/EP theorem layer
+(FiniteTempEP · KKT · ChannelCapacity · GroundedLaplacian) + the Edge-Law statics (BandEdge) + the EP-vehicle
+and edge-memory VERDICTS. Prior refresh 2026-06-24: R₀-value / ascent-law / Kuramoto-Flow + LT-18/15/57.)*
 
 Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrated · **✗** refuted/recorded · **—** not yet migrated.
 
@@ -15,12 +16,13 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | LT | | Foundation status |
 |---|---|---|
 | **LT-01** | ◐ | capital ALGEBRA proven (Capital.lean); the ascent law itself now genuinely proven for the gradient-flow regime (see LT-02) — canon Thm 7.1 found CIRCULAR, replaced |
-| **LT-02** | ◐ | pure-math core proven, UNCONDITIONAL: gradient-flow descent (Ascent.lean) + LaSalle attractor (LaSalle.lean) + Kuramoto energy/gradient (Kuramoto.lean) + global Flow → `kuramoto_converges_to_PLMs` (KuramotoFlow*.lean); driven/amplitude-conditional dynamics carried |
+| **LT-02** | ◐ | pure-math core proven, UNCONDITIONAL: gradient-flow descent (Ascent.lean) + LaSalle attractor (LaSalle.lean) + Kuramoto energy/gradient (Kuramoto.lean) + global Flow → `kuramoto_converges_to_PLMs` (KuramotoFlow*.lean); driven/amplitude-conditional dynamics carried. **+2026-07-05: E1 STATE-half (GroundedLaplacian.lean) — clamped Kuramoto Hessian = grounded weighted Laplacian, PD under coherent weights (`grounded_quadform_posDef`, `kuramoto_coherent_critical_strict`); τ*-coherence IS the O(E) PD certificate. Trajectory half (REACHING a coherent min) OPEN by name [KERNEL / open].** |
 | **LT-15** | ◐ | fingerprint kernel proven (ModeMap.lean): Thm 3.3 Lipschitz + Cor 8.2/8.3 invariances; Thm 3.2 = named WEYL GAP (mathlib lacks Weyl/Courant–Fischer); M_m parts ride LT-14 |
 | **LT-18** | ◐ | finite-ensemble Gibbs core proven (GibbsEntropy.lean): fluctuation identity d⟨u⟩/dβ=Var, Var≥0, dS_G/dβ=−β·Var≤0; continuum T^N + §6 + §7 KL carried |
-| **LT-21** | ◐ | CLR bulk gradient-flow proven (CLR.lean); score-identity form not |
+| **LT-21** | ◐ | CLR bulk gradient-flow proven (CLR.lean); score-identity form not. **+2026-07-05: FiniteTempEP.lean — "gradient descent via entropy and free energy" is a KERNEL theorem (`∂_K⟨L⟩_free = −∂_λ\|₀⟨∂_K u⟩_nudged`; covariance face = LT-21 score identity with task cost) [KERNEL]** |
 | **LT-57** | ◐ | dictionary core proven (EntropySpectrum.lean): m=−log C (Thm 3.1), C=e^{−m}, χ=1−C²−C/β, ZPE=∫₀^β(1−C), I₁>0; Iₙ recursion / full bijection / Third-Law limits carried |
 | **LT-60** | ✓ | von Mises R₀=I₁/I₀ + d/dK log I₀=R₀ proven (Bessel.lean) + kernel VALUE bound R₀(2/π)∈(0.3031,0.3033) (R0Interval.lean) |
+| **LT-64** | ◐ | **2026-07-05: information-face core proven (ChannelCapacity.lean) — `C = −log I₀+βR₀ = log2π−S_vM = zpe−β(1−R₀)`; `dC/dβ = βχ>0` [KERNEL] (kernel-REFUTES LT-78 Cor 9.2); at the CLR fixed point V/η = capacity − cost. Registry LT-64 also carries a 7/7-drift + wrong-asymptote erratum (2026-06-24 Shannon survey)** |
 | **LT-80** | ✓ | Clifford {σx,σy}=0 g=2 root proven (Dirac.lean) |
 | **LT-82** | ◐ | diamond simplex geometry proven (Diamond.lean) + z≥4 floor & tetrahedron-spans (BravaisBound.lean); dynamical emergence NOT (keystone) |
 | **LT-85** | ◐ | z≥d+1 Bravais floor + tightness (BravaisBound.lean) + codim-2 point/line/surface ladder (CodimTwo.lean) + simplex equiangularity (Simplex.lean); dynamical d-selection not |
@@ -28,7 +30,25 @@ Migration legend: **✓** Lean-proven in foundation/ · **◐** partially migrat
 | **LT-106** | ◐ | α skeleton 1/R₀⁴∈(118.1,118.6) kernel bound (R0Interval.lean `inv_R0_pow4_skeleton`) |
 | **LT-174** | ◐ | Fiedler Σ S=0 budget-neutrality proven (Fiedler.lean) |
 | **LT-187** | ◐ | α read-out 137.032 numeric cert (certs/alpha_readout, wired into ci/check.sh); the measured 137.036 needs the open VP coefficient |
-| **LT-214** | ✗ | REFUTED (single-λ self-tuning); downgraded in registry + certs |
+| **LT-214** | ✗ | REFUTED (single-λ self-tuning); downgraded in registry + certs. **+2026-07-05: the pinning STATICS re-derived kernel-side as the EDGE LAW (BandEdge.lean `band_edge_is_KBKT`/`band_edge_D_high` — hot edge R₀(K/D)=τ* ⟺ β=2/π [KERNEL]; KKT.lean `kkt_stationarity_1d`/`gibbs_kkt_stationarity` [KERNEL]; repel cert +0.1192≠0 [CERT] ⇒ BOUNDARY optimum μ=+0.1192η>0). CONDITIONAL/DERIVED statics (dynamics half T-PD open); 2/π stays IMPORTED; carries [H-STIFF]. Docs: EDGE_LAW_PINNING_2026-07-04.md** |
+
+## Week of 2026-07-04/05 — kernel nodes + VERDICTS (not LT-indexed; one-line honest tiers)
+
+| item | tier | one-line status |
+|---|---|---|
+| **BandEdge.lean** | KERNEL | hot-edge identity `R₀(K/D)=τ* ⟺ K/D=2/π` + `D_high=πK/2` via R₀ injectivity; `tau_star_coherent_pos` gives cos>0 (the PD-sign for GroundedLaplacian). #print axioms = blessed three. |
+| **KKT.lean** | KERNEL | 1-D inequality-KKT w/ complementary slackness (`kkt_stationarity_1d`) + Gibbs instantiation (`gibbs_kkt_stationarity`, score-identity form). Inequality-KKT verified ABSENT from mathlib → upstream item. |
+| **FiniteTempEP.lean** | KERNEL | Gap-2 CLOSED: `∂_K⟨L⟩_free = −∂_λ\|₀⟨∂_K u⟩_nudged` — "gradient descent via entropy and free energy" is a kernel theorem; covariance face = LT-21 score identity + task cost. |
+| **ChannelCapacity.lean** | KERNEL | information face `C=−log I₀+βR₀`; `dC/dβ=βχ>0` (refutes LT-78 Cor 9.2); V/η = capacity − cost at the CLR fixed point. |
+| **GroundedLaplacian.lean** | KERNEL / open | E1 STATE-half: clamped Kuramoto Hessian PD under coherent weights (`grounded_quadform_posDef`); τ*-coherence = O(E) PD cert. Trajectory half OPEN. |
+| **Edge Law statics** | DERIVED (conditional) | composition of the three above → operating point is a BOUNDARY optimum on the BKT line, μ>0; `paper.tex:763` is the same law. Dynamics half (T-PD convergence) FRONTIER. `EDGE_LAW_PINNING_2026-07-04.md`. |
+| **EP-vehicle verdict** | EMPIRICAL (prereg NEGATIVE) | BRANCH 4: EP UNDERPERFORMS on the recurrent vehicle (held-out 0.637 < BPTT-oracle 0.720 ≫ zo 0.205); equilibrium theorem CONFIRMED (cos(ĝ_EP,implicit)=1.0), deficit CARRY-LOCALIZED to backprop-through-time. `EP_VEHICLE_VERDICT_2026-07-04.md`. |
+| **Stochastic-estimator cert** | PROVEN-PAPER + cert | LSI→mixing→certified thermal-average estimator (9/9 PASS); FINDING: LT-18 §7.3 LSI constant FALSE globally (repaired local Bakry-Émery). `STOCHASTIC_ESTIMATOR_CERT_2026-07-04.md`, `certs/langevin_estimator`. |
+| **Harmonic-sector nulls** | EMPIRICAL (NULL) | ω-restored vehicle NULL-by-CHAOS on generic/spin-glass coupling; basin-credit-T NULL; harmonic memory does NOT form on generic coupling. Critical-regime limit cycles OPEN. `HARMONIC_SECTOR_FRONTIER_2026-07-04.md`. |
+| **Bridge test** | EMPIRICAL (REFUTED-w-redirect) | cross-block gradient IS the adjoint = BACKPROP (cos=1.0); no-backprop conjecture refuted; real carry memory = discrete basin flip (π₀), not smooth π₁ holonomy. `BRIDGE_TEST_2026-07-04.md` / `TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md`. |
+| **Edge-memory Column A** | EMPIRICAL (CONFIRMED, v2) | v2 pre-registered: algebraic memory in a marginal critical (QLRO) phase on the 2D-XY reference; instrument bidirectionally calibrated; v1 NULL was instrument artifact; the durable-vs-differentiable tension is NOT a law. `EDGE_MEMORY_V2_VERDICT_2026-07-05.md`. |
+| **Edge-memory Column B** | frozen JUMP-ELSEWHERE + SUGGESTED | β=2/π is disordered BULK (bare-wall un-vindicated); per-L crossings β*(L)→1.08–1.21 onto β_c≈1.12 with β·Υ̃(1.12)≈2/π ⇒ universal jump at the true edge SUGGESTED; v3 helicity pending. |
+| **[H-STIFF]** | HYPOTHESIS (link L1) | frozen-PLM local K_eff = vortex-free-energy stiffness up to O(x); plausibly ~1% cold, fails O(1) hot/frozen-J. `L1_STIFFNESS_SCOPING_2026-07-05.md`, `ALPHA_2PI_ROLE_AUDIT_2026-07-05.md`. |
 
 ## Full index (all 189, sorted by number)
 

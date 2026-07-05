@@ -26,6 +26,11 @@ python3 certs/noise_band/noise_band_cert.py
 python3 certs/bessel_ratios/bessel_ratios_cert.py
 python3 certs/lt03_decalibration/decalibration_cert.py
 python3 certs/annealed_extinction/annealed_extinction_cert.py
+# Edge-arc measured layer (EMPIRICAL, cert-enforced). The instrument cert re-runs the frozen G2
+# bidirectional calibration battery (~10s, well under the ~60s budget); heavy Edge-Law runs stay
+# OUT (langevin_estimator 187s remains unwired — t5 heavy-run policy precedent).
+python3 certs/edge_memory_instrument/instrument_cert.py
+python3 certs/edge_verdicts/verdict_record_cert.py
 
 echo ""
 echo "ALL GATES PASS ✓"
