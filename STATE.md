@@ -243,7 +243,25 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
    space β₁=253 = in-principle memory); the PHYSICS on generic coupling chaoses. **OPEN HYPOTHESIS (labeled, NOT a rescue):**
    does the ω≠0 sector form clean limit cycles at CRITICALITY / on structured learned-K coupling (edge of chaos = the
    program's central claim)? — a NEW prereg. Honest status: harmonic memory does NOT form on generic coupling; the critical
-   regime is untested. Next: the critically-tuned/structured-W ω test · reservoir-computing framing (option iv) · z=4 keystone · CI-on-remote.
+   regime is untested.
+
+0d. **THE EDGE LAW + THE EDGE-MEMORY VERDICT (2026-07-04/05).** (i) **Pinning STATICS kernel-certified** (77 nodes,
+   `BandEdge.lean` + `EDGE_LAW_PINNING`): the legality band's hot edge IS the BKT line (R₀(K/D)=τ* ⟺ β=2/π, kernel);
+   repel (+0.1192≠0) excludes the KKT interior branch ⇒ pinning = BOUNDARY optimum, μ=+0.1192η>0 = constrained ascent.
+   Explains: interior self-tuning false · A9′ bang-bang · α read at the edge. Dynamics half (T-PD) open; 2/π stays THE
+   import. (ii) **Edge-memory verdict (prereg-gated e7850dd, referee bit-exact): NULL AS FROZEN — but the sole failed
+   tooth (decade-stability, 18/18) is ESTIMATOR-BIAS-DOMINATED** (referee debias: a TRUE power law fails it at these
+   exponents; debiased data certifies POWER at QLRO exponents, controls untouched). "Tension is a LAW" NOT banked
+   (referee mandate). The ordered side IS a 6-β contiguous marginal window (τ_e 15.8→1014.8, ΔAIC to +12,344, α ~
+   spin-wave scale; generic control 33/33 nothing). **Column A = UNRESOLVED-PENDING-V2** (v2 prereg mandatory: unbiased
+   ÷(N−t) ACF, log-lag drift split, hardened equilibration, named marginal-uncertified token — predicted to certify).
+   (iii) **Column B (banked pre-rows at a4dfd2c): CONFIRMED EXACTLY — the window EXCLUDES 2/π** (2/π = disordered bulk
+   r=0.025; onset brackets 0.80–1.12 = the lattice's OWN bare BKT). 2/π's honest provenance = the NELSON–KOSTERLITZ
+   UNIVERSAL JUMP (renormalized stiffness at T_c⁻, geometry-INDEPENDENT), not a bare coupling. **⇒ THE LIVE QUESTION
+   under BOTH τ* and α: the RG BRIDGE — is the program's β=K/D an effective/renormalized coupling whose value 2/π marks
+   the transition by the universal jump?** If argued: the whole arc STRENGTHENS (universal anchor). If not: edge
+   placement rests on LT-03. Docs: `EDGE_ADJUDICATION_SPLIT_2026-07-05.md` (the scored split), `EDGE_MEMORY_TEST_2026-07-05.md`.
+   Next: v2 edge-memory prereg+run (mandated) · THE RG BRIDGE question · z=4 keystone · CI-on-remote.
 
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,
