@@ -262,6 +262,17 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
    the transition by the universal jump?** If argued: the whole arc STRENGTHENS (universal anchor). If not: edge
    placement rests on LT-03. Docs: `EDGE_ADJUDICATION_SPLIT_2026-07-05.md` (the scored split), `EDGE_MEMORY_TEST_2026-07-05.md`.
    Next: v2 edge-memory prereg+run (mandated) · THE RG BRIDGE question · z=4 keystone · CI-on-remote.
+   **UPDATE (2026-07-05, α ROLE-AUDIT — `ALPHA_2PI_ROLE_AUDIT_2026-07-05.md`):** 2/π enters α in the CORRECT
+   (marginality/universal-jump) role at paper.tex:753-765, applied to CLR-frozen DYNAMICAL couplings; NOT a
+   role-error. The implicit step = [H-STIFF] "frozen-PLM local K = vortex stiffness" = link L1, now LOCATED
+   (to be added as a named hypothesis at paper.tex:753/763 + registry). v1 Column-B is CONSISTENT with α
+   (frozen-J lattice ≠ dynamical-coupling substrate — v1 measured exactly that difference). **DISCOVERY:
+   paper.tex:763 IS the Edge Law** — the α paper derived the constrained-ascent pinning informally months ago
+   (CLR drives up · topological ceiling · equilibrium ON the boundary); this week's EDGE_LAW_PINNING + KKT +
+   BandEdge formalized the SAME theorem from the learning side. The unification = ONE theorem written twice;
+   remaining opens = L1 (stiffness identification) + L2 (dynamics/T-PD). ⚠ AGENT FLEET AT MONTHLY SPEND CAP
+   (2026-07-05): v2 build + further waves deferred — audit done in-loop; resume fleet when budget resets or
+   on a cheaper model at user's call.
 
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,
