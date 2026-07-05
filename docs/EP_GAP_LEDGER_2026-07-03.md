@@ -171,6 +171,21 @@ unconditional until then.
    nonequilibrium correction untested; frame-sector SU(2) as a separate object unexamined.
 7. Next prereg (from the verdict): isolate the recurrence (single-block/carry-detached vehicle,
    predict EP ≈ BPTT) — the clean control that confirms the deficit IS the carry.
+8. ▶▶ **THE FRONTIER REFRAMING (2026-07-04): the HARMONIC / OSCILLATORY sector** (`HARMONIC_SECTOR_FRONTIER_2026-07-04.md`).
+   The temporal-credit answer the recent negatives point at is NOT a better object in the gradient sector — it is a
+   DIFFERENT SECTOR we clamped away (ω=0). We formalized relaxational gradient flow (settles to bowls; only durable
+   memory = discrete basin cliff). The substrate is ω≠0 Kuramoto: PLMs are ROTATING LIMIT CYCLES, and the phase on a
+   cycle is a Floquet-multiplier-1 MARGINAL mode — durable AND continuous (neither ripple nor cliff), dissolving the
+   robustness-vs-differentiability tension. THE MISSING MATH = the HARMONIC sector of the flow (Helmholtz-Hodge:
+   gradient=have; rotational+harmonic=missing); harmonic circulation is curl-free+div-free = durable+continuous+
+   TOPOLOGICAL, protected by the flow-domain topology (needs holes/tori) NOT by energy walls. This re-answers the
+   topology thread: the protected memory is the DYNAMIC harmonic WINDING (π₁), NOT the static skyrmion (π₃, energetic/
+   order-blind — probe-confirmed). All three recent negatives = one cause (working the gradient sector of a system whose
+   memory is harmonic): bridge (fixed-point, no harmonic sector) · skyrmion (static field needs walls; escape is dynamic
+   circulation) · ΔEP correction (the non-equilibrium content leaking in). Entropy-export = the ENABLING condition
+   (no persistent currents at equilibrium ⇒ oscillation requires driving). FIRST TEST = the ω-restored vehicle
+   (`OMEGA_VEHICLE_PREREG`): does the carry become a continuous persistent phase (marginal Floquet mode) that dissolves
+   the cliff? STATUS: reframing DERIVED-STANDARD (Hodge/Floquet); the "memory lives here" claim CONJECTURAL + testable.
 
 ---
 
