@@ -90,3 +90,15 @@ measurement. Every file cited above was verified on disk 2026-07-05.*
 | Binding regime StrictMono (F→+∞ content) | PROVEN (kernel) | `vortex_free_energy_binding` |
 | KKT point + nonvanishing gradient ⇒ boundary-pinned, μ>0 (the composed Edge Law statics; hf′ CERT-supplied +0.1192η) | PROVEN (kernel, cert-conditional premise) | `edge_law_pinned` |
 | Gaussian/QLRO amplitude core: charFun(gaussianReal 0 v)(1) = exp(−v/2) (lattice log-divergence stays DERIVED-paper) | PROVEN (kernel) | `qlro_amplitude` |
+
+## Addendum 2 (2026-07-05, helicity v3): D5 upgraded SUGGESTED → EMPIRICAL-CONFIRMED
+| claim | tier | artifact |
+|---|---|---|
+| **The Nelson–Kosterlitz universal jump sits at the reference lattice's OWN edge**: β_c^WM = 1.109 (vs standard ≈1.12), per-L β*(L) = 1.072/1.094/1.087/1.092 (stable, all four sizes usable), g_∞@β_c = 0.668 vs 2/π = 0.637 (within frozen tol, WM log-corrections at finite L), 20/168 cells censored by the stationarity gate (v2's noise class eliminated) | **EMPIRICAL — CONFIRMED (frozen token JUMP-AT-EDGE-CONFIRMED)** | `HELICITY_V3_PREREG_2026-07-05.md` (gate 053bda1) + `helicity_v3_results.json` |
+
+**What this buys the RG bridge:** the TARGET SPAN is now measured fact — 2/π is physically present
+at the transition, in the RENORMALIZED column, geometry-extrapolated (the universal jump). The
+bridge's remaining burden is exactly L1 (does OUR substrate's coupling equal that renormalized
+object — the SCHA-mechanism wave in flight) and L2 (does the loop converge to the wall). v2's
+JUMP-ELSEWHERE is superseded-by-better-instrument (the stationarity gate + per-L/WM analysis);
+the v2 frozen token stays in the record as fired.
