@@ -228,8 +228,22 @@ The mission stands (rigorous re-derivation that CLOSES gaps, 2026-06-20): the tw
    (single-contrast R=0, E1-null; only range-1 ABELIAN is local, no non-abelian win; range≥2 needs O(N*) sweep). **REDIRECT: the
    smooth cross-block gradient is exponentially negligible (‖Φ‖≈1e-5); the real carry memory is a DISCRETE BASIN FLIP (π₀-like
    attractor-selection, NOT smooth π₁ holonomy) — temporal credit here is discrete/combinatorial, not smooth-gradient.** OPEN
-   (named): T>0 nonequilibrium correction untested; frame-sector SU(2) as a separate object unexamined. Next: the discrete
-   basin-selection framing of temporal credit (the redirect) · z=4 keystone · CI-on-remote.
+   (named): T>0 nonequilibrium correction untested; frame-sector SU(2) as a separate object unexamined.
+
+0c. **THE HARMONIC-SECTOR REFRAMING — TESTED, first result NULL-by-CHAOS (2026-07-04).** After the bridge redirect, the
+   temporal-credit frontier was reframed (`docs/HARMONIC_SECTOR_FRONTIER_2026-07-04.md`, ledger next-move #8): we formalized
+   the GRADIENT/equilibrium sector (settles to bowls; memory = discrete basin cliff); LIFE is the HARMONIC/oscillatory sector
+   (ω = the harmonic 1-form we clamped away; on a limit cycle the phase is a Floquet-1 marginal mode = durable AND continuous
+   = the tension dissolved). THREE pre-registered tests, all pointing one way: (i) T>0 basin credit (`BASIN_CREDIT_T`) = NULL
+   (no Goldilocks barrier; tension SURVIVED its own falsifier — ΔH=0.026 below the shallow-rescue threshold, still null);
+   (ii) SU(2)/skyrmion = family resemblance (energetic, not barrier-free-topological); (iii) **ω-restored vehicle
+   (`OMEGA_VEHICLE_TEST`) = NULL-by-CHAOS** — on the dense random-sign (spin-glass) W, depinning goes PINNED→CHAOS skipping
+   the clean racetrack (M_a 1e-6 bowl → 4e7 chaos); same-word guard HELD (no Floquet-1 survives; the two prongs mutually
+   exclusive across 63 cells); chaos forgets FASTER than the bowl. The reframing's MATH is confirmed (ω=harmonic form; cycle
+   space β₁=253 = in-principle memory); the PHYSICS on generic coupling chaoses. **OPEN HYPOTHESIS (labeled, NOT a rescue):**
+   does the ω≠0 sector form clean limit cycles at CRITICALITY / on structured learned-K coupling (edge of chaos = the
+   program's central claim)? — a NEW prereg. Honest status: harmonic memory does NOT form on generic coupling; the critical
+   regime is untested. Next: the critically-tuned/structured-W ω test · reservoir-computing framing (option iv) · z=4 keystone · CI-on-remote.
 
 ✓ **ASCENT-LAW ARC CLOSED (2026-06-24).** Stage 6 done: the global `Flow` is constructed
 (`KuramotoFlowGlobal.lean` — global existence via manifold integral curves + uniform Picard-Lindelöf,
