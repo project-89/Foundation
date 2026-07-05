@@ -1,0 +1,27 @@
+{
+  "mode": "smoke",
+  "smoke1_objects": {
+    "BARE": 2.900112856002706,
+    "K_CLR": 2.041676161406698,
+    "diamag0": 2.009909579286289,
+    "Ups_SCHA_vM": 2.041676161406698,
+    "Ups_SCHA_lat": 2.6378624920259295,
+    "dress_R0": 0.7039988658306175,
+    "dress_scha_lat": 0.9095723590776938,
+    "n_alive_x": 252,
+    "pass": true
+  },
+  "smoke2_vonmises_lattice": {
+    "BZ": 0.5,
+    "pass": true
+  },
+  "smoke3_reproduce_l1": {
+    "rho_N": {
+      "CONSOLIDATE": 0.9932596468174933,
+      "ANNEAL": 0.9750683160247083
+    },
+    "pass": true
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 2.5
+}

@@ -1,0 +1,259 @@
+{
+  "mode": "diagnostic",
+  "label": "EXPLORATORY-DIAGNOSTIC",
+  "von_mises_vs_lattice": {
+    "BZ_integral": 0.5,
+    "BZ_expected": 0.5,
+    "rows": [
+      {
+        "K": 1.0,
+        "R0": 0.4463899658965345,
+        "d_vM_exact": 0.5536100341034655,
+        "d_vM_leading": 0.5,
+        "d_lat_exact": 0.22119921692859512,
+        "d_lat_leading": 0.25,
+        "ratio_leading": 2.0,
+        "ratio_exact": 2.5027666995863522
+      },
+      {
+        "K": 2.0,
+        "R0": 0.697774657964008,
+        "d_vM_exact": 0.30222534203599205,
+        "d_vM_leading": 0.25,
+        "d_lat_exact": 0.11750309741540454,
+        "d_lat_leading": 0.125,
+        "ratio_leading": 2.0,
+        "ratio_exact": 2.5720627684183124
+      },
+      {
+        "K": 2.086,
+        "R0": 0.7114036719971742,
+        "d_vM_exact": 0.28859632800282575,
+        "d_vM_leading": 0.23969319271332695,
+        "d_lat_exact": 0.1129434960201604,
+        "d_lat_leading": 0.11984659635666348,
+        "ratio_leading": 2.0,
+        "ratio_exact": 2.5552275090839345
+      },
+      {
+        "K": 3.0,
+        "R0": 0.8099852939565044,
+        "d_vM_exact": 0.19001470604349557,
+        "d_vM_leading": 0.16666666666666666,
+        "d_lat_exact": 0.07995558537067671,
+        "d_lat_leading": 0.08333333333333333,
+        "ratio_leading": 2.0,
+        "ratio_exact": 2.376503219413393
+      },
+      {
+        "K": 5.0,
+        "R0": 0.8933831370440851,
+        "d_vM_exact": 0.10661686295591488,
+        "d_vM_leading": 0.1,
+        "d_lat_exact": 0.048770575499285984,
+        "d_lat_leading": 0.05,
+        "ratio_leading": 2.0,
+        "ratio_exact": 2.186089909016468
+      },
+      {
+        "K": 10.0,
+        "R0": 0.9485998259548459,
+        "d_vM_exact": 0.05140017404515407,
+        "d_vM_leading": 0.05,
+        "d_lat_exact": 0.024690087971667385,
+        "d_lat_leading": 0.025,
+        "ratio_leading": 2.0,
+        "ratio_exact": 2.081814131409224
+      }
+    ],
+    "leading_ratio": 2.0,
+    "note": "d_vM/d_lat -> 2 (BZ screening) as K grows; K~2 has O(1/K) tail"
+  },
+  "per_seed": [
+    {
+      "seed": 201,
+      "arm": "CONSOLIDATE",
+      "D": 0.0,
+      "rho_aa": 0.9942189491433332,
+      "rho_N": 0.9932596468174933,
+      "diamag_aa": 2.0743962473417477,
+      "param_aa": 0.0,
+      "x_sw_measured": 0.008158629256889574
+    },
+    {
+      "seed": 201,
+      "arm": "ANNEAL",
+      "D": 0.05,
+      "rho_aa": 0.9760100489405804,
+      "rho_N": 0.9750683160247083,
+      "diamag_aa": 2.0627336979575484,
+      "param_aa": 0.026329559176351762,
+      "x_sw_measured": 0.013969519118868162
+    },
+    {
+      "seed": 201,
+      "arm": "NOISE",
+      "D": 1.5,
+      "rho_aa": 0.6927596526294606,
+      "rho_N": 0.6920912224546101,
+      "diamag_aa": 1.6196339618129716,
+      "param_aa": 0.17421992603889583,
+      "x_sw_measured": 0.2590744386221246
+    },
+    {
+      "seed": 202,
+      "arm": "CONSOLIDATE",
+      "D": 0.0,
+      "rho_aa": 0.9942189491433332,
+      "rho_N": 0.9932596468174933,
+      "diamag_aa": 2.0743962473417477,
+      "param_aa": 0.0,
+      "x_sw_measured": 0.008158629256889574
+    },
+    {
+      "seed": 202,
+      "arm": "ANNEAL",
+      "D": 0.05,
+      "rho_aa": 0.9759631965439852,
+      "rho_N": 0.9750215088350699,
+      "diamag_aa": 2.063084790952437,
+      "param_aa": 0.026778407736812643,
+      "x_sw_measured": 0.01395251858102362
+    },
+    {
+      "seed": 202,
+      "arm": "NOISE",
+      "D": 1.5,
+      "rho_aa": 0.6743663964965956,
+      "rho_N": 0.6737157136131272,
+      "diamag_aa": 1.6183995078167888,
+      "param_aa": 0.21136223153948877,
+      "x_sw_measured": 0.26058140137665164
+    },
+    {
+      "seed": 203,
+      "arm": "CONSOLIDATE",
+      "D": 0.0,
+      "rho_aa": 0.9942189491433332,
+      "rho_N": 0.9932596468174933,
+      "diamag_aa": 2.0743962473417477,
+      "param_aa": 0.0,
+      "x_sw_measured": 0.008158629256889574
+    },
+    {
+      "seed": 203,
+      "arm": "ANNEAL",
+      "D": 0.05,
+      "rho_aa": 0.9762538008644086,
+      "rho_N": 0.9753118327570957,
+      "diamag_aa": 2.0628094971660924,
+      "param_aa": 0.025896780192429126,
+      "x_sw_measured": 0.013951765945121692
+    },
+    {
+      "seed": 203,
+      "arm": "NOISE",
+      "D": 1.5,
+      "rho_aa": 0.7275084836950423,
+      "rho_N": 0.7268065250559735,
+      "diamag_aa": 1.6229813973352107,
+      "param_aa": 0.1050653791516616,
+      "x_sw_measured": 0.25688442705441833
+    }
+  ],
+  "flat_control": [
+    {
+      "arm": "ANNEAL",
+      "D_eval": 0.05,
+      "K_R": 2.0733439840037997,
+      "rho": 0.993714619196045,
+      "diamag": 2.073372583684491,
+      "param": 2.8599680691089376e-05
+    },
+    {
+      "arm": "NOISE",
+      "D_eval": 1.5,
+      "K_R": 1.5788341854528454,
+      "rho": 0.7567054109088426,
+      "diamag": 1.6393247860363107,
+      "param": 0.06049060058346526
+    }
+  ],
+  "four_objects": {
+    "BARE": 2.9332797181037993,
+    "K_CLR": 2.0864581681219687,
+    "diamag0": 2.0743962473417477,
+    "Ups_SCHA_vM": 2.0864581681219687,
+    "Ups_SCHA_lat": 2.6712003603954733,
+    "cos_mean": 0.9934901670122943,
+    "dress_R0": 0.7113055584998034,
+    "dress_scha_lat": 0.9106531313427737,
+    "n_alive_x": 1020
+  },
+  "field_tracking": {
+    "cos_kclr_scha": 0.9998613165632592,
+    "cos_kclr_bare": 0.9998259493652442,
+    "ratio_kclr_scha": 0.7810938479407314,
+    "ratio_kclr_bare": 0.7113055584998034
+  },
+  "arm_rows": [
+    {
+      "arm": "CONSOLIDATE",
+      "D": 0.0,
+      "rho_aa": 0.9942189491433332,
+      "rho_N": 0.9932596468174933,
+      "Ups_meas": 2.0743962473417477,
+      "Ups_SCHA": 2.0743962473417477,
+      "param_aa": 0.0,
+      "flat_rho": NaN,
+      "vortex_dParam": 0.0,
+      "meas_over_SCHA": 1.0
+    },
+    {
+      "arm": "ANNEAL",
+      "D": 0.05,
+      "rho_aa": 0.9760756821163247,
+      "rho_N": 0.9751338858722912,
+      "Ups_meas": 2.036541079656828,
+      "Ups_SCHA": 2.0620056636179207,
+      "param_aa": 0.02633491570186451,
+      "flat_rho": 0.993714619196045,
+      "vortex_dParam": 0.02630631602117342,
+      "meas_over_SCHA": 0.9876505751606843
+    },
+    {
+      "arm": "NOISE",
+      "D": 1.5,
+      "rho_aa": 0.6982115109403662,
+      "rho_N": 0.6975378203745702,
+      "Ups_meas": 1.4567891100783081,
+      "Ups_SCHA": 1.7331485536662983,
+      "param_aa": 0.16354917891001539,
+      "flat_rho": 0.7567054109088426,
+      "vortex_dParam": 0.10305857832655013,
+      "meas_over_SCHA": 0.840544860967988
+    }
+  ],
+  "VERDICT": {
+    "PRIMARY_TOKEN": "CLR-RENORMALIZES-CONFIRMED",
+    "plain_language": "K_CLR is dressed below BARE by R0(K)=<cos>_vM (SCHA form); the FLAT control matches the SCHA spin-wave prediction cold; the SCHA-half tracks Ups_meas cold and DEPARTS at NOISE (SCHA misses the vortex) -- BOTH halves of the decomposition exhibited.  The floor was NOT the miss: apples-to-apples moves rho <1%%, the residual cold deficit is the vortex soft-mode (the SCHA-missed vortex-half), a REAL correction L1 must carry.",
+    "dressed_K_CLR_below_BARE": true,
+    "dress_K_CLR_over_BARE": 0.7113055584998034,
+    "floor_rescued_ANNEAL": false,
+    "floor_shift_ANNEAL": 0.0009417962440334549,
+    "rho_aa": {
+      "CONSOLIDATE": 0.9942189491433332,
+      "ANNEAL": 0.9760756821163247,
+      "NOISE": 0.6982115109403662
+    },
+    "rho_N_l1": {
+      "CONSOLIDATE": 0.9932596468174933,
+      "ANNEAL": 0.9751338858722912
+    },
+    "SCHA_cold_tracks": true,
+    "SCHA_noise_misses_vortex": true,
+    "flat_control_matches_SCHA_cold": true,
+    "label": "EXPLORATORY-DIAGNOSTIC (feeds the next prereg; NOT a gated verdict)"
+  },
+  "runtime_seconds": 24.6
+}
