@@ -1,0 +1,295 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "DT": 0.01,
+    "K_BKT_import_ROLE": "renormalized universal jump (NOT bare coupling)",
+    "K_BKT": 0.6366197723675814,
+    "beta_BKT_lattice_ref": 1.12,
+    "D_fixed": 1.0,
+    "sample_every": 5,
+    "n_record": 40000,
+    "n_corr_sites": 256,
+    "n_anneal": 30000,
+    "k_anneal_start": 0.3,
+    "n_burn_base": 40000,
+    "burn_beta_mult_cap": 2.5,
+    "fit_max_frac": 0.1,
+    "min_decades": 2.0,
+    "daic_min": 10.0,
+    "pow_r2_min": 0.98,
+    "exp_r2_min": 0.98,
+    "alpha_drift_max": 0.25,
+    "curv_ratio_min": 3.0,
+    "alpha_band": [
+      0.01,
+      2.0
+    ],
+    "tau_marg_time": 5.0,
+    "tau_bulk_time": 0.5,
+    "plateau_min_cells": 3,
+    "point_max_cells": 1,
+    "beta_grid": [
+      0.2,
+      0.35,
+      0.5,
+      0.63662,
+      0.8,
+      1.0,
+      1.12,
+      1.3,
+      1.6,
+      2.0,
+      3.0
+    ],
+    "L_lattice": 96,
+    "N_generic": 256,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "helicity_L": [
+      32,
+      48,
+      64,
+      96
+    ],
+    "helicity_beta_grid": [
+      0.9,
+      1.0,
+      1.05,
+      1.12,
+      1.2,
+      1.35,
+      1.55
+    ],
+    "helicity_seeds": [
+      101,
+      102
+    ],
+    "n_hel_anneal": 20000,
+    "n_hel_burn_base": 30000,
+    "n_hel_samples": 2500,
+    "hel_sample_every": 10,
+    "jump_target_2overpi": 0.6366197723675814,
+    "jump_tol": 0.05,
+    "cal_alphas": [
+      0.04,
+      0.07,
+      0.1,
+      0.16,
+      0.25
+    ],
+    "cal_sites": 64,
+    "cal_spinglass_nrec": 10000,
+    "cal_power_k": 0.0926,
+    "cal_alpha_tol": 0.02,
+    "cal_alpha_reltol": 0.5,
+    "cal_generator": "faithful unit-modulus phase processes (1/f power; RW exp; 1/f^1.5 stretched; 1/f^1.18 logcorr; 1/f+RW crossover)",
+    "drift_split": "LOG-LAG (equal decades per half)"
+  },
+  "calibration_battery": {
+    "sample_dt": 0.05,
+    "power_pass": [
+      {
+        "alpha_true": 0.04,
+        "unbiased_token": "POWER",
+        "alpha_fit": 0.04043540737607995,
+        "recovered_in_tol": true,
+        "drift": 0.020034924825488742,
+        "curv_ratio": 323.8110615129777,
+        "biased_token": "AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.7),slope-drifts(0.52),pow-r2=0.951)",
+        "pass": true
+      },
+      {
+        "alpha_true": 0.07,
+        "unbiased_token": "POWER",
+        "alpha_fit": 0.07309411034681078,
+        "recovered_in_tol": true,
+        "drift": 0.04650193739230373,
+        "curv_ratio": 28.91465904605695,
+        "biased_token": "AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.8),slope-drifts(0.40),pow-r2=0.972)",
+        "pass": true
+      },
+      {
+        "alpha_true": 0.1,
+        "unbiased_token": "POWER",
+        "alpha_fit": 0.10069073669907502,
+        "recovered_in_tol": true,
+        "drift": 0.02199225796169628,
+        "curv_ratio": 41.174536285969786,
+        "biased_token": "AMBIGUOUS(slope-drifts(0.30))",
+        "pass": true
+      },
+      {
+        "alpha_true": 0.16,
+        "unbiased_token": "POWER",
+        "alpha_fit": 0.1640068983657297,
+        "recovered_in_tol": true,
+        "drift": 0.01614796464830844,
+        "curv_ratio": 126.59717211577579,
+        "biased_token": "POWER",
+        "pass": true
+      },
+      {
+        "alpha_true": 0.25,
+        "unbiased_token": "POWER",
+        "alpha_fit": 0.24592240270162732,
+        "recovered_in_tol": true,
+        "drift": 0.0057247430991623025,
+        "curv_ratio": 305.49426079601295,
+        "biased_token": "POWER",
+        "pass": true
+      }
+    ],
+    "reject": [
+      {
+        "kind": "exp",
+        "unbiased_token": "AMBIGUOUS(unclassified)",
+        "drift": 1.377482459322399,
+        "curv_ratio": 0.6021730954268224,
+        "pass": true
+      },
+      {
+        "kind": "stretched",
+        "unbiased_token": "AMBIGUOUS(unclassified)",
+        "drift": 0.880231266443727,
+        "curv_ratio": 0.8759844423712673,
+        "pass": true
+      },
+      {
+        "kind": "logcorr",
+        "unbiased_token": "AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.0),slope-drifts(0.57),pow-r2=0.953)",
+        "drift": 0.5718686788346544,
+        "curv_ratio": 1.9521276048791047,
+        "pass": true
+      },
+      {
+        "kind": "crossover",
+        "unbiased_token": "AMBIGUOUS(unclassified)",
+        "drift": 1.1590513286360027,
+        "curv_ratio": 0.43640468166227714,
+        "pass": true
+      }
+    ],
+    "spinglass": {
+      "beta": 3.0,
+      "N": 128,
+      "r_mean": 0.06403504748544302,
+      "token": "AMBIGUOUS(pow-r2=0.890)",
+      "pass": true
+    },
+    "passed": true,
+    "power_pass_ok": true,
+    "reject_ok": true,
+    "spinglass_ok": true
+  },
+  "lattice_lock_smoke": {
+    "0.20000": {
+      "r_mean": 0.07738726698132152,
+      "r_std": 0.04028838650067265
+    },
+    "0.63662": {
+      "r_mean": 0.18607386528043027,
+      "r_std": 0.08030436356055373
+    },
+    "2.00000": {
+      "r_mean": 0.8657773571896225,
+      "r_std": 0.02460357326198499
+    }
+  },
+  "helicity_sane_smoke": {
+    "points": {
+      "0.50": {
+        "beta_upsilon": 0.023202958857258177,
+        "upsilon_tilde": 0.046405917714516354,
+        "r_mean": 0.07999802001361402
+      },
+      "1.00": {
+        "beta_upsilon": 0.26322299062405907,
+        "upsilon_tilde": 0.26322299062405907,
+        "r_mean": 0.42698001320736867
+      },
+      "1.60": {
+        "beta_upsilon": 1.2819741425261457,
+        "upsilon_tilde": 0.801233839078841,
+        "r_mean": 0.7962463966547564
+      }
+    },
+    "sane": true
+  },
+  "machinery_smoke": {
+    "unbiased_fit": {
+      "lo": 10,
+      "hi": 177,
+      "n_points": 168,
+      "decades": 1.2479732663618066,
+      "tau_exp_time": 45.71285995497278,
+      "alpha": 0.08239618837738258,
+      "alpha_firsthalf": 0.09975323870774397,
+      "alpha_lasthalf": 0.07422454839600069,
+      "alpha_drift": 0.30982853472322514,
+      "delta_aic_exp_minus_pow": 537.7261707524417,
+      "r2_exp": 0.8442492512607205,
+      "r2_pow": 0.9936560224307287,
+      "bow_exp": 0.02255136081841518,
+      "bow_pow": 0.004128839875327898,
+      "curv_ratio_exp_over_pow": 5.461912182090209,
+      "runs_z_exp": -12.680972044352773,
+      "runs_z_pow": -12.686861406779299,
+      "split": "log-lag",
+      "power_favoured": true,
+      "token": "AMBIGUOUS(power-favoured-but-insufficient-range=1.25dec)"
+    },
+    "biased_fit": {
+      "lo": 10,
+      "hi": 177,
+      "n_points": 168,
+      "decades": 1.2479732663618066,
+      "tau_exp_time": 40.974700179202614,
+      "alpha": 0.09070052400163467,
+      "alpha_firsthalf": 0.10262044665684081,
+      "alpha_lasthalf": 0.08659943956038617,
+      "alpha_drift": 0.1766363234700375,
+      "delta_aic_exp_minus_pow": 708.2480015174037,
+      "r2_exp": 0.8710580410728099,
+      "r2_pow": 0.9980966786128598,
+      "bow_exp": 0.02253254841038751,
+      "bow_pow": 0.0023634199409545095,
+      "curv_ratio_exp_over_pow": 9.533874200855504,
+      "runs_z_exp": -12.680972044352773,
+      "runs_z_pow": -12.68607212619483,
+      "split": "log-lag",
+      "power_favoured": true,
+      "token": "AMBIGUOUS(power-favoured-but-insufficient-range=1.25dec)"
+    },
+    "lambda_mem": {
+      "tau_e_time": 400.0,
+      "lambda_mem": 0.0025,
+      "censored": true,
+      "marginal": true,
+      "bulk": false
+    },
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_site_step": 4.119938239455223e-08,
+    "sec_per_generic_step": 1.626412073771159e-05,
+    "mem_site_steps": 85294024704,
+    "lyap_site_steps": 1824768000,
+    "hel_site_steps": 18131576320,
+    "generic_steps": 8264994,
+    "projected_sec_lattice": 4336.25020058751,
+    "projected_sec_generic": 134.42286031246186,
+    "projected_total_sec": 4470.673060899972,
+    "projected_total_min": 74.51121768166621
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md does not exist",
+    "prereg": "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md"
+  },
+  "smoke_pass": true,
+  "battery_pass": true,
+  "runtime_seconds": 15.2
+}

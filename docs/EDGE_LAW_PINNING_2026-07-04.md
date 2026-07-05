@@ -290,6 +290,43 @@ the loop optimizes (P), with every import named.
 
 ---
 
+## 9. The α paper already contains this argument informally — and the shared open link [H-STIFF]
+
+The α paper's marginality theorem (`papers/publication/coherence_lattice_alpha/paper.tex`, proof at
+`:751-765`) derives the same edge-pinning **informally, months earlier**, for the single-vortex
+sector. Its part (iii) (`paper.tex:763`) — "since the unconstrained CLR drives K_eff above K_BKT
+(part i), and the topological constraint requires K_eff ≤ K_BKT for the vortex to exist (part ii),
+the CLR equilibrium in the single-vortex sector is at the constraint boundary" — is, verbatim in
+structure, the constrained-ascent law formalized here: CLR-repels (part i = the +0.1192 repel drift,
+§2), the legality/topological ceiling (part ii = the band edge / marginality line, §3), equilibrium
+ON the boundary (= the KKT boundary branch μ > 0, §4). The two programs converged on one law from
+opposite ends: the α paper derived it informally for the single-vortex sector; this document
+kernel-certifies its statics skeleton from the learning side. **`paper.tex:763` IS the Edge Law
+statics.** (Role audit: `ALPHA_2PI_ROLE_AUDIT_2026-07-05.md §4`.)
+
+**The shared open link is L1 = [H-STIFF]** (role audit §2, `ALPHA_2PI_ROLE_AUDIT_2026-07-05.md`):
+
+> **[H-STIFF]:** the frozen-PLM local coupling `K_eff` equals the stiffness `K` appearing in the
+> vortex free energy `F(R) = (πK − 2)ln(R/a)`, up to corrections small at the operating point —
+> **HYPOTHESIS (unproven link L1)**; on a frozen-J (non-dynamical) lattice this identification
+> **FAILS** (bare `β_c ≈ 1.12` vs renormalized jump `2/π`, measured `EDGE_MEMORY_TEST_2026-07-05`);
+> the claim is specific to CLR-dynamical couplings.
+
+Both programs carry the SAME implicit step: the `K` in `F(R) = (πK − 2)ln(R/a)` is, in the source
+Kosterlitz physics, the RENORMALIZED (spin-wave-and-pair-dressed) stiffness, while both evaluate it
+at the **bare-local frozen mean**. On a thermally fluctuating frozen-J lattice these differ (that
+bare-1.12-vs-jump-2/π gap is what `EDGE_MEMORY_TEST_2026-07-05` measured on Column B). The implicit
+defense — available but unmade — is that the CLR equilibrium is a frozen PLM (T→0 / consolidate-phase
+evaluation) where thermal dressing vanishes and bare ≈ renormalized. Making that precise — under A9′
+cycling, at the operating D, with the vortex present — is exactly this document's L1 (β = K/D is an
+effective STIFFNESS; §6.2), and it is the same L1 the α paper carries. The α paper now names it
+inline as `[H-STIFF]` at `paper.tex:753/763`; the registry mirrors it on LT-214 and LT-187
+(`theorem_registry.yaml`, HONEST-STATUS 2026-07-05). **[H-STIFF] is the shared open link; the
+marginality ROLE of 2/π is not in question (that is correct — the universal-jump condition), only the
+bare-local-vs-renormalized stiffness identification at the operating point.**
+
+---
+
 *Sources (file:line, load-bearing): `Foundation/Rung0_Substrate/BandEdge.lean` (this session,
 `band_edge_is_KBKT` / `band_edge_D_high` / `tau_star_coherent_pos`, KERNEL — #print axioms = blessed
 three) · `KKT.lean:72,163` (KERNEL) · `R0Monotone.lean:215` (`R0_strictMonoOn`, KERNEL) ·
