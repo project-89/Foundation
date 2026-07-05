@@ -1,0 +1,295 @@
+{
+  "mode": "verdict",
+  "frozen_constants": {
+    "DT": 0.01,
+    "r_star_IMPORTED": 5.905,
+    "K_BKT_ROLE": "NK universal jump (renormalized, NOT bare)",
+    "K_BKT": 0.6366197723675814,
+    "K_eq_uncon_IMPORTED": 2.112,
+    "K_bulk_IMPORTED": 1.6211389382774044,
+    "survive_thresh": 0.1,
+    "arm_D": {
+      "CONSOLIDATE": 0.0,
+      "ANNEAL": 0.05,
+      "NOISE": 1.5
+    },
+    "control_beta": 0.6366197723675814,
+    "control_D": 1.0,
+    "L_main": 32,
+    "L_fss": [
+      16,
+      24,
+      32
+    ],
+    "vav_frac": 0.25,
+    "core_ring": 2,
+    "n_kfp_iters": 60,
+    "n_meas_burn": 4000,
+    "n_meas_samples": 12000,
+    "meas_sample_every": 5,
+    "seeds": [
+      201,
+      202,
+      203
+    ],
+    "n_ctrl_anneal": 25000,
+    "n_ctrl_burn": 25000,
+    "n_ctrl_samples": 12000,
+    "TOL_COLD": 0.02,
+    "NOISE_BREAK_MAX": 0.85,
+    "NOISE_BANDSEL_MIN": 0.95,
+    "CONTROL_RENORM_MAX": 0.8,
+    "STATION_DRIFT_MAX": 0.05,
+    "three_objects": "[BARE-K] frozen field | [EFF-K_eff] mean surviving | [RENORM-Y] measured Upsilon/D",
+    "tokens": "H-STIFF-VERIFIED-COLD | H-STIFF-VIOLATED | UNRESOLVED"
+  },
+  "states": [
+    {
+      "seed": 201,
+      "L": 32,
+      "winding_ok": true,
+      "eff_keff": 2.08031519615358,
+      "core_keff": 1.8634279297597485,
+      "bareK_mean_all": 2.03968408311234,
+      "alive_frac": 0.98046875
+    },
+    {
+      "seed": 202,
+      "L": 32,
+      "winding_ok": true,
+      "eff_keff": 2.08031519615358,
+      "core_keff": 1.8634279297597485,
+      "bareK_mean_all": 2.03968408311234,
+      "alive_frac": 0.98046875
+    },
+    {
+      "seed": 203,
+      "L": 32,
+      "winding_ok": true,
+      "eff_keff": 2.08031519615358,
+      "core_keff": 1.8634279297597485,
+      "bareK_mean_all": 2.03968408311234,
+      "alive_frac": 0.98046875
+    }
+  ],
+  "arms": [
+    {
+      "seed": 201,
+      "arm": "CONSOLIDATE",
+      "D_eval": 0.0,
+      "rho": 0.9932596468174933,
+      "K_R": 2.0662931370005695,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.008158629256889574,
+      "x_sw_predicted": 0.0,
+      "stationary": true,
+      "station_drift": 0.0,
+      "wind_p": 1.0
+    },
+    {
+      "seed": 201,
+      "arm": "ANNEAL",
+      "D_eval": 0.05,
+      "rho": 0.9751273621561578,
+      "K_R": 2.0285722696786106,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.013969519118868085,
+      "x_sw_predicted": 0.006008704845838747,
+      "stationary": true,
+      "station_drift": 4.143703604723137e-05,
+      "wind_p": 0.9999999999999999
+    },
+    {
+      "seed": 201,
+      "arm": "NOISE",
+      "D_eval": 1.5,
+      "rho": 0.6926411680590254,
+      "K_R": 1.4409119473947565,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.2590744386221252,
+      "x_sw_predicted": 0.1802611453751624,
+      "stationary": true,
+      "station_drift": 0.00036813019815627886,
+      "wind_p": 2.8271597168564594e-16
+    },
+    {
+      "seed": 202,
+      "arm": "CONSOLIDATE",
+      "D_eval": 0.0,
+      "rho": 0.9932596468174933,
+      "K_R": 2.0662931370005695,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.008158629256889574,
+      "x_sw_predicted": 0.0,
+      "stationary": true,
+      "station_drift": 0.0,
+      "wind_p": 1.0
+    },
+    {
+      "seed": 202,
+      "arm": "ANNEAL",
+      "D_eval": 0.05,
+      "rho": 0.9752957284432593,
+      "K_R": 2.0289225246241878,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.01395251858102367,
+      "x_sw_predicted": 0.006008704845838747,
+      "stationary": true,
+      "station_drift": 9.28864428894914e-05,
+      "wind_p": 1.0
+    },
+    {
+      "seed": 202,
+      "arm": "NOISE",
+      "D_eval": 1.5,
+      "rho": 0.6781142519490229,
+      "K_R": 1.4106913830578698,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.26058140137665153,
+      "x_sw_predicted": 0.1802611453751624,
+      "stationary": true,
+      "station_drift": 0.006771336215734156,
+      "wind_p": 8.481479150569378e-16
+    },
+    {
+      "seed": 203,
+      "arm": "CONSOLIDATE",
+      "D_eval": 0.0,
+      "rho": 0.9932596468174933,
+      "K_R": 2.0662931370005695,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.008158629256889574,
+      "x_sw_predicted": 0.0,
+      "stationary": true,
+      "station_drift": 0.0,
+      "wind_p": 1.0
+    },
+    {
+      "seed": 203,
+      "arm": "ANNEAL",
+      "D_eval": 0.05,
+      "rho": 0.9753170320969524,
+      "K_R": 2.0289668429386993,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.013951765945121732,
+      "x_sw_predicted": 0.006008704845838747,
+      "stationary": true,
+      "station_drift": 4.6209719696824317e-05,
+      "wind_p": 1.0
+    },
+    {
+      "seed": 203,
+      "arm": "NOISE",
+      "D_eval": 1.5,
+      "rho": 0.726854269828448,
+      "K_R": 1.5120859829132351,
+      "eff_keff": 2.08031519615358,
+      "x_sw_measured": 0.2568844270544175,
+      "x_sw_predicted": 0.1802611453751624,
+      "stationary": true,
+      "station_drift": 0.0016472659619432047,
+      "wind_p": 0.0
+    }
+  ],
+  "control": [
+    {
+      "seed": 201,
+      "L": 32,
+      "beta": 0.6366197723675814,
+      "D": 1.0,
+      "eff_keff": 0.6366197723675814,
+      "K_R": -0.002089265984179217,
+      "rho": -0.0032818113336462386,
+      "r_mean": 0.07759983528969884,
+      "diamag_over_N": 0.23245164445826644,
+      "param_over_N": 0.23454091044244565
+    },
+    {
+      "seed": 202,
+      "L": 32,
+      "beta": 0.6366197723675814,
+      "D": 1.0,
+      "eff_keff": 0.6366197723675814,
+      "K_R": -0.006586454101454475,
+      "rho": -0.01034597790916787,
+      "r_mean": 0.07765680479777477,
+      "diamag_over_N": 0.23026063389133306,
+      "param_over_N": 0.23684708799278753
+    },
+    {
+      "seed": 203,
+      "L": 32,
+      "beta": 0.6366197723675814,
+      "D": 1.0,
+      "eff_keff": 0.6366197723675814,
+      "K_R": -0.016094353702385378,
+      "rho": -0.025280951677844794,
+      "r_mean": 0.0802064929026183,
+      "diamag_over_N": 0.23145287073825505,
+      "param_over_N": 0.24754722444064042
+    }
+  ],
+  "size_robustness": [
+    {
+      "L": 16,
+      "eff_keff": 2.014406505148626,
+      "rho_CONSOLIDATE": 0.9821774984607508,
+      "rho_ANNEAL": 0.9354410859324628
+    },
+    {
+      "L": 24,
+      "eff_keff": 2.0611945677612815,
+      "rho_CONSOLIDATE": 0.9896587638576622,
+      "rho_ANNEAL": 0.9621146582722128
+    },
+    {
+      "L": 32,
+      "eff_keff": 2.08031519615358,
+      "rho_CONSOLIDATE": 0.9932596468174933,
+      "rho_ANNEAL": 0.9751273621561578
+    }
+  ],
+  "arms_aggregate": {
+    "CONSOLIDATE": 0.9932596468174933,
+    "ANNEAL": 0.9752467075654566,
+    "NOISE": 0.6992032299454988
+  },
+  "control_rho_aggregate": -0.0129695803068863,
+  "VERDICT": {
+    "PRIMARY_TOKEN": "H-STIFF-VIOLATED",
+    "plain_language": "rho departs from 1 in a COLD arm (CONSOLIDATE/ANNEAL): the frozen-PLM local coupling K_eff is NOT the renormalized vortex stiffness even at the consolidate operating point. The L1 bridge span FAILS; alpha's 2/pi read carries the burden.",
+    "NOISE_REGIME": "LOCAL-THERMALIZED (NOISE dresses the local bonds; naive prediction)",
+    "rho_consolidate": 0.9932596468174933,
+    "rho_anneal": 0.9752467075654566,
+    "rho_noise": 0.6992032299454988,
+    "rho_control": -0.0129695803068863,
+    "cold_intact": false,
+    "hot_breaks": true,
+    "control_renormalizes": true,
+    "stationarity_flags": {
+      "CONSOLIDATE": [
+        true,
+        true,
+        true
+      ],
+      "ANNEAL": [
+        true,
+        true,
+        true
+      ],
+      "NOISE": [
+        true,
+        true,
+        true
+      ]
+    },
+    "thresholds": {
+      "TOL_COLD": 0.02,
+      "NOISE_BREAK_MAX": 0.85,
+      "NOISE_BANDSEL_MIN": 0.95,
+      "CONTROL_RENORM_MAX": 0.8,
+      "STATION_DRIFT_MAX": 0.05
+    }
+  },
+  "runtime_seconds": 37.8
+}
