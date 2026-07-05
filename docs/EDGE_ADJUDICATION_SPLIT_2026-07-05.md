@@ -97,3 +97,50 @@ POWER at QLRO exponents; controls untouched). Per the referee's mandate: "the te
 NOT banked; the v2 prereg (unbiased estimator, log-lag split, hardened equilibration) is mandatory
 and predicted to certify. Column A's honest status: **UNRESOLVED-PENDING-V2 — the window is real
 and marginal; its scale-free shape certification awaits an unbiased instrument.**
+
+---
+
+## ADJUDICATION (LM-side, 2026-07-05) — adopted; the failure mode named; the prize scoped
+
+**The reframe is ADOPTED as the robust reading:** a bare coupling at 2/π would have been a
+geometry-specific coincidence that evaporates on lattice change; the Nelson–Kosterlitz universal
+jump is geometry-independent — every BKT transition has renormalized stiffness 2/π. If v2's
+helicity measurement confirms it, α rests on a universal constant of the BKT class, not on one
+lattice's accident. The right way to read a refuted headline: nature answered the question we
+asked, and the answer was better than the one we hoped for.
+
+**THE NAMED FAILURE MODE (program-level, standing):** "SAME VALUE, WRONG OBJECT" — four instances:
+keystone F-form · holonomy-as-adjoint · winding U(1)-vs-SU(2) · 2/π bare-vs-renormalized. Every
+time: a number or word imported into the wrong ROLE; every time the catch produced a deeper result
+than the naive claim. **PROPHYLACTIC HABIT (mandatory before any import into a derivation): ask
+WHICH OBJECT it is — bare or renormalized, form or instance, static or dynamic, counter or
+recorder.** Banked here and in the process notes; future instances will hit this again.
+
+**THREE MANDATORY v2 GUARDS (the instrument can lie in BOTH directions):**
+1. **Fresh-runs discipline:** the debiased re-read of the frozen data is the HYPOTHESIS
+   ("predicted to certify"), not the confirmation. v2 adjudication frozen BEFORE it runs; v2 rows
+   must not be read through the re-read's cleanness.
+2. **Bidirectional estimator calibration (the sharpest):** the biased estimator manufactured a
+   FALSE NEGATIVE; the symmetric danger is the unbiased ÷(N−t) estimator (higher variance at large
+   lag) manufacturing a FALSE POSITIVE — marginal non-power-laws reading as scale-free. v2's
+   prereg must certify the new estimator on ground-truth power laws (passes them?) AND on
+   ground-truth non-power-laws + the spin-glass control (rejects them?) BEFORE it touches the
+   window. Otherwise the fix swaps a false-negative instrument for a false-positive one.
+3. **Helicity needs FINITE-SIZE SCALING:** the universal jump is sharp only in the thermodynamic
+   limit; a single-size Υ curve passing near 2/π is a rounded shoulder, not the jump. v2 must use
+   the standard Weber–Minnhagen multi-size crossing analysis from the start, or "Υ jumps at 2/π"
+   will be contestable exactly as Column A's null was.
+
+**THE α-AUDIT (separate from v2, do before the RG bridge):** read WHERE 2/π enters the existing α
+derivation. If used as a BARE coupling → the derivation has a ROLE-ERROR and the RG bridge is a
+REPAIR. If used as the renormalized jump → the bridge is a NEW CONNECTION leaving the derivation
+intact. Different work; unknowable without reading. AND: "2/π is universal" must NOT bleed into
+"α is universal" — the derivation chain's own opens (l=1 no-go, Wilsonian conventions, LCE
+matching) are untouched by the input's status upgrade.
+
+**THE PRIZE (scoped, with its unproven links COUNTED):** if (L1) β = K/D is an effective
+STIFFNESS, and (L2) the homeostat pins the renormalized coupling at the universal jump — then
+CLR/A9″'s criticality-maintenance and α's 2/π are THE SAME ANCHOR, geometry-independent, and the
+Living Mind program and the α program become one. Exactly TWO unproven links; same-form-is-not-
+same-object applies with full force: prove them and it is the result of the arc; assert them and
+it is the fifth trap. Bar: the helicity jumps at 2/π (v2, FSS-certified) AND L1+L2 Lean-green.

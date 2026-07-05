@@ -364,6 +364,13 @@ frozen protocol, both-way falsifiers, adversarial freeze-gate, mandatory pre-fli
 
 ## Process note (carried for the next agent)
 
+**STANDING FAILURE MODE — "SAME VALUE, WRONG OBJECT" (4 instances: keystone F-form · holonomy-as-
+adjoint · U(1)-vs-SU(2) winding · 2/π bare-vs-renormalized-jump). Before importing ANY number or
+word into a derivation, ask WHICH OBJECT it is (bare/renormalized · form/instance · static/dynamic ·
+counter/recorder). Every catch so far produced a deeper result than the naive claim — the habit
+pays. See EDGE_ADJUDICATION_SPLIT_2026-07-05 §Adjudication.**
+
+
 The founding session fabricated file citations 3+ times — substance roughly right, which is exactly why it
 was dangerous; only `ls`/`test -f`/loading-the-file caught it. **Rule: verify a file exists before citing
 it; read a source before attributing to it.** Lived again 2026-06-23: `Flow.isInvariant_omegaLimit`'s
