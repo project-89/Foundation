@@ -1,0 +1,346 @@
+{
+  "label": "Thread-1 T>0 basin-flip test on the recurrent vehicle. Frozen prereg; honest labels; no post-hoc reinterpretation.",
+  "config": {
+    "seeds": [
+      42
+    ],
+    "M": 6,
+    "T_grid": [
+      0.0,
+      0.06,
+      0.152,
+      0.39
+    ],
+    "beta": 0.003,
+    "settle_relax": 300,
+    "settle_meas": 150,
+    "n_noise": 24,
+    "n_settle_max": 32,
+    "n_settle_budgets": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "smoke": true,
+    "cross_def": "full(carry threaded) - diag(carry-in frozen), bridge_test.oracle_gradients under finite-T Langevin",
+    "oracle": "reparam/pathwise BPTT (CRN over n_noise), FD-validated",
+    "local_read": "recurrent-EP free/nudge contrast, nudge propagated through carry (full) vs per-window (diag); no backprop",
+    "T0_reference": "converged deterministic settle (E1-null floor)"
+  },
+  "fidelity_checks": {
+    "batched_grad_err": 4.440892098500626e-16,
+    "batched_grad_nudge_err": 4.440892098500626e-16,
+    "batched_hessvec_err": 4.440892098500626e-16,
+    "T0_settle_vs_frozen_err": 8.881784197001252e-16,
+    "passed": true
+  },
+  "per_seed": {
+    "42": {
+      "seed": 42,
+      "n_star": 2769,
+      "mu_min": 0.04319073711999279,
+      "T0_converged_floor": {
+        "norm_diag": 25.138331956004354,
+        "norm_cross": 0.00013053884158209855,
+        "cross_over_diag": 5.192820343472274e-06,
+        "settle_steps": [
+          1102,
+          1929,
+          1455,
+          2609,
+          3313,
+          1552
+        ]
+      },
+      "per_T": {
+        "0.0000": {
+          "T": 0.0,
+          "oracle": {
+            "norm_full": 1816.89849622295,
+            "norm_diag": 203.51652381822598,
+            "norm_cross": 1855.6730004290384,
+            "cross_over_diag": 9.118045874675328,
+            "cross_self_se": 1.2658047127585963e-13,
+            "cross_snr": 1.4660026003418244e+16
+          },
+          "resurrection_vs_T0floor": 1755894.7299490783,
+          "local_ep": {
+            "1": {
+              "cos": -0.13343644941417165,
+              "mag_ratio": 0.32339174680227384
+            },
+            "4": {
+              "cos": -0.13343644941417165,
+              "mag_ratio": 0.32339174680227384
+            },
+            "16": {
+              "cos": -0.1334364494141716,
+              "mag_ratio": 0.3233917468022739
+            },
+            "B0_median_cos": -0.13343644941417165,
+            "B0_frac_ge_0.9": 0.0,
+            "n_settle_star": null,
+            "diag_cos_vs_oracle": 0.08646540152177093
+          },
+          "score_cross_cos": NaN,
+          "r_flip": {
+            "r_flip_per_time": 0.0,
+            "flips_total": 0
+          },
+          "wall_s": 1.5
+        },
+        "0.0600": {
+          "T": 0.06,
+          "oracle": {
+            "norm_full": 9137.66243804086,
+            "norm_diag": 58.342225258696914,
+            "norm_cross": 9119.026852661062,
+            "cross_over_diag": 156.30234898011048,
+            "cross_self_se": 8711.164592840463,
+            "cross_snr": 1.046820635228935
+          },
+          "resurrection_vs_T0floor": 30099702.789947875,
+          "local_ep": {
+            "1": {
+              "cos": -0.41009727825709147,
+              "mag_ratio": 0.42053212625386427
+            },
+            "4": {
+              "cos": -0.3443968400588948,
+              "mag_ratio": 0.14992577469708132
+            },
+            "16": {
+              "cos": -0.3399044125663634,
+              "mag_ratio": 0.07669771078825616
+            },
+            "B0_median_cos": 0.01142870080004582,
+            "B0_frac_ge_0.9": 0.0,
+            "n_settle_star": null,
+            "diag_cos_vs_oracle": 0.21011197305173263
+          },
+          "score_cross_cos": -0.11496841155252314,
+          "r_flip": {
+            "r_flip_per_time": 0.27274259653467986,
+            "flips_total": 912,
+            "samples": 60,
+            "time_units": 52.24706437884219
+          },
+          "wall_s": 2.7
+        },
+        "0.1520": {
+          "T": 0.152,
+          "oracle": {
+            "norm_full": 524.6140620746978,
+            "norm_diag": 138.78765033075138,
+            "norm_cross": 493.05809296008135,
+            "cross_over_diag": 3.552607827750174,
+            "cross_self_se": 597.1335673550602,
+            "cross_snr": 0.8257082165787963
+          },
+          "resurrection_vs_T0floor": 684138.4050992718,
+          "local_ep": {
+            "1": {
+              "cos": 0.04444964251695618,
+              "mag_ratio": 6.87803518162865
+            },
+            "4": {
+              "cos": 0.04605773135659369,
+              "mag_ratio": 2.667992100302838
+            },
+            "16": {
+              "cos": -0.14318497663745944,
+              "mag_ratio": 0.9792573566964179
+            },
+            "B0_median_cos": -0.07121862981526486,
+            "B0_frac_ge_0.9": 0.0,
+            "n_settle_star": null,
+            "diag_cos_vs_oracle": 0.2905834875645065
+          },
+          "score_cross_cos": 0.005782852159667481,
+          "r_flip": {
+            "r_flip_per_time": 0.30683542110151485,
+            "flips_total": 1026,
+            "samples": 60,
+            "time_units": 52.24706437884219
+          },
+          "fd_validation": {
+            "npairs": 12,
+            "delta": 1e-05,
+            "full_cos": 0.9999652475548895,
+            "full_relerr": 0.008966793284216401,
+            "diag_cos": 0.9999999999480416,
+            "diag_relerr": 1.391760347140363e-05,
+            "cross_cos": 0.9999670819591022,
+            "cross_relerr": 0.008981012974850537
+          },
+          "wall_s": 6.6
+        },
+        "0.3900": {
+          "T": 0.39,
+          "oracle": {
+            "norm_full": 1590887.5316462938,
+            "norm_diag": 244.3246226829658,
+            "norm_cross": 1590811.2217187092,
+            "cross_over_diag": 6511.055677687207,
+            "cross_self_se": 1557516.8330693746,
+            "cross_snr": 1.0213765835093558
+          },
+          "resurrection_vs_T0floor": 1253857296.6176357,
+          "local_ep": {
+            "1": {
+              "cos": -0.023324790406954985,
+              "mag_ratio": 9.404817952945968e-05
+            },
+            "4": {
+              "cos": 0.023728959739645308,
+              "mag_ratio": 0.0007155728953277804
+            },
+            "16": {
+              "cos": 0.11927176678593443,
+              "mag_ratio": 0.00031712462667500373
+            },
+            "B0_median_cos": -0.005060286731499602,
+            "B0_frac_ge_0.9": 0.0,
+            "n_settle_star": null,
+            "diag_cos_vs_oracle": -0.1618438634371852
+          },
+          "score_cross_cos": -0.05881140273826619,
+          "r_flip": {
+            "r_flip_per_time": 0.46055219151689364,
+            "flips_total": 1540,
+            "samples": 60,
+            "time_units": 52.24706437884219
+          },
+          "wall_s": 3.1
+        }
+      },
+      "wall_s": 16.0
+    }
+  },
+  "resurrection_resolution_scaling": [
+    {
+      "T": 0.04,
+      "n_noise": 16,
+      "cross_over_diag": 78.36927585346245,
+      "cross_over_diag_times_sqrt_n": 313.4771034138498,
+      "cross_snr": 1.0367537823839987
+    },
+    {
+      "T": 0.04,
+      "n_noise": 48,
+      "cross_over_diag": 116.84450868358752,
+      "cross_over_diag_times_sqrt_n": 809.5225025015858,
+      "cross_snr": 1.2621634120599976
+    },
+    {
+      "T": 0.152,
+      "n_noise": 16,
+      "cross_over_diag": 2.887933270775763,
+      "cross_over_diag_times_sqrt_n": 11.551733083103052,
+      "cross_snr": 0.8308003804564321
+    },
+    {
+      "T": 0.152,
+      "n_noise": 48,
+      "cross_over_diag": 35.40463093478724,
+      "cross_over_diag_times_sqrt_n": 245.2904784091052,
+      "cross_snr": 1.0662701292713364
+    },
+    {
+      "T": 0.32,
+      "n_noise": 16,
+      "cross_over_diag": 2039.2672144857056,
+      "cross_over_diag_times_sqrt_n": 8157.068857942822,
+      "cross_snr": 1.034492393083277
+    },
+    {
+      "T": 0.32,
+      "n_noise": 48,
+      "cross_over_diag": 42.328212665128724,
+      "cross_over_diag_times_sqrt_n": 293.25845971833354,
+      "cross_snr": 1.0043946887765665
+    }
+  ],
+  "viability": {
+    "per_seed_rows": {
+      "42": [
+        {
+          "T": 0.0,
+          "loss_initial": 7.805400591149341,
+          "loss_final": 7.2608624551672065,
+          "descent_fraction": 0.06976427790260942
+        },
+        {
+          "T": 0.06,
+          "loss_initial": 7.754296651080306,
+          "loss_final": 6.896143590711346,
+          "descent_fraction": 0.11066807203583129
+        },
+        {
+          "T": 0.152,
+          "loss_initial": 7.739776818433146,
+          "loss_final": 6.957806137649948,
+          "descent_fraction": 0.10103271697975158
+        },
+        {
+          "T": 0.39,
+          "loss_initial": 7.774646369478094,
+          "loss_final": 7.498865230815758,
+          "descent_fraction": 0.03547185628210758
+        }
+      ]
+    },
+    "per_seed_Tcrit": [
+      null
+    ],
+    "T_crit_vehicle": null,
+    "T_crit_toy_xref": 0.152
+  },
+  "dH_arrhenius": {
+    "dH": 0.03222263491644951,
+    "ln_r0": -0.8081141929940603,
+    "T_used": [
+      0.06,
+      0.152,
+      0.39
+    ],
+    "note": "Arrhenius r_flip=r0*exp(-dH/T); dH in vehicle energy units (the prereg's single deciding unknown, now MEASURED)"
+  },
+  "verdict": {
+    "verdict": "NULL-noresurrect",
+    "verdict_token": "NULL",
+    "T_crit_vehicle": null,
+    "T_crit_used": 0.152,
+    "T_read": null,
+    "readable_T_B0": [],
+    "readable_inside_band": [],
+    "readable_outside_band": [],
+    "resurrection_median_by_T": {
+      "0.0600": 30099702.789947875,
+      "0.1520": 684138.4050992718,
+      "0.3900": 1253857296.6176357
+    },
+    "resurrection_resolved_by_T": {
+      "0.0600": false,
+      "0.1520": false,
+      "0.3900": false
+    },
+    "metric_a_resurrect_pass_resolved": false,
+    "metric_a_resurrect_pass_literal_pointest": true,
+    "metric_a_note": "literal point-estimate exceeds 100x at many T but is NOT resolved (oracle cross_snr~1 flat across n_noise 48..512, cross mean fails to concentrate = heavy-tailed pathwise Kramers variance). Resurrection counts only if RESOLVED (snr>=3), per prereg honest_gap #4.",
+    "B0_cos_by_T": {
+      "0.0600": [
+        -0.41009727825709147
+      ],
+      "0.1520": [
+        0.04444964251695618
+      ],
+      "0.3900": [
+        -0.023324790406954985
+      ]
+    }
+  },
+  "runtime_seconds": 65.4
+}
