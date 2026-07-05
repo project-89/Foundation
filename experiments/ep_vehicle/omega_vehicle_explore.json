@@ -1,0 +1,272 @@
+{
+  "label": "EXPLORATORY beyond-prereg: omega on internal-only, a_int=0, outputs pinned",
+  "cells": {
+    "seed42_sig0.3": {
+      "seed": 42,
+      "sigma_omega": 0.3,
+      "regime": "PINNED",
+      "M_a": 0.0001578598503046434,
+      "mean_Omega_int": 8.482703610303213e-06,
+      "std_Omega_int": 9.739422440903222e-05,
+      "guard_cleared": false
+    },
+    "seed42_sig0.5": {
+      "seed": 42,
+      "sigma_omega": 0.5,
+      "regime": "DRIFT",
+      "M_a": 0.7833445949966291,
+      "mean_Omega_int": 0.031173138713802145,
+      "std_Omega_int": 0.11860899473161705,
+      "guard_cleared": false
+    },
+    "seed42_sig0.8": {
+      "seed": 42,
+      "sigma_omega": 0.8,
+      "regime": "DRIFT",
+      "M_a": 0.30167704306583915,
+      "mean_Omega_int": 0.05686007306566521,
+      "std_Omega_int": 0.22148584057809423,
+      "guard_cleared": false
+    },
+    "seed42_sig1.2": {
+      "seed": 42,
+      "sigma_omega": 1.2,
+      "regime": "DRIFT",
+      "M_a": 4637641.127808714,
+      "mean_Omega_int": -0.1310775393051329,
+      "std_Omega_int": 0.47048332317132413,
+      "guard_cleared": false,
+      "guard": {
+        "applicable": true,
+        "T_steps": 1396,
+        "Omega_int": -0.10167412779229552,
+        "prong1_modulus1": {
+          "pass": false,
+          "abs_1_minus_lead": 10.58215750843453,
+          "lambda_lead_mod": 11.58215750843453,
+          "lambda_lead_re": 11.58215750843453,
+          "lambda_lead_im": 0.0,
+          "monodromy_top5_mod": [
+            11.58215750843453,
+            0.31209243556200994,
+            0.01113722629831953,
+            5.841468756695585e-06,
+            4.99650883310889e-14
+          ]
+        },
+        "prong2_rotational": {
+          "pass": false,
+          "cos_vlead_ftangent": 0.04162773175303855,
+          "abs_cos_vlead_usoft": 0.230999896721179,
+          "mu_soft_omega0": 0.2553684141843213
+        },
+        "prong3_ness": {
+          "pass": false,
+          "divfree_frac_omega_on": 0.9646452277379338,
+          "divfree_frac_omega0": 0.9657650646726472,
+          "divfree_dimension_confounded": true,
+          "ness_velocity_pass": true,
+          "state_velocity_on": 0.4516561082998682,
+          "state_velocity_omega0": 4.147044323900421e-15
+        },
+        "all_prongs_clear": false
+      }
+    },
+    "seed42_sig2.0": {
+      "seed": 42,
+      "sigma_omega": 2.0,
+      "regime": "DRIFT",
+      "M_a": 41613793.99427457,
+      "mean_Omega_int": -0.18706481016892043,
+      "std_Omega_int": 1.4069657329224443,
+      "guard_cleared": false,
+      "guard": {
+        "applicable": true,
+        "T_steps": 1730,
+        "Omega_int": -0.0820040492287577,
+        "prong1_modulus1": {
+          "pass": false,
+          "abs_1_minus_lead": 4.67802962637125,
+          "lambda_lead_mod": 5.67802962637125,
+          "lambda_lead_re": 5.67802962637125,
+          "lambda_lead_im": 0.0,
+          "monodromy_top5_mod": [
+            5.67802962637125,
+            0.9669954573575467,
+            0.2183635373359189,
+            0.2183635373359189,
+            4.906588958313781e-05
+          ]
+        },
+        "prong2_rotational": {
+          "pass": false,
+          "cos_vlead_ftangent": 0.8691942476478565,
+          "abs_cos_vlead_usoft": 0.00033812155295026585,
+          "mu_soft_omega0": 0.2553684141843213
+        },
+        "prong3_ness": {
+          "pass": false,
+          "divfree_frac_omega_on": 0.9674241090705701,
+          "divfree_frac_omega0": 0.9657650646726472,
+          "divfree_dimension_confounded": true,
+          "ness_velocity_pass": true,
+          "state_velocity_on": 1.8744205354381112,
+          "state_velocity_omega0": 4.147044323900421e-15
+        },
+        "all_prongs_clear": false
+      }
+    },
+    "seed43_sig0.3": {
+      "seed": 43,
+      "sigma_omega": 0.3,
+      "regime": "PINNED",
+      "M_a": 6.449598622002913e-22,
+      "mean_Omega_int": 7.025293497983688e-14,
+      "std_Omega_int": 3.278450223096707e-14,
+      "guard_cleared": false
+    },
+    "seed43_sig0.5": {
+      "seed": 43,
+      "sigma_omega": 0.5,
+      "regime": "LOCKED",
+      "M_a": 0.25228277810146177,
+      "mean_Omega_int": 0.03402040724540265,
+      "std_Omega_int": 0.0905489571188186,
+      "guard_cleared": false
+    },
+    "seed43_sig0.8": {
+      "seed": 43,
+      "sigma_omega": 0.8,
+      "regime": "DRIFT",
+      "M_a": 103.01674106579175,
+      "mean_Omega_int": 0.1469069670548528,
+      "std_Omega_int": 0.12158761601589121,
+      "guard_cleared": false,
+      "guard": {
+        "applicable": true,
+        "T_steps": 338,
+        "Omega_int": 0.38989720429994545,
+        "prong1_modulus1": {
+          "pass": false,
+          "abs_1_minus_lead": 11.143111065624208,
+          "lambda_lead_mod": 12.143111065624208,
+          "lambda_lead_re": 12.143111065624208,
+          "lambda_lead_im": 0.0,
+          "monodromy_top5_mod": [
+            12.143111065624208,
+            0.11004661796823423,
+            0.012172894983996832,
+            0.0004656844991107626,
+            5.0538885201339505e-06
+          ]
+        },
+        "prong2_rotational": {
+          "pass": false,
+          "cos_vlead_ftangent": 0.3089349472152631,
+          "abs_cos_vlead_usoft": 0.6299397557379977,
+          "mu_soft_omega0": 0.3125443329096652
+        },
+        "prong3_ness": {
+          "pass": false,
+          "divfree_frac_omega_on": 0.9693358434953666,
+          "divfree_frac_omega0": 0.9744655112181454,
+          "divfree_dimension_confounded": true,
+          "ness_velocity_pass": true,
+          "state_velocity_on": 0.7271564423314555,
+          "state_velocity_omega0": 3.143257667286462e-15
+        },
+        "all_prongs_clear": false
+      }
+    },
+    "seed43_sig1.2": {
+      "seed": 43,
+      "sigma_omega": 1.2,
+      "regime": "DRIFT",
+      "M_a": 1.5303834360301635e+22,
+      "mean_Omega_int": 0.3703494077144089,
+      "std_Omega_int": 0.5327786158689863,
+      "guard_cleared": false,
+      "guard": {
+        "applicable": true,
+        "T_steps": 551,
+        "Omega_int": 0.23917546811166915,
+        "prong1_modulus1": {
+          "pass": false,
+          "abs_1_minus_lead": 5.649288656711053,
+          "lambda_lead_mod": 6.649288656711053,
+          "lambda_lead_re": 6.649288656711053,
+          "lambda_lead_im": 0.0,
+          "monodromy_top5_mod": [
+            6.649288656711053,
+            3.6614298005548176,
+            2.5115225772555796,
+            0.43773021011017066,
+            0.0006131738757939359
+          ]
+        },
+        "prong2_rotational": {
+          "pass": false,
+          "cos_vlead_ftangent": 0.7261153563343932,
+          "abs_cos_vlead_usoft": 0.6645349676980397,
+          "mu_soft_omega0": 0.3125443329096652
+        },
+        "prong3_ness": {
+          "pass": false,
+          "divfree_frac_omega_on": 0.9293763075022964,
+          "divfree_frac_omega0": 0.9744655112181454,
+          "divfree_dimension_confounded": true,
+          "ness_velocity_pass": true,
+          "state_velocity_on": 0.3224581347104787,
+          "state_velocity_omega0": 3.143257667286462e-15
+        },
+        "all_prongs_clear": false
+      }
+    },
+    "seed43_sig2.0": {
+      "seed": 43,
+      "sigma_omega": 2.0,
+      "regime": "DRIFT",
+      "M_a": 1.0600955569640955e+21,
+      "mean_Omega_int": 0.8613857621464956,
+      "std_Omega_int": 1.598778457318206,
+      "guard_cleared": false,
+      "guard": {
+        "applicable": true,
+        "T_steps": 123,
+        "Omega_int": 1.0747500457680998,
+        "prong1_modulus1": {
+          "pass": false,
+          "abs_1_minus_lead": 1.4285921272171618,
+          "lambda_lead_mod": 2.428592127217162,
+          "lambda_lead_re": 2.4203107794193284,
+          "lambda_lead_im": 0.200388251671055,
+          "monodromy_top5_mod": [
+            2.428592127217162,
+            2.428592127217162,
+            0.8686624455418487,
+            0.8686624455418487,
+            0.482445183130373
+          ]
+        },
+        "prong2_rotational": {
+          "pass": false,
+          "cos_vlead_ftangent": 0.6327253287877969,
+          "abs_cos_vlead_usoft": 0.03157845838948883,
+          "mu_soft_omega0": 0.3125443329096652
+        },
+        "prong3_ness": {
+          "pass": false,
+          "divfree_frac_omega_on": 0.9591945754639031,
+          "divfree_frac_omega0": 0.9744655112181454,
+          "divfree_dimension_confounded": true,
+          "ness_velocity_pass": true,
+          "state_velocity_on": 2.1333351898788466,
+          "state_velocity_omega0": 3.143257667286462e-15
+        },
+        "all_prongs_clear": false
+      }
+    }
+  },
+  "any_guard_cleared": false,
+  "any_LOCKED": true
+}

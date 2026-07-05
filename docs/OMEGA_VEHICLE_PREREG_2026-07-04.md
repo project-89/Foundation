@@ -470,3 +470,31 @@ reported as such, not forced.
 *(§6 SMOKE RECORD and §7 RESULTS are appended after their runs; nothing above this line changes.
 The run is GATED on this file being git-committed BEFORE launch. NO RUN was performed in producing
 this document.)*
+
+---
+
+## 7. RESULTS (appended 2026-07-04, after the git-committed freeze `62841d3`)
+
+**Run executed.** Rig `experiments/ep_vehicle/omega_vehicle_test.py`; results
+`experiments/ep_vehicle/omega_vehicle_results.json` (63 cells, 183.7 s, deterministic); full write-up
+`docs/OMEGA_VEHICLE_TEST_2026-07-04.md`.
+
+**FROZEN VERDICT: PARTIAL** — ω restore opens the non-equilibrium sector (diagnosis confirmed: PINNED
+→ sustained current, E1-null broken) but that sector is **chaotic drift, not the pre-registered clean
+limit cycle** (positive claim refuted).
+
+- **(a)** 0 of 31 near-unit-eigenvalue cells clear the §3.5 same-word guard. Baseline M_a ≤ 7.5×10⁻³⁵
+  (E1-null); near-unit M_a = chaotic Lyapunov explosion (up to 3×10³⁹). Best guard near-miss:
+  monodromy modulus 1.0025 (prong 1) contaminated by the ω = 0 gradient soft mode (|cos u_soft| = 0.47,
+  prong 2); the clean-rotational cell is *expanding* (modulus 1.15). No symmetry-pinned Floquet-1 mode.
+- **(b)** live current YES (‖θ̇_int‖ 4×10⁻¹⁵ → 2.4, collapses at ω = 0); barrier-free MARGINAL
+  persistence NO (positive Lyapunov, perturbations grow ×5000).
+- **(c)** ‖cross‖/‖diag‖ rises from 6.9×10⁻¹⁴ but EXPLODES chaotically (6×10¹⁰⁹); forward-eligibility cos
+  NULL (median 0.029).
+- **(d)** literal NULL-falsifier does not fire (ω ≠ 0 verifiably changes the sector) → PARTIAL.
+
+The Adler racetrack band [a, K_eff] ≈ [0.25, 1.5] does NOT exist on dense random spin-glass W with
+clamp + anchor pinning (PINNED → chaos), robust across 3 seeds × 3 anchors AND an internal-only-ω
+best-shot probe (`omega_vehicle_explore.json`). Prong-3-literal was found dimension-confounded on the
+near-complete free graph (reported, not relabeled; guard verdict driven by prongs 1 & 2). Honest gaps
+§4 stand; §6 SMOKE RECORD folded into the results doc.
