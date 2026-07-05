@@ -174,3 +174,33 @@ becomes literally, mathematically alive (oscillating) rather than settled (dead)
 vehicle that learns on the phase/harmonic sector, and reservoir computing (option iv) is recognized as
 "read the harmonic circulation you don't train" — with the fading-memory ceiling set by the harmonic
 capacity dim H¹, not by exponential basin-forgetting.
+
+### 8.1 RESULT (2026-07-04): the first test is a NULL-by-CHAOS — the door did NOT open on generic coupling
+
+`OMEGA_VEHICLE_TEST_2026-07-04.md` (referee-reproduced bit-exact). **The MATH is confirmed** (the
+derive phase: ω IS the harmonic 1-form; the graph cycle-space, β₁ = 253, IS the in-principle
+durable-continuous-topological memory). **But the PHYSICS on this substrate refused to cooperate, and
+the same-word guard we built earned its keep:**
+
+- **The Adler transition that didn't happen:** on the vehicle's dense random-sign (spin-glass) W,
+  restoring ω goes **PINNED → CHAOS, skipping the clean phase-locked racetrack.** σ_ω = 0 → M_a ≈ 1e-6
+  (the E1-null bowl); σ_ω = 1.5 (the predicted racetrack band) → M_a ≈ 4e7 = exp(+Lyapunov·N) = chaos.
+  No clean-limit-cycle window exists between the bowl and the chaos.
+- **Guard held:** the near-unit carry-map eigenvalue is a **mislabeled chaotic/expanding mode**, not a
+  marginal circulation — across all 63 cells the two guard prongs (modulus ≈ 1 AND rotationally clean)
+  are **mutually exclusive.** No Floquet-1 mode survives. **Chaos is a memory-DESTROYER** (positive
+  Lyapunov forgets *faster* than the bowl's slow ρ^N) — the opposite of what the reframing promised.
+- **⇒ the durable-vs-differentiable tension STANDS** on generic/frustrated coupling. Predictions (a)-(c)
+  all NULL.
+
+**HONEST OPEN HYPOTHESIS (NOT established — the next test, explicitly labeled to avoid goalpost-moving):**
+the reframing needs a clean limit cycle, and generic random-sign coupling chaoses instead of locking.
+A clean, coherent limit cycle requires **structured coupling that phase-locks** — and the natural
+candidate is **criticality: the edge of chaos** (between the frozen bowl and the spin-glass chaos),
+which is *the program's own central claim* (learned-K sustains criticality; `reference_learned_k_
+sustains_criticality`). The random-W vehicle sits deep in the chaotic phase and does **not** test the
+critical/learned-K regime. So the door is not proven shut — it is **narrowed to one question**: does
+the ω≠0 sector form clean marginal-mode limit cycles specifically at criticality / on structured learned
+coupling? That is a NEW pre-registered test (structured or critically-tuned W), not a rescue of this
+one. Until it runs, the honest status is: **harmonic memory does not form on generic coupling; whether
+it forms at criticality is open.**
