@@ -74,3 +74,26 @@ The frozen tokens adjudicate the memory law; the β column adjudicates τ* — s
 pre-committed, both before the rows. If the window lands at 1.12 AND the RG bridge is later made,
 the whole arc gets STRONGER. If the bridge cannot be made, the ledger stays honest. Either way:
 **read the β column first.**
+
+---
+
+## POST-ROWS SCORING (2026-07-05 — per the pre-committed rule above; rows + referee in)
+
+**COLUMN B (edge placement / τ*) — THE BANKED PREDICTION CONFIRMED EXACTLY.** β = 2/π is
+disordered bulk on the honest geometry (r = 0.025, τ_e = 1.05); the marginal window is β = 1.00–3.00,
+onset bracketed between 0.80 and 1.12 — the lattice's OWN bare BKT, precisely as predicted. **The
+marginal window EXCLUDES 2/π.** Ledger line, verbatim as pre-committed: *"memory law [status per
+Column A] at criticality; edge placement still resting entirely on the LT-03 identification."* The
+bare-vs-renormalized RG bridge (§4) is now THE live question under both τ* and α. The universal-jump
+reading remains the one principled route by which this arc gets stronger.
+
+**COLUMN A (the memory law) — NULL AS FROZEN; interpretation referee-contested; v2 mandatory.**
+Zero POWER tokens certified ⇒ the frozen adjudicator's NULL stands as recorded (no relabeling). BUT:
+the per-cell record shows a 6-β contiguous marginal window (τ_e 15.8 → 1014.8 vs ~1 in the bulks;
+power-favoured ΔAIC to +12,344; α tracking ~1.4–2.2× the spin-wave η/2; generic control 33/33
+nothing), failed on ONE tooth (decade-stability) — and the referee's debias check shows that tooth
+is ESTIMATOR-BIAS-DOMINATED (a true power law fails it at these exponents; debiased data certifies
+POWER at QLRO exponents; controls untouched). Per the referee's mandate: "the tension is a LAW" is
+NOT banked; the v2 prereg (unbiased estimator, log-lag split, hardened equilibration) is mandatory
+and predicted to certify. Column A's honest status: **UNRESOLVED-PENDING-V2 — the window is real
+and marginal; its scale-free shape certification awaits an unbiased instrument.**
