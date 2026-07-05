@@ -87,6 +87,13 @@ the track lasts because you keep paying to push the ball around it (**entropy ex
   `ΔEP = Cov_path(loss, ∂_K S)` that keeps appearing IS the rotational/non-equilibrium content of the
   flow leaking into the equilibrium formalism. Every time we bolt on the "entropy-production
   correction," that is the harmonic/oscillatory sector knocking on the door of the gradient theory.
+  **NOW EMPIRICALLY CONFIRMED (`BASIN_CREDIT_T_2026-07-04.md`, NULL):** T>0 does NOT open the basin
+  door — there is NO GOLDILOCKS temperature (hot enough to read = hot enough to *forget* the carry;
+  cold enough to remember = Kramers-locked; between = heavy-tailed, snr≈1 flat, un-concentrable). The
+  measured barrier ΔH≈0.026 was *below* the prereg's own "shallow-barrier would rescue it" threshold,
+  and it STILL didn't rescue — **the tension survived its own pre-registered falsifier.** The discrete
+  π₀ basin channel is not regularized into a smooth π₁ gradient by finite noise; it is a *closed door*,
+  which is exactly the elimination that points at the harmonic one.
 
 Three independent negatives, one cause: **we are working in the gradient sector of a system whose
 memory lives in the harmonic sector.**
