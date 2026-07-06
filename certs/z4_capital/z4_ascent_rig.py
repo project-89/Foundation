@@ -40,10 +40,16 @@ FROZEN-PENDING (A1 coordinate).  A1 converges the exact band-normalization thres
 ===========================================================================================
 BOTH-WAY FROZEN READING (committed BEFORE any verdict run; the smoke decides NOTHING):
 
-  TOKEN "BINDS"    <=> the ascent terminates with z_bar pinned at a boundary where a PHYSICS check
-                       is TIGHT (active-set nonempty at the terminus) AND the KKT multiplier proxy
-                       mu_top > 0 (a positive-Chat move exists but is rejected by that wall).  Then
-                       the constrained-ascent SELECTION is the leading candidate; the integer
+  TOKEN "BINDS"    <=> the ascent terminates with z_bar pinned at a boundary where a DIRECTION-RELEVANT
+                       PHYSICS wall is TIGHT AND the KKT multiplier proxy mu_top > 0 (a positive-Chat
+                       move exists but is rejected by THAT wall).  DIRECTION-RELEVANT (the INCOHERENCE
+                       GUARD, sec 7.5, referee blocker 1): the ascent's MEASURED direction sign(dChat/dz)
+                       decides which wall can halt it -- (direction UP & a CEILING tight) OR (direction
+                       DOWN & a FLOOR tight).  A FLOOR alone (4a ceil(pi), 4b d+1/bipartite parity) under
+                       an UP ascent can NEVER emit BINDS -- a floor binds only a downward ascent.  mu_top
+                       counts ONLY direction-relevant rejections (ceiling-if-UP / floor-if-DOWN); parity
+                       / connectivity / null rejections are EXCLUDED (blocker 2 -- they manufactured a
+                       spurious mu_top>0 that latched the run away from RUNS-AWAY).  The integer
                        coordination it lands on is READ OUT (never fed in).  z=4 still NOT "derived":
                        BINDS at z_bar~=d+1 would CONFIRM the reformulation's premise, not close E4.
 
@@ -64,7 +70,22 @@ BOTH-WAY FROZEN READING (committed BEFORE any verdict run; the smoke decides NOT
 
   Neither token is privileged.  The verdict run (orchestrator-gated) emits one of the three verbatim
   (STALLED-INFEASIBLE folds into AMBIGUOUS).  A genuine BINDS requires the terminus to be FEASIBLE
-  (all floors satisfied) AND a wall pressing (mu_top > 0) -- a stall below a floor is neither.
+  (all floors satisfied) AND a DIRECTION-RELEVANT wall pressing (mu_top > 0) -- a stall below a floor
+  is neither, and a floor tight under an UP ascent is RUNS-AWAY, not BINDS.
+
+  === REFEREE AMENDMENT (2026-07-06, PRE-GATE; the gate has NOT opened, no verdict run) ===
+  The staged rig was REFEREE-BLOCKED: biased toward BINDS (the honest RUNS-AWAY null was mechanically
+  unreachable).  THREE fixes, all here, mirrored in docs/Z4_ASCENT_PREREG_2026-07-06.md "AMENDMENT":
+    (1) INCOHERENCE GUARD (sec 7.5): BINDS requires a DIRECTION-RELEVANT wall (ceiling-if-UP /
+        floor-if-DOWN) -- floors can no longer emit BINDS against the measured UP ascent (token logic,
+        ascent()).
+    (2) mu_top counts ONLY direction-relevant rejections -- parity/structural/null rejections (which
+        carry positive Chat-gain ALWAYS) are excluded, so they can't manufacture mu_top>0 (ascent()).
+    (3) RECONCILED with the prereg sec 3.7/sec 6 pre-commit: the floors-only DEFAULT (4a+4b+struct, 4c
+        DISABLED) now ACTUALLY emits RUNS-AWAY (smoke ARM b), a LOCALITY-SENSITIVITY arm (r_local grid;
+        a z=4 halt must be locality-STABLE to count) is added to the verdict grid, and the LIVE-TWIST
+        BUDGET-CONSERVING arm (per-bond K=budget/E; sign(dChat/dz) MEASURED & logged per step) is
+        first-class (smoke ARM d) -- if the direction flips DOWN the z=4 FLOORS become the live walls.
 
 ===========================================================================================
 Tiers (never rounded up): PROVEN-KERNEL / IMPORTED / DERIVED / CONSISTENT / FRONTIER.
@@ -86,7 +107,7 @@ Sources (file:line, verified on disk 2026-07-06):
 
 Standalone numpy/scipy + the frozen cert import.  Deterministic given seeds.
 Run:
-  python3 z4_ascent_rig.py --smoke                 # the 4 smoke tests + launch cmd + runtime projection
+  python3 z4_ascent_rig.py --smoke                 # smoke arms a/b/c/d + units + grep + launch + runtime
   python3 z4_ascent_rig.py --time-one-eval         # wall-time of one frozen objective evaluation
   # THE VERDICT RUN IS ORCHESTRATOR-GATED AND IS NOT INVOKED HERE.
 """
@@ -147,30 +168,44 @@ D_STAR = _load_D_star()
 class FrozenObjective:
     """Chat(graph) via the imported frozen dynamics+measure.  NO re-derivation of the objective."""
 
-    def __init__(self, n_seeds=4, n_steps=20000, D=None, r=6.0, k_init=None):
+    def __init__(self, n_seeds=4, n_steps=20000, D=None, r=6.0, k_init=None,
+                 conserve_budget=False, budget=None):
         self.n_seeds = int(n_seeds)
         self.n_steps = int(n_steps)
         self.D = float(D_STAR if D is None else D)          # frozen regime dial
         self.r = float(r)
         self.k_init = float(K_BKT if k_init is None else k_init)   # leg-1 static K = K_BKT
+        # BUDGET-CONSERVING (LIVE-TWIST) mode (prereg sec 2 / sec 3.7c; referee blocker 4): hold the total
+        # coupling budget SUM(K) fixed so per-bond K = budget/E DILUTES as z grows.  `budget` is set by the
+        # ascent from the SEED (= K_BKT * E_seed, z-free -- no literal 4).  Static-K mode leaves K=K_BKT.
+        self.conserve_budget = bool(conserve_budget)
+        self.budget = None if budget is None else float(budget)
         self.n_evals = 0
         self.eval_secs = 0.0
 
     def chat(self, src, dst, N, z_bar):
-        """Return (Chat_mean, aux) for a graph.  leg-1 static-K (eta_K=0), noise=D*, frozen seeds."""
+        """Return (Chat_mean, aux) for a graph.  leg-1 static-K (eta_K=0), noise=D*, frozen seeds.
+        In conserve_budget mode the per-bond K = budget/E DILUTES with edge count (the LIVE-TWIST): this
+        is what lets sign(dChat/dz) FLIP DOWN, making the z=4 FLOORS the live walls (blocker 4)."""
         t0 = time.time()
         src = np.asarray(src, int); dst = np.asarray(dst, int)
+        E = int(len(src))
+        if self.conserve_budget and self.budget is not None and E > 0:
+            k_bond = self.budget / E          # conserved SUM(K) spread over E bonds (diluting)
+        else:
+            k_bond = self.k_init              # static per-bond K = K_BKT (leg-1)
         chats, iphis = [], []
         for s in range(self.n_seeds):
             theta, K, _ = run_dynamics_frozen(
-                src, dst, N, r=self.r, eta_K=0.0, K_init=self.k_init,
+                src, dst, N, r=self.r, eta_K=0.0, K_init=k_bond,
                 n_steps=self.n_steps, noise=self.D, seed=s)
             m = measure_frozen(theta, K, src, dst, N, z_bar)
             chats.append(m["C_hat"]); iphis.append(m["I_phi"])
         self.n_evals += 1
         self.eval_secs += time.time() - t0
         return float(np.mean(chats)), dict(I_phi=float(np.mean(iphis)),
-                                           C_hat_std=float(np.std(chats)))
+                                           C_hat_std=float(np.std(chats)),
+                                           k_bond=float(k_bond))
 
 
 # ===========================================================================
@@ -394,6 +429,7 @@ class Check4a_VarianceFloor:
     No digit '4' anywhere."""
     name = "4a_variance_cross_floor"
     physics = True
+    wall_type = "floor"          # binds only against a DOWNward ascent (INCOHERENCE GUARD, sec 7.5)
 
     def evaluate(self, g, g_prev=None):
         z = g.z_bar()
@@ -401,9 +437,9 @@ class Check4a_VarianceFloor:
         feasible = z >= floor
         slack = z - floor
         if g_prev is None:
-            return feasible, slack
+            return feasible, slack, (None if feasible else "floor")
         legal = feasible or (z >= g_prev.z_bar())
-        return legal, slack
+        return legal, slack, (None if legal else "floor")
 
 
 class Check4b_DiracBipartite:
@@ -416,20 +452,24 @@ class Check4b_DiracBipartite:
     d+1 is written as d+1, never as a literal.  No digit '4' anywhere."""
     name = "4b_dirac_bipartite_floor"
     physics = True
+    wall_type = "floor"          # the d+1 clause is a FLOOR; the parity clause is STRUCTURAL (never a
+                                 # directional wall) -- INCOHERENCE GUARD + mu_top exclusion (sec 7.5)
 
     def evaluate(self, g, g_prev=None):
         d = D_SPATIAL
         bip = g.two_coloring() is not None
         if not bip:
-            return False, -math.inf          # bipartite is HARD (no restoration)
+            # bipartite is HARD & STRUCTURAL: never restored, and a same-color (odd-cycle) rejection is
+            # NOT a directional wall -> its (always-positive) Chat-gain must be EXCLUDED from mu_top.
+            return False, -math.inf, "parity"
         z = g.z_bar()
         floor = d + 1
         feasible = z >= floor
         slack = z - floor
         if g_prev is None:
-            return feasible, slack
+            return feasible, slack, (None if feasible else "floor")
         legal = feasible or (z >= g_prev.z_bar())
-        return legal, slack
+        return legal, slack, (None if legal else "floor")
 
 
 class Check4c_BandCeiling:
@@ -443,6 +483,7 @@ class Check4c_BandCeiling:
     D_ref/K_BKT, an arithmetic of imports, never a literal."""
     name = "4c_edge_law_band_ceiling"
     physics = True
+    wall_type = "ceiling"        # binds only against an UPward ascent (the direction that halts dChat/dz>0)
 
     def __init__(self, D_ref, enabled=False):
         self.D_ref = float(D_ref)       # FROZEN-PENDING A1
@@ -450,7 +491,7 @@ class Check4c_BandCeiling:
 
     def evaluate(self, g, g_prev=None):
         if not self.enabled:
-            return True, math.inf       # DISABLED: honest default (no in-tree-derived ceiling)
+            return True, math.inf, None    # DISABLED: honest default (no in-tree-derived ceiling)
         z = g.z_bar()
         beta_edge = K_BKT
         k_bulk = z * K_BKT * K_BKT
@@ -458,9 +499,9 @@ class Check4c_BandCeiling:
         feasible = beta_bulk <= beta_edge
         slack = beta_edge - beta_bulk
         if g_prev is None:
-            return feasible, slack
+            return feasible, slack, (None if feasible else "ceiling")
         legal = feasible or (z <= g_prev.z_bar())
-        return legal, slack
+        return legal, slack, (None if legal else "ceiling")
 
 
 class Check4d_SCHAConsistency:
@@ -470,6 +511,7 @@ class Check4d_SCHAConsistency:
     4d NULL).  Included to represent the confirmed NULL honestly.  No digit '4' anywhere."""
     name = "4d_scha_consistency_null"
     physics = True
+    wall_type = "null"           # z-degenerate NULL: never rejects; never a directional wall
 
     def evaluate(self, g, g_prev=None):
         z = g.z_bar()
@@ -478,7 +520,7 @@ class Check4d_SCHAConsistency:
         c_star = (k_bulk / r0) if r0 > 0.0 else 0.0
         legal = c_star > 2.0
         slack = c_star - 2.0
-        return legal, slack
+        return legal, slack, (None if legal else "null")
 
 
 class CheckStructural_Connected:
@@ -487,9 +529,11 @@ class CheckStructural_Connected:
     firing it never counts as a constraint 'binding' (RUNS-AWAY is judged on physics checks only)."""
     name = "structural_connected"
     physics = False
+    wall_type = "structural"     # engine legality, NOT a directional wall -> excluded from mu_top
 
     def evaluate(self, g, g_prev=None):
-        return g.is_connected(), 0.0
+        ok = g.is_connected()
+        return ok, 0.0, (None if ok else "connectivity")
 
 
 def build_checks(D_ref=None, enable_4c=False, active=("4a", "4b", "4c", "4d", "struct")):
@@ -511,6 +555,24 @@ def legality(g, checks, g_prev=None):
     return (len(rejecting) == 0), rejecting
 
 
+def legality_detail(g, checks, g_prev=None):
+    """Like legality(), but returns the REJECTION DETAILS so the DIRECTION-RELEVANT KKT multiplier can
+    be computed (referee blockers 1+2; sec 7.5).  Returns (all_legal, rej) with
+    rej = [(name, wall_type, reason), ...] for every REJECTING check.  `reason` in
+    {'floor','ceiling','parity','connectivity','null'} is what the direction filter reads: ONLY a
+    'ceiling' rejection counts toward mu_top when the measured ascent is UP, ONLY a 'floor' rejection
+    when DOWN.  'parity'/'connectivity'/'null' (structural / z-degenerate) NEVER count -- that exclusion
+    is exactly the fix for the manufactured-mu_top latch (same-color/bipartite-parity rejections)."""
+    rej = []
+    for c in checks:
+        res = c.evaluate(g, g_prev)
+        legal = res[0]
+        reason = res[2] if len(res) > 2 else None
+        if not legal:
+            rej.append((c.name, getattr(c, "wall_type", "structural"), reason))
+    return (len(rej) == 0), rej
+
+
 # ===========================================================================
 # THE ASCENT DRIVER  --  greedy or annealed capital ascent SUBJECT to legality.
 # Tracks z_bar, the active-set (which checks reject), and mu_top (KKT multiplier proxy = the best
@@ -530,33 +592,61 @@ def ascent(g0, objective, checks, n_steps=200, n_propose=8, r_local=None, mode="
             r_local = float(np.median(np.linalg.norm(g.pos[s] - g.pos[d], axis=1))) * 1.25
         else:
             r_local = 1.5
+    # BUDGET-CONSERVING (LIVE-TWIST) setup (blocker 4): freeze the conserved budget at the SEED value so
+    # per-bond K = budget/E dilutes with z.  budget = K_BKT * E_seed is z-free (no literal 4).  Static-K
+    # runs leave the objective untouched (conserve_budget=False).
+    if getattr(objective, "conserve_budget", False):
+        objective.budget = K_BKT * max(len(g0.edges), 1)
     chat0, _ = objective.chat(*g.src_dst(), g.N, g.z_bar())
     trace = []
     T = T0
-    runaway_physics_bind_seen = False
     stale = 0
     for step in range(n_steps):
         moves = propose_moves(g, r_local, n_propose, rng)
-        legal_evals, rejected_gains, reject_active = [], [], defaultdict(int)
+        legal_evals, reject_active = [], defaultdict(int)
+        move_probes = []        # (dz, dc, kind) for EVERY proposed move -> the MEASURED ascent DIRECTION
+        rejected_records = []   # (dc, rej) per rejected move; rej=[(name,wall_type,reason),...]
         for mv in moves:
             ng = apply_move(g, mv)
-            ok, rejecting = legality(ng, checks, g_prev=g)
+            ok, rej = legality_detail(ng, checks, g_prev=g)
+            c, _ = objective.chat(*ng.src_dst(), ng.N, ng.z_bar())
+            dz = ng.z_bar() - g.z_bar()
+            dc = c - chat0
+            move_probes.append((dz, dc, mv[0]))
             if ok:
-                c, _ = objective.chat(*ng.src_dst(), ng.N, ng.z_bar())
-                legal_evals.append((c - chat0, mv, ng, c))
+                legal_evals.append((dc, mv, ng, c))
             else:
-                # rejected: measure the Chat gain it WOULD have delivered (the multiplier probe)
-                c, _ = objective.chat(*ng.src_dst(), ng.N, ng.z_bar())
-                rejected_gains.append(c - chat0)
-                physics_reject = [nm for nm in rejecting
-                                  if nm in {ch.name for ch in checks if getattr(ch, "physics", False)}]
-                for nm in rejecting:
+                rejected_records.append((dc, rej))
+                for (nm, wt, reason) in rej:
                     reject_active[nm] += 1
-                if physics_reject and (c - chat0) > 0:
-                    runaway_physics_bind_seen = True
-        # KKT multiplier proxy: best positive Chat-gain among REJECTED moves
-        mu_top = max([gp for gp in rejected_gains], default=float("-inf"))
-        mu_top = mu_top if mu_top != float("-inf") else 0.0
+        # ---- MEASURED ascent direction: slope of dChat vs dz (blocker 4; prereg sec 3 direction test).
+        #      Use PURE degree moves (edge_add/edge_remove: dz=+/-2/N at fixed N) so this is d(Chat)/dz,
+        #      falling back to all moves if none.  In static-K it comes out UP; a diluting budget can
+        #      flip it DOWN. ----
+        edge_pb = [(dz, dc) for (dz, dc, kd) in move_probes
+                   if kd in ("edge_add", "edge_remove") and abs(dz) > 1e-9]
+        pb = edge_pb if edge_pb else [(dz, dc) for (dz, dc, kd) in move_probes if abs(dz) > 1e-9]
+        den = sum(dz * dz for (dz, dc) in pb)
+        slope = (sum(dz * dc for (dz, dc) in pb) / den) if den > 0.0 else 0.0
+        if slope > 1e-9:
+            direction, relevant_reason = "UP", "ceiling"     # presses UP -> only a CEILING can halt it
+        elif slope < -1e-9:
+            direction, relevant_reason = "DOWN", "floor"     # presses DOWN -> only a FLOOR can halt it
+        else:
+            direction, relevant_reason = "FLAT", None
+        # ---- KKT multiplier proxy = best positive dChat among moves rejected by the DIRECTION-RELEVANT
+        #      WALL ONLY (ceiling-reason if UP, floor-reason if DOWN; blockers 1+2).  Parity / connectivity
+        #      / null and wrong-direction rejections are EXCLUDED -- they manufactured a spurious mu_top>0
+        #      that latched the run away from the honest RUNS-AWAY null. ----
+        mu_candidates, relevant_press, relevant_tight = [], set(), set()
+        for (dc, rej) in rejected_records:
+            hit = [nm for (nm, wt, reason) in rej if reason == relevant_reason]
+            if hit:
+                relevant_tight.update(hit)
+                if dc > 0:
+                    relevant_press.update(hit)
+                    mu_candidates.append(dc)
+        mu_top = max(mu_candidates, default=0.0)
         mu_top = max(mu_top, 0.0)
 
         accepted = None
@@ -570,17 +660,19 @@ def ascent(g0, objective, checks, n_steps=200, n_propose=8, r_local=None, mode="
                 if dg > 0 or rng.random() < math.exp(dg / max(T, 1e-9)):
                     accepted = (dg, mv, ng, c)
         rec = dict(step=step, z_bar=g.z_bar(), N=g.N, chat=chat0,
-                   mu_top=float(mu_top),
+                   mu_top=float(mu_top), dChat_dz=float(slope), direction=direction,
+                   relevant_active=sorted(relevant_press), relevant_tight=sorted(relevant_tight),
                    active_set=sorted([k for k, v in reject_active.items() if v > 0]),
                    physics_active=sorted([k for k, v in reject_active.items() if v > 0
                                           and any(ch.name == k and getattr(ch, "physics", False)
                                                   for ch in checks)]),
-                   n_legal=len(legal_evals), n_rejected=len(rejected_gains),
+                   n_legal=len(legal_evals), n_rejected=len(rejected_records),
                    accepted=(None if accepted is None else accepted[1][0]))
         trace.append(rec)
         if verbose:
             print(f"  step {step:3d} z_bar={g.z_bar():.3f} N={g.N:3d} Chat={chat0:.4f} "
-                  f"mu_top={mu_top:.4f} phys_active={rec['physics_active']} "
+                  f"dir={direction} dCdz={slope:+.4f} mu_top={mu_top:.4f} "
+                  f"rel_active={rec['relevant_active']} phys_active={rec['physics_active']} "
                   f"acc={rec['accepted']}")
         if accepted is None:
             stale += 1
@@ -591,32 +683,51 @@ def ascent(g0, objective, checks, n_steps=200, n_propose=8, r_local=None, mode="
             g = accepted[2]; chat0 = accepted[3]
         T *= T_decay
 
-    # ---- read out the terminal token (both-way frozen; the smoke does NOT decide the verdict) ----
-    # FEASIBILITY of the terminal graph under the PHYSICS floor checks (pure, g_prev=None): a genuine
-    # BIND requires the ascent to have REACHED the feasible band, not merely stalled below a floor.
+    # ---- read out the terminal token (both-way frozen, DIRECTION-AWARE; the smoke decides NOTHING) ----
+    # A genuine BIND requires (i) the terminus FEASIBLE (in the band, not stalled below a floor) AND
+    # (ii) a DIRECTION-RELEVANT wall pressing: a CEILING if the MEASURED ascent is UP, a FLOOR if DOWN.
+    # INCOHERENCE GUARD (sec 7.5, blocker 1): a floor tight under an UP ascent -- or a ceiling under a
+    # DOWN ascent -- can NEVER emit BINDS; `relevant_active` is empty by construction in that case, so
+    # such a run reads RUNS-AWAY (or AMBIGUOUS), never BINDS.
     phys_checks = [c for c in checks if getattr(c, "physics", False)]
     feasible_terminal = all(c.evaluate(g, None)[0] for c in phys_checks)
-    terminal = trace[-1] if trace else dict(z_bar=g.z_bar(), physics_active=[], mu_top=0.0)
-    phys_bind = len(terminal["physics_active"]) > 0
-    pressing = terminal["mu_top"] > 1e-6
-    z_climbed = g.z_bar() > g0.z_bar() + 0.25
-    if feasible_terminal and phys_bind and pressing:
-        token = "BINDS"                      # reached the band AND a wall presses (mu_top>0)
-    elif (not phys_bind) and z_climbed and not runaway_physics_bind_seen:
-        token = "RUNS-AWAY"                  # no physics wall ever bound the accepted trajectory
-    elif (not feasible_terminal) and phys_bind:
-        token = "STALLED-INFEASIBLE"         # engine could not restore into the band (sub-case of
-                                             # AMBIGUOUS for the verdict: re-seed / richer move set)
-    elif feasible_terminal and phys_bind and not pressing:
-        token = "AMBIGUOUS"                  # slack boundary rested-against, not pressed
-    elif z_climbed and not phys_bind:
-        token = "RUNS-AWAY"
+    terminal = trace[-1] if trace else dict(z_bar=g.z_bar(), physics_active=[], mu_top=0.0,
+                                            direction="FLAT", relevant_active=[], dChat_dz=0.0)
+    # terminal ascent direction: robust mean slope over the final stall window (fallback = trajectory)
+    win = [r["dChat_dz"] for r in trace[-max(1, patience):]] if trace else []
+    slope_bar = float(np.mean(win)) if win else 0.0
+    if slope_bar > 1e-9:
+        terminal_direction = "UP"
+    elif slope_bar < -1e-9:
+        terminal_direction = "DOWN"
+    else:
+        dz_traj = g.z_bar() - g0.z_bar()
+        terminal_direction = "UP" if dz_traj > 1e-9 else ("DOWN" if dz_traj < -1e-9 else "FLAT")
+    relevant_active_terminal = terminal.get("relevant_active", [])
+    pressing = terminal["mu_top"] > 1e-6           # direction-relevant multiplier (blocker 2 filtered)
+    z_moved = abs(g.z_bar() - g0.z_bar()) > 0.25
+    # INCOHERENCE-GUARD diagnostic: a physics wall is tight at halt but NONE is direction-relevant
+    # (the old rig would have mislabeled this a BIND; now it CANNOT).
+    incoherence_guard_fired = bool(feasible_terminal and terminal["physics_active"]
+                                   and not relevant_active_terminal)
+    if feasible_terminal and pressing and relevant_active_terminal:
+        token = "BINDS"                      # direction-relevant wall (ceiling-if-UP / floor-if-DOWN) presses
+    elif (not feasible_terminal) and len(terminal["physics_active"]) > 0:
+        token = "STALLED-INFEASIBLE"         # engine could not restore into the band (-> AMBIGUOUS)
+    elif z_moved and not pressing:
+        token = "RUNS-AWAY"                  # ran to the cap; NO direction-relevant wall pressed
+    elif feasible_terminal and relevant_active_terminal and not pressing:
+        token = "AMBIGUOUS"                  # rested against the relevant wall, mu~0
     else:
         token = "AMBIGUOUS"
     return dict(token=token, terminal_z_bar=g.z_bar(), seed_z_bar=g0.z_bar(),
                 terminal_N=g.N, terminal_chat=chat0, feasible_terminal=bool(feasible_terminal),
+                terminal_direction=terminal_direction, dChat_dz_terminal=float(slope_bar),
                 physics_active_terminal=terminal["physics_active"],
+                relevant_active_terminal=relevant_active_terminal,
+                incoherence_guard_fired=incoherence_guard_fired,
                 mu_top_terminal=float(terminal["mu_top"]),
+                budget_conserved=bool(getattr(objective, "conserve_budget", False)),
                 n_ascent_steps=len(trace), trace=trace, r_local=float(r_local),
                 final_graph=g)
 
@@ -689,6 +800,39 @@ def smoke():
     results["smoke1_runs_away"] = dict(ok=bool(ran_away), **{k: out1[k] for k in
                                        ("token", "seed_z_bar", "terminal_z_bar", "terminal_N",
                                         "terminal_chat", "n_ascent_steps")})
+
+    # ---------------------------------------------------------------------
+    # SMOKE 1b  [ARM b -- THE REFEREE'S SPURIOUS-BINDS CASE, NOW CLEAN].
+    # FLOORS-ONLY DEFAULT config (4a + 4b + 4d-null + struct, 4c DISABLED) must RUN AWAY.
+    # The pre-fix rig emitted BINDS at z~6-7 every seed because floor + bipartite-parity rejections
+    # (which always carry positive Chat-gain) manufactured mu_top>0 and a nonempty physics active-set.
+    # After blockers 1+2: the measured ascent is UP, the only physics walls are FLOORS (wrong
+    # direction) + the 4d NULL, no ceiling exists -> mu_top(direction-relevant)=0 -> clean RUNS-AWAY.
+    # This is the DEFAULT config the prereg sec 3.7/sec 6 pre-commits as "floors-only => RUNS-AWAY".
+    # ---------------------------------------------------------------------
+    print("\n[SMOKE 1b / ARM b] Floors-only DEFAULT (4c DISABLED) must RUN AWAY (referee's spurious-BINDS "
+          "case, now clean)...")
+    checks_default = build_checks(enable_4c=False, active=("4a", "4b", "4c", "4d", "struct"))
+    b_ok_all, b_rows = True, []
+    for sd in (3, 5, 7):
+        g0b = seed_random_sparse(N=20, target_z=2.0, box=3.0, seed=sd)
+        outb = ascent(g0b, obj_fast, checks_default, n_steps=60, n_propose=12, r_local=5.0,
+                      mode="greedy", patience=8, rng_seed=sd)
+        clean = (outb["token"] == "RUNS-AWAY")
+        b_ok_all = b_ok_all and clean
+        b_rows.append(dict(seed=sd, token=outb["token"], seed_z=round(outb["seed_z_bar"], 3),
+                           term_z=round(outb["terminal_z_bar"], 3), dir=outb["terminal_direction"],
+                           mu_top=round(outb["mu_top_terminal"], 5),
+                           phys_active=outb["physics_active_terminal"],
+                           rel_active=outb["relevant_active_terminal"],
+                           guard_fired=outb["incoherence_guard_fired"]))
+        print(f"  seed {sd}: z {outb['seed_z_bar']:.2f}->{outb['terminal_z_bar']:.2f} "
+              f"dir={outb['terminal_direction']} token={outb['token']} "
+              f"mu_top={outb['mu_top_terminal']:.4f} phys_active={outb['physics_active_terminal']} "
+              f"rel_active={outb['relevant_active_terminal']} guard_fired={outb['incoherence_guard_fired']}")
+    print(f"  SMOKE 1b: {'PASS' if b_ok_all else 'FAIL'} (floors-only DEFAULT RUNS-AWAY every seed; "
+          f"no spurious BIND -- the honest null is now reachable)")
+    results["smoke1b_floors_only_runs_away"] = dict(ok=bool(b_ok_all), rows=b_rows)
 
     # ---------------------------------------------------------------------
     # SMOKE 2: each constraint individually REJECTS the move it should (unit checks).
@@ -775,40 +919,78 @@ def smoke():
     results["smoke2_unit_checks"] = dict(ok=bool(s2_ok), **unit)
 
     # ---------------------------------------------------------------------
-    # SMOKE 3: a tiny CONSTRAINED run completes with the active-set + multiplier logged.
-    #   Floors (4a,4b,4d) + 4c ENABLED at a TEST D_ref (so a ceiling actually binds in the tiny run).
-    #   The verdict D_ref is FROZEN-PENDING A1; this is a mechanics smoke, not a verdict.
+    # SMOKE 3  [ARM c -- THE CEILING CHANNEL FIRES WHEN IT SHOULD].
+    # 4c ENABLED at the frozen operating D_ref=D* -> the CEILING at z = D_ref/K_BKT = 5.02 (the prereg
+    # sec 3.4 arithmetic: SCHA cos_eff<=1 caps z at 5 for r~6).  Under the UP ascent this direction-
+    # relevant CEILING must HALT the run at z~5 with 4c tight and mu_top>0 -> token BINDS.  This is the
+    # positive control proving the BINDS channel is not dead (it fires against a genuine ceiling).
+    # ANTI-SMUGGLING: the wall is the arithmetic D_ref/K_BKT, NOT a literal 4; here it lands at ~5.
     # ---------------------------------------------------------------------
-    print("\n[SMOKE 3] Tiny CONSTRAINED run (floors + 4c@test-D_ref) -- active-set + mu_top logged...")
-    #   Test D_ref chosen so the ceiling lands CLEARLY AWAY FROM the Dirac integer d+1 -- the whole
-    #   point of the anti-smuggling demo: the engine binds wherever the ARITHMETIC (D_ref/K_BKT) puts
-    #   the wall, never at a hardcoded value.  D_ref=3.6 -> ceiling z = 3.6/K_BKT = 5.65 (NOT ~4).
-    #   The verdict D_ref is FROZEN-PENDING A1 and DISABLED by default (no in-tree-derived ceiling).
-    Dref_smoke = 3.6
+    print("\n[SMOKE 3 / ARM c] 4c ENABLED at D_ref=D* -> CEILING binds; ascent HALTS at z~5 (4c tight, "
+          "mu_top>0, dir UP)...")
+    Dref_smoke = D_STAR
     ceil_smoke = Dref_smoke / K_BKT
+    ceiling_name = "4c_edge_law_band_ceiling"
     checks_con = build_checks(D_ref=Dref_smoke, enable_4c=True,
                               active=("4a", "4b", "4c", "4d", "struct"))
     #   Compact seed (box=3) so a generous locality lets the ascent densify past the d+1 floor into
     #   the feasible band and PRESS the 4c ceiling.
     out3 = ascent(seed_random_sparse(N=24, target_z=2.0, box=3.0, seed=3), obj_fast, checks_con,
-                  n_steps=110, n_propose=16, r_local=5.0, mode="greedy", patience=10,
+                  n_steps=140, n_propose=16, r_local=5.0, mode="greedy", patience=12,
                   rng_seed=4, verbose=True)
-    logged = (len(out3["trace"]) > 0
-              and any("active_set" in r for r in out3["trace"])
-              and "mu_top_terminal" in out3)
+    binds_on_ceiling = (out3["token"] == "BINDS"
+                        and ceiling_name in out3["relevant_active_terminal"]
+                        and out3["terminal_direction"] == "UP")
+    near_ceiling = abs(out3["terminal_z_bar"] - ceil_smoke) < 1.0
+    s3_ok = bool(binds_on_ceiling and near_ceiling)
     print(f"  terminal: token={out3['token']} z_bar={out3['terminal_z_bar']:.3f} "
-          f"feasible={out3['feasible_terminal']} mu_top={out3['mu_top_terminal']:.4f} "
-          f"phys_active={out3['physics_active_terminal']}")
-    print(f"  --> bound just below the ARITHMETIC ceiling z=D_ref/K_BKT={ceil_smoke:.2f} "
-          f"(test D_ref={Dref_smoke}); the wall is nowhere near d+1={D_SPATIAL+1} -- readout, not a "
-          f"hardcoded 4.")
-    print(f"  SMOKE 3: {'PASS' if logged else 'FAIL'} (constrained run completes; active-set+mu logged)")
-    results["smoke3_constrained_run"] = dict(ok=bool(logged),
+          f"dir={out3['terminal_direction']} feasible={out3['feasible_terminal']} "
+          f"mu_top={out3['mu_top_terminal']:.4f} rel_active={out3['relevant_active_terminal']}")
+    print(f"  --> halted just below the ARITHMETIC ceiling z=D_ref/K_BKT={ceil_smoke:.2f} "
+          f"(D_ref=D*={Dref_smoke:.4f}); a CEILING pressing an UP ascent -- readout at ~5, "
+          f"NOT the floor integer d+1={D_SPATIAL+1}, NOT a hardcoded value.")
+    print(f"  SMOKE 3: {'PASS' if s3_ok else 'FAIL'} (BINDS on the 4c ceiling at z~5 under an UP ascent)")
+    results["smoke3_ceiling_binds"] = dict(ok=s3_ok,
         token=out3["token"], terminal_z_bar=out3["terminal_z_bar"],
+        terminal_direction=out3["terminal_direction"],
         mu_top_terminal=out3["mu_top_terminal"],
-        physics_active_terminal=out3["physics_active_terminal"],
-        n_steps=out3["n_ascent_steps"],
-        active_set_history=[r["physics_active"] for r in out3["trace"]])
+        relevant_active_terminal=out3["relevant_active_terminal"],
+        ceiling_z=ceil_smoke, n_steps=out3["n_ascent_steps"])
+
+    # ---------------------------------------------------------------------
+    # SMOKE 3b  [ARM d -- THE LIVE-TWIST: BUDGET-CONSERVING mode measures & LOGS the ascent DIRECTION].
+    # Total SUM(K) held fixed at the seed => per-bond K = budget/E DILUTES with z (prereg sec 2/sec 3.7c).
+    # The DIRECTION sign(dChat/dz) is measured & logged every step: if it flips DOWN the z=4 FLOORS
+    # (4a ceil(pi), 4b d+1) become the LIVE walls and the honest halt-at-4 channel is (dir DOWN & floor
+    # tight & mu_floor>0).  This arm asserts only that the mode RUNS and the direction is LOGGED per
+    # step (it does NOT run the verdict).  Seed is feasible (z~5, above the floors) so a DOWN turnover
+    # can descend toward the floor.
+    # ---------------------------------------------------------------------
+    print("\n[SMOKE 3b / ARM d] BUDGET-CONSERVING (LIVE-TWIST): per-bond K=budget/E; DIRECTION logged/step...")
+    obj_budget = FrozenObjective(n_seeds=2, n_steps=1000, conserve_budget=True)
+    g0d = seed_random_sparse(N=22, target_z=5.0, box=3.0, seed=2)   # feasible seed (z~5, above floors)
+    checks_floors = build_checks(enable_4c=False, active=("4a", "4b", "4d", "struct"))
+    outd = ascent(g0d, obj_budget, checks_floors, n_steps=50, n_propose=12, r_local=5.0,
+                  mode="greedy", patience=8, rng_seed=2, verbose=False)
+    dirs_logged = (len(outd["trace"]) > 0
+                   and all(("direction" in r and "dChat_dz" in r) for r in outd["trace"]))
+    budget_set = obj_budget.budget is not None
+    dir_hist = [r["direction"] for r in outd["trace"]]
+    d_ok = bool(dirs_logged and budget_set and outd.get("budget_conserved"))
+    print(f"  budget = K_BKT*E_seed = {obj_budget.budget:.3f} (E_seed={len(g0d.edges)}); per-bond K "
+          f"seed = {obj_budget.budget/max(len(g0d.edges),1):.4f} (=K_BKT); direction logged all "
+          f"{len(outd['trace'])} steps = {dirs_logged}")
+    print(f"  seed z={outd['seed_z_bar']:.2f} -> terminal z={outd['terminal_z_bar']:.2f} "
+          f"terminal_dir={outd['terminal_direction']} token={outd['token']} "
+          f"mu_top={outd['mu_top_terminal']:.4f} rel_active={outd['relevant_active_terminal']}")
+    print(f"  direction trajectory (first 12 steps): {dir_hist[:12]}")
+    print(f"  SMOKE 3b: {'PASS' if d_ok else 'FAIL'} (budget-conserving mode runs; direction logged per step)")
+    results["smoke3b_budget_direction"] = dict(ok=d_ok, budget=obj_budget.budget,
+        E_seed=len(g0d.edges), token=outd["token"], seed_z=outd["seed_z_bar"],
+        terminal_z=outd["terminal_z_bar"], terminal_direction=outd["terminal_direction"],
+        mu_top_terminal=outd["mu_top_terminal"],
+        relevant_active_terminal=outd["relevant_active_terminal"],
+        direction_first12=dir_hist[:12])
 
     # ---------------------------------------------------------------------
     # SMOKE 4: the no-4-in-constraints grep-assert.
@@ -873,8 +1055,11 @@ def _runtime_projection():
     n_ascent_steps = 200
     per_step = per_eval * n_propose
     per_run = per_step * n_ascent_steps
-    # grid = {srs, random-sparse} seeds x {greedy, annealed} x 3 restart seeds
-    n_configs = 2 * 2 * 3
+    # grid = {srs, random-sparse, ring} seeds x {greedy, annealed} x 3 restarts x {static, conserve}
+    #        budget arm (blocker 4) x {r_local 3,5,8} locality-sensitivity arm (blocker 3)
+    n_seed_inits, n_modes, n_restarts, n_budget, n_rlocal = 3, 2, 3, 2, 3
+    n_configs_core = n_seed_inits * n_modes * n_restarts             # 18 (as before, seed x mode x restart)
+    n_configs = n_configs_core * n_budget * n_rlocal                # + budget(2) x locality(3) arms = 108
     total = per_run * n_configs
     return dict(
         one_seed_eval_secs=round(one_seed_secs, 3),
@@ -882,10 +1067,13 @@ def _runtime_projection():
         per_ascent_step_secs=round(per_step, 2),
         per_run_secs_200steps=round(per_run, 1),
         per_run_hours=round(per_run / 3600.0, 2),
+        n_grid_configs_core=n_configs_core,
         n_grid_configs=n_configs,
         total_grid_hours=round(total / 3600.0, 2),
         note=("projection at N~216 srs tier-1, 20000 steps, 4 seeds, 8 proposals/step, 200 steps/run; "
-              "tier-2 (N~512) is ~2.4x. Objective dominates; checks are microseconds."),
+              "grid = 3 seed-inits x 2 modes x 3 restarts x 2 budget-modes x 3 r_local (blockers 3+4 arms); "
+              "tier-2 (N~512) is ~2.4x. Objective dominates; checks are microseconds. The locality arm "
+              "can be a cheaper sub-sweep on the winning config rather than the full cross-product."),
     )
 
 
@@ -894,18 +1082,27 @@ def _launch_block():
         "gated_on": "orchestrator commit (NOT run by this build+smoke task)",
         "verdict_command": (
             "python3 z4_ascent_rig.py --verdict --out-dir verdict_ascent_run "
-            "--seed-init srs,random-sparse --mode greedy,annealed --restarts 3 "
+            "--seed-init srs,random-sparse,ring --mode greedy,annealed --restarts 3 "
             "--n-steps 200 --n-propose 8 --obj-seeds 4 --obj-steps 20000 "
+            "--budget-mode static,conserve "        # LIVE-TWIST arm (blocker 4): direction measured/step
+            "--r-local 3,5,8 "                       # LOCALITY-SENSITIVITY arm (blocker 3): halt must be stable
             "--enable-4c FROZEN_PENDING_A1  # D_ref supplied by A1 at freeze"),
         "frozen_before_run": {
             "objective": "Chat=I_phi*rho, leg-1 static K=K_BKT, noise=D*, 4 seeds (IMPORTED verbatim)",
             "floors": "4a (z>=pi) + 4b (bipartite & z>=d+1) always active",
             "ceiling_4c": "FROZEN-PENDING A1 (D_ref bulk-band normalization); DEFAULT DISABLED",
-            "tokens": "BINDS / RUNS-AWAY / AMBIGUOUS (both-way, pre-committed above)",
+            "budget_arm": "static (per-bond K=K_BKT) AND conserve (per-bond K=budget/E, budget=K_BKT*E_seed; "
+                          "sign(dChat/dz) MEASURED & logged per step -- if it flips DOWN the z=4 FLOORS "
+                          "become the live walls: the honest halt-at-4 channel, blocker 4)",
+            "locality_arm": "r_local in {3,5,8}: the halt-z is move-set-locality dependent, so a z=4 halt "
+                            "must be LOCALITY-STABLE across r_local to count as a selection (blocker 3; "
+                            "prereg AMENDMENT sec 7.5). A locality-unstable halt maps to AMBIGUOUS.",
+            "tokens": "BINDS (DIRECTION-RELEVANT wall: ceiling-if-UP / floor-if-DOWN) / RUNS-AWAY / "
+                      "AMBIGUOUS (both-way, pre-committed above; INCOHERENCE GUARD sec 7.5 enforced)",
         },
         "note": "This file does BUILD+SMOKE only. The --verdict path is present but must be fired by "
                 "the orchestrator after A1 freezes D_ref (or explicitly with 4c DISABLED to bank the "
-                "RUNS-AWAY null).",
+                "RUNS-AWAY null). Referee blockers 1-4 are fixed and smoke-validated; the gate is NOT open.",
     }
 
 
@@ -925,7 +1122,8 @@ def _json_safe(o):
 
 def main():
     ap = argparse.ArgumentParser(description="A2 topology-ascent rig (build+smoke; verdict gated).")
-    ap.add_argument("--smoke", action="store_true", help="run the 4 smoke tests (default)")
+    ap.add_argument("--smoke", action="store_true",
+                    help="run the smoke arms a/b/c/d + unit/grep tests (default)")
     ap.add_argument("--time-one-eval", action="store_true",
                     help="wall-time of one frozen objective evaluation at verdict settings")
     ap.add_argument("--verdict", action="store_true",

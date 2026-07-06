@@ -446,6 +446,80 @@ at 4 that the crystal arithmetic missed — and pre-commits the honest null as f
 
 ---
 
+## ⚠ AMENDMENT (2026-07-06, PRE-GATE, REFEREE-MANDATED) — the four rig blockers, fixed before the gate opens
+
+**STATUS OF THIS AMENDMENT.** This prereg (and its rig `certs/z4_capital/z4_ascent_rig.py`) is *committed*
+(`4ab2904`) but **the verdict gate has NOT opened** — no verdict run has fired. A referee audit of the
+staged rig found it **biased toward BINDS: the honest RUNS-AWAY null was mechanically unreachable** (the
+rig emitted a spurious BINDS at z≈6–7 on every smoke seed). The four fixes below are **pre-gate** — they
+repair the *machinery* so the pre-registered both-way tokens (§6) are genuinely both-way; they change
+**no** frozen observable, **no** objective, **no** wall arithmetic, and pre-commit **nothing** about which
+token the verdict will emit. They are mandated by the referee and banked here **before** the run.
+
+### §7.5 — THE INCOHERENCE GUARD (new anti-smuggling clause; blocker 1)
+
+Extends §7 item 5 into an enforced adjudication rule. **A `BINDS` token requires a DIRECTION-RELEVANT
+wall pressing**, where the ascent's *measured* direction `sign(∂Ĉ/∂z)` at halt selects which wall can halt
+it:
+
+> **BINDS ⟺ ( direction UP ∧ a CEILING tight ) ∨ ( direction DOWN ∧ a FLOOR tight ), with `μ_top>0`.**
+
+A **FLOOR** (4a `⌈π⌉`, or 4b's `d+1` / bipartite-parity clause) **alone can NEVER emit BINDS** — a floor
+binds only *against a downward ascent*. Under the measured UP ascent (`∂Ĉ/∂z>0`, the FAIL result) a tight
+floor is **RUNS-AWAY, not BINDS**. Symmetrically, a ceiling tight under a DOWN ascent cannot BINDS. This is
+the §3.7 pre-derivation ("a floor cannot halt an upward ascent") promoted from prose to a hard branch in the
+adjudicator (`ascent()` token logic). A run in which a physics wall is tight at halt but **none is
+direction-relevant** is flagged (`incoherence_guard_fired`) and read as RUNS-AWAY/AMBIGUOUS — never BINDS.
+
+### §7.6 — THE μ_top KKT PROXY IS DIRECTION-FILTERED (blocker 2)
+
+The KKT multiplier proxy `μ_top` (§5 obs 3) previously took the best positive `ΔĈ` among **all** rejected
+moves. But a rejected **same-color (bipartite-parity) edge-add** carries positive `ΔĈ` *always* (more
+coordination ⇒ more capital), and connectivity/`null` rejections likewise — so `μ_top>0` was *manufactured*
+by structural rejections, latching every run away from RUNS-AWAY. **Fix:** `μ_top` now counts **only
+rejections by the direction-relevant wall type** — CEILING-reason rejections when ascending, FLOOR-reason
+rejections when descending. Parity, connectivity, and `null` (4d) rejections, and wrong-direction
+floor/ceiling rejections, are **excluded**. Consequently **RUNS-AWAY fires when z̄ grows to the move-locality
+cap with no direction-relevant wall pressing** — exactly the honest null the referee found unreachable.
+
+### §7.7 — RECONCILED PREDICTION ⇄ TOKEN LOGIC; LOCALITY-SENSITIVITY ARM (blocker 3)
+
+With §7.5+§7.6 the rig's token logic now **matches** this prereg's §3.7/§6 pre-commit: the **floors-only
+DEFAULT config** (4a + 4b + struct, 4c DISABLED) **actually emits RUNS-AWAY** on the smoke seeds (the
+referee's spurious-BINDS-at-z≈6–7 case is now clean — smoke ARM b), and the 4c-enabled positive control
+**BINDS at z≈5** on the genuine ceiling (smoke ARM c), validating the BINDS channel fires *when it should*.
+
+**Locality-sensitivity arm (added to the verdict grid).** The referee noted the halt-z is **move-set-locality
+dependent** (tunable through §4 via `r_local` / box). A halt-z is a physical selection only if it survives
+locality variation. **Amendment:** the verdict grid gains an `r_local ∈ {3, 5, 8}` arm (2–3 values); **a
+z=4 halt must be LOCALITY-STABLE across `r_local` to count** as a selection (per the §7 smuggling
+discipline — a locality-tuned halt is a smuggle). A locality-unstable halt maps to **AMBIGUOUS/DEGENERATE**
+(§6). This is documented in the rig's `_launch_block()` (`--r-local 3,5,8`).
+
+### §7.8 — THE LIVE-TWIST BUDGET-CONSERVING ARM IS FIRST-CLASS (blocker 4)
+
+§9-FRONTIER-1 and §3.7(c) named the honest gap: **`sign(∂Ĉ/∂z)` under the *conserved diluting budget* is
+unmeasured** — the static panel froze K=K_BKT per bond so ρ grew trivially with bond count. The rig now
+implements a **budget-conserving mode** (`FrozenObjective(conserve_budget=True)`): the total coupling budget
+`ΣK` is held fixed at the seed (`budget = K_BKT · E_seed`, z-free — no literal 4), so **per-bond
+`K = budget/E` DILUTES as z grows**. The ascent **measures and logs `∂Ĉ/∂z` per step** (slope of `ΔĈ` vs
+`Δz` over the proposed degree moves). **If the direction flips DOWNWARD**, the z=4 FLOORS (`⌈π⌉`, `d+1`)
+become the **live walls**, and the adjudicator's **(direction DOWN ∧ floor tight ∧ `μ_floor>0`) branch is
+the honest halt-at-4 channel** — the boundary form, now reachable rather than mechanically excluded. The
+verdict grid runs **both** `--budget-mode static,conserve`; smoke ARM d confirms the mode runs and the
+direction is logged every step. (This does *not* pre-commit a DOWN flip; whether it occurs is the open
+empirical question, exactly as §9-FRONTIER-3 states.)
+
+### Amendment discipline
+
+No frozen observable, objective, or wall arithmetic changed; the anti-smuggling grep-assert (no literal 4 /
+no "diamond" in any constraint body) still passes; z=4 is **not** claimed derived; CANON_LOCK E4 stays OPEN.
+These are **machinery repairs that make the null reachable**, banked pre-gate. The four both-way tokens (§6)
+and the §7 audit are otherwise untouched. No git commits in this session — committing the amendment + the
+repaired rig is the orchestrator's gate.
+
+---
+
 *Sources (file:line, load-bearing, verified on disk 2026-07-06):
 **Frozen observable / cert** — `foundation/certs/z4_capital/z4_capital_cert.py:78-113` (frozen params +
 signed-gap B_fb*), `:157-181` (run_dynamics: Kuramoto+Shannon-CLR, r budget), `:183-201` (measure(),
