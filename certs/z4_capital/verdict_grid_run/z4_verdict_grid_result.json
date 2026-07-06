@@ -1,0 +1,337 @@
+{
+  "frozen": {
+    "tau_PLM": 0.30320246,
+    "tau_PAS": 0.5,
+    "beta_npd": 0.1,
+    "K_BKT": 0.6366197723675814,
+    "B_fb": "signed-gap 1-lambda2(P) uniform",
+    "secondary": "Chat=<I_phi*rho> no /N",
+    "time_average": "final-25% window (AMB-1); dynamics bit-identical to frozen engine"
+  },
+  "prereg": "KEYSTONE_Z4_PREREG_DRAFT_2026-06-24.md sec 4.4-4.5 (+ A.1-A.7)",
+  "bisection": {
+    "success": true,
+    "D_star": 3.1957280000000012,
+    "pooled_at_Dstar": 0.721953802370874,
+    "flanks": {
+      "0.5Dstar": 1.5978640000000006,
+      "1.5Dstar": 4.793592000000002
+    },
+    "target_window": [
+      0.65,
+      0.75
+    ],
+    "trace": [
+      {
+        "D": 0.2,
+        "pooled": 0.9616528482815924
+      },
+      {
+        "D": 0.4,
+        "pooled": 0.965876778931475
+      },
+      {
+        "D": 0.6400000000000001,
+        "pooled": 0.9817012014133869
+      },
+      {
+        "D": 1.0240000000000002,
+        "pooled": 0.9813609606967877
+      },
+      {
+        "D": 1.6384000000000005,
+        "pooled": 0.9511385505633193
+      },
+      {
+        "D": 2.621440000000001,
+        "pooled": 0.8577828285223322
+      },
+      {
+        "D": 4.194304000000002,
+        "pooled": 0.3887316718459073
+      },
+      {
+        "D": 2.197152000000001,
+        "pooled": 0.9085156438319777
+      },
+      {
+        "D": 3.1957280000000012,
+        "pooled": 0.721953802370874
+      },
+      {
+        "D": 3.1957280000000012,
+        "pooled": 0.721953802370874
+      }
+    ]
+  },
+  "panels": {
+    "P1": {
+      "z4_member": "diamond",
+      "n_measurable_competitors": 3,
+      "primary_delta": {
+        "z4": "diamond",
+        "z4_mean": 0.7890175392653616,
+        "z4_sem": 0.0010580403734578652,
+        "z4_n": 16,
+        "top_competitor": "bcc",
+        "comp_mean": 0.9147663248036357,
+        "comp_sem": 0.0003354808824843425,
+        "comp_n": 16,
+        "delta": -0.12574878553827418,
+        "sigma_delta": 0.0011099535370362726,
+        "pass_3sigma": false,
+        "n_competitors": 3
+      },
+      "secondary_delta": {
+        "z4": "diamond",
+        "z4_mean": 0.08939356641451311,
+        "z4_sem": 0.00030989662553781213,
+        "z4_n": 16,
+        "top_competitor": "bcc",
+        "comp_mean": 0.31052996299876695,
+        "comp_sem": 0.00043417015212858534,
+        "comp_n": 16,
+        "delta": -0.22113639658425382,
+        "sigma_delta": 0.000533422571250113,
+        "pass_3sigma": false,
+        "n_competitors": 3
+      },
+      "z4_first_every_seed": {
+        "holds": false,
+        "wins": 0,
+        "n_seeds": 16
+      },
+      "flip_checks": {
+        "flank_0p5_first": false,
+        "flank_1p5_first": false,
+        "leg2_first": false,
+        "no_flank_flip": false,
+        "no_leg_flip": false
+      },
+      "tier1_consistency": {
+        "z4_first_mean": false
+      },
+      "panel_status": "FAIL",
+      "panel_status_reason": "some g!=4 (bcc) ties-or-better z=4 within 3*sigma on the PRIMARY",
+      "panel_pass": false,
+      "panel_fail": true,
+      "active_set_signature_dChat_dz": [
+        {
+          "z_from": 3,
+          "z_to": 4,
+          "dChat": 0.06587269730679936,
+          "sign": 1
+        },
+        {
+          "z_from": 4,
+          "z_to": 6,
+          "dChat": 0.07759959709164256,
+          "sign": 1
+        },
+        {
+          "z_from": 6,
+          "z_to": 8,
+          "dChat": 0.14353679949261128,
+          "sign": 1
+        }
+      ],
+      "diagnostic_columns": {
+        "diamond": {
+          "K_bulk": 1.6211389382774046,
+          "SCHA_screening": 0.6246836028415775,
+          "z": 4,
+          "mean_NPD": 1.809375,
+          "mean_I_phi": 0.7890175392653616,
+          "mean_C_hat": 0.08939356641451311
+        },
+        "srs": {
+          "K_bulk": 1.2158542037080533,
+          "SCHA_screening": 0.5176654331208396,
+          "z": 3,
+          "mean_NPD": 3.009375,
+          "mean_I_phi": 0.3770639866138025,
+          "mean_C_hat": 0.023520869107713754
+        },
+        "sc": {
+          "K_bulk": 2.4317084074161066,
+          "SCHA_screening": 0.7573593266551817,
+          "z": 6,
+          "mean_NPD": 0.25625,
+          "mean_I_phi": 0.8819678220284354,
+          "mean_C_hat": 0.16699316350615567
+        },
+        "bcc": {
+          "K_bulk": 3.2422778765548093,
+          "SCHA_screening": 0.8264153822954299,
+          "z": 8,
+          "mean_NPD": 0.05,
+          "mean_I_phi": 0.9147663248036357,
+          "mean_C_hat": 0.31052996299876695
+        }
+      },
+      "leg3_free_CLR_reported": {
+        "diamond": {
+          "mean_I_phi": 0.03918463994605799,
+          "mean_mean_K_alive": 0.0,
+          "conv_frac": 1.0
+        },
+        "srs": {
+          "mean_I_phi": 0.03939235420472194,
+          "mean_mean_K_alive": 0.0,
+          "conv_frac": 1.0
+        },
+        "sc": {
+          "mean_I_phi": 0.9368985478421306,
+          "mean_mean_K_alive": 1.7101316839208014,
+          "conv_frac": 1.0
+        },
+        "bcc": {
+          "mean_I_phi": 0.9236014518164147,
+          "mean_mean_K_alive": 1.446295401465246,
+          "conv_frac": 1.0
+        }
+      }
+    },
+    "P2": {
+      "z4_member": "tetrahedron",
+      "n_measurable_competitors": 3,
+      "primary_delta": {
+        "z4": "tetrahedron",
+        "z4_mean": 0.7401325191969508,
+        "z4_sem": 0.002754588054821434,
+        "z4_n": 16,
+        "top_competitor": "antiprism_z6",
+        "comp_mean": 0.8107946438719228,
+        "comp_sem": 0.0018289827542841972,
+        "comp_n": 16,
+        "delta": -0.07066212467497202,
+        "sigma_delta": 0.0033064986416500974,
+        "pass_3sigma": false,
+        "n_competitors": 3
+      },
+      "secondary_delta": {
+        "z4": "tetrahedron",
+        "z4_mean": 0.05215274691825823,
+        "z4_sem": 0.0002291469110145899,
+        "z4_n": 16,
+        "top_competitor": "antiprism_z6",
+        "comp_mean": 0.07884540865506476,
+        "comp_sem": 0.00027253813396889345,
+        "comp_n": 16,
+        "delta": -0.026692661736806525,
+        "sigma_delta": 0.0003560692928276389,
+        "pass_3sigma": false,
+        "n_competitors": 3
+      },
+      "z4_first_every_seed": {
+        "holds": false,
+        "wins": 0,
+        "n_seeds": 16
+      },
+      "flip_checks": {
+        "flank_0p5_first": false,
+        "flank_1p5_first": false,
+        "leg2_first": true,
+        "no_flank_flip": false,
+        "no_leg_flip": true
+      },
+      "tier1_consistency": {
+        "z4_first_mean": false
+      },
+      "panel_status": "FAIL",
+      "panel_status_reason": "some g!=4 (antiprism_z6) ties-or-better z=4 within 3*sigma on the PRIMARY",
+      "panel_pass": false,
+      "panel_fail": true,
+      "active_set_signature_dChat_dz": [
+        {
+          "z_from": 3,
+          "z_to": 4,
+          "dChat": 0.022420071020270098,
+          "sign": 1
+        },
+        {
+          "z_from": 4,
+          "z_to": 5,
+          "dChat": 0.004842932879542058,
+          "sign": 1
+        },
+        {
+          "z_from": 5,
+          "z_to": 6,
+          "dChat": 0.021849728857264467,
+          "sign": 1
+        }
+      ],
+      "diagnostic_columns": {
+        "octant_tripod": {
+          "K_bulk": 1.2158542037080533,
+          "SCHA_screening": 0.5176654331208396,
+          "z": 3,
+          "mean_NPD": 2.08125,
+          "mean_I_phi": 0.4649509093609255,
+          "mean_C_hat": 0.029732675897988135
+        },
+        "tetrahedron": {
+          "K_bulk": 1.6211389382774046,
+          "SCHA_screening": 0.6246836028415775,
+          "z": 4,
+          "mean_NPD": 2.6375,
+          "mean_I_phi": 0.7401325191969508,
+          "mean_C_hat": 0.05215274691825823
+        },
+        "cone_z5": {
+          "K_bulk": 2.026423672846756,
+          "SCHA_screening": 0.7020666101062365,
+          "z": 5,
+          "mean_NPD": 2.84375,
+          "mean_I_phi": 0.8084502909687492,
+          "mean_C_hat": 0.05699567979780029
+        },
+        "antiprism_z6": {
+          "K_bulk": 2.4317084074161066,
+          "SCHA_screening": 0.7573593266551817,
+          "z": 6,
+          "mean_NPD": 2.7437500000000004,
+          "mean_I_phi": 0.8107946438719228,
+          "mean_C_hat": 0.07884540865506476
+        }
+      },
+      "leg3_free_CLR_reported": {
+        "octant_tripod": {
+          "mean_I_phi": 0.1526621211168782,
+          "mean_mean_K_alive": 0.0,
+          "conv_frac": 1.0
+        },
+        "tetrahedron": {
+          "mean_I_phi": 0.09674125682823617,
+          "mean_mean_K_alive": 0.0,
+          "conv_frac": 1.0
+        },
+        "cone_z5": {
+          "mean_I_phi": 0.06494234018523226,
+          "mean_mean_K_alive": 0.0,
+          "conv_frac": 1.0
+        },
+        "antiprism_z6": {
+          "mean_I_phi": 0.08005671755598003,
+          "mean_mean_K_alive": 0.0,
+          "conv_frac": 1.0
+        }
+      }
+    }
+  },
+  "verdict": "FAIL",
+  "verdict_reason": "z=4 ties-or-better refuted on P1 (some g!=4 (bcc) ties-or-better z=4 within 3*sigma on the PRIMARY), P2 (some g!=4 (antiprism_z6) ties-or-better z=4 within 3*sigma on the PRIMARY) -- Conjecture S local form refuted as posed (sec 4.5 falsifier).",
+  "decisive_evidence_A4b": {
+    "P1": {
+      "secondary_Chat_delta": -0.22113639658425382,
+      "secondary_Chat_sigma": 0.000533422571250113,
+      "secondary_pass_3sigma": false
+    },
+    "P2": {
+      "secondary_Chat_delta": -0.026692661736806525,
+      "secondary_Chat_sigma": 0.0003560692928276389,
+      "secondary_pass_3sigma": false
+    }
+  }
+}
