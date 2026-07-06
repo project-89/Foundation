@@ -179,6 +179,97 @@ theorem qlro_amplitude (v : NNReal) :
   push_cast
   ring
 
+/-! ### THE COEFFICIENT DERIVATION — the `F`-form's `π` and `2` derived from the profile integral
+    (kernel; D2). The `F(R) = (πK − 2)·log(R/a)` shape used in `vortex_marginality` above takes its
+    coefficients `π` and `2` as GIVEN. Here they are DERIVED-in-kernel from the two carried continuum
+    inputs, upgrading the `F`-form from assumed-shape to assembled-shape:
+
+      • the **energy** side: the unit-vortex spin-wave energy over the transverse annulus,
+        `E = (K/2)·∫_{a≤r≤R} |∇θ|²·(2πr) dr` with the far-field profile `|∇θ| = 1/r`, equals
+        `π·K·log(R/a)` — the coefficient **π is the ANGULAR integral** `∫dφ = 2π` (the `2πr dr`
+        area element) folded against the `K/2` energy prefactor (`vortex_energy_coefficient`);
+      • the **entropy** side: the placement/configurational count of a core in the transverse
+        annulus scales as `(R/a)²`, so `S = log((R/a)²) = 2·log(R/a)` — the coefficient **2 is the
+        SPATIAL DIMENSION** `d_perp = 2` of the vortex-line cross-section, appearing as the count's
+        exponent (`vortex_entropy_coefficient`);
+      • the **balance**: `F = E − T·S` at the program units `T = 1` reassembles
+        `(πK − 2)·log(R/a)`, marginal (`F = 0 ∀R`) iff `K = 2/π = d_perp/π = 2/π`
+        (`two_over_pi_balance`), reusing the uniqueness leg of `vortex_marginality`.
+
+    **HONEST SCOPE — what is DERIVED vs CARRIED (the referee's import-laundering line).** The kernel
+    derives the COEFFICIENTS (`π`, `2`) *from* the carried inputs; it does NOT derive `2/π` from
+    substrate primitives. CARRIED (continuum/counting physics, standard 2D-XY / superfluid, cited
+    `paper.tex:751-759`, NelsonKosterlitz1977): (a) the far-field profile `|∇θ| = 1/r` of a unit
+    vortex; (b) the annulus area element `2πr dr`; (c) the placement count `∼ (R/a)²`. What is proven
+    in-kernel: the radial integral `∫_a^R r⁻¹ = log(R/a)` (mathlib `integral_inv_of_pos`), the
+    assembly of the `π` coefficient, the count-exponent identity `log((R/a)²) = 2·log(R/a)`
+    (`Real.log_pow`), and the `F = E − S` balance whose zero locus is `K = 2/π`. So `2/π` is now
+    exhibited as the RATIO `(cross-section dimension 2)/(angular integral π)` of two DERIVED
+    coefficients — which LOCATES the import inside the carried profile+measure, not eliminates it.
+    `2/π` stays IMPORTED (Kosterlitz); D1 quantifies the diamond-lattice corrections to (a)-(c). -/
+
+/-- **THE VORTEX ENERGY COEFFICIENT** (kernel; D2). The spin-wave energy of a unit-charge vortex,
+`E = (K/2)·∫_{a≤r≤R} |∇θ|²·(2πr) dr` with the far-field profile `|∇θ| = 1/r`, over the transverse
+annulus `a ≤ r ≤ R`, equals `π·K·log(R/a)`. The **coefficient `π` is the angular integral**: the
+`2π` from the area element `2πr dr` folded against the `K/2` energy prefactor, times the radial
+integral `∫_a^R r⁻¹ = log(R/a)` (mathlib `integral_inv_of_pos`). CARRIED: the `1/r` profile and the
+`2πr dr` measure (continuum 2D-XY, `paper.tex:751-759`). DERIVED here: the integral and the
+`π`-coefficient assembly. -/
+theorem vortex_energy_coefficient {a R K : ℝ} (ha : 0 < a) (haR : a < R) :
+    (K / 2) * (∫ r in a..R, (1 / r) ^ 2 * (2 * π * r)) = π * K * Real.log (R / a) := by
+  have hR : (0 : ℝ) < R := ha.trans haR
+  -- On the annulus (r > 0) the integrand collapses: (1/r)²·(2πr) = 2π·r⁻¹ (the r from the area
+  -- element cancels one power of the 1/r² profile — this is where the ANGULAR 2π survives).
+  have hEq : Set.EqOn (fun r : ℝ => (1 / r) ^ 2 * (2 * π * r))
+      (fun r : ℝ => 2 * π * r⁻¹) (Set.uIcc a R) := by
+    intro x hx
+    rw [Set.uIcc_of_le haR.le] at hx
+    have hxne : x ≠ 0 := (ha.trans_le hx.1).ne'
+    show (1 / x) ^ 2 * (2 * π * x) = 2 * π * x⁻¹
+    field_simp
+  have hint : (∫ r in a..R, (1 / r) ^ 2 * (2 * π * r)) = 2 * π * Real.log (R / a) := by
+    have hinv : (∫ r in a..R, r⁻¹) = Real.log (R / a) := integral_inv_of_pos ha hR
+    have hcm : (∫ r in a..R, 2 * π * r⁻¹) = 2 * π * ∫ r in a..R, r⁻¹ :=
+      intervalIntegral.integral_const_mul (2 * π) (fun r => r⁻¹)
+    rw [intervalIntegral.integral_congr hEq, hcm, hinv]
+  rw [hint]; ring
+
+/-- **THE VORTEX ENTROPY COEFFICIENT** (kernel; D2). The configurational entropy of a vortex core
+placed in the transverse annulus, `S = log(placement count)` with count `∼ (R/a)²`, equals
+`2·log(R/a)`. The **coefficient `2` is the spatial dimension `d_perp = 2`** of the vortex-line
+cross-section, entering as the count's exponent — a thin wrapper over `Real.log_pow`. CARRIED: the
+placement count `∼ (R/a)²` (the `d_perp = 2` transverse area, `paper.tex:751-757`). DERIVED here:
+the exponent-as-coefficient identity `log(x²) = 2·log x`. -/
+theorem vortex_entropy_coefficient {a R : ℝ} :
+    Real.log ((R / a) ^ 2) = 2 * Real.log (R / a) := by
+  rw [Real.log_pow]
+  push_cast
+  ring
+
+/-- **THE `2/π` BALANCE** (kernel; D2) — the `F`-form assembled from the two DERIVED coefficients,
+and its marginal locus. For `0 < a < R`:
+
+  • `F(R) = E − S` where `E = (K/2)·∫_{a≤r≤R}|∇θ|²(2πr)dr` is the annulus energy
+    (`vortex_energy_coefficient`, coefficient `π`) and `S = log((R/a)²)` is the count entropy
+    (`vortex_entropy_coefficient`, coefficient `2`) — so `F = (πK − 2)·log(R/a)` is now the
+    ASSEMBLED shape, its coefficients derived from the profile integral + the `d_perp = 2` count,
+    not posited;
+  • `F = 0` for all `R` iff `K = 2/π` (the marginal coupling; reuses the uniqueness leg of
+    `vortex_marginality`).
+
+This exhibits `2/π = 2/π = (cross-section dimension)/(angular integral)` as the ratio of the two
+derived coefficients. `2/π` stays IMPORTED (Kosterlitz); the CONTINUUM `1/r` profile + `(R/a)²`
+count are CARRIED (D1 quantifies the lattice corrections). Rides `vortex_energy_coefficient`,
+`vortex_entropy_coefficient`, and `vortex_marginality`. -/
+theorem two_over_pi_balance {a R K : ℝ} (ha : 0 < a) (haR : a < R) :
+    vortexFreeEnergy K R a
+        = (K / 2) * (∫ r in a..R, (1 / r) ^ 2 * (2 * π * r)) - Real.log ((R / a) ^ 2)
+      ∧ (vortexFreeEnergy K R a = 0 ↔ K = 2 / π) := by
+  refine ⟨?_, (vortex_marginality ha haR).2.2.2⟩
+  rw [vortex_energy_coefficient ha haR, vortex_entropy_coefficient]
+  simp only [vortexFreeEnergy]
+  ring
+
 /-! ### Node records (vortex marginality + composed Edge Law + QLRO amplitude; Rung 0) -/
 
 /-- THE MARGINALITY LEMMA node — role: universal-jump condition; [H-STIFF] not proven here. -/
@@ -204,5 +295,23 @@ def node_qlro_amplitude : NodeMeta :=
   { decl := ``qlro_amplitude, rung := 0, kind := .proven,
     title := "QLRO spin-wave amplitude A = ⟨e^{iθ}⟩ = exp(−Var/2) for a centered Gaussian phase (charFun of gaussianReal 0 v at t=1; kernel wrapper over mathlib charFun_gaussianReal) — the Gaussian identity ONLY; the lattice Green-function log-divergence Var∼(T/2πK)log(L/a) yielding the QLRO power law stays DERIVED-paper, NOT kernel",
     paper := "mathlib ProbabilityTheory.charFun_gaussianReal; QLRO/Debye–Waller amplitude; lattice log-divergence step is DERIVED-paper (not formalized here)" }
+
+/-- THE VORTEX ENERGY COEFFICIENT node — the `π` in the `F`-form is the angular integral (kernel; D2). -/
+def node_vortex_energy_coefficient : NodeMeta :=
+  { decl := ``vortex_energy_coefficient, rung := 0, kind := .proven,
+    title := "vortex energy coefficient (D2): (K/2)·∫_{a≤r≤R}(1/r)²(2πr)dr = πK·log(R/a) — the coefficient π of the F-form is the ANGULAR integral (2π area element × K/2 prefactor × radial ∫r⁻¹=log(R/a), mathlib integral_inv_of_pos); CARRIED continuum inputs = the 1/r far-field profile + the 2πr dr measure (standard 2D-XY, paper.tex:751-759); DERIVED in-kernel = the integral + the π-coefficient assembly (upgrades the F-form from assumed-shape); 2/π stays IMPORTED",
+    paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-759 (part ii, vortex-line transverse cross-section, NelsonKosterlitz1977); mathlib integral_inv_of_pos / intervalIntegral.integral_const_mul; D1 quantifies the lattice corrections to the carried profile+measure" }
+
+/-- THE VORTEX ENTROPY COEFFICIENT node — the `2` in the `F`-form is the cross-section dimension (kernel; D2). -/
+def node_vortex_entropy_coefficient : NodeMeta :=
+  { decl := ``vortex_entropy_coefficient, rung := 0, kind := .proven,
+    title := "vortex entropy coefficient (D2): log((R/a)²) = 2·log(R/a) — the coefficient 2 of the F-form is the SPATIAL DIMENSION d_perp=2 of the vortex-line cross-section, entering as the placement-count exponent (mathlib Real.log_pow); CARRIED = the count ∼(R/a)² (the d_perp=2 transverse area); DERIVED in-kernel = the exponent-as-coefficient identity log(x²)=2log x",
+    paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-757 (transverse cross-section, d_perp=2); mathlib Real.log_pow; the (R/a)² count is CARRIED continuum/counting physics" }
+
+/-- THE 2/π BALANCE node — the `F`-form assembled from the two derived coefficients, marginal at 2/π (kernel; D2). -/
+def node_two_over_pi_balance : NodeMeta :=
+  { decl := ``two_over_pi_balance, rung := 0, kind := .proven,
+    title := "2/π balance (D2): F(R) = E − S = (K/2)∫|∇θ|²(2πr)dr − log((R/a)²) = (πK−2)log(R/a), assembled from the DERIVED energy coefficient (π = angular integral) and entropy coefficient (2 = cross-section dimension) — upgrades the F-form from assumed-shape to assembled-shape — and F=0 ∀R ⟺ K=2/π (reuses vortex_marginality uniqueness); exhibits 2/π = (cross-section dimension)/(angular integral); 2/π stays IMPORTED (Kosterlitz), the 1/r profile + (R/a)² count are CARRIED; rides vortex_energy_coefficient · vortex_entropy_coefficient · vortex_marginality",
+    paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-773 (part ii + [H-STIFF] note); foundation/docs/ALPHA_2PI_ROLE_AUDIT_2026-07-05.md; STATE.md keystone-2 (attack 2/π irreducibility — the coefficients derived, the value still imported)" }
 
 end Foundation.Rung0

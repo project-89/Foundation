@@ -1,0 +1,81 @@
+==============================================================================
+DIAMOND BOND PROJECTION (the transverse cross-section geometry)
+==============================================================================
+diamond nn bonds (units a):
+ [[ 0.25  0.25  0.25]
+ [ 0.25 -0.25 -0.25]
+ [-0.25  0.25 -0.25]
+ [-0.25 -0.25  0.25]]
+[001] transverse projections (x,y):
+ [[ 0.25  0.25]
+ [ 0.25 -0.25]
+ [-0.25  0.25]
+ [-0.25 -0.25]] 
+  -> 4 vectors (±1/4,±1/4): SQUARE net, z=4
+[111] transverse projection lengths: [0.     0.4082 0.4082 0.4082] 
+  -> 3 in-plane + 1 axial(len~0): HONEYCOMB net, z=3
+
+==============================================================================
+(A) THE ENERGY: discrete vortex log-coeff = pi * K_cont  (pi=3.141593)
+    RAW slope is lattice-dependent; the pi is recovered ONLY after the
+    lattice->continuum stiffness conversion K_cont = K z a^2/(4 A_cell)
+    -- the SAME Green/second-moment machinery as <Dtheta^2>=1/(zK).
+==============================================================================
+
+  square  (diamond[001], z=4):  M=90824 sites, B=180968 bonds
+    measured z=4, A_cell=0.9999 -> K_cont/K = 1.00014
+    RAW log-coeff  dE/d ln R = 3.16067   (lattice-dependent; log-fit RMS=0.0086)
+    REDUCED coeff  (dE/dlnR)/K_cont = 3.16023   [pi = 3.14159, rel.err 0.59%]
+    far-field octave reduced-slope [E(2R)-E(R)]/(K_cont ln2):
+      R=15->30:3.2203  R=30->60:3.1437  R=55->110:3.1492   [pi=3.1416]
+
+  honeycomb(diamond[111], z=3):  M=69875 sites, B=104417 bonds
+    measured z=3, A_cell=1.2991 -> K_cont/K = 0.57732
+    RAW log-coeff  dE/d ln R = 1.82399   (lattice-dependent; log-fit RMS=0.0022)
+    REDUCED coeff  (dE/dlnR)/K_cont = 3.15940   [pi = 3.14159, rel.err 0.57%]
+    far-field octave reduced-slope [E(2R)-E(R)]/(K_cont ln2):
+      R=15->30:3.1820  R=30->60:3.1585  R=55->110:3.1520   [pi=3.1416]
+
+  triangular (control, z=6):  M=104790 sites, B=313194 bonds
+    measured z=6, A_cell=0.8665 -> K_cont/K = 1.73104
+    RAW log-coeff  dE/d ln R = 5.47355   (lattice-dependent; log-fit RMS=0.0087)
+    REDUCED coeff  (dE/dlnR)/K_cont = 3.16200   [pi = 3.14159, rel.err 0.65%]
+    far-field octave reduced-slope [E(2R)-E(R)]/(K_cont ln2):
+      R=15->30:3.1857  R=30->60:3.1611  R=55->110:3.1544   [pi=3.1416]
+
+==============================================================================
+(C) THE GREEN MACHINERY: Thm greens  Ghat_diff = G(0,0)-G(0,nn) = 1/z
+    on the diamond[001] square cross-section (periodic).  The SAME z
+    that appears in <Dtheta^2>_nn = Ghat_diff/K = 1/(zK) also sets the
+    energy stiffness K_cont = K z a^2/(4 A_cell): one lattice 2nd-moment.
+==============================================================================
+    L= 8:  Ghat_diff = G(0,0)-G(0,nn) = 0.2460937500   [1/z = 0.25]
+    L=12:  Ghat_diff = G(0,0)-G(0,nn) = 0.2482638889   [1/z = 0.25]
+    L=16:  Ghat_diff = G(0,0)-G(0,nn) = 0.2490234375   [1/z = 0.25]
+    L=24:  Ghat_diff = G(0,0)-G(0,nn) = 0.2495659722   [1/z = 0.25]
+
+==============================================================================
+(B) THE ENTROPY: site-count exponent -> 2  (= d_perp, transverse dim)
+==============================================================================
+
+  square  (diamond[001], z=4):
+    R:            4.5    7.1   11.3   17.9   28.4   45.0   71.3
+    d lnN/dlnR:  1.869  2.387  1.991  1.991  2.023  1.998  2.005
+    global fit exponent p = 1.99769   [target 2]   (site density rho ~ 1.0083/a^2)
+
+  honeycomb(diamond[111], z=3):
+    R:            4.5    7.1   11.3   17.9   28.4   45.0   71.3
+    d lnN/dlnR:  1.941  1.965  2.031  1.989  2.003  2.000  1.998
+    global fit exponent p = 2.00214   [target 2]   (site density rho ~ 0.7627/a^2)
+
+  triangular (control, z=6):
+    R:            4.5    7.1   11.3   17.9   28.4   45.0   71.3
+    d lnN/dlnR:  2.497  2.028  1.968  2.045  2.016  1.995  1.994
+    global fit exponent p = 2.00942   [target 2]   (site density rho ~ 1.1143/a^2)
+
+==============================================================================
+SYNTHESIS:  slope -> pi (angular integral, lattice-independent),
+            exponent -> 2 (transverse dimension).
+            F = E - T*S = (pi*K - 2) ln(R/a) [T=1 program units];
+            F = 0 unique at K_c = 2/pi = d_perp / (angular integral).
+==============================================================================
