@@ -111,8 +111,8 @@ Run:
   python3 z4_ascent_rig.py --time-one-eval         # wall-time of one frozen objective evaluation
   # THE VERDICT RUN IS ORCHESTRATOR-GATED AND IS NOT INVOKED HERE.
 """
-import os, sys, json, argparse, math, time, inspect, re
-from collections import defaultdict, deque
+import os, sys, json, argparse, math, time, inspect, re, subprocess
+from collections import defaultdict, deque, Counter
 import numpy as np
 import importlib.util
 
@@ -1079,14 +1079,16 @@ def _runtime_projection():
 
 def _launch_block():
     return {
-        "gated_on": "orchestrator commit (NOT run by this build+smoke task)",
+        "gated_on": "orchestrator gate commit (git-clean rig+prereg) + --confirm-verdict",
         "verdict_command": (
-            "python3 z4_ascent_rig.py --verdict --out-dir verdict_ascent_run "
-            "--seed-init srs,random-sparse,ring --mode greedy,annealed --restarts 3 "
-            "--n-steps 200 --n-propose 8 --obj-seeds 4 --obj-steps 20000 "
-            "--budget-mode static,conserve "        # LIVE-TWIST arm (blocker 4): direction measured/step
-            "--r-local 3,5,8 "                       # LOCALITY-SENSITIVITY arm (blocker 3): halt must be stable
-            "--enable-4c FROZEN_PENDING_A1  # D_ref supplied by A1 at freeze"),
+            "python3 z4_ascent_rig.py --verdict --confirm-verdict --out-dir verdict_ascent_run "
+            "--seed-init srs,random-sparse --budget-mode static,conserve --mode annealed "
+            "--restarts 2 --r-local 5 --enable-4c 3.19573 "     # 4c ON at the frozen z-free D* (ceiling z~5.02)
+            "--n-steps 200 --n-propose 8 --obj-seeds 4 --obj-steps 20000  "
+            "# 8 cells; the gate REFUSES until the rig+prereg are committed clean"),
+        "verdict_command_full_grid_note": (
+            "the wider arms (--seed-init +ring, --mode greedy,annealed, --restarts 3, --r-local 3,5,8) "
+            "are the locality/path-robustness superset; the gated launch runs the 8-cell core above"),
         "frozen_before_run": {
             "objective": "Chat=I_phi*rho, leg-1 static K=K_BKT, noise=D*, 4 seeds (IMPORTED verbatim)",
             "floors": "4a (z>=pi) + 4b (bipartite & z>=d+1) always active",
@@ -1120,21 +1122,441 @@ def _json_safe(o):
     return o
 
 
+# ===========================================================================
+# THE VERDICT RUNNER  --  orchestrator-GATED grid ascent + FROZEN §6 adjudication.
+# Wires the IN-FILE machinery (ascent() / FrozenObjective / build_checks) into the
+# pre-registered grid.  Touches NONE of the physics and NONE of the ascent() token
+# logic (rig:686-732, referee-fixed); it only ORCHESTRATES cells, checkpoints, and
+# adjudicates the frozen §6 tokens.  Gate mirrors routing_check.py:736
+# prereg_committed() (git status --porcelain on the two paths).
+# ===========================================================================
+RIG_ABS    = os.path.abspath(__file__)                                   # this rig file
+RIG_REL    = "certs/z4_capital/z4_ascent_rig.py"
+PREREG_REL = "docs/Z4_ASCENT_PREREG_2026-07-06.md"                        # the committed prereg (⚠ AMENDMENT)
+
+
+def _git_root():
+    # foundation/ is the git repo root (verified 2026-07-06: `git rev-parse --show-toplevel`).
+    return os.path.abspath(os.path.join(HERE, "..", ".."))
+
+
+def verdict_gate_committed(paths):
+    """GATE (mirror of routing_check.py:736).  The verdict run requires BOTH the rig file AND the
+    prereg to be git-tracked and CLEAN.  Uses `git status --porcelain` on the two paths -- ANY output
+    ('M' modified / staged / '??' untracked) => DIRTY => REFUSE.  Returns (ok, why).  After this rig is
+    edited to add the runner it is DIRTY until the orchestrator commits, so a real --verdict correctly
+    refuses until the gate commit lands (the intended hand-off)."""
+    root = _git_root()
+    abspaths = [os.path.abspath(p) for p in paths]
+    for p in abspaths:
+        if not os.path.exists(p):
+            return False, f"{p} does not exist"
+    try:
+        pc = subprocess.run(["git", "status", "--porcelain", "--", *abspaths],
+                            cwd=root, capture_output=True, text=True)
+        if pc.returncode != 0:
+            return False, f"git status failed: {pc.stderr.strip()}"
+        dirty = pc.stdout.strip()
+        if dirty:
+            return False, ("rig file + prereg must be COMMITTED CLEAN before the verdict fires; "
+                           f"`git status --porcelain` is dirty:\n{dirty}")
+    except Exception as e:  # noqa: BLE001
+        return False, f"git check raised: {e}"
+    return True, "committed clean"
+
+
+# ---------------------------------------------------------------------------
+# SEED DISPATCH -- reuse the competitor-coordinate machinery (task-mandated). ring is the prereg §5
+# third initial graph; all three seeds are BELOW-z=4 brackets (no z=4 seeded -> no smuggling).
+# ---------------------------------------------------------------------------
+def seed_ring(N=24, restart=0):
+    """Even-cycle ring seed (bipartite by construction, z_bar=2 -- below every floor, in the
+    restoration basin).  Nodes on a 3D circle; edges (i,i+1 mod N); restart rotates the embedding RNG
+    so restarts differ.  A below-z=4 bracket seed (prereg §5 'ring')."""
+    N = int(N) + (int(N) % 2)                       # force even so the cycle stays 2-colorable
+    rng = np.random.default_rng(20000 + int(restart))
+    ang = np.linspace(0, TWO_PI, N, endpoint=False)
+    pos = np.stack([np.cos(ang), np.sin(ang), 0.05 * rng.standard_normal(N)], axis=1) * 3.0
+    edges = set()
+    for i in range(N):
+        j = (i + 1) % N
+        edges.add((min(i, j), max(i, j)))
+    color = (np.arange(N) % 2)
+    return AscentGraph(pos, edges, color)
+
+
+def _seed_dispatch(seed_init, restart, target_z=2.0):
+    """Return an AscentGraph seed for a grid cell.  srs = the z~3 crystal (deterministic; restart
+    varies only the ascent RNG path); random-sparse / ring vary the seed graph per restart too."""
+    if seed_init == "srs":
+        return seed_srs(L=2)                                          # z~3 crystal (below-z=4 bracket)
+    if seed_init in ("random-sparse", "random_sparse", "sparse"):
+        return seed_random_sparse(N=20, target_z=target_z, box=3.0, seed=1000 + int(restart))
+    if seed_init == "ring":
+        return seed_ring(N=24, restart=restart)
+    raise ValueError(f"unknown seed-init '{seed_init}' (expected srs / random-sparse / ring)")
+
+
+# ---------------------------------------------------------------------------
+# GRID PLUMBING -- atomic resume-safe checkpoints + a stable per-cell RNG.
+# ---------------------------------------------------------------------------
+def _cell_key(seed_init, budget_mode, mode, r_local, restart):
+    rl = ("%.3g" % float(r_local)).replace(".", "p").replace("-", "m")
+    return f"{seed_init}__{budget_mode}__{mode}__rl{rl}__r{restart}"
+
+
+def _atomic_write_json(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(_json_safe(obj), f, indent=2)
+    os.replace(tmp, path)                            # atomic rename on POSIX (resume-safe)
+
+
+def _stable_rng_seed(*parts):
+    """Deterministic 31-bit seed from the cell identity (FNV-1a) so restarts are distinct but the run
+    is reproducible on resume."""
+    h = 1469598103934665603
+    for p in parts:
+        for b in str(p).encode():
+            h ^= b
+            h = (h * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+    return int(h % (2**31 - 1))
+
+
+def _verdict_runtime_projection(cells, obj_seeds, obj_steps, n_propose, n_steps):
+    """RUNTIME REALITY-CHECK (task item 5).  Time ONE frozen objective eval at verdict settings on a
+    REPRESENTATIVE seed (largest-N across the distinct seed-inits, conservative) and project the whole
+    grid.  Objective dominates; checks are microseconds (same premise as _runtime_projection())."""
+    reps, seen = [], set()
+    for c in cells:
+        if c["seed_init"] in seen:
+            continue
+        seen.add(c["seed_init"])
+        reps.append((c["seed_init"], _seed_dispatch(c["seed_init"], c["restart"], c.get("target_z", 2.0))))
+    rep_init, rep = max(reps, key=lambda t: t[1].N)
+    obj = FrozenObjective(n_seeds=obj_seeds, n_steps=obj_steps, conserve_budget=False)
+    s, d = rep.src_dst()
+    t0 = time.time()
+    obj.chat(s, d, rep.N, rep.z_bar())
+    eval_secs = time.time() - t0
+    # per run ~ (seed eval) + n_propose evals/step x n_steps  (the n_propose x n_steps term dominates)
+    per_run = eval_secs * (1 + n_propose * n_steps)
+    total = per_run * len(cells)
+    return dict(rep_seed_init=rep_init, rep_seed_N=int(rep.N),
+                one_eval_secs=round(eval_secs, 3),
+                per_run_secs=round(per_run, 1), per_run_hours=round(per_run / 3600.0, 3),
+                n_cells=len(cells), total_hours=round(total / 3600.0, 3),
+                note="objective-dominated LOWER bound (per-eval cost grows as the graph densifies).")
+
+
+# ---------------------------------------------------------------------------
+# ADJUDICATION -- the frozen §6 tokens applied over the grid.  Per-cell token comes from the EXISTING
+# ascent() terminal logic (referee-fixed, untouched); the grid verdict is the MODAL token mapped to the
+# §6 vocabulary, DEGENERATE if the tokens split by init/path (prereg §5 robustness / §6 DEGENERATE).
+# ---------------------------------------------------------------------------
+def _adjudicate_grid(results, enable_4c, D_ref):
+    tokens = [r["token"] for r in results]
+    counts = Counter(tokens)
+    modal_token, modal_n = counts.most_common(1)[0]
+
+    # per-init modal token + split detection (§6 DEGENERATE: halt depends on init/path/seed)
+    inits = sorted(set(r["seed_init"] for r in results))
+    init_modal, init_tokens = {}, {}
+    for si in inits:
+        toks = [r["token"] for r in results if r["seed_init"] == si]
+        init_tokens[si] = sorted(set(toks))
+        init_modal[si] = Counter(toks).most_common(1)[0][0]
+    split_by_init = len(set(init_modal.values())) > 1
+    split_by_path = any(len(v) > 1 for v in init_tokens.values())   # restarts/modes disagree within an init
+
+    # z=4 report window (prereg:316 -- a §7-SANCTIONED SCANNED z-value, NOT a wall threshold) + locality
+    Z4_LO, Z4_HI = 3.8, 4.2                                         # HALTS-AT-Z4 window, read-out only
+    z_binds = [r["terminal_z_bar"] for r in results if r["token"] == "BINDS"]
+    binds_z_mean = float(np.mean(z_binds)) if z_binds else None
+    r_locals = sorted(set(r["r_local"] for r in results))
+    locality_tested = len(r_locals) > 1
+    locality_stable = True
+    if locality_tested:
+        zmap = defaultdict(list)
+        for r in results:
+            if r["token"] == "BINDS":
+                zmap[r["r_local"]].append(r["terminal_z_bar"])
+        means = [float(np.mean(v)) for v in zmap.values() if v]
+        locality_stable = (len(means) <= 1) or (max(means) - min(means) < 0.5)
+
+    caveats, provisional = [], False
+    if split_by_init:
+        frozen = "DEGENERATE"
+        caveats.append(f"per-init modal tokens disagree {init_modal} -> halt depends on INIT "
+                       f"-> not a selection (prereg §6 DEGENERATE).")
+    elif modal_token == "BINDS":
+        in_window = (binds_z_mean is not None and Z4_LO <= binds_z_mean <= Z4_HI)
+        if in_window:
+            frozen = "HALTS-AT-Z4-CONSTRAINT-TIGHT"
+            if not locality_tested:
+                provisional = True
+                caveats.append(f"blocker-3: only r_local={r_locals} tested; a z=4 halt must be "
+                               f"LOCALITY-STABLE across r_local to COUNT (prereg §7.7). Locality "
+                               f"sub-sweep REQUIRED before honouring -> token is PROVISIONAL.")
+            elif not locality_stable:
+                frozen = "DEGENERATE"
+                caveats.append("blocker-3: halt-z is locality-UNSTABLE across r_local "
+                               "-> maps to AMBIGUOUS/DEGENERATE (prereg §7.7).")
+            if frozen == "HALTS-AT-Z4-CONSTRAINT-TIGHT":
+                caveats.append("MANDATORY §7 anti-smuggling audit before this token is honoured "
+                               "(prereg §6/§7): a halt-at-4 must name the z-free mechanism.")
+        else:
+            frozen = "HALTS-ELSEWHERE"
+            caveats.append(f"BINDS at z_bar~={binds_z_mean:.2f} (outside the [3.8,4.2] z=4 window) "
+                           f"-> the constraint form is right, the value is NOT 4 (prereg §6 "
+                           f"HALTS-ELSEWHERE; the pre-derivation expects the z~5 band ceiling).")
+    elif modal_token == "RUNS-AWAY":
+        frozen = "RUNS-AWAY"
+        caveats.append("no direction-relevant wall pressed the accepted trajectory -> the honest "
+                       "null; z=4 survives ONLY as the structural floor z>=d+1 (prereg §6 RUNS-AWAY).")
+    else:   # AMBIGUOUS / STALLED-INFEASIBLE (folds into AMBIGUOUS, rig:72) -> not a clean selection
+        frozen = "DEGENERATE"
+        caveats.append(f"modal engine token={modal_token} (STALLED-INFEASIBLE folds into AMBIGUOUS, "
+                       f"rig:72) -> the dynamics does not cleanly pin z (prereg §6 DEGENERATE).")
+    if split_by_path and frozen != "DEGENERATE":
+        caveats.append(f"path caution: within an init, restarts/modes disagree {init_tokens}.")
+
+    grep_ok, _ = grep_no_four_in_constraints()
+    caveats.append("anti-smuggling grep-assert (no literal 4 / no 'diamond' in any physics constraint "
+                   f"body): {'PASS' if grep_ok else 'FAIL'} (prereg §7 item 1).")
+    if enable_4c:
+        caveats.append(f"4c ENABLED at D_ref={D_ref:.5f} -> arithmetic ceiling z=D_ref/K_BKT="
+                       f"{D_ref / K_BKT:.3f} (NOT a literal 4; the wall is an arithmetic of imports).")
+    return dict(frozen_verdict=frozen, provisional=bool(provisional),
+                modal_engine_token=modal_token, modal_count=int(modal_n),
+                token_counts=dict(counts), per_init_modal=init_modal, per_init_tokens=init_tokens,
+                split_by_init=bool(split_by_init), split_by_path=bool(split_by_path),
+                binds_z_mean=binds_z_mean, r_locals_tested=r_locals,
+                locality_tested=bool(locality_tested), locality_stable=bool(locality_stable),
+                caveats=caveats)
+
+
+def run_verdict(cfg, gated=True):
+    """The orchestrator-gated grid ascent + §6 adjudication.  Reuses ascent()/FrozenObjective/
+    build_checks VERBATIM; touches no physics and no token logic.  cfg keys: seed_inits, budget_modes,
+    modes, restarts, r_locals, enable_4c (float|None), n_steps, n_propose, obj_seeds, obj_steps,
+    patience, out_dir, target_z."""
+    out_dir = cfg["out_dir"]
+    os.makedirs(out_dir, exist_ok=True)
+    D_ref = cfg["enable_4c"]
+    enable_4c = D_ref is not None
+
+    # ---- build the grid cells (cartesian product; restart index = a distinct RNG path) ----
+    cells = []
+    for si in cfg["seed_inits"]:
+        for bm in cfg["budget_modes"]:
+            for md in cfg["modes"]:
+                for rl in cfg["r_locals"]:
+                    for rs in range(cfg["restarts"]):
+                        cells.append(dict(seed_init=si, budget_mode=bm, mode=md,
+                                          r_local=float(rl), restart=rs,
+                                          target_z=cfg.get("target_z", 2.0)))
+    label = "VERDICT-SMOKE (NO gate; NOT the verdict)" if not gated else "FROZEN VERDICT RUN"
+    print("=" * 92)
+    print(f"A2 TOPOLOGY-ASCENT RIG -- {label}  ({len(cells)} cells)")
+    print(f"  objective: Chat=I_phi*rho, leg-1 K=K_BKT={K_BKT:.6f}, D*={D_STAR:.5f}, "
+          f"obj_seeds={cfg['obj_seeds']} obj_steps={cfg['obj_steps']}")
+    print(f"  grid: seed-init={cfg['seed_inits']} budget={cfg['budget_modes']} mode={cfg['modes']} "
+          f"r_local={cfg['r_locals']} restarts={cfg['restarts']}")
+    if enable_4c:
+        print(f"  4c ceiling: ENABLED at D_ref={D_ref:.5f} -> arithmetic ceiling "
+              f"z=D_ref/K_BKT={D_ref / K_BKT:.3f} (read-out, NOT a literal)")
+    else:
+        print("  4c ceiling: DISABLED (floors-only -> the honest RUNS-AWAY null is reachable)")
+    print("=" * 92)
+
+    # ---- RUNTIME REALITY-CHECK (task item 5): time ONE eval, project total BEFORE starting ----
+    print("\n[RUNTIME REALITY-CHECK] timing ONE objective eval at verdict settings ...")
+    proj = _verdict_runtime_projection(cells, cfg["obj_seeds"], cfg["obj_steps"],
+                                       cfg["n_propose"], cfg["n_steps"])
+    for k, v in proj.items():
+        print(f"    {k}: {v}")
+    print(f"  >>> PROJECTED TOTAL GRID WALL TIME: {proj['total_hours']} h  "
+          f"({proj['per_run_hours']} h/run x {proj['n_cells']} cells) <<<")
+    if proj["total_hours"] > 30.0:
+        # The prereg AMENDMENT contains NO runtime/auto-reduction clause (grep-verified 2026-07-06:
+        # no 'runtime'/'obj-steps'/'reduce'/'hours' clause in Z4_ASCENT_PREREG_2026-07-06.md).  Per the
+        # task's fallback branch: DO NOT auto-reduce -- print the projection LOUDLY and proceed.
+        bar = "!" * 88
+        print("  " + bar)
+        print(f"  !! PROJECTION {proj['total_hours']} h EXCEEDS 30 h.")
+        print("  !! The prereg AMENDMENT has NO runtime/auto-reduction clause (verified on disk).")
+        print(f"  !! DISCIPLINE: NOT auto-reducing obj-steps; proceeding at obj_steps={cfg['obj_steps']}.")
+        print("  " + bar)
+
+    # ---- run the cells (resume-safe: skip completed checkpoints; atomic per-cell writes) ----
+    results = []
+    for ci, cell in enumerate(cells):
+        key = _cell_key(cell["seed_init"], cell["budget_mode"], cell["mode"],
+                        cell["r_local"], cell["restart"])
+        ckpt = os.path.join(out_dir, f"cell_{key}.json")
+        if os.path.exists(ckpt):
+            try:
+                with open(ckpt) as f:
+                    prev = json.load(f)
+                if prev.get("token"):
+                    print(f"[cell {ci+1}/{len(cells)}] {key}: RESUMED "
+                          f"(token={prev['token']} z={prev.get('terminal_z_bar'):.3f})")
+                    results.append(prev)
+                    continue
+            except Exception:
+                pass                                                 # unreadable/partial -> recompute
+        g0 = _seed_dispatch(cell["seed_init"], cell["restart"], cell["target_z"])
+        obj = FrozenObjective(n_seeds=cfg["obj_seeds"], n_steps=cfg["obj_steps"],
+                              conserve_budget=(cell["budget_mode"] == "conserve"))
+        checks = build_checks(D_ref=(D_ref if enable_4c else None), enable_4c=enable_4c,
+                              active=("4a", "4b", "4c", "4d", "struct"))
+        rng_seed = _stable_rng_seed(cell["seed_init"], cell["budget_mode"], cell["mode"],
+                                    cell["r_local"], cell["restart"])
+        out = ascent(g0, obj, checks, n_steps=cfg["n_steps"], n_propose=cfg["n_propose"],
+                     r_local=cell["r_local"], mode=cell["mode"], rng_seed=rng_seed,
+                     patience=cfg["patience"], verbose=False)
+        # compact per-step trajectory (task item 3: z_bar, direction, active-set, mu_top, token)
+        traj = [dict(step=r["step"], z_bar=round(r["z_bar"], 4), direction=r["direction"],
+                     mu_top=round(r["mu_top"], 6), active_set=r["active_set"],
+                     relevant_active=r["relevant_active"]) for r in out["trace"]]
+        rec = dict(cell_key=key, seed_init=cell["seed_init"], budget_mode=cell["budget_mode"],
+                   mode=cell["mode"], r_local=cell["r_local"], restart=cell["restart"],
+                   rng_seed=rng_seed, token=out["token"],
+                   seed_z_bar=out["seed_z_bar"], terminal_z_bar=out["terminal_z_bar"],
+                   terminal_N=out["terminal_N"], terminal_chat=out["terminal_chat"],
+                   terminal_direction=out["terminal_direction"],
+                   dChat_dz_terminal=out["dChat_dz_terminal"],
+                   mu_top_terminal=out["mu_top_terminal"],
+                   feasible_terminal=out["feasible_terminal"],
+                   physics_active_terminal=out["physics_active_terminal"],
+                   relevant_active_terminal=out["relevant_active_terminal"],
+                   incoherence_guard_fired=out["incoherence_guard_fired"],
+                   budget_conserved=out["budget_conserved"],
+                   n_ascent_steps=out["n_ascent_steps"],
+                   enable_4c=enable_4c, D_ref=(D_ref if enable_4c else None),
+                   ceiling_z=(D_ref / K_BKT if enable_4c else None),
+                   trajectory=traj)
+        _atomic_write_json(ckpt, rec)
+        print(f"[cell {ci+1}/{len(cells)}] {key}: token={out['token']} "
+              f"z {out['seed_z_bar']:.2f}->{out['terminal_z_bar']:.2f} dir={out['terminal_direction']} "
+              f"mu_top={out['mu_top_terminal']:.4f} rel_active={out['relevant_active_terminal']} "
+              f"guard={out['incoherence_guard_fired']}")
+        results.append(rec)
+
+    # ---- adjudicate the frozen §6 tokens over the grid ----
+    adj = _adjudicate_grid(results, enable_4c, D_ref)
+
+    # ---- per-cell table + FROZEN VERDICT block (verbatim-style, like the other rig verdicts) ----
+    print("\n" + "=" * 92)
+    print("PER-CELL TABLE (per-cell token = the EXISTING ascent() terminal logic, untouched)")
+    print("  %-44s %-18s %7s %7s %5s %9s %6s" %
+          ("cell", "token", "seed_z", "term_z", "dir", "mu_top", "guard"))
+    for r in results:
+        print("  %-44s %-18s %7.2f %7.2f %5s %9.4f %6s" % (
+            r["cell_key"], r["token"], r["seed_z_bar"], r["terminal_z_bar"],
+            r["terminal_direction"], r["mu_top_terminal"], r["incoherence_guard_fired"]))
+    print("-" * 92)
+    print(f"  token counts: {adj['token_counts']}   MODAL engine token: {adj['modal_engine_token']} "
+          f"(x{adj['modal_count']})")
+    print(f"  per-init modal: {adj['per_init_modal']}   split_by_init={adj['split_by_init']}  "
+          f"split_by_path={adj['split_by_path']}")
+    print(f"  r_local tested: {adj['r_locals_tested']}   locality_tested={adj['locality_tested']}  "
+          f"locality_stable={adj['locality_stable']}")
+    for cv in adj["caveats"]:
+        print(f"  CAVEAT: {cv}")
+    print("=" * 92)
+    tok = adj["frozen_verdict"] + ("  [PROVISIONAL]" if adj["provisional"] else "")
+    print(f"FROZEN VERDICT: {tok}")
+    print("=" * 92)
+
+    grid_out = dict(mode=("verdict-smoke" if not gated else "verdict"), n_cells=len(cells),
+                    cfg={k: cfg[k] for k in ("seed_inits", "budget_modes", "modes", "restarts",
+                         "r_locals", "n_steps", "n_propose", "obj_seeds", "obj_steps", "patience")},
+                    enable_4c=enable_4c, D_ref=(D_ref if enable_4c else None),
+                    frozen=dict(K_BKT=K_BKT, D_star=D_STAR, d=D_SPATIAL),
+                    runtime_projection=proj, per_cell=results, adjudication=adj)
+    _atomic_write_json(os.path.join(out_dir, "z4_ascent_verdict_result.json"), grid_out)
+    print(f"\nwrote {os.path.join(out_dir, 'z4_ascent_verdict_result.json')}")
+    return adj["frozen_verdict"]
+
+
 def main():
-    ap = argparse.ArgumentParser(description="A2 topology-ascent rig (build+smoke; verdict gated).")
+    ap = argparse.ArgumentParser(description="A2 topology-ascent rig (build+smoke + gated verdict runner).")
     ap.add_argument("--smoke", action="store_true",
                     help="run the smoke arms a/b/c/d + unit/grep tests (default)")
     ap.add_argument("--time-one-eval", action="store_true",
                     help="wall-time of one frozen objective evaluation at verdict settings")
     ap.add_argument("--verdict", action="store_true",
-                    help="[ORCHESTRATOR-GATED] fire the verdict grid -- BLOCKED in this build task")
+                    help="[ORCHESTRATOR-GATED] fire the verdict grid (requires --confirm-verdict + git-clean)")
+    ap.add_argument("--confirm-verdict", action="store_true",
+                    help="acknowledge the gate; still requires rig+prereg COMMITTED CLEAN")
+    ap.add_argument("--verdict-smoke", action="store_true",
+                    help="run the verdict RUNNER end-to-end on 2 tiny cells (NO git gate; NOT the verdict)")
+    # grid flags (comma-lists accepted VERBATIM from the launch command)
+    ap.add_argument("--out-dir", default="verdict_ascent_run")
+    ap.add_argument("--seed-init", default="srs,random-sparse", help="comma-list: srs / random-sparse / ring")
+    ap.add_argument("--budget-mode", default="static,conserve", help="comma-list: static / conserve")
+    ap.add_argument("--mode", default="annealed", help="comma-list: greedy / annealed")
+    ap.add_argument("--restarts", type=int, default=2)
+    ap.add_argument("--r-local", default="5", help="comma-list of locality radii (blocker-3 arm)")
+    ap.add_argument("--enable-4c", default=None,
+                    help="D_ref for the 4c band ceiling: a float ENABLES 4c at that D_ref; "
+                         "omit / non-float (e.g. FROZEN_PENDING_A1) leaves it DISABLED (floors-only)")
+    ap.add_argument("--n-steps", type=int, default=200)
+    ap.add_argument("--n-propose", type=int, default=8)
+    ap.add_argument("--obj-seeds", type=int, default=4)
+    ap.add_argument("--obj-steps", type=int, default=20000)
+    ap.add_argument("--patience", type=int, default=8)
     args, _ = ap.parse_known_args()
 
+    def _parse_enable_4c(v):
+        if v is None:
+            return None
+        try:
+            f = float(v)
+            return f if f > 0.0 else None
+        except (TypeError, ValueError):
+            return None                              # sentinel (FROZEN_PENDING_A1 / off) => disabled
+    def _floats(s):
+        return [float(x) for x in str(s).split(",") if x.strip()]
+    def _strs(s):
+        return [x.strip() for x in str(s).split(",") if x.strip()]
+    def _out_dir(d):
+        return d if os.path.isabs(d) else os.path.join(HERE, d)
+
+    # --- VERDICT-SMOKE: exercise the FULL runner path (grid/checkpoint/adjudication) tiny, NO gate ---
+    if args.verdict_smoke:
+        # 2 cells (random-sparse x 2 restarts), tiny objective; ascent budget mirrors smoke ARM b
+        # (n_steps=60/n_propose=12/r_local=5) so the floors-only default restores + RUNS-AWAY cleanly.
+        cfg = dict(seed_inits=["random-sparse"], budget_modes=["static"], modes=["greedy"],
+                   restarts=2, r_locals=[5.0], enable_4c=None,
+                   n_steps=60, n_propose=12, obj_seeds=1, obj_steps=200, patience=8,
+                   out_dir=_out_dir("verdict_smoke_run"), target_z=2.0)
+        run_verdict(cfg, gated=False)
+        return
+
+    # --- THE GATED VERDICT (mirrors routing_check.py:main) ---
     if args.verdict:
-        sys.stderr.write(
-            "REFUSED: the verdict run is orchestrator-gated (A2 is BUILD+SMOKE only).\n"
-            "Fire it from the orchestrator after A1 freezes D_ref. See _launch_block().\n")
-        sys.exit(2)
+        if not args.confirm_verdict:
+            sys.stderr.write(
+                "VERDICT RUN GATED: pass --confirm-verdict AND commit the rig file + prereg CLEAN.\n"
+                f"  rig:    {RIG_REL}\n  prereg: {PREREG_REL}\n"
+                "  (--verdict-smoke runs the runner tiny with NO gate.)\n")
+            sys.exit(2)
+        ok, why = verdict_gate_committed([RIG_ABS, os.path.join(_git_root(), PREREG_REL)])
+        if not ok:
+            sys.stderr.write(f"VERDICT RUN GATED: {why}\n")
+            sys.exit(2)
+        cfg = dict(seed_inits=_strs(args.seed_init), budget_modes=_strs(args.budget_mode),
+                   modes=_strs(args.mode), restarts=int(args.restarts),
+                   r_locals=_floats(args.r_local), enable_4c=_parse_enable_4c(args.enable_4c),
+                   n_steps=int(args.n_steps), n_propose=int(args.n_propose),
+                   obj_seeds=int(args.obj_seeds), obj_steps=int(args.obj_steps),
+                   patience=int(args.patience), out_dir=_out_dir(args.out_dir), target_z=2.0)
+        run_verdict(cfg, gated=True)
+        return
+
     if args.time_one_eval:
         print(json.dumps(_runtime_projection(), indent=2))
         return
