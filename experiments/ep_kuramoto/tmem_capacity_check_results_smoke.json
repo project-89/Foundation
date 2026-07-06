@@ -1,0 +1,350 @@
+{
+  "mode": "smoke",
+  "tolerances": {
+    "TOL_HORIZON_SLOPE": 0.06,
+    "TOL_ACF_SLOPE": 0.06,
+    "EXP_PLATEAU_TOL": 0.03,
+    "POW_GROW_MIN": 0.55,
+    "JAEGER_TOL": 1e-06
+  },
+  "part_A_theoretical": {
+    "exponential": [
+      {
+        "rho": 0.5,
+        "tau_c": 1.4426950408889634,
+        "tau_int_inf": 1.0,
+        "tau_int_at_T": {
+          "10": 0.9990234375,
+          "30": 0.9999999990686774,
+          "100": 1.0
+        },
+        "tail_loglog_slope": 0.10029374548872654,
+        "plateau_gap_at_12tau": 7.62939453125e-06,
+        "bounded_ok": true
+      },
+      {
+        "rho": 0.9,
+        "tau_c": 9.491221581029905,
+        "tau_int_inf": 9.000000000000002,
+        "tau_int_at_T": {
+          "10": 5.861894039100001,
+          "30": 8.618479575523054,
+          "100": 8.99976094741001
+        },
+        "tail_loglog_slope": 0.06332399227358335,
+        "plateau_gap_at_12tau": 2.656139888790321e-05,
+        "bounded_ok": true
+      },
+      {
+        "rho": 0.99,
+        "tau_c": 99.49916247342207,
+        "tau_int_inf": 98.99999999999991,
+        "tau_int_at_T": {
+          "10": 9.466174574128356,
+          "30": 25.769663034560235,
+          "100": 62.762798213950255
+        },
+        "tail_loglog_slope": 0.0,
+        "plateau_gap_at_12tau": 0.36603234127322926,
+        "bounded_ok": false
+      }
+    ],
+    "power_law": [
+      {
+        "alpha": 0.06,
+        "d": 0.47,
+        "acf_loglog_slope": -0.059866270866572445,
+        "acf_slope_target_-alpha": -0.06,
+        "acf_slope_err": 0.00013372913342755283,
+        "acf_r2": 0.9999883036300893,
+        "tau_int_at_T": {
+          "10": 8.121396532969662,
+          "30": 22.990145965523936,
+          "100": 71.55730786252012
+        },
+        "horizon_loglog_slope": 0.9456731906638052,
+        "horizon_slope_target_1-alpha": 0.94,
+        "horizon_slope_err": 0.005673190663805228,
+        "horizon_r2": 0.9999958332020766,
+        "diverges_ok": true,
+        "acf_ok": true
+      },
+      {
+        "alpha": 0.088,
+        "d": 0.456,
+        "acf_loglog_slope": -0.08780464675550223,
+        "acf_slope_target_-alpha": -0.088,
+        "acf_slope_err": 0.0001953532444977646,
+        "acf_r2": 0.9999883956690391,
+        "tau_int_at_T": {
+          "10": 7.372365545699495,
+          "30": 20.31804240581488,
+          "100": 61.263396961316886
+        },
+        "horizon_loglog_slope": 0.9205544904711414,
+        "horizon_slope_target_1-alpha": 0.912,
+        "horizon_slope_err": 0.008554490471141318,
+        "horizon_r2": 0.9999903653612701,
+        "diverges_ok": true,
+        "acf_ok": true
+      },
+      {
+        "alpha": 0.127,
+        "d": 0.4365,
+        "acf_loglog_slope": -0.12672035681939578,
+        "acf_slope_target_-alpha": -0.127,
+        "acf_slope_err": 0.0002796431806042221,
+        "acf_r2": 0.9999885809077274,
+        "tau_int_at_T": {
+          "10": 6.4436890160896,
+          "30": 17.113909272892798,
+          "100": 49.382625080325845
+        },
+        "horizon_loglog_slope": 0.8858388845492472,
+        "horizon_slope_target_1-alpha": 0.873,
+        "horizon_slope_err": 0.012838884549247198,
+        "horizon_r2": 0.999977800029233,
+        "diverges_ok": true,
+        "acf_ok": true
+      },
+      {
+        "alpha": 0.3,
+        "d": 0.35,
+        "acf_loglog_slope": -0.2993871764076567,
+        "acf_slope_target_-alpha": -0.3,
+        "acf_slope_err": 0.0006128235923432701,
+        "acf_r2": 0.9999901548429421,
+        "tau_int_at_T": {
+          "10": 3.5299071537639977,
+          "30": 8.0000374654944,
+          "100": 19.08487895645011
+        },
+        "horizon_loglog_slope": 0.7363386908578421,
+        "horizon_slope_target_1-alpha": 0.7,
+        "horizon_slope_err": 0.03633869085784214,
+        "horizon_r2": 0.9998053407604053,
+        "diverges_ok": true,
+        "acf_ok": true
+      }
+    ]
+  },
+  "part_A_empirical": {
+    "exponential": [
+      {
+        "rho": 0.5,
+        "tau_c": 1.4426950408889634,
+        "emp_tail_slope_mean": 0.10054157534806998,
+        "emp_tail_slope_sd": 0.0387439878647097
+      },
+      {
+        "rho": 0.9,
+        "tau_c": 9.491221581029905,
+        "emp_tail_slope_mean": 0.09043592275542739,
+        "emp_tail_slope_sd": 0.06648997651149822
+      },
+      {
+        "rho": 0.99,
+        "tau_c": 99.49916247342207,
+        "emp_tail_slope_mean": 0.0,
+        "emp_tail_slope_sd": 0.0
+      }
+    ],
+    "power_law": [
+      {
+        "alpha": 0.06,
+        "emp_acf_slope_mean": -0.2499745122713097,
+        "emp_acf_slope_sd": 0.0009782704732172742,
+        "acf_target_-alpha": -0.06,
+        "emp_horizon_slope_mean": 0.788735050238534,
+        "emp_horizon_slope_sd": 0.004241977453691148,
+        "horizon_target_1-alpha": 0.94
+      },
+      {
+        "alpha": 0.088,
+        "emp_acf_slope_mean": -0.2676842835110681,
+        "emp_acf_slope_sd": 0.0010507810948117424,
+        "acf_target_-alpha": -0.088,
+        "emp_horizon_slope_mean": 0.7729840248632371,
+        "emp_horizon_slope_sd": 0.006068818513821073,
+        "horizon_target_1-alpha": 0.912
+      },
+      {
+        "alpha": 0.127,
+        "emp_acf_slope_mean": -0.2932359491627027,
+        "emp_acf_slope_sd": 0.003682646870329015,
+        "acf_target_-alpha": -0.127,
+        "emp_horizon_slope_mean": 0.7503067260556711,
+        "emp_horizon_slope_sd": 0.00845288715898318,
+        "horizon_target_1-alpha": 0.873
+      },
+      {
+        "alpha": 0.3,
+        "emp_acf_slope_mean": -0.4186612783438135,
+        "emp_acf_slope_sd": 0.011740837739535576,
+        "acf_target_-alpha": -0.3,
+        "emp_horizon_slope_mean": 0.6414220421497048,
+        "emp_horizon_slope_sd": 0.016298410621395754,
+        "horizon_target_1-alpha": 0.7
+      }
+    ]
+  },
+  "part_B": {
+    "scalar_reconstruction": {
+      "rho": 0.9,
+      "tau_c": 9.491221581029905,
+      "exp_logMC_slope": -0.2107210313156525,
+      "exp_slope_target_-2/tau": -0.21072103131565256,
+      "alpha": 0.127,
+      "pow_loglog_slope": -1.1116108609057178,
+      "pow_slope_target_-(1+alpha)": -1.127,
+      "pow_slope_err": 0.01538913909428219,
+      "sum_MC_exp": 0.9999999999999999,
+      "sum_MC_pow": 1.0000000000000002,
+      "note": "scalar Jaeger ceiling = 1; power tail k^{-(1+alpha)} is STEEPER than ACF k^{-alpha} => total reconstruction capacity BOUNDED even in the power regime.",
+      "eps_horizons": {
+        "eps=0.01": {
+          "exp_H": 14,
+          "pow_H": 9
+        },
+        "eps=0.001": {
+          "exp_H": 25,
+          "pow_H": 71
+        },
+        "eps=0.0001": {
+          "exp_H": 36,
+          "pow_H": 201
+        }
+      }
+    },
+    "leaky_bank": {
+      "N": 60,
+      "ridge_eps": 1e-06,
+      "sum_MC_exp_bank": 2.5679672056102936,
+      "sum_MC_pow_bank": 9.119764357845943,
+      "jaeger_ceiling_N": 60,
+      "ceiling_ok": true,
+      "H_exp_bank_at_1e-3": 60,
+      "H_pow_bank_at_1e-3": 200,
+      "note": "Both banks bounded by N (Jaeger/Dambre). The power bank spreads the SAME budget over a far longer horizon (thinner per lag) \u2014 reallocation, not manufacture.",
+      "pow_bank_ACF_loglog_slope": -0.2974219453713918,
+      "pow_bank_ACF_slope_target_-alpha": -0.127,
+      "pow_bank_ACF_r2": 0.9928867963699233
+    }
+  },
+  "part_C": {
+    "provenance": "read(/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/ep_kuramoto/edge_memory_v2_results.json)",
+    "qlro_plateau": [
+      {
+        "beta": 1.0,
+        "alpha_measured_mean": 0.2732011499404987,
+        "alpha_hypothesis_1/(4pi beta)": 0.07957747154594767,
+        "alpha_hyp_err": 0.19362367839455102,
+        "horizon_exponent_1-alpha": 0.7267988500595013,
+        "tau_e_measured_mean_timeunits": 16.60336055160384,
+        "tau_int(T)_from_alpha": {
+          "100": 22.109871030048296,
+          "1000": 119.637839839747,
+          "2000": 198.2875527520272
+        },
+        "regime": "QLRO power-marginal (divergent horizon)"
+      },
+      {
+        "beta": 1.12,
+        "alpha_measured_mean": 0.12663435190392636,
+        "alpha_hypothesis_1/(4pi beta)": 0.07105131388031041,
+        "alpha_hyp_err": 0.055583038023615944,
+        "horizon_exponent_1-alpha": 0.8733656480960736,
+        "tau_e_measured_mean_timeunits": 146.1126729976601,
+        "tau_int(T)_from_alpha": {
+          "100": 49.48236307849855,
+          "1000": 371.44600912698155,
+          "2000": 680.7309467596555
+        },
+        "regime": "QLRO power-marginal (divergent horizon)"
+      },
+      {
+        "beta": 1.3,
+        "alpha_measured_mean": 0.08832844569594699,
+        "alpha_hypothesis_1/(4pi beta)": 0.06121343965072898,
+        "alpha_hyp_err": 0.027115006045218007,
+        "horizon_exponent_1-alpha": 0.911671554304053,
+        "tau_e_measured_mean_timeunits": 1029.331222056632,
+        "tau_int(T)_from_alpha": {
+          "100": 61.15205781240418,
+          "1000": 500.504975488738,
+          "2000": 941.7878134476989
+        },
+        "regime": "QLRO power-marginal (divergent horizon)"
+      },
+      {
+        "beta": 1.6,
+        "alpha_measured_mean": 0.06024133362183895,
+        "alpha_hypothesis_1/(4pi beta)": 0.0497359197162173,
+        "alpha_hyp_err": 0.010505413905621652,
+        "horizon_exponent_1-alpha": 0.9397586663781611,
+        "tau_e_measured_mean_timeunits": 2000.0,
+        "tau_int(T)_from_alpha": {
+          "100": 71.46142626134846,
+          "1000": 623.2731455044985,
+          "2000": 1195.7452456477586
+        },
+        "regime": "QLRO power-marginal (divergent horizon)"
+      },
+      {
+        "beta": 2.0,
+        "alpha_measured_mean": 0.046598085863175764,
+        "alpha_hypothesis_1/(4pi beta)": 0.039788735772973836,
+        "alpha_hyp_err": 0.006809350090201928,
+        "horizon_exponent_1-alpha": 0.9534019141368242,
+        "tau_e_measured_mean_timeunits": 1757.4398387702793,
+        "tau_int(T)_from_alpha": {
+          "100": 77.09363822773457,
+          "1000": 693.5163873727878,
+          "2000": 1343.096372691627
+        },
+        "regime": "QLRO power-marginal (divergent horizon)"
+      },
+      {
+        "beta": 3.0,
+        "alpha_measured_mean": 0.02790101227932106,
+        "alpha_hypothesis_1/(4pi beta)": 0.026525823848649224,
+        "alpha_hyp_err": 0.0013751884306718344,
+        "horizon_exponent_1-alpha": 0.9720989877206789,
+        "tau_e_measured_mean_timeunits": 2000.0,
+        "tau_int(T)_from_alpha": {
+          "100": 85.55859204054434,
+          "1000": 803.0234187283493,
+          "2000": 1575.383061164367
+        },
+        "regime": "QLRO power-marginal (divergent horizon)"
+      }
+    ],
+    "bulk_reference": [
+      {
+        "beta": 0.2,
+        "alpha_mean": 2.790948015347771,
+        "tau_e_mean": 0.522959745484873,
+        "regime": "bulk exponential (steep ACF, tau_e ~ O(1))"
+      },
+      {
+        "beta": 0.8,
+        "alpha_mean": 1.5490248568639042,
+        "tau_e_mean": 1.9632152455719938,
+        "regime": "bulk exponential (steep ACF, tau_e ~ O(1))"
+      }
+    ],
+    "interpretation": "The measured 1/e memory time tau_e EXPLODES (O(1) bulk -> 96..2000 QLRO, censored at the record length) exactly as alpha->0: the persistence horizon tau_int(T)~T^{1-alpha} diverges. tau_e is the empirical horizon proxy; 1-alpha is its growth exponent."
+  },
+  "checks": {
+    "A_exp_bounded": false,
+    "A_pow_diverges_T^(1-alpha)": true,
+    "A_pow_acf_slope_-alpha": true,
+    "B_scalar_pow_tail_-(1+alpha)": true,
+    "B_scalar_totals_bounded_<=1": true,
+    "B_jaeger_ceiling_<=N": true,
+    "B_pow_horizon_gt_exp": true,
+    "C_tau_e_explodes_with_qlro": true
+  },
+  "verdict": "FAIL",
+  "runtime_s": 1.41
+}

@@ -1,0 +1,47 @@
+{
+  "mode": "smoke",
+  "smoke1": {
+    "R0_2pi": 0.303202461669737,
+    "K_bulk_target": 1.6211389382774046,
+    "ratio_target": 2.5464790894703255,
+    "well_c1": 2.1724761528790584,
+    "well_089": 1.73934514803909,
+    "pass": true
+  },
+  "smoke2_arms": {
+    "BASELINE": {
+      "k_bulk": 0.9510919819990734,
+      "k_core": 0.5335596551835406,
+      "ratio": 1.7825410387745766,
+      "cos_bulk": 0.9599358813844998,
+      "wall_geometry": "scattered/cut-set",
+      "token": "MISSES-SPLIT"
+    },
+    "PER_CORE_BOND": {
+      "k_bulk": 0.951086599123063,
+      "k_core": 0.4819037727648785,
+      "ratio": 1.9736027250135255,
+      "cos_bulk": 0.9599084363521797,
+      "wall_geometry": "scattered/cut-set",
+      "token": "MISSES-SPLIT"
+    },
+    "VORTEX_COUNT": {
+      "k_bulk": 1.0229150932253257,
+      "k_core": 0.7816179560434963,
+      "ratio": 1.3087149358789827,
+      "cos_bulk": 0.9930458585507942,
+      "wall_geometry": "none",
+      "token": "MISSES-SPLIT"
+    },
+    "FIEDLER": {
+      "k_bulk": 0.9414603211364518,
+      "k_core": 0.5125218920701169,
+      "ratio": 1.8369172823697704,
+      "cos_bulk": 0.9505938592969296,
+      "wall_geometry": "annulus",
+      "token": "MISSES-SPLIT"
+    }
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 0.2
+}
