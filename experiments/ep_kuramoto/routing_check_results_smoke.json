@@ -1,0 +1,303 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "N_KEY_CLASSES": 24,
+    "N_VAL_CLASSES": 8,
+    "chance": 0.125,
+    "R_BINDINGS": 8,
+    "N_KEY_OSC": 6,
+    "N_VAL_OSC": 6,
+    "N_OUT": 6,
+    "N_IN": 12,
+    "L_INT_verdict": 10,
+    "K_DIS": 0.3,
+    "K_CRIT": 0.9,
+    "K_ORD": 3.0,
+    "W_IN_SCALE": 0.3,
+    "W_SCALE_TRAIN": 0.3,
+    "ANCHOR": 0.25,
+    "BETA_NUDGE": 0.003,
+    "ETA": 0.05,
+    "N_SETTLE_verdict": 60,
+    "N_TRAIN_CTX": 4000,
+    "N_HO_CTX": 2000,
+    "EP_EPOCHS": 20,
+    "RIDGE_LAMBDA": 1.0,
+    "ESN_UNITS": 200,
+    "ESN_RHO": 0.9,
+    "BETA_ATTN": 30.0,
+    "SEEDS": [
+      101,
+      102,
+      103
+    ],
+    "ORACLE_TOL": 0.03,
+    "MEM_FAIL_CEIL": 0.225,
+    "PEAK_MARGIN": 0.15,
+    "APPROACH_GAP": 0.15,
+    "BEAT_MEM_MARGIN": 0.15,
+    "ABOVE_CHANCE": 0.1,
+    "PARTIAL_DECAY": 0.15,
+    "R_DIS_MAX": 0.45,
+    "R_ORD_MIN": 0.85
+  },
+  "oracle_smoke": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.13133333333333333,
+      "global_prior": 0.13133333333333333,
+      "chance": 0.125,
+      "n": 3000
+    },
+    "at_chance": true,
+    "code_margin": 2.9297113072666265
+  },
+  "memctrl_task_smoke": {
+    "mem_oracle": {
+      "fixed_lag_solves_memctrl": 1.0,
+      "fixed_lag_on_routing_target": 0.161,
+      "routing_coincidence_floor": 0.16666666666666666,
+      "chance": 0.125,
+      "mem_ctrl_lag": 4,
+      "n": 3000
+    },
+    "memory_ctrl_recency_solvable": true,
+    "routing_not_positional": true,
+    "pass": true
+  },
+  "anticheat_battery": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.12,
+      "global_prior": 0.12,
+      "chance": 0.125,
+      "n": 4000
+    },
+    "oracle_at_chance": true,
+    "memory_only": {
+      "acc_esn_ridge": 0.13875,
+      "acc_ewma_ridge_best": 0.1275,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "memory_only_fails": true,
+    "mem_fail_ceil": 0.225,
+    "passed": true
+  },
+  "phase_certificate_smoke": {
+    "phase": {
+      "disordered": {
+        "K_int": 0.3,
+        "r_mean": 0.24024058095492254,
+        "r_std": 0.10653854404755154,
+        "tau_e": 0.7133579440513302,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      },
+      "critical": {
+        "K_int": 0.9,
+        "r_mean": 0.7261764069948451,
+        "r_std": 0.08982860196369019,
+        "tau_e": 125.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      },
+      "ordered": {
+        "K_int": 3.0,
+        "r_mean": 0.9392385732567462,
+        "r_std": 0.01788008219608005,
+        "tau_e": 125.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      }
+    },
+    "dis_below_max": true,
+    "ord_above_min": true,
+    "crit_between": true,
+    "pass": true
+  },
+  "arms_smoke": {
+    "substrate": {
+      "disordered": {
+        "target": {
+          "K_int": 0.3,
+          "acc_ridge": 0.05,
+          "accd_ridge": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.1,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.14285714285714285
+          }
+        },
+        "target_mem": {
+          "K_int": 0.3,
+          "acc_ridge": 0.15,
+          "accd_ridge": {
+            "1": 0.25,
+            "2": 0.4,
+            "3": 0.1,
+            "4": 0.0,
+            "5": 0.2222222222222222,
+            "6": 0.0
+          }
+        }
+      },
+      "critical": {
+        "target": {
+          "K_int": 0.9,
+          "acc_ridge": 0.05,
+          "accd_ridge": {
+            "1": 0.0,
+            "2": 0.2,
+            "3": 0.1,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0
+          },
+          "acc_ep": 0.2,
+          "accd_ep": {
+            "1": 0.25,
+            "2": 0.2,
+            "3": 0.4,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.2857142857142857
+          }
+        },
+        "target_mem": {
+          "K_int": 0.9,
+          "acc_ridge": 0.15,
+          "accd_ridge": {
+            "1": 0.25,
+            "2": 0.4,
+            "3": 0.1,
+            "4": 0.0,
+            "5": 0.2222222222222222,
+            "6": 0.0
+          },
+          "acc_ep": 0.225,
+          "accd_ep": {
+            "1": 0.5,
+            "2": 0.2,
+            "3": 0.4,
+            "4": 0.2,
+            "5": 0.1111111111111111,
+            "6": 0.0
+          }
+        }
+      },
+      "ordered": {
+        "target": {
+          "K_int": 3.0,
+          "acc_ridge": 0.15,
+          "accd_ridge": {
+            "1": 0.0,
+            "2": 0.2,
+            "3": 0.4,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.14285714285714285
+          }
+        },
+        "target_mem": {
+          "K_int": 3.0,
+          "acc_ridge": 0.05,
+          "accd_ridge": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.1,
+            "4": 0.0,
+            "5": 0.1111111111111111,
+            "6": 0.0
+          }
+        }
+      }
+    },
+    "attention": {
+      "routing": {
+        "acc": 1.0,
+        "accd": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0
+        }
+      },
+      "memory_ctrl": {
+        "acc": 0.25,
+        "accd": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        }
+      }
+    },
+    "memory_only": {
+      "routing": {
+        "acc_esn_ridge": 0.1,
+        "acc_ewma_ridge_best": 0.125,
+        "esn_rho": 0.9,
+        "esn_units": 200
+      },
+      "memory_ctrl": {
+        "acc_esn_ridge": 0.2,
+        "acc_ewma_ridge_best": 0.15,
+        "esn_rho": 0.9,
+        "esn_units": 200
+      }
+    },
+    "ran": true
+  },
+  "adjudicator_smoke": {
+    "scenario_routing": {
+      "token": "ROUTING-AT-CRITICALITY",
+      "interaction": 0.5800000000000001,
+      "clears": true
+    },
+    "scenario_confound": {
+      "token": "MEMORY-CONFOUND",
+      "interaction": 0.020000000000000018,
+      "clears": false
+    },
+    "scenario_fails": {
+      "token": "ROUTING-FAILS",
+      "interaction": -0.38999999999999996,
+      "clears": false
+    },
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_context_run": 0.004967848459879558,
+    "substrate_context_runs": 4410000,
+    "n_tasks": 2,
+    "ridge_feature_runs_shared": 54000,
+    "ep_runs_both_tasks": 4320000,
+    "ep_eval_runs_both_tasks": 36000,
+    "projected_substrate_sec": 21908.211708068848,
+    "projected_substrate_hours": 6.085614363352458,
+    "note": "EP loop (dominant) runs BOTH tasks (\u00a711 dissociation) => ~2x the pre-amendment grid; ridge features shared across tasks; phase-cert/attention/memory small"
+  },
+  "gate_status": {
+    "prereg_committed_clean": true,
+    "detail": "committed",
+    "prereg": "docs/ROUTING_EXPERIMENT_PREREG_2026-07-05.md"
+  },
+  "smoke_pass": true,
+  "battery_pass": true,
+  "phase_pass": true,
+  "memctrl_pass": true,
+  "adjudicator_pass": true,
+  "runtime_seconds": 2.2
+}

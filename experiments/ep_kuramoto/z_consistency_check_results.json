@@ -1,0 +1,178 @@
+{
+  "label": "EXPLORATORY-DIAGNOSTIC",
+  "frozen_question": "Is z=4 the unique value where the dressed bulk fixed point is CONSISTENT with the marginality boundary + Dirac/bipartite constraint, and WHICH constraint binds?",
+  "imports": {
+    "K_BKT": 0.6366197723675814,
+    "R0_KBKT_canon": 0.30320246,
+    "r_star": 5.905,
+    "cos_eff_analytic": 0.6666666666666666,
+    "cos_eff_paper": 0.892,
+    "d": 3
+  },
+  "per_z": [
+    {
+      "z": 3,
+      "d": 3,
+      "base": 1.0471975511965976,
+      "K_bulk": 1.2158542037080535,
+      "K_cross": 0.6079271018540268,
+      "K_BKT": 0.6366197723675814,
+      "R0_K_bulk": 0.5176654331208396,
+      "c_star": 2.348725887255127,
+      "scha_exists": true,
+      "r_at_cos_analytic": 7.046177661765381,
+      "r_at_cos_paper": 5.266201540930778,
+      "super_marginal_cross": false,
+      "RG_contractive": false,
+      "dirac_floor_dplus1": 4,
+      "dirac_ok": false,
+      "status_4a_variance_cross": "INFEASIBLE",
+      "status_4b_dirac": "INFEASIBLE",
+      "status_4d_scha": "SLACK",
+      "feasible": false,
+      "is_active_boundary": false
+    },
+    {
+      "z": 4,
+      "d": 3,
+      "base": 0.7853981633974483,
+      "K_bulk": 1.6211389382774046,
+      "K_cross": 0.8105694691387023,
+      "K_BKT": 0.6366197723675814,
+      "R0_K_bulk": 0.6246836028415775,
+      "c_star": 2.5951360511195176,
+      "scha_exists": true,
+      "r_at_cos_analytic": 7.785408153358553,
+      "r_at_cos_paper": 5.818690697577393,
+      "super_marginal_cross": true,
+      "RG_contractive": true,
+      "dirac_floor_dplus1": 4,
+      "dirac_ok": true,
+      "status_4a_variance_cross": "TIGHT",
+      "status_4b_dirac": "TIGHT",
+      "status_4d_scha": "SLACK",
+      "feasible": true,
+      "is_active_boundary": true
+    },
+    {
+      "z": 5,
+      "d": 3,
+      "base": 0.6283185307179586,
+      "K_bulk": 2.026423672846756,
+      "K_cross": 1.013211836423378,
+      "K_BKT": 0.6366197723675814,
+      "R0_K_bulk": 0.7020666101062365,
+      "c_star": 2.886369532002267,
+      "scha_exists": true,
+      "r_at_cos_analytic": 8.659108596006801,
+      "r_at_cos_paper": 6.471680565027504,
+      "super_marginal_cross": true,
+      "RG_contractive": true,
+      "dirac_floor_dplus1": 4,
+      "dirac_ok": true,
+      "status_4a_variance_cross": "SLACK",
+      "status_4b_dirac": "SLACK",
+      "status_4d_scha": "SLACK",
+      "feasible": true,
+      "is_active_boundary": false
+    },
+    {
+      "z": 6,
+      "d": 3,
+      "base": 0.5235987755982988,
+      "K_bulk": 2.431708407416107,
+      "K_cross": 1.2158542037080535,
+      "K_BKT": 0.6366197723675814,
+      "R0_K_bulk": 0.757359326655182,
+      "c_star": 3.2107723795461216,
+      "scha_exists": true,
+      "r_at_cos_analytic": 9.632317138638365,
+      "r_at_cos_paper": 7.199041209744667,
+      "super_marginal_cross": true,
+      "RG_contractive": true,
+      "dirac_floor_dplus1": 4,
+      "dirac_ok": true,
+      "status_4a_variance_cross": "SLACK",
+      "status_4b_dirac": "SLACK",
+      "status_4d_scha": "SLACK",
+      "feasible": true,
+      "is_active_boundary": false
+    }
+  ],
+  "scha_existence_theorem": {
+    "c_min_over_grid": 2.0000000000000004,
+    "all_c_gt_2": true,
+    "monotone_increasing": true,
+    "limit_as_K_to_0": 2.0000000000000004,
+    "note": "c_star=K/R0(K) in (2, inf), strictly increasing -> SCHA fixed point exists for EVERY z (r absorbs).  The equality system C1 does NOT select z. [candidate 4d = NULL]"
+  },
+  "d2_divergence": {
+    "floor_by_dimension": [
+      {
+        "d": 2,
+        "ceil_pi_floor_4a": 4,
+        "dirac_floor_4b_dplus1": 3,
+        "coincide": false
+      },
+      {
+        "d": 3,
+        "ceil_pi_floor_4a": 4,
+        "dirac_floor_4b_dplus1": 4,
+        "coincide": true
+      },
+      {
+        "d": 4,
+        "ceil_pi_floor_4a": 4,
+        "dirac_floor_4b_dplus1": 5,
+        "coincide": false
+      }
+    ],
+    "honeycomb_falsifier": {
+      "lattice": "honeycomb (graphene)",
+      "d": 2,
+      "z": 3,
+      "base_pi_over_z": 1.0471975511965976,
+      "base_lt_1": false,
+      "z_eq_dplus1": true,
+      "real_persistent_matter": true,
+      "verdict": "real Dirac matter at base>1 => 4a is NOT the universal matter wall; 4b (d+1) is."
+    },
+    "note": "ceil(pi)=d+1 ONLY at d=3 (pi in (3,4)); the d=2 divergence selects 4b as fundamental."
+  },
+  "alpha_landing": {
+    "one_over_alpha_landing": {
+      "3": 34.88621558259034,
+      "4": 136.99361044904336,
+      "5": 517.3047697067356,
+      "6": 1905.6345281829795
+    },
+    "n_eff": 0.6065306597126334,
+    "R0_KBKT": 0.303202461669737,
+    "tier": "CONSISTENT (NOT a selector; external empirical anchor)"
+  },
+  "VERDICT": {
+    "PRIMARY_TOKEN": "EQUALITIES-DEGENERATE / INEQUALITY-4a-BINDS / DIRECTION-FRONTIER",
+    "z4_unique_feasible": false,
+    "z4_unique_active_boundary": true,
+    "feasible_z": [
+      4,
+      5,
+      6
+    ],
+    "active_boundary_z": [
+      4
+    ],
+    "scha_equalities_select_z": false,
+    "candidate_4d_scha": "NULL (z-degenerate, r absorbs)",
+    "binding_inequality_z": 4,
+    "binding_inequality": "base = pi/z <= 1  <=>  K_cross >= K_BKT  <=>  z >= pi  (C2==C3, collapsed)",
+    "candidate_4a_variance": "BINDS, TIGHT at z=ceil(pi)=4",
+    "candidate_4b_dirac": "z>=d+1=4, TIGHT/saturated at z=4; FUNDAMENTAL wall (d=2 divergence); coincides with 4a at d=3",
+    "candidate_4c_g2_fourth_form": "MECHANISM only (vortex-density regulation), not an independent wall in the arithmetic",
+    "foura_universal_falsified_by_d2": true,
+    "WALL_ARITHMETIC_SELECTS": "4a (variance / cross-section-marginality floor base<=1 <=> z>pi), binding at z=ceil(pi)=4 -- BUT this is the d=3-sector CONSISTENCY of the fundamental 4b (Dirac/Bravais floor z>=d+1), indistinguishable at d=3 by the ceil(pi)=d+1=4 accident and identified as fundamental by the d=2 honeycomb divergence.",
+    "FROZEN_QUESTION_ANSWER": "z=4 is NOT the unique FEASIBLE value (z in {4,5,6,...} all feasible); it IS the unique ACTIVE-CONSTRAINT BOUNDARY value -- the first integer above pi where the variance/cross-section-marginality floor (4a) is TIGHT and, at d=3, coincident with the Dirac/Bravais floor (4b) SATURATED at z=d+1.  z=3 is INFEASIBLE (sub-marginal cross-section => vortex proliferation => matter not persistent, AND base>1 => non-contractive RG).  The four EQUALITIES are z-DEGENERATE (C1/SCHA: c_star>2 for all z, r absorbs = candidate 4d NULL); the ONLY selector is the collapsed inequality C2+C3+C4 = candidate 4a, binding at z=ceil(pi)=4.  This CONFIRMS Z4_CONSTRAINED_ASCENT \u00a74d/\u00a74e: the arithmetic makes z=4 a BOUNDARY (not an interior optimum), the equalities carry no z-selectivity, and 4b (Dirac) is the fundamental wall that 4a images at d=3.  What the arithmetic CANNOT decide -- the DIRECTION sign(dC/dz), hence whether mu_top>0 (floor ACTIVE) vs slack -- stays FRONTIER.",
+    "tier": "DERIVED arithmetic on IMPORTED/PROVEN-KERNEL inputs; z=4 NOT derived; CANON_LOCK E4 OPEN.",
+    "label": "EXPLORATORY-DIAGNOSTIC (feeds keystone interpretation; NOT the run, NOT a gated node)."
+  }
+}
