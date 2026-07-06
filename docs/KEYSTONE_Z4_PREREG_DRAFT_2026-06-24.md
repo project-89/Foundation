@@ -473,3 +473,186 @@ program's answer that dimension and coordination are axioms — recorded, not eu
 the global experiment is not built; Conjecture S is exactly as open as it was this morning. What
 this document fixes is the one thing a keystone experiment cannot recover after the fact: the
 honesty of its protocol.*
+
+---
+---
+
+# ═══ FREEZE LINE ═══  (everything above is the frozen §4 protocol body; do not reshape it)
+
+# AMENDMENTS (2026-07-06) — PRE-FREEZE-COMPLETION, per `Z4_FREEZE_GATE_REVIEW_2026-07-05.md`
+
+**Status of this section:** appended BELOW the freeze line, clearly marked **pre-freeze-completion**
+per the gate review. These amendments *complete* the two REQUIRED-BEFORE-FREEZE blockers and the
+precision fixes the adversarial reviewer listed; they do **not** reshape the frozen §4 body — every
+change either pins an already-load-bearing dial with provenance, applies an already-approved §4.2
+forced repair, or sharpens wording the reviewer flagged as loose. They land *before* the run is
+fired. Nothing here is a result: the keystone experiment is still NOT RUN. What is now closed is the
+freeze-gate checklist. Verdict of the gate: **FREEZE-READY-WITH-AMENDMENTS**; this section discharges
+the amendments. Artifacts live in `certs/z4_capital/`.
+
+## A.1 — BLOCKER A: the load-bearing thresholds are now pinned (with provenance)
+
+The cert ran `canon_metrics.compute_NPD_canon` at its stale numpy default **τ_PLM = 0.7**
+(`canon_metrics.py:293`), not overridden at the call site. Since the secondary verdict Ĉ rides on
+NPD, whose cluster structure changes materially with this threshold, τ_PLM was an unfrozen dial.
+**Pinned, at the `z4_capital_cert.py` call site (`measure()`) and identically in the pre-flight:**
+
+| dial | frozen value | provenance (verified this pass) |
+|---|---|---|
+| **τ_PLM** | **0.30320246** | = R₀(K_BKT) = I₁(2/π)/I₀(2/π); recomputed fresh this pass = 0.303202461669737 (→ 0.30320246 at 8 s.f.). LT-03 decalibration; engine commit 1b46c82b. **Overrides** the canon numpy default 0.7. Effect: 0.30320246 ⟺ Δθ ≤ 72.35° (cos⁻¹) vs 0.7 ⟺ 45.57° — a materially wider PLM-coherence cone. |
+| **τ_PAS** | **0.5** | canon default, now pinned explicitly (NPD level-acceptance threshold). |
+| **β_npd** | **0.1** | canon default, now pinned explicitly (`compute_rho` NPD weight). |
+
+The pin is a two-line change at the observable call sites (`compute_NPD_canon(..., tau_PLM=TAU_PLM,
+tau_PAS=TAU_PAS)` and `compute_rho(..., beta_npd=BETA_NPD)`), with `TAU_PLM=0.30320246`,
+`TAU_PAS=0.5`, `BETA_NPD=0.1` as module constants carrying the provenance in-line. The shared
+`canon_metrics.py` is **not** modified (its LT-01 defaults stand for other callers); the frozen
+protocol overrides them at the cert level, which is where a per-experiment freeze belongs.
+
+## A.2 — §4.6 diff-check list (additions the freeze-gate agent verifies verbatim)
+
+The §4.6 step-1 freeze gate now checks, in addition to its existing four items, that the committed
+cert/pre-flight contain **all** of:
+
+1. `τ_PLM == 0.30320246` at the `compute_NPD_canon` call site (NOT the numpy default 0.7, NOT 0.3);
+2. `τ_PAS == 0.5` pinned explicitly at the call site;
+3. `β_npd == 0.1` pinned explicitly at the `compute_rho` call site;
+4. **B_fb is the uniform signed gap** `1 − λ₂(P)` (`compute_B_fb_signed`), never the magnitude SLEM;
+5. **secondary = Ĉ = I_φ·ρ** with canonical K̄ and **no further /N** (`C_per_site` retired);
+6. the competitor coordinates entered match `competitor_coordinates.json` and its cited sources
+   (diamond kernel-cross-checked vs `Diamond.lean:21-25`);
+7. the §4.7 pre-flight artifact `z4_preflight_result.json` exists and its `overall_pass == true`.
+
+## A.3 — BLOCKER B: competitor coordinates locked from cited sources → `competitor_coordinates.json`
+
+All bond-vector sets are locked in the frozen data file `certs/z4_capital/competitor_coordinates.json`,
+each with a source citation. Bipartiteness (Dirac-admissibility) was **verified this pass** (open-BC
+BFS 2-coloring, N up to 1000).
+
+| competitor | z | panel | source (cited) | antipodal | bipartite | spans ℝ³ |
+|---|---|---|---|---|---|---|
+| diamond (tetrahedron) | 4 | P1 & P2 | Ashcroft&Mermin Ch.4; **kernel** `Diamond.lean:21-25` (δᵢ·δⱼ=−1, |δ|²=3, Σδ=0) — cross-check PASSED | no | yes | yes |
+| simple cubic | 6 | P1 | Ashcroft&Mermin Ch.4; Kittel | yes (trap control) | yes | yes |
+| BCC | 8 | P1 | Ashcroft&Mermin Ch.4; Kittel | yes (trap control) | yes | yes |
+| **srs / (10,3)-a / K4 / Laves** | 3 | P1 | Wikipedia "Laves graph" (8-vertex period-4 list, edges at √2, 120° coplanar); RCSR net `srs`; K4 crystal (Sunada, *Notices AMS* 55(2), 2008); SrSi₂ (Wells 1977; MP mp-496) | no | **yes (verified)** | yes (net) |
+| octant tripod | 3 | P2 | GEOMETRIC (trigonal-pyramidal C3v; the ⊕-octant axes; only R³-spanning non-antipodal symmetric 3-star) | no | yes (grown) | yes |
+| z=5 cone | 5 | P2 | GEOMETRIC (C5v pentagonal cone, polar 60°, azimuth 72°k). **No crystal exists** — z=5 does not tile ℝ³ (§4.3; spec finding-5). | no | yes (grown) | yes |
+| z=6 trigonal antiprism | 6 | P2 | GEOMETRIC (D3 staggered triangles, polar 45°/75°). **No crystal** — antiprism does not tile ℝ³. | no | yes (grown) | yes |
+
+**Hyperhoneycomb ((10,3)-b): DROPPED-with-report** (per the gate's drop clause). It is a real,
+bipartite z=3 net — β-Li₂IrO₃, space group Fddd (No.70), a=5.9104/b=8.4562/c=17.8271 Å, Z=16
+(Takayama et al. PRL 114, 077202 (2015); Modic et al. Nat. Commun. 5, 4203 (2014); O'Brien-Hermanns-
+Trebst arXiv:1511.05569 Table 1) — but its exact isotropic equal-length bond set is **not cleanly
+sourceable from open references** (the real Ir-Ir bonds are unequal — z-bond ≠ x,y zigzag bonds — and
+the 16-site orthorhombic cell injects an anisotropy confound the §1.2 "equal-length" requirement
+forbids; the CIF/appendix needed for clean coordinates was not obtained despite a genuine multi-source
+search). Per BLOCKER B ("or drop hyperhoneycomb with that reported"), it is **dropped**, and the
+cleanly-sourced, exactly-isotropic, verified-bipartite **srs / (10,3)-a** net is locked as the P1
+z<4 bracket — authorized by the gate's explicit naming of "srs/K4-lattice" as an acceptable z=3 net
+and by §4.3's own "locked from a cited source … or dropped" clause. This **preserves** P1's below-z=4
+bracket rather than leaving it empty. (Both (10,3)-a and (10,3)-b are z=3 non-antipodal space-filling
+nets; srs is the fully-symmetric equal-bond one.) The full decision is recorded in the data file's
+`_hyperhoneycomb_decision` block.
+
+## A.4 — Precision fixes (the reviewer's three)
+
+**(a) Uniform signed-gap wording** — replaces §4.2's loose "equals the SLEM … up to the −λ₂ mirror":
+> **B_fb\* = 1 − λ₂(P)** where λ₂ is the **second-largest ALGEBRAIC (signed) eigenvalue** of the
+> reversible walk P = D⁻¹W. This signed gap is applied **UNIFORMLY on every realization** — bipartite
+> or not, on both panels, at every state — **never** the magnitude SLEM, and **never** conditional on
+> bipartiteness. On a bipartite graph it deterministically excludes the structural −1 parity mode; on
+> a non-bipartite realization it is the ordinary spectral gap. No realization ever receives the
+> raw-SLEM "> 0 for free" asymmetry (§3). Implemented as `compute_B_fb_signed`; the magnitude-SLEM
+> `canon_metrics.compute_B_fb` is not used for the verdict.
+
+**(b) Operationalize the un-leaked secondary's decisive weight** — sharpens §4.1's "reduced
+evidential weight":
+> The 2026-06-20 leak touched **only** the primary raw-I_φ column, and only at the **full-sync**
+> operating point (I_φ→0.9997, NPD=0), where the **secondary Ĉ fully degenerated** (B_fb≡0, NPD=0)
+> and was therefore **entirely unseen**. Operational rule, frozen: **the un-leaked SECONDARY Ĉ
+> carries the decisive blind weight.** Concretely — a diamond-first outcome counts toward PASS only
+> when it is carried by the SECONDARY Ĉ at the pooled-blind D\* operating point (the quantity that was
+> never observed), not by the primary I_φ near the leaked full-sync point. The primary must still
+> pass (§4.5), but the *decisive* blind evidence is Ĉ(D\*), by construction unseen at the leak.
+
+**(c) Two pre-flight refinements** (§4.7):
+1. **Size-stability also at D\*.** §4.7 check (ii) is evaluated not only on the fully-synced synthetic
+   state but also on the **mid-order** synthetic state (κ=2 von Mises, ⟨I_φ⟩≈0.70), which stands in
+   for the partial-order D\* regime at pre-flight time (before the dynamical D\* bisection is run).
+   The size-stable quantity is the intensive coupling-density factor
+   Q = (N_active·K̄)/(z̄·K_BKT/2), which is size-**invariant** for the correct (no-double-/N)
+   definition and would scale as 1/N under the retired `C_per_site`; check (ii) PASSES iff
+   |Q(tier2)/Q(tier1) − 1| < tol at BOTH the synced (gate, tol 1e-4) and mid-order (D\* refinement,
+   tol 0.25) states.
+2. **The 10× machine-noise floor, operationally.** For each observable O and realization, the
+   **1× machine-noise floor** ε_mach(O) = std of O recomputed over 6 repeats under floating-point-scale
+   jitter (phases perturbed by 1e-10, couplings by 1e-11). Check (i) requires the panel spread
+   (max − min of O over the panel) to exceed **10·max_realization ε_mach(O)**. This is what makes the
+   B_fb≡0 failure class detectable: the magnitude-SLEM B_fb has panel values ~1e-13 (dust) that do not
+   clear 10× its floor, whereas the signed gap has spread ~0.05–0.16 that clears it by ~10¹⁰.
+
+## A.5 — §4.7 PRE-FLIGHT DEGENERACY AUDIT: **PASS** (runnable, NOT the verdict)
+
+Run this pass: `python3 certs/z4_capital/z4_preflight_audit.py` → `z4_preflight_result.json`,
+`overall_pass = true`. Panels built from the locked coordinates: **P1** {diamond z4 N216/512, srs z3
+N216/512, sc z6 N216/512, bcc z8 N250/432} all bipartite; **P2** grown clusters {octant_tripod z3,
+tetrahedron z4 (regenerates diamond — the P1↔P2 anchor), cone_z5, antiprism_z6} all bipartite, with
+realized z̄_interior = nominal z, surface/merge/truncation reported. The three checks, **verbatim**
+from §4.7, with results:
+
+> **(i) no observable is identical across the panel within 10× its machine-noise floor (the B_fb
+> failure class);** — **PASS.** Tightest structural margin: spread 1.203e-3 vs 10×floor 4.473e-12.
+> Cure contrast: max|B_fb_SLEM| over all realizations/states = 6.36e-13 (physically zero on every
+> bipartite graph — the dust the block flagged); signed-gap B_fb\* ∈ [0.0307, 0.1910] everywhere.
+
+> **(ii) Ĉ is size-stable across tiers on synced states (the §2.3 failure class);** — **PASS.** The
+> intensive factor Q is tier-invariant to ~1e-13 for all 8 geometries (synced gate); Ĉ tier-ratio =
+> the pure B_fb gap-scaling ratio (no extra 1/N). Retired-`C_per_site` contrast: its intensive factor
+> = 1/N (tier-ratio 0.422 ≠ 1). Refinement (D\* mid-order): Q tier-invariant there too.
+
+> **(iii) the primary is not a strictly monotone function of z across BOTH panels at the synthetic
+> states (the raw-I_φ failure class — if it is, that is reported and the experiment is re-posed, not
+> run to a foregone conclusion);** — **PASS.** `both-panels-strictly-monotone-in-z? = False` at all
+> six (tier × state) combinations. (Synthetic states are dynamics-free: I_φ is geometry-blind, so the
+> raw-I_φ z-monotone trap is a DYNAMICAL-regime property, not an observable-machinery artifact.)
+
+All three artifacts committed under `certs/z4_capital/`. **A blocked check would have re-BLOCKED the
+experiment and said so; none did.**
+
+## A.6 — Nice-to-have diagnostic columns (REPORTED-ONLY, non-verdict)
+
+Added to the cert output (and tabulated per z in the coordinates file), never entering the verdict:
+- **K_bulk = z·K_BKT²** (α-paper algebra given marginality, `paper.tex:712-720`; = **16/π² = 1.62114**
+  at z=4; the G2 hook, `G2_SECTOR_G:48,51`). Values: z3 1.21585, z4 1.62114, z5 2.02642, z6 2.43171,
+  z8 3.24228.
+- **SCHA screening R₀(K_bulk) = I₁/I₀** (von Mises order parameter at the bulk coupling; its
+  z-dependence is the CLR-SCHA screening hook): z3 0.51766, z4 0.62468, z5 0.70207, z6 0.75736,
+  z8 0.82641.
+
+*(Forward hook, non-blocking, from the companion reformulation `Z4_CONSTRAINED_ASCENT_2026-07-05.md`:
+the ACTIVE-SET signature — sign of ∂Ĉ/∂z across the competitor coordinations — is computable from the
+same run outputs as a reported-only column; it does not enter the frozen verdict and is not part of
+this freeze.)*
+
+## A.7 — Exact keystone-run launch command (for the orchestrator)
+
+```bash
+# 0) GATE (must PASS before firing; overall_pass=true):
+python3 foundation/certs/z4_capital/z4_preflight_audit.py
+
+# 1) FIRE the keystone — leg-1 (FROZEN VERDICT leg: static K = K_BKT = 2/pi), 16 seeds,
+#    20000 CLR steps x 5 substeps, on the frozen P1 space-filling panel:
+python3 foundation/certs/z4_capital/z4_capital_cert.py \
+    --seeds 16 --steps 20000 --noise 0.2 --r 6.0 \
+    --eta-k 0 --k-init 0.6366197723675814 \
+    --out foundation/certs/z4_capital/z4_capital_result.json
+```
+
+The command fires the **frozen observable machinery** (τ_PLM=0.30320246, τ_PAS=0.5, β_npd=0.1,
+signed-gap B_fb\*, Ĉ=I_φ·ρ) at the **leg-1 static-K verdict leg** on panel P1. The full verdict grid
+around it — leg-2 (matched per-site budget z·K) and leg-3 (free-CLR, `--eta-k 0.01`), the
+geometry-blind pooled D\* noise bisection with flanks {0.5·D\*, 1.5·D\*}, tier-2 (`--k-init` fixed,
+larger `L` per `competitor_coordinates.json` tiers), and the P2 grown-cluster panel — is the frozen
+protocol of §4.4–4.5, orchestrated as repeated invocations of this same cert/observable engine;
+the verdict is read per §4.5 (PASS ⟺ Δ>3σ on I_φ AND Ĉ AND z=4 first every seed AND no leg/flank/panel
+flip). Adversarial verification proceeds per §4.6 (blind re-derivation + negative-control audit).

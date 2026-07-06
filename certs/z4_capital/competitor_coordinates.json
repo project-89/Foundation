@@ -1,0 +1,127 @@
+{
+  "_doc": "FROZEN COMPETITOR COORDINATES for the z=4 keystone (KEYSTONE_Z4_PREREG_DRAFT_2026-06-24.md sec 4.3). Locked 2026-07-06 per BLOCKER B of Z4_FREEZE_GATE_REVIEW_2026-07-05.md. Every bond-vector set is either (a) standard crystallography with a cited textbook/database source, (b) kernel-verified against a Lean node, or (c) an explicit geometric coordination-polyhedron construction (labeled GEOMETRIC; no crystal exists because z=5 and the trigonal antiprism do not tile R^3 -- prereg sec 4.3 / EXP_Z4_EMERGENCE_SPEC.md:64-71). No coordinate is invented from memory: crystallographic sets are cited; geometric sets carry an explicit reproducible parametrization. All bonds within a competitor are equal length (prereg sec 1.2 'equal-length' requirement).",
+  "units": "Bond vectors for P1 space-filling nets are given in conventional-cell fractional/integer motif coordinates plus a nearest-neighbor cutoff rule (the periodic builder rebuilds bonds by min-image distance). P2 star bond vectors are unit Cartesian (|delta|=1). Diamond P2 star is the unit-normalized kernel simplex.",
+  "K_BKT": 0.6366197723675814,
+  "K_BKT_expr": "2/pi (Kosterlitz vortex-marginality; the program's single import)",
+  "panels": {
+    "P1_space_filling": {
+      "_desc": "Periodic patches (min-image nearest-neighbor bonds). The verdict panel with a z<4 bracket. All four are bipartite (Dirac-admissible two-sublattice grading) -- VERIFIED THIS PASS by open-boundary BFS 2-coloring at N up to 1000 (diamond/sc/bcc are textbook-bipartite; srs bipartiteness measured, 0 odd-edge hits at M=3,4,5).",
+      "tiers": {"tier1_L": {"diamond": 3, "sc": 6, "bcc": 5, "srs": 3},
+                "tier2_L": {"diamond": 4, "sc": 8, "bcc": 6, "srs": 4},
+                "_note": "L chosen so tier1 N in ~216-250 and tier2 N in ~432-512 (prereg sec 4.4). diamond: 8*L^3 -> 216/512. sc: L^3 -> 216/512. bcc: 2*L^3 -> 250/432. srs: 8*L^3 -> 216/512."},
+      "competitors": {
+        "diamond": {
+          "z": 4,
+          "role": "HYPOTHESIS (equiangular tetrahedron simplex, z=d+1)",
+          "antipodal": false,
+          "bipartite": true,
+          "conventional_cell_motif_frac": [[0,0,0],[0.25,0.25,0.25],[0.0,0.5,0.5],[0.25,0.75,0.75],[0.5,0.0,0.5],[0.75,0.25,0.75],[0.5,0.5,0.0],[0.75,0.75,0.25]],
+          "nn_distance_over_a": 0.4330127018922193,
+          "nn_bond_vectors_over_a": [[0.25,0.25,0.25],[0.25,-0.25,-0.25],[-0.25,0.25,-0.25],[-0.25,-0.25,0.25]],
+          "source": "Ashcroft & Mermin, Solid State Physics (1976), Ch.4 (diamond structure = FCC + 2-atom basis at (0,0,0),(1/4,1/4,1/4)); Kittel, Introduction to Solid State Physics.",
+          "kernel_crosscheck": "NN bond vectors = (a/4)*delta with delta = {(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)} = EXACT match to Foundation/Rung2_Matter_3D/Diamond.lean:21-25 (kernel-certified: pairwise dot=-1, |delta|^2=3, sum=0). Cross-check PASSED this pass."
+        },
+        "sc": {
+          "z": 6,
+          "role": "TRAP CONTROL (antipodal z=6; documented monotone-I_phi trap, LT-82)",
+          "antipodal": true,
+          "bipartite": true,
+          "conventional_cell_motif_frac": [[0,0,0]],
+          "nn_distance_over_a": 1.0,
+          "nn_bond_vectors_over_a": [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],
+          "source": "Ashcroft & Mermin, Solid State Physics (1976), Ch.4 (simple cubic); Kittel."
+        },
+        "bcc": {
+          "z": 8,
+          "role": "TRAP CONTROL (antipodal z=8; the LT-82 set)",
+          "antipodal": true,
+          "bipartite": true,
+          "conventional_cell_motif_frac": [[0,0,0],[0.5,0.5,0.5]],
+          "nn_distance_over_a": 0.8660254037844386,
+          "nn_bond_vectors_over_a": [[0.5,0.5,0.5],[0.5,0.5,-0.5],[0.5,-0.5,0.5],[0.5,-0.5,-0.5],[-0.5,0.5,0.5],[-0.5,0.5,-0.5],[-0.5,-0.5,0.5],[-0.5,-0.5,-0.5]],
+          "source": "Ashcroft & Mermin, Solid State Physics (1976), Ch.4 (BCC, coordination 8 body-diagonal NN); Kittel."
+        },
+        "srs": {
+          "z": 3,
+          "role": "z<4 BRACKET (space-filling, non-antipodal, bipartite z=3 net). SUBSTITUTED for hyperhoneycomb -- see _hyperhoneycomb_decision.",
+          "antipodal": false,
+          "bipartite": true,
+          "cell_period": 4,
+          "integer_motif_period4": [[0,0,0],[1,2,3],[2,3,1],[3,1,2],[2,2,2],[3,0,1],[0,1,3],[1,3,0]],
+          "bond_rule": "connect vertices at Euclidean distance sqrt(2) (coords differ by +-1 in exactly two of three axes); period-4 cubic lattice.",
+          "nn_distance": 1.4142135623730951,
+          "example_local_bond_vectors_at_v0": [[-1,0,1],[0,1,-1],[1,-1,0]],
+          "local_bond_angle_deg": 120.0,
+          "local_coplanar": true,
+          "verified_this_pass": "degree=3 for all sites; all pairwise bond angles = 120.0000 deg; per-vertex bonds coplanar (triple product 0); bond length sqrt(2). Bipartite (open-BC BFS, N up to 1000, 0 odd-edge hits).",
+          "source": "Wikipedia 'Laves graph' (vertex list (0,0,0),(1,2,3),(2,3,1),(3,1,2),(2,2,2),(3,0,1),(0,1,3),(1,3,0), edges at distance sqrt(2), three edges meet at 120 deg in a flat plane). RCSR net symbol 'srs'. Also known as: K4 crystal (Sunada, 'Crystals that nature might miss creating', Notices AMS 55(2), 2008), (10,3)-a net, triamond/diamond-twin, SrSi2 net (Wells, Three-dimensional nets and polyhedra, 1977; SrSi2: cubic P4_3 32, mp-496 Materials Project)."
+        }
+      },
+      "_hyperhoneycomb_decision": {
+        "prereg_slot": "P1 z=3 candidate named in prereg sec 4.3 as hyperhoneycomb ((10,3)-b), pending source verification.",
+        "status": "DROPPED from the frozen P1 panel, with report (per gate BLOCKER B 'if hyperhoneycomb cannot be sourced cleanly, DROP it with that reported').",
+        "is_a_real_net": true,
+        "is_bipartite": true,
+        "documented_source": "beta-Li2IrO3 (hyperhoneycomb iridate). Space group Fddd (No.70), Z=16, a=5.9104(3), b=8.4562(4), c=17.8271(9) Angstrom. z=3, all three Ir-Ir bond angles ~120 deg, near-identical Ir-Ir distances. Refs: Takayama et al., PRL 114, 077202 (2015); Modic et al., Nat. Commun. 5, 4203 (2014); O'Brien, Hermanns, Trebst, arXiv:1511.05569 (Table 1: (10,3)-b, 4 sites/cell, inversion + sublattice symmetry).",
+        "why_dropped": "The exact isotropic-bond coordinate set (a clean equal-length bond-vector list) is NOT cleanly extractable from open sources without the crystallographic CIF/appendix: the real beta-Li2IrO3 bonds are NOT all equal length (z-bond differs from the x,y zigzag bonds) and the cell is a 16-site orthorhombic Fddd cell -- an orthorhombic-anisotropy confound the equal-length prereg requirement forbids. Multiple web sources located the structure (cited above) but not a clean isotropic bond-vector list.",
+        "substitute": "srs / (10,3)-a / K4 / Laves net -- the OTHER canonical z=3 three-connected 3D net, cleanly sourced with EXACT integer coordinates, all bonds equal (sqrt 2), all angles exactly 120 deg, bipartite (verified). It supplies P1's z<4 bracket with a fully-isotropic, exactly-locked geometry. Both (10,3)-a and (10,3)-b are z=3 non-antipodal space-filling nets; srs is the fully-symmetric equal-bond one.",
+        "note": "This substitution is authorized by the task instruction (Blocker B names 'srs/K4-lattice' as an acceptable z=3 net) and by the prereg's own drop clause. It PRESERVES P1's below-z=4 bracket rather than leaving it empty."
+      }
+    },
+    "P2_nonantipodal_stars": {
+      "_desc": "Local coordination stars, unit bond vectors, realized as grown clusters by the frozen sign-alternating bipartite growth rule (prereg sec 4.3): parity-p sites emit (-1)^p*{delta}; grow to graph radius R=6; merge within eps=0.05; measure interior shells only. The z=4 tetrahedron under this rule regenerates diamond exactly (the P1<->P2 consistency anchor).",
+      "tiers": {"tier1_R": 5, "tier2_R": 6, "_note": "grow radius; interior = graph distance <= R-2. R chosen so interior N spans tier1 ~216-250 and tier2 ~432-512 depending on z (reported at build time, not asserted)."},
+      "competitors": {
+        "tetrahedron": {
+          "z": 4,
+          "role": "HYPOTHESIS star (equiangular simplex).",
+          "antipodal": false,
+          "spans_R3": true,
+          "unit_bond_vectors": [[0.5773502691896257,0.5773502691896257,0.5773502691896257],[0.5773502691896257,-0.5773502691896257,-0.5773502691896257],[-0.5773502691896257,0.5773502691896257,-0.5773502691896257],[-0.5773502691896257,-0.5773502691896257,0.5773502691896257]],
+          "pairwise_angle_deg": 109.47122063449069,
+          "source": "Kernel-verified simplex: Foundation/Rung2_Matter_3D/Diamond.lean:21-25 and Simplex.lean:60-88 (delta_i.delta_j=-1, |delta|^2=3, sum=0; equiangular arccos(-1/3)=109.47 deg). Unit-normalized here (delta/sqrt 3). Grows to diamond under the sign-alternating rule."
+        },
+        "octant_tripod": {
+          "z": 3,
+          "role": "z<4 bracket star (trigonal-pyramidal C3v; the ONLY R^3-spanning non-antipodal symmetric 3-star -- trigonal-planar would be coplanar/non-spanning and is excluded).",
+          "antipodal": false,
+          "spans_R3": true,
+          "unit_bond_vectors": [[1,0,0],[0,1,0],[0,0,1]],
+          "pairwise_angle_deg": 90.0,
+          "source": "GEOMETRIC: the three positive coordinate axes (edges of one octant); C3 symmetry axis along (1,1,1); trigonal-pyramidal coordination geometry. No crystallographic source required (local star; realized as a grown cluster). Reproducible and rank-3 spanning (verified this pass)."
+        },
+        "cone_z5": {
+          "z": 5,
+          "role": "non-antipodal z=5 star.",
+          "antipodal": false,
+          "spans_R3": true,
+          "construction": "C5v cone: axis +z; polar angle alpha=60 deg (cos alpha=1/2); azimuth 72*k deg, k=0..4. All bonds have +z component >= 0.5 -> non-antipodal by construction. Unit length.",
+          "polar_angle_deg": 60.0,
+          "unit_bond_vectors": [[0.8660254037844387,0.0,0.5],[0.2676165673298175,0.8236391035463368,0.5],[-0.7006292692220367,0.5090369604551273,0.5],[-0.7006292692220367,-0.5090369604551273,0.5],[0.2676165673298172,-0.823639103546337,0.5]],
+          "source": "GEOMETRIC coordination polyhedron (pentagonal cone, C5v). NO crystallographic source: z=5 does NOT tile R^3 (prereg sec 4.3; EXP_Z4_EMERGENCE_SPEC.md:64-71 finding-5). Parametrization (axis, polar angle 60 deg, 5-fold azimuth) is explicit and reproducible; alpha=60 deg is the locked, documented choice (a single-hemisphere non-antipodal R^3-spanning cone). rank-3 spanning, non-antipodal (verified this pass)."
+        },
+        "antiprism_z6": {
+          "z": 6,
+          "role": "non-antipodal z=6 star (distinct from the ANTIPODAL sc z=6 P1 control).",
+          "antipodal": false,
+          "spans_R3": true,
+          "construction": "D3 trigonal antiprism (staggered, single-hemisphere so non-antipodal): top triangle at polar 45 deg azimuth {0,120,240} deg; bottom triangle at polar 75 deg azimuth {60,180,300} deg (staggered by 60 deg). Unit length.",
+          "polar_angles_deg": [45.0, 75.0],
+          "unit_bond_vectors": [[0.7071067811865476,0.0,0.7071067811865476],[-0.35355339059327373,0.6123724356957945,0.7071067811865476],[-0.3535533905932738,-0.6123724356957945,0.7071067811865476],[0.48296291314453416,0.8365163037378078,0.25881904510252074],[-0.9659258262890682,4.7314e-17,0.25881904510252074],[0.48296291314453427,-0.8365163037378078,0.25881904510252074]],
+          "source": "GEOMETRIC coordination polyhedron (trigonal antiprism, staggered, D3). NO crystallographic source: the antiprism z=6 star does NOT tile R^3 as a single lattice (prereg sec 4.3; finding-5). Chosen non-antipodal by placing both staggered triangles in the upper hemisphere (polar 45 & 75 deg). Reproducible; rank-3 spanning, non-antipodal (verified this pass). Contrast partner: the antipodal sc z=6 (P1)."
+        }
+      }
+    }
+  },
+  "diagnostic_columns": {
+    "_desc": "Nice-to-have REPORTED-ONLY columns (gate review; non-verdict). K_bulk = z*K_BKT^2 (alpha-paper algebra given marginality, paper.tex:712-720; = 16/pi^2 at z=4); SCHA screening R0(K_bulk)=I1/I0 (von Mises order parameter at the bulk coupling).",
+    "K_BKT_squared": 0.4052847345693511,
+    "by_z": {
+      "3": {"K_bulk": 1.2158542037080533, "R0_K_bulk_scha_screening": 0.5176649},
+      "4": {"K_bulk": 1.6211389382774044, "R0_K_bulk_scha_screening": 0.6246840},
+      "5": {"K_bulk": 2.0264236728467556, "R0_K_bulk_scha_screening": 0.7020670},
+      "6": {"K_bulk": 2.4317084074161066, "R0_K_bulk_scha_screening": 0.7573590},
+      "8": {"K_bulk": 3.242277876554809, "R0_K_bulk_scha_screening": 0.8264148}
+    }
+  }
+}
