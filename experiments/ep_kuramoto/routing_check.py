@@ -21,6 +21,20 @@ ANTI-CHEAT (§1.3 / A0, HARD GATE before any verdict row): four deterministic or
 most-frequent/prior) must be AT CHANCE, AND the memory-only control must FAIL — else a positive is
 the CONFIRMED memory result re-run, not routing.  Fail => abort, NO rows.
 
+REFEREE 2x2 DISSOCIATION (§11, frozen amendment — memory held constant by design): every substrate
+arm ALSO runs a MEMORY-CONTROL task (position-addressed: the value at a FIXED lag MEM_CTRL_LAG from
+the query; same stream stats / alphabet / settle budget / readouts — ONLY the answer-selection rule
+differs, and it is provably recency-solvable).  The pre-registered routing metric is the INTERACTION
+  ROUTING := [acc_a(routing) - acc_offcrit(routing)] - [acc_a(memory-ctrl) - acc_offcrit(memory-ctrl)]
+(acc_a = critical arm EP, acc_offcrit = max(ordered, disordered)).  A critical win that is the SAME
+size on both tasks (interaction ~ 0) is the already-proven QLRO MEMORY, not routing => MEMORY-CONFOUND.
+
+NOTE (fast-settle, §11 build): fast_settle.py (FAST-CERTIFIED-CONFIRMED) accelerates a CERTIFIED-DEPTH
+settle (N*~2000 -> N_fix) via a per-settle free-block-Hessian eigensolve; it pays off only in the deep-
+basin regime.  This rig settles a FIXED N_SETTLE=60 steps per stream event (not certified depth), so the
+eigensolve overhead would EXCEED the settle it replaces — fast_settle does NOT drop in cleanly here.
+Integration is nontrivial; the critical-arm settles STAY BRUTE (ev.settle_n).  [noted per mandate]
+
 REUSE (§9, import-and-rebind, NO fork): ev=ep_vehicle (T=0 physics: grad_theta/settle_n/dHdW_pairs/
 upd_matrix), em=edge_memory_v2 (finite-T QLRO instrument: run_lattice/unbiased-ACF/lambda_mem for the
 operating-point PHASE certificate).  patch_ev() rebinds ev's globals (critical_carry idiom).
@@ -114,6 +128,14 @@ BEAT_MEM_MARGIN = 0.15
 ABOVE_CHANCE = 0.10
 PARTIAL_DECAY = 0.15
 
+# --- memory-control task + 2x2 dissociation (§11, referee-mandated, FROZEN) ---
+MEM_CTRL_LAG = 4                   # FIXED query->answer lag: target = value at stream position R-LAG
+#                                    (position-addressed => provably recency-solvable, NO content-routing)
+MEM_MATCHED_MARGIN = CHANCE + 0.10 # the INTERACTION must exceed this for a routing (not memory) claim
+TASK_ROUTING = "target"            # answer-selection key: content-addressed (value bound to query key)
+TASK_MEMORY = "target_mem"         # answer-selection key: position-addressed (value at fixed lag)
+TASKS = (TASK_ROUTING, TASK_MEMORY)
+
 # --- phase-certificate bands (verified in smoke, then frozen) ---
 R_DIS_MAX = 0.45                   # disordered: r_mean below this
 R_ORD_MIN = 0.85                   # ordered: r_mean above this
@@ -154,12 +176,19 @@ def make_context(rng, R=R_BINDINGS):
     query {1..R-2}.  target = value bound to the queried key; dist = # distractor bindings AFTER it.
     Distinct values => any 'present-value' predictor is exactly chance (1/N_VAL); positional oracles are
     exactly 0 (a different position's value differs from the target). The ONLY route above chance is
-    matching the query key to its binding by content."""
+    matching the query key to its binding by content.
+
+    MEMORY-CONTROL answer (§11, SAME stream/alphabet, only the answer-selection rule differs):
+    target_mem = value at the FIXED stream position `mem_idx = R - MEM_CTRL_LAG` (== lag MEM_CTRL_LAG
+    before the query event, which is the last event at index R).  Position-addressed => a recency/
+    position reader solves it EXACTLY; content-routing is NOT required (the dissociation control)."""
     keys = rng.choice(N_KEY_CLASSES, size=R, replace=False)
     vals = rng.choice(N_VAL_CLASSES, size=R, replace=False)     # DISTINCT (bijective binding)
     q = int(rng.integers(1, R - 1))            # interior {1,...,R-2}
+    mem_idx = R - MEM_CTRL_LAG                  # fixed-lag answer position (0 <= mem_idx < R for R>LAG)
     return {"keys": keys.astype(int), "vals": vals.astype(int), "q": q,
-            "target": int(vals[q]), "dist": int((R - 1) - q), "R": int(R)}
+            "target": int(vals[q]), "dist": int((R - 1) - q), "R": int(R),
+            "target_mem": int(vals[mem_idx]), "mem_idx": int(mem_idx)}
 
 
 def make_contexts(n, seed, R=R_BINDINGS):
@@ -185,6 +214,29 @@ def oracle_accuracies(contexts):
     return {"last_value": last / n, "first_value": first / n,
             "most_frequent_value": freq / n, "global_prior": prior / n,
             "chance": CHANCE, "n": n}
+
+
+def mem_oracle_accuracies(contexts):
+    """MEMORY-CONTROL solvability proof (§11): the fixed-lag position reader (value at `mem_idx`) is
+    the memory-control target BY CONSTRUCTION => it scores EXACTLY 1.0 (provably recency-solvable, no
+    content-routing).  The SAME fixed-lag reader on the ROUTING target is ~chance (position does NOT
+    solve routing).  Together this certifies the 2x2 dissociation is real at the task-generator level:
+    memory-control solvable by memory, routing NOT."""
+    n = len(contexts)
+    solves_mem = fixedlag_on_routing = 0
+    for c in contexts:
+        pred = int(c["vals"][c["mem_idx"]])                  # read the fixed-lag position
+        solves_mem += int(pred == c["target_mem"])           # == 1 always (by construction)
+        fixedlag_on_routing += int(pred == c["target"])      # fixed-lag vs ROUTING target => chance
+    # Coincidence floor for the fixed-lag reader on the ROUTING target: distinct (bijective) values =>
+    # vals[mem_idx]==vals[q] IFF mem_idx==q, and q is uniform over the R-2 interior positions, so the
+    # reader hits the routing target with prob EXACTLY 1/(R-2) (pure coincidence, NO content signal).
+    interior = R_BINDINGS - 2
+    coincidence_floor = 1.0 / interior
+    return {"fixed_lag_solves_memctrl": solves_mem / n,      # must be 1.000 (recency SOLVES memory-ctrl)
+            "fixed_lag_on_routing_target": fixedlag_on_routing / n,  # must be ~1/(R-2) coincidence floor
+            "routing_coincidence_floor": coincidence_floor,
+            "chance": CHANCE, "mem_ctrl_lag": MEM_CTRL_LAG, "n": n}
 
 
 # ============================================================================
@@ -308,7 +360,8 @@ def ridge_predict(Wout, X):
 
 
 # ---- EP-learned readout (the pre-registered native mechanism, §3.3) ----
-def ep_train_readout(W, train_ctx, n_settle, epochs, n_tot, free_idx, out_idx, seed, batch=EP_BATCH):
+def ep_train_readout(W, train_ctx, n_settle, epochs, n_tot, free_idx, out_idx, seed,
+                     batch=EP_BATCH, target_key=TASK_ROUTING):
     W = W.copy()
     rng = np.random.default_rng(seed + 5000)
     m = len(train_ctx)
@@ -321,7 +374,7 @@ def ep_train_readout(W, train_ctx, n_settle, epochs, n_tot, free_idx, out_idx, s
             for ci in idx:
                 ctx = train_ctx[ci]
                 th_q = run_to_query(W, ctx, n_settle, n_tot, free_idx)
-                psi = PSI_VAL[ctx["target"]]                       # length N_OUT (== OUT_IDX slice)
+                psi = PSI_VAL[ctx[target_key]]                     # length N_OUT (== OUT_IDX slice)
                 th_p = ev.settle_n(W, th_q, +BETA_NUDGE, psi, n_settle)
                 th_m = ev.settle_n(W, th_q, -BETA_NUDGE, psi, n_settle)
                 gacc += (ev.dHdW_pairs(th_p) - ev.dHdW_pairs(th_m)) / (2.0 * BETA_NUDGE)
@@ -333,13 +386,13 @@ def ep_train_readout(W, train_ctx, n_settle, epochs, n_tot, free_idx, out_idx, s
     return W
 
 
-def eval_ep(W, ho_ctx, n_settle, n_tot, free_idx, out_idx):
+def eval_ep(W, ho_ctx, n_settle, n_tot, free_idx, out_idx, target_key=TASK_ROUTING):
     correct = 0
     per_dist = {}
     for ctx in ho_ctx:
         th = run_to_query(W, ctx, n_settle, n_tot, free_idx)
         p = decode_value(th, out_idx)
-        ok = int(p == ctx["target"])
+        ok = int(p == ctx[target_key])
         correct += ok
         per_dist.setdefault(ctx["dist"], []).append(ok)
     acc = correct / len(ho_ctx)
@@ -347,34 +400,45 @@ def eval_ep(W, ho_ctx, n_settle, n_tot, free_idx, out_idx):
     return acc, accd
 
 
-def eval_substrate_arm(seed, K_int, L_int, n_settle, train_ctx, ho_ctx, ep_epochs, do_ep):
-    """One operating point: build the reservoir, RIDGE readout (ceiling), EP readout (native)."""
+def eval_substrate_arm(seed, K_int, L_int, n_settle, train_ctx, ho_ctx, ep_epochs, do_ep,
+                       tasks=TASKS):
+    """One operating point, BOTH tasks (§11 dissociation).  RIDGE readout (ceiling) + EP readout
+    (native).  The settled features [cos,sin] are answer-INDEPENDENT (the stream is identical for both
+    tasks; only the target LABEL differs), so they are computed ONCE and shared across tasks — only
+    the ridge `y` and the EP nudge target differ.  (EP retrains W per task: the ±nudge is toward
+    PSI_VAL[target_key], and upd_matrix mutates the readout, so the two tasks learn distinct W — they
+    cannot share the trained model; only the base-W features are shared.)
+    Returns {task_key: {K_int, acc_ridge, accd_ridge[, acc_ep, accd_ep]}}."""
     n_int, int_idx, out_idx, n_tot = patch_ev(L_int)
     free_idx = ev.FREE_IDX
     W = make_reservoir(seed, K_int, L_int)
 
-    # ridge (routing-present-in-representation ceiling)
+    # answer-INDEPENDENT settled features (shared across both tasks — compute once)
     Xtr = np.array([substrate_features(run_to_query(W, c, n_settle, n_tot, free_idx), int_idx, out_idx)
                     for c in train_ctx])
-    ytr = np.array([c["target"] for c in train_ctx])
-    Wout = ridge_fit(Xtr, ytr, N_VAL_CLASSES)
     Xho = np.array([substrate_features(run_to_query(W, c, n_settle, n_tot, free_idx), int_idx, out_idx)
                     for c in ho_ctx])
-    yho = np.array([c["target"] for c in ho_ctx])
-    pred = ridge_predict(Wout, Xho)
-    acc_ridge = float(np.mean(pred == yho))
-    per_dist_r = {}
-    for c, pr in zip(ho_ctx, pred):
-        per_dist_r.setdefault(c["dist"], []).append(int(pr == c["target"]))
-    accd_ridge = {int(d): float(np.mean(v)) for d, v in sorted(per_dist_r.items())}
 
-    out = {"K_int": K_int, "acc_ridge": acc_ridge, "accd_ridge": accd_ridge}
-    if do_ep:
-        Wep = ep_train_readout(W, train_ctx, n_settle, ep_epochs, n_tot, free_idx, out_idx, seed)
-        acc_ep, accd_ep = eval_ep(Wep, ho_ctx, n_settle, n_tot, free_idx, out_idx)
-        out["acc_ep"] = acc_ep
-        out["accd_ep"] = accd_ep
-    return out
+    results = {}
+    for tk in tasks:
+        ytr = np.array([c[tk] for c in train_ctx])
+        yho = np.array([c[tk] for c in ho_ctx])
+        Wout = ridge_fit(Xtr, ytr, N_VAL_CLASSES)
+        pred = ridge_predict(Wout, Xho)
+        acc_ridge = float(np.mean(pred == yho))
+        per_dist_r = {}
+        for c, pr in zip(ho_ctx, pred):
+            per_dist_r.setdefault(c["dist"], []).append(int(pr == c[tk]))
+        accd_ridge = {int(d): float(np.mean(v)) for d, v in sorted(per_dist_r.items())}
+        out = {"K_int": K_int, "acc_ridge": acc_ridge, "accd_ridge": accd_ridge}
+        if do_ep:
+            Wep = ep_train_readout(W, train_ctx, n_settle, ep_epochs, n_tot, free_idx, out_idx, seed,
+                                   target_key=tk)
+            acc_ep, accd_ep = eval_ep(Wep, ho_ctx, n_settle, n_tot, free_idx, out_idx, target_key=tk)
+            out["acc_ep"] = acc_ep
+            out["accd_ep"] = accd_ep
+        results[tk] = out
+    return results
 
 
 def operating_point_certificate(K_int, L_int, seed, n_record, n_anneal):
@@ -391,9 +455,11 @@ def operating_point_certificate(K_int, L_int, seed, n_record, n_anneal):
 # ============================================================================
 # (c) ATTENTION baseline — single induction head (analytic ceiling)
 # ============================================================================
-def attention_baseline(ho_ctx):
+def attention_baseline(ho_ctx, target_key=TASK_ROUTING):
     """a_p = softmax(BETA_ATTN <e_k[k_q], e_k[k_p]>); o = sum a_p e_v[v_p]; pred = argmax_v o[v].
-    One-hot embeddings + sharp softmax => near-exact retrieval (C3, one Hopfield update)."""
+    One-hot embeddings + sharp softmax => near-exact retrieval (C3, one Hopfield update).  This is a
+    CONTENT-router: it approaches ceiling on the routing target but is ~chance on the position-addressed
+    memory-control target (reported for the dissociation; the routing token uses target_key=routing)."""
     correct = 0
     per_dist = {}
     for c in ho_ctx:
@@ -402,7 +468,7 @@ def attention_baseline(ho_ctx):
         a = np.exp(logits - logits.max()); a /= a.sum()
         o = a @ E_VAL[c["vals"]]                                  # (N_VAL,)
         pred = int(np.argmax(o))
-        ok = int(pred == c["target"]); correct += ok
+        ok = int(pred == c[target_key]); correct += ok
         per_dist.setdefault(c["dist"], []).append(ok)
     acc = correct / len(ho_ctx)
     accd = {int(d): float(np.mean(v)) for d, v in sorted(per_dist.items())}
@@ -440,10 +506,13 @@ def esn_features(contexts, seed):
     return np.array(feats)
 
 
-def memory_only_control(train_ctx, ho_ctx, seed):
-    """ESN + ridge (primary, must fail) and linear-EWMA + ridge (floor)."""
+def memory_only_control(train_ctx, ho_ctx, seed, target_key=TASK_ROUTING):
+    """ESN + ridge and linear-EWMA + ridge.  On the ROUTING target this MUST FAIL (the A0 anti-cheat:
+    fading memory cannot content-route).  On the MEMORY-CONTROL target it is EXPECTED to SUCCEED
+    (position-addressed => recency solves it) — reported in the dissociation as the positive control
+    that the memory-only model DOES have the matched memory depth."""
     Xtr = esn_features(train_ctx, seed); Xho = esn_features(ho_ctx, seed)
-    ytr = np.array([c["target"] for c in train_ctx]); yho = np.array([c["target"] for c in ho_ctx])
+    ytr = np.array([c[target_key] for c in train_ctx]); yho = np.array([c[target_key] for c in ho_ctx])
     Wout = ridge_fit(Xtr, ytr, N_VAL_CLASSES)
     acc_esn = float(np.mean(ridge_predict(Wout, Xho) == yho))
 
@@ -556,6 +625,78 @@ def adjudicate_routing(per_seed_arms, attn, mem):
 
 
 # ============================================================================
+# §11 — THE 2x2 DISSOCIATION ADJUDICATOR (interaction; memory held constant)
+# ============================================================================
+def _interaction(c_r, o_r, s_r, c_m, o_m, s_m):
+    """ROUTING := [acc_a(routing) - acc_offcrit(routing)] - [acc_a(memory-ctrl) - acc_offcrit(memory-ctrl)]
+    with acc_a = critical arm, acc_offcrit = max(ordered, disordered)  (§11.1, EP primary)."""
+    adv_routing = c_r - max(o_r, s_r)
+    adv_mem = c_m - max(o_m, s_m)
+    return adv_routing - adv_mem, adv_routing, adv_mem
+
+
+def _dissociation_token(c_r, o_r, s_r, c_m, o_m, s_m, A, M, decay):
+    """§11.2 supersedes §5 for the criticality claim.  Start from the §5 routing-task token, then apply
+    the interaction gate: a would-be ROUTING-AT-CRITICALITY whose critical win does NOT survive the
+    memory dissociation (interaction <= MEM_MATCHED_MARGIN) is downgraded to MEMORY-CONFOUND.  All other
+    §5 tokens (ROUTING-FLAT / ROUTING-FAILS / PARTIAL) carry through, with the interaction reported."""
+    base = _adjudicate_one(c_r, o_r, s_r, A, M, decay)         # §5 read on the ROUTING task
+    interaction, adv_r, adv_m = _interaction(c_r, o_r, s_r, c_m, o_m, s_m)
+    interaction_clears = interaction > MEM_MATCHED_MARGIN      # frozen §11.3: MEM_MATCHED_MARGIN=chance+0.10
+    if base == "ROUTING-AT-CRITICALITY" and not interaction_clears:
+        return "MEMORY-CONFOUND", base, interaction, adv_r, adv_m, interaction_clears
+    return base, base, interaction, adv_r, adv_m, interaction_clears
+
+
+def adjudicate_dissociation(per_seed_routing, per_seed_mem, attn, mem):
+    """The referee-mandated 2x2 dissociation verdict (§11).  Primary = EP acc.  `per_seed_routing`
+    and `per_seed_mem` are each {seed: {opname: {acc_ep, accd_ep, acc_ridge, ...}}} for the routing
+    and memory-control tasks respectively (same arms, same reservoir, same memory — only the answer-
+    selection rule differs).  The routing claim rests on the INTERACTION, not the main effect."""
+    def mean_ep(psa, op):
+        return float(np.mean([psa[sd][op]["acc_ep"] for sd in psa]))
+
+    c_r = mean_ep(per_seed_routing, "critical")
+    o_r = mean_ep(per_seed_routing, "ordered")
+    s_r = mean_ep(per_seed_routing, "disordered")
+    c_m = mean_ep(per_seed_mem, "critical")
+    o_m = mean_ep(per_seed_mem, "ordered")
+    s_m = mean_ep(per_seed_mem, "disordered")
+    A = attn["acc"]; M = max(mem["acc_esn_ridge"], mem["acc_ewma_ridge_best"])
+    decays = [_partial_decay(per_seed_routing[sd]["critical"]["accd_ep"]) for sd in per_seed_routing]
+    decay = float(np.mean(decays))
+
+    token, base_token, interaction, adv_r, adv_m, clears = _dissociation_token(
+        c_r, o_r, s_r, c_m, o_m, s_m, A, M, decay)
+
+    # single-seed-removal robustness on the FULL dissociation token (mirrors §5 / ep_vehicle §8)
+    flips = []
+    seeds = list(per_seed_routing)
+    if len(seeds) >= 3:
+        for drop in seeds:
+            sub = [sd for sd in seeds if sd != drop]
+            def m2(psa, op):
+                return float(np.mean([psa[sd][op]["acc_ep"] for sd in sub]))
+            d2 = float(np.mean([_partial_decay(per_seed_routing[sd]["critical"]["accd_ep"]) for sd in sub]))
+            t2 = _dissociation_token(m2(per_seed_routing, "critical"), m2(per_seed_routing, "ordered"),
+                                     m2(per_seed_routing, "disordered"), m2(per_seed_mem, "critical"),
+                                     m2(per_seed_mem, "ordered"), m2(per_seed_mem, "disordered"),
+                                     A, M, d2)[0]
+            flips.append(t2)
+        if any(f != token for f in flips):
+            token = token + " (seed-removal flip: " + ",".join(flips) + ")"
+
+    return {"DISSOCIATION_VERDICT": token, "base_routing_token": base_token,
+            "interaction_ROUTING": interaction, "interaction_clears_margin": bool(clears),
+            "mem_matched_margin": MEM_MATCHED_MARGIN,
+            "adv_routing_crit_minus_offcrit": adv_r, "adv_memory_crit_minus_offcrit": adv_m,
+            "routing_task": {"crit_ep": c_r, "ord_ep": o_r, "dis_ep": s_r},
+            "memory_task": {"crit_ep": c_m, "ord_ep": o_m, "dis_ep": s_m},
+            "acc_attention": A, "acc_memory_only": M, "chance": CHANCE,
+            "range_decay_at_crit": decay, "leave_one_out": flips}
+
+
+# ============================================================================
 # RUNTIME PROJECTION (honest, micro-benchmark based)
 # ============================================================================
 def project_runtime():
@@ -571,17 +712,22 @@ def project_runtime():
         run_to_query(W, ctx, N_SETTLE_VERDICT, n_tot, free_idx)
     sec_per_ctxrun = (time.time() - t0) / nb
 
-    # ridge: (train+ho) context-runs per (op x seed); EP: epochs x train x (~3 context-runs)
-    n_op, n_seed = len(OP_POINTS), len(SEEDS_VERDICT)
-    ridge_runs = (N_TRAIN_CTX_VERDICT + N_HO_CTX_VERDICT) * n_op * n_seed
-    ep_runs = EP_EPOCHS_VERDICT * N_TRAIN_CTX_VERDICT * 3 * n_op * n_seed
-    ep_eval_runs = N_HO_CTX_VERDICT * n_op * n_seed
-    total_runs = ridge_runs + ep_runs + ep_eval_runs
+    # §11: TWO tasks (routing + memory-control).  Ridge SETTLED FEATURES are answer-independent and
+    # computed ONCE per (op x seed) [shared across tasks]; EP retrains per task (nudge target differs),
+    # so the EP loop (the dominant cost) runs n_task times.
+    n_op, n_seed, n_task = len(OP_POINTS), len(SEEDS_VERDICT), len(TASKS)
+    ridge_feature_runs = (N_TRAIN_CTX_VERDICT + N_HO_CTX_VERDICT) * n_op * n_seed      # shared once
+    ep_runs = EP_EPOCHS_VERDICT * N_TRAIN_CTX_VERDICT * 3 * n_op * n_seed * n_task     # per task
+    ep_eval_runs = N_HO_CTX_VERDICT * n_op * n_seed * n_task                            # per task
+    total_runs = ridge_feature_runs + ep_runs + ep_eval_runs
     sec_substrate = total_runs * sec_per_ctxrun
     return {"sec_per_context_run": sec_per_ctxrun, "substrate_context_runs": int(total_runs),
+            "n_tasks": n_task, "ridge_feature_runs_shared": int(ridge_feature_runs),
+            "ep_runs_both_tasks": int(ep_runs), "ep_eval_runs_both_tasks": int(ep_eval_runs),
             "projected_substrate_sec": float(sec_substrate),
             "projected_substrate_hours": float(sec_substrate / 3600.0),
-            "note": "phase-certificate + attention + memory-only are small vs the EP substrate loop"}
+            "note": "EP loop (dominant) runs BOTH tasks (§11 dissociation) => ~2x the pre-amendment "
+                    "grid; ridge features shared across tasks; phase-cert/attention/memory small"}
 
 
 # ============================================================================
@@ -645,6 +791,24 @@ def smoke():
     out["oracle_smoke"] = {"oracles": orc, "at_chance": bool(oracle_ok), "code_margin": code_margin()}
     print(f"    -> oracles at chance (content-addressed): {'PASS' if oracle_ok else 'FAIL'}")
 
+    # --- A2. MEMORY-CONTROL task (§11): provably recency-solvable, and routing provably NOT ---
+    print("\n[A2] MEMORY-CONTROL task (§11) generated correctly?  fixed-lag reader must SOLVE memory-ctrl "
+          "and be ~chance on routing:")
+    mo = mem_oracle_accuracies(ctx)
+    print(f"    fixed-lag(pos R-{MEM_CTRL_LAG}) -> memory-ctrl target = {mo['fixed_lag_solves_memctrl']:.3f} "
+          f"(must be 1.000: recency SOLVES it) | -> routing target = {mo['fixed_lag_on_routing_target']:.3f} "
+          f"(must be ~coincidence floor 1/(R-2)={mo['routing_coincidence_floor']:.3f}: NO content signal, "
+          f"NOWHERE NEAR solving routing)")
+    mem_solvable = (abs(mo["fixed_lag_solves_memctrl"] - 1.0) < 1e-9)          # exact by construction
+    # routing NOT recency-solvable: the position reader hits routing only at the pure-coincidence rate
+    # 1/(R-2) (no ABOVE-coincidence content signal), i.e. it does NOT route.
+    routing_not_positional = (mo["fixed_lag_on_routing_target"]
+                              <= mo["routing_coincidence_floor"] + ORACLE_TOL)
+    memctrl_ok = bool(mem_solvable and routing_not_positional)
+    out["memctrl_task_smoke"] = {"mem_oracle": mo, "memory_ctrl_recency_solvable": bool(mem_solvable),
+                                 "routing_not_positional": bool(routing_not_positional), "pass": memctrl_ok}
+    print(f"    -> memory-ctrl recency-solvable AND routing not positional: {'PASS' if memctrl_ok else 'FAIL'}")
+
     # --- B. anti-cheat battery (the hard gate), full-size (independent of substrate) ---
     battery_pass, battery = anticheat_battery(verbose=True)
     out["anticheat_battery"] = battery
@@ -674,27 +838,71 @@ def smoke():
           f"{'PASS' if phase_ok else 'CHECK (measured r above; correct frozen K/bands before freeze)'}")
     em.n_burn_beta = _orig_nbb
 
-    # --- D. all arms run mechanically on tiny sizes ---
-    print("\n[D] ARMS run mechanically (tiny): substrate 3 op-points (ridge all; EP on critical), attn, mem:")
+    # --- D. all arms run mechanically on tiny sizes — BOTH tasks (§11 dissociation) ---
+    print("\n[D] ARMS run mechanically (tiny): substrate 3 op-points x BOTH tasks (ridge all; EP on "
+          "critical), attn, mem — routing vs memory-control:")
     train_ctx = make_contexts(60, seed=TASK_TRAIN_SEED)
     ho_ctx = make_contexts(40, seed=TASK_HO_SEED)
     arms = {}
     for name, K in OP_POINTS:
         do_ep = (name == "critical")           # EP machinery exercised on the critical arm in smoke
-        r = eval_substrate_arm(101, K, L, n_settle, train_ctx, ho_ctx, ep_epochs=1, do_ep=do_ep)
+        r = eval_substrate_arm(101, K, L, n_settle, train_ctx, ho_ctx, ep_epochs=1, do_ep=do_ep,
+                               tasks=TASKS)
         arms[name] = r
-        msg = f"    {name:11s}: ridge acc={r['acc_ridge']:.3f}"
+        msg = (f"    {name:11s}: ROUT ridge={r[TASK_ROUTING]['acc_ridge']:.3f} "
+               f"MEM ridge={r[TASK_MEMORY]['acc_ridge']:.3f}")
         if do_ep:
-            msg += f"  EP acc={r['acc_ep']:.3f} (1 epoch, tiny — NOT a verdict)"
+            msg += (f"  | ROUT EP={r[TASK_ROUTING]['acc_ep']:.3f} MEM EP={r[TASK_MEMORY]['acc_ep']:.3f} "
+                    f"(1 epoch, tiny — NOT a verdict)")
         print(msg)
-    attn = attention_baseline(ho_ctx)
-    mem = memory_only_control(train_ctx, ho_ctx, seed=90001)
-    print(f"    attention  : acc={attn['acc']:.3f} (analytic ceiling)")
-    print(f"    memory-only: ESN+ridge={mem['acc_esn_ridge']:.3f} EWMA={mem['acc_ewma_ridge_best']:.3f} (tiny)")
-    arms_ran = (isinstance(arms["critical"].get("acc_ep"), float)
-                and all(isinstance(arms[n]["acc_ridge"], float) for n, _ in OP_POINTS)
+    attn = attention_baseline(ho_ctx, target_key=TASK_ROUTING)
+    attn_mem = attention_baseline(ho_ctx, target_key=TASK_MEMORY)
+    mem = memory_only_control(train_ctx, ho_ctx, seed=90001, target_key=TASK_ROUTING)
+    mem_on_memtask = memory_only_control(train_ctx, ho_ctx, seed=90001, target_key=TASK_MEMORY)
+    print(f"    attention  : routing acc={attn['acc']:.3f} (content-router ceiling) | "
+          f"memory-ctrl acc={attn_mem['acc']:.3f} (content-router on position target)")
+    print(f"    memory-only: routing ESN={mem['acc_esn_ridge']:.3f} | "
+          f"memory-ctrl ESN={mem_on_memtask['acc_esn_ridge']:.3f} (tiny)")
+    arms_ran = (isinstance(arms["critical"][TASK_ROUTING].get("acc_ep"), float)
+                and isinstance(arms["critical"][TASK_MEMORY].get("acc_ep"), float)
+                and all(isinstance(arms[n][t]["acc_ridge"], float)
+                        for n, _ in OP_POINTS for t in TASKS)
                 and isinstance(attn["acc"], float) and isinstance(mem["acc_esn_ridge"], float))
-    out["arms_smoke"] = {"substrate": arms, "attention": attn, "memory_only": mem, "ran": bool(arms_ran)}
+    out["arms_smoke"] = {"substrate": arms, "attention": {"routing": attn, "memory_ctrl": attn_mem},
+                         "memory_only": {"routing": mem, "memory_ctrl": mem_on_memtask},
+                         "ran": bool(arms_ran)}
+
+    # --- D2. INTERACTION ADJUDICATOR fires correctly on SYNTHETIC outcomes (§11.2 both-way) ---
+    print("\n[D2] INTERACTION ADJUDICATOR on synthetic outcomes (does the 2x2 dissociation fire "
+          "correctly?):")
+    ch = CHANCE
+    # scenario 1: critical peaks on ROUTING, FLAT on memory-ctrl => interaction large => ROUTING-AT-CRIT
+    s1 = _dissociation_token(c_r=0.80, o_r=0.20, s_r=0.20,      # routing: strong critical peak
+                             c_m=0.30, o_m=0.28, s_m=0.25,      # memory-ctrl: flat (no critical peak)
+                             A=0.95, M=0.15, decay=0.0)
+    # scenario 2: critical peaks the SAME on BOTH tasks => interaction ~0 => MEMORY-CONFOUND
+    s2 = _dissociation_token(c_r=0.80, o_r=0.20, s_r=0.20,      # routing: strong critical peak
+                             c_m=0.78, o_m=0.20, s_m=0.20,      # memory-ctrl: SAME peak (matched memory)
+                             A=0.95, M=0.15, decay=0.0)
+    # scenario 3: routing never clears chance => ROUTING-FAILS carries through (interaction reported)
+    s3 = _dissociation_token(c_r=0.13, o_r=0.12, s_r=0.12,
+                             c_m=0.60, o_m=0.20, s_m=0.20,
+                             A=0.95, M=0.15, decay=0.0)
+    print(f"    S1 routing-peak / mem-flat : token={s1[0]:22s} interaction={s1[2]:+.3f} "
+          f"(> {MEM_MATCHED_MARGIN:.3f}? {s1[5]})  expect ROUTING-AT-CRITICALITY")
+    print(f"    S2 same-peak-both-tasks    : token={s2[0]:22s} interaction={s2[2]:+.3f} "
+          f"(> {MEM_MATCHED_MARGIN:.3f}? {s2[5]})  expect MEMORY-CONFOUND")
+    print(f"    S3 routing-fails           : token={s3[0]:22s} interaction={s3[2]:+.3f}  "
+          f"expect ROUTING-FAILS")
+    adj_ok = bool(s1[0] == "ROUTING-AT-CRITICALITY" and s2[0] == "MEMORY-CONFOUND"
+                  and s3[0] == "ROUTING-FAILS")
+    out["adjudicator_smoke"] = {
+        "scenario_routing":  {"token": s1[0], "interaction": s1[2], "clears": s1[5]},
+        "scenario_confound": {"token": s2[0], "interaction": s2[2], "clears": s2[5]},
+        "scenario_fails":    {"token": s3[0], "interaction": s3[2], "clears": s3[5]},
+        "pass": adj_ok}
+    print(f"    -> interaction adjudicator fires correctly (all 3 synthetic tokens): "
+          f"{'PASS' if adj_ok else 'FAIL'}")
 
     # --- E. runtime projection for the frozen verdict grid ---
     print("\n[E] RUNTIME PROJECTION (micro-benchmark x frozen verdict grid):")
@@ -709,13 +917,17 @@ def smoke():
     out["gate_status"] = {"prereg_committed_clean": bool(ok), "detail": why, "prereg": PREREG}
     print(f"\n[GATE] prereg '{PREREG}' committed-clean = {ok} ({why})")
 
-    out["smoke_pass"] = bool(oracle_ok and battery_pass and arms_ran)   # phase_ok reported, not gating
+    out["smoke_pass"] = bool(oracle_ok and memctrl_ok and battery_pass and arms_ran
+                             and adj_ok)   # phase_ok reported, not gating
     out["battery_pass"] = bool(battery_pass)
     out["phase_pass"] = bool(phase_ok)
+    out["memctrl_pass"] = bool(memctrl_ok)
+    out["adjudicator_pass"] = bool(adj_ok)
     out["runtime_seconds"] = round(time.time() - t0, 1)
     print("\n" + "=" * 90)
-    print(f"SMOKE SUMMARY: oracles={oracle_ok} anti-cheat={battery_pass} arms-ran={arms_ran} "
-          f"phase-lock={phase_ok}  =>  {'ALL PASS' if out['smoke_pass'] else 'FAIL'}")
+    print(f"SMOKE SUMMARY: oracles={oracle_ok} memory-ctrl-task={memctrl_ok} anti-cheat={battery_pass} "
+          f"arms-ran={arms_ran} interaction-adjudicator={adj_ok} phase-lock={phase_ok}  =>  "
+          f"{'ALL PASS' if out['smoke_pass'] else 'FAIL'}")
     print(f"({out['runtime_seconds']}s)  — SMOKE proves machinery only; the VERDICT is GATED on "
           f"{PREREG} committed AND the A0 anti-cheat battery passing at run start.")
     print("=" * 90)
@@ -744,46 +956,87 @@ def run_verdict():
     results = {"mode": "verdict", "frozen_constants": frozen_constants(),
                "anticheat_battery": battery, "phase_certificate": {}, "per_seed": {}}
 
-    # --- phase certificates (once per op-point per seed) ---
+    # --- phase certificates (once per op-point per seed) + PER-ARM r/tau_e LANDING (§11.4 punch) ---
+    arm_phase_summary = {}
     for name, K in OP_POINTS:
         rows = [operating_point_certificate(K, L, seed=sd, n_record=CERT_NREC_VERDICT,
                                             n_anneal=CERT_ANNEAL_VERDICT) for sd in SEEDS_VERDICT]
         results["phase_certificate"][name] = rows
+        r_mean = float(np.mean([r["r_mean"] for r in rows]))
+        tau_e_mean = float(np.mean([r["tau_e"] for r in rows]))
+        # does the arm LAND in its nominal band? (referee measurement punch — the phases are forced)
+        if name == "disordered":
+            lands = bool(r_mean < R_DIS_MAX)
+        elif name == "ordered":
+            lands = bool(r_mean > R_ORD_MIN)
+        else:                                                 # critical: intermediate r + marginal tau_e
+            lands = bool(any(r["marginal"] for r in rows))
+        arm_phase_summary[name] = {"K_int": K, "r_mean_over_seeds": r_mean,
+                                   "tau_e_mean_over_seeds": tau_e_mean,
+                                   "r_per_seed": [r["r_mean"] for r in rows],
+                                   "tau_e_per_seed": [r["tau_e"] for r in rows],
+                                   "marginal_per_seed": [r["marginal"] for r in rows],
+                                   "lands_in_nominal_band": lands}
         print(f"  [phase] {name:11s} K={K:.2f}: r={[round(r['r_mean'],3) for r in rows]} "
-              f"tau_e={[round(r['tau_e'],1) for r in rows]} marginal={[r['marginal'] for r in rows]}")
+              f"tau_e={[round(r['tau_e'],1) for r in rows]} marginal={[r['marginal'] for r in rows]} "
+              f"-> lands={lands}")
+    crit_between = (arm_phase_summary["disordered"]["r_mean_over_seeds"]
+                    < arm_phase_summary["critical"]["r_mean_over_seeds"]
+                    < arm_phase_summary["ordered"]["r_mean_over_seeds"])
+    arm_phase_summary["phases_land_as_forced"] = bool(
+        all(arm_phase_summary[n]["lands_in_nominal_band"] for n, _ in OP_POINTS) and crit_between)
+    arm_phase_summary["critical_between_off_arms"] = bool(crit_between)
+    results["arm_phase_summary"] = arm_phase_summary
+    print(f"  [phase] r-ordering dis<crit<ord = {crit_between}; "
+          f"all arms land as forced = {arm_phase_summary['phases_land_as_forced']}")
 
-    # --- substrate arms (3 op-points x seeds; ridge + EP) ---
+    # --- substrate arms (3 op-points x seeds; BOTH tasks; ridge + EP) [§11 dissociation] ---
     train_ctx = make_contexts(N_TRAIN_CTX_VERDICT, seed=TASK_TRAIN_SEED)
     ho_ctx = make_contexts(N_HO_CTX_VERDICT, seed=TASK_HO_SEED)
-    per_seed_arms = {}
+    per_seed = {}                        # per_seed[sd][op] = {task: {acc_ep, acc_ridge, ...}}
     for sd in SEEDS_VERDICT:
-        per_seed_arms[sd] = {}
+        per_seed[sd] = {}
         for name, K in OP_POINTS:
             r = eval_substrate_arm(sd, K, L, n_settle, train_ctx, ho_ctx,
-                                   ep_epochs=EP_EPOCHS_VERDICT, do_ep=True)
-            per_seed_arms[sd][name] = r
-            print(f"  [substrate] seed{sd} {name:11s}: EP acc={r['acc_ep']:.3f} "
-                  f"ridge acc={r['acc_ridge']:.3f}  accd_ep={r['accd_ep']}")
-    results["per_seed"] = per_seed_arms
+                                   ep_epochs=EP_EPOCHS_VERDICT, do_ep=True, tasks=TASKS)
+            per_seed[sd][name] = r
+            print(f"  [substrate] seed{sd} {name:11s}: "
+                  f"ROUT EP={r[TASK_ROUTING]['acc_ep']:.3f} ridge={r[TASK_ROUTING]['acc_ridge']:.3f} | "
+                  f"MEM EP={r[TASK_MEMORY]['acc_ep']:.3f} ridge={r[TASK_MEMORY]['acc_ridge']:.3f}")
+    results["per_seed"] = per_seed
+    # per-task views for the adjudicators
+    per_seed_routing = {sd: {op: per_seed[sd][op][TASK_ROUTING] for op, _ in OP_POINTS} for sd in per_seed}
+    per_seed_mem = {sd: {op: per_seed[sd][op][TASK_MEMORY] for op, _ in OP_POINTS} for sd in per_seed}
 
-    # --- comparators ---
-    attn = attention_baseline(ho_ctx)
-    mem = memory_only_control(train_ctx, ho_ctx, seed=90001)
-    results["attention"] = attn
-    results["memory_only"] = mem
-    print(f"  [attention]   acc={attn['acc']:.3f}")
-    print(f"  [memory-only] ESN+ridge={mem['acc_esn_ridge']:.3f} EWMA={mem['acc_ewma_ridge_best']:.3f}")
+    # --- comparators (both tasks: attention = content-router; memory-only = fading memory) ---
+    attn = attention_baseline(ho_ctx, target_key=TASK_ROUTING)
+    attn_mem = attention_baseline(ho_ctx, target_key=TASK_MEMORY)
+    mem = memory_only_control(train_ctx, ho_ctx, seed=90001, target_key=TASK_ROUTING)
+    mem_on_memtask = memory_only_control(train_ctx, ho_ctx, seed=90001, target_key=TASK_MEMORY)
+    results["attention"] = {"routing": attn, "memory_ctrl": attn_mem}
+    results["memory_only"] = {"routing": mem, "memory_ctrl": mem_on_memtask}
+    print(f"  [attention]   routing acc={attn['acc']:.3f}  memory-ctrl acc={attn_mem['acc']:.3f}")
+    print(f"  [memory-only] routing ESN={mem['acc_esn_ridge']:.3f} (must fail) | "
+          f"memory-ctrl ESN={mem_on_memtask['acc_esn_ridge']:.3f} (should succeed — matched memory)")
 
-    # --- adjudicate ---
-    verdict = adjudicate_routing(per_seed_arms, attn, mem)
-    results["VERDICT"] = verdict
+    # --- adjudicate: §5 routing-task read (detail) + §11 DISSOCIATION (the frozen criticality claim) ---
+    routing_detail = adjudicate_routing(per_seed_routing, attn, mem)
+    dissoc = adjudicate_dissociation(per_seed_routing, per_seed_mem, attn, mem)
+    results["routing_task_detail"] = routing_detail
+    results["VERDICT"] = dissoc
     results["runtime_seconds"] = round(time.time() - t0, 1)
     print("\n" + "=" * 90)
-    print("FROZEN VERDICT  —  ROUTING:", verdict["ROUTING_VERDICT"])
-    print(f"  acc: crit(EP)={verdict['acc_critical_ep']:.3f} ord={verdict['acc_ordered_ep']:.3f} "
-          f"dis={verdict['acc_disordered_ep']:.3f} | attn={verdict['acc_attention']:.3f} "
-          f"mem={verdict['acc_memory_only']:.3f} chance={CHANCE:.3f} | "
-          f"range_decay={verdict['range_decay_at_crit']:.3f}")
+    print("FROZEN VERDICT (§11 dissociation)  —  ", dissoc["DISSOCIATION_VERDICT"])
+    print(f"  routing task : crit(EP)={dissoc['routing_task']['crit_ep']:.3f} "
+          f"ord={dissoc['routing_task']['ord_ep']:.3f} dis={dissoc['routing_task']['dis_ep']:.3f}  "
+          f"(adv={dissoc['adv_routing_crit_minus_offcrit']:+.3f})")
+    print(f"  memory task  : crit(EP)={dissoc['memory_task']['crit_ep']:.3f} "
+          f"ord={dissoc['memory_task']['ord_ep']:.3f} dis={dissoc['memory_task']['dis_ep']:.3f}  "
+          f"(adv={dissoc['adv_memory_crit_minus_offcrit']:+.3f})")
+    print(f"  INTERACTION (ROUTING) = {dissoc['interaction_ROUTING']:+.3f}  "
+          f"> margin {dissoc['mem_matched_margin']:.3f}? {dissoc['interaction_clears_margin']}  | "
+          f"attn={dissoc['acc_attention']:.3f} mem={dissoc['acc_memory_only']:.3f} chance={CHANCE:.3f}")
+    print(f"  base §5 routing token = {dissoc['base_routing_token']}")
     print("=" * 90)
     with open(os.path.join(_HERE, "routing_check_results.json"), "w") as f:
         json.dump(results, f, indent=2, default=float)
