@@ -1,47 +1,116 @@
 {
   "params": {
-    "seeds": 4,
-    "steps": 12000,
+    "seeds": 16,
+    "steps": 20000,
     "noise": 0.2,
     "r": 6.0,
+    "eta_k": 0.0,
+    "k_init": 0.6366197723675814,
     "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/certs/z4_capital/z4_capital_result.json"
   },
+  "frozen": {
+    "tau_PLM": 0.30320246,
+    "tau_PAS": 0.5,
+    "beta_npd": 0.1,
+    "K_BKT": 0.6366197723675814,
+    "B_fb": "signed-gap 1-lambda2(P) uniform",
+    "secondary": "Chat=I_phi*rho no /N"
+  },
+  "coordinates_file": "competitor_coordinates.json",
+  "preflight": "z4_preflight_result.json",
   "lattices": {
     "diamond": {
       "z": 4,
       "N": 216,
       "n_bonds": 432,
       "I_phi": [
-        0.9997237476685459,
-        9.559679247407177e-06
+        0.9993346624070538,
+        5.9657444212887396e-05
       ],
       "K_bar": [
-        0.020098309562124713,
-        7.654368011623819e-08
+        0.005894627521920759,
+        0.0
       ],
-      "B_fb": [
-        1.1496359419993496e-13,
-        2.0673712130587854e-15
+      "B_fb_signed": [
+        0.1339745962158988,
+        0.0
       ],
       "NPD": [
         0.0,
         0.0
       ],
       "rho": [
-        4.941425422230168e-13,
-        8.88634417278042e-15
+        0.16889282563544752,
+        0.0
       ],
-      "C": [
-        4.940060292376258e-13,
-        8.883681874535387e-15
+      "C_hat": [
+        0.16878045488937338,
+        1.0075714323300513e-05
       ],
-      "C_per_site": [
-        2.2870649501741935e-15,
-        4.112815682655272e-17
+      "C_per_site_RETIRED": [
+        0.00078139099485821,
+        4.664682557082881e-08
+      ],
+      "K_bulk": [
+        1.6211389382774046,
+        0.0
+      ],
+      "R0_K_bulk_scha_screening": [
+        0.6246836028415775,
+        0.0
       ],
       "mean_K_alive": [
-        2.1706174327099443,
-        8.266717452826639e-06
+        0.6366197723675813,
+        0.0
+      ],
+      "frac_alive": [
+        1.0,
+        0.0
+      ]
+    },
+    "srs": {
+      "z": 3,
+      "N": 216,
+      "n_bonds": 324,
+      "I_phi": [
+        0.9989282264467539,
+        0.00010981582971342022
+      ],
+      "K_bar": [
+        0.00442097064144057,
+        0.0
+      ],
+      "B_fb_signed": [
+        0.08931639747751408,
+        0.0
+      ],
+      "NPD": [
+        0.0,
+        0.0
+      ],
+      "rho": [
+        0.08444641281795845,
+        0.0
+      ],
+      "C_hat": [
+        0.08435590538603366,
+        9.273552889925431e-06
+      ],
+      "C_per_site_RETIRED": [
+        0.00039053659900941507,
+        4.293311523113973e-08
+      ],
+      "K_bulk": [
+        1.2158542037080533,
+        0.0
+      ],
+      "R0_K_bulk_scha_screening": [
+        0.5176654331208396,
+        0.0
+      ],
+      "mean_K_alive": [
+        0.6366197723675813,
+        0.0
       ],
       "frac_alive": [
         1.0,
@@ -53,36 +122,44 @@
       "N": 216,
       "n_bonds": 648,
       "I_phi": [
-        0.9717628539824281,
-        0.0006345323583821609
+        0.999594354977821,
+        4.5066192896117074e-05
       ],
       "K_bar": [
-        0.024042156424418853,
-        8.835967742631208e-07
+        0.008841941282881138,
+        0.0
       ],
-      "B_fb": [
-        9.600653605446041e-14,
-        1.3423487087819982e-15
+      "B_fb_signed": [
+        0.16666666666688168,
+        0.0
       ],
       "NPD": [
         0.0,
         0.0
       ],
       "rho": [
-        4.936356279442258e-13,
-        6.8940406062391555e-15
+        0.31515830315229354,
+        0.0
       ],
-      "C": [
-        4.796954341054872e-13,
-        6.6100211018041966e-15
+      "C_hat": [
+        0.3150304607554214,
+        1.4202984882668398e-05
       ],
-      "C_per_site": [
-        2.220812194932811e-15,
-        3.060194954538986e-17
+      "C_per_site_RETIRED": [
+        0.0014584743553491734,
+        6.575455964198672e-08
+      ],
+      "K_bulk": [
+        2.4317084074161066,
+        0.0
+      ],
+      "R0_K_bulk_scha_screening": [
+        0.7573593266551817,
+        0.0
       ],
       "mean_K_alive": [
-        1.731035262558537,
-        6.361896774715719e-05
+        0.6366197723675813,
+        0.0
       ],
       "frac_alive": [
         1.0,
@@ -94,36 +171,44 @@
       "N": 250,
       "n_bonds": 1000,
       "I_phi": [
-        0.9501468263585713,
-        0.0005033808761030948
+        0.999698293159638,
+        2.257578095387724e-05
       ],
       "K_bar": [
-        0.02141025090565451,
-        1.0002227800254764e-06
+        0.010185916357879637,
+        0.0
       ],
-      "B_fb": [
-        9.303668946358812e-14,
-        1.0619908546843355e-15
+      "B_fb_signed": [
+        0.19098300562520687,
+        0.0
       ],
       "NPD": [
         0.0,
         0.0
       ],
       "rho": [
-        4.930542830766278e-13,
-        5.637487978282789e-15
+        0.4815190398695266,
+        0.0
       ],
-      "C": [
-        4.684714251484285e-13,
-        5.137594255023939e-15
+      "C_hat": [
+        0.48137376228143347,
+        1.0870668369211284e-05
       ],
-      "C_per_site": [
-        1.873885700593714e-15,
-        2.0550377020095746e-17
+      "C_per_site_RETIRED": [
+        0.0019254950491257336,
+        4.348267347684895e-08
+      ],
+      "K_bulk": [
+        3.2422778765548093,
+        0.0
+      ],
+      "R0_K_bulk_scha_screening": [
+        0.8264153822954299,
+        0.0
       ],
       "mean_K_alive": [
-        1.3381406816036259,
-        6.251392375162446e-05
+        0.6366197723675813,
+        0.0
       ],
       "frac_alive": [
         1.0,
@@ -132,15 +217,17 @@
     }
   },
   "order_I_phi_low_to_high": [
-    "bcc",
+    "srs",
+    "diamond",
     "sc",
-    "diamond"
+    "bcc"
   ],
-  "order_C_per_site_low_to_high": [
-    "bcc",
+  "order_C_hat_low_to_high": [
+    "srs",
+    "diamond",
     "sc",
-    "diamond"
+    "bcc"
   ],
   "reversal": false,
-  "verdict": "DEGENERATE / EXPERIMENT BLOCKED: rho=C~0 for ALL lattices (max C/N=2.29e-15, max B_fb=1.15e-13). Cause: B_fb=1-mu_2 vanishes on BIPARTITE graphs (the random walk's -1 eigenvalue gives mu_2=1 => B_fb=0), and the whole candidate set is bipartite (Dirac requirement); NPD=0 additionally because full sync leaves no nested PLM structure. The full-capital comparison CANNOT run until (a) B_fb is redefined to not vanish on bipartite Dirac lattices (e.g. lazy walk P=(I+D^-1 W)/2, or SLEM excluding the -1 mode) AND (b) the regime yields partial order (NPD>0). Only the raw I_phi ranking above is a valid signal from this run."
+  "verdict": "INCONCLUSIVE on this diagnostic set/regime. (Not the frozen leg-1/D*/tier-2 verdict.)"
 }
