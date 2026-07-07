@@ -1,0 +1,285 @@
+{
+  "mode": "smoke",
+  "scale": {
+    "L_INT": 6,
+    "N_SETTLE": 30,
+    "FP_BINS": 32,
+    "K_CRIT": 0.9,
+    "R_BINDINGS": 8
+  },
+  "design": "CONTROLLED SWAP: reuse flash_routing.py's ca3_retrieve + task/anti-cheat/dissociation VERBATIM; change ONLY the key-encoder (fr.fingerprint rebound). Two FIXED reference lines: raw-fp floor (0.088, d'\u22481.0) and ID-ceiling (1.000).",
+  "dg_families": [
+    "DGPROXY",
+    "MANIFOLD",
+    "LEARNED"
+  ],
+  "dg_primary": "MANIFOLD",
+  "chance": 0.125,
+  "s1_content_addressed": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.13133333333333333,
+      "global_prior": 0.13133333333333333,
+      "chance": 0.125,
+      "n": 3000
+    },
+    "memory_only": {
+      "acc_esn_ridge": 0.16,
+      "acc_ewma_ridge_best": 0.12833333333333333,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "pass": true
+  },
+  "learned_fit": {
+    "fit_seed": 919191,
+    "n_classes": 12,
+    "n_ctx": 3,
+    "base_dim": 32,
+    "lda_dim": 11,
+    "n_samples": 36
+  },
+  "s2_anti_triviality_guard": {
+    "per_family": {
+      "DGPROXY": {
+        "structural_theta_only": true,
+        "intra_key_noise_positive": true,
+        "collisions_exist": true,
+        "fp_not_onehot_id": true,
+        "fp_dim": 2048,
+        "n_key_classes": 24,
+        "separation": {
+          "family": "DGPROXY",
+          "inter_key_sep_S": 0.07323014647253397,
+          "intra_key_noise_Nz": 0.061881401094380284,
+          "dprime_S_over_Nz": 1.183395094122785,
+          "inter_min": 0.006585132202252986,
+          "intra_max": 0.11114242969566623,
+          "collisions_exist": true,
+          "n_key_classes": 24,
+          "intra_key_noise_positive": true
+        },
+        "passed": true
+      },
+      "MANIFOLD": {
+        "structural_theta_only": true,
+        "intra_key_noise_positive": true,
+        "collisions_exist": true,
+        "fp_not_onehot_id": true,
+        "fp_dim": 16,
+        "n_key_classes": 24,
+        "separation": {
+          "family": "MANIFOLD",
+          "inter_key_sep_S": 0.4754968611992907,
+          "intra_key_noise_Nz": 0.2192396648917588,
+          "dprime_S_over_Nz": 2.16884504651131,
+          "inter_min": 0.029160585300836095,
+          "intra_max": 0.9283172382360705,
+          "collisions_exist": true,
+          "n_key_classes": 24,
+          "intra_key_noise_positive": true
+        },
+        "passed": true
+      },
+      "LEARNED": {
+        "structural_theta_only": true,
+        "intra_key_noise_positive": true,
+        "collisions_exist": true,
+        "fp_not_onehot_id": true,
+        "fp_dim": 11,
+        "n_key_classes": 24,
+        "separation": {
+          "family": "LEARNED",
+          "inter_key_sep_S": 0.0004437528861703985,
+          "intra_key_noise_Nz": 0.0003506914564185513,
+          "dprime_S_over_Nz": 1.2653655458340511,
+          "inter_min": 4.4603769918216685e-05,
+          "intra_max": 0.0010587156639727535,
+          "collisions_exist": true,
+          "n_key_classes": 24,
+          "intra_key_noise_positive": true
+        },
+        "passed": true
+      }
+    },
+    "learned_disjoint": {
+      "fit_seed": 919191,
+      "measurement_seeds": [
+        707,
+        101,
+        102,
+        103,
+        84001,
+        84002
+      ],
+      "disjoint": true,
+      "W_shape": [
+        32,
+        11
+      ],
+      "W_is_fixed_matrix": true
+    },
+    "all_pass": true
+  },
+  "reference_lines": {
+    "raw_fp_floor": {
+      "acc": 0.18333333333333332,
+      "dprime": 1.7444196223569035,
+      "frac_margin_pos": 0.18333333333333332
+    },
+    "id_ceiling": {
+      "acc": 1.0
+    }
+  },
+  "s3_dprime_deliverable": {
+    "DGPROXY": {
+      "acc": 0.19166666666666668,
+      "accd": {
+        "1": 0.48,
+        "2": 0.2777777777777778,
+        "3": 0.05555555555555555,
+        "4": 0.2,
+        "5": 0.07407407407407407,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.19166666666666668,
+      "margin_mean": -0.11038463646231407,
+      "dprime": 1.3539966025114667,
+      "inter_key_sep_S": 0.07471553397587082,
+      "intra_key_noise_Nz": 0.05518147817895878,
+      "decay": 0.48,
+      "interaction": 0.18333333333333335,
+      "mem_ctrl_acc": 0.008333333333333333
+    },
+    "MANIFOLD": {
+      "acc": 0.2916666666666667,
+      "accd": {
+        "1": 0.76,
+        "2": 0.5555555555555556,
+        "3": 0.2222222222222222,
+        "4": 0.13333333333333333,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.2916666666666667,
+      "margin_mean": -0.18817612322249316,
+      "dprime": 1.078511457578732,
+      "inter_key_sep_S": 0.5638569030347444,
+      "intra_key_noise_Nz": 0.5228103040283024,
+      "decay": 0.76,
+      "interaction": 0.2833333333333333,
+      "mem_ctrl_acc": 0.008333333333333333
+    },
+    "LEARNED": {
+      "acc": 0.14166666666666666,
+      "accd": {
+        "1": 0.36,
+        "2": 0.1111111111111111,
+        "3": 0.2222222222222222,
+        "4": 0.06666666666666667,
+        "5": 0.037037037037037035,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.14166666666666666,
+      "margin_mean": -0.004888753385825035,
+      "dprime": 1.160442541833475,
+      "inter_key_sep_S": 0.0003588619877439468,
+      "intra_key_noise_Nz": 0.00030924580477457536,
+      "decay": 0.36,
+      "interaction": 0.13333333333333333,
+      "mem_ctrl_acc": 0.008333333333333333
+    }
+  },
+  "s4_arms": {
+    "per_family_acc": {
+      "DGPROXY": 0.19166666666666668,
+      "MANIFOLD": 0.2916666666666667,
+      "LEARNED": 0.14166666666666666
+    },
+    "fixedk_baseline": {
+      "best_structured": 0.15,
+      "best_family": "F3_fp",
+      "acc": {
+        "F2_field": 0.125,
+        "F3_fp": 0.15,
+        "F4_wind": 0.15,
+        "F5_fied": 0.14166666666666666,
+        "Fall": 0.10833333333333334
+      },
+      "accd_best": {
+        "1": 0.16,
+        "2": 0.16666666666666666,
+        "3": 0.0,
+        "4": 0.2,
+        "5": 0.18518518518518517,
+        "6": 0.17647058823529413
+      }
+    },
+    "arms_ran": true,
+    "id_ceiling_live": true
+  },
+  "s5_adjudicator": {
+    "T1": "DG-ROUTES",
+    "T2": "DG-LIFTS-SEPARATION-NOT-ROUTING",
+    "T3": "DG-FAILS-INFO-ABSENT",
+    "T4": "DG-PARTIAL",
+    "pass": true
+  },
+  "live_smoke_adjudication_NONVERDICT": {
+    "TOKEN": "DG-PARTIAL",
+    "winner_family": "MANIFOLD",
+    "family_flags": {
+      "DGPROXY": {
+        "lifts_sep": false,
+        "routes": false,
+        "decays": true
+      },
+      "MANIFOLD": {
+        "lifts_sep": false,
+        "routes": true,
+        "decays": true
+      },
+      "LEARNED": {
+        "lifts_sep": false,
+        "routes": false,
+        "decays": true
+      }
+    },
+    "floor_dprime": 1.7444196223569035,
+    "floor_acc": 0.18333333333333332,
+    "id_ceiling_acc": 1.0,
+    "fixedk_crit": 0.15,
+    "any_routes": [
+      "MANIFOLD"
+    ],
+    "any_lifts": [],
+    "learned_lifts_sep": false,
+    "margins": {
+      "ABOVE_CHANCE": 0.1,
+      "ROUTE_LIFT": 0.1,
+      "DPRIME_LIFT": 0.5,
+      "DPRIME_MIN": 1.0,
+      "MEM_MATCHED_MARGIN": 0.225,
+      "PARTIAL_DECAY": 0.15
+    },
+    "ANTI_TRIVIALITY": "every DG key is a function of the substrate STATE \u03b8, never the id"
+  },
+  "runtime_projection": {
+    "sec_per_flash_context_run": 0.019414544105529785,
+    "flash_context_runs": 324000,
+    "reference_context_runs": 108000,
+    "lda_fit_settles": 1296,
+    "N_INT": 225,
+    "n_families": 3,
+    "projected_total_hours": 2.330618947148323,
+    "note": "3 phases \u00d7 3 seeds \u00d7 3 DG families \u00d7 (routing + mem-ctrl) context runs + separation probes, + the two reference lines (raw-fp floor F3 PLM + ID-ceiling) + the LEARNED LDA fit (disjoint probe); each DG family swaps ONLY the key-encoder into the VERBATIM Flash wire (same settle, same ca3_retrieve completion, same decode)."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/DG_KEY_ENCODER_PREREG_2026-07-06.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/DG_KEY_ENCODER_PREREG_2026-07-06.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 4.6
+}
