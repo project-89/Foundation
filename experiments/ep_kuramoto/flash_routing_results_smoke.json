@@ -1,0 +1,276 @@
+{
+  "mode": "smoke",
+  "scale": {
+    "L_INT": 6,
+    "N_SETTLE": 30,
+    "FP_BINS": 32,
+    "K_CRIT": 0.9,
+    "R_BINDINGS": 8
+  },
+  "mechanism": "per-context Flash KV overlay; KEY=substrate fingerprint f(\u03b8) [ANTI-TRIVIALITY]; CA3 nearest-fingerprint completion; lattice = memory medium, Flash = the wire",
+  "fp_families": [
+    "F3_plm",
+    "F1_raw",
+    "F4_wind",
+    "F2_field"
+  ],
+  "fp_primary": "F3_plm",
+  "chance": 0.125,
+  "s1_content_addressed": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.13133333333333333,
+      "global_prior": 0.13133333333333333,
+      "chance": 0.125,
+      "n": 3000
+    },
+    "memory_only": {
+      "acc_esn_ridge": 0.16,
+      "acc_ewma_ridge_best": 0.12833333333333333,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "pass": true
+  },
+  "s2_anti_triviality_guard": {
+    "structural_theta_only": true,
+    "intra_key_noise_positive": true,
+    "collisions_exist": true,
+    "fp_not_onehot_id": true,
+    "fp_dim": 32,
+    "n_key_classes": 24,
+    "separation": {
+      "family": "F3_plm",
+      "inter_key_sep_S": 0.005439174341184096,
+      "intra_key_noise_Nz": 0.003982305592916254,
+      "dprime_S_over_Nz": 1.3658354976221134,
+      "inter_min": 0.0007322551253282628,
+      "intra_max": 0.009144488827811936,
+      "collisions_exist": true,
+      "n_key_classes": 24,
+      "intra_key_noise_positive": true
+    },
+    "passed": true
+  },
+  "s3_pattern_separation": {
+    "F3_plm": {
+      "separation": {
+        "family": "F3_plm",
+        "inter_key_sep_S": 0.006934757413043835,
+        "intra_key_noise_Nz": 0.003975395211201656,
+        "dprime_S_over_Nz": 1.7444196223569035,
+        "inter_min": 0.0005409831855479608,
+        "intra_max": 0.01847658805690111,
+        "collisions_exist": true,
+        "n_key_classes": 24,
+        "intra_key_noise_positive": true
+      },
+      "flash_acc": 0.18333333333333332,
+      "frac_margin_pos": 0.18333333333333332,
+      "margin_mean": -0.030160718826482653
+    },
+    "F1_raw": {
+      "separation": {
+        "family": "F1_raw",
+        "inter_key_sep_S": 0.2471615454761773,
+        "intra_key_noise_Nz": 0.3139169378973114,
+        "dprime_S_over_Nz": 0.7873469559550459,
+        "inter_min": 0.02144282349026083,
+        "intra_max": 1.100142396757342,
+        "collisions_exist": true,
+        "n_key_classes": 24,
+        "intra_key_noise_positive": true
+      },
+      "flash_acc": 0.19166666666666668,
+      "frac_margin_pos": 0.19166666666666668,
+      "margin_mean": -0.1564084753328793
+    },
+    "F4_wind": {
+      "separation": {
+        "family": "F4_wind",
+        "inter_key_sep_S": 0.0,
+        "intra_key_noise_Nz": 0.0,
+        "dprime_S_over_Nz": Infinity,
+        "inter_min": 0.0,
+        "intra_max": 0.0,
+        "collisions_exist": false,
+        "n_key_classes": 24,
+        "intra_key_noise_positive": false
+      },
+      "flash_acc": 0.15,
+      "frac_margin_pos": 0.0,
+      "margin_mean": -0.09985224873992679
+    },
+    "F2_field": {
+      "separation": {
+        "family": "F2_field",
+        "inter_key_sep_S": 0.23954911600905932,
+        "intra_key_noise_Nz": 0.31345101221241184,
+        "dprime_S_over_Nz": 0.764231432268362,
+        "inter_min": 0.00938379800556921,
+        "intra_max": 1.1594405530055512,
+        "collisions_exist": true,
+        "n_key_classes": 24,
+        "intra_key_noise_positive": true
+      },
+      "flash_acc": 0.20833333333333334,
+      "frac_margin_pos": 0.20833333333333334,
+      "margin_mean": -0.15931197516566384
+    }
+  },
+  "s4_arms": {
+    "id_trivial_ceiling": {
+      "acc": 1.0,
+      "accd": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      },
+      "n": 120
+    },
+    "substrate_fp": {
+      "acc": 0.18333333333333332,
+      "accd": {
+        "1": 0.48,
+        "2": 0.2777777777777778,
+        "3": 0.05555555555555555,
+        "4": 0.2,
+        "5": 0.037037037037037035,
+        "6": 0.0
+      },
+      "margin_mean": -0.030160718826482653,
+      "frac_margin_pos": 0.18333333333333332,
+      "n": 120
+    },
+    "fixedk_baseline": {
+      "best_structured": 0.15,
+      "best_family": "F3_fp",
+      "acc": {
+        "F2_field": 0.125,
+        "F3_fp": 0.15,
+        "F4_wind": 0.15,
+        "F5_fied": 0.14166666666666666,
+        "Fall": 0.10833333333333334
+      },
+      "accd_best": {
+        "1": 0.16,
+        "2": 0.16666666666666666,
+        "3": 0.0,
+        "4": 0.2,
+        "5": 0.18518518518518517,
+        "6": 0.17647058823529413
+      }
+    },
+    "attention": {
+      "acc": 1.0,
+      "accd": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    "arms_ran": true,
+    "id_ceiling_live": true,
+    "fixedk_at_chance": true
+  },
+  "s5_capacity_curve": {
+    "curve": {
+      "3": {
+        "alpha_R_over_N": 0.08333333333333333,
+        "acc": 0.2,
+        "frac_margin_pos": 0.2,
+        "dprime": 1.1178799018717327,
+        "margin_over_chance": 0.07500000000000001
+      },
+      "4": {
+        "alpha_R_over_N": 0.1111111111111111,
+        "acc": 0.15,
+        "frac_margin_pos": 0.15,
+        "dprime": 1.0829328676592926,
+        "margin_over_chance": 0.024999999999999994
+      },
+      "6": {
+        "alpha_R_over_N": 0.16666666666666666,
+        "acc": 0.2,
+        "frac_margin_pos": 0.2,
+        "dprime": 1.146522226235923,
+        "margin_over_chance": 0.07500000000000001
+      },
+      "8": {
+        "alpha_R_over_N": 0.2222222222222222,
+        "acc": 0.16666666666666666,
+        "frac_margin_pos": 0.16666666666666666,
+        "dprime": 1.2476761019727567,
+        "margin_over_chance": 0.04166666666666666
+      }
+    },
+    "alpha_c_phasor": 0.038,
+    "R_max_routing": 0,
+    "N_INT": 36,
+    "sane": true
+  },
+  "s6_phase": {
+    "phase": {
+      "disordered": {
+        "K_int": 0.3,
+        "r_mean": 0.24024058095492254,
+        "r_std": 0.10653854404755154,
+        "tau_e": 0.7133579440513302,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      },
+      "critical": {
+        "K_int": 0.9,
+        "r_mean": 0.7261764069948451,
+        "r_std": 0.08982860196369019,
+        "tau_e": 125.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      },
+      "ordered": {
+        "K_int": 3.0,
+        "r_mean": 0.9392385732567462,
+        "r_std": 0.01788008219608005,
+        "tau_e": 125.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      }
+    },
+    "crit_between": true
+  },
+  "s7_adjudicator": {
+    "T1": "FLASH-ROUTES",
+    "T2": "FLASH-ROUTES-BUT-TRIVIAL",
+    "T3": "FLASH-FAILS",
+    "T4": "MEMORY-CONFOUND",
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_flash_context_run": 0.026097893714904785,
+    "sec_per_fixedk_context_run": 0.010692000389099121,
+    "flash_context_runs": 108000,
+    "fixedk_context_runs": 108000,
+    "N_INT": 225,
+    "capacity_compliant": true,
+    "R_over_Pmax": 0.9356725146198832,
+    "projected_total_hours": 1.1063066124916077,
+    "note": "flash arm streams R bindings with a KEY-probe settle each (~2R+1 settles/context) vs fixed-K R+1; 4 fingerprint families read from the SAME settle; 3 phases \u00d7 seeds \u00d7 2 tasks (routing + memory-control dissociation) + separation diagnostic + ID ceiling."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/FLASH_ROUTING_PREREG_2026-07-06.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/FLASH_ROUTING_PREREG_2026-07-06.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 5.2
+}
