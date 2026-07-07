@@ -1,0 +1,76 @@
+==============================================================================
+VORTEX PROFILE FROM ENERGY -- minimiser of H=-K sum cos(dtheta), NOT imprint
+  diamond[001] cross-section (square net z=4);  K=1;  winding pinned by BC
+==============================================================================
+
+  lattice: 11304 sites, 22368 bonds, Rmax=60.0
+
+  RELAXING (descending the Kuramoto energy to the vortex fixed point)...
+      sweep    0: max update 4.90e-02, max force 5.25e-02
+      sweep  200: max update 3.77e-07, max force 1.45e-02
+      sweep  400: max update 8.33e-08, max force 1.45e-02
+      sweep  600: max update 2.05e-08, max force 1.45e-02
+      sweep  800: max update 1.07e-08, max force 1.45e-02
+    converged in 807 sweeps; INTERIOR (free) max Kuramoto force = 2.890e-08
+    (global max force 1.446e-02 is on the PINNED ring/core, held fixed by BC -- expected)
+
+==============================================================================
+(D) MINIMISER vs IMPRINT: relaxed energy <= atan2 imprint (atan2 = cont. limit)
+==============================================================================
+    H_imprint(atan2)  = 16.9401
+    H_minimiser(relax)= 16.9086    (delta = -0.0315; <= 0 expected)
+
+==============================================================================
+(B) HARMONIC / STATIONARITY: graph-Laplacian residual (L theta)_i -> 0 (far field)
+    energy stationarity == discrete Laplace equation (the lattice fact)
+==============================================================================
+    r in [ 3, 6): max |L theta| = 1.213e-03,  rms = 5.920e-04   (n=80)
+    r in [ 6,12): max |L theta| = 1.841e-04,  rms = 4.825e-05   (n=336)
+    r in [12,24): max |L theta| = 1.124e-05,  rms = 2.856e-06   (n=1356)
+    r in [24,45): max |L theta| = 7.552e-07,  rms = 1.901e-07   (n=4572)
+
+==============================================================================
+(A) MINIMISER PROFILE: azimuthal |grad theta|_phi -> 1/r  (NOT imprinted)
+==============================================================================
+      r        |grad|_phi(meas)   1/r        ratio meas/(1/r)
+       3.43         0.29488      0.29155      1.0114
+       4.41         0.22665      0.22659      1.0003
+       5.68         0.17410      0.17611      0.9886
+       7.31         0.13722      0.13687      1.0025
+       9.40         0.10574      0.10638      0.9941
+      12.10         0.08287      0.08268      1.0024
+      15.56         0.06439      0.06426      1.0022
+      20.02         0.04995      0.04994      1.0002
+      25.76         0.03877      0.03881      0.9989
+      33.15         0.03016      0.03017      0.9997
+      42.65         0.02345      0.02345      1.0001
+
+==============================================================================
+(E) FAR-FIELD ENERGY LOG-SLOPE of the MINIMISER -> pi  (K_cont=1 on square)
+==============================================================================
+    octave slope [E(2R)-E(R)]/ln2  (K_cont=1 -> compare to pi=3.14159):
+      R=  8-> 16:  minimiser=3.2252   imprint=3.2259   [pi=3.1416]
+      R= 15-> 30:  minimiser=3.1771   imprint=3.1772   [pi=3.1416]
+      R= 25-> 50:  minimiser=3.1565   imprint=3.1565   [pi=3.1416]
+
+==============================================================================
+(C) VARIATIONAL SPLIT: cross term <L theta_v, u> ~ 0  =>  1/r MINIMISES
+    (any single-valued perturbation u only ADDS its own energy)
+==============================================================================
+    amp=0.10 k=(0.10,0.00):  Delta H=+0.0514   E_pert=0.0515   cross X=-0.0000   |X|/E_pert=0.000   Delta-E_pert=-0.0001
+    amp=0.10 k=(0.07,0.05):  Delta H=+0.0213   E_pert=0.0213   cross X=-0.0000   |X|/E_pert=0.000   Delta-E_pert=-0.0001
+    amp=0.15 k=(0.13,-0.08):  Delta H=+0.1274   E_pert=0.1278   cross X=-0.0000   |X|/E_pert=0.000   Delta-E_pert=-0.0003
+
+    -> cross term X is small vs E_pert, and Delta H ~ E_pert > 0:
+       the minimiser sits at the bottom of a POSITIVE quadratic form (PSD Laplacian);
+       deviating from the 1/r-harmonic profile only RAISES the energy.
+
+==============================================================================
+SYNTHESIS: the 1/r profile is the ENERGY MINIMISER, not an imprint:
+  (B) minimiser is discrete-harmonic (L theta -> 0),
+  (A) its azimuthal gradient -> 1/r in the far field,
+  (E) its energy log-slope -> pi (same coefficient),
+  (C) any deviation adds nonnegative energy (cross term ~ 0).
+  RESIDUAL IMPORT: the EXACT 1/r (vs discrete-harmonic + O((a/r)^2)) and the
+  unit-winding SELECTION are the continuum-limit + topology carries (see doc).
+==============================================================================
