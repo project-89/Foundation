@@ -125,7 +125,7 @@ several claims at different tiers, all are shown.
 | 13 | **Homeostat dynamics** | T-PD three-timescale loop | PROVEN-PAPER (reduced) | lands $K_{\mathrm{eff}}=2/\pi$, $|\Delta|\le5\!\times\!10^{-4}$, $\mu/\eta=+0.1131$ | `TPD_THEOREM`; `l2_precheck.py` |
 | 14 | **Controller** | A9′ bang-bang CONSOLIDATE/NOISE/ANNEAL | DERIVED + MEASURED | $D_{\mathrm{topology}}=\pi K\Phi$, $R_0=0.303202$ | `a9.rs:327`; `BAND_INTERSECTION` |
 | 15 | **Computation / routing** | content-addressed routing at fixed $K$ | **REFUTED** ($\times2$) | interaction $+0.015\ll0.225$; structured $0.155<$ margin $0.15$ | `ROUTING-FAILS` `7560544`; `SUBSTRATE-NOT-READOUT` `9b9b6d9` |
-| 16 | **Routing escape (lead)** | resonance: frequency channel, Arnold locking | **IN-FLIGHT** | smoke: frac_locked $1.00$, FTLE $-0.19$ at edge | gate `a90d643` |
+| 16 | **Routing escape (was lead)** | resonance: frequency channel, Arnold locking | **REFUTED** (`RESONANCE-FAILS`) | freq$-$baseline $=-0.004$; in-task lock collapse $1.00\to0.08$ | verdict `9d34617`; gate `a90d643` |
 | 17 | **$z=4$ skeleton** | floor / capital-max / constrained ascent | PROVEN-KERNEL (floor) · **REFUTED** (capital-max) · **IN-FLIGHT** (ascent) | $z\ge d+1$; $\hat C$ monotone, $z{=}4$ loses $\sim100\sigma$ | `BravaisBound.lean:32`; FAIL `d99f099`; ascent gate `a1c44e3` |
 | 18 | **Readout (Mouth)** | 2-layer MLP on `last_phase_delta` | HYPOTHESIS (bottleneck), indicted | 0.510 win rate, $\sim10\%$ PPL | `LIVING_MIND_MASTER_HANDOFF`; N-2 |
 | 19 | **Trust infrastructure** | Lean CI, blessed-three axioms, nine certs | PROVEN-KERNEL (infra) | 95 nodes (94 proven + 1 assumed) | `generated/registry.yaml`; `ci/check.sh` |
@@ -2375,14 +2375,20 @@ the query-matched frequency.)
 (2026-07-06). The prereg is git-committed clean and the pre-freeze smoke PASSED — the mechanism
 **exists** on the free-running operator (`resonance_routing_results_smoke.json`: frac_locked $=1.00$,
 FTLE $=-0.19$ at the critical edge; the 2-oscillator Arnold spot-check `ALL_PASS`). But the **frozen
-verdict grid has not fired**: `foundation/experiments/ep_kuramoto/` contains only
-`resonance_routing_results_smoke.json`, no non-smoke `resonance_routing_results.json`; the subsequent
-commits (`72a613a`, `a1c44e3`) advanced the $z=4$ ascent, not this run. The five candidate tokens
-(RESONANCE-ROUTES-AT-CRITICALITY / RESONANCE-FLAT / RESONANCE-FAILS / RESONANCE-DESTROYS-CRITICALITY /
-PARTIAL, `RESONANCE_ROUTING_PREREG §7`) remain armed against gate `a90d643`. **Status: IN-FLIGHT** —
-mechanism EXHIBITED, selectivity verdict pending (3 seeds, ~3.3 h projected). This is the lead escape of
-the routing decision tree (Part 11 §11.2); a win makes R-a of the scaling ladder run on resonance, a
-chaos verdict promotes the pre-scoped static-gauge successor.*
+verdict fired 2026-07-06 (commit `9d34617`, gate `a90d643`): FROZEN TOKEN = RESONANCE-FAILS.**
+No routing signal: freq-channel at criticality $0.134$ vs fixed-$\omega$ baseline $0.138$
+($\Delta=-0.004$, margin $0.15$); interaction $=-0.001$; all arms $\approx$ chance; FTLE$_{\rm crit}=-0.196$
+(non-chaotic, guard clean). **The diagnostic that outranks the token: the coupling fights the address.**
+In-task locking COLLAPSED ($1.00$ exhibited pre-gate on a quiet key band $\to$ $0.08$ under the actual
+binding stream at the same nominal point), while the DISORDERED arm locks $0.38$–$0.62$ (weak coupling
+lets each oscillator trivially follow its own $\omega$) and the CRITICAL arm locks $0.00$–$0.12$:
+collective coherence pulls oscillators off their assigned frequencies — frequency identity and
+collective coherence COMPETE for the same dynamical resource. Frequency-division addressing dies at
+exactly the operating point where transport is possible. Not chaos, not the readout, not capacity: a
+mechanism-level conflict [MEASURED]. This promotes the pre-scoped STATIC-GAUGE successor (the address
+lives IN the coupling as a time-independent Hermitian twist $K\odot e^{iA}$ — the coupling cannot fight
+an address it carries; EP-clean DERIVED, chaos-impossible by construction), which is immune to this
+exact failure mode.*
 
 ### The ranked bench
 
@@ -4106,7 +4112,7 @@ commit that could have refuted it:
 - **SUBSTRATE-NOT-READOUT** — `9b9b6d9` (N3)
 - **2/π DECOMPOSED** — `ea78621` (W4)
 
-*The frozen tokens for the IN-FLIGHT gates (z=4 constrained-ascent `a1c44e3`; resonance-routing
+*The frozen tokens for the IN-FLIGHT gates (z=4 constrained-ascent `a1c44e3`; resonance-routing — LANDED 2026-07-06: RESONANCE-FAILS `9d34617`;
 `a90d643`) are armed but not yet fired — they appear in Part 11, not here. This ledger records only
 what has been decided.*
 
@@ -4275,7 +4281,7 @@ naturalness and capacity honesty:
                           │
                           ▼
         ┌─────────────────────────────────────────────┐
-        │  S1 — RESONANCE ROUTING  (the LEAD, IN-FLIGHT)│
+        │  S1 — RESONANCE ROUTING  (RESONANCE-FAILS)    │
         │  frequency/content-address channel on the    │
         │  FREE-RUNNING finite-T Kuramoto operator;     │
         │  Arnold-locking selects the matched channel   │
@@ -4301,7 +4307,7 @@ naturalness and capacity honesty:
                                              └───────────────────────────┘
 ```
 
-**S1 — resonance routing (the lead, in-flight).** The frequency channel is injected into the
+**S1 — resonance routing (RESONANCE-FAILS, verdict `9d34617` — retained for the mechanism-existence result and the coupling-fights-the-address diagnostic; static gauge promoted to lead).** The frequency channel is injected into the
 free-running finite-T noisy-Kuramoto dynamics (`θ ← θ + dt·(ω − grad_coupling(W,θ)) + √(2Ddt)·ξ`, NO
 onsite anchor) — the SAME operator that certified the memory edge. The key band carries a natural-
 frequency address; a query Arnold-locks the matched channel. The mechanism EXISTS on the substrate: the
