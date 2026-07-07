@@ -1,0 +1,137 @@
+{
+  "mode": "smoke",
+  "smoke1_reference": {
+    "ref": {
+      "12": {
+        "x_para_pred": 0.057924846229842814,
+        "B": 4.6553
+      },
+      "16": {
+        "x_para_pred": 0.037814157066336486,
+        "B": 4.6553
+      },
+      "24": {
+        "x_para_pred": 0.020083308900621665,
+        "B": 4.6553
+      },
+      "32": {
+        "x_para_pred": 0.012604719022112163,
+        "B": 4.6553
+      },
+      "48": {
+        "x_para_pred": 0.006421351560945657,
+        "B": 4.6553
+      },
+      "64": {
+        "x_para_pred": 0.003938974694410051,
+        "B": 4.6553
+      }
+    },
+    "p_derived_recomputed": -1.6085248797098772
+  },
+  "smoke2_single_size": {
+    "rho_C": 0.9942189491433332,
+    "one_minus_xvortex": 0.9942189491433332,
+    "rho_A": 0.9768891201540807,
+    "x_para_meas": 0.011687939065795988,
+    "x_para_pred": 0.012604719022112163,
+    "pass": true
+  },
+  "smoke3_loop": {
+    "16": {
+      "x_para_mean": 0.042823897967617125,
+      "x_para_sem": 0.00020869752933736982,
+      "x_para_pred": 0.037814157066336486
+    },
+    "32": {
+      "x_para_mean": 0.011573522968984656,
+      "x_para_sem": 0.00011441609681133239,
+      "x_para_pred": 0.012604719022112163
+    },
+    "pass": true
+  },
+  "smoke4_synthetic": {
+    "DERIVED": {
+      "token": "L1-SCALING-CONFIRMED",
+      "expect": "L1-SCALING-CONFIRMED",
+      "p_fit": -1.6085248797098772,
+      "s_B": 0.0,
+      "B_spread": 0.0,
+      "pass": true
+    },
+    "PURE_1_L2": {
+      "token": "L1-SCALING-WRONG-LAW",
+      "expect": "L1-SCALING-WRONG-LAW",
+      "p_fit": -1.9999999999999998,
+      "s_B": -0.3937509598722846,
+      "B_spread": 0.672441457844728,
+      "pass": true
+    },
+    "CONST": {
+      "token": "L1-NO-SCALING",
+      "expect": "L1-NO-SCALING",
+      "p_fit": 4.300215455987979e-16,
+      "s_B": 1.3761098545137298,
+      "B_spread": 2.437427764939436,
+      "pass": true
+    },
+    "STEEP_2.5": {
+      "token": "L1-SCALING-WRONG-LAW",
+      "expect": "L1-SCALING-WRONG-LAW",
+      "p_fit": -2.499999999999999,
+      "s_B": -0.8554628494659274,
+      "B_spread": 1.474805387619173,
+      "pass": true
+    },
+    "pass": true
+  },
+  "smoke4b_mc_calibration": {
+    "rates": {
+      "0.06": {
+        "DERIVED_drift": {
+          "L1-SCALING-CONFIRMED": 1.0
+        },
+        "PURE_1_L2": {
+          "L1-SCALING-WRONG-LAW": 1.0
+        },
+        "CONST": {
+          "L1-NO-SCALING": 1.0
+        }
+      },
+      "0.12": {
+        "DERIVED_drift": {
+          "L1-SCALING-CONFIRMED": 0.98,
+          "L1-SCALING-WRONG-LAW": 0.02
+        },
+        "PURE_1_L2": {
+          "L1-SCALING-WRONG-LAW": 0.9895,
+          "L1-SCALING-CONFIRMED": 0.0105
+        },
+        "CONST": {
+          "L1-NO-SCALING": 1.0
+        }
+      }
+    },
+    "pass": true
+  },
+  "smoke5_gate": {
+    "committed": false,
+    "why": "docs/L1_STIFFNESS_SCALING_PREREG_2026-07-07.md is not git-tracked (commit it BEFORE launch)"
+  },
+  "runtime_projection": {
+    "sec_per_step_L32": 4.9291054407755536e-05,
+    "projected_total_sec": 164.9709977209568,
+    "projected_total_min": 2.7495166286826134,
+    "ladder": [
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "seeds": 5
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 4.4
+}
