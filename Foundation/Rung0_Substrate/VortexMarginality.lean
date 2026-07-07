@@ -374,6 +374,108 @@ theorem vortex_energy_minimizing {a R K : ℝ} (ha : 0 < a) (haR : a < R) (hK : 
   refine ⟨henergy, ?_⟩
   rw [henergy]; linarith [hnonneg]
 
+/-! ### THE CONTINUUM LIMIT — the log-slope is EXACTLY `πK`; the lattice tail is ADDITIVE
+    (kernel; item-3 residual, `docs/CONTINUUM_LIMIT_RIGOR_2026-07-07.md`).
+
+    `vortex_energy_coefficient` / `vortex_energy_minimizing` establish the FORM
+    `E = πK·log(R/a)` in the continuum, within the rotationally-symmetric ansatz. The
+    CARRIED residual is the CONTINUUM LIMIT: on the lattice the discrete-harmonic profile
+    is `1/r + O((a/r)²)` (not exact `1/r`), and the coarse-graining
+    `−Σ K cos(Δθ) → (K_cont/2)∫|∇θ|²` dresses the stiffness by higher-`k` dispersion. The
+    physical question: do these corrections touch the LOG COEFFICIENT (a MULTIPLICATIVE
+    `πK → πK·(1+ε)`) or only the CORE CONSTANT (an ADDITIVE `C(R)`)?
+
+    These two lemmas are the KERNELIZABLE core of the answer — **ADDITIVE, not multiplicative**.
+    They isolate the pure real-analysis fact that a BOUNDED / CONVERGENT additive correction
+    `C(R)` to a `πK·log`-leading energy CANNOT masquerade as a change in the log coefficient:
+    its contribution to any windowed log-slope is `1/log(window)`-suppressed
+    (`vortex_log_slope_pinned`), and if the tail is convergent to `C_∞` with a decaying bound,
+    the octave slope converges to `πK` at the tail rate (`vortex_octave_slope_tail`). A genuine
+    coefficient change `πK → πK'` would instead give slope `→ πK'` with NO suppression.
+
+    The physics INPUT — that the vortex energy HAS this decomposition with a bounded / decaying
+    additive tail — is DERIVED + NUMERIC (the winding fixes the LEADING `1/r` coefficient EXACTLY
+    via `vortex_azimuthal_gradient`, so every lattice correction is strictly subleading and
+    integrable; NUMERIC: `experiments/ep_kuramoto/continuum_limit_tail.py` measures, on the real
+    diamond cross-section, the reduced log-slope `→ π` with an octave-excess tail `∼ R^{−q}`,
+    `q ≈ 1` — the counting-cutoff boundary layer — while the log COEFFICIENT is UNIVERSAL across
+    square/honeycomb/triangular and the additive CONSTANT is lattice-dependent; a synthetic
+    multiplicative control FAILS every additive signature). The lemmas supply the LOGICAL step
+    "additive ⟹ coefficient exact"; the doc supplies "the corrections ARE additive". Neither
+    lemma assumes `2/π` or the value of `π·K` — `K` is a free real. `2/π` stays IMPORTED. -/
+
+/-- **THE LOG-SLOPE IS PINNED BY THE LEADING TERM** (kernel; item-3). If the vortex energy
+decomposes as `E(R) = πK·log(R/a) + C(R)` with the correction `C` BOUNDED (`|C x| ≤ B` for all
+`x`), then any windowed log-slope `[E R₂ − E R₁]/log(R₂/R₁)` (over `a < R₁ < R₂`) equals `πK` up
+to an error `≤ 2B/log(R₂/R₁)`. A BOUNDED additive core correction is therefore `1/log(window)`-
+suppressed in every log-slope measurement — it CANNOT renormalize the log coefficient (which stays
+EXACTLY `πK`). This is "additive, not multiplicative": a real coefficient change would survive with
+no `1/log` suppression. `K` free (no `2/π` assumed). -/
+theorem vortex_log_slope_pinned {a K B R₁ R₂ : ℝ}
+    (C E : ℝ → ℝ)
+    (hE : ∀ x, E x = π * K * Real.log (x / a) + C x)
+    (hB : ∀ x, |C x| ≤ B)
+    (ha : 0 < a) (h1 : a < R₁) (h12 : R₁ < R₂) :
+    |(E R₂ - E R₁) / Real.log (R₂ / R₁) - π * K| ≤ 2 * B / Real.log (R₂ / R₁) := by
+  have hR₁ : 0 < R₁ := ha.trans h1
+  have hR₂ : 0 < R₂ := hR₁.trans h12
+  have hlog : 0 < Real.log (R₂ / R₁) := Real.log_pos ((one_lt_div hR₁).mpr h12)
+  -- log(R₂/a) − log(R₁/a) = log(R₂/R₁)
+  have hlogdiff : Real.log (R₂ / a) - Real.log (R₁ / a) = Real.log (R₂ / R₁) := by
+    rw [Real.log_div hR₂.ne' ha.ne', Real.log_div hR₁.ne' ha.ne',
+        Real.log_div hR₂.ne' hR₁.ne']
+    ring
+  -- E R₂ − E R₁ = πK·log(R₂/R₁) + (C R₂ − C R₁)
+  have hnum : E R₂ - E R₁ = π * K * Real.log (R₂ / R₁) + (C R₂ - C R₁) := by
+    rw [hE R₂, hE R₁, ← hlogdiff]; ring
+  -- the slope minus πK collapses to (C R₂ − C R₁)/log(R₂/R₁)
+  have hslope : (E R₂ - E R₁) / Real.log (R₂ / R₁) - π * K
+      = (C R₂ - C R₁) / Real.log (R₂ / R₁) := by
+    rw [hnum]; field_simp; ring
+  -- |C R₂ − C R₁| ≤ 2B by the triangle inequality
+  have hCB : |C R₂ - C R₁| ≤ 2 * B := by
+    have e1 := abs_le.mp (hB R₂)
+    have e2 := abs_le.mp (hB R₁)
+    rw [abs_le]
+    constructor <;> linarith [e1.1, e1.2, e2.1, e2.2]
+  rw [hslope, abs_div, abs_of_pos hlog]
+  exact div_le_div_of_nonneg_right hCB hlog.le
+
+/-- **THE OCTAVE SLOPE CONVERGES TO `πK` AT THE TAIL RATE** (kernel; item-3). If
+`E(R) = πK·log(R/a) + C(R)` and the correction `C` is CONVERGENT to `C_∞` with tail bounds
+`|C R − C_∞| ≤ t₁` and `|C (2R) − C_∞| ≤ t₂` at the two octave scales, then the octave log-slope
+`[E(2R) − E R]/log 2` equals `πK` up to `(t₁ + t₂)/log 2`. So a DECAYING additive tail
+(`t₁, t₂ → 0`, e.g. the NUMERIC `t ∼ (a/R)^q`, `q ≈ 1`) drives the octave slope `→ πK` at the tail
+rate — the continuum limit converges to the EXACT `πK`, with the lattice correction living entirely
+in the vanishing additive tail. `K` free (no `2/π` assumed). -/
+theorem vortex_octave_slope_tail {a K Cinf R t₁ t₂ : ℝ}
+    (C E : ℝ → ℝ)
+    (hE : ∀ x, E x = π * K * Real.log (x / a) + C x)
+    (ha : 0 < a) (hR : a < R)
+    (h1 : |C R - Cinf| ≤ t₁) (h2 : |C (2 * R) - Cinf| ≤ t₂) :
+    |(E (2 * R) - E R) / Real.log 2 - π * K| ≤ (t₁ + t₂) / Real.log 2 := by
+  have hR0 : 0 < R := ha.trans hR
+  have h2R : 0 < 2 * R := by positivity
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  -- log(2R/a) − log(R/a) = log 2
+  have hlogdiff : Real.log (2 * R / a) - Real.log (R / a) = Real.log 2 := by
+    rw [Real.log_div h2R.ne' ha.ne', Real.log_div hR0.ne' ha.ne',
+        Real.log_mul (two_ne_zero) hR0.ne']
+    ring
+  have hnum : E (2 * R) - E R = π * K * Real.log 2 + (C (2 * R) - C R) := by
+    rw [hE (2 * R), hE R, ← hlogdiff]; ring
+  have hslope : (E (2 * R) - E R) / Real.log 2 - π * K
+      = (C (2 * R) - C R) / Real.log 2 := by
+    rw [hnum]; field_simp; ring
+  -- |C(2R) − C R| ≤ |C(2R) − C_∞| + |C R − C_∞| ≤ t₂ + t₁
+  have hCB : |C (2 * R) - C R| ≤ t₁ + t₂ := by
+    have e1 := abs_le.mp h1
+    have e2 := abs_le.mp h2
+    rw [abs_le]
+    constructor <;> linarith [e1.1, e1.2, e2.1, e2.2]
+  rw [hslope, abs_div, abs_of_pos hlog2]
+  exact div_le_div_of_nonneg_right hCB hlog2.le
+
 /-! ### Node records (vortex marginality + composed Edge Law + QLRO amplitude; Rung 0) -/
 
 /-- THE MARGINALITY LEMMA node — role: universal-jump condition; [H-STIFF] not proven here. -/
@@ -429,5 +531,17 @@ def node_vortex_energy_minimizing : NodeMeta :=
   { decl := ``vortex_energy_minimizing, rung := 0, kind := .proven,
     title := "vortex profile energy-selected (T-3): among rotationally-symmetric unit-winding profiles (azimuthal 1/r + radial gradient s), E[s]=(K/2)∫(1/r²+s²)(2πr)dr = πK·log(R/a) + (K/2)∫s²(2πr)dr ≥ πK·log(R/a), the excess a MANIFESTLY NONNEGATIVE radial-gradient energy (azimuthal⊥radial ⇒ NO cross term, the Pythagorean split), minimum at s≡0 i.e. |∇θ|=1/r — UPGRADES the 1/r profile from the ASSUMED input of vortex_energy_coefficient to the energy-MINIMIZER (PSD graph Laplacian: any radial deviation only ADDS energy); rides vortex_energy_coefficient; CARRIED residual = the 2D→rotationally-symmetric reduction (cross term ≈0 NUMERIC) + the exact-1/r-vs-discrete-harmonic continuum limit (O((a/r)²) NUMERIC); 2/π stays IMPORTED",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-759; foundation/docs/VORTEX_ENERGY_FROM_PRIMITIVES_2026-07-07.md; NUMERIC foundation/experiments/ep_kuramoto/vortex_profile_from_energy.py (minimises H=−K∑cos(Δθ): minimiser discrete-harmonic (Lθ)→8e-7, |∇θ|→1/r to 0.1%, slope→π)" }
+
+/-- THE LOG-SLOPE PINNED node — a bounded additive tail is 1/log(window)-suppressed (item-3). -/
+def node_vortex_log_slope_pinned : NodeMeta :=
+  { decl := ``vortex_log_slope_pinned, rung := 0, kind := .proven,
+    title := "continuum-limit log-slope pinned (item-3): if E(R)=πK·log(R/a)+C(R) with |C|≤B BOUNDED, then any windowed log-slope [E R₂−E R₁]/log(R₂/R₁) equals πK up to ≤2B/log(R₂/R₁) — a BOUNDED additive core correction is 1/log(window)-SUPPRESSED and CANNOT renormalize the log coefficient (which stays EXACTLY πK): ADDITIVE, not multiplicative (a real coeff change πK→πK' would survive with no 1/log suppression); K free, no 2/π assumed; the physics input (E has this decomposition, C bounded) is DERIVED+NUMERIC (winding fixes leading 1/r exactly ⇒ corrections subleading; continuum_limit_tail.py)",
+    paper := "foundation/docs/CONTINUUM_LIMIT_RIGOR_2026-07-07.md §Lean; NUMERIC foundation/experiments/ep_kuramoto/continuum_limit_tail.py (reduced log-slope→π universal across square/honeycomb/triangular, additive constant lattice-dependent, synthetic-multiplicative control fails); rides vortex_energy_coefficient (the leading form)" }
+
+/-- THE OCTAVE-SLOPE TAIL node — a convergent tail drives the octave slope to πK at the tail rate (item-3). -/
+def node_vortex_octave_slope_tail : NodeMeta :=
+  { decl := ``vortex_octave_slope_tail, rung := 0, kind := .proven,
+    title := "continuum-limit octave slope → πK (item-3): if E(R)=πK·log(R/a)+C(R) with C CONVERGENT to C_∞ (|C R−C_∞|≤t₁, |C 2R−C_∞|≤t₂), then the octave slope [E 2R−E R]/log2 equals πK up to (t₁+t₂)/log2 — a DECAYING additive tail (t→0, NUMERIC t∼(a/R)^q, q≈1 counting-cutoff boundary layer) drives the octave slope to the EXACT πK at the tail rate, the lattice correction living entirely in the vanishing additive tail; K free, no 2/π assumed",
+    paper := "foundation/docs/CONTINUUM_LIMIT_RIGOR_2026-07-07.md §Lean; NUMERIC foundation/experiments/ep_kuramoto/continuum_limit_tail.py (octave-excess eps(R)=s(R)−π ∼ R^−q, q≈1>0 additive, bounded away from the multiplicative q=0)" }
 
 end Foundation.Rung0
