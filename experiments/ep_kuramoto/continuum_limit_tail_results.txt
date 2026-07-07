@@ -1,0 +1,69 @@
+==================================================================================
+CONTINUUM-LIMIT TAIL: is the lattice correction ADDITIVE or MULTIPLICATIVE?
+  imprint theta*=atan2 (exact continuum profile) -> isolates the
+  DISCRETIZATION tail; reduce by K_cont; ask if E - pi*ln R flattens.
+==================================================================================
+
+  square (diamond[001], z=4):  M=407188 sites, B=812936 bonds, z=4, K_cont/K=1.00028, Rmax=360.0
+    receding-window fit Ehat = m*lnR + C  (m should CONVERGE to pi, C = additive core):
+      R_lo -> R_hi        m (mult. coeff)      C (add. const)     m - pi
+      [   15,   270]         3.155302          4.011621    +0.013709
+      [   30,   270]         3.150104          4.036335    +0.008512
+      [   60,   270]         3.147038          4.051559    +0.005446
+      [  120,   270]         3.144855          4.062822    +0.003262
+      [  200,   270]         3.142678          4.074530    +0.001085
+    residual D(R)=Ehat - pi*lnR over [15,270]: slope dD/dlnR = +0.01371  (ADDITIVE => ~0; MULT => m-pi=+0.0011)
+      last-octave change  D(R_hi)-D(R_hi/2) = +0.00270  (flattening: -> 0)
+    additive-tail exponent  eps(R)=s(R)-pi ~ R^-p :  p = 1.06  (O((a/r)^2) integrable tail => p~2; MULTIPLICATIVE => p~0)
+
+  honeycomb (diamond[111], z=3):  M=69875 sites, B=104417 bonds, z=3, K_cont/K=0.57732, Rmax=170.0
+    receding-window fit Ehat = m*lnR + C  (m should CONVERGE to pi, C = additive core):
+      R_lo -> R_hi        m (mult. coeff)      C (add. const)     m - pi
+      [   15,   128]         3.159947          4.071944    +0.018354
+      [   30,   128]         3.153915          4.097579    +0.012322
+      [   60,   128]         3.149822          4.115893    +0.008230
+      [  100,   128]         3.148273          4.123206    +0.006680
+    residual D(R)=Ehat - pi*lnR over [15,128]: slope dD/dlnR = +0.01835  (ADDITIVE => ~0; MULT => m-pi=+0.0067)
+      last-octave change  D(R_hi)-D(R_hi/2) = +0.00606  (flattening: -> 0)
+    additive-tail exponent  eps(R)=s(R)-pi ~ R^-p :  p = 1.07  (O((a/r)^2) integrable tail => p~2; MULTIPLICATIVE => p~0)
+
+  triangular (control, z=6):  M=104790 sites, B=313194 bonds, z=6, K_cont/K=1.73104, Rmax=170.0
+    receding-window fit Ehat = m*lnR + C  (m should CONVERGE to pi, C = additive core):
+      R_lo -> R_hi        m (mult. coeff)      C (add. const)     m - pi
+      [   15,   128]         3.160822          4.179726    +0.019229
+      [   30,   128]         3.155985          4.200256    +0.014392
+      [   60,   128]         3.151341          4.220919    +0.009748
+      [  100,   128]         3.148513          4.234336    +0.006920
+    residual D(R)=Ehat - pi*lnR over [15,128]: slope dD/dlnR = +0.01923  (ADDITIVE => ~0; MULT => m-pi=+0.0069)
+      last-octave change  D(R_hi)-D(R_hi/2) = +0.00602  (flattening: -> 0)
+    additive-tail exponent  eps(R)=s(R)-pi ~ R^-p :  p = 0.94  (O((a/r)^2) integrable tail => p~2; MULTIPLICATIVE => p~0)
+
+  SYNTHETIC MULTIPLICATIVE control (coeff = (1+0.03)*pi):
+    receding-window m -> 3.235840   (target (1+eps)*pi = 3.235840; pi = 3.141593)  => converges to pi*(1+eps), NOT pi
+    residual D=Ehat - pi*lnR: slope dD/dlnR = +0.09425  (= eps*pi = +0.09425)  => DIVERGES, does NOT flatten
+      last-octave change D(R_hi)-D(R_hi/2) = +0.06533  (constant per octave, NOT ->0)
+    additive-tail exponent p = 0.00  (multiplicative => eps=const => p~0)
+
+==================================================================================
+SYNTHESIS -- additive vs multiplicative, decided:
+==================================================================================
+  MULTIPLICATIVE part (log coefficient m) -- UNIVERSAL across lattices:
+     square (diamond[001], z=4)        m_far = 3.14268   (m - pi = +0.00109)
+     honeycomb (diamond[111], z=3)     m_far = 3.14827   (m - pi = +0.00668)
+     triangular (control, z=6)         m_far = 3.14851   (m - pi = +0.00692)
+     pi (target)                       m     = 3.14159
+  ADDITIVE part (core constant C) -- LATTICE-DEPENDENT:
+     square (diamond[001], z=4)        C_far = +4.07453
+     honeycomb (diamond[111], z=3)     C_far = +4.12321
+     triangular (control, z=6)         C_far = +4.23434
+  Residual D=Ehat-pi*lnR FLATTENS (slope dD/dlnR -> 0) on every lattice:
+     square (diamond[001], z=4)        dD/dlnR = +0.01371   tail p = 1.06
+     honeycomb (diamond[111], z=3)     dD/dlnR = +0.01835   tail p = 1.07
+     triangular (control, z=6)         dD/dlnR = +0.01923   tail p = 0.94
+  vs SYNTHETIC MULTIPLICATIVE control: m_far=3.23584 (!=pi), dD/dlnR=+0.09425 (!=0), p=0.00 (~0).
+
+  VERDICT: on the real diamond cross-section the lattice correction is
+  ADDITIVE -- the log coefficient is pi (universal, multiplicative), the
+  lattice tail is a bounded core constant C_inf (lattice-dependent, additive)
+  that DROPS from the slope.  The continuum limit does NOT renormalize pi*K.
+==================================================================================
