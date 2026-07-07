@@ -1,0 +1,69 @@
+{
+  "mode": "smoke",
+  "smoke1_machinery_real": {
+    "real_imports": true,
+    "vm_exact": true,
+    "loop_moved": true,
+    "c_beta1": 0.4414495273504725,
+    "c_beta2": 0.6932111650996984,
+    "lo_beta_final": 1.759076953590757,
+    "hi_beta_final": 2.517214411756346,
+    "pass": true
+  },
+  "smoke2_grep_guard": {
+    "clean_path": {
+      "a9_noise_homeostat_agnostic": [],
+      "a9_noise_homeostat_scrambled": [],
+      "clr_ascent": [],
+      "run_coupled_loop": [],
+      "fast_plm_measure_c": []
+    },
+    "planted_path": {
+      "_planted_tau_star": [
+        {
+          "pattern": "R0_scalar\\s*\\(\\s*2\\b",
+          "match": "R0_scalar ( 2"
+        },
+        {
+          "pattern": "tau_?star",
+          "match": "tau_star"
+        }
+      ],
+      "a9_noise_homeostat_planted": [
+        {
+          "pattern": "tau_?star",
+          "match": "tau_star"
+        },
+        {
+          "pattern": "tau_?star",
+          "match": "tau_star"
+        },
+        {
+          "pattern": "tau_?star",
+          "match": "tau_star"
+        }
+      ]
+    },
+    "clean_ok": true,
+    "planted_trips": true,
+    "passed": true
+  },
+  "smoke3_adjudicator": {
+    "to_2pi": "ATTRACTOR-AT-2/\u03c0",
+    "to_value": "ATTRACTOR-ELSEWHERE",
+    "to_init": "NO-ATTRACTOR",
+    "random": "NO-ATTRACTOR",
+    "tokens_ok": true,
+    "both_way_reachable": true,
+    "at_detail": "\u03b2*=0.6370 (|\u0394|=0.0003 \u2264 0.03); init-independent (spread=0.006); basin BOTH-SIDES (below&above 2/\u03c0 both reach it) \u21d2 EMERGENT"
+  },
+  "smoke4_arms": {
+    "plm_agnostic": 1.7443305991741558,
+    "plm_scrambled2": 1.821806874270356,
+    "plm_planted": 1.9835185660961308,
+    "lattice_agnostic": 0.711380994475724,
+    "pass": true
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 0.7
+}
