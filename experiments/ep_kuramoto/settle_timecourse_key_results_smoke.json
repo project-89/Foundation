@@ -1,0 +1,463 @@
+{
+  "mode": "smoke",
+  "scale": {
+    "L_INT": 6,
+    "N_SETTLE": 30,
+    "FP_BINS": 32,
+    "K_CRIT": 0.9,
+    "R_BINDINGS": 8,
+    "sigma_in": 0.3
+  },
+  "design": "CONTROLLED SWAP: reuse flash_routing.ca3_retrieve + task/A0/dissociation + the dg_key_encoder harness VERBATIM; change ONLY the settle DEPTH (and family FP/RAW) at which the reservoir key is read.  Two fixed lines: FP full-settle DG floor + ID-ceiling; RAW-DRIVE info-present anchor.",
+  "depths": [
+    0,
+    2,
+    4,
+    8,
+    15,
+    30
+  ],
+  "families": [
+    "FP",
+    "RAW"
+  ],
+  "chance": 0.125,
+  "s1_content_addressed": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.13133333333333333,
+      "global_prior": 0.13133333333333333,
+      "chance": 0.125,
+      "n": 3000
+    },
+    "memory_only": {
+      "acc_esn_ridge": 0.16,
+      "acc_ewma_ridge_best": 0.12833333333333333,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "pass": true
+  },
+  "reference_lines": {
+    "raw_fp_floor": {
+      "acc": 0.18333333333333332,
+      "dprime": 1.7444196223569035,
+      "frac_margin_pos": 0.18333333333333332
+    },
+    "id_ceiling": {
+      "acc": 1.0
+    }
+  },
+  "s3_wrapper_faithfulness": {
+    "wrapped_fp_full_acc": 0.18333333333333332,
+    "unwrapped_wire_acc": 0.18333333333333332,
+    "match": true
+  },
+  "anchor": {
+    "family": "DRIVE0",
+    "depth": 0,
+    "acc": 1.0,
+    "accd": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0
+    },
+    "frac_margin_pos": 1.0,
+    "margin_mean": 0.5481916052743476,
+    "dprime": 11.934771800959494,
+    "inter_key_sep_S": 0.9931380511619402,
+    "intra_key_noise_Nz": 0.0832138282763058,
+    "collisions_exist": false,
+    "decay": 0.0,
+    "interaction": 1.0,
+    "mem_ctrl_acc": 0.0,
+    "sigma_scan_acc": {
+      "0.3": 1.0,
+      "0.6": 0.8916666666666667,
+      "1.0": 0.5
+    }
+  },
+  "s4_grid": {
+    "FP": {
+      "0": {
+        "family": "FP",
+        "depth": 0,
+        "acc": 0.0,
+        "accd": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.0,
+        "margin_mean": -0.06666663047606113,
+        "dprime": 0.9945077724555292,
+        "inter_key_sep_S": 0.009275286101428993,
+        "intra_key_noise_Nz": 0.009326509413322609,
+        "collisions_exist": true,
+        "decay": 0.0,
+        "interaction": 0.0,
+        "mem_ctrl_acc": 0.0
+      },
+      "2": {
+        "family": "FP",
+        "depth": 2,
+        "acc": 0.0,
+        "accd": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.0,
+        "margin_mean": -0.06621134641239339,
+        "dprime": 1.113239936614068,
+        "inter_key_sep_S": 0.009376378915893387,
+        "intra_key_noise_Nz": 0.008422603795918202,
+        "collisions_exist": true,
+        "decay": 0.0,
+        "interaction": 0.0,
+        "mem_ctrl_acc": 0.0
+      },
+      "4": {
+        "family": "FP",
+        "depth": 4,
+        "acc": 0.03333333333333333,
+        "accd": {
+          "1": 0.08,
+          "2": 0.1111111111111111,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.03333333333333333,
+        "margin_mean": -0.06554107980430066,
+        "dprime": 1.2675263148462665,
+        "inter_key_sep_S": 0.008991245418013709,
+        "intra_key_noise_Nz": 0.007093537477448129,
+        "collisions_exist": true,
+        "decay": 0.08,
+        "interaction": 0.03333333333333333,
+        "mem_ctrl_acc": 0.0
+      },
+      "8": {
+        "family": "FP",
+        "depth": 8,
+        "acc": 0.058333333333333334,
+        "accd": {
+          "1": 0.24,
+          "2": 0.05555555555555555,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.058333333333333334,
+        "margin_mean": -0.060789978870498064,
+        "dprime": 1.3542208839608791,
+        "inter_key_sep_S": 0.008265891684676029,
+        "intra_key_noise_Nz": 0.0061037987100742526,
+        "collisions_exist": true,
+        "decay": 0.24,
+        "interaction": 0.058333333333333334,
+        "mem_ctrl_acc": 0.0
+      },
+      "15": {
+        "family": "FP",
+        "depth": 15,
+        "acc": 0.08333333333333333,
+        "accd": {
+          "1": 0.36,
+          "2": 0.05555555555555555,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.08333333333333333,
+        "margin_mean": -0.05103481510372325,
+        "dprime": 1.3860971508442095,
+        "inter_key_sep_S": 0.007457989815102868,
+        "intra_key_noise_Nz": 0.0053805678848416515,
+        "collisions_exist": true,
+        "decay": 0.36,
+        "interaction": 0.06666666666666667,
+        "mem_ctrl_acc": 0.016666666666666666
+      },
+      "30": {
+        "family": "FP",
+        "depth": 30,
+        "acc": 0.15,
+        "accd": {
+          "1": 0.36,
+          "2": 0.2222222222222222,
+          "3": 0.16666666666666666,
+          "4": 0.06666666666666667,
+          "5": 0.037037037037037035,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.15,
+        "margin_mean": -0.03200914846933458,
+        "dprime": 1.1377353858133379,
+        "inter_key_sep_S": 0.0065636652769757095,
+        "intra_key_noise_Nz": 0.005769061381775968,
+        "collisions_exist": true,
+        "decay": 0.36,
+        "interaction": 0.13333333333333333,
+        "mem_ctrl_acc": 0.016666666666666666
+      }
+    },
+    "RAW": {
+      "0": {
+        "family": "RAW",
+        "depth": 0,
+        "acc": 0.0,
+        "accd": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.0,
+        "margin_mean": -0.2944767816788293,
+        "dprime": 0.9193043896359215,
+        "inter_key_sep_S": 0.3414526490980197,
+        "intra_key_noise_Nz": 0.37142501759754193,
+        "collisions_exist": true,
+        "decay": 0.0,
+        "interaction": 0.0,
+        "mem_ctrl_acc": 0.0
+      },
+      "2": {
+        "family": "RAW",
+        "depth": 2,
+        "acc": 0.0,
+        "accd": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.0,
+        "margin_mean": -0.27743776056064534,
+        "dprime": 0.9200088446270659,
+        "inter_key_sep_S": 0.32739620829961813,
+        "intra_key_noise_Nz": 0.3558620226442836,
+        "collisions_exist": true,
+        "decay": 0.0,
+        "interaction": 0.0,
+        "mem_ctrl_acc": 0.0
+      },
+      "4": {
+        "family": "RAW",
+        "depth": 4,
+        "acc": 0.0,
+        "accd": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.0,
+        "margin_mean": -0.26324997744220563,
+        "dprime": 0.9214386504202631,
+        "inter_key_sep_S": 0.31721680139564334,
+        "intra_key_noise_Nz": 0.3442625303930571,
+        "collisions_exist": true,
+        "decay": 0.0,
+        "interaction": 0.0,
+        "mem_ctrl_acc": 0.0
+      },
+      "8": {
+        "family": "RAW",
+        "depth": 8,
+        "acc": 0.0,
+        "accd": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.0,
+        "margin_mean": -0.24031698930652745,
+        "dprime": 0.9242149342590913,
+        "inter_key_sep_S": 0.3022857451190192,
+        "intra_key_noise_Nz": 0.3270729934280389,
+        "collisions_exist": true,
+        "decay": 0.0,
+        "interaction": 0.0,
+        "mem_ctrl_acc": 0.0
+      },
+      "15": {
+        "family": "RAW",
+        "depth": 15,
+        "acc": 0.06666666666666667,
+        "accd": {
+          "1": 0.24,
+          "2": 0.1111111111111111,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.06666666666666667,
+        "margin_mean": -0.20980446665767627,
+        "dprime": 0.9277018423612448,
+        "inter_key_sep_S": 0.2827024231951567,
+        "intra_key_noise_Nz": 0.30473414009355076,
+        "collisions_exist": true,
+        "decay": 0.24,
+        "interaction": 0.06666666666666667,
+        "mem_ctrl_acc": 0.0
+      },
+      "30": {
+        "family": "RAW",
+        "depth": 30,
+        "acc": 0.18333333333333332,
+        "accd": {
+          "1": 0.72,
+          "2": 0.2222222222222222,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        },
+        "frac_margin_pos": 0.18333333333333332,
+        "margin_mean": -0.16290502407684795,
+        "dprime": 0.9355696006989773,
+        "inter_key_sep_S": 0.24917817426787062,
+        "intra_key_noise_Nz": 0.26633846811793166,
+        "collisions_exist": true,
+        "decay": 0.72,
+        "interaction": 0.18333333333333332,
+        "mem_ctrl_acc": 0.0
+      }
+    }
+  },
+  "s2_anti_triviality_guard": {
+    "structural": true,
+    "nz_all_depths": true,
+    "nz_d0": true,
+    "collisions": true,
+    "anchor_nz": true,
+    "fp_not_onehot": true,
+    "per_family_d0": {
+      "FP": {
+        "passed": true,
+        "fp_not_onehot_id": true,
+        "fp_dim": 32
+      },
+      "RAW": {
+        "passed": true,
+        "fp_not_onehot_id": true,
+        "fp_dim": 84
+      }
+    },
+    "pass": true
+  },
+  "arms": {
+    "fixedk": {
+      "best_structured": 0.15,
+      "best_family": "F3_fp",
+      "acc": {
+        "F2_field": 0.125,
+        "F3_fp": 0.15,
+        "F4_wind": 0.15,
+        "F5_fied": 0.14166666666666666,
+        "Fall": 0.10833333333333334
+      },
+      "accd_best": {
+        "1": 0.16,
+        "2": 0.16666666666666666,
+        "3": 0.0,
+        "4": 0.2,
+        "5": 0.18518518518518517,
+        "6": 0.17647058823529413
+      }
+    },
+    "id_ceiling_live": true
+  },
+  "s5_adjudicator": {
+    "T1": "KEY-SURVIVES-UPSTREAM",
+    "T2": "SEPARABILITY-DECAYS-THROUGH-SETTLE",
+    "T3": "FINGERPRINT-INADEQUATE",
+    "T4": "INFO-ABSENT-EVEN-RAW",
+    "pass": true
+  },
+  "live_smoke_adjudication_NONVERDICT": {
+    "TOKEN": "MIXED",
+    "winner_family": "RAW",
+    "survives_upstream": {
+      "FP": [],
+      "RAW": []
+    },
+    "decays": {
+      "FP": {
+        "decays": false,
+        "drop": 0.2483617650308716
+      },
+      "RAW": {
+        "decays": false,
+        "drop": -0.007867758337732567
+      }
+    },
+    "raw_beats_fp_depths": [],
+    "anchor_routes": true,
+    "anchor_fails": false,
+    "raw_lifts_anywhere": false,
+    "raw_routes_anywhere": false,
+    "floor_dprime": 1.7444196223569035,
+    "floor_acc": 0.18333333333333332,
+    "anchor_acc": 1.0,
+    "anchor_dprime": 11.934771800959494,
+    "id_ceiling_acc": 1.0,
+    "fixedk_crit": 0.15,
+    "margins": {
+      "ABOVE_CHANCE": 0.1,
+      "ROUTE_LIFT": 0.1,
+      "DPRIME_MIN": 1.0,
+      "DPRIME_LIFT": 0.5,
+      "DECAY_MARGIN": 0.3,
+      "RAW_OVER_FP_DPRIME": 0.3,
+      "RAW_OVER_FP_ACC": 0.1,
+      "MEM_MATCHED_MARGIN": 0.225,
+      "sigma_in": 0.3
+    },
+    "ANTI_TRIVIALITY": "every key is a function of trajectory[d] (the STATE), never the id"
+  },
+  "runtime_projection": {
+    "sec_per_flash_context_run": 0.02462303638458252,
+    "verbatim_context_runs": 1728000,
+    "reference_context_runs": 108000,
+    "N_INT": 225,
+    "n_families": 2,
+    "n_depths": 8,
+    "projected_verbatim_hours": 12.557748556137085,
+    "projected_optimized_single_pass_hours": 1.4773821830749512,
+    "note": "VERBATIM re-settles each (family,depth) cell (headline, correctness-first).  The OPTIMIZED single-pass settles ONCE per context and reads ALL depths + BOTH families from the one recorded trajectory (ca3_retrieve still VERBATIM), ~n_depth\u00d7n_family cheaper \u2014 recommended for the actual verdict; identical numbers."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/SETTLE_TIMECOURSE_KEY_PREREG_2026-07-06.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/SETTLE_TIMECOURSE_KEY_PREREG_2026-07-06.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 15.5
+}
