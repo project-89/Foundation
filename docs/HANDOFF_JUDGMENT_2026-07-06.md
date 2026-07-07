@@ -127,14 +127,21 @@ These are the ideas I'd most regret losing. They're mine to the extent anything 
    on the single fact that space is 3-dimensional.** If z=4 closes, ask the real bottom-of-the-ladder
    question: *why three dimensions?*
 
-6. **The routing "untrained, not missing" hunch (unverified — my bet, going into the DG verdict).**
-   The Flash overlay *works* with clean keys (ID-ceiling 1.000); it fails on the substrate's raw
-   fingerprint (d′≈1.0, no separation). The likely fix is not a cleverer readout but a *learned*
-   pattern-separation encoder — the dentate gyrus isn't hand-wired, it's shaped by experience. If
-   the DG verdict comes back INFO-ABSENT (even the supervised upper bound can't separate), face the
-   limit squarely: it means the invariant key is not in the substrate state and the encoder needs
-   richer *input*, not a better map. Don't try a sixth mechanism on a hunch — that's the search that
-   corrupts the ledger.
+6. **Routing: the hunch was WRONG, and the failure relocated the problem (RESOLVED — verdict landed
+   `062cd39`).** My bet going in was "untrained, not missing" — that the DG encoder just needed
+   EP-learning. **Refuted.** The DG verdict came back `DG-FAILS-INFO-ABSENT`: even the *supervised*
+   upper bound (LEARNED-SEP, an LDA trained explicitly to separate) couldn't lift d′ above ~1.0 or
+   accuracy above chance, against an ID-ceiling of 1.000. The invariant key is not recoverable from
+   the settled *L1* fingerprint by any encoder. **But** — and this is the un-refuted lead, tiered as
+   a MEASURED lead not a rescue — WORLD_I (`reference_l0_manifold_world_i`) independently *measured*
+   the invariant meaning PRESENT in *L0's* coupling manifold (sep +0.092), discarded by the L0→L1
+   wire. The DG test's MANIFOLD family read an *L1* manifold, downstream of that wire — so keying on
+   *L0's* manifold position, upstream of the settle, is **still untested** and is the one measured
+   move left. Five routing negatives now converge: the substrate is a memory medium; a dedicated
+   overlay routes given clean keys (ID-ceiling 1.000, PROVEN); the clean key must be built on L0's
+   manifold *before* the settle, not extracted from L1 *after*. **This is the honest lesson: a hunch
+   died to a frozen token, and the ledger got sharper for it. If the L0-manifold key also fails, the
+   limit is real — report it, don't try a seventh mechanism.**
 
 7. **The analog substrate dissolves the compute wall, doesn't optimize it.** Every 2000-step settle,
    the critical slowing, the Fiedler deflation — all of it is the price of *simulating* physics that
