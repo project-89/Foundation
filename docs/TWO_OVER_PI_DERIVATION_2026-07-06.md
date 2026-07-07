@@ -42,14 +42,25 @@ form taken, not derived) · **HYPOTHESIS** (named open link).
 | THE UNITS | `K ≡ β = K/D`, `T→1` | LT-18 "noise IS inverse temperature" (`LT_1_20_REVIEW.md:7`) | **DERIVED (convention)** |
 | THE BALANCE (uniqueness) | `F=0 ⟺ K=2/π` | `vortex_marginality` (`VortexMarginality.lean:69`) | **KERNEL** |
 | THE DRESSING (which stiffness) | condition on the **renormalized** `K_R` | universal-jump role (`ALPHA_2PI_ROLE_AUDIT`); bare↔dressed = L1 | **HYPOTHESIS (L1 open)** |
-| THE SELECTION | `d=3 / z=4` (so `d_⊥ = 2`) | z=4 keystone (`KEYSTONE_Z4_PREREG_DRAFT`) | **HYPOTHESIS (keystone open)** |
+| ~~THE SELECTION~~ | ~~`d=3 / z=4` (so `d_⊥ = 2`)~~ | ~~z=4 keystone~~ | **RETRACTED — see correction below** |
 
-**Net.** The *coefficients* `π` and `2` are no longer bare imports: `π` is the angular integral (DERIVED,
-numerically universal), `2` is the codim-2 winding (KERNEL). What remains genuinely open is **not the value**
-`2/π` but **which object it is a condition on** (the bare-vs-renormalized stiffness, link L1) and **why the
-substrate is d=3** (the keystone). The single geometric fact the residual reduces to is **d=3 (⇔ z=4)** — the
-keystone's own PRIMARY target — so the "irreducible import" is, at most, one number the program is already
-attacking, not two.
+> **⚠ CORRECTION (2026-07-07, same-value/wrong-object catch #8 — surfaced by Michael).** The
+> "SELECTION" row above conflated two *different* objects that both equal 2 in d=3:
+> **(a) codim-2** = the transverse dimension of the U(1) winding = **2 in *every* d** (`CodimTwo.lean`:
+> *"codimension 2 — independent of d"*; `finrank_ℝ ℂ = 2`), the KERNEL-proven object that carries the
+> physics; and **(b) `d_⊥ = d−1`** = 2 *only* in d=3, a dimension-*dependent* reading. The discriminator
+> is **d=2**: 2D XY has the universal jump 2/π, and there codim-2 = 2 (correct) while d−1 = 1 (wrong). So
+> the load-bearing coefficient is **codim-2, dimension-INDEPENDENT** — 2/π does **NOT** reduce to d=3, and
+> does **NOT** depend on z=4. The two are SIBLINGS (both children of the U(1)-coherent substrate), not
+> parent/child; in α they enter as ORTHOGONAL inputs — `α = R₀(2/π)^z` with base `2/π` (coherence value)
+> and exponent `z=4` (coordination). The `d±1` register at d=3 (floor `d+1`, codim `2`) is a *convergence
+> of separate facts at our rung*, not a duality (the floor scales with d; codim does not).
+
+**Net (corrected).** The *coefficients* `π` and `2` are no longer bare imports: `π` is the angular integral
+(DERIVED, numerically universal), `2` is the codim-2 winding (KERNEL, dimension-independent). What remains
+genuinely open is **not the value** `2/π` and **not d=3/z=4**, but **which object `2/π` is a condition on** —
+the bare-vs-renormalized stiffness, **link L1 / [H-STIFF]**. That single open link, not the keystone, is
+what 2/π waits on. 2/π and z=4 close on independent tracks.
 
 ---
 
