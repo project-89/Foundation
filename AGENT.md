@@ -7,6 +7,14 @@ demand**, and the **discipline** that keeps this work honest. The discipline sec
 boilerplate: it encodes failures that have actually happened here, including in the session that
 wrote this file.*
 
+> **→ Before you start, read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md).**
+> It is the distilled *judgment* from the arc that got this program to backprop-free-learning-is-real:
+> the recurring traps (same-value/wrong-object ×7; pre-doomed rigs in both polarities), the synthesis
+> insights that live nowhere else (the medium is memory not a wire; learning-is-equilibrium /
+> computing-is-flow; the z=4 constraint-boundary reframe; 2/π→d=3), the prioritized roadmap, and how
+> to work with Michael. The facts are in `git log` + `STATE.md`; that letter is the part that doesn't
+> survive a context window.
+
 ---
 
 ## 0. The one thing to understand first

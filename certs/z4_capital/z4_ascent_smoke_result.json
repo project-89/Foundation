@@ -1,0 +1,182 @@
+{
+  "smoke_all_ok": true,
+  "results": {
+    "smoke1_runs_away": {
+      "ok": true,
+      "token": "RUNS-AWAY",
+      "seed_z_bar": 2.125,
+      "terminal_z_bar": 21.22222222222222,
+      "terminal_N": 36,
+      "terminal_chat": 4.454275723343499,
+      "n_ascent_steps": 40
+    },
+    "smoke1b_floors_only_runs_away": {
+      "ok": true,
+      "rows": [
+        {
+          "seed": 3,
+          "token": "RUNS-AWAY",
+          "seed_z": 2.4,
+          "term_z": 6.9,
+          "dir": "UP",
+          "mu_top": 0.0,
+          "phys_active": [
+            "4b_dirac_bipartite_floor"
+          ],
+          "rel_active": [],
+          "guard_fired": true
+        },
+        {
+          "seed": 5,
+          "token": "RUNS-AWAY",
+          "seed_z": 2.6,
+          "term_z": 6.4,
+          "dir": "DOWN",
+          "mu_top": 0.0,
+          "phys_active": [
+            "4b_dirac_bipartite_floor"
+          ],
+          "rel_active": [],
+          "guard_fired": true
+        },
+        {
+          "seed": 7,
+          "token": "RUNS-AWAY",
+          "seed_z": 2.3,
+          "term_z": 7.4,
+          "dir": "UP",
+          "mu_top": 0.0,
+          "phys_active": [
+            "4b_dirac_bipartite_floor"
+          ],
+          "rel_active": [],
+          "guard_fired": true
+        }
+      ]
+    },
+    "smoke2_unit_checks": {
+      "ok": true,
+      "4a": {
+        "rejects_sub_pi": true,
+        "accepts_above_pi": true,
+        "z_sparse": 1.5,
+        "z_dense": 4.0
+      },
+      "4b": {
+        "rejects_odd_cycle": true,
+        "seed_is_bipartite": true,
+        "rejects_below_dplus1": true
+      },
+      "4c": {
+        "ceiling_z": 3.9269908169872414,
+        "rejects_above_ceiling": true,
+        "accepts_below_ceiling": true,
+        "disabled_accepts_all": true,
+        "z_over": 4.916666666666667,
+        "z_under": 3.1666666666666665
+      },
+      "4d": {
+        "accepts_all_z_3456": true,
+        "rejects_only_degenerate": true,
+        "note": "4d is the confirmed NULL: c*>2 for all z>0 -> never rejects (r absorbs)"
+      },
+      "4a_restoration": {
+        "upward_through_basin_legal": true,
+        "downward_while_infeasible_illegal": true
+      }
+    },
+    "smoke3_ceiling_binds": {
+      "ok": true,
+      "token": "BINDS",
+      "terminal_z_bar": 5.0,
+      "terminal_direction": "UP",
+      "mu_top_terminal": 0.2976661061763123,
+      "relevant_active_terminal": [
+        "4c_edge_law_band_ceiling"
+      ],
+      "ceiling_z": 5.019837803835603,
+      "n_steps": 46
+    },
+    "smoke3b_budget_direction": {
+      "ok": true,
+      "budget": 35.01408748021698,
+      "E_seed": 55,
+      "token": "RUNS-AWAY",
+      "seed_z": 5.0,
+      "terminal_z": 6.363636363636363,
+      "terminal_direction": "UP",
+      "mu_top_terminal": 0.0,
+      "relevant_active_terminal": [],
+      "direction_first12": [
+        "UP",
+        "UP",
+        "DOWN",
+        "UP",
+        "DOWN",
+        "DOWN",
+        "UP",
+        "UP",
+        "UP",
+        "UP",
+        "UP",
+        "UP"
+      ]
+    },
+    "smoke4_no_four_grep": {
+      "ok": true,
+      "report": {
+        "Check4a_VarianceFloor": {
+          "has_digit_4": false,
+          "has_diamond": false,
+          "stripped_len": 331
+        },
+        "Check4b_DiracBipartite": {
+          "has_digit_4": false,
+          "has_diamond": false,
+          "stripped_len": 478
+        },
+        "Check4c_BandCeiling": {
+          "has_digit_4": false,
+          "has_diamond": false,
+          "stripped_len": 505
+        },
+        "Check4d_SCHAConsistency": {
+          "has_digit_4": false,
+          "has_diamond": false,
+          "stripped_len": 282
+        }
+      }
+    }
+  },
+  "runtime_projection": {
+    "one_seed_eval_secs": 1.725,
+    "per_objective_eval_secs_4seed": 6.901,
+    "per_ascent_step_secs": 55.2,
+    "per_run_secs_200steps": 11040.9,
+    "per_run_hours": 3.07,
+    "n_grid_configs_core": 18,
+    "n_grid_configs": 108,
+    "total_grid_hours": 331.23,
+    "note": "projection at N~216 srs tier-1, 20000 steps, 4 seeds, 8 proposals/step, 200 steps/run; grid = 3 seed-inits x 2 modes x 3 restarts x 2 budget-modes x 3 r_local (blockers 3+4 arms); tier-2 (N~512) is ~2.4x. Objective dominates; checks are microseconds. The locality arm can be a cheaper sub-sweep on the winning config rather than the full cross-product."
+  },
+  "frozen": {
+    "K_BKT": 0.6366197723675814,
+    "D_star": 3.1957280000000012,
+    "d": 3,
+    "objective": "Chat=I_phi*rho leg-1 static-K at D* (imported verbatim)"
+  },
+  "launch": {
+    "gated_on": "orchestrator gate commit (git-clean rig+prereg) + --confirm-verdict",
+    "verdict_command": "python3 z4_ascent_rig.py --verdict --confirm-verdict --out-dir verdict_ascent_run --seed-init srs,random-sparse --budget-mode static,conserve --mode annealed --restarts 2 --r-local 5 --enable-4c 3.19573 --n-steps 200 --n-propose 8 --obj-seeds 4 --obj-steps 20000  # 8 cells; the gate REFUSES until the rig+prereg are committed clean",
+    "verdict_command_full_grid_note": "the wider arms (--seed-init +ring, --mode greedy,annealed, --restarts 3, --r-local 3,5,8) are the locality/path-robustness superset; the gated launch runs the 8-cell core above",
+    "frozen_before_run": {
+      "objective": "Chat=I_phi*rho, leg-1 static K=K_BKT, noise=D*, 4 seeds (IMPORTED verbatim)",
+      "floors": "4a (z>=pi) + 4b (bipartite & z>=d+1) always active",
+      "ceiling_4c": "FROZEN-PENDING A1 (D_ref bulk-band normalization); DEFAULT DISABLED",
+      "budget_arm": "static (per-bond K=K_BKT) AND conserve (per-bond K=budget/E, budget=K_BKT*E_seed; sign(dChat/dz) MEASURED & logged per step -- if it flips DOWN the z=4 FLOORS become the live walls: the honest halt-at-4 channel, blocker 4)",
+      "locality_arm": "r_local in {3,5,8}: the halt-z is move-set-locality dependent, so a z=4 halt must be LOCALITY-STABLE across r_local to count as a selection (blocker 3; prereg AMENDMENT sec 7.5). A locality-unstable halt maps to AMBIGUOUS.",
+      "tokens": "BINDS (DIRECTION-RELEVANT wall: ceiling-if-UP / floor-if-DOWN) / RUNS-AWAY / AMBIGUOUS (both-way, pre-committed above; INCOHERENCE GUARD sec 7.5 enforced)"
+    },
+    "note": "This file does BUILD+SMOKE only. The --verdict path is present but must be fired by the orchestrator after A1 freezes D_ref (or explicitly with 4c DISABLED to bank the RUNS-AWAY null). Referee blockers 1-4 are fixed and smoke-validated; the gate is NOT open."
+  }
+}

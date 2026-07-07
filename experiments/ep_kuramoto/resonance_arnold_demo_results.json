@@ -1,0 +1,40 @@
+{
+  "params": {
+    "DT": 0.01,
+    "T_TOTAL": 400.0,
+    "PLV_LOCK": 0.95,
+    "FREQDIFF_LOCK": 0.01
+  },
+  "checks": {
+    "matched_locks": {
+      "locked": true,
+      "plv": 1.0,
+      "mean_freqdiff": 0.0
+    },
+    "inside_tongue_locks": {
+      "locked": true,
+      "plv": 1.0,
+      "phi_star_meas": 0.643501108792797,
+      "phi_star_pred": 0.6435011087932844
+    },
+    "outside_tongue_drifts": {
+      "locked": false,
+      "plv": 0.3483931519578296,
+      "drift_meas": 1.2516402036474257,
+      "adler_rate": 1.2489995996796799
+    },
+    "tongue_boundary": {
+      "last_locked_Dw": 1.0,
+      "first_drift_Dw": 1.05,
+      "Dw_c_meas": 1.025,
+      "two_K": 1.0,
+      "err": 0.02499999999999991
+    },
+    "resonance_routing": {
+      "plv_query_matched": 0.9933581588742366,
+      "plv_query_mismatched": 0.08603128104275096,
+      "routes_by_resonance": true
+    }
+  },
+  "ALL_PASS": true
+}
