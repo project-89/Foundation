@@ -1,0 +1,570 @@
+{
+  "mode": "smoke",
+  "scale": {
+    "L_INT": 6,
+    "N_SETTLE": 30,
+    "FP_BINS": 32,
+    "K_CRIT": 0.9,
+    "R_BINDINGS": 8,
+    "sigma_in": 0.3,
+    "STYLE_GAIN": 10.934355232701687,
+    "raw_code_dprime_pin": 0.941778562478044
+  },
+  "design": "CONTROLLED SWAP: reuse fr.ca3_retrieve + fr.eval_flash_arm + \u00a711 + st.settle_n_depth + dg.encode_manifold VERBATIM; change ONLY (i) the task (paraphrase IDENTITY\u00d7STYLE drive, s_query!=s_write) and (ii) the KEY SOURCE (RAWDRIVE vs MANIFOLD, on the L0 side). Three fixed lines: L1 floor, ID-ceiling, exact-match anchor; a VOID control.",
+  "key_sources": [
+    "RAWDRIVE",
+    "MANIFOLD"
+  ],
+  "key_primary": "MANIFOLD",
+  "depths": [
+    0,
+    2,
+    15,
+    30
+  ],
+  "ranks": [
+    "full",
+    8,
+    4
+  ],
+  "chance": 0.125,
+  "style_gain_calibration": {
+    "gain": 10.934355232701687,
+    "raw_code_dprime": 0.941778562478044,
+    "in_band": true,
+    "band": [
+      0.9,
+      1.1
+    ],
+    "calib_control_acc": 0.11833333333333333,
+    "calib_control_ceil": 0.165,
+    "control_gate": 0.225
+  },
+  "s1_content_addressed": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.13133333333333333,
+      "global_prior": 0.13133333333333333,
+      "chance": 0.125,
+      "n": 3000
+    },
+    "memory_only": {
+      "acc_esn_ridge": 0.16,
+      "acc_ewma_ridge_best": 0.12833333333333333,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "pass": true
+  },
+  "reference_lines": {
+    "l1_floor": {
+      "acc": 0.09375,
+      "dprime": 1.1930610844444725,
+      "frac_margin_pos": 0.09375
+    },
+    "id_ceiling": {
+      "acc": 1.0
+    }
+  },
+  "anchor": {
+    "source": "RAWDRIVE",
+    "depth": 0,
+    "rank_k": null,
+    "acc": 1.0,
+    "accd": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0
+    },
+    "frac_margin_pos": 1.0,
+    "dprime": 0.9960718385816818,
+    "inter_key_sep_S": 0.9449269610832511,
+    "intra_key_noise_Nz": 0.9486534248661659,
+    "collisions_exist": true,
+    "decay": 0.0,
+    "interaction": null,
+    "mem_ctrl_acc": null,
+    "headline": true
+  },
+  "exact_match_control": {
+    "acc": 0.09375,
+    "n": 96
+  },
+  "s2_anti_triviality_guard": {
+    "structural": true,
+    "s_query_ne_s_write": true,
+    "control_fails": true,
+    "anti_rig_disjoint": {
+      "code_seed": 606061,
+      "reservoir_seeds": [
+        101,
+        102,
+        103
+      ],
+      "measurement_seeds": [
+        707,
+        84001,
+        84002
+      ],
+      "rc_code_seed": 89,
+      "disjoint": true
+    },
+    "per_source": {
+      "RAWDRIVE": {
+        "passed": true,
+        "Nz": 0.8879759787922691,
+        "collisions": true,
+        "not_onehot": true,
+        "fp_dim": 12,
+        "structural": true
+      },
+      "MANIFOLD": {
+        "passed": true,
+        "Nz": 0.776165914493886,
+        "collisions": true,
+        "not_onehot": true,
+        "fp_dim": 8,
+        "structural": true
+      }
+    },
+    "fp_not_onehot": true,
+    "pass": true
+  },
+  "s3_reference_lines": {
+    "id_ceiling_live": true,
+    "anchor_routes": true,
+    "control_fails": true,
+    "pass": true
+  },
+  "manifold_is_drive_fn": true,
+  "s4_cross_context_grid": [
+    {
+      "source": "RAWDRIVE",
+      "depth": 0,
+      "rank_k": null,
+      "acc": 0.11458333333333333,
+      "accd": {
+        "1": 0.2,
+        "2": 0.15789473684210525,
+        "3": 0.10526315789473684,
+        "4": 0.0,
+        "5": 0.15,
+        "6": 0.08333333333333333
+      },
+      "frac_margin_pos": 0.11458333333333333,
+      "dprime": 0.9960718385816818,
+      "inter_key_sep_S": 0.9449269610832511,
+      "intra_key_noise_Nz": 0.9486534248661659,
+      "collisions_exist": true,
+      "decay": 0.11666666666666668,
+      "interaction": -0.04166666666666667,
+      "mem_ctrl_acc": 0.15625,
+      "headline": true
+    },
+    {
+      "source": "RAWDRIVE",
+      "depth": 2,
+      "rank_k": null,
+      "acc": 0.11458333333333333,
+      "accd": {
+        "1": 0.2,
+        "2": 0.15789473684210525,
+        "3": 0.10526315789473684,
+        "4": 0.0,
+        "5": 0.15,
+        "6": 0.08333333333333333
+      },
+      "frac_margin_pos": 0.11458333333333333,
+      "dprime": 0.9960718385816818,
+      "inter_key_sep_S": 0.9449269610832511,
+      "intra_key_noise_Nz": 0.9486534248661659,
+      "collisions_exist": true,
+      "decay": 0.11666666666666668,
+      "interaction": -0.04166666666666667,
+      "mem_ctrl_acc": 0.15625,
+      "headline": true
+    },
+    {
+      "source": "RAWDRIVE",
+      "depth": 15,
+      "rank_k": null,
+      "acc": 0.11458333333333333,
+      "accd": {
+        "1": 0.2,
+        "2": 0.15789473684210525,
+        "3": 0.10526315789473684,
+        "4": 0.0,
+        "5": 0.15,
+        "6": 0.08333333333333333
+      },
+      "frac_margin_pos": 0.11458333333333333,
+      "dprime": 0.9960718385816818,
+      "inter_key_sep_S": 0.9449269610832511,
+      "intra_key_noise_Nz": 0.9486534248661659,
+      "collisions_exist": true,
+      "decay": 0.11666666666666668,
+      "interaction": -0.04166666666666667,
+      "mem_ctrl_acc": 0.15625,
+      "headline": true
+    },
+    {
+      "source": "RAWDRIVE",
+      "depth": 30,
+      "rank_k": null,
+      "acc": 0.11458333333333333,
+      "accd": {
+        "1": 0.2,
+        "2": 0.15789473684210525,
+        "3": 0.10526315789473684,
+        "4": 0.0,
+        "5": 0.15,
+        "6": 0.08333333333333333
+      },
+      "frac_margin_pos": 0.11458333333333333,
+      "dprime": 0.9960718385816818,
+      "inter_key_sep_S": 0.9449269610832511,
+      "intra_key_noise_Nz": 0.9486534248661659,
+      "collisions_exist": true,
+      "decay": 0.11666666666666668,
+      "interaction": -0.04166666666666667,
+      "mem_ctrl_acc": 0.15625,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 0,
+      "rank_k": null,
+      "acc": 0.0,
+      "accd": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.0,
+      "dprime": 0.9009874546479388,
+      "inter_key_sep_S": 0.7941809674596573,
+      "intra_key_noise_Nz": 0.8814561882773204,
+      "collisions_exist": true,
+      "decay": 0.0,
+      "interaction": 0.0,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 0,
+      "rank_k": 8,
+      "acc": 0.0,
+      "accd": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.0,
+      "dprime": 0.9009874546479388,
+      "inter_key_sep_S": 0.7941809674596573,
+      "intra_key_noise_Nz": 0.8814561882773204,
+      "collisions_exist": true,
+      "decay": 0.0,
+      "interaction": 0.0,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 0,
+      "rank_k": 4,
+      "acc": 0.0,
+      "accd": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.0,
+      "dprime": 0.8408528122960733,
+      "inter_key_sep_S": 0.7893695896516564,
+      "intra_key_noise_Nz": 0.9387726105073796,
+      "collisions_exist": true,
+      "decay": 0.0,
+      "interaction": 0.0,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 2,
+      "rank_k": null,
+      "acc": 0.0,
+      "accd": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.0,
+      "dprime": 0.8947722522161483,
+      "inter_key_sep_S": 0.7796402000961614,
+      "intra_key_noise_Nz": 0.8713280928919835,
+      "collisions_exist": true,
+      "decay": 0.0,
+      "interaction": 0.0,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 2,
+      "rank_k": 8,
+      "acc": 0.0,
+      "accd": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.0,
+      "dprime": 0.8947722522161483,
+      "inter_key_sep_S": 0.7796402000961614,
+      "intra_key_noise_Nz": 0.8713280928919835,
+      "collisions_exist": true,
+      "decay": 0.0,
+      "interaction": 0.0,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 2,
+      "rank_k": 4,
+      "acc": 0.0,
+      "accd": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.0,
+      "dprime": 0.8358317670053921,
+      "inter_key_sep_S": 0.7723925484977865,
+      "intra_key_noise_Nz": 0.9241004936497031,
+      "collisions_exist": true,
+      "decay": 0.0,
+      "interaction": 0.0,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 15,
+      "rank_k": null,
+      "acc": 0.041666666666666664,
+      "accd": {
+        "1": 0.1,
+        "2": 0.10526315789473684,
+        "3": 0.05263157894736842,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.041666666666666664,
+      "dprime": 0.9346228190432323,
+      "inter_key_sep_S": 0.7190295865829084,
+      "intra_key_noise_Nz": 0.7693259483210292,
+      "collisions_exist": true,
+      "decay": 0.1,
+      "interaction": 0.041666666666666664,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 15,
+      "rank_k": 8,
+      "acc": 0.041666666666666664,
+      "accd": {
+        "1": 0.1,
+        "2": 0.10526315789473684,
+        "3": 0.05263157894736842,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.041666666666666664,
+      "dprime": 0.9346228190432323,
+      "inter_key_sep_S": 0.7190295865829084,
+      "intra_key_noise_Nz": 0.7693259483210292,
+      "collisions_exist": true,
+      "decay": 0.1,
+      "interaction": 0.041666666666666664,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 15,
+      "rank_k": 4,
+      "acc": 0.041666666666666664,
+      "accd": {
+        "1": 0.1,
+        "2": 0.10526315789473684,
+        "3": 0.05263157894736842,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.041666666666666664,
+      "dprime": 0.9057386697050955,
+      "inter_key_sep_S": 0.7149159205964637,
+      "intra_key_noise_Nz": 0.7893180941796789,
+      "collisions_exist": true,
+      "decay": 0.1,
+      "interaction": 0.041666666666666664,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 30,
+      "rank_k": null,
+      "acc": 0.07291666666666667,
+      "accd": {
+        "1": 0.2,
+        "2": 0.2631578947368421,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.07291666666666667,
+      "dprime": 1.0232098207968625,
+      "inter_key_sep_S": 0.6930870281957301,
+      "intra_key_noise_Nz": 0.6773654964100745,
+      "collisions_exist": true,
+      "decay": 0.2,
+      "interaction": 0.07291666666666667,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 30,
+      "rank_k": 8,
+      "acc": 0.07291666666666667,
+      "accd": {
+        "1": 0.2,
+        "2": 0.2631578947368421,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.07291666666666667,
+      "dprime": 1.0232098207968625,
+      "inter_key_sep_S": 0.6930870281957301,
+      "intra_key_noise_Nz": 0.6773654964100745,
+      "collisions_exist": true,
+      "decay": 0.2,
+      "interaction": 0.07291666666666667,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 30,
+      "rank_k": 4,
+      "acc": 0.041666666666666664,
+      "accd": {
+        "1": 0.2,
+        "2": 0.10526315789473684,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "frac_margin_pos": 0.041666666666666664,
+      "dprime": 1.0319576336198686,
+      "inter_key_sep_S": 0.7113269152305289,
+      "intra_key_noise_Nz": 0.689298564259231,
+      "collisions_exist": true,
+      "decay": 0.2,
+      "interaction": 0.041666666666666664,
+      "mem_ctrl_acc": 0.0,
+      "headline": true
+    }
+  ],
+  "fixedk": {
+    "best_structured": 0.17708333333333334,
+    "best_family": "F5_fied",
+    "acc": {
+      "F2_field": 0.14583333333333334,
+      "F3_fp": 0.16666666666666666,
+      "F4_wind": 0.14583333333333334,
+      "F5_fied": 0.17708333333333334,
+      "Fall": 0.17708333333333334
+    },
+    "accd_best": {
+      "1": 0.2,
+      "2": 0.21052631578947367,
+      "3": 0.05263157894736842,
+      "4": 0.1875,
+      "5": 0.2,
+      "6": 0.25
+    }
+  },
+  "s5_adjudicator": {
+    "T1": "L0-KEY-ROUTES-CROSS-CONTEXT",
+    "T1_win": "MANIFOLD",
+    "T2": "L0-RAW-ONLY",
+    "T3": "PARTIAL",
+    "T4": "VOID",
+    "T5": "PARTIAL",
+    "pass": true
+  },
+  "live_smoke_adjudication_NONVERDICT": {
+    "TOKEN": "L0-RAW-ONLY",
+    "winner": null,
+    "void_reasons": []
+  },
+  "runtime_projection": {
+    "sec_per_flash_context_run": 0.019670486450195312,
+    "verbatim_context_runs": 720000,
+    "reference_context_runs": 36000,
+    "N_INT": 225,
+    "n_depths": 4,
+    "n_ranks": 4,
+    "n_raw_cells": 4,
+    "n_man_cells": 16,
+    "capacity_compliant": true,
+    "R_over_Pmax": 0.9356725146198832,
+    "projected_verbatim_hours": 4.130802154541016,
+    "projected_optimized_single_pass_hours": 0.39340972900390625,
+    "note": "VERBATIM re-settles each (source,depth,rank) cell (headline, correctness-first). The OPTIMIZED single-pass settles ONCE per context and reads ALL depths+ranks+BOTH sources off the one recorded st._TRAJ (ca3_retrieve still VERBATIM) \u2014 identical numbers."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/L0_KEYED_ROUTER_PREREG_2026-07-07.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/L0_KEYED_ROUTER_PREREG_2026-07-07.md"
+  },
+  "verdict_launch_command": "cd foundation/experiments/ep_kuramoto && python3 -u l0_keyed_router.py --run --confirm-verdict",
+  "smoke_pass": true,
+  "runtime_seconds": 13.0
+}
