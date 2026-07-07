@@ -1,0 +1,1601 @@
+{
+  "cell_key": "random-sparse__conserve__annealed__rl5__r0",
+  "seed_init": "random-sparse",
+  "budget_mode": "conserve",
+  "mode": "annealed",
+  "r_local": 5.0,
+  "restart": 0,
+  "rng_seed": 16233222,
+  "token": "RUNS-AWAY",
+  "seed_z_bar": 2.4,
+  "terminal_z_bar": 4.5,
+  "terminal_N": 20,
+  "terminal_chat": 0.30594233769464557,
+  "terminal_direction": "DOWN",
+  "dChat_dz_terminal": -0.10825849262600817,
+  "mu_top_terminal": 0.0,
+  "feasible_terminal": true,
+  "physics_active_terminal": [
+    "4b_dirac_bipartite_floor",
+    "4c_edge_law_band_ceiling"
+  ],
+  "relevant_active_terminal": [],
+  "incoherence_guard_fired": true,
+  "budget_conserved": true,
+  "n_ascent_steps": 129,
+  "enable_4c": true,
+  "D_ref": 3.19573,
+  "ceiling_z": 5.019840945428255,
+  "trajectory": [
+    {
+      "step": 0,
+      "z_bar": 2.4,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor",
+        "structural_connected"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 1,
+      "z_bar": 2.5,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor",
+        "structural_connected"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 2,
+      "z_bar": 2.5,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 3,
+      "z_bar": 2.6,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 4,
+      "z_bar": 2.7,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 5,
+      "z_bar": 2.8,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 6,
+      "z_bar": 2.9,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 7,
+      "z_bar": 3.0,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 8,
+      "z_bar": 3.1,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 9,
+      "z_bar": 3.2,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4a_variance_cross_floor",
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 10,
+      "z_bar": 3.3,
+      "direction": "UP",
+      "mu_top": 0.075096,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 11,
+      "z_bar": 3.4,
+      "direction": "UP",
+      "mu_top": 0.067771,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 12,
+      "z_bar": 3.5,
+      "direction": "UP",
+      "mu_top": 0.076303,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 13,
+      "z_bar": 3.6,
+      "direction": "UP",
+      "mu_top": 0.065488,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 14,
+      "z_bar": 3.7,
+      "direction": "UP",
+      "mu_top": 0.068671,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 15,
+      "z_bar": 3.8,
+      "direction": "DOWN",
+      "mu_top": 0.007281,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4b_dirac_bipartite_floor"
+      ]
+    },
+    {
+      "step": 16,
+      "z_bar": 3.9,
+      "direction": "UP",
+      "mu_top": 0.048644,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 17,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.046248,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 18,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.058867,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 19,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.031868,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 20,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.079689,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 21,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.076199,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 22,
+      "z_bar": 4.0,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 23,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.076199,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 24,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 25,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.079768,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 26,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.060795,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 27,
+      "z_bar": 4.4,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 28,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.050627,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 29,
+      "z_bar": 4.3,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 30,
+      "z_bar": 4.4,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 31,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.06029,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 32,
+      "z_bar": 4.3,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 33,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.034669,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 34,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 35,
+      "z_bar": 4.6,
+      "direction": "UP",
+      "mu_top": 0.037423,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 36,
+      "z_bar": 4.5,
+      "direction": "UP",
+      "mu_top": 0.042959,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 37,
+      "z_bar": 4.5,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 38,
+      "z_bar": 4.4,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 39,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.03655,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 40,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.03655,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 41,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.052734,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 42,
+      "z_bar": 4.4,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 43,
+      "z_bar": 4.5,
+      "direction": "UP",
+      "mu_top": 0.057951,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 44,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.066738,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 45,
+      "z_bar": 4.3,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 46,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.036846,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 47,
+      "z_bar": 4.3,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 48,
+      "z_bar": 4.3,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 49,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.032894,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 50,
+      "z_bar": 4.3,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 51,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.04852,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 52,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.080588,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 53,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 54,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.054478,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 55,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.070573,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 56,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.076774,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 57,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.068732,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 58,
+      "z_bar": 4.1,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 59,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.064388,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 60,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.054336,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 61,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.063847,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 62,
+      "z_bar": 4.1,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 63,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.04341,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 64,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.062013,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 65,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.062013,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 66,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.062013,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 67,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.076854,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 68,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.078338,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 69,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.078338,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 70,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.069809,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 71,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.070875,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 72,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.071606,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 73,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.071606,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 74,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.068858,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 75,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.067258,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 76,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.052829,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 77,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.052829,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 78,
+      "z_bar": 4.0,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 79,
+      "z_bar": 4.0,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 80,
+      "z_bar": 4.1,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 81,
+      "z_bar": 4.1,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 82,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.058254,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 83,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.066202,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 84,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.061673,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 85,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.056124,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 86,
+      "z_bar": 4.3,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 87,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.044705,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 88,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.035813,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 89,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.045079,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 90,
+      "z_bar": 4.2,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 91,
+      "z_bar": 4.1,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 92,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.028744,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 93,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.046933,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 94,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.051122,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 95,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.051122,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 96,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.04419,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 97,
+      "z_bar": 4.2,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 98,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.04419,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 99,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.042622,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 100,
+      "z_bar": 4.2,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 101,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.047941,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 102,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.045026,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 103,
+      "z_bar": 4.2,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling",
+        "structural_connected"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 104,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.060453,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 105,
+      "z_bar": 4.0,
+      "direction": "DOWN",
+      "mu_top": 0.01694,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4b_dirac_bipartite_floor"
+      ]
+    },
+    {
+      "step": 106,
+      "z_bar": 4.0,
+      "direction": "UP",
+      "mu_top": 0.058255,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 107,
+      "z_bar": 4.1,
+      "direction": "UP",
+      "mu_top": 0.036086,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 108,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.038937,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 109,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.038937,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 110,
+      "z_bar": 4.2,
+      "direction": "UP",
+      "mu_top": 0.038937,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 111,
+      "z_bar": 4.2,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 112,
+      "z_bar": 4.3,
+      "direction": "UP",
+      "mu_top": 0.046941,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 113,
+      "z_bar": 4.4,
+      "direction": "UP",
+      "mu_top": 0.018338,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 114,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 115,
+      "z_bar": 4.4,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 116,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 117,
+      "z_bar": 4.5,
+      "direction": "UP",
+      "mu_top": 0.009602,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": [
+        "4c_edge_law_band_ceiling"
+      ]
+    },
+    {
+      "step": 118,
+      "z_bar": 4.6,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 119,
+      "z_bar": 4.6,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 120,
+      "z_bar": 4.6,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 121,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 122,
+      "z_bar": 4.5,
+      "direction": "UP",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 123,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 124,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 125,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 126,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 127,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    },
+    {
+      "step": 128,
+      "z_bar": 4.5,
+      "direction": "DOWN",
+      "mu_top": 0.0,
+      "active_set": [
+        "4b_dirac_bipartite_floor",
+        "4c_edge_law_band_ceiling"
+      ],
+      "relevant_active": []
+    }
+  ]
+}
