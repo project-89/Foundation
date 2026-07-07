@@ -1,0 +1,405 @@
+{
+  "mode": "smoke",
+  "scale": {
+    "L_INT": 6,
+    "N_SETTLE": 30,
+    "K_CRIT": 0.9
+  },
+  "operator": "STATIC U(1) gauge: H_A=\u2212\u03a3 K cos(\u03b8j\u2212\u03b8i\u2212A), A_ij=\u03b1(i)\u2212\u03b1(j) antisymmetric, EQUILIBRIUM",
+  "gauge_channel": {
+    "ADDR_SCALE": 1.0,
+    "ADDR_SEED": 89011,
+    "n_addresses": 24,
+    "curl_free_pure_gauge": true,
+    "PINNED": true
+  },
+  "chance": 0.125,
+  "toy": {
+    "R2": {
+      "R": 2,
+      "chance": 0.5,
+      "rows": [
+        {
+          "spread": 0.0,
+          "acc_analytic": 0.5,
+          "acc_settle": 0.5,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 0.0,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 0.1,
+          "acc_analytic": 1.0,
+          "acc_settle": 0.9166666666666666,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 2.544261098099317e-17,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 0.2,
+          "acc_analytic": 1.0,
+          "acc_settle": 0.9791666666666666,
+          "mismatch_cancel": 1.0,
+          "matched_margin": -6.938893903907228e-18,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 0.35,
+          "acc_analytic": 1.0,
+          "acc_settle": 1.0,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 1.1564823173178714e-17,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 0.5,
+          "acc_analytic": 1.0,
+          "acc_settle": 1.0,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 2.0816681711721685e-17,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 0.75,
+          "acc_analytic": 1.0,
+          "acc_settle": 1.0,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 9.25185853854297e-18,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 1.0,
+          "acc_analytic": 1.0,
+          "acc_settle": 1.0,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 0.0,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 1.5,
+          "acc_analytic": 1.0,
+          "acc_settle": 1.0,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 3.0068540250264654e-17,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 2.0,
+          "acc_analytic": 1.0,
+          "acc_settle": 0.9791666666666666,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 2.544261098099317e-17,
+          "energy_monotone": true,
+          "chance": 0.5
+        },
+        {
+          "spread": 3.0,
+          "acc_analytic": 1.0,
+          "acc_settle": 1.0,
+          "mismatch_cancel": 1.0,
+          "matched_margin": 1.1564823173178714e-17,
+          "energy_monotone": true,
+          "chance": 0.5
+        }
+      ],
+      "window_spreads": [
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        3.0
+      ],
+      "window_nonempty": true,
+      "a0_is_chance": true,
+      "energy_monotone_all": true
+    },
+    "R_task": {
+      "R": 8,
+      "chance": 0.125,
+      "rows": [
+        {
+          "spread": 0.0,
+          "acc_analytic": 0.125,
+          "acc_settle": 0.125,
+          "mismatch_cancel": 0.14285714285714282,
+          "matched_margin": 0.8571428571428571,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 0.1,
+          "acc_analytic": 0.13541666666666666,
+          "acc_settle": 0.13541666666666666,
+          "mismatch_cancel": 0.14899697729774666,
+          "matched_margin": 0.8510030227022533,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 0.2,
+          "acc_analytic": 0.14583333333333334,
+          "acc_settle": 0.14583333333333334,
+          "mismatch_cancel": 0.1745554024654379,
+          "matched_margin": 0.825444597534562,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 0.35,
+          "acc_analytic": 0.15625,
+          "acc_settle": 0.15625,
+          "mismatch_cancel": 0.23624927136114704,
+          "matched_margin": 0.7637507286388528,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 0.5,
+          "acc_analytic": 0.19270833333333334,
+          "acc_settle": 0.19791666666666666,
+          "mismatch_cancel": 0.2884911113056224,
+          "matched_margin": 0.7115088886943776,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 0.75,
+          "acc_analytic": 0.22395833333333334,
+          "acc_settle": 0.22395833333333334,
+          "mismatch_cancel": 0.3344804499927336,
+          "matched_margin": 0.6655195500072665,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 1.0,
+          "acc_analytic": 0.19270833333333334,
+          "acc_settle": 0.19270833333333334,
+          "mismatch_cancel": 0.33992442844879406,
+          "matched_margin": 0.660075571551206,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 1.5,
+          "acc_analytic": 0.20833333333333334,
+          "acc_settle": 0.20833333333333334,
+          "mismatch_cancel": 0.3496832424700722,
+          "matched_margin": 0.6503167575299278,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 2.0,
+          "acc_analytic": 0.20833333333333334,
+          "acc_settle": 0.20833333333333334,
+          "mismatch_cancel": 0.34809852181473316,
+          "matched_margin": 0.6519014781852669,
+          "energy_monotone": true,
+          "chance": 0.125
+        },
+        {
+          "spread": 3.0,
+          "acc_analytic": 0.20833333333333334,
+          "acc_settle": 0.20833333333333334,
+          "mismatch_cancel": 0.3486634371386135,
+          "matched_margin": 0.6513365628613865,
+          "energy_monotone": true,
+          "chance": 0.125
+        }
+      ],
+      "window_spreads": [],
+      "window_nonempty": false,
+      "a0_is_chance": true,
+      "energy_monotone_all": true
+    },
+    "capacity_curve": {
+      "curve": {
+        "2": {
+          "chance": 0.5,
+          "best_acc": 1.0,
+          "best_spread": 0.35,
+          "margin_over_chance": 0.5,
+          "window_nonempty": true,
+          "energy_monotone_all": true
+        },
+        "3": {
+          "chance": 0.3333333333333333,
+          "best_acc": 0.7638888888888888,
+          "best_spread": 1.5,
+          "margin_over_chance": 0.4305555555555555,
+          "window_nonempty": true,
+          "energy_monotone_all": true
+        },
+        "4": {
+          "chance": 0.25,
+          "best_acc": 0.5520833333333334,
+          "best_spread": 3.0,
+          "margin_over_chance": 0.30208333333333337,
+          "window_nonempty": true,
+          "energy_monotone_all": true
+        },
+        "5": {
+          "chance": 0.2,
+          "best_acc": 0.4416666666666667,
+          "best_spread": 1.0,
+          "margin_over_chance": 0.2416666666666667,
+          "window_nonempty": true,
+          "energy_monotone_all": true
+        },
+        "6": {
+          "chance": 0.16666666666666666,
+          "best_acc": 0.3333333333333333,
+          "best_spread": 2.0,
+          "margin_over_chance": 0.16666666666666666,
+          "window_nonempty": true,
+          "energy_monotone_all": true
+        },
+        "8": {
+          "chance": 0.125,
+          "best_acc": 0.22395833333333334,
+          "best_spread": 0.75,
+          "margin_over_chance": 0.09895833333333334,
+          "window_nonempty": false,
+          "energy_monotone_all": true
+        }
+      },
+      "R_max_nonempty": 6
+    },
+    "mechanism_live": true,
+    "selector_R_max": 6,
+    "pass": true
+  },
+  "recency_control": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.13133333333333333,
+      "global_prior": 0.13133333333333333,
+      "chance": 0.125,
+      "n": 3000
+    },
+    "memory_only": {
+      "acc_esn_ridge": 0.16,
+      "acc_ewma_ridge_best": 0.12833333333333333,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "recency_at_chance": true,
+    "memory_only_fails": true
+  },
+  "a0_control": {
+    "bit_identical_to_rc_run_to_query": true,
+    "max_abs_diff": 0.0,
+    "a0_best_structured": 0.15,
+    "pass": true
+  },
+  "readout_blindness_guard": {
+    "phase_only_features_address_invariant": true,
+    "max_abs_feature_diff_under_address_permutation": 0.0,
+    "pass": true
+  },
+  "phase_certificate": {
+    "disordered": {
+      "K_int": 0.3,
+      "r_mean": 0.2300010390254333,
+      "r_std": 0.11033648629095659,
+      "tau_e": 0.6796601759282456,
+      "marginal": false,
+      "bulk": false,
+      "censored": false
+    },
+    "critical": {
+      "K_int": 0.9,
+      "r_mean": 0.7152643993325447,
+      "r_std": 0.10495561901888244,
+      "tau_e": 60.0,
+      "marginal": true,
+      "bulk": false,
+      "censored": true
+    },
+    "ordered": {
+      "K_int": 3.0,
+      "r_mean": 0.9392147683622314,
+      "r_std": 0.0179334500183677,
+      "tau_e": 60.0,
+      "marginal": true,
+      "bulk": false,
+      "censored": true
+    }
+  },
+  "energy_certificate": {
+    "disordered": {
+      "energy_monotone": true,
+      "worst_step_energy_increase": 0.0,
+      "tol": 1e-06
+    },
+    "critical": {
+      "energy_monotone": true,
+      "worst_step_energy_increase": 0.0,
+      "tol": 1e-06
+    },
+    "ordered": {
+      "energy_monotone": true,
+      "worst_step_energy_increase": 0.0,
+      "tol": 1e-06
+    }
+  },
+  "phase_ordering_dis_lt_crit_lt_ord": true,
+  "arms_smoke": {
+    "gauge_best_structured": {
+      "disordered": 0.15,
+      "critical": 0.15,
+      "ordered": 0.14166666666666666
+    },
+    "fixed_best_structured": {
+      "disordered": 0.15833333333333333,
+      "critical": 0.15,
+      "ordered": 0.11666666666666667
+    },
+    "attention_ceiling": 1.0,
+    "memory_only": 0.16,
+    "ran": true
+  },
+  "adjudicator_smoke": {
+    "routes": "GAUGE-ROUTES-AT-CRITICALITY",
+    "flat": "GAUGE-ROUTES-FLAT",
+    "fails": "GAUGE-FAILS",
+    "partial": "GAUGE-PARTIAL",
+    "confound": "MEMORY-CONFOUND",
+    "void": "GAUGE-ENERGY-VOID",
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_gauge_context_run": 0.012787461280822754,
+    "sec_per_fixed_context_run": 0.011711955070495605,
+    "gauge_context_runs": 108000,
+    "fixed_context_runs": 108000,
+    "energy_probes": 54,
+    "N_INT": 225,
+    "capacity_compliant": true,
+    "R_over_Pmax": 0.9356725146198832,
+    "projected_total_hours": 0.7351743024587631,
+    "note": "EQUILIBRIUM gauge settle (N_SETTLE=60 gradient-flow steps/event, NOT resonance's 600-step free-run): gauge arm + A\u22610 baseline arm, 3 phases \u00d7 seeds \u00d7 2 tasks (routing + memory-control dissociation); ridge winding grid on the settled phase; energy-monotone certificate (no FTLE/locking \u2014 chaos impossible by construction)."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/GAUGE_ROUTING_PREREG_2026-07-06.md does not exist (commit it BEFORE launch)",
+    "prereg": "docs/GAUGE_ROUTING_PREREG_2026-07-06.md"
+  },
+  "verdict_launch_command": "cd foundation/experiments/ep_kuramoto && python3 -u gauge_routing.py --run --confirm-verdict",
+  "smoke_pass": true,
+  "runtime_seconds": 27.9
+}
