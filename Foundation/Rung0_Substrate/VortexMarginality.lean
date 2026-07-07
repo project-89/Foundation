@@ -270,6 +270,110 @@ theorem two_over_pi_balance {a R K : ℝ} (ha : 0 < a) (haR : a < R) :
   simp only [vortexFreeEnergy]
   ring
 
+/-! ### THE PROFILE DERIVATION — attacking the ONE input `vortex_energy_coefficient` CARRIES:
+    the `1/r` far-field profile (T-3, `docs/VORTEX_ENERGY_FROM_PRIMITIVES_2026-07-07.md`).
+
+    `vortex_energy_coefficient` above takes `|∇θ| = 1/r` as GIVEN (it appears literally as the
+    integrand `(1/r)²`). The `TWO_OVER_PI_DERIVATION §2` note reconstructed the COEFFICIENT `π`
+    (the angular integral) numerically but left the FORM — the `1/r` profile itself — an IMPORT
+    from continuum XY. These two lemmas close the gap AT THE LEVEL THE FORM IS DETERMINED: the
+    `1/r` profile is not an assumption but the ENERGY-MINIMIZER of the program's own spin-wave
+    energy in the unit-winding class. The split is the physical one — azimuthal × radial:
+
+      • **azimuthal half** (`vortex_azimuthal_gradient`): the winding constraint `∮∇θ·dl = 2π`
+        (`π₁(S¹)=ℤ`, `paper.tex:451`, `CodimTwo.lean`) spread by rotational symmetry over a circle
+        of circumference `2πr` forces the azimuthal gradient `g` to satisfy `g·(2πr) = 2π`, i.e.
+        `g = 1/r`. THE `1/r` IS THE WINDING PER CIRCUMFERENCE — DERIVED, not posited;
+      • **radial half** (`vortex_energy_minimizing`): among rotationally-symmetric unit-winding
+        profiles — the fixed azimuthal `1/r` PLUS an arbitrary radial gradient `s(r)` — the
+        spin-wave energy is `E[s] = πK·log(R/a) + (K/2)∫ s²·(2πr) dr ≥ πK·log(R/a)`, the excess
+        the MANIFESTLY NONNEGATIVE radial-gradient energy (azimuthal ⊥ radial ⇒ NO cross term —
+        the Pythagorean split). The minimum `πK·log(R/a)` is attained exactly at `s ≡ 0`, i.e.
+        `|∇θ| = 1/r`. So the `1/r` profile is ENERGY-SELECTED — any deviation only ADDS energy.
+
+    **HONEST TIERING (the residual import, stated plainly).** What is now DERIVED: (i) the azimuthal
+    `1/r` is the winding-per-circumference (`vortex_azimuthal_gradient`); (ii) the radial part is
+    zeroed by energy minimization, the excess being a positive quadratic form
+    (`vortex_energy_minimizing`) — this is the lattice fact that stationarity of the spin-wave energy
+    is the discrete Laplace/harmonic condition and the harmonic profile MINIMIZES (PSD graph
+    Laplacian). What stays CARRIED: (a) the reduction of the full 2D minimizer to the
+    rotationally-symmetric family (the cross-term-vanishing Fourier argument — NUMERIC: cross term
+    `X = −0.0000` vs `E_pert`, `vortex_profile_from_energy.py` §C); (b) the EXACT `1/r` vs the
+    discrete-harmonic profile with `O((a/r)²)` lattice corrections (the continuum limit — NUMERIC:
+    the relaxed minimiser's azimuthal gradient → `1/r` to 0.1% and its energy slope → `π`, §A/§E);
+    (c) the selection of the UNIT vortex as the excitation (topological, `π₁(S¹)=ℤ`, CARRIED). The
+    NUMERIC (`experiments/ep_kuramoto/vortex_profile_from_energy.py`) MINIMISES the actual Kuramoto
+    energy `H=−K∑cos(Δθ)` (NOT an imprint) and confirms the minimiser is discrete-harmonic
+    (`(Lθ)_i → 8·10⁻⁷` far field), has `|∇θ|→1/r`, and energy slope `→π`. `2/π` stays IMPORTED. -/
+
+/-- **THE AZIMUTHAL GRADIENT FROM WINDING** (kernel; T-3). For a rotationally-symmetric unit-vortex
+profile the azimuthal phase gradient is `1/r`, DERIVED from the winding constraint (not posited):
+the winding `∮∇θ·dl = 2π` (`π₁(S¹)=ℤ`) is spread uniformly by rotational symmetry over a circle of
+circumference `2πr`, so the constant azimuthal gradient `g` obeys `g·(2πr) = 2π`, giving `g = 1/r`.
+This supplies the ANGULAR half of the `1/r` far-field profile that `vortex_energy_coefficient`
+CARRIES: the `1/r` is the winding per unit circumference. CARRIED: the unit-winding selection and
+rotational symmetry (the excitation being a single vortex). -/
+theorem vortex_azimuthal_gradient {r g : ℝ} (hr : 0 < r) (hwind : g * (2 * π * r) = 2 * π) :
+    g = 1 / r := by
+  have h2π : (0 : ℝ) < 2 * π := by positivity
+  have hgr : g * r = 1 := by
+    have h : 2 * π * (g * r) = 2 * π * 1 := by linear_combination hwind
+    exact mul_left_cancel₀ (ne_of_gt h2π) h
+  rw [eq_div_iff (ne_of_gt hr)]
+  exact hgr
+
+/-- **THE VORTEX PROFILE IS ENERGY-SELECTED** (kernel; T-3) — the `1/r` far-field profile is the
+ENERGY-MINIMIZER, not an assumption. Parameterize a rotationally-symmetric unit-winding profile by
+its radial gradient `s : ℝ → ℝ` ON TOP OF the fixed azimuthal winding gradient `1/r`
+(`vortex_azimuthal_gradient`); since azimuthal ⊥ radial, `|∇θ|² = 1/r² + s(r)²` (NO cross term — the
+Pythagorean split). The spin-wave energy over the transverse annulus then splits as
+  `(K/2)·∫_{a≤r≤R} (1/r² + s²)·(2πr) dr = πK·log(R/a) + (K/2)·∫ s²·(2πr) dr`,
+and the excess `(K/2)·∫ s²·(2πr) dr ≥ 0` is the MANIFESTLY NONNEGATIVE radial-gradient energy
+(`s²≥0`, `r>0`, `K≥0`). Hence the energy is `≥ πK·log(R/a)`, with the minimum attained exactly at
+`s ≡ 0` — i.e. at `|∇θ| = 1/r`. This UPGRADES the `1/r` profile from the ASSUMED input of
+`vortex_energy_coefficient` to the energy-minimizer in the unit-winding class: any radial deviation
+only ADDS energy (the graph Laplacian is PSD). Rides `vortex_energy_coefficient` for the base term.
+
+CARRIED (the honest residual, `docs/VORTEX_ENERGY_FROM_PRIMITIVES_2026-07-07.md`): (a) the reduction
+of the full 2D minimizer to this rotationally-symmetric family (the cross-term-vanishing Fourier
+argument — NUMERIC, cross term `≈ 0`); (b) the EXACT `1/r` vs the discrete-harmonic minimizer with
+`O((a/r)²)` lattice corrections (the continuum limit — NUMERIC, gradient → `1/r`, slope → `π`). -/
+theorem vortex_energy_minimizing {a R K : ℝ} (ha : 0 < a) (haR : a < R) (hK : 0 ≤ K)
+    (s : ℝ → ℝ)
+    (hs : IntervalIntegrable (fun r => s r ^ 2 * (2 * π * r)) MeasureTheory.volume a R) :
+    (K / 2) * (∫ r in a..R, ((1 / r) ^ 2 + s r ^ 2) * (2 * π * r))
+        = π * K * Real.log (R / a)
+          + (K / 2) * (∫ r in a..R, s r ^ 2 * (2 * π * r))
+      ∧ π * K * Real.log (R / a)
+          ≤ (K / 2) * (∫ r in a..R, ((1 / r) ^ 2 + s r ^ 2) * (2 * π * r)) := by
+  -- the base (winding) integrand is continuous on `[a,R]` (r ≠ 0), hence integrable
+  have hbase : IntervalIntegrable (fun r => (1 / r) ^ 2 * (2 * π * r))
+      MeasureTheory.volume a R := by
+    apply ContinuousOn.intervalIntegrable
+    apply ContinuousOn.mul
+    · apply ContinuousOn.pow
+      apply ContinuousOn.div continuousOn_const continuousOn_id
+      intro x hx; rw [Set.uIcc_of_le haR.le] at hx; exact (ha.trans_le hx.1).ne'
+    · exact continuousOn_const.mul continuousOn_id
+  -- split the energy integral: no cross term (azimuthal ⊥ radial), pure `add_mul`
+  have hsplit : (∫ r in a..R, ((1 / r) ^ 2 + s r ^ 2) * (2 * π * r))
+      = (∫ r in a..R, (1 / r) ^ 2 * (2 * π * r)) + (∫ r in a..R, s r ^ 2 * (2 * π * r)) := by
+    rw [← intervalIntegral.integral_add hbase hs]
+    exact intervalIntegral.integral_congr (fun x _ => by ring)
+  -- the base term is `πK log(R/a)` by `vortex_energy_coefficient`; the excess is the radial energy
+  have henergy : (K / 2) * (∫ r in a..R, ((1 / r) ^ 2 + s r ^ 2) * (2 * π * r))
+      = π * K * Real.log (R / a) + (K / 2) * (∫ r in a..R, s r ^ 2 * (2 * π * r)) := by
+    rw [hsplit, mul_add, vortex_energy_coefficient ha haR]
+  -- the excess radial-gradient energy is nonnegative (`s²≥0`, `r>0`, `K≥0`)
+  have hnonneg : 0 ≤ (K / 2) * (∫ r in a..R, s r ^ 2 * (2 * π * r)) := by
+    apply mul_nonneg (by linarith : (0:ℝ) ≤ K / 2)
+    apply intervalIntegral.integral_nonneg haR.le
+    intro x hx
+    have hx0 : (0:ℝ) ≤ x := ha.le.trans hx.1
+    exact mul_nonneg (sq_nonneg _) (mul_nonneg (by positivity) hx0)
+  refine ⟨henergy, ?_⟩
+  rw [henergy]; linarith [hnonneg]
+
 /-! ### Node records (vortex marginality + composed Edge Law + QLRO amplitude; Rung 0) -/
 
 /-- THE MARGINALITY LEMMA node — role: universal-jump condition; [H-STIFF] not proven here. -/
@@ -313,5 +417,17 @@ def node_two_over_pi_balance : NodeMeta :=
   { decl := ``two_over_pi_balance, rung := 0, kind := .proven,
     title := "2/π balance (D2): F(R) = E − S = (K/2)∫|∇θ|²(2πr)dr − log((R/a)²) = (πK−2)log(R/a), assembled from the DERIVED energy coefficient (π = angular integral) and entropy coefficient (2 = cross-section dimension) — upgrades the F-form from assumed-shape to assembled-shape — and F=0 ∀R ⟺ K=2/π (reuses vortex_marginality uniqueness); exhibits 2/π = (cross-section dimension)/(angular integral); 2/π stays IMPORTED (Kosterlitz), the 1/r profile + (R/a)² count are CARRIED; rides vortex_energy_coefficient · vortex_entropy_coefficient · vortex_marginality",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-773 (part ii + [H-STIFF] note); foundation/docs/ALPHA_2PI_ROLE_AUDIT_2026-07-05.md; STATE.md keystone-2 (attack 2/π irreducibility — the coefficients derived, the value still imported)" }
+
+/-- THE AZIMUTHAL GRADIENT node — the `1/r` angular profile is the winding per circumference (T-3). -/
+def node_vortex_azimuthal_gradient : NodeMeta :=
+  { decl := ``vortex_azimuthal_gradient, rung := 0, kind := .proven,
+    title := "vortex azimuthal gradient (T-3): winding ∮∇θ·dl=2π spread by rotational symmetry over a circle of circumference 2πr forces g·(2πr)=2π ⇒ g=1/r — the ANGULAR half of the 1/r far-field profile that vortex_energy_coefficient CARRIES is DERIVED (the 1/r is the winding per unit circumference, π₁(S¹)=ℤ), not posited; CARRIED = the unit-winding selection + rotational symmetry",
+    paper := "papers/publication/coherence_lattice_alpha/paper.tex:451 (winding π₁(S¹)=ℤ); foundation/docs/VORTEX_ENERGY_FROM_PRIMITIVES_2026-07-07.md §azimuthal; Foundation/Rung2_Matter_3D/CodimTwo.lean (codim-2 winding)" }
+
+/-- THE VORTEX ENERGY MINIMIZER node — the `1/r` profile is energy-SELECTED, not assumed (T-3). -/
+def node_vortex_energy_minimizing : NodeMeta :=
+  { decl := ``vortex_energy_minimizing, rung := 0, kind := .proven,
+    title := "vortex profile energy-selected (T-3): among rotationally-symmetric unit-winding profiles (azimuthal 1/r + radial gradient s), E[s]=(K/2)∫(1/r²+s²)(2πr)dr = πK·log(R/a) + (K/2)∫s²(2πr)dr ≥ πK·log(R/a), the excess a MANIFESTLY NONNEGATIVE radial-gradient energy (azimuthal⊥radial ⇒ NO cross term, the Pythagorean split), minimum at s≡0 i.e. |∇θ|=1/r — UPGRADES the 1/r profile from the ASSUMED input of vortex_energy_coefficient to the energy-MINIMIZER (PSD graph Laplacian: any radial deviation only ADDS energy); rides vortex_energy_coefficient; CARRIED residual = the 2D→rotationally-symmetric reduction (cross term ≈0 NUMERIC) + the exact-1/r-vs-discrete-harmonic continuum limit (O((a/r)²) NUMERIC); 2/π stays IMPORTED",
+    paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-759; foundation/docs/VORTEX_ENERGY_FROM_PRIMITIVES_2026-07-07.md; NUMERIC foundation/experiments/ep_kuramoto/vortex_profile_from_energy.py (minimises H=−K∑cos(Δθ): minimiser discrete-harmonic (Lθ)→8e-7, |∇θ|→1/r to 0.1%, slope→π)" }
 
 end Foundation.Rung0
