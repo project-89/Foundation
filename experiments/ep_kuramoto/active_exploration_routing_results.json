@@ -1,0 +1,516 @@
+{
+  "mode": "verdict",
+  "frozen_constants": {
+    "L_INT_verdict": 10,
+    "N_SETTLE_verdict": 60,
+    "N_ACTIVE_verdict": 200,
+    "N_HO_verdict": 2000,
+    "SEEDS": [
+      101,
+      102,
+      103
+    ],
+    "BETA_Q": 0.3,
+    "D_ACTIVE": 0.1,
+    "LYAP_CEIL": 0.02,
+    "chance": 0.125,
+    "K_DIS": 0.3,
+    "K_CRIT": 0.9,
+    "K_ORD": 3.0,
+    "ABOVE_CHANCE": 0.1,
+    "MOTION_MARGIN": 0.15,
+    "PEAK_MARGIN": 0.15,
+    "APPROACH_GAP": 0.15,
+    "BEAT_MEM_MARGIN": 0.15,
+    "MEM_MATCHED_MARGIN": 0.225,
+    "PARTIAL_DECAY": 0.15
+  },
+  "anticheat_battery": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.12,
+      "global_prior": 0.12,
+      "chance": 0.125,
+      "n": 4000
+    },
+    "oracle_at_chance": true,
+    "memory_only": {
+      "acc_esn_ridge": 0.13875,
+      "acc_ewma_ridge_best": 0.1275,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "memory_only_fails": true,
+    "mem_fail_ceil": 0.225,
+    "passed": true
+  },
+  "anti_smuggling": {
+    "drive_is_query_key_code": true,
+    "drive_not_a_value_code": true,
+    "target_blind_active": true,
+    "target_blind_passive": true,
+    "target_blind_prediction": true,
+    "pred_active": 5,
+    "pred_active_scrambled": 5,
+    "pass": true
+  },
+  "phase_certificate": {
+    "disordered": [
+      {
+        "K_int": 0.3,
+        "r_mean": 0.12203760030066176,
+        "r_std": 0.06243232216635297,
+        "tau_e": 0.6094159088056844,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.3,
+        "r_mean": 0.12543789246527584,
+        "r_std": 0.0654047480604375,
+        "tau_e": 0.5915624994053611,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.3,
+        "r_mean": 0.12708581545327968,
+        "r_std": 0.06762694773090551,
+        "tau_e": 0.581001855741292,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      }
+    ],
+    "critical": [
+      {
+        "K_int": 0.9,
+        "r_mean": 0.6015893731504353,
+        "r_std": 0.1231500356072953,
+        "tau_e": 10.889676852520122,
+        "marginal": true,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.9,
+        "r_mean": 0.6129151423115943,
+        "r_std": 0.11011610816229073,
+        "tau_e": 52.689753840769384,
+        "marginal": true,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.9,
+        "r_mean": 0.5988579669460327,
+        "r_std": 0.13879877464085746,
+        "tau_e": 14.536414153417226,
+        "marginal": true,
+        "bulk": false,
+        "censored": false
+      }
+    ],
+    "ordered": [
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9235669810354219,
+        "r_std": 0.01653704579287447,
+        "tau_e": 600.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      },
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9233201083968403,
+        "r_std": 0.01702644586815966,
+        "tau_e": 600.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      },
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9245107428603171,
+        "r_std": 0.015761552246115685,
+        "tau_e": 600.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      }
+    ]
+  },
+  "per_seed": {
+    "101": {
+      "disordered": {
+        "active": {
+          "K_int": 0.3,
+          "mode": "active",
+          "acc_route_energy": 0.13,
+          "acc_mem_energy": 0.127,
+          "acc_route_nearest": 0.1245,
+          "acc_mem_nearest": 0.127,
+          "accd_route_energy": {
+            "1": 0.14779874213836477,
+            "2": 0.11526479750778816,
+            "3": 0.12609970674486803,
+            "4": 0.09009009009009009,
+            "5": 0.12903225806451613,
+            "6": 0.17052023121387283
+          }
+        },
+        "passive": {
+          "K_int": 0.3,
+          "mode": "passive",
+          "acc_route_energy": 0.122,
+          "acc_mem_energy": 0.13,
+          "acc_route_nearest": 0.1225,
+          "acc_mem_nearest": 0.129,
+          "accd_route_energy": {
+            "1": 0.13522012578616352,
+            "2": 0.11214953271028037,
+            "3": 0.11730205278592376,
+            "4": 0.08408408408408409,
+            "5": 0.11730205278592376,
+            "6": 0.16473988439306358
+          }
+        }
+      },
+      "critical": {
+        "active": {
+          "K_int": 0.9,
+          "mode": "active",
+          "acc_route_energy": 0.1045,
+          "acc_mem_energy": 0.12,
+          "acc_route_nearest": 0.1115,
+          "acc_mem_nearest": 0.124,
+          "accd_route_energy": {
+            "1": 0.1069182389937107,
+            "2": 0.11214953271028037,
+            "3": 0.08504398826979472,
+            "4": 0.0990990990990991,
+            "5": 0.12316715542521994,
+            "6": 0.10115606936416185
+          }
+        },
+        "passive": {
+          "K_int": 0.9,
+          "mode": "passive",
+          "acc_route_energy": 0.116,
+          "acc_mem_energy": 0.127,
+          "acc_route_nearest": 0.1145,
+          "acc_mem_nearest": 0.122,
+          "accd_route_energy": {
+            "1": 0.1289308176100629,
+            "2": 0.09968847352024922,
+            "3": 0.11436950146627566,
+            "4": 0.1021021021021021,
+            "5": 0.12316715542521994,
+            "6": 0.12716763005780346
+          }
+        }
+      },
+      "ordered": {
+        "active": {
+          "K_int": 3.0,
+          "mode": "active",
+          "acc_route_energy": 0.1255,
+          "acc_mem_energy": 0.107,
+          "acc_route_nearest": 0.137,
+          "acc_mem_nearest": 0.1195,
+          "accd_route_energy": {
+            "1": 0.11635220125786164,
+            "2": 0.14018691588785046,
+            "3": 0.09970674486803519,
+            "4": 0.14414414414414414,
+            "5": 0.10850439882697947,
+            "6": 0.14450867052023122
+          }
+        },
+        "passive": {
+          "K_int": 3.0,
+          "mode": "passive",
+          "acc_route_energy": 0.134,
+          "acc_mem_energy": 0.125,
+          "acc_route_nearest": 0.132,
+          "acc_mem_nearest": 0.1155,
+          "accd_route_energy": {
+            "1": 0.1320754716981132,
+            "2": 0.1277258566978193,
+            "3": 0.1495601173020528,
+            "4": 0.13813813813813813,
+            "5": 0.1378299120234604,
+            "6": 0.11849710982658959
+          }
+        }
+      }
+    },
+    "102": {
+      "disordered": {
+        "active": {
+          "K_int": 0.3,
+          "mode": "active",
+          "acc_route_energy": 0.132,
+          "acc_mem_energy": 0.135,
+          "acc_route_nearest": 0.1115,
+          "acc_mem_nearest": 0.1295,
+          "accd_route_energy": {
+            "1": 0.1069182389937107,
+            "2": 0.1526479750778816,
+            "3": 0.13196480938416422,
+            "4": 0.14714714714714713,
+            "5": 0.10263929618768329,
+            "6": 0.15028901734104047
+          }
+        },
+        "passive": {
+          "K_int": 0.3,
+          "mode": "passive",
+          "acc_route_energy": 0.1285,
+          "acc_mem_energy": 0.1335,
+          "acc_route_nearest": 0.121,
+          "acc_mem_nearest": 0.133,
+          "accd_route_energy": {
+            "1": 0.10377358490566038,
+            "2": 0.14641744548286603,
+            "3": 0.1348973607038123,
+            "4": 0.15015015015015015,
+            "5": 0.09090909090909091,
+            "6": 0.14450867052023122
+          }
+        }
+      },
+      "critical": {
+        "active": {
+          "K_int": 0.9,
+          "mode": "active",
+          "acc_route_energy": 0.134,
+          "acc_mem_energy": 0.1205,
+          "acc_route_nearest": 0.1335,
+          "acc_mem_nearest": 0.116,
+          "accd_route_energy": {
+            "1": 0.15723270440251572,
+            "2": 0.16510903426791276,
+            "3": 0.10850439882697947,
+            "4": 0.12612612612612611,
+            "5": 0.11436950146627566,
+            "6": 0.13583815028901733
+          }
+        },
+        "passive": {
+          "K_int": 0.9,
+          "mode": "passive",
+          "acc_route_energy": 0.1285,
+          "acc_mem_energy": 0.109,
+          "acc_route_nearest": 0.1305,
+          "acc_mem_nearest": 0.125,
+          "accd_route_energy": {
+            "1": 0.11635220125786164,
+            "2": 0.1588785046728972,
+            "3": 0.11143695014662756,
+            "4": 0.13513513513513514,
+            "5": 0.11436950146627566,
+            "6": 0.13583815028901733
+          }
+        }
+      },
+      "ordered": {
+        "active": {
+          "K_int": 3.0,
+          "mode": "active",
+          "acc_route_energy": 0.1285,
+          "acc_mem_energy": 0.111,
+          "acc_route_nearest": 0.127,
+          "acc_mem_nearest": 0.109,
+          "accd_route_energy": {
+            "1": 0.15723270440251572,
+            "2": 0.16199376947040497,
+            "3": 0.10850439882697947,
+            "4": 0.12012012012012012,
+            "5": 0.11436950146627566,
+            "6": 0.11271676300578035
+          }
+        },
+        "passive": {
+          "K_int": 3.0,
+          "mode": "passive",
+          "acc_route_energy": 0.1255,
+          "acc_mem_energy": 0.107,
+          "acc_route_nearest": 0.127,
+          "acc_mem_nearest": 0.11,
+          "accd_route_energy": {
+            "1": 0.14465408805031446,
+            "2": 0.17133956386292834,
+            "3": 0.093841642228739,
+            "4": 0.11411411411411411,
+            "5": 0.11143695014662756,
+            "6": 0.12138728323699421
+          }
+        }
+      }
+    },
+    "103": {
+      "disordered": {
+        "active": {
+          "K_int": 0.3,
+          "mode": "active",
+          "acc_route_energy": 0.1225,
+          "acc_mem_energy": 0.1295,
+          "acc_route_nearest": 0.121,
+          "acc_mem_nearest": 0.1165,
+          "accd_route_energy": {
+            "1": 0.11635220125786164,
+            "2": 0.14330218068535824,
+            "3": 0.1348973607038123,
+            "4": 0.12312312312312312,
+            "5": 0.10557184750733138,
+            "6": 0.11271676300578035
+          }
+        },
+        "passive": {
+          "K_int": 0.3,
+          "mode": "passive",
+          "acc_route_energy": 0.1295,
+          "acc_mem_energy": 0.1125,
+          "acc_route_nearest": 0.126,
+          "acc_mem_nearest": 0.1155,
+          "accd_route_energy": {
+            "1": 0.1540880503144654,
+            "2": 0.14641744548286603,
+            "3": 0.12903225806451613,
+            "4": 0.12312312312312312,
+            "5": 0.11436950146627566,
+            "6": 0.11271676300578035
+          }
+        }
+      },
+      "critical": {
+        "active": {
+          "K_int": 0.9,
+          "mode": "active",
+          "acc_route_energy": 0.1365,
+          "acc_mem_energy": 0.1265,
+          "acc_route_nearest": 0.1315,
+          "acc_mem_nearest": 0.13,
+          "accd_route_energy": {
+            "1": 0.11949685534591195,
+            "2": 0.1277258566978193,
+            "3": 0.12316715542521994,
+            "4": 0.16516516516516516,
+            "5": 0.10263929618768329,
+            "6": 0.1791907514450867
+          }
+        },
+        "passive": {
+          "K_int": 0.9,
+          "mode": "passive",
+          "acc_route_energy": 0.1295,
+          "acc_mem_energy": 0.1255,
+          "acc_route_nearest": 0.123,
+          "acc_mem_nearest": 0.122,
+          "accd_route_energy": {
+            "1": 0.11320754716981132,
+            "2": 0.11526479750778816,
+            "3": 0.12023460410557185,
+            "4": 0.15315315315315314,
+            "5": 0.10263929618768329,
+            "6": 0.17052023121387283
+          }
+        }
+      },
+      "ordered": {
+        "active": {
+          "K_int": 3.0,
+          "mode": "active",
+          "acc_route_energy": 0.136,
+          "acc_mem_energy": 0.1265,
+          "acc_route_nearest": 0.1385,
+          "acc_mem_nearest": 0.126,
+          "accd_route_energy": {
+            "1": 0.11635220125786164,
+            "2": 0.1308411214953271,
+            "3": 0.12609970674486803,
+            "4": 0.16516516516516516,
+            "5": 0.10263929618768329,
+            "6": 0.17341040462427745
+          }
+        },
+        "passive": {
+          "K_int": 3.0,
+          "mode": "passive",
+          "acc_route_energy": 0.136,
+          "acc_mem_energy": 0.1265,
+          "acc_route_nearest": 0.134,
+          "acc_mem_nearest": 0.128,
+          "accd_route_energy": {
+            "1": 0.11635220125786164,
+            "2": 0.1308411214953271,
+            "3": 0.12609970674486803,
+            "4": 0.16516516516516516,
+            "5": 0.10263929618768329,
+            "6": 0.17341040462427745
+          }
+        }
+      }
+    }
+  },
+  "chaos_ftle": {
+    "disordered": {
+      "ftle_mean": -0.0944314631379851,
+      "ftle_std": 0.23215110098841252
+    },
+    "critical": {
+      "ftle_mean": -0.9853570541860727,
+      "ftle_std": 0.16511649511464402
+    },
+    "ordered": {
+      "ftle_mean": -0.8880790517876719,
+      "ftle_std": 0.5490633164190744
+    }
+  },
+  "attention": 1.0,
+  "memory_only": 0.1565,
+  "VERDICT": {
+    "TOKEN": "MOTION-FAILS",
+    "partial_reason": [],
+    "active_crit": 0.125,
+    "active_ord": 0.13,
+    "active_dis": 0.12816666666666668,
+    "passive_crit": 0.12466666666666666,
+    "active_minus_passive_crit": 0.00033333333333333826,
+    "above_chance": false,
+    "beats_passive_by_margin": false,
+    "peaked": false,
+    "approaches_attn": false,
+    "beats_memory_only": false,
+    "interaction": 0.003166666666666665,
+    "dissociates_memory": false,
+    "ftle_crit": -0.9853570541860727,
+    "non_chaotic": true,
+    "range_decay_at_crit": -0.010845724118709174,
+    "decayed": false,
+    "attn_ceiling": 1.0,
+    "memory_only": 0.1565,
+    "chance": 0.125,
+    "thresholds": {
+      "ABOVE_CHANCE": 0.1,
+      "MOTION_MARGIN": 0.15,
+      "PEAK_MARGIN": 0.15,
+      "APPROACH_GAP": 0.15,
+      "BEAT_MEM_MARGIN": 0.15,
+      "MEM_MATCHED_MARGIN": 0.225,
+      "LYAP_CEIL": 0.02,
+      "PARTIAL_DECAY": 0.15
+    },
+    "interaction_detail": {
+      "interaction": 0.003166666666666665,
+      "adv_routing": -0.0050000000000000044,
+      "adv_memory": -0.00816666666666667
+    }
+  },
+  "runtime_seconds": 241.6
+}
