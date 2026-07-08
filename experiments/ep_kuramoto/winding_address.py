@@ -34,7 +34,18 @@ REUSE (import-and-rebind, NO fork of any physics — prereg §7):
   ev = rc.ev (ep_vehicle)  : the T=0 settle_n that carries and ERASES.  VERBATIM.
 
 Run:  python3 winding_address.py            # SMOKE: imprint-writes-winding + guards + survival + arms
+      python3 winding_address.py --carry-sweep             # SEPARATION diagnostic (pre-verdict, NOT gated)
       python3 winding_address.py --run --confirm-verdict   # GATED verdict (refuses until prereg committed)
+
+AMENDMENT 2026-07-08 (referee punch, pre-fire, disclosed in prereg §5b): the CONTINUOUS-imprint control
+ALSO survived the gentle operating carry (CONT-IMPRINT acc=1.0 @ carry 60), so WIND_MARGIN (winding must
+beat the continuous floor by >=0.10) was structurally unwinnable — a pre-doomed-in-one-direction rig (the
+resonance-referee defect class).  FIX (mechanism-existence-before-gate, resonance precedent commit a90d643
+`locking_sweep`): --carry-sweep measures winding + continuous FIDELITY and retrieval ACC over the carry
+ladder {60..600} to LOCATE the separation window (cont diffused away while winding topologically survives).
+RESULT: NO separation window — the winding fidelity decays FASTER than the smooth bump, cont retrieval acc
+dominates at every carry => the honest NO-SEPARATION-WINDOW token (topological protection buys nothing at
+this operating point; the CONT bump is NEVER retuned to die — it stays the strongest continuous address).
 """
 
 import argparse
@@ -78,8 +89,11 @@ R_READ = 1                           # readout-box radius (loop = boundary of th
 L_INT_SMOKE = 16                     # N_INT=256 (room for W=4 well-separated loop sites)
 SITES_SMOKE = [(4, 4), (4, 12), (12, 4), (12, 12)]
 D_SEP_SMOKE = 3                      # v/av partner offset (B = A + (dsep,0)); B outside the readout box
-N_SETTLE_SMOKE = 30
-SURV_TS_SMOKE = [0, 5, 10, 20, 40]
+N_SETTLE_SMOKE = 60                  # == the PINNED verdict carry (AMENDMENT 2026-07-08: re-smoke AT the
+#                                      pinned carry; the carry-sweep found NO separation window, so the
+#                                      verdict stays at the native operating carry 60 — winding's highest-
+#                                      fidelity point, the most generous point for the topological bet)
+SURV_TS_SMOKE = [0, 5, 10, 20, 40, 60]
 N_TRAIN_SMOKE = 150
 N_HO_SMOKE = 100
 
@@ -100,8 +114,27 @@ TASK_TRAIN_SEED = 86001
 TASK_HO_SEED = 86002
 
 # continuous-imprint A/B (matched: same W-vector, smooth Gaussian bump instead of a vortex)
-CONT_AMP = 1.2                       # bump phase amplitude (DESIGN)
-CONT_SIG = 2.0                       # bump width (lattice units) (DESIGN)
+CONT_AMP = 1.2                       # bump phase amplitude (DESIGN — the STRONGEST reasonable continuous
+CONT_SIG = 2.0                       # bump width (lattice units) (DESIGN)   address; NEVER tuned to die)
+
+# ============================================================================
+# CARRY-SWEEP (pre-verdict SEPARATION diagnostic — prereg AMENDMENT 2026-07-08, referee punch)
+# ----------------------------------------------------------------------------
+# The referee's blocking catch: at the gentle operating carry the CONTINUOUS bump ALSO survives
+# (CONT-IMPRINT scored 1.0), so WIND_MARGIN (winding must beat the continuous floor by >=0.10) is
+# structurally unwinnable — a pre-doomed-in-one-direction rig.  FIX (mechanism-existence-before-gate,
+# the resonance-fix pattern, commit a90d643 `locking_sweep`): sweep the carry length and FIND the
+# separation window where the continuous bump has DIFFUSED away while the integer winding is still
+# topologically protected.  Pin the verdict carry at the window centre.  If no window exists, that is
+# the honest NO-SEPARATION-WINDOW finding (topological protection buys nothing at this operating point).
+# ============================================================================
+CARRY_LADDER = [60, 120, 200, 300, 400, 600]   # N_SETTLE ladder swept (the operating-carry axis)
+CONT_DEAD = 0.50                     # continuous amplitude-retention floor: below => the smooth bump
+#                                      has provably diffused away (the SAME 0.50 bar winding must clear)
+CONT_REF_CARRY = 3                   # fresh reference carry for the cont amplitude-retention ratio
+SWEEP_N_PROBE = 24                   # fidelity probes / (seed, carry)
+SWEEP_N_HO = 40                      # retrieval-acc contexts / (seed, carry, arm)
+SWEEP_SEEDS = [101, 102, 103]        # 3 seeds (fresh; NOT ep_vehicle {42,43,44})
 
 # ============================================================================
 # ADJUDICATION MARGINS (PINNED — prereg §5; NEVER round up)
@@ -116,6 +149,9 @@ DPRIME_MIN = 1.0                     # winding-key separation precond
 MEM_MATCHED_MARGIN = CHANCE + 0.10   # the §11 interaction must clear this (dissociation) = 0.225
 ID_CEILING_MIN = 0.90                # id-keyed trivial ceiling must clear or the MECHANISM is broken
 ORACLE_TOL = rc.ORACLE_TOL           # anti-cheat chance tolerance (VERBATIM)
+CONT_ALIVE_CEIL = CHANCE + WIND_MARGIN  # =0.225: if the continuous floor still routes above this at the
+#                                      operating carry, the CONT control never died => NO separation window
+#                                      (the referee-punch token: winding cannot beat a floor that won't fall)
 
 
 # ============================================================================
@@ -345,6 +381,120 @@ def survival_curve(W, L_int, n_settle, n_tot, int_idx, sites, book, dsep, ts, n_
 
 
 # ============================================================================
+# CARRY-SWEEP — the SEPARATION diagnostic (both address types vs carry length; prereg AMENDMENT §5b)
+# ----------------------------------------------------------------------------
+# WINDING fidelity:  fraction of active sites whose ROUNDED differential loop-sum == imprinted integer
+#   (self-normalised; tops at 1.0 fresh — a topological quantity, unchanged until a core-tear).
+# CONT fidelity:  the fraction of the FRESH (CONT_REF_CARRY-step) differential-mean-phase AMPLITUDE that
+#   survives a carry of `carry` steps, per active site, clipped to [0,1] — a PURE diffusion-decay ratio
+#   with NO tuned threshold and NO retuned bump (CONT_AMP/CONT_SIG untouched: the strongest continuous
+#   address).  Both fidelities read "fraction of the imprint's addressing content retained after carry".
+# ============================================================================
+def _addr_fidelity_at_carry(Wc, L_int, n_tot, int_idx, sites, book, dsep, mode, carry, n_probe, seed,
+                            gen_carry=60, ref_carry=CONT_REF_CARRY):
+    """Address-retention fidelity of a single imprint after a `carry`-step settle on a carried background
+    state (background generated at a FIXED gen_carry so the ONLY swept variable is the imprint's carry)."""
+    rng = np.random.default_rng(seed)
+    fids = []
+    for j in range(n_probe):
+        c = rc.make_context(np.random.default_rng(seed + 17 * j + 1))
+        thc = rc.run_to_query(Wc, c, gen_carry, n_tot, ev.FREE_IDX)      # representative carried background
+        cfg = book[int(rng.integers(0, len(book)))]
+        active = cfg != 0
+        if not active.any():
+            continue
+        if mode == "wind":
+            th_i0 = imprint_winding_config(thc, int_idx, L_int, cfg, sites, dsep)
+            th_b = ev.settle_n(Wc, thc, 0.0, None, carry)
+            th_i = ev.settle_n(Wc, th_i0, 0.0, None, carry)
+            q = (read_winding_config(th_i, int_idx, L_int, sites)
+                 - read_winding_config(th_b, int_idx, L_int, sites))
+            fids.append(float(np.mean((np.round(q) == cfg)[active])))
+        else:
+            th_i0 = imprint_cont_config(thc, int_idx, L_int, cfg, sites)
+            # fresh reference amplitude (short ref_carry settle) vs the swept carry amplitude
+            th_br = ev.settle_n(Wc, thc, 0.0, None, ref_carry)
+            th_ir = ev.settle_n(Wc, th_i0, 0.0, None, ref_carry)
+            dref = np.abs(np.angle(np.exp(1j * (read_cont_config(th_ir, int_idx, L_int, sites)
+                                                - read_cont_config(th_br, int_idx, L_int, sites)))))
+            th_b = ev.settle_n(Wc, thc, 0.0, None, carry)
+            th_i = ev.settle_n(Wc, th_i0, 0.0, None, carry)
+            dcar = np.abs(np.angle(np.exp(1j * (read_cont_config(th_i, int_idx, L_int, sites)
+                                                - read_cont_config(th_b, int_idx, L_int, sites)))))
+            ratio = np.clip(dcar / (dref + 1e-9), 0.0, 1.0)
+            fids.append(float(np.mean(ratio[active])))
+    return float(np.mean(fids)) if fids else 0.0
+
+
+def carry_sweep(L_int=L_INT_VERDICT, sites=SITES_VERDICT, dsep=D_SEP_VERDICT, ladder=CARRY_LADDER,
+                seeds=SWEEP_SEEDS, n_probe=SWEEP_N_PROBE, n_ho=SWEEP_N_HO):
+    """Sweep the carry length; per carry measure winding + continuous FIDELITY and retrieval ACCURACY
+    (both arms), averaged over `seeds`.  Locate the SEPARATION WINDOW where the continuous bump has
+    provably decayed (cont_fid < CONT_DEAD) while the winding survives (wind_fid >= SURV_FLOOR); pin the
+    verdict carry at the window centre.  This is a PRE-VERDICT diagnostic (NOT gated), the mechanism-
+    existence exhibit the resonance `locking_sweep` is (commit a90d643)."""
+    t0 = time.time()
+    n_int, int_idx, out_idx, n_tot = rc.patch_ev(L_int)
+    book = build_codebook()
+    print("=" * 98)
+    print("THE WINDING-ADDRESS CARRY-SWEEP [SEPARATION DIAGNOSTIC] — winding vs continuous, fidelity + "
+          "retrieval acc vs carry length")
+    print(f"  L_INT={L_int} W={W_SITES} D_SEP={dsep} sites={sites} ladder={ladder} seeds={seeds} "
+          f"n_probe={n_probe} n_ho={n_ho}")
+    print(f"  CONT bump UNTUNED (CONT_AMP={CONT_AMP}, CONT_SIG={CONT_SIG}) | CONT_DEAD={CONT_DEAD} "
+          f"SURV_FLOOR={SURV_FLOOR} WIND_MARGIN={WIND_MARGIN} chance={CHANCE}")
+    print("=" * 98)
+    hos = rc.make_contexts(n_ho, seed=TASK_HO_SEED)
+    rows = {}
+    for carry in ladder:
+        wf, cf, wa, ca = [], [], [], []
+        for sd in seeds:
+            Wc = rc.make_reservoir(sd, rc.K_CRIT, L_int)
+            wf.append(_addr_fidelity_at_carry(Wc, L_int, n_tot, int_idx, sites, book, dsep, "wind",
+                                              carry, n_probe, seed=505 + sd))
+            cf.append(_addr_fidelity_at_carry(Wc, L_int, n_tot, int_idx, sites, book, dsep, "cont",
+                                              carry, n_probe, seed=505 + sd))
+            wa.append(eval_addr_arm(hos, Wc, carry, n_tot, int_idx, L_int, sites, book, "wind", dsep,
+                                    target_key="target")["acc"])
+            ca.append(eval_addr_arm(hos, Wc, carry, n_tot, int_idx, L_int, sites, book, "cont", dsep,
+                                    target_key="target")["acc"])
+        row = {"wind_fid": float(np.mean(wf)), "cont_fid": float(np.mean(cf)),
+               "wind_acc": float(np.mean(wa)), "cont_acc": float(np.mean(ca)),
+               "wind_fid_seeds": wf, "cont_fid_seeds": cf, "wind_acc_seeds": wa, "cont_acc_seeds": ca}
+        row["separated"] = bool(row["cont_fid"] < CONT_DEAD and row["wind_fid"] >= SURV_FLOOR)
+        row["acc_margin"] = float(row["wind_acc"] - row["cont_acc"])
+        rows[int(carry)] = row
+        print(f"  carry={carry:4d} | wind_fid={row['wind_fid']:.3f} cont_fid={row['cont_fid']:.3f} "
+              f"| wind_acc={row['wind_acc']:.3f} cont_acc={row['cont_acc']:.3f} "
+              f"(acc margin {row['acc_margin']:+.3f}) | separated={row['separated']}")
+    window = [c for c in ladder if rows[c]["separated"]]
+    if window:
+        pinned = int(window[len(window) // 2])                  # window CENTRE
+        token = "SEPARATION-WINDOW-FOUND"
+    else:
+        pinned = None
+        token = "NO-SEPARATION-WINDOW"
+    print("-" * 98)
+    if window:
+        print(f"  SEPARATION WINDOW = {window} carries (cont_fid<{CONT_DEAD} AND wind_fid>={SURV_FLOOR}); "
+              f"PINNED verdict carry N_SETTLE = {pinned} (window centre)")
+    else:
+        print(f"  NO SEPARATION WINDOW: no carry length has cont_fid<{CONT_DEAD} while wind_fid>={SURV_FLOOR}. "
+              f"Topological protection buys nothing at this operating point — a real physics finding.")
+    print(f"  -> TOKEN = {token}  ({round(time.time()-t0,1)}s)")
+    print("=" * 98)
+    out = {"mode": "carry_sweep", "ladder": ladder, "seeds": seeds, "rows": rows,
+           "CONT_DEAD": CONT_DEAD, "SURV_FLOOR": SURV_FLOOR, "WIND_MARGIN": WIND_MARGIN,
+           "CONT_AMP": CONT_AMP, "CONT_SIG": CONT_SIG, "chance": CHANCE,
+           "separation_window": window, "pinned_carry": pinned, "TOKEN": token,
+           "runtime_seconds": round(time.time() - t0, 1)}
+    with open(os.path.join(_HERE, "winding_address_carry_sweep.json"), "w") as f:
+        json.dump(out, f, indent=2, default=float)
+    print(f"wrote winding_address_carry_sweep.json ({out['runtime_seconds']} s)")
+    return out
+
+
+# ============================================================================
 # PATTERN SEPARATION (the winding-key d'; prereg §3a/§4c) — inter/intra over the codebook
 # ============================================================================
 def _cos_dist(a, b):
@@ -468,6 +618,7 @@ def adjudicate(winding_crit, cont_floor, mem_acc, id_ceiling, surv_op, surv_shor
     sep_ok = dprime >= DPRIME_MIN
     dissoc = interaction > MEM_MATCHED_MARGIN
     id_live = id_ceiling >= ID_CEILING_MIN
+    cont_alive = cont_floor >= CONT_ALIVE_CEIL          # the continuous control never died at this carry
     surv_decay = (surv_short - surv_long) >= PARTIAL_DECAY
     partial_cond = (surv_short >= SURV_SHORT and above and (surv_decay or range_decay >= PARTIAL_DECAY))
     if not id_live:
@@ -476,6 +627,11 @@ def adjudicate(winding_crit, cont_floor, mem_acc, id_ceiling, surv_op, surv_shor
         token = "WINDING-ROUTES"
     elif above and beats_cont and beats_mem and survives and sep_ok and not dissoc:
         token = "MEMORY-CONFOUND"
+    elif cont_alive and not beats_cont:
+        # the CONT control survived the carry, so the winding CANNOT beat it by WIND_MARGIN — there is no
+        # operating point where topology separates from the smooth address (the carry-sweep punch, disclosed
+        # in the prereg AMENDMENT 2026-07-08).  Topological protection buys nothing here — a real finding.
+        token = "NO-SEPARATION-WINDOW"
     elif partial_cond:
         token = "PARTIAL"
     elif (not survives) and (not beats_cont):
@@ -489,7 +645,8 @@ def adjudicate(winding_crit, cont_floor, mem_acc, id_ceiling, surv_op, surv_shor
             "checks": {"above_chance": bool(above), "beats_continuous": bool(beats_cont),
                        "beats_memory": bool(beats_mem), "survives": bool(survives),
                        "separation_ok": bool(sep_ok), "dissociated": bool(dissoc),
-                       "id_ceiling_live": bool(id_live), "survival_decay": bool(surv_decay)}}
+                       "id_ceiling_live": bool(id_live), "cont_alive": bool(cont_alive),
+                       "survival_decay": bool(surv_decay)}}
 
 
 # ============================================================================
@@ -705,16 +862,20 @@ def smoke():
     t_part = adjudicate(0.40, 0.15, 0.15, 1.0, 0.45, 0.85, 0.50, 1.5, 0.30, 0.0)["TOKEN"]
     t_mech = adjudicate(0.20, 0.15, 0.15, 0.40, 0.20, 0.30, 0.10, 1.5, 0.05, 0.0)["TOKEN"]
     t_conf = adjudicate(0.60, 0.15, 0.15, 1.0, 0.85, 0.90, 0.85, 2.0, 0.05, 0.0)["TOKEN"]
+    t_nosep = adjudicate(0.30, 0.90, 0.15, 1.0, 0.90, 0.95, 0.80, 2.0, 0.05, 0.0)["TOKEN"]  # cont never dies
     print(f"    routes/dissociated  -> {t_routes:24s} expect WINDING-ROUTES")
     print(f"    dies/annihilated    -> {t_dies:24s} expect WINDING-DIES")
     print(f"    short-lived/decays  -> {t_part:24s} expect PARTIAL")
     print(f"    id-below-ceiling    -> {t_mech:24s} expect WINDING-FAILS-MECHANISM")
     print(f"    routes-not-dissoc   -> {t_conf:24s} expect MEMORY-CONFOUND")
+    print(f"    cont-never-dies     -> {t_nosep:24s} expect NO-SEPARATION-WINDOW (the referee-punch token)")
     adj_ok = (t_routes == "WINDING-ROUTES" and t_dies == "WINDING-DIES" and t_part == "PARTIAL"
-              and t_mech == "WINDING-FAILS-MECHANISM" and t_conf == "MEMORY-CONFOUND")
+              and t_mech == "WINDING-FAILS-MECHANISM" and t_conf == "MEMORY-CONFOUND"
+              and t_nosep == "NO-SEPARATION-WINDOW")
     out["s7_adjudicator"] = {"routes": t_routes, "dies": t_dies, "partial": t_part,
-                             "mechanism": t_mech, "confound": t_conf, "pass": bool(adj_ok)}
-    print(f"    -> adjudicator fires all 5 frozen tokens: {'PASS' if adj_ok else 'FAIL'}")
+                             "mechanism": t_mech, "confound": t_conf, "no_separation": t_nosep,
+                             "pass": bool(adj_ok)}
+    print(f"    -> adjudicator fires all 6 frozen tokens: {'PASS' if adj_ok else 'FAIL'}")
 
     # --- E. runtime projection ---
     print("\n[E] RUNTIME PROJECTION (micro-benchmark × frozen verdict grid):")
@@ -879,7 +1040,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", action="store_true", help="GATED verdict grid (refuses until prereg committed)")
     ap.add_argument("--confirm-verdict", action="store_true")
+    ap.add_argument("--carry-sweep", action="store_true",
+                    help="pre-verdict SEPARATION diagnostic: fidelity+acc vs carry length, both address "
+                         "types; finds the separation window + pins the verdict carry (NOT gated)")
     args = ap.parse_args()
+    if args.carry_sweep:
+        carry_sweep()
+        sys.exit(0)
     if args.run:
         ok, why = prereg_committed()
         if not ok:

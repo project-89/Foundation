@@ -2,7 +2,7 @@
   "mode": "smoke",
   "scale": {
     "L_INT": 16,
-    "N_SETTLE": 30,
+    "N_SETTLE": 60,
     "W_SITES": 4,
     "D_SEP": 3,
     "R_READ": 1,
@@ -61,11 +61,11 @@
       "fid_long_carry": 0.25
     },
     "separation": {
-      "inter_key_sep_S": 1.116365652844362,
-      "intra_key_noise_Nz": 0.07897937461076532,
-      "dprime_S_over_Nz": 14.134901147877603,
-      "inter_min": 0.29289321881345254,
-      "intra_max": 0.42264973081037416,
+      "inter_key_sep_S": 1.0398341097018002,
+      "intra_key_noise_Nz": 0.25443675184763354,
+      "dprime_S_over_Nz": 4.086807830043722,
+      "inter_min": 0.18350341907227397,
+      "intra_max": 1.0,
       "collisions_exist": true,
       "intra_key_noise_positive": true,
       "n_key_classes": 8
@@ -78,22 +78,24 @@
       5,
       10,
       20,
-      40
+      40,
+      60
     ],
     "fidelity": {
       "0": 1.0,
       "5": 1.0,
-      "10": 0.9722222222222222,
+      "10": 1.0,
       "20": 0.9722222222222222,
-      "40": 0.8888888888888888
+      "40": 0.9513888888888888,
+      "60": 0.8819444444444443
     },
     "kill_fracs": {
-      "intact": 0.9444444444444444,
+      "intact": 0.8611111111111112,
       "flipped": 0.0,
-      "hopped": 0.027777777777777776,
+      "hopped": 0.1111111111111111,
       "annihilated": 0.027777777777777776
     },
-    "operating_carry": 30,
+    "operating_carry": 60,
     "n_probe": 12,
     "survival_finite": true,
     "decay_reachable": true
@@ -112,17 +114,17 @@
       "n": 100
     },
     "winding": {
-      "acc": 0.31,
+      "acc": 0.29,
       "accd": {
-        "1": 0.2,
-        "2": 0.4117647058823529,
-        "3": 0.18181818181818182,
+        "1": 0.35,
+        "2": 0.11764705882352941,
+        "3": 0.36363636363636365,
         "4": 0.3333333333333333,
-        "5": 0.42105263157894735,
-        "6": 0.2777777777777778
+        "5": 0.3684210526315789,
+        "6": 0.2222222222222222
       },
-      "margin_mean": -0.31203181539935143,
-      "frac_margin_pos": 0.3,
+      "margin_mean": -0.3427072499903857,
+      "frac_margin_pos": 0.25,
       "n": 100
     },
     "cont_imprint": {
@@ -135,27 +137,27 @@
         "5": 1.0,
         "6": 1.0
       },
-      "margin_mean": 0.24405069941278254,
+      "margin_mean": 0.19478862562366436,
       "frac_margin_pos": 1.0,
       "n": 100
     },
     "cont_fixedk": {
-      "best_structured": 0.16,
-      "best_family": "F2_field",
+      "best_structured": 0.12,
+      "best_family": "F3_fp",
       "acc": {
-        "F2_field": 0.16,
-        "F3_fp": 0.13,
-        "F4_wind": 0.08,
-        "F5_fied": 0.16,
-        "Fall": 0.11
+        "F2_field": 0.09,
+        "F3_fp": 0.12,
+        "F4_wind": 0.11,
+        "F5_fied": 0.11,
+        "Fall": 0.1
       },
       "accd_best": {
         "1": 0.15,
-        "2": 0.17647058823529413,
-        "3": 0.09090909090909091,
+        "2": 0.11764705882352941,
+        "3": 0.0,
         "4": 0.06666666666666667,
-        "5": 0.2631578947368421,
-        "6": 0.16666666666666666
+        "5": 0.21052631578947367,
+        "6": 0.1111111111111111
       }
     },
     "attention": {
@@ -175,31 +177,31 @@
   "s5_capacity": {
     "curve": {
       "3": {
-        "acc": 0.4666666666666667,
-        "frac_margin_pos": 0.36666666666666664,
-        "margin_over_chance": 0.3416666666666667,
+        "acc": 0.5,
+        "frac_margin_pos": 0.5,
+        "margin_over_chance": 0.375,
         "vortex_load_per_ctx": 3
       },
       "4": {
-        "acc": 0.36666666666666664,
+        "acc": 0.43333333333333335,
         "frac_margin_pos": 0.36666666666666664,
-        "margin_over_chance": 0.24166666666666664,
+        "margin_over_chance": 0.30833333333333335,
         "vortex_load_per_ctx": 4
       },
       "6": {
-        "acc": 0.3333333333333333,
-        "frac_margin_pos": 0.26666666666666666,
-        "margin_over_chance": 0.20833333333333331,
+        "acc": 0.2,
+        "frac_margin_pos": 0.2,
+        "margin_over_chance": 0.07500000000000001,
         "vortex_load_per_ctx": 6
       },
       "8": {
-        "acc": 0.16666666666666666,
-        "frac_margin_pos": 0.1,
-        "margin_over_chance": 0.04166666666666666,
+        "acc": 0.26666666666666666,
+        "frac_margin_pos": 0.23333333333333334,
+        "margin_over_chance": 0.14166666666666666,
         "vortex_load_per_ctx": 8
       }
     },
-    "R_max_routing": 6,
+    "R_max_routing": 8,
     "sane": true
   },
   "s6_phase": {
@@ -240,23 +242,24 @@
     "partial": "PARTIAL",
     "mechanism": "WINDING-FAILS-MECHANISM",
     "confound": "MEMORY-CONFOUND",
+    "no_separation": "NO-SEPARATION-WINDOW",
     "pass": true
   },
   "runtime_projection": {
-    "sec_per_winding_context": 0.034929871559143066,
-    "sec_per_cont_context": 0.03293609619140625,
-    "sec_per_fixedk_context": 0.01629495620727539,
+    "sec_per_winding_context": 0.027977943420410156,
+    "sec_per_cont_context": 0.027016043663024902,
+    "sec_per_fixedk_context": 0.012310028076171875,
     "N_INT": 256,
     "winding_context_runs": 108000,
     "cont_context_runs": 108000,
-    "projected_total_hours": 2.5275444865226744,
+    "projected_total_hours": 2.02129651705424,
     "note": "WINDING/CONT context = (2R+2) settles of N_SETTLE each (baseline+imprint per binding + query); 3 phases \u00d7 3 seeds \u00d7 2 tasks (routing + memory-control \u00a711) \u00d7 2 imprint arms + fixed-K floor + survival sweep + capacity + id ceiling."
   },
   "gate_status": {
-    "prereg_committed_clean": false,
-    "detail": "docs/WINDING_ADDRESS_PREREG_2026-07-07.md is not git-tracked (commit it BEFORE launch)",
+    "prereg_committed_clean": true,
+    "detail": "committed",
     "prereg": "docs/WINDING_ADDRESS_PREREG_2026-07-07.md"
   },
   "smoke_pass": true,
-  "runtime_seconds": 9.8
+  "runtime_seconds": 12.9
 }

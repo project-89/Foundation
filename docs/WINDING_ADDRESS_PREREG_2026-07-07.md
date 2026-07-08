@@ -1,5 +1,66 @@
 # PRE-REGISTRATION — THE WINDING-ADDRESS PRE-TEST: can an INTEGER winding survive the coupled carry and content-address, where every CONTINUOUS address was smoothly erased? (2026-07-07)
 
+---
+> ## ⚠ AMENDMENT 2026-07-08 — CARRY-SWEEP SEPARATION FIX (referee-caught, blocking; the verdict gate has NEVER fired)
+>
+> This document is git-committed (`29c5e2b`) but the **verdict has NEVER run** (no `--run` output exists).
+> A pre-fire amendment with full disclosure is therefore legal under standing practice — **the exact same
+> move made for the resonance-routing gate** (commit `a90d643`, which amended its prereg BEFORE the gate
+> opened and pinned the operating point from an exhibited `locking_sweep`). This amendment **adds §5b**
+> (the carry-sweep separation diagnostic + table), **adds one both-way token** (`NO-SEPARATION-WINDOW`)
+> to §5, and **pins the verdict carry**. Every other section (question §0, address §1, pipeline §2, guards
+> §3, controls §4, grid + the other five tokens §5, gate + reuse §7) is UNCHANGED. `winding_address.py`
+> is rebuilt to match (`carry_sweep()`, `--carry-sweep`, `adjudicate()` gains the token, smoke S7 checks it).
+>
+> **THE DEFECT (a pre-doomed-in-one-direction rig).** In smoke the **CONTINUOUS imprint control**
+> (`CONT-IMPRINT`, the matched Gaussian-bump address, §4b) scored `acc = 1.000` — it **also survives** the
+> gentle operating carry `N_SETTLE = 60`. But `WINDING-ROUTES` requires the winding arm to beat the
+> continuous floor by `≥ WIND_MARGIN = 0.10` (§5). If the continuous address does not die at verdict scale,
+> that condition is **structurally unwinnable** and the positive token **can never fire** — the exact defect
+> class the resonance referee caught (a positive gated on an event the operator forbids by construction).
+>
+> **THE FIX (mechanism-existence-before-gate).** `--carry-sweep` sweeps the carry length `N_SETTLE` over the
+> ladder `{60, 120, 200, 300, 400, 600}` (3 seeds), measuring — for BOTH address types — the address-retention
+> **fidelity** (winding: rounded-differential-loop-sum match; continuous: fraction of the fresh
+> `CONT_REF_CARRY=3`-step differential-mean-phase **amplitude** retained, a pure diffusion-decay ratio, **no
+> tuned threshold**) AND the end-to-end retrieval **accuracy** (both arms, same `ca3` wire). The physics bet:
+> the continuous bump **diffuses away smoothly** (fidelity decays with carry) while the integer winding is
+> **topologically protected** (decays only by v/av annihilation or a core-hop — slower). The **separation
+> window** = carries where the continuous bump has provably decayed (`cont_fid < CONT_DEAD = 0.50`) while the
+> winding survives (`wind_fid ≥ SURV_FLOOR = 0.50`). The bump is **NOT retuned** (`CONT_AMP=1.2`, `CONT_SIG=2.0`
+> UNCHANGED — it remains the strongest reasonable continuous address, per §4b; tuning it to die would rig the control).
+>
+> **THE RESULT (the deliverable — mean over 3 seeds, `L_INT=16`, `W=4`, `D_SEP=3`, `n_probe=24`, `n_ho=40`):**
+>
+> | carry `N_SETTLE` | winding fidelity | continuous fidelity | winding acc | continuous acc | acc margin | separated? |
+> |---|---|---|---|---|---|---|
+> | **60** | 0.917 | 0.808 | 0.342 | **1.000** | −0.658 | no |
+> | 120 | 0.764 | 0.676 | 0.308 | 0.975 | −0.667 | no |
+> | 200 | 0.528 | 0.557 | 0.233 | 0.933 | −0.700 | no |
+> | 300 | 0.317 | 0.457 | 0.158 | 0.867 | −0.708 | no |
+> | 400 | 0.229 | 0.382 | 0.125 | 0.808 | −0.683 | no |
+> | 600 | 0.101 | 0.259 | 0.117 | 0.700 | −0.583 | no |
+>
+> **NO SEPARATION WINDOW EXISTS.** The winding fidelity decays **FASTER** than the continuous bump (they cross
+> at `~carry 200`: `wind_fid 0.528 < cont_fid 0.557`), and the continuous retrieval accuracy **dominates the
+> winding at every carry** (acc margin stays `≈ −0.6`, never approaching `+WIND_MARGIN`). At **no** carry
+> length does the imprinted vortex outlast the smooth address. This is a **real physics finding, reportable**:
+> at this operating point the imprinted v/av pair annihilates/hops out of the readout loop as fast as — indeed
+> faster than — the Gaussian bump diffuses, so **topological protection buys nothing here**. (The winding's
+> `d'` is high because the imprint is CLEANLY written; the failure is in the CARRY, not the write — see the
+> kill-mode fractions, §4a.) `TOKEN = NO-SEPARATION-WINDOW` (written to `winding_address_carry_sweep.json`).
+>
+> **PINNED CONSTANTS.** Because no window exists, the verdict carry is **pinned at the native operating carry
+> `N_SETTLE = 60`** (unchanged) — the winding's **highest-fidelity** point (`wind_fid = 0.917`) and `rc`'s own
+> `run_to_query` operating point, i.e. the point **most generous to the topological bet**: if the winding
+> cannot beat the continuous floor where it is strongest, it beats it nowhere. `CONT_DEAD = 0.50`,
+> `CONT_ALIVE_CEIL = CHANCE + WIND_MARGIN = 0.225`, `CARRY_LADDER = {60,120,200,300,400,600}`,
+> `CONT_REF_CARRY = 3`, `SWEEP_SEEDS = {101,102,103}`. The smoke re-runs AT the pinned carry (`N_SETTLE_SMOKE`
+> raised `30 → 60`) — ALL PASS, six tokens reachable. The verdict is **no longer pre-doomed**: `NO-SEPARATION-WINDOW`
+> is the pre-registered, disclosed **expected** outcome, while `WINDING-ROUTES` stays defined and fireable IF
+> the full-scale (`N_TRAIN=4000`) physics surprises the bench-scale sweep. Projected verdict runtime ≈ 2.0 h.
+---
+
 **STATUS: EXPERIMENT PRE-REGISTRATION (no lake, no Lean node touched). This freezes — BEFORE any
 verdict run — the winding-key configuration space, the imprint/carry/read/retrieve pipeline, the
 survival + kill-mode measurement, the continuous-address A/B, the anti-triviality + anti-smuggling
@@ -227,6 +288,15 @@ target).**
   long ones (a transient integer memory, not a durable wire).
 - **`MEMORY-CONFOUND`** — would-be `WINDING-ROUTES` whose critical win does NOT survive the §11
   memory dissociation (interaction `≤ MEM_MATCHED_MARGIN`). The gain is memory, not content-routing.
+- **`NO-SEPARATION-WINDOW`** *(added by AMENDMENT 2026-07-08; the referee-punch token)* — the CONTINUOUS
+  control did NOT die at the operating carry (`continuous_floor ≥ CONT_ALIVE_CEIL = CHANCE + WIND_MARGIN =
+  0.225`) **AND** the winding does not beat it (`winding_crit − continuous_floor < WIND_MARGIN`). ⇒ **there
+  is no carry length at which the integer winding separates from the smooth address** — the winding dies as
+  fast as (or faster than) the bump, so **topological protection buys nothing at this operating point**. A
+  real physics finding about vortex lifetime vs. diffusive spreading at criticality, established BEFORE the
+  gate by the §5b carry-sweep and confirmed at verdict scale. (Takes precedence over `WINDING-DIES`/`PARTIAL`
+  when the continuous floor is still alive: the honest headline is the absent separation, not the winding's
+  own decay curve.)
 
 Aggregate rule: mean over seeds; then **single-seed-removal** re-adjudication — a token that flips
 under dropping any one seed is annotated `(seed-removal flip: …)` (mirrors
@@ -236,6 +306,26 @@ under dropping any one seed is annotated `(seed-removal flip: …)` (mirrors
 `[winding_crit − winding_offcrit](routing) − [winding_crit − winding_offcrit](memory-control)`, not the
 main effect — the memory-control target is position-addressed and solvable by recency, so a winding
 that "routes" equally on it is a memory confound.
+
+### 5b. THE CARRY-SWEEP SEPARATION DIAGNOSTIC (added by AMENDMENT 2026-07-08 — mechanism-existence before the gate)
+
+`python3 winding_address.py --carry-sweep` (NOT gated — a pre-verdict diagnostic, the analog of the
+resonance `locking_sweep`, `a90d643`). For each carry `N_SETTLE ∈ CARRY_LADDER = {60,120,200,300,400,600}`
+and each seed `∈ {101,102,103}` it measures, for BOTH the WINDING and the matched CONTINUOUS-IMPRINT address:
+- **address-retention fidelity** — winding: `mean_active_sites[ round(differential loop-sum) == q ]`
+  (self-normalised, tops at 1.0 fresh; a topological quantity unchanged until a core-tear); continuous:
+  `mean_active_sites[ clip(|Δmean-phase(N)| / |Δmean-phase(CONT_REF_CARRY=3)|, 0, 1) ]` — the fraction of
+  the FRESH bump amplitude that survives the carry, a **pure diffusion-decay ratio with no tuned threshold**;
+- **end-to-end retrieval accuracy** — both arms through the SAME unchanged `ca3_retrieve` wire.
+
+The **separation window** is the set of carries with `cont_fid < CONT_DEAD = 0.50` (the continuous bump has
+provably diffused away) AND `wind_fid ≥ SURV_FLOOR = 0.50` (the winding still survives). The verdict carry is
+pinned at the window CENTRE. **The continuous bump is NEVER retuned** (`CONT_AMP=1.2`, `CONT_SIG=2.0`
+UNCHANGED per §4b) — it stays the strongest reasonable continuous address; tuning it to die faster would rig
+the control. **Measured result: the window is EMPTY** (table in the AMENDMENT banner above) — the winding
+fidelity decays faster than the bump and the continuous retrieval accuracy dominates at every carry ⇒
+`TOKEN = NO-SEPARATION-WINDOW`, and the verdict carry stays at the native operating point `N_SETTLE = 60`
+(winding's highest-fidelity, most-generous point). Emits `winding_address_carry_sweep.json`.
 
 ---
 
@@ -255,7 +345,8 @@ that "routes" equally on it is a memory confound.
   above chance.
 - **S5 CAPACITY CURVE** sane (`acc ≤ 1`); **S6 PHASE CERTIFICATE** `dis < crit < ord`.
 - **S7 ADJUDICATOR** fires all frozen tokens on synthetic outcomes (WINDING-ROUTES / WINDING-DIES /
-  PARTIAL / WINDING-FAILS-MECHANISM / MEMORY-CONFOUND reachable).
+  PARTIAL / WINDING-FAILS-MECHANISM / MEMORY-CONFOUND / **NO-SEPARATION-WINDOW** reachable — six tokens
+  since AMENDMENT 2026-07-08).
 - **E RUNTIME PROJECTION** (micro-benchmark × frozen grid) + **GATE** self-check.
 
 ---
@@ -286,6 +377,8 @@ kill-mode classifier. No physics function is forked.
 
 ---
 
-*Frozen 2026-07-07. Anti-triviality + anti-smuggling in code (smoke S2/S2b). The verdict is GATED on
-this file being committed clean. A NULL (`WINDING-DIES`) is a result — a measurement of vortex lifetime
-at criticality, not a failure of the program.*
+*Frozen 2026-07-07; AMENDED 2026-07-08 (carry-sweep separation fix, §5b + `NO-SEPARATION-WINDOW` token,
+pre-fire and disclosed — resonance precedent `a90d643`). Anti-triviality + anti-smuggling in code (smoke
+S2/S2b). The verdict is GATED on this file being committed clean. A NULL (`WINDING-DIES` /
+`NO-SEPARATION-WINDOW`) is a result — a measurement of vortex lifetime vs. diffusive spreading at
+criticality, not a failure of the program.*
