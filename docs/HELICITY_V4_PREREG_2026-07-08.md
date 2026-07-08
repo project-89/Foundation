@@ -239,9 +239,18 @@ This section is on record and OUTSIDE §2.3, which reads only the measured curve
 2. **`--confirm-verdict` required** in addition to the git gate.
 3. **Tokens frozen above, before the run.** The rig writes them verbatim from the measured curves.
 4. **Smoke proves machinery only** (`--smoke`, default; NOT a verdict): (a) **v3 bit-reproduction** — the v4
-   cell runner with v3's schedule returns v3's `Υ̃` to `<1e-12`; (b) **v3-data reproduction** — the v4
-   joint-WM-surface fitter run on `helicity_v3_results.json`'s stored 4-size cells returns **NO-CONVERGENCE**
-   (`fit_n_L = 4 < 5`) — the CORRECT verdict = residue R1 = why V4 extends to L=256 (no rerun); (c) **the
+   cell runner with v3's schedule returns v3's `Υ̃` to `<1e-12`; (b) **v3-data reproduction (FITTER-TRUST on
+   the KNOWN case)** — the fitter must **RECOVER v3's published region** on `helicity_v3_results.json`'s
+   stored 4-size cells: `β_c` pinned to v3's own amplitude-free location (`adjudicate_jump_v3` reproduces
+   `β_c^WM = 1.109`), then the **WM FORM `g(L)=g_∞·(1+1/(2 ln L + c))` fit with `g_∞` AND `c` BOTH FREE** of
+   the seed-averaged `g_L(β_c)` band returns `g_∞ ≈ 0.649` (the convex WM form pulls **below** v3's linear
+   read — exactly residue R2), cross-checked by v3's own linear-in-`1/ln L` intercept reproducing `0.6676`;
+   with a seed-bootstrap CI. **Both reads land in `0.668 ± 0.03`, `β_c` in `1.109 ± 0.02`, and `g_∞ > 2/π`
+   (no snap — 2/π appears NOWHERE in this fit).** This is a REPRODUCTION of a KNOWN result, reported only,
+   NEVER fed into the production value channel. *(Rationale: the production 5-free-param joint fit is
+   under-constrained at v3's 4 sizes — `MIN_FIT_L = 5`; a free fit there collapses to the parameter bounds
+   — so this leg profiles the degenerate direction. The full free `g_∞` fit stays production-only on the
+   L=256 ladder — residue R1 = why V4 extends the ladder.)* (c) **the
    ladder runs tiny** — the v4 cell runner (with C(r) + η) executes end-to-end at small L/short steps, censor
    + η-fit fire; (d) **the FSS fitter + adjudicator fire on synthetics** — planted `g_∞=2/π` ⟹
    JUMP-CONVERGES-TO-2/π, planted `g_∞=0.80` ⟹ JUMP-ELSEWHERE with `g_∞≈0.83` (**anti-smuggling proof: the

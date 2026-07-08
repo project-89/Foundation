@@ -1,0 +1,365 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "K_BKT_import_ROLE": "[UNIV-2/pi]/[RENORM-Upsilon] renormalized universal jump VALUE (NOT bare coupling); enters ONLY the adjudication comparison",
+    "TWO_OVER_PI": 0.6366197723675814,
+    "eta_target_1over4": 0.25,
+    "D_fixed": 1.0,
+    "DT": 0.01,
+    "ladder_L": [
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256
+    ],
+    "L_large_block": [
+      96,
+      128,
+      192,
+      256
+    ],
+    "per_L_schedule": {
+      "32": {
+        "betas": [
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.08,
+          1.1,
+          1.12,
+          1.14,
+          1.16,
+          1.18,
+          1.2,
+          1.25,
+          1.35,
+          1.5
+        ],
+        "seeds": [
+          101,
+          102,
+          103
+        ],
+        "anneal": 15000,
+        "burn_min": 20000,
+        "burn_max": 60000,
+        "n_samples": 3000,
+        "sample_every": 10
+      },
+      "48": {
+        "betas": [
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.08,
+          1.1,
+          1.12,
+          1.14,
+          1.16,
+          1.18,
+          1.2,
+          1.25,
+          1.35,
+          1.5
+        ],
+        "seeds": [
+          101,
+          102,
+          103
+        ],
+        "anneal": 15000,
+        "burn_min": 20000,
+        "burn_max": 60000,
+        "n_samples": 3000,
+        "sample_every": 10
+      },
+      "64": {
+        "betas": [
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.08,
+          1.1,
+          1.12,
+          1.14,
+          1.16,
+          1.18,
+          1.2,
+          1.25,
+          1.35,
+          1.5
+        ],
+        "seeds": [
+          101,
+          102,
+          103
+        ],
+        "anneal": 15000,
+        "burn_min": 20000,
+        "burn_max": 60000,
+        "n_samples": 3000,
+        "sample_every": 10
+      },
+      "96": {
+        "betas": [
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.08,
+          1.1,
+          1.12,
+          1.14,
+          1.16,
+          1.18,
+          1.2,
+          1.25,
+          1.35,
+          1.5
+        ],
+        "seeds": [
+          101,
+          102,
+          103
+        ],
+        "anneal": 15000,
+        "burn_min": 20000,
+        "burn_max": 60000,
+        "n_samples": 3000,
+        "sample_every": 10
+      },
+      "128": {
+        "betas": [
+          1.02,
+          1.06,
+          1.09,
+          1.12,
+          1.15,
+          1.2
+        ],
+        "seeds": [
+          101,
+          102,
+          103,
+          104
+        ],
+        "anneal": 30000,
+        "burn_min": 40000,
+        "burn_max": 80000,
+        "n_samples": 3000,
+        "sample_every": 12
+      },
+      "192": {
+        "betas": [
+          1.02,
+          1.06,
+          1.09,
+          1.12,
+          1.15,
+          1.2
+        ],
+        "seeds": [
+          101,
+          102,
+          103,
+          104
+        ],
+        "anneal": 45000,
+        "burn_min": 50000,
+        "burn_max": 100000,
+        "n_samples": 3000,
+        "sample_every": 14
+      },
+      "256": {
+        "betas": [
+          1.04,
+          1.08,
+          1.11,
+          1.14,
+          1.18
+        ],
+        "seeds": [
+          101,
+          102,
+          103,
+          104
+        ],
+        "anneal": 55000,
+        "burn_min": 55000,
+        "burn_max": 105000,
+        "n_samples": 3000,
+        "sample_every": 16
+      }
+    },
+    "censor_rule": "NOT(ups_stationary AND non_negative) [v3, imported]; r-plateau only sizes burn",
+    "ups_stat_tol": 0.1,
+    "ups_neg_floor": 0.05,
+    "wm_form": "joint surface g(L,b)=g_inf*(1+1/(2 ln L+c))+S*(b-beta_c)+Q*(b-beta_c)^2; g_inf,c,beta_c,S,Q ALL FREE & bounded; at b=beta_c -> WM form; 2/pi NOT in the fit",
+    "beta_c_route": "AMPLITUDE-FREE (free param of the joint WM-surface fit) [PRIMARY]; v3 WM-2/pi locator [CORROB, reported only]",
+    "fit_win": [
+      1.02,
+      1.2
+    ],
+    "fit_L": [
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256
+    ],
+    "g_inf_bounds": [
+      0.45,
+      0.85
+    ],
+    "eta_route": "eta = -slope log C(r) vs log r, C(r) via FFT structure factor [INDEPENDENT of Upsilon]",
+    "B_boot": 1000,
+    "min_fit_L": 5,
+    "sane_c_fit": [
+      -1.0,
+      60.0
+    ],
+    "ci_max_width": 0.26,
+    "boot_fail_max": 0.1,
+    "beta_c_lattice_import": 1.12,
+    "beta_c_tol": 0.06,
+    "loc_agree_tol": 0.05,
+    "eta_tol": 0.06,
+    "budget_hours": 7.0,
+    "imported_from": "helicity_v3.py (anneal_from_order, estimator_from_moments, run_helicity_cell_v3, adjudicate_jump_v3) -> edge_memory_v2.py (lattice/estimator primitives)"
+  },
+  "v3_bit_repro": {
+    "upsilon_v3": 0.6188983339101404,
+    "upsilon_v4": 0.6188983339101404,
+    "max_abs_diff": 0.0,
+    "eta_v4": 0.24638801812665234,
+    "pass": true
+  },
+  "v3_data_repro": {
+    "pass": true,
+    "beta_c": 1.108997896714295,
+    "g_inf_wm": 0.6491296607570204,
+    "c_wm": 14.832206354294163,
+    "g_inf_lin": 0.6675776847787186,
+    "g_inf_wm_ci95": [
+      0.6021390194615021,
+      0.6737355326121689
+    ],
+    "boot_fail": 0,
+    "gband": {
+      "32": 0.6805,
+      "48": 0.6717,
+      "64": 0.6836,
+      "96": 0.6745
+    },
+    "Lsizes": [
+      32,
+      48,
+      64,
+      96
+    ],
+    "checks": {
+      "beta_c_ok": true,
+      "ginf_wm_ok": true,
+      "ginf_lin_ok": true,
+      "no_2pi_snap": true
+    },
+    "refs": {
+      "V3_G_INF_REF": 0.668,
+      "V3_BETA_C_REF": 1.109,
+      "V3_REPRO_G_TOL": 0.03,
+      "V3_REPRO_BC_TOL": 0.02
+    }
+  },
+  "ladder_tiny": {
+    "beta_upsilon": 0.6962805827277486,
+    "eta": 0.21233053128745777,
+    "censored": false,
+    "n_corr": 16,
+    "pass": true
+  },
+  "adjudicator_bothway": {
+    "planted_2overpi": {
+      "g_inf": 0.6121864382002331,
+      "ci": [
+        0.5595279444141453,
+        0.763185464656993
+      ],
+      "token": "JUMP-CONVERGES-TO-2/pi"
+    },
+    "planted_0.80": {
+      "g_inf": 0.8273270987147542,
+      "ci": [
+        0.7245486113248927,
+        0.8499525062453586
+      ],
+      "token": "JUMP-ELSEWHERE"
+    },
+    "few_sizes": {
+      "token": "NO-CONVERGENCE",
+      "reason": "joint WM fit did not converge (n_L=3, n_pts=24)"
+    },
+    "anti_smuggling_pass": true,
+    "both_way_pass": true,
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_site_step": 3.7388235796242955e-08,
+    "cells_total": 236,
+    "per_L": {
+      "32": {
+        "cells": 42,
+        "worst_min": 2.8139881789684296,
+        "typ_min": 2.2779904305934906
+      },
+      "48": {
+        "cells": 42,
+        "worst_min": 6.3314734026789665,
+        "typ_min": 5.125478468835354
+      },
+      "64": {
+        "cells": 42,
+        "worst_min": 11.255952715873718,
+        "typ_min": 9.111961722373962
+      },
+      "96": {
+        "cells": 42,
+        "worst_min": 25.325893610715866,
+        "typ_min": 20.501913875341415
+      },
+      "128": {
+        "cells": 24,
+        "worst_min": 35.77402114868164,
+        "typ_min": 30.873470306396488
+      },
+      "192": {
+        "cells": 24,
+        "worst_min": 103.09533834457397,
+        "typ_min": 89.31253910064697
+      },
+      "256": {
+        "cells": 20,
+        "worst_min": 169.8857625325521,
+        "typ_min": 149.46680068969727
+      }
+    },
+    "projected_h_worst": 5.9080404989007445,
+    "projected_h_typ": 5.111169243231416,
+    "budget_h": 7.0,
+    "under_budget": true
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/HELICITY_V4_PREREG_2026-07-08.md has UNCOMMITTED changes (freeze it BEFORE launch)",
+    "prereg": "docs/HELICITY_V4_PREREG_2026-07-08.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 20.8
+}
