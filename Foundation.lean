@@ -15,6 +15,7 @@ import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung0_Substrate.BandEdge
 import Foundation.Rung0_Substrate.VortexMarginality
 import Foundation.Rung0_Substrate.McBryanSpencer
+import Foundation.Rung0_Substrate.NelsonKosterlitz
 import Foundation.Rung0_Substrate.Ascent
 import Foundation.Rung0_Substrate.LaSalle
 import Foundation.Rung0_Substrate.GibbsEntropy
