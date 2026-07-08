@@ -1,0 +1,5074 @@
+{
+  "mode": "verdict",
+  "anticheat_battery": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.12,
+      "global_prior": 0.12,
+      "chance": 0.125,
+      "n": 4000
+    },
+    "oracle_at_chance": true,
+    "memory_only": {
+      "acc_esn_ridge": 0.13875,
+      "acc_ewma_ridge_best": 0.1275,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "memory_only_fails": true,
+    "mem_fail_ceil": 0.225,
+    "passed": true
+  },
+  "depths": [
+    0,
+    2,
+    30,
+    60
+  ],
+  "ranks": [
+    "full",
+    16,
+    8,
+    4
+  ],
+  "style_gain": 10.934355232701687,
+  "raw_code_dprime_pin": 0.941778562478044,
+  "per_seed": {
+    "101": {
+      "disordered": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.024,
+            "dprime": 1.0131258644280017,
+            "frac_margin_pos": 0.024
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9895,
+          "accd": {
+            "1": 0.9969325153374233,
+            "2": 0.9903225806451613,
+            "3": 0.9941690962099126,
+            "4": 0.9846153846153847,
+            "5": 0.9830028328611898,
+            "6": 0.9883381924198251
+          },
+          "frac_margin_pos": 0.9895,
+          "dprime": 1.0001048390675902,
+          "inter_key_sep_S": 0.9305708462424609,
+          "intra_key_noise_Nz": 0.9304732962896604,
+          "collisions_exist": true,
+          "decay": 0.008594322917598207,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.142,
+          "best_family": "Fall",
+          "acc": {
+            "F2_field": 0.1355,
+            "F3_fp": 0.1375,
+            "F4_wind": 0.1325,
+            "F5_fied": 0.141,
+            "Fall": 0.142
+          },
+          "accd_best": {
+            "1": 0.1196319018404908,
+            "2": 0.17419354838709677,
+            "3": 0.1661807580174927,
+            "4": 0.1723076923076923,
+            "5": 0.16147308781869688,
+            "6": 0.061224489795918366
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0356082492329486,
+            "inter_key_sep_S": 0.26614964249471623,
+            "intra_key_noise_Nz": 0.25699838012283815,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0356082492329486,
+            "inter_key_sep_S": 0.26614964249471623,
+            "intra_key_noise_Nz": 0.25699838012283815,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0873589466451254,
+            "inter_key_sep_S": 0.30147221244460365,
+            "intra_key_noise_Nz": 0.2772517882661918,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0171577909737703,
+            "inter_key_sep_S": 0.3356696158827153,
+            "intra_key_noise_Nz": 0.3300074175918801,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0360821016910726,
+            "inter_key_sep_S": 0.2662783007758935,
+            "intra_key_noise_Nz": 0.2570050195262319,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0360821016910726,
+            "inter_key_sep_S": 0.2662783007758935,
+            "intra_key_noise_Nz": 0.2570050195262319,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0863321837264657,
+            "inter_key_sep_S": 0.30203147484910475,
+            "intra_key_noise_Nz": 0.2780286540099001,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0142952957034417,
+            "inter_key_sep_S": 0.33362941917330036,
+            "intra_key_noise_Nz": 0.3289273060681201,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0420498906520974,
+            "inter_key_sep_S": 0.2709996163853474,
+            "intra_key_noise_Nz": 0.2600639554942618,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0420498906520974,
+            "inter_key_sep_S": 0.2709996163853474,
+            "intra_key_noise_Nz": 0.2600639554942618,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.001,
+            "accd": {
+              "1": 0.006134969325153374,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.001,
+            "dprime": 1.0705455783582862,
+            "inter_key_sep_S": 0.31176052289084666,
+            "intra_key_noise_Nz": 0.29121648736239775,
+            "collisions_exist": true,
+            "decay": 0.006134969325153374,
+            "interaction": 0.001,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.006,
+            "accd": {
+              "1": 0.03374233128834356,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.006,
+            "dprime": 0.9798283944364065,
+            "inter_key_sep_S": 0.3128385833384696,
+            "intra_key_noise_Nz": 0.31927895243167875,
+            "collisions_exist": true,
+            "decay": 0.03374233128834356,
+            "interaction": 0.006,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.0175,
+            "accd": {
+              "1": 0.10736196319018405,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0175,
+            "dprime": 1.0446776377948677,
+            "inter_key_sep_S": 0.27941447414063786,
+            "intra_key_noise_Nz": 0.267464779595008,
+            "collisions_exist": true,
+            "decay": 0.10736196319018405,
+            "interaction": 0.0175,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.0175,
+            "accd": {
+              "1": 0.10736196319018405,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0175,
+            "dprime": 1.0446776377948677,
+            "inter_key_sep_S": 0.27941447414063786,
+            "intra_key_noise_Nz": 0.267464779595008,
+            "collisions_exist": true,
+            "decay": 0.10736196319018405,
+            "interaction": 0.0175,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0265,
+            "accd": {
+              "1": 0.147239263803681,
+              "2": 0.016129032258064516,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0265,
+            "dprime": 1.048753294120512,
+            "inter_key_sep_S": 0.32300630164010674,
+            "intra_key_noise_Nz": 0.30799073857592113,
+            "collisions_exist": true,
+            "decay": 0.147239263803681,
+            "interaction": 0.0265,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.0435,
+            "accd": {
+              "1": 0.22699386503067484,
+              "2": 0.03870967741935484,
+              "3": 0.0,
+              "4": 0.003076923076923077,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0435,
+            "dprime": 0.9472046746807513,
+            "inter_key_sep_S": 0.3004458594205718,
+            "intra_key_noise_Nz": 0.31719212061726254,
+            "collisions_exist": true,
+            "decay": 0.22699386503067484,
+            "interaction": 0.0435,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      },
+      "critical": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.02,
+            "dprime": 1.0030811838244267,
+            "frac_margin_pos": 0.02
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9895,
+          "accd": {
+            "1": 0.9969325153374233,
+            "2": 0.9903225806451613,
+            "3": 0.9941690962099126,
+            "4": 0.9846153846153847,
+            "5": 0.9830028328611898,
+            "6": 0.9883381924198251
+          },
+          "frac_margin_pos": 0.9895,
+          "dprime": 1.0001048390675902,
+          "inter_key_sep_S": 0.9305708462424609,
+          "intra_key_noise_Nz": 0.9304732962896604,
+          "collisions_exist": true,
+          "decay": 0.008594322917598207,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.144,
+          "best_family": "F5_fied",
+          "acc": {
+            "F2_field": 0.1435,
+            "F3_fp": 0.116,
+            "F4_wind": 0.126,
+            "F5_fied": 0.144,
+            "Fall": 0.1375
+          },
+          "accd_best": {
+            "1": 0.15950920245398773,
+            "2": 0.14838709677419354,
+            "3": 0.15451895043731778,
+            "4": 0.15692307692307692,
+            "5": 0.12181303116147309,
+            "6": 0.12536443148688048
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0365084351795129,
+            "inter_key_sep_S": 0.29620028663152476,
+            "intra_key_noise_Nz": 0.285767367228638,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0365084351795129,
+            "inter_key_sep_S": 0.29620028663152476,
+            "intra_key_noise_Nz": 0.285767367228638,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0814722424823535,
+            "inter_key_sep_S": 0.2749407240738162,
+            "intra_key_noise_Nz": 0.25422818383459567,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1454602004772365,
+            "inter_key_sep_S": 0.29411983367926164,
+            "intra_key_noise_Nz": 0.25677001571658414,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.034535798995006,
+            "inter_key_sep_S": 0.29698604902806636,
+            "intra_key_noise_Nz": 0.2870717952115063,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.034535798995006,
+            "inter_key_sep_S": 0.29698604902806636,
+            "intra_key_noise_Nz": 0.2870717952115063,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0795062631723555,
+            "inter_key_sep_S": 0.275552394851486,
+            "intra_key_noise_Nz": 0.25525780095218487,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1404360316093962,
+            "inter_key_sep_S": 0.29305398123955384,
+            "intra_key_noise_Nz": 0.25696661024116607,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.003563921421196,
+            "inter_key_sep_S": 0.3103956975258189,
+            "intra_key_noise_Nz": 0.30929340015158413,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.003563921421196,
+            "inter_key_sep_S": 0.3103956975258189,
+            "intra_key_noise_Nz": 0.30929340015158413,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.048225700632326,
+            "inter_key_sep_S": 0.2841782457060419,
+            "intra_key_noise_Nz": 0.27110406235471596,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.003,
+            "accd": {
+              "1": 0.018404907975460124,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.003,
+            "dprime": 1.0718734037036755,
+            "inter_key_sep_S": 0.28129240038999853,
+            "intra_key_noise_Nz": 0.2624306185954803,
+            "collisions_exist": true,
+            "decay": 0.018404907975460124,
+            "interaction": 0.003,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.012,
+            "accd": {
+              "1": 0.0736196319018405,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.012,
+            "dprime": 0.9706688088456896,
+            "inter_key_sep_S": 0.32568802736842745,
+            "intra_key_noise_Nz": 0.3355295074905442,
+            "collisions_exist": true,
+            "decay": 0.0736196319018405,
+            "interaction": 0.012,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.012,
+            "accd": {
+              "1": 0.0736196319018405,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.012,
+            "dprime": 0.9706688088456896,
+            "inter_key_sep_S": 0.32568802736842745,
+            "intra_key_noise_Nz": 0.3355295074905442,
+            "collisions_exist": true,
+            "decay": 0.0736196319018405,
+            "interaction": 0.012,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0145,
+            "accd": {
+              "1": 0.08588957055214724,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0145,
+            "dprime": 1.012451041655811,
+            "inter_key_sep_S": 0.2920047703976088,
+            "intra_key_noise_Nz": 0.28841371916616354,
+            "collisions_exist": true,
+            "decay": 0.08588957055214724,
+            "interaction": 0.0145,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.033,
+            "accd": {
+              "1": 0.19938650306748465,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.033,
+            "dprime": 1.0043594840324859,
+            "inter_key_sep_S": 0.2719197792620678,
+            "intra_key_noise_Nz": 0.27073949475770825,
+            "collisions_exist": true,
+            "decay": 0.19938650306748465,
+            "interaction": 0.033,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      },
+      "ordered": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.0115,
+            "dprime": 0.8641478279006136,
+            "frac_margin_pos": 0.0115
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9895,
+          "accd": {
+            "1": 0.9969325153374233,
+            "2": 0.9903225806451613,
+            "3": 0.9941690962099126,
+            "4": 0.9846153846153847,
+            "5": 0.9830028328611898,
+            "6": 0.9883381924198251
+          },
+          "frac_margin_pos": 0.9895,
+          "dprime": 1.0001048390675902,
+          "inter_key_sep_S": 0.9305708462424609,
+          "intra_key_noise_Nz": 0.9304732962896604,
+          "collisions_exist": true,
+          "decay": 0.008594322917598207,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.1575,
+          "best_family": "Fall",
+          "acc": {
+            "F2_field": 0.1515,
+            "F3_fp": 0.1225,
+            "F4_wind": 0.1375,
+            "F5_fied": 0.146,
+            "Fall": 0.1575
+          },
+          "accd_best": {
+            "1": 0.13496932515337423,
+            "2": 0.17096774193548386,
+            "3": 0.15743440233236153,
+            "4": 0.14153846153846153,
+            "5": 0.17847025495750707,
+            "6": 0.16034985422740525
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0805439954278162,
+            "inter_key_sep_S": 0.30378753512656664,
+            "intra_key_noise_Nz": 0.2811431430945938,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0805439954278162,
+            "inter_key_sep_S": 0.30378753512656664,
+            "intra_key_noise_Nz": 0.2811431430945938,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0607531076328658,
+            "inter_key_sep_S": 0.29628375769915893,
+            "intra_key_noise_Nz": 0.27931453188040517,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0993207426521403,
+            "inter_key_sep_S": 0.2328512804718812,
+            "intra_key_noise_Nz": 0.21181377867038273,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0811930324674481,
+            "inter_key_sep_S": 0.30376162381736344,
+            "intra_key_noise_Nz": 0.28095040820243994,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0811930324674481,
+            "inter_key_sep_S": 0.30376162381736344,
+            "intra_key_noise_Nz": 0.28095040820243994,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0610707619149136,
+            "inter_key_sep_S": 0.29648277532549133,
+            "intra_key_noise_Nz": 0.2794184760971352,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0986157217121888,
+            "inter_key_sep_S": 0.23276833637461125,
+            "intra_key_noise_Nz": 0.2118742084009526,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.001,
+            "accd": {
+              "1": 0.006134969325153374,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.001,
+            "dprime": 1.0718021951961205,
+            "inter_key_sep_S": 0.3047979903467779,
+            "intra_key_noise_Nz": 0.28437895696883264,
+            "collisions_exist": true,
+            "decay": 0.006134969325153374,
+            "interaction": 0.001,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.001,
+            "accd": {
+              "1": 0.006134969325153374,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.001,
+            "dprime": 1.0718021951961205,
+            "inter_key_sep_S": 0.3047979903467779,
+            "intra_key_noise_Nz": 0.28437895696883264,
+            "collisions_exist": true,
+            "decay": 0.006134969325153374,
+            "interaction": 0.001,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.0025,
+            "accd": {
+              "1": 0.015337423312883436,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0025,
+            "dprime": 1.0533130590479058,
+            "inter_key_sep_S": 0.29937755802589117,
+            "intra_key_noise_Nz": 0.28422467133987667,
+            "collisions_exist": true,
+            "decay": 0.015337423312883436,
+            "interaction": 0.0025,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.006,
+            "accd": {
+              "1": 0.03680981595092025,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.006,
+            "dprime": 1.0757601253600724,
+            "inter_key_sep_S": 0.2323560012317242,
+            "intra_key_noise_Nz": 0.21599239064001494,
+            "collisions_exist": true,
+            "decay": 0.03680981595092025,
+            "interaction": 0.006,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.1265,
+            "accd": {
+              "1": 0.12576687116564417,
+              "2": 0.11935483870967742,
+              "3": 0.119533527696793,
+              "4": 0.12307692307692308,
+              "5": 0.11898016997167139,
+              "6": 0.15160349854227406
+            },
+            "frac_margin_pos": 0.1265,
+            "dprime": 1.0001048390675902,
+            "inter_key_sep_S": 0.9305708462424609,
+            "intra_key_noise_Nz": 0.9304732962896604,
+            "collisions_exist": true,
+            "decay": -0.025836627376629895,
+            "interaction": -0.0010000000000000009,
+            "mem_ctrl_acc": 0.1275,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.0175,
+            "accd": {
+              "1": 0.10736196319018405,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0175,
+            "dprime": 1.0442156053809748,
+            "inter_key_sep_S": 0.31206662920749584,
+            "intra_key_noise_Nz": 0.298852677166839,
+            "collisions_exist": true,
+            "decay": 0.10736196319018405,
+            "interaction": 0.0175,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.0175,
+            "accd": {
+              "1": 0.10736196319018405,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0175,
+            "dprime": 1.0442156053809748,
+            "inter_key_sep_S": 0.31206662920749584,
+            "intra_key_noise_Nz": 0.298852677166839,
+            "collisions_exist": true,
+            "decay": 0.10736196319018405,
+            "interaction": 0.0175,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0185,
+            "accd": {
+              "1": 0.11349693251533742,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0185,
+            "dprime": 1.0308469958057216,
+            "inter_key_sep_S": 0.3061664530467701,
+            "intra_key_noise_Nz": 0.29700474880606986,
+            "collisions_exist": true,
+            "decay": 0.11349693251533742,
+            "interaction": 0.0185,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.025,
+            "accd": {
+              "1": 0.147239263803681,
+              "2": 0.0032258064516129032,
+              "3": 0.0029154518950437317,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.025,
+            "dprime": 1.0420496634771588,
+            "inter_key_sep_S": 0.235648632816763,
+            "intra_key_noise_Nz": 0.22613954121000326,
+            "collisions_exist": true,
+            "decay": 0.147239263803681,
+            "interaction": 0.025,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      }
+    },
+    "102": {
+      "disordered": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.036,
+            "dprime": 1.245854330787243,
+            "frac_margin_pos": 0.036
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9915,
+          "accd": {
+            "1": 0.9938650306748467,
+            "2": 0.9903225806451613,
+            "3": 0.9941690962099126,
+            "4": 0.9907692307692307,
+            "5": 0.9943342776203966,
+            "6": 0.9854227405247813
+          },
+          "frac_margin_pos": 0.9915,
+          "dprime": 1.0488581481215389,
+          "inter_key_sep_S": 0.9580043352942931,
+          "intra_key_noise_Nz": 0.9133783600861936,
+          "collisions_exist": true,
+          "decay": 0.008442290150065368,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.1395,
+          "best_family": "F2_field",
+          "acc": {
+            "F2_field": 0.1395,
+            "F3_fp": 0.131,
+            "F4_wind": 0.1375,
+            "F5_fied": 0.1325,
+            "Fall": 0.1325
+          },
+          "accd_best": {
+            "1": 0.1165644171779141,
+            "2": 0.15806451612903225,
+            "3": 0.15451895043731778,
+            "4": 0.16615384615384615,
+            "5": 0.10764872521246459,
+            "6": 0.13702623906705538
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1530326258262116,
+            "inter_key_sep_S": 0.2254333023143305,
+            "intra_key_noise_Nz": 0.1955133768680614,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1530326258262116,
+            "inter_key_sep_S": 0.2254333023143305,
+            "intra_key_noise_Nz": 0.1955133768680614,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1095832083339954,
+            "inter_key_sep_S": 0.175762410309054,
+            "intra_key_noise_Nz": 0.1584039925883123,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0242959094434405,
+            "inter_key_sep_S": 0.12072858917256692,
+            "intra_key_noise_Nz": 0.11786495294915879,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1530866831996072,
+            "inter_key_sep_S": 0.22517065391102764,
+            "intra_key_noise_Nz": 0.19527643254557392,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1530866831996072,
+            "inter_key_sep_S": 0.22517065391102764,
+            "intra_key_noise_Nz": 0.19527643254557392,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1096777279486139,
+            "inter_key_sep_S": 0.17560481852909177,
+            "intra_key_noise_Nz": 0.15824848431780325,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0239595706326425,
+            "inter_key_sep_S": 0.12080116864906838,
+            "intra_key_noise_Nz": 0.11797454910688776,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0005,
+            "accd": {
+              "1": 0.003067484662576687,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0005,
+            "dprime": 1.1497312155992778,
+            "inter_key_sep_S": 0.22378382852654205,
+            "intra_key_noise_Nz": 0.19464012587489724,
+            "collisions_exist": true,
+            "decay": 0.003067484662576687,
+            "interaction": 0.0005,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0005,
+            "accd": {
+              "1": 0.003067484662576687,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0005,
+            "dprime": 1.1497312155992778,
+            "inter_key_sep_S": 0.22378382852654205,
+            "intra_key_noise_Nz": 0.19464012587489724,
+            "collisions_exist": true,
+            "decay": 0.003067484662576687,
+            "interaction": 0.0005,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.0025,
+            "accd": {
+              "1": 0.015337423312883436,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0025,
+            "dprime": 1.1119636174516396,
+            "inter_key_sep_S": 0.1757448672207614,
+            "intra_key_noise_Nz": 0.15804911641221456,
+            "collisions_exist": true,
+            "decay": 0.015337423312883436,
+            "interaction": 0.0025,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.006,
+            "accd": {
+              "1": 0.03067484662576687,
+              "2": 0.0064516129032258064,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.006,
+            "dprime": 1.0206213208638977,
+            "inter_key_sep_S": 0.12285704097385977,
+            "intra_key_noise_Nz": 0.12037475453664666,
+            "collisions_exist": true,
+            "decay": 0.03067484662576687,
+            "interaction": 0.006,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.0185,
+            "accd": {
+              "1": 0.11349693251533742,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0185,
+            "dprime": 1.1379375808815848,
+            "inter_key_sep_S": 0.22645818506746435,
+            "intra_key_noise_Nz": 0.19900756321978777,
+            "collisions_exist": true,
+            "decay": 0.11349693251533742,
+            "interaction": 0.0185,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.0185,
+            "accd": {
+              "1": 0.11349693251533742,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0185,
+            "dprime": 1.1379375808815848,
+            "inter_key_sep_S": 0.22645818506746435,
+            "intra_key_noise_Nz": 0.19900756321978777,
+            "collisions_exist": true,
+            "decay": 0.11349693251533742,
+            "interaction": 0.0185,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0235,
+            "accd": {
+              "1": 0.13190184049079753,
+              "2": 0.012903225806451613,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0235,
+            "dprime": 1.1151027395059554,
+            "inter_key_sep_S": 0.17904858475415697,
+            "intra_key_noise_Nz": 0.16056689523826673,
+            "collisions_exist": true,
+            "decay": 0.13190184049079753,
+            "interaction": 0.0235,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.037,
+            "accd": {
+              "1": 0.1656441717791411,
+              "2": 0.054838709677419356,
+              "3": 0.008746355685131196,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.037,
+            "dprime": 1.0156730207849713,
+            "inter_key_sep_S": 0.12582882328799364,
+            "intra_key_noise_Nz": 0.12388713760531493,
+            "collisions_exist": true,
+            "decay": 0.1656441717791411,
+            "interaction": 0.037,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      },
+      "critical": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.0215,
+            "dprime": 1.2727795942802937,
+            "frac_margin_pos": 0.0215
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9915,
+          "accd": {
+            "1": 0.9938650306748467,
+            "2": 0.9903225806451613,
+            "3": 0.9941690962099126,
+            "4": 0.9907692307692307,
+            "5": 0.9943342776203966,
+            "6": 0.9854227405247813
+          },
+          "frac_margin_pos": 0.9915,
+          "dprime": 1.0488581481215389,
+          "inter_key_sep_S": 0.9580043352942931,
+          "intra_key_noise_Nz": 0.9133783600861936,
+          "collisions_exist": true,
+          "decay": 0.008442290150065368,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.147,
+          "best_family": "F2_field",
+          "acc": {
+            "F2_field": 0.147,
+            "F3_fp": 0.136,
+            "F4_wind": 0.146,
+            "F5_fied": 0.1365,
+            "Fall": 0.1405
+          },
+          "accd_best": {
+            "1": 0.15030674846625766,
+            "2": 0.12903225806451613,
+            "3": 0.17784256559766765,
+            "4": 0.18769230769230769,
+            "5": 0.13314447592067988,
+            "6": 0.10495626822157435
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.205849550450876,
+            "inter_key_sep_S": 0.2125182413438015,
+            "intra_key_noise_Nz": 0.17623943323969346,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.205849550450876,
+            "inter_key_sep_S": 0.2125182413438015,
+            "intra_key_noise_Nz": 0.17623943323969346,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1847936874197689,
+            "inter_key_sep_S": 0.19814397143710694,
+            "intra_key_noise_Nz": 0.16723921940251282,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.2221114155098518,
+            "inter_key_sep_S": 0.13885399237249824,
+            "intra_key_noise_Nz": 0.11361811256346856,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.2056101739259297,
+            "inter_key_sep_S": 0.21280145737850337,
+            "intra_key_noise_Nz": 0.17650934106299063,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.2056101739259297,
+            "inter_key_sep_S": 0.21280145737850337,
+            "intra_key_noise_Nz": 0.17650934106299063,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.1835955985219386,
+            "inter_key_sep_S": 0.19833341975283722,
+            "intra_key_noise_Nz": 0.16756856818368862,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.220022319507225,
+            "inter_key_sep_S": 0.13901053885357703,
+            "intra_key_noise_Nz": 0.11394098012053115,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.195627030209171,
+            "inter_key_sep_S": 0.21807331816793182,
+            "intra_key_noise_Nz": 0.18239242895820165,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.195627030209171,
+            "inter_key_sep_S": 0.21807331816793182,
+            "intra_key_noise_Nz": 0.18239242895820165,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.0005,
+            "accd": {
+              "1": 0.003067484662576687,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0005,
+            "dprime": 1.1654497434288977,
+            "inter_key_sep_S": 0.20181044404392806,
+            "intra_key_noise_Nz": 0.1731610008769462,
+            "collisions_exist": true,
+            "decay": 0.003067484662576687,
+            "interaction": 0.0005,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.006,
+            "accd": {
+              "1": 0.03680981595092025,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.006,
+            "dprime": 1.1854644030951764,
+            "inter_key_sep_S": 0.14112275698553578,
+            "intra_key_noise_Nz": 0.11904428055121076,
+            "collisions_exist": true,
+            "decay": 0.03680981595092025,
+            "interaction": 0.006,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.0115,
+            "accd": {
+              "1": 0.06748466257668712,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0115,
+            "dprime": 1.1762214180958193,
+            "inter_key_sep_S": 0.22506422174093885,
+            "intra_key_noise_Nz": 0.19134511434530288,
+            "collisions_exist": true,
+            "decay": 0.06748466257668712,
+            "interaction": 0.0115,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.0115,
+            "accd": {
+              "1": 0.06748466257668712,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0115,
+            "dprime": 1.1762214180958193,
+            "inter_key_sep_S": 0.22506422174093885,
+            "intra_key_noise_Nz": 0.19134511434530288,
+            "collisions_exist": true,
+            "decay": 0.06748466257668712,
+            "interaction": 0.0115,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0195,
+            "accd": {
+              "1": 0.1165644171779141,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0195,
+            "dprime": 1.1441250612628242,
+            "inter_key_sep_S": 0.2060532844709473,
+            "intra_key_noise_Nz": 0.18009681934902874,
+            "collisions_exist": true,
+            "decay": 0.1165644171779141,
+            "interaction": 0.0195,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.03,
+            "accd": {
+              "1": 0.17484662576687116,
+              "2": 0.00967741935483871,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.03,
+            "dprime": 1.1436516723392611,
+            "inter_key_sep_S": 0.14328601743574648,
+            "intra_key_noise_Nz": 0.125288163259242,
+            "collisions_exist": true,
+            "decay": 0.17484662576687116,
+            "interaction": 0.03,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      },
+      "ordered": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.025,
+            "dprime": 0.7751109077934084,
+            "frac_margin_pos": 0.025
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9915,
+          "accd": {
+            "1": 0.9938650306748467,
+            "2": 0.9903225806451613,
+            "3": 0.9941690962099126,
+            "4": 0.9907692307692307,
+            "5": 0.9943342776203966,
+            "6": 0.9854227405247813
+          },
+          "frac_margin_pos": 0.9915,
+          "dprime": 1.0488581481215389,
+          "inter_key_sep_S": 0.9580043352942931,
+          "intra_key_noise_Nz": 0.9133783600861936,
+          "collisions_exist": true,
+          "decay": 0.008442290150065368,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.163,
+          "best_family": "F5_fied",
+          "acc": {
+            "F2_field": 0.161,
+            "F3_fp": 0.144,
+            "F4_wind": 0.1415,
+            "F5_fied": 0.163,
+            "Fall": 0.154
+          },
+          "accd_best": {
+            "1": 0.13803680981595093,
+            "2": 0.15483870967741936,
+            "3": 0.16326530612244897,
+            "4": 0.19692307692307692,
+            "5": 0.14730878186968838,
+            "6": 0.17784256559766765
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9719851561580616,
+            "inter_key_sep_S": 0.21007220101692745,
+            "intra_key_noise_Nz": 0.21612696416812982,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9719851561580616,
+            "inter_key_sep_S": 0.21007220101692745,
+            "intra_key_noise_Nz": 0.21612696416812982,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9951755663132744,
+            "inter_key_sep_S": 0.19280411957121604,
+            "intra_key_noise_Nz": 0.19373879956224993,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.96020617113006,
+            "inter_key_sep_S": 0.14099009687708955,
+            "intra_key_noise_Nz": 0.14683315012562279,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.970082381930493,
+            "inter_key_sep_S": 0.2102206604707151,
+            "intra_key_noise_Nz": 0.216703925755635,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.970082381930493,
+            "inter_key_sep_S": 0.2102206604707151,
+            "intra_key_noise_Nz": 0.216703925755635,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9926669868145108,
+            "inter_key_sep_S": 0.1931161259930968,
+            "intra_key_noise_Nz": 0.19454271025251932,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9587360865910952,
+            "inter_key_sep_S": 0.1412768794024478,
+            "intra_key_noise_Nz": 0.14735742336013993,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0005,
+            "accd": {
+              "1": 0.003067484662576687,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0005,
+            "dprime": 0.952830127701882,
+            "inter_key_sep_S": 0.21545356758262302,
+            "intra_key_noise_Nz": 0.2261196002505426,
+            "collisions_exist": true,
+            "decay": 0.003067484662576687,
+            "interaction": 0.0005,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0005,
+            "accd": {
+              "1": 0.003067484662576687,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0005,
+            "dprime": 0.952830127701882,
+            "inter_key_sep_S": 0.21545356758262302,
+            "intra_key_noise_Nz": 0.2261196002505426,
+            "collisions_exist": true,
+            "decay": 0.003067484662576687,
+            "interaction": 0.0005,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.001,
+            "accd": {
+              "1": 0.006134969325153374,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.001,
+            "dprime": 0.9654413547629613,
+            "inter_key_sep_S": 0.19887462569928735,
+            "intra_key_noise_Nz": 0.20599348134213266,
+            "collisions_exist": true,
+            "decay": 0.006134969325153374,
+            "interaction": 0.001,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.002,
+            "accd": {
+              "1": 0.012269938650306749,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.002,
+            "dprime": 0.9427104592533949,
+            "inter_key_sep_S": 0.1456355660787188,
+            "intra_key_noise_Nz": 0.15448599795324094,
+            "collisions_exist": true,
+            "decay": 0.012269938650306749,
+            "interaction": 0.002,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.122,
+            "accd": {
+              "1": 0.11042944785276074,
+              "2": 0.14193548387096774,
+              "3": 0.12536443148688048,
+              "4": 0.1076923076923077,
+              "5": 0.0906515580736544,
+              "6": 0.15743440233236153
+            },
+            "frac_margin_pos": 0.122,
+            "dprime": 1.0488581481215389,
+            "inter_key_sep_S": 0.9580043352942931,
+            "intra_key_noise_Nz": 0.9133783600861936,
+            "collisions_exist": true,
+            "decay": -0.04700495447960079,
+            "interaction": -0.003500000000000003,
+            "mem_ctrl_acc": 0.1255,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.016,
+            "accd": {
+              "1": 0.0950920245398773,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.016,
+            "dprime": 0.9507885918559478,
+            "inter_key_sep_S": 0.22419936311465835,
+            "intra_key_noise_Nz": 0.23580358981487062,
+            "collisions_exist": true,
+            "decay": 0.0950920245398773,
+            "interaction": 0.016,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.016,
+            "accd": {
+              "1": 0.0950920245398773,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.016,
+            "dprime": 0.9507885918559478,
+            "inter_key_sep_S": 0.22419936311465835,
+            "intra_key_noise_Nz": 0.23580358981487062,
+            "collisions_exist": true,
+            "decay": 0.0950920245398773,
+            "interaction": 0.016,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0185,
+            "accd": {
+              "1": 0.11349693251533742,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0185,
+            "dprime": 0.9492453502564929,
+            "inter_key_sep_S": 0.2066303278696213,
+            "intra_key_noise_Nz": 0.21767852517137776,
+            "collisions_exist": true,
+            "decay": 0.11349693251533742,
+            "interaction": 0.0185,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.0225,
+            "accd": {
+              "1": 0.13496932515337423,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0225,
+            "dprime": 0.9339499197624704,
+            "inter_key_sep_S": 0.15088282149969848,
+            "intra_key_noise_Nz": 0.16155343911595624,
+            "collisions_exist": true,
+            "decay": 0.13496932515337423,
+            "interaction": 0.0225,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      }
+    },
+    "103": {
+      "disordered": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.0125,
+            "dprime": 1.0045373856994662,
+            "frac_margin_pos": 0.0125
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9935,
+          "accd": {
+            "1": 0.9969325153374233,
+            "2": 0.9935483870967742,
+            "3": 0.9941690962099126,
+            "4": 0.9969230769230769,
+            "5": 0.9858356940509915,
+            "6": 0.9941690962099126
+          },
+          "frac_margin_pos": 0.9935,
+          "dprime": 1.0907712624598032,
+          "inter_key_sep_S": 0.9594227720717523,
+          "intra_key_noise_Nz": 0.8795820032040024,
+          "collisions_exist": true,
+          "decay": 0.002763419127510769,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.146,
+          "best_family": "F3_fp",
+          "acc": {
+            "F2_field": 0.126,
+            "F3_fp": 0.146,
+            "F4_wind": 0.1375,
+            "F5_fied": 0.133,
+            "Fall": 0.122
+          },
+          "accd_best": {
+            "1": 0.1656441717791411,
+            "2": 0.14516129032258066,
+            "3": 0.1661807580174927,
+            "4": 0.1476923076923077,
+            "5": 0.11898016997167139,
+            "6": 0.13411078717201166
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9960076197679308,
+            "inter_key_sep_S": 0.39183502296079903,
+            "intra_key_noise_Nz": 0.39340564789262994,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9960076197679308,
+            "inter_key_sep_S": 0.39183502296079903,
+            "intra_key_noise_Nz": 0.39340564789262994,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0063695133865977,
+            "inter_key_sep_S": 0.4031908754918367,
+            "intra_key_noise_Nz": 0.4006390000180287,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.074249829077003,
+            "inter_key_sep_S": 0.4905421453479335,
+            "intra_key_noise_Nz": 0.4566369312522098,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9960937270078134,
+            "inter_key_sep_S": 0.39137148217798234,
+            "intra_key_noise_Nz": 0.39290628137337164,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9960937270078134,
+            "inter_key_sep_S": 0.39137148217798234,
+            "intra_key_noise_Nz": 0.39290628137337164,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0074182884469427,
+            "inter_key_sep_S": 0.40315480083673644,
+            "intra_key_noise_Nz": 0.4001861048782908,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0733557825059794,
+            "inter_key_sep_S": 0.4900541206208379,
+            "intra_key_noise_Nz": 0.45656261288936406,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9980368627914015,
+            "inter_key_sep_S": 0.3912697871017878,
+            "intra_key_noise_Nz": 0.39203941426316496,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9980368627914015,
+            "inter_key_sep_S": 0.3912697871017878,
+            "intra_key_noise_Nz": 0.39203941426316496,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.0005,
+            "accd": {
+              "1": 0.003067484662576687,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0005,
+            "dprime": 1.0212306627534307,
+            "inter_key_sep_S": 0.4089737828437262,
+            "intra_key_noise_Nz": 0.4004715073292606,
+            "collisions_exist": true,
+            "decay": 0.003067484662576687,
+            "interaction": 0.0005,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.0065,
+            "accd": {
+              "1": 0.03680981595092025,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0065,
+            "dprime": 1.058363562144835,
+            "inter_key_sep_S": 0.49059460190571536,
+            "intra_key_noise_Nz": 0.4635407146023593,
+            "collisions_exist": true,
+            "decay": 0.03680981595092025,
+            "interaction": 0.0065,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.0115,
+            "accd": {
+              "1": 0.0705521472392638,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0115,
+            "dprime": 1.0002238905930183,
+            "inter_key_sep_S": 0.3998655911301106,
+            "intra_key_noise_Nz": 0.3997760850253598,
+            "collisions_exist": true,
+            "decay": 0.0705521472392638,
+            "interaction": 0.0115,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.0115,
+            "accd": {
+              "1": 0.0705521472392638,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0115,
+            "dprime": 1.0002238905930183,
+            "inter_key_sep_S": 0.3998655911301106,
+            "intra_key_noise_Nz": 0.3997760850253598,
+            "collisions_exist": true,
+            "decay": 0.0705521472392638,
+            "interaction": 0.0115,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.018,
+            "accd": {
+              "1": 0.10736196319018405,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.018,
+            "dprime": 1.0292886663696574,
+            "inter_key_sep_S": 0.42243283359353206,
+            "intra_key_noise_Nz": 0.41041240168656445,
+            "collisions_exist": true,
+            "decay": 0.10736196319018405,
+            "interaction": 0.018,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.0455,
+            "accd": {
+              "1": 0.22085889570552147,
+              "2": 0.041935483870967745,
+              "3": 0.011661807580174927,
+              "4": 0.006153846153846154,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0455,
+            "dprime": 1.0375839884056424,
+            "inter_key_sep_S": 0.4997628128118439,
+            "intra_key_noise_Nz": 0.48166010500969897,
+            "collisions_exist": true,
+            "decay": 0.22085889570552147,
+            "interaction": 0.0445,
+            "mem_ctrl_acc": 0.001,
+            "headline": true
+          }
+        ]
+      },
+      "critical": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.004,
+            "dprime": 0.9640282860105901,
+            "frac_margin_pos": 0.004
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9935,
+          "accd": {
+            "1": 0.9969325153374233,
+            "2": 0.9935483870967742,
+            "3": 0.9941690962099126,
+            "4": 0.9969230769230769,
+            "5": 0.9858356940509915,
+            "6": 0.9941690962099126
+          },
+          "frac_margin_pos": 0.9935,
+          "dprime": 1.0907712624598032,
+          "inter_key_sep_S": 0.9594227720717523,
+          "intra_key_noise_Nz": 0.8795820032040024,
+          "collisions_exist": true,
+          "decay": 0.002763419127510769,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.153,
+          "best_family": "F2_field",
+          "acc": {
+            "F2_field": 0.153,
+            "F3_fp": 0.1285,
+            "F4_wind": 0.1225,
+            "F5_fied": 0.1445,
+            "Fall": 0.1425
+          },
+          "accd_best": {
+            "1": 0.12269938650306748,
+            "2": 0.18387096774193548,
+            "3": 0.1661807580174927,
+            "4": 0.18153846153846154,
+            "5": 0.141643059490085,
+            "6": 0.12536443148688048
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0233176991587858,
+            "inter_key_sep_S": 0.3594986598294708,
+            "intra_key_noise_Nz": 0.3513069891442269,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0233176991587858,
+            "inter_key_sep_S": 0.3594986598294708,
+            "intra_key_noise_Nz": 0.3513069891442269,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0563603444297944,
+            "inter_key_sep_S": 0.38695489997495924,
+            "intra_key_noise_Nz": 0.3663095666316696,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0451768658675504,
+            "inter_key_sep_S": 0.43579868888275686,
+            "intra_key_noise_Nz": 0.4169616675556836,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0235263655981415,
+            "inter_key_sep_S": 0.36011668318255907,
+            "intra_key_noise_Nz": 0.35183918586416624,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0235263655981415,
+            "inter_key_sep_S": 0.36011668318255907,
+            "intra_key_noise_Nz": 0.35183918586416624,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0572728253331043,
+            "inter_key_sep_S": 0.38779568526677044,
+            "intra_key_noise_Nz": 0.36678866227796175,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.046328509593361,
+            "inter_key_sep_S": 0.43550476658269915,
+            "intra_key_noise_Nz": 0.4162218295590084,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0249724844858974,
+            "inter_key_sep_S": 0.3708647223206626,
+            "intra_key_noise_Nz": 0.36182895437108226,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0249724844858974,
+            "inter_key_sep_S": 0.3708647223206626,
+            "intra_key_noise_Nz": 0.36182895437108226,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0685305696751812,
+            "inter_key_sep_S": 0.4009604347894907,
+            "intra_key_noise_Nz": 0.3752447016198865,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.0015,
+            "accd": {
+              "1": 0.009202453987730062,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0015,
+            "dprime": 1.064303910336397,
+            "inter_key_sep_S": 0.4315098583099355,
+            "intra_key_noise_Nz": 0.4054385726850775,
+            "collisions_exist": true,
+            "decay": 0.009202453987730062,
+            "interaction": 0.0015,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.006,
+            "accd": {
+              "1": 0.03680981595092025,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.006,
+            "dprime": 1.0214086071001625,
+            "inter_key_sep_S": 0.38281989526432747,
+            "intra_key_noise_Nz": 0.3747960342249074,
+            "collisions_exist": true,
+            "decay": 0.03680981595092025,
+            "interaction": 0.006,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.006,
+            "accd": {
+              "1": 0.03680981595092025,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.006,
+            "dprime": 1.0214086071001625,
+            "inter_key_sep_S": 0.38281989526432747,
+            "intra_key_noise_Nz": 0.3747960342249074,
+            "collisions_exist": true,
+            "decay": 0.03680981595092025,
+            "interaction": 0.006,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0095,
+            "accd": {
+              "1": 0.05828220858895705,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0095,
+            "dprime": 1.0757689026488853,
+            "inter_key_sep_S": 0.4140472345162426,
+            "intra_key_noise_Nz": 0.38488492602521474,
+            "collisions_exist": true,
+            "decay": 0.05828220858895705,
+            "interaction": 0.0095,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.0165,
+            "accd": {
+              "1": 0.09202453987730061,
+              "2": 0.0064516129032258064,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0028328611898017,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0165,
+            "dprime": 1.080590325263411,
+            "inter_key_sep_S": 0.42485491976840983,
+            "intra_key_noise_Nz": 0.39316927963874254,
+            "collisions_exist": true,
+            "decay": 0.09202453987730061,
+            "interaction": 0.0165,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      },
+      "ordered": {
+        "reference": {
+          "l1_floor": {
+            "acc": 0.01,
+            "dprime": 0.9551856184286168,
+            "frac_margin_pos": 0.01
+          },
+          "id_ceiling": {
+            "acc": 1.0
+          }
+        },
+        "anchor": {
+          "source": "RAWDRIVE",
+          "depth": 0,
+          "rank_k": null,
+          "acc": 0.9935,
+          "accd": {
+            "1": 0.9969325153374233,
+            "2": 0.9935483870967742,
+            "3": 0.9941690962099126,
+            "4": 0.9969230769230769,
+            "5": 0.9858356940509915,
+            "6": 0.9941690962099126
+          },
+          "frac_margin_pos": 0.9935,
+          "dprime": 1.0907712624598032,
+          "inter_key_sep_S": 0.9594227720717523,
+          "intra_key_noise_Nz": 0.8795820032040024,
+          "collisions_exist": true,
+          "decay": 0.002763419127510769,
+          "interaction": null,
+          "mem_ctrl_acc": null,
+          "headline": true
+        },
+        "control": {
+          "acc": 0.1205,
+          "n": 2000
+        },
+        "fixedk": {
+          "best_structured": 0.1485,
+          "best_family": "Fall",
+          "acc": {
+            "F2_field": 0.1375,
+            "F3_fp": 0.1325,
+            "F4_wind": 0.144,
+            "F5_fied": 0.1395,
+            "Fall": 0.1485
+          },
+          "accd_best": {
+            "1": 0.1687116564417178,
+            "2": 0.15483870967741936,
+            "3": 0.1457725947521866,
+            "4": 0.1476923076923077,
+            "5": 0.13314447592067988,
+            "6": 0.14285714285714285
+          }
+        },
+        "cells": [
+          {
+            "source": "RAWDRIVE",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0360819297888157,
+            "inter_key_sep_S": 0.245369525262771,
+            "intra_key_noise_Nz": 0.2368244423612181,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0360819297888157,
+            "inter_key_sep_S": 0.245369525262771,
+            "intra_key_noise_Nz": 0.2368244423612181,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9786311345229279,
+            "inter_key_sep_S": 0.22814496754749863,
+            "intra_key_noise_Nz": 0.23312661890602615,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 0,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.980362302202264,
+            "inter_key_sep_S": 0.14286002480377866,
+            "intra_key_noise_Nz": 0.14572166278003662,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0366774962485503,
+            "inter_key_sep_S": 0.24489825942750107,
+            "intra_key_noise_Nz": 0.23623379528707847,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0366774962485503,
+            "inter_key_sep_S": 0.24489825942750107,
+            "intra_key_noise_Nz": 0.23623379528707847,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9799632733641154,
+            "inter_key_sep_S": 0.22803815164560165,
+            "intra_key_noise_Nz": 0.23270071220400904,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 2,
+            "rank_k": 4,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9815657290893153,
+            "inter_key_sep_S": 0.1424053526015898,
+            "intra_key_noise_Nz": 0.14507979280583863,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": null,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0425563444908565,
+            "inter_key_sep_S": 0.24144173980874145,
+            "intra_key_noise_Nz": 0.23158627453046876,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 16,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 1.0425563444908565,
+            "inter_key_sep_S": 0.24144173980874145,
+            "intra_key_noise_Nz": 0.23158627453046876,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 8,
+            "acc": 0.0,
+            "accd": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0,
+            "dprime": 0.9923596302619906,
+            "inter_key_sep_S": 0.2280426996365452,
+            "intra_key_noise_Nz": 0.2297984447194211,
+            "collisions_exist": true,
+            "decay": 0.0,
+            "interaction": 0.0,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 30,
+            "rank_k": 4,
+            "acc": 0.0055,
+            "accd": {
+              "1": 0.03374233128834356,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0055,
+            "dprime": 1.0013817479016582,
+            "inter_key_sep_S": 0.13884442655063559,
+            "intra_key_noise_Nz": 0.13865284327538088,
+            "collisions_exist": true,
+            "decay": 0.03374233128834356,
+            "interaction": 0.0055,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "RAWDRIVE",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.1225,
+            "accd": {
+              "1": 0.12883435582822086,
+              "2": 0.12903225806451613,
+              "3": 0.10787172011661808,
+              "4": 0.11076923076923077,
+              "5": 0.12181303116147309,
+              "6": 0.13702623906705538
+            },
+            "frac_margin_pos": 0.1225,
+            "dprime": 1.0907712624598032,
+            "inter_key_sep_S": 0.9594227720717523,
+            "intra_key_noise_Nz": 0.8795820032040024,
+            "collisions_exist": true,
+            "decay": -0.008191883238834519,
+            "interaction": 0.0030000000000000027,
+            "mem_ctrl_acc": 0.1195,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": null,
+            "acc": 0.0145,
+            "accd": {
+              "1": 0.08895705521472393,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0145,
+            "dprime": 1.0271493744166924,
+            "inter_key_sep_S": 0.24141472419288085,
+            "intra_key_noise_Nz": 0.23503370610528562,
+            "collisions_exist": true,
+            "decay": 0.08895705521472393,
+            "interaction": 0.0145,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 16,
+            "acc": 0.0145,
+            "accd": {
+              "1": 0.08895705521472393,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0145,
+            "dprime": 1.0271493744166924,
+            "inter_key_sep_S": 0.24141472419288085,
+            "intra_key_noise_Nz": 0.23503370610528562,
+            "collisions_exist": true,
+            "decay": 0.08895705521472393,
+            "interaction": 0.0145,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 8,
+            "acc": 0.0195,
+            "accd": {
+              "1": 0.1165644171779141,
+              "2": 0.0032258064516129032,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.0195,
+            "dprime": 0.9823605628443901,
+            "inter_key_sep_S": 0.22909471325779213,
+            "intra_key_noise_Nz": 0.23320837778183656,
+            "collisions_exist": true,
+            "decay": 0.1165644171779141,
+            "interaction": 0.0195,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          },
+          {
+            "source": "MANIFOLD",
+            "depth": 60,
+            "rank_k": 4,
+            "acc": 0.038,
+            "accd": {
+              "1": 0.2116564417177914,
+              "2": 0.016129032258064516,
+              "3": 0.0058309037900874635,
+              "4": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            },
+            "frac_margin_pos": 0.038,
+            "dprime": 0.9937973503732759,
+            "inter_key_sep_S": 0.1395084239029172,
+            "intra_key_noise_Nz": 0.14037914656395195,
+            "collisions_exist": true,
+            "decay": 0.2116564417177914,
+            "interaction": 0.038,
+            "mem_ctrl_acc": 0.0,
+            "headline": true
+          }
+        ]
+      }
+    }
+  },
+  "phase": {
+    "disordered": [
+      {
+        "K_int": 0.3,
+        "r_mean": 0.08580267984587571,
+        "r_std": 0.04481230087798196,
+        "tau_e": 0.5753622626404413,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.3,
+        "r_mean": 0.08622101208063647,
+        "r_std": 0.04425261354841423,
+        "tau_e": 0.6164860824035914,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.3,
+        "r_mean": 0.08271237586001606,
+        "r_std": 0.04363952140271842,
+        "tau_e": 0.574713208580022,
+        "marginal": false,
+        "bulk": false,
+        "censored": false
+      }
+    ],
+    "critical": [
+      {
+        "K_int": 0.9,
+        "r_mean": 0.5394656192702405,
+        "r_std": 0.10999974483836399,
+        "tau_e": 7.848655811378895,
+        "marginal": true,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.9,
+        "r_mean": 0.4667725445890663,
+        "r_std": 0.14335202186961693,
+        "tau_e": 5.122417446783484,
+        "marginal": true,
+        "bulk": false,
+        "censored": false
+      },
+      {
+        "K_int": 0.9,
+        "r_mean": 0.5001720043716319,
+        "r_std": 0.13745103590949878,
+        "tau_e": 5.930165651251359,
+        "marginal": true,
+        "bulk": false,
+        "censored": false
+      }
+    ],
+    "ordered": [
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9135245615054819,
+        "r_std": 0.015270901769756845,
+        "tau_e": 600.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      },
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9130951934050445,
+        "r_std": 0.014799123131630433,
+        "tau_e": 600.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      },
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9131644453445321,
+        "r_std": 0.015227542878340977,
+        "tau_e": 600.0,
+        "marginal": true,
+        "bulk": false,
+        "censored": true
+      }
+    ]
+  },
+  "VERDICT": {
+    "TOKEN": "L0-RAW-ONLY",
+    "winner_source": null,
+    "void_reasons": [],
+    "manifold_routes": false,
+    "rawdrive_routes": false,
+    "any_lift_sources": [],
+    "best_manifold": {
+      "source": "MANIFOLD",
+      "depth": 60,
+      "rank_k": 4,
+      "headline": true,
+      "acc": 0.0265,
+      "dprime": 1.076200493878386,
+      "interaction": 0.0265,
+      "decay": 0.15541922290388546
+    },
+    "best_rawdrive": {
+      "source": "RAWDRIVE",
+      "depth": 0,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.12366666666666666,
+      "dprime": 1.0465780832163107,
+      "interaction": -0.0005000000000000004,
+      "decay": -0.0270111550316884
+    },
+    "floor": {
+      "dprime": 1.0799630213717701,
+      "acc": 0.015166666666666667
+    },
+    "anchor_acc": 0.9914999999999999,
+    "control_acc": 0.1205,
+    "id_ceiling_acc": 1.0,
+    "fixedk_crit": 0.148,
+    "world_i_confirmed": false,
+    "margins": {
+      "ABOVE_CHANCE": 0.1,
+      "BEAT_L1_MARGIN": 0.1,
+      "DPRIME_MIN": 1.0,
+      "DPRIME_LIFT": 0.5,
+      "MEM_MATCHED_MARGIN": 0.225,
+      "PARTIAL_DECAY": 0.15,
+      "ID_CEILING_MIN": 0.9,
+      "XCTX_CONTROL_MAX": 0.225,
+      "STYLE_GAIN": 10.934355232701687,
+      "sigma_in": 0.3
+    },
+    "ANTI_TRIVIALITY": "L0 key = lossy f(input STATE), never the id; cross-context = s_query!=s_write"
+  },
+  "cells_critical": [
+    {
+      "source": "RAWDRIVE",
+      "depth": 0,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.12366666666666666,
+      "dprime": 1.0465780832163107,
+      "interaction": -0.0005000000000000004,
+      "decay": -0.0270111550316884
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 0,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.0885585615963915,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 0,
+      "rank_k": 16,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.0885585615963915,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 0,
+      "rank_k": 8,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.1075420914439722,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 0,
+      "rank_k": 4,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.1375828272848796,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "RAWDRIVE",
+      "depth": 2,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.12366666666666666,
+      "dprime": 1.0465780832163107,
+      "interaction": -0.0005000000000000004,
+      "decay": -0.0270111550316884
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 2,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.087890779506359,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 2,
+      "rank_k": 16,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.087890779506359,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 2,
+      "rank_k": 8,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.1067915623424662,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 2,
+      "rank_k": 4,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.1355956202366608,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "RAWDRIVE",
+      "depth": 30,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.12366666666666666,
+      "dprime": 1.0465780832163107,
+      "interaction": -0.0005000000000000004,
+      "decay": -0.0270111550316884
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 30,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.0747211453720882,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 30,
+      "rank_k": 16,
+      "headline": true,
+      "acc": 0.0,
+      "dprime": 1.0747211453720882,
+      "interaction": 0.0,
+      "decay": 0.0
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 30,
+      "rank_k": 8,
+      "headline": true,
+      "acc": 0.00016666666666666666,
+      "dprime": 1.0940686712454684,
+      "interaction": 0.00016666666666666666,
+      "decay": 0.0010224948875255625
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 30,
+      "rank_k": 4,
+      "headline": true,
+      "acc": 0.0035,
+      "dprime": 1.1072139057117496,
+      "interaction": 0.0035,
+      "decay": 0.02147239263803681
+    },
+    {
+      "source": "RAWDRIVE",
+      "depth": 60,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.12366666666666666,
+      "dprime": 1.0465780832163107,
+      "interaction": -0.0005000000000000004,
+      "decay": -0.0270111550316884
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 60,
+      "rank_k": null,
+      "headline": true,
+      "acc": 0.009833333333333333,
+      "dprime": 1.0560996113472239,
+      "interaction": 0.009833333333333333,
+      "decay": 0.059304703476482624
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 60,
+      "rank_k": 16,
+      "headline": true,
+      "acc": 0.009833333333333333,
+      "dprime": 1.0560996113472239,
+      "interaction": 0.009833333333333333,
+      "decay": 0.059304703476482624
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 60,
+      "rank_k": 8,
+      "headline": true,
+      "acc": 0.0145,
+      "dprime": 1.0774483351891735,
+      "interaction": 0.0145,
+      "decay": 0.0869120654396728
+    },
+    {
+      "source": "MANIFOLD",
+      "depth": 60,
+      "rank_k": 4,
+      "headline": true,
+      "acc": 0.0265,
+      "dprime": 1.076200493878386,
+      "interaction": 0.0265,
+      "decay": 0.15541922290388546
+    }
+  ],
+  "floor_critical": {
+    "dprime": 1.0799630213717701,
+    "acc": 0.015166666666666667
+  },
+  "anchor_acc_critical": 0.9914999999999999,
+  "control_acc_critical": 0.1205,
+  "id_ceiling_critical": 1.0,
+  "runtime_seconds": 65032.0
+}
