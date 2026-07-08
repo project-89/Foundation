@@ -1,0 +1,289 @@
+{
+  "mode": "smoke",
+  "prereg": "docs/DEEP_SUBSTRATE_PREREG_2026-07-07.md",
+  "tau_PLM_decalibrated": 0.30320246,
+  "arms": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "target_npd": {
+    "A0": 1,
+    "A1": 2,
+    "A2": 3
+  },
+  "s1_guards": {
+    "L": 12,
+    "beta": 0.9,
+    "arms": {
+      "A0": {
+        "N": 144,
+        "n_bonds": 288,
+        "degree_histogram": {
+          "4": 144
+        },
+        "mean_K": 0.8999999999999998,
+        "mean_matched": true,
+        "K_min": 0.8999999999999998,
+        "K_max": 0.8999999999999998,
+        "sign_ok": true,
+        "degree_matched": true,
+        "bondset_matched": true,
+        "realized_NPD_spec": 1,
+        "target_NPD": 1,
+        "npd_matches_target": true,
+        "clamp_clear": true,
+        "spectral_entropy_H": 4.826390011346752,
+        "K_cov": 0.0
+      },
+      "A1": {
+        "N": 144,
+        "n_bonds": 288,
+        "degree_histogram": {
+          "4": 144
+        },
+        "mean_K": 0.9000000000000001,
+        "mean_matched": true,
+        "K_min": 0.02686567164179105,
+        "K_max": 1.074626865671642,
+        "sign_ok": true,
+        "degree_matched": true,
+        "bondset_matched": true,
+        "realized_NPD_spec": 2,
+        "target_NPD": 2,
+        "npd_matches_target": true,
+        "clamp_clear": true,
+        "spectral_entropy_H": 4.776410280930446,
+        "K_cov": 0.43386393593279504
+      },
+      "A2": {
+        "N": 144,
+        "n_bonds": 288,
+        "degree_histogram": {
+          "4": 144
+        },
+        "mean_K": 0.9000000000000001,
+        "mean_matched": true,
+        "K_min": 0.020377358490566037,
+        "K_max": 1.3041509433962264,
+        "sign_ok": true,
+        "degree_matched": true,
+        "bondset_matched": true,
+        "realized_NPD_spec": 3,
+        "target_NPD": 3,
+        "npd_matches_target": true,
+        "clamp_clear": true,
+        "spectral_entropy_H": 4.735910457691146,
+        "K_cov": 0.6367078909611897
+      }
+    },
+    "G_DEG_pass": true,
+    "G_MEAN_pass": true,
+    "G_SIGN_pass": true,
+    "npd_ladder_realized": true,
+    "all_pass": true
+  },
+  "s2_npd_extractor": {
+    "synthetics": {
+      "flat_complete(NPD1)": {
+        "got": 1,
+        "want": 1
+      },
+      "SBM_4blocks(NPD2)": {
+        "got": 2,
+        "want": 2
+      },
+      "SBM_2blocks(NPD2)": {
+        "got": 2,
+        "want": 2
+      },
+      "nested_2x2(NPD3)": {
+        "got": 3,
+        "want": 3
+      },
+      "nested_3x3(NPD3)": {
+        "got": 3,
+        "want": 3
+      }
+    },
+    "arms_realized": {
+      "A0": 1,
+      "A1": 2,
+      "A2": 3
+    },
+    "synth_pass": true,
+    "arm_pass": true
+  },
+  "s3_corroborators": {
+    "spectral_entropy_H": {
+      "A0": 4.826390011346752,
+      "A1": 4.776410280930446,
+      "A2": 4.735910457691146
+    },
+    "H_monotone_down_with_depth": true,
+    "canon_decalibrated": {
+      "A0": 3,
+      "A1": 2,
+      "A2": 2,
+      "default_0.7_path_rejected": true
+    },
+    "canon_wired": true
+  },
+  "s4_anti_smuggling": {
+    "G_DEG": true,
+    "G_MEAN": true,
+    "G_SIGN": true,
+    "npd_clamp_clear": true,
+    "npd_matches_target": true,
+    "quenched_no_plasticity": true,
+    "tau_decalibrated": true,
+    "fresh_seeds": true,
+    "all_pass": true
+  },
+  "s5_H_MEM": {
+    "op_point": {
+      "L": 12,
+      "beta": 0.9,
+      "seed": 101,
+      "r_by_arm": {
+        "A0": 0.44868552791020716,
+        "A1": 0.12155235749224445,
+        "A2": 0.25663979568639345
+      },
+      "max_delta_r": 0.3271331704179627,
+      "dr_guard": 0.05,
+      "fixed_beta_confounded": true,
+      "matched_r_mandatory": true,
+      "note": "max|dr|<=guard => fixed-beta ~ matched-r (fair); else matched-r alignment MANDATORY per Z4_UNIFORM_K:186-198"
+    },
+    "mem_by_arm": {
+      "A0": {
+        "r_mean": 0.6015754167774839,
+        "shape_token": "AMBIGUOUS(power-favoured-but-insufficient-range=1.18dec)",
+        "alpha": 0.20632325716002609,
+        "tau_e": 13.775938982218847,
+        "marginal": true,
+        "bulk": false,
+        "power_favoured": true,
+        "band_count": 2,
+        "band_taus": [
+          0.42645457753701804,
+          15.0
+        ]
+      },
+      "A1": {
+        "r_mean": 0.342655693538983,
+        "shape_token": "AMBIGUOUS(power-favoured-but-insufficient-range=1.18dec)",
+        "alpha": 0.393275971576289,
+        "tau_e": 3.104401697649005,
+        "marginal": false,
+        "bulk": false,
+        "power_favoured": true,
+        "band_count": 3,
+        "band_taus": [
+          0.25,
+          1.4826862087301629,
+          15.0
+        ]
+      },
+      "A2": {
+        "r_mean": 0.19658668706904914,
+        "shape_token": "AMBIGUOUS(unclassified)",
+        "alpha": 0.6223866695363635,
+        "tau_e": 1.4732945158682753,
+        "marginal": false,
+        "bulk": false,
+        "power_favoured": false,
+        "band_count": 3,
+        "band_taus": [
+          0.5095463610373415,
+          5.15496493496496,
+          6.159374907069636
+        ]
+      }
+    }
+  },
+  "s6_H_ROUTE": {
+    "anti_triviality": {
+      "structural_theta_only": true,
+      "intra_key_noise_positive": true,
+      "collisions_exist": true,
+      "fp_not_onehot_id": true,
+      "fp_dim": 32,
+      "n_key_classes": 24,
+      "separation": {
+        "family": "F3_plm",
+        "inter_key_sep_S": 0.005439174341184096,
+        "intra_key_noise_Nz": 0.003982305592916254,
+        "dprime_S_over_Nz": 1.3658354976221134,
+        "inter_min": 0.0007322551253282628,
+        "intra_max": 0.009144488827811936,
+        "collisions_exist": true,
+        "n_key_classes": 24,
+        "intra_key_noise_positive": true
+      },
+      "passed": true
+    },
+    "route_by_arm": {
+      "A0": {
+        "dprime": 1.752128276627488,
+        "S": 0.007590950712141745,
+        "Nz": 0.004332417217050383,
+        "collisions_exist": true,
+        "intra_key_noise_positive": true,
+        "acc": 0.18333333333333332,
+        "frac_margin_pos": 0.18333333333333332
+      },
+      "A1": {
+        "dprime": 1.2284215173914812,
+        "S": 0.06653676029492636,
+        "Nz": 0.05416443733110057,
+        "collisions_exist": true,
+        "intra_key_noise_positive": true,
+        "acc": 0.2,
+        "frac_margin_pos": 0.2
+      },
+      "A2": {
+        "dprime": 0.8779424770627329,
+        "S": 0.041918639416530595,
+        "Nz": 0.04774645322638299,
+        "collisions_exist": true,
+        "intra_key_noise_positive": true,
+        "acc": 0.13333333333333333,
+        "frac_margin_pos": 0.13333333333333333
+      }
+    }
+  },
+  "s7_adjudicators": {
+    "H_MEM": {
+      "EXTENDS": "DEPTH-EXTENDS-MEMORY",
+      "NEUTRAL": "DEPTH-NEUTRAL",
+      "FRAGMENTS": "DEPTH-FRAGMENTS"
+    },
+    "H_ROUTE": {
+      "OPENS": "DEPTH-OPENS-ADDRESSES",
+      "IRRELEVANT": "DEPTH-IRRELEVANT-TO-ROUTING"
+    },
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_H_MEM_arm_verdict": 174.2105484008789,
+    "H_MEM_cells": 81,
+    "H_MEM_hours": 3.9197373390197754,
+    "sec_per_H_ROUTE_arm_verdict": 594.9407815933228,
+    "H_ROUTE_cells": 9,
+    "H_ROUTE_hours": 1.4873519539833069,
+    "projected_total_hours": 5.407089293003082,
+    "L_MEM_verdict": 96,
+    "L_INT_route_verdict": 15,
+    "capacity_compliant": true,
+    "note": "HEAVY: dominated by 96x96 H-MEM settles with beta-dep burn (~100k) + 200k record steps x 3 arms x 3 seeds; the estimate extrapolates ONE tiny cell (structural, NOT a run). Real wall-clock scales with the machine; expect MANY hours."
+  },
+  "gate_status": {
+    "prereg_committed_clean": true,
+    "detail": "committed",
+    "prereg": "docs/DEEP_SUBSTRATE_PREREG_2026-07-07.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 2.1
+}

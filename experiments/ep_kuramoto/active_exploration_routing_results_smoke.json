@@ -1,0 +1,230 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "L_INT_verdict": 10,
+    "N_SETTLE_verdict": 60,
+    "N_ACTIVE_verdict": 200,
+    "N_HO_verdict": 2000,
+    "SEEDS": [
+      101,
+      102,
+      103
+    ],
+    "BETA_Q": 0.3,
+    "D_ACTIVE": 0.1,
+    "LYAP_CEIL": 0.02,
+    "chance": 0.125,
+    "K_DIS": 0.3,
+    "K_CRIT": 0.9,
+    "K_ORD": 3.0,
+    "ABOVE_CHANCE": 0.1,
+    "MOTION_MARGIN": 0.15,
+    "PEAK_MARGIN": 0.15,
+    "APPROACH_GAP": 0.15,
+    "BEAT_MEM_MARGIN": 0.15,
+    "MEM_MATCHED_MARGIN": 0.225,
+    "PARTIAL_DECAY": 0.15
+  },
+  "operator": "finite-T Langevin on the query-key-PINNED XY potential (gradient flow + shared-noise)",
+  "chance": 0.125,
+  "content_addressed": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.13133333333333333,
+      "global_prior": 0.13133333333333333,
+      "chance": 0.125,
+      "n": 3000
+    },
+    "memory_only": {
+      "acc_esn_ridge": 0.16,
+      "acc_ewma_ridge_best": 0.12833333333333333,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "recency_at_chance": true,
+    "memory_only_fails": true
+  },
+  "energy_decoder_synthetic": {
+    "planted_basin_recovered_all_classes": true,
+    "n_classes": 8,
+    "recovered_per_class": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "no_state_independent_bias": true,
+    "pass": true
+  },
+  "faithful_reuse_passive_eq_rc": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "anti_smuggling": {
+    "drive_is_query_key_code": true,
+    "drive_not_a_value_code": true,
+    "target_blind_active": true,
+    "target_blind_passive": true,
+    "target_blind_prediction": true,
+    "pred_active": 0,
+    "pred_active_scrambled": 0,
+    "pass": true
+  },
+  "arms_smoke": {
+    "passive_route_energy": {
+      "disordered": 0.075,
+      "critical": 0.075,
+      "ordered": 0.125
+    },
+    "active_route_energy": {
+      "disordered": 0.09166666666666666,
+      "critical": 0.13333333333333333,
+      "ordered": 0.11666666666666667
+    },
+    "passive_at_chance": true,
+    "active_ran": true
+  },
+  "phase_certificate": {
+    "disordered": {
+      "K_int": 0.3,
+      "r_mean": 0.2300010390254333,
+      "r_std": 0.11033648629095659,
+      "tau_e": 0.6796601759282456,
+      "marginal": false,
+      "bulk": false,
+      "censored": false
+    },
+    "critical": {
+      "K_int": 0.9,
+      "r_mean": 0.7152643993325447,
+      "r_std": 0.10495561901888244,
+      "tau_e": 60.0,
+      "marginal": true,
+      "bulk": false,
+      "censored": true
+    },
+    "ordered": {
+      "K_int": 3.0,
+      "r_mean": 0.9392147683622314,
+      "r_std": 0.0179334500183677,
+      "tau_e": 60.0,
+      "marginal": true,
+      "bulk": false,
+      "censored": true
+    }
+  },
+  "chaos_ftle": {
+    "disordered": {
+      "ftle_mean": -0.6351649006618622,
+      "ftle_std": 0.37462935557755056
+    },
+    "critical": {
+      "ftle_mean": -0.7460340980091219,
+      "ftle_std": 0.404823342800185
+    },
+    "ordered": {
+      "ftle_mean": -1.0368123257942112,
+      "ftle_std": 0.32935523987490123
+    }
+  },
+  "phase_ordering_dis_lt_crit_lt_ord": true,
+  "adjudicator_smoke": {
+    "routes": "MOTION-ROUTES",
+    "fails": "MOTION-FAILS",
+    "confound": {
+      "TOKEN": "PARTIAL",
+      "partial_reason": [
+        "MEMORY-CONFOUND"
+      ],
+      "active_crit": 0.8,
+      "active_ord": 0.2,
+      "active_dis": 0.2,
+      "passive_crit": 0.15,
+      "active_minus_passive_crit": 0.65,
+      "above_chance": true,
+      "beats_passive_by_margin": true,
+      "peaked": true,
+      "approaches_attn": true,
+      "beats_memory_only": true,
+      "interaction": 0.05,
+      "dissociates_memory": false,
+      "ftle_crit": -0.01,
+      "non_chaotic": true,
+      "range_decay_at_crit": 0.0,
+      "decayed": false,
+      "attn_ceiling": 0.95,
+      "memory_only": 0.15,
+      "chance": 0.125,
+      "thresholds": {
+        "ABOVE_CHANCE": 0.1,
+        "MOTION_MARGIN": 0.15,
+        "PEAK_MARGIN": 0.15,
+        "APPROACH_GAP": 0.15,
+        "BEAT_MEM_MARGIN": 0.15,
+        "MEM_MATCHED_MARGIN": 0.225,
+        "LYAP_CEIL": 0.02,
+        "PARTIAL_DECAY": 0.15
+      }
+    },
+    "flat": {
+      "TOKEN": "PARTIAL",
+      "partial_reason": [
+        "does_not_beat_passive_by_margin",
+        "not_peaked_at_criticality"
+      ],
+      "active_crit": 0.3,
+      "active_ord": 0.26,
+      "active_dis": 0.25,
+      "passive_crit": 0.28,
+      "active_minus_passive_crit": 0.019999999999999962,
+      "above_chance": true,
+      "beats_passive_by_margin": false,
+      "peaked": false,
+      "approaches_attn": false,
+      "beats_memory_only": true,
+      "interaction": 0.5,
+      "dissociates_memory": true,
+      "ftle_crit": -0.01,
+      "non_chaotic": true,
+      "range_decay_at_crit": 0.0,
+      "decayed": false,
+      "attn_ceiling": 0.95,
+      "memory_only": 0.15,
+      "chance": 0.125,
+      "thresholds": {
+        "ABOVE_CHANCE": 0.1,
+        "MOTION_MARGIN": 0.15,
+        "PEAK_MARGIN": 0.15,
+        "APPROACH_GAP": 0.15,
+        "BEAT_MEM_MARGIN": 0.15,
+        "MEM_MATCHED_MARGIN": 0.225,
+        "LYAP_CEIL": 0.02,
+        "PARTIAL_DECAY": 0.15
+      }
+    },
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_active_context_run": 0.006814638773600261,
+    "sec_per_passive_context_run": 0.0049593448638916016,
+    "sec_per_ftle_probe": 0.006663084030151367,
+    "active_context_runs": 18000,
+    "passive_context_runs": 18000,
+    "ftle_probes": 54,
+    "projected_total_hours": 0.05896986444791158,
+    "note": "UNSUPERVISED energy decode (no EP/ridge training): active arm + passive baseline, 3 phases x seeds x held-out contexts, N_ACTIVE=200 Langevin steps + N_SETTLE=60 streaming per event; both targets scored off the SAME prediction (dissociation is free); phase certificate + two-trajectory FTLE small."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/ACTIVE_EXPLORATION_PREREG_2026-07-08.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/ACTIVE_EXPLORATION_PREREG_2026-07-08.md"
+  },
+  "verdict_launch_command": "cd foundation/experiments/ep_kuramoto && python3 -u active_exploration_routing.py --run --confirm-verdict",
+  "smoke_pass": true,
+  "runtime_seconds": 2.0
+}

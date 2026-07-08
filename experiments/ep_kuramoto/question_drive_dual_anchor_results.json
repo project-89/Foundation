@@ -1,0 +1,153 @@
+{
+  "mode": "pretest",
+  "tier": "HYPOTHESIS (pre-test read; full slate-#1 verdict gated on orchestrator commit of a prereg \u2014 this agent makes NO git commits)",
+  "OVERALL_READ": "PARTIAL/AMBIGUOUS (leans EXACT-MATCH-ONLY: partial completion, sub-lock)",
+  "params": {
+    "L": 10,
+    "N": 100,
+    "n_steps": 3000,
+    "ref_sigma": 0.6,
+    "headline_sigmas": [
+      0.6,
+      0.8
+    ],
+    "paraphrase_mode": "rotate",
+    "beta_grid": [
+      0.3,
+      0.6,
+      1.0
+    ],
+    "sigma_grid": [
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      1.0,
+      1.2
+    ],
+    "substrate_seeds": [
+      101,
+      102,
+      103
+    ],
+    "pair_seeds": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "K_NN": 0.05,
+    "J_HOP": 1.2,
+    "T_NOISE": 0.02,
+    "TAIL_FRAC": 0.25,
+    "PLV_LOCK": 0.95,
+    "operating_beta_q": 0.3
+  },
+  "beta_scan": {
+    "0.3": {
+      "lock_frac": 0.25,
+      "mean_plv_star": 0.9419598597669531
+    },
+    "0.6": {
+      "lock_frac": 0.0,
+      "mean_plv_star": 0.921061443923391
+    },
+    "1.0": {
+      "lock_frac": 0.0,
+      "mean_plv_star": 0.8912362627126976
+    }
+  },
+  "sigma_curve": {
+    "0.0": {
+      "lock_frac": 1.0,
+      "mean_plv_star": 0.9689291068441097,
+      "driveonly_R_para": 0.9551202933876274,
+      "completion_lift": 0.013808813456482327,
+      "distractor_plv": 0.2524663602759672,
+      "exact_lock_frac": 1.0
+    },
+    "0.3": {
+      "lock_frac": 1.0,
+      "mean_plv_star": 0.964316972561821,
+      "driveonly_R_para": 0.9128687211956992,
+      "completion_lift": 0.051448251366121855,
+      "distractor_plv": 0.25394174488370996,
+      "exact_lock_frac": 1.0
+    },
+    "0.6": {
+      "lock_frac": 0.25,
+      "mean_plv_star": 0.9419598597669531,
+      "driveonly_R_para": 0.7627599478383535,
+      "completion_lift": 0.17919991192859952,
+      "distractor_plv": 0.2605162595727774,
+      "exact_lock_frac": 1.0
+    },
+    "0.8": {
+      "lock_frac": 0.0,
+      "mean_plv_star": 0.9055526185069475,
+      "driveonly_R_para": 0.5843235102367825,
+      "completion_lift": 0.32122910827016493,
+      "distractor_plv": 0.2781595219496305,
+      "exact_lock_frac": 1.0
+    },
+    "1.0": {
+      "lock_frac": 0.0,
+      "mean_plv_star": 0.8757800103822184,
+      "driveonly_R_para": 0.4446504200056662,
+      "completion_lift": 0.43112959037655224,
+      "distractor_plv": 0.3013111808572972,
+      "exact_lock_frac": 1.0
+    },
+    "1.2": {
+      "lock_frac": 0.0,
+      "mean_plv_star": 0.7750290070956646,
+      "driveonly_R_para": 0.3126505064447583,
+      "completion_lift": 0.4623785006509063,
+      "distractor_plv": 0.3261364981992036,
+      "exact_lock_frac": 1.0
+    }
+  },
+  "tokens_by_headline_sigma": {
+    "0.6": {
+      "TOKEN": "PARTIAL/AMBIGUOUS",
+      "headline_sigma": 0.6,
+      "n_paraphrase_anchors": 24,
+      "paraphrase_lock_frac": 0.25,
+      "capture_frac_bar": 0.75,
+      "exact_anchor_lock_frac": 1.0,
+      "paraphrase_plv_star_mean": 0.9419598597669531,
+      "paraphrase_plv_star_min": 0.9298019038255221,
+      "G1_driveonly_max_plv_star": 0.8014969019835672,
+      "G1_ok_driveonly_cannot_reach": true,
+      "G2_distractor_max_plv": 0.3313125586165651,
+      "G2_ok_selective": true,
+      "median_tlock_exact": 60.0,
+      "median_tlock_paraphrase": 180.0,
+      "tlock_ratio_para_over_exact": 3.0,
+      "tlock_ratio_bar": 3.0,
+      "comparable_step_count": true,
+      "exact_reference_locks": true
+    },
+    "0.8": {
+      "TOKEN": "EXACT-MATCH-ONLY",
+      "headline_sigma": 0.8,
+      "n_paraphrase_anchors": 24,
+      "paraphrase_lock_frac": 0.0,
+      "capture_frac_bar": 0.75,
+      "exact_anchor_lock_frac": 1.0,
+      "paraphrase_plv_star_mean": 0.9055526185069475,
+      "paraphrase_plv_star_min": 0.8361860567526636,
+      "G1_driveonly_max_plv_star": 0.6622618260136922,
+      "G1_ok_driveonly_cannot_reach": true,
+      "G2_distractor_max_plv": 0.40494027207588806,
+      "G2_ok_selective": true,
+      "median_tlock_exact": 60.0,
+      "median_tlock_paraphrase": 100.0,
+      "tlock_ratio_para_over_exact": 1.6666666666666667,
+      "tlock_ratio_bar": 3.0,
+      "comparable_step_count": true,
+      "exact_reference_locks": true
+    }
+  },
+  "elapsed_sec": 37.7820839881897
+}

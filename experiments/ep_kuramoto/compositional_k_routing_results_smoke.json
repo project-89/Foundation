@@ -1,0 +1,234 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "KPOS_AMP": 0.15,
+    "KWORD_AMP": 0.3,
+    "GEOM_SEED": 8908,
+    "ABOVE_CHANCE": 0.1,
+    "MEM_MATCHED_MARGIN": 0.225,
+    "L_INT_VERDICT": 10,
+    "N_SETTLE_VERDICT": 60,
+    "N_TRAIN_VERDICT": 4000,
+    "N_HO_VERDICT": 2000,
+    "EP_EPOCHS_VERDICT": 20,
+    "SEEDS_VERDICT": [
+      101,
+      102,
+      103
+    ],
+    "chance": 0.125,
+    "K_DIS": 0.3,
+    "K_CRIT": 0.9,
+    "K_ORD": 3.0,
+    "TASK_TRAIN_SEED": 88001,
+    "TASK_HO_SEED": 88002
+  },
+  "mechanism": "\u0394K = K_pos(zero-mean torus field) + K_word(per-key/per-value input addressing); generic-K baseline VERBATIM; the ONLY change is the reservoir coupling",
+  "recorded_generic_baseline": {
+    "crit_ep": 0.1332,
+    "ord_ep": 0.1262,
+    "dis_ep": 0.126,
+    "interaction": 0.0148,
+    "token": "ROUTING-FAILS",
+    "source": "routing_check_results.json \u00a7VERDICT"
+  },
+  "builds": {
+    "per_op": {
+      "disordered": {
+        "shape": [
+          54,
+          54
+        ],
+        "delta_max_abs": 0.2998898852386806,
+        "symmetric": true,
+        "finite": true
+      },
+      "critical": {
+        "shape": [
+          54,
+          54
+        ],
+        "delta_max_abs": 0.2998898852386806,
+        "symmetric": true,
+        "finite": true
+      },
+      "ordered": {
+        "shape": [
+          54,
+          54
+        ],
+        "delta_max_abs": 0.7875,
+        "symmetric": true,
+        "finite": true
+      }
+    },
+    "pass": true
+  },
+  "phase_preservation": {
+    "mean_torus_coupling_comp": 0.9000000000000001,
+    "mean_torus_coupling_unif": 0.9000000000000001,
+    "K_int": 0.9,
+    "mean_exact_equal_Kint": true,
+    "direct_r_comp": 0.6636371804563501,
+    "direct_r_unif": 0.7151321238260622,
+    "direct_r_abs_diff": 0.051494943369712054,
+    "direct_r_close": true,
+    "passed": true
+  },
+  "anti_smuggling": {
+    "A_ii_binding_invariant": true,
+    "corpora_actually_disjoint": true,
+    "delta_nonzero": true,
+    "delta_max_abs": 0.2998898852386806,
+    "A_iii_key_indep_of_val": true,
+    "A_iii_val_indep_of_key": true,
+    "A_iv_fake_binding_null": true,
+    "passed": true
+  },
+  "anticheat_A0": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.12,
+      "global_prior": 0.12,
+      "chance": 0.125,
+      "n": 4000
+    },
+    "oracle_at_chance": true,
+    "memory_only": {
+      "acc_esn_ridge": 0.13875,
+      "acc_ewma_ridge_best": 0.1275,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "memory_only_fails": true,
+    "mem_fail_ceil": 0.225,
+    "passed": true
+  },
+  "arms_smoke": {
+    "generic_dissociation": {
+      "DISSOCIATION_VERDICT": "ROUTING-FAILS",
+      "base_routing_token": "ROUTING-FAILS",
+      "interaction_ROUTING": 0.022222222222222227,
+      "interaction_clears_margin": false,
+      "mem_matched_margin": 0.225,
+      "adv_routing_crit_minus_offcrit": 0.011111111111111113,
+      "adv_memory_crit_minus_offcrit": -0.011111111111111113,
+      "routing_task": {
+        "crit_ep": 0.11944444444444445,
+        "ord_ep": 0.10833333333333334,
+        "dis_ep": 0.10277777777777779
+      },
+      "memory_task": {
+        "crit_ep": 0.12222222222222222,
+        "ord_ep": 0.11944444444444442,
+        "dis_ep": 0.13333333333333333
+      },
+      "acc_attention": 1.0,
+      "acc_memory_only": 0.125,
+      "chance": 0.125,
+      "range_decay_at_crit": -0.05714285714285714,
+      "leave_one_out": [
+        "ROUTING-FAILS",
+        "ROUTING-FAILS",
+        "ROUTING-FAILS"
+      ]
+    },
+    "compositional_dissociation": {
+      "DISSOCIATION_VERDICT": "ROUTING-FAILS",
+      "base_routing_token": "ROUTING-FAILS",
+      "interaction_ROUTING": -0.06944444444444443,
+      "interaction_clears_margin": false,
+      "mem_matched_margin": 0.225,
+      "adv_routing_crit_minus_offcrit": -0.027777777777777776,
+      "adv_memory_crit_minus_offcrit": 0.04166666666666666,
+      "routing_task": {
+        "crit_ep": 0.10277777777777779,
+        "ord_ep": 0.10555555555555556,
+        "dis_ep": 0.13055555555555556
+      },
+      "memory_task": {
+        "crit_ep": 0.15,
+        "ord_ep": 0.10833333333333334,
+        "dis_ep": 0.10277777777777779
+      },
+      "acc_attention": 1.0,
+      "acc_memory_only": 0.125,
+      "chance": 0.125,
+      "range_decay_at_crit": -0.07047619047619046,
+      "leave_one_out": [
+        "ROUTING-FAILS",
+        "ROUTING-FAILS",
+        "ROUTING-FAILS"
+      ]
+    },
+    "attention": {
+      "acc": 1.0,
+      "accd": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    "memory_only": {
+      "acc_esn_ridge": 0.05,
+      "acc_ewma_ridge_best": 0.125,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "baseline_reproduces_ROUTING_FAILS": true,
+    "arms_ran": true,
+    "live_door_status_NONVERDICT": {
+      "DOOR_STATUS": "DOOR-STAYS-CLOSED",
+      "reason": "compositional crit at chance (0.103); base=ROUTING-FAILS",
+      "generic_reproduces_ROUTING_FAILS": true,
+      "generic_base_token": "ROUTING-FAILS",
+      "generic_crit_ep": 0.11944444444444445,
+      "compositional_inner_token": "ROUTING-FAILS",
+      "compositional_base_token": "ROUTING-FAILS",
+      "compositional_crit_ep": 0.10277777777777779,
+      "compositional_above_chance": false,
+      "anti_smuggling_ok": true,
+      "chance": 0.125,
+      "above_chance_margin": 0.1
+    }
+  },
+  "door_adjudicator_smoke": {
+    "scenarios": {
+      "ROUTES": "COMPOSITIONAL-K-ROUTES",
+      "CLOSED": "DOOR-STAYS-CLOSED",
+      "PARTIAL": "PARTIAL",
+      "VOID_smug": "CONTROL-VOID",
+      "VOID_base": "CONTROL-VOID"
+    },
+    "expected": {
+      "ROUTES": "COMPOSITIONAL-K-ROUTES",
+      "CLOSED": "DOOR-STAYS-CLOSED",
+      "PARTIAL": "PARTIAL",
+      "VOID_smug": "CONTROL-VOID",
+      "VOID_base": "CONTROL-VOID"
+    },
+    "pass": true
+  },
+  "runtime_projection": {
+    "sec_per_context_run": 0.004444042841593425,
+    "substrate_context_runs": 8820000,
+    "n_arms": 2,
+    "ridge_feature_runs": 108000,
+    "ep_runs": 8640000,
+    "ep_eval_runs": 72000,
+    "projected_substrate_sec": 39196.457862854004,
+    "projected_substrate_hours": 10.88790496190389,
+    "note": "TWO full arms (generic + compositional), each the rc \u00a711 dissociation grid (3 op-points x 3 seeds x 2 tasks, ridge features shared across tasks per arm)."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/COMPOSITIONAL_K_PREREG_2026-07-08.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/COMPOSITIONAL_K_PREREG_2026-07-08.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 42.9
+}

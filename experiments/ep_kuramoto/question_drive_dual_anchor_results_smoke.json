@@ -1,0 +1,28 @@
+{
+  "mode": "smoke",
+  "params": {
+    "L": 6,
+    "N": 36,
+    "n_steps": 1500,
+    "beta_q": 0.6,
+    "K_NN": 0.05,
+    "J_HOP": 1.2,
+    "PLV_LOCK": 0.95
+  },
+  "checks": {
+    "machinery_runs": true,
+    "anchors_differ": true,
+    "paraphrase_not_exact": true,
+    "G1_driveonly_below_lock": true,
+    "G2_selective": true,
+    "G5_exact_locks": true,
+    "adjudicator_runs": true
+  },
+  "guards": {
+    "G1_ok": true,
+    "G2_ok": true,
+    "G5_ok": true
+  },
+  "smoke_machinery_pass": true,
+  "elapsed_sec": 0.11305069923400879
+}
