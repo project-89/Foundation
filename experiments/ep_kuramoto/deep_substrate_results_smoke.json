@@ -29,7 +29,12 @@
         "sign_ok": true,
         "degree_matched": true,
         "bondset_matched": true,
-        "realized_NPD_spec": 1,
+        "realized_NPD": 1,
+        "realized_NPD_eigvec": 1,
+        "eigvec_detail": {
+          "note": "flat; no partition"
+        },
+        "realized_NPD_spec_corrob": 1,
         "target_NPD": 1,
         "npd_matches_target": true,
         "clamp_clear": true,
@@ -49,7 +54,13 @@
         "sign_ok": true,
         "degree_matched": true,
         "bondset_matched": true,
-        "realized_NPD_spec": 2,
+        "realized_NPD": 2,
+        "realized_NPD_eigvec": 2,
+        "eigvec_detail": {
+          "tier1_4block_acc": 1.0,
+          "tau_rec": 0.85
+        },
+        "realized_NPD_spec_corrob": 2,
         "target_NPD": 2,
         "npd_matches_target": true,
         "clamp_clear": true,
@@ -69,7 +80,14 @@
         "sign_ok": true,
         "degree_matched": true,
         "bondset_matched": true,
-        "realized_NPD_spec": 3,
+        "realized_NPD": 3,
+        "realized_NPD_eigvec": 3,
+        "eigvec_detail": {
+          "tier1_4super_acc": 1.0,
+          "tier2_16sub_acc": 1.0,
+          "tau_rec": 0.85
+        },
+        "realized_NPD_spec_corrob": 3,
         "target_NPD": 3,
         "npd_matches_target": true,
         "clamp_clear": true,
@@ -267,13 +285,13 @@
     "pass": true
   },
   "runtime_projection": {
-    "sec_per_H_MEM_arm_verdict": 174.2105484008789,
+    "sec_per_H_MEM_arm_verdict": 188.11511993408203,
     "H_MEM_cells": 81,
-    "H_MEM_hours": 3.9197373390197754,
-    "sec_per_H_ROUTE_arm_verdict": 594.9407815933228,
+    "H_MEM_hours": 4.232590198516846,
+    "sec_per_H_ROUTE_arm_verdict": 623.3341991901398,
     "H_ROUTE_cells": 9,
-    "H_ROUTE_hours": 1.4873519539833069,
-    "projected_total_hours": 5.407089293003082,
+    "H_ROUTE_hours": 1.5583354979753494,
+    "projected_total_hours": 5.790925696492195,
     "L_MEM_verdict": 96,
     "L_INT_route_verdict": 15,
     "capacity_compliant": true,
@@ -285,5 +303,5 @@
     "prereg": "docs/DEEP_SUBSTRATE_PREREG_2026-07-07.md"
   },
   "smoke_pass": true,
-  "runtime_seconds": 2.1
+  "runtime_seconds": 2.2
 }

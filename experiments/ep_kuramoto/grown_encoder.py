@@ -442,16 +442,32 @@ def recalibrate_style_gain_train(calib_n=600, calib_seed=515151):
         dp = _code_dprime_train(gain, TRAIN_IDS, TRAIN_STYLES)
         ca = l0._control_acc_at(gain, calib)                 # VERBATIM l0 control on TRAIN-only contexts
         scan.append({"gain": float(gain), "dprime": float(dp), "control_acc": float(ca)})
-        if ca <= ceil and dp <= l0.RAW_DPRIME_HI + 0.05:
+        # STRICT in-band [RAW_DPRIME_LO, RAW_DPRIME_HI] (was RAW_DPRIME_HI+0.05, which admitted an aliased
+        # high-gain crossing) AND train-control below the calibration ceiling.
+        if ca <= ceil and l0.RAW_DPRIME_LO <= dp <= l0.RAW_DPRIME_HI:
             passing.append((float(gain), float(dp), float(ca)))
+    # ------------------------------------------------------------------------------------------------------
+    # SELECTION RULE — LOWEST GAIN in band (MINIMAL-PERTURBATION), leak-free.  [SCALE-RECALIBRATION FIX]
+    # The verdict was VOID (commit ddc61a5): the old rule ("d' closest to 1.0" over dp<=1.15) selected an
+    # ALIASED high-gain crossing (gain=9.9633, train-d'=0.999) whose surface codes are torus-wrap-scrambled;
+    # that gain's train-pool control failed (0.102) but the HEADLINE (TEST-pool: 3 styles vs train's 5) control
+    # ROUTED (0.288 > 0.225), voiding the task.  The MINIMAL gain reaching d' in-band is the smallest style
+    # perturbation that equalizes the surface d' (style-variation == identity-variation) with NO torus wrap,
+    # so the surface geometry is faithful and extrapolates monotonically to any id/style SUBSET (incl. the
+    # held-out headline).  Decided WITHOUT reference to any TEST-pool measurement (leak-free); the independent
+    # PRE-RUN HEADLINE GATE (headline_control_gate) is the arbiter that the control actually fails at scale.
+    # ------------------------------------------------------------------------------------------------------
     if passing:
-        gain, dp, ca = min(passing, key=lambda t: abs(t[1] - 1.0))
+        gain, dp, ca = min(passing, key=lambda t: t[0])      # LOWEST gain in band (minimal perturbation)
+        selection_rule = "lowest_gain_in_band(minimal_style_perturbation)"
     else:
         s = min(scan, key=lambda r: r["control_acc"]); gain, dp, ca = s["gain"], s["dprime"], s["control_acc"]
+        selection_rule = "fallback_min_control(NO_in_band_gate_passer)"
     in_band = bool(l0.RAW_DPRIME_LO <= dp <= l0.RAW_DPRIME_HI)
     return {"gain_train": float(gain), "raw_code_dprime": float(dp), "control_acc": float(ca),
             "in_band": in_band, "n_passing": len(passing), "calib_n": calib_n, "calib_seed": calib_seed,
-            "control_calib_ceil": float(ceil), "scan": scan}
+            "control_calib_ceil": float(ceil), "selection_rule": selection_rule,
+            "dprime_band": [float(l0.RAW_DPRIME_LO), float(l0.RAW_DPRIME_HI)], "scan": scan}
 
 
 # INSTALL the train-calibrated gain at import (mirrors l0:266's import-time pin, but LEAK-FREE): rebind
@@ -470,6 +486,35 @@ _CALIB_TRAIN["style_gain_leaky_global"] = float(STYLE_GAIN_GLOBAL_LEAKY)
 _CALIB_TRAIN["gain_shift_abs"] = float(abs(STYLE_GAIN_TRAIN - STYLE_GAIN_GLOBAL_LEAKY))
 _CALIB_TRAIN["gain_shift_frac"] = float(abs(STYLE_GAIN_TRAIN - STYLE_GAIN_GLOBAL_LEAKY)
                                         / max(1e-12, STYLE_GAIN_GLOBAL_LEAKY))
+
+
+# ============================================================================
+# PRE-RUN HEADLINE CONTROL GATE (§A5, SCALE-RECALIBRATION) — the control-fails condition asserted AT SCALE
+# ----------------------------------------------------------------------------
+# The verdict VOID (commit ddc61a5) tripped because the exact-match control was verified only on the TRAIN-pool
+# CALIBRATION contexts (train-control 0.102), never on the HEADLINE (TEST-pool) cell the VOID gate actually
+# measures — where it ROUTED (0.288 >= XCTX_CONTROL_MAX).  This gate closes that hole: it computes the exact
+# genuine-invariance VOID object — l0.exact_match_control (pure surface-code nearest-cosine) — on the ACTUAL
+# headline (unseen id x unseen style) verdict contexts, at the train-calibrated gain, BEFORE the grid runs.
+# It is LEAK-LEGAL: the gain is already fit train-only (leak-free); this is the VOID *measurement* the verdict
+# performs anyway, moved earlier so an infeasible task aborts before wasting the grid (task requirement).
+# If it fails, the task is not certifiably cross-context at this scale -> TASK-INFEASIBLE-AT-SCALE (honest).
+# ============================================================================
+def headline_control_gate(n=N_HO_VERDICT, seed=TASK_HO_SEED):
+    """Compute the exact-match VOID control on the ACTUAL headline (TEST-pool) contexts at the installed gain.
+    Returns {control_acc, gate, passes, raw_code_dprime_train, dprime_in_band, n}.  A measurement, not a fit."""
+    assert l0.STYLE_GAIN == STYLE_GAIN_TRAIN, "headline gate run before the train-calibrated gain was installed"
+    hl_ids, hl_styles = cell_pools(HEADLINE_CELL)
+    xctx_hl = make_split_routing(n, seed, hl_ids, hl_styles)
+    ctl = l0.exact_match_control(xctx_hl)["acc"]
+    return {"control_acc": float(ctl), "gate": float(XCTX_CONTROL_MAX),
+            "passes": bool(ctl < XCTX_CONTROL_MAX),
+            "raw_code_dprime_train": float(_CALIB_TRAIN["raw_code_dprime"]),
+            "dprime_in_band": bool(_CALIB_TRAIN["in_band"]), "n": int(n),
+            "headline_pools": {"ids": list(hl_ids), "styles": list(hl_styles)}}
+
+
+_HEADLINE_GATE = headline_control_gate()   # deterministic (pure code); surfaced in smoke, enforced in verdict
 
 
 # ============================================================================
@@ -752,17 +797,22 @@ def smoke():
     print("\n[S2b] STYLE-GAIN recalibrated on TRAIN_IDS x TRAIN_STYLES ONLY (leak-free; l0's import pin used "
           "ALL 24x8 — a split leak).  Calibration inputs asserted ⊆ train pools; VOID controls re-verified:")
     cal = _CALIB_TRAIN
-    calib_clean = bool(cal["void_dprime_in_band"] and cal["void_control_fails"])
+    hg = _HEADLINE_GATE
+    # calib_clean now REQUIRES the headline (TEST-pool) control-fails gate at scale — the void-ddc61a5 fix.
+    calib_clean = bool(cal["void_dprime_in_band"] and cal["void_control_fails"] and hg["passes"])
     print(f"    gain: LEAKY-global(all 24x8)={cal['style_gain_leaky_global']:.4f}  ->  "
           f"TRAIN-only(14x5)={cal['gain_train']:.4f}  (shift {cal['gain_shift_abs']:.4f} = "
-          f"{100*cal['gain_shift_frac']:.1f}%, n_passing={cal['n_passing']})")
-    print(f"    VOID re-verify @ train gain: raw cross-context d'={cal['raw_code_dprime']:.3f} "
-          f"(in-band [0.9,1.1]={cal['void_dprime_in_band']}) AND exact-match control acc={cal['control_acc']:.3f} "
-          f"(< {XCTX_CONTROL_MAX} FAILS={cal['void_control_fails']}) -> {'CLEAN' if calib_clean else 'CHECK'}")
+          f"{100*cal['gain_shift_frac']:.1f}%, n_passing={cal['n_passing']}, rule={cal['selection_rule']})")
+    print(f"    train-only re-verify @ train gain: raw cross-context d'={cal['raw_code_dprime']:.3f} "
+          f"(in-band [0.9,1.1]={cal['void_dprime_in_band']}) AND TRAIN-pool control acc={cal['control_acc']:.3f} "
+          f"(< {XCTX_CONTROL_MAX} FAILS={cal['void_control_fails']})")
+    print(f"    *** HEADLINE (TEST-pool) control-fails gate AT SCALE [void-ddc61a5 fix]: acc={hg['control_acc']:.3f} "
+          f"(< {XCTX_CONTROL_MAX} FAILS={hg['passes']}) -> {'CLEAN' if calib_clean else 'CHECK'}")
     print(f"    l0.STYLE_GAIN now = {l0.STYLE_GAIN:.4f} (rebound; every downstream drive_phi is calibration-clean)")
     out["s2b_style_gain_calibration"] = {k: v for k, v in cal.items() if k != "scan"}
     out["s2b_style_gain_calibration"]["calib_clean"] = calib_clean
     out["s2b_style_gain_calibration"]["installed_gain"] = float(l0.STYLE_GAIN)
+    out["s2b_style_gain_calibration"]["headline_control_gate"] = hg
 
     # --- TRAIN the encoder (supervised-contrastive upper bound) on TRAIN ids x TRAIN styles ---
     print("\n[train] SUPERVISED-CONTRASTIVE encoder on TRAIN_IDS x TRAIN_STYLES (the CAN-IT-BE-DONE upper bound):")
@@ -948,6 +998,29 @@ def run_verdict():
     evecs = wr._torus_laplacian_low_evecs(L, N_FIEDLER_VERDICT)
     assert_encoder_disjoint([TASK_TRAIN_SEED, TASK_HO_SEED] + list(SEEDS_VERDICT), list(SEEDS_VERDICT))
     split_ok = bool(set(TRAIN_IDS).isdisjoint(TEST_IDS) and set(TRAIN_STYLES).isdisjoint(TEST_STYLES))
+
+    # --- PRE-RUN HEADLINE CONTROL GATE (§A5) — the control-fails condition enforced AT SCALE, before the grid.
+    # If the exact-match control ROUTES on the actual headline (TEST-pool) contexts, the task is not certifiably
+    # cross-context at this scale: abort NOW as TASK-INFEASIBLE-AT-SCALE (do not waste the grid, do not VOID late).
+    hg = _HEADLINE_GATE
+    print(f"[PRE-RUN GATE] headline exact-match control acc={hg['control_acc']:.3f} "
+          f"(< {hg['gate']} FAILS={hg['passes']}) @ train-calibrated gain={STYLE_GAIN_TRAIN:.4f}; "
+          f"raw-code d'(train)={hg['raw_code_dprime_train']:.3f} in-band={hg['dprime_in_band']}")
+    if not (hg["passes"] and hg["dprime_in_band"]):
+        infeasible = {"mode": "verdict", "VERDICT": {"TOKEN": "TASK-INFEASIBLE-AT-SCALE",
+                      "reason": ("headline exact-match control ROUTES at scale "
+                                 f"({hg['control_acc']:.3f} >= {hg['gate']})" if not hg["passes"]
+                                 else f"raw-code d'(train)={hg['raw_code_dprime_train']:.3f} out of band"),
+                      "headline_gate": hg},
+                      "style_gain_calibration": {k: v for k, v in _CALIB_TRAIN.items() if k != "scan"},
+                      "split_disjoint": split_ok}
+        with open(os.path.join(_HERE, "grown_encoder_results.json"), "w") as f:
+            json.dump(infeasible, f, indent=2, default=float)
+        print("\n" + "=" * 110)
+        print("TASK-INFEASIBLE-AT-SCALE — the style axis cannot be made simultaneously disruptive-enough "
+              "(control fails) and identity-preserving (d' in-band) at this scale; NO grid run, NO verdict token.")
+        print("=" * 110)
+        return infeasible
 
     # TRAIN ONCE (the encoder reads trajectory[0] — W-independent; the σ_in draw at eval provides seed spread)
     enc, hist = train_encoder(TRAIN_IDS, TRAIN_STYLES, N_STEPS_VERDICT, log_every=100)

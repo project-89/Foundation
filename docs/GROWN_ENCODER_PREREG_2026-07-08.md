@@ -21,7 +21,8 @@ re-dressed as a router* — is named and gated in §2 and §5, not hoped away.
 gate is red; `grown_encoder_results.json` does not exist). Per pre-registration discipline, amendments made
 before the verdict fires are legal **with disclosure** — this section is that disclosure. `grown_encoder.py`
 is the **implementation of record**; where the frozen spec below and the rig disagreed, the rig is pinned as
-canonical and the spec is amended to describe **what will actually run**. Four disclosed changes:
+canonical and the spec is amended to describe **what will actually run**. Five disclosed changes (A5 added
+after the first verdict returned VOID — see the A5 note; the verdict never adjudicated GROWN/MEMORIZES):
 
 - **[A1 — SPLIT SIZES, reconciled]** The rig uses the **verbatim-bank** split (NO bank grow): the existing
   `rc.N_KEY_CLASSES = 24` identities split **`TRAIN_ID = 14 / TEST_ID = 10`** (`grown_encoder.py:131-132`),
@@ -45,18 +46,51 @@ canonical and the spec is amended to describe **what will actually run**. Four d
   `_control_acc_at` over full-bank contexts) — a split leak the rig inherited via `l0.drive_phi`. FIXED
   (`grown_encoder.py:recalibrate_style_gain_train`): the identical calibration rule is re-run restricted to
   the train pools (calibration inputs **asserted ⊆ train pools**), and `l0.STYLE_GAIN` is rebound to the
-  leak-free value before any measurement. **Disclosed effect:** the gain shifts
-  `10.9344 (leaky all-24×8) → 9.9633 (train-only 14×5)`, a **8.9 %** change; the VOID controls **still hold**
-  at the new gain (raw cross-context d′ = 0.999, in-band [0.9,1.1]; exact-match control acc = 0.102 < 0.225,
-  fails). The headline cell is therefore provably calibration-clean.
+  leak-free value before any measurement. **Disclosed effect (SUPERSEDED by A5 — the `9.9633` value here
+  produced the VOID; the current gain is `1.1029`):** the gain shifted
+  `10.9344 (leaky all-24×8) → 9.9633 (train-only 14×5)`, a **8.9 %** change; the controls held *on the
+  train-pool calibration contexts* (raw cross-context d′ = 0.999; train-control acc = 0.102) — **but not on
+  the headline cell** (control routed `0.288` at verdict scale → VOID). A5 replaces the selection rule and
+  adds the headline gate; the leak-free constraint (calibration inputs ⊆ train pools) is unchanged.
 - **[A4 — GROWN TOKEN GAP CONJUNCT, BLOCKER-2]** The `adjudicate_grown` GROWN-ENCODER-ROUTES branch now
   carries the frozen §5 anti-lookup conjunct **`GAP ≤ GAP_TOL = 0.10`** (`grown_encoder.py:GAP_TOL`,
   `adjudicate_grown` headline_routes). A headline that routes but with a large train-headline gap is denied
   the GROWN token (falls to `PARTIAL`); `MEMORIZES-NOT-GENERALIZES` fires when trained cells route but the
   gap is large and the headline collapses — matching §2.3/§5.
 
+- **[A5 — STYLE-GAIN SCALE-RECALIBRATION, after the VOID (commit `ddc61a5`)]** The first gated verdict
+  returned **`VOID`**: at verdict scale the exact-match VOID control **ROUTED on the headline** cell
+  (`0.288 ≥ XCTX_CONTROL_MAX = 0.225`) and the untrained floor sat above chance (`0.252`), so the task was
+  not certifiably cross-context. **Root cause (diagnosed, not the spec's premise failing):** the A3
+  train-only calibration verified the control-fails condition **only on the TRAIN-pool calibration contexts**
+  (train-control `0.102`), never on the **HEADLINE (TEST-pool)** cell the VOID gate actually measures. The
+  exact-match control is a pure surface-code object — scale-free but **pool-dependent**: the headline draws
+  from `TEST_ST = 3` styles vs the train pool's `5`, an intrinsically easier exact-match task. Worse, the old
+  selection rule (*"d′ closest to `1.0`"* over `d′ ≤ 1.15`) selected an **aliased high-gain crossing**
+  (`gain = 9.9633`, train-d′ `0.999`) whose surface codes are torus-wrap-scrambled; its train-control failed
+  but its headline control routed. **FIX (`grown_encoder.py`, this commit), two parts, leak-free:**
+  (1) **Selection rule → LOWEST gain in band** (`recalibrate_style_gain_train`): among train-only gains with
+  raw-code d′ **strictly** in `[0.9, 1.1]` AND train-control `≤ chance + CONTROL_CALIB_MARGIN`, pick the
+  **minimal** gain — the smallest style perturbation that equalizes the surface d′ with **no torus wrap**, so
+  the surface geometry is faithful and extrapolates monotonically to any id/style **subset** (incl. the
+  held-out headline). Decided **without reference to any TEST-pool quantity** (the leak-free constraint of
+  A3/§2.1 stands: calibration inputs asserted ⊆ train pools). **Disclosed effect:** `gain 10.9344 (leaky) →
+  1.1029 (train-only, minimal-perturbation)`; train-d′ `1.019` (in-band), train-control `0.158` (< 0.225,
+  fails). (2) **PRE-RUN HEADLINE CONTROL GATE** (`headline_control_gate`, enforced at the top of `run_verdict`
+  before the grid): compute the exact-match VOID control on the **actual headline (TEST-pool) verdict
+  contexts** at the installed gain and **assert it fails** (`< 0.225`) AND raw-code d′ in-band. This is
+  **leak-legal** — the gain is already fit train-only; this is the VOID *measurement* the verdict performs
+  anyway, moved earlier so an infeasible task **aborts before wasting the grid**. **Verified at scale:** the
+  headline control now fails at **`0.096` < 0.225** (down from `0.288`); all 8 clean low-gain in-band
+  solutions (`1.10–1.37`) clear the headline gate (test-control `0.02–0.10`), confirming the low-gain regime
+  is robust and the `9.96` failure was the lone aliasing artifact. **Honest escape hatch:** if NO gain
+  satisfies both the in-band d′ and the headline control-fails condition at scale, the rig writes
+  **`TASK-INFEASIBLE-AT-SCALE`** and runs no grid — the style axis cannot be simultaneously
+  disruptive-enough and identity-preserving at this size (a real geometry finding, not a defect). The
+  smoke's `calib_clean` gate now **requires** the headline control-fails condition.
+
 Everything else in the spec stands as frozen. No result, run, or claim is amended — only the pinned
-configuration is reconciled to the code that will produce the (not-yet-run) verdict.
+configuration is reconciled to the code that will produce the (re-armed, not-yet-adjudicated) verdict.
 
 ---
 

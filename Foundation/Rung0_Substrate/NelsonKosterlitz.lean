@@ -42,7 +42,7 @@ THE THEOREM (the kernelizable core). `H2 + H3 + H4 ⟹ K_R(T_c⁻) = 2/π AND η
 the jump VALUE follows from the marginality kernel + the named identifications; the real-analysis
 content — the sign-change point of `(πK − 2)` composed with the monotone limit — is elementary and
 rides `vortex_marginality` (limit uniqueness reduces the limit condition to the SAME marginal
-condition `F(Kc)=0`). Four nodes:
+condition `F(Kc)=0`). Six nodes:
 
   • `nk_jump_value`         — POINT algebraic core: `F(K_R)=0` (H3) + `η=1/(2πK_R)` (H2) ⟹ `K_R=2/π ∧ η=1/4`
                               (rides the `vortex_marginality` uniqueness leg directly; no analysis).
@@ -52,6 +52,15 @@ condition `F(Kc)=0`). Four nodes:
   • `nk_jump_from_above`    — the jump DIRECTION: H4 (left limit) + confined-below-`T_c` structure
                               (`F(K_R(T)) > 0`, i.e. bound pairs) ⟹ `2/π ≤ Kc` — the jump is approached
                               FROM ABOVE (the NK downward discontinuity), riding the confined leg.
+  • `nk_jump_from_below`    — the MIRROR: the proliferating-leg one-sided bound. [B-SHARP] structural
+                              (`F(K)<0 ⟹ K` in the exponential phase `{K<Kc}`) ⟹ `2/π ≤ Kc`, riding the
+                              proliferating leg — the two-sided completion of `nk_jump_from_above`.
+  • `nk_squeeze`            — THE SQUEEZE THEOREM (the two-sided pin): [A-SHARP] (`F>0 ⟹` QLRO) ∧
+                              [B-SHARP] (`F<0 ⟹` exponential) ⟹ `Kc = 2/π`, two antisymmetric one-sided
+                              bounds (confined leg `Kc≤2/π` + proliferating leg `2/π≤Kc`) via `le_antisymm`.
+                              The hypotheses [A-SHARP]/[B-SHARP] are the field's RIGOROUS-OPEN sharp-up-to-
+                              the-boundary extensions — the finest-grained [V-JUMP] residue
+                              (`docs/H3_SQUEEZE_2026-07-08.md §5,§7`); NO value in any hypothesis.
 
 ANTI-CIRCULARITY (paramount). NO hypothesis contains the VALUE `2/π` or `1/4`. Assuming `η(T_c)=1/4`
 would ASSUME the jump; instead we assume the STRUCTURE — `η = 1/(2π·K_R)` (H2) and unbinding-at-`F=0`
@@ -212,6 +221,64 @@ theorem nk_jump_from_above {a R Tc Kc : ℝ} (ha : 0 < a) (haR : a < R)
     exact le_of_lt (hconv (KR T) (hconf T hT))
   exact ge_of_tendsto hlim hev
 
+/-- **THE NK JUMP APPROACHED FROM BELOW — the proliferating-side mirror** (kernel). The two-sided
+completion of `nk_jump_from_above`: where that node rides the CONFINED leg (`F>0`), this one rides the
+PROLIFERATING leg (`F<0`) of `vortex_marginality`. Parametrize the phases by the renormalized stiffness
+and let `Kc` be the single QLRO↔exponential phase boundary (Lammers 2022, no intermediate phase). Given
+
+  • **[B-SHARP]** (structural, `hexp`): the proliferating region is inside the exponential phase
+    `E = {K : K < Kc}` — `∀ K, vortexFreeEnergy K R a < 0 → K < Kc`,
+
+the boundary satisfies `2/π ≤ Kc`. PROOF: the proliferating leg `K < 2/π → F(K) < 0` places every
+`K < 2/π` in the proliferating region, so [B-SHARP] sends every such `K` below `Kc`; were `Kc < 2/π`,
+instantiating at `K = Kc` gives `Kc < Kc`. **ANTI-CIRCULARITY:** `hexp` carries only the STRUCTURE
+(`F < 0 ⟹` exponential decay), NEVER the value `2/π` — the value emerges from `vortex_marginality`.
+**CONDITIONAL — the jump is NOT proven:** [B-SHARP] is the field's RIGOROUS-OPEN "sharp-up-to-the-
+boundary" extension of Debye-screening / high-`T` XY exponential decay (`docs/H3_SQUEEZE_2026-07-08.md
+§3,§5`). `2/π` stays IMPORTED. Rides `vortex_marginality`'s proliferating leg. -/
+theorem nk_jump_from_below {a R Kc : ℝ} (ha : 0 < a) (haR : a < R)
+    (hexp : ∀ K, vortexFreeEnergy K R a < 0 → K < Kc) :
+    2 / π ≤ Kc := by
+  by_contra h
+  have hlt : Kc < 2 / π := not_le.mp h
+  -- proliferating leg at K = Kc: Kc < 2/π ⟹ F(Kc) < 0
+  have hF : vortexFreeEnergy Kc R a < 0 := (vortex_marginality (K := Kc) ha haR).2.1 hlt
+  exact lt_irrefl Kc (hexp Kc hF)
+
+/-- **THE SQUEEZE THEOREM — the two-sided pin** (kernel). Composing the two antisymmetric one-sided
+bounds — the CONFINED-leg bound (the phase-boundary form of `nk_jump_from_above`) and the
+PROLIFERATING-leg bound (`nk_jump_from_below`) — pinches the phase boundary to the marginal coupling.
+Let `Kc` be the single QLRO↔exponential boundary (Lammers 2022). Given
+
+  • **[A-SHARP]** (structural, `hqlro`): the confined region is inside the QLRO phase `Q = {K : Kc < K}`
+    — `∀ K, 0 < vortexFreeEnergy K R a → Kc < K`; and
+  • **[B-SHARP]** (structural, `hexp`): the proliferating region is inside the exponential phase
+    `E = {K : K < Kc}` — `∀ K, vortexFreeEnergy K R a < 0 → K < Kc`,
+
+the boundary is the Nelson–Kosterlitz marginal value `Kc = 2/π`. PROOF: [B-SHARP] gives `2/π ≤ Kc`
+(`nk_jump_from_below`, the proliferating leg); [A-SHARP] gives `Kc ≤ 2/π` (the confined leg — were
+`2/π < Kc`, then `Kc` sits in its own QLRO region by [A-SHARP], `Kc < Kc`); `le_antisymm`. **ANTI-
+CIRCULARITY:** neither `hqlro` nor `hexp` names `2/π` or `1/4` — they carry only the phase CHARACTER
+(`F > 0 ⟹` QLRO, `F < 0 ⟹` exponential); the value emerges from `vortex_marginality` (grep-assertable,
+`docs/NK_CONDITIONAL_2026-07-08.md §3`). **CONDITIONAL — the jump is NOT proven:** [A-SHARP]/[B-SHARP]
+are the field's RIGOROUS-OPEN "sharp-up-to-the-boundary" extensions (QLRO for every `K > 2/π`;
+exponential decay for every `K < 2/π`) — the finest-grained residue of `[V-JUMP]`
+(`docs/H3_SQUEEZE_2026-07-08.md §5,§7`). The squeeze re-expresses H3 as `[A-SHARP] ∧ [B-SHARP]`; it does
+NOT close it. `2/π` stays IMPORTED. Rides `nk_jump_from_below` + `vortex_marginality` (both legs). -/
+theorem nk_squeeze {a R Kc : ℝ} (ha : 0 < a) (haR : a < R)
+    (hqlro : ∀ K, 0 < vortexFreeEnergy K R a → Kc < K)
+    (hexp : ∀ K, vortexFreeEnergy K R a < 0 → K < Kc) :
+    Kc = 2 / π := by
+  -- proliferating leg (B-SHARP): 2/π ≤ Kc
+  have hlo : 2 / π ≤ Kc := nk_jump_from_below ha haR hexp
+  -- confined leg (A-SHARP): Kc ≤ 2/π
+  have hhi : Kc ≤ 2 / π := by
+    by_contra h
+    have hgt : 2 / π < Kc := not_le.mp h
+    have hF : 0 < vortexFreeEnergy Kc R a := (vortex_marginality (K := Kc) ha haR).1 hgt
+    exact lt_irrefl Kc (hqlro Kc hF)
+  exact le_antisymm hhi hlo
+
 /-! ### Node records (conditional Nelson–Kosterlitz jump; Rung 0) -/
 
 /-- THE NK JUMP VALUE node — the point algebraic core (marginality + identification ⟹ value). -/
@@ -237,5 +304,17 @@ def node_nk_jump_from_above : NodeMeta :=
   { decl := ``nk_jump_from_above, rung := 0, kind := .proven,
     title := "NK jump approached FROM ABOVE (direction): H4 (KR T→Kc) + confined-below-Tc structure (F(KR T)>0 for T<Tc, the bound-pair/QLRO side) ⟹ 2/π ≤ Kc — the transition is a limit from the confined side (the NK DOWNWARD discontinuity: K_R sits above 2/π in the QLRO phase, drops through it). F>0 ⟹ K>2/π (converse of the vortex_marginality confined leg: (πK−2)ln(R/a)>0, ln>0), then ge_of_tendsto. Combined with nk_stiffness_limit (Kc=2/π) pins the jump as a confined-side limit. ANTI-CIRCULARITY: the confined hypothesis is the STRUCTURE F>0, not K>2/π. Rides vortex_marginality's confined regime",
     paper := "foundation/docs/NK_CONDITIONAL_2026-07-08.md; papers/publication/coherence_lattice_alpha/paper.tex:753-759 (confined branch); foundation/docs/ITEM4_RIGOROUS_STATUS_2026-07-07.md §1 (Link B unbinding); mathlib ge_of_tendsto + div_lt_iff₀; rides VortexMarginality.lean vortex_marginality (confined leg)" }
+
+/-- THE JUMP-FROM-BELOW node — proliferating-leg mirror ([B-SHARP]) ⟹ 2/π ≤ Kc (the pincer's lower bound). -/
+def node_nk_jump_from_below : NodeMeta :=
+  { decl := ``nk_jump_from_below, rung := 0, kind := .proven,
+    title := "NK jump approached FROM BELOW (proliferating-side mirror of nk_jump_from_above): [B-SHARP] structural (F(K)<0 ⟹ K in the exponential phase {K<Kc}) ⟹ 2/π ≤ Kc — the two-sided completion riding the PROLIFERATING leg (K<2/π→F<0) instead of the confined leg; every K<2/π is proliferating hence <Kc, so Kc<2/π would give Kc<Kc. ANTI-CIRCULARITY: hexp carries only STRUCTURE (F<0 ⟹ exponential), NEVER the value 2/π (emerges from vortex_marginality). CONDITIONAL: the jump is NOT proven; [B-SHARP] is the field's RIGOROUS-OPEN sharp-up-to-boundary extension of Debye-screening/high-T XY exponential decay; 2/π stays IMPORTED. Rides vortex_marginality proliferating leg",
+    paper := "foundation/docs/H3_SQUEEZE_2026-07-08.md §3,§5 ([B-SHARP], SIDE-B); foundation/docs/NK_CONDITIONAL_2026-07-08.md §3 (anti-circularity); mirror of nk_jump_from_above (NelsonKosterlitz.lean:195); rides VortexMarginality.lean vortex_marginality (proliferating leg)" }
+
+/-- THE SQUEEZE THEOREM node — [A-SHARP] ∧ [B-SHARP] ⟹ Kc = 2/π (the two-sided pin). -/
+def node_nk_squeeze : NodeMeta :=
+  { decl := ``nk_squeeze, rung := 0, kind := .proven,
+    title := "THE SQUEEZE THEOREM (two-sided pin): [A-SHARP] (F(K)>0 ⟹ K in QLRO {Kc<K}) ∧ [B-SHARP] (F(K)<0 ⟹ K in exponential {K<Kc}) ⟹ Kc=2/π — the phase boundary pinned to the marginal coupling by two antisymmetric one-sided bounds, the confined leg (Kc≤2/π, the phase-boundary form of nk_jump_from_above) and the proliferating leg (2/π≤Kc, nk_jump_from_below), composed by le_antisymm. ANTI-CIRCULARITY: neither hypothesis names 2/π or 1/4 — they carry only the phase CHARACTER (F-sign ⟹ decay class); the value emerges from vortex_marginality. CONDITIONAL — the jump is NOT proven: [A-SHARP]/[B-SHARP] are the field's RIGOROUS-OPEN sharp-up-to-boundary extensions (the finest-grained [V-JUMP] residue); the squeeze re-expresses H3, it does not close it; 2/π stays IMPORTED. Rides nk_jump_from_below + vortex_marginality (both legs)",
+    paper := "foundation/docs/H3_SQUEEZE_2026-07-08.md §5 (THE SQUEEZE THEOREM), §7 ([A-SHARP]/[B-SHARP] residue); foundation/docs/NK_CONDITIONAL_2026-07-08.md §3; two-sided completion of nk_jump_from_above (NelsonKosterlitz.lean:195); rides nk_jump_from_below + VortexMarginality.lean vortex_marginality (both legs)" }
 
 end Foundation.Rung0

@@ -18,11 +18,18 @@ Depth is STAMPED into K at init and HELD FIXED (no plasticity, no ascent) — th
 HELP* (this rig) from *can depth be GROWN* (out of scope; §0).  G-DEG/G-MEAN/G-OP/G-CRIT guards
 assert that ONLY NPD varies (§4).
 
-THE NPD INSTRUMENT (prereg §2) — DECALIBRATED:
-  * PRIMARY realized-NPD = the K-Laplacian SPECTRAL tier counter (measure_npd_spec_v3 family,
-    npd.rs:221; convention flat=1) hardened for the torus's spectral DEGENERACY (which breaks the raw
-    median-gap heuristic — flat torus -> nsig blows up).  Reads the imprinted depth DIRECTLY off K
-    (structural, settle-independent).  Carries the npd.rs:244 .min(5) clamp; asserts realized_NPD < 5.
+THE NPD INSTRUMENT (prereg §2; GATE CORRECTED 2026-07-08 — see DEEP_SUBSTRATE_DIAGNOSIS_2026-07-08.md):
+  * PRIMARY realized-NPD GATE = eigenVECTOR tier-recovery (realized_npd_eigvec).  ERRATUM: the frozen
+    gap-based instrument (measure_npd_spec, below) is SCALE-FRAGILE on a 2D torus — the tier eigenVALUES
+    (~K_out/L) merge into the 2D spatial-diffusion continuum (~K_in/L^2) as L grows, closing the eigenGAP,
+    so the gap-count read 1/1/1 at L=96 and the verdict ABORTED (out_deep_substrate.log).  The DEPTH is
+    fully imprinted regardless: spectral-clustering on the q lowest eigenVECTORS recovers the imprinted
+    blocks with accuracy ~1.0 at L=96, and the dynamics preserves them (intra/glob PLV=3.9 at L=48).  The
+    GATE therefore counts nested tiers by eigenVECTOR recovery (NPD = 1 + #recovered tiers), which is
+    scale-robust (validated 1/2/3 at L=12/48/96) and detects the SAME property the pipelines read.
+  * gap-based CORROBORATOR = the K-Laplacian SPECTRAL tier counter (measure_npd_spec_v3 family,
+    npd.rs:221; convention flat=1) hardened for the torus's spectral DEGENERACY.  RETAINED as a reported
+    corroborator (NOT the gate); carries the npd.rs:244 .min(5) clamp; asserts realized_NPD < 5.
   * DECALIBRATED-tau CORROBORATOR = compute_NPD_canon (canon_metrics.py:291) forced to
     tau_PLM = R0(K_BKT) = 0.30320246 (LT-03; spectral.rs:38), OVERRIDING the shipped stale numpy
     default 0.7 (canon_metrics.py:293; the Z4 freeze-gate catch, Z4_FREEZE_GATE_REVIEW:25-30).  Asserts
@@ -103,6 +110,20 @@ NPD_CLAMP = 5                        # npd.rs:244 .min(5) clamp; realized_NPD MU
 NPD_RATIO = 3.0
 NPD_EIG_FLOOR_FRAC = 1e-3
 NPD_EIG_POS_TOL = 1e-9
+
+# --- the FIXED realized-NPD GATE [DESIGN-CHOICE; erratum 2026-07-08, DEEP_SUBSTRATE_DIAGNOSIS_2026-07-08]
+# The gap-based measure_npd_spec (above) is SCALE-FRAGILE on a 2D torus: the community/tier eigenVALUES
+# (~K_out/L) merge into the 2D spatial-diffusion continuum (~K_in/L^2) as L grows, so the eigenGAP closes
+# and the gap-count reads 1 even though the tiers ARE imprinted.  (DIAGNOSIS DIAG1/DIAG2: A1 gap_ratio
+# 11.9->1.44, A2 7.4->1.64 over L 8->96; the verdict aborted at L=96 with 1/1/1.)  The DEPTH is still
+# fully present in the eigenVECTORS: spectral-clustering on the q lowest modes recovers the imprinted
+# blocks with accuracy ~1.0 at L=96 (DIAG EXP-B), and the dynamics preserves them (intra/glob PLV=3.9 at
+# L=48, DIAG EXP-D).  So the GATE is switched to eigenVECTOR tier-recovery, which detects the SAME
+# imprinted-tier property the H-MEM/H-ROUTE pipelines actually read, scale-robustly.  measure_npd_spec is
+# RETAINED as a reported corroborator (NOT the gate).
+NPD_EIGVEC_TAU_REC = 0.85            # per-tier spectral-clustering recovery accuracy to COUNT a tier
+NPD_EIGVEC_SIGMA = -1e-3             # shift-invert sigma < 0 => (L - sigma I) SPD (L is PSD w/ null mode)
+NPD_EIGVEC_KMEANS_SEED = 0           # deterministic kmeans2 init (reproducible gate)
 
 # --- the imprint contrasts [DESIGN-CHOICE] — chosen so the QUENCHED imprint REALIZES the target NPD ---
 # (A single reweighting-on-torus block partition is a WEAK community structure; the contrast must be
@@ -232,12 +253,16 @@ def _k_laplacian_eigs(PI, PJ, K, N):
     return np.linalg.eigvalsh(lap)
 
 
-def measure_npd_spec(PI, PJ, K, N, ratio=NPD_RATIO):
-    """PRIMARY realized-NPD (structural).  measure_npd_spec_v3 family (npd.rs:221) hardened for torus
-    spectral DEGENERACY: count MULTIPLICATIVE eigengaps lam_{i+1}/lam_i > `ratio` in the positive
-    K-Laplacian spectrum; NPD = 1 + (# jumps), clamped .min(NPD_CLAMP) (the npd.rs:244 clamp).
-    Convention: flat substrate -> NPD = 1 (matches the npd.rs docstring, npd.rs:1-7)."""
-    eigs = _k_laplacian_eigs(PI, PJ, K, N)
+def measure_npd_spec(PI, PJ, K, N, ratio=NPD_RATIO, eigs=None):
+    """gap-based realized-NPD CORROBORATOR (NOT the gate; see realized_npd_eigvec).  measure_npd_spec_v3
+    family (npd.rs:221) hardened for torus spectral DEGENERACY: count MULTIPLICATIVE eigengaps
+    lam_{i+1}/lam_i > `ratio` in the positive K-Laplacian spectrum; NPD = 1 + (# jumps), clamped
+    .min(NPD_CLAMP) (the npd.rs:244 clamp).  Convention: flat substrate -> NPD = 1 (npd.rs:1-7).
+    SCALE-FRAGILE on a 2D torus (erratum 2026-07-08): reports 1 at L=96 for A1/A2 because the tier
+    eigenVALUES merge into the 2D spatial continuum — this is WHY it is demoted to a corroborator.
+    `eigs` may be a precomputed dense spectrum (shared with spectral_entropy to halve the eigvalsh cost)."""
+    if eigs is None:
+        eigs = _k_laplacian_eigs(PI, PJ, K, N)
     pos = np.sort(eigs[eigs > NPD_EIG_POS_TOL])
     if len(pos) < 2:
         return int(min(max(len(pos), 1), NPD_CLAMP))
@@ -246,10 +271,12 @@ def measure_npd_spec(PI, PJ, K, N, ratio=NPD_RATIO):
     return int(min(njumps + 1, NPD_CLAMP))
 
 
-def spectral_entropy(PI, PJ, K, N):
+def spectral_entropy(PI, PJ, K, N, eigs=None):
     """Threshold-free corroborator H = -sum p_i ln p_i, p_i = lam_i/sum lam (positive eigenvalues; the
-    trivial lam0=0 dropped).  npd.rs:186.  Monotone with imprinted depth; NOT a token."""
-    eigs = _k_laplacian_eigs(PI, PJ, K, N)
+    trivial lam0=0 dropped).  npd.rs:186.  Monotone with imprinted depth; NOT a token.
+    `eigs` may be a precomputed dense spectrum (shared with measure_npd_spec)."""
+    if eigs is None:
+        eigs = _k_laplacian_eigs(PI, PJ, K, N)
     pos = eigs[eigs > 1e-9]
     if len(pos) == 0:
         return 0.0
@@ -259,6 +286,67 @@ def spectral_entropy(PI, PJ, K, N):
     p = pos / tot
     p = p[p > 1e-12]
     return float(-np.sum(p * np.log(p)))
+
+
+# --- the FIXED realized-NPD GATE: eigenVECTOR tier-recovery (erratum 2026-07-08) ---
+def _k_laplacian_sparse(PI, PJ, K, N):
+    """Sparse symmetric K-weighted graph Laplacian L = D - K (scipy CSR).  Same operator as
+    _k_laplacian_eigs, sparse so the LOWEST modes at L=96 are cheap via shift-invert Lanczos."""
+    import scipy.sparse as sp
+    rows = np.concatenate([PI, PJ]); cols = np.concatenate([PJ, PI]); vals = np.concatenate([-K, -K])
+    A = sp.coo_matrix((vals, (rows, cols)), shape=(N, N)).tocsr()
+    deg = np.asarray(-A.sum(axis=1)).ravel()      # off-diag are -K => -(row sum) = sum of incident K
+    return A + sp.diags(deg)
+
+
+def _low_evecs_sparse(PI, PJ, K, N, k):
+    """The k lowest eigenpairs of the K-Laplacian (ascending).  Shift-invert at NPD_EIGVEC_SIGMA<0."""
+    import scipy.sparse.linalg as spla
+    Lap = _k_laplacian_sparse(PI, PJ, K, N)
+    vals, vecs = spla.eigsh(Lap, k=min(k, N - 2), sigma=NPD_EIGVEC_SIGMA, which="LM")
+    order = np.argsort(vals)
+    return vals[order], vecs[:, order]
+
+
+def _recovery_acc(U, labels_true, q, seed=NPD_EIGVEC_KMEANS_SEED):
+    """Spectral-clustering recovery of a q-block partition: kmeans2 on the q lowest eigenVECTORS, matched
+    to labels_true by the optimal label permutation (Hungarian).  1.0 = perfect block recovery,
+    1/q = chance.  This is the standard community-detection read when the eigenGAP is weak."""
+    from scipy.cluster.vq import kmeans2
+    from scipy.optimize import linear_sum_assignment
+    emb = U[:, :q]
+    _, pred = kmeans2(emb, q, seed=seed, minit="++")
+    C = np.zeros((q, q), dtype=int)
+    for t, p in zip(labels_true, pred):
+        C[int(t), int(p)] += 1
+    ri, ci = linear_sum_assignment(-C)
+    return float(C[ri, ci].sum()) / len(labels_true)
+
+
+def realized_npd_eigvec(L, arm, beta=OP_BETA, tau_rec=NPD_EIGVEC_TAU_REC):
+    """PRIMARY realized-NPD GATE (erratum 2026-07-08; DEEP_SUBSTRATE_DIAGNOSIS_2026-07-08).  Counts the
+    nested tiers whose imprinted partition the lowest eigenVECTORS recover with accuracy >= tau_rec:
+      NPD = 1 + (# recovered tiers).   A0 (flat) -> 1; A1 (4 blocks, 1 tier) -> 2; A2 (16 sub nested in
+      4 super, 2 tiers) -> 3.  Scale-robust where the gap-count is not (validated 1/2/3 at L=12/48/96).
+    Returns (npd, detail) with the per-tier recovery accuracies for the ledger."""
+    PI, PJ, K, N = build_K_bonds_hier(L, beta, arm_depth(arm))
+    if arm == "A0":
+        return 1, {"note": "flat; no partition"}
+    if arm == "A1":
+        q = NBLK_A1 ** 2                                    # 4 blocks
+        _, V = _low_evecs_sparse(PI, PJ, K, N, q)
+        acc = _recovery_acc(V, hier_labels(L, NBLK_A1), q)
+        return (2 if acc >= tau_rec else 1), {"tier1_%dblock_acc" % q: acc, "tau_rec": tau_rec}
+    if arm == "A2":
+        qsup = NBLK_SUPER ** 2                              # 4 super
+        qsub = NBLK_SUB ** 2                                # 16 sub
+        _, V = _low_evecs_sparse(PI, PJ, K, N, qsub + 2)    # enough modes for the finest tier
+        acc_sup = _recovery_acc(V, hier_labels(L, NBLK_SUPER), qsup)
+        acc_sub = _recovery_acc(V, hier_labels(L, NBLK_SUB), qsub)
+        ntier = int(acc_sup >= tau_rec) + int(acc_sub >= tau_rec)
+        return (1 + ntier), {"tier1_%dsuper_acc" % qsup: acc_sup, "tier2_%dsub_acc" % qsub: acc_sub,
+                             "tau_rec": tau_rec}
+    raise ValueError(f"unknown arm {arm}")
 
 
 def npd_canon_decalibrated(theta, adj, a=None, tau_PLM=TAU_PLM_DECAL):
@@ -321,15 +409,20 @@ def assert_fairness_guards(L, beta, verbose=True):
             base_bonds = bonds
         deg_ok = (deg == base_deg)
         bonds_ok = (bonds == base_bonds)
-        realized = measure_npd_spec(PI, PJ, K, N)
-        H = spectral_entropy(PI, PJ, K, N)
+        dense_eigs = _k_laplacian_eigs(PI, PJ, K, N)            # ONE dense eigvalsh, shared by the two
+        realized_spec = measure_npd_spec(PI, PJ, K, N, eigs=dense_eigs)  # gap-based CORROBORATOR (fragile)
+        realized, eig_detail = realized_npd_eigvec(L, arm, beta)  # PRIMARY GATE (eigenVECTOR recovery)
+        H = spectral_entropy(PI, PJ, K, N, eigs=dense_eigs)
         arm_pass = bool(mean_ok and sign_ok and deg_ok and bonds_ok and realized < NPD_CLAMP)
         all_pass = all_pass and arm_pass
         report["arms"][arm] = {"N": N, "n_bonds": len(PI), "degree_histogram": deg,
                                "mean_K": float(K.mean()), "mean_matched": bool(mean_ok),
                                "K_min": float(K.min()), "K_max": float(K.max()), "sign_ok": bool(sign_ok),
                                "degree_matched": bool(deg_ok), "bondset_matched": bool(bonds_ok),
-                               "realized_NPD_spec": realized, "target_NPD": ARM_TARGET_NPD[arm],
+                               "realized_NPD": realized,                       # the GATE value (eigvec)
+                               "realized_NPD_eigvec": realized, "eigvec_detail": eig_detail,
+                               "realized_NPD_spec_corrob": realized_spec,      # gap-count corroborator
+                               "target_NPD": ARM_TARGET_NPD[arm],
                                "npd_matches_target": bool(realized == ARM_TARGET_NPD[arm]),
                                "clamp_clear": bool(realized < NPD_CLAMP),
                                "spectral_entropy_H": H, "K_cov": float(np.std(K) / np.mean(K))}
@@ -337,7 +430,8 @@ def assert_fairness_guards(L, beta, verbose=True):
             r = report["arms"][arm]
             print(f"    {arm}: N={N} deg={deg} mean(K)={r['mean_K']:.9f} (matched={r['mean_matched']}) "
                   f"realized_NPD={realized} (target {ARM_TARGET_NPD[arm]}, "
-                  f"match={r['npd_matches_target']}) H={H:.4f}")
+                  f"match={r['npd_matches_target']}) [gap-corrob={realized_spec}] H={H:.4f} "
+                  f"eigvec={ {k: round(v, 3) for k, v in eig_detail.items() if isinstance(v, float)} }")
     npd_ladder_ok = all(report["arms"][a]["npd_matches_target"] for a in ARMS)
     report["G_DEG_pass"] = all(report["arms"][a]["degree_matched"] and report["arms"][a]["bondset_matched"]
                                for a in ARMS)
@@ -803,9 +897,9 @@ def smoke():
     print(f"    -> G-DEG={guards['G_DEG_pass']} G-MEAN={guards['G_MEAN_pass']} G-SIGN={guards['G_SIGN_pass']} "
           f"NPD-ladder-realized={guards['npd_ladder_realized']}: {'PASS' if guards_pass else 'CHECK'}")
 
-    # --- S2. realized-NPD extractor works: A0->1,A1->2,A2->3 on synthetics (clean block models + arms) ---
-    print("\n[S2] REALIZED-NPD EXTRACTOR (measure_npd_spec, degeneracy-hardened) on SYNTHETICS "
-          "(A0->1, A1->2, A2->3):")
+    # --- S2. realized-NPD: gap-corroborator on synthetics + the FIXED eigvec GATE on the arms ---
+    print("\n[S2] REALIZED-NPD: gap-corroborator (measure_npd_spec) on SYNTHETICS (A0->1,A1->2,A2->3), "
+          "then the FIXED eigvec GATE on the imprinted arms:")
     synth = {
         "flat_complete(NPD1)": (_npd_from_dense_lap(_clean_block_laplacian_eigs([40], 1.0, 1.0)), 1),
         "SBM_4blocks(NPD2)": (_npd_from_dense_lap(_clean_block_laplacian_eigs([10] * 4, 1.0, 0.02)), 2),
@@ -816,8 +910,8 @@ def smoke():
     for name, (got, want) in synth.items():
         print(f"    {name:22s} extractor={got} (want {want})  {'OK' if got == want else 'MISMATCH'}")
     synth_ok = all(g == w for g, w in synth.values())
-    # the imprinted torus arms (structural realized NPD)
-    arm_npd = {a: guards["arms"][a]["realized_NPD_spec"] for a in ARMS}
+    # the imprinted torus arms (realized NPD via the FIXED eigenVECTOR gate)
+    arm_npd = {a: guards["arms"][a]["realized_NPD"] for a in ARMS}
     arm_ok = all(arm_npd[a] == ARM_TARGET_NPD[a] for a in ARMS)
     print(f"    imprinted torus arms: {arm_npd} (targets {ARM_TARGET_NPD})  "
           f"{'OK' if arm_ok else 'MISMATCH'}")
@@ -1030,7 +1124,7 @@ def run_verdict():
     shape_by_arm = {a: max(set(s := [mem_seed[sd]["arms"][a]["shape_token"] for sd in SEEDS]),
                            key=s.count) for a in ARMS}
     band_by_arm = {a: int(np.median([mem_seed[sd]["arms"][a]["band_count"] for sd in SEEDS])) for a in ARMS}
-    npd_by_arm = {a: guards["arms"][a]["realized_NPD_spec"] for a in ARMS}
+    npd_by_arm = {a: guards["arms"][a]["realized_NPD"] for a in ARMS}
     mem_verdict = adjudicate_mem(tau_by_arm, shape_by_arm, band_by_arm, npd_by_arm)
     results["H_MEM"]["VERDICT"] = mem_verdict
 

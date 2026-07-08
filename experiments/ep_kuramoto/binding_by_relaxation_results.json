@@ -1,0 +1,950 @@
+{
+  "mode": "verdict",
+  "frozen_constants": {
+    "M_VALUES": 5,
+    "B_BAND": 3,
+    "K_CONS": 2.0,
+    "ANCHOR_BIND": 0.0,
+    "K_DIS": 0.3,
+    "K_CRIT": 0.9,
+    "K_ORD": 3.0,
+    "N_SETTLE_verdict": 300,
+    "L_verdict": 10,
+    "N_TRIALS_verdict": 400,
+    "SEEDS": [
+      101,
+      102,
+      103
+    ],
+    "ABOVE_CHANCE": 0.1,
+    "JOINT_LIFT_MARGIN": 0.15,
+    "MARGINAL_OK": 0.1,
+    "SINGLY_GAP_MIN": 0.15,
+    "GENUINELY_JOINT_FRAC_MIN": 0.1,
+    "FACTORIZE_EPS": 0.05,
+    "CHANCE_MARGINAL": 0.2,
+    "FAMILIES": [
+      "G0",
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "COUPLED_FAMILIES": [
+      "G1",
+      "G2"
+    ],
+    "R_DIS_MAX": 0.45,
+    "R_ORD_MIN": 0.85,
+    "codebook_balance": 2.0729490168751576
+  },
+  "gates": {
+    "A0_not_routing": {
+      "ok": true,
+      "detail": {
+        "satisfied": {
+          "params": [
+            "con",
+            "values"
+          ],
+          "forbidden_hits": []
+        },
+        "joint_satisfaction": {
+          "params": [
+            "values",
+            "cons"
+          ],
+          "forbidden_hits": []
+        },
+        "decode_band": {
+          "params": [
+            "theta_sites"
+          ],
+          "forbidden_hits": []
+        },
+        "decode_all_free": {
+          "params": [
+            "theta",
+            "inst",
+            "smap"
+          ],
+          "forbidden_hits": []
+        }
+      }
+    },
+    "A1_two_constraints": true,
+    "A2_partial": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "A3_genuinely_joint": {
+      "ok": true,
+      "structural_free_cycle_G2": true,
+      "cycles_by_family": {
+        "G0": 0.0,
+        "G1": 0.0,
+        "G2": 1.0,
+        "G3": 2.0
+      },
+      "uniqueness_coupled": {
+        "frac_unique": 1.0,
+        "mean_n_sol": 1.0,
+        "max_n_sol": 1
+      },
+      "g_coupled_reported": 0.0,
+      "g_by_family_reported": {
+        "G0": 0.0,
+        "G1": 0.0,
+        "G2": 0.0,
+        "G3": 0.0
+      },
+      "n": 400,
+      "note": "gate is STRUCTURAL; g reported-only (==0 unique)"
+    },
+    "A4_wall_reachable": {
+      "ok": true,
+      "deeper_core": true,
+      "wall_op_points": true,
+      "G3_mean_torus_distance": 5.0,
+      "cantbind_probe": {
+        "family": "G3",
+        "op": "ordered",
+        "min_marg": 0.125,
+        "J": 0.0,
+        "chance_marginal": 0.2,
+        "chance_joint": 0.00032,
+        "marginals": [
+          0.8,
+          0.325,
+          0.125,
+          0.275,
+          0.2,
+          0.375,
+          0.375
+        ],
+        "fires": true
+      }
+    },
+    "A5_satisfiable_balanced": {
+      "ok": true,
+      "detail": {
+        "codebook_balance": 2.0729490168751576
+      }
+    },
+    "hard_gate_passed": true
+  },
+  "phase_certificate": {
+    "disordered": [
+      {
+        "K_int": 0.3,
+        "r_mean": 0.12203760030066176,
+        "r_std": 0.06243232216635297,
+        "tau_e": 0.6094159088056844,
+        "marginal": false
+      },
+      {
+        "K_int": 0.3,
+        "r_mean": 0.12543789246527584,
+        "r_std": 0.0654047480604375,
+        "tau_e": 0.5915624994053611,
+        "marginal": false
+      },
+      {
+        "K_int": 0.3,
+        "r_mean": 0.12708581545327968,
+        "r_std": 0.06762694773090551,
+        "tau_e": 0.581001855741292,
+        "marginal": false
+      }
+    ],
+    "critical": [
+      {
+        "K_int": 0.9,
+        "r_mean": 0.6015893731504353,
+        "r_std": 0.1231500356072953,
+        "tau_e": 10.889676852520122,
+        "marginal": true
+      },
+      {
+        "K_int": 0.9,
+        "r_mean": 0.6129151423115943,
+        "r_std": 0.11011610816229073,
+        "tau_e": 52.689753840769384,
+        "marginal": true
+      },
+      {
+        "K_int": 0.9,
+        "r_mean": 0.5988579669460327,
+        "r_std": 0.13879877464085746,
+        "tau_e": 14.536414153417226,
+        "marginal": true
+      }
+    ],
+    "ordered": [
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9235669810354219,
+        "r_std": 0.01653704579287447,
+        "tau_e": 600.0,
+        "marginal": true
+      },
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9233201083968403,
+        "r_std": 0.01702644586815966,
+        "tau_e": 600.0,
+        "marginal": true
+      },
+      {
+        "K_int": 3.0,
+        "r_mean": 0.9245107428603171,
+        "r_std": 0.015761552246115685,
+        "tau_e": 600.0,
+        "marginal": true
+      }
+    ]
+  },
+  "per_seed": {
+    "101": {
+      "disordered": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.675,
+          "chance": 0.675,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 0.9125,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            0.975,
+            0.9375
+          ],
+          "min_marginal": 0.9375,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.5,
+          "chance": 0.5,
+          "JOINT_LIFT": -0.08750000000000002,
+          "SINGLY_GAP": 0.025000000000000022
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.1275,
+          "chance": 0.1275,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.0175,
+          "chance": 0.0175,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        }
+      },
+      "critical": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.3775,
+          "chance": 0.3775,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.425,
+          "J_sequential": 0.6,
+          "marginals": [
+            1.0,
+            0.5,
+            0.8975
+          ],
+          "min_marginal": 0.5,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.18,
+          "chance": 0.18,
+          "JOINT_LIFT": -0.175,
+          "SINGLY_GAP": 0.07500000000000001
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.69,
+          "J_sequential": 0.26,
+          "marginals": [
+            1.0,
+            0.865,
+            0.735,
+            0.8075,
+            0.955
+          ],
+          "min_marginal": 0.735,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.0675,
+          "chance": 0.0675,
+          "JOINT_LIFT": 0.42999999999999994,
+          "SINGLY_GAP": 0.04500000000000004
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.755,
+          "J_sequential": 0.1625,
+          "marginals": [
+            1.0,
+            0.93,
+            0.92,
+            0.8425,
+            0.815,
+            0.9575,
+            0.99
+          ],
+          "min_marginal": 0.815,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.0075,
+          "chance": 0.0075,
+          "JOINT_LIFT": 0.5925,
+          "SINGLY_GAP": 0.05999999999999994
+        }
+      },
+      "ordered": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.625,
+          "J_sequential": 0.6675,
+          "marginals": [
+            0.6975,
+            0.92
+          ],
+          "min_marginal": 0.6975,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.1425,
+          "chance": 0.1425,
+          "JOINT_LIFT": -0.04249999999999998,
+          "SINGLY_GAP": 0.07250000000000001
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.115,
+          "J_sequential": 0.075,
+          "marginals": [
+            0.96,
+            0.1325,
+            0.93
+          ],
+          "min_marginal": 0.1325,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.0325,
+          "chance": 0.0325,
+          "JOINT_LIFT": 0.04000000000000001,
+          "SINGLY_GAP": 0.0175
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.02,
+          "J_sequential": 0.0,
+          "marginals": [
+            0.915,
+            0.1925,
+            0.1675,
+            0.1575,
+            0.4425
+          ],
+          "min_marginal": 0.1575,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.005,
+          "chance": 0.005,
+          "JOINT_LIFT": 0.02,
+          "SINGLY_GAP": 0.1375
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.01,
+          "J_sequential": 0.0,
+          "marginals": [
+            0.8575,
+            0.19,
+            0.17,
+            0.1725,
+            0.185,
+            0.47,
+            0.405
+          ],
+          "min_marginal": 0.17,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.0,
+          "chance": 0.00032,
+          "JOINT_LIFT": 0.01,
+          "SINGLY_GAP": 0.16
+        }
+      }
+    },
+    "102": {
+      "disordered": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.6475,
+          "chance": 0.6475,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 0.92,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            0.98,
+            0.94
+          ],
+          "min_marginal": 0.94,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.4975,
+          "chance": 0.4975,
+          "JOINT_LIFT": -0.07999999999999996,
+          "SINGLY_GAP": 0.019999999999999907
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.1175,
+          "chance": 0.1175,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.025,
+          "chance": 0.025,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        }
+      },
+      "critical": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.3275,
+          "chance": 0.3275,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.45,
+          "J_sequential": 0.61,
+          "marginals": [
+            1.0,
+            0.52,
+            0.895
+          ],
+          "min_marginal": 0.52,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.22,
+          "chance": 0.22,
+          "JOINT_LIFT": -0.15999999999999998,
+          "SINGLY_GAP": 0.07
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.6825,
+          "J_sequential": 0.2475,
+          "marginals": [
+            1.0,
+            0.8575,
+            0.75,
+            0.7875,
+            0.955
+          ],
+          "min_marginal": 0.75,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.03,
+          "chance": 0.03,
+          "JOINT_LIFT": 0.435,
+          "SINGLY_GAP": 0.0675
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.7625,
+          "J_sequential": 0.17,
+          "marginals": [
+            1.0,
+            0.9175,
+            0.9125,
+            0.8725,
+            0.84,
+            0.9425,
+            0.995
+          ],
+          "min_marginal": 0.84,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.005,
+          "chance": 0.005,
+          "JOINT_LIFT": 0.5924999999999999,
+          "SINGLY_GAP": 0.07750000000000001
+        }
+      },
+      "ordered": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.6375,
+          "J_sequential": 0.6825,
+          "marginals": [
+            0.7325,
+            0.9
+          ],
+          "min_marginal": 0.7325,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.1,
+          "chance": 0.1,
+          "JOINT_LIFT": -0.04500000000000004,
+          "SINGLY_GAP": 0.09500000000000008
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.125,
+          "J_sequential": 0.06,
+          "marginals": [
+            0.96,
+            0.1375,
+            0.9325
+          ],
+          "min_marginal": 0.1375,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.0375,
+          "chance": 0.0375,
+          "JOINT_LIFT": 0.065,
+          "SINGLY_GAP": 0.012500000000000011
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.025,
+          "J_sequential": 0.0,
+          "marginals": [
+            0.8925,
+            0.235,
+            0.1675,
+            0.155,
+            0.43
+          ],
+          "min_marginal": 0.155,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.005,
+          "chance": 0.005,
+          "JOINT_LIFT": 0.025,
+          "SINGLY_GAP": 0.13
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.01,
+          "J_sequential": 0.0,
+          "marginals": [
+            0.9075,
+            0.27,
+            0.215,
+            0.1675,
+            0.1925,
+            0.3875,
+            0.4325
+          ],
+          "min_marginal": 0.1675,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.0,
+          "chance": 0.00032,
+          "JOINT_LIFT": 0.01,
+          "SINGLY_GAP": 0.1575
+        }
+      }
+    },
+    "103": {
+      "disordered": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.675,
+          "chance": 0.675,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 0.9175,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            0.9775,
+            0.94
+          ],
+          "min_marginal": 0.94,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.52,
+          "chance": 0.52,
+          "JOINT_LIFT": -0.08250000000000002,
+          "SINGLY_GAP": 0.022499999999999964
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.1,
+          "chance": 0.1,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 0.3,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.0125,
+          "chance": 0.0125,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        }
+      },
+      "critical": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 1.0,
+          "J_sequential": 1.0,
+          "marginals": [
+            1.0,
+            1.0
+          ],
+          "min_marginal": 1.0,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.3625,
+          "chance": 0.3625,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.0
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.41,
+          "J_sequential": 0.5825,
+          "marginals": [
+            0.9975,
+            0.475,
+            0.92
+          ],
+          "min_marginal": 0.475,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.205,
+          "chance": 0.205,
+          "JOINT_LIFT": -0.17250000000000004,
+          "SINGLY_GAP": 0.065
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.6775,
+          "J_sequential": 0.2375,
+          "marginals": [
+            1.0,
+            0.86,
+            0.7275,
+            0.805,
+            0.9475
+          ],
+          "min_marginal": 0.7275,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.035,
+          "chance": 0.035,
+          "JOINT_LIFT": 0.44,
+          "SINGLY_GAP": 0.050000000000000044
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 0.9,
+          "J_joint_relax": 0.7975,
+          "J_sequential": 0.16,
+          "marginals": [
+            1.0,
+            0.9375,
+            0.935,
+            0.8875,
+            0.8525,
+            0.9625,
+            0.9975
+          ],
+          "min_marginal": 0.8525,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.005,
+          "chance": 0.005,
+          "JOINT_LIFT": 0.6375,
+          "SINGLY_GAP": 0.05500000000000005
+        }
+      },
+      "ordered": {
+        "G0": {
+          "family": "G0",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.6275,
+          "J_sequential": 0.6625,
+          "marginals": [
+            0.7275,
+            0.9
+          ],
+          "min_marginal": 0.7275,
+          "chance_analytic": 0.039999999999999994,
+          "chance_shuffled": 0.13,
+          "chance": 0.13,
+          "JOINT_LIFT": -0.03500000000000003,
+          "SINGLY_GAP": 0.10000000000000009
+        },
+        "G1": {
+          "family": "G1",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.15,
+          "J_sequential": 0.0575,
+          "marginals": [
+            0.95,
+            0.16,
+            0.9475
+          ],
+          "min_marginal": 0.16,
+          "chance_analytic": 0.008000000000000002,
+          "chance_shuffled": 0.045,
+          "chance": 0.045,
+          "JOINT_LIFT": 0.0925,
+          "SINGLY_GAP": 0.010000000000000009
+        },
+        "G2": {
+          "family": "G2",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.01,
+          "J_sequential": 0.0,
+          "marginals": [
+            0.91,
+            0.225,
+            0.185,
+            0.1525,
+            0.39
+          ],
+          "min_marginal": 0.1525,
+          "chance_analytic": 0.0016000000000000003,
+          "chance_shuffled": 0.005,
+          "chance": 0.005,
+          "JOINT_LIFT": 0.01,
+          "SINGLY_GAP": 0.1425
+        },
+        "G3": {
+          "family": "G3",
+          "n": 400,
+          "K_int": 3.0,
+          "J_joint_relax": 0.0,
+          "J_sequential": 0.0,
+          "marginals": [
+            0.895,
+            0.2375,
+            0.155,
+            0.185,
+            0.13,
+            0.3675,
+            0.41
+          ],
+          "min_marginal": 0.13,
+          "chance_analytic": 0.00032,
+          "chance_shuffled": 0.0,
+          "chance": 0.00032,
+          "JOINT_LIFT": 0.0,
+          "SINGLY_GAP": 0.13
+        }
+      }
+    }
+  },
+  "VERDICT": {
+    "TOKEN": "AMBIGUOUS",
+    "J": 0.5558333333333333,
+    "chance": 0.12291666666666667,
+    "JOINT_LIFT": 0.13291666666666666,
+    "min_marginal": 0.6179166666666667,
+    "SINGLY_GAP": 0.06208333333333338,
+    "structurally_coupled": true,
+    "g_reported": 0.0,
+    "n_constraints": 4,
+    "leave_one_out": [
+      "AMBIGUOUS",
+      "AMBIGUOUS",
+      "AMBIGUOUS"
+    ],
+    "CRIT_PEAK_reported_only": -0.4025000000000001,
+    "J_by_op": {
+      "critical": 0.5558333333333333,
+      "ordered": 0.07416666666666667,
+      "disordered": 0.9583333333333334
+    },
+    "A3_g_coupled_reported": 0.0,
+    "A3_structurally_coupled": true
+  },
+  "runtime_seconds": 245.1
+}
