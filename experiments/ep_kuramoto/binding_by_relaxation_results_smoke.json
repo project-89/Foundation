@@ -22,6 +22,7 @@
     "SINGLY_GAP_MIN": 0.15,
     "GENUINELY_JOINT_FRAC_MIN": 0.1,
     "FACTORIZE_EPS": 0.05,
+    "CHANCE_MARGINAL": 0.2,
     "FAMILIES": [
       "G0",
       "G1",
@@ -40,34 +41,46 @@
     "balance": 2.0729490168751576,
     "decode_roundtrip_ok": true
   },
-  "oracle_g_by_family": {
+  "family_structure": {
     "G0": {
-      "g": 0.0,
+      "g_reported": 0.0,
       "n_satisfiable": 120,
       "all_satisfiable": true,
       "n_cons": 2,
-      "n_free": 2
+      "n_free": 2,
+      "frac_unique": 1.0,
+      "max_n_sol": 1,
+      "free_cycles": 0.0
     },
     "G1": {
-      "g": 0.0,
+      "g_reported": 0.0,
       "n_satisfiable": 120,
       "all_satisfiable": true,
       "n_cons": 3,
-      "n_free": 3
+      "n_free": 3,
+      "frac_unique": 1.0,
+      "max_n_sol": 1,
+      "free_cycles": 0.0
     },
     "G2": {
-      "g": 1.0,
-      "n_satisfiable": 120,
-      "all_satisfiable": true,
-      "n_cons": 4,
-      "n_free": 4
-    },
-    "G3": {
-      "g": 1.0,
+      "g_reported": 0.0,
       "n_satisfiable": 120,
       "all_satisfiable": true,
       "n_cons": 5,
-      "n_free": 5
+      "n_free": 4,
+      "frac_unique": 1.0,
+      "max_n_sol": 1,
+      "free_cycles": 1.0
+    },
+    "G3": {
+      "g_reported": 0.0,
+      "n_satisfiable": 120,
+      "all_satisfiable": true,
+      "n_cons": 7,
+      "n_free": 5,
+      "frac_unique": 1.0,
+      "max_n_sol": 1,
+      "free_cycles": 2.0
     }
   },
   "gates": {
@@ -111,22 +124,51 @@
     },
     "A3_genuinely_joint": {
       "ok": true,
-      "g_coupled": 0.5,
-      "n": 400,
-      "g_by_family": {
+      "structural_free_cycle_G2": true,
+      "cycles_by_family": {
         "G0": 0.0,
         "G1": 0.0,
         "G2": 1.0,
-        "G3": 1.0
+        "G3": 2.0
       },
-      "min": 0.1
+      "uniqueness_coupled": {
+        "frac_unique": 1.0,
+        "mean_n_sol": 1.0,
+        "max_n_sol": 1
+      },
+      "g_coupled_reported": 0.0,
+      "g_by_family_reported": {
+        "G0": 0.0,
+        "G1": 0.0,
+        "G2": 0.0,
+        "G3": 0.0
+      },
+      "n": 400,
+      "note": "gate is STRUCTURAL; g reported-only (==0 unique)"
     },
     "A4_wall_reachable": {
       "ok": true,
-      "g_G3": 1.0,
       "deeper_core": true,
       "wall_op_points": true,
-      "G3_mean_torus_distance": 1.0
+      "G3_mean_torus_distance": 1.0,
+      "cantbind_probe": {
+        "family": "G3",
+        "op": "ordered",
+        "min_marg": 0.2,
+        "J": 0.025,
+        "chance_marginal": 0.2,
+        "chance_joint": 0.00032,
+        "marginals": [
+          0.9,
+          0.325,
+          0.2,
+          0.225,
+          0.2,
+          0.275,
+          0.4
+        ],
+        "fires": true
+      }
     },
     "A5_satisfiable_balanced": {
       "ok": true,
@@ -140,19 +182,20 @@
     "family": "G2",
     "n": 40,
     "K_int": 0.9,
-    "J_joint_relax": 0.65,
-    "J_sequential": 0.0,
+    "J_joint_relax": 0.775,
+    "J_sequential": 0.225,
     "marginals": [
       1.0,
-      0.7,
-      0.75,
-      0.85
+      0.875,
+      0.825,
+      0.85,
+      0.925
     ],
-    "min_marginal": 0.7,
+    "min_marginal": 0.825,
     "chance_analytic": 0.0016,
-    "chance_shuffled": 0.125,
-    "chance": 0.125,
-    "JOINT_LIFT": 0.65,
+    "chance_shuffled": 0.025,
+    "chance": 0.025,
+    "JOINT_LIFT": 0.55,
     "SINGLY_GAP": 0.04999999999999993
   },
   "smoke_G1_critical": {
@@ -173,6 +216,53 @@
     "JOINT_LIFT": -0.25,
     "SINGLY_GAP": 0.175
   },
+  "smoke_G2_op_sweep": {
+    "sweep": {
+      "disordered": {
+        "J_joint_relax": 1.0,
+        "J_sequential": 1.0,
+        "JOINT_LIFT": 0.0,
+        "min_marginal": 1.0,
+        "chance": 0.125
+      },
+      "critical": {
+        "J_joint_relax": 0.775,
+        "J_sequential": 0.225,
+        "JOINT_LIFT": 0.55,
+        "min_marginal": 0.825,
+        "chance": 0.025
+      },
+      "ordered": {
+        "J_joint_relax": 0.0,
+        "J_sequential": 0.0,
+        "JOINT_LIFT": 0.0,
+        "min_marginal": 0.1,
+        "chance": 0.0016
+      }
+    },
+    "CRIT_PEAK_reported": -0.22499999999999998
+  },
+  "smoke_cantbind_probe": {
+    "probe": {
+      "family": "G3",
+      "op": "ordered",
+      "min_marg": 0.2,
+      "J": 0.025,
+      "chance_marginal": 0.2,
+      "chance_joint": 0.00032,
+      "marginals": [
+        0.9,
+        0.325,
+        0.2,
+        0.225,
+        0.2,
+        0.275,
+        0.4
+      ],
+      "fires": true
+    },
+    "token": "CANT-BIND"
+  },
   "synthetic_token_battery": {
     "all_pass": true,
     "cases": {
@@ -185,7 +275,7 @@
           "chance": 0.02,
           "joint_lift": 0.45,
           "min_marg": 0.9,
-          "g": 0.6,
+          "coupled": true,
           "n_constraints": 4,
           "g0_coupled_indistinct": false
         }
@@ -199,7 +289,7 @@
           "chance": 0.04,
           "joint_lift": 0.02,
           "min_marg": 0.85,
-          "g": 0.6,
+          "coupled": true,
           "n_constraints": 4,
           "g0_coupled_indistinct": false
         }
@@ -213,7 +303,7 @@
           "chance": 0.04,
           "joint_lift": 0.0,
           "min_marg": 0.1,
-          "g": 0.6,
+          "coupled": true,
           "n_constraints": 4,
           "g0_coupled_indistinct": false
         }
@@ -227,7 +317,7 @@
           "chance": 0.02,
           "joint_lift": 0.02,
           "min_marg": 0.9,
-          "g": 0.02,
+          "coupled": false,
           "n_constraints": 4,
           "g0_coupled_indistinct": false
         }
@@ -241,7 +331,7 @@
           "chance": 0.02,
           "joint_lift": 0.03,
           "min_marg": 0.88,
-          "g": 0.5,
+          "coupled": true,
           "n_constraints": 4,
           "g0_coupled_indistinct": true
         }
@@ -255,7 +345,7 @@
           "chance": 0.1,
           "joint_lift": 0.05,
           "min_marg": 0.62,
-          "g": 0.5,
+          "coupled": true,
           "n_constraints": 4,
           "g0_coupled_indistinct": false
         }
@@ -269,21 +359,21 @@
     "reads_on_free_only": true
   },
   "runtime_projection": {
-    "sec_joint_relax_1": 0.001981496810913086,
-    "sec_sequential_1": 0.0019279718399047852,
+    "sec_joint_relax_1": 0.002957761287689209,
+    "sec_sequential_1": 0.022425711154937744,
     "trials_per_cell": 400,
     "cells": 36,
-    "projected_substrate_sec": 84.82990264892578,
+    "projected_substrate_sec": 408.11376571655273,
     "projected_phasecert_sec": 54.0,
-    "projected_total_sec": 138.82990264892578,
-    "projected_total_hours": 0.03856386184692383,
+    "projected_total_sec": 462.11376571655273,
+    "projected_total_hours": 0.12836493492126466,
     "note": "grid = 4 families x 3 op-points x 3 seeds x 400 trials x (joint+seq+shuffled); sequential runs the oracle-BEST order (fair), full N_SETTLE per step"
   },
   "prereg_gate": {
     "committed": false,
-    "why": "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md is not git-tracked (commit it BEFORE launch)",
+    "why": "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md has UNCOMMITTED changes (freeze it BEFORE launch)",
     "prereg": "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md"
   },
-  "smoke_seconds": 3.1,
+  "smoke_seconds": 6.7,
   "smoke_pass": true
 }

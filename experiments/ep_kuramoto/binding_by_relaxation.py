@@ -54,7 +54,19 @@ REUSE (§9, import read-only — NO edit to shared modules):
   GENERALIZED to offset bonds, in a NEW local settle (`settle_offset`) — it does NOT edit ev.  Frustrated
   SHIFT loops are exactly the case a gauge transform cannot remove, so a real offset channel is required.
 
-Run:  python3 binding_by_relaxation.py --smoke                    # machinery + gates + oracle g + 4 tokens on synthetics (NOT the verdict)
+§A AMENDMENT (2026-07-08, verdict NEVER ran — see prereg §A).  Four referee punches, resolved:
+  (1) joint core ANCHORED to the clamp => UNIQUE global-min (n_sol==1), NOT an M-fold gauge orbit
+      (gen_G2/gen_G3).  For UNIQUE connected linear-CSP cores the oracle g==0 by construction, so A3 is
+      re-based on a STRUCTURAL free-cycle certificate (structurally_coupled); g is REPORTED-ONLY.
+  (2) sequential/routing baseline made FAIR: it may SEED one slot per free component + propagate (its
+      honest best), full N_SETTLE, best order (arm_sequential) — JOINT_LIFT now beats a PLAYING opponent.
+  (3) CRIT_PEAK DEMOTED to reported-only: a T=0 relaxation is (near) scale-invariant in K_int, so a
+      finite-T critical point cannot gate it; op-point dependence is via the K_CONS/K_int RATIO and is
+      MONOTONE not peaked.  This rig tests joint-satisfaction CAPABILITY, not op-point dependence.
+  (4) CANT-BIND made REACHABLE on a REAL config: per-constraint marginal chance = 1/M (not the joint
+      M^-f — a unit fix), and the ordered op-point crushes SHIFT marginals to 1/M (cantbind_reachable_probe).
+
+Run:  python3 binding_by_relaxation.py --smoke                    # gates + uniqueness + fair lift + CANT-BIND + 4 tokens (NOT the verdict)
       python3 binding_by_relaxation.py --run --confirm-verdict    # GATED verdict (prereg committed)
 """
 
@@ -124,6 +136,11 @@ MARGINAL_OK = 0.10
 SINGLY_GAP_MIN = 0.15
 GENUINELY_JOINT_FRAC_MIN = 0.10
 FACTORIZE_EPS = 0.05
+# §A-AMEND (punch 4): a per-constraint MARGINAL m_c is a single relation between two M-valued slots, so its
+# chance floor is 1/M — NOT the JOINT chance M^-f used for J.  The CANT-BIND / BINDS-SINGLY marginal tests
+# compare min_c m_c against this PER-CONSTRAINT chance (comparing a marginal to the joint floor was a unit
+# error that made the WALL unreachable — the observed min_marg==1/M at the ordered op-point IS at chance).
+CHANCE_MARGINAL = 1.0 / M_VALUES
 
 # --- graph families (§3.3) ---
 FAMILIES = ["G0", "G1", "G2", "G3"]           # ascending genuine-jointness
@@ -292,6 +309,64 @@ def genuinely_joint_fraction(instances):
 
 
 # ============================================================================
+# STRUCTURAL GENUINE-JOINTNESS CERTIFICATE (§A-AMEND punch 1) — replaces the gauge-tied oracle g
+# ----------------------------------------------------------------------------
+# WHY (proven, §A): for EQUAL/SHIFT over Z_M the CSP is a LINEAR system.  A consistent, connected system
+# is ALWAYS solvable by propagation (Gaussian elimination = a valid greedy order), so the oracle
+# g = P[GLOBAL-MIN solves but no GREEDY order does] is NONZERO ONLY when a free component is disconnected
+# from every clamp — i.e. a GAUGE ORBIT (M solutions).  Punch 1 requires UNIQUE cores (anchored loops) =>
+# g==0 by construction.  Genuine jointness for a UNIQUE core is therefore certified STRUCTURALLY: a CYCLE
+# through free slots (each pinned by the INTERSECTION of >=2 constraints, so one fixed point must co-satisfy
+# them) — plus the EMPIRICAL fair-baseline JOINT_LIFT.  g is still COMPUTED and REPORTED as a diagnostic.
+# ============================================================================
+def n_free_cycles(inst):
+    """Number of independent cycles in the (clamp+free) constraint graph whose closing edge touches a FREE
+    slot.  Union-find: an edge joining two already-connected vars closes a cycle.  G2/G3 (anchored loops)
+    return >=1; G0 (disjoint edges) and G1 (tree/chain) return 0."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        root = x
+        while parent[root] != root:
+            root = parent[root]
+        while parent[x] != root:
+            parent[x], x = root, parent[x]
+        return root
+
+    free = set(inst["free"])
+    cyc = 0
+    for (i, j, _) in inst["cons"]:
+        ri, rj = find(i), find(j)
+        if ri == rj:
+            if (i in free) or (j in free):
+                cyc += 1
+        else:
+            parent[ri] = rj
+    return cyc
+
+
+def structurally_coupled(inst):
+    """Genuine-jointness certificate (§A-AMEND): True iff the instance has >=1 free-cycle (a loop through
+    free slots that a single joint fixed point must co-satisfy).  Replaces the gauge-tied oracle g in the
+    hard gate; g is retained as a reported diagnostic."""
+    return n_free_cycles(inst) >= 1
+
+
+def uniqueness_report(instances):
+    """(§A-AMEND punch 1 verification) fraction of instances whose GLOBAL-MIN is UNIQUE (n_sol==1), and the
+    mean solution count.  Anchored cores must be all-unique (no gauge orbit)."""
+    nsol = []
+    for inst in instances:
+        sat, _, _, ns = global_min_oracle(inst)
+        if sat:
+            nsol.append(ns)
+    frac_unique = float(np.mean([1.0 if s == 1 else 0.0 for s in nsol])) if nsol else 0.0
+    return {"frac_unique": frac_unique, "mean_n_sol": float(np.mean(nsol)) if nsol else 0.0,
+            "max_n_sol": int(max(nsol)) if nsol else 0}
+
+
+# ============================================================================
 # TORUS EMBEDDING + BAND SITE MAP (§3.3) — variables live IN the medium
 # ============================================================================
 def _torus_idx(L, r, c):
@@ -410,31 +485,50 @@ def arm_joint_relax(inst, L, K_int, smap, n_settle, trial_seed):
 
 
 def arm_sequential(inst, L, K_int, smap, n_settle, trial_seed, order):
-    """(b) SEQUENTIAL / ROUTING baseline — the refused op, ONE constraint at a time (§5b).  Per step:
-    the current constraint's bond ONLY (plus the torus medium) is active; determined endpoints are
-    clamped; settle FULL N_SETTLE; read ONLY this constraint's free endpoint; COMMIT it (freeze as a new
-    clamp); no revision, no backtracking.  Faithfully the postal-service op (rc.run_to_query :329-340)."""
+    """(b) SEQUENTIAL / ROUTING baseline — the refused op, ONE constraint at a time (§5b), made FAIR
+    (§A-AMEND punch 2).  Per step: the current constraint's bond ONLY (plus the torus medium) is active; a
+    determined endpoint is clamped; settle FULL N_SETTLE; read ONLY this constraint's free endpoint; COMMIT
+    it (freeze as a new clamp); no revision, no backtracking.  Propagation runs in WAVES over `order` until
+    no more endpoints resolve.  If undetermined free slots remain with NO clamp entry (a free component —
+    e.g. an un-anchored gauge loop), the router SEEDS one: it settles that slot under ALL its incident
+    constraints at once (its honest best) and commits — ONE seed/commit per otherwise-unreachable component.
+    This is a COMPETENT one-at-a-time router (not a strawman forbidden from playing), so JOINT_LIFT>0 means
+    joint relaxation genuinely BEATS it.  Faithfully the postal-service op (rc.run_to_query :329-340)."""
     committed = dict(inst["clamp"])
     determined = set(inst["clamp"].keys())
-    for ci in order:
-        i, j, delta = inst["cons"][ci]
-        # identify the free endpoint retrievable at this step
-        if i in determined and j not in determined:
-            free_end = j
-        elif j in determined and i not in determined:
-            free_end = i
-        else:
-            continue                                          # cannot retrieve (both determined or none)
-        # scaffold with ONLY this constraint's bond (postal-service isolation)
-        one = {"cons": [inst["cons"][ci]], "clamp": committed,
-               "free": [free_end], "vars": inst["vars"]}
+    free_all = list(inst["free"])
+
+    def _settle_commit(target, active_cons, tag):
+        one = {"cons": active_cons, "clamp": committed, "free": [target], "vars": inst["vars"]}
         bonds = build_scaffold(one, L, K_int, smap)
-        theta0, clamp_idx = _init_theta({"clamp": committed}, L, smap, trial_seed + 17 * ci)
+        theta0, clamp_idx = _init_theta({"clamp": committed}, L, smap, trial_seed + tag)
         theta = settle_offset(theta0, bonds, bonds[4], clamp_idx, n_settle)
-        committed[free_end] = decode_band(theta[smap[free_end]])
-        determined.add(free_end)
+        committed[target] = decode_band(theta[smap[target]])
+        determined.add(target)
+
+    guard = 0
+    while not set(free_all).issubset(determined) and guard < 2 * len(inst["cons"]) + 5:
+        guard += 1
+        progressed = False
+        for ci in order:
+            i, j, _ = inst["cons"][ci]
+            if i in determined and j not in determined:
+                free_end = j
+            elif j in determined and i not in determined:
+                free_end = i
+            else:
+                continue                                      # both determined or none => not yet routable
+            _settle_commit(free_end, [inst["cons"][ci]], 17 * ci)  # ONE bond active (postal isolation)
+            progressed = True
+        if not progressed:                                    # FAIR SEED (punch 2): break into a component
+            und = [f for f in free_all if f not in determined]
+            if not und:
+                break
+            seed = und[0]
+            inc = [c for c in inst["cons"] if seed in (c[0], c[1])]  # its honest best under all its bonds
+            _settle_commit(seed, inc, 7919)
     for name in inst["free"]:
-        committed.setdefault(name, -1)                        # never retrieved => sentinel (wrong)
+        committed.setdefault(name, -1)                        # unreachable => sentinel (wrong)
     return committed
 
 
@@ -485,36 +579,49 @@ def gen_G1(rng, L):
 
 
 def gen_G2(rng, L):
-    """NON-ORDERABLE joint core: a clamped E -EQUAL- Q orderable rider PLUS a frustration-free SHIFT
-    CYCLE over three free slots (P_ent, P_num, V_num) with NO determined entry — no greedy order can
-    commit the cycle (every constraint has two undetermined endpoints), so g>0, while ONE joint
-    relaxation satisfies all relative offsets.  This is the minimal genuinely-joint unit (§3.3)."""
-    e = int(rng.integers(M_VALUES))
-    a = int(rng.integers(1, M_VALUES))
-    b = int(rng.integers(1, M_VALUES))
-    c = (-a - b) % M_VALUES                                   # frozen frustration-free (a+b+c==0)
-    vars_ = ["E", "Q", "P_ent", "P_num", "V_num"]
-    cons = [("Q", "E", 0),                                    # orderable rider (clamp-anchored)
-            ("P_ent", "P_num", a),                            # ---- the free SHIFT cycle ----
-            ("P_num", "V_num", b),
-            ("V_num", "P_ent", c)]
-    return {"vars": vars_, "clamp": {"E": e}, "free": ["Q", "P_ent", "P_num", "V_num"],
-            "cons": cons, "family": "G2", "distance": 1}
-
-
-def gen_G3(rng, L):
-    """FRUSTRATED / DISTANT: the G2 joint cycle deepened to FOUR free slots (longer loop) AND placed at
-    long torus distance from the clamp, with an extra competing SHIFT — even joint-relax may land in a
-    metastable subset => THE REACHABLE WALL (Gate A4)."""
+    """NON-ORDERABLE joint core, ANCHORED to the clamp (§A-AMEND punch 1).  A SHIFT/EQUAL cycle over three
+    free slots (P, R, S) whose BOTH ends attach to the CLAMPED entity E, so the global-min is UNIQUE
+    (n_sol=1 — NO M-fold gauge orbit) and joint satisfaction means hitting THAT one assignment.  A clamp-
+    anchored rider Q -EQUAL- E rides alongside.  Each free loop slot is pinned by the INTERSECTION of two
+    constraints, so a single joint fixed point must co-satisfy them, while a one-constraint-at-a-time router
+    must commit each in turn — the JOINT_LIFT now lives in the PHYSICAL difference (shared-medium settling),
+    NOT in a gauge freedom (the pre-amendment free triangle had M solutions; §A documents why the abstract
+    oracle g==0 for any UNIQUE connected linear-CSP core, so jointness is certified STRUCTURALLY + by the
+    fair-baseline lift, not by g)."""
     e = int(rng.integers(M_VALUES))
     a = int(rng.integers(1, M_VALUES))
     b = int(rng.integers(1, M_VALUES))
     c = int(rng.integers(1, M_VALUES))
-    d = (-a - b - c) % M_VALUES                               # frozen frustration-free 4-cycle
+    vars_ = ["E", "Q", "P", "R", "S"]
+    cons = [("Q", "E", 0),                                    # clamp-anchored rider (coref)
+            ("P", "E", a),                                    # anchor A: the loop ENTERS at the clamp
+            ("R", "P", b),                                    # ---- the anchored SHIFT loop ----
+            ("S", "R", c),
+            ("S", "E", (a + b + c) % M_VALUES)]               # anchor B: loop CLOSES on the clamp => UNIQUE
+    return {"vars": vars_, "clamp": {"E": e}, "free": ["Q", "P", "R", "S"],
+            "cons": cons, "family": "G2", "distance": 1}
+
+
+def gen_G3(rng, L):
+    """FRUSTRATED / DEEPER wall, ANCHORED (§A-AMEND punch 1 + punch 4).  The G2 anchored loop deepened to
+    FOUR free loop slots (W, X, Y, Z) closing on the clamp at both ends, PLUS a competing chord X -SHIFT- E
+    (an extra constraint bearing on an interior slot).  Still UNIQUE (n_sol=1) and satisfiable (A5), but the
+    deeper loop + competing chord + the COLLAPSING (ordered) op-point drive joint-satisfaction to/below
+    chance => THE REACHABLE WALL (CANT-BIND fires here on a REAL config; verified in smoke)."""
+    e = int(rng.integers(M_VALUES))
+    a = int(rng.integers(1, M_VALUES))
+    b = int(rng.integers(1, M_VALUES))
+    c = int(rng.integers(1, M_VALUES))
+    d = int(rng.integers(1, M_VALUES))
     vars_ = ["E", "Q", "W", "X", "Y", "Z"]                    # Y,Z far from clamp (rows => torus dist)
     cons = [("Q", "E", 0),
-            ("W", "X", a), ("X", "Y", b), ("Y", "Z", c), ("Z", "W", d)]
-    # distance: clamp E (row0) to farthest free answer Z (row5) => torus L1 distance
+            ("W", "E", a),                                    # anchor A
+            ("X", "W", b),
+            ("Y", "X", c),
+            ("Z", "Y", d),
+            ("Z", "E", (a + b + c + d) % M_VALUES),           # anchor B: loop CLOSES on the clamp => UNIQUE
+            ("X", "E", (a + b) % M_VALUES)]                   # competing chord on interior slot X
+    # distance: clamp E (row0) to farthest free answer Z (row5) => torus L1 distance (diagnostic)
     smap, anchor = site_map_for(vars_, L)
     dist = torus_l1(anchor["E"], anchor["Z"], L)
     return {"vars": vars_, "clamp": {"E": e}, "free": ["Q", "W", "X", "Y", "Z"],
@@ -589,42 +696,45 @@ def score_family(family, instances, L, K_int, smap, n_settle, trial_seed0):
 # ============================================================================
 # ADJUDICATION (§7) — frozen both-way tokens
 # ============================================================================
-def adjudicate_token(J, chance, joint_lift, min_marg, g, n_constraints,
+def adjudicate_token(J, chance, joint_lift, min_marg, coupled, n_constraints,
                      g0_coupled_indistinct):
-    """The frozen §7 decision.  Order: A1 -> A3(FACTORIZES) -> CANT-BIND -> BINDS-JOINTLY ->
-    BINDS-SINGLY-NOT-JOINTLY -> AMBIGUOUS.  (A0/A2/A5 are hard-gated upstream; a failure aborts.)"""
+    """The frozen §7 decision (A3 amended §A: gate on STRUCTURAL coupling, not the gauge-tied oracle g).
+    Order: A1 -> A3(FACTORIZES) -> CANT-BIND -> BINDS-JOINTLY -> BINDS-SINGLY-NOT-JOINTLY -> AMBIGUOUS.
+    (A0/A2/A5 are hard-gated upstream; a failure aborts.)  `coupled` = the coupled joint core (G2) is
+    structurally coupled (a free-cycle exists); it replaces `g >= GENUINELY_JOINT_FRAC_MIN`."""
     if n_constraints < 2:
         return "VOID-A1(<2 constraints)"
-    # A3: genuinely-joint certificate
-    if g < GENUINELY_JOINT_FRAC_MIN:
+    # A3: genuinely-joint certificate (STRUCTURAL — a free-cycle in the joint core; §A-AMEND punch 1)
+    if not coupled:
         return "FACTORIZES"
     if joint_lift <= FACTORIZE_EPS and g0_coupled_indistinct:
         return "FACTORIZES"
-    # CANT-BIND: marginals at chance (the reachable WALL)
-    if (min_marg - chance) < MARGINAL_OK:
+    # CANT-BIND: per-constraint marginals at PER-CONSTRAINT chance (1/M) — the reachable WALL (§A-AMEND)
+    if (min_marg - CHANCE_MARGINAL) < MARGINAL_OK:
         return "CANT-BIND"
-    # BINDS-JOINTLY
-    if (J - chance) >= ABOVE_CHANCE and joint_lift >= JOINT_LIFT_MARGIN and g >= GENUINELY_JOINT_FRAC_MIN:
+    # BINDS-JOINTLY  (J vs JOINT chance; marginals already cleared the per-constraint chance above)
+    if (J - chance) >= ABOVE_CHANCE and joint_lift >= JOINT_LIFT_MARGIN and coupled:
         return "BINDS-JOINTLY"
     # BINDS-SINGLY-NOT-JOINTLY
     singly_gap = min_marg - J
-    if ((min_marg - chance) >= MARGINAL_OK
+    if ((min_marg - CHANCE_MARGINAL) >= MARGINAL_OK
             and (joint_lift < JOINT_LIFT_MARGIN or (J - chance) < ABOVE_CHANCE)
             and singly_gap >= SINGLY_GAP_MIN):
         return "BINDS-SINGLY-NOT-JOINTLY"
     return "AMBIGUOUS"
 
 
-def adjudicate_over_seeds(per_seed_metrics, g, g0_coupled_indistinct, n_constraints):
+def adjudicate_over_seeds(per_seed_metrics, coupled, g, g0_coupled_indistinct, n_constraints):
     """Pool the coupled-family read across seeds (mean), emit the token, then single-seed-removal
-    robustness (rc idiom :604-616).  per_seed_metrics[seed] = merged coupled-family score dict."""
+    robustness (rc idiom :604-616).  per_seed_metrics[seed] = merged coupled-family score dict.  `coupled`
+    is the STRUCTURAL gate (§A-AMEND); `g` is retained REPORTED-ONLY (==0 for unique cores, by construction)."""
     def mean(key):
         return float(np.mean([per_seed_metrics[s][key] for s in per_seed_metrics]))
     J = mean("J_joint_relax")
     chance = mean("chance")
     joint_lift = mean("JOINT_LIFT")
     min_marg = mean("min_marginal")
-    token = adjudicate_token(J, chance, joint_lift, min_marg, g, n_constraints, g0_coupled_indistinct)
+    token = adjudicate_token(J, chance, joint_lift, min_marg, coupled, n_constraints, g0_coupled_indistinct)
 
     flips = []
     seeds = list(per_seed_metrics)
@@ -635,12 +745,12 @@ def adjudicate_over_seeds(per_seed_metrics, g, g0_coupled_indistinct, n_constrai
             ch2 = float(np.mean([per_seed_metrics[s]["chance"] for s in sub]))
             jl2 = float(np.mean([per_seed_metrics[s]["JOINT_LIFT"] for s in sub]))
             mm2 = float(np.mean([per_seed_metrics[s]["min_marginal"] for s in sub]))
-            flips.append(adjudicate_token(J2, ch2, jl2, mm2, g, n_constraints, g0_coupled_indistinct))
+            flips.append(adjudicate_token(J2, ch2, jl2, mm2, coupled, n_constraints, g0_coupled_indistinct))
         if any(f != token for f in flips):
             token = token + " (seed-removal flip: " + ",".join(flips) + ")"
     return {"TOKEN": token, "J": J, "chance": chance, "JOINT_LIFT": joint_lift,
-            "min_marginal": min_marg, "SINGLY_GAP": min_marg - J, "g": g,
-            "n_constraints": n_constraints, "leave_one_out": flips}
+            "min_marginal": min_marg, "SINGLY_GAP": min_marg - J, "structurally_coupled": bool(coupled),
+            "g_reported": g, "n_constraints": n_constraints, "leave_one_out": flips}
 
 
 # ============================================================================
@@ -701,9 +811,27 @@ def gate_A5_satisfiable_balanced(instances):
     return True, {"codebook_balance": bal}
 
 
+def cantbind_reachable_probe(L, fam="G3", n=40, seed=515151, n_settle=None):
+    """(§A-AMEND punch 4) Verify CANT-BIND is genuinely reachable on a REAL (non-synthetic) config: run the
+    JOINT-RELAX arm on a coupled family at the COLLAPSING (ordered) op-point and confirm the minimum
+    per-constraint marginal falls to/below chance (min_marg - chance < MARGINAL_OK), i.e. the synchronized
+    medium cannot hold RELATIONAL (SHIFT) offsets.  Returns the numbers + whether the CANT-BIND token fires."""
+    if n_settle is None:
+        n_settle = N_SETTLE_SMOKE
+    insts = make_instances(fam, n, seed=seed, L=L)
+    smap, _ = site_map_for(insts[0]["vars"], L)
+    K_ord = dict(OP_POINTS)["ordered"]
+    sc = score_family(fam, insts, L, K_ord, smap, n_settle, trial_seed0=TRIAL_SEED_BASE + 424242)
+    min_marg = sc["min_marginal"]
+    fires = (min_marg - CHANCE_MARGINAL) < MARGINAL_OK           # per-constraint chance (§A-AMEND punch 4)
+    return {"family": fam, "op": "ordered", "min_marg": float(min_marg), "J": float(sc["J_joint_relax"]),
+            "chance_marginal": float(CHANCE_MARGINAL), "chance_joint": float(sc["chance"]),
+            "marginals": sc["marginals"], "fires": bool(fires)}
+
+
 def anticheat_battery(L, verbose=True):
-    """The A0-A5 HARD GATE (§6).  Returns (passed, report).  A fail ABORTS the verdict (no rows) or
-    forces the named token (FACTORIZES via A3, handled in the adjudicator)."""
+    """The A0-A5 HARD GATE (§6; A3/A4 amended §A).  Returns (passed, report).  A fail ABORTS the verdict
+    (no rows) or forces the named token (FACTORIZES via A3, handled in the adjudicator)."""
     rng_seed = 424242
     # sample instances across families for the gates
     g0 = make_instances("G0", 200, rng_seed + 0, L)
@@ -717,44 +845,57 @@ def anticheat_battery(L, verbose=True):
     a2_ok, a2 = gate_A2_partial(coupled)
     a5_ok, a5 = gate_A5_satisfiable_balanced(g0 + coupled + g3)
 
-    # A3 certificate g on the coupled families (also report per family)
-    g_coupled, n_coupled = genuinely_joint_fraction(coupled)
+    # A3 (STRUCTURAL, §A-AMEND punch 1) — genuine jointness of the coupled JOINT CORE (G2): a free-cycle
+    # must exist (each free loop slot pinned by >=2 constraints).  Replaces the gauge-tied oracle g, which
+    # is ==0 for any UNIQUE connected linear-CSP core (proven §A).  g is still COMPUTED + REPORTED.
+    a3_structural = all(structurally_coupled(i) for i in g2)     # the joint core must be cyclic
+    g_coupled, n_coupled = genuinely_joint_fraction(coupled)     # reported diagnostic (==0 for unique cores)
     g_by_family = {fam: genuinely_joint_fraction(insts)[0]
                    for fam, insts in [("G0", g0), ("G1", g1), ("G2", g2), ("G3", g3)]}
-    a3_ok = g_coupled >= GENUINELY_JOINT_FRAC_MIN                # else FACTORIZES (handled downstream)
+    cyc_by_family = {fam: float(np.mean([n_free_cycles(i) for i in insts]))
+                     for fam, insts in [("G0", g0), ("G1", g1), ("G2", g2), ("G3", g3)]}
+    uniq_coupled = uniqueness_report(coupled)                    # punch-1 uniqueness verification
+    a3_ok = a3_structural
 
-    # A4 — WALL reachable (§6): the difficulty axis must reach settings where even a GLOBAL-MIN-matched
-    #      substrate can fail, so CANT-BIND / BINDS-SINGLY-NOT-JOINTLY are reachable, not designed away.
-    #      With DIRECT constraint bonds (§3.3), torus distance does NOT gate constraint propagation — the
-    #      genuine wall generators are (i) a STRICTLY deeper joint core (G3 > G2 in #free & #cons) and
-    #      (ii) the COLLAPSING (ordered) + DISORDERED op-points in the sweep (§5: ordered synchronizes =>
-    #      SHIFT marginals low => BINDS-SINGLY; disordered => no medium help).  g_G3>0 keeps the hardest
-    #      family genuinely joint (not a rigged ceiling).  (Torus distance kept only as a diagnostic.)
+    # A4 — WALL reachable (§6, §A-AMEND punch 4): CANT-BIND must fire on a REAL config.  T=0 gradient
+    # descent is (near) scale-invariant in the overall coupling, so the medium PHASE does not gate a single
+    # relaxation (see §A punch 3); the genuine, reachable wall generators are (i) a STRICTLY deeper joint
+    # core (G3 > G2 in #free & #cons, still UNIQUE) and (ii) the COLLAPSING (ordered) op-point, where the
+    # synchronized medium cannot hold RELATIONAL (SHIFT) offsets => SHIFT marginals fall to/below chance =>
+    # min_marg - chance < MARGINAL_OK => CANT-BIND.  Verified empirically here (small ordered probe).
     g3_dist = float(np.mean([i["distance"] for i in g3]))
     deeper = (len(g3[0]["free"]) > len(g2[0]["free"])) and (len(g3[0]["cons"]) > len(g2[0]["cons"]))
     op_names = [n for n, _ in OP_POINTS]
     wall_ops = ("ordered" in op_names) and ("disordered" in op_names)
-    a4_ok = (g_by_family["G3"] > 0.0) and deeper and wall_ops
+    cantbind_probe = cantbind_reachable_probe(L)                 # REAL ordered-op-point CANT-BIND check
+    a4_ok = a3_structural and deeper and wall_ops and cantbind_probe["fires"]
 
     passed = bool(a0_ok and a1_ok and a2_ok and a5_ok)          # A3/A4 shape the token, not a hard abort
     rep = {"A0_not_routing": {"ok": bool(a0_ok), "detail": a0},
            "A1_two_constraints": bool(a1_ok),
            "A2_partial": {"ok": bool(a2_ok), "detail": a2},
-           "A3_genuinely_joint": {"ok": bool(a3_ok), "g_coupled": g_coupled, "n": n_coupled,
-                                  "g_by_family": g_by_family, "min": GENUINELY_JOINT_FRAC_MIN},
-           "A4_wall_reachable": {"ok": bool(a4_ok), "g_G3": g_by_family["G3"], "deeper_core": bool(deeper),
-                                 "wall_op_points": bool(wall_ops), "G3_mean_torus_distance": g3_dist},
+           "A3_genuinely_joint": {"ok": bool(a3_ok), "structural_free_cycle_G2": bool(a3_structural),
+                                  "cycles_by_family": cyc_by_family, "uniqueness_coupled": uniq_coupled,
+                                  "g_coupled_reported": g_coupled, "g_by_family_reported": g_by_family,
+                                  "n": n_coupled, "note": "gate is STRUCTURAL; g reported-only (==0 unique)"},
+           "A4_wall_reachable": {"ok": bool(a4_ok), "deeper_core": bool(deeper),
+                                 "wall_op_points": bool(wall_ops), "G3_mean_torus_distance": g3_dist,
+                                 "cantbind_probe": cantbind_probe},
            "A5_satisfiable_balanced": {"ok": bool(a5_ok), "detail": a5},
            "hard_gate_passed": passed}
     if verbose:
-        print("\n[GATES] THE PARAMOUNT GUARD (A0-A5, §6) — HARD before any verdict row")
+        print("\n[GATES] THE PARAMOUNT GUARD (A0-A5, §6; A3/A4 amended §A) — HARD before any verdict row")
         print(f"    A0 NOT-ROUTING (scorer signatures clean)        -> {'PASS' if a0_ok else 'FAIL (VOID: secretly routing)'}")
         print(f"    A1 >=2 constraints on free slots                -> {'PASS' if a1_ok else 'FAIL'}")
         print(f"    A2 PARTIAL clamp (never the answer, #free>=1)    -> {'PASS' if a2_ok else 'FAIL'}  {a2}")
-        print(f"    A3 GENUINELY-JOINT g(coupled)={g_coupled:.3f} (>= {GENUINELY_JOINT_FRAC_MIN}) "
-              f"-> {'PASS' if a3_ok else 'FACTORIZES (task void)'}")
-        print(f"       g by family: {', '.join(f'{k}={v:.2f}' for k,v in g_by_family.items())}")
-        print(f"    A4 WALL reachable (G3 g={g_by_family['G3']:.2f}>0, deeper={deeper}, ord+dis ops={wall_ops}) "
+        print(f"    A3 GENUINELY-JOINT (STRUCTURAL free-cycle in G2) -> {'PASS' if a3_ok else 'FACTORIZES (task void)'}")
+        print(f"       cycles/family: {', '.join(f'{k}={v:.2f}' for k,v in cyc_by_family.items())}  "
+              f"| coupled UNIQUE frac={uniq_coupled['frac_unique']:.2f} (max n_sol={uniq_coupled['max_n_sol']})")
+        print(f"       g REPORTED-ONLY (gauge-tied, ==0 for unique cores): "
+              f"{', '.join(f'{k}={v:.2f}' for k,v in g_by_family.items())}")
+        print(f"    A4 WALL reachable (deeper={deeper}, ord+dis ops={wall_ops}, "
+              f"CANT-BIND fires@ord: {cantbind_probe['fires']} min_marg={cantbind_probe['min_marg']:.2f}"
+              f"<chance_marg+MARGINAL_OK={cantbind_probe['chance_marginal']+MARGINAL_OK:.2f}) "
               f"-> {'PASS' if a4_ok else 'WEAK (wall may be rigged away)'}")
         print(f"    A5 satisfiable + balanced (bal={a5.get('codebook_balance', float('nan')) if isinstance(a5,dict) else a5}) "
               f"-> {'PASS' if a5_ok else 'FAIL'}")
@@ -783,23 +924,23 @@ def synthetic_token_battery():
     the substrate — the honest way to prove the both-way tokens are reachable (calibration_battery idiom,
     edge_memory_v2 :755)."""
     cases = {
-        # BINDS-JOINTLY: J well above chance, big lift, g high, marginals high
-        "BINDS-JOINTLY": dict(J=0.80, chance=0.02, joint_lift=0.45, min_marg=0.90, g=0.60,
+        # BINDS-JOINTLY: J well above chance, big lift, coupled (free-cycle), marginals high
+        "BINDS-JOINTLY": dict(J=0.80, chance=0.02, joint_lift=0.45, min_marg=0.90, coupled=True,
                               n_constraints=4, g0_coupled_indistinct=False),
         # BINDS-SINGLY-NOT-JOINTLY: marginals high, J flat (no lift), big singly-gap
-        "BINDS-SINGLY-NOT-JOINTLY": dict(J=0.14, chance=0.04, joint_lift=0.02, min_marg=0.85, g=0.60,
+        "BINDS-SINGLY-NOT-JOINTLY": dict(J=0.14, chance=0.04, joint_lift=0.02, min_marg=0.85, coupled=True,
                                          n_constraints=4, g0_coupled_indistinct=False),
         # CANT-BIND: marginals at chance (the reachable WALL)
-        "CANT-BIND": dict(J=0.05, chance=0.04, joint_lift=0.00, min_marg=0.10, g=0.60,
+        "CANT-BIND": dict(J=0.05, chance=0.04, joint_lift=0.00, min_marg=0.10, coupled=True,
                           n_constraints=4, g0_coupled_indistinct=False),
-        # FACTORIZES (path 1: g below the certificate floor)
-        "FACTORIZES": dict(J=0.75, chance=0.02, joint_lift=0.02, min_marg=0.90, g=0.02,
+        # FACTORIZES (path 1: NOT structurally coupled — no free-cycle in the joint core)
+        "FACTORIZES": dict(J=0.75, chance=0.02, joint_lift=0.02, min_marg=0.90, coupled=False,
                            n_constraints=4, g0_coupled_indistinct=False),
         # FACTORIZES (path 2: no lift AND G0 indistinguishable from coupled)
-        "FACTORIZES_path2": dict(J=0.70, chance=0.02, joint_lift=0.03, min_marg=0.88, g=0.50,
+        "FACTORIZES_path2": dict(J=0.70, chance=0.02, joint_lift=0.03, min_marg=0.88, coupled=True,
                                  n_constraints=4, g0_coupled_indistinct=True),
         # AMBIGUOUS: straddles (marginals high but singly-gap below the cut and no lift)
-        "AMBIGUOUS": dict(J=0.55, chance=0.10, joint_lift=0.05, min_marg=0.62, g=0.50,
+        "AMBIGUOUS": dict(J=0.55, chance=0.10, joint_lift=0.05, min_marg=0.62, coupled=True,
                           n_constraints=4, g0_coupled_indistinct=False),
     }
     out = {}
@@ -878,12 +1019,13 @@ def frozen_constants():
             "ABOVE_CHANCE": ABOVE_CHANCE, "JOINT_LIFT_MARGIN": JOINT_LIFT_MARGIN,
             "MARGINAL_OK": MARGINAL_OK, "SINGLY_GAP_MIN": SINGLY_GAP_MIN,
             "GENUINELY_JOINT_FRAC_MIN": GENUINELY_JOINT_FRAC_MIN, "FACTORIZE_EPS": FACTORIZE_EPS,
+            "CHANCE_MARGINAL": CHANCE_MARGINAL,                   # §A-AMEND: per-constraint chance = 1/M
             "FAMILIES": FAMILIES, "COUPLED_FAMILIES": COUPLED_FAMILIES,
             "R_DIS_MAX": R_DIS_MAX, "R_ORD_MIN": R_ORD_MIN, "codebook_balance": codebook_balance()}
 
 
 # ============================================================================
-# SMOKE — machinery + gates + oracle g + four tokens on synthetics (NOT the verdict)
+# SMOKE — machinery + gates + uniqueness + structural coupling + 4 tokens (NOT the verdict)
 # ============================================================================
 def smoke():
     t0 = time.time()
@@ -891,7 +1033,8 @@ def smoke():
     n_settle = N_SETTLE_SMOKE
     out = {"mode": "smoke", "frozen_constants": frozen_constants()}
     print("=" * 96)
-    print("BINDING BY JOINT RELAXATION [SMOKE] — machinery + gates + oracle g + 4 tokens (NOT the verdict)")
+    print("BINDING BY JOINT RELAXATION [SMOKE] — gates + UNIQUENESS(punch1) + FAIR lift(punch2) + op-sweep")
+    print("  DEMOTED(punch3) + CANT-BIND reachable(punch4) + 4 tokens (NOT the verdict; §A amendment)")
     print("=" * 96)
 
     # --- 0. codebook / decode sanity ---
@@ -901,47 +1044,78 @@ def smoke():
     out["codebook"] = {"balance": bal, "decode_roundtrip_ok": bool(dec_ok)}
     assert dec_ok, "codebook decode round-trip FAILED"
 
-    # --- 1. constraints construct + are genuinely coupled (oracle g on G2), G0 factorized (g~0) ---
-    print("\n[1] constraints construct + genuinely coupled?  oracle g = P[GLOBAL-MIN solves but no GREEDY order does]:")
+    # --- 1. constraints construct + UNIQUE (punch 1) + STRUCTURALLY coupled (free-cycle); g REPORTED-ONLY ---
+    print("\n[1] constraints construct: UNIQUE global-min (punch 1) + STRUCTURAL free-cycle certificate.")
+    print("    (oracle g REPORTED-ONLY — ==0 for UNIQUE connected linear-CSP cores, by construction; see §A):")
     g_by_fam = {}
     for fam in FAMILIES:
         insts = make_instances(fam, 120, seed=11, L=L)
         g, ncoup = genuinely_joint_fraction(insts)
         sat_all = all(global_min_oracle(i)[0] for i in insts)
-        g_by_fam[fam] = {"g": g, "n_satisfiable": ncoup, "all_satisfiable": bool(sat_all),
-                         "n_cons": len(insts[0]["cons"]), "n_free": len(insts[0]["free"])}
-        print(f"    {fam}: g={g:.3f}  (satisfiable_n={ncoup}, all_sat={sat_all}, "
-              f"#cons={len(insts[0]['cons'])}, #free={len(insts[0]['free'])})")
-    out["oracle_g_by_family"] = g_by_fam
-    coupled_g = float(np.mean([g_by_fam[f]["g"] for f in COUPLED_FAMILIES]))
-    print(f"    coupled (G1+G2 mean) g={coupled_g:.3f}  (must be >= {GENUINELY_JOINT_FRAC_MIN} to NOT be FACTORIZES)")
-    assert g_by_fam["G0"]["g"] <= 0.02, "G0 (factorized control) must have g~0 by construction"
-    assert g_by_fam["G2"]["g"] > 0.0, "G2 (joint core) must have g>0 (genuinely joint)"
+        uq = uniqueness_report(insts)
+        cyc = float(np.mean([n_free_cycles(i) for i in insts]))
+        g_by_fam[fam] = {"g_reported": g, "n_satisfiable": ncoup, "all_satisfiable": bool(sat_all),
+                         "n_cons": len(insts[0]["cons"]), "n_free": len(insts[0]["free"]),
+                         "frac_unique": uq["frac_unique"], "max_n_sol": uq["max_n_sol"], "free_cycles": cyc}
+        print(f"    {fam}: UNIQUE_frac={uq['frac_unique']:.2f} (max n_sol={uq['max_n_sol']})  free_cycles={cyc:.2f}"
+              f"  g_reported={g:.2f}  (#cons={len(insts[0]['cons'])}, #free={len(insts[0]['free'])}, all_sat={sat_all})")
+    out["family_structure"] = g_by_fam
+    print(f"    STRUCTURAL genuine-joint gate: G2 free_cycles>=1 => genuinely joint; G0/G1 =0 (orderable/disjoint).")
+    assert g_by_fam["G0"]["free_cycles"] < 0.01, "G0 (factorized control) must have NO free-cycle"
+    assert g_by_fam["G2"]["free_cycles"] >= 1.0, "G2 (joint core) must have a free-cycle (structurally coupled)"
+    assert g_by_fam["G2"]["frac_unique"] == 1.0, "G2 must be UNIQUE (n_sol==1, punch 1 — no gauge orbit)"
+    assert g_by_fam["G3"]["frac_unique"] == 1.0, "G3 must be UNIQUE (n_sol==1, punch 1 — no gauge orbit)"
 
     # --- 2. THE GATES A0-A5 ---
     battery_pass, battery = anticheat_battery(L, verbose=True)
     out["gates"] = battery
 
-    # --- 3. the joint relaxation RUNS + scorer + marginals fire (G2 @ criticality, small) ---
-    print("\n[3] joint relaxation RUNS + JOINT-SAT scorer + marginals fire (G2 @ critical, small):")
+    # --- 3. joint relaxation RUNS + scorer + marginals + FAIR JOINT_LIFT (G2 @ criticality, small) ---
+    print("\n[3] joint relaxation RUNS + JOINT-SAT scorer + FAIR-baseline JOINT_LIFT (G2 @ critical, small):")
     smap, _ = site_map_for(gen_G2(np.random.default_rng(0), L)["vars"], L)
     g2 = make_instances("G2", N_TRIALS_SMOKE, seed=222, L=L)
     sc = score_family("G2", g2, L, K_CRIT, smap, n_settle, trial_seed0=TRIAL_SEED_BASE)
-    print(f"    J(joint-relax)={sc['J_joint_relax']:.3f}  J(sequential)={sc['J_sequential']:.3f}  "
-          f"JOINT_LIFT={sc['JOINT_LIFT']:+.3f}")
+    print(f"    J(joint-relax)={sc['J_joint_relax']:.3f}  J(sequential-FAIR)={sc['J_sequential']:.3f}  "
+          f"JOINT_LIFT={sc['JOINT_LIFT']:+.3f}  (fair baseline seeds/propagates — punch 2)")
     print(f"    marginals={[round(m,3) for m in sc['marginals']]}  min_marg={sc['min_marginal']:.3f}  "
           f"SINGLY_GAP={sc['SINGLY_GAP']:+.3f}")
     print(f"    chance: analytic={sc['chance_analytic']:.4f} shuffled={sc['chance_shuffled']:.3f} "
           f"-> chance={sc['chance']:.4f}")
     out["smoke_G2_critical"] = sc
 
-    # --- 3b. sequential baseline RUNS on G1 (orderable chain should let sequential do well) ---
+    # --- 3b. FAIR sequential baseline RUNS on G1 (orderable chain — sequential should TIE joint) ---
     smap1, _ = site_map_for(gen_G1(np.random.default_rng(0), L)["vars"], L)
     g1 = make_instances("G1", N_TRIALS_SMOKE, seed=333, L=L)
     sc1 = score_family("G1", g1, L, K_CRIT, smap1, n_settle, trial_seed0=TRIAL_SEED_BASE + 5000)
-    print(f"\n[3b] sequential baseline RUNS on G1 (orderable): J(joint)={sc1['J_joint_relax']:.3f} "
-          f"J(seq)={sc1['J_sequential']:.3f} JOINT_LIFT={sc1['JOINT_LIFT']:+.3f}")
+    print(f"\n[3b] FAIR sequential baseline on G1 (orderable): J(joint)={sc1['J_joint_relax']:.3f} "
+          f"J(seq-FAIR)={sc1['J_sequential']:.3f} JOINT_LIFT={sc1['JOINT_LIFT']:+.3f}")
     out["smoke_G1_critical"] = sc1
+
+    # --- 3c. OP-POINT SWEEP on G2 (punch 3: CRIT_PEAK DEMOTED to reported-only) + CANT-BIND @ ordered ---
+    print("\n[3c] op-point sweep on G2 (punch 3 — DEMOTED: T=0 relaxation is (near) scale-invariant in K_int,")
+    print("     so a finite-T critical point cannot gate a single relaxation; observed dependence is via the")
+    print("     K_CONS/K_int stiffness RATIO, and is MONOTONE not peaked — CRIT_PEAK is reported-only):")
+    sweep = {}
+    for opname, K in OP_POINTS:
+        scx = score_family("G2", g2, L, K, smap, n_settle, trial_seed0=TRIAL_SEED_BASE)
+        sweep[opname] = {"J_joint_relax": scx["J_joint_relax"], "J_sequential": scx["J_sequential"],
+                         "JOINT_LIFT": scx["JOINT_LIFT"], "min_marginal": scx["min_marginal"],
+                         "chance": scx["chance"]}
+        print(f"    {opname:11s} K={K:.2f}: J_joint={scx['J_joint_relax']:.3f} J_seqFAIR={scx['J_sequential']:.3f} "
+              f"lift={scx['JOINT_LIFT']:+.3f} min_marg={scx['min_marginal']:.3f} chance={scx['chance']:.3f}")
+    J_crit_s, J_ord_s, J_dis_s = sweep["critical"]["J_joint_relax"], sweep["ordered"]["J_joint_relax"], sweep["disordered"]["J_joint_relax"]
+    crit_peak = J_crit_s - max(J_ord_s, J_dis_s)
+    print(f"    CRIT_PEAK (reported-only) = J_crit - max(J_ord,J_dis) = {crit_peak:+.3f}  "
+          f"(this rig tests joint-satisfaction CAPABILITY, not op-point dependence)")
+    out["smoke_G2_op_sweep"] = {"sweep": sweep, "CRIT_PEAK_reported": crit_peak}
+
+    # --- 3d. CANT-BIND REACHABLE on a REAL config (punch 4): ordered op-point crushes SHIFT marginals ---
+    cb = cantbind_reachable_probe(L)
+    tok_cb = adjudicate_token(cb["J"], cb["chance_joint"], 0.0, cb["min_marg"], True, 5, False)
+    print(f"\n[3d] CANT-BIND reachable (punch 4): {cb['family']}@ordered min_marg={cb['min_marg']:.3f} "
+          f"per-constraint chance=1/M={cb['chance_marginal']:.3f} -> token={tok_cb}  (fires={cb['fires']})")
+    out["smoke_cantbind_probe"] = {"probe": cb, "token": tok_cb}
+    assert cb["fires"] and tok_cb == "CANT-BIND", "CANT-BIND must be reachable on a REAL config (punch 4)"
 
     # --- 4. ALL FOUR TOKENS fire on synthetics ---
     print("\n[4] all four §7 tokens FIRE on synthetics (adjudicator machinery):")
@@ -978,7 +1152,7 @@ def smoke():
     out["smoke_seconds"] = round(time.time() - t0, 1)
     out["smoke_pass"] = bool(battery_pass and tok_ok and dec_ok)
     print(f"\n[SMOKE] {'PASS' if out['smoke_pass'] else 'INCOMPLETE'} in {out['smoke_seconds']}s "
-          f"(machinery + gates + oracle g + 4 tokens; NOT the verdict)")
+          f"(gates + uniqueness + structural coupling + fair lift + CANT-BIND + 4 tokens; NOT the verdict)")
     with open(os.path.join(_HERE, "binding_by_relaxation_results_smoke.json"), "w") as f:
         json.dump(out, f, indent=2, default=float)
     print("=" * 96)
@@ -1014,7 +1188,11 @@ def run_verdict():
               f"tau_e={[round(r['tau_e'],1) for r in rows]} marginal={[r['marginal'] for r in rows]}")
 
     # --- substrate grid: FAMILIES x op-points x seeds ---
-    a3_g, _ = genuinely_joint_fraction(make_instances("G1", 300, 91, L) + make_instances("G2", 300, 92, L))
+    #     A3 gate is STRUCTURAL (§A-AMEND punch 1): the joint core (G2) must have a free-cycle.  g is
+    #     computed REPORTED-ONLY (==0 for unique cores).
+    g2_gate = make_instances("G2", 300, 92, L)
+    coupled_structural = all(structurally_coupled(i) for i in g2_gate)
+    a3_g, _ = genuinely_joint_fraction(make_instances("G1", 300, 91, L) + g2_gate)  # reported diagnostic
     per_seed = {}                                              # per_seed[sd][op][family] = score dict
     for sd in SEEDS_VERDICT:
         per_seed[sd] = {}
@@ -1049,26 +1227,31 @@ def run_verdict():
     g0_coupled_indistinct = abs(coupled_lift_crit - crit_lift_g0()) < FACTORIZE_EPS
 
     n_cons_coupled = int(np.mean([len(make_instances(f, 1, 1, L)[0]["cons"]) for f in COUPLED_FAMILIES]))
-    verdict = adjudicate_over_seeds(per_seed_crit, a3_g, g0_coupled_indistinct, n_cons_coupled)
+    verdict = adjudicate_over_seeds(per_seed_crit, coupled_structural, a3_g, g0_coupled_indistinct,
+                                    n_cons_coupled)
 
-    # CRIT_PEAK = J_crit - max(J_ord, J_dis) over coupled families (criticality rider, §5)
+    # CRIT_PEAK = J_crit - max(J_ord, J_dis) over coupled families.  DEMOTED to REPORTED-ONLY (§A-AMEND
+    # punch 3): T=0 relaxation is (near) scale-invariant in K_int so a finite-T critical point cannot gate
+    # a single relaxation; op-point dependence enters only via the K_CONS/K_int stiffness RATIO and is
+    # MONOTONE, not peaked.  The rig tests joint-satisfaction CAPABILITY, not its op-point dependence.
     def coupled_J(opname):
         return float(np.mean([np.mean([per_seed[sd][opname][f]["J_joint_relax"] for f in COUPLED_FAMILIES])
                               for sd in SEEDS_VERDICT]))
     J_crit, J_ord, J_dis = coupled_J("critical"), coupled_J("ordered"), coupled_J("disordered")
-    verdict["CRIT_PEAK"] = J_crit - max(J_ord, J_dis)
+    verdict["CRIT_PEAK_reported_only"] = J_crit - max(J_ord, J_dis)
     verdict["J_by_op"] = {"critical": J_crit, "ordered": J_ord, "disordered": J_dis}
-    verdict["A3_g_coupled"] = a3_g
+    verdict["A3_g_coupled_reported"] = a3_g
+    verdict["A3_structurally_coupled"] = bool(coupled_structural)
     results["VERDICT"] = verdict
     results["runtime_seconds"] = round(time.time() - t0, 1)
 
     print("\n" + "=" * 96)
-    print("FROZEN VERDICT (§7)  —  ", verdict["TOKEN"])
+    print("FROZEN VERDICT (§7; A3 structural §A)  —  ", verdict["TOKEN"])
     print(f"  coupled@crit: J={verdict['J']:.3f} JOINT_LIFT={verdict['JOINT_LIFT']:+.3f} "
           f"min_marg={verdict['min_marginal']:.3f} SINGLY_GAP={verdict['SINGLY_GAP']:+.3f} "
-          f"chance={verdict['chance']:.3f} g={a3_g:.3f}")
-    print(f"  CRIT_PEAK = J_crit({J_crit:.3f}) - max(J_ord {J_ord:.3f}, J_dis {J_dis:.3f}) = "
-          f"{verdict['CRIT_PEAK']:+.3f}")
+          f"chance={verdict['chance']:.3f} structurally_coupled={coupled_structural} g_reported={a3_g:.3f}")
+    print(f"  CRIT_PEAK (REPORTED-ONLY, punch 3) = J_crit({J_crit:.3f}) - max(J_ord {J_ord:.3f}, "
+          f"J_dis {J_dis:.3f}) = {verdict['CRIT_PEAK_reported_only']:+.3f}")
     print("=" * 96)
     with open(os.path.join(_HERE, "binding_by_relaxation_results.json"), "w") as f:
         json.dump(results, f, indent=2, default=float)

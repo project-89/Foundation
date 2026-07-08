@@ -439,3 +439,108 @@ refuted as cleanly as it can be confirmed.
 *NOTHING above is claimed proven or measured. §2 is `CONJECTURE-ours`; §8 is a stated prior; the §7
 tokens are frozen before any run and will not be relabeled; the WALL (`CANT-BIND`) is reachable by
 design. This file is the freeze-target the verdict rig gates on.*
+
+---
+
+## §A AMENDMENT (2026-07-08) — the four referee punches, resolved BEFORE any verdict run
+
+**Legality (freeze-order preserved).** The referee returned **ACCEPT-WITH-DISCLOSURE + four BLOCKING
+punches**. **The verdict has NEVER run** — git shows a single prereg commit (`2749b80`, "verdict HELD for
+fixes"), no `binding_by_relaxation_results.json` is tracked, and no `VERDICT` token exists in history.
+Amending a pre-registration **before any data collection**, with disclosure, is standard and legitimate
+(a prereg binds you against *post-hoc* relabeling; it does not forbid *pre-data* correction of a design
+flaw). The §0–§9 hypothesis, task shape, chance/lift/marginal thresholds
+(`ABOVE_CHANCE=0.10`, `JOINT_LIFT_MARGIN=0.15`, `MARGINAL_OK=0.10`, `SINGLY_GAP=0.15`,
+`FACTORIZE_EPS=0.05`), the FIVE both-way tokens, the seeds `[101,102,103]`, and the freeze-order gate
+are **UNCHANGED**. What changes below is disclosed, motivated, and cited to `experiments/ep_kuramoto/
+binding_by_relaxation.py` (rig committed at `2749b80`; amended in this working tree). All four fixes are
+smoke-verified and reproducible across `PYTHONHASHSEED ∈ {0,1,12345}` (the rig seeds only via
+`numpy.random.default_rng`, never `hash()`).
+
+### A.1 PUNCH 1 (CRITICAL) — the joint core was a GAUGE ORBIT; now ANCHORED to a UNIQUE solution
+**Flaw.** The original `gen_G2` was a clamped rider `Q–EQUAL–E` plus a **free-floating** frustration-free
+SHIFT triangle over `(P_ent,P_num,V_num)` **disconnected from the clamp**. Its global-min was an **M-fold
+gauge orbit** (`GLOBAL-MIN` returned `n_sol = M = 5`, empirically verified): any global rotation of the
+triangle satisfies all constraints, so "joint satisfaction" was satisfaction *on an orbit* — the free
+component could sit anywhere. A positive on a gauge orbit is exactly the hollow positive the discipline
+exists to prevent.
+**Fix** (`gen_G2` `:569`, `gen_G3` `:593`). Both loop ends now attach to the **clamped** entity `E`
+(`("P","E",a)` … `("S","E",(a+b+c)%M)`; `:588`, `:610`), so the global-min is **UNIQUE** (`n_sol==1`,
+verified for **100%** of instances via `uniqueness_report` `:344`; smoke §[1]). Joint satisfaction now
+means hitting **that one** assignment. G3 deepens to a 4-free anchored loop **plus a competing chord**
+`X–SHIFT–E` (still unique, still satisfiable/A5).
+**Necessary consequence — the oracle `g` is retired as a gate (see A.3).** For `EQUAL/SHIFT` over `Z_M`
+the CSP is a **linear system**; a consistent, *connected* system is **always** propagation-solvable
+(Gaussian elimination = a valid greedy order). Therefore the oracle
+`g = P[GLOBAL-MIN solves but no GREEDY order does]` is nonzero **only** when a free component is
+disconnected from every clamp — i.e. **only for a gauge orbit**. Uniqueness (punch 1) and `g>0` are thus
+**mutually exclusive** for this task class: anchoring drives `g→0` by construction (empirically `g=0` on
+G2/G3 now). This is a theorem, not a regression.
+
+### A.2 (from A.1) — A3 genuine-jointness re-based on a STRUCTURAL certificate; `g` reported-only
+Since `g≡0` for any unique linear core, **A3 no longer gates on `g`**. Genuine jointness is certified
+**structurally**: the joint core must contain a **free-cycle** — a loop through ≥2 free slots, each pinned
+by the **intersection of ≥2 constraints**, so a single fixed point must co-satisfy them
+(`n_free_cycles`/`structurally_coupled` `:310`,`:337`; union-find). Empirically **G2=1, G3=2 free-cycles;
+G0=0 (disjoint), G1=0 (tree/chain)** — the certificate cleanly separates the coupled joint core from the
+factorized/orderable controls. `g` is still **computed and REPORTED** as a diagnostic (`==0`, disclosed).
+`adjudicate_token` (`:687`) now takes `coupled` (structural) in place of `g`; `FACTORIZES` fires when the
+core is **not** structurally coupled, or (unchanged) when `JOINT_LIFT ≤ FACTORIZE_EPS` **and** G0 is
+indistinguishable from the coupled read. **Genuine jointness is thus certified by structure *and* by the
+empirical fair-baseline lift (A.3), not by a gauge freedom.**
+
+### A.3 PUNCH 2 — the sequential/routing baseline is now FAIR (it may seed & propagate)
+**Flaw.** The old sequential arm was **forbidden to seed a free component**, so on any loop it committed
+nothing and scored `J=0.000` **definitionally** — a strawman, not a dynamical loss.
+**Fix** (`arm_sequential` `:475`). The router now propagates in **waves**; when undetermined free slots
+remain with no clamp entry (an un-anchored component) it **SEEDS one** — settling that slot under **all**
+its incident constraints (its honest best) and committing — **one seed/commit per component** (`:511`).
+It still gets the **oracle-BEST order** and **full `N_SETTLE` per step** (a joint win cannot be a compute
+artifact). On the anchored cores no seed is even needed (everything reaches the clamp), so the baseline is
+fair *by propagation*. **Empirically the baseline goes from a definitional `0.000` to an honest
+`J_seq=0.225`** on G2 @ criticality, and the **JOINT_LIFT is `+0.55`** (`J_joint=0.775` vs `J_seq=0.225`)
+— a genuine advantage of a single joint relaxation over a competent one-at-a-time router, on a **unique**
+answer against a **playing** opponent. (Control: on the orderable chain **G1**, the fair sequential
+**ties/beats** joint — `lift<0` — exactly as §5 predicts for a tree; the coupled-read `JOINT_LIFT` is
+therefore carried by the G2 core, and the **per-family breakdown is reported** so the core's lift is
+visible undiluted.)
+
+### A.4 PUNCH 3 — the criticality claim (`CRIT_PEAK`) is DEMOTED to reported-only (honest disclosure)
+**Root cause (deeper than "direct bonds").** A single **T=0 relaxation is (near) scale-invariant in the
+overall coupling**: gradient descent converges to the same fixed point when every bond is scaled together
+(verified — identical decoded assignments under global `K` scaling). A finite-T critical *point* therefore
+**cannot gate a single T=0 relaxation**; the disordered/critical/ordered *phases* are finite-T concepts the
+T=0 arm does not see. What op-point dependence exists enters **only via the `K_CONS/K_int` stiffness
+RATIO** (constraints fixed, medium swept), and it is **MONOTONE, not peaked**: `J_joint` = **1.00 (dis) →
+0.775 (crit) → 0.00 (ord)** — a soft medium lets fixed constraints dominate; a stiff medium collapses and
+cannot hold relational offsets. Hence **`CRIT_PEAK = J_crit − max(J_dis,J_ord) = −0.225`** (negative): the
+"criticality = binding regime" prediction (§5) is **not supported** in a T=0 rig.
+**Resolution = the referee's option (b), with disclosure.** `CRIT_PEAK` is **DEMOTED to reported-only**
+(`verdict["CRIT_PEAK_reported_only"]`, `:1228`); it is **not** a token-decider (it never was, but the
+"critical is special / strong-form" framing is withdrawn). **This rig tests joint-satisfaction CAPABILITY,
+not its operating-point dependence.** The op-point sweep is still **run and reported** (smoke §[3c]) as the
+evidence for this demotion. (Reported-only aside, not a frozen claim: the *fair* `JOINT_LIFT` — the
+reframe's actual teeth — happens to be **largest at criticality** (`0.00/+0.55/0.00` for dis/crit/ord),
+because that is where the two arms diverge; interesting, but explicitly **not** elevated to a token.)
+
+### A.5 PUNCH 4 — `CANT-BIND` is now genuinely REACHABLE on a REAL (non-synthetic) config
+**Flaw.** With near-dominant constraints and marginals kept high, `CANT-BIND` could not fire on the
+coupled read. **Two sub-fixes:**
+1. **Unit correction (marginal chance).** `CANT-BIND`/`BINDS-SINGLY` compare the **per-constraint**
+   marginal `min_c m_c` — a single relation between two `M`-valued slots, chance floor **`1/M`** — **not**
+   the JOINT chance `M^{−f}` used for `J`. Comparing a marginal to the joint floor was a **unit error**
+   that made the wall unreachable. `CHANCE_MARGINAL = 1/M` (`:131`) is now used in the marginal tests
+   (`adjudicate_token` `:687`); `J` still uses the JOINT chance for `ABOVE_CHANCE`.
+2. **A real generator.** At the **ordered** op-point the synchronized medium cannot represent distinct
+   values, so **SHIFT marginals fall to `1/M`** (at chance). On **G3 @ ordered** the smoke measures
+   `min_marg = 0.200 = 1/M` ⇒ `min_marg − 1/M = 0 < MARGINAL_OK` ⇒ token **`CANT-BIND` fires** (smoke
+   §[3d]; gated in **A4** via `cantbind_reachable_probe` `:802`, now a hard component of `a4_ok`). The wall
+   is reachable on a real configuration, not designed away.
+
+### A.6 Net effect on the frozen verdict
+The primary observable, arms, thresholds, seeds, and the five both-way tokens are unchanged. The verdict
+now reads a **UNIQUE-answer, gauge-free** joint core (punch 1) against a **fair, playing** sequential
+router (punch 2), with **`CANT-BIND` reachable** (punch 4) and the **criticality rider demoted &
+disclosed** (punch 3). Any of `BINDS-JOINTLY` / `BINDS-SINGLY-NOT-JOINTLY` / `CANT-BIND` / `FACTORIZES` /
+`AMBIGUOUS` remains reachable and will be reported, never relabeled. **The verdict has still NOT been run**
+— re-committing this amended prereg re-arms the freeze-order gate for the launch.
