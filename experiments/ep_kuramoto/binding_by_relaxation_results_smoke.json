@@ -1,0 +1,289 @@
+{
+  "mode": "smoke",
+  "frozen_constants": {
+    "M_VALUES": 5,
+    "B_BAND": 3,
+    "K_CONS": 2.0,
+    "ANCHOR_BIND": 0.0,
+    "K_DIS": 0.3,
+    "K_CRIT": 0.9,
+    "K_ORD": 3.0,
+    "N_SETTLE_verdict": 300,
+    "L_verdict": 10,
+    "N_TRIALS_verdict": 400,
+    "SEEDS": [
+      101,
+      102,
+      103
+    ],
+    "ABOVE_CHANCE": 0.1,
+    "JOINT_LIFT_MARGIN": 0.15,
+    "MARGINAL_OK": 0.1,
+    "SINGLY_GAP_MIN": 0.15,
+    "GENUINELY_JOINT_FRAC_MIN": 0.1,
+    "FACTORIZE_EPS": 0.05,
+    "FAMILIES": [
+      "G0",
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "COUPLED_FAMILIES": [
+      "G1",
+      "G2"
+    ],
+    "R_DIS_MAX": 0.45,
+    "R_ORD_MIN": 0.85,
+    "codebook_balance": 2.0729490168751576
+  },
+  "codebook": {
+    "balance": 2.0729490168751576,
+    "decode_roundtrip_ok": true
+  },
+  "oracle_g_by_family": {
+    "G0": {
+      "g": 0.0,
+      "n_satisfiable": 120,
+      "all_satisfiable": true,
+      "n_cons": 2,
+      "n_free": 2
+    },
+    "G1": {
+      "g": 0.0,
+      "n_satisfiable": 120,
+      "all_satisfiable": true,
+      "n_cons": 3,
+      "n_free": 3
+    },
+    "G2": {
+      "g": 1.0,
+      "n_satisfiable": 120,
+      "all_satisfiable": true,
+      "n_cons": 4,
+      "n_free": 4
+    },
+    "G3": {
+      "g": 1.0,
+      "n_satisfiable": 120,
+      "all_satisfiable": true,
+      "n_cons": 5,
+      "n_free": 5
+    }
+  },
+  "gates": {
+    "A0_not_routing": {
+      "ok": true,
+      "detail": {
+        "satisfied": {
+          "params": [
+            "con",
+            "values"
+          ],
+          "forbidden_hits": []
+        },
+        "joint_satisfaction": {
+          "params": [
+            "values",
+            "cons"
+          ],
+          "forbidden_hits": []
+        },
+        "decode_band": {
+          "params": [
+            "theta_sites"
+          ],
+          "forbidden_hits": []
+        },
+        "decode_all_free": {
+          "params": [
+            "theta",
+            "inst",
+            "smap"
+          ],
+          "forbidden_hits": []
+        }
+      }
+    },
+    "A1_two_constraints": true,
+    "A2_partial": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "A3_genuinely_joint": {
+      "ok": true,
+      "g_coupled": 0.5,
+      "n": 400,
+      "g_by_family": {
+        "G0": 0.0,
+        "G1": 0.0,
+        "G2": 1.0,
+        "G3": 1.0
+      },
+      "min": 0.1
+    },
+    "A4_wall_reachable": {
+      "ok": true,
+      "g_G3": 1.0,
+      "deeper_core": true,
+      "wall_op_points": true,
+      "G3_mean_torus_distance": 1.0
+    },
+    "A5_satisfiable_balanced": {
+      "ok": true,
+      "detail": {
+        "codebook_balance": 2.0729490168751576
+      }
+    },
+    "hard_gate_passed": true
+  },
+  "smoke_G2_critical": {
+    "family": "G2",
+    "n": 40,
+    "K_int": 0.9,
+    "J_joint_relax": 0.65,
+    "J_sequential": 0.0,
+    "marginals": [
+      1.0,
+      0.7,
+      0.75,
+      0.85
+    ],
+    "min_marginal": 0.7,
+    "chance_analytic": 0.0016,
+    "chance_shuffled": 0.125,
+    "chance": 0.125,
+    "JOINT_LIFT": 0.65,
+    "SINGLY_GAP": 0.04999999999999993
+  },
+  "smoke_G1_critical": {
+    "family": "G1",
+    "n": 40,
+    "K_int": 0.9,
+    "J_joint_relax": 0.25,
+    "J_sequential": 0.5,
+    "marginals": [
+      1.0,
+      0.425,
+      0.8
+    ],
+    "min_marginal": 0.425,
+    "chance_analytic": 0.008,
+    "chance_shuffled": 0.125,
+    "chance": 0.125,
+    "JOINT_LIFT": -0.25,
+    "SINGLY_GAP": 0.175
+  },
+  "synthetic_token_battery": {
+    "all_pass": true,
+    "cases": {
+      "BINDS-JOINTLY": {
+        "expected": "BINDS-JOINTLY",
+        "got": "BINDS-JOINTLY",
+        "match": true,
+        "inputs": {
+          "J": 0.8,
+          "chance": 0.02,
+          "joint_lift": 0.45,
+          "min_marg": 0.9,
+          "g": 0.6,
+          "n_constraints": 4,
+          "g0_coupled_indistinct": false
+        }
+      },
+      "BINDS-SINGLY-NOT-JOINTLY": {
+        "expected": "BINDS-SINGLY-NOT-JOINTLY",
+        "got": "BINDS-SINGLY-NOT-JOINTLY",
+        "match": true,
+        "inputs": {
+          "J": 0.14,
+          "chance": 0.04,
+          "joint_lift": 0.02,
+          "min_marg": 0.85,
+          "g": 0.6,
+          "n_constraints": 4,
+          "g0_coupled_indistinct": false
+        }
+      },
+      "CANT-BIND": {
+        "expected": "CANT-BIND",
+        "got": "CANT-BIND",
+        "match": true,
+        "inputs": {
+          "J": 0.05,
+          "chance": 0.04,
+          "joint_lift": 0.0,
+          "min_marg": 0.1,
+          "g": 0.6,
+          "n_constraints": 4,
+          "g0_coupled_indistinct": false
+        }
+      },
+      "FACTORIZES": {
+        "expected": "FACTORIZES",
+        "got": "FACTORIZES",
+        "match": true,
+        "inputs": {
+          "J": 0.75,
+          "chance": 0.02,
+          "joint_lift": 0.02,
+          "min_marg": 0.9,
+          "g": 0.02,
+          "n_constraints": 4,
+          "g0_coupled_indistinct": false
+        }
+      },
+      "FACTORIZES_path2": {
+        "expected": "FACTORIZES",
+        "got": "FACTORIZES",
+        "match": true,
+        "inputs": {
+          "J": 0.7,
+          "chance": 0.02,
+          "joint_lift": 0.03,
+          "min_marg": 0.88,
+          "g": 0.5,
+          "n_constraints": 4,
+          "g0_coupled_indistinct": true
+        }
+      },
+      "AMBIGUOUS": {
+        "expected": "AMBIGUOUS",
+        "got": "AMBIGUOUS",
+        "match": true,
+        "inputs": {
+          "J": 0.55,
+          "chance": 0.1,
+          "joint_lift": 0.05,
+          "min_marg": 0.62,
+          "g": 0.5,
+          "n_constraints": 4,
+          "g0_coupled_indistinct": false
+        }
+      }
+    }
+  },
+  "anti_triviality": {
+    "A0": true,
+    "A1": true,
+    "A2": true,
+    "reads_on_free_only": true
+  },
+  "runtime_projection": {
+    "sec_joint_relax_1": 0.001981496810913086,
+    "sec_sequential_1": 0.0019279718399047852,
+    "trials_per_cell": 400,
+    "cells": 36,
+    "projected_substrate_sec": 84.82990264892578,
+    "projected_phasecert_sec": 54.0,
+    "projected_total_sec": 138.82990264892578,
+    "projected_total_hours": 0.03856386184692383,
+    "note": "grid = 4 families x 3 op-points x 3 seeds x 400 trials x (joint+seq+shuffled); sequential runs the oracle-BEST order (fair), full N_SETTLE per step"
+  },
+  "prereg_gate": {
+    "committed": false,
+    "why": "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md"
+  },
+  "smoke_seconds": 3.1,
+  "smoke_pass": true
+}
