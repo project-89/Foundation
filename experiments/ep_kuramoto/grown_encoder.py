@@ -993,7 +993,9 @@ def run_verdict():
     results["per_seed"] = per_seed
 
     def mean_over_seeds(getter):
-        return float(np.mean([getter(per_seed[sd]) for sd in per_seed]))
+        vals = [getter(per_seed[sd]) for sd in per_seed]
+        vals = [v for v in vals if v is not None]
+        return float(np.mean(vals)) if vals else None
 
     cells_agg = {}
     for (a, b) in CELLS_2X2:
@@ -1019,15 +1021,17 @@ def run_verdict():
     results["anchor_acc_critical"] = anchor_acc
     results["control_acc_critical"] = control_acc
     results["runtime_seconds"] = round(time.time() - t0, 1)
-    print("\n" + "=" * 110)
-    print("FROZEN VERDICT  —  ", verdict["TOKEN"])
-    print(f"  headline(unseen x unseen) acc={cells_agg[HEADLINE_CELL]['acc']:.3f} "
-          f"d'={cells_agg[HEADLINE_CELL]['dprime']:.2f}  anti-lookup-gap={verdict.get('anti_lookup_gap'):+.3f}  "
-          f"untrained floor={untrained_acc:.3f}  L1 floor={floor['acc']:.3f}  anchor={anchor_acc:.3f}  "
-          f"control={control_acc:.3f}  generalizes={verdict.get('generalizes')}")
-    print("=" * 110)
     with open(os.path.join(_HERE, "grown_encoder_results.json"), "w") as f:
         json.dump(results, f, indent=2, default=float)
+    def _f(v, spec=".3f"):
+        return ("None" if v is None else format(v, spec))
+    print("\n" + "=" * 110)
+    print("FROZEN VERDICT  —  ", verdict["TOKEN"])
+    print(f"  headline(unseen x unseen) acc={_f(cells_agg[HEADLINE_CELL]['acc'])} "
+          f"d'={_f(cells_agg[HEADLINE_CELL]['dprime'], '.2f')}  anti-lookup-gap={_f(verdict.get('anti_lookup_gap'), '+.3f')}  "
+          f"untrained floor={_f(untrained_acc)}  L1 floor={_f(floor['acc'])}  anchor={_f(anchor_acc)}  "
+          f"control={_f(control_acc)}  generalizes={verdict.get('generalizes')}")
+    print("=" * 110)
     return results
 
 
