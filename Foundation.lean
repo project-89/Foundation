@@ -14,6 +14,7 @@ import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung0_Substrate.BandEdge
 import Foundation.Rung0_Substrate.VortexMarginality
+import Foundation.Rung0_Substrate.McBryanSpencer
 import Foundation.Rung0_Substrate.Ascent
 import Foundation.Rung0_Substrate.LaSalle
 import Foundation.Rung0_Substrate.GibbsEntropy
@@ -28,6 +29,7 @@ import Foundation.Rung0_Substrate.KuramotoFlow
 import Foundation.Rung0_Substrate.KuramotoFlowGlobal
 import Foundation.Rung0_Substrate.ProjectedAscent
 import Foundation.Rung0_Substrate.BesselTuran
+import Foundation.Rung0_Substrate.NestedDepth
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
