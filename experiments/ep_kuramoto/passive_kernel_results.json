@@ -1,0 +1,498 @@
+{
+  "mode": "verdict",
+  "config": {
+    "mode": "verdict",
+    "C": 8,
+    "d_mean": 8,
+    "n_syn": 12,
+    "jitter": 0.15,
+    "frac_train": 0.5,
+    "N_C": 8,
+    "N_D": 4,
+    "N_R": 8,
+    "N_H": 14,
+    "n_ctx": 4,
+    "n_iter": 40,
+    "g_op": 3.0,
+    "L": 10,
+    "n_settle": 300,
+    "n_inst": 300,
+    "free_slots": 2,
+    "families_headroom": [
+      "G0",
+      "G2"
+    ],
+    "n_rho": 4,
+    "rho_grid": [
+      0.6,
+      0.9,
+      1.1,
+      1.3
+    ],
+    "med_epochs": 30,
+    "med_n_settle": 250,
+    "med_n_nudge": 60,
+    "med_beta": 0.1,
+    "med_lr": 0.05,
+    "med_max_train": 60,
+    "beta": 1.0,
+    "ep_epochs": 500,
+    "ep_lr": 0.7,
+    "precert_C": 8,
+    "precert_n_syn": 12,
+    "precert_N_R": 8,
+    "precert_L": 10,
+    "precert_n_inst": 200,
+    "precert_n_settle": 300,
+    "precert_ep_epochs": 500,
+    "precert_ep_lr": 0.7,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "precert": {
+    "common": {
+      "chance": 0.125,
+      "planted_decode": 1.0,
+      "planted_recovery": 0.858705177708981,
+      "null_decode": 0.13020833333333334,
+      "null_recovery": 0.09526179617152364,
+      "gradcheck": {
+        "fd_residual": 1.722902202849763e-11,
+        "null_grad_max": 5.880223990043756e-18,
+        "detect_ok": true,
+        "null_ok": true,
+        "pass": true
+      },
+      "detect_ok": true,
+      "reject_ok": true,
+      "pass": true
+    },
+    "headroom": {
+      "g_frac": 1.0,
+      "g0_frac": 0.0,
+      "n_genuine": 200,
+      "frac_unique": 1.0,
+      "max_n_sol": 1,
+      "chance": 0.039999999999999994,
+      "detect_J": 1.0,
+      "reject_J_random": 0.03,
+      "reject_J_unsat": 0.0,
+      "shuffled_floor_J": 0.046875,
+      "J_no_settle_N1": 0.1,
+      "J_oracle": 1.0,
+      "J_no_settle_N1_on_G0": 1.0,
+      "gate_voids_drive_solvable_G0": true,
+      "g_ok": true,
+      "headroom_ok": true,
+      "detect_ok": true,
+      "reject_ok": true,
+      "pass": true
+    },
+    "pass": true
+  },
+  "self_test": {
+    "all_pass": true,
+    "cases": {
+      "LATTICE-DOES-WORK|EP-LEARNING-MATTERS": {
+        "want": [
+          "LATTICE-DOES-WORK",
+          "EP-LEARNING-MATTERS"
+        ],
+        "got": [
+          "LATTICE-DOES-WORK",
+          "EP-LEARNING-MATTERS"
+        ],
+        "match": true
+      },
+      "LATTICE-DOES-WORK|PASSIVE-KERNEL": {
+        "want": [
+          "LATTICE-DOES-WORK",
+          "PASSIVE-KERNEL"
+        ],
+        "got": [
+          "LATTICE-DOES-WORK",
+          "PASSIVE-KERNEL"
+        ],
+        "match": true
+      },
+      "SETTLE-IS-INERT": {
+        "want": [
+          "SETTLE-IS-INERT",
+          null
+        ],
+        "got": [
+          "SETTLE-IS-INERT",
+          null
+        ],
+        "match": true
+      },
+      "PHYSICS-DECORATIVE|EP-LEARNING-MATTERS": {
+        "want": [
+          "PHYSICS-DECORATIVE",
+          "EP-LEARNING-MATTERS"
+        ],
+        "got": [
+          "PHYSICS-DECORATIVE",
+          "EP-LEARNING-MATTERS"
+        ],
+        "match": true
+      },
+      "VOID|headroom": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      },
+      "VOID|not-joint": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      },
+      "VOID|precert": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      },
+      "VOID|floor": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      }
+    },
+    "tokens_fired": [
+      "EP-LEARNING-MATTERS",
+      "LATTICE-DOES-WORK",
+      "PASSIVE-KERNEL",
+      "PHYSICS-DECORATIVE",
+      "SETTLE-IS-INERT",
+      "VOID"
+    ],
+    "all_six_reached": true,
+    "three_damaging_reached": true
+  },
+  "per_seed": {
+    "0": {
+      "chance": 0.04,
+      "arms": {
+        "N0": {
+          "J": 0.36333333333333334,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N1": {
+          "J": 0.07666666666666666,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N2": {
+          "J": 0.36,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N3": {
+          "J": 0.8633333333333333,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300,
+          "best_rho": 0.6,
+          "sweep": {
+            "0.6": 0.8633333333333333,
+            "0.9": 0.79,
+            "1.1": 0.72,
+            "1.3": 0.7233333333333334
+          }
+        }
+      }
+    },
+    "1": {
+      "chance": 0.04,
+      "arms": {
+        "N0": {
+          "J": 0.44,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N1": {
+          "J": 0.14333333333333334,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N2": {
+          "J": 0.36666666666666664,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N3": {
+          "J": 0.8366666666666667,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300,
+          "best_rho": 0.9,
+          "sweep": {
+            "0.6": 0.83,
+            "0.9": 0.8366666666666667,
+            "1.1": 0.8033333333333333,
+            "1.3": 0.8
+          }
+        }
+      }
+    },
+    "2": {
+      "chance": 0.04,
+      "arms": {
+        "N0": {
+          "J": 0.3333333333333333,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N1": {
+          "J": 0.15666666666666668,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N2": {
+          "J": 0.37666666666666665,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300
+        },
+        "N3": {
+          "J": 0.8633333333333333,
+          "mouth_dof": 35,
+          "feat_dim": 6,
+          "n_te": 300,
+          "best_rho": 0.6,
+          "sweep": {
+            "0.6": 0.8633333333333333,
+            "0.9": 0.8333333333333334,
+            "1.1": 0.8033333333333333,
+            "1.3": 0.81
+          }
+        }
+      }
+    }
+  },
+  "medium_training": {
+    "0": {
+      "dK_norm": 0.27382819323392055,
+      "w_init_norm": 19.156144176754488,
+      "w_trained_norm": 19.088142133341883,
+      "loss_first": 3.01918535518842,
+      "loss_last": 2.9654786272658913,
+      "loss_improved": true,
+      "loss_history": [
+        3.01918535518842,
+        3.019626129604379,
+        3.0216901286984594,
+        3.026398279224571,
+        3.034639428225887,
+        3.045111216282378,
+        3.0534492972499607,
+        3.0579781744328556,
+        3.0599142184936943,
+        3.0604931129273223,
+        3.060346959312477,
+        3.0597847074168367,
+        3.058975260295033,
+        3.058020210211781,
+        3.056986173829074,
+        3.0559276649988445,
+        3.054915071843223,
+        3.05408042236937,
+        3.0528722890324986,
+        3.0621814000723697,
+        3.0580953218993723,
+        3.0558926329989613,
+        3.0552495002016458,
+        3.0603375989199235,
+        2.9965426040511423,
+        2.978517577733505,
+        2.973231840028883,
+        2.97004257520119,
+        2.967587372207745,
+        2.9654786272658913
+      ],
+      "epochs": 30,
+      "n_train": 60,
+      "beta_nudge": 0.1,
+      "lr": 0.05
+    },
+    "1": {
+      "dK_norm": 0.3005561247613006,
+      "w_init_norm": 18.916137595197476,
+      "w_trained_norm": 18.842686817801713,
+      "loss_first": 2.551956418017165,
+      "loss_last": 2.4965515402853673,
+      "loss_improved": true,
+      "loss_history": [
+        2.551956418017165,
+        2.549714092784409,
+        2.5459352754846143,
+        2.5439276321164663,
+        2.5457429272153216,
+        2.5378059535041473,
+        2.5384528373822093,
+        2.5363289015815016,
+        2.5343589703162483,
+        2.532363704093879,
+        2.5303262601237164,
+        2.5282540698204694,
+        2.5269503740001666,
+        2.5258229229011704,
+        2.524010490990683,
+        2.5230028980593335,
+        2.521035356019135,
+        2.5190015703101682,
+        2.5178953370080004,
+        2.518223174098618,
+        2.5161524228043968,
+        2.5140348709700935,
+        2.511880996876491,
+        2.5096855366941697,
+        2.508550581394595,
+        2.506248987848487,
+        2.503951890035883,
+        2.501637164191718,
+        2.4989638677655184,
+        2.4965515402853673
+      ],
+      "epochs": 30,
+      "n_train": 60,
+      "beta_nudge": 0.1,
+      "lr": 0.05
+    },
+    "2": {
+      "dK_norm": 0.24425156401123327,
+      "w_init_norm": 19.869869163431865,
+      "w_trained_norm": 19.807087287150324,
+      "loss_first": 3.2593935726781926,
+      "loss_last": 3.1239519876171173,
+      "loss_improved": true,
+      "loss_history": [
+        3.2593935726781926,
+        3.25458667762742,
+        3.2493877255631616,
+        3.2432571634922556,
+        3.2355157104096337,
+        3.225703267168677,
+        3.2150308713561215,
+        3.2049717028935105,
+        3.1963107180579797,
+        3.1895098074174397,
+        3.1841702615914205,
+        3.1796787437062135,
+        3.1756612500728556,
+        3.1719685771895625,
+        3.169051364417866,
+        3.1650439610441286,
+        3.162571171682537,
+        3.160360754048153,
+        3.1583211652295917,
+        3.156384173182355,
+        3.154509121379174,
+        3.1526518540248607,
+        3.1507533543508117,
+        3.148728689720632,
+        3.1464775091686668,
+        3.1445987506461903,
+        3.1307885519485734,
+        3.124249112728138,
+        3.124362828257416,
+        3.1239519876171173
+      ],
+      "epochs": 30,
+      "n_train": 60,
+      "beta_nudge": 0.1,
+      "lr": 0.05
+    }
+  },
+  "VERDICT": {
+    "physics": "PHYSICS-DECORATIVE",
+    "learning": "PASSIVE-KERNEL",
+    "flags": {
+      "void": false,
+      "J0": 0.3788888888888889,
+      "J1": 0.12555555555555556,
+      "J2": 0.36777777777777776,
+      "J3": 0.8544444444444445,
+      "chance": 0.04,
+      "g": 1.0,
+      "J_oracle": 1.0,
+      "pre_cert": true,
+      "settle_gap": 0.2533333333333333,
+      "phys_gap": -0.47555555555555556,
+      "ep_gap": 0.011111111111111127,
+      "floor_gap": 0.3388888888888889
+    },
+    "g_frac": 1.0,
+    "J0": 0.3788888888888889,
+    "J1": 0.12555555555555556,
+    "J2": 0.36777777777777776,
+    "J3": 0.8544444444444445,
+    "chance": 0.04
+  },
+  "COMMON": {
+    "decode": {
+      "N0": 0.2881944444444445,
+      "N1": 1.0,
+      "N2": 0.2725694444444444,
+      "N3": 0.171875
+    },
+    "chance": 0.125,
+    "adjudication": {
+      "physics": "VOID",
+      "learning": null,
+      "flags": {
+        "void": true,
+        "J0": 0.2881944444444445,
+        "J1": 1.0,
+        "J2": 0.2725694444444444,
+        "J3": 0.171875,
+        "chance": 0.125,
+        "g": 1.0,
+        "J_oracle": 1.0,
+        "pre_cert": true,
+        "settle_gap": -0.7118055555555556,
+        "phys_gap": 0.11631944444444448,
+        "ep_gap": 0.015625000000000056,
+        "floor_gap": 0.16319444444444448
+      }
+    },
+    "note": "REPORTED not decisive; raw-drive AT CEILING -> RAW-HEADROOM gate VOIDs it (the \u00a70 confound, self-demonstrated)."
+  },
+  "runtime_seconds": 678.0
+}
