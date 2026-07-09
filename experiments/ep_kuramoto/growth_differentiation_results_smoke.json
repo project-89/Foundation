@@ -1,0 +1,246 @@
+{
+  "mode": "smoke",
+  "prereg": "docs/GROWTH_DIFFERENTIATION_PREREG_2026-07-08.md",
+  "arms": [
+    "FIXED",
+    "SPAWN",
+    "UNIFORM"
+  ],
+  "L": 8,
+  "nb_side": 2,
+  "s0_frozen_constants": {
+    "tau_star_matches_gate": true,
+    "cooldown_engine": true,
+    "death_threshold_engine": true,
+    "death_window_engine": true,
+    "saturation_engine": true,
+    "sep_ordering": true,
+    "margins_positive": true,
+    "seeds_fresh": true,
+    "eigvec_tau_from_ds": true,
+    "all_pass": true
+  },
+  "s1_precert": {
+    "sep_cosoverlap": {
+      "pos_sep": 0.6666666666666667,
+      "neg_sep": 0.0,
+      "pos_pass": true,
+      "neg_pass": true,
+      "SEP_HI": 0.6,
+      "SEP_LO": 0.1
+    },
+    "eigvec_recovery": {
+      "pos_acc": 1.0,
+      "neg_acc": 0.359375,
+      "pos_pass": true,
+      "neg_pass": true,
+      "tau_rec": 0.85,
+      "chance": 0.25
+    },
+    "all_pass": true
+  },
+  "s2_collisions": {
+    "median_fixed_sep": 0.07136582129567576,
+    "n_collided": 14,
+    "n_pairs": 16,
+    "collided_ok": true,
+    "spawn_sanity": {
+      "gi": 0,
+      "sep_fixed": 0.11386996065013022,
+      "sep_grown": 0.14645039688604367,
+      "separates": true
+    },
+    "spawn_separates": true,
+    "n_spawned": 4,
+    "gate_report": {
+      "n_spawned": 4,
+      "components_grounded": true,
+      "n_negative_edges": 0,
+      "settled_gate_pass": true,
+      "min_cos": 0.9999999976399563,
+      "all_grounded": true
+    }
+  },
+  "s3_matched_dof": {
+    "nodes_B": 4,
+    "nodes_C": 4,
+    "node_match": true,
+    "added_dof_B": 4,
+    "added_dof_C": 4,
+    "dof_match": true,
+    "added_edges_B": 24,
+    "added_edges_C": 24,
+    "edge_match": true,
+    "budget_B": 144.0,
+    "budget_C": 144.0,
+    "budget_rel_err": 0.0,
+    "budget_match": true,
+    "all_pass": true
+  },
+  "s4_anti_smuggling": {
+    "split": {
+      "index_disjoint": true,
+      "identity_disjoint": true,
+      "n_train": 8,
+      "n_held": 8
+    },
+    "no_peek": {
+      "no_held_in_spawn": true,
+      "all_sources_train": true,
+      "n_spawn": 4
+    },
+    "genuine_collision": {
+      "n_held": 8,
+      "n_collided_kept": 8,
+      "n_excluded": 0,
+      "kept_gi": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "excluded_gi": []
+    },
+    "a0_wrong_support": {
+      "sep_fixed": 0.11386996065013022,
+      "sep_correct_support": 0.15966940390808448,
+      "sep_wrong_support": 0.11220478507738862,
+      "gain_correct": 0.045799443257954264,
+      "gain_wrong": -0.0016651755727415951,
+      "correct_beats_wrong": true
+    },
+    "all_pass": true
+  },
+  "s5_homeostat": {
+    "stable": {
+      "regime": "STABLE",
+      "N_star": 9,
+      "r_min": 19.45945945945946,
+      "r_max": 0.07352941176470587,
+      "P_dem": 6
+    },
+    "runaway": {
+      "regime": "RUNAWAY",
+      "N_star": null,
+      "r_min": 98.64864864864865,
+      "r_max": 3.3088235294117645,
+      "P_dem": 6
+    },
+    "collapse": {
+      "regime": "COLLAPSE",
+      "N_star": null,
+      "r_min": 0.07783783783783785,
+      "r_max": 0.00029411764705882356,
+      "P_dem": 6
+    },
+    "real_loop": {
+      "settled": true,
+      "bounded": true,
+      "N_final": 68,
+      "N_base": 64,
+      "n_max": 80,
+      "stable": true
+    },
+    "reachable_ok": true
+  },
+  "s6_tokens": {
+    "tokens": {
+      "BREAK": "GROWTH-BREAKS-THE-WALL",
+      "DOF": "GROWTH-HELPS-BUT-DOF-ONLY",
+      "NEUTRAL": "GROWTH-DEPTH-NEUTRAL",
+      "RUNAWAY": "RUNAWAY",
+      "VOID": "VOID"
+    },
+    "pass": true
+  },
+  "s7_held_path": {
+    "result_summary": {
+      "dH_A": 0.0,
+      "dH_B": 0.03021631135033126,
+      "dH_C": 0.03171909224480168,
+      "dT_B": 0.0285559699493243,
+      "gen_gap": -0.0016603414010069595,
+      "eigvec_cut_corr_reported": -0.0625,
+      "n_scored_held": 8
+    },
+    "illustrative_token": "GROWTH-HELPS-BUT-DOF-ONLY",
+    "matched_dof": {
+      "nodes_B": 4,
+      "nodes_C": 4,
+      "node_match": true,
+      "added_dof_B": 4,
+      "added_dof_C": 4,
+      "dof_match": true,
+      "added_edges_B": 24,
+      "added_edges_C": 24,
+      "edge_match": true,
+      "budget_B": 144.0,
+      "budget_C": 144.0,
+      "budget_rel_err": 0.0,
+      "budget_match": true,
+      "all_pass": true
+    },
+    "no_peek": {
+      "no_held_in_spawn": true,
+      "all_sources_train": true,
+      "n_spawn": 4
+    },
+    "genuine_collision": {
+      "n_held": 8,
+      "n_collided_kept": 8,
+      "n_excluded": 0,
+      "kept_gi": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "excluded_gi": []
+    },
+    "gate_report": {
+      "n_spawned": 4,
+      "components_grounded": true,
+      "n_negative_edges": 0,
+      "settled_gate_pass": true,
+      "min_cos": 0.9999999976399563,
+      "all_grounded": true
+    },
+    "N_trajectory": [
+      64,
+      65,
+      65,
+      65,
+      66,
+      66,
+      67,
+      68,
+      68
+    ],
+    "pass": true
+  },
+  "determinism_digest": "a41cf94e25c3c2d6",
+  "runtime_projection": {
+    "sec_settle_verdict": 0.012561035156249999,
+    "N_verdict": 256,
+    "settles_per_seed": 385,
+    "total_settles": 1155,
+    "projected_total_hours": 0.004029998779296874,
+    "projected_total_minutes": 0.24179992675781248,
+    "note": "MODERATE: dominated by per-pair T=0 clamped settles at L=16 (N=256); extrapolates ONE tiny settle (structural, NOT a run)."
+  },
+  "gate_status": {
+    "prereg_committed_clean": true,
+    "detail": "committed",
+    "prereg": "docs/GROWTH_DIFFERENTIATION_PREREG_2026-07-08.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 0.6
+}
