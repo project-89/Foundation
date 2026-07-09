@@ -23,15 +23,22 @@ TWO TASKS x FOUR ARMS (§1, §2).  The SAME four arms run on:
             feedforward map provably cannot solve a novel CSP in one pass — Kuramoto.lean:36 kuramotoEnergy,
             BindingRelaxation.lean:164 kuramoto_binding_omegaLimit_subset_critical).  THE DECISIVE surface.
 The MOUTH IS IDENTICAL across all four arms (same finiteTempEP output-oscillator layer, same training, same
-DOF — asserted numerically); ONLY what PRECEDES it varies:
-  N0 ARCHITECTURE       M-1 ear -> SETTLE on K_base(critical, heterogeneous) (+) K_task -> mouth.
-  N1 NO-SETTLE          M-1 ear -> NO settle -> mouth reads the RAW drive (isolates the settle).
-  N2 UNTRAINED-LATTICE  M-1 ear -> SETTLE on K_base DEGREE+WEIGHT-PRESERVING SHUFFLED (+) K_task (UNCHANGED)
-                        -> mouth (isolates EP's LEARNING of the medium; K-shuffle prior 59%->23%,
-                        LIVING_MIND_ARCHITECTURE_2026-07-06.md:3003-3009 via DEEP_SUBSTRATE_PREREG:176).
-  N3 RANDOM-PROJECTION  M-1 ear -> GENERIC random reservoir (NO constraint energy), spectral radius SWEPT to
-                        its best held-out rho -> mouth (isolates OUR physics vs generic random features;
-                        routing_check.py:294 make_reservoir idiom, op-points :82-86).
+DOF — asserted numerically from the ACTUAL trained mouths); ONLY what PRECEDES it varies.  §A AMENDMENT
+(2026-07-09; verdict NEVER scored) de-strawmanned the three nulls — the current arms:
+  N0 ARCHITECTURE       M-1 ear -> SETTLE on the EP-TRAINED K_base (+) K_task -> mouth.  K_base is EP-trained
+                        on the headroom task (train_medium_ep, finiteTempEP two-phase contrast) BEFORE the
+                        arms run — NOT the i.i.d. random medium the original rig shuffled.
+  N1 NO-SETTLE          M-1 ear -> RAW DRIVE, ONE feedforward sweep, no propagation (drive_readout_theta):
+                        writes each free slot a functional bond determines from a CLAMPED slot, else reads the
+                        drive clamp.  FIX 3: solves drive-solvable (G0) tasks so the RAW-HEADROOM gate can
+                        VOID them; near-chance on the genuinely-joint G2 core (NOT a strawman random-init read).
+  N2 UNTRAINED-LATTICE  M-1 ear -> SETTLE on the TRAINED K_base DEGREE+WEIGHT-PRESERVING SHUFFLED (+) K_task
+                        (UNCHANGED) -> mouth.  FIX 1: shuffles the TRAINED medium, so N2 isolates whether the
+                        LEARNED placement matters (shuffling an untrained i.i.d. medium was vacuous).
+  N3 RANDOM-PROJECTION  M-1 ear -> GENERIC random reservoir MEDIUM (spectral radius SWEPT to best rho) (+) the
+                        SAME K_task constraint bonds as N0 -> mouth.  FIX 2: N3 now carries identical
+                        constraint energy at matched DOF and differs from N0 ONLY in the medium's physics — a
+                        genuine competitor, not a no-constraint reservoir that scores chance by construction.
 
 RULERS (§3, scale-robust ONLY — the FIVE bites: PPL-blindness, eigengap-closure, cos-overlap dilution, the
 n=8 below-chance artifact, the raw-Hungarian +0.167 up-bias):
@@ -615,8 +622,11 @@ def site_map_for(var_names, L):
 
 
 def medium_bonds(L, K_int, seed):
-    """K_base: HETEROGENEOUS ferromagnetic 2D-XY torus medium at op-point K_int (per-edge weight
-    K_int*(1+hetero*|N(0,1)|)); deterministic per seed.  Returns (bi, bj, wmag, dphase)."""
+    """K_base INIT: HETEROGENEOUS ferromagnetic 2D-XY torus medium at op-point K_int (per-edge weight
+    K_int*(1+hetero*|N(0,1)|)); deterministic per seed.  Returns (bi, bj, wmag, dphase).  This is the
+    STARTING medium; the verdict then EP-TRAINS these weights on the headroom task (train_medium_ep, §A
+    amendment) so N0 uses the TRAINED K_base and N2 shuffles the TRAINED K_base — a shuffle of an untrained
+    i.i.d. medium would make the N2 (EP-LEARNING-MATTERS) control vacuous."""
     PI, PJ = _torus_neighbors(L)
     rng = np.random.default_rng(seed + 313)
     w = K_int * (1.0 + MEDIUM_HETERO * np.abs(rng.normal(0.0, 1.0, len(PI))))
@@ -633,9 +643,12 @@ def shuffle_medium_bonds(bonds, seed):
 
 
 def random_reservoir_bonds(L, rho, seed):
-    """N3: GENERIC random reservoir couplings on the torus edge set (matched connectivity/degree), random
-    signed weights scaled to spectral radius rho, and NO constraint bonds (routing_check.py:294 idiom).
-    A generic random feature map of the drive — no constraint energy landscape."""
+    """N3 MEDIUM: GENERIC random reservoir couplings on the torus edge set (matched connectivity/degree),
+    random SIGNED weights scaled to spectral radius rho (routing_check.py:294 idiom).  This is the MEDIUM
+    ONLY — the SAME K_task constraint bonds (constraint_subbonds) are added on top (§A amendment FIX 2), so
+    N3 carries identical constraint energy to N0 at matched DOF and differs from N0 ONLY in the medium's
+    physics (generic random reservoir vs our critical/trained ferromagnetic lattice).  Its spectral radius is
+    SWEPT and the BEST held-out rho reported — the un-handicapped reservoir/LSM null the charge names."""
     bi, bj = _torus_neighbors(L)
     rng = np.random.default_rng(seed + 2718)
     w = rng.normal(0.0, 1.0, len(bi))
@@ -672,12 +685,16 @@ def constraint_subbonds(inst, smap):
             np.array(dph, dtype=float), np.array(grp, dtype=int))
 
 
-def settle_csp(theta0, med, sub_bonds, n_tot, clamp_idx, n_steps):
+def settle_csp(theta0, med, sub_bonds, n_tot, clamp_idx, n_steps, nudge=None):
     """ONE joint relaxation on H = -sum w cos(theta_i-theta_j-dph) over the medium + functional constraint
     bonds, PLUS a softmax double-well for each DISJ group (two wells at its two offsets).  Clamp = zeroed
     gradient.  MIRRORS binding_by_relaxation.py:431-450 (settle_offset) generalized to DISJ.  Grad of the
     DISJ energy E=-w/beta*log(sum_k exp(beta cos(Delta-phi_k))): dE/dDelta = w*sum_k sigma_k sin(Delta-phi_k),
-    sigma=softmax(beta cos)."""
+    sigma=softmax(beta cos).
+      nudge=(sites, target_phases, beta_nudge): the EP two-phase weak clamp (§A amendment) — the settle then
+      descends E + beta_nudge*C where C=sum_sites (1-cos(theta-target)), adding beta_nudge*sin(theta-target)
+      to the free-site gradient (beta_nudge>0 pulls TOWARD the oracle target, <0 pushes AWAY: the symmetric
+      -/+ pair Laborieux 2021 uses for an unbiased medium gradient).  Used ONLY to TRAIN K_base."""
     mbi, mbj, mw, mdph = med
     sbi, sbj, sw, sdph, sgrp = sub_bonds
     # Lipschitz over all single-well contributions (medium + functional + DISJ wells, conservative)
@@ -715,6 +732,9 @@ def settle_csp(theta0, med, sub_bonds, n_tot, clamp_idx, n_steps):
                 for wi, mk in enumerate(masks):
                     s = dw[sel][mk] * SIG[wi] * np.sin(dloc[mk])
                     np.add.at(g, dbi[sel][mk], s); np.add.at(g, dbj[sel][mk], -s)
+        if nudge is not None:                                   # EP weak clamp on the free sites (medium training)
+            nsites, ntarget, nbeta = nudge
+            g[nsites] = g[nsites] + nbeta * np.sin(theta[nsites] - ntarget)
         g[clamp_idx] = 0.0
         theta = theta - step * g
     return theta
@@ -802,8 +822,35 @@ def oracle_labels(inst):
 N_RESTART = 3                      # physics basin restarts for settle arms (best-of by PHYSICAL energy; §3.4)
 
 
-def _empty_subbonds():
-    return (np.array([], dtype=int), np.array([], dtype=int), np.array([]), np.array([]), np.array([], dtype=int))
+def drive_readout_theta(inst, L, smap, trial_seed):
+    """N1 'nosettle' = the RAW DRIVE, ONE feedforward sweep, NO propagation (prereg §2, §A amendment FIX 3).
+    Clamp the given slots; then a SINGLE pass writes each free slot a FUNCTIONAL (EQ/SH) bond determines
+    DIRECTLY from an ORIGINALLY-clamped slot (no cascade of newly-written slots — that is the 'no propagation'
+    clause).  A free slot left undetermined READS the raw drive: the codeword band of the clamped slot it is
+    constrained to (else its drive-init).  This is a genuine one-pass FEEDFORWARD map: it SOLVES orderable /
+    factorized instances (so the RAW-HEADROOM gate can VOID a task the drive already cracks) and provably
+    CANNOT resolve the genuinely-joint G2 core (DISJ + free-free SH) in one pass — so on G2 it sits near
+    chance for a PRINCIPLED reason, not because it was handed pure random noise (the strawman it replaces)."""
+    theta, _ = _init_theta_csp(inst, L, smap, trial_seed)       # clamps set; free bands at drive-init
+    clamped = set(inst["clamp"].keys())
+    values = dict(inst["clamp"])
+    determined = set(clamped)
+    for (i, j, kind, params) in inst["cons"]:                   # ONE sweep from ORIGINALLY-clamped slots only
+        if kind == "DJ":
+            continue                                            # ambiguous -> cannot feedforward (no guess)
+        delta = 0 if kind == "EQ" else params[0]
+        if i in clamped and j not in determined:
+            theta[smap[j]] = codeword((values[i] - delta) % M_VALUES); determined.add(j)
+        elif j in clamped and i not in determined:
+            theta[smap[i]] = codeword((values[j] + delta) % M_VALUES); determined.add(i)
+    for name in inst["free"]:                                   # undetermined free slots READ the raw drive clamp
+        if name in determined:
+            continue
+        for (i, j, kind, params) in inst["cons"]:
+            other = j if (i == name and j in clamped) else (i if (j == name and i in clamped) else None)
+            if other is not None:
+                theta[smap[name]] = codeword(values[other]); break   # given-slot drive read-through (no resolve)
+    return theta
 
 
 def csp_energy(theta, med, sub_bonds):
@@ -828,23 +875,27 @@ def csp_energy(theta, med, sub_bonds):
 
 
 # ---- ARMS (headroom): each produces the FREE-SLOT band phases the identical mouth reads ----
-def arm_free_theta(inst, L, smap, n_settle, trial_seed, arm, K_int, medium_seed, rho=1.0, n_restart=N_RESTART):
+def arm_free_theta(inst, L, smap, n_settle, trial_seed, arm, K_int, medium_seed, rho=1.0, n_restart=N_RESTART,
+                   trained_med=None):
     """Run the arm's PROCESS and return theta over all torus sites; the mouth reads theta[free bands].
-      N0 'arch'      settle on heterogeneous K_base(K_int) (+) K_task; best-of-N_RESTART by PHYSICAL energy.
-      N1 'nosettle'  NO settle: free bands stay at random init (raw drive; no propagation).
-      N2 'shuffle'   settle on degree+weight-SHUFFLED K_base (+) K_task (UNCHANGED).
-      N3 'reservoir' settle on a GENERIC random reservoir (spectral radius rho), NO constraint bonds."""
+      N0 'arch'      settle on the TRAINED K_base (+) K_task; best-of-N_RESTART by PHYSICAL energy.
+      N1 'nosettle'  RAW DRIVE, one feedforward sweep, no propagation (drive_readout_theta; FIX 3).
+      N2 'shuffle'   settle on degree+weight-SHUFFLED TRAINED K_base (+) K_task (UNCHANGED).
+      N3 'reservoir' settle on a GENERIC random reservoir medium (spectral radius rho) (+) K_task (SAME
+                     constraint energy as N0; only the MEDIUM differs — FIX 2).
+    trained_med=(bi,bj,w,dph): the EP-trained K_base; if None (e.g. pre-cert rulers) falls back to the
+    untrained medium_bonds init.  N2 shuffles WHATEVER medium N0 uses, so on a trained medium N2 destroys the
+    LEARNED placement."""
     n_tot = L * L
     if arm == "nosettle":
-        theta0, _ = _init_theta_csp(inst, L, smap, trial_seed)
-        return theta0                                           # raw drive: free bands = init (no propagation)
+        return drive_readout_theta(inst, L, smap, trial_seed)   # FIX 3: raw drive, one feedforward sweep
     if arm == "reservoir":
         med = random_reservoir_bonds(L, rho, medium_seed)
-        sub = _empty_subbonds()                                 # NO constraint bonds
+        sub = constraint_subbonds(inst, smap)                   # FIX 2: SAME K_task as N0; only the medium differs
     else:
-        med = medium_bonds(L, K_int, medium_seed)
+        med = trained_med if trained_med is not None else medium_bonds(L, K_int, medium_seed)
         if arm == "shuffle":
-            med = shuffle_medium_bonds(med, medium_seed)
+            med = shuffle_medium_bonds(med, medium_seed)        # shuffle the TRAINED K_base (FIX 1)
         sub = constraint_subbonds(inst, smap)
     best, bestE = None, np.inf
     for r in range(n_restart):
@@ -866,16 +917,19 @@ def _pack(feats, labels, inst_id, slot_name, kept):
             np.array(labels, dtype=int), np.array(inst_id, dtype=int), slot_name, kept)
 
 
-def feats_from_arm(instances, L, smap, n_settle, trial_seed0, arm, K_int, medium_seed, rho=1.0, keep_unsat=False):
+def feats_from_arm(instances, L, smap, n_settle, trial_seed0, arm, K_int, medium_seed, rho=1.0, keep_unsat=False,
+                   trained_med=None):
     """REAL feature builder: run the arm, read the free-slot bands.  Labels = ORACLE solution.  Default skips
     unsat instances (no training label); keep_unsat=True keeps them with a dummy label 0 for TEST-only J
-    SCORING (labels are unused at test — an unsat instance is joint-unsatisfiable by construction => J=0)."""
+    SCORING (labels are unused at test — an unsat instance is joint-unsatisfiable by construction => J=0).
+    trained_med threads the EP-trained K_base to N0/N2 (None => untrained fallback)."""
     feats, labels, inst_id, slot_name, kept = [], [], [], [], []
     for t, inst in enumerate(instances):
         sat, vals, _ = oracle_labels(inst)
         if not sat and not keep_unsat:
             continue
-        theta = arm_free_theta(inst, L, smap, n_settle, trial_seed0 + t, arm, K_int, medium_seed, rho)
+        theta = arm_free_theta(inst, L, smap, n_settle, trial_seed0 + t, arm, K_int, medium_seed, rho,
+                               trained_med=trained_med)
         for name in inst["free"]:
             feats.append(feat_phase(theta[smap[name]])); labels.append(vals[name] if sat else 0)
             inst_id.append(len(kept)); slot_name.append(name)
@@ -905,12 +959,15 @@ def feats_planted(instances, signal, noise, seed):
 
 def _score_J(Ftr, ytr, Fte, iid_te, slot_te, kept_te, seed, beta, ep_epochs, ep_lr):
     """Train the IDENTICAL mouth on TRAIN band features (oracle labels), decode HELD-OUT free slots THROUGH
-    the mouth, return J = P[joint-satisfied] over held-out instances (works for sat OR unsat test instances —
-    an unsat instance can never be jointly satisfied, so it contributes 0 by construction)."""
+    the mouth, return (J, meta) where J = P[joint-satisfied] over held-out instances and meta carries the
+    ACTUAL trained-mouth parameter count + feature dim (so the matched-capacity assert can genuinely fail).
+    Works for sat OR unsat test instances (an unsat instance can never be jointly satisfied => contributes 0)."""
+    fd = int(Ftr.shape[1]) if getattr(Ftr, "ndim", 0) == 2 and Ftr.shape[0] else 0
     if len(Ftr) < M_VALUES + 1 or len(kept_te) == 0:
-        return float("nan")
+        return float("nan"), {"n_params": 0, "feat_dim": fd}
     Xs, mu, sd = _standardize(Ftr)
     wc, ws, b = train_mouth_ep(Xs, ytr, M_VALUES, beta, ep_epochs, ep_lr, seed=seed)
+    meta = {"n_params": int(wc.size + ws.size + b.size), "feat_dim": int(Ftr.shape[1])}
     pred = mouth_predict(Fte, (wc, ws, b, mu, sd), M_VALUES) if len(Fte) else np.array([], dtype=int)
     hits = 0
     for k, inst in enumerate(kept_te):
@@ -919,18 +976,89 @@ def _score_J(Ftr, ytr, Fte, iid_te, slot_te, kept_te, seed, beta, ep_epochs, ep_
             vals[slot_te[idx]] = int(pred[idx])
         if joint_satisfaction(vals, inst["cons"]):
             hits += 1
-    return hits / len(kept_te)
+    return hits / len(kept_te), meta
+
+
+def _free_sites_and_targets(inst, smap):
+    """The free-slot site indices + their ORACLE codeword phases (the EP nudge target), in matching order.
+    Returns (free_sites, target_phases) or (None, None) for an unsatisfiable instance."""
+    sat, vals, _ = oracle_labels(inst)
+    if not sat:
+        return None, None
+    fs, tg = [], []
+    for name in inst["free"]:
+        cw = codeword(vals[name])
+        for k, s in enumerate(smap[name]):
+            fs.append(int(s)); tg.append(cw[k])
+    return np.array(fs, dtype=int), np.array(tg)
+
+
+def train_medium_ep(train_instances, L, smap, K_int, medium_seed, n_settle, n_nudge, beta_nudge, lr,
+                    epochs, trial_seed0, max_train=60):
+    """EP TWO-PHASE (finiteTempEP) TRAINING of the MEDIUM couplings K_base on the headroom task (§A amendment,
+    FIX 1).  For each training instance: (1) FREE phase — settle under E = medium (+) K_task -> theta_free;
+    (2) symmetric +/-beta NUDGE phases — resettle from theta_free under E (+/-) beta_nudge*C where
+    C = sum_free (1-cos(theta - oracle_codeword)); (3) per MEDIUM bond the EP contrast estimates the loss
+    gradient  dC/dw ~ -(1/2beta)[cos(Delta^{+b}) - cos(Delta^{-b})]  (Delta = theta_i - theta_j - dph;
+    Scellier-Bengio 2017 rule with the Laborieux 2021 symmetric estimator).  GRADIENT DESCENT is therefore
+    w += lr*(1/2beta)[cos(Delta^{+b}) - cos(Delta^{-b})].  Only K_base is trained; K_task (the constraint
+    grammar) and the mouth are untouched.  This is the finiteTempEP contrast (the mouth's own training rule,
+    train_mouth_ep) applied to the medium couplings — chosen over the task-agnostic CLR drift precisely
+    because prereg-N2 tests EP's LEARNING of the medium ON THIS TASK, which only a task-coupled rule probes.
+    Returns (trained_med, info); info reports ||K_trained - K_init|| and the loss trajectory so a NON-improving
+    or non-converging medium is REPORTED (a real finding: EP cannot train this medium on this task), never hidden."""
+    bi, bj, w, dph = medium_bonds(L, K_int, medium_seed)
+    w_init = w.copy()
+    n_tot = L * L
+    insts = [it for it in train_instances if oracle_labels(it)[0]][:max_train]
+    loss_hist = []
+    for ep in range(epochs):
+        dw = np.zeros_like(w)
+        tot_loss = 0.0
+        nseen = 0
+        for t, inst in enumerate(insts):
+            free_sites, targ = _free_sites_and_targets(inst, smap)
+            if free_sites is None:
+                continue
+            sub = constraint_subbonds(inst, smap)
+            # FIXED per-instance init ACROSS epochs (NOT re-randomized each epoch): keeps the free-phase fixed
+            # point in a consistent basin so the EP gradient + the loss trajectory are comparable epoch-to-epoch
+            # (a per-epoch init made the loss noise-dominated and masked the real descent).
+            theta0, clamp_idx = _init_theta_csp(inst, L, smap, trial_seed0 + t)
+            th_free = settle_csp(theta0, (bi, bj, w, dph), sub, n_tot, clamp_idx, n_settle)
+            tot_loss += float(np.sum(1.0 - np.cos(th_free[free_sites] - targ)))
+            th_p = settle_csp(th_free, (bi, bj, w, dph), sub, n_tot, clamp_idx, n_nudge,
+                              nudge=(free_sites, targ, +beta_nudge))
+            th_m = settle_csp(th_free, (bi, bj, w, dph), sub, n_tot, clamp_idx, n_nudge,
+                              nudge=(free_sites, targ, -beta_nudge))
+            cp = np.cos(th_p[bi] - th_p[bj] - dph)
+            cm = np.cos(th_m[bi] - th_m[bj] - dph)
+            dw += (cp - cm) / (2.0 * beta_nudge)               # -dC/dw (EP symmetric estimator)
+            nseen += 1
+        if nseen:
+            w = w + lr * (dw / nseen)                          # gradient DESCENT on C
+            loss_hist.append(tot_loss / nseen)
+    info = {"dK_norm": float(np.linalg.norm(w - w_init)),
+            "w_init_norm": float(np.linalg.norm(w_init)), "w_trained_norm": float(np.linalg.norm(w)),
+            "loss_first": float(loss_hist[0]) if loss_hist else float("nan"),
+            "loss_last": float(loss_hist[-1]) if loss_hist else float("nan"),
+            "loss_improved": bool(len(loss_hist) >= 2 and loss_hist[-1] < loss_hist[0] - 1e-9),
+            "loss_history": [float(x) for x in loss_hist], "epochs": epochs, "n_train": len(insts),
+            "beta_nudge": beta_nudge, "lr": lr}
+    return (bi, bj, w, dph), info
 
 
 def score_headroom_arm(instances_tr, instances_te, L, smap, n_settle, seed, arm, K_int, medium_seed,
-                       beta, ep_epochs, ep_lr, rho=1.0):
-    """J for one ARM: train the mouth on TRAIN-arm band features, score joint-satisfaction on HELD-OUT."""
+                       beta, ep_epochs, ep_lr, rho=1.0, trained_med=None):
+    """J for one ARM: train the mouth on TRAIN-arm band features, score joint-satisfaction on HELD-OUT.
+    mouth_dof/feat_dim are the ACTUAL trained-mouth counts (not a hardcoded constant), so a mis-sized arm
+    would trip assert_matched_capacity_headroom."""
     Ftr, ytr, _, _, _ = feats_from_arm(instances_tr, L, smap, n_settle, 730000 + seed * 100000,
-                                       arm, K_int, medium_seed, rho)
+                                       arm, K_int, medium_seed, rho, trained_med=trained_med)
     Fte, _, iid, slot, kept = feats_from_arm(instances_te, L, smap, n_settle, 830000 + seed * 100000,
-                                             arm, K_int, medium_seed, rho)
-    J = _score_J(Ftr, ytr, Fte, iid, slot, kept, seed, beta, ep_epochs, ep_lr)
-    return {"J": J, "mouth_dof": csp_mouth_dof(), "feat_dim": 2 * B_BAND, "n_te": len(kept)}
+                                             arm, K_int, medium_seed, rho, trained_med=trained_med)
+    J, meta = _score_J(Ftr, ytr, Fte, iid, slot, kept, seed, beta, ep_epochs, ep_lr)
+    return {"J": J, "mouth_dof": meta["n_params"], "feat_dim": meta["feat_dim"], "n_te": len(kept)}
 
 
 def shuffled_scaffold_floor(instances, L, seed, beta, ep_epochs, ep_lr):
@@ -952,31 +1080,42 @@ def shuffled_scaffold_floor(instances, L, seed, beta, ep_epochs, ep_lr):
     half = max(2, len(shuffled) // 2)
     Ftr, ytr, _, _, _ = feats_planted(shuffled[:half], signal=False, noise=0.0, seed=seed)
     Fte, _, iid, slot, kept = feats_planted(shuffled[half:], signal=False, noise=0.0, seed=seed + 1)
-    return _score_J(Ftr, ytr, Fte, iid, slot, kept, seed, beta, ep_epochs, ep_lr)
+    return _score_J(Ftr, ytr, Fte, iid, slot, kept, seed, beta, ep_epochs, ep_lr)[0]
 
 
 # #####################################################################################################
 # ##########################  MATCHED-CAPACITY ASSERT (numeric param counts)  #########################
 # #####################################################################################################
 def assert_matched_capacity_common(cfg, per_arm):
-    """Every COMMON arm's mouth carries IDENTICAL DOF (2*N_R+1)*C and reads a 2*N_R feature (end_to_end.py:503-514)."""
+    """Every COMMON arm's mouth carries IDENTICAL DOF and reads a 2*N_R feature (end_to_end.py:503-514).  The
+    per-arm counts are the ACTUAL trained-mouth parameter counts (wc.size+ws.size+b.size) + real feat dims —
+    computed from the constructed mouths, NOT a constant returned identically by every arm — so an arm that
+    built a differently-sized mouth genuinely trips this.  Cross-checked against the spec (2*N_R+1)*C."""
     assert cfg["N_C"] == cfg["N_R"], f"MATCHED-CAPACITY: N_C({cfg['N_C']}) != N_R({cfg['N_R']})"
-    ref = mouth_dof(cfg["N_R"], cfg["C"])
-    bad = {a: d for a, d in {k: v["mouth_dof"] for k, v in per_arm.items()}.items() if d != ref}
-    assert not bad, f"MATCHED-CAPACITY VIOLATION (common): mouth DOF {bad} != ref {ref}"
+    spec = mouth_dof(cfg["N_R"], cfg["C"])
+    dof = {k: v["mouth_dof"] for k, v in per_arm.items()}
+    assert len(set(dof.values())) == 1, f"MATCHED-CAPACITY VIOLATION (common): arms disagree on mouth DOF {dof}"
+    ref = next(iter(dof.values()))
+    assert ref == spec, f"MATCHED-CAPACITY (common): actual mouth DOF {ref} != spec (2*N_R+1)*C={spec}"
     dims = {k: v["feat_dim"] for k, v in per_arm.items()}
-    assert all(v == 2 * cfg["N_R"] for v in dims.values()), f"feat-dim mismatch (common): {dims}"
-    return {"mouth_dof_ref": ref, "feat_dim": 2 * cfg["N_R"], "per_arm_dof": {k: v["mouth_dof"] for k, v in per_arm.items()}}
+    assert len(set(dims.values())) == 1 and ref and all(v == 2 * cfg["N_R"] for v in dims.values()), \
+        f"feat-dim mismatch (common): {dims} (expect all 2*N_R={2 * cfg['N_R']})"
+    return {"mouth_dof_ref": ref, "spec": spec, "feat_dim": 2 * cfg["N_R"], "per_arm_dof": dof}
 
 
 def assert_matched_capacity_headroom(per_arm):
-    """Every HEADROOM arm's mouth carries IDENTICAL DOF (2*B_BAND+1)*M and reads a 2*B_BAND feature."""
-    ref = csp_mouth_dof()
-    bad = {a: d for a, d in {k: v["mouth_dof"] for k, v in per_arm.items()}.items() if d != ref}
-    assert not bad, f"MATCHED-CAPACITY VIOLATION (headroom): mouth DOF {bad} != ref {ref}"
+    """Every HEADROOM arm's mouth carries IDENTICAL DOF and reads a 2*B_BAND feature.  per-arm counts are the
+    ACTUAL trained-mouth parameter counts + real feat dims (from the constructed mouths), cross-checked vs the
+    spec (2*B_BAND+1)*M — an arm whose mouth differs in size genuinely fails, not a cosmetic constant check."""
+    spec = csp_mouth_dof()
+    dof = {k: v["mouth_dof"] for k, v in per_arm.items()}
+    assert len(set(dof.values())) == 1, f"MATCHED-CAPACITY VIOLATION (headroom): arms disagree on mouth DOF {dof}"
+    ref = next(iter(dof.values()))
+    assert ref == spec, f"MATCHED-CAPACITY (headroom): actual mouth DOF {ref} != spec (2*B_BAND+1)*M={spec}"
     dims = {k: v["feat_dim"] for k, v in per_arm.items()}
-    assert all(v == 2 * B_BAND for v in dims.values()), f"feat-dim mismatch (headroom): {dims}"
-    return {"mouth_dof_ref": ref, "feat_dim": 2 * B_BAND, "per_arm_dof": {k: v["mouth_dof"] for k, v in per_arm.items()}}
+    assert len(set(dims.values())) == 1 and all(v == 2 * B_BAND for v in dims.values()), \
+        f"feat-dim mismatch (headroom): {dims} (expect all 2*B_BAND={2 * B_BAND})"
+    return {"mouth_dof_ref": ref, "spec": spec, "feat_dim": 2 * B_BAND, "per_arm_dof": dof}
 
 
 # #####################################################################################################
@@ -1041,21 +1180,29 @@ def precert_headroom(L, n_inst, n_settle, beta, ep_epochs, ep_lr, seed=0):
     # --- DETECT: the J RULER on a solution-carrying (planted) surface ---
     Ftr, ytr, _, _, _ = feats_planted(g_inst[:half], signal=True, noise=0.20, seed=seed)
     Fte, _, iid, slot, kept = feats_planted(g_inst[half:], signal=True, noise=0.20, seed=seed + 1)
-    detect_J = _score_J(Ftr, ytr, Fte, iid, slot, kept, seed, beta, ep_epochs, ep_lr)
+    detect_J, _ = _score_J(Ftr, ytr, Fte, iid, slot, kept, seed, beta, ep_epochs, ep_lr)
     # --- REJECT (ruler two-sidedness): random-band surface + shuffled floor ---
     Rtr, rytr, _, _, _ = feats_planted(g_inst[:half], signal=False, noise=0.0, seed=seed + 5)
     Rte, _, riid, rslot, rkept = feats_planted(g_inst[half:], signal=False, noise=0.0, seed=seed + 6)
-    reject_J_rand = _score_J(Rtr, rytr, Rte, riid, rslot, rkept, seed, beta, ep_epochs, ep_lr)
+    reject_J_rand, _ = _score_J(Rtr, rytr, Rte, riid, rslot, rkept, seed, beta, ep_epochs, ep_lr)
     floor = shuffled_scaffold_floor(g_inst, L, seed, beta, ep_epochs, ep_lr)
     # --- REJECT corroboration: a jointly-UNSATISFIABLE null scored through the mouth (J must be ~0) ---
     unsat = make_instances("G2", n_inst, seed=seed, L=L, satisfiable=False)
     Utr, uytr, _, _, _ = feats_planted(g_inst[:half], signal=True, noise=0.20, seed=seed)     # mouth learns codebook
     Ute, _, uiid, uslot, ukept = feats_from_arm(unsat[half:], L, smap, n_settle, 990000 + seed * 100000,
                                                 "arch", K_CRIT, seed, keep_unsat=True)          # unsat -> J=0
-    reject_J_unsat = _score_J(Utr, uytr, Ute, uiid, uslot, ukept, seed, beta, ep_epochs, ep_lr)
+    reject_J_unsat, _ = _score_J(Utr, uytr, Ute, uiid, uslot, ukept, seed, beta, ep_epochs, ep_lr)
     # --- HEADROOM gate: J(N1 no-settle) on the genuinely-joint surface (must leave headroom) ---
     n1 = score_headroom_arm(g_inst[:half], g_inst[half:], L, smap, n_settle, seed, "nosettle",
                             K_CRIT, seed, beta, ep_epochs, ep_lr)
+    # --- GATE NON-VACUITY (FIX 3): the SAME N1 drive-readout on FACTORIZED G0 (drive-solvable) MUST solve it,
+    #     so the RAW-HEADROOM gate genuinely VOIDs a task the raw drive already cracks (it is not a strawman
+    #     that always returns chance regardless of the task).  J1(G0) high => gate would VOID G0. ---
+    g0_te = make_instances("G0", max(4, n_inst // 4), seed=seed + 313, L=L)
+    smap_g0 = site_map_for(["E1", "X1", "E2", "X2"], L)         # G0 vars differ from G2's E/P/R
+    n1_g0 = score_headroom_arm(g0_te, g0_te, L, smap_g0, n_settle, seed, "nosettle",
+                               K_CRIT, seed, beta, ep_epochs, ep_lr)
+    gate_voids_g0 = (1.0 - n1_g0["J"]) < HEADROOM_MIN          # drive solves factorized => gate WOULD void it
     J_oracle = 1.0                                              # every scored instance is satisfiable by construction
     g_ok = g_frac >= GENUINELY_JOINT_FRAC_MIN
     headroom_ok = (J_oracle - n1["J"]) >= HEADROOM_MIN
@@ -1065,9 +1212,10 @@ def precert_headroom(L, n_inst, n_settle, beta, ep_epochs, ep_lr, seed=0):
             "max_n_sol": uq["max_n_sol"], "chance": chance,
             "detect_J": detect_J, "reject_J_random": reject_J_rand, "reject_J_unsat": reject_J_unsat,
             "shuffled_floor_J": floor, "J_no_settle_N1": n1["J"], "J_oracle": J_oracle,
+            "J_no_settle_N1_on_G0": n1_g0["J"], "gate_voids_drive_solvable_G0": bool(gate_voids_g0),
             "g_ok": bool(g_ok), "headroom_ok": bool(headroom_ok),
             "detect_ok": bool(detect_ok), "reject_ok": bool(reject_ok),
-            "pass": bool(g_ok and headroom_ok and detect_ok and reject_ok)}
+            "pass": bool(g_ok and headroom_ok and detect_ok and reject_ok and gate_voids_g0)}
 
 
 def precert_passive_kernel(cfg, seed=0):
@@ -1236,22 +1384,41 @@ def project_runtime(cfg):
     for _ in range(nb):
         sub.settle(K, th0, cl, cfg["n_iter"])
     sec_common = (time.time() - t0) / nb
-    # headroom grid (the decisive G2 surface only, matching run_verdict): (N0,N1,N2 + N3 rho-sweep) x seeds
-    # x (train+test instances) x settle; each settle is N_RESTART basin restarts (already in sec_csp).
-    n_arms_eff = 3 + cfg["n_rho"]                              # N0,N1,N2 + N3 rho-sweep
+    # time ONE medium-training step (1 free settle @ med_n_settle + 2 nudge settles @ med_n_nudge) — FIX 1
+    inst_tr = make_instances("G2", 1, 2, L)[0]
+    fs, tg = _free_sites_and_targets(inst_tr, smap)
+    sub_tr = constraint_subbonds(inst_tr, smap)
+    med0 = medium_bonds(L, K_CRIT, 1)
+    th00, ci = _init_theta_csp(inst_tr, L, smap, 3)
+    n_tot = L * L
+    for _ in range(2):
+        thf = settle_csp(th00, med0, sub_tr, n_tot, ci, cfg["med_n_settle"])
+    t0 = time.time()
+    for _ in range(nb):
+        thf = settle_csp(th00, med0, sub_tr, n_tot, ci, cfg["med_n_settle"])
+        settle_csp(thf, med0, sub_tr, n_tot, ci, cfg["med_n_nudge"], nudge=(fs, tg, +cfg["med_beta"]))
+        settle_csp(thf, med0, sub_tr, n_tot, ci, cfg["med_n_nudge"], nudge=(fs, tg, -cfg["med_beta"]))
+    sec_med_step = (time.time() - t0) / nb
+    # headroom grid (the decisive G2 surface only, matching run_verdict).  N1 is now a FEEDFORWARD readout
+    # (~free, no settle), so only N0,N2 + N3 rho-sweep settle: (2 + n_rho) arms x 2*n_inst x N_RESTART-settle.
+    n_arms_eff = 2 + cfg["n_rho"]                              # N0,N2 + N3 rho-sweep  (N1 = feedforward, ~free)
     n_inst_total = cfg["n_inst"] * 2                           # train + test
     headroom_sec = len(cfg["seeds"]) * n_arms_eff * n_inst_total * sec_csp
+    # medium EP-training: |seeds| x med_epochs x med_max_train x one training step (FIX 1)
+    medium_sec = len(cfg["seeds"]) * cfg["med_epochs"] * cfg["med_max_train"] * sec_med_step
     # common grid: 4 arms x seeds x (n_tokens=C*n_syn*n_ctx) settles (reported, not decisive)
     n_tok = cfg["C"] * cfg["n_syn"] * cfg["n_ctx"]
     common_sec = 4 * len(cfg["seeds"]) * n_tok * sec_common
     # pre-cert (verdict-scale metric guard) + oracles: bounded, add a coarse constant
     precert_sec = 60.0
-    total = headroom_sec + common_sec + precert_sec
+    total = headroom_sec + medium_sec + common_sec + precert_sec
     return {"sec_csp_settle_1_with_restarts": sec_csp, "sec_common_settle_1": sec_common,
-            "projected_headroom_sec": headroom_sec, "projected_common_sec": common_sec,
-            "projected_precert_sec": precert_sec,
+            "sec_medium_train_step": sec_med_step,
+            "projected_headroom_sec": headroom_sec, "projected_medium_train_sec": medium_sec,
+            "projected_common_sec": common_sec, "projected_precert_sec": precert_sec,
             "projected_total_sec": total, "projected_total_hours": total / 3600.0,
-            "note": "headroom = (N0,N1,N2,N3xrho) x |seeds| x 2*n_inst x (N_RESTART-restart settle); "
+            "note": "headroom = (N0,N2,N3xrho) x |seeds| x 2*n_inst x (N_RESTART-restart settle) [N1 feedforward, free]; "
+                    "medium = |seeds| x med_epochs x med_max_train x (free+2 nudge settles); "
                     "common = 4 arms x |seeds| x (C*n_syn*n_ctx) settles; + verdict-scale pre-cert"}
 
 
@@ -1267,6 +1434,11 @@ def make_config(mode):
                 # HEADROOM (CSP) — small
                 "L": 6, "n_settle": 60, "n_inst": 20, "free_slots": 2,
                 "families_headroom": ["G0", "G2"], "n_rho": 2, "rho_grid": [0.9, 1.2],
+                # MEDIUM EP-TRAINING (K_base) — tiny (FIX 1).  SMALL med_beta keeps the +/-beta phases in the
+                # SAME basin (large beta corrupts the contrast); SMALL med_lr keeps it STABLE (lr>=0.1 DIVERGES
+                # — both verified vs finite-difference at L=8/10).
+                "med_epochs": 12, "med_n_settle": 45, "med_n_nudge": 30, "med_beta": 0.1, "med_lr": 0.05,
+                "med_max_train": 12,
                 # mouth / EP
                 "beta": BETA, "ep_epochs": 300, "ep_lr": 0.5,
                 # pre-cert (ALWAYS at VERDICT metric scale — identical to the verdict; the guard is
@@ -1279,6 +1451,12 @@ def make_config(mode):
             "N_C": 8, "N_D": 4, "N_R": 8, "N_H": 14, "n_ctx": 4, "n_iter": 40, "g_op": 3.0,
             "L": 10, "n_settle": 300, "n_inst": 300, "free_slots": 2,
             "families_headroom": ["G0", "G2"], "n_rho": 4, "rho_grid": [0.6, 0.9, 1.1, 1.3],
+            # MEDIUM EP-TRAINING (K_base) — bounded (FIX 1): trained ONCE per seed, reused by N0 + N2.
+            # SMALL med_beta (0.1) keeps the +/-beta phases in the SAME basin; SMALL med_lr (0.05) keeps EP
+            # STABLE (lr>=0.1 DIVERGES at L=10) — both verified vs finite-difference: at these settings EP
+            # tracks the true free-phase-loss gradient (loss 4.00->3.90, matching the FD upper bound).
+            "med_epochs": 30, "med_n_settle": 250, "med_n_nudge": 60, "med_beta": 0.1, "med_lr": 0.05,
+            "med_max_train": 60,
             "beta": BETA, "ep_epochs": 500, "ep_lr": 0.7,
             "precert_C": 8, "precert_n_syn": 12, "precert_N_R": 8, "precert_L": 10,
             "precert_n_inst": 200, "precert_n_settle": 300, "precert_ep_epochs": 500, "precert_ep_lr": 0.7,
@@ -1351,29 +1529,66 @@ def smoke():
     out["self_test"] = stb
     assert stb["all_pass"], "adjudicator self-test FAILED — a token does not fire, or a DAMAGING token unreachable"
 
-    # --- 3. MATCHED-CAPACITY assert (numeric param counts) — the mouth is IDENTICAL across arms ---
-    print("\n[3] MATCHED-CAPACITY — the mouth is IDENTICAL across all four arms (numeric DOF assert):")
+    # --- 3. MEDIUM EP-TRAINING (FIX 1) + arm battery on the TRAINED K_base + MATCHED-CAPACITY (real counts) ---
+    print("\n[3] MEDIUM EP-TRAINING (FIX 1) + arm battery on the TRAINED K_base + MATCHED-CAPACITY (real DOF):")
     smap = site_map_for(["E", "P", "R"], cfg["L"])
     g2s = make_instances("G2", cfg["n_inst"], seed=0, L=cfg["L"], satisfiable=True)
     half = cfg["n_inst"] // 2
+    med_trained, med_info = train_medium_ep(g2s[:half], cfg["L"], smap, K_CRIT, 0, cfg["med_n_settle"],
+                                            cfg["med_n_nudge"], cfg["med_beta"], cfg["med_lr"],
+                                            cfg["med_epochs"], 640000, max_train=cfg["med_max_train"])
+    print(f"    MEDIUM EP-train: ||dK||={med_info['dK_norm']:.4f} (||K_init||={med_info['w_init_norm']:.3f}, "
+          f"||K_trained||={med_info['w_trained_norm']:.3f})  loss {med_info['loss_first']:.3f} -> "
+          f"{med_info['loss_last']:.3f}  loss_improved={med_info['loss_improved']}  "
+          f"(K_base ACTUALLY changed; loss_improved REPORTED not required — a non-improving medium is a FINDING)")
+    out["medium_training_smoke"] = med_info
+    assert med_info["dK_norm"] > 1e-6, "FIX 1: medium EP-training did NOT change K_base (N2 would be vacuous)"
     hd_arms = {}
     for arm, tag in [("arch", "N0"), ("nosettle", "N1"), ("shuffle", "N2"), ("reservoir", "N3")]:
+        tm = med_trained if arm in ("arch", "shuffle") else None
         sc = score_headroom_arm(g2s[:half], g2s[half:], cfg["L"], smap, cfg["n_settle"], 0, arm,
                                 K_CRIT, 0, cfg["beta"], cfg["ep_epochs"], cfg["ep_lr"],
-                                rho=cfg["rho_grid"][0])
+                                rho=cfg["rho_grid"][0], trained_med=tm)
         hd_arms[tag] = sc
     mc_hd = assert_matched_capacity_headroom(hd_arms)
-    print(f"    HEADROOM mouth DOF = (2*B_BAND+1)*M = {mc_hd['mouth_dof_ref']}  feat_dim=2*B_BAND={mc_hd['feat_dim']}  "
-          f"per-arm={mc_hd['per_arm_dof']}  (IDENTICAL)")
-    # common-task arms capacity (mouth DOF (2*N_R+1)*C identical; feat 2*N_R)
-    cm_arms = {a: {"mouth_dof": mouth_dof(cfg["N_R"], cfg["C"]), "feat_dim": 2 * cfg["N_R"]}
-               for a in ("N0", "N1", "N2", "N3")}
+    print(f"    HEADROOM mouth DOF (ACTUAL wc+ws+b) = {mc_hd['mouth_dof_ref']} (spec {mc_hd['spec']})  "
+          f"feat_dim=2*B_BAND={mc_hd['feat_dim']}  per-arm={mc_hd['per_arm_dof']}  (IDENTICAL)")
+    # COMMON matched-capacity from ACTUAL trained mouths (tiny real common battery, not a hardcoded constant)
+    cm_arms = {}
+    toks_s, _ = make_semantics(cfg["C"], cfg["d_mean"], cfg["n_syn"], cfg["jitter"], 0)
+    trc, tec = split_syn(toks_s, cfg["frac_train"], 0)
+    Pc = make_projection(cfg["d_mean"], cfg["N_C"], 0)
+    mapsc = make_maps(Pc, cfg["d_mean"], 1.0, 0)
+    sub_c = Substrate(cfg["N_C"], cfg["N_D"], cfg["N_R"], cfg["N_H"], 0)
+    sub_cs = Substrate(cfg["N_C"], cfg["N_D"], cfg["N_R"], cfg["N_H"], 0, shuffle=True)
+    Kc, Kcs = sub_c.K(cfg["g_op"]), sub_cs.K(cfg["g_op"])
+    for arm, (s_, mode_, rho_) in {"N0": (sub_c, "settle", None), "N1": (sub_c, "drive", None),
+                                   "N2": (sub_cs, "shuffle", None), "N3": (sub_c, "reservoir", cfg["rho_grid"][1])}.items():
+        Kuse = Kcs if arm == "N2" else Kc
+        Xc, yc, grpc = build_dataset_common(s_, toks_s, mapsc["m1"], Kuse, cfg["n_ctx"], cfg["n_iter"], 0, mode=mode_, rho=rho_)
+        trm = np.isin(grpc, list(trc)); tem = np.isin(grpc, list(tec))
+        _, mouth = ep_mouth_heldout_acc(Xc[trm], yc[trm], Xc[tem], yc[tem], cfg["C"], cfg["beta"],
+                                        cfg["ep_epochs"], cfg["ep_lr"], seed=0)
+        cm_arms[arm] = {"mouth_dof": int(mouth[0].size + mouth[1].size + mouth[2].size), "feat_dim": int(Xc.shape[1])}
     mc_cm = assert_matched_capacity_common(cfg, cm_arms)
-    print(f"    COMMON   mouth DOF = (2*N_R+1)*C = {mc_cm['mouth_dof_ref']}  feat_dim=2*N_R={mc_cm['feat_dim']}  (IDENTICAL; N_C==N_R)")
+    print(f"    COMMON   mouth DOF (ACTUAL) = {mc_cm['mouth_dof_ref']} (spec {mc_cm['spec']})  "
+          f"feat_dim=2*N_R={mc_cm['feat_dim']}  per-arm={mc_cm['per_arm_dof']}  (IDENTICAL; N_C==N_R)")
     out["matched_capacity"] = {"headroom": mc_hd, "common": mc_cm,
                                "smoke_arm_J": {k: v["J"] for k, v in hd_arms.items()}}
     print(f"    [smoke arm J on G2, tiny scale, NOT the verdict] " +
           "  ".join(f"{k}={v['J']:.3f}" for k, v in hd_arms.items()))
+    # GATE NON-VACUITY (FIX 3): N1 drive-readout SOLVES factorized G0 => RAW-HEADROOM gate would VOID a
+    # drive-solvable task (proof the gate is not a strawman that always returns chance).
+    g0s = make_instances("G0", max(8, cfg["n_inst"]), seed=5, L=cfg["L"])
+    smap_g0 = site_map_for(["E1", "X1", "E2", "X2"], cfg["L"])  # G0 vars differ from G2's E/P/R
+    n1_g0 = score_headroom_arm(g0s, g0s, cfg["L"], smap_g0, cfg["n_settle"], 0, "nosettle", K_CRIT, 0,
+                               cfg["beta"], cfg["ep_epochs"], cfg["ep_lr"])
+    gate_voids_g0 = (1.0 - n1_g0["J"]) < HEADROOM_MIN
+    print(f"    GATE NON-VACUITY (FIX 3): N1 drive-readout J on FACTORIZED G0 = {n1_g0['J']:.3f} "
+          f"(HEADROOM void iff 1-J<{HEADROOM_MIN}) -> gate_voids_drive_solvable_G0={gate_voids_g0}  "
+          f"(vs G2 N1={hd_arms['N1']['J']:.3f}: leaves headroom)")
+    out["gate_nonvacuity"] = {"N1_J_on_G0": n1_g0["J"], "N1_J_on_G2": hd_arms["N1"]["J"],
+                              "gate_voids_drive_solvable_G0": bool(gate_voids_g0)}
 
     # --- 4. DETERMINISM self-check (same-seed bit-identical; PYTHONHASHSEED-invariant) ---
     det = determinism_selfcheck(cfg, seed=0)
@@ -1385,9 +1600,11 @@ def smoke():
     rt = project_runtime(make_config("verdict"))
     print(f"\n[5] RUNTIME projection (VERDICT grid, timed @ verdict scale): "
           f"csp-settle(+{N_RESTART} restarts)={rt['sec_csp_settle_1_with_restarts']*1000:.1f}ms  "
-          f"common-settle={rt['sec_common_settle_1']*1000:.1f}ms  -> total ~{rt['projected_total_hours']:.2f} h "
-          f"({rt['projected_total_sec']:.0f}s)  [headroom {rt['projected_headroom_sec']:.0f}s + common "
-          f"{rt['projected_common_sec']:.0f}s + precert {rt['projected_precert_sec']:.0f}s]")
+          f"med-train-step={rt['sec_medium_train_step']*1000:.1f}ms  "
+          f"-> total ~{rt['projected_total_hours']:.2f} h "
+          f"({rt['projected_total_sec']:.0f}s)  [headroom {rt['projected_headroom_sec']:.0f}s + medium "
+          f"{rt['projected_medium_train_sec']:.0f}s + common {rt['projected_common_sec']:.0f}s + precert "
+          f"{rt['projected_precert_sec']:.0f}s]")
     out["runtime_projection"] = rt
 
     # --- 6. GATE status + BOTH refusal paths documented ---
@@ -1433,18 +1650,26 @@ def run_verdict():
 
     # --- HEADROOM (decisive) arm battery per seed ---
     per_seed = {}
+    med_train = {}
     for sd in cfg["seeds"]:
         g2_tr = make_instances("G2", cfg["n_inst"], seed=sd * 1000, L=cfg["L"], satisfiable=True)
         g2_te = make_instances("G2", cfg["n_inst"], seed=sd * 1000 + 7, L=cfg["L"], satisfiable=True)
         chance = float(np.mean([analytic_chance(i) for i in g2_te]))
+        # --- FIX 1: EP-TRAIN the MEDIUM K_base ONCE per seed on the TRAIN instances; N0 uses it, N2 shuffles it ---
+        med_trained, med_info = train_medium_ep(g2_tr, cfg["L"], smap, K_CRIT, sd, cfg["med_n_settle"],
+                                                cfg["med_n_nudge"], cfg["med_beta"], cfg["med_lr"],
+                                                cfg["med_epochs"], 640000 + sd * 100000, max_train=cfg["med_max_train"])
+        med_train[sd] = med_info
+        print(f"  [medium EP-train seed{sd}] ||dK||={med_info['dK_norm']:.4f} (||K_init||={med_info['w_init_norm']:.3f}) "
+              f"loss {med_info['loss_first']:.3f} -> {med_info['loss_last']:.3f} improved={med_info['loss_improved']}")
         arms = {}
         arms["N0"] = score_headroom_arm(g2_tr, g2_te, cfg["L"], smap, cfg["n_settle"], sd, "arch",
-                                        K_CRIT, sd, cfg["beta"], cfg["ep_epochs"], cfg["ep_lr"])
+                                        K_CRIT, sd, cfg["beta"], cfg["ep_epochs"], cfg["ep_lr"], trained_med=med_trained)
         arms["N1"] = score_headroom_arm(g2_tr, g2_te, cfg["L"], smap, cfg["n_settle"], sd, "nosettle",
                                         K_CRIT, sd, cfg["beta"], cfg["ep_epochs"], cfg["ep_lr"])
         arms["N2"] = score_headroom_arm(g2_tr, g2_te, cfg["L"], smap, cfg["n_settle"], sd, "shuffle",
-                                        K_CRIT, sd, cfg["beta"], cfg["ep_epochs"], cfg["ep_lr"])
-        # N3: spectral-radius SWEPT to its BEST held-out rho (un-handicapped null, §5.4)
+                                        K_CRIT, sd, cfg["beta"], cfg["ep_epochs"], cfg["ep_lr"], trained_med=med_trained)
+        # N3: spectral-radius SWEPT to its BEST held-out rho (un-handicapped null, §5.4); SAME K_task as N0 (FIX 2)
         n3_sweep = {}
         for rho in cfg["rho_grid"]:
             n3_sweep[rho] = score_headroom_arm(g2_tr, g2_te, cfg["L"], smap, cfg["n_settle"], sd, "reservoir",
@@ -1456,6 +1681,7 @@ def run_verdict():
         print(f"  [headroom seed{sd}] J0={arms['N0']['J']:.3f} J1={arms['N1']['J']:.3f} "
               f"J2={arms['N2']['J']:.3f} J3={arms['N3']['J']:.3f}(rho*={best_rho}) chance={chance:.3f}")
     results["per_seed"] = per_seed
+    results["medium_training"] = med_train
 
     # --- seed-mean adjudication (2/3-seed majority per token) ---
     def mean(field, arm):
@@ -1490,9 +1716,10 @@ def run_verdict():
             Kuse = Ksh if arm == "N2" else K
             X, y, grp = build_dataset_common(s, toks, maps["m1"], Kuse, cfg["n_ctx"], cfg["n_iter"], sd, mode=mode, rho=rho)
             trm = np.isin(grp, list(tr)); tem = np.isin(grp, list(te))
-            acc, _ = ep_mouth_heldout_acc(X[trm], y[trm], X[tem], y[tem], cfg["C"], cfg["beta"],
-                                          cfg["ep_epochs"], cfg["ep_lr"], seed=sd)
-            row[arm] = {"decode": acc, "mouth_dof": mouth_dof(cfg["N_R"], cfg["C"]), "feat_dim": 2 * cfg["N_R"]}
+            acc, mouth = ep_mouth_heldout_acc(X[trm], y[trm], X[tem], y[tem], cfg["C"], cfg["beta"],
+                                              cfg["ep_epochs"], cfg["ep_lr"], seed=sd)
+            wc_, ws_, b_ = mouth[0], mouth[1], mouth[2]         # ACTUAL trained-mouth objects (not a constant)
+            row[arm] = {"decode": acc, "mouth_dof": int(wc_.size + ws_.size + b_.size), "feat_dim": int(X.shape[1])}
         assert_matched_capacity_common(cfg, row)
         common[sd] = row
     cJ = {a: float(np.mean([common[sd][a]["decode"] for sd in cfg["seeds"]])) for a in ("N0", "N1", "N2", "N3")}

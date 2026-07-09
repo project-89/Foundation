@@ -37,8 +37,10 @@
       "reject_J_random": 0.03,
       "reject_J_unsat": 0.0,
       "shuffled_floor_J": 0.046875,
-      "J_no_settle_N1": 0.05,
+      "J_no_settle_N1": 0.1,
       "J_oracle": 1.0,
+      "J_no_settle_N1_on_G0": 1.0,
+      "gate_voids_drive_solvable_G0": true,
       "g_ok": true,
       "headroom_ok": true,
       "detect_ok": true,
@@ -150,9 +152,36 @@
     "all_six_reached": true,
     "three_damaging_reached": true
   },
+  "medium_training_smoke": {
+    "dK_norm": 0.10171171150853961,
+    "w_init_norm": 11.835123600892507,
+    "w_trained_norm": 11.819310664672223,
+    "loss_first": 4.144381180418041,
+    "loss_last": 4.1498197248211754,
+    "loss_improved": false,
+    "loss_history": [
+      4.144381180418041,
+      4.144981591955623,
+      4.1455504521339375,
+      4.146092490444433,
+      4.146611576556329,
+      4.147110920574387,
+      4.147593221060734,
+      4.148060776184226,
+      4.1485155683324235,
+      4.148959329282092,
+      4.149393590889003,
+      4.1498197248211754
+    ],
+    "epochs": 12,
+    "n_train": 10,
+    "beta_nudge": 0.1,
+    "lr": 0.05
+  },
   "matched_capacity": {
     "headroom": {
       "mouth_dof_ref": 35,
+      "spec": 35,
       "feat_dim": 6,
       "per_arm_dof": {
         "N0": 35,
@@ -163,6 +192,7 @@
     },
     "common": {
       "mouth_dof_ref": 36,
+      "spec": 36,
       "feat_dim": 8,
       "per_arm_dof": {
         "N0": 36,
@@ -172,11 +202,16 @@
       }
     },
     "smoke_arm_J": {
-      "N0": 0.1,
-      "N1": 0.0,
+      "N0": 0.2,
+      "N1": 0.1,
       "N2": 0.1,
-      "N3": 0.1
+      "N3": 0.5
     }
+  },
+  "gate_nonvacuity": {
+    "N1_J_on_G0": 1.0,
+    "N1_J_on_G2": 0.1,
+    "gate_voids_drive_solvable_G0": true
   },
   "determinism": {
     "run_a": [
@@ -192,20 +227,22 @@
     "identical": true
   },
   "runtime_projection": {
-    "sec_csp_settle_1_with_restarts": 0.04914480447769165,
-    "sec_common_settle_1": 0.0002900362014770508,
-    "projected_headroom_sec": 619.2245364189148,
-    "projected_common_sec": 1.33648681640625,
+    "sec_csp_settle_1_with_restarts": 0.049669504165649414,
+    "sec_common_settle_1": 0.00028324127197265625,
+    "sec_medium_train_step": 0.020604729652404785,
+    "projected_headroom_sec": 536.4306449890137,
+    "projected_medium_train_sec": 111.26554012298584,
+    "projected_common_sec": 1.30517578125,
     "projected_precert_sec": 60.0,
-    "projected_total_sec": 680.561023235321,
-    "projected_total_hours": 0.18904472867647806,
-    "note": "headroom = (N0,N1,N2,N3xrho) x |seeds| x 2*n_inst x (N_RESTART-restart settle); common = 4 arms x |seeds| x (C*n_syn*n_ctx) settles; + verdict-scale pre-cert"
+    "projected_total_sec": 709.0013608932495,
+    "projected_total_hours": 0.1969448224703471,
+    "note": "headroom = (N0,N2,N3xrho) x |seeds| x 2*n_inst x (N_RESTART-restart settle) [N1 feedforward, free]; medium = |seeds| x med_epochs x med_max_train x (free+2 nudge settles); common = 4 arms x |seeds| x (C*n_syn*n_ctx) settles; + verdict-scale pre-cert"
   },
   "prereg_gate": {
-    "committed": true,
-    "why": "committed",
+    "committed": false,
+    "why": "docs/PASSIVE_KERNEL_PREREG_2026-07-09.md has UNCOMMITTED changes (freeze it BEFORE launch)",
     "prereg": "docs/PASSIVE_KERNEL_PREREG_2026-07-09.md"
   },
-  "smoke_seconds": 6.0,
+  "smoke_seconds": 7.0,
   "smoke_pass": true
 }

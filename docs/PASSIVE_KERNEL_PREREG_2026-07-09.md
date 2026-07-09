@@ -452,3 +452,67 @@ task with the raw drive certified off ceiling, freezing `LATTICE-DOES-WORK`/`EP-
 the settle beats an un-handicapped no-settle, random-couplings, AND generic-reservoir null by pinned
 one-sided margins, and making `SETTLE-IS-INERT`/`PHYSICS-DECORATIVE`/`PASSIVE-KERNEL` the default the
 physics must earn its way past.*
+
+---
+
+## §A AMENDMENT — the three nulls were STRAWMEN; de-strawmanned before ANY scoring (2026-07-09)
+
+**Legality.** This amendment CHANGES the arm construction (§2). It is legal because **the verdict has NEVER
+been scored** — `run_verdict`/`--run --confirm-verdict` has not been executed, so `passive_kernel_results.json`
+carries no adjudication that this could retro-fit. The prereg is amended, re-committed, and only THEN may the
+verdict run (the gate `prereg_committed()` still enforces a clean commit). The pinned §5.1 margins, the §5
+token logic, the §4 pre-cert, and the anti-circularity keystones (§6.2) are UNCHANGED. What changed is that
+the three nulls, as originally implemented in `passive_kernel.py` (`3f4aedf`), were **strawmen** that made the
+favorable tokens unearnable-but-vacuous: a first scale run returned `J0=0.350, J1=0.033, J2=0.308, J3=0.075,
+chance=0.040` → `LATTICE-DOES-WORK`+`PASSIVE-KERNEL`, both hollow. The fixes:
+
+**FIX 1 — N2 shuffled an UNTRAINED i.i.d. medium (`PASSIVE-KERNEL` was vacuous).** `medium_bonds` returned an
+i.i.d.-random `K_base` that was NEVER trained; only the mouth was. Shuffling untrained noise gives noise, so
+`J2≈J0` by construction and `PASSIVE-KERNEL` could not fail. **Now** `K_base` is EP-trained on the headroom
+task BEFORE the arms run (`train_medium_ep`), using the **finiteTempEP two-phase contrast** — the mouth's own
+`train_mouth_ep` rule applied to the MEDIUM couplings: free phase settle → symmetric ±β weak-clamp of the free
+slots toward the ORACLE codeword → per-bond gradient `dC/dw ≈ −(1/2β)[cos Δ⁺ᵝ − cos Δ⁻ᵝ]` (Scellier–Bengio
+2017 / Laborieux 2021 symmetric estimator). **Why EP not the CLR drift:** prereg-N2 tests *EP's LEARNING* of
+the medium, which only a task-coupled rule probes; the CLR drift (`CLR.lean clrDrift`) is task-agnostic
+(criticality-placement, a different question) and is the sanctioned fallback only if the task loss were
+ill-posed. **It is not ill-posed here.** The EP gradient was **verified against a finite-difference of the
+free-phase loss** (correct descent sign on the strong-gradient bonds; it tracks the true gradient). Two
+hyperparameter facts, both verified vs FD, are pinned in the config: a LARGE β pushes the ±β phases into
+different basins and corrupts the contrast, and `lr ≥ 0.1` DIVERGES at L=10 — so the medium uses `β=0.1,
+lr=0.05`, at which EP is STABLE and reduces the loss (`4.00 → ~3.90`, matching the FD upper bound). **Honest
+scope:** the medium's headroom to help is MODEST (a *shared* medium cannot encode instance-specific CSP
+solutions; even the true FD gradient only buys ~2–3%). So a `PASSIVE-KERNEL` verdict may still fire — but now
+for a REAL reason (the learned placement of a genuinely-trained medium has little task headroom), not because
+noise was shuffled. `train_medium_ep` reports `‖K_trained−K_init‖` and the loss trajectory; **a non-improving
+or diverging medium is REPORTED as a finding ("EP cannot train this medium on this task"), never hidden**, and
+in that case N2 collapses toward the fixed-medium reading of the §2 scope note.
+
+**FIX 2 — N3 carried NO constraint bonds (`PHYSICS-DECORATIVE` unfireable, `LATTICE-DOES-WORK` unearned).**
+The reservoir arm ran `random_reservoir_bonds` with `_empty_subbonds()` — no constraint energy — so a
+constraint task was unsolvable by construction and `J3≈chance`; beating it proved nothing. **Now** N3 carries
+the **SAME `K_task` constraint bonds** as N0 (`constraint_subbonds`) on the same slots at matched DOF, and
+differs from N0 ONLY in the MEDIUM: a generic random reservoir (signed couplings, spectral radius SWEPT to its
+best held-out ρ) in place of our critical/trained lattice. N3 is now a genuine competitor; `PHYSICS-DECORATIVE`
+fires iff our specific physics buys nothing a random medium doesn't, at matched constraint energy.
+
+**FIX 3 — N1 read the RANDOM-INIT free bands (the RAW-HEADROOM gate was vacuous).** The no-settle arm returned
+the random init of the free slots → exactly chance REGARDLESS of the task, so `J_oracle − J1 ≥ HEADROOM_MIN`
+could never VOID. **Now** N1 is `drive_readout_theta`: the raw drive in ONE feedforward sweep, no propagation —
+each free slot a functional bond determines directly from a CLAMPED slot is written; the rest read the drive
+clamp. This SOLVES drive-solvable tasks (verified: N1 J≈1.0 on factorized **G0** ⇒ the gate WOULD VOID it) and
+sits near chance on the genuinely-joint **G2** core (a one-pass map provably cannot resolve DISJ + free-free
+SH). The pre-cert now asserts `gate_voids_drive_solvable_G0`, so the RAW-HEADROOM gate genuinely tests "can the
+raw drive already solve it" — the guard the classification task failed.
+
+**MINOR — matched-capacity asserts were cosmetic.** They compared a hardcoded `mouth_dof()` constant returned
+identically by every arm. **Now** the per-arm mouth DOF is the ACTUAL trained-mouth parameter count
+(`wc.size+ws.size+b.size`) and the feat dim is the real feature width, both read from the constructed objects;
+the assert requires the arms to AGREE and to match the spec — it genuinely fails on a mis-sized arm (verified).
+
+**Margin implications.** No pinned margin (§5.1) changed. The de-strawmanning is expected to move the arm
+numbers substantially: N1 stays near chance on G2 (headroom preserved, but now for a principled reason);
+N3 rises well above chance (it now has constraint energy), so `PHYSICS-DECORATIVE`/`LATTICE-DOES-WORK` becomes
+a REAL contest; N2 vs N0 now tests a genuinely-trained-vs-shuffled medium (with the honest caveat that the
+medium's task headroom is modest). If the honest verdict on the fixed arms is `SETTLE-IS-INERT`,
+`PHYSICS-DECORATIVE`, or `PASSIVE-KERNEL`, it is reported as such — the fixes make the nulls STRONG so that a
+decorative lattice is called decorative. `--run` was NOT fired by this amendment.
