@@ -1,0 +1,319 @@
+{
+  "config": {
+    "A": 2,
+    "D": 3,
+    "N_S": 6,
+    "N_R": 6,
+    "N_H": 16,
+    "gap": 2,
+    "beta": 0.1,
+    "settle_iter": 12,
+    "lr": 0.05,
+    "epochs": 25,
+    "bptt_lr": 0.03,
+    "bptt_epochs": 40,
+    "train_blocks": 60,
+    "probe_fit_blocks": 250,
+    "ho_blocks": 250,
+    "roll_len": 100,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "mlp_hidden": 24
+  },
+  "precert": {
+    "classifier": {
+      "planted_linear_acc": 0.9525,
+      "null_acc": 0.515,
+      "detect_ok": true,
+      "null_ok": true,
+      "pass": true
+    },
+    "nonlinearity": {
+      "xor_lin": 0.48,
+      "xor_mlp": 0.7975,
+      "delta_nl_on_XOR": 0.3175,
+      "lin_lin": 0.9475,
+      "lin_mlp": 0.92,
+      "delta_nl_on_LINEAR": -0.02749999999999997,
+      "detect_ok": true,
+      "null_ok": true,
+      "pass": true
+    },
+    "gauge": {
+      "rot_abs": 0.505,
+      "rot_gauge": 1.0,
+      "rot_tmpl_abs": 0.51,
+      "rot_tmpl_gaugeinv": 1.0,
+      "norot_abs": 1.0,
+      "norot_gauge": 1.0,
+      "detect_ok": true,
+      "null_ok": true,
+      "pass": true
+    },
+    "dprime": {
+      "planted_dprime": 3.9258367734777697,
+      "null_dprime": 0.30130203587592563,
+      "detect_ok": true,
+      "null_ok": true,
+      "pass": true
+    }
+  },
+  "seeds": [
+    {
+      "gap": 2,
+      "seed": 0,
+      "chance": 0.5,
+      "n_fit": 250,
+      "n_test": 250,
+      "deployed_emergent": 0.468,
+      "deployed_mlphead_linear": 0.736,
+      "my_emergent_reproduce": 0.468,
+      "P1_linear_vs_mlp": {
+        "emergent_fixed": 0.468,
+        "learned_linear": 0.72,
+        "nonlinear_mlp": 0.72,
+        "delta_nl": 0.0,
+        "lin_dof": 26,
+        "mlp_dof": 362
+      },
+      "P2_gauge": {
+        "abs_learned": 0.72,
+        "gauge_learned": 0.728,
+        "rel_learned": 0.752,
+        "template_absolute": 0.468,
+        "template_gauge_invariant": 0.476,
+        "psi_circular_variance": 0.058810693358157584,
+        "psi_alone_predicts_label": 0.532,
+        "gauge_lift_template": 0.007999999999999952,
+        "gauge_lift_learned": 0.008000000000000007
+      },
+      "P3_meanfield": {
+        "order_param_2feat": 0.584,
+        "per_site_linear": 0.72,
+        "topPC_ablation": {
+          "0": 0.72,
+          "1": 0.724,
+          "2": 0.724,
+          "3": 0.716,
+          "5": 0.724
+        },
+        "u_energy_in_lowvar_half": 0.021136230726568374
+      },
+      "P4_effdim": {
+        "acc_vs_nsites": {
+          "1": 0.516,
+          "2": 0.5,
+          "3": 0.544,
+          "4": 0.536,
+          "5": 0.74,
+          "6": 0.72
+        },
+        "participation_ratio": 3.538195335484803,
+        "feat_dim": 12
+      },
+      "P5_settle": {
+        "pre_settle_R_learned": 0.784,
+        "post_settle_R_learned": 0.72,
+        "dprime_pre_R": 0.6286810923253934,
+        "dprime_post_R": 0.46643851373307155,
+        "traj_acc_per_iter": {
+          "0": 0.784,
+          "1": 0.78,
+          "2": 0.788,
+          "3": 0.788,
+          "4": 0.776,
+          "5": 0.772,
+          "6": 0.748,
+          "7": 0.74,
+          "8": 0.736,
+          "9": 0.724,
+          "10": 0.72,
+          "11": 0.72,
+          "12": 0.72
+        },
+        "full_state_pre_learned": 0.984,
+        "full_state_post_learned": 0.984
+      }
+    },
+    {
+      "gap": 2,
+      "seed": 1,
+      "chance": 0.5,
+      "n_fit": 250,
+      "n_test": 250,
+      "deployed_emergent": 0.588,
+      "deployed_mlphead_linear": 0.428,
+      "my_emergent_reproduce": 0.588,
+      "P1_linear_vs_mlp": {
+        "emergent_fixed": 0.588,
+        "learned_linear": 0.644,
+        "nonlinear_mlp": 0.644,
+        "delta_nl": 0.0,
+        "lin_dof": 26,
+        "mlp_dof": 362
+      },
+      "P2_gauge": {
+        "abs_learned": 0.644,
+        "gauge_learned": 0.652,
+        "rel_learned": 0.608,
+        "template_absolute": 0.588,
+        "template_gauge_invariant": 0.476,
+        "psi_circular_variance": 0.2659572635481998,
+        "psi_alone_predicts_label": 0.508,
+        "gauge_lift_template": -0.11199999999999999,
+        "gauge_lift_learned": 0.008000000000000007
+      },
+      "P3_meanfield": {
+        "order_param_2feat": 0.46,
+        "per_site_linear": 0.644,
+        "topPC_ablation": {
+          "0": 0.644,
+          "1": 0.656,
+          "2": 0.66,
+          "3": 0.628,
+          "5": 0.628
+        },
+        "u_energy_in_lowvar_half": 0.006278805027460971
+      },
+      "P4_effdim": {
+        "acc_vs_nsites": {
+          "1": 0.48,
+          "2": 0.544,
+          "3": 0.568,
+          "4": 0.572,
+          "5": 0.664,
+          "6": 0.644
+        },
+        "participation_ratio": 2.4147669764900486,
+        "feat_dim": 12
+      },
+      "P5_settle": {
+        "pre_settle_R_learned": 0.656,
+        "post_settle_R_learned": 0.644,
+        "dprime_pre_R": 0.3405809385417622,
+        "dprime_post_R": 0.32825734354185715,
+        "traj_acc_per_iter": {
+          "0": 0.656,
+          "1": 0.664,
+          "2": 0.668,
+          "3": 0.68,
+          "4": 0.688,
+          "5": 0.684,
+          "6": 0.668,
+          "7": 0.656,
+          "8": 0.66,
+          "9": 0.66,
+          "10": 0.656,
+          "11": 0.652,
+          "12": 0.644
+        },
+        "full_state_pre_learned": 0.832,
+        "full_state_post_learned": 0.836
+      }
+    },
+    {
+      "gap": 2,
+      "seed": 2,
+      "chance": 0.5,
+      "n_fit": 250,
+      "n_test": 250,
+      "deployed_emergent": 0.548,
+      "deployed_mlphead_linear": 0.6,
+      "my_emergent_reproduce": 0.548,
+      "P1_linear_vs_mlp": {
+        "emergent_fixed": 0.548,
+        "learned_linear": 0.8,
+        "nonlinear_mlp": 0.768,
+        "delta_nl": -0.03200000000000003,
+        "lin_dof": 26,
+        "mlp_dof": 362
+      },
+      "P2_gauge": {
+        "abs_learned": 0.8,
+        "gauge_learned": 0.708,
+        "rel_learned": 0.596,
+        "template_absolute": 0.548,
+        "template_gauge_invariant": 0.532,
+        "psi_circular_variance": 0.06578214726903975,
+        "psi_alone_predicts_label": 0.604,
+        "gauge_lift_template": -0.016000000000000014,
+        "gauge_lift_learned": -0.09200000000000008
+      },
+      "P3_meanfield": {
+        "order_param_2feat": 0.608,
+        "per_site_linear": 0.8,
+        "topPC_ablation": {
+          "0": 0.8,
+          "1": 0.792,
+          "2": 0.78,
+          "3": 0.808,
+          "5": 0.812
+        },
+        "u_energy_in_lowvar_half": 0.01883347479754347
+      },
+      "P4_effdim": {
+        "acc_vs_nsites": {
+          "1": 0.48,
+          "2": 0.588,
+          "3": 0.66,
+          "4": 0.724,
+          "5": 0.804,
+          "6": 0.8
+        },
+        "participation_ratio": 2.7500448793642707,
+        "feat_dim": 12
+      },
+      "P5_settle": {
+        "pre_settle_R_learned": 0.744,
+        "post_settle_R_learned": 0.8,
+        "dprime_pre_R": 0.5053886191073931,
+        "dprime_post_R": 0.41390147970546026,
+        "traj_acc_per_iter": {
+          "0": 0.744,
+          "1": 0.716,
+          "2": 0.7,
+          "3": 0.704,
+          "4": 0.72,
+          "5": 0.732,
+          "6": 0.756,
+          "7": 0.772,
+          "8": 0.772,
+          "9": 0.788,
+          "10": 0.784,
+          "11": 0.792,
+          "12": 0.8
+        },
+        "full_state_pre_learned": 0.988,
+        "full_state_post_learned": 0.96
+      }
+    }
+  ],
+  "means": {
+    "deployed_emergent": 0.5346666666666667,
+    "deployed_mlphead_linear": 0.588,
+    "P1_emergent_fixed": 0.5346666666666667,
+    "P1_learned_linear": 0.7213333333333333,
+    "P1_nonlinear_mlp": 0.7106666666666666,
+    "P1_delta_nl": -0.010666666666666677,
+    "P2_abs": 0.7213333333333333,
+    "P2_gauge": 0.6960000000000001,
+    "P2_rel": 0.652,
+    "P2_template_absolute": 0.5346666666666667,
+    "P2_template_gauge_invariant": 0.49466666666666664,
+    "P2_gauge_lift_template": -0.040000000000000015,
+    "P2_psi_predicts_label": 0.548,
+    "P3_order_param": 0.5506666666666667,
+    "P3_per_site": 0.7213333333333333,
+    "P3_u_lowvar_energy": 0.015416170183857604,
+    "P4_PR": 2.9010023971130408,
+    "P5_pre_R": 0.7280000000000001,
+    "P5_post_R": 0.7213333333333333,
+    "P5_full_pre": 0.9346666666666666,
+    "P5_full_post": 0.9266666666666666,
+    "chance": 0.5
+  },
+  "runtime_seconds": 13.8
+}
