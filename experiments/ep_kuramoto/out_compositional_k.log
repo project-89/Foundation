@@ -1,0 +1,44 @@
+================================================================================================
+THE COMPOSITIONAL-K DOOR-STATUS CONTROL [VERDICT] — the frozen grid (two arms)
+================================================================================================
+
+[A0] ANTI-CHEAT BATTERY (oracles at chance AND memory-only fails) — HARD GATE
+    oracles: last=0.000 first=0.000 freq=0.120 prior=0.120 (chance=0.125, tol=0.03) -> AT CHANCE
+    memory-only: ESN+ridge=0.139 EWMA+ridge=0.128 (ceil=0.225) -> FAILS (good)
+  [A0] => PASS (verdict may proceed)
+
+[AS] ANTI-SMUGGLING BATTERY (the K knows VOCABULARY, never a per-context binding):
+    A-ii  binding-invariant (byte-identical W across disjoint corpora) : True (corpora differ: True)
+    ΔK nonzero (max|ΔK|=0.300)                          : True
+    A-iii key band f(PHI_KEY) only (val-perm leaves key band fixed)     : True
+    A-iii val band f(PHI_VAL) only (key-perm leaves val band fixed)     : True
+    A-iv  fake-binding null (2 different key->value tables => same W)    : True
+  [AS] => PASS
+
+[arm] generic-K baseline:
+    [gen] seed101 disordered : ROUT EP=0.152 ridge=0.151 | MEM EP=0.149
+    [gen] seed101 critical   : ROUT EP=0.155 ridge=0.142 | MEM EP=0.133
+    [gen] seed101 ordered    : ROUT EP=0.138 ridge=0.149 | MEM EP=0.141
+    [gen] seed102 disordered : ROUT EP=0.141 ridge=0.149 | MEM EP=0.130
+    [gen] seed102 critical   : ROUT EP=0.139 ridge=0.147 | MEM EP=0.135
+    [gen] seed102 ordered    : ROUT EP=0.150 ridge=0.144 | MEM EP=0.128
+    [gen] seed103 disordered : ROUT EP=0.152 ridge=0.153 | MEM EP=0.141
+    [gen] seed103 critical   : ROUT EP=0.138 ridge=0.137 | MEM EP=0.130
+    [gen] seed103 ordered    : ROUT EP=0.145 ridge=0.136 | MEM EP=0.131
+
+[arm] compositional-K:
+    [comp] seed101 disordered : ROUT EP=0.145 ridge=0.155 | MEM EP=0.147
+    [comp] seed101 critical   : ROUT EP=0.145 ridge=0.141 | MEM EP=0.133
+    [comp] seed101 ordered    : ROUT EP=0.143 ridge=0.136 | MEM EP=0.139
+    [comp] seed102 disordered : ROUT EP=0.134 ridge=0.162 | MEM EP=0.124
+    [comp] seed102 critical   : ROUT EP=0.134 ridge=0.146 | MEM EP=0.141
+    [comp] seed102 ordered    : ROUT EP=0.134 ridge=0.146 | MEM EP=0.118
+    [comp] seed103 disordered : ROUT EP=0.144 ridge=0.146 | MEM EP=0.132
+    [comp] seed103 critical   : ROUT EP=0.132 ridge=0.145 | MEM EP=0.124
+    [comp] seed103 ordered    : ROUT EP=0.128 ridge=0.148 | MEM EP=0.124
+
+================================================================================================
+FROZEN DOOR-STATUS VERDICT  —  DOOR-STAYS-CLOSED  (compositional crit at chance (0.137); base=ROUTING-FAILS)
+  generic-K     : inner=ROUTING-FAILS  crit_ep=0.144
+  compositional : inner=ROUTING-FAILS  crit_ep=0.137
+================================================================================================

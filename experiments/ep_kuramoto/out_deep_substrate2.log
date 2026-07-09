@@ -1,0 +1,19 @@
+====================================================================================================
+THE DEEP-SUBSTRATE TEST [VERDICT] — the frozen grid (this IS the pre-registered run)
+====================================================================================================
+    A0: N=9216 deg={4: 9216} mean(K)=0.900000000 (matched=True) realized_NPD=1 (target 1, match=True) [gap-corrob=1] H=8.9854 eigvec={}
+    A1: N=9216 deg={4: 9216} mean(K)=0.900000000 (matched=True) realized_NPD=2 (target 2, match=True) [gap-corrob=1] H=8.9794 eigvec={'tier1_4block_acc': 1.0, 'tau_rec': 0.85}
+    A2: N=9216 deg={4: 9216} mean(K)=0.900000000 (matched=True) realized_NPD=3 (target 3, match=True) [gap-corrob=1] H=8.9747 eigvec={'tier1_4super_acc': 1.0, 'tier2_16sub_acc': 0.904, 'tau_rec': 0.85}
+
+[A0] ANTI-CHEAT BATTERY (oracles at chance AND memory-only fails) — HARD GATE
+    oracles: last=0.000 first=0.000 freq=0.120 prior=0.120 (chance=0.125, tol=0.03) -> AT CHANCE
+    memory-only: ESN+ridge=0.139 EWMA+ridge=0.128 (ceil=0.225) -> FAILS (good)
+  [A0] => PASS (verdict may proceed)
+    G-OP: r_by_arm={A0:0.065, A1:0.108, A2:0.047}} max|dr|=0.061 (guard 0.05) -> CONFOUNDED: matched-r mandatory
+    G-OP: r_by_arm={A0:0.040, A1:0.059, A2:0.076}} max|dr|=0.036 (guard 0.05) -> fixed-beta fair
+    G-OP: r_by_arm={A0:0.105, A1:0.021, A2:0.100}} max|dr|=0.084 (guard 0.05) -> CONFOUNDED: matched-r mandatory
+
+====================================================================================================
+H-MEM   VERDICT: DEPTH-NEUTRAL  (tau ladder [2.44, 3.09, 2.78], ratio A2/A0=1.14, shapes ['AMBIGUOUS(slope-drifts(0.66),pow-r2=0.949)', 'AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.7),slope-drifts(0.75),pow-r2=0.945)', 'AMBIGUOUS(unclassified)'], bands [3, 3, 2])
+H-ROUTE VERDICT: DEPTH-IRRELEVANT-TO-ROUTING  (d' ladder [1.05, 0.98, 0.79], delta A2-A0=-0.26)
+====================================================================================================

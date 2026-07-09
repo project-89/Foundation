@@ -1,0 +1,127 @@
+{
+  "mode": "verdict",
+  "frozen_constants": {
+    "KPOS_AMP": 0.15,
+    "KWORD_AMP": 0.3,
+    "GEOM_SEED": 8908,
+    "ABOVE_CHANCE": 0.1,
+    "MEM_MATCHED_MARGIN": 0.225,
+    "L_INT_VERDICT": 10,
+    "N_SETTLE_VERDICT": 60,
+    "N_TRAIN_VERDICT": 4000,
+    "N_HO_VERDICT": 2000,
+    "EP_EPOCHS_VERDICT": 20,
+    "SEEDS_VERDICT": [
+      101,
+      102,
+      103
+    ],
+    "chance": 0.125,
+    "K_DIS": 0.3,
+    "K_CRIT": 0.9,
+    "K_ORD": 3.0,
+    "TASK_TRAIN_SEED": 88001,
+    "TASK_HO_SEED": 88002
+  },
+  "anticheat_A0": {
+    "oracles": {
+      "last_value": 0.0,
+      "first_value": 0.0,
+      "most_frequent_value": 0.12,
+      "global_prior": 0.12,
+      "chance": 0.125,
+      "n": 4000
+    },
+    "oracle_at_chance": true,
+    "memory_only": {
+      "acc_esn_ridge": 0.13875,
+      "acc_ewma_ridge_best": 0.1275,
+      "esn_rho": 0.9,
+      "esn_units": 200
+    },
+    "memory_only_fails": true,
+    "mem_fail_ceil": 0.225,
+    "passed": true
+  },
+  "anti_smuggling": {
+    "A_ii_binding_invariant": true,
+    "corpora_actually_disjoint": true,
+    "delta_nonzero": true,
+    "delta_max_abs": 0.2998898852386806,
+    "A_iii_key_indep_of_val": true,
+    "A_iii_val_indep_of_key": true,
+    "A_iv_fake_binding_null": true,
+    "passed": true
+  },
+  "generic_dissociation": {
+    "DISSOCIATION_VERDICT": "ROUTING-FAILS",
+    "base_routing_token": "ROUTING-FAILS",
+    "interaction_ROUTING": 0.003333333333333327,
+    "interaction_clears_margin": false,
+    "mem_matched_margin": 0.225,
+    "adv_routing_crit_minus_offcrit": -0.004500000000000004,
+    "adv_memory_crit_minus_offcrit": -0.007833333333333331,
+    "routing_task": {
+      "crit_ep": 0.144,
+      "ord_ep": 0.1443333333333333,
+      "dis_ep": 0.1485
+    },
+    "memory_task": {
+      "crit_ep": 0.13216666666666668,
+      "ord_ep": 0.13283333333333333,
+      "dis_ep": 0.14
+    },
+    "acc_attention": 1.0,
+    "acc_memory_only": 0.1445,
+    "chance": 0.125,
+    "range_decay_at_crit": -0.029700403989846635,
+    "leave_one_out": [
+      "ROUTING-FAILS",
+      "ROUTING-FAILS",
+      "ROUTING-FAILS"
+    ]
+  },
+  "compositional_dissociation": {
+    "DISSOCIATION_VERDICT": "ROUTING-FAILS",
+    "base_routing_token": "ROUTING-FAILS",
+    "interaction_ROUTING": -0.0025000000000000022,
+    "interaction_clears_margin": false,
+    "mem_matched_margin": 0.225,
+    "adv_routing_crit_minus_offcrit": -0.0040000000000000036,
+    "adv_memory_crit_minus_offcrit": -0.0015000000000000013,
+    "routing_task": {
+      "crit_ep": 0.137,
+      "ord_ep": 0.13483333333333333,
+      "dis_ep": 0.14100000000000001
+    },
+    "memory_task": {
+      "crit_ep": 0.13283333333333333,
+      "ord_ep": 0.127,
+      "dis_ep": 0.13433333333333333
+    },
+    "acc_attention": 1.0,
+    "acc_memory_only": 0.1445,
+    "chance": 0.125,
+    "range_decay_at_crit": -0.005002204664354748,
+    "leave_one_out": [
+      "ROUTING-FAILS",
+      "ROUTING-FAILS",
+      "ROUTING-FAILS"
+    ]
+  },
+  "DOOR_STATUS": {
+    "DOOR_STATUS": "DOOR-STAYS-CLOSED",
+    "reason": "compositional crit at chance (0.137); base=ROUTING-FAILS",
+    "generic_reproduces_ROUTING_FAILS": true,
+    "generic_base_token": "ROUTING-FAILS",
+    "generic_crit_ep": 0.144,
+    "compositional_inner_token": "ROUTING-FAILS",
+    "compositional_base_token": "ROUTING-FAILS",
+    "compositional_crit_ep": 0.137,
+    "compositional_above_chance": false,
+    "anti_smuggling_ok": true,
+    "chance": 0.125,
+    "above_chance_margin": 0.1
+  },
+  "runtime_seconds": 18454.9
+}
