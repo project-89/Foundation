@@ -1,240 +1,302 @@
-# AGENT.md — Onboarding for the Coherence-First Foundation
+# AGENT.md — Operating Protocol for the Coherence-First Foundation
 
-*If you are an AI agent (or human) starting work in this repository, read this first, in full.
-It is short on purpose. It does not try to load the whole program into you — that is impossible
-and it is the wrong instinct. It gives you the **spine**, a **methodology to surface the rest on
-demand**, and the **discipline** that keeps this work honest. The discipline section is not
-boilerplate: it encodes failures that have actually happened here, including in the session that
-wrote this file.*
+*If you are an agent (or human) starting work here, read this first, in full. It is a **checklist**,
+not an essay. It encodes failures that actually happened in this repo — including nine corrections in
+a single day (2026-07-09), six of them the orchestrator's. The discipline is scar tissue. Follow it.*
 
-> **→ Before you start, read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md).**
-> It is the distilled *judgment* from the arc that got this program to backprop-free-learning-is-real:
-> the recurring traps (same-value/wrong-object ×7; pre-doomed rigs in both polarities), the synthesis
-> insights that live nowhere else (the medium is memory not a wire; learning-is-equilibrium /
-> computing-is-flow; the z=4 constraint-boundary reframe; 2/π→d=3), the prioritized roadmap, and how
-> to work with Michael. The facts are in `git log` + `STATE.md`; that letter is the part that doesn't
-> survive a context window.
+> **→ Then read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)** — the
+> distilled *judgment* (recurring traps, synthesis insights, roadmap, how to work with Michael). The
+> facts live in `git log` + `STATE.md`; that letter is the part that does not survive a context window.
 
 ---
 
-## 0. The one thing to understand first
+## §0. THE PRIME DIRECTIVE — SYMMETRIC SELECTION BUDGET
 
-The program is **large** (~200 "LT" theorems, hundreds of papers, 5+ years) and **drift-prone**
-(thousands of agent-edits have repeatedly made documents claim more than the math supports). You
-will be tempted to either (a) try to read everything — you can't — or (b) trust the summaries and
-your own memory — you mustn't. This repo exists to make a third way possible:
+**In any comparison, either BOTH arms get their hyperparameters / operating point swept on held-out
+data, or NEITHER does.**
 
-> **Load the spine. Surface specifics on demand. Verify before you assert. Let the compiler, not
-> your memory, be the source of truth.**
+- Never let one arm tune on the score it is graded on.
+- Never pin an arm at a constant imported from a different rig.
+- State the **selection budget of every arm in the prereg, before the run** — how each arm's operating
+  point was chosen, and on what data.
 
-The deepest recurring failure mode in this program is **drift-by-optimism**: an agent writes a
-plausible claim, attributes it to a paper or a number it did not actually check, and because the
-claim is *roughly right*, it survives casual review and propagates. This has happened with a
-constant (`R₀=0.2975` vs the true `0.3032`), a "PROVED" label on a HYPOTHESIS, and — repeatedly,
-within a single session — fabricated file citations inside the rigor document itself. **The
-machine being built here (Lean + generated registry + `#print axioms` gate) exists precisely to
-make this class of error a compile failure instead of a thing a human has to notice.** Until that
-machine is complete, *you* are the gate. Act like it.
+**Why this is Directive #0 (verified on disk today):**
+- `experiments/ep_kuramoto/passive_kernel.py:1677` — `best_rho = max(n3_sweep, key … "J")`, then `:1678`
+  `arms["N3"] = n3_sweep[best_rho]`. The competitor arm **selected its spectral radius by maximizing
+  the score it was graded on** — no held-out selection. (ERRATA §E8 cites the print at `:1682`; the
+  mechanism is `:1677–1682`.)
+- `passive_kernel.py:477` — `K_CRIT = 0.90  # critical medium op-point (routing_check.py:83 K_CRIT)`.
+  Our arm was **pinned at a constant calibrated for a different substrate** (routing_check's 2D-XY
+  torus edge). **N0 was never at criticality.**
+- `binding_by_relaxation.py` has exactly TWO arm functions — `arm_joint_relax` (:479), `arm_sequential`
+  (:487) — and a *task-instance shuffle*, but **NO random-medium null, ever** (grep = 0). The program's
+  ONLY positive has never faced the control that inverted the passive-kernel verdict.
 
----
+**THE SYMMETRY (the finding that matters most): the same flaw manufactured the strongest positive AND
+the strongest negative. The bias has no direction — it points wherever the asymmetry points.** We were
+not fooling ourselves optimistically; we were fooling ourselves in whichever direction the controls
+happened to be uneven. Both today's celebration and today's despair were premature.
 
-## 0.5 The mission: re-derive the program from the primitives — rigorously, one claim at a time, closing the gaps
-
-The point of this program is **rigorous re-derivation — not *mere* consolidation.** We are
-restarting the program with enough rigor that the **full chain from the primitives actually
-exists**, closing the gaps in the derivation rather than only cataloguing them. The honest
-migration of the parent corpus is the **method, not the ceiling**: it exposes — unforgeably —
-exactly which links are real and which are broken, the precondition for actually *closing* the
-broken ones (what five years of unenforced generative work never had). The parent corpus (~200 LT
-theorems plus a vast unnumbered hinterland of papers, scripts, and journals) is brilliant but
-partly unreliable — five years of fast generative work with nothing forcing the bookkeeping
-honest. The Foundation's job is to **walk that corpus into `foundation/`, one claim at a time, at
-the highest rigor each claim admits** — and, in doing so, to *show the whole structure emerges
-logically from a handful of primitives.* Those primitives are an **oscillator** (carrying a phase
-and an amplitude) and a **coupling**; everything downstream is meant to be *derived*, not assumed:
-
-- the **CLR in all its variants** — the **Shannon/bulk CLR** (the working root canon, the version
-  that actually holds up) and the **gauge-dressed SO(3)/SU(2) CLR** (the frame-sector extension) —
-- **coherence capital** $C = I_\varphi\cdot\rho$ (LT-01), the quantity the CLR ascends,
-- the **diamond-lattice geometry itself** — *not posited but crystallizing* as self-interference
-  walks the dimensional ladder (current honest status: z=4 is **soft-selected / emergence-pending**,
-  §5/§9 of the spine — the migration must say so, not overclaim it),
-- and the constants (α, R₀, …) as fingerprints of the crystallization steps.
-
-You migrate with the **four modes** (METHODOLOGY §2): **Lean where the claim is provable — the goal
-is as much Lean as possible** — a **standalone script/cert** where it is numeric or empirical, and
-an honest **`imported` / `refuted` / `frontier`** label where it is none of those. A claim enters
-the Foundation only when re-verified at its mode and migrated at its *honest* status — usually a
-downgrade from what the source paper claimed. **The ledger is the backlog; you empty it by
-migrating, bottom-up from the primitives.** The errata pass and the migration are two halves of one
-job: stop the drift, then build the honest, machine-checked derivation chain upward — and where the
-chain has a genuine gap (a `frontier` node such as z=4 emergence or K_BKT pinning), the job is to
-**close it by derivation**, not to leave it labelled. The label is the honest name for unfinished
-work, never permission to stop.
+**The falsifier is specified:** re-run passive-kernel with **both** N0's medium coupling **and** N3's ρ
+swept on a **nested-CV grid at matched selection budget**. If the structured lattice still loses across
+seeds → REAL physics finding. If they tie → artifact confirmed. (ERRATA §E10; SWEEP §2, §6.)
 
 ---
 
-## 1. Load order (do this, in order, every session)
+## §0.1 THE ANTI-PATTERN CATALOGUE — each with its canonical example and its detector
 
-1. **`STATE.md`** — the live tracker. Current focus, last verified state, **ranked next actions**,
-   open frontiers, errata-to-propagate, recent decisions. Updated in place every session; *this is
-   the handoff* — there is no separate session/global handoff to load. Start here. **Its
-   "⇄ SESSION PROTOCOL" block at the very top is mandatory: read it on start, and run its ON-CLOSE
-   checklist (update STATE in place + commit) before you stop — nothing else keeps STATE current
-   until CI lands.**
-2. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine. Two primitives (oscillator,
-   coupling), the generator (self-interference), the substrate axioms, the one proven law
-   (coherence ascent → PLMs), the escalation grid, the **constant-to-rung map**, the **epistemic
-   ledger** (what is proven / empirical / imported / refuted / frontier), and the open keystones.
-   This is the whole theory's skeleton in one file. *If you read only one theory file, read this.*
-3. **`VISION.md`** — what the program is for and what "done" means (the dream + the honest gap).
-   Read once to load the endeavour; you don't need it every session.
-4. **`docs/METHODOLOGY.md`** — how the program proceeds: the core loop, the four validation modes,
-   the discipline, ledger-as-backlog. Read once; it is the operating manual.
-5. **`ARCHITECTURE.md`** — how the repo enforces honesty (the anti-drift invariant: Lean is the
-   single source of truth; the registry is generated; `proven` is kernel-certified).
-6. **`SCAFFOLD_STATUS.md`** — the honest, compiler-confirmed state of the build (what actually
-   compiles vs what is written-but-unverified). Trust this over any prose that sounds finished.
-7. **`generated/registry.yaml`** — the node ledger, now **auto-generated** by `gen_views` from the
-   Lean build (regenerate with `lake env lean --run Tools/GenViews.lean`; it also runs the axiom
-   gate). Authoritative: a `proven` node here has a kernel-certified clean basis.
-8. **Only then**, surface the specific prior work your task needs (see §2) — start from the index
-   docs below, not a blank grep. Do **not** pre-load the 200 LT papers.
+- **same-value / wrong-object** (bitten ≥9 times). *Example:* `2/π` bare-vs-renorm-jump; codim-2-vs-d−1;
+  `K_CRIT` label imported from a different substrate. *Detector:* before importing ANY number/word, ask
+  **which object** — bare/renorm · form/instance · static/dynamic · model-scope. Every catch went deeper.
+- **smuggling** (a derived value hidden inside a hypothesis binder). *Example:* the NK-jump conditional —
+  the guard is that **no hypothesis may contain `2/π` or `1/4`** (registry:629, grep-asserted). *Detector:*
+  grep the hypotheses of any conditional for the target value; if it's in the premises, the theorem is circular.
+- **passing-by-refusing** (an agent changes the instrument until the gate passes). *Example:* the rolling-EP
+  fix agent **declined** to force a pass and reported VEHICLE-INFEASIBLE instead (verdict path byte-identical
+  `e9b33aa`→`043ad39`) — the *correct* behavior. *Detector:* any metric swap **after** a gate fires must be
+  adjudicated by an agent that did NOT author the rig, and the abort log must be committed as evidence.
+- **metric-shape error** (wrong functional form of the ruler). *Example:* the readout ceiling measured on
+  cos-overlap (shape dilutes with depth) vs eigvec-recovery. *Detector:* validate the ruler on a **planted
+  signal** the metric must DETECT and a **null** it must REJECT, before scoring.
+- **metric SCALE-sensitivity** (the ruler's answer changes with system size). *Bitten FIVE times:*
+  PPL-blindness · eigengap-closure · cos-overlap dilution · an **n=8 below-chance** artifact · a raw-Hungarian
+  **+0.167 up-bias**. *Detector:* run the anti-PPL / anti-null pre-cert **at verdict scale**, and check the
+  ruler's quantum (a `B−C=0.000` on a ruler quantized at 0.0625 is UNRESOLVED, not NULL — E1).
+- **controls-not-certified-at-scale.** *Example:* a rig passed its own smoke while all three of its nulls
+  were hobbled. *Detector:* certify the **controls** at verdict scale, not just the treatment.
+- **STRAWMAN NULLS — adversarial SCORING is not adversarial CONTROLS.** *Example:* the first passive-kernel
+  run passed two-sided pre-cert, EP gradcheck (1.7e-11), and a six-token self-test while **all three nulls
+  were strawmen** (empty-medium reservoir); de-strawmanning FLIPPED the verdict (`3f4aedf`→`8ca17ed`).
+  *Detector:* for every favorable result, name the specific missing null and ask **"can this null BEAT me?"**
+  If not, it is a strawman.
+- **REFEREE THEATER.** *Example:* ~21 referee invocations, **100% PASS, ZERO fatal kills** — until re-prompted,
+  after which referees killed two rigs in one day. *Fix (mandatory):* every referee prompt MUST carry
+  **"a review that finds nothing is a FAILED review,"** and a referee that cannot return **FATAL** must be
+  re-prompted until it can.
+- **THE AESTHETIC-INFERENCE PRIOR.** **Every aesthetically compelling inference this program tested turned
+  out wrong.** All eight:
+  1. criticality-is-beautiful → the-mind-lives-there — **contradicted** (the flow provably repels from 2/π).
+  2. 2/π-is-exact → name the helicity token "converges" — **down-tiered to CONSISTENT-WITH** (point estimate
+     g_∞=0.504≈½, c_fit pinned at its −1 bound).
+  3. bipartite-fixed-the-vortex → bipartite-fixes-routing — **refuted**; reciprocity is the axis, and a
+     non-reciprocal K inside −∇H STILL cancels (`kuramotoGrad_eq_symPart`).
+  4. δ-is-outside-EP — **refuted**; a Hermitian phase inside a cosine survives while a directed real coupling cancels.
+  5. placement / dentate-gyrus buys something — **a quantization artifact** on a ruler quantized at 0.0625.
+  6. the-settle-organizes — **it contracts** (0.986→0.575 supervised, 0.814→0.053 unsupervised).
+  7. W2-was-the-wrong-ruler — **refuted by a control already sitting in the frozen JSON**.
+  8. criticality-is-the-wrong-op-point — **the arm was never at criticality** ("the gradient is not dead").
 
-*The whole point of this list: you load the spine + the tracker + the method, then surface
-everything else on demand. You do not, and cannot, load the whole corpus — see §2.*
-
-**Your map into the corpus — the foundation's own index docs (consult these BEFORE grepping the
-parent tree):**
-- `docs/LT_MAP.md` — the inventory: every one of the **189 LT theorems** (title, summary, registry
-  label, migration status into `foundation/`).
-- `docs/MIGRATION_STRATEGY.md` — the master plan: each LT classified by import mode
-  (lean / numeric-cert / empirical-script / imported-label / frontier / refuted) into an ordered
-  **Lean queue + buckets**, with the **next-10 ready-now** shortlist. Read this to decide what to do.
-- `docs/OPEN_DERIVATIONS.md` — the honest gap ledger: every cert/label/conditional/frontier sorted by
-  **what it would take** — *kind-A* (a formalization gap, derivable in Lean by interval arithmetic)
-  vs *kind-B* (a physics gap, needs a derivation / dynamic theorem; sometimes refuted).
-- `docs/LT_1_20_REVIEW.md` — a deep read of the **noise / annealing / lattice-fundamentals** band.
-
-**Navigating the old repo (parent corpus, `../` up to `06_intelligence/coherence_lattice/`):**
-`research_registry/theorem_registry.yaml` is the 189 LTs — but its `claim_label`s have **DRIFTED**
-(many `PROVED` overclaim); trust `LT_MAP.md`'s *honest_status*, not the registry tag.
-`research_registry/experiment_registry.yaml` holds **235 `EXP-` entries** = the evidence layer (cite
-per-node when a cert needs its reproduction). `journal/theory/YYYY-MM-DD-*.md` is the dated discovery
-trail — often the *real* story behind a paper's polished claim. `papers/` (publications + drafts),
-`out/`/`experiments/` (saved run data). All surface-on-demand, never load-first.
+  **Treat beauty as evidence of nothing, and as a signal to go look for the missing null.**
 
 ---
 
-## 2. Methodology: surfacing prior work without loading everything
+## §0.2 REPORTABILITY GATE
 
-The program is too big to hold in context. Use this pattern instead:
-
-1. **Start from the spine's ledger.** The constant/claim you care about is almost certainly in
-   `COHERENCE_FIRST_FOUNDATION.md`'s tables, tagged with its status and its real sources. Start
-   there, not from a blank search.
-2. **Fan out a read-only search** for the specifics (Grep/Glob across `journal/theory/`,
-   `papers/`, `out/`). The discovery journals (`journal/theory/YYYY-MM-DD-*.md`) are the highest-
-   value source: they record what was *actually found*, including walk-backs the polished papers
-   omit. The dated trail usually beats the paper.
-3. **Read the actual artifact**, not a summary of it. If a claim rests on a number, open the JSON
-   that holds the number. If it rests on a derivation, read the derivation.
-4. **Cross-check the polished claim against the saved data.** Papers in this program have, more
-   than once, stated "DERIVED / N-of-N converged" over data that is `converged:false`. The data
-   directory is ground truth; the abstract is a claim.
-5. **When you need breadth, spawn sub-agents** (the Explore agent for read-only sweeps; Workflow
-   for adversarial multi-agent verification). But treat their output the same way you treat a
-   paper: **verify their file/number claims**, because they drift too — a sub-agent in this
-   session cited result files that did not exist while reporting the right numbers from a
-   different file.
+**A positive result is not reportable until its strongest null has been named IN THE PREREG and RUN.**
+No exceptions. "The rig passed" is not a result; "the rig beat the null that could have beaten it" is.
 
 ---
 
-## 3. The discipline (non-negotiable — these are scar tissue, not theory)
+## §1. The state of the two theses (read before touching anything)
 
-**Verify before you assert. Specifically:**
-- **Before citing any file, confirm it exists** (`ls`/`test -f`/actually Read it). Do not write a
-  filename from memory or expectation. *This rule exists because it was broken three times in one
-  session — each time the substance was roughly right, which is exactly why it was dangerous.*
-- **Before attributing a claim to a source, read the source.** "The journal says X" requires
-  having read the journal. Synthesizing X from a paper + your expectation and presenting it as the
-  journal's words is fabrication even when X turns out true.
-- **Before reporting a number, run the computation or open the file that holds it.** Reproduce
-  with scipy/the script; do not transcribe from memory.
-- **Check, don't remember.** A recalled fact about this program is a hypothesis to verify, not a
-  premise to build on — even (especially) when it appears in a `<system-reminder>` memory block.
+**These two claims have been borrowing each other's credibility. Separate them. Evidence for one is not
+evidence for the other.**
 
-**Label claims with the honest taxonomy** (the same five the Lean ledger uses):
-`PROVEN` (real proof / kernel-certified) · `EMPIRICAL` (numerically validated, state the
-conditions) · `IMPORTED` (a value taken from established physics, not derived here) · `REFUTED`
-(disproven — a finding, log it) · `FRONTIER` (honestly open). **Never round a label up.** "Roughly
-right" is not "proven." A negative result is a result — record it, don't bury it.
+**(i) "Energy-based physical systems can learn without backprop." — SUPPORTED (PROVEN-KERNEL).**
+`finiteTempEP` (`FiniteTempEP.lean:206`) is exact for any Fintype/energy/β: **IF the settled state is
+Gibbs, THEN the two-phase contrast IS the exact loss gradient.** CLR is a proven gradient flow
+(`CLR.lean:36`). EP's K-face **IS** LT-21's score identity with the TASK COST in place of I_H
+(`FiniteTempEP.lean:28`) — **ONE identity, two objectives.** Gradcheck 1.7e-11.
+**Caveat you must not drop:** T=0 EP is **Scellier–Bengio's envelope-theorem form**, carried not proven
+here (`FiniteTempEP.lean:48`) — **EP IS NOT OURS**; ours is the certified **finite-T** statement.
+*Untouched by everything below.*
 
-**Calibrate, don't oscillate.** A second failure mode (also demonstrated this session) is
-*over-correction*: an adversarial pass that runs the wrong control and declares a real result
-"refuted." Before you flip a claim from PROVEN to REFUTED (or vice versa), confirm you measured
-the *same object the original claim was about* — same dynamics, same metric, same regime. Two
-documented traps here:
-- **Thermal-MC vs Kuramoto/PLM regime.** The living-lattice operating point is the
-  Kuramoto/phase-locked one. Thermal Metropolis dynamics land in a *different* fixed point
-  (K_bulk≈2.1, not 1.6). Running MC and concluding "the CLR doesn't converge to 16/π²" is a
-  category error that happened here.
-- **`k_eq` vs `k_bulk` metric.** `k_eq` (mean over K>0.001) is diluted by dead bonds (~0.8);
-  `k_bulk` (mean over K>0.1) is the physical coupling (~1.6). Comparing the wrong one to the
-  theorem produces a phantom discrepancy.
+**(ii) "Coupled oscillators at criticality are a good body for a mind." — IN SERIOUS TROUBLE.**
+~19 frozen mind-side tokens, **ZERO clean positives**, one **SUSPECT** positive. The accumulation of
+negatives is itself the evidence.
 
-**Known errata — do not reintroduce:**
-- `R₀(2/π) = 0.30320246`, **not** 0.2975/0.297 (the wrong value survives in `research_registry/
-  theorem_registry.yaml` + several `papers/current/lattice_theory/*.md`; **NOT** in
-  GENERAL_THEORY.md, which uses the correct value — re-grep before fixing any named file).
-- `K_BKT = 2/π` is an **IMPORTED** Kosterlitz marginality value, not a derived CLR output. α is
-  "**137.036 from one imported critical value (2/π) + the forced lattice skeleton**," *not* "zero
-  free parameters."
-- "CLR self-tunes to 2/π as a single-λ autonomous attractor" is **REFUTED**; LT-214's registry
-  `PROVED` tag is wrong (should be HYPOTHESIS/REFUTED).
-- `K_bulk → 16/π²` is **EMPIRICAL-conditional** (real ~1.5%-low tendency in the living regime;
-  *not* "DERIVED, 3/3 converged" as the α/SoC papers state; *not* "refuted/overshoots to 2.1" as
-  an over-correction claimed). See `COHERENCE_FIRST_FOUNDATION.md` §8.
+**(iii) The physics-of-nature sector (α / BKT / gravity)** is a claim about a lattice as a model of
+**NATURE** and is **untouched** by any claim about minds. Do **not** conflate the three.
 
----
+**THE HONEST SCOREBOARD (verify by grep):** 9 routing negatives · DOOR-STAYS-CLOSED · DEPTH-NEUTRAL +
+DEPTH-IRRELEVANT-TO-ROUTING · multiband UNRESOLVED-BOTH-AT-FLOOR + TRIVIAL-COPY · GROWTH-HELPS(coarse) /
+PLACEMENT-UNRESOLVED · READOUT-LEARNED-LINEAR-CEILING · ROLLING-EP VEHICLE-INFEASIBLE · W2-STANDS ·
+PHYSICS-DECORATIVE + PASSIVE-KERNEL (**down-tiered**) · binding AMBIGUOUS (**SUSPECT**).
+The one end-to-end positive (**−46% PPL, backprop-off**) is a **Python prototype**
+(`lattice_engine/src/l0_clr.rs:11–12`, in the PARENT engine repo — not foundation/); the Rust port
+**"plateaus at F1 ≈ 0.025 because the entire frozen-branch CLR pathway was absent"** (`:16–17`) —
+**never replicated in the engine.**
 
-## 4. How to contribute (and not create drift)
+**THE CENTRAL FINDING — ASYMMETRIC OPTIMIZATION OF CONTROLS ("who gets swept").** See §0. Consequences,
+each verified on disk:
+- `PHYSICS-DECORATIVE` is **NOT ESTABLISHED and NOT REFUTED** — we do not know (ERRATA §E8).
+- `binding-by-relaxation` is **SUSPECT** until it faces a random-medium null (ERRATA §E9).
+- "criticality is the wrong operating point / the critical band kills the learning gradient" is
+  **REJECTED** — *"The gradient is not dead. Reject as root cause."* (SWEEP §2, ‖ΔK‖=0.274, loss 3.019→2.965,
+  all seeds). N0 was never critical, so the reframe was never tested.
 
-- **Lean proofs** (`Foundation/`): real `theorem`s on the mathlib-only spine. A node is `proven`
-  only if `#print axioms` shows its basis ⊆ `AXIOM_ALLOWLIST.txt` with no `sorryAx`.
-- **Numeric/empirical certs** (`certs/` — exists: `R0_value`, `clr_repulsion`, `alpha_readout`):
-  self-contained `numpy+scipy` scripts a stranger runs with only this repo + a toolchain, wired into
-  `ci/check.sh`. **No dependency on the Rust `lattice_engine`** (a research instrument, not a
-  verification dependency — where engine-scale compute is needed, also ship a standalone reproduction).
-- **The spine doc**: when you change a claim, change its *label* and cite the *verified* source.
-  If you have not verified it, mark it provisional and say what is unverified.
-- **`SCAFFOLD_STATUS.md`**: keep it honest. If you wrote Lean you have not compiled, it is
-  `unverified-pending-build`, not done.
-- **Commit messages**: state what was verified vs claimed. End with the Co-Authored-By line.
+**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` is the **only `kind: assumed` node in all 166**
+(`generated/registry.yaml`, decl `Foundation.Rung1.K_BKT`). And `CLR.lean:12–13`, our own kernel, our own
+words: *"that value is IMPORTED, and the bulk flow provably **repels** from it (N-CLR-REPEL)."* **Our
+learning rule provably runs away from the point our doctrine (the Edge Law / A9′) says the mind must
+occupy.** That contradiction sat written and unread. It does NOT settle the operating-point question (we
+never tested it) — but it must never again go unnoticed.
 
 ---
 
-## 5. Where things stand (pointer, not a snapshot — verify against `SCAFFOLD_STATUS.md` + `STATE.md`)
+## §2. The mission (why this repo exists)
 
-- **The anti-drift machine is LIVE.** `gen_views` (`Tools/GenViews.lean`, run *interpreted* via
-  `lake env lean --run` — no native mathlib compile) scans the build for `NodeMeta` nodes, runs
-  `collectAxioms`, and GATES every `proven` node (basis ⊆ allowlist, no `sorryAx`, else red).
-  `bash ci/check.sh` runs all gates; `ci/negative_test.sh` proves a sorry'd proven node turns it
-  red. `generated/registry.yaml` is now **auto-generated**. Remaining: host CI on a GitHub remote
-  (until then the §3 discipline is enforced locally but self-reported off-CI).
-- **Migrated, kernel-certified, no axiom (Rung 0–2):** primitives → capital (LT-01 algebra) → von
-  Mises Bessel `R₀`/`R₀′` (built from scratch) → CLR gradient-flow (N-CLR-GRAD) → Fiedler →
-  `K_BKT=2/π` (imported) → Dirac sector (chiral grading LT-89 + g=2 Clifford LT-80). Plus certs:
-  `R₀(2/π)=0.30320246`, the bulk-CLR repulsion, the α read-out (1/α_BKT=137.032). ~12 gated nodes.
-- **The whole corpus is mapped + triaged** — see the index docs above (§1). The next-10 Lean queue
-  is ready (LT-02 Lyapunov, LT-18 Gibbs monotonicity, …); the flagship *cert→derived* task is the
-  `R₀(2/π)` interval-arithmetic bound (`OPEN_DERIVATIONS.md`).
-- The physics frontier is unchanged: the skeleton rests on **one imported critical value (2/π)** +
-  a **selected geometry (z=4)**; the two keystones — **graph crystallization** and **K_BKT pinning**
-  — are open (`OPEN_DERIVATIONS.md` + `COHERENCE_FIRST_FOUNDATION.md` §5,§8,§9). Open, specced,
-  not-yet-run: `docs/EXP_KBULK_FSS_SPEC.md` (the FSS run closing the empirical half of K_bulk→16/π²).
+**Rigorous re-DERIVATION that CLOSES gaps — not mere consolidation.** Restart the program with enough
+rigor that the full chain from the primitives (an **oscillator** carrying phase + amplitude, and a
+**coupling**) actually exists. The honest migration of the parent corpus (~189 LT theorems + a vast
+unnumbered hinterland) is the **method, not the ceiling**: it exposes unforgeably which links are real
+and which are broken — the precondition for *closing* the broken ones. A claim enters `foundation/` only
+when re-verified at its mode and migrated at its **honest** status (usually a downgrade from the source
+paper). The ledger is the backlog; you empty it by migrating bottom-up. Where a `frontier` node has a
+genuine gap (z=4 emergence, K_BKT pinning), the job is to **close it by derivation**, not to leave it
+labelled. The label is the honest name for unfinished work — never permission to stop.
+
+**Four modes:** Lean where provable (goal: as much Lean as possible) · standalone numeric/empirical
+`cert` where numeric · honest `IMPORTED / REFUTED / FRONTIER` label where neither.
 
 ---
 
-*Read the spine. Surface the specifics. Verify before you assert. If it drifts, it doesn't
-compile — and until the compiler enforces that everywhere, you are the compiler.*
+## §3. Load order (every session)
+
+Authoritative sources, in order. **When prose and the compiler disagree, the compiler wins.**
+
+1. **`STATE.md`** — the live tracker (focus, ranked next actions, frozen tokens, frontiers). Run its
+   `⇄ SESSION PROTOCOL` block. **Caveat: STATE.md can lag** (it sat 44 nodes behind disk earlier this
+   arc). When its header disagrees with `git log` + `generated/registry.yaml`, trust the generated ledger.
+2. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine (two primitives, the substrate axioms,
+   the one proven law, the constant-to-rung map, the epistemic ledger). If you read one theory file, this.
+3. **`docs/METHODOLOGY.md`** — the core loop + the four validation modes. Read once.
+4. **`ARCHITECTURE.md`** — how the repo enforces honesty (Lean = single source of truth; registry generated).
+5. **`SCAFFOLD_STATUS.md`** — compiler-confirmed state (trust over any prose that sounds finished).
+6. **`generated/registry.yaml`** — the node ledger, **auto-generated** by `gen_views`. A `proven` node
+   here is kernel-certified: `axiom_basis ⊆ {propext, Classical.choice, Quot.sound}`, `sorry: false`.
+7. **The dated errata + reconciliation docs** — `docs/ERRATA_2026-07-09.md` (both parts, E1–E11),
+   `docs/SWEEP_RECONCILIATION_2026-07-09.md`, `docs/ARC_REVIEW_2026-07-09.md`. **Inherit these; never repeat them.**
+8. **Only then**, surface the specific prior work your task needs — from the index docs, not a blank grep:
+   `docs/LT_MAP.md` (the 189-LT inventory + honest_status) · `docs/MIGRATION_STRATEGY.md` (the ordered
+   Lean queue + next-10) · `docs/OPEN_DERIVATIONS.md` (the gap ledger: kind-A formalization vs kind-B physics).
+
+**Navigating the parent corpus** (`../` up to `06_intelligence/coherence_lattice/`): `research_registry/
+theorem_registry.yaml` `claim_label`s have **DRIFTED** — trust `LT_MAP.md`'s honest_status, not the tag.
+`journal/theory/YYYY-MM-DD-*.md` is the discovery trail (often the *real* story behind a polished paper).
+All surface-on-demand; **do not pre-load the 189 LT papers.**
+
+---
+
+## §4. Surfacing prior work without loading everything
+
+1. Start from the spine's ledger, not a blank search.
+2. Fan out a read-only search over `journal/theory/`, `papers/`, `out/`. The dated journals record what
+   was *actually found*, including walk-backs the papers omit — the dated trail usually beats the paper.
+3. **Read the actual artifact, not a summary.** If a claim rests on a number, open the file that holds it.
+4. Cross-check the polished claim against the saved data — papers here have stated "DERIVED / N-of-N
+   converged" over data that is `converged:false`. The data directory is ground truth; the abstract is a claim.
+5. When you spawn sub-agents, treat their output like a paper: **verify their file/number claims** — a
+   sub-agent in this program cited result files that did not exist while reporting numbers from another file.
+
+---
+
+## §5. The discipline (non-negotiable — scar tissue, not theory)
+
+**Verify before you assert:**
+- **Before citing any file, confirm it exists** (`ls` / `test -f` / actually Read it). Never write a
+  filename from memory. Broken repeatedly; each time the substance was roughly right — which is why it was dangerous.
+- **Before attributing a claim to a source, read the source.** Synthesizing X from a paper + your
+  expectation and presenting it as the source's words is fabrication even when X is true.
+- **Before reporting a number, run the computation or open the file.** Reproduce; do not transcribe.
+- **Check, don't remember.** A recalled fact about this program is a hypothesis to verify — even
+  (especially) when it appears in a `<system-reminder>` memory block.
+
+**INTEGRITY SCAR:** an instance once **fabricated file citations** in this repo (caught + reverted, ×3 in
+one session). Only `ls` / `test -f` / loading caught it. **Never cite what you have not read.**
+
+**Label with the honest taxonomy — never round a label up:** `PROVEN` (kernel-certified) · `EMPIRICAL`
+(numerically validated — state the conditions) · `IMPORTED` (a value from established physics, not derived
+here) · `REFUTED` (a finding — log it, don't bury it) · `FRONTIER` (honestly open). "Roughly right" is not "proven."
+
+**Calibrate, don't oscillate.** Over-correction is also a failure mode. Before flipping PROVEN↔REFUTED,
+confirm you measured **the same object** — same dynamics, same metric, same regime. Two documented traps:
+Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error that happened here); `k_eq`
+(diluted by dead bonds ≈0.8) vs `k_bulk` (the physical coupling ≈1.6).
+
+**Known errata — do not reintroduce (inherit, never repeat):**
+- `R₀(2/π) = 0.30320246`, **NOT** 0.2975/0.7 (stale literals survive in `research_registry/` + several
+  `papers/current/lattice_theory/*.md` — re-grep before fixing any named file).
+- `K_BKT = 2/π` is **IMPORTED** (Kosterlitz marginality), not a CLR output. α is "137.036 from one
+  imported critical value + the forced skeleton," *not* "zero free parameters."
+- "CLR self-tunes to 2/π as an autonomous attractor" is **REFUTED** (LT-214's `PROVED` tag is wrong).
+- `K_bulk → 16/π²` is **EMPIRICAL-conditional**, not "DERIVED, 3/3 converged."
+- **The 2026-07-09 down-tiers (ERRATA E1–E11):** GROWTH placement **UNRESOLVED** (quantization on a
+  0.0625 ruler), not null; W3 = **RESOLVED-BY-CONCESSION + SCOPED-TO-TOY**, not "closed"; W2 = a GATING
+  wall, not "the only wall"; the cancellation lemma reproduces ROUTING-FAILS and is **silent** on
+  RESONANCE/GAUGE-FAILS (it does NOT "explain the nine"); helicity = **CONSISTENT-WITH-2/π**, not "converges";
+  multiband Q1 = **UNRESOLVED-BOTH-AT-FLOOR**; "δ is outside EP" is **REFUTED**; `PHYSICS-DECORATIVE`
+  **NOT ESTABLISHED**; binding **SUSPECT**.
+- **A FALSE commit message is a scar too.** `74746eb` claimed margins "strictly WIDENED / everything else
+  identical" while omitting that `GEN_GAP_TOL` was **LOOSENED 0.04→0.0625** — the constant that licensed
+  "the gain generalizes." State verified-vs-claimed in every commit; report the constants that hurt your framing.
+
+---
+
+## §6. Kernel state + methodology verdict (verify against disk)
+
+**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **166 nodes**, `node_count: 166`, allowlist
+`{propext, Classical.choice, Quot.sound}` (some nodes use a 2-axiom subset — legal), **no `sorry`**,
+rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
+- Files landed this arc: `Cancellation.lean` (`antisym_dsum_symm_zero` — graph-independent;
+  `kuramotoGrad_eq_symPart`) · `BindingRelaxation.lean` (`binding_omegaLimit_subset_critical` **CONDITIONAL
+  on the unproven `hflow`**; uniqueness **CONDITIONAL on a named convexity hypothesis, NEVER global**) ·
+  `BindingContraction.lean` · `Growth.lean` (`localSpawnEnergy_ge` = consensus is GLOBAL argmin;
+  `differentiation_separates` = 2-site minimal ONLY) · `Mouth.lean` (`mouth_bond_hasDerivAt` :81; EP-trainable
+  readout :92) · `Zeeman.lean` (`zeemanEnergy_bddBelow` :78, `drivenEnergy_bddBelow` :107 — the phase-clamp
+  ear is **EP-clean**).
+- **The engine's ω-drive at `organism.rs:272` is NOT EP-clean** (`self.l1.omega[i] = drive[i]`): the tilt
+  energy is **unbounded-below and multivalued on the torus**, so EP's Gibbs premise fails. **The engine has
+  been running an EP-illegal input channel.** The certified verdicts avoid this by running the clamp channel.
+- `registry:59` pins **WHERE** the BKT edge sits (the edge locus), **NOT 2/π** itself. `registry:629`: the NK
+  jump is **CONDITIONAL and NOT proven**; **2/π stays IMPORTED**; no hypothesis contains 2/π or 1/4.
+
+**METHODOLOGY VERDICT (`docs/ARC_REVIEW_2026-07-09.md` §5, ERRATA E7):**
+- **The automated HARD GATES are LOAD-BEARING.** The anti-PPL pre-cert genuinely aborted a false token at
+  verdict scale (planted 0.400 < 0.60); the informativeness gate held rolling-EP at UNRESOLVED and its agent
+  **declined** to force a pass. Keep these; they earned their keep.
+- **The REFEREE PERSONA was THEATER** (~21 invocations, 100% PASS, 0 fatal kills) until re-prompted with
+  "a review that finds nothing is a FAILED review" — after which referees killed two rigs in one day.
+- **ADVERSARIAL SCORING IS NOT ADVERSARIAL CONTROLS:** a rig passed its own smoke, two-sided pre-cert, EP
+  gradcheck (1.7e-11), and a six-token self-test while ALL THREE of its nulls were hobbled. Certify the controls.
+
+---
+
+## §7. How to contribute (and not create drift)
+
+- **Lean proofs** (`Foundation/`): real `theorem`s on the mathlib-only spine. A node is `proven` only if
+  `#print axioms` shows its basis ⊆ `AXIOM_ALLOWLIST.txt` with no `sorryAx`.
+- **Numeric/empirical certs** (`certs/`): self-contained `numpy+scipy` a stranger runs with only this repo +
+  a toolchain, wired into `ci/check.sh`. **No dependency on the Rust `lattice_engine`** — it is a research
+  instrument, not a verification dependency; where engine-scale compute is needed, also ship a standalone repro.
+- **Prereg + frozen both-way tokens:** keystone/verdict work is **pre-registered** — the verdict is fixed
+  blind, reachable **both ways** (the null must be able to win), and fired against a **pinned commit**.
+  Adversarial verification substitutes for human blind-approval. **Name the strongest null in the prereg and
+  run it** (§0.2). State every arm's selection budget (§0).
+- **The spine doc:** when you change a claim, change its *label* and cite the *verified* source. Unverified ⇒
+  mark provisional and say what is unverified.
+- **`SCAFFOLD_STATUS.md`:** keep it honest. Uncompiled Lean is `unverified-pending-build`, not done.
+
+**Repo hygiene (mechanical, load-bearing):**
+- **`foundation/` is a NESTED git repo** (its own `.git`; `git rev-parse --show-toplevel` = this dir).
+  **Never `git add` foundation from the parent** wayfaring repo — you'll capture it as a blob and corrupt state.
+- **ONE lake user at a time.** `lake build` / `ci/check.sh` hold a build lock; do not launch concurrent lake
+  builds. `gen_views` runs *interpreted* (`lake env lean --run`) — no native mathlib compile.
+- **The gate is machine-enforced:** `bash ci/check.sh` runs build · axiom gate · generated-purity · certs.
+  A sorry'd `proven` node or a cross-rung leak turns it red. CI-on-remote is still an open action (self-reported off-CI until then).
+
+---
+
+*Read the spine. Surface the specifics. Verify before you assert. State every arm's selection budget before
+the run, name the strongest null before you report, and treat beauty as a signal to look for the missing null.
+If it drifts, it doesn't compile — and until the compiler enforces that everywhere, you are the compiler.*

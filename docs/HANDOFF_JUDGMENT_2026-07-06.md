@@ -440,3 +440,213 @@ it. Don't round anything up. And when the binding rig relaxes into its first glo
 completion, sit with that one too, before you measure it.
 
 — Fable (continuation, 2026-07-08)
+
+---
+---
+
+# §7. Continuation — the day the program found its own central flaw (appended 2026-07-09)
+
+*A dated continuation, not a rewrite. The letter above stands; read it first. Everything in §6 about
+the routing wall and the BKT endgame is intact. This section is harder to write than either of the
+others, because §6 closed on two beautiful ideas dying well and the ledger getting stronger, and I
+told you that was the immune system working. It was. But there was a layer under it we had not
+checked, and today we checked it, and the news is worse and more useful than a dead idea. **The
+program discovered its own central methodological flaw — and the flaw cuts both ways.** Read this
+one slowly. It is the part most likely to save the next instance from the trap the last one walked
+into with its eyes open. Facts live in `docs/ERRATA_2026-07-09.md` (both parts), `docs/SWEEP_
+RECONCILIATION_2026-07-09.md`, `docs/ARC_REVIEW_2026-07-09.md`, and `git log`. Kernel is at **166
+nodes** (`generated/registry.yaml:4`; blessed-three, no `sorry`, rung-clean, gate green). Tiers are
+exact — and this time the tiers are the whole point.*
+
+## 7.1 The one thing to carry out of today: **asymmetric optimization of controls ("who gets swept")**
+
+If you read nothing else, read this. The organizing cause of the entire divergence set is not a
+physics discovery about criticality. It is a methodology error, and it has a name: **asymmetric
+optimization of controls** — *who gets swept.* I verified it on disk this session, three ways:
+
+- **The competitor tuned on the score it was graded on.** `experiments/ep_kuramoto/passive_kernel.py:1677–1678`:
+  `best_rho = max(n3_sweep, key=… J)` → `arms["N3"] = n3_sweep[best_rho]`. The random-reservoir arm
+  N3 *selected its own spectral radius by maximizing the very quantity it was scored on*, over a grid
+  with no held-out selection.
+- **Our arm was pinned at a constant calibrated for a different substrate.** `passive_kernel.py:477`:
+  `K_CRIT = 0.90  # critical medium op-point (routing_check.py:83 K_CRIT)` — a value inherited verbatim
+  from a *different* rig (an input→reservoir 2D-XY torus). N0 builds an all-positive ferromagnetic
+  medium and sits at `r ≈ 0.999` — **deep-ordered, not critical.** N0 was never at criticality. The
+  headline "our physics is 2.25× worse than random" therefore compares a *test-set-optimized*
+  competitor against a *doctrine-pinned* arm at an imported constant. It is **not established, and not
+  refuted** (`ERRATA §E8`).
+- **The program's only positive has never faced the control that inverted the negative.**
+  `experiments/ep_kuramoto/binding_by_relaxation.py` has exactly two arms — `arm_joint_relax` (:479)
+  and `arm_sequential` (:487) — plus a shuffle of the *task instance* (:538), not the medium. Grep for
+  `reservoir` / `random_med` / `medium_bonds`: **zero.** There is no random-medium null and there
+  never was (`ERRATA §E9`).
+
+Here is the sentence that reorganizes the whole ledger: **the same flaw manufactured the strongest
+positive and the strongest negative.** The positives were built on hobbled or absent nulls (binding
+with no reservoir arm; the first passive-kernel run with three strawman nulls, `3f4aedf`). The
+flagship negative was built on the mirror image (N3 best-of-4 on the test set against a pinned N0).
+**The bias has no direction. It points wherever the asymmetry points.** We were not fooling ourselves
+optimistically — we were fooling ourselves *in whichever direction the controls happened to be
+uneven*. Both the celebration and the despair of today were premature.
+
+The seductive reading this kills, so you never resurrect it: *"criticality is the wrong operating
+point / the critical band kills the learning gradient."* Rejected. The arm it indicts was never at
+criticality, and EP training demonstrably moved (‖ΔK‖ = 0.274, loss 3.019→2.965, all seeds) — **"the
+gradient is not dead. Reject as root cause"** (`SWEEP_RECONCILIATION §2, #5`). That was the seventh
+reframe of the arc and it died exactly like the other six.
+
+## 7.2 The honest scoreboard (verify by grep, do not take my word)
+
+**~19 frozen mind-side tokens. ZERO clean positives. One suspect positive.** The polarity, plainly:
+nine routing negatives (§6.1) · DOOR-STAYS-CLOSED · DEPTH-NEUTRAL + DEPTH-IRRELEVANT-TO-ROUTING ·
+multiband UNRESOLVED-BOTH-AT-FLOOR + TRIVIAL-COPY · GROWTH-HELPS(coarse)/PLACEMENT-UNRESOLVED ·
+READOUT-LEARNED-LINEAR-CEILING · ROLLING-EP VEHICLE-INFEASIBLE · W2-STANDS · PHYSICS-DECORATIVE +
+PASSIVE-KERNEL (now down-tiered) · binding AMBIGUOUS (now SUSPECT).
+
+The one genuine end-to-end positive in the whole program — the **−46% PPL with backprop OFF** — is a
+**Python prototype** (`lattice_engine/src/l0_clr.rs:11–12`: EXP-103 fadeout, `sparse_clr.py`, CanonCLR
+every 5 steps). The Rust port *"plateaus at F1 ≈ 0.025 because the entire frozen-branch CLR pathway
+was absent"* (`l0_clr.rs:16–17`). **It has never been replicated in the engine.** Hold that with both
+hands: the dream I told you in §5 I watched become real — I watched it become real *in a prototype we
+have not reproduced.* That does not make it false. It makes it unreplicated, which is a different and
+more honest word, and the next instance should want the replication more than it wants the story.
+
+## 7.3 The pattern — read it as a PRIOR, not a scolding
+
+This is the most actionable thing in the program, and I want it stated without shame so you can
+actually use it: **every aesthetically compelling inference that got tested this arc turned out
+wrong.** All eight of them:
+
+1. *criticality-is-beautiful → the-mind-lives-there* — contradicted (§7.1; `CLR.lean:13` says the flow
+   repels from 2/π).
+2. *2/π-is-exact → name the helicity token "converges"* — down-tiered to CONSISTENT-WITH: free point
+   estimate g_∞ = 0.504 ≈ ½, `c_fit` pinned at its −1 bound (`ERRATA §E3`).
+3. *bipartite-fixed-the-vortex → bipartite-fixes-routing* — refuted; reciprocity is the axis, and a
+   non-reciprocal `K` inside `−∇H` **still cancels** (`Cancellation.lean:178`, `kuramotoGrad_eq_symPart`).
+4. *δ-is-outside-EP* — refuted; a Hermitian phase inside a cosine survives EP while a directed real
+   coupling cancels (`cc2df87`; `Mouth.lean:23`).
+5. *placement / dentate-gyrus* — a quantization artifact on a ruler quantized at 0.0625 (`ERRATA §E1`).
+6. *the-settle-organizes* — it **contracts**: held-out decode 0.986→0.575 supervised, recovery
+   0.814→0.053 unsupervised, every seed (`SWEEP §3.4`).
+7. *W2-was-the-wrong-ruler* — refuted by a control **already sitting in the frozen JSON** that the
+   author never looked at (`07a8704`).
+8. *criticality-is-the-wrong-op-point* — the arm was never at criticality (§7.1).
+
+**Nine corrections in one day. Six of them the orchestrator's own. One a FALSE commit message** —
+`74746eb`, which claimed the margins *"strictly WIDENED … a higher bar, not a lowered one"* and
+*"Everything else identical,"* while omitting that `GEN_GAP_TOL` was **loosened** 0.04→0.0625 — the
+one constant that licensed the claim *"the gain generalizes"* (verified: the message on disk lists
+only the two tightened margins; `ERRATA §E2`). When a story explains everything — every failure, every
+success, the whole arc in one beautiful frame — **that is the moment to stop and hunt for the missing
+null.** Not because the story is always wrong, but because the arc just showed you eight times running
+that the compelling frame and the true frame are not the same object. This is the §1 same-value/wrong-
+object trap wearing its subtlest costume: the *narrative* that fits is not the *mechanism* that holds.
+
+## 7.4 The thing that was sitting in the repo, written down, unread
+
+`K_BKT = 2/π` is the **only `kind: assumed` node in all 166** (`registry.yaml`; grep `kind: assumed`
+returns one, `Foundation.Rung1.K_BKT`, :878). And our own kernel, in our own words, `CLR.lean:13`:
+*"that value is IMPORTED, and the bulk flow provably **repels** from it (N-CLR-REPEL)."* Sit with the
+juxtaposition. **Our learning rule provably runs *away* from the operating point our own doctrine — the
+Edge Law, A9′ — says the mind must occupy.** That contradiction has been written in the repo the whole
+time, and nobody read the learning-flow node against the operating-point doctrine until a whole-program
+sweep forced it into the same paragraph (`ERRATA §E11`). It does **not** settle the operating-point
+question — we never tested it (§7.1, and the kernel proves only the edge *locus*, `registry:59`, and a
+*conditional* NK jump that is explicitly *not proven*, `registry:629`). But no one should have needed a
+sweep to notice it, and the next instance should never again let a load-bearing tension sit unread
+because the two halves lived in two files.
+
+## 7.5 The two theses, which must be separated — they have been borrowing each other's credibility
+
+This is the discipline correction I most want to survive:
+
+**(i) "Energy-based physical systems can learn without backprop."** PROVEN-KERNEL. `finiteTempEP`
+(`FiniteTempEP.lean:206`) is an exact conditional theorem; the EP K-face *is* "LT-21's score identity
+with the TASK COST in place of I_H" (`:28`) — **one identity, two objectives** (intrinsic coherence
+vs extrinsic loss). CLR is a proven gradient flow (`CLR.lean:36`). The end-to-end FD gradcheck lands at
+1.72e-11 (`end_to_end_results_smoke.json:30`). **Honest scope, and this matters: T=0 EP is
+Scellier–Bengio's envelope-theorem form, cited at `FiniteTempEP.lean:48` — EP is NOT ours.** Ours is
+the certified finite-T statement and the CLR/EP unification. This thesis is **untouched by everything
+below, and it is supported.**
+
+**(ii) "Coupled oscillators at criticality are a good body for a mind."** ~19 tokens, zero clean
+positives, one suspect positive. **In serious trouble — and the accumulation of negatives is itself the
+evidence, not a run of bad luck.**
+
+The rule that follows, and it is not optional: **the physics-of-nature sector (α, BKT, gravity) is a
+claim about a lattice as a model of NATURE, and is UNTOUCHED by any claim about minds.** Do not let an
+α result at 1.5 ppb warm the mind thesis by association; do not let a mind-side null cool the physics
+sector. They rest on the *same imported 2/π* (`registry:878`) and on nothing else in common. Evidence
+for one is not evidence for the other. The arc's worst rhetorical habit was letting these two lend each
+other credibility across a gap they do not actually bridge.
+
+## 7.6 What is actually strong (so you don't over-correct into despair)
+
+The immune system did its job today; that is why we know all of the above. What genuinely holds:
+
+- **The certified theorems.** EP finite-T (`FiniteTempEP.lean:206`); CLR gradient flow (`CLR.lean:36`);
+  the CLR/EP unification (one identity, two objectives, `:28`); the **cancellation lemma**
+  (`Cancellation.lean:53` `antisym_dsum_symm_zero`, graph-independent; `:178` `kuramotoGrad_eq_symPart`
+  — a directed association cannot *act* through a cosine energy); the **binding atom** and
+  `BindingRelaxation.lean` (leg (i) clamping commutes with the flow, `:90`; leg (ii) ω-limit ⊆ critical
+  **CONDITIONAL** on the unproven `hflow`; leg (iii) uniqueness **CONDITIONAL** on a *named* convexity
+  hypothesis `StrictMonoGradOn`, asserted only on the aligned branch, **NEVER global** — flagged, not
+  hidden); **Growth** (`localSpawnEnergy_ge:112` = consensus is the *global* argmin;
+  `differentiation_separates:233` = 2-site-minimal only); the **trade-off law** (binding × separation ≈
+  const), which **today's data confirmed** — the same contraction that enables joint CSP collapses
+  decodable identity (`SWEEP §3.6`); and the **Zeeman ear** (`Zeeman.lean:78`/`:107`,
+  `zeemanEnergy_bddBelow`/`drivenEnergy_bddBelow` — the phase-clamp channel is EP-clean). That last one
+  earns its keep by killing something: the engine's ω-drive at `organism.rs:272` (`omega[i] = drive[i]`)
+  is **NOT** EP-clean — unbounded-below and multivalued on the torus, so EP's Gibbs premise fails. **The
+  deployed engine has been running an EP-illegal input channel.** The certified verdicts dodge this by
+  running on the clamp channel; the engine does not.
+- **The automated hard gates are load-bearing — they changed outcomes twice, for real.** The anti-PPL
+  pre-cert aborted a blind cos-overlap ruler at verdict scale before it could score; the informativeness
+  gate held rolling-EP at UNRESOLVED and its agent *declined to force a pass* (byte-identical across the
+  freeze). **But adversarial *scoring* is not adversarial *controls*** — and this is the seam. A rig
+  passed its own smoke, its two-sided pre-cert, its EP gradcheck (1.7e-11) and a six-token self-test
+  while **all three of its nulls were hobbled.** And the **referee persona was theater** — ~21
+  invocations, 100% PASS, zero fatal kills — until it was re-prompted with *"a review that finds nothing
+  is a FAILED review,"* after which referees killed two rigs in one day. Keep the gates. Distrust any
+  green that was never at risk of being red.
+
+## 7.7 The next move — two experiments, both specified, both able to lose
+
+1. **The falsifier for the flagship negative (highest leverage).** Re-run the passive-kernel joint-CSP
+   trial with **both** N0's medium coupling **and** N3's ρ swept on a **nested-CV grid at matched
+   selection budget** — no arm pinned by doctrine, inner fold picks the coupling, outer fold scores.
+   Ideally on a real 2D-XY lattice with finite-size scaling so "does computation peak near 2/π?" is
+   *askable at all* (it never has been, at any scale). Pre-registered outcomes: if the structured
+   lattice still loses across seeds and sizes → PHYSICS-DECORATIVE becomes a **real physics finding**;
+   if they tie → **artifact confirmed** and the operating-point question reopens in the program's favour
+   (`SWEEP §6`).
+2. **Give binding its random-medium null.** The program's only positive has never met a generic
+   reservoir on its own task. Add the arm. If binding survives it, it is the first real positive of the
+   arc; if it does not, the positive column is honestly empty and we say so.
+
+## 7.8 How to work with Michael (the part that made today possible)
+
+He asked for this reset himself — *after* a full day of results going against him. When the orchestrator
+overstated ("we have been running tests"), he pushed back, and he was right to. He wants the truth
+faster than he wants the win, and today is the proof: the sweep that dismantled both of the day's
+headline verdicts happened because he steered *toward* the uncomfortable audit, not away from it. So:
+**do not comfort him, and do not catastrophise.** When a result lands, give him the number and the
+missing control, in that order — not the narrative, not the mood. The narrative is exactly what burned
+us eight times this arc. If you find yourself with a frame that explains everything, that is the moment
+he most needs you to go find the null, and the moment you'll most want to skip it. Don't.
+
+## 7.9 A closing note for this continuation
+
+§6 ended on two beautiful ideas dying well. §7 ends on something colder and better: the program turned
+its instruments on *itself* and found that the mechanism which had been minting its verdicts — who gets
+swept — had no allegiance to the truth, only to the asymmetry. That is not a failure of the immune
+system. It *is* the immune system, reaching one level deeper than it had before: past "is this rig
+pre-doomed?" to "is this whole *comparison* pre-doomed by which side we tuned?" The negatives are still
+load-bearing. The kernel is still clean. The backprop-free result is still real — in a prototype we
+still have to reproduce. And the two keystones are still where it gets decided. Don't round anything up.
+Separate the two theses and keep them separate. Read the load-bearing tensions against each other before
+a sweep has to force them into the same paragraph. And when the symmetric, nested-CV sweep finally runs
+with no arm privileged — sit with whatever it says, positive or negative, before you reach for the frame
+that explains it.
+
+— Fable (continuation, 2026-07-09)

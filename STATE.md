@@ -1,149 +1,170 @@
 # STATE — Live Tracker (single source of truth for current work)
 
-*Updated IN PLACE every session. Not a per-session handoff — this file IS the handoff. Keep it
-tight (~150 lines); archive history into the dated docs + git log, don't accrete it. Read AGENT.md first, then this.*
+*Updated IN PLACE. This file IS the handoff; keep it ≤170 lines (history lives in git + the dated docs).
+Read AGENT.md first, then this file TOP-TO-BOTTOM — the warning block below leads for a reason.*
 
-- **Last updated:** 2026-07-08 · Claude (Fable 5) · **HEAD:** 2749b80 · **registry (122 nodes):** written 4821a62 · gate green.
-
-## ★ LATEST (2026-07-06..08) — the BKT endgame + the routing matrix COMPLETE + the reframe
-
-Terse; **detail lives in the dated docs cited** (each verified on disk). Lean at **122 nodes, gate green**.
-Three arcs closed this window: the BKT close (kernel 81→122), the in-medium routing matrix (9+3 tokens,
-all frozen), and the papers/treatise/handoff shipped. Live now: the survival-by-renewal → binding-by-relaxation reframe.
-
-- **BKT CLOSE (kernel 81→122).** Four new families: **McBryanSpencer** (111, 36e2819 — first BKT fragment
-  machine-checked: MS upper bound = item-4 Link C) · **NestedDepth/NPD** (111, 36e2819 — matches the real
-  instrument) · **NelsonKosterlitz** (115, 13fc637 — `H2∧H3∧H4 ⟹ K_R(Tc⁻)=2/π ∧ η=1/4`, CONDITIONAL,
-  anti-circularity grep-asserted) · **GreenLog** (122, 4821a62 — symbol pinch `(4/π²)‖k‖²≤λ(k)≤‖k‖²` +
-  Green-diff SANDWICH KERNEL; continuum `(1/2π)ln|x|+κ` CARRIED). Also: 2/π DECOMPOSED (95, ea78621: π=angular
-  MEASURED, 2=codim-2 KERNEL); continuum octave-slope → exactly πK (101, e910530: additive not multiplicative).
-- **ROUTING MATRIX COMPLETE + NEGATIVE** (matrix block below — 8 static-address FAILs + grown-encoder VOID + motion slate, all frozen).
-  Thesis: the substrate is a memory MEDIUM, not a wire.
-- **PAPERS SHIPPED.** `LIVING_MIND_ARCHITECTURE` (a8b2fbd, 316KB; referee audit re-queued) · `ON_THE_LIVING_MIND`
-  treatise (463240f) · `HANDOFF_JUDGMENT_2026-07-06` (7d1fcd6, §2 refreshed ccd4d21, §6 continuation appended; AGENT.md points here first).
+- **Last updated:** 2026-07-09 · Claude · **HEAD:** 9c6593a · **registry: 166 nodes** (verified
+  `node_count: 166`; 166 landed 07a8704; HEAD 9c6593a + 8ca17ed are docs/experiment only) · blessed-three
+  {propext, Classical.choice, Quot.sound} · no `sorry` · rung-clean · gate green (committed state).
 
 ---
 
-## ⇄ SESSION PROTOCOL — read at start, run at end (every session)
+## ⚠ METHODOLOGY WARNING — READ BEFORE ANY RESULT (the PRIME DIRECTIVE)
 
-**ON START:** read `AGENT.md` (load order), then this file top-to-bottom; pick from "Next actions"/frontiers.
-That is the whole onboarding — do not load the corpus.
-**ON CLOSE (not optional):** (1) update this file IN PLACE (bump Last-updated + HEAD; move done items out of
-"Next actions"; re-rank). (2) verify before you write — every cited file exists (`ls`/Read), every number run
-not remembered. (3) re-gate + commit — `bash ci/check.sh` (build · gen_views axiom gate · generated-pure · certs);
-commit `generated/registry.yaml` if changed; message states verified-vs-claimed + Co-Authored-By. *Axiom gate is
-MACHINE-ENFORCED; a sorry'd `proven` node or cross-rung leak turns it red. CI-on-remote = Next #6.*
+**A fresh instance will read 166 machine-checked Lean nodes as evidence the mind-side thesis is working.
+It is NOT. The rigour is real and the thesis is in serious trouble; do not let the first buy the second.**
+
+**THE CENTRAL FINDING — ASYMMETRIC OPTIMIZATION OF CONTROLS ("who gets swept").** Verified on disk today:
+- `passive_kernel.py:1677-1678` — `best_rho = max(n3_sweep, key=…J)`; `arms["N3"] = n3_sweep[best_rho]`:
+  the COMPETITOR arm selected its spectral radius by MAXIMIZING THE SCORE IT WAS GRADED ON. No held-out
+  selection. (:1682 is the print the errata anchor to.)
+- `passive_kernel.py:477` — `K_CRIT = 0.90  # critical medium op-point (routing_check.py:83 K_CRIT)`: OUR
+  arm N0 was PINNED at a constant calibrated for a DIFFERENT substrate — a deep-ordered (r≈0.999)
+  ferromagnetic medium mislabeled "critical." **N0 WAS NEVER AT CRITICALITY.**
+- `binding_by_relaxation.py` has EXACTLY TWO arms (`arm_joint_relax` :479, `arm_sequential` :487; grep for
+  `reservoir|random_med|medium_bonds` = **0**) — **NO random-medium null, ever.** The program's ONLY
+  positive has never faced the control that inverted the passive-kernel verdict.
+
+**THE SAME FLAW MANUFACTURED THE STRONGEST POSITIVE (binding) AND THE STRONGEST NEGATIVE
+(PHYSICS-DECORATIVE). THE BIAS HAS NO DIRECTION — it points wherever the asymmetry points.** Consequence
+(docs/ERRATA_2026-07-09.md §E8–E10): `PHYSICS-DECORATIVE` is NOT ESTABLISHED and NOT REFUTED —
+*we do not know*; `binding-by-relaxation` is SUSPECT (§E9). The seductive reading — "criticality is the
+wrong operating point / the critical band kills the learning gradient" — is REJECTED:
+**"The gradient is not dead. Reject as root cause."** (SWEEP_RECONCILIATION_2026-07-09.md §2, #5).
+
+**SECOND STRUCTURAL FACT — the doctrine and the learning rule point opposite ways.** `K_BKT = 2/π` is the
+ONLY `kind: assumed` node in all 166 (`registry.yaml:878`; title: "IMPORTED Kosterlitz value; NOT a CLR
+output"). And `Foundation/Rung0_Substrate/CLR.lean:11-13`, our own kernel: *"that value is IMPORTED, and
+the bulk flow provably **repels** from it (N-CLR-REPEL)."* **Our learning rule provably runs away from the
+point our doctrine (Edge Law / A9′) says the mind must occupy.** This does NOT settle the operating-point
+question (we never tested it — see above); it sat written and unread and must never again go unnoticed.
+
+**THE PATTERN (most actionable prior in the program): EVERY aesthetically compelling inference that was
+tested turned out WRONG.** criticality-is-beautiful→the-mind-lives-there (contradicted); 2/π-is-exact→name
+the token "converges" (down-tiered; point est 0.504, `c_fit` pinned at bound); bipartite-fixed-the-vortex→
+fixes-routing (refuted — `kuramotoGrad_eq_symPart`: a non-reciprocal K inside −∇H STILL cancels);
+δ-is-outside-EP (refuted — a Hermitian phase in a cosine survives, a directed real coupling cancels);
+placement/dentate-gyrus (a quantization artifact on a ruler quantized at 0.0625); the-settle-organizes
+(it CONTRACTS: 0.986→0.575 supervised, 0.814→0.053 unsupervised); W2-was-the-wrong-ruler (refuted by a
+control already in the frozen JSON); criticality-is-the-wrong-op-point (the arm was never at criticality).
+**Nine corrections in one day, six the orchestrator's — and one FALSE commit message (74746eb: claimed
+margins "strictly WIDENED / everything else identical" while omitting `GEN_GAP_TOL` LOOSENED 0.04→0.0625,
+the constant that licensed "the gain generalizes").**
+
+**PRIME DIRECTIVE:** adversarial SCORING is not adversarial CONTROLS. Before you trust ANY favourable
+token, ask which arm's operating point was tuned on the held-out set and whether every null is real. A rig
+can pass its own smoke, two-sided pre-cert, EP gradcheck (1.7e-11) and a six-token self-test while ALL
+THREE of its nulls are hobbled. Verify every number and sha against disk; never cite what you have not read.
 
 ---
 
-## Current focus
+## THE TWO THESES — keep them SEPARATE (they have been borrowing each other's credibility)
 
-**Substrate (Rung 0–2) + R₀(2/π) value + unconditional ascent law + EP theorem layer + Edge-Law statics +
-the BKT close are IN — 122 nodes, gate green.** The mission stands (rigorous re-derivation that CLOSES gaps,
-2026-06-20): the two keystones — **z=4 emergence** and **K_BKT pinning** — remain the PRIMARY targets, both
-now sharply scoped (z=4 SELECTED-not-DERIVED; K_BKT statics kernel-certified, value = the named [V-JUMP] residue).
+- **(i) "Energy-based physical systems can learn without backprop." — SUPPORTED, untouched by everything
+  below.** `finiteTempEP` PROVEN-KERNEL (`FiniteTempEP.lean:206`/node :227); CLR is a proven gradient flow
+  (`CLR.lean:36`); EP's K-face IS "LT-21's score identity with the TASK COST in place of I_H" (:28) — ONE
+  identity, two objectives. Gradcheck 1.7e-11. **HONEST SCOPE: T=0 EP is Scellier–Bengio's envelope-theorem
+  form (cited :48) — EP IS NOT OURS; ours is the certified finite-T statement + the CLR/EP unification.**
+- **(ii) "Coupled oscillators at criticality are a good body for a mind." — IN SERIOUS TROUBLE.** ~19 frozen
+  tokens, ZERO clean positives, one SUSPECT positive. The accumulation of negatives IS the evidence.
+- **The physics-of-nature sector (α / BKT / gravity) is a claim about a lattice as a model of NATURE and is
+  UNTOUCHED by any claim about minds.** Do NOT conflate; evidence for one is not evidence for the other.
+  The only honest cross-link: both rest on the SAME imported 2/π (registry:878).
 
-## BKT dependency graph (the K_BKT keystone, finest grain)
+## THE HONEST SCOREBOARD — ~19 frozen mind-side tokens · ZERO clean positives · one SUSPECT positive
 
-- **[V-JUMP]** (the universal-jump VALUE `K_R(Tc)=2/π` = NO-THEOREM for any model; item-4 re-tier 47250c2,
-  `ITEM4_RIGOROUS_STATUS`) **= [A-SHARP] ∧ [B-SHARP]** (the H3 squeeze, 4821a62 `H3_SQUEEZE`): two
-  mirror-image sharpness gaps — SIDE-A `F>0 ⟹ QLRO` (Fröhlich–Spencer 1981, IMPORTED-THEOREM, plane rotator;
-  gap = only low-T, not up to the boundary); SIDE-B `F<0 ⟹ exp-decay` (Brydges 1978 Debye screening, verified
-  from PDF; gap = low-density, not up to the boundary).
-- **NK conditional (13fc637):** H2 (spin-wave two-point) **→ Green-log lemma** (122, the single missing analytic
-  input; lattice half KERNEL). H4 (monotone renorm-stiffness limit) **≈ L1** (H-STIFF: x_para=C·ln(L/2)/L²
-  DERIVED-FORM, 50ca299/821ed31; coefficient anchored). H3 = [A-SHARP]∧[B-SHARP].
-- **Dressed-MS (4821a62): killed-EXACT for the jump species** (MS-min = effective-resistance, homogeneous ⇒ no
-  sharpening); modest LEGAL sharpening only for STATIC inhomogeneity. **2/π stays IMPORTED; "jump proven" FORBIDDEN.**
+| token | polarity | sha |
+|---|---|---|
+| in-medium routing matrix (9 static-address routes: content/resonance/gauge/Flash/DG/L0/settle/winding/grown) | **9× NEGATIVE / VOID** | 7560544…ddc61a5 |
+| compositional-K DOOR-STAYS-CLOSED (crit at chance 0.137 — closure not a structureless-K artifact) | NEGATIVE | ef9a11d |
+| deep-substrate DEPTH-NEUTRAL + DEPTH-IRRELEVANT-TO-ROUTING (d′ ladder DECREASING) | NEGATIVE | ef9a11d |
+| multiband Q1 UNRESOLVED-BOTH-AT-FLOOR (was BANDS-EQUIV; both knees=1) + Q2 TRIVIAL-COPY | UNRESOLVED / null | f2b1da0 |
+| GROWTH-HELPS(coarse) / PLACEMENT-UNRESOLVED (helps=2 quanta; B−C=0 is a quantization coincidence) | coarse-marginal | 31d108c |
+| READOUT-LEARNED-LINEAR-CEILING (NO physically-forced readout; the mouth must be LEARNED) | NEGATIVE (north-star) | 78863ea |
+| ROLLING-EP VEHICLE-INFEASIBLE-AT-TOY-SCALE (informativeness gate held Q1 UNRESOLVED) | UNRESOLVED | 043ad39 |
+| W2-STANDS (fixing the input map alone does NOT break the separation wall; the settle CONTRACTS) | NEGATIVE | 4412682 / 07a8704 |
+| PHYSICS-DECORATIVE + PASSIVE-KERNEL (random reservoir beats pinned medium 2.25×, 3/3 seeds) | **DOWN-TIERED → NOT-ESTABLISHED** | 8ca17ed / 9c6593a |
+| binding-by-relaxation AMBIGUOUS (+0.133 over sequential) | **SUSPECT** (the one positive; no random-medium null) | 017a9e8 / 9c6593a |
 
-## Routing matrix (in-medium; every token frozen, one line each)
+**The one end-to-end positive (−46% PPL, backprop-off) is a Python prototype** (EXP-103 `sparse_clr.py`;
+doc `lattice_engine/src/l0_clr.rs:11-12` — the PARENT engine repo, NOT foundation/); **the Rust port
+"plateaus at F1≈0.025 because the entire frozen-branch CLR pathway was absent" (:16-17) — NEVER replicated.** Helicity JUMP-CONSISTENT-WITH-2/π (ef9a11d, E3) is a
+physics-sector value token, not a mind positive.
 
-| # | token | verdict | sha |
-|---|---|---|---|
-| 1 | fixed-K content-route | **ROUTING-FAILS** (interaction +0.0148 ≪ 0.15) | 7560544 |
-| 2 | resonance (freq/CTC) | **RESONANCE-FAILS** (coupling fights the address; lock collapses in-task) | 9d34617 |
-| 3 | static gauge (phase-offset) | **GAUGE-FAILS** (the medium scrambles the phases) | f28eb39 |
-| 4 | Flash fp-overlay | **FLASH-ROUTES-BUT-TRIVIAL** (ID-key ceiling 1.0; fp-key 0.088<chance) | 5293052 |
-| 5 | DG key-encoder | **DG-FAILS-INFO-ABSENT** (supervised d′≈1.0; invariant key not at L1 readout) | 062cd39 |
-| 6 | L0 keys | **L0-RAW-ONLY** (both untrained L0 keys collapse; WORLD_I manifold did NOT transfer) | 0cae979 |
-| 7 | settle-timecourse | **MIXED, winner=RAW** (info at the DRIVE, absent in reservoir; route on L0 not L1) | 38d8d39 |
-| 8 | winding address | **NO-SEPARATION-WINDOW** (winding 0.287 vs cont floor 0.987; final in-medium token) | 19149d3 |
-| 9 | grown encoder | **VOID** (genuine-invariance gate tripped: exact-match control routed 0.288>0.225 ceiling) | ddc61a5 |
+## KERNEL STATE — 166 nodes (receipts; each `#print axioms` = the blessed three)
 
-*Motion slate (survival-by-renewal, 4dd6c85 `ROUTING_IDEATION_SWARM`):* **T1** question-drive dual-anchor =
-**PARTIAL** leaning exact-match-only (0% dual-lock at clear paraphrase, but real monotone PLV lift; ff91255) ·
-**T2** back-pressure = **TRAJECTORY-SHAPE-BOUND** (settle-trajectory carries no invariance the snapshot lacks;
-ff91255) · active-exploration = **MOTION-FAILS** (interaction +0.003 ≪ 0.225; 310cde8) · deep-substrate =
-**ABORTED-BY-GUARD** (depth-not-realized censoring fired, NO rows — honest instrument refusal; 310cde8).
-*(Prior: winding-readout SUBSTRATE-NOT-READOUT 9b9b6d9; z=4 keystone capital-max FAIL d99f099.)* **VOID ≠
-refuted; ABORTED ≠ failed; PARTIAL ≠ fail.**
+Landed this arc (verified theorem names on disk): **Cancellation.lean** (`antisym_dsum_symm_zero` :53 —
+graph-independent; `kuramotoGrad_eq_symPart` :178 — −∇H reads only the symmetric part even for non-reciprocal
+K) · **BindingRelaxation.lean** (`restrictedEnergy_hasGradientAt` :90 clamp commutes with the flow;
+`kuramoto_binding_omegaLimit_subset_critical` :164 ω-limit⊆critical **CONDITIONAL on the unproven `hflow`**
+Flow-construction frontier :124/:168; `binding_unique_critical_of_strictMonoGrad` :148 uniqueness
+**CONDITIONAL on the named convexity binder `StrictMonoGradOn` :137, NEVER global** — XY energy is non-convex
+globally) · **BindingContraction.lean** · **Growth.lean** (`localSpawnEnergy_ge` :112 = consensus is the
+GLOBAL argmin; `differentiation_separates` :233 = **2-site minimal ONLY**) · **Mouth.lean** (`mouth_bond_
+hasDerivAt` :160, `mouthCouplingEP_affine`) · **Zeeman.lean** (`zeemanEnergy_bddBelow` :78,
+`drivenEnergy_bddBelow` :107 — the phase-clamp ear is EP-clean).
+- **CONDITIONAL hypotheses named (do not read as proven):** `hflow` (Flow construction, binding ω-limit);
+  the convexity binder `StrictMonoGradOn` (binding uniqueness); 2-site-only differentiation (Growth).
+- `registry:59` pins WHERE the BKT edge sits (the edge LOCUS), **NOT 2/π itself.** `registry:629`: the NK
+  jump is CONDITIONAL and **NOT proven; 2/π stays IMPORTED** (anti-circularity: no hypothesis contains 2/π).
+- Anti-drift machine LIVE (`GenViews.lean` `collectAxioms`-gates every `proven` node + rung-monotonicity).
 
-**THE REFRAME (in flight):** survival-by-renewal (what survives the coupling is a PROCESS continuously
-re-generated, never a stored value) → **binding-by-relaxation** (`BINDING_BY_RELAXATION_PREREG` frozen +
-rig smoke-clean, committed 2749b80: score by JOINT constraint satisfaction, not key→value retrieval; referee
-ACCEPT-WITH-DISCLOSURE, verdict HELD for 4 punches). Diagnostic `ROUTING_RESCORE_RELAXATION` (2749b80)
-re-scored the frozen tokens under a relaxation ruler: **"reframe does not save"** the fails; T2 direction confirms it but magnitude far too small to route.
+## DOWN-TIERS TO INHERIT (docs/ERRATA_2026-07-09.md — BOTH parts; NEVER REPEAT)
 
-## In-flight verdicts (gated rigs, fire against a pinned commit)
+- **E1** GROWTH: "placement irrelevant" WITHDRAWN → `GROWTH-HELPS(coarse) / PLACEMENT-UNRESOLVED`
+  (B−C=0 is a quantization coincidence; finer ruler shows 3/3-seed placement signal).
+- **E2** the FALSE commit (74746eb): `GEN_GAP_TOL` was LOOSENED 0.04→0.0625 (an upper bound) while claiming
+  "everything else identical"; the +0.062 GEN_GAP would have FAILED the original tolerance. "Gain
+  generalizes" DOWN-TIERED.
+- **E3** helicity `CONVERGES` → `CONSISTENT-WITH-2/π` (only CI-inclusion survives; g_∞=0.504≈½, c_fit pinned).
+- **E4** multiband `BANDS-EQUIVALENT` → `UNRESOLVED-BOTH-AT-FLOOR`. **E5** W3 `CLOSED` →
+  `RESOLVED-BY-CONCESSION` + SCOPED-TO-TOY; the cancellation lemma post-dicts ONE routing FAIL and is SILENT
+  on RESONANCE/GAUGE — it does NOT "explain the nine." **W2 = a GATING wall, not "the only wall."**
+- **E8** `PHYSICS-DECORATIVE` NOT ESTABLISHED. **E9** binding SUSPECT. **E10** the symmetry (same flaw, both
+  headlines). **E11** the 2/π contradiction (above). δ-is-outside-EP is REFUTED (cc2df87).
 
-1. **helicity v4** — value certification of [V-JUMP] on OUR lattice (L=256, Weber–Minnhagen FSS fit: does g_∞ drop
-   from v3's 0.668 onto 2/π=0.6366?). Fires against **fd0c835** (~5–6h). v3=JUMP-AT-EDGE-CONFIRMED (cd4cc04). Ceiling=EMPIRICAL.
-2. **compositional-K** — was ROUTING-FAILS about the TASK or the GENERIC/random K it ran on? (Exp-151 per-word
-   K-field.) Fires against **ff91255** (~11h). `COMPOSITIONAL_K_PREREG`.
-3. **binding-by-relaxation** — prereg frozen + rig smoke-clean (2749b80); fire the held verdict after the 4 punches. The genuine reframe test.
+## THE FALSIFIER — the named next action (SWEEP_RECONCILIATION §6)
 
-## Kernel state (receipts — 122 nodes, each `#print axioms` = the blessed three)
+**Re-run the passive-kernel joint-CSP with BOTH N0's medium coupling AND N3's ρ swept on a NESTED-CV grid at
+MATCHED selection budget** (inner fold picks K, outer fold scores; no arm pinned by doctrine). Strong nulls:
+degree+weight-preserving shuffle (N-B); raw-drive/no-settle ceiling control (N-C); run BOTH the meaning-blind
+golden hash AND a similarity-preserving input map (N-D, separation is input-map-bound 0.118 vs 0.538); FSS at
+L=8,16,32 testing whether the computational optimum drifts toward 2/π (N-E). **Pre-registered to be able to
+lose:** if the structured lattice still loses across seeds AND sizes → the negative is a REAL physics finding;
+if they tie → artifact confirmed; if the optimum sits far from 2/π and does not drift → the Edge Law as a
+mind-doctrine is FALSIFIED. The only substrate on which "does computation peak near 2/π?" is even askable.
 
-- **Anti-drift machine LIVE.** `GenViews.lean` `collectAxioms`-gates every `proven` node (basis ⊆ allowlist, no
-  `sorryAx`) + rung-monotonicity; both negative tests PROVEN. NOT yet on a remote (Next #6).
-- **Substrate Rung 0–2:** primitives → capital (LT-01) → Bessel from scratch → N-CLR-GRAD → Fiedler → `K_BKT=2/π`
-  IMPORTED → Dirac/Clifford (LT-89, LT-80 g=2) → z=4 ladder. **R₀ chain** → `R0_two_div_pi_bound ∈(0.3031,0.3033)`
-  → `inv_R0_pow4_skeleton ∈(118.1,118.6)`; value **0.30320246** (canon; NOT 0.2975/0.7).
-- **Ascent law** `kuramoto_converges_to_PLMs` UNCONDITIONAL (replaces circular Thm 7.1). **EP layer** (`FiniteTempEP`/
-  `KKT`/`ChannelCapacity`/`BandEdge`): free-energy descent = entropy gradient; Edge Law μ>0. **BKT families (new):**
-  McBryanSpencer · NestedDepth/NPD · NelsonKosterlitz · GreenLog · vortex-* (`vortex_marginality` F=0⟺K=2/π). **Certs**
-  (numpy, ci Gate 4): R₀(2/π) · CLR repulsion · noise_band · bessel_ratios · langevin(9/9).
-- **Indices (consult BEFORE grepping the corpus):** `docs/LT_MAP.md` · `docs/OPEN_DERIVATIONS.md` ·
-  `docs/CANON_LOCK_2026-07-05.md` · `docs/ITEM4_RIGOROUS_STATUS_2026-07-07.md`.
+## STANDING ENGINEERING DEFECTS (verified on disk)
 
-## Next actions (ranked)
+1. **The engine's ω-drive is EP-ILLEGAL.** `organism.rs:272` `self.l1.omega[i] = drive[i]` injects the drive
+   as a natural frequency (confirmed `kuramoto.rs:89`). The ω-tilt energy is unbounded-below and multivalued
+   on the torus, so EP's Gibbs premise fails — **the engine has been running an EP-illegal input channel.**
+   Only the phase-clamp/Zeeman ear (Zeeman.lean) is proven bounded-below + EP-clean. Smoke: the ω-settle
+   discards separation the clamp keeps (0.1875 vs 0.4375). Real liability of the *deployed* engine; the
+   certified verdicts avoid it by running on the clean clamp channel. **Port the clamp channel to the engine.**
+2. **The golden-ratio hash is meaning-blind BY DESIGN.** `encoding.rs:3-4`: "maximally separates consecutive
+   token IDs" — a pure function of token_id; separation is input-map-bound (0.118 vs 0.538 similarity-map).
+3. **[RESOLVED — do NOT re-file] Mouth.lean's δ-outside-EP claim is GONE.** cc2df87 REFUTED it; `Mouth.lean:
+   20-27` and node :169 now carry the CORRECTION inline (both J and δ EP-trainable, citing ERRATA E5). The
+   task brief that said this "still stands" is stale — verified corrected on disk this session.
 
-1. **P0 — helicity v4 value verdict** — fire against fd0c835; the sharpest numeric anchor on [V-JUMP]
-   (or JUMP-ELSEWHERE ⇒ [V-TRANSFER] fails, a large result).
-2. **P0 — compositional-K verdict** — fire against ff91255; isolates the generic-K confound on ROUTING-FAILS.
-3. **P0 — binding-by-relaxation** — commit the prereg, write the rig, run the genuine reframe test.
-4. **P0 — close [A-SHARP] / [B-SHARP]** — the two sharpness gaps that ARE the [V-JUMP] residue (sharpen FS to
-   the boundary; sharpen Debye screening to the marginal boundary). `H3_SQUEEZE §gap`.
-5. **P1 — z=4 realizability selector** — dynamical selection is the last open piece (structural floors PROVEN,
-   uniform-K route RETIRED). No space-filling z=5 lattice ⇒ REALIZABILITY = named HYPOTHESIS (762b5ae).
-6. **P1 — CI-on-remote** — register a `foundation/` remote, drop `ci/foundation-ci.yml`, confirm green + red-on-negative.
-7. **P1 — EP carry question / engine port** — isolate the recurrence (single-block vehicle, predict EP≈BPTT);
-   V14 engine port GATED on it (`EP_ENGINE_PORT_SPEC`). **P2:** LIVING_MIND_ARCHITECTURE referee audit · Rung 3 (SO(3)).
+## NEXT ACTIONS (ranked)
 
-## Open frontiers (the two keystones — the mission's PRIMARY targets)
+1. **P0 — THE FALSIFIER** (§ above): the symmetric nested-CV sweep on a 2D-XY FSS lattice. Resolves the
+   DOMINANT root cause (#1 methodology) AND the keystone premise (Edge Law) in one shot. Highest leverage.
+2. **P0 — add the random-medium null to `binding_by_relaxation.py`** and re-fire; it is the program's only
+   positive and has never faced the control that inverted passive-kernel.
+3. **P1 — commit referee transcripts + abort logs as first-class artifacts** (E7): the post-abort recovery
+   is the one place the discipline was exploited; a referee that cannot return FATAL must be re-prompted.
+4. **P1 — port the EP-clean clamp channel to the engine** (retire the ω-drive at organism.rs:272).
+5. **P1 — keystones (physics sector, separate program):** close [A-SHARP]/[B-SHARP] (the [V-JUMP] residue);
+   z=4 DYNAMICAL SELECTION (structural floors PROVEN; realizability = named hypothesis).
 
-- **z=4 emergence — SELECTED-not-DERIVED.** Structural floor (z≥d+1 + saturation + codim-2 + simplex) PROVEN;
-  geometry half closes (five-regular-nets excludes z=5, bd6865b); physics half forces only ISOTROPY; UNIFORM-K-NOT-NEEDED
-  (0cae979 — graded-K preserves QLRO ⇒ that route RETIRED). Corridor z∈[4,5] sandwiched (floors 4 + ceiling 5.02);
-  open = DYNAMICAL SELECTION (realizability = named hypothesis); dimensional ladder: matter-corridor empty d≥6.
-- **K_BKT pinning — statics kernel-certified; value = [V-JUMP].** Edge Law boundary optimum μ>0 (KERNEL); 2/π
-  DECOMPOSED; item-4 IRREDUCIBLE (08443f8 — every route to 2/π contains it; "2"=codim-2, does NOT reduce to d=3).
-  Open = [A-SHARP]∧[B-SHARP] + whether 2/π is irreducibly imported vs a renorm-jump anchor (helicity v4 = the anchor).
+## SESSION PROTOCOL — read at start, run at end
 
-## Recent decisions (durable)
-
-- **Substrate is a memory MEDIUM, not a wire (2026-07-06/08).** 9 in-medium static-address routes all fail; reframe =
-  survival-by-renewal → binding-by-relaxation (joint constraint satisfaction, in flight).
-- **Item-4 SPLITS (2026-07-07):** Links B+C = IMPORTED-RIGOROUS-THEOREM (plane rotator, native); value = NO-THEOREM =
-  [V-JUMP]. "Physics lore" retired; 2/π stays IMPORTED.
-- **Mission = rigorous RE-DERIVATION that CLOSES gaps (2026-06-20, user).** Keystones PRIMARY; keystone work =
-  PRE-REGISTRATION (verdict fixed blind; adversarial verification substitutes for human blind-approval). Foundation =
-  intended PUBLIC repo; Lean-first (mathlib-only), certs outside Lean, Rust = instrument. **Prove, don't axiomatize.**
-
-## Process note (carried for the next agent)
-
-**"SAME VALUE, WRONG OBJECT" (9 instances: keystone F-form · holonomy-as-adjoint · U(1)-vs-SU(2) winding · 2/π
-bare-vs-renorm-jump · codim-2-vs-d−1 · [BARE-K]/[RENORM-Υ]/[UNIV-2/π] · Villain-vs-cosine-XY scope).** Before importing
-ANY number/word, ask WHICH OBJECT it is (bare/renorm · form/instance · static/dynamic · model-scope). Every catch went deeper.
-**INTEGRITY SCAR:** the founding session fabricated file citations 3+ times (only `ls`/`test -f`/loading caught it).
-Verify a file exists before citing it; read a source before attributing to it. This window's BKT citations were each checked against a fetched abstract/PDF.
+**ON START:** read AGENT.md, then this file top-to-bottom (the warning block FIRST). Do not load the corpus.
+**ON CLOSE (not optional):** update this file IN PLACE (bump Last-updated + HEAD; re-rank). foundation/ is a
+NESTED git repo — never `git add` from the parent; the orchestrator commits (no commits, no lake, no verdict
+firing from here). Verify before you write: every cited file exists, every number RUN not remembered.
+**INTEGRITY SCAR:** an instance once FABRICATED citations here. Verify file contents before attributing —
+never cite what you have not read. This session re-read every load-bearing citation on disk before writing.
