@@ -29,9 +29,11 @@ import Foundation.Rung0_Substrate.Kuramoto
 import Foundation.Rung0_Substrate.GroundedLaplacian
 import Foundation.Rung0_Substrate.KuramotoFlow
 import Foundation.Rung0_Substrate.KuramotoFlowGlobal
+import Foundation.Rung0_Substrate.BindingRelaxation
 import Foundation.Rung0_Substrate.ProjectedAscent
 import Foundation.Rung0_Substrate.BesselTuran
 import Foundation.Rung0_Substrate.NestedDepth
+import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
