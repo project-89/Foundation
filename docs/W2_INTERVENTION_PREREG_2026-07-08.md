@@ -26,12 +26,16 @@ scale-robust ruler, beyond what matched capacity alone can buy?
 
 ## 1. The board this sits on (verified on disk this session)
 
-- **W2 is the ONLY remaining wall.** `docs/READOUT_LEDGER_2026-07-08.md:99-105` separates three walls and
+- **W2 is the GATING wall.** `docs/READOUT_LEDGER_2026-07-08.md:99-105` separates three walls and
   assigns each a mechanism: **W1 dynamics** = the cancellation theorem (a *theorem*, `:103`); **W3
-  decodability** = CLOSED, a learned-linear readout reads `0.979` (`:105`); **W2 representation** = the
-  invariant key is not written into the settled L1 state (`:104`), **measured, not the theorem**. The
-  standing negative is `DG-FAILS-INFO-ABSENT` (`STATE.md:67`, frozen sha `062cd39`, `git cat-file`-verified
-  this session): even a **supervised upper bound** reads only `d′≈1.0` / accuracy at chance.
+  decodability** = **RESOLVED-BY-CONCESSION, scoped-to-toy** — a learned-linear readout reads `0.979`
+  (`:105`), but on a toy vehicle whose signal was *planted* (pre-settle decodability `1.000`), so W3's
+  closure is **conditional on the substrate separating at all — which is W2** (`ERRATA_2026-07-09.md` §E5,
+  `c827103`; the earlier "W3 CLOSED / W2 the only remaining wall" framing was down-tiered as a clean story
+  that outran its evidence); **W2 representation** = the invariant key is not written into the settled L1
+  state (`:104`), **measured, not the theorem**. The standing negative is `DG-FAILS-INFO-ABSENT`
+  (`STATE.md:67`, frozen sha `062cd39`, `git cat-file`-verified this session): even a **supervised upper
+  bound** reads only `d′≈1.0` / accuracy at chance.
 - **The diagnosis's decisive numbers** (`W2_DIAGNOSIS:99-100,213`, produced by `w2_separation_diagnosis.py`,
   read on disk): under the golden hash the settled state decodes at `0.118 ≈ chance 0.125`; swap the M-1
   map onto the SAME substrate and held-out decode is `0.538` (~4.3× chance). Secondary causes are real but
@@ -43,7 +47,7 @@ scale-robust ruler, beyond what matched capacity alone can buy?
   `restrictedEnergy_hasGradientAt`, `:148` `binding_unique_critical_of_strictMonoGrad`, `:164`
   `kuramoto_binding_omegaLimit_subset_critical`); the architecture-agnostic EP anchor
   (`FiniteTempEP.lean:206` `finiteTempEP`, general `u`, no cosine); `R0(2/π)=0.30320246`
-  (`R0Interval.lean:248,253` `R0_two_div_pi_bound`). Nothing in THIS rig is Lean-blessed; it is **MEASURED**.
+  (`R0Interval.lean:253` `R0_two_div_pi_bound`). Nothing in THIS rig is Lean-blessed; it is **MEASURED**.
 
 ---
 
@@ -251,7 +255,7 @@ both-way; the rig decides.**
   paths; a `g`-sweep would be a *separate* pre-registered rig, not a verdict knob here.
 - **No BKT / `2/π` test.** The all-to-all graph has no critical point; the ordered/stiff regime is a phase,
   not a critical `K`. Whether the separation-optimal `K` extrapolates to `R0(2/π)=0.30320246`
-  (`R0Interval.lean:248`) under FSS on a 2D XY lattice is untested (the diagnosis's standing S3 open).
+  (`R0Interval.lean:253` `R0_two_div_pi_bound`) under FSS on a 2D XY lattice is untested (the diagnosis's standing S3 open).
 - **Kernel status.** Nothing here is Lean-blessed; the cited kernel nodes frame the substrate. The rig is
   **MEASURED**.
 
@@ -264,13 +268,19 @@ citing: `docs/W2_DIAGNOSIS_2026-07-08.md`, `docs/READOUT_LEDGER_2026-07-08.md`, 
 Frozen shas `git cat-file`-verified this session: `062cd39` (DG-FAILS), `31d108c` (GROWTH-HELPS-BUT-DOF-ONLY),
 `38d8d39` (settle-timecourse), `9b9b6d9` (SUBSTRATE-NOT-READOUT). Lean line-existence grep-verified:
 `Foundation/Rung0_Substrate/BindingRelaxation.lean:90,148,164`, `.../FiniteTempEP.lean:206`,
-`.../R0Interval.lean:248,253`. HEAD at build time `234cf4e`.*
+`.../R0Interval.lean:253` (`R0_two_div_pi_bound`). HEAD at build time `234cf4e`.*
 
-### Launch (GATED — do NOT fire without pinning against a commit)
+### Launch (GATED — the rig REFUSES to fire until this prereg is git-committed clean)
+
+The verdict battery is behind a hard gate (`w2_intervention.py:main`, mirroring `mouth_lattice.py`): it
+runs the SMOKE by default and fires the 3-seed verdict **only** with `--run --confirm-verdict` AND this
+prereg git-tracked clean in the `foundation/` inner repo. A bare `python3 w2_intervention.py` runs the
+smoke (safe default) — it can NOT silently fire the verdict.
 
 ```
 cd experiments/ep_kuramoto
-../../../.venv/bin/python3 w2_intervention.py            # full 3-seed verdict; writes w2_intervention_results.json
+../../../.venv/bin/python3 w2_intervention.py --smoke                    # machinery + verdict-scale pre-cert gate; NOT the verdict
+../../../.venv/bin/python3 w2_intervention.py --run --confirm-verdict    # GATED 3-seed verdict; refuses unless THIS prereg is committed clean; writes w2_intervention_results.json
 ```
 
 Estimated runtime **< 30 s** (single-seed verdict config measured ~1 s; 3 seeds + pre-cert). The verdict

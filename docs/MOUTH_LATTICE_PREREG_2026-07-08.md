@@ -31,8 +31,11 @@ All three FORCED/physical readouts sit at the parameter-free **floor** (`0.487�
 **learned-linear** map reads the **ceiling** `0.979`; `Δ_nl≈0` (nonlinearity contributes nothing). *The
 discriminating projection cannot be DERIVED — it must be FIT.* The three-walls decomposition
 (`READOUT_LEDGER_2026-07-08.md:99–105`, verified): **W1 dynamics** = the cancellation theorem
-(`ROUTING-FAILS`); **W2 representation/separation** = `DG-FAILS-INFO-ABSENT` (`062cd39`) — the only
-remaining wall; **W3 decodability** = `READOUT-LEARNED-LINEAR-CEILING` — CLOSED.
+(`ROUTING-FAILS`); **W2 representation/separation** = `DG-FAILS-INFO-ABSENT` (`062cd39`) — the **gating
+wall** (W3's result is conditional on it); **W3 decodability** = `READOUT-LEARNED-LINEAR-CEILING` —
+**RESOLVED-BY-CONCESSION, scoped-to-toy**: a learned-linear map reads the ceiling on a toy vehicle whose
+signal was planted, so its "closure" is conditional on the substrate separating at all — which is W2
+(`ERRATA_2026-07-09.md` §E5).
 
 **The Q3 question this rig answers empirically.** The theory doc (`MOUTH_AS_LATTICE_2026-07-08.md`) proves,
 by algebra + the kernel, that the "learned-linear map" is — written the other way — a native
@@ -183,9 +186,9 @@ re-runs the pre-cert + the adjudicator self-test and ABORTS on any failure.
 | Clamped WTA settle ⇒ ω-limit ⊆ joint critical set (mod `hflow`); global non-uniqueness = the symbol set | **PROVEN-KERNEL** (conditional) | `BindingRelaxation.lean:90, 148, 164` |
 | Symmetry-breaking of a degenerate pair by an asymmetric drive (the WTA seed) | **PROVEN-KERNEL** | `Growth.lean:233` (`differentiation_separates`) |
 | Clean-winner `g·m > h₁h₂`; energy gap `2m`; three failure modes (Hessian) — reproduced by the settle | **DERIVED** + **MEASURED** (smoke) | `MOUTH_AS_LATTICE §3.2–3.3`; rig `wta_synthetic_selftest` |
-| Phase-offset `δ_{a,r}` = curl-free static gauge on readout edges (EP-clean) | **DERIVED** + **CARRIED** | `MOUTH_AS_LATTICE §1.2/§4b`; `READOUT_LEDGER_2026-07-08.md:81–83` |
+| Phase-offset `δ_{a,r}` = fixed static bond-phase field on readout edges (EP-clean by time-independence; NOT curl-free — gauge-invariant content = its `(N_R−1)(A−1)` curls) | **DERIVED** + **CARRIED** | `MOUTH_AS_LATTICE §1.2/§4b`; `READOUT_LEDGER_2026-07-08.md:81–83` |
 | Cancellation theorem (asymmetric bond's antisymmetric part cancels in the cosine energy) | **DERIVED-PAPER** (carried) | `READOUT_LEDGER_2026-07-08.md:40–44` |
-| Ceiling `0.979` / floor `0.508` / `Δ_nl≈0`; W3 CLOSED, W2 remains | **MEASURED** (frozen) | `78863ea`; `READOUT_LEDGER_2026-07-08.md:99–105` |
+| Ceiling `0.979` / floor `0.508` / `Δ_nl≈0`; W3 RESOLVED-BY-CONCESSION (scoped-to-toy, conditional on W2), W2 gates | **MEASURED** (frozen) | `78863ea`; `READOUT_LEDGER_2026-07-08.md:99–105`; `ERRATA_2026-07-09.md` §E5 |
 | WTA decodes by basin = attractor-decision mechanism | **CARRIED** | `READOUT_NEUROSCIENCE_2026-07-08.md:107–135` (Wang 2002/08) |
 | Verdict config matches the ceiling rig; matched-capacity DOF | **CARRIED** | `READOUT_CANDIDATES_PREREG_2026-07-08.md:136–140, 156–163` |
 | All §2 tokens + top verdict | **HYPOTHESIS** (verdict NOT fired) | this doc §2; rig `adjudicate` |

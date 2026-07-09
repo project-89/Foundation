@@ -1,0 +1,219 @@
+{
+  "mode": "smoke",
+  "config": {
+    "C": 4,
+    "d_mean": 6,
+    "n_syn": 8,
+    "jitter": 0.15,
+    "frac_fit": 0.5,
+    "frac_val": 0.25,
+    "N_C": 6,
+    "N_D": 3,
+    "N_R": 6,
+    "N_H": 8,
+    "n_ctx": 2,
+    "n_iter": 20,
+    "g0": 1.5,
+    "pop_sigma": 1.0,
+    "knobs_phase": [
+      1.0,
+      2.0
+    ],
+    "knobs_omega": [
+      1.0,
+      3.0
+    ],
+    "knobs_pop": [
+      3.0
+    ],
+    "seeds": [
+      0
+    ]
+  },
+  "precert": {
+    "planted_acc": 0.9583333333333334,
+    "planted_dprime": 3.871621909552889,
+    "null_acc": 0.19791666666666666,
+    "null_dprime_floor": 0.4519760963087207,
+    "chance": 0.25,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "selftest": {
+    "PHYSICAL-MAP-WINS": {
+      "want": "PHYSICAL-MAP-WINS",
+      "got": "PHYSICAL-MAP-WINS",
+      "pass": true
+    },
+    "HAND-DESIGN-STILL-BEST": {
+      "want": "HAND-DESIGN-STILL-BEST",
+      "got": "HAND-DESIGN-STILL-BEST",
+      "pass": true
+    },
+    "SIMILARITY-IS-ALL-THAT-MATTERS": {
+      "want": "SIMILARITY-IS-ALL-THAT-MATTERS",
+      "got": "SIMILARITY-IS-ALL-THAT-MATTERS",
+      "pass": true
+    },
+    "ALL-FAIL": {
+      "want": "ALL-FAIL",
+      "got": "ALL-FAIL",
+      "pass": true
+    },
+    "VOID_precert": {
+      "want": "VOID",
+      "got": "VOID",
+      "pass": true
+    },
+    "VOID_floor": {
+      "want": "VOID",
+      "got": "VOID",
+      "pass": true
+    },
+    "VOID_mapbroken": {
+      "want": "VOID",
+      "got": "VOID",
+      "pass": true
+    }
+  },
+  "seed_row": {
+    "seed": 0,
+    "chance": 0.25,
+    "per_arm": {
+      "golden_phase": {
+        "channel": "phase",
+        "best_knob": 1.0,
+        "val_acc": 0.3125,
+        "heldout_acc": 0.3125,
+        "drive_ceiling_acc": 0.0,
+        "knobs": [
+          1.0
+        ]
+      },
+      "m1_phase": {
+        "channel": "phase",
+        "best_knob": 1.0,
+        "val_acc": 0.4375,
+        "heldout_acc": 0.4375,
+        "drive_ceiling_acc": 1.0,
+        "knobs": [
+          1.0,
+          2.0
+        ]
+      },
+      "omega_jl": {
+        "channel": "omega",
+        "best_knob": 1.0,
+        "val_acc": 0.1875,
+        "heldout_acc": 0.1875,
+        "drive_ceiling_acc": 1.0,
+        "knobs": [
+          1.0,
+          3.0
+        ]
+      },
+      "population_phase": {
+        "channel": "phase",
+        "best_knob": 3.0,
+        "val_acc": 0.1875,
+        "heldout_acc": 0.375,
+        "drive_ceiling_acc": 1.0,
+        "knobs": [
+          3.0
+        ]
+      },
+      "omega_golden": {
+        "channel": "omega",
+        "best_knob": 3.0,
+        "val_acc": 0.125,
+        "heldout_acc": 0.4375,
+        "drive_ceiling_acc": 0.25,
+        "knobs": [
+          1.0,
+          3.0
+        ]
+      },
+      "m1_phase_SCR": {
+        "channel": "phase",
+        "best_knob": 2.0,
+        "val_acc": 0.375,
+        "heldout_acc": 0.25,
+        "drive_ceiling_acc": 0.25,
+        "knobs": [
+          1.0,
+          2.0
+        ]
+      },
+      "omega_jl_SCR": {
+        "channel": "omega",
+        "best_knob": 1.0,
+        "val_acc": 0.3125,
+        "heldout_acc": 0.25,
+        "drive_ceiling_acc": 0.125,
+        "knobs": [
+          1.0,
+          3.0
+        ]
+      },
+      "population_phase_SCR": {
+        "channel": "phase",
+        "best_knob": 3.0,
+        "val_acc": 0.25,
+        "heldout_acc": 0.1875,
+        "drive_ceiling_acc": 0.375,
+        "knobs": [
+          3.0
+        ]
+      }
+    },
+    "dof_ok": true,
+    "dof_checks": {
+      "P_shape_NCxd": true,
+      "centers_shape_NCxd": true,
+      "all_drive_dims_eq_NC": true,
+      "all_read_dims_eq_2NR": true,
+      "scramble_shares_parent_projection": true
+    }
+  },
+  "means": {
+    "chance": 0.25,
+    "precert_pass": true,
+    "selftest_ok": true,
+    "dof_ok": true,
+    "acc_golden_phase": 0.3125,
+    "ceil_golden_phase": 0.0,
+    "knob_golden_phase": 1.0,
+    "acc_m1_phase": 0.4375,
+    "ceil_m1_phase": 1.0,
+    "knob_m1_phase": 1.0,
+    "acc_omega_jl": 0.1875,
+    "ceil_omega_jl": 1.0,
+    "knob_omega_jl": 1.0,
+    "acc_population_phase": 0.375,
+    "ceil_population_phase": 1.0,
+    "knob_population_phase": 3.0,
+    "acc_omega_golden": 0.4375,
+    "ceil_omega_golden": 0.25,
+    "knob_omega_golden": 3.0,
+    "acc_m1_phase_SCR": 0.25,
+    "ceil_m1_phase_SCR": 0.25,
+    "knob_m1_phase_SCR": 2.0,
+    "acc_omega_jl_SCR": 0.25,
+    "ceil_omega_jl_SCR": 0.125,
+    "knob_omega_jl_SCR": 1.0,
+    "acc_population_phase_SCR": 0.1875,
+    "ceil_population_phase_SCR": 0.375,
+    "knob_population_phase_SCR": 3.0,
+    "scr_m1_phase": 0.25,
+    "scr_omega_jl": 0.25,
+    "scr_population_phase": 0.1875
+  },
+  "adjudication": {
+    "verdict": "VOID",
+    "reason": "floor gate: golden acc 0.312 not at chance 0.250 (|.|>0.06) -> anchor broken",
+    "structural_ok": true
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 0.2
+}

@@ -2,8 +2,9 @@
 """
 W2-INTERVENTION RIG — DOES THE M-1 SIMILARITY-PRESERVING INPUT MAP BREAK THE W2 WALL?  (OWN NEW FILE)
 
-W2 (REPRESENTATION / SEPARATION — docs/READOUT_LEDGER_2026-07-08.md:104) is the ONLY remaining wall:
-the invariant key is NOT written into the settled L1 state, so even a SUPERVISED upper bound reads only
+W2 (REPRESENTATION / SEPARATION — docs/READOUT_LEDGER_2026-07-08.md:104) is the GATING wall — the one on
+which the (scoped-to-toy, RESOLVED-BY-CONCESSION) W3 readout result is itself conditional (ERRATA_2026-07-09.md
+§E5): the invariant key is NOT written into the settled L1 state, so even a SUPERVISED upper bound reads only
 d'~=1.0 (DG-FAILS-INFO-ABSENT, frozen token 062cd39, STATE.md:67).  The W2 DIAGNOSIS
 (docs/W2_DIAGNOSIS_2026-07-08.md, probe w2_separation_diagnosis.py) localized W2 as MULTI-CAUSE, rank-1
 INPUT-MAP-BOUND: under the golden-ratio hash the settled state carries NO separable concept identity
@@ -57,13 +58,17 @@ No engine, no lake, no git write.  Substrate faithful to rolling_ep.py:63,156-23
 w2_separation_diagnosis.py).
 
   GATE, do NOT fire.  Run:
-    python3 w2_intervention.py --smoke      (tiny; machinery + pre-cert gate only, <2 min)
-    python3 w2_intervention.py              (full verdict battery, 3 seeds; writes results json)
+    python3 w2_intervention.py --smoke                    (machinery + verdict-scale pre-cert gate; NOT the verdict)
+    python3 w2_intervention.py --run --confirm-verdict    (GATED 3-seed verdict; REFUSES unless the prereg is
+                                                           git-committed clean; writes results json)
+  A bare `python3 w2_intervention.py` runs the SMOKE (safe default) — it will NOT fire the verdict.
 """
 
 import argparse
 import json
 import os
+import subprocess
+import sys
 import time
 
 import numpy as np
@@ -71,6 +76,7 @@ from scipy.cluster.vq import kmeans2
 from scipy.optimize import linear_sum_assignment
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
+PREREG = "docs/W2_INTERVENTION_PREREG_2026-07-08.md"   # the frozen pre-registration this verdict answers to
 
 # ---- physical constants (verified on disk this session) ----
 PHI_GOLD = (1.0 + np.sqrt(5.0)) / 2.0     # golden ratio (rolling_ep.py:63) — the meaning-destroying base
@@ -520,31 +526,49 @@ def adjudicate(means, chance):
 
 
 # =====================================================================================================
+# GATE — refuse the verdict until the prereg is git-committed clean (mouth_lattice.py:865-881 idiom)
+# =====================================================================================================
+def prereg_committed():
+    root = os.path.abspath(os.path.join(_HERE, "..", ".."))
+    path = os.path.join(root, PREREG)
+    if not os.path.exists(path):
+        return False, f"{PREREG} does not exist (commit it BEFORE launch)"
+    try:
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", PREREG],
+                                 cwd=root, capture_output=True, text=True)
+        if tracked.returncode != 0:
+            return False, f"{PREREG} is not git-tracked (commit it BEFORE launch)"
+        dirty = subprocess.run(["git", "diff", "--name-only", "HEAD", "--", PREREG],
+                               cwd=root, capture_output=True, text=True)
+        if dirty.stdout.strip():
+            return False, f"{PREREG} has UNCOMMITTED changes (freeze it BEFORE launch)"
+    except Exception as e:   # noqa: BLE001
+        return False, f"git check failed: {e}"
+    return True, "committed"
+
+
+# =====================================================================================================
 # main
 # =====================================================================================================
 def _meanarm(S, arm, field):
     return float(np.mean([s[arm][field] for s in S]))
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-    args = ap.parse_args()
+def run_flow(smoke, seeds):
     t0 = time.time()
 
-    if args.smoke:
+    if smoke:
         cfg = {"C": 4, "d_mean": 6, "n_syn": 6, "jitter": 0.15, "frac_train": 0.5,
                "N_C": 6, "N_D": 3, "N_R": 6, "N_H": 8, "n_ctx": 2, "n_iter": 20,
-               "g_op": 3.0, "gain": 1.0, "N_extra": 8, "seeds": args.seeds[:1]}
+               "g_op": 3.0, "gain": 1.0, "N_extra": 8, "seeds": seeds[:1]}
     else:
         cfg = {"C": 8, "d_mean": 8, "n_syn": 12, "jitter": 0.15, "frac_train": 0.5,
                "N_C": 8, "N_D": 4, "N_R": 8, "N_H": 14, "n_ctx": 4, "n_iter": 40,
-               "g_op": 3.0, "gain": 1.0, "N_extra": 12, "seeds": args.seeds}
+               "g_op": 3.0, "gain": 1.0, "N_extra": 12, "seeds": seeds}
     chance = 1.0 / cfg["C"]
 
     print("=" * 98)
-    print(f"W2-INTERVENTION RIG  (smoke={args.smoke}, seeds={cfg['seeds']}, C={cfg['C']}, chance={chance:.3f}, "
+    print(f"W2-INTERVENTION RIG  (smoke={smoke}, seeds={cfg['seeds']}, C={cfg['C']}, chance={chance:.3f}, "
           f"g_op={cfg['g_op']} [ordered/stiff])")
     print("=" * 98)
 
@@ -563,7 +587,7 @@ def main():
     if not pc["pass"]:
         json.dump({"config": cfg, "precert": pc, "verdict": {"token": "VOID",
                    "why": "pre-cert failed its two-sided guard -> rulers UNCERTIFIED."}, "aborted": True},
-                  open(os.path.join(_HERE, "w2_intervention_results%s.json" % ("_smoke" if args.smoke else "")), "w"),
+                  open(os.path.join(_HERE, "w2_intervention_results%s.json" % ("_smoke" if smoke else "")), "w"),
                   indent=2, default=float)
         print("\nVERDICT: VOID (pre-cert failed -> rulers uncertified; results not scored).")
         print(f"\n({round(time.time()-t0,1)}s)")
@@ -610,9 +634,30 @@ def main():
                               "SUP_DECODE_MARGIN": SUP_DECODE_MARGIN, "CTRL_MARGIN": CTRL_MARGIN,
                               "CEILING_FLOOR_DPRIME": CEILING_FLOOR_DPRIME},
            "runtime_seconds": round(time.time() - t0, 1)}
-    path = os.path.join(_HERE, "w2_intervention_results%s.json" % ("_smoke" if args.smoke else ""))
+    path = os.path.join(_HERE, "w2_intervention_results%s.json" % ("_smoke" if smoke else ""))
     json.dump(out, open(path, "w"), indent=2, default=float)
     print(f"\n({round(time.time()-t0,1)}s)  wrote {os.path.basename(path)}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--smoke", action="store_true",
+                    help="machinery + verdict-scale pre-cert gate at smoke scale; NOT the verdict")
+    ap.add_argument("--run", action="store_true", help="the frozen 3-seed verdict battery (GATED)")
+    ap.add_argument("--confirm-verdict", action="store_true")
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    args = ap.parse_args()
+    # SAFE DEFAULT: --smoke, or ANY invocation without --run, runs the smoke — a bare
+    # `python3 w2_intervention.py` can NOT fire the verdict (the punch this gate closes).
+    if args.smoke or not args.run:
+        run_flow(smoke=True, seeds=args.seeds)
+        return
+    if not args.confirm_verdict:
+        sys.exit(f"VERDICT RUN GATED: requires --confirm-verdict AND {PREREG} git-committed BEFORE launch.")
+    ok, why = prereg_committed()
+    if not ok:
+        sys.exit(f"VERDICT RUN GATED: {why}")
+    run_flow(smoke=False, seeds=args.seeds)
 
 
 if __name__ == "__main__":

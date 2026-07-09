@@ -44,8 +44,11 @@ the guards is `READOUT_CANDIDATES_PREREG_2026-07-08.md:77–130`; the diagnosis 
 
 The three-walls decomposition (`READOUT_LEDGER_2026-07-08.md:99–105`): **W1 dynamics** = the cancellation
 theorem (`ROUTING-FAILS`, DERIVED); **W2 representation/separation** = `DG-FAILS-INFO-ABSENT` (`062cd39`)
-— **the only remaining wall**; **W3 decodability** = `READOUT-LEARNED-LINEAR-CEILING` — **CLOSED: learned
-linear suffices**. This doc lives on W3: it asks what the "learned linear map" *is*, natively. The claim
+— **the gating wall** (W3's result is conditional on it); **W3 decodability** =
+`READOUT-LEARNED-LINEAR-CEILING` — **RESOLVED-BY-CONCESSION, scoped-to-toy**: a learned linear map reads
+the ceiling on a toy vehicle whose signal was planted, so its "closure" is **conditional on the substrate
+separating at all — which is W2** (`ERRATA_2026-07-09.md` §E5). This doc lives on W3: it asks what the
+"learned linear map" *is*, natively. The claim
 of the doc is that W3's answer — "learned linear" — is **not** a concession that the Mouth is foreign;
 read correctly it is a statement that the Mouth is an **output oscillator layer with learnable K**.
 
@@ -108,13 +111,21 @@ the coupling to the constant reference site — this reproduces the rig's `lin_d
 > output-oscillator layer with complex (magnitude+phase-offset) couplings, read at the reference phase.**
 
 Two structural remarks, both load-bearing later:
-- **The phase-offset `δ_{a,r}` is a static gauge twist on the readout edge.** A purely *real* (symmetric,
-  `δ=0`) coupling gives only a `cos θ_r` response in the energy; the independent `sin θ_r` weight the
-  ceiling ridge needs comes exactly from `δ_{a,r}≠0` — a fixed per-edge phase twist `c = J e^{iδ}`. This
-  is the **time-independent Hermitian twist** `K⊙e^{iA}` the routing analysis blesses as *curl-free ⇒
-  EP-clean by derivation* (`READOUT_LEDGER_2026-07-08.md:81–83`, CARRIED/DERIVED). The Mouth's
-  discriminating power lives in a **theorem-legal static gauge on the substrate→output edges**, not in
-  any non-reciprocal in-substrate bond.
+- **The phase-offset `δ_{a,r}` is a static bond-phase field on the readout edges — EP-clean because it is
+  FIXED, not because it is "curl-free".** A purely *real* (symmetric, `δ=0`) coupling gives only a
+  `cos θ_r` response in the energy; the independent `sin θ_r` weight the ceiling ridge needs comes exactly
+  from `δ_{a,r}≠0` — a fixed per-edge phase twist `c = J e^{iδ}` (a Hermitian, time-independent coupling
+  `K⊙e^{iA}`, `A_{ji}=−A_{ij}`). **What makes the settle EP-clean is that `δ` is held fixed:** for any
+  fixed `δ`, `E = −Σ J_{a,r} cos(θ_r − ψ_a − δ_{a,r})` is a genuine scalar potential, so `θ̇ = −∇E` is a
+  gradient flow (EP-safe) *regardless of curl* — **time-independence, not curl-freeness, is what buys the
+  cleanliness** (contrast the driven/resonance corner, `READOUT_LEDGER_2026-07-08.md:81–83`, which is
+  time-DEPENDENT and therefore non-gradient). **And `δ` is generally NOT curl-free:** on the complete
+  bipartite readout graph (`N_R` readout sites × `A` output symbols) the `N_R·A` offsets carry only
+  `N_R+A−1` gauge freedoms (site-wise phase redefinitions, minus one global), leaving `(N_R−1)(A−1)`
+  gauge-INVARIANT plaquette curls (holonomies) — real, non-gauge content. That gauge-invariant holonomy
+  IS the discriminating rotation. The Mouth's power lives in a **theorem-legal static frame on the
+  substrate→output edges** whose fittable content is its holonomy, not in any non-reciprocal in-substrate
+  bond.
 - **This is why the FORCED readouts failed and the fit one worked.** The diagnosis found `settled(R) ≈
   M·c_v` — the settle applies a linear remap `M`; the emergent decode templates the *input* codeword
   `c_v` (real, `δ=0`), while the info sits at `M·c_v`, which carries the *rotation* `M` — precisely the
@@ -383,8 +394,10 @@ EP-trainable by `finiteTempEP` (§2), while the **phase-offset** `δ_{a,r}` (the
 `M·c_v`) is the non-gradient / gauge part. **The key distinction from routing:** the output oscillators are
 a **fixed, exogenous, labeled** symbol set (the alphabet is always exogenous,
 `READOUT_CANDIDATES_PREREG_2026-07-08.md:71`), so `δ_{a,r}` is a **fixed per-edge phase twist** — a
-*static* gauge (curl-free ⇒ EP-clean, `READOUT_LEDGER:81–83`), fit once and frozen, **not** a
-content-dependent runtime overlay. So the interference is the **mild** two-timescale (slow symmetric
+*static* frame that is EP-clean **because it is time-independent** (a fixed `δ` keeps `θ̇=−∇E` a gradient
+flow for a Hermitian coupling, `READOUT_LEDGER:81–83`; its gauge-invariant content is its `(N_R−1)(A−1)`
+plaquette curls, §1.2 — it is NOT curl-free), fit once and frozen, **not** a content-dependent runtime
+overlay. So the interference is the **mild** two-timescale (slow symmetric
 substrate `K` via EP; a Mouth phase-frame `δ` fit once and carried), not the **hostile** routing kind
 (`ROUTING-FAILS`, W1). Honest residue: `δ` still must be *fit* (it is not derivable — that is the whole
 content of `78863ea`), so the Mouth carries `~2N_R·A` trained DOF the physics does not hand you for free.
@@ -402,9 +415,10 @@ what's fit, not lost accuracy.** MEASURED.
 **(d) The cost the reframe does NOT pay down (stated plainly).** Making the Mouth lattice **does not create
 separation the substrate never wrote**. The linear ceiling itself decays `0.979→0.877→0.721` with
 dependency length and hits `UNRESOLVED-INFO-ABSENT` at Δ=3 (`78863ea`) — a **W2** signature. A native
-output-oscillator layer reaches *whatever the linear ceiling is*; it cannot exceed it. **W3 is what this
-doc closes; W2 (`DG-FAILS-INFO-ABSENT`, the only remaining wall, `READOUT_LEDGER:104`) is untouched.**
-MEASURED / carried honestly.
+output-oscillator layer reaches *whatever the linear ceiling is*; it cannot exceed it. **W3 is the wall
+this doc addresses — but only RESOLVED-BY-CONCESSION and scoped-to-toy (its "closure" is conditional on W2,
+`ERRATA_2026-07-09.md` §E5); W2 (`DG-FAILS-INFO-ABSENT`, the gating wall, `READOUT_LEDGER:104`) is
+untouched.** MEASURED / carried honestly.
 
 ---
 
@@ -427,7 +441,8 @@ parameters — or (B) a *bolted-on trained MLP* — foreign to the lattice. The 
 
 > **The synthesis: the Mouth is MORE LATTICE, trained by lattice law.** An output-oscillator layer whose
 > (i) magnitude couplings are EP-trained like the substrate's `K` (`finiteTempEP`, §2), (ii) phase-offsets
-> are a fixed curl-free **static gauge** on the readout edges (theorem-legal, §1.2/§4b), (iii) symbol
+> are a **fixed static frame** on the readout edges — EP-clean by time-independence, its fittable content
+> the gauge-invariant holonomy (theorem-legal, §1.2/§4b), (iii) symbol
 > selection is **WTA by lateral inhibition** (negative couplings, legal, §3), (iv) decode **IS the settle**
 > (binding atom, §3.4). The brain's "same matter for everything" intuition is vindicated at the level the
 > kernel supports: the readout is the substrate's own physics, one layer deeper, with learnable `K`.
@@ -502,9 +517,9 @@ into MEASURED tokens, and it will **localize the W2 boundary** as the margin `m`
 |---|---|---|
 | `finiteTempEP` stated for GENERAL finite `ι` + GENERAL energy `u`, NO cosine; `∂_K⟨L⟩_free=−∂_λ⟨∂_K u⟩` | **PROVEN-KERNEL** | `FiniteTempEP.lean:67, 72, 89, 103, 150, 206–211, 228` |
 | Learned-linear head ≅ output-oscillator layer with complex couplings; `⟨W_a,[cosθ,sinθ]⟩=Re⟨c_a,e^{iθ}⟩`, DOF `2N_R↔N_R`-complex | **DERIVED** (algebra, §1.2) | this doc §1; ridge basis `[cosθ,sinθ,1]`, `lin_dof=(2N_R+1)A` at `READOUT_CANDIDATES_PREREG_2026-07-08.md:62,138` |
-| Phase-offset `δ_{a,r}` = curl-free static gauge on readout edges (EP-clean) | **DERIVED** + **CARRIED** | this doc §1.2/§4b; static-gauge cleanliness `READOUT_LEDGER_2026-07-08.md:81–83` |
+| Phase-offset `δ_{a,r}` = fixed static bond-phase field on readout edges (EP-clean by time-independence; gauge-invariant content = its `(N_R−1)(A−1)` curls — NOT curl-free) | **DERIVED** + **CARRIED** | this doc §1.2/§4b; static-frame cleanliness `READOUT_LEDGER_2026-07-08.md:81–83` |
 | Settle applies linear remap `M`; emergent decode templates un-rotated `c_v` ⇒ FORCED fails, fit works | **MEASURED** | `78863ea`; `READOUT_DIAGNOSIS_2026-07-08.md:19–34` (via `READOUT_CANDIDATES_PREREG:30–41`) |
-| Ceiling `0.979` (learned linear), floor `0.487–0.537`, `Δ_nl≈0`; W3 CLOSED, W2 remains | **MEASURED** (frozen) | `78863ea` (verified `git cat-file`); `READOUT_LEDGER_2026-07-08.md:99–105` |
+| Ceiling `0.979` (learned linear), floor `0.487–0.537`, `Δ_nl≈0`; W3 RESOLVED-BY-CONCESSION (scoped-to-toy, conditional on W2), W2 gates | **MEASURED** (frozen) | `78863ea` (verified `git cat-file`); `READOUT_LEDGER_2026-07-08.md:99–105`; `ERRATA_2026-07-09.md` §E5 |
 | WTA = cosine energy with negative couplings; negative `K` legal (bddBelow uses `\|K\|`) | **PROVEN-KERNEL** | `Kuramoto.lean:36, 51–62, 79` |
 | Clamped WTA settle ⇒ ω-limit ⊆ joint critical set; `hbdd` automatic; only `hflow` frontier | **PROVEN-KERNEL** (mod `hflow`) | `BindingRelaxation.lean:90, 120–131, 164–175`; unconditional on un-clamped energy `KuramotoFlowGlobal.lean:338` |
 | Global non-uniqueness of the WTA energy is a FEATURE; leg (iii) conditional on convex branch only | **PROVEN-KERNEL** (conditional) | `BindingRelaxation.lean:137–147, 148–155` |
@@ -527,7 +542,7 @@ only**; **W2/separation (`DG-FAILS-INFO-ABSENT`, `062cd39`) is untouched** — t
 what the substrate separated and cannot exceed the (W2-bounded) linear ceiling. (5) Toy scale (`N=28,
 A=2`, numpy, not the engine): the *geometry* transfers, absolute accuracies do not
 (`READOUT_CANDIDATES_PREREG_2026-07-08.md:198`). (6) Keystones untouched: `z=4`, `K_BKT`, `R₀(2/π)=
-0.30320246` (`R0Interval.lean`) cited only at their proven tier, and none appears in any derivation above
+0.30320246` (`R0Interval.lean:253` `R0_two_div_pi_bound`) cited only at their proven tier, and none appears in any derivation above
 (anti-circularity: the §3 clean-winner condition carries no canon constant).
 
 *One sentence: the readout the program had to FIT — the learned linear map — is, written the other way, an

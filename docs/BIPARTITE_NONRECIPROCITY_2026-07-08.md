@@ -15,7 +15,7 @@ directly, which is then **not the gradient of any scalar**. That buys directed r
 price — **no energy ⇒ no free-energy identity ⇒ EP's learning precondition breaks** — forcing exactly
 the two-timescale split the theorem already names. For US it is the structurally-correct home for the
 *overlay slot*, but it supplies a **wire, not a key**, so as a standalone it reproduces
-FLASH-ROUTES-BUT-TRIVIAL; it does not touch W2, the only remaining wall.
+FLASH-ROUTES-BUT-TRIVIAL; it does not touch W2, the gating wall.
 
 **Tiers (honest, never rounded up).** PROVEN-KERNEL [Lean, blessed-three `{propext, Classical.choice,
 Quot.sound}`] · PROVEN-PAPER [proof shown, not Lean-certified] · DERIVED · MEASURED [frozen token+sha]
@@ -244,9 +244,11 @@ correctly outside S2 — but it is a bias/input, not an off-diagonal router; it 
 ## 6. RANKED VERDICT — is non-reciprocity a live routing mechanism for US?
 
 The decisive framing (READOUT_LEDGER §3): **W1 is not the binding wall.** The cancellation theorem
-already *explains* the nine in-medium negatives and *tells us* routing must be a fast non-gradient
-overlay. Non-reciprocity is **one such overlay** — and a structurally sound, genuinely-new one. But the
-**only remaining wall is W2** (`DG-FAILS-INFO-ABSENT`, `062cd39`, STATE.md:67): the context-invariant key
+*reproduces* ROUTING-FAILS (the in-energy delegation class) and *tells us* routing must be a fast
+non-gradient overlay — it does **not** by itself explain all nine in-medium negatives (it is silent about
+RESONANCE-FAILS and GAUGE-FAILS; `ERRATA_2026-07-09.md` §E5). Non-reciprocity is **one such overlay** —
+and a structurally sound, genuinely-new one. But the **gating wall is W2** (`DG-FAILS-INFO-ABSENT`,
+`062cd39`, STATE.md:67): the context-invariant key
 is not present at the L1 readout. Non-reciprocity supplies a **wire**, not a **key** — to make `K_ij`
 non-reciprocal *for the right pair* you must already know the query→target association, which is exactly
 the absent key. This is the FLASH lesson verbatim (STATE.md:66, `5293052`,
@@ -297,9 +299,11 @@ energy" — DERIVED (paper-level) but **never formalized** — is now kernel-cer
 | `kuramotoGrad_antisym_eq_zero` | antisym `A` ⇒ `kuramotoGrad A φ = 0` | force cancellation |
 | `kuramotoGrad_eq_symPart` | `kuramotoGrad K φ = kuramotoGrad K⁺ φ` | **W1**: only `K⁺` exerts force |
 
-**node_count before: 137 (HEAD `d17cbf1`). node_count after: 143 (+6).** This is the lemma that explains
-the nine frozen in-medium routing negatives: any content-addressed routing delegated to the settle inside
-`H` is annihilated by `kuramotoGrad_eq_symPart`, on any graph, with any coupling — bipartite included.
+**node_count before: 137 (HEAD `d17cbf1`). node_count after: 143 (+6).** This is the lemma that
+*reproduces* ROUTING-FAILS: any content-addressed routing delegated to the settle inside `H` is
+annihilated by `kuramotoGrad_eq_symPart`, on any graph, with any coupling — bipartite included. It covers
+the in-ENERGY delegation class only; it does **not** explain RESONANCE-FAILS or GAUGE-FAILS
+(`ERRATA_2026-07-09.md` §E5).
 
 ---
 
