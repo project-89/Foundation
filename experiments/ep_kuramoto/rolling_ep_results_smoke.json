@@ -1,0 +1,156 @@
+{
+  "mode": "smoke",
+  "config": {
+    "A": 2,
+    "D": 3,
+    "N_S": 5,
+    "N_R": 5,
+    "N_H": 8,
+    "gap": 3,
+    "gap_sweep": [
+      3
+    ],
+    "beta": 0.1,
+    "settle_iter": 25,
+    "lr": 0.06,
+    "epochs": 12,
+    "bptt_lr": 0.03,
+    "bptt_epochs": 12,
+    "train_blocks": 10,
+    "ho_blocks": 8,
+    "precert_blocks": 300,
+    "roll_len": 60,
+    "seeds": [
+      0
+    ]
+  },
+  "grammar": {
+    "V": 8,
+    "delta": 4,
+    "n_cue": 10,
+    "oracle": 1.0,
+    "baseline": 0.5
+  },
+  "precert": {
+    "positive": 1.0,
+    "negative": 0.5266666666666666,
+    "baseline": 0.5,
+    "positive_ok": true,
+    "negative_ok": true,
+    "pass": true
+  },
+  "ep_contrast": {
+    "norm": 2.8590546125185936,
+    "finite": true
+  },
+  "arms_seed0": {
+    "accs": {
+      "full": 0.125,
+      "within": 0.375,
+      "shuffled": 0.125,
+      "carry": 0.375,
+      "bptt": 0.75
+    },
+    "chance": 0.5,
+    "q3": {
+      "emergent": 0.125,
+      "mlp": 0.75,
+      "mlp_dof": 20
+    },
+    "q2": {
+      "s_roll": 0.0,
+      "n_constraints": 0,
+      "emit_entropy": -0.0,
+      "emit_hist": [
+        60.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "adjudicator_demo": {
+    "means": {
+      "full": 0.125,
+      "within": 0.375,
+      "shuffled": 0.125,
+      "carry": 0.375,
+      "bptt": 0.75
+    },
+    "sems": {
+      "full": 0.0,
+      "within": 0.0,
+      "shuffled": 0.0,
+      "carry": 0.0,
+      "bptt": 0.0
+    },
+    "chance": 0.5,
+    "Q1": "UNRESOLVED",
+    "Q1_subread": null,
+    "Q2": "DEGENERATE-COLLAPSE",
+    "Q2_s_roll": 0.0,
+    "Q2_entropy": 0.0,
+    "H_collapse": 0.03465735902799726,
+    "Q3": "MLP-TIES",
+    "Q3_emergent": 0.125,
+    "Q3_mlp": 0.75
+  },
+  "adjudicator_selftest": {
+    "pass": true,
+    "cases": {
+      "Q1=LEARNS-TIME/RIDES-STREAM-K": [
+        "ROLLING-EP-LEARNS-TIME",
+        "CREDIT-RIDES-STREAM-K"
+      ],
+      "Q1=LEARNS-TIME/STATE-PERSISTENCE": [
+        "ROLLING-EP-LEARNS-TIME",
+        "CREDIT-IS-STATE-PERSISTENCE"
+      ],
+      "Q1=CREDIT-FAILS": [
+        "TEMPORAL-CREDIT-FAILS",
+        null
+      ],
+      "Q1=UNRESOLVED": [
+        "UNRESOLVED",
+        null
+      ],
+      "Q2": [
+        "GENERATES",
+        "DEGENERATE-COLLAPSE",
+        "NO-BETTER-THAN-BASELINE"
+      ],
+      "Q3": [
+        "EMERGENT-WINS",
+        "MLP-TIES",
+        "BOTH-FAIL"
+      ]
+    }
+  },
+  "determinism": true,
+  "gate_status": {
+    "prereg_committed_clean": true,
+    "detail": "committed",
+    "prereg": "docs/ROLLING_EP_PREREG_2026-07-08.md"
+  },
+  "runtime_projection": {
+    "measured_sec_per_seed_gap": 6.1,
+    "grid_cells": 9,
+    "gaps": [
+      1,
+      2,
+      4
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "projected_minutes": 0.9117747187614441
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 10.0
+}
