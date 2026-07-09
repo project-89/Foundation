@@ -1,0 +1,202 @@
+{
+  "mode": "smoke",
+  "prereg": "docs/MULTIBAND_PREREG_2026-07-08.md",
+  "K_bands": 3,
+  "cfc_map": "2:1",
+  "arms": [
+    "MB",
+    "SB"
+  ],
+  "s1_fairness": {
+    "L": 4,
+    "K": 3,
+    "MB": {
+      "N_sites": 16,
+      "bands": 3,
+      "dof": 48,
+      "n_bonds": 128,
+      "n_within": 96,
+      "n_cross": 32,
+      "k_within": 0.9,
+      "k_x": 2.4,
+      "budget": 163.2
+    },
+    "SB": {
+      "N_sites": 48,
+      "bands": 1,
+      "dof": 48,
+      "n_bonds": 96,
+      "torus": [
+        12,
+        4
+      ],
+      "k_single": 1.7,
+      "budget": 163.2
+    },
+    "G_DOF_pass": true,
+    "G_BUDGET_pass": true,
+    "budget_rel_err": 0.0,
+    "G_SIGN_pass": true,
+    "all_pass": true
+  },
+  "s2_precert": {
+    "eigvec": {
+      "pos_acc": 1.0,
+      "neg_acc": 0.5,
+      "pos_pass": true,
+      "neg_pass": true,
+      "chance": 0.25
+    },
+    "capacity": {
+      "stored_overlap": 0.9311429054323137,
+      "foreign_overlap": 0.4554547709339859,
+      "pos_pass": true,
+      "neg_pass": true
+    },
+    "transform": {
+      "pos_fidT": 1.0,
+      "pos_fid_identity": 0.5088790522327087,
+      "pos_margin": 0.4911209477672913,
+      "neg_fidT": 0.07903666964955493,
+      "neg_fid_identity": 0.08696450604646032,
+      "copy_fidT": 0.5088790522327087,
+      "copy_fid_identity": 1.0,
+      "plant_adjudications": {
+        "exact_transform": "CROSS-BAND-TRANSFORM-WORKS",
+        "identity_copy": "TRIVIAL-COPY",
+        "random": "NO-TRANSFORM"
+      },
+      "pos_pass": true,
+      "neg_pass": true,
+      "adj_reachable_pass": true
+    },
+    "all_pass": true
+  },
+  "s3_build_settle_eigvec": {
+    "mb_per_band_r": [
+      0.9152224617466465,
+      0.6891675991108658,
+      0.7967353038780808
+    ],
+    "eigvec_acc_MB": 1.0,
+    "eigvec_acc_SB": 1.0,
+    "pass": true
+  },
+  "s4_causal": {
+    "response_Kx_on": 0.8739288575972598,
+    "response_Kx_off": 0.0,
+    "causal_pass": true
+  },
+  "s5_capacity": {
+    "MB": {
+      "knee": 1,
+      "alpha_knee": 0.020833333333333332,
+      "D": 48,
+      "recovery_by_P": {
+        "1": 1.0,
+        "2": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "8": 0.0
+      },
+      "recall_beats_cue": true,
+      "p1_recall_m": 0.9495234193900952,
+      "p1_cue_m": 0.7083333333333333,
+      "cue_beat_by_P": {
+        "1": 0.24119008605676195,
+        "2": 0.03315367923619161,
+        "3": -0.35213441500908416,
+        "5": -0.20875589331263483,
+        "8": -0.3527498836656636
+      }
+    },
+    "SB": {
+      "knee": 1,
+      "alpha_knee": 0.020833333333333332,
+      "D": 48,
+      "recovery_by_P": {
+        "1": 1.0,
+        "2": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "8": 0.0
+      },
+      "recall_beats_cue": true,
+      "p1_recall_m": 0.9340097127877931,
+      "p1_cue_m": 0.7083333333333333,
+      "cue_beat_by_P": {
+        "1": 0.22567637945445984,
+        "2": -0.09496405323545382,
+        "3": -0.4059621717387588,
+        "5": -0.18462652986188066,
+        "8": -0.29986303316343277
+      }
+    },
+    "ran": true
+  },
+  "s6_transform": {
+    "result": {
+      "fid_T_MB": 0.6768251727963643,
+      "fid_identity_MB": 0.5613928925944648,
+      "fid_T_SB_control": 0.1636427203863495
+    },
+    "ran": true
+  },
+  "s6b_rho_reported": {
+    "rho": 0.4165655626367824,
+    "sigma_c2": 0.07703022883925711,
+    "sigma_i2": 0.1849174193653218,
+    "var_common": 0.13866936862769771,
+    "var_indep": 0.1232782795768812,
+    "Phi_K_rho": -0.05377150169509637,
+    "predicted_sign": -1,
+    "K": 3,
+    "n_snap": 40,
+    "predicted_token": "BANDS-HURT"
+  },
+  "s7_adjudicators": {
+    "Q1": {
+      "BUY": "BANDS-BUY-CAPACITY",
+      "EQ": "BANDS-EQUIVALENT-TO-SITES",
+      "HURT": "BANDS-HURT",
+      "UNRESOLVED": "UNRESOLVED"
+    },
+    "Q2": {
+      "WORKS": "CROSS-BAND-TRANSFORM-WORKS",
+      "COPY": "TRIVIAL-COPY",
+      "NO": "NO-TRANSFORM"
+    },
+    "pass": true
+  },
+  "s8_anti_smuggling": {
+    "G_DOF": true,
+    "G_BUDGET": true,
+    "G_SIGN": true,
+    "causal_channel": true,
+    "capacity_recall_not_echo_MB": true,
+    "capacity_recall_not_echo_SB": true,
+    "fresh_seeds": true,
+    "deterministic_rng": true,
+    "all_pass": true
+  },
+  "determinism_digest": "e72fa1c4d267e13b",
+  "runtime_projection": {
+    "sec_settle_verdict_cell": 2.7623462677001953,
+    "D_verdict": 432,
+    "n_transform_settles": 6,
+    "n_capacity_settles": 1194,
+    "n_rho_settles": 3,
+    "transform_hours": 0.004603910446166992,
+    "capacity_hours": 0.9161781787872314,
+    "rho_hours": 0.002301955223083496,
+    "projected_total_hours": 0.923084044456482,
+    "note": "MODERATE: dominated by the capacity sweep (sum(P) settles per arm per seed) at L=12 (D=432); +3 tiny reported-only \u03c1 settles. Extrapolates ONE tiny cell (structural, NOT a run). Runtime budget amended to ~60 min (referee P5, prereg \u00a79)."
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/MULTIBAND_PREREG_2026-07-08.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/MULTIBAND_PREREG_2026-07-08.md"
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 0.6
+}
