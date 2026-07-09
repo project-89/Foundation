@@ -1,0 +1,59 @@
+================================================================================================
+BINDING BY JOINT RELAXATION [VERDICT] — the frozen grid (this IS the pre-registered run)
+================================================================================================
+
+[GATES] THE PARAMOUNT GUARD (A0-A5, §6; A3/A4 amended §A) — HARD before any verdict row
+    A0 NOT-ROUTING (scorer signatures clean)        -> PASS
+    A1 >=2 constraints on free slots                -> PASS
+    A2 PARTIAL clamp (never the answer, #free>=1)    -> PASS  ok
+    A3 GENUINELY-JOINT (STRUCTURAL free-cycle in G2) -> PASS
+       cycles/family: G0=0.00, G1=0.00, G2=1.00, G3=2.00  | coupled UNIQUE frac=1.00 (max n_sol=1)
+       g REPORTED-ONLY (gauge-tied, ==0 for unique cores): G0=0.00, G1=0.00, G2=0.00, G3=0.00
+    A4 WALL reachable (deeper=True, ord+dis ops=True, CANT-BIND fires@ord: True min_marg=0.12<chance_marg+MARGINAL_OK=0.30) -> PASS
+    A5 satisfiable + balanced (bal=2.0729490168751576) -> PASS
+  [GATES] hard-gate => PASS (verdict may proceed)
+  [phase] disordered  K=0.30: r=[0.122, 0.125, 0.127] tau_e=[0.6, 0.6, 0.6] marginal=[False, False, False]
+  [phase] critical    K=0.90: r=[0.602, 0.613, 0.599] tau_e=[10.9, 52.7, 14.5] marginal=[True, True, True]
+  [phase] ordered     K=3.00: r=[0.924, 0.923, 0.925] tau_e=[600.0, 600.0, 600.0] marginal=[True, True, True]
+  [grid] seed101 disordered  G0: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.675
+  [grid] seed101 disordered  G1: J_joint=0.912 J_seq=1.000 lift=-0.088 min_marg=0.938 chance=0.500
+  [grid] seed101 disordered  G2: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.128
+  [grid] seed101 disordered  G3: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.018
+  [grid] seed101 critical    G0: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.378
+  [grid] seed101 critical    G1: J_joint=0.425 J_seq=0.600 lift=-0.175 min_marg=0.500 chance=0.180
+  [grid] seed101 critical    G2: J_joint=0.690 J_seq=0.260 lift=+0.430 min_marg=0.735 chance=0.068
+  [grid] seed101 critical    G3: J_joint=0.755 J_seq=0.163 lift=+0.593 min_marg=0.815 chance=0.007
+  [grid] seed101 ordered     G0: J_joint=0.625 J_seq=0.667 lift=-0.042 min_marg=0.698 chance=0.142
+  [grid] seed101 ordered     G1: J_joint=0.115 J_seq=0.075 lift=+0.040 min_marg=0.133 chance=0.033
+  [grid] seed101 ordered     G2: J_joint=0.020 J_seq=0.000 lift=+0.020 min_marg=0.158 chance=0.005
+  [grid] seed101 ordered     G3: J_joint=0.010 J_seq=0.000 lift=+0.010 min_marg=0.170 chance=0.000
+  [grid] seed102 disordered  G0: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.647
+  [grid] seed102 disordered  G1: J_joint=0.920 J_seq=1.000 lift=-0.080 min_marg=0.940 chance=0.497
+  [grid] seed102 disordered  G2: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.117
+  [grid] seed102 disordered  G3: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.025
+  [grid] seed102 critical    G0: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.328
+  [grid] seed102 critical    G1: J_joint=0.450 J_seq=0.610 lift=-0.160 min_marg=0.520 chance=0.220
+  [grid] seed102 critical    G2: J_joint=0.682 J_seq=0.247 lift=+0.435 min_marg=0.750 chance=0.030
+  [grid] seed102 critical    G3: J_joint=0.762 J_seq=0.170 lift=+0.592 min_marg=0.840 chance=0.005
+  [grid] seed102 ordered     G0: J_joint=0.637 J_seq=0.682 lift=-0.045 min_marg=0.733 chance=0.100
+  [grid] seed102 ordered     G1: J_joint=0.125 J_seq=0.060 lift=+0.065 min_marg=0.138 chance=0.037
+  [grid] seed102 ordered     G2: J_joint=0.025 J_seq=0.000 lift=+0.025 min_marg=0.155 chance=0.005
+  [grid] seed102 ordered     G3: J_joint=0.010 J_seq=0.000 lift=+0.010 min_marg=0.168 chance=0.000
+  [grid] seed103 disordered  G0: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.675
+  [grid] seed103 disordered  G1: J_joint=0.917 J_seq=1.000 lift=-0.083 min_marg=0.940 chance=0.520
+  [grid] seed103 disordered  G2: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.100
+  [grid] seed103 disordered  G3: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.013
+  [grid] seed103 critical    G0: J_joint=1.000 J_seq=1.000 lift=+0.000 min_marg=1.000 chance=0.362
+  [grid] seed103 critical    G1: J_joint=0.410 J_seq=0.583 lift=-0.173 min_marg=0.475 chance=0.205
+  [grid] seed103 critical    G2: J_joint=0.677 J_seq=0.237 lift=+0.440 min_marg=0.728 chance=0.035
+  [grid] seed103 critical    G3: J_joint=0.797 J_seq=0.160 lift=+0.637 min_marg=0.853 chance=0.005
+  [grid] seed103 ordered     G0: J_joint=0.627 J_seq=0.662 lift=-0.035 min_marg=0.728 chance=0.130
+  [grid] seed103 ordered     G1: J_joint=0.150 J_seq=0.058 lift=+0.092 min_marg=0.160 chance=0.045
+  [grid] seed103 ordered     G2: J_joint=0.010 J_seq=0.000 lift=+0.010 min_marg=0.152 chance=0.005
+  [grid] seed103 ordered     G3: J_joint=0.000 J_seq=0.000 lift=+0.000 min_marg=0.130 chance=0.000
+
+================================================================================================
+FROZEN VERDICT (§7; A3 structural §A)  —   AMBIGUOUS
+  coupled@crit: J=0.556 JOINT_LIFT=+0.133 min_marg=0.618 SINGLY_GAP=+0.062 chance=0.123 structurally_coupled=True g_reported=0.000
+  CRIT_PEAK (REPORTED-ONLY, punch 3) = J_crit(0.556) - max(J_ord 0.074, J_dis 0.958) = -0.403
+================================================================================================

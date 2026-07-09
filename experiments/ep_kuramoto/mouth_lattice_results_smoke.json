@@ -1,0 +1,227 @@
+{
+  "mode": "smoke",
+  "config": {
+    "A": 2,
+    "D": 3,
+    "N_S": 5,
+    "N_R": 5,
+    "N_H": 8,
+    "gap": 0,
+    "gap_sweep": [
+      0
+    ],
+    "beta": 1.0,
+    "settle_iter": 10,
+    "lr": 0.06,
+    "epochs": 12,
+    "bptt_lr": 0.03,
+    "bptt_epochs": 12,
+    "train_blocks": 20,
+    "fit_blocks": 40,
+    "ho_blocks": 40,
+    "ep_epochs": 200,
+    "ep_lr": 0.5,
+    "wta_iter": 60,
+    "wta_g_mult": 1.5,
+    "seeds": [
+      0
+    ]
+  },
+  "precert": {
+    "planted_nearest": 1.0,
+    "planted_matchedfilter": 1.0,
+    "planted_projection": 1.0,
+    "planted_wta": 1.0,
+    "null_nearest": 0.468,
+    "null_matchedfilter": 0.476,
+    "null_projection": 0.484,
+    "null_wta": 0.484,
+    "dilution_nearest": 0.845,
+    "dilution_matchedfilter": 1.0,
+    "N_R": 6,
+    "n_heldout": 250,
+    "chance": 0.5,
+    "n_ok": true,
+    "detect_ok": true,
+    "null_ok": true,
+    "dilution_ok": true,
+    "pass": true
+  },
+  "mouth_seed0": {
+    "gap": 0,
+    "seed": 0,
+    "chance": 0.5,
+    "faithful_emergent": true,
+    "emergent_deployed": 0.5,
+    "emergent_mine": 0.5,
+    "n_fit": 40,
+    "n_heldout": 40,
+    "floor": 0.5,
+    "ceiling": 0.675,
+    "acc_projection_ridgeC": 0.675,
+    "iso_residual": 0.0,
+    "iso_logit_residual": 2.220446049250313e-15,
+    "gradcheck": {
+      "fd_residual": 4.494653781106361e-12,
+      "twophase_residual": 3.683225252570921e-11,
+      "null_grad_max": 0.0,
+      "detect_ok": true,
+      "null_ok": true,
+      "pass": true
+    },
+    "ep_loss_final": 0.25213167475364023,
+    "acc_ep_projection": 0.775,
+    "cos_codebook_ep_vs_ridge": 0.24631253306579154,
+    "acc_wta": 0.775,
+    "acc_magnitude": 0.25,
+    "g_wta": 0.8414714845393383,
+    "delta_nl": 0.0,
+    "lattice_mouth_acc": 0.775,
+    "wta_modes": {
+      "frac_clean": 0.5,
+      "frac_consensus": 0.125,
+      "frac_ambiguous": 0.375,
+      "max_win_frac": 0.725,
+      "degenerate_collapse": false,
+      "frac_tie": 0.0
+    },
+    "dof": {
+      "mouth": 22,
+      "ridge": 22,
+      "forced": 0,
+      "matched_capacity_ok": true
+    },
+    "guard": {
+      "proj_shuffle_acc": 0.525,
+      "proj_rand_acc": 0.6,
+      "wta_rand_acc": 0.5,
+      "pass": true
+    }
+  },
+  "adjudicator_demo": {
+    "chance": 0.5,
+    "floor": 0.5,
+    "ceiling": 0.6750000000000002,
+    "informative": false,
+    "acc_projection_ridgeC": 0.6750000000000002,
+    "iso_residual": 0.0,
+    "iso_logit_residual": 2.220446049250313e-15,
+    "acc_ep_projection": 0.775,
+    "acc_wta": 0.775,
+    "delta_nl": 0.0,
+    "lattice_mouth_acc": 0.775,
+    "grad_ok": true,
+    "guard_ok": true,
+    "matched_capacity_ok": true,
+    "wta_modes_mean": {
+      "frac_clean": 0.5,
+      "frac_consensus": 0.125,
+      "frac_ambiguous": 0.375,
+      "max_win_frac": 0.725,
+      "frac_tie": 0.0
+    },
+    "mechanism_tokens": {
+      "MOUTH-IS-LATTICE-EXACT": true,
+      "EP-TRAINS-THE-MOUTH": true,
+      "WTA-CLEAN-WINNER": true,
+      "\u0394nl-NEUTRAL": true
+    },
+    "verdict": "VOID"
+  },
+  "adjudicator_selftest": {
+    "pass": true,
+    "cases": {
+      "MOUTH-IS-LATTICE-EXACT": {
+        "detect": true,
+        "reject": true,
+        "proj_acc": 1.0,
+        "ridge_acc": 1.0,
+        "proj_shuffle": 0.475
+      },
+      "EP-TRAINS-THE-MOUTH": {
+        "detect": true,
+        "reject": true,
+        "fd_residual": 5.7497097361025595e-12,
+        "twophase_residual": 9.860051664034586e-11,
+        "null_grad_max": 6.518420769063655e-18
+      },
+      "WTA-CLEAN-WINNER": {
+        "detect": true,
+        "reject": true,
+        "clean_frac": 1.0,
+        "tie_frac_output0": 0.5
+      },
+      "WTA-FAILS-3WAY": {
+        "detect": true,
+        "reject": true,
+        "modes": {
+          "CLEAN": {
+            "g_low": 0.3333333333333333,
+            "g_high": 1.0,
+            "winner": 0,
+            "win_on": 0.8484586243855434,
+            "loser_on": -0.7623440309306329,
+            "mode": "clean"
+          },
+          "NO-WINNER": {
+            "g_low": 0.4736842105263158,
+            "g_high": 9.000000000000002,
+            "n_on": 2,
+            "mode": "consensus"
+          },
+          "AMBIGUOUS": {
+            "g_low": 0.4736842105263158,
+            "g_high": 9.000000000000002,
+            "mode": "ambiguous",
+            "win_on": 0.40356639561117325,
+            "loser_on": 0.055352506207105204
+          },
+          "DEGENERATE": {
+            "m": 0.0,
+            "g_high": Infinity,
+            "winner_frac_output0": 0.5,
+            "random_winner": true
+          }
+        }
+      },
+      "\u0394nl-NEUTRAL": {
+        "detect": true,
+        "reject": true,
+        "lin_proj": 1.0,
+        "lin_wta": 1.0,
+        "nl_proj": 0.0,
+        "nl_wta": 1.0
+      },
+      "TOP-VERDICT": {
+        "MATCHES": "LATTICE-MOUTH-MATCHES",
+        "PARTIAL": "LATTICE-MOUTH-PARTIAL",
+        "FAILS": "LATTICE-MOUTH-FAILS",
+        "VOID_guard": "VOID",
+        "VOID_info": "VOID"
+      }
+    }
+  },
+  "determinism": true,
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/MOUTH_LATTICE_PREREG_2026-07-08.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/MOUTH_LATTICE_PREREG_2026-07-08.md"
+  },
+  "runtime_projection": {
+    "measured_sec_per_seed_gap": 1.9,
+    "grid_cells": 9,
+    "gaps": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "projected_minutes": 0.28
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 2.4
+}

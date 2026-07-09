@@ -1,0 +1,16 @@
+==============================================================================================================
+THE GROWN ENCODER — CROSS-CONTEXT ROUTING PRE-TEST [VERDICT] — the frozen 2x2 generalization grid
+==============================================================================================================
+
+[A0] ANTI-CHEAT BATTERY (oracles at chance AND memory-only fails) — HARD GATE
+    oracles: last=0.000 first=0.000 freq=0.120 prior=0.120 (chance=0.125, tol=0.03) -> AT CHANCE
+    memory-only: ESN+ridge=0.139 EWMA+ridge=0.128 (ceil=0.225) -> FAILS (good)
+  [A0] => PASS (verdict may proceed)
+  seed101: L1floor acc=0.029 anchor=0.989 control=0.288 untrained=0.259 | trained(ss)=0.884 HEADLINE(uu)=0.235 d'=0.97 gap=+0.649
+  seed102: L1floor acc=0.033 anchor=0.992 control=0.288 untrained=0.250 | trained(ss)=0.880 HEADLINE(uu)=0.228 d'=1.05 gap=+0.652
+  seed103: L1floor acc=0.005 anchor=0.995 control=0.288 untrained=0.246 | trained(ss)=0.878 HEADLINE(uu)=0.211 d'=1.40 gap=+0.667
+
+==============================================================================================================
+FROZEN VERDICT  —   VOID
+  headline(unseen x unseen) acc=0.225 d'=1.14  anti-lookup-gap=None  untrained floor=0.252  L1 floor=0.022  anchor=0.992  control=0.288  generalizes=None
+==============================================================================================================

@@ -1,0 +1,23 @@
+================================================================================================
+THE ACTIVE-EXPLORATION / ENERGY-DECODING ROUTING RIG [VERDICT GRID] — the frozen grid (pre-registered)
+================================================================================================
+
+[A0] ANTI-CHEAT BATTERY (oracles at chance AND memory-only fails) — HARD GATE
+    oracles: last=0.000 first=0.000 freq=0.120 prior=0.120 (chance=0.125, tol=0.03) -> AT CHANCE
+    memory-only: ESN+ridge=0.139 EWMA+ridge=0.128 (ceil=0.225) -> FAILS (good)
+  [A0] => PASS (verdict may proceed)
+  [seed101 disordered ] ACTIVE route(E)=0.130 mem(E)=0.127 | PASSIVE route(E)=0.122 mem(E)=0.130
+  [seed101 critical   ] ACTIVE route(E)=0.104 mem(E)=0.120 | PASSIVE route(E)=0.116 mem(E)=0.127
+  [seed101 ordered    ] ACTIVE route(E)=0.126 mem(E)=0.107 | PASSIVE route(E)=0.134 mem(E)=0.125
+  [seed102 disordered ] ACTIVE route(E)=0.132 mem(E)=0.135 | PASSIVE route(E)=0.129 mem(E)=0.134
+  [seed102 critical   ] ACTIVE route(E)=0.134 mem(E)=0.120 | PASSIVE route(E)=0.129 mem(E)=0.109
+  [seed102 ordered    ] ACTIVE route(E)=0.129 mem(E)=0.111 | PASSIVE route(E)=0.126 mem(E)=0.107
+  [seed103 disordered ] ACTIVE route(E)=0.122 mem(E)=0.130 | PASSIVE route(E)=0.130 mem(E)=0.113
+  [seed103 critical   ] ACTIVE route(E)=0.137 mem(E)=0.127 | PASSIVE route(E)=0.130 mem(E)=0.126
+  [seed103 ordered    ] ACTIVE route(E)=0.136 mem(E)=0.127 | PASSIVE route(E)=0.136 mem(E)=0.127
+
+================================================================================================
+FROZEN VERDICT  —   MOTION-FAILS 
+  active(E) : crit=0.125 ord=0.130 dis=0.128  | passive crit=0.125 (active-passive=+0.000)
+  interaction(route-vs-mem)=+0.003 (> 0.225? False) | attn=1.000 mem=0.157 FTLE_crit=-0.9854 chance=0.125
+================================================================================================

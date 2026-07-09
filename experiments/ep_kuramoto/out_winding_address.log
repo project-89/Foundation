@@ -1,0 +1,25 @@
+==================================================================================================
+THE WINDING-ADDRESS PRE-TEST [VERDICT] — the frozen grid (this IS the pre-registered run)
+  L_INT=16 N_SETTLE=60 W=4 D_SEP=3 R_READ=1 seeds=[101, 102, 103] N_TRAIN=4000 N_HO=2000
+==================================================================================================
+
+[A0] ANTI-CHEAT BATTERY (oracles at chance AND memory-only fails) — HARD GATE
+    oracles: last=0.000 first=0.000 freq=0.120 prior=0.120 (chance=0.125, tol=0.03) -> AT CHANCE
+    memory-only: ESN+ridge=0.139 EWMA+ridge=0.128 (ceil=0.225) -> FAILS (good)
+  [A0] => PASS (verdict may proceed)
+  [disordered  seed101] winding=0.195 cont=0.991 fixedK=0.149 id=1.000
+  [disordered  seed102] winding=0.212 cont=0.957 fixedK=0.140 id=1.000
+  [disordered  seed103] winding=0.199 cont=0.977 fixedK=0.156 id=1.000
+  [critical    seed101] winding=0.279 cont=0.998 fixedK=0.161 id=1.000
+  [critical    seed102] winding=0.267 cont=0.971 fixedK=0.143 id=1.000
+  [critical    seed103] winding=0.315 cont=0.995 fixedK=0.154 id=1.000
+  [ordered     seed101] winding=0.282 cont=0.991 fixedK=0.153 id=1.000
+  [ordered     seed102] winding=0.346 cont=0.997 fixedK=0.157 id=1.000
+  [ordered     seed103] winding=0.321 cont=0.999 fixedK=0.141 id=1.000
+
+==================================================================================================
+WINDING-ADDRESS TOKEN = NO-SEPARATION-WINDOW
+  winding_crit=0.287 vs continuous_floor=0.987 (margin 0.1) | mem=0.139 | id_ceiling=1.000
+  survival: short=0.99 operating(@60)=0.89 long=0.73 (floor 0.5) | kill: annih=0.04 hop=0.08 | d'=11.69 | interaction=-0.042 (margin 0.225)
+==================================================================================================
+wrote winding_address_results.json (3364.5 s)

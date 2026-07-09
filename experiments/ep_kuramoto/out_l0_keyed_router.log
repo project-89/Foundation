@@ -1,0 +1,22 @@
+============================================================================================================
+THE L0/DRIVE-KEYED FLASH OVERLAY — CROSS-CONTEXT ROUTING PRE-TEST [VERDICT] — the frozen grid
+============================================================================================================
+
+[A0] ANTI-CHEAT BATTERY (oracles at chance AND memory-only fails) — HARD GATE
+    oracles: last=0.000 first=0.000 freq=0.120 prior=0.120 (chance=0.125, tol=0.03) -> AT CHANCE
+    memory-only: ESN+ridge=0.139 EWMA+ridge=0.128 (ceil=0.225) -> FAILS (good)
+  [A0] => PASS (verdict may proceed)
+  seed101 disordered : L1floor d'=1.01/acc=0.024 anchor=0.990 control=0.120 MANIFOLD-best d'=0.95/acc=0.043
+  seed101 critical   : L1floor d'=1.00/acc=0.020 anchor=0.990 control=0.120 MANIFOLD-best d'=1.00/acc=0.033
+  seed101 ordered    : L1floor d'=0.86/acc=0.011 anchor=0.990 control=0.120 MANIFOLD-best d'=1.04/acc=0.025
+  seed102 disordered : L1floor d'=1.25/acc=0.036 anchor=0.992 control=0.120 MANIFOLD-best d'=1.02/acc=0.037
+  seed102 critical   : L1floor d'=1.27/acc=0.021 anchor=0.992 control=0.120 MANIFOLD-best d'=1.14/acc=0.030
+  seed102 ordered    : L1floor d'=0.78/acc=0.025 anchor=0.992 control=0.120 MANIFOLD-best d'=0.93/acc=0.022
+  seed103 disordered : L1floor d'=1.00/acc=0.013 anchor=0.994 control=0.120 MANIFOLD-best d'=1.04/acc=0.045
+  seed103 critical   : L1floor d'=0.96/acc=0.004 anchor=0.994 control=0.120 MANIFOLD-best d'=1.08/acc=0.017
+  seed103 ordered    : L1floor d'=0.96/acc=0.010 anchor=0.994 control=0.120 MANIFOLD-best d'=0.99/acc=0.038
+
+============================================================================================================
+FROZEN VERDICT  —   L0-RAW-ONLY (winner=None)
+  L1 floor d'=1.08/acc=0.015  anchor=0.991  control=0.120  ID-ceiling=1.000  world_i_confirmed=False
+============================================================================================================

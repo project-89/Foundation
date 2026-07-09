@@ -1,0 +1,225 @@
+============================================================================================
+GRADED-K vs UNIFORM-K EDGE-MEMORY TEST [VERDICT] — the frozen grid (this IS the pre-registered run)
+============================================================================================
+
+[G2] BIDIRECTIONAL CALIBRATION BATTERY (unbiased ACF /(N-t) + LOG-LAG split) — HARD GATE
+    power alpha=0.04 -> unbiased POWER                  (fit a=0.040 drift=0.02 cr=323.8 rec=Y) | biased AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.7),slope-drifts(0.52),pow-r2=0.951)  PASS
+    power alpha=0.07 -> unbiased POWER                  (fit a=0.073 drift=0.05 cr=28.9 rec=Y) | biased AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.8),slope-drifts(0.40),pow-r2=0.972)  PASS
+    power alpha=0.10 -> unbiased POWER                  (fit a=0.101 drift=0.02 cr=41.2 rec=Y) | biased AMBIGUOUS(slope-drifts(0.30))  PASS
+    power alpha=0.16 -> unbiased POWER                  (fit a=0.164 drift=0.02 cr=126.6 rec=Y) | biased POWER                   PASS
+    power alpha=0.25 -> unbiased POWER                  (fit a=0.246 drift=0.01 cr=305.5 rec=Y) | biased POWER                   PASS
+    exp             -> unbiased AMBIGUOUS(unclassified)                  (must NOT be POWER)  PASS
+    stretched       -> unbiased AMBIGUOUS(unclassified)                  (must NOT be POWER)  PASS
+    logcorr         -> unbiased AMBIGUOUS(slope-drifts(0.41),pow-r2=0.975) (must NOT be POWER)  PASS
+    crossover       -> unbiased EXPONENTIAL                              (must NOT be POWER)  PASS
+    spin-glass(genericW,beta=3.0,N=128) -> AMBIGUOUS(pow-r2=0.890) r=0.064  (must NOT be POWER)  PASS
+  [G2] battery: power-pass=True reject-nonpower=True spinglass-clean=True => PASS (verdict may proceed)
+
+--- UNIFORM arm (c=0.0, dist=uniform, FULL beta grid) = the G-ZERO self-consistency gate ---
+  [UNIFORM dist=uniform c=0.00] beta=0.20000 seed101: r=0.012 fit=AMBIGUOUS(unclassified)    tau_e=0.53 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.20000 seed102: r=0.011 fit=EXPONENTIAL                tau_e=0.51 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.20000 seed103: r=0.012 fit=EXPONENTIAL                tau_e=0.53 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.35000 seed101: r=0.014 fit=AMBIGUOUS(unclassified)    tau_e=0.64 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.35000 seed102: r=0.014 fit=AMBIGUOUS(unclassified)    tau_e=0.62 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.35000 seed103: r=0.014 fit=EXPONENTIAL                tau_e=0.64 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.50000 seed101: r=0.019 fit=AMBIGUOUS(power-favoured-but-insufficient-range=1.37dec) tau_e=0.80 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.50000 seed102: r=0.020 fit=AMBIGUOUS(unclassified)    tau_e=0.82 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.50000 seed103: r=0.019 fit=AMBIGUOUS(power-favoured-but-insufficient-range=1.50dec) tau_e=0.81 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.63662 seed101: r=0.026 fit=AMBIGUOUS(unclassified)    tau_e=1.06 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.63662 seed102: r=0.026 fit=AMBIGUOUS(unclassified)    tau_e=1.09 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.63662 seed103: r=0.026 fit=AMBIGUOUS(power-favoured-but-insufficient-range=1.62dec) tau_e=1.09 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.80000 seed101: r=0.044 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.9),slope-drifts(0.86),pow-r2=0.930) tau_e=1.85 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.80000 seed102: r=0.055 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.8),slope-drifts(0.82),pow-r2=0.937) tau_e=2.05 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=0.80000 seed103: r=0.051 fit=AMBIGUOUS(unclassified)    tau_e=1.99 marg=0 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.00000 seed101: r=0.201 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.0),slope-drifts(0.58),pow-r2=0.954) tau_e=14.33 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.00000 seed102: r=0.380 fit=AMBIGUOUS(slope-drifts(0.31)) tau_e=18.14 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.00000 seed103: r=0.370 fit=POWER                      tau_e=17.35 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.12000 seed101: r=0.473 fit=POWER                      tau_e=96.03 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.12000 seed102: r=0.582 fit=POWER                      tau_e=164.18 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.12000 seed103: r=0.561 fit=POWER                      tau_e=178.12 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.30000 seed101: r=0.589 fit=POWER                      tau_e=672.85 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.30000 seed102: r=0.670 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.30000 seed103: r=0.483 fit=POWER                      tau_e=415.14 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.60000 seed101: r=0.732 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.60000 seed102: r=0.738 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=1.60000 seed103: r=0.739 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=2.00000 seed101: r=0.792 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=2.00000 seed102: r=0.793 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=2.00000 seed103: r=0.649 fit=POWER                      tau_e=1272.32 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=3.00000 seed101: r=0.866 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=3.00000 seed102: r=0.863 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+  [UNIFORM dist=uniform c=0.00] beta=3.00000 seed103: r=0.865 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.000
+    -> arm dist=uniform c=0.00: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=6, n_pm=5, low_beta_bulk=True)
+
+--- GRADED arm (dist=uniform, c=0.10, reduced grid) ---
+  [GRADED dist=uniform c=0.10] beta=0.20000 seed101: r=0.012 fit=AMBIGUOUS(unclassified)    tau_e=0.52 marg=0 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=0.20000 seed102: r=0.012 fit=EXPONENTIAL                tau_e=0.53 marg=0 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=0.20000 seed103: r=0.012 fit=EXPONENTIAL                tau_e=0.53 marg=0 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=0.80000 seed101: r=0.047 fit=AMBIGUOUS(slope-drifts(0.67),pow-r2=0.952) tau_e=1.86 marg=0 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=0.80000 seed102: r=0.049 fit=AMBIGUOUS(unclassified)    tau_e=2.01 marg=0 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=0.80000 seed103: r=0.048 fit=AMBIGUOUS(unclassified)    tau_e=1.96 marg=0 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.00000 seed101: r=0.275 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.9),slope-drifts(0.42),pow-r2=0.974) tau_e=16.06 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.00000 seed102: r=0.315 fit=AMBIGUOUS(slope-drifts(0.26)) tau_e=17.23 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.00000 seed103: r=0.285 fit=POWER                      tau_e=15.60 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.12000 seed101: r=0.464 fit=POWER                      tau_e=117.93 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.12000 seed102: r=0.463 fit=POWER                      tau_e=135.08 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.12000 seed103: r=0.495 fit=POWER                      tau_e=127.69 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.30000 seed101: r=0.645 fit=POWER                      tau_e=1752.88 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.30000 seed102: r=0.670 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.30000 seed103: r=0.657 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.60000 seed101: r=0.731 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.60000 seed102: r=0.656 fit=POWER                      tau_e=1850.97 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=1.60000 seed103: r=0.726 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=2.00000 seed101: r=0.657 fit=POWER                      tau_e=1119.75 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=2.00000 seed102: r=0.792 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.100
+  [GRADED dist=uniform c=0.10] beta=2.00000 seed103: r=0.776 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.100
+    -> arm dist=uniform c=0.10: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=5, n_pm=4, low_beta_bulk=True)
+
+--- GRADED arm (dist=uniform, c=0.20, reduced grid) ---
+  [GRADED dist=uniform c=0.20] beta=0.20000 seed101: r=0.011 fit=AMBIGUOUS(unclassified)    tau_e=0.49 marg=0 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=0.20000 seed102: r=0.011 fit=EXPONENTIAL                tau_e=0.51 marg=0 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=0.20000 seed103: r=0.011 fit=AMBIGUOUS(power-favoured-but-insufficient-range=1.02dec) tau_e=0.51 marg=0 CoV=0.200
+  [GRADED dist=uniform c=0.20] beta=0.80000 seed101: r=0.056 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.5),slope-drifts(0.81),pow-r2=0.933) tau_e=2.00 marg=0 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=0.80000 seed102: r=0.044 fit=AMBIGUOUS(unclassified)    tau_e=1.86 marg=0 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=0.80000 seed103: r=0.043 fit=AMBIGUOUS(slope-drifts(0.69),pow-r2=0.953) tau_e=1.82 marg=0 CoV=0.200
+  [GRADED dist=uniform c=0.20] beta=1.00000 seed101: r=0.220 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.7),slope-drifts(0.48),pow-r2=0.970) tau_e=12.28 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.00000 seed102: r=0.117 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.7),slope-drifts(0.73),pow-r2=0.944) tau_e=9.83 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.00000 seed103: r=0.288 fit=AMBIGUOUS(slope-drifts(0.47),pow-r2=0.977) tau_e=12.31 marg=1 CoV=0.200
+  [GRADED dist=uniform c=0.20] beta=1.12000 seed101: r=0.495 fit=POWER                      tau_e=91.17 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.12000 seed102: r=0.454 fit=POWER                      tau_e=93.91 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.12000 seed103: r=0.504 fit=POWER                      tau_e=104.45 marg=1 CoV=0.200
+  [GRADED dist=uniform c=0.20] beta=1.30000 seed101: r=0.611 fit=POWER                      tau_e=1072.47 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.30000 seed102: r=0.174 fit=AMBIGUOUS(slope-drifts(0.45),pow-r2=0.974) tau_e=84.46 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.30000 seed103: r=0.653 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.200
+  [GRADED dist=uniform c=0.20] beta=1.60000 seed101: r=0.562 fit=POWER                      tau_e=830.33 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.60000 seed102: r=0.732 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=1.60000 seed103: r=0.712 fit=POWER                      tau_e=1995.93 marg=1 CoV=0.200
+  [GRADED dist=uniform c=0.20] beta=2.00000 seed101: r=0.782 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=2.00000 seed102: r=0.789 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.199
+  [GRADED dist=uniform c=0.20] beta=2.00000 seed103: r=0.572 fit=POWER                      tau_e=1110.31 marg=1 CoV=0.200
+    -> arm dist=uniform c=0.20: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=5, n_pm=4, low_beta_bulk=True)
+
+--- GRADED arm (dist=uniform, c=0.30, reduced grid) ---
+  [GRADED dist=uniform c=0.30] beta=0.20000 seed101: r=0.012 fit=EXPONENTIAL                tau_e=0.53 marg=0 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=0.20000 seed102: r=0.012 fit=AMBIGUOUS(unclassified)    tau_e=0.52 marg=0 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=0.20000 seed103: r=0.011 fit=EXPONENTIAL                tau_e=0.52 marg=0 CoV=0.300
+  [GRADED dist=uniform c=0.30] beta=0.80000 seed101: r=0.045 fit=AMBIGUOUS(slope-drifts(0.72),pow-r2=0.955) tau_e=1.79 marg=0 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=0.80000 seed102: r=0.043 fit=AMBIGUOUS(unclassified)    tau_e=1.85 marg=0 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=0.80000 seed103: r=0.044 fit=AMBIGUOUS(slope-drifts(0.43),pow-r2=0.908) tau_e=1.79 marg=0 CoV=0.300
+  [GRADED dist=uniform c=0.30] beta=1.00000 seed101: r=0.172 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.0),slope-drifts(0.65),pow-r2=0.956) tau_e=8.06 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.00000 seed102: r=0.232 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.2),slope-drifts(0.58),pow-r2=0.962) tau_e=10.36 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.00000 seed103: r=0.220 fit=AMBIGUOUS(slope-drifts(0.51),pow-r2=0.978) tau_e=9.63 marg=1 CoV=0.300
+  [GRADED dist=uniform c=0.30] beta=1.12000 seed101: r=0.258 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.8),slope-drifts(0.49),pow-r2=0.954) tau_e=34.95 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.12000 seed102: r=0.273 fit=AMBIGUOUS(slope-drifts(0.33)) tau_e=31.81 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.12000 seed103: r=0.368 fit=AMBIGUOUS(slope-drifts(0.25)) tau_e=36.71 marg=1 CoV=0.300
+  [GRADED dist=uniform c=0.30] beta=1.30000 seed101: r=0.506 fit=POWER                      tau_e=397.86 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.30000 seed102: r=0.425 fit=POWER                      tau_e=326.03 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.30000 seed103: r=0.510 fit=POWER                      tau_e=509.73 marg=1 CoV=0.300
+  [GRADED dist=uniform c=0.30] beta=1.60000 seed101: r=0.383 fit=POWER                      tau_e=1073.64 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.60000 seed102: r=0.723 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=1.60000 seed103: r=0.726 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.300
+  [GRADED dist=uniform c=0.30] beta=2.00000 seed101: r=0.778 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=2.00000 seed102: r=0.774 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.299
+  [GRADED dist=uniform c=0.30] beta=2.00000 seed103: r=0.784 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.300
+    -> arm dist=uniform c=0.30: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=5, n_pm=3, low_beta_bulk=True)
+
+--- GRADED arm (dist=uniform, c=0.40, reduced grid) ---
+  [GRADED dist=uniform c=0.40] beta=0.20000 seed101: r=0.011 fit=AMBIGUOUS(power-favoured-but-insufficient-range=1.09dec) tau_e=0.51 marg=0 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=0.20000 seed102: r=0.012 fit=EXPONENTIAL                tau_e=0.53 marg=0 CoV=0.398
+  [GRADED dist=uniform c=0.40] beta=0.20000 seed103: r=0.012 fit=AMBIGUOUS(unclassified)    tau_e=0.53 marg=0 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=0.80000 seed101: r=0.040 fit=AMBIGUOUS(slope-drifts(0.76),pow-r2=0.951) tau_e=1.67 marg=0 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=0.80000 seed102: r=0.041 fit=AMBIGUOUS(slope-drifts(0.67),pow-r2=0.912) tau_e=1.77 marg=0 CoV=0.398
+  [GRADED dist=uniform c=0.40] beta=0.80000 seed103: r=0.042 fit=AMBIGUOUS(unclassified)    tau_e=1.80 marg=0 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.00000 seed101: r=0.121 fit=AMBIGUOUS(unclassified)    tau_e=6.57 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.00000 seed102: r=0.152 fit=AMBIGUOUS(unclassified)    tau_e=7.43 marg=1 CoV=0.398
+  [GRADED dist=uniform c=0.40] beta=1.00000 seed103: r=0.125 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.1),slope-drifts(0.69),pow-r2=0.956) tau_e=5.90 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.12000 seed101: r=0.364 fit=AMBIGUOUS(slope-drifts(0.27)) tau_e=31.85 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.12000 seed102: r=0.439 fit=POWER                      tau_e=37.77 marg=1 CoV=0.398
+  [GRADED dist=uniform c=0.40] beta=1.12000 seed103: r=0.398 fit=POWER                      tau_e=29.11 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.30000 seed101: r=0.555 fit=POWER                      tau_e=341.02 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.30000 seed102: r=0.610 fit=POWER                      tau_e=1138.37 marg=1 CoV=0.398
+  [GRADED dist=uniform c=0.40] beta=1.30000 seed103: r=0.605 fit=POWER                      tau_e=1708.16 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.60000 seed101: r=0.596 fit=POWER                      tau_e=1329.41 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=1.60000 seed102: r=0.676 fit=POWER                      tau_e=1649.02 marg=1 CoV=0.398
+  [GRADED dist=uniform c=0.40] beta=1.60000 seed103: r=0.687 fit=POWER                      tau_e=1997.30 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=2.00000 seed101: r=0.761 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.399
+  [GRADED dist=uniform c=0.40] beta=2.00000 seed102: r=0.762 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.398
+  [GRADED dist=uniform c=0.40] beta=2.00000 seed103: r=0.741 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.399
+    -> arm dist=uniform c=0.40: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=4, n_pm=4, low_beta_bulk=True)
+
+--- GRADED arm (dist=uniform, c=0.50, reduced grid) ---
+  [GRADED dist=uniform c=0.50] beta=0.20000 seed101: r=0.011 fit=EXPONENTIAL                tau_e=0.50 marg=0 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=0.20000 seed102: r=0.012 fit=AMBIGUOUS(unclassified)    tau_e=0.52 marg=0 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=0.20000 seed103: r=0.012 fit=EXPONENTIAL                tau_e=0.52 marg=0 CoV=0.499
+  [GRADED dist=uniform c=0.50] beta=0.80000 seed101: r=0.041 fit=AMBIGUOUS(slope-drifts(0.66),pow-r2=0.939) tau_e=1.67 marg=0 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=0.80000 seed102: r=0.038 fit=AMBIGUOUS(unclassified)    tau_e=1.67 marg=0 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=0.80000 seed103: r=0.037 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.8),slope-drifts(0.81),pow-r2=0.942) tau_e=1.66 marg=0 CoV=0.499
+  [GRADED dist=uniform c=0.50] beta=1.00000 seed101: r=0.121 fit=AMBIGUOUS(slope-drifts(0.60),pow-r2=0.978) tau_e=4.97 marg=0 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.00000 seed102: r=0.119 fit=AMBIGUOUS(unclassified)    tau_e=5.60 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.00000 seed103: r=0.077 fit=AMBIGUOUS(unclassified)    tau_e=4.31 marg=0 CoV=0.499
+  [GRADED dist=uniform c=0.50] beta=1.12000 seed101: r=0.207 fit=POWER                      tau_e=11.30 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.12000 seed102: r=0.125 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.6),slope-drifts(0.65),pow-r2=0.946) tau_e=13.24 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.12000 seed103: r=0.279 fit=AMBIGUOUS(slope-drifts(0.32)) tau_e=14.82 marg=1 CoV=0.499
+  [GRADED dist=uniform c=0.50] beta=1.30000 seed101: r=0.367 fit=POWER                      tau_e=98.74 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.30000 seed102: r=0.518 fit=POWER                      tau_e=137.27 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.30000 seed103: r=0.358 fit=POWER                      tau_e=94.16 marg=1 CoV=0.499
+  [GRADED dist=uniform c=0.50] beta=1.60000 seed101: r=0.554 fit=POWER                      tau_e=698.68 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.60000 seed102: r=0.599 fit=POWER                      tau_e=898.74 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=1.60000 seed103: r=0.685 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.499
+  [GRADED dist=uniform c=0.50] beta=2.00000 seed101: r=0.565 fit=POWER                      tau_e=1102.35 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=2.00000 seed102: r=0.739 fit=POWER                      tau_e=1999.75 marg=1 CoV=0.498
+  [GRADED dist=uniform c=0.50] beta=2.00000 seed103: r=0.597 fit=POWER                      tau_e=943.01 marg=1 CoV=0.499
+    -> arm dist=uniform c=0.50: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=4, n_pm=3, low_beta_bulk=True)
+
+--- GRADED arm (dist=bimodal, c=0.30, reduced grid) ---
+  [GRADED dist=bimodal c=0.30] beta=0.20000 seed101: r=0.011 fit=EXPONENTIAL                tau_e=0.51 marg=0 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=0.20000 seed102: r=0.011 fit=EXPONENTIAL                tau_e=0.51 marg=0 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=0.20000 seed103: r=0.011 fit=EXPONENTIAL                tau_e=0.51 marg=0 CoV=0.301
+  [GRADED dist=bimodal c=0.30] beta=0.80000 seed101: r=0.041 fit=AMBIGUOUS(unclassified)    tau_e=1.79 marg=0 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=0.80000 seed102: r=0.046 fit=AMBIGUOUS(slope-drifts(0.40),pow-r2=0.924) tau_e=1.79 marg=0 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=0.80000 seed103: r=0.044 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.4),slope-drifts(0.75),pow-r2=0.952) tau_e=1.82 marg=0 CoV=0.301
+  [GRADED dist=bimodal c=0.30] beta=1.00000 seed101: r=0.228 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.2),slope-drifts(0.60),pow-r2=0.961) tau_e=10.23 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.00000 seed102: r=0.154 fit=AMBIGUOUS(unclassified)    tau_e=8.12 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.00000 seed103: r=0.169 fit=AMBIGUOUS(unclassified)    tau_e=8.51 marg=1 CoV=0.301
+  [GRADED dist=bimodal c=0.30] beta=1.12000 seed101: r=0.414 fit=POWER                      tau_e=59.62 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.12000 seed102: r=0.547 fit=POWER                      tau_e=80.32 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.12000 seed103: r=0.518 fit=POWER                      tau_e=62.10 marg=1 CoV=0.301
+  [GRADED dist=bimodal c=0.30] beta=1.30000 seed101: r=0.621 fit=POWER                      tau_e=1325.81 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.30000 seed102: r=0.641 fit=POWER                      tau_e=1855.69 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.30000 seed103: r=0.625 fit=POWER                      tau_e=1757.15 marg=1 CoV=0.301
+  [GRADED dist=bimodal c=0.30] beta=1.60000 seed101: r=0.578 fit=POWER                      tau_e=1245.12 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.60000 seed102: r=0.722 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=1.60000 seed103: r=0.633 fit=POWER                      tau_e=1321.54 marg=1 CoV=0.301
+  [GRADED dist=bimodal c=0.30] beta=2.00000 seed101: r=0.751 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=2.00000 seed102: r=0.777 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.300
+  [GRADED dist=bimodal c=0.30] beta=2.00000 seed103: r=0.784 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.301
+    -> arm dist=bimodal c=0.30: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=4, n_pm=4, low_beta_bulk=True)
+
+--- GRADED arm (dist=bimodal, c=0.50, reduced grid) ---
+  [GRADED dist=bimodal c=0.50] beta=0.20000 seed101: r=0.011 fit=EXPONENTIAL                tau_e=0.51 marg=0 CoV=0.499
+  [GRADED dist=bimodal c=0.50] beta=0.20000 seed102: r=0.012 fit=AMBIGUOUS(unclassified)    tau_e=0.53 marg=0 CoV=0.501
+  [GRADED dist=bimodal c=0.50] beta=0.20000 seed103: r=0.012 fit=AMBIGUOUS(unclassified)    tau_e=0.52 marg=0 CoV=0.502
+  [GRADED dist=bimodal c=0.50] beta=0.80000 seed101: r=0.038 fit=AMBIGUOUS(unclassified)    tau_e=1.71 marg=0 CoV=0.499
+  [GRADED dist=bimodal c=0.50] beta=0.80000 seed102: r=0.038 fit=AMBIGUOUS(slope-drifts(0.40),pow-r2=0.892) tau_e=1.63 marg=0 CoV=0.501
+  [GRADED dist=bimodal c=0.50] beta=0.80000 seed103: r=0.037 fit=AMBIGUOUS(power-favoured-but-insufficient-range=1.99dec) tau_e=1.60 marg=0 CoV=0.502
+  [GRADED dist=bimodal c=0.50] beta=1.00000 seed101: r=0.099 fit=AMBIGUOUS(unclassified)    tau_e=4.87 marg=0 CoV=0.499
+  [GRADED dist=bimodal c=0.50] beta=1.00000 seed102: r=0.095 fit=AMBIGUOUS(unclassified)    tau_e=4.42 marg=0 CoV=0.501
+  [GRADED dist=bimodal c=0.50] beta=1.00000 seed103: r=0.072 fit=AMBIGUOUS(unclassified)    tau_e=3.61 marg=0 CoV=0.502
+  [GRADED dist=bimodal c=0.50] beta=1.12000 seed101: r=0.206 fit=AMBIGUOUS(slope-drifts(0.48),pow-r2=0.977) tau_e=15.28 marg=1 CoV=0.499
+  [GRADED dist=bimodal c=0.50] beta=1.12000 seed102: r=0.264 fit=AMBIGUOUS(slope-drifts(0.39)) tau_e=15.62 marg=1 CoV=0.501
+  [GRADED dist=bimodal c=0.50] beta=1.12000 seed103: r=0.159 fit=AMBIGUOUS(exp-not-worse-shape(curv_ratio=2.6),slope-drifts(0.62),pow-r2=0.964) tau_e=11.54 marg=1 CoV=0.502
+  [GRADED dist=bimodal c=0.50] beta=1.30000 seed101: r=0.478 fit=POWER                      tau_e=152.45 marg=1 CoV=0.499
+  [GRADED dist=bimodal c=0.50] beta=1.30000 seed102: r=0.577 fit=POWER                      tau_e=181.46 marg=1 CoV=0.501
+  [GRADED dist=bimodal c=0.50] beta=1.30000 seed103: r=0.437 fit=POWER                      tau_e=111.86 marg=1 CoV=0.502
+  [GRADED dist=bimodal c=0.50] beta=1.60000 seed101: r=0.647 fit=POWER                      tau_e=1965.45 marg=1 CoV=0.499
+  [GRADED dist=bimodal c=0.50] beta=1.60000 seed102: r=0.418 fit=POWER                      tau_e=390.48 marg=1 CoV=0.501
+  [GRADED dist=bimodal c=0.50] beta=1.60000 seed103: r=0.590 fit=POWER                      tau_e=1020.33 marg=1 CoV=0.502
+  [GRADED dist=bimodal c=0.50] beta=2.00000 seed101: r=0.745 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.499
+  [GRADED dist=bimodal c=0.50] beta=2.00000 seed102: r=0.757 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.501
+  [GRADED dist=bimodal c=0.50] beta=2.00000 seed103: r=0.750 fit=POWER                      tau_e=2000.00 marg=1 CoV=0.502
+    -> arm dist=bimodal c=0.50: MEMORY_VERDICT = CONFIRMED (algebraic memory in a marginal critical PHASE) (plateau_power=4, n_pm=3, low_beta_bulk=True)
+
+============================================================================================
+FROZEN GRADED VERDICT: UNIFORM-K-NOT-NEEDED
+  interpretation: graded-K preserves the certified memory => uniform-K is a CONVENIENCE => z=5-with-inequivalent-bonds NOT excluded on memory grounds => z=4 stays SELECTED-not-DERIVED (honest keystone-retiring).
+============================================================================================

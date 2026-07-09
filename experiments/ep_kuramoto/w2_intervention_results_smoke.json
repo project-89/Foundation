@@ -1,0 +1,124 @@
+{
+  "config": {
+    "C": 4,
+    "d_mean": 6,
+    "n_syn": 6,
+    "jitter": 0.15,
+    "frac_train": 0.5,
+    "N_C": 6,
+    "N_D": 3,
+    "N_R": 6,
+    "N_H": 8,
+    "n_ctx": 2,
+    "n_iter": 20,
+    "g_op": 3.0,
+    "gain": 1.0,
+    "N_extra": 8,
+    "seeds": [
+      0
+    ]
+  },
+  "precert": {
+    "chance": 0.125,
+    "planted_recovery": 0.539418676308414,
+    "planted_dprime": 3.673196071649223,
+    "planted_decode": 0.7760416666666666,
+    "null_recovery": 0.09479330833605709,
+    "null_dprime_floor": 0.48110935551866624,
+    "null_decode": 0.06770833333333333,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "seeds": [
+    0
+  ],
+  "per_seed": [
+    {
+      "golden": {
+        "recovery": 0.011594202898550723,
+        "dprime": 0.7756230627077776,
+        "decode": 0.25
+      },
+      "m1": {
+        "recovery": 0.027574686797301635,
+        "dprime": 0.5964537748285079,
+        "decode": 0.25
+      },
+      "scramble": {
+        "recovery": 0.00213018348855408,
+        "dprime": 0.5037562653659189,
+        "decode": 0.25
+      },
+      "scramble_grown": {
+        "recovery": 0.11067329272002122,
+        "dprime": 0.5610330455571239,
+        "decode": 0.25,
+        "N_H": 16
+      },
+      "m1_drive": {
+        "recovery": 1.0,
+        "dprime": 11.466718930828394,
+        "decode": 1.0
+      },
+      "_g_op": 3.0
+    }
+  ],
+  "means": {
+    "golden": {
+      "recovery": 0.011594202898550723,
+      "dprime": 0.7756230627077776,
+      "decode": 0.25
+    },
+    "m1": {
+      "recovery": 0.027574686797301635,
+      "dprime": 0.5964537748285079,
+      "decode": 0.25
+    },
+    "scramble": {
+      "recovery": 0.00213018348855408,
+      "dprime": 0.5037562653659189,
+      "decode": 0.25
+    },
+    "scramble_grown": {
+      "recovery": 0.11067329272002122,
+      "dprime": 0.5610330455571239,
+      "decode": 0.25
+    },
+    "m1_drive": {
+      "recovery": 1.0,
+      "dprime": 11.466718930828394,
+      "decode": 1.0
+    }
+  },
+  "verdict": {
+    "token": "W2-STANDS",
+    "why": "no robust lift above the DG-FAILS anchor on the SCALE-ROBUST separation ruler (recov_lift_ok=False: adj-recovery 0.028 vs anchor 0.012; sup_lift_ok=False: decode 0.250 vs chance 0.250). The wall holds under the M-1 map. NOTE: if sup_lift_ok=True while recov_lift_ok=False, a trained probe reads the settled readout (a W3-decodability effect) but the settle destroys the unsupervised-clusterable GEOMETRY \u2014 the SEPARATION (W2) wall stands even though the info is linearly present.",
+    "checks": {
+      "anchor_recovery": 0.011594202898550723,
+      "anchor_decode": 0.25,
+      "intervention_recovery": 0.027574686797301635,
+      "intervention_decode": 0.25,
+      "intervention_dprime": 0.5964537748285079,
+      "ceiling_drive_dprime": 11.466718930828394,
+      "scramble_recovery": 0.00213018348855408,
+      "scramble_grown_recovery": 0.11067329272002122,
+      "recov_lift_ok": false,
+      "sup_lift_ok": false,
+      "lift_ok": false,
+      "beats_scramble": false,
+      "beats_grown": false,
+      "ctrl_ok": false,
+      "ceiling_ok": true,
+      "DG_FAILS_carried_dprime": 1.0
+    }
+  },
+  "pinned_margins": {
+    "RECOV_LIFT_MARGIN": 0.15,
+    "RECOV_CHANCE_MARGIN": 0.15,
+    "SUP_DECODE_MARGIN": 0.15,
+    "CTRL_MARGIN": 0.1,
+    "CEILING_FLOOR_DPRIME": 2.0
+  },
+  "runtime_seconds": 0.1
+}

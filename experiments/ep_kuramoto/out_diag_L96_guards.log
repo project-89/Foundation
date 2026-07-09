@@ -1,0 +1,7 @@
+=== FULL FAIRNESS GUARDS AT L=96 (verdict scale; FIXED eigvec gate + shared dense corroborators) ===
+    A0: N=9216 deg={4: 9216} mean(K)=0.900000000 (matched=True) realized_NPD=1 (target 1, match=True) [gap-corrob=1] H=8.9854 eigvec={}
+    A1: N=9216 deg={4: 9216} mean(K)=0.900000000 (matched=True) realized_NPD=2 (target 2, match=True) [gap-corrob=1] H=8.9794 eigvec={'tier1_4block_acc': 1.0, 'tau_rec': 0.85}
+    A2: N=9216 deg={4: 9216} mean(K)=0.900000000 (matched=True) realized_NPD=3 (target 3, match=True) [gap-corrob=1] H=8.9747 eigvec={'tier1_4super_acc': 1.0, 'tier2_16sub_acc': 0.904, 'tau_rec': 0.85}
+G_DEG True G_MEAN True G_SIGN True NPD_ladder_realized True -> guards all_pass True
+anti-smuggling all_pass: True npd_matches_target: True
+elapsed 492.8s
