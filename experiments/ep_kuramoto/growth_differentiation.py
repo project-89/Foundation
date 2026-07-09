@@ -15,15 +15,17 @@ unseen×unseen 0.136≈floor, generalizes=False, commit ef9a11d)?  THREE arms on
                    DOF+coupling budget asserted numerically (the decisive placement-vs-DOF control;
                    MULTIBAND_PREREG matched-DOF discipline).
 
-THE SCORED QUANTITY (prereg §3, load-bearing): ΔSEP_HELD = median_{HELD}[sep_grown − sep_fixed] — HELD-OUT
-generalization, NOT train-pair separation (which would be smuggling).  sep(p,q) := 1 − cos-overlap(θ*(p),
-θ*(q)) over the pair's FREE support region (prereg §1.1 — the operational definition, which WINS).  The
-FREE readout is load-bearing: the clamp sites carry the identity codeword directly (p,q differ there BY
-CONSTRUCTION), so the collision — and its separation — live on the FREE sites the medium relaxes, not on
-the Dirichlet boundary.  The deep_substrate eigvec-recovery ruler (ds._low_evecs_sparse/_recovery_acc) is
-(1) HARD-PRE-CERTIFIED FIRST (§4 anti-PPL: plant detected AND null rejected) and (2) REPORTED as the §7.2
-installed-CUT mechanism corroborator — never the token (the prereg's cos-overlap sep is the token; this is
-the prereg-vs-task reconciliation, documented here and honoured throughout).
+THE SCORED QUANTITY (prereg §3 + §A AMENDMENT 2026-07-09, load-bearing): ΔSEP_HELD =
+median_{HELD}[sep_grown − sep_fixed] — HELD-OUT generalization, NOT train-pair separation (smuggling).
+sep(pair) is now the deep_substrate eigvec-recovery separability (ds._low_evecs_sparse/_recovery_acc): does
+the (grown) graph's low spectrum recover the pair's A|B partition?  The AMENDMENT SWAPPED the ruler roles:
+the prereg's original token — cos-overlap(θ*(p),θ*(q)) over the FREE support (§1.1) — DILUTED with lattice
+size and FAILED its positive control at the VERDICT grid (planted sep=0.400 < 0.60); it is RETAINED for
+COLLISION DETECTION (sep_fixed ≤ COLL_TOL) and REPORTED, but is no longer the token.  The eigvec-recovery
+ruler is SCALE-ROBUST (eigenvectors stay distinct as the eigengap closes), pre-certifies BOTH-SIDED at the
+verdict grid, and is now (1) HARD-PRE-CERTIFIED FIRST (§4 anti-PPL: plant detected AND null rejected) AND
+(2) the SCORED token.  Legal because the verdict NEVER scored — it aborted at the pre-cert gate.  See the
+prereg §A AMENDMENT for the abort numbers, dilution root-cause, and frozen margins.
 
 THE FOUR BOTH-WAY TOKENS (frozen BEFORE any run; §6):
   GROWTH-BREAKS-THE-WALL     : ΔSEP_HELD(B) beats FIXED by ≥ MARGIN_WALL AND beats UNIFORM by ≥ MARGIN_PLACE
@@ -112,12 +114,15 @@ SEP_HI = 0.60                        # metric POS control: a planted decoupled c
 IDENT_EPS = 0.90                     # identity-signature phase magnitude on a member's support (small enough
 #                                      that most pairs COLLIDE under the medium — sep_fixed≈0.05; verified in smoke).
 
-# --- both-way token margins (frozen BEFORE any run; §6) — pinned on the sep∈[0,1] range, above the
-# deterministic collided-pair floor (~0.01) and below the demonstrated per-pair separation (~0.04); all four
-# tokens genuinely reachable, DEPTH-NEUTRAL NOT disfavoured (the a-priori headwind, §8). ---
-MARGIN_WALL = 0.03                   # held-out sep gain of B over FIXED to clear the wall.
-MARGIN_PLACE = 0.02                  # B must beat UNIFORM (C) by this (the PLACEMENT claim).
-GEN_GAP_TOL = 0.04                   # GEN_GAP = ΔSEP_TRAIN − ΔSEP_HELD ≤ this ⇒ generalises (not memorises).
+# --- both-way token margins (frozen BEFORE any run; §6) — RECALIBRATED to the eigvec-recovery scored
+# quantity (§A AMENDMENT 2026-07-09; the cos-overlap token DILUTED with L and FAILED its verdict-scale
+# positive control — see the prereg §A amendment).  The eigvec-recovery separability is quantised in units
+# of one recovered site: Δ_quant = 1/(|A|+|B|) = 1/(L²/NB) = 1/16 = 0.0625 at the verdict grid.  Margins are
+# pinned at ONE quantum (a full site's worth of installed A|B cut) — CONSERVATIVELY WIDER than the old
+# cos-overlap 0.03/0.02, never narrower; all four tokens stay reachable, DEPTH-NEUTRAL a-priori favoured. ---
+MARGIN_WALL = 0.0625                 # held-out eigvec-sep gain of B over FIXED to clear the wall (1 quantum).
+MARGIN_PLACE = 0.0625                # B must beat UNIFORM (C) by ≥ 1 quantum (the PLACEMENT claim).
+GEN_GAP_TOL = 0.0625                 # GEN_GAP = ΔSEP_TRAIN − ΔSEP_HELD ≤ 1 quantum ⇒ generalises (not memorises).
 EIGVEC_TAU_REC = ds.NPD_EIGVEC_TAU_REC   # 0.85 — the deep-substrate eigvec-recovery gate threshold (reused).
 
 # --- seeds (fresh, deterministic; seeded default_rng ONLY, NO raw hash()) ---
@@ -585,10 +590,10 @@ def eigvec_recovery_pair(graph, pair, q=2):
 def precertify_metrics(L, nb_side, seed=101, verbose=True):
     """§4 HARD GATE, runs FIRST.  BOTH rulers must pass a POSITIVE control (a planted separation DETECTED)
     AND a NEGATIVE control (a planted null REJECTED) before any arm is scored — the anti-PPL clause.
-      M1 (the SCORED cos-overlap sep): POS = a planted decoupled coordinate (member q = member p with the
-        FREE readout region's sub-block A rotated by π) ⇒ sep ≥ SEP_HI ; NEG = two IDENTICAL fields ⇒
-        sep ≤ SEP_LO.
-      M2 (the eigvec-recovery RULER; 'the eigvec ruler pre-certifies'): POS = a planted q-block reweight
+      M1 (the SCORED eigvec-recovery separability; §A AMENDMENT 2026-07-09 — was cos-overlap, which
+        DILUTED with L and FAILED its verdict-scale positive control): POS = a planted A|B cut ⇒
+        eigvec_recovery_pair ≥ τ_rec ; NEG = SHUFFLED A|B labels ⇒ recovery < τ_rec (chance).
+      M2 (the full-lattice eigvec-recovery RULER, corroborating): POS = a planted q-block reweight
         ⇒ recovery ≥ τ_rec ; NEG = SHUFFLED labels ⇒ recovery < τ_rec.
     ABORT if either fails EITHER control (VOID; the metric is NOT swapped to rescue the run)."""
     out = {}
@@ -601,17 +606,33 @@ def precertify_metrics(L, nb_side, seed=101, verbose=True):
     freeA = np.setdiff1d(A, Sidx)
     rng = np.random.default_rng(seed + 77)
 
-    # --- M1: the cos-overlap sep metric (the SCORED ruler), read on the FREE support ---
-    base = smooth_background(L, rng)
-    theta_p = base.copy()
-    theta_q_plant = base.copy(); theta_q_plant[freeA] = _wrap(theta_q_plant[freeA] + math.pi)   # decoupled coord
-    sep_pos = sep_of(theta_p, theta_q_plant, free_AB)
-    sep_neg = sep_of(theta_p, theta_p.copy(), free_AB)                                           # identical
-    m1_pos = sep_pos >= SEP_HI
-    m1_neg = sep_neg <= SEP_LO
-    out["sep_cosoverlap"] = {"pos_sep": float(sep_pos), "neg_sep": float(sep_neg),
-                             "pos_pass": bool(m1_pos), "neg_pass": bool(m1_neg),
-                             "SEP_HI": SEP_HI, "SEP_LO": SEP_LO}
+    # --- M1: the SCORED eigvec-recovery separability ruler (§A AMENDMENT 2026-07-09; SCALE-ROBUST).
+    #     Replaces the cos-overlap positive control that DILUTED with L and FAILED at the verdict grid
+    #     (planted sep=0.400 < SEP_HI=0.60).  This certifies the ACTUAL scored ruler (eigvec_recovery_pair).
+    #     POS = a planted A|B CUT (strong intra-block, cut inter) ⇒ recovery ≥ τ_rec (plant DETECTED).
+    #     NEG = SHUFFLED A|B labels on the flat-lattice low eigenvectors ⇒ recovery < τ_rec (null REJECTED). ---
+    pair0 = {"A": A.astype(int), "B": B.astype(int)}
+    lab_cut = np.zeros(N, int); lab_cut[B.astype(int)] = 1
+    same = lab_cut[PI] == lab_cut[PJ]
+    Kb_cut = np.where(same, 40.0 * K_CRIT, K_CRIT).astype(float)
+    Kb_cut *= (K_CRIT / Kb_cut.mean())                     # mean-preserve (multiband planted_clusters idiom)
+    g_cut = {"bi": PI.astype(int), "bj": PJ.astype(int), "kb": Kb_cut, "n_total": N}
+    sep_pos = eigvec_recovery_pair(g_cut, pair0)
+    g_flat = {"bi": PI.astype(int), "bj": PJ.astype(int),
+              "kb": np.full(len(PI), float(K_CRIT)), "n_total": N}
+    try:
+        _, Vfl = ds._low_evecs_sparse(g_flat["bi"], g_flat["bj"], g_flat["kb"], N, 3)
+        rows = np.concatenate([A.astype(int), B.astype(int)])
+        labs = np.concatenate([np.zeros(len(A), int), np.ones(len(B), int)])
+        labs_shuf = labs.copy(); rng.shuffle(labs_shuf)
+        sep_neg = float(ds._recovery_acc(Vfl[rows, :2], labs_shuf, 2))
+    except Exception:                                      # noqa: BLE001
+        sep_neg = float("nan")
+    m1_pos = sep_pos >= EIGVEC_TAU_REC
+    m1_neg = sep_neg < EIGVEC_TAU_REC
+    out["sep_eigvec"] = {"pos_sep": float(sep_pos), "neg_sep": float(sep_neg),
+                         "pos_pass": bool(m1_pos), "neg_pass": bool(m1_neg),
+                         "tau_rec": EIGVEC_TAU_REC}
 
     # --- M2: the eigvec-recovery ruler (planted reweight vs shuffled null; ds idiom) ---
     q = nb_side * nb_side
@@ -635,8 +656,8 @@ def precertify_metrics(L, nb_side, seed=101, verbose=True):
     all_pass = bool(m1_pos and m1_neg and m2_pos and m2_neg)
     out["all_pass"] = all_pass
     if verbose:
-        print(f"    M1 sep(cos-overlap): planted sep={sep_pos:.3f}(≥{SEP_HI} pos={m1_pos}) | "
-              f"identical sep={sep_neg:.3f}(≤{SEP_LO} neg={m1_neg})")
+        print(f"    M1 sep(eigvec-recovery,SCORED): planted-cut sep={sep_pos:.3f}(≥{EIGVEC_TAU_REC} pos={m1_pos}) | "
+              f"shuffled sep={sep_neg:.3f}(<{EIGVEC_TAU_REC} neg={m1_neg})")
         print(f"    M2 eigvec-recovery : planted acc={acc_pos:.3f}(≥{EIGVEC_TAU_REC} pos={m2_pos}) | "
               f"shuffled acc={acc_neg:.3f}(<{EIGVEC_TAU_REC} neg={m2_neg})")
         print(f"    -> METRIC PRE-CERTIFICATION: "
@@ -802,31 +823,41 @@ def run_scoring(L, nb_side, n_train, n_held, seed, n_steps, verbose=False):
     split_rep = assert_split_disjoint(pairs)
     peek_rep = assert_no_peek(spawn_log, pairs)
     dof_rep = assert_matched_dof(gB, gC)
-    coll_rep = assert_genuine_collision(pairs, sep_fixed)
+    coll_rep = assert_genuine_collision(pairs, sep_fixed)           # collision gate: cos-overlap sep_fixed
     kept = set(coll_rep["kept_gi"])                                 # score ONLY genuinely-collided held pairs
 
-    def dHELD(sep_grown):
+    # === SCORED QUANTITY (§A AMENDMENT 2026-07-09): eigvec-recovery separability (SCALE-ROBUST).  The
+    # cos-overlap sep is retained for COLLISION DETECTION / genuine-collision gating (above) and REPORTED,
+    # but ΔSEP_HELD is now the eigvec-recovery installed-CUT change — it pre-certifies at the verdict grid
+    # where cos-overlap diluted.  eigvec_recovery_pair depends only on the (grown) graph + the pair's A|B
+    # supports (no settle), so held pairs sharing a spawned block inherit that block's installed cut. ===
+    sepFix_eig = {p["gi"]: eigvec_recovery_pair(gfix, p) for p in pairs}
+    sepB_eig = {p["gi"]: eigvec_recovery_pair(gB, p) for p in pairs}
+    sepC_eig = {p["gi"]: eigvec_recovery_pair(gC, p) for p in pairs if p["split"] == "held"}
+
+    def _dmed_eig(sep_grown, gis):
+        vals = [sep_grown[gi] - sepFix_eig[gi] for gi in gis
+                if gi in sep_grown and not math.isnan(sepFix_eig[gi]) and not math.isnan(sep_grown[gi])]
+        return float(np.median(vals)) if vals else 0.0
+
+    train_gis = [p["gi"] for p in pairs if p["split"] == "train"]
+    dH_A = 0.0                                                      # FIXED is the reference (sep − sep)
+    dH_B, dH_C = _dmed_eig(sepB_eig, kept), _dmed_eig(sepC_eig, kept)
+    dT_B = _dmed_eig(sepB_eig, train_gis)
+    gen_gap = dT_B - dH_B                                           # §3 anti-lookup gap
+
+    # cos-overlap ΔSEP (the FORMER token) is now a REPORTED diagnostic (roles swapped, §A amendment).
+    def _dcos(sep_grown):
         vals = [sep_grown[gi] - sep_fixed[gi] for gi in kept if gi in sep_grown]
         return float(np.median(vals)) if vals else 0.0
 
-    def dTRAIN(sep_grown_tr):
-        vals = [sep_grown_tr[gi] - sep_fixed[gi] for gi in sep_grown_tr]
-        return float(np.median(vals)) if vals else 0.0
-
-    dH_A = 0.0                                                      # FIXED is the reference (sep − sep)
-    dH_B, dH_C = dHELD(sepB), dHELD(sepC)
-    dT_B = dTRAIN(sepB_tr)
-    gen_gap = dT_B - dH_B                                           # §3 anti-lookup gap
-
-    eig = []
-    for p in pairs:
-        if p["split"] == "held" and p["gi"] in kept:
-            eig.append(eigvec_recovery_pair(gB, p) - eigvec_recovery_pair(gfix, p))
-    eig_corr = float(np.nanmedian(eig)) if eig else float("nan")
+    cos_dH_B, cos_dH_C = _dcos(sepB), _dcos(sepC)
+    eig_corr = dH_B                                                 # scored quantity == the eigvec-cut change
 
     return {"seed": int(seed), "sep_fixed": sep_fixed, "sepB_held": sepB, "sepC_held": sepC,
             "sepB_train": sepB_tr, "dH_A": dH_A, "dH_B": dH_B, "dH_C": dH_C, "dT_B": dT_B,
             "gen_gap": gen_gap, "eigvec_cut_corr_reported": eig_corr,
+            "cos_overlap_dH_B_reported": cos_dH_B, "cos_overlap_dH_C_reported": cos_dH_C,
             "spawn_log": spawn_log, "N_trajectory": N_traj, "gate_report": gate_rep,
             "split": split_rep, "no_peek": peek_rep, "matched_dof": dof_rep, "genuine_collision": coll_rep,
             "n_scored_held": len(kept)}

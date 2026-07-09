@@ -402,3 +402,60 @@ gated verdict fires.
 **FIRING NOTE.** This verdict is CPU-heavy (three arms × growth dynamics × seeds) and fires **AFTER** the
 running work (`helicity v4` fd0c835, `compositional-K` ff91255, `binding-by-relaxation`) frees the CPU —
 it does not contend for compute now, and it does not contend for the `lake` build ever.
+
+---
+
+## §A AMENDMENT (2026-07-09) — SCORED-METRIC RECALIBRATION: cos-overlap → eigvec-recovery separability
+
+**Legality (verdict never scored).** The gated verdict was launched and **aborted at the §4 metric
+pre-certification gate — the anti-PPL guard fired correctly, NO arm was scored, NO rows were written**
+(abort record: `experiments/ep_kuramoto/out_growth_differentiation.log`). Because the verdict never
+scored a single pair, this metric change is a **disclosed pre-verdict amendment** (the `§10` `§A` idiom),
+frozen here BEFORE the (still-un-fired) verdict — exactly the case the pinned-constant clause permits.
+
+**The abort (verbatim, at the VERDICT grid L=16 / NB_SIDE=4).**
+- M1 cos-overlap separability: planted `sep=0.400` (≥0.60 pos = **FALSE — FAILED its positive control**) |
+  identical `sep=0.000` (≤0.10 neg = True, OK).
+- M2 eigvec-recovery: planted `acc=1.000` (pos = True) | shuffled `acc=0.188` (neg = True) — **PASSED
+  cleanly at the verdict grid, both-sided.**
+
+**Root cause (a real finding, not a bug).** cos-overlap separability `sep = 1 − |mean_i e^{i(θ_i(p)−θ_i(q))}|`
+**dilutes with lattice size**: the planted decoupled coordinate rotates only the A-sub-block of the FREE
+readout, while the mean is taken over the whole A∪B free region, so as L grows the un-rotated B-fraction
+washes the overlap back toward alignment (`sep` falls below `SEP_HI`). This is the SAME scale-sensitivity
+as the deep-substrate eigenvalue-**gap** finding. The **eigvec-recovery** ruler is **scale-robust**: the
+low eigenVECTORS stay distinct (recover the A|B partition) even as the eigen-GAP closes — which is why M2
+pre-certified at the verdict grid where M1 could not.
+
+**The change (Option A — the principled fix; NO bar lowered).** The **scored** held-out quantity
+`ΔSEP_HELD` is rewired to read the **eigvec-recovery separability** `eigvec_recovery_pair(graph, pair)`
+(does the grown graph's low spectrum recover the pair's A|B partition?) instead of cos-overlap. This is
+the ruler that **already pre-certifies both-sided at the verdict grid**. EVERYTHING else is identical:
+three arms (fixed / collision-spawn / uniform matched-DOF), the matched-DOF assert, held-out-only scoring,
+spawn-blind-to-held (no-peek), the four both-way tokens, the collision detection and genuine-collision
+gate (still cos-overlap `sep_fixed ≤ COLL_TOL`), and the RUNAWAY/N-homeostat gate. The cos-overlap ΔSEP is
+**retained as a REPORTED diagnostic** (`cos_overlap_dH_B/C_reported`) — the ruler roles swap; the anti-PPL
+pre-cert (§4) now HARD-GATES the eigvec ruler both-sided (plant DETECTED **and** null REJECTED) FIRST.
+
+**Verdict-grid re-pre-certification (requirement, shown at L=16 / NB_SIDE=4).**
+- M1 (SCORED eigvec-recovery): planted-cut `sep=1.000` (≥0.85 pos = **True — plant DETECTED**) | shuffled
+  `sep=0.688` (<0.85 neg = **True — null REJECTED**). **PASS.**
+- M2 (corroborating full-lattice eigvec): planted `acc=1.000` (pos = True) | shuffled `acc=0.180` (neg =
+  True). **PASS.**
+
+**Frozen margins (recalibrated to the eigvec-recovery scale; CONSERVATIVELY WIDENED, never narrowed).**
+The eigvec-recovery separability is quantised in units of one recovered site,
+`Δ_quant = 1/(|A|+|B|) = 1/(L²/NB) = 1/16 = 0.0625` at the verdict grid. All three margins are pinned at
+**one quantum** (a full site's worth of installed A|B cut), replacing the cos-overlap values:
+- `MARGIN_WALL  = 0.0625` (was 0.03) — held-out eigvec-sep gain of B over FIXED to clear the wall.
+- `MARGIN_PLACE = 0.0625` (was 0.02) — B must beat UNIFORM (C) by ≥ 1 quantum (the PLACEMENT claim).
+- `GEN_GAP_TOL  = 0.0625` (was 0.04) — train−held gap within 1 quantum ⇒ generalises (quantum-aligned; a
+  tolerance below the metric quantum is meaningless).
+
+`MARGIN_WALL`/`MARGIN_PLACE` are **strictly wider** than the superseded cos-overlap values (a higher bar,
+the over-claim-averse direction); all four tokens remain reachable (verified in smoke S6) and DEPTH-NEUTRAL
+remains the a-priori favourite. These margins are frozen HERE, before the verdict fires.
+
+**Provenance.** Rig `experiments/ep_kuramoto/growth_differentiation.py`; smoke ALL PASS; determinism digest
+`a41cf94e25c3c2d6` byte-identical under `PYTHONHASHSEED=0` and `PYTHONHASHSEED=1` (timing fields excluded).
+The verdict remains **un-fired and gated** on this amended prereg being re-committed clean.

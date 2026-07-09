@@ -21,17 +21,16 @@
     "all_pass": true
   },
   "s1_precert": {
-    "sep_cosoverlap": {
-      "pos_sep": 0.6666666666666667,
-      "neg_sep": 0.0,
+    "sep_eigvec": {
+      "pos_sep": 1.0,
+      "neg_sep": 0.5625,
       "pos_pass": true,
       "neg_pass": true,
-      "SEP_HI": 0.6,
-      "SEP_LO": 0.1
+      "tau_rec": 0.85
     },
     "eigvec_recovery": {
       "pos_acc": 1.0,
-      "neg_acc": 0.359375,
+      "neg_acc": 0.34375,
       "pos_pass": true,
       "neg_pass": true,
       "tau_rec": 0.85,
@@ -160,11 +159,11 @@
   "s7_held_path": {
     "result_summary": {
       "dH_A": 0.0,
-      "dH_B": 0.03021631135033126,
-      "dH_C": 0.03171909224480168,
-      "dT_B": 0.0285559699493243,
-      "gen_gap": -0.0016603414010069595,
-      "eigvec_cut_corr_reported": -0.0625,
+      "dH_B": 0.1875,
+      "dH_C": 0.1875,
+      "dT_B": 0.15625,
+      "gen_gap": -0.03125,
+      "eigvec_cut_corr_reported": 0.1875,
       "n_scored_held": 8
     },
     "illustrative_token": "GROWTH-HELPS-BUT-DOF-ONLY",
@@ -228,19 +227,19 @@
   },
   "determinism_digest": "a41cf94e25c3c2d6",
   "runtime_projection": {
-    "sec_settle_verdict": 0.012561035156249999,
+    "sec_settle_verdict": 0.01249828338623047,
     "N_verdict": 256,
     "settles_per_seed": 385,
     "total_settles": 1155,
-    "projected_total_hours": 0.004029998779296874,
-    "projected_total_minutes": 0.24179992675781248,
+    "projected_total_hours": 0.004009865919748942,
+    "projected_total_minutes": 0.24059195518493656,
     "note": "MODERATE: dominated by per-pair T=0 clamped settles at L=16 (N=256); extrapolates ONE tiny settle (structural, NOT a run)."
   },
   "gate_status": {
-    "prereg_committed_clean": true,
-    "detail": "committed",
+    "prereg_committed_clean": false,
+    "detail": "docs/GROWTH_DIFFERENTIATION_PREREG_2026-07-08.md has UNCOMMITTED changes (freeze it BEFORE launch)",
     "prereg": "docs/GROWTH_DIFFERENTIATION_PREREG_2026-07-08.md"
   },
   "smoke_pass": true,
-  "runtime_seconds": 0.6
+  "runtime_seconds": 0.9
 }
