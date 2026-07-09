@@ -1,0 +1,116 @@
+/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/lib/python3.11/site-packages/numpy/linalg/_linalg.py:2792: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/ep_vehicle/ep_vehicle.py:256: RuntimeWarning: overflow encountered in dot
+  return float(np.dot(a, b) / (na * nb))
+/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/ep_vehicle/ep_vehicle.py:256: RuntimeWarning: invalid value encountered in scalar divide
+  return float(np.dot(a, b) / (na * nb))
+================================================================================
+OMEGA-RESTORED VEHICLE TEST  — seeds [42, 43, 44], sigma_omega [0, 0.1, 0.25, 0.5, 1.0, 1.5, 3.0], a_int [0.25, 0.05, 0.0]
+L_win=8000 burn=4000 meas=2000 M_chain=5 K_eff~1.47 anchor_out=0.25
+================================================================================
+
+regime + M_a table (M_a = mean|lambda_lead| of the carry-map Jacobian):
+cell                        regime         M_a   Om_int     std   guard
+seed42_sig0.1_aint0.0       PINNED      0.0000    0.000   0.000       -
+seed42_sig0.1_aint0.05      PINNED      0.0000    0.000   0.000       -
+seed42_sig0.1_aint0.25      PINNED      0.0000   -0.000   0.000       -
+seed42_sig0.25_aint0.0      PINNED      0.0000    0.000   0.000       -
+seed42_sig0.25_aint0.05     PINNED      0.0000    0.000   0.000       -
+seed42_sig0.25_aint0.25     PINNED      0.0000    0.000   0.000       -
+seed42_sig0.5_aint0.0       DRIFT       0.0740    0.009   0.080       -
+seed42_sig0.5_aint0.05      LOCKED      0.1338    0.006   0.089       -
+seed42_sig0.5_aint0.25      DRIFT       1.1534    0.032   0.129      p0
+seed42_sig0_aint0.0         PINNED      0.0000    0.000   0.000       -
+seed42_sig0_aint0.05        PINNED      0.0000    0.000   0.000       -
+seed42_sig0_aint0.25        PINNED      0.0000   -0.000   0.000       -
+seed42_sig1.0_aint0.0       LOCKED   1750808.0005   -0.080   0.371      p0
+seed42_sig1.0_aint0.05      LOCKED   406543800531.4129   -0.078   0.380      p0
+seed42_sig1.0_aint0.25      DRIFT    15586.7370   -0.073   0.437      p1
+seed42_sig1.5_aint0.0       DRIFT    132724411958673386499997696.0000   -0.166   0.860      p0
+seed42_sig1.5_aint0.05      DRIFT    120120680883171683578413056.0000   -0.161   0.862      p0
+seed42_sig1.5_aint0.25      DRIFT    34105602582925702533543288698373668864.0000   -0.177   0.825      p0
+seed42_sig3.0_aint0.0       DRIFT    150023013485834103947264.0000   -0.290   2.499      p0
+seed42_sig3.0_aint0.05      DRIFT    345132995501724288.0000   -0.283   2.503      p0
+seed42_sig3.0_aint0.25      DRIFT    2443945512342166016.0000   -0.269   2.504      p0
+seed43_sig0.1_aint0.0       PINNED      0.0000    0.000   0.000       -
+seed43_sig0.1_aint0.05      PINNED      0.0000    0.000   0.000       -
+seed43_sig0.1_aint0.25      PINNED      0.0000   -0.000   0.000       -
+seed43_sig0.25_aint0.0      PINNED      0.0000    0.000   0.000       -
+seed43_sig0.25_aint0.05     PINNED      0.0000    0.000   0.000       -
+seed43_sig0.25_aint0.25     PINNED      0.0000    0.000   0.000       -
+seed43_sig0.5_aint0.0       LOCKED      0.3487    0.048   0.097       -
+seed43_sig0.5_aint0.05      LOCKED    119.9278    0.048   0.098      p0
+seed43_sig0.5_aint0.25      DRIFT       0.0873    0.044   0.093       -
+seed43_sig0_aint0.0         PINNED      0.0000   -0.000   0.000       -
+seed43_sig0_aint0.05        PINNED      0.0000   -0.000   0.000       -
+seed43_sig0_aint0.25        PINNED      0.0000   -0.000   0.000       -
+seed43_sig1.0_aint0.0       DRIFT    5041.2466    0.312   0.347      p0
+seed43_sig1.0_aint0.05      DRIFT    21756681740626740379648.0000    0.317   0.348      p0
+seed43_sig1.0_aint0.25      DRIFT    1158338401613711802368.0000    0.351   0.349      p0
+seed43_sig1.5_aint0.0       DRIFT    988485648911800976157966336.0000    0.652   0.900      p0
+seed43_sig1.5_aint0.05      DRIFT    1471150570435115036350147985408.0000    0.661   0.907      p0
+seed43_sig1.5_aint0.25      DRIFT    850224993832050869190271364002480128.0000    0.676   0.934      p0
+seed43_sig3.0_aint0.0       DRIFT    1185736463221118735723978861039321088.0000    1.494   2.588      p0
+seed43_sig3.0_aint0.05      DRIFT    3049955209074148200978122837422730379264.0000    1.475   2.590      p0
+seed43_sig3.0_aint0.25      DRIFT    2312099140436581507174124502657169096704.0000    1.500   2.596      p0
+seed44_sig0.1_aint0.0       PINNED      0.0000   -0.000   0.000       -
+seed44_sig0.1_aint0.05      PINNED      0.0000   -0.000   0.000       -
+seed44_sig0.1_aint0.25      PINNED      0.0000    0.000   0.000       -
+seed44_sig0.25_aint0.0      PINNED      0.0000    0.000   0.000       -
+seed44_sig0.25_aint0.05     PINNED      0.0000    0.000   0.000       -
+seed44_sig0.25_aint0.25     PINNED      0.0000   -0.000   0.000       -
+seed44_sig0.5_aint0.0       LOCKED     17.0685    0.015   0.054      p0
+seed44_sig0.5_aint0.05      DRIFT       0.0743    0.017   0.045       -
+seed44_sig0.5_aint0.25      PINNED      1.0959   -0.000   0.000       -
+seed44_sig0_aint0.0         PINNED      0.0000   -0.000   0.000       -
+seed44_sig0_aint0.05        PINNED      0.0000   -0.000   0.000       -
+seed44_sig0_aint0.25        PINNED      0.0000   -0.000   0.000       -
+seed44_sig1.0_aint0.0       DRIFT    702500124832.3804    0.099   0.280      p0
+seed44_sig1.0_aint0.05      DRIFT    87771988989.6066    0.132   0.288      p0
+seed44_sig1.0_aint0.25      LOCKED     15.4152    0.202   0.352      p0
+seed44_sig1.5_aint0.0       DRIFT    457859190003171655680.0000    0.181   0.692      p0
+seed44_sig1.5_aint0.05      DRIFT    48801927808357851136.0000    0.195   0.703      p0
+seed44_sig1.5_aint0.25      DRIFT    7765378428425817925214472765440.0000    0.302   0.680      p0
+seed44_sig3.0_aint0.0       DRIFT    136357678600012518108675702784.0000    0.661   2.204      p0
+seed44_sig3.0_aint0.05      DRIFT    313150991627195908096.0000    0.662   2.209      p0
+seed44_sig3.0_aint0.25      DRIFT    10103071231023640576.0000    0.691   2.210      p0
+
+================================================================================
+FROZEN VERDICT: PARTIAL
+  (a) baseline M_a max = 0.0000  | near-unit LOCKED: 0  | chaotic-DRIFT: 31  | guard-cleared: 0
+  (b) live current exists (LOCKED, sustained): True
+  (c) cross/diag baseline med = 6.88e-14  LOCKED max = 5.01e+46  | c2 med = 0.02922895955521862
+  (d) NULL falsifier fires: False
+  GUARD prongs on near-unit (M_a>=0.98) cells:
+    seed42_sig0.5_aint0.25  [DRIFT] p1=0(7.1e-01) p2=0(cf=0.66,cu=0.31) p3lit=0 p3vel=1(von=0.21,voff=4e-15) all=0
+    seed42_sig1.0_aint0.25  [DRIFT] p1=0(1.5e-01) p2=1(cf=0.93,cu=0.05) p3lit=0 p3vel=1(von=0.58,voff=4e-15) all=0
+    seed42_sig1.5_aint0.25  [DRIFT] p1=0(7.7e+08) p2=0(cf=0.05,cu=0.18) p3lit=0 p3vel=1(von=1.38,voff=4e-15) all=0
+    seed42_sig3.0_aint0.25  [DRIFT] p1=0(2.4e+01) p2=0(cf=0.13,cu=0.08) p3lit=0 p3vel=1(von=2.89,voff=4e-15) all=0
+    seed42_sig1.0_aint0.05  [LOCKE] p1=0(3.8e+06) p2=0(cf=0.77,cu=0.11) p3lit=0 p3vel=1(von=0.47,voff=4e-15) all=0
+    seed42_sig1.5_aint0.05  [DRIFT] p1=0(3.7e+05) p2=0(cf=0.48,cu=0.14) p3lit=0 p3vel=1(von=1.14,voff=4e-15) all=0
+    seed42_sig3.0_aint0.05  [DRIFT] p1=0(1.5e+00) p2=0(cf=0.06,cu=0.04) p3lit=0 p3vel=1(von=2.62,voff=4e-15) all=0
+    seed42_sig1.0_aint0.0   [LOCKE] p1=0(1.7e+01) p2=0(cf=0.11,cu=0.05) p3lit=0 p3vel=1(von=0.60,voff=4e-15) all=0
+    seed42_sig1.5_aint0.0   [DRIFT] p1=0(2.7e+05) p2=0(cf=0.20,cu=0.22) p3lit=0 p3vel=1(von=1.48,voff=4e-15) all=0
+    seed42_sig3.0_aint0.0   [DRIFT] p1=0(1.2e+01) p2=0(cf=0.19,cu=0.27) p3lit=0 p3vel=1(von=2.37,voff=4e-15) all=0
+    seed43_sig1.0_aint0.25  [DRIFT] p1=0(2.5e+01) p2=0(cf=0.02,cu=0.30) p3lit=0 p3vel=1(von=0.47,voff=3e-15) all=0
+    seed43_sig1.5_aint0.25  [DRIFT] p1=0(6.5e+00) p2=0(cf=0.37,cu=0.21) p3lit=0 p3vel=1(von=1.24,voff=3e-15) all=0
+    seed43_sig3.0_aint0.25  [DRIFT] p1=0(9.6e+00) p2=0(cf=0.06,cu=0.00) p3lit=0 p3vel=1(von=3.19,voff=3e-15) all=0
+    seed43_sig0.5_aint0.05  [LOCKE] p1=0(2.6e-01) p2=0(cf=0.58,cu=0.32) p3lit=0 p3vel=1(von=0.18,voff=3e-15) all=0
+    seed43_sig1.0_aint0.05  [DRIFT] p1=0(1.1e+02) p2=0(cf=0.33,cu=0.29) p3lit=0 p3vel=1(von=0.54,voff=3e-15) all=0
+    seed43_sig1.5_aint0.05  [DRIFT] p1=0(1.0e+01) p2=0(cf=0.00,cu=0.38) p3lit=0 p3vel=1(von=1.44,voff=3e-15) all=0
+    seed43_sig3.0_aint0.05  [DRIFT] p1=0(1.8e+01) p2=0(cf=0.11,cu=0.05) p3lit=0 p3vel=1(von=3.26,voff=3e-15) all=0
+    seed43_sig1.0_aint0.0   [DRIFT] p1=0(2.5e-03) p2=0(cf=0.99,cu=0.47) p3lit=0 p3vel=1(von=0.91,voff=3e-15) all=0
+    seed43_sig1.5_aint0.0   [DRIFT] p1=0(5.0e+00) p2=0(cf=0.01,cu=0.10) p3lit=0 p3vel=1(von=1.10,voff=3e-15) all=0
+    seed43_sig3.0_aint0.0   [DRIFT] p1=0(8.2e+00) p2=0(cf=0.03,cu=0.04) p3lit=0 p3vel=1(von=2.91,voff=3e-15) all=0
+    seed44_sig1.0_aint0.25  [LOCKE] p1=0(6.3e-02) p2=0(cf=0.66,cu=0.29) p3lit=0 p3vel=1(von=0.63,voff=4e-15) all=0
+    seed44_sig1.5_aint0.25  [DRIFT] p1=0(3.2e+00) p2=0(cf=0.53,cu=0.13) p3lit=0 p3vel=1(von=0.59,voff=4e-15) all=0
+    seed44_sig3.0_aint0.25  [DRIFT] p1=0(4.6e+00) p2=0(cf=0.41,cu=0.17) p3lit=0 p3vel=1(von=2.34,voff=4e-15) all=0
+    seed44_sig1.0_aint0.05  [DRIFT] p1=0(2.5e+01) p2=0(cf=0.39,cu=0.06) p3lit=0 p3vel=1(von=0.31,voff=4e-15) all=0
+    seed44_sig1.5_aint0.05  [DRIFT] p1=0(4.6e+00) p2=0(cf=0.37,cu=0.11) p3lit=0 p3vel=1(von=0.68,voff=4e-15) all=0
+    seed44_sig3.0_aint0.05  [DRIFT] p1=0(6.5e+00) p2=0(cf=0.13,cu=0.12) p3lit=0 p3vel=1(von=2.62,voff=4e-15) all=0
+    seed44_sig0.5_aint0.0   [LOCKE] p1=0(5.8e-01) p2=0(cf=0.44,cu=0.77) p3lit=0 p3vel=1(von=0.16,voff=4e-15) all=0
+    seed44_sig1.0_aint0.0   [DRIFT] p1=0(3.3e+04) p2=0(cf=0.52,cu=0.01) p3lit=0 p3vel=1(von=0.23,voff=4e-15) all=0
+    seed44_sig1.5_aint0.0   [DRIFT] p1=0(5.1e-01) p2=0(cf=0.44,cu=0.09) p3lit=0 p3vel=1(von=1.15,voff=4e-15) all=0
+    seed44_sig3.0_aint0.0   [DRIFT] p1=0(1.5e+00) p2=0(cf=0.01,cu=0.05) p3lit=0 p3vel=1(von=2.76,voff=4e-15) all=0
+
+results -> /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/ep_vehicle/omega_vehicle_results.json (183.7s)

@@ -37,6 +37,7 @@ import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.BindingContraction
 import Foundation.Rung0_Substrate.Mouth
+import Foundation.Rung0_Substrate.Zeeman
 import Foundation.Rung0_Substrate.WeylDenominator
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond

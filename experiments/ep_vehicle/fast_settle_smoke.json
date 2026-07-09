@@ -1,0 +1,124 @@
+{
+  "mode": "smoke",
+  "substrate": {
+    "L_int": 10,
+    "N_tot": 116,
+    "K_int": 0.9,
+    "P_trainable": 1692,
+    "free_block_dim": 108
+  },
+  "frozen": {
+    "K_MAX": 6,
+    "EXTRAP_GAP": 100,
+    "G_TOL": 0.002,
+    "C0": 10.0,
+    "EPS": 0.05,
+    "COS_MIN": 0.99,
+    "FROZEN_MIN_SPEEDUP": 1.3,
+    "N_HO_STREAMS": 5,
+    "W_REL_TOL": 0.02,
+    "E2E_EPOCHS": 8,
+    "E2E_LEN": 160,
+    "gate_ii": "noise-aware: |mean_acc_fast-mean_acc_brute| <= single-model stream-spread noise floor AND W_rel <= W_REL_TOL",
+    "C_ref": "EP_BOUNDS_2026-07-03.md:120 (C_sym=||J||(||s||+...)); e0=0 spectral-filter corollary :141-146 => C=||J||*||s||"
+  },
+  "spectrum_and_gate_i": [
+    {
+      "seed": 42,
+      "window_t": 319,
+      "lambda_1": 0.15670036342444413,
+      "lambda_2": 0.4390310224470885,
+      "lambda_3": 0.5398254511361491,
+      "lambda_max": 11.022091012862262,
+      "low_end_gaps": [
+        2.8017230646613984,
+        1.229583841540966,
+        1.0781508699007951,
+        1.081452001627963,
+        1.2308005214369542,
+        1.0316817603679147
+      ],
+      "k_selected": 1,
+      "lambda_eff_k+1": 0.4390310224470885,
+      "tau": 0.014007486524794749,
+      "N_star_brute": 2412,
+      "N_fix_fast": 859,
+      "depth_ratio_Nstar_over_Nfix": 2.8079161816065192,
+      "spectral_gap_lam_eff_over_lam1": 2.8017230646613984,
+      "certified_bias_settled": 0.0002522302149095796,
+      "C_rel_J_s_over_EPinf": 1.4016467656410982,
+      "proven_bound": 0.007119180596814492,
+      "bias_le_bound": true,
+      "bias_headroom_x": 28.22493173296705,
+      "cos_fast_brute_warm": 0.9999999560460056,
+      "cos_ge_099": true,
+      "rel_fast_vs_brute_warm": 0.00030508514317355843,
+      "cos_fast_inf_settled": 0.9999999722814407,
+      "gate_i_pass": true
+    }
+  ],
+  "speedup_gate_iii": [
+    {
+      "seed": 42,
+      "k": 1,
+      "N_star": 2412,
+      "N_fix": 859,
+      "brute_ms_per_window": 62.87486449582502,
+      "fast_ms_per_window": 26.123187504708767,
+      "measured_speedup": 2.4068603605318715,
+      "derived_speedup_rate_ratio": 2.8017230646613984,
+      "derived_speedup_depth_ratio": 2.8079161816065192,
+      "settles_per_sec_brute": 47.71382052360851,
+      "settles_per_sec_fast": 114.84050326780539
+    }
+  ],
+  "pi_projection": {
+    "tier": "PROJECTED (flagged)",
+    "claim_that_transfers": "the fast/brute SPEEDUP RATIO (median ~2.41x) is step-count-dominated and hardware-independent to first order => it carries to the Pi 5.",
+    "claim_that_does_NOT_transfer": "absolute settle time (Pi 5 A76@2.4GHz NEON has lower FLOP/s + bandwidth than this host); NOT measured \u2014 no Pi absolute number is asserted.",
+    "model": "settle cost ~ n_steps * (2 * N^2 mult-adds, N=116) + one 108x108 eigh/window (~108 matvec-equiv, ~2%% of brute). Ratio preserved across ISAs; absolute needs a Pi micro-benchmark.",
+    "honest_flag": "PROJECTED \u2014 do NOT quote Pi ms without a Pi run."
+  },
+  "end_to_end_gate_ii": [
+    {
+      "seed": 42,
+      "k": 1,
+      "N_star": 2413,
+      "N_fix": 1304,
+      "brute": {
+        "mean_gold_ho_acc": 0.13157894736842105,
+        "accs_per_stream": [
+          0.14736842105263157,
+          0.11578947368421053
+        ],
+        "stream_spread": 0.03157894736842104,
+        "train_loss_first": 7.419279504546801,
+        "train_loss_last": 7.419279504546801
+      },
+      "fast": {
+        "mean_gold_ho_acc": 0.13157894736842105,
+        "accs_per_stream": [
+          0.14736842105263157,
+          0.11578947368421053
+        ],
+        "stream_spread": 0.03157894736842104,
+        "fast_pipeline_ho_acc": 0.14736842105263157,
+        "train_loss_first": 7.420092712449138,
+        "train_loss_last": 7.420092712449138
+      },
+      "mean_acc_diff": 0.0,
+      "noise_floor_stream_spread": 0.03157894736842104,
+      "single_stream_acc_diff_reported": 0.0,
+      "train_loss_last_abs_diff": 0.0008132079023370764,
+      "W_l2_rel_diff": 1.4080596631596474e-05,
+      "W_rel_tol": 0.02,
+      "acc_equiv_within_noise": true,
+      "weights_match": true,
+      "all_fast_window_frac": 0.9368421052631579,
+      "e2e_step_speedup": 1.776056341665612,
+      "e2e_pass": true
+    }
+  ],
+  "note": "smoke: harness proof only, token NOT frozen",
+  "runtime_seconds": 20.8
+}

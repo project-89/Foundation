@@ -1,0 +1,107 @@
+{
+  "config": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "n": 64,
+    "invtemp": 4.0
+  },
+  "circle": {
+    "identity": {
+      "global_cos": {
+        "mean": 0.40015840102475037,
+        "std": 0.13553463627257883
+      },
+      "per_token_cos_mean": {
+        "mean": 0.39523034972293003,
+        "std": 0.15873910922073864
+      },
+      "tangential_fraction_of_attn": {
+        "mean": 0.40015840102475025,
+        "std": 0.13553463627257878
+      },
+      "cos_tangential_vs_kuramoto": {
+        "mean": 1.0,
+        "std": 1.447553722489536e-16
+      }
+    },
+    "orthogonal": {
+      "global_cos": {
+        "mean": 0.009301320142830477,
+        "std": 0.3075019277828585
+      },
+      "per_token_cos_mean": {
+        "mean": 0.01890137038122256,
+        "std": 0.2666243737089238
+      },
+      "tangential_fraction_of_attn": {
+        "mean": 0.4398449872677924,
+        "std": 0.13581103026430222
+      },
+      "cos_tangential_vs_kuramoto": {
+        "mean": 0.03200882347792493,
+        "std": 0.5995058189254378
+      }
+    },
+    "gaussian": {
+      "global_cos": {
+        "mean": 0.02341409585596763,
+        "std": 0.25176039677907264
+      },
+      "per_token_cos_mean": {
+        "mean": 0.01818142017999581,
+        "std": 0.2502821587425548
+      },
+      "tangential_fraction_of_attn": {
+        "mean": 0.3044280405523198,
+        "std": 0.16736379697206064
+      },
+      "cos_tangential_vs_kuramoto": {
+        "mean": -0.029993750444989233,
+        "std": 0.7346610326373992
+      }
+    }
+  },
+  "sphere": {
+    "identity": {
+      "d": 8,
+      "cos_attn_vs_sphereprojected": {
+        "mean": 0.1911553721159372,
+        "std": 0.024356018963597036
+      }
+    },
+    "orthogonal": {
+      "d": 8,
+      "cos_attn_vs_sphereprojected": {
+        "mean": 0.1885814832531421,
+        "std": 0.022066544390479288
+      }
+    },
+    "gaussian": {
+      "d": 8,
+      "cos_attn_vs_sphereprojected": {
+        "mean": 0.19563480951706774,
+        "std": 0.040424463862096506
+      }
+    }
+  }
+}

@@ -17,9 +17,14 @@ Design: docs/MOUTH_LEAN_DESIGN_2026-07-08.md; prose companion docs/MOUTH_AS_LATT
           `hu` is STRICTLY EASIER than the substrate's — a single bond is linear).
         • `mouthCouplingEP_affine` — the readout bond is EP-trainable with `hu` AUTO-DISCHARGED.
       HONEST SCOPE (design T2.4): FREE for the MAGNITUDE coupling at the Gibbs-average level. NOT a proof
-      the Mouth trains end-to-end for free — the phase-offset δ is OUTSIDE EP (cancellation theorem /
-      GAP 1), and the two-phase estimator's validity rides the OPEN GAP-3 trajectory question, which the
-      multi-basin WTA layer SHARPENS. `finiteTempEP` covers the static gradient identity, no more.
+      the Mouth trains end-to-end for free. CORRECTION (docs/DELTA_QUESTION_2026-07-08.md; ERRATA_2026-07-09
+      E5): BOTH the magnitude J AND the phase-offset δ are EP-trainable by `finiteTempEP` — δ enters through
+      the cosine, `∂_δ u = J·sin(ψ_a−θ_r−δ)` (generically nonzero), so the SAME general-parameter identity
+      applies; the cancellation theorem annihilates the NON-RECIPROCAL `{P⁻,Q⁺}` sector, NOT a Hermitian
+      phase twist (a phase inside a cosine is EP-trainable, `zeeman_ear_phase_hasDerivAt`/`zeemanEarPhaseEP`,
+      Zeeman.lean). The carried caveats are SHARED by J and δ: the two-phase estimator's validity rides the
+      OPEN GAP-3 trajectory question, which the multi-basin WTA layer SHARPENS; `finiteTempEP` covers the
+      static gradient identity, no more.
 
   T3 — WTA-IS-A-GRADIENT-SYSTEM (the STATIC/energy leg only; the DYNAMICAL "selects the right winner"
       leg is OPEN — it rides the Flow/GAP-3 frontier and is deliberately NOT claimed here).
@@ -161,7 +166,7 @@ def node_mouth_bond_hasDerivAt : NodeMeta :=
 def node_mouthCouplingEP_affine : NodeMeta :=
   { decl := ``mouthCouplingEP_affine, rung := 0, kind := .proven,
     title := "MOUTH bond EP-trainable (FREE, hu auto-discharged): for an affine-in-J output bond u J c = u₀ c + (J−J₀)·w c, ∂_J⟨L⟩_free = −∂_λ|₀⟨w⟩_nudged — the readout coupling is trained by the two-phase contrast of thermal averages of ∂_J u = w. Composes finiteTempEP + mouth_bond_hasDerivAt",
-    paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T2.2/T2.3; HONEST scope: magnitude only (δ outside EP / GAP 1), estimator rides OPEN GAP-3 (multi-basin WTA sharpens it)" }
+    paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T2.2/T2.3; HONEST scope: BOTH magnitude J AND phase δ EP-trainable (δ enters via cosine, ∂_δ u = J·sin; DELTA_QUESTION_2026-07-08.md, ERRATA E5, Zeeman.lean); shared carried caveat: estimator rides OPEN GAP-3 (multi-basin WTA sharpens it)" }
 
 /-- T3: the WTA clean-winner Hessian determinant (pure algebra). -/
 def node_wta_hess_det : NodeMeta :=

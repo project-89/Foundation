@@ -1,0 +1,161 @@
+{
+  "config": {
+    "C": 4,
+    "d_mean": 6,
+    "n_syn": 6,
+    "jitter": 0.15,
+    "frac_train": 0.5,
+    "N_C": 6,
+    "N_D": 3,
+    "N_R": 6,
+    "N_H": 8,
+    "n_ctx": 2,
+    "n_iter": 20,
+    "g_op": 3.0,
+    "gain": 1.0,
+    "beta": 1.0,
+    "ep_epochs": 150,
+    "ep_lr": 0.5,
+    "seeds": [
+      0
+    ]
+  },
+  "precert": {
+    "chance": 0.125,
+    "planted_decode": 1.0,
+    "planted_recovery": 0.858705177708981,
+    "null_decode": 0.13541666666666666,
+    "null_recovery": 0.09526179617152364,
+    "gradcheck": {
+      "fd_residual": 1.722902202849763e-11,
+      "null_grad_max": 5.880223990043756e-18,
+      "detect_ok": true,
+      "null_ok": true,
+      "pass": true
+    },
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "selftest": {
+    "pass": true,
+    "cases": {
+      "PIPELINE-WORKS": "PIPELINE-WORKS",
+      "PIPELINE-WORKS-BUT-SETTLE-IS-INERT": "PIPELINE-WORKS-BUT-SETTLE-IS-INERT",
+      "INERT_via_tie": "PIPELINE-WORKS-BUT-SETTLE-IS-INERT",
+      "PIPELINE-FAILS": "PIPELINE-FAILS",
+      "VOID": "VOID"
+    }
+  },
+  "seeds": [
+    0
+  ],
+  "per_seed": [
+    {
+      "m1_settled": {
+        "decode": 0.25,
+        "recovery": 0.027574686797301635,
+        "feat_dim": 12,
+        "mouth_dof": 52,
+        "n_tr": 24,
+        "n_te": 24
+      },
+      "m1_no_settle": {
+        "decode": 1.0,
+        "recovery": 1.0,
+        "feat_dim": 12,
+        "mouth_dof": 52,
+        "n_tr": 24,
+        "n_te": 24
+      },
+      "golden_settled": {
+        "decode": 0.4166666666666667,
+        "recovery": 0.011594202898550723,
+        "feat_dim": 12,
+        "mouth_dof": 52,
+        "n_tr": 24,
+        "n_te": 24
+      },
+      "scramble_settled": {
+        "decode": 0.25,
+        "recovery": 0.00213018348855408,
+        "feat_dim": 12,
+        "mouth_dof": 52,
+        "n_tr": 24,
+        "n_te": 24
+      },
+      "golden_no_settle": {
+        "decode": 0.16666666666666666,
+        "recovery": 0.004195804195804199,
+        "feat_dim": 12,
+        "mouth_dof": 52,
+        "n_tr": 24,
+        "n_te": 24
+      }
+    }
+  ],
+  "means": {
+    "m1_settled": {
+      "decode": 0.25,
+      "recovery": 0.027574686797301635
+    },
+    "m1_no_settle": {
+      "decode": 1.0,
+      "recovery": 1.0
+    },
+    "golden_settled": {
+      "decode": 0.4166666666666667,
+      "recovery": 0.011594202898550723
+    },
+    "scramble_settled": {
+      "decode": 0.25,
+      "recovery": 0.00213018348855408
+    },
+    "golden_no_settle": {
+      "decode": 0.16666666666666666,
+      "recovery": 0.004195804195804199
+    }
+  },
+  "capacity": {
+    "mouth_dof_ref": 52,
+    "feat_dim": 12,
+    "per_arm_dof": {
+      "m1_settled": 52,
+      "m1_no_settle": 52,
+      "golden_settled": 52,
+      "scramble_settled": 52,
+      "golden_no_settle": 52
+    },
+    "N_C_eq_N_R": true,
+    "matched_capacity_ok": true
+  },
+  "verdict": {
+    "token": "PIPELINE-FAILS",
+    "why": "no held-out lift over the meaning-blind floor: settled decode 0.250 vs golden 0.417 (beats_golden=False, needs +0.15) / scramble 0.250 (beats_scramble=False, needs +0.1); chance 0.250. The settle+mouth cannot recover concept identity above the golden/scramble floor even though the drive carries it (ceiling 1.000) -> W2 is a real wall for the TRAINED bar too.",
+    "checks": {
+      "m1_settled_decode": 0.25,
+      "m1_no_settle_decode": 1.0,
+      "golden_settled_decode": 0.4166666666666667,
+      "scramble_settled_decode": 0.25,
+      "golden_no_settle_decode": 0.16666666666666666,
+      "m1_settled_recovery_W2STANDS": 0.027574686797301635,
+      "chance": 0.25,
+      "beats_golden": false,
+      "beats_scramble": false,
+      "pipeline_beats_floor": false,
+      "settle_contributes": false,
+      "ceiling_ok": true,
+      "settle_minus_no_settle": -0.75,
+      "settle_minus_golden": -0.16666666666666669
+    }
+  },
+  "pinned_margins": {
+    "LIFT_MARGIN": 0.15,
+    "CTRL_MARGIN": 0.1,
+    "SETTLE_MARGIN": 0.05,
+    "CEILING_MARGIN": 0.3,
+    "PRECERT_DECODE_MARGIN": 0.45,
+    "GRAD_TOL": 2e-07
+  },
+  "runtime_seconds": 0.1
+}
