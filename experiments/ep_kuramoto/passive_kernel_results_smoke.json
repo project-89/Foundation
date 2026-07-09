@@ -1,0 +1,211 @@
+{
+  "mode": "smoke",
+  "construction": {
+    "codebook_balance": 2.0729490168751576,
+    "decode_roundtrip": true,
+    "G2_g": 1.0,
+    "G2_unique_frac": 1.0,
+    "G0_g": 0.0,
+    "unsat_solvable_frac": 0.0
+  },
+  "precert": {
+    "common": {
+      "chance": 0.125,
+      "planted_decode": 1.0,
+      "planted_recovery": 0.858705177708981,
+      "null_decode": 0.13020833333333334,
+      "null_recovery": 0.09526179617152364,
+      "gradcheck": {
+        "fd_residual": 1.722902202849763e-11,
+        "null_grad_max": 5.880223990043756e-18,
+        "detect_ok": true,
+        "null_ok": true,
+        "pass": true
+      },
+      "detect_ok": true,
+      "reject_ok": true,
+      "pass": true
+    },
+    "headroom": {
+      "g_frac": 1.0,
+      "g0_frac": 0.0,
+      "n_genuine": 200,
+      "frac_unique": 1.0,
+      "max_n_sol": 1,
+      "chance": 0.039999999999999994,
+      "detect_J": 1.0,
+      "reject_J_random": 0.03,
+      "reject_J_unsat": 0.0,
+      "shuffled_floor_J": 0.046875,
+      "J_no_settle_N1": 0.05,
+      "J_oracle": 1.0,
+      "g_ok": true,
+      "headroom_ok": true,
+      "detect_ok": true,
+      "reject_ok": true,
+      "pass": true
+    },
+    "pass": true
+  },
+  "self_test": {
+    "all_pass": true,
+    "cases": {
+      "LATTICE-DOES-WORK|EP-LEARNING-MATTERS": {
+        "want": [
+          "LATTICE-DOES-WORK",
+          "EP-LEARNING-MATTERS"
+        ],
+        "got": [
+          "LATTICE-DOES-WORK",
+          "EP-LEARNING-MATTERS"
+        ],
+        "match": true
+      },
+      "LATTICE-DOES-WORK|PASSIVE-KERNEL": {
+        "want": [
+          "LATTICE-DOES-WORK",
+          "PASSIVE-KERNEL"
+        ],
+        "got": [
+          "LATTICE-DOES-WORK",
+          "PASSIVE-KERNEL"
+        ],
+        "match": true
+      },
+      "SETTLE-IS-INERT": {
+        "want": [
+          "SETTLE-IS-INERT",
+          null
+        ],
+        "got": [
+          "SETTLE-IS-INERT",
+          null
+        ],
+        "match": true
+      },
+      "PHYSICS-DECORATIVE|EP-LEARNING-MATTERS": {
+        "want": [
+          "PHYSICS-DECORATIVE",
+          "EP-LEARNING-MATTERS"
+        ],
+        "got": [
+          "PHYSICS-DECORATIVE",
+          "EP-LEARNING-MATTERS"
+        ],
+        "match": true
+      },
+      "VOID|headroom": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      },
+      "VOID|not-joint": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      },
+      "VOID|precert": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      },
+      "VOID|floor": {
+        "want": [
+          "VOID",
+          null
+        ],
+        "got": [
+          "VOID",
+          null
+        ],
+        "match": true
+      }
+    },
+    "tokens_fired": [
+      "EP-LEARNING-MATTERS",
+      "LATTICE-DOES-WORK",
+      "PASSIVE-KERNEL",
+      "PHYSICS-DECORATIVE",
+      "SETTLE-IS-INERT",
+      "VOID"
+    ],
+    "all_six_reached": true,
+    "three_damaging_reached": true
+  },
+  "matched_capacity": {
+    "headroom": {
+      "mouth_dof_ref": 35,
+      "feat_dim": 6,
+      "per_arm_dof": {
+        "N0": 35,
+        "N1": 35,
+        "N2": 35,
+        "N3": 35
+      }
+    },
+    "common": {
+      "mouth_dof_ref": 36,
+      "feat_dim": 8,
+      "per_arm_dof": {
+        "N0": 36,
+        "N1": 36,
+        "N2": 36,
+        "N3": 36
+      }
+    },
+    "smoke_arm_J": {
+      "N0": 0.1,
+      "N1": 0.0,
+      "N2": 0.1,
+      "N3": 0.1
+    }
+  },
+  "determinism": {
+    "run_a": [
+      -22.37978999314206,
+      -19.62162879142573,
+      1.0
+    ],
+    "run_b": [
+      -22.37978999314206,
+      -19.62162879142573,
+      1.0
+    ],
+    "identical": true
+  },
+  "runtime_projection": {
+    "sec_csp_settle_1_with_restarts": 0.04914480447769165,
+    "sec_common_settle_1": 0.0002900362014770508,
+    "projected_headroom_sec": 619.2245364189148,
+    "projected_common_sec": 1.33648681640625,
+    "projected_precert_sec": 60.0,
+    "projected_total_sec": 680.561023235321,
+    "projected_total_hours": 0.18904472867647806,
+    "note": "headroom = (N0,N1,N2,N3xrho) x |seeds| x 2*n_inst x (N_RESTART-restart settle); common = 4 arms x |seeds| x (C*n_syn*n_ctx) settles; + verdict-scale pre-cert"
+  },
+  "prereg_gate": {
+    "committed": true,
+    "why": "committed",
+    "prereg": "docs/PASSIVE_KERNEL_PREREG_2026-07-09.md"
+  },
+  "smoke_seconds": 6.0,
+  "smoke_pass": true
+}
