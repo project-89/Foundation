@@ -1,0 +1,10 @@
+====================================================================================================
+GROWTH-VS-WALL [VERDICT] — the frozen grid (this IS the pre-registered run)
+====================================================================================================
+    M1 sep(eigvec-recovery,SCORED): planted-cut sep=1.000(≥0.85 pos=True) | shuffled sep=0.688(<0.85 neg=True)
+    M2 eigvec-recovery : planted acc=1.000(≥0.85 pos=True) | shuffled acc=0.180(<0.85 neg=True)
+    -> METRIC PRE-CERTIFICATION: PASS (both rulers detect plants, reject nulls)
+
+====================================================================================================
+GROWTH-VS-WALL VERDICT: GROWTH-HELPS-BUT-DOF-ONLY  (ΔSEP_HELD B=+0.125 C=+0.125, B−C=+0.000, GEN_GAP=+0.062, stable-N=True)
+====================================================================================================
