@@ -1,0 +1,63 @@
+==================================================================================================
+W2-INTERVENTION RIG  (smoke=False, seeds=[0, 1, 2], C=8, chance=0.125, g_op=3.0 [ordered/stiff])
+==================================================================================================
+
+[PRE-CERT] two-sided guard on BOTH rulers @ VERDICT scale (planted-generalizes DETECTED + private-null REJECTED):
+  planted:  recovery=0.539  d'=3.67  decode=0.776   (detect_ok=True)
+  null:     recovery=0.095  d'_floor=0.48  decode=0.068  chance=0.125   (null_ok=True)
+  => PRE-CERT PASS = True
+
+[seed 0]  (g_op=3.0)
+  DG-FAILS anchor  golden          recovery=0.069  d'=0.37  decode=0.068
+  INTERVENTION    m1              recovery=0.103  d'=0.52  decode=0.745
+  cap-ctrl (proj)  scramble        recovery=0.002  d'=0.20  decode=0.083
+  cap-ctrl (grown) scramble_grown  recovery=0.015  d'=0.30  decode=0.135
+  CEILING (drive)  m1_drive        recovery=0.899  d'=7.70  decode=1.000
+
+[seed 1]  (g_op=3.0)
+  DG-FAILS anchor  golden          recovery=0.006  d'=0.28  decode=0.120
+  INTERVENTION    m1              recovery=0.030  d'=0.52  decode=0.375
+  cap-ctrl (proj)  scramble        recovery=0.012  d'=0.25  decode=0.125
+  cap-ctrl (grown) scramble_grown  recovery=0.009  d'=0.32  decode=0.151
+  CEILING (drive)  m1_drive        recovery=0.792  d'=6.91  decode=1.000
+
+[seed 2]  (g_op=3.0)
+  DG-FAILS anchor  golden          recovery=0.004  d'=0.29  decode=0.141
+  INTERVENTION    m1              recovery=0.025  d'=0.57  decode=0.604
+  cap-ctrl (proj)  scramble        recovery=0.016  d'=0.24  decode=0.135
+  cap-ctrl (grown) scramble_grown  recovery=0.000  d'=0.28  decode=0.156
+  CEILING (drive)  m1_drive        recovery=0.750  d'=7.65  decode=0.958
+
+==================================================================================================
+SEED-MEAN SURFACE   (recovery = SCALE-ROBUST eigvec-recovery, PRIMARY;  d' = supervised held-out)
+==================================================================================================
+  arm               recovery   suphd-d    decode   note
+  golden               0.026      0.31     0.109   DG-FAILS anchor (standing negative)
+  m1                   0.053      0.54     0.575   INTERVENTION (M-1 sim-preserving)
+  scramble             0.010      0.23     0.115   matched-capacity control (proj DOF, sim destroyed)
+  scramble_grown       0.008      0.30     0.148   matched-DOF control (+reservoir capacity)
+  m1_drive             0.814      7.42     0.986   supervised CEILING / target (drive)
+  chance = 0.125   DG-FAILS carried d' = 1.0
+
+VERDICT CHECKS:
+  anchor_recovery              = 0.02644677678988651
+  anchor_decode                = 0.109375
+  intervention_recovery        = 0.05270181254217155
+  intervention_decode          = 0.5746527777777777
+  intervention_dprime          = 0.5353101584865231
+  ceiling_drive_dprime         = 7.423586088658705
+  scramble_recovery            = 0.009963005877012267
+  scramble_grown_recovery      = 0.007847294770503277
+  recov_lift_ok                = False
+  sup_lift_ok                  = True
+  lift_ok                      = False
+  beats_scramble               = False
+  beats_grown                  = False
+  ctrl_ok                      = False
+  ceiling_ok                   = True
+  DG_FAILS_carried_dprime      = 1.0
+
+  >>> FROZEN TOKEN: W2-STANDS
+      no robust lift above the DG-FAILS anchor on the SCALE-ROBUST separation ruler (recov_lift_ok=False: adj-recovery 0.053 vs anchor 0.026; sup_lift_ok=True: decode 0.575 vs chance 0.125). The wall holds under the M-1 map. NOTE: if sup_lift_ok=True while recov_lift_ok=False, a trained probe reads the settled readout (a W3-decodability effect) but the settle destroys the unsupervised-clusterable GEOMETRY — the SEPARATION (W2) wall stands even though the info is linearly present.
+
+(2.6s)  wrote w2_intervention_results.json

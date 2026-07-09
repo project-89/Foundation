@@ -19,10 +19,13 @@ has a symmetric Hessian by Clairaut/Schwarz, so it is necessarily reciprocal; a 
 and EP-hostility (non-reciprocity) are the same object": the asymmetry attention needs is exactly
 the asymmetry a scalar energy annihilates.
 
-WHAT IT EXPLAINS: nine frozen in-medium routing negatives (routing matrix, STATE.md:59-79) — any
-content-addressed routing implemented as a coupling term inside `H` and delegated to the settle is
-covered by this identity. The escape it FORCES (does NOT forbid): routing must be a fast
-NON-GRADIENT overlay on θ̇ OUTSIDE ∇H — a two-timescale split as a theorem, not a design choice.
+WHAT IT EXPLAINS: it REPRODUCES ROUTING-FAILS (7560544) analytically — the in-ENERGY delegation class:
+any content-addressed routing implemented as a coupling term inside `H` and delegated to the settle is
+covered by this identity. It does NOT explain all nine frozen in-medium routing negatives (routing
+matrix, STATE.md:59-79): it is SILENT about RESONANCE-FAILS (an exceptional-point / settle-collapse mode,
+not a coupling-in-`H` term) and GAUGE-FAILS, among others (`ERRATA_2026-07-09.md` §E5). The escape it
+FORCES (does NOT forbid): routing delegated to the coherence energy must instead be a fast NON-GRADIENT
+overlay on θ̇ OUTSIDE ∇H — a two-timescale split as a theorem, not a design choice.
 
 SCOPE — what these nodes do NOT claim (honest limits, READOUT_LEDGER §1.5): this is a statement
 about DYNAMICS (what a symmetric energy's force can carry). It does not touch W2 (info-absence at
