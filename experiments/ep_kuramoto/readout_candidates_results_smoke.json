@@ -1,0 +1,178 @@
+{
+  "mode": "smoke",
+  "config": {
+    "A": 2,
+    "D": 3,
+    "N_S": 5,
+    "N_R": 5,
+    "N_H": 8,
+    "gap": 0,
+    "gap_sweep": [
+      0
+    ],
+    "beta": 0.1,
+    "settle_iter": 10,
+    "lr": 0.06,
+    "epochs": 12,
+    "bptt_lr": 0.03,
+    "bptt_epochs": 12,
+    "train_blocks": 20,
+    "fit_blocks": 40,
+    "ho_blocks": 40,
+    "templ_fillings": 3,
+    "templ_inits": 2,
+    "mlp_hidden": 16,
+    "eigen_k": 3,
+    "seeds": [
+      0
+    ]
+  },
+  "precert": {
+    "planted_nearest": 1.0,
+    "planted_matchedfilter": 1.0,
+    "null_nearest": 0.48,
+    "null_matchedfilter": 0.484,
+    "dilution_nearest": 0.9425,
+    "dilution_matchedfilter": 1.0,
+    "N_R": 6,
+    "n_heldout": 250,
+    "chance": 0.5,
+    "detect_ok": true,
+    "null_ok": true,
+    "dilution_ok": true,
+    "pass": true
+  },
+  "readouts_seed0": {
+    "gap": 0,
+    "seed": 0,
+    "chance": 0.5,
+    "faithful_emergent": true,
+    "emergent_deployed": 0.5,
+    "emergent_mine": 0.5,
+    "n_fit": 40,
+    "n_heldout": 40,
+    "baselines": {
+      "floor_emergent": 0.5,
+      "ceil_linear": 0.675,
+      "ceil_linear_train": 1.0,
+      "ceil_mlp": 0.775,
+      "delta_nl": 0.09999999999999998,
+      "ceiling": 0.775,
+      "lin_dof": 22,
+      "mlp_dof": 210
+    },
+    "forced": {
+      "C1_forced_nearest": 0.475,
+      "C2_forced_matchedfilter": 0.425,
+      "C3_forced_eigen": 0.475,
+      "templ_min_dist": 0.9500805549770632,
+      "fitted_classdir_dof": 0
+    },
+    "aux": {
+      "centroid_labeled": 0.675,
+      "forced_vs_empirical_gap": -0.20000000000000007
+    },
+    "guard": {
+      "C1_forced_nearest": {
+        "shuffle_acc": 0.475,
+        "randphase_acc": 0.45,
+        "templ_min_dist": 0.9500805549770632,
+        "fitted_classdir_dof": 0,
+        "pass": true
+      },
+      "C2_forced_matchedfilter": {
+        "shuffle_acc": 0.475,
+        "randphase_acc": 0.55,
+        "templ_min_dist": 0.9500805549770632,
+        "fitted_classdir_dof": 0,
+        "pass": true
+      },
+      "C3_forced_eigen": {
+        "shuffle_acc": 0.475,
+        "randphase_acc": 0.5,
+        "templ_min_dist": 0.9500805549770632,
+        "fitted_classdir_dof": 0,
+        "pass": true
+      }
+    },
+    "matched_capacity_ok": true
+  },
+  "adjudicator_demo": {
+    "chance": 0.5,
+    "floor": 0.5,
+    "ceiling": 0.775,
+    "ceil_linear": 0.6750000000000002,
+    "ceil_mlp": 0.775,
+    "delta_nl": 0.09999999999999998,
+    "informative": false,
+    "tokens": {
+      "C1_forced_nearest": "UNRESOLVED-INFO-ABSENT",
+      "C2_forced_matchedfilter": "UNRESOLVED-INFO-ABSENT",
+      "C3_forced_eigen": "UNRESOLVED-INFO-ABSENT"
+    },
+    "accs": {
+      "C1_forced_nearest": 0.4749999999999999,
+      "C2_forced_matchedfilter": 0.425,
+      "C3_forced_eigen": 0.4749999999999999
+    },
+    "guards": {
+      "C1_forced_nearest": true,
+      "C2_forced_matchedfilter": true,
+      "C3_forced_eigen": true
+    },
+    "best_candidate": "C1_forced_nearest",
+    "best_acc": 0.4749999999999999,
+    "best_token": "UNRESOLVED-INFO-ABSENT",
+    "architecture_verdict": "UNRESOLVED-INFO-ABSENT",
+    "aux_forced_vs_empirical_gap": -0.20000000000000007
+  },
+  "adjudicator_selftest": {
+    "pass": true,
+    "cases": {
+      "SOLVED/EXISTS": [
+        "READOUT-SOLVED",
+        "FORCED-READOUT-EXISTS"
+      ],
+      "TRIVIAL-REJECTED": "TRIVIAL-REJECTED",
+      "PARTIAL": [
+        "READOUT-PARTIAL",
+        "FORCED-READOUT-PARTIAL"
+      ],
+      "FLOOR-BOUND/LINEAR": [
+        "READOUT-FLOOR-BOUND",
+        "READOUT-LEARNED-LINEAR-CEILING"
+      ],
+      "FLOOR-BOUND/NONLINEAR": [
+        "READOUT-FLOOR-BOUND",
+        "READOUT-NONLINEAR-CEILING"
+      ],
+      "INFO-ABSENT": [
+        "UNRESOLVED-INFO-ABSENT",
+        "UNRESOLVED-INFO-ABSENT"
+      ]
+    }
+  },
+  "determinism": true,
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/READOUT_CANDIDATES_PREREG_2026-07-08.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/READOUT_CANDIDATES_PREREG_2026-07-08.md"
+  },
+  "runtime_projection": {
+    "measured_sec_per_seed_gap": 1.8,
+    "grid_cells": 9,
+    "gaps": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "projected_minutes": 0.27
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 2.2
+}
