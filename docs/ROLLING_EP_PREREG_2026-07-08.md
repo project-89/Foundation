@@ -504,3 +504,100 @@ results, and the fired priors (EP-vehicle BRANCH-4, ep_toy, l0_clr −46%, DEPTH
 generation⟷binding unification is CONJECTURE-ours; T4 is OPEN; the edge is assumed; `2/π` IMPORTED;
 B1–B6 stand. This is the FIRST rig that asks the substrate to learn to say the next word — it authorizes
 the DESIGN only, no code, no run, no lake, no commit.*
+
+---
+
+## §A AMENDMENT (2026-07-09) — INFORMATIVENESS DIAGNOSIS → VEHICLE-INFEASIBLE-AT-TOY-SCALE
+
+**Legality (verdict has NEVER scored).** The verdict grid has never been fired (the gate refuses
+`--run` without `--confirm-verdict` AND a committed prereg; no `rolling_ep_results.json` exists). No
+frozen token, margin, control, or the informativeness gate is changed by this amendment. This is a
+DISCLOSED amendment to a never-scored prereg, made before any verdict run — the pre-registration
+remains intact. Evidence is reproducible from `experiments/ep_kuramoto/rolling_ep_diagnose.py`
+(read-only on the frozen rig; it never touches the verdict path). Numbers below are 2–3-seed means
+at the primary gap (Δ=2, gap=1) on the verdict config unless stated; the exact-gradient (BPTT)
+ceiling is finite-difference-verified to 9.5e-9 and is trusted as the honest ceiling.
+
+**THE BLOCK (builder-disclosed, verified honest).** On the toy vehicle the exact-gradient BPTT
+ceiling caps at ~0.5–0.7 under the EMERGENT readout and does NOT clear the informativeness gate
+(`A_bptt − chance ≥ 0.35`, i.e. `A_bptt ≥ 0.85` at A=2; `rolling_ep.py:671`). If even exact
+backprop-through-time cannot learn the planted dependency through Q1's readout, then rolling-EP vs
+its ablations is a comparison of NOISE and Q1 would freeze UNRESOLVED — a token about the instrument,
+not about temporal credit. This amendment root-causes that block.
+
+**DIAGNOSIS — the four hypotheses separated (numbers, not guesses).**
+
+| axis | probe | result | verdict |
+|---|---|---|---|
+| **(a) readout decode** | emergent nearest-codeword vs a fitted linear head on the SAME BPTT-settled states | emergent **0.48–0.72** (best combined, unstable 0.52–0.98) vs head **0.75–0.98**; a learned class-template (circular mean) decode also sits **~chance (0.42–0.65)** | **THE BOTTLENECK** — the class signal is site-DISCRIMINATIVE; no equal-weight parameter-free decode reads it |
+| **(b) substrate capacity** | N_R 6→12→24, N_H 16→32→64 | emergent flat **0.45–0.54**; head rises to **0.98** (N_R=12) | substrate CARRIES the signal; free-settle R is only weakly controllable → emergent flat |
+| **(c) optimization** | bptt_epochs 40→300, bptt_lr 0.03→0.3, settle_iter 12→50 | emergent never clears **~0.72**; head climbs 0.75→0.89 (0.98 combined) | lifts the HEAD toward the gate, never the emergent decode |
+| **(d) task difficulty** | gap 1/2/4, A 2→4 | head **0.71/0.51/0.51** across gap; A=4 drops both to ~0.33 | learned advantage gone by gap 2; working memory ≈ **1 step** |
+
+**ROOT CAUSE — the planted dependency is solved by PASSIVE physical state-carry with ZERO learning.**
+An UNTRAINED substrate (K = K0, random) + θ-carry + a fitted linear head already reads the gap=1
+dependency **above chance**, and it is ENTIRELY the carry (with-carry ≫ chance; no-carry = chance):
+
+| gap (Δ) | untrained K0 + CARRY | untrained K0 + NO-CARRY | chance |
+|---|---|---|---|
+| 1 (Δ2) | **0.708** | 0.475 | 0.500 |
+| 2 (Δ3) | 0.592 | 0.408 | 0.500 |
+| 3 (Δ4) | 0.600 | 0.508 | 0.500 |
+| 4 (Δ5) | 0.533 | 0.575 | 0.500 |
+
+Two facts follow, and together they are the trap: (i) at gap=1 an UNTRAINED substrate already reads
+0.708 — **learning is NOT necessary** to score the planted dependency, passive physical carry alone
+does it; (ii) the *learned* head's advantage over chance collapses by gap=2 (row (d): head
+0.71→0.51→0.51 across gap 1/2/4) — **the substrate cannot hold a learnable dependency past ~1 step.**
+So there is NO gap where learned K is both necessary (passive carry insufficient) AND sufficient
+(substrate can hold it). The informativeness gate was meant to certify the vehicle can *learn* the
+dependency; at toy scale `A_bptt` certifies passive-carry-**readability**, not learnability — the gate
+cannot do its job here regardless of which readout is used.
+
+**ROUTE ATTEMPTS (Route A preferred; both fail).**
+- **Route A — strengthen the EMERGENT decode itself (parameter-free), keep Q3 a fair contest.**
+  Tried: gauge-invariant decode (removing the free-settle's global-phase gauge), learned class-template,
+  low-dimensional "commit-slot" geometry (N_R=1: **0.43**, unstable), and best combined optimization
+  (lr=0.1 + settle=50 + epochs=150: emergent **0.717**, seeds 0.52–0.98, fails leave-one-out).
+  **Every variant stays below 0.85.** The equal-weight nearest-codeword decode fundamentally cannot
+  read a site-discriminative signal; BPTT cannot sculpt the free-settle R onto arbitrary codewords at
+  the marginal-λ_min stable edge (§5d). **Route A is UNREACHABLE at toy scale.**
+- **Route B — a fixed strong readout used across all arms; Q3 scored independently.** A fitted linear
+  head *can* push `A_bptt` past 0.85, but only by reading passive carry, which is K-independent and NOT
+  destroyed by the shuffled/within ablations (they ablate LEARNED credit, not free physical carry).
+  **The decisive finding: gate-clearance and shuffled-collapse are ANTI-CORRELATED** — whatever
+  strengthens the readout enough to clear the gate also lifts the shuffled arm (it reads more passive
+  carry), so no config satisfies both:
+  - **naive fixed head (identical, fit on correct data, all arms):** SHUFFLED **rises to 0.56–0.67**
+    (base 0.667, N_R=12 0.558) → **VOIDS the Q1-neutrality shuffled-time check** (per §5b, if shuffled
+    rises the task is solvable without temporal structure).
+  - **honest per-arm head (steelman: within RESETS carry; shuffled's head fit on its OWN scrambled
+    supervision):** at a **weak** readout (settle=12) shuffled COLLAPSES (**0.433**, neutral ✓) but
+    `A_bptt` **MISSES** the gate (**0.775**); at a **strong** readout (settle=50, lr=0.1, ep=150)
+    `A_bptt` **CLEARS** (**0.975**) but shuffled **RISES to 0.600** (voids neutrality) — and full
+    (0.792) ≈ carry (0.667) so even the "win" is passive STATE-PERSISTENCE, not the slow K-flow.
+    within is a true floor (0.475) throughout. A per-arm-adapted head is also NOT the "identical fixed
+    readout" §4/Route B specifies. **No config clears the gate AND keeps shuffled at baseline.**
+
+**WHY THIS IS STRUCTURAL (the sharpened Q3 thesis).** Q1 asks whether the slow K-FLOW assigns credit.
+To isolate the K-flow, the readout must not itself be able to learn the task — otherwise the readout,
+not the K-flow, does the learning. A fixed non-learnable readout that is immune to passive carry is
+exactly the EMERGENT codeword decode (it only reads what K SHAPED onto the free settle) — and it is
+too weak to clear the gate. Any readout strong enough to clear the gate is a fitted head that reads
+free passive carry and thus cannot separate learned credit from physics. **An informative readout and
+a K-flow-isolating readout are mutually exclusive on this vehicle.** This is the l0_clr / living-mind
+"readout is the bottleneck" prior (§2 ENGINE PRECEDENT) sharpened from "the emergent decode is weak"
+to "the two requirements are structurally incompatible at toy scale."
+
+**WHICH READOUT Q1 USES + VERDICT.** Q1's readout is UNCHANGED — the EMERGENT codeword decode
+(§4 Q3 emergent), the only readout that isolates the K-flow. Route B (a fixed head) is REJECTED for
+Q1 because it reads passive carry and voids neutrality. Q3 remains its own separate matched-capacity
+contest (emergent vs bolted-MLP on the full arm) and does NOT feed Q1. **No Q1-neutral vehicle clears
+the informativeness gate at reachable toy scale → the frozen adjudicator's `Q1 = UNRESOLVED` (the
+informativeness gate holding) is the CORRECT verdict, now root-caused rather than merely disclosed.**
+Per §7 this is the honest toy-scale outcome: the engine-port scale-up (`EP_ENGINE_PORT_SPEC`) is NOT
+earned as a naive bet; the readout, not the learning rule, is the wall — and the wall is the
+substrate's inability to expose a learned prediction to a passive-carry-immune readout at this size.
+The gate was NOT weakened and A_bptt's bar was NOT lowered; the vehicle remains able to return
+TEMPORAL-CREDIT-FAILS/UNRESOLVED cleanly. Language-scale substrate + a passive-carry-immune emergent
+readout (a commit-slot the K-flow must actively write) is the named frontier this null hands off.

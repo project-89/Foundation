@@ -132,12 +132,12 @@
   },
   "determinism": true,
   "gate_status": {
-    "prereg_committed_clean": true,
-    "detail": "committed",
+    "prereg_committed_clean": false,
+    "detail": "docs/ROLLING_EP_PREREG_2026-07-08.md has UNCOMMITTED changes (freeze it BEFORE launch)",
     "prereg": "docs/ROLLING_EP_PREREG_2026-07-08.md"
   },
   "runtime_projection": {
-    "measured_sec_per_seed_gap": 6.1,
+    "measured_sec_per_seed_gap": 6.0,
     "grid_cells": 9,
     "gaps": [
       1,
@@ -149,8 +149,8 @@
       1,
       2
     ],
-    "projected_minutes": 0.9117747187614441
+    "projected_minutes": 0.9057525157928467
   },
   "smoke_pass": true,
-  "runtime_seconds": 10.0
+  "runtime_seconds": 9.8
 }

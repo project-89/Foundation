@@ -568,12 +568,16 @@ def make_config(mode):
                 "roll_len": 60, "seeds": [0]}
     # NOTE (build-time disclosure, not prereg-frozen): epochs/lr/N/settle_iter are IMPLEMENTATION
     # choices set to give the vehicle its best FAIR shot (symmetric across arms), NOT to bias Q1.
-    # Build-time probes (see the handoff report) found the exact-gradient BPTT ceiling caps ~0.6-0.7
-    # here — the EMERGENT READOUT is the bottleneck (MLP head reads 0.825 at Delta=1 where emergent
-    # decode reads 0.70), exactly the prereg §2 / Q3 thesis (l0_clr readout regression). So Q1 may
-    # land UNRESOLVED (informativeness gate A_bptt>=0.85) at this toy scale; that is an honest null on
-    # the instrument (prereg §4 Q1 UNRESOLVED), disclosed up front. The gap-sweep measures the
-    # physical working-memory decay regardless (prereg §7 :410).
+    # Build-time probes found the exact-gradient BPTT ceiling caps ~0.5-0.7 under the EMERGENT readout
+    # — the READOUT is the bottleneck (a fitted head reads 0.75-0.94 from the SAME settled states),
+    # exactly the prereg §2 / Q3 thesis (l0_clr readout regression). The 2026-07-09 §A AMENDMENT
+    # (docs/ROLLING_EP_PREREG_2026-07-08.md) root-causes this to VEHICLE-INFEASIBLE-AT-TOY-SCALE: the
+    # planted dep is solved by PASSIVE state-carry with zero learning (untrained K0+carry+head reads
+    # ~0.71 at Delta=2), so an informative readout (a fitted head) reads passive carry and VOIDS the
+    # shuffled-time control, while the passive-carry-immune emergent decode is too weak to clear the
+    # gate — the two requirements are mutually exclusive here.  Q1 = UNRESOLVED is the CORRECT,
+    # root-caused verdict; the gate was NOT weakened.  Reproduce: python3 rolling_ep_diagnose.py.
+    # The gap-sweep still measures the physical working-memory decay (prereg §7 :410).
     return {"A": 2, "D": 3, "N_S": 6, "N_R": 6, "N_H": 16,
             "gap": 1, "gap_sweep": [1, 2, 4], "beta": 0.1, "settle_iter": 12,
             "lr": 0.05, "epochs": 25, "bptt_lr": 0.03, "bptt_epochs": 40,
