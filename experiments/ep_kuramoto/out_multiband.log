@@ -1,0 +1,17 @@
+====================================================================================================
+THE MULTI-BAND SUBSTRATE TEST [VERDICT] — the frozen grid (this IS the pre-registered run)
+====================================================================================================
+    MB: 144 sites x 3 bands = 432 DOF, 1152 bonds (864 within + 288 cross), budget=1468.800000
+    SB: 432 sites x 1 band = 432 DOF (36x12 torus), 864 bonds, k_single=1.700000, budget=1468.800000
+    -> G-DOF(matched)=True  G-BUDGET(rel_err=0.00e+00<1e-09)=True  G-SIGN=True: PASS
+    M1 eigvec   : planted acc=1.000(>= 0.85 pos=True) | shuffled acc=0.333(< 0.85 neg=True)
+    M2 capacity : stored m=0.924(>= 0.8 pos=True) | foreign m=0.032(< 0.8 neg=True)
+    M3 transform: exact fid_T=1.000(>= 0.7 pos=True, fid_id=0.443, margin=0.557) | random fid_T=0.075(< 0.3 neg=True, fid_id=0.050)
+    M3 plants   : exact->CROSS-BAND-TRANSFORM-WORKS | identity->TRIVIAL-COPY | random->NO-TRANSFORM  (adjudicator REACHABLE=True)
+    -> METRIC PRE-CERTIFICATION: PASS (all metrics register plants, reject nulls, adjudicator reachable)
+
+====================================================================================================
+Q1 CAPACITY  VERDICT: BANDS-EQUIVALENT-TO-SITES  (knee MB=1.0 vs SB=1.0, ratio=1.00; interior MB=True SB=True, grid_top=64)
+    [reported-only] ρ_median=0.3678 -> Φ(K,ρ)=-0.0916 => sign-law predicts BANDS-HURT (NOT the token)
+Q2 TRANSFORM VERDICT: TRIVIAL-COPY  (fid_T=0.82 fid_id=0.70 margin=0.12 SB-control=0.28)
+====================================================================================================
