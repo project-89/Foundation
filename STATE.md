@@ -3,9 +3,11 @@
 *Updated IN PLACE. This file IS the handoff; keep it ≤170 lines (history lives in git + the dated docs).
 Read AGENT.md first, then this file TOP-TO-BOTTOM — the warning block below leads for a reason.*
 
-- **Last updated:** 2026-07-09 · Claude · **HEAD:** 9c6593a · **registry: 166 nodes** (verified
-  `node_count: 166`; 166 landed 07a8704; HEAD 9c6593a + 8ca17ed are docs/experiment only) · blessed-three
-  {propext, Classical.choice, Quot.sound} · no `sorry` · rung-clean · gate green (committed state).
+- **Last updated:** 2026-07-10 (wave-1 night) · Claude · **HEAD:** fc7ed0d (gate commit; +3dbc1f9 Lean
+  hygiene, gate green) · **registry: 166 nodes** · blessed-three · no `sorry` · rung-clean.
+- **WAVE-1 (2026-07-09/10): 7 frozen verdicts fired against fc7ed0d — see §WAVE-1 below. The falsifier
+  RAN. Binding survived its null (FIRST clean positive). PHYSICS-DECORATIVE = artifact CONFIRMED (tie).
+  Edge doctrine: bare-2/π computation optimum FALSIFIED; renormalized-jump memory reading STANDS.**
 
 ---
 
@@ -71,7 +73,7 @@ THREE of its nulls are hobbled. Verify every number and sha against disk; never 
   UNTOUCHED by any claim about minds.** Do NOT conflate; evidence for one is not evidence for the other.
   The only honest cross-link: both rest on the SAME imported 2/π (registry:878).
 
-## THE HONEST SCOREBOARD — ~19 frozen mind-side tokens · ZERO clean positives · one SUSPECT positive
+## THE HONEST SCOREBOARD — ~26 frozen mind-side tokens · ONE CLEAN POSITIVE (binding) · doctrine re-aimed
 
 | token | polarity | sha |
 |---|---|---|
@@ -83,8 +85,8 @@ THREE of its nulls are hobbled. Verify every number and sha against disk; never 
 | READOUT-LEARNED-LINEAR-CEILING (NO physically-forced readout; the mouth must be LEARNED) | NEGATIVE (north-star) | 78863ea |
 | ROLLING-EP VEHICLE-INFEASIBLE-AT-TOY-SCALE (informativeness gate held Q1 UNRESOLVED) | UNRESOLVED | 043ad39 |
 | W2-STANDS (fixing the input map alone does NOT break the separation wall; the settle CONTRACTS) | NEGATIVE | 4412682 / 07a8704 |
-| PHYSICS-DECORATIVE + PASSIVE-KERNEL (random reservoir beats pinned medium 2.25×, 3/3 seeds) | **DOWN-TIERED → NOT-ESTABLISHED** | 8ca17ed / 9c6593a |
-| binding-by-relaxation AMBIGUOUS (+0.133 over sequential) | **SUSPECT** (the one positive; no random-medium null) | 017a9e8 / 9c6593a |
+| PHYSICS-DECORATIVE + PASSIVE-KERNEL | **RESOLVED 07-10: ARMS-TIE = artifact CONFIRMED** (symmetric nested-CV falsifier; margins −0.03/−0.08/−0.05 at L=8/16/32, all inside 0.08) | fc7ed0d |
+| binding-by-relaxation | **BINDING-SURVIVES-RESERVOIR — THE FIRST CLEAN POSITIVE** (joint-lift S=+0.1329 vs R=+0.0125, S−R=+0.1204 ≥ 0.10, 3/3 seeds, symmetric 2-fold cross-fit; caveat: 3 reservoir draws) | fc7ed0d |
 
 **The one end-to-end positive (−46% PPL, backprop-off) is a Python prototype** (EXP-103 `sparse_clr.py`;
 doc `lattice_engine/src/l0_clr.rs:11-12` — the PARENT engine repo, NOT foundation/); **the Rust port
@@ -109,56 +111,72 @@ hasDerivAt` :160, `mouthCouplingEP_affine`) · **Zeeman.lean** (`zeemanEnergy_bd
   jump is CONDITIONAL and **NOT proven; 2/π stays IMPORTED** (anti-circularity: no hypothesis contains 2/π).
 - Anti-drift machine LIVE (`GenViews.lean` `collectAxioms`-gates every `proven` node + rung-monotonicity).
 
-## DOWN-TIERS TO INHERIT (docs/ERRATA_2026-07-09.md — BOTH parts; NEVER REPEAT)
+## DOWN-TIERS TO INHERIT (docs/ERRATA_2026-07-09.md — BOTH parts; NEVER REPEAT; details in the doc)
 
-- **E1** GROWTH: "placement irrelevant" WITHDRAWN → `GROWTH-HELPS(coarse) / PLACEMENT-UNRESOLVED`
-  (B−C=0 is a quantization coincidence; finer ruler shows 3/3-seed placement signal).
-- **E2** the FALSE commit (74746eb): `GEN_GAP_TOL` was LOOSENED 0.04→0.0625 (an upper bound) while claiming
-  "everything else identical"; the +0.062 GEN_GAP would have FAILED the original tolerance. "Gain
-  generalizes" DOWN-TIERED.
-- **E3** helicity `CONVERGES` → `CONSISTENT-WITH-2/π` (only CI-inclusion survives; g_∞=0.504≈½, c_fit pinned).
-- **E4** multiband `BANDS-EQUIVALENT` → `UNRESOLVED-BOTH-AT-FLOOR`. **E5** W3 `CLOSED` →
-  `RESOLVED-BY-CONCESSION` + SCOPED-TO-TOY; the cancellation lemma post-dicts ONE routing FAIL and is SILENT
-  on RESONANCE/GAUGE — it does NOT "explain the nine." **W2 = a GATING wall, not "the only wall."**
-- **E8** `PHYSICS-DECORATIVE` NOT ESTABLISHED. **E9** binding SUSPECT. **E10** the symmetry (same flaw, both
-  headlines). **E11** the 2/π contradiction (above). δ-is-outside-EP is REFUTED (cc2df87).
+- **E1** GROWTH placement UNRESOLVED (quantized ruler) · **E2** FALSE commit 74746eb (GEN_GAP_TOL loosened) ·
+  **E3** helicity → CONSISTENT-WITH-2/π · **E4** multiband → UNRESOLVED-BOTH-AT-FLOOR · **E5** W3 →
+  RESOLVED-BY-CONCESSION, cancellation lemma covers ONE fail not nine · **E8/E9/E10** superseded by wave-1
+  (see scoreboard: ARMS-TIE artifact-confirmed; binding now CLEAN-POSITIVE) · **E11** the 2/π "contradiction"
+  RESTATED 07-10: repel is the c=1 CERT slice; c*≈0.607 bonds pin AT 2/π (CLR.lean:13, 3dbc1f9); the real
+  issue was bare-vs-renormalized (falsifier: bare-2/π computation optimum dead; renormalized-jump memory
+  reading stands). δ-is-outside-EP REFUTED (cc2df87).
 
-## THE FALSIFIER — the named next action (SWEEP_RECONCILIATION §6)
+## WAVE-1 VERDICTS (2026-07-09/10, all pre-registered + FATAL-capable-refereed, fired against fc7ed0d)
 
-**Re-run the passive-kernel joint-CSP with BOTH N0's medium coupling AND N3's ρ swept on a NESTED-CV grid at
-MATCHED selection budget** (inner fold picks K, outer fold scores; no arm pinned by doctrine). Strong nulls:
-degree+weight-preserving shuffle (N-B); raw-drive/no-settle ceiling control (N-C); run BOTH the meaning-blind
-golden hash AND a similarity-preserving input map (N-D, separation is input-map-bound 0.118 vs 0.538); FSS at
-L=8,16,32 testing whether the computational optimum drifts toward 2/π (N-E). **Pre-registered to be able to
-lose:** if the structured lattice still loses across seeds AND sizes → the negative is a REAL physics finding;
-if they tie → artifact confirmed; if the optimum sits far from 2/π and does not drift → the Edge Law as a
-mind-doctrine is FALSIFIED. The only substrate on which "does computation peak near 2/π?" is even askable.
+1. **ECHO/MOUTH-INERT** (engine, lattice_engine/out/echo_control_2026-07-09/): deployed mouth win-rate =
+   chance in ALL arms incl. mouth-off; the historic 0.510 was itself chance; mouth adds ~3.4 nats NOISE to
+   gold NLL. Referee: instrument has no dynamic range — every engine mouth claim needs the mouth-off control.
+2. **STILL-RISING** (depth_resolved_decode): decode RISES monotonically 0.116(d=0)→0.575(d=40)→0.752(d=60,
+   still climbing), 3/3 seeds. The settle CONSTRUCTS decodable structure in-window; "0.986→0.575 contraction"
+   compared drive-space to phase-space. Open: where does it peak past d=60?
+3. **BINDING-SURVIVES-RESERVOIR** — first clean positive (see scoreboard). Selection chose K=0.90 (grid
+   middle) every seed/fold: the joint-lift prefers intermediate coupling. Follow-up prereg: does the lift
+   optimum track the transition under FSS? (= Edge Law v2, the correctly-aimed successor doctrine.)
+4. **CHANNELS-EQUIVALENT** (drive_maps_verdict): clamp 0.7422 vs ω 0.7357 at fair per-channel gains; golden
+   hash = chance in BOTH channels; M-1 ≈ 0.74 in BOTH. The input MAP is the stage-1 killer, not the channel.
+5. **FALSIFIER: ARMS-TIE · OPTIMUM-ELSEWHERE-NO-DRIFT · SCHEDULE-NO-GAIN** — (a) PHYSICS-DECORATIVE artifact
+   CONFIRMED; structure buys no raw-J advantage (nor deficit). (b) K*(L)=0.50/0.35/0.35 drifts AWAY from
+   bare 2/π: **bare-2/π-as-computation-optimum FALSIFIED** (⚠ scope: computation task, NOT retention;
+   EDGE_MEMORY_V2 untouched; 2/π-as-RENORMALIZED-jump memory reading STANDS at CONSISTENT-WITH). (c) Within-
+   trial K-schedule loses at L=32 (−0.149); read-window caveat disclosed but insufficient to rescue.
+6. **STILL-CHANCE-SUBCAPACITY + REHEARSAL-NO-EFFECT** (subcap_routing, EP ruler): routing wall is mechanistic
+   not capacity-bound (R=3 @ α=0.013 still chance); renewal doesn't rescue the EP router. ⚠ Unfrozen
+   diagnostic: R=3-rehearsal ridge probe 0.24–0.26 vs verbatim ~0.15 (2× chance, 3/3, despite under-budget
+   arm) — the first supervised-recoverable renewal trace; confound-controlled follow-up prereg required.
+
+**SYNTHESIS:** what structure buys is the JOINT-RELAXATION property (binding lift), not raw capacity (tie).
+Different functions live in different phases: retention@critical-window (renormalized jump ≈ 2/π), learning@
+cold, separation@ordered, computation@task-dependent-weak, binding-lift@intermediate. The one-operating-point
+doctrine is dead; the multi-phase map replaces it. Full audit: docs/ADVERSARIAL_AUDIT_2026-07-09.md.
 
 ## STANDING ENGINEERING DEFECTS (verified on disk)
 
-1. **The engine's ω-drive is EP-ILLEGAL.** `organism.rs:272` `self.l1.omega[i] = drive[i]` injects the drive
-   as a natural frequency (confirmed `kuramoto.rs:89`). The ω-tilt energy is unbounded-below and multivalued
-   on the torus, so EP's Gibbs premise fails — **the engine has been running an EP-illegal input channel.**
-   Only the phase-clamp/Zeeman ear (Zeeman.lean) is proven bounded-below + EP-clean. Smoke: the ω-settle
-   discards separation the clamp keeps (0.1875 vs 0.4375). Real liability of the *deployed* engine; the
-   certified verdicts avoid it by running on the clean clamp channel. **Port the clamp channel to the engine.**
+1. **The engine's ω-drive: RE-SCOPED 2026-07-10 by CHANNELS-EQUIVALENT.** `organism.rs:272` injects drive as
+   natural frequency; the ω-tilt still lacks a Gibbs/EP theorem (Zeeman covers only the clamp) — but the
+   verdict-scale channel test shows ω TRANSMITS information as well as clamp at fair gain (0.736 vs 0.742;
+   the old 0.1875-vs-0.4375 smoke was a gain-scale artifact). The defect is now an EP-LEGALITY-of-LEARNING
+   formality, not an information-flow liability. Port the clamp before any live EP training run; no urgency
+   for inference. THE actual stage-1 killer is the meaning-blind hash (defect #2) — fix the MAP first.
 2. **The golden-ratio hash is meaning-blind BY DESIGN.** `encoding.rs:3-4`: "maximally separates consecutive
    token IDs" — a pure function of token_id; separation is input-map-bound (0.118 vs 0.538 similarity-map).
 3. **[RESOLVED — do NOT re-file] Mouth.lean's δ-outside-EP claim is GONE.** cc2df87 REFUTED it; `Mouth.lean:
    20-27` and node :169 now carry the CORRECTION inline (both J and δ EP-trainable, citing ERRATA E5). The
    task brief that said this "still stands" is stale — verified corrected on disk this session.
 
-## NEXT ACTIONS (ranked)
+## NEXT ACTIONS (re-ranked post-wave-1)
 
-1. **P0 — THE FALSIFIER** (§ above): the symmetric nested-CV sweep on a 2D-XY FSS lattice. Resolves the
-   DOMINANT root cause (#1 methodology) AND the keystone premise (Edge Law) in one shot. Highest leverage.
-2. **P0 — add the random-medium null to `binding_by_relaxation.py`** and re-fire; it is the program's only
-   positive and has never faced the control that inverted passive-kernel.
-3. **P1 — commit referee transcripts + abort logs as first-class artifacts** (E7): the post-abort recovery
-   is the one place the discipline was exploited; a referee that cannot return FATAL must be re-prompted.
-4. **P1 — port the EP-clean clamp channel to the engine** (retire the ω-drive at organism.rs:272).
-5. **P1 — keystones (physics sector, separate program):** close [A-SHARP]/[B-SHARP] (the [V-JUMP] residue);
-   z=4 DYNAMICAL SELECTION (structural floors PROVEN; realizability = named hypothesis).
+1. **P0 — EDGE LAW v2 prereg:** does the binding-LIFT optimum track the transition under FSS? (The correctly-
+   aimed successor doctrine: renormalized-jump object, lift ruler, symmetric selection. Wave-1 seed: K*=0.90
+   grid-middle every seed/fold.) + Restate E11/EDGE_LAW §4 to the c=1-slice scope (CLR.lean:13 done, 3dbc1f9).
+2. **P0 — ARCHITECTURE V2 doc + engine rebuild plan:** successor to LIVING_MIND_ARCHITECTURE (STALE) built on
+   wave-1: restore the Gen-0 WordMind contracts (pos-bearing Flash key, gated speak, α-schedule controller),
+   M-1/semantic input map (the stage-1 killer), mouth rebuilt against the mouth-off control (MOUTH-INERT).
+3. **P1 — STILL-RISING extension** (depth ladder past d=60: where does construction peak?) + **ridge-lift
+   follow-up** (rehearsal×subcapacity supervised trace, confound-controlled prereg — the renewal whisper).
+4. **P1 — commit referee transcripts + abort logs as first-class artifacts** (E7, still undone) ·
+   clamp-channel engine port DE-ESCALATED to EP-legality formality (CHANNELS-EQUIVALENT: ω transmits fine).
+5. **P1 — keystones (physics sector, separate program, unchanged):** [A-SHARP]/[B-SHARP]; z=4 dynamical
+   selection (genesis.rs amorphous-start run).
 
 ## SESSION PROTOCOL — read at start, run at end
 

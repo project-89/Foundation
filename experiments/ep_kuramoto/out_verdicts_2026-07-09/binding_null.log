@@ -1,0 +1,17 @@
+================================================================================================
+BINDING RESERVOIR NULL [VERDICT] — nested-CV grid (frozen; BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md)
+================================================================================================
+  [grid] seed101 G1: S,R cells complete (26s elapsed)
+  [grid] seed101 G2: S,R cells complete (59s elapsed)
+  [grid] seed102 G1: S,R cells complete (85s elapsed)
+  [grid] seed102 G2: S,R cells complete (119s elapsed)
+  [grid] seed103 G1: S,R cells complete (145s elapsed)
+  [grid] seed103 G2: S,R cells complete (178s elapsed)
+  [nested-cv] seed101: S_lift=+0.1275 (folds {0: {'gi_star': 1, 'outer_lift': 0.17249999999999996}, 1: {'gi_star': 1, 'outer_lift': 0.08250000000000002}})  R_lift=+0.0000 (folds {0: {'gi_star': 0, 'outer_lift': 0.0}, 1: {'gi_star': 0, 'outer_lift': 0.0}})
+  [nested-cv] seed102: S_lift=+0.1375 (folds {0: {'gi_star': 1, 'outer_lift': 0.13500000000000004}, 1: {'gi_star': 1, 'outer_lift': 0.14}})  R_lift=+0.0312 (folds {0: {'gi_star': 3, 'outer_lift': 0.045}, 1: {'gi_star': 3, 'outer_lift': 0.017499999999999995}})
+  [nested-cv] seed103: S_lift=+0.1337 (folds {0: {'gi_star': 1, 'outer_lift': 0.11750000000000005}, 1: {'gi_star': 1, 'outer_lift': 0.14999999999999994}})  R_lift=+0.0063 (folds {0: {'gi_star': 3, 'outer_lift': 0.0075}, 1: {'gi_star': 3, 'outer_lift': 0.005}})
+
+================================================================================================
+FROZEN RESERVOIR-NULL VERDICT —  BINDING-SURVIVES-RESERVOIR
+  S=+0.1329  R=+0.0125  S-R=+0.1204
+================================================================================================

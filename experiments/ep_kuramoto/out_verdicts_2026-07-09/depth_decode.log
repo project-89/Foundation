@@ -1,0 +1,86 @@
+==================================================================================================
+DEPTH-RESOLVED DECODE RIG  (smoke=False, seeds=[0, 1, 2], C=8, depths=(0, 2, 5, 10, 15, 20, 30, 40, 60), g_op=3.0 [ordered/stiff])
+==================================================================================================
+
+[PRE-CERT] reusing w2_intervention.precert() VERBATIM (same ruler family; C=8,n_syn=12,N_R=8):
+  planted: recovery=0.539 d'=3.67 decode=0.776  (detect_ok=True)
+  null:    recovery=0.095 d'_floor=0.48 decode=0.068  (null_ok=True)
+  => PRE-CERT PASS = True
+
+[REACHABILITY] synthetic curves -> does each frozen token fire when it should?
+    expect MONOTONE-CONTRACTION   -> got MONOTONE-CONTRACTION    OK
+    expect PLATEAU-THEN-FALL      -> got PLATEAU-THEN-FALL       OK
+    expect INTERIOR-PEAK          -> got INTERIOR-PEAK           OK
+    expect STILL-RISING           -> got STILL-RISING            OK
+  => all 4 tokens independently reachable: True
+
+[seed 0]
+    drive(calibration anchor) decode = 1.000
+    d=  0  decode=0.120
+    d=  2  decode=0.120
+    d=  5  decode=0.120
+    d= 10  decode=0.109
+    d= 15  decode=0.156
+    d= 20  decode=0.240
+    d= 30  decode=0.573
+    d= 40  decode=0.745
+    d= 60  decode=0.812
+
+[seed 1]
+    drive(calibration anchor) decode = 1.000
+    d=  0  decode=0.120
+    d=  2  decode=0.109
+    d=  5  decode=0.099
+    d= 10  decode=0.125
+    d= 15  decode=0.104
+    d= 20  decode=0.125
+    d= 30  decode=0.240
+    d= 40  decode=0.375
+    d= 60  decode=0.661
+
+[seed 2]
+    drive(calibration anchor) decode = 0.958
+    d=  0  decode=0.109
+    d=  2  decode=0.130
+    d=  5  decode=0.146
+    d= 10  decode=0.198
+    d= 15  decode=0.146
+    d= 20  decode=0.167
+    d= 30  decode=0.339
+    d= 40  decode=0.604
+    d= 60  decode=0.781
+
+==================================================================================================
+SEED-MEAN DEPTH CURVE  (m1 arm, held-out decode)
+==================================================================================================
+  drive (calibration anchor, brief's 'd=0~0.986')       = 0.986
+  d=  0  decode=0.116  (seed_std=0.006)
+  d=  2  decode=0.120  (seed_std=0.010)
+  d=  5  decode=0.122  (seed_std=0.023)
+  d= 10  decode=0.144  (seed_std=0.047)
+  d= 15  decode=0.135  (seed_std=0.028)
+  d= 20  decode=0.177  (seed_std=0.058)
+  d= 30  decode=0.384  (seed_std=0.171)
+  d= 40  decode=0.575  (seed_std=0.187)
+  d= 60  decode=0.752  (seed_std=0.080)
+
+  measured max per-depth seed_std = 0.187  (frozen QUANTUM_DECODE=0.19, MARGIN=0.38)
+
+VERDICT CHECKS:
+  base_d0              = 0.11631944444444446
+  tail_dmax            = 0.7517361111111112
+  peak_d               = 40
+  peak_val             = 0.5746527777777777
+  nonincreasing        = False
+  nondecreasing        = True
+  interior_peak_ok     = False
+  still_rising_ok      = True
+  plateau_ok           = False
+  monotone_ok          = False
+  margin               = 0.38
+  quantum              = 0.19
+
+  >>> FROZEN TOKEN: STILL-RISING
+      decode is non-decreasing (within quantum 0.190) across the whole sampled window, tail (0.752) is the running maximum and beats d=0 (0.116) by >= margin 0.380 -- computation is still constructive at d=60; no peak found in this window (does not by itself establish a decay would appear beyond d=60).
+
+(0.8s)  wrote depth_resolved_decode_results.json

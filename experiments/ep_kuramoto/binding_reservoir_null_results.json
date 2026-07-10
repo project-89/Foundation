@@ -1,0 +1,105 @@
+{
+  "mode": "reservoir_null_verdict",
+  "seed_S": {
+    "101": 0.1275,
+    "102": 0.1375,
+    "103": 0.13374999999999998
+  },
+  "seed_R": {
+    "101": 0.0,
+    "102": 0.031249999999999997,
+    "103": 0.00625
+  },
+  "fold_detail": {
+    "101": {
+      "S": {
+        "0": {
+          "gi_star": 1,
+          "outer_lift": 0.17249999999999996
+        },
+        "1": {
+          "gi_star": 1,
+          "outer_lift": 0.08250000000000002
+        }
+      },
+      "R": {
+        "0": {
+          "gi_star": 0,
+          "outer_lift": 0.0
+        },
+        "1": {
+          "gi_star": 0,
+          "outer_lift": 0.0
+        }
+      }
+    },
+    "102": {
+      "S": {
+        "0": {
+          "gi_star": 1,
+          "outer_lift": 0.13500000000000004
+        },
+        "1": {
+          "gi_star": 1,
+          "outer_lift": 0.14
+        }
+      },
+      "R": {
+        "0": {
+          "gi_star": 3,
+          "outer_lift": 0.045
+        },
+        "1": {
+          "gi_star": 3,
+          "outer_lift": 0.017499999999999995
+        }
+      }
+    },
+    "103": {
+      "S": {
+        "0": {
+          "gi_star": 1,
+          "outer_lift": 0.11750000000000005
+        },
+        "1": {
+          "gi_star": 1,
+          "outer_lift": 0.14999999999999994
+        }
+      },
+      "R": {
+        "0": {
+          "gi_star": 3,
+          "outer_lift": 0.0075
+        },
+        "1": {
+          "gi_star": 3,
+          "outer_lift": 0.005
+        }
+      }
+    }
+  },
+  "VERDICT": {
+    "TOKEN": "BINDING-SURVIVES-RESERVOIR",
+    "S": 0.13291666666666666,
+    "R": 0.012499999999999999,
+    "S_minus_R": 0.12041666666666666,
+    "leave_one_out": [
+      "BINDING-SURVIVES-RESERVOIR",
+      "BINDING-SURVIVES-RESERVOIR",
+      "BINDING-SURVIVES-RESERVOIR"
+    ]
+  },
+  "K_INT_GRID": [
+    0.3,
+    0.9,
+    1.5,
+    3.0
+  ],
+  "RHO_GRID": [
+    1.2,
+    3.6,
+    6.0,
+    12.0
+  ],
+  "runtime_seconds": 178.0
+}

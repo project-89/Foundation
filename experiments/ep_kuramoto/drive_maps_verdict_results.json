@@ -1,0 +1,724 @@
+{
+  "mode": "verdict",
+  "config": {
+    "C": 8,
+    "d_mean": 8,
+    "n_syn": 16,
+    "jitter": 0.15,
+    "frac_fit": 0.375,
+    "frac_val": 0.125,
+    "N_C": 8,
+    "N_D": 4,
+    "N_R": 8,
+    "N_H": 205,
+    "n_ctx": 4,
+    "g0": 3.0,
+    "depths": [
+      10,
+      25,
+      40
+    ],
+    "gain_grid_clamp": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "gain_grid_omega": [
+      10.0,
+      30.0,
+      60.0,
+      100.0,
+      200.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "precert": {
+    "planted_acc": 0.76953125,
+    "planted_dprime": 3.611762342144988,
+    "null_acc": 0.07421875,
+    "null_dprime_floor": 0.34161673994988984,
+    "chance": 0.125,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "selftest_ok": true,
+  "quantum": {
+    "chance": 0.125,
+    "n_test_tokens_per_concept": 8,
+    "n_eff": 192,
+    "quantum": 0.023867581744561668,
+    "k": 3.0,
+    "margin": 0.07160274523368501
+  },
+  "seed_rows": [
+    {
+      "seed": 0,
+      "chance": 0.125,
+      "per_arm": {
+        "golden_clamp": {
+          "channel": "clamp",
+          "selected_knob": 1.0,
+          "val_acc_at_selection": 0.171875,
+          "acc_by_depth": {
+            "10": 0.14453125,
+            "25": 0.1171875,
+            "40": 0.09375
+          },
+          "drive_ceiling_acc": 0.0,
+          "drive_ceiling_dprime": 1.450326045802272,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.38900632383779227,
+              0.8722073418694849,
+              0.9823834471771599
+            ],
+            "tau_e": 10.14642844933421,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            1.0
+          ]
+        },
+        "golden_omega": {
+          "channel": "omega",
+          "selected_knob": 1.0,
+          "val_acc_at_selection": 0.140625,
+          "acc_by_depth": {
+            "10": 0.17578125,
+            "25": 0.125,
+            "40": 0.140625
+          },
+          "drive_ceiling_acc": 0.0625,
+          "drive_ceiling_dprime": 0.5384316260985883,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.4711042115907801,
+              0.9716105204475679,
+              0.9986684575250826
+            ],
+            "tau_e": 5.141141789313404,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            1.0
+          ]
+        },
+        "m1_clamp": {
+          "channel": "clamp",
+          "selected_knob": 2.0,
+          "val_acc_at_selection": 0.578125,
+          "acc_by_depth": {
+            "10": 0.23046875,
+            "25": 0.60546875,
+            "40": 0.7734375
+          },
+          "drive_ceiling_acc": 0.96875,
+          "drive_ceiling_dprime": 8.0503838813902,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.6079902425752869,
+              0.9781818969029292,
+              0.9952368031938741
+            ],
+            "tau_e": 4.873954761728175,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            0.25,
+            0.5,
+            1.0,
+            2.0,
+            4.0
+          ]
+        },
+        "m1_omega": {
+          "channel": "omega",
+          "selected_knob": 60.0,
+          "val_acc_at_selection": 0.71875,
+          "acc_by_depth": {
+            "10": 0.1484375,
+            "25": 0.2578125,
+            "40": 0.67578125
+          },
+          "drive_ceiling_acc": 0.96875,
+          "drive_ceiling_dprime": 13.778651196473877,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.46716369550479525,
+              0.9656902527480965,
+              0.9974137489839773
+            ],
+            "tau_e": 5.445438207084613,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            10.0,
+            30.0,
+            60.0,
+            100.0,
+            200.0
+          ]
+        }
+      },
+      "dof_ok": true,
+      "dof_checks": {
+        "all_drive_dims_eq_NC": true,
+        "all_read_dims_eq_2NR": true
+      },
+      "row_sum_mean": 51.55069221389276,
+      "k_cov_drive": 0.6,
+      "k_cov_free": 0.03943661971830986,
+      "N": 225
+    },
+    {
+      "seed": 1,
+      "chance": 0.125,
+      "per_arm": {
+        "golden_clamp": {
+          "channel": "clamp",
+          "selected_knob": 1.0,
+          "val_acc_at_selection": 0.078125,
+          "acc_by_depth": {
+            "10": 0.08203125,
+            "25": 0.09375,
+            "40": 0.10546875
+          },
+          "drive_ceiling_acc": 0.0,
+          "drive_ceiling_dprime": 1.2767551483524513,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.38659605365988237,
+              0.8558243530553375,
+              0.9683070577222723
+            ],
+            "tau_e": 10.50206923425937,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            1.0
+          ]
+        },
+        "golden_omega": {
+          "channel": "omega",
+          "selected_knob": 1.0,
+          "val_acc_at_selection": 0.140625,
+          "acc_by_depth": {
+            "10": 0.1328125,
+            "25": 0.1171875,
+            "40": 0.10546875
+          },
+          "drive_ceiling_acc": 0.078125,
+          "drive_ceiling_dprime": 0.7182687440649257,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.47671938024469007,
+              0.9733286298630273,
+              0.998391152578386
+            ],
+            "tau_e": 5.022719623653067,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            1.0
+          ]
+        },
+        "m1_clamp": {
+          "channel": "clamp",
+          "selected_knob": 1.0,
+          "val_acc_at_selection": 0.953125,
+          "acc_by_depth": {
+            "10": 0.18359375,
+            "25": 0.60546875,
+            "40": 0.796875
+          },
+          "drive_ceiling_acc": 1.0,
+          "drive_ceiling_dprime": 6.036898660853611,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.7534960300382276,
+              0.9941216328977887,
+              0.9978369158324393
+            ],
+            "tau_e": 3.5964432254637826,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            0.25,
+            0.5,
+            1.0,
+            2.0,
+            4.0
+          ]
+        },
+        "m1_omega": {
+          "channel": "omega",
+          "selected_knob": 100.0,
+          "val_acc_at_selection": 0.84375,
+          "acc_by_depth": {
+            "10": 0.140625,
+            "25": 0.28125,
+            "40": 0.77734375
+          },
+          "drive_ceiling_acc": 1.0,
+          "drive_ceiling_dprime": 9.344745894716558,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.4580852472454484,
+              0.9571888966290318,
+              0.9950627835262069
+            ],
+            "tau_e": 5.817218540192617,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            10.0,
+            30.0,
+            60.0,
+            100.0,
+            200.0
+          ]
+        }
+      },
+      "dof_ok": true,
+      "dof_checks": {
+        "all_drive_dims_eq_NC": true,
+        "all_read_dims_eq_2NR": true
+      },
+      "row_sum_mean": 51.36886880393847,
+      "k_cov_drive": 0.6,
+      "k_cov_free": 0.03943661971830986,
+      "N": 225
+    },
+    {
+      "seed": 2,
+      "chance": 0.125,
+      "per_arm": {
+        "golden_clamp": {
+          "channel": "clamp",
+          "selected_knob": 1.0,
+          "val_acc_at_selection": 0.046875,
+          "acc_by_depth": {
+            "10": 0.109375,
+            "25": 0.1484375,
+            "40": 0.07421875
+          },
+          "drive_ceiling_acc": 0.0,
+          "drive_ceiling_dprime": 1.4380285049221098,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.3857363942915423,
+              0.865871038970193,
+              0.9791765216818489
+            ],
+            "tau_e": 10.387962588205415,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            1.0
+          ]
+        },
+        "golden_omega": {
+          "channel": "omega",
+          "selected_knob": 1.0,
+          "val_acc_at_selection": 0.140625,
+          "acc_by_depth": {
+            "10": 0.140625,
+            "25": 0.10546875,
+            "40": 0.078125
+          },
+          "drive_ceiling_acc": 0.046875,
+          "drive_ceiling_dprime": 0.4385560440051401,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.4812097630498976,
+              0.97516165005783,
+              0.9989033186404254
+            ],
+            "tau_e": 4.942003211406728,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            1.0
+          ]
+        },
+        "m1_clamp": {
+          "channel": "clamp",
+          "selected_knob": 2.0,
+          "val_acc_at_selection": 0.734375,
+          "acc_by_depth": {
+            "10": 0.18359375,
+            "25": 0.5859375,
+            "40": 0.65625
+          },
+          "drive_ceiling_acc": 0.984375,
+          "drive_ceiling_dprime": 8.117454268955397,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.6428279248774988,
+              0.9851104249357279,
+              0.9958586134002556
+            ],
+            "tau_e": 4.33413374914189,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            0.25,
+            0.5,
+            1.0,
+            2.0,
+            4.0
+          ]
+        },
+        "m1_omega": {
+          "channel": "omega",
+          "selected_knob": 100.0,
+          "val_acc_at_selection": 0.734375,
+          "acc_by_depth": {
+            "10": 0.09765625,
+            "25": 0.359375,
+            "40": 0.75390625
+          },
+          "drive_ceiling_acc": 0.828125,
+          "drive_ceiling_dprime": 10.592641402169576,
+          "phase_certificate": {
+            "depths": [
+              10,
+              25,
+              40
+            ],
+            "r": [
+              0.4606272191236661,
+              0.9583115324981555,
+              0.9955611952756548
+            ],
+            "tau_e": 5.78631581183465,
+            "non_monotonic": false
+          },
+          "knobs_tried": [
+            10.0,
+            30.0,
+            60.0,
+            100.0,
+            200.0
+          ]
+        }
+      },
+      "dof_ok": true,
+      "dof_checks": {
+        "all_drive_dims_eq_NC": true,
+        "all_read_dims_eq_2NR": true
+      },
+      "row_sum_mean": 51.9634024806548,
+      "k_cov_drive": 0.6,
+      "k_cov_free": 0.03943661971830986,
+      "N": 225
+    }
+  ],
+  "means": {
+    "chance": 0.125,
+    "precert_pass": true,
+    "selftest_ok": true,
+    "dof_ok": true,
+    "acc_golden_clamp": 0.09114583333333333,
+    "ceil_golden_clamp": 0.0,
+    "dprime_drive_golden_clamp": 1.3883698996922778,
+    "acc_golden_omega": 0.10807291666666667,
+    "ceil_golden_omega": 0.0625,
+    "dprime_drive_golden_omega": 0.5650854713895513,
+    "acc_m1_clamp": 0.7421875,
+    "ceil_m1_clamp": 0.984375,
+    "dprime_drive_m1_clamp": 7.401578937066403,
+    "acc_m1_omega": 0.7356770833333334,
+    "ceil_m1_omega": 0.9322916666666666,
+    "dprime_drive_m1_omega": 11.23867949778667,
+    "ladder": {
+      "golden_clamp": {
+        "10": 0.11197916666666667,
+        "25": 0.11979166666666667,
+        "40": 0.09114583333333333
+      },
+      "golden_omega": {
+        "10": 0.14973958333333334,
+        "25": 0.11588541666666667,
+        "40": 0.10807291666666667
+      },
+      "m1_clamp": {
+        "10": 0.19921875,
+        "25": 0.5989583333333334,
+        "40": 0.7421875
+      },
+      "m1_omega": {
+        "10": 0.12890625,
+        "25": 0.2994791666666667,
+        "40": 0.7356770833333334
+      }
+    },
+    "selected_knobs": {
+      "m1_clamp": [
+        2.0,
+        1.0,
+        2.0
+      ],
+      "m1_omega": [
+        60.0,
+        100.0,
+        100.0
+      ]
+    },
+    "phase_certificates": {
+      "golden_clamp": [
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.38900632383779227,
+            0.8722073418694849,
+            0.9823834471771599
+          ],
+          "tau_e": 10.14642844933421,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.38659605365988237,
+            0.8558243530553375,
+            0.9683070577222723
+          ],
+          "tau_e": 10.50206923425937,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.3857363942915423,
+            0.865871038970193,
+            0.9791765216818489
+          ],
+          "tau_e": 10.387962588205415,
+          "non_monotonic": false
+        }
+      ],
+      "golden_omega": [
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.4711042115907801,
+            0.9716105204475679,
+            0.9986684575250826
+          ],
+          "tau_e": 5.141141789313404,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.47671938024469007,
+            0.9733286298630273,
+            0.998391152578386
+          ],
+          "tau_e": 5.022719623653067,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.4812097630498976,
+            0.97516165005783,
+            0.9989033186404254
+          ],
+          "tau_e": 4.942003211406728,
+          "non_monotonic": false
+        }
+      ],
+      "m1_clamp": [
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.6079902425752869,
+            0.9781818969029292,
+            0.9952368031938741
+          ],
+          "tau_e": 4.873954761728175,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.7534960300382276,
+            0.9941216328977887,
+            0.9978369158324393
+          ],
+          "tau_e": 3.5964432254637826,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.6428279248774988,
+            0.9851104249357279,
+            0.9958586134002556
+          ],
+          "tau_e": 4.33413374914189,
+          "non_monotonic": false
+        }
+      ],
+      "m1_omega": [
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.46716369550479525,
+            0.9656902527480965,
+            0.9974137489839773
+          ],
+          "tau_e": 5.445438207084613,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.4580852472454484,
+            0.9571888966290318,
+            0.9950627835262069
+          ],
+          "tau_e": 5.817218540192617,
+          "non_monotonic": false
+        },
+        {
+          "depths": [
+            10,
+            25,
+            40
+          ],
+          "r": [
+            0.4606272191236661,
+            0.9583115324981555,
+            0.9955611952756548
+          ],
+          "tau_e": 5.78631581183465,
+          "non_monotonic": false
+        }
+      ]
+    }
+  },
+  "adjudication": {
+    "verdict": "CHANNELS-EQUIVALENT",
+    "reason": "|diff|=0.0065 < margin 0.0716 -- clamp 0.7422 and omega 0.7357 are statistically indistinguishable at this resolution",
+    "structural_ok": true,
+    "floor_clamp_ok": true,
+    "floor_omega_ok": true,
+    "ceiling_clamp_ok": true,
+    "ceiling_omega_ok": true,
+    "diff_m1_omega_minus_clamp": -0.00651041666666663,
+    "margin": 0.07160274523368501,
+    "golden_channel_parity_ok": true,
+    "drive_ceiling_parity_ok": true
+  },
+  "status": "complete",
+  "runtime_seconds": 207.8
+}

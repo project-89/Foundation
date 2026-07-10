@@ -1,0 +1,154 @@
+{
+  "config": {
+    "C": 8,
+    "d_mean": 8,
+    "n_syn": 12,
+    "jitter": 0.15,
+    "frac_train": 0.5,
+    "N_C": 8,
+    "N_D": 4,
+    "N_R": 8,
+    "N_H": 14,
+    "n_ctx": 4,
+    "g_op": 3.0,
+    "gain": 1.0
+  },
+  "depths": [
+    0,
+    2,
+    5,
+    10,
+    15,
+    20,
+    30,
+    40,
+    60
+  ],
+  "precert": {
+    "chance": 0.125,
+    "planted_recovery": 0.539418676308414,
+    "planted_dprime": 3.673196071649223,
+    "planted_decode": 0.7760416666666666,
+    "null_recovery": 0.09479330833605709,
+    "null_dprime_floor": 0.48110935551866624,
+    "null_decode": 0.06770833333333333,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "reachability_trace": {
+    "MONOTONE-CONTRACTION": {
+      "token": "MONOTONE-CONTRACTION",
+      "matches": true
+    },
+    "PLATEAU-THEN-FALL": {
+      "token": "PLATEAU-THEN-FALL",
+      "matches": true
+    },
+    "INTERIOR-PEAK": {
+      "token": "INTERIOR-PEAK",
+      "matches": true
+    },
+    "STILL-RISING": {
+      "token": "STILL-RISING",
+      "matches": true
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": {
+    "0": {
+      "drive": 1.0,
+      "curve": {
+        "0": 0.11979166666666667,
+        "2": 0.11979166666666667,
+        "5": 0.11979166666666667,
+        "10": 0.109375,
+        "15": 0.15625,
+        "20": 0.23958333333333334,
+        "30": 0.5729166666666666,
+        "40": 0.7447916666666666,
+        "60": 0.8125
+      }
+    },
+    "1": {
+      "drive": 1.0,
+      "curve": {
+        "0": 0.11979166666666667,
+        "2": 0.109375,
+        "5": 0.09895833333333333,
+        "10": 0.125,
+        "15": 0.10416666666666667,
+        "20": 0.125,
+        "30": 0.23958333333333334,
+        "40": 0.375,
+        "60": 0.6614583333333334
+      }
+    },
+    "2": {
+      "drive": 0.9583333333333334,
+      "curve": {
+        "0": 0.109375,
+        "2": 0.13020833333333334,
+        "5": 0.14583333333333334,
+        "10": 0.19791666666666666,
+        "15": 0.14583333333333334,
+        "20": 0.16666666666666666,
+        "30": 0.3385416666666667,
+        "40": 0.6041666666666666,
+        "60": 0.78125
+      }
+    }
+  },
+  "mean_drive": 0.9861111111111112,
+  "mean_curve": {
+    "0": 0.11631944444444446,
+    "2": 0.11979166666666667,
+    "5": 0.12152777777777779,
+    "10": 0.1440972222222222,
+    "15": 0.13541666666666666,
+    "20": 0.17708333333333334,
+    "30": 0.3836805555555556,
+    "40": 0.5746527777777777,
+    "60": 0.7517361111111112
+  },
+  "seed_std_curve": {
+    "0": 0.0060140653040586045,
+    "2": 0.010416666666666671,
+    "5": 0.02348567579595258,
+    "10": 0.04725922773894513,
+    "15": 0.027559909490256152,
+    "20": 0.05799754544614607,
+    "30": 0.17118971127194052,
+    "40": 0.18665414919587786,
+    "60": 0.07972890627225716
+  },
+  "verdict": {
+    "token": "STILL-RISING",
+    "why": "decode is non-decreasing (within quantum 0.190) across the whole sampled window, tail (0.752) is the running maximum and beats d=0 (0.116) by >= margin 0.380 -- computation is still constructive at d=60; no peak found in this window (does not by itself establish a decay would appear beyond d=60).",
+    "checks": {
+      "base_d0": 0.11631944444444446,
+      "tail_dmax": 0.7517361111111112,
+      "peak_d": 40,
+      "peak_val": 0.5746527777777777,
+      "nonincreasing": false,
+      "nondecreasing": true,
+      "interior_peak_ok": false,
+      "still_rising_ok": true,
+      "plateau_ok": false,
+      "monotone_ok": false,
+      "margin": 0.38,
+      "quantum": 0.19
+    }
+  },
+  "pinned": {
+    "QUANTUM_DECODE": 0.19,
+    "K_QUANTUM": 2.0,
+    "MARGIN": 0.38,
+    "PLATEAU_WINDOW": 3
+  },
+  "runtime_seconds": 0.8
+}

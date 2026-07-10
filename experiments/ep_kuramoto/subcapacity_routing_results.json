@@ -1,0 +1,293 @@
+{
+  "L_INT": 15,
+  "N_INT": 225,
+  "K_CRIT": 0.9,
+  "alpha": {
+    "3": 0.013333333333333334,
+    "8": 0.035555555555555556
+  },
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "a0": {
+    "3": {
+      "R": 3,
+      "oracles": {
+        "last_value": 0.0,
+        "first_value": 0.0,
+        "most_frequent_value": 0.1335,
+        "global_prior": 0.1335,
+        "chance": 0.125,
+        "n": 2000
+      },
+      "oracle_at_chance": true,
+      "memory_only": {
+        "acc_esn_ridge": 0.155,
+        "acc_ewma_ridge_best": 0.14,
+        "esn_rho": 0.9,
+        "esn_units": 200
+      },
+      "memory_only_fails": true,
+      "passed": true
+    },
+    "8": {
+      "R": 8,
+      "oracles": {
+        "last_value": 0.0,
+        "first_value": 0.0,
+        "most_frequent_value": 0.1285,
+        "global_prior": 0.1285,
+        "chance": 0.125,
+        "n": 2000
+      },
+      "oracle_at_chance": true,
+      "memory_only": {
+        "acc_esn_ridge": 0.1025,
+        "acc_ewma_ridge_best": 0.1175,
+        "esn_rho": 0.9,
+        "esn_units": 200
+      },
+      "memory_only_fails": true,
+      "passed": true
+    }
+  },
+  "reachability": {
+    "ROUTES-SUBCAPACITY + REHEARSAL-RESCUES": {
+      "got": [
+        "ROUTES-SUBCAPACITY",
+        "REHEARSAL-RESCUES"
+      ],
+      "expect": [
+        "ROUTES-SUBCAPACITY",
+        "REHEARSAL-RESCUES"
+      ],
+      "matches": true
+    },
+    "STILL-CHANCE-SUBCAPACITY + REHEARSAL-NO-EFFECT": {
+      "got": [
+        "STILL-CHANCE-SUBCAPACITY",
+        "REHEARSAL-NO-EFFECT"
+      ],
+      "expect": [
+        "STILL-CHANCE-SUBCAPACITY",
+        "REHEARSAL-NO-EFFECT"
+      ],
+      "matches": true
+    },
+    "STILL-CHANCE-SUBCAPACITY + REHEARSAL-RESCUES": {
+      "got": [
+        "STILL-CHANCE-SUBCAPACITY",
+        "REHEARSAL-RESCUES"
+      ],
+      "expect": [
+        "STILL-CHANCE-SUBCAPACITY",
+        "REHEARSAL-RESCUES"
+      ],
+      "matches": true
+    },
+    "ROUTES-SUBCAPACITY + REHEARSAL-NO-EFFECT": {
+      "got": [
+        "ROUTES-SUBCAPACITY",
+        "REHEARSAL-NO-EFFECT"
+      ],
+      "expect": [
+        "ROUTES-SUBCAPACITY",
+        "REHEARSAL-NO-EFFECT"
+      ],
+      "matches": true
+    }
+  },
+  "runtime_projection": {
+    "per_cell": {
+      "R3_verbatim": {
+        "sec_per_context_run": 0.010254462560017904,
+        "projected_cell_sec": 194.15115780300565
+      },
+      "R3_rehearsal": {
+        "sec_per_context_run": 0.008604804674784342,
+        "projected_cell_sec": 162.91763517591687
+      },
+      "R8_verbatim": {
+        "sec_per_context_run": 0.010407686233520508,
+        "projected_cell_sec": 197.05219268798828
+      },
+      "R8_rehearsal": {
+        "sec_per_context_run": 0.010696967442830404,
+        "projected_cell_sec": 202.52925025092233
+      }
+    },
+    "n_seeds": 3,
+    "projected_total_sec": 2269.9507077534995,
+    "projected_total_min": 37.832511795891655
+  },
+  "per_seed": {
+    "101": {
+      "3_verbatim": {
+        "R": 3,
+        "mode": "verbatim",
+        "acc_ep": 0.12833333333333333,
+        "acc_ridge": 0.15333333333333332,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "3_rehearsal": {
+        "R": 3,
+        "mode": "rehearsal",
+        "acc_ep": 0.12333333333333334,
+        "acc_ridge": 0.24333333333333335,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "8_verbatim": {
+        "R": 8,
+        "mode": "verbatim",
+        "acc_ep": 0.11166666666666666,
+        "acc_ridge": 0.17333333333333334,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "8_rehearsal": {
+        "R": 8,
+        "mode": "rehearsal",
+        "acc_ep": 0.10833333333333334,
+        "acc_ridge": 0.125,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      }
+    },
+    "102": {
+      "3_verbatim": {
+        "R": 3,
+        "mode": "verbatim",
+        "acc_ep": 0.12833333333333333,
+        "acc_ridge": 0.15166666666666667,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "3_rehearsal": {
+        "R": 3,
+        "mode": "rehearsal",
+        "acc_ep": 0.12833333333333333,
+        "acc_ridge": 0.255,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "8_verbatim": {
+        "R": 8,
+        "mode": "verbatim",
+        "acc_ep": 0.11,
+        "acc_ridge": 0.145,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "8_rehearsal": {
+        "R": 8,
+        "mode": "rehearsal",
+        "acc_ep": 0.10666666666666667,
+        "acc_ridge": 0.125,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      }
+    },
+    "103": {
+      "3_verbatim": {
+        "R": 3,
+        "mode": "verbatim",
+        "acc_ep": 0.13,
+        "acc_ridge": 0.15833333333333333,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "3_rehearsal": {
+        "R": 3,
+        "mode": "rehearsal",
+        "acc_ep": 0.13,
+        "acc_ridge": 0.23,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "8_verbatim": {
+        "R": 8,
+        "mode": "verbatim",
+        "acc_ep": 0.11333333333333333,
+        "acc_ridge": 0.14,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      },
+      "8_rehearsal": {
+        "R": 8,
+        "mode": "rehearsal",
+        "acc_ep": 0.11,
+        "acc_ridge": 0.12333333333333334,
+        "n_train": 1500,
+        "n_ho": 600,
+        "epochs": 10
+      }
+    }
+  },
+  "cells_mean": {
+    "3_verbatim": 0.1288888888888889,
+    "3_rehearsal": 0.1272222222222222,
+    "8_verbatim": 0.11166666666666668,
+    "8_rehearsal": 0.10833333333333334
+  },
+  "attention_ceiling_R8": {
+    "acc": 1.0,
+    "accd": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0
+    }
+  },
+  "phase_at_L15": {
+    "K_int": 0.9,
+    "r_mean": 0.5394656192702405,
+    "r_std": 0.10999974483836399,
+    "tau_e": 7.848655811378895,
+    "marginal": true,
+    "bulk": false,
+    "censored": false
+  },
+  "verdict": {
+    "AXIS1_CAPACITY": "STILL-CHANCE-SUBCAPACITY",
+    "AXIS2_REHEARSAL": "REHEARSAL-NO-EFFECT",
+    "why_axis1": "R=3-verbatim acc=0.129 vs chance+margin=0.175 (alpha=0.0133, ~2.9x under the alpha_c~0.038 knee) -> STILL-CHANCE-SUBCAPACITY",
+    "why_axis2": "failing verbatim cells=[3, 8]; rehearsal rescued=[] (R3: 0.129->0.127, R8: 0.112->0.108, margin=0.050) -> REHEARSAL-NO-EFFECT",
+    "checks": {
+      "r3_verbatim": 0.1288888888888889,
+      "r8_verbatim": 0.11166666666666668,
+      "r3_rehearsal": 0.1272222222222222,
+      "r8_rehearsal": 0.10833333333333334,
+      "chance": 0.125,
+      "margin": 0.05,
+      "failing_Rs_verbatim": [
+        3,
+        8
+      ],
+      "rehearsal_rescued_Rs": [],
+      "routes_subcap": false
+    }
+  },
+  "pinned": {
+    "QUANTUM_ACC": 0.025,
+    "K_QUANTUM": 2.0,
+    "MARGIN": 0.05
+  },
+  "runtime_seconds": 2524.8
+}

@@ -1,0 +1,58 @@
+==================================================================================================
+SUB-CAPACITY + REHEARSAL ROUTING RIG  (smoke=False, seeds=[101, 102, 103], L_INT=15 (N_INT=225), K_CRIT=0.9, R in (3, 8), alpha={3: 0.013333333333333334, 8: 0.035555555555555556})
+==================================================================================================
+
+[BUDGET] carry-budget matching (verbatim vs rehearsal; TOTAL_EVENTS fixed across R -- see STREAM-LENGTH NORMALIZATION in the file docstring):
+    TOTAL_EVENTS=8: budget=480 steps | verbatim 8ev x60 | rehearsal 15ev x32 = 480 (matched=True) -- IDENTICAL for R=3 (3 real+5 pad) and R=8 (8 real+0 pad)
+
+[A0] anti-cheat battery per R:
+  [A0 R=3] oracles: last=0.000 first=0.000 freq=0.134 prior=0.134 (chance=0.125) -> AT CHANCE
+  [A0 R=3] memory-only (padded to 8 events, rho=0.9 unmodified): ESN=0.155 EWMA=0.140 (ceil=0.225) -> FAILS (good)
+  [A0 R=3] => PASS
+  [A0 R=8] oracles: last=0.000 first=0.000 freq=0.129 prior=0.129 (chance=0.125) -> AT CHANCE
+  [A0 R=8] memory-only (padded to 8 events, rho=0.9 unmodified): ESN=0.102 EWMA=0.117 (ceil=0.225) -> FAILS (good)
+  [A0 R=8] => PASS
+
+[REACHABILITY] synthetic cells -> both adjudication axes fire correctly?
+    ROUTES-SUBCAPACITY + REHEARSAL-RESCUES               -> got ('ROUTES-SUBCAPACITY', 'REHEARSAL-RESCUES')  OK
+    STILL-CHANCE-SUBCAPACITY + REHEARSAL-NO-EFFECT       -> got ('STILL-CHANCE-SUBCAPACITY', 'REHEARSAL-NO-EFFECT')  OK
+    STILL-CHANCE-SUBCAPACITY + REHEARSAL-RESCUES         -> got ('STILL-CHANCE-SUBCAPACITY', 'REHEARSAL-RESCUES')  OK
+    ROUTES-SUBCAPACITY + REHEARSAL-NO-EFFECT             -> got ('ROUTES-SUBCAPACITY', 'REHEARSAL-NO-EFFECT')  OK
+  => all scenarios reachable: True
+
+[RUNTIME] projection at verdict scale (independent of --smoke):
+    R3_verbatim      sec/ctx=0.0103  projected_cell=194.2s
+    R3_rehearsal     sec/ctx=0.0086  projected_cell=162.9s
+    R8_verbatim      sec/ctx=0.0104  projected_cell=197.1s
+    R8_rehearsal     sec/ctx=0.0107  projected_cell=202.5s
+    => total projected (x3 seeds) = 37.8 min
+  [seed 101] R=3 verbatim : EP acc=0.128 ridge=0.153
+  [seed 101] R=3 rehearsal: EP acc=0.123 ridge=0.243
+  [seed 101] R=8 verbatim : EP acc=0.112 ridge=0.173
+  [seed 101] R=8 rehearsal: EP acc=0.108 ridge=0.125
+  [seed 102] R=3 verbatim : EP acc=0.128 ridge=0.152
+  [seed 102] R=3 rehearsal: EP acc=0.128 ridge=0.255
+  [seed 102] R=8 verbatim : EP acc=0.110 ridge=0.145
+  [seed 102] R=8 rehearsal: EP acc=0.107 ridge=0.125
+  [seed 103] R=3 verbatim : EP acc=0.130 ridge=0.158
+  [seed 103] R=3 rehearsal: EP acc=0.130 ridge=0.230
+  [seed 103] R=8 verbatim : EP acc=0.113 ridge=0.140
+  [seed 103] R=8 rehearsal: EP acc=0.110 ridge=0.123
+
+  [attention ceiling, R=8] acc=1.000 (content-router upper bound; sanity)
+  [phase @ L=15, K=0.9] r_mean=0.539 tau_e=7.8 marginal=True (informational -- K_CRIT inherited from L=10, not re-derived here)
+
+==================================================================================================
+SEED-MEAN CELLS (EP routing accuracy)
+==================================================================================================
+  R=3 verbatim : 0.129
+  R=3 rehearsal: 0.127
+  R=8 verbatim : 0.112
+  R=8 rehearsal: 0.108
+
+  >>> AXIS 1 (CAPACITY):  STILL-CHANCE-SUBCAPACITY
+      R=3-verbatim acc=0.129 vs chance+margin=0.175 (alpha=0.0133, ~2.9x under the alpha_c~0.038 knee) -> STILL-CHANCE-SUBCAPACITY
+  >>> AXIS 2 (REHEARSAL): REHEARSAL-NO-EFFECT
+      failing verbatim cells=[3, 8]; rehearsal rescued=[] (R3: 0.129->0.127, R8: 0.112->0.108, margin=0.050) -> REHEARSAL-NO-EFFECT
+
+(2524.8s)  wrote subcapacity_routing_results.json
