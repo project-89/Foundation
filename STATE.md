@@ -3,8 +3,9 @@
 *Updated IN PLACE. This file IS the handoff; keep it ≤170 lines (history lives in git + the dated docs).
 Read AGENT.md first, then this file TOP-TO-BOTTOM — the warning block below leads for a reason.*
 
-- **Last updated:** 2026-07-10 (wave-1 night) · Claude · **HEAD:** fc7ed0d (gate commit; +3dbc1f9 Lean
-  hygiene, gate green) · **registry: 166 nodes** · blessed-three · no `sorry` · rung-clean.
+- **Last updated:** 2026-07-10 (post-reset session) · Claude · **HEAD:** e17791d+ (session-close + this
+  session's docs; gate re-verified green this session: ALL GATES PASS, 8539 jobs) · **registry: 166 nodes**
+  · blessed-three · no `sorry` · rung-clean.
 - **WAVE-1 (2026-07-09/10): 7 frozen verdicts fired against fc7ed0d — see §WAVE-1 below. The falsifier
   RAN. Binding survived its null (FIRST clean positive). PHYSICS-DECORATIVE = artifact CONFIRMED (tie).
   Edge doctrine: bare-2/π computation optimum FALSIFIED; renormalized-jump memory reading STANDS.**
@@ -164,8 +165,10 @@ doctrine is dead; the multi-phase map replaces it. Full audit: docs/ADVERSARIAL_
   factor (eligibility×modulator), offline A9′ replay, directed sign from phase-order (STDP-asym). Convergence
   on FORM real (all clear the adjoint trap by construction); EFFICACY unestablished (all 4 skeptics downgrade on
   the same π₀/multi-hop/chaos/criticality point = where the 8/8 prior expects null). Falsifiable rig specced
-  (§4: 4 nulls, trajectory-consistency ruler, adjoint+criticality gates). ⚠ constraint-2 engine-K_succ-deaf =
-  HYPOTHESIS pending force-kernel read (gradient vs direct-asymmetric).
+  (§4: 4 nulls, trajectory-consistency ruler, adjoint+criticality gates). Constraint-2 RESOLVED 2026-07-10
+  (force-kernel read, OVERLAY §2 resolution note): integrator = direct asymmetric sum (CSR half-edges,
+  direction representable AND active — the channel does NOT symmetrize), but K_succ actuation was DEAD CODE
+  → not deaf, DISCONNECTED (defect #4 below).
 
 ## STANDING ENGINEERING DEFECTS (verified on disk)
 
@@ -180,6 +183,15 @@ doctrine is dead; the multi-phase map replaces it. Full audit: docs/ADVERSARIAL_
 3. **[RESOLVED — do NOT re-file] Mouth.lean's δ-outside-EP claim is GONE.** cc2df87 REFUTED it; `Mouth.lean:
    20-27` and node :169 now carry the CORRECTION inline (both J and δ EP-trainable, citing ERRATA E5). The
    task brief that said this "still stands" is stale — verified corrected on disk this session.
+4. **K_succ actuation was DEAD CODE (found 2026-07-10, force-kernel read; OVERLAY §2 resolution note).**
+   `step_k_succ` (parallel.rs:4992) writes the directed Hebbian trace, but `k_total_with_succ` (fields.rs:213)
+   has ZERO call sites — every force loop and Metal edge-weight build reads `k_total(e)` (excludes K_succ);
+   `k_succ_bias` parsed/logged/tested, never consumed. Every historical `--k-succ` run trained a telemetry-
+   only buffer; **any Mechanism-A efficacy claim from such runs is VOID** (the arm was a no-op). B_succ
+   (logit channel) is separately wired and unaffected. Fix in flight this session (parent tree): settle-only
+   directed edge-weight term, `k_total` consumers untouched, disabled = bit-identical. NB the wired settle is
+   NON-GRADIENT wherever K_succ is asymmetric — the overlay slot by design; EP bookkeeping must treat those
+   bonds as out-of-energy.
 
 ## NEXT ACTIONS (re-ranked post-wave-1)
 
