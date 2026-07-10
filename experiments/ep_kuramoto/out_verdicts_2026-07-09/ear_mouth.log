@@ -1,0 +1,88 @@
+====================================================================================================
+EAR+MOUTH TRAINING RIG [VERDICT] -- frozen nested-selection grid (spec S5/S6.1)
+  ears=('hash', 'm1', 'learned')  media=('structured', 'reservoir')  seeds=[0, 1, 2]  K_INT_GRID=[0.3, 0.9, 1.5, 3.0]  depth_candidates=[40, 60, 90, 120]  (18 EP-training cells at frozen VERDICT sizing)
+====================================================================================================
+
+[TIMING] pilot cell (seed=0 ear=learned medium=structured -- worst-case ear, FULL grid K=[0.3, 0.9, 1.5, 3.0] x depth=[40, 60, 90, 120]) = 54.9s
+[TIMING] projection = pilot_seconds x 18 cells (uniform-cost UPPER BOUND; 'learned' is the most expensive of the 3 ear arms) = 16.5 min
+[TIMING] within the ~90 min budget -- FULL frozen grid used, no reduction.
+
+[GRID] final grid: K_INT_GRID=[0.3, 0.9, 1.5, 3.0]  depth_candidates=[40, 60, 90, 120]  seeds=[0, 1, 2]
+
+----------------------------------------------------------------------------------------------------
+[SEED 0]
+----------------------------------------------------------------------------------------------------
+  [BPTT] ceiling=0.300 (n=40) vs chance=0.250 -> informative=False  oracle=1.000
+  [CTRL] unigram-cache = 0.225
+  [hash    /structured] K=3.00 depth=120  decode=0.225  mouth_off=0.325  shuffle=0.225  d0=0.250  n_cue=40
+  [hash    /reservoir ] K=0.30 depth= 40  decode=0.450  mouth_off=0.250  shuffle=0.200  d0=0.450  n_cue=40
+  [m1      /structured] K=0.30 depth= 40  decode=0.300  mouth_off=0.300  shuffle=0.300  d0=0.300  n_cue=40
+  [m1      /reservoir ] K=0.90 depth= 40  decode=0.300  mouth_off=0.325  shuffle=0.150  d0=0.300  n_cue=40
+  [learned /structured] K=3.00 depth= 40  decode=0.300  mouth_off=0.350  shuffle=0.300  d0=0.300  n_cue=40
+  [learned /reservoir ] K=0.30 depth= 40  decode=0.275  mouth_off=0.275  shuffle=0.300  d0=0.275  n_cue=40
+
+----------------------------------------------------------------------------------------------------
+[SEED 1]
+----------------------------------------------------------------------------------------------------
+  [BPTT] ceiling=0.250 (n=40) vs chance=0.250 -> informative=False  oracle=1.000
+  [CTRL] unigram-cache = 0.175
+  [hash    /structured] K=3.00 depth= 40  decode=0.200  mouth_off=0.175  shuffle=0.325  d0=0.200  n_cue=40
+  [hash    /reservoir ] K=0.30 depth= 60  decode=0.200  mouth_off=0.275  shuffle=0.250  d0=0.300  n_cue=40
+  [m1      /structured] K=0.30 depth= 40  decode=0.175  mouth_off=0.200  shuffle=0.175  d0=0.175  n_cue=40
+  [m1      /reservoir ] K=0.30 depth= 40  decode=0.175  mouth_off=0.400  shuffle=0.275  d0=0.175  n_cue=40
+  [learned /structured] K=0.90 depth= 40  decode=0.275  mouth_off=0.050  shuffle=0.200  d0=0.300  n_cue=40
+  [learned /reservoir ] K=0.30 depth= 40  decode=0.200  mouth_off=0.275  shuffle=0.175  d0=0.250  n_cue=40
+
+----------------------------------------------------------------------------------------------------
+[SEED 2]
+----------------------------------------------------------------------------------------------------
+  [BPTT] ceiling=0.150 (n=40) vs chance=0.250 -> informative=False  oracle=1.000
+  [CTRL] unigram-cache = 0.275
+  [hash    /structured] K=0.90 depth= 40  decode=0.300  mouth_off=0.375  shuffle=0.250  d0=0.300  n_cue=40
+  [hash    /reservoir ] K=0.30 depth= 40  decode=0.275  mouth_off=0.375  shuffle=0.275  d0=0.300  n_cue=40
+  [m1      /structured] K=0.30 depth= 40  decode=0.275  mouth_off=0.175  shuffle=0.275  d0=0.275  n_cue=40
+  [m1      /reservoir ] K=0.90 depth= 40  decode=0.275  mouth_off=0.175  shuffle=0.250  d0=0.275  n_cue=40
+  [learned /structured] K=3.00 depth= 40  decode=0.250  mouth_off=0.300  shuffle=0.275  d0=0.225  n_cue=40
+  [learned /reservoir ] K=1.50 depth= 40  decode=0.350  mouth_off=0.275  shuffle=0.250  d0=0.375  n_cue=40
+
+====================================================================================================
+RAW AGGREGATE TABLE (seed-mean over seeds=[0, 1, 2], +/- sample std across seeds)
+====================================================================================================
+ear      medium             decode    mouth_off    shuffle       d0   n_cue
+hash     structured  0.242+/-0.052        0.292      0.267    0.250    40.0
+hash     reservoir   0.308+/-0.128        0.300      0.242    0.350    40.0
+m1       structured  0.250+/-0.066        0.225      0.250    0.250    40.0
+m1       reservoir   0.250+/-0.066        0.300      0.225    0.250    40.0
+learned  structured  0.275+/-0.025        0.233      0.258    0.275    40.0
+learned  reservoir   0.275+/-0.075        0.275      0.242    0.300    40.0
+
+unigram-cache (mean over seeds) = 0.225  (per-seed: [0.225, 0.175, 0.275])
+bptt-ceiling  (mean over seeds) = 0.233  vs chance=0.250  informative-per-seed=[False, False, False]  ALL-informative=False
+oracle (mean over seeds) = 1.000
+
+Selected (K_int, depth) per (ear,medium,seed):
+  hash    /structured seed=0: K_int=3.00 depth=120
+  hash    /structured seed=1: K_int=3.00 depth=40
+  hash    /structured seed=2: K_int=0.90 depth=40
+  hash    /reservoir  seed=0: K_int=0.30 depth=40
+  hash    /reservoir  seed=1: K_int=0.30 depth=60
+  hash    /reservoir  seed=2: K_int=0.30 depth=40
+  m1      /structured seed=0: K_int=0.30 depth=40
+  m1      /structured seed=1: K_int=0.30 depth=40
+  m1      /structured seed=2: K_int=0.30 depth=40
+  m1      /reservoir  seed=0: K_int=0.90 depth=40
+  m1      /reservoir  seed=1: K_int=0.30 depth=40
+  m1      /reservoir  seed=2: K_int=0.90 depth=40
+  learned /structured seed=0: K_int=3.00 depth=40
+  learned /structured seed=1: K_int=0.90 depth=40
+  learned /structured seed=2: K_int=3.00 depth=40
+  learned /reservoir  seed=0: K_int=0.30 depth=40
+  learned /reservoir  seed=1: K_int=0.30 depth=40
+  learned /reservoir  seed=2: K_int=1.50 depth=40
+
+[RUNTIME] verdict grid total = 410.7s (6.8 min)
+====================================================================================================
+VERDICT RAW NUMBERS COMPLETE -- no frozen token declared here (orchestrator adjudicates spec S4 from ear_mouth_training_results.json).
+====================================================================================================
+
+[WRITE] /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/ep_kuramoto/ear_mouth_training_results.json

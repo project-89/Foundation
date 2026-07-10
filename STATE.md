@@ -149,6 +149,30 @@ Different functions live in different phases: retention@critical-window (renorma
 cold, separation@ordered, computation@task-dependent-weak, binding-lift@intermediate. The one-operating-point
 doctrine is dead; the multi-phase map replaces it. Full audit: docs/ADVERSARIAL_AUDIT_2026-07-09.md.
 
+## POST-WAVE-1 (2026-07-10): READOUT + OVERLAY frontier
+
+- **EAR/MOUTH TRAINING — the LAW TRAINS THE COUPLINGS (gradient), verdict VEHICLE-INFEASIBLE (readout untested).**
+  Rig `ear_mouth_training.py` (gate-commit 29fb73f; prereg + spec committed): first all-stages-fixed pipeline
+  (learned soft-Zeeman ear → deep settle → learned-linear [cos,sin,r] mouth, EP-trained by two-settle contrast).
+  **CONFIRMED (build+Opus-referee, gradient level):** mouth gradcheck EXACT (cos 1.0, 7e-12); ear gradcheck
+  APPROXIMATE (cos ~0.88 @ training depth, stable sign flip = ∂_hE=−cos vs ∂_hu=+cos convention, not fudge);
+  expected_loss descends 0.5015→0.4354. **The certified EP law genuinely trains BOTH ear and mouth couplings —
+  first time.** **VERDICT (frozen, outcome c): VEHICLE-INFEASIBLE** — BPTT informativeness ceiling 0.233 <
+  chance 0.250 all 3 seeds; every cell at chance (decode 0.24–0.31, unigram 0.225); MOUTH/EAR/DEPTH all VOID.
+  The rolling_ep grammar at A=4/n=40-CUE is unlearnable even by backprop → cannot distinguish mouth-fail from
+  task-too-hard. CONVERGES with prior ROLLING-EP VEHICLE-INFEASIBLE-AT-TOY-SCALE (043ad39): same vehicle, same
+  wall, twice. ⚠ SCOPE: does NOT test the readout; the gradient-level "law trains it" STANDS independently.
+  NEXT: a LEARNABLE-vehicle prereg (A=2 chance-0.5, or n≫40, or a task the BPTT reference clears ≥chance+0.35)
+  fired FRESH — do not re-run this config and call it a mouth verdict.
+- **OVERLAY LEARNING LAW = NAMED OPEN PROBLEM** (docs/OVERLAY_LEARNING_LAW_2026-07-10.md, bbf3f38). K_succ is
+  antisymmetric/out-of-energy → structurally OUTSIDE certified EP (no kernel rule possible; §5). Four brain
+  mechanisms converge on ONE candidate: K_succ = reward-free successor representation over π₀ basins, three-
+  factor (eligibility×modulator), offline A9′ replay, directed sign from phase-order (STDP-asym). Convergence
+  on FORM real (all clear the adjoint trap by construction); EFFICACY unestablished (all 4 skeptics downgrade on
+  the same π₀/multi-hop/chaos/criticality point = where the 8/8 prior expects null). Falsifiable rig specced
+  (§4: 4 nulls, trajectory-consistency ruler, adjoint+criticality gates). ⚠ constraint-2 engine-K_succ-deaf =
+  HYPOTHESIS pending force-kernel read (gradient vs direct-asymmetric).
+
 ## STANDING ENGINEERING DEFECTS (verified on disk)
 
 1. **The engine's ω-drive: RE-SCOPED 2026-07-10 by CHANNELS-EQUIVALENT.** `organism.rs:272` injects drive as

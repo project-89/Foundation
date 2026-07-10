@@ -604,6 +604,32 @@ def select_k_and_depth(sub_factory, ear, gram, train_stream, select_stream, sele
     return best, grid_scores
 
 
+def select_k_and_depth_medium(sub_factory, ear, gram, train_stream, select_stream, select_cue_feat, cfg,
+                              k_grid, depth_candidates, seed, medium_kind):
+    """Medium-aware twin of select_k_and_depth, needed for the VERDICT grid (prereg S2.6: 'MEDIUM K ...
+    selected via the SAME inner/outer discipline as S5', applied to the structured/random-reservoir
+    diagnostic axis -- smoke's [SELECT] demo only ever exercised the selection MECHANISM at the "random"
+    proxy substrate on the learned ear; the frozen VERDICT grid needs K/depth selected on each medium arm's
+    OWN coupling shape, spec S6.1 '3 ear x 4 K x 4 depth x 2 medium x seed' cells).  IDENTICAL selection
+    logic to select_k_and_depth (argmax held-out SELECT-stream decode accuracy over the (K,depth) grid,
+    same first-strictly-greater-wins tie-break = lower K index then lower depth); the ONLY change is
+    sub.K_medium(medium_kind, K_int, seed=seed) in place of the hardcoded "random" proxy."""
+    best = None
+    grid_scores = {}
+    for ki, K_int in enumerate(k_grid):
+        sub = sub_factory()
+        K = sub.K_medium(medium_kind, K_int, seed=seed)
+        ear_c, mouth_w, _ = train_ear_mouth(sub, K, ear, gram, train_stream, cfg, seed,
+                                            train_ear=isinstance(ear, EarLearned))
+        curve, _ = score_multidepth(sub, K, ear_c, gram, select_stream, select_cue_feat, mouth_w,
+                                    tuple(depth_candidates), seed + 31)
+        for d in depth_candidates:
+            grid_scores[(ki, d)] = curve[d]
+            if best is None or curve[d] > grid_scores.get(best, -1):
+                best = (ki, d)
+    return best, grid_scores
+
+
 # =====================================================================================================
 # GATE -- refuse the verdict until the prereg is git-committed clean (w2_intervention.py:531-547 idiom)
 # =====================================================================================================
@@ -951,12 +977,257 @@ def smoke():
 # VERDICT (GATED, HELD -- not fired by the build agent)
 # =====================================================================================================
 def run_verdict():
+    """The frozen nested-selection grid (prereg S5/S6.1): 3 ear x 2 medium x seeds, each cell selecting
+    (K_int, depth) on a disjoint SELECT stream (select_k_and_depth_medium), training at the selected cell
+    on TRAIN, scoring the full depth curve + mouth-off + shuffle@selected-depth on a disjoint HELD-OUT
+    stream.  RAW NUMBERS ONLY -- no MOUTH-TRAINS/EAR-LEARNS/DEPTH-HELPS/VOID token is decided here; that is
+    the orchestrator's adjudication over ear_mouth_training_results.json.  Checkpoint/resume-safe (writes
+    ear_mouth_training_results_partial.json after every completed cell)."""
     ok, why = prereg_committed()
     if not ok:
         sys.exit(f"VERDICT RUN GATED: {why}")
-    sys.exit("VERDICT RUN HELD: the full nested-selection grid (spec S6.1) is not yet implemented for "
-             "--run scale in this build; the build agent's charter is machinery+smoke only. See "
-             "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md S5 for the grid this verdict must sweep.")
+
+    t0 = time.time()
+    cfg = make_config("verdict")
+    seeds_full = list(cfg["seeds"])
+    ear_kinds = ("hash", "m1", "learned")
+    medium_kinds = ("structured", "reservoir")
+    depths_full = tuple(cfg["depths"])
+    k_grid_full = tuple(float(k) for k in cfg["k_grid"])
+    depth_cand_full = tuple(cfg["depth_candidates"])
+    n_cells_full = len(ear_kinds) * len(medium_kinds) * len(seeds_full)
+
+    print("=" * 100)
+    print("EAR+MOUTH TRAINING RIG [VERDICT] -- frozen nested-selection grid (spec S5/S6.1)")
+    print(f"  ears={ear_kinds}  media={medium_kinds}  seeds={seeds_full}  "
+          f"K_INT_GRID={list(k_grid_full)}  depth_candidates={list(depth_cand_full)}  "
+          f"({n_cells_full} EP-training cells at frozen VERDICT sizing)")
+    print("=" * 100)
+
+    partial_path = os.path.join(_HERE, "ear_mouth_training_results_partial.json")
+    cells = {}
+    if os.path.exists(partial_path):
+        with open(partial_path) as f:
+            cells = json.load(f)
+        print(f"[RESUME] loaded {len(cells)} completed checkpoint entries from "
+              f"{os.path.basename(partial_path)}")
+
+    def checkpoint():
+        with open(partial_path, "w") as f:
+            json.dump(cells, f)
+
+    def run_one_cell(seed, ear_kind, med_kind, gram, tr_tok, sel_tok, sel_cfeat, ho_tok, ho_cfeat,
+                     k_grid, depth_candidates):
+        def sub_factory():
+            return FreeSubstrate(cfg["N_E"], cfg["N_R"], cfg["N_H"], seed=seed)
+        ear_sel = make_ear(ear_kind, gram, cfg["N_E"], seed=seed, h0=cfg["h0"])
+        best_cell, grid_scores = select_k_and_depth_medium(sub_factory, ear_sel, gram, tr_tok, sel_tok,
+                                                            sel_cfeat, cfg, k_grid, depth_candidates,
+                                                            seed, med_kind)
+        ki, d_sel = best_cell
+        K_int_sel = float(k_grid[ki])
+        sub = sub_factory()
+        K = sub.K_medium(med_kind, K_int_sel, seed=seed)
+        ear_train = make_ear(ear_kind, gram, cfg["N_E"], seed=seed, h0=cfg["h0"])
+        ear_trained, mouth_w, mouth_init = train_ear_mouth(sub, K, ear_train, gram, tr_tok, cfg, seed,
+                                                           train_ear=(ear_kind == "learned"))
+        curve, n_cue = score_multidepth(sub, K, ear_trained, gram, ho_tok, ho_cfeat, mouth_w,
+                                        depths_full, seed)
+        curve_off, _ = score_multidepth(sub, K, ear_trained, gram, ho_tok, ho_cfeat, mouth_init,
+                                        depths_full, seed)
+        curve_shuf, _ = score_multidepth(sub, K, ear_trained, gram, ho_tok, ho_cfeat, mouth_w,
+                                        (d_sel,), seed, shuffle_sites=True)
+        return {"decode_at_d_read": curve[d_sel], "mouth_off_at_d_read": curve_off[d_sel],
+                "shuffle_at_d_read": curve_shuf[d_sel], "d0": curve[0],
+                "curve": {str(d): curve[d] for d in depths_full},
+                "curve_mouth_off": {str(d): curve_off[d] for d in depths_full},
+                "selected_K_int": K_int_sel, "selected_depth": int(d_sel), "n_cue": int(n_cue),
+                "select_grid": {f"K={k_grid[gi]}_d={dd}": float(sc)
+                               for (gi, dd), sc in grid_scores.items()}}
+
+    # ---- DISCIPLINE (1): time ONE real cell (worst-case ear, real verdict sizing) first, project the
+    # FULL grid conservatively (uniform-cost UPPER BOUND from the most expensive arm -- "learned" runs 3x
+    # the settle calls per step of "hash"/"m1" since it also nudges the ear), reduce symmetrically +
+    # disclose (never silently truncate) if the projection exceeds ~90 min. ----
+    pilot_seed = seeds_full[0]
+    gram_p = rep.Grammar(A=cfg["A"], D=cfg["D"], gap=cfg["gap"])
+    tr_p, _, _ = gram_p.make_stream(cfg["train_blocks"], seed=1000 + pilot_seed)
+    sel_p, _, selc_p = gram_p.make_stream(cfg["select_blocks"], seed=3000 + pilot_seed)
+    ho_p, _, hoc_p = gram_p.make_stream(cfg["ho_blocks"], seed=5000 + pilot_seed)
+    tpilot = time.time()
+    pilot_cell = run_one_cell(pilot_seed, "learned", "structured", gram_p, tr_p, sel_p, selc_p, ho_p,
+                              hoc_p, k_grid_full, depth_cand_full)
+    pilot_seconds = time.time() - tpilot
+    projected_min_full = pilot_seconds * n_cells_full / 60.0
+    print(f"\n[TIMING] pilot cell (seed={pilot_seed} ear=learned medium=structured -- worst-case ear, "
+          f"FULL grid K={list(k_grid_full)} x depth={list(depth_cand_full)}) = {pilot_seconds:.1f}s")
+    print(f"[TIMING] projection = pilot_seconds x {n_cells_full} cells (uniform-cost UPPER BOUND; "
+          f"'learned' is the most expensive of the 3 ear arms) = {projected_min_full:.1f} min")
+
+    k_grid, depth_candidates, seeds = k_grid_full, depth_cand_full, seeds_full
+    reduction = {"applied": False, "projected_before_min": round(projected_min_full, 1)}
+    if projected_min_full > 90.0:
+        applied = []
+        depth_candidates = (depth_cand_full[0], depth_cand_full[-1])
+        applied.append(f"depth_candidates {list(depth_cand_full)} -> {list(depth_candidates)}")
+        proj = pilot_seconds * (len(depth_candidates) / len(depth_cand_full)) * n_cells_full / 60.0
+        if proj > 90.0:
+            seeds = seeds_full[:2]
+            applied.append(f"seeds {seeds_full} -> {seeds}")
+            proj = proj * (len(seeds) / len(seeds_full))
+        reduction = {"applied": True, "reasons": applied,
+                     "projected_before_min": round(projected_min_full, 1),
+                     "projected_after_min": round(proj, 1)}
+        print(f"[TIMING] REDUCTION APPLIED (disclosed, symmetric across every arm -- NOT a silent "
+              f"truncation): {applied}")
+        print(f"[TIMING] projected {projected_min_full:.1f} min -> {proj:.1f} min")
+    else:
+        key0 = f"{pilot_seed}|learned|structured"
+        if key0 not in cells:
+            cells[key0] = pilot_cell
+            checkpoint()
+        print("[TIMING] within the ~90 min budget -- FULL frozen grid used, no reduction.")
+
+    print(f"\n[GRID] final grid: K_INT_GRID={list(k_grid)}  depth_candidates={list(depth_candidates)}  "
+          f"seeds={seeds}")
+
+    per_seed = {}
+    for seed in seeds:
+        print(f"\n{'-' * 100}\n[SEED {seed}]\n{'-' * 100}")
+        gram = rep.Grammar(A=cfg["A"], D=cfg["D"], gap=cfg["gap"])
+        tr_tok, tr_cpos, tr_cfeat = gram.make_stream(cfg["train_blocks"], seed=1000 + seed)
+        sel_tok, sel_cpos, sel_cfeat = gram.make_stream(cfg["select_blocks"], seed=3000 + seed)
+        ho_tok, ho_cpos, ho_cfeat = gram.make_stream(cfg["ho_blocks"], seed=5000 + seed)
+        chance = 1.0 / gram.A
+        oracle = rep.oracle_score_from_state(gram, tr_tok, tr_cpos, tr_cfeat, use_true_subject=True)
+
+        bkey = f"bptt|{seed}"
+        if bkey not in cells:
+            bptt_acc, bptt_tot = bptt_ceiling(gram, seed, n_s=cfg["N_E"], n_r=cfg["N_R"], n_h=cfg["N_H"],
+                                              settle_iter=cfg["settle_iter"], bptt_epochs=10, bptt_lr=0.03,
+                                              train_blocks=cfg["train_blocks"], ho_blocks=cfg["ho_blocks"])
+            cells[bkey] = {"acc": bptt_acc, "n": bptt_tot}
+            checkpoint()
+        bptt_acc, bptt_tot = cells[bkey]["acc"], cells[bkey]["n"]
+        informative = bool((bptt_acc - chance) >= 0.35)
+        print(f"  [BPTT] ceiling={bptt_acc:.3f} (n={bptt_tot}) vs chance={chance:.3f} "
+              f"-> informative={informative}  oracle={oracle:.3f}")
+
+        ukey = f"unigram|{seed}"
+        if ukey not in cells:
+            cells[ukey] = unigram_cache_baseline(gram, tr_tok, tr_cfeat, ho_cfeat)
+            checkpoint()
+        unigram_acc = cells[ukey]
+        print(f"  [CTRL] unigram-cache = {unigram_acc:.3f}")
+
+        seed_cells = {}
+        for ear_kind in ear_kinds:
+            for med_kind in medium_kinds:
+                key = f"{seed}|{ear_kind}|{med_kind}"
+                if key not in cells:
+                    tcell = time.time()
+                    cell = run_one_cell(seed, ear_kind, med_kind, gram, tr_tok, sel_tok, sel_cfeat,
+                                        ho_tok, ho_cfeat, k_grid, depth_candidates)
+                    cell["cell_seconds"] = round(time.time() - tcell, 1)
+                    cells[key] = cell
+                    checkpoint()
+                cell = cells[key]
+                seed_cells[f"{ear_kind}|{med_kind}"] = cell
+                print(f"  [{ear_kind:8s}/{med_kind:10s}] K={cell['selected_K_int']:.2f} "
+                      f"depth={cell['selected_depth']:3d}  decode={cell['decode_at_d_read']:.3f}  "
+                      f"mouth_off={cell['mouth_off_at_d_read']:.3f}  "
+                      f"shuffle={cell['shuffle_at_d_read']:.3f}  d0={cell['d0']:.3f}  "
+                      f"n_cue={cell['n_cue']}")
+
+        per_seed[seed] = {"chance": chance, "oracle": oracle,
+                          "bptt_ceiling": {"acc": bptt_acc, "n": bptt_tot}, "informative": informative,
+                          "unigram": unigram_acc, "cells": seed_cells}
+
+    # ---- AGGREGATE across seeds, per (ear, medium) cell (raw numbers -- mean + per-seed list + seed
+    # std-spread "quantum"; NO adjudication) ----
+    aggregate = {}
+    for ear_kind in ear_kinds:
+        for med_kind in medium_kinds:
+            ck = f"{ear_kind}|{med_kind}"
+            dec = [per_seed[s]["cells"][ck]["decode_at_d_read"] for s in seeds]
+            moff = [per_seed[s]["cells"][ck]["mouth_off_at_d_read"] for s in seeds]
+            shuf = [per_seed[s]["cells"][ck]["shuffle_at_d_read"] for s in seeds]
+            d0s = [per_seed[s]["cells"][ck]["d0"] for s in seeds]
+            ncue = [per_seed[s]["cells"][ck]["n_cue"] for s in seeds]
+            sel = [{"seed": s, "K_int": per_seed[s]["cells"][ck]["selected_K_int"],
+                    "depth": per_seed[s]["cells"][ck]["selected_depth"]} for s in seeds]
+            aggregate[ck] = {
+                "decode_mean": float(np.mean(dec)), "decode_seeds": dec,
+                "mouth_off_mean": float(np.mean(moff)), "mouth_off_seeds": moff,
+                "shuffle_mean": float(np.mean(shuf)), "shuffle_seeds": shuf,
+                "d0_mean": float(np.mean(d0s)), "d0_seeds": d0s,
+                "quantum_decode_std": float(np.std(dec, ddof=1)) if len(dec) > 1 else 0.0,
+                "n_cue_mean": float(np.mean(ncue)), "selected_cells": sel,
+            }
+
+    unigram_all = [per_seed[s]["unigram"] for s in seeds]
+    bptt_all = [per_seed[s]["bptt_ceiling"]["acc"] for s in seeds]
+    oracle_all = [per_seed[s]["oracle"] for s in seeds]
+    informative_all = [per_seed[s]["informative"] for s in seeds]
+    chance = per_seed[seeds[0]]["chance"]
+
+    runtime = time.time() - t0
+    out = {
+        "mode": "verdict",
+        "config": {k: (list(v) if isinstance(v, tuple) else v) for k, v in cfg.items()},
+        "grid_used": {"k_grid": list(k_grid), "depth_candidates": list(depth_candidates),
+                      "seeds": list(seeds), "ear_kinds": list(ear_kinds),
+                      "medium_kinds": list(medium_kinds)},
+        "reduction": reduction,
+        "pilot": {"ear": "learned", "medium": "structured", "seed": pilot_seed,
+                  "seconds": round(pilot_seconds, 1), "n_cells_full_frozen_grid": n_cells_full},
+        "chance": chance,
+        "oracle_mean": float(np.mean(oracle_all)), "oracle_seeds": oracle_all,
+        "bptt_ceiling_mean": float(np.mean(bptt_all)), "bptt_ceiling_seeds": bptt_all,
+        "informative_per_seed": informative_all,
+        "informative_all_seeds": bool(all(informative_all)),
+        "unigram_mean": float(np.mean(unigram_all)), "unigram_seeds": unigram_all,
+        "per_seed": per_seed,
+        "aggregate": aggregate,
+        "runtime_seconds": round(runtime, 1),
+    }
+
+    # ---- SUMMARY TABLE -- raw numbers only; no MOUTH/EAR/DEPTH adjudication happens in this rig's --run
+    # path.  The orchestrator adjudicates the spec S4 frozen tokens from this JSON. ----
+    print("\n" + "=" * 100)
+    print(f"RAW AGGREGATE TABLE (seed-mean over seeds={seeds}, +/- sample std across seeds)")
+    print("=" * 100)
+    print(f"{'ear':8s} {'medium':10s} {'decode':>14s} {'mouth_off':>12s} {'shuffle':>10s} "
+          f"{'d0':>8s} {'n_cue':>7s}")
+    for ear_kind in ear_kinds:
+        for med_kind in medium_kinds:
+            a = aggregate[f"{ear_kind}|{med_kind}"]
+            dec_str = f"{a['decode_mean']:.3f}+/-{a['quantum_decode_std']:.3f}"
+            print(f"{ear_kind:8s} {med_kind:10s} {dec_str:>14s} {a['mouth_off_mean']:12.3f} "
+                  f"{a['shuffle_mean']:10.3f} {a['d0_mean']:8.3f} {a['n_cue_mean']:7.1f}")
+    print(f"\nunigram-cache (mean over seeds) = {out['unigram_mean']:.3f}  (per-seed: {unigram_all})")
+    print(f"bptt-ceiling  (mean over seeds) = {out['bptt_ceiling_mean']:.3f}  vs chance={chance:.3f}  "
+          f"informative-per-seed={informative_all}  ALL-informative={out['informative_all_seeds']}")
+    print(f"oracle (mean over seeds) = {out['oracle_mean']:.3f}")
+    print("\nSelected (K_int, depth) per (ear,medium,seed):")
+    for ear_kind in ear_kinds:
+        for med_kind in medium_kinds:
+            for s in aggregate[f"{ear_kind}|{med_kind}"]["selected_cells"]:
+                print(f"  {ear_kind:8s}/{med_kind:10s} seed={s['seed']}: K_int={s['K_int']:.2f} "
+                      f"depth={s['depth']}")
+    print(f"\n[RUNTIME] verdict grid total = {runtime:.1f}s ({runtime / 60.0:.1f} min)")
+    if reduction["applied"]:
+        print(f"[DISCLOSED REDUCTION] {reduction['reasons']}")
+    print("=" * 100)
+    print("VERDICT RAW NUMBERS COMPLETE -- no frozen token declared here (orchestrator adjudicates "
+          "spec S4 from ear_mouth_training_results.json).")
+    print("=" * 100)
+
+    out_path = os.path.join(_HERE, "ear_mouth_training_results.json")
+    with open(out_path, "w") as f:
+        json.dump(out, f, indent=2, default=float)
+    print(f"\n[WRITE] {out_path}")
+    return out
 
 
 def main():
