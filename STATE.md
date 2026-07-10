@@ -188,10 +188,13 @@ doctrine is dead; the multi-phase map replaces it. Full audit: docs/ADVERSARIAL_
    has ZERO call sites — every force loop and Metal edge-weight build reads `k_total(e)` (excludes K_succ);
    `k_succ_bias` parsed/logged/tested, never consumed. Every historical `--k-succ` run trained a telemetry-
    only buffer; **any Mechanism-A efficacy claim from such runs is VOID** (the arm was a no-op). B_succ
-   (logit channel) is separately wired and unaffected. Fix in flight this session (parent tree): settle-only
-   directed edge-weight term, `k_total` consumers untouched, disabled = bit-identical. NB the wired settle is
-   NON-GRADIENT wherever K_succ is asymmetric — the overlay slot by design; EP bookkeeping must treat those
-   bonds as out-of-energy.
+   (logit channel) is separately wired and unaffected. **Fix LANDED same session** (parent tree fields.rs+
+   parallel.rs, uncommitted pending triage): K_succ → `k_eff_cache` fold in step() phase 1 (per-half-edge,
+   settle-only; k_total consumers verified succ-free); opus FATAL-capable referee PASS-WITH-PUNCHES (4 MINOR,
+   all folded); fold-disabled = bit-identical (3-arm test); 446/446 engine tests. Referee bonus: EP window
+   hard-asserts K_succ-off (mutually exclusive fail-loud) + config-time warnings added both directions. NB the
+   wired settle is NON-GRADIENT wherever K_succ is asymmetric — the overlay slot by design; EP bookkeeping
+   treats those bonds as out-of-energy.
 
 ## NEXT ACTIONS (re-ranked post-wave-1)
 
