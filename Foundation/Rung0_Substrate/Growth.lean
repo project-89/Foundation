@@ -35,9 +35,11 @@ THE THREE LEGS, tiered honestly (all PROVEN-KERNEL here unless flagged):
           EXACTLY (the decoupled node contributes nothing). Removal does not change the landscape.
         • `kuramoto_prune_free` — the energy is INVARIANT under the pruned coordinate (a decoupled node
           is its own component / a free direction): configs agreeing off the last node have equal energy.
-        • `kuramoto_prune_grad_free` — the full gradient has ZERO component along the decoupled node's
-          coordinate at every φ: the dynamics never move it, and its removal leaves the critical set of
-          the remainder intact.
+        • (remark — NOT a kernel node; E6 erratum applied 2026-07-09: an earlier header cited a phantom
+          decl `kuramoto_prune_grad_free` here — no such theorem exists in this file or the registry.)
+          The gradient statement — zero component along the decoupled coordinate, critical set of the
+          remainder intact — is the differentiated consequence of `kuramoto_prune_free`; it is UNPROVEN
+          as a kernel node and must not be cited as one.
       HONEST SCOPE: this is the EXACT 0-coupling statement (the cleanest form the task names). The
       O(ε) near-decoupled version (weights < ε ⟹ energy differs by O(ε), critical set preserved as
       ε→0) is the natural continuity extension and is stated CONDITIONAL in the doc (not proved here).

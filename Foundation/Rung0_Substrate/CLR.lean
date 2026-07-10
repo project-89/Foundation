@@ -10,7 +10,14 @@ rests on the kernel-certified Bessel-ratio identity `d/dK log I₀ = R₀` (`Bes
 
 HONEST SCOPE: this proves the bulk channel is a gradient flow (the one channel with a proven
 Lyapunov/gradient structure). It does NOT make the BKT point `K_BKT=2/π` a dynamical output — that
-value is IMPORTED, and the bulk flow provably *repels* from it (N-CLR-REPEL, the `R₀′` follow-on).
+value is IMPORTED. The oft-quoted "repulsion" from 2/π (N-CLR-REPEL) is a NUMERIC CERT, not a kernel
+theorem, and it is the c=1 SLICE only (`certs/clr_repulsion/repel_cert.py` hardcodes c=1 at r*=6.92;
+scoped 2026-07-09 audit). The drift η[c·R₀(K)−2K/r] is alignment-dependent: at r*=6.92 the fixed
+point sits EXACTLY at 2/π when c = c* = 2K_BKT/(r·R₀(K_BKT)) ≈ 0.6068 (stable there); c below
+≈ 0.578 (the (r/2)·c > 2 existence boundary) collapses toward 0; c in (0.578, c*) pins at a stable
+point just below 2/π; c above c* is repelled to ordered wells (K* ≈ 2.72 at c=1). "The bulk flow
+provably repels from 2/π" is therefore a one-slice statement — do not read it flow-wide. See
+`certs/clr_repulsion/repel_cert_cr_sweep.py` for the (c,r)-resolved map.
 The Fiedler/structural channel (`Σ S_ij = 0`) and the score-identity SGD form (LT-21) are separate
 nodes; do not conflate the gradient-flow label with the score-identity proof.
 -/
