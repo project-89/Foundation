@@ -1,0 +1,239 @@
+{
+  "mode": "smoke",
+  "config": {
+    "A": 2,
+    "D": 3,
+    "gap": 1,
+    "N_E": 4,
+    "N_R": 4,
+    "N_H": 8,
+    "h0": 1.0,
+    "beta": 1.0,
+    "settle_iter": 10,
+    "epochs": 25,
+    "lr_mouth": 0.6,
+    "lr_ear": 0.5,
+    "l2": 0.001,
+    "train_blocks": 20,
+    "select_blocks": 12,
+    "ho_blocks": 16,
+    "precert_blocks": 300,
+    "depths": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "d_read": 20,
+    "k_grid": [
+      0.3,
+      0.9
+    ],
+    "depth_candidates": [
+      5,
+      10,
+      15
+    ],
+    "seed": 0
+  },
+  "grammar": {
+    "V": 8,
+    "delta": 2,
+    "oracle": 1.0,
+    "chance": 0.5
+  },
+  "precert": {
+    "positive": 1.0,
+    "negative": 0.48,
+    "baseline": 0.5,
+    "positive_ok": true,
+    "negative_ok": true,
+    "pass": true
+  },
+  "canon": {
+    "TAU_PLM": 0.30320246,
+    "K_BKT": 0.6366197723675814,
+    "K_INT_GRID": [
+      0.3,
+      0.9,
+      1.5,
+      3.0
+    ],
+    "RHO_GRID": [
+      1.2,
+      3.6,
+      6.0,
+      12.0
+    ]
+  },
+  "bptt_ceiling": {
+    "acc": 0.375,
+    "n": 16,
+    "informative": false
+  },
+  "ear_results": {
+    "hash": {
+      "curve": {
+        "0": 0.375,
+        "5": 0.375,
+        "10": 0.375,
+        "15": 0.375,
+        "20": 0.375
+      },
+      "curve_mouth_off": {
+        "0": 0.375,
+        "5": 0.375,
+        "10": 0.375,
+        "15": 0.375,
+        "20": 0.375
+      },
+      "shuffle_at_d_read": 0.375,
+      "n_cue": 16,
+      "ear_dof": 0
+    },
+    "m1": {
+      "curve": {
+        "0": 0.375,
+        "5": 0.375,
+        "10": 0.375,
+        "15": 0.375,
+        "20": 0.375
+      },
+      "curve_mouth_off": {
+        "0": 0.375,
+        "5": 0.375,
+        "10": 0.375,
+        "15": 0.375,
+        "20": 0.375
+      },
+      "shuffle_at_d_read": 0.4375,
+      "n_cue": 16,
+      "ear_dof": 0
+    },
+    "learned": {
+      "curve": {
+        "0": 0.3125,
+        "5": 0.3125,
+        "10": 0.3125,
+        "15": 0.3125,
+        "20": 0.25
+      },
+      "curve_mouth_off": {
+        "0": 0.375,
+        "5": 0.375,
+        "10": 0.375,
+        "15": 0.375,
+        "20": 0.375
+      },
+      "shuffle_at_d_read": 0.25,
+      "n_cue": 16,
+      "ear_dof": 64
+    }
+  },
+  "unigram_cache": 0.375,
+  "degenerate_untrained": 0.375,
+  "overfit_check": {
+    "trained_train_decode": 0.55,
+    "mouth_off_train_decode": 0.55,
+    "unigram_train_decode": 0.55,
+    "mouth_weight_l1_change": 3.3669051588822434
+  },
+  "gradcheck_mouth": {
+    "fd_residual": 7.019926306917057e-12,
+    "cos_sim": 1.0,
+    "null_grad_max": 9.54819609000005e-18,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "gradcheck_ear": {
+    "dh_ep_literal": [
+      0.0003178738871650322,
+      -5.856619912865402e-05,
+      1.636140376136408e-05,
+      -0.001281986053156603
+    ],
+    "dphi_ep_literal": [
+      -0.0022008898440699916,
+      -1.2186280366012692e-05,
+      1.760523590881143e-06,
+      -0.001939525836208963
+    ],
+    "dh_fd": [
+      -0.0004382045800777057,
+      -0.00016902186097400573,
+      -6.719735001214922e-05,
+      0.0021022301981754588
+    ],
+    "dphi_fd": [
+      0.0021304861791526797,
+      -6.204275332932774e-05,
+      -7.4335358146715436e-06,
+      0.0008819568141249512
+    ],
+    "cos_sim_literal_formula": -0.9081052980935626,
+    "cos_sim_sign_calibrated": 0.9081052980935626,
+    "sign_flip_disclosed": true
+  },
+  "select_grid": {
+    "K=0.3_d=5": 0.5833333333333334,
+    "K=0.3_d=10": 0.5833333333333334,
+    "K=0.3_d=15": 0.5833333333333334,
+    "K=0.9_d=5": 0.4166666666666667,
+    "K=0.9_d=10": 0.4166666666666667,
+    "K=0.9_d=15": 0.4166666666666667
+  },
+  "select_best": {
+    "K_int": 0.3,
+    "depth": 5
+  },
+  "medium_diagnostic": {
+    "structured": 0.5625,
+    "reservoir": 0.5625
+  },
+  "reachability": {
+    "pass": true,
+    "cases": {
+      "MOUTH-TRAINS": true,
+      "PARTIAL": true,
+      "MOUTH-INERT-AGAIN": true,
+      "MOUTH-VOID": true,
+      "EAR-LEARNS": true,
+      "EAR-NEUTRAL": true,
+      "DEPTH-HELPS": true,
+      "DEPTH-NEUTRAL": true
+    }
+  },
+  "adjudicate_demo": {
+    "best_ear": "hash",
+    "MOUTH": "VOID",
+    "mouth_checks": {
+      "reason": "bptt ceiling uninformative",
+      "bptt_ceil": 0.375,
+      "chance": 0.5
+    },
+    "EAR": "EAR-NEUTRAL",
+    "ear_checks": {
+      "learned": 0.25,
+      "hash": 0.375,
+      "m1": 0.375,
+      "best_frozen": 0.375,
+      "margin_ear": 0.1
+    },
+    "DEPTH": "DEPTH-NEUTRAL",
+    "depth_checks": {
+      "deep": 0.375,
+      "d0": 0.375,
+      "margin_depth": 0.15
+    }
+  },
+  "gate_status": {
+    "prereg_committed_clean": false,
+    "detail": "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md"
+  },
+  "determinism": true,
+  "smoke_pass": true,
+  "runtime_seconds": 12.2
+}
