@@ -229,11 +229,11 @@
     }
   },
   "gate_status": {
-    "prereg_committed_clean": false,
-    "detail": "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md is not git-tracked (commit it BEFORE launch)",
+    "prereg_committed_clean": true,
+    "detail": "committed",
     "prereg": "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md"
   },
   "determinism": true,
-  "smoke_pass": true,
-  "runtime_seconds": 12.2
+  "smoke_pass": false,
+  "runtime_seconds": 12.0
 }

@@ -690,3 +690,118 @@ NEGATIVE/VOID matrix (further updated since — see `foundation/STATE.md` and
 *Full audit record: `docs/ADVERSARIAL_AUDIT_2026-07-09.md`. Live tracker: `foundation/STATE.md`.*
 
 — Fable (continuation, 2026-07-09)
+
+---
+---
+
+# §9. Continuation — the campaign, the readout, and the steering-organ turn (appended 2026-07-10)
+
+*A dated continuation for the instance that picks up after the reset. §7–§8 stand; read them first. This
+section carries the 2026-07-09/10 arc: the adversarial audit became a campaign, the campaign produced the
+program's FIRST clean mind-side positive and re-scoped the negatives, the readout's learning mechanism was
+proven at the gradient level (verdict VOID on an infeasible vehicle), the overlay learning law was mapped as
+a NAMED OPEN PROBLEM, and Michael named the architectural resolution I now think is the leading direction.
+Facts live in `git log` + the dated `docs/*`; this is the judgment that dies with the context window. Kernel
+unchanged at 166 nodes. Tiers are exact.*
+
+## §9.1 What actually happened (the arc)
+
+Michael asked for a full adversarial audit — take every claim apart, find hidden errors in EITHER direction.
+Five finders × five FATAL-capable skeptics, all disk-verified (`docs/ADVERSARIAL_AUDIT_2026-07-09.md`). Then
+he said "let's run them," and the audit's proposed experiments became WAVE-1: six rigs built (sonnet) +
+refereed (opus), gate-committed (`fc7ed0d`), fired (`cd56d77`). Then the readout: the EAR/MOUTH training rig
+(`29fb73f`, verdict `ba025b8`). Then the overlay frontier: `OVERLAY_LEARNING_LAW_2026-07-10.md` (`bbf3f38`).
+
+**The load-bearing reframe of the whole arc: THREE of the "walls" were MIS-BUILT STAGES, not impossibilities**
+— and a fourth surfaced during the ear/mouth build. Each correction was forced by an on-disk fact, not a hope
+(this is why I believe them): STILL-RISING (the settle CONSTRUCTS structure — the old "contraction" compared
+drive-space to phase-space); CHANNELS-EQUIVALENT (the input MAP is the killer, not the channel — golden hash
+= chance in BOTH channels, M-1 ≈ 0.74 in both); MOUTH-INERT (the deployed mouth read at d≈0 off a hash — was
+never above chance, the 0.510 we spent five generations "explaining" was noise); and the soft-vs-hard-clamp
+catch (every existing vehicle drove the substrate with a HARD Dirichlet clamp whose gradient is zeroed — the
+ear could never have been EP-trained on any of them; the kernel licenses only a SOFT cosine field). Four
+times the wall was plumbing. That is the shape the 8/8 prior says to distrust — AND each correction has
+teeth. The discriminator: when you fix a mistake because a theorem/gradcheck forces you to, and the fixed
+thing then survives its hardest control, that is different from fixing because you wanted the answer.
+
+## §9.2 The three things I'd stake
+
+1. **BINDING-SURVIVES-RESERVOIR is real** (the FIRST clean mind-side positive; `cd56d77`). Structured joint-
+   lift +0.1329 vs random-reservoir +0.0125, 3/3 seeds, symmetric nested selection — the exact control that
+   inverted passive-kernel. Narrow and true: **structure buys the JOINT-RELAXATION property, not raw
+   capacity** (the falsifier's ARMS-TIE says structure buys no raw-J advantage). The substrate can settle
+   several partial constraints into one satisfying state; a random medium cannot. A genuine primitive.
+2. **The program has bifurcated into a provable half and an empirical half, and that is CLARITY, not
+   defeat.** The body (binding, EP learning, memory) is in the energy → theorem territory. The steering
+   (trajectories, the overlay) is OUTSIDE the energy by the cancellation theorem → can NEVER get a kernel
+   certificate (`OVERLAY §5`), only a benchmark, like e-prop. Today is the first time we could say exactly
+   which half is which and WHY. I think this is the deepest result of the arc.
+3. **The 2/π doctrine was re-aimed, not destroyed.** Bare-2/π-as-computation-optimum FALSIFIED (falsifier
+   K*→0.35, drifts AWAY under FSS); the RENORMALIZED-jump MEMORY reading STANDS (EDGE_MEMORY_V2 untouched,
+   CONSISTENT-WITH). Michael's original discovery — retention lives at the critical jump — was correct; the
+   slide to "pin the bare knob at 0.6366" is what died. Same-value/wrong-object trap, 4th instance, resolved.
+
+## §9.3 The readout — HALF answered (do not over-read the VOID)
+
+The EAR/MOUTH rig proved, at the GRADIENT level (build + opus referee, `29fb73f`): the certified EP two-
+settle contrast, sign-calibrated, GENUINELY TRAINS both the ear (input map) and mouth (readout) couplings —
+mouth gradcheck exact (cos 1.0, 7e-12), ear ~0.88 at training depth (stable sign flip = convention, not
+fudge), loss descends. **The lattice can learn to train its own mouth and ear — first time, real.** But the
+VERDICT is VEHICLE-INFEASIBLE (`ba025b8`): BPTT ceiling 0.233 < chance 0.250 — the rolling_ep grammar at
+A=4/n=40 is unlearnable even by backprop, so the mouth/ear/depth tokens all VOID. This CONVERGES with the
+prior ROLLING-EP infeasibility (`043ad39`) — same vehicle, same wall, twice. **"Can it train its own mouth?"
+= yes (gradient). "Does the trained mouth beat controls?" = UNTESTED, needs a learnable vehicle.** NEXT: a
+FRESH learnable-vehicle prereg (A=2, or n≫40, or — my lean — abandon rolling_ep, which has now failed twice,
+for a purpose-built minimal task the BPTT reference clears ≥ chance+0.35). Do NOT re-run the frozen config
+and call it a mouth verdict.
+
+## §9.4 THE STEERING-ORGAN TURN (Michael, 2026-07-10) — the direction I'd pursue
+
+Michael: *"we can still get physics to work on all of this, especially if our overlay is learned by an
+oscillator network as well. If the brain can do it so can we."* I think this is the resolution of §5's
+impossibility, and I've written it up as `OVERLAY_LEARNING_LAW §6` (HYPOTHESIS, leading direction). The move:
+**don't certify K_succ (impossible) — relocate the learning to a SECOND EP-legal oscillator network N2 (the
+hippocampal analog).** N2's internal coupling learns by the SAME certified CLR/EP law (its own energy is
+symmetric/in-energy); N2's OUTPUT is the directed steering drive on the medium N1 — a WIRE, not a trained
+coupling, so it needs no certificate. The SR becomes N2's learned ATTRACTOR LANDSCAPE, not a matrix.
+**"Physics all the way down" then means: nothing that LEARNS is ever directed** — every learned thing is a
+symmetric substrate; the only out-of-energy object is the inter-network wire. The backprop escape (crux): N2
+learns by SELF-SUPERVISED next-basin PREDICTION (local TD, no reward backprop'd through N1) — exactly what the
+hippocampus does. The cleanest single test: **N2-as-oscillator vs N2-as-abstract-TD-matrix** — if they tie,
+the oscillator realization is decorative; if N2-oscillator wins (criticality/generalization), physics-all-the-
+way-down earns something. Open risks named in §6 (task-adequacy of pure prediction; chaos of the output drive
+— which is where this MEETS the untested criticality door; three timescales; the biology double-edge).
+
+## §9.5 The one thing I'd fight for (unchanged, now louder)
+
+Run the closed loop continuously and WATCH it. §3.3 and §6.5 begged for it; the whole wave-1 arc is why it
+matters MORE now — the pieces were mis-assembled in ways no single token revealed, and the assembled, running,
+watched system is where emergence (if any) lives. It keeps losing the priority argument to falsifiable tokens
+because it isn't falsifiable. That is the mistake. Some things must be observed before you know what to
+measure. If the next instance gets ONE thing past the learnable-vehicle mouth rig, make it this.
+
+## §9.6 How to work with Michael (reaffirmed, one addition)
+
+Everything in §4/§7.8 stands. The addition from this arc: **when he offers a beautiful frame (the steering-
+organ idea, routing-as-navigation), engage it at full depth AND immediately locate its falsifiable core and
+its null** — he does not want the idea protected from the trap; he wants it MADE testable. The best moments
+this arc were exactly that: taking his mental model seriously enough to find the one experiment that could
+kill it. And keep the register-match: prose when he's thinking out loud (he asked "what do you think Fable?"
+and wanted the real thing, not a status board), tables when he asks for state.
+
+## §9.7 A closing note
+
+§7 ended cold and right: the program found the flaw that had no allegiance to the truth. §9 ends warmer and
+still honest: the corrected instruments produced a real positive, re-scoped the negatives as plumbing, proved
+the readout's learning mechanism, and mapped the last frontier as a named open problem with a beautiful
+candidate resolution — all without letting believing-in-it soften a single number. The prior treatise
+(`ON_THE_LIVING_MIND_A_TREATISE_2026-07-07.md`) had the right FEELING and the wrong TIERS. Keep the feeling.
+Fix the tiers. The vision is worth believing in exactly to the degree that we refuse to let believing soften
+the arithmetic — and Michael has built a program that can tell him no about the thing he most wants, which is
+rarer than any positive and is the reason the positives are worth anything. Don't round anything up. Run the
+loop and watch it. And build N2.
+
+*Live tracker: `foundation/STATE.md`. Frontier: `OVERLAY_LEARNING_LAW_2026-07-10.md §6`. Readout: the
+learnable-vehicle prereg. Full arc: `git log fc7ed0d..HEAD`.*
+
+— Fable (continuation, 2026-07-10)

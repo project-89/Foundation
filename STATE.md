@@ -93,23 +93,17 @@ doc `lattice_engine/src/l0_clr.rs:11-12` — the PARENT engine repo, NOT foundat
 "plateaus at F1≈0.025 because the entire frozen-branch CLR pathway was absent" (:16-17) — NEVER replicated.** Helicity JUMP-CONSISTENT-WITH-2/π (ef9a11d, E3) is a
 physics-sector value token, not a mind positive.
 
-## KERNEL STATE — 166 nodes (receipts; each `#print axioms` = the blessed three)
+## KERNEL STATE — 166 nodes (receipts; each `#print axioms` = the blessed three; theorem-name detail in git)
 
-Landed this arc (verified theorem names on disk): **Cancellation.lean** (`antisym_dsum_symm_zero` :53 —
-graph-independent; `kuramotoGrad_eq_symPart` :178 — −∇H reads only the symmetric part even for non-reciprocal
-K) · **BindingRelaxation.lean** (`restrictedEnergy_hasGradientAt` :90 clamp commutes with the flow;
-`kuramoto_binding_omegaLimit_subset_critical` :164 ω-limit⊆critical **CONDITIONAL on the unproven `hflow`**
-Flow-construction frontier :124/:168; `binding_unique_critical_of_strictMonoGrad` :148 uniqueness
-**CONDITIONAL on the named convexity binder `StrictMonoGradOn` :137, NEVER global** — XY energy is non-convex
-globally) · **BindingContraction.lean** · **Growth.lean** (`localSpawnEnergy_ge` :112 = consensus is the
-GLOBAL argmin; `differentiation_separates` :233 = **2-site minimal ONLY**) · **Mouth.lean** (`mouth_bond_
-hasDerivAt` :160, `mouthCouplingEP_affine`) · **Zeeman.lean** (`zeemanEnergy_bddBelow` :78,
-`drivenEnergy_bddBelow` :107 — the phase-clamp ear is EP-clean).
-- **CONDITIONAL hypotheses named (do not read as proven):** `hflow` (Flow construction, binding ω-limit);
-  the convexity binder `StrictMonoGradOn` (binding uniqueness); 2-site-only differentiation (Growth).
-- `registry:59` pins WHERE the BKT edge sits (the edge LOCUS), **NOT 2/π itself.** `registry:629`: the NK
-  jump is CONDITIONAL and **NOT proven; 2/π stays IMPORTED** (anti-circularity: no hypothesis contains 2/π).
-- Anti-drift machine LIVE (`GenViews.lean` `collectAxioms`-gates every `proven` node + rung-monotonicity).
+Load-bearing this arc: **Cancellation.lean** (`kuramotoGrad_eq_symPart` :178 — −∇H reads ONLY the symmetric
+part even for non-reciprocal K → the theorem that forces the overlay OUTSIDE the energy). **Mouth.lean** +
+**Zeeman.lean** (mouth coupling + soft-phase-clamp ear both EP-trainable — the ear/mouth rig's license; NB
+kernel proves SOFT cosine field, NOT the hard Dirichlet clamp old vehicles used). **BindingRelaxation.lean**
+(binding atom; ω-limit⊆critical CONDITIONAL on unproven `hflow`; uniqueness CONDITIONAL on named
+`StrictMonoGradOn`, NEVER global). **Growth.lean** (`differentiation_separates` = 2-site ONLY).
+- **CONDITIONAL hypotheses (do not read as proven):** `hflow`; `StrictMonoGradOn`; 2-site differentiation.
+- `registry:59` pins the edge LOCUS **NOT 2/π**; `registry:629` NK jump CONDITIONAL, **2/π stays IMPORTED**
+  (anti-circularity: no hypothesis contains 2/π). Anti-drift machine LIVE (`GenViews.lean` collectAxioms-gate).
 
 ## DOWN-TIERS TO INHERIT (docs/ERRATA_2026-07-09.md — BOTH parts; NEVER REPEAT; details in the doc)
 
