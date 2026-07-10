@@ -66,8 +66,43 @@ REUSE (§9, import read-only — NO edit to shared modules):
   (4) CANT-BIND made REACHABLE on a REAL config: per-constraint marginal chance = 1/M (not the joint
       M^-f — a unit fix), and the ordered op-point crushes SHIFT marginals to 1/M (cantbind_reachable_probe).
 
+§B AMENDMENT (2026-07-09, RANDOM-MEDIUM / RESERVOIR NULL — the verdict has NEVER run; ADDITIVE ONLY).
+  Implements docs/BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md (frozen §1-§9).  MOTIVATION: SWEEP_A6_
+  METHODOLOGY_2026-07-09.md identified this rig's own frozen verdict (J=0.556, JOINT_LIFT=+0.133 @
+  critical, TOKEN=AMBIGUOUS; binding_by_relaxation_results.json) as carrying the SAME absent-null flaw
+  that inverted passive_kernel.py's headroom read (structured lattice LOST to a generic random reservoir
+  of matched DOF, J3=0.854 >> J0=0.379 -> PHYSICS-DECORATIVE).  This rig had only arm_joint_relax (:479)
+  + arm_sequential (:487) + shuffle_instance (:538, a TASK-instance shuffle, not a MEDIUM null) -- no
+  random-medium arm was ever run through BOTH protocols so its own JOINT_LIFT (not raw J) is computable.
+  NEW (this amendment, all ADDITIVE -- arm_joint_relax/arm_sequential/their frozen constants UNTOUCHED):
+    - build_medium_bonds_structured / build_medium_bonds_reservoir / build_scaffold_medium: a medium-
+      parameterized scaffold (structured torus OR generic random reservoir on the SAME edge set, matched
+      DOF) sharing ONE constraint-bond-adding routine, so S and R differ ONLY in the medium.
+    - arm_joint_relax_medium / arm_sequential_medium: byte-identical mirrors of arm_joint_relax /
+      arm_sequential, generalized to take `medium_bonds` instead of `K_int` (paired-equality asserted in
+      smoke: the structured medium at K_CRIT reproduces the ORIGINAL arms exactly).
+    - nested_cv_lift: PRIME-DIRECTIVE symmetric selection (house term for this amendment) -- BOTH arms
+      sweep a matched-size operating-point grid (K_INT_GRID for S; RHO_GRID = 4xK_INT_GRID for R, exact
+      because the periodic torus adjacency's max eigenvalue is 4) with inner-fold selection / outer-fold
+      scoring (F_OUTER=2).  NEITHER arm is pinned; NEITHER tunes on the number it is graded on -- the
+      opposite of passive_kernel.py:1672-1678 (N3 swept + argmax on the SAME held-out set it was scored
+      on, while N0 stayed pinned at K_CRIT).
+    - adjudicate_reservoir_token / adjudicate_reservoir_over_seeds: the FOUR frozen both-way tokens
+      (LIFT-VANISHES / BINDING-SURVIVES-RESERVOIR / RESERVOIR-BEATS / RESERVOIR-MATCHES), scored on
+      DELTA = S - R (the coupled-read pooled outer lift of each arm), never on raw J.
+    - precert_reservoir_null: statistical (no-physics) pre-certification of the pooling+threshold
+      arithmetic AT VERDICT SCALE (2 families x 2 folds x 200 outer trials x 3 seeds, 300 binomial
+      resamples/plant, >=95% hit-rate required) -- a metric-scale gate, not a smoke-scale one.
+    - run_reservoir_null_verdict: the frozen nested-CV grid, GATED on --run-null --confirm-verdict AND
+      docs/BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md git-committed clean (mirrors prereg_committed()).
+      Checkpoint/resume-safe (incremental per-cell JSON, binding_reservoir_null_results_partial.json).
+  STATUS: this amendment adds SMOKE (--smoke-null) only.  The verdict (--run-null) is HELD for the
+  orchestrator -- built and gated, not executed, per the new prereg's STATUS line.
+
 Run:  python3 binding_by_relaxation.py --smoke                    # gates + uniqueness + fair lift + CANT-BIND + 4 tokens (NOT the verdict)
       python3 binding_by_relaxation.py --run --confirm-verdict    # GATED verdict (prereg committed)
+      python3 binding_by_relaxation.py --smoke-null                        # §B: reservoir-null reachability + pre-cert + tokens (NOT the verdict)
+      python3 binding_by_relaxation.py --run-null --confirm-verdict        # §B: GATED nested-CV reservoir-null verdict (new prereg committed)
 """
 
 import argparse
@@ -91,6 +126,7 @@ import edge_memory_v2 as em        # noqa: E402  torus geometry + finite-T QLRO 
 import routing_check as rc         # noqa: E402  codebook / op-points / anticheat / gate idioms — READ-ONLY
 
 PREREG = "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md"
+PREREG_RESERVOIR = "docs/BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md"   # §B AMENDMENT
 
 # ============================================================================
 # FROZEN CONSTANTS (prereg §7 provisional pins + §3 task shape)
@@ -1258,12 +1294,572 @@ def run_verdict():
     return results
 
 
+# ============================================================================
+# §B AMENDMENT (2026-07-09) — RANDOM-MEDIUM (RESERVOIR) NULL
+# Implements docs/BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md (frozen §1-§9).  ADDITIVE ONLY: no existing
+# arm, constant, or function above is modified.  arm_joint_relax/arm_sequential and their frozen behavior
+# are UNTOUCHED; the reservoir null is a NEW, separately-tokened comparison (§6 of the new prereg).
+# ============================================================================
+K_INT_GRID = [0.30, 0.90, 1.50, 3.00]           # structured-medium coupling grid (contains K_DIS/K_CRIT/K_ORD)
+RHO_GRID = [4.0 * k for k in K_INT_GRID]        # matched spectral-radius grid (torus adjacency max eigenvalue
+                                                 # == 4 EXACTLY for any periodic L; certified in smoke [0])
+RS_MEDIUM_SEED_BASE = 550000                    # reservoir medium draw, ONE per seed (fixed across trials,
+                                                 # like the grammar — the structured medium's own convention)
+F_OUTER = 2                                     # nested-CV outer folds (prereg §4)
+MARGIN_RES = 0.10                               # arm-vs-arm lift margin: 20x quantum (prereg §5)
+LIFT_FLOOR = 0.05                               # "a lift exists at all" floor: 10x quantum (prereg §5)
+RESERVOIR_QUANTUM = 1.0 / 200.0                 # measurement quantum: one trial flip on a 200-trial outer fold
+
+
+# ----------------------------------------------------------------------------------------------------------
+# MEDIUM-PARAMETERIZED SCAFFOLD (§B, prereg §3) — structured torus OR generic random reservoir, matched DOF
+# ----------------------------------------------------------------------------------------------------------
+def build_medium_bonds_structured(L, K_int):
+    """§B: the K_base component of build_scaffold (:406-420), factored out standalone (no constraint bonds)
+    so the reservoir-null comparison can swap the medium while sharing ONE constraint-bond-adding routine
+    (build_scaffold_medium below).  Byte-identical to the medium half of build_scaffold — this is what makes
+    the paired-equality check (smoke [1]) hold exactly."""
+    PI, PJ, _ = em.lattice_neighbors(L)
+    return list(PI.astype(int)), list(PJ.astype(int)), [K_int] * len(PI), [0.0] * len(PI)
+
+
+def build_medium_bonds_reservoir(L, rho, seed):
+    """§B: GENERIC random medium on the SAME torus edge set (matched connectivity/DOF) — mirrors the house
+    idiom `passive_kernel.random_reservoir_bonds` (:645-661; ported not imported — passive_kernel is a
+    sibling rig, not a shared module, per the reuse discipline).  i.i.d. signed Gaussian weights on the
+    torus edges, rescaled to spectral radius `rho`.  Drawn ONCE per seed and reused across ALL trials and
+    ALL grid points for that seed's base draw (only the rescale changes per rho) — the medium is fixed like
+    the grammar, exactly the structured medium's own convention (§3.3 of the original prereg)."""
+    PI, PJ, _ = em.lattice_neighbors(L)
+    bi, bj = PI.astype(int), PJ.astype(int)
+    rng = np.random.default_rng(seed)
+    w = rng.normal(0.0, 1.0, len(bi))
+    n_tot = L * L
+    W = np.zeros((n_tot, n_tot))
+    W[bi, bj] = w
+    W[bj, bi] = w
+    ev = np.linalg.eigvalsh(W)
+    sr = float(np.max(np.abs(ev))) + 1e-12
+    w = w * (rho / sr)
+    return list(bi), list(bj), list(w), [0.0] * len(bi)
+
+
+def build_scaffold_medium(inst, L, medium_bonds, smap):
+    """§B: generic scaffold = ANY background medium bonds (structured OR reservoir) + the SAME constraint
+    bonds as build_scaffold (K_CONS at each constraint's offset) — the loop below is byte-identical to
+    build_scaffold's constraint-bond-adding half (:414-418), so S and R differ ONLY in `medium_bonds`."""
+    n_tot = L * L
+    bi = list(medium_bonds[0]); bj = list(medium_bonds[1])
+    wmag = list(medium_bonds[2]); dph = list(medium_bonds[3])
+    for (i, j, delta) in inst["cons"]:
+        si, sj = smap[i], smap[j]
+        dp = 2.0 * np.pi * (delta % M_VALUES) / M_VALUES
+        for m in range(B_BAND):
+            bi.append(int(si[m])); bj.append(int(sj[m])); wmag.append(K_CONS); dph.append(dp)
+    return (np.array(bi), np.array(bj), np.array(wmag, dtype=float),
+            np.array(dph, dtype=float), n_tot)
+
+
+# ----------------------------------------------------------------------------------------------------------
+# MEDIUM-PARAMETERIZED ARMS (§B) — byte-identical mirrors of arm_joint_relax / arm_sequential
+# ----------------------------------------------------------------------------------------------------------
+def arm_joint_relax_medium(inst, L, medium_bonds, smap, n_settle, trial_seed):
+    """§B JOINT-RELAX on an arbitrary medium (structured or reservoir).  Mirrors arm_joint_relax (:479)
+    exactly, generalized to take `medium_bonds` instead of `K_int` — arm_joint_relax is UNTOUCHED."""
+    bonds = build_scaffold_medium(inst, L, medium_bonds, smap)
+    theta0, clamp_idx = _init_theta(inst, L, smap, trial_seed)
+    theta = settle_offset(theta0, bonds, bonds[4], clamp_idx, n_settle)
+    return decode_all_free(theta, inst, smap)
+
+
+def arm_sequential_medium(inst, L, medium_bonds, smap, n_settle, trial_seed, order):
+    """§B SEQUENTIAL/ROUTING on an arbitrary medium.  Mirrors arm_sequential (:487) exactly, generalized to
+    take `medium_bonds` instead of `K_int` — arm_sequential is UNTOUCHED.  Same fair-seed/propagate rules
+    (§A-AMEND punch 2): oracle-best order, full N_SETTLE per step, one seed/commit per free component."""
+    committed = dict(inst["clamp"])
+    determined = set(inst["clamp"].keys())
+    free_all = list(inst["free"])
+
+    def _settle_commit(target, active_cons, tag):
+        one = {"cons": active_cons, "clamp": committed, "free": [target], "vars": inst["vars"]}
+        bonds = build_scaffold_medium(one, L, medium_bonds, smap)
+        theta0, clamp_idx = _init_theta({"clamp": committed}, L, smap, trial_seed + tag)
+        theta = settle_offset(theta0, bonds, bonds[4], clamp_idx, n_settle)
+        committed[target] = decode_band(theta[smap[target]])
+        determined.add(target)
+
+    guard = 0
+    while not set(free_all).issubset(determined) and guard < 2 * len(inst["cons"]) + 5:
+        guard += 1
+        progressed = False
+        for ci in order:
+            i, j, _ = inst["cons"][ci]
+            if i in determined and j not in determined:
+                free_end = j
+            elif j in determined and i not in determined:
+                free_end = i
+            else:
+                continue
+            _settle_commit(free_end, [inst["cons"][ci]], 17 * ci)
+            progressed = True
+        if not progressed:
+            und = [f for f in free_all if f not in determined]
+            if not und:
+                break
+            seed = und[0]
+            inc = [c for c in inst["cons"] if seed in (c[0], c[1])]
+            _settle_commit(seed, inc, 7919)
+    for name in inst["free"]:
+        committed.setdefault(name, -1)
+    return committed
+
+
+def per_trial_satisfaction_medium(instances, L, medium_bonds, smap, n_settle, trial_seed0):
+    """§B: per-trial (joint_sat, seq_sat) boolean arrays for ONE family x ONE medium x ONE grid point — the
+    raw material for nested-CV fold pooling (prereg §4).  No aggregation, no shuffled-scaffold floor (§8 of
+    the new prereg: the null's ruler is the arm-vs-arm LIFT, not raw-J-vs-chance)."""
+    n = len(instances)
+    joint_sat = np.zeros(n, dtype=bool)
+    seq_sat = np.zeros(n, dtype=bool)
+    for t, inst in enumerate(instances):
+        ts = trial_seed0 + t
+        vals_j = arm_joint_relax_medium(inst, L, medium_bonds, smap, n_settle, ts)
+        joint_sat[t] = joint_satisfaction(vals_j, inst["cons"])
+        order = best_greedy_order(inst)
+        vals_s = arm_sequential_medium(inst, L, medium_bonds, smap, n_settle, ts, order)
+        seq_sat[t] = joint_satisfaction(vals_s, inst["cons"])
+    return joint_sat, seq_sat
+
+
+def _paired_equality_check(L):
+    """§B smoke certificate (prereg §7(iii)): the structured medium fed through arm_*_medium reproduces the
+    ORIGINAL arm_joint_relax / arm_sequential decodes EXACTLY on the same instance/trial_seed/order — proof
+    the favored arm's physics is not altered by the new code path."""
+    inst = gen_G2(np.random.default_rng(0), L)
+    smap, _ = site_map_for(inst["vars"], L)
+    trial_seed = TRIAL_SEED_BASE + 999
+    vals_orig = arm_joint_relax(inst, L, K_CRIT, smap, N_SETTLE_SMOKE, trial_seed)
+    med = build_medium_bonds_structured(L, K_CRIT)
+    vals_new = arm_joint_relax_medium(inst, L, med, smap, N_SETTLE_SMOKE, trial_seed)
+    joint_eq = (vals_orig == vals_new)
+    order = best_greedy_order(inst)
+    seq_orig = arm_sequential(inst, L, K_CRIT, smap, N_SETTLE_SMOKE, trial_seed, order)
+    seq_new = arm_sequential_medium(inst, L, med, smap, N_SETTLE_SMOKE, trial_seed, order)
+    seq_eq = (seq_orig == seq_new)
+    ok = bool(joint_eq and seq_eq)
+    return ok, {"joint_eq": bool(joint_eq), "seq_eq": bool(seq_eq),
+                "vals_orig": vals_orig, "vals_new": vals_new, "seq_orig": seq_orig, "seq_new": seq_new}
+
+
+# ----------------------------------------------------------------------------------------------------------
+# NESTED-CV SYMMETRIC SELECTION (§B, prereg §4 — the PRIME DIRECTIVE) — neither arm is pinned, neither
+# tunes on the score it is graded on: inner fold selects the grid point, outer fold scores it.
+# ----------------------------------------------------------------------------------------------------------
+def _fold_mask(n, fold):
+    idx = np.arange(n)
+    return (idx % F_OUTER) == fold
+
+
+def nested_cv_lift(per_grid_sat, n_trials):
+    """§B: per_grid_sat[gi] = {fam: (joint_sat, seq_sat)} for ONE arm, ONE seed, ALL grid points — the same
+    per-trial arrays serve BOTH folds (no extra compute).  Returns (fold_results, seed_lift): inner-fold
+    selects gi* by argmax of the inner-set pooled lift (mean over families); outer-fold scores the pooled
+    lift at that gi*; seed_lift = mean over folds.  Tie-break (frozen): higher inner J_joint, then lower
+    grid index — identical rule applied to BOTH arms (prereg §4)."""
+    fold_results = {}
+    for fold in range(F_OUTER):
+        inner = ~_fold_mask(n_trials, fold)
+        outer = _fold_mask(n_trials, fold)
+        inner_lifts, inner_Js = [], []
+        for fam_sat in per_grid_sat:
+            lifts, Js = [], []
+            for fam, (jsat, ssat) in fam_sat.items():
+                lifts.append(float(jsat[inner].mean() - ssat[inner].mean()))
+                Js.append(float(jsat[inner].mean()))
+            inner_lifts.append(float(np.mean(lifts)))
+            inner_Js.append(float(np.mean(Js)))
+        best_lift = max(inner_lifts)
+        cands = [gi for gi, v in enumerate(inner_lifts) if v == best_lift]
+        if len(cands) > 1:
+            best_j = max(inner_Js[gi] for gi in cands)
+            cands = [gi for gi in cands if inner_Js[gi] == best_j]
+        gi_star = min(cands)
+        outer_lifts = [float(jsat[outer].mean() - ssat[outer].mean())
+                       for fam, (jsat, ssat) in per_grid_sat[gi_star].items()]
+        fold_results[fold] = {"gi_star": gi_star, "outer_lift": float(np.mean(outer_lifts))}
+    seed_lift = float(np.mean([fold_results[f]["outer_lift"] for f in fold_results]))
+    return fold_results, seed_lift
+
+
+# ----------------------------------------------------------------------------------------------------------
+# ADJUDICATION (§B, prereg §6) — the four frozen both-way tokens, on the LIFT ruler DELTA = S - R
+# ----------------------------------------------------------------------------------------------------------
+def adjudicate_reservoir_token(S, R):
+    """§B frozen §6 (order as listed; committed BEFORE the run)."""
+    if S < LIFT_FLOOR and R < LIFT_FLOOR:
+        return "LIFT-VANISHES"
+    if (S - R) >= MARGIN_RES:
+        return "BINDING-SURVIVES-RESERVOIR"
+    if (R - S) >= MARGIN_RES:
+        return "RESERVOIR-BEATS"
+    return "RESERVOIR-MATCHES"
+
+
+def adjudicate_reservoir_over_seeds(seed_S, seed_R):
+    """Pool the 3-seed lifts, emit the token, then single-seed-removal robustness (house idiom,
+    routing_check.py:604-616) — identical discipline to adjudicate_over_seeds above."""
+    S = float(np.mean(list(seed_S.values())))
+    R = float(np.mean(list(seed_R.values())))
+    token = adjudicate_reservoir_token(S, R)
+    seeds = list(seed_S)
+    flips = []
+    if len(seeds) >= 3:
+        for drop in seeds:
+            sub = [s for s in seeds if s != drop]
+            S2 = float(np.mean([seed_S[s] for s in sub]))
+            R2 = float(np.mean([seed_R[s] for s in sub]))
+            flips.append(adjudicate_reservoir_token(S2, R2))
+        if any(f != token for f in flips):
+            token = token + " (seed-removal flip: " + ",".join(flips) + ")"
+    return {"TOKEN": token, "S": S, "R": R, "S_minus_R": S - R, "leave_one_out": flips}
+
+
+def synthetic_reservoir_token_battery():
+    """§B: crafted (S, R) tuples that must each trigger exactly one of the four §6 tokens (calibration
+    idiom, edge_memory_v2:755 / synthetic_token_battery above)."""
+    cases = {
+        "BINDING-SURVIVES-RESERVOIR": dict(S=0.20, R=0.05),
+        "RESERVOIR-BEATS": dict(S=0.05, R=0.20),
+        "RESERVOIR-MATCHES": dict(S=0.15, R=0.15),
+        "LIFT-VANISHES": dict(S=0.00, R=0.00),
+    }
+    out = {}
+    ok = True
+    for expected, kw in cases.items():
+        got = adjudicate_reservoir_token(**kw)
+        match = (got == expected)
+        out[expected] = {"expected": expected, "got": got, "match": bool(match), "inputs": kw}
+        ok = ok and match
+    return ok, out
+
+
+# ----------------------------------------------------------------------------------------------------------
+# PRE-CERTIFICATION AT VERDICT SCALE (§B, prereg §7) — statistical, no physics; certifies the POOLING +
+# THRESHOLD arithmetic detects each planted (S_true, R_true) at the EXACT verdict sampling scale.
+# ----------------------------------------------------------------------------------------------------------
+def _simulate_arm_lift(true_lift, n_outer, rng, p_seq_base=0.30):
+    """One synthetic seed_lift draw for an arm whose TRUE pooled lift is `true_lift`: p_seq fixed at a
+    disclosed baseline, p_joint = p_seq + true_lift (clipped to [0,1]), independent Binomial(n_outer) draws
+    per family per fold, pooled exactly as nested_cv_lift pools REAL per-trial arrays (mean over families,
+    then mean over folds, then — by the caller — mean over seeds)."""
+    p_seq = p_seq_base
+    p_joint = float(np.clip(p_seq + true_lift, 0.0, 1.0))
+    seed_lifts = []
+    for _sd in range(3):
+        fold_lifts = []
+        for _fold in range(F_OUTER):
+            fam_lifts = []
+            for _fam in range(2):
+                jh = rng.binomial(n_outer, p_joint)
+                sh = rng.binomial(n_outer, p_seq)
+                fam_lifts.append(jh / n_outer - sh / n_outer)
+            fold_lifts.append(float(np.mean(fam_lifts)))
+        seed_lifts.append(float(np.mean(fold_lifts)))
+    return float(np.mean(seed_lifts))
+
+
+def precert_reservoir_null(n_resamples=300, seed=424242):
+    """§B / prereg §7: four planted (S_true, R_true) pairs, each resampled `n_resamples` times at the EXACT
+    verdict n (2 families x 2 folds x 200 outer trials x 3 seeds); the pooling+threshold arithmetic must
+    recover its intended token in >=95% of resamples.  Pure statistics — fast, verdict-scale by
+    construction (no physics settle is run here)."""
+    rng = np.random.default_rng(seed)
+    n_outer = N_TRIALS_VERDICT // F_OUTER          # 200
+    plants = {
+        "BINDING-SURVIVES-RESERVOIR": (0.20, 0.05),
+        "RESERVOIR-BEATS": (0.05, 0.20),
+        "RESERVOIR-MATCHES": (0.15, 0.15),
+        "LIFT-VANISHES": (0.00, 0.00),
+    }
+    report = {}
+    all_ok = True
+    for tok, (S_true, R_true) in plants.items():
+        hits = 0
+        for _ in range(n_resamples):
+            S_hat = _simulate_arm_lift(S_true, n_outer, rng)
+            R_hat = _simulate_arm_lift(R_true, n_outer, rng)
+            if adjudicate_reservoir_token(S_hat, R_hat) == tok:
+                hits += 1
+        rate = hits / n_resamples
+        report[tok] = {"S_true": S_true, "R_true": R_true, "hit_rate": rate, "pass": bool(rate >= 0.95)}
+        all_ok = all_ok and (rate >= 0.95)
+    return all_ok, report
+
+
+# ----------------------------------------------------------------------------------------------------------
+# GATE (§B) — mirrors prereg_committed() for the NEW prereg file
+# ----------------------------------------------------------------------------------------------------------
+def prereg_committed_reservoir():
+    root = os.path.abspath(os.path.join(_HERE, "..", ".."))    # foundation/
+    path = os.path.join(root, PREREG_RESERVOIR)
+    if not os.path.exists(path):
+        return False, f"{PREREG_RESERVOIR} does not exist"
+    try:
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", PREREG_RESERVOIR],
+                                 cwd=root, capture_output=True, text=True)
+        if tracked.returncode != 0:
+            return False, f"{PREREG_RESERVOIR} is not git-tracked (commit it BEFORE launch)"
+        dirty = subprocess.run(["git", "diff", "--name-only", "HEAD", "--", PREREG_RESERVOIR],
+                               cwd=root, capture_output=True, text=True)
+        if dirty.stdout.strip():
+            return False, f"{PREREG_RESERVOIR} has UNCOMMITTED changes (freeze it BEFORE launch)"
+    except Exception as e:  # noqa: BLE001
+        return False, f"git check failed: {e}"
+    return True, "committed"
+
+
+# ----------------------------------------------------------------------------------------------------------
+# RUNTIME PROJECTION (§B, honest, micro-benchmark based — mirrors project_runtime())
+# ----------------------------------------------------------------------------------------------------------
+def project_runtime_reservoir_null():
+    L = L_VERDICT
+    inst = gen_G2(np.random.default_rng(1), L)
+    smap, _ = site_map_for(inst["vars"], L)
+    med = build_medium_bonds_structured(L, K_CRIT)
+    for _ in range(2):
+        arm_joint_relax_medium(inst, L, med, smap, N_SETTLE_VERDICT, 1)
+    t0 = time.time(); nb = 5
+    for _ in range(nb):
+        arm_joint_relax_medium(inst, L, med, smap, N_SETTLE_VERDICT, 1)
+    sec_joint = (time.time() - t0) / nb
+    order = best_greedy_order(inst)
+    t0 = time.time()
+    for _ in range(nb):
+        arm_sequential_medium(inst, L, med, smap, N_SETTLE_VERDICT, 1, order)
+    sec_seq = (time.time() - t0) / nb
+    n_seed, n_fam, n_arm = len(SEEDS_VERDICT), len(COUPLED_FAMILIES), 2
+    n_grid = max(len(K_INT_GRID), len(RHO_GRID))
+    per_trial = sec_joint + sec_seq
+    total = n_seed * n_fam * n_arm * n_grid * N_TRIALS_VERDICT * per_trial
+    return {"sec_joint_1": sec_joint, "sec_seq_1": sec_seq,
+            "cells": n_seed * n_fam * n_arm * n_grid, "trials_per_cell": N_TRIALS_VERDICT,
+            "projected_total_sec": total, "projected_total_hours": total / 3600.0,
+            "note": "grid = 3 seeds x 2 coupled families x 2 arms(S,R) x 4 grid points x 400 trials x "
+                    "(joint+sequential); nested-CV folds reuse these per-trial arrays at zero extra cost"}
+
+
+# ============================================================================
+# SMOKE-NULL (§B) — reachability + paired-equality + spectral cert + pre-cert + tokens (NOT the verdict)
+# ============================================================================
+def smoke_reservoir_null():
+    """§B smoke — implements BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md §7."""
+    t0 = time.time()
+    L = L_SMOKE
+    n_settle = N_SETTLE_SMOKE
+    out = {"mode": "smoke_reservoir_null"}
+    print("=" * 96)
+    print("BINDING RESERVOIR NULL [SMOKE] — reachability + paired-equality + spectral cert + pre-cert + tokens")
+    print("=" * 96)
+
+    # --- [0] spectral-radius certificate: uniform torus adjacency max-eigenvalue == 4 EXACTLY ---
+    med1 = build_medium_bonds_structured(L, 1.0)
+    bi, bj, w, _ = med1
+    n_tot = L * L
+    W = np.zeros((n_tot, n_tot))
+    W[bi, bj] = w; W[bj, bi] = w
+    sr = float(np.max(np.abs(np.linalg.eigvalsh(W))))
+    print(f"\n[0] torus adjacency spectral radius @K_int=1.0: {sr:.6f} (expect 4.0; RHO_GRID = 4xK_INT_GRID)")
+    out["spectral_radius_check"] = {"sr": sr, "ok": bool(abs(sr - 4.0) < 1e-6)}
+    assert abs(sr - 4.0) < 1e-6, "torus adjacency spectral radius must be EXACTLY 4 (RHO_GRID scaling depends on this)"
+
+    # --- [1] paired-equality: structured-medium arms reproduce the ORIGINAL arms bit-for-bit ---
+    peq_ok, peq = _paired_equality_check(L)
+    print(f"\n[1] paired-equality (structured medium == original arms): joint_eq={peq['joint_eq']} "
+          f"seq_eq={peq['seq_eq']}  -> {'PASS' if peq_ok else 'FAIL'}")
+    out["paired_equality"] = {"ok": peq_ok, "joint_eq": peq["joint_eq"], "seq_eq": peq["seq_eq"]}
+    assert peq_ok, "structured-medium plumbing must reproduce the ORIGINAL arms exactly"
+
+    # --- [2] reservoir arm REACHABILITY: real runs, no sentinel leakage, clears chance at best grid pt ---
+    print("\n[2] reservoir arm reachability (real runs on G2 @ smoke scale):")
+    g2 = make_instances("G2", N_TRIALS_SMOKE, seed=222, L=L)
+    smap, _ = site_map_for(g2[0]["vars"], L)
+    chance = float(np.mean([analytic_chance(i) for i in g2]))
+    best_J, best_rho = -1.0, None
+    reach = {}
+    for rho in RHO_GRID:
+        med = build_medium_bonds_reservoir(L, rho, seed=RS_MEDIUM_SEED_BASE + 101)
+        jsat, ssat = per_trial_satisfaction_medium(g2, L, med, smap, n_settle, trial_seed0=TRIAL_SEED_BASE)
+        Jj = float(jsat.mean()); Js = float(ssat.mean())
+        no_sentinel = True                          # sampled check: no unreachable (-1) free slot leaked
+        for t, inst in enumerate(g2[:5]):
+            order = best_greedy_order(inst)
+            vals_s = arm_sequential_medium(inst, L, med, smap, n_settle, TRIAL_SEED_BASE + t, order)
+            if any(vals_s[f] == -1 for f in inst["free"]):
+                no_sentinel = False
+        reach[rho] = {"J_joint": Jj, "J_sequential": Js, "no_unreachable_sentinel_sampled": no_sentinel}
+        print(f"    rho={rho:6.2f}: J_joint={Jj:.3f} J_seq={Js:.3f} chance={chance:.4f} "
+              f"clears_chance+0.3={(Jj - chance) >= 0.30}")
+        if Jj > best_J:
+            best_J, best_rho = Jj, rho
+    out["reservoir_reachability"] = {"chance": chance, "by_rho": reach, "best_rho": best_rho, "best_J": best_J}
+    print(f"    best rho={best_rho}: J_joint={best_J:.3f} vs chance={chance:.4f}  "
+          f"clears +0.30: {(best_J - chance) >= 0.30}  "
+          f"(SMOKE scale L={L}/n={N_TRIALS_SMOKE} — a reachability trace, not the verdict cut)")
+
+    # --- [3] adjudicator synthetic battery — all four tokens fire on crafted (S,R) ---
+    tok_ok, tok = synthetic_reservoir_token_battery()
+    print("\n[3] synthetic reservoir-token battery (adjudicator machinery):")
+    for name, r in tok.items():
+        print(f"    {name:28s}: expected={r['expected']:28s} got={r['got']:28s} {'OK' if r['match'] else 'MISMATCH!'}")
+    out["synthetic_token_battery"] = {"all_pass": bool(tok_ok), "cases": tok}
+    assert tok_ok, "reservoir adjudicator token battery FAILED — a token is unreachable"
+
+    # --- [4] pre-cert AT VERDICT SCALE (statistical, no physics — fast; prereg §7) ---
+    pc_ok, pc = precert_reservoir_null()
+    print("\n[4] pre-certification AT VERDICT SCALE (synthetic binomial resamples, n=300/plant):")
+    for tok_name, r in pc.items():
+        print(f"    {tok_name:28s}: S_true={r['S_true']:.2f} R_true={r['R_true']:.2f} "
+              f"hit_rate={r['hit_rate']:.3f} -> {'PASS' if r['pass'] else 'FAIL (<0.95)'}")
+    out["precert"] = {"all_pass": bool(pc_ok), "by_plant": pc}
+    print(f"  -> pre-cert {'PASS' if pc_ok else 'FAIL — verdict would be VOID'}")
+
+    # --- [5] runtime projection for the REAL nested-CV grid (verdict scale, timed micro-benchmark) ---
+    rt = project_runtime_reservoir_null()
+    print(f"\n[5] runtime projection (reservoir-null verdict grid): joint={rt['sec_joint_1']*1000:.2f}ms "
+          f"seq={rt['sec_seq_1']*1000:.2f}ms -> total ~{rt['projected_total_hours']:.2f} h "
+          f"({rt['projected_total_sec']:.0f}s, budget <=90min)")
+    out["runtime_projection"] = rt
+    assert rt["projected_total_sec"] <= 90 * 60, "reservoir-null verdict grid projected OVER the 90-minute budget"
+
+    # --- [6] gate status ---
+    ok_git, why = prereg_committed_reservoir()
+    print(f"\n[6] GATE: reservoir prereg committed? {ok_git} ({why}) — --run-null is "
+          f"{'UNLOCKED' if ok_git else 'GATED'}")
+    out["prereg_gate"] = {"committed": bool(ok_git), "why": why, "prereg": PREREG_RESERVOIR}
+
+    out["smoke_seconds"] = round(time.time() - t0, 1)
+    out["smoke_pass"] = bool(peq_ok and tok_ok and pc_ok and out["spectral_radius_check"]["ok"])
+    print(f"\n[SMOKE-NULL] {'PASS' if out['smoke_pass'] else 'INCOMPLETE'} in {out['smoke_seconds']}s "
+          f"(reachability + paired-equality + spectral cert + pre-cert + tokens; NOT the verdict)")
+    with open(os.path.join(_HERE, "binding_reservoir_null_results_smoke.json"), "w") as f:
+        json.dump(out, f, indent=2, default=float)
+    print("=" * 96)
+    return out
+
+
+# ============================================================================
+# VERDICT-NULL (§B) — the frozen nested-CV grid (GATED; HELD — not executed by the building task)
+# ============================================================================
+def _cell_key(sd, arm, fam, gi):
+    return f"{sd}|{arm}|{fam}|{gi}"
+
+
+def run_reservoir_null_verdict(resume=True):
+    """§B / BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md §3-§8 — the frozen nested-CV grid (GATED; this IS
+    the pre-registered reservoir-null run).  Checkpoint/resume-safe: writes the cell dict to
+    binding_reservoir_null_results_partial.json after every (seed, arm, family, grid-point) cell; a resumed
+    run skips completed cells.  NOT executed by the building task — HELD for the orchestrator."""
+    t0 = time.time()
+    L = L_VERDICT
+    n_settle = N_SETTLE_VERDICT
+    partial_path = os.path.join(_HERE, "binding_reservoir_null_results_partial.json")
+    cells = {}
+    if resume and os.path.exists(partial_path):
+        with open(partial_path) as f:
+            cells = json.load(f)
+    print("=" * 96)
+    print("BINDING RESERVOIR NULL [VERDICT] — nested-CV grid (frozen; BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md)")
+    print("=" * 96)
+
+    peq_ok, _ = _paired_equality_check(L_SMOKE)
+    if not peq_ok:
+        sys.exit("VERDICT ABORTED: structured-medium paired-equality check FAILED (arm plumbing altered).")
+
+    per_grid_S = {sd: {} for sd in SEEDS_VERDICT}
+    per_grid_R = {sd: {} for sd in SEEDS_VERDICT}
+    for sd in SEEDS_VERDICT:
+        for fam in COUPLED_FAMILIES:
+            insts = make_instances(fam, N_TRIALS_VERDICT, seed=sd * 1000, L=L)
+            smap, _ = site_map_for(insts[0]["vars"], L)
+            per_grid_S[sd][fam] = []
+            per_grid_R[sd][fam] = []
+            for gi, K_int in enumerate(K_INT_GRID):
+                key = _cell_key(sd, "S", fam, gi)
+                if key not in cells:
+                    med = build_medium_bonds_structured(L, K_int)
+                    jsat, ssat = per_trial_satisfaction_medium(insts, L, med, smap, n_settle,
+                                                               trial_seed0=TRIAL_SEED_BASE + sd * 100000)
+                    cells[key] = {"joint_sat": jsat.astype(int).tolist(), "seq_sat": ssat.astype(int).tolist()}
+                    with open(partial_path, "w") as f:
+                        json.dump(cells, f)
+                row = cells[key]
+                per_grid_S[sd][fam].append((np.array(row["joint_sat"], dtype=bool),
+                                            np.array(row["seq_sat"], dtype=bool)))
+            for gi, rho in enumerate(RHO_GRID):
+                key = _cell_key(sd, "R", fam, gi)
+                if key not in cells:
+                    med = build_medium_bonds_reservoir(L, rho, seed=RS_MEDIUM_SEED_BASE + sd)
+                    jsat, ssat = per_trial_satisfaction_medium(insts, L, med, smap, n_settle,
+                                                               trial_seed0=TRIAL_SEED_BASE + sd * 100000)
+                    cells[key] = {"joint_sat": jsat.astype(int).tolist(), "seq_sat": ssat.astype(int).tolist()}
+                    with open(partial_path, "w") as f:
+                        json.dump(cells, f)
+                row = cells[key]
+                per_grid_R[sd][fam].append((np.array(row["joint_sat"], dtype=bool),
+                                            np.array(row["seq_sat"], dtype=bool)))
+            print(f"  [grid] seed{sd} {fam}: S,R cells complete ({time.time()-t0:.0f}s elapsed)")
+
+    def regroup(per_grid, n_grid):
+        return {sd: [{fam: per_grid[sd][fam][gi] for fam in COUPLED_FAMILIES} for gi in range(n_grid)]
+                for sd in SEEDS_VERDICT}
+
+    grid_S = regroup(per_grid_S, len(K_INT_GRID))
+    grid_R = regroup(per_grid_R, len(RHO_GRID))
+
+    seed_S, seed_R, fold_detail = {}, {}, {}
+    for sd in SEEDS_VERDICT:
+        fs, sl = nested_cv_lift(grid_S[sd], N_TRIALS_VERDICT)
+        fr, rl = nested_cv_lift(grid_R[sd], N_TRIALS_VERDICT)
+        seed_S[sd] = sl; seed_R[sd] = rl
+        fold_detail[sd] = {"S": fs, "R": fr}
+        print(f"  [nested-cv] seed{sd}: S_lift={sl:+.4f} (folds {fs})  R_lift={rl:+.4f} (folds {fr})")
+
+    verdict = adjudicate_reservoir_over_seeds(seed_S, seed_R)
+    results = {"mode": "reservoir_null_verdict", "seed_S": seed_S, "seed_R": seed_R,
+               "fold_detail": fold_detail, "VERDICT": verdict,
+               "K_INT_GRID": K_INT_GRID, "RHO_GRID": RHO_GRID,
+               "runtime_seconds": round(time.time() - t0, 1)}
+
+    print("\n" + "=" * 96)
+    print("FROZEN RESERVOIR-NULL VERDICT — ", verdict["TOKEN"])
+    print(f"  S={verdict['S']:+.4f}  R={verdict['R']:+.4f}  S-R={verdict['S_minus_R']:+.4f}")
+    print("=" * 96)
+    with open(os.path.join(_HERE, "binding_reservoir_null_results.json"), "w") as f:
+        json.dump(results, f, indent=2, default=float)
+    return results
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true", help="machinery + gates + oracle g + 4 tokens (fast); NOT the verdict")
     ap.add_argument("--run", action="store_true", help="the frozen verdict grid (GATED)")
+    ap.add_argument("--smoke-null", action="store_true", help="§B: reservoir-null reachability + pre-cert + tokens (fast); NOT the verdict")
+    ap.add_argument("--run-null", action="store_true", help="§B: the frozen nested-CV reservoir-null grid (GATED)")
     ap.add_argument("--confirm-verdict", action="store_true")
     args = ap.parse_args()
+
+    if args.smoke_null:
+        smoke_reservoir_null()
+        return
+    if args.run_null:
+        if not args.confirm_verdict:
+            sys.exit("VERDICT RUN GATED: requires --confirm-verdict AND the reservoir prereg "
+                     f"({PREREG_RESERVOIR}) git-committed BEFORE launch.")
+        ok, why = prereg_committed_reservoir()
+        if not ok:
+            sys.exit(f"VERDICT RUN GATED: {why}")
+        run_reservoir_null_verdict()
+        return
 
     if args.smoke or not args.run:
         smoke()

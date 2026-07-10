@@ -1,0 +1,124 @@
+{
+  "config": {
+    "C": 4,
+    "d_mean": 6,
+    "n_syn": 6,
+    "jitter": 0.15,
+    "frac_train": 0.5,
+    "N_C": 6,
+    "N_D": 3,
+    "N_R": 6,
+    "N_H": 8,
+    "n_ctx": 2,
+    "g_op": 3.0,
+    "gain": 1.0
+  },
+  "depths": [
+    0,
+    2,
+    5,
+    10,
+    15,
+    20,
+    30,
+    40,
+    60
+  ],
+  "precert": {
+    "chance": 0.125,
+    "planted_recovery": 0.539418676308414,
+    "planted_dprime": 3.673196071649223,
+    "planted_decode": 0.7760416666666666,
+    "null_recovery": 0.09479330833605709,
+    "null_dprime_floor": 0.48110935551866624,
+    "null_decode": 0.06770833333333333,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "reachability_trace": {
+    "MONOTONE-CONTRACTION": {
+      "token": "MONOTONE-CONTRACTION",
+      "matches": true
+    },
+    "PLATEAU-THEN-FALL": {
+      "token": "PLATEAU-THEN-FALL",
+      "matches": true
+    },
+    "INTERIOR-PEAK": {
+      "token": "INTERIOR-PEAK",
+      "matches": true
+    },
+    "STILL-RISING": {
+      "token": "STILL-RISING",
+      "matches": true
+    }
+  },
+  "seeds": [
+    0
+  ],
+  "per_seed": {
+    "0": {
+      "drive": 1.0,
+      "curve": {
+        "0": 0.25,
+        "2": 0.25,
+        "5": 0.3333333333333333,
+        "10": 0.25,
+        "15": 0.375,
+        "20": 0.25,
+        "30": 0.4583333333333333,
+        "40": 0.625,
+        "60": 0.7916666666666666
+      }
+    }
+  },
+  "mean_drive": 1.0,
+  "mean_curve": {
+    "0": 0.25,
+    "2": 0.25,
+    "5": 0.3333333333333333,
+    "10": 0.25,
+    "15": 0.375,
+    "20": 0.25,
+    "30": 0.4583333333333333,
+    "40": 0.625,
+    "60": 0.7916666666666666
+  },
+  "seed_std_curve": {
+    "0": 0.0,
+    "2": 0.0,
+    "5": 0.0,
+    "10": 0.0,
+    "15": 0.0,
+    "20": 0.0,
+    "30": 0.0,
+    "40": 0.0,
+    "60": 0.0
+  },
+  "verdict": {
+    "token": "STILL-RISING",
+    "why": "decode is non-decreasing (within quantum 0.190) across the whole sampled window, tail (0.792) is the running maximum and beats d=0 (0.250) by >= margin 0.380 -- computation is still constructive at d=60; no peak found in this window (does not by itself establish a decay would appear beyond d=60).",
+    "checks": {
+      "base_d0": 0.25,
+      "tail_dmax": 0.7916666666666666,
+      "peak_d": 40,
+      "peak_val": 0.625,
+      "nonincreasing": false,
+      "nondecreasing": true,
+      "interior_peak_ok": false,
+      "still_rising_ok": true,
+      "plateau_ok": false,
+      "monotone_ok": false,
+      "margin": 0.38,
+      "quantum": 0.19
+    }
+  },
+  "pinned": {
+    "QUANTUM_DECODE": 0.19,
+    "K_QUANTUM": 2.0,
+    "MARGIN": 0.38,
+    "PLATEAU_WINDOW": 3
+  },
+  "runtime_seconds": 0.1
+}

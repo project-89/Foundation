@@ -649,4 +649,44 @@ a sweep has to force them into the same paragraph. And when the symmetric, neste
 with no arm privileged — sit with whatever it says, positive or negative, before you reach for the frame
 that explains it.
 
+---
+---
+
+## CORRECTION (appended 2026-07-09, adversarial audit — HISTORICAL-RECORD RULE: §§1-7 above are
+UNCHANGED; this block corrects them by quotation, it does not rewrite them)
+
+**§2 item 6 (lines ~130-144) and its echo — the "un-refuted lead" reading of WORLD_I is STALE and was
+already contradicted on disk when this document was written.**
+
+§2 item 6 says, verbatim: *"But — and this is the un-refuted lead, tiered as a MEASURED lead not a
+rescue — WORLD_I (`reference_l0_manifold_world_i`) independently *measured* the invariant meaning
+PRESENT in *L0's* coupling manifold (sep +0.092), discarded by the L0→L1 wire... keying on *L0's*
+manifold position, upstream of the settle, is **still untested** and is the one measured move left."*
+
+This is **WRONG as of the moment it was written**. `HANDOFF_2026-06-23.md:130-137` — thirteen days
+*before* this document's 2026-07-06 date — already recorded the refutation, verbatim:
+
+> "**Strong-claim test → WORLD_I meaning-invariance REFUTED on this L0** (§11): attribute-conjunction
+> corpus, synonym mode (0 shared content tokens) → raw_pos top-1 **0.000**, MRR 0.003 ≈ chance,
+> **cos-gap −0.006** (vs +0.110 surface-shared). WORLD_I's +0.092 was shared-token overlap, not
+> meaning."
+
+The +0.092 separation WORLD_I measured was **shared lexical-token overlap between paraphrase and
+original, not recovered meaning** — the synonym-mode control (zero shared content tokens) collapses it
+to exactly chance. The scoped survivor from that same arc-resolution is **entity-anchored / shared-token
+episodic memory** (`entity_pool(freq≤16)` = 0.788-0.870 held-out-style, `HANDOFF_2026-06-23.md:123`) —
+real, but not the meaning-invariance claim §2 item 6 stakes the routing roadmap on. Note §6.1's own
+routing-matrix table (line ~248, `0cae979` **L0-RAW-ONLY**) already carries the correct reading
+elsewhere in this same document — *"the WORLD_I manifold key did not transfer cross-context"* — so this
+document is **internally inconsistent**: §2 calls WORLD_I an un-refuted MEASURED lead, §6.1 calls the
+same result a routing negative. §6.1 is the reading consistent with the evidence.
+
+**Practically:** any roadmap item that keys on "WORLD_I is the one measured move left" (§2 item 6, and
+by extension the DG-encoder MANIFOLD-KEY family it motivates) is building on a refuted premise. Treat
+§2 item 6's WORLD_I passage as WITHDRAWN; the routing state to inherit is §6.1's closed, 9x
+NEGATIVE/VOID matrix (further updated since — see `foundation/STATE.md` and
+`docs/ADVERSARIAL_AUDIT_2026-07-09.md`).
+
+*Full audit record: `docs/ADVERSARIAL_AUDIT_2026-07-09.md`. Live tracker: `foundation/STATE.md`.*
+
 — Fable (continuation, 2026-07-09)

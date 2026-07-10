@@ -1,0 +1,403 @@
+{
+  "mode": "smoke",
+  "config": {
+    "C": 4,
+    "d_mean": 6,
+    "n_syn": 8,
+    "jitter": 0.15,
+    "frac_fit": 0.5,
+    "frac_val": 0.25,
+    "N_C": 6,
+    "N_D": 3,
+    "N_R": 6,
+    "N_H": 25,
+    "n_ctx": 2,
+    "g0": 3.0,
+    "depths": [
+      5,
+      10,
+      20
+    ],
+    "gain_grid_clamp": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "gain_grid_omega": [
+      5.0,
+      15.0,
+      40.0
+    ],
+    "seeds": [
+      0
+    ]
+  },
+  "verdict_config_for_precert_and_projection": {
+    "C": 8,
+    "d_mean": 8,
+    "n_syn": 16,
+    "jitter": 0.15,
+    "frac_fit": 0.375,
+    "frac_val": 0.125,
+    "N_C": 8,
+    "N_D": 4,
+    "N_R": 8,
+    "N_H": 205,
+    "n_ctx": 4,
+    "g0": 3.0,
+    "depths": [
+      10,
+      25,
+      40
+    ],
+    "gain_grid_clamp": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "gain_grid_omega": [
+      10.0,
+      30.0,
+      60.0,
+      100.0,
+      200.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "precert": {
+    "planted_acc": 0.76953125,
+    "planted_dprime": 3.611762342144988,
+    "null_acc": 0.07421875,
+    "null_dprime_floor": 0.34161673994988984,
+    "chance": 0.125,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "selftest": {
+    "CLAMP-BEATS-OMEGA": {
+      "want": "CLAMP-BEATS-OMEGA",
+      "got": "CLAMP-BEATS-OMEGA",
+      "pass": true
+    },
+    "OMEGA-BEATS-CLAMP": {
+      "want": "OMEGA-BEATS-CLAMP",
+      "got": "OMEGA-BEATS-CLAMP",
+      "pass": true
+    },
+    "CHANNELS-EQUIVALENT": {
+      "want": "CHANNELS-EQUIVALENT",
+      "got": "CHANNELS-EQUIVALENT",
+      "pass": true
+    },
+    "VOID_precert": {
+      "want": "VOID",
+      "got": "VOID",
+      "pass": true
+    },
+    "VOID_floor": {
+      "want": "VOID",
+      "got": "VOID",
+      "pass": true
+    },
+    "VOID_ceiling": {
+      "want": "VOID",
+      "got": "VOID",
+      "pass": true
+    }
+  },
+  "quantum_smoke": {
+    "chance": 0.25,
+    "n_test_tokens_per_concept": 2,
+    "n_eff": 8,
+    "quantum": 0.15309310892394862,
+    "k": 3.0,
+    "margin": 0.45927932677184585
+  },
+  "quantum_verdict": {
+    "chance": 0.125,
+    "n_test_tokens_per_concept": 8,
+    "n_eff": 192,
+    "quantum": 0.023867581744561668,
+    "k": 3.0,
+    "margin": 0.07160274523368501
+  },
+  "seed_row": {
+    "seed": 0,
+    "chance": 0.25,
+    "per_arm": {
+      "golden_clamp": {
+        "channel": "clamp",
+        "selected_knob": 1.0,
+        "val_acc_at_selection": 0.1875,
+        "acc_by_depth": {
+          "5": 0.1875,
+          "10": 0.125,
+          "20": 0.4375
+        },
+        "drive_ceiling_acc": 0.0,
+        "drive_ceiling_dprime": 3.6130502061548633,
+        "phase_certificate": {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.35715389534557984,
+            0.6011217057449232,
+            0.8948877480135241
+          ],
+          "tau_e": null,
+          "non_monotonic": true
+        },
+        "knobs_tried": [
+          1.0
+        ]
+      },
+      "golden_omega": {
+        "channel": "omega",
+        "selected_knob": 1.0,
+        "val_acc_at_selection": 0.375,
+        "acc_by_depth": {
+          "5": 0.375,
+          "10": 0.1875,
+          "20": 0.25
+        },
+        "drive_ceiling_acc": 0.25,
+        "drive_ceiling_dprime": 1.067642504645807,
+        "phase_certificate": {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.3687289827976349,
+            0.6632635821748457,
+            0.9656398891014905
+          ],
+          "tau_e": null,
+          "non_monotonic": true
+        },
+        "knobs_tried": [
+          1.0
+        ]
+      },
+      "m1_clamp": {
+        "channel": "clamp",
+        "selected_knob": 0.5,
+        "val_acc_at_selection": 0.5,
+        "acc_by_depth": {
+          "5": 0.375,
+          "10": 0.3125,
+          "20": 0.5625
+        },
+        "drive_ceiling_acc": 1.0,
+        "drive_ceiling_dprime": 18.912138948256544,
+        "phase_certificate": {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.4380510199920189,
+            0.7600762066051518,
+            0.9720304457207561
+          ],
+          "tau_e": 23.908609990339148,
+          "non_monotonic": false
+        },
+        "knobs_tried": [
+          0.5,
+          1.0,
+          2.0
+        ]
+      },
+      "m1_omega": {
+        "channel": "omega",
+        "selected_knob": 15.0,
+        "val_acc_at_selection": 0.6875,
+        "acc_by_depth": {
+          "5": 0.3125,
+          "10": 0.25,
+          "20": 0.625
+        },
+        "drive_ceiling_acc": 1.0,
+        "drive_ceiling_dprime": 15.566987467683546,
+        "phase_certificate": {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.3612579351524687,
+            0.6415984014846766,
+            0.9369747877743253
+          ],
+          "tau_e": null,
+          "non_monotonic": true
+        },
+        "knobs_tried": [
+          5.0,
+          15.0,
+          40.0
+        ]
+      }
+    },
+    "dof_ok": true,
+    "dof_checks": {
+      "all_drive_dims_eq_NC": true,
+      "all_read_dims_eq_2NR": true
+    },
+    "row_sum_mean": 34.60697664393467,
+    "k_cov_drive": 0.6,
+    "k_cov_free": 0.27096774193548384,
+    "N": 40
+  },
+  "means": {
+    "chance": 0.25,
+    "precert_pass": true,
+    "selftest_ok": true,
+    "dof_ok": true,
+    "acc_golden_clamp": 0.4375,
+    "ceil_golden_clamp": 0.0,
+    "dprime_drive_golden_clamp": 3.6130502061548633,
+    "acc_golden_omega": 0.25,
+    "ceil_golden_omega": 0.25,
+    "dprime_drive_golden_omega": 1.067642504645807,
+    "acc_m1_clamp": 0.5625,
+    "ceil_m1_clamp": 1.0,
+    "dprime_drive_m1_clamp": 18.912138948256544,
+    "acc_m1_omega": 0.625,
+    "ceil_m1_omega": 1.0,
+    "dprime_drive_m1_omega": 15.566987467683546,
+    "ladder": {
+      "golden_clamp": {
+        "5": 0.1875,
+        "10": 0.125,
+        "20": 0.4375
+      },
+      "golden_omega": {
+        "5": 0.375,
+        "10": 0.1875,
+        "20": 0.25
+      },
+      "m1_clamp": {
+        "5": 0.375,
+        "10": 0.3125,
+        "20": 0.5625
+      },
+      "m1_omega": {
+        "5": 0.3125,
+        "10": 0.25,
+        "20": 0.625
+      }
+    },
+    "selected_knobs": {
+      "m1_clamp": [
+        0.5
+      ],
+      "m1_omega": [
+        15.0
+      ]
+    },
+    "phase_certificates": {
+      "golden_clamp": [
+        {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.35715389534557984,
+            0.6011217057449232,
+            0.8948877480135241
+          ],
+          "tau_e": null,
+          "non_monotonic": true
+        }
+      ],
+      "golden_omega": [
+        {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.3687289827976349,
+            0.6632635821748457,
+            0.9656398891014905
+          ],
+          "tau_e": null,
+          "non_monotonic": true
+        }
+      ],
+      "m1_clamp": [
+        {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.4380510199920189,
+            0.7600762066051518,
+            0.9720304457207561
+          ],
+          "tau_e": 23.908609990339148,
+          "non_monotonic": false
+        }
+      ],
+      "m1_omega": [
+        {
+          "depths": [
+            5,
+            10,
+            20
+          ],
+          "r": [
+            0.3612579351524687,
+            0.6415984014846766,
+            0.9369747877743253
+          ],
+          "tau_e": null,
+          "non_monotonic": true
+        }
+      ]
+    }
+  },
+  "adjudication": {
+    "verdict": "CHANNELS-EQUIVALENT",
+    "reason": "|diff|=0.0625 < margin 0.4593 -- clamp 0.5625 and omega 0.6250 are statistically indistinguishable at this resolution",
+    "structural_ok": true,
+    "floor_clamp_ok": true,
+    "floor_omega_ok": true,
+    "ceiling_clamp_ok": true,
+    "ceiling_omega_ok": true,
+    "diff_m1_omega_minus_clamp": 0.0625,
+    "margin": 0.45927932677184585,
+    "golden_channel_parity_ok": true,
+    "drive_ceiling_parity_ok": true
+  },
+  "runtime_projection": {
+    "sec_per_settle_call": 0.009204697608947755,
+    "n_settle_calls_total": 18432,
+    "n_knob_evals_per_seed": 12,
+    "N": 225,
+    "projected_verdict_seconds": 169.660986328125,
+    "projected_verdict_minutes": 2.82768310546875
+  },
+  "smoke_pass": true,
+  "runtime_seconds": 0.4
+}

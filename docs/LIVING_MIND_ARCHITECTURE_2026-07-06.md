@@ -1,3 +1,33 @@
+> ╔══════════════════════════════════════════════════════════════════════════════════════════╗
+> ║  ⚠ STALE-AS-OF-2026-07-07 — DO NOT READ AS CURRENT STATE                                    ║
+> ║                                                                                              ║
+> ║  This document is FROZEN at the 95-node kernel (94 proven + 1 assumed), pre-errata. The     ║
+> ║  kernel has since grown to 166 nodes and the mind-side scoreboard has moved substantially:   ║
+> ║                                                                                              ║
+> ║  • The routing roadmap here (§ "Computation is the open frontier", the U(1) static-gauge    ║
+> ║    "promoted to lead" decision tree) is CLOSED and NEGATIVE. The routing matrix now stands   ║
+> ║    at 9x NEGATIVE/VOID, including GAUGE-FAILS (`f28eb39`) — which POSTDATES this document    ║
+> ║    and directly falsifies its "EP-clean by derivation ... cannot chaos" reasoning for the    ║
+> ║    static-gauge channel. A reader following this doc's decision tree today walks into a     ║
+> ║    frozen negative.                                                                          ║
+> ║  • The abstract's "W2 — the renormalized 2/pi is measured fact at the transition" claim is   ║
+> ║    SUPERSEDED by ERRATA E3 (docs/ERRATA_2026-07-09.md): the token is down-tiered to          ║
+> ║    JUMP-CONSISTENT-WITH-2/pi — the free point estimate is g_inf=0.504≈1/2, `c_fit` sits      ║
+> ║    pinned at its bound, and 2/pi survives only by CI-inclusion, not as a measured fact.      ║
+> ║  • READOUT-LEARNED-LINEAR-CEILING (`78863ea`) and W2-STANDS (`4412682`/`07a8704`) — both     ║
+> ║    now part of the hard negative core — are ABSENT from this document entirely.              ║
+> ║  • The EP / coherence-gate claims in the abstract and exec table read stronger than the      ║
+> ║    kernel: `finiteTempEP` certifies a static Gibbs-ensemble identity, not the operational     ║
+> ║    two-settle contrast (CARRIED, not proven); the E1 coherence gate has never once fired      ║
+> ║    PASS on a non-toy (mixed-sign) state (skip 6/6). See the adversarial audit for detail.     ║
+> ║                                                                                              ║
+> ║  For current state, read (in order): `foundation/STATE.md` (the live tracker) →              ║
+> ║  `docs/ERRATA_2026-07-09.md` (down-tiers E1-E11) → `docs/ADVERSARIAL_AUDIT_2026-07-09.md`    ║
+> ║  (the full 2026-07-09 audit record). This document is preserved as a HISTORICAL RECORD of    ║
+> ║  the 2026-07-06/07 state of the arc — its body is NOT edited below; corrections live only    ║
+> ║  in the documents just named.                                                                ║
+> ╚══════════════════════════════════════════════════════════════════════════════════════════╝
+
 # The Living Mind
 
 ### A mind as a continuously-running physical process, held at its own phase transition by its own homeostat

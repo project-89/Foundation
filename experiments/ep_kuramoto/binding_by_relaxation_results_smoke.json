@@ -359,21 +359,21 @@
     "reads_on_free_only": true
   },
   "runtime_projection": {
-    "sec_joint_relax_1": 0.002957761287689209,
-    "sec_sequential_1": 0.022425711154937744,
+    "sec_joint_relax_1": 0.0018635392189025879,
+    "sec_sequential_1": 0.007026255130767822,
     "trials_per_cell": 400,
     "cells": 36,
-    "projected_substrate_sec": 408.11376571655273,
+    "projected_substrate_sec": 154.84800338745117,
     "projected_phasecert_sec": 54.0,
-    "projected_total_sec": 462.11376571655273,
-    "projected_total_hours": 0.12836493492126466,
+    "projected_total_sec": 208.84800338745117,
+    "projected_total_hours": 0.05801333427429199,
     "note": "grid = 4 families x 3 op-points x 3 seeds x 400 trials x (joint+seq+shuffled); sequential runs the oracle-BEST order (fair), full N_SETTLE per step"
   },
   "prereg_gate": {
-    "committed": false,
-    "why": "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md has UNCOMMITTED changes (freeze it BEFORE launch)",
+    "committed": true,
+    "why": "committed",
     "prereg": "docs/BINDING_BY_RELAXATION_PREREG_2026-07-08.md"
   },
-  "smoke_seconds": 6.7,
+  "smoke_seconds": 6.3,
   "smoke_pass": true
 }

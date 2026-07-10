@@ -1,0 +1,125 @@
+{
+  "mode": "smoke_reservoir_null",
+  "spectral_radius_check": {
+    "sr": 4.000000000000001,
+    "ok": true
+  },
+  "paired_equality": {
+    "ok": true,
+    "joint_eq": true,
+    "seq_eq": true
+  },
+  "reservoir_reachability": {
+    "chance": 0.0016,
+    "by_rho": {
+      "1.2": {
+        "J_joint": 1.0,
+        "J_sequential": 1.0,
+        "no_unreachable_sentinel_sampled": true
+      },
+      "3.6": {
+        "J_joint": 0.8,
+        "J_sequential": 0.825,
+        "no_unreachable_sentinel_sampled": true
+      },
+      "6.0": {
+        "J_joint": 0.275,
+        "J_sequential": 0.3,
+        "no_unreachable_sentinel_sampled": true
+      },
+      "12.0": {
+        "J_joint": 0.025,
+        "J_sequential": 0.025,
+        "no_unreachable_sentinel_sampled": true
+      }
+    },
+    "best_rho": 1.2,
+    "best_J": 1.0
+  },
+  "synthetic_token_battery": {
+    "all_pass": true,
+    "cases": {
+      "BINDING-SURVIVES-RESERVOIR": {
+        "expected": "BINDING-SURVIVES-RESERVOIR",
+        "got": "BINDING-SURVIVES-RESERVOIR",
+        "match": true,
+        "inputs": {
+          "S": 0.2,
+          "R": 0.05
+        }
+      },
+      "RESERVOIR-BEATS": {
+        "expected": "RESERVOIR-BEATS",
+        "got": "RESERVOIR-BEATS",
+        "match": true,
+        "inputs": {
+          "S": 0.05,
+          "R": 0.2
+        }
+      },
+      "RESERVOIR-MATCHES": {
+        "expected": "RESERVOIR-MATCHES",
+        "got": "RESERVOIR-MATCHES",
+        "match": true,
+        "inputs": {
+          "S": 0.15,
+          "R": 0.15
+        }
+      },
+      "LIFT-VANISHES": {
+        "expected": "LIFT-VANISHES",
+        "got": "LIFT-VANISHES",
+        "match": true,
+        "inputs": {
+          "S": 0.0,
+          "R": 0.0
+        }
+      }
+    }
+  },
+  "precert": {
+    "all_pass": true,
+    "by_plant": {
+      "BINDING-SURVIVES-RESERVOIR": {
+        "S_true": 0.2,
+        "R_true": 0.05,
+        "hit_rate": 0.9966666666666667,
+        "pass": true
+      },
+      "RESERVOIR-BEATS": {
+        "S_true": 0.05,
+        "R_true": 0.2,
+        "hit_rate": 1.0,
+        "pass": true
+      },
+      "RESERVOIR-MATCHES": {
+        "S_true": 0.15,
+        "R_true": 0.15,
+        "hit_rate": 1.0,
+        "pass": true
+      },
+      "LIFT-VANISHES": {
+        "S_true": 0.0,
+        "R_true": 0.0,
+        "hit_rate": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "runtime_projection": {
+    "sec_joint_1": 0.0018126010894775391,
+    "sec_seq_1": 0.007031774520874024,
+    "cells": 48,
+    "trials_per_cell": 400,
+    "projected_total_sec": 169.81201171875,
+    "projected_total_hours": 0.047170003255208336,
+    "note": "grid = 3 seeds x 2 coupled families x 2 arms(S,R) x 4 grid points x 400 trials x (joint+sequential); nested-CV folds reuse these per-trial arrays at zero extra cost"
+  },
+  "prereg_gate": {
+    "committed": false,
+    "why": "docs/BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md"
+  },
+  "smoke_seconds": 0.7,
+  "smoke_pass": true
+}

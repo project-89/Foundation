@@ -1,0 +1,234 @@
+{
+  "mode": "smoke",
+  "construction": {
+    "G2_g": 1.0,
+    "G0_g": 0.0,
+    "G2_unique_frac": 1.0
+  },
+  "precert": {
+    "J_ruler": {
+      "detect_J": 1.0,
+      "reject_J": 0.03333333333333333,
+      "chance": 0.04000000000000001,
+      "detect_ok": true,
+      "reject_ok": true,
+      "pass": true
+    },
+    "phase_cert_ruler": {
+      "slow": {
+        "tau_e_samples": 12.57314570299678,
+        "label": "MARGINAL"
+      },
+      "fast": {
+        "tau_e_samples": 1.6450477889632387,
+        "label": "NOT-MARGINAL"
+      },
+      "detect_ok": true,
+      "reject_ok": true,
+      "n_read": 150,
+      "pass": true
+    },
+    "gradcheck": {
+      "fd_residual": 1.5999236657737725e-11,
+      "null_grad_max": 3.563543028286458e-18,
+      "detect_ok": true,
+      "null_ok": true,
+      "pass": true
+    },
+    "g_frac": 1.0,
+    "g0_frac": 0.0,
+    "frac_unique": 1.0,
+    "g_ok": true,
+    "pass": true
+  },
+  "self_test": {
+    "all_pass": true,
+    "cases": {
+      "LATTICE-WINS": {
+        "want": "LATTICE-WINS",
+        "got": "LATTICE-WINS",
+        "match": true
+      },
+      "LATTICE-LOSES-ACROSS-SIZES": {
+        "want": "LATTICE-LOSES-ACROSS-SIZES",
+        "got": "LATTICE-LOSES-ACROSS-SIZES",
+        "match": true
+      },
+      "ARMS-TIE(mixed)": {
+        "want": "ARMS-TIE",
+        "got": "ARMS-TIE",
+        "match": true
+      },
+      "ARMS-TIE(within-margin)": {
+        "want": "ARMS-TIE",
+        "got": "ARMS-TIE",
+        "match": true
+      },
+      "NEAR-2PI-AND-DRIFTS": {
+        "want": [
+          "OPTIMUM-NEAR-EDGE-AND-DRIFTS",
+          "2/pi(renormalized_K_R)"
+        ],
+        "got": [
+          "OPTIMUM-NEAR-EDGE-AND-DRIFTS",
+          "2/pi(renormalized_K_R)"
+        ],
+        "match": true
+      },
+      "NEAR-BETAC-AND-DRIFTS": {
+        "want": [
+          "OPTIMUM-NEAR-EDGE-AND-DRIFTS",
+          "lattice_beta_c(bare,1.12)"
+        ],
+        "got": [
+          "OPTIMUM-NEAR-EDGE-AND-DRIFTS",
+          "lattice_beta_c(bare,1.12)"
+        ],
+        "match": true
+      },
+      "ELSEWHERE-NO-DRIFT(flat)": {
+        "want": [
+          "OPTIMUM-ELSEWHERE-NO-DRIFT",
+          null
+        ],
+        "got": [
+          "OPTIMUM-ELSEWHERE-NO-DRIFT",
+          null
+        ],
+        "match": true
+      },
+      "ELSEWHERE-NO-DRIFT(near-but-not-converging)": {
+        "want": [
+          "OPTIMUM-ELSEWHERE-NO-DRIFT",
+          null
+        ],
+        "got": [
+          "OPTIMUM-ELSEWHERE-NO-DRIFT",
+          null
+        ],
+        "match": true
+      },
+      "SCHEDULE-BEATS-BEST-PIN": {
+        "want": "SCHEDULE-BEATS-BEST-PIN",
+        "got": "SCHEDULE-BEATS-BEST-PIN",
+        "match": true
+      },
+      "SCHEDULE-NO-GAIN": {
+        "want": "SCHEDULE-NO-GAIN",
+        "got": "SCHEDULE-NO-GAIN",
+        "match": true
+      }
+    },
+    "fired_physics": [
+      "ARMS-TIE",
+      "LATTICE-LOSES-ACROSS-SIZES",
+      "LATTICE-WINS"
+    ],
+    "fired_edge": [
+      "OPTIMUM-ELSEWHERE-NO-DRIFT",
+      "OPTIMUM-NEAR-EDGE-AND-DRIFTS"
+    ],
+    "fired_schedule": [
+      "SCHEDULE-BEATS-BEST-PIN",
+      "SCHEDULE-NO-GAIN"
+    ],
+    "all_reached": true
+  },
+  "drive_floor_check": {
+    "J_drive": 0.0,
+    "chance": 0.039999999999999994,
+    "within_tol": true
+  },
+  "real_cell_smoke": {
+    "runtime_sec": 0.8472719192504883,
+    "J_lattice": [
+      0.0,
+      0.5,
+      0.25
+    ],
+    "J_reservoir": [
+      0.0,
+      0.5,
+      0.25
+    ],
+    "J_schedule": [
+      0.0,
+      0.5,
+      0.25
+    ],
+    "J_shuffle": [
+      0.0,
+      0.5,
+      0.25
+    ],
+    "J_drive": [
+      0.0,
+      0.25,
+      0.0
+    ],
+    "candidates_lattice": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "candidates_reservoir": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "candidates_schedule": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "golden_lattice_J": 0.08333333333333333,
+    "golden_reservoir_J": 0.08333333333333333,
+    "g_frac": 1.0
+  },
+  "end_to_end_trace": {
+    "physics_token": "ARMS-TIE",
+    "physics_detail": {
+      "margins": {
+        "8": 0.0
+      },
+      "quanta_ok": false
+    },
+    "schedule_token": "SCHEDULE-NO-GAIN",
+    "schedule_detail": {
+      "margins": {
+        "8": 0.0
+      },
+      "quanta_ok": false
+    }
+  },
+  "determinism": {
+    "run_a": [
+      9.37126395,
+      6
+    ],
+    "run_b": [
+      9.37126395,
+      6
+    ],
+    "identical": true
+  },
+  "runtime_projection": {
+    "per_L_sec_one_seed": {
+      "8": 193.86229300498962,
+      "16": 217.5124740600586,
+      "32": 205.1613028049469
+    },
+    "n_seeds": 3,
+    "precert_sec": 60.0,
+    "projected_total_sec": 1909.6082096099854,
+    "projected_total_hours": 0.5304467248916626,
+    "note": "MEASURED: one REAL run_cell() per L at verdict config/fidelity (settle + EP mouth training + Python overhead, all three L's timed directly, not extrapolated from a single L) x n_seeds, + a fixed pre-cert allowance.  This is a single-core serial projection; run_cell(L,seed) is an independent unit of work, so an external process pool over the L_GRID x seeds cells (the checkpointing granularity) divides this by up to min(10, len(L_GRID)*n_seeds)=9 on the specified 10-core budget."
+  },
+  "prereg_gate": {
+    "committed": false,
+    "why": "docs/FALSIFIER_PREREG_2026-07-09.md is not git-tracked (commit it BEFORE launch)",
+    "prereg": "docs/FALSIFIER_PREREG_2026-07-09.md"
+  },
+  "smoke_seconds": 617.4,
+  "smoke_pass": true
+}

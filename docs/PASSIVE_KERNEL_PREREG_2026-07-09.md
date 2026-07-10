@@ -516,3 +516,68 @@ a REAL contest; N2 vs N0 now tests a genuinely-trained-vs-shuffled medium (with 
 medium's task headroom is modest). If the honest verdict on the fixed arms is `SETTLE-IS-INERT`,
 `PHYSICS-DECORATIVE`, or `PASSIVE-KERNEL`, it is reported as such — the fixes make the nulls STRONG so that a
 decorative lattice is called decorative. `--run` was NOT fired by this amendment.
+
+---
+
+## §B POST-VERDICT ERRATUM (appended 2026-07-09, adversarial audit — HISTORICAL-RECORD RULE: the body
+above is UNCHANGED; this block corrects it by quotation, it does not rewrite it)
+
+*Compiled from the 2026-07-09 five-finder/five-referee adversarial audit (kernel track). Full record:
+`docs/ADVERSARIAL_AUDIT_2026-07-09.md`. Cross-ref: `docs/ERRATA_2026-07-09.md` §E8/E10.*
+
+**(a) §9/§6.2 TIER CORRECTIONS — two kernel citations are CONDITIONAL, not unconditional, as tabled.**
+
+The provenance table (§9) and §6.2 ("what survives every token") both list, as flatly `PROVEN-KERNEL`
+with no conditional flag:
+
+> `kuramoto_binding_omegaLimit_subset_critical` (`BindingRelaxation.lean:164`) — settle's ω-limit set
+> `⊆` the joint critical set
+> `binding_unique_critical_of_strictMonoGrad` (`BindingRelaxation.lean:148`) — uniqueness on the
+> "convex branch"
+
+Verified directly against `BindingRelaxation.lean` this session: `:164`'s theorem is CONDITIONAL on the
+unproven hypothesis `hflow` (the global Kuramoto-flow construction is not yet ported to the clamped
+system — Flow-construction frontier, `:124`/`:168`); `:148`'s uniqueness is CONDITIONAL on the named
+convexity binder `StrictMonoGradOn` (`:137`), which holds only on a stated branch and is **NEVER
+global** (the XY/Kuramoto energy is non-convex globally). Both are correctly flagged CONDITIONAL
+elsewhere in the program (`STATE.md` KERNEL STATE section; `BINDING_VS_SEPARATION_2026-07-08.md:52-53`
+— "PROVEN-KERNEL, CONDITIONAL — asserted on the branch"; `CONTRACTION_BUDGET_2026-07-08.md:68` — "leg-
+iii cond."). This prereg's §9/§6.2 tables are the un-flagged citations; correct them to:
+
+> `kuramoto_binding_omegaLimit_subset_critical` — PROVEN-KERNEL, **CONDITIONAL on `hflow`** (unproven;
+> the Flow construction has not been ported to the clamped system)
+> `binding_unique_critical_of_strictMonoGrad` — PROVEN-KERNEL, **CONDITIONAL on `StrictMonoGradOn`**
+> (holds on a stated branch only, never globally)
+
+**(b) The §1.2 "a feedforward map provably cannot enforce joint consistency" claim cites no existing
+theorem — RECLASSIFY HEURISTIC.**
+
+§1.2 point 2 (line ~109-117) reads: *"A feedforward map **provably cannot** enforce joint consistency of
+a NOVEL constraint combination... (`Kuramoto.lean:36` `kuramotoEnergy`; `kuramoto_bddBelow:51`; settle =
+gradient flow to the joint critical set, `BindingRelaxation.lean:164` ...; and uniqueness on the convex
+branch `:148` ...). A one-shot feedforward map is not a fixed-point solver... cannot compute it in one
+pass."* No cited node — nor any other node in the kernel — states or proves an impossibility result
+about feedforward maps; the citations are entirely about the SETTLE's own mathematics (that it IS a
+gradient flow to the critical set, conditionally per (a) above). The "provably cannot" is the rig
+author's own argument from universal-approximation intuition dressed in kernel citations; universal
+approximation theorems in fact cut the other way at unconstrained size, so the claim, while plausible as
+a *practical* capacity argument at MATCHED, bounded DOF (which is what §2's matched-capacity design
+actually tests), is not a theorem. **Action: strike "provably cannot"; reclassify the claim
+`HEURISTIC` — the pinned N0-vs-N1 margin (§5.1 `SETTLE_MARGIN`) is the actual empirical test of this
+claim, and it stands unaffected; only the word "provably" and the theorem-style citation dressing are
+withdrawn.**
+
+**(c) Cross-reference: this prereg's own headline is scoped by ERRATA E8/E10.**
+
+`docs/ERRATA_2026-07-09.md` E8 down-tiers the sibling `PHYSICS-DECORATIVE` finding to **NOT
+ESTABLISHED** (asymmetric optimization of controls: the competitor arm N3 was swept to maximize the
+score it was graded on while N0 was pinned at `K_CRIT=0.90`, a constant imported from a different
+substrate) and E10 names the general failure mode ("the same flaw manufactured our strongest positive
+and our strongest negative — the bias has no direction"). This prereg's own §2 N3 construction (spectral
+radius `ρ` **swept to its best held-out value**, §2 "N3, precisely") and N0's construction should be
+read against that finding before any verdict from `passive_kernel.py --run` is trusted: confirm N0's
+operating point is NOT pinned at an imported constant, and that N3's sweep is genuinely held-out
+(inner-fold-selected, outer-fold-scored per the PRIME DIRECTIVE) before crediting any `LATTICE-DOES-
+WORK` or `PASSIVE-KERNEL` token this rig produces. Neither §5.1's pinned margins nor this prereg's own
+token logic are altered by (a)-(c); what changes is the tier of two citations and the removal of one
+unsupported "provably."
