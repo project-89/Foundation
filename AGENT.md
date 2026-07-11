@@ -162,7 +162,7 @@ follow-ups are now inherited facts: passive-kernel arms tie at matched selection
 the reservoir null; and "the gradient is dead" remains rejected. These repair the two old labels without
 establishing the larger coherence-first thesis.
 
-**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` remains the **only `kind: assumed` node in all 180**.
+**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` remains the **only `kind: assumed` node in all 186**.
 `CLR.lean` proves repulsion only on the named `c=1` certificate slice; the later reconciliation shows the
 renormalized `c*≈0.607` bonds can pin at 2/π. Never collapse bare coupling, renormalized jump, memory edge,
 and task-optimal operating point into one object: the symmetric falsifier killed bare-2/π as the optimum
@@ -270,9 +270,9 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
 
 ## §6. Kernel state + methodology verdict (verify against disk)
 
-**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **180 nodes**, `node_count: 180`, allowlist
+**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **186 nodes**, `node_count: 186`, allowlist
 `{propext, Classical.choice, Quot.sound}` (some nodes use a 2-axiom subset — legal), **no `sorry`**,
-rung-clean. 179 `proven` + 1 `assumed` (= `K_BKT`). Lean build, GenViews, and strict graph checks are
+rung-clean. 185 `proven` + 1 `assumed` (= `K_BKT`). Lean build, GenViews, and strict graph checks are
 green; only an exact clean `bash ci/check.sh` receipt covers the complete gate for later bytes.
 - Files landed this arc: `Cancellation.lean` (`antisym_dsum_symm_zero` — graph-independent;
   `kuramotoGrad_eq_symPart`) · `BindingRelaxation.lean` (`binding_omegaLimit_subset_critical` **CONDITIONAL

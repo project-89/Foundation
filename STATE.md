@@ -8,7 +8,7 @@ Current machine snapshot:
 
 - 26 claims: 2 proven, 2 empirical, 22 frontier.
 - 9 work packets; `./foundationctl status` and `next` decide the live queue.
-- 180 Lean nodes: 179 proven, 1 assumed (`K_BKT = 2/π`); no `sorry`; allowlist-clean and rung-clean.
+- 186 Lean nodes: 185 proven, 1 assumed (`K_BKT = 2/π`); no `sorry`; allowlist-clean and rung-clean.
 - Living Mind V3: 18 organs, 77 interfaces, 6 clocks, 10 gaps, 6 exogenous channels, 54/54 rungs open and 0 closed.
 
 Release truth is `bash ci/check.sh` on an exact clean commit; a remembered green run is not a receipt for later bytes.
@@ -114,22 +114,31 @@ labels included unconverged transients, saddles, and flat connectivity; a high
 straight chord does not prove a path-crossing barrier. Those labels are not
 multistability evidence.
 
-`LM-N2-C9-THEORY` remains `scout`. `CycleWinding.lean` now contributes seven
-kernel-checked declarations: exact winding closure; a generic anchored grounded-
-Hessian criterion under explicit hypotheses; the four principal q indices
-`{-1,0,1,2}` with positive constraint curvature; and a boundary gap **if** a
-global quadratic lower bound is supplied.
+`LM-N2-C9-THEORY` remains `scout`. `CycleWinding.lean` now contributes thirteen
+kernel-checked declarations. In addition to exact winding closure, the generic
+anchored grounded-Hessian criterion, four principal q indices
+`{-1,0,1,2}` with positive constraint curvature, and a boundary gap **if** a
+global quadratic lower bound is supplied, Lean now proves the source-faithful
+three-channel counts `64 = 4 diagonal + 60 off-diagonal`, the exact disjoint
+`100 = 3 clamped + 27 free-band + 70 background` coordinate partition, and
+conditional zero-column kernel/non-injectivity results for the singular
+zero-medium endpoint.
 
-Negative scope is load-bearing: there is no concrete `Fin 9` critical point,
-no full-N1/full-torus root, no persistence under coupling to the rest of N1,
-no four certified basins, no path-crossing barrier, and no reachability,
-predictability, or steering result.
+Negative scope is load-bearing: the four synchronized analytic triples cover
+only 4 of 64 replicated endpoint products, and 70 background coordinates make
+the zero-medium full-coordinate endpoint singular. There is no concrete
+`Fin 9` critical point, no full-N1/full-torus root, no completeness-preserving
+homotopy, no persistence under coupling to the rest of N1, no four certified
+basins, no path-crossing lower barrier, and no reachability, predictability, or
+steering result.
 
 `certs/n2_strict_minima/test_checker.py` is a quarantined schema-v1 regression:
 exact rational arithmetic plus executable saddle, gauge-null, and curved-path
 countermodels. Its CI PASS certifies instrument behavior, not C9 feasibility.
-No continuation or sweep is authorized before a fresh concrete Fin 9/full-N1
-production evaluator, preregistration, and separately assigned fresh-context review.
+No continuation or sweep is authorized before a fresh production packet has a
+nonsingular homotopy/completeness rule covering or lawfully quotienting all 64
+products, a safe-direction lower-barrier theorem on the same full-energy roots,
+an exact evaluator, preregistration, and separately assigned fresh-context review.
 
 ## Evidence scoreboard
 
