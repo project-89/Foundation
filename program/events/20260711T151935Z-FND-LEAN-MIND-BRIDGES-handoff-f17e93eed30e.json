@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-07-11T15:19:35.816751Z",
+  "branch": "codex/fnd-runtime-bridge",
+  "commit": "95483efefa871243d36e5c49affbcaf2c1f56efc",
+  "content_sha256": "f17e93eed30eb0a963a6b1bfb86ca05ab89c4318c8466edc09cbbe478707c56b",
+  "id": "20260711T151935Z-FND-LEAN-MIND-BRIDGES-handoff-f17e93eed30e",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260711T151919Z-FND-LEAN-MIND-BRIDGES-referee-6722af59a9dc.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator may consume the latest V2 review event 6722af59a9dc; keep both append-only review records and use the committed-report-before-record procedure for all future referees."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T151858Z-fresh-runtime-referee-d0a1fdc6",
+    "status": "complete",
+    "summary": "Restored the exact original event-bound report bytes (SHA-256 63943c0a), committed immutable V2 review (SHA-256 d11bcba3), recorded a fresh PASS event against commit 95483ef, and verified strict program integrity. No append-only event was modified or removed.",
+    "validation": [
+      "sha256sum both referee reports; cmp restored V1 against dangling blob bdc698d; ./foundationctl check --strict PASS"
+    ]
+  },
+  "schema_version": 1
+}
