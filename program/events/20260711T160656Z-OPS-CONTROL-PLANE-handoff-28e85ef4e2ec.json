@@ -1,0 +1,32 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T16:06:56.304414Z",
+  "branch": "codex/referee-receipt-hardening",
+  "commit": "4282ed8afb707741dea2b5727c493c3221793fae",
+  "content_sha256": "28e85ef4e2ec8de5c8c1f39a95c1c307544404432d6e67a33b7bb4cf0520c295",
+  "id": "20260711T160656Z-OPS-CONTROL-PLANE-handoff-28e85ef4e2ec",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh control-plane referee reviews exact repair commit 4282ed8afb707741dea2b5727c493c3221793fae; no lifecycle transition.",
+      "After integration and all handoffs, integrator refreshes generated program views and runs full CI."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T155419Z-codex-sol-3f6ca845",
+    "status": "complete",
+    "summary": "Closed FATAL F1: strict validation now binds every post-cutover referee report SHA to the exact blob in reviewed_commit, backdate-resistant via commit-time enforcement; cmd_referee emits the committed-blob SHA; forged absent/dirty report events fail; legitimate content/mode workflows remain fail-closed. Repaired both stale integration fixtures by preserving modern artifacts and committed role assignments; corrected stale diagnostic and node-count assertion. Durable FATAL report/event unchanged.",
+    "validation": [
+      "Focused forged-event regression PASS (1/1) at candidate 4282ed8afb707741dea2b5727c493c3221793fae",
+      "Full tests.test_foundationctl_integration PASS (5/5, 128.223s); referee baseline was FAIL 2/4",
+      "Full tests.test_foundationctl: 18/19 PASS; sole failure is pre-existing generated/program_status.md event count 55 versus current 59, intentionally untouched by scoped builder and requiring final integrator render",
+      "python3 -m py_compile foundationctl tests/test_foundationctl.py tests/test_foundationctl_integration.py PASS",
+      "./foundationctl check --strict PASS: 26 claims, 9 packets, 59 events, 18 organs, 180 Lean nodes",
+      "git diff --check 5f3be57 HEAD PASS"
+    ]
+  },
+  "schema_version": 1
+}
