@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T23:13:39.518603Z",
+  "branch": "codex/semantic-v14-referee-record",
+  "commit": "bb479b2902516406da44d831cf0d739b149d0002",
+  "content_sha256": "921400ba28c902fc58d0e925cdb7bd14445091963d792a25467932b68ad46436",
+  "id": "20260711T231339Z-LM-SEMANTIC-EAR-MOUTH-handoff-921400ba28c9",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Repair and hostile-review causal artifact rotation, then perform a fresh v1.4 rereview against the exact repaired integration HEAD."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T224455Z-fresh-ear-mouth-referee-a1d2f582",
+    "status": "failed",
+    "summary": "Aborted before transition: historical review validation depended on mutable live artifact statuses, exposing the need for causal atomic artifact rotation. Partial manual status edits and the uncommitted referee event were removed; no lifecycle transition or scientific compute occurred.",
+    "validation": [
+      "./foundationctl check --strict (PASS before handoff)"
+    ]
+  },
+  "schema_version": 1
+}
