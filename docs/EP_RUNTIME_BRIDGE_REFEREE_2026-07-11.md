@@ -1,13 +1,9 @@
 # EP runtime bridge fresh referee — 2026-07-11
 
-**Scientific candidate:** `48f0fe1acffde5b2bf38f801f2f5c890bf49cd6b`
-
-**Author handoff tip:** `23eebac288c0df5c676ae1283b1317078f9382ea`
-
-**Verdict:** **PASS**, narrowly for the first formal contract
-
-**Review kind:** design
-
+**Scientific candidate:** `48f0fe1acffde5b2bf38f801f2f5c890bf49cd6b`  
+**Author handoff tip:** `23eebac288c0df5c676ae1283b1317078f9382ea`  
+**Verdict:** **PASS**, narrowly for the first formal contract  
+**Review kind:** design  
 **Independence:** fresh-context same-model procedural separation; not independent
 Rust translation validation, empirical replication, or a security audit.
 
