@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:56:57.977591Z",
+  "branch": "codex/foundation-integration",
+  "commit": "87861f1451798c59b9af4ac0180b8d503122ea47",
+  "content_sha256": "023890b3cb3c0ac05edb8785c69f19ec5ed1b51b7449ad46a06a5a4b9e980f4d",
+  "id": "20260711T115657Z-OPS-CONTROL-PLANE-handoff-023890b3cb3c",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Rewrite STATE and correct AGENT under a fresh scoped session, then render deterministic views."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T115639Z-codex-sol-e20daf3c",
+    "status": "complete",
+    "summary": "Added STATE.md to the reviewed control-plane packet scope so the compact cross-session operational memory can be repaired under an explicit integrator lease.",
+    "validation": [
+      "./foundationctl check --strict"
+    ]
+  },
+  "schema_version": 1
+}
