@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-ear-mouth-built-referee",
+  "at": "2026-07-11T21:39:55.008722Z",
+  "branch": "codex/semantic-built-referee",
+  "commit": "d03a8c48b3621c591bc240761fe1a7d3368a204e",
+  "content_sha256": "f4393f6e9596f9c281860c93456bed2921e3d79255f70de46b03c36902131b8a",
+  "id": "20260711T213955Z-LM-SEMANTIC-EAR-MOUTH-handoff-f4393f6e9596",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T213925Z-LM-SEMANTIC-EAR-MOUTH-referee-85b65abe3129.json",
+      "?? program/events/20260711T213937Z-LM-SEMANTIC-EAR-MOUTH-transition-3604872ebf22.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Builder repairs both exact-contract defects, records superseding built-candidate receipts, and requests a fresh rereview; do not fire the current rig."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260711T213557Z-fresh-ear-mouth-built-referee-10051a8e",
+    "status": "complete",
+    "summary": "FATAL built-rig review landed against exact source commit 850ac697 and all five built-candidate receipts. Geometry weights are not consumed by G_cut; checkpoint bundle accounting omits canonical JSON. Packet is built_referee_blocked. One non-scientific smoke and adjudicator passed; no calibration or verdict ran.",
+    "validation": [
+      "five Git blobs/bytes/SHA exact; smoke 6c9ec047b2f3931fb34c757dd629b21e6a913f0e805d069952224cd7029bc113 scientific=false adjudicator valid=true",
+      "foundationctl strict/render at attacked tip PASS; 27 control unit tests PASS; calibration and verdict commands fail closed at building stage"
+    ]
+  },
+  "schema_version": 1
+}
