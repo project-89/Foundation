@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-arch-v3-referee",
+  "at": "2026-07-11T20:51:03.164383Z",
+  "branch": "codex/capability-path-referee",
+  "commit": "174e6efdaaec1706dff61f0155658ab7c4a622db",
+  "content_sha256": "eb5131e8afd742ebcb0c9216a07d09372749095e6b96e08807aa9fa271a36a84",
+  "id": "20260711T205103Z-LM-ARCH-V3-referee-eb5131e8afd7",
+  "kind": "referee",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "Fresh isolated worktree; did not author candidate; independently recomputed orphan and closure censuses and ran hostile mutations; no scientific compute.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/LM_ARCH_V3_CAPABILITY_PROFILE_REFEREE_2026-07-11.md",
+    "review_kind": "design",
+    "reviewed_commit": "174e6efdaaec1706dff61f0155658ab7c4a622db",
+    "role": "referee",
+    "session": "20260711T204406Z-fresh-lm-arch-v3-referee-0341fa09",
+    "sha256": "3eb2fb42614d07f9fb7c5603d894e8ec2093b7008c9aa64c56ac97e074f97b3f",
+    "summary": "FATAL: port closure is correct, but source identities, budget semantics, exact binding IDs, and selected clocks are not sealed; hostile semantic drift passes strict validation.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
