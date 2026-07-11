@@ -12,17 +12,17 @@
     "Oracle/BPTT clears a frozen informativeness margin before physical training",
     "Held-out semantic variants are disjoint from selection and training",
     "Ear and mouth gradient blocks pass centered finite-difference checks",
-    "Full system beats fixed M-1, hash, scrambled ear, mouth-off and untrained mouth with symmetric selection"
+    "Full system beats fixed M-1, hash, untrained and scrambled ears, mouth-off, untrained mouth, phase-shuffle, d0 and body-bypass controls under one globally selected operating cell"
   ],
   "prerequisites": [],
   "roles": {"orchestrator": "michael", "author": "codex-ear-mouth-author", "referee": "fresh-ear-mouth-referee", "builder": "codex-ear-mouth-builder", "built_rig_referee": "fresh-ear-mouth-built-referee", "executor": "ear-mouth-executor", "adjudicator": "fresh-ear-mouth-adjudicator", "integrator": "codex-sol"},
   "write_scope": ["docs/*EAR*MOUTH*", "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_*", "experiments/ep_kuramoto/*ear*mouth*", "program/packets/LM-SEMANTIC-EAR-MOUTH.json"],
   "artifacts": [
     {"kind": "prior-void", "path": "experiments/ep_kuramoto/ear_mouth_training_results.json", "status": "verified", "sha256": "7f004cc0c60be85f28e4dfd313f55518a11eaa95649ab8a753451e40eac79b29", "bytes": 28110, "commit": "ba025b8cacbc3ad945e95a0dd5c17bfe8298e7b0", "legacy_import": true},
-    {"kind": "fresh-prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG.md", "status": "expected"}
+    {"kind": "fresh-prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG.md", "status": "frozen", "gate_role": "freeze_candidate", "sha256": "150239a6edf90adb9fe3ec493d828dc2d0ed8bae203a1cf02d54c119a77b5bee", "bytes": 31081, "commit": "340904ce58f5d9f618a103c7940acf041b0e316c", "receipt_event_id": "20260711T153752Z-LM-SEMANTIC-EAR-MOUTH-artifact-5a130f705f3c"}
   ],
   "history": [
     {"stage": "proposed", "at": "2026-07-11T08:15:00Z", "actor": "codex-sol", "reason": "The prior vehicle was unlearnable even for BPTT; a fresh vehicle is an upstream Living Mind gate.", "legacy_import": true}
   ],
-  "next_action": "Author the vehicle and control slate without reusing the failed grammar; independent referee must approve before code."
+  "next_action": "Fresh referee must attack the exact content-addressed preregistration and may return FATAL; no rig or smoke is authorized before a reviewed proposed-to-frozen transition."
 }
