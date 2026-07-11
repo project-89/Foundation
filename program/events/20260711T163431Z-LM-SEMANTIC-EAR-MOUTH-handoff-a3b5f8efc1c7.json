@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T16:34:31.700720Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "04eaef5bb18f9bb703f1133472401296368782e4",
+  "content_sha256": "a3b5f8efc1c77a6521249460af7a261046ef33965e71a5439c8c2737c96c4c50",
+  "id": "20260711T163431Z-LM-SEMANTIC-EAR-MOUTH-handoff-a3b5f8efc1c7",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Cherry-pick report 3cc2131 and event 04eaef5 onto hardened integration; record a current-head review if required, then transition proposed to referee_blocked without editing old history."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T162819Z-fresh-ear-mouth-referee-418eb3d0",
+    "status": "blocked",
+    "summary": "Scientific review complete and durably FATAL, but semantic branch control validator retroactively compares v1 history against the future v1.1 review, so proposed->referee_blocked cannot execute without falsifying history. Report and referee event are committed; packet remains proposed for hardened integration transition.",
+    "validation": [
+      "v1.1 prereg SHA-256 and Git blob agree: 15bffb88a30d9f55c07b9226446594f481909de2a69f4759480b146a47fe11ea, 30522 bytes",
+      "Independent split/M1/G2/bypass/budget recomputation recorded in committed FATAL report 3cc21310f1d8936374248208e528fc0934e0c384",
+      "Referee event 3bc6d2cc46439f5c8e0185c98e490325663cb59da40abfbcd9ab4ba500f375dc binds report commit and artifact receipt 706c09dc6aa9"
+    ]
+  },
+  "schema_version": 1
+}
