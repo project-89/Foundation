@@ -19,8 +19,12 @@
     {"kind": "implementation", "path": "foundationctl", "status": "present"},
     {"kind": "test", "path": "tests/test_foundationctl_integration.py", "status": "present"},
     {"kind": "referee", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "final-release-referee", "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "final-release-referee", "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "receipt-hardening-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_2026-07-11.md", "status": "present"},
+    {"kind": "receipt-hardening-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_V2_2026-07-11.md", "status": "present"},
+    {"kind": "causal-history-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "causal-history-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "A temporary-repository exploit mutates durable state, forges a stage/evidence edge, overlaps an aliased lease, or silently drops a corrupted bus record while all committed checks pass.",
-  "next_obligation": "The scoped local-workflow release PASS covers exact core commit 45d5ac6, not later integrated bytes. Retain building until the current candidate passes exact full CI, receives a verified built-candidate receipt and fresh built-rig review, and keeps the cooperative-local threat boundary explicit."
+  "next_obligation": "Receipt hardening and causal-history repair each retain both their FATAL and later PASS reports, but those reviews cover earlier exact candidates. Retain building until the final integrated candidate passes exact full CI, receives a verified built-candidate receipt and fresh built-rig review, and keeps the cooperative-local threat boundary explicit."
 }

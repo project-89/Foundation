@@ -145,6 +145,18 @@ retired; the C9 theory packet is a quarantined scout. Living Mind V3 is a synthe
 with 18 organs, 77 interfaces, 10 gaps, and 54 open/0 closed rungs. Its consistency PASS is not a
 scientific capability verdict. No complete mind, continual-language, or agency verdict exists.
 
+**CURRENT SEMANTIC EAR/MOUTH LEDGER:** preserve the whole failed-design chain. v1 is immutable FATAL
+(F1-F8); v1.1 is immutable FATAL (remaining F1-F6); v1.2 is immutable FATAL (missing planted bytes,
+non-executable gradient ruler, incomplete settle census, undefined I/O/timing boundary, ambiguous
+loss/ties, and a false token). Exact v1.3 preregistration and canonical fixture bytes received a fresh
+PASS and are frozen, but no v1.3 rig, smoke, calibration, training, or verdict existed at that freeze.
+It is therefore no scientific result. Even a later joint PASS is scoped to one finite synthetic
+one-step episode: three simultaneous symbols, two objects, and one externally requested action. It says
+nothing by itself about natural language, sequence memory, continual learning, thought, agency, or a mind.
+The code-reviewed future closure contracts for `EAR-2`, `SEPARATION-2`, and `MOUTH-3` are permissions,
+not closures: each requires its own exact positive organ token inside the committed shared result plus a
+distinct claim-bound receipt. A negative or partial composite cannot drag any positive rung closed.
+
 **THE CENTRAL FINDING — ASYMMETRIC OPTIMIZATION OF CONTROLS ("who gets swept").** See §0. Its frozen
 follow-ups are now inherited facts: passive-kernel arms tie at matched selection budget; binding survives
 the reservoir null; and "the gradient is dead" remains rejected. These repair the two old labels without
@@ -272,6 +284,11 @@ green; only an exact clean `bash ci/check.sh` receipt covers the complete gate f
   carrier/reciprocity, `K_Lean = K_runtime/2` drift normalization, centered finite-EP accounting,
   settle-error bound, scheduler specification, and `K_fast`-only update ownership). These bridge
   declarations do **not** certify the current Rust sparse/f32 trace or its grounded-eigenvalue telemetry.
+- **Two exact Rust defects are now pinned.** `ep_grounded_lambda2` computes the full active-graph Fiedler
+  value, not the clamped free-Hessian minimum: a three-node unit chain gives `1` versus
+  `(3-sqrt(5))/2 ≈ 0.382` when one endpoint is grounded. The resulting `N*` is computed after the free
+  settle, stored as telemetry, and never controls or certifies any free/plus/minus settle depth. Do not
+  cite its name as a depth certificate.
 - **The engine's ω-drive at `organism.rs:272` is NOT EP-clean** (`self.l1.omega[i] = drive[i]`): the tilt
   energy is **unbounded-below and multivalued on the torus**, so EP's Gibbs premise fails. The frozen
   fair-gain channel test nevertheless found ω and clamp equally informative for inference; this is now an
