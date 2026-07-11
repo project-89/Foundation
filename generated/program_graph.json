@@ -730,7 +730,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 1,
+  "event_count": 16,
   "packets": [
     {
       "claim_ids": [
@@ -812,11 +812,25 @@
       "claim_ids": [
         "LM-N2-STEERING"
       ],
+      "id": "LM-N2-C9-THEORY",
+      "lane": "living_mind",
+      "prerequisites": [
+        "LM-N2-V24",
+        "LM-N2-V3-CYCLE"
+      ],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
       "id": "LM-N2-V24",
       "lane": "living_mind",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "building",
+      "stage": "void",
       "work_kind": "empirical"
     },
     {
@@ -829,7 +843,7 @@
         "LM-N2-V24"
       ],
       "priority": "P0",
-      "stage": "referee_blocked",
+      "stage": "retired",
       "work_kind": "empirical"
     },
     {

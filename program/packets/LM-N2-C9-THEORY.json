@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "LM-N2-C9-THEORY",
+  "title": "N2 anchored C9 strict-minimum theory and certificate",
+  "lane": "living_mind",
+  "claim_ids": ["LM-N2-STEERING"],
+  "stage": "scout",
+  "priority": "P0",
+  "work_kind": "formal",
+  "objective": "Before any new vehicle sweep, prove the anchored cycle winding/strictness skeleton and build a fail-closed checker that can certify continuous roots, free-Hessian positivity, symmetry quotient, decoder margin and a lower isolation barrier in the full N1 energy.",
+  "success_criteria": [
+    "Lean proves the anchored connected-graph Hessian criterion and the C9,w=2 four-branch count for the constraint subsystem",
+    "A versioned certificate schema records interval roots, gradient enclosure, positive LDL/eigen witness, symmetry representative, decoder interval margin and isolating-ball bound",
+    "Mutation fixtures reject saddles, unconverged endpoints, gauge orbits, duplicate labels, salted RNG, high-chord false barriers and malformed checkpoints",
+    "One disclosed continuation follows the four analytic C9 roots into the full torus without comparing candidate families by observed B",
+    "Any failed continuation stops for a new design review; it cannot activate a fallback family automatically",
+    "Only a fresh integrated prereg and independent referee can create a later verdict packet"
+  ],
+  "prerequisites": ["LM-N2-V24", "LM-N2-V3-CYCLE"],
+  "roles": {
+    "orchestrator": "michael",
+    "scout": "codex-n2-design-review",
+    "author": "",
+    "referee": "",
+    "builder": "",
+    "built_rig_referee": "",
+    "executor": "",
+    "adjudicator": "",
+    "integrator": "codex-sol"
+  },
+  "write_scope": [
+    "docs/N2_STRICT_MINIMUM_*",
+    "Foundation/Rung0_Substrate/CycleWinding.lean",
+    "Foundation.lean",
+    "certs/n2_strict_minima",
+    "experiments/n2_strict_minima",
+    "program/packets/LM-N2-C9-THEORY.json",
+    "docs/referee_transcripts/N2_C9_*"
+  ],
+  "artifacts": [
+    {"kind": "design-review", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"},
+    {"kind": "lean-theory", "path": "Foundation/Rung0_Substrate/CycleWinding.lean", "status": "expected"},
+    {"kind": "certificate-checker", "path": "certs/n2_strict_minima/check.py", "status": "expected"},
+    {"kind": "mutation-fixtures", "path": "experiments/n2_strict_minima/fixtures", "status": "expected"}
+  ],
+  "history": [
+    {"stage": "scout", "at": "2026-07-11T09:25:08Z", "actor": "codex-n2-design-review", "reason": "Opened a theory-first successor after v2.4 VOID and §13 retirement; no new family sweep or verdict is authorized.", "initial": true}
+  ],
+  "next_action": "Assign distinct author/referee actors and formalize the cycle/Hessian/isolation lemmas before writing a continuation scout."
+}
