@@ -13,7 +13,7 @@
     "A noncollapse, nonchaotic operating window",
     "Readable state and a downstream causal task"
   ],
-  "depends_on": ["LM-BINDING-JOINT", "LM-RETENTION-CRITICAL", "LM-N2-STEERING", "LM-MOUTH-LEARNED"],
+  "depends_on": ["LM-BINDING-JOINT", "LM-RETENTION-CRITICAL", "LM-N2-STEERING", "LM-MOUTH-LEARNED", "LM-TEMPORAL-CREDIT", "LM-ARCHIVE-REPLAY", "LM-HOMEOSTAT-MULTIPHASE"],
   "formalization": {"lean_decls": [], "certs": []},
   "evidence": [
     {"kind": "synthesis", "path": "docs/GENERATION_AS_ROLLING_RELAXATION_2026-07-08.md", "status": "present"},

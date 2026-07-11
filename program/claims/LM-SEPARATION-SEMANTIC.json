@@ -24,8 +24,11 @@
   "evidence": [
     {"kind": "result", "path": "experiments/ep_kuramoto/drive_maps_verdict_results.json", "status": "verified"},
     {"kind": "result", "path": "experiments/ep_kuramoto/grown_encoder_results.json", "status": "verified"},
-    {"kind": "result", "path": "experiments/ep_kuramoto/w2_intervention_results.json", "status": "verified"}
+    {"kind": "result", "path": "experiments/ep_kuramoto/w2_intervention_results.json", "status": "verified"},
+    {"kind": "prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md", "status": "frozen"},
+    {"kind": "prereg-fixtures", "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json", "status": "frozen"},
+    {"kind": "prereg-referee-pass", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_3_REFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "Learned map does not beat M-1, random JL, golden hash, scrambled/private targets and the no-settle ceiling on disjoint semantic variants.",
-  "next_obligation": "Unify this with the semantic-ear packet and require held-out synonym/style generalization plus causal task use."
+  "next_obligation": "Build the exact frozen v1.3 rig, schema, requirements, config and adjudicator; run machinery-only smoke; then stop for an independent built-rig review. No calibration, training or verdict compute is authorized before that PASS."
 }

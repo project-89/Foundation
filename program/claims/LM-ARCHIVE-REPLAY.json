@@ -13,7 +13,7 @@
     "Semantic key independent of answer leakage",
     "Fixed archive/replay budget"
   ],
-  "depends_on": ["LM-EAR-SEMANTIC", "LM-SEPARATION-SEMANTIC"],
+  "depends_on": ["LM-EAR-SEMANTIC", "LM-SEPARATION-SEMANTIC", "LM-EP-LOCAL-LEARNING", "LM-TEMPORAL-CREDIT"],
   "formalization": {"lean_decls": [], "certs": []},
   "evidence": [
     {"kind": "result", "path": "experiments/ep_kuramoto/flash_routing_results.json", "status": "verified"},

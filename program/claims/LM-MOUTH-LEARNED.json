@@ -25,8 +25,11 @@
   "evidence": [
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/Mouth.lean", "status": "verified"},
     {"kind": "prereg", "path": "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md", "status": "frozen"},
-    {"kind": "result", "path": "experiments/ep_kuramoto/ear_mouth_training_results.json", "status": "verified"}
+    {"kind": "result", "path": "experiments/ep_kuramoto/ear_mouth_training_results.json", "status": "verified"},
+    {"kind": "prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md", "status": "frozen"},
+    {"kind": "prereg-fixtures", "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json", "status": "frozen"},
+    {"kind": "prereg-referee-pass", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_3_REFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "Oracle can decode but EP mouth cannot beat mouth-off/untrained/unigram; or oracle itself cannot decode, proving the body did not form the information.",
-  "next_obligation": "Build a fresh learnable vehicle and preserve mouth-off, untrained, phase-shuffle, d0 and BPTT/oracle controls."
+  "next_obligation": "Build the exact frozen v1.3 rig, schema, requirements, config and adjudicator; run machinery-only smoke; then stop for an independent built-rig review. No calibration, training or verdict compute is authorized before that PASS."
 }

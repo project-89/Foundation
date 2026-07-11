@@ -28,8 +28,11 @@
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/Zeeman.lean", "status": "verified"},
     {"kind": "design", "path": "docs/THE_EAR_2026-07-08.md", "status": "present"},
     {"kind": "prereg", "path": "docs/DRIVE_MAPS_PREREG_2026-07-08.md", "status": "present"},
-    {"kind": "result", "path": "experiments/ep_kuramoto/drive_maps_verdict_results.json", "status": "present"}
+    {"kind": "result", "path": "experiments/ep_kuramoto/drive_maps_verdict_results.json", "status": "present"},
+    {"kind": "prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md", "status": "frozen"},
+    {"kind": "prereg-fixtures", "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json", "status": "frozen"},
+    {"kind": "prereg-referee-pass", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_3_REFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "Learned semantic ear fails to beat fixed M-1, golden hash, scrambled/private vectors and an untrained ear under the same body, mouth and selection budget.",
-  "next_obligation": "Use a fresh vehicle whose BPTT/oracle ceiling clears the frozen informativeness margin, then score disjoint synonyms and relational variants causally."
+  "next_obligation": "Build the exact frozen v1.3 rig, schema, requirements, config and adjudicator; run machinery-only smoke; then stop for an independent built-rig review. No calibration, training or verdict compute is authorized before that PASS."
 }
