@@ -1,0 +1,22 @@
+{
+  "actor": "codex-n2-theory-author",
+  "at": "2026-07-11T19:38:36.460933Z",
+  "branch": "codex/n2-replication-formal",
+  "commit": "c4ad60ac42acb70eb9203e431970dac4664ee779",
+  "content_sha256": "48067a0ffd96d7d13ecd1feac791e4cc1fe4f5ed2c26530a3cf8c60dc74d055a",
+  "id": "20260711T193836Z-LM-N2-C9-THEORY-artifact-48067a0ffd96",
+  "kind": "artifact",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "bytes": 24106,
+    "claim": "LM-N2-STEERING",
+    "command": "lake build Foundation.Rung0_Substrate.CycleWinding Foundation && lake exe gen_views",
+    "kind": "lean-theory",
+    "path": "Foundation/Rung0_Substrate/CycleWinding.lean",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260711T193820Z-codex-n2-theory-author-dd283da6",
+    "sha256": "6395b9e66d82c8feba44eca423a6305d649ad64d022ed1ba5281dfd60186498b"
+  },
+  "schema_version": 1
+}
