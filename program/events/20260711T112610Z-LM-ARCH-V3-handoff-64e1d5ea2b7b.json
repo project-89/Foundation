@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:26:10.515927Z",
+  "branch": "codex/foundation-integration",
+  "commit": "2d70e7a78c156a1c4a7cbefb36fb85640d052d92",
+  "content_sha256": "64e1d5ea2b7b30fd133572cae75cdd559f269159452b92eddbd1b97524df71b7",
+  "id": "20260711T112610Z-LM-ARCH-V3-handoff-64e1d5ea2b7b",
+  "kind": "handoff",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a new LM-ARCH integrator session under the expanded scope and integrate the typed map plus referee history."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T112557Z-codex-sol-4c3c4684",
+    "status": "complete",
+    "summary": "Integrated the reviewed LM-ARCH-V3 role separation and expanded machine-enforcement write scope before importing the architecture candidate.",
+    "validation": [
+      "packet JSON remains strict-valid"
+    ]
+  },
+  "schema_version": 1
+}
