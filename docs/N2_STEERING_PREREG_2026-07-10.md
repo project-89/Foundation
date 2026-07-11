@@ -448,3 +448,42 @@ verdict seed (stream 424249); census RE-RUN per verdict instance at frozen K_int
 Round-4's own words: "Nothing here requires another redesign." **v2.4 = the FROZEN verdict text**;
 the rig's `--run` gate must reference the v2.4 commit or later. Remaining pipeline: builder finishes
 against v2.4 → census pilot report → built-rig FATAL-capable referee → arm `--run` → fire.
+
+## §13 v3 VEHICLE AMENDMENT — **PROPOSED, NOT IN FORCE** (2026-07-11; freezes only AFTER the v2.4 verdict formally lands)
+
+**Trigger:** the §10 census pilot measured the gen_G1 CHAIN vehicle infeasible (median certified-B < 4
+at every K_int; ceiling confirmed under 16× oversampling; artifact `n2_steering_census_pilot.json`,
+commit 5a8a975). The v2.4 verdict — expected `VEHICLE-INFEASIBLE-MULTISTABILITY` — fires unchanged
+against the frozen v2.4 text; NOTHING in this section alters it. Per §8, a VOID fires a fresh-vehicle
+follow-up; this section is that follow-up, PROPOSED pending referee + the formal v2.4 token.
+
+**Vehicle-selection evidence (disclosed scouting — `n2_vehicle_scout.py` + results JSON, committed
+5a8a975):** the v2.4 census procedure reproduced EXACTLY (N=64, depth 300, occ ≥ 2, 8/8 stability,
+ridge 0.25·K_int vs higher endpoint), only the instance family changed, on scout seeds {930–932} /
+init stream 424250 (disjoint from every pinned stream). Physics ground for the family change (not
+fishing): trees have no frustration — chain constraints propagate uniquely from the clamp, so defect
+diversity is structurally poor; a RING whose constraint deltas sum to `w ≢ 0 (mod M)` is unsatisfiable
+by the loop-sum obstruction, and every placement of the violated edge propagates a DISTINCT decodable
+value tuple = a barrier-separated basin. Scout result: at `w = 2`, median certified-B = 6/6/7 for
+n_ring = 4/5/6 at K_int = 0.3 (per-seed B = [5,7,6] at n_ring=5; barrier margins 1.9–14.7 vs
+ε = 0.075; occupancy well-spread, top basins 8–14/64; the ridge probe correctly merged one genuinely
+flat-connected pair). No within-family re-rolls occurred.
+
+**The v3 vehicle (the ONLY change to the frozen design):** §1's instance family becomes the frustrated
+cycle `gen_cycle(n_ring, w=2)`: vars `[E, V1..Vn]`, `clamp = {E: 0}` (the same v2.4 hard reference),
+cons = `(E,V1,0)` attachment + ring `(V1,V2,0) … (V_{n-1},V_n,0), (V_n,V1,2)` (loop-sum = 2 mod 5).
+`n_ring` drawn per verdict seed uniformly from {4, 5, 6} on the pinned instance stream 424249. Every
+other pinned object — arms, nulls, wire, gates G0–G5, statistics, budgets, seeds, tokens — is
+UNCHANGED.
+
+**Blind re-certification (mandatory):** the §5 census↔K_int bootstrap re-runs on FRESH calibration
+seeds **{910, 911, 912}** — disjoint from the chain pilot's {900–902} AND the scout's {930–932}. The
+scout's K_int=0.3 finding is EVIDENCE, not a selection: the bootstrap alone selects K_int, blind. If
+the fresh-seed census returns feasible=False, the token is `VEHICLE-INFEASIBLE-MULTISTABILITY(v3)` and
+the vehicle question escalates to Michael — no third family without a design review. `g_in`
+calibration (§1b) likewise re-runs on {910–912}.
+
+**Noted for the synthesis (not a claim):** basin DIVERSITY peaks at weak medium (K_int=0.3) while the
+binding-LIFT peaked at intermediate (0.9) — multistability is another function living in its own phase
+(the multi-phase map, STATE synthesis). If the blind bootstrap lands at 0.3, all gates (incl. G4's
+chaos/criticality sweep) run at that op point as specced.
