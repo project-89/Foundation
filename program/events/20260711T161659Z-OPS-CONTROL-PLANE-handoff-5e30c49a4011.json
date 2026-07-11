@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T16:16:59.401826Z",
+  "branch": "codex/referee-receipt-hardening",
+  "commit": "b9be5c396820baa61a0534062ee1170b4c9bc1b6",
+  "content_sha256": "5e30c49a40115ef73488afe19b929ddd02258cd4f661f63d364b7bf53d0c9d71",
+  "id": "20260711T161659Z-OPS-CONTROL-PLANE-handoff-5e30c49a4011",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh control-plane rereviewer verifies exact candidate b9be5c396820baa61a0534062ee1170b4c9bc1b6; no lifecycle transition.",
+      "Integrator refreshes generated program views after all durable handoffs, then runs full CI."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T161319Z-codex-sol-abba63e8",
+    "status": "complete",
+    "summary": "Removed the obsolete git add/commit from the adversarial integration fixture. With role mutation gone, the exact committed candidate is already clean; the old fixture commit only succeeded when it accidentally captured uncommitted builder bytes. Production F1 logic and all referee records are unchanged.",
+    "validation": [
+      "python3 -m unittest -v tests.test_foundationctl_integration PASS 5/5 at exact committed candidate b9be5c396820baa61a0534062ee1170b4c9bc1b6 (141.236s)",
+      "focused command/blob regressions PASS 2/2 (35.512s)",
+      "./foundationctl check --strict PASS: 26 claims, 9 packets, 60 events, 18 organs, 180 Lean nodes",
+      "git diff --check d9c7fd5 HEAD PASS"
+    ]
+  },
+  "schema_version": 1
+}
