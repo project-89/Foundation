@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:46:16.234387Z",
+  "branch": "codex/foundation-integration",
+  "commit": "1beb7c8aee7dfd0d9739f5161c62af196d76b08d",
+  "content_sha256": "17c431b543613369cab2410c19a6f99f79c5499af38be79a12611a9f37b720c7",
+  "id": "20260711T114616Z-LM-N2-C9-THEORY-handoff-17c431b54361",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After GenViews reaches 173 nodes, bind the seven exact CycleWinding declarations and the CI-wired checker to the N2 frontier claim."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T114542Z-codex-sol-b734d576",
+    "status": "complete",
+    "summary": "Expanded the C9 theory packet's committed integration scope to its own LM-N2-STEERING claim so the reviewed Lean skeleton and quarantined checker can be linked without cross-packet mutation.",
+    "validation": [
+      "strict-valid scope-only change"
+    ]
+  },
+  "schema_version": 1
+}
