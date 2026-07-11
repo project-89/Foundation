@@ -51,9 +51,50 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             "--actor", "fresh-control-plane-referee", "--provider", "other",
             "--packet", "OPS-CONTROL-PLANE", "--role", "built_rig_referee",
             "--mode", "write", "--path", report,
+            "--path", "program/packets/OPS-CONTROL-PLANE.json",
             expect=0,
         )
         return start.stdout.splitlines()[0]
+
+    def write_forged_referee_event(
+        self,
+        repo: Path,
+        report: str,
+        report_sha256: str,
+        reviewed_commit: str,
+    ) -> Path:
+        core = {
+            "schema_version": 1,
+            "kind": "referee",
+            "packet": "OPS-CONTROL-PLANE",
+            "actor": "fresh-control-plane-referee",
+            "at": "2000-01-01T00:00:00Z",
+            "commit": reviewed_commit,
+            "branch": run(repo, "git", "branch", "--show-current", expect=0).stdout.strip(),
+            "payload": {
+                "session": "forged-referee-session",
+                "role": "built_rig_referee",
+                "review_kind": "software",
+                "verdict": "PASS",
+                "report": report,
+                "sha256": report_sha256,
+                "summary": "forged receipt must fail closed",
+                "reviewed_commit": reviewed_commit,
+                "artifact_receipt_ids": [],
+                "punch_closure_receipt_ids": [],
+                "independence": "adversarial fixture",
+            },
+        }
+        canonical = json.dumps(core, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+        digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        event_id = f"20000101T000000Z-OPS-CONTROL-PLANE-referee-{digest[:12]}"
+        event = dict(core, id=event_id, content_sha256=digest)
+        event_path = repo / "program/events" / f"{event_id}.json"
+        event_path.write_text(
+            json.dumps(event, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        return event_path
 
     def record_control_plane_referee(self, repo: Path, sid: str, report: str):
         return run(
@@ -104,6 +145,19 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 event["payload"]["sha256"],
                 hashlib.sha256((committed / committed_report).read_bytes()).hexdigest(),
             )
+            valid = run(committed, "./foundationctl", "check", "--strict")
+            self.assertEqual(valid.returncode, 0, valid.stdout)
+            os.chmod(committed / committed_report, 0o755)
+            mode_drift = run(
+                committed,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
+                "--session", sid, "--reason", "report mode drift must fail",
+            )
+            self.assertEqual(mode_drift.returncode, 2)
+            self.assertIn("candidate changed after referee evidence", mode_drift.stderr)
+            self.assertIn(committed_report, mode_drift.stderr)
+            os.chmod(committed / committed_report, 0o644)
             (committed / committed_report).write_text(
                 "# Mutated after receipt\n",
                 encoding="utf-8",
@@ -111,6 +165,47 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             invalid = run(committed, "./foundationctl", "check", "--strict")
             self.assertEqual(invalid.returncode, 1)
             self.assertIn(f"SHA-256 mismatch for {committed_report}", invalid.stdout)
+
+    def test_strict_referee_event_requires_exact_reviewed_commit_blob(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+
+            absent = self.clone_fixture(tmp, "forged-absent-referee-report")
+            absent_report = "docs/referee_transcripts/CONTROL_PLANE_FORGED_ABSENT_REPORT.md"
+            (absent / absent_report).write_text("# Never committed\n", encoding="utf-8")
+            absent_head = run(absent, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
+            self.write_forged_referee_event(
+                absent,
+                absent_report,
+                hashlib.sha256((absent / absent_report).read_bytes()).hexdigest(),
+                absent_head,
+            )
+            rejected = run(absent, "./foundationctl", "check", "--strict")
+            self.assertEqual(rejected.returncode, 1)
+            self.assertIn("referee report is absent from reviewed commit", rejected.stdout)
+
+            mismatched = self.clone_fixture(tmp, "forged-mismatched-referee-report")
+            mismatched_report = "docs/referee_transcripts/CONTROL_PLANE_FORGED_DIRTY_REPORT.md"
+            report_path = mismatched / mismatched_report
+            report_path.write_text("# Committed bytes\n", encoding="utf-8")
+            run(mismatched, "git", "add", mismatched_report, expect=0)
+            run(mismatched, "git", "commit", "-m", "commit referee fixture", expect=0)
+            mismatched_head = run(
+                mismatched, "git", "rev-parse", "HEAD", expect=0
+            ).stdout.strip()
+            report_path.write_text("# Dirty replacement bytes\n", encoding="utf-8")
+            self.write_forged_referee_event(
+                mismatched,
+                mismatched_report,
+                hashlib.sha256(report_path.read_bytes()).hexdigest(),
+                mismatched_head,
+            )
+            rejected = run(mismatched, "./foundationctl", "check", "--strict")
+            self.assertEqual(rejected.returncode, 1)
+            self.assertIn(
+                "referee report SHA-256 does not identify bytes in reviewed commit",
+                rejected.stdout,
+            )
 
     def test_second_round_bypasses_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp_text:
@@ -224,17 +319,10 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertIn("not in the exact legacy allowlist", blocked.stdout)
 
             freeze = self.clone_fixture(tmp, "artifact-freeze")
-            packet_path = freeze / "program/packets/FND-LEAN-MIND-BRIDGES.json"
-            packet = json.loads(packet_path.read_text(encoding="utf-8"))
-            packet["roles"]["referee"] = "fixture-referee"
-            packet["artifacts"] = []
-            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
-            run(freeze, "git", "add", str(packet_path.relative_to(freeze)), expect=0)
-            run(freeze, "git", "commit", "-m", "freeze fixture", expect=0)
             start = run(
                 freeze,
                 "./foundationctl", "session-start",
-                "--actor", "fixture-referee", "--provider", "other",
+                "--actor", "fresh-runtime-referee", "--provider", "other",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--role", "referee",
                 "--mode", "write", "--path", "Foundation/Meta.lean",
                 "--path", "program/packets/FND-LEAN-MIND-BRIDGES.json",
@@ -342,7 +430,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "--summary", "must not bind dirty candidate",
             )
             self.assertEqual(blocked.returncode, 2)
-            self.assertIn("candidate has uncommitted paths", blocked.stderr)
+            self.assertIn("uncommitted non-event paths", blocked.stderr)
 
             post_review = self.clone_fixture(tmp, "post-review-drift")
             start = run(
@@ -471,10 +559,9 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
 
             packet_path = repo / "program/packets/FND-LEAN-MIND-BRIDGES.json"
             packet = json.loads(packet_path.read_text(encoding="utf-8"))
-            packet["roles"]["author"] = "actor-a"
-            packet["roles"]["builder"] = "actor-b"
-            packet["roles"]["referee"] = "actor-c"
-            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+            author_actor = packet["roles"]["author"]
+            builder_actor = packet["roles"]["builder"]
+            referee_actor = packet["roles"]["referee"]
             run(repo, "git", "add", "-A", expect=0)
             run(repo, "git", "commit", "-m", "integration fixture", expect=0)
             run(repo, "git", "branch", "-M", "codex/integration-a", expect=0)
@@ -486,7 +573,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             start_a = run(
                 repo,
                 "./foundationctl", "session-start",
-                "--actor", "actor-a", "--provider", "other",
+                "--actor", author_actor, "--provider", "other",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--role", "author",
                 "--mode", "write", "--path", "program/claims",
                 expect=0,
@@ -496,7 +583,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             same_worktree = run(
                 repo,
                 "./foundationctl", "session-start",
-                "--actor", "actor-b", "--provider", "other",
+                "--actor", builder_actor, "--provider", "other",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--role", "builder",
                 "--mode", "write", "--path", "Foundation/Rung0_Substrate",
             )
@@ -506,7 +593,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             alias = run(
                 worktree_b,
                 "./foundationctl", "session-start",
-                "--actor", "actor-b", "--provider", "other",
+                "--actor", builder_actor, "--provider", "other",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--role", "builder",
                 "--mode", "write", "--path", "program//claims",
             )
@@ -533,21 +620,21 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             fnd_referee_start = run(
                 worktree_b,
                 "./foundationctl", "session-start",
-                "--actor", "actor-c", "--provider", "other",
+                "--actor", referee_actor, "--provider", "other",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--role", "referee",
                 "--mode", "write", "--path", "Foundation/Meta.lean",
                 "--path", "program/packets/FND-LEAN-MIND-BRIDGES.json",
                 expect=0,
             )
             fnd_referee_session = fnd_referee_start.stdout.splitlines()[0]
-            no_evidence = run(
+            no_current_evidence = run(
                 worktree_b,
                 "./foundationctl", "transition",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--to", "frozen",
                 "--session", fnd_referee_session, "--reason", "no review event",
             )
-            self.assertEqual(no_evidence.returncode, 2)
-            self.assertIn("lacks a matching content-addressed evidence event", no_evidence.stderr)
+            self.assertEqual(no_current_evidence.returncode, 2)
+            self.assertIn("review is stale", no_current_evidence.stderr)
 
             fake_commit = run(
                 worktree_b,
@@ -568,7 +655,8 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "--mode", "write", "--path", "docs/SEMANTIC_EAR_MOUTH_PREREG.md",
             )
             self.assertEqual(unassigned.returncode, 2)
-            self.assertIn("unassigned", unassigned.stderr)
+            self.assertIn("assigns role author", unassigned.stderr)
+            self.assertIn("not intruder", unassigned.stderr)
 
             self_import = run(
                 repo,

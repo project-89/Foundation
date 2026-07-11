@@ -47,6 +47,12 @@ ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40,64}$")
 
+# Exact cutover for the committed-referee-report invariant. Earlier immutable
+# referee events predate report-first commits; event time alone cannot be used
+# because a new forged event could backdate itself. `enforcement_applies` also
+# checks the named commit's timestamp, so every new candidate tree is covered.
+REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER = "2026-07-11T15:18:00Z"
+
 ARCHITECTURE_FIELDS = (
     "schema_version", "id", "title", "version", "map_status", "scientific_scope",
     "north_star", "global_invariants", "clocks", "organs", "interfaces",
@@ -2067,6 +2073,27 @@ def validate_program(
                                 errors.append(
                                     f"{label}: punch closure receipt is not kind punch-closure: {receipt_id}"
                                 )
+            report_blob_policy = {
+                "enforcement_cutover": REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER
+            }
+            if enforcement_applies(
+                event.get("at", ""), event.get("commit", ""), report_blob_policy
+            ):
+                report = payload.get("report")
+                expected_hash = payload.get("sha256")
+                report_metadata = (
+                    committed_blob_metadata(reviewed, report)
+                    if isinstance(reviewed, str) and isinstance(report, str)
+                    else None
+                )
+                if report_metadata is None:
+                    errors.append(
+                        f"{label}: referee report is absent from reviewed commit {reviewed}: {report}"
+                    )
+                elif report_metadata[0] != expected_hash:
+                    errors.append(
+                        f"{label}: referee report SHA-256 does not identify bytes in reviewed commit: {report}"
+                    )
         if event.get("kind") in {"artifact", "referee"} and isinstance(payload, dict):
             artifact_path = payload.get("path") or payload.get("report")
             expected_hash = payload.get("sha256")
@@ -3135,6 +3162,12 @@ def cmd_referee(args: argparse.Namespace) -> int:
             f"referee must review the exact current candidate commit {head}, not {reviewed_commit}"
         )
     require_worktree_matches_commit(path, display, reviewed_commit)
+    report_metadata = committed_blob_metadata(reviewed_commit, display)
+    if report_metadata is None:
+        raise ProgramError(
+            f"referee report is not a blob in reviewed commit {reviewed_commit}: {display}"
+        )
+    report_sha256, _ = report_metadata
     receipt_ids = list(dict.fromkeys(args.artifact_receipt or []))
     punch_receipts = list(dict.fromkeys(args.punch_closure_receipt or []))
     for receipt_id in receipt_ids + punch_receipts:
@@ -3168,7 +3201,7 @@ def cmd_referee(args: argparse.Namespace) -> int:
         )
         if dirty_candidate_paths:
             raise ProgramError(
-                "referee candidate has uncommitted paths outside the report: "
+                "referee candidate has uncommitted non-event paths: "
                 f"{dirty_candidate_paths}; commit the exact candidate before review"
             )
         event_path = durable_event(
@@ -3181,7 +3214,7 @@ def cmd_referee(args: argparse.Namespace) -> int:
                 "review_kind": args.review_kind,
                 "verdict": args.verdict,
                 "report": display,
-                "sha256": sha256_file(path),
+                "sha256": report_sha256,
                 "summary": args.summary,
                 "reviewed_commit": reviewed_commit,
                 "artifact_receipt_ids": receipt_ids,
