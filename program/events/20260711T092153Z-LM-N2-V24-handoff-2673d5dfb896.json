@@ -1,0 +1,30 @@
+{
+  "actor": "codex-n2-v24-built-referee",
+  "at": "2026-07-11T09:21:53Z",
+  "branch": "codex/foundation-integration",
+  "commit": "a0cd5cdaea687b23df8d229ade95440bdd84b427",
+  "content_sha256": "2673d5dfb896763ba99f29b0af71bb4330139ccaca8f58ec0bef7fbd19fe1c5c",
+  "id": "20260711T092153Z-LM-N2-V24-handoff-2673d5dfb896",
+  "kind": "handoff",
+  "packet": "LM-N2-V24",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-N2-V24.json",
+      "?? program/events/20260711T092152Z-LM-N2-V24-referee-70e6f709b982.json",
+      "?? program/events/20260711T092152Z-LM-N2-V24-transition-de191264a0cd.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Executor imports the exact 3fff0fa execution receipt."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260711T092152Z-codex-n2-v24-built-referee-9ce85709",
+    "status": "complete",
+    "summary": "Built-rig review imported and packet advanced only to ready_to_fire; downstream campaign remains quarantined.",
+    "validation": [
+      "docs/referee_transcripts/N2_V24_BUILT_RIG_REFEREE_2026-07-11.md"
+    ]
+  },
+  "schema_version": 1
+}

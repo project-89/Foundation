@@ -1,0 +1,19 @@
+{
+  "actor": "codex-n2-v24-built-referee",
+  "at": "2026-07-11T09:21:52Z",
+  "branch": "codex/foundation-integration",
+  "commit": "a0cd5cdaea687b23df8d229ade95440bdd84b427",
+  "content_sha256": "de191264a0cddc532ba2bffb7ba2d9b271e287ab3eb5470d23d8565b4c6a784a",
+  "id": "20260711T092152Z-LM-N2-V24-transition-de191264a0cd",
+  "kind": "transition",
+  "packet": "LM-N2-V24",
+  "payload": {
+    "evidence_event_id": "20260711T092152Z-LM-N2-V24-referee-70e6f709b982",
+    "from": "building",
+    "reason": "Register the pre-control-plane built-rig PASS-WITH-PUNCHES that authorized only the v2.4 early census fire.",
+    "role": "built_rig_referee",
+    "session": "20260711T092152Z-codex-n2-v24-built-referee-9ce85709",
+    "to": "ready_to_fire"
+  },
+  "schema_version": 1
+}

@@ -1,15 +1,102 @@
 {
   "$schema": "../schema/packet.schema.json",
-  "id": "LM-N2-V24",
-  "title": "N2 v2.4 chain-vehicle formal closeout",
-  "lane": "living_mind",
-  "claim_ids": ["LM-N2-STEERING"],
-  "stage": "building",
-  "priority": "P0",
-  "work_kind": "empirical",
-  "objective": "Repair the frozen instrument and formally land the reproducible chain-vehicle token VEHICLE-INFEASIBLE-MULTISTABILITY without training arms or changing B_MIN.",
+  "artifacts": [
+    {
+      "bytes": 42311,
+      "commit": "6ddb7c391b51890ba12048ee6ae321568b901a9e",
+      "kind": "prereg",
+      "legacy_import": true,
+      "path": "docs/N2_STEERING_PREREG_2026-07-10.md",
+      "sha256": "92e100005eae5d3304be352ee22d014cf00626f0116440e44900e94c3be9f999",
+      "status": "frozen"
+    },
+    {
+      "bytes": 16603,
+      "commit": "5a8a97528b4842a2282e0d044959229067cb456e",
+      "kind": "pilot",
+      "legacy_import": true,
+      "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json",
+      "sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187",
+      "status": "verified"
+    },
+    {
+      "kind": "rig",
+      "path": "experiments/ep_kuramoto/n2_steering.py",
+      "status": "present"
+    },
+    {
+      "kind": "verdict",
+      "path": "experiments/ep_kuramoto/n2_steering_results.json",
+      "status": "present"
+    },
+    {
+      "kind": "executor-receipt",
+      "path": "experiments/ep_kuramoto/n2_steering_verdict_receipt.json",
+      "status": "present"
+    },
+    {
+      "kind": "built-rig-review",
+      "path": "docs/referee_transcripts/N2_V24_BUILT_RIG_REFEREE_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "artifact-adjudication",
+      "path": "docs/referee_transcripts/N2_V24_ARTIFACT_ADJUDICATION_2026-07-11.md",
+      "status": "present"
+    }
+  ],
   "candidate_commit": "3fff0fa",
+  "claim_ids": [
+    "LM-N2-STEERING"
+  ],
   "executed_commit": "3fff0fa93b613b2cd2622fa6ff9bfd8ce85a5493",
+  "history": [
+    {
+      "actor": "claude-fable",
+      "at": "2026-07-10T18:00:00Z",
+      "legacy_import": true,
+      "reason": "N2 steering-organ prereg authored.",
+      "stage": "proposed"
+    },
+    {
+      "actor": "claude-round4",
+      "at": "2026-07-11T01:00:00Z",
+      "legacy_import": true,
+      "reason": "v2.4 final prereg freeze at f57ac32.",
+      "stage": "frozen"
+    },
+    {
+      "actor": "codex-sol",
+      "at": "2026-07-11T08:05:00Z",
+      "legacy_import": true,
+      "reason": "Cold handoff audit reproduced physics result but found provenance and downstream-rig blockers.",
+      "stage": "building"
+    },
+    {
+      "actor": "codex-n2-v24-built-referee",
+      "at": "2026-07-11T09:21:52Z",
+      "event_id": "20260711T092152Z-LM-N2-V24-transition-de191264a0cd",
+      "reason": "Register the pre-control-plane built-rig PASS-WITH-PUNCHES that authorized only the v2.4 early census fire.",
+      "stage": "ready_to_fire"
+    }
+  ],
+  "id": "LM-N2-V24",
+  "lane": "living_mind",
+  "next_action": "Register the already executed clean early-VOID run and its artifact hashes; do not execute downstream machinery.",
+  "objective": "Repair the frozen instrument and formally land the reproducible chain-vehicle token VEHICLE-INFEASIBLE-MULTISTABILITY without training arms or changing B_MIN.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "codex-n2-v24-artifact-adjudicator",
+    "author": "claude-fable",
+    "builder": "codex-n2-builder",
+    "built_rig_referee": "codex-n2-v24-built-referee",
+    "executor": "codex-sol-executor",
+    "integrator": "codex-sol",
+    "orchestrator": "michael",
+    "referee": "claude-round4"
+  },
+  "stage": "ready_to_fire",
   "success_criteria": [
     "Verdict-scale census reproduces K_int=0.9, B=[1,3,3], feasible=false and identical 16x oversampling ceiling",
     "Smoke cannot overwrite the canonical pilot and exercises real VOID plus synthetic downstream gates",
@@ -17,31 +104,11 @@
     "A fresh built-rig referee passes the exact clean commit",
     "Executor fires once and a separate adjudicator verifies the persisted token"
   ],
-  "prerequisites": [],
-  "roles": {
-    "orchestrator": "michael",
-    "author": "claude-fable",
-    "referee": "claude-round4",
-    "builder": "codex-n2-builder",
-    "built_rig_referee": "codex-n2-v24-built-referee",
-    "executor": "codex-sol-executor",
-    "adjudicator": "codex-n2-v24-artifact-adjudicator",
-    "integrator": "codex-sol"
-  },
-  "write_scope": ["experiments/ep_kuramoto/n2_steering.py", "experiments/ep_kuramoto/n2_steering_*", "docs/referee_transcripts/N2_*"],
-  "artifacts": [
-    {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "frozen", "sha256": "92e100005eae5d3304be352ee22d014cf00626f0116440e44900e94c3be9f999", "bytes": 42311, "commit": "6ddb7c391b51890ba12048ee6ae321568b901a9e", "legacy_import": true},
-    {"kind": "pilot", "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json", "status": "verified", "sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187", "bytes": 16603, "commit": "5a8a97528b4842a2282e0d044959229067cb456e", "legacy_import": true},
-    {"kind": "rig", "path": "experiments/ep_kuramoto/n2_steering.py", "status": "present"},
-    {"kind": "verdict", "path": "experiments/ep_kuramoto/n2_steering_results.json", "status": "present"},
-    {"kind": "executor-receipt", "path": "experiments/ep_kuramoto/n2_steering_verdict_receipt.json", "status": "present"},
-    {"kind": "built-rig-review", "path": "docs/referee_transcripts/N2_V24_BUILT_RIG_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "artifact-adjudication", "path": "docs/referee_transcripts/N2_V24_ARTIFACT_ADJUDICATION_2026-07-11.md", "status": "present"}
-  ],
-  "history": [
-    {"stage": "proposed", "at": "2026-07-10T18:00:00Z", "actor": "claude-fable", "reason": "N2 steering-organ prereg authored.", "legacy_import": true},
-    {"stage": "frozen", "at": "2026-07-11T01:00:00Z", "actor": "claude-round4", "reason": "v2.4 final prereg freeze at f57ac32.", "legacy_import": true},
-    {"stage": "building", "at": "2026-07-11T08:05:00Z", "actor": "codex-sol", "reason": "Cold handoff audit reproduced physics result but found provenance and downstream-rig blockers.", "legacy_import": true}
-  ],
-  "next_action": "Import the already completed built-referee, execution and artifact-adjudication receipts through the post-cutover event lifecycle, then retire the chain vehicle as VOID."
+  "title": "N2 v2.4 chain-vehicle formal closeout",
+  "work_kind": "empirical",
+  "write_scope": [
+    "experiments/ep_kuramoto/n2_steering.py",
+    "experiments/ep_kuramoto/n2_steering_*",
+    "docs/referee_transcripts/N2_*"
+  ]
 }
