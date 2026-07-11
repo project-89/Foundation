@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-arch-v3-referee",
+  "at": "2026-07-11T21:13:22.779042Z",
+  "branch": "codex/capability-path-rereferee",
+  "commit": "e6e30a5e98d262ae821bc6daa4c7f4ae2c60ef03",
+  "content_sha256": "4f27fd26e86ed759925b4d1f2d552a6c85e7f214882d4795aa37616ccbd3532d",
+  "id": "20260711T211322Z-LM-ARCH-V3-referee-4f27fd26e86e",
+  "kind": "referee",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "Fresh isolated worktree; did not author the candidate; read immutable prior FATAL, independently recomputed pre/post source censuses and exact hash, ran hostile mutations, and performed no scientific compute.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/LM_ARCH_V3_CAPABILITY_PROFILE_REREFEREE_2026-07-11.md",
+    "review_kind": "design",
+    "reviewed_commit": "e6e30a5e98d262ae821bc6daa4c7f4ae2c60ef03",
+    "role": "referee",
+    "session": "20260711T210701Z-fresh-lm-arch-v3-referee-4748f6ee",
+    "sha256": "04b9a7593a59f7d5eb399963945838e514bca9eb2a095381e5e0b412c6a35590",
+    "summary": "PASS: exact static capability-profile semantic seal closes prior F1-F3; all hostile source, budget, identity, timing, duplicate, swap and autonomy mutations fail closed; no runtime, capability, autonomy or scientific evidence.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
