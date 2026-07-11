@@ -65,7 +65,7 @@
       "path": "experiments/ep_kuramoto/semantic_ear_mouth.py",
       "receipt_event_id": "20260711T211715Z-LM-SEMANTIC-EAR-MOUTH-artifact-c361f9e281b4",
       "sha256": "f654e3b24a9b06cd0b807eddc81020554800e32c7172632ee148360c5b9314fd",
-      "status": "frozen"
+      "status": "superseded"
     },
     {
       "bytes": 25674,
@@ -75,7 +75,7 @@
       "path": "experiments/ep_kuramoto/semantic_ear_mouth.schema.json",
       "receipt_event_id": "20260711T211719Z-LM-SEMANTIC-EAR-MOUTH-artifact-9ef979852674",
       "sha256": "744d60160d6608035a8fd75e494f923a9d310d72eab1a1b8b169e2de965cf2b4",
-      "status": "frozen"
+      "status": "superseded"
     },
     {
       "bytes": 32,
@@ -85,7 +85,7 @@
       "path": "experiments/ep_kuramoto/semantic_ear_mouth.requirements.txt",
       "receipt_event_id": "20260711T211723Z-LM-SEMANTIC-EAR-MOUTH-artifact-9c4ead9d3e47",
       "sha256": "e6a4eda44fde7ccef7e17633a36540f6818a964843859286e676b0cf490fb86f",
-      "status": "frozen"
+      "status": "superseded"
     },
     {
       "bytes": 1930,
@@ -95,7 +95,7 @@
       "path": "experiments/ep_kuramoto/semantic_ear_mouth_config.json",
       "receipt_event_id": "20260711T211727Z-LM-SEMANTIC-EAR-MOUTH-artifact-b4c541d25744",
       "sha256": "b14132157aa2c82c9422a4ac4f2f6668152949baf754cf7b038374946d95765d",
-      "status": "frozen"
+      "status": "superseded"
     },
     {
       "bytes": 5517,
@@ -105,7 +105,27 @@
       "path": "experiments/ep_kuramoto/semantic_ear_mouth_adjudicator.py",
       "receipt_event_id": "20260711T211731Z-LM-SEMANTIC-EAR-MOUTH-artifact-1ee1c4e91cc1",
       "sha256": "dcecb73d799e2e7362e344e17e05d12603db2fd7a18af41517443dc3dbc06476",
-      "status": "frozen"
+      "status": "superseded"
+    },
+    {
+      "bytes": 83175,
+      "commit": "ae13f42086d535d2f4704967f00a41be01702467",
+      "gate_role": "freeze_candidate",
+      "kind": "fresh-prereg-v1.4",
+      "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+      "receipt_event_id": "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
+      "sha256": "c7a017484e291e65a86e94012e338aa91581afa72132a7c7be9f04fafd6cb109",
+      "status": "present"
+    },
+    {
+      "bytes": 79520,
+      "commit": "ae13f42086d535d2f4704967f00a41be01702467",
+      "gate_role": "freeze_candidate",
+      "kind": "prereg-fixtures-v1.4",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+      "receipt_event_id": "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
+      "sha256": "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4",
+      "status": "present"
     }
   ],
   "claim_ids": [
@@ -208,7 +228,7 @@
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Write and independently regenerate the v1.4 preregistration and canonical fixture, record exact content-addressed freeze-candidate receipts, then stop proposed for a fresh prereg referee.",
+  "next_action": "Fresh independent preregistration referee reviews exact v1.4 author commit ae13f42086d535d2f4704967f00a41be01702467 and receipt events 20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614 plus 20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8; only on PASS may the referee atomically supersede the v1.3 freeze candidates, freeze v1.4, and transition proposed to frozen. No v1.4 rig implementation or compute before PASS.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
