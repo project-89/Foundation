@@ -72,6 +72,7 @@ IO_SHA256 = "341aacac661ccb210720bedaa9ead5d668fe5ea41a73532fc147c71e34040df1"
 IO_BYTES = 1 << 24
 IO_CHUNK_BYTES = 1 << 20
 CHECKPOINT_MAX_BYTES = 1 << 24
+RAW_ARTIFACT_MAX_BYTES = 1 << 32
 CAL_BUDGET_NS = 90 * 60 * 10**9
 VERDICT_BUDGET_NS = 180 * 60 * 10**9
 
@@ -98,6 +99,31 @@ USEFUL_ACTION = np.float64(0.80)
 USEFUL_FLIP = np.float64(0.75)
 USEFUL_GEOMETRY = np.float64(0.15)
 NONINFERIOR_M1 = np.float64(0.03)
+M1_TOL = np.float64(1e-12)
+SETTLE_ENERGY_TOL = np.float64(1e-10)
+LITERAL_ZERO_TOL = np.float64(1e-10)
+SELECT_MEDIAN_MAX = np.float64(0.002)
+SELECT_P99_MAX = np.float64(0.01)
+G0B_LINEAR_LO = np.float64(0.47)
+G0B_LINEAR_HI = np.float64(0.53)
+G0B_NONLINEAR_ACTION = np.float64(0.95)
+G0B_NONLINEAR_FLIP = np.float64(0.90)
+G0B_POSITIVE_GEOMETRY = np.float64(0.50)
+G0B_NULL_GEOMETRY = np.float64(0.05)
+G1_MEAN_ACTION = np.float64(0.90)
+G1_MIN_ACTION = np.float64(0.85)
+G1_MEAN_FLIP = np.float64(0.85)
+G2_REFERENCE_NORM = np.float64(1e-6)
+G2_BPTT_FD_COSINE = np.float64(0.99999)
+G2_BPTT_FD_RELATIVE = np.float64(1e-4)
+G2_BPTT_FD_SIGN = np.float64(0.99)
+G2_EP_COSINE = np.float64(0.95)
+G2_EP_RELATIVE = np.float64(0.25)
+G2_EP_SIGN = np.float64(0.90)
+FD_H = np.float64(1e-4)
+SIGN_MASK_COUNT = 1024
+SIGN_PERCENT_SCALE = 100
+SEED_COUNT_GATE = 9
 
 N_BODY = 22
 N_TOTAL = 24
@@ -148,10 +174,11 @@ FROZEN_BLOB_PATHS = {
 class RigInvalid(RuntimeError):
     """Fail-closed instrument error carrying the first scientific token."""
 
-    def __init__(self, token: str, message: str):
+    def __init__(self, token: str, message: str, *, receipt: Mapping[str, Any] | None = None):
         super().__init__(message)
         self.token = token
         self.message = message
+        self.receipt = None if receipt is None else dict(receipt)
 
 
 def utc_now() -> str:
@@ -307,6 +334,33 @@ def validate_runtime(strict_blobs: bool) -> dict[str, Any]:
             failures.append(f"{name}={os.environ.get(name)!r}")
     if NP_SETERR_CURRENT != {"divide": "raise", "over": "raise", "under": "raise", "invalid": "raise"}:
         failures.append(f"np.seterr={NP_SETERR_CURRENT!r}")
+    if "PRISTINE_CONTRACT" in globals():
+        p_policy = production_policy("P")
+        expected_policy = {
+            "overlay": False,
+            "verdict_baseline_source": "winner",
+            "verdict_labels": "xor",
+            "scientific_float_dtype": "<f8",
+            "reverse_intermediate_dtype": "<f8",
+            "physical_optimizer": "projected-GD",
+            "baseline_optimizer": "classic-Adam",
+            "dirty": False,
+            "baseline_world": "w_tilde",
+            "geometry_primary": "mouth-cut",
+            "d0_settle_calls": 0,
+            "g_joint_settle_calls": 0,
+            "omp_threads": "1",
+            "reverse_mode": "manual-NumPy",
+            "training_gradient": "analytic",
+            "python": "3.11.7",
+            "numpy": "2.3.4",
+            "jsonschema": "4.25.1",
+            "json_separators": [",", ":"],
+            "array_endian": "<f8",
+            "checkpoint_bytes": CHECKPOINT_MAX_BYTES,
+        }
+        if any(p_policy.get(key) != value for key, value in expected_policy.items()):
+            failures.append("production provenance policy drift")
     if PREREG_PATH.stat().st_size != PREREG_BYTES or sha256_file(PREREG_PATH) != PREREG_SHA256:
         failures.append("prereg blob drift")
     if FIXTURE_PATH.stat().st_size != FIXTURE_BYTES or sha256_file(FIXTURE_PATH) != FIXTURE_SHA256:
@@ -316,6 +370,15 @@ def validate_runtime(strict_blobs: bool) -> dict[str, Any]:
         "handwritten sparse NumPy analytic reverse mode; no autograd/JIT/FD training"
     ):
         failures.append("fixture reverse-mode identity drift")
+    config = load_canonical_json(CONFIG_PATH)
+    if config.get("implementation") != {
+        "logsumexp": "two-logit max-shift float64",
+        "mouth_coordinate_traversal": "action outer; Jc then Js; readout inner",
+        "projection": "rowwise np.linalg.norm float64; divide by max(1,norm)",
+        "relu_zero": "value 0; analytic derivative 0",
+        "sparse_edge_traversal": "lexicographically sorted unique undirected pairs after offsets [1,5]",
+    }:
+        failures.append("implementation convention drift")
     if strict_blobs:
         for name, path in FROZEN_BLOB_PATHS.items():
             if not path.is_file() or git_blob(path) is None:
@@ -464,12 +527,23 @@ def data_census(residue_override: Mapping[str, Sequence[int]] | None = None) -> 
         target_count = np.bincount(data.target, minlength=2)
         layout_count = np.bincount(data.layout, minlength=2)
         label_count = np.bincount(data.label, minlength=2)
+        instruction_label_counts = np.stack(
+            [np.bincount(data.label[data.target == target], minlength=2) for target in (0, 1)]
+        ).astype(np.int64)
+        world_label_counts = np.stack(
+            [np.bincount(data.label[data.layout == layout], minlength=2) for layout in (0, 1)]
+        ).astype(np.int64)
         if not np.array_equal(target_count, np.array([episode_n // 2] * 2)):
             failures.append(f"{name} target balance")
         if not np.array_equal(layout_count, np.array([episode_n // 2] * 2)):
             failures.append(f"{name} layout balance")
         if not np.array_equal(label_count, np.array([episode_n // 2] * 2)):
             failures.append(f"{name} action balance")
+        conditional_expected = np.full((2, 2), episode_n // 4, dtype=np.int64)
+        if not np.array_equal(instruction_label_counts, conditional_expected):
+            failures.append(f"{name} instruction-only label balance")
+        if not np.array_equal(world_label_counts, conditional_expected):
+            failures.append(f"{name} world-only label balance")
         tokens = set(np.flatnonzero(np.any(data.x.reshape(-1, 3, 16) != 0.0, axis=(0, 1))).tolist())
         coords = active_coordinates(data)
         if tokens != set(range(16)) or len(coords) != 48:
@@ -480,6 +554,14 @@ def data_census(residue_override: Mapping[str, Sequence[int]] | None = None) -> 
             "target_counts": target_count.tolist(),
             "layout_counts": layout_count.tolist(),
             "label_counts": label_count.tolist(),
+            "instruction_only_label_counts": instruction_label_counts.tolist(),
+            "instruction_only_best_accuracy": float(
+                np.sum(np.max(instruction_label_counts, axis=1), dtype=np.int64) / episode_n
+            ),
+            "world_only_label_counts": world_label_counts.tolist(),
+            "world_only_best_accuracy": float(
+                np.sum(np.max(world_label_counts, axis=1), dtype=np.int64) / episode_n
+            ),
             "active_coordinates": list(coords),
             "x_sha256": array_sha256(data.x, "<f8"),
             "tuple_sha256": array_sha256(data.tuples, "<i8"),
@@ -500,7 +582,11 @@ def data_census(residue_override: Mapping[str, Sequence[int]] | None = None) -> 
 
 
 def pair_noise(
-    model_seed: int, splits: Mapping[str, SplitData], policy: Mapping[str, Any] | None = None
+    model_seed: int,
+    splits: Mapping[str, SplitData],
+    policy: Mapping[str, Any] | None = None,
+    *,
+    capture_raw: bool = False,
 ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
     policy = production_policy("G0A", policy)
     if (
@@ -518,6 +604,14 @@ def pair_noise(
         "clipped": array_sha256(clipped, "<f8"),
         "rng_calls": 1,
     }
+    captured: dict[str, Any] = {}
+    if capture_raw:
+        if ACTIVE_ARRAY_STORE is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "component-7 capture without raw store")
+        captured["raw"] = ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-component7-raw", raw, "<f8")
+        captured["clipped"] = ACTIVE_ARRAY_STORE.write(
+            f"g0a-seed-{model_seed}-component7-clipped", clipped, "<f8"
+        )
     for name, data in splits.items():
         pair_global = data.global_rank[::4]
         pair_table = array_le(clipped[pair_global], "<f8")
@@ -533,11 +627,24 @@ def pair_noise(
             "pair_shape": list(pair_table.shape),
             "episode_shape": list(episode_table.shape),
         }
+        if capture_raw:
+            captured[f"{name}-pair"] = ACTIVE_ARRAY_STORE.write(
+                f"g0a-seed-{model_seed}-component7-{name}-pair", pair_table, "<f8"
+            )
+            captured[f"{name}-episode"] = ACTIVE_ARRAY_STORE.write(
+                f"g0a-seed-{model_seed}-component7-{name}-episode", episode_table, "<f8"
+            )
+    if capture_raw:
+        hashes["raw_arrays"] = captured
     return tables, hashes
 
 
 def label_shuffle(
-    model_seed: int, train: SplitData, policy: Mapping[str, Any] | None = None
+    model_seed: int,
+    train: SplitData,
+    policy: Mapping[str, Any] | None = None,
+    *,
+    capture_raw: bool = False,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     policy = production_policy("G0A", policy)
     required_policy = {
@@ -573,7 +680,7 @@ def label_shuffle(
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "label-shuffle agreement")
     if not np.array_equal(np.bincount(shuffled, minlength=2), np.array([256, 256])):
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "label-shuffle balance")
-    return shuffled, {
+    receipt = {
         "raw_sha256": array_sha256(raw, "<u8"),
         "ordered_stratum_sha256": [array_sha256(row, "<i8") for row in ordered],
         "flip_indices_sha256": array_sha256(flip_indices, "<i8"),
@@ -583,6 +690,26 @@ def label_shuffle(
         "agreement": float(np.mean(shuffled == train.label)),
         "rng_calls": 1,
     }
+    if capture_raw:
+        if ACTIVE_ARRAY_STORE is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "component-6 capture without raw store")
+        receipt["raw_arrays"] = {
+            "raw": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-component6-raw", raw, "<u8"),
+            "ordered-label-0": ACTIVE_ARRAY_STORE.write(
+                f"g0a-seed-{model_seed}-component6-ordered-label-0", ordered[0], "<i8"
+            ),
+            "ordered-label-1": ACTIVE_ARRAY_STORE.write(
+                f"g0a-seed-{model_seed}-component6-ordered-label-1", ordered[1], "<i8"
+            ),
+            "flip-indices": ACTIVE_ARRAY_STORE.write(
+                f"g0a-seed-{model_seed}-component6-flip-indices", flip_indices, "<i8"
+            ),
+            "mask": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-component6-mask", mask, "|u1"),
+            "labels": ACTIVE_ARRAY_STORE.write(
+                f"g0a-seed-{model_seed}-component6-labels", shuffled, "<i8"
+            ),
+        }
+    return shuffled, receipt
 
 
 def perm23() -> np.ndarray:
@@ -600,6 +727,8 @@ def rewire_table(
     split: str,
     n_pair: int = 64,
     policy: Mapping[str, Any] | None = None,
+    *,
+    capture_raw: bool = False,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     policy = production_policy("G0A", policy)
     required_policy = {
@@ -624,13 +753,23 @@ def rewire_table(
     episodes = array_le(np.repeat(pairs, 4, axis=0), "<i8")
     if np.any(np.all(pairs == np.arange(4, dtype=np.int64), axis=1)):
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "identity rewire")
-    return episodes, {
+    receipt = {
         "local_id": local_id,
         "draw_sha256": array_sha256(draws, "<i8"),
         "pair_sha256": array_sha256(pairs, "<i8"),
         "episode_sha256": array_sha256(episodes, "<i8"),
         "rng_calls": 1,
     }
+    if capture_raw:
+        if ACTIVE_ARRAY_STORE is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "component-9 capture without raw store")
+        prefix = f"g0a-seed-{model_seed}-component9-{parent}-{stream}-{split}"
+        receipt["raw_arrays"] = {
+            "draw": ACTIVE_ARRAY_STORE.write(f"{prefix}-draw", draws, "<i8"),
+            "pair": ACTIVE_ARRAY_STORE.write(f"{prefix}-pair", pairs, "<i8"),
+            "episode": ACTIVE_ARRAY_STORE.write(f"{prefix}-episode", episodes, "<i8"),
+        }
+    return episodes, receipt
 
 
 def normalize_rows(raw: np.ndarray, target_norm: float) -> np.ndarray:
@@ -642,7 +781,10 @@ def normalize_rows(raw: np.ndarray, target_norm: float) -> np.ndarray:
 
 
 def initialize_physics(
-    model_seed: int, policy: Mapping[str, Any] | None = None
+    model_seed: int,
+    policy: Mapping[str, Any] | None = None,
+    *,
+    capture_raw: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
     policy = production_policy("G0A", policy)
     if policy["component2_u"] != 0:
@@ -655,27 +797,51 @@ def initialize_physics(
     mouth_rng = np.random.Generator(np.random.PCG64(component_seed(model_seed, 3, 0)))
     j_raw = array_le(mouth_rng.standard_normal(size=(2, 8), dtype=np.float64), "<f8")
     j0 = normalize_rows(j_raw, 0.10)
-    return theta0, p0, j0, {
+    receipt = {
         "theta0": array_sha256(theta0, "<f8"),
         "P_raw": array_sha256(p_raw, "<f8"),
         "P0": array_sha256(p0, "<f8"),
         "J_raw": array_sha256(j_raw, "<f8"),
         "J0": array_sha256(j0, "<f8"),
     }
+    if capture_raw:
+        if ACTIVE_ARRAY_STORE is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "initialization capture without raw store")
+        receipt["raw_arrays"] = {
+            "theta0": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-theta0", theta0, "<f8"),
+            "P_raw": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-P-raw", p_raw, "<f8"),
+            "P0": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-P0", p0, "<f8"),
+            "J_raw": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-J-raw", j_raw, "<f8"),
+            "J0": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-J0", j0, "<f8"),
+        }
+    return theta0, p0, j0, receipt
 
 
-def hash_ear(model_seed: int, policy: Mapping[str, Any] | None = None) -> tuple[np.ndarray, dict[str, Any]]:
+def hash_ear(
+    model_seed: int,
+    policy: Mapping[str, Any] | None = None,
+    *,
+    capture_raw: bool = False,
+) -> tuple[np.ndarray, dict[str, Any]]:
     policy = production_policy("G0A", policy)
     if policy["hash_row0_scale"] != 1.0:
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "HASH policy")
     rng = np.random.Generator(np.random.PCG64(component_seed(model_seed, 5, 0)))
     raw = array_le(rng.standard_normal(size=(12, 48), dtype=np.float64), "<f8")
     matrix = normalize_rows(raw, 1.0)
-    return matrix, {
+    receipt = {
         "raw": array_sha256(raw, "<f8"),
         "matrix": array_sha256(matrix, "<f8"),
         "row_norms": np.linalg.norm(matrix, axis=1).tolist(),
     }
+    if capture_raw:
+        if ACTIVE_ARRAY_STORE is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "HASH capture without raw store")
+        receipt["raw_arrays"] = {
+            "raw": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-HASH-raw", raw, "<f8"),
+            "matrix": ACTIVE_ARRAY_STORE.write(f"g0a-seed-{model_seed}-HASH-matrix", matrix, "<f8"),
+        }
+    return matrix, receipt
 
 
 def m1_matrix(policy: Mapping[str, Any] | None = None) -> np.ndarray:
@@ -700,7 +866,7 @@ def m1_matrix(policy: Mapping[str, Any] | None = None) -> np.ndarray:
 
 def validate_m1(matrix: np.ndarray, splits: Mapping[str, SplitData]) -> dict[str, Any]:
     matrix = array_le(matrix, "<f8")
-    tol = np.float64(1e-12)
+    tol = M1_TOL
     norms = np.linalg.norm(matrix, axis=1)
     failures: list[str] = []
     if matrix.shape != (12, 48) or np.any(np.abs(norms - 1.0) > tol):
@@ -983,6 +1149,11 @@ class RawArrayStore:
 
 ACTIVE_ARRAY_STORE: RawArrayStore | None = None
 ACTIVE_MANIFEST_CURSOR: "ManifestCursor | None" = None
+ACTIVE_CALL_RECEIPTS: list[dict[str, Any]] | None = None
+ACTIVE_DEFER_ARTIFACT_IO = False
+DEFERRED_SETTLE_WRITES: list[
+    tuple[dict[str, Any], np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]
+] = []
 
 
 @contextlib.contextmanager
@@ -1016,8 +1187,16 @@ class ManifestCursor:
         if expected["candidate"] == "j*" and self.selected_j is not None:
             expected["candidate"] = self.selected_j
         supplied = dict(partial or {})
-        for key, value in supplied.items():
-            if key in expected and value is not None and expected[key] is not None and expected[key] != value:
+        extra = set(supplied) - set(CALL_ID_KEYS)
+        if extra or supplied.get("call_ordinal") is not None:
+            raise RigInvalid("RIG-INVALID-SETTLE", f"manifest call {self.index} illegal identity keys: {sorted(extra)}")
+        # The caller must supply every non-null scientific identity field.
+        # Only the global ordinal is assigned by this cursor.  Missing fields
+        # normalize to null, so the manifest cannot silently manufacture a
+        # parent, intervention, split, checkpoint, coordinate, or nudge sign.
+        normalized = {key: supplied.get(key) for key in CALL_ID_KEYS if key != "call_ordinal"}
+        for key, value in normalized.items():
+            if expected[key] != value:
                 raise RigInvalid(
                     "RIG-INVALID-SETTLE", f"manifest call {self.index} {key}: {value!r} != {expected[key]!r}"
                 )
@@ -1036,6 +1215,67 @@ def active_manifest_cursor(cursor: ManifestCursor | None) -> Iterator[None]:
         yield
     finally:
         ACTIVE_MANIFEST_CURSOR = prior
+
+
+@contextlib.contextmanager
+def active_call_receipts(receipts: list[dict[str, Any]] | None) -> Iterator[None]:
+    global ACTIVE_CALL_RECEIPTS
+    prior = ACTIVE_CALL_RECEIPTS
+    if prior is not None:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "nested call receipt sink")
+    ACTIVE_CALL_RECEIPTS = receipts
+    try:
+        yield
+    finally:
+        ACTIVE_CALL_RECEIPTS = prior
+
+
+@contextlib.contextmanager
+def defer_artifact_io() -> Iterator[None]:
+    global ACTIVE_DEFER_ARTIFACT_IO
+    if ACTIVE_DEFER_ARTIFACT_IO or DEFERRED_SETTLE_WRITES:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "nested/debris deferred artifact IO")
+    ACTIVE_DEFER_ARTIFACT_IO = True
+    try:
+        yield
+    finally:
+        ACTIVE_DEFER_ARTIFACT_IO = False
+        if DEFERRED_SETTLE_WRITES:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "unflushed deferred settle writes")
+
+
+def persist_settle_arrays(
+    receipt: MutableMapping[str, Any],
+    energies: np.ndarray,
+    endpoint_norms: np.ndarray,
+    theta: np.ndarray,
+    theta_start: np.ndarray,
+    p_matrix: np.ndarray,
+    j_matrix: np.ndarray,
+) -> None:
+    if ACTIVE_ARRAY_STORE is None:
+        return
+    ordinal = receipt["identity"].get("call_ordinal", len(ACTIVE_ARRAY_STORE.records))
+    prefix = f"settle-{ordinal}"
+    refs = {
+        "energies": ACTIVE_ARRAY_STORE.write(f"{prefix}-energies", energies, "<f8"),
+        "endpoint_norms": ACTIVE_ARRAY_STORE.write(f"{prefix}-endpoint-norms", endpoint_norms, "<f8"),
+        "theta": ACTIVE_ARRAY_STORE.write(f"{prefix}-theta", theta, "<f8"),
+        "theta_start": ACTIVE_ARRAY_STORE.write(f"{prefix}-theta-start", theta_start, "<f8"),
+        "P": ACTIVE_ARRAY_STORE.write(f"{prefix}-P", p_matrix, "<f8"),
+        "J": ACTIVE_ARRAY_STORE.write(f"{prefix}-J", j_matrix, "<f8"),
+    }
+    bundle_bytes = sum(item["bytes"] for item in refs.values())
+    if bundle_bytes > CHECKPOINT_MAX_BYTES:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"settle bundle {bundle_bytes} > {CHECKPOINT_MAX_BYTES}")
+    receipt["raw_arrays"] = refs
+    receipt["bundle_bytes"] = bundle_bytes
+
+
+def flush_deferred_settle_writes() -> None:
+    while DEFERRED_SETTLE_WRITES:
+        receipt, energies, endpoint_norms, theta, theta_start, p_matrix, j_matrix = DEFERRED_SETTLE_WRITES.pop(0)
+        persist_settle_arrays(receipt, energies, endpoint_norms, theta, theta_start, p_matrix, j_matrix)
 
 
 def make_batch(data: SplitData, episode_noise: np.ndarray, labels: np.ndarray | None = None) -> BatchInput:
@@ -1295,6 +1535,7 @@ def settle(
     store_tape: bool = False,
 ) -> SettleResult:
     theta = array_le(theta_start.copy(), "<f8")
+    initial_theta = theta.copy()
     final_identity = (
         ACTIVE_MANIFEST_CURSOR.consume(call_identity) if ACTIVE_MANIFEST_CURSOR is not None else dict(call_identity or {})
     )
@@ -1303,14 +1544,14 @@ def settle(
     eta = settle_step_size(K)
     energy_rows: list[np.ndarray] = [energy(theta, params, batch, K, intervention, nudge_lambda)]
     tape_rows: list[np.ndarray] | None = [theta.copy()] if store_tape else None
-    first_failure: dict[str, int] | None = None
+    first_failure: dict[str, Any] | None = None
     for step in range(depth):
         grad = grad_theta(theta, params, batch, K, intervention, nudge_lambda)
         theta_next = array_le(theta - eta * grad, "<f8")
         next_energy = energy(theta_next, params, batch, K, intervention, nudge_lambda)
-        bad = np.flatnonzero(next_energy > energy_rows[-1] + np.float64(1e-10))
+        bad = np.flatnonzero(next_energy > energy_rows[-1] + SETTLE_ENERGY_TOL)
         if len(bad) and first_failure is None:
-            first_failure = {"episode": int(bad[0]), "step": step}
+            first_failure = {"kind": "energy-ascent", "episode": int(bad[0]), "step": step}
         theta = theta_next
         energy_rows.append(next_energy)
         if tape_rows is not None:
@@ -1318,18 +1559,26 @@ def settle(
     energies = array_le(np.stack(energy_rows, axis=1), "<f8")
     endpoint = grad_theta(theta, params, batch, K, intervention, nudge_lambda)
     endpoint_norms = array_le(np.max(np.abs(endpoint), axis=1), "<f8")
-    if first_failure is not None:
-        raise RigInvalid("RIG-INVALID-SETTLE", f"energy ascent at {first_failure}")
     summaries: dict[str, float] | None = None
     if require_select_endpoint:
         if batch.split != "SELECT" or batch.size != 256:
-            raise RigInvalid("RIG-INVALID-PROVENANCE", "SELECT endpoint rule on wrong batch")
-        ordered = np.sort(endpoint_norms.copy(), kind="stable")
-        median = np.float64(ordered[127] + ordered[128]) / np.float64(2.0)
-        p99 = ordered[253]
-        summaries = {"median": float(median), "p99": float(p99)}
-        if median > np.float64(2e-3) or p99 > np.float64(1e-2):
-            raise RigInvalid("RIG-INVALID-SETTLE", f"SELECT endpoint median={median} p99={p99}")
+            if first_failure is None:
+                first_failure = {
+                    "kind": "endpoint-rule-batch",
+                    "split": batch.split,
+                    "episodes": batch.size,
+                }
+        else:
+            ordered = np.sort(endpoint_norms.copy(), kind="stable")
+            median = np.float64(ordered[127] + ordered[128]) / np.float64(2.0)
+            p99 = ordered[253]
+            summaries = {"median": float(median), "p99": float(p99)}
+            if (median > SELECT_MEDIAN_MAX or p99 > SELECT_P99_MAX) and first_failure is None:
+                first_failure = {
+                    "kind": "endpoint-bound",
+                    "median": float(median),
+                    "p99": float(p99),
+                }
     receipt = {
         "identity": final_identity,
         "intervention": intervention.name(),
@@ -1343,25 +1592,39 @@ def settle(
         "endpoint_norm_shape": list(endpoint_norms.shape),
         "endpoint_norm_sha256": array_sha256(endpoint_norms, "<f8"),
         "endpoint_summaries": summaries,
-        "first_failure": None,
+        "first_failure": first_failure,
         "theta_sha256": array_sha256(theta, "<f8"),
+        "theta_start_sha256": array_sha256(initial_theta, "<f8"),
+        "parameter_hashes": params.hashes(),
+        "batch_hashes": {
+            "x": array_sha256(batch.x, "<f8"),
+            "noise": array_sha256(batch.noise, "<f8"),
+            "layout": array_sha256(batch.layout, "<i8"),
+            "label": array_sha256(batch.label, "<i8"),
+            "target": array_sha256(batch.target, "<i8"),
+            "pair_rank": array_sha256(batch.pair_rank, "<i8"),
+        },
     }
     tape = array_le(np.stack(tape_rows, axis=0), "<f8") if tape_rows is not None else None
+    if tape is not None:
+        receipt["tape_shape"] = list(tape.shape)
+        receipt["tape_sha256"] = array_sha256(tape, "<f8")
     if ACTIVE_ARRAY_STORE is not None:
-        ordinal = receipt["identity"].get("call_ordinal", len(ACTIVE_ARRAY_STORE.records))
-        prefix = f"settle-{ordinal}"
-        refs = {
-            "energies": ACTIVE_ARRAY_STORE.write(f"{prefix}-energies", energies, "<f8"),
-            "endpoint_norms": ACTIVE_ARRAY_STORE.write(f"{prefix}-endpoint-norms", endpoint_norms, "<f8"),
-            "theta": ACTIVE_ARRAY_STORE.write(f"{prefix}-theta", theta, "<f8"),
-        }
-        if tape is not None:
-            refs["tape"] = ACTIVE_ARRAY_STORE.write(f"{prefix}-tape", tape, "<f8")
-        bundle_bytes = sum(item["bytes"] for item in refs.values())
-        if bundle_bytes > CHECKPOINT_MAX_BYTES:
-            raise RigInvalid("RIG-INVALID-PROVENANCE", f"settle bundle {bundle_bytes} > {CHECKPOINT_MAX_BYTES}")
-        receipt["raw_arrays"] = refs
-        receipt["bundle_bytes"] = bundle_bytes
+        if ACTIVE_DEFER_ARTIFACT_IO:
+            DEFERRED_SETTLE_WRITES.append(
+                (receipt, energies, endpoint_norms, theta, initial_theta, params.P, params.J)
+            )
+        else:
+            persist_settle_arrays(
+                receipt, energies, endpoint_norms, theta, initial_theta, params.P, params.J
+            )
+    if ACTIVE_CALL_RECEIPTS is not None:
+        # Keep this exact object so a GB deferred flush, performed outside the
+        # timer boundary, closes the receipt already placed in call order.
+        ACTIVE_CALL_RECEIPTS.append(receipt)
+    if first_failure is not None:
+        token = "RIG-INVALID-PROVENANCE" if first_failure["kind"] == "endpoint-rule-batch" else "RIG-INVALID-SETTLE"
+        raise RigInvalid(token, f"settle failure {first_failure}", receipt=receipt)
     return SettleResult(theta, endpoint_norms, energies, tape, receipt)
 
 
@@ -1414,12 +1677,19 @@ def bptt_gradient_from_tape(
     params: PhysicsParams,
     batch: BatchInput,
     K: float,
+    *,
+    terminal_adjoint: np.ndarray | None = None,
 ) -> PhysicsParams:
     tape = array_le(tape, "<f8")
     if tape.ndim != 3 or tape.shape[1:] != (batch.size, N_TOTAL):
         raise RigInvalid("RIG-INVALID-PROVENANCE", "BPTT tape")
     eta = settle_step_size(K)
-    adjoint = task_cost_grad(tape[-1], batch.label) / np.float64(batch.size)
+    if terminal_adjoint is None:
+        adjoint = task_cost_grad(tape[-1], batch.label) / np.float64(batch.size)
+    else:
+        adjoint = array_le(terminal_adjoint, "<f8")
+        if adjoint.shape != (batch.size, N_TOTAL) or not np.all(np.isfinite(adjoint)):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "BPTT terminal adjoint")
     p_grad = np.zeros_like(params.P, dtype=np.float64)
     j_grad = np.zeros_like(params.J, dtype=np.float64)
     for step in range(tape.shape[0] - 2, -1, -1):
@@ -1487,7 +1757,7 @@ def ep_gradient(
             batch,
             K,
             depth,
-            call_identity={**base, "nudge_sign": "+", "literal_zero": True},
+            call_identity={**base, "nudge_sign": "+"},
             require_select_endpoint=require_select_endpoint,
         )
         minus = settle(
@@ -1496,7 +1766,7 @@ def ep_gradient(
             batch,
             K,
             depth,
-            call_identity={**base, "nudge_sign": "-", "literal_zero": True},
+            call_identity={**base, "nudge_sign": "-"},
             require_select_endpoint=require_select_endpoint,
         )
     else:
@@ -1555,6 +1825,21 @@ def update_physics(
     if train_mouth:
         j = project_rows_unit(j - np.float64(lr) * (gradient.J + np.float64(1e-4) * j))
     return PhysicsParams(array_le(p, "<f8"), array_le(j, "<f8"))
+
+
+def persist_parameter_checkpoint(label: str, params: PhysicsParams) -> dict[str, Any]:
+    record: dict[str, Any] = {"kind": "parameter-checkpoint", "label": label, "hashes": params.hashes()}
+    if ACTIVE_ARRAY_STORE is not None:
+        refs = {
+            "P": ACTIVE_ARRAY_STORE.write(f"checkpoint-{label}-P", params.P, "<f8"),
+            "J": ACTIVE_ARRAY_STORE.write(f"checkpoint-{label}-J", params.J, "<f8"),
+        }
+        bundle_bytes = sum(row["bytes"] for row in refs.values())
+        if bundle_bytes > CHECKPOINT_MAX_BYTES:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "parameter checkpoint bundle")
+        record["raw_arrays"] = refs
+        record["bundle_bytes"] = bundle_bytes
+    return record
 
 
 def task_loss_left_fold(theta: np.ndarray, labels: np.ndarray) -> np.float64:
@@ -1701,11 +1986,11 @@ def five_point_gradient(
     *,
     ear_ids: Sequence[tuple[int, int]] = (),
     mouth_ids: Sequence[tuple[int, int]] = (),
-    h: float = 1e-4,
+    h: float = float(FD_H),
     require_select_endpoint: bool = False,
     identity_base: Mapping[str, Any] | None = None,
 ) -> PhysicsParams:
-    if np.float64(h) != np.float64(1e-4):
+    if np.float64(h) != FD_H:
         raise RigInvalid("RIG-INVALID-SCHEDULER", "FD h")
     p_grad = np.zeros_like(params.P)
     j_grad = np.zeros_like(params.J)
@@ -1716,7 +2001,7 @@ def five_point_gradient(
     for block, ids in (("ear", ear_ids), ("mouth", mouth_ids)):
         for coordinate_index, coordinate in enumerate(ids):
             values: list[np.float64] = []
-            for ordinal, coefficient in enumerate(coefficients):
+            for coefficient in coefficients:
                 trial = params.clone()
                 if block == "ear":
                     trial.P[coordinate] += np.float64(coefficient) * np.float64(h)
@@ -1732,7 +2017,7 @@ def five_point_gradient(
                         **base,
                         "coordinate": [block, *coordinate],
                         "fd_coefficient": coefficient,
-                        "call_ordinal": ordinal,
+                        "nudge_sign": "free",
                     },
                     require_select_endpoint=require_select_endpoint,
                 )
@@ -1775,10 +2060,13 @@ def compare_gradient_block(candidate: np.ndarray, reference: np.ndarray) -> dict
     nc = vector_norm(candidate)
     nr = vector_norm(reference)
     if nc <= 0.0 or nr <= 0.0:
-        cosine = np.float64(np.nan)
+        # A zero block is an ordinary fail-closed gate result, not a JSON-
+        # hostile NaN/Inf provenance failure.  The explicit norms retain the
+        # reason the comparator failed.
+        cosine = np.float64(0.0)
     else:
         cosine = np.sum(candidate * reference, dtype=np.float64) / (nc * nr)
-    rel = vector_norm(candidate - reference) / nr if nr > 0.0 else np.float64(np.inf)
+    rel = vector_norm(candidate - reference) / nr if nr > 0.0 else np.float64(0.0)
     sign = np.float64(np.count_nonzero(sign_vector(candidate) == sign_vector(reference))) / np.float64(len(candidate))
     return {
         "candidate_norm": float(nc),
@@ -1793,6 +2081,23 @@ def gradient_blocks(gradient: PhysicsParams) -> tuple[np.ndarray, np.ndarray]:
     ear = array_le([gradient.P[index] for index in ear_coordinate_ids()], "<f8")
     mouth = array_le([gradient.J[index] for index in mouth_coordinate_ids()], "<f8")
     return ear, mouth
+
+
+def gradient_block_receipt(label: str, gradient: PhysicsParams) -> dict[str, Any]:
+    ear, mouth = gradient_blocks(gradient)
+    receipt: dict[str, Any] = {
+        "coordinate_ids": coordinate_id_receipt(),
+        "ear_shape": list(ear.shape),
+        "mouth_shape": list(mouth.shape),
+        "ear_sha256": array_sha256(ear, "<f8"),
+        "mouth_sha256": array_sha256(mouth, "<f8"),
+    }
+    if ACTIVE_ARRAY_STORE is not None:
+        receipt["raw_arrays"] = {
+            "ear": ACTIVE_ARRAY_STORE.write(f"gradient-{label}-ear", ear, "<f8"),
+            "mouth": ACTIVE_ARRAY_STORE.write(f"gradient-{label}-mouth", mouth, "<f8"),
+        }
+    return receipt
 
 
 def comparator_pass(
@@ -1817,19 +2122,19 @@ def comparator_pass(
     metrics = compare_gradient_block(candidate, reference)
     if kind == "BPTT-FD":
         passed = (
-            metrics["reference_norm"] > 1e-6
+            metrics["reference_norm"] > G2_REFERENCE_NORM
             and metrics["candidate_norm"] > 0.0
-            and metrics["cosine"] >= 0.99999
-            and metrics["relative_l2"] <= 1e-4
-            and metrics["sign_agreement"] >= 0.99
+            and metrics["cosine"] >= G2_BPTT_FD_COSINE
+            and metrics["relative_l2"] <= G2_BPTT_FD_RELATIVE
+            and metrics["sign_agreement"] >= G2_BPTT_FD_SIGN
         )
     elif kind in ("EP-BPTT", "EP-FD"):
         passed = (
-            metrics["reference_norm"] > 1e-6
+            metrics["reference_norm"] > G2_REFERENCE_NORM
             and metrics["candidate_norm"] > 0.0
-            and metrics["cosine"] >= 0.95
-            and metrics["relative_l2"] <= 0.25
-            and metrics["sign_agreement"] >= 0.90
+            and metrics["cosine"] >= G2_EP_COSINE
+            and metrics["relative_l2"] <= G2_EP_RELATIVE
+            and metrics["sign_agreement"] >= G2_EP_SIGN
         )
     else:
         raise ValueError(kind)
@@ -2036,6 +2341,8 @@ def train_baseline(
     weight_decay: float,
     epochs: int = 200,
 ) -> tuple[BaselineModel, dict[str, Any]]:
+    if production_policy("P")["baseline_optimizer"] != "classic-Adam":
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline optimizer policy")
     model = initial.clone()
     moments_m = {key: np.zeros_like(value) for key, value in model.params.items()}
     moments_v = {key: np.zeros_like(value) for key, value in model.params.items()}
@@ -2060,6 +2367,14 @@ def train_baseline(
             )
         if model.family == "LINEAR-BYPASS":
             model.params["P"] = project_rows_unit(model.params["P"])
+    checkpoint_refs: dict[str, Any] = {}
+    if ACTIVE_ARRAY_STORE is not None:
+        for key, value in sorted(model.params.items()):
+            checkpoint_refs[key] = ACTIVE_ARRAY_STORE.write(
+                f"baseline-{model.family}-final-{key}", value, "<f8"
+            )
+        if sum(row["bytes"] for row in checkpoint_refs.values()) > CHECKPOINT_MAX_BYTES:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint bundle")
     return model, {
         "epochs": epochs,
         "loss_first": losses[0] if losses else None,
@@ -2067,6 +2382,8 @@ def train_baseline(
         "final_hashes": model.hashes(),
         "moment_m_hashes": {key: array_sha256(value, "<f8") for key, value in sorted(moments_m.items())},
         "moment_v_hashes": {key: array_sha256(value, "<f8") for key, value in sorted(moments_v.items())},
+        "checkpoint_raw_arrays": checkpoint_refs,
+        "checkpoint_bundle_bytes": sum(row["bytes"] for row in checkpoint_refs.values()),
     }
 
 
@@ -2076,8 +2393,12 @@ def score_baseline(model: BaselineModel, batch: BatchInput) -> tuple[dict[str, f
     metrics = action_metrics(actions, batch)
     metrics["L"] = float(cross_entropy_left_fold(logits, batch.label))
     _, features = baseline_features(batch, model.params.get("P"))
+    logits_raw = None
+    if ACTIVE_ARRAY_STORE is not None and not ACTIVE_DEFER_ARTIFACT_IO:
+        logits_raw = ACTIVE_ARRAY_STORE.write(f"baseline-{model.family}-score-logits", logits, "<f8")
     return metrics, actions, {
         "logits_sha256": array_sha256(logits, "<f8"),
+        "logits_raw": logits_raw,
         "actions_sha256": array_sha256(actions, "<i8"),
         "feature_hashes": features["hashes"],
     }
@@ -2156,6 +2477,11 @@ def train_physical(
     train_mouth: bool,
     identity_base: Mapping[str, Any] | None = None,
 ) -> tuple[PhysicsParams, list[dict[str, Any]]]:
+    p_policy = production_policy("P")
+    if p_policy["physical_optimizer"] != "projected-GD" or p_policy["training_gradient"] != "analytic":
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "physical optimizer/gradient policy")
+    if method == "BPTT" and p_policy["reverse_mode"] != "manual-NumPy":
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "reverse-mode policy")
     params = initial.clone()
     receipts: list[dict[str, Any]] = []
     for epoch in range(epochs):
@@ -2169,6 +2495,14 @@ def train_physical(
         else:
             raise ValueError(method)
         params = update_physics(params, gradient, lr, train_ear=train_ear, train_mouth=train_mouth)
+        receipts.append(
+            persist_parameter_checkpoint(
+                f"{method}-{dict(identity_base or {}).get('parent', 'candidate')}-"
+                f"{dict(identity_base or {}).get('model_seed', 'seed')}-"
+                f"{dict(identity_base or {}).get('candidate', 'cell')}-epoch-{epoch + 1}",
+                params,
+            )
+        )
     return params, receipts
 
 
@@ -2236,7 +2570,7 @@ def core_delta(difference: Sequence[float], delta: float) -> tuple[bool, dict[st
     total = left_sum(d)
     mean = np.float64(total / np.float64(10.0))
     pos = int(np.count_nonzero(d > 0.0))
-    return bool(mean >= np.float64(delta) and pos >= 9), {"mean": float(mean), "pos": pos}
+    return bool(mean >= np.float64(delta) and pos >= SEED_COUNT_GATE), {"mean": float(mean), "pos": pos}
 
 
 HYPOTHESIS_IDS = {"EAR": 0, "SEPARATION": 1, "MOUTH": 2, "COMPOSITE": 3}
@@ -2264,7 +2598,7 @@ def holm_family(
     alive = True
     for rank, name in enumerate(ordered):
         q = q_by_hypothesis[name]
-        comparison = q * 100 * (4 - rank) <= 1024
+        comparison = q * SIGN_PERCENT_SCALE * (4 - rank) <= SIGN_MASK_COUNT
         alive = bool(alive and comparison)
         passed[name] = alive
         trace.append(
@@ -2301,7 +2635,7 @@ def resolved_delta(left: Mapping[str, np.ndarray], right: Mapping[str, np.ndarra
     strong, details = strong_delta(left, right)
     qa, qa_detail = sign_permutation_q(f64_vector(left["A"]) - f64_vector(right["A"]))
     qf, qf_detail = sign_permutation_q(f64_vector(left["F"]) - f64_vector(right["F"]))
-    return bool(strong and qa * 100 <= 1024 and qf * 100 <= 1024), {
+    return bool(strong and qa * SIGN_PERCENT_SCALE <= SIGN_MASK_COUNT and qf * SIGN_PERCENT_SCALE <= SIGN_MASK_COUNT), {
         **details,
         "q_action": qa_detail,
         "q_flip": qf_detail,
@@ -2378,7 +2712,7 @@ def geometry_resolved(left: np.ndarray, right: np.ndarray) -> tuple[bool, dict[s
     difference = f64_vector(left) - f64_vector(right)
     core, detail = core_delta(difference, DELTA_GEOMETRY)
     q, q_detail = sign_permutation_q(difference)
-    return bool(core and q * 100 <= 1024), {"core": detail, "q": q_detail}
+    return bool(core and q * SIGN_PERCENT_SCALE <= SIGN_MASK_COUNT), {"core": detail, "q": q_detail}
 
 
 def separation_axis(
@@ -2396,7 +2730,7 @@ def separation_axis(
         bool(geometry_useful and geometry_strong and ear_pass and holm_separation),
         bool(geometry_useful and geometry_strong and not ear_pass),
         bool(ear_pass and not (geometry_useful and geometry_strong)),
-        bool(int(np.count_nonzero(learned <= 0.0)) >= 9 or fixed_resolved),
+        bool(int(np.count_nonzero(learned <= 0.0)) >= SEED_COUNT_GATE or fixed_resolved),
     ]
     tokens = (
         "SEPARATION-2-PASS",
@@ -2552,7 +2886,10 @@ GATE_TOKENS = {
 }
 
 
-def gate_token(values: Sequence[bool]) -> str:
+def gate_token(values: Sequence[bool], policy: Mapping[str, Any] | None = None) -> str:
+    policy = production_policy("G3", policy)
+    if not policy["gate_has_gsettle"]:
+        raise RigInvalid("RIG-INVALID-G3-SELFTEST", "gate router policy")
     if len(values) != len(GATE_NAMES):
         raise RigInvalid("RIG-INVALID-G3-SELFTEST", "gate vector length")
     for name, value in zip(GATE_NAMES, values):
@@ -3291,9 +3628,83 @@ def compute_budget(
     }
 
 
+def validate_budget_report(report: Mapping[str, Any]) -> None:
+    measured = report.get("measured_max_ns", {})
+    repetitions = report.get("repetitions_ns", {})
+    boundaries = report.get("unit_boundaries", {})
+    expected_units = set(UNIT_NAMES)
+    if set(measured) != expected_units or set(repetitions) != expected_units or set(boundaries) != expected_units:
+        raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "GB evidence unit keys")
+    expected_boundary_keys = {
+        "warmup_count", "measured_count", "reduction", "scalar_materialization",
+        "warmup_scalar", "measured_scalars", "io_rituals",
+    }
+    expected_ritual = {
+        "directory_preexists": True,
+        "pattern_bytes": 256,
+        "payload_bytes": IO_BYTES,
+        "payload_sha256": IO_SHA256,
+        "open_xb": True,
+        "write_complete": True,
+        "flush": True,
+        "file_fsync": True,
+        "replace": True,
+        "directory_fsync_after_replace": True,
+        "read_chunk_bytes": IO_CHUNK_BYTES,
+        "read_chunks": IO_BYTES // IO_CHUNK_BYTES,
+        "read_compare": True,
+        "unlink": True,
+        "directory_fsync_after_unlink": True,
+        "tmp_absent": True,
+        "final_absent": True,
+    }
+    for name in UNIT_NAMES:
+        rows = repetitions[name]
+        if (
+            not isinstance(rows, list)
+            or len(rows) != 3
+            or any(not isinstance(value, int) or value < 0 for value in rows)
+            or measured[name] != max(rows)
+        ):
+            raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", f"GB repetition/max evidence {name}")
+        boundary = boundaries[name]
+        if (
+            set(boundary) != expected_boundary_keys
+            or boundary["warmup_count"] != 1
+            or boundary["measured_count"] != 3
+            or boundary["reduction"] != "max"
+            or boundary["scalar_materialization"] is not True
+            or not math.isfinite(float(boundary["warmup_scalar"]))
+            or len(boundary["measured_scalars"]) != 3
+            or any(not math.isfinite(float(value)) for value in boundary["measured_scalars"])
+        ):
+            raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", f"GB scalar boundary evidence {name}")
+        rituals = boundary["io_rituals"]
+        if name == "IO":
+            if len(rituals) != 4 or any(row != expected_ritual for row in rituals):
+                raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "GB IO ritual evidence")
+        elif rituals != []:
+            raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", f"unexpected IO evidence {name}")
+    recomputed = compute_budget({name: int(measured[name]) for name in UNIT_NAMES})
+    for key in ("B512", "calibration", "verdict"):
+        if canonical_json_bytes(report[key]) != canonical_json_bytes(recomputed[key]):
+            raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", f"GB recomputation {key}")
+
+
+@dataclass(frozen=True)
+class DurableIOResult:
+    scalar: float
+    evidence: dict[str, Any]
+
+
 def durable_io_unit(
-    directory: Path, label: str, policy: Mapping[str, Any] | None = None
-) -> float:
+    directory: Path,
+    label: str,
+    policy: Mapping[str, Any] | None = None,
+    *,
+    pattern: bytes | None = None,
+    return_evidence: bool = False,
+) -> float | DurableIOResult:
     policy = production_policy("GB", policy)
     required = {
         "io_bytes": IO_BYTES,
@@ -3307,18 +3718,41 @@ def durable_io_unit(
     }
     if any(policy.get(key) != value for key, value in required.items()):
         raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO policy")
-    directory.mkdir(parents=True, exist_ok=True)
+    if not directory.is_dir():
+        raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO directory must exist before timing")
     tmp = directory / f".semantic-ear-mouth-{label}.tmp"
     final = directory / f"semantic-ear-mouth-{label}.bin"
     if tmp.exists() or final.exists():
         raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO name collision")
-    pattern = bytes(range(256))
+    pattern = bytes(range(256)) if pattern is None else pattern
+    if pattern != bytes(range(256)):
+        raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO immutable pattern")
     payload = pattern * 65_536
     if len(payload) != IO_BYTES or sha256_bytes(payload) != IO_SHA256:
         raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO payload")
     scalar = 0.0
+    ritual = {
+        "directory_preexists": True,
+        "pattern_bytes": 256,
+        "payload_bytes": IO_BYTES,
+        "payload_sha256": IO_SHA256,
+        "open_xb": False,
+        "write_complete": False,
+        "flush": False,
+        "file_fsync": False,
+        "replace": False,
+        "directory_fsync_after_replace": False,
+        "read_chunk_bytes": IO_CHUNK_BYTES,
+        "read_chunks": 0,
+        "read_compare": False,
+        "unlink": False,
+        "directory_fsync_after_unlink": False,
+        "tmp_absent": False,
+        "final_absent": False,
+    }
     try:
         with tmp.open("xb") as handle:
+            ritual["open_xb"] = True
             view = memoryview(payload)
             offset = 0
             while offset < len(payload):
@@ -3326,12 +3760,17 @@ def durable_io_unit(
                 if count is None or count <= 0:
                     raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO short write")
                 offset += count
+            ritual["write_complete"] = offset == IO_BYTES
             handle.flush()
+            ritual["flush"] = True
             os.fsync(handle.fileno())
+            ritual["file_fsync"] = True
         os.replace(tmp, final)
+        ritual["replace"] = True
         dirfd = os.open(directory, os.O_RDONLY)
         try:
             os.fsync(dirfd)
+            ritual["directory_fsync_after_replace"] = True
         finally:
             os.close(dirfd)
         digest = hashlib.sha256()
@@ -3342,14 +3781,18 @@ def durable_io_unit(
                 if not chunk:
                     break
                 count += len(chunk)
+                ritual["read_chunks"] += 1
                 digest.update(chunk)
         if count != IO_BYTES or digest.hexdigest() != IO_SHA256:
             raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO read/hash")
+        ritual["read_compare"] = True
         scalar = float(count)
         final.unlink()
+        ritual["unlink"] = True
         dirfd = os.open(directory, os.O_RDONLY)
         try:
             os.fsync(dirfd)
+            ritual["directory_fsync_after_unlink"] = True
         finally:
             os.close(dirfd)
     finally:
@@ -3359,6 +3802,10 @@ def durable_io_unit(
             final.unlink()
     if not math.isfinite(scalar):
         raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "IO scalar")
+    ritual["tmp_absent"] = not tmp.exists()
+    ritual["final_absent"] = not final.exists()
+    if return_evidence:
+        return DurableIOResult(scalar, ritual)
     return scalar
 
 
@@ -3401,38 +3848,96 @@ def time_unit(
 # ---------------------------------------------------------------------------
 
 
+BOUNDARY_DISPATCH: dict[str, tuple[list[str], str, float, Callable[[float], bool]]] = {
+    "le-1e-12": (["M1 tolerance"], "<=", float(M1_TOL), lambda x: x <= M1_TOL),
+    "le-1e-10": (["energy tolerance", "literal-zero norm"], "<=", float(LITERAL_ZERO_TOL), lambda x: x <= LITERAL_ZERO_TOL),
+    "le-0.002": (["SELECT median endpoint norm"], "<=", float(SELECT_MEDIAN_MAX), lambda x: x <= SELECT_MEDIAN_MAX),
+    "le-0.01": (["SELECT p99 endpoint norm"], "<=", float(SELECT_P99_MAX), lambda x: x <= SELECT_P99_MAX),
+    "ge-0.47": (["G0B linear action lower"], ">=", float(G0B_LINEAR_LO), lambda x: x >= G0B_LINEAR_LO),
+    "le-0.53": (["G0B linear action upper", "G0B linear target/layout flip upper"], "<=", float(G0B_LINEAR_HI), lambda x: x <= G0B_LINEAR_HI),
+    "ge-0.95": (["G0B nonlinear action", "G2 EP cosine"], ">=", float(G0B_NONLINEAR_ACTION), lambda x: x >= G0B_NONLINEAR_ACTION),
+    "ge-0.90": (["G0B nonlinear flip", "G1 mean action", "G2 EP sign"], ">=", float(G0B_NONLINEAR_FLIP), lambda x: x >= G0B_NONLINEAR_FLIP),
+    "ge-0.50": (["G0B positive geometry"], ">=", float(G0B_POSITIVE_GEOMETRY), lambda x: x >= G0B_POSITIVE_GEOMETRY),
+    "le-0.05": (["delta and absolute-gap magnitude"], "<=", float(DELTA_ACTION), lambda x: x <= DELTA_ACTION),
+    "ge-0.99999": (["BPTT-FD cosine"], ">=", float(G2_BPTT_FD_COSINE), lambda x: x >= G2_BPTT_FD_COSINE),
+    "le-0.0001": (["BPTT-FD relative L2"], "<=", float(G2_BPTT_FD_RELATIVE), lambda x: x <= G2_BPTT_FD_RELATIVE),
+    "ge-0.99": (["BPTT-FD sign agreement"], ">=", float(G2_BPTT_FD_SIGN), lambda x: x >= G2_BPTT_FD_SIGN),
+    "gt-0.000001": (["positive reference block norm"], ">", float(G2_REFERENCE_NORM), lambda x: x > G2_REFERENCE_NORM),
+    "le-0.25": (["EP relative L2"], "<=", float(G2_EP_RELATIVE), lambda x: x <= G2_EP_RELATIVE),
+    "ge-0.85": (["G1 min action", "G1 mean flip"], ">=", float(G1_MIN_ACTION), lambda x: x >= G1_MIN_ACTION),
+    "ge-0.80": (["Useful action"], ">=", float(USEFUL_ACTION), lambda x: x >= USEFUL_ACTION),
+    "ge-0.75": (["Useful flip"], ">=", float(USEFUL_FLIP), lambda x: x >= USEFUL_FLIP),
+    "lt-0.75": (["meaning-not-causal flip"], "<", float(USEFUL_FLIP), lambda x: x < USEFUL_FLIP),
+    "ge-0.15": (["GeometryUseful"], ">=", float(USEFUL_GEOMETRY), lambda x: x >= USEFUL_GEOMETRY),
+    "ge-0.10": (["geometry Core delta"], ">=", float(DELTA_GEOMETRY), lambda x: x >= DELTA_GEOMETRY),
+    "ge-0.05": (["action/flip Core delta", "RawRise"], ">=", float(DELTA_ACTION), lambda x: x >= DELTA_ACTION),
+    "ge-minus-0.03": (["NoninferiorM1"], ">=", float(-NONINFERIOR_M1), lambda x: x >= -NONINFERIOR_M1),
+    "le-zero": (["nonpositive geometry", "MOUTH inert"], "<=", 0.0, lambda x: x <= 0.0),
+    "gt-zero": (["Pos", "candidate cosine norm"], ">", 0.0, lambda x: x > 0.0),
+}
+
+# Several frozen boundary rows intentionally cover multiple production
+# consumers of the same numerical threshold.  Keep every named consumer bound
+# to the row; a representative constant is not enough to detect drift in a
+# different gate.
+BOUNDARY_SHARED_CONSTANTS: dict[str, tuple[str, ...]] = {
+    "le-1e-10": ("SETTLE_ENERGY_TOL", "LITERAL_ZERO_TOL"),
+    "ge-0.95": ("G0B_NONLINEAR_ACTION", "G2_EP_COSINE"),
+    "ge-0.90": ("G0B_NONLINEAR_FLIP", "G1_MEAN_ACTION", "G2_EP_SIGN"),
+    "ge-0.85": ("G1_MIN_ACTION", "G1_MEAN_FLIP"),
+    "le-0.05": ("DELTA_ACTION", "DELTA_FLIP"),
+    "ge-0.05": ("DELTA_ACTION", "DELTA_FLIP"),
+}
+
+
 def apply_boundary_fixture(row: Mapping[str, Any]) -> list[bool]:
-    op = row["op"]
-    if "below_hex" in row:
+    fixture_id = str(row["id"])
+    if fixture_id in BOUNDARY_DISPATCH:
+        uses, op, threshold, predicate = BOUNDARY_DISPATCH[fixture_id]
+        if row.get("threshold_uses") != uses or row.get("op") != op or float.fromhex(row["at_hex"]) != threshold:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", f"boundary dispatch drift {fixture_id}")
+        consumers = BOUNDARY_SHARED_CONSTANTS.get(fixture_id, ())
+        if any(float(globals()[name]) != threshold for name in consumers):
+            raise RigInvalid(
+                "RIG-INVALID-G3-SELFTEST",
+                f"boundary shared-consumer drift {fixture_id}: {consumers}",
+            )
         values = [float.fromhex(row[name]) for name in ("below_hex", "at_hex", "above_hex")]
-        if op == "<=":
-            threshold = values[1]
-            return [value <= threshold for value in values]
-        if op == ">=":
-            threshold = values[1]
-            return [value >= threshold for value in values]
-        if op == ">":
-            threshold = values[1]
-            return [value > threshold for value in values]
-        if op == "<":
-            threshold = values[1]
-            return [value < threshold for value in values]
-        raise RigInvalid("RIG-INVALID-G3-SELFTEST", f"boundary op {op}")
-    if row["id"] == "abs-le-0.05":
-        return [abs(float.fromhex(case["value_hex"])) <= 0.05 for case in row["cases"]]
-    if row["id"] == "holm-integer-boundaries":
-        return [case["q"] * 100 * (4 - case["rank"]) <= 1024 for case in row["cases"]]
-    if row["id"] == "count-ge-9":
-        return [case["value"] >= 9 for case in row["cases"]]
-    if row["id"] in ("budget-calibration-integer", "budget-verdict-integer"):
-        return [case["projected_ns"] <= row["threshold"] for case in row["cases"]]
-    raise RigInvalid("RIG-INVALID-G3-SELFTEST", f"boundary fixture {row['id']}")
+        return [bool(predicate(value)) for value in values]
+    if fixture_id == "abs-le-0.05":
+        if row.get("threshold_uses") != ["G0B null geometry"]:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "absolute boundary dispatch")
+        return [abs(float.fromhex(case["value_hex"])) <= G0B_NULL_GEOMETRY for case in row["cases"]]
+    if fixture_id == "holm-integer-boundaries":
+        return [
+            case["q"] * SIGN_PERCENT_SCALE * (4 - case["rank"]) <= SIGN_MASK_COUNT
+            for case in row["cases"]
+        ]
+    if fixture_id == "count-ge-9":
+        if row.get("threshold_uses") != ["Pos", "nonpositive-geometry count"]:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "count boundary dispatch")
+        return [case["value"] >= SEED_COUNT_GATE for case in row["cases"]]
+    if fixture_id == "budget-calibration-integer":
+        if row["threshold"] != CAL_BUDGET_NS:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "calibration budget boundary")
+        return [case["projected_ns"] <= CAL_BUDGET_NS for case in row["cases"]]
+    if fixture_id == "budget-verdict-integer":
+        if row["threshold"] != VERDICT_BUDGET_NS:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "verdict budget boundary")
+        return [case["projected_ns"] <= VERDICT_BUDGET_NS for case in row["cases"]]
+    raise RigInvalid("RIG-INVALID-G3-SELFTEST", f"boundary fixture {fixture_id}")
 
 
 def validate_boundary_fixtures(fixtures: Mapping[str, Any]) -> list[dict[str, Any]]:
     rows = fixtures["boundary_fixtures"]
     if len(rows) != 30 or len({row["id"] for row in rows}) != 30:
         raise RigInvalid("RIG-INVALID-G3-SELFTEST", "boundary fixture count")
+    expected_ids = set(BOUNDARY_DISPATCH) | {
+        "abs-le-0.05", "holm-integer-boundaries", "count-ge-9",
+        "budget-calibration-integer", "budget-verdict-integer",
+    }
+    if {row["id"] for row in rows} != expected_ids:
+        raise RigInvalid("RIG-INVALID-G3-SELFTEST", "boundary dispatch coverage")
     traces: list[dict[str, Any]] = []
     for row in rows:
         actual = apply_boundary_fixture(row)
@@ -3770,6 +4275,27 @@ def build_validation_state() -> dict[str, Any]:
     )
     manifest, manifest_receipt = build_settle_manifest()
     select_batch = make_batch(splits["SELECT"], noises["SELECT"])
+    null_batch = slice_batch(select_batch, range(8))
+    null_params = PhysicsParams(project_rows_unit(p0 * 10.0), project_rows_unit(j0 * 10.0))
+    null_bptt, _ = literal_zero_bptt(
+        theta0,
+        null_params,
+        null_batch,
+        0.30,
+        2,
+        require_select_endpoint=False,
+    )
+    null_ep, _ = ep_gradient(
+        theta0,
+        null_params,
+        null_batch,
+        0.30,
+        2,
+        0.05,
+        literal_zero_cost=True,
+    )
+    null_bptt_ear, null_bptt_mouth = gradient_blocks(null_bptt)
+    null_ep_ear, null_ep_mouth = gradient_blocks(null_ep)
     state["P"]["candidate_params"] = [PhysicsParams(p0.copy(), j0.copy()), PhysicsParams(p0.copy(), j0.copy())]
     state["P"]["depth_initializations"] = {48: theta0.copy(), 96: theta0.copy()}
     state["P"]["verdict_label_array"] = splits["VERDICT"].label.copy()
@@ -3816,8 +4342,10 @@ def build_validation_state() -> dict[str, Any]:
     state["G2R"]["ear_reference"] = np.ones(32, dtype=np.float64)
     state["G2R"]["mouth_candidate"] = np.ones(16, dtype=np.float64)
     state["G2R"]["mouth_reference"] = np.ones(16, dtype=np.float64)
-    state["G2N"]["ear_vector"] = np.zeros(32, dtype=np.float64)
-    state["G2N"]["mouth_vector"] = np.zeros(16, dtype=np.float64)
+    state["G2N"]["bptt_ear_vector"] = null_bptt_ear
+    state["G2N"]["bptt_mouth_vector"] = null_bptt_mouth
+    state["G2N"]["ep_ear_vector"] = null_ep_ear
+    state["G2N"]["ep_mouth_vector"] = null_ep_mouth
     state["G3"]["fixtures"] = load_canonical_json(FIXTURE_PATH)
     return state
 
@@ -4060,8 +4588,10 @@ def validate_g2n_state(row: Mapping[str, Any]) -> bool:
     try:
         return bool(
             row["literal_zero_ep_ear0"] == 0.0
-            and vector_norm(row["ear_vector"]) <= 1e-10
-            and vector_norm(row["mouth_vector"]) <= 1e-10
+            and vector_norm(row["bptt_ear_vector"]) <= 1e-10
+            and vector_norm(row["bptt_mouth_vector"]) <= 1e-10
+            and vector_norm(row["ep_ear_vector"]) <= 1e-10
+            and vector_norm(row["ep_mouth_vector"]) <= 1e-10
         )
     except (KeyError, TypeError, FloatingPointError):
         return False
@@ -4242,7 +4772,9 @@ def semantic_v13_mutation_M015(state: MutableMapping[str, Any]) -> None:
 
 @closed_opcode("M016", "literal-zero EP ear[0] -> 1e-6")
 def semantic_v13_mutation_M016(state: MutableMapping[str, Any]) -> None:
-    state["G2N"]["ear_vector"][0] = 1e-6
+    # Mutate the real literal-zero EP output materialized by the production
+    # null path, not a detached sentinel vector.
+    state["G2N"]["ep_ear_vector"][0] = 1e-6
     _set(state, "G2N", "literal_zero_ep_ear0", 1e-6)
 
 
@@ -4949,26 +5481,77 @@ def slice_batch(batch: BatchInput, indices: Sequence[int]) -> BatchInput:
     )
 
 
-def production_g0a(model_seeds: Sequence[int]) -> dict[str, Any]:
+def production_g0a(model_seeds: Sequence[int], *, capture_raw: bool = False) -> dict[str, Any]:
     splits, census = data_census()
     arrays, geometry_hashes = geometry_pair_arrays()
     geometry = validate_geometry_fixtures(arrays)
     m1 = m1_matrix()
     m1_receipt = validate_m1(m1, splits)
+    raw_arrays: dict[str, Any] = {}
+    if capture_raw:
+        if ACTIVE_ARRAY_STORE is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "G0A capture without raw store")
+        raw_arrays["M1"] = ACTIVE_ARRAY_STORE.write("g0a-M1", m1, "<f8")
+        raw_arrays["PERM23"] = ACTIVE_ARRAY_STORE.write("g0a-PERM23", perm23(), "<i8")
+        raw_arrays["body_edges"] = ACTIVE_ARRAY_STORE.write("g0a-body-edges", BODY_EDGES, "<i8")
+        raw_arrays["geometry"] = {
+            name: ACTIVE_ARRAY_STORE.write(f"g0a-geometry-{name}", value, value.dtype.str)
+            for name, value in arrays.items()
+        }
+        for split_name, data in splits.items():
+            raw_arrays[f"split-{split_name}"] = {
+                "tuples": ACTIVE_ARRAY_STORE.write(f"g0a-split-{split_name}-tuples", data.tuples, "<i8"),
+                "x": ACTIVE_ARRAY_STORE.write(f"g0a-split-{split_name}-x", data.x, "<f8"),
+                "target": ACTIVE_ARRAY_STORE.write(f"g0a-split-{split_name}-target", data.target, "<i8"),
+                "layout": ACTIVE_ARRAY_STORE.write(f"g0a-split-{split_name}-layout", data.layout, "<i8"),
+                "label": ACTIVE_ARRAY_STORE.write(f"g0a-split-{split_name}-label", data.label, "<i8"),
+                "pair_rank": ACTIVE_ARRAY_STORE.write(
+                    f"g0a-split-{split_name}-pair-rank", data.pair_rank, "<i8"
+                ),
+                "global_rank": ACTIVE_ARRAY_STORE.write(
+                    f"g0a-split-{split_name}-global-rank", data.global_rank, "<i8"
+                ),
+            }
+        positive_theta = np.zeros((256, 12), dtype=np.float64)
+        for pair in range(64):
+            for target in (0, 1):
+                for layout in (0, 1):
+                    positive_theta[4 * pair + 2 * target + layout, :] = np.float64(np.pi) * np.float64(target)
+        positive_theta = array_le(positive_theta, "<f8")
+        positive_raw = array_le(
+            np.concatenate((np.cos(positive_theta), np.sin(positive_theta)), axis=1), "<f8"
+        )
+        positive = array_le(positive_raw / np.linalg.norm(positive_raw, axis=1, keepdims=True), "<f8")
+        null_raw = array_le(
+            np.random.Generator(np.random.PCG64(990099100000)).standard_normal((256, 24), dtype=np.float64),
+            "<f8",
+        )
+        null = array_le(null_raw / np.linalg.norm(null_raw, axis=1, keepdims=True), "<f8")
+        raw_arrays["geometry_fixtures"] = {
+            "positive_theta": ACTIVE_ARRAY_STORE.write("g0a-positive-theta", positive_theta, "<f8"),
+            "positive_raw": ACTIVE_ARRAY_STORE.write("g0a-positive-raw", positive_raw, "<f8"),
+            "positive_normalized": ACTIVE_ARRAY_STORE.write("g0a-positive-normalized", positive, "<f8"),
+            "null_raw": ACTIVE_ARRAY_STORE.write("g0a-null-raw", null_raw, "<f8"),
+            "null_normalized": ACTIVE_ARRAY_STORE.write("g0a-null-normalized", null, "<f8"),
+        }
     seed_receipts: dict[str, Any] = {}
     for model_seed in model_seeds:
-        noises, noise_receipt = pair_noise(model_seed, splits)
-        theta0, p0, j0, initialization = initialize_physics(model_seed)
-        hash_matrix, hash_receipt = hash_ear(model_seed)
+        noises, noise_receipt = pair_noise(model_seed, splits, capture_raw=capture_raw)
+        theta0, p0, j0, initialization = initialize_physics(model_seed, capture_raw=capture_raw)
+        hash_matrix, hash_receipt = hash_ear(model_seed, capture_raw=capture_raw)
         row_norms = np.linalg.norm(hash_matrix, axis=1)
         if np.any(np.abs(row_norms - 1.0) > np.float64(1e-12)):
             raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "HASH row norm")
-        shuffled, shuffle_receipt = label_shuffle(model_seed, splits["TRAIN"])
+        shuffled, shuffle_receipt = label_shuffle(
+            model_seed, splits["TRAIN"], capture_raw=capture_raw
+        )
         rewire_receipts: dict[str, Any] = {}
         for parent in EAR_PARENTS:
             for stream in range(12):
                 for split_name in ("SELECT", "VERDICT"):
-                    _, receipt = rewire_table(model_seed, parent, stream, split_name)
+                    _, receipt = rewire_table(
+                        model_seed, parent, stream, split_name, capture_raw=capture_raw
+                    )
                     rewire_receipts[f"{parent}/{stream}/{split_name}"] = receipt
         feature_receipts: dict[str, Any] = {}
         for split_name, data in splits.items():
@@ -4981,6 +5564,27 @@ def production_g0a(model_seeds: Sequence[int]) -> dict[str, Any]:
                 "linear_bypass": lb["hashes"],
                 "linear_bypass_shapes": {key: list(value) for key, value in lb["shapes"].items()},
             }
+            if capture_raw:
+                feature_receipts[split_name]["raw_arrays"] = {
+                    "s": ACTIVE_ARRAY_STORE.write(
+                        f"g0a-seed-{model_seed}-features-{split_name}-s", base["arrays"]["s"], "<f8"
+                    ),
+                    "z_raw": ACTIVE_ARRAY_STORE.write(
+                        f"g0a-seed-{model_seed}-features-{split_name}-z-raw",
+                        base["arrays"]["z_raw"],
+                        "<f8",
+                    ),
+                    "z_BI": ACTIVE_ARRAY_STORE.write(
+                        f"g0a-seed-{model_seed}-features-{split_name}-z-BI",
+                        base["arrays"]["z_BI"],
+                        "<f8",
+                    ),
+                    "z_LB": ACTIVE_ARRAY_STORE.write(
+                        f"g0a-seed-{model_seed}-features-{split_name}-z-LB",
+                        lb["arrays"]["z_LB"],
+                        "<f8",
+                    ),
+                }
         select_batch = make_batch(splits["SELECT"], noises["SELECT"])
         off_d0 = validate_off_d0(theta0, select_batch)
         seed_receipts[str(model_seed)] = {
@@ -5007,6 +5611,7 @@ def production_g0a(model_seeds: Sequence[int]) -> dict[str, Any]:
         "coordinate_ids": coordinate_id_receipt(),
         "body_edges": [list(edge) for edge in BODY_EDGES],
         "body_edges_sha256": array_sha256(BODY_EDGES, "<i8"),
+        "raw_arrays": raw_arrays,
         "seeds": seed_receipts,
     }
 
@@ -5120,6 +5725,748 @@ def load_schema() -> dict[str, Any]:
     return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
+RAW_RECORD_KEYS = frozenset({"path", "dtype", "shape", "bytes", "sha256"})
+
+
+def require_json_int(value: Any, label: str) -> int:
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} must be a JSON integer")
+    return value
+
+
+def require_json_number(value: Any, label: str) -> float:
+    if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(float(value)):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} must be a finite JSON number")
+    return float(value)
+
+
+def read_raw_array(record: Mapping[str, Any]) -> np.ndarray:
+    if set(record) != RAW_RECORD_KEYS:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "raw array record keys")
+    raw_path = Path(str(record["path"]))
+    if not raw_path.is_absolute():
+        raw_path = REPO_ROOT / raw_path
+    dtype = str(record["dtype"])
+    raw_shape = record["shape"]
+    if (
+        not isinstance(raw_shape, list)
+        or any(not isinstance(value, int) or isinstance(value, bool) for value in raw_shape)
+        or not isinstance(record["bytes"], int)
+        or isinstance(record["bytes"], bool)
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"raw array integer carriers: {record['path']}")
+    shape = tuple(raw_shape)
+    if dtype not in ("<f8", "<i8", "<u8", "|u1") or any(value < 0 for value in shape):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"raw array dtype/shape: {record['path']}")
+    expected_bytes = int(np.prod(shape, dtype=np.int64)) * np.dtype(dtype).itemsize
+    data = raw_path.read_bytes() if raw_path.is_file() else b""
+    if (
+        expected_bytes != int(record["bytes"])
+        or len(data) != int(record["bytes"])
+        or sha256_bytes(data) != record["sha256"]
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"raw array drift: {record['path']}")
+    return np.frombuffer(data, dtype=np.dtype(dtype)).reshape(shape).copy()
+
+
+def raw_array_registry(artifact: Mapping[str, Any]) -> dict[str, Mapping[str, Any]]:
+    rows = artifact["ledger"]["raw_arrays"]
+    registry: dict[str, Mapping[str, Any]] = {}
+    for row in rows:
+        path = str(row["path"])
+        if path in registry:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"duplicate raw array path: {path}")
+        read_raw_array(row)
+        registry[path] = row
+    return registry
+
+
+def assert_registered_raw(record: Mapping[str, Any], registry: Mapping[str, Mapping[str, Any]]) -> np.ndarray:
+    path = str(record.get("path", ""))
+    if path not in registry or canonical_json_bytes(record) != canonical_json_bytes(registry[path]):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"unregistered raw array reference: {path}")
+    return read_raw_array(record)
+
+
+def validate_raw_reference_closure(artifact: Mapping[str, Any], registry: Mapping[str, Mapping[str, Any]]) -> None:
+    referenced: set[str] = set()
+
+    def walk(value: Any) -> None:
+        if isinstance(value, Mapping):
+            if set(value) == RAW_RECORD_KEYS:
+                assert_registered_raw(value, registry)
+                referenced.add(str(value["path"]))
+                return
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, (list, tuple)):
+            for child in value:
+                walk(child)
+
+    walk(artifact["ledger"]["call_receipts"])
+    if artifact["mode"] == "verdict":
+        # Calibration-owned bytes are bound through the separately tracked,
+        # independently validated calibration artifact.  This ledger owns only
+        # fresh verdict training/scoring bytes.
+        for key in ("physical_training", "physical_verdict", "baseline_verdict"):
+            walk(artifact["payload"][key])
+    else:
+        walk(artifact["payload"])
+    if artifact["status"] != "invalid" and referenced != set(registry):
+        missing = sorted(set(registry) - referenced)
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"orphan raw arrays: {missing[:3]}")
+
+
+def validate_checkpoint_bundles(value: Any, registry: Mapping[str, Mapping[str, Any]]) -> None:
+    if isinstance(value, Mapping):
+        if "bundle_bytes" in value and isinstance(value.get("raw_arrays"), Mapping):
+            refs = value["raw_arrays"]
+            direct = [row for row in refs.values() if isinstance(row, Mapping) and set(row) == RAW_RECORD_KEYS]
+            total = sum(require_json_int(row["bytes"], "checkpoint raw bytes") for row in direct)
+            if total != require_json_int(value["bundle_bytes"], "checkpoint bundle bytes") or total > CHECKPOINT_MAX_BYTES:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "checkpoint bundle byte count")
+        if "checkpoint_bundle_bytes" in value and isinstance(value.get("checkpoint_raw_arrays"), Mapping):
+            refs = value["checkpoint_raw_arrays"]
+            total = sum(require_json_int(row["bytes"], "baseline checkpoint raw bytes") for row in refs.values())
+            if total != require_json_int(value["checkpoint_bundle_bytes"], "baseline checkpoint bundle bytes") or total > CHECKPOINT_MAX_BYTES:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint bundle byte count")
+            for key, row in refs.items():
+                array = assert_registered_raw(row, registry)
+                if value.get("final_hashes", {}).get(key) != array_sha256(array, "<f8"):
+                    raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint hash")
+        if value.get("kind") == "parameter-checkpoint" and isinstance(value.get("raw_arrays"), Mapping):
+            for key in ("P", "J"):
+                array = assert_registered_raw(value["raw_arrays"][key], registry)
+                if value.get("hashes", {}).get(key) != array_sha256(array, "<f8"):
+                    raise RigInvalid("RIG-INVALID-PROVENANCE", "physical checkpoint hash")
+        for child in value.values():
+            validate_checkpoint_bundles(child, registry)
+    elif isinstance(value, (list, tuple)):
+        for child in value:
+            validate_checkpoint_bundles(child, registry)
+
+
+def without_raw_references(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return {
+            key: without_raw_references(child)
+            for key, child in value.items()
+            if key != "raw_arrays"
+        }
+    if isinstance(value, list):
+        return [without_raw_references(child) for child in value]
+    return copy.deepcopy(value)
+
+
+def bind_nested_call_receipt(
+    receipt: Mapping[str, Any], global_receipts: Sequence[Mapping[str, Any]]
+) -> Mapping[str, Any]:
+    try:
+        ordinal = require_json_int(receipt["identity"]["call_ordinal"], "nested call ordinal")
+    except (KeyError, TypeError, ValueError) as exc:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "nested call receipt identity") from exc
+    matching = [
+        row for row in global_receipts
+        if require_json_int(row["identity"]["call_ordinal"], "global call ordinal") == ordinal
+    ]
+    if len(matching) != 1 or canonical_json_bytes(receipt) != canonical_json_bytes(matching[0]):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"nested call receipt drift: {ordinal}")
+    return matching[0]
+
+
+def derive_action_record(
+    record: Mapping[str, Any], batch: BatchInput, expected_actions: np.ndarray | None = None
+) -> tuple[np.ndarray, dict[str, float]]:
+    if set(record) != {"actions", "actions_sha256", "rewards", "rewards_sha256"}:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "action record keys")
+    raw_actions = record["actions"]
+    raw_rewards = record["rewards"]
+    if (
+        not isinstance(raw_actions, list)
+        or not isinstance(raw_rewards, list)
+        or len(raw_actions) != batch.size
+        or len(raw_rewards) != batch.size
+        or any(not isinstance(value, int) or isinstance(value, bool) for value in raw_actions)
+        or any(not isinstance(value, int) or isinstance(value, bool) for value in raw_rewards)
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "action/reward JSON scalar types")
+    actions = array_le(raw_actions, "<i8")
+    rewards = array_le(raw_rewards, "<i8")
+    if actions.shape != (batch.size,) or np.any((actions != 0) & (actions != 1)):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "action record values")
+    expected_rewards = array_le(np.where(actions == batch.label, 1, -1), "<i8")
+    if (
+        rewards.shape != (batch.size,)
+        or not np.array_equal(rewards, expected_rewards)
+        or record["actions_sha256"] != array_sha256(actions, "<i8")
+        or record["rewards_sha256"] != array_sha256(rewards, "<i8")
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "action/reward record drift")
+    if expected_actions is not None and not np.array_equal(actions, array_le(expected_actions, "<i8")):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "actions disagree with recorded state/logits")
+    return actions, action_metrics(actions, batch)
+
+
+def _require_exact_metrics(stored: Mapping[str, Any], derived: Mapping[str, Any], *, loss: bool) -> None:
+    keys = {"A", "T", "Q", "F", "L"} if loss else {"A", "T", "Q", "F"}
+    if set(stored) != keys or any(
+        require_json_number(stored[key], f"metric {key}") != float(derived[key]) for key in keys
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "stored metrics disagree with raw derivation")
+
+
+def derive_physics_score(
+    row: Mapping[str, Any],
+    batch: BatchInput,
+    global_receipts: Sequence[Mapping[str, Any]],
+    registry: Mapping[str, Mapping[str, Any]],
+    *,
+    call_key: str = "call",
+    action_key: str = "action_record",
+) -> dict[str, float]:
+    call = bind_nested_call_receipt(row[call_key], global_receipts)
+    theta = assert_registered_raw(call["raw_arrays"]["theta"], registry)
+    if theta.shape != (batch.size, N_TOTAL) or call["theta_sha256"] != array_sha256(theta, "<f8"):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "physical score theta")
+    logits = task_logits(theta)
+    expected_actions = actions_from_logits(logits, batch.pair_rank)
+    _, metrics = derive_action_record(row[action_key], batch, expected_actions)
+    metrics["L"] = float(task_loss_left_fold(theta, batch.label))
+    _require_exact_metrics(row["metrics"], metrics, loss=True)
+    return metrics
+
+
+def derive_baseline_score(
+    metrics: Mapping[str, Any],
+    action_record: Mapping[str, Any],
+    scoring: Mapping[str, Any],
+    batch: BatchInput,
+    registry: Mapping[str, Mapping[str, Any]],
+) -> dict[str, float]:
+    if scoring.get("logits_raw") is None:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline score lacks raw logits")
+    logits = assert_registered_raw(scoring["logits_raw"], registry)
+    if logits.shape != (batch.size, 2) or scoring["logits_sha256"] != array_sha256(logits, "<f8"):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline logits")
+    expected_actions = actions_from_logits(logits, batch.pair_rank)
+    _, derived = derive_action_record(action_record, batch, expected_actions)
+    derived["L"] = float(cross_entropy_left_fold(logits, batch.label))
+    _require_exact_metrics(metrics, derived, loss=True)
+    return derived
+
+
+def derive_physical_report(
+    report: Mapping[str, Any],
+    seeds: Sequence[int],
+    split_name: str,
+    splits: Mapping[str, SplitData],
+    noise_by_seed: Mapping[int, Mapping[str, np.ndarray]],
+    global_receipts: Sequence[Mapping[str, Any]],
+    registry: Mapping[str, Mapping[str, Any]],
+    *,
+    calibration: bool,
+) -> dict[str, Any]:
+    if set(report) != {"parent", "untrained_mouth", "scrambled", "rewired", "geometry", "route", "off_d0"}:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "physical report keys")
+    expected_seed_keys = {str(seed) for seed in seeds}
+    derived = copy.deepcopy(report)
+
+    def score_map(rows: Mapping[str, Any]) -> None:
+        if set(rows) != expected_seed_keys:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "physical score seed map")
+        for seed in seeds:
+            batch = make_batch(splits[split_name], noise_by_seed[seed][split_name])
+            rows[str(seed)]["metrics"] = derive_physics_score(
+                rows[str(seed)], batch, global_receipts, registry
+            )
+
+    if set(derived["parent"]) != set(PHYSICAL_PARENTS) or set(derived["untrained_mouth"]) != set(EAR_PARENTS):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "physical parent arms")
+    for rows in derived["parent"].values():
+        score_map(rows)
+    for rows in derived["untrained_mouth"].values():
+        score_map(rows)
+    expected_transforms = {str(index) for index in range(12)} if calibration else set(derived["scrambled"])
+    if (calibration and set(derived["scrambled"]) != expected_transforms) or (not calibration and len(derived["scrambled"]) != 1):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "scramble arm count")
+    for rows in derived["scrambled"].values():
+        score_map(rows)
+    if set(derived["rewired"]) != set(EAR_PARENTS):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "rewired parent arms")
+    for streams in derived["rewired"].values():
+        if (calibration and set(streams) != {str(index) for index in range(12)}) or (not calibration and len(streams) != 1):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "rewire stream count")
+        for rows in streams.values():
+            score_map(rows)
+    if set(derived["route"]) != {"WORLD-CUT", "EAR-BODY-CUT"}:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "route arm keys")
+    for rows in derived["route"].values():
+        score_map(rows)
+
+    arrays, _ = geometry_pair_arrays()
+    if set(derived["geometry"]) != set(EAR_PARENTS):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "geometry parent arms")
+    for parent in EAR_PARENTS:
+        if set(derived["geometry"][parent]) != expected_seed_keys:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "geometry seed map")
+        for seed in seeds:
+            row = derived["geometry"][parent][str(seed)]
+            call = bind_nested_call_receipt(row["call"], global_receipts)
+            theta_cut = assert_registered_raw(call["raw_arrays"]["theta"], registry)
+            gap, cut_receipt = mouth_cut_geometry(theta_cut, arrays)
+            parent_call = derived["parent"][parent][str(seed)]["call"]
+            bound_parent = bind_nested_call_receipt(parent_call, global_receipts)
+            theta_joint = assert_registered_raw(bound_parent["raw_arrays"]["theta"], registry)
+            joint_gap, joint_receipt = mouth_cut_geometry(theta_joint[:, :N_BODY], arrays)
+            if (
+                require_json_number(row["G_cut"], "G_cut") != gap
+                or require_json_number(row["G_joint"], "G_joint") != joint_gap
+                or row["mouth_cut"] != cut_receipt
+                or row["joint"] != joint_receipt
+                or row.get("joint_reused_parent_endpoint") is not True
+            ):
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "geometry derivation drift")
+            row["G_cut"] = gap
+            row["G_joint"] = joint_gap
+
+    if set(derived["off_d0"]) != expected_seed_keys:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "OFF/D0 seed map")
+    for seed in seeds:
+        batch = make_batch(splits[split_name], noise_by_seed[seed][split_name])
+        expected = {
+            "OFF": off_actions(batch),
+            "D0": d0_actions(initialize_physics(seed)[0], batch),
+        }
+        for arm, actions in expected.items():
+            row = derived["off_d0"][str(seed)][arm]
+            _, metrics = derive_action_record(row["action_record"], batch, actions)
+            _require_exact_metrics(row["metrics"], metrics, loss=False)
+            row["metrics"] = metrics
+    return derived
+
+
+def derive_baseline_calibration(
+    report: Mapping[str, Any],
+    splits: Mapping[str, SplitData],
+    noise_by_seed: Mapping[int, Mapping[str, np.ndarray]],
+    registry: Mapping[str, Mapping[str, Any]],
+) -> tuple[dict[str, int], dict[str, Any]]:
+    if set(report) != set(BASELINE_FAMILIES):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline calibration families")
+    derived = copy.deepcopy(report)
+    winners: dict[str, int] = {}
+    for family in BASELINE_FAMILIES:
+        family_row = derived[family]
+        if set(family_row["candidates"]) != {str(index) for index in range(12)}:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline candidate table")
+        table: dict[int, list[dict[str, float]]] = {}
+        for candidate in range(12):
+            rows = family_row["candidates"][str(candidate)]
+            if set(rows) != {str(seed) for seed in CALIBRATION_SEEDS}:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline calibration seed map")
+            table[candidate] = []
+            for seed in CALIBRATION_SEEDS:
+                row = rows[str(seed)]
+                train = make_batch(splits["TRAIN"], noise_by_seed[seed]["TRAIN"])
+                select = make_batch(splits["SELECT"], noise_by_seed[seed]["SELECT"])
+                train_logits = assert_registered_raw(row["train_logits_raw"], registry)
+                if (
+                    train_logits.shape != (train.size, 2)
+                    or row["train_logits_sha256"] != array_sha256(train_logits, "<f8")
+                ):
+                    raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline calibration train logits")
+                train_loss = float(cross_entropy_left_fold(train_logits, train.label))
+                if require_json_number(row["train_loss"], "baseline calibration train loss") != train_loss:
+                    raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline calibration train loss")
+                select_metrics = derive_baseline_score(
+                    row["select_metrics"],
+                    row["select_action_record"],
+                    row["score"],
+                    select,
+                    registry,
+                )
+                row["train_loss"] = train_loss
+                row["select_metrics"] = select_metrics
+                table[candidate].append(
+                    {"A": select_metrics["A"], "F": select_metrics["F"], "L": train_loss}
+                )
+        winner, selection = select_one(table)
+        if (
+            require_json_int(family_row["winner"], f"baseline winner {family}") != winner
+            or family_row["winner_hyperparameters"] != list(BASELINE_CANDIDATES[winner])
+            or canonical_json_bytes(family_row["selection"]) != canonical_json_bytes(selection)
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"baseline winner drift {family}")
+        winners[family] = winner
+        family_row["selection"] = selection
+    return winners, derived
+
+
+def derive_g1_selection(
+    report: Mapping[str, Any],
+    splits: Mapping[str, SplitData],
+    noise_by_seed: Mapping[int, Mapping[str, np.ndarray]],
+    global_receipts: Sequence[Mapping[str, Any]],
+    registry: Mapping[str, Mapping[str, Any]],
+) -> tuple[int, dict[str, Any]]:
+    candidates = report["candidate_scores"]
+    expected_keys = {f"{seed}/{candidate}" for seed in CALIBRATION_SEEDS for candidate in range(12)}
+    if set(candidates) != expected_keys:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "G1 candidate score table")
+    table: dict[int, list[dict[str, float]]] = {candidate: [] for candidate in range(12)}
+    for seed in CALIBRATION_SEEDS:
+        train = make_batch(splits["TRAIN"], noise_by_seed[seed]["TRAIN"])
+        select = make_batch(splits["SELECT"], noise_by_seed[seed]["SELECT"])
+        for candidate in range(12):
+            row = candidates[f"{seed}/{candidate}"]
+            if len(row["calls"]) != 2:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "G1 score calls")
+            train_metrics = derive_physics_score(
+                {
+                    "metrics": row["train"],
+                    "action_record": row["train_action_record"],
+                    "call": row["calls"][0],
+                },
+                train,
+                global_receipts,
+                registry,
+            )
+            select_metrics = derive_physics_score(
+                {
+                    "metrics": row["select"],
+                    "action_record": row["select_action_record"],
+                    "call": row["calls"][1],
+                },
+                select,
+                global_receipts,
+                registry,
+            )
+            table[candidate].append(
+                {"A": select_metrics["A"], "F": select_metrics["F"], "L": train_metrics["L"]}
+            )
+    winner, selection = select_one(table)
+    if (
+        require_json_int(report["selected_j"], "G1 selected_j") != winner
+        or report["selected_candidate"] != list(PHYSICS_CANDIDATES[winner])
+        or canonical_json_bytes(report["selection"]) != canonical_json_bytes(selection)
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "G1 global winner drift")
+    return winner, selection
+
+
+def read_gradient_block_receipt(
+    receipt: Mapping[str, Any], registry: Mapping[str, Mapping[str, Any]]
+) -> tuple[np.ndarray, np.ndarray]:
+    if receipt["coordinate_ids"] != coordinate_id_receipt():
+        raise RigInvalid("RIG-INVALID-SCHEDULER", "gradient coordinate ids")
+    ear = assert_registered_raw(receipt["raw_arrays"]["ear"], registry)
+    mouth = assert_registered_raw(receipt["raw_arrays"]["mouth"], registry)
+    if (
+        ear.shape != (32,)
+        or mouth.shape != (16,)
+        or receipt["ear_shape"] != [32]
+        or receipt["mouth_shape"] != [16]
+        or receipt["ear_sha256"] != array_sha256(ear, "<f8")
+        or receipt["mouth_sha256"] != array_sha256(mouth, "<f8")
+    ):
+        raise RigInvalid("RIG-INVALID-SCHEDULER", "gradient block bytes")
+    return ear, mouth
+
+
+def validate_g1_g2_raw(
+    g1: Mapping[str, Any],
+    g2: Mapping[str, Any],
+    global_receipts: Sequence[Mapping[str, Any]],
+    registry: Mapping[str, Mapping[str, Any]],
+) -> tuple[bool, bool, bool]:
+    g1_bptt = read_gradient_block_receipt(g1["ruler"]["BPTT"]["blocks"], registry)
+    g1_fd = read_gradient_block_receipt(g1["ruler"]["FD"]["blocks"], registry)
+    g1_pass = True
+    for index, block in enumerate(("ear", "mouth")):
+        passed, detail = comparator_pass(g1_bptt[index], g1_fd[index], "BPTT-FD")
+        if canonical_json_bytes(detail) != canonical_json_bytes(g1["ruler"][block]):
+            raise RigInvalid("RIG-INVALID-SCHEDULER", f"G1 {block} comparator drift")
+        g1_pass = g1_pass and passed
+    selected_j = require_json_int(g1["selected_j"], "G1 selected_j for G2")
+    if (
+        require_json_int(g2.get("selected_j"), "G2 selected_j") != selected_j
+        or g2.get("coordinate_ids") != coordinate_id_receipt()
+        or require_json_number(g2.get("h"), "G2 h") != float(FD_H)
+        or g2.get("checkpoint") != "EP-EPOCH-4"
+        or g2.get("batch") != "SELECT-256"
+        or g2.get("objective") != "mean-free-settled-task-cost-C"
+    ):
+        raise RigInvalid("RIG-INVALID-SCHEDULER", "G2 frozen metadata")
+    ruler_pass = True
+    for seed in CALIBRATION_SEEDS:
+        row = g2["positive"][str(seed)]
+        bptt = read_gradient_block_receipt(row["BPTT"]["blocks"], registry)
+        fd = read_gradient_block_receipt(row["FD"]["blocks"], registry)
+        ep = read_gradient_block_receipt(row["EP"]["blocks"], registry)
+        for index, block in enumerate(("ear", "mouth")):
+            checks: dict[str, Any] = {}
+            passed_bf, checks["BPTT-vs-FD"] = comparator_pass(bptt[index], fd[index], "BPTT-FD")
+            passed_eb, checks["EP-vs-BPTT"] = comparator_pass(ep[index], bptt[index], "EP-BPTT")
+            passed_ef, checks["EP-vs-FD"] = comparator_pass(ep[index], fd[index], "EP-FD")
+            passed = bool(passed_bf and passed_eb and passed_ef)
+            checks["passed"] = passed
+            if canonical_json_bytes(checks) != canonical_json_bytes(row["comparisons"][block]):
+                raise RigInvalid("RIG-INVALID-SCHEDULER", f"G2 positive comparator {seed}/{block}")
+            ruler_pass = ruler_pass and passed
+    null_pass = True
+    for seed in CALIBRATION_SEEDS:
+        row = g2["null"][str(seed)]
+        bptt = read_gradient_block_receipt(row["BPTT"], registry)
+        fd = read_gradient_block_receipt(row["FD"], registry)
+        ep = read_gradient_block_receipt(row["EP"], registry)
+        sentinel = [fd[0][0], fd[0][-1], fd[1][0], fd[1][-1]]
+        if len(row["calls"]) != 4:
+            raise RigInvalid("RIG-INVALID-LOCAL-GRADIENT", f"G2 null call count {seed}")
+        plus_call = bind_nested_call_receipt(row["calls"][2], global_receipts)
+        minus_call = bind_nested_call_receipt(row["calls"][3], global_receipts)
+        plus_theta = assert_registered_raw(plus_call["raw_arrays"]["theta"], registry)
+        minus_theta = assert_registered_raw(minus_call["raw_arrays"]["theta"], registry)
+        checks = {
+            "bptt_ear": vector_norm(bptt[0]) <= LITERAL_ZERO_TOL,
+            "bptt_mouth": vector_norm(bptt[1]) <= LITERAL_ZERO_TOL,
+            "ep_ear": vector_norm(ep[0]) <= LITERAL_ZERO_TOL,
+            "ep_mouth": vector_norm(ep[1]) <= LITERAL_ZERO_TOL,
+            "fd_sentinels": all(abs(float(value)) <= LITERAL_ZERO_TOL for value in sentinel),
+            "plus_minus_identical": bool(np.array_equal(plus_theta, minus_theta)),
+        }
+        if [float(value) for value in sentinel] != row["sentinels"] or checks != row["checks"]:
+            raise RigInvalid("RIG-INVALID-LOCAL-GRADIENT", f"G2 null drift {seed}")
+        null_pass = null_pass and all(checks.values())
+    return bool(g1_pass), bool(ruler_pass), bool(null_pass)
+
+
+def derive_transform_selection(physical: Mapping[str, Any]) -> dict[str, Any]:
+    scramble_table = {
+        transform: [physical["scrambled"][str(transform)][str(seed)]["metrics"] for seed in CALIBRATION_SEEDS]
+        for transform in range(12)
+    }
+    scramble_winner, scramble_selection = select_one(scramble_table)
+    rewires: dict[str, int] = {}
+    rewire_selections: dict[str, Any] = {}
+    for parent in EAR_PARENTS:
+        table = {
+            stream: [physical["rewired"][parent][str(stream)][str(seed)]["metrics"] for seed in CALIBRATION_SEEDS]
+            for stream in range(12)
+        }
+        winner, selection = select_one(table)
+        rewires[parent] = winner
+        rewire_selections[parent] = selection
+    return {
+        "scramble": scramble_winner,
+        "scramble_selection": scramble_selection,
+        "rewires": rewires,
+        "rewire_selections": rewire_selections,
+    }
+
+
+def derive_baseline_verdict(
+    baselines: Mapping[str, Any],
+    winners: Mapping[str, Any],
+    splits: Mapping[str, SplitData],
+    noise_by_seed: Mapping[int, Mapping[str, np.ndarray]],
+    registry: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any]:
+    if set(baselines) != set(BASELINE_FAMILIES):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict baseline families")
+    derived = copy.deepcopy(baselines)
+    for family in BASELINE_FAMILIES:
+        winner = require_json_int(winners[family], f"frozen baseline winner {family}")
+        row = derived[family]
+        if (
+            require_json_int(row["winner"], f"verdict baseline winner {family}") != winner
+            or row["hyperparameters"] != list(BASELINE_CANDIDATES[winner])
+            or set(row["seeds"]) != {str(seed) for seed in VERDICT_SEEDS}
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"verdict baseline selection {family}")
+        for seed in VERDICT_SEEDS:
+            batch = make_batch(splits["VERDICT"], noise_by_seed[seed]["VERDICT"])
+            seed_row = row["seeds"][str(seed)]
+            seed_row["metrics"] = derive_baseline_score(
+                seed_row["metrics"], seed_row["action_record"], seed_row["scoring"], batch, registry
+            )
+    return derived
+
+
+def validate_scientific_call_receipts(
+    artifact: Mapping[str, Any],
+    expected_manifest: Sequence[Mapping[str, Any]],
+    registry: Mapping[str, Mapping[str, Any]],
+) -> None:
+    mode = artifact["mode"]
+    receipts = artifact["ledger"]["call_receipts"]
+    consumed_raw = artifact["ledger"]["manifest_cursor"]["consumed"]
+    if not isinstance(consumed_raw, int) or isinstance(consumed_raw, bool):
+        raise RigInvalid("RIG-INVALID-SETTLE", "manifest cursor integer type")
+    consumed = consumed_raw
+    selected_j = artifact["ledger"]["manifest_cursor"]["selected_j"]
+    start = 0 if mode == "calibrate" else sum(
+        EXPECTED_MANIFEST_COUNTS[row] for row in SETTLE_ROWS if row < "S40"
+    )
+    if len(receipts) != consumed - start:
+        raise RigInvalid("RIG-INVALID-SETTLE", "scientific cursor/receipt count")
+    symbolic_consumed = any(row["candidate"] == "j*" for row in expected_manifest[start:consumed])
+    if symbolic_consumed and (not isinstance(selected_j, int) or selected_j not in range(12)):
+        raise RigInvalid("RIG-INVALID-SETTLE", "missing selected j* binding")
+    if mode == "calibrate" and artifact["token"] == "CALIBRATION-PASS" and consumed != start_index_for_verdict():
+        raise RigInvalid("RIG-INVALID-SETTLE", "calibration manifest prefix incomplete")
+    if mode == "verdict" and consumed != len(expected_manifest):
+        raise RigInvalid("RIG-INVALID-SETTLE", "verdict manifest incomplete")
+    splits, _ = data_census()
+    noise_cache: dict[int, Mapping[str, np.ndarray]] = {}
+    last_free_theta: dict[bytes, np.ndarray] = {}
+    failure_ordinals: list[int] = []
+    for offset, receipt in enumerate(receipts):
+        ordinal = start + offset
+        expected = copy.deepcopy(expected_manifest[ordinal])
+        if expected["candidate"] == "j*" and selected_j is not None:
+            expected["candidate"] = selected_j
+        if canonical_json_bytes(receipt["identity"]) != canonical_json_bytes(expected):
+            raise RigInvalid("RIG-INVALID-SETTLE", f"call identity {ordinal}")
+        refs = receipt.get("raw_arrays", {})
+        if set(refs) != {"energies", "endpoint_norms", "theta", "theta_start", "P", "J"}:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"call raw arrays {ordinal}")
+        energies = assert_registered_raw(refs["energies"], registry)
+        endpoint_norms = assert_registered_raw(refs["endpoint_norms"], registry)
+        theta = assert_registered_raw(refs["theta"], registry)
+        theta_start = assert_registered_raw(refs["theta_start"], registry)
+        p_matrix = assert_registered_raw(refs["P"], registry)
+        j_matrix = assert_registered_raw(refs["J"], registry)
+        if p_matrix.shape != (12, 48) or j_matrix.shape != (2, 8):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"call parameter shapes {ordinal}")
+        params = PhysicsParams(p_matrix, j_matrix)
+        candidate = int(expected["candidate"])
+        expected_K, expected_depth, expected_beta, _ = PHYSICS_CANDIDATES[candidate]
+        sign = expected["nudge_sign"]
+        literal_zero = str(expected.get("checkpoint") or "") == "literal-zero-EP"
+        expected_nudge = (
+            float(expected_beta) if sign == "+" and not literal_zero
+            else -float(expected_beta) if sign == "-" and not literal_zero
+            else 0.0
+        )
+        seed = int(expected["model_seed"])
+        if seed not in noise_cache:
+            noise_cache[seed] = pair_noise(seed, splits)[0]
+        split_name = str(expected["split"])
+        labels = None
+        if expected["parent"] == "LABEL-SHUFFLE" and split_name == "TRAIN":
+            labels = label_shuffle(seed, splits["TRAIN"])[0]
+        batch = make_batch(splits[split_name], noise_cache[seed][split_name], labels=labels)
+        intervention_name = expected.get("intervention")
+        if intervention_name == "WORLD-CUT":
+            intervention = Intervention(world_cut=True)
+        elif intervention_name == "EAR-BODY-CUT":
+            intervention = Intervention(ear_body_cut=True)
+        elif intervention_name == "MOUTH-CUT":
+            intervention = Intervention(mouth_cut=True)
+        elif isinstance(intervention_name, str) and intervention_name.startswith("REWIRED"):
+            if intervention_name == "REWIRED-WINNER":
+                stream = require_json_int(
+                    artifact["payload"]["selection"]["transforms"]["rewires"][expected["parent"]],
+                    f"rewire winner {expected['parent']}",
+                )
+            else:
+                stream = int(intervention_name.rsplit("-", 1)[1])
+            rewire = rewire_table(seed, str(expected["parent"]), stream, split_name)[0]
+            intervention = Intervention(rewire=rewire)
+        elif isinstance(intervention_name, str) and intervention_name.startswith("SCRAMBLED"):
+            intervention = Intervention(scrambled=True)
+        else:
+            intervention = Intervention()
+        expected_start_base = initialize_physics(seed)[0]
+        body_only = intervention.mouth_cut
+        group_identity = {
+            key: value for key, value in expected.items()
+            if key not in ("nudge_sign", "call_ordinal")
+        }
+        group_key = canonical_json_bytes(group_identity)
+        if sign in ("+", "-"):
+            if group_key not in last_free_theta:
+                raise RigInvalid("RIG-INVALID-SETTLE", f"nudge lacks free predecessor {ordinal}")
+            expected_start = last_free_theta[group_key]
+        else:
+            expected_start = expand_theta0(expected_start_base, batch.size, body_only=body_only)
+            last_free_theta[group_key] = theta
+        expected_batch_hashes = {
+            "x": array_sha256(batch.x, "<f8"),
+            "noise": array_sha256(batch.noise, "<f8"),
+            "layout": array_sha256(batch.layout, "<i8"),
+            "label": array_sha256(batch.label, "<i8"),
+            "target": array_sha256(batch.target, "<i8"),
+            "pair_rank": array_sha256(batch.pair_rank, "<i8"),
+        }
+        initial_energy = energy(theta_start, params, batch, expected_K, intervention, expected_nudge)
+        terminal_energy = energy(theta, params, batch, expected_K, intervention, expected_nudge)
+        terminal_gradient = grad_theta(theta, params, batch, expected_K, intervention, expected_nudge)
+        terminal_norms = array_le(np.max(np.abs(terminal_gradient), axis=1), "<f8")
+        if (
+            receipt["intervention"] != intervention.name()
+            or require_json_number(receipt["K"], "settle K") != float(expected_K)
+            or int(receipt["depth"]) != int(expected_depth)
+            or require_json_number(receipt["nudge_lambda"], "settle nudge") != expected_nudge
+            or receipt["energy_shape"] != list(energies.shape)
+            or receipt["energy_sha256"] != array_sha256(energies, "<f8")
+            or require_json_number(receipt["energy_min"], "settle energy_min") != float(np.min(energies))
+            or require_json_number(receipt["energy_max"], "settle energy_max") != float(np.max(energies))
+            or receipt["endpoint_norm_shape"] != list(endpoint_norms.shape)
+            or receipt["endpoint_norm_sha256"] != array_sha256(endpoint_norms, "<f8")
+            or receipt["theta_sha256"] != array_sha256(theta, "<f8")
+            or receipt["theta_start_sha256"] != array_sha256(theta_start, "<f8")
+            or receipt["parameter_hashes"] != params.hashes()
+            or receipt["batch_hashes"] != expected_batch_hashes
+            or not np.array_equal(theta_start, expected_start)
+            or not np.array_equal(energies[:, 0], initial_energy)
+            or not np.array_equal(energies[:, -1], terminal_energy)
+            or not np.array_equal(endpoint_norms, terminal_norms)
+            or energies.shape != (theta.shape[0], int(receipt["depth"]) + 1)
+            or endpoint_norms.shape != (theta.shape[0],)
+            or require_json_int(receipt.get("bundle_bytes"), "settle bundle bytes")
+            != sum(require_json_int(row["bytes"], "raw record bytes") for row in refs.values())
+            or require_json_int(receipt.get("bundle_bytes"), "settle bundle bytes") > CHECKPOINT_MAX_BYTES
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"call raw derivation {ordinal}")
+        expected_failure: dict[str, Any] | None = None
+        for step in range(energies.shape[1] - 1):
+            bad = np.flatnonzero(energies[:, step + 1] > energies[:, step] + SETTLE_ENERGY_TOL)
+            if len(bad):
+                expected_failure = {"kind": "energy-ascent", "episode": int(bad[0]), "step": step}
+                break
+        summaries = None
+        if expected["split"] == "SELECT":
+            ordered = np.sort(endpoint_norms.copy(), kind="stable")
+            summaries = {
+                "median": float(np.float64(ordered[127] + ordered[128]) / np.float64(2.0)),
+                "p99": float(ordered[253]),
+            }
+            if (
+                expected_failure is None
+                and (summaries["median"] > SELECT_MEDIAN_MAX or summaries["p99"] > SELECT_P99_MAX)
+            ):
+                expected_failure = {"kind": "endpoint-bound", **summaries}
+        if receipt["endpoint_summaries"] != summaries or receipt["first_failure"] != expected_failure:
+            raise RigInvalid("RIG-INVALID-SETTLE", f"call failure/summary derivation {ordinal}")
+        expected_tape = bool(
+            expected["row"] in ("S02", "S10")
+            or "BPTT" in str(expected.get("checkpoint") or "")
+        )
+        if expected_tape != ("tape_shape" in receipt and "tape_sha256" in receipt):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"BPTT tape receipt {ordinal}")
+        if expected_failure is not None:
+            failure_ordinals.append(ordinal)
+    if len(failure_ordinals) > 1 or (failure_ordinals and failure_ordinals[0] != start + len(receipts) - 1):
+        raise RigInvalid("RIG-INVALID-SETTLE", "first failing call was not terminal")
+    if artifact["status"] == "complete" and failure_ordinals:
+        raise RigInvalid("RIG-INVALID-SETTLE", "complete artifact contains failing call")
+
+
+def start_index_for_verdict() -> int:
+    return sum(EXPECTED_MANIFEST_COUNTS[row] for row in SETTLE_ROWS if row < "S40")
+
+
 def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
     jsonschema.Draft202012Validator(load_schema(), format_checker=jsonschema.FormatChecker()).validate(artifact)
     if artifact["provenance"]["packet"] != PACKET_ID:
@@ -5129,7 +6476,7 @@ def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
         raise RigInvalid("RIG-INVALID-PROVENANCE", "artifact reports dirty source")
     for name, row in artifact["provenance"]["blobs"].items():
         committed = git_file_bytes(commit, row["path"])
-        if len(committed) != row["bytes"] or sha256_bytes(committed) != row["sha256"]:
+        if len(committed) != require_json_int(row["bytes"], f"provenance blob bytes {name}") or sha256_bytes(committed) != row["sha256"]:
             raise RigInvalid("RIG-INVALID-PROVENANCE", f"artifact blob bytes {name}")
         committed_blob = run_git("rev-parse", f"{commit}:{row['path']}")
         if committed_blob != row["git_blob"]:
@@ -5141,6 +6488,48 @@ def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
         if row["sha256"] != expected_sha or row["bytes"] != expected_bytes:
             raise RigInvalid("RIG-INVALID-PROVENANCE", f"artifact {name}")
     mode = artifact["mode"]
+    expected_manifest, expected_manifest_receipt = build_settle_manifest()
+    manifest = artifact["ledger"]["settle_manifest"]["entries"]
+    manifest_receipt = artifact["ledger"]["settle_manifest"]["receipt"]
+    validate_settle_manifest(manifest, manifest_receipt)
+    if (
+        canonical_json_bytes(manifest) != canonical_json_bytes(expected_manifest)
+        or canonical_json_bytes(manifest_receipt) != canonical_json_bytes(expected_manifest_receipt)
+    ):
+        raise RigInvalid("RIG-INVALID-SETTLE", "artifact manifest regeneration")
+    if mode == "smoke":
+        if artifact["ledger"]["manifest_cursor"] != {"consumed": 0, "selected_j": None}:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "smoke cursor")
+        registry: dict[str, Mapping[str, Any]] = {}
+    else:
+        review = artifact["provenance"].get("built_rig_review")
+        if not isinstance(review, Mapping):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "scientific artifact lacks built review")
+        candidate = str(review["candidate_commit"])
+        for name in ("rig", "schema", "requirements", "config", "adjudicator"):
+            reviewed = review["artifacts"][name]
+            current = artifact["provenance"]["blobs"][name]
+            committed = git_file_bytes(candidate, reviewed["path"])
+            reviewed_bytes = require_json_int(reviewed["bytes"], f"reviewed blob bytes {name}")
+            if (
+                reviewed["path"] != current["path"]
+                or reviewed["sha256"] != current["sha256"]
+                or reviewed_bytes != current["bytes"]
+                or sha256_bytes(committed) != reviewed["sha256"]
+                or len(committed) != reviewed_bytes
+            ):
+                raise RigInvalid("RIG-INVALID-PROVENANCE", f"reviewed artifact binding {name}")
+        registry = raw_array_registry(artifact)
+        if sum(require_json_int(row["bytes"], "raw ledger bytes") for row in registry.values()) > RAW_ARTIFACT_MAX_BYTES:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "raw artifact exceeds 4 GiB covenant")
+        validate_scientific_call_receipts(artifact, expected_manifest, registry)
+        validate_raw_reference_closure(artifact, registry)
+        validate_checkpoint_bundles(artifact["ledger"]["call_receipts"], registry)
+        if mode == "verdict":
+            for key in ("physical_training", "physical_verdict", "baseline_verdict"):
+                validate_checkpoint_bundles(artifact["payload"][key], registry)
+        else:
+            validate_checkpoint_bundles(artifact["payload"], registry)
     if mode == "smoke":
         if artifact["scientific"] or artifact["status"] != "machinery_only" or artifact["token"] != "SMOKE-MACHINERY-PASS":
             raise RigInvalid("RIG-INVALID-G3-SELFTEST", "smoke scope")
@@ -5151,13 +6540,24 @@ def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
             raise RigInvalid("RIG-INVALID-G3-SELFTEST", "smoke tokens")
         if not all(artifact["checks"].values()):
             raise RigInvalid("RIG-INVALID-G3-SELFTEST", "smoke checks")
-        manifest = artifact["ledger"]["settle_manifest"]["entries"]
-        receipt = artifact["ledger"]["settle_manifest"]["receipt"]
-        validate_settle_manifest(manifest, receipt)
+        fixtures = load_canonical_json(FIXTURE_PATH)
+        expected_g0a = production_g0a((MUTATION_SEED,))
+        if canonical_json_bytes(expected_g0a) != canonical_json_bytes(artifact["payload"]["g0a"]):
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "smoke G0A regeneration")
+        expected_mutations = run_mutation_battery(fixtures)
+        if canonical_json_bytes(expected_mutations) != canonical_json_bytes(traces):
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "smoke mutation regeneration")
+        validate_boundary_fixtures(fixtures)
+        validate_gradient_vector_fixtures(fixtures)
+        validate_router_fixtures(fixtures)
     elif mode == "calibrate":
-        required = {"selection", "gates", "g0a", "gb", "g0b", "g1", "g2", "g3", "tokens"}
+        required = {"selection", "g0a", "gb", "g0b", "g1", "g2", "g3", "tokens"}
         if not required <= set(artifact["payload"]):
             raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration payload")
+        if artifact["payload"]["tokens"] != {
+            "ear": None, "separation": None, "mouth": None, "composite": None
+        }:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration cannot carry verdict tokens")
         if artifact["token"] == "CALIBRATION-PASS":
             if artifact["status"] != "complete" or not all(value is True for value in artifact["gates"].values()):
                 raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration PASS gate mismatch")
@@ -5165,14 +6565,114 @@ def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
                 raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration physics selection")
             if len(artifact["payload"]["g3"]["mutation_traces"]) != 132:
                 raise RigInvalid("RIG-INVALID-G3-SELFTEST", "calibration mutation battery")
+            expected_g0a = production_g0a((*CALIBRATION_SEEDS, *VERDICT_SEEDS))
+            if canonical_json_bytes(without_raw_references(artifact["payload"]["g0a"])) != canonical_json_bytes(
+                without_raw_references(expected_g0a)
+            ):
+                raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "calibration G0A regeneration")
+            fixtures = load_canonical_json(FIXTURE_PATH)
+            expected_mutations = run_mutation_battery(fixtures)
+            if canonical_json_bytes(expected_mutations) != canonical_json_bytes(
+                artifact["payload"]["g3"]["mutation_traces"]
+            ):
+                raise RigInvalid("RIG-INVALID-G3-SELFTEST", "calibration mutation regeneration")
+            splits, _ = data_census()
+            noise_by_seed = {
+                seed: pair_noise(seed, splits)[0]
+                for seed in (*CALIBRATION_SEEDS, *VERDICT_SEEDS)
+            }
+            baseline_winners, baseline_report = derive_baseline_calibration(
+                artifact["payload"]["selection"]["baseline_report"],
+                splits,
+                noise_by_seed,
+                registry,
+            )
+            if artifact["payload"]["selection"]["baselines"] != baseline_winners:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline winner map")
+            g0b_pass, g0b = g0b_from_baselines(baseline_report)
+            if not g0b_pass or canonical_json_bytes(g0b) != canonical_json_bytes(artifact["payload"]["g0b"]):
+                raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "G0B recomputation")
+            selected_j, g1_selection = derive_g1_selection(
+                artifact["payload"]["g1"], splits, noise_by_seed, artifact["ledger"]["call_receipts"], registry
+            )
+            if require_json_int(
+                artifact["payload"]["selection"]["physics_j"], "calibration physics_j"
+            ) != selected_j:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "physics winner map")
+            selected_rows = g1_selection["per_candidate"][str(selected_j)]["per_seed"]
+            informativeness = {
+                "mean_action": float(float64_left_mean([row["A"] for row in selected_rows])),
+                "min_action": min(row["A"] for row in selected_rows),
+                "mean_flip": float(float64_left_mean([row["F"] for row in selected_rows])),
+            }
+            if informativeness != artifact["payload"]["g1"]["informativeness"]:
+                raise RigInvalid("VEHICLE-INFEASIBLE-SAME-PHYSICS-BPTT", "G1 informativeness drift")
+            raw_g1, raw_g2r, raw_g2n = validate_g1_g2_raw(
+                artifact["payload"]["g1"],
+                artifact["payload"]["g2"],
+                artifact["ledger"]["call_receipts"],
+                registry,
+            )
+            learned = bool(
+                informativeness["mean_action"] >= G1_MEAN_ACTION
+                and informativeness["min_action"] >= G1_MIN_ACTION
+                and informativeness["mean_flip"] >= G1_MEAN_FLIP
+            )
+            if not (raw_g1 and learned and raw_g2r and raw_g2n):
+                raise RigInvalid("RIG-INVALID-SCHEDULER", "G1/G2 raw gate mismatch")
+            physical = derive_physical_report(
+                artifact["payload"]["physical_calibration"]["scoring"],
+                CALIBRATION_SEEDS,
+                "SELECT",
+                splits,
+                noise_by_seed,
+                artifact["ledger"]["call_receipts"],
+                registry,
+                calibration=True,
+            )
+            transforms = derive_transform_selection(physical)
+            if canonical_json_bytes(transforms) != canonical_json_bytes(
+                artifact["payload"]["selection"]["transforms"]
+            ):
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "transform winner table")
         budget = artifact["payload"].get("gb")
         if budget and "measured_max_ns" in budget:
-            recomputed = compute_budget({name: int(budget["measured_max_ns"][name]) for name in UNIT_NAMES})
-            for phase in ("calibration", "verdict"):
-                for key in ("physical", "baseline", "io", "raw", "overhead_numerator", "projected_ns", "limit_ns", "within_budget"):
-                    if budget[phase][key] != recomputed[phase][key]:
-                        raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", f"calibration budget {phase}/{key}")
+            validate_budget_report(budget)
+        if artifact["status"] == "invalid":
+            failure = artifact["payload"].get("failure")
+            if (
+                not artifact["token"].startswith("RIG-INVALID-")
+                or not isinstance(failure, Mapping)
+                or failure.get("token") != artifact["token"]
+            ):
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "invalid calibration failure receipt")
+        elif artifact["token"] != "CALIBRATION-PASS":
+            # Ordinary feasibility stops are routed by the first non-true
+            # scientific gate.  Instrument faults preserve their own named
+            # RIG token above and do not pretend an unfinished gate completed.
+            expected_gate_token = gate_token([artifact["gates"][name] is True for name in GATE_NAMES])
+            if artifact["token"] != expected_gate_token:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration first-failure token")
     elif mode == "verdict":
+        if artifact["status"] == "invalid":
+            failure = artifact["payload"]["failure"]
+            if (
+                artifact["scientific"]
+                or not str(artifact["token"]).startswith("RIG-INVALID-")
+                or failure["token"] != artifact["token"]
+                or artifact["payload"]["tokens"]
+                != {"ear": None, "separation": None, "mouth": None, "composite": None}
+                or artifact["checks"].get("no_scientific_token") is not True
+            ):
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "invalid verdict artifact semantics")
+            false_gates = [name for name in GATE_NAMES if artifact["gates"].get(name) is False]
+            if len(false_gates) != 1 or GATE_TOKENS[false_gates[0]] != artifact["token"]:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "invalid verdict first-failure gate")
+            if failure.get("receipt") is not None:
+                bind_nested_call_receipt(failure["receipt"], artifact["ledger"]["call_receipts"])
+            return
+        if not all(artifact["gates"].get(name) is True for name in GATE_NAMES):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict gates are not all true")
         tokens = artifact["payload"]["tokens"]
         if set(tokens) != {"ear", "separation", "mouth", "composite"}:
             raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict tokens")
@@ -5185,26 +6685,63 @@ def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
         if tokens["composite"] != artifact["token"]:
             raise RigInvalid("RIG-INVALID-PROVENANCE", "composite token")
         selection = artifact["payload"]["selection"]
-        recomputed = adjudicate_verdict_metrics(
+        calibration_record = artifact["provenance"]["built_rig_review"].get("calibration")
+        if not isinstance(calibration_record, Mapping) or not CALIBRATION_PATH.is_file():
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict calibration binding")
+        if (
+            calibration_record.get("sha256") != sha256_file(CALIBRATION_PATH)
+            or calibration_record.get("bytes") != CALIBRATION_PATH.stat().st_size
+            or calibration_record.get("git_blob") != git_blob(CALIBRATION_PATH)
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict calibration drift")
+        calibration = validate_artifact_file(CALIBRATION_PATH)
+        if calibration["token"] != "CALIBRATION-PASS":
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict calibration token")
+        if canonical_json_bytes(selection) != canonical_json_bytes(calibration["payload"]["selection"]):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict selection differs from calibration")
+        for key in ("g0a", "gb", "g0b", "g1", "g2", "g3"):
+            if canonical_json_bytes(artifact["payload"][key]) != canonical_json_bytes(calibration["payload"][key]):
+                raise RigInvalid("RIG-INVALID-PROVENANCE", f"verdict copied calibration field {key}")
+        splits, _ = data_census()
+        noise_by_seed = {seed: pair_noise(seed, splits)[0] for seed in VERDICT_SEEDS}
+        physical = derive_physical_report(
             artifact["payload"]["physical_verdict"],
+            VERDICT_SEEDS,
+            "VERDICT",
+            splits,
+            noise_by_seed,
+            artifact["ledger"]["call_receipts"],
+            registry,
+            calibration=False,
+        )
+        transform_selection = selection["transforms"]
+        scramble_winner = require_json_int(transform_selection["scramble"], "scramble winner")
+        if set(physical["scrambled"]) != {str(scramble_winner)}:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict scramble winner arm")
+        for parent in EAR_PARENTS:
+            rewire_winner = require_json_int(
+                transform_selection["rewires"][parent], f"rewire winner {parent}"
+            )
+            if set(physical["rewired"][parent]) != {str(rewire_winner)}:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", f"verdict rewire winner arm {parent}")
+        baselines = derive_baseline_verdict(
             artifact["payload"]["baseline_verdict"],
-            int(selection["transforms"]["scramble"]),
+            selection["baselines"],
+            splits,
+            noise_by_seed,
+            registry,
+        )
+        recomputed = adjudicate_verdict_metrics(
+            physical,
+            baselines,
+            scramble_winner,
             selection["transforms"]["rewires"],
-            bool(artifact["gates"]["G1"]),
+            True,
         )
         if canonical_json_bytes(recomputed) != canonical_json_bytes(artifact["payload"]["adjudication"]):
             raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict adjudication recomputation")
     else:
         raise RigInvalid("RIG-INVALID-PROVENANCE", f"artifact mode {mode}")
-    for row in artifact["ledger"].get("raw_arrays", []):
-        raw_path = Path(row["path"])
-        if not raw_path.is_absolute():
-            raw_path = REPO_ROOT / raw_path
-        if not raw_path.is_file() or raw_path.stat().st_size != row["bytes"] or sha256_file(raw_path) != row["sha256"]:
-            raise RigInvalid("RIG-INVALID-PROVENANCE", f"raw array drift: {row['path']}")
-        expected_bytes = int(np.prod(row["shape"], dtype=np.int64)) * np.dtype(row["dtype"]).itemsize
-        if expected_bytes != row["bytes"]:
-            raise RigInvalid("RIG-INVALID-PROVENANCE", f"raw array shape/dtype: {row['path']}")
 
 
 def validate_artifact_file(path: Path) -> dict[str, Any]:
@@ -5264,8 +6801,11 @@ def run_smoke(command: Sequence[str]) -> dict[str, Any]:
         "gates": {name: None for name in GATE_NAMES},
         "ledger": {
             "settle_manifest": {"entries": manifest, "receipt": manifest_receipt},
+            "manifest_cursor": {"consumed": 0, "selected_j": None},
             "budget": budget,
-            "call_receipts": reverse["ep_calls"] + reverse["zero_calls"] + [reverse["forward"]],
+            # Machinery receipts live in payload.dynamics_and_reverse.  The
+            # ledger is reserved for identities in the frozen S00-S43 manifest.
+            "call_receipts": [],
             "raw_arrays": [],
         },
         "payload": {
@@ -5314,8 +6854,22 @@ def verify_lifecycle(mode: str, actor: str) -> dict[str, Any]:
         raise RigInvalid("RIG-INVALID-PROVENANCE", f"actor {actor!r} is not the distinct executor")
     if packet["stage"] != "running":
         raise RigInvalid("RIG-INVALID-PROVENANCE", f"packet stage {packet['stage']!r} != running")
-    if not any(row["stage"] == "ready_to_fire" and row["actor"] == roles["built_rig_referee"] for row in packet["history"]):
+    ready_rows = [
+        row for row in packet["history"]
+        if row["stage"] == "ready_to_fire" and row["actor"] == roles["built_rig_referee"]
+    ]
+    if len(ready_rows) != 1:
         raise RigInvalid("RIG-INVALID-PROVENANCE", "missing built-rig ready_to_fire transition")
+    ready_row = ready_rows[0]
+    ready_event_path = REPO_ROOT / "program/events" / f"{ready_row['event_id']}.json"
+    ready_event = load_canonical_json(ready_event_path)
+    if (
+        ready_event.get("id") != ready_row["event_id"]
+        or ready_event.get("actor") != roles["built_rig_referee"]
+        or ready_event.get("kind") != "transition"
+        or ready_event.get("payload", {}).get("to") != "ready_to_fire"
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "ready_to_fire event drift")
     built_paths = {
         path.relative_to(REPO_ROOT).as_posix(): name
         for name, path in FROZEN_BLOB_PATHS.items()
@@ -5334,13 +6888,50 @@ def verify_lifecycle(mode: str, actor: str) -> dict[str, Any]:
             raise RigInvalid("RIG-INVALID-PROVENANCE", f"reviewed built blob drift: {path}")
         if not artifact.get("receipt_event_id") or not artifact.get("commit"):
             raise RigInvalid("RIG-INVALID-PROVENANCE", f"unreceipted built blob: {path}")
+        committed = git_file_bytes(artifact["commit"], path)
+        if (
+            len(committed) != artifact["bytes"]
+            or sha256_bytes(committed) != artifact["sha256"]
+            or git_blob(local, artifact["commit"]) != run_git("hash-object", str(local))
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"reviewed commit blob drift: {path}")
+        receipt_path = REPO_ROOT / "program/events" / f"{artifact['receipt_event_id']}.json"
+        receipt = load_canonical_json(receipt_path)
+        receipt_payload = receipt.get("payload", {})
+        if (
+            receipt.get("id") != artifact["receipt_event_id"]
+            or receipt.get("kind") != "artifact"
+            or receipt.get("packet") != PACKET_ID
+            or receipt.get("commit") != artifact["commit"]
+            or receipt_payload.get("path") != path
+            or receipt_payload.get("sha256") != artifact["sha256"]
+            or receipt_payload.get("bytes") != artifact["bytes"]
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"built artifact event drift: {path}")
         commits.add(artifact["commit"])
         reviewed[built_paths[path]] = artifact
     if set(reviewed) != {"rig", "schema", "requirements", "config", "adjudicator"} or len(commits) != 1:
         raise RigInvalid("RIG-INVALID-PROVENANCE", "built blobs lack one-commit reviewed closure")
+    candidate_commit = next(iter(commits))
+    run_git("merge-base", "--is-ancestor", candidate_commit, "HEAD")
+    evidence_id = ready_event.get("payload", {}).get("evidence_event_id")
+    evidence_path = REPO_ROOT / "program/events" / f"{evidence_id}.json"
+    evidence = load_canonical_json(evidence_path)
+    receipt_ids = sorted(row["receipt_event_id"] for row in reviewed.values())
+    if (
+        evidence.get("id") != evidence_id
+        or evidence.get("kind") != "referee"
+        or evidence.get("actor") != roles["built_rig_referee"]
+        or evidence.get("payload", {}).get("verdict") != "PASS"
+        or sorted(evidence.get("payload", {}).get("artifact_receipt_ids", [])) != receipt_ids
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "built-rig referee evidence drift")
     review = {
         "actor": roles["built_rig_referee"],
-        "candidate_commit": next(iter(commits)),
+        "candidate_commit": candidate_commit,
+        "ready_to_fire_event_id": ready_row["event_id"],
+        "referee_event_id": evidence_id,
+        "artifact_receipt_ids": receipt_ids,
         "artifacts": reviewed,
     }
     if mode == "verdict":
@@ -5349,15 +6940,46 @@ def verify_lifecycle(mode: str, actor: str) -> dict[str, Any]:
         calibration = validate_artifact_file(CALIBRATION_PATH)
         if calibration["mode"] != "calibrate" or calibration["token"] != "CALIBRATION-PASS":
             raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration did not authorize verdict")
-        calibration_rows = [row for row in packet["artifacts"] if row.get("path") == CALIBRATION_PATH.relative_to(REPO_ROOT).as_posix()]
-        if not any(
-            row.get("sha256") == sha256_file(CALIBRATION_PATH)
-            and row.get("bytes") == CALIBRATION_PATH.stat().st_size
-            and row.get("receipt_event_id")
-            and row.get("status") == "verified"
-            for row in calibration_rows
-        ):
+        calibration_rel = CALIBRATION_PATH.relative_to(REPO_ROOT).as_posix()
+        calibration_rows = [
+            row for row in packet["artifacts"]
+            if row.get("path") == calibration_rel and row.get("status") == "verified"
+        ]
+        if len(calibration_rows) != 1:
             raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration receipt missing/drifted")
+        calibration_row = calibration_rows[0]
+        calibration_bytes = CALIBRATION_PATH.read_bytes()
+        calibration_commit = str(calibration_row.get("commit", ""))
+        receipt_id = str(calibration_row.get("receipt_event_id", ""))
+        receipt_path = REPO_ROOT / "program/events" / f"{receipt_id}.json"
+        receipt = load_canonical_json(receipt_path)
+        receipt_payload = receipt.get("payload", {})
+        event_core = {
+            key: value for key, value in receipt.items()
+            if key not in {"id", "content_sha256", "_path"}
+        }
+        event_digest = sha256_bytes(
+            (json.dumps(event_core, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+        )
+        if (
+            len(calibration_bytes) != calibration_row.get("bytes")
+            or sha256_bytes(calibration_bytes) != calibration_row.get("sha256")
+            or git_file_bytes(calibration_commit, calibration_rel) != calibration_bytes
+            or git_blob(CALIBRATION_PATH, calibration_commit) is None
+            or receipt.get("id") != receipt_id
+            or receipt.get("content_sha256") != event_digest
+            or not receipt_id.endswith(event_digest[:12])
+            or receipt.get("kind") != "artifact"
+            or receipt.get("packet") != PACKET_ID
+            or receipt.get("actor") != roles["executor"]
+            or receipt.get("commit") != calibration_commit
+            or receipt_payload.get("path") != calibration_rel
+            or receipt_payload.get("sha256") != calibration_row.get("sha256")
+            or receipt_payload.get("bytes") != calibration_row.get("bytes")
+            or receipt_payload.get("role") != "executor"
+            or not receipt_payload.get("session")
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "calibration artifact event drift")
         review["calibration"] = {
             "sha256": sha256_file(CALIBRATION_PATH),
             "bytes": CALIBRATION_PATH.stat().st_size,
@@ -5367,7 +6989,9 @@ def verify_lifecycle(mode: str, actor: str) -> dict[str, Any]:
 
 
 def _finite_scalar(output: Any) -> float:
-    if isinstance(output, PhysicsParams):
+    if isinstance(output, DurableIOResult):
+        value = float(output.scalar)
+    elif isinstance(output, PhysicsParams):
         value = float(output.J.reshape(-1)[-1])
     elif isinstance(output, BaselineModel):
         key = sorted(output.params)[-1]
@@ -5383,21 +7007,49 @@ def _finite_scalar(output: Any) -> float:
 
 def measure_cloned_unit(
     setup: Callable[[int], Any], operation: Callable[[Any], Any]
-) -> tuple[int, list[int]]:
+) -> tuple[int, list[int], dict[str, Any]]:
     policy = production_policy("GB")
-    if policy["warmups"] != 1 or policy["repetitions"] != 3 or policy["reduction"] != "max":
+    if (
+        policy["warmups"] != 1
+        or policy["repetitions"] != 3
+        or policy["reduction"] != "max"
+        or not policy["scalar_materialization"]
+    ):
         raise RigInvalid("VEHICLE-INFEASIBLE-BUDGET", "timing process")
     warm_input = setup(0)
-    _finite_scalar(operation(warm_input))
+    try:
+        warm_output = operation(warm_input)
+        warm_scalar = _finite_scalar(warm_output)
+    finally:
+        flush_deferred_settle_writes()
     timings: list[int] = []
+    measured_scalars: list[float] = []
+    io_evidence: list[dict[str, Any]] = []
+    if isinstance(warm_output, DurableIOResult):
+        io_evidence.append(warm_output.evidence)
     for repetition in range(1, 4):
         inputs = setup(repetition)
         start = time.perf_counter_ns()
-        output = operation(inputs)
-        _finite_scalar(output)
-        end = time.perf_counter_ns()
+        try:
+            output = operation(inputs)
+            scalar = _finite_scalar(output)
+            end = time.perf_counter_ns()
+        finally:
+            # Durable scientific receipts happen after the frozen unit end.
+            flush_deferred_settle_writes()
         timings.append(int(end - start))
-    return max(timings), timings
+        measured_scalars.append(scalar)
+        if isinstance(output, DurableIOResult):
+            io_evidence.append(output.evidence)
+    return max(timings), timings, {
+        "warmup_count": 1,
+        "measured_count": 3,
+        "reduction": "max",
+        "scalar_materialization": True,
+        "warmup_scalar": warm_scalar,
+        "measured_scalars": measured_scalars,
+        "io_rituals": io_evidence,
+    }
 
 
 def baseline_one_epoch_unit(
@@ -5428,54 +7080,93 @@ def run_gb() -> dict[str, Any]:
     K, depth, beta, lr = PHYSICS_CANDIDATES[11]
     maxima: dict[str, int] = {}
     repetitions: dict[str, list[int]] = {}
+    boundaries: dict[str, Any] = {}
 
     def record(name: str, setup: Callable[[int], Any], operation: Callable[[Any], Any]) -> None:
-        maximum, rows = measure_cloned_unit(setup, operation)
+        with defer_artifact_io():
+            maximum, rows, boundary = measure_cloned_unit(setup, operation)
         maxima[name] = maximum
         repetitions[name] = rows
+        boundaries[name] = boundary
 
-    def ep_op(params: PhysicsParams) -> PhysicsParams:
-        gradient, _ = ep_gradient(theta0, params, train, K, depth, beta)
+    def repetition_label(repetition: int) -> str:
+        return "warmup" if repetition == 0 else f"measure-{repetition}"
+
+    def ep_op(item: tuple[PhysicsParams, int]) -> PhysicsParams:
+        params, repetition = item
+        gradient, _ = ep_gradient(
+            theta0,
+            params,
+            train,
+            K,
+            depth,
+            beta,
+            identity_base={"row": "S00", "mode": "calibration", "gate": "GB", "model_seed": 4101, "candidate": 11, "epoch": 0, "checkpoint": repetition_label(repetition), "split": "TRAIN"},
+        )
         return update_physics(params, gradient, lr, train_ear=True, train_mouth=True)
 
-    record("EP512", lambda _: base_params.clone(), ep_op)
+    record("EP512", lambda repetition: (base_params.clone(), repetition), ep_op)
 
-    def forward_select(params: PhysicsParams) -> np.ndarray:
-        result = settle(expand_theta0(theta0, select.size), params, select, K, depth, require_select_endpoint=True)
-        return task_cost(result.theta, select.label)
+    def forward_select(item: tuple[PhysicsParams, int]) -> float:
+        params, repetition = item
+        metrics, _, _ = score_physics(
+            theta0, params, select, K, depth,
+            call_identity={"row": "S01", "mode": "calibration", "gate": "GB", "model_seed": 4101, "candidate": 11, "epoch": 0, "checkpoint": f"F256-{repetition_label(repetition)}", "split": "SELECT", "nudge_sign": "free"},
+            require_select_endpoint=True,
+        )
+        return metrics["L"]
 
-    record("F256", lambda _: base_params.clone(), forward_select)
+    record("F256", lambda repetition: (base_params.clone(), repetition), forward_select)
 
-    def forward_train(params: PhysicsParams) -> np.ndarray:
-        result = settle(expand_theta0(theta0, train.size), params, train, K, depth)
-        return task_cost(result.theta, train.label)
+    def forward_train(item: tuple[PhysicsParams, int]) -> float:
+        params, repetition = item
+        metrics, _, _ = score_physics(
+            theta0, params, train, K, depth,
+            call_identity={"row": "S01", "mode": "calibration", "gate": "GB", "model_seed": 4101, "candidate": 11, "epoch": 0, "checkpoint": f"F512-{repetition_label(repetition)}", "split": "TRAIN", "nudge_sign": "free"},
+        )
+        return metrics["L"]
 
-    record("F512", lambda _: base_params.clone(), forward_train)
+    record("F512", lambda repetition: (base_params.clone(), repetition), forward_train)
 
-    def bptt_op(params: PhysicsParams) -> PhysicsParams:
-        gradient, _ = bptt_gradient(theta0, params, train, K, depth)
+    def bptt_op(item: tuple[PhysicsParams, int]) -> PhysicsParams:
+        params, repetition = item
+        gradient, _ = bptt_gradient(
+            theta0, params, train, K, depth,
+            call_identity={"row": "S02", "mode": "calibration", "gate": "GB", "model_seed": 4101, "candidate": 11, "epoch": 0, "checkpoint": f"B512_raw-{repetition_label(repetition)}", "split": "TRAIN", "nudge_sign": "free"},
+        )
         return update_physics(params, gradient, lr, train_ear=True, train_mouth=True)
 
-    record("B512_raw", lambda _: base_params.clone(), bptt_op)
+    record("B512_raw", lambda repetition: (base_params.clone(), repetition), bptt_op)
 
-    def fd_ear_op(params: PhysicsParams) -> np.ndarray:
-        gradient = five_point_gradient(theta0, params, select, K, depth, ear_ids=(ear_coordinate_ids()[0],), require_select_endpoint=True)
+    def fd_ear_op(item: tuple[PhysicsParams, int]) -> np.ndarray:
+        params, repetition = item
+        gradient = five_point_gradient(
+            theta0, params, select, K, depth, ear_ids=(ear_coordinate_ids()[0],), require_select_endpoint=True,
+            identity_base={"row": "S03", "mode": "calibration", "gate": "GB", "model_seed": 4101, "candidate": 11, "epoch": 0, "checkpoint": f"FD_E256-{repetition_label(repetition)}", "split": "SELECT"},
+        )
         return gradient.P
 
-    record("FD_E256", lambda _: base_params.clone(), fd_ear_op)
+    record("FD_E256", lambda repetition: (base_params.clone(), repetition), fd_ear_op)
 
-    def fd_mouth_op(params: PhysicsParams) -> np.ndarray:
-        gradient = five_point_gradient(theta0, params, select, K, depth, mouth_ids=(mouth_coordinate_ids()[0],), require_select_endpoint=True)
+    def fd_mouth_op(item: tuple[PhysicsParams, int]) -> np.ndarray:
+        params, repetition = item
+        gradient = five_point_gradient(
+            theta0, params, select, K, depth, mouth_ids=(mouth_coordinate_ids()[0],), require_select_endpoint=True,
+            identity_base={"row": "S03", "mode": "calibration", "gate": "GB", "model_seed": 4101, "candidate": 11, "epoch": 0, "checkpoint": f"FD_M256-{repetition_label(repetition)}", "split": "SELECT"},
+        )
         return gradient.J
 
-    record("FD_M256", lambda _: base_params.clone(), fd_mouth_op)
+    record("FD_M256", lambda repetition: (base_params.clone(), repetition), fd_mouth_op)
 
     with tempfile.TemporaryDirectory(prefix="semantic-ear-mouth-gb-") as directory:
         counter = itertools.count()
+        io_pattern = bytes(range(256))
         record(
             "IO",
             lambda repetition: f"io-{repetition}-{next(counter)}",
-            lambda label: durable_io_unit(Path(directory), label),
+            lambda label: durable_io_unit(
+                Path(directory), label, pattern=io_pattern, return_evidence=True
+            ),
         )
 
     family_key = {"DIRECT": "DIRECT", "MLP": "MLP", "LINEAR-BYPASS": "LINEARBYPASS", "BILINEAR": "BILINEAR"}
@@ -5488,17 +7179,18 @@ def run_gb() -> dict[str, Any]:
         )
         record(
             f"SCORE512_{key}",
-            lambda _, f=family: initialize_baseline(f, 4101, 0)[0],
-            lambda model: baseline_forward(model, train)[0],
+            lambda _, f=family: baseline_one_epoch_unit(initialize_baseline(f, 4101, 0)[0], train),
+            lambda model: score_baseline(model, train)[0]["L"],
         )
         record(
             f"SCORE_{key}",
             lambda _, f=family: initialize_baseline(f, 4101, 0)[0],
-            lambda model: baseline_forward(model, select)[0],
+            lambda model: score_baseline(model, select)[0]["L"],
         )
     maxima = {name: maxima[name] for name in UNIT_NAMES}
     budget = compute_budget(maxima)
     budget["repetitions_ns"] = {name: repetitions[name] for name in UNIT_NAMES}
+    budget["unit_boundaries"] = {name: boundaries[name] for name in UNIT_NAMES}
     return budget
 
 
@@ -5508,6 +7200,9 @@ def literal_zero_bptt(
     batch: BatchInput,
     K: float,
     depth: int,
+    identity: Mapping[str, Any] | None = None,
+    *,
+    require_select_endpoint: bool = True,
 ) -> tuple[PhysicsParams, SettleResult]:
     result = settle(
         expand_theta0(theta0, batch.size),
@@ -5515,10 +7210,24 @@ def literal_zero_bptt(
         batch,
         K,
         depth,
-        require_select_endpoint=True,
+        call_identity=identity,
+        require_select_endpoint=require_select_endpoint,
         store_tape=True,
     )
-    return PhysicsParams(np.zeros_like(params.P), np.zeros_like(params.J)), result
+    if result.tape is None:
+        raise AssertionError("literal-zero BPTT tape missing")
+    terminal = np.zeros((batch.size, N_TOTAL), dtype=np.float64)
+    # Execute the complete handwritten reverse recurrence with the literal
+    # zero objective seed.  Returning a manufactured zero vector would not
+    # exercise the reverse substrate that G2N is meant to guard.
+    gradient = bptt_gradient_from_tape(
+        result.tape,
+        params,
+        batch,
+        K,
+        terminal_adjoint=terminal,
+    )
+    return gradient, result
 
 
 def literal_zero_fd(
@@ -5527,6 +7236,7 @@ def literal_zero_fd(
     batch: BatchInput,
     K: float,
     depth: int,
+    identity_base: Mapping[str, Any] | None = None,
 ) -> PhysicsParams:
     p_grad = np.zeros_like(params.P)
     j_grad = np.zeros_like(params.J)
@@ -5548,6 +7258,12 @@ def literal_zero_fd(
                     batch,
                     K,
                     depth,
+                    call_identity={
+                        **dict(identity_base or {}),
+                        "coordinate": [block, *coordinate],
+                        "fd_coefficient": coefficient,
+                        "nudge_sign": "free",
+                    },
                     require_select_endpoint=True,
                 )
                 values.append(np.float64(0.0))
@@ -5594,7 +7310,14 @@ def calibrate_baselines(
                 trained, train_receipt = train_baseline(initial, train, lr, weight_decay, epochs=200)
                 train_logits, _ = baseline_forward(trained, train)
                 train_loss = cross_entropy_left_fold(train_logits, train.label)
-                select_metrics, _, score_receipt = score_baseline(trained, select)
+                select_metrics, select_actions, score_receipt = score_baseline(trained, select)
+                train_logits_raw = None
+                if ACTIVE_ARRAY_STORE is not None:
+                    train_logits_raw = ACTIVE_ARRAY_STORE.write(
+                        f"baseline-{family}-candidate-{candidate}-seed-{model_seed}-train-logits",
+                        train_logits,
+                        "<f8",
+                    )
                 score_table[candidate].append(
                     {"A": select_metrics["A"], "F": select_metrics["F"], "L": float(train_loss)}
                 )
@@ -5602,8 +7325,11 @@ def calibrate_baselines(
                     "initialization": init_receipt,
                     "training": train_receipt,
                     "train_logits_sha256": array_sha256(train_logits, "<f8"),
+                    "train_logits_raw": train_logits_raw,
+                    "train_loss": float(train_loss),
                     "score": score_receipt,
                     "select_metrics": select_metrics,
+                    "select_action_record": _action_record(select_actions, select),
                 }
         winner, selection = select_one(score_table)
         winners[family] = winner
@@ -5617,6 +7343,13 @@ def calibrate_baselines(
 
 
 def g0b_from_baselines(report: Mapping[str, Any]) -> tuple[bool, dict[str, Any]]:
+    policy = production_policy("G0B")
+    if not (
+        policy["linear_action"]
+        and policy["linear_target_flip"]
+        and policy["linear_layout_flip"]
+    ):
+        raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "G0B linear-null policy")
     checks: dict[str, Any] = {}
     passed = True
     for family in BASELINE_FAMILIES:
@@ -5624,18 +7357,21 @@ def g0b_from_baselines(report: Mapping[str, Any]) -> tuple[bool, dict[str, Any]]
         per_seed = report[family]["selection"]["per_candidate"][str(winner)]["per_seed"]
         if family in ("DIRECT", "LINEAR-BYPASS"):
             family_checks = [
-                0.47 <= row["A"] <= 0.53 and row["F"] <= 0.53
+                G0B_LINEAR_LO <= row["A"] <= G0B_LINEAR_HI and row["F"] <= G0B_LINEAR_HI
                 for row in per_seed
             ]
         else:
-            family_checks = [row["A"] >= 0.95 and row["F"] >= 0.90 for row in per_seed]
+            family_checks = [
+                row["A"] >= G0B_NONLINEAR_ACTION and row["F"] >= G0B_NONLINEAR_FLIP
+                for row in per_seed
+            ]
         # score_table carries F=min(T,Q); the per-seed candidate receipt carries
         # both literal flips and is checked below.
         if family in ("DIRECT", "LINEAR-BYPASS"):
             candidate_rows = report[family]["candidates"][str(winner)]
             flip_checks = [
-                candidate_rows[str(seed)]["select_metrics"]["T"] <= 0.53
-                and candidate_rows[str(seed)]["select_metrics"]["Q"] <= 0.53
+                candidate_rows[str(seed)]["select_metrics"]["T"] <= G0B_LINEAR_HI
+                and candidate_rows[str(seed)]["select_metrics"]["Q"] <= G0B_LINEAR_HI
                 for seed in CALIBRATION_SEEDS
             ]
             family_checks = [a and b for a, b in zip(family_checks, flip_checks)]
@@ -5644,8 +7380,8 @@ def g0b_from_baselines(report: Mapping[str, Any]) -> tuple[bool, dict[str, Any]]
     arrays, _ = geometry_pair_arrays()
     geometry = validate_geometry_fixtures(arrays)
     geometry_checks = {
-        "positive": geometry["positive_gap"] >= 0.50,
-        "null": abs(geometry["null_gap"]) <= 0.05,
+        "positive": geometry["positive_gap"] >= G0B_POSITIVE_GEOMETRY,
+        "null": abs(geometry["null_gap"]) <= G0B_NULL_GEOMETRY,
     }
     passed = passed and all(geometry_checks.values())
     return bool(passed), {"baseline_checks": checks, "geometry_checks": geometry_checks, "geometry": geometry}
@@ -5672,6 +7408,16 @@ def run_g1(
                 epochs=16,
                 train_ear=True,
                 train_mouth=True,
+                identity_base={
+                    "row": "S10",
+                    "mode": "calibration",
+                    "gate": "G1",
+                    "model_seed": model_seed,
+                    "candidate": candidate,
+                    "checkpoint": "BPTT-TRAIN",
+                    "split": "TRAIN",
+                    "nudge_sign": "free",
+                },
             )
             models[(model_seed, candidate)] = (theta0, trained)
             receipts[f"{model_seed}/{candidate}"] = {"training_calls": calls, "checkpoint": trained.hashes()}
@@ -5682,9 +7428,30 @@ def run_g1(
         select = make_batch(splits["SELECT"], noise_by_seed[model_seed]["SELECT"])
         for candidate, (K, depth, _, _) in enumerate(PHYSICS_CANDIDATES):
             theta0, trained = models[(model_seed, candidate)]
-            train_metrics, _, train_call = score_physics(theta0, trained, train, K, depth)
-            select_metrics, _, select_call = score_physics(
-                theta0, trained, select, K, depth, require_select_endpoint=True
+            train_metrics, train_actions, train_call = score_physics(
+                theta0,
+                trained,
+                train,
+                K,
+                depth,
+                call_identity={
+                    "row": "S11", "mode": "calibration", "gate": "G1", "model_seed": model_seed,
+                    "candidate": candidate, "epoch": 16, "checkpoint": "BPTT-FINAL-TIE",
+                    "split": "TRAIN", "nudge_sign": "free",
+                },
+            )
+            select_metrics, select_actions, select_call = score_physics(
+                theta0,
+                trained,
+                select,
+                K,
+                depth,
+                call_identity={
+                    "row": "S11", "mode": "calibration", "gate": "G1", "model_seed": model_seed,
+                    "candidate": candidate, "epoch": 16, "checkpoint": "BPTT-SELECT",
+                    "split": "SELECT", "nudge_sign": "free",
+                },
+                require_select_endpoint=True,
             )
             score_table[candidate].append(
                 {"A": select_metrics["A"], "F": select_metrics["F"], "L": train_metrics["L"]}
@@ -5692,13 +7459,27 @@ def run_g1(
             action_table[f"{model_seed}/{candidate}"] = {
                 "train": train_metrics,
                 "select": select_metrics,
+                "train_action_record": _action_record(train_actions, train),
+                "select_action_record": _action_record(select_actions, select),
                 "calls": [train_call.receipt, select_call.receipt],
             }
     selected_j, selection = select_one(score_table)
     theta0, p0, j0, _ = initialize_physics(4101)
     select = make_batch(splits["SELECT"], noise_by_seed[4101]["SELECT"])
     initial = PhysicsParams(p0, j0)
-    bptt, bptt_call = bptt_gradient(theta0, initial, select, 0.30, 48, require_select_endpoint=True)
+    bptt, bptt_call = bptt_gradient(
+        theta0,
+        initial,
+        select,
+        0.30,
+        48,
+        call_identity={
+            "row": "S12", "mode": "calibration", "gate": "G1", "model_seed": 4101,
+            "candidate": 0, "epoch": 0, "checkpoint": "epoch-zero-BPTT-reference",
+            "split": "SELECT", "nudge_sign": "free",
+        },
+        require_select_endpoint=True,
+    )
     fd = five_point_gradient(
         theta0,
         initial,
@@ -5708,6 +7489,10 @@ def run_g1(
         ear_ids=ear_coordinate_ids(),
         mouth_ids=mouth_coordinate_ids(),
         require_select_endpoint=True,
+        identity_base={
+            "row": "S12", "mode": "calibration", "gate": "G1", "model_seed": 4101,
+            "candidate": 0, "epoch": 0, "checkpoint": "epoch-zero-FD", "split": "SELECT",
+        },
     )
     b_ear, b_mouth = gradient_blocks(bptt)
     f_ear, f_mouth = gradient_blocks(fd)
@@ -5717,7 +7502,11 @@ def run_g1(
     mean_action = float(float64_left_mean([row["A"] for row in selected_rows]))
     min_action = min(row["A"] for row in selected_rows)
     mean_flip = float(float64_left_mean([row["F"] for row in selected_rows]))
-    learned = mean_action >= 0.90 and min_action >= 0.85 and mean_flip >= 0.85
+    learned = (
+        mean_action >= G1_MEAN_ACTION
+        and min_action >= G1_MIN_ACTION
+        and mean_flip >= G1_MEAN_FLIP
+    )
     passed = bool(ear_pass and mouth_pass and learned)
     return passed, selected_j, {
         "selected_j": selected_j,
@@ -5726,8 +7515,16 @@ def run_g1(
         "candidate_scores": action_table,
         "training": receipts,
         "ruler": {
-            "BPTT": {"P": array_sha256(bptt.P, "<f8"), "J": array_sha256(bptt.J, "<f8")},
-            "FD": {"P": array_sha256(fd.P, "<f8"), "J": array_sha256(fd.J, "<f8")},
+            "BPTT": {
+                "P": array_sha256(bptt.P, "<f8"),
+                "J": array_sha256(bptt.J, "<f8"),
+                "blocks": gradient_block_receipt("g1-bptt", bptt),
+            },
+            "FD": {
+                "P": array_sha256(fd.P, "<f8"),
+                "J": array_sha256(fd.J, "<f8"),
+                "blocks": gradient_block_receipt("g1-fd", fd),
+            },
             "ear": ear_cmp,
             "mouth": mouth_cmp,
             "call": bptt_call.receipt,
@@ -5741,6 +7538,18 @@ def run_g2(
     splits: Mapping[str, SplitData],
     noise_by_seed: Mapping[int, Mapping[str, np.ndarray]],
 ) -> tuple[bool, bool, dict[str, Any]]:
+    policy = production_policy("G2R")
+    required = {
+        "candidate": "j*",
+        "checkpoint": "EP-EPOCH-4",
+        "select_batch": 256,
+        "first_ear_coordinate": "frozen",
+        "h": 0.0001,
+        "objective": "task-only-C",
+        "ep_sign": 1,
+    }
+    if any(policy.get(key) != value for key, value in required.items()):
+        raise RigInvalid("RIG-INVALID-SCHEDULER", "G2 execution policy")
     K, depth, beta, lr = PHYSICS_CANDIDATES[selected_j]
     checkpoints: dict[int, tuple[np.ndarray, PhysicsParams]] = {}
     construction: dict[str, Any] = {}
@@ -5759,6 +7568,10 @@ def run_g2(
             epochs=4,
             train_ear=True,
             train_mouth=True,
+            identity_base={
+                "row": "S20", "mode": "calibration", "gate": "G2", "model_seed": model_seed,
+                "candidate": selected_j, "split": "TRAIN", "checkpoint": "EP-EPOCH-4-construction",
+            },
         )
         checkpoints[model_seed] = (theta0, checkpoint)
         construction[str(model_seed)] = {"calls": calls, "checkpoint": checkpoint.hashes()}
@@ -5768,7 +7581,17 @@ def run_g2(
         theta0, checkpoint = checkpoints[model_seed]
         select = make_batch(splits["SELECT"], noise_by_seed[model_seed]["SELECT"])
         bptt, bptt_call = bptt_gradient(
-            theta0, checkpoint, select, K, depth, require_select_endpoint=True
+            theta0,
+            checkpoint,
+            select,
+            K,
+            depth,
+            call_identity={
+                "row": "S21", "mode": "calibration", "gate": "G2", "model_seed": model_seed,
+                "candidate": selected_j, "epoch": 4, "checkpoint": "EP-EPOCH-4-BPTT-reference",
+                "split": "SELECT", "nudge_sign": "free",
+            },
+            require_select_endpoint=True,
         )
         fd = five_point_gradient(
             theta0,
@@ -5779,6 +7602,10 @@ def run_g2(
             ear_ids=ear_coordinate_ids(),
             mouth_ids=mouth_coordinate_ids(),
             require_select_endpoint=True,
+            identity_base={
+                "row": "S21", "mode": "calibration", "gate": "G2", "model_seed": model_seed,
+                "candidate": selected_j, "epoch": 4, "checkpoint": "EP-EPOCH-4-FD", "split": "SELECT",
+            },
         )
         ep, ep_calls = ep_gradient(
             theta0,
@@ -5787,6 +7614,10 @@ def run_g2(
             K,
             depth,
             beta,
+            identity_base={
+                "row": "S21", "mode": "calibration", "gate": "G2", "model_seed": model_seed,
+                "candidate": selected_j, "epoch": 4, "checkpoint": "EP-EPOCH-4-positive", "split": "SELECT",
+            },
             require_select_endpoint=True,
         )
         comparisons: dict[str, Any] = {}
@@ -5806,9 +7637,21 @@ def run_g2(
             ruler_pass = ruler_pass and bf and eb and ef
         positive[str(model_seed)] = {
             "comparisons": comparisons,
-            "BPTT": {"P": array_sha256(bptt.P, "<f8"), "J": array_sha256(bptt.J, "<f8")},
-            "FD": {"P": array_sha256(fd.P, "<f8"), "J": array_sha256(fd.J, "<f8")},
-            "EP": {"P": array_sha256(ep.P, "<f8"), "J": array_sha256(ep.J, "<f8")},
+            "BPTT": {
+                "P": array_sha256(bptt.P, "<f8"),
+                "J": array_sha256(bptt.J, "<f8"),
+                "blocks": gradient_block_receipt(f"g2-seed-{model_seed}-bptt", bptt),
+            },
+            "FD": {
+                "P": array_sha256(fd.P, "<f8"),
+                "J": array_sha256(fd.J, "<f8"),
+                "blocks": gradient_block_receipt(f"g2-seed-{model_seed}-fd", fd),
+            },
+            "EP": {
+                "P": array_sha256(ep.P, "<f8"),
+                "J": array_sha256(ep.J, "<f8"),
+                "blocks": gradient_block_receipt(f"g2-seed-{model_seed}-ep", ep),
+            },
             "calls": [bptt_call.receipt, *[call.receipt for call in ep_calls]],
         }
     null_report: dict[str, Any] = {}
@@ -5816,8 +7659,29 @@ def run_g2(
     for model_seed in CALIBRATION_SEEDS:
         theta0, checkpoint = checkpoints[model_seed]
         select = make_batch(splits["SELECT"], noise_by_seed[model_seed]["SELECT"])
-        bptt_zero, bptt_call = literal_zero_bptt(theta0, checkpoint, select, K, depth)
-        fd_zero = literal_zero_fd(theta0, checkpoint, select, K, depth)
+        bptt_zero, bptt_call = literal_zero_bptt(
+            theta0,
+            checkpoint,
+            select,
+            K,
+            depth,
+            identity={
+                "row": "S22", "mode": "calibration", "gate": "G2", "model_seed": model_seed,
+                "candidate": selected_j, "epoch": 4, "checkpoint": "literal-zero-BPTT",
+                "split": "SELECT", "nudge_sign": "free",
+            },
+        )
+        fd_zero = literal_zero_fd(
+            theta0,
+            checkpoint,
+            select,
+            K,
+            depth,
+            identity_base={
+                "row": "S22", "mode": "calibration", "gate": "G2", "model_seed": model_seed,
+                "candidate": selected_j, "epoch": 4, "checkpoint": "literal-zero-FD", "split": "SELECT",
+            },
+        )
         ep_zero, ep_calls = ep_gradient(
             theta0,
             checkpoint,
@@ -5825,6 +7689,10 @@ def run_g2(
             K,
             depth,
             beta,
+            identity_base={
+                "row": "S22", "mode": "calibration", "gate": "G2", "model_seed": model_seed,
+                "candidate": selected_j, "epoch": 4, "checkpoint": "literal-zero-EP", "split": "SELECT",
+            },
             literal_zero_cost=True,
             require_select_endpoint=True,
         )
@@ -5837,23 +7705,26 @@ def run_g2(
             fd_zero.J[mouth_coordinate_ids()[-1]],
         ]
         checks = {
-            "bptt_ear": vector_norm(b_ear) <= 1e-10,
-            "bptt_mouth": vector_norm(b_mouth) <= 1e-10,
-            "ep_ear": vector_norm(e_ear) <= 1e-10,
-            "ep_mouth": vector_norm(e_mouth) <= 1e-10,
-            "fd_sentinels": all(abs(float(value)) <= 1e-10 for value in sentinel_values),
+            "bptt_ear": vector_norm(b_ear) <= LITERAL_ZERO_TOL,
+            "bptt_mouth": vector_norm(b_mouth) <= LITERAL_ZERO_TOL,
+            "ep_ear": vector_norm(e_ear) <= LITERAL_ZERO_TOL,
+            "ep_mouth": vector_norm(e_mouth) <= LITERAL_ZERO_TOL,
+            "fd_sentinels": all(abs(float(value)) <= LITERAL_ZERO_TOL for value in sentinel_values),
             "plus_minus_identical": np.array_equal(ep_calls[1].theta, ep_calls[2].theta),
         }
         null_pass = null_pass and all(checks.values())
         null_report[str(model_seed)] = {
             "checks": checks,
             "sentinels": [float(value) for value in sentinel_values],
+            "BPTT": gradient_block_receipt(f"g2-null-seed-{model_seed}-bptt", bptt_zero),
+            "FD": gradient_block_receipt(f"g2-null-seed-{model_seed}-fd", fd_zero),
+            "EP": gradient_block_receipt(f"g2-null-seed-{model_seed}-ep", ep_zero),
             "calls": [bptt_call.receipt, *[call.receipt for call in ep_calls]],
         }
     return bool(ruler_pass), bool(null_pass), {
         "selected_j": selected_j,
         "coordinate_ids": coordinate_id_receipt(),
-        "h": 1e-4,
+        "h": float(FD_H),
         "checkpoint": "EP-EPOCH-4",
         "batch": "SELECT-256",
         "objective": "mean-free-settled-task-cost-C",
@@ -5883,6 +7754,8 @@ def train_physical_parents(
     noise_by_seed: Mapping[int, Mapping[str, np.ndarray]],
 ) -> tuple[dict[tuple[str, int], tuple[np.ndarray, np.ndarray, PhysicsParams]], dict[str, Any]]:
     K, depth, beta, lr = PHYSICS_CANDIDATES[selected_j]
+    mode = "calibration" if tuple(seeds) == CALIBRATION_SEEDS else "verdict"
+    row_id = "S30" if mode == "calibration" else "S40"
     parents: dict[tuple[str, int], tuple[np.ndarray, np.ndarray, PhysicsParams]] = {}
     report: dict[str, Any] = {}
     for parent in PHYSICAL_PARENTS:
@@ -5907,6 +7780,15 @@ def train_physical_parents(
                 epochs=16,
                 train_ear=train_ear,
                 train_mouth=train_mouth,
+                identity_base={
+                    "row": row_id,
+                    "mode": mode,
+                    "gate": "PHYSICAL",
+                    "model_seed": model_seed,
+                    "candidate": selected_j,
+                    "parent": parent,
+                    "split": "TRAIN",
+                },
             )
             parents[(parent, model_seed)] = (theta0, initial.J.copy(), trained)
             report[parent][str(model_seed)] = {
@@ -5940,8 +7822,20 @@ def score_physical_campaign(
     frozen_scramble: int | None = None,
     frozen_rewires: Mapping[str, int] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
+    p_policy = production_policy("P")
+    g3_policy = production_policy("G3")
+    if p_policy["geometry_primary"] != "mouth-cut" or p_policy["baseline_world"] != "w_tilde":
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "physical intervention policy")
+    if p_policy["d0_settle_calls"] != 0 or p_policy["g_joint_settle_calls"] != 0:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "forbidden diagnostic settle policy")
+    if g3_policy["scrambled_count"] != 12 or g3_policy["rewired_claim"] != "wiring-and-resettle":
+        raise RigInvalid("RIG-INVALID-G3-SELFTEST", "transform policy")
     K, depth, _, _ = PHYSICS_CANDIDATES[selected_j]
     is_calibration = split_name == "SELECT"
+    mode = "calibration" if is_calibration else "verdict"
+    score_row = "S31" if is_calibration else "S41"
+    geometry_row = "S32" if is_calibration else "S42"
+    route_row = "S33" if is_calibration else "S43"
     if is_calibration != (frozen_scramble is None):
         raise RigInvalid("RIG-INVALID-PROVENANCE", "transform selection phase")
     arrays, _ = geometry_pair_arrays()
@@ -5952,7 +7846,17 @@ def score_physical_campaign(
             theta0, _, params = parents[(parent, model_seed)]
             batch = make_batch(splits[split_name], noise_by_seed[model_seed][split_name])
             metrics, actions, call = score_physics(
-                theta0, params, batch, K, depth, require_select_endpoint=is_calibration
+                theta0,
+                params,
+                batch,
+                K,
+                depth,
+                call_identity={
+                    "row": score_row, "mode": mode, "gate": "PHYSICAL", "model_seed": model_seed,
+                    "candidate": selected_j, "parent": parent, "intervention": "PARENT",
+                    "split": split_name, "nudge_sign": "free",
+                },
+                require_select_endpoint=is_calibration,
             )
             parent_endpoints[(parent, model_seed)] = call.theta
             parent_scores[parent][str(model_seed)] = {
@@ -5967,7 +7871,17 @@ def score_physical_campaign(
             trial = PhysicsParams(params.P.copy(), initial_j.copy())
             batch = make_batch(splits[split_name], noise_by_seed[model_seed][split_name])
             metrics, actions, call = score_physics(
-                theta0, trial, batch, K, depth, require_select_endpoint=is_calibration
+                theta0,
+                trial,
+                batch,
+                K,
+                depth,
+                call_identity={
+                    "row": score_row, "mode": mode, "gate": "PHYSICAL", "model_seed": model_seed,
+                    "candidate": selected_j, "parent": parent, "intervention": "UNTRAINED-MOUTH",
+                    "split": split_name, "nudge_sign": "free",
+                },
+                require_select_endpoint=is_calibration,
             )
             untrained_scores[parent][str(model_seed)] = {
                 "metrics": metrics,
@@ -5990,6 +7904,12 @@ def score_physical_campaign(
                 K,
                 depth,
                 intervention=Intervention(scrambled=True),
+                call_identity={
+                    "row": score_row, "mode": mode, "gate": "PHYSICAL", "model_seed": model_seed,
+                    "candidate": selected_j, "parent": "LEARNED",
+                    "intervention": f"SCRAMBLED-{transform}" if is_calibration else "SCRAMBLED-WINNER",
+                    "split": split_name, "nudge_sign": "free",
+                },
                 require_select_endpoint=is_calibration,
             )
             scramble_scores[str(transform)][str(model_seed)] = {
@@ -6013,6 +7933,12 @@ def score_physical_campaign(
                     K,
                     depth,
                     intervention=Intervention(rewire=rewire),
+                    call_identity={
+                        "row": score_row, "mode": mode, "gate": "PHYSICAL", "model_seed": model_seed,
+                        "candidate": selected_j, "parent": parent,
+                        "intervention": f"REWIRED-{stream}" if is_calibration else "REWIRED-WINNER",
+                        "split": split_name, "nudge_sign": "free",
+                    },
                     require_select_endpoint=is_calibration,
                 )
                 rewire_scores[parent][str(stream)][str(model_seed)] = {
@@ -6033,6 +7959,11 @@ def score_physical_campaign(
                 K,
                 depth,
                 intervention=Intervention(mouth_cut=True),
+                call_identity={
+                    "row": geometry_row, "mode": mode, "gate": "PHYSICAL", "model_seed": model_seed,
+                    "candidate": selected_j, "parent": parent, "intervention": "MOUTH-CUT",
+                    "split": split_name, "nudge_sign": "free",
+                },
                 require_select_endpoint=is_calibration,
             )
             gap, geometry_receipt = mouth_cut_geometry(call.theta, arrays)
@@ -6060,6 +7991,11 @@ def score_physical_campaign(
                 K,
                 depth,
                 intervention=intervention,
+                call_identity={
+                    "row": route_row, "mode": mode, "gate": "PHYSICAL", "model_seed": model_seed,
+                    "candidate": selected_j, "parent": "LEARNED", "intervention": intervention_name,
+                    "split": split_name, "nudge_sign": "free",
+                },
                 require_select_endpoint=is_calibration,
             )
             route_scores[intervention_name][str(model_seed)] = {
@@ -6097,21 +8033,16 @@ def score_physical_campaign(
         "rewired": rewire_scores,
         "geometry": geometry_scores,
         "route": route_scores,
-        "off_d0": {
-            str(seed): {
-                "OFF": {
-                    "metrics": action_metrics(off_actions(make_batch(splits[split_name], noise_by_seed[seed][split_name])), make_batch(splits[split_name], noise_by_seed[seed][split_name])),
-                },
-                "D0": {
-                    "metrics": action_metrics(
-                        d0_actions(parents[("LEARNED", seed)][0], make_batch(splits[split_name], noise_by_seed[seed][split_name])),
-                        make_batch(splits[split_name], noise_by_seed[seed][split_name]),
-                    )
-                },
-            }
-            for seed in seeds
-        },
+        "off_d0": {},
     }
+    for seed in seeds:
+        batch = make_batch(splits[split_name], noise_by_seed[seed][split_name])
+        off = off_actions(batch)
+        d0 = d0_actions(parents[("LEARNED", seed)][0], batch)
+        report["off_d0"][str(seed)] = {
+            "OFF": {"metrics": action_metrics(off, batch), "action_record": _action_record(off, batch)},
+            "D0": {"metrics": action_metrics(d0, batch), "action_record": _action_record(d0, batch)},
+        }
     return winners, report
 
 
@@ -6127,9 +8058,9 @@ def run_calibration(actor: str, command: Sequence[str]) -> dict[str, Any]:
     if raw_root.exists():
         raise RigInvalid("RIG-INVALID-PROVENANCE", f"raw artifact path already exists: {raw_root}")
     store = RawArrayStore(raw_root)
+    call_receipts: list[dict[str, Any]] = []
     gates: dict[str, bool | None] = {name: None for name in GATE_NAMES}
     gates["P"] = True
-    gates["G0A"] = True
     gates["GSETTLE"] = True
     payload: dict[str, Any] = {
         "tokens": {"ear": None, "separation": None, "mouth": None, "composite": None},
@@ -6146,10 +8077,13 @@ def run_calibration(actor: str, command: Sequence[str]) -> dict[str, Any]:
     token = "CALIBRATION-PASS"
     status = "complete"
     try:
-        payload["g0a"] = production_g0a((*CALIBRATION_SEEDS, *VERDICT_SEEDS))
         splits, _ = data_census()
         noise_by_seed = {seed: pair_noise(seed, splits)[0] for seed in (*CALIBRATION_SEEDS, *VERDICT_SEEDS)}
-        with active_array_store(store), active_manifest_cursor(cursor):
+        with active_array_store(store), active_manifest_cursor(cursor), active_call_receipts(call_receipts):
+            payload["g0a"] = production_g0a(
+                (*CALIBRATION_SEEDS, *VERDICT_SEEDS), capture_raw=True
+            )
+            gates["G0A"] = True
             payload["gb"] = run_gb()
             gates["GB"] = bool(
                 payload["gb"]["calibration"]["within_budget"] and payload["gb"]["verdict"]["within_budget"]
@@ -6218,6 +8152,8 @@ def run_calibration(actor: str, command: Sequence[str]) -> dict[str, Any]:
         status = "invalid" if exc.token.startswith("RIG-INVALID") else "stopped"
         if exc.token == "RIG-INVALID-SETTLE":
             gates["GSETTLE"] = False
+        elif gates["G0A"] is None:
+            gates["G0A"] = False
         payload["failure"] = {"token": exc.token, "message": exc.message}
     for name in GATE_NAMES:
         if gates[name] is None and status == "complete":
@@ -6262,7 +8198,7 @@ def run_calibration(actor: str, command: Sequence[str]) -> dict[str, Any]:
             "settle_manifest": {"entries": manifest, "receipt": manifest_receipt},
             "manifest_cursor": {"consumed": cursor.index, "selected_j": cursor.selected_j},
             "budget": payload["gb"] or {},
-            "call_receipts": [],
+            "call_receipts": call_receipts,
             "raw_arrays": store.records,
         },
         "payload": payload,
@@ -6276,6 +8212,8 @@ def run_baseline_verdict(
     splits: Mapping[str, SplitData],
     noise_by_seed: Mapping[int, Mapping[str, np.ndarray]],
 ) -> dict[str, Any]:
+    if production_policy("P")["verdict_baseline_source"] != "winner":
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict baseline source policy")
     report: dict[str, Any] = {}
     for family in BASELINE_FAMILIES:
         winner = int(baseline_winners[family])
@@ -6308,6 +8246,9 @@ def adjudicate_verdict_metrics(
     rewire_winners: Mapping[str, int],
     g1_passed: bool,
 ) -> dict[str, Any]:
+    policy = production_policy("G3")
+    if policy["bilinear_role"] != "ceiling":
+        raise RigInvalid("RIG-INVALID-G3-SELFTEST", "BILINEAR route policy")
     ear_arms: dict[str, dict[str, np.ndarray]] = {}
     for parent in EAR_PARENTS:
         ear_arms[parent] = {
@@ -6438,34 +8379,116 @@ def run_verdict(actor: str, command: Sequence[str]) -> dict[str, Any]:
     if raw_root.exists():
         raise RigInvalid("RIG-INVALID-PROVENANCE", f"raw artifact path already exists: {raw_root}")
     store = RawArrayStore(raw_root)
+    call_receipts: list[dict[str, Any]] = []
     splits, _ = data_census()
     noise_by_seed = {seed: pair_noise(seed, splits)[0] for seed in VERDICT_SEEDS}
-    with active_array_store(store), active_manifest_cursor(cursor):
-        parents, training = train_physical_parents(
-            VERDICT_SEEDS, selected_j, splits, noise_by_seed
+    training: dict[str, Any] = {}
+    physical: dict[str, Any] = {}
+    baselines: dict[str, Any] = {}
+    adjudication: dict[str, Any] = {}
+    failure: RigInvalid | None = None
+    try:
+        with active_array_store(store), active_manifest_cursor(cursor), active_call_receipts(call_receipts):
+            parents, training = train_physical_parents(
+                VERDICT_SEEDS, selected_j, splits, noise_by_seed
+            )
+            _, physical = score_physical_campaign(
+                VERDICT_SEEDS,
+                "VERDICT",
+                selected_j,
+                splits,
+                noise_by_seed,
+                parents,
+                frozen_scramble=int(transform_winners["scramble"]),
+                frozen_rewires=transform_winners["rewires"],
+            )
+            baselines = run_baseline_verdict(baseline_winners, splits, noise_by_seed)
+        if cursor.index != len(manifest):
+            raise RigInvalid("RIG-INVALID-SETTLE", f"verdict consumed {cursor.index}/{len(manifest)} calls")
+        adjudication = adjudicate_verdict_metrics(
+            physical,
+            baselines,
+            int(transform_winners["scramble"]),
+            transform_winners["rewires"],
+            bool(calibration["gates"]["G1"]),
         )
-        _, physical = score_physical_campaign(
-            VERDICT_SEEDS,
-            "VERDICT",
-            selected_j,
-            splits,
-            noise_by_seed,
-            parents,
-            frozen_scramble=int(transform_winners["scramble"]),
-            frozen_rewires=transform_winners["rewires"],
-        )
-        baselines = run_baseline_verdict(baseline_winners, splits, noise_by_seed)
-    if cursor.index != len(manifest):
-        raise RigInvalid("RIG-INVALID-SETTLE", f"verdict consumed {cursor.index}/{len(manifest)} calls")
-    adjudication = adjudicate_verdict_metrics(
-        physical,
-        baselines,
-        int(transform_winners["scramble"]),
-        transform_winners["rewires"],
-        bool(calibration["gates"]["G1"]),
-    )
+    except RigInvalid as exc:
+        if not exc.token.startswith("RIG-INVALID-"):
+            raise
+        failure = exc
     finished_at = utc_now()
     end_ns = time.perf_counter_ns()
+    if failure is not None:
+        failed_gate_by_token = {
+            "RIG-INVALID-PROVENANCE": "P",
+            "RIG-INVALID-SETTLE": "GSETTLE",
+            "RIG-INVALID-SCHEDULER": "G2R",
+            "RIG-INVALID-LOCAL-GRADIENT": "G2N",
+            "RIG-INVALID-G3-SELFTEST": "G3",
+        }
+        failed_gate = failed_gate_by_token[failure.token]
+        gates: dict[str, bool | None] = {}
+        seen_failure = False
+        for name in GATE_NAMES:
+            if name == failed_gate:
+                gates[name] = False
+                seen_failure = True
+            else:
+                gates[name] = None if seen_failure else True
+        artifact = {
+            "schema_version": SCHEMA_VERSION,
+            "mode": "verdict",
+            "scientific": False,
+            "status": "invalid",
+            "token": failure.token,
+            "provenance": collect_provenance(
+                started_at,
+                finished_at,
+                end_ns - start_ns,
+                runtime,
+                command,
+                dirty_override=False,
+                built_rig_review=lifecycle,
+            ),
+            "checks": {
+                "lifecycle": True,
+                "source_clean_at_start": True,
+                "calibration_pass_receipted": True,
+                "manifest_prefix_preserved": True,
+                "first_failure_preserved": True,
+                "no_scientific_token": True,
+            },
+            "gates": gates,
+            "ledger": {
+                "settle_manifest": {"entries": manifest, "receipt": manifest_receipt},
+                "manifest_cursor": {"consumed": cursor.index, "selected_j": selected_j},
+                "budget": calibration["payload"]["gb"],
+                "call_receipts": call_receipts,
+                "raw_arrays": store.records,
+            },
+            "payload": {
+                "tokens": {"ear": None, "separation": None, "mouth": None, "composite": None},
+                "selection": selection,
+                "g0a": calibration["payload"]["g0a"],
+                "gb": calibration["payload"]["gb"],
+                "g0b": calibration["payload"]["g0b"],
+                "g1": calibration["payload"]["g1"],
+                "g2": calibration["payload"]["g2"],
+                "g3": calibration["payload"]["g3"],
+                "physical_training": training,
+                "physical_verdict": physical,
+                "baseline_verdict": baselines,
+                "adjudication": adjudication,
+                "failure": {
+                    "token": failure.token,
+                    "message": failure.message,
+                    "receipt": failure.receipt,
+                },
+                "scope": "Invalid verdict execution artifact only; no scientific claim or verdict token.",
+            },
+        }
+        validate_artifact_object(artifact)
+        return artifact
     token = adjudication["tokens"]["composite"]
     artifact = {
         "schema_version": SCHEMA_VERSION,
@@ -6496,7 +8519,7 @@ def run_verdict(actor: str, command: Sequence[str]) -> dict[str, Any]:
             "settle_manifest": {"entries": manifest, "receipt": manifest_receipt},
             "manifest_cursor": {"consumed": cursor.index, "selected_j": selected_j},
             "budget": calibration["payload"]["gb"],
-            "call_receipts": [],
+            "call_receipts": call_receipts,
             "raw_arrays": store.records,
         },
         "payload": {
@@ -6587,7 +8610,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "token": verified["token"],
     }
     print(json.dumps(summary, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False))
-    return 0
+    return 1 if verified["status"] == "invalid" else 0
 
 
 if __name__ == "__main__":

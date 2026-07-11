@@ -66,6 +66,12 @@
         "properties": {
           "scientific": {"const": false},
           "checks": {"$ref": "#/$defs/calibrationChecks"},
+          "provenance": {
+            "allOf": [
+              {"$ref": "#/$defs/provenance"},
+              {"properties": {"built_rig_review": {"$ref": "#/$defs/builtReview"}}, "required": ["built_rig_review"]}
+            ]
+          },
           "payload": {"$ref": "#/$defs/calibrationPayload"}
         }
       }
@@ -74,11 +80,32 @@
       "if": {"properties": {"mode": {"const": "verdict"}}},
       "then": {
         "properties": {
-          "scientific": {"const": true},
-          "status": {"const": "complete"},
-          "checks": {"$ref": "#/$defs/verdictChecks"},
-          "payload": {"$ref": "#/$defs/verdictPayload"}
-        }
+          "provenance": {
+            "allOf": [
+              {"$ref": "#/$defs/provenance"},
+              {"properties": {"built_rig_review": {"$ref": "#/$defs/builtReview"}}, "required": ["built_rig_review"]}
+            ]
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "scientific": {"const": true},
+              "status": {"const": "complete"},
+              "gates": {"$ref": "#/$defs/passingGates"},
+              "checks": {"$ref": "#/$defs/verdictChecks"},
+              "payload": {"$ref": "#/$defs/verdictPayload"}
+            }
+          },
+          {
+            "properties": {
+              "scientific": {"const": false},
+              "status": {"const": "invalid"},
+              "checks": {"$ref": "#/$defs/invalidVerdictChecks"},
+              "payload": {"$ref": "#/$defs/invalidVerdictPayload"}
+            }
+          }
+        ]
       }
     }
   ],
@@ -91,7 +118,7 @@
         "path": {"type": "string", "minLength": 1},
         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
         "bytes": {"type": "integer", "minimum": 0},
-        "git_blob": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"}
+        "git_blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
       }
     },
     "rawArray": {
@@ -106,6 +133,91 @@
         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }
     },
+    "unitMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["EP512", "F256", "F512", "B512_raw", "FD_E256", "FD_M256", "IO", "OPT_DIRECT", "SCORE512_DIRECT", "SCORE_DIRECT", "OPT_MLP", "SCORE512_MLP", "SCORE_MLP", "OPT_LINEARBYPASS", "SCORE512_LINEARBYPASS", "SCORE_LINEARBYPASS", "OPT_BILINEAR", "SCORE512_BILINEAR", "SCORE_BILINEAR"],
+      "properties": {
+        "EP512": {}, "F256": {}, "F512": {}, "B512_raw": {}, "FD_E256": {}, "FD_M256": {}, "IO": {},
+        "OPT_DIRECT": {}, "SCORE512_DIRECT": {}, "SCORE_DIRECT": {},
+        "OPT_MLP": {}, "SCORE512_MLP": {}, "SCORE_MLP": {},
+        "OPT_LINEARBYPASS": {}, "SCORE512_LINEARBYPASS": {}, "SCORE_LINEARBYPASS": {},
+        "OPT_BILINEAR": {}, "SCORE512_BILINEAR": {}, "SCORE_BILINEAR": {}
+      }
+    },
+    "budgetReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measured_max_ns", "B512", "calibration", "verdict", "repetitions_ns", "unit_boundaries"],
+      "properties": {
+        "measured_max_ns": {
+          "allOf": [
+            {"$ref": "#/$defs/unitMap"},
+            {"additionalProperties": {"type": "integer", "minimum": 0}}
+          ]
+        },
+        "B512": {"type": "integer", "minimum": 0},
+        "calibration": {"type": "object"},
+        "verdict": {"type": "object"},
+        "repetitions_ns": {
+          "allOf": [
+            {"$ref": "#/$defs/unitMap"},
+            {"additionalProperties": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0}}}
+          ]
+        },
+        "unit_boundaries": {
+          "allOf": [
+            {"$ref": "#/$defs/unitMap"},
+            {"additionalProperties": {"$ref": "#/$defs/unitBoundary"}}
+          ]
+        }
+      }
+    },
+    "unitBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["warmup_count", "measured_count", "reduction", "scalar_materialization", "warmup_scalar", "measured_scalars", "io_rituals"],
+      "properties": {
+        "warmup_count": {"const": 1},
+        "measured_count": {"const": 3},
+        "reduction": {"const": "max"},
+        "scalar_materialization": {"const": true},
+        "warmup_scalar": {"type": "number"},
+        "measured_scalars": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "io_rituals": {"type": "array", "maxItems": 4, "items": {"type": "object"}}
+      }
+    },
+    "builtReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor", "candidate_commit", "ready_to_fire_event_id", "referee_event_id", "artifact_receipt_ids", "artifacts"],
+      "properties": {
+        "actor": {"type": "string", "minLength": 1},
+        "candidate_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "ready_to_fire_event_id": {"type": "string", "minLength": 1},
+        "referee_event_id": {"type": "string", "minLength": 1},
+        "artifact_receipt_ids": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rig", "schema", "requirements", "config", "adjudicator"],
+          "properties": {
+            "rig": {"type": "object"},
+            "schema": {"type": "object"},
+            "requirements": {"type": "object"},
+            "config": {"type": "object"},
+            "adjudicator": {"type": "object"}
+          }
+        },
+        "calibration": {"type": "object"}
+      }
+    },
     "tokens": {
       "type": "object",
       "additionalProperties": false,
@@ -117,29 +229,132 @@
         "composite": {"type": ["string", "null"]}
       }
     },
+    "passingGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P", "G0A", "GSETTLE", "GB", "G0B", "G1", "G2R", "G2N", "G3"],
+      "properties": {
+        "P": {"const": true},
+        "G0A": {"const": true},
+        "GSETTLE": {"const": true},
+        "GB": {"const": true},
+        "G0B": {"const": true},
+        "G1": {"const": true},
+        "G2R": {"const": true},
+        "G2N": {"const": true},
+        "G3": {"const": true}
+      }
+    },
+    "callIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["row", "mode", "gate", "model_seed", "candidate", "epoch", "checkpoint", "parent", "intervention", "split", "coordinate", "fd_coefficient", "nudge_sign", "call_ordinal"],
+      "properties": {
+        "row": {"enum": ["S00", "S01", "S02", "S03", "S10", "S11", "S12", "S20", "S21", "S22", "S30", "S31", "S32", "S33", "S40", "S41", "S42", "S43"]},
+        "mode": {"type": ["string", "null"], "enum": ["calibration", "verdict", null]},
+        "gate": {"type": ["string", "null"]},
+        "model_seed": {"type": ["integer", "null"]},
+        "candidate": {"oneOf": [{"type": "integer", "minimum": 0, "maximum": 11}, {"const": "j*"}, {"type": "null"}]},
+        "epoch": {"type": ["integer", "null"], "minimum": 0},
+        "checkpoint": {"type": ["string", "null"]},
+        "parent": {"type": ["string", "null"]},
+        "intervention": {"type": ["string", "null"]},
+        "split": {"type": ["string", "null"], "enum": ["TRAIN", "SELECT", "VERDICT", null]},
+        "coordinate": {"oneOf": [{"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": ["string", "integer"]}}, {"type": "null"}]},
+        "fd_coefficient": {"type": ["integer", "null"], "enum": [-2, -1, 1, 2, null]},
+        "nudge_sign": {"type": ["string", "null"], "enum": ["free", "+", "-", null]},
+        "call_ordinal": {"type": "integer", "minimum": 0, "maximum": 5125}
+      }
+    },
     "settleManifest": {
       "type": "object",
       "additionalProperties": false,
       "required": ["entries", "receipt"],
       "properties": {
-        "entries": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+        "entries": {"type": "array", "minItems": 5126, "maxItems": 5126, "items": {"$ref": "#/$defs/callIdentity"}},
         "receipt": {
           "type": "object",
+          "additionalProperties": false,
           "required": ["sha256", "calls", "by_row", "rows", "symbolic_binding"],
           "properties": {
             "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-            "calls": {"type": "integer", "minimum": 1},
-            "by_row": {"type": "object", "minProperties": 18},
-            "rows": {"type": "array", "minItems": 18, "maxItems": 18},
-            "symbolic_binding": {"type": "object"}
+            "calls": {"const": 5126},
+            "by_row": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["S00", "S01", "S02", "S03", "S10", "S11", "S12", "S20", "S21", "S22", "S30", "S31", "S32", "S33", "S40", "S41", "S42", "S43"],
+              "properties": {
+                "S00": {"const": 12}, "S01": {"const": 8}, "S02": {"const": 4}, "S03": {"const": 32},
+                "S10": {"const": 576}, "S11": {"const": 72}, "S12": {"const": 193}, "S20": {"const": 36},
+                "S21": {"const": 588}, "S22": {"const": 60}, "S30": {"const": 720}, "S31": {"const": 207},
+                "S32": {"const": 12}, "S33": {"const": 6}, "S40": {"const": 2400}, "S41": {"const": 140},
+                "S42": {"const": 40}, "S43": {"const": 20}
+              }
+            },
+            "rows": {
+              "type": "array", "minItems": 18, "maxItems": 18,
+              "prefixItems": [
+                {"const": "S00"}, {"const": "S01"}, {"const": "S02"}, {"const": "S03"},
+                {"const": "S10"}, {"const": "S11"}, {"const": "S12"}, {"const": "S20"},
+                {"const": "S21"}, {"const": "S22"}, {"const": "S30"}, {"const": "S31"},
+                {"const": "S32"}, {"const": "S33"}, {"const": "S40"}, {"const": "S41"},
+                {"const": "S42"}, {"const": "S43"}
+              ],
+              "items": false
+            },
+            "symbolic_binding": {
+              "const": {"symbol": "j*", "bound_after": "S11", "used_from": "S20"}
+            }
           }
         }
+      }
+    },
+    "callReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "intervention", "K", "depth", "nudge_lambda", "energy_shape", "energy_sha256", "energy_min", "energy_max", "endpoint_norm_shape", "endpoint_norm_sha256", "endpoint_summaries", "first_failure", "theta_sha256", "theta_start_sha256", "parameter_hashes", "batch_hashes"],
+      "properties": {
+        "identity": {"$ref": "#/$defs/callIdentity"},
+        "intervention": {"type": "string"},
+        "K": {"type": "number"},
+        "depth": {"type": "integer", "minimum": 0},
+        "nudge_lambda": {"type": "number"},
+        "energy_shape": {"type": "array", "items": {"type": "integer"}},
+        "energy_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "energy_min": {"type": "number"},
+        "energy_max": {"type": "number"},
+        "endpoint_norm_shape": {"type": "array", "items": {"type": "integer"}},
+        "endpoint_norm_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "endpoint_summaries": {"type": ["object", "null"]},
+        "first_failure": {"type": ["object", "null"]},
+        "theta_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "theta_start_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "parameter_hashes": {
+          "type": "object", "additionalProperties": false, "required": ["P", "J"],
+          "properties": {"P": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "J": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+        },
+        "batch_hashes": {
+          "type": "object", "additionalProperties": false,
+          "required": ["x", "noise", "layout", "label", "target", "pair_rank"],
+          "properties": {
+            "x": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "noise": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "layout": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "label": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "target": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "pair_rank": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "tape_shape": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "tape_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "raw_arrays": {"type": "object", "additionalProperties": {"$ref": "#/$defs/rawArray"}},
+        "bundle_bytes": {"type": "integer", "minimum": 0, "maximum": 16777216}
       }
     },
     "ledger": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["settle_manifest", "budget", "call_receipts", "raw_arrays"],
+      "required": ["settle_manifest", "manifest_cursor", "budget", "call_receipts", "raw_arrays"],
       "properties": {
         "settle_manifest": {"$ref": "#/$defs/settleManifest"},
         "manifest_cursor": {
@@ -152,7 +367,7 @@
           }
         },
         "budget": {"type": "object"},
-        "call_receipts": {"type": "array", "items": {"type": "object"}},
+        "call_receipts": {"type": "array", "items": {"$ref": "#/$defs/callReceipt"}},
         "raw_arrays": {"type": "array", "items": {"$ref": "#/$defs/rawArray"}}
       }
     },
@@ -204,12 +419,25 @@
         "finite_one_step_scope": {"const": true}
       }
     },
+    "invalidVerdictChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lifecycle", "source_clean_at_start", "calibration_pass_receipted", "manifest_prefix_preserved", "first_failure_preserved", "no_scientific_token"],
+      "properties": {
+        "lifecycle": {"const": true},
+        "source_clean_at_start": {"const": true},
+        "calibration_pass_receipted": {"const": true},
+        "manifest_prefix_preserved": {"const": true},
+        "first_failure_preserved": {"const": true},
+        "no_scientific_token": {"const": true}
+      }
+    },
     "smokePayload": {
       "type": "object",
       "additionalProperties": false,
       "required": ["tokens", "g0a", "dynamics_and_reverse", "baselines", "self_tests", "scope"],
       "properties": {
-        "tokens": {"$ref": "#/$defs/tokens"},
+        "tokens": {"const": {"ear": null, "separation": null, "mouth": null, "composite": null}},
         "g0a": {"type": "object", "minProperties": 1},
         "dynamics_and_reverse": {"type": "object", "minProperties": 1},
         "baselines": {"type": "object", "minProperties": 4},
@@ -232,10 +460,10 @@
       "additionalProperties": false,
       "required": ["tokens", "selection", "g0a", "gb", "g0b", "g1", "g2", "g3", "physical_calibration", "scope"],
       "properties": {
-        "tokens": {"$ref": "#/$defs/tokens"},
+        "tokens": {"const": {"ear": null, "separation": null, "mouth": null, "composite": null}},
         "selection": {"type": "object"},
         "g0a": {"type": ["object", "null"]},
-        "gb": {"type": ["object", "null"]},
+        "gb": {"oneOf": [{"$ref": "#/$defs/budgetReport"}, {"type": "null"}]},
         "g0b": {"type": ["object", "null"]},
         "g1": {"type": ["object", "null"]},
         "g2": {"type": ["object", "null"]},
@@ -253,7 +481,7 @@
         "tokens": {"$ref": "#/$defs/tokens"},
         "selection": {"type": "object", "minProperties": 3},
         "g0a": {"type": "object"},
-        "gb": {"type": "object"},
+        "gb": {"$ref": "#/$defs/budgetReport"},
         "g0b": {"type": "object"},
         "g1": {"type": "object"},
         "g2": {"type": "object"},
@@ -264,6 +492,38 @@
         "adjudication": {
           "type": "object",
           "required": ["tokens", "branch_predicates", "details", "estimands", "hypothesis_q", "sign_tests", "holm", "holm_trace"]
+        },
+        "scope": {"type": "string", "minLength": 1}
+      }
+    },
+    "invalidVerdictPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "selection", "g0a", "gb", "g0b", "g1", "g2", "g3", "physical_training", "physical_verdict", "baseline_verdict", "adjudication", "failure", "scope"],
+      "properties": {
+        "tokens": {
+          "const": {"ear": null, "separation": null, "mouth": null, "composite": null}
+        },
+        "selection": {"type": "object"},
+        "g0a": {"type": "object"},
+        "gb": {"$ref": "#/$defs/budgetReport"},
+        "g0b": {"type": "object"},
+        "g1": {"type": "object"},
+        "g2": {"type": "object"},
+        "g3": {"type": "object"},
+        "physical_training": {"type": "object"},
+        "physical_verdict": {"type": "object"},
+        "baseline_verdict": {"type": "object"},
+        "adjudication": {"type": "object"},
+        "failure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["token", "message", "receipt"],
+          "properties": {
+            "token": {"type": "string", "pattern": "^RIG-INVALID-"},
+            "message": {"type": "string", "minLength": 1},
+            "receipt": {"type": ["object", "null"]}
+          }
         },
         "scope": {"type": "string", "minLength": 1}
       }
@@ -293,8 +553,8 @@
       ],
       "properties": {
         "packet": {"const": "LM-SEMANTIC-EAR-MOUTH"},
-        "repo_commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
-        "dirty": {"type": "boolean"},
+        "repo_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "dirty": {"const": false},
         "command": {"type": "array", "items": {"type": "string"}, "minItems": 1},
         "started_at": {"type": "string", "format": "date-time"},
         "finished_at": {"type": "string", "format": "date-time"},
