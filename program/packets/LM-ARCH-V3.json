@@ -34,11 +34,11 @@
   ],
   "roles": {
     "orchestrator": "michael",
-    "scout": "codex-sol",
-    "author": "",
-    "referee": "",
-    "builder": "",
-    "built_rig_referee": "",
+    "scout": "codex-lm-arch-builder",
+    "author": "codex-lm-arch-author",
+    "referee": "fresh-lm-arch-v3-referee",
+    "builder": "codex-lm-arch-builder",
+    "built_rig_referee": "fresh-lm-arch-schema-referee",
     "executor": "foundationctl-render",
     "adjudicator": "foundationctl-check",
     "integrator": "codex-sol"
@@ -59,5 +59,5 @@
   "history": [
     {"stage": "scout", "at": "2026-07-11T08:46:45Z", "actor": "codex-sol", "reason": "Opened V3 after the V2 completeness claim was killed; V3 remains an unapproved coverage map until a new scoped referee cycle.", "legacy_import": true}
   ],
-  "next_action": "Finish OPS enforcement, persist the V2 FATAL, then assign a fresh V3 author/referee pair and review the typed map before proposal or freeze."
+  "next_action": "Repair the V3 FATAL at port level: close write/control and exogenous producer graphs, structure trainable contracts and latency, then mutation-test every map-completeness criterion before fresh re-referee."
 }
