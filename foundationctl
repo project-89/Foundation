@@ -47,6 +47,80 @@ ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40,64}$")
 
+ARCHITECTURE_FIELDS = (
+    "schema_version", "id", "title", "version", "map_status", "scientific_scope",
+    "north_star", "global_invariants", "clocks", "organs", "interfaces",
+    "critical_path", "capability_paths", "ablation_profiles", "actuation_policy",
+    "claim_coverage", "coverage_frontier", "exogenous_channels", "thesis_boundaries",
+)
+REQUIRED_ARCH_ORGAN_IDS = {
+    "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION", "SEPARATION",
+    "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE", "HOMEOSTAT", "THOUGHT",
+    "AGENCY", "LANGUAGE", "PI", "ANALOG",
+}
+REQUIRED_ARCH_GAP_IDS = {
+    "GAP-LEARNING-RUNTIME", "GAP-STABILITY-PLASTICITY",
+    "GAP-GROUNDED-WORLD-ACTION-LOOP", "GAP-VALUE-MODULATOR",
+    "GAP-WORKING-CONTEXT", "GAP-AMPLITUDE-DRIVEN-BODY",
+    "GAP-COHERENCE-CAUSAL-ADVANTAGE", "GAP-THERMODYNAMIC-ACCOUNTING",
+    "GAP-SCALE-SUBSTRATE-TRANSFER", "GAP-RESOURCE-SCALING",
+}
+REQUIRED_ARCH_THESIS_IDS = {
+    "THESIS-COHERENCE", "THESIS-NEGENTROPY", "THESIS-SCALE",
+    "THESIS-TRANSFORMER", "THESIS-RESOURCE", "THESIS-MULTIPHASE",
+}
+REQUIRED_ARCH_EXOGENOUS_IDS = {
+    "EX-TEACHER", "EX-NUDGE", "EX-GOAL", "EX-OUTCOME", "EX-WORK",
+    "EX-ARCHIVE-DATA",
+}
+REQUIRED_ARCH_PATH_NODES = {
+    "PATH-MINIMAL-ADAPTIVE": {
+        "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
+        "SEPARATION", "MOUTH", "TEMPORAL",
+    },
+    "PATH-CONTINUAL-LANGUAGE": {
+        "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
+        "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "HOMEOSTAT",
+        "LANGUAGE",
+    },
+    "PATH-AUTONOMOUS-MIND": {
+        "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
+        "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE",
+        "HOMEOSTAT", "THOUGHT", "AGENCY",
+    },
+    "PATH-PI-PRODUCT": {
+        "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
+        "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "HOMEOSTAT",
+        "LANGUAGE", "PI",
+    },
+    "PATH-ANALOG": {"BODY", "LEARNING", "EAR", "MOUTH", "ANALOG"},
+}
+REQUIRED_ARCH_PATH_PROFILES = {
+    "PATH-MINIMAL-ADAPTIVE": ("PROFILE-MINIMAL-ADAPTIVE", "optional", "none"),
+    "PATH-CONTINUAL-LANGUAGE": ("PROFILE-CONTINUAL-LANGUAGE", "required", "none"),
+    "PATH-AUTONOMOUS-MIND": (
+        "PROFILE-AUTONOMOUS-NONLINGUISTIC", "removable", "ABLATION-LANGUAGE-REMOVABLE",
+    ),
+    "PATH-PI-PRODUCT": ("PROFILE-PI-PRODUCT", "required", "none"),
+    "PATH-ANALOG": ("PROFILE-ANALOG", "excluded", "none"),
+}
+REQUIRED_RUNTIME_INTERFACES = {
+    "IF-EAR-BODY": ("EAR", "phase_drive", "BODY", "sensory_drive"),
+    "IF-LEARNING-BODY": ("LEARNING", "parameter_delta", "BODY", "parameter_update"),
+    "IF-TEMPORAL-LEARNING": ("TEMPORAL", "credit_signal", "LEARNING", "temporal_credit"),
+    "IF-TEMPORAL-ARCHIVE": ("TEMPORAL", "consolidation", "ARCHIVE", "consolidation"),
+    "IF-ARCHIVE-EAR": ("ARCHIVE", "replay_drive", "EAR", "archive_replay"),
+    "IF-AGENCY-EAR": ("AGENCY", "decision_gate", "EAR", "agency_gate"),
+    "IF-AGENCY-THOUGHT": ("AGENCY", "decision_gate", "THOUGHT", "agency_gate"),
+    "IF-AGENCY-ARCHIVE": ("AGENCY", "archive_selection", "ARCHIVE", "agency_write_gate"),
+    "IF-AGENCY-LEARNING": ("AGENCY", "decision_gate", "LEARNING", "agency_gate"),
+    "IF-AGENCY-MOUTH": ("AGENCY", "decision_gate", "MOUTH", "agency_gate"),
+    "IF-THOUGHT-AGENCY-UNCERTAINTY": ("THOUGHT", "uncertainty", "AGENCY", "uncertainty"),
+    "IF-N2-WIRE": ("N2", "target_distribution", "WIRE", "predictive_target"),
+    "IF-WIRE-BODY": ("WIRE", "directed_force", "BODY", "directed_force"),
+    "IF-MOUTH-WORLD": ("MOUTH", "action", "WORLD", "action"),
+}
+
 
 class ProgramError(RuntimeError):
     pass
@@ -402,6 +476,582 @@ def repo_path_status(path_text: str, repo: str) -> tuple[bool, str]:
     except ValueError:
         return False, f"escapes Foundation root: {path_text}"
     return path.exists(), str(path)
+
+
+def architecture_latency_errors(
+    latency: Any,
+    *,
+    label: str,
+    producer_clock: Any,
+    consumer_clock: Any,
+    clock_orders: dict[str, int],
+    feedback: bool,
+) -> list[str]:
+    """Validate bounded tick/epoch semantics instead of accepting clock labels alone."""
+    errors: list[str] = []
+    if not isinstance(latency, dict):
+        return [f"{label}: latency is not an object"]
+    minimum = latency.get("min_ticks")
+    maximum = latency.get("max_ticks")
+    delivery = latency.get("delivery")
+    if not isinstance(minimum, int) or not isinstance(maximum, int):
+        errors.append(f"{label}: latency tick bounds must be integers")
+    elif minimum < 0 or maximum < minimum:
+        errors.append(f"{label}: latency bounds must satisfy 0 <= min_ticks <= max_ticks")
+    if latency.get("basis_clock") != producer_clock:
+        errors.append(f"{label}: latency basis_clock must equal producer_clock")
+    if delivery == "next_epoch" and isinstance(minimum, int) and minimum < 1:
+        errors.append(f"{label}: next_epoch delivery requires min_ticks >= 1")
+    if feedback and delivery != "next_epoch":
+        errors.append(f"{label}: feedback must use next_epoch delivery")
+    producer_order = clock_orders.get(producer_clock)
+    consumer_order = clock_orders.get(consumer_clock)
+    if (
+        producer_order is not None
+        and consumer_order is not None
+        and producer_order > consumer_order
+        and delivery != "next_epoch"
+    ):
+        errors.append(f"{label}: later-to-earlier clock delivery must cross an epoch")
+    return errors
+
+
+def architecture_validation_errors(
+    architecture: dict[str, Any],
+    claims: dict[str, dict[str, Any]],
+    packets: dict[str, dict[str, Any]],
+    arch_schema: dict[str, Any],
+) -> list[str]:
+    """Fail-closed validation of the synthesis map's declared runtime contracts.
+
+    Passing this function means the map is internally closed and auditable. It
+    deliberately does not promote any scientific mechanism or thesis.
+    """
+    errors: list[str] = []
+    arch_label = str(ARCH_PATH.relative_to(ROOT))
+    errors.extend(require_fields(architecture, ARCHITECTURE_FIELDS, arch_label))
+    errors.extend(schema_errors(architecture, arch_schema, arch_label))
+    if set(arch_schema.get("required", [])) != set(ARCHITECTURE_FIELDS):
+        errors.append("architecture.schema.json required fields drift from foundationctl validator")
+    if architecture.get("id") != "LM-ARCH-V3":
+        errors.append("architecture map must retain the exact LM-ARCH-V3 identity")
+    if architecture.get("map_status") != "synthesis_only":
+        errors.append("architecture map must remain explicitly synthesis_only")
+
+    clock_ids: set[str] = set()
+    clock_orders: dict[str, int] = {}
+    order_ids: set[int] = set()
+    for clock in architecture.get("clocks", []):
+        label = f"{arch_label} clock"
+        errors.extend(require_fields(clock, ("id", "name", "order"), label))
+        clock_id = clock.get("id")
+        if clock_id in clock_ids:
+            errors.append(f"duplicate architecture clock id {clock_id}")
+        if isinstance(clock_id, str):
+            clock_ids.add(clock_id)
+        order = clock.get("order")
+        if order in order_ids:
+            errors.append(f"duplicate architecture clock order {order}")
+        if isinstance(clock_id, str) and isinstance(order, int):
+            clock_orders[clock_id] = order
+            order_ids.add(order)
+
+    organ_ids: set[str] = set()
+    organs: dict[str, dict[str, Any]] = {}
+    claim_to_organ: dict[str, str] = {}
+    organ_edges: dict[str, list[str]] = {}
+    input_ports: dict[tuple[str, str], dict[str, Any]] = {}
+    output_ports: dict[tuple[str, str], dict[str, Any]] = {}
+    parameter_ids: set[str] = set()
+    parameter_applications: list[tuple[str, str, str]] = []
+    for organ in architecture.get("organs", []):
+        label = f"{arch_label} organ"
+        errors.extend(require_fields(
+            organ,
+            (
+                "id", "name", "node_kind", "claim_id", "state", "assumptions",
+                "depends_on", "input_ports", "output_ports", "trainable_parameters",
+                "frozen_or_external", "clock", "experiment_ladder",
+            ),
+            label,
+        ))
+        organ_id = organ.get("id")
+        if organ_id in organ_ids:
+            errors.append(f"duplicate architecture organ id '{organ_id}'")
+        if not isinstance(organ_id, str):
+            continue
+        organ_ids.add(organ_id)
+        organs[organ_id] = organ
+        claim_id = organ.get("claim_id")
+        if claim_id not in claims:
+            errors.append(f"architecture organ {organ_id}: unknown claim {claim_id}")
+        elif claim_id in claim_to_organ:
+            errors.append(f"architecture claim {claim_id} is carried by multiple organs")
+        else:
+            claim_to_organ[claim_id] = organ_id
+        deps = organ.get("depends_on", [])
+        organ_edges[organ_id] = deps if isinstance(deps, list) else []
+        organ_clocks = set(organ.get("clock", []))
+        unknown_clocks = sorted(organ_clocks - clock_ids)
+        if unknown_clocks:
+            errors.append(f"architecture organ {organ_id}: unknown clocks {unknown_clocks}")
+        local_port_ids: set[str] = set()
+        for direction, ports, index in (
+            ("input", organ.get("input_ports", []), input_ports),
+            ("output", organ.get("output_ports", []), output_ports),
+        ):
+            seen: set[str] = set()
+            for port in ports if isinstance(ports, list) else []:
+                port_id = port.get("id") if isinstance(port, dict) else None
+                if not isinstance(port_id, str):
+                    continue
+                if port_id in seen:
+                    errors.append(f"architecture organ {organ_id}: duplicate {direction} port {port_id}")
+                seen.add(port_id)
+                local_port_ids.add(port_id)
+                index[(organ_id, port_id)] = port
+                port_clocks = set(port.get("clocks", []))
+                if not port_clocks:
+                    errors.append(f"architecture organ {organ_id}.{port_id}: port has no clock")
+                missing_clocks = sorted(port_clocks - organ_clocks)
+                if missing_clocks:
+                    errors.append(
+                        f"architecture organ {organ_id}.{port_id}: port clocks absent from organ {missing_clocks}"
+                    )
+        for parameter in organ.get("trainable_parameters", []):
+            if not isinstance(parameter, dict):
+                continue
+            parameter_id = parameter.get("id")
+            if parameter_id in parameter_ids:
+                errors.append(f"duplicate architecture parameter id {parameter_id}")
+            if isinstance(parameter_id, str):
+                parameter_ids.add(parameter_id)
+            if parameter.get("owner") != organ_id:
+                errors.append(f"architecture parameter {parameter_id}: owner must be {organ_id}")
+            local_info = set(parameter.get("local_information_ports", []))
+            unknown_info = sorted(local_info - local_port_ids)
+            if unknown_info:
+                errors.append(
+                    f"architecture parameter {parameter_id}: unknown local information ports {unknown_info}"
+                )
+            application_port = parameter.get("application_port")
+            if (organ_id, application_port) not in input_ports:
+                errors.append(
+                    f"architecture parameter {parameter_id}: application_port is not an input of {organ_id}"
+                )
+            if parameter.get("clock") not in organ_clocks:
+                errors.append(f"architecture parameter {parameter_id}: update clock absent from owner")
+            law = parameter.get("update_law", {})
+            if isinstance(law, dict) and law.get("status") != parameter.get("status"):
+                errors.append(f"architecture parameter {parameter_id}: update-law status drift")
+            if isinstance(law, dict) and law.get("application") == "external_delta":
+                parameter_applications.append((organ_id, str(application_port), str(parameter_id)))
+
+    if organ_ids != REQUIRED_ARCH_ORGAN_IDS:
+        errors.append(
+            "architecture organ IDs drift: "
+            f"missing={sorted(REQUIRED_ARCH_ORGAN_IDS - organ_ids)} "
+            f"extra={sorted(organ_ids - REQUIRED_ARCH_ORGAN_IDS)}"
+        )
+    for organ_id, deps in organ_edges.items():
+        for dep in deps:
+            if dep not in organ_ids:
+                errors.append(f"architecture organ {organ_id}: unknown dependency {dep}")
+    errors.extend(detect_cycle(organ_edges, "architecture"))
+
+    organ_claims = set(claim_to_organ)
+    for organ in architecture.get("organs", []):
+        claim = claims.get(organ.get("claim_id"), {})
+        mapped_claim_deps = [
+            claim_to_organ[claim_dep]
+            for claim_dep in claim.get("depends_on", [])
+            if claim_dep in organ_claims
+        ]
+        missing = sorted(set(mapped_claim_deps) - set(organ.get("depends_on", [])))
+        if missing:
+            errors.append(
+                f"architecture organ {organ.get('id')}: omits organ-carried claim dependencies {missing}"
+            )
+
+    interface_ids: set[str] = set()
+    interfaces: dict[str, dict[str, Any]] = {}
+    interface_pairs: set[tuple[str, str]] = set()
+    producers: dict[tuple[str, str], list[str]] = {}
+    for interface in architecture.get("interfaces", []):
+        label = f"{arch_label} interface"
+        errors.extend(require_fields(
+            interface,
+            (
+                "id", "from", "from_port", "to", "to_port", "payload",
+                "producer_clock", "consumer_clock", "latency", "phase_semantics",
+                "preconditions", "integration_gate", "feedback",
+            ),
+            label,
+        ))
+        interface_id = interface.get("id")
+        if interface_id in interface_ids:
+            errors.append(f"duplicate architecture interface id {interface_id}")
+        if isinstance(interface_id, str):
+            interface_ids.add(interface_id)
+            interfaces[interface_id] = interface
+        source, target = interface.get("from"), interface.get("to")
+        source_port, target_port = interface.get("from_port"), interface.get("to_port")
+        if source not in organ_ids or target not in organ_ids:
+            errors.append(f"architecture interface {interface_id}: unknown endpoint {source}->{target}")
+            continue
+        interface_pairs.add((source, target))
+        source_contract = output_ports.get((source, source_port))
+        target_contract = input_ports.get((target, target_port))
+        if source_contract is None:
+            errors.append(f"architecture interface {interface_id}: unknown output port {source}.{source_port}")
+        if target_contract is None:
+            errors.append(f"architecture interface {interface_id}: unknown input port {target}.{target_port}")
+        payload = interface.get("payload", {})
+        for contract_name, contract in (("source", source_contract), ("target", target_contract)):
+            if contract is not None:
+                for key in ("representation", "units", "gauge"):
+                    if payload.get(key) != contract.get(key):
+                        errors.append(
+                            f"architecture interface {interface_id}: payload {key} mismatches {contract_name} port"
+                        )
+        producer_clock = interface.get("producer_clock")
+        consumer_clock = interface.get("consumer_clock")
+        if producer_clock not in clock_ids or consumer_clock not in clock_ids:
+            errors.append(f"architecture interface {interface_id}: unknown clock")
+        if source_contract is not None and producer_clock not in source_contract.get("clocks", []):
+            errors.append(f"architecture interface {interface_id}: producer clock absent from source port")
+        if target_contract is not None and consumer_clock not in target_contract.get("clocks", []):
+            errors.append(f"architecture interface {interface_id}: consumer clock absent from target port")
+        errors.extend(architecture_latency_errors(
+            interface.get("latency"),
+            label=f"architecture interface {interface_id}",
+            producer_clock=producer_clock,
+            consumer_clock=consumer_clock,
+            clock_orders=clock_orders,
+            feedback=bool(interface.get("feedback")),
+        ))
+        if not interface.get("feedback") and source not in organ_edges.get(target, []):
+            errors.append(
+                f"architecture interface {interface_id}: forward source {source} is not a dependency of {target}"
+            )
+        producers.setdefault((target, str(target_port)), []).append(str(interface_id))
+
+    for required_id, endpoint in REQUIRED_RUNTIME_INTERFACES.items():
+        interface = interfaces.get(required_id)
+        if interface is None:
+            errors.append(f"architecture missing required runtime interface {required_id}")
+            continue
+        observed = (
+            interface.get("from"), interface.get("from_port"),
+            interface.get("to"), interface.get("to_port"),
+        )
+        if observed != endpoint:
+            errors.append(
+                f"architecture runtime interface {required_id} endpoint drift: {observed} != {endpoint}"
+            )
+    for organ_id, deps in organ_edges.items():
+        for dep in deps:
+            if (dep, organ_id) not in interface_pairs:
+                errors.append(
+                    f"architecture organ {organ_id}: dependency {dep} has no declared interface"
+                )
+
+    exogenous_ids: set[str] = set()
+    for channel in architecture.get("exogenous_channels", []):
+        channel_id = channel.get("id")
+        if channel_id in exogenous_ids:
+            errors.append(f"duplicate exogenous channel id {channel_id}")
+        if isinstance(channel_id, str):
+            exogenous_ids.add(channel_id)
+        producer_clock = channel.get("producer_clock")
+        if producer_clock not in clock_ids:
+            errors.append(f"exogenous channel {channel_id}: unknown producer clock {producer_clock}")
+        payload = channel.get("payload", {})
+        source = channel.get("source", {})
+        if isinstance(source, dict) and source.get("kind") == "organ_port":
+            source_contract = output_ports.get((source.get("organ"), source.get("port")))
+            if source_contract is None:
+                errors.append(
+                    f"exogenous channel {channel_id}: unknown organ source port {source.get('organ')}.{source.get('port')}"
+                )
+            else:
+                for key in ("representation", "units", "gauge"):
+                    if payload.get(key) != source_contract.get(key):
+                        errors.append(f"exogenous channel {channel_id}: source payload {key} mismatch")
+                if producer_clock not in source_contract.get("clocks", []):
+                    errors.append(f"exogenous channel {channel_id}: producer clock absent from source port")
+        elif isinstance(source, dict) and source.get("kind") == "external_process":
+            if not source.get("id"):
+                errors.append(f"exogenous channel {channel_id}: external source lacks id")
+        target_refs: set[tuple[str, str]] = set()
+        for target in channel.get("targets", []):
+            if not isinstance(target, dict):
+                continue
+            target_ref = (target.get("organ"), target.get("port"))
+            if target_ref in target_refs:
+                errors.append(f"exogenous channel {channel_id}: duplicate target {target_ref}")
+            target_refs.add(target_ref)
+            target_contract = input_ports.get(target_ref)
+            if target_contract is None:
+                errors.append(
+                    f"exogenous channel {channel_id}: unknown target port {target_ref[0]}.{target_ref[1]}"
+                )
+                continue
+            for key in ("representation", "units", "gauge"):
+                if payload.get(key) != target_contract.get(key):
+                    errors.append(f"exogenous channel {channel_id}: target payload {key} mismatch at {target_ref}")
+            consumer_clock = target.get("consumer_clock")
+            if consumer_clock not in target_contract.get("clocks", []):
+                errors.append(f"exogenous channel {channel_id}: consumer clock absent from target port")
+            errors.extend(architecture_latency_errors(
+                target.get("latency"),
+                label=f"exogenous channel {channel_id} target {target_ref[0]}.{target_ref[1]}",
+                producer_clock=producer_clock,
+                consumer_clock=consumer_clock,
+                clock_orders=clock_orders,
+                feedback=False,
+            ))
+            producers.setdefault((str(target_ref[0]), str(target_ref[1])), []).append(str(channel_id))
+    if exogenous_ids != REQUIRED_ARCH_EXOGENOUS_IDS:
+        errors.append(
+            "architecture exogenous IDs drift: "
+            f"missing={sorted(REQUIRED_ARCH_EXOGENOUS_IDS - exogenous_ids)} "
+            f"extra={sorted(exogenous_ids - REQUIRED_ARCH_EXOGENOUS_IDS)}"
+        )
+
+    for (organ_id, port_id), port in input_ports.items():
+        port_producers = producers.get((organ_id, port_id), [])
+        if port.get("required") and not port_producers:
+            errors.append(f"architecture required input port {organ_id}.{port_id} has no producer")
+        if port.get("arbitration") == "single_producer" and len(port_producers) > 1:
+            errors.append(
+                f"architecture input port {organ_id}.{port_id} has multiple producers {sorted(port_producers)}"
+            )
+    for organ_id, application_port, parameter_id in parameter_applications:
+        incoming = [
+            interface
+            for interface in interfaces.values()
+            if interface.get("to") == organ_id
+            and interface.get("to_port") == application_port
+            and interface.get("from") == "LEARNING"
+            and interface.get("from_port") == "parameter_delta"
+        ]
+        if len(incoming) != 1:
+            errors.append(
+                f"architecture parameter {parameter_id}: external delta must have exactly one LEARNING.parameter_delta application interface"
+            )
+
+    actuation = architecture.get("actuation_policy", {})
+    world_port = actuation.get("world_input_port")
+    world_writers = [
+        interface.get("id")
+        for interface in architecture.get("interfaces", [])
+        if interface.get("to") == "WORLD" and interface.get("to_port") == world_port
+    ]
+    if world_writers != [actuation.get("world_interface")]:
+        errors.append(
+            f"architecture actuation route must have exactly one world writer; found {world_writers}"
+        )
+    gate = interfaces.get(actuation.get("gate_interface"), {})
+    if (
+        gate.get("from") != actuation.get("decision_owner")
+        or gate.get("to") != actuation.get("actuator_owner")
+    ):
+        errors.append("architecture actuation gate does not bind decision owner to actuator owner")
+    world_interface = interfaces.get(actuation.get("world_interface"), {})
+    if (
+        world_interface.get("from") != actuation.get("actuator_owner")
+        or world_interface.get("to") != "WORLD"
+        or world_interface.get("to_port") != world_port
+    ):
+        errors.append("architecture world interface does not match the declared actuator route")
+
+    critical_path = architecture.get("critical_path", [])
+    if len(critical_path) != len(set(critical_path)):
+        errors.append("architecture critical_path contains duplicates")
+    for index, organ_id in enumerate(critical_path):
+        if organ_id not in organ_ids:
+            errors.append(f"architecture critical_path has unknown organ {organ_id}")
+            continue
+        earlier = set(critical_path[:index])
+        missing = sorted(set(organ_edges.get(organ_id, [])) - earlier)
+        if missing:
+            errors.append(f"architecture critical_path is not dependency-closed at {organ_id}: {missing}")
+
+    path_ids: set[str] = set()
+    path_records: dict[str, dict[str, Any]] = {}
+    profile_ids: set[str] = set()
+    for capability in architecture.get("capability_paths", []):
+        path_id = capability.get("id")
+        if path_id in path_ids:
+            errors.append(f"duplicate capability path {path_id}")
+        if isinstance(path_id, str):
+            path_ids.add(path_id)
+            path_records[path_id] = capability
+        profile_id = capability.get("profile_id")
+        if profile_id in profile_ids:
+            errors.append(f"duplicate capability profile {profile_id}")
+        if isinstance(profile_id, str):
+            profile_ids.add(profile_id)
+        nodes = capability.get("nodes", [])
+        seen: set[str] = set()
+        for node in nodes:
+            if node not in organ_ids:
+                errors.append(f"capability path {path_id}: unknown organ {node}")
+            missing = sorted(set(organ_edges.get(node, [])) - seen)
+            if missing:
+                errors.append(f"capability path {path_id} not dependency-closed at {node}: {missing}")
+            seen.add(node)
+        required_nodes = REQUIRED_ARCH_PATH_NODES.get(path_id)
+        if required_nodes is not None and set(nodes) != required_nodes:
+            errors.append(
+                f"capability path {path_id}: required node profile drift "
+                f"missing={sorted(required_nodes - set(nodes))} extra={sorted(set(nodes) - required_nodes)}"
+            )
+        expected_profile = REQUIRED_ARCH_PATH_PROFILES.get(path_id)
+        observed_profile = (
+            capability.get("profile_id"), capability.get("language_requirement"),
+            capability.get("ablation_profile"),
+        )
+        if expected_profile is not None and observed_profile != expected_profile:
+            errors.append(
+                f"capability path {path_id}: required capability profile drift "
+                f"{observed_profile} != {expected_profile}"
+            )
+    if path_ids != set(REQUIRED_ARCH_PATH_NODES):
+        errors.append(
+            "architecture capability path IDs drift: "
+            f"missing={sorted(set(REQUIRED_ARCH_PATH_NODES) - path_ids)} "
+            f"extra={sorted(path_ids - set(REQUIRED_ARCH_PATH_NODES))}"
+        )
+
+    ablations = architecture.get("ablation_profiles", [])
+    ablation_ids = {item.get("id") for item in ablations if isinstance(item, dict)}
+    if ablation_ids != {"ABLATION-LANGUAGE-REMOVABLE"}:
+        errors.append(f"architecture language ablation IDs drift: {sorted(str(x) for x in ablation_ids)}")
+    for ablation in ablations:
+        if not isinstance(ablation, dict):
+            continue
+        for node in ablation.get("disabled_nodes", []):
+            if node not in organ_ids:
+                errors.append(f"architecture ablation {ablation.get('id')}: unknown node {node}")
+        for port_ref in ablation.get("disabled_ports", []):
+            parts = port_ref.split(".", 1) if isinstance(port_ref, str) else []
+            if len(parts) != 2 or (
+                (parts[0], parts[1]) not in input_ports and (parts[0], parts[1]) not in output_ports
+            ):
+                errors.append(f"architecture ablation {ablation.get('id')}: unknown port {port_ref}")
+        unknown_exogenous = sorted(set(ablation.get("disabled_exogenous", [])) - exogenous_ids)
+        if unknown_exogenous:
+            errors.append(
+                f"architecture ablation {ablation.get('id')}: unknown exogenous channels {unknown_exogenous}"
+            )
+        preserved = path_records.get(ablation.get("preserved_path"))
+        if preserved is None:
+            errors.append(f"architecture ablation {ablation.get('id')}: unknown preserved path")
+        else:
+            if preserved.get("language_requirement") != "removable":
+                errors.append(f"architecture ablation {ablation.get('id')}: preserved path is not removable")
+            disabled_nodes = set(ablation.get("disabled_nodes", []))
+            if disabled_nodes & set(preserved.get("nodes", [])):
+                errors.append(f"architecture ablation {ablation.get('id')}: disables a preserved-path node")
+            missing_capabilities = sorted(
+                set(ablation.get("required_capabilities", []))
+                - set(preserved.get("required_capabilities", []))
+            )
+            if missing_capabilities:
+                errors.append(
+                    f"architecture ablation {ablation.get('id')}: capabilities absent from preserved profile {missing_capabilities}"
+                )
+
+    gap_ids: set[str] = set()
+    for gap in architecture.get("coverage_frontier", []):
+        gap_id = gap.get("id")
+        if gap_id in gap_ids:
+            errors.append(f"duplicate coverage frontier id {gap_id}")
+        if isinstance(gap_id, str):
+            gap_ids.add(gap_id)
+        if gap.get("claim_id") is not None and gap.get("claim_id") not in claims:
+            errors.append(f"coverage frontier {gap_id}: unknown claim {gap.get('claim_id')}")
+        unknown_blocks = sorted(set(gap.get("blocks", [])) - organ_ids)
+        if unknown_blocks:
+            errors.append(f"coverage frontier {gap_id}: unknown blocked organs {unknown_blocks}")
+    if gap_ids != REQUIRED_ARCH_GAP_IDS:
+        errors.append(
+            "architecture coverage gap IDs drift: "
+            f"missing={sorted(REQUIRED_ARCH_GAP_IDS - gap_ids)} "
+            f"extra={sorted(gap_ids - REQUIRED_ARCH_GAP_IDS)}"
+        )
+
+    ladder_ids: set[str] = set()
+    closed_evidence = {
+        "complete": {"machine_checked", "empirical_result"},
+        "void": {"void_receipt"},
+        "referee_blocked": {"referee_report"},
+    }
+    for organ in architecture.get("organs", []):
+        for step in organ.get("experiment_ladder", []):
+            step_id = step.get("id")
+            if step_id in ladder_ids:
+                errors.append(f"duplicate experiment ladder id {step_id}")
+            if isinstance(step_id, str):
+                ladder_ids.add(step_id)
+            packet_id = step.get("packet_id")
+            if packet_id is not None and packet_id not in packets:
+                errors.append(f"experiment ladder {step_id}: unknown packet {packet_id}")
+            status = step.get("status")
+            evidence_class = step.get("evidence_class")
+            artifacts = step.get("artifacts", [])
+            if status == "open" and evidence_class != "synthesis_only":
+                errors.append(f"experiment ladder {step_id}: open rung must be synthesis_only")
+            if status in closed_evidence:
+                if evidence_class not in closed_evidence[status]:
+                    errors.append(
+                        f"experiment ladder {step_id}: {status} rung has incompatible evidence class {evidence_class}"
+                    )
+                if not artifacts:
+                    errors.append(f"experiment ladder {step_id}: terminal rung lacks artifact receipt")
+            for artifact in artifacts:
+                present, resolved = repo_path_status(artifact, "foundation")
+                if not present:
+                    errors.append(f"experiment ladder {step_id}: missing artifact {resolved}")
+
+    thesis_ids: set[str] = set()
+    thesis_claims: set[str] = set()
+    for boundary in architecture.get("thesis_boundaries", []):
+        boundary_id = boundary.get("id")
+        if boundary_id in thesis_ids:
+            errors.append(f"duplicate thesis boundary id {boundary_id}")
+        if isinstance(boundary_id, str):
+            thesis_ids.add(boundary_id)
+        claim_id = boundary.get("claim_id")
+        if claim_id not in claims:
+            errors.append(f"thesis boundary {boundary_id}: unknown claim {claim_id}")
+        elif isinstance(claim_id, str):
+            thesis_claims.add(claim_id)
+    if thesis_ids != REQUIRED_ARCH_THESIS_IDS:
+        errors.append(
+            "architecture thesis IDs drift: "
+            f"missing={sorted(REQUIRED_ARCH_THESIS_IDS - thesis_ids)} "
+            f"extra={sorted(thesis_ids - REQUIRED_ARCH_THESIS_IDS)}"
+        )
+
+    coverage = architecture.get("claim_coverage", {})
+    if set(coverage.get("organ_carried", [])) != organ_claims:
+        errors.append("architecture claim_coverage.organ_carried drifts from organ claims")
+    crosscutting = thesis_claims - organ_claims
+    if set(coverage.get("crosscutting", [])) != crosscutting:
+        errors.append("architecture claim_coverage.crosscutting drifts from non-organ thesis claims")
+    architecture_packet = packets.get(architecture.get("id"), {})
+    packet_claims = set(architecture_packet.get("claim_ids", []))
+    expected_packet_claims = organ_claims | thesis_claims
+    if packet_claims != expected_packet_claims:
+        errors.append(
+            "LM-ARCH-V3 packet/architecture claim parity failed: "
+            f"missing={sorted(expected_packet_claims - packet_claims)} "
+            f"extra={sorted(packet_claims - expected_packet_claims)}"
+        )
+    return sorted(set(errors))
 
 
 def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[str, Any]]:
@@ -939,191 +1589,8 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
         errors.append(f"transition events are not referenced by packet history {orphan_transitions}")
 
     architecture = read_json(ARCH_PATH)
-    architecture_fields = (
-        "schema_version", "id", "title", "version", "north_star", "global_invariants",
-        "clocks", "organs", "interfaces", "critical_path", "capability_paths",
-        "coverage_frontier", "exogenous_channels", "thesis_boundaries",
-    )
-    errors.extend(require_fields(architecture, architecture_fields, str(ARCH_PATH.relative_to(ROOT))))
     arch_schema = read_json(ARCH_SCHEMA_PATH)
-    errors.extend(schema_errors(architecture, arch_schema, str(ARCH_PATH.relative_to(ROOT))))
-    if set(arch_schema.get("required", [])) != set(architecture_fields):
-        errors.append("architecture.schema.json required fields drift from foundationctl validator")
-    clock_ids: set[str] = set()
-    clock_orders: set[int] = set()
-    for clock in architecture.get("clocks", []):
-        label = f"{ARCH_PATH.relative_to(ROOT)} clock"
-        errors.extend(require_fields(clock, ("id", "name", "order"), label))
-        clock_id = clock.get("id")
-        if clock_id in clock_ids:
-            errors.append(f"duplicate architecture clock id {clock_id}")
-        clock_ids.add(clock_id)
-        order = clock.get("order")
-        if order in clock_orders:
-            errors.append(f"duplicate architecture clock order {order}")
-        if isinstance(order, int):
-            clock_orders.add(order)
-    organ_ids: set[str] = set()
-    claim_to_organ: dict[str, str] = {}
-    organ_edges: dict[str, list[str]] = {}
-    for organ in architecture.get("organs", []):
-        label = f"{ARCH_PATH.relative_to(ROOT)} organ"
-        errors.extend(require_fields(
-            organ,
-            (
-                "id", "name", "node_kind", "claim_id", "state", "assumptions",
-                "depends_on", "inputs", "outputs", "trainable", "frozen_or_external",
-                "clock", "experiment_ladder",
-            ),
-            label,
-        ))
-        organ_id = organ.get("id")
-        if organ_id in organ_ids:
-            errors.append(f"duplicate architecture organ id '{organ_id}'")
-        organ_ids.add(organ_id)
-        claim_id = organ.get("claim_id")
-        if claim_id not in claims:
-            errors.append(f"architecture organ {organ_id}: unknown claim {organ.get('claim_id')}")
-        elif claim_id in claim_to_organ:
-            errors.append(f"architecture claim {claim_id} is carried by multiple organs")
-        else:
-            claim_to_organ[claim_id] = organ_id
-        organ_edges[organ_id] = organ.get("depends_on", [])
-        for clock in organ.get("clock", []):
-            if clock not in clock_ids:
-                errors.append(f"architecture organ {organ_id}: unknown clock {clock}")
-    for organ_id, deps in organ_edges.items():
-        for dep in deps:
-            if dep not in organ_ids:
-                errors.append(f"architecture organ {organ_id}: unknown dependency {dep}")
-    errors.extend(detect_cycle(organ_edges, "architecture"))
-
-    for organ in architecture.get("organs", []):
-        claim = claims.get(organ.get("claim_id"), {})
-        mapped_claim_deps = []
-        for claim_dep in claim.get("depends_on", []):
-            mapped = claim_to_organ.get(claim_dep)
-            if not mapped:
-                errors.append(
-                    f"architecture organ {organ.get('id')}: claim dependency {claim_dep} has no organ carrier"
-                )
-            else:
-                mapped_claim_deps.append(mapped)
-        missing = sorted(set(mapped_claim_deps) - set(organ.get("depends_on", [])))
-        if missing:
-            errors.append(
-                f"architecture organ {organ.get('id')}: omits linked-claim dependencies {missing}"
-            )
-
-    interface_ids: set[str] = set()
-    incoming: set[str] = set()
-    for interface in architecture.get("interfaces", []):
-        label = f"{ARCH_PATH.relative_to(ROOT)} interface"
-        errors.extend(require_fields(
-            interface,
-            (
-                "id", "from", "to", "payload", "producer_clock", "consumer_clock",
-                "preconditions", "integration_gate", "feedback",
-            ),
-            label,
-        ))
-        interface_id = interface.get("id")
-        if interface_id in interface_ids:
-            errors.append(f"duplicate architecture interface id {interface_id}")
-        interface_ids.add(interface_id)
-        source, target = interface.get("from"), interface.get("to")
-        if source not in organ_ids or target not in organ_ids:
-            errors.append(f"architecture interface {interface_id}: unknown endpoint {source}->{target}")
-            continue
-        incoming.add(target)
-        producer_clock, consumer_clock = interface.get("producer_clock"), interface.get("consumer_clock")
-        if producer_clock not in clock_ids or consumer_clock not in clock_ids:
-            errors.append(f"architecture interface {interface_id}: unknown clock")
-        source_organ = next(item for item in architecture["organs"] if item["id"] == source)
-        target_organ = next(item for item in architecture["organs"] if item["id"] == target)
-        if producer_clock not in source_organ.get("clock", []):
-            errors.append(f"architecture interface {interface_id}: producer clock absent from {source}")
-        if consumer_clock not in target_organ.get("clock", []):
-            errors.append(f"architecture interface {interface_id}: consumer clock absent from {target}")
-        if not interface.get("feedback") and source not in target_organ.get("depends_on", []):
-            errors.append(
-                f"architecture interface {interface_id}: forward source {source} is not a dependency of {target}"
-            )
-    for organ in architecture.get("organs", []):
-        if organ.get("depends_on") and organ.get("id") not in incoming:
-            errors.append(f"architecture organ {organ.get('id')}: dependencies exist but no incoming interface")
-
-    critical_path = architecture.get("critical_path", [])
-    if len(critical_path) != len(set(critical_path)):
-        errors.append("architecture critical_path contains duplicates")
-    for index, organ_id in enumerate(critical_path):
-        if organ_id not in organ_ids:
-            errors.append(f"architecture critical_path has unknown organ {organ_id}")
-            continue
-        earlier = set(critical_path[:index])
-        missing = sorted(set(organ_edges.get(organ_id, [])) - earlier)
-        if missing:
-            errors.append(f"architecture critical_path is not dependency-closed at {organ_id}: {missing}")
-
-    path_ids: set[str] = set()
-    for capability in architecture.get("capability_paths", []):
-        label = f"{ARCH_PATH.relative_to(ROOT)} capability_path"
-        errors.extend(require_fields(capability, ("id", "name", "purpose", "nodes"), label))
-        path_id = capability.get("id")
-        if path_id in path_ids:
-            errors.append(f"duplicate capability path {path_id}")
-        path_ids.add(path_id)
-        nodes = capability.get("nodes", [])
-        seen: set[str] = set()
-        for node in nodes:
-            if node not in organ_ids:
-                errors.append(f"capability path {path_id}: unknown organ {node}")
-            missing = sorted(set(organ_edges.get(node, [])) - seen)
-            if missing:
-                errors.append(f"capability path {path_id} not dependency-closed at {node}: {missing}")
-            seen.add(node)
-
-    gap_ids: set[str] = set()
-    for gap in architecture.get("coverage_frontier", []):
-        label = f"{ARCH_PATH.relative_to(ROOT)} coverage_frontier"
-        errors.extend(require_fields(
-            gap,
-            (
-                "id", "class", "status", "criticality", "claim_id", "blocks",
-                "hidden_assumptions", "strongest_nulls", "next_gate", "lean_targets",
-            ),
-            label,
-        ))
-        gap_id = gap.get("id")
-        if gap_id in gap_ids:
-            errors.append(f"duplicate coverage frontier id {gap_id}")
-        gap_ids.add(gap_id)
-        if gap.get("claim_id") is not None and gap.get("claim_id") not in claims:
-            errors.append(f"coverage frontier {gap_id}: unknown claim {gap.get('claim_id')}")
-
-    ladder_ids: set[str] = set()
-    for organ in architecture.get("organs", []):
-        for step in organ.get("experiment_ladder", []):
-            step_id = step.get("id")
-            if step_id in ladder_ids:
-                errors.append(f"duplicate experiment ladder id {step_id}")
-            ladder_ids.add(step_id)
-            packet_id = step.get("packet_id")
-            if packet_id is not None and packet_id not in packets:
-                errors.append(f"experiment ladder {step_id}: unknown packet {packet_id}")
-            for artifact in step.get("artifacts", []):
-                present, resolved = repo_path_status(artifact, "foundation")
-                if not present:
-                    errors.append(f"experiment ladder {step_id}: missing artifact {resolved}")
-    for channel in architecture.get("exogenous_channels", []):
-        for consumer in channel.get("consumers", []):
-            if consumer not in organ_ids:
-                errors.append(f"exogenous channel {channel.get('id')}: unknown consumer {consumer}")
-    for boundary in architecture.get("thesis_boundaries", []):
-        if boundary.get("claim_id") not in claims:
-            errors.append(
-                f"thesis boundary {boundary.get('id')}: unknown claim {boundary.get('claim_id')}"
-            )
+    errors.extend(architecture_validation_errors(architecture, claims, packets, arch_schema))
 
     active_stages = set(policy.get("active_stages", []))
     active_packets = [p for p in packets.values() if p.get("stage") in active_stages]

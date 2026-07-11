@@ -1,3 +1,4 @@
+import copy
 import importlib.machinery
 import importlib.util
 import json
@@ -159,9 +160,195 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(errors, [])
         architecture = context["architecture"]
         self.assertEqual(architecture["id"], "LM-ARCH-V3")
+        self.assertEqual(architecture["map_status"], "synthesis_only")
         self.assertIn("WORLD", {organ["id"] for organ in architecture["organs"]})
-        self.assertGreaterEqual(len(architecture["interfaces"]), 50)
+        self.assertGreaterEqual(len(architecture["interfaces"]), 70)
         self.assertEqual(len(architecture["coverage_frontier"]), 10)
+        self.assertEqual(
+            {item["id"] for item in architecture["ablation_profiles"]},
+            {"ABLATION-LANGUAGE-REMOVABLE"},
+        )
+        self.assertTrue(all("from_port" in item and "latency" in item for item in architecture["interfaces"]))
+
+    def test_architecture_referee_mutations_fail_closed(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        schema = CTL.read_json(CTL.ARCH_SCHEMA_PATH)
+        base_architecture = context["architecture"]
+        base_packets = context["packets"]
+
+        def rejected(name, mutation, expected, packet_mutation=None):
+            with self.subTest(mutation=name):
+                architecture = copy.deepcopy(base_architecture)
+                packets = copy.deepcopy(base_packets)
+                mutation(architecture)
+                if packet_mutation is not None:
+                    packet_mutation(packets)
+                observed = CTL.architecture_validation_errors(
+                    architecture, context["claims"], packets, schema
+                )
+                self.assertTrue(
+                    any(expected in error for error in observed),
+                    f"expected {expected!r}; got {observed}",
+                )
+
+        rejected(
+            "empty exogenous channels",
+            lambda architecture: architecture.__setitem__("exogenous_channels", []),
+            "exogenous IDs drift",
+        )
+        rejected(
+            "empty thesis boundaries",
+            lambda architecture: architecture.__setitem__("thesis_boundaries", []),
+            "thesis IDs drift",
+        )
+        rejected(
+            "deleted dependency interface",
+            lambda architecture: architecture.__setitem__(
+                "interfaces",
+                [item for item in architecture["interfaces"] if item["id"] != "IF-LEARNING-EAR"],
+            ),
+            "dependency LEARNING has no declared interface",
+        )
+
+        def add_unproduced_thought_input(architecture):
+            thought = next(item for item in architecture["organs"] if item["id"] == "THOUGHT")
+            thought["input_ports"].append({
+                "id": "oracle_whisper",
+                "description": "undeclared adversarial input",
+                "representation": "opaque oracle payload",
+                "units": "none",
+                "gauge": "none",
+                "clocks": ["C2"],
+                "required": True,
+                "arbitration": "single_producer",
+            })
+
+        rejected(
+            "unproduced thought input",
+            add_unproduced_thought_input,
+            "THOUGHT.oracle_whisper has no producer",
+        )
+
+        def complete_without_artifacts(architecture):
+            for organ in architecture["organs"]:
+                for step in organ["experiment_ladder"]:
+                    step["status"] = "complete"
+                    step["evidence_class"] = "empirical_result"
+                    step["artifacts"] = []
+
+        rejected(
+            "all ladders complete without artifacts",
+            complete_without_artifacts,
+            "terminal rung lacks artifact receipt",
+        )
+
+        def remove_world_from_language_paths(architecture):
+            for path in architecture["capability_paths"]:
+                if path["id"] in {"PATH-CONTINUAL-LANGUAGE", "PATH-PI-PRODUCT"}:
+                    path["nodes"].remove("WORLD")
+
+        rejected(
+            "world removed from language and Pi profiles",
+            remove_world_from_language_paths,
+            "required node profile drift",
+        )
+
+        def placeholder_gap_ids(architecture):
+            for index, gap in enumerate(architecture["coverage_frontier"]):
+                gap["id"] = f"GAP-PLACEHOLDER-{index}"
+
+        rejected(
+            "named gaps replaced by placeholders",
+            placeholder_gap_ids,
+            "coverage gap IDs drift",
+        )
+        rejected(
+            "architecture packet drops EP claim",
+            lambda architecture: None,
+            "packet/architecture claim parity failed",
+            lambda packets: packets["LM-ARCH-V3"]["claim_ids"].remove("LM-EP-LOCAL-LEARNING"),
+        )
+        rejected(
+            "required EAR to BODY drive removed",
+            lambda architecture: architecture.__setitem__(
+                "interfaces",
+                [item for item in architecture["interfaces"] if item["id"] != "IF-EAR-BODY"],
+            ),
+            "missing required runtime interface IF-EAR-BODY",
+        )
+
+        def erase_latency(architecture):
+            del architecture["interfaces"][0]["latency"]
+
+        rejected("interface latency erased", erase_latency, "missing required property 'latency'")
+
+        def make_feedback_same_epoch(architecture):
+            interface = next(item for item in architecture["interfaces"] if item["id"] == "IF-EAR-BODY")
+            interface["latency"] = {
+                "basis_clock": interface["producer_clock"],
+                "min_ticks": 0,
+                "max_ticks": 1,
+                "delivery": "same_epoch",
+            }
+
+        rejected("feedback reads same epoch", make_feedback_same_epoch, "feedback must use next_epoch")
+
+        def duplicate_world_writer(architecture):
+            duplicate = copy.deepcopy(
+                next(item for item in architecture["interfaces"] if item["id"] == "IF-MOUTH-WORLD")
+            )
+            duplicate["id"] = "IF-AGENCY-WORLD"
+            duplicate["from"] = "AGENCY"
+            duplicate["from_port"] = "decision"
+            architecture["interfaces"].append(duplicate)
+
+        rejected("ambiguous parallel actuator", duplicate_world_writer, "exactly one world writer")
+
+        def prose_trainable(architecture):
+            body = next(item for item in architecture["organs"] if item["id"] == "BODY")
+            body["trainable_parameters"] = ["reciprocal couplings"]
+
+        rejected("prose-only trainable", prose_trainable, "schema expected object")
+
+        def unknown_parameter_information(architecture):
+            body = next(item for item in architecture["organs"] if item["id"] == "BODY")
+            body["trainable_parameters"][0]["local_information_ports"].append("global_oracle")
+
+        rejected(
+            "parameter reads undeclared information",
+            unknown_parameter_information,
+            "unknown local information ports",
+        )
+
+        def untyped_goal_source(architecture):
+            goal = next(item for item in architecture["exogenous_channels"] if item["id"] == "EX-GOAL")
+            del goal["source"]["id"]
+
+        rejected("goal source identity removed", untyped_goal_source, "external source lacks id")
+        rejected(
+            "language ablation removed",
+            lambda architecture: architecture.__setitem__("ablation_profiles", []),
+            "language ablation IDs drift",
+        )
+
+        def empty_capability_profile(architecture):
+            architecture["capability_paths"][0]["required_capabilities"] = []
+
+        rejected(
+            "capability profile erased",
+            empty_capability_profile,
+            "schema array shorter than minItems",
+        )
+
+        def rename_capability_profile(architecture):
+            architecture["capability_paths"][0]["profile_id"] = "PROFILE-PLACEHOLDER"
+
+        rejected(
+            "capability profile identity replaced",
+            rename_capability_profile,
+            "required capability profile drift",
+        )
 
     def test_clean_parent_import_records_git_root_path_and_blob(self):
         with tempfile.TemporaryDirectory() as tmp_text:

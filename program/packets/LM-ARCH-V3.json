@@ -19,10 +19,13 @@
   "work_kind": "synthesis",
   "objective": "Maintain a dependency-closed, typed and honestly incomplete map of mechanisms, capabilities, boundaries, interfaces, exogenous channels, thesis limits and experiment ladders for a grounded Living Mind.",
   "success_criteria": [
-    "Every organ carries one atomic claim and every claim dependency has an organ carrier",
+    "Every organ carries one atomic claim, every organ-carried claim dependency has an organ carrier, and crosscutting thesis claims remain separate",
     "Critical and named capability paths are dependency-closed",
-    "Every interface names endpoints, clocks, payload units/gauge, preconditions and an integration gate",
-    "The world-action-consequence loop and every exogenous signal are explicit",
+    "Every required organ input port has one typed producer or an explicit arbiter, and every declared dependency has an interface",
+    "Every interface names exact ports, payload units/gauge, bounded tick/epoch latency, phase ordering, preconditions and an integration gate",
+    "Every trainable parameter declares owner, energy membership, local information ports, update law, application port, clock, bounds and scheduler exclusions",
+    "The world-action-consequence loop has one arbitrated actuator route and every exogenous signal has a source, target, provenance, budget and legality envelope",
+    "A language-removal ablation preserves a named nonlinguistic capability profile",
     "Coverage frontiers name causal coherence, thermodynamic, scale-transfer and resource gaps without promotion",
     "A fresh architecture referee can return FATAL and must pass before this map leaves scout/proposed status"
   ],
@@ -58,10 +61,11 @@
   ],
   "artifacts": [
     {"kind": "architecture", "path": "program/architecture/living_mind.json", "status": "present"},
-    {"kind": "v2-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V2_REFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "v2-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V2_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "v3-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_REFEREE_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "scout", "at": "2026-07-11T08:46:45Z", "actor": "codex-sol", "reason": "Opened V3 after the V2 completeness claim was killed; V3 remains an unapproved coverage map until a new scoped referee cycle.", "legacy_import": true}
   ],
-  "next_action": "Repair the V3 FATAL at port level: close write/control and exogenous producer graphs, structure trainable contracts and latency, then mutation-test every map-completeness criterion before fresh re-referee."
+  "next_action": "Run a fresh adversarial referee against the exact repaired commit. A PASS may certify map completeness only; all scientific mechanisms retain their current ledger status and separate experiment obligations."
 }
