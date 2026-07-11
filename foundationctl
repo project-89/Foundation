@@ -15,6 +15,7 @@ import argparse
 import contextlib
 import datetime as dt
 import fcntl
+import fnmatch
 import hashlib
 import json
 import os
@@ -68,6 +69,29 @@ def run_git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
     if check and proc.returncode:
         raise ProgramError(proc.stderr.strip() or proc.stdout.strip())
     return proc.stdout.strip()
+
+
+def git_common_dir() -> Path:
+    """Return the shared git directory, including from a linked worktree."""
+    common = Path(run_git("rev-parse", "--git-common-dir"))
+    if not common.is_absolute():
+        common = (ROOT / common).resolve()
+    return common
+
+
+def primary_worktree_root() -> Path:
+    """Canonical Foundation checkout that owns the shared git directory."""
+    common = git_common_dir()
+    # Foundation is a normal nested repository, so its common directory is
+    # <primary-worktree>/.git even when this process runs in a linked worktree.
+    if common.name != ".git":
+        raise ProgramError(f"cannot infer primary Foundation worktree from git common dir: {common}")
+    return common.parent
+
+
+def parent_mine_root() -> Path:
+    """The parent coherence-lattice repository, stable across worktree locations."""
+    return primary_worktree_root().parent
 
 
 def read_json(path: Path) -> Any:
@@ -176,8 +200,12 @@ def repo_path_status(path_text: str, repo: str) -> tuple[bool, str]:
     if repo == "external":
         return True, "external"
     if repo == "parent":
-        parent = ROOT.parent
+        parent = parent_mine_root()
         path = (parent / path_text).resolve()
+        try:
+            path.relative_to(parent)
+        except ValueError:
+            return False, f"escapes parent mine root: {path_text}"
         return path.exists(), str(path)
     path = (ROOT / path_text).resolve()
     try:
@@ -566,11 +594,7 @@ def coord_home() -> Path:
     override = os.environ.get("FOUNDATION_COORD_HOME")
     if override:
         return Path(override).expanduser().resolve()
-    common = run_git("rev-parse", "--git-common-dir")
-    common_path = Path(common)
-    if not common_path.is_absolute():
-        common_path = (ROOT / common_path).resolve()
-    return common_path / "foundation-coordination-v1"
+    return git_common_dir() / "foundation-coordination-v1"
 
 
 @contextlib.contextmanager
@@ -636,6 +660,22 @@ def scopes_overlap(left: str, right: str) -> bool:
     return left == right or left.startswith(right + "/") or right.startswith(left + "/")
 
 
+def packet_scope_allows(requested: str, allowed_patterns: list[str]) -> bool:
+    """Whether a concrete requested prefix stays inside a packet's write scope."""
+    requested = normalize_scope(requested)
+    for raw in allowed_patterns:
+        allowed = normalize_scope(raw)
+        if allowed == "*":
+            return True
+        if any(char in allowed for char in "?[]*"):
+            if fnmatch.fnmatchcase(requested, allowed):
+                return True
+            continue
+        if requested == allowed or requested.startswith(allowed + "/"):
+            return True
+    return False
+
+
 def safe_name(value: str) -> str:
     cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "-", value).strip("-")
     if not cleaned:
@@ -653,20 +693,39 @@ def cmd_session_start(args: argparse.Namespace) -> int:
         raise ProgramError(f"unknown role {args.role}")
     if not (0.0 < args.ttl_hours <= 168.0):
         raise ProgramError("--ttl-hours must be > 0 and <= 168")
-    assigned = context["packets"][args.packet].get("roles", {}).get(args.role, "")
+    packet = context["packets"][args.packet]
+    assigned = packet.get("roles", {}).get(args.role, "")
     if assigned and assigned != args.actor and not args.override_assignment:
         raise ProgramError(
             f"packet assigns role {args.role} to {assigned}, not {args.actor}; use --override-assignment with a recovery note"
         )
-    if args.override_assignment and not args.recovery_note:
-        raise ProgramError("--override-assignment requires --recovery-note")
+    recovery_flags = [
+        flag
+        for enabled, flag in (
+            (args.override_assignment, "--override-assignment"),
+            (args.allow_main, "--allow-main"),
+            (args.allow_dirty, "--allow-dirty"),
+        )
+        if enabled
+    ]
+    if recovery_flags and not args.recovery_note:
+        raise ProgramError(f"{', '.join(recovery_flags)} require --recovery-note")
     branch = run_git("branch", "--show-current") or "DETACHED"
     dirty = run_git("status", "--porcelain")
     if args.mode == "write" and branch == "main" and not args.allow_main:
         raise ProgramError("write sessions must use a non-main branch/worktree (pass --allow-main only for recovery)")
     if args.mode == "write" and dirty and not args.allow_dirty:
         raise ProgramError("write session worktree is already dirty; claim it before editing or pass --allow-dirty with a recovery note")
+    if args.mode == "write" and not args.path:
+        raise ProgramError("write sessions require at least one explicit --path")
     scopes = [checked_scope(scope) for scope in (args.path or ["*"])]
+    allowed_scopes = packet.get("write_scope", [])
+    if args.mode == "write":
+        for scope in scopes:
+            if not packet_scope_allows(scope, allowed_scopes):
+                raise ProgramError(
+                    f"write scope {scope!r} is outside packet {args.packet} scope: {allowed_scopes}"
+                )
     home = coord_home()
     with bus_lock(home):
         sessions = active_sessions(home)
@@ -879,6 +938,59 @@ def cmd_artifact(args: argparse.Namespace) -> int:
     return 0
 
 
+def resolve_relative_file(root: Path, value: str, label: str) -> Path:
+    raw = Path(value)
+    if raw.is_absolute():
+        raise ProgramError(f"{label} must be relative to {root}: {value}")
+    path = (root / raw).resolve()
+    try:
+        path.relative_to(root.resolve())
+    except ValueError as exc:
+        raise ProgramError(f"{label} escapes {root}: {value}") from exc
+    if not path.is_file():
+        raise ProgramError(f"{label} is not a file: {path}")
+    return path
+
+
+def cmd_import(args: argparse.Namespace) -> int:
+    """Record a completed parent-mine to Foundation provenance edge."""
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
+    parent = parent_mine_root()
+    source = resolve_relative_file(parent, args.source, "parent source")
+    destination = resolve_relative_file(ROOT, args.destination, "Foundation destination")
+    source_rel = str(source.relative_to(parent))
+    destination_rel = str(destination.relative_to(ROOT))
+    source_dirty = bool(run_git("status", "--porcelain", "--", source_rel, cwd=parent))
+    event_path = durable_event(
+        args.packet,
+        args.actor,
+        "artifact",
+        {
+            "kind": "mine-import",
+            "path": destination_rel,
+            "repo": "foundation",
+            "sha256": sha256_file(destination),
+            "bytes": destination.stat().st_size,
+            "claim": args.claim,
+            "transformation": args.transformation,
+            "source": {
+                "repo": "parent",
+                "path": source_rel,
+                "sha256": sha256_file(source),
+                "bytes": source.stat().st_size,
+                "commit": run_git("rev-parse", "HEAD", cwd=parent),
+                "dirty_at_import": source_dirty,
+            },
+        },
+    )
+    print(event_path.relative_to(ROOT))
+    return 0
+
+
 def cmd_referee(args: argparse.Namespace) -> int:
     errors, _, context = validate_program(strict=False)
     if errors:
@@ -1056,6 +1168,18 @@ def build_parser() -> argparse.ArgumentParser:
     artifact.add_argument("--allow-external", action="store_true")
     artifact.add_argument("--display-path")
     artifact.set_defaults(func=cmd_artifact)
+
+    mine_import = sub.add_parser(
+        "record-import",
+        help="hash a parent-mine source and its polished Foundation destination",
+    )
+    mine_import.add_argument("--packet", required=True)
+    mine_import.add_argument("--actor", required=True)
+    mine_import.add_argument("--source", required=True, help="path relative to the parent coherence-lattice repository")
+    mine_import.add_argument("--destination", required=True, help="path relative to Foundation")
+    mine_import.add_argument("--claim", default="")
+    mine_import.add_argument("--transformation", required=True, help="what was checked, changed, or re-tiered")
+    mine_import.set_defaults(func=cmd_import)
 
     referee = sub.add_parser("record-referee", help="record a FATAL/PASS referee report as an immutable event")
     referee.add_argument("--packet", required=True)

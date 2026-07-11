@@ -30,6 +30,11 @@ its own branch/worktree:
   --path foundationctl
 ```
 
+Every write lease needs one or more explicit `--path` values, and each must be a
+concrete narrowing of that packet's committed `write_scope`. Recovery overrides
+for a dirty tree, `main`, or a role assignment require a written
+`--recovery-note`; they are visible in the session record.
+
 Claude Code/Fable, Codex, Hermes, and humans use the same CLI. By default the
 live bus lives under the Foundation repository's git common directory, so all
 Foundation worktrees on this machine see the same leases and inboxes. Set
@@ -62,6 +67,28 @@ End a session with a committed, immutable handoff record:
 
 The handoff becomes a new file under `program/events/`. Commit it with the work.
 Live chat is never the only copy of a decision.
+
+## Mining the parent corpus
+
+Do not copy a polished-sounding parent claim and erase its history. After a
+source has been re-read, re-tiered, and turned into a Foundation carrier, record
+the provenance edge:
+
+```bash
+./foundationctl record-import \
+  --packet FND-LEAN-MIND-BRIDGES \
+  --actor codex-sol \
+  --source research_registry/theorem_registry.yaml \
+  --destination Foundation/Rung0_Substrate/ImportedClaim.lean \
+  --claim LM-BODY-RECIPROCAL \
+  --transformation "Re-identified the object; split theorem from empirical premise; proved the finite case"
+```
+
+This does not copy files. It hashes the parent source and polished destination,
+records the parent commit and whether that source was dirty, and writes an
+immutable artifact event. Parent paths resolve through the canonical nested
+repository, so receipts are stable even when the agent works in an external
+linked worktree.
 
 ## Three graphs, no duplicated truth
 

@@ -49,6 +49,18 @@ class ProgramValidationTests(unittest.TestCase):
         with self.assertRaises(CTL.ProgramError):
             CTL.checked_scope("program/*.json")
 
+    def test_packet_write_scope_is_narrowing_only(self):
+        allowed = ["program", "generated/program_*", "foundationctl"]
+        self.assertTrue(CTL.packet_scope_allows("program/claims", allowed))
+        self.assertTrue(CTL.packet_scope_allows("generated/program_status.md", allowed))
+        self.assertTrue(CTL.packet_scope_allows("foundationctl", allowed))
+        self.assertFalse(CTL.packet_scope_allows("generated/registry.yaml", allowed))
+        self.assertFalse(CTL.packet_scope_allows("experiments", allowed))
+
+    def test_parent_mine_root_is_worktree_stable(self):
+        self.assertEqual(CTL.primary_worktree_root(), CTL.git_common_dir().parent)
+        self.assertEqual(CTL.parent_mine_root(), CTL.primary_worktree_root().parent)
+
     def test_expired_sessions_are_reaped(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
