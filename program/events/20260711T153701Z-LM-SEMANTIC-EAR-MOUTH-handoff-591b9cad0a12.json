@@ -1,0 +1,27 @@
+{
+  "actor": "codex-ear-mouth-author",
+  "at": "2026-07-11T15:37:01.501593Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "bc70d2c1dbc075f190ca0a074fef8208be488608",
+  "content_sha256": "591b9cad0a12b45eaebb19c724f3f96a7fa1d9dbf88224b56ed2d32c78915ed0",
+  "id": "20260711T153701Z-LM-SEMANTIC-EAR-MOUTH-handoff-591b9cad0a12",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh independent prereg referee must try to return FATAL; no builder or scout compute before PASS."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T144821Z-codex-ear-mouth-author-4dd31113",
+    "status": "complete",
+    "summary": "Authored frozen v1 grounded amber/teal semantic ear-body-mouth prereg: held-out recombinations of seen atoms, common BPTT-selected operating cell, physical periodic mouth, 4x3 factorial, strongest nulls, causal cuts, exact statistics and stop tokens. No rig or experiment run.",
+    "validation": [
+      "./foundationctl check --strict",
+      "git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
