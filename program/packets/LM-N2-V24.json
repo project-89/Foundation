@@ -78,11 +78,18 @@
       "event_id": "20260711T092152Z-LM-N2-V24-transition-de191264a0cd",
       "reason": "Register the pre-control-plane built-rig PASS-WITH-PUNCHES that authorized only the v2.4 early census fire.",
       "stage": "ready_to_fire"
+    },
+    {
+      "actor": "codex-sol-executor",
+      "at": "2026-07-11T09:22:15Z",
+      "event_id": "20260711T092215Z-LM-N2-V24-transition-1e5c13c66341",
+      "reason": "Register the already completed clean 3fff0fa execution; no rerun is performed and only the early census path was executed.",
+      "stage": "running"
     }
   ],
   "id": "LM-N2-V24",
   "lane": "living_mind",
-  "next_action": "Register the already executed clean early-VOID run and its artifact hashes; do not execute downstream machinery.",
+  "next_action": "Hash every persisted receipt, then hand the frozen artifacts to the assigned adjudicator.",
   "objective": "Repair the frozen instrument and formally land the reproducible chain-vehicle token VEHICLE-INFEASIBLE-MULTISTABILITY without training arms or changing B_MIN.",
   "prerequisites": [],
   "priority": "P0",
@@ -96,7 +103,7 @@
     "orchestrator": "michael",
     "referee": "claude-round4"
   },
-  "stage": "ready_to_fire",
+  "stage": "running",
   "success_criteria": [
     "Verdict-scale census reproduces K_int=0.9, B=[1,3,3], feasible=false and identical 16x oversampling ceiling",
     "Smoke cannot overwrite the canonical pilot and exercises real VOID plus synthetic downstream gates",

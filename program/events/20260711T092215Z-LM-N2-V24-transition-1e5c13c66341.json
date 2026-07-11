@@ -1,0 +1,19 @@
+{
+  "actor": "codex-sol-executor",
+  "at": "2026-07-11T09:22:15Z",
+  "branch": "codex/foundation-integration",
+  "commit": "f308ee918cbfd05fc0cb7cd4c9d913f40a5c12c1",
+  "content_sha256": "1e5c13c66341a1cafa60d3d8e45c478c545a9192051cecee03af215bf8a31dc3",
+  "id": "20260711T092215Z-LM-N2-V24-transition-1e5c13c66341",
+  "kind": "transition",
+  "packet": "LM-N2-V24",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "ready_to_fire",
+    "reason": "Register the already completed clean 3fff0fa execution; no rerun is performed and only the early census path was executed.",
+    "role": "executor",
+    "session": "20260711T092215Z-codex-sol-executor-3b0be6ca",
+    "to": "running"
+  },
+  "schema_version": 1
+}

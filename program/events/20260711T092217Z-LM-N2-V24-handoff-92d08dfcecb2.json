@@ -1,0 +1,34 @@
+{
+  "actor": "codex-sol-executor",
+  "at": "2026-07-11T09:22:17Z",
+  "branch": "codex/foundation-integration",
+  "commit": "f308ee918cbfd05fc0cb7cd4c9d913f40a5c12c1",
+  "content_sha256": "92d08dfcecb2fb483398ef92e2618c628cfd83149a7eda4ea60295968f35c5f5",
+  "id": "20260711T092217Z-LM-N2-V24-handoff-92d08dfcecb2",
+  "kind": "handoff",
+  "packet": "LM-N2-V24",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-N2-V24.json",
+      "?? program/events/20260711T092215Z-LM-N2-V24-artifact-3c86a5dc1112.json",
+      "?? program/events/20260711T092215Z-LM-N2-V24-transition-1e5c13c66341.json",
+      "?? program/events/20260711T092216Z-LM-N2-V24-artifact-76cde8a1e2f3.json",
+      "?? program/events/20260711T092216Z-LM-N2-V24-artifact-ac0972bd7d32.json",
+      "?? program/events/20260711T092216Z-LM-N2-V24-artifact-bb9044478122.json",
+      "?? program/events/20260711T092217Z-LM-N2-V24-artifact-887c537d993f.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Assigned adjudicator verifies artifacts and lands VOID."
+    ],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260711T092215Z-codex-sol-executor-3b0be6ca",
+    "status": "complete",
+    "summary": "Registered the already-completed exact 3fff0fa early census execution and hashed rig/census/progress/verdict/executor receipts. No rerun and no downstream training occurred.",
+    "validation": [
+      "exit=0; token=VEHICLE-INFEASIBLE-MULTISTABILITY"
+    ]
+  },
+  "schema_version": 1
+}
