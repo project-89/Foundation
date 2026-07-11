@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T18:47:23.715449Z",
+  "branch": "codex/semantic-v13-referee",
+  "commit": "31c394716b246325597e61c912ee80bd325c14f1",
+  "content_sha256": "559d34e0dd1f2ad2ff30dfcbc37ac8b6f0671f6197ec5cbcceb4837ca17a026d",
+  "id": "20260711T184723Z-LM-SEMANTIC-EAR-MOUTH-referee-559d34e0dd1f",
+  "kind": "referee",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
+      "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01"
+    ],
+    "independence": "fresh-context same-model procedural separation in isolated worktree; independent finite recomputation; no rig, scout, smoke, calibration, verdict, training, or outcome-seeking physical compute",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_3_REFEREE_2026-07-11.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "31c394716b246325597e61c912ee80bd325c14f1",
+    "role": "referee",
+    "session": "20260711T184124Z-fresh-ear-mouth-referee-49c44392",
+    "sha256": "c9872aa666f76a8da51bd3a333299e3c5179fd15afaf50390ff1457431e021ae",
+    "summary": "Fresh hostile v1.3 prereg review found both artifacts canonical and internally executable: all prior FATALs close, all independent frozen fixture/router/budget recomputations match, and no threshold changed; implementation and scientific compute remain gated.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T18:47:43.468547Z",
+  "branch": "codex/semantic-v13-referee",
+  "commit": "31c394716b246325597e61c912ee80bd325c14f1",
+  "content_sha256": "97b84fd2835f99ed849b76f64ca865aba569c1d3ae7ff511286d69ec29a310ae",
+  "id": "20260711T184743Z-LM-SEMANTIC-EAR-MOUTH-handoff-97b84fd2835f",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T184723Z-LM-SEMANTIC-EAR-MOUTH-referee-559d34e0dd1f.json",
+      "?? program/events/20260711T184732Z-LM-SEMANTIC-EAR-MOUTH-transition-e6bcb9f36963.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Implement exact frozen rig and machinery-only smoke; execute all 132 mutations and stop for built-rig review before calibration."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T184124Z-fresh-ear-mouth-referee-49c44392",
+    "status": "complete",
+    "summary": "PASS: v1.3 prereg and canonical fixtures independently recomputed with zero discrepancies; both receipts are bound to the review, packet is frozen, and no rig or scientific compute ran.",
+    "validation": [
+      "artifact hashes/bytes and canonical JSON PASS; split/M1/RNG/rewire/geometry/comparator/IO PASS; 30 boundary + 19 recipe + 132 static mutation routes PASS; foundationctl strict PASS before lifecycle commit"
+    ]
+  },
+  "schema_version": 1
+}
