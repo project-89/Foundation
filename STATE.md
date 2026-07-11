@@ -8,7 +8,7 @@ Current machine snapshot:
 
 - 26 claims: 2 proven, 2 empirical, 22 frontier.
 - 9 work packets; `./foundationctl status` and `next` decide the live queue.
-- 173 Lean nodes: 172 proven, 1 assumed (`K_BKT = 2/π`); no `sorry`; allowlist-clean and rung-clean.
+- 180 Lean nodes: 179 proven, 1 assumed (`K_BKT = 2/π`); no `sorry`; allowlist-clean and rung-clean.
 - Living Mind V3: 18 organs, 77 interfaces, 6 clocks, 10 gaps, 6 exogenous channels, 54/54 rungs open and 0 closed.
 
 Release truth is `bash ci/check.sh` on an exact clean commit; a remembered green run is not a receipt for later bytes.
@@ -17,7 +17,12 @@ Release truth is `bash ci/check.sh` on an exact clean commit; a remembered green
 
 1. Formal learning rail. `finiteTempEP` proves the finite-temperature two-phase
    contrast identity **given exact Gibbs settling**; CLR and reciprocal-body
-   structure are formal. Engine parity, scheduler purity, and runtime remain open.
+   structure are formal. Seven runtime-bridge nodes now prove conditional
+   carrier, normalization, finite-settle-error, scheduler, and update
+   specifications, including `K_Lean = K_runtime/2` for the Rust neighbor-sum
+   convention. They are mathematical contracts, not Rust conformance: exact
+   sparse/f32 trace refinement, the clamp-grounded operator, typed settle exits,
+   and temporal scheduler enforcement remain open.
 2. Living Mind rail. Coupled oscillators as a causally useful substrate for a
    continually learning mind remain a frontier hypothesis. One clean binding
    organ result is not language, agency, thought, or a mind.

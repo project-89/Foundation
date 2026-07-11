@@ -150,7 +150,7 @@ follow-ups are now inherited facts: passive-kernel arms tie at matched selection
 the reservoir null; and "the gradient is dead" remains rejected. These repair the two old labels without
 establishing the larger coherence-first thesis.
 
-**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` remains the **only `kind: assumed` node in all 173**.
+**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` remains the **only `kind: assumed` node in all 180**.
 `CLR.lean` proves repulsion only on the named `c=1` certificate slice; the later reconciliation shows the
 renormalized `c*≈0.607` bonds can pin at 2/π. Never collapse bare coupling, renormalized jump, memory edge,
 and task-optimal operating point into one object: the symmetric falsifier killed bare-2/π as the optimum
@@ -258,9 +258,9 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
 
 ## §6. Kernel state + methodology verdict (verify against disk)
 
-**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **173 nodes**, `node_count: 173`, allowlist
+**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **180 nodes**, `node_count: 180`, allowlist
 `{propext, Classical.choice, Quot.sound}` (some nodes use a 2-axiom subset — legal), **no `sorry`**,
-rung-clean. 172 `proven` + 1 `assumed` (= `K_BKT`). Lean build, GenViews, and strict graph checks are
+rung-clean. 179 `proven` + 1 `assumed` (= `K_BKT`). Lean build, GenViews, and strict graph checks are
 green; only an exact clean `bash ci/check.sh` receipt covers the complete gate for later bytes.
 - Files landed this arc: `Cancellation.lean` (`antisym_dsum_symm_zero` — graph-independent;
   `kuramotoGrad_eq_symPart`) · `BindingRelaxation.lean` (`binding_omegaLimit_subset_critical` **CONDITIONAL
@@ -268,7 +268,10 @@ green; only an exact clean `bash ci/check.sh` receipt covers the complete gate f
   `BindingContraction.lean` · `Growth.lean` (`localSpawnEnergy_ge` = consensus is GLOBAL argmin;
   `differentiation_separates` = 2-site minimal ONLY) · `Mouth.lean` (`mouth_bond_hasDerivAt` :81; EP-trainable
   readout :92) · `Zeeman.lean` (`zeemanEnergy_bddBelow` :78, `drivenEnergy_bddBelow` :107 — the phase-clamp
-  ear is **EP-clean**).
+  ear is **EP-clean**) · `EngineRuntimeBridge.lean` (seven conditional contract nodes: runtime
+  carrier/reciprocity, `K_Lean = K_runtime/2` drift normalization, centered finite-EP accounting,
+  settle-error bound, scheduler specification, and `K_fast`-only update ownership). These bridge
+  declarations do **not** certify the current Rust sparse/f32 trace or its grounded-eigenvalue telemetry.
 - **The engine's ω-drive at `organism.rs:272` is NOT EP-clean** (`self.l1.omega[i] = drive[i]`): the tilt
   energy is **unbounded-below and multivalued on the torus**, so EP's Gibbs premise fails. The frozen
   fair-gain channel test nevertheless found ω and clamp equally informative for inference; this is now an
