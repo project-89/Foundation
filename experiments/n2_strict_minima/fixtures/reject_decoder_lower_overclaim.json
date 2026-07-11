@@ -1,0 +1,9 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "second-distance lower endpoint rounded outward",
+  "operations": [
+    {"op": "set", "path": "/roots/0/decoder/second_distance_lower", "value": "0.990001"},
+    {"op": "set", "path": "/roots/0/decoder/certified_margin", "value": "0.890001"}
+  ],
+  "expect_error": "second-distance lower bound exceeds the exact box distance"
+}

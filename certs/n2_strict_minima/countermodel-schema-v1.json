@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "foundation.n2-strict-minimum-countermodel/v1",
+  "title": "Executable exact-rational strict-minimum countermodel v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "spec", "spec_sha256"],
+  "properties": {
+    "schema": {"const": "foundation.n2-strict-minimum-countermodel/v1"},
+    "id": {"enum": ["saddle-quadratic", "unanchored-gauge", "curved-low-path"]},
+    "spec": {"type": "object"},
+    "spec_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$comment": "The normative checker requires spec to equal the frozen in-code object for its id and recomputes all witnesses exactly."
+}

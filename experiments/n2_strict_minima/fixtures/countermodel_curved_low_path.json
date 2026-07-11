@@ -1,0 +1,14 @@
+{
+  "schema": "foundation.n2-strict-minimum-countermodel/v1",
+  "id": "curved-low-path",
+  "spec": {
+    "energy": "10*x^2 + y^2",
+    "hessian": [["20", "0"], ["0", "2"]],
+    "root": ["0", "0"],
+    "radius": "1",
+    "sampled_high_chord": [["0", "0"], ["1", "0"]],
+    "explicit_curved_path": [["0", "0"], ["0.05", "0.5"], ["0", "1"]],
+    "false_claimed_barrier_lower": "10"
+  },
+  "spec_sha256": "f579eb2b61ada91e46027f5fef48bfc6643d8d75c3b01c4929c1e58fbcf85cf1"
+}

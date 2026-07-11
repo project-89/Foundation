@@ -1,0 +1,12 @@
+{
+  "schema": "foundation.n2-strict-minimum-countermodel/v1",
+  "id": "unanchored-gauge",
+  "spec": {
+    "energy": "0.5*(x-y)^2",
+    "hessian": [["1", "-1"], ["-1", "1"]],
+    "anchor_coordinates": [],
+    "critical_point": ["0", "0"],
+    "witness_direction": ["1", "1"]
+  },
+  "spec_sha256": "228cbf81a3f80eeaf318ef66a350ee8bcd2348b340da75412876191ba34d6bc7"
+}

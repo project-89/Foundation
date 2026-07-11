@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic valid/mutation test runner for the v1 witness checker."""
+"""Deterministic exact-rational and countermodel tests for schema v1."""
 
 from __future__ import annotations
 
@@ -67,9 +67,22 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(report["root_count"], 1)
         self.assertEqual(report["scope"], "synthetic-checker-self-test")
 
+    def test_rounded_down_sqrt_regression(self) -> None:
+        rounded_down = "0.014142135623730950488016887242"
+        self.assertLess(check.q(rounded_down) ** 2, check.q(1) / 5000)
+        value = copy.deepcopy(self.valid)
+        value["roots"][0]["decoder"]["nearest_distance_upper"] = rounded_down
+        value["roots"][0]["decoder"]["certified_margin"] = (
+            "0.585857864376269049511983112758"
+        )
+        with self.assertRaisesRegex(
+            check.CertificateError, "nearest-distance upper bound is below"
+        ):
+            check.verify_certificate(value)
+
     def test_mutation_fixtures_reject(self) -> None:
         fixtures = sorted(FIXTURES.glob("reject_*.json"))
-        self.assertGreaterEqual(len(fixtures), 8)
+        self.assertGreaterEqual(len(fixtures), 10)
         for path in fixtures:
             with self.subTest(path=path.name):
                 fixture = json.loads(path.read_text(encoding="utf-8"))
@@ -79,10 +92,24 @@ class CheckerTests(unittest.TestCase):
                     check.verify_certificate(mutated)
                 self.assertIn(fixture["expect_error"], str(caught.exception))
 
+    def test_executable_countermodels(self) -> None:
+        fixtures = sorted(FIXTURES.glob("countermodel_*.json"))
+        self.assertEqual(len(fixtures), 3)
+        reports = {}
+        for path in fixtures:
+            with self.subTest(path=path.name):
+                artifact = check.load_json_strict(path)
+                report = check.verify_countermodel(artifact)
+                reports[report["id"]] = report
+        self.assertLess(int(reports["saddle-quadratic"]["curvature"]), 0)
+        self.assertEqual(reports["unanchored-gauge"]["curvature"], "0")
+        self.assertEqual(reports["curved-low-path"]["sampled_chord_energy"], "10")
+        self.assertEqual(reports["curved-low-path"]["continuous_path_upper"], "1")
+
     def test_full_n1_scope_fails_closed(self) -> None:
         value = copy.deepcopy(self.valid)
         value["scope"] = "full-n1-continuation"
-        with self.assertRaisesRegex(check.CertificateError, "intentionally rejects full-torus"):
+        with self.assertRaisesRegex(check.CertificateError, "rejects full-torus"):
             check.verify_certificate(value)
 
 

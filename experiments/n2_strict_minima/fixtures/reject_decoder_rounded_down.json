@@ -1,0 +1,9 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "finite decimal rounded below sqrt(1/5000) is not an upper bound",
+  "operations": [
+    {"op": "set", "path": "/roots/0/decoder/nearest_distance_upper", "value": "0.014142135623730950488016887242"},
+    {"op": "set", "path": "/roots/0/decoder/certified_margin", "value": "0.585857864376269049511983112758"}
+  ],
+  "expect_error": "nearest-distance upper bound is below the exact box distance"
+}

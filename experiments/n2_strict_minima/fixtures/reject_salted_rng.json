@@ -1,6 +1,6 @@
 {
   "schema": "foundation.n2-strict-minimum-mutation/v1",
-  "name": "salted Python hash seed",
-  "operations": [{"op": "set", "path": "/roots/0/discovery_rng/algorithm", "value": "python-hash"}],
-  "expect_error": "salted/hash RNG is forbidden"
+  "name": "salted RNG claim is outside the exact analytic schema",
+  "operations": [{"op": "set", "path": "/roots/0/discovery_rng", "value": {"algorithm": "python-hash", "seed": "7"}}],
+  "expect_error": "refuses RNG-use self-attestation"
 }

@@ -1,13 +1,14 @@
 # N2 strict-minimum instrument fixtures
 
-This directory currently contains no C9 continuation output. `fixtures/` is a
-deterministic mutation battery for the version-1 witness checker. The sole
-passing artifact is an explicitly synthetic two-dimensional quadratic root. The
-checker evaluates that fixed quadratic's gradient, Hessian, symmetry convention,
-and decoder codebook rather than trusting arbitrary fixture hashes.
-Every `reject_*.json` file is a small, reviewable mutation applied to that base
-artifact by `certs/n2_strict_minima/test_checker.py`.
+There is no C9 continuation output here. The positive artifact is one exact
+rational quadratic self-test. `reject_*.json` files are reviewable directedness,
+schema, semantic-duplication, and checkpoint mutations applied to that base.
 
-These files exercise the certificate boundary before any expensive physics is
-run. They must not be counted as minima, labels, basins, or evidence of vehicle
-feasibility.
+The three `countermodel_*.json` files are different: each is a frozen model
+executed by the checker. They witness negative curvature, an unremoved gauge,
+and a curved path below a sampled high chord. Their specifications must match
+the in-code objects byte-for-byte after JSON parsing and their hashes are
+recomputed.
+
+None of these artifacts counts as a C9 minimum, basin, semantic label, vehicle
+feasibility result, or full-N1 evidence.

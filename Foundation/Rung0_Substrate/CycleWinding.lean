@@ -16,7 +16,9 @@ proved before running a continuation experiment.  It proves:
 HONEST SCOPE: these are the analytic constraint-subsystem implications only.
 Nothing here proves that any of the four roots persists after the unconstrained
 sites, band channels, or full N1 energy are restored.  Nothing here proves a
-decoder margin, basin occupancy, or steerability.  Those require a separately
+decoder margin, basin occupancy, or steerability.  In particular, this file
+constructs no concrete `Fin 9` phase vector and proves no critical point of a
+concrete nine-edge or full-energy instance.  Those require a separately
 certified full-torus continuation and must not be inferred from these nodes.
 
 HONEST STATUS: proven (kernel checked; no `sorry`, no new axiom).
@@ -248,10 +250,13 @@ theorem c9Residual_two : c9Residual 2 = (16 / 45 : ℝ) * Real.pi := by
 
 /-! ### Isolation-bound implication -/
 
-/-- If a validated energy enclosure supplies the quadratic lower bound
-`H x >= H x0 + m * dist(x,x0)^2 / 2`, then every point on the radius-`r`
-boundary is at least `m*r^2/2` above the root.  The checker must establish the
-hypothesis on the whole ball; a sampled chord or NEB path is not such a proof. -/
+/-- Pointwise algebraic implication.  If a validated energy enclosure supplies
+the quadratic lower bound at this particular `x`, and `x` is on the radius-`r`
+boundary, then its energy gap is at least `m*r^2/2`.
+
+This theorem alone is not an escape-barrier theorem: it neither establishes the
+quadratic hypothesis at every boundary point nor proves that a trajectory
+crosses the boundary. -/
 theorem isolationBarrier_of_quadraticLower {E : Type*} [PseudoMetricSpace E]
     (H : E → ℝ) (x x0 : E) (m r : ℝ)
     (hquad : H x0 + m * dist x x0 ^ 2 / 2 ≤ H x)
@@ -259,6 +264,17 @@ theorem isolationBarrier_of_quadraticLower {E : Type*} [PseudoMetricSpace E]
     m * r ^ 2 / 2 ≤ H x - H x0 := by
   rw [hradius] at hquad
   linarith
+
+/-- Boundary packaging of the pointwise lemma.  A *global* quadratic lower
+bound implies the energy inequality at every point on the radius-`r` sphere.
+Path-crossing and existence of a validated global enclosure remain separate
+obligations. -/
+theorem isolationBoundary_of_globalQuadraticLower {E : Type*} [PseudoMetricSpace E]
+    (H : E → ℝ) (x0 : E) (m r : ℝ)
+    (hquad : ∀ x, H x0 + m * dist x x0 ^ 2 / 2 ≤ H x) :
+    ∀ x, dist x x0 = r → m * r ^ 2 / 2 ≤ H x - H x0 := by
+  intro x hradius
+  exact isolationBarrier_of_quadraticLower H x x0 m r (hquad x) hradius
 
 /-! ### Registry nodes -/
 
@@ -284,8 +300,8 @@ def node_c9Principal_cos_pos_iff_mem : NodeMeta :=
 
 def node_c9ConstraintBranchHessian_posDef : NodeMeta :=
   { decl := ``c9ConstraintBranchHessian_posDef, rung := 0, kind := .proven,
-    title := "Every disclosed C9(w=2) constraint branch has a positive-definite grounded Hessian under explicit positive-anchor graph hypotheses",
-    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (does not prove full-N1 continuation)" }
+    title := "Every disclosed C9(w=2) analytic residual has a positive-definite generic grounded form under explicit graph hypotheses; no concrete Fin 9 critical point is constructed",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (constraint skeleton only; no concrete C9/full-N1 root)" }
 
 def node_c9StrictIndex_cos_pos : NodeMeta :=
   { decl := ``c9StrictIndex_cos_pos, rung := 0, kind := .proven,
@@ -293,8 +309,8 @@ def node_c9StrictIndex_cos_pos : NodeMeta :=
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (analytic constraint branch only)" }
 
 def node_isolationBarrier_of_quadraticLower : NodeMeta :=
-  { decl := ``isolationBarrier_of_quadraticLower, rung := 0, kind := .proven,
-    title := "A quadratic energy lower enclosure on a radius-r boundary yields the certified lower escape barrier m*r^2/2",
-    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (checker must establish the enclosure; NEB is insufficient)" }
+  { decl := ``isolationBoundary_of_globalQuadraticLower, rung := 0, kind := .proven,
+    title := "A global quadratic energy lower bound implies gap at least m*r^2/2 at every radius-r boundary point (no path-crossing theorem)",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (global enclosure and path crossing remain separate obligations)" }
 
 end Foundation.Rung0

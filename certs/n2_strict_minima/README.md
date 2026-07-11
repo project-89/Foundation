@@ -1,36 +1,56 @@
-# N2 strict-minimum witness checker — schema v1
+# N2 strict-minimum exact self-test — schema v1
 
-This is the fail-closed algebra/integrity layer for a future C9 continuation
-certificate. It checks exact decimal interval witnesses for convergence,
-interval-Newton root containment, a positive Gershgorin eigenvalue lower bound,
-gauge removal and symmetry representatives, decoder interval margins, and the
-safe-direction isolation bound `m*r^2/2`. It also checks content hashes,
-checkpoint sequencing, and SHA-derived RNG seeds.
+Version 1 is deliberately small enough to be executable end to end. Its sole
+positive model is the anchored rational quadratic
 
-Version 1 accepts **only** `synthetic-checker-self-test`. Its executable model is
-the anchored quadratic
-`H(x,y) = x² + 0.1xy + 0.9y²`: the checker binds its configuration and analytic
-specification by hash, evaluates gradient intervals from each submitted box,
-checks Hessian bounds against the exact matrix, and recomputes codebook-distance
-bounds. Thus the passing fixture tests real arithmetic, not only JSON shape.
+`H(x,y) = x² + (1/10)xy + (9/10)y²`.
 
-Version 1 intentionally rejects `full-n1-continuation`: no reviewed interval
-evaluator for the actual N1 trigonometric energy exists yet. Consequently, its
-PASS is still an instrument self-test, never evidence that C9 has four full-torus
-minima. A later schema version must compute the energy/gradient/Hessian
-enclosures from a frozen N1 configuration rather than trusting their declaration.
+The checker binds the model, energy, and analytic root by fixed hashes. It uses
+`fractions.Fraction` for every proof-bearing operation: gradient interval
+enclosures, Gershgorin curvature, decoder margins, and `m r² / 2`. Decoder
+distance bounds are compared after exact squaring; the checker never calls a
+square root. The frozen anchor and unequal Hessian diagonal make the gauge and
+two-coordinate permutation cases executable facts rather than certificate
+declarations. `DIRECTION_AUDIT.md` records every acceptance inequality and its
+safe direction.
 
-Run the valid witness and all deterministic mutations:
+The checkpoint is genesis-only. `previous_sha256` must equal the fixed genesis
+identifier and `payload_sha256` is recomputed over the complete instance/root
+payload.
+
+Version 1 does **not** certify:
+
+- a convergence trace or numerical discovery process;
+- use of an RNG;
+- a general graph rank or automorphism enumeration;
+- the N1 trigonometric energy;
+- a concrete `Fin 9` C9 phase vector;
+- continuation of any analytic branch into the full torus.
+
+Those fields are rejected rather than accepted as self-attestation. In
+particular, `full-n1-continuation` fails closed. A PASS is an instrument
+self-test, never evidence that C9 has four full-torus minima.
+
+Three frozen exact countermodels exercise the scientific failure modes rather
+than changing verdict labels:
+
+- a saddle with an explicit negative-curvature direction;
+- an unanchored Laplacian with an explicit gauge null vector;
+- a positive quadratic where a sampled chord has energy 10 but an explicit
+  curved polyline exits the same radius with continuous-path upper bound 1.
+
+For the curved path, positive-definite quadratic convexity makes the maximum
+vertex energy an upper bound on every linear segment.
+
+Run everything with bytecode disabled:
 
 ```bash
-python3 certs/n2_strict_minima/test_checker.py
-python3 certs/n2_strict_minima/check.py \
+PYTHONDONTWRITEBYTECODE=1 python3 certs/n2_strict_minima/test_checker.py
+PYTHONDONTWRITEBYTECODE=1 python3 certs/n2_strict_minima/check.py \
   experiments/n2_strict_minima/fixtures/valid_synthetic.json --json
+PYTHONDONTWRITEBYTECODE=1 python3 certs/n2_strict_minima/check.py \
+  experiments/n2_strict_minima/fixtures/countermodel_curved_low_path.json --json
 ```
 
-The mutation set rejects malformed roots, unconverged endpoints, saddles,
-unremoved gauges, duplicate semantic labels, sampled-path false barriers,
-salted RNGs, and malformed checkpoints. The checker uses only the Python
-standard library. It is not wired into global CI while `LM-N2-C9-THEORY` remains
-a scout packet; a reviewed production schema and packet transition should make
-that wiring explicit.
+This scout instrument is not wired into global CI. Independent review must
+precede any CI promotion or production schema.
