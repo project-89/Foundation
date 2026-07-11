@@ -53,6 +53,8 @@ COMMIT_RE = re.compile(r"^[0-9a-f]{40,64}$")
 # because a new forged event could backdate itself. `enforcement_applies` also
 # checks the named commit's timestamp, so every new candidate tree is covered.
 REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER = "2026-07-11T15:18:00Z"
+EVENT_SOURCING_ENFORCEMENT_CUTOVER = "2026-07-11T08:47:00Z"
+PROGRAM_ENFORCEMENT_CUTOVER = "2026-07-11T09:32:00Z"
 
 # Review-bound artifact gates became transactional at this cutover.  Older
 # transition events remain valid because their referee event is already an
@@ -62,6 +64,11 @@ REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER = "2026-07-11T15:18:00Z"
 # that introduced an event, so a newly forged event cannot evade this by
 # backdating its payload or naming an older candidate commit.
 ARTIFACT_TRANSITION_SNAPSHOT_ENFORCEMENT_CUTOVER = "2026-07-11T22:45:00Z"
+# The exact tree immediately before transactional artifact rotation landed.
+# Existing receipt statuses are immutable baseline facts in this tree.  An
+# event introduced outside this anchor's causal past is new, even if its author
+# forges an old Git timestamp.
+ARTIFACT_STATE_ANCHOR_COMMIT = "d3905914658b545a9bdaacfd004c4437ef6de23a"
 ARTIFACT_ACTIVE_STATUSES = {"present", "frozen", "verified"}
 ARTIFACT_STATUS_TRANSITIONS = {
     "expected": {"present", "superseded"},
@@ -725,16 +732,24 @@ def prerequisites_satisfied(packet: dict[str, Any], packets: dict[str, dict[str,
 
 def matching_packet_artifacts(packet: dict[str, Any], spec: dict[str, Any]) -> list[dict[str, Any]]:
     statuses = set(spec.get("statuses", []))
-    kinds = set(spec.get("kinds", []))
-    gate_roles = set(spec.get("gate_roles", []))
     return [
         artifact
         for artifact in packet.get("artifacts", [])
         if isinstance(artifact, dict)
         and (not statuses or artifact.get("status") in statuses)
-        and (not kinds or artifact.get("kind") in kinds)
-        and (not gate_roles or artifact.get("gate_role") in gate_roles)
+        and artifact_matches_gate_spec(artifact, spec)
     ]
+
+
+def artifact_matches_gate_spec(
+    artifact: dict[str, Any], spec: dict[str, Any]
+) -> bool:
+    kinds = set(spec.get("kinds", []))
+    gate_roles = set(spec.get("gate_roles", []))
+    return (
+        (not kinds or artifact.get("kind") in kinds)
+        and (not gate_roles or artifact.get("gate_role") in gate_roles)
+    )
 
 
 def transition_artifact_errors(
@@ -798,6 +813,8 @@ def artifact_matches_receipt_errors(
     artifact: dict[str, Any],
     receipt_id: str,
     events: dict[str, dict[str, Any]],
+    *,
+    available_at_commit: str | None = None,
 ) -> list[str]:
     """Validate a packet artifact against its receipt, independent of status.
 
@@ -813,6 +830,18 @@ def artifact_matches_receipt_errors(
         or receipt.get("id") != receipt_id
     ):
         return [f"unknown or wrong artifact receipt event {receipt_id}"]
+    errors: list[str] = []
+    if available_at_commit is not None:
+        intro = event_intro_commit(receipt)
+        if intro is None:
+            errors.append(
+                f"artifact receipt {receipt_id} has no committed introduction"
+            )
+        elif not commit_is_ancestor(intro, available_at_commit):
+            errors.append(
+                f"artifact receipt {receipt_id} introduction {intro} is not an ancestor of "
+                f"candidate {available_at_commit}"
+            )
     payload = receipt.get("payload", {})
     comparisons = {
         "path": payload.get("path"),
@@ -822,7 +851,6 @@ def artifact_matches_receipt_errors(
         "repo": payload.get("repo", "foundation"),
         "commit": receipt.get("commit"),
     }
-    errors: list[str] = []
     for field, expected in comparisons.items():
         actual = artifact.get(field, "foundation" if field == "repo" else None)
         if actual != expected:
@@ -851,6 +879,9 @@ def review_bound_artifact_rotation(
     evidence: dict[str, Any],
     policy: dict[str, Any],
     events: dict[str, dict[str, Any]],
+    *,
+    require_causal_receipts: bool = True,
+    candidate_commit: str | None = None,
 ) -> tuple[dict[str, Any], list[str], list[dict[str, Any]], list[str]]:
     """Construct, but do not persist, one review-authorized artifact rotation."""
     spec = policy.get("transition_artifact_requirements", {}).get(key, {})
@@ -884,6 +915,8 @@ def review_bound_artifact_rotation(
     gate_roles = set(spec.get("gate_roles", []))
     kinds = set(spec.get("kinds", []))
     reviewed_set = set(reviewed_receipts)
+    causal_commit = candidate_commit or run_git("rev-parse", "HEAD")
+    reviewed_intro_commits: set[str] = set()
     for receipt_id in reviewed_receipts:
         artifact = index.get(receipt_id)
         if artifact is None:
@@ -901,7 +934,14 @@ def review_bound_artifact_rotation(
                 f"transition {key} review receipt {receipt_id} has disallowed kind "
                 f"{artifact.get('kind')!r}"
             )
-        errors.extend(artifact_matches_receipt_errors(packet.get("id", ""), artifact, receipt_id, events))
+        errors.extend(artifact_matches_receipt_errors(
+            packet.get("id", ""), artifact, receipt_id, events,
+            available_at_commit=causal_commit if require_causal_receipts else None,
+        ))
+        receipt = events.get(receipt_id)
+        intro = event_intro_commit(receipt) if receipt else None
+        if isinstance(intro, str):
+            reviewed_intro_commits.add(intro)
         status = artifact.get("status")
         if status not in ARTIFACT_ACTIVE_STATUSES:
             errors.append(
@@ -912,12 +952,36 @@ def review_bound_artifact_rotation(
                 f"transition {key} cannot promote artifact {receipt_id} from {status} to {promote_status}"
             )
 
+    # A receipt introduction transaction is the immutable generation marker.
+    # Every active artifact in the reviewed transaction(s), gate role(s), and
+    # allowed kind set must be reviewed together.  This prevents approving one
+    # half of a prereg/config pair and silently superseding its sibling.
+    candidate_cohort: set[str] = set()
+    for artifact in packet.get("artifacts", []):
+        if (
+            not isinstance(artifact, dict)
+            or artifact.get("status") not in ARTIFACT_ACTIVE_STATUSES
+            or not artifact_matches_gate_spec(artifact, spec)
+        ):
+            continue
+        receipt_id = artifact.get("receipt_event_id")
+        receipt = events.get(receipt_id) if isinstance(receipt_id, str) else None
+        intro = event_intro_commit(receipt) if receipt else None
+        if isinstance(receipt_id, str) and intro in reviewed_intro_commits:
+            candidate_cohort.add(receipt_id)
+    if reviewed_set != candidate_cohort:
+        errors.append(
+            f"transition {key} review receipt set differs from its causal candidate cohort: "
+            f"missing={sorted(candidate_cohort - reviewed_set)} "
+            f"extra={sorted(reviewed_set - candidate_cohort)}"
+        )
+
     prospective = clean_record(packet)
     prospective_artifacts = [dict(item) if isinstance(item, dict) else item for item in packet.get("artifacts", [])]
     prospective["artifacts"] = prospective_artifacts
     updates: list[dict[str, Any]] = []
     for artifact in prospective_artifacts:
-        if not isinstance(artifact, dict) or artifact.get("gate_role") not in gate_roles:
+        if not isinstance(artifact, dict) or not artifact_matches_gate_spec(artifact, spec):
             continue
         receipt_id = artifact.get("receipt_event_id")
         status = artifact.get("status")
@@ -925,6 +989,23 @@ def review_bound_artifact_rotation(
         if receipt_id in reviewed_set:
             target = promote_status if isinstance(promote_status, str) else None
         elif status in ARTIFACT_ACTIVE_STATUSES:
+            receipt = events.get(receipt_id) if isinstance(receipt_id, str) else None
+            intro = event_intro_commit(receipt) if receipt else None
+            causally_older = (
+                isinstance(intro, str)
+                and bool(reviewed_intro_commits)
+                and all(
+                    intro != reviewed_intro
+                    and commit_is_ancestor(intro, reviewed_intro)
+                    for reviewed_intro in reviewed_intro_commits
+                )
+            )
+            if not causally_older:
+                errors.append(
+                    f"transition {key} cannot supersede non-older artifact cohort "
+                    f"{receipt_id}: intro={intro} reviewed={sorted(reviewed_intro_commits)}"
+                )
+                continue
             target = "superseded"
         if target is None:
             continue
@@ -939,7 +1020,10 @@ def review_bound_artifact_rotation(
                 f"transition {key} illegal artifact status rotation {receipt_id}: {status}->{target}"
             )
             continue
-        errors.extend(artifact_matches_receipt_errors(packet.get("id", ""), artifact, receipt_id, events))
+        errors.extend(artifact_matches_receipt_errors(
+            packet.get("id", ""), artifact, receipt_id, events,
+            available_at_commit=causal_commit if require_causal_receipts else None,
+        ))
         updates.append(
             {
                 "receipt_event_id": receipt_id,
@@ -953,20 +1037,20 @@ def review_bound_artifact_rotation(
     return prospective, reviewed_receipts, updates, errors
 
 
+def event_is_after_artifact_anchor(event: dict[str, Any]) -> bool:
+    intro = event_intro_commit(event)
+    if intro is None:
+        # A prospective/uncommitted event is necessarily outside the legacy
+        # anchor and must carry the new snapshot now.
+        return True
+    return not commit_is_ancestor(intro, ARTIFACT_STATE_ANCHOR_COMMIT)
+
+
 def transition_snapshot_enforcement_applies(
     transition: dict[str, Any], policy: dict[str, Any]
 ) -> bool:
-    cutover = policy.get(
-        "artifact_transition_snapshot_cutover",
-        ARTIFACT_TRANSITION_SNAPSHOT_ENFORCEMENT_CUTOVER,
-    )
-    cutover_policy = {"enforcement_cutover": cutover}
-    if enforcement_applies(
-        transition.get("at", ""), transition.get("commit", ""), cutover_policy
-    ):
-        return True
-    intro = event_intro_commit(transition)
-    return isinstance(intro, str) and commit_time(intro) >= parse_time(cutover)
+    del policy  # the compiled Git anchor is deliberately not policy-relaxable
+    return event_is_after_artifact_anchor(transition)
 
 
 def review_bound_transition_artifact_errors(
@@ -982,8 +1066,15 @@ def review_bound_transition_artifact_errors(
     pre_packet = committed_packet_record(transition.get("commit", ""), packet_id)
     if pre_packet is None:
         return [f"transition {key} cannot load its committed pre-transition packet"]
+    snapshot_enforced = transition_snapshot_enforcement_applies(transition, policy)
     expected_packet, expected_receipts, expected_updates, errors = review_bound_artifact_rotation(
-        pre_packet, key, evidence, policy, events
+        pre_packet,
+        key,
+        evidence,
+        policy,
+        events,
+        require_causal_receipts=snapshot_enforced,
+        candidate_commit=transition.get("commit", ""),
     )
     del expected_packet  # only the canonical receipt/status delta is historical evidence
 
@@ -991,7 +1082,7 @@ def review_bound_transition_artifact_errors(
     snapshot_receipts = payload.get("artifact_receipt_ids")
     snapshot_updates = payload.get("artifact_status_updates")
     has_snapshot = snapshot_receipts is not None or snapshot_updates is not None
-    if transition_snapshot_enforcement_applies(transition, policy) and not (
+    if snapshot_enforced and not (
         isinstance(snapshot_receipts, list) and isinstance(snapshot_updates, list)
     ):
         errors.append(f"transition {key} lacks its immutable artifact receipt/status snapshot")
@@ -2707,6 +2798,23 @@ def validate_program(
         parse_time(policy.get("artifact_transition_snapshot_cutover", ""))
     except (TypeError, ValueError):
         errors.append("policy event/enforcement/artifact-transition cutover is invalid")
+    immutable_policy_boundaries = {
+        "event_sourcing_cutover": EVENT_SOURCING_ENFORCEMENT_CUTOVER,
+        "enforcement_cutover": PROGRAM_ENFORCEMENT_CUTOVER,
+        "artifact_transition_snapshot_cutover": ARTIFACT_TRANSITION_SNAPSHOT_ENFORCEMENT_CUTOVER,
+        "artifact_status_baseline_commit": ARTIFACT_STATE_ANCHOR_COMMIT,
+    }
+    for field, expected in immutable_policy_boundaries.items():
+        if policy.get(field) != expected:
+            errors.append(
+                f"policy {field} cannot relax the compiled boundary {expected}"
+            )
+    if not commit_exists(ARTIFACT_STATE_ANCHOR_COMMIT):
+        errors.append("compiled artifact status baseline commit does not exist")
+    elif not commit_is_ancestor(
+        ARTIFACT_STATE_ANCHOR_COMMIT, run_git("rev-parse", "HEAD")
+    ):
+        errors.append("artifact status baseline is not an ancestor of current HEAD")
 
     claim_fields = (
         "id", "title", "lane", "statement", "scope", "status", "priority",
@@ -4275,6 +4383,14 @@ def cmd_referee(args: argparse.Namespace) -> int:
             or receipt.get("packet") != args.packet
         ):
             raise ProgramError(f"invalid artifact receipt for referee binding: {receipt_id}")
+        receipt_intro = event_intro_commit(receipt)
+        if receipt_intro is None or not commit_is_ancestor(
+            receipt_intro, reviewed_commit
+        ):
+            raise ProgramError(
+                f"artifact receipt {receipt_id} is not committed in the reviewed candidate's "
+                f"causal history"
+            )
         if (
             receipt_id in punch_receipts
             and receipt.get("payload", {}).get("kind") != "punch-closure"
