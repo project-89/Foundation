@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:09:31.954988Z",
+  "branch": "codex/foundation-integration",
+  "commit": "290b80436a245c14a5ed10be217e2f5ea0a4f1cc",
+  "content_sha256": "6a54ca3c13f6b2941b578b0da5d4eba922398e4b86738a46f9117a0e27ac5564",
+  "id": "20260711T110931Z-LM-N2-C9-THEORY-handoff-6a54ca3c13f6",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Wire six-test scout checker into CI and build exact Lean; remain scout with no full-N1/C9 feasibility claim."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T110925Z-codex-sol-4d54c0db",
+    "status": "complete",
+    "summary": "Recovery handoff: integrated and hardened the C9 exact-rational scout checker. The original integration session correctly refused to claim historical same-packet events created by other sessions; this clean-base recovery records the result while an OPS regression will add a narrowly authenticated integrator-import rule.",
+    "validation": [
+      "N2 checker 6/6 PASS; strict PASS"
+    ]
+  },
+  "schema_version": 1
+}
