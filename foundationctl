@@ -3134,6 +3134,7 @@ def cmd_referee(args: argparse.Namespace) -> int:
         raise ProgramError(
             f"referee must review the exact current candidate commit {head}, not {reviewed_commit}"
         )
+    require_worktree_matches_commit(path, display, reviewed_commit)
     receipt_ids = list(dict.fromkeys(args.artifact_receipt or []))
     punch_receipts = list(dict.fromkeys(args.punch_closure_receipt or []))
     for receipt_id in receipt_ids + punch_receipts:
@@ -3163,8 +3164,7 @@ def cmd_referee(args: argparse.Namespace) -> int:
         dirty_candidate_paths = sorted(
             candidate_path
             for candidate_path in working_tree_changed_paths()
-            if candidate_path != display
-            and not session_owns_event_path(session, candidate_path)
+            if not session_owns_event_path(session, candidate_path)
         )
         if dirty_candidate_paths:
             raise ProgramError(
@@ -3298,12 +3298,10 @@ def cmd_transition(args: argparse.Namespace) -> int:
                 and not evidence_payload.get("punch_closure_receipt_ids")
             ):
                 raise ProgramError("PASS-WITH-PUNCHES cannot promote without punch-closure receipts")
-            allowed_report = evidence_payload.get("report")
             drift_paths = sorted(
                 candidate_path
                 for candidate_path in working_tree_changed_paths()
-                if candidate_path != allowed_report
-                and not session_owns_event_path(session, candidate_path)
+                if not session_owns_event_path(session, candidate_path)
             )
             if drift_paths:
                 raise ProgramError(

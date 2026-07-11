@@ -44,6 +44,74 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
         run(repo, "./foundationctl", "check", "--strict", expect=0)
         return repo
 
+    def start_control_plane_referee(self, repo: Path, report: str) -> str:
+        start = run(
+            repo,
+            "./foundationctl", "session-start",
+            "--actor", "fresh-control-plane-referee", "--provider", "other",
+            "--packet", "OPS-CONTROL-PLANE", "--role", "built_rig_referee",
+            "--mode", "write", "--path", report,
+            expect=0,
+        )
+        return start.stdout.splitlines()[0]
+
+    def record_control_plane_referee(self, repo: Path, sid: str, report: str):
+        return run(
+            repo,
+            "./foundationctl", "record-referee",
+            "--packet", "OPS-CONTROL-PLANE", "--session", sid,
+            "--review-kind", "software", "--verdict", "PASS",
+            "--report", report, "--summary", "committed report identity test",
+        )
+
+    def test_referee_report_must_be_exactly_committed_at_head(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+
+            untracked = self.clone_fixture(tmp, "untracked-referee-report")
+            untracked_report = "docs/referee_transcripts/CONTROL_PLANE_UNTRACKED_REPORT.md"
+            sid = self.start_control_plane_referee(untracked, untracked_report)
+            (untracked / untracked_report).write_text("# Untracked review\n", encoding="utf-8")
+            blocked = self.record_control_plane_referee(untracked, sid, untracked_report)
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("evidence path is not a file in commit", blocked.stderr)
+
+            dirty = self.clone_fixture(tmp, "dirty-referee-report")
+            dirty_report = "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md"
+            sid = self.start_control_plane_referee(dirty, dirty_report)
+            report_path = dirty / dirty_report
+            report_path.write_text(
+                report_path.read_text(encoding="utf-8") + "\npost-commit mutation\n",
+                encoding="utf-8",
+            )
+            blocked = self.record_control_plane_referee(dirty, sid, dirty_report)
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("evidence bytes differ from commit", blocked.stderr)
+
+            committed = self.clone_fixture(tmp, "committed-referee-report")
+            committed_report = "docs/referee_transcripts/CONTROL_PLANE_COMMITTED_REPORT.md"
+            (committed / committed_report).write_text("# Committed review\n\nPASS.\n", encoding="utf-8")
+            run(committed, "git", "add", committed_report, expect=0)
+            run(committed, "git", "commit", "-m", "add exact referee report", expect=0)
+            sid = self.start_control_plane_referee(committed, committed_report)
+            accepted = self.record_control_plane_referee(committed, sid, committed_report)
+            self.assertEqual(accepted.returncode, 0, accepted.stderr)
+            event_path = committed / accepted.stdout.strip()
+            event = json.loads(event_path.read_text(encoding="utf-8"))
+            self.assertEqual(event["commit"], run(committed, "git", "rev-parse", "HEAD", expect=0).stdout.strip())
+            self.assertEqual(event["payload"]["reviewed_commit"], event["commit"])
+            self.assertEqual(
+                event["payload"]["sha256"],
+                hashlib.sha256((committed / committed_report).read_bytes()).hexdigest(),
+            )
+            (committed / committed_report).write_text(
+                "# Mutated after receipt\n",
+                encoding="utf-8",
+            )
+            invalid = run(committed, "./foundationctl", "check", "--strict")
+            self.assertEqual(invalid.returncode, 1)
+            self.assertIn(f"SHA-256 mismatch for {committed_report}", invalid.stdout)
+
     def test_second_round_bypasses_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             tmp = Path(tmp_text)

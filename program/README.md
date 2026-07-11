@@ -137,11 +137,15 @@ Fresh context is procedural separation, not independent replication.
 
 The latest applicable review dominates older reviews, including when it is
 FATAL. A promoting review names the exact unchanged candidate commit and every
-content-addressed artifact receipt it inspected. The worktree may differ from
-that commit only at the referee report and session-owned event files. A
+content-addressed artifact receipt it inspected. Finalize the referee report,
+commit it with the exact candidate tree it reviews, and only then run
+`record-referee` against that HEAD. The worktree may differ from that commit only
+at session-owned event files; the report is never exempt. Never edit a report
+after its receipt is recorded: corrections require a new committed report and a
+new receipt. A
 `PASS-WITH-PUNCHES` cannot promote until receipts whose artifact kind is exactly
-`punch-closure` are attached. Record the review and its transition against one
-candidate tree, then commit them together.
+`punch-closure` are attached. Record the review and its transition without
+changing the reviewed tree, then commit their event/packet mutations together.
 
 Every durable mutation (`record-artifact`, `record-import`, `record-referee`,
 `transition`, and `handoff`) is session-bound. The command verifies the active

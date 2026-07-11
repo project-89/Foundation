@@ -307,6 +307,9 @@ instrument regression with negative countermodels, not vehicle feasibility or st
   blind, reachable **both ways** (the null must be able to win), and fired against a **pinned commit**.
   Adversarial verification substitutes for human blind-approval. **Name the strongest null in the prereg and
   run it** (§0.2). State every arm's selection budget (§0).
+- **Referee reports are committed evidence:** finalize and commit the report with the exact candidate tree,
+  then run `record-referee` at that HEAD. Never record a receipt from untracked or dirty report bytes, and
+  never edit the report after recording it; a correction is a new committed report and a new receipt.
 - **The spine doc:** when you change a claim, change its *label* and cite the *verified* source. Unverified ⇒
   mark provisional and say what is unverified.
 - **`SCAFFOLD_STATUS.md`:** keep it honest. Uncompiled Lean is `unverified-pending-build`, not done.
