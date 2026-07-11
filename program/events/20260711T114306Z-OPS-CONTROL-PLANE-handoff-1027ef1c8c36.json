@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:43:06.231387Z",
+  "branch": "codex/foundation-integration",
+  "commit": "1b3c6b083325686510a7f11a46e53a1a08d600b0",
+  "content_sha256": "1027ef1c8c3668113b18135401dd3480b322ccbc7301a3e4bd3a796ebaca226d",
+  "id": "20260711T114306Z-OPS-CONTROL-PLANE-handoff-1027ef1c8c36",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Persist the final architecture declaration PASS, update canonical state/claim records, then run full CI."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T114120Z-codex-sol-30b2c919",
+    "status": "complete",
+    "summary": "Closed the architecture referee's two test-maintenance punches by making the prerequisite and WIP fixtures construct their own blocked preconditions instead of depending on mutable live packet stages/counts. Refreshed generated views after the final architecture handoff.",
+    "validation": [
+      "integration tests 3/3 PASS in 68.969s; render current"
+    ]
+  },
+  "schema_version": 1
+}
