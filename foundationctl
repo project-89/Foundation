@@ -73,6 +73,75 @@ REQUIRED_ARCH_EXOGENOUS_IDS = {
     "EX-TEACHER", "EX-NUDGE", "EX-GOAL", "EX-OUTCOME", "EX-WORK",
     "EX-ARCHIVE-DATA",
 }
+REQUIRED_EXOGENOUS_CONTRACTS = {
+    "EX-TEACHER": ("external_process", "external", (("EAR", "teacher_geometry"),)),
+    "EX-NUDGE": ("external_process", "external", (("LEARNING", "task_nudge"),)),
+    "EX-GOAL": (
+        "external_process", "frontier",
+        (("AGENCY", "goal"), ("N2", "goal"), ("THOUGHT", "goal")),
+    ),
+    "EX-OUTCOME": (
+        "organ_port", "frontier",
+        (("AGENCY", "outcome"), ("TEMPORAL", "outcome"), ("THOUGHT", "outcome_history")),
+    ),
+    "EX-WORK": (
+        "external_process", "frontier",
+        (("ANALOG", "device_energy"), ("BODY", "bath_and_work"), ("THOUGHT", "external_work")),
+    ),
+    "EX-ARCHIVE-DATA": (
+        "external_process", "frontier", (("ARCHIVE", "external_write_selection"),),
+    ),
+}
+REQUIRED_ARCH_GAP_CONTRACTS = {
+    "GAP-LEARNING-RUNTIME": (
+        "missing_mechanism", "minimal_learner", "LM-EP-LOCAL-LEARNING",
+        ("EAR", "LANGUAGE", "MOUTH", "TEMPORAL"),
+    ),
+    "GAP-STABILITY-PLASTICITY": (
+        "integration_contract", "continual_language", None, ("AGENCY", "LANGUAGE"),
+    ),
+    "GAP-GROUNDED-WORLD-ACTION-LOOP": (
+        "missing_mechanism", "autonomous_mind", "LM-WORLD-ACTION-LOOP", ("AGENCY",),
+    ),
+    "GAP-VALUE-MODULATOR": (
+        "missing_mechanism", "autonomous_mind", None, ("AGENCY", "TEMPORAL"),
+    ),
+    "GAP-WORKING-CONTEXT": (
+        "missing_mechanism", "continual_language", "LM-RETENTION-CRITICAL",
+        ("LANGUAGE", "THOUGHT"),
+    ),
+    "GAP-AMPLITUDE-DRIVEN-BODY": ("missing_mechanism", "thesis", None, ()),
+    "GAP-COHERENCE-CAUSAL-ADVANTAGE": (
+        "crosscutting_claim", "thesis", "LM-COHERENCE-CAUSAL", (),
+    ),
+    "GAP-THERMODYNAMIC-ACCOUNTING": (
+        "crosscutting_claim", "thesis", "PHY-NEGENTROPY-ACCOUNTING", (),
+    ),
+    "GAP-SCALE-SUBSTRATE-TRANSFER": (
+        "crosscutting_claim", "thesis", "FND-SCALE-SUBSTRATE-INVARIANCE", ("ANALOG",),
+    ),
+    "GAP-RESOURCE-SCALING": (
+        "crosscutting_claim", "deployment", "LM-RESOURCE-ADVANTAGE", ("ANALOG", "PI"),
+    ),
+}
+REQUIRED_LANGUAGE_ABLATION = {
+    "disabled_nodes": {"LANGUAGE"},
+    "disabled_ports": {"EAR.teacher_geometry", "MOUTH.language_render"},
+    "disabled_exogenous": {"EX-TEACHER"},
+    "preserved_path": "PATH-AUTONOMOUS-MIND",
+    "required_capabilities": {
+        "grounded_world_loop", "internal_state_evolution", "archive_replay",
+        "agency", "nonlinguistic_action",
+    },
+}
+REQUIRED_ACTUATION_ROUTE = {
+    "id": "ACTUATOR-ROUTE-V1",
+    "decision_owner": "AGENCY",
+    "gate_interface": "IF-AGENCY-MOUTH",
+    "actuator_owner": "MOUTH",
+    "world_interface": "IF-MOUTH-WORLD",
+    "world_input_port": "action",
+}
 REQUIRED_ARCH_PATH_NODES = {
     "PATH-MINIMAL-ADAPTIVE": {
         "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
@@ -304,6 +373,17 @@ def committed_file_bytes(commit: str, path_text: str) -> bytes | None:
     return proc.stdout if proc.returncode == 0 else None
 
 
+def committed_blob_metadata(commit: str, path_text: str) -> tuple[str, int] | None:
+    """Return the SHA-256 and byte length of an exact Git blob at a commit."""
+    path = PurePosixPath(path_text)
+    if path.is_absolute() or ".." in path.parts or str(path) in {"", "."}:
+        return None
+    content = committed_file_bytes(commit, path.as_posix())
+    if content is None:
+        return None
+    return hashlib.sha256(content).hexdigest(), len(content)
+
+
 def require_worktree_matches_commit(path: Path, path_text: str, commit: str) -> None:
     if path.is_symlink() or not path.is_file():
         raise ProgramError(f"committed evidence must be a regular non-symlink file: {path_text}")
@@ -515,6 +595,7 @@ def architecture_latency_errors(
     consumer_clock: Any,
     clock_orders: dict[str, int],
     feedback: bool,
+    phase_semantics: Any,
 ) -> list[str]:
     """Validate bounded tick/epoch semantics instead of accepting clock labels alone."""
     errors: list[str] = []
@@ -542,6 +623,21 @@ def architecture_latency_errors(
         and delivery != "next_epoch"
     ):
         errors.append(f"{label}: later-to-earlier clock delivery must cross an epoch")
+    if not isinstance(phase_semantics, dict):
+        errors.append(f"{label}: phase_semantics is not an object")
+    else:
+        expected_producer = f"after_{producer_clock}_commit"
+        expected_consumer = f"before_{consumer_clock}_read"
+        expected_ordering = {
+            "same_epoch": "same_epoch_after_producer",
+            "next_epoch": "previous_epoch_value",
+        }.get(delivery)
+        if phase_semantics.get("producer_phase") != expected_producer:
+            errors.append(f"{label}: producer phase must be {expected_producer}")
+        if phase_semantics.get("consumer_phase") != expected_consumer:
+            errors.append(f"{label}: consumer phase must be {expected_consumer}")
+        if phase_semantics.get("ordering") != expected_ordering:
+            errors.append(f"{label}: phase ordering disagrees with latency delivery")
     return errors
 
 
@@ -550,6 +646,7 @@ def architecture_validation_errors(
     claims: dict[str, dict[str, Any]],
     packets: dict[str, dict[str, Any]],
     arch_schema: dict[str, Any],
+    events: dict[str, dict[str, Any]] | None = None,
 ) -> list[str]:
     """Fail-closed validation of the synthesis map's declared runtime contracts.
 
@@ -557,6 +654,7 @@ def architecture_validation_errors(
     deliberately does not promote any scientific mechanism or thesis.
     """
     errors: list[str] = []
+    events = events or {}
     arch_label = str(ARCH_PATH.relative_to(ROOT))
     errors.extend(require_fields(architecture, ARCHITECTURE_FIELDS, arch_label))
     errors.extend(schema_errors(architecture, arch_schema, arch_label))
@@ -673,6 +771,33 @@ def architecture_validation_errors(
             law = parameter.get("update_law", {})
             if isinstance(law, dict) and law.get("status") != parameter.get("status"):
                 errors.append(f"architecture parameter {parameter_id}: update-law status drift")
+            bounds = parameter.get("bounds", {})
+            if not isinstance(bounds, dict):
+                bounds = {}
+            magnitude = bounds.get("magnitude", {})
+            lower = bounds.get("lower", {})
+            upper = bounds.get("upper", {})
+            magnitude = magnitude if isinstance(magnitude, dict) else {}
+            lower = lower if isinstance(lower, dict) else {}
+            upper = upper if isinstance(upper, dict) else {}
+            if bounds.get("policy") != "packet_frozen_symmetric":
+                errors.append(f"architecture parameter {parameter_id}: unsupported bound policy")
+            if magnitude != {"symbol": "declared_max", "domain": "positive_finite"}:
+                errors.append(f"architecture parameter {parameter_id}: magnitude is not positive-finite")
+            if lower.get("symbol") != magnitude.get("symbol") or upper.get("symbol") != magnitude.get("symbol"):
+                errors.append(f"architecture parameter {parameter_id}: bound symbols disagree")
+            lower_coefficient = lower.get("coefficient")
+            upper_coefficient = upper.get("coefficient")
+            if (
+                not isinstance(lower_coefficient, (int, float))
+                or isinstance(lower_coefficient, bool)
+                or not isinstance(upper_coefficient, (int, float))
+                or isinstance(upper_coefficient, bool)
+                or lower_coefficient >= upper_coefficient
+            ):
+                errors.append(f"architecture parameter {parameter_id}: bounds are not ordered")
+            if lower_coefficient != -1 or upper_coefficient != 1:
+                errors.append(f"architecture parameter {parameter_id}: symmetric bound coefficients drift")
             if isinstance(law, dict) and law.get("application") == "external_delta":
                 parameter_applications.append((organ_id, str(application_port), str(parameter_id)))
 
@@ -681,6 +806,13 @@ def architecture_validation_errors(
             "architecture organ IDs drift: "
             f"missing={sorted(REQUIRED_ARCH_ORGAN_IDS - organ_ids)} "
             f"extra={sorted(organ_ids - REQUIRED_ARCH_ORGAN_IDS)}"
+        )
+    world_input_ids = {
+        port_id for (organ_id, port_id) in input_ports if organ_id == "WORLD"
+    }
+    if world_input_ids != {"action"}:
+        errors.append(
+            f"architecture WORLD input-port set drift: {sorted(world_input_ids)} != ['action']"
         )
     for organ_id, deps in organ_edges.items():
         for dep in deps:
@@ -758,6 +890,7 @@ def architecture_validation_errors(
             consumer_clock=consumer_clock,
             clock_orders=clock_orders,
             feedback=bool(interface.get("feedback")),
+            phase_semantics=interface.get("phase_semantics"),
         ))
         if not interface.get("feedback") and source not in organ_edges.get(target, []):
             errors.append(
@@ -839,8 +972,28 @@ def architecture_validation_errors(
                 consumer_clock=consumer_clock,
                 clock_orders=clock_orders,
                 feedback=False,
+                phase_semantics=target.get("phase_semantics"),
             ))
             producers.setdefault((str(target_ref[0]), str(target_ref[1])), []).append(str(channel_id))
+        source_kind = source.get("kind") if isinstance(source, dict) else None
+        observed_contract = (
+            source_kind,
+            channel.get("status"),
+            tuple(sorted(target_refs)),
+        )
+        expected_contract = REQUIRED_EXOGENOUS_CONTRACTS.get(channel_id)
+        if expected_contract is not None and observed_contract != expected_contract:
+            errors.append(
+                f"exogenous channel {channel_id}: identity/target contract drift "
+                f"{observed_contract} != {expected_contract}"
+            )
+        legality = channel.get("legality", {})
+        if not isinstance(legality, dict) or legality.get("autonomous_claim_compatible") is not False:
+            errors.append(
+                f"exogenous channel {channel_id}: exogenous data cannot count as autonomous evidence"
+            )
+        if any(target[0] == "WORLD" for target in target_refs):
+            errors.append(f"exogenous channel {channel_id}: direct WORLD mutation is forbidden")
     if exogenous_ids != REQUIRED_ARCH_EXOGENOUS_IDS:
         errors.append(
             "architecture exogenous IDs drift: "
@@ -871,11 +1024,16 @@ def architecture_validation_errors(
             )
 
     actuation = architecture.get("actuation_policy", {})
+    if not isinstance(actuation, dict):
+        actuation = {}
+    for key, expected in REQUIRED_ACTUATION_ROUTE.items():
+        if actuation.get(key) != expected:
+            errors.append(f"architecture actuation policy {key} drift")
     world_port = actuation.get("world_input_port")
     world_writers = [
         interface.get("id")
         for interface in architecture.get("interfaces", [])
-        if interface.get("to") == "WORLD" and interface.get("to_port") == world_port
+        if interface.get("to") == "WORLD"
     ]
     if world_writers != [actuation.get("world_interface")]:
         errors.append(
@@ -961,6 +1119,13 @@ def architecture_validation_errors(
     for ablation in ablations:
         if not isinstance(ablation, dict):
             continue
+        for field in ("disabled_nodes", "disabled_ports", "disabled_exogenous", "required_capabilities"):
+            if set(ablation.get(field, [])) != REQUIRED_LANGUAGE_ABLATION[field]:
+                errors.append(
+                    f"architecture ablation {ablation.get('id')}: exact {field} profile drift"
+                )
+        if ablation.get("preserved_path") != REQUIRED_LANGUAGE_ABLATION["preserved_path"]:
+            errors.append(f"architecture ablation {ablation.get('id')}: preserved path drift")
         for node in ablation.get("disabled_nodes", []):
             if node not in organ_ids:
                 errors.append(f"architecture ablation {ablation.get('id')}: unknown node {node}")
@@ -1005,6 +1170,19 @@ def architecture_validation_errors(
         unknown_blocks = sorted(set(gap.get("blocks", [])) - organ_ids)
         if unknown_blocks:
             errors.append(f"coverage frontier {gap_id}: unknown blocked organs {unknown_blocks}")
+        observed_contract = (
+            gap.get("class"), gap.get("criticality"), gap.get("claim_id"),
+            tuple(sorted(gap.get("blocks", []))),
+        )
+        expected_contract = REQUIRED_ARCH_GAP_CONTRACTS.get(gap_id)
+        if expected_contract is not None and observed_contract != expected_contract:
+            errors.append(
+                f"coverage frontier {gap_id}: identity contract drift "
+                f"{observed_contract} != {expected_contract}"
+            )
+        for field in ("hidden_assumptions", "strongest_nulls", "lean_targets"):
+            if not gap.get(field):
+                errors.append(f"coverage frontier {gap_id}: {field} cannot be empty")
     if gap_ids != REQUIRED_ARCH_GAP_IDS:
         errors.append(
             "architecture coverage gap IDs drift: "
@@ -1033,6 +1211,8 @@ def architecture_validation_errors(
             artifacts = step.get("artifacts", [])
             if status == "open" and evidence_class != "synthesis_only":
                 errors.append(f"experiment ladder {step_id}: open rung must be synthesis_only")
+            if status == "open" and artifacts:
+                errors.append(f"experiment ladder {step_id}: open rung cannot carry closure receipts")
             if status in closed_evidence:
                 if evidence_class not in closed_evidence[status]:
                     errors.append(
@@ -1041,9 +1221,54 @@ def architecture_validation_errors(
                 if not artifacts:
                     errors.append(f"experiment ladder {step_id}: terminal rung lacks artifact receipt")
             for artifact in artifacts:
-                present, resolved = repo_path_status(artifact, "foundation")
-                if not present:
-                    errors.append(f"experiment ladder {step_id}: missing artifact {resolved}")
+                if not isinstance(artifact, dict):
+                    errors.append(f"experiment ladder {step_id}: closure receipt is not typed")
+                    continue
+                if artifact.get("claim_id") != organ.get("claim_id"):
+                    errors.append(f"experiment ladder {step_id}: closure receipt claim mismatch")
+                if artifact.get("packet_id") != packet_id:
+                    errors.append(f"experiment ladder {step_id}: closure receipt packet mismatch")
+                if artifact.get("evidence_kind") != evidence_class:
+                    errors.append(f"experiment ladder {step_id}: closure receipt evidence-class mismatch")
+                commit = artifact.get("commit")
+                path_text = artifact.get("path")
+                metadata = (
+                    committed_blob_metadata(commit, path_text)
+                    if isinstance(commit, str) and isinstance(path_text, str)
+                    else None
+                )
+                if metadata is None:
+                    errors.append(f"experiment ladder {step_id}: closure receipt has no exact Git blob")
+                elif metadata != (artifact.get("sha256"), artifact.get("bytes")):
+                    errors.append(f"experiment ladder {step_id}: closure receipt blob metadata mismatch")
+                event_id = artifact.get("event_id")
+                event = events.get(event_id)
+                payload = event.get("payload", {}) if isinstance(event, dict) else {}
+                if (
+                    not event
+                    or event.get("kind") != "artifact"
+                    or event.get("packet") != packet_id
+                    or payload.get("path") != path_text
+                    or payload.get("sha256") != artifact.get("sha256")
+                    or payload.get("bytes") != artifact.get("bytes")
+                ):
+                    errors.append(f"experiment ladder {step_id}: closure receipt event mismatch")
+            if status in closed_evidence:
+                if not isinstance(packet_id, str):
+                    errors.append(f"experiment ladder {step_id}: terminal rung must be packet-bound")
+                else:
+                    packet = packets.get(packet_id, {})
+                    if organ.get("claim_id") not in packet.get("claim_ids", []):
+                        errors.append(f"experiment ladder {step_id}: packet does not carry organ claim")
+                    expected_stage = {
+                        "complete": "complete",
+                        "void": "void",
+                        "referee_blocked": "referee_blocked",
+                    }[status]
+                    if packet.get("stage") != expected_stage:
+                        errors.append(
+                            f"experiment ladder {step_id}: packet stage is not {expected_stage}"
+                        )
 
     thesis_ids: set[str] = set()
     thesis_claims: set[str] = set()
@@ -1667,7 +1892,9 @@ def validate_program(
 
     architecture = read_json(ARCH_PATH)
     arch_schema = read_json(ARCH_SCHEMA_PATH)
-    errors.extend(architecture_validation_errors(architecture, claims, packets, arch_schema))
+    errors.extend(architecture_validation_errors(
+        architecture, claims, packets, arch_schema, events=events
+    ))
 
     active_stages = set(policy.get("active_stages", []))
     active_packets = [p for p in packets.values() if p.get("stage") in active_stages]
