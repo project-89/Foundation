@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T12:15:16.400029Z",
+  "branch": "codex/foundation-integration",
+  "commit": "2e66ca4e4d0bbd0f9139dbeb9ea68c298da69776",
+  "content_sha256": "e2338b16e5508810ed4e7efd5c666712807f4d1c0ba57ab1aae30328e24328a7",
+  "id": "20260711T121516Z-LM-N2-C9-THEORY-handoff-e2338b16e550",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Any concrete Fin 9/full-N1 evaluator or continuation must open a new preregistered packet with separately assigned fresh-context review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T121359Z-codex-sol-fc256642",
+    "status": "complete",
+    "summary": "Moved the schema-v1 self-test from claim certs into the typed non-evidence instrument_regressions field; renamed certificate/continuation roles and artifacts; removed every continuation success criterion; and confined this scout packet to the landed analytic skeleton plus negative instrument regression.",
+    "validation": [
+      "./foundationctl check --strict; python3 certs/n2_strict_minima/test_checker.py; typed regression unit tests"
+    ]
+  },
+  "schema_version": 1
+}
