@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-arch-v3-referee",
+  "at": "2026-07-11T21:14:28.664161Z",
+  "branch": "codex/capability-path-rereferee",
+  "commit": "0db965d4333bc24b43ebcfa433c12ffbdedf5ff3",
+  "content_sha256": "f481812f5ecd3b43535b006c5f7f091a58e933cf16b7628584417d9a53fb810e",
+  "id": "20260711T211428Z-LM-ARCH-V3-handoff-f481812f5ecd",
+  "kind": "handoff",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator should import the report, referee receipt, and this handoff without transitioning LM-ARCH-V3. Keep scout/synthesis_only; create a separately reviewed non-synthesis packet with concrete source bytes and numerical budgets before any capability rung."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T210701Z-fresh-lm-arch-v3-referee-4748f6ee",
+    "status": "complete",
+    "summary": "Fresh hostile rereferee PASS on the exact capability-profile static semantic seal. Prior FATAL F1-F3 are closed: 9/7/0/7/9 pre-binding orphans reproduce; all 32/56/74/57/22 live inputs have one post-profile source; 32 distinct bindings and registry hash 86d6f099...5528 match; source/budget/identity/C2/swap/duplicate/autonomy probes fail closed. No scientific compute, capability evidence, rung promotion, or packet transition.",
+    "validation": [
+      "./foundationctl check --strict; ./foundationctl render --check; python3 -m unittest -q tests.test_foundationctl; focused in-memory hostile census/mutation probe"
+    ]
+  },
+  "schema_version": 1
+}
