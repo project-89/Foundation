@@ -15,8 +15,8 @@
     "Full system beats fixed M-1, hash, scrambled ear, mouth-off and untrained mouth with symmetric selection"
   ],
   "prerequisites": [],
-  "roles": {"orchestrator": "michael", "author": "", "referee": "", "builder": "", "built_rig_referee": "", "executor": "", "adjudicator": "", "integrator": "codex-sol"},
-  "write_scope": ["docs/*EAR*MOUTH*", "experiments/ep_kuramoto/*ear*mouth*", "program/packets/LM-SEMANTIC-EAR-MOUTH.json"],
+  "roles": {"orchestrator": "michael", "author": "codex-ear-mouth-author", "referee": "fresh-ear-mouth-referee", "builder": "codex-ear-mouth-builder", "built_rig_referee": "fresh-ear-mouth-built-referee", "executor": "ear-mouth-executor", "adjudicator": "fresh-ear-mouth-adjudicator", "integrator": "codex-sol"},
+  "write_scope": ["docs/*EAR*MOUTH*", "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_*", "experiments/ep_kuramoto/*ear*mouth*", "program/packets/LM-SEMANTIC-EAR-MOUTH.json"],
   "artifacts": [
     {"kind": "prior-void", "path": "experiments/ep_kuramoto/ear_mouth_training_results.json", "status": "verified", "sha256": "7f004cc0c60be85f28e4dfd313f55518a11eaa95649ab8a753451e40eac79b29", "bytes": 28110, "commit": "ba025b8cacbc3ad945e95a0dd5c17bfe8298e7b0", "legacy_import": true},
     {"kind": "fresh-prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG.md", "status": "expected"}
