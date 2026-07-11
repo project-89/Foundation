@@ -3178,7 +3178,7 @@ def validate_settle_manifest(manifest: Sequence[Mapping[str, Any]], receipt: Map
     if len(manifest) != sum(EXPECTED_MANIFEST_COUNTS.values()):
         raise RigInvalid("RIG-INVALID-SETTLE", "settle call total")
     for ordinal, item in enumerate(manifest):
-        if tuple(item.keys()) != CALL_ID_KEYS or item["call_ordinal"] != ordinal:
+        if set(item.keys()) != set(CALL_ID_KEYS) or item["call_ordinal"] != ordinal:
             raise RigInvalid("RIG-INVALID-SETTLE", f"settle identity {ordinal}")
     if sha256_bytes(canonical_json_bytes(list(manifest))) != receipt.get("sha256"):
         raise RigInvalid("RIG-INVALID-SETTLE", "settle manifest hash")
