@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-arch-v3-referee",
+  "at": "2026-07-11T11:44:37.785290Z",
+  "branch": "codex/foundation-integration",
+  "commit": "d26b2ba0253a99cdffeecb664152bfd1cac9d8e1",
+  "content_sha256": "e708f284bccf2374d8ddcf5e10456e0b96ec3a1071bc6acd78869fe359778f16",
+  "id": "20260711T114437Z-LM-ARCH-V3-referee-e708f284bccf",
+  "kind": "referee",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "fresh-context procedural separation; architecture declaration QA only, not scientific replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/LM_ARCH_V3_DECLARATION_PASS_2026-07-11.md",
+    "review_kind": "design",
+    "reviewed_commit": "d26b2ba0253a99cdffeecb664152bfd1cac9d8e1",
+    "role": "referee",
+    "session": "20260711T114355Z-fresh-lm-arch-v3-referee-fd959555",
+    "sha256": "a8cb6ec0f21ec3e4ddb1dbe05b562c6b3b983bffc4eb0c8f39570343e8f113ea",
+    "summary": "Internal declaration consistency passes on core c62bb46, rebound to clean HEAD d26b2ba after confirming no declaration-bearing diff; no scientific capability is certified.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

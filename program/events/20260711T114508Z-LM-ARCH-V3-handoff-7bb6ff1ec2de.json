@@ -1,0 +1,34 @@
+{
+  "actor": "fresh-lm-arch-v3-referee",
+  "at": "2026-07-11T11:45:08.847351Z",
+  "branch": "codex/foundation-integration",
+  "commit": "d26b2ba0253a99cdffeecb664152bfd1cac9d8e1",
+  "content_sha256": "7bb6ff1ec2de4a5250343bfe941ac32e677c6c0f18775bfedb49f6f038ac7538",
+  "id": "20260711T114508Z-LM-ARCH-V3-handoff-7bb6ff1ec2de",
+  "kind": "handoff",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md",
+      " M program/packets/LM-ARCH-V3.json",
+      "?? docs/referee_transcripts/LM_ARCH_V3_DECLARATION_PASS_2026-07-11.md",
+      "?? program/events/20260711T114437Z-LM-ARCH-V3-referee-e708f284bccf.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Keep LM-ARCH-V3 at scout; create a dedicated code-reviewed non-synthesis prereg packet before any first rung closure."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T114355Z-fresh-lm-arch-v3-referee-fd959555",
+    "status": "complete",
+    "summary": "Persisted internal-declaration PASS for Living Mind Architecture V3: scientific declaration core c62bb46 is unchanged in current HEAD d26b2ba, all 54 rungs remain open and sealed, autonomous ablation is producer-closed with task nudge off, and no scientific capability or packet stage was promoted.",
+    "validation": [
+      "./foundationctl check --strict",
+      "python3 -m unittest -v tests.test_foundationctl.ProgramValidationTests.test_architecture_referee_mutations_fail_closed",
+      "./foundationctl render --check"
+    ]
+  },
+  "schema_version": 1
+}

@@ -65,10 +65,11 @@
     {"kind": "v3-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_REFEREE_2026-07-11.md", "status": "present"},
     {"kind": "v3-second-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_REREFEREE_2026-07-11.md", "status": "present"},
     {"kind": "v3-third-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_FINAL_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "v3-fourth-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_CLOSURE_REFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "v3-fourth-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_CLOSURE_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "v3-declaration-pass", "path": "docs/referee_transcripts/LM_ARCH_V3_DECLARATION_PASS_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "scout", "at": "2026-07-11T08:46:45Z", "actor": "codex-sol", "reason": "Opened V3 after the V2 completeness claim was killed; V3 remains an unapproved coverage map until a new scoped referee cycle.", "legacy_import": true}
   ],
-  "next_action": "Run a fresh adversarial referee against the exact repaired commit. A PASS may certify map completeness only; all scientific mechanisms retain their current ledger status and separate experiment obligations."
+  "next_action": "Keep LM-ARCH-V3 at scout as a synthesis-only map. Before any first rung closes, create and code-review a dedicated non-synthesis prereg packet with the exact predicate, evidence carrier, verification command and lifecycle roles."
 }
