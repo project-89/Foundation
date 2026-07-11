@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T12:13:37.869649Z",
+  "branch": "codex/foundation-integration",
+  "commit": "88716bfaa196677612d8dbc04f763f01c2e5db8b",
+  "content_sha256": "cf11ff0bbe4fbfde3ff9611a2bf5769020c8331c5b5eb64a491b9cdce3a9443b",
+  "id": "20260711T121337Z-OPS-CONTROL-PLANE-handoff-cf11ff0bbe4f",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Move the C9 self-test from claim certs into instrument_regressions and retire every continuation authorization from the scout packet."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T121101Z-codex-sol-d1c9457f",
+    "status": "complete",
+    "summary": "Added a typed formalization.instrument_regressions field whose paths must be CI-executed, cannot overlap claim certs, and cannot satisfy empirical status or architecture closure. Scoped the old control PASS to exact core commit 45d5ac6 and corrected operational prose for current integrated bytes and cooperative sender identity.",
+    "validation": [
+      "python3 -m unittest tests.test_foundationctl; ./foundationctl check --strict; ./foundationctl render --check"
+    ]
+  },
+  "schema_version": 1
+}
