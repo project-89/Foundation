@@ -2315,6 +2315,18 @@ def cmd_transition(args: argparse.Namespace) -> int:
                 and not evidence_payload.get("punch_closure_receipt_ids")
             ):
                 raise ProgramError("PASS-WITH-PUNCHES cannot promote without punch-closure receipts")
+            allowed_report = evidence_payload.get("report")
+            drift_paths = sorted(
+                candidate_path
+                for candidate_path in working_tree_changed_paths()
+                if candidate_path != allowed_report
+                and not session_owns_event_path(session, candidate_path)
+            )
+            if drift_paths:
+                raise ProgramError(
+                    "candidate changed after referee evidence was recorded: "
+                    f"{drift_paths}; record a new review of a clean committed candidate"
+                )
         artifact_errors = transition_artifact_errors(packet, key, evidence, policy)
         if artifact_errors:
             raise ProgramError("; ".join(artifact_errors))

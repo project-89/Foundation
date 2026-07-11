@@ -267,6 +267,41 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertEqual(blocked.returncode, 2)
             self.assertIn("candidate has uncommitted paths", blocked.stderr)
 
+            post_review = self.clone_fixture(tmp, "post-review-drift")
+            start = run(
+                post_review,
+                "./foundationctl", "session-start",
+                "--actor", "fresh-control-plane-referee", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "built_rig_referee",
+                "--mode", "write", "--path", "foundationctl",
+                "--path", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                "--path", "program/packets/OPS-CONTROL-PLANE.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            run(
+                post_review,
+                "./foundationctl", "record-referee",
+                "--packet", "OPS-CONTROL-PLANE", "--session", sid,
+                "--review-kind", "software", "--verdict", "PASS",
+                "--report", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                "--summary", "clean candidate pass",
+                expect=0,
+            )
+            ctl = post_review / "foundationctl"
+            ctl.write_text(
+                ctl.read_text(encoding="utf-8") + "\n# drift after review\n",
+                encoding="utf-8",
+            )
+            blocked = run(
+                post_review,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
+                "--session", sid, "--reason", "must re-review drift",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("candidate changed after referee evidence", blocked.stderr)
+
             dirty_artifact = self.clone_fixture(tmp, "dirty-artifact")
             start = run(
                 dirty_artifact,
