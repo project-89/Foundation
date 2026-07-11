@@ -13,11 +13,20 @@
     {
       "bytes": 31081,
       "commit": "340904ce58f5d9f618a103c7940acf041b0e316c",
-      "gate_role": "freeze_candidate",
       "kind": "fresh-prereg",
       "path": "docs/SEMANTIC_EAR_MOUTH_PREREG.md",
       "receipt_event_id": "20260711T153752Z-LM-SEMANTIC-EAR-MOUTH-artifact-5a130f705f3c",
       "sha256": "150239a6edf90adb9fe3ec493d828dc2d0ed8bae203a1cf02d54c119a77b5bee",
+      "status": "superseded"
+    },
+    {
+      "bytes": 30522,
+      "commit": "b91e15126b7c3987e70f1013d1beefb474bb59c9",
+      "gate_role": "freeze_candidate",
+      "kind": "fresh-prereg-v1.1",
+      "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_1.md",
+      "receipt_event_id": "20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9",
+      "sha256": "15bffb88a30d9f55c07b9226446594f481909de2a69f4759480b146a47fe11ea",
       "status": "frozen"
     }
   ],
@@ -40,11 +49,18 @@
       "event_id": "20260711T160029Z-LM-SEMANTIC-EAR-MOUTH-transition-0cdd56ea1340",
       "reason": "Fresh prereg referee returned FATAL on exact content-addressed v1.0: M1 capacity mismatch, asymmetric candidate/RNG selection, unvalidated selected G2 cell, and algebraically incapable body-bypass block freezing.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "codex-ear-mouth-author",
+      "at": "2026-07-11T16:17:50.099503Z",
+      "event_id": "20260711T161750Z-LM-SEMANTIC-EAR-MOUTH-transition-ec2f0d855329",
+      "reason": "Author v1.1 closes referee F1-F8 with legal explicit M1, RNG-independent global selection, selected-cell G2 plus null, honest linear/nonlinear bypasses, mouth-cut geometry, complete compute/multiplicity gates, and paired rewired/OFF controls; no rig or compute ran.",
+      "stage": "proposed"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Author v1.1 must close F1-F8 in the committed referee report, record a new freeze candidate, and obtain fresh prereg review before any rig or smoke.",
+  "next_action": "Fresh prereg rereferee must attack exact v1.1 commit b91e151 and receipt 706c09dc6aa9 before any rig, scout, smoke, calibration, or verdict.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -58,12 +74,13 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "referee_blocked",
+  "stage": "proposed",
   "success_criteria": [
-    "Oracle/BPTT clears a frozen informativeness margin before physical training",
-    "Held-out semantic variants are disjoint from selection and training",
-    "Ear and mouth gradient blocks pass centered finite-difference checks",
-    "Full system beats fixed M-1, hash, untrained and scrambled ears, mouth-off, untrained mouth, phase-shuffle, d0 and body-bypass controls under one globally selected operating cell"
+    "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
+    "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
+    "At selected j*, exact frozen ear and mouth coordinates pass BPTT/finite-difference/local-contrast checks plus the constant-cost null on every calibration seed",
+    "LEARNED beats legal in-class M-1, legal HASH, UNTRAINED and SCRAMBLED ears; primary separation is measured only at MOUTH-CUT",
+    "TRAINED mouth beats UNTRAINED, OFF, D0 and REWIRED-MOUTH-RESETTLE; the full route beats LINEAR-BYPASS, label shuffle and causal route cuts while BILINEAR remains a report-only ceiling"
   ],
   "title": "Fresh learnable semantic ear and mouth vehicle",
   "work_kind": "empirical",
