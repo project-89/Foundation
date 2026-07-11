@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T12:06:33.841149Z",
+  "branch": "codex/foundation-integration",
+  "commit": "94dfa7f727565eb0373a45bff15ff4a0f9c53622",
+  "content_sha256": "cfe788a8178d7499c6d167eecfae2151f1101584303be91de712b10b16ed8d30",
+  "id": "20260711T120633Z-OPS-CONTROL-PLANE-handoff-cfe788a8178d",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this handoff, perform the final derived-view sync, then run bash ci/check.sh on the exact clean commit."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T120539Z-codex-sol-c671fc5e",
+    "status": "complete",
+    "summary": "Updated the strict program unit assertion from 166 to the compiled 173-node registry and refreshed deterministic views through the preceding handoff event.",
+    "validation": [
+      "./foundationctl check --strict; ./foundationctl render --check; python3 -m unittest tests.test_foundationctl"
+    ]
+  },
+  "schema_version": 1
+}
