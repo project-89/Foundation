@@ -114,6 +114,12 @@ Claims may reference proof nodes; they do not restate whether those nodes compil
 Packets may reference claims; they do not promote them. Promotion remains a
 separate adjudicated action.
 
+Claim `formalization.certs` are CI-executed carriers that may support a claim or
+a preregistered machine-certificate closure. `formalization.instrument_regressions`
+are separately typed CI checks for ruler/checker behavior; they cannot satisfy a
+claim certificate, numeric/empirical status, or architecture rung closure. The
+validator rejects placing the same path in both fields.
+
 `program/architecture/living_mind.json` is the machine-readable organ/dependency
 map. `./foundationctl render` generates compact human views in `generated/`.
 

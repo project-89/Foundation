@@ -48,5 +48,5 @@
     {"stage": "frozen", "at": "2026-07-11T08:01:00Z", "actor": "codex-sol", "reason": "Scoped to repository-native metadata and tooling without touching in-flight scientific artifacts.", "legacy_import": true},
     {"stage": "building", "at": "2026-07-11T08:02:00Z", "actor": "codex-sol", "reason": "Isolated worktree codex/foundation-control-plane created.", "legacy_import": true}
   ],
-  "next_action": "Final release PASS is durable; retain building until a separately authorized lifecycle action attaches the required verified built-candidate receipt."
+  "next_action": "The scoped release PASS for core commit 45d5ac6 is durable. Keep current integrated bytes at building until exact full CI, a verified built-candidate receipt and fresh built-rig review authorize the next lifecycle transition."
 }

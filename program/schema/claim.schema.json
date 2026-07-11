@@ -35,7 +35,8 @@
       "required": ["lean_decls", "certs"],
       "properties": {
         "lean_decls": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-        "certs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+        "certs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "instrument_regressions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
       },
       "additionalProperties": false
     },

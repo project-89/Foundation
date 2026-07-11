@@ -514,6 +514,31 @@ def ci_executed_certs(script: str) -> set[str]:
     return certs
 
 
+def formalization_machine_check_errors(
+    label: str,
+    formal: dict[str, Any],
+    executed_checks: set[str],
+) -> list[str]:
+    errors: list[str] = []
+    raw_certs = formal.get("certs", [])
+    raw_regressions = formal.get("instrument_regressions", [])
+    certs = raw_certs if isinstance(raw_certs, list) else []
+    regressions = raw_regressions if isinstance(raw_regressions, list) else []
+    overlap = sorted(set(certs) & set(regressions))
+    if overlap:
+        errors.append(
+            f"{label}: instrument regressions cannot also be claim certificates: {overlap}"
+        )
+    for kind, paths in (("formalization cert", certs), ("instrument regression", regressions)):
+        for path_text in paths:
+            present, resolved = repo_path_status(path_text, "foundation")
+            if not present or not Path(resolved).is_file():
+                errors.append(f"{label}: missing {kind} {path_text}")
+            if path_text not in executed_checks:
+                errors.append(f"{label}: {kind} is not executed by ci/check.sh: {path_text}")
+    return errors
+
+
 def load_records(directory: Path) -> tuple[dict[str, dict[str, Any]], list[str]]:
     records: dict[str, dict[str, Any]] = {}
     errors: list[str] = []
@@ -1637,12 +1662,8 @@ def validate_program(
         if claim.get("status") == "proven" and not lean_decls:
             errors.append(f"{label}: proven claim requires at least one proven Lean declaration")
         certs = formal.get("certs", []) if isinstance(formal, dict) else []
-        for cert in certs:
-            present, resolved = repo_path_status(cert, "foundation")
-            if not present or not Path(resolved).is_file():
-                errors.append(f"{label}: missing formalization cert {cert}")
-            if cert not in executed_certs:
-                errors.append(f"{label}: cert is not executed by ci/check.sh: {cert}")
+        if isinstance(formal, dict):
+            errors.extend(formalization_machine_check_errors(label, formal, executed_certs))
         if claim.get("status") in {"numeric", "empirical"} and not certs:
             errors.append(
                 f"{label}: {claim.get('status')} claim requires at least one CI-executed cert"

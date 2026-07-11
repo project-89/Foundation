@@ -22,5 +22,5 @@
     {"kind": "final-release-referee", "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "A temporary-repository exploit mutates durable state, forges a stage/evidence edge, overlaps an aliased lease, or silently drops a corrupted bus record while all committed checks pass.",
-  "next_obligation": "Retain building until a separately authorized lifecycle action attaches the required verified built-candidate receipt; keep the cooperative-local threat boundary and provider polling requirement explicit."
+  "next_obligation": "The scoped local-workflow release PASS covers exact core commit 45d5ac6, not later integrated bytes. Retain building until the current candidate passes exact full CI, receives a verified built-candidate receipt and fresh built-rig review, and keeps the cooperative-local threat boundary explicit."
 }

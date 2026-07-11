@@ -76,6 +76,19 @@ class ProgramValidationTests(unittest.TestCase):
         """
         self.assertEqual(CTL.ci_executed_certs(script), {"certs/real/check.py"})
 
+    def test_instrument_regression_cannot_double_as_claim_cert(self):
+        path = "certs/n2_strict_minima/test_checker.py"
+        self.assertEqual(
+            CTL.formalization_machine_check_errors(
+                "claim", {"certs": [], "instrument_regressions": [path]}, {path}
+            ),
+            [],
+        )
+        errors = CTL.formalization_machine_check_errors(
+            "claim", {"certs": [path], "instrument_regressions": [path]}, {path}
+        )
+        self.assertTrue(any("cannot also be claim certificates" in error for error in errors))
+
     def test_typed_prerequisite_requires_exact_outcome(self):
         packet = {
             "prerequisites": [

@@ -113,14 +113,14 @@ predictability, or steering result.
 exact rational arithmetic plus executable saddle, gauge-null, and curved-path
 countermodels. Its CI PASS certifies instrument behavior, not C9 feasibility.
 No continuation or sweep is authorized before a fresh concrete Fin 9/full-N1
-production evaluator, preregistration, and independent review.
+production evaluator, preregistration, and separately assigned fresh-context review.
 
 ## Evidence scoreboard
 
 - Clean positive: joint binding survives the matched random-medium reservoir.
 - Empirical but correlational: critical-window retention; task-readable memory
   remains unproved.
-- Matched passive substrates tie on raw capacity; no causal coherence advantage.
+- Matched passive substrates tie on raw capacity; that tie establishes no causal coherence advantage.
 - Static routing has many negative/VOID results; reciprocity cancellation is
   formal, but it does not explain every failure mode.
 - Semantic channels transmit at matched gain, while the meaning-blind input map
@@ -134,10 +134,11 @@ production evaluator, preregistration, and independent review.
 
 - `FND-LEAN-MIND-BRIDGES` (`proposed`): refinement, EP error, scheduler invariants.
 - `LM-SEMANTIC-EAR-MOUTH` (`proposed`): a learnable vehicle and frozen null slate.
-- `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a reviewed production packet.
+- `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-ARCH-V3` (`scout`): declaration only; first rung needs a non-synthesis prereg.
-- `OPS-CONTROL-PLANE` (`building`): implementation release PASS is durable, but
-  lifecycle completion awaits a verified built-candidate receipt.
+- `OPS-CONTROL-PLANE` (`building`): core commit `45d5ac6` has a scoped release PASS;
+  current integrated bytes still need exact full CI, a verified built-candidate receipt,
+  and fresh built-rig review before lifecycle completion.
 - Binding finite-size scaling and compression-teacher transfer follow P0 organs.
 
 `./foundationctl next --lane living_mind` is authoritative when this list ages.
@@ -151,8 +152,8 @@ copy a polished claim and erase its failure history. From linked worktrees, do
 not rely on `../`; the CLI resolves the canonical nested repository.
 
 Codex, Fable/Claude Code, Hermes, and humans share one provider-neutral protocol:
-assigned roles, one writer per worktree, canonical path leases, authenticated
-local messages, committed content-addressed events, and committed handoffs. The
+assigned roles, one writer per worktree, canonical path leases, session-bound
+sender identity within the cooperative threat model, committed events and handoffs. The
 bus is cooperative local storage under the Git common directory. It does not
 auto-wake providers; each harness must poll `inbox` or install an adapter. Bus
 messages are coordination, never scientific evidence.

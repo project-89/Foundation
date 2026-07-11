@@ -260,7 +260,8 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
 
 **KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **173 nodes**, `node_count: 173`, allowlist
 `{propext, Classical.choice, Quot.sound}` (some nodes use a 2-axiom subset — legal), **no `sorry`**,
-rung-clean, gate green. 172 `proven` + 1 `assumed` (= `K_BKT`).
+rung-clean. 172 `proven` + 1 `assumed` (= `K_BKT`). Lean build, GenViews, and strict graph checks are
+green; only an exact clean `bash ci/check.sh` receipt covers the complete gate for later bytes.
 - Files landed this arc: `Cancellation.lean` (`antisym_dsum_symm_zero` — graph-independent;
   `kuramotoGrad_eq_symPart`) · `BindingRelaxation.lean` (`binding_omegaLimit_subset_critical` **CONDITIONAL
   on the unproven `hflow`**; uniqueness **CONDITIONAL on a named convexity hypothesis, NEVER global**) ·
