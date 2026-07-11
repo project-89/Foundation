@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T19:02:45.973209Z",
+  "branch": "codex/ledger-closure-repair",
+  "commit": "04a1995c6ccbee487c288d99e756355d0db5e33b",
+  "content_sha256": "abfae23b23befd75d8e504fe4f48552ab4e5526bfaf058752abc55d4cb0c9a19",
+  "id": "20260711T190245Z-OPS-CONTROL-PLANE-handoff-abfae23b23be",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Cherry-pick commits through 04a1995 onto the integration branch, preserve builder payload.tokens.{ear,separation,mouth}, run exact integrated full CI, and obtain a fresh built-candidate/built-rig review before OPS promotion. Do not close a semantic rung without its positive token and distinct exact receipt."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T185410Z-codex-sol-7c3a42fa",
+    "status": "complete",
+    "summary": "From exact base 4763d0b, preregistered empirical closure contracts for EAR-2, SEPARATION-2 and MOUTH-3 without closing any rung. Each contract binds LM-SEMANTIC-EAR-MOUTH, exact predicate hash, shared result blob, frozen adjudicator, verdict claim evidence, a distinct claim-bound event, and its exact positive token read from payload.tokens in the committed result. Reworked the ladder seal to immutable preregistration fields so positive organ subsets can close independently; negative-token, wrong-path, wrong-command, claim-mismatch and receipt-reuse tests fail closed. Added frozen v1.3 prereg/fixtures/PASS evidence and build-smoke-review obligations to the three claims; reconciled N2/ARCHIVE/THOUGHT dependencies; recorded immutable semantic FATAL history, finite one-step scope and exact Rust Fiedler/N* defects; indexed receipt-hardening and causal-history FATAL/PASS reports while leaving OPS building. No semantic packet lifecycle or experiment file was touched.",
+    "validation": [
+      "PASS: foundationctl check --strict; foundationctl render --check; python3 -m unittest tests.test_foundationctl (27 tests); git diff --check; clean worktree before handoff."
+    ]
+  },
+  "schema_version": 1
+}
