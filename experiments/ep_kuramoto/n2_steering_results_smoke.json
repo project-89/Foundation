@@ -1,0 +1,782 @@
+{
+  "mode": "smoke",
+  "config": {
+    "L": 6,
+    "n_census": 64,
+    "N_HOP_SETTLE": 40,
+    "T_train": 24,
+    "N_seq_outer": 4,
+    "g0_grid": [
+      0.05,
+      0.1
+    ],
+    "eta_grid": [
+      0.02,
+      0.05
+    ],
+    "n2_N_E": 4,
+    "n2_N_R": 4,
+    "n2_N_H": 8,
+    "n2_settle_iter": 6,
+    "n2_beta": 1.0,
+    "epochs": 4,
+    "l2": 0.001,
+    "seeds": [
+      101
+    ],
+    "calib_seeds": [
+      900,
+      901,
+      902
+    ],
+    "g_in_grid": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "cert_n_record": 900,
+    "cert_n_anneal": 500,
+    "n_ftle_steps": 18,
+    "n_g2_trials": 3,
+    "n_g4_seq": 3
+  },
+  "builder_choices": [
+    "N1 instance/K_int selection 'quality' criterion: first-fit scan (K_int ascending, then candidate index ascending) over the first (K_int,instance) with B in [4,12], NOT an explicit argmax of an 'A0-free multistability quality' score (prereg SS5 names the criterion but does not pin its formula). See select_n1_substrate().",
+    "Instance-generation / probe-init / stream / oracle-trial seed STREAMS (distinct from the 3 prereg-pinned streams 424242/424243/424244) are builder-derived (deterministic functions of the verdict/calibration seed), not pinned by the prereg. See seed derivations throughout.",
+    "2-fold cross-fit is applied to the TEST-phase T-sampled sequence POOL only (mirroring bbr.nested_cv_lift's inner/outer split of one pool): ONE driven TRAIN stream + ONE N1 instance/K_int/kernel per seed (not per fold); both folds' selection differ only in which half of the sequence pool is inner vs outer. The prereg's SS1b phrase 'per seed/fold' for stream length is read loosely (stream shared across folds) to avoid doubling an already-expensive EP training loop per fold with no clear benefit to the PRIME DIRECTIVE (arm-neutral selection). Flagged for referee reconciliation against a literal 'independent stream per fold' reading.",
+    "Wire mask construction: W_rand = i.i.d. |N(0,1)| gain per ORDERED anchor-site pair (asymmetric by construction, seed 424243); W_struct = a uniform (constant 1.0) gain on a random 50%-density subset of ordered pairs (seed 424244). 'uniform gain on the anchor pairs of b*'s bands' (prereg SS2) is read as 'constant nonzero magnitude on a seeded structured subset' -- the prereg does not pin the density or the exact selection rule for W_struct's support.",
+    "G1b's oracle soft-clamp gain reuses the calibrated/frozen g_in (prereg SS1b's TRAIN-phase drive gain) rather than a separately-tuned oracle gain -- the prereg names a 'direct soft-clamp oracle' without pinning its gain.",
+    "G2's planted-drive detection margin and the null-rejection margin both reuse G1B_MARGIN=0.35 -- the prereg requires G2 to 'detect' a planted drive and 'reject' a g=0 null but does not pin a numeric margin for either; 0.35 was reused for consistency with G1b/G1c's vehicle-feasibility margin, not independently derived.",
+    "N2's per-arm hyperparameters not in the SS5 grid (K2's own random-init coupling scale k_scale, EP nudge strength beta, N2's own settle_iter, A2's TD discount gamma, N2's site split N_E/N_R/N_H for M=32) are builder defaults (see make_config) -- only g0 (actuation gain) and eta (EP/TD learning rate) are prereg-pinned grid axes.",
+    "G3's 'through-N1 reverse-costate' is verified by a direct EMPIRICAL probe (perturb a representative N1 trajectory snapshot; recompute N2's training loss; the loss is bit-identical because N2's loss function never takes N1's continuous theta as an argument at all -- its inputs are the precomputed discrete (b_t,b_{t+1}) integer stream) rather than by literally constructing a differentiable computational graph through N1's settle and backpropagating. This is offered as a faithful structural verification of M3's own anticipated PASS branch (costate_norm<eps => structurally absent), not a full autodiff implementation -- flagged for referee scrutiny.",
+    "G4's per-g0 'steering rate' probe uses a SMALL number of prescribed sequences (independent of the SS5 budget grid) purely as a diagnostic alongside FTLE/marginality -- it is NOT the T1/T3 scoring pipeline and carries no token-determining weight beyond WINDOW-EXISTS/NO-WINDOW (SS6 G4 does not pin a numeric steering-rate threshold for the window; a builder default of >0.15 above 0 is used).",
+    "RESOLVED BY v2.3 (kept here for the historical record): v2.2's CSP-solution-count prefilter was flagged as unsatisfiable for gen_G1 (a uniquely-solvable anchored chain). v2.3's round-3 FATAL confirmed this AND a second degeneracy (unclamped exact U(1) gauge symmetry) and redesigned SS1 entirely: the CSP prefilter is DROPPED, the entity band E is now a PERMANENT hard clamp at codeword-0 (E_CLAMP_VALUE) for the whole rig (breaking U(1)), and certification adds a barrier-separation ridge probe. This rig implements the v2.3 design (dynamical_census_v3 / select_n1_instance / select_k_int) -- the v2.2 functions this flag originally described (basin_prefilter_n_sol as a hard gate, dynamical_census without the ridge probe) are superseded.",
+    "v2.3 barrier-ridge-probe implementation choices (SS1(c), not fully pinned by the prereg): (i) linear interpolation is done in RAW (unwrapped) phase space between the two settled theta vectors, not geodesic/angle-wrapped interpolation; (ii) CENSUS_N_INTERP=21 samples along the path; (iii) when two certified labels are merged (no barrier), the SURVIVING representative is the lexicographically-lowest label tuple in the merged group (arbitrary but deterministic) -- any subsequently-decoded state belonging to a merged-away label is mapped to that representative via the merge dict, not re-derived from scratch each time.",
+    "v2.3 SS1 OTHER-class ear-input handling: the prereg pins 'ear input = nearest certified label by decode cost' explicitly for TEST; this rig applies the SAME nearest-certified mapping for the CURRENT-state ear input during TRAIN too (the OTHER class is used ONLY for the target/label side of a transition, never as an ear input on either side of the rig) -- the prereg does not separately restate the TRAIN-time input rule, so this is read as the natural extension of the TEST rule, not an independent pin.",
+    "N-mod/N-order's FRESH net instantiations (needed because these nulls retrain from scratch on transformed data, per SS4's transform-of-A1's-selected-cell wording) draw their own K2/ear/mouth inits from K2_INIT_SEED-derived offsets (not the literal single 424245) -- same disclosed pattern as N-frozen-osc's 3 draws (which DO have a v2.3-pinned base, 424248, offset per draw). The prereg does not separately pin a seed for N-mod/N-order's re-init.",
+    "v2.2 SS7 paired-statistic fold combination: the prereg pins q_pair=sd(d_s)/sqrt(48) for a SINGLE 48-sequence d_s vector, but SS5's 2-fold cross-fit produces TWO 48-sequence outer subsets per seed (a 96-sequence pool split 48/48). This rig computes d_s PER FOLD (each fold's own 48-entry outer subset, scored by that fold's own nested-selected cell for BOTH the arm and its null, satisfying the SAME-inits pairing), then reports the SEED-level mean(d_s) and q_pair as the MEAN across the 2 folds' own (mean_d, q_pair) -- mirroring how bbr.nested_cv_lift averages fold-level outer scores into a seed_lift. This is a builder resolution of an otherwise underspecified fold-combination rule -- flagged for referee reconciliation.",
+    "K2_INIT_SEED=424245 is pinned by the prereg for 'the' K2 init (read as A1's own thesis-arm K2). N-frozen-osc's '3 independent random-K2 draws' and N-mod/N-order's fresh nets each need their OWN distinct K2 draw (else they would be identical, defeating the null/transform's purpose) -- this rig derives per-instantiation offsets from the SAME 424245 base (K2_INIT_SEED + a deterministic offset per draw/context) rather than reusing the literal single seed verbatim for every net. Not pinned by the prereg beyond the single base seed.",
+    "G0's ear/K2 finite-difference gradchecks probe a SMALL subset of dimensions (all N_E ear sites for h/phi; a random sample of K2 pairs, default 6) rather than every parameter, for tractable wall-time -- the prereg pins the PASS thresholds (mouth>=0.999, ear>=0.85, K2>=0.85 sign-stable) but not the FD probe's sampling breadth or its epsilon (1e-3 used here).",
+    "v2.2 basin census seed handling: CENSUS_SEED=424247 is reseeded FRESH per (K_int, candidate-instance, verdict-seed) context (np.random.default_rng(CENSUS_SEED + offset)), mirroring how KERNEL_SEED/W_RAND_SEED/W_STRUCT_SEED are already handled in this rig (a single pinned base constant, reseeded per distinct substrate context, not one shared draw reused verbatim across every instance) -- same disclosed pattern, not independently re-flagged per seed."
+  ],
+  "g5_reachability": {
+    "pass": true,
+    "cases": {
+      "T1-STEERS": true,
+      "T1-NO-STEER": true,
+      "T1-UNRESOLVED": true,
+      "T2-CARRIES": true,
+      "T2-NOT-CARRIES": true,
+      "T3-N2-EARNS": true,
+      "T3-MATRIX-WINS": true,
+      "T3-DECORATIVE": true,
+      "T4-WINDOW": true,
+      "T4-NO-WINDOW": true
+    }
+  },
+  "prereg_gate": {
+    "committed_clean": true,
+    "detail": "committed"
+  },
+  "census_pilot": {
+    "invocation": {
+      "L": 6,
+      "n_census": 64,
+      "calib_seeds": [
+        900,
+        901,
+        902
+      ],
+      "K_INT_GRID": [
+        0.3,
+        0.9,
+        1.5,
+        3.0
+      ],
+      "instance_stream_seed": 424249,
+      "census_settle_depth": 300,
+      "census_sigma_perturb": 0.05,
+      "census_n_probes": 8,
+      "census_occupancy_min": 2,
+      "census_eps_barrier_k_frac": 0.25,
+      "census_n_interp": 21,
+      "B_MIN": 4
+    },
+    "K_int_frozen": 0.9,
+    "feasible": false,
+    "selection_metric": "max median certified-B across calibration seeds, tie-break lower K_int",
+    "per_K_int_median_diag": {
+      "0.3": {
+        "Bs": [
+          1,
+          1,
+          2
+        ],
+        "median": 1.0
+      },
+      "0.9": {
+        "Bs": [
+          1,
+          2,
+          2
+        ],
+        "median": 2.0
+      },
+      "1.5": {
+        "Bs": [
+          1,
+          1,
+          1
+        ],
+        "median": 1.0
+      },
+      "3.0": {
+        "Bs": [
+          1,
+          1,
+          1
+        ],
+        "median": 1.0
+      }
+    },
+    "per_K_int_seed_table": {
+      "K_int=0.3_seed=900": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            4,
+            4
+          ]
+        ],
+        "occupancy": {
+          "(0, 4, 4)": 61,
+          "(0, 4, 0)": 2,
+          "(0, 0, 0)": 1
+        },
+        "stability_certified": [
+          [
+            0,
+            4,
+            4
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7551647,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=0.3_seed=901": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            2,
+            2
+          ]
+        ],
+        "occupancy": {
+          "(0, 2, 2)": 47,
+          "(0, 2, 1)": 10,
+          "(0, 1, 1)": 5,
+          "(0, 2, 3)": 2
+        },
+        "stability_certified": [
+          [
+            0,
+            2,
+            2
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7559566,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=0.3_seed=902": {
+        "B": 2,
+        "label_set": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            3,
+            3
+          ]
+        ],
+        "occupancy": {
+          "(0, 3, 4)": 14,
+          "(0, 3, 3)": 44,
+          "(0, 3, 2)": 6
+        },
+        "stability_certified": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            3,
+            3
+          ]
+        ],
+        "barrier_report": [
+          {
+            "a": [
+              0,
+              3,
+              2
+            ],
+            "b": [
+              0,
+              3,
+              3
+            ],
+            "max_e": -29.28276403104001,
+            "e_a": -33.41458877056569,
+            "e_b": -35.849804914600355,
+            "eps_barrier": 0.075,
+            "has_barrier": true
+          }
+        ],
+        "n_merged_away": 0,
+        "census_seed": 7567485,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=0.9_seed=900": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            4,
+            0
+          ]
+        ],
+        "occupancy": {
+          "(0, 4, 4)": 14,
+          "(0, 4, 0)": 44,
+          "(0, 0, 0)": 4,
+          "(0, 0, 1)": 2
+        },
+        "stability_certified": [
+          [
+            0,
+            4,
+            0
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7552247,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=0.9_seed=901": {
+        "B": 2,
+        "label_set": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            3
+          ]
+        ],
+        "occupancy": {
+          "(0, 3, 3)": 16,
+          "(0, 1, 1)": 44,
+          "(0, 2, 2)": 2,
+          "(0, 0, 0)": 1,
+          "(0, 2, 3)": 1
+        },
+        "stability_certified": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            3
+          ]
+        ],
+        "barrier_report": [
+          {
+            "a": [
+              0,
+              1,
+              1
+            ],
+            "b": [
+              0,
+              3,
+              3
+            ],
+            "max_e": -59.25322807155721,
+            "e_a": -73.84945234598663,
+            "e_b": -67.73192168219104,
+            "eps_barrier": 0.225,
+            "has_barrier": true
+          }
+        ],
+        "n_merged_away": 0,
+        "census_seed": 7560166,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=0.9_seed=902": {
+        "B": 2,
+        "label_set": [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            4,
+            4
+          ]
+        ],
+        "occupancy": {
+          "(0, 2, 2)": 15,
+          "(0, 4, 4)": 47,
+          "(0, 3, 2)": 1,
+          "(0, 3, 3)": 1
+        },
+        "stability_certified": [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            4,
+            4
+          ]
+        ],
+        "barrier_report": [
+          {
+            "a": [
+              0,
+              2,
+              2
+            ],
+            "b": [
+              0,
+              4,
+              4
+            ],
+            "max_e": -55.136404320104916,
+            "e_a": -66.94400924778391,
+            "e_b": -74.22655892741501,
+            "eps_barrier": 0.225,
+            "has_barrier": true
+          }
+        ],
+        "n_merged_away": 0,
+        "census_seed": 7568085,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=1.5_seed=900": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "occupancy": {
+          "(0, 0, 0)": 59,
+          "(0, 4, 4)": 3,
+          "(0, 3, 2)": 1,
+          "(0, 2, 2)": 1
+        },
+        "stability_certified": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7552847,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=1.5_seed=901": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "occupancy": {
+          "(0, 1, 0)": 40,
+          "(0, 0, 0)": 11,
+          "(0, 4, 4)": 2,
+          "(0, 1, 1)": 9,
+          "(0, 3, 3)": 1,
+          "(0, 3, 4)": 1
+        },
+        "stability_certified": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7560766,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=1.5_seed=902": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            4,
+            4
+          ]
+        ],
+        "occupancy": {
+          "(0, 4, 4)": 50,
+          "(0, 0, 0)": 5,
+          "(0, 4, 0)": 5,
+          "(0, 3, 2)": 1,
+          "(0, 2, 2)": 1,
+          "(0, 3, 3)": 1,
+          "(0, 1, 1)": 1
+        },
+        "stability_certified": [
+          [
+            0,
+            4,
+            4
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7568685,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=3.0_seed=900": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "occupancy": {
+          "(0, 0, 0)": 63,
+          "(0, 4, 3)": 1
+        },
+        "stability_certified": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7554347,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=3.0_seed=901": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "occupancy": {
+          "(0, 0, 0)": 64
+        },
+        "stability_certified": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7562266,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      },
+      "K_int=3.0_seed=902": {
+        "B": 1,
+        "label_set": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "occupancy": {
+          "(0, 0, 0)": 64
+        },
+        "stability_certified": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "barrier_report": [],
+        "n_merged_away": 0,
+        "census_seed": 7570185,
+        "instance_vars": [
+          "E",
+          "P_ent",
+          "P_num",
+          "V_num"
+        ],
+        "instance_clamp": {
+          "E": 0
+        },
+        "instance_free": [
+          "P_ent",
+          "P_num",
+          "V_num"
+        ]
+      }
+    },
+    "token_if_infeasible": "VEHICLE-INFEASIBLE-MULTISTABILITY",
+    "wall_seconds": 1.33,
+    "oversample_diagnostic_INFORMATIONAL_NOT_PINNED": {
+      "note": "N_census swept at the SELECTED K_int only, to check whether N_census=64 is undersampling. NOT part of the frozen pilot; NEVER used to decide feasibility (N_census=64 is frozen against adaptive inflation, SS10 round-4 M4).",
+      "K_int_frozen": 0.9,
+      "Bs_by_n_census": {
+        "64": [
+          1,
+          2,
+          2
+        ],
+        "256": [
+          1,
+          2,
+          2
+        ],
+        "1024": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    "_written_to": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/ep_kuramoto/n2_steering_census_pilot.json"
+  },
+  "token": "VEHICLE-INFEASIBLE-MULTISTABILITY",
+  "calibration": {
+    "g_in_frozen": null,
+    "wire_choice": null,
+    "per_seed": {
+      "900": {
+        "B": 1,
+        "K_int": 0.9,
+        "feasible": false,
+        "note": "this calibration seed's own instance did not reach B>=4 at the frozen K_int; skipped for g_in/wire calibration"
+      },
+      "901": {
+        "B": 2,
+        "K_int": 0.9,
+        "feasible": false,
+        "note": "this calibration seed's own instance did not reach B>=4 at the frozen K_int; skipped for g_in/wire calibration"
+      },
+      "902": {
+        "B": 2,
+        "K_int": 0.9,
+        "feasible": false,
+        "note": "this calibration seed's own instance did not reach B>=4 at the frozen K_int; skipped for g_in/wire calibration"
+      }
+    },
+    "void_wire": false,
+    "any_feasible": false,
+    "note": "NO calibration seed's own instance reached B>=4 at the frozen K_int -- g_in and wire choice could not be calibrated (mirrors the census pilot's own feasibility finding; see VEHICLE-INFEASIBLE-MULTISTABILITY handling)."
+  },
+  "per_seed": {
+    "101": {
+      "seed": 101,
+      "B": 2,
+      "K_int": 0.9,
+      "B_in_range": false,
+      "token": "VEHICLE-INFEASIBLE-MULTISTABILITY",
+      "wall_seconds": 0.11
+    }
+  },
+  "tokens": {
+    "T1_A1": null,
+    "T1_A2": null,
+    "T3": null,
+    "T2": null,
+    "T4": null
+  },
+  "void_conditions": {
+    "101": "VEHICLE-INFEASIBLE-MULTISTABILITY"
+  },
+  "verdict_launch_command": "cd foundation/experiments/ep_kuramoto && python3 -u n2_steering.py --run --confirm-verdict",
+  "runtime_seconds": 7.7,
+  "smoke_completed": true
+}
