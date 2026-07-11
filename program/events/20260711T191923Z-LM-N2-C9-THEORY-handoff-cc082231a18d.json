@@ -1,0 +1,26 @@
+{
+  "actor": "codex-n2-theory-author",
+  "at": "2026-07-11T19:19:23.025580Z",
+  "branch": "codex/n2-replication-formal",
+  "commit": "e4305a6d54b6a2e4700c2f2e37fbd927322335a9",
+  "content_sha256": "cc082231a18d5d2391f47b919b47a7ebff10110ab00cce969ccacfa68ac23489",
+  "id": "20260711T191923Z-LM-N2-C9-THEORY-handoff-cc082231a18d",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start the exact narrow author session on the requested files."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T191836Z-codex-n2-theory-author-9e03fe3f",
+    "status": "complete",
+    "summary": "Expanded the quarantined packet write scope so the requested replication-gate note and deterministic generated views can be leased; no scientific theorem or experiment was changed.",
+    "validation": [
+      "git diff --check; scope-only commit e4305a6"
+    ]
+  },
+  "schema_version": 1
+}
