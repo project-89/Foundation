@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T15:39:44.399422Z",
+  "branch": "codex/referee-receipt-hardening",
+  "commit": "836d40eadd6fdb8b1c24d96d384cadc8dc313e2a",
+  "content_sha256": "703415fe85240b01b7dff2392eb78dbbfe0aeb81ae1430f565d5138255048d41",
+  "id": "20260711T153944Z-OPS-CONTROL-PLANE-handoff-703415fe8524",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh control-plane referee reviews exact candidate commit 836d40eadd6fdb8b1c24d96d384cadc8dc313e2a before integration; do not transition lifecycle."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T153221Z-codex-sol-09fe1a90",
+    "status": "complete",
+    "summary": "Bound referee report identity to an exact committed regular-file blob at current HEAD; removed report exemptions from record and transition drift checks; added untracked, dirty, committed, and post-receipt mutation regressions; updated operator protocol.",
+    "validation": [
+      "python3 -m unittest tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_referee_report_must_be_exactly_committed_at_head (PASS, 1 test)",
+      "python3 -m unittest tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_referee_report_must_be_exactly_committed_at_head tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_third_round_candidate_and_transaction_edges_fail_closed (PASS, 2 tests)",
+      "./foundationctl check --strict (PASS: 26 claims, 9 packets, 56 events, 18 organs, 180 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}
