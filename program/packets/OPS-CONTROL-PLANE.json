@@ -29,7 +29,7 @@
     "adjudicator": "foundation-ci-audit",
     "integrator": "codex-sol"
   },
-  "write_scope": ["foundationctl", "program", "generated/program_*", "ci/check.sh", ".github/workflows/foundation-ci.yml", "requirements-certs.txt", "tests/test_foundationctl*", "AGENT.md", "program/README.md", "docs/referee_transcripts/CONTROL_PLANE_*"],
+  "write_scope": ["foundationctl", "program", "generated/program_*", "ci/check.sh", ".github/workflows/foundation-ci.yml", "requirements-certs.txt", "tests/test_foundationctl*", "AGENT.md", "STATE.md", "program/README.md", "docs/referee_transcripts/CONTROL_PLANE_*"],
   "artifacts": [
     {"kind": "cli", "path": "foundationctl", "status": "present"},
     {"kind": "policy", "path": "program/policy.json", "status": "present"},
