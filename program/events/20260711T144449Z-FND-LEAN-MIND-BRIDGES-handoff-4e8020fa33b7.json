@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T14:44:49.213833Z",
+  "branch": "codex/foundation-integration",
+  "commit": "c8511d1f5eb53d4db4ca94ca1882bd1080f45a11",
+  "content_sha256": "4e8020fa33b7d8f5a2741335825227342d867a87decd76eb64334312b2920ad6",
+  "id": "20260711T144449Z-FND-LEAN-MIND-BRIDGES-handoff-4e8020fa33b7",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Create the isolated runtime-author worktree and atomize the first Lean bridge."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T144423Z-codex-sol-540040ca",
+    "status": "complete",
+    "summary": "Assigned distinct author/referee/builder roles for the runtime bridge and scoped a dedicated EP runtime bridge design path.",
+    "validation": [
+      "./foundationctl check --strict"
+    ]
+  },
+  "schema_version": 1
+}
