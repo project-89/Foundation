@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:56:19.556922Z",
+  "branch": "codex/foundation-integration",
+  "commit": "ebe83b2f5295def4d15c3ce322aa814c72e94ee6",
+  "content_sha256": "3864e63af63bb32bbd3d5da4927cdceeb26f9573e66228130cb14d563bc39b17",
+  "id": "20260711T115619Z-LM-N2-C9-THEORY-handoff-3864e63af63b",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separately preregister and review a concrete Fin 9 root/Hessian theorem plus production full-N1 interval evaluator before any continuation."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T115455Z-codex-sol-5f2ee7b4",
+    "status": "complete",
+    "summary": "Bound seven kernel-checked CycleWinding declarations, the CI-executed exact-rational instrument regression, and both theory reviews to LM-N2 while preserving claim frontier and packet scout. Explicitly barred any inference of Fin 9/full-N1 minima, feasibility, continuation, or steering.",
+    "validation": [
+      "./foundationctl check --strict; python3 certs/n2_strict_minima/test_checker.py"
+    ]
+  },
+  "schema_version": 1
+}
