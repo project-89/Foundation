@@ -131,9 +131,11 @@ Fresh context is procedural separation, not independent replication.
 
 The latest applicable review dominates older reviews, including when it is
 FATAL. A promoting review names the exact unchanged candidate commit and every
-content-addressed artifact receipt it inspected. A `PASS-WITH-PUNCHES` cannot
-promote until punch-closure receipts are attached. Record the review and its
-transition against one candidate tree, then commit them together.
+content-addressed artifact receipt it inspected. The worktree may differ from
+that commit only at the referee report and session-owned event files. A
+`PASS-WITH-PUNCHES` cannot promote until receipts whose artifact kind is exactly
+`punch-closure` are attached. Record the review and its transition against one
+candidate tree, then commit them together.
 
 Every durable mutation (`record-artifact`, `record-import`, `record-referee`,
 `transition`, and `handoff`) is session-bound. The command verifies the active
@@ -145,8 +147,13 @@ execution/provenance manifest; terminal outcomes require a verified verdict
 plus adjudication. Prerequisites name acceptable predecessor outcomes
 explicitly—for example `void`, not a generic terminal bucket. Pre-control-plane
 history, artifacts, and events live in an exact hash allowlist; timestamps
-cannot create new legacy records. CI rejects deletion or rename of any committed
-event.
+cannot create new legacy records, and every non-legacy event needs a session at
+any timestamp. Lifecycle artifacts use explicit `gate_role` values
+(`freeze_candidate`, `built_candidate`, `execution_manifest`, or `verdict`) so
+an unrelated existing file cannot satisfy a gate. A review's receipt set must
+equal the required set. Transitions validate the complete prospective packet
+and event in memory before either file is written. CI rejects deletion or rename
+of any committed event.
 
 ## Clean experiment layout
 
@@ -166,7 +173,9 @@ Existing experiments are not moved merely for tidiness. Their packet records
 point at their verified current locations; migration happens only when it cannot
 break provenance.
 
-Every verdict artifact must carry at least: packet ID, git commit, prereg hash,
+Commit an artifact before recording its receipt: Foundation verifies that the
+current bytes, SHA-256 and byte count are the exact blob stored at the named
+commit. Every verdict artifact must carry at least: packet ID, git commit, prereg hash,
 rig hash, config hash, runtime identity, exact command, seeds, dirty-state check,
 and both-way token. `./foundationctl record-artifact` adds a SHA-256 receipt.
 

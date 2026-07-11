@@ -80,6 +80,9 @@
           "bytes": {"type": "integer"},
           "commit": {"type": "string"},
           "receipt_event_id": {"type": "string"},
+          "gate_role": {
+            "enum": ["freeze_candidate", "built_candidate", "execution_manifest", "verdict"]
+          },
           "legacy_import": {"type": "boolean"}
         },
         "additionalProperties": false

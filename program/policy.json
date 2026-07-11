@@ -120,47 +120,49 @@
   "transition_artifact_requirements": {
     "proposed->frozen": {
       "statuses": ["frozen", "verified"],
+      "gate_roles": ["freeze_candidate"],
       "minimum": 1,
       "review_bound": true
     },
     "building->ready_to_fire": {
       "statuses": ["verified"],
+      "gate_roles": ["built_candidate"],
       "minimum": 1,
       "review_bound": true
     },
     "ready_to_fire->running": {
       "statuses": ["verified"],
-      "kinds": ["execution-manifest", "provenance-manifest"],
+      "gate_roles": ["execution_manifest"],
       "minimum": 1,
       "review_bound": false
     },
     "running->adjudicating": {
       "statuses": ["verified"],
-      "kinds": ["verdict", "result", "ci-verdict"],
+      "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": false
     },
     "running->void": {
       "statuses": ["verified"],
-      "kinds": ["verdict", "result", "ci-verdict"],
+      "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
     },
     "adjudicating->complete": {
       "statuses": ["verified"],
-      "kinds": ["verdict", "result", "ci-verdict"],
+      "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
     },
     "adjudicating->void": {
       "statuses": ["verified"],
-      "kinds": ["verdict", "result", "ci-verdict"],
+      "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
     },
     "adjudicating->refuted": {
       "statuses": ["verified"],
-      "kinds": ["verdict", "result", "ci-verdict"],
+      "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
     }
