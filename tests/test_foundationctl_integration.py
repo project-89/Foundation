@@ -562,8 +562,6 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             author_actor = packet["roles"]["author"]
             builder_actor = packet["roles"]["builder"]
             referee_actor = packet["roles"]["referee"]
-            run(repo, "git", "add", "-A", expect=0)
-            run(repo, "git", "commit", "-m", "integration fixture", expect=0)
             run(repo, "git", "branch", "-M", "codex/integration-a", expect=0)
             run(repo, "./foundationctl", "check", "--strict", expect=0)
 
