@@ -183,11 +183,18 @@
       "event_id": "20260711T213937Z-LM-SEMANTIC-EAR-MOUTH-transition-3604872ebf22",
       "reason": "Fresh built-rig referee FATAL: G_cut bypasses frozen geometry weights and checkpoint cap omits canonical JSON bytes; smoke cannot authorize scientific compute.",
       "stage": "built_referee_blocked"
+    },
+    {
+      "actor": "codex-ear-mouth-builder",
+      "at": "2026-07-11T21:44:53.794149Z",
+      "event_id": "20260711T214453Z-LM-SEMANTIC-EAR-MOUTH-transition-156110eebdbe",
+      "reason": "Builder follow-up repairs only immutable built-rig FATAL F1 geometry-weight consumption and F2 complete checkpoint-bundle accounting from integrated base e0daff2; frozen preregistration, fixtures, thresholds, FATAL report/event, and scientific gates remain unchanged; no calibration or verdict is authorized.",
+      "stage": "building"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Builder repairs the two frozen-contract mismatches without changing thresholds or running calibration/verdict, records a new exact built-candidate closure, then requests a genuinely fresh built-rig rereview.",
+  "next_action": "Repair the two exact frozen-contract mismatches, run machinery-only validation and smoke, content-address a new five-blob closure, then stop for a genuinely fresh built-rig rereview.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -201,7 +208,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "built_referee_blocked",
+  "stage": "building",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
