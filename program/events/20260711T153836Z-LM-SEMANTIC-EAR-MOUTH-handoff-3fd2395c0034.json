@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T15:38:36.565925Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "fc26cd52eb505cf8495a92dd8ef63094046fba40",
+  "content_sha256": "3fd2395c00347be7ce94418415bf18824ef882b52feeab9a714da509b106a3c5",
+  "id": "20260711T153836Z-LM-SEMANTIC-EAR-MOUTH-handoff-3fd2395c0034",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh prereg referee must review exact tip fc26cd5 and the bound artifact receipt before any lifecycle freeze or rig code."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T153746Z-codex-sol-a1e14ad6",
+    "status": "complete",
+    "summary": "Bound author commit bc70d2c and handoff 340904c as the exact frozen semantic-ear-mouth prereg candidate; registered SHA-256 150239a6 with no experiment run.",
+    "validation": [
+      "./foundationctl check --strict PASS",
+      "git diff --check PASS",
+      "author reports no rig/smoke/calibration/verdict run"
+    ]
+  },
+  "schema_version": 1
+}
