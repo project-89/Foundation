@@ -1,0 +1,1239 @@
+{
+  "G5_reachability": {
+    "cases": {
+      "CALIB-ALL-SEEDS-SELECTS": true,
+      "CALIB-FIRST-SEED-NOT-ENOUGH": true,
+      "CHECKPOINT-MATCH": true,
+      "CHECKPOINT-STALE-REJECTED": true,
+      "GATES-PASS": true,
+      "T1-NO-STEER": true,
+      "T1-STEERS": true,
+      "T1-UNRESOLVED": true,
+      "T2-CARRIES": true,
+      "T2-NOT-CARRIES": true,
+      "T2-UNRESOLVED": true,
+      "T3-DECORATIVE": true,
+      "T3-MATRIX-WINS": true,
+      "T3-N2-EARNS": true,
+      "T3-UNRESOLVED": true,
+      "T4-NO-WINDOW": true,
+      "T4-UNRESOLVED": true,
+      "T4-WINDOW": true,
+      "VOID-CENSUS": true,
+      "VOID-G0": true,
+      "VOID-G2": true,
+      "VOID-G3": true,
+      "VOID-MULTISTABILITY": true,
+      "VOID-PREDICTION": true,
+      "VOID-STEERING": true,
+      "VOID-WIRE": true,
+      "WIRE-FIRST-SEED-NOT-ENOUGH": true,
+      "WIRE-STRUCT-ALL-SEEDS-FALLBACK": true
+    },
+    "pass": true
+  },
+  "builder_choices": [
+    "N1 K_int selection implements the v2.4 pin exactly: maximize median certified-B across calibration seeds and tie-break to lower K_int (select_k_int). There is one instance per seed; no candidate first-fit scan and no within-seed re-roll.",
+    "Instance-generation / probe-init / stream / oracle-trial seed STREAMS (distinct from the 3 prereg-pinned streams 424242/424243/424244) are builder-derived (deterministic functions of the verdict/calibration seed), not pinned by the prereg. See seed derivations throughout.",
+    "2-fold cross-fit is applied to the TEST-phase T-sampled sequence POOL only (mirroring bbr.nested_cv_lift's inner/outer split of one pool): ONE driven TRAIN stream + ONE N1 instance/K_int/kernel per seed (not per fold); both folds' selection differ only in which half of the sequence pool is inner vs outer. The prereg's SS1b phrase 'per seed/fold' for stream length is read loosely (stream shared across folds) to avoid doubling an already-expensive EP training loop per fold with no clear benefit to the PRIME DIRECTIVE (arm-neutral selection). Flagged for referee reconciliation against a literal 'independent stream per fold' reading.",
+    "Wire mask construction: W_rand = i.i.d. |N(0,1)| gain per ORDERED anchor-site pair (asymmetric by construction, seed 424243); W_struct = a uniform (constant 1.0) gain on a random 50%-density subset of ordered pairs (seed 424244). 'uniform gain on the anchor pairs of b*'s bands' (prereg SS2) is read as 'constant nonzero magnitude on a seeded structured subset' -- the prereg does not pin the density or the exact selection rule for W_struct's support.",
+    "G1b's oracle soft-clamp gain reuses the calibrated/frozen g_in (prereg SS1b's TRAIN-phase drive gain) rather than a separately-tuned oracle gain -- the prereg names a 'direct soft-clamp oracle' without pinning its gain.",
+    "G2's planted-drive detection margin and the null-rejection margin both reuse G1B_MARGIN=0.35 -- the prereg requires G2 to 'detect' a planted drive and 'reject' a g=0 null but does not pin a numeric margin for either; 0.35 was reused for consistency with G1b/G1c's vehicle-feasibility margin, not independently derived.",
+    "N2's per-arm hyperparameters not in the SS5 grid (K2's own random-init coupling scale k_scale, EP nudge strength beta, N2's own settle_iter, A2's TD discount gamma, N2's site split N_E/N_R/N_H for M=32) are builder defaults (see make_config) -- only g0 (actuation gain) and eta (EP/TD learning rate) are prereg-pinned grid axes.",
+    "G3's 'through-N1 reverse-costate' is verified by a direct EMPIRICAL probe (perturb a representative N1 trajectory snapshot; recompute N2's training loss; the loss is bit-identical because N2's loss function never takes N1's continuous theta as an argument at all -- its inputs are the precomputed discrete (b_t,b_{t+1}) integer stream) rather than by literally constructing a differentiable computational graph through N1's settle and backpropagating. This is offered as a faithful structural verification of M3's own anticipated PASS branch (costate_norm<eps => structurally absent), not a full autodiff implementation -- flagged for referee scrutiny.",
+    "G4's per-g0 'steering rate' probe uses a SMALL number of prescribed sequences (independent of the SS5 budget grid) purely as a diagnostic alongside FTLE/marginality -- it is NOT the T1/T3 scoring pipeline and carries no token-determining weight beyond WINDOW-EXISTS/NO-WINDOW (SS6 G4 does not pin a numeric steering-rate threshold for the window; a builder default of >0.15 above 0 is used).",
+    "RESOLVED BY v2.3 (kept here for the historical record): v2.2's CSP-solution-count prefilter was flagged as unsatisfiable for gen_G1 (a uniquely-solvable anchored chain). v2.3's round-3 FATAL confirmed this AND a second degeneracy (unclamped exact U(1) gauge symmetry) and redesigned SS1 entirely: the CSP prefilter is DROPPED, the entity band E is now a PERMANENT hard clamp at codeword-0 (E_CLAMP_VALUE) for the whole rig (breaking U(1)), and certification adds a barrier-separation ridge probe. This rig implements the v2.3 design (dynamical_census_v3 / select_n1_instance / select_k_int) -- the v2.2 functions this flag originally described (basin_prefilter_n_sol as a hard gate, dynamical_census without the ridge probe) are superseded.",
+    "v2.4 barrier-ridge-probe implementation choices not numerically pinned by the prereg: (i) linear interpolation uses the per-site WRAPPED shortest displacement exactly as v2.4 requires; (ii) CENSUS_N_INTERP=21 samples along the path; (iii) when two certified labels are merged (no barrier), the SURVIVING representative is the lexicographically-lowest label tuple in the merged group (arbitrary but deterministic) -- any subsequently-decoded state belonging to a merged-away label is mapped to that representative via the merge dict, not re-derived from scratch each time.",
+    "v2.4 SS1 pins OTHER as TARGET-only: both TRAIN and TEST current-state inputs map uncertified labels to the nearest certified label. This rig implements that same mapping on both input phases; OTHER appears only on the target side.",
+    "N-mod/N-order's FRESH net instantiations (needed because these nulls retrain from scratch on transformed data, per SS4's transform-of-A1's-selected-cell wording) draw their own K2/ear/mouth inits from K2_INIT_SEED-derived offsets (not the literal single 424245) -- same disclosed pattern as N-frozen-osc's 3 draws (which DO have a v2.3-pinned base, 424248, offset per draw). The prereg does not separately pin a seed for N-mod/N-order's re-init.",
+    "v2.2 SS7 paired-statistic fold combination: the prereg pins q_pair=sd(d_s)/sqrt(48) for a SINGLE 48-sequence d_s vector, but SS5's 2-fold cross-fit produces TWO 48-sequence outer subsets per seed (a 96-sequence pool split 48/48). This rig computes d_s PER FOLD (each fold's own 48-entry outer subset, scored by that fold's own nested-selected cell for BOTH the arm and its null, satisfying the SAME-inits pairing), then reports the SEED-level mean(d_s) and q_pair as the MEAN across the 2 folds' own (mean_d, q_pair) -- mirroring how bbr.nested_cv_lift averages fold-level outer scores into a seed_lift. This is a builder resolution of an otherwise underspecified fold-combination rule -- flagged for referee reconciliation.",
+    "K2_INIT_SEED=424245 is pinned by the prereg for 'the' K2 init (read as A1's own thesis-arm K2). N-frozen-osc's '3 independent random-K2 draws' and N-mod/N-order's fresh nets each need their OWN distinct K2 draw (else they would be identical, defeating the null/transform's purpose) -- this rig derives per-instantiation offsets from the SAME 424245 base (K2_INIT_SEED + a deterministic offset per draw/context) rather than reusing the literal single seed verbatim for every net. Not pinned by the prereg beyond the single base seed.",
+    "G0's ear/K2 finite-difference gradchecks probe a SMALL subset of dimensions (all N_E ear sites for h/phi; a random sample of K2 pairs, default 6) rather than every parameter, for tractable wall-time -- the prereg pins the PASS thresholds (mouth>=0.999, ear>=0.85, K2>=0.85 sign-stable) but not the FD probe's sampling breadth or its epsilon (1e-3 used here).",
+    "v2.2 basin census seed handling: CENSUS_SEED=424247 is reseeded FRESH per (K_int, candidate-instance, verdict-seed) context (np.random.default_rng(CENSUS_SEED + offset)), mirroring how KERNEL_SEED/W_RAND_SEED/W_STRUCT_SEED are already handled in this rig (a single pinned base constant, reseeded per distinct substrate context, not one shared draw reused verbatim across every instance) -- same disclosed pattern, not independently re-flagged per seed.",
+    "PRE-FIRE ANALYTIC CORRECTION (no effect on the chain VOID branch): for the declared drive sin(theta_j-theta_i-phi_ij), the target-fixed offset is phi_ij=Phi_j-Phi_i. The prereg's literal Phi_i-Phi_j sign is algebraically reversed. The rig uses the target-fixed sign and smoke contains a mutation test that the old sign fails. A future feasible-vehicle freeze must record this erratum; v2.4's chain token exits before the wire exists.",
+    "Checkpointing is identity-locked (HEAD + rig/prereg/config hashes + runtime) and atomic per completed verdict seed. It is not grid-cell granular; an interrupted in-seed grid recomputes that seed."
+  ],
+  "canonical_pilot_guard": {
+    "after_sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187",
+    "before_sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187",
+    "byte_identical": true,
+    "expected_sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187"
+  },
+  "config": {
+    "L": 6,
+    "N_HOP_SETTLE": 40,
+    "N_seq_outer": 4,
+    "T_train": 24,
+    "calib_seeds": [
+      900,
+      901,
+      902
+    ],
+    "cert_n_anneal": 500,
+    "cert_n_record": 900,
+    "epochs": 4,
+    "eta_grid": [
+      0.02,
+      0.05
+    ],
+    "g0_grid": [
+      0.05,
+      0.1
+    ],
+    "g_in_grid": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "l2": 0.001,
+    "n2_N_E": 4,
+    "n2_N_H": 8,
+    "n2_N_R": 4,
+    "n2_beta": 1.0,
+    "n2_settle_iter": 6,
+    "n_census": 64,
+    "n_ftle_steps": 18,
+    "n_g2_trials": 3,
+    "n_g4_seq": 3,
+    "seeds": [
+      101
+    ]
+  },
+  "mode": "smoke",
+  "precommit_provenance": {
+    "canonical_pilot_commit_sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187",
+    "canonical_pilot_ok": true,
+    "canonical_pilot_sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187",
+    "config_sha256": "99dd9cbb4a9351980d418a5bce9b13e95c6c9a5c67a5c6809b14142cff21cd87",
+    "core_gate_pass": true,
+    "detail": "launch-ready",
+    "head": "6ddb7c391b51890ba12048ee6ae321568b901a9e",
+    "launch_ready": true,
+    "prereg_clean": true,
+    "prereg_sha256": "92e100005eae5d3304be352ee22d014cf00626f0116440e44900e94c3be9f999",
+    "prereg_tracked": true,
+    "require_tracked_rig": false,
+    "rig_blob_matches_head": false,
+    "rig_clean": false,
+    "rig_sha256": "dfc8de9360dc891a0dd8a9ff0c82543ffe64f2f65e1acccd347f9d30850f4ab6",
+    "rig_tracked": false,
+    "runtime": {
+      "executable": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+      "numpy": "2.3.4",
+      "pinned_executable": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+      "python": "3.11.7",
+      "resolved_executable": "/Users/parzival/.pyenv/versions/3.11.7/bin/python3.11"
+    },
+    "tracked_worktree_clean": true,
+    "unexpected_untracked": [],
+    "v2_4_freeze": "f57ac326be76b80a74b14a031fe559d99153e688",
+    "v2_4_frozen_text_is_unchanged_prefix": true,
+    "v2_4_is_ancestor": true
+  },
+  "real_chain": {
+    "matches_canonical_except_wall": true,
+    "pilot": {
+      "K_int_frozen": 0.9,
+      "_written_to": "/Users/parzival/workspace/oneirocom/project89/wt-foundation-n2/experiments/ep_kuramoto/n2_steering_census_pilot_smoke.json",
+      "feasible": false,
+      "invocation": {
+        "B_MIN": 4,
+        "K_INT_GRID": [
+          0.3,
+          0.9,
+          1.5,
+          3.0
+        ],
+        "L": 10,
+        "calib_seeds": [
+          900,
+          901,
+          902
+        ],
+        "census_eps_barrier_k_frac": 0.25,
+        "census_n_interp": 21,
+        "census_n_probes": 8,
+        "census_occupancy_min": 2,
+        "census_settle_depth": 300,
+        "census_sigma_perturb": 0.05,
+        "instance_stream_seed": 424249,
+        "n_census": 64
+      },
+      "oversample_diagnostic_INFORMATIONAL_NOT_PINNED": {
+        "Bs_by_n_census": {
+          "1024": [
+            1,
+            3,
+            3
+          ],
+          "256": [
+            1,
+            3,
+            3
+          ],
+          "64": [
+            1,
+            3,
+            3
+          ]
+        },
+        "K_int_frozen": 0.9,
+        "note": "N_census swept at the SELECTED K_int only, to check whether N_census=64 is undersampling. NOT part of the frozen pilot; NEVER used to decide feasibility (N_census=64 is frozen against adaptive inflation, SS10 round-4 M4)."
+      },
+      "per_K_int_median_diag": {
+        "0.3": {
+          "Bs": [
+            1,
+            1,
+            1
+          ],
+          "median": 1.0
+        },
+        "0.9": {
+          "Bs": [
+            1,
+            3,
+            3
+          ],
+          "median": 3.0
+        },
+        "1.5": {
+          "Bs": [
+            2,
+            1,
+            1
+          ],
+          "median": 1.0
+        },
+        "3.0": {
+          "Bs": [
+            1,
+            2,
+            1
+          ],
+          "median": 1.0
+        }
+      },
+      "per_K_int_seed_table": {
+        "K_int=0.3_seed=900": {
+          "B": 1,
+          "barrier_report": [],
+          "census_seed": 7551647,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              4,
+              4
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 3,
+            "(0, 4, 0)": 1,
+            "(0, 4, 4)": 60
+          },
+          "stability_certified": [
+            [
+              0,
+              4,
+              4
+            ]
+          ]
+        },
+        "K_int=0.3_seed=901": {
+          "B": 1,
+          "barrier_report": [],
+          "census_seed": 7559566,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              2,
+              2
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 1, 1)": 2,
+            "(0, 2, 1)": 5,
+            "(0, 2, 2)": 56,
+            "(0, 2, 3)": 1
+          },
+          "stability_certified": [
+            [
+              0,
+              2,
+              2
+            ]
+          ]
+        },
+        "K_int=0.3_seed=902": {
+          "B": 1,
+          "barrier_report": [
+            {
+              "a": [
+                0,
+                3,
+                3
+              ],
+              "b": [
+                0,
+                3,
+                4
+              ],
+              "e_a": -69.4375955309427,
+              "e_b": -73.93743536277292,
+              "eps_barrier": 0.075,
+              "has_barrier": false,
+              "max_e": -69.4375955309427
+            }
+          ],
+          "census_seed": 7567485,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              3,
+              3
+            ]
+          ],
+          "n_merged_away": 1,
+          "occupancy": {
+            "(0, 3, 3)": 60,
+            "(0, 3, 4)": 4
+          },
+          "stability_certified": [
+            [
+              0,
+              3,
+              3
+            ],
+            [
+              0,
+              3,
+              4
+            ]
+          ]
+        },
+        "K_int=0.9_seed=900": {
+          "B": 1,
+          "barrier_report": [
+            {
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "b": [
+                0,
+                4,
+                0
+              ],
+              "e_a": -193.7723532496217,
+              "e_b": -194.41926619049215,
+              "eps_barrier": 0.225,
+              "has_barrier": false,
+              "max_e": -193.7723532496217
+            },
+            {
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "b": [
+                0,
+                4,
+                4
+              ],
+              "e_a": -193.7723532496217,
+              "e_b": -191.89743002805693,
+              "eps_barrier": 0.225,
+              "has_barrier": false,
+              "max_e": -191.89743002805693
+            },
+            {
+              "a": [
+                0,
+                4,
+                0
+              ],
+              "b": [
+                0,
+                4,
+                4
+              ],
+              "e_a": -194.41926619049215,
+              "e_b": -191.89743002805693,
+              "eps_barrier": 0.225,
+              "has_barrier": false,
+              "max_e": -191.89743002805693
+            }
+          ],
+          "census_seed": 7552247,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "n_merged_away": 2,
+          "occupancy": {
+            "(0, 0, 0)": 27,
+            "(0, 4, 0)": 4,
+            "(0, 4, 3)": 1,
+            "(0, 4, 4)": 32
+          },
+          "stability_certified": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              4,
+              4
+            ]
+          ]
+        },
+        "K_int=0.9_seed=901": {
+          "B": 3,
+          "barrier_report": [
+            {
+              "a": [
+                0,
+                1,
+                1
+              ],
+              "b": [
+                0,
+                2,
+                2
+              ],
+              "e_a": -176.7488139295923,
+              "e_b": -168.61309964490897,
+              "eps_barrier": 0.225,
+              "has_barrier": true,
+              "max_e": -155.85776334475352
+            },
+            {
+              "a": [
+                0,
+                1,
+                1
+              ],
+              "b": [
+                0,
+                3,
+                3
+              ],
+              "e_a": -176.7488139295923,
+              "e_b": -183.59692446274687,
+              "eps_barrier": 0.225,
+              "has_barrier": true,
+              "max_e": -168.8016817104088
+            },
+            {
+              "a": [
+                0,
+                2,
+                2
+              ],
+              "b": [
+                0,
+                3,
+                3
+              ],
+              "e_a": -168.61309964490897,
+              "e_b": -183.59692446274687,
+              "eps_barrier": 0.225,
+              "has_barrier": true,
+              "max_e": -166.97528762509012
+            }
+          ],
+          "census_seed": 7560166,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              3
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 3,
+            "(0, 1, 0)": 2,
+            "(0, 1, 1)": 31,
+            "(0, 2, 1)": 1,
+            "(0, 2, 2)": 18,
+            "(0, 2, 3)": 3,
+            "(0, 3, 3)": 5,
+            "(0, 4, 4)": 1
+          },
+          "stability_certified": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              3
+            ]
+          ]
+        },
+        "K_int=0.9_seed=902": {
+          "B": 3,
+          "barrier_report": [
+            {
+              "a": [
+                0,
+                2,
+                2
+              ],
+              "b": [
+                0,
+                3,
+                3
+              ],
+              "e_a": -182.37057936142241,
+              "e_b": -178.30339110018355,
+              "eps_barrier": 0.225,
+              "has_barrier": true,
+              "max_e": -171.96926947217787
+            },
+            {
+              "a": [
+                0,
+                2,
+                2
+              ],
+              "b": [
+                0,
+                4,
+                4
+              ],
+              "e_a": -182.37057936142241,
+              "e_b": -175.2856223526797,
+              "eps_barrier": 0.225,
+              "has_barrier": true,
+              "max_e": -171.7909342561219
+            },
+            {
+              "a": [
+                0,
+                3,
+                3
+              ],
+              "b": [
+                0,
+                4,
+                4
+              ],
+              "e_a": -178.30339110018355,
+              "e_b": -175.2856223526797,
+              "eps_barrier": 0.225,
+              "has_barrier": true,
+              "max_e": -148.002369668529
+            }
+          ],
+          "census_seed": 7568085,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              3
+            ],
+            [
+              0,
+              4,
+              4
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 2,
+            "(0, 2, 2)": 2,
+            "(0, 3, 2)": 4,
+            "(0, 3, 3)": 21,
+            "(0, 3, 4)": 3,
+            "(0, 4, 0)": 2,
+            "(0, 4, 4)": 30
+          },
+          "stability_certified": [
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              3
+            ],
+            [
+              0,
+              4,
+              4
+            ]
+          ]
+        },
+        "K_int=1.5_seed=900": {
+          "B": 2,
+          "barrier_report": [
+            {
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "b": [
+                0,
+                4,
+                4
+              ],
+              "e_a": -313.1834282242826,
+              "e_b": -283.37274253326507,
+              "eps_barrier": 0.375,
+              "has_barrier": true,
+              "max_e": -260.2181650358573
+            }
+          ],
+          "census_seed": 7552847,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              4
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 35,
+            "(0, 0, 4)": 1,
+            "(0, 1, 1)": 1,
+            "(0, 1, 2)": 2,
+            "(0, 3, 3)": 1,
+            "(0, 4, 0)": 2,
+            "(0, 4, 4)": 21,
+            "(1, 1, 1)": 1
+          },
+          "stability_certified": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              4
+            ]
+          ]
+        },
+        "K_int=1.5_seed=901": {
+          "B": 1,
+          "barrier_report": [
+            {
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "b": [
+                0,
+                1,
+                0
+              ],
+              "e_a": -304.98831476610496,
+              "e_b": -306.39412874385647,
+              "eps_barrier": 0.375,
+              "has_barrier": false,
+              "max_e": -304.98831476610496
+            },
+            {
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "b": [
+                0,
+                1,
+                1
+              ],
+              "e_a": -304.98831476610496,
+              "e_b": -306.360411768662,
+              "eps_barrier": 0.375,
+              "has_barrier": false,
+              "max_e": -304.98831476610496
+            },
+            {
+              "a": [
+                0,
+                1,
+                0
+              ],
+              "b": [
+                0,
+                1,
+                1
+              ],
+              "e_a": -306.39412874385647,
+              "e_b": -306.360411768662,
+              "eps_barrier": 0.375,
+              "has_barrier": false,
+              "max_e": -306.360411768662
+            }
+          ],
+          "census_seed": 7560766,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "n_merged_away": 2,
+          "occupancy": {
+            "(0, 0, 0)": 17,
+            "(0, 0, 4)": 1,
+            "(0, 1, 0)": 4,
+            "(0, 1, 1)": 24,
+            "(0, 2, 2)": 8,
+            "(0, 2, 3)": 4,
+            "(0, 3, 3)": 5,
+            "(0, 3, 4)": 1
+          },
+          "stability_certified": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "K_int=1.5_seed=902": {
+          "B": 1,
+          "barrier_report": [],
+          "census_seed": 7568685,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              4,
+              4
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 11,
+            "(0, 1, 1)": 1,
+            "(0, 2, 2)": 3,
+            "(0, 3, 2)": 2,
+            "(0, 3, 3)": 7,
+            "(0, 4, 0)": 4,
+            "(0, 4, 4)": 36
+          },
+          "stability_certified": [
+            [
+              0,
+              4,
+              4
+            ]
+          ]
+        },
+        "K_int=3.0_seed=900": {
+          "B": 1,
+          "barrier_report": [],
+          "census_seed": 7554347,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 36,
+            "(0, 0, 1)": 4,
+            "(0, 0, 4)": 1,
+            "(0, 4, 4)": 18,
+            "(1, 1, 1)": 1,
+            "(2, 2, 2)": 1,
+            "(3, 2, 2)": 1,
+            "(4, 3, 3)": 2
+          },
+          "stability_certified": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "K_int=3.0_seed=901": {
+          "B": 2,
+          "barrier_report": [
+            {
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "b": [
+                0,
+                2,
+                2
+              ],
+              "e_a": -599.3904975095326,
+              "e_b": -563.4117581584978,
+              "eps_barrier": 0.75,
+              "has_barrier": true,
+              "max_e": -517.0961904350029
+            }
+          ],
+          "census_seed": 7562266,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              2
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 33,
+            "(0, 0, 1)": 1,
+            "(0, 0, 4)": 2,
+            "(0, 1, 1)": 15,
+            "(0, 2, 2)": 3,
+            "(0, 3, 3)": 1,
+            "(0, 4, 4)": 6,
+            "(1, 2, 2)": 1,
+            "(4, 4, 4)": 2
+          },
+          "stability_certified": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              2
+            ]
+          ]
+        },
+        "K_int=3.0_seed=902": {
+          "B": 1,
+          "barrier_report": [],
+          "census_seed": 7570185,
+          "instance_clamp": {
+            "E": 0
+          },
+          "instance_free": [
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "instance_vars": [
+            "E",
+            "P_ent",
+            "P_num",
+            "V_num"
+          ],
+          "label_set": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "n_merged_away": 0,
+          "occupancy": {
+            "(0, 0, 0)": 34,
+            "(0, 1, 1)": 2,
+            "(0, 2, 2)": 2,
+            "(0, 3, 3)": 1,
+            "(0, 4, 0)": 1,
+            "(0, 4, 3)": 1,
+            "(0, 4, 4)": 23
+          },
+          "stability_certified": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "selection_metric": "max median certified-B across calibration seeds, tie-break lower K_int",
+      "token_if_infeasible": "VEHICLE-INFEASIBLE-MULTISTABILITY",
+      "wall_seconds": 1.83
+    },
+    "token": "VEHICLE-INFEASIBLE-MULTISTABILITY"
+  },
+  "runtime": {
+    "executable": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+    "numpy": "2.3.4",
+    "pinned_executable": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+    "python": "3.11.7",
+    "resolved_executable": "/Users/parzival/.pyenv/versions/3.11.7/bin/python3.11"
+  },
+  "runtime_seconds": 11.49,
+  "scientific_status": "NON-VERDICT",
+  "smoke_completed": true,
+  "synthetic_feasible_coverage": {
+    "all_gates_evaluated": true,
+    "fixture": {
+      "B": 4,
+      "G0_seeds": {
+        "K2": 1001,
+        "n2": 1,
+        "probe": 2001
+      },
+      "K_int": 0.3,
+      "L": 6,
+      "census_seed": 98765,
+      "dense_wire_gain_for_G1c": 0.5,
+      "family": "frustrated-cycle",
+      "n_ring": 5,
+      "sequence_seed": 7703,
+      "w": 2
+    },
+    "gates": {
+      "G0": {
+        "ear_cos": 0.9519600774079917,
+        "ear_pass": true,
+        "ear_sign_calibration": 1.0,
+        "k2_cos": 0.8904878120350752,
+        "k2_pass": true,
+        "k2_sign_calibration": 1.0,
+        "k2_symmetric": true,
+        "mouth_cos": 1.0,
+        "mouth_pass": true,
+        "pass": true
+      },
+      "G1a": {
+        "acc_all": 0.7916666666666666,
+        "acc_transition": 1.0,
+        "chance_all": 0.2708333333333333,
+        "chance_transition": 0.2631578947368421,
+        "clause_all": true,
+        "clause_transition": true,
+        "n_out_classes": 5,
+        "other_rate": 0.0,
+        "other_rate_void": false,
+        "pass": true,
+        "rate": 0.7916666666666666,
+        "rate_ok": true
+      },
+      "G1b": {
+        "chance_hop": 0.16666666666666666,
+        "pass": true,
+        "rate": 0.6388888888888888
+      },
+      "G1c": {
+        "chance_hop": 0.16666666666666666,
+        "pass": true,
+        "rate": 0.5555555555555556
+      },
+      "G2": {
+        "detected": true,
+        "null_rejected": true,
+        "pass": true,
+        "rate_null": 0.0,
+        "rate_planted": 0.9166666666666666
+      },
+      "G3": {
+        "cos": null,
+        "costate_norm": 0.0,
+        "pass": true,
+        "reason": "forbidden path structurally absent (N2's loss never reads N1's theta; verified: perturbing an N1 trajectory snapshot leaves N2's loss unchanged)",
+        "whitelist_audit": {
+          "n2_loss": {
+            "forbidden_hits": [],
+            "params": [
+              "sub",
+              "K2",
+              "ear",
+              "mouth_w",
+              "stream_input",
+              "stream_target",
+              "cfg",
+              "seed"
+            ]
+          },
+          "train_n2": {
+            "forbidden_hits": [],
+            "params": [
+              "sub",
+              "K2",
+              "ear",
+              "mouth_init",
+              "B",
+              "input_stream",
+              "target_stream",
+              "cfg",
+              "seed",
+              "train_k2",
+              "train_ear"
+            ]
+          }
+        },
+        "whitelist_ok": true
+      },
+      "G4": {
+        "cert": {
+          "K_int": 0.3,
+          "bulk": false,
+          "censored": false,
+          "marginal": false,
+          "r_mean": 0.21458659185247875,
+          "r_std": 0.11575072850531459,
+          "tau_e": 0.5694867990784702
+        },
+        "g0_window": [],
+        "rows": [
+          {
+            "chaotic": false,
+            "ftle": -0.11635132347510138,
+            "g0": 0.2,
+            "marginal": false,
+            "r_mean": 0.21458659185247875,
+            "steering_rate": 0.2222222222222222,
+            "tau_e": 0.5694867990784702
+          },
+          {
+            "chaotic": false,
+            "ftle": -0.3520433215356865,
+            "g0": 1.0,
+            "marginal": false,
+            "r_mean": 0.21458659185247875,
+            "steering_rate": 0.2222222222222222,
+            "tau_e": 0.5694867990784702
+          }
+        ],
+        "token": "NO-WINDOW"
+      }
+    },
+    "note": "A smoke-scale gate may honestly fail; coverage means the real implementation executed. Both-way token and VOID branches are mutation-exercised separately by G5.",
+    "state_reset_probe": {
+      "factory_instances": 3,
+      "n_sequences": 3,
+      "pass": true
+    },
+    "status": "SYNTHETIC COVERAGE ONLY \u2014 NEVER A VERDICT OR VEHICLE SELECTION"
+  },
+  "verdict_launch_command_HELD": "PYTHONDONTWRITEBYTECODE=1 /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python -B -u /Users/parzival/workspace/oneirocom/project89/wt-foundation-n2/experiments/ep_kuramoto/n2_steering.py --run --confirm-verdict",
+  "wire_offset_sign": {
+    "mutant_force_norm": 0.7514101147379169,
+    "mutation_detected": true,
+    "target_force_norm": 0.0
+  }
+}
