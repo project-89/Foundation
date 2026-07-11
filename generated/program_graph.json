@@ -508,7 +508,8 @@
       "lean_decls": [
         "Foundation.Rung0.kuramoto_hasGradientAt",
         "Foundation.Rung0.kuramoto_converges_to_PLMs",
-        "Foundation.Rung0.kuramotoGrad_eq_symPart"
+        "Foundation.Rung0.kuramotoGrad_eq_symPart",
+        "Foundation.Rung0.EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad"
       ],
       "priority": "P0",
       "status": "proven"
@@ -570,7 +571,11 @@
       "lane": "living_mind",
       "lean_decls": [
         "Foundation.Rung0.finiteTempEP",
-        "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential"
+        "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential",
+        "Foundation.Rung0.centeredFiniteEP_decomposition",
+        "Foundation.Rung0.centeredSettleError_abs_le",
+        "Foundation.Rung0.epMeasurementState_safe",
+        "Foundation.Rung0.epUpdateState_trainable_iff"
       ],
       "priority": "P0",
       "status": "proven"
@@ -786,7 +791,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 49,
+  "event_count": 55,
   "packets": [
     {
       "claim_ids": [

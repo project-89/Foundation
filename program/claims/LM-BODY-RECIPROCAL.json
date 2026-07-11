@@ -18,15 +18,17 @@
     "lean_decls": [
       "Foundation.Rung0.kuramoto_hasGradientAt",
       "Foundation.Rung0.kuramoto_converges_to_PLMs",
-      "Foundation.Rung0.kuramotoGrad_eq_symPart"
+      "Foundation.Rung0.kuramotoGrad_eq_symPart",
+      "Foundation.Rung0.EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad"
     ],
     "certs": []
   },
   "evidence": [
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/Kuramoto.lean", "status": "verified"},
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/KuramotoFlowGlobal.lean", "status": "verified"},
-    {"kind": "lean", "path": "Foundation/Rung0_Substrate/Cancellation.lean", "status": "verified"}
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/Cancellation.lean", "status": "verified"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean", "status": "verified"}
   ],
   "strongest_falsifier": "A computational claim built on this body must beat a symmetrically selected random reservoir or abstract learner; convergence alone cannot do so.",
-  "next_obligation": "Compose the proven body with independently earned ear, mouth, binding, temporal and routing organs; never borrow their credibility from this theorem."
+  "next_obligation": "Prove the sparse/f32 Rust adapter around the kernel-checked K_Lean=K_runtime/2 reciprocal drift normalization, then compose the body with independently earned ear, mouth, binding, temporal and routing organs; never borrow their credibility from this theorem."
 }

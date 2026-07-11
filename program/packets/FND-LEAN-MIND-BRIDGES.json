@@ -19,10 +19,13 @@
   "write_scope": ["Foundation/Rung0_Substrate", "Foundation/Meta.lean", "Foundation.lean", "docs/EP_RUNTIME_BRIDGE_*", "generated/registry.yaml", "program/claims", "program/packets/FND-LEAN-MIND-BRIDGES.json"],
   "artifacts": [
     {"kind": "queue", "path": "docs/LEAN_QUEUE_2026-07-08.md", "status": "present"},
-    {"kind": "engine-spec", "path": "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md", "status": "present"}
+    {"kind": "engine-spec", "path": "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md", "status": "present"},
+    {"kind": "formal-contract", "path": "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean", "status": "verified", "sha256": "f3c676ae99512188ad4ee5d03cd1f200c56029cdc53159d236937ce6f190731f", "bytes": 16901, "commit": "7edc58863bb7a05a8954d294899f253015ad5bed", "receipt_event_id": "20260711T152156Z-FND-LEAN-MIND-BRIDGES-artifact-29abb0619e4c"},
+    {"kind": "design", "path": "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md", "status": "present"},
+    {"kind": "design-referee", "path": "docs/EP_RUNTIME_BRIDGE_REFEREE_V2_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "proposed", "at": "2026-07-11T08:20:00Z", "actor": "codex-sol", "reason": "Living Mind critical path requires engine/object correspondence rather than parallel names.", "legacy_import": true}
   ],
-  "next_action": "Atomize the first proof packet: engine oscillator/coupling refinement plus overlay-off EP scheduler invariant."
+  "next_action": "Translation-validate one exact clean engine candidate: archive its source receipt, correct the grounded operator, type settle exits and finite-positive configuration, and prove sparse/f32 trace refinement for the projected reciprocal K_fast update."
 }

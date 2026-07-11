@@ -1,0 +1,22 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T15:21:56.212594Z",
+  "branch": "codex/foundation-integration",
+  "commit": "7edc58863bb7a05a8954d294899f253015ad5bed",
+  "content_sha256": "29abb0619e4c3aa4e6f54fa5014db90fe44051d1fde797c409d2b6782a06af00",
+  "id": "20260711T152156Z-FND-LEAN-MIND-BRIDGES-artifact-29abb0619e4c",
+  "kind": "artifact",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "bytes": 16901,
+    "claim": "LM-EP-LOCAL-LEARNING",
+    "command": "lake build; lake env lean Foundation/Rung0_Substrate/EngineRuntimeBridge.lean; fresh design referee V2 PASS",
+    "kind": "formal-contract",
+    "path": "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "repo": "foundation",
+    "role": "integrator",
+    "session": "20260711T152143Z-codex-sol-7e270c10",
+    "sha256": "f3c676ae99512188ad4ee5d03cd1f200c56029cdc53159d236937ce6f190731f"
+  },
+  "schema_version": 1
+}

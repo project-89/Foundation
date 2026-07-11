@@ -17,14 +17,21 @@
   "formalization": {
     "lean_decls": [
       "Foundation.Rung0.finiteTempEP",
-      "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential"
+      "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential",
+      "Foundation.Rung0.centeredFiniteEP_decomposition",
+      "Foundation.Rung0.centeredSettleError_abs_le",
+      "Foundation.Rung0.epMeasurementState_safe",
+      "Foundation.Rung0.epUpdateState_trainable_iff"
     ],
     "certs": []
   },
   "evidence": [
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/FiniteTempEP.lean", "status": "verified"},
-    {"kind": "lean", "path": "Foundation/Rung0_Substrate/CLR.lean", "status": "verified"}
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/CLR.lean", "status": "verified"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean", "status": "verified"},
+    {"kind": "design", "path": "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md", "status": "verified"},
+    {"kind": "referee", "path": "docs/EP_RUNTIME_BRIDGE_REFEREE_V2_2026-07-11.md", "status": "verified"}
   ],
   "strongest_falsifier": "At engine depth, centered EP must agree with finite differences and descend task cost better than magnitude-matched random updates; cross-delay performance must be compared separately with BPTT.",
-  "next_obligation": "Certify centered finite-depth engine parity, settle error, and parameter-block legality before using the rule for continual engine learning."
+  "next_obligation": "Build translation validation for exact clean Rust bytes: correct the clamp-grounded Hessian operator, type tolerance/plateau/max settle exits, certify positive finite beta and per-sign error, and prove sparse/f32 scheduler traces plus projected symmetric K_fast updates before using the rule for continual engine learning."
 }
