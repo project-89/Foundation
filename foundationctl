@@ -274,8 +274,8 @@ def commit_is_ancestor(ancestor: str, descendant: str) -> bool:
 
 
 @functools.lru_cache(maxsize=None)
-def event_path_intro_commit(path_text: str) -> str | None:
-    """Return the oldest commit that added an append-only event path."""
+def event_path_intro_commit_at(path_text: str, revision: str) -> str | None:
+    """Return the oldest event-path addition reachable from one revision."""
     path = PurePosixPath(path_text)
     if (
         path.is_absolute()
@@ -286,10 +286,16 @@ def event_path_intro_commit(path_text: str) -> str | None:
     ):
         return None
     commits = run_git(
-        "log", "--no-renames", "--diff-filter=A", "--format=%H", "--", path.as_posix(),
+        "log", revision, "--no-renames", "--diff-filter=A", "--format=%H", "--",
+        path.as_posix(),
         check=False,
     ).splitlines()
     return commits[-1] if commits else None
+
+
+def event_path_intro_commit(path_text: str) -> str | None:
+    """Resolve event introduction at the current HEAD without stale cache reuse."""
+    return event_path_intro_commit_at(path_text, run_git("rev-parse", "HEAD"))
 
 
 def event_intro_commit(event: dict[str, Any]) -> str | None:
@@ -3333,10 +3339,9 @@ def latest_causally_available_event(
     """Select the latest review available to one historical transition.
 
     Strictly later introduction commits dominate earlier ones even if a later
-    event lies about its wall-clock time. Concurrent maximal commits are tied
-    deterministically by ``(at, id)``; same-commit candidates use that order as
-    well. This keeps the selection fail-closed against backdating while still
-    being deterministic after merges.
+    event lies about its wall-clock time. Incomparable maximal commits resolve
+    conservatively by verdict severity, while same-commit candidates use
+    ``(at, id)``. This stays fail-closed after both backdating and merges.
     """
     available = [
         event
@@ -3349,7 +3354,13 @@ def latest_causally_available_event(
 def latest_git_introduced_event(
     events: list[dict[str, Any]], *, ancestor_of: str | None = None
 ) -> dict[str, Any] | None:
-    """Select by causal Git introduction, using event order only within a frontier."""
+    """Select conservatively from the causally maximal Git frontier.
+
+    Causally later commits dominate their ancestors. Each maximal introduction
+    commit first resolves its own local sequence by ``(at, id)``. If multiple
+    incomparable commits remain, the most blocking local verdict wins; claimed
+    wall-clock time only breaks ties of equal severity.
+    """
     available = [
         event
         for event in events
@@ -3361,21 +3372,42 @@ def latest_git_introduced_event(
     ]
     if not available:
         return None
-    maximal: list[dict[str, Any]] = []
-    for candidate in available:
-        candidate_intro = event_intro_commit(candidate)
-        dominated = any(
-            candidate_intro != event_intro_commit(other)
-            and isinstance(candidate_intro, str)
-            and isinstance(event_intro_commit(other), str)
-            and commit_is_ancestor(candidate_intro, event_intro_commit(other) or "")
-            for other in available
+    introductions = {
+        intro
+        for event in available
+        if isinstance((intro := event_intro_commit(event)), str)
+    }
+    maximal_introductions = {
+        intro
+        for intro in introductions
+        if not any(
+            intro != other and commit_is_ancestor(intro, other)
+            for other in introductions
         )
-        if not dominated:
-            maximal.append(candidate)
-    ordered = [(event_order_key(event), event) for event in maximal]
-    valid = [(key, event) for key, event in ordered if key is not None]
-    return max(valid, key=lambda item: item[0])[1] if valid else None
+    }
+    frontier: list[dict[str, Any]] = []
+    for intro in maximal_introductions:
+        local = [event for event in available if event_intro_commit(event) == intro]
+        ordered = [(event_order_key(event), event) for event in local]
+        if any(key is None for key, _ in ordered):
+            return None
+        frontier.append(max(ordered, key=lambda item: item[0])[1])
+    if not frontier:
+        return None
+    severity = {"FATAL": 0, "PASS-WITH-PUNCHES": 1, "PASS": 2}
+    most_blocking = min(
+        severity.get(event.get("payload", {}).get("verdict"), -1)
+        for event in frontier
+    )
+    tied = [
+        event
+        for event in frontier
+        if severity.get(event.get("payload", {}).get("verdict"), -1) == most_blocking
+    ]
+    ordered_ties = [(event_order_key(event), event) for event in tied]
+    if any(key is None for key, _ in ordered_ties):
+        return None
+    return max(ordered_ties, key=lambda item: item[0])[1]
 
 
 def latest_live_transition_evidence(
