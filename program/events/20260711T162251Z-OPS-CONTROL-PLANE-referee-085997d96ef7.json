@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-11T16:22:51.307163Z",
+  "branch": "codex/referee-receipt-hardening",
+  "commit": "e5301c6de7ac34eac0ed22cb4c80945bc70a6f7f",
+  "content_sha256": "085997d96ef7254fe047afe30d23c5371bd3aa3e7373e9f5050e665a8f472cf9",
+  "id": "20260711T162251Z-OPS-CONTROL-PLANE-referee-085997d96ef7",
+  "kind": "referee",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "fresh-context procedural separation; not an independent scientific replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_V2_2026-07-11.md",
+    "review_kind": "software",
+    "reviewed_commit": "e5301c6de7ac34eac0ed22cb4c80945bc70a6f7f",
+    "role": "built_rig_referee",
+    "session": "20260711T162132Z-fresh-control-plane-referee-ba0c706b",
+    "sha256": "6e0eb799441b830efa6b382c6e290b64a753885064e93124849b0df51d64779d",
+    "summary": "PASS: strict validator and record-referee bind report identity to the exact reviewed Git blob; forged absent/mismatched events fail, legitimate content/mode drift fails closed, and clean integration is 5/5",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

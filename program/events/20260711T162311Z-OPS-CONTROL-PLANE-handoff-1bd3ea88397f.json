@@ -1,0 +1,33 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-11T16:23:11.820685Z",
+  "branch": "codex/referee-receipt-hardening",
+  "commit": "e5301c6de7ac34eac0ed22cb4c80945bc70a6f7f",
+  "content_sha256": "1bd3ea88397fb6823525a80894af32670611c7cefe7bf5f30ed85cf137064ae6",
+  "id": "20260711T162311Z-OPS-CONTROL-PLANE-handoff-1bd3ea88397f",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260711T162251Z-OPS-CONTROL-PLANE-referee-085997d96ef7.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator may integrate the PASS report and receipt, refresh generated program views after all events land, and run full CI; no lifecycle transition was performed by referee."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260711T162132Z-fresh-control-plane-referee-ba0c706b",
+    "status": "complete",
+    "summary": "PASS rereview complete: V1 forged-report FATAL is closed at command and strict-validation layers; exact fixture candidate preserves production repair and clean integration is 5/5.",
+    "validation": [
+      "focused forged-blob and legitimate workflow tests PASS 2/2 (38.350s)",
+      "full tests.test_foundationctl_integration PASS 5/5 (152.931s)",
+      "strict exact handoff PASS: 26 claims, 9 packets, 61 events, 18 organs, 180 Lean nodes",
+      "production foundationctl byte-identical from 4282ed8 to b9be5c3",
+      "V2 receipt report SHA equals exact blob in reviewed/event commit e5301c6de7ac34eac0ed22cb4c80945bc70a6f7f",
+      "unit module 18/19 only generated event-count debt; integrator render required"
+    ]
+  },
+  "schema_version": 1
+}
