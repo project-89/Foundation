@@ -1,0 +1,35 @@
+{
+  "actor": "codex-n2-theory-scout",
+  "at": "2026-07-11T10:44:18Z",
+  "branch": "codex/n2-c9-theory",
+  "commit": "4bce891abddc8df149bf445c14a5bd08d7e1ebef",
+  "content_sha256": "908d4549e9817e5b94bb2fb5b854bad5a4d4c6fe6b1cfeb3f3729689f2116606",
+  "id": "20260711T104418Z-LM-N2-C9-THEORY-handoff-908d4549e981",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh referee re-reviews exact clean source commit 4bce891; no promotion follows automatically.",
+      "Integrator regenerates and commits generated/registry.yaml after cherry-pick; generated remained outside the scout lease.",
+      "Production work still requires a reviewed full-N1 interval evaluator and concrete Fin 9 critical-root construction before continuation.",
+      "Keep ci/check.sh unwired and LM-N2-C9-THEORY at scout until review authorizes the next layer."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260711T101929Z-codex-n2-theory-scout-6eba77db",
+    "status": "complete",
+    "summary": "Repaired the C9 schema-v1 instrument FATAL at source commit 4bce891. All proof-bearing arithmetic now uses exact Fraction values and squared decoder comparisons; the demonstrated rounded-down sqrt witness rejects. Self-attested convergence, RNG use, symmetry/rank, trace hashes, and energy-interval hashes were removed or explicitly refused. Checkpoint sequence 1 now links to a fixed domain-separated genesis. Three frozen exact countermodels execute a saddle direction, unanchored gauge null, and curved path below a sampled high chord. Lean scope and isolation metadata were narrowed and a universal boundary lemma added. No continuation, feasibility claim, transition, or promotion occurred.",
+    "validation": [
+      "PYTHONDONTWRITEBYTECODE=1 python3 certs/n2_strict_minima/test_checker.py: PASS, 5 tests, 12 directed/schema mutations, 3 executable countermodels",
+      "valid exact-rational certificate checker: PASS, barrier 3/100",
+      "countermodels: saddle curvature -1; gauge curvature 0; chord energy 10 versus curved continuous-path upper 1",
+      "isolated lake build Foundation.Rung0_Substrate.CycleWinding Foundation: PASS",
+      "isolated GenViews: PASS at 173 nodes; repaired nodes sorry false, no native_decide/off-allowlist basis",
+      "foundationctl check --strict: PASS after out-of-scope generated restoration",
+      "git diff --cached --check: PASS before commit"
+    ]
+  },
+  "schema_version": 1
+}
