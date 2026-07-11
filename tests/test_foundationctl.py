@@ -495,6 +495,15 @@ class ProgramValidationTests(unittest.TestCase):
         commit = "a" * 40
         digest = "b" * 64
         size = 1234
+        positive_result = json.dumps({
+            "payload": {
+                "tokens": {
+                    "ear": "EAR-2-PASS",
+                    "separation": "SEPARATION-2-PASS",
+                    "mouth": "MOUTH-3-PASS",
+                }
+            }
+        }).encode("utf-8")
 
         for step_id, (organ_id, _) in targets.items():
             organ = next(item for item in context["architecture"]["organs"] if item["id"] == organ_id)
@@ -574,6 +583,8 @@ class ProgramValidationTests(unittest.TestCase):
                 fixture = closed_fixture(step_ids)
                 with mock.patch.object(
                     CTL, "committed_blob_metadata", return_value=(digest, size)
+                ), mock.patch.object(
+                    CTL, "committed_file_bytes", return_value=positive_result
                 ):
                     observed = CTL.architecture_validation_errors(
                         *fixture[:3], schema, events=fixture[3]
@@ -585,7 +596,9 @@ class ProgramValidationTests(unittest.TestCase):
         receipt = next(item for item in ear["experiment_ladder"] if item["id"] == "EAR-2")["artifacts"][0]
         receipt["verification_command"] = "python3 wrong_adjudicator.py"
         events[receipt["event_id"]]["payload"]["command"] = receipt["verification_command"]
-        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+        with mock.patch.object(
+            CTL, "committed_blob_metadata", return_value=(digest, size)
+        ), mock.patch.object(CTL, "committed_file_bytes", return_value=positive_result):
             observed = CTL.architecture_validation_errors(
                 architecture, claims, packets, schema, events=events
             )
@@ -602,7 +615,9 @@ class ProgramValidationTests(unittest.TestCase):
             if item.get("receipt_event_id") == receipt["event_id"]
         )["path"] = wrong_path
         claims["LM-EAR-SEMANTIC"]["evidence"][-1]["path"] = wrong_path
-        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+        with mock.patch.object(
+            CTL, "committed_blob_metadata", return_value=(digest, size)
+        ), mock.patch.object(CTL, "committed_file_bytes", return_value=positive_result):
             observed = CTL.architecture_validation_errors(
                 architecture, claims, packets, schema, events=events
             )
@@ -614,7 +629,9 @@ class ProgramValidationTests(unittest.TestCase):
         ear_receipt = next(item for item in ear["experiment_ladder"] if item["id"] == "EAR-2")["artifacts"][0]
         mouth_receipt = next(item for item in mouth["experiment_ladder"] if item["id"] == "MOUTH-3")["artifacts"][0]
         mouth_receipt["event_id"] = ear_receipt["event_id"]
-        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+        with mock.patch.object(
+            CTL, "committed_blob_metadata", return_value=(digest, size)
+        ), mock.patch.object(CTL, "committed_file_bytes", return_value=positive_result):
             observed = CTL.architecture_validation_errors(
                 architecture, claims, packets, schema, events=events
             )
@@ -626,11 +643,39 @@ class ProgramValidationTests(unittest.TestCase):
             item for item in separation["experiment_ladder"] if item["id"] == "SEPARATION-2"
         )["artifacts"][0]
         events[receipt["event_id"]]["payload"]["claim"] = "LM-EAR-SEMANTIC"
-        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+        with mock.patch.object(
+            CTL, "committed_blob_metadata", return_value=(digest, size)
+        ), mock.patch.object(CTL, "committed_file_bytes", return_value=positive_result):
             observed = CTL.architecture_validation_errors(
                 architecture, claims, packets, schema, events=events
             )
         self.assertTrue(any("closure receipt event mismatch" in item for item in observed))
+
+        negative_tokens = {
+            "EAR-2": ("ear", "EAR-2-LEARNED-NOT-USEFUL", "EAR-2-PASS"),
+            "SEPARATION-2": ("separation", "SEPARATION-2-FAIL", "SEPARATION-2-PASS"),
+            "MOUTH-3": ("mouth", "MOUTH-3-INERT", "MOUTH-3-PASS"),
+        }
+        for step_id, (axis, negative_token, positive_token) in negative_tokens.items():
+            with self.subTest(negative_token=step_id):
+                architecture, claims, packets, events = closed_fixture((step_id,))
+                tokens = {
+                    "ear": "EAR-2-PASS",
+                    "separation": "SEPARATION-2-PASS",
+                    "mouth": "MOUTH-3-PASS",
+                }
+                tokens[axis] = negative_token
+                negative_result = json.dumps({"payload": {"tokens": tokens}}).encode("utf-8")
+                with mock.patch.object(
+                    CTL, "committed_blob_metadata", return_value=(digest, size)
+                ), mock.patch.object(CTL, "committed_file_bytes", return_value=negative_result):
+                    observed = CTL.architecture_validation_errors(
+                        architecture, claims, packets, schema, events=events
+                    )
+                self.assertTrue(any(
+                    f"is not required positive token {positive_token!r}" in item
+                    for item in observed
+                ))
 
     def test_architecture_referee_mutations_fail_closed(self):
         errors, _, context = CTL.validate_program(strict=True)

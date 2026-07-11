@@ -178,6 +178,8 @@ REQUIRED_LADDER_CLOSURE_CONTRACTS: dict[str, dict[str, Any]] = {
         "artifact_kind": "experiment-result",
         "verification_command": SEMANTIC_EAR_MOUTH_ADJUDICATOR,
         "claim_evidence_kind": "verdict",
+        "result_token_path": ("payload", "tokens", "ear"),
+        "required_positive_token": "EAR-2-PASS",
     },
     "SEPARATION-2": {
         "packet_id": "LM-SEMANTIC-EAR-MOUTH",
@@ -188,6 +190,8 @@ REQUIRED_LADDER_CLOSURE_CONTRACTS: dict[str, dict[str, Any]] = {
         "artifact_kind": "experiment-result",
         "verification_command": SEMANTIC_EAR_MOUTH_ADJUDICATOR,
         "claim_evidence_kind": "verdict",
+        "result_token_path": ("payload", "tokens", "separation"),
+        "required_positive_token": "SEPARATION-2-PASS",
     },
     "MOUTH-3": {
         "packet_id": "LM-SEMANTIC-EAR-MOUTH",
@@ -198,6 +202,8 @@ REQUIRED_LADDER_CLOSURE_CONTRACTS: dict[str, dict[str, Any]] = {
         "artifact_kind": "experiment-result",
         "verification_command": SEMANTIC_EAR_MOUTH_ADJUDICATOR,
         "claim_evidence_kind": "verdict",
+        "result_token_path": ("payload", "tokens", "mouth"),
+        "required_positive_token": "MOUTH-3-PASS",
     },
 }
 # Seal only immutable preregistration fields. Status, evidence class, and exact
@@ -492,6 +498,24 @@ def committed_blob_metadata(commit: str, path_text: str) -> tuple[str, int] | No
     if content is None:
         return None
     return hashlib.sha256(content).hexdigest(), len(content)
+
+
+def committed_json_path(
+    commit: str, path_text: str, keys: Iterable[str]
+) -> Any | None:
+    """Read a typed value from the exact committed JSON artifact, fail closed."""
+    content = committed_file_bytes(commit, path_text)
+    if content is None:
+        return None
+    try:
+        value: Any = json.loads(content.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    for key in keys:
+        if not isinstance(value, dict) or key not in value:
+            return None
+        value = value[key]
+    return value
 
 
 def require_worktree_matches_commit(path: Path, path_text: str, commit: str) -> None:
@@ -1551,6 +1575,22 @@ def architecture_validation_errors(
                     errors.append(f"experiment ladder {step_id}: closure receipt has no exact Git blob")
                 elif metadata != (artifact.get("sha256"), artifact.get("bytes")):
                     errors.append(f"experiment ladder {step_id}: closure receipt blob metadata mismatch")
+                if contract:
+                    token_path = contract.get("result_token_path", ())
+                    required_token = contract.get("required_positive_token")
+                    observed_token = (
+                        committed_json_path(commit, path_text, token_path)
+                        if isinstance(commit, str)
+                        and isinstance(path_text, str)
+                        and isinstance(token_path, (list, tuple))
+                        and all(isinstance(key, str) for key in token_path)
+                        else None
+                    )
+                    if observed_token != required_token:
+                        errors.append(
+                            f"experiment ladder {step_id}: committed result token "
+                            f"{observed_token!r} is not required positive token {required_token!r}"
+                        )
                 event_id = artifact.get("event_id")
                 if status in closed_evidence and isinstance(event_id, str):
                     previous_owner = closure_event_owners.setdefault(event_id, str(step_id))
