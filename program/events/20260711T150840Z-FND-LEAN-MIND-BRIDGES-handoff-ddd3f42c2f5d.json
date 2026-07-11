@@ -1,0 +1,26 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-11T15:08:40.619843Z",
+  "branch": "codex/fnd-runtime-bridge",
+  "commit": "48f0fe1acffde5b2bf38f801f2f5c890bf49cd6b",
+  "content_sha256": "ddd3f42c2f5d3662cf4c2513149bd26e3b97e4163ad4842d5ca846ea30b92cd9",
+  "id": "20260711T150840Z-FND-LEAN-MIND-BRIDGES-handoff-ddd3f42c2f5d",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh referee must review commit 48f0fe1; integrator may refresh the generated registry only after review. Then open a separate concrete translation-validation packet pinning clean parent blobs, correcting the grounded operator, typing settle exits, and proving the sparse/f32 scheduler adapter."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T144710Z-codex-runtime-author-7d31ac3a",
+    "status": "complete",
+    "summary": "Committed seven kernel-checked runtime-bridge atoms: raw phase/coupling carrier refinement with explicit assumptions; K_Lean=K_runtime/2 reciprocal drift normalization; centered finite-nudge/finite-settle decomposition and bound; and measurement/update scheduler contracts. This is a contract, not Rust conformance. Committed EP blob ac62d4f3 still has a full-Fiedler-vs-grounded-Hessian object mismatch, N* is telemetry only, and tolerance/plateau/max settle exits lack a typed receipt.",
+    "validation": [
+      "lake build (8541 jobs PASS); lake build Foundation.Rung0_Substrate.EngineRuntimeBridge PASS; ./foundationctl check --strict PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
