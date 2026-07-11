@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T16:32:40.703541Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "3cc21310f1d8936374248208e528fc0934e0c384",
+  "content_sha256": "3bc6d2cc46439f5c8e0185c98e490325663cb59da40abfbcd9ab4ba500f375dc",
+  "id": "20260711T163240Z-LM-SEMANTIC-EAR-MOUTH-referee-3bc6d2cc4643",
+  "kind": "referee",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9"
+    ],
+    "independence": "fresh-context same-model procedural separation; analytic preregistration review, not an independent empirical replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_1_REFEREE_2026-07-11.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "3cc21310f1d8936374248208e528fc0934e0c384",
+    "role": "referee",
+    "session": "20260711T162819Z-fresh-ear-mouth-referee-418eb3d0",
+    "sha256": "97ba85f065ba4b237f132da80ef1d0998d7dfcb869adcb66dcda8291f8499103",
+    "summary": "v1.1 closes M1, selected-cell G2, bypass, and mouth-cut defects, but remains FATAL: baseline/scramble/rewire selection functions are absent; rewire and label RNG transforms/pairing are not byte-defined; terminal statistical predicates remain prose; complete budget omits baseline scoring; G_cut pair arrays and baseline sensory noise carriers are ambiguous.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
