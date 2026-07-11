@@ -6,6 +6,39 @@ set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 
+# Program tooling is stdlib-only, but numeric/empirical certs require numpy+scipy.
+# Worktrees may live outside the parent project, so discover the shared repo's venv
+# through git-common-dir before falling back to ordinary local candidates.
+resolve_cert_python() {
+  local common_dir common_root candidate
+  common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  common_root=""
+  if [[ -n "$common_dir" ]]; then
+    common_root="$(dirname "$common_dir")"
+  fi
+  for candidate in \
+    "${FOUNDATION_PYTHON:-}" \
+    "$PWD/.venv/bin/python" \
+    "${common_root:+$common_root/../.venv/bin/python}" \
+    "$PWD/../.venv/bin/python" \
+    "$(command -v python3 || true)"
+  do
+    [[ -n "$candidate" && -x "$candidate" ]] || continue
+    if "$candidate" -c 'import numpy, scipy' >/dev/null 2>&1; then
+      printf '%s\n' "$candidate"
+      return 0
+    fi
+  done
+  echo "FAIL: no Python with numpy+scipy found." >&2
+  echo "Create .venv and install requirements-certs.txt, or set FOUNDATION_PYTHON." >&2
+  return 1
+}
+
+CERT_PYTHON="$(resolve_cert_python)"
+export PYTHONDONTWRITEBYTECODE=1
+echo "== Runtime: cert Python =="
+"$CERT_PYTHON" -c 'import sys,numpy,scipy; print(sys.executable, "python="+sys.version.split()[0], "numpy="+numpy.__version__, "scipy="+scipy.__version__)'
+
 echo "== Gate 0: lake build (the compiler is the source of truth) =="
 lake build
 
@@ -17,25 +50,25 @@ lake env lean --run Tools/GenViews.lean
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 ./foundationctl check --strict
 ./foundationctl render --check
-python3 -m unittest discover -s tests -p 'test_foundationctl.py'
+"$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl.py'
 
 echo "== Gate 7: generated/ is a pure function of the build + program records =="
 git diff --exit-code generated/registry.yaml generated/program_status.md generated/program_graph.json \
   || { echo "FAIL: generated views are stale — run gen_views and './foundationctl render', then commit"; exit 1; }
 
 echo "== Gate 4: numeric/empirical certs (standalone; no engine dependency) =="
-python3 certs/R0_value/r0_cert.py
-python3 certs/clr_repulsion/repel_cert.py
-python3 certs/alpha_readout/alpha_cert.py
-python3 certs/noise_band/noise_band_cert.py
-python3 certs/bessel_ratios/bessel_ratios_cert.py
-python3 certs/lt03_decalibration/decalibration_cert.py
-python3 certs/annealed_extinction/annealed_extinction_cert.py
+"$CERT_PYTHON" certs/R0_value/r0_cert.py
+"$CERT_PYTHON" certs/clr_repulsion/repel_cert.py
+"$CERT_PYTHON" certs/alpha_readout/alpha_cert.py
+"$CERT_PYTHON" certs/noise_band/noise_band_cert.py
+"$CERT_PYTHON" certs/bessel_ratios/bessel_ratios_cert.py
+"$CERT_PYTHON" certs/lt03_decalibration/decalibration_cert.py
+"$CERT_PYTHON" certs/annealed_extinction/annealed_extinction_cert.py
 # Edge-arc measured layer (EMPIRICAL, cert-enforced). The instrument cert re-runs the frozen G2
 # bidirectional calibration battery (~10s, well under the ~60s budget); heavy Edge-Law runs stay
 # OUT (langevin_estimator 187s remains unwired — t5 heavy-run policy precedent).
-python3 certs/edge_memory_instrument/instrument_cert.py
-python3 certs/edge_verdicts/verdict_record_cert.py
+"$CERT_PYTHON" certs/edge_memory_instrument/instrument_cert.py
+"$CERT_PYTHON" certs/edge_verdicts/verdict_record_cert.py
 
 echo ""
 echo "ALL GATES PASS ✓"

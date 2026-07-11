@@ -119,3 +119,13 @@ and both-way token. `./foundationctl record-artifact` adds a SHA-256 receipt.
 program graph validation, deterministic program-view checks, and standalone
 numeric/empirical certs. A prose claim does not become true by entering this
 directory; it must have a passing carrier at the rigor mode it admits.
+
+The check discovers a Python containing NumPy/SciPy from `FOUNDATION_PYTHON`, a
+Foundation `.venv`, the shared repository worktree's parent `.venv`, or `python3`
+in that order. For a standalone clone:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-certs.txt
+bash ci/check.sh
+```
