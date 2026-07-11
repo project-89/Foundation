@@ -7,11 +7,12 @@
   "stage": "scout",
   "priority": "P0",
   "work_kind": "formal",
-  "objective": "Before any new vehicle sweep, prove the anchored cycle winding/strictness skeleton and build a fail-closed checker that can certify continuous roots, free-Hessian positivity, symmetry quotient, decoder margin and a lower isolation barrier in the full N1 energy.",
+  "objective": "Before any new vehicle sweep, prove the anchored-cycle analytic winding/strictness skeleton and harden a quarantined exact-rational certificate self-test; only a separately reviewed later schema may certify continuous roots, curvature, symmetry, decoder margins or isolation in full N1.",
   "success_criteria": [
-    "Lean proves the anchored connected-graph Hessian criterion and the C9,w=2 four-branch count for the constraint subsystem",
-    "A versioned certificate schema records interval roots, gradient enclosure, positive LDL/eigen witness, symmetry representative, decoder interval margin and isolating-ball bound",
-    "Mutation fixtures reject saddles, unconverged endpoints, gauge orbits, duplicate labels, salted RNG, high-chord false barriers and malformed checkpoints",
+    "Lean proves the generic anchored Hessian implication and exact four-element C9,w=2 analytic residual list without asserting a concrete Fin 9 critical point or full-torus persistence",
+    "Schema v1 executes only the frozen rational self-test and exact negative countermodels, rejects unsupported convergence, RNG, general-symmetry and full-N1 fields, and is CI-labeled as non-evidence",
+    "A separately reviewed production schema computes full-N1 root, curvature, symmetry, decoder and isolation enclosures from a frozen model before continuation output can count",
+    "Exact directedness mutations and frozen countermodels reject or expose saddles, unconverged or RNG declarations, gauge nulls, duplicate labels, false sampled-chord barriers, rounding-direction errors and malformed checkpoints",
     "One disclosed continuation follows the four analytic C9 roots into the full torus without comparing candidate families by observed B",
     "Any failed continuation stops for a new design review; it cannot activate a fallback family automatically",
     "Only a fresh integrated prereg and independent referee can create a later verdict packet"
@@ -43,12 +44,16 @@
   ],
   "artifacts": [
     {"kind": "design-review", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"},
-    {"kind": "lean-theory", "path": "Foundation/Rung0_Substrate/CycleWinding.lean", "status": "expected"},
-    {"kind": "certificate-checker", "path": "certs/n2_strict_minima/check.py", "status": "expected"},
-    {"kind": "mutation-fixtures", "path": "experiments/n2_strict_minima/fixtures", "status": "expected"}
+    {"kind": "lean-theory", "path": "Foundation/Rung0_Substrate/CycleWinding.lean", "status": "present"},
+    {"kind": "certificate-checker", "path": "certs/n2_strict_minima/check.py", "status": "present"},
+    {"kind": "mutation-fixtures", "path": "experiments/n2_strict_minima/fixtures", "status": "present"},
+    {"kind": "certificate-self-test", "path": "certs/n2_strict_minima/test_checker.py", "status": "present"},
+    {"kind": "certificate-schema", "path": "certs/n2_strict_minima/schema-v1.json", "status": "present"},
+    {"kind": "instrument-referee-fatal", "path": "docs/referee_transcripts/N2_C9_THEORY_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "instrument-rereferee-pass-with-punches", "path": "docs/referee_transcripts/N2_C9_THEORY_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "scout", "at": "2026-07-11T09:25:08Z", "actor": "codex-n2-design-review", "reason": "Opened a theory-first successor after v2.4 VOID and §13 retirement; no new family sweep or verdict is authorized.", "initial": true}
   ],
-  "next_action": "The assigned theory scout formalizes the cycle/Hessian/isolation skeleton and fail-closed certificate fixtures; a fresh referee must review that exact clean commit before any continuation scout is written."
+  "next_action": "Keep this packet at scout. Build and regenerate the exact integrated Lean registry, then separately preregister and review a concrete Fin 9/full-N1 production evaluator before any continuation; no feasibility inference or stage transition is authorized."
 }

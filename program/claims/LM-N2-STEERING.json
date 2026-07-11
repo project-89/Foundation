@@ -4,7 +4,7 @@
   "title": "Predictive N2 steering organ",
   "lane": "living_mind",
   "statement": "A reciprocal N2 learns next-basin structure locally and its prediction drives a fixed directional wire to produce reliable multi-hop N1 steering.",
-  "scope": "First positive rung would be goal-blind kernel following on quenched N1. The v2.4 chain is formally VOID and the short-cycle §13 proposal is FATAL. This is not planning, reward learning, closed-loop co-adaptation or general temporal reasoning.",
+  "scope": "First positive rung would be goal-blind kernel following on quenched N1. The v2.4 chain is formally VOID and the short-cycle §13 proposal is retired after a FATAL review. This is not planning, reward learning, closed-loop co-adaptation or general temporal reasoning. The C9 Lean declarations are an analytic constraint skeleton only, and certs/n2_strict_minima/test_checker.py is a frozen synthetic instrument regression that hard-rejects full-N1 scope; neither is C9 feasibility or steering evidence.",
   "status": "frontier",
   "priority": "P0",
   "object_identity": "N2 oscillator versus a matched one-step transition matrix, each against its own untrained null, on strict stationary N1 basins.",
@@ -25,9 +25,16 @@
       "Foundation.Rung0.kuramotoGrad_eq_symPart",
       "Foundation.Rung0.finiteTempEP",
       "Foundation.Rung0.zeemanEarMagEP",
-      "Foundation.Rung0.mouthCouplingEP_affine"
+      "Foundation.Rung0.mouthCouplingEP_affine",
+      "Foundation.Rung0.windingResidual_closure",
+      "Foundation.Rung0.anchoredUniformCycleHessian_posDef",
+      "Foundation.Rung0.c9StrictBranches_card",
+      "Foundation.Rung0.c9Principal_cos_pos_iff_mem",
+      "Foundation.Rung0.c9ConstraintBranchHessian_posDef",
+      "Foundation.Rung0.c9StrictIndex_cos_pos",
+      "Foundation.Rung0.isolationBoundary_of_globalQuadraticLower"
     ],
-    "certs": []
+    "certs": ["certs/n2_strict_minima/test_checker.py"]
   },
   "evidence": [
     {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "present"},
@@ -37,8 +44,10 @@
     {"kind": "verdict", "path": "experiments/ep_kuramoto/n2_steering_results.json", "status": "verified"},
     {"kind": "referee", "path": "docs/referee_transcripts/N2_V24_BUILT_RIG_REFEREE_2026-07-11.md", "status": "verified"},
     {"kind": "adjudication", "path": "docs/referee_transcripts/N2_V24_ARTIFACT_ADJUDICATION_2026-07-11.md", "status": "verified"},
-    {"kind": "design", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"}
+    {"kind": "design", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"},
+    {"kind": "instrument-referee", "path": "docs/referee_transcripts/N2_C9_THEORY_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "instrument-rereferee", "path": "docs/referee_transcripts/N2_C9_THEORY_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "A1 fails its fully untrained oscillator null or loses to the matched matrix; target, order and symmetric-wire transforms explain any apparent steering.",
-  "next_obligation": "Prove the anchored-cycle winding and strictness lemmas, mutation-test a fail-closed root/Hessian/isolation certificate, and only then continue the four analytic C9(w=2) roots into the full torus under a newly integrated prereg."
+  "next_obligation": "Construct and independently review a concrete Fin 9 C9 constraint root/Hessian theorem and a production full-N1 interval evaluator/prereg before any disclosed continuation; retain schema v1 only as a quarantined synthetic self-test."
 }
