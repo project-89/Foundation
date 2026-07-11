@@ -36,9 +36,24 @@
       "properties": {
         "lean_decls": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
         "certs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "status": {"enum": ["expected", "present", "frozen", "verified", "superseded"]},
+          "repo": {"enum": ["foundation", "parent", "external"]},
+          "availability": {"enum": ["required", "optional"]}
+        },
+        "additionalProperties": false
       }
     },
-    "evidence": {"type": "array", "items": {"type": "object"}},
     "strongest_falsifier": {"type": "string", "minLength": 1},
     "next_obligation": {"type": "string", "minLength": 1}
   },

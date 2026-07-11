@@ -2,9 +2,14 @@ import importlib.machinery
 import importlib.util
 import json
 import os
+import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,8 +26,8 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
         self.assertEqual(len(context["proof_decls"]), 166)
-        self.assertGreaterEqual(len(context["claims"]), 15)
-        self.assertGreaterEqual(len(context["architecture"]["organs"]), 12)
+        self.assertGreaterEqual(len(context["claims"]), 25)
+        self.assertGreaterEqual(len(context["architecture"]["organs"]), 18)
 
     def test_generated_views_are_deterministic(self):
         errors, _, context = CTL.validate_program(strict=True)
@@ -38,6 +43,8 @@ class ProgramValidationTests(unittest.TestCase):
 
     def test_write_scope_collision_is_prefix_aware(self):
         self.assertTrue(CTL.scopes_overlap("program", "program/claims"))
+        self.assertTrue(CTL.scopes_overlap("program/claims", "program//claims"))
+        self.assertTrue(CTL.scopes_overlap("program/claims", "program/./claims"))
         self.assertTrue(CTL.scopes_overlap("*", "Foundation"))
         self.assertFalse(CTL.scopes_overlap("program", "Foundation"))
         self.assertFalse(CTL.scopes_overlap("experiments/n2", "experiments/ear"))
@@ -48,6 +55,10 @@ class ProgramValidationTests(unittest.TestCase):
             CTL.checked_scope("../parent")
         with self.assertRaises(CTL.ProgramError):
             CTL.checked_scope("program/*.json")
+        with self.assertRaises(CTL.ProgramError):
+            CTL.checked_scope("program//claims")
+        with self.assertRaises(CTL.ProgramError):
+            CTL.checked_scope("program/./claims")
 
     def test_packet_write_scope_is_narrowing_only(self):
         allowed = ["program", "generated/program_*", "foundationctl"]
@@ -69,10 +80,22 @@ class ProgramValidationTests(unittest.TestCase):
             path.write_text(
                 json.dumps(
                     {
+                        "schema_version": 1,
                         "id": "expired",
                         "actor": "test",
+                        "provider": "other",
+                        "model": "test",
+                        "packet": "OPS-CONTROL-PLANE",
+                        "role": "auditor",
+                        "mode": "read",
+                        "write_scope": [],
+                        "branch": "test",
+                        "worktree": str(ROOT),
+                        "base_commit": "0" * 40,
+                        "started_at": "1999-01-01T00:00:00Z",
                         "status": "active",
                         "expires_at": "2000-01-01T00:00:00Z",
+                        "recovery_note": "",
                     }
                 ),
                 encoding="utf-8",
@@ -87,6 +110,87 @@ class ProgramValidationTests(unittest.TestCase):
             CTL.atomic_write(path, "{\"ok\": true}\n")
             self.assertEqual(path.read_text(encoding="utf-8"), "{\"ok\": true}\n")
             self.assertEqual(list(path.parent.glob(".record.json.*")), [])
+
+    def test_malformed_session_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            path = home / "sessions" / "broken.json"
+            path.parent.mkdir(parents=True)
+            path.write_text("{not-json", encoding="utf-8")
+            with self.assertRaises(CTL.ProgramError):
+                CTL.active_sessions(home)
+
+    def test_event_content_hash_detects_edits(self):
+        event = {
+            "schema_version": 1,
+            "kind": "decision",
+            "packet": "OPS-CONTROL-PLANE",
+            "actor": "tester",
+            "at": "2026-07-11T00:00:00Z",
+            "commit": "0" * 40,
+            "branch": "test",
+            "payload": {"decision": "hold"},
+        }
+        digest = CTL.event_content_sha256(event)
+        event["content_sha256"] = digest
+        event["id"] = f"event-{digest[:12]}"
+        self.assertEqual(CTL.event_content_sha256(event), digest)
+        event["payload"]["decision"] = "fire"
+        self.assertNotEqual(CTL.event_content_sha256(event), digest)
+
+    def test_architecture_paths_and_interfaces_are_typed(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        architecture = context["architecture"]
+        self.assertEqual(architecture["id"], "LM-ARCH-V3")
+        self.assertIn("WORLD", {organ["id"] for organ in architecture["organs"]})
+        self.assertGreaterEqual(len(architecture["interfaces"]), 50)
+        self.assertEqual(len(architecture["coverage_frontier"]), 10)
+
+    def test_clean_parent_import_records_git_root_path_and_blob(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+            git_root = tmp / "wayfaring"
+            mine = git_root / "06_intelligence/coherence_lattice"
+            mine.mkdir(parents=True)
+            source = mine / "source.txt"
+            source.write_text("mined bytes\n", encoding="utf-8")
+            subprocess.run(["git", "init"], cwd=git_root, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=git_root, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=git_root, check=True)
+            subprocess.run(["git", "add", "source.txt"], cwd=mine, check=True)
+            subprocess.run(["git", "commit", "-m", "source"], cwd=git_root, check=True, capture_output=True)
+
+            captured = {}
+
+            def fake_event(packet, actor, kind, payload):
+                captured.update({"packet": packet, "actor": actor, "kind": kind, "payload": payload})
+                return ROOT / "program/events/fake-event.json"
+
+            args = SimpleNamespace(
+                packet="FND-LEAN-MIND-BRIDGES",
+                session="session-test",
+                source="source.txt",
+                destination="AGENT.md",
+                source_snapshot=None,
+                claim="LM-BODY-RECIPROCAL",
+                transformation="object split and re-tier",
+            )
+            session = {"id": "session-test", "actor": "author-test", "role": "author"}
+            with (
+                mock.patch.object(CTL, "parent_mine_root", return_value=mine),
+                mock.patch.object(CTL, "coord_home", return_value=tmp / "bus"),
+                mock.patch.object(CTL, "authorize_session", return_value=(tmp / "session.json", session)),
+                mock.patch.object(CTL, "durable_event", side_effect=fake_event),
+                redirect_stdout(StringIO()),
+            ):
+                self.assertEqual(CTL.cmd_import(args), 0)
+            source_meta = captured["payload"]["source"]
+            self.assertEqual(source_meta["git_root_relative_path"], "06_intelligence/coherence_lattice/source.txt")
+            self.assertTrue(source_meta["tracked"])
+            self.assertFalse(source_meta["dirty_at_import"])
+            self.assertRegex(source_meta["head_blob_oid"], r"^[0-9a-f]{40,64}$")
+            self.assertIsNone(source_meta["snapshot_path"])
 
 
 if __name__ == "__main__":

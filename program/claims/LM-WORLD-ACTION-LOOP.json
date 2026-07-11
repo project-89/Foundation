@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-WORLD-ACTION-LOOP",
+  "title": "Grounded world-action-consequence loop",
+  "lane": "living_mind",
+  "statement": "The mind closes a causal loop in which an action changes an external world, the consequence returns through perception, and later action improves a predeclared viability or task objective.",
+  "scope": "An explicit architecture boundary and minimal controlled environments; not a claim that language-only next-token prediction supplies grounding.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "External environment dynamics plus sensor and actuator boundary, distinct from the reciprocal body, language mouth, evaluator, and training oracle.",
+  "assumptions": [
+    "Actions have interventionally measurable consequences",
+    "Observation and action budgets are matched across arms",
+    "The objective is frozen before behavior is observed"
+  ],
+  "depends_on": [],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "state", "path": "STATE.md", "status": "present"}
+  ],
+  "strongest_falsifier": "A replayed observation stream or open-loop policy matches the closed-loop agent, showing that action consequences are not being used.",
+  "next_obligation": "Build a two-action environment with frozen transition dynamics, causal action interventions, viability feedback, and open-loop/replay controls."
+}

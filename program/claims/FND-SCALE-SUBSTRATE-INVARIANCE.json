@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "FND-SCALE-SUBSTRATE-INVARIANCE",
+  "title": "Scale and substrate invariant intelligence law",
+  "lane": "foundation",
+  "statement": "One dimensionless, preregistered law predicts matched functional behavior across system size, topology and at least digital and physical oscillator substrates without retuning its claimed universal parameters on the verdict set.",
+  "scope": "A future universality claim tested by transfer and finite-size scaling; finite-graph Lean theorems alone do not establish it.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "Dimensionless observable and transfer law with declared universality class, distinct from same-shaped equations fitted independently on each substrate.",
+  "assumptions": [
+    "Comparable observables and units exist across substrates",
+    "Finite-size corrections are selected outside verdict data",
+    "Hardware nonidealities and total energy are measured"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "state", "path": "STATE.md", "status": "present"}
+  ],
+  "strongest_falsifier": "Each size or substrate requires its own fitted operating point or the dimensionless collapse fails on held-out scales.",
+  "next_obligation": "Name the dimensionless law, universality class, correction budget and three held-out scales before calling the program scale invariant."
+}

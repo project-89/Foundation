@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "LM-ARCH-V3",
+  "title": "Living Mind Architecture V3 typed coverage map",
+  "lane": "living_mind",
+  "claim_ids": [
+    "LM-WORLD-ACTION-LOOP", "LM-BODY-RECIPROCAL", "LM-EP-LOCAL-LEARNING",
+    "LM-EAR-SEMANTIC", "LM-BINDING-JOINT", "LM-RETENTION-CRITICAL",
+    "LM-SEPARATION-SEMANTIC", "LM-MOUTH-LEARNED", "LM-ROUTING-DIRECTIONAL",
+    "LM-N2-STEERING", "LM-TEMPORAL-CREDIT", "LM-ARCHIVE-REPLAY",
+    "LM-HOMEOSTAT-MULTIPHASE", "LM-THOUGHT-CONTINUOUS", "LM-AGENCY-VIABILITY",
+    "LM-LANGUAGE-CONTINUAL", "LM-DEPLOY-PI", "LM-DEPLOY-ANALOG",
+    "LM-COHERENCE-CAUSAL", "PHY-NEGENTROPY-ACCOUNTING",
+    "FND-SCALE-SUBSTRATE-INVARIANCE", "LM-RESOURCE-ADVANTAGE",
+    "XFER-OSCILLATOR-IDENTIFICATION"
+  ],
+  "stage": "scout",
+  "priority": "P0",
+  "work_kind": "synthesis",
+  "objective": "Maintain a dependency-closed, typed and honestly incomplete map of mechanisms, capabilities, boundaries, interfaces, exogenous channels, thesis limits and experiment ladders for a grounded Living Mind.",
+  "success_criteria": [
+    "Every organ carries one atomic claim and every claim dependency has an organ carrier",
+    "Critical and named capability paths are dependency-closed",
+    "Every interface names endpoints, clocks, payload units/gauge, preconditions and an integration gate",
+    "The world-action-consequence loop and every exogenous signal are explicit",
+    "Coverage frontiers name causal coherence, thermodynamic, scale-transfer and resource gaps without promotion",
+    "A fresh architecture referee can return FATAL and must pass before this map leaves scout/proposed status"
+  ],
+  "prerequisites": ["OPS-CONTROL-PLANE"],
+  "roles": {
+    "orchestrator": "michael",
+    "scout": "codex-sol",
+    "author": "",
+    "referee": "",
+    "builder": "",
+    "built_rig_referee": "",
+    "executor": "foundationctl-render",
+    "adjudicator": "foundationctl-check",
+    "integrator": "codex-sol"
+  },
+  "write_scope": [
+    "program/architecture/living_mind.json",
+    "program/claims/LM-*",
+    "program/claims/PHY-*",
+    "program/claims/FND-*",
+    "program/claims/XFER-*",
+    "program/packets/LM-ARCH-V3.json",
+    "docs/referee_transcripts/LM_ARCH_*"
+  ],
+  "artifacts": [
+    {"kind": "architecture", "path": "program/architecture/living_mind.json", "status": "present"},
+    {"kind": "v2-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V2_REFEREE_2026-07-11.md", "status": "present"}
+  ],
+  "history": [
+    {"stage": "scout", "at": "2026-07-11T08:46:45Z", "actor": "codex-sol", "reason": "Opened V3 after the V2 completeness claim was killed; V3 remains an unapproved coverage map until a new scoped referee cycle.", "legacy_import": true}
+  ],
+  "next_action": "Finish OPS enforcement, persist the V2 FATAL, then assign a fresh V3 author/referee pair and review the typed map before proposal or freeze."
+}

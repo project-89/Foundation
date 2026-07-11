@@ -13,7 +13,7 @@
     "Novelty is computed before storage",
     "Action and compute budgets are matched"
   ],
-  "depends_on": ["LM-THOUGHT-CONTINUOUS", "LM-ARCHIVE-REPLAY", "LM-MOUTH-LEARNED", "LM-HOMEOSTAT-MULTIPHASE"],
+  "depends_on": ["LM-WORLD-ACTION-LOOP", "LM-THOUGHT-CONTINUOUS", "LM-ARCHIVE-REPLAY", "LM-MOUTH-LEARNED", "LM-HOMEOSTAT-MULTIPHASE"],
   "formalization": {"lean_decls": [], "certs": []},
   "evidence": [
     {"kind": "parent-code", "repo": "parent", "availability": "optional", "path": "lattice_engine/src/gap_monitor.rs"},

@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-RESOURCE-ADVANTAGE",
+  "title": "End-to-end resource advantage",
+  "lane": "living_mind",
+  "statement": "At matched held-out utility and continual-learning workload, the validated local oscillator architecture uses less wall-plug energy, memory and adaptation time than strong CPU baselines after settle, sensing, programming, readout and replay are all counted.",
+  "scope": "Measured deployment economics after a functional loop exists; not a FLOP estimate or Raspberry-Pi aspiration.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "End-to-end task-normalized energy-delay-memory measurement, distinct from oscillator-kernel throughput or unpriced analog operations.",
+  "assumptions": [
+    "Held-out utility is matched",
+    "Baseline implementation and tuning budgets are competitive",
+    "Every transduction and replay cost is counted"
+  ],
+  "depends_on": ["LM-DEPLOY-PI"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "benchmark", "path": "docs/THROUGHPUT_BENCH_2026-07-05.md", "status": "present"}
+  ],
+  "strongest_falsifier": "The apparent saving vanishes at matched utility or after settle/transduction/replay and baseline optimization are included.",
+  "next_obligation": "Freeze a task-normalized energy-delay-memory protocol before making cheap-superintelligence claims."
+}

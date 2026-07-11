@@ -29,15 +29,15 @@
   },
   "write_scope": ["experiments/ep_kuramoto/n2_steering.py", "experiments/ep_kuramoto/n2_steering_*", "docs/referee_transcripts/N2_*"],
   "artifacts": [
-    {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "frozen"},
-    {"kind": "pilot", "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json", "status": "verified"},
+    {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "frozen", "sha256": "92e100005eae5d3304be352ee22d014cf00626f0116440e44900e94c3be9f999", "bytes": 42311, "commit": "6ddb7c391b51890ba12048ee6ae321568b901a9e", "legacy_import": true},
+    {"kind": "pilot", "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json", "status": "verified", "sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187", "bytes": 16603, "commit": "5a8a97528b4842a2282e0d044959229067cb456e", "legacy_import": true},
     {"kind": "rig", "path": "experiments/ep_kuramoto/n2_steering.py", "status": "expected"},
     {"kind": "verdict", "path": "experiments/ep_kuramoto/n2_steering_results.json", "status": "expected"}
   ],
   "history": [
-    {"stage": "proposed", "at": "2026-07-10T18:00:00Z", "actor": "claude-fable", "reason": "N2 steering-organ prereg authored."},
-    {"stage": "frozen", "at": "2026-07-11T01:00:00Z", "actor": "claude-round4", "reason": "v2.4 final prereg freeze at f57ac32."},
-    {"stage": "building", "at": "2026-07-11T08:05:00Z", "actor": "codex-sol", "reason": "Cold handoff audit reproduced physics result but found provenance and downstream-rig blockers."}
+    {"stage": "proposed", "at": "2026-07-10T18:00:00Z", "actor": "claude-fable", "reason": "N2 steering-organ prereg authored.", "legacy_import": true},
+    {"stage": "frozen", "at": "2026-07-11T01:00:00Z", "actor": "claude-round4", "reason": "v2.4 final prereg freeze at f57ac32.", "legacy_import": true},
+    {"stage": "building", "at": "2026-07-11T08:05:00Z", "actor": "codex-sol", "reason": "Cold handoff audit reproduced physics result but found provenance and downstream-rig blockers.", "legacy_import": true}
   ],
   "next_action": "Fresh built-rig referee is auditing candidate commit 3fff0fa; fix any punches or pass it before the ceremonial run."
 }

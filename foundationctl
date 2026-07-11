@@ -15,17 +15,16 @@ import argparse
 import contextlib
 import datetime as dt
 import fcntl
-import fnmatch
 import hashlib
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-import uuid
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 
 
@@ -44,6 +43,8 @@ PROOF_REGISTRY = ROOT / "generated" / "registry.yaml"
 GENERATED_STATUS = ROOT / "generated" / "program_status.md"
 GENERATED_GRAPH = ROOT / "generated" / "program_graph.json"
 ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+COMMIT_RE = re.compile(r"^[0-9a-f]{40,64}$")
 
 
 class ProgramError(RuntimeError):
@@ -71,6 +72,25 @@ def run_git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
     return proc.stdout.strip()
 
 
+def commit_exists(commit: str, cwd: Path = ROOT) -> bool:
+    if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
+        return False
+    proc = subprocess.run(
+        ["git", "cat-file", "-e", f"{commit}^{{commit}}"],
+        cwd=cwd,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    return proc.returncode == 0
+
+
+def commit_time(commit: str, cwd: Path = ROOT) -> dt.datetime:
+    if not commit_exists(commit, cwd=cwd):
+        raise ProgramError(f"commit does not exist: {commit}")
+    return parse_time(run_git("show", "-s", "--format=%cI", commit, cwd=cwd))
+
+
 def git_common_dir() -> Path:
     """Return the shared git directory, including from a linked worktree."""
     common = Path(run_git("rev-parse", "--git-common-dir"))
@@ -96,16 +116,82 @@ def parent_mine_root() -> Path:
 
 def read_json(path: Path) -> Any:
     try:
+        label = str(path.relative_to(ROOT))
+    except ValueError:
+        label = str(path)
+    try:
         with path.open(encoding="utf-8") as handle:
             return json.load(handle)
     except FileNotFoundError as exc:
-        raise ProgramError(f"missing required file: {path.relative_to(ROOT)}") from exc
+        raise ProgramError(f"missing required file: {label}") from exc
     except json.JSONDecodeError as exc:
-        raise ProgramError(f"invalid JSON in {path.relative_to(ROOT)}: {exc}") from exc
+        raise ProgramError(f"invalid JSON in {label}: {exc}") from exc
 
 
 def stable_json(value: Any) -> str:
     return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def schema_errors(value: Any, schema: dict[str, Any], label: str) -> list[str]:
+    """Apply the JSON-Schema subset used by program/schema without dependencies."""
+    errors: list[str] = []
+    expected = schema.get("type")
+    type_checks = {
+        "object": lambda item: isinstance(item, dict),
+        "array": lambda item: isinstance(item, list),
+        "string": lambda item: isinstance(item, str),
+        "integer": lambda item: isinstance(item, int) and not isinstance(item, bool),
+        "number": lambda item: isinstance(item, (int, float)) and not isinstance(item, bool),
+        "boolean": lambda item: isinstance(item, bool),
+        "null": lambda item: item is None,
+    }
+    if expected and (expected not in type_checks or not type_checks[expected](value)):
+        return [f"{label}: schema expected {expected}, got {type(value).__name__}"]
+    if "const" in schema and value != schema["const"]:
+        errors.append(f"{label}: schema const must be {schema['const']!r}")
+    if "enum" in schema and value not in schema["enum"]:
+        errors.append(f"{label}: schema value {value!r} not in enum")
+    if isinstance(value, str):
+        if len(value) < schema.get("minLength", 0):
+            errors.append(f"{label}: schema string shorter than minLength")
+        pattern = schema.get("pattern")
+        if pattern and not re.fullmatch(pattern, value):
+            errors.append(f"{label}: schema string does not match {pattern}")
+        if schema.get("format") == "date-time":
+            try:
+                parse_time(value)
+            except ValueError:
+                errors.append(f"{label}: schema invalid date-time {value!r}")
+    if isinstance(value, list):
+        if len(value) < schema.get("minItems", 0):
+            errors.append(f"{label}: schema array shorter than minItems")
+        if schema.get("uniqueItems"):
+            encoded = [json.dumps(item, sort_keys=True, ensure_ascii=False) for item in value]
+            if len(encoded) != len(set(encoded)):
+                errors.append(f"{label}: schema array items must be unique")
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            for index, item in enumerate(value):
+                errors.extend(schema_errors(item, item_schema, f"{label}[{index}]"))
+    if isinstance(value, dict):
+        required = schema.get("required", [])
+        for key in required:
+            if key not in value:
+                errors.append(f"{label}: schema missing required property {key!r}")
+        properties = schema.get("properties", {})
+        for key, subschema in properties.items():
+            if key in value and isinstance(subschema, dict):
+                errors.extend(schema_errors(value[key], subschema, f"{label}.{key}"))
+        if schema.get("additionalProperties") is False:
+            extras = sorted(set(value) - set(properties))
+            for key in extras:
+                errors.append(f"{label}: schema forbids additional property {key!r}")
+        elif isinstance(schema.get("additionalProperties"), dict):
+            for key in sorted(set(value) - set(properties)):
+                errors.extend(
+                    schema_errors(value[key], schema["additionalProperties"], f"{label}.{key}")
+                )
+    return errors
 
 
 def atomic_write(path: Path, content: str) -> None:
@@ -146,6 +232,10 @@ def load_records(directory: Path) -> tuple[dict[str, dict[str, Any]], list[str]]
         if record_id in records:
             errors.append(f"duplicate id {record_id}: {path.relative_to(ROOT)}")
             continue
+        if path.stem != record_id:
+            errors.append(
+                f"{path.relative_to(ROOT)}: filename stem must equal record id {record_id}"
+            )
         record["_path"] = str(path.relative_to(ROOT))
         records[record_id] = record
     return records, errors
@@ -231,6 +321,28 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
     claim_statuses = set(policy.get("claim_statuses", []))
     stages = set(policy.get("packet_stages", []))
     priorities = set(policy.get("priorities", []))
+    policy_roles = set(policy.get("roles", []))
+    transition_keys = {
+        f"{source}->{target}"
+        for source, targets in policy.get("transitions", {}).items()
+        for target in targets
+    }
+    role_keys = set(policy.get("transition_roles", {}))
+    if transition_keys != role_keys:
+        errors.append(
+            f"policy transition_roles drift: missing={sorted(transition_keys - role_keys)} extra={sorted(role_keys - transition_keys)}"
+        )
+    for key, roles_for_transition in policy.get("transition_roles", {}).items():
+        unknown = sorted(set(roles_for_transition) - policy_roles)
+        if unknown:
+            errors.append(f"policy transition {key} uses unknown roles {unknown}")
+    unknown_evidence_keys = sorted(set(policy.get("transition_evidence", {})) - transition_keys)
+    if unknown_evidence_keys:
+        errors.append(f"policy evidence refers to unknown transitions {unknown_evidence_keys}")
+    try:
+        parse_time(policy.get("event_sourcing_cutover", ""))
+    except (TypeError, ValueError):
+        errors.append("policy event_sourcing_cutover is invalid")
 
     claim_fields = (
         "id", "title", "lane", "statement", "scope", "status", "priority",
@@ -244,9 +356,11 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
         errors.append("claim.schema.json status enum drifts from policy.json")
     if set(claim_schema.get("properties", {}).get("priority", {}).get("enum", [])) != priorities:
         errors.append("claim.schema.json priority enum drifts from policy.json")
+    ci_check_text = (ROOT / "ci" / "check.sh").read_text(encoding="utf-8")
     claim_edges: dict[str, list[str]] = {}
     for claim_id, claim in claims.items():
         label = claim["_path"]
+        errors.extend(schema_errors(clean_record(claim), claim_schema, label))
         errors.extend(require_fields(claim, claim_fields, label))
         if not ID_RE.match(claim_id):
             errors.append(f"{label}: invalid id '{claim_id}'")
@@ -265,14 +379,33 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
             if dep not in claims:
                 errors.append(f"{label}: unknown claim dependency '{dep}'")
         formal = claim.get("formalization", {})
-        for decl in formal.get("lean_decls", []) if isinstance(formal, dict) else []:
+        lean_decls = formal.get("lean_decls", []) if isinstance(formal, dict) else []
+        for decl in lean_decls:
             if decl not in proof_decls:
                 errors.append(f"{label}: Lean declaration absent from generated registry: {decl}")
+            elif claim.get("status") == "proven" and proof_decls[decl] != "proven":
+                errors.append(
+                    f"{label}: proven claim references non-proven Lean node {decl} ({proof_decls[decl]})"
+                )
+        if claim.get("status") == "proven" and not lean_decls:
+            errors.append(f"{label}: proven claim requires at least one proven Lean declaration")
+        certs = formal.get("certs", []) if isinstance(formal, dict) else []
+        for cert in certs:
+            present, resolved = repo_path_status(cert, "foundation")
+            if not present or not Path(resolved).is_file():
+                errors.append(f"{label}: missing formalization cert {cert}")
+            if cert not in ci_check_text:
+                errors.append(f"{label}: cert is not executed by ci/check.sh: {cert}")
+        if claim.get("status") == "empirical" and not certs:
+            errors.append(f"{label}: empirical claim requires at least one CI-executed verdict cert")
         for evidence in claim.get("evidence", []) if isinstance(claim.get("evidence"), list) else []:
             if not isinstance(evidence, dict) or "kind" not in evidence:
                 errors.append(f"{label}: each evidence item requires kind")
                 continue
             path_text = evidence.get("path")
+            if not isinstance(path_text, str) or not path_text:
+                errors.append(f"{label}: each evidence item requires a nonempty path")
+                continue
             if path_text:
                 present, resolved = repo_path_status(path_text, evidence.get("repo", "foundation"))
                 expectation = evidence.get("availability", "required")
@@ -296,6 +429,7 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
     packet_edges: dict[str, list[str]] = {}
     for packet_id, packet in packets.items():
         label = packet["_path"]
+        errors.extend(schema_errors(clean_record(packet), packet_schema, label))
         errors.extend(require_fields(packet, packet_fields, label))
         if not ID_RE.match(packet_id):
             errors.append(f"{label}: invalid id '{packet_id}'")
@@ -314,20 +448,76 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
             if dep not in packets:
                 errors.append(f"{label}: unknown packet prerequisite '{dep}'")
         roles = packet.get("roles", {})
+        if not isinstance(roles, dict):
+            errors.append(f"{label}: roles must be an object")
+            roles = {}
+        for role, actor in roles.items():
+            if role not in set(policy.get("roles", [])):
+                errors.append(f"{label}: unknown role key {role!r}")
+            if not isinstance(actor, str):
+                errors.append(f"{label}: role {role} assignment must be a string")
         for left, right in policy.get("role_separation", []):
             a, b = roles.get(left), roles.get(right)
             if a and b and a == b:
                 errors.append(f"{label}: forbidden role collision {left}={right}={a}")
+        for scope in packet.get("write_scope", []):
+            try:
+                checked_packet_pattern(scope)
+            except ProgramError as exc:
+                errors.append(f"{label}: invalid write scope: {exc}")
         previous: str | None = None
+        cutover = parse_time(policy["event_sourcing_cutover"])
         for index, item in enumerate(packet.get("history", [])):
-            if not isinstance(item, dict) or not {"stage", "at", "actor"} <= set(item):
-                errors.append(f"{label}: history[{index}] requires stage, at, actor")
+            if not isinstance(item, dict) or not {"stage", "at", "actor", "reason"} <= set(item):
+                errors.append(f"{label}: history[{index}] requires stage, at, actor, reason")
                 continue
             current = item["stage"]
             if current not in stages:
                 errors.append(f"{label}: history[{index}] invalid stage '{current}'")
             if previous and current not in policy.get("transitions", {}).get(previous, []):
                 errors.append(f"{label}: illegal history transition {previous} -> {current}")
+            try:
+                item_time = parse_time(item["at"])
+            except (TypeError, ValueError):
+                errors.append(f"{label}: history[{index}] invalid timestamp {item.get('at')}")
+                item_time = cutover
+            if item.get("legacy_import") is True:
+                if item_time >= cutover:
+                    errors.append(f"{label}: history[{index}] legacy_import is after event-sourcing cutover")
+            elif item.get("initial") is True:
+                if index != 0 or current not in set(policy.get("initial_stages", [])):
+                    errors.append(f"{label}: history[{index}] invalid initial stage")
+            else:
+                event_id = item.get("event_id")
+                event = events.get(event_id) if isinstance(event_id, str) else None
+                if not event or event.get("kind") != "transition" or event.get("packet") != packet_id:
+                    errors.append(f"{label}: history[{index}] lacks matching transition event")
+                else:
+                    payload = event.get("payload", {})
+                    if payload.get("from") != previous or payload.get("to") != current:
+                        errors.append(f"{label}: history[{index}] transition event from/to mismatch")
+                    if event.get("actor") != item.get("actor"):
+                        errors.append(f"{label}: history[{index}] actor differs from transition event")
+                    key = f"{previous}->{current}"
+                    role = payload.get("role")
+                    if role not in policy.get("transition_roles", {}).get(key, []):
+                        errors.append(f"{label}: history[{index}] event role {role} cannot perform {key}")
+                    if roles.get(role) != event.get("actor"):
+                        errors.append(f"{label}: history[{index}] event actor is not assigned role {role}")
+                    evidence_spec = policy.get("transition_evidence", {}).get(key)
+                    if evidence_spec:
+                        evidence_id = payload.get("evidence_event_id")
+                        evidence = events.get(evidence_id)
+                        if not evidence:
+                            errors.append(f"{label}: history[{index}] missing evidence event {evidence_id}")
+                        else:
+                            evidence_payload = evidence.get("payload", {})
+                            if evidence.get("kind") != evidence_spec.get("kind"):
+                                errors.append(f"{label}: history[{index}] wrong evidence kind")
+                            if evidence_payload.get("review_kind") not in evidence_spec.get("review_kind", []):
+                                errors.append(f"{label}: history[{index}] wrong evidence review_kind")
+                            if evidence_payload.get("verdict") not in evidence_spec.get("verdict", []):
+                                errors.append(f"{label}: history[{index}] wrong evidence verdict")
             previous = current
         if previous and packet.get("stage") != previous:
             errors.append(f"{label}: stage '{packet.get('stage')}' != history tail '{previous}'")
@@ -339,6 +529,44 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                 present, resolved = repo_path_status(artifact["path"], artifact.get("repo", "foundation"))
                 if not present:
                     errors.append(f"{label}: artifact marked {artifact['status']} but missing: {resolved}")
+            if artifact["status"] in {"frozen", "verified"}:
+                digest = artifact.get("sha256")
+                size = artifact.get("bytes")
+                commit = artifact.get("commit")
+                if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
+                    errors.append(f"{label}: {artifact['status']} artifact requires SHA-256")
+                if not isinstance(size, int) or isinstance(size, bool) or size < 0:
+                    errors.append(f"{label}: {artifact['status']} artifact requires byte count")
+                if not isinstance(commit, str) or not commit_exists(commit):
+                    errors.append(f"{label}: {artifact['status']} artifact requires an existing commit")
+                if present and artifact.get("repo", "foundation") == "foundation":
+                    resolved_path = Path(resolved)
+                    if resolved_path.is_file():
+                        if isinstance(digest, str) and SHA256_RE.fullmatch(digest) and sha256_file(resolved_path) != digest:
+                            errors.append(f"{label}: frozen/verified artifact SHA-256 mismatch: {artifact['path']}")
+                        if isinstance(size, int) and resolved_path.stat().st_size != size:
+                            errors.append(f"{label}: frozen/verified artifact byte-count mismatch: {artifact['path']}")
+                if not artifact.get("receipt_event_id") and not artifact.get("legacy_import"):
+                    errors.append(
+                        f"{label}: frozen/verified artifact needs receipt_event_id or explicit legacy_import"
+                    )
+                if artifact.get("legacy_import") and isinstance(commit, str) and commit_exists(commit):
+                    if commit_time(commit) >= parse_time(policy["event_sourcing_cutover"]):
+                        errors.append(
+                            f"{label}: artifact legacy_import commit is after event-sourcing cutover"
+                        )
+                receipt_id = artifact.get("receipt_event_id")
+                if receipt_id:
+                    receipt = events.get(receipt_id)
+                    receipt_payload = receipt.get("payload", {}) if receipt else {}
+                    if not receipt or receipt.get("kind") != "artifact" or receipt.get("packet") != packet_id:
+                        errors.append(f"{label}: unknown or wrong artifact receipt event {receipt_id}")
+                    elif (
+                        receipt_payload.get("path") != artifact.get("path")
+                        or receipt_payload.get("sha256") != artifact.get("sha256")
+                        or receipt_payload.get("bytes") != artifact.get("bytes")
+                    ):
+                        errors.append(f"{label}: artifact receipt {receipt_id} does not match packet artifact")
     errors.extend(detect_cycle(packet_edges, "packet"))
 
     event_kinds = {"handoff", "artifact", "transition", "referee", "decision"}
@@ -347,9 +575,10 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
         errors.append("event.schema.json kind enum drifts from foundationctl validator")
     for event_id, event in events.items():
         label = event["_path"]
+        errors.extend(schema_errors(clean_record(event), event_schema, label))
         errors.extend(require_fields(
             event,
-            ("schema_version", "id", "kind", "packet", "actor", "at", "commit", "branch", "payload"),
+            ("schema_version", "id", "content_sha256", "kind", "packet", "actor", "at", "commit", "branch", "payload"),
             label,
         ))
         if event.get("schema_version") != 1:
@@ -360,11 +589,37 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
             errors.append(f"{label}: unknown packet {event.get('packet')}")
         if Path(label).stem != event_id:
             errors.append(f"{label}: filename stem must equal event id {event_id}")
+        expected_event_hash = event_content_sha256(event)
+        if event.get("content_sha256") != expected_event_hash:
+            errors.append(f"{label}: content-addressed event hash mismatch")
+        if not event_id.endswith(expected_event_hash[:12]):
+            errors.append(f"{label}: event id does not end in its content hash")
+        if not commit_exists(event.get("commit", "")):
+            errors.append(f"{label}: event commit does not exist: {event.get('commit')}")
         try:
-            parse_time(event.get("at", ""))
+            event_time = parse_time(event.get("at", ""))
         except (TypeError, ValueError):
             errors.append(f"{label}: invalid event timestamp {event.get('at')}")
+            event_time = parse_time(policy["event_sourcing_cutover"])
         payload = event.get("payload", {})
+        cutover_time = parse_time(policy["event_sourcing_cutover"])
+        if isinstance(payload, dict) and payload.get("legacy_import") is True:
+            if event_time >= cutover_time:
+                errors.append(f"{label}: legacy event is after event-sourcing cutover")
+        elif event_time >= cutover_time and not isinstance(payload.get("session"), str):
+            errors.append(f"{label}: post-cutover event lacks bound session id")
+        payload_role = payload.get("role") if isinstance(payload, dict) else None
+        event_packet = packets.get(event.get("packet"), {})
+        if payload_role and event_packet.get("roles", {}).get(payload_role) != event.get("actor"):
+            errors.append(
+                f"{label}: event actor {event.get('actor')} is not assigned packet role {payload_role}"
+            )
+        if event.get("kind") == "referee" and isinstance(payload, dict):
+            reviewed = payload.get("reviewed_commit")
+            if not commit_exists(reviewed or ""):
+                errors.append(f"{label}: referee reviewed_commit does not exist: {reviewed}")
+            if payload.get("role") not in {"referee", "built_rig_referee", "adjudicator", "auditor"}:
+                errors.append(f"{label}: referee event has invalid session role {payload.get('role')}")
         if event.get("kind") in {"artifact", "referee"} and isinstance(payload, dict):
             artifact_path = payload.get("path") or payload.get("report")
             expected_hash = payload.get("sha256")
@@ -374,33 +629,218 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                     errors.append(f"{label}: hashed evidence is missing: {artifact_path}")
                 elif sha256_file(path) != expected_hash:
                     errors.append(f"{label}: SHA-256 mismatch for {artifact_path}")
+        if event.get("kind") == "artifact" and payload.get("kind") == "mine-import":
+            source = payload.get("source", {})
+            required_source = {
+                "repo", "repository", "commit", "git_root_relative_path", "mine_relative_path",
+                "head_blob_oid", "tracked", "dirty_at_import", "status_porcelain",
+                "worktree_sha256", "bytes", "snapshot_path", "snapshot_sha256",
+            }
+            if not isinstance(source, dict) or not required_source <= set(source):
+                errors.append(f"{label}: mine-import source metadata is incomplete")
+            else:
+                git_rel = source.get("git_root_relative_path", "")
+                foundation_prefix = str(primary_worktree_root().relative_to(
+                    Path(run_git("rev-parse", "--show-toplevel", cwd=parent_mine_root())).resolve()
+                )).rstrip("/") + "/"
+                if git_rel.startswith(foundation_prefix):
+                    errors.append(f"{label}: mine-import illegally self-imports Foundation")
+                if (source.get("dirty_at_import") or not source.get("tracked")):
+                    snapshot_path = source.get("snapshot_path")
+                    snapshot_hash = source.get("snapshot_sha256")
+                    if not snapshot_path or not snapshot_hash:
+                        errors.append(f"{label}: dirty/untracked mine-import lacks archived snapshot")
+                    else:
+                        snapshot = ROOT / snapshot_path
+                        if not snapshot.is_file() or sha256_file(snapshot) != snapshot_hash:
+                            errors.append(f"{label}: mine-import snapshot missing or hash-mismatched")
 
     architecture = read_json(ARCH_PATH)
     architecture_fields = (
         "schema_version", "id", "title", "version", "north_star", "global_invariants",
-        "clocks", "organs", "interfaces", "critical_path",
+        "clocks", "organs", "interfaces", "critical_path", "capability_paths",
+        "coverage_frontier", "exogenous_channels", "thesis_boundaries",
     )
     errors.extend(require_fields(architecture, architecture_fields, str(ARCH_PATH.relative_to(ROOT))))
     arch_schema = read_json(ARCH_SCHEMA_PATH)
+    errors.extend(schema_errors(architecture, arch_schema, str(ARCH_PATH.relative_to(ROOT))))
     if set(arch_schema.get("required", [])) != set(architecture_fields):
         errors.append("architecture.schema.json required fields drift from foundationctl validator")
+    clock_ids: set[str] = set()
+    clock_orders: set[int] = set()
+    for clock in architecture.get("clocks", []):
+        label = f"{ARCH_PATH.relative_to(ROOT)} clock"
+        errors.extend(require_fields(clock, ("id", "name", "order"), label))
+        clock_id = clock.get("id")
+        if clock_id in clock_ids:
+            errors.append(f"duplicate architecture clock id {clock_id}")
+        clock_ids.add(clock_id)
+        order = clock.get("order")
+        if order in clock_orders:
+            errors.append(f"duplicate architecture clock order {order}")
+        if isinstance(order, int):
+            clock_orders.add(order)
     organ_ids: set[str] = set()
+    claim_to_organ: dict[str, str] = {}
     organ_edges: dict[str, list[str]] = {}
     for organ in architecture.get("organs", []):
         label = f"{ARCH_PATH.relative_to(ROOT)} organ"
-        errors.extend(require_fields(organ, ("id", "name", "claim_id", "state", "assumptions", "depends_on", "experiment_ladder"), label))
+        errors.extend(require_fields(
+            organ,
+            (
+                "id", "name", "node_kind", "claim_id", "state", "assumptions",
+                "depends_on", "inputs", "outputs", "trainable", "frozen_or_external",
+                "clock", "experiment_ladder",
+            ),
+            label,
+        ))
         organ_id = organ.get("id")
         if organ_id in organ_ids:
             errors.append(f"duplicate architecture organ id '{organ_id}'")
         organ_ids.add(organ_id)
-        if organ.get("claim_id") not in claims:
+        claim_id = organ.get("claim_id")
+        if claim_id not in claims:
             errors.append(f"architecture organ {organ_id}: unknown claim {organ.get('claim_id')}")
+        elif claim_id in claim_to_organ:
+            errors.append(f"architecture claim {claim_id} is carried by multiple organs")
+        else:
+            claim_to_organ[claim_id] = organ_id
         organ_edges[organ_id] = organ.get("depends_on", [])
+        for clock in organ.get("clock", []):
+            if clock not in clock_ids:
+                errors.append(f"architecture organ {organ_id}: unknown clock {clock}")
     for organ_id, deps in organ_edges.items():
         for dep in deps:
             if dep not in organ_ids:
                 errors.append(f"architecture organ {organ_id}: unknown dependency {dep}")
     errors.extend(detect_cycle(organ_edges, "architecture"))
+
+    for organ in architecture.get("organs", []):
+        claim = claims.get(organ.get("claim_id"), {})
+        mapped_claim_deps = []
+        for claim_dep in claim.get("depends_on", []):
+            mapped = claim_to_organ.get(claim_dep)
+            if not mapped:
+                errors.append(
+                    f"architecture organ {organ.get('id')}: claim dependency {claim_dep} has no organ carrier"
+                )
+            else:
+                mapped_claim_deps.append(mapped)
+        missing = sorted(set(mapped_claim_deps) - set(organ.get("depends_on", [])))
+        if missing:
+            errors.append(
+                f"architecture organ {organ.get('id')}: omits linked-claim dependencies {missing}"
+            )
+
+    interface_ids: set[str] = set()
+    incoming: set[str] = set()
+    for interface in architecture.get("interfaces", []):
+        label = f"{ARCH_PATH.relative_to(ROOT)} interface"
+        errors.extend(require_fields(
+            interface,
+            (
+                "id", "from", "to", "payload", "producer_clock", "consumer_clock",
+                "preconditions", "integration_gate", "feedback",
+            ),
+            label,
+        ))
+        interface_id = interface.get("id")
+        if interface_id in interface_ids:
+            errors.append(f"duplicate architecture interface id {interface_id}")
+        interface_ids.add(interface_id)
+        source, target = interface.get("from"), interface.get("to")
+        if source not in organ_ids or target not in organ_ids:
+            errors.append(f"architecture interface {interface_id}: unknown endpoint {source}->{target}")
+            continue
+        incoming.add(target)
+        producer_clock, consumer_clock = interface.get("producer_clock"), interface.get("consumer_clock")
+        if producer_clock not in clock_ids or consumer_clock not in clock_ids:
+            errors.append(f"architecture interface {interface_id}: unknown clock")
+        source_organ = next(item for item in architecture["organs"] if item["id"] == source)
+        target_organ = next(item for item in architecture["organs"] if item["id"] == target)
+        if producer_clock not in source_organ.get("clock", []):
+            errors.append(f"architecture interface {interface_id}: producer clock absent from {source}")
+        if consumer_clock not in target_organ.get("clock", []):
+            errors.append(f"architecture interface {interface_id}: consumer clock absent from {target}")
+        if not interface.get("feedback") and source not in target_organ.get("depends_on", []):
+            errors.append(
+                f"architecture interface {interface_id}: forward source {source} is not a dependency of {target}"
+            )
+    for organ in architecture.get("organs", []):
+        if organ.get("depends_on") and organ.get("id") not in incoming:
+            errors.append(f"architecture organ {organ.get('id')}: dependencies exist but no incoming interface")
+
+    critical_path = architecture.get("critical_path", [])
+    if len(critical_path) != len(set(critical_path)):
+        errors.append("architecture critical_path contains duplicates")
+    for index, organ_id in enumerate(critical_path):
+        if organ_id not in organ_ids:
+            errors.append(f"architecture critical_path has unknown organ {organ_id}")
+            continue
+        earlier = set(critical_path[:index])
+        missing = sorted(set(organ_edges.get(organ_id, [])) - earlier)
+        if missing:
+            errors.append(f"architecture critical_path is not dependency-closed at {organ_id}: {missing}")
+
+    path_ids: set[str] = set()
+    for capability in architecture.get("capability_paths", []):
+        label = f"{ARCH_PATH.relative_to(ROOT)} capability_path"
+        errors.extend(require_fields(capability, ("id", "name", "purpose", "nodes"), label))
+        path_id = capability.get("id")
+        if path_id in path_ids:
+            errors.append(f"duplicate capability path {path_id}")
+        path_ids.add(path_id)
+        nodes = capability.get("nodes", [])
+        seen: set[str] = set()
+        for node in nodes:
+            if node not in organ_ids:
+                errors.append(f"capability path {path_id}: unknown organ {node}")
+            missing = sorted(set(organ_edges.get(node, [])) - seen)
+            if missing:
+                errors.append(f"capability path {path_id} not dependency-closed at {node}: {missing}")
+            seen.add(node)
+
+    gap_ids: set[str] = set()
+    for gap in architecture.get("coverage_frontier", []):
+        label = f"{ARCH_PATH.relative_to(ROOT)} coverage_frontier"
+        errors.extend(require_fields(
+            gap,
+            (
+                "id", "class", "status", "criticality", "claim_id", "blocks",
+                "hidden_assumptions", "strongest_nulls", "next_gate", "lean_targets",
+            ),
+            label,
+        ))
+        gap_id = gap.get("id")
+        if gap_id in gap_ids:
+            errors.append(f"duplicate coverage frontier id {gap_id}")
+        gap_ids.add(gap_id)
+        if gap.get("claim_id") is not None and gap.get("claim_id") not in claims:
+            errors.append(f"coverage frontier {gap_id}: unknown claim {gap.get('claim_id')}")
+
+    ladder_ids: set[str] = set()
+    for organ in architecture.get("organs", []):
+        for step in organ.get("experiment_ladder", []):
+            step_id = step.get("id")
+            if step_id in ladder_ids:
+                errors.append(f"duplicate experiment ladder id {step_id}")
+            ladder_ids.add(step_id)
+            packet_id = step.get("packet_id")
+            if packet_id is not None and packet_id not in packets:
+                errors.append(f"experiment ladder {step_id}: unknown packet {packet_id}")
+            for artifact in step.get("artifacts", []):
+                present, resolved = repo_path_status(artifact, "foundation")
+                if not present:
+                    errors.append(f"experiment ladder {step_id}: missing artifact {resolved}")
+    for channel in architecture.get("exogenous_channels", []):
+        for consumer in channel.get("consumers", []):
+            if consumer not in organ_ids:
+                errors.append(f"exogenous channel {channel.get('id')}: unknown consumer {consumer}")
+    for boundary in architecture.get("thesis_boundaries", []):
+        if boundary.get("claim_id") not in claims:
+            errors.append(
+                f"thesis boundary {boundary.get('id')}: unknown claim {boundary.get('claim_id')}"
+            )
 
     active_stages = set(policy.get("active_stages", []))
     active_packets = [p for p in packets.values() if p.get("stage") in active_stages]
@@ -473,6 +913,18 @@ def generated_graph(context: dict[str, Any]) -> dict[str, Any]:
                 }
                 for organ in architecture["organs"]
             ],
+            "capability_paths": architecture["capability_paths"],
+            "coverage_frontier": [
+                {
+                    "id": gap["id"],
+                    "class": gap["class"],
+                    "criticality": gap["criticality"],
+                    "claim_id": gap["claim_id"],
+                    "blocks": gap["blocks"],
+                }
+                for gap in architecture["coverage_frontier"]
+            ],
+            "thesis_boundaries": architecture["thesis_boundaries"],
         },
     }
 
@@ -542,6 +994,20 @@ def generated_status(context: dict[str, Any]) -> str:
         f"{limits['by_work_kind']['formal']} formal, with "
         f"{limits['running_verdicts']} verdict run at a time."
     )
+    lines += ["", "## Architecture coverage frontiers", ""]
+    for gap in architecture["coverage_frontier"]:
+        claim = f" claim `{gap['claim_id']}`;" if gap["claim_id"] else ""
+        blocks = ", ".join(f"`{item}`" for item in gap["blocks"]) or "no organ is hard-blocked"
+        lines.append(
+            f"- **{gap['id']}** ({gap['criticality']}; {gap['class']};{claim} blocks {blocks}) — "
+            f"{gap['next_gate']}"
+        )
+    lines += ["", "## Thesis boundaries", ""]
+    for boundary in architecture["thesis_boundaries"]:
+        lines.append(
+            f"- **{boundary['id']}** — {boundary['status']}; claim `{boundary['claim_id']}`. "
+            f"{boundary['boundary']}"
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -613,14 +1079,42 @@ def session_files(home: Path) -> list[Path]:
     return sorted((home / "sessions").glob("*.json")) if (home / "sessions").exists() else []
 
 
+def validate_session_record(session: Any, path: Path) -> dict[str, Any]:
+    required = {
+        "schema_version", "id", "actor", "provider", "model", "packet", "role",
+        "mode", "write_scope", "branch", "worktree", "base_commit", "started_at",
+        "expires_at", "status", "recovery_note",
+    }
+    if not isinstance(session, dict):
+        raise ProgramError(f"coordination bus corruption: {path} is not an object")
+    missing = sorted(required - set(session))
+    if missing:
+        raise ProgramError(f"coordination bus corruption: {path} missing {missing}")
+    if session.get("schema_version") != 1:
+        raise ProgramError(f"coordination bus corruption: {path} schema_version")
+    if session.get("mode") not in {"read", "write"} or session.get("status") not in {
+        "active", "complete", "paused", "blocked", "failed", "expired"
+    }:
+        raise ProgramError(f"coordination bus corruption: {path} invalid mode/status")
+    if not isinstance(session.get("write_scope"), list):
+        raise ProgramError(f"coordination bus corruption: {path} write_scope is not a list")
+    try:
+        parse_time(session["started_at"])
+        parse_time(session["expires_at"])
+    except (TypeError, ValueError) as exc:
+        raise ProgramError(f"coordination bus corruption: {path} invalid timestamp") from exc
+    return session
+
+
 def active_sessions(home: Path, expire: bool = True) -> list[dict[str, Any]]:
     now = utc_now()
     sessions: list[dict[str, Any]] = []
     for path in session_files(home):
         try:
             session = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ProgramError(f"coordination bus corruption: cannot read {path}: {exc}") from exc
+        session = validate_session_record(session, path)
         if session.get("status") != "active":
             continue
         if parse_time(session["expires_at"]) <= now:
@@ -636,21 +1130,41 @@ def active_sessions(home: Path, expire: bool = True) -> list[dict[str, Any]]:
 
 def normalize_scope(value: str) -> str:
     value = value.strip().replace("\\", "/")
-    value = re.sub(r"^\./", "", value)
-    return value.rstrip("/") or "*"
+    if value == "*":
+        return value
+    normalized = posixpath.normpath(value)
+    return normalized.rstrip("/")
 
 
 def checked_scope(value: str) -> str:
-    scope = normalize_scope(value)
-    if scope == "*":
-        return scope
-    if Path(scope).is_absolute() or ".." in Path(scope).parts:
+    raw = value.strip().replace("\\", "/")
+    raw_parts = PurePosixPath(raw).parts
+    if raw == "*":
+        return raw
+    if not raw or raw.startswith("/") or ".." in raw_parts:
         raise ProgramError(f"write scope must be a Foundation-relative prefix: {value!r}")
-    if any(char in scope for char in "?[]*"):
+    if any(part in {"", "."} for part in raw.split("/")):
+        raise ProgramError(f"write scope contains a dot/empty path alias: {value!r}")
+    if any(char in raw for char in "?[]*"):
         raise ProgramError(
             f"write scope supports exact directory/file prefixes, not globs: {value!r}; use its parent directory"
         )
+    scope = normalize_scope(raw)
+    resolved = (ROOT / scope).resolve(strict=False)
+    try:
+        resolved.relative_to(ROOT.resolve())
+    except ValueError as exc:
+        raise ProgramError(f"write scope escapes Foundation through a symlink: {value!r}") from exc
     return scope
+
+
+def checked_packet_pattern(value: str) -> str:
+    raw = value.strip().replace("\\", "/")
+    if not raw or raw.startswith("/") or ".." in PurePosixPath(raw).parts:
+        raise ProgramError(f"packet scope must be Foundation-relative: {value!r}")
+    if any(part in {"", "."} for part in raw.split("/")):
+        raise ProgramError(f"packet scope contains a dot/empty alias: {value!r}")
+    return normalize_scope(raw)
 
 
 def scopes_overlap(left: str, right: str) -> bool:
@@ -662,13 +1176,13 @@ def scopes_overlap(left: str, right: str) -> bool:
 
 def packet_scope_allows(requested: str, allowed_patterns: list[str]) -> bool:
     """Whether a concrete requested prefix stays inside a packet's write scope."""
-    requested = normalize_scope(requested)
+    requested = checked_scope(requested)
     for raw in allowed_patterns:
-        allowed = normalize_scope(raw)
+        allowed = checked_packet_pattern(raw)
         if allowed == "*":
             return True
         if any(char in allowed for char in "?[]*"):
-            if fnmatch.fnmatchcase(requested, allowed):
+            if PurePosixPath(requested).match(allowed):
                 return True
             continue
         if requested == allowed or requested.startswith(allowed + "/"):
@@ -695,14 +1209,17 @@ def cmd_session_start(args: argparse.Namespace) -> int:
         raise ProgramError("--ttl-hours must be > 0 and <= 168")
     packet = context["packets"][args.packet]
     assigned = packet.get("roles", {}).get(args.role, "")
-    if assigned and assigned != args.actor and not args.override_assignment:
+    if not assigned:
         raise ProgramError(
-            f"packet assigns role {args.role} to {assigned}, not {args.actor}; use --override-assignment with a recovery note"
+            f"packet role {args.role} is unassigned; assign an actor in the packet and commit before claiming it"
+        )
+    if assigned != args.actor:
+        raise ProgramError(
+            f"packet assigns role {args.role} to {assigned}, not {args.actor}"
         )
     recovery_flags = [
         flag
         for enabled, flag in (
-            (args.override_assignment, "--override-assignment"),
             (args.allow_main, "--allow-main"),
             (args.allow_dirty, "--allow-dirty"),
         )
@@ -733,6 +1250,10 @@ def cmd_session_start(args: argparse.Namespace) -> int:
             for other in sessions:
                 if other.get("mode") != "write":
                     continue
+                if Path(other.get("worktree", "")).resolve() == ROOT.resolve():
+                    raise ProgramError(
+                        f"worktree already has active writer {other['id']} ({other['actor']}); one writer per worktree"
+                    )
                 for left in scopes:
                     for right in other.get("write_scope", []):
                         if scopes_overlap(left, right):
@@ -740,7 +1261,8 @@ def cmd_session_start(args: argparse.Namespace) -> int:
                                 f"write-scope collision with {other['id']} ({other['actor']}): {left} vs {right}"
                             )
         now = utc_now()
-        session_id = f"{now.strftime('%Y%m%dT%H%M%SZ')}-{safe_name(args.actor)}-{uuid.uuid4().hex[:8]}"
+        nonce = hashlib.sha256(os.urandom(16)).hexdigest()[:8]
+        session_id = f"{now.strftime('%Y%m%dT%H%M%SZ')}-{safe_name(args.actor)}-{nonce}"
         session = {
             "schema_version": 1,
             "id": session_id,
@@ -770,15 +1292,78 @@ def find_session(home: Path, session_id: str) -> tuple[Path, dict[str, Any]]:
     path = home / "sessions" / f"{safe_name(session_id)}.json"
     if not path.exists():
         raise ProgramError(f"unknown session {session_id}")
-    return path, read_json(path)
+    try:
+        session = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ProgramError(f"coordination bus corruption: cannot read {path}: {exc}") from exc
+    return path, validate_session_record(session, path)
+
+
+def session_covers(session: dict[str, Any], path_text: str) -> bool:
+    path_scope = checked_scope(path_text)
+    return any(
+        scope == "*" or path_scope == scope or path_scope.startswith(scope + "/")
+        for scope in session.get("write_scope", [])
+    )
+
+
+def authorize_session(
+    home: Path,
+    session_id: str,
+    packet: str,
+    allowed_roles: set[str],
+    required_paths: Iterable[str] = (),
+    require_write: bool = True,
+) -> tuple[Path, dict[str, Any]]:
+    session_path, session = find_session(home, session_id)
+    if session.get("status") != "active":
+        raise ProgramError(f"session {session_id} is not active")
+    if parse_time(session["expires_at"]) <= utc_now():
+        session["status"] = "expired"
+        session["ended_at"] = iso_now()
+        atomic_write(session_path, stable_json(session))
+        raise ProgramError(f"session {session_id} has expired")
+    if session.get("packet") != packet:
+        raise ProgramError(
+            f"session {session_id} owns packet {session.get('packet')}, not {packet}"
+        )
+    if session.get("role") not in allowed_roles:
+        raise ProgramError(
+            f"session role {session.get('role')} cannot perform this mutation; allowed={sorted(allowed_roles)}"
+        )
+    packet_record = read_json(packet_path(packet))
+    if packet_record.get("roles", {}).get(session.get("role")) != session.get("actor"):
+        raise ProgramError(
+            f"session actor {session.get('actor')} is no longer assigned packet role {session.get('role')}"
+        )
+    if require_write and session.get("mode") != "write":
+        raise ProgramError(f"session {session_id} is read-only")
+    if Path(session.get("worktree", "")).resolve() != ROOT.resolve():
+        raise ProgramError(
+            f"session belongs to a different worktree: {session.get('worktree')}"
+        )
+    branch = run_git("branch", "--show-current") or "DETACHED"
+    if session.get("branch") != branch:
+        raise ProgramError(
+            f"session branch {session.get('branch')} does not match current branch {branch}"
+        )
+    for required in required_paths:
+        if not session_covers(session, required):
+            raise ProgramError(
+                f"session {session_id} has no lease covering {required!r}: {session.get('write_scope', [])}"
+            )
+    return session_path, session
+
+
+def event_content_sha256(event: dict[str, Any]) -> str:
+    core = {key: value for key, value in event.items() if key not in {"id", "content_sha256", "_path"}}
+    return hashlib.sha256(stable_json(core).encode("utf-8")).hexdigest()
 
 
 def durable_event(packet: str, actor: str, kind: str, payload: dict[str, Any]) -> Path:
     stamp = utc_now().strftime("%Y%m%dT%H%M%SZ")
-    event_id = f"{stamp}-{safe_name(packet)}-{safe_name(actor)}-{kind}-{uuid.uuid4().hex[:8]}"
-    event = {
+    event: dict[str, Any] = {
         "schema_version": 1,
-        "id": event_id,
         "kind": kind,
         "packet": packet,
         "actor": actor,
@@ -787,7 +1372,13 @@ def durable_event(packet: str, actor: str, kind: str, payload: dict[str, Any]) -
         "branch": run_git("branch", "--show-current") or "DETACHED",
         "payload": payload,
     }
+    digest = event_content_sha256(event)
+    event_id = f"{stamp}-{safe_name(packet)}-{kind}-{digest[:12]}"
+    event["id"] = event_id
+    event["content_sha256"] = digest
     path = EVENTS_DIR / f"{event_id}.json"
+    if path.exists():
+        raise ProgramError(f"content-addressed event already exists: {path.relative_to(ROOT)}")
     atomic_write(path, stable_json(event))
     return path
 
@@ -795,9 +1386,12 @@ def durable_event(packet: str, actor: str, kind: str, payload: dict[str, Any]) -
 def cmd_handoff(args: argparse.Namespace) -> int:
     home = coord_home()
     with bus_lock(home):
-        session_path, session = find_session(home, args.session)
-        if session.get("status") != "active":
-            raise ProgramError(f"session {args.session} is not active")
+        session_path, session = authorize_session(
+            home,
+            args.session,
+            packet=find_session(home, args.session)[1]["packet"],
+            allowed_roles=set(read_json(POLICY_PATH)["roles"]),
+        )
         summary = args.summary
         if args.summary_file:
             summary = Path(args.summary_file).read_text(encoding="utf-8").strip()
@@ -842,26 +1436,55 @@ def cmd_sessions(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_session_renew(args: argparse.Namespace) -> int:
+    if not (0.0 < args.ttl_hours <= 168.0):
+        raise ProgramError("--ttl-hours must be > 0 and <= 168")
+    home = coord_home()
+    with bus_lock(home):
+        session_path, existing = find_session(home, args.session)
+        _, session = authorize_session(
+            home,
+            args.session,
+            existing["packet"],
+            set(read_json(POLICY_PATH)["roles"]),
+            require_write=False,
+        )
+        session["expires_at"] = (
+            utc_now() + dt.timedelta(hours=args.ttl_hours)
+        ).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        session["renewed_at"] = iso_now()
+        atomic_write(session_path, stable_json(session))
+    print(f"{session['id']} expires={session['expires_at']}")
+    return 0
+
+
 def cmd_message_send(args: argparse.Namespace) -> int:
     errors, _, context = validate_program(strict=False)
     if errors:
         raise ProgramError("program registry is invalid; run check")
-    if args.packet not in context["packets"]:
-        raise ProgramError(f"unknown packet {args.packet}")
     home = coord_home()
-    message_id = f"{utc_now().strftime('%Y%m%dT%H%M%SZ')}-{safe_name(args.sender)}-{uuid.uuid4().hex[:8]}"
-    message = {
-        "schema_version": 1,
-        "id": message_id,
-        "from": args.sender,
-        "to": args.to,
-        "packet": args.packet,
-        "subject": args.subject,
-        "body": args.body,
-        "sent_at": iso_now(),
-        "status": "unread",
-    }
     with bus_lock(home):
+        _, session = authorize_session(
+            home,
+            args.session,
+            packet=find_session(home, args.session)[1]["packet"],
+            allowed_roles=set(context["policy"]["roles"]),
+            require_write=False,
+        )
+        nonce = hashlib.sha256(os.urandom(16)).hexdigest()[:8]
+        message_id = f"{utc_now().strftime('%Y%m%dT%H%M%SZ')}-{safe_name(session['actor'])}-{nonce}"
+        message = {
+            "schema_version": 1,
+            "id": message_id,
+            "from": session["actor"],
+            "from_session": session["id"],
+            "to": args.to,
+            "packet": session["packet"],
+            "subject": args.subject,
+            "body": args.body,
+            "sent_at": iso_now(),
+            "status": "unread",
+        }
         path = home / "inbox" / safe_name(args.to) / f"{message_id}.json"
         atomic_write(path, stable_json(message))
     print(message_id)
@@ -876,10 +1499,18 @@ def inbox_paths(home: Path, actor: str) -> list[Path]:
 def cmd_inbox(args: argparse.Namespace) -> int:
     home = coord_home()
     with bus_lock(home):
-        paths = inbox_paths(home, args.actor)
+        _, session = authorize_session(
+            home,
+            args.session,
+            packet=find_session(home, args.session)[1]["packet"],
+            allowed_roles=set(read_json(POLICY_PATH)["roles"]),
+            require_write=False,
+        )
+        actor = session["actor"]
+        paths = inbox_paths(home, actor)
         messages = [read_json(path) for path in paths]
         if args.ack:
-            archive = home / "archive" / safe_name(args.actor)
+            archive = home / "archive" / safe_name(actor)
             archive.mkdir(parents=True, exist_ok=True)
             for path, message in zip(paths, messages):
                 message["status"] = "acknowledged"
@@ -920,20 +1551,31 @@ def cmd_artifact(args: argparse.Namespace) -> int:
             raise ProgramError("external artifact receipts require --display-path to avoid leaking local paths")
         display = args.display_path
         repo = "external"
-    event_path = durable_event(
-        args.packet,
-        args.actor,
-        "artifact",
-        {
-            "kind": args.kind,
-            "path": display,
-            "repo": repo,
-            "sha256": sha256_file(path),
-            "bytes": path.stat().st_size,
-            "command": args.command,
-            "claim": args.claim,
-        },
-    )
+    home = coord_home()
+    with bus_lock(home):
+        _, session = authorize_session(
+            home,
+            args.session,
+            args.packet,
+            {"builder", "executor", "adjudicator", "integrator", "auditor"},
+            required_paths=[display] if repo == "foundation" else [],
+        )
+        event_path = durable_event(
+            args.packet,
+            session["actor"],
+            "artifact",
+            {
+                "session": session["id"],
+                "role": session["role"],
+                "kind": args.kind,
+                "path": display,
+                "repo": repo,
+                "sha256": sha256_file(path),
+                "bytes": path.stat().st_size,
+                "command": args.command,
+                "claim": args.claim,
+            },
+        )
     print(event_path.relative_to(ROOT))
     return 0
 
@@ -959,34 +1601,86 @@ def cmd_import(args: argparse.Namespace) -> int:
         raise ProgramError("program registry is invalid; run check")
     if args.packet not in context["packets"]:
         raise ProgramError(f"unknown packet {args.packet}")
-    parent = parent_mine_root()
+    parent = parent_mine_root().resolve()
     source = resolve_relative_file(parent, args.source, "parent source")
     destination = resolve_relative_file(ROOT, args.destination, "Foundation destination")
+    try:
+        source.relative_to(primary_worktree_root())
+    except ValueError:
+        pass
+    else:
+        raise ProgramError("parent-mine source cannot be inside Foundation (self-import)")
     source_rel = str(source.relative_to(parent))
     destination_rel = str(destination.relative_to(ROOT))
-    source_dirty = bool(run_git("status", "--porcelain", "--", source_rel, cwd=parent))
-    event_path = durable_event(
-        args.packet,
-        args.actor,
-        "artifact",
-        {
-            "kind": "mine-import",
-            "path": destination_rel,
-            "repo": "foundation",
-            "sha256": sha256_file(destination),
-            "bytes": destination.stat().st_size,
-            "claim": args.claim,
-            "transformation": args.transformation,
-            "source": {
-                "repo": "parent",
-                "path": source_rel,
-                "sha256": sha256_file(source),
-                "bytes": source.stat().st_size,
-                "commit": run_git("rev-parse", "HEAD", cwd=parent),
-                "dirty_at_import": source_dirty,
-            },
-        },
+    git_root = Path(run_git("rev-parse", "--show-toplevel", cwd=parent)).resolve()
+    git_rel = str(source.relative_to(git_root))
+    tracked_proc = subprocess.run(
+        ["git", "ls-files", "--error-unmatch", "--", git_rel],
+        cwd=git_root,
+        text=True,
+        capture_output=True,
+        check=False,
     )
+    tracked = tracked_proc.returncode == 0
+    status_text = run_git("status", "--porcelain", "--", git_rel, cwd=git_root)
+    dirty = bool(status_text)
+    blob_oid = run_git("rev-parse", f"HEAD:{git_rel}", cwd=git_root, check=False) if tracked else ""
+    if blob_oid and not re.fullmatch(r"[0-9a-f]{40,64}", blob_oid):
+        blob_oid = ""
+    snapshot_rel = ""
+    snapshot_sha = ""
+    if args.source_snapshot:
+        snapshot = resolve_relative_file(ROOT, args.source_snapshot, "source snapshot")
+        snapshot_rel = str(snapshot.relative_to(ROOT))
+        snapshot_sha = sha256_file(snapshot)
+        if snapshot_sha != sha256_file(source):
+            raise ProgramError("source snapshot bytes do not match the dirty/untracked parent source")
+    if (dirty or not tracked) and not snapshot_rel:
+        raise ProgramError(
+            "dirty or untracked parent sources require --source-snapshot archived inside Foundation"
+        )
+    home = coord_home()
+    required_paths = [destination_rel] + ([snapshot_rel] if snapshot_rel else [])
+    with bus_lock(home):
+        _, session = authorize_session(
+            home,
+            args.session,
+            args.packet,
+            {"author", "builder", "integrator", "auditor"},
+            required_paths=required_paths,
+        )
+        event_path = durable_event(
+            args.packet,
+            session["actor"],
+            "artifact",
+            {
+                "session": session["id"],
+                "role": session["role"],
+                "kind": "mine-import",
+                "path": destination_rel,
+                "repo": "foundation",
+                "sha256": sha256_file(destination),
+                "bytes": destination.stat().st_size,
+                "claim": args.claim,
+                "transformation": args.transformation,
+                "source": {
+                    "repo": "parent-mine",
+                    "repository": run_git("config", "--get", "remote.origin.url", cwd=git_root, check=False)
+                    or git_root.name,
+                    "commit": run_git("rev-parse", "HEAD", cwd=git_root),
+                    "git_root_relative_path": git_rel,
+                    "mine_relative_path": source_rel,
+                    "head_blob_oid": blob_oid or None,
+                    "tracked": tracked,
+                    "dirty_at_import": dirty,
+                    "status_porcelain": status_text,
+                    "worktree_sha256": sha256_file(source),
+                    "bytes": source.stat().st_size,
+                    "snapshot_path": snapshot_rel or None,
+                    "snapshot_sha256": snapshot_sha or None,
+                },
+            },
+        )
     print(event_path.relative_to(ROOT))
     return 0
 
@@ -1004,19 +1698,34 @@ def cmd_referee(args: argparse.Namespace) -> int:
         display = str(path.relative_to(ROOT))
     except ValueError as exc:
         raise ProgramError("referee report must live in the Foundation repository") from exc
-    event_path = durable_event(
-        args.packet,
-        args.actor,
-        "referee",
-        {
-            "verdict": args.verdict,
-            "report": display,
-            "sha256": sha256_file(path),
-            "summary": args.summary,
-            "reviewed_commit": args.reviewed_commit or run_git("rev-parse", "HEAD"),
-            "independence": args.independence,
-        },
-    )
+    reviewed_commit = args.reviewed_commit or run_git("rev-parse", "HEAD")
+    if not commit_exists(reviewed_commit):
+        raise ProgramError(f"reviewed commit does not exist: {reviewed_commit}")
+    home = coord_home()
+    with bus_lock(home):
+        _, session = authorize_session(
+            home,
+            args.session,
+            args.packet,
+            {"referee", "built_rig_referee", "adjudicator", "auditor"},
+            required_paths=[display],
+        )
+        event_path = durable_event(
+            args.packet,
+            session["actor"],
+            "referee",
+            {
+                "session": session["id"],
+                "role": session["role"],
+                "review_kind": args.review_kind,
+                "verdict": args.verdict,
+                "report": display,
+                "sha256": sha256_file(path),
+                "summary": args.summary,
+                "reviewed_commit": reviewed_commit,
+                "independence": args.independence,
+            },
+        )
     print(event_path.relative_to(ROOT))
     return 0
 
@@ -1025,27 +1734,101 @@ def packet_path(packet_id: str) -> Path:
     return PACKETS_DIR / f"{safe_name(packet_id)}.json"
 
 
+def matching_transition_evidence(
+    events: dict[str, dict[str, Any]],
+    packet: str,
+    actor: str,
+    role: str,
+    spec: dict[str, Any],
+) -> dict[str, Any] | None:
+    matches: list[dict[str, Any]] = []
+    for event in events.values():
+        payload = event.get("payload", {})
+        if event.get("packet") != packet or event.get("kind") != spec.get("kind"):
+            continue
+        if event.get("actor") != actor or payload.get("role") != role:
+            continue
+        if payload.get("review_kind") not in spec.get("review_kind", []):
+            continue
+        if payload.get("verdict") not in spec.get("verdict", []):
+            continue
+        matches.append(event)
+    return max(matches, key=lambda event: event.get("at", ""), default=None)
+
+
 def cmd_transition(args: argparse.Namespace) -> int:
-    policy = read_json(POLICY_PATH)
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    policy = context["policy"]
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
     path = packet_path(args.packet)
-    packet = read_json(path)
+    packet = context["packets"][args.packet]
     current = packet["stage"]
     allowed = policy["transitions"].get(current, [])
     if args.to not in allowed:
         raise ProgramError(f"illegal transition {current} -> {args.to}; allowed: {allowed}")
-    packet["stage"] = args.to
-    packet.setdefault("history", []).append(
-        {"stage": args.to, "at": iso_now(), "actor": args.actor, "reason": args.reason}
-    )
-    if args.next_action:
-        packet["next_action"] = args.next_action
-    atomic_write(path, stable_json(packet))
-    event = durable_event(
-        args.packet,
-        args.actor,
-        "transition",
-        {"from": current, "to": args.to, "reason": args.reason},
-    )
+    key = f"{current}->{args.to}"
+    allowed_roles = set(policy.get("transition_roles", {}).get(key, []))
+    if not allowed_roles:
+        raise ProgramError(f"transition {key} has no role authorization in policy.json")
+    home = coord_home()
+    with bus_lock(home):
+        _, session = authorize_session(
+            home,
+            args.session,
+            args.packet,
+            allowed_roles,
+        )
+        assigned = packet.get("roles", {}).get(session["role"], "")
+        if assigned != session["actor"]:
+            raise ProgramError(
+                f"packet no longer assigns {session['role']} to session actor {session['actor']}"
+            )
+        if key in policy.get("required_clean_transitions", []) and run_git("status", "--porcelain"):
+            raise ProgramError(f"transition {key} requires a clean worktree")
+        evidence_spec = policy.get("transition_evidence", {}).get(key)
+        evidence = None
+        if evidence_spec:
+            evidence = matching_transition_evidence(
+                context["events"],
+                args.packet,
+                session["actor"],
+                session["role"],
+                evidence_spec,
+            )
+            if evidence is None:
+                raise ProgramError(
+                    f"transition {key} lacks a matching content-addressed evidence event"
+                )
+        event = durable_event(
+            args.packet,
+            session["actor"],
+            "transition",
+            {
+                "session": session["id"],
+                "role": session["role"],
+                "from": current,
+                "to": args.to,
+                "reason": args.reason,
+                "evidence_event_id": evidence.get("id") if evidence else None,
+            },
+        )
+        packet = clean_record(packet)
+        packet["stage"] = args.to
+        packet.setdefault("history", []).append(
+            {
+                "stage": args.to,
+                "at": iso_now(),
+                "actor": session["actor"],
+                "reason": args.reason,
+                "event_id": event.stem,
+            }
+        )
+        if args.next_action:
+            packet["next_action"] = args.next_action
+        atomic_write(path, stable_json(packet))
     print(f"{current} -> {args.to}; event={event.relative_to(ROOT)}")
     return 0
 
@@ -1127,13 +1910,17 @@ def build_parser() -> argparse.ArgumentParser:
     start.add_argument("--ttl-hours", type=float, default=8.0)
     start.add_argument("--allow-main", action="store_true")
     start.add_argument("--allow-dirty", action="store_true")
-    start.add_argument("--override-assignment", action="store_true")
     start.add_argument("--recovery-note", default="")
     start.set_defaults(func=cmd_session_start)
 
     sessions = sub.add_parser("sessions", help="list active sessions/leases")
     sessions.add_argument("--json", action="store_true")
     sessions.set_defaults(func=cmd_sessions)
+
+    renew = sub.add_parser("session-renew", help="renew an active session heartbeat/lease")
+    renew.add_argument("--session", required=True)
+    renew.add_argument("--ttl-hours", type=float, default=8.0)
+    renew.set_defaults(func=cmd_session_renew)
 
     handoff = sub.add_parser("handoff", help="end a session and write an immutable durable handoff event")
     handoff.add_argument("--session", required=True)
@@ -1145,22 +1932,21 @@ def build_parser() -> argparse.ArgumentParser:
     handoff.set_defaults(func=cmd_handoff)
 
     send = sub.add_parser("message-send", help="send a live local message across providers/worktrees")
-    send.add_argument("--from", dest="sender", required=True)
+    send.add_argument("--session", required=True)
     send.add_argument("--to", required=True)
-    send.add_argument("--packet", required=True)
     send.add_argument("--subject", required=True)
     send.add_argument("--body", required=True)
     send.set_defaults(func=cmd_message_send)
 
     inbox = sub.add_parser("inbox", help="read a provider-neutral local inbox")
-    inbox.add_argument("--actor", required=True)
+    inbox.add_argument("--session", required=True)
     inbox.add_argument("--ack", action="store_true")
     inbox.add_argument("--json", action="store_true")
     inbox.set_defaults(func=cmd_inbox)
 
     artifact = sub.add_parser("record-artifact", help="hash an artifact and write an immutable receipt event")
     artifact.add_argument("--packet", required=True)
-    artifact.add_argument("--actor", required=True)
+    artifact.add_argument("--session", required=True)
     artifact.add_argument("--kind", required=True)
     artifact.add_argument("--path", required=True)
     artifact.add_argument("--command", default="")
@@ -1174,16 +1960,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="hash a parent-mine source and its polished Foundation destination",
     )
     mine_import.add_argument("--packet", required=True)
-    mine_import.add_argument("--actor", required=True)
+    mine_import.add_argument("--session", required=True)
     mine_import.add_argument("--source", required=True, help="path relative to the parent coherence-lattice repository")
     mine_import.add_argument("--destination", required=True, help="path relative to Foundation")
+    mine_import.add_argument("--source-snapshot", help="Foundation-relative byte snapshot required for dirty/untracked sources")
     mine_import.add_argument("--claim", default="")
     mine_import.add_argument("--transformation", required=True, help="what was checked, changed, or re-tiered")
     mine_import.set_defaults(func=cmd_import)
 
     referee = sub.add_parser("record-referee", help="record a FATAL/PASS referee report as an immutable event")
     referee.add_argument("--packet", required=True)
-    referee.add_argument("--actor", required=True)
+    referee.add_argument("--session", required=True)
+    referee.add_argument("--review-kind", required=True, choices=["prereg", "design", "built_rig", "artifact", "software"])
     referee.add_argument("--verdict", required=True, choices=["FATAL", "PASS-WITH-PUNCHES", "PASS"])
     referee.add_argument("--report", required=True)
     referee.add_argument("--summary", required=True)
@@ -1194,7 +1982,7 @@ def build_parser() -> argparse.ArgumentParser:
     transition = sub.add_parser("transition", help="perform a policy-checked packet stage transition")
     transition.add_argument("--packet", required=True)
     transition.add_argument("--to", required=True)
-    transition.add_argument("--actor", required=True)
+    transition.add_argument("--session", required=True)
     transition.add_argument("--reason", required=True)
     transition.add_argument("--next-action")
     transition.set_defaults(func=cmd_transition)

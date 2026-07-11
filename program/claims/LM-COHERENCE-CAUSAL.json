@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-COHERENCE-CAUSAL",
+  "title": "Causal coherence advantage",
+  "lane": "living_mind",
+  "statement": "Task utility is mediated by oscillator coherence itself: selectively disrupting coherence while preserving capacity, spectrum, time constants and optimization budget causes a preregistered loss that generic matched dynamical systems do not explain.",
+  "scope": "Living-Mind tasks and controlled oscillator interventions; not a universal assertion that every coherent state is intelligent.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "Interventional coherence variable on a matched oscillator substrate, separated from coupling strength, generic recurrence, capacity, critical slowing and readout quality.",
+  "assumptions": [
+    "A coherence intervention can be matched on nuisance dynamics",
+    "Utility and mediation rulers are fixed before the intervention",
+    "Treatment and all nulls receive symmetric selection budgets"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "state", "path": "STATE.md", "status": "present"}
+  ],
+  "strongest_falsifier": "A spectrum/time-constant/capacity-matched coherence-disrupted oscillator, generic EBM, reservoir or SSM matches the structured oscillator on held-out utility.",
+  "next_obligation": "Add the five-arm causal-null slate to one informative organ task and test whether coherence mediates utility rather than merely correlating with it."
+}

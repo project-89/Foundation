@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-NEGENTROPY-ACCOUNTING",
+  "title": "Open-system negative-entropy accounting",
+  "lane": "physics",
+  "statement": "Any sustained increase of internal order or predictive organization is paid for by explicit work, heat and entropy export in the driven open system; phase coherence, thermodynamic entropy, Shannon entropy, algorithmic complexity and predictive information remain separately measured objects.",
+  "scope": "Thermodynamic accounting for driven Living-Mind substrates; not an assertion that local ordering violates the second law or that every entropy surrogate is interchangeable.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A specified open-system boundary with work reservoirs, heat bath, internal state distribution and information observables, not metaphorical 'negative entropy'.",
+  "assumptions": [
+    "The system boundary and bath are explicit",
+    "All drive, sensing, programming and readout energy is counted",
+    "Information measures are not substituted for thermodynamic entropy"
+  ],
+  "depends_on": [],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "state", "path": "STATE.md", "status": "present"}
+  ],
+  "strongest_falsifier": "The claimed order increase disappears under a correct boundary accounting, or the proposed entropy proxy changes while physical entropy production does not.",
+  "next_obligation": "Specify one driven oscillator experiment with first-law work/heat bookkeeping, entropy-production bounds, and separately reported coherence and predictive information."
+}

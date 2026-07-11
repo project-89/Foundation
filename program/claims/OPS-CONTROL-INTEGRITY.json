@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "OPS-CONTROL-INTEGRITY",
+  "title": "Fail-closed cooperative research coordination",
+  "lane": "operations",
+  "statement": "Within its declared cooperative local threat model, the Foundation control plane rejects unassigned or conflicting roles, path-alias and shared-worktree lease collisions, cross-worktree handoffs, unleased lifecycle mutations, nonexistent reviewed commits, tampered events and frozen artifacts, and parent self-import.",
+  "scope": "Repository-local cooperative coordination backed by git, filesystem locks and content hashes; not authentication against a malicious user with direct filesystem access and not an automatic network wakeup service.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "The `foundationctl` CLI, committed policy/schemas, volatile git-common-dir bus, content-addressed events and installed CI workflow at one reviewed commit.",
+  "assumptions": [
+    "Providers invoke the CLI rather than bypassing it by direct edits",
+    "The local filesystem and git object database are available",
+    "A fresh software referee actively tests bypasses"
+  ],
+  "depends_on": [],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "implementation", "path": "foundationctl", "status": "present"},
+    {"kind": "test", "path": "tests/test_foundationctl_integration.py", "status": "present"},
+    {"kind": "referee", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"}
+  ],
+  "strongest_falsifier": "A temporary-repository exploit mutates durable state, forges a stage/evidence edge, overlaps an aliased lease, or silently drops a corrupted bus record while all committed checks pass.",
+  "next_obligation": "Re-referee the repaired exact commit; only then promote the packet and keep the threat-model boundary explicit."
+}

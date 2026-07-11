@@ -22,6 +22,8 @@
   ],
   "properties": {
     "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+    "title": {"type": "string", "minLength": 1},
+    "lane": {"type": "string", "minLength": 1},
     "claim_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
     "stage": {
       "enum": [
@@ -43,12 +45,48 @@
     },
     "priority": {"enum": ["P0", "P1", "P2", "P3"]},
     "work_kind": {"enum": ["empirical", "formal", "operations", "synthesis"]},
+    "objective": {"type": "string", "minLength": 1},
     "success_criteria": {"type": "array", "items": {"type": "string"}, "minItems": 1},
     "prerequisites": {"type": "array", "items": {"type": "string"}},
-    "roles": {"type": "object"},
+    "roles": {"type": "object", "additionalProperties": {"type": "string"}},
     "write_scope": {"type": "array", "items": {"type": "string"}},
-    "artifacts": {"type": "array", "items": {"type": "object"}},
-    "history": {"type": "array", "items": {"type": "object"}},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path", "status"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "repo": {"enum": ["foundation", "parent", "external"]},
+          "status": {"enum": ["expected", "present", "frozen", "verified", "superseded"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer"},
+          "commit": {"type": "string"},
+          "receipt_event_id": {"type": "string"},
+          "legacy_import": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["stage", "at", "actor", "reason"],
+        "properties": {
+          "stage": {"type": "string"},
+          "at": {"type": "string", "format": "date-time"},
+          "actor": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "event_id": {"type": "string"},
+          "legacy_import": {"type": "boolean"},
+          "initial": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
     "next_action": {"type": "string", "minLength": 1}
   },
   "additionalProperties": true

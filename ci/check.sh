@@ -50,7 +50,7 @@ lake env lean --run Tools/GenViews.lean
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 ./foundationctl check --strict
 ./foundationctl render --check
-"$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl.py'
+"$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
 
 echo "== Gate 7: generated/ is a pure function of the build + program records =="
 git diff --exit-code generated/registry.yaml generated/program_status.md generated/program_graph.json \
@@ -64,6 +64,7 @@ echo "== Gate 4: numeric/empirical certs (standalone; no engine dependency) =="
 "$CERT_PYTHON" certs/bessel_ratios/bessel_ratios_cert.py
 "$CERT_PYTHON" certs/lt03_decalibration/decalibration_cert.py
 "$CERT_PYTHON" certs/annealed_extinction/annealed_extinction_cert.py
+"$CERT_PYTHON" certs/binding_verdict/verdict_record_cert.py
 # Edge-arc measured layer (EMPIRICAL, cert-enforced). The instrument cert re-runs the frozen G2
 # bidirectional calibration battery (~10s, well under the ~60s budget); heavy Edge-Law runs stay
 # OUT (langevin_estimator 187s remains unwired — t5 heavy-run policy precedent).

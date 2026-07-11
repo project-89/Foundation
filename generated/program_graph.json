@@ -1,7 +1,199 @@
 {
   "architecture": {
-    "id": "LM-ARCH-V2",
+    "capability_paths": [
+      {
+        "id": "PATH-MINIMAL-ADAPTIVE",
+        "name": "Minimal adaptive learner",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "TEMPORAL"
+        ],
+        "purpose": "Grounded input, local update, informative output and active delayed task."
+      },
+      {
+        "id": "PATH-CONTINUAL-LANGUAGE",
+        "name": "Continual native language",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "WIRE",
+          "N2",
+          "TEMPORAL",
+          "HOMEOSTAT",
+          "LANGUAGE"
+        ],
+        "purpose": "Semantic composition, predictive capability, output, retention and continual control."
+      },
+      {
+        "id": "PATH-AUTONOMOUS-MIND",
+        "name": "Autonomous living mind",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "WIRE",
+          "N2",
+          "TEMPORAL",
+          "ARCHIVE",
+          "HOMEOSTAT",
+          "THOUGHT",
+          "AGENCY"
+        ],
+        "purpose": "Grounded world loop, useful thought, archive, homeostasis and agency."
+      },
+      {
+        "id": "PATH-PI-PRODUCT",
+        "name": "Raspberry Pi product path",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "WIRE",
+          "N2",
+          "TEMPORAL",
+          "HOMEOSTAT",
+          "LANGUAGE",
+          "PI"
+        ],
+        "purpose": "Validated continual language plus measured deployment."
+      },
+      {
+        "id": "PATH-ANALOG",
+        "name": "Analog substrate path",
+        "nodes": [
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "MOUTH",
+          "ANALOG"
+        ],
+        "purpose": "Transfer the validated reciprocal settle, input and readout to hardware."
+      }
+    ],
+    "coverage_frontier": [
+      {
+        "blocks": [
+          "EAR",
+          "MOUTH",
+          "TEMPORAL",
+          "LANGUAGE"
+        ],
+        "claim_id": "LM-EP-LOCAL-LEARNING",
+        "class": "missing_mechanism",
+        "criticality": "minimal_learner",
+        "id": "GAP-LEARNING-RUNTIME"
+      },
+      {
+        "blocks": [
+          "LANGUAGE",
+          "AGENCY"
+        ],
+        "claim_id": null,
+        "class": "integration_contract",
+        "criticality": "continual_language",
+        "id": "GAP-STABILITY-PLASTICITY"
+      },
+      {
+        "blocks": [
+          "AGENCY"
+        ],
+        "claim_id": "LM-WORLD-ACTION-LOOP",
+        "class": "missing_mechanism",
+        "criticality": "autonomous_mind",
+        "id": "GAP-GROUNDED-WORLD-ACTION-LOOP"
+      },
+      {
+        "blocks": [
+          "TEMPORAL",
+          "AGENCY"
+        ],
+        "claim_id": null,
+        "class": "missing_mechanism",
+        "criticality": "autonomous_mind",
+        "id": "GAP-VALUE-MODULATOR"
+      },
+      {
+        "blocks": [
+          "THOUGHT",
+          "LANGUAGE"
+        ],
+        "claim_id": "LM-RETENTION-CRITICAL",
+        "class": "missing_mechanism",
+        "criticality": "continual_language",
+        "id": "GAP-WORKING-CONTEXT"
+      },
+      {
+        "blocks": [],
+        "claim_id": null,
+        "class": "missing_mechanism",
+        "criticality": "thesis",
+        "id": "GAP-AMPLITUDE-DRIVEN-BODY"
+      },
+      {
+        "blocks": [],
+        "claim_id": "LM-COHERENCE-CAUSAL",
+        "class": "crosscutting_claim",
+        "criticality": "thesis",
+        "id": "GAP-COHERENCE-CAUSAL-ADVANTAGE"
+      },
+      {
+        "blocks": [],
+        "claim_id": "PHY-NEGENTROPY-ACCOUNTING",
+        "class": "crosscutting_claim",
+        "criticality": "thesis",
+        "id": "GAP-THERMODYNAMIC-ACCOUNTING"
+      },
+      {
+        "blocks": [
+          "ANALOG"
+        ],
+        "claim_id": "FND-SCALE-SUBSTRATE-INVARIANCE",
+        "class": "crosscutting_claim",
+        "criticality": "thesis",
+        "id": "GAP-SCALE-SUBSTRATE-TRANSFER"
+      },
+      {
+        "blocks": [
+          "PI",
+          "ANALOG"
+        ],
+        "claim_id": "LM-RESOURCE-ADVANTAGE",
+        "class": "crosscutting_claim",
+        "criticality": "deployment",
+        "id": "GAP-RESOURCE-SCALING"
+      }
+    ],
+    "id": "LM-ARCH-V3",
     "organs": [
+      {
+        "claim_id": "LM-WORLD-ACTION-LOOP",
+        "depends_on": [],
+        "id": "WORLD",
+        "state": "frontier-explicit-boundary"
+      },
       {
         "claim_id": "LM-BODY-RECIPROCAL",
         "depends_on": [],
@@ -9,9 +201,18 @@
         "state": "formal-core-closed_behavior-mixed"
       },
       {
-        "claim_id": "LM-EAR-SEMANTIC",
+        "claim_id": "LM-EP-LOCAL-LEARNING",
         "depends_on": [
           "BODY"
+        ],
+        "id": "LEARNING",
+        "state": "exact-gibbs-theorem_runtime-open"
+      },
+      {
+        "claim_id": "LM-EAR-SEMANTIC",
+        "depends_on": [
+          "BODY",
+          "LEARNING"
         ],
         "id": "EAR",
         "state": "formal-trainability-closed_semantics-open"
@@ -45,7 +246,8 @@
       {
         "claim_id": "LM-MOUTH-LEARNED",
         "depends_on": [
-          "BODY"
+          "BODY",
+          "LEARNING"
         ],
         "id": "MOUTH",
         "state": "formal-trainability-closed_behavior-void"
@@ -62,18 +264,20 @@
       {
         "claim_id": "LM-N2-STEERING",
         "depends_on": [
+          "BODY",
           "BINDING",
           "SEPARATION",
-          "MOUTH",
-          "WIRE"
+          "WIRE",
+          "EAR",
+          "MOUTH"
         ],
         "id": "N2",
-        "state": "vehicle-blocked"
+        "state": "v2.4-void_v3-design-blocked"
       },
       {
         "claim_id": "LM-TEMPORAL-CREDIT",
         "depends_on": [
-          "BODY",
+          "LEARNING",
           "RETENTION"
         ],
         "id": "TEMPORAL",
@@ -102,10 +306,12 @@
       {
         "claim_id": "LM-THOUGHT-CONTINUOUS",
         "depends_on": [
+          "BINDING",
           "N2",
           "RETENTION",
           "MOUTH",
-          "TEMPORAL"
+          "TEMPORAL",
+          "ARCHIVE"
         ],
         "id": "THOUGHT",
         "state": "conjecture"
@@ -113,8 +319,10 @@
       {
         "claim_id": "LM-AGENCY-VIABILITY",
         "depends_on": [
+          "WORLD",
           "THOUGHT",
           "ARCHIVE",
+          "MOUTH",
           "HOMEOSTAT"
         ],
         "id": "AGENCY",
@@ -153,11 +361,60 @@
         "state": "roadmap"
       }
     ],
-    "version": "2.0.0-draft-machine-map"
+    "thesis_boundaries": [
+      {
+        "boundary": "Correlation or dynamical usefulness does not establish coherence as the causal advantage.",
+        "claim_id": "LM-COHERENCE-CAUSAL",
+        "id": "THESIS-COHERENCE",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Local ordering is compatible with the second law only through explicit open-system work and entropy export.",
+        "claim_id": "PHY-NEGENTROPY-ACCOUNTING",
+        "id": "THESIS-NEGENTROPY",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Finite-graph proofs and one device do not establish a scale-invariant universal law.",
+        "claim_id": "FND-SCALE-SUBSTRATE-INVARIANCE",
+        "id": "THESIS-SCALE",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Geometric resemblance is not mechanistic identity without held-out dynamics and interventions.",
+        "claim_id": "XFER-OSCILLATOR-IDENTIFICATION",
+        "id": "THESIS-TRANSFORMER",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Kernel speed and Pi feasibility do not establish cheap superintelligence.",
+        "claim_id": "LM-RESOURCE-ADVANTAGE",
+        "id": "THESIS-RESOURCE",
+        "status": "frontier"
+      },
+      {
+        "boundary": "The one-operating-point doctrine is retired; a multiphase selector must predict out of sample or it becomes unfalsifiable.",
+        "claim_id": "LM-HOMEOSTAT-MULTIPHASE",
+        "id": "THESIS-MULTIPHASE",
+        "status": "frontier"
+      }
+    ],
+    "version": "3.0.0-referee-repair"
   },
   "claims": [
     {
       "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "FND-SCALE-SUBSTRATE-INVARIANCE",
+      "lane": "foundation",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-WORLD-ACTION-LOOP",
         "LM-THOUGHT-CONTINUOUS",
         "LM-ARCHIVE-REPLAY",
         "LM-MOUTH-LEARNED",
@@ -206,6 +463,16 @@
       ],
       "priority": "P0",
       "status": "proven"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-COHERENCE-CAUSAL",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
     },
     {
       "depends_on": [
@@ -329,6 +596,16 @@
     },
     {
       "depends_on": [
+        "LM-DEPLOY-PI"
+      ],
+      "id": "LM-RESOURCE-ADVANTAGE",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
         "LM-BODY-RECIPROCAL"
       ],
       "id": "LM-RETENTION-CRITICAL",
@@ -396,7 +673,41 @@
     },
     {
       "depends_on": [],
+      "id": "LM-WORLD-ACTION-LOOP",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "OPS-CONTROL-INTEGRITY",
+      "lane": "operations",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "PHY-NEGENTROPY-ACCOUNTING",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
       "id": "XFER-COMPRESSION-GEOMETRY",
+      "lane": "compression",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "XFER-COMPRESSION-GEOMETRY"
+      ],
+      "id": "XFER-OSCILLATOR-IDENTIFICATION",
       "lane": "compression",
       "lean_decls": [],
       "priority": "P1",
@@ -459,7 +770,42 @@
       "lane": "living_mind",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "complete",
+      "stage": "retired",
+      "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "LM-WORLD-ACTION-LOOP",
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING",
+        "LM-EAR-SEMANTIC",
+        "LM-BINDING-JOINT",
+        "LM-RETENTION-CRITICAL",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-MOUTH-LEARNED",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-N2-STEERING",
+        "LM-TEMPORAL-CREDIT",
+        "LM-ARCHIVE-REPLAY",
+        "LM-HOMEOSTAT-MULTIPHASE",
+        "LM-THOUGHT-CONTINUOUS",
+        "LM-AGENCY-VIABILITY",
+        "LM-LANGUAGE-CONTINUAL",
+        "LM-DEPLOY-PI",
+        "LM-DEPLOY-ANALOG",
+        "LM-COHERENCE-CAUSAL",
+        "PHY-NEGENTROPY-ACCOUNTING",
+        "FND-SCALE-SUBSTRATE-INVARIANCE",
+        "LM-RESOURCE-ADVANTAGE",
+        "XFER-OSCILLATOR-IDENTIFICATION"
+      ],
+      "id": "LM-ARCH-V3",
+      "lane": "living_mind",
+      "prerequisites": [
+        "OPS-CONTROL-PLANE"
+      ],
+      "priority": "P0",
+      "stage": "scout",
       "work_kind": "synthesis"
     },
     {
@@ -501,7 +847,7 @@
     },
     {
       "claim_ids": [
-        "LM-BODY-RECIPROCAL"
+        "OPS-CONTROL-INTEGRITY"
       ],
       "id": "OPS-CONTROL-PLANE",
       "lane": "operations",

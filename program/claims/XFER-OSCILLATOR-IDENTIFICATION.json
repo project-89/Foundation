@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "XFER-OSCILLATOR-IDENTIFICATION",
+  "title": "Transformer oscillator-model identification",
+  "lane": "compression",
+  "statement": "A fitted Lohe/Kuramoto-style dynamical model predicts held-out transformer layer evolution and causal intervention responses better than matched low-rank, kernel and generic state-space alternatives.",
+  "scope": "Frozen transformer activations under model identification; geometrical resemblance alone is not mechanistic identity.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "Out-of-sample dynamical and counterfactual predictor over specified layers/heads, not a post-hoc phase visualization or final-token correlation.",
+  "assumptions": [
+    "State alignment is selected only on training layers/examples",
+    "Alternative models receive matched parameter and selection budgets",
+    "Interventions are applied to the transformer, not only the fitted surrogate"
+  ],
+  "depends_on": ["XFER-COMPRESSION-GEOMETRY"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "parent-synthesis", "repo": "parent", "availability": "optional", "path": "coherence-lattice-compression/THE_GEOMETRY_OF_INTELLIGENCE_2026-07-07.md"}
+  ],
+  "strongest_falsifier": "Matched generic low-rank/kernel/SSM models equal or beat the oscillator model on held-out trajectories and interventions.",
+  "next_obligation": "Pre-register one layer-evolution and one causal-ablation prediction with matched alternative models before using transformer resonance as evidence for the substrate thesis."
+}

@@ -3,7 +3,7 @@
   "id": "OPS-CONTROL-PLANE",
   "title": "Provider-neutral Foundation research control plane",
   "lane": "operations",
-  "claim_ids": ["LM-BODY-RECIPROCAL"],
+  "claim_ids": ["OPS-CONTROL-INTEGRITY"],
   "stage": "building",
   "priority": "P0",
   "work_kind": "operations",
@@ -11,9 +11,12 @@
   "success_criteria": [
     "Claims, work packets and the Living Mind architecture validate without third-party Python dependencies",
     "Generated dashboards are deterministic and CI-enforced",
-    "Write leases prevent overlapping provider sessions across Foundation worktrees",
-    "Codex, Claude Code/Fable, Hermes and humans can exchange local messages and durable handoffs through one CLI",
-    "Artifact receipts carry cryptographic hashes"
+    "Canonical path leases and one-writer-per-worktree policy reject every reproduced collision",
+    "Every durable mutation is bound to an active assigned role/session/worktree/branch/lease",
+    "Content-addressed events and hashed frozen artifacts detect mutation and gate lifecycle transitions",
+    "Codex, Claude Code/Fable, Hermes and humans can exchange authenticated-session local messages and durable handoffs through one CLI",
+    "Parent imports carry git-root path/blob identity and reject self-import or unsnapshotted dirty sources",
+    "A standalone Foundation-root CI workflow installs and executes every proof, program, integration and certificate gate"
   ],
   "prerequisites": [],
   "roles": {
@@ -26,17 +29,20 @@
     "adjudicator": "foundation-ci-audit",
     "integrator": "codex-sol"
   },
-  "write_scope": ["foundationctl", "program", "generated/program_*", "ci/check.sh", "AGENT.md"],
+  "write_scope": ["foundationctl", "program", "generated/program_*", "ci/check.sh", ".github/workflows/foundation-ci.yml", "requirements-certs.txt", "tests/test_foundationctl*", "AGENT.md", "program/README.md", "docs/referee_transcripts/CONTROL_PLANE_*"],
   "artifacts": [
     {"kind": "cli", "path": "foundationctl", "status": "present"},
     {"kind": "policy", "path": "program/policy.json", "status": "present"},
     {"kind": "architecture", "path": "program/architecture/living_mind.json", "status": "present"},
-    {"kind": "generated-status", "path": "generated/program_status.md", "status": "expected"}
+    {"kind": "generated-status", "path": "generated/program_status.md", "status": "present"},
+    {"kind": "installed-ci", "path": ".github/workflows/foundation-ci.yml", "status": "present"},
+    {"kind": "integration-tests", "path": "tests/test_foundationctl_integration.py", "status": "present"},
+    {"kind": "first-fatal-review", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"}
   ],
   "history": [
-    {"stage": "proposed", "at": "2026-07-11T08:00:00Z", "actor": "michael", "reason": "Requested durable multi-session and cross-provider Foundation coordination."},
-    {"stage": "frozen", "at": "2026-07-11T08:01:00Z", "actor": "codex-sol", "reason": "Scoped to repository-native metadata and tooling without touching in-flight scientific artifacts."},
-    {"stage": "building", "at": "2026-07-11T08:02:00Z", "actor": "codex-sol", "reason": "Isolated worktree codex/foundation-control-plane created."}
+    {"stage": "proposed", "at": "2026-07-11T08:00:00Z", "actor": "michael", "reason": "Requested durable multi-session and cross-provider Foundation coordination.", "legacy_import": true},
+    {"stage": "frozen", "at": "2026-07-11T08:01:00Z", "actor": "codex-sol", "reason": "Scoped to repository-native metadata and tooling without touching in-flight scientific artifacts.", "legacy_import": true},
+    {"stage": "building", "at": "2026-07-11T08:02:00Z", "actor": "codex-sol", "reason": "Isolated worktree codex/foundation-control-plane created.", "legacy_import": true}
   ],
-  "next_action": "Finish CLI/tests/CI integration, render views, then give the exact branch to a fresh built-system referee."
+  "next_action": "Commit the FATAL repairs, run the full gate, then give the exact clean commit back to the same adversarial built-system referee."
 }

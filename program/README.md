@@ -32,8 +32,10 @@ its own branch/worktree:
 
 Every write lease needs one or more explicit `--path` values, and each must be a
 concrete narrowing of that packet's committed `write_scope`. Recovery overrides
-for a dirty tree, `main`, or a role assignment require a written
-`--recovery-note`; they are visible in the session record.
+for a dirty tree or `main` require a written `--recovery-note`; they are visible
+in the session record. Roles cannot be claimed while blank and cannot be
+overridden from the CLI: assign distinct actors in the packet and commit that
+decision first. Only one writer may inhabit a worktree.
 
 Claude Code/Fable, Codex, Hermes, and humans use the same CLI. By default the
 live bus lives under the Foundation repository's git common directory, so all
@@ -45,14 +47,19 @@ Send a live message:
 
 ```bash
 ./foundationctl message-send \
-  --from fable \
+  --session SESSION_ID \
   --to codex-sol \
-  --packet LM-N2-V24 \
   --subject "builder handoff" \
   --body "Smoke is green; exact commit and artifact hashes follow."
 
-./foundationctl inbox --actor codex-sol --ack
+./foundationctl inbox --session SESSION_ID --ack
+./foundationctl session-renew --session SESSION_ID --ttl-hours 8
 ```
+
+Sender identity and packet come from the live session. Malformed bus records
+fail leases closed. The bus is still a cooperative local transport, not a
+network service: a provider harness must poll `inbox` or install a wakeup adapter
+to receive messages automatically.
 
 End a session with a committed, immutable handoff record:
 
@@ -77,7 +84,7 @@ the provenance edge:
 ```bash
 ./foundationctl record-import \
   --packet FND-LEAN-MIND-BRIDGES \
-  --actor codex-sol \
+  --session SESSION_ID \
   --source research_registry/theorem_registry.yaml \
   --destination Foundation/Rung0_Substrate/ImportedClaim.lean \
   --claim LM-BODY-RECIPROCAL \
@@ -85,10 +92,12 @@ the provenance edge:
 ```
 
 This does not copy files. It hashes the parent source and polished destination,
-records the parent commit and whether that source was dirty, and writes an
-immutable artifact event. Parent paths resolve through the canonical nested
-repository, so receipts are stable even when the agent works in an external
-linked worktree.
+records repository identity, parent commit, git-root-relative path, HEAD blob,
+worktree bytes and dirty/tracked state, and writes a content-addressed artifact
+event. A dirty or untracked source is refused unless `--source-snapshot` points
+to an exact archived copy inside Foundation. Foundation files cannot be
+self-imported as parent evidence. Parent paths resolve through the canonical
+nested repository, so receipts remain stable in external linked worktrees.
 
 ## Three graphs, no duplicated truth
 
@@ -118,6 +127,15 @@ gate lands `void`. Neither is silently rerolled. Author/referee,
 builder/built-rig-referee, and executor/adjudicator must be different actors.
 Fresh context is procedural separation, not independent replication.
 
+Every durable mutation (`record-artifact`, `record-import`, `record-referee`,
+`transition`, and `handoff`) is session-bound. The command verifies the active
+session's packet, assigned role, worktree, branch and lease. Stage changes are
+content-addressed transition events; freeze requires a prereg/design PASS,
+ready-to-fire requires a built-rig/software PASS, execution requires the
+executor on a clean worktree, and terminal outcomes require adjudicator
+evidence. Pre-control-plane history is explicitly marked `legacy_import` and is
+accepted only before the committed event-sourcing cutover.
+
 ## Clean experiment layout
 
 New campaigns should use one directory per packet:
@@ -146,6 +164,11 @@ and both-way token. `./foundationctl record-artifact` adds a SHA-256 receipt.
 program graph validation, deterministic program-view checks, and standalone
 numeric/empirical certs. A prose claim does not become true by entering this
 directory; it must have a passing carrier at the rigor mode it admits.
+
+The same gate is installed at `.github/workflows/foundation-ci.yml` for a
+standalone Foundation checkout; it installs the pinned certificate runtime and
+runs both negative controls. Local full gates remain authoritative when no
+remote is configured.
 
 The check discovers a Python containing NumPy/SciPy from `FOUNDATION_PYTHON`, a
 Foundation `.venv`, the shared repository worktree's parent `.venv`, or `python3`

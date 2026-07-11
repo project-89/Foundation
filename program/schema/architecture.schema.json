@@ -4,34 +4,141 @@
   "title": "Foundation Living Mind architecture",
   "type": "object",
   "required": [
-    "schema_version",
-    "id",
-    "title",
-    "version",
-    "north_star",
-    "global_invariants",
-    "clocks",
-    "organs",
-    "interfaces",
-    "critical_path"
+    "schema_version", "id", "title", "version", "north_star", "global_invariants",
+    "clocks", "organs", "interfaces", "critical_path", "capability_paths",
+    "coverage_frontier", "exogenous_channels", "thesis_boundaries"
   ],
   "properties": {
+    "$schema": {"type": "string"},
     "schema_version": {"const": 1},
-    "id": {"type": "string"},
+    "id": {"type": "string", "pattern": "^LM-ARCH-V[0-9]+$"},
     "title": {"type": "string", "minLength": 1},
     "version": {"type": "string", "minLength": 1},
     "north_star": {"type": "string", "minLength": 1},
-    "global_invariants": {"type": "array", "items": {"type": "string"}},
-    "clocks": {"type": "array", "items": {"type": "object"}},
+    "global_invariants": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "clocks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "name", "order"],
+        "properties": {"id": {"type": "string"}, "name": {"type": "string", "minLength": 1}, "order": {"type": "integer"}},
+        "additionalProperties": false
+      }
+    },
     "organs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "name", "node_kind", "claim_id", "state", "assumptions", "depends_on",
+          "inputs", "outputs", "trainable", "frozen_or_external", "clock", "experiment_ladder"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]+$"},
+          "name": {"type": "string", "minLength": 1},
+          "node_kind": {"enum": ["boundary", "mechanism", "capability", "candidate_implementation", "composite", "deployment"]},
+          "claim_id": {"type": "string"},
+          "state": {"type": "string", "minLength": 1},
+          "assumptions": {"type": "array", "items": {"type": "string"}},
+          "depends_on": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "inputs": {"type": "array", "items": {"type": "string"}},
+          "outputs": {"type": "array", "items": {"type": "string"}},
+          "trainable": {"type": "array", "items": {"type": "string"}},
+          "frozen_or_external": {"type": "array", "items": {"type": "string"}},
+          "clock": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "experiment_ladder": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "status", "packet_id", "predicate", "nulls", "promotion_gate", "artifacts"],
+              "properties": {
+                "id": {"type": "string"},
+                "status": {"enum": ["open", "complete", "void", "referee_blocked"]},
+                "packet_id": {},
+                "predicate": {"type": "string", "minLength": 1},
+                "nulls": {"type": "array", "items": {"type": "string"}},
+                "promotion_gate": {"type": "string", "minLength": 1},
+                "artifacts": {"type": "array", "items": {"type": "string"}}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interfaces": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "claim_id", "state", "assumptions", "depends_on", "experiment_ladder"]
+        "required": ["id", "from", "to", "payload", "producer_clock", "consumer_clock", "preconditions", "integration_gate", "feedback"],
+        "properties": {
+          "id": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"},
+          "payload": {
+            "type": "object", "required": ["description", "representation", "units", "gauge"],
+            "properties": {
+              "description": {"type": "string", "minLength": 1}, "representation": {"type": "string", "minLength": 1},
+              "units": {"type": "string", "minLength": 1}, "gauge": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "producer_clock": {"type": "string"}, "consumer_clock": {"type": "string"},
+          "preconditions": {"type": "array", "items": {"type": "string"}},
+          "integration_gate": {"type": "string", "minLength": 1}, "feedback": {"type": "boolean"}
+        },
+        "additionalProperties": false
       }
     },
-    "interfaces": {"type": "array", "items": {"type": "object"}},
-    "critical_path": {"type": "array", "items": {"type": "string"}}
+    "critical_path": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "capability_paths": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "name", "purpose", "nodes"],
+        "properties": {
+          "id": {"type": "string"}, "name": {"type": "string"}, "purpose": {"type": "string"},
+          "nodes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverage_frontier": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "class", "status", "criticality", "claim_id", "blocks", "hidden_assumptions", "strongest_nulls", "next_gate", "lean_targets"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^GAP-[A-Z0-9-]+$"},
+          "class": {"enum": ["missing_mechanism", "crosscutting_claim", "integration_contract"]},
+          "status": {"const": "frontier"}, "criticality": {"enum": ["minimal_learner", "continual_language", "autonomous_mind", "thesis", "deployment"]},
+          "claim_id": {}, "blocks": {"type": "array", "items": {"type": "string"}},
+          "hidden_assumptions": {"type": "array", "items": {"type": "string"}},
+          "strongest_nulls": {"type": "array", "items": {"type": "string"}},
+          "next_gate": {"type": "string", "minLength": 1}, "lean_targets": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "exogenous_channels": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "name", "consumers", "status", "legality"],
+        "properties": {
+          "id": {"type": "string"}, "name": {"type": "string"}, "consumers": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["external", "frontier"]}, "legality": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "thesis_boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "claim_id", "status", "boundary"],
+        "properties": {
+          "id": {"type": "string"}, "claim_id": {"type": "string"},
+          "status": {"enum": ["frontier", "refuted", "retired"]}, "boundary": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }
