@@ -2,7 +2,9 @@
   "architecture": {
     "capability_paths": [
       {
+        "ablation_profile": "none",
         "id": "PATH-MINIMAL-ADAPTIVE",
+        "language_requirement": "optional",
         "name": "Minimal adaptive learner",
         "nodes": [
           "WORLD",
@@ -15,10 +17,19 @@
           "MOUTH",
           "TEMPORAL"
         ],
-        "purpose": "Grounded input, local update, informative output and active delayed task."
+        "profile_id": "PROFILE-MINIMAL-ADAPTIVE",
+        "purpose": "Grounded input, local update, informative output and active delayed task.",
+        "required_capabilities": [
+          "grounded_observation",
+          "local_parameter_update",
+          "informative_action",
+          "delayed_credit"
+        ]
       },
       {
+        "ablation_profile": "none",
         "id": "PATH-CONTINUAL-LANGUAGE",
+        "language_requirement": "required",
         "name": "Continual native language",
         "nodes": [
           "WORLD",
@@ -35,10 +46,21 @@
           "HOMEOSTAT",
           "LANGUAGE"
         ],
-        "purpose": "Semantic composition, predictive capability, output, retention and continual control."
+        "profile_id": "PROFILE-CONTINUAL-LANGUAGE",
+        "purpose": "Semantic composition, predictive capability, output, retention and continual control.",
+        "required_capabilities": [
+          "semantic_generalization",
+          "binding",
+          "retention",
+          "prediction",
+          "continual_learning",
+          "language_use"
+        ]
       },
       {
+        "ablation_profile": "ABLATION-LANGUAGE-REMOVABLE",
         "id": "PATH-AUTONOMOUS-MIND",
+        "language_requirement": "removable",
         "name": "Autonomous living mind",
         "nodes": [
           "WORLD",
@@ -57,10 +79,20 @@
           "THOUGHT",
           "AGENCY"
         ],
-        "purpose": "Grounded world loop, useful thought, archive, homeostasis and agency."
+        "profile_id": "PROFILE-AUTONOMOUS-NONLINGUISTIC",
+        "purpose": "Grounded world loop, useful thought, archive, homeostasis and agency.",
+        "required_capabilities": [
+          "grounded_world_loop",
+          "internal_state_evolution",
+          "archive_replay",
+          "agency",
+          "nonlinguistic_action"
+        ]
       },
       {
+        "ablation_profile": "none",
         "id": "PATH-PI-PRODUCT",
+        "language_requirement": "required",
         "name": "Raspberry Pi product path",
         "nodes": [
           "WORLD",
@@ -78,10 +110,18 @@
           "LANGUAGE",
           "PI"
         ],
-        "purpose": "Validated continual language plus measured deployment."
+        "profile_id": "PROFILE-PI-PRODUCT",
+        "purpose": "Validated continual language plus measured deployment.",
+        "required_capabilities": [
+          "continual_language",
+          "measured_resource_trace",
+          "grounded_world_loop"
+        ]
       },
       {
+        "ablation_profile": "none",
         "id": "PATH-ANALOG",
+        "language_requirement": "excluded",
         "name": "Analog substrate path",
         "nodes": [
           "BODY",
@@ -90,7 +130,13 @@
           "MOUTH",
           "ANALOG"
         ],
-        "purpose": "Transfer the validated reciprocal settle, input and readout to hardware."
+        "profile_id": "PROFILE-ANALOG",
+        "purpose": "Transfer the validated reciprocal settle, input and readout to hardware.",
+        "required_capabilities": [
+          "settle_parity",
+          "local_update_parity",
+          "transduction_accounting"
+        ]
       }
     ],
     "coverage_frontier": [
@@ -287,7 +333,9 @@
         "claim_id": "LM-ARCHIVE-REPLAY",
         "depends_on": [
           "EAR",
-          "SEPARATION"
+          "SEPARATION",
+          "LEARNING",
+          "TEMPORAL"
         ],
         "id": "ARCHIVE",
         "state": "parent-implementation_foundation-efficacy-open"
@@ -311,7 +359,8 @@
           "RETENTION",
           "MOUTH",
           "TEMPORAL",
-          "ARCHIVE"
+          "ARCHIVE",
+          "HOMEOSTAT"
         ],
         "id": "THOUGHT",
         "state": "conjecture"
@@ -399,7 +448,7 @@
         "status": "frontier"
       }
     ],
-    "version": "3.0.0-referee-repair"
+    "version": "3.1.0-scout-port-contracts"
   },
   "claims": [
     {
@@ -730,7 +779,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 2,
+  "event_count": 4,
   "packets": [
     {
       "claim_ids": [
