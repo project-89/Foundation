@@ -1,0 +1,26 @@
+{
+  "actor": "codex-n2-theory-author",
+  "at": "2026-07-11T19:35:57.502224Z",
+  "branch": "codex/n2-replication-formal",
+  "commit": "7088f86fe65905fa0a964fbda55a886fae8b4b62",
+  "content_sha256": "15de41bd4cd5b038b96bb9eb2c3a9f2404c2b8012cba4d5c26841f0e91e2f7c8",
+  "id": "20260711T193557Z-LM-N2-C9-THEORY-handoff-15de41bd4cd5",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Regenerate and commit the registry under its now-explicit lease, record an ordinary source artifact receipt, render and run strict gates, then hand off at scout."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T191934Z-codex-n2-theory-author-8e2c2e2d",
+    "status": "complete",
+    "summary": "Formalized the source-faithful B_BAND=3 C9 endpoint: 64 replicated strict products, 4 diagonal, 60 off-diagonal; exact L=10 partition 100=3+27+70; conditional background-kernel and Hessian non-injectivity theorems; added the continuation NO-GO design gate and updated the N2 claim/packet without authorizing compute.",
+    "validation": [
+      "lake build Foundation.Rung0_Substrate.CycleWinding Foundation: PASS 8541 jobs; lake exe gen_views: PASS 186 nodes, no sorry, rung-clean (registry regeneration pending recovery lease); foundationctl check passed with generated registry before lease repair"
+    ]
+  },
+  "schema_version": 1
+}
