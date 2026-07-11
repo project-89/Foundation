@@ -222,6 +222,137 @@ class ProgramValidationTests(unittest.TestCase):
         event["payload"]["decision"] = "fire"
         self.assertNotEqual(CTL.event_content_sha256(event), digest)
 
+    def test_historical_review_selection_excludes_future_commits(self):
+        spec = {"kind": "referee", "review_kind": ["prereg"]}
+        old_pass = {
+            "id": "review-old",
+            "kind": "referee",
+            "packet": "PACKET",
+            "actor": "referee",
+            "at": "2026-07-11T10:00:00Z",
+            "payload": {"role": "referee", "review_kind": "prereg", "verdict": "PASS"},
+        }
+        transition = {
+            "id": "transition-old",
+            "kind": "transition",
+            "packet": "PACKET",
+            "actor": "referee",
+            "at": "2026-07-11T10:01:00Z",
+            "payload": {},
+        }
+        # It lies about its clock, but its Git introduction is later than the
+        # transition. Timestamp-only selection would retroactively pick it.
+        future_fatal = {
+            "id": "review-future",
+            "kind": "referee",
+            "packet": "PACKET",
+            "actor": "referee",
+            "at": "2000-01-01T00:00:00Z",
+            "payload": {"role": "referee", "review_kind": "prereg", "verdict": "FATAL"},
+        }
+        intros = {
+            "review-old": "c1",
+            "transition-old": "c2",
+            "review-future": "c3",
+        }
+        ancestors = {("c1", "c1"), ("c2", "c2"), ("c3", "c3"), ("c1", "c2"),
+                     ("c1", "c3"), ("c2", "c3")}
+        with (
+            mock.patch.object(CTL, "event_intro_commit", side_effect=lambda event: intros[event["id"]]),
+            mock.patch.object(CTL, "commit_is_ancestor", side_effect=lambda left, right: (left, right) in ancestors),
+        ):
+            selected = CTL.matching_transition_evidence(
+                {"old": old_pass, "future": future_fatal},
+                "PACKET", "referee", "referee", spec,
+                historical_transition=transition,
+            )
+            self.assertIs(selected, old_pass)
+            error = CTL.historical_evidence_availability_error(future_fatal, transition)
+            self.assertIn("is not an ancestor", error or "")
+
+    def test_future_review_cannot_justify_an_earlier_transition(self):
+        base_errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(base_errors, [])
+        packet = context["packets"]["LM-SEMANTIC-EAR-MOUTH"]
+        transition_id = packet["history"][1]["event_id"]
+        transition = copy.deepcopy(context["events"][transition_id])
+        future_reviews = [
+            event
+            for event in context["events"].values()
+            if event.get("packet") == packet["id"]
+            and event.get("kind") == "referee"
+            and CTL.historical_evidence_availability_error(event, transition) is not None
+        ]
+        self.assertTrue(future_reviews)
+        transition["payload"]["evidence_event_id"] = future_reviews[-1]["id"]
+        errors, _, _ = CTL.validate_program(
+            strict=True,
+            event_overrides={transition_id: transition},
+        )
+        self.assertTrue(
+            any("review is not causally available to transition" in error for error in errors),
+            errors,
+        )
+
+    def test_later_causal_fatal_dominates_even_when_backdated(self):
+        spec = {"kind": "referee", "review_kind": ["prereg"]}
+        old_pass = {
+            "id": "review-pass",
+            "kind": "referee",
+            "packet": "PACKET",
+            "actor": "referee",
+            "at": "2099-01-01T00:00:00Z",
+            "payload": {"role": "referee", "review_kind": "prereg", "verdict": "PASS"},
+        }
+        later_fatal = {
+            "id": "review-fatal",
+            "kind": "referee",
+            "packet": "PACKET",
+            "actor": "referee",
+            "at": "2000-01-01T00:00:00Z",
+            "payload": {"role": "referee", "review_kind": "prereg", "verdict": "FATAL"},
+        }
+        later_transition = {
+            "id": "transition-later",
+            "at": "2026-07-11T12:00:00Z",
+        }
+        intros = {"review-pass": "c1", "review-fatal": "c2", "transition-later": "c3"}
+        ancestors = {
+            ("c1", "c1"), ("c2", "c2"), ("c3", "c3"),
+            ("c1", "c2"), ("c1", "c3"), ("c2", "c3"),
+        }
+        with (
+            mock.patch.object(CTL, "event_intro_commit", side_effect=lambda event: intros[event["id"]]),
+            mock.patch.object(CTL, "commit_is_ancestor", side_effect=lambda left, right: (left, right) in ancestors),
+        ):
+            selected = CTL.matching_transition_evidence(
+                {"pass": old_pass, "fatal": later_fatal},
+                "PACKET", "referee", "referee", spec,
+                historical_transition=later_transition,
+            )
+            self.assertIs(selected, later_fatal)
+
+    def test_same_commit_review_order_is_deterministic_and_bounded(self):
+        transition = {
+            "id": "review-m",
+            "at": "2026-07-11T12:00:00Z",
+        }
+        before = {"id": "review-a", "at": transition["at"]}
+        latest_before = {"id": "review-l", "at": transition["at"]}
+        after = {"id": "review-z", "at": transition["at"]}
+        with (
+            mock.patch.object(CTL, "event_intro_commit", return_value="same-commit"),
+            mock.patch.object(CTL, "commit_is_ancestor", return_value=True),
+        ):
+            self.assertIs(
+                CTL.latest_causally_available_event([before, after, latest_before], transition),
+                latest_before,
+            )
+            self.assertIn(
+                "orders after transition",
+                CTL.historical_evidence_availability_error(after, transition) or "",
+            )
+
     def test_integrator_may_import_only_exact_preexisting_same_packet_event(self):
         path = CTL.EVENTS_DIR / "20260711T100726Z-LM-N2-C9-THEORY-handoff-0beab7692d84.json"
         self.assertTrue(path.is_file())
