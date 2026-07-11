@@ -1,0 +1,6 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "high-chord or NEB presented as lower barrier",
+  "operations": [{"op": "set", "path": "/roots/0/isolation/method", "value": "neb-high-chord-v1"}],
+  "expect_error": "sampled path/NEB/high-chord evidence is not a lower-barrier proof"
+}
