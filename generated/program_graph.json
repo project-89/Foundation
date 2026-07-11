@@ -730,7 +730,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 1,
+  "event_count": 2,
   "packets": [
     {
       "claim_ids": [
@@ -802,7 +802,12 @@
       "id": "LM-ARCH-V3",
       "lane": "living_mind",
       "prerequisites": [
-        "OPS-CONTROL-PLANE"
+        {
+          "acceptable_stages": [
+            "complete"
+          ],
+          "packet": "OPS-CONTROL-PLANE"
+        }
       ],
       "priority": "P0",
       "stage": "scout",
@@ -826,7 +831,12 @@
       "id": "LM-N2-V3-CYCLE",
       "lane": "living_mind",
       "prerequisites": [
-        "LM-N2-V24"
+        {
+          "acceptable_stages": [
+            "void"
+          ],
+          "packet": "LM-N2-V24"
+        }
       ],
       "priority": "P0",
       "stage": "referee_blocked",

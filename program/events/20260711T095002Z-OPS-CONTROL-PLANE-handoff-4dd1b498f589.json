@@ -1,0 +1,45 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T09:50:02.996977Z",
+  "branch": "codex/foundation-control-plane",
+  "commit": "22fed8b61aec289b23b93537590e3c2832a87d77",
+  "content_sha256": "4dd1b498f589eb2759500db9ec1483df657efbcb4213a4d7b95716ed4d5e7bd3",
+  "id": "20260711T095002Z-OPS-CONTROL-PLANE-handoff-4dd1b498f589",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M AGENT.md",
+      " M foundationctl",
+      " M generated/program_graph.json",
+      " M generated/program_status.md",
+      " M program/README.md",
+      " M program/packets/FND-LEAN-MIND-BRIDGES.json",
+      " M program/packets/LM-ARCH-V2.json",
+      " M program/packets/LM-ARCH-V3.json",
+      " M program/packets/LM-N2-V24.json",
+      " M program/packets/LM-N2-V3-CYCLE.json",
+      " M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      " M program/packets/OPS-CONTROL-PLANE.json",
+      " M program/packets/XFER-TEACHER-SCOUT.json",
+      " M program/policy.json",
+      " M program/schema/packet.schema.json",
+      " M tests/test_foundationctl.py",
+      " M tests/test_foundationctl_integration.py",
+      "?? docs/referee_transcripts/CONTROL_PLANE_REREFEREE_2026-07-11.md"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit the repair candidate, run the full Lean/certificate gate on the clean exact commit, then fresh adversarial re-referee."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T094615Z-codex-sol-e813bc5c",
+    "status": "complete",
+    "summary": "Second-round control-plane FATAL repaired: latest-review dominance, exact candidate/artifact binding, diff-based lease enforcement, exact legacy allowlist, typed prerequisites, stage artifact gates, append-only events, transition rollback, numeric cert execution checks, scout visibility, and seven reproduced bypass fixtures.",
+    "validation": [
+      "./foundationctl check --strict; ./foundationctl render --check; 16 unit/integration tests"
+    ]
+  },
+  "schema_version": 1
+}

@@ -47,7 +47,23 @@
     "work_kind": {"enum": ["empirical", "formal", "operations", "synthesis"]},
     "objective": {"type": "string", "minLength": 1},
     "success_criteria": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-    "prerequisites": {"type": "array", "items": {"type": "string"}},
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["packet", "acceptable_stages"],
+        "properties": {
+          "packet": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+          "acceptable_stages": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "roles": {"type": "object", "additionalProperties": {"type": "string"}},
     "write_scope": {"type": "array", "items": {"type": "string"}},
     "artifacts": {

@@ -37,12 +37,13 @@
     {"kind": "generated-status", "path": "generated/program_status.md", "status": "present"},
     {"kind": "installed-ci", "path": ".github/workflows/foundation-ci.yml", "status": "present"},
     {"kind": "integration-tests", "path": "tests/test_foundationctl_integration.py", "status": "present"},
-    {"kind": "first-fatal-review", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "first-fatal-review", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "second-fatal-review", "path": "docs/referee_transcripts/CONTROL_PLANE_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "proposed", "at": "2026-07-11T08:00:00Z", "actor": "michael", "reason": "Requested durable multi-session and cross-provider Foundation coordination.", "legacy_import": true},
     {"stage": "frozen", "at": "2026-07-11T08:01:00Z", "actor": "codex-sol", "reason": "Scoped to repository-native metadata and tooling without touching in-flight scientific artifacts.", "legacy_import": true},
     {"stage": "building", "at": "2026-07-11T08:02:00Z", "actor": "codex-sol", "reason": "Isolated worktree codex/foundation-control-plane created.", "legacy_import": true}
   ],
-  "next_action": "Commit the FATAL repairs, run the full gate, then give the exact clean commit back to the same adversarial built-system referee."
+  "next_action": "Commit the second-round FATAL repairs, run the full gate, then give the exact clean commit and every new regression fixture back to the same adversarial built-system referee."
 }

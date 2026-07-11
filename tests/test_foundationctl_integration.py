@@ -20,6 +20,194 @@ def run(cwd: Path, *args: str, expect: int | None = None) -> subprocess.Complete
 
 
 class ControlPlaneIntegrationTests(unittest.TestCase):
+    def clone_fixture(self, parent: Path, name: str) -> Path:
+        repo = parent / name
+        run(parent, "git", "clone", "--shared", str(ROOT), str(repo), expect=0)
+        shutil.copytree(
+            ROOT,
+            repo,
+            dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns(".git", ".lake", "__pycache__", "*.pyc"),
+        )
+        for cloned in sorted(repo.rglob("*"), reverse=True):
+            relative = cloned.relative_to(repo)
+            if ".git" in relative.parts or ".lake" in relative.parts:
+                continue
+            if cloned.is_file() and not (ROOT / relative).exists():
+                cloned.unlink()
+        run(repo, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
+        run(repo, "git", "config", "user.name", "Foundation Test", expect=0)
+        run(repo, "git", "add", "-A", expect=0)
+        run(repo, "git", "commit", "--allow-empty", "-m", "second-round fixture", expect=0)
+        run(repo, "git", "branch", "-M", f"codex/{name}", expect=0)
+        run(repo, "./foundationctl", "check", "--strict", expect=0)
+        return repo
+
+    def test_second_round_bypasses_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+
+            latest = self.clone_fixture(tmp, "latest-fatal")
+            start = run(
+                latest,
+                "./foundationctl", "session-start",
+                "--actor", "fresh-control-plane-referee", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "built_rig_referee",
+                "--mode", "write",
+                "--path", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                "--path", "program/packets/OPS-CONTROL-PLANE.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            for verdict in ("PASS", "FATAL"):
+                run(
+                    latest,
+                    "./foundationctl", "record-referee",
+                    "--packet", "OPS-CONTROL-PLANE", "--session", sid,
+                    "--review-kind", "software", "--verdict", verdict,
+                    "--report", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                    "--summary", verdict.lower(),
+                    expect=0,
+                )
+            blocked = run(
+                latest,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
+                "--session", sid, "--reason", "older PASS must not win",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("latest applicable review is FATAL", blocked.stderr)
+
+            stale = self.clone_fixture(tmp, "stale-review")
+            start = run(
+                stale,
+                "./foundationctl", "session-start",
+                "--actor", "fresh-control-plane-referee", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "built_rig_referee",
+                "--mode", "write", "--path", "foundationctl",
+                "--path", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                "--path", "program/packets/OPS-CONTROL-PLANE.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            run(
+                stale,
+                "./foundationctl", "record-referee",
+                "--packet", "OPS-CONTROL-PLANE", "--session", sid,
+                "--review-kind", "software", "--verdict", "PASS",
+                "--report", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                "--summary", "pass before candidate change",
+                expect=0,
+            )
+            ctl = stale / "foundationctl"
+            ctl.write_text(ctl.read_text(encoding="utf-8") + "\n# reviewed-tree mutation\n", encoding="utf-8")
+            run(stale, "git", "add", "foundationctl", expect=0)
+            run(stale, "git", "commit", "-m", "change reviewed candidate", expect=0)
+            blocked = run(
+                stale,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
+                "--session", sid, "--reason", "stale review must not promote",
+            )
+            self.assertNotEqual(blocked.returncode, 0)
+            self.assertIn("review is stale", blocked.stderr)
+
+            lease = self.clone_fixture(tmp, "lease-diff")
+            start = run(
+                lease,
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "builder",
+                "--mode", "write", "--path", "program",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            ctl = lease / "foundationctl"
+            ctl.write_text(ctl.read_text(encoding="utf-8") + "\n# out-of-lease mutation\n", encoding="utf-8")
+            run(lease, "git", "add", "foundationctl", expect=0)
+            run(lease, "git", "commit", "-m", "out of lease", expect=0)
+            blocked = run(
+                lease,
+                "./foundationctl", "handoff", "--session", sid,
+                "--status", "complete", "--summary", "must reject",
+            )
+            self.assertNotEqual(blocked.returncode, 0)
+            self.assertIn("outside its lease", blocked.stderr)
+
+            legacy = self.clone_fixture(tmp, "legacy-backdate")
+            source = json.loads(
+                (legacy / "program/packets/XFER-TEACHER-SCOUT.json").read_text(encoding="utf-8")
+            )
+            source["id"] = "XFER-BACKDATED-BYPASS"
+            source["history"] = [{
+                "stage": "scout",
+                "at": "2000-01-01T00:00:00Z",
+                "actor": "intruder",
+                "reason": "backdated post-cutover insertion",
+                "legacy_import": True,
+            }]
+            target = legacy / "program/packets/XFER-BACKDATED-BYPASS.json"
+            target.write_text(json.dumps(source, indent=2) + "\n", encoding="utf-8")
+            run(legacy, "git", "add", str(target.relative_to(legacy)), expect=0)
+            run(legacy, "git", "commit", "-m", "backdated packet", expect=0)
+            blocked = run(legacy, "./foundationctl", "check", "--strict")
+            self.assertEqual(blocked.returncode, 1)
+            self.assertIn("not in the exact legacy allowlist", blocked.stdout)
+
+            freeze = self.clone_fixture(tmp, "artifact-freeze")
+            packet_path = freeze / "program/packets/FND-LEAN-MIND-BRIDGES.json"
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            packet["roles"]["referee"] = "fixture-referee"
+            packet["artifacts"] = []
+            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+            run(freeze, "git", "add", str(packet_path.relative_to(freeze)), expect=0)
+            run(freeze, "git", "commit", "-m", "freeze fixture", expect=0)
+            start = run(
+                freeze,
+                "./foundationctl", "session-start",
+                "--actor", "fixture-referee", "--provider", "other",
+                "--packet", "FND-LEAN-MIND-BRIDGES", "--role", "referee",
+                "--mode", "write", "--path", "Foundation/Meta.lean",
+                "--path", "program/packets/FND-LEAN-MIND-BRIDGES.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            run(
+                freeze,
+                "./foundationctl", "record-referee",
+                "--packet", "FND-LEAN-MIND-BRIDGES", "--session", sid,
+                "--review-kind", "design", "--verdict", "PASS",
+                "--report", "Foundation/Meta.lean", "--summary", "artifact-free pass",
+                expect=0,
+            )
+            blocked = run(
+                freeze,
+                "./foundationctl", "transition",
+                "--packet", "FND-LEAN-MIND-BRIDGES", "--to", "frozen",
+                "--session", sid, "--reason", "must have frozen artifact",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("requires at least 1 matching hashed artifact", blocked.stderr)
+
+            deleted = self.clone_fixture(tmp, "event-deletion")
+            event = next((deleted / "program/events").glob("*.json"))
+            event.unlink()
+            run(deleted, "git", "add", "-A", expect=0)
+            run(deleted, "git", "commit", "-m", "delete durable event", expect=0)
+            blocked = run(deleted, "./foundationctl", "check", "--strict")
+            self.assertEqual(blocked.returncode, 1)
+            self.assertIn("append-only event ledger is missing", blocked.stdout)
+
+            prereq = self.clone_fixture(tmp, "typed-prerequisite")
+            blocked = run(
+                prereq,
+                "./foundationctl", "transition",
+                "--packet", "LM-N2-V3-CYCLE", "--to", "proposed",
+                "--session", "not-used", "--reason", "dependency is still building",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("blocked by typed prerequisites", blocked.stderr)
+
     def test_adversarial_session_lifecycle_freeze_and_import_guards(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             tmp = Path(tmp_text)
@@ -107,6 +295,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "--actor", "actor-c", "--provider", "other",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--role", "referee",
                 "--mode", "write", "--path", "Foundation/Meta.lean",
+                "--path", "program/packets/FND-LEAN-MIND-BRIDGES.json",
                 expect=0,
             )
             fnd_referee_session = fnd_referee_start.stdout.splitlines()[0]

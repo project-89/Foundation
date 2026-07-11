@@ -20,6 +20,7 @@ import json
 import os
 import posixpath
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -56,7 +57,7 @@ def utc_now() -> dt.datetime:
 
 
 def iso_now() -> str:
-    return utc_now().replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return utc_now().isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 
 def parse_time(value: str) -> dt.datetime:
@@ -216,6 +217,104 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def record_sha256(value: Any) -> str:
+    """Hash one JSON value with the repository's canonical serialization."""
+    return hashlib.sha256(stable_json(value).encode("utf-8")).hexdigest()
+
+
+def enforcement_applies(at: str, commit: str, policy: dict[str, Any]) -> bool:
+    """Bind cutovers to both event time and the immutable introducing commit."""
+    cutover = parse_time(policy["enforcement_cutover"])
+    try:
+        reported = parse_time(at)
+    except (TypeError, ValueError):
+        return True
+    committed = commit_time(commit) if commit_exists(commit) else utc_now()
+    return reported >= cutover or committed >= cutover
+
+
+def packet_intro_commit(path_text: str) -> str | None:
+    commits = run_git(
+        "log", "--diff-filter=A", "--format=%H", "--", path_text, check=False
+    ).splitlines()
+    return commits[-1] if commits else None
+
+
+def prerequisite_id(requirement: Any) -> str | None:
+    return requirement.get("packet") if isinstance(requirement, dict) else None
+
+
+def prerequisites_satisfied(packet: dict[str, Any], packets: dict[str, dict[str, Any]]) -> bool:
+    for requirement in packet.get("prerequisites", []):
+        dep = prerequisite_id(requirement)
+        acceptable = requirement.get("acceptable_stages", []) if isinstance(requirement, dict) else []
+        if dep not in packets or packets[dep].get("stage") not in acceptable:
+            return False
+    return True
+
+
+def matching_packet_artifacts(packet: dict[str, Any], spec: dict[str, Any]) -> list[dict[str, Any]]:
+    statuses = set(spec.get("statuses", []))
+    kinds = set(spec.get("kinds", []))
+    return [
+        artifact
+        for artifact in packet.get("artifacts", [])
+        if isinstance(artifact, dict)
+        and (not statuses or artifact.get("status") in statuses)
+        and (not kinds or artifact.get("kind") in kinds)
+    ]
+
+
+def transition_artifact_errors(
+    packet: dict[str, Any],
+    key: str,
+    evidence: dict[str, Any] | None,
+    policy: dict[str, Any],
+) -> list[str]:
+    spec = policy.get("transition_artifact_requirements", {}).get(key)
+    if not isinstance(spec, dict):
+        return []
+    artifacts = matching_packet_artifacts(packet, spec)
+    errors: list[str] = []
+    minimum = spec.get("minimum", 0)
+    if len(artifacts) < minimum:
+        errors.append(
+            f"transition {key} requires at least {minimum} matching hashed artifact(s); found {len(artifacts)}"
+        )
+        return errors
+    receipts = []
+    for artifact in artifacts:
+        receipt = artifact.get("receipt_event_id")
+        if not isinstance(receipt, str) or not receipt:
+            errors.append(
+                f"transition {key} artifact {artifact.get('path')} lacks a receipt_event_id"
+            )
+        else:
+            receipts.append(receipt)
+    if spec.get("review_bound"):
+        reviewed = set((evidence or {}).get("payload", {}).get("artifact_receipt_ids", []))
+        missing = sorted(set(receipts) - reviewed)
+        if missing:
+            errors.append(
+                f"transition {key} review does not bind required artifact receipts {missing}"
+            )
+    return errors
+
+
+def ci_executed_certs(script: str) -> set[str]:
+    certs: set[str] = set()
+    for raw in script.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        try:
+            words = shlex.split(line)
+        except ValueError:
+            continue
+        certs.update(word for word in words if word.startswith("certs/") and word.endswith(".py"))
+    return certs
+
+
 def load_records(directory: Path) -> tuple[dict[str, dict[str, Any]], list[str]]:
     records: dict[str, dict[str, Any]] = {}
     errors: list[str] = []
@@ -339,10 +438,19 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
     unknown_evidence_keys = sorted(set(policy.get("transition_evidence", {})) - transition_keys)
     if unknown_evidence_keys:
         errors.append(f"policy evidence refers to unknown transitions {unknown_evidence_keys}")
+    unknown_artifact_keys = sorted(
+        set(policy.get("transition_artifact_requirements", {})) - transition_keys
+    )
+    if unknown_artifact_keys:
+        errors.append(f"policy artifact gates refer to unknown transitions {unknown_artifact_keys}")
+    invalid_guarded = sorted(set(policy.get("prerequisite_guarded_stages", [])) - stages)
+    if invalid_guarded:
+        errors.append(f"policy prerequisite guards use unknown stages {invalid_guarded}")
     try:
         parse_time(policy.get("event_sourcing_cutover", ""))
+        parse_time(policy.get("enforcement_cutover", ""))
     except (TypeError, ValueError):
-        errors.append("policy event_sourcing_cutover is invalid")
+        errors.append("policy event/enforcement cutover is invalid")
 
     claim_fields = (
         "id", "title", "lane", "statement", "scope", "status", "priority",
@@ -357,6 +465,7 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
     if set(claim_schema.get("properties", {}).get("priority", {}).get("enum", [])) != priorities:
         errors.append("claim.schema.json priority enum drifts from policy.json")
     ci_check_text = (ROOT / "ci" / "check.sh").read_text(encoding="utf-8")
+    executed_certs = ci_executed_certs(ci_check_text)
     claim_edges: dict[str, list[str]] = {}
     for claim_id, claim in claims.items():
         label = claim["_path"]
@@ -394,10 +503,12 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
             present, resolved = repo_path_status(cert, "foundation")
             if not present or not Path(resolved).is_file():
                 errors.append(f"{label}: missing formalization cert {cert}")
-            if cert not in ci_check_text:
+            if cert not in executed_certs:
                 errors.append(f"{label}: cert is not executed by ci/check.sh: {cert}")
-        if claim.get("status") == "empirical" and not certs:
-            errors.append(f"{label}: empirical claim requires at least one CI-executed verdict cert")
+        if claim.get("status") in {"numeric", "empirical"} and not certs:
+            errors.append(
+                f"{label}: {claim.get('status')} claim requires at least one CI-executed cert"
+            )
         for evidence in claim.get("evidence", []) if isinstance(claim.get("evidence"), list) else []:
             if not isinstance(evidence, dict) or "kind" not in evidence:
                 errors.append(f"{label}: each evidence item requires kind")
@@ -443,10 +554,25 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
             if claim_id not in claims:
                 errors.append(f"{label}: unknown claim id '{claim_id}'")
         prereqs = packet.get("prerequisites", [])
-        packet_edges[packet_id] = [dep for dep in prereqs if isinstance(dep, str)]
-        for dep in packet_edges[packet_id]:
-            if dep not in packets:
+        packet_edges[packet_id] = []
+        for index, requirement in enumerate(prereqs):
+            if not isinstance(requirement, dict):
+                errors.append(f"{label}: prerequisite[{index}] must be a typed object")
+                continue
+            dep = requirement.get("packet")
+            acceptable = requirement.get("acceptable_stages")
+            if not isinstance(dep, str) or dep not in packets:
                 errors.append(f"{label}: unknown packet prerequisite '{dep}'")
+                continue
+            packet_edges[packet_id].append(dep)
+            if (
+                not isinstance(acceptable, list)
+                or not acceptable
+                or any(stage not in stages for stage in acceptable)
+            ):
+                errors.append(
+                    f"{label}: prerequisite[{index}] acceptable_stages must be nonempty valid stages"
+                )
         roles = packet.get("roles", {})
         if not isinstance(roles, dict):
             errors.append(f"{label}: roles must be an object")
@@ -482,11 +608,32 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                 errors.append(f"{label}: history[{index}] invalid timestamp {item.get('at')}")
                 item_time = cutover
             if item.get("legacy_import") is True:
-                if item_time >= cutover:
-                    errors.append(f"{label}: history[{index}] legacy_import is after event-sourcing cutover")
+                legacy_key = f"{packet_id}:{index}"
+                expected = policy.get("legacy_allowlist", {}).get("history", {}).get(legacy_key)
+                if expected != record_sha256(item):
+                    errors.append(
+                        f"{label}: history[{index}] is not in the exact legacy allowlist"
+                    )
             elif item.get("initial") is True:
                 if index != 0 or current not in set(policy.get("initial_stages", [])):
                     errors.append(f"{label}: history[{index}] invalid initial stage")
+                event_id = item.get("event_id")
+                creation = events.get(event_id) if isinstance(event_id, str) else None
+                if creation:
+                    payload = creation.get("payload", {})
+                    if (
+                        creation.get("kind") != "decision"
+                        or creation.get("packet") != packet_id
+                        or payload.get("action") != "packet-created"
+                        or payload.get("stage") != current
+                    ):
+                        errors.append(f"{label}: history[{index}] has invalid packet-created event")
+                else:
+                    intro = packet_intro_commit(label)
+                    if intro is None or commit_time(intro) >= parse_time(policy["enforcement_cutover"]):
+                        errors.append(
+                            f"{label}: post-enforcement initial packet requires a packet-created decision event"
+                        )
             else:
                 event_id = item.get("event_id")
                 event = events.get(event_id) if isinstance(event_id, str) else None
@@ -518,9 +665,44 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                                 errors.append(f"{label}: history[{index}] wrong evidence review_kind")
                             if evidence_payload.get("verdict") not in evidence_spec.get("verdict", []):
                                 errors.append(f"{label}: history[{index}] wrong evidence verdict")
+                            if enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
+                                latest = matching_transition_evidence(
+                                    events,
+                                    packet_id,
+                                    event.get("actor", ""),
+                                    role,
+                                    evidence_spec,
+                                )
+                                if not latest or latest.get("id") != evidence_id:
+                                    errors.append(
+                                        f"{label}: history[{index}] does not use the latest applicable review"
+                                    )
+                                if evidence_payload.get("reviewed_commit") != event.get("commit"):
+                                    errors.append(
+                                        f"{label}: history[{index}] review is stale for transition candidate"
+                                    )
+                                if (
+                                    evidence_payload.get("verdict") == "PASS-WITH-PUNCHES"
+                                    and not evidence_payload.get("punch_closure_receipt_ids")
+                                ):
+                                    errors.append(
+                                        f"{label}: history[{index}] PASS-WITH-PUNCHES lacks punch closure receipts"
+                                    )
+                                for artifact_error in transition_artifact_errors(
+                                    packet, key, evidence, policy
+                                ):
+                                    errors.append(f"{label}: {artifact_error}")
+                    elif enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
+                        for artifact_error in transition_artifact_errors(packet, key, None, policy):
+                            errors.append(f"{label}: {artifact_error}")
             previous = current
         if previous and packet.get("stage") != previous:
             errors.append(f"{label}: stage '{packet.get('stage')}' != history tail '{previous}'")
+        if (
+            packet.get("stage") in set(policy.get("prerequisite_guarded_stages", []))
+            and not prerequisites_satisfied(packet, packets)
+        ):
+            errors.append(f"{label}: current stage is blocked by typed prerequisite outcomes")
         for artifact in packet.get("artifacts", []):
             if not isinstance(artifact, dict) or not {"kind", "path", "status"} <= set(artifact):
                 errors.append(f"{label}: artifact requires kind, path, status")
@@ -551,9 +733,11 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                         f"{label}: frozen/verified artifact needs receipt_event_id or explicit legacy_import"
                     )
                 if artifact.get("legacy_import") and isinstance(commit, str) and commit_exists(commit):
-                    if commit_time(commit) >= parse_time(policy["event_sourcing_cutover"]):
+                    legacy_key = f"{packet_id}:{artifact.get('path')}"
+                    expected = policy.get("legacy_allowlist", {}).get("artifacts", {}).get(legacy_key)
+                    if expected != record_sha256(artifact):
                         errors.append(
-                            f"{label}: artifact legacy_import commit is after event-sourcing cutover"
+                            f"{label}: artifact {artifact.get('path')} is not in the exact legacy allowlist"
                         )
                 receipt_id = artifact.get("receipt_event_id")
                 if receipt_id:
@@ -565,9 +749,33 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                         receipt_payload.get("path") != artifact.get("path")
                         or receipt_payload.get("sha256") != artifact.get("sha256")
                         or receipt_payload.get("bytes") != artifact.get("bytes")
+                        or (
+                            enforcement_applies(
+                                receipt.get("at", ""), receipt.get("commit", ""), policy
+                            )
+                            and receipt.get("commit") != artifact.get("commit")
+                        )
                     ):
                         errors.append(f"{label}: artifact receipt {receipt_id} does not match packet artifact")
     errors.extend(detect_cycle(packet_edges, "packet"))
+
+    actual_legacy_history = {
+        f"{packet_id}:{index}": record_sha256(item)
+        for packet_id, packet in packets.items()
+        for index, item in enumerate(packet.get("history", []))
+        if isinstance(item, dict) and item.get("legacy_import") is True
+    }
+    actual_legacy_artifacts = {
+        f"{packet_id}:{artifact.get('path')}": record_sha256(artifact)
+        for packet_id, packet in packets.items()
+        for artifact in packet.get("artifacts", [])
+        if isinstance(artifact, dict) and artifact.get("legacy_import") is True
+    }
+    allowed_legacy = policy.get("legacy_allowlist", {})
+    if actual_legacy_history != allowed_legacy.get("history", {}):
+        errors.append("policy legacy history allowlist differs from the exact committed legacy set")
+    if actual_legacy_artifacts != allowed_legacy.get("artifacts", {}):
+        errors.append("policy legacy artifact allowlist differs from the exact committed legacy set")
 
     event_kinds = {"handoff", "artifact", "transition", "referee", "decision"}
     event_schema = read_json(EVENT_SCHEMA_PATH)
@@ -604,8 +812,9 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
         payload = event.get("payload", {})
         cutover_time = parse_time(policy["event_sourcing_cutover"])
         if isinstance(payload, dict) and payload.get("legacy_import") is True:
-            if event_time >= cutover_time:
-                errors.append(f"{label}: legacy event is after event-sourcing cutover")
+            expected = policy.get("legacy_allowlist", {}).get("events", {}).get(event_id)
+            if expected != event.get("content_sha256"):
+                errors.append(f"{label}: event is not in the exact legacy allowlist")
         elif event_time >= cutover_time and not isinstance(payload.get("session"), str):
             errors.append(f"{label}: post-cutover event lacks bound session id")
         payload_role = payload.get("role") if isinstance(payload, dict) else None
@@ -620,10 +829,31 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                 errors.append(f"{label}: referee reviewed_commit does not exist: {reviewed}")
             if payload.get("role") not in {"referee", "built_rig_referee", "adjudicator", "auditor"}:
                 errors.append(f"{label}: referee event has invalid session role {payload.get('role')}")
+            if enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
+                if reviewed != event.get("commit"):
+                    errors.append(f"{label}: referee review is not bound to its exact candidate commit")
+                for field in ("artifact_receipt_ids", "punch_closure_receipt_ids"):
+                    if not isinstance(payload.get(field), list):
+                        errors.append(f"{label}: referee event lacks list field {field}")
+                    else:
+                        for receipt_id in payload[field]:
+                            receipt = events.get(receipt_id)
+                            if (
+                                not receipt
+                                or receipt.get("kind") != "artifact"
+                                or receipt.get("packet") != event.get("packet")
+                            ):
+                                errors.append(f"{label}: invalid bound artifact receipt {receipt_id}")
         if event.get("kind") in {"artifact", "referee"} and isinstance(payload, dict):
             artifact_path = payload.get("path") or payload.get("report")
             expected_hash = payload.get("sha256")
-            if artifact_path and expected_hash and not Path(artifact_path).is_absolute():
+            evidence_repo = payload.get("repo", "foundation")
+            if (
+                artifact_path
+                and expected_hash
+                and evidence_repo == "foundation"
+                and not Path(artifact_path).is_absolute()
+            ):
                 path = ROOT / artifact_path
                 if not path.is_file():
                     errors.append(f"{label}: hashed evidence is missing: {artifact_path}")
@@ -654,6 +884,59 @@ def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[s
                         snapshot = ROOT / snapshot_path
                         if not snapshot.is_file() or sha256_file(snapshot) != snapshot_hash:
                             errors.append(f"{label}: mine-import snapshot missing or hash-mismatched")
+
+    actual_legacy_events = {
+        event_id: event.get("content_sha256")
+        for event_id, event in events.items()
+        if isinstance(event.get("payload"), dict)
+        and event["payload"].get("legacy_import") is True
+    }
+    if actual_legacy_events != policy.get("legacy_allowlist", {}).get("events", {}):
+        errors.append("policy legacy event allowlist differs from the exact committed legacy set")
+
+    committed_event_paths = {
+        line.strip()
+        for line in run_git(
+            "log", "--no-renames", "--diff-filter=A", "--name-only", "--pretty=format:", "--", "program/events",
+            check=False,
+        ).splitlines()
+        if line.strip().startswith("program/events/") and line.strip().endswith(".json")
+    }
+    for tombstone_path, deletion_commit in policy.get("legacy_allowlist", {}).get(
+        "event_tombstones", {}
+    ).items():
+        deleted = set(
+            run_git(
+                "diff-tree", "--no-commit-id", "--name-only", "--diff-filter=D", "-r",
+                deletion_commit, check=False,
+            ).splitlines()
+        ) if commit_exists(deletion_commit) else set()
+        if tombstone_path not in committed_event_paths or tombstone_path not in deleted:
+            errors.append(
+                f"legacy event tombstone is not bound to its exact historical deletion: {tombstone_path}"
+            )
+    missing_committed_events = sorted(
+        path
+        for path in committed_event_paths
+        if not (ROOT / path).is_file()
+        and path not in policy.get("legacy_allowlist", {}).get("event_tombstones", {})
+    )
+    if missing_committed_events:
+        errors.append(f"append-only event ledger is missing committed events {missing_committed_events}")
+
+    history_transition_ids = {
+        item.get("event_id")
+        for packet in packets.values()
+        for item in packet.get("history", [])
+        if isinstance(item, dict) and isinstance(item.get("event_id"), str)
+    }
+    orphan_transitions = sorted(
+        event_id
+        for event_id, event in events.items()
+        if event.get("kind") == "transition" and event_id not in history_transition_ids
+    )
+    if orphan_transitions:
+        errors.append(f"transition events are not referenced by packet history {orphan_transitions}")
 
     architecture = read_json(ARCH_PATH)
     architecture_fields = (
@@ -1307,6 +1590,63 @@ def session_covers(session: dict[str, Any], path_text: str) -> bool:
     )
 
 
+def session_changed_paths(session: dict[str, Any]) -> set[str]:
+    base = session.get("base_commit", "")
+    if not commit_exists(base):
+        raise ProgramError(f"session base_commit does not exist: {base}")
+    ancestor = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", base, "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if ancestor.returncode != 0:
+        raise ProgramError(
+            f"session base_commit {base} is not an ancestor of HEAD; branch rewrite/cross-lineage mutation refused"
+        )
+    commands = [
+        ("diff", "--name-only", "--no-renames", f"{base}..HEAD"),
+        ("diff", "--name-only", "--no-renames"),
+        ("diff", "--cached", "--name-only", "--no-renames"),
+        ("ls-files", "--others", "--exclude-standard"),
+    ]
+    paths: set[str] = set()
+    for command in commands:
+        paths.update(line for line in run_git(*command).splitlines() if line)
+    return {checked_scope(path) for path in paths}
+
+
+def session_owns_event_path(session: dict[str, Any], path_text: str) -> bool:
+    if not path_text.startswith("program/events/") or not path_text.endswith(".json"):
+        return False
+    path = ROOT / path_text
+    if not path.is_file():
+        return False
+    try:
+        event = read_json(path)
+    except ProgramError:
+        return False
+    payload = event.get("payload", {}) if isinstance(event, dict) else {}
+    return (
+        event.get("packet") == session.get("packet")
+        and isinstance(payload, dict)
+        and payload.get("session") == session.get("id")
+    )
+
+
+def ensure_session_changes_covered(session: dict[str, Any]) -> None:
+    outside = sorted(
+        path
+        for path in session_changed_paths(session)
+        if not session_covers(session, path) and not session_owns_event_path(session, path)
+    )
+    if outside:
+        raise ProgramError(
+            f"session changed paths outside its lease since {session.get('base_commit')}: {outside}"
+        )
+
+
 def authorize_session(
     home: Path,
     session_id: str,
@@ -1347,6 +1687,8 @@ def authorize_session(
         raise ProgramError(
             f"session branch {session.get('branch')} does not match current branch {branch}"
         )
+    if require_write:
+        ensure_session_changes_covered(session)
     for required in required_paths:
         if not session_covers(session, required):
             raise ProgramError(
@@ -1557,7 +1899,7 @@ def cmd_artifact(args: argparse.Namespace) -> int:
             home,
             args.session,
             args.packet,
-            {"builder", "executor", "adjudicator", "integrator", "auditor"},
+            {"author", "builder", "executor", "adjudicator", "integrator", "auditor"},
             required_paths=[display] if repo == "foundation" else [],
         )
         event_path = durable_event(
@@ -1701,6 +2043,21 @@ def cmd_referee(args: argparse.Namespace) -> int:
     reviewed_commit = args.reviewed_commit or run_git("rev-parse", "HEAD")
     if not commit_exists(reviewed_commit):
         raise ProgramError(f"reviewed commit does not exist: {reviewed_commit}")
+    head = run_git("rev-parse", "HEAD")
+    if reviewed_commit != head:
+        raise ProgramError(
+            f"referee must review the exact current candidate commit {head}, not {reviewed_commit}"
+        )
+    receipt_ids = list(dict.fromkeys(args.artifact_receipt or []))
+    punch_receipts = list(dict.fromkeys(args.punch_closure_receipt or []))
+    for receipt_id in receipt_ids + punch_receipts:
+        receipt = context["events"].get(receipt_id)
+        if (
+            not receipt
+            or receipt.get("kind") != "artifact"
+            or receipt.get("packet") != args.packet
+        ):
+            raise ProgramError(f"invalid artifact receipt for referee binding: {receipt_id}")
     home = coord_home()
     with bus_lock(home):
         _, session = authorize_session(
@@ -1723,6 +2080,8 @@ def cmd_referee(args: argparse.Namespace) -> int:
                 "sha256": sha256_file(path),
                 "summary": args.summary,
                 "reviewed_commit": reviewed_commit,
+                "artifact_receipt_ids": receipt_ids,
+                "punch_closure_receipt_ids": punch_receipts,
                 "independence": args.independence,
             },
         )
@@ -1750,10 +2109,12 @@ def matching_transition_evidence(
             continue
         if payload.get("review_kind") not in spec.get("review_kind", []):
             continue
-        if payload.get("verdict") not in spec.get("verdict", []):
-            continue
         matches.append(event)
-    return max(matches, key=lambda event: event.get("at", ""), default=None)
+    return max(
+        matches,
+        key=lambda event: (event.get("at", ""), event.get("id", "")),
+        default=None,
+    )
 
 
 def cmd_transition(args: argparse.Namespace) -> int:
@@ -1773,6 +2134,21 @@ def cmd_transition(args: argparse.Namespace) -> int:
     allowed_roles = set(policy.get("transition_roles", {}).get(key, []))
     if not allowed_roles:
         raise ProgramError(f"transition {key} has no role authorization in policy.json")
+    if (
+        args.to in set(policy.get("prerequisite_guarded_stages", []))
+        and not prerequisites_satisfied(packet, context["packets"])
+    ):
+        unmet = [
+            {
+                "packet": requirement.get("packet"),
+                "actual": context["packets"].get(requirement.get("packet"), {}).get("stage"),
+                "acceptable": requirement.get("acceptable_stages", []),
+            }
+            for requirement in packet.get("prerequisites", [])
+            if context["packets"].get(requirement.get("packet"), {}).get("stage")
+            not in requirement.get("acceptable_stages", [])
+        ]
+        raise ProgramError(f"transition {key} is blocked by typed prerequisites: {unmet}")
     home = coord_home()
     with bus_lock(home):
         _, session = authorize_session(
@@ -1780,6 +2156,7 @@ def cmd_transition(args: argparse.Namespace) -> int:
             args.session,
             args.packet,
             allowed_roles,
+            required_paths=[str(path.relative_to(ROOT))],
         )
         assigned = packet.get("roles", {}).get(session["role"], "")
         if assigned != session["actor"]:
@@ -1802,6 +2179,25 @@ def cmd_transition(args: argparse.Namespace) -> int:
                 raise ProgramError(
                     f"transition {key} lacks a matching content-addressed evidence event"
                 )
+            evidence_payload = evidence.get("payload", {})
+            if evidence_payload.get("verdict") not in evidence_spec.get("verdict", []):
+                raise ProgramError(
+                    f"latest applicable review is {evidence_payload.get('verdict')}, not an accepted verdict for {key}"
+                )
+            head = run_git("rev-parse", "HEAD")
+            if evidence_payload.get("reviewed_commit") != head:
+                raise ProgramError(
+                    f"transition {key} review is stale: reviewed {evidence_payload.get('reviewed_commit')} but candidate is {head}"
+                )
+            if (
+                evidence_payload.get("verdict") == "PASS-WITH-PUNCHES"
+                and not evidence_payload.get("punch_closure_receipt_ids")
+            ):
+                raise ProgramError("PASS-WITH-PUNCHES cannot promote without punch-closure receipts")
+        artifact_errors = transition_artifact_errors(packet, key, evidence, policy)
+        if artifact_errors:
+            raise ProgramError("; ".join(artifact_errors))
+        original_packet = path.read_text(encoding="utf-8")
         event = durable_event(
             args.packet,
             session["actor"],
@@ -1829,6 +2225,13 @@ def cmd_transition(args: argparse.Namespace) -> int:
         if args.next_action:
             packet["next_action"] = args.next_action
         atomic_write(path, stable_json(packet))
+        post_errors, _, _ = validate_program(strict=True)
+        if post_errors:
+            event.unlink(missing_ok=True)
+            atomic_write(path, original_packet)
+            raise ProgramError(
+                "transition would leave an invalid program: " + " | ".join(post_errors[:8])
+            )
     print(f"{current} -> {args.to}; event={event.relative_to(ROOT)}")
     return 0
 
@@ -1841,19 +2244,24 @@ def cmd_status(args: argparse.Namespace) -> int:
         return 1
     policy = context["policy"]
     active = [p for p in context["packets"].values() if p["stage"] in set(policy["active_stages"])]
+    scouts = [p for p in context["packets"].values() if p["stage"] == "scout"]
     if args.json:
         payload = {
             "head": run_git("rev-parse", "HEAD"),
             "branch": run_git("branch", "--show-current") or "DETACHED",
             "dirty": bool(run_git("status", "--porcelain")),
             "active_packets": [clean_record(p) for p in sorted(active, key=lambda item: item["id"])],
+            "scout_packets": [clean_record(p) for p in sorted(scouts, key=lambda item: item["id"])],
             "warnings": warnings,
         }
         print(stable_json(payload), end="")
         return 0
     print(f"Foundation {run_git('rev-parse', '--short', 'HEAD')} branch={run_git('branch', '--show-current') or 'DETACHED'}")
-    print(f"claims={len(context['claims'])} packets={len(context['packets'])} active={len(active)} organs={len(context['architecture']['organs'])}")
-    for packet in sorted(active, key=lambda item: (item["priority"], item["id"])):
+    print(
+        f"claims={len(context['claims'])} packets={len(context['packets'])} "
+        f"active={len(active)} scouts={len(scouts)} organs={len(context['architecture']['organs'])}"
+    )
+    for packet in sorted(active + scouts, key=lambda item: (item["priority"], item["id"])):
         print(f"{packet['priority']} {packet['id']:24s} {packet['stage']:22s} {packet['next_action']}")
     for warning in warnings:
         print(f"WARN: {warning}")
@@ -1865,14 +2273,15 @@ def cmd_next(args: argparse.Namespace) -> int:
     if errors:
         raise ProgramError("program registry is invalid; run check")
     packets = context["packets"]
-    satisfied = set(context["policy"]["dependency_satisfied_stages"])
     candidates = []
     for packet in packets.values():
         if args.lane and packet["lane"] != args.lane:
             continue
-        if packet["stage"] not in {"proposed", "referee_blocked", "building", "built_referee_blocked", "frozen"}:
+        if packet["stage"] not in {
+            "scout", "proposed", "referee_blocked", "building", "built_referee_blocked", "frozen"
+        }:
             continue
-        if all(packets[dep]["stage"] in satisfied for dep in packet["prerequisites"]):
+        if prerequisites_satisfied(packet, packets):
             candidates.append(packet)
     for packet in sorted(candidates, key=lambda item: (item["priority"], item["id"])):
         print(f"{packet['priority']} {packet['id']} [{packet['stage']}] {packet['next_action']}")
@@ -1976,6 +2385,18 @@ def build_parser() -> argparse.ArgumentParser:
     referee.add_argument("--report", required=True)
     referee.add_argument("--summary", required=True)
     referee.add_argument("--reviewed-commit")
+    referee.add_argument(
+        "--artifact-receipt",
+        action="append",
+        default=[],
+        help="content-addressed artifact receipt reviewed by this referee (repeatable)",
+    )
+    referee.add_argument(
+        "--punch-closure-receipt",
+        action="append",
+        default=[],
+        help="artifact receipt proving every PASS-WITH-PUNCHES condition was closed (repeatable)",
+    )
     referee.add_argument("--independence", default="fresh-context procedural separation; not an independent scientific replication")
     referee.set_defaults(func=cmd_referee)
 

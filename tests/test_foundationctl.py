@@ -68,6 +68,22 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(CTL.packet_scope_allows("generated/registry.yaml", allowed))
         self.assertFalse(CTL.packet_scope_allows("experiments", allowed))
 
+    def test_ci_cert_discovery_ignores_comments(self):
+        script = """
+        # certs/fake/comment_only.py
+        \"$CERT_PYTHON\" certs/real/check.py
+        """
+        self.assertEqual(CTL.ci_executed_certs(script), {"certs/real/check.py"})
+
+    def test_typed_prerequisite_requires_exact_outcome(self):
+        packet = {
+            "prerequisites": [
+                {"packet": "UPSTREAM", "acceptable_stages": ["void"]}
+            ]
+        }
+        self.assertTrue(CTL.prerequisites_satisfied(packet, {"UPSTREAM": {"stage": "void"}}))
+        self.assertFalse(CTL.prerequisites_satisfied(packet, {"UPSTREAM": {"stage": "complete"}}))
+
     def test_parent_mine_root_is_worktree_stable(self):
         self.assertEqual(CTL.primary_worktree_root(), CTL.git_common_dir().parent)
         self.assertEqual(CTL.parent_mine_root(), CTL.primary_worktree_root().parent)

@@ -27,7 +27,7 @@
     "adjudicator": "",
     "integrator": "codex-sol"
   },
-  "write_scope": ["experiments/ep_kuramoto/n2_steering.py", "experiments/ep_kuramoto/n2_steering_*", "docs/referee_transcripts/N2_*"],
+  "write_scope": ["experiments/ep_kuramoto/n2_steering.py", "experiments/ep_kuramoto/n2_steering_*", "docs/referee_transcripts/N2_*", "program/packets/LM-N2-V24.json"],
   "artifacts": [
     {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "frozen", "sha256": "92e100005eae5d3304be352ee22d014cf00626f0116440e44900e94c3be9f999", "bytes": 42311, "commit": "6ddb7c391b51890ba12048ee6ae321568b901a9e", "legacy_import": true},
     {"kind": "pilot", "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json", "status": "verified", "sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187", "bytes": 16603, "commit": "5a8a97528b4842a2282e0d044959229067cb456e", "legacy_import": true},

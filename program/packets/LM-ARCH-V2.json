@@ -11,7 +11,7 @@
   "success_criteria": ["Every organ references one atomic claim", "Dependency graph is acyclic", "Every organ has assumptions and experiment ladder", "Global architecture invariants separate reciprocal learning from directed computation"],
   "prerequisites": [],
   "roles": {"orchestrator": "michael", "author": "codex-sol", "referee": "repository-evidence-audit", "builder": "codex-sol", "built_rig_referee": "foundationctl", "executor": "foundationctl-render", "adjudicator": "foundationctl-check", "integrator": "codex-sol"},
-  "write_scope": ["program/architecture/living_mind.json", "program/claims/LM-*"],
+  "write_scope": ["program/architecture/living_mind.json", "program/claims/LM-*", "program/packets/LM-ARCH-V2.json"],
   "artifacts": [{"kind": "architecture", "path": "program/architecture/living_mind.json", "status": "superseded"}],
   "history": [{"stage": "retired", "at": "2026-07-11T08:46:30Z", "actor": "codex-sol", "reason": "Pre-enforcement architecture referee found missing world loop, claim/organ mismatches and incomplete paths; V2 is retained only as the initial inventory and superseded by V3.", "legacy_import": true}],
   "next_action": "Use LM-ARCH-V3; never cite V2 as a complete architecture."
