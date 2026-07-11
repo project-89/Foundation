@@ -1,9 +1,9 @@
 {
   "$schema": "../schema/architecture.schema.json",
-  "schema_version": 3,
+  "schema_version": 4,
   "id": "LM-ARCH-V3",
   "title": "Living Mind Architecture V3",
-  "version": "3.5.0-scout-profile-port-closure",
+  "version": "3.5.1-scout-profile-semantic-seal",
   "north_star": "A grounded, persistent, continually learning resonant mind that uses language as a removable interface rather than as the state space of thought.",
   "global_invariants": [
     "The reciprocal energy body and directional wire are distinct objects.",
@@ -6061,7 +6061,7 @@
           "payload": {"representation": "bounded episode or replay drive with selection receipt", "units": "normalized", "gauge": "semantic reference"},
           "consumer_clock": "C3",
           "consumer_phase": "before_C3_read",
-          "source": {"kind": "profile_constant", "id": "minimal-replay-off", "description": "The replay input is hard-off for the complete profile."},
+          "source": {"kind": "profile_constant", "id": "minimal-replay-off", "owner": "PROFILE-MINIMAL-ADAPTIVE", "provenance": "declared_profile_constant_frozen_before_run", "description": "The replay input is hard-off for the complete profile."},
           "budget": {"quantity": "replay_events", "limit": "zero", "units": "events", "accounting": "No archive information enters through this binding."},
           "counts_as_autonomy_evidence": false
         },
@@ -6073,7 +6073,7 @@
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C0",
           "consumer_phase": "before_C0_read",
-          "source": {"kind": "profile_constant", "id": "minimal-ear-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "minimal-ear-allow", "owner": "PROFILE-MINIMAL-ADAPTIVE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6085,7 +6085,7 @@
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C5",
           "consumer_phase": "before_C5_read",
-          "source": {"kind": "profile_constant", "id": "minimal-mouth-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "minimal-mouth-allow", "owner": "PROFILE-MINIMAL-ADAPTIVE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6097,7 +6097,7 @@
           "payload": {"representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload", "units": "categorical", "gauge": "none"},
           "consumer_clock": "C5",
           "consumer_phase": "before_C5_read",
-          "source": {"kind": "external_controller", "id": "minimal-decision-script", "description": "A packet-frozen script selects each decision supplied to MOUTH."},
+          "source": {"kind": "external_controller", "id": "minimal-decision-script", "owner": "minimal-adaptive-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "A packet-frozen script selects each decision supplied to MOUTH."},
           "budget": {"quantity": "scripted_decisions", "limit": "packet-frozen finite trace", "units": "events", "accounting": "Every decision is external-controller information and excluded from autonomy evidence."},
           "counts_as_autonomy_evidence": false
         },
@@ -6109,7 +6109,7 @@
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C1",
           "consumer_phase": "before_C1_read",
-          "source": {"kind": "profile_constant", "id": "minimal-temporal-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "minimal-temporal-allow", "owner": "PROFILE-MINIMAL-ADAPTIVE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6121,7 +6121,7 @@
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C1",
           "consumer_phase": "before_C1_read",
-          "source": {"kind": "profile_constant", "id": "minimal-learning-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "minimal-learning-allow", "owner": "PROFILE-MINIMAL-ADAPTIVE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6133,7 +6133,7 @@
           "payload": {"representation": "candidate trajectory or counterfactual with causal trace", "units": "normalized", "gauge": "root quotient"},
           "consumer_clock": "C2",
           "consumer_phase": "before_C2_read",
-          "source": {"kind": "external_controller", "id": "minimal-write-script", "description": "A packet-frozen script declares the retention write events."},
+          "source": {"kind": "external_controller", "id": "minimal-write-script", "owner": "minimal-adaptive-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "A packet-frozen script declares the retention write events."},
           "budget": {"quantity": "scripted_write_events", "limit": "packet-frozen finite trace", "units": "events", "accounting": "All write-event information is charged to the external controller."},
           "counts_as_autonomy_evidence": false
         },
@@ -6145,7 +6145,7 @@
           "payload": {"representation": "phase, noise, and coupling schedule with validity window", "units": "parameter-specific", "gauge": "none"},
           "consumer_clock": "C4",
           "consumer_phase": "before_C4_read",
-          "source": {"kind": "profile_constant", "id": "minimal-frozen-schedule", "description": "The complete schedule is frozen before execution."},
+          "source": {"kind": "profile_constant", "id": "minimal-frozen-schedule", "owner": "PROFILE-MINIMAL-ADAPTIVE", "provenance": "declared_profile_constant_frozen_before_run", "description": "The complete schedule is frozen before execution."},
           "budget": {"quantity": "schedule_values", "limit": "one packet-frozen finite schedule", "units": "values", "accounting": "Schedule selection is external and reported separately."},
           "counts_as_autonomy_evidence": false
         },
@@ -6157,7 +6157,7 @@
           "payload": {"representation": "directed force or prescription with source and target roots", "units": "radian per unit time", "gauge": "phase covariant"},
           "consumer_clock": "C2",
           "consumer_phase": "before_C2_read",
-          "source": {"kind": "profile_constant", "id": "minimal-zero-wire", "description": "The directional force is identically zero for the complete profile."},
+          "source": {"kind": "profile_constant", "id": "minimal-zero-wire", "owner": "PROFILE-MINIMAL-ADAPTIVE", "provenance": "declared_profile_constant_frozen_before_run", "description": "The directional force is identically zero for the complete profile."},
           "budget": {"quantity": "directed_force_amplitude", "limit": "exactly zero", "units": "radian per unit time", "accounting": "No directional-wire work or information is supplied."},
           "counts_as_autonomy_evidence": false
         }
@@ -6183,7 +6183,7 @@
           "mode": "replay_off", "binding_type": "constant",
           "payload": {"representation": "bounded episode or replay drive with selection receipt", "units": "normalized", "gauge": "semantic reference"},
           "consumer_clock": "C3", "consumer_phase": "before_C3_read",
-          "source": {"kind": "profile_constant", "id": "continual-replay-off", "description": "Archive replay is hard-off because ARCHIVE is omitted."},
+          "source": {"kind": "profile_constant", "id": "continual-replay-off", "owner": "PROFILE-CONTINUAL-LANGUAGE", "provenance": "declared_profile_constant_frozen_before_run", "description": "Archive replay is hard-off because ARCHIVE is omitted."},
           "budget": {"quantity": "replay_events", "limit": "zero", "units": "events", "accounting": "No archive information enters through this binding."},
           "counts_as_autonomy_evidence": false
         },
@@ -6193,7 +6193,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C0", "consumer_phase": "before_C0_read",
-          "source": {"kind": "profile_constant", "id": "continual-ear-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "continual-ear-allow", "owner": "PROFILE-CONTINUAL-LANGUAGE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6203,7 +6203,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C5", "consumer_phase": "before_C5_read",
-          "source": {"kind": "profile_constant", "id": "continual-mouth-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "continual-mouth-allow", "owner": "PROFILE-CONTINUAL-LANGUAGE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6213,7 +6213,7 @@
           "mode": "externally_scripted_decision", "binding_type": "external_input",
           "payload": {"representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload", "units": "categorical", "gauge": "none"},
           "consumer_clock": "C5", "consumer_phase": "before_C5_read",
-          "source": {"kind": "external_controller", "id": "continual-decision-script", "description": "A packet-frozen script selects each decision supplied to MOUTH."},
+          "source": {"kind": "external_controller", "id": "continual-decision-script", "owner": "continual-language-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "A packet-frozen script selects each decision supplied to MOUTH."},
           "budget": {"quantity": "scripted_decisions", "limit": "packet-frozen finite trace", "units": "events", "accounting": "Every decision is external-controller information and excluded from autonomy evidence."},
           "counts_as_autonomy_evidence": false
         },
@@ -6223,7 +6223,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C1", "consumer_phase": "before_C1_read",
-          "source": {"kind": "profile_constant", "id": "continual-temporal-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "continual-temporal-allow", "owner": "PROFILE-CONTINUAL-LANGUAGE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6233,7 +6233,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C1", "consumer_phase": "before_C1_read",
-          "source": {"kind": "profile_constant", "id": "continual-learning-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "continual-learning-allow", "owner": "PROFILE-CONTINUAL-LANGUAGE", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6243,7 +6243,7 @@
           "mode": "externally_scripted_write_event", "binding_type": "external_input",
           "payload": {"representation": "candidate trajectory or counterfactual with causal trace", "units": "normalized", "gauge": "root quotient"},
           "consumer_clock": "C2", "consumer_phase": "before_C2_read",
-          "source": {"kind": "external_controller", "id": "continual-write-script", "description": "A packet-frozen script declares the retention write events."},
+          "source": {"kind": "external_controller", "id": "continual-write-script", "owner": "continual-language-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "A packet-frozen script declares the retention write events."},
           "budget": {"quantity": "scripted_write_events", "limit": "packet-frozen finite trace", "units": "events", "accounting": "All write-event information is charged to the external controller."},
           "counts_as_autonomy_evidence": false
         }
@@ -6284,7 +6284,7 @@
           "mode": "replay_off", "binding_type": "constant",
           "payload": {"representation": "bounded episode or replay drive with selection receipt", "units": "normalized", "gauge": "semantic reference"},
           "consumer_clock": "C3", "consumer_phase": "before_C3_read",
-          "source": {"kind": "profile_constant", "id": "pi-replay-off", "description": "Archive replay is hard-off because ARCHIVE is omitted."},
+          "source": {"kind": "profile_constant", "id": "pi-replay-off", "owner": "PROFILE-PI-PRODUCT", "provenance": "declared_profile_constant_frozen_before_run", "description": "Archive replay is hard-off because ARCHIVE is omitted."},
           "budget": {"quantity": "replay_events", "limit": "zero", "units": "events", "accounting": "No archive information enters through this binding."},
           "counts_as_autonomy_evidence": false
         },
@@ -6294,7 +6294,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C0", "consumer_phase": "before_C0_read",
-          "source": {"kind": "profile_constant", "id": "pi-ear-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "pi-ear-allow", "owner": "PROFILE-PI-PRODUCT", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6304,7 +6304,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C5", "consumer_phase": "before_C5_read",
-          "source": {"kind": "profile_constant", "id": "pi-mouth-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "pi-mouth-allow", "owner": "PROFILE-PI-PRODUCT", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6314,7 +6314,7 @@
           "mode": "externally_scripted_decision", "binding_type": "external_input",
           "payload": {"representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload", "units": "categorical", "gauge": "none"},
           "consumer_clock": "C5", "consumer_phase": "before_C5_read",
-          "source": {"kind": "external_controller", "id": "pi-decision-script", "description": "A packet-frozen script selects each measured decision supplied to MOUTH."},
+          "source": {"kind": "external_controller", "id": "pi-decision-script", "owner": "pi-product-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "A packet-frozen script selects each measured decision supplied to MOUTH."},
           "budget": {"quantity": "scripted_decisions", "limit": "packet-frozen finite trace", "units": "events", "accounting": "Every decision is external-controller information and excluded from autonomy evidence."},
           "counts_as_autonomy_evidence": false
         },
@@ -6324,7 +6324,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C1", "consumer_phase": "before_C1_read",
-          "source": {"kind": "profile_constant", "id": "pi-temporal-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "pi-temporal-allow", "owner": "PROFILE-PI-PRODUCT", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6334,7 +6334,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C1", "consumer_phase": "before_C1_read",
-          "source": {"kind": "profile_constant", "id": "pi-learning-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "pi-learning-allow", "owner": "PROFILE-PI-PRODUCT", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6344,7 +6344,7 @@
           "mode": "externally_scripted_write_event", "binding_type": "external_input",
           "payload": {"representation": "candidate trajectory or counterfactual with causal trace", "units": "normalized", "gauge": "root quotient"},
           "consumer_clock": "C2", "consumer_phase": "before_C2_read",
-          "source": {"kind": "external_controller", "id": "pi-write-script", "description": "A packet-frozen script declares retention write events during the measured workload."},
+          "source": {"kind": "external_controller", "id": "pi-write-script", "owner": "pi-product-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "A packet-frozen script declares retention write events during the measured workload."},
           "budget": {"quantity": "scripted_write_events", "limit": "packet-frozen finite trace", "units": "events", "accounting": "All write-event information is charged to the external controller."},
           "counts_as_autonomy_evidence": false
         }
@@ -6370,7 +6370,7 @@
           "mode": "externally_scripted_world_observation", "binding_type": "external_input",
           "payload": {"representation": "timestamped observation frame with sensor provenance", "units": "environment-defined", "gauge": "none"},
           "consumer_clock": "C5", "consumer_phase": "before_C5_read",
-          "source": {"kind": "external_controller", "id": "analog-observation-script", "description": "The bench controller supplies a packet-frozen observation trace because WORLD is omitted."},
+          "source": {"kind": "external_controller", "id": "analog-observation-script", "owner": "analog-bench-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "The bench controller supplies a packet-frozen observation trace because WORLD is omitted."},
           "budget": {"quantity": "scripted_observations", "limit": "packet-frozen finite trace", "units": "frames", "accounting": "All observation information is charged to the external bench controller."},
           "counts_as_autonomy_evidence": false
         },
@@ -6380,7 +6380,7 @@
           "mode": "replay_off", "binding_type": "constant",
           "payload": {"representation": "bounded episode or replay drive with selection receipt", "units": "normalized", "gauge": "semantic reference"},
           "consumer_clock": "C3", "consumer_phase": "before_C3_read",
-          "source": {"kind": "profile_constant", "id": "analog-replay-off", "description": "Archive replay is hard-off because ARCHIVE is omitted."},
+          "source": {"kind": "profile_constant", "id": "analog-replay-off", "owner": "PROFILE-ANALOG", "provenance": "declared_profile_constant_frozen_before_run", "description": "Archive replay is hard-off because ARCHIVE is omitted."},
           "budget": {"quantity": "replay_events", "limit": "zero", "units": "events", "accounting": "No archive information enters through this binding."},
           "counts_as_autonomy_evidence": false
         },
@@ -6390,7 +6390,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C0", "consumer_phase": "before_C0_read",
-          "source": {"kind": "profile_constant", "id": "analog-ear-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "analog-ear-allow", "owner": "PROFILE-ANALOG", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6400,7 +6400,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C5", "consumer_phase": "before_C5_read",
-          "source": {"kind": "profile_constant", "id": "analog-mouth-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "analog-mouth-allow", "owner": "PROFILE-ANALOG", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6410,7 +6410,7 @@
           "mode": "externally_scripted_decision", "binding_type": "external_input",
           "payload": {"representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload", "units": "categorical", "gauge": "none"},
           "consumer_clock": "C5", "consumer_phase": "before_C5_read",
-          "source": {"kind": "external_controller", "id": "analog-decision-script", "description": "The bench controller supplies a packet-frozen decision trace for readout parity."},
+          "source": {"kind": "external_controller", "id": "analog-decision-script", "owner": "analog-bench-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "The bench controller supplies a packet-frozen decision trace for readout parity."},
           "budget": {"quantity": "scripted_decisions", "limit": "packet-frozen finite trace", "units": "events", "accounting": "Every decision is external-controller information and excluded from autonomy evidence."},
           "counts_as_autonomy_evidence": false
         },
@@ -6420,7 +6420,7 @@
           "mode": "externally_scripted_temporal_signal", "binding_type": "external_input",
           "payload": {"representation": "credit-weighted update signal with delay receipt", "units": "normalized", "gauge": "parameter-specific"},
           "consumer_clock": "C1", "consumer_phase": "before_C1_read",
-          "source": {"kind": "external_controller", "id": "analog-temporal-script", "description": "The bench controller supplies a packet-frozen temporal-credit trace because TEMPORAL is omitted."},
+          "source": {"kind": "external_controller", "id": "analog-temporal-script", "owner": "analog-bench-frozen-controller", "provenance": "declared_external_controller_channel_frozen_before_run", "description": "The bench controller supplies a packet-frozen temporal-credit trace because TEMPORAL is omitted."},
           "budget": {"quantity": "scripted_temporal_signals", "limit": "packet-frozen finite trace", "units": "events", "accounting": "All temporal-credit information is charged to the external bench controller."},
           "counts_as_autonomy_evidence": false
         },
@@ -6430,7 +6430,7 @@
           "mode": "allow_agency_gate", "binding_type": "constant",
           "payload": {"representation": "typed allow/deny gate with reason and timestamp", "units": "boolean", "gauge": "none"},
           "consumer_clock": "C1", "consumer_phase": "before_C1_read",
-          "source": {"kind": "profile_constant", "id": "analog-learning-allow", "description": "A frozen ALLOW value replaces the omitted agency gate."},
+          "source": {"kind": "profile_constant", "id": "analog-learning-allow", "owner": "PROFILE-ANALOG", "provenance": "declared_profile_constant_frozen_before_run", "description": "A frozen ALLOW value replaces the omitted agency gate."},
           "budget": {"quantity": "gate_values", "limit": "one frozen ALLOW value per profile", "units": "values", "accounting": "The constant gate is reported as external control."},
           "counts_as_autonomy_evidence": false
         },
@@ -6440,7 +6440,7 @@
           "mode": "frozen_schedule", "binding_type": "constant",
           "payload": {"representation": "phase, noise, and coupling schedule with validity window", "units": "parameter-specific", "gauge": "none"},
           "consumer_clock": "C4", "consumer_phase": "before_C4_read",
-          "source": {"kind": "profile_constant", "id": "analog-frozen-schedule", "description": "The complete bench schedule is frozen before execution."},
+          "source": {"kind": "profile_constant", "id": "analog-frozen-schedule", "owner": "PROFILE-ANALOG", "provenance": "declared_profile_constant_frozen_before_run", "description": "The complete bench schedule is frozen before execution."},
           "budget": {"quantity": "schedule_values", "limit": "one packet-frozen finite schedule", "units": "values", "accounting": "Schedule selection is external and reported separately."},
           "counts_as_autonomy_evidence": false
         },
@@ -6450,7 +6450,7 @@
           "mode": "zero_wire", "binding_type": "constant",
           "payload": {"representation": "directed force or prescription with source and target roots", "units": "radian per unit time", "gauge": "phase covariant"},
           "consumer_clock": "C2", "consumer_phase": "before_C2_read",
-          "source": {"kind": "profile_constant", "id": "analog-zero-wire", "description": "The directional force is identically zero for the complete bench profile."},
+          "source": {"kind": "profile_constant", "id": "analog-zero-wire", "owner": "PROFILE-ANALOG", "provenance": "declared_profile_constant_frozen_before_run", "description": "The directional force is identically zero for the complete bench profile."},
           "budget": {"quantity": "directed_force_amplitude", "limit": "exactly zero", "units": "radian per unit time", "accounting": "No directional-wire work or information is supplied."},
           "counts_as_autonomy_evidence": false
         }

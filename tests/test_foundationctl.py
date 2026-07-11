@@ -473,7 +473,7 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(errors, [])
         architecture = context["architecture"]
         self.assertEqual(architecture["id"], "LM-ARCH-V3")
-        self.assertEqual(architecture["schema_version"], 3)
+        self.assertEqual(architecture["schema_version"], 4)
         self.assertEqual(architecture["map_status"], "synthesis_only")
         self.assertIn("WORLD", {organ["id"] for organ in architecture["organs"]})
         self.assertGreaterEqual(len(architecture["interfaces"]), 70)
@@ -514,6 +514,23 @@ class ProgramValidationTests(unittest.TestCase):
         )
         self.assertIn("externally_scripted_grounded_loop", pi_path["required_capabilities"])
         self.assertNotIn("grounded_world_loop", pi_path["required_capabilities"])
+        input_ports = {
+            (organ["id"], port["id"]): port
+            for organ in architecture["organs"]
+            for port in organ["input_ports"]
+        }
+        canonical_bindings = CTL.canonical_capability_binding_contracts(input_ports)
+        for profile in architecture["capability_profiles"]:
+            self.assertEqual(
+                {binding["id"]: binding for binding in profile["bindings"]},
+                canonical_bindings[profile["id"]],
+            )
+        self.assertEqual(
+            CTL.record_sha256(
+                CTL.normalized_capability_profile_registry(architecture["capability_profiles"])
+            ),
+            CTL.REQUIRED_CAPABILITY_PROFILE_REGISTRY_SHA256,
+        )
 
     def test_semantic_composite_rungs_close_independently_with_exact_receipts(self):
         errors, _, context = CTL.validate_program(strict=True)
@@ -950,6 +967,138 @@ class ProgramValidationTests(unittest.TestCase):
             "omitted organ producer smuggled through profile binding",
             smuggle_omitted_organ_as_profile_source,
             "an omitted organ cannot be smuggled in as a profile producer",
+        )
+
+        def capability_binding(architecture, profile_id, binding_id):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == profile_id
+            )
+            return next(item for item in profile["bindings"] if item["id"] == binding_id)
+
+        def decision_source_impersonates_agency(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-MOUTH-DECISION"
+            )
+            binding["source"]["id"] = "AGENCY.decision"
+
+        rejected(
+            "allowed external-controller tag hides AGENCY source identity",
+            decision_source_impersonates_agency,
+            "canonical full semantic contract drift",
+        )
+
+        def replay_constant_impersonates_archive(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-EAR-REPLAY-OFF"
+            )
+            binding["source"]["id"] = "ARCHIVE.replay_drive"
+
+        rejected(
+            "allowed constant tag hides ARCHIVE source identity",
+            replay_constant_impersonates_archive,
+            "canonical full semantic contract drift",
+        )
+
+        def source_description_claims_omitted_organ(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-EAR-REPLAY-OFF"
+            )
+            binding["source"]["description"] = "Directly copied from omitted ARCHIVE.replay_drive."
+
+        rejected(
+            "source prose claims omitted organ under allowed tag",
+            source_description_claims_omitted_organ,
+            "canonical full semantic contract drift",
+        )
+
+        def budget_quantity_becomes_oracle(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-MOUTH-DECISION"
+            )
+            binding["budget"]["quantity"] = "unbounded_oracle_bits"
+
+        rejected(
+            "budget quantity becomes oracle",
+            budget_quantity_becomes_oracle,
+            "exact finite budget contract drift",
+        )
+
+        def budget_units_become_oracle(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-MOUTH-DECISION"
+            )
+            binding["budget"]["units"] = "oracle answers per action"
+
+        rejected(
+            "budget units become oracle",
+            budget_units_become_oracle,
+            "exact finite budget contract drift",
+        )
+
+        def budget_accounting_disclaimed(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-MOUTH-DECISION"
+            )
+            binding["budget"]["accounting"] = "not actually accounted"
+
+        rejected(
+            "budget accounting is disclaimed",
+            budget_accounting_disclaimed,
+            "exact finite budget contract drift",
+        )
+
+        def rename_reviewed_binding(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-MOUTH-DECISION"
+            )
+            binding["id"] = "BIND-MINIMAL-MOUTH-DECISION-RENAMED"
+
+        rejected(
+            "reviewed binding identity renamed",
+            rename_reviewed_binding,
+            "exact canonical binding IDs drift",
+        )
+
+        def select_alternate_legal_decision_clock(architecture):
+            binding = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-MOUTH-DECISION"
+            )
+            binding["consumer_clock"] = "C2"
+            binding["consumer_phase"] = "before_C2_read"
+
+        rejected(
+            "alternate target-legal decision clock changes execution phase",
+            select_alternate_legal_decision_clock,
+            "canonical full semantic contract drift",
+        )
+
+        def swap_cross_profile_sources(architecture):
+            minimal = capability_binding(
+                architecture, "PROFILE-MINIMAL-ADAPTIVE", "BIND-MINIMAL-MOUTH-DECISION"
+            )
+            continual = capability_binding(
+                architecture, "PROFILE-CONTINUAL-LANGUAGE", "BIND-CONTINUAL-MOUTH-DECISION"
+            )
+            minimal["source"], continual["source"] = continual["source"], minimal["source"]
+
+        rejected(
+            "cross-binding source swap",
+            swap_cross_profile_sources,
+            "canonical full semantic contract drift",
+        )
+
+        def drift_profile_registry_outside_binding_table(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            profile["controller"]["description"] = "Unreviewed controller semantics."
+
+        rejected(
+            "order-normalized profile registry drift",
+            drift_profile_registry_outside_binding_table,
+            "capability profile registry differs from the reviewed semantic contract",
         )
 
         def profile_binding_unknown_port(architecture):
