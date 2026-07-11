@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "LM-ARCH-V3",
   "title": "Living Mind Architecture V3",
-  "version": "3.3.0-scout-closed-contracts",
+  "version": "3.4.0-scout-preregistered-closure",
   "north_star": "A grounded, persistent, continually learning resonant mind that uses language as a removable interface rather than as the state space of thought.",
   "global_invariants": [
     "The reciprocal energy body and directional wire are distinct objects.",
@@ -1311,7 +1311,7 @@
         {
           "id": "agency_decision",
           "description": "selected operation and world-action content",
-          "representation": "typed Listen/Think/Replay/Learn/Speak/Act decision",
+          "representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload",
           "units": "categorical",
           "gauge": "none",
           "clocks": [
@@ -3011,7 +3011,7 @@
         {
           "id": "decision",
           "description": "auditable selected operation",
-          "representation": "typed Listen/Think/Replay/Learn/Speak/Act decision",
+          "representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload",
           "units": "categorical",
           "gauge": "none",
           "clocks": [
@@ -3329,7 +3329,7 @@
           ],
           "required": true,
           "arbitration": "single_producer",
-          "ablation_class": "nonlanguage"
+          "ablation_class": "language"
         }
       ],
       "output_ports": [
@@ -5851,7 +5851,7 @@
       "to": "MOUTH",
       "to_port": "agency_decision",
       "payload": {
-        "representation": "typed Listen/Think/Replay/Learn/Speak/Act decision",
+        "representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload",
         "units": "categorical",
         "gauge": "none"
       },
@@ -6321,8 +6321,8 @@
           "all undeclared phases"
         ],
         "information_radius": "declared per target and frozen before execution",
-        "autonomous_claim_compatible": false,
-        "rule": "Allowed for supervised ear experiments only; removed from autonomous and language-removal verdicts."
+        "rule": "Allowed for supervised ear experiments only; removed from autonomous and language-removal verdicts.",
+        "counts_as_autonomy_evidence": false
       }
     },
     {
@@ -6382,8 +6382,8 @@
           "all undeclared phases"
         ],
         "information_radius": "declared per target and frozen before execution",
-        "autonomous_claim_compatible": false,
-        "rule": "Allowed only in the declared C1 nudged phase; hard-off during free and deployment reads."
+        "rule": "Allowed only in the declared C1 nudged phase; hard-off during free and deployment reads.",
+        "counts_as_autonomy_evidence": false
       }
     },
     {
@@ -6475,8 +6475,8 @@
           "all undeclared phases"
         ],
         "information_radius": "declared per target and frozen before execution",
-        "autonomous_claim_compatible": false,
-        "rule": "No spontaneous-goal inference; source authority and target information radius are frozen."
+        "rule": "No spontaneous-goal inference; source authority and target information radius are frozen.",
+        "counts_as_autonomy_evidence": false
       }
     },
     {
@@ -6569,8 +6569,8 @@
           "all undeclared phases"
         ],
         "information_radius": "declared per target and frozen before execution",
-        "autonomous_claim_compatible": false,
-        "rule": "World provenance, sign, delay, and permitted global information radius must be frozen."
+        "rule": "World provenance, sign, delay, and permitted global information radius must be frozen.",
+        "counts_as_autonomy_evidence": false
       }
     },
     {
@@ -6663,8 +6663,8 @@
           "all undeclared phases"
         ],
         "information_radius": "declared per target and frozen before execution",
-        "autonomous_claim_compatible": false,
-        "rule": "No persistent motion or ordering may be described as free; bath/noise law and meter calibration are part of the object."
+        "rule": "No persistent motion or ordering may be described as free; bath/noise law and meter calibration are part of the object.",
+        "counts_as_autonomy_evidence": false
       }
     },
     {
@@ -6724,8 +6724,8 @@
           "all undeclared phases"
         ],
         "information_radius": "declared per target and frozen before execution",
-        "autonomous_claim_compatible": false,
-        "rule": "Writer, selection policy, and budget are explicit; bootstrap data cannot count as autonomous memory formation."
+        "rule": "Writer, selection policy, and budget are explicit; bootstrap data cannot count as autonomous memory formation.",
+        "counts_as_autonomy_evidence": false
       }
     }
   ],
@@ -6777,7 +6777,8 @@
       ],
       "disabled_ports": [
         "EAR.teacher_geometry",
-        "MOUTH.language_render"
+        "MOUTH.language_render",
+        "LEARNING.task_nudge"
       ],
       "disabled_exogenous": [
         "EX-TEACHER",
@@ -6812,7 +6813,7 @@
       "WIRE",
       "LANGUAGE"
     ],
-    "arbitration": "AGENCY selects one operation; MOUTH validates and renders it; IF-MOUTH-WORLD is the only interface allowed to write WORLD.action.",
+    "arbitration": "AGENCY selects exactly one tagged decision; Act carries action_id plus typed action payload; MOUTH checks the matching gate and renders only that selected payload through IF-MOUTH-WORLD.",
     "decision_interface": "IF-AGENCY-MOUTH-DECISION"
   },
   "claim_coverage": {

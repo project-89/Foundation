@@ -470,7 +470,7 @@ class ProgramValidationTests(unittest.TestCase):
         rejected("reversed parameter bounds", reverse_parameter_bounds, "bounds are not ordered")
 
         def bless_exogenous_autonomy(architecture):
-            architecture["exogenous_channels"][0]["legality"]["autonomous_claim_compatible"] = True
+            architecture["exogenous_channels"][0]["legality"]["counts_as_autonomy_evidence"] = True
 
         rejected(
             "exogenous channel counts as autonomous evidence",
@@ -585,6 +585,24 @@ class ProgramValidationTests(unittest.TestCase):
             "zero-tick after-commit same-clock route",
             zero_tick_same_clock,
             "same_epoch after-commit delivery requires min_ticks >= 1",
+        )
+
+        def orphan_autonomous_task_nudge(architecture):
+            architecture["ablation_profiles"][0]["disabled_ports"].remove("LEARNING.task_nudge")
+
+        rejected(
+            "autonomous ablation orphans task nudge",
+            orphan_autonomous_task_nudge,
+            "required live input LEARNING.task_nudge is orphaned",
+        )
+
+        def rewrite_open_rung_predicate(architecture):
+            architecture["organs"][0]["experiment_ladder"][0]["predicate"] = "x"
+
+        rejected(
+            "unreviewed ladder contract rewrite",
+            rewrite_open_rung_predicate,
+            "experiment ladder differs from the reviewed preregistered contract",
         )
 
     def test_clean_parent_import_records_git_root_path_and_blob(self):

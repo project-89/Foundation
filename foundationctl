@@ -126,7 +126,9 @@ REQUIRED_ARCH_GAP_CONTRACTS = {
 }
 REQUIRED_LANGUAGE_ABLATION = {
     "disabled_nodes": {"LANGUAGE"},
-    "disabled_ports": {"EAR.teacher_geometry", "MOUTH.language_render"},
+    "disabled_ports": {
+        "EAR.teacher_geometry", "LEARNING.task_nudge", "MOUTH.language_render",
+    },
     "disabled_exogenous": {"EX-TEACHER", "EX-NUDGE", "EX-ARCHIVE-DATA"},
     "allowed_exogenous": {"EX-GOAL", "EX-OUTCOME", "EX-WORK"},
     "preserved_path": "PATH-AUTONOMOUS-MIND",
@@ -144,10 +146,15 @@ REQUIRED_ACTUATION_ROUTE = {
     "world_interface": "IF-MOUTH-WORLD",
     "world_input_port": "action",
 }
-REQUIRED_ARCH_PORT_REGISTRY_SHA256 = "30bf46155fb2d93c621ab202747272c85189a62ab18004c10029df66f2ff97ea"
-REQUIRED_ARCH_INTERFACE_REGISTRY_SHA256 = "f0ea2b6d8db1917cc21a1910d6c78547fc2116ff39daa0fa7beae9ea9efe58d9"
+REQUIRED_ARCH_PORT_REGISTRY_SHA256 = "6e74c35ee9ed23ab939216a8df95a9b078573397d75d0c2c33cd6dfff1106e59"
+REQUIRED_ARCH_INTERFACE_REGISTRY_SHA256 = "9efed176e5c217adab9f09c5cc780b98dd3ae090a4fbbd0f49afe2e0b0c85ba6"
 REQUIRED_ARCH_GAP_REGISTRY_SHA256 = "9e8988ebfa5b9bfb37db2b0f7a7542e43eea8e55944f78d99dd7f99db17c528c"
-REQUIRED_ARCH_EXOGENOUS_REGISTRY_SHA256 = "7a1e7acf7bb65b483a302d5edecdec33d92988073ee21899d98cdc8ce1ca945c"
+REQUIRED_ARCH_EXOGENOUS_REGISTRY_SHA256 = "d8a7df060a420f91f3b14a38e6ef53ff1c860d188a309a98a193d223acf939c2"
+# Empty by design: every current rung is open. A future terminal rung requires a
+# code-reviewed contract binding its exact packet, work kind, predicate, claim
+# evidence, verification command, and (for Lean) declarations/source.
+REQUIRED_LADDER_CLOSURE_CONTRACTS: dict[str, dict[str, Any]] = {}
+REQUIRED_ARCH_LADDER_REGISTRY_SHA256 = "da44b8edd3aae55a05572dda5f117c8eb6e0e64eb18443b82894c8c2caef86b1"
 REQUIRED_ARCH_PATH_NODES = {
     "PATH-MINIMAL-ADAPTIVE": {
         "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
@@ -1020,7 +1027,7 @@ def architecture_validation_errors(
                 f"{observed_contract} != {expected_contract}"
             )
         legality = channel.get("legality", {})
-        if not isinstance(legality, dict) or legality.get("autonomous_claim_compatible") is not False:
+        if not isinstance(legality, dict) or legality.get("counts_as_autonomy_evidence") is not False:
             errors.append(
                 f"exogenous channel {channel_id}: exogenous data cannot count as autonomous evidence"
             )
@@ -1202,8 +1209,10 @@ def architecture_validation_errors(
             )
         disabled_nodes = set(ablation.get("disabled_nodes", []))
         disabled_ports = set(ablation.get("disabled_ports", []))
+        preserved = path_records.get(ablation.get("preserved_path"))
+        preserved_nodes = set(preserved.get("nodes", [])) if preserved else set()
         for (organ_id, port_id), port in {**input_ports, **output_ports}.items():
-            if port.get("ablation_class") in {"language", "teacher"}:
+            if organ_id in preserved_nodes and port.get("ablation_class") in {"language", "teacher"}:
                 port_ref = f"{organ_id}.{port_id}"
                 if organ_id not in disabled_nodes and port_ref not in disabled_ports:
                     errors.append(
@@ -1215,17 +1224,16 @@ def architecture_validation_errors(
             for target in channel.get("targets", []):
                 target_ref = (target.get("organ"), target.get("port"))
                 contract = input_ports.get(target_ref, {})
-                if contract.get("ablation_class") in {"language", "teacher"}:
+                if target.get("organ") in preserved_nodes and contract.get("ablation_class") in {"language", "teacher"}:
                     errors.append(
                         f"architecture ablation {ablation.get('id')}: allowed exogenous channel reaches a removed language surface"
                     )
-        preserved = path_records.get(ablation.get("preserved_path"))
         if preserved is None:
             errors.append(f"architecture ablation {ablation.get('id')}: unknown preserved path")
         else:
             if preserved.get("language_requirement") != "removable":
                 errors.append(f"architecture ablation {ablation.get('id')}: preserved path is not removable")
-            if disabled_nodes & set(preserved.get("nodes", [])):
+            if disabled_nodes & preserved_nodes:
                 errors.append(f"architecture ablation {ablation.get('id')}: disables a preserved-path node")
             missing_capabilities = sorted(
                 set(ablation.get("required_capabilities", []))
@@ -1235,6 +1243,37 @@ def architecture_validation_errors(
                 errors.append(
                     f"architecture ablation {ablation.get('id')}: capabilities absent from preserved profile {missing_capabilities}"
                 )
+            for (organ_id, port_id), port in input_ports.items():
+                port_ref = f"{organ_id}.{port_id}"
+                if (
+                    organ_id not in preserved_nodes
+                    or not port.get("required")
+                    or port_ref in disabled_ports
+                ):
+                    continue
+                active_interfaces = [
+                    interface.get("id")
+                    for interface in architecture.get("interfaces", [])
+                    if interface.get("to") == organ_id
+                    and interface.get("to_port") == port_id
+                    and interface.get("from") in preserved_nodes
+                    and interface.get("to") in preserved_nodes
+                    and f"{interface.get('from')}.{interface.get('from_port')}" not in disabled_ports
+                    and f"{interface.get('to')}.{interface.get('to_port')}" not in disabled_ports
+                ]
+                active_exogenous = [
+                    channel.get("id")
+                    for channel in architecture.get("exogenous_channels", [])
+                    if channel.get("id") in allowed_exogenous
+                    and any(
+                        target.get("organ") == organ_id and target.get("port") == port_id
+                        for target in channel.get("targets", [])
+                    )
+                ]
+                if not active_interfaces and not active_exogenous:
+                    errors.append(
+                        f"architecture ablation {ablation.get('id')}: required live input {port_ref} is orphaned"
+                    )
 
     gap_ids: set[str] = set()
     for gap in architecture.get("coverage_frontier", []):
@@ -1298,6 +1337,23 @@ def architecture_validation_errors(
             if status == "open" and artifacts:
                 errors.append(f"experiment ladder {step_id}: open rung cannot carry closure receipts")
             if status in closed_evidence:
+                contract = REQUIRED_LADDER_CLOSURE_CONTRACTS.get(str(step_id))
+                if contract is None:
+                    errors.append(
+                        f"experiment ladder {step_id}: terminal rung lacks a code-reviewed preregistered closure contract"
+                    )
+                else:
+                    packet = packets.get(packet_id, {}) if isinstance(packet_id, str) else {}
+                    if (
+                        packet_id != contract.get("packet_id")
+                        or packet_id == architecture.get("id")
+                        or packet.get("work_kind") != contract.get("work_kind")
+                        or evidence_class != contract.get("evidence_class")
+                        or record_sha256(step.get("predicate")) != contract.get("predicate_sha256")
+                    ):
+                        errors.append(
+                            f"experiment ladder {step_id}: terminal rung differs from its preregistered closure contract"
+                        )
                 if evidence_class not in closed_evidence[status]:
                     errors.append(
                         f"experiment ladder {step_id}: {status} rung has incompatible evidence class {evidence_class}"
@@ -1322,6 +1378,13 @@ def architecture_validation_errors(
                 }.get(evidence_class, set())
                 if artifact.get("artifact_kind") not in expected_artifact_kinds:
                     errors.append(f"experiment ladder {step_id}: closure receipt artifact-kind mismatch")
+                contract = REQUIRED_LADDER_CLOSURE_CONTRACTS.get(str(step_id), {})
+                if contract and (
+                    artifact.get("path") != contract.get("artifact_path")
+                    or artifact.get("artifact_kind") != contract.get("artifact_kind")
+                    or artifact.get("verification_command") != contract.get("verification_command")
+                ):
+                    errors.append(f"experiment ladder {step_id}: closure artifact differs from preregistration")
                 commit = artifact.get("commit")
                 path_text = artifact.get("path")
                 metadata = (
@@ -1367,6 +1430,15 @@ def architecture_validation_errors(
                     )
                 claim = claims.get(organ.get("claim_id"), {})
                 formalization = claim.get("formalization", {})
+                matching_claim_evidence = [
+                    item for item in claim.get("evidence", [])
+                    if isinstance(item, dict)
+                    and item.get("path") == path_text
+                    and item.get("kind") == contract.get("claim_evidence_kind")
+                    and item.get("status") in {"verified", "frozen"}
+                ]
+                if contract and len(matching_claim_evidence) != 1:
+                    errors.append(f"experiment ladder {step_id}: claim evidence does not match preregistration")
                 if evidence_class == "machine_checked":
                     if artifact.get("artifact_kind") == "lean-proof" and (
                         not str(path_text).endswith(".lean")
@@ -1399,6 +1471,18 @@ def architecture_validation_errors(
                         errors.append(
                             f"experiment ladder {step_id}: packet stage is not {expected_stage}"
                         )
+
+    ladder_registry = sorted(
+        (
+            {"organ": organ.get("id"), **step}
+            for organ in architecture.get("organs", [])
+            for step in organ.get("experiment_ladder", [])
+            if isinstance(step, dict)
+        ),
+        key=lambda item: (str(item.get("organ")), str(item.get("id"))),
+    )
+    if record_sha256(ladder_registry) != REQUIRED_ARCH_LADDER_REGISTRY_SHA256:
+        errors.append("architecture experiment ladder differs from the reviewed preregistered contract")
 
     thesis_ids: set[str] = set()
     thesis_claims: set[str] = set()

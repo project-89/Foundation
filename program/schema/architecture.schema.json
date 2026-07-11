@@ -408,12 +408,12 @@
             "additionalProperties": false
           },
           "legality": {
-            "type": "object", "required": ["allowed_phases", "forbidden_phases", "information_radius", "autonomous_claim_compatible", "rule"],
+            "type": "object", "required": ["allowed_phases", "forbidden_phases", "information_radius", "counts_as_autonomy_evidence", "rule"],
             "properties": {
               "allowed_phases": {"type": "array", "minItems": 1, "items": {"type": "string"}},
               "forbidden_phases": {"type": "array", "minItems": 1, "items": {"type": "string"}},
               "information_radius": {"type": "string", "minLength": 1},
-              "autonomous_claim_compatible": {"const": false},
+              "counts_as_autonomy_evidence": {"const": false},
               "rule": {"type": "string", "minLength": 1}
             },
             "additionalProperties": false
