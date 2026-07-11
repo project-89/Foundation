@@ -1,0 +1,29 @@
+{
+  "actor": "codex-lm-arch-builder",
+  "at": "2026-07-11T21:03:54.781018Z",
+  "branch": "codex/capability-profile-semantic-seal",
+  "commit": "4c5b5b01e00fd7b9d3474a84bcd2f116a5211e44",
+  "content_sha256": "abb361145b4d82e849a8f1812f626ce1a18e2e9e1756ee23a5e2c918b1b2a974",
+  "id": "20260711T210354Z-LM-ARCH-V3-handoff-abb361145b4d",
+  "kind": "handoff",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "A fresh independent referee should rereview exact commit 4c5b5b0 and preserve the prior FATAL as history; do not promote LM-ARCH-V3 or any claim/rung on a declaration-only PASS."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260711T210342Z-codex-lm-arch-builder-a5267b24",
+    "status": "complete",
+    "summary": "Follow-up repair to the preserved LM-ARCH-V3 capability-profile FATAL: generated and validated all 32 complete binding records from one canonical identity table, exact mode budgets, exact controller/profile source ownership and provenance, and the sealed target-port registry. Added the order-normalized whole-profile registry seal 86d6f09983a8ee107505af0fec13d2a3708fae2926b7b90a308f7bf90bc85528. Every accepted FATAL counterexample plus a cross-binding source swap now fails closed. Packet remains scout and map synthesis_only; no claim or rung moved and no scientific compute ran.",
+    "validation": [
+      "./foundationctl check --strict: PASS (26 claims, 9 packets, 100 events, 18 organs, 186 Lean nodes)",
+      "./foundationctl render --check: PROGRAM VIEWS CURRENT",
+      "python3 -m unittest tests.test_foundationctl -v: 27/27 PASS",
+      "focused accepted-FATAL mutations and cross-binding swap: rejected by canonical semantic/budget contracts"
+    ]
+  },
+  "schema_version": 1
+}
