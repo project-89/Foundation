@@ -478,7 +478,9 @@
     {
       "depends_on": [
         "LM-EAR-SEMANTIC",
-        "LM-SEPARATION-SEMANTIC"
+        "LM-SEPARATION-SEMANTIC",
+        "LM-EP-LOCAL-LEARNING",
+        "LM-TEMPORAL-CREDIT"
       ],
       "id": "LM-ARCHIVE-REPLAY",
       "lane": "living_mind",
@@ -632,7 +634,9 @@
     },
     {
       "depends_on": [
+        "LM-BODY-RECIPROCAL",
         "LM-BINDING-JOINT",
+        "LM-SEPARATION-SEMANTIC",
         "LM-ROUTING-DIRECTIONAL",
         "LM-EAR-SEMANTIC",
         "LM-MOUTH-LEARNED"
@@ -724,7 +728,10 @@
         "LM-BINDING-JOINT",
         "LM-RETENTION-CRITICAL",
         "LM-N2-STEERING",
-        "LM-MOUTH-LEARNED"
+        "LM-MOUTH-LEARNED",
+        "LM-TEMPORAL-CREDIT",
+        "LM-ARCHIVE-REPLAY",
+        "LM-HOMEOSTAT-MULTIPHASE"
       ],
       "id": "LM-THOUGHT-CONTINUOUS",
       "lane": "living_mind",
@@ -791,7 +798,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 87,
+  "event_count": 90,
   "packets": [
     {
       "claim_ids": [
@@ -937,7 +944,7 @@
       "lane": "living_mind",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "proposed",
+      "stage": "frozen",
       "work_kind": "empirical"
     },
     {
