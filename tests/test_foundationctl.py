@@ -26,7 +26,7 @@ class ProgramValidationTests(unittest.TestCase):
         errors, warnings, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
-        self.assertEqual(len(context["proof_decls"]), 166)
+        self.assertEqual(len(context["proof_decls"]), 173)
         self.assertGreaterEqual(len(context["claims"]), 25)
         self.assertGreaterEqual(len(context["architecture"]["organs"]), 18)
 
