@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "POSTHOC-EXECUTOR-RECEIPT",
+  "scope": "N2 v2.4 frozen chain early census VOID only",
+  "recorded_at": "2026-07-11T08:30:31Z",
+  "artifact_birth_time_utc": "2026-07-11T08:24:02Z",
+  "executed_commit": "3fff0fa93b613b2cd2622fa6ff9bfd8ce85a5493",
+  "command": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python -B -u experiments/ep_kuramoto/n2_steering.py --run --confirm-verdict",
+  "working_directory": "Foundation worktree at executed_commit",
+  "observed_exit_code": 0,
+  "observed_stdout": [
+    "[RUN] full verdict grid -- identity-locked checkpoint/resume after each completed seed (progress file: <worktree>/experiments/ep_kuramoto/n2_steering_progress.json)",
+    "[VOID] VEHICLE-INFEASIBLE-MULTISTABILITY -- census pilot found no K_int reaching median certified-B >= 4 on the calibration seeds. Verdict fires as a VOID token, no arm/null machinery runs (SS10: a VOID fires a FRESH-vehicle follow-up, never a re-run of this config sold as a verdict)."
+  ],
+  "identity": {
+    "rig_sha256": "dfc8de9360dc891a0dd8a9ff0c82543ffe64f2f65e1acccd347f9d30850f4ab6",
+    "prereg_sha256": "92e100005eae5d3304be352ee22d014cf00626f0116440e44900e94c3be9f999",
+    "canonical_pilot_sha256": "b0eb7e723a48886d9403426cd413264d29260b3cae5115360da2b789b4b80187",
+    "config_sha256": "aa80545855d42cf69a4ce52fcb612e6f6705ab6e157e03f7b6035f5464597326",
+    "runtime": {
+      "python": "3.11.7",
+      "numpy": "2.3.4"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "experiments/ep_kuramoto/n2_steering_census_run.json",
+      "sha256": "fb30e04aac97d514af3c1c9c8021047aeabc0d5e002a6f3d3e0cb3553eac5631",
+      "bytes": 16603
+    },
+    {
+      "path": "experiments/ep_kuramoto/n2_steering_progress.json",
+      "sha256": "c029beedfd2f42270fd16628f72ccea0e3f26cbc90f705b7f77b734f593744d0",
+      "bytes": 19471
+    },
+    {
+      "path": "experiments/ep_kuramoto/n2_steering_results.json",
+      "sha256": "8a6d82d8a7865c5b59c6c4b584bd8db852f26ad628fb433fb2d435d987626b4e",
+      "bytes": 22607
+    }
+  ],
+  "adjudication": {
+    "verdict": "PASS",
+    "report": "docs/referee_transcripts/N2_V24_ARTIFACT_ADJUDICATION_2026-07-11.md",
+    "normalized_scientific_payload_sha256": "829490d7b2b7bfb78e90aee435c840079526665d4c8b9b2b852e6eda4e0408eb"
+  },
+  "warning": "This receipt was assembled immediately after execution from the executor's observed process result and filesystem birth metadata. It is not a substitute for first-class argv/timestamp/exit/log fields inside future verdict artifacts."
+}
