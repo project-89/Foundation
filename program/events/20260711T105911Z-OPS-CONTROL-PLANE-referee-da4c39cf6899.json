@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-11T10:59:11.941887Z",
+  "branch": "codex/foundation-control-plane",
+  "commit": "45d5ac65530fe7b23b9ea0d37486ff163ac167e8",
+  "content_sha256": "da4c39cf6899da3cf0da6aa81b58e22cafba5c2f3639f0ec2123e54c60ad69b9",
+  "id": "20260711T105911Z-OPS-CONTROL-PLANE-referee-da4c39cf6899",
+  "kind": "referee",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "fresh-context same-model procedural separation; not an independent security audit or scientific replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md",
+    "review_kind": "software",
+    "reviewed_commit": "45d5ac65530fe7b23b9ea0d37486ff163ac167e8",
+    "role": "referee",
+    "session": "20260711T105842Z-fresh-control-plane-referee-77893bac",
+    "sha256": "80f068f5e53e495070985d193b6a640d3f0046baa272a3ff3fcc9945f97d791a",
+    "summary": "Exact commit 45d5ac6 passes final local workflow release QA; post-review drift is rejected and all scoped gates are green.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

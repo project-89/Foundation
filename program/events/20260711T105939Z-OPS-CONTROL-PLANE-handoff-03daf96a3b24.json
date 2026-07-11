@@ -1,0 +1,33 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-11T10:59:39.798903Z",
+  "branch": "codex/foundation-control-plane",
+  "commit": "45d5ac65530fe7b23b9ea0d37486ff163ac167e8",
+  "content_sha256": "03daf96a3b243473147d56090a05d8d90760030c0a285b5c89b88eaeb81509e3",
+  "id": "20260711T105939Z-OPS-CONTROL-PLANE-handoff-03daf96a3b24",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md",
+      " M program/packets/OPS-CONTROL-PLANE.json",
+      "?? docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md",
+      "?? program/events/20260711T105911Z-OPS-CONTROL-PLANE-referee-da4c39cf6899.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit the durable review and handoff only; any lifecycle transition remains separately authorized."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T105842Z-fresh-control-plane-referee-77893bac",
+    "status": "complete",
+    "summary": "Persisted final PASS for exact candidate 45d5ac65530fe7b23b9ea0d37486ff163ac167e8; recorded the content-addressed software review, indexed the report, regenerated deterministic views, and left OPS-CONTROL-PLANE at building without transition.",
+    "validation": [
+      "./foundationctl check --strict",
+      "./foundationctl render --check"
+    ]
+  },
+  "schema_version": 1
+}
