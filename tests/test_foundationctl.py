@@ -76,7 +76,7 @@ class ProgramValidationTests(unittest.TestCase):
         """
         self.assertEqual(CTL.ci_executed_certs(script), {"certs/real/check.py"})
 
-    def test_instrument_regression_cannot_double_as_claim_cert(self):
+    def test_instrument_regression_cannot_double_as_claim_cert_or_evidence(self):
         path = "certs/n2_strict_minima/test_checker.py"
         self.assertEqual(
             CTL.formalization_machine_check_errors(
@@ -88,6 +88,18 @@ class ProgramValidationTests(unittest.TestCase):
             "claim", {"certs": [path], "instrument_regressions": [path]}, {path}
         )
         self.assertTrue(any("cannot also be claim certificates" in error for error in errors))
+        claims = {
+            "REGRESSION-OWNER": {
+                "formalization": {"certs": [], "instrument_regressions": [path]},
+                "evidence": [],
+            },
+            "COSTUME-CLAIM": {
+                "formalization": {"certs": []},
+                "evidence": [{"kind": "costume", "path": path, "status": "verified"}],
+            },
+        }
+        errors = CTL.instrument_evidence_overlap_errors(claims)
+        self.assertTrue(any("cannot also be claim evidence" in error for error in errors))
 
     def test_typed_prerequisite_requires_exact_outcome(self):
         packet = {
@@ -246,18 +258,28 @@ class ProgramValidationTests(unittest.TestCase):
         base_architecture = context["architecture"]
         base_packets = context["packets"]
 
-        def rejected(name, mutation, expected, packet_mutation=None, event_mutation=None):
+        def rejected(
+            name,
+            mutation,
+            expected,
+            packet_mutation=None,
+            event_mutation=None,
+            claim_mutation=None,
+        ):
             with self.subTest(mutation=name):
                 architecture = copy.deepcopy(base_architecture)
+                claims = copy.deepcopy(context["claims"])
                 packets = copy.deepcopy(base_packets)
                 events = copy.deepcopy(context["events"])
                 mutation(architecture)
+                if claim_mutation is not None:
+                    claim_mutation(claims)
                 if packet_mutation is not None:
                     packet_mutation(packets)
                 if event_mutation is not None:
                     event_mutation(events)
                 observed = CTL.architecture_validation_errors(
-                    architecture, context["claims"], packets, schema,
+                    architecture, claims, packets, schema,
                     events=events,
                 )
                 self.assertTrue(
@@ -465,6 +487,51 @@ class ProgramValidationTests(unittest.TestCase):
             step["artifacts"] = ["AGENT.md"]
 
         rejected("path-only terminal evidence", fake_terminal_path, "closure receipt is not typed")
+
+        regression_path = "certs/n2_strict_minima/test_checker.py"
+
+        def dress_instrument_as_terminal(architecture, status, evidence_class, artifact_kind):
+            organ = next(item for item in architecture["organs"] if item["id"] == "N2")
+            step = organ["experiment_ladder"][0]
+            commit = CTL.run_git("rev-parse", "HEAD")
+            digest, size = CTL.committed_blob_metadata(commit, regression_path)
+            step.update({
+                "status": status,
+                "packet_id": "LM-N2-C9-THEORY",
+                "evidence_class": evidence_class,
+                "artifacts": [{
+                    "path": regression_path,
+                    "sha256": digest,
+                    "bytes": size,
+                    "commit": commit,
+                    "claim_id": "LM-N2-STEERING",
+                    "packet_id": "LM-N2-C9-THEORY",
+                    "event_id": f"event-regression-{status}",
+                    "evidence_kind": evidence_class,
+                    "artifact_kind": artifact_kind,
+                    "verification_command": f"python3 {regression_path}",
+                }],
+            })
+
+        def add_instrument_evidence_costume(claims):
+            claims["LM-N2-STEERING"]["evidence"].append({
+                "kind": "costume",
+                "path": regression_path,
+                "status": "verified",
+            })
+
+        for status, evidence_class, artifact_kind in (
+            ("complete", "empirical_result", "experiment-result"),
+            ("void", "void_receipt", "void-receipt"),
+            ("referee_blocked", "referee_report", "referee-report"),
+        ):
+            rejected(
+                f"instrument regression dressed as {status} closure",
+                lambda architecture, s=status, e=evidence_class, a=artifact_kind:
+                    dress_instrument_as_terminal(architecture, s, e, a),
+                "instrument regression cannot close a terminal rung",
+                claim_mutation=add_instrument_evidence_costume,
+            )
 
         def hollow_named_gap(architecture):
             gap = architecture["coverage_frontier"][0]

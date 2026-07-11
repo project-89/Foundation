@@ -539,6 +539,36 @@ def formalization_machine_check_errors(
     return errors
 
 
+def instrument_regression_paths(claims: dict[str, dict[str, Any]]) -> set[str]:
+    return {
+        path_text
+        for claim in claims.values()
+        for path_text in (
+            claim.get("formalization", {}).get("instrument_regressions", [])
+            if isinstance(claim.get("formalization"), dict)
+            and isinstance(claim.get("formalization", {}).get("instrument_regressions", []), list)
+            else []
+        )
+        if isinstance(path_text, str)
+    }
+
+
+def instrument_evidence_overlap_errors(claims: dict[str, dict[str, Any]]) -> list[str]:
+    regression_paths = instrument_regression_paths(claims)
+    evidence_paths = {
+        item.get("path")
+        for claim in claims.values()
+        for item in (claim.get("evidence", []) if isinstance(claim.get("evidence"), list) else [])
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    }
+    overlap = sorted(regression_paths & evidence_paths)
+    return (
+        [f"instrument regressions cannot also be claim evidence: {overlap}"]
+        if overlap
+        else []
+    )
+
+
 def load_records(directory: Path) -> tuple[dict[str, dict[str, Any]], list[str]]:
     records: dict[str, dict[str, Any]] = {}
     errors: list[str] = []
@@ -698,6 +728,7 @@ def architecture_validation_errors(
     """
     errors: list[str] = []
     events = events or {}
+    regression_paths = instrument_regression_paths(claims)
     arch_label = str(ARCH_PATH.relative_to(ROOT))
     errors.extend(require_fields(architecture, ARCHITECTURE_FIELDS, arch_label))
     errors.extend(schema_errors(architecture, arch_schema, arch_label))
@@ -1412,6 +1443,10 @@ def architecture_validation_errors(
                     errors.append(f"experiment ladder {step_id}: closure artifact differs from preregistration")
                 commit = artifact.get("commit")
                 path_text = artifact.get("path")
+                if status in closed_evidence and path_text in regression_paths:
+                    errors.append(
+                        f"experiment ladder {step_id}: instrument regression cannot close a terminal rung"
+                    )
                 metadata = (
                     committed_blob_metadata(commit, path_text)
                     if isinstance(commit, str) and isinstance(path_text, str)
@@ -1682,6 +1717,7 @@ def validate_program(
                 if not present and expectation == "required":
                     message = f"{label}: missing evidence path {path_text} ({resolved})"
                     (errors if strict else warnings).append(message)
+    errors.extend(instrument_evidence_overlap_errors(claims))
     errors.extend(detect_cycle(claim_edges, "claim"))
 
     packet_fields = (
