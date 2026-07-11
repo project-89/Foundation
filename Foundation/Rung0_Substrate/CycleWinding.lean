@@ -248,6 +248,161 @@ theorem c9Residual_two : c9Residual 2 = (16 / 45 : ℝ) * Real.pi := by
   rw [c9Residual_formula]
   norm_num
 
+/-! ### Exact three-channel replication and the zero-medium coordinate split -/
+
+/-- One scalar C9 strict branch, carrying its proof of membership in the exact
+four-element analytic list. -/
+abbrev C9ScalarStrictBranch := ↥c9StrictBranches
+
+/-- `B_BAND = 3` copies of the scalar C9 constraint system.  At the
+zero-medium endpoint the three constraint channels are independent because the
+scaffold adds each constraint once per band coordinate while every torus-medium
+edge has zero weight. -/
+abbrev C9ReplicatedStrictBranch := Fin 3 → C9ScalarStrictBranch
+
+/-- The complete product of the three scalar strict-branch lists. -/
+def c9ReplicatedStrictBranches : Finset C9ReplicatedStrictBranch := Finset.univ
+
+/-- The four synchronized products in which all three replicated channels use
+the same winding index. -/
+def c9ReplicatedDiagonal : Finset C9ReplicatedStrictBranch :=
+  c9ReplicatedStrictBranches.filter (fun qs => ∀ i, qs i = qs 0)
+
+/-- Product branches omitted by an ansatz that forces all three band channels
+to carry the same winding index. -/
+def c9ReplicatedOffDiagonal : Finset C9ReplicatedStrictBranch :=
+  c9ReplicatedStrictBranches \ c9ReplicatedDiagonal
+
+/-- Three independent four-way scalar branch choices give `4^3 = 64` product
+branches before any positive-medium continuation is considered. -/
+theorem c9ReplicatedStrictBranches_card : c9ReplicatedStrictBranches.card = 64 := by
+  decide
+
+/-- Exactly four of the 64 products are diagonal across the three replicated
+constraint channels. -/
+theorem c9ReplicatedDiagonal_card : c9ReplicatedDiagonal.card = 4 := by
+  decide
+
+/-- The synchronized four-branch ansatz omits 60 off-diagonal products at the
+zero-medium endpoint.  This is a counting theorem, not a persistence theorem. -/
+theorem c9ReplicatedOffDiagonal_card : c9ReplicatedOffDiagonal.card = 60 := by
+  decide
+
+/-- Coordinates of the exact `L = 10` torus used by the N2 scaffold. -/
+abbrev C9TorusCoordinate := Fin 100
+
+/-- Row of a flattened coordinate under `index = 10 * row + column`. -/
+def c9TorusRow (i : C9TorusCoordinate) : ℕ := i.val / 10
+
+/-- Column of a flattened coordinate under `index = 10 * row + column`. -/
+def c9TorusColumn (i : C9TorusCoordinate) : ℕ := i.val % 10
+
+/-- The hard-clamped entity band: row zero, columns zero through two. -/
+def c9ClampedBandCoordinates : Finset C9TorusCoordinate :=
+  Finset.univ.filter (fun i => c9TorusRow i = 0 ∧ c9TorusColumn i < 3)
+
+/-- The nine free C9 variable bands: rows one through nine, columns zero
+through two. -/
+def c9FreeConstraintBandCoordinates : Finset C9TorusCoordinate :=
+  Finset.univ.filter (fun i => 0 < c9TorusRow i ∧ c9TorusColumn i < 3)
+
+/-- Sites outside every width-three variable band.  At zero medium these sites
+occur in no nonzero constraint bond. -/
+def c9BackgroundCoordinates : Finset C9TorusCoordinate :=
+  Finset.univ.filter (fun i => 3 ≤ c9TorusColumn i)
+
+theorem c9TorusCoordinates_card : Fintype.card C9TorusCoordinate = 100 := by
+  rfl
+
+theorem c9ClampedBandCoordinates_card : c9ClampedBandCoordinates.card = 3 := by
+  decide
+
+theorem c9FreeConstraintBandCoordinates_card :
+    c9FreeConstraintBandCoordinates.card = 27 := by
+  decide
+
+theorem c9BackgroundCoordinates_card : c9BackgroundCoordinates.card = 70 := by
+  decide
+
+/-- The three coordinate classes are pairwise disjoint. -/
+theorem c9CoordinatePartition_pairwiseDisjoint :
+    Disjoint c9ClampedBandCoordinates c9FreeConstraintBandCoordinates ∧
+    Disjoint c9ClampedBandCoordinates c9BackgroundCoordinates ∧
+    Disjoint c9FreeConstraintBandCoordinates c9BackgroundCoordinates := by
+  decide
+
+/-- The clamped band, free constraint bands, and background cover the exact
+10-by-10 coordinate set. -/
+theorem c9CoordinatePartition_covers :
+    c9ClampedBandCoordinates ∪ c9FreeConstraintBandCoordinates ∪
+      c9BackgroundCoordinates = Finset.univ := by
+  decide
+
+/-- Exact cardinalities plus disjoint coverage, packaged as the coordinate
+partition certificate used by the design gate. -/
+theorem c9CoordinatePartition_exact :
+    Fintype.card C9TorusCoordinate = 100 ∧
+    c9ClampedBandCoordinates.card = 3 ∧
+    c9FreeConstraintBandCoordinates.card = 27 ∧
+    c9BackgroundCoordinates.card = 70 ∧
+    (Disjoint c9ClampedBandCoordinates c9FreeConstraintBandCoordinates ∧
+      Disjoint c9ClampedBandCoordinates c9BackgroundCoordinates ∧
+      Disjoint c9FreeConstraintBandCoordinates c9BackgroundCoordinates) ∧
+    c9ClampedBandCoordinates ∪ c9FreeConstraintBandCoordinates ∪
+      c9BackgroundCoordinates = Finset.univ := by
+  exact ⟨c9TorusCoordinates_card, c9ClampedBandCoordinates_card,
+    c9FreeConstraintBandCoordinates_card, c9BackgroundCoordinates_card,
+    c9CoordinatePartition_pairwiseDisjoint, c9CoordinatePartition_covers⟩
+
+/-- Coordinate basis vector used to exhibit a zero column as an actual kernel
+direction. -/
+def coordinateBasis {ι : Type*} [DecidableEq ι] (b : ι) : ι → ℝ :=
+  fun j => if j = b then 1 else 0
+
+theorem coordinateBasis_ne_zero {ι : Type*} [DecidableEq ι] (b : ι) :
+    coordinateBasis b ≠ (0 : ι → ℝ) := by
+  intro h
+  have hb := congrFun h b
+  simp [coordinateBasis] at hb
+
+/-- A zero matrix column supplies a nonzero coordinate-basis vector in the
+kernel, so the represented linear map is not injective.  This is the generic
+conditional Hessian-kernel implication needed at the zero-medium endpoint; the
+separate physical obligation is to derive the zero-column premise from the
+exact full-energy formula. -/
+theorem matrixMulVec_not_injective_of_zeroColumn {ι : Type*}
+    [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℝ) (b : ι)
+    (hzero : ∀ i, A i b = 0) : ¬ Function.Injective A.mulVec := by
+  have hkernel : A.mulVec (coordinateBasis b) = 0 := by
+    funext i
+    simp [Matrix.mulVec, dotProduct, coordinateBasis, hzero i]
+  intro hinjective
+  apply coordinateBasis_ne_zero b
+  apply hinjective
+  simpa using hkernel
+
+/-- Every background basis direction is killed by any Hessian whose background
+columns vanish. -/
+theorem c9BackgroundBasis_mem_hessianKernel (A : Matrix C9TorusCoordinate
+    C9TorusCoordinate ℝ)
+    (hflat : ∀ i b, b ∈ c9BackgroundCoordinates → A i b = 0)
+    {b : C9TorusCoordinate} (hb : b ∈ c9BackgroundCoordinates) :
+    A.mulVec (coordinateBasis b) = 0 := by
+  funext i
+  simp [Matrix.mulVec, dotProduct, coordinateBasis, hflat i b hb]
+
+/-- Since the exact partition has a background coordinate, a Hessian that
+ignores all 70 background coordinates is singular as a linear map. -/
+theorem c9ZeroMediumHessian_not_injective (A : Matrix C9TorusCoordinate
+    C9TorusCoordinate ℝ)
+    (hflat : ∀ i b, b ∈ c9BackgroundCoordinates → A i b = 0) :
+    ¬ Function.Injective A.mulVec := by
+  let b : C9TorusCoordinate := ⟨3, by omega⟩
+  apply matrixMulVec_not_injective_of_zeroColumn A b
+  intro i
+  apply hflat i b
+  decide
+
 /-! ### Isolation-bound implication -/
 
 /-- Pointwise algebraic implication.  If a validated energy enclosure supplies
@@ -292,6 +447,31 @@ def node_c9StrictBranches_card : NodeMeta :=
   { decl := ``c9StrictBranches_card, rung := 0, kind := .proven,
     title := "The disclosed C9(w=2) strict-branch list {-1,0,1,2} has cardinality four",
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (does not prove full-torus persistence)" }
+
+def node_c9ReplicatedStrictBranches_card : NodeMeta :=
+  { decl := ``c9ReplicatedStrictBranches_card, rung := 0, kind := .proven,
+    title := "At zero medium, three independent B_BAND=3 copies of the four scalar C9 strict branches form 4^3 = 64 product branches",
+    paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (endpoint count only; no positive-medium persistence)" }
+
+def node_c9ReplicatedDiagonal_card : NodeMeta :=
+  { decl := ``c9ReplicatedDiagonal_card, rung := 0, kind := .proven,
+    title := "Only four of the 64 zero-medium replicated C9 products are diagonal across all three band channels",
+    paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (diagonal ansatz count only)" }
+
+def node_c9ReplicatedOffDiagonal_card : NodeMeta :=
+  { decl := ``c9ReplicatedOffDiagonal_card, rung := 0, kind := .proven,
+    title := "The zero-medium replicated C9 branch product contains 60 off-diagonal channel assignments omitted by the synchronized ansatz",
+    paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (counting obstruction; no survival claim)" }
+
+def node_c9CoordinatePartition_exact : NodeMeta :=
+  { decl := ``c9CoordinatePartition_exact, rung := 0, kind := .proven,
+    title := "The exact L=10 scaffold partitions 100 sites into 3 clamped-band, 27 free constraint-band, and 70 background coordinates with disjoint full coverage",
+    paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (source-faithful site-map partition)" }
+
+def node_c9ZeroMediumHessian_not_injective : NodeMeta :=
+  { decl := ``c9ZeroMediumHessian_not_injective, rung := 0, kind := .proven,
+    title := "A Hessian whose columns vanish on the 70 C9 background coordinates is non-injective; deriving those zero columns from a production energy remains a separate obligation",
+    paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (conditional zero-medium no-go only)" }
 
 def node_c9Principal_cos_pos_iff_mem : NodeMeta :=
   { decl := ``c9Principal_cos_pos_iff_mem, rung := 0, kind := .proven,
