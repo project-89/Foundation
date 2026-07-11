@@ -14,6 +14,12 @@ two-coordinate permutation cases executable facts rather than certificate
 declarations. `DIRECTION_AUDIT.md` records every acceptance inequality and its
 safe direction.
 
+Input numerals are bounded decimal strings, not a claim of unique decimal
+spelling: equivalent spellings may denote the same exact rational, but strings
+longer than 256 characters and conversion failures reject deterministically.
+Startup checks bind the executed Hessian, root, decoder, dimensions, energy
+identity and analytic gradient to the separately hashed frozen specifications.
+
 The checkpoint is genesis-only. `previous_sha256` must equal the fixed genesis
 identifier and `payload_sha256` is recomputed over the complete instance/root
 payload.

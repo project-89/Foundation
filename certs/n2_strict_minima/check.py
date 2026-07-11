@@ -32,6 +32,7 @@ GENESIS_CHECKPOINT_SHA256 = hashlib.sha256(
     b"foundation.n2-strict-minimum-checkpoint/genesis/v1"
 ).hexdigest()
 MAX_BYTES = 2_000_000
+MAX_DECIMAL_CHARS = 256
 DECIMAL_RE = re.compile(r"^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -146,8 +147,13 @@ def integer(value: Any, path: str, *, minimum: int | None = None) -> int:
 
 def rational(value: Any, path: str) -> Fraction:
     if not isinstance(value, str) or DECIMAL_RE.fullmatch(value) is None:
-        reject(path, "must be a canonical decimal string (JSON floats are forbidden)")
-    return Fraction(value)
+        reject(path, "must be a bounded decimal string (JSON floats are forbidden)")
+    if len(value) > MAX_DECIMAL_CHARS:
+        reject(path, f"decimal string exceeds {MAX_DECIMAL_CHARS} characters")
+    try:
+        return Fraction(value)
+    except (ValueError, ZeroDivisionError, OverflowError) as exc:
+        reject(path, f"decimal string cannot be converted exactly: {exc}")
 
 
 def fraction_text(value: Fraction) -> str:
@@ -267,6 +273,55 @@ def _verify_frozen_model_invariants() -> Fraction:
     if lower <= 0:
         raise RuntimeError("frozen synthetic Gershgorin lower bound is not positive")
     return lower
+
+
+def verify_frozen_spec_consistency(
+    config_spec: dict[str, Any],
+    energy_spec: dict[str, Any],
+    analytic_spec: dict[str, Any],
+) -> None:
+    """Fail closed if hashed declarations drift from the executed evaluator."""
+
+    try:
+        config_hessian = tuple(
+            tuple(q(value) for value in row) for row in config_spec["free_hessian"]
+        )
+        analytic_hessian = tuple(
+            tuple(q(value) for value in row) for row in analytic_spec["hessian"]
+        )
+        analytic_root = tuple(q(value) for value in analytic_spec["root"])
+        config_codebook = {
+            label: tuple(q(value) for value in point)
+            for label, point in config_spec["decoder_codebook"].items()
+        }
+    except (KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError) as exc:
+        raise RuntimeError(f"frozen synthetic specification is malformed: {exc}") from exc
+    if config_hessian != SYNTHETIC_HESSIAN or analytic_hessian != SYNTHETIC_HESSIAN:
+        raise RuntimeError("frozen specification Hessian drifts from executed evaluator")
+    if analytic_root != SYNTHETIC_ROOT:
+        raise RuntimeError("frozen analytic root drifts from executed evaluator")
+    if config_codebook != SYNTHETIC_CODEBOOK:
+        raise RuntimeError("frozen decoder codebook drifts from executed evaluator")
+    if (
+        config_spec.get("model") != "synthetic-quadratic-self-test"
+        or config_spec.get("dimension") != 3
+        or config_spec.get("free_dimension") != len(SYNTHETIC_ROOT)
+        or config_spec.get("anchor_coordinates") != [0]
+    ):
+        raise RuntimeError("frozen dimensions/anchors drift from executed evaluator")
+    if energy_spec != {
+        "expression": "x^2 + 0.1*x*y + 0.9*y^2",
+        "coordinates": ["x", "y"],
+        "anchor": "theta_0=0",
+    }:
+        raise RuntimeError("frozen energy identity drifts from executed evaluator")
+    if analytic_spec.get("gradient") != ["2*x + 0.1*y", "0.1*x + 1.8*y"]:
+        raise RuntimeError("frozen analytic gradient drifts from executed evaluator")
+
+
+verify_frozen_spec_consistency(
+    SYNTHETIC_CONFIG_SPEC, SYNTHETIC_ENERGY_SPEC, SYNTHETIC_ANALYTIC_SPEC
+)
 
 
 SYNTHETIC_GLOBAL_CURVATURE_LOWER = _verify_frozen_model_invariants()

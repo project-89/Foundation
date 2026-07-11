@@ -80,6 +80,16 @@ class CheckerTests(unittest.TestCase):
         ):
             check.verify_certificate(value)
 
+    def test_frozen_spec_drift_and_oversize_decimal_reject(self) -> None:
+        drifted = copy.deepcopy(check.SYNTHETIC_CONFIG_SPEC)
+        drifted["free_hessian"][0][0] = "3"
+        with self.assertRaisesRegex(RuntimeError, "Hessian drifts"):
+            check.verify_frozen_spec_consistency(
+                drifted, check.SYNTHETIC_ENERGY_SPEC, check.SYNTHETIC_ANALYTIC_SPEC
+            )
+        with self.assertRaisesRegex(check.CertificateError, "exceeds 256 characters"):
+            check.rational("1." + "0" * 300, "$.oversize")
+
     def test_mutation_fixtures_reject(self) -> None:
         fixtures = sorted(FIXTURES.glob("reject_*.json"))
         self.assertGreaterEqual(len(fixtures), 10)
