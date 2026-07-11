@@ -1,0 +1,26 @@
+{
+  "actor": "codex-ear-mouth-author",
+  "at": "2026-07-11T22:13:58.080695Z",
+  "branch": "codex/semantic-v14-author",
+  "commit": "95bb15cb391b062bc30a1f80876b365f76ffafb2",
+  "content_sha256": "d3e003c23978f14e5bd7def612d4cba3d3736dde07585641ba6f33f91a26187c",
+  "id": "20260711T221358Z-LM-SEMANTIC-EAR-MOUTH-handoff-d3e003c23978",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh independent preregistration referee attacks exact v1.4 commit ae13f42086d535d2f4704967f00a41be01702467 and receipt ids 20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614 plus 20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8. Only PASS may atomically supersede v1.3 freeze candidates, freeze v1.4, and transition proposed to frozen."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T215514Z-codex-ear-mouth-author-843532bd",
+    "status": "complete",
+    "summary": "Authored the narrow semantic ear-mouth v1.4 clarification at exact design commit ae13f42086d535d2f4704967f00a41be01702467. It resolves only the v1.3 exact-bit geometry contradiction and checkpoint-accounting ambiguity: literal weighted NumPy order, base/forbidden-mean probe, isolated nonuniform wS/wX/layout consumption counterfactuals, final-record least-fixed-point accounting for settle/parameter/baseline, exact direct refs/orphan closure, enclosing metadata receipt, and real M132 cap boundary. Prereg is 83,175 bytes SHA c7a017484e291e65a86e94012e338aa91581afa72132a7c7be9f04fafd6cb109; fixture is 79,520 bytes SHA 052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4. Both artifact receipts are bound as present freeze candidates. Packet remains proposed. No rig byte or scientific mode changed or ran.",
+    "validation": [
+      "Independent F1 final PASS: all three wS/wX/layout counterfactual hashes and exact outputs reproduce; base weighted/forbidden mean bits exact. Independent F2 final PASS: zero-blob hashes, 232-byte metadata hashes, least fixed points 16777216/16777217, family reference closure and M132 exact. Conservation projection identical at 72086 bytes SHA 58c53172398694c0e8384702e5b399cb619c3ca02406d94b52106a40b6df5174. foundationctl check --strict PASS: 26 claims, 9 packets, 119 events, 18 organs, 186 Lean nodes. No rig/smoke/calibration/verdict."
+    ]
+  },
+  "schema_version": 1
+}
