@@ -473,6 +473,11 @@ def node_c9ZeroMediumHessian_not_injective : NodeMeta :=
     title := "A Hessian whose columns vanish on the 70 C9 background coordinates is non-injective; deriving those zero columns from a production energy remains a separate obligation",
     paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (conditional zero-medium no-go only)" }
 
+def node_c9BackgroundBasis_mem_hessianKernel : NodeMeta :=
+  { decl := ``c9BackgroundBasis_mem_hessianKernel, rung := 0, kind := .proven,
+    title := "Each C9 background coordinate basis vector lies in the kernel under the explicit premise that all background Hessian columns vanish",
+    paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (conditional kernel witness; concrete energy premise remains open)" }
+
 def node_c9Principal_cos_pos_iff_mem : NodeMeta :=
   { decl := ``c9Principal_cos_pos_iff_mem, rung := 0, kind := .proven,
     title := "On the principal representative, C9(w=2) has positive cosine curvature iff q is in the disclosed list {-1,0,1,2}",
