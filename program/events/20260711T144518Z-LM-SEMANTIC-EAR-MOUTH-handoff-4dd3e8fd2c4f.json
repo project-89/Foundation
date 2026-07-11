@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T14:45:18.405459Z",
+  "branch": "codex/foundation-integration",
+  "commit": "856fce23a423aab80a06a8c490b3f44f5904c758",
+  "content_sha256": "4dd3e8fd2c4f613346db8973e28d688d3a298a6885ef0a1b2c3588f6014f2120",
+  "id": "20260711T144518Z-LM-SEMANTIC-EAR-MOUTH-handoff-4dd3e8fd2c4f",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Create the isolated author worktree; author the prereg and control slate only, with no rig code before referee PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T144456Z-codex-sol-4a985a9c",
+    "status": "complete",
+    "summary": "Assigned distinct semantic vehicle author/referee/builder/executor/adjudicator roles and scoped durable referee transcripts.",
+    "validation": [
+      "./foundationctl check --strict"
+    ]
+  },
+  "schema_version": 1
+}
