@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "LM-ARCH-V3",
   "title": "Living Mind Architecture V3",
-  "version": "3.1.0-scout-port-contracts",
+  "version": "3.2.0-scout-machine-closure",
   "north_star": "A grounded, persistent, continually learning resonant mind that uses language as a removable interface rather than as the state space of thought.",
   "global_invariants": [
     "The reciprocal energy body and directional wire are distinct objects.",
@@ -167,7 +167,7 @@
       "experiment_ladder": [
         {
           "id": "BODY-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "The finite reciprocal Kuramoto field is the gradient of its energy and its omega-limit is critical.",
           "nulls": [
@@ -175,10 +175,8 @@
             "directed in-energy coupling"
           ],
           "promotion_gate": "Lean registry kind proven with blessed axiom basis.",
-          "artifacts": [
-            "Foundation/Rung0_Substrate/KuramotoFlowGlobal.lean"
-          ],
-          "evidence_class": "machine_checked"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "BODY-2",
@@ -344,9 +342,19 @@
           "application_port": "parameter_update",
           "clock": "C1",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -381,7 +389,7 @@
       "experiment_ladder": [
         {
           "id": "LEARNING-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "Centered finite-temperature EP contrast equals the exact Gibbs expected-loss derivative.",
           "nulls": [
@@ -389,10 +397,8 @@
             "uncentered estimator"
           ],
           "promotion_gate": "Lean theorem plus deterministic finite-difference gradcheck.",
-          "artifacts": [
-            "Foundation/Rung0_Substrate/FiniteTempEP.lean"
-          ],
-          "evidence_class": "machine_checked"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "LEARNING-2",
@@ -528,7 +534,7 @@
       "experiment_ladder": [
         {
           "id": "EAR-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "A fixed meaning-aware map transmits M-1 semantic geometry.",
           "nulls": [
@@ -536,10 +542,8 @@
             "scrambled map"
           ],
           "promotion_gate": "Held-out transmission exceeds both controls.",
-          "artifacts": [
-            "experiments/ep_kuramoto/drive_maps_verdict_results.json"
-          ],
-          "evidence_class": "empirical_result"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "EAR-2",
@@ -708,9 +712,19 @@
           "application_port": "parameter_update",
           "clock": "C1",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -745,7 +759,7 @@
       "experiment_ladder": [
         {
           "id": "BINDING-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "Joint relaxation lift survives a matched random-reservoir null on the frozen toy.",
           "nulls": [
@@ -753,10 +767,8 @@
             "random reservoir"
           ],
           "promotion_gate": "S-R >= 0.10 and leave-one-seed-out tokens agree.",
-          "artifacts": [
-            "experiments/ep_kuramoto/binding_reservoir_null_results.json"
-          ],
-          "evidence_class": "empirical_result"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "BINDING-2",
@@ -858,9 +870,19 @@
           "application_port": "parameter_update",
           "clock": "C1",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -895,7 +917,7 @@
       "experiment_ladder": [
         {
           "id": "RETENTION-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "The finite lattice exhibits the frozen power-marginal correlation verdict.",
           "nulls": [
@@ -904,10 +926,8 @@
             "spin glass"
           ],
           "promotion_gate": "Bidirectional estimator cert and verdict-record cert pass.",
-          "artifacts": [
-            "experiments/ep_kuramoto/edge_memory_v2_results.json"
-          ],
-          "evidence_class": "empirical_result"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "RETENTION-2",
@@ -1006,7 +1026,7 @@
       "experiment_ladder": [
         {
           "id": "SEPARATION-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "Meaning-aware M-1 map beats the golden hash on fixed transmission.",
           "nulls": [
@@ -1014,10 +1034,8 @@
             "phase scramble"
           ],
           "promotion_gate": "Held-out semantic margin is positive.",
-          "artifacts": [
-            "experiments/ep_kuramoto/drive_maps_verdict_results.json"
-          ],
-          "evidence_class": "empirical_result"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "SEPARATION-2",
@@ -1120,9 +1138,19 @@
           "application_port": "parameter_update",
           "clock": "C1",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -1160,7 +1188,7 @@
       "experiment_ladder": [
         {
           "id": "MOUTH-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "Mouth parameters are legal EP energy parameters and pass finite differences.",
           "nulls": [
@@ -1168,24 +1196,20 @@
             "mouth-off"
           ],
           "promotion_gate": "Lean trainability theorem and gradcheck pass.",
-          "artifacts": [
-            "Foundation/Rung0_Substrate/Mouth.lean"
-          ],
-          "evidence_class": "machine_checked"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "MOUTH-2",
-          "status": "void",
+          "status": "open",
           "packet_id": null,
           "predicate": "The old rolling-grammar vehicle can adjudicate learned readout.",
           "nulls": [
             "BPTT oracle"
           ],
           "promotion_gate": "VOID: oracle ceiling failed informativeness.",
-          "artifacts": [
-            "experiments/ep_kuramoto/ear_mouth_training_results.json"
-          ],
-          "evidence_class": "void_receipt"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "MOUTH-3",
@@ -1313,9 +1337,19 @@
           "application_port": "parameter_update",
           "clock": "C1",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -1349,17 +1383,15 @@
       "experiment_ladder": [
         {
           "id": "WIRE-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "Only the symmetric part of in-energy K affects the reciprocal gradient.",
           "nulls": [
             "antisymmetric K mutation"
           ],
           "promotion_gate": "Lean cancellation theorem compiles.",
-          "artifacts": [
-            "Foundation/Rung0_Substrate/Cancellation.lean"
-          ],
-          "evidence_class": "machine_checked"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "WIRE-2",
@@ -1486,9 +1518,19 @@
           "application_port": "parameter_update",
           "clock": "C2",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -1529,21 +1571,19 @@
       "experiment_ladder": [
         {
           "id": "N2-1",
-          "status": "void",
+          "status": "open",
           "packet_id": "LM-N2-V24",
           "predicate": "The chain vehicle has at least four certified labels.",
           "nulls": [
             "16x census oversampling"
           ],
           "promotion_gate": "VOID: maximum median B was 3; formal result receipt lands with the N2 closeout branch.",
-          "artifacts": [
-            "experiments/ep_kuramoto/n2_steering_census_pilot.json"
-          ],
-          "evidence_class": "void_receipt"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "N2-2",
-          "status": "referee_blocked",
+          "status": "open",
           "packet_id": "LM-N2-V3-CYCLE",
           "predicate": "The proposed short cycle supplies strict minima.",
           "nulls": [
@@ -1552,10 +1592,8 @@
             "continuous twist sharing"
           ],
           "promotion_gate": "FATAL: finite-depth labels included transients and saddles.",
-          "artifacts": [
-            "docs/referee_transcripts/N2_V3_ROUND5_REFEREE_2026-07-11.md"
-          ],
-          "evidence_class": "referee_report"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "N2-3",
@@ -1718,9 +1756,19 @@
           "application_port": "parameter_update",
           "clock": "C1",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -1758,17 +1806,15 @@
       "experiment_ladder": [
         {
           "id": "TEMPORAL-1",
-          "status": "complete",
+          "status": "open",
           "packet_id": null,
           "predicate": "Within one settle, centered EP matches the local gradient.",
           "nulls": [
             "sign mutation"
           ],
           "promotion_gate": "Gradient parity passes.",
-          "artifacts": [
-            "Foundation/Rung0_Substrate/FiniteTempEP.lean"
-          ],
-          "evidence_class": "machine_checked"
+          "artifacts": [],
+          "evidence_class": "synthesis_only"
         },
         {
           "id": "TEMPORAL-2",
@@ -1919,9 +1965,19 @@
           "application_port": "parameter_update",
           "clock": "C1",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -2118,9 +2174,19 @@
           "application_port": "parameter_update",
           "clock": "C3",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -2164,9 +2230,7 @@
             "one operating point"
           ],
           "promotion_gate": "SYNTHESIS ONLY: current phase observations motivate a selector experiment but do not complete this rung.",
-          "artifacts": [
-            "STATE.md"
-          ],
+          "artifacts": [],
           "evidence_class": "synthesis_only"
         },
         {
@@ -2292,9 +2356,19 @@
           "application_port": "parameter_update",
           "clock": "C4",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -2345,9 +2419,7 @@
             "generic reservoir"
           ],
           "promotion_gate": "Later utility, not probe accuracy alone, keeps rising.",
-          "artifacts": [
-            "experiments/ep_kuramoto/depth_resolved_decode_results.json"
-          ],
+          "artifacts": [],
           "evidence_class": "synthesis_only"
         },
         {
@@ -2582,9 +2654,19 @@
           "application_port": "parameter_update",
           "clock": "C2",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -2838,9 +2920,19 @@
           "application_port": "parameter_update",
           "clock": "C2",
           "bounds": {
-            "policy": "packet_frozen_box",
-            "lower": "-declared_max",
-            "upper": "+declared_max",
+            "policy": "packet_frozen_symmetric",
+            "magnitude": {
+              "symbol": "declared_max",
+              "domain": "positive_finite"
+            },
+            "lower": {
+              "coefficient": -1,
+              "symbol": "declared_max"
+            },
+            "upper": {
+              "coefficient": 1,
+              "symbol": "declared_max"
+            },
             "units": "parameter-specific"
           },
           "scheduler_exclusions": [
@@ -3064,9 +3156,7 @@
             "optimized CPU EBM"
           ],
           "promotion_gate": "Measured throughput, RAM and watts are reported.",
-          "artifacts": [
-            "docs/THROUGHPUT_BENCH_2026-07-05.md"
-          ],
+          "artifacts": [],
           "evidence_class": "synthesis_only"
         },
         {
@@ -3280,9 +3370,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C5 producer commit",
-        "consumer_phase": "before C5 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C5_commit",
+        "consumer_phase": "before_C5_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3311,9 +3401,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C5 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C5_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3342,9 +3432,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3373,9 +3463,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3404,9 +3494,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3435,9 +3525,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3466,9 +3556,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3497,9 +3587,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C4 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C4_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3528,9 +3618,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3559,9 +3649,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3590,9 +3680,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3621,9 +3711,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C3 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C3_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3652,9 +3742,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C5 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C5_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3683,9 +3773,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3714,9 +3804,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3745,9 +3835,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3776,9 +3866,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3807,9 +3897,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3838,9 +3928,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3869,9 +3959,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3900,9 +3990,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3931,9 +4021,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3962,9 +4052,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -3993,9 +4083,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4024,9 +4114,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4055,9 +4145,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4086,9 +4176,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4117,9 +4207,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4148,9 +4238,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4179,9 +4269,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4210,9 +4300,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4241,9 +4331,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4272,9 +4362,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4303,9 +4393,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4334,9 +4424,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4365,9 +4455,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4396,9 +4486,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4427,9 +4517,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4458,9 +4548,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4489,9 +4579,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C3 producer commit",
-        "consumer_phase": "before C3 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C3_commit",
+        "consumer_phase": "before_C3_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4520,9 +4610,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C3 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C3_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4551,9 +4641,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C3 producer commit",
-        "consumer_phase": "before C3 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C3_commit",
+        "consumer_phase": "before_C3_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4582,9 +4672,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C3 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C3_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4613,9 +4703,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C3 producer commit",
-        "consumer_phase": "before C3 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C3_commit",
+        "consumer_phase": "before_C3_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4644,9 +4734,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C4 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C4_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4675,9 +4765,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4706,9 +4796,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C4 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C4_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4737,9 +4827,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4768,9 +4858,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4799,9 +4889,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4830,9 +4920,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4861,9 +4951,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4892,9 +4982,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4923,9 +5013,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4954,9 +5044,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C3 producer commit",
-        "consumer_phase": "before C3 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C3_commit",
+        "consumer_phase": "before_C3_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -4985,9 +5075,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C4 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C4_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5016,9 +5106,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5047,9 +5137,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5078,9 +5168,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C5 producer commit",
-        "consumer_phase": "before C5 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C5_commit",
+        "consumer_phase": "before_C5_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5109,9 +5199,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5140,9 +5230,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5171,9 +5261,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C3 producer commit",
-        "consumer_phase": "before C3 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C3_commit",
+        "consumer_phase": "before_C3_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5202,9 +5292,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5233,9 +5323,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C4 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C4_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5264,9 +5354,9 @@
         "delivery": "next_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal previous-epoch value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "previous_epoch_value"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5295,9 +5385,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5326,9 +5416,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5357,9 +5447,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5388,9 +5478,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5419,9 +5509,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5450,9 +5540,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C2 producer commit",
-        "consumer_phase": "before C2 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C2_commit",
+        "consumer_phase": "before_C2_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5481,9 +5571,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C4 producer commit",
-        "consumer_phase": "before C4 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C4_commit",
+        "consumer_phase": "before_C4_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5512,9 +5602,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C5 producer commit",
-        "consumer_phase": "before C5 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C5_commit",
+        "consumer_phase": "before_C5_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5543,9 +5633,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5574,9 +5664,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C0 producer commit",
-        "consumer_phase": "before C0 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C0_commit",
+        "consumer_phase": "before_C0_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -5605,9 +5695,9 @@
         "delivery": "same_epoch"
       },
       "phase_semantics": {
-        "producer_phase": "after C1 producer commit",
-        "consumer_phase": "before C1 consumer read",
-        "ordering": "causal same-epoch after-producer value"
+        "producer_phase": "after_C1_commit",
+        "consumer_phase": "before_C1_read",
+        "ordering": "same_epoch_after_producer"
       },
       "preconditions": [
         "source receipt is valid",
@@ -6030,6 +6120,11 @@
             "min_ticks": 1,
             "max_ticks": 1,
             "delivery": "next_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C5_commit",
+            "consumer_phase": "before_C0_read",
+            "ordering": "previous_epoch_value"
           }
         }
       ],
@@ -6085,6 +6180,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C1_commit",
+            "consumer_phase": "before_C1_read",
+            "ordering": "same_epoch_after_producer"
           }
         }
       ],
@@ -6141,6 +6241,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C2_commit",
+            "consumer_phase": "before_C2_read",
+            "ordering": "same_epoch_after_producer"
           }
         },
         {
@@ -6152,6 +6257,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C2_commit",
+            "consumer_phase": "before_C2_read",
+            "ordering": "same_epoch_after_producer"
           }
         },
         {
@@ -6163,6 +6273,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C2_commit",
+            "consumer_phase": "before_C2_read",
+            "ordering": "same_epoch_after_producer"
           }
         }
       ],
@@ -6220,6 +6335,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C5_commit",
+            "consumer_phase": "before_C5_read",
+            "ordering": "same_epoch_after_producer"
           }
         },
         {
@@ -6231,6 +6351,11 @@
             "min_ticks": 1,
             "max_ticks": 1,
             "delivery": "next_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C5_commit",
+            "consumer_phase": "before_C2_read",
+            "ordering": "previous_epoch_value"
           }
         },
         {
@@ -6242,6 +6367,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C5_commit",
+            "consumer_phase": "before_C5_read",
+            "ordering": "same_epoch_after_producer"
           }
         }
       ],
@@ -6298,6 +6428,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C0_commit",
+            "consumer_phase": "before_C0_read",
+            "ordering": "same_epoch_after_producer"
           }
         },
         {
@@ -6309,6 +6444,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C0_commit",
+            "consumer_phase": "before_C2_read",
+            "ordering": "same_epoch_after_producer"
           }
         },
         {
@@ -6320,6 +6460,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C0_commit",
+            "consumer_phase": "before_C0_read",
+            "ordering": "same_epoch_after_producer"
           }
         }
       ],
@@ -6377,6 +6522,11 @@
             "min_ticks": 0,
             "max_ticks": 1,
             "delivery": "same_epoch"
+          },
+          "phase_semantics": {
+            "producer_phase": "after_C3_commit",
+            "consumer_phase": "before_C3_read",
+            "ordering": "same_epoch_after_producer"
           }
         }
       ],

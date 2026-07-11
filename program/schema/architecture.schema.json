@@ -114,11 +114,33 @@
                 "application_port": {"type": "string", "minLength": 1},
                 "clock": {"type": "string"},
                 "bounds": {
-                  "type": "object", "required": ["policy", "lower", "upper", "units"],
+                  "type": "object", "required": ["policy", "magnitude", "lower", "upper", "units"],
                   "properties": {
-                    "policy": {"type": "string", "minLength": 1},
-                    "lower": {"type": "string", "minLength": 1},
-                    "upper": {"type": "string", "minLength": 1},
+                    "policy": {"const": "packet_frozen_symmetric"},
+                    "magnitude": {
+                      "type": "object", "required": ["symbol", "domain"],
+                      "properties": {
+                        "symbol": {"const": "declared_max"},
+                        "domain": {"const": "positive_finite"}
+                      },
+                      "additionalProperties": false
+                    },
+                    "lower": {
+                      "type": "object", "required": ["coefficient", "symbol"],
+                      "properties": {
+                        "coefficient": {"type": "number"},
+                        "symbol": {"const": "declared_max"}
+                      },
+                      "additionalProperties": false
+                    },
+                    "upper": {
+                      "type": "object", "required": ["coefficient", "symbol"],
+                      "properties": {
+                        "coefficient": {"type": "number"},
+                        "symbol": {"const": "declared_max"}
+                      },
+                      "additionalProperties": false
+                    },
                     "units": {"type": "string", "minLength": 1}
                   },
                   "additionalProperties": false
@@ -142,7 +164,24 @@
                 "predicate": {"type": "string", "minLength": 1},
                 "nulls": {"type": "array", "items": {"type": "string", "minLength": 1}},
                 "promotion_gate": {"type": "string", "minLength": 1},
-                "artifacts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["path", "sha256", "bytes", "commit", "claim_id", "packet_id", "event_id", "evidence_kind"],
+                    "properties": {
+                      "path": {"type": "string", "minLength": 1},
+                      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                      "bytes": {"type": "integer"},
+                      "commit": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+                      "claim_id": {"type": "string", "minLength": 1},
+                      "packet_id": {},
+                      "event_id": {"type": "string", "minLength": 1},
+                      "evidence_kind": {"enum": ["machine_checked", "empirical_result", "void_receipt", "referee_report"]}
+                    },
+                    "additionalProperties": false
+                  }
+                },
                 "evidence_class": {"enum": ["machine_checked", "empirical_result", "void_receipt", "referee_report", "synthesis_only"]}
               },
               "additionalProperties": false
@@ -190,9 +229,9 @@
           "phase_semantics": {
             "type": "object", "required": ["producer_phase", "consumer_phase", "ordering"],
             "properties": {
-              "producer_phase": {"type": "string", "minLength": 1},
-              "consumer_phase": {"type": "string", "minLength": 1},
-              "ordering": {"type": "string", "minLength": 1}
+              "producer_phase": {"type": "string", "pattern": "^after_C[0-9]+_commit$"},
+              "consumer_phase": {"type": "string", "pattern": "^before_C[0-9]+_read$"},
+              "ordering": {"enum": ["same_epoch_after_producer", "previous_epoch_value"]}
             },
             "additionalProperties": false
           },
@@ -243,12 +282,12 @@
       "type": "object",
       "required": ["id", "decision_owner", "gate_interface", "actuator_owner", "world_interface", "world_input_port", "forbidden_parallel_world_writers", "arbitration"],
       "properties": {
-        "id": {"const": "ACTUATOR-ROUTE-V1"},
-        "decision_owner": {"type": "string"},
-        "gate_interface": {"type": "string"},
-        "actuator_owner": {"type": "string"},
-        "world_interface": {"type": "string"},
-        "world_input_port": {"type": "string"},
+          "id": {"const": "ACTUATOR-ROUTE-V1"},
+          "decision_owner": {"const": "AGENCY"},
+          "gate_interface": {"const": "IF-AGENCY-MOUTH"},
+          "actuator_owner": {"const": "MOUTH"},
+          "world_interface": {"const": "IF-MOUTH-WORLD"},
+          "world_input_port": {"const": "action"},
         "forbidden_parallel_world_writers": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
         "arbitration": {"type": "string", "minLength": 1}
       },
@@ -274,10 +313,10 @@
           "criticality": {"enum": ["minimal_learner", "continual_language", "autonomous_mind", "thesis", "deployment"]},
           "claim_id": {},
           "blocks": {"type": "array", "items": {"type": "string"}},
-          "hidden_assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
-          "strongest_nulls": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "hidden_assumptions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "strongest_nulls": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
           "next_gate": {"type": "string", "minLength": 1},
-          "lean_targets": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          "lean_targets": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
         },
         "additionalProperties": false
       }
@@ -314,7 +353,7 @@
           "targets": {
             "type": "array", "minItems": 1,
             "items": {
-              "type": "object", "required": ["organ", "port", "consumer_clock", "latency"],
+              "type": "object", "required": ["organ", "port", "consumer_clock", "latency", "phase_semantics"],
               "properties": {
                 "organ": {"type": "string"},
                 "port": {"type": "string"},
@@ -326,6 +365,15 @@
                     "min_ticks": {"type": "integer"},
                     "max_ticks": {"type": "integer"},
                     "delivery": {"enum": ["same_epoch", "next_epoch"]}
+                  },
+                  "additionalProperties": false
+                },
+                "phase_semantics": {
+                  "type": "object", "required": ["producer_phase", "consumer_phase", "ordering"],
+                  "properties": {
+                    "producer_phase": {"type": "string", "pattern": "^after_C[0-9]+_commit$"},
+                    "consumer_phase": {"type": "string", "pattern": "^before_C[0-9]+_read$"},
+                    "ordering": {"enum": ["same_epoch_after_producer", "previous_epoch_value"]}
                   },
                   "additionalProperties": false
                 }
@@ -359,7 +407,7 @@
               "allowed_phases": {"type": "array", "minItems": 1, "items": {"type": "string"}},
               "forbidden_phases": {"type": "array", "minItems": 1, "items": {"type": "string"}},
               "information_radius": {"type": "string", "minLength": 1},
-              "autonomous_claim_compatible": {"type": "boolean"},
+              "autonomous_claim_compatible": {"const": false},
               "rule": {"type": "string", "minLength": 1}
             },
             "additionalProperties": false

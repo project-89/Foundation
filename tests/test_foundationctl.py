@@ -185,7 +185,8 @@ class ProgramValidationTests(unittest.TestCase):
                 if packet_mutation is not None:
                     packet_mutation(packets)
                 observed = CTL.architecture_validation_errors(
-                    architecture, context["claims"], packets, schema
+                    architecture, context["claims"], packets, schema,
+                    events=context["events"],
                 )
                 self.assertTrue(
                     any(expected in error for error in observed),
@@ -348,6 +349,74 @@ class ProgramValidationTests(unittest.TestCase):
             "capability profile identity replaced",
             rename_capability_profile,
             "required capability profile drift",
+        )
+
+        def free_form_phase(architecture):
+            architecture["interfaces"][0]["phase_semantics"]["producer_phase"] = "whenever"
+
+        rejected("free-form interface phase", free_form_phase, "producer phase must be")
+
+        def inconsistent_delivery_phase(architecture):
+            target = architecture["exogenous_channels"][0]["targets"][0]
+            target["phase_semantics"]["ordering"] = "same_epoch_after_producer"
+
+        rejected(
+            "exogenous delivery/phase disagreement",
+            inconsistent_delivery_phase,
+            "phase ordering disagrees with latency delivery",
+        )
+
+        def add_world_backdoor(architecture):
+            world = next(item for item in architecture["organs"] if item["id"] == "WORLD")
+            port = copy.deepcopy(world["input_ports"][0])
+            port["id"] = "backdoor_action"
+            world["input_ports"].append(port)
+            interface = copy.deepcopy(
+                next(item for item in architecture["interfaces"] if item["id"] == "IF-MOUTH-WORLD")
+            )
+            interface["id"] = "IF-MOUTH-WORLD-BACKDOOR"
+            interface["to_port"] = "backdoor_action"
+            architecture["interfaces"].append(interface)
+
+        rejected("alternate WORLD mutation port", add_world_backdoor, "WORLD input-port set drift")
+
+        def leave_language_enabled(architecture):
+            architecture["ablation_profiles"][0]["disabled_nodes"] = ["LANGUAGE"]
+            architecture["ablation_profiles"][0]["disabled_ports"] = ["EAR.teacher_geometry"]
+
+        rejected("partial language ablation", leave_language_enabled, "exact disabled_ports profile drift")
+
+        def fake_terminal_path(architecture):
+            step = architecture["organs"][0]["experiment_ladder"][0]
+            step["status"] = "complete"
+            step["evidence_class"] = "machine_checked"
+            step["artifacts"] = ["AGENT.md"]
+
+        rejected("path-only terminal evidence", fake_terminal_path, "closure receipt is not typed")
+
+        def hollow_named_gap(architecture):
+            gap = architecture["coverage_frontier"][0]
+            gap["blocks"] = []
+            gap["hidden_assumptions"] = []
+            gap["strongest_nulls"] = []
+            gap["lean_targets"] = []
+
+        rejected("hollow named gap", hollow_named_gap, "identity contract drift")
+
+        def reverse_parameter_bounds(architecture):
+            bounds = architecture["organs"][1]["trainable_parameters"][0]["bounds"]
+            bounds["lower"]["coefficient"] = 10
+            bounds["upper"]["coefficient"] = -10
+
+        rejected("reversed parameter bounds", reverse_parameter_bounds, "bounds are not ordered")
+
+        def bless_exogenous_autonomy(architecture):
+            architecture["exogenous_channels"][0]["legality"]["autonomous_claim_compatible"] = True
+
+        rejected(
+            "exogenous channel counts as autonomous evidence",
+            bless_exogenous_autonomy,
+            "exogenous data cannot count as autonomous evidence",
         )
 
     def test_clean_parent_import_records_git_root_path_and_blob(self):
