@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T09:24:47Z",
+  "branch": "codex/foundation-integration",
+  "commit": "6854794a48214555e470df96010a78e27d205386",
+  "content_sha256": "e69bad74347e68976947aba9d0dcf805e0c40cccca07d8c8fe98f2244d4e178e",
+  "id": "20260711T092447Z-LM-N2-V3-CYCLE-handoff-e69bad74347e",
+  "kind": "handoff",
+  "packet": "LM-N2-V3-CYCLE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-N2-V3-CYCLE.json",
+      "?? program/events/20260711T092447Z-LM-N2-V3-CYCLE-transition-0293ad65e6bc.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "No vehicle run before formal and instrument review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T092447Z-codex-sol-d27216bd",
+    "status": "complete",
+    "summary": "Retired the FATAL short-cycle §13 proposal. The C9 design memo is a new theory direction, not an amendment or verdict.",
+    "validation": [
+      "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md"
+    ]
+  },
+  "schema_version": 1
+}
