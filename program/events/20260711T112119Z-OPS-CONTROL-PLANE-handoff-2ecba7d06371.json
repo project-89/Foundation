@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:21:19.889628Z",
+  "branch": "codex/foundation-integration",
+  "commit": "939ea7a569d754608c83864c7e4083924541afa4",
+  "content_sha256": "2ecba7d063713c66f49a81e3ce8b1afe5c0483d5e4c17833d8cd0ffb93dd1303",
+  "id": "20260711T112119Z-OPS-CONTROL-PLANE-handoff-2ecba7d06371",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrate the re-refereed architecture candidate, regenerate all views and run full Lean/certificate CI."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T111902Z-codex-sol-342777f4",
+    "status": "complete",
+    "summary": "Closed the integration-discovered coordination gap: an assigned integrator may import only an exact, content-hash-valid, same-packet event whose identical Git blob predates the session on another branch. Builders and fabricated/new bytes remain rejected. Added a regression. Wired the quarantined N2 six-test battery into CI with an explicit countermodel-not-positive-evidence warning.",
+    "validation": [
+      "strict PASS; targeted integration-event test PASS; N2 checker 6/6 PASS; full control suite completed 18 dots"
+    ]
+  },
+  "schema_version": 1
+}
