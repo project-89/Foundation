@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-07-11T15:13:23.200333Z",
+  "branch": "codex/fnd-runtime-bridge",
+  "commit": "23eebac288c0df5c676ae1283b1317078f9382ea",
+  "content_sha256": "1c080e7225c10a2e177332146059e08f2f50f100f22157a253605813a820e557",
+  "id": "20260711T151323Z-FND-LEAN-MIND-BRIDGES-handoff-1c080e7225c1",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [
+      "?? docs/EP_RUNTIME_BRIDGE_REFEREE_2026-07-11.md",
+      "?? program/events/20260711T151310Z-FND-LEAN-MIND-BRIDGES-referee-180dd3ac6528.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator may merge the reviewed source, deterministically refresh generated/registry.yaml, run full bash ci/check.sh, and keep concrete Rust translation validation as a separate fresh candidate."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T150956Z-fresh-runtime-referee-d5eb30c8",
+    "status": "complete",
+    "summary": "Fresh design referee PASSed the narrow conditional runtime bridge at handoff tip 23eebac (scientific parent 48f0fe1). The report preserves explicit FATAL boundaries around Rust conformance, finite-depth EP, grounded N*, settle exits, f32/sparse refinement, and scheduler transitions.",
+    "validation": [
+      "lake env lean Foundation/Rung0_Substrate/EngineRuntimeBridge.lean; ./foundationctl check --strict; git diff --check 411f45e..48f0fe1"
+    ]
+  },
+  "schema_version": 1
+}
