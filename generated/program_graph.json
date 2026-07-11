@@ -169,7 +169,9 @@
             "source": {
               "description": "The replay input is hard-off for the complete profile.",
               "id": "minimal-replay-off",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -197,7 +199,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "minimal-ear-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -225,7 +229,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "minimal-mouth-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -253,7 +259,9 @@
             "source": {
               "description": "A packet-frozen script selects each decision supplied to MOUTH.",
               "id": "minimal-decision-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "minimal-adaptive-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -281,7 +289,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "minimal-temporal-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "TEMPORAL",
@@ -309,7 +319,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "minimal-learning-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "LEARNING",
@@ -337,7 +349,9 @@
             "source": {
               "description": "A packet-frozen script declares the retention write events.",
               "id": "minimal-write-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "minimal-adaptive-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "RETENTION",
@@ -365,7 +379,9 @@
             "source": {
               "description": "The complete schedule is frozen before execution.",
               "id": "minimal-frozen-schedule",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "BODY",
@@ -393,7 +409,9 @@
             "source": {
               "description": "The directional force is identically zero for the complete profile.",
               "id": "minimal-zero-wire",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "BODY",
@@ -443,7 +461,9 @@
             "source": {
               "description": "Archive replay is hard-off because ARCHIVE is omitted.",
               "id": "continual-replay-off",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -471,7 +491,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "continual-ear-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -499,7 +521,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "continual-mouth-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -527,7 +551,9 @@
             "source": {
               "description": "A packet-frozen script selects each decision supplied to MOUTH.",
               "id": "continual-decision-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "continual-language-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -555,7 +581,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "continual-temporal-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "TEMPORAL",
@@ -583,7 +611,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "continual-learning-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "LEARNING",
@@ -611,7 +641,9 @@
             "source": {
               "description": "A packet-frozen script declares the retention write events.",
               "id": "continual-write-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "continual-language-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "RETENTION",
@@ -680,7 +712,9 @@
             "source": {
               "description": "Archive replay is hard-off because ARCHIVE is omitted.",
               "id": "pi-replay-off",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -708,7 +742,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "pi-ear-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -736,7 +772,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "pi-mouth-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -764,7 +802,9 @@
             "source": {
               "description": "A packet-frozen script selects each measured decision supplied to MOUTH.",
               "id": "pi-decision-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "pi-product-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -792,7 +832,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "pi-temporal-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "TEMPORAL",
@@ -820,7 +862,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "pi-learning-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "LEARNING",
@@ -848,7 +892,9 @@
             "source": {
               "description": "A packet-frozen script declares retention write events during the measured workload.",
               "id": "pi-write-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "pi-product-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "RETENTION",
@@ -896,7 +942,9 @@
             "source": {
               "description": "The bench controller supplies a packet-frozen observation trace because WORLD is omitted.",
               "id": "analog-observation-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "analog-bench-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -924,7 +972,9 @@
             "source": {
               "description": "Archive replay is hard-off because ARCHIVE is omitted.",
               "id": "analog-replay-off",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -952,7 +1002,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "analog-ear-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "EAR",
@@ -980,7 +1032,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "analog-mouth-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -1008,7 +1062,9 @@
             "source": {
               "description": "The bench controller supplies a packet-frozen decision trace for readout parity.",
               "id": "analog-decision-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "analog-bench-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "MOUTH",
@@ -1036,7 +1092,9 @@
             "source": {
               "description": "The bench controller supplies a packet-frozen temporal-credit trace because TEMPORAL is omitted.",
               "id": "analog-temporal-script",
-              "kind": "external_controller"
+              "kind": "external_controller",
+              "owner": "analog-bench-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
             },
             "target": {
               "organ": "LEARNING",
@@ -1064,7 +1122,9 @@
             "source": {
               "description": "A frozen ALLOW value replaces the omitted agency gate.",
               "id": "analog-learning-allow",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "LEARNING",
@@ -1092,7 +1152,9 @@
             "source": {
               "description": "The complete bench schedule is frozen before execution.",
               "id": "analog-frozen-schedule",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "BODY",
@@ -1120,7 +1182,9 @@
             "source": {
               "description": "The directional force is identically zero for the complete bench profile.",
               "id": "analog-zero-wire",
-              "kind": "profile_constant"
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
             },
             "target": {
               "organ": "BODY",
@@ -1450,7 +1514,7 @@
         "status": "frontier"
       }
     ],
-    "version": "3.5.0-scout-profile-port-closure"
+    "version": "3.5.1-scout-profile-semantic-seal"
   },
   "claims": [
     {
