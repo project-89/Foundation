@@ -368,6 +368,71 @@ class ProgramValidationTests(unittest.TestCase):
             )
             self.assertIs(selected, current_pass)
 
+    def test_concurrent_frontier_is_conservative_but_branch_history_is_local(self):
+        concurrent_pass = {
+            "id": "concurrent-pass",
+            "at": "2099-01-01T00:00:00Z",
+            "payload": {"session": "pass-branch", "verdict": "PASS"},
+        }
+        concurrent_fatal = {
+            "id": "concurrent-fatal",
+            "at": "2000-01-01T00:00:00Z",
+            "payload": {"session": "fatal-branch", "verdict": "FATAL"},
+        }
+        pass_branch_transition = {
+            "id": "pass-branch-transition",
+            "at": "2099-01-01T00:01:00Z",
+        }
+        intros = {
+            "concurrent-pass": "pass-commit",
+            "concurrent-fatal": "fatal-commit",
+            "pass-branch-transition": "pass-transition-commit",
+        }
+        ancestors = {
+            ("pass-commit", "pass-commit"),
+            ("fatal-commit", "fatal-commit"),
+            ("pass-transition-commit", "pass-transition-commit"),
+            ("pass-commit", "pass-transition-commit"),
+            ("pass-commit", "merge-commit"),
+            ("fatal-commit", "merge-commit"),
+        }
+        with (
+            mock.patch.object(CTL, "event_intro_commit", side_effect=lambda event: intros[event["id"]]),
+            mock.patch.object(CTL, "commit_is_ancestor", side_effect=lambda left, right: (left, right) in ancestors),
+            mock.patch.object(CTL, "run_git", return_value="merge-commit"),
+        ):
+            branch_local = CTL.latest_causally_available_event(
+                [concurrent_pass, concurrent_fatal], pass_branch_transition
+            )
+            self.assertIs(branch_local, concurrent_pass)
+            merged_live = CTL.latest_live_transition_evidence(
+                [concurrent_pass, concurrent_fatal], "new-session"
+            )
+            self.assertIs(merged_live, concurrent_fatal)
+
+    def test_event_intro_cache_is_revision_scoped_across_head_advance(self):
+        path = "program/events/cache-head-advance.json"
+        head_one, head_two = "1" * 40, "2" * 40
+        intro_one, intro_two = "a" * 40, "b" * 40
+        heads = iter((head_one, head_two))
+
+        def fake_git(*args, **_kwargs):
+            if args == ("rev-parse", "HEAD"):
+                return next(heads)
+            if args[:2] == ("log", head_one):
+                return intro_one
+            if args[:2] == ("log", head_two):
+                return intro_two
+            raise AssertionError(args)
+
+        CTL.event_path_intro_commit_at.cache_clear()
+        try:
+            with mock.patch.object(CTL, "run_git", side_effect=fake_git):
+                self.assertEqual(CTL.event_path_intro_commit(path), intro_one)
+                self.assertEqual(CTL.event_path_intro_commit(path), intro_two)
+        finally:
+            CTL.event_path_intro_commit_at.cache_clear()
+
     def test_same_commit_review_order_is_deterministic_and_bounded(self):
         transition = {
             "id": "review-m",

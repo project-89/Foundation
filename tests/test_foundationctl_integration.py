@@ -212,6 +212,105 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertEqual(blocked.returncode, 2)
             self.assertIn("latest applicable review is FATAL", blocked.stderr)
 
+    def test_merged_concurrent_review_frontier_blocks_conservatively(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "concurrent-review-frontier")
+            packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
+            history_before = json.loads(packet_path.read_text(encoding="utf-8"))["history"]
+            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_1_REFEREE_2026-07-11.md"
+            report_sha = hashlib.sha256((repo / report).read_bytes()).hexdigest()
+            receipt = "20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9"
+            base = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
+
+            def write_review(
+                *, at: str, stamp: str, verdict: str, branch: str
+            ) -> Path:
+                core = {
+                    "schema_version": 1,
+                    "kind": "referee",
+                    "packet": "LM-SEMANTIC-EAR-MOUTH",
+                    "actor": "fresh-ear-mouth-referee",
+                    "at": at,
+                    "commit": base,
+                    "branch": branch,
+                    "payload": {
+                        "session": f"concurrent-{verdict.lower()}-fixture",
+                        "role": "referee",
+                        "review_kind": "prereg",
+                        "verdict": verdict,
+                        "report": report,
+                        "sha256": report_sha,
+                        "summary": f"concurrent {verdict} frontier fixture",
+                        "reviewed_commit": base,
+                        "artifact_receipt_ids": [receipt],
+                        "punch_closure_receipt_ids": [],
+                        "independence": "adversarial concurrent-merge fixture",
+                    },
+                }
+                canonical = json.dumps(core, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+                digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+                event_id = f"{stamp}-LM-SEMANTIC-EAR-MOUTH-referee-{digest[:12]}"
+                event = dict(core, id=event_id, content_sha256=digest)
+                path = repo / "program/events" / f"{event_id}.json"
+                path.write_text(
+                    json.dumps(event, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+                return path
+
+            pass_branch = "fixture/concurrent-pass"
+            fatal_branch = "fixture/concurrent-fatal"
+            run(repo, "git", "switch", "-c", pass_branch, base, expect=0)
+            pass_event = write_review(
+                at="2099-01-01T00:00:00Z",
+                stamp="20990101T000000Z",
+                verdict="PASS",
+                branch=pass_branch,
+            )
+            run(repo, "git", "add", str(pass_event.relative_to(repo)), expect=0)
+            run(repo, "git", "commit", "-m", "add concurrent future-dated PASS", expect=0)
+
+            run(repo, "git", "switch", "-c", fatal_branch, base, expect=0)
+            fatal_event = write_review(
+                at="2000-01-01T00:00:00Z",
+                stamp="20000101T000000Z",
+                verdict="FATAL",
+                branch=fatal_branch,
+            )
+            run(repo, "git", "add", str(fatal_event.relative_to(repo)), expect=0)
+            run(repo, "git", "commit", "-m", "add concurrent backdated FATAL", expect=0)
+
+            run(repo, "git", "switch", pass_branch, expect=0)
+            run(
+                repo, "git", "merge", "--no-ff", fatal_branch,
+                "-m", "merge concurrent review frontier", expect=0,
+            )
+            valid = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(valid.returncode, 0, valid.stdout)
+            self.assertEqual(
+                json.loads(packet_path.read_text(encoding="utf-8"))["history"],
+                history_before,
+            )
+
+            start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "fresh-ear-mouth-referee", "--provider", "other",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "referee",
+                "--mode", "write", "--path", report,
+                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            blocked = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
+                "--session", sid, "--reason", "concurrent FATAL must dominate PASS",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("latest applicable review is FATAL", blocked.stderr)
+
     def test_referee_report_must_be_exactly_committed_at_head(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             tmp = Path(tmp_text)
