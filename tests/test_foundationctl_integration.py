@@ -105,6 +105,113 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             "--report", report, "--summary", "committed report identity test",
         )
 
+    def test_later_backdated_review_does_not_rewrite_prior_history(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "causal-later-review")
+            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_1_REFEREE_2026-07-11.md"
+            reviewed_commit = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
+            core = {
+                "schema_version": 1,
+                "kind": "referee",
+                "packet": "LM-SEMANTIC-EAR-MOUTH",
+                "actor": "fresh-ear-mouth-referee",
+                # Deliberately false old wall-clock time: Git history, not this
+                # field, must keep the event out of the old transition's past.
+                "at": "2000-01-01T00:00:00Z",
+                "commit": reviewed_commit,
+                "branch": "codex/causal-later-review",
+                "payload": {
+                    "session": "later-backdated-review-fixture",
+                    "role": "referee",
+                    "review_kind": "prereg",
+                    "verdict": "FATAL",
+                    "report": report,
+                    "sha256": hashlib.sha256((repo / report).read_bytes()).hexdigest(),
+                    "summary": "later review cannot retroactively rewrite a transition",
+                    "reviewed_commit": reviewed_commit,
+                    "artifact_receipt_ids": [],
+                    "punch_closure_receipt_ids": [],
+                    "independence": "adversarial causal-history fixture",
+                },
+            }
+            canonical = json.dumps(core, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+            digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            event_id = f"20000101T000000Z-LM-SEMANTIC-EAR-MOUTH-referee-{digest[:12]}"
+            event = dict(core, id=event_id, content_sha256=digest)
+            event_path = repo / "program/events" / f"{event_id}.json"
+            event_path.write_text(
+                json.dumps(event, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            run(repo, "git", "add", str(event_path.relative_to(repo)), expect=0)
+            run(repo, "git", "commit", "-m", "add later backdated review", expect=0)
+            valid = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(valid.returncode, 0, valid.stdout)
+
+    def test_live_transition_sees_later_committed_backdated_fatal(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "live-backdated-fatal")
+            report = "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md"
+            report_sha = hashlib.sha256((repo / report).read_bytes()).hexdigest()
+
+            def write_review(at: str, stamp: str, verdict: str, reviewed_commit: str) -> Path:
+                core = {
+                    "schema_version": 1,
+                    "kind": "referee",
+                    "packet": "OPS-CONTROL-PLANE",
+                    "actor": "fresh-control-plane-referee",
+                    "at": at,
+                    "commit": reviewed_commit,
+                    "branch": "codex/live-backdated-fatal",
+                    "payload": {
+                        "session": f"committed-{verdict.lower()}-fixture",
+                        "role": "built_rig_referee",
+                        "review_kind": "software",
+                        "verdict": verdict,
+                        "report": report,
+                        "sha256": report_sha,
+                        "summary": f"committed {verdict} causal-order fixture",
+                        "reviewed_commit": reviewed_commit,
+                        "artifact_receipt_ids": [],
+                        "punch_closure_receipt_ids": [],
+                        "independence": "adversarial live-selection fixture",
+                    },
+                }
+                canonical = json.dumps(core, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+                digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+                event_id = f"{stamp}-OPS-CONTROL-PLANE-referee-{digest[:12]}"
+                event = dict(core, id=event_id, content_sha256=digest)
+                path = repo / "program/events" / f"{event_id}.json"
+                path.write_text(
+                    json.dumps(event, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+                return path
+
+            old_candidate = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
+            old_pass = write_review(
+                "2099-01-01T00:00:00Z", "20990101T000000Z", "PASS", old_candidate
+            )
+            run(repo, "git", "add", str(old_pass.relative_to(repo)), expect=0)
+            run(repo, "git", "commit", "-m", "commit old future-dated pass", expect=0)
+
+            later_candidate = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
+            later_fatal = write_review(
+                "2000-01-01T00:00:00Z", "20000101T000000Z", "FATAL", later_candidate
+            )
+            run(repo, "git", "add", str(later_fatal.relative_to(repo)), expect=0)
+            run(repo, "git", "commit", "-m", "commit later backdated fatal", expect=0)
+
+            sid = self.start_control_plane_referee(repo, report)
+            blocked = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
+                "--session", sid, "--reason", "later committed FATAL must dominate",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("latest applicable review is FATAL", blocked.stderr)
+
     def test_referee_report_must_be_exactly_committed_at_head(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             tmp = Path(tmp_text)
