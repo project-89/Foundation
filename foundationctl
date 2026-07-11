@@ -127,7 +127,8 @@ REQUIRED_ARCH_GAP_CONTRACTS = {
 REQUIRED_LANGUAGE_ABLATION = {
     "disabled_nodes": {"LANGUAGE"},
     "disabled_ports": {"EAR.teacher_geometry", "MOUTH.language_render"},
-    "disabled_exogenous": {"EX-TEACHER"},
+    "disabled_exogenous": {"EX-TEACHER", "EX-NUDGE", "EX-ARCHIVE-DATA"},
+    "allowed_exogenous": {"EX-GOAL", "EX-OUTCOME", "EX-WORK"},
     "preserved_path": "PATH-AUTONOMOUS-MIND",
     "required_capabilities": {
         "grounded_world_loop", "internal_state_evolution", "archive_replay",
@@ -138,10 +139,15 @@ REQUIRED_ACTUATION_ROUTE = {
     "id": "ACTUATOR-ROUTE-V1",
     "decision_owner": "AGENCY",
     "gate_interface": "IF-AGENCY-MOUTH",
+    "decision_interface": "IF-AGENCY-MOUTH-DECISION",
     "actuator_owner": "MOUTH",
     "world_interface": "IF-MOUTH-WORLD",
     "world_input_port": "action",
 }
+REQUIRED_ARCH_PORT_REGISTRY_SHA256 = "30bf46155fb2d93c621ab202747272c85189a62ab18004c10029df66f2ff97ea"
+REQUIRED_ARCH_INTERFACE_REGISTRY_SHA256 = "f0ea2b6d8db1917cc21a1910d6c78547fc2116ff39daa0fa7beae9ea9efe58d9"
+REQUIRED_ARCH_GAP_REGISTRY_SHA256 = "9e8988ebfa5b9bfb37db2b0f7a7542e43eea8e55944f78d99dd7f99db17c528c"
+REQUIRED_ARCH_EXOGENOUS_REGISTRY_SHA256 = "7a1e7acf7bb65b483a302d5edecdec33d92988073ee21899d98cdc8ce1ca945c"
 REQUIRED_ARCH_PATH_NODES = {
     "PATH-MINIMAL-ADAPTIVE": {
         "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
@@ -184,6 +190,9 @@ REQUIRED_RUNTIME_INTERFACES = {
     "IF-AGENCY-ARCHIVE": ("AGENCY", "archive_selection", "ARCHIVE", "agency_write_gate"),
     "IF-AGENCY-LEARNING": ("AGENCY", "decision_gate", "LEARNING", "agency_gate"),
     "IF-AGENCY-MOUTH": ("AGENCY", "decision_gate", "MOUTH", "agency_gate"),
+    "IF-AGENCY-MOUTH-DECISION": (
+        "AGENCY", "decision", "MOUTH", "agency_decision",
+    ),
     "IF-THOUGHT-AGENCY-UNCERTAINTY": ("THOUGHT", "uncertainty", "AGENCY", "uncertainty"),
     "IF-N2-WIRE": ("N2", "target_distribution", "WIRE", "predictive_target"),
     "IF-WIRE-BODY": ("WIRE", "directed_force", "BODY", "directed_force"),
@@ -612,6 +621,8 @@ def architecture_latency_errors(
         errors.append(f"{label}: latency basis_clock must equal producer_clock")
     if delivery == "next_epoch" and isinstance(minimum, int) and minimum < 1:
         errors.append(f"{label}: next_epoch delivery requires min_ticks >= 1")
+    if delivery == "same_epoch" and isinstance(minimum, int) and minimum < 1:
+        errors.append(f"{label}: same_epoch after-commit delivery requires min_ticks >= 1")
     if feedback and delivery != "next_epoch":
         errors.append(f"{label}: feedback must use next_epoch delivery")
     producer_order = clock_orders.get(producer_clock)
@@ -814,6 +825,21 @@ def architecture_validation_errors(
         errors.append(
             f"architecture WORLD input-port set drift: {sorted(world_input_ids)} != ['action']"
         )
+    port_registry = sorted(
+        (
+            {"organ": organ.get("id"), "direction": direction, **port}
+            for organ in architecture.get("organs", [])
+            for direction, ports in (
+                ("input", organ.get("input_ports", [])),
+                ("output", organ.get("output_ports", [])),
+            )
+            for port in ports
+            if isinstance(port, dict)
+        ),
+        key=lambda item: (str(item.get("organ")), str(item.get("direction")), str(item.get("id"))),
+    )
+    if record_sha256(port_registry) != REQUIRED_ARCH_PORT_REGISTRY_SHA256:
+        errors.append("architecture port registry differs from the reviewed closed contract")
     for organ_id, deps in organ_edges.items():
         for dep in deps:
             if dep not in organ_ids:
@@ -911,6 +937,12 @@ def architecture_validation_errors(
             errors.append(
                 f"architecture runtime interface {required_id} endpoint drift: {observed} != {endpoint}"
             )
+    interface_registry = sorted(
+        (item for item in architecture.get("interfaces", []) if isinstance(item, dict)),
+        key=lambda item: str(item.get("id")),
+    )
+    if record_sha256(interface_registry) != REQUIRED_ARCH_INTERFACE_REGISTRY_SHA256:
+        errors.append("architecture interface registry differs from the reviewed closed contract")
     for organ_id, deps in organ_edges.items():
         for dep in deps:
             if (dep, organ_id) not in interface_pairs:
@@ -1000,6 +1032,12 @@ def architecture_validation_errors(
             f"missing={sorted(REQUIRED_ARCH_EXOGENOUS_IDS - exogenous_ids)} "
             f"extra={sorted(exogenous_ids - REQUIRED_ARCH_EXOGENOUS_IDS)}"
         )
+    exogenous_registry = sorted(
+        (item for item in architecture.get("exogenous_channels", []) if isinstance(item, dict)),
+        key=lambda item: str(item.get("id")),
+    )
+    if record_sha256(exogenous_registry) != REQUIRED_ARCH_EXOGENOUS_REGISTRY_SHA256:
+        errors.append("architecture exogenous registry differs from the reviewed closed contract")
 
     for (organ_id, port_id), port in input_ports.items():
         port_producers = producers.get((organ_id, port_id), [])
@@ -1045,6 +1083,14 @@ def architecture_validation_errors(
         or gate.get("to") != actuation.get("actuator_owner")
     ):
         errors.append("architecture actuation gate does not bind decision owner to actuator owner")
+    decision_interface = interfaces.get(actuation.get("decision_interface"), {})
+    if (
+        decision_interface.get("from") != actuation.get("decision_owner")
+        or decision_interface.get("from_port") != "decision"
+        or decision_interface.get("to") != actuation.get("actuator_owner")
+        or decision_interface.get("to_port") != "agency_decision"
+    ):
+        errors.append("architecture selected decision does not reach the declared actuator")
     world_interface = interfaces.get(actuation.get("world_interface"), {})
     if (
         world_interface.get("from") != actuation.get("actuator_owner")
@@ -1119,7 +1165,10 @@ def architecture_validation_errors(
     for ablation in ablations:
         if not isinstance(ablation, dict):
             continue
-        for field in ("disabled_nodes", "disabled_ports", "disabled_exogenous", "required_capabilities"):
+        for field in (
+            "disabled_nodes", "disabled_ports", "disabled_exogenous",
+            "allowed_exogenous", "required_capabilities",
+        ):
             if set(ablation.get(field, [])) != REQUIRED_LANGUAGE_ABLATION[field]:
                 errors.append(
                     f"architecture ablation {ablation.get('id')}: exact {field} profile drift"
@@ -1140,13 +1189,42 @@ def architecture_validation_errors(
             errors.append(
                 f"architecture ablation {ablation.get('id')}: unknown exogenous channels {unknown_exogenous}"
             )
+        unknown_allowed = sorted(set(ablation.get("allowed_exogenous", [])) - exogenous_ids)
+        if unknown_allowed:
+            errors.append(
+                f"architecture ablation {ablation.get('id')}: unknown allowed exogenous channels {unknown_allowed}"
+            )
+        disabled_exogenous = set(ablation.get("disabled_exogenous", []))
+        allowed_exogenous = set(ablation.get("allowed_exogenous", []))
+        if disabled_exogenous & allowed_exogenous or disabled_exogenous | allowed_exogenous != exogenous_ids:
+            errors.append(
+                f"architecture ablation {ablation.get('id')}: exogenous profile is not an exact partition"
+            )
+        disabled_nodes = set(ablation.get("disabled_nodes", []))
+        disabled_ports = set(ablation.get("disabled_ports", []))
+        for (organ_id, port_id), port in {**input_ports, **output_ports}.items():
+            if port.get("ablation_class") in {"language", "teacher"}:
+                port_ref = f"{organ_id}.{port_id}"
+                if organ_id not in disabled_nodes and port_ref not in disabled_ports:
+                    errors.append(
+                        f"architecture ablation {ablation.get('id')}: language-bearing surface {port_ref} remains live"
+                    )
+        for channel in architecture.get("exogenous_channels", []):
+            if channel.get("id") not in allowed_exogenous:
+                continue
+            for target in channel.get("targets", []):
+                target_ref = (target.get("organ"), target.get("port"))
+                contract = input_ports.get(target_ref, {})
+                if contract.get("ablation_class") in {"language", "teacher"}:
+                    errors.append(
+                        f"architecture ablation {ablation.get('id')}: allowed exogenous channel reaches a removed language surface"
+                    )
         preserved = path_records.get(ablation.get("preserved_path"))
         if preserved is None:
             errors.append(f"architecture ablation {ablation.get('id')}: unknown preserved path")
         else:
             if preserved.get("language_requirement") != "removable":
                 errors.append(f"architecture ablation {ablation.get('id')}: preserved path is not removable")
-            disabled_nodes = set(ablation.get("disabled_nodes", []))
             if disabled_nodes & set(preserved.get("nodes", [])):
                 errors.append(f"architecture ablation {ablation.get('id')}: disables a preserved-path node")
             missing_capabilities = sorted(
@@ -1189,6 +1267,12 @@ def architecture_validation_errors(
             f"missing={sorted(REQUIRED_ARCH_GAP_IDS - gap_ids)} "
             f"extra={sorted(gap_ids - REQUIRED_ARCH_GAP_IDS)}"
         )
+    gap_registry = sorted(
+        (item for item in architecture.get("coverage_frontier", []) if isinstance(item, dict)),
+        key=lambda item: str(item.get("id")),
+    )
+    if record_sha256(gap_registry) != REQUIRED_ARCH_GAP_REGISTRY_SHA256:
+        errors.append("architecture gap registry differs from the reviewed closed contract")
 
     ladder_ids: set[str] = set()
     closed_evidence = {
@@ -1230,6 +1314,14 @@ def architecture_validation_errors(
                     errors.append(f"experiment ladder {step_id}: closure receipt packet mismatch")
                 if artifact.get("evidence_kind") != evidence_class:
                     errors.append(f"experiment ladder {step_id}: closure receipt evidence-class mismatch")
+                expected_artifact_kinds = {
+                    "machine_checked": {"lean-proof", "machine-certificate"},
+                    "empirical_result": {"experiment-result"},
+                    "void_receipt": {"void-receipt"},
+                    "referee_report": {"referee-report"},
+                }.get(evidence_class, set())
+                if artifact.get("artifact_kind") not in expected_artifact_kinds:
+                    errors.append(f"experiment ladder {step_id}: closure receipt artifact-kind mismatch")
                 commit = artifact.get("commit")
                 path_text = artifact.get("path")
                 metadata = (
@@ -1251,8 +1343,46 @@ def architecture_validation_errors(
                     or payload.get("path") != path_text
                     or payload.get("sha256") != artifact.get("sha256")
                     or payload.get("bytes") != artifact.get("bytes")
+                    or payload.get("claim") != organ.get("claim_id")
+                    or payload.get("kind") != artifact.get("artifact_kind")
+                    or payload.get("command") != artifact.get("verification_command")
+                    or event.get("commit") != commit
                 ):
                     errors.append(f"experiment ladder {step_id}: closure receipt event mismatch")
+                packet = packets.get(packet_id, {}) if isinstance(packet_id, str) else {}
+                matching_packet_artifacts = [
+                    item for item in packet.get("artifacts", [])
+                    if isinstance(item, dict)
+                    and item.get("receipt_event_id") == event_id
+                    and item.get("path") == path_text
+                    and item.get("sha256") == artifact.get("sha256")
+                    and item.get("bytes") == artifact.get("bytes")
+                    and item.get("commit") == commit
+                    and item.get("status") == "verified"
+                    and item.get("gate_role") == "verdict"
+                ]
+                if len(matching_packet_artifacts) != 1:
+                    errors.append(
+                        f"experiment ladder {step_id}: closure receipt is not the packet's verified verdict artifact"
+                    )
+                claim = claims.get(organ.get("claim_id"), {})
+                formalization = claim.get("formalization", {})
+                if evidence_class == "machine_checked":
+                    if artifact.get("artifact_kind") == "lean-proof" and (
+                        not str(path_text).endswith(".lean")
+                        or not formalization.get("lean_decls")
+                        or artifact.get("verification_command") != f"lake env lean {path_text}"
+                    ):
+                        errors.append(f"experiment ladder {step_id}: Lean closure is not bound to claim declarations and command")
+                    if artifact.get("artifact_kind") == "machine-certificate" and (
+                        path_text not in formalization.get("certs", [])
+                        or not artifact.get("verification_command")
+                    ):
+                        errors.append(f"experiment ladder {step_id}: certificate closure is absent from claim formalization")
+                elif path_text not in {
+                    item.get("path") for item in claim.get("evidence", []) if isinstance(item, dict)
+                }:
+                    errors.append(f"experiment ladder {step_id}: closure artifact is absent from claim evidence")
             if status in closed_evidence:
                 if not isinstance(packet_id, str):
                     errors.append(f"experiment ladder {step_id}: terminal rung must be packet-bound")

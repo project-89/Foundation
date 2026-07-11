@@ -233,16 +233,19 @@ class ProgramValidationTests(unittest.TestCase):
         base_architecture = context["architecture"]
         base_packets = context["packets"]
 
-        def rejected(name, mutation, expected, packet_mutation=None):
+        def rejected(name, mutation, expected, packet_mutation=None, event_mutation=None):
             with self.subTest(mutation=name):
                 architecture = copy.deepcopy(base_architecture)
                 packets = copy.deepcopy(base_packets)
+                events = copy.deepcopy(context["events"])
                 mutation(architecture)
                 if packet_mutation is not None:
                     packet_mutation(packets)
+                if event_mutation is not None:
+                    event_mutation(events)
                 observed = CTL.architecture_validation_errors(
                     architecture, context["claims"], packets, schema,
-                    events=context["events"],
+                    events=events,
                 )
                 self.assertTrue(
                     any(expected in error for error in observed),
@@ -473,6 +476,115 @@ class ProgramValidationTests(unittest.TestCase):
             "exogenous channel counts as autonomous evidence",
             bless_exogenous_autonomy,
             "exogenous data cannot count as autonomous evidence",
+        )
+
+        def forge_typed_terminal(architecture):
+            step = architecture["organs"][0]["experiment_ladder"][0]
+            digest, size = CTL.committed_blob_metadata(CTL.run_git("rev-parse", "HEAD"), "foundationctl")
+            step.update({
+                "status": "complete",
+                "packet_id": "LM-ARCH-V3",
+                "evidence_class": "machine_checked",
+                "artifacts": [{
+                    "path": "foundationctl",
+                    "sha256": digest,
+                    "bytes": size,
+                    "commit": CTL.run_git("rev-parse", "HEAD"),
+                    "claim_id": "LM-WORLD-ACTION-LOOP",
+                    "packet_id": "LM-ARCH-V3",
+                    "event_id": "event-forged-terminal",
+                    "evidence_kind": "machine_checked",
+                    "artifact_kind": "machine-certificate",
+                    "verification_command": "./foundationctl check --strict",
+                }],
+            })
+
+        def forge_terminal_packet(packets):
+            packet = packets["LM-ARCH-V3"]
+            packet["stage"] = "complete"
+            digest, size = CTL.committed_blob_metadata(CTL.run_git("rev-parse", "HEAD"), "foundationctl")
+            packet["artifacts"].append({
+                "kind": "generic-file",
+                "path": "foundationctl",
+                "status": "verified",
+                "sha256": digest,
+                "bytes": size,
+                "commit": CTL.run_git("rev-parse", "HEAD"),
+                "receipt_event_id": "event-forged-terminal",
+                "gate_role": "verdict",
+            })
+
+        def forge_terminal_event(events):
+            digest, size = CTL.committed_blob_metadata(CTL.run_git("rev-parse", "HEAD"), "foundationctl")
+            events["event-forged-terminal"] = {
+                "id": "event-forged-terminal",
+                "kind": "artifact",
+                "packet": "LM-ARCH-V3",
+                "commit": CTL.run_git("rev-parse", "HEAD"),
+                "payload": {
+                    "path": "foundationctl",
+                    "sha256": digest,
+                    "bytes": size,
+                    "claim": "LM-WORLD-ACTION-LOOP",
+                    "kind": "machine-certificate",
+                    "command": "./foundationctl check --strict",
+                },
+            }
+
+        rejected(
+            "typed arbitrary bytes impersonate closure",
+            forge_typed_terminal,
+            "certificate closure is absent from claim formalization",
+            packet_mutation=forge_terminal_packet,
+            event_mutation=forge_terminal_event,
+        )
+
+        def delete_selected_decision(architecture):
+            agency = next(item for item in architecture["organs"] if item["id"] == "AGENCY")
+            agency["output_ports"] = [port for port in agency["output_ports"] if port["id"] != "decision"]
+
+        rejected("selected decision output deleted", delete_selected_decision, "unknown output port AGENCY.decision")
+
+        def add_hidden_language_route(architecture):
+            ear = next(item for item in architecture["organs"] if item["id"] == "EAR")
+            port = copy.deepcopy(ear["output_ports"][0])
+            port["id"] = "covert_utterance"
+            port["description"] = "utterance token stream"
+            port["representation"] = "utterance token stream"
+            port["ablation_class"] = "nonlanguage"
+            ear["output_ports"].append(port)
+
+        rejected("unclassified hidden language surface", add_hidden_language_route, "port registry differs")
+
+        def placeholder_gap_obligations(architecture):
+            gap = architecture["coverage_frontier"][0]
+            gap["hidden_assumptions"] = ["x"]
+            gap["strongest_nulls"] = ["x"]
+            gap["lean_targets"] = ["x"]
+
+        rejected("placeholder gap obligations", placeholder_gap_obligations, "gap registry differs")
+
+        def covert_goal_oracle(architecture):
+            goal = next(item for item in architecture["exogenous_channels"] if item["id"] == "EX-GOAL")
+            goal["source"]["id"] = "covert_answer_oracle"
+            goal["provenance"]["required_fields"] = ["x"]
+            goal["budget"]["accounting"] = "x"
+            goal["legality"]["information_radius"] = "global answer key"
+
+        rejected("exogenous oracle costume", covert_goal_oracle, "exogenous registry differs")
+
+        def zero_tick_same_clock(architecture):
+            interface = next(
+                item for item in architecture["interfaces"]
+                if item["producer_clock"] == item["consumer_clock"]
+                and item["latency"]["delivery"] == "same_epoch"
+            )
+            interface["latency"]["min_ticks"] = 0
+
+        rejected(
+            "zero-tick after-commit same-clock route",
+            zero_tick_same_clock,
+            "same_epoch after-commit delivery requires min_ticks >= 1",
         )
 
     def test_clean_parent_import_records_git_root_path_and_blob(self):
