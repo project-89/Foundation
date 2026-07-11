@@ -43,6 +43,22 @@ thing a human has to notice.
 The old YAML registry is **regenerated** from the Lean build on every CI run, so it can never
 diverge from reality. It is a report, not a source.
 
+### 1a. The research-program graph (2026-07-11)
+
+Lean remains the only authority for formal dependency/proof status. A second, deliberately thinner
+machine graph handles objects that are not Lean declarations: exact scientific claims, empirical
+campaign lifecycle, role separation, artifacts, Living Mind organs, and multi-provider ownership.
+
+- `program/claims/*.json` points to Lean declarations/certs/evidence without restating whether they pass.
+- `program/packets/*.json` tracks SCOUT→REFEREE→FREEZE→BUILD→FIRE→ADJUDICATE transitions.
+- `program/architecture/living_mind.json` makes organ assumptions/interfaces/experiment ladders explicit.
+- `foundationctl` validates these records, renders `generated/program_*`, guards overlapping write leases,
+  and provides a local provider-neutral inbox/handoff bus shared through the git common directory.
+
+Thus there are two non-competing truths: the kernel says what is formally proven; the program graph
+says what exact claim is being tested, by whom, against which null, and which artifact could promote it.
+CI cross-checks every claim's referenced Lean declaration against the generated kernel registry.
+
 ---
 
 ## 2. Node taxonomy (all drift-proof)

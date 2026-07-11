@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-TEMPORAL-CREDIT",
+  "title": "Local temporal credit",
+  "lane": "living_mind",
+  "statement": "Local forward-time learning assigns credit across successive settles to the event that caused a later outcome without a reverse graph traversal.",
+  "scope": "Within-equilibrium EP is proven. Cross-block credit is not supplied by that theorem; bridge, finite-temperature resurrection and rolling vehicles have been null, ambiguous or infeasible.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A task that requires active learned write across delay after passive carry is controlled, compared with eligibility/SR and BPTT.",
+  "assumptions": [
+    "Task requires learned history rather than passive carry",
+    "Readout is informative but cannot exploit uncontrolled state leakage",
+    "Delay and selection budgets are matched"
+  ],
+  "depends_on": ["LM-EP-LOCAL-LEARNING", "LM-RETENTION-CRITICAL"],
+  "formalization": {"lean_decls": ["Foundation.Rung0.finiteTempEP"], "certs": []},
+  "evidence": [
+    {"kind": "verdict", "path": "docs/EP_VEHICLE_VERDICT_2026-07-04.md", "status": "verified"},
+    {"kind": "design", "path": "docs/BRIDGE_TEST_2026-07-04.md", "status": "present"},
+    {"kind": "design", "path": "docs/BASIN_CREDIT_T_2026-07-04.md", "status": "present"},
+    {"kind": "prereg", "path": "docs/ROLLING_EP_PREREG_2026-07-08.md", "status": "present"}
+  ],
+  "strongest_falsifier": "Local/BPTT gap grows with delay, or carry-reset/shuffled-time controls show that apparent learning was passive state persistence.",
+  "next_obligation": "Build a commit-slot vehicle where passive carry cannot solve the task, then compare EP, eligibility/SR, matched recurrent baselines and BPTT."
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/event.schema.json",
+  "title": "Foundation immutable coordination/evidence event",
+  "type": "object",
+  "required": ["schema_version", "id", "kind", "packet", "actor", "at", "commit", "branch", "payload"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string"},
+    "kind": {"enum": ["handoff", "artifact", "transition", "referee", "decision"]},
+    "packet": {"type": "string"},
+    "actor": {"type": "string"},
+    "at": {"type": "string", "format": "date-time"},
+    "commit": {"type": "string"},
+    "branch": {"type": "string"},
+    "payload": {"type": "object"}
+  },
+  "additionalProperties": false
+}

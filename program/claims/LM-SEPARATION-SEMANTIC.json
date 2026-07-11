@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-SEPARATION-SEMANTIC",
+  "title": "Semantic separation through settle",
+  "lane": "living_mind",
+  "statement": "Distinct meanings remain distinguishable while paraphrases remain close after the physical settle, including on unseen styles.",
+  "scope": "A fixed M-1 input map transmits imported semantic structure. Learned held-out semantic organization is not established.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "Held-out relational/paraphrase geometry after settle, not seen-seen memorization or raw token-ID separation.",
+  "assumptions": [
+    "Upstream semantic targets have an explicit metric",
+    "Gain and model selection occur on disjoint data"
+  ],
+  "depends_on": ["LM-EAR-SEMANTIC", "LM-BODY-RECIPROCAL"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.differentiation_separates",
+      "Foundation.Rung0.fixedpoints_ne_of_nondegen",
+      "Foundation.Rung0.clamps_separate_of_nondegen"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "result", "path": "experiments/ep_kuramoto/drive_maps_verdict_results.json", "status": "verified"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/grown_encoder_results.json", "status": "verified"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/w2_intervention_results.json", "status": "verified"}
+  ],
+  "strongest_falsifier": "Learned map does not beat M-1, random JL, golden hash, scrambled/private targets and the no-settle ceiling on disjoint semantic variants.",
+  "next_obligation": "Unify this with the semantic-ear packet and require held-out synonym/style generalization plus causal task use."
+}

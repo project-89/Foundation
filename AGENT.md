@@ -8,6 +8,11 @@ a single day (2026-07-09), six of them the orchestrator's. The discipline is sca
 > distilled *judgment* (recurring traps, synthesis insights, roadmap, how to work with Michael). The
 > facts live in `git log` + `STATE.md`; that letter is the part that does not survive a context window.
 
+> **→ Then run `./foundationctl status` and `./foundationctl sessions`.** `STATE.md` is the compact
+> scientific synthesis; `program/` is the machine-checked claim/work/architecture graph; chat sessions
+> are never the only copy of a decision. Before writing, claim one packet and a non-overlapping path
+> lease from a branch/worktree. Full protocol: [`program/README.md`](program/README.md).
+
 ---
 
 ## §0. THE PRIME DIRECTIVE — SYMMETRIC SELECTION BUDGET
@@ -175,9 +180,12 @@ Authoritative sources, in order. **When prose and the compiler disagree, the com
 5. **`SCAFFOLD_STATUS.md`** — compiler-confirmed state (trust over any prose that sounds finished).
 6. **`generated/registry.yaml`** — the node ledger, **auto-generated** by `gen_views`. A `proven` node
    here is kernel-certified: `axiom_basis ⊆ {propext, Classical.choice, Quot.sound}`, `sorry: false`.
-7. **The dated errata + reconciliation docs** — `docs/ERRATA_2026-07-09.md` (both parts, E1–E11),
+7. **`generated/program_status.md` + the packet for your task** — generated operational view plus the
+   exact claim, assumptions, artifacts, role separation, and next legal transition. Never load every
+   dated document merely because it exists.
+8. **The dated errata + reconciliation docs** — `docs/ERRATA_2026-07-09.md` (both parts, E1–E11),
    `docs/SWEEP_RECONCILIATION_2026-07-09.md`, `docs/ARC_REVIEW_2026-07-09.md`. **Inherit these; never repeat them.**
-8. **Only then**, surface the specific prior work your task needs — from the index docs, not a blank grep:
+9. **Only then**, surface the specific prior work your task needs — from the index docs, not a blank grep:
    `docs/LT_MAP.md` (the 189-LT inventory + honest_status) · `docs/MIGRATION_STRATEGY.md` (the ordered
    Lean queue + next-10) · `docs/OPEN_DERIVATIONS.md` (the gap ledger: kind-A formalization vs kind-B physics).
 
@@ -294,6 +302,11 @@ rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
   builds. `gen_views` runs *interpreted* (`lake env lean --run`) — no native mathlib compile.
 - **The gate is machine-enforced:** `bash ci/check.sh` runs build · axiom gate · generated-purity · certs.
   A sorry'd `proven` node or a cross-rung leak turns it red. CI-on-remote is still an open action (self-reported off-CI until then).
+- **Provider-neutral coordination is machine-enforced:** `./foundationctl check --strict` validates claim,
+  packet, organ, evidence, role-separation, dependency, transition, and WIP invariants. `session-start`
+  refuses overlapping write scopes; `handoff` and `record-artifact` emit immutable committed events.
+  Codex/Fable/Hermes may share the bus, but same-model or cross-model agent review is still not an
+  independent scientific replication.
 
 ---
 

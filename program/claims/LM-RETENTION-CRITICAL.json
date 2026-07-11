@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-RETENTION-CRITICAL",
+  "title": "Critical-window retention",
+  "lane": "living_mind",
+  "statement": "The finite reciprocal 2D-XY body exhibits a power-marginal retention window, but useful task carry from that window remains open.",
+  "scope": "Finite lattice correlation memory. It is not addressable archive memory, learned temporal credit, or evidence that bare 2/pi optimizes computation.",
+  "status": "empirical",
+  "priority": "P1",
+  "object_identity": "Power-law correlation/retention shape near the renormalized transition, distinct from the imported bare K_BKT value and from task memory.",
+  "assumptions": [
+    "Finite 2D-XY physics and calibrated estimator",
+    "K_BKT=2/pi remains imported where used"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.qlro_amplitude",
+      "Foundation.Bessel.band_edge_is_KBKT"
+    ],
+    "certs": ["certs/edge_memory_instrument/instrument_cert.py", "certs/edge_verdicts/verdict_record_cert.py"]
+  },
+  "evidence": [
+    {"kind": "verdict", "path": "docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md", "status": "verified"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/edge_memory_v2_results.json", "status": "verified"},
+    {"kind": "cert", "path": "certs/edge_verdicts/verdict_record_cert.py", "status": "verified"}
+  ],
+  "strongest_falsifier": "Bulk, exponential and spin-glass decoys defeat the correlation claim; carry-reset and BPTT controls defeat the task-memory claim.",
+  "next_obligation": "Run a full-shape critical-carry vehicle with certified settles, carry-reset, generic-medium and BPTT controls."
+}

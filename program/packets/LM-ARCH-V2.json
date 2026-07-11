@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "LM-ARCH-V2",
+  "title": "Living Mind Architecture V2 machine map",
+  "lane": "living_mind",
+  "claim_ids": ["LM-BODY-RECIPROCAL", "LM-EAR-SEMANTIC", "LM-BINDING-JOINT", "LM-RETENTION-CRITICAL", "LM-SEPARATION-SEMANTIC", "LM-ROUTING-DIRECTIONAL", "LM-N2-STEERING", "LM-MOUTH-LEARNED", "LM-ARCHIVE-REPLAY", "LM-THOUGHT-CONTINUOUS", "LM-HOMEOSTAT-MULTIPHASE", "LM-TEMPORAL-CREDIT", "LM-AGENCY-VIABILITY", "LM-LANGUAGE-CONTINUAL", "LM-DEPLOY-PI", "LM-DEPLOY-ANALOG"],
+  "stage": "complete",
+  "priority": "P0",
+  "work_kind": "synthesis",
+  "objective": "Record every required organ, interface, clock, assumption, dependency, honest state and experiment ladder in one machine-checked map.",
+  "success_criteria": ["Every organ references one atomic claim", "Dependency graph is acyclic", "Every organ has assumptions and experiment ladder", "Global architecture invariants separate reciprocal learning from directed computation"],
+  "prerequisites": [],
+  "roles": {"orchestrator": "michael", "author": "codex-sol", "referee": "repository-evidence-audit", "builder": "codex-sol", "built_rig_referee": "foundationctl", "executor": "foundationctl-render", "adjudicator": "foundationctl-check", "integrator": "codex-sol"},
+  "write_scope": ["program/architecture/living_mind.json", "program/claims/LM-*"],
+  "artifacts": [{"kind": "architecture", "path": "program/architecture/living_mind.json", "status": "verified"}],
+  "history": [{"stage": "complete", "at": "2026-07-11T08:25:00Z", "actor": "codex-sol", "reason": "Initial machine map grounded in Foundation HEAD 6ddb7c3 and verified artifacts; open claims remain honestly frontier."}],
+  "next_action": "Keep the map synchronized through packet transitions and claim promotions; do not let dated prose override it."
+}

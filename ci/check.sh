@@ -14,9 +14,14 @@ echo "== Gate 1/2/3: gen_views axiom gate (no undeclared sorry; basis ⊆ allowl
 # EXITS NON-ZERO if any `proven` node has a sorry or an off-allowlist axiom.
 lake env lean --run Tools/GenViews.lean
 
-echo "== Gate 7: generated/ is a pure function of the build =="
-git diff --exit-code generated/registry.yaml \
-  || { echo "FAIL: generated/registry.yaml is stale — run gen_views and commit it"; exit 1; }
+echo "== Gate 3.5: research-program graph + provider coordination CLI =="
+./foundationctl check --strict
+./foundationctl render --check
+python3 -m unittest discover -s tests -p 'test_foundationctl.py'
+
+echo "== Gate 7: generated/ is a pure function of the build + program records =="
+git diff --exit-code generated/registry.yaml generated/program_status.md generated/program_graph.json \
+  || { echo "FAIL: generated views are stale — run gen_views and './foundationctl render', then commit"; exit 1; }
 
 echo "== Gate 4: numeric/empirical certs (standalone; no engine dependency) =="
 python3 certs/R0_value/r0_cert.py

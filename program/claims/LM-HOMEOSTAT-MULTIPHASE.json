@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-HOMEOSTAT-MULTIPHASE",
+  "title": "Multiphase homeostat",
+  "lane": "living_mind",
+  "statement": "An endogenous controller moves the body among function-specific phases while preserving viability and previously learned structure.",
+  "scope": "Current evidence supports a phase map—cold learning, ordered separation, critical-window retention, intermediate binding and task-dependent computation—not a closed-loop controller theorem.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "A controller evaluated against per-function best fixed points and a matched oracle schedule, not a post-hoc story about different optima.",
+  "assumptions": [
+    "Function-specific observables are measurable online",
+    "Switching does not erase prior function",
+    "Where used, K_BKT remains an imported value"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL", "LM-RETENTION-CRITICAL", "LM-SEPARATION-SEMANTIC", "LM-BINDING-JOINT"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.edge_law_pinned",
+      "Foundation.Rung0.saturated_ascent_tendsto_wall",
+      "Foundation.Rung0.product_saturated_ascent_tendsto_wall",
+      "Foundation.Rung0.reduced_l2_converges_and_pinned",
+      "Foundation.Rung0.fiedler_sum_zero"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "state", "path": "STATE.md", "status": "present"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/falsifier_2dxy_results.json", "status": "verified"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/binding_reservoir_null_results.json", "status": "verified"}
+  ],
+  "strongest_falsifier": "The endogenous controller does not beat the best fixed point or rate-matched hand schedule for the joint retention/binding/separation/learning objective.",
+  "next_obligation": "Pre-register separate rulers and matched switching budgets before coupling a homeostat to the full architecture."
+}

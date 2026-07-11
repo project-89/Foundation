@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-LANGUAGE-CONTINUAL",
+  "title": "Continual native language use",
+  "lane": "living_mind",
+  "statement": "The complete architecture learns and generates held-out language continually without backpropagation while retaining prior competence.",
+  "scope": "The historic Python EXP-103 positive was not replicated by the Rust pathway and cannot close semantics, readout, routing or temporal credit.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A causal held-out language and retention ladder with all learning local, not archive lookup, frozen-teacher knowledge or a tiny grammar fit.",
+  "assumptions": [
+    "Semantic ear, useful body, learned mouth and temporal organ pass independently",
+    "Fixed replay/archive budget",
+    "No hidden cloud teacher during evaluation or update"
+  ],
+  "depends_on": [
+    "LM-EAR-SEMANTIC",
+    "LM-BINDING-JOINT",
+    "LM-SEPARATION-SEMANTIC",
+    "LM-N2-STEERING",
+    "LM-MOUTH-LEARNED",
+    "LM-TEMPORAL-CREDIT",
+    "LM-HOMEOSTAT-MULTIPHASE"
+  ],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "state", "path": "STATE.md", "status": "present"},
+    {"kind": "campaign", "path": "docs/V14_LANGUAGE_CAMPAIGN_2026-07-05.md", "status": "present"},
+    {"kind": "prereg", "path": "docs/END_TO_END_PREREG_2026-07-08.md", "status": "present"}
+  ],
+  "strongest_falsifier": "A matched transformer/recurrent learner, mouth-only system or archive-only system dominates held-out utility, retention, samples-to-adapt or joules/update.",
+  "next_obligation": "Climb binary grammar, held-out variable binding, multi-hop, narrow stories and real streams only after the upstream organ gates close."
+}

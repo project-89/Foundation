@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "XFER-TEACHER-LATTICE",
+  "title": "Teacher geometry transfer to the living substrate",
+  "lane": "compression",
+  "statement": "A frozen teacher's static, routing and contrast geometry can be installed into the physical student so it reproduces held-out relational behavior with local learning.",
+  "scope": "Static equilibrium transfer is the first rung. Dynamic trajectory transfer remains blocked on temporal credit; final settled representations alone are insufficient.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "Causally measured teacher operator transferred into a named receiving organ and judged by held-out behavior/separatrix arrival.",
+  "assumptions": [
+    "Semantic ear and readable mouth exist",
+    "Teacher target is causal and leakage-free",
+    "Student and baseline receive matched supervision"
+  ],
+  "depends_on": ["XFER-COMPRESSION-GEOMETRY", "LM-EAR-SEMANTIC", "LM-BODY-RECIPROCAL", "LM-MOUTH-LEARNED", "LM-TEMPORAL-CREDIT"],
+  "formalization": {"lean_decls": ["Foundation.Rung0.finiteTempEP"], "certs": []},
+  "evidence": [
+    {"kind": "spec", "path": "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md", "status": "present"},
+    {"kind": "parent-synthesis", "repo": "parent", "availability": "optional", "path": "coherence-lattice-compression/THE_GEOMETRY_OF_INTELLIGENCE_2026-07-07.md"}
+  ],
+  "strongest_falsifier": "Matched behavior cloning, randomized teacher geometry or static-feature distillation equals the transfer under the same student capacity and supervision.",
+  "next_obligation": "Run T0 semantic wire, T1 teacher instrument and T2 static transfer; admit contrast only with a separatrix-arrival probe and dynamics only after temporal credit closes."
+}

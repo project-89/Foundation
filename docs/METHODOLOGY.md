@@ -73,33 +73,38 @@ enforces it, **you are the gate.**
   regime. Documented traps: thermal-MC vs Kuramoto/PLM regime (lands at ~2.1 vs ~1.6); `k_eq`
   (≈0.8, dead-bond-diluted) vs `k_bulk` (≈1.6, physical).
 
-## 4. Tracking: one living STATE.md, ledger-as-backlog
+## 4. Tracking: one synthesis, two generated ledgers, packet-as-work
 
-There is **one** live tracker — `foundation/STATE.md` — updated *in place* every session. No
-per-session capsules, no global-handoff-to-load ritual; the handoff is simply "STATE.md is
-current." It holds: current focus · last verified state · ranked next actions · open frontiers ·
-errata-to-propagate · recent decisions. Keep it tight (~150 lines); archive history, don't
-accrete it.
+`foundation/STATE.md` remains the compact scientific synthesis and is updated in place. It is not
+asked to serialize dozens of simultaneous workers. Machine-current operations live in atomic
+`program/claims/*.json`, `program/packets/*.json`, and `program/architecture/living_mind.json`;
+`./foundationctl render` generates the compact status/graph views. Immutable packet events preserve
+handoffs and artifact receipts. There are no free-floating narrative session capsules and no chat-only
+decisions: every durable handoff names a packet, actor, commit, validation, next actions, and dirty paths.
 
-The **backlog is the epistemic ledger** in `COHERENCE_FIRST_FOUNDATION.md` (and, once generated,
-`generated/registry.yaml`). You do not author a task list — you read the ledger:
+The **scientific backlog is the epistemic ledger** in the compiled `generated/registry.yaml` plus the
+atomic claim graph. The **execution backlog** is derived from packet dependencies and stages. You do
+not maintain a parallel prose roadmap:
 
 - `frontier` node → an open research task
 - `empirical` / `imported` node → a "promote me if a stronger mode is reachable" task
 - recorded erratum not yet propagated → a "propagate me into the source paper/registry" task
+- dependency-unblocked packet → the next legal unit of work (`./foundationctl next`)
 
-When a node is proven, it leaves the backlog automatically. This is drift-proof by construction:
-the task list cannot diverge from the rigor state because it *is* the rigor state.
+When a node is proven or a packet lands a verdict, the generated views change automatically. Claims
+do not become proven merely because a packet completes; an adjudicated promotion must link the exact
+Lean declaration, cert, or frozen empirical artifact.
 
 ## 5. The session shape
 
 ```
-  start  → read AGENT.md → read STATE.md (focus + ranked next actions)
-  pick   → from {frontier nodes} ∪ {promote-me nodes} ∪ {errata-to-propagate}
+  start  → read AGENT.md → STATE.md → foundationctl status/sessions
+  claim  → session-start on one packet + non-overlapping write scope in a worktree
+  pick   → from foundationctl next (frontier/promote/errata packets)
   work   → run the core loop (§1), verifying at the right mode (§2), with the discipline (§3)
-  record → update STATE.md in place; update the ledger node's status + cert
+  record → artifact receipt + packet transition + immutable handoff event
   check  → no ghost citations; every new claim has a passing cert at its mode
-  commit → message states what was verified vs claimed; Co-Authored-By line
+  commit → message states what was verified vs claimed; update STATE synthesis only when warranted
 ```
 
 No global handoff to author. The next agent reads AGENT.md → STATE.md and picks a ranked task.

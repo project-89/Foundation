@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-DEPLOY-PI",
+  "title": "Raspberry Pi continual learner",
+  "lane": "living_mind",
+  "statement": "A validated backprop-free continual-learning task runs interactively on actual Raspberry Pi hardware with certified settle error and favorable wall-plug adaptation efficiency.",
+  "scope": "Current throughput is measured on an M1 and projected to Pi. No Pi end-to-end living-mind measurement exists.",
+  "status": "frontier",
+  "priority": "P2",
+  "object_identity": "Actual Pi wall-clock, RAM, temperature and joules including every settle, update and I/O at matched task utility.",
+  "assumptions": [
+    "The language/continual organ passes before deployment claims",
+    "All computation and update energy is metered",
+    "Conventional quantized baselines use the same hardware"
+  ],
+  "depends_on": ["LM-LANGUAGE-CONTINUAL"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "spec", "path": "docs/OPERATIONAL_SPEC_PI_DEMO_2026-07-05.md", "status": "present"},
+    {"kind": "benchmark", "path": "docs/THROUGHPUT_BENCH_2026-07-05.md", "status": "present"}
+  ],
+  "strongest_falsifier": "A conventional quantized small model wins on equal-utility tokens/J, learning-gain/J, RAM or latency once all settles and updates are counted.",
+  "next_obligation": "Run a Pi kernel microbenchmark now; reserve the mind claim for an ear-body-mouth continual loop with retention."
+}

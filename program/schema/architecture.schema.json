@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/architecture.schema.json",
+  "title": "Foundation Living Mind architecture",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "version",
+    "north_star",
+    "global_invariants",
+    "clocks",
+    "organs",
+    "interfaces",
+    "critical_path"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string"},
+    "title": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "north_star": {"type": "string", "minLength": 1},
+    "global_invariants": {"type": "array", "items": {"type": "string"}},
+    "clocks": {"type": "array", "items": {"type": "object"}},
+    "organs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "claim_id", "state", "assumptions", "depends_on", "experiment_ladder"]
+      }
+    },
+    "interfaces": {"type": "array", "items": {"type": "object"}},
+    "critical_path": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

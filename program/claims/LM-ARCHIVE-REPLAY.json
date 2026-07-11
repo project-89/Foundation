@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-ARCHIVE-REPLAY",
+  "title": "Archive and causal replay",
+  "lane": "living_mind",
+  "statement": "Experience is written durably under a meaning-preserving key, retrieved across sessions, and replay causally improves consolidation or later behavior.",
+  "scope": "Parent archive/Flash machinery is a mine artifact. Foundation has not established substrate reasoning, learned writes or replay efficacy.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "Retrieval and replay-induced learning measured separately; not answer leakage, exact-example lookup or memory bytes mislabeled as reasoning.",
+  "assumptions": [
+    "Explicit writes and provenance",
+    "Semantic key independent of answer leakage",
+    "Fixed archive/replay budget"
+  ],
+  "depends_on": ["LM-EAR-SEMANTIC", "LM-SEPARATION-SEMANTIC"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "result", "path": "experiments/ep_kuramoto/flash_routing_results.json", "status": "verified"},
+    {"kind": "parent-spec", "repo": "parent", "availability": "optional", "path": "lattice_engine/docs/MEMORY_PRODUCT_SPEC_2026-07-05.md"}
+  ],
+  "strongest_falsifier": "Exact ID/entity lookup with equal storage matches the system, or replay/no-replay/random-replay arms show no causal consolidation benefit.",
+  "next_obligation": "Run one entity-key to archive to answer pipeline, then isolate replay efficacy with no-replay and random-replay controls."
+}

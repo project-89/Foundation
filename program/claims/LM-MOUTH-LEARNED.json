@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-MOUTH-LEARNED",
+  "title": "Locally learned mouth",
+  "lane": "living_mind",
+  "statement": "A local EP-trained output oscillator/readout converts settled internal state into held-out task symbols and contributes beyond mouth-off, unigram and shuffled controls.",
+  "scope": "Lean proves derivative existence and EP trainability, not readout efficacy. The first behavioral vehicle was unlearnable even by its BPTT ceiling and therefore void.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A learned physical output coupling on an informative held-out vehicle, not the legacy inert mouth or an oracle decoder.",
+  "assumptions": [
+    "Informative upstream state",
+    "BPTT/oracle vehicle clears its frozen informativeness margin",
+    "Matched readout capacity and held-out scoring"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL", "LM-EP-LOCAL-LEARNING"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.mouthCouplingEP",
+      "Foundation.Rung0.mouth_bond_hasDerivAt",
+      "Foundation.Rung0.mouthCouplingEP_affine"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/Mouth.lean", "status": "verified"},
+    {"kind": "prereg", "path": "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md", "status": "frozen"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/ear_mouth_training_results.json", "status": "verified"}
+  ],
+  "strongest_falsifier": "Oracle can decode but EP mouth cannot beat mouth-off/untrained/unigram; or oracle itself cannot decode, proving the body did not form the information.",
+  "next_obligation": "Build a fresh learnable vehicle and preserve mouth-off, untrained, phase-shuffle, d0 and BPTT/oracle controls."
+}

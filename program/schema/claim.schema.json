@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/claim.schema.json",
+  "title": "Foundation atomic scientific claim",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "lane",
+    "statement",
+    "scope",
+    "status",
+    "priority",
+    "object_identity",
+    "assumptions",
+    "depends_on",
+    "formalization",
+    "evidence",
+    "strongest_falsifier",
+    "next_obligation"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+    "title": {"type": "string", "minLength": 1},
+    "lane": {"type": "string"},
+    "statement": {"type": "string", "minLength": 1},
+    "scope": {"type": "string", "minLength": 1},
+    "status": {"enum": ["proven", "numeric", "empirical", "imported", "refuted", "frontier"]},
+    "priority": {"enum": ["P0", "P1", "P2", "P3"]},
+    "object_identity": {"type": "string", "minLength": 1},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "depends_on": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "formalization": {
+      "type": "object",
+      "required": ["lean_decls", "certs"],
+      "properties": {
+        "lean_decls": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "certs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "strongest_falsifier": {"type": "string", "minLength": 1},
+    "next_obligation": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

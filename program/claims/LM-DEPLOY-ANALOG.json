@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-DEPLOY-ANALOG",
+  "title": "Analog resonant deployment",
+  "lane": "living_mind",
+  "statement": "Physical oscillator hardware realizes the reciprocal settle and local EP contrast with favorable energy-delay after sensing, programming, readout and drift are counted.",
+  "scope": "The program currently has no physical array measurement. Physical relaxation replacing a digital settle is a motivation, not evidence.",
+  "status": "frontier",
+  "priority": "P3",
+  "object_identity": "Measured programmable reciprocal oscillator array with on-device input/readout/learning, not an Ising solver or simulated energy count.",
+  "assumptions": [
+    "Programmable reciprocal couplings and bounded device drift",
+    "All ADC/DAC, calibration and control energy is included"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL", "LM-EAR-SEMANTIC", "LM-MOUTH-LEARNED"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "roadmap", "path": "docs/living_mind_paper/11_roadmap.md", "status": "present"}
+  ],
+  "strongest_falsifier": "Calibration, mixed-signal overhead, readout or drift erases the wall-plug advantage or simulator behavior fails to transfer.",
+  "next_obligation": "Start with 8–32 programmable oscillators and compare measured centered contrasts to digital finite differences before language claims."
+}

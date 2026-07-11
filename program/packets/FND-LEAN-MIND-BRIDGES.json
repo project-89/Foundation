@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "FND-LEAN-MIND-BRIDGES",
+  "title": "Living Mind engine-to-Lean bridge queue",
+  "lane": "foundation",
+  "claim_ids": ["LM-BODY-RECIPROCAL", "LM-EP-LOCAL-LEARNING", "LM-ROUTING-DIRECTIONAL", "LM-HOMEOSTAT-MULTIPHASE", "LM-TEMPORAL-CREDIT"],
+  "stage": "proposed",
+  "priority": "P0",
+  "work_kind": "formal",
+  "objective": "Replace same-name abstractions with typed correspondences from certified oscillator/coupling primitives to the Rust engine and scheduler invariants.",
+  "success_criteria": [
+    "Engine phase/coupling state has an explicit typed refinement map into the Lean model",
+    "Centered finite-time EP update and settle-error assumptions are named and machine checked where theorem-shaped",
+    "Overlay-off, K_succ-off and trainable/frozen scheduler invariants are formalized",
+    "Proof packets link to exact LT claims without smuggling values or empirical premises"
+  ],
+  "prerequisites": [],
+  "roles": {"orchestrator": "michael", "author": "unassigned-lean-author", "referee": "unassigned-lean-referee", "builder": "unassigned-lean-prover", "built_rig_referee": "unassigned", "executor": "foundation-ci", "adjudicator": "foundation-ci-audit", "integrator": "codex-sol"},
+  "write_scope": ["Foundation/Rung0_Substrate", "Foundation/Meta.lean", "Foundation.lean", "program/claims"],
+  "artifacts": [
+    {"kind": "queue", "path": "docs/LEAN_QUEUE_2026-07-08.md", "status": "present"},
+    {"kind": "engine-spec", "path": "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md", "status": "present"}
+  ],
+  "history": [
+    {"stage": "proposed", "at": "2026-07-11T08:20:00Z", "actor": "codex-sol", "reason": "Living Mind critical path requires engine/object correspondence rather than parallel names."}
+  ],
+  "next_action": "Atomize the first proof packet: engine oscillator/coupling refinement plus overlay-off EP scheduler invariant."
+}

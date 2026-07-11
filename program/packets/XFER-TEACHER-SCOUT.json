@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "XFER-TEACHER-SCOUT",
+  "title": "Transformer geometry transfer packet standard",
+  "lane": "compression",
+  "claim_ids": ["XFER-COMPRESSION-GEOMETRY", "XFER-TEACHER-LATTICE"],
+  "stage": "scout",
+  "priority": "P1",
+  "work_kind": "synthesis",
+  "objective": "Turn each parent compression finding into a receiving-organ transfer packet with a causal invariant and falsifier.",
+  "success_criteria": ["Teacher/model/layer named", "Operator and invariant named", "Minimal-pair contrast and causal ablation recorded", "Receiving organ and EP-compatible target recorded", "Behavioral falsifier recorded"],
+  "prerequisites": [],
+  "roles": {"orchestrator": "michael", "scout": "", "author": "", "referee": "", "builder": "", "built_rig_referee": "", "executor": "", "adjudicator": "", "integrator": "codex-sol"},
+  "write_scope": ["program/transfer", "program/claims/XFER-*"],
+  "artifacts": [{"kind": "parent-mine", "repo": "parent", "path": "coherence-lattice-compression/THE_GEOMETRY_OF_INTELLIGENCE_2026-07-07.md", "status": "expected"}],
+  "history": [{"stage": "scout", "at": "2026-07-11T08:30:00Z", "actor": "codex-sol", "reason": "Compression remains a microscope/teacher lane, not an independent source of Living Mind proof."}],
+  "next_action": "Create one T1 packet for a small frozen teacher and demonstrate held-out decision information plus causal ablation before transfer."
+}

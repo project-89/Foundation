@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-AGENCY-VIABILITY",
+  "title": "Agency and viability control",
+  "lane": "living_mind",
+  "statement": "Internal state causally selects Listen, Think, Replay, Learn and Speak actions that improve a predeclared viability objective under bounded resources.",
+  "scope": "Parent engine components do not establish an endogenous policy, learn-when-novel behavior, speak gating or organism-level viability.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "State-derived action selection with causal signal ablations and matched opportunity budgets, not a scripted scheduler.",
+  "assumptions": [
+    "Viability metric is external to the policy and cannot be gamed",
+    "Novelty is computed before storage",
+    "Action and compute budgets are matched"
+  ],
+  "depends_on": ["LM-THOUGHT-CONTINUOUS", "LM-ARCHIVE-REPLAY", "LM-MOUTH-LEARNED", "LM-HOMEOSTAT-MULTIPHASE"],
+  "formalization": {"lean_decls": [], "certs": []},
+  "evidence": [
+    {"kind": "parent-code", "repo": "parent", "availability": "optional", "path": "lattice_engine/src/gap_monitor.rs"},
+    {"kind": "parent-code", "repo": "parent", "availability": "optional", "path": "lattice_engine/src/living_mind.rs"}
+  ],
+  "strongest_falsifier": "External/static or random rate-matched schedulers match viability and signal ablations do not change action selection.",
+  "next_obligation": "Test a minimal two-action gate—Speak versus Wait or Learn versus Skip—where mistiming has a frozen measurable cost."
+}

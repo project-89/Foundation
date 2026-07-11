@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-ROUTING-DIRECTIONAL",
+  "title": "Directional content routing",
+  "lane": "living_mind",
+  "statement": "A current semantic state selects and delivers the correct distant value or successor through an explicitly directional channel, distinct from generic fading memory.",
+  "scope": "Static and in-energy routing variants have repeatedly failed. Cancellation proves that antisymmetric real coupling cannot be hidden inside the reciprocal cosine energy.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "Task delivery and separatrix-crossing trajectory consistency through an out-of-energy wire, not state decodability or archive lookup.",
+  "assumptions": [
+    "A clean semantic key exists before settle",
+    "The wire is outside the reciprocal EP energy during actuation",
+    "Memory and routing scores are dissociated"
+  ],
+  "depends_on": ["LM-SEPARATION-SEMANTIC", "LM-BODY-RECIPROCAL"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.kuramotoGrad_eq_symPart"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/Cancellation.lean", "status": "verified"},
+    {"kind": "design", "path": "docs/OVERLAY_LEARNING_LAW_2026-07-10.md", "status": "present"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/subcapacity_routing_results.json", "status": "verified"}
+  ],
+  "strongest_falsifier": "Exact/ID-keyed Flash and attention oracles succeed while every state-derived directional wire fails under matched actuation and open-set controls.",
+  "next_obligation": "Stop adding static in-energy address schemes; test a separately learned reciprocal predictor driving a fixed out-of-energy wire."
+}

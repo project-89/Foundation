@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/packet.schema.json",
+  "title": "Foundation work packet",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "lane",
+    "claim_ids",
+    "stage",
+    "priority",
+    "work_kind",
+    "objective",
+    "success_criteria",
+    "prerequisites",
+    "roles",
+    "write_scope",
+    "artifacts",
+    "history",
+    "next_action"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+    "claim_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "stage": {
+      "enum": [
+        "scout",
+        "proposed",
+        "referee_blocked",
+        "frozen",
+        "building",
+        "built_referee_blocked",
+        "ready_to_fire",
+        "running",
+        "adjudicating",
+        "complete",
+        "void",
+        "refuted",
+        "blocked",
+        "retired"
+      ]
+    },
+    "priority": {"enum": ["P0", "P1", "P2", "P3"]},
+    "work_kind": {"enum": ["empirical", "formal", "operations", "synthesis"]},
+    "success_criteria": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "prerequisites": {"type": "array", "items": {"type": "string"}},
+    "roles": {"type": "object"},
+    "write_scope": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {"type": "array", "items": {"type": "object"}},
+    "history": {"type": "array", "items": {"type": "object"}},
+    "next_action": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

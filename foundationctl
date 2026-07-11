@@ -1,0 +1,1095 @@
+#!/usr/bin/env python3
+"""Foundation research-program control plane.
+
+The repository is the durable mind of the research program. Chat sessions are
+workers. This CLI validates the committed epistemic graph, renders deterministic
+views, coordinates providers through a worktree-shared local bus, and records
+immutable handoffs/artifact receipts.
+
+No third-party Python packages are required.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+from pathlib import Path
+from typing import Any, Iterable
+
+
+ROOT = Path(__file__).resolve().parent
+PROGRAM = ROOT / "program"
+CLAIMS_DIR = PROGRAM / "claims"
+PACKETS_DIR = PROGRAM / "packets"
+EVENTS_DIR = PROGRAM / "events"
+POLICY_PATH = PROGRAM / "policy.json"
+ARCH_PATH = PROGRAM / "architecture" / "living_mind.json"
+CLAIM_SCHEMA_PATH = PROGRAM / "schema" / "claim.schema.json"
+PACKET_SCHEMA_PATH = PROGRAM / "schema" / "packet.schema.json"
+EVENT_SCHEMA_PATH = PROGRAM / "schema" / "event.schema.json"
+ARCH_SCHEMA_PATH = PROGRAM / "schema" / "architecture.schema.json"
+PROOF_REGISTRY = ROOT / "generated" / "registry.yaml"
+GENERATED_STATUS = ROOT / "generated" / "program_status.md"
+GENERATED_GRAPH = ROOT / "generated" / "program_graph.json"
+ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
+
+
+class ProgramError(RuntimeError):
+    pass
+
+
+def utc_now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def iso_now() -> str:
+    return utc_now().replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def parse_time(value: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def run_git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
+    proc = subprocess.run(
+        ["git", *args], cwd=cwd, text=True, capture_output=True, check=False
+    )
+    if check and proc.returncode:
+        raise ProgramError(proc.stderr.strip() or proc.stdout.strip())
+    return proc.stdout.strip()
+
+
+def read_json(path: Path) -> Any:
+    try:
+        with path.open(encoding="utf-8") as handle:
+            return json.load(handle)
+    except FileNotFoundError as exc:
+        raise ProgramError(f"missing required file: {path.relative_to(ROOT)}") from exc
+    except json.JSONDecodeError as exc:
+        raise ProgramError(f"invalid JSON in {path.relative_to(ROOT)}: {exc}") from exc
+
+
+def stable_json(value: Any) -> str:
+    return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def atomic_write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load_records(directory: Path) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    records: dict[str, dict[str, Any]] = {}
+    errors: list[str] = []
+    for path in sorted(directory.glob("*.json")):
+        try:
+            record = read_json(path)
+        except ProgramError as exc:
+            errors.append(str(exc))
+            continue
+        record_id = record.get("id") if isinstance(record, dict) else None
+        if not isinstance(record_id, str):
+            errors.append(f"{path.relative_to(ROOT)}: missing string id")
+            continue
+        if record_id in records:
+            errors.append(f"duplicate id {record_id}: {path.relative_to(ROOT)}")
+            continue
+        record["_path"] = str(path.relative_to(ROOT))
+        records[record_id] = record
+    return records, errors
+
+
+def parse_proof_registry() -> dict[str, str]:
+    if not PROOF_REGISTRY.exists():
+        raise ProgramError("generated/registry.yaml is missing; run gen_views")
+    decls: dict[str, str] = {}
+    current: str | None = None
+    for line in PROOF_REGISTRY.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"\s*- decl:\s*(\S+)\s*$", line)
+        if match:
+            current = match.group(1)
+            decls[current] = "unknown"
+            continue
+        match = re.match(r"\s*kind:\s*(\S+)\s*$", line)
+        if match and current:
+            decls[current] = match.group(1)
+    return decls
+
+
+def require_fields(record: dict[str, Any], fields: Iterable[str], label: str) -> list[str]:
+    return [f"{label}: missing required field '{field}'" for field in fields if field not in record]
+
+
+def detect_cycle(edges: dict[str, list[str]], label: str) -> list[str]:
+    errors: list[str] = []
+    visiting: set[str] = set()
+    done: set[str] = set()
+
+    def walk(node: str, trail: list[str]) -> None:
+        if node in visiting:
+            start = trail.index(node) if node in trail else 0
+            errors.append(f"{label} dependency cycle: {' -> '.join(trail[start:] + [node])}")
+            return
+        if node in done:
+            return
+        visiting.add(node)
+        for dep in edges.get(node, []):
+            if dep in edges:
+                walk(dep, trail + [node])
+        visiting.remove(node)
+        done.add(node)
+
+    for key in sorted(edges):
+        walk(key, [])
+    return sorted(set(errors))
+
+
+def repo_path_status(path_text: str, repo: str) -> tuple[bool, str]:
+    if repo == "external":
+        return True, "external"
+    if repo == "parent":
+        parent = ROOT.parent
+        path = (parent / path_text).resolve()
+        return path.exists(), str(path)
+    path = (ROOT / path_text).resolve()
+    try:
+        path.relative_to(ROOT)
+    except ValueError:
+        return False, f"escapes Foundation root: {path_text}"
+    return path.exists(), str(path)
+
+
+def validate_program(strict: bool = False) -> tuple[list[str], list[str], dict[str, Any]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    policy = read_json(POLICY_PATH)
+    claims, claim_load_errors = load_records(CLAIMS_DIR)
+    packets, packet_load_errors = load_records(PACKETS_DIR)
+    events, event_load_errors = load_records(EVENTS_DIR)
+    errors.extend(claim_load_errors)
+    errors.extend(packet_load_errors)
+    errors.extend(event_load_errors)
+    proof_decls = parse_proof_registry()
+
+    lanes = set(policy.get("lanes", {}))
+    claim_statuses = set(policy.get("claim_statuses", []))
+    stages = set(policy.get("packet_stages", []))
+    priorities = set(policy.get("priorities", []))
+
+    claim_fields = (
+        "id", "title", "lane", "statement", "scope", "status", "priority",
+        "object_identity", "assumptions", "depends_on", "formalization",
+        "evidence", "strongest_falsifier", "next_obligation",
+    )
+    claim_schema = read_json(CLAIM_SCHEMA_PATH)
+    if set(claim_schema.get("required", [])) != set(claim_fields):
+        errors.append("claim.schema.json required fields drift from foundationctl validator")
+    if set(claim_schema.get("properties", {}).get("status", {}).get("enum", [])) != claim_statuses:
+        errors.append("claim.schema.json status enum drifts from policy.json")
+    if set(claim_schema.get("properties", {}).get("priority", {}).get("enum", [])) != priorities:
+        errors.append("claim.schema.json priority enum drifts from policy.json")
+    claim_edges: dict[str, list[str]] = {}
+    for claim_id, claim in claims.items():
+        label = claim["_path"]
+        errors.extend(require_fields(claim, claim_fields, label))
+        if not ID_RE.match(claim_id):
+            errors.append(f"{label}: invalid id '{claim_id}'")
+        if claim.get("lane") not in lanes:
+            errors.append(f"{label}: unknown lane '{claim.get('lane')}'")
+        if claim.get("status") not in claim_statuses:
+            errors.append(f"{label}: invalid claim status '{claim.get('status')}'")
+        if claim.get("priority") not in priorities:
+            errors.append(f"{label}: invalid priority '{claim.get('priority')}'")
+        deps = claim.get("depends_on", [])
+        if not isinstance(deps, list):
+            errors.append(f"{label}: depends_on must be a list")
+            deps = []
+        claim_edges[claim_id] = [dep for dep in deps if isinstance(dep, str)]
+        for dep in claim_edges[claim_id]:
+            if dep not in claims:
+                errors.append(f"{label}: unknown claim dependency '{dep}'")
+        formal = claim.get("formalization", {})
+        for decl in formal.get("lean_decls", []) if isinstance(formal, dict) else []:
+            if decl not in proof_decls:
+                errors.append(f"{label}: Lean declaration absent from generated registry: {decl}")
+        for evidence in claim.get("evidence", []) if isinstance(claim.get("evidence"), list) else []:
+            if not isinstance(evidence, dict) or "kind" not in evidence:
+                errors.append(f"{label}: each evidence item requires kind")
+                continue
+            path_text = evidence.get("path")
+            if path_text:
+                present, resolved = repo_path_status(path_text, evidence.get("repo", "foundation"))
+                expectation = evidence.get("availability", "required")
+                if not present and expectation == "required":
+                    message = f"{label}: missing evidence path {path_text} ({resolved})"
+                    (errors if strict else warnings).append(message)
+    errors.extend(detect_cycle(claim_edges, "claim"))
+
+    packet_fields = (
+        "id", "title", "lane", "claim_ids", "stage", "priority", "work_kind",
+        "objective", "success_criteria", "prerequisites", "roles", "write_scope",
+        "artifacts", "history", "next_action",
+    )
+    packet_schema = read_json(PACKET_SCHEMA_PATH)
+    if set(packet_schema.get("required", [])) != set(packet_fields):
+        errors.append("packet.schema.json required fields drift from foundationctl validator")
+    if set(packet_schema.get("properties", {}).get("stage", {}).get("enum", [])) != stages:
+        errors.append("packet.schema.json stage enum drifts from policy.json")
+    if set(packet_schema.get("properties", {}).get("priority", {}).get("enum", [])) != priorities:
+        errors.append("packet.schema.json priority enum drifts from policy.json")
+    packet_edges: dict[str, list[str]] = {}
+    for packet_id, packet in packets.items():
+        label = packet["_path"]
+        errors.extend(require_fields(packet, packet_fields, label))
+        if not ID_RE.match(packet_id):
+            errors.append(f"{label}: invalid id '{packet_id}'")
+        if packet.get("lane") not in lanes:
+            errors.append(f"{label}: unknown lane '{packet.get('lane')}'")
+        if packet.get("stage") not in stages:
+            errors.append(f"{label}: invalid packet stage '{packet.get('stage')}'")
+        if packet.get("priority") not in priorities:
+            errors.append(f"{label}: invalid priority '{packet.get('priority')}'")
+        for claim_id in packet.get("claim_ids", []):
+            if claim_id not in claims:
+                errors.append(f"{label}: unknown claim id '{claim_id}'")
+        prereqs = packet.get("prerequisites", [])
+        packet_edges[packet_id] = [dep for dep in prereqs if isinstance(dep, str)]
+        for dep in packet_edges[packet_id]:
+            if dep not in packets:
+                errors.append(f"{label}: unknown packet prerequisite '{dep}'")
+        roles = packet.get("roles", {})
+        for left, right in policy.get("role_separation", []):
+            a, b = roles.get(left), roles.get(right)
+            if a and b and a == b:
+                errors.append(f"{label}: forbidden role collision {left}={right}={a}")
+        previous: str | None = None
+        for index, item in enumerate(packet.get("history", [])):
+            if not isinstance(item, dict) or not {"stage", "at", "actor"} <= set(item):
+                errors.append(f"{label}: history[{index}] requires stage, at, actor")
+                continue
+            current = item["stage"]
+            if current not in stages:
+                errors.append(f"{label}: history[{index}] invalid stage '{current}'")
+            if previous and current not in policy.get("transitions", {}).get(previous, []):
+                errors.append(f"{label}: illegal history transition {previous} -> {current}")
+            previous = current
+        if previous and packet.get("stage") != previous:
+            errors.append(f"{label}: stage '{packet.get('stage')}' != history tail '{previous}'")
+        for artifact in packet.get("artifacts", []):
+            if not isinstance(artifact, dict) or not {"kind", "path", "status"} <= set(artifact):
+                errors.append(f"{label}: artifact requires kind, path, status")
+                continue
+            if artifact["status"] in {"present", "frozen", "verified"}:
+                present, resolved = repo_path_status(artifact["path"], artifact.get("repo", "foundation"))
+                if not present:
+                    errors.append(f"{label}: artifact marked {artifact['status']} but missing: {resolved}")
+    errors.extend(detect_cycle(packet_edges, "packet"))
+
+    event_kinds = {"handoff", "artifact", "transition", "referee", "decision"}
+    event_schema = read_json(EVENT_SCHEMA_PATH)
+    if set(event_schema.get("properties", {}).get("kind", {}).get("enum", [])) != event_kinds:
+        errors.append("event.schema.json kind enum drifts from foundationctl validator")
+    for event_id, event in events.items():
+        label = event["_path"]
+        errors.extend(require_fields(
+            event,
+            ("schema_version", "id", "kind", "packet", "actor", "at", "commit", "branch", "payload"),
+            label,
+        ))
+        if event.get("schema_version") != 1:
+            errors.append(f"{label}: unsupported schema_version {event.get('schema_version')}")
+        if event.get("kind") not in event_kinds:
+            errors.append(f"{label}: invalid event kind {event.get('kind')}")
+        if event.get("packet") not in packets:
+            errors.append(f"{label}: unknown packet {event.get('packet')}")
+        if Path(label).stem != event_id:
+            errors.append(f"{label}: filename stem must equal event id {event_id}")
+        try:
+            parse_time(event.get("at", ""))
+        except (TypeError, ValueError):
+            errors.append(f"{label}: invalid event timestamp {event.get('at')}")
+        payload = event.get("payload", {})
+        if event.get("kind") in {"artifact", "referee"} and isinstance(payload, dict):
+            artifact_path = payload.get("path") or payload.get("report")
+            expected_hash = payload.get("sha256")
+            if artifact_path and expected_hash and not Path(artifact_path).is_absolute():
+                path = ROOT / artifact_path
+                if not path.is_file():
+                    errors.append(f"{label}: hashed evidence is missing: {artifact_path}")
+                elif sha256_file(path) != expected_hash:
+                    errors.append(f"{label}: SHA-256 mismatch for {artifact_path}")
+
+    architecture = read_json(ARCH_PATH)
+    architecture_fields = (
+        "schema_version", "id", "title", "version", "north_star", "global_invariants",
+        "clocks", "organs", "interfaces", "critical_path",
+    )
+    errors.extend(require_fields(architecture, architecture_fields, str(ARCH_PATH.relative_to(ROOT))))
+    arch_schema = read_json(ARCH_SCHEMA_PATH)
+    if set(arch_schema.get("required", [])) != set(architecture_fields):
+        errors.append("architecture.schema.json required fields drift from foundationctl validator")
+    organ_ids: set[str] = set()
+    organ_edges: dict[str, list[str]] = {}
+    for organ in architecture.get("organs", []):
+        label = f"{ARCH_PATH.relative_to(ROOT)} organ"
+        errors.extend(require_fields(organ, ("id", "name", "claim_id", "state", "assumptions", "depends_on", "experiment_ladder"), label))
+        organ_id = organ.get("id")
+        if organ_id in organ_ids:
+            errors.append(f"duplicate architecture organ id '{organ_id}'")
+        organ_ids.add(organ_id)
+        if organ.get("claim_id") not in claims:
+            errors.append(f"architecture organ {organ_id}: unknown claim {organ.get('claim_id')}")
+        organ_edges[organ_id] = organ.get("depends_on", [])
+    for organ_id, deps in organ_edges.items():
+        for dep in deps:
+            if dep not in organ_ids:
+                errors.append(f"architecture organ {organ_id}: unknown dependency {dep}")
+    errors.extend(detect_cycle(organ_edges, "architecture"))
+
+    active_stages = set(policy.get("active_stages", []))
+    active_packets = [p for p in packets.values() if p.get("stage") in active_stages]
+    limits = policy.get("wip_limits", {})
+    total_limit = limits.get("active_packets")
+    if total_limit is not None and len(active_packets) > total_limit:
+        errors.append(f"WIP limit exceeded: {len(active_packets)} active packets > {total_limit}")
+    for kind, limit in limits.get("by_work_kind", {}).items():
+        count = sum(p.get("work_kind") == kind for p in active_packets)
+        if count > limit:
+            errors.append(f"WIP limit exceeded for {kind}: {count} > {limit}")
+    running = [p for p in packets.values() if p.get("stage") == "running"]
+    if len(running) > limits.get("running_verdicts", 1):
+        errors.append(f"verdict concurrency exceeded: {len(running)} running")
+
+    context = {
+        "policy": policy,
+        "claims": claims,
+        "packets": packets,
+        "events": events,
+        "architecture": architecture,
+        "proof_decls": proof_decls,
+    }
+    return sorted(set(errors)), sorted(set(warnings)), context
+
+
+def clean_record(record: dict[str, Any]) -> dict[str, Any]:
+    return {key: value for key, value in record.items() if key != "_path"}
+
+
+def generated_graph(context: dict[str, Any]) -> dict[str, Any]:
+    claims = context["claims"]
+    packets = context["packets"]
+    architecture = context["architecture"]
+    return {
+        "schema_version": context["policy"]["schema_version"],
+        "claims": [
+            {
+                "id": cid,
+                "lane": claim["lane"],
+                "status": claim["status"],
+                "priority": claim["priority"],
+                "depends_on": claim["depends_on"],
+                "lean_decls": claim["formalization"].get("lean_decls", []),
+            }
+            for cid, claim in sorted(claims.items())
+        ],
+        "packets": [
+            {
+                "id": pid,
+                "lane": packet["lane"],
+                "stage": packet["stage"],
+                "priority": packet["priority"],
+                "work_kind": packet["work_kind"],
+                "claim_ids": packet["claim_ids"],
+                "prerequisites": packet["prerequisites"],
+            }
+            for pid, packet in sorted(packets.items())
+        ],
+        "event_count": len(context["events"]),
+        "architecture": {
+            "id": architecture["id"],
+            "version": architecture["version"],
+            "organs": [
+                {
+                    "id": organ["id"],
+                    "claim_id": organ["claim_id"],
+                    "state": organ["state"],
+                    "depends_on": organ["depends_on"],
+                }
+                for organ in architecture["organs"]
+            ],
+        },
+    }
+
+
+def status_mark(value: str) -> str:
+    return {
+        "proven": "PROVEN",
+        "numeric": "NUMERIC",
+        "empirical": "EMPIRICAL",
+        "imported": "IMPORTED",
+        "refuted": "REFUTED",
+        "frontier": "FRONTIER",
+    }.get(value, value.upper())
+
+
+def generated_status(context: dict[str, Any]) -> str:
+    policy = context["policy"]
+    claims = context["claims"]
+    packets = context["packets"]
+    architecture = context["architecture"]
+    lines = [
+        "# Foundation Program Status (generated)",
+        "",
+        "Do not edit. Generated by `./foundationctl render` from `program/` records.",
+        "",
+        f"- Claims: **{len(claims)}**",
+        f"- Work packets: **{len(packets)}**",
+        f"- Durable events: **{len(context['events'])}**",
+        f"- Living Mind organs: **{len(architecture['organs'])}**",
+        f"- Kernel proof nodes: **{len(context['proof_decls'])}**",
+        "",
+        "## Active work",
+        "",
+        "| priority | packet | lane | kind | stage | next action |",
+        "|---|---|---|---|---|---|",
+    ]
+    active = [p for p in packets.values() if p["stage"] in set(policy["active_stages"])]
+    for packet in sorted(active, key=lambda item: (item["priority"], item["id"])):
+        next_action = packet["next_action"].replace("|", "\\|").replace("\n", " ")
+        lines.append(
+            f"| {packet['priority']} | `{packet['id']}` | {packet['lane']} | "
+            f"{packet['work_kind']} | **{packet['stage']}** | {next_action} |"
+        )
+    if not active:
+        lines.append("| — | — | — | — | — | No active packets |")
+
+    lines += ["", "## Claim ledger", "", "| claim | lane | status | priority | Lean | next obligation |", "|---|---|---|---|---:|---|"]
+    for claim in sorted(claims.values(), key=lambda item: (item["lane"], item["id"])):
+        nxt = claim["next_obligation"].replace("|", "\\|").replace("\n", " ")
+        lines.append(
+            f"| `{claim['id']}` | {claim['lane']} | **{status_mark(claim['status'])}** | "
+            f"{claim['priority']} | {len(claim['formalization'].get('lean_decls', []))} | {nxt} |"
+        )
+
+    lines += ["", "## Living Mind dependency ladder", ""]
+    for organ in architecture["organs"]:
+        deps = ", ".join(f"`{dep}`" for dep in organ["depends_on"]) or "—"
+        lines.append(
+            f"- **{organ['name']}** (`{organ['id']}`, {organ['state']}) ← {deps}; "
+            f"claim `{organ['claim_id']}`."
+        )
+    lines += ["", "## WIP policy", ""]
+    limits = policy["wip_limits"]
+    lines.append(
+        f"At most {limits['active_packets']} active packets, "
+        f"{limits['by_work_kind']['empirical']} empirical and "
+        f"{limits['by_work_kind']['formal']} formal, with "
+        f"{limits['running_verdicts']} verdict run at a time."
+    )
+    return "\n".join(lines) + "\n"
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    errors, warnings, context = validate_program(strict=args.strict)
+    for warning in warnings:
+        print(f"WARN: {warning}")
+    for error in errors:
+        print(f"FAIL: {error}")
+    if errors:
+        print(f"PROGRAM CHECK FAILED: {len(errors)} error(s), {len(warnings)} warning(s)")
+        return 1
+    event_count = len(context["events"])
+    print(
+        "PROGRAM CHECK PASS: "
+        f"{len(context['claims'])} claims, {len(context['packets'])} packets, "
+        f"{event_count} {'event' if event_count == 1 else 'events'}, "
+        f"{len(context['architecture']['organs'])} organs, "
+        f"{len(context['proof_decls'])} Lean nodes"
+    )
+    return 0
+
+
+def cmd_render(args: argparse.Namespace) -> int:
+    errors, warnings, context = validate_program(strict=True)
+    if errors:
+        for error in errors:
+            print(f"FAIL: {error}")
+        return 1
+    expected_status = generated_status(context)
+    expected_graph = stable_json(generated_graph(context))
+    expected = ((GENERATED_STATUS, expected_status), (GENERATED_GRAPH, expected_graph))
+    if args.check:
+        stale = []
+        for path, content in expected:
+            if not path.exists() or path.read_text(encoding="utf-8") != content:
+                stale.append(str(path.relative_to(ROOT)))
+        if stale:
+            print("FAIL: generated program views are stale: " + ", ".join(stale))
+            return 1
+        print("PROGRAM VIEWS CURRENT")
+        return 0
+    for path, content in expected:
+        atomic_write(path, content)
+        print(f"wrote {path.relative_to(ROOT)}")
+    return 0
+
+
+def coord_home() -> Path:
+    override = os.environ.get("FOUNDATION_COORD_HOME")
+    if override:
+        return Path(override).expanduser().resolve()
+    common = run_git("rev-parse", "--git-common-dir")
+    common_path = Path(common)
+    if not common_path.is_absolute():
+        common_path = (ROOT / common_path).resolve()
+    return common_path / "foundation-coordination-v1"
+
+
+@contextlib.contextmanager
+def bus_lock(home: Path):
+    home.mkdir(parents=True, exist_ok=True)
+    lock_path = home / ".lock"
+    with lock_path.open("a+", encoding="utf-8") as handle:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+def session_files(home: Path) -> list[Path]:
+    return sorted((home / "sessions").glob("*.json")) if (home / "sessions").exists() else []
+
+
+def active_sessions(home: Path, expire: bool = True) -> list[dict[str, Any]]:
+    now = utc_now()
+    sessions: list[dict[str, Any]] = []
+    for path in session_files(home):
+        try:
+            session = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if session.get("status") != "active":
+            continue
+        if parse_time(session["expires_at"]) <= now:
+            if expire:
+                session["status"] = "expired"
+                session["ended_at"] = iso_now()
+                atomic_write(path, stable_json(session))
+            continue
+        session["_path"] = str(path)
+        sessions.append(session)
+    return sessions
+
+
+def normalize_scope(value: str) -> str:
+    value = value.strip().replace("\\", "/")
+    value = re.sub(r"^\./", "", value)
+    return value.rstrip("/") or "*"
+
+
+def checked_scope(value: str) -> str:
+    scope = normalize_scope(value)
+    if scope == "*":
+        return scope
+    if Path(scope).is_absolute() or ".." in Path(scope).parts:
+        raise ProgramError(f"write scope must be a Foundation-relative prefix: {value!r}")
+    if any(char in scope for char in "?[]*"):
+        raise ProgramError(
+            f"write scope supports exact directory/file prefixes, not globs: {value!r}; use its parent directory"
+        )
+    return scope
+
+
+def scopes_overlap(left: str, right: str) -> bool:
+    left, right = normalize_scope(left), normalize_scope(right)
+    if "*" in {left, right}:
+        return True
+    return left == right or left.startswith(right + "/") or right.startswith(left + "/")
+
+
+def safe_name(value: str) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "-", value).strip("-")
+    if not cleaned:
+        raise ProgramError(f"unsafe empty name derived from {value!r}")
+    return cleaned
+
+
+def cmd_session_start(args: argparse.Namespace) -> int:
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run ./foundationctl check")
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
+    if args.role not in context["policy"]["roles"]:
+        raise ProgramError(f"unknown role {args.role}")
+    if not (0.0 < args.ttl_hours <= 168.0):
+        raise ProgramError("--ttl-hours must be > 0 and <= 168")
+    assigned = context["packets"][args.packet].get("roles", {}).get(args.role, "")
+    if assigned and assigned != args.actor and not args.override_assignment:
+        raise ProgramError(
+            f"packet assigns role {args.role} to {assigned}, not {args.actor}; use --override-assignment with a recovery note"
+        )
+    if args.override_assignment and not args.recovery_note:
+        raise ProgramError("--override-assignment requires --recovery-note")
+    branch = run_git("branch", "--show-current") or "DETACHED"
+    dirty = run_git("status", "--porcelain")
+    if args.mode == "write" and branch == "main" and not args.allow_main:
+        raise ProgramError("write sessions must use a non-main branch/worktree (pass --allow-main only for recovery)")
+    if args.mode == "write" and dirty and not args.allow_dirty:
+        raise ProgramError("write session worktree is already dirty; claim it before editing or pass --allow-dirty with a recovery note")
+    scopes = [checked_scope(scope) for scope in (args.path or ["*"])]
+    home = coord_home()
+    with bus_lock(home):
+        sessions = active_sessions(home)
+        if args.mode == "write":
+            for other in sessions:
+                if other.get("mode") != "write":
+                    continue
+                for left in scopes:
+                    for right in other.get("write_scope", []):
+                        if scopes_overlap(left, right):
+                            raise ProgramError(
+                                f"write-scope collision with {other['id']} ({other['actor']}): {left} vs {right}"
+                            )
+        now = utc_now()
+        session_id = f"{now.strftime('%Y%m%dT%H%M%SZ')}-{safe_name(args.actor)}-{uuid.uuid4().hex[:8]}"
+        session = {
+            "schema_version": 1,
+            "id": session_id,
+            "actor": args.actor,
+            "provider": args.provider,
+            "model": args.model or "unspecified",
+            "packet": args.packet,
+            "role": args.role,
+            "mode": args.mode,
+            "write_scope": scopes if args.mode == "write" else [],
+            "branch": branch,
+            "worktree": str(ROOT),
+            "base_commit": run_git("rev-parse", "HEAD"),
+            "started_at": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "expires_at": (now + dt.timedelta(hours=args.ttl_hours)).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "status": "active",
+            "recovery_note": args.recovery_note,
+        }
+        path = home / "sessions" / f"{session_id}.json"
+        atomic_write(path, stable_json(session))
+    print(session_id)
+    print(f"coord_home={home}")
+    return 0
+
+
+def find_session(home: Path, session_id: str) -> tuple[Path, dict[str, Any]]:
+    path = home / "sessions" / f"{safe_name(session_id)}.json"
+    if not path.exists():
+        raise ProgramError(f"unknown session {session_id}")
+    return path, read_json(path)
+
+
+def durable_event(packet: str, actor: str, kind: str, payload: dict[str, Any]) -> Path:
+    stamp = utc_now().strftime("%Y%m%dT%H%M%SZ")
+    event_id = f"{stamp}-{safe_name(packet)}-{safe_name(actor)}-{kind}-{uuid.uuid4().hex[:8]}"
+    event = {
+        "schema_version": 1,
+        "id": event_id,
+        "kind": kind,
+        "packet": packet,
+        "actor": actor,
+        "at": iso_now(),
+        "commit": run_git("rev-parse", "HEAD"),
+        "branch": run_git("branch", "--show-current") or "DETACHED",
+        "payload": payload,
+    }
+    path = EVENTS_DIR / f"{event_id}.json"
+    atomic_write(path, stable_json(event))
+    return path
+
+
+def cmd_handoff(args: argparse.Namespace) -> int:
+    home = coord_home()
+    with bus_lock(home):
+        session_path, session = find_session(home, args.session)
+        if session.get("status") != "active":
+            raise ProgramError(f"session {args.session} is not active")
+        summary = args.summary
+        if args.summary_file:
+            summary = Path(args.summary_file).read_text(encoding="utf-8").strip()
+        if not summary:
+            raise ProgramError("handoff requires --summary or --summary-file")
+        payload = {
+            "session": session["id"],
+            "provider": session["provider"],
+            "model": session["model"],
+            "role": session["role"],
+            "status": args.status,
+            "summary": summary,
+            "next_actions": args.next_action,
+            "validation": args.validation,
+            "dirty_paths": run_git("status", "--porcelain").splitlines(),
+        }
+        event_path = durable_event(session["packet"], session["actor"], "handoff", payload)
+        session["status"] = args.status
+        session["ended_at"] = iso_now()
+        session["handoff_event"] = str(event_path.relative_to(ROOT))
+        atomic_write(session_path, stable_json(session))
+    print(event_path.relative_to(ROOT))
+    return 0
+
+
+def cmd_sessions(args: argparse.Namespace) -> int:
+    home = coord_home()
+    with bus_lock(home):
+        sessions = active_sessions(home)
+    if args.json:
+        print(stable_json([{k: v for k, v in s.items() if k != "_path"} for s in sessions]), end="")
+        return 0
+    if not sessions:
+        print("no active sessions")
+        return 0
+    for session in sessions:
+        scopes = ",".join(session.get("write_scope", [])) or "read-only"
+        print(
+            f"{session['id']}  {session['actor']}  {session['provider']}  {session['packet']}  "
+            f"{session['role']}  {session['mode']}  {scopes}  expires={session['expires_at']}"
+        )
+    return 0
+
+
+def cmd_message_send(args: argparse.Namespace) -> int:
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
+    home = coord_home()
+    message_id = f"{utc_now().strftime('%Y%m%dT%H%M%SZ')}-{safe_name(args.sender)}-{uuid.uuid4().hex[:8]}"
+    message = {
+        "schema_version": 1,
+        "id": message_id,
+        "from": args.sender,
+        "to": args.to,
+        "packet": args.packet,
+        "subject": args.subject,
+        "body": args.body,
+        "sent_at": iso_now(),
+        "status": "unread",
+    }
+    with bus_lock(home):
+        path = home / "inbox" / safe_name(args.to) / f"{message_id}.json"
+        atomic_write(path, stable_json(message))
+    print(message_id)
+    return 0
+
+
+def inbox_paths(home: Path, actor: str) -> list[Path]:
+    directory = home / "inbox" / safe_name(actor)
+    return sorted(directory.glob("*.json")) if directory.exists() else []
+
+
+def cmd_inbox(args: argparse.Namespace) -> int:
+    home = coord_home()
+    with bus_lock(home):
+        paths = inbox_paths(home, args.actor)
+        messages = [read_json(path) for path in paths]
+        if args.ack:
+            archive = home / "archive" / safe_name(args.actor)
+            archive.mkdir(parents=True, exist_ok=True)
+            for path, message in zip(paths, messages):
+                message["status"] = "acknowledged"
+                message["acknowledged_at"] = iso_now()
+                atomic_write(path, stable_json(message))
+                shutil.move(str(path), str(archive / path.name))
+    if args.json:
+        print(stable_json(messages), end="")
+    else:
+        for message in messages:
+            print(
+                f"[{message['id']}] from={message['from']} packet={message['packet']} "
+                f"subject={message['subject']}\n{message['body']}\n"
+            )
+        if not messages:
+            print("inbox empty")
+    return 0
+
+
+def cmd_artifact(args: argparse.Namespace) -> int:
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
+    path = Path(args.path).expanduser().resolve()
+    if not path.is_file():
+        raise ProgramError(f"artifact is not a file: {path}")
+    try:
+        display = str(path.relative_to(ROOT))
+        repo = "foundation"
+    except ValueError:
+        if not args.allow_external:
+            raise ProgramError(
+                "artifact is outside Foundation; import it first or pass --allow-external with --display-path"
+            )
+        if not args.display_path:
+            raise ProgramError("external artifact receipts require --display-path to avoid leaking local paths")
+        display = args.display_path
+        repo = "external"
+    event_path = durable_event(
+        args.packet,
+        args.actor,
+        "artifact",
+        {
+            "kind": args.kind,
+            "path": display,
+            "repo": repo,
+            "sha256": sha256_file(path),
+            "bytes": path.stat().st_size,
+            "command": args.command,
+            "claim": args.claim,
+        },
+    )
+    print(event_path.relative_to(ROOT))
+    return 0
+
+
+def cmd_referee(args: argparse.Namespace) -> int:
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
+    path = Path(args.report).expanduser().resolve()
+    if not path.is_file():
+        raise ProgramError(f"referee report is not a file: {path}")
+    try:
+        display = str(path.relative_to(ROOT))
+    except ValueError as exc:
+        raise ProgramError("referee report must live in the Foundation repository") from exc
+    event_path = durable_event(
+        args.packet,
+        args.actor,
+        "referee",
+        {
+            "verdict": args.verdict,
+            "report": display,
+            "sha256": sha256_file(path),
+            "summary": args.summary,
+            "reviewed_commit": args.reviewed_commit or run_git("rev-parse", "HEAD"),
+            "independence": args.independence,
+        },
+    )
+    print(event_path.relative_to(ROOT))
+    return 0
+
+
+def packet_path(packet_id: str) -> Path:
+    return PACKETS_DIR / f"{safe_name(packet_id)}.json"
+
+
+def cmd_transition(args: argparse.Namespace) -> int:
+    policy = read_json(POLICY_PATH)
+    path = packet_path(args.packet)
+    packet = read_json(path)
+    current = packet["stage"]
+    allowed = policy["transitions"].get(current, [])
+    if args.to not in allowed:
+        raise ProgramError(f"illegal transition {current} -> {args.to}; allowed: {allowed}")
+    packet["stage"] = args.to
+    packet.setdefault("history", []).append(
+        {"stage": args.to, "at": iso_now(), "actor": args.actor, "reason": args.reason}
+    )
+    if args.next_action:
+        packet["next_action"] = args.next_action
+    atomic_write(path, stable_json(packet))
+    event = durable_event(
+        args.packet,
+        args.actor,
+        "transition",
+        {"from": current, "to": args.to, "reason": args.reason},
+    )
+    print(f"{current} -> {args.to}; event={event.relative_to(ROOT)}")
+    return 0
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    errors, warnings, context = validate_program(strict=False)
+    if errors:
+        for error in errors:
+            print(f"FAIL: {error}")
+        return 1
+    policy = context["policy"]
+    active = [p for p in context["packets"].values() if p["stage"] in set(policy["active_stages"])]
+    if args.json:
+        payload = {
+            "head": run_git("rev-parse", "HEAD"),
+            "branch": run_git("branch", "--show-current") or "DETACHED",
+            "dirty": bool(run_git("status", "--porcelain")),
+            "active_packets": [clean_record(p) for p in sorted(active, key=lambda item: item["id"])],
+            "warnings": warnings,
+        }
+        print(stable_json(payload), end="")
+        return 0
+    print(f"Foundation {run_git('rev-parse', '--short', 'HEAD')} branch={run_git('branch', '--show-current') or 'DETACHED'}")
+    print(f"claims={len(context['claims'])} packets={len(context['packets'])} active={len(active)} organs={len(context['architecture']['organs'])}")
+    for packet in sorted(active, key=lambda item: (item["priority"], item["id"])):
+        print(f"{packet['priority']} {packet['id']:24s} {packet['stage']:22s} {packet['next_action']}")
+    for warning in warnings:
+        print(f"WARN: {warning}")
+    return 0
+
+
+def cmd_next(args: argparse.Namespace) -> int:
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    packets = context["packets"]
+    satisfied = set(context["policy"]["dependency_satisfied_stages"])
+    candidates = []
+    for packet in packets.values():
+        if args.lane and packet["lane"] != args.lane:
+            continue
+        if packet["stage"] not in {"proposed", "referee_blocked", "building", "built_referee_blocked", "frozen"}:
+            continue
+        if all(packets[dep]["stage"] in satisfied for dep in packet["prerequisites"]):
+            candidates.append(packet)
+    for packet in sorted(candidates, key=lambda item: (item["priority"], item["id"])):
+        print(f"{packet['priority']} {packet['id']} [{packet['stage']}] {packet['next_action']}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="foundationctl", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    check = sub.add_parser("check", help="validate claims, packets, architecture, evidence, and WIP")
+    check.add_argument("--strict", action="store_true", help="treat missing required evidence as errors")
+    check.set_defaults(func=cmd_check)
+
+    render = sub.add_parser("render", help="render deterministic generated program views")
+    render.add_argument("--check", action="store_true", help="fail if generated views differ")
+    render.set_defaults(func=cmd_render)
+
+    status = sub.add_parser("status", help="show the current program dashboard")
+    status.add_argument("--json", action="store_true")
+    status.set_defaults(func=cmd_status)
+
+    next_cmd = sub.add_parser("next", help="show dependency-unblocked work packets")
+    next_cmd.add_argument("--lane")
+    next_cmd.set_defaults(func=cmd_next)
+
+    start = sub.add_parser("session-start", help="claim a provider-neutral session and optional write lease")
+    start.add_argument("--actor", required=True)
+    start.add_argument("--provider", required=True, choices=["openai", "anthropic", "hermes", "human", "other"])
+    start.add_argument("--model")
+    start.add_argument("--packet", required=True)
+    start.add_argument("--role", required=True)
+    start.add_argument("--mode", choices=["read", "write"], default="read")
+    start.add_argument("--path", action="append", help="write scope; repeatable")
+    start.add_argument("--ttl-hours", type=float, default=8.0)
+    start.add_argument("--allow-main", action="store_true")
+    start.add_argument("--allow-dirty", action="store_true")
+    start.add_argument("--override-assignment", action="store_true")
+    start.add_argument("--recovery-note", default="")
+    start.set_defaults(func=cmd_session_start)
+
+    sessions = sub.add_parser("sessions", help="list active sessions/leases")
+    sessions.add_argument("--json", action="store_true")
+    sessions.set_defaults(func=cmd_sessions)
+
+    handoff = sub.add_parser("handoff", help="end a session and write an immutable durable handoff event")
+    handoff.add_argument("--session", required=True)
+    handoff.add_argument("--status", choices=["complete", "paused", "blocked", "failed"], required=True)
+    handoff.add_argument("--summary")
+    handoff.add_argument("--summary-file")
+    handoff.add_argument("--next-action", action="append", default=[])
+    handoff.add_argument("--validation", action="append", default=[])
+    handoff.set_defaults(func=cmd_handoff)
+
+    send = sub.add_parser("message-send", help="send a live local message across providers/worktrees")
+    send.add_argument("--from", dest="sender", required=True)
+    send.add_argument("--to", required=True)
+    send.add_argument("--packet", required=True)
+    send.add_argument("--subject", required=True)
+    send.add_argument("--body", required=True)
+    send.set_defaults(func=cmd_message_send)
+
+    inbox = sub.add_parser("inbox", help="read a provider-neutral local inbox")
+    inbox.add_argument("--actor", required=True)
+    inbox.add_argument("--ack", action="store_true")
+    inbox.add_argument("--json", action="store_true")
+    inbox.set_defaults(func=cmd_inbox)
+
+    artifact = sub.add_parser("record-artifact", help="hash an artifact and write an immutable receipt event")
+    artifact.add_argument("--packet", required=True)
+    artifact.add_argument("--actor", required=True)
+    artifact.add_argument("--kind", required=True)
+    artifact.add_argument("--path", required=True)
+    artifact.add_argument("--command", default="")
+    artifact.add_argument("--claim", default="")
+    artifact.add_argument("--allow-external", action="store_true")
+    artifact.add_argument("--display-path")
+    artifact.set_defaults(func=cmd_artifact)
+
+    referee = sub.add_parser("record-referee", help="record a FATAL/PASS referee report as an immutable event")
+    referee.add_argument("--packet", required=True)
+    referee.add_argument("--actor", required=True)
+    referee.add_argument("--verdict", required=True, choices=["FATAL", "PASS-WITH-PUNCHES", "PASS"])
+    referee.add_argument("--report", required=True)
+    referee.add_argument("--summary", required=True)
+    referee.add_argument("--reviewed-commit")
+    referee.add_argument("--independence", default="fresh-context procedural separation; not an independent scientific replication")
+    referee.set_defaults(func=cmd_referee)
+
+    transition = sub.add_parser("transition", help="perform a policy-checked packet stage transition")
+    transition.add_argument("--packet", required=True)
+    transition.add_argument("--to", required=True)
+    transition.add_argument("--actor", required=True)
+    transition.add_argument("--reason", required=True)
+    transition.add_argument("--next-action")
+    transition.set_defaults(func=cmd_transition)
+
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
+    args = parser.parse_args()
+    try:
+        return int(args.func(args))
+    except ProgramError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    except KeyboardInterrupt:
+        print("interrupted", file=sys.stderr)
+        return 130
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

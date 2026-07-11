@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-BINDING-JOINT",
+  "title": "Binding by joint relaxation",
+  "lane": "living_mind",
+  "statement": "One simultaneous physical relaxation produces a non-factorized joint-satisfaction lift that survives a matched random-reservoir null on the frozen binding toy.",
+  "scope": "Quenched finite hard-clamped binding vehicle. Formal convergence is to a restricted critical set; uniqueness is conditional on named branch hypotheses and is never global.",
+  "status": "empirical",
+  "priority": "P0",
+  "object_identity": "Joint-relaxation lift over the matched sequential and random-reservoir controls, not raw accuracy or routing capacity.",
+  "assumptions": [
+    "Frozen binding vehicle and hard clamps",
+    "Three random-reservoir draws in the current null",
+    "Branch trapping/convexity only where formal uniqueness is invoked"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL", "LM-EAR-SEMANTIC"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.binding_omegaLimit_subset_critical",
+      "Foundation.Rung0.binding_unique_critical_of_strictMonoGrad",
+      "Foundation.Rung0.binding_omegaLimit_indep_of_init"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/BindingRelaxation.lean", "status": "verified"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/BindingContraction.lean", "status": "verified"},
+    {"kind": "prereg", "path": "docs/BINDING_RESERVOIR_NULL_PREREG_2026-07-09.md", "status": "frozen"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/binding_reservoir_null_results.json", "status": "verified"}
+  ],
+  "strongest_falsifier": "A random medium selected with the same nested budget matches or exceeds the structured joint lift across seeds and sizes.",
+  "next_obligation": "Run binding-lift versus operating point under finite-size scaling with more reservoir draws and test whether its optimum tracks the renormalized transition."
+}

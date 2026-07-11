@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "LM-SEMANTIC-EAR-MOUTH",
+  "title": "Fresh learnable semantic ear and mouth vehicle",
+  "lane": "living_mind",
+  "claim_ids": ["LM-EAR-SEMANTIC", "LM-SEPARATION-SEMANTIC", "LM-MOUTH-LEARNED"],
+  "stage": "proposed",
+  "priority": "P0",
+  "work_kind": "empirical",
+  "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
+  "success_criteria": [
+    "Oracle/BPTT clears a frozen informativeness margin before physical training",
+    "Held-out semantic variants are disjoint from selection and training",
+    "Ear and mouth gradient blocks pass centered finite-difference checks",
+    "Full system beats fixed M-1, hash, scrambled ear, mouth-off and untrained mouth with symmetric selection"
+  ],
+  "prerequisites": [],
+  "roles": {"orchestrator": "michael", "author": "", "referee": "", "builder": "", "built_rig_referee": "", "executor": "", "adjudicator": "", "integrator": "codex-sol"},
+  "write_scope": ["docs/*EAR*MOUTH*", "experiments/ep_kuramoto/*ear*mouth*"],
+  "artifacts": [
+    {"kind": "prior-void", "path": "experiments/ep_kuramoto/ear_mouth_training_results.json", "status": "verified"},
+    {"kind": "fresh-prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG.md", "status": "expected"}
+  ],
+  "history": [
+    {"stage": "proposed", "at": "2026-07-11T08:15:00Z", "actor": "codex-sol", "reason": "The prior vehicle was unlearnable even for BPTT; a fresh vehicle is an upstream Living Mind gate."}
+  ],
+  "next_action": "Author the vehicle and control slate without reusing the failed grammar; independent referee must approve before code."
+}

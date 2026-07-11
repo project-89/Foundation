@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "program_id": "coherence-foundation",
+  "lanes": {
+    "living_mind": "Native resonant intelligence and continual language",
+    "foundation": "Lean, certs, object identity, and epistemic promotion",
+    "compression": "Transformer geometry as microscope and transfer teacher",
+    "physics": "Nature-sector derivations kept separate from mind evidence",
+    "operations": "Research harness, coordination, CI, and artifact integrity"
+  },
+  "priorities": [
+    "P0",
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "claim_statuses": [
+    "proven",
+    "numeric",
+    "empirical",
+    "imported",
+    "refuted",
+    "frontier"
+  ],
+  "packet_stages": [
+    "scout",
+    "proposed",
+    "referee_blocked",
+    "frozen",
+    "building",
+    "built_referee_blocked",
+    "ready_to_fire",
+    "running",
+    "adjudicating",
+    "complete",
+    "void",
+    "refuted",
+    "blocked",
+    "retired"
+  ],
+  "active_stages": [
+    "proposed",
+    "referee_blocked",
+    "frozen",
+    "building",
+    "built_referee_blocked",
+    "ready_to_fire",
+    "running",
+    "adjudicating"
+  ],
+  "dependency_satisfied_stages": [
+    "complete",
+    "void",
+    "refuted",
+    "retired"
+  ],
+  "transitions": {
+    "scout": ["proposed", "retired"],
+    "proposed": ["referee_blocked", "frozen", "retired"],
+    "referee_blocked": ["proposed", "retired"],
+    "frozen": ["building", "retired"],
+    "building": ["built_referee_blocked", "ready_to_fire", "blocked"],
+    "built_referee_blocked": ["building", "retired"],
+    "ready_to_fire": ["running", "blocked"],
+    "running": ["adjudicating", "void", "blocked"],
+    "adjudicating": ["complete", "void", "refuted", "blocked"],
+    "blocked": ["building", "proposed", "retired"],
+    "complete": ["retired"],
+    "void": ["retired"],
+    "refuted": ["retired"],
+    "retired": []
+  },
+  "roles": [
+    "orchestrator",
+    "scout",
+    "author",
+    "referee",
+    "builder",
+    "built_rig_referee",
+    "executor",
+    "adjudicator",
+    "integrator",
+    "auditor"
+  ],
+  "role_separation": [
+    ["author", "referee"],
+    ["builder", "built_rig_referee"],
+    ["executor", "adjudicator"],
+    ["author", "adjudicator"]
+  ],
+  "wip_limits": {
+    "active_packets": 5,
+    "by_work_kind": {
+      "empirical": 3,
+      "formal": 2,
+      "operations": 2,
+      "synthesis": 2
+    },
+    "running_verdicts": 1
+  },
+  "source_of_truth": {
+    "proof_nodes": "generated/registry.yaml",
+    "claims": "program/claims/*.json",
+    "packets": "program/packets/*.json",
+    "architecture": "program/architecture/living_mind.json",
+    "durable_events": "program/events/*.json",
+    "volatile_bus": "git-common-dir/foundation-coordination-v1"
+  }
+}

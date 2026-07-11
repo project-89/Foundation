@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "LM-N2-V24",
+  "title": "N2 v2.4 chain-vehicle formal closeout",
+  "lane": "living_mind",
+  "claim_ids": ["LM-N2-STEERING"],
+  "stage": "building",
+  "priority": "P0",
+  "work_kind": "empirical",
+  "objective": "Repair the frozen instrument and formally land the reproducible chain-vehicle token VEHICLE-INFEASIBLE-MULTISTABILITY without training arms or changing B_MIN.",
+  "candidate_commit": "3fff0fa",
+  "success_criteria": [
+    "Verdict-scale census reproduces K_int=0.9, B=[1,3,3], feasible=false and identical 16x oversampling ceiling",
+    "Smoke cannot overwrite the canonical pilot and exercises real VOID plus synthetic downstream gates",
+    "Rig, prereg, config, runtime, commit, dirty state and checkpoint identity are pinned",
+    "A fresh built-rig referee passes the exact clean commit",
+    "Executor fires once and a separate adjudicator verifies the persisted token"
+  ],
+  "prerequisites": [],
+  "roles": {
+    "orchestrator": "michael",
+    "author": "claude-fable",
+    "referee": "claude-round4",
+    "builder": "codex-n2-builder",
+    "built_rig_referee": "unassigned-fresh-referee",
+    "executor": "unassigned-executor",
+    "adjudicator": "unassigned-adjudicator",
+    "integrator": "codex-sol"
+  },
+  "write_scope": ["experiments/ep_kuramoto/n2_steering.py", "experiments/ep_kuramoto/n2_steering_*", "docs/referee_transcripts/N2_*"],
+  "artifacts": [
+    {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "frozen"},
+    {"kind": "pilot", "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json", "status": "verified"},
+    {"kind": "rig", "path": "experiments/ep_kuramoto/n2_steering.py", "status": "expected"},
+    {"kind": "verdict", "path": "experiments/ep_kuramoto/n2_steering_results.json", "status": "expected"}
+  ],
+  "history": [
+    {"stage": "proposed", "at": "2026-07-10T18:00:00Z", "actor": "claude-fable", "reason": "N2 steering-organ prereg authored."},
+    {"stage": "frozen", "at": "2026-07-11T01:00:00Z", "actor": "claude-round4", "reason": "v2.4 final prereg freeze at f57ac32."},
+    {"stage": "building", "at": "2026-07-11T08:05:00Z", "actor": "codex-sol", "reason": "Cold handoff audit reproduced physics result but found provenance and downstream-rig blockers."}
+  ],
+  "next_action": "Fresh built-rig referee is auditing candidate commit 3fff0fa; fix any punches or pass it before the ceremonial run."
+}

@@ -1,0 +1,527 @@
+{
+  "architecture": {
+    "id": "LM-ARCH-V2",
+    "organs": [
+      {
+        "claim_id": "LM-BODY-RECIPROCAL",
+        "depends_on": [],
+        "id": "BODY",
+        "state": "formal-core-closed_behavior-mixed"
+      },
+      {
+        "claim_id": "LM-EAR-SEMANTIC",
+        "depends_on": [
+          "BODY"
+        ],
+        "id": "EAR",
+        "state": "formal-trainability-closed_semantics-open"
+      },
+      {
+        "claim_id": "LM-BINDING-JOINT",
+        "depends_on": [
+          "BODY",
+          "EAR"
+        ],
+        "id": "BINDING",
+        "state": "one-clean-positive"
+      },
+      {
+        "claim_id": "LM-RETENTION-CRITICAL",
+        "depends_on": [
+          "BODY"
+        ],
+        "id": "RETENTION",
+        "state": "correlation-confirmed_task-carry-open"
+      },
+      {
+        "claim_id": "LM-SEPARATION-SEMANTIC",
+        "depends_on": [
+          "BODY",
+          "EAR"
+        ],
+        "id": "SEPARATION",
+        "state": "fixed-map-positive_learned-open"
+      },
+      {
+        "claim_id": "LM-MOUTH-LEARNED",
+        "depends_on": [
+          "BODY"
+        ],
+        "id": "MOUTH",
+        "state": "formal-trainability-closed_behavior-void"
+      },
+      {
+        "claim_id": "LM-ROUTING-DIRECTIONAL",
+        "depends_on": [
+          "BODY",
+          "SEPARATION"
+        ],
+        "id": "WIRE",
+        "state": "theorem-forced-slot_behavior-open"
+      },
+      {
+        "claim_id": "LM-N2-STEERING",
+        "depends_on": [
+          "BINDING",
+          "SEPARATION",
+          "MOUTH",
+          "WIRE"
+        ],
+        "id": "N2",
+        "state": "vehicle-blocked"
+      },
+      {
+        "claim_id": "LM-TEMPORAL-CREDIT",
+        "depends_on": [
+          "BODY",
+          "RETENTION"
+        ],
+        "id": "TEMPORAL",
+        "state": "open-negative-prior"
+      },
+      {
+        "claim_id": "LM-ARCHIVE-REPLAY",
+        "depends_on": [
+          "EAR",
+          "SEPARATION"
+        ],
+        "id": "ARCHIVE",
+        "state": "parent-implementation_foundation-efficacy-open"
+      },
+      {
+        "claim_id": "LM-HOMEOSTAT-MULTIPHASE",
+        "depends_on": [
+          "BODY",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION"
+        ],
+        "id": "HOMEOSTAT",
+        "state": "phase-map-empirical_controller-open"
+      },
+      {
+        "claim_id": "LM-THOUGHT-CONTINUOUS",
+        "depends_on": [
+          "N2",
+          "RETENTION",
+          "MOUTH",
+          "TEMPORAL"
+        ],
+        "id": "THOUGHT",
+        "state": "conjecture"
+      },
+      {
+        "claim_id": "LM-AGENCY-VIABILITY",
+        "depends_on": [
+          "THOUGHT",
+          "ARCHIVE",
+          "HOMEOSTAT"
+        ],
+        "id": "AGENCY",
+        "state": "untested"
+      },
+      {
+        "claim_id": "LM-LANGUAGE-CONTINUAL",
+        "depends_on": [
+          "EAR",
+          "BINDING",
+          "SEPARATION",
+          "N2",
+          "MOUTH",
+          "TEMPORAL",
+          "HOMEOSTAT"
+        ],
+        "id": "LANGUAGE",
+        "state": "blocked-on-organs"
+      },
+      {
+        "claim_id": "LM-DEPLOY-PI",
+        "depends_on": [
+          "LANGUAGE"
+        ],
+        "id": "PI",
+        "state": "microbenchmark-ready_mind-blocked"
+      },
+      {
+        "claim_id": "LM-DEPLOY-ANALOG",
+        "depends_on": [
+          "BODY",
+          "EAR",
+          "MOUTH"
+        ],
+        "id": "ANALOG",
+        "state": "roadmap"
+      }
+    ],
+    "version": "2.0.0-draft-machine-map"
+  },
+  "claims": [
+    {
+      "depends_on": [
+        "LM-THOUGHT-CONTINUOUS",
+        "LM-ARCHIVE-REPLAY",
+        "LM-MOUTH-LEARNED",
+        "LM-HOMEOSTAT-MULTIPHASE"
+      ],
+      "id": "LM-AGENCY-VIABILITY",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EAR-SEMANTIC",
+        "LM-SEPARATION-SEMANTIC"
+      ],
+      "id": "LM-ARCHIVE-REPLAY",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EAR-SEMANTIC"
+      ],
+      "id": "LM-BINDING-JOINT",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.binding_omegaLimit_subset_critical",
+        "Foundation.Rung0.binding_unique_critical_of_strictMonoGrad",
+        "Foundation.Rung0.binding_omegaLimit_indep_of_init"
+      ],
+      "priority": "P0",
+      "status": "empirical"
+    },
+    {
+      "depends_on": [],
+      "id": "LM-BODY-RECIPROCAL",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.kuramoto_hasGradientAt",
+        "Foundation.Rung0.kuramoto_converges_to_PLMs",
+        "Foundation.Rung0.kuramotoGrad_eq_symPart"
+      ],
+      "priority": "P0",
+      "status": "proven"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EAR-SEMANTIC",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-DEPLOY-ANALOG",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P3",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-LANGUAGE-CONTINUAL"
+      ],
+      "id": "LM-DEPLOY-PI",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P2",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "LM-EAR-SEMANTIC",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.zeemanEnergy_bddBelow",
+        "Foundation.Rung0.drivenEnergy_bddBelow",
+        "Foundation.Rung0.zeeman_hasGradientAt",
+        "Foundation.Rung0.zeemanEarMagEP",
+        "Foundation.Rung0.zeemanEarPhaseEP"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-EP-LOCAL-LEARNING",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.finiteTempEP",
+        "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential"
+      ],
+      "priority": "P0",
+      "status": "proven"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-RETENTION-CRITICAL",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-BINDING-JOINT"
+      ],
+      "id": "LM-HOMEOSTAT-MULTIPHASE",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.edge_law_pinned",
+        "Foundation.Rung0.saturated_ascent_tendsto_wall",
+        "Foundation.Rung0.product_saturated_ascent_tendsto_wall",
+        "Foundation.Rung0.reduced_l2_converges_and_pinned",
+        "Foundation.Rung0.fiedler_sum_zero"
+      ],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EAR-SEMANTIC",
+        "LM-BINDING-JOINT",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-N2-STEERING",
+        "LM-MOUTH-LEARNED",
+        "LM-TEMPORAL-CREDIT",
+        "LM-HOMEOSTAT-MULTIPHASE"
+      ],
+      "id": "LM-LANGUAGE-CONTINUAL",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "LM-MOUTH-LEARNED",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.mouthCouplingEP",
+        "Foundation.Rung0.mouth_bond_hasDerivAt",
+        "Foundation.Rung0.mouthCouplingEP_affine"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BINDING-JOINT",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-EAR-SEMANTIC",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-N2-STEERING",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.kuramotoGrad_eq_symPart",
+        "Foundation.Rung0.finiteTempEP",
+        "Foundation.Rung0.zeemanEarMagEP",
+        "Foundation.Rung0.mouthCouplingEP_affine"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-RETENTION-CRITICAL",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.qlro_amplitude",
+        "Foundation.Bessel.band_edge_is_KBKT"
+      ],
+      "priority": "P1",
+      "status": "empirical"
+    },
+    {
+      "depends_on": [
+        "LM-SEPARATION-SEMANTIC",
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-ROUTING-DIRECTIONAL",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.kuramotoGrad_eq_symPart"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EAR-SEMANTIC",
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-SEPARATION-SEMANTIC",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.differentiation_separates",
+        "Foundation.Rung0.fixedpoints_ne_of_nondegen",
+        "Foundation.Rung0.clamps_separate_of_nondegen"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EP-LOCAL-LEARNING",
+        "LM-RETENTION-CRITICAL"
+      ],
+      "id": "LM-TEMPORAL-CREDIT",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.finiteTempEP"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BINDING-JOINT",
+        "LM-RETENTION-CRITICAL",
+        "LM-N2-STEERING",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-THOUGHT-CONTINUOUS",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "XFER-COMPRESSION-GEOMETRY",
+      "lane": "compression",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "XFER-COMPRESSION-GEOMETRY",
+        "LM-EAR-SEMANTIC",
+        "LM-BODY-RECIPROCAL",
+        "LM-MOUTH-LEARNED",
+        "LM-TEMPORAL-CREDIT"
+      ],
+      "id": "XFER-TEACHER-LATTICE",
+      "lane": "compression",
+      "lean_decls": [
+        "Foundation.Rung0.finiteTempEP"
+      ],
+      "priority": "P1",
+      "status": "frontier"
+    }
+  ],
+  "event_count": 1,
+  "packets": [
+    {
+      "claim_ids": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-HOMEOSTAT-MULTIPHASE",
+        "LM-TEMPORAL-CREDIT"
+      ],
+      "id": "FND-LEAN-MIND-BRIDGES",
+      "lane": "foundation",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EAR-SEMANTIC",
+        "LM-BINDING-JOINT",
+        "LM-RETENTION-CRITICAL",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-N2-STEERING",
+        "LM-MOUTH-LEARNED",
+        "LM-ARCHIVE-REPLAY",
+        "LM-THOUGHT-CONTINUOUS",
+        "LM-HOMEOSTAT-MULTIPHASE",
+        "LM-TEMPORAL-CREDIT",
+        "LM-AGENCY-VIABILITY",
+        "LM-LANGUAGE-CONTINUAL",
+        "LM-DEPLOY-PI",
+        "LM-DEPLOY-ANALOG"
+      ],
+      "id": "LM-ARCH-V2",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "complete",
+      "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
+      "id": "LM-N2-V24",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "building",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
+      "id": "LM-N2-V3-CYCLE",
+      "lane": "living_mind",
+      "prerequisites": [
+        "LM-N2-V24"
+      ],
+      "priority": "P0",
+      "stage": "referee_blocked",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-EAR-SEMANTIC",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-SEMANTIC-EAR-MOUTH",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "OPS-CONTROL-PLANE",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "building",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "XFER-COMPRESSION-GEOMETRY",
+        "XFER-TEACHER-LATTICE"
+      ],
+      "id": "XFER-TEACHER-SCOUT",
+      "lane": "compression",
+      "prerequisites": [],
+      "priority": "P1",
+      "stage": "scout",
+      "work_kind": "synthesis"
+    }
+  ],
+  "schema_version": 1
+}

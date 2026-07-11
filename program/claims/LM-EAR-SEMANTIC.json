@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-EAR-SEMANTIC",
+  "title": "Learned semantic ear",
+  "lane": "living_mind",
+  "statement": "Semantically equivalent inputs produce nearby useful phase drives and the soft periodic input mapping can be learned locally on held-out semantic variants.",
+  "scope": "Lean proves soft-Zeeman field legality and EP trainability, not semantic invariance. The current M-1 mapping imports meaning; the golden token hash is meaning-blind.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A learned soft-Zeeman magnitude-and-phase map evaluated on disjoint paraphrases, not a hard clamp or pretrained embedding score alone.",
+  "assumptions": [
+    "Soft bounded periodic Zeeman input for live EP",
+    "A learnable vehicle with a causal downstream task",
+    "Held-out semantic variants and symmetric control selection"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL", "LM-EP-LOCAL-LEARNING"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.zeemanEnergy_bddBelow",
+      "Foundation.Rung0.drivenEnergy_bddBelow",
+      "Foundation.Rung0.zeeman_hasGradientAt",
+      "Foundation.Rung0.zeemanEarMagEP",
+      "Foundation.Rung0.zeemanEarPhaseEP"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/Zeeman.lean", "status": "verified"},
+    {"kind": "design", "path": "docs/THE_EAR_2026-07-08.md", "status": "present"},
+    {"kind": "prereg", "path": "docs/DRIVE_MAPS_PREREG_2026-07-08.md", "status": "present"},
+    {"kind": "result", "path": "experiments/ep_kuramoto/drive_maps_verdict_results.json", "status": "present"}
+  ],
+  "strongest_falsifier": "Learned semantic ear fails to beat fixed M-1, golden hash, scrambled/private vectors and an untrained ear under the same body, mouth and selection budget.",
+  "next_obligation": "Use a fresh vehicle whose BPTT/oracle ceiling clears the frozen informativeness margin, then score disjoint synonyms and relational variants causally."
+}

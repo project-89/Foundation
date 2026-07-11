@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-EP-LOCAL-LEARNING",
+  "title": "Local equilibrium learning without backpropagation",
+  "lane": "living_mind",
+  "statement": "For a finite Gibbs ensemble, the centered two-phase equilibrium contrast is the exact derivative of expected task loss with respect to an energy parameter.",
+  "scope": "The lambda-to-zero finite-temperature identity. Deterministic finite-depth T=0 engine settles and cross-time temporal credit are separate carried obligations.",
+  "status": "proven",
+  "priority": "P0",
+  "object_identity": "FiniteTempEP's finite Fintype Gibbs expectation identity, not a general theorem that every physical learner replaces BPTT.",
+  "assumptions": [
+    "Finite Gibbs ensemble",
+    "Differentiability hypotheses encoded by finiteTempEP",
+    "The trained parameter is inside the energy"
+  ],
+  "depends_on": ["LM-BODY-RECIPROCAL"],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.finiteTempEP",
+      "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/FiniteTempEP.lean", "status": "verified"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/CLR.lean", "status": "verified"}
+  ],
+  "strongest_falsifier": "At engine depth, centered EP must agree with finite differences and descend task cost better than magnitude-matched random updates; cross-delay performance must be compared separately with BPTT.",
+  "next_obligation": "Certify centered finite-depth engine parity, settle error, and parameter-block legality before using the rule for continual engine learning."
+}

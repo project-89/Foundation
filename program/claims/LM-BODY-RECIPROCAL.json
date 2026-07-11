@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-BODY-RECIPROCAL",
+  "title": "Reciprocal oscillator energy body",
+  "lane": "living_mind",
+  "statement": "A finite reciprocal Kuramoto/XY body is a genuine gradient system whose finite trajectories converge toward phase-locked critical states.",
+  "scope": "Finite frozen-amplitude graphs. Only the symmetric part of K enters the cosine energy and its gradient. This does not establish that the body computes useful tasks.",
+  "status": "proven",
+  "priority": "P0",
+  "object_identity": "Finite-dimensional reciprocal Kuramoto cosine energy and its global gradient flow, not the directed overlay or a continuum/analog device.",
+  "assumptions": [
+    "Finite graph and the certified Kuramoto energy",
+    "Reciprocal in-energy dynamics",
+    "Directed steering is excluded from this organ"
+  ],
+  "depends_on": [],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.kuramoto_hasGradientAt",
+      "Foundation.Rung0.kuramoto_converges_to_PLMs",
+      "Foundation.Rung0.kuramotoGrad_eq_symPart"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/Kuramoto.lean", "status": "verified"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/KuramotoFlowGlobal.lean", "status": "verified"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/Cancellation.lean", "status": "verified"}
+  ],
+  "strongest_falsifier": "A computational claim built on this body must beat a symmetrically selected random reservoir or abstract learner; convergence alone cannot do so.",
+  "next_obligation": "Compose the proven body with independently earned ear, mouth, binding, temporal and routing organs; never borrow their credibility from this theorem."
+}

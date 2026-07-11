@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-N2-STEERING",
+  "title": "Predictive N2 steering organ",
+  "lane": "living_mind",
+  "statement": "A reciprocal N2 learns next-basin structure locally and its prediction drives a fixed directional wire to produce reliable multi-hop N1 steering.",
+  "scope": "First rung is goal-blind kernel following on quenched N1. It is not planning, reward learning, closed-loop co-adaptation or general temporal reasoning.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "N2 oscillator versus a matched one-step transition matrix, each against its own untrained null, on strict stationary N1 basins.",
+  "assumptions": [
+    "A vehicle with converged strict multistable minima",
+    "A held-out predictable driven transition process",
+    "An expressive fixed wire with separatrix-crossing actuation",
+    "N1 remains quenched during this first test"
+  ],
+  "depends_on": [
+    "LM-BINDING-JOINT",
+    "LM-ROUTING-DIRECTIONAL",
+    "LM-EAR-SEMANTIC",
+    "LM-MOUTH-LEARNED"
+  ],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.kuramotoGrad_eq_symPart",
+      "Foundation.Rung0.finiteTempEP",
+      "Foundation.Rung0.zeemanEarMagEP",
+      "Foundation.Rung0.mouthCouplingEP_affine"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "present"},
+    {"kind": "referee", "path": "docs/referee_transcripts/N2_PREREG_REFEREE_2026-07-10.md", "status": "present"},
+    {"kind": "pilot", "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json", "status": "verified"},
+    {"kind": "scout", "path": "experiments/ep_kuramoto/n2_vehicle_scout_results.json", "status": "present"}
+  ],
+  "strongest_falsifier": "A1 fails its fully untrained oscillator null or loses to the matched matrix; target, order and symmetric-wire transforms explain any apparent steering.",
+  "next_obligation": "Formally land the v2.4 chain VOID, record the §13 cycle FATAL, then design a vehicle whose basins are converged strict minima before any v3 freeze."
+}

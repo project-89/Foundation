@@ -3,8 +3,9 @@
 *Updated IN PLACE. This file IS the handoff; keep it ≤170 lines (history lives in git + the dated docs).
 Read AGENT.md first, then this file TOP-TO-BOTTOM — the warning block below leads for a reason.*
 
-- **Last updated:** 2026-07-10 (post-reset session) · Claude · **HEAD:** e17791d+ (session-close + this
-  session's docs; gate re-verified green this session: ALL GATES PASS, 8539 jobs) · **registry: 166 nodes**
+- **Last updated:** 2026-07-11 · Codex takeover · **scientific base HEAD:** 6ddb7c3 (§13 remains
+  PROPOSED/NOT IN FORCE; N2 closeout and program-control work continue in isolated branches) ·
+  **registry: 166 nodes**
   · blessed-three · no `sorry` · rung-clean.
 - **WAVE-1 (2026-07-09/10): 7 frozen verdicts fired against fc7ed0d — see §WAVE-1 below. The falsifier
   RAN. Binding survived its null (FIRST clean positive). PHYSICS-DECORATIVE = artifact CONFIRMED (tie).
@@ -196,20 +197,31 @@ doctrine is dead; the multi-phase map replaces it. Full audit: docs/ADVERSARIAL_
    wired settle is NON-GRADIENT wherever K_succ is asymmetric — the overlay slot by design; EP bookkeeping
    treats those bonds as out-of-energy.
 
-## NEXT ACTIONS (re-ranked post-wave-1)
+## CURRENT N2 FINDING (2026-07-11 — do not round either result)
 
-1. **P0 — EDGE LAW v2 prereg:** does the binding-LIFT optimum track the transition under FSS? (The correctly-
-   aimed successor doctrine: renormalized-jump object, lift ruler, symmetric selection. Wave-1 seed: K*=0.90
-   grid-middle every seed/fold.) + Restate E11/EDGE_LAW §4 to the c=1-slice scope (CLR.lean:13 done, 3dbc1f9).
-2. **P0 — ARCHITECTURE V2 doc + engine rebuild plan:** successor to LIVING_MIND_ARCHITECTURE (STALE) built on
-   wave-1: restore the Gen-0 WordMind contracts (pos-bearing Flash key, gated speak, α-schedule controller),
-   M-1/semantic input map (the stage-1 killer), mouth rebuilt against the mouth-off control (MOUTH-INERT).
-3. **P1 — STILL-RISING extension** (depth ladder past d=60: where does construction peak?) + **ridge-lift
-   follow-up** (rehearsal×subcapacity supervised trace, confound-controlled prereg — the renewal whisper).
-4. **P1 — commit referee transcripts + abort logs as first-class artifacts** (E7, still undone) ·
-   clamp-channel engine port DE-ESCALATED to EP-legality formality (CHANNELS-EQUIVALENT: ω transmits fine).
-5. **P1 — keystones (physics sector, separate program, unchanged):** [A-SHARP]/[B-SHARP]; z=4 dynamical
-   selection (genesis.rs amorphous-start run).
+- **v2.4 chain vehicle:** verdict-scale census independently reproduced: K_int*=0.9, B=[1,3,3],
+  feasible=false, and 64/256/1024 oversampling gives the same ceiling. The physics result is sound;
+  the formal `VEHICLE-INFEASIBLE-MULTISTABILITY` token awaits a committed provenance-safe rig,
+  fresh built-rig referee, one fire, and independent artifact adjudication.
+- **§13 cycle proposal:** round-5 fresh-context referee = **FATAL; MUST NOT FREEZE.** The scout's fixed-depth
+  decoded states include unconverged transients/saddles; a high straight-chord energy is the wrong-sided
+  certificate for a B≥4 gate; and the discrete loop-sum obstruction does not imply localized defect minima
+  in the continuous cosine energy, which can share twist. Next vehicle work must certify converged strict
+  minima (gradient + energy + free-Hessian + continuous-state perturbation return) and disclose the full
+  n×w×K development selection budget.
+
+## NEXT ACTIONS (Living Mind first; machine queue is `./foundationctl next`)
+
+1. **P0 — land the v2.4 chain VOID honestly:** finish isolated rig → built-rig FATAL-capable referee →
+   exact clean fire → independent adjudication. Do not train arms on the dead vehicle.
+2. **P0 — strict-minimum N2 vehicle design review:** §13 stays proposed/blocked. No new family or v3 freeze
+   until the continuous dynamical object is correct and its feasibility instrument can fail both ways.
+3. **P0 — semantic ear + learned mouth fresh vehicle:** oracle/BPTT informativeness gate first; preserve
+   M-1/hash/scramble/mouth-off/untrained controls and held-out semantic variants.
+4. **P0 — Lean/engine bridges:** typed oscillator/coupling refinement, centered finite-depth EP, settle
+   error, and scheduler invariants that keep overlay/K_succ off during every EP measurement.
+5. **P1 — binding-lift FSS + compression teacher instrument + STILL-RISING extension.** Compression exports
+   receiving-organ transfer packets; physics constants remain a separate evidence rail.
 
 ## SESSION PROTOCOL — read at start, run at end
 

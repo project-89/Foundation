@@ -1,0 +1,363 @@
+{
+  "$schema": "../schema/architecture.schema.json",
+  "schema_version": 1,
+  "id": "LM-ARCH-V2",
+  "title": "Living Mind Architecture V2",
+  "version": "2.0.0-draft-machine-map",
+  "north_star": "A persistent, continually learning resonant mind that can use language as an interface rather than treating language tokens as the state space of thought.",
+  "global_invariants": [
+    "The reciprocal energy body and the directional wire are distinct objects.",
+    "The asymmetric overlay is hard-off during every equilibrium-propagation measurement.",
+    "Every learned parameter declares whether it is inside an energy and which local law updates it.",
+    "Each function has its own operating-point selection; the one-critical-point doctrine is retired.",
+    "Language ear and mouth must be removable while internal planning/state evolution remains testable.",
+    "Archive retrieval, substrate reasoning, temporal credit and semantic generalization are scored separately.",
+    "Every positive must beat the strongest preregistered null with symmetric selection budget."
+  ],
+  "clocks": [
+    {"id": "C0", "name": "fast physical settle", "order": 0},
+    {"id": "C1", "name": "local two-phase learning update", "order": 1},
+    {"id": "C2", "name": "directed transition/thought step", "order": 2},
+    {"id": "C3", "name": "archive replay and consolidation", "order": 3},
+    {"id": "C4", "name": "homeostatic phase/schedule adaptation", "order": 4}
+  ],
+  "organs": [
+    {
+      "id": "BODY",
+      "name": "Reciprocal energy body",
+      "claim_id": "LM-BODY-RECIPROCAL",
+      "state": "formal-core-closed_behavior-mixed",
+      "assumptions": ["finite graph", "reciprocal in-energy K", "certified settle"],
+      "depends_on": [],
+      "inputs": ["soft phase fields", "reciprocal couplings", "noise/temperature", "clamps"],
+      "outputs": ["settled phase/amplitude state", "local energy observables", "basin identity"],
+      "trainable": ["reciprocal K under legal local rule"],
+      "frozen_or_external": ["directional overlay during EP"],
+      "clock": ["C0", "C1"],
+      "experiment_ladder": [
+        "finite-temperature theorem and deterministic gradcheck",
+        "certified finite-depth settle/error bound",
+        "learned-K versus matched random reservoir by function",
+        "living-K closed-loop body"
+      ]
+    },
+    {
+      "id": "EAR",
+      "name": "Semantic ear",
+      "claim_id": "LM-EAR-SEMANTIC",
+      "state": "formal-trainability-closed_semantics-open",
+      "assumptions": ["soft Zeeman field", "held-out semantic variants", "informative downstream vehicle"],
+      "depends_on": ["BODY"],
+      "inputs": ["symbols, text, sensory embeddings or teacher geometry"],
+      "outputs": ["bounded phase-field drive"],
+      "trainable": ["field magnitudes", "reference phases", "semantic projection"],
+      "frozen_or_external": ["evaluation variants", "semantic target metric"],
+      "clock": ["C1"],
+      "experiment_ladder": [
+        "M-1 fixed semantic transmission",
+        "learned soft-Zeeman map on held-out paraphrases",
+        "causal downstream relational task",
+        "continual semantic expansion without forgetting"
+      ]
+    },
+    {
+      "id": "BINDING",
+      "name": "Binding and joint relaxation",
+      "claim_id": "LM-BINDING-JOINT",
+      "state": "one-clean-positive",
+      "assumptions": ["simultaneous constraints", "matched reservoir null"],
+      "depends_on": ["BODY", "EAR"],
+      "inputs": ["multiple concurrent semantic/relational clamps"],
+      "outputs": ["jointly satisfied structured state"],
+      "trainable": ["eventually reciprocal binding couplings"],
+      "frozen_or_external": ["current quenched scaffold"],
+      "clock": ["C0"],
+      "experiment_ladder": [
+        "binding survives reservoir",
+        "finite-size/operating-point lift map",
+        "held-out variable binding",
+        "binding under continual learned K"
+      ]
+    },
+    {
+      "id": "RETENTION",
+      "name": "Critical-window retention memory",
+      "claim_id": "LM-RETENTION-CRITICAL",
+      "state": "correlation-confirmed_task-carry-open",
+      "assumptions": ["finite 2D-XY regime", "renormalized observable"],
+      "depends_on": ["BODY"],
+      "inputs": ["past body state"],
+      "outputs": ["scale-free correlation/persistent trace"],
+      "trainable": [],
+      "frozen_or_external": ["imported K_BKT value where invoked"],
+      "clock": ["C0", "C2"],
+      "experiment_ladder": [
+        "edge-memory estimator certificate",
+        "power-marginal finite-lattice verdict",
+        "task carry versus reset/BPTT",
+        "retention under learning and phase switching"
+      ]
+    },
+    {
+      "id": "SEPARATION",
+      "name": "Semantic separation",
+      "claim_id": "LM-SEPARATION-SEMANTIC",
+      "state": "fixed-map-positive_learned-open",
+      "assumptions": ["semantic target geometry", "disjoint selection/evaluation"],
+      "depends_on": ["BODY", "EAR"],
+      "inputs": ["ear-driven states"],
+      "outputs": ["distinct but similarity-preserving internal states"],
+      "trainable": ["encoder/ear map", "possibly differentiation/growth"],
+      "frozen_or_external": ["held-out semantic ruler"],
+      "clock": ["C0", "C1"],
+      "experiment_ladder": [
+        "M-1 versus golden hash",
+        "learned held-out paraphrase separation",
+        "variable binding composition",
+        "continual class/meaning addition"
+      ]
+    },
+    {
+      "id": "MOUTH",
+      "name": "Learned physical mouth",
+      "claim_id": "LM-MOUTH-LEARNED",
+      "state": "formal-trainability-closed_behavior-void",
+      "assumptions": ["informative body state", "learnable oracle/BPTT vehicle"],
+      "depends_on": ["BODY"],
+      "inputs": ["settled body/N2 state"],
+      "outputs": ["symbol/action distribution"],
+      "trainable": ["output oscillator bonds", "local readout couplings"],
+      "frozen_or_external": ["held-out labels", "mouth-off control"],
+      "clock": ["C0", "C1"],
+      "experiment_ladder": [
+        "mouth gradcheck and loss descent",
+        "fresh informative binary vehicle",
+        "mouth versus mouth-off/untrained",
+        "compositional and continual output"
+      ]
+    },
+    {
+      "id": "WIRE",
+      "name": "Directional wire",
+      "claim_id": "LM-ROUTING-DIRECTIONAL",
+      "state": "theorem-forced-slot_behavior-open",
+      "assumptions": ["clean upstream key/prediction", "out-of-energy actuation", "separatrix crossing"],
+      "depends_on": ["BODY", "SEPARATION"],
+      "inputs": ["distribution over target basins/actions"],
+      "outputs": ["directed phase actuation"],
+      "trainable": ["later successor/eligibility law, outside EP"],
+      "frozen_or_external": ["first-rung W map"],
+      "clock": ["C2"],
+      "experiment_ladder": [
+        "analytic sign and actuation oracle",
+        "planted separatrix crossing",
+        "symmetric-wire/null dissociation",
+        "learned successor overlay"
+      ]
+    },
+    {
+      "id": "N2",
+      "name": "Predictive N2",
+      "claim_id": "LM-N2-STEERING",
+      "state": "vehicle-blocked",
+      "assumptions": ["converged strict N1 minima", "predictable driven kernel", "expressive wire"],
+      "depends_on": ["BINDING", "SEPARATION", "MOUTH", "WIRE"],
+      "inputs": ["current certified basin/state"],
+      "outputs": ["next-basin/action distribution"],
+      "trainable": ["N2 reciprocal K", "N2 ear", "N2 mouth/readout"],
+      "frozen_or_external": ["N1 in first rung", "directional wire"],
+      "clock": ["C0", "C1", "C2"],
+      "experiment_ladder": [
+        "v2.4 chain vehicle VOID",
+        "strict-minimum vehicle design review",
+        "one-step steering versus untrained and matrix",
+        "goal-conditioned branches",
+        "discounted/multihop successor representation",
+        "counterfactual/action-conditioned transitions",
+        "closed-loop N1-N2 co-adaptation"
+      ]
+    },
+    {
+      "id": "TEMPORAL",
+      "name": "Temporal credit",
+      "claim_id": "LM-TEMPORAL-CREDIT",
+      "state": "open-negative-prior",
+      "assumptions": ["active-write task", "passive carry controlled", "matched oracle"],
+      "depends_on": ["BODY", "RETENTION"],
+      "inputs": ["local eligibility", "later outcome/modulator"],
+      "outputs": ["forward-time local update"],
+      "trainable": ["eligibility/successor couplings"],
+      "frozen_or_external": ["BPTT reference", "delay ladder"],
+      "clock": ["C1", "C2", "C3"],
+      "experiment_ladder": [
+        "within-settle EP parity",
+        "commit-slot active-write vehicle",
+        "delay 1/4/16/64 versus eligibility/SR/BPTT",
+        "multi-hop compositional credit"
+      ]
+    },
+    {
+      "id": "ARCHIVE",
+      "name": "Archive and replay",
+      "claim_id": "LM-ARCHIVE-REPLAY",
+      "state": "parent-implementation_foundation-efficacy-open",
+      "assumptions": ["meaning-preserving key", "bounded storage", "causal replay test"],
+      "depends_on": ["EAR", "SEPARATION"],
+      "inputs": ["experience event and semantic key"],
+      "outputs": ["retrieved episode", "replay stream"],
+      "trainable": ["write/key policy", "consolidation target"],
+      "frozen_or_external": ["fixed archive budget"],
+      "clock": ["C3"],
+      "experiment_ladder": [
+        "entity-key retrieval pipeline",
+        "retrieval versus exact ID baseline",
+        "replay/no-replay/random-replay",
+        "fixed-budget lifelong consolidation"
+      ]
+    },
+    {
+      "id": "HOMEOSTAT",
+      "name": "Multiphase homeostat",
+      "claim_id": "LM-HOMEOSTAT-MULTIPHASE",
+      "state": "phase-map-empirical_controller-open",
+      "assumptions": ["online observables", "non-destructive switching", "matched schedules"],
+      "depends_on": ["BODY", "BINDING", "RETENTION", "SEPARATION"],
+      "inputs": ["retention, binding, separation, learning and compute observables"],
+      "outputs": ["phase/coupling/noise/schedule setpoints"],
+      "trainable": ["controller policy"],
+      "frozen_or_external": ["viability objective", "oracle schedule"],
+      "clock": ["C4"],
+      "experiment_ladder": [
+        "per-function phase map",
+        "static versus oracle schedule",
+        "endogenous controller",
+        "controller under continual learning"
+      ]
+    },
+    {
+      "id": "THOUGHT",
+      "name": "Continuous thought dynamics",
+      "claim_id": "LM-THOUGHT-CONTINUOUS",
+      "state": "conjecture",
+      "assumptions": ["valid N2 transitions", "readable mouth/action", "noncollapse window"],
+      "depends_on": ["N2", "RETENTION", "MOUTH", "TEMPORAL"],
+      "inputs": ["internal goal/context", "retrieved/replayed state"],
+      "outputs": ["useful input-off internal trajectory"],
+      "trainable": ["transition and commit dynamics"],
+      "frozen_or_external": ["later-task causal ruler"],
+      "clock": ["C2", "C3"],
+      "experiment_ladder": [
+        "STILL-RISING depth extension",
+        "input-off commit-slot roll",
+        "counterfactual branch intervention",
+        "language-removable internal planning"
+      ]
+    },
+    {
+      "id": "AGENCY",
+      "name": "Agency and viability",
+      "claim_id": "LM-AGENCY-VIABILITY",
+      "state": "untested",
+      "assumptions": ["external viability objective", "matched action budget", "causal signal ablations"],
+      "depends_on": ["THOUGHT", "ARCHIVE", "HOMEOSTAT"],
+      "inputs": ["goals, novelty, uncertainty, energy and memory state"],
+      "outputs": ["Listen/Think/Replay/Learn/Speak action"],
+      "trainable": ["local action policy"],
+      "frozen_or_external": ["viability metric", "opportunity schedule"],
+      "clock": ["C2", "C3", "C4"],
+      "experiment_ladder": [
+        "Speak versus Wait",
+        "Learn versus Skip",
+        "Replay selection",
+        "closed-loop autonomous task episode"
+      ]
+    },
+    {
+      "id": "LANGUAGE",
+      "name": "Continual language interface",
+      "claim_id": "LM-LANGUAGE-CONTINUAL",
+      "state": "blocked-on-organs",
+      "assumptions": ["ear/body/mouth/temporal positive", "fixed archive budget", "causal held-out evaluation"],
+      "depends_on": ["EAR", "BINDING", "SEPARATION", "N2", "MOUTH", "TEMPORAL", "HOMEOSTAT"],
+      "inputs": ["language stream through EAR"],
+      "outputs": ["language/actions through MOUTH"],
+      "trainable": ["all locally legal organ parameters"],
+      "frozen_or_external": ["evaluation corpus", "matched baselines"],
+      "clock": ["C0", "C1", "C2", "C3", "C4"],
+      "experiment_ladder": [
+        "binary grammar",
+        "held-out variable binding",
+        "multi-hop/recursive sequences",
+        "narrow stories",
+        "five-stage non-IID real-language stream",
+        "continuous interactive language"
+      ]
+    },
+    {
+      "id": "PI",
+      "name": "Raspberry Pi deployment",
+      "claim_id": "LM-DEPLOY-PI",
+      "state": "microbenchmark-ready_mind-blocked",
+      "assumptions": ["validated full loop", "all energy counted", "matched CPU baseline"],
+      "depends_on": ["LANGUAGE"],
+      "inputs": ["offline local stream"],
+      "outputs": ["measured interactive continual behavior"],
+      "trainable": ["same local parameters as architecture"],
+      "frozen_or_external": ["hardware and power meter"],
+      "clock": ["C0", "C1", "C2", "C3", "C4"],
+      "experiment_ladder": [
+        "kernel throughput/RAM/watts",
+        "two-settle update",
+        "ear-body-mouth compositional task",
+        "24-hour continual retention run"
+      ]
+    },
+    {
+      "id": "ANALOG",
+      "name": "Analog oscillator deployment",
+      "claim_id": "LM-DEPLOY-ANALOG",
+      "state": "roadmap",
+      "assumptions": ["programmable reciprocal array", "complete mixed-signal energy accounting"],
+      "depends_on": ["BODY", "EAR", "MOUTH"],
+      "inputs": ["physical field/programming signals"],
+      "outputs": ["physical settle and learned readout"],
+      "trainable": ["on-device reciprocal couplings/readout"],
+      "frozen_or_external": ["device physics", "calibration protocol"],
+      "clock": ["C0", "C1"],
+      "experiment_ladder": [
+        "8–32 oscillator gradient parity",
+        "100 oscillator learned task",
+        "1000 oscillator drift/scaling",
+        "full transduction energy verdict"
+      ]
+    }
+  ],
+  "interfaces": [
+    {"from": "EAR", "to": "BODY", "payload": "bounded soft phase field", "clock": "C0"},
+    {"from": "BODY", "to": "BINDING", "payload": "shared reciprocal state", "clock": "C0"},
+    {"from": "BODY", "to": "RETENTION", "payload": "correlation trace", "clock": "C0"},
+    {"from": "BODY", "to": "SEPARATION", "payload": "settled semantic state", "clock": "C0"},
+    {"from": "BODY", "to": "N2", "payload": "certified current basin/state", "clock": "C2"},
+    {"from": "N2", "to": "WIRE", "payload": "distribution over target basins/actions", "clock": "C2"},
+    {"from": "WIRE", "to": "BODY", "payload": "out-of-energy directed actuation; forbidden during C1", "clock": "C2"},
+    {"from": "BODY", "to": "MOUTH", "payload": "settled/readable state", "clock": "C0"},
+    {"from": "ARCHIVE", "to": "EAR", "payload": "replay/retrieved episode", "clock": "C3"},
+    {"from": "HOMEOSTAT", "to": "BODY", "payload": "phase/noise/coupling schedule", "clock": "C4"},
+    {"from": "THOUGHT", "to": "AGENCY", "payload": "candidate action/counterfactual", "clock": "C2"},
+    {"from": "AGENCY", "to": "MOUTH", "payload": "gated speak/action command", "clock": "C2"}
+  ],
+  "critical_path": [
+    "BODY",
+    "EAR",
+    "MOUTH",
+    "BINDING",
+    "SEPARATION",
+    "WIRE",
+    "N2",
+    "TEMPORAL",
+    "THOUGHT",
+    "AGENCY",
+    "LANGUAGE",
+    "PI"
+  ]
+}
