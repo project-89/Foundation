@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-11T15:52:17.524157Z",
+  "branch": "codex/referee-receipt-hardening",
+  "commit": "1098b1e6175955e43f68fba6af28c5701765bc2e",
+  "content_sha256": "0b37e5a026647682079c7fd6e3e4b8ebdc2d7ce710dd625eb56e5427fd3cbef3",
+  "id": "20260711T155217Z-OPS-CONTROL-PLANE-referee-0b37e5a02664",
+  "kind": "referee",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "fresh-context procedural separation; not an independent scientific replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_2026-07-11.md",
+    "review_kind": "software",
+    "reviewed_commit": "1098b1e6175955e43f68fba6af28c5701765bc2e",
+    "role": "built_rig_referee",
+    "session": "20260711T154751Z-fresh-control-plane-referee-111cc098",
+    "sha256": "5add7c21fcf0c73a03601f5c3670e7059bbf14d1c52951c3d3d8bb428e57422c",
+    "summary": "FATAL: strict validation accepts forged PASS receipts over reports absent from reviewed_commit; derive and validate receipt SHA from committed report blob",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}

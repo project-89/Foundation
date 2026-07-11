@@ -1,0 +1,33 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-11T15:52:35.597602Z",
+  "branch": "codex/referee-receipt-hardening",
+  "commit": "1098b1e6175955e43f68fba6af28c5701765bc2e",
+  "content_sha256": "8d3b3ee284a3684e9c8aaab7cb00ce6978c1dd8168179f0b807e787f5dec6a74",
+  "id": "20260711T155235Z-OPS-CONTROL-PLANE-handoff-8d3b3ee284a3",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260711T155217Z-OPS-CONTROL-PLANE-referee-0b37e5a02664.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Builder must validate every referee report blob against payload.reviewed_commit and derive cmd_referee SHA from committed bytes, add forged-event and real-workflow regressions, then request fresh rereview; do not transition."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260711T154751Z-fresh-control-plane-referee-111cc098",
+    "status": "complete",
+    "summary": "FATAL review complete: command path rejects ordinary dirty reports, but strict accepts a hand-forged content-addressed PASS event over an untracked report absent from reviewed_commit; report and receipt committed separately under the new workflow.",
+    "validation": [
+      "focused receipt identity test PASS",
+      "candidate/transaction fail-closed test PASS",
+      "strict candidate check PASS (26 claims, 9 packets, 57 events, 18 organs, 180 Lean nodes)",
+      "legitimate committed-report plus mode-drift transition probe PASS",
+      "forged untracked-report receipt bypass REPRODUCED: strict exit 0 (FATAL)",
+      "full integration module 2/4; both failures reproduced at pre-patch baseline 2de2d2a"
+    ]
+  },
+  "schema_version": 1
+}
