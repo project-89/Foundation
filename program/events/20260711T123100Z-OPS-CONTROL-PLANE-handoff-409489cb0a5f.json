@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T12:31:00.196824Z",
+  "branch": "codex/foundation-integration",
+  "commit": "2721ff12046e2a727e33963892bcec2a2513c43c",
+  "content_sha256": "409489cb0a5fae0bd057988f53f567144b2bd76549eaf13193f8bde0bb65c64d",
+  "id": "20260711T123100Z-OPS-CONTROL-PLANE-handoff-409489cb0a5f",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve the pre-integration Fable bytes, fast-forward main to the receipt-only integration tip, and keep OPS building pending a separately authorized verified built-candidate lifecycle receipt and review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T123039Z-codex-sol-3c00350b",
+    "status": "complete",
+    "summary": "Release receipt for exact clean candidate 2721ff12046e2a727e33963892bcec2a2513c43c: full CI ended ALL GATES PASS; living-mind regression-costume re-review PASS; whole-diff control release audit PASS. This receipt does not promote OPS, N2, architecture, or any scientific claim.",
+    "validation": [
+      "bash ci/check.sh => ALL GATES PASS (Lean 8540 jobs; GenViews 173; strict/render; 22 coordination tests; N2 6/6; all numeric/empirical certs); fresh read-only release audits => PASS"
+    ]
+  },
+  "schema_version": 1
+}
