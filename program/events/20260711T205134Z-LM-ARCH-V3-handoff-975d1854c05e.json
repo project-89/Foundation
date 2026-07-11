@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-arch-v3-referee",
+  "at": "2026-07-11T20:51:34.718547Z",
+  "branch": "codex/capability-path-referee",
+  "commit": "84a544e730b8ca7946c8d49141fae9620e996130",
+  "content_sha256": "975d1854c05e0f1ca8917e2987b9166588cc06e94913bf1dd7149a2203d3f8ee",
+  "id": "20260711T205134Z-LM-ARCH-V3-handoff-975d1854c05e",
+  "kind": "handoff",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Repair with a sealed canonical capability-profile registry, declared source/controller channels, exact budget policies, and negative tests for all accepted mutations; then request a fresh rereview."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T204406Z-fresh-lm-arch-v3-referee-0341fa09",
+    "status": "complete",
+    "summary": "FATAL design review recorded: the port census and one-source closure are correct, but source identity, budget semantics, binding identity, and selected clock/phase can drift while strict validation passes. Packet remains scout; no claim or rung moved.",
+    "validation": [
+      "independent orphan census: 9/7/0/7/9",
+      "independent post-profile closure: 32/56/74/57/22 live ports, all exactly one source",
+      "python3 -m unittest -v tests.test_foundationctl: 27/27 PASS",
+      "two focused referee-receipt integration tests: PASS",
+      "hostile source/budget/clock drift: accepted, therefore FATAL"
+    ]
+  },
+  "schema_version": 1
+}
