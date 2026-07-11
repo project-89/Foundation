@@ -264,6 +264,19 @@ def git_blob(path: Path, revision: str = "HEAD") -> str | None:
     return out if len(out) == 40 else None
 
 
+def git_file_bytes(revision: str, relative_path: str) -> bytes:
+    proc = subprocess.run(
+        ["git", "show", f"{revision}:{relative_path}"],
+        cwd=REPO_ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"missing Git blob {revision}:{relative_path}")
+    return proc.stdout
+
+
 def blob_record(path: Path) -> dict[str, Any]:
     raw = path.read_bytes()
     return {
@@ -5111,6 +5124,16 @@ def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
     jsonschema.Draft202012Validator(load_schema(), format_checker=jsonschema.FormatChecker()).validate(artifact)
     if artifact["provenance"]["packet"] != PACKET_ID:
         raise RigInvalid("RIG-INVALID-PROVENANCE", "artifact packet")
+    commit = artifact["provenance"]["repo_commit"]
+    if artifact["provenance"]["dirty"]:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "artifact reports dirty source")
+    for name, row in artifact["provenance"]["blobs"].items():
+        committed = git_file_bytes(commit, row["path"])
+        if len(committed) != row["bytes"] or sha256_bytes(committed) != row["sha256"]:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"artifact blob bytes {name}")
+        committed_blob = run_git("rev-parse", f"{commit}:{row['path']}")
+        if committed_blob != row["git_blob"]:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"artifact Git blob {name}")
     for name in ("prereg", "fixture"):
         expected_sha = PREREG_SHA256 if name == "prereg" else FIXTURE_SHA256
         expected_bytes = PREREG_BYTES if name == "prereg" else FIXTURE_BYTES
