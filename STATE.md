@@ -22,7 +22,11 @@ Release truth is `bash ci/check.sh` on an exact clean commit; a remembered green
    specifications, including `K_Lean = K_runtime/2` for the Rust neighbor-sum
    convention. They are mathematical contracts, not Rust conformance: exact
    sparse/f32 trace refinement, the clamp-grounded operator, typed settle exits,
-   and temporal scheduler enforcement remain open.
+   and temporal scheduler enforcement remain open. In particular, Rust
+   `ep_grounded_lambda2` currently returns the full active-graph Fiedler value,
+   not the clamped free-Hessian minimum: on a three-node unit chain those are
+   `1` and `(3-sqrt(5))/2 ≈ 0.382`. Its `N*` is computed only after the free
+   settle and never controls or certifies any settle depth; it is telemetry.
 2. Living Mind rail. Coupled oscillators as a causally useful substrate for a
    continually learning mind remain a frontier hypothesis. One clean binding
    organ result is not language, agency, thought, or a mind.
@@ -73,12 +77,19 @@ world-action loop; value modulator; working context; amplitude/driven body;
 causal coherence advantage; thermodynamic accounting; scale/substrate transfer;
 and task-normalized resource scaling.
 
-All 54 ladder rungs are `open` and `synthesis_only`. The reviewed closure-
-contract table is deliberately empty, so no current rung can close. A future
-terminal label requires a separately reviewed non-synthesis packet binding the
-exact predicate hash, claim evidence kind/status/path, artifact kind and Git
-blob/event receipt, verification command, and lifecycle roles. The full-ladder
-hash catches relabeling.
+All 54 ladder rungs are `open` and `synthesis_only`; no rung has closed. The
+reviewed closure-contract table now preregisters only `EAR-2`, `SEPARATION-2`,
+and `MOUTH-3` against the exact semantic result path, adjudicator command,
+predicate hash, packet, empirical work/evidence class, claim evidence, and
+distinct claim-bound Git/event receipt. Each contract also reads its exact
+positive organ token (`EAR-2-PASS`, `SEPARATION-2-PASS`, or `MOUTH-3-PASS`)
+from the committed shared result. This authorization is not evidence.
+Each positive organ may close independently if the composite result supports
+it; no shared receipt or partial composite PASS can drag another organ closed.
+Every other future terminal label still requires a separately reviewed
+non-synthesis contract. The ladder seal covers immutable rung identity and
+preregistration fields while terminal lifecycle state is checked by the exact
+closure contract.
 
 The nonlinguistic ablation is declaration-producer-closed, not experimentally
 validated: disable LANGUAGE, `EAR.teacher_geometry`, `MOUTH.language_render`,
@@ -132,13 +143,25 @@ production evaluator, preregistration, and separately assigned fresh-context rev
   fails. Soft ear and mouth couplings are formally EP-trainable.
 - The ear/mouth grammar vehicle is infeasible because its oracle/BPTT ceiling
   failed; it is not a mouth verdict.
+- The successor semantic vehicle preserves an immutable referee ladder: v1 was
+  FATAL (F1-F8), v1.1 was FATAL (remaining F1-F6), and v1.2 was FATAL (fixture,
+  gradient-ruler, settle-census, I/O/timing, loss/tie, and token defects). Exact
+  v1.3 preregistration plus canonical fixtures received a fresh PASS and are
+  frozen. No v1.3 rig, smoke, calibration, training, or verdict existed at this
+  snapshot, so there is no new scientific result.
+- Even a future joint v1.3 PASS speaks only about a finite synthetic one-step
+  two-object sensorimotor task: three symbols arrive simultaneously and one
+  externally requested action ends the episode. It cannot establish natural
+  language, sequence memory, continual learning, thought, agency, or a mind.
 - The Python backprop-off language prototype was never replicated in the Rust
   engine. There is no end-to-end continual-language, agency, or living-mind PASS.
 
 ## Machine queue
 
 - `FND-LEAN-MIND-BRIDGES` (`proposed`): refinement, EP error, scheduler invariants.
-- `LM-SEMANTIC-EAR-MOUTH` (`proposed`): a learnable vehicle and frozen null slate.
+- `LM-SEMANTIC-EAR-MOUTH` (`frozen`): build the exact v1.3 rig/schema/config/
+  requirements/adjudicator, run machinery-only smoke, then stop for independent
+  built-rig review; calibration is not yet authorized.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-ARCH-V3` (`scout`): declaration only; first rung needs a non-synthesis prereg.
 - `OPS-CONTROL-PLANE` (`building`): core commit `45d5ac6` has a scoped release PASS;
@@ -162,6 +185,13 @@ sender identity within the cooperative threat model, committed events and handof
 bus is cooperative local storage under the Git common directory. It does not
 auto-wake providers; each harness must poll `inbox` or install an adapter. Bus
 messages are coordination, never scientific evidence.
+
+The control-plane scar is append-only too: receipt hardening first received a
+FATAL and then a V2 PASS; causal-history selection later received a FATAL for
+incomparable-frontier masking/cache staleness and then a rereferee PASS after
+conservative severity and HEAD-keyed repair. `OPS-CONTROL-PLANE` nevertheless
+remains `building` until the final integrated candidate itself has exact full
+CI, a verified built-candidate receipt, and fresh built-rig review.
 
 The original pre-integration Fable bytes are preserved at
 `/Users/parzival/workspace/oneirocom/project89/foundation-recovery/2026-07-11-pre-integration-6ddb7c3/`.

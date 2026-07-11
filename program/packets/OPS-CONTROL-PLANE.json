@@ -41,12 +41,16 @@
     {"kind": "second-fatal-review", "path": "docs/referee_transcripts/CONTROL_PLANE_REREFEREE_2026-07-11.md", "status": "present"},
     {"kind": "candidate-integrity-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_QA_2026-07-11.md", "status": "present"},
     {"kind": "release-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_RELEASE_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "final-release-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "final-release-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "receipt-hardening-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_2026-07-11.md", "status": "present"},
+    {"kind": "receipt-hardening-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_V2_2026-07-11.md", "status": "present"},
+    {"kind": "causal-history-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "causal-history-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "proposed", "at": "2026-07-11T08:00:00Z", "actor": "michael", "reason": "Requested durable multi-session and cross-provider Foundation coordination.", "legacy_import": true},
     {"stage": "frozen", "at": "2026-07-11T08:01:00Z", "actor": "codex-sol", "reason": "Scoped to repository-native metadata and tooling without touching in-flight scientific artifacts.", "legacy_import": true},
     {"stage": "building", "at": "2026-07-11T08:02:00Z", "actor": "codex-sol", "reason": "Isolated worktree codex/foundation-control-plane created.", "legacy_import": true}
   ],
-  "next_action": "The scoped release PASS for core commit 45d5ac6 is durable. Keep current integrated bytes at building until exact full CI, a verified built-candidate receipt and fresh built-rig review authorize the next lifecycle transition."
+  "next_action": "Receipt hardening and causal-history repair retain append-only FATAL/PASS evidence, but no earlier review licenses these integrated bytes. Keep OPS at building until exact full CI, a verified built-candidate receipt and fresh built-rig review authorize the next lifecycle transition."
 }
