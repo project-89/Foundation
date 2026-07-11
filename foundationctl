@@ -157,11 +157,52 @@ REQUIRED_ARCH_PORT_REGISTRY_SHA256 = "6e74c35ee9ed23ab939216a8df95a9b078573397d7
 REQUIRED_ARCH_INTERFACE_REGISTRY_SHA256 = "9efed176e5c217adab9f09c5cc780b98dd3ae090a4fbbd0f49afe2e0b0c85ba6"
 REQUIRED_ARCH_GAP_REGISTRY_SHA256 = "9e8988ebfa5b9bfb37db2b0f7a7542e43eea8e55944f78d99dd7f99db17c528c"
 REQUIRED_ARCH_EXOGENOUS_REGISTRY_SHA256 = "d8a7df060a420f91f3b14a38e6ef53ff1c860d188a309a98a193d223acf939c2"
-# Empty by design: every current rung is open. A future terminal rung requires a
-# code-reviewed contract binding its exact packet, work kind, predicate, claim
-# evidence, verification command, and (for Lean) declarations/source.
-REQUIRED_LADDER_CLOSURE_CONTRACTS: dict[str, dict[str, Any]] = {}
-REQUIRED_ARCH_LADDER_REGISTRY_SHA256 = "da44b8edd3aae55a05572dda5f117c8eb6e0e64eb18443b82894c8c2caef86b1"
+# Code-reviewed terminal contracts are authorization surfaces, not findings.
+# These three rungs remain open until a claim-bound exact artifact/event receipt
+# satisfies the corresponding contract; one composite result may support any
+# proper subset of the three without forcing the other rungs closed.
+SEMANTIC_EAR_MOUTH_RESULT_PATH = (
+    "experiments/ep_kuramoto/semantic_ear_mouth_results.json"
+)
+SEMANTIC_EAR_MOUTH_ADJUDICATOR = (
+    "python3 experiments/ep_kuramoto/semantic_ear_mouth_adjudicator.py "
+    "--results experiments/ep_kuramoto/semantic_ear_mouth_results.json"
+)
+REQUIRED_LADDER_CLOSURE_CONTRACTS: dict[str, dict[str, Any]] = {
+    "EAR-2": {
+        "packet_id": "LM-SEMANTIC-EAR-MOUTH",
+        "work_kind": "empirical",
+        "evidence_class": "empirical_result",
+        "predicate_sha256": "c84424b415a6821456ce626a957934a349898dd1b00e5b586ed980cfe86297f4",
+        "artifact_path": SEMANTIC_EAR_MOUTH_RESULT_PATH,
+        "artifact_kind": "experiment-result",
+        "verification_command": SEMANTIC_EAR_MOUTH_ADJUDICATOR,
+        "claim_evidence_kind": "verdict",
+    },
+    "SEPARATION-2": {
+        "packet_id": "LM-SEMANTIC-EAR-MOUTH",
+        "work_kind": "empirical",
+        "evidence_class": "empirical_result",
+        "predicate_sha256": "23c53bdfbb1dbd5f2f59b4aa8b9106c50e7e05575e5acc9612841470577fecbc",
+        "artifact_path": SEMANTIC_EAR_MOUTH_RESULT_PATH,
+        "artifact_kind": "experiment-result",
+        "verification_command": SEMANTIC_EAR_MOUTH_ADJUDICATOR,
+        "claim_evidence_kind": "verdict",
+    },
+    "MOUTH-3": {
+        "packet_id": "LM-SEMANTIC-EAR-MOUTH",
+        "work_kind": "empirical",
+        "evidence_class": "empirical_result",
+        "predicate_sha256": "1c0f7cd768146bd5ca1ca970652afc1045f82ec87727b4dffb22405f17edd9b8",
+        "artifact_path": SEMANTIC_EAR_MOUTH_RESULT_PATH,
+        "artifact_kind": "experiment-result",
+        "verification_command": SEMANTIC_EAR_MOUTH_ADJUDICATOR,
+        "claim_evidence_kind": "verdict",
+    },
+}
+# Seal only immutable preregistration fields. Status, evidence class, and exact
+# receipts are mutable lifecycle state validated against the contracts above.
+REQUIRED_ARCH_LADDER_REGISTRY_SHA256 = "4467fe09d93513e503ac839a375c6dd41c6c283c891193c0b71aef95ca86ce34"
 REQUIRED_ARCH_PATH_NODES = {
     "PATH-MINIMAL-ADAPTIVE": {
         "WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION",
@@ -1423,6 +1464,7 @@ def architecture_validation_errors(
         errors.append("architecture gap registry differs from the reviewed closed contract")
 
     ladder_ids: set[str] = set()
+    closure_event_owners: dict[str, str] = {}
     closed_evidence = {
         "complete": {"machine_checked", "empirical_result"},
         "void": {"void_receipt"},
@@ -1510,6 +1552,13 @@ def architecture_validation_errors(
                 elif metadata != (artifact.get("sha256"), artifact.get("bytes")):
                     errors.append(f"experiment ladder {step_id}: closure receipt blob metadata mismatch")
                 event_id = artifact.get("event_id")
+                if status in closed_evidence and isinstance(event_id, str):
+                    previous_owner = closure_event_owners.setdefault(event_id, str(step_id))
+                    if previous_owner != str(step_id):
+                        errors.append(
+                            f"experiment ladder {step_id}: closure receipt event is reused "
+                            f"from rung {previous_owner}"
+                        )
                 event = events.get(event_id)
                 payload = event.get("payload", {}) if isinstance(event, dict) else {}
                 if (
@@ -1587,7 +1636,14 @@ def architecture_validation_errors(
 
     ladder_registry = sorted(
         (
-            {"organ": organ.get("id"), **step}
+            {
+                "organ": organ.get("id"),
+                "id": step.get("id"),
+                "packet_id": step.get("packet_id"),
+                "predicate": step.get("predicate"),
+                "nulls": step.get("nulls"),
+                "promotion_gate": step.get("promotion_gate"),
+            }
             for organ in architecture.get("organs", [])
             for step in organ.get("experiment_ladder", [])
             if isinstance(step, dict)

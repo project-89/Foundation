@@ -483,6 +483,155 @@ class ProgramValidationTests(unittest.TestCase):
         )
         self.assertTrue(all("from_port" in item and "latency" in item for item in architecture["interfaces"]))
 
+    def test_semantic_composite_rungs_close_independently_with_exact_receipts(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        schema = CTL.read_json(CTL.ARCH_SCHEMA_PATH)
+        targets = {
+            "EAR-2": ("EAR", "LM-EAR-SEMANTIC"),
+            "SEPARATION-2": ("SEPARATION", "LM-SEPARATION-SEMANTIC"),
+            "MOUTH-3": ("MOUTH", "LM-MOUTH-LEARNED"),
+        }
+        commit = "a" * 40
+        digest = "b" * 64
+        size = 1234
+
+        for step_id, (organ_id, _) in targets.items():
+            organ = next(item for item in context["architecture"]["organs"] if item["id"] == organ_id)
+            step = next(item for item in organ["experiment_ladder"] if item["id"] == step_id)
+            self.assertEqual(
+                CTL.record_sha256(step["predicate"]),
+                CTL.REQUIRED_LADDER_CLOSURE_CONTRACTS[step_id]["predicate_sha256"],
+            )
+
+        def closed_fixture(step_ids):
+            architecture = copy.deepcopy(context["architecture"])
+            claims = copy.deepcopy(context["claims"])
+            packets = copy.deepcopy(context["packets"])
+            events = copy.deepcopy(context["events"])
+            packet = packets["LM-SEMANTIC-EAR-MOUTH"]
+            packet["stage"] = "complete"
+            for step_id in step_ids:
+                organ_id, claim_id = targets[step_id]
+                organ = next(item for item in architecture["organs"] if item["id"] == organ_id)
+                step = next(item for item in organ["experiment_ladder"] if item["id"] == step_id)
+                event_id = f"event-semantic-{step_id.lower()}"
+                step.update({
+                    "status": "complete",
+                    "evidence_class": "empirical_result",
+                    "artifacts": [{
+                        "path": CTL.SEMANTIC_EAR_MOUTH_RESULT_PATH,
+                        "sha256": digest,
+                        "bytes": size,
+                        "commit": commit,
+                        "claim_id": claim_id,
+                        "packet_id": "LM-SEMANTIC-EAR-MOUTH",
+                        "event_id": event_id,
+                        "evidence_kind": "empirical_result",
+                        "artifact_kind": "experiment-result",
+                        "verification_command": CTL.SEMANTIC_EAR_MOUTH_ADJUDICATOR,
+                    }],
+                })
+                claims[claim_id]["evidence"].append({
+                    "kind": "verdict",
+                    "path": CTL.SEMANTIC_EAR_MOUTH_RESULT_PATH,
+                    "status": "verified",
+                })
+                packet["artifacts"].append({
+                    "kind": "experiment-result",
+                    "path": CTL.SEMANTIC_EAR_MOUTH_RESULT_PATH,
+                    "status": "verified",
+                    "sha256": digest,
+                    "bytes": size,
+                    "commit": commit,
+                    "receipt_event_id": event_id,
+                    "gate_role": "verdict",
+                })
+                events[event_id] = {
+                    "id": event_id,
+                    "kind": "artifact",
+                    "packet": "LM-SEMANTIC-EAR-MOUTH",
+                    "commit": commit,
+                    "payload": {
+                        "path": CTL.SEMANTIC_EAR_MOUTH_RESULT_PATH,
+                        "sha256": digest,
+                        "bytes": size,
+                        "claim": claim_id,
+                        "kind": "experiment-result",
+                        "command": CTL.SEMANTIC_EAR_MOUTH_ADJUDICATOR,
+                    },
+                }
+            return architecture, claims, packets, events
+
+        for step_ids in (
+            ("EAR-2",),
+            ("SEPARATION-2",),
+            ("MOUTH-3",),
+            ("EAR-2", "MOUTH-3"),
+            tuple(targets),
+        ):
+            with self.subTest(closed=step_ids):
+                fixture = closed_fixture(step_ids)
+                with mock.patch.object(
+                    CTL, "committed_blob_metadata", return_value=(digest, size)
+                ):
+                    observed = CTL.architecture_validation_errors(
+                        *fixture[:3], schema, events=fixture[3]
+                    )
+                self.assertEqual(observed, [])
+
+        architecture, claims, packets, events = closed_fixture(("EAR-2",))
+        ear = next(item for item in architecture["organs"] if item["id"] == "EAR")
+        receipt = next(item for item in ear["experiment_ladder"] if item["id"] == "EAR-2")["artifacts"][0]
+        receipt["verification_command"] = "python3 wrong_adjudicator.py"
+        events[receipt["event_id"]]["payload"]["command"] = receipt["verification_command"]
+        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+            observed = CTL.architecture_validation_errors(
+                architecture, claims, packets, schema, events=events
+            )
+        self.assertTrue(any("closure artifact differs from preregistration" in item for item in observed))
+
+        architecture, claims, packets, events = closed_fixture(("EAR-2",))
+        ear = next(item for item in architecture["organs"] if item["id"] == "EAR")
+        receipt = next(item for item in ear["experiment_ladder"] if item["id"] == "EAR-2")["artifacts"][0]
+        wrong_path = "experiments/ep_kuramoto/other_results.json"
+        receipt["path"] = wrong_path
+        events[receipt["event_id"]]["payload"]["path"] = wrong_path
+        next(
+            item for item in packets["LM-SEMANTIC-EAR-MOUTH"]["artifacts"]
+            if item.get("receipt_event_id") == receipt["event_id"]
+        )["path"] = wrong_path
+        claims["LM-EAR-SEMANTIC"]["evidence"][-1]["path"] = wrong_path
+        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+            observed = CTL.architecture_validation_errors(
+                architecture, claims, packets, schema, events=events
+            )
+        self.assertTrue(any("closure artifact differs from preregistration" in item for item in observed))
+
+        architecture, claims, packets, events = closed_fixture(("EAR-2", "MOUTH-3"))
+        ear = next(item for item in architecture["organs"] if item["id"] == "EAR")
+        mouth = next(item for item in architecture["organs"] if item["id"] == "MOUTH")
+        ear_receipt = next(item for item in ear["experiment_ladder"] if item["id"] == "EAR-2")["artifacts"][0]
+        mouth_receipt = next(item for item in mouth["experiment_ladder"] if item["id"] == "MOUTH-3")["artifacts"][0]
+        mouth_receipt["event_id"] = ear_receipt["event_id"]
+        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+            observed = CTL.architecture_validation_errors(
+                architecture, claims, packets, schema, events=events
+            )
+        self.assertTrue(any("closure receipt event is reused" in item for item in observed))
+
+        architecture, claims, packets, events = closed_fixture(("SEPARATION-2",))
+        separation = next(item for item in architecture["organs"] if item["id"] == "SEPARATION")
+        receipt = next(
+            item for item in separation["experiment_ladder"] if item["id"] == "SEPARATION-2"
+        )["artifacts"][0]
+        events[receipt["event_id"]]["payload"]["claim"] = "LM-EAR-SEMANTIC"
+        with mock.patch.object(CTL, "committed_blob_metadata", return_value=(digest, size)):
+            observed = CTL.architecture_validation_errors(
+                architecture, claims, packets, schema, events=events
+            )
+        self.assertTrue(any("closure receipt event mismatch" in item for item in observed))
+
     def test_architecture_referee_mutations_fail_closed(self):
         errors, _, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
