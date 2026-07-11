@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T16:00:29.707197Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "16e9ba8611cec948f1fd93242de546c4ee3c0409",
+  "content_sha256": "0cdd56ea13400a09dd01461c984635e456411fc4b60dd62f7b72607006ec1df5",
+  "id": "20260711T160029Z-LM-SEMANTIC-EAR-MOUTH-transition-0cdd56ea1340",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "evidence_event_id": "20260711T160020Z-LM-SEMANTIC-EAR-MOUTH-referee-d1fd6de7355e",
+    "from": "proposed",
+    "reason": "Fresh prereg referee returned FATAL on exact content-addressed v1.0: M1 capacity mismatch, asymmetric candidate/RNG selection, unvalidated selected G2 cell, and algebraically incapable body-bypass block freezing.",
+    "role": "referee",
+    "session": "20260711T155541Z-fresh-ear-mouth-referee-baf57c87",
+    "to": "referee_blocked"
+  },
+  "schema_version": 1
+}

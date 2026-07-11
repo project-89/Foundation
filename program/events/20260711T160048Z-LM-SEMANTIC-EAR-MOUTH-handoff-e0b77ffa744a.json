@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T16:00:48.469903Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "16e9ba8611cec948f1fd93242de546c4ee3c0409",
+  "content_sha256": "e0b77ffa744a634ffb1d66a2120185a75ab964cda53add83051be21b0e9dcb43",
+  "id": "20260711T160048Z-LM-SEMANTIC-EAR-MOUTH-handoff-e0b77ffa744a",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T160020Z-LM-SEMANTIC-EAR-MOUTH-referee-d1fd6de7355e.json",
+      "?? program/events/20260711T160029Z-LM-SEMANTIC-EAR-MOUTH-transition-0cdd56ea1340.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Author v1.1 must repair M1 feasibility, arm/RNG selection symmetry, mandatory selected-cell G2, nonlinear bypass honesty, geometry attribution, full compute count, terminal multiplicity, and shuffle/off definitions before a new freeze receipt and fresh review."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T155541Z-fresh-ear-mouth-referee-baf57c87",
+    "status": "complete",
+    "summary": "Fresh prereg referee returned FATAL on exact v1.0 receipt 5a130f705f3c. Durable report F1-F8 blocks freezing; packet transitioned proposed to referee_blocked. No prereg bytes or experiment code were changed and no scout/smoke/calibration/verdict ran.",
+    "validation": [
+      "prereg SHA-256/bytes verified; split combinatorics independently checked; git diff checks PASS; ./foundationctl check --strict PASS"
+    ]
+  },
+  "schema_version": 1
+}

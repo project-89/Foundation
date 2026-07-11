@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T16:00:20.492286Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "16e9ba8611cec948f1fd93242de546c4ee3c0409",
+  "content_sha256": "d1fd6de7355ef128836fc83f1aca60b66c7f1b162a0e5e6d2a1e845c02cabfda",
+  "id": "20260711T160020Z-LM-SEMANTIC-EAR-MOUTH-referee-d1fd6de7355e",
+  "kind": "referee",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260711T153752Z-LM-SEMANTIC-EAR-MOUTH-artifact-5a130f705f3c"
+    ],
+    "independence": "fresh-context same-model procedural separation; no rig, scout, smoke, calibration, or empirical replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_REFEREE_2026-07-11.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "16e9ba8611cec948f1fd93242de546c4ee3c0409",
+    "role": "referee",
+    "session": "20260711T155541Z-fresh-ear-mouth-referee-baf57c87",
+    "sha256": "117f899e53c9deaae68c092d0be83c4c0c92a2f1fb6a3c65423cb55813105584",
+    "summary": "FATAL: M1 lies outside the learned ear feasible class; BPTT candidate selection couples treatment RNG to unselected controls; G2 can miss the selected cell; affine BODY-BYPASS cannot solve XOR; geometry attribution, compute accounting, terminal statistics, and shuffle/off controls also require amendment.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
