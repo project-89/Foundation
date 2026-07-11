@@ -52,14 +52,14 @@ The rig, schema, requirements, config, and adjudicator must all exist as clean t
 review. That review freezes each path, Git blob, SHA-256, byte count, and the single rig commit before any
 calibration. A later byte change requires a new built-rig review; calibration or verdict refuses drift.
 The fixture artifact is canonical UTF-8 JSON with SHA-256
-`80f35bb587aa19232750e48134b5bbf9e84a1d750cdd7d40f007f9a8aefbfd46` and 77,100 bytes. Its formulas,
+`052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4` and 79,520 bytes. Its formulas,
 hashes, summary routers, boundary cases, and mutation manifest are scientific preregistration bytes, not
 optional test suggestions.
 
 | fixture | bytes | SHA-256 |
 |---|---:|---|
 | immutable v1.3 | 73,066 | `add1c4a47835a9d9f4f8c3951b1001e3f3df7e57af0818f15052cf37bde2330d` |
-| proposed v1.4 | 77,100 | `80f35bb587aa19232750e48134b5bbf9e84a1d750cdd7d40f007f9a8aefbfd46` |
+| proposed v1.4 | 79,520 | `052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4` |
 
 The v1.4 fixture differs only at `schema_version`, `prereg_path`, the geometry reduction/expected-bit
 fields and new binary64 consumption probe, the new checkpoint-accounting object, and the M087/M132
@@ -790,6 +790,24 @@ are exactly `0x1.c17bf22e6e8fep-9` and `-0x1.f461b293af8aep-8`; the weighted fin
 `-0x1.13a3b97c78430p-9`; mean minus weighted is exactly `-0x1p-61`. Equality to the forbidden value or
 failure to consume the registered `wS`, `wX`, or `layout` bytes makes G0A false.
 
+To make consumption of all three weight objects executable rather than declarative, G0A runs three
+isolated nonuniform counterfactuals on that same normalized probe through the **ordinary production
+geometry function**. Each row begins from fresh pristine `wS`, `wX`, and `layout` copies, replaces only
+the named array, checks its C-order `<f8` hash and exact result, then restores and rehashes all three
+pristine arrays before the next row. These are structural self-tests only and never enter a scientific
+score.
+
+| target and sole replacement | replacement SHA-256 | expected layout gaps (hex) | expected final (hex) |
+|---|---|---|---|
+| `wS[0]=np.float64(2.0/4032.0)` | `8d4e2626c11b02930b42fe14963fe5f0041f34ad73a411398d8581f872c0fe78` | `[0x1.c178ab4de76c2p-9,-0x1.f5fac6a583f6ap-8]` | `-0x1.153e70fe90409p-9` |
+| `wX[0]=np.float64(2.0/4096.0)` | `1964c8548939091e4fa52bb7eeba6aa983d9ef24db0226bd7688318f1a16a50a` | `[0x1.cee210e196a39p-9,-0x1.f27320fa1a30ap-8]` | `-0x1.0b0218894edeep-9` |
+| `layout=np.ascontiguousarray([0.75,0.25],dtype="<f8")` | `611f69649af5aab4d466503d4908d2964da385785091609cf56c66cc16c3bfa7` | `[0x1.c17bf22e6e8fep-9,-0x1.f461b293af8aep-8]` | `0x1.5bb07163ec99cp-11` |
+
+The unchanged-array hashes in every row and all decimal renderings are frozen in the canonical fixture.
+A pristine result under any counterfactual, cross-row carry, or restoration-hash mismatch makes G0A
+false. Thus hard-coded `1/4032`, `1/4096`, or layout `0.5` cannot pass even if the pristine score happens
+to match.
+
 M057 mutates only the production-consumed `wX` array from uniform `1/4096` to uniform `1/4032`; it may
 not also flip a detached denominator/policy sentinel. Its first failure must arise when G0A reruns the
 ordinary production geometry path against the registered arrays. M087 is exactly `production geometry
@@ -1263,9 +1281,10 @@ The rereferee must try to return FATAL, including:
 4. regenerate component-6/7/9 draws, local ids, four-way pair sharing, permutation table/mapping, and hashes;
 5. verify LINEAR is honestly incapable, every baseline sees exactly the shared 16 nuisance bytes, and
    BILINEAR is a ceiling, never a must-beat null;
-6. regenerate geometry index/weight arrays, run the independent binary64 consumption probe through the
-   production path, and show all-cross versus matched-only, ordered versus unordered, or decorative
-   weight bytes cannot silently change;
+6. regenerate geometry index/weight arrays, run the independent binary64 probe plus all three isolated
+   `wS`/`wX`/layout counterfactuals through the ordinary production path, and show all-cross versus
+   matched-only, ordered versus unordered, hard-coded constants, or decorative weight bytes cannot
+   silently change;
 7. regenerate both planted geometry arrays/hashes/weighted expected gaps and independently run all
    metric-vector, block-comparator, zero/sign, and immediate-boundary fixtures;
 8. enumerate S00–S43 and prove every free/plus/minus/FD/BPTT/score/transform/cut settle is checked against
