@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T12:05:29.557202Z",
+  "branch": "codex/foundation-integration",
+  "commit": "bcc0dd21cd8565237792491ab66fd3293e400c3b",
+  "content_sha256": "5647973b9770ec7f0c2e7e07c176ac1ac1cbbfdf425159c3783837a90f69d36b",
+  "id": "20260711T120529Z-OPS-CONTROL-PLANE-handoff-5647973b9770",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Repair the stale proof-count unit assertion, refresh post-handoff views, and run the exact clean full CI lattice."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T115803Z-codex-sol-fc7e0d35",
+    "status": "complete",
+    "summary": "Replaced the stale 233-line tracker with a 169-line machine-subordinate synthesis; corrected AGENT methodology, 173-node kernel count, C9 scope, architecture status, parent-mine navigation, and cooperative-bus limits; linked the final control release referee without falsely completing its lifecycle.",
+    "validation": [
+      "./foundationctl check --strict; ./foundationctl render --check; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
