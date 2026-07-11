@@ -4,7 +4,7 @@
   "title": "Predictive N2 steering organ",
   "lane": "living_mind",
   "statement": "A reciprocal N2 learns next-basin structure locally and its prediction drives a fixed directional wire to produce reliable multi-hop N1 steering.",
-  "scope": "First rung is goal-blind kernel following on quenched N1. It is not planning, reward learning, closed-loop co-adaptation or general temporal reasoning.",
+  "scope": "First positive rung would be goal-blind kernel following on quenched N1. The v2.4 chain is formally VOID and the short-cycle §13 proposal is FATAL. This is not planning, reward learning, closed-loop co-adaptation or general temporal reasoning.",
   "status": "frontier",
   "priority": "P0",
   "object_identity": "N2 oscillator versus a matched one-step transition matrix, each against its own untrained null, on strict stationary N1 basins.",
@@ -33,8 +33,12 @@
     {"kind": "prereg", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "present"},
     {"kind": "referee", "path": "docs/referee_transcripts/N2_PREREG_REFEREE_2026-07-10.md", "status": "present"},
     {"kind": "pilot", "path": "experiments/ep_kuramoto/n2_steering_census_pilot.json", "status": "verified"},
-    {"kind": "scout", "path": "experiments/ep_kuramoto/n2_vehicle_scout_results.json", "status": "present"}
+    {"kind": "scout", "path": "experiments/ep_kuramoto/n2_vehicle_scout_results.json", "status": "superseded"},
+    {"kind": "verdict", "path": "experiments/ep_kuramoto/n2_steering_results.json", "status": "verified"},
+    {"kind": "referee", "path": "docs/referee_transcripts/N2_V24_BUILT_RIG_REFEREE_2026-07-11.md", "status": "verified"},
+    {"kind": "adjudication", "path": "docs/referee_transcripts/N2_V24_ARTIFACT_ADJUDICATION_2026-07-11.md", "status": "verified"},
+    {"kind": "design", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "A1 fails its fully untrained oscillator null or loses to the matched matrix; target, order and symmetric-wire transforms explain any apparent steering.",
-  "next_obligation": "Formally land the v2.4 chain VOID, record the §13 cycle FATAL, then design a vehicle whose basins are converged strict minima before any v3 freeze."
+  "next_obligation": "Prove the anchored-cycle winding and strictness lemmas, mutation-test a fail-closed root/Hessian/isolation certificate, and only then continue the four analytic C9(w=2) roots into the full torus under a newly integrated prereg."
 }

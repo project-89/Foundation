@@ -20,19 +20,49 @@
       "status": "verified"
     },
     {
+      "bytes": 146019,
+      "commit": "7b808e922288f4db4763709431200dec3ade88f3",
       "kind": "rig",
       "path": "experiments/ep_kuramoto/n2_steering.py",
-      "status": "present"
+      "receipt_event_id": "20260711T092215Z-LM-N2-V24-artifact-3c86a5dc1112",
+      "sha256": "dfc8de9360dc891a0dd8a9ff0c82543ffe64f2f65e1acccd347f9d30850f4ab6",
+      "status": "verified"
     },
     {
+      "bytes": 22607,
+      "commit": "6e0bfe7253014f5fb104c889199a32abe7ff47e6",
       "kind": "verdict",
       "path": "experiments/ep_kuramoto/n2_steering_results.json",
-      "status": "present"
+      "receipt_event_id": "20260711T092216Z-LM-N2-V24-artifact-76cde8a1e2f3",
+      "sha256": "8a6d82d8a7865c5b59c6c4b584bd8db852f26ad628fb433fb2d435d987626b4e",
+      "status": "verified"
     },
     {
+      "bytes": 2584,
+      "commit": "6e0bfe7253014f5fb104c889199a32abe7ff47e6",
       "kind": "executor-receipt",
       "path": "experiments/ep_kuramoto/n2_steering_verdict_receipt.json",
-      "status": "present"
+      "receipt_event_id": "20260711T092217Z-LM-N2-V24-artifact-887c537d993f",
+      "sha256": "1613a9314dacb292ecfdf8e7fb7394f3b328cedb2e9a5fcef1bc20186e0d1eec",
+      "status": "verified"
+    },
+    {
+      "bytes": 16603,
+      "commit": "6e0bfe7253014f5fb104c889199a32abe7ff47e6",
+      "kind": "census",
+      "path": "experiments/ep_kuramoto/n2_steering_census_run.json",
+      "receipt_event_id": "20260711T092216Z-LM-N2-V24-artifact-bb9044478122",
+      "sha256": "fb30e04aac97d514af3c1c9c8021047aeabc0d5e002a6f3d3e0cb3553eac5631",
+      "status": "verified"
+    },
+    {
+      "bytes": 19471,
+      "commit": "6e0bfe7253014f5fb104c889199a32abe7ff47e6",
+      "kind": "progress",
+      "path": "experiments/ep_kuramoto/n2_steering_progress.json",
+      "receipt_event_id": "20260711T092216Z-LM-N2-V24-artifact-ac0972bd7d32",
+      "sha256": "c029beedfd2f42270fd16628f72ccea0e3f26cbc90f705b7f77b734f593744d0",
+      "status": "verified"
     },
     {
       "kind": "built-rig-review",
@@ -49,6 +79,7 @@
   "claim_ids": [
     "LM-N2-STEERING"
   ],
+  "artifact_commit": "6e0bfe7253014f5fb104c889199a32abe7ff47e6",
   "executed_commit": "3fff0fa93b613b2cd2622fa6ff9bfd8ce85a5493",
   "history": [
     {
@@ -96,7 +127,7 @@
   ],
   "id": "LM-N2-V24",
   "lane": "living_mind",
-  "next_action": "Retain receipts; carry only the strict-minimum design obligations into a newly refereed vehicle packet.",
+  "next_action": "Retain the immutable VOID receipts; carry only the strict-minimum C9 design and downstream-rig repairs into a newly scoped and refereed vehicle packet.",
   "objective": "Repair the frozen instrument and formally land the reproducible chain-vehicle token VEHICLE-INFEASIBLE-MULTISTABILITY without training arms or changing B_MIN.",
   "prerequisites": [],
   "priority": "P0",

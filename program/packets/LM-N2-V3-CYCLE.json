@@ -1,13 +1,13 @@
 {
   "$schema": "../schema/packet.schema.json",
   "id": "LM-N2-V3-CYCLE",
-  "title": "N2 proposed frustrated-cycle vehicle",
+  "title": "N2 failed short-cycle §13 proposal",
   "lane": "living_mind",
   "claim_ids": ["LM-N2-STEERING"],
   "stage": "referee_blocked",
   "priority": "P0",
   "work_kind": "empirical",
-  "objective": "Determine whether a cycle-based N1 family can provide converged strict multistable minima for the frozen N2 steering question.",
+  "objective": "Preserve the failed short-cycle proposal and its FATAL review without allowing its decoded finite-depth states to enter a future campaign.",
   "success_criteria": [
     "Every counted state satisfies explicit gradient, energy and positive free-Hessian convergence gates",
     "Perturbations reconverge to the same continuous minimum, not merely the same decoded label",
@@ -27,17 +27,18 @@
     "adjudicator": "",
     "integrator": "codex-sol"
   },
-  "write_scope": ["experiments/ep_kuramoto/n2_vehicle_*", "docs/N2_STEERING_PREREG_2026-07-10.md", "docs/referee_transcripts/N2_*"],
+  "write_scope": ["experiments/ep_kuramoto/n2_vehicle_*", "docs/N2_STEERING_PREREG_2026-07-10.md", "docs/N2_STRICT_*", "docs/referee_transcripts/N2_*"],
   "artifacts": [
     {"kind": "scout-rig", "path": "experiments/ep_kuramoto/n2_vehicle_scout.py", "status": "present"},
     {"kind": "scout-result", "path": "experiments/ep_kuramoto/n2_vehicle_scout_results.json", "status": "present"},
     {"kind": "proposed-amendment", "path": "docs/N2_STEERING_PREREG_2026-07-10.md", "status": "present"},
-    {"kind": "round5-referee", "path": "docs/referee_transcripts/N2_V3_ROUND5_REFEREE_2026-07-11.md", "status": "verified", "sha256": "6269693e5b79928db8b85295900ab1967b7c85837c6000656c260cf25f7ff440", "bytes": 6624, "commit": "d092d1a61d72dc063096785e03185246bd9b590b", "legacy_import": true}
+    {"kind": "round5-referee", "path": "docs/referee_transcripts/N2_V3_ROUND5_REFEREE_2026-07-11.md", "status": "verified", "sha256": "6269693e5b79928db8b85295900ab1967b7c85837c6000656c260cf25f7ff440", "bytes": 6624, "commit": "d092d1a61d72dc063096785e03185246bd9b590b", "legacy_import": true},
+    {"kind": "replacement-design-review", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "scout", "at": "2026-07-11T06:00:00Z", "actor": "claude-fable", "reason": "Exploratory 24-cell cycle family sweep.", "legacy_import": true},
     {"stage": "proposed", "at": "2026-07-11T07:23:00Z", "actor": "claude-fable", "reason": "§13 committed explicitly as proposed, not in force.", "legacy_import": true},
     {"stage": "referee_blocked", "at": "2026-07-11T08:10:00Z", "actor": "codex-n2-round5", "reason": "FATAL: finite-depth transients/saddles counted as basins; discrete loop obstruction does not imply continuous defect minima; reproducibility and operational amendment incomplete.", "legacy_import": true}
   ],
-  "next_action": "Record round-5 FATAL, then conduct the mandated design review around analytically or numerically certified strict minima; do not freeze §13 as written."
+  "next_action": "Retire §13 as a failed design; any C9 winding follow-up is a new packet with its own theory, instrument review and integrated prereg."
 }
