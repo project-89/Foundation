@@ -19,13 +19,13 @@
   "prerequisites": ["LM-N2-V24", "LM-N2-V3-CYCLE"],
   "roles": {
     "orchestrator": "michael",
-    "scout": "codex-n2-design-review",
-    "author": "",
-    "referee": "",
-    "builder": "",
-    "built_rig_referee": "",
-    "executor": "",
-    "adjudicator": "",
+    "scout": "codex-n2-theory-scout",
+    "author": "codex-n2-theory-author",
+    "referee": "fresh-n2-theory-referee",
+    "builder": "codex-n2-cert-builder",
+    "built_rig_referee": "fresh-n2-cert-referee",
+    "executor": "n2-c9-continuation-executor",
+    "adjudicator": "fresh-n2-c9-adjudicator",
     "integrator": "codex-sol"
   },
   "write_scope": [
@@ -46,5 +46,5 @@
   "history": [
     {"stage": "scout", "at": "2026-07-11T09:25:08Z", "actor": "codex-n2-design-review", "reason": "Opened a theory-first successor after v2.4 VOID and §13 retirement; no new family sweep or verdict is authorized.", "initial": true}
   ],
-  "next_action": "Assign distinct author/referee actors and formalize the cycle/Hessian/isolation lemmas before writing a continuation scout."
+  "next_action": "The assigned theory scout formalizes the cycle/Hessian/isolation skeleton and fail-closed certificate fixtures; a fresh referee must review that exact clean commit before any continuation scout is written."
 }
