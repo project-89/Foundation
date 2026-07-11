@@ -31,11 +31,29 @@
     {
       "bytes": 53497,
       "commit": "2cc4869d010384bbd856cf1d05681fdb649b5b4a",
-      "gate_role": "freeze_candidate",
       "kind": "fresh-prereg-v1.2",
       "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_2.md",
       "receipt_event_id": "20260711T172019Z-LM-SEMANTIC-EAR-MOUTH-artifact-a0d1bf0f1dcb",
       "sha256": "7de7d37384d0cc1bb8d91dd9a41393013c539fd3f1de6089f26be2a0aa315dd5",
+      "status": "superseded"
+    },
+    {
+      "bytes": 73679,
+      "commit": "4f28afbf62eb898272bef7ba7300beaf9f32b3c7",
+      "gate_role": "freeze_candidate",
+      "kind": "fresh-prereg-v1.3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md",
+      "receipt_event_id": "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
+      "sha256": "a52f00cfccd19e240613b56e4d3b9c607ba9f16a8a9d1967bd0e406ee5f21dd4",
+      "status": "frozen"
+    },
+    {
+      "bytes": 73066,
+      "commit": "4f28afbf62eb898272bef7ba7300beaf9f32b3c7",
+      "kind": "prereg-fixtures-v1.3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json",
+      "receipt_event_id": "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01",
+      "sha256": "add1c4a47835a9d9f4f8c3951b1001e3f3df7e57af0818f15052cf37bde2330d",
       "status": "frozen"
     }
   ],
@@ -86,11 +104,18 @@
       "event_id": "20260711T173707Z-LM-SEMANTIC-EAR-MOUTH-transition-f6c44992e5d4",
       "reason": "Fresh prereg rereferee returned FATAL on exact v1.2 artifact: planted fixture bytes, gradient comparison algebra, settle census, budget timing object, trainable loss tie score, and one terminal token remain under-specified.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "codex-ear-mouth-author",
+      "at": "2026-07-11T18:31:35.339505Z",
+      "event_id": "20260711T183135Z-LM-SEMANTIC-EAR-MOUTH-transition-4ac049caeb8f",
+      "reason": "Author v1.3 closes v1.2 F1-F6 without changing thresholds: canonical planted/router/mutation fixture bytes, blockwise gradient algebra, exhaustive settle census, exact synchronous GB/IO boundary, task-only selection loss and global pair ties, and scientifically entailed EAR tokens; no rig or compute ran.",
+      "stage": "proposed"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Author may issue immutable v1.3 fixing F1-F6 without changing v1.2; obtain a new artifact receipt and fresh prereg rereview before any rig or compute.",
+  "next_action": "Fresh prereg referee must review exact v1.3 commit 4f28afb plus prereg receipt 20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8 and fixture receipt 20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01 before any implementation or compute.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -104,7 +129,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "referee_blocked",
+  "stage": "proposed",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",

@@ -1,0 +1,29 @@
+{
+  "actor": "codex-ear-mouth-author",
+  "at": "2026-07-11T18:32:53.535063Z",
+  "branch": "codex/foundation-integration",
+  "commit": "4f28afbf62eb898272bef7ba7300beaf9f32b3c7",
+  "content_sha256": "c8c8f299730bb66f34de483fec261ccf1d532bef63d2f188715e14f401051810",
+  "id": "20260711T183253Z-LM-SEMANTIC-EAR-MOUTH-handoff-c8c8f299730b",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8.json",
+      "?? program/events/20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01.json",
+      "?? program/events/20260711T183135Z-LM-SEMANTIC-EAR-MOUTH-transition-4ac049caeb8f.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh independent referee must review commit 4f28afbf62eb898272bef7ba7300beaf9f32b3c7 and both artifact receipts before any build."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T183033Z-codex-ear-mouth-author-049aa4a1",
+    "status": "complete",
+    "summary": "Authored frozen v1.3 prereg and canonical fixture bytes closing v1.2 F1-F6; no rig or compute ran.",
+    "validation": []
+  },
+  "schema_version": 1
+}
