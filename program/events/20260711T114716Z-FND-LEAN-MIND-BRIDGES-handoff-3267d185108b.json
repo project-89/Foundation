@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:47:16.324072Z",
+  "branch": "codex/foundation-integration",
+  "commit": "913a164e156dbc99d6395a4850f9340d34ffdb70",
+  "content_sha256": "3267d185108b69d9eeee8c5a17702827c87916f76dadf3f1d32e7848e660cf79",
+  "id": "20260711T114716Z-FND-LEAN-MIND-BRIDGES-handoff-3267d185108b",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Run GenViews under a fresh formal integrator session and bind the 173-node registry."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T114646Z-codex-sol-854d40ea",
+    "status": "complete",
+    "summary": "Added the compiler-generated Lean registry to the formal integration packet's explicit scope; it can now be refreshed under a valid lease after CycleWinding builds.",
+    "validation": [
+      "scope-only strict-valid change"
+    ]
+  },
+  "schema_version": 1
+}
