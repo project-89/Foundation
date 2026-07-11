@@ -1,0 +1,26 @@
+{
+  "actor": "codex-lm-arch-builder",
+  "at": "2026-07-11T10:20:47.129518Z",
+  "branch": "codex/living-mind-v3-closure",
+  "commit": "4d547c039a021c239945ef65bd32ae098a34c51d",
+  "content_sha256": "b93b179b64d5eacff1f39d8748f2e6ab5385bf22cf19df78b10c165b9cd7ec92",
+  "id": "20260711T102047Z-LM-ARCH-V3-handoff-b93b179b64d5",
+  "kind": "handoff",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh referee reviews e665ab8 plus its durable handoff and generated views; no packet promotion is authorized by this handoff."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260711T101933Z-codex-lm-arch-builder-54181588",
+    "status": "complete",
+    "summary": "Refreshed deterministic program views for the architecture closure and reserved the handoff event count at 4d547c0.",
+    "validation": [
+      "Render/check/tests passed immediately before handoff; generated event count precomputed for this append-only handoff"
+    ]
+  },
+  "schema_version": 1
+}
