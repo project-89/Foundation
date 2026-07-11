@@ -1,0 +1,30 @@
+{
+  "actor": "codex-ear-mouth-author",
+  "at": "2026-07-11T17:21:27.015752Z",
+  "branch": "codex/foundation-integration",
+  "commit": "2cc4869d010384bbd856cf1d05681fdb649b5b4a",
+  "content_sha256": "c89ea5098a252963ffba1df3341ebaef97dc65f76b53e94968c216a6b37e83b6",
+  "id": "20260711T172127Z-LM-SEMANTIC-EAR-MOUTH-handoff-c89ea5098a25",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T172019Z-LM-SEMANTIC-EAR-MOUTH-artifact-a0d1bf0f1dcb.json",
+      "?? program/events/20260711T172100Z-LM-SEMANTIC-EAR-MOUTH-transition-333d1830c6e8.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh referee reviews exact v1.2 receipt; FATAL returns to blocked, PASS may freeze. Builder remains unauthorized until then."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T172004Z-codex-ear-mouth-author-3a624669",
+    "status": "complete",
+    "summary": "Immutable v1.2 admitted as sole freeze candidate with exact receipt; v1.1 superseded; packet returned referee_blocked to proposed. No implementation or scientific compute ran.",
+    "validation": [
+      "SHA-256 7de7d37384d0cc1bb8d91dd9a41393013c539fd3f1de6089f26be2a0aa315dd5; 53,497 bytes; transition prospective strict validation passed"
+    ]
+  },
+  "schema_version": 1
+}

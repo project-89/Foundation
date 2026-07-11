@@ -22,11 +22,20 @@
     {
       "bytes": 30522,
       "commit": "b91e15126b7c3987e70f1013d1beefb474bb59c9",
-      "gate_role": "freeze_candidate",
       "kind": "fresh-prereg-v1.1",
       "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_1.md",
       "receipt_event_id": "20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9",
       "sha256": "15bffb88a30d9f55c07b9226446594f481909de2a69f4759480b146a47fe11ea",
+      "status": "superseded"
+    },
+    {
+      "bytes": 53497,
+      "commit": "2cc4869d010384bbd856cf1d05681fdb649b5b4a",
+      "gate_role": "freeze_candidate",
+      "kind": "fresh-prereg-v1.2",
+      "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_2.md",
+      "receipt_event_id": "20260711T172019Z-LM-SEMANTIC-EAR-MOUTH-artifact-a0d1bf0f1dcb",
+      "sha256": "7de7d37384d0cc1bb8d91dd9a41393013c539fd3f1de6089f26be2a0aa315dd5",
       "status": "frozen"
     }
   ],
@@ -63,11 +72,18 @@
       "event_id": "20260711T171916Z-LM-SEMANTIC-EAR-MOUTH-transition-75ff270e9422",
       "reason": "Fresh rereferee returned FATAL on exact v1.1 artifact: selection functions, byte-level RNG/counterfactual pairing, inferential tokens, complete budget, geometry pairs, and baseline sensory carriers remained under-specified.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "codex-ear-mouth-author",
+      "at": "2026-07-11T17:21:00.863401Z",
+      "event_id": "20260711T172100Z-LM-SEMANTIC-EAR-MOUTH-transition-333d1830c6e8",
+      "reason": "Author v1.2 closes the v1.1 FATAL set without changing thresholds: one-winner search rules, four-way shared RNG/counterfactual bytes, exact inferential/token algebra, complete timed ledger, hashed geometry pairs, and shared noisy baseline carriers; no rig or compute ran.",
+      "stage": "proposed"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Preserve v1.1 unchanged; admit the new v1.2 artifact only with its own receipt, then return to proposed for a fresh exact prereg review before any code or compute.",
+  "next_action": "Fresh prereg referee must review exact v1.2 commit 2cc4869 and artifact receipt 20260711T172019Z-LM-SEMANTIC-EAR-MOUTH-artifact-a0d1bf0f1dcb before implementation, smoke, calibration, or verdict.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -81,7 +97,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "referee_blocked",
+  "stage": "proposed",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
