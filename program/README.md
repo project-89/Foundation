@@ -168,8 +168,16 @@ gate role are superseded, and both the accepted receipt set and every status
 update are sealed into the transition event. Historical review checks read that
 immutable snapshot (legacy transitions read their immutable referee receipts),
 never whichever artifact statuses happen to be live today. The validator
-replays status updates to the current packet, so a hand-edited status, removed
-artifact, or drifted receipt identity fails closed. Transitions validate the
+replays every receipt from the compiled Git baseline through those updates, so
+a hand-edited status, removed artifact, incomplete same-transaction candidate
+cohort, or drifted receipt identity fails closed. Reviewed receipts must already
+exist in the reviewed commit's ancestry; older active generations can be
+superseded only when their receipt-introduction commits are strict ancestors of
+the reviewed cohort. Post-baseline events likewise name an ancestor candidate
+commit and must remain byte-identical to their introduction blob. Therefore
+receipt/review/transition commits must be merged along their candidate lineage;
+cherry-picking a new durable event onto an unrelated history is invalid.
+Transitions validate the
 complete prospective packet and event in memory before either file is written.
 CI rejects deletion or rename of any committed event.
 

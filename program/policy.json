@@ -123,6 +123,7 @@
     "proposed->frozen": {
       "statuses": ["frozen", "verified"],
       "promote_status": "frozen",
+      "candidate_statuses": ["present"],
       "gate_roles": ["freeze_candidate"],
       "minimum": 1,
       "review_bound": true
@@ -130,6 +131,7 @@
     "building->ready_to_fire": {
       "statuses": ["verified"],
       "promote_status": "verified",
+      "candidate_statuses": ["present", "frozen"],
       "gate_roles": ["built_candidate"],
       "minimum": 1,
       "review_bound": true
@@ -149,6 +151,7 @@
     "running->void": {
       "statuses": ["verified"],
       "promote_status": "verified",
+      "candidate_statuses": ["verified"],
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
@@ -156,6 +159,7 @@
     "adjudicating->complete": {
       "statuses": ["verified"],
       "promote_status": "verified",
+      "candidate_statuses": ["verified"],
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
@@ -163,6 +167,7 @@
     "adjudicating->void": {
       "statuses": ["verified"],
       "promote_status": "verified",
+      "candidate_statuses": ["verified"],
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
@@ -170,6 +175,7 @@
     "adjudicating->refuted": {
       "statuses": ["verified"],
       "promote_status": "verified",
+      "candidate_statuses": ["verified"],
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true

@@ -184,6 +184,8 @@ class ProgramValidationTests(unittest.TestCase):
             "at": "2026-07-11T23:00:00Z",
             "commit": CTL.run_git("rev-parse", "HEAD"),
             "payload": {
+                "from": "proposed",
+                "to": "frozen",
                 "artifact_receipt_ids": accepted,
                 "artifact_status_updates": updates,
             },
@@ -253,6 +255,81 @@ class ProgramValidationTests(unittest.TestCase):
             context["events"],
         )
         self.assertTrue(any("gate role drift" in error for error in wrong_live_errors))
+
+        incomplete_evidence = {
+            "payload": {"artifact_receipt_ids": [v14_receipts[0]]}
+        }
+        incomplete_errors = CTL.review_bound_artifact_rotation(
+            packet,
+            "proposed->frozen",
+            incomplete_evidence,
+            context["policy"],
+            context["events"],
+        )[3]
+        self.assertTrue(any("causal candidate cohort" in error for error in incomplete_errors))
+        prepromoted_packet = copy.deepcopy(packet)
+        next(
+            item for item in prepromoted_packet["artifacts"]
+            if item.get("receipt_event_id") == v14_receipts[0]
+        )["status"] = "frozen"
+        prepromoted_errors = CTL.review_bound_artifact_rotation(
+            prepromoted_packet,
+            "proposed->frozen",
+            evidence,
+            context["policy"],
+            context["events"],
+        )[3]
+        self.assertTrue(any("unauthorized candidate status" in error for error in prepromoted_errors))
+
+        kind_policy = copy.deepcopy(context["policy"])
+        kind_policy["transition_artifact_requirements"]["proposed->frozen"]["kinds"] = [
+            "fresh-prereg-v1.4"
+        ]
+        kind_rotated, _, _, kind_errors = CTL.review_bound_artifact_rotation(
+            packet,
+            "proposed->frozen",
+            incomplete_evidence,
+            kind_policy,
+            context["events"],
+        )
+        self.assertEqual(kind_errors, [])
+        fixture = next(
+            item for item in kind_rotated["artifacts"]
+            if item.get("receipt_event_id") == v14_receipts[1]
+        )
+        self.assertEqual(fixture["status"], "present")
+
+        uncommitted_receipt_events = copy.deepcopy(context["events"])
+        uncommitted_receipt_events[v14_receipts[0]].pop("_path", None)
+        uncommitted_errors = CTL.review_bound_artifact_rotation(
+            packet,
+            "proposed->frozen",
+            evidence,
+            context["policy"],
+            uncommitted_receipt_events,
+        )[3]
+        self.assertTrue(any("has no committed introduction" in error for error in uncommitted_errors))
+        real_event_intro = CTL.event_intro_commit
+        with mock.patch.object(
+            CTL,
+            "event_intro_commit",
+            side_effect=lambda event: (
+                CTL.run_git("rev-parse", "HEAD")
+                if event and event.get("id") == v14_receipts[0]
+                else real_event_intro(event)
+            ),
+        ):
+            later_receipt_errors = CTL.review_bound_artifact_rotation(
+                packet,
+                "proposed->frozen",
+                evidence,
+                context["policy"],
+                context["events"],
+                candidate_commit=CTL.ARTIFACT_STATE_ANCHOR_COMMIT,
+            )[3]
+        self.assertTrue(
+            any("is not an ancestor of candidate" in error for error in later_receipt_errors)
+        )
         nonmatching_events = copy.deepcopy(context["events"])
         nonmatching_events[v14_receipts[0]] = copy.deepcopy(
             context["events"][v14_receipts[1]]
@@ -313,6 +390,68 @@ class ProgramValidationTests(unittest.TestCase):
         )["status"] = "present"
         replay_errors = CTL.artifact_status_replay_errors(replay_packet, replay_events)
         self.assertTrue(any("differs from immutable transition tail" in error for error in replay_errors))
+
+        wrong_predecessor = copy.deepcopy(transition)
+        wrong_predecessor["payload"]["from"] = "building"
+        predecessor_errors = CTL.review_bound_transition_artifact_errors(
+            rotated,
+            "proposed->frozen",
+            evidence,
+            wrong_predecessor,
+            context["policy"],
+            context["events"],
+        )
+        self.assertTrue(any("committed predecessor stage" in error for error in predecessor_errors))
+        wrong_prefix_packet = copy.deepcopy(rotated)
+        wrong_prefix_packet["history"][0]["reason"] += " tampered"
+        prefix_errors = CTL.review_bound_transition_artifact_errors(
+            wrong_prefix_packet,
+            "proposed->frozen",
+            evidence,
+            transition,
+            context["policy"],
+            context["events"],
+            history_index=len(wrong_prefix_packet["history"]),
+        )
+        self.assertTrue(any("exact current history prefix" in error for error in prefix_errors))
+
+    def test_unreviewed_receipt_status_cannot_be_hand_promoted(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        packet = copy.deepcopy(context["packets"]["LM-SEMANTIC-EAR-MOUTH"])
+        receipt_id = "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614"
+        next(
+            item for item in packet["artifacts"]
+            if item.get("receipt_event_id") == receipt_id
+        )["status"] = "frozen"
+        errors, _, _ = CTL.validate_program(
+            strict=True, packet_overrides={packet["id"]: packet}
+        )
+        self.assertTrue(
+            any("differs from immutable transition tail 'present'" in error for error in errors),
+            errors,
+        )
+
+    def test_policy_cannot_postpone_compiled_causal_boundaries(self):
+        real_read_json = CTL.read_json
+        for field, forged in (
+            ("event_sourcing_cutover", "2099-01-01T00:00:00Z"),
+            ("enforcement_cutover", "2099-01-01T00:00:00Z"),
+            ("artifact_transition_snapshot_cutover", "2099-01-01T00:00:00Z"),
+            ("artifact_status_baseline_commit", CTL.run_git("rev-parse", "HEAD")),
+        ):
+            policy = copy.deepcopy(real_read_json(CTL.POLICY_PATH))
+            policy[field] = forged
+
+            def read_with_forged_policy(path, *, _policy=policy):
+                return _policy if path == CTL.POLICY_PATH else real_read_json(path)
+
+            with mock.patch.object(CTL, "read_json", side_effect=read_with_forged_policy):
+                errors, _, _ = CTL.validate_program(strict=True)
+            self.assertTrue(
+                any(f"policy {field} cannot relax" in error for error in errors),
+                (field, errors),
+            )
 
     def test_historical_v13_freeze_does_not_depend_on_live_statuses(self):
         errors, _, context = CTL.validate_program(strict=True)
@@ -412,6 +551,43 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(CTL.event_content_sha256(event), digest)
         event["payload"]["decision"] = "fire"
         self.assertNotEqual(CTL.event_content_sha256(event), digest)
+
+    def test_event_introduction_bytes_and_candidate_ancestry_are_immutable(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        event = next(
+            copy.deepcopy(item)
+            for item in context["events"].values()
+            if CTL.event_intro_commit(item) == CTL.ARTIFACT_STATE_ANCHOR_COMMIT
+        )
+        label = event["_path"]
+        event["payload"]["summary"] = "mined-prefix mutation still forbidden"
+        byte_errors = CTL.event_introduction_integrity_errors(event, label)
+        self.assertTrue(any("event bytes differ" in error for error in byte_errors))
+
+        event["commit"] = "ae13f42086d535d2f4704967f00a41be01702467"
+        with mock.patch.object(
+            CTL, "event_intro_commit", return_value=CTL.run_git("rev-parse", "HEAD")
+        ):
+            causal_errors = CTL.event_introduction_integrity_errors(event, label)
+        self.assertTrue(
+            any("not an ancestor of event introduction" in error for error in causal_errors)
+        )
+
+    def test_superseded_artifact_receipt_uses_historical_blob_not_live_path(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        receipt_id = "20260711T211715Z-LM-SEMANTIC-EAR-MOUTH-artifact-c361f9e281b4"
+        event = copy.deepcopy(context["events"][receipt_id])
+        with mock.patch.object(
+            CTL, "sha256_file", side_effect=AssertionError("must not read live superseded path")
+        ):
+            self.assertEqual(CTL.artifact_event_blob_errors(event, event["_path"]), [])
+        event["payload"]["sha256"] = "0" * 64
+        self.assertTrue(any(
+            "claimed commit blob" in error
+            for error in CTL.artifact_event_blob_errors(event, event["_path"])
+        ))
 
     def test_historical_review_selection_excludes_future_commits(self):
         spec = {"kind": "referee", "review_kind": ["prereg"]}

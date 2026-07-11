@@ -849,8 +849,13 @@ def artifact_matches_receipt_errors(
         "sha256": payload.get("sha256"),
         "bytes": payload.get("bytes"),
         "repo": payload.get("repo", "foundation"),
-        "commit": receipt.get("commit"),
     }
+    if enforcement_applies(
+        receipt.get("at", ""),
+        receipt.get("commit", ""),
+        {"enforcement_cutover": PROGRAM_ENFORCEMENT_CUTOVER},
+    ):
+        comparisons["commit"] = receipt.get("commit")
     for field, expected in comparisons.items():
         actual = artifact.get(field, "foundation" if field == "repo" else None)
         if actual != expected:
@@ -859,6 +864,28 @@ def artifact_matches_receipt_errors(
                 f"packet={actual!r} receipt={expected!r}"
             )
     return errors
+
+
+def artifact_event_blob_errors(event: dict[str, Any], label: str) -> list[str]:
+    """Validate a historical artifact receipt against its claimed Git blob."""
+    payload = event.get("payload", {})
+    artifact_path = payload.get("path")
+    if (
+        event.get("kind") != "artifact"
+        or not isinstance(payload, dict)
+        or payload.get("repo", "foundation") != "foundation"
+        or not isinstance(artifact_path, str)
+        or Path(artifact_path).is_absolute()
+    ):
+        return []
+    metadata = committed_blob_metadata(event.get("commit", ""), artifact_path)
+    if metadata is None:
+        return [f"{label}: artifact is absent from its claimed commit: {artifact_path}"]
+    if metadata != (payload.get("sha256"), payload.get("bytes")):
+        return [
+            f"{label}: artifact hash/bytes do not identify its claimed commit blob: {artifact_path}"
+        ]
+    return []
 
 
 def committed_packet_record(commit: str, packet_id: str) -> dict[str, Any] | None:
@@ -871,6 +898,43 @@ def committed_packet_record(commit: str, packet_id: str) -> dict[str, Any] | Non
     except (UnicodeDecodeError, json.JSONDecodeError):
         return None
     return record if isinstance(record, dict) else None
+
+
+@functools.lru_cache(maxsize=None)
+def packet_artifact_initial_records_at(
+    packet_id: str, anchor_commit: str, revision: str
+) -> dict[str, tuple[str, dict[str, Any]]]:
+    """Return each receipt artifact's first committed record since an anchor.
+
+    Artifacts already present at the anchor begin with the anchor's exact
+    status.  Later artifacts begin with the first packet blob that names their
+    receipt.  The result is revision-scoped so advancing HEAD cannot reuse a
+    stale append-only view.
+    """
+    path_text = f"program/packets/{safe_name(packet_id)}.json"
+    commits: list[str] = []
+    if committed_file_bytes(anchor_commit, path_text) is not None:
+        commits.append(anchor_commit)
+    commits.extend(
+        line
+        for line in run_git(
+            "rev-list", "--reverse", f"{anchor_commit}..{revision}", "--", path_text,
+            check=False,
+        ).splitlines()
+        if line
+    )
+    initial: dict[str, tuple[str, dict[str, Any]]] = {}
+    for commit in commits:
+        record = committed_packet_record(commit, packet_id)
+        if record is None:
+            continue
+        for artifact in record.get("artifacts", []):
+            if not isinstance(artifact, dict):
+                continue
+            receipt_id = artifact.get("receipt_event_id")
+            if isinstance(receipt_id, str) and receipt_id and receipt_id not in initial:
+                initial[receipt_id] = (commit, dict(artifact))
+    return initial
 
 
 def review_bound_artifact_rotation(
@@ -889,6 +953,7 @@ def review_bound_artifact_rotation(
         return clean_record(packet), [], [], [f"transition {key} is not review-bound"]
     promote_status = spec.get("promote_status")
     allowed_targets = set(spec.get("statuses", []))
+    candidate_statuses = set(spec.get("candidate_statuses", []))
     errors: list[str] = []
     if promote_status not in allowed_targets:
         errors.append(
@@ -943,6 +1008,11 @@ def review_bound_artifact_rotation(
         if isinstance(intro, str):
             reviewed_intro_commits.add(intro)
         status = artifact.get("status")
+        if require_causal_receipts and status not in candidate_statuses:
+            errors.append(
+                f"transition {key} reviewed artifact {receipt_id} has unauthorized candidate "
+                f"status {status!r}; allowed={sorted(candidate_statuses)}"
+            )
         if status not in ARTIFACT_ACTIVE_STATUSES:
             errors.append(
                 f"transition {key} reviewed artifact {receipt_id} is not active: {status!r}"
@@ -1046,6 +1116,28 @@ def event_is_after_artifact_anchor(event: dict[str, Any]) -> bool:
     return not commit_is_ancestor(intro, ARTIFACT_STATE_ANCHOR_COMMIT)
 
 
+def event_introduction_integrity_errors(
+    event: dict[str, Any], label: str
+) -> list[str]:
+    """Bind a durable event to exact intro bytes and its causal candidate."""
+    intro_commit = event_intro_commit(event)
+    if intro_commit is None:
+        return []
+    errors: list[str] = []
+    intro_bytes = committed_file_bytes(intro_commit, label)
+    if intro_bytes != stable_json(clean_record(event)).encode("utf-8"):
+        errors.append(
+            f"{label}: event bytes differ from immutable introduction commit {intro_commit}"
+        )
+    if event_is_after_artifact_anchor(event) and not commit_is_ancestor(
+        event.get("commit", ""), intro_commit
+    ):
+        errors.append(
+            f"{label}: claimed candidate commit is not an ancestor of event introduction"
+        )
+    return errors
+
+
 def transition_snapshot_enforcement_applies(
     transition: dict[str, Any], policy: dict[str, Any]
 ) -> bool:
@@ -1060,12 +1152,27 @@ def review_bound_transition_artifact_errors(
     transition: dict[str, Any],
     policy: dict[str, Any],
     events: dict[str, dict[str, Any]],
+    *,
+    history_index: int | None = None,
 ) -> list[str]:
     """Validate a review-bound gate from immutable pre-transition evidence."""
     packet_id = current_packet.get("id", "")
     pre_packet = committed_packet_record(transition.get("commit", ""), packet_id)
     if pre_packet is None:
         return [f"transition {key} cannot load its committed pre-transition packet"]
+    predecessor_stage = transition.get("payload", {}).get("from")
+    predecessor_errors: list[str] = []
+    if pre_packet.get("stage") != predecessor_stage:
+        predecessor_errors.append(
+            f"transition {key} committed predecessor stage is {pre_packet.get('stage')!r}, "
+            f"not {predecessor_stage!r}"
+        )
+    if history_index is not None:
+        expected_prefix = clean_record(current_packet).get("history", [])[:history_index]
+        if pre_packet.get("history") != expected_prefix:
+            predecessor_errors.append(
+                f"transition {key} committed predecessor history is not the exact current history prefix"
+            )
     snapshot_enforced = transition_snapshot_enforcement_applies(transition, policy)
     expected_packet, expected_receipts, expected_updates, errors = review_bound_artifact_rotation(
         pre_packet,
@@ -1076,6 +1183,7 @@ def review_bound_transition_artifact_errors(
         require_causal_receipts=snapshot_enforced,
         candidate_commit=transition.get("commit", ""),
     )
+    errors = predecessor_errors + errors
     del expected_packet  # only the canonical receipt/status delta is historical evidence
 
     payload = transition.get("payload", {})
@@ -1137,14 +1245,52 @@ def review_bound_transition_artifact_errors(
 def artifact_status_replay_errors(
     packet: dict[str, Any], events: dict[str, dict[str, Any]]
 ) -> list[str]:
-    """Require current statuses to equal the last immutable transition update."""
+    """Replay every receipt artifact from a committed, immutable baseline."""
+    packet_id = packet.get("id", "")
+    revision = run_git("rev-parse", "HEAD")
+    initial_records = packet_artifact_initial_records_at(
+        packet_id, ARTIFACT_STATE_ANCHOR_COMMIT, revision
+    )
+    current_index, index_errors = artifact_receipt_index(packet)
+    errors: list[str] = list(index_errors)
     last_status: dict[str, str] = {}
-    errors: list[str] = []
+    for receipt_id, (initial_commit, initial_artifact) in initial_records.items():
+        artifact = current_index.get(receipt_id)
+        if artifact is None:
+            errors.append(
+                f"baseline artifact receipt {receipt_id} from {initial_commit} is absent from current packet"
+            )
+            continue
+        initial_identity = {
+            key: value for key, value in initial_artifact.items() if key != "status"
+        }
+        current_identity = {
+            key: value for key, value in artifact.items() if key != "status"
+        }
+        if current_identity != initial_identity:
+            errors.append(
+                f"artifact {receipt_id} identity drifts from its committed baseline {initial_commit}"
+            )
+        errors.extend(
+            artifact_matches_receipt_errors(packet_id, artifact, receipt_id, events)
+        )
+        status = initial_artifact.get("status")
+        if not isinstance(status, str):
+            errors.append(f"artifact {receipt_id} baseline status is malformed")
+        else:
+            last_status[receipt_id] = status
+    for receipt_id in sorted(set(current_index) - set(initial_records)):
+        errors.append(
+            f"artifact receipt {receipt_id} has no committed packet baseline at current HEAD"
+        )
+
     for history_index, item in enumerate(packet.get("history", [])):
         if not isinstance(item, dict):
             continue
         event = events.get(item.get("event_id"))
         if not event or event.get("kind") != "transition":
+            continue
+        if not event_is_after_artifact_anchor(event):
             continue
         updates = event.get("payload", {}).get("artifact_status_updates")
         if updates is None:
@@ -1174,15 +1320,17 @@ def artifact_status_replay_errors(
                 errors.append(
                     f"history[{history_index}] illegal artifact status update {receipt_id}: {before}->{after}"
                 )
-            if receipt_id in last_status and last_status[receipt_id] != before:
+            if receipt_id not in last_status:
+                errors.append(
+                    f"history[{history_index}] artifact status update references unbaselined receipt {receipt_id}"
+                )
+            elif last_status[receipt_id] != before:
                 errors.append(
                     f"history[{history_index}] artifact status chain breaks for {receipt_id}: "
                     f"expected from {last_status[receipt_id]}, found {before}"
                 )
             last_status[receipt_id] = after
 
-    current_index, index_errors = artifact_receipt_index(packet)
-    errors.extend(index_errors)
     for receipt_id, expected in last_status.items():
         artifact = current_index.get(receipt_id)
         if artifact is None:
@@ -2789,6 +2937,15 @@ def validate_program(
                 errors.append(
                     f"policy review-bound artifact gate {transition} requires promote_status in statuses"
                 )
+            candidate_statuses = spec.get("candidate_statuses")
+            if (
+                not isinstance(candidate_statuses, list)
+                or not candidate_statuses
+                or any(status not in ARTIFACT_STATUS_TRANSITIONS for status in candidate_statuses)
+            ):
+                errors.append(
+                    f"policy review-bound artifact gate {transition} requires valid candidate_statuses"
+                )
     invalid_guarded = sorted(set(policy.get("prerequisite_guarded_stages", [])) - stages)
     if invalid_guarded:
         errors.append(f"policy prerequisite guards use unknown stages {invalid_guarded}")
@@ -3076,7 +3233,8 @@ def validate_program(
                                     )
                                 artifact_errors = (
                                     review_bound_transition_artifact_errors(
-                                        packet, key, evidence, event, policy, events
+                                        packet, key, evidence, event, policy, events,
+                                        history_index=index,
                                     )
                                     if artifact_spec.get("review_bound")
                                     else transition_artifact_errors(
@@ -3220,6 +3378,7 @@ def validate_program(
             errors.append(f"{label}: event id does not end in its content hash")
         if not commit_exists(event.get("commit", "")):
             errors.append(f"{label}: event commit does not exist: {event.get('commit')}")
+        errors.extend(event_introduction_integrity_errors(event, label))
         try:
             event_time = parse_time(event.get("at", ""))
         except (TypeError, ValueError):
@@ -3260,6 +3419,16 @@ def validate_program(
                                 or receipt.get("packet") != event.get("packet")
                             ):
                                 errors.append(f"{label}: invalid bound artifact receipt {receipt_id}")
+                            elif event_is_after_artifact_anchor(event) and (
+                                event_intro_commit(receipt) is None
+                                or not commit_is_ancestor(
+                                    event_intro_commit(receipt) or "", reviewed or ""
+                                )
+                            ):
+                                errors.append(
+                                    f"{label}: bound artifact receipt {receipt_id} is not in the "
+                                    f"reviewed candidate's causal history"
+                                )
                             elif (
                                 field == "punch_closure_receipt_ids"
                                 and receipt.get("payload", {}).get("kind") != "punch-closure"
@@ -3288,21 +3457,7 @@ def validate_program(
                     errors.append(
                         f"{label}: referee report SHA-256 does not identify bytes in reviewed commit: {report}"
                     )
-        if event.get("kind") in {"artifact", "referee"} and isinstance(payload, dict):
-            artifact_path = payload.get("path") or payload.get("report")
-            expected_hash = payload.get("sha256")
-            evidence_repo = payload.get("repo", "foundation")
-            if (
-                artifact_path
-                and expected_hash
-                and evidence_repo == "foundation"
-                and not Path(artifact_path).is_absolute()
-            ):
-                path = ROOT / artifact_path
-                if not path.is_file():
-                    errors.append(f"{label}: hashed evidence is missing: {artifact_path}")
-                elif sha256_file(path) != expected_hash:
-                    errors.append(f"{label}: SHA-256 mismatch for {artifact_path}")
+        errors.extend(artifact_event_blob_errors(event, label))
         if event.get("kind") == "artifact" and payload.get("kind") == "mine-import":
             source = payload.get("source", {})
             required_source = {
