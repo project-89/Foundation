@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:06:01.017749Z",
+  "branch": "codex/foundation-integration",
+  "commit": "76156b9fca03748ed090f38cf33afbbd814c3d1f",
+  "content_sha256": "27e17623922b03a43bd5a48a3e0bf0e615ceda684dcb9bb001edc96eb86a1c26",
+  "id": "20260711T110601Z-OPS-CONTROL-PLANE-handoff-27e17623922b",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrate C9 checker and continue the architecture referee-repair loop; regenerate views once all events land."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T110555Z-codex-sol-aa3c9f95",
+    "status": "complete",
+    "summary": "Recovery handoff: integrated reviewed control-plane commits through final PASS; preserved the N2 VOID/retired records and migrated their prerequisite contracts. The earlier integrator session correctly refused handoff because three cherry-picked historical review reports were omitted from its lease; it was expired and this clean-base recovery session records the handoff without rewriting coordination state.",
+    "validation": [
+      "strict PASS; render PASS before this handoff"
+    ]
+  },
+  "schema_version": 1
+}
