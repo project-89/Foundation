@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T11:54:32.001285Z",
+  "branch": "codex/foundation-integration",
+  "commit": "9c6b3ebfa1c9197219a08683a9eb268988d7e331",
+  "content_sha256": "a9a8da9d9abc1690c3c6fe8facc4f76208baff53f6a10f9afff75dd82021dab7",
+  "id": "20260711T115432Z-FND-LEAN-MIND-BRIDGES-handoff-a9a8da9d9abc",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Bind the exact seven declarations to the frontier N2 claim without promoting C9 feasibility."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T114931Z-codex-sol-f81bb409",
+    "status": "complete",
+    "summary": "Compiled the integrated Lean environment and regenerated the proof registry from 166 to 173 nodes; all seven CycleWinding nodes are kernel-checked, sorry-free, allowlist-clean, and remain scoped to the constraint skeleton.",
+    "validation": [
+      "lake build; lake env lean --run Tools/GenViews.lean; ./foundationctl check --strict"
+    ]
+  },
+  "schema_version": 1
+}
