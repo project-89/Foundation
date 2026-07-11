@@ -57,7 +57,7 @@ REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER = "2026-07-11T15:18:00Z"
 ARCHITECTURE_FIELDS = (
     "schema_version", "id", "title", "version", "map_status", "scientific_scope",
     "north_star", "global_invariants", "clocks", "organs", "interfaces",
-    "critical_path", "capability_paths", "ablation_profiles", "actuation_policy",
+    "critical_path", "capability_paths", "capability_profiles", "ablation_profiles", "actuation_policy",
     "claim_coverage", "coverage_frontier", "exogenous_channels", "thesis_boundaries",
 )
 REQUIRED_ARCH_ORGAN_IDS = {
@@ -239,6 +239,98 @@ REQUIRED_ARCH_PATH_PROFILES = {
     ),
     "PATH-PI-PRODUCT": ("PROFILE-PI-PRODUCT", "required", "none"),
     "PATH-ANALOG": ("PROFILE-ANALOG", "excluded", "none"),
+}
+REQUIRED_CAPABILITY_PROFILE_CONTRACTS = {
+    "PATH-MINIMAL-ADAPTIVE": {
+        "profile_id": "PROFILE-MINIMAL-ADAPTIVE",
+        "control_class": "non_autonomous_external_controller",
+        "claims_autonomy": False,
+        "claims_grounded_autonomous_loop": False,
+        "controller": ("external_script", "minimal-adaptive-frozen-controller"),
+        "allowed_exogenous": {"EX-TEACHER", "EX-NUDGE", "EX-OUTCOME", "EX-WORK"},
+        "binding_targets": {
+            ("EAR", "archive_replay"), ("EAR", "agency_gate"),
+            ("MOUTH", "agency_gate"), ("MOUTH", "agency_decision"),
+            ("TEMPORAL", "agency_gate"), ("LEARNING", "agency_gate"),
+            ("RETENTION", "write_event"), ("BODY", "homeostatic_schedule"),
+            ("BODY", "directed_force"),
+        },
+    },
+    "PATH-CONTINUAL-LANGUAGE": {
+        "profile_id": "PROFILE-CONTINUAL-LANGUAGE",
+        "control_class": "non_autonomous_external_controller",
+        "claims_autonomy": False,
+        "claims_grounded_autonomous_loop": False,
+        "controller": ("external_script", "continual-language-frozen-controller"),
+        "allowed_exogenous": {"EX-TEACHER", "EX-NUDGE", "EX-GOAL", "EX-OUTCOME", "EX-WORK"},
+        "binding_targets": {
+            ("EAR", "archive_replay"), ("EAR", "agency_gate"),
+            ("MOUTH", "agency_gate"), ("MOUTH", "agency_decision"),
+            ("TEMPORAL", "agency_gate"), ("LEARNING", "agency_gate"),
+            ("RETENTION", "write_event"),
+        },
+    },
+    "PATH-AUTONOMOUS-MIND": {
+        "profile_id": "PROFILE-AUTONOMOUS-NONLINGUISTIC",
+        "control_class": "autonomous_candidate",
+        "claims_autonomy": True,
+        "claims_grounded_autonomous_loop": True,
+        "controller": ("included_organ", "AGENCY"),
+        "allowed_exogenous": {"EX-GOAL", "EX-OUTCOME", "EX-WORK"},
+        "binding_targets": set(),
+    },
+    "PATH-PI-PRODUCT": {
+        "profile_id": "PROFILE-PI-PRODUCT",
+        "control_class": "non_autonomous_external_controller",
+        "claims_autonomy": False,
+        "claims_grounded_autonomous_loop": False,
+        "controller": ("external_script", "pi-product-frozen-controller"),
+        "allowed_exogenous": {"EX-TEACHER", "EX-NUDGE", "EX-GOAL", "EX-OUTCOME", "EX-WORK"},
+        "binding_targets": {
+            ("EAR", "archive_replay"), ("EAR", "agency_gate"),
+            ("MOUTH", "agency_gate"), ("MOUTH", "agency_decision"),
+            ("TEMPORAL", "agency_gate"), ("LEARNING", "agency_gate"),
+            ("RETENTION", "write_event"),
+        },
+    },
+    "PATH-ANALOG": {
+        "profile_id": "PROFILE-ANALOG",
+        "control_class": "non_autonomous_external_controller",
+        "claims_autonomy": False,
+        "claims_grounded_autonomous_loop": False,
+        "controller": ("external_script", "analog-bench-frozen-controller"),
+        "allowed_exogenous": {"EX-TEACHER", "EX-NUDGE", "EX-WORK"},
+        "binding_targets": {
+            ("EAR", "world_observation"), ("EAR", "archive_replay"),
+            ("EAR", "agency_gate"), ("MOUTH", "agency_gate"),
+            ("MOUTH", "agency_decision"), ("LEARNING", "temporal_credit"),
+            ("LEARNING", "agency_gate"), ("BODY", "homeostatic_schedule"),
+            ("BODY", "directed_force"),
+        },
+    },
+}
+PROFILE_BINDING_MODE_CONTRACTS = {
+    "frozen_schedule": (
+        "constant", "profile_constant", "homeostatic_schedule",
+        "one packet-frozen finite schedule",
+    ),
+    "zero_wire": ("constant", "profile_constant", "directed_force", "exactly zero"),
+    "replay_off": ("constant", "profile_constant", "archive_replay", "zero"),
+    "allow_agency_gate": (
+        "constant", "profile_constant", "agency_gate", "one frozen ALLOW value per profile",
+    ),
+    "externally_scripted_decision": (
+        "external_input", "external_controller", "agency_decision", "packet-frozen finite trace",
+    ),
+    "externally_scripted_write_event": (
+        "external_input", "external_controller", "write_event", "packet-frozen finite trace",
+    ),
+    "externally_scripted_world_observation": (
+        "external_input", "external_controller", "world_observation", "packet-frozen finite trace",
+    ),
+    "externally_scripted_temporal_signal": (
+        "external_input", "external_controller", "temporal_credit", "packet-frozen finite trace",
+    ),
 }
 REQUIRED_RUNTIME_INTERFACES = {
     "IF-EAR-BODY": ("EAR", "phase_drive", "BODY", "sensory_drive"),
@@ -1132,12 +1224,14 @@ def architecture_validation_errors(
                 )
 
     exogenous_ids: set[str] = set()
+    exogenous_channels: dict[str, dict[str, Any]] = {}
     for channel in architecture.get("exogenous_channels", []):
         channel_id = channel.get("id")
         if channel_id in exogenous_ids:
             errors.append(f"duplicate exogenous channel id {channel_id}")
         if isinstance(channel_id, str):
             exogenous_ids.add(channel_id)
+            exogenous_channels[channel_id] = channel
         producer_clock = channel.get("producer_clock")
         if producer_clock not in clock_ids:
             errors.append(f"exogenous channel {channel_id}: unknown producer clock {producer_clock}")
@@ -1340,6 +1434,10 @@ def architecture_validation_errors(
         )
 
     ablations = architecture.get("ablation_profiles", [])
+    ablation_records = {
+        item.get("id"): item for item in ablations
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
     ablation_ids = {item.get("id") for item in ablations if isinstance(item, dict)}
     if ablation_ids != {"ABLATION-LANGUAGE-REMOVABLE"}:
         errors.append(f"architecture language ablation IDs drift: {sorted(str(x) for x in ablation_ids)}")
@@ -1448,6 +1546,296 @@ def architecture_validation_errors(
                     errors.append(
                         f"architecture ablation {ablation.get('id')}: required live input {port_ref} is orphaned"
                     )
+
+    capability_profiles = architecture.get("capability_profiles", [])
+    capability_profile_records: dict[str, dict[str, Any]] = {}
+    capability_profile_paths: set[str] = set()
+    all_binding_ids: set[str] = set()
+    for profile in capability_profiles:
+        if not isinstance(profile, dict):
+            continue
+        profile_id = profile.get("id")
+        path_id = profile.get("path_id")
+        if profile_id in capability_profile_records:
+            errors.append(f"duplicate capability execution profile {profile_id}")
+        elif isinstance(profile_id, str):
+            capability_profile_records[profile_id] = profile
+        if path_id in capability_profile_paths:
+            errors.append(f"multiple capability execution profiles target path {path_id}")
+        elif isinstance(path_id, str):
+            capability_profile_paths.add(path_id)
+        if profile.get("counts_as_autonomy_evidence") is not False:
+            errors.append(
+                f"capability profile {profile_id}: a synthesis profile cannot count as autonomy evidence"
+            )
+        for binding in profile.get("bindings", []):
+            if not isinstance(binding, dict):
+                continue
+            binding_id = binding.get("id")
+            if binding_id in all_binding_ids:
+                errors.append(f"duplicate capability profile binding id {binding_id}")
+            elif isinstance(binding_id, str):
+                all_binding_ids.add(binding_id)
+
+    expected_profile_ids = {
+        contract[0] for contract in REQUIRED_ARCH_PATH_PROFILES.values()
+    }
+    observed_profile_ids = set(capability_profile_records)
+    if observed_profile_ids != expected_profile_ids:
+        errors.append(
+            "architecture capability execution profile IDs drift: "
+            f"missing={sorted(expected_profile_ids - observed_profile_ids)} "
+            f"extra={sorted(observed_profile_ids - expected_profile_ids)}"
+        )
+
+    for path_id, capability in path_records.items():
+        profile_id = capability.get("profile_id")
+        profile = capability_profile_records.get(profile_id)
+        if profile is None:
+            errors.append(f"capability path {path_id}: missing linked execution profile {profile_id}")
+            continue
+        if profile.get("path_id") != path_id:
+            errors.append(
+                f"capability profile {profile_id}: path link {profile.get('path_id')} != {path_id}"
+            )
+
+        expected_contract = REQUIRED_CAPABILITY_PROFILE_CONTRACTS.get(path_id)
+        controller = profile.get("controller", {})
+        controller = controller if isinstance(controller, dict) else {}
+        binding_target_set = {
+            (binding.get("target", {}).get("organ"), binding.get("target", {}).get("port"))
+            for binding in profile.get("bindings", [])
+            if isinstance(binding, dict) and isinstance(binding.get("target"), dict)
+        }
+        if expected_contract is not None:
+            observed_scalars = {
+                "profile_id": profile_id,
+                "control_class": profile.get("control_class"),
+                "claims_autonomy": profile.get("claims_autonomy"),
+                "claims_grounded_autonomous_loop": profile.get("claims_grounded_autonomous_loop"),
+                "controller": (controller.get("kind"), controller.get("id")),
+            }
+            for key in (
+                "profile_id", "control_class", "claims_autonomy",
+                "claims_grounded_autonomous_loop", "controller",
+            ):
+                if observed_scalars[key] != expected_contract[key]:
+                    errors.append(
+                        f"capability profile {profile_id}: exact {key} contract drift "
+                        f"{observed_scalars[key]} != {expected_contract[key]}"
+                    )
+            if set(profile.get("allowed_exogenous", [])) != expected_contract["allowed_exogenous"]:
+                errors.append(f"capability profile {profile_id}: exact allowed_exogenous contract drift")
+            if binding_target_set != expected_contract["binding_targets"]:
+                errors.append(
+                    f"capability profile {profile_id}: exact binding target contract drift "
+                    f"missing={sorted(expected_contract['binding_targets'] - binding_target_set)} "
+                    f"extra={sorted(binding_target_set - expected_contract['binding_targets'])}"
+                )
+
+        ablation_id = capability.get("ablation_profile")
+        ablation = ablation_records.get(ablation_id) if ablation_id != "none" else None
+        if ablation_id != "none" and ablation is None:
+            errors.append(f"capability path {path_id}: unknown applied ablation {ablation_id}")
+        disabled_nodes = set(ablation.get("disabled_nodes", [])) if ablation else set()
+        disabled_ports = set(ablation.get("disabled_ports", [])) if ablation else set()
+        included_nodes = set(capability.get("nodes", [])) - disabled_nodes
+        allowed_exogenous = set(profile.get("allowed_exogenous", []))
+        unknown_allowed = sorted(allowed_exogenous - exogenous_ids)
+        if unknown_allowed:
+            errors.append(
+                f"capability profile {profile_id}: unknown allowed exogenous channels {unknown_allowed}"
+            )
+        if ablation is not None and allowed_exogenous != set(ablation.get("allowed_exogenous", [])):
+            errors.append(
+                f"capability profile {profile_id}: allowed exogenous set disagrees with applied ablation"
+            )
+
+        profile_binding_sources: dict[tuple[str, str], list[str]] = {}
+        seen_binding_targets: set[tuple[str, str]] = set()
+        for binding in profile.get("bindings", []):
+            if not isinstance(binding, dict):
+                continue
+            binding_id = binding.get("id")
+            target = binding.get("target", {})
+            target = target if isinstance(target, dict) else {}
+            target_ref = (target.get("organ"), target.get("port"))
+            port_ref = f"{target_ref[0]}.{target_ref[1]}"
+            target_contract = input_ports.get(target_ref)
+            if target_contract is None:
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: unknown target input port {port_ref}"
+                )
+                continue
+            if target_ref in seen_binding_targets:
+                errors.append(
+                    f"capability profile {profile_id}: duplicate bindings target {port_ref}"
+                )
+            seen_binding_targets.add(target_ref)
+            if target_ref[0] not in included_nodes:
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: target organ {target_ref[0]} is omitted"
+                )
+            if port_ref in disabled_ports:
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: target port {port_ref} is disabled"
+                )
+            if not target_contract.get("required"):
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: target {port_ref} is not a required input"
+                )
+            payload = binding.get("payload", {})
+            payload = payload if isinstance(payload, dict) else {}
+            for key in ("representation", "units", "gauge"):
+                if payload.get(key) != target_contract.get(key):
+                    errors.append(
+                        f"capability profile {profile_id} binding {binding_id}: payload {key} mismatches target {port_ref}"
+                    )
+            consumer_clock = binding.get("consumer_clock")
+            if consumer_clock not in target_contract.get("clocks", []):
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: consumer clock absent from target port"
+                )
+            expected_phase = f"before_{consumer_clock}_read"
+            if binding.get("consumer_phase") != expected_phase:
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: consumer phase must be {expected_phase}"
+                )
+            source = binding.get("source", {})
+            source = source if isinstance(source, dict) else {}
+            source_kind = source.get("kind")
+            if source_kind not in {"profile_constant", "external_controller"}:
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: illegal source kind {source_kind}; "
+                    "an omitted organ cannot be smuggled in as a profile producer"
+                )
+            mode = binding.get("mode")
+            expected_mode = PROFILE_BINDING_MODE_CONTRACTS.get(mode)
+            budget = binding.get("budget", {})
+            budget = budget if isinstance(budget, dict) else {}
+            observed_mode = (
+                binding.get("binding_type"), source_kind, target_ref[1], budget.get("limit"),
+            )
+            if expected_mode is None:
+                errors.append(f"capability profile {profile_id} binding {binding_id}: unknown mode {mode}")
+            elif observed_mode != expected_mode:
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: mode/type/source/target contract "
+                    f"{observed_mode} != {expected_mode}"
+                )
+            if binding.get("counts_as_autonomy_evidence") is not False:
+                errors.append(
+                    f"capability profile {profile_id} binding {binding_id}: profile input cannot count as autonomy evidence"
+                )
+            profile_binding_sources.setdefault(
+                (str(target_ref[0]), str(target_ref[1])), []
+            ).append(f"binding:{binding_id}")
+
+        required_capabilities = set(capability.get("required_capabilities", []))
+        claims_autonomy = bool(profile.get("claims_autonomy"))
+        claims_grounded = bool(profile.get("claims_grounded_autonomous_loop"))
+        if "agency" in required_capabilities and not claims_autonomy:
+            errors.append(f"capability profile {profile_id}: agency capability is not declared as autonomy")
+        if "grounded_world_loop" in required_capabilities and not claims_grounded:
+            errors.append(
+                f"capability profile {profile_id}: grounded_world_loop is not declared as a grounded autonomous loop"
+            )
+        claims_autonomous_loop = claims_autonomy or claims_grounded
+        if claims_autonomous_loop:
+            if profile.get("control_class") != "autonomous_candidate":
+                errors.append(
+                    f"capability profile {profile_id}: autonomy claim requires autonomous_candidate control class"
+                )
+            if (controller.get("kind"), controller.get("id")) != ("included_organ", "AGENCY"):
+                errors.append(
+                    f"capability profile {profile_id}: autonomy claim requires included AGENCY controller"
+                )
+            required_route = {
+                "IF-AGENCY-MOUTH", "IF-AGENCY-MOUTH-DECISION", "IF-MOUTH-WORLD",
+            }
+            inactive_route = sorted(
+                interface_id for interface_id in required_route
+                if interface_id not in interfaces
+                or interfaces[interface_id].get("from") not in included_nodes
+                or interfaces[interface_id].get("to") not in included_nodes
+                or f"{interfaces[interface_id].get('from')}.{interfaces[interface_id].get('from_port')}" in disabled_ports
+                or f"{interfaces[interface_id].get('to')}.{interfaces[interface_id].get('to_port')}" in disabled_ports
+            )
+            if "AGENCY" not in included_nodes or inactive_route:
+                errors.append(
+                    f"capability profile {profile_id}: claims autonomy without active "
+                    f"AGENCY->MOUTH->WORLD decision route; inactive={inactive_route}"
+                )
+            external_control_bindings = sorted(
+                binding.get("id") for binding in profile.get("bindings", [])
+                if isinstance(binding, dict) and binding.get("binding_type") == "external_input"
+            )
+            if external_control_bindings:
+                errors.append(
+                    f"capability profile {profile_id}: autonomous loop contains external controller bindings "
+                    f"{external_control_bindings}"
+                )
+        else:
+            if profile.get("control_class") != "non_autonomous_external_controller":
+                errors.append(
+                    f"capability profile {profile_id}: non-autonomous profile must be explicitly labelled "
+                    "non_autonomous_external_controller"
+                )
+            if controller.get("kind") != "external_script":
+                errors.append(
+                    f"capability profile {profile_id}: non-autonomous profile must name its external script controller"
+                )
+
+        for (organ_id, port_id), port in input_ports.items():
+            port_ref = f"{organ_id}.{port_id}"
+            if organ_id not in included_nodes or not port.get("required") or port_ref in disabled_ports:
+                continue
+            active_interfaces = [
+                f"interface:{interface.get('id')}"
+                for interface in interfaces.values()
+                if interface.get("to") == organ_id
+                and interface.get("to_port") == port_id
+                and interface.get("from") in included_nodes
+                and interface.get("to") in included_nodes
+                and f"{interface.get('from')}.{interface.get('from_port')}" not in disabled_ports
+                and f"{interface.get('to')}.{interface.get('to_port')}" not in disabled_ports
+            ]
+            omitted_interfaces = sorted(
+                str(interface.get("id"))
+                for interface in interfaces.values()
+                if interface.get("to") == organ_id
+                and interface.get("to_port") == port_id
+                and interface.get("from") not in included_nodes
+            )
+            active_exogenous: list[str] = []
+            for channel_id in sorted(allowed_exogenous):
+                channel = exogenous_channels.get(channel_id)
+                if channel is None or not any(
+                    target.get("organ") == organ_id and target.get("port") == port_id
+                    for target in channel.get("targets", [])
+                    if isinstance(target, dict)
+                ):
+                    continue
+                source = channel.get("source", {})
+                source = source if isinstance(source, dict) else {}
+                if source.get("kind") == "organ_port":
+                    source_organ = source.get("organ")
+                    source_ref = f"{source_organ}.{source.get('port')}"
+                    if source_organ not in included_nodes or source_ref in disabled_ports:
+                        errors.append(
+                            f"capability profile {profile_id}: allowed exogenous {channel_id} source "
+                            f"{source_ref} is omitted or disabled"
+                        )
+                        continue
+                active_exogenous.append(f"exogenous:{channel_id}")
+            active_bindings = profile_binding_sources.get((organ_id, port_id), [])
+            active_sources = active_interfaces + active_exogenous + active_bindings
+            if len(active_sources) != 1:
+                errors.append(
+                    f"capability profile {profile_id}: required input {port_ref} has "
+                    f"{len(active_sources)} active sources {sorted(active_sources)}; exactly one required; "
+                    f"omitted producer interfaces are inactive {omitted_interfaces}"
+                )
 
     gap_ids: set[str] = set()
     for gap in architecture.get("coverage_frontier", []):
@@ -2424,6 +2812,7 @@ def generated_graph(context: dict[str, Any]) -> dict[str, Any]:
                 for organ in architecture["organs"]
             ],
             "capability_paths": architecture["capability_paths"],
+            "capability_profiles": architecture["capability_profiles"],
             "coverage_frontier": [
                 {
                     "id": gap["id"],
@@ -2495,6 +2884,16 @@ def generated_status(context: dict[str, Any]) -> str:
         lines.append(
             f"- **{organ['name']}** (`{organ['id']}`, {organ['state']}) ← {deps}; "
             f"claim `{organ['claim_id']}`."
+        )
+    lines += ["", "## Capability execution profiles", ""]
+    path_names = {item["id"]: item["name"] for item in architecture["capability_paths"]}
+    for profile in architecture["capability_profiles"]:
+        path_id = profile["path_id"]
+        allowed = ", ".join(f"`{item}`" for item in profile["allowed_exogenous"])
+        lines.append(
+            f"- **{path_names.get(path_id, path_id)}** (`{profile['id']}`) — "
+            f"{profile['control_class']}; {len(profile['bindings'])} typed profile bindings; "
+            f"allowed exogenous: {allowed}. Profile inputs do not count as autonomy evidence."
         )
     lines += ["", "## WIP policy", ""]
     limits = policy["wip_limits"]

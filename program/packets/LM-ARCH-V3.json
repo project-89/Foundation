@@ -21,7 +21,7 @@
   "success_criteria": [
     "Every organ carries one atomic claim, every organ-carried claim dependency has an organ carrier, and crosscutting thesis claims remain separate",
     "Critical and named capability paths are dependency-closed",
-    "Every required organ input port has one typed producer or an explicit arbiter, and every declared dependency has an interface",
+    "Every required organ input port has one typed producer or an explicit arbiter, every declared dependency has an interface, and every capability execution profile closes each included required input with exactly one active included interface, allowed exogenous channel, or typed profile binding",
     "Every interface names exact ports, payload units/gauge, bounded tick/epoch latency, phase ordering, preconditions and an integration gate",
     "Every trainable parameter declares owner, energy membership, local information ports, update law, application port, clock, bounds and scheduler exclusions",
     "The world-action-consequence loop has one arbitrated actuator route and every exogenous signal has a source, target, provenance, budget and legality envelope",
@@ -57,6 +57,7 @@
     "foundationctl",
     "tests/test_foundationctl*",
     "generated/program_*",
+    "docs/LIVING_MIND_CAPABILITY_PROFILE_*",
     "docs/referee_transcripts/LM_ARCH_*"
   ],
   "artifacts": [
@@ -66,10 +67,11 @@
     {"kind": "v3-second-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_REREFEREE_2026-07-11.md", "status": "present"},
     {"kind": "v3-third-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_FINAL_REFEREE_2026-07-11.md", "status": "present"},
     {"kind": "v3-fourth-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_CLOSURE_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "v3-declaration-pass", "path": "docs/referee_transcripts/LM_ARCH_V3_DECLARATION_PASS_2026-07-11.md", "status": "present"}
+    {"kind": "v3-declaration-pass", "path": "docs/referee_transcripts/LM_ARCH_V3_DECLARATION_PASS_2026-07-11.md", "status": "present"},
+    {"kind": "v3-capability-profile-repair-note", "path": "docs/LIVING_MIND_CAPABILITY_PROFILE_REPAIR_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "scout", "at": "2026-07-11T08:46:45Z", "actor": "codex-sol", "reason": "Opened V3 after the V2 completeness claim was killed; V3 remains an unapproved coverage map until a new scoped referee cycle.", "legacy_import": true}
   ],
-  "next_action": "Keep LM-ARCH-V3 at scout as a synthesis-only map. Before any first rung closes, create and code-review a dedicated non-synthesis prereg packet with the exact predicate, evidence carrier, verification command and lifecycle roles."
+  "next_action": "Keep LM-ARCH-V3 at scout as a synthesis-only map. Obtain an independent hostile review of the capability-profile port-closure repair. Before any first rung closes, create and code-review a dedicated non-synthesis prereg packet with the exact predicate, evidence carrier, verification command and lifecycle roles."
 }
