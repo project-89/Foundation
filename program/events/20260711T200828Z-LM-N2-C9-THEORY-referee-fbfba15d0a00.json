@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-n2-theory-referee",
+  "at": "2026-07-11T20:08:28.712785Z",
+  "branch": "codex/n2-theory-referee",
+  "commit": "de9926e0b8956adabaffb9fe6e5c3e2b089a8680",
+  "content_sha256": "fbfba15d0a0041c8e90f9b6e3982256394dc4b38c1c49a054f868604c4203332",
+  "id": "20260711T200828Z-LM-N2-C9-THEORY-referee-fbfba15d0a00",
+  "kind": "referee",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260711T193836Z-LM-N2-C9-THEORY-artifact-48067a0ffd96"
+    ],
+    "independence": "Fresh OpenAI referee worktree; no author role, no empirical sweep, exact source blobs independently enumerated.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/N2_C9_REPLICATION_REFEREE_2026-07-11.md",
+    "review_kind": "design",
+    "reviewed_commit": "de9926e0b8956adabaffb9fe6e5c3e2b089a8680",
+    "role": "referee",
+    "session": "20260711T200318Z-fresh-n2-theory-referee-5103256e",
+    "sha256": "3a805a3aa8e50e313840b13d26fdc0894010ee5fa042a2746993370563f2b267",
+    "summary": "PASS only the quarantined source-identity/counting correction: 64 disclosed uniform products, exact 3+27+70 partition, conditional zero-column kernel, and production continuation NO-GO; no feasibility or steering inference.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

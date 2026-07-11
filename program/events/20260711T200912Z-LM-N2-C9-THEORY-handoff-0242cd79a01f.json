@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-n2-theory-referee",
+  "at": "2026-07-11T20:09:12.549602Z",
+  "branch": "codex/n2-theory-referee",
+  "commit": "de9926e0b8956adabaffb9fe6e5c3e2b089a8680",
+  "content_sha256": "0242cd79a01f89c6c1c211bb5afc514125327a438fe3fd7f331a16a9f4392834",
+  "id": "20260711T200912Z-LM-N2-C9-THEORY-handoff-0242cd79a01f",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260711T200828Z-LM-N2-C9-THEORY-referee-fbfba15d0a00.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator may cherry-pick the two referee commits; keep LM-N2-C9-THEORY at scout and do not open production N2 until nonsingular completeness and safe lower-barrier obligations are freshly preregistered/refereed."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T200318Z-fresh-n2-theory-referee-5103256e",
+    "status": "complete",
+    "summary": "Fresh hostile referee PASSed only the quarantined N2 C9 replication/source-identity correction. Exact 64/4/60 formal product count, 3+27+70 partition, once-only L=10 torus source, conditional zero-column kernel, and production NO-GO verified. No empirical sweep; packet remains scout.",
+    "validation": [
+      "lake build Foundation.Rung0_Substrate.CycleWinding: PASS (8498 jobs)",
+      "foundationctl check --strict: PASS (26 claims, 9 packets, 96 events before handoff, 186 nodes)",
+      "deterministic source audit: 64/4/60; 200 unique torus edges; 100=3+27+70; zero background nonzero-edge incidence"
+    ]
+  },
+  "schema_version": 1
+}
