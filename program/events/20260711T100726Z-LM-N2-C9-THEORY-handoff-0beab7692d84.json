@@ -1,0 +1,33 @@
+{
+  "actor": "codex-n2-theory-scout",
+  "at": "2026-07-11T10:07:26Z",
+  "branch": "codex/n2-c9-theory",
+  "commit": "61d3101f9c95733429aae4ff615e688bd3388fa0",
+  "content_sha256": "0beab7692d845a967c89fb522065f3b1da105a03908ea99bead8be8296a58e5e",
+  "id": "20260711T100726Z-LM-N2-C9-THEORY-handoff-0beab7692d84",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh N2 theory referee reviews exact clean commit 61d3101 before any packet promotion.",
+      "Integrator regenerates and commits generated/registry.yaml after cherry-pick; scout lease intentionally excluded generated/.",
+      "A reviewed future schema must implement the frozen full-N1 interval evaluator before any C9 continuation certificate can pass.",
+      "Do not wire the scout checker into ci/check.sh or run a C9 continuation until independent review authorizes that next layer."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260711T092912Z-codex-n2-theory-scout-10393b70",
+    "status": "complete",
+    "summary": "Committed the theory-first C9 constraint skeleton and fail-closed v1 strict-minimum witness checker at 61d3101. Lean proves closure, stationarity cancellation, exact four-branch principal classification, positive anchored Hessian implication, and isolation-bound algebra without sorry or new axioms. The checker evaluates a fixed synthetic quadratic and rejects full-N1 scope; no continuation, sweep, feasibility claim, freeze, or packet transition was performed.",
+    "validation": [
+      "lake build Foundation.Rung0_Substrate.CycleWinding Foundation: PASS in isolated root build cache",
+      "GenViews isolated audit: PASS, 166 to 173 nodes, seven new proven nodes, no sorry/native_decide/off-allowlist axioms",
+      "PYTHONDONTWRITEBYTECODE=1 python3 certs/n2_strict_minima/test_checker.py: PASS, 3 tests and 10 reject fixtures",
+      "foundationctl check --strict: PASS before derived registry restoration",
+      "git diff --check: PASS"
+    ]
+  },
+  "schema_version": 1
+}
