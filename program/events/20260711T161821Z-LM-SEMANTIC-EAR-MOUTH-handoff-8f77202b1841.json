@@ -1,0 +1,32 @@
+{
+  "actor": "codex-ear-mouth-author",
+  "at": "2026-07-11T16:18:21.791775Z",
+  "branch": "codex/semantic-ear-mouth",
+  "commit": "b91e15126b7c3987e70f1013d1beefb474bb59c9",
+  "content_sha256": "8f77202b1841a79a58a7abe022cfae07623bfb4bb7e3a351c08b50434579c630",
+  "id": "20260711T161821Z-LM-SEMANTIC-EAR-MOUTH-handoff-8f77202b1841",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9.json",
+      "?? program/events/20260711T161750Z-LM-SEMANTIC-EAR-MOUTH-transition-ec2f0d855329.json"
+    ],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh prereg rereferee must attack exact v1.1 commit b91e151 and artifact receipt 20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9 before implementation."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T160214Z-codex-ear-mouth-author-3ed567e6",
+    "status": "complete",
+    "summary": "Authored immutable semantic ear-mouth prereg v1.1 closing referee F1-F8; registered exact freeze candidate, superseded v1 without editing it, and returned packet referee_blocked to proposed for fresh review. No rig, scout, smoke, calibration, or verdict ran.",
+    "validation": [
+      "./foundationctl check --strict PASS",
+      "git diff --check PASS",
+      "v1 SHA-256 remains 150239a6edf90adb9fe3ec493d828dc2d0ed8bae203a1cf02d54c119a77b5bee"
+    ]
+  },
+  "schema_version": 1
+}
