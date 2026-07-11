@@ -1,0 +1,6 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "missing root box",
+  "operations": [{"op": "delete", "path": "/roots/0/root_box"}],
+  "expect_error": "missing fields: root_box"
+}

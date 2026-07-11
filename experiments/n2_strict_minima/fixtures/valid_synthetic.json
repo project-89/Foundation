@@ -1,0 +1,95 @@
+{
+  "schema": "foundation.n2-strict-minimum/v1",
+  "scope": "synthetic-checker-self-test",
+  "instance": {
+    "model": "synthetic-quadratic-self-test",
+    "config_sha256": "66748e147ae5d7a333fe6308a5e9bcbe96b2f66385360b44c031cdb473cb2d1a",
+    "energy_sha256": "f99e633d5b4c773cda25ec93c9996fd21fba45d6dc2af6812b4df938f738876a",
+    "analytic_constraints_sha256": "7736331dc1d04ef4db7ddf6b19faf37d1964f1ec7099c859b173e3c6cc71bb41",
+    "dimension": 3,
+    "free_dimension": 2,
+    "anchor_coordinates": [0],
+    "rng": {
+      "algorithm": "sha256-v1",
+      "seed_material": "synthetic-quadratic:config",
+      "seed_hex": "f1fee1419c4fd7e64de48e63547de952",
+      "python_hash_used": false
+    }
+  },
+  "roots": [
+    {
+      "root_id": "root-000",
+      "root_box": {
+        "lo": ["-0.01", "-0.01"],
+        "hi": ["0.01", "0.01"],
+        "root_box_sha256": "61a95a4ab07903d045bad4b8a8683ef1321100def6b04669120d12b28523b737"
+      },
+      "convergence": {
+        "status": "converged",
+        "termination_reason": "tolerance",
+        "iterations": 12,
+        "max_iterations": 100,
+        "gradient_tolerance": "0.000001",
+        "step_tolerance": "0.000001",
+        "energy_change_tolerance": "0.00000001",
+        "final_gradient_norm": "0.0000001",
+        "final_step_norm": "0.0000002",
+        "final_energy_change": "0.000000001",
+        "trace_samples": 13,
+        "trace_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      "root_validation": {
+        "method": "interval-newton-v1",
+        "wrapped_coordinates": true,
+        "gradient_intervals": [
+          {"lo": "-0.021", "hi": "0.021"},
+          {"lo": "-0.019", "hi": "0.019"}
+        ],
+        "uniqueness_margin": "0.20"
+      },
+      "hessian": {
+        "method": "interval-gershgorin-v1",
+        "diagonal_lower": ["2.00", "1.80"],
+        "offdiag_abs_upper": [["0", "0.20"], ["0.20", "0"]],
+        "eigen_lower_bound": "1.50"
+      },
+      "symmetry": {
+        "method": "enumerated-automorphisms-v1",
+        "gauge_anchor_present": true,
+        "free_incidence_rank": 2,
+        "representative_sha256": "61a95a4ab07903d045bad4b8a8683ef1321100def6b04669120d12b28523b737",
+        "orbit_member_sha256": [
+          "61a95a4ab07903d045bad4b8a8683ef1321100def6b04669120d12b28523b737"
+        ]
+      },
+      "decoder": {
+        "method": "interval-nearest-v1",
+        "label": "SYNTHETIC-A",
+        "nearest_distance_upper": "0.10",
+        "second_distance_lower": "0.60",
+        "certified_margin": "0.50",
+        "minimum_margin": "0.25"
+      },
+      "isolation": {
+        "method": "interval-hessian-ball-v1",
+        "radius": "0.25",
+        "hessian_lower_bound": "1.20",
+        "claimed_barrier_lower": "0.03",
+        "energy_interval_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "discovery_rng": {
+        "algorithm": "sha256-v1",
+        "seed_material": "synthetic-quadratic:root-0",
+        "seed_hex": "d4f83456ebfbc3950d308424919a22ad",
+        "python_hash_used": false
+      }
+    }
+  ],
+  "checkpoint": {
+    "schema": "foundation.n2-strict-minimum-checkpoint/v1",
+    "sequence": 1,
+    "stage": "root-certified",
+    "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "payload_sha256": "723810857f5578e97d4a11b75e30a22682d26a53094c7aa9188088beb7a7d464"
+  }
+}

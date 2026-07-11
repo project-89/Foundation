@@ -1,0 +1,6 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "unremoved gauge orbit",
+  "operations": [{"op": "set", "path": "/roots/0/symmetry/free_incidence_rank", "value": 1}],
+  "expect_error": "gauge/flat direction"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "two physical roots with one semantic label",
+  "operations": [
+    {"op": "copy_append", "from": "/roots/0", "path": "/roots"},
+    {"op": "set", "path": "/roots/1/root_id", "value": "root-001"}
+  ],
+  "expect_error": "duplicate decoder label"
+}

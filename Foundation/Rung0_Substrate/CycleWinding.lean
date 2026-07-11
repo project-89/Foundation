@@ -1,0 +1,300 @@
+/-
+Rung 0 (substrate) — THEORY-FIRST N2 CYCLE SKELETON.
+
+This file isolates the part of the proposed anchored C9(w=2) vehicle that can be
+proved before running a continuation experiment.  It proves:
+
+* the uniform winding residual closes to the requested total twist;
+* equal incoming/outgoing residuals cancel the local cycle gradient;
+* a positive uniform effective weight `J * cos rho`, positive graph weights and
+  a positive anchor give a positive-definite grounded Hessian form;
+* the principal C9(w=2) strict-index inequality has exactly the four integer
+  solutions `q = -1, 0, 1, 2`, and every one has `cos rho_q > 0`;
+* a quadratic lower bound on a radius-r boundary implies the advertised lower
+  isolation barrier.
+
+HONEST SCOPE: these are the analytic constraint-subsystem implications only.
+Nothing here proves that any of the four roots persists after the unconstrained
+sites, band channels, or full N1 energy are restored.  Nothing here proves a
+decoder margin, basin occupancy, or steerability.  Those require a separately
+certified full-torus continuation and must not be inferred from these nodes.
+
+HONEST STATUS: proven (kernel checked; no `sorry`, no new axiom).
+-/
+import Mathlib
+import Foundation.Meta
+import Foundation.Rung0_Substrate.GroundedLaplacian
+
+namespace Foundation.Rung0
+open Foundation.Meta
+
+/-! ### Uniform winding roots -/
+
+/-- Uniform residual on an `n`-cycle with winding index `q` and total twist
+`Delta`: `rho_q = (2*pi*q - Delta)/n`. -/
+noncomputable def windingResidual (n : ℕ) (q : ℤ) (Delta : ℝ) : ℝ :=
+  (2 * Real.pi * (q : ℝ) - Delta) / (n : ℝ)
+
+/-- The uniform winding residual obeys the cycle closure equation.  This is an
+algebraic statement; it does not assert that the corresponding point survives
+any coupling to degrees of freedom outside the cycle. -/
+theorem windingResidual_closure (n : ℕ) (q : ℤ) (Delta : ℝ) (hn : n ≠ 0) :
+    (n : ℝ) * windingResidual n q Delta + Delta = 2 * Real.pi * (q : ℝ) := by
+  rw [windingResidual]
+  have hnR : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn
+  field_simp
+  ring
+
+/-- Local equal-weight cycle gradient written in incoming/outgoing residual
+coordinates.  Around a directed ring every vertex sees one of each. -/
+noncomputable def cycleVertexGradient (J rhoIn rhoOut : ℝ) : ℝ :=
+  J * (Real.sin rhoOut - Real.sin rhoIn)
+
+/-- A uniform residual is stationary for the equal-weight constraint cycle:
+the incoming and outgoing sine forces cancel at each vertex. -/
+@[simp] theorem cycleVertexGradient_uniform (J rho : ℝ) :
+    cycleVertexGradient J rho rho = 0 := by
+  simp [cycleVertexGradient]
+
+/-! ### Anchored positive-definite Hessian criterion -/
+
+/-- A uniform cycle branch with `J > 0` and `cos rho > 0` has a positive
+effective stiffness. -/
+theorem uniformEffectiveWeight_pos {J rho : ℝ} (hJ : 0 < J)
+    (hrho : 0 < Real.cos rho) : 0 < J * Real.cos rho :=
+  mul_pos hJ hrho
+
+/-- Grounded-Hessian specialization for a uniform cycle branch.
+
+`a i j` is a nonnegative adjacency weight on the free cycle coordinates and
+`anchor i` is the weight from coordinate `i` to the clamped reference.  The
+reachability hypothesis says every free coordinate can reach a positively
+anchored coordinate through positive adjacency edges.  Under the strict branch
+condition `cos rho > 0`, the resulting uniform effective-weight quadratic form
+is positive for every nonzero displacement.
+
+The theorem is deliberately graph-generic: the C9 edge list is data checked by
+the certificate, while the analytic implication is kernel-certified here. -/
+theorem anchoredUniformCycleHessian_posDef {ι : Type*} [Fintype ι]
+    (a : ι → ι → ℝ) (anchor x : ι → ℝ) (J rho : ℝ)
+    (ha : ∀ i j, i ≠ j → 0 ≤ a i j)
+    (hanchor : ∀ i, 0 ≤ anchor i)
+    (hconn : ∀ i, ∃ b,
+      Relation.ReflTransGen (fun u v => 0 < a u v) i b ∧ 0 < anchor b)
+    (hJ : 0 < J) (hrho : 0 < Real.cos rho) (hx : x ≠ 0) :
+    0 < (∑ i, ∑ j, (J * Real.cos rho * a i j) * (x i - x j) ^ 2) +
+      ∑ i, (J * Real.cos rho * anchor i) * x i ^ 2 := by
+  have heff : 0 < J * Real.cos rho := uniformEffectiveWeight_pos hJ hrho
+  apply grounded_quadform_posDef
+  · intro i j hij
+    exact mul_nonneg heff.le (ha i j hij)
+  · intro i
+    exact mul_nonneg heff.le (hanchor i)
+  · intro i
+    obtain ⟨b, hreach, hb⟩ := hconn i
+    refine ⟨b, hreach.mono ?_, mul_pos heff hb⟩
+    intro u v huv
+    exact mul_pos heff huv
+  · exact hx
+
+/-! ### Exact C9(w=2) branch skeleton -/
+
+/-- The pinned total twist for w=2 in the five-phase structural alphabet. -/
+noncomputable def c9Twist : ℝ := 4 * Real.pi / 5
+
+/-- Uniform residual of winding branch `q` for the nine-variable cycle. -/
+noncomputable def c9Residual (q : ℤ) : ℝ := windingResidual 9 q c9Twist
+
+/-- Closed form used by the exact branch calculation. -/
+theorem c9Residual_formula (q : ℤ) :
+    c9Residual q = ((10 * (q : ℝ) - 4) / 45) * Real.pi := by
+  rw [c9Residual, windingResidual, c9Twist]
+  ring
+
+/-- Integer form of `|rho_q| < pi/2` for C9(w=2).  Keeping the
+transcendental factor out of this predicate makes the branch count decidable by
+the kernel; `c9StrictIndex_cos_pos` reconnects it to the physical curvature. -/
+def C9StrictIndex (q : ℤ) : Prop :=
+  -45 < 2 * (10 * q - 4) ∧ 2 * (10 * q - 4) < 45
+
+/-- Principal-angle representative condition `-pi < rho_q <= pi`, expressed
+over integers before multiplying by the positive transcendental constant. -/
+def C9PrincipalIndex (q : ℤ) : Prop :=
+  -45 < 10 * q - 4 ∧ 10 * q - 4 ≤ 45
+
+/-- The four candidate winding indices, fixed analytically before continuation. -/
+def c9StrictBranches : Finset ℤ := {-1, 0, 1, 2}
+
+/-- Exact integer classification of the C9(w=2) strict-index inequality. -/
+theorem c9StrictIndex_iff (q : ℤ) :
+    C9StrictIndex q ↔ q = -1 ∨ q = 0 ∨ q = 1 ∨ q = 2 := by
+  simp only [C9StrictIndex]
+  omega
+
+/-- Membership in the disclosed branch list is exactly the strict-index
+predicate; there is no candidate-family sweep hidden in the list. -/
+theorem mem_c9StrictBranches_iff (q : ℤ) :
+    q ∈ c9StrictBranches ↔ C9StrictIndex q := by
+  rw [c9StrictIndex_iff]
+  simp [c9StrictBranches]
+
+/-- The analytically disclosed C9 branch list contains exactly four indices. -/
+theorem c9StrictBranches_card : c9StrictBranches.card = 4 := by
+  rfl
+
+/-- Every exact C9 strict index has positive cosine curvature.  Combined with
+`anchoredUniformCycleHessian_posDef`, this supplies the constraint-subsystem
+strict-Hessian implication once the concrete graph data satisfy anchoring and
+reachability. -/
+theorem c9StrictIndex_cos_pos (q : ℤ) (hq : C9StrictIndex q) :
+    0 < Real.cos (c9Residual q) := by
+  apply Real.cos_pos_of_mem_Ioo
+  rw [c9Residual_formula]
+  have hp : 0 < Real.pi := Real.pi_pos
+  have hlZ := hq.1
+  have huZ := hq.2
+  have hl : (-45 : ℝ) < 2 * (10 * (q : ℝ) - 4) := by exact_mod_cast hlZ
+  have hu : 2 * (10 * (q : ℝ) - 4) < (45 : ℝ) := by exact_mod_cast huZ
+  have hcoefLo : (-1 / 2 : ℝ) < (10 * (q : ℝ) - 4) / 45 := by
+    norm_num at hl ⊢
+    linarith
+  have hcoefHi : (10 * (q : ℝ) - 4) / 45 < (1 / 2 : ℝ) := by
+    norm_num at hu ⊢
+    linarith
+  constructor
+  · have hmul := mul_lt_mul_of_pos_right hcoefLo hp
+    nlinarith
+  · have hmul := mul_lt_mul_of_pos_right hcoefHi hp
+    nlinarith
+
+/-- Cosine is negative when an angle has absolute value strictly between
+`pi/2` and `pi`. -/
+theorem cos_neg_of_halfPi_lt_abs_of_abs_lt_pi {x : ℝ}
+    (hlower : Real.pi / 2 < |x|) (hupper : |x| < Real.pi) :
+    Real.cos x < 0 := by
+  rw [← Real.cos_abs]
+  exact Real.cos_neg_of_pi_div_two_lt_of_lt hlower
+    (lt_trans hupper (by linarith [Real.pi_pos]))
+
+/-- On the principal residual representative, positive cosine is *equivalent*
+to the exact integer strict-index predicate.  Thus the four counted indices
+are all—and only—the positive-curvature uniform C9(w=2) winding branches of
+the constraint subsystem. -/
+theorem c9Principal_cos_pos_iff (q : ℤ) (hprincipal : C9PrincipalIndex q) :
+    0 < Real.cos (c9Residual q) ↔ C9StrictIndex q := by
+  constructor
+  · intro hcos
+    by_contra hstrict
+    have hcases : q = -4 ∨ q = -3 ∨ q = -2 ∨ q = 3 ∨ q = 4 := by
+      simp only [C9PrincipalIndex] at hprincipal
+      simp only [C9StrictIndex] at hstrict
+      omega
+    have hneg : Real.cos (c9Residual q) < 0 := by
+      apply cos_neg_of_halfPi_lt_abs_of_abs_lt_pi
+      · rcases hcases with rfl | rfl | rfl | rfl | rfl <;>
+          rw [c9Residual_formula] <;>
+          norm_num [abs_mul, abs_of_pos Real.pi_pos] <;>
+          nlinarith [Real.pi_pos]
+      · rcases hcases with rfl | rfl | rfl | rfl | rfl <;>
+          rw [c9Residual_formula] <;>
+          norm_num [abs_mul, abs_of_pos Real.pi_pos] <;>
+          nlinarith [Real.pi_pos]
+    linarith
+  · exact c9StrictIndex_cos_pos q
+
+/-- Capstone classification: among principal winding representatives, positive
+cosine curvature is exactly membership in the four-element disclosed list. -/
+theorem c9Principal_cos_pos_iff_mem (q : ℤ) (hprincipal : C9PrincipalIndex q) :
+    0 < Real.cos (c9Residual q) ↔ q ∈ c9StrictBranches := by
+  rw [c9Principal_cos_pos_iff q hprincipal]
+  exact (mem_c9StrictBranches_iff q).symm
+
+/-- Direct C9 constraint-Hessian capstone.  Each member of the four-element
+analytic branch list supplies positive uniform effective curvature, so any
+nonnegative concrete cycle adjacency that reaches a positive anchor has a
+positive-definite grounded quadratic form at that branch.
+
+The graph hypotheses remain explicit data obligations; the conclusion is still
+only about the constraint subsystem, not persistence in the full N1 torus. -/
+theorem c9ConstraintBranchHessian_posDef {ι : Type*} [Fintype ι]
+    (a : ι → ι → ℝ) (anchor x : ι → ℝ) (J : ℝ) (q : ℤ)
+    (ha : ∀ i j, i ≠ j → 0 ≤ a i j)
+    (hanchor : ∀ i, 0 ≤ anchor i)
+    (hconn : ∀ i, ∃ b,
+      Relation.ReflTransGen (fun u v => 0 < a u v) i b ∧ 0 < anchor b)
+    (hJ : 0 < J) (hq : q ∈ c9StrictBranches) (hx : x ≠ 0) :
+    0 < (∑ i, ∑ j, (J * Real.cos (c9Residual q) * a i j) * (x i - x j) ^ 2) +
+      ∑ i, (J * Real.cos (c9Residual q) * anchor i) * x i ^ 2 := by
+  apply anchoredUniformCycleHessian_posDef a anchor x J (c9Residual q)
+      ha hanchor hconn hJ _ hx
+  exact c9StrictIndex_cos_pos q ((mem_c9StrictBranches_iff q).mp hq)
+
+/-- The four displayed residuals from the design memo, proved from the formula. -/
+theorem c9Residual_neg_one : c9Residual (-1) = (-14 / 45 : ℝ) * Real.pi := by
+  rw [c9Residual_formula]
+  norm_num
+
+theorem c9Residual_zero : c9Residual 0 = (-4 / 45 : ℝ) * Real.pi := by
+  rw [c9Residual_formula]
+  norm_num
+
+theorem c9Residual_one : c9Residual 1 = (2 / 15 : ℝ) * Real.pi := by
+  rw [c9Residual_formula]
+  norm_num
+
+theorem c9Residual_two : c9Residual 2 = (16 / 45 : ℝ) * Real.pi := by
+  rw [c9Residual_formula]
+  norm_num
+
+/-! ### Isolation-bound implication -/
+
+/-- If a validated energy enclosure supplies the quadratic lower bound
+`H x >= H x0 + m * dist(x,x0)^2 / 2`, then every point on the radius-`r`
+boundary is at least `m*r^2/2` above the root.  The checker must establish the
+hypothesis on the whole ball; a sampled chord or NEB path is not such a proof. -/
+theorem isolationBarrier_of_quadraticLower {E : Type*} [PseudoMetricSpace E]
+    (H : E → ℝ) (x x0 : E) (m r : ℝ)
+    (hquad : H x0 + m * dist x x0 ^ 2 / 2 ≤ H x)
+    (hradius : dist x x0 = r) :
+    m * r ^ 2 / 2 ≤ H x - H x0 := by
+  rw [hradius] at hquad
+  linarith
+
+/-! ### Registry nodes -/
+
+def node_windingResidual_closure : NodeMeta :=
+  { decl := ``windingResidual_closure, rung := 0, kind := .proven,
+    title := "Uniform cycle winding residual closes exactly: n*rho_q + Delta = 2*pi*q",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (constraint-subsystem theory only)" }
+
+def node_anchoredUniformCycleHessian_posDef : NodeMeta :=
+  { decl := ``anchoredUniformCycleHessian_posDef, rung := 0, kind := .proven,
+    title := "Anchored uniform-cycle Hessian form is positive definite from positive effective stiffness and positive-edge reachability to ground",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md; specializes grounded_quadform_posDef" }
+
+def node_c9StrictBranches_card : NodeMeta :=
+  { decl := ``c9StrictBranches_card, rung := 0, kind := .proven,
+    title := "The disclosed C9(w=2) strict-branch list {-1,0,1,2} has cardinality four",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (does not prove full-torus persistence)" }
+
+def node_c9Principal_cos_pos_iff_mem : NodeMeta :=
+  { decl := ``c9Principal_cos_pos_iff_mem, rung := 0, kind := .proven,
+    title := "On the principal representative, C9(w=2) has positive cosine curvature iff q is in the disclosed list {-1,0,1,2}",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (analytic constraint subsystem only)" }
+
+def node_c9ConstraintBranchHessian_posDef : NodeMeta :=
+  { decl := ``c9ConstraintBranchHessian_posDef, rung := 0, kind := .proven,
+    title := "Every disclosed C9(w=2) constraint branch has a positive-definite grounded Hessian under explicit positive-anchor graph hypotheses",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (does not prove full-N1 continuation)" }
+
+def node_c9StrictIndex_cos_pos : NodeMeta :=
+  { decl := ``c9StrictIndex_cos_pos, rung := 0, kind := .proven,
+    title := "Each of the four C9(w=2) strict indices has positive cosine curvature in the constraint subsystem",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (analytic constraint branch only)" }
+
+def node_isolationBarrier_of_quadraticLower : NodeMeta :=
+  { decl := ``isolationBarrier_of_quadraticLower, rung := 0, kind := .proven,
+    title := "A quadratic energy lower enclosure on a radius-r boundary yields the certified lower escape barrier m*r^2/2",
+    paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (checker must establish the enclosure; NEB is insufficient)" }
+
+end Foundation.Rung0

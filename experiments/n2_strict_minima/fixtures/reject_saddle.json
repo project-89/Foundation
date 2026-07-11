@@ -1,0 +1,6 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "negative curvature saddle",
+  "operations": [{"op": "set", "path": "/roots/0/hessian/eigen_lower_bound", "value": "-0.10"}],
+  "expect_error": "saddle/non-positive curvature"
+}
