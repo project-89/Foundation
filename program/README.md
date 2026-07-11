@@ -161,9 +161,17 @@ cannot create new legacy records, and every non-legacy event needs a session at
 any timestamp. Lifecycle artifacts use explicit `gate_role` values
 (`freeze_candidate`, `built_candidate`, `execution_manifest`, or `verdict`) so
 an unrelated existing file cannot satisfy a gate. A review's receipt set must
-equal the required set. Transitions validate the complete prospective packet
-and event in memory before either file is written. CI rejects deletion or rename
-of any committed event.
+equal the required set. For a review-bound artifact gate, `transition` derives
+the rotation from the exact committed pre-transition packet: reviewed active
+receipts are promoted to the policy status, older active artifacts with the same
+gate role are superseded, and both the accepted receipt set and every status
+update are sealed into the transition event. Historical review checks read that
+immutable snapshot (legacy transitions read their immutable referee receipts),
+never whichever artifact statuses happen to be live today. The validator
+replays status updates to the current packet, so a hand-edited status, removed
+artifact, or drifted receipt identity fails closed. Transitions validate the
+complete prospective packet and event in memory before either file is written.
+CI rejects deletion or rename of any committed event.
 
 ## Clean experiment layout
 

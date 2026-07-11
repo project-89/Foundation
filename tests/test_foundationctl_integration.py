@@ -105,6 +105,140 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             "--report", report, "--summary", "committed report identity test",
         )
 
+    def test_review_bound_transition_atomically_rotates_semantic_generations(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "atomic-artifact-rotation")
+            packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            v13_receipts = {
+                "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
+                "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01",
+            }
+            v14_receipts = [
+                "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
+                "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
+            ]
+            before = {
+                item["receipt_event_id"]: item["status"]
+                for item in packet["artifacts"]
+                if item.get("receipt_event_id") in v13_receipts | set(v14_receipts)
+            }
+            self.assertTrue(all(before[item] == "frozen" for item in v13_receipts))
+            self.assertTrue(all(before[item] == "present" for item in v14_receipts))
+            self.assertEqual(run(repo, "./foundationctl", "check", "--strict").returncode, 0)
+
+            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_REFEREE_2026-07-11.md"
+            start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "fresh-ear-mouth-referee", "--provider", "other",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "referee",
+                "--mode", "write", "--path", report,
+                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            recorded = run(
+                repo,
+                "./foundationctl", "record-referee",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--session", sid,
+                "--review-kind", "prereg", "--verdict", "PASS",
+                "--report", report, "--summary", "atomic rotation fixture",
+                "--artifact-receipt", v14_receipts[0],
+                "--artifact-receipt", v14_receipts[1],
+                expect=0,
+            )
+            review_event_path = recorded.stdout.strip()
+            transitioned = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
+                "--session", sid, "--reason", "atomically freeze reviewed v1.4 receipts",
+                expect=0,
+            )
+            transition_event_path = transitioned.stdout.split("event=", 1)[1].strip()
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            after = {
+                item["receipt_event_id"]: item["status"]
+                for item in packet["artifacts"]
+                if item.get("receipt_event_id") in v13_receipts | set(v14_receipts)
+            }
+            self.assertTrue(all(after[item] == "superseded" for item in v13_receipts))
+            self.assertTrue(all(after[item] == "frozen" for item in v14_receipts))
+            transition_event = json.loads((repo / transition_event_path).read_text(encoding="utf-8"))
+            self.assertEqual(
+                transition_event["payload"]["artifact_receipt_ids"], v14_receipts
+            )
+            updates = transition_event["payload"]["artifact_status_updates"]
+            self.assertEqual(
+                {(item["from_status"], item["to_status"]) for item in updates},
+                {("frozen", "superseded"), ("present", "frozen")},
+            )
+
+            run(
+                repo, "git", "add", review_event_path, transition_event_path,
+                str(packet_path.relative_to(repo)), expect=0,
+            )
+            run(repo, "git", "commit", "-m", "atomic semantic generation rotation", expect=0)
+            valid = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(valid.returncode, 0, valid.stdout)
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            old_freeze = next(
+                item for item in packet["history"]
+                if item.get("event_id")
+                == "20260711T184732Z-LM-SEMANTIC-EAR-MOUTH-transition-e6bcb9f36963"
+            )
+            self.assertEqual(old_freeze["stage"], "frozen")
+
+            # A status-only packet edit cannot counterfeit a later lifecycle state.
+            next(
+                item for item in packet["artifacts"]
+                if item.get("receipt_event_id") == v14_receipts[0]
+            )["status"] = "present"
+            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+            status_tamper = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(status_tamper.returncode, 1)
+            self.assertIn("differs from immutable transition tail", status_tamper.stdout)
+
+    def test_review_bound_transition_rejects_stale_review_without_rotation(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "stale-artifact-rotation")
+            packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
+            before = packet_path.read_bytes()
+            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_REFEREE_2026-07-11.md"
+            start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "fresh-ear-mouth-referee", "--provider", "other",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "referee",
+                "--mode", "write", "--path", report,
+                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            recorded = run(
+                repo,
+                "./foundationctl", "record-referee",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--session", sid,
+                "--review-kind", "prereg", "--verdict", "PASS",
+                "--report", report, "--summary", "stale rotation fixture",
+                "--artifact-receipt", "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
+                "--artifact-receipt", "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
+                expect=0,
+            )
+            review_event_path = recorded.stdout.strip()
+            run(repo, "git", "add", review_event_path, expect=0)
+            run(repo, "git", "commit", "-m", "commit review before attempted rotation", expect=0)
+            blocked = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
+                "--session", sid, "--reason", "stale review must not rotate",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("review is stale", blocked.stderr)
+            self.assertEqual(packet_path.read_bytes(), before)
+
     def test_later_backdated_review_does_not_rewrite_prior_history(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "causal-later-review")

@@ -3,6 +3,7 @@
   "program_id": "coherence-foundation",
   "event_sourcing_cutover": "2026-07-11T08:47:00Z",
   "enforcement_cutover": "2026-07-11T09:32:00Z",
+  "artifact_transition_snapshot_cutover": "2026-07-11T22:45:00Z",
   "initial_stages": ["scout", "proposed"],
   "lanes": {
     "living_mind": "Native resonant intelligence and continual language",
@@ -120,12 +121,14 @@
   "transition_artifact_requirements": {
     "proposed->frozen": {
       "statuses": ["frozen", "verified"],
+      "promote_status": "frozen",
       "gate_roles": ["freeze_candidate"],
       "minimum": 1,
       "review_bound": true
     },
     "building->ready_to_fire": {
       "statuses": ["verified"],
+      "promote_status": "verified",
       "gate_roles": ["built_candidate"],
       "minimum": 1,
       "review_bound": true
@@ -144,24 +147,28 @@
     },
     "running->void": {
       "statuses": ["verified"],
+      "promote_status": "verified",
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
     },
     "adjudicating->complete": {
       "statuses": ["verified"],
+      "promote_status": "verified",
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
     },
     "adjudicating->void": {
       "statuses": ["verified"],
+      "promote_status": "verified",
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true
     },
     "adjudicating->refuted": {
       "statuses": ["verified"],
+      "promote_status": "verified",
       "gate_roles": ["verdict"],
       "minimum": 1,
       "review_bound": true

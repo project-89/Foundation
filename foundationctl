@@ -54,6 +54,23 @@ COMMIT_RE = re.compile(r"^[0-9a-f]{40,64}$")
 # checks the named commit's timestamp, so every new candidate tree is covered.
 REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER = "2026-07-11T15:18:00Z"
 
+# Review-bound artifact gates became transactional at this cutover.  Older
+# transition events remain valid because their referee event is already an
+# immutable receipt snapshot.  Every newer transition must additionally record
+# the exact accepted receipt set and every status change performed by the
+# command.  `transition_snapshot_enforcement_applies` also checks the Git commit
+# that introduced an event, so a newly forged event cannot evade this by
+# backdating its payload or naming an older candidate commit.
+ARTIFACT_TRANSITION_SNAPSHOT_ENFORCEMENT_CUTOVER = "2026-07-11T22:45:00Z"
+ARTIFACT_ACTIVE_STATUSES = {"present", "frozen", "verified"}
+ARTIFACT_STATUS_TRANSITIONS = {
+    "expected": {"present", "superseded"},
+    "present": {"frozen", "verified", "superseded"},
+    "frozen": {"verified", "superseded"},
+    "verified": {"superseded"},
+    "superseded": set(),
+}
+
 ARCHITECTURE_FIELDS = (
     "schema_version", "id", "title", "version", "map_status", "scientific_scope",
     "north_star", "global_invariants", "clocks", "organs", "interfaces",
@@ -753,6 +770,336 @@ def transition_artifact_errors(
             errors.append(
                 f"transition {key} review receipt set differs from required set: "
                 f"missing={sorted(required - reviewed)} extra={sorted(reviewed - required)}"
+            )
+    return errors
+
+
+def artifact_receipt_index(
+    packet: dict[str, Any],
+) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """Index packet artifacts by immutable receipt, rejecting ambiguity."""
+    index: dict[str, dict[str, Any]] = {}
+    errors: list[str] = []
+    for artifact in packet.get("artifacts", []):
+        if not isinstance(artifact, dict):
+            continue
+        receipt_id = artifact.get("receipt_event_id")
+        if not isinstance(receipt_id, str) or not receipt_id:
+            continue
+        if receipt_id in index:
+            errors.append(f"packet has duplicate artifact receipt {receipt_id}")
+        else:
+            index[receipt_id] = artifact
+    return index, errors
+
+
+def artifact_matches_receipt_errors(
+    packet_id: str,
+    artifact: dict[str, Any],
+    receipt_id: str,
+    events: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Validate a packet artifact against its receipt, independent of status.
+
+    Supersession is a lifecycle state, not permission to loosen identity.  This
+    validator is deliberately stricter than the live-file status checks: every
+    artifact named by a transition remains bound to the exact receipt payload.
+    """
+    receipt = events.get(receipt_id)
+    if (
+        not receipt
+        or receipt.get("kind") != "artifact"
+        or receipt.get("packet") != packet_id
+        or receipt.get("id") != receipt_id
+    ):
+        return [f"unknown or wrong artifact receipt event {receipt_id}"]
+    payload = receipt.get("payload", {})
+    comparisons = {
+        "path": payload.get("path"),
+        "kind": payload.get("kind"),
+        "sha256": payload.get("sha256"),
+        "bytes": payload.get("bytes"),
+        "repo": payload.get("repo", "foundation"),
+        "commit": receipt.get("commit"),
+    }
+    errors: list[str] = []
+    for field, expected in comparisons.items():
+        actual = artifact.get(field, "foundation" if field == "repo" else None)
+        if actual != expected:
+            errors.append(
+                f"artifact receipt {receipt_id} {field} mismatch: "
+                f"packet={actual!r} receipt={expected!r}"
+            )
+    return errors
+
+
+def committed_packet_record(commit: str, packet_id: str) -> dict[str, Any] | None:
+    path_text = f"program/packets/{packet_id}.json"
+    content = committed_file_bytes(commit, path_text)
+    if content is None:
+        return None
+    try:
+        record = json.loads(content.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return record if isinstance(record, dict) else None
+
+
+def review_bound_artifact_rotation(
+    packet: dict[str, Any],
+    key: str,
+    evidence: dict[str, Any],
+    policy: dict[str, Any],
+    events: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any], list[str], list[dict[str, Any]], list[str]]:
+    """Construct, but do not persist, one review-authorized artifact rotation."""
+    spec = policy.get("transition_artifact_requirements", {}).get(key, {})
+    if not isinstance(spec, dict) or not spec.get("review_bound"):
+        return clean_record(packet), [], [], [f"transition {key} is not review-bound"]
+    promote_status = spec.get("promote_status")
+    allowed_targets = set(spec.get("statuses", []))
+    errors: list[str] = []
+    if promote_status not in allowed_targets:
+        errors.append(
+            f"transition {key} policy promote_status {promote_status!r} is not an allowed status"
+        )
+    raw_receipts = evidence.get("payload", {}).get("artifact_receipt_ids")
+    if not isinstance(raw_receipts, list) or any(
+        not isinstance(item, str) or not item for item in raw_receipts
+    ):
+        return clean_record(packet), [], [], [
+            f"transition {key} review artifact_receipt_ids must be a list of nonempty strings"
+        ]
+    reviewed_receipts = list(raw_receipts)
+    if len(set(reviewed_receipts)) != len(reviewed_receipts):
+        errors.append(f"transition {key} review artifact receipt set contains duplicates")
+    if len(reviewed_receipts) < spec.get("minimum", 0):
+        errors.append(
+            f"transition {key} requires at least {spec.get('minimum', 0)} matching hashed artifact(s); "
+            f"found {len(reviewed_receipts)} reviewed receipt(s)"
+        )
+
+    index, index_errors = artifact_receipt_index(packet)
+    errors.extend(index_errors)
+    gate_roles = set(spec.get("gate_roles", []))
+    kinds = set(spec.get("kinds", []))
+    reviewed_set = set(reviewed_receipts)
+    for receipt_id in reviewed_receipts:
+        artifact = index.get(receipt_id)
+        if artifact is None:
+            errors.append(
+                f"transition {key} review receipt {receipt_id} is not an exact packet artifact"
+            )
+            continue
+        if gate_roles and artifact.get("gate_role") not in gate_roles:
+            errors.append(
+                f"transition {key} review receipt {receipt_id} has wrong gate role "
+                f"{artifact.get('gate_role')!r}"
+            )
+        if kinds and artifact.get("kind") not in kinds:
+            errors.append(
+                f"transition {key} review receipt {receipt_id} has disallowed kind "
+                f"{artifact.get('kind')!r}"
+            )
+        errors.extend(artifact_matches_receipt_errors(packet.get("id", ""), artifact, receipt_id, events))
+        status = artifact.get("status")
+        if status not in ARTIFACT_ACTIVE_STATUSES:
+            errors.append(
+                f"transition {key} reviewed artifact {receipt_id} is not active: {status!r}"
+            )
+        elif status != promote_status and promote_status not in ARTIFACT_STATUS_TRANSITIONS.get(status, set()):
+            errors.append(
+                f"transition {key} cannot promote artifact {receipt_id} from {status} to {promote_status}"
+            )
+
+    prospective = clean_record(packet)
+    prospective_artifacts = [dict(item) if isinstance(item, dict) else item for item in packet.get("artifacts", [])]
+    prospective["artifacts"] = prospective_artifacts
+    updates: list[dict[str, Any]] = []
+    for artifact in prospective_artifacts:
+        if not isinstance(artifact, dict) or artifact.get("gate_role") not in gate_roles:
+            continue
+        receipt_id = artifact.get("receipt_event_id")
+        status = artifact.get("status")
+        target: str | None = None
+        if receipt_id in reviewed_set:
+            target = promote_status if isinstance(promote_status, str) else None
+        elif status in ARTIFACT_ACTIVE_STATUSES:
+            target = "superseded"
+        if target is None:
+            continue
+        if not isinstance(receipt_id, str) or not receipt_id:
+            errors.append(
+                f"transition {key} active {artifact.get('gate_role')} artifact "
+                f"{artifact.get('path')} lacks a receipt_event_id"
+            )
+            continue
+        if status != target and target not in ARTIFACT_STATUS_TRANSITIONS.get(status, set()):
+            errors.append(
+                f"transition {key} illegal artifact status rotation {receipt_id}: {status}->{target}"
+            )
+            continue
+        errors.extend(artifact_matches_receipt_errors(packet.get("id", ""), artifact, receipt_id, events))
+        updates.append(
+            {
+                "receipt_event_id": receipt_id,
+                "path": artifact.get("path"),
+                "gate_role": artifact.get("gate_role"),
+                "from_status": status,
+                "to_status": target,
+            }
+        )
+        artifact["status"] = target
+    return prospective, reviewed_receipts, updates, errors
+
+
+def transition_snapshot_enforcement_applies(
+    transition: dict[str, Any], policy: dict[str, Any]
+) -> bool:
+    cutover = policy.get(
+        "artifact_transition_snapshot_cutover",
+        ARTIFACT_TRANSITION_SNAPSHOT_ENFORCEMENT_CUTOVER,
+    )
+    cutover_policy = {"enforcement_cutover": cutover}
+    if enforcement_applies(
+        transition.get("at", ""), transition.get("commit", ""), cutover_policy
+    ):
+        return True
+    intro = event_intro_commit(transition)
+    return isinstance(intro, str) and commit_time(intro) >= parse_time(cutover)
+
+
+def review_bound_transition_artifact_errors(
+    current_packet: dict[str, Any],
+    key: str,
+    evidence: dict[str, Any],
+    transition: dict[str, Any],
+    policy: dict[str, Any],
+    events: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Validate a review-bound gate from immutable pre-transition evidence."""
+    packet_id = current_packet.get("id", "")
+    pre_packet = committed_packet_record(transition.get("commit", ""), packet_id)
+    if pre_packet is None:
+        return [f"transition {key} cannot load its committed pre-transition packet"]
+    expected_packet, expected_receipts, expected_updates, errors = review_bound_artifact_rotation(
+        pre_packet, key, evidence, policy, events
+    )
+    del expected_packet  # only the canonical receipt/status delta is historical evidence
+
+    payload = transition.get("payload", {})
+    snapshot_receipts = payload.get("artifact_receipt_ids")
+    snapshot_updates = payload.get("artifact_status_updates")
+    has_snapshot = snapshot_receipts is not None or snapshot_updates is not None
+    if transition_snapshot_enforcement_applies(transition, policy) and not (
+        isinstance(snapshot_receipts, list) and isinstance(snapshot_updates, list)
+    ):
+        errors.append(f"transition {key} lacks its immutable artifact receipt/status snapshot")
+    if has_snapshot:
+        if snapshot_receipts != expected_receipts:
+            errors.append(
+                f"transition {key} artifact receipt snapshot differs from accepted review: "
+                f"expected={expected_receipts} actual={snapshot_receipts}"
+            )
+        if snapshot_updates != expected_updates:
+            errors.append(
+                f"transition {key} artifact status snapshot differs from committed rotation"
+            )
+
+    current_index, index_errors = artifact_receipt_index(current_packet)
+    errors.extend(index_errors)
+    referenced = set(expected_receipts)
+    referenced.update(
+        item.get("receipt_event_id")
+        for item in expected_updates
+        if isinstance(item, dict) and isinstance(item.get("receipt_event_id"), str)
+    )
+    if isinstance(snapshot_updates, list):
+        referenced.update(
+            item.get("receipt_event_id")
+            for item in snapshot_updates
+            if isinstance(item, dict) and isinstance(item.get("receipt_event_id"), str)
+        )
+    expected_update_by_receipt = {
+        item["receipt_event_id"]: item
+        for item in expected_updates
+        if isinstance(item, dict) and isinstance(item.get("receipt_event_id"), str)
+    }
+    for receipt_id in sorted(referenced):
+        artifact = current_index.get(receipt_id)
+        if artifact is None:
+            errors.append(
+                f"transition {key} historical artifact receipt {receipt_id} is absent from current packet"
+            )
+            continue
+        errors.extend(artifact_matches_receipt_errors(packet_id, artifact, receipt_id, events))
+        expected_update = expected_update_by_receipt.get(receipt_id)
+        if expected_update and artifact.get("gate_role") != expected_update.get("gate_role"):
+            errors.append(
+                f"transition {key} historical artifact {receipt_id} gate role drift: "
+                f"expected={expected_update.get('gate_role')!r} "
+                f"actual={artifact.get('gate_role')!r}"
+            )
+    return errors
+
+
+def artifact_status_replay_errors(
+    packet: dict[str, Any], events: dict[str, dict[str, Any]]
+) -> list[str]:
+    """Require current statuses to equal the last immutable transition update."""
+    last_status: dict[str, str] = {}
+    errors: list[str] = []
+    for history_index, item in enumerate(packet.get("history", [])):
+        if not isinstance(item, dict):
+            continue
+        event = events.get(item.get("event_id"))
+        if not event or event.get("kind") != "transition":
+            continue
+        updates = event.get("payload", {}).get("artifact_status_updates")
+        if updates is None:
+            continue
+        if not isinstance(updates, list):
+            errors.append(f"history[{history_index}] artifact_status_updates must be a list")
+            continue
+        seen: set[str] = set()
+        for update_index, update in enumerate(updates):
+            if not isinstance(update, dict):
+                errors.append(
+                    f"history[{history_index}] artifact_status_updates[{update_index}] must be an object"
+                )
+                continue
+            receipt_id = update.get("receipt_event_id")
+            before = update.get("from_status")
+            after = update.get("to_status")
+            if not isinstance(receipt_id, str) or not receipt_id or receipt_id in seen:
+                errors.append(
+                    f"history[{history_index}] artifact status update has missing/duplicate receipt"
+                )
+                continue
+            seen.add(receipt_id)
+            if before == after:
+                pass
+            elif after not in ARTIFACT_STATUS_TRANSITIONS.get(before, set()):
+                errors.append(
+                    f"history[{history_index}] illegal artifact status update {receipt_id}: {before}->{after}"
+                )
+            if receipt_id in last_status and last_status[receipt_id] != before:
+                errors.append(
+                    f"history[{history_index}] artifact status chain breaks for {receipt_id}: "
+                    f"expected from {last_status[receipt_id]}, found {before}"
+                )
+            last_status[receipt_id] = after
+
+    current_index, index_errors = artifact_receipt_index(packet)
+    errors.extend(index_errors)
+    for receipt_id, expected in last_status.items():
+        artifact = current_index.get(receipt_id)
+        if artifact is None:
+            errors.append(f"status-updated artifact receipt {receipt_id} is absent from current packet")
+        elif artifact.get("status") != expected:
+            errors.append(
+                f"artifact {receipt_id} current status {artifact.get('status')!r} "
+                f"differs from immutable transition tail {expected!r}"
             )
     return errors
 
@@ -2345,14 +2692,21 @@ def validate_program(
         unknown = sorted(set(spec.get("gate_roles", [])) - allowed_gate_roles)
         if unknown:
             errors.append(f"policy artifact gate {transition} uses unknown gate roles {unknown}")
+        if spec.get("review_bound"):
+            promote_status = spec.get("promote_status")
+            if promote_status not in set(spec.get("statuses", [])):
+                errors.append(
+                    f"policy review-bound artifact gate {transition} requires promote_status in statuses"
+                )
     invalid_guarded = sorted(set(policy.get("prerequisite_guarded_stages", [])) - stages)
     if invalid_guarded:
         errors.append(f"policy prerequisite guards use unknown stages {invalid_guarded}")
     try:
         parse_time(policy.get("event_sourcing_cutover", ""))
         parse_time(policy.get("enforcement_cutover", ""))
+        parse_time(policy.get("artifact_transition_snapshot_cutover", ""))
     except (TypeError, ValueError):
-        errors.append("policy event/enforcement cutover is invalid")
+        errors.append("policy event/enforcement/artifact-transition cutover is invalid")
 
     claim_fields = (
         "id", "title", "lane", "statement", "scope", "status", "priority",
@@ -2546,6 +2900,17 @@ def validate_program(
                         errors.append(f"{label}: history[{index}] actor differs from transition event")
                     key = f"{previous}->{current}"
                     role = payload.get("role")
+                    artifact_spec = policy.get(
+                        "transition_artifact_requirements", {}
+                    ).get(key, {})
+                    if (
+                        "artifact_receipt_ids" in payload
+                        or "artifact_status_updates" in payload
+                    ) and not artifact_spec.get("review_bound"):
+                        errors.append(
+                            f"{label}: history[{index}] artifact rotation snapshot is only legal "
+                            f"for a review-bound gate"
+                        )
                     if role not in policy.get("transition_roles", {}).get(key, []):
                         errors.append(f"{label}: history[{index}] event role {role} cannot perform {key}")
                     if roles.get(role) != event.get("actor"):
@@ -2601,14 +2966,23 @@ def validate_program(
                                     errors.append(
                                         f"{label}: history[{index}] PASS-WITH-PUNCHES lacks punch closure receipts"
                                     )
-                                for artifact_error in transition_artifact_errors(
-                                    packet, key, evidence, policy
-                                ):
+                                artifact_errors = (
+                                    review_bound_transition_artifact_errors(
+                                        packet, key, evidence, event, policy, events
+                                    )
+                                    if artifact_spec.get("review_bound")
+                                    else transition_artifact_errors(
+                                        packet, key, evidence, policy
+                                    )
+                                )
+                                for artifact_error in artifact_errors:
                                     errors.append(f"{label}: {artifact_error}")
                     elif enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
                         for artifact_error in transition_artifact_errors(packet, key, None, policy):
                             errors.append(f"{label}: {artifact_error}")
             previous = current
+        for replay_error in artifact_status_replay_errors(packet, events):
+            errors.append(f"{label}: {replay_error}")
         if previous and packet.get("stage") != previous:
             errors.append(f"{label}: stage '{packet.get('stage')}' != history tail '{previous}'")
         if (
@@ -4210,23 +4584,44 @@ def cmd_transition(args: argparse.Namespace) -> int:
                     "candidate changed after referee evidence was recorded: "
                     f"{drift_paths}; record a new review of a clean committed candidate"
                 )
-        artifact_errors = transition_artifact_errors(packet, key, evidence, policy)
+        artifact_spec = policy.get("transition_artifact_requirements", {}).get(key, {})
+        artifact_receipt_ids: list[str] = []
+        artifact_status_updates: list[dict[str, Any]] = []
+        if artifact_spec.get("review_bound"):
+            if evidence is None:
+                raise ProgramError(
+                    f"transition {key} has a review-bound artifact gate without review evidence"
+                )
+            (
+                prospective_packet,
+                artifact_receipt_ids,
+                artifact_status_updates,
+                artifact_errors,
+            ) = review_bound_artifact_rotation(
+                packet, key, evidence, policy, context["events"]
+            )
+        else:
+            prospective_packet = clean_record(packet)
+            artifact_errors = transition_artifact_errors(packet, key, evidence, policy)
         if artifact_errors:
             raise ProgramError("; ".join(artifact_errors))
+        event_payload: dict[str, Any] = {
+            "session": session["id"],
+            "role": session["role"],
+            "from": current,
+            "to": args.to,
+            "reason": args.reason,
+            "evidence_event_id": evidence.get("id") if evidence else None,
+        }
+        if artifact_spec.get("review_bound"):
+            event_payload["artifact_receipt_ids"] = artifact_receipt_ids
+            event_payload["artifact_status_updates"] = artifact_status_updates
         event_path, event_record = build_durable_event(
             args.packet,
             session["actor"],
             "transition",
-            {
-                "session": session["id"],
-                "role": session["role"],
-                "from": current,
-                "to": args.to,
-                "reason": args.reason,
-                "evidence_event_id": evidence.get("id") if evidence else None,
-            },
+            event_payload,
         )
-        prospective_packet = clean_record(packet)
         prospective_packet["stage"] = args.to
         prospective_packet.setdefault("history", []).append(
             {
