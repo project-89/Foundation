@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T17:19:25.943508Z",
+  "branch": "codex/foundation-integration",
+  "commit": "8cce9730fdcc999eec4905dde14d12117e38f90e",
+  "content_sha256": "f191bfb8450c68d692e16e1bb430b60c6210e1f11c34a94f1119af9894202e0f",
+  "id": "20260711T171925Z-LM-SEMANTIC-EAR-MOUTH-handoff-f191bfb8450c",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T171903Z-LM-SEMANTIC-EAR-MOUTH-referee-2ab255dfa56d.json",
+      "?? program/events/20260711T171916Z-LM-SEMANTIC-EAR-MOUTH-transition-75ff270e9422.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator may admit immutable v1.2 as a new artifact, supersede v1.1, and request a fresh v1.2 prereg review; no rig or compute is authorized."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T171846Z-fresh-ear-mouth-referee-2d3517de",
+    "status": "complete",
+    "summary": "v1.1 FATAL is now causally recorded on the repaired control plane and packet transitioned proposed to referee_blocked; scientific report/artifact bytes unchanged.",
+    "validation": [
+      "./foundationctl check --strict (prospective transition validation passed)"
+    ]
+  },
+  "schema_version": 1
+}

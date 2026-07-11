@@ -56,11 +56,18 @@
       "event_id": "20260711T161750Z-LM-SEMANTIC-EAR-MOUTH-transition-ec2f0d855329",
       "reason": "Author v1.1 closes referee F1-F8 with legal explicit M1, RNG-independent global selection, selected-cell G2 plus null, honest linear/nonlinear bypasses, mouth-cut geometry, complete compute/multiplicity gates, and paired rewired/OFF controls; no rig or compute ran.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-ear-mouth-referee",
+      "at": "2026-07-11T17:19:16.814840Z",
+      "event_id": "20260711T171916Z-LM-SEMANTIC-EAR-MOUTH-transition-75ff270e9422",
+      "reason": "Fresh rereferee returned FATAL on exact v1.1 artifact: selection functions, byte-level RNG/counterfactual pairing, inferential tokens, complete budget, geometry pairs, and baseline sensory carriers remained under-specified.",
+      "stage": "referee_blocked"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Fresh prereg rereferee must attack exact v1.1 commit b91e151 and receipt 706c09dc6aa9 before any rig, scout, smoke, calibration, or verdict.",
+  "next_action": "Preserve v1.1 unchanged; admit the new v1.2 artifact only with its own receipt, then return to proposed for a fresh exact prereg review before any code or compute.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -74,7 +81,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "proposed",
+  "stage": "referee_blocked",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",

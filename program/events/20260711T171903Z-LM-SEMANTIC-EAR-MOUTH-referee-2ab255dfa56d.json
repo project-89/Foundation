@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T17:19:03.016549Z",
+  "branch": "codex/foundation-integration",
+  "commit": "8cce9730fdcc999eec4905dde14d12117e38f90e",
+  "content_sha256": "2ab255dfa56de2a3cf365359ba96f803c0e379bbd18ff34a594a85c1f81e6076",
+  "id": "20260711T171903Z-LM-SEMANTIC-EAR-MOUTH-referee-2ab255dfa56d",
+  "kind": "referee",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9"
+    ],
+    "independence": "fresh-context analytic prereg review already completed; this event rebinds the unchanged FATAL report and exact v1.1 artifact to the repaired causal control plane, not an independent replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_1_REFEREE_2026-07-11.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "8cce9730fdcc999eec4905dde14d12117e38f90e",
+    "role": "referee",
+    "session": "20260711T171846Z-fresh-ear-mouth-referee-2d3517de",
+    "sha256": "97ba85f065ba4b237f132da80ef1d0998d7dfcb869adcb66dcda8291f8499103",
+    "summary": "Exact-byte receipt reissue after causal-history validator repair; scientific v1.1 FATAL findings unchanged: selection, RNG/pairing, terminal predicates, budget, geometry pairs, and baseline sensory carriers require v1.2.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
