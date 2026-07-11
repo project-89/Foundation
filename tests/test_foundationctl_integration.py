@@ -200,10 +200,19 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertIn("append-only event ledger is missing", blocked.stdout)
 
             prereq = self.clone_fixture(tmp, "typed-prerequisite")
+            prereq_packet_path = prereq / "program/packets/XFER-TEACHER-SCOUT.json"
+            prereq_packet = json.loads(prereq_packet_path.read_text(encoding="utf-8"))
+            prereq_packet["prerequisites"] = [{
+                "packet": "OPS-CONTROL-PLANE",
+                "acceptable_stages": ["complete"],
+            }]
+            prereq_packet_path.write_text(json.dumps(prereq_packet, indent=2) + "\n", encoding="utf-8")
+            run(prereq, "git", "add", str(prereq_packet_path.relative_to(prereq)), expect=0)
+            run(prereq, "git", "commit", "-m", "construct unmet prerequisite", expect=0)
             blocked = run(
                 prereq,
                 "./foundationctl", "transition",
-                "--packet", "LM-N2-V3-CYCLE", "--to", "proposed",
+                "--packet", "XFER-TEACHER-SCOUT", "--to", "proposed",
                 "--session", "not-used", "--reason", "dependency is still building",
             )
             self.assertEqual(blocked.returncode, 2)
@@ -344,7 +353,11 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             packet = json.loads(packet_path.read_text(encoding="utf-8"))
             packet["roles"]["scout"] = "xfer-scout"
             packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
-            run(prospective, "git", "add", str(packet_path.relative_to(prospective)), expect=0)
+            policy_path = prospective / "program/policy.json"
+            policy = json.loads(policy_path.read_text(encoding="utf-8"))
+            policy["wip_limits"]["active_packets"] = 3
+            policy_path.write_text(json.dumps(policy, indent=2) + "\n", encoding="utf-8")
+            run(prospective, "git", "add", str(packet_path.relative_to(prospective)), str(policy_path.relative_to(prospective)), expect=0)
             run(prospective, "git", "commit", "-m", "assign prospective scout", expect=0)
             start = run(
                 prospective,
