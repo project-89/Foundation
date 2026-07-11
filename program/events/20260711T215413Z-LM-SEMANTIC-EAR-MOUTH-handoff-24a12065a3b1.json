@@ -1,0 +1,26 @@
+{
+  "actor": "codex-ear-mouth-builder",
+  "at": "2026-07-11T21:54:13.612612Z",
+  "branch": "codex/semantic-v13-rerebuild",
+  "commit": "c93c6652d88125b92af1ebdcf5fc988cb9edcc9c",
+  "content_sha256": "24a12065a3b1ddc2b0d4205db425259b37a5a56fc2e85a4ca2d32fba650ad501",
+  "id": "20260711T215413Z-LM-SEMANTIC-EAR-MOUTH-handoff-24a12065a3b1",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a separate author session for a narrow v1.4 prereg/fixture clarification: choose weighted float64 order, update only affected geometry bit oracles/M087, and freeze final-record checkpoint fixed-point accounting plus enclosing metadata hash; then stop for fresh prereg referee."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T214435Z-codex-ear-mouth-builder-ece38376",
+    "status": "blocked",
+    "summary": "Stopped the v1.3 built-rig repair before any rig edit because the immutable specification is exactly contradictory: §2.4 requires registered weighted wS/wX/layout sums, while G0A and M087 require np.mean and pin different binary64 results. Weighted versus mean gives positive 0x1.0000000000000p+1 versus 0x1.0000000000001p+1, null -0x1.f02ec0cd77bf2p-10 versus -0x1.f02ec0cd77beep-10, and PCG64(123456789) -0x1.13a3b97c7842fp-9 versus -0x1.13a3b97c78430p-9. Packet transitioned building to blocked. Original built-rig FATAL report/event/transition are preserved; no scientific mode ran.",
+    "validation": [
+      "Fresh read-only geometry audit reproduced the exact binary64 contradiction under CPython 3.11.7 and NumPy 2.3.4; git diff confirms none of the five rig blobs, v1.3 prereg, or v1.3 fixture changed; calibration/verdict not run."
+    ]
+  },
+  "schema_version": 1
+}
