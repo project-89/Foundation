@@ -79,11 +79,18 @@
       "event_id": "20260711T172100Z-LM-SEMANTIC-EAR-MOUTH-transition-333d1830c6e8",
       "reason": "Author v1.2 closes the v1.1 FATAL set without changing thresholds: one-winner search rules, four-way shared RNG/counterfactual bytes, exact inferential/token algebra, complete timed ledger, hashed geometry pairs, and shared noisy baseline carriers; no rig or compute ran.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-ear-mouth-referee",
+      "at": "2026-07-11T17:37:07.629994Z",
+      "event_id": "20260711T173707Z-LM-SEMANTIC-EAR-MOUTH-transition-f6c44992e5d4",
+      "reason": "Fresh prereg rereferee returned FATAL on exact v1.2 artifact: planted fixture bytes, gradient comparison algebra, settle census, budget timing object, trainable loss tie score, and one terminal token remain under-specified.",
+      "stage": "referee_blocked"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Fresh prereg referee must review exact v1.2 commit 2cc4869 and artifact receipt 20260711T172019Z-LM-SEMANTIC-EAR-MOUTH-artifact-a0d1bf0f1dcb before implementation, smoke, calibration, or verdict.",
+  "next_action": "Author may issue immutable v1.3 fixing F1-F6 without changing v1.2; obtain a new artifact receipt and fresh prereg rereview before any rig or compute.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -97,7 +104,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "proposed",
+  "stage": "referee_blocked",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",

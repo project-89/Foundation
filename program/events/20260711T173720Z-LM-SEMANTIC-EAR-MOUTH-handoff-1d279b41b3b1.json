@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-11T17:37:20.515759Z",
+  "branch": "codex/semantic-v12-referee",
+  "commit": "b2683eee8dc8ab1108e6d5f20bea9e0bc3311d02",
+  "content_sha256": "1d279b41b3b1856ac56198b2eafcda0e7655b19ac0efe24271657caa7f848288",
+  "id": "20260711T173720Z-LM-SEMANTIC-EAR-MOUTH-handoff-1d279b41b3b1",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+      "?? program/events/20260711T173659Z-LM-SEMANTIC-EAR-MOUTH-referee-c4f91c4e3baf.json",
+      "?? program/events/20260711T173707Z-LM-SEMANTIC-EAR-MOUTH-transition-f6c44992e5d4.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Create immutable v1.3 with exact fixtures, gradient comparison functions, settle census, timed IO/execution boundary, task-loss/tie rules, and truthful EAR negative token; rereferee fresh."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260711T172337Z-fresh-ear-mouth-referee-b1aa46ab",
+    "status": "blocked",
+    "summary": "FATAL recorded against v1.2 artifact. Exact design hashes/counts largely close v1.1, but six blocking prereg defects leave gates, selection, or scientific token outcome-moving. No rig or experimental mode was run.",
+    "validation": [
+      "Doc SHA/bytes and artifact match; recomputed splits, PCG64 transforms, PERM23, M1, geometry hashes, baseline dimensions/XOR, score tuples, ledger, sign/Holm; strict check passed at attacked tip."
+    ]
+  },
+  "schema_version": 1
+}
