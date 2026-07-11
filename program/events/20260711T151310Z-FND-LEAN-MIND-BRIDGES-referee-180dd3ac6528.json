@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-07-11T15:13:10.176721Z",
+  "branch": "codex/fnd-runtime-bridge",
+  "commit": "23eebac288c0df5c676ae1283b1317078f9382ea",
+  "content_sha256": "180dd3ac6528e7de9bf50f0c5b8a6245736156e4334983db5793967d8f7fb97c",
+  "id": "20260711T151310Z-FND-LEAN-MIND-BRIDGES-referee-180dd3ac6528",
+  "kind": "referee",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "fresh-context same-model procedural separation; not independent Rust translation validation, empirical replication, or a security audit",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/EP_RUNTIME_BRIDGE_REFEREE_2026-07-11.md",
+    "review_kind": "design",
+    "reviewed_commit": "23eebac288c0df5c676ae1283b1317078f9382ea",
+    "role": "referee",
+    "session": "20260711T150956Z-fresh-runtime-referee-d5eb30c8",
+    "sha256": "63943c0af293d656316424b6309519e12a754afcd0fe7e6fcd146c0a29d65479",
+    "summary": "PASS narrowly for the seven conditional kernel contract nodes at scientific parent 48f0fe1 and closed author handoff tip 23eebac; Rust refinement, finite-depth parity, grounded N*, and scheduler conformance remain explicitly open.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
