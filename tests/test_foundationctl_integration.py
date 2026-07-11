@@ -1,4 +1,5 @@
 import json
+import hashlib
 import os
 import shutil
 import subprocess
@@ -207,6 +208,130 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             )
             self.assertEqual(blocked.returncode, 2)
             self.assertIn("blocked by typed prerequisites", blocked.stderr)
+
+    def test_third_round_candidate_and_transaction_edges_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+
+            backdated = self.clone_fixture(tmp, "sessionless-backdate")
+            core = {
+                "schema_version": 1,
+                "kind": "decision",
+                "packet": "OPS-CONTROL-PLANE",
+                "actor": "codex-sol",
+                "at": "2000-01-01T00:00:00Z",
+                "commit": run(backdated, "git", "rev-parse", "HEAD", expect=0).stdout.strip(),
+                "branch": "codex/sessionless-backdate",
+                "payload": {"role": "builder", "decision": "sessionless backdate"},
+            }
+            canonical = json.dumps(core, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+            digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            event_id = f"20000101T000000Z-OPS-CONTROL-PLANE-decision-{digest[:12]}"
+            event = dict(core, id=event_id, content_sha256=digest)
+            event_path = backdated / "program/events" / f"{event_id}.json"
+            event_path.write_text(
+                json.dumps(event, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            run(backdated, "git", "add", str(event_path.relative_to(backdated)), expect=0)
+            run(backdated, "git", "commit", "-m", "sessionless backdated event", expect=0)
+            blocked = run(backdated, "./foundationctl", "check", "--strict")
+            self.assertEqual(blocked.returncode, 1)
+            self.assertIn("every non-legacy event requires a bound session", blocked.stdout)
+
+            dirty_review = self.clone_fixture(tmp, "dirty-candidate")
+            start = run(
+                dirty_review,
+                "./foundationctl", "session-start",
+                "--actor", "fresh-control-plane-referee", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "built_rig_referee",
+                "--mode", "write", "--path", "foundationctl",
+                "--path", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                "--path", "program/packets/OPS-CONTROL-PLANE.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            ctl = dirty_review / "foundationctl"
+            ctl.write_text(
+                ctl.read_text(encoding="utf-8") + "\n# uncommitted candidate change\n",
+                encoding="utf-8",
+            )
+            blocked = run(
+                dirty_review,
+                "./foundationctl", "record-referee",
+                "--packet", "OPS-CONTROL-PLANE", "--session", sid,
+                "--review-kind", "software", "--verdict", "PASS",
+                "--report", "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+                "--summary", "must not bind dirty candidate",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("candidate has uncommitted paths", blocked.stderr)
+
+            dirty_artifact = self.clone_fixture(tmp, "dirty-artifact")
+            start = run(
+                dirty_artifact,
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "builder",
+                "--mode", "write", "--path", "foundationctl",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            ctl = dirty_artifact / "foundationctl"
+            ctl.write_text(ctl.read_text(encoding="utf-8") + "\n# dirty artifact\n", encoding="utf-8")
+            blocked = run(
+                dirty_artifact,
+                "./foundationctl", "record-artifact",
+                "--packet", "OPS-CONTROL-PLANE", "--session", sid,
+                "--kind", "control-source", "--path", "foundationctl",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("commit the exact artifact first", blocked.stderr)
+            packet_path = dirty_artifact / "program/packets/OPS-CONTROL-PLANE.json"
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            cli_artifact = next(item for item in packet["artifacts"] if item["kind"] == "cli")
+            dirty_bytes = ctl.read_bytes()
+            cli_artifact.update(
+                {
+                    "status": "verified",
+                    "sha256": hashlib.sha256(dirty_bytes).hexdigest(),
+                    "bytes": len(dirty_bytes),
+                    "commit": run(dirty_artifact, "git", "rev-parse", "HEAD", expect=0).stdout.strip(),
+                }
+            )
+            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+            blocked = run(dirty_artifact, "./foundationctl", "check", "--strict")
+            self.assertEqual(blocked.returncode, 1)
+            self.assertIn("does not identify bytes in named commit", blocked.stdout)
+
+            prospective = self.clone_fixture(tmp, "prospective-validation")
+            packet_path = prospective / "program/packets/XFER-TEACHER-SCOUT.json"
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            packet["roles"]["scout"] = "xfer-scout"
+            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+            run(prospective, "git", "add", str(packet_path.relative_to(prospective)), expect=0)
+            run(prospective, "git", "commit", "-m", "assign prospective scout", expect=0)
+            start = run(
+                prospective,
+                "./foundationctl", "session-start",
+                "--actor", "xfer-scout", "--provider", "other",
+                "--packet", "XFER-TEACHER-SCOUT", "--role", "scout",
+                "--mode", "write", "--path", "program/packets/XFER-TEACHER-SCOUT.json",
+                expect=0,
+            )
+            sid = start.stdout.splitlines()[0]
+            before_events = sorted((prospective / "program/events").glob("*.json"))
+            blocked = run(
+                prospective,
+                "./foundationctl", "transition",
+                "--packet", "XFER-TEACHER-SCOUT", "--to", "proposed",
+                "--session", sid, "--reason", "would exceed WIP",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("transition would leave an invalid program", blocked.stderr)
+            self.assertEqual(before_events, sorted((prospective / "program/events").glob("*.json")))
+            persisted = json.loads(packet_path.read_text(encoding="utf-8"))
+            self.assertEqual(persisted["stage"], "scout")
 
     def test_adversarial_session_lifecycle_freeze_and_import_guards(self):
         with tempfile.TemporaryDirectory() as tmp_text:

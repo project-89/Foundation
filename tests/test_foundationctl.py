@@ -84,6 +84,48 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertTrue(CTL.prerequisites_satisfied(packet, {"UPSTREAM": {"stage": "void"}}))
         self.assertFalse(CTL.prerequisites_satisfied(packet, {"UPSTREAM": {"stage": "complete"}}))
 
+    def test_lifecycle_gate_role_and_exact_review_receipts(self):
+        policy = {
+            "transition_artifact_requirements": {
+                "building->ready_to_fire": {
+                    "statuses": ["verified"],
+                    "gate_roles": ["built_candidate"],
+                    "minimum": 1,
+                    "review_bound": True,
+                }
+            }
+        }
+        artifact = {
+            "kind": "software",
+            "path": "foundationctl",
+            "status": "verified",
+            "gate_role": "built_candidate",
+            "receipt_event_id": "receipt-1",
+        }
+        evidence = {"payload": {"artifact_receipt_ids": ["receipt-1"]}}
+        self.assertEqual(
+            CTL.transition_artifact_errors(
+                {"artifacts": [artifact]}, "building->ready_to_fire", evidence, policy
+            ),
+            [],
+        )
+        wrong_role = dict(artifact, gate_role="freeze_candidate")
+        errors = CTL.transition_artifact_errors(
+            {"artifacts": [wrong_role]}, "building->ready_to_fire", evidence, policy
+        )
+        self.assertIn("requires at least 1", errors[0])
+        extra = {"payload": {"artifact_receipt_ids": ["receipt-1", "unreviewed"]}}
+        errors = CTL.transition_artifact_errors(
+            {"artifacts": [artifact]}, "building->ready_to_fire", extra, policy
+        )
+        self.assertIn("extra=['unreviewed']", errors[0])
+
+    def test_committed_bytes_are_the_artifact_identity(self):
+        head = CTL.run_git("rev-parse", "HEAD")
+        committed = CTL.committed_file_bytes(head, "AGENT.md")
+        self.assertIsNotNone(committed)
+        self.assertEqual(committed, (ROOT / "AGENT.md").read_bytes())
+
     def test_parent_mine_root_is_worktree_stable(self):
         self.assertEqual(CTL.primary_worktree_root(), CTL.git_common_dir().parent)
         self.assertEqual(CTL.parent_mine_root(), CTL.primary_worktree_root().parent)

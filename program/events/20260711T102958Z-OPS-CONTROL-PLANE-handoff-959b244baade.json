@@ -1,0 +1,36 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T10:29:58.838967Z",
+  "branch": "codex/foundation-control-plane",
+  "commit": "d6919be7573cacddcb43bb2a9a301efb47d4b29a",
+  "content_sha256": "959b244baaded1fdf2e9ea6cb659b0a5ef730863cbae70332c976f4019f66488",
+  "id": "20260711T102958Z-OPS-CONTROL-PLANE-handoff-959b244baade",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M foundationctl",
+      " M generated/program_status.md",
+      " M program/README.md",
+      " M program/packets/OPS-CONTROL-PLANE.json",
+      " M program/policy.json",
+      " M program/schema/packet.schema.json",
+      " M tests/test_foundationctl.py",
+      " M tests/test_foundationctl_integration.py",
+      "?? docs/referee_transcripts/CONTROL_PLANE_QA_2026-07-11.md"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit, run exact full gate, then fresh read-only lifecycle review."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T102203Z-codex-sol-b6ee99ef",
+    "status": "complete",
+    "summary": "Third control-plane FATAL repaired: every non-legacy event is session-bound at any timestamp; referee candidates reject dirty paths; artifact receipts and packet metadata bind exact committed blobs; lifecycle gate roles and exact receipt sets replace broad kinds; punch closures require their own kind; transitions validate prospective packet+event overrides before persistence. Added third-round temp-clone fixtures.",
+    "validation": [
+      "foundationctl strict/render; 19 Python unit/integration tests"
+    ]
+  },
+  "schema_version": 1
+}
