@@ -33,9 +33,11 @@ its own branch/worktree:
 Every write lease needs one or more explicit `--path` values, and each must be a
 concrete narrowing of that packet's committed `write_scope`. Recovery overrides
 for a dirty tree or `main` require a written `--recovery-note`; they are visible
-in the session record. Roles cannot be claimed while blank and cannot be
-overridden from the CLI: assign distinct actors in the packet and commit that
-decision first. Only one writer may inhabit a worktree.
+in the session record. Every mutation and handoff recomputes committed, staged,
+unstaged, untracked, deleted, renamed, and mode-changed paths since the session
+base; one out-of-lease path fails the operation. Roles cannot be claimed while
+blank and cannot be overridden from the CLI: assign distinct actors in the
+packet and commit that decision first. Only one writer may inhabit a worktree.
 
 Claude Code/Fable, Codex, Hermes, and humans use the same CLI. By default the
 live bus lives under the Foundation repository's git common directory, so all
@@ -127,14 +129,24 @@ gate lands `void`. Neither is silently rerolled. Author/referee,
 builder/built-rig-referee, and executor/adjudicator must be different actors.
 Fresh context is procedural separation, not independent replication.
 
+The latest applicable review dominates older reviews, including when it is
+FATAL. A promoting review names the exact unchanged candidate commit and every
+content-addressed artifact receipt it inspected. A `PASS-WITH-PUNCHES` cannot
+promote until punch-closure receipts are attached. Record the review and its
+transition against one candidate tree, then commit them together.
+
 Every durable mutation (`record-artifact`, `record-import`, `record-referee`,
 `transition`, and `handoff`) is session-bound. The command verifies the active
 session's packet, assigned role, worktree, branch and lease. Stage changes are
-content-addressed transition events; freeze requires a prereg/design PASS,
-ready-to-fire requires a built-rig/software PASS, execution requires the
-executor on a clean worktree, and terminal outcomes require adjudicator
-evidence. Pre-control-plane history is explicitly marked `legacy_import` and is
-accepted only before the committed event-sourcing cutover.
+content-addressed transition events. Freeze requires a hashed prereg/design
+artifact and review-bound receipt; ready-to-fire requires a verified rig or
+software artifact and review-bound receipt; running requires a verified
+execution/provenance manifest; terminal outcomes require a verified verdict
+plus adjudication. Prerequisites name acceptable predecessor outcomes
+explicitly—for example `void`, not a generic terminal bucket. Pre-control-plane
+history, artifacts, and events live in an exact hash allowlist; timestamps
+cannot create new legacy records. CI rejects deletion or rename of any committed
+event.
 
 ## Clean experiment layout
 

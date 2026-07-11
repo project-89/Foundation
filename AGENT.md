@@ -42,9 +42,11 @@ the strongest negative. The bias has no direction — it points wherever the asy
 not fooling ourselves optimistically; we were fooling ourselves in whichever direction the controls
 happened to be uneven. Both today's celebration and today's despair were premature.
 
-**The falsifier is specified:** re-run passive-kernel with **both** N0's medium coupling **and** N3's ρ
-swept on a **nested-CV grid at matched selection budget**. If the structured lattice still loses across
-seeds → REAL physics finding. If they tie → artifact confirmed. (ERRATA §E10; SWEEP §2, §6.)
+**The falsifier RAN (2026-07-10):** both N0's medium coupling and N3's ρ were swept by symmetric
+nested CV. The arms tied inside the frozen margin, so the old `PHYSICS-DECORATIVE` result is an
+artifact-confirmed verdict, not evidence against structure. Binding then faced its missing random-medium
+null and survived: the first clean organ-level positive. The control asymmetry remains Directive #0
+because it manufactured both of the earlier opposite framings.
 
 ---
 
@@ -116,36 +118,34 @@ Gibbs, THEN the two-phase contrast IS the exact loss gradient.** CLR is a proven
 here (`FiniteTempEP.lean:48`) — **EP IS NOT OURS**; ours is the certified **finite-T** statement.
 *Untouched by everything below.*
 
-**(ii) "Coupled oscillators at criticality are a good body for a mind." — IN SERIOUS TROUBLE.**
-~19 frozen mind-side tokens, **ZERO clean positives**, one **SUSPECT** positive. The accumulation of
-negatives is itself the evidence.
+**(ii) "Coupled oscillators supply a causally useful body for a mind." — FRONTIER.** The stronger
+one-operating-point/criticality doctrine is retired. The program has one clean organ-level positive
+(binding survives a random-medium null), many negative/VOID routing and vehicle tokens, and no causal
+demonstration of a complete continually learning mind. Do not let one organ borrow the status of the whole.
 
 **(iii) The physics-of-nature sector (α / BKT / gravity)** is a claim about a lattice as a model of
 **NATURE** and is **untouched** by any claim about minds. Do **not** conflate the three.
 
 **THE HONEST SCOREBOARD (verify by grep):** 9 routing negatives · DOOR-STAYS-CLOSED · DEPTH-NEUTRAL +
 DEPTH-IRRELEVANT-TO-ROUTING · multiband UNRESOLVED-BOTH-AT-FLOOR + TRIVIAL-COPY · GROWTH-HELPS(coarse) /
-PLACEMENT-UNRESOLVED · READOUT-LEARNED-LINEAR-CEILING · ROLLING-EP VEHICLE-INFEASIBLE · W2-STANDS ·
-PHYSICS-DECORATIVE + PASSIVE-KERNEL (**down-tiered**) · binding AMBIGUOUS (**SUSPECT**).
+PLACEMENT-UNRESOLVED · READOUT-LEARNED-LINEAR-CEILING · two rolling/ear-mouth vehicle infeasibilities ·
+W2-STANDS · passive-kernel **ARMS-TIE / old negative artifact confirmed** · binding
+**BINDING-SURVIVES-RESERVOIR (first clean positive)**.
 The one end-to-end positive (**−46% PPL, backprop-off**) is a **Python prototype**
 (`lattice_engine/src/l0_clr.rs:11–12`, in the PARENT engine repo — not foundation/); the Rust port
 **"plateaus at F1 ≈ 0.025 because the entire frozen-branch CLR pathway was absent"** (`:16–17`) —
 **never replicated in the engine.**
 
-**THE CENTRAL FINDING — ASYMMETRIC OPTIMIZATION OF CONTROLS ("who gets swept").** See §0. Consequences,
-each verified on disk:
-- `PHYSICS-DECORATIVE` is **NOT ESTABLISHED and NOT REFUTED** — we do not know (ERRATA §E8).
-- `binding-by-relaxation` is **SUSPECT** until it faces a random-medium null (ERRATA §E9).
-- "criticality is the wrong operating point / the critical band kills the learning gradient" is
-  **REJECTED** — *"The gradient is not dead. Reject as root cause."* (SWEEP §2, ‖ΔK‖=0.274, loss 3.019→2.965,
-  all seeds). N0 was never critical, so the reframe was never tested.
+**THE CENTRAL FINDING — ASYMMETRIC OPTIMIZATION OF CONTROLS ("who gets swept").** See §0. Its frozen
+follow-ups are now inherited facts: passive-kernel arms tie at matched selection budget; binding survives
+the reservoir null; and "the gradient is dead" remains rejected. These repair the two old labels without
+establishing the larger coherence-first thesis.
 
-**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` is the **only `kind: assumed` node in all 166**
-(`generated/registry.yaml`, decl `Foundation.Rung1.K_BKT`). And `CLR.lean:12–13`, our own kernel, our own
-words: *"that value is IMPORTED, and the bulk flow provably **repels** from it (N-CLR-REPEL)."* **Our
-learning rule provably runs away from the point our doctrine (the Edge Law / A9′) says the mind must
-occupy.** That contradiction sat written and unread. It does NOT settle the operating-point question (we
-never tested it) — but it must never again go unnoticed.
+**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` remains the **only `kind: assumed` node in all 166**.
+`CLR.lean` proves repulsion only on the named `c=1` certificate slice; the later reconciliation shows the
+renormalized `c*≈0.607` bonds can pin at 2/π. Never collapse bare coupling, renormalized jump, memory edge,
+and task-optimal operating point into one object: the symmetric falsifier killed bare-2/π as the optimum
+for its computation task while the renormalized-jump memory reading remains only CONSISTENT-WITH.
 
 ---
 
@@ -243,8 +243,9 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
   0.0625 ruler), not null; W3 = **RESOLVED-BY-CONCESSION + SCOPED-TO-TOY**, not "closed"; W2 = a GATING
   wall, not "the only wall"; the cancellation lemma reproduces ROUTING-FAILS and is **silent** on
   RESONANCE/GAUGE-FAILS (it does NOT "explain the nine"); helicity = **CONSISTENT-WITH-2/π**, not "converges";
-  multiband Q1 = **UNRESOLVED-BOTH-AT-FLOOR**; "δ is outside EP" is **REFUTED**; `PHYSICS-DECORATIVE`
-  **NOT ESTABLISHED**; binding **SUSPECT**.
+  multiband Q1 = **UNRESOLVED-BOTH-AT-FLOOR**; "δ is outside EP" is **REFUTED**. The E8/E9 provisional
+  labels are superseded by the 2026-07-10 frozen controls: passive-kernel **ARMS-TIE / artifact confirmed**;
+  binding **BINDING-SURVIVES-RESERVOIR**.
 - **A FALSE commit message is a scar too.** `74746eb` claimed margins "strictly WIDENED / everything else
   identical" while omitting that `GEN_GAP_TOL` was **LOOSENED 0.04→0.0625** — the constant that licensed
   "the gain generalizes." State verified-vs-claimed in every commit; report the constants that hurt your framing.
@@ -264,8 +265,9 @@ rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
   readout :92) · `Zeeman.lean` (`zeemanEnergy_bddBelow` :78, `drivenEnergy_bddBelow` :107 — the phase-clamp
   ear is **EP-clean**).
 - **The engine's ω-drive at `organism.rs:272` is NOT EP-clean** (`self.l1.omega[i] = drive[i]`): the tilt
-  energy is **unbounded-below and multivalued on the torus**, so EP's Gibbs premise fails. **The engine has
-  been running an EP-illegal input channel.** The certified verdicts avoid this by running the clamp channel.
+  energy is **unbounded-below and multivalued on the torus**, so EP's Gibbs premise fails. The frozen
+  fair-gain channel test nevertheless found ω and clamp equally informative for inference; this is now an
+  EP-legality-of-learning defect, not an information-transmission defect. Live EP training still needs the clamp.
 - `registry:59` pins **WHERE** the BKT edge sits (the edge locus), **NOT 2/π** itself. `registry:629`: the NK
   jump is **CONDITIONAL and NOT proven**; **2/π stays IMPORTED**; no hypothesis contains 2/π or 1/4.
 
@@ -301,7 +303,8 @@ rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
 - **ONE lake user at a time.** `lake build` / `ci/check.sh` hold a build lock; do not launch concurrent lake
   builds. `gen_views` runs *interpreted* (`lake env lean --run`) — no native mathlib compile.
 - **The gate is machine-enforced:** `bash ci/check.sh` runs build · axiom gate · generated-purity · certs.
-  A sorry'd `proven` node or a cross-rung leak turns it red. CI-on-remote is still an open action (self-reported off-CI until then).
+  A sorry'd `proven` node or a cross-rung leak turns it red. The standalone workflow is installed at
+  `.github/workflows/foundation-ci.yml`; local full-gate receipts remain authoritative until a remote run exists.
 - **Provider-neutral coordination is machine-enforced:** `./foundationctl check --strict` validates claim,
   packet, organ, evidence, role-separation, dependency, transition, and WIP invariants. `session-start`
   refuses overlapping write scopes; `handoff` and `record-artifact` emit immutable committed events.

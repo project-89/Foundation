@@ -2,6 +2,7 @@
   "schema_version": 1,
   "program_id": "coherence-foundation",
   "event_sourcing_cutover": "2026-07-11T08:47:00Z",
+  "enforcement_cutover": "2026-07-11T09:32:00Z",
   "initial_stages": ["scout", "proposed"],
   "lanes": {
     "living_mind": "Native resonant intelligence and continual language",
@@ -50,11 +51,14 @@
     "running",
     "adjudicating"
   ],
-  "dependency_satisfied_stages": [
-    "complete",
-    "void",
-    "refuted",
-    "retired"
+  "prerequisite_guarded_stages": [
+    "proposed",
+    "frozen",
+    "building",
+    "ready_to_fire",
+    "running",
+    "adjudicating",
+    "complete"
   ],
   "transitions": {
     "scout": ["proposed", "retired"],
@@ -113,6 +117,54 @@
     "adjudicating->void": {"kind": "referee", "review_kind": ["artifact"], "verdict": ["PASS", "PASS-WITH-PUNCHES"]},
     "adjudicating->refuted": {"kind": "referee", "review_kind": ["artifact"], "verdict": ["PASS", "PASS-WITH-PUNCHES"]}
   },
+  "transition_artifact_requirements": {
+    "proposed->frozen": {
+      "statuses": ["frozen", "verified"],
+      "minimum": 1,
+      "review_bound": true
+    },
+    "building->ready_to_fire": {
+      "statuses": ["verified"],
+      "minimum": 1,
+      "review_bound": true
+    },
+    "ready_to_fire->running": {
+      "statuses": ["verified"],
+      "kinds": ["execution-manifest", "provenance-manifest"],
+      "minimum": 1,
+      "review_bound": false
+    },
+    "running->adjudicating": {
+      "statuses": ["verified"],
+      "kinds": ["verdict", "result", "ci-verdict"],
+      "minimum": 1,
+      "review_bound": false
+    },
+    "running->void": {
+      "statuses": ["verified"],
+      "kinds": ["verdict", "result", "ci-verdict"],
+      "minimum": 1,
+      "review_bound": true
+    },
+    "adjudicating->complete": {
+      "statuses": ["verified"],
+      "kinds": ["verdict", "result", "ci-verdict"],
+      "minimum": 1,
+      "review_bound": true
+    },
+    "adjudicating->void": {
+      "statuses": ["verified"],
+      "kinds": ["verdict", "result", "ci-verdict"],
+      "minimum": 1,
+      "review_bound": true
+    },
+    "adjudicating->refuted": {
+      "statuses": ["verified"],
+      "kinds": ["verdict", "result", "ci-verdict"],
+      "minimum": 1,
+      "review_bound": true
+    }
+  },
   "required_clean_transitions": ["ready_to_fire->running"],
   "roles": [
     "orchestrator",
@@ -132,6 +184,36 @@
     ["executor", "adjudicator"],
     ["author", "adjudicator"]
   ],
+  "legacy_allowlist": {
+    "history": {
+      "FND-LEAN-MIND-BRIDGES:0": "8cc922e28c5136c36844d6e8d5eec9db9b6c59325656a0f838e1c3ce3b755059",
+      "LM-ARCH-V2:0": "cafa44a4efa4e08851504dae376c5178511968ad5e497245e00c2dc8fbacf829",
+      "LM-ARCH-V3:0": "59d27ebc323093c947d7de484f13b435ec26614dcf45d7c869bfb7f2b201f92d",
+      "LM-N2-V24:0": "0cde429ab054afaf7f57bd4fee191c30bf7c3783757aae4742e12f8f63518fb3",
+      "LM-N2-V24:1": "84137cc86299b1d8fb842f45addd59a2332821eb139e2554bacab45470099d91",
+      "LM-N2-V24:2": "f2f0443f0f41df8232d9d3ef3539aa4ab2c67cfbe6ecd16f0d592b4bb62809af",
+      "LM-N2-V3-CYCLE:0": "9e0d02b10b73be3e2ed7afbecfe21f9794b6f18bd5b5a6948028e6dcab99097a",
+      "LM-N2-V3-CYCLE:1": "229379453eb3aa72089e6c70ffbd72f4ba5c4cf9167438555bb92c86e787447b",
+      "LM-N2-V3-CYCLE:2": "378be4a009425a72b719dfebf2596190530f96e9dec42c7cefa1ba69e9e418a2",
+      "LM-SEMANTIC-EAR-MOUTH:0": "8b651a23a89399b11500b587be07ba07da36cddf02e3334fd64e111f2c85380f",
+      "OPS-CONTROL-PLANE:0": "522ccff795516594a1f6e72067a9ba5b6ea47b22403b3dce5229817e4b44e67e",
+      "OPS-CONTROL-PLANE:1": "4e2b93991c0d2137be500584e4e082daa81e9e35a5a23fb0b9f1d43867e858a2",
+      "OPS-CONTROL-PLANE:2": "1aa91da4ed1ab87c5dc1f19a22940433e1a3852413f99b30414aa08c7283a2bd",
+      "XFER-TEACHER-SCOUT:0": "ae2559ff60cee1f7e5fcf6e1ffa2c2b8958497135bd55aefbd7fd5d5540ae9ef"
+    },
+    "artifacts": {
+      "LM-N2-V24:docs/N2_STEERING_PREREG_2026-07-10.md": "95a0194a515d1597a5f979c38cfc4bde73f0beab9c6424f61cf04e242bb09815",
+      "LM-N2-V24:experiments/ep_kuramoto/n2_steering_census_pilot.json": "f2b230731403081cea7c6755703a7ef8a443bb4eadc4f41c4add2638fe9c32e3",
+      "LM-N2-V3-CYCLE:docs/referee_transcripts/N2_V3_ROUND5_REFEREE_2026-07-11.md": "d2e5b86c5403d5af6487878cb145b2c1eae0b4b4d8af0d62f7c2c832855328fe",
+      "LM-SEMANTIC-EAR-MOUTH:experiments/ep_kuramoto/ear_mouth_training_results.json": "78dea2a3b70a4f961d677377fc5918b8f2ba21c375994710e1536c022d93b9ea"
+    },
+    "events": {
+      "20260711T080830Z-LM-N2-V3-CYCLE-referee-0a70227f8606": "0a70227f86066c9644f66f06e862859b58905c6850bc2a16e836173032224030"
+    },
+    "event_tombstones": {
+      "program/events/20260711T080830Z-LM-N2-V3-CYCLE-codex-n2-round5-referee-f00896cd.json": "22fed8b61aec289b23b93537590e3c2832a87d77"
+    }
+  },
   "wip_limits": {
     "active_packets": 5,
     "by_work_kind": {

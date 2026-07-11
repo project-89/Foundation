@@ -26,7 +26,12 @@
     "Coverage frontiers name causal coherence, thermodynamic, scale-transfer and resource gaps without promotion",
     "A fresh architecture referee can return FATAL and must pass before this map leaves scout/proposed status"
   ],
-  "prerequisites": ["OPS-CONTROL-PLANE"],
+  "prerequisites": [
+    {
+      "packet": "OPS-CONTROL-PLANE",
+      "acceptable_stages": ["complete"]
+    }
+  ],
   "roles": {
     "orchestrator": "michael",
     "scout": "codex-sol",

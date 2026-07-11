@@ -16,7 +16,10 @@
     "Any failed continuation stops for a new design review; it cannot activate a fallback family automatically",
     "Only a fresh integrated prereg and independent referee can create a later verdict packet"
   ],
-  "prerequisites": ["LM-N2-V24", "LM-N2-V3-CYCLE"],
+  "prerequisites": [
+    {"packet": "LM-N2-V24", "acceptable_stages": ["void"]},
+    {"packet": "LM-N2-V3-CYCLE", "acceptable_stages": ["retired"]}
+  ],
   "roles": {
     "orchestrator": "michael",
     "scout": "codex-n2-theory-scout",

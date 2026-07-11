@@ -69,7 +69,7 @@
   "next_action": "Open a new theory-first C9 vehicle packet only after winding/strictness lemmas and certificate mutation tests.",
   "objective": "Preserve the failed short-cycle proposal and its FATAL review without allowing its decoded finite-depth states to enter a future campaign.",
   "prerequisites": [
-    "LM-N2-V24"
+    {"packet": "LM-N2-V24", "acceptable_stages": ["void"]}
   ],
   "priority": "P0",
   "roles": {
@@ -97,6 +97,7 @@
     "experiments/ep_kuramoto/n2_vehicle_*",
     "docs/N2_STEERING_PREREG_2026-07-10.md",
     "docs/N2_STRICT_*",
-    "docs/referee_transcripts/N2_*"
+    "docs/referee_transcripts/N2_*",
+    "program/packets/LM-N2-V3-CYCLE.json"
   ]
 }
