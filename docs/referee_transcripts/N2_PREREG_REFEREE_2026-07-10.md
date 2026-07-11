@@ -133,3 +133,57 @@ budget · calibration-seed isolation (instrument-level, shared, never graded) ·
 band reachable; A0≈0 floor honest; VOID≠FAIL clean). §7 arithmetic verified (sqrt(0.25/48)=0.0722).
 
 **VERDICT: PASS-WITH-PUNCHES — S1/S2/S3 + M1–M6 all folded in v2.1; frozen at gate-commit.**
+
+---
+---
+
+# ROUND 3 — REVIEW of the v2.2 AMENDMENT (same referee, 2026-07-11) → verdict FATAL (census)
+
+**Premise verification:** train_ear_mouth:401 holds K fixed (updates only wc/ws/wr/b + ear.H/ear.Phi) —
+seam-1 premise TRUE. uniqueness_report:392 brute-force counts CSP solutions via global_min_oracle, zero
+settles/stability — seam-3 premise TRUE. EAR_GRAD_SIGN precedent on disk at ear_mouth_training.py:385-398.
+
+**FATAL — F1 (v2.2 census degenerate both ways):** (1) with the clamp, gen_G1 anchored cores are UNIQUE
+(n_sol=1 every instance; the §A amendment made anchored cores unique deliberately) ⇒ the ≥4-CSP
+prefilter constructs ZERO qualifying instances. (2) Unclamped, every energy term is difference-based
+(settle_offset:477-484) with onsite anchor OFF (ANCHOR_BIND=0.0 :149) ⇒ exact global U(1); the equally
+spaced codebook (PHI[v]=PSI_BASE+2πv/M :195-196) means a global rotation by 2π/5 maps satisfying
+assignment v to v+1: the "5 solutions" are ONE connected energy-flat orbit. (3) The census certifies the
+slices anyway (random inits land across the orbit ⇒ occupancy ≥2; σ=0.05 probes cannot cross a ~0.63 rad
+decode boundary and there is no restoring force along the flat direction ⇒ 8/8 stability). (4) The
+artifact channel: −∇H and any symmetric-g drive conserve mean phase (Σ_i ∂H/∂θ_i = 0; symmetric-g pair
+torques cancel), but the ASYMMETRIC drive has net torque ≠ 0 and rotates the zero mode at zero energetic
+cost — sliding label A → ring-neighbor B with no separatrix crossed. Q1 would measure "which arm's drive
+develops net torque," not basin navigation; G1b/G1c/G2 pass by the same slide; G4's FTLE won't flag a
+marginal flat mode. Same-value/wrong-object at the rig's central noun. **Fix (localized, mandatory):**
+break U(1) explicitly (permanent reference clamp / onsite anchor, census included); DROP the CSP-count
+prefilter (wrong object); add a barrier-separation flatness guard to certification (ridge probe or
+smallest-nonzero-Hessian floor); name the census-failure token (VEHICLE-INFEASIBLE-MULTISTABILITY).
+
+**SERIOUS — S1 (open-set labels):** decode can take up to M^k values; census certifies a subset; up to
+40% train non-follows can land uncertified ⇒ CE target with no class, undefined test ear input,
+undefined G1a class set. Fix: OTHER class + gated rate ceiling; nearest-certified test ear; actuation
+restricted to certified; G1a class set = B+OTHER.
+
+**SERIOUS — S2 (census↔K_int circularity):** B depends on K_int but K_int is selected by "multistability
+quality" (= census output) with no pinned formula or order. Fix: per-K_int census on calibration seeds;
+select by max median certified B (tie-break lower K_int); freeze K_int→census→B→kernel before training;
+pin census depth 300.
+
+**Verified sound:** the pinned K2 rule's sign/form (ΔK2 = −η·(cos_free − cos_λ)/λ is the correct EP
+descent for the loss-penalizing tilt; shared settles legitimate — C depends only on θ). Punches: M1 pin
+the CENTERED estimator (ear machinery is centered; cancels O(λ) bias): ΔK2_ij = −η·[⟨cos⟩₋β −
+⟨cos⟩₊β]/(2β). M2 pin G0's sign handling to the EAR_GRAD_SIGN calibrate-and-disclose precedent (the
+ear's own literal formula measured cos ≈ −0.88 STABLY NEGATIVE). **Q2 matched-objective TRUE at the
+fixed-point level** (γ=0 EMA row fixed point = realized kernel row = CE population minimizer; loss
+geometry differs second-order at token level; N-frozen-mat is the right own-null). **Both ruler
+restatements sound:** G3's vacuity analysis correct (open-loop ⇒ through-N1 costate identically zero BY
+ARCHITECTURE — stronger than the round-2 a.e.-zero argument); label whitelist sound (discrete labels
+carry zero gradient). Paired contrast statistically sound; NO-STEER and UNRESOLVED bands reachable.
+
+**MINOR — M3 cross-references introduced by v2.2:** §0 Q2 still said "SR/TD matrix"; §4 footer still
+"arm vs N-frozen"; §5 enumerated only N-frozen-osc's cells + -osc seed stream unpinned; §8 VOID list
+omitted G0; T2 undefined if A2 alone STEERS (scope generically). (Carried note: §6 header "any failure ⇒
+VOID" vs G4 report-only.)
+
+**VERDICT: FATAL (census) — redesign §1 vehicle spec per F1; fold S1/S2/M1/M2/M3. All folded in v2.3.**

@@ -26,8 +26,9 @@ RUNS.
   ceiling well below 1 on T-sampled prescriptions (≈ 0.45–0.65 per hop mix of 0.65/0.35 branches) —
   margins are read against N-frozen, never against 1.0.
 - **Q2 — THE HEAD-TO-HEAD ("physics all the way down earns something"):** does N2-as-oscillator beat a
-  matched abstract-rule arm (SR/TD matrix, same interface, same budget) on held-out sequences? If they
-  tie, the oscillator realization is DECORATIVE and we say so (OVERLAY §6).
+  matched abstract-rule arm (the γ=0 one-step kernel TABLE, §3 — same interface, same objective, same
+  budget) on held-out sequences? If they tie, the oscillator realization is DECORATIVE and we say so
+  (OVERLAY §6).
 
 Q2 is only adjudicated if at least one learned arm passes Q1 (no head-to-head between two failures).
 
@@ -38,16 +39,42 @@ Q2 is only adjudicated if at least one learned arm passes Q1 (no head-to-head be
   `K_INT_GRID = [0.3, 0.9, 1.5, 3.0]` (`binding_by_relaxation.py:1303`).
 - **Basin label (pinned per re-referee M1):** `b ∈ π₀` = the TUPLE of `decode_band:218` values over
   the instance's designated free bands under free settle (`codeword:204` codebook).
-- **Basin CENSUS (v2.2 amendment — `uniqueness_report:392` counts exact CSP solutions by brute force
-  and performs NO settles and NO stability test; it is only a PREFILTER here):** instance family
-  `gen_G1:606`; prefilter = instances whose brute-force satisfying-assignment count is ≥ 4. Then the
-  DYNAMICAL census, per instance: run `N_census = 64` free settles from varied random inits
-  (seed-pinned stream 424247); decode each settled label; a label is a CERTIFIED BASIN iff
-  (a) occupancy ≥ 2 (reached from ≥ 2 distinct inits) AND (b) stability: re-settling from the settled
-  state + perturbation `σ_perturb = 0.05 rad` (8 probes) returns the SAME label 8/8. **B = the number
-  of certified basins**, fixed BEFORE any training; keep instances with B ≥ 4 (expected range 4–12).
-  N2's ear one-hot dim = B; A2's matrix is B×B; the §1b kernel is defined over these B certified
-  labels only.
+- **Basin CENSUS (v2.3 — round-3 referee FATAL redesign; the v2.2 census was degenerate both ways:
+  clamped, `gen_G1` anchored cores are UNIQUE so the ≥4-CSP-solution prefilter passes ZERO instances;
+  unclamped, the difference-only energy (`settle_offset:477-484`, onsite anchor OFF at
+  `ANCHOR_BIND=0.0` :149) has an exact global U(1) symmetry, so the "≥4 solutions" are decode-slices
+  of ONE energy-flat gauge orbit — and a directed drive can slide between labels by pure net torque,
+  crossing no separatrix):**
+  1. **U(1) is BROKEN explicitly:** the instance's entity band `E` is a permanently HARD-CLAMPED
+     reference (at codeword-0 phases) for the ENTIRE rig — census, train, test, every arm and gate —
+     a declared in-energy boundary condition (the binding clamp idiom; `settle_offset:467` takes
+     `clamp_idx` natively). Basin labels = the tuple over the remaining FREE bands. NB this does not
+     touch the soft-clamp EAR lesson — nothing trains through this boundary.
+  2. **The CSP-count prefilter is DROPPED** (it counts satisfying assignments — the wrong object, and
+     unique once anchored). The DYNAMICAL census alone defines B: genuine multistability must come
+     from frustrated/defect local minima (empirically plausible: the binding verdict's critical-band
+     joint-satisfaction J ≈ 0.556 means ~44% of settles land in defect basins).
+  3. **Census, per instance:** `N_census = 64` free settles (depth 300, the binding precedent) from
+     varied random inits (seed stream 424247); a label is a CERTIFIED BASIN iff (a) occupancy ≥ 2,
+     (b) stability: 8/8 perturbation probes (σ = 0.05 rad, re-settle) return the same label, AND
+     (c) **barrier separation (the flatness guard):** for each certified pair, the scaffold energy
+     along the linear interpolation between their settled states exceeds BOTH endpoint energies by a
+     pinned `ε_barrier = 0.05·|E_endpoint|` at its max (the ridge probe) — flat-connected labels merge
+     into one basin.
+  4. **B = the number of certified basins per instance**, fixed BEFORE any training; keep instances
+     with B ≥ 4. **If no instance in the pinned family reaches B ≥ 4 at the selected K_int, the frozen
+     token is `VEHICLE-INFEASIBLE-MULTISTABILITY`** — a VOID outcome, never silent re-tuning.
+  N2's ear one-hot dim tracks B (+OTHER, below); A2's matrix likewise; the §1b kernel is defined over
+  the certified labels.
+- **Open-set labels (v2.3, round-3 S1 — the dynamics can leave the certified set; up to 40% of train
+  non-follows may land in third basins):** TRAIN — a pair whose realized `b_{t+1}` is uncertified maps
+  to a single `OTHER` class (kept, not dropped — preserves the stream's transition-rate integrity);
+  the OTHER-rate is REPORTED and gated: rate > 0.15 ⇒ the census under-covers the reachable set ⇒
+  `VOID(census-inadequate)`. N2's readout and A2's matrix train over B+1 classes (OTHER is a target
+  class, never actuated). TEST — ear input = nearest certified label by decode cost; actuation
+  distributions are restricted to the B certified classes (renormalized); prescriptions are drawn over
+  certified basins only; the hop is scored against the prescribed basin as usual. G1a's class set =
+  B + OTHER, stated.
 - **HONEST DYNAMICS (v2, replaces v1's refuted premise):** at T=0 the free spontaneous transition rate
   is ZERO (`BASIN_CREDIT_T:138`) — there is NO free basin process. All transitions in this rig are
   DRIVEN (§1b) or ACTUATED (§7). The A0 do-nothing floor is expected ≈ 0 and is reported as such.
@@ -99,10 +126,13 @@ itself, above unigram chance iff the kernel's structure survives the landscape �
 - **The K2 learner (PINNED per v2.2 amendment — `train_ear_mouth:401` holds K FIXED and does NOT
   supply this; the update below is the missing spec):** N2's internal coupling trains by the same EP
   contrast applied to the coupling block. With `u2 = −H2` and `∂u2/∂K2_ij = cos(θ_i − θ_j)`, the
-  update is the classic Kuramoto-EP coupling rule:
-  `ΔK2_ij = −η · [ ⟨cos(θ_i−θ_j)⟩_free − ⟨cos(θ_i−θ_j)⟩_λ ] / λ`,
-  the two averages read from the SAME free/nudged settles the ear/readout contrast uses (deterministic
-  settles standing in for Gibbs means — the CARRIED step, disclosed exactly as in the ear/mouth rig).
+  update is the classic Kuramoto-EP coupling rule, in the **CENTERED form (pinned v2.3, round-3 M1 —
+  the ear machinery is centered, `ear_two_settle_grad_raw` consumes θ₊β/θ₋β; centering cancels the
+  O(λ) curvature bias and both nudged settles are already computed):**
+  `ΔK2_ij = −η · [ ⟨cos(θ_i−θ_j)⟩_{−β} − ⟨cos(θ_i−θ_j)⟩_{+β} ] / (2β)`,
+  the two averages read from the SAME ±β nudged settles the ear/readout contrast uses (deterministic
+  settles standing in for Gibbs means — the CARRIED step, disclosed exactly as in the ear/mouth rig;
+  round-3 referee verified the sign/form against the FiniteTempEP loss-penalizing-tilt convention).
   **Symmetry:** `cos_ij = cos_ji` ⇒ the update is symmetric ⇒ K2 stays symmetric given symmetric init;
   the rig ASSERTS symmetry every epoch (never projects silently). **Init:** all-to-all (no self-bonds),
   `K2_ij = 0.5 + N(0, 0.05)` symmetrized, seed 424245. **Partition:** trainable = {K2 (M(M−1)/2 dof),
@@ -161,27 +191,38 @@ itself, above unigram chance iff the kernel's structure survives the landscape �
 | **N-sym** — trained A1, gains symmetrized `g_ij ← (g_ij+g_ji)/2`, offsets φ kept | DIRECTION carries: with symmetric g the drive is −∇(shifted-XY) = IN-energy (§2 note) — this null isolates the out-of-energy directed component |
 | **N-order** — trained A1, visit sequence time-shuffled before training | temporal ORDER (the SR content) matters, not co-occurrence |
 
-Primary comparison per learned arm: **arm vs N-frozen** at margin. N-mod/N-sym/N-order adjudicate the
-mechanism decomposition (scoped sub-tokens, both-way).
+Primary comparison per learned arm: **arm vs its OWN untrained null** (A1 vs N-frozen-osc; A2 vs
+N-frozen-mat) at the paired margin. N-mod/N-sym/N-order adjudicate the mechanism decomposition (scoped
+sub-tokens, both-way; **defined generically for ANY learned arm that STEERS** — target-shuffle /
+gain-symmetrization / stream-shuffle applied to that arm's training stream and wire output at its
+selected cell).
 
 ## §5 SELECTION BUDGETS (PRIME DIRECTIVE — symmetric, nested, stated before the run)
 
-- Grids: `g0 ∈ {0.05, 0.1, 0.2, 0.4, 0.8}` · `η_learn ∈ {0.02, 0.05, 0.1}` (A1: EP rate; A2: TD rate).
-  **Budget cardinality MATCHED at 15 cells per arm (referee M1):** A1 = 5×3 (g0×η); A2 = 5×3 (g0×η);
-  **N-frozen = 5×3 (g0 × 3 independent random-`K2` draws, best-on-inner)** — the null gets the same
-  number of selection shots.
+- Grids: `g0 ∈ {0.05, 0.1, 0.2, 0.4, 0.8}` · `η_learn ∈ {0.02, 0.05, 0.1}` (A1: EP rate; A2: table
+  rate). **Budget cardinality MATCHED at 15 cells per arm (referee M1; nulls enumerated per round-3
+  M3):** A1 = 5×3 (g0×η); A2 = 5×3 (g0×η); **N-frozen-osc = 5×3 (g0 × 3 independent random-`K2`+ear+
+  readout draws, stream 424248, best-on-inner); N-frozen-mat = 5×3 (g0 × 3 Dirichlet(1) row-stochastic
+  draws, stream 424246, best-on-inner)** — each null gets the same number of selection shots as its
+  arm.
 - **N-mod / N-sym / N-order budgets (stated per referee M1):** each is a TRANSFORM of A1's
   inner-selected cell (same selected g0 and η; the transform applied on top) — zero additional
   selection, disclosed as such.
-- N1 `K_int ∈ K_INT_GRID` selected ONCE by A0-free multistability quality on inner folds, then fixed
-  for every arm (no arm gets a private medium; arm-neutral — referee-confirmed).
+- **Census ↔ K_int bootstrap (pinned order, v2.3 round-3 S2):** for each `K_int` in the grid, run the
+  §1 census on the calibration seeds {900–902}; select `K_int` by the pinned metric — **max median
+  certified-basin count B across calibration seeds, tie-break lower K_int** — then freeze
+  `K_int → census → B → kernel` BEFORE any training. One K_int for every arm (no arm gets a private
+  medium; arm-neutral — referee-confirmed). Census settle depth = 300 (pinned, §1).
+- Null seed streams (pinned): N-frozen-osc inits stream **424248**; N-frozen-mat Dirichlet rows stream
+  424246 (§4); census inits 424247; K2 init 424245; W_rand 424243; W_struct mask 424244; kernel
+  successor sets 424242.
 - Inner fold selects on TRAINING sequences; outer fold scores HELD-OUT sequences never seen by any
   selection step. 2-fold cross-fit (binding reservoir precedent, `nested_cv_lift`). **No arm is pinned
   at an imported constant; no arm tunes on the score it is graded on.**
 - Seeds: 101, 102, 103. Calibration/feasibility seeds: 900, 901, 902 (never graded). Leave-one-out
   verdict stability reported as in binding.
 
-## §6 GATES (all mandatory; any failure ⇒ VOID, not FAIL)
+## §6 GATES (all mandatory; G0–G3 + G5 failure ⇒ VOID, not FAIL; G4 emits its own reported token)
 
 - **G1a — driven-process learnability (v2, non-triviality-proof per referee F1):** on the §1b driven
   stream, BOTH: (i) realized transition rate `P(b_{t+1} ≠ b_t) ∈ [0.3, 0.95]` (the identity-map
@@ -215,9 +256,12 @@ mechanism decomposition (scoped sub-tokens, both-way).
   (re-referee M3), and cos < 0.9 is required. NOTE (frozen understanding):
   `cos(EP-credit, BPTT-through-N2's-own-settle) ≈ 1 is EXPECTED and CORRECT` — EP is the exact
   gradient of N2's own energy; that identity is NOT the trap and is not gated.
-- **G0 — learner certification (v2.2, new):** per-block FD-vs-EP gradchecks at training depth (§2
-  thresholds: mouth ≥ 0.999, ear ≥ 0.85, K2 ≥ 0.85 sign-stable) + the K2 symmetry assertion. Any
-  failure ⇒ VOID(instrument) before any arm is scored.
+- **G0 — learner certification (v2.2, new; sign convention pinned v2.3 per round-3 M2):** per-block
+  FD-vs-EP gradchecks at training depth — mouth ≥ 0.999; ear and K2: **|cos| ≥ 0.85 with STABLE sign
+  across probes; a stably NEGATIVE cosine is handled by the house `EAR_GRAD_SIGN` precedent
+  (`ear_mouth_training.py:385-398`): a disclosed sign-calibration constant, applied once and recorded
+  in the results JSON — never a silent flip** — plus the K2 symmetry assertion. Any failure ⇒
+  VOID(instrument) before any arm is scored.
 - **G4 — chaos/criticality sweep (the untested door):** at each g0, N1's two-trajectory FTLE proxy +
   marginality certificate (`active_exploration_routing.py:642-654` machinery). Report the (steering,
   chaos, criticality) triple per g0 — the LM-25/WORLD_I dichotomy on a structured drive. No window →
@@ -263,9 +307,11 @@ gates), never for arm-vs-arm tokens. NEVER retrieval accuracy (the metric-shape 
   decisive branches here are `MATRIX-WINS` vs `OSCILLATOR-DECORATIVE`; the axes on which N2 could earn
   (scale, noise-robustness, generalization) are the §9 deferred follow-ups.
 - **T4 the door:** `WINDOW-EXISTS(g0 range)` / `NO-WINDOW` from G4, independent of T1.
-- **VOID conditions:** G1a fail → `VEHICLE-INFEASIBLE-PREDICTION`; G1b fail →
-  `VEHICLE-INFEASIBLE-STEERING`; G1c double-fail → `VOID(wire)`; G2/G3/G5 fail → `VOID(instrument)`.
-  A VOID fires a FRESH-vehicle follow-up, never a re-run of this config sold as a verdict.
+- **VOID conditions (v2.3 list):** census fails everywhere → `VEHICLE-INFEASIBLE-MULTISTABILITY`;
+  train OTHER-rate > 0.15 → `VOID(census-inadequate)`; G0 fail → `VOID(instrument)`; G1a fail →
+  `VEHICLE-INFEASIBLE-PREDICTION`; G1b fail → `VEHICLE-INFEASIBLE-STEERING`; G1c double-fail →
+  `VOID(wire)`; G2/G3/G5 fail → `VOID(instrument)`. A VOID fires a FRESH-vehicle follow-up, never a
+  re-run of this config sold as a verdict.
 
 ## §9 WHAT THIS DOES NOT TEST (scope, stated now — incl. referee M4)
 
@@ -339,3 +385,24 @@ folded IN PLACE above (this section is the changelog; the v2.1 text is in git at
    single-arm-vs-fixed-reference reporting.
 
 Re-freeze at the v2.2 gate-commit; the rig's `--run` gate must reference the v2.2 commit or later.
+
+## §12b v2.3 AMENDMENT RECORD (2026-07-11 — trigger: round-3 referee FATAL on the v2.2 census)
+
+Round-3 referee (same opus referee, adjudicating the v2.2 amendment) confirmed all four v2.2 premises
+on disk, verified the K2 rule's sign/form against the FiniteTempEP convention, passed the Q2
+matched-objective and both ruler restatements — and returned **FATAL on the basin vehicle**: the v2.2
+census was degenerate both ways (clamped: `gen_G1` anchored cores are unique ⇒ the ≥4-CSP prefilter
+passes ZERO instances; unclamped: the difference-only energy has exact global U(1) symmetry ⇒ the
+"basins" were decode-slices of one energy-flat gauge orbit, and an asymmetric drive can slide between
+labels by pure net torque with no separatrix crossed — Q1/G1b/G1c/G2 all contaminated by the zero-mode
+artifact channel). Folds in v2.3: §1 census redesigned (permanent hard-clamped reference band `E`
+breaks U(1) for the whole rig; CSP prefilter dropped — the dynamical census alone defines B over
+frustrated/defect minima; barrier-separation ridge probe `ε_barrier` added to certification;
+`VEHICLE-INFEASIBLE-MULTISTABILITY` named). S1 → open-set OTHER-class handling (B+1 classes, gated
+OTHER-rate ≤ 0.15, nearest-certified test ear, actuation restricted to certified). S2 → census↔K_int
+bootstrap order + pinned selection metric (max median B, tie-break lower K_int) + census depth 300.
+M1 → K2 estimator pinned CENTERED (±β)/(2β). M2 → G0 sign gate = |cos| ≥ 0.85 stable-sign with the
+disclosed EAR_GRAD_SIGN calibration precedent. M3 → five cross-reference repairs (§0 Q2 wording, §4
+per-arm-null footer + generic T2 transforms, §5 null budget enumeration + N-frozen-osc stream 424248,
+§8 VOID list incl. G0 + census tokens, §6 header G4 scope). Re-freeze at the v2.3 gate-commit; the
+rig's `--run` gate must reference the v2.3 commit or later.
