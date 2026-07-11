@@ -15,8 +15,8 @@
     "Proof packets link to exact LT claims without smuggling values or empirical premises"
   ],
   "prerequisites": [],
-  "roles": {"orchestrator": "michael", "author": "", "referee": "", "builder": "", "built_rig_referee": "", "executor": "foundation-ci", "adjudicator": "foundation-ci-audit", "integrator": "codex-sol"},
-  "write_scope": ["Foundation/Rung0_Substrate", "Foundation/Meta.lean", "Foundation.lean", "generated/registry.yaml", "program/claims", "program/packets/FND-LEAN-MIND-BRIDGES.json"],
+  "roles": {"orchestrator": "michael", "author": "codex-runtime-author", "referee": "fresh-runtime-referee", "builder": "codex-runtime-builder", "built_rig_referee": "fresh-runtime-built-referee", "executor": "foundation-ci", "adjudicator": "foundation-ci-audit", "integrator": "codex-sol"},
+  "write_scope": ["Foundation/Rung0_Substrate", "Foundation/Meta.lean", "Foundation.lean", "docs/EP_RUNTIME_BRIDGE_*", "generated/registry.yaml", "program/claims", "program/packets/FND-LEAN-MIND-BRIDGES.json"],
   "artifacts": [
     {"kind": "queue", "path": "docs/LEAN_QUEUE_2026-07-08.md", "status": "present"},
     {"kind": "engine-spec", "path": "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md", "status": "present"}
