@@ -1,59 +1,148 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "foundation.n2-strict-minimum/v1",
-  "title": "N2 strict-minimum witness bundle v1 (synthetic self-test only)",
+  "title": "Exact N2 strict-minimum synthetic self-test v1",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "scope", "instance", "roots", "checkpoint"],
   "properties": {
     "schema": {"const": "foundation.n2-strict-minimum/v1"},
     "scope": {"const": "synthetic-checker-self-test"},
+    "instance": {"$ref": "#/$defs/instance"},
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {"$ref": "#/$defs/root"}
+    },
+    "checkpoint": {"$ref": "#/$defs/checkpoint"}
+  },
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lo", "hi"],
+      "properties": {
+        "lo": {"$ref": "#/$defs/decimal"},
+        "hi": {"$ref": "#/$defs/decimal"}
+      }
+    },
     "instance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["model", "config_sha256", "energy_sha256", "analytic_constraints_sha256", "dimension", "free_dimension", "anchor_coordinates", "rng"],
+      "required": [
+        "model",
+        "config_sha256",
+        "energy_sha256",
+        "analytic_constraints_sha256",
+        "dimension",
+        "free_dimension",
+        "anchor_coordinates"
+      ],
       "properties": {
         "model": {"const": "synthetic-quadratic-self-test"},
         "config_sha256": {"$ref": "#/$defs/sha256"},
         "energy_sha256": {"$ref": "#/$defs/sha256"},
         "analytic_constraints_sha256": {"$ref": "#/$defs/sha256"},
-        "dimension": {"type": "integer", "minimum": 1},
-        "free_dimension": {"type": "integer", "minimum": 1},
-        "anchor_coordinates": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}},
-        "rng": {"$ref": "#/$defs/rng"}
+        "dimension": {"const": 3},
+        "free_dimension": {"const": 2},
+        "anchor_coordinates": {"const": [0]}
       }
     },
-    "roots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/root"}},
-    "checkpoint": {"$ref": "#/$defs/checkpoint"}
-  },
-  "$defs": {
-    "decimal": {"type": "string", "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"},
-    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "rng": {
+    "root_box": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["algorithm", "seed_material", "seed_hex", "python_hash_used"],
+      "required": ["lo", "hi", "root_box_sha256"],
       "properties": {
-        "algorithm": {"const": "sha256-v1"},
-        "seed_material": {"type": "string", "minLength": 1},
-        "seed_hex": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
-        "python_hash_used": {"const": false}
+        "lo": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/decimal"}
+        },
+        "hi": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/decimal"}
+        },
+        "root_box_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "root_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "gradient_intervals", "claimed_uniqueness_lower"],
+      "properties": {
+        "method": {"const": "exact-linear-box-v1"},
+        "gradient_intervals": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/interval"}
+        },
+        "claimed_uniqueness_lower": {"$ref": "#/$defs/decimal"}
+      }
+    },
+    "curvature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "claimed_eigen_lower_bound"],
+      "properties": {
+        "method": {"const": "exact-frozen-gershgorin-v1"},
+        "claimed_eigen_lower_bound": {"$ref": "#/$defs/decimal"}
+      }
+    },
+    "decoder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "label",
+        "nearest_distance_upper",
+        "second_distance_lower",
+        "certified_margin",
+        "minimum_margin"
+      ],
+      "properties": {
+        "method": {"const": "exact-frozen-codebook-v1"},
+        "label": {"const": "SYNTHETIC-A"},
+        "nearest_distance_upper": {"$ref": "#/$defs/decimal"},
+        "second_distance_lower": {"$ref": "#/$defs/decimal"},
+        "certified_margin": {"$ref": "#/$defs/decimal"},
+        "minimum_margin": {"$ref": "#/$defs/decimal"}
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "radius", "hessian_lower_bound", "claimed_barrier_lower"],
+      "properties": {
+        "method": {"const": "global-quadratic-ball-v1"},
+        "radius": {"$ref": "#/$defs/decimal"},
+        "hessian_lower_bound": {"$ref": "#/$defs/decimal"},
+        "claimed_barrier_lower": {"$ref": "#/$defs/decimal"}
       }
     },
     "root": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["root_id", "root_box", "convergence", "root_validation", "hessian", "symmetry", "decoder", "isolation", "discovery_rng"],
+      "required": ["root_id", "root_box", "root_validation", "curvature", "decoder", "isolation"],
       "properties": {
-        "root_id": {"type": "string", "minLength": 1},
-        "root_box": {"type": "object"},
-        "convergence": {"type": "object"},
-        "root_validation": {"type": "object"},
-        "hessian": {"type": "object"},
-        "symmetry": {"type": "object"},
-        "decoder": {"type": "object"},
-        "isolation": {"type": "object"},
-        "discovery_rng": {"$ref": "#/$defs/rng"}
+        "root_id": {"const": "root-000"},
+        "root_box": {"$ref": "#/$defs/root_box"},
+        "root_validation": {"$ref": "#/$defs/root_validation"},
+        "curvature": {"$ref": "#/$defs/curvature"},
+        "decoder": {"$ref": "#/$defs/decoder"},
+        "isolation": {"$ref": "#/$defs/isolation"}
       }
     },
     "checkpoint": {
@@ -62,9 +151,9 @@
       "required": ["schema", "sequence", "stage", "previous_sha256", "payload_sha256"],
       "properties": {
         "schema": {"const": "foundation.n2-strict-minimum-checkpoint/v1"},
-        "sequence": {"type": "integer", "minimum": 1},
+        "sequence": {"const": 1},
         "stage": {"const": "root-certified"},
-        "previous_sha256": {"$ref": "#/$defs/sha256"},
+        "previous_sha256": {"const": "183f74fe091aa9272e87b54cfc539a2ed85d5e91ce2043ecb08c7cb69c0b8b27"},
         "payload_sha256": {"$ref": "#/$defs/sha256"}
       }
     }

@@ -2,5 +2,5 @@
   "schema": "foundation.n2-strict-minimum-mutation/v1",
   "name": "certificate names an unevaluated model payload",
   "operations": [{"op": "set", "path": "/instance/config_sha256", "value": "0000000000000000000000000000000000000000000000000000000000000000"}],
-  "expect_error": "does not identify the executable v1 synthetic model"
+  "expect_error": "does not identify the executable frozen model"
 }

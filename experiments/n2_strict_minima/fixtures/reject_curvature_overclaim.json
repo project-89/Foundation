@@ -1,0 +1,9 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "curvature lower bound rounded above exact Gershgorin margin",
+  "operations": [
+    {"op": "set", "path": "/roots/0/root_validation/claimed_uniqueness_lower", "value": "1.700001"},
+    {"op": "set", "path": "/roots/0/curvature/claimed_eigen_lower_bound", "value": "1.700001"}
+  ],
+  "expect_error": "no greater than the exact frozen-model lower bound"
+}

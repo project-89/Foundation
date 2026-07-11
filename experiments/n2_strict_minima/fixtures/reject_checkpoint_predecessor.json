@@ -1,0 +1,6 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "arbitrary syntactically valid predecessor hash",
+  "operations": [{"op": "set", "path": "/checkpoint/previous_sha256", "value": "0000000000000000000000000000000000000000000000000000000000000000"}],
+  "expect_error": "must link to frozen genesis predecessor"
+}

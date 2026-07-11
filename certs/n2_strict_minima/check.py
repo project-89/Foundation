@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Fail-closed checker for N2 strict-minimum witness bundles (schema v1).
+"""Exact checker for the N2 strict-minimum synthetic instrument (schema v1).
 
-Version 1 deliberately accepts only the synthetic checker self-test scope.  It
-checks the algebra and integrity of interval-root, curvature, symmetry,
-decoder, isolation, checkpoint, and deterministic-RNG witnesses.  It does not
-evaluate the full N1 trigonometric energy; therefore a full C9 continuation is
-rejected until a later schema version contains a reviewed model evaluator.
+Schema v1 is intentionally narrow.  It executes one frozen rational quadratic
+self-test and three frozen rational countermodels.  Every proof-relevant number
+is a ``fractions.Fraction``; no binary float, Decimal context, square root, or
+rounded transcendental comparison is used.
 
-The checker is Python-stdlib-only and treats unknown fields, JSON duplicate
-keys, binary floating-point JSON numbers, symlinks, and non-canonical witness
-relations as errors.
+The checker does *not* certify convergence traces, discovery RNG use, general
+automorphism enumeration, a full N1 energy, or C9 continuation.  Those fields
+are rejected rather than accepted as self-attestation.  A later reviewed schema
+must add an executable full-N1 interval evaluator before it can carry physics
+evidence.
 """
 
 from __future__ import annotations
@@ -19,36 +20,42 @@ import hashlib
 import json
 import re
 import sys
-from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 
 SCHEMA = "foundation.n2-strict-minimum/v1"
 CHECKPOINT_SCHEMA = "foundation.n2-strict-minimum-checkpoint/v1"
+COUNTERMODEL_SCHEMA = "foundation.n2-strict-minimum-countermodel/v1"
+GENESIS_CHECKPOINT_SHA256 = hashlib.sha256(
+    b"foundation.n2-strict-minimum-checkpoint/genesis/v1"
+).hexdigest()
 MAX_BYTES = 2_000_000
 DECIMAL_RE = re.compile(r"^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
-HEX32_RE = re.compile(r"^[0-9a-f]{32}$")
 
-# The only model executable in schema v1.  Keeping it tiny makes the checker a
-# real arithmetic certificate test rather than a parser demo.  Free coordinates
-# are (x,y), with H = x^2 + 0.1*x*y + 0.9*y^2 and exact Hessian below.
-SYNTHETIC_HESSIAN = (
-    (Decimal("2.00"), Decimal("0.10")),
-    (Decimal("0.10"), Decimal("1.80")),
-)
-SYNTHETIC_ROOT = (Decimal("0"), Decimal("0"))
+
+def q(value: str | int) -> Fraction:
+    """Internal exact rational constructor."""
+
+    return Fraction(value)
+
+
+# The only accepted positive instrument model.  In free coordinates (x,y),
+# H = x^2 + (1/10)xy + (9/10)y^2 = (1/2) z^T Hessian z.
+SYNTHETIC_HESSIAN = ((q(2), q("0.1")), (q("0.1"), q("1.8")))
+SYNTHETIC_ROOT = (q(0), q(0))
 SYNTHETIC_CODEBOOK = {
-    "SYNTHETIC-A": (Decimal("0"), Decimal("0")),
-    "SYNTHETIC-B": (Decimal("1"), Decimal("0")),
+    "SYNTHETIC-A": (q(0), q(0)),
+    "SYNTHETIC-B": (q(1), q(0)),
 }
 SYNTHETIC_CONFIG_SPEC = {
     "model": "synthetic-quadratic-self-test",
     "dimension": 3,
     "free_dimension": 2,
     "anchor_coordinates": [0],
-    "free_hessian": [["2.00", "0.10"], ["0.10", "1.80"]],
+    "free_hessian": [["2", "0.1"], ["0.1", "1.8"]],
     "decoder_codebook": {"SYNTHETIC-A": ["0", "0"], "SYNTHETIC-B": ["1", "0"]},
 }
 SYNTHETIC_ENERGY_SPEC = {
@@ -59,12 +66,38 @@ SYNTHETIC_ENERGY_SPEC = {
 SYNTHETIC_ANALYTIC_SPEC = {
     "root": ["0", "0"],
     "gradient": ["2*x + 0.1*y", "0.1*x + 1.8*y"],
-    "hessian": [["2.00", "0.10"], ["0.10", "1.80"]],
+    "hessian": [["2", "0.1"], ["0.1", "1.8"]],
+}
+
+
+COUNTERMODEL_SPECS: dict[str, dict[str, Any]] = {
+    "saddle-quadratic": {
+        "energy": "x^2 - 0.5*y^2",
+        "hessian": [["2", "0"], ["0", "-1"]],
+        "critical_point": ["0", "0"],
+        "witness_direction": ["0", "1"],
+    },
+    "unanchored-gauge": {
+        "energy": "0.5*(x-y)^2",
+        "hessian": [["1", "-1"], ["-1", "1"]],
+        "anchor_coordinates": [],
+        "critical_point": ["0", "0"],
+        "witness_direction": ["1", "1"],
+    },
+    "curved-low-path": {
+        "energy": "10*x^2 + y^2",
+        "hessian": [["20", "0"], ["0", "2"]],
+        "root": ["0", "0"],
+        "radius": "1",
+        "sampled_high_chord": [["0", "0"], ["1", "0"]],
+        "explicit_curved_path": [["0", "0"], ["0.05", "0.5"], ["0", "1"]],
+        "false_claimed_barrier_lower": "10",
+    },
 }
 
 
 class CertificateError(ValueError):
-    """A deterministic, user-facing certificate rejection."""
+    """A deterministic, user-facing rejection."""
 
 
 def reject(path: str, message: str) -> None:
@@ -111,29 +144,22 @@ def integer(value: Any, path: str, *, minimum: int | None = None) -> int:
     return value
 
 
-def boolean(value: Any, path: str) -> bool:
-    if not isinstance(value, bool):
-        reject(path, "must be a boolean")
-    return value
-
-
-def decimal(value: Any, path: str) -> Decimal:
+def rational(value: Any, path: str) -> Fraction:
     if not isinstance(value, str) or DECIMAL_RE.fullmatch(value) is None:
         reject(path, "must be a canonical decimal string (JSON floats are forbidden)")
-    try:
-        out = Decimal(value)
-    except InvalidOperation:
-        reject(path, "invalid decimal")
-    if not out.is_finite():
-        reject(path, "must be finite")
-    return out
+    return Fraction(value)
 
 
-def hex_digest(value: Any, path: str, *, short: bool = False) -> str:
+def fraction_text(value: Fraction) -> str:
+    if value.denominator == 1:
+        return str(value.numerator)
+    return f"{value.numerator}/{value.denominator}"
+
+
+def hex_digest(value: Any, path: str) -> str:
     value = text(value, path)
-    pattern = HEX32_RE if short else HEX64_RE
-    if pattern.fullmatch(value) is None:
-        reject(path, f"must be {32 if short else 64} lowercase hexadecimal characters")
+    if HEX64_RE.fullmatch(value) is None:
+        reject(path, "must be 64 lowercase hexadecimal characters")
     return value
 
 
@@ -155,15 +181,15 @@ def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 def load_json_strict(path: Path) -> dict[str, Any]:
     if path.is_symlink():
-        reject("$", "certificate path must not be a symlink")
+        reject("$", "input path must not be a symlink")
     if not path.is_file():
-        reject("$", "certificate path is not a regular file")
+        reject("$", "input path is not a regular file")
     if path.stat().st_size > MAX_BYTES:
-        reject("$", f"certificate exceeds {MAX_BYTES} bytes")
+        reject("$", f"input exceeds {MAX_BYTES} bytes")
     try:
         raw = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
-        reject("$", f"cannot read UTF-8 certificate: {exc}")
+        reject("$", f"cannot read UTF-8 input: {exc}")
     try:
         value = json.loads(raw, object_pairs_hook=_no_duplicate_keys)
     except CertificateError:
@@ -173,24 +199,80 @@ def load_json_strict(path: Path) -> dict[str, Any]:
     return mapping(value, "$")
 
 
-def verify_rng(value: Any, path: str) -> None:
-    obj = exact_fields(
-        value,
-        path,
-        {"algorithm", "seed_material", "seed_hex", "python_hash_used"},
+def _matrix(raw: Any, path: str, d: int) -> tuple[tuple[Fraction, ...], ...]:
+    rows = sequence(raw, path)
+    if len(rows) != d:
+        reject(path, f"must have {d} rows")
+    result: list[tuple[Fraction, ...]] = []
+    for i, raw_row in enumerate(rows):
+        row = sequence(raw_row, f"{path}[{i}]")
+        if len(row) != d:
+            reject(f"{path}[{i}]", f"must have {d} entries")
+        result.append(tuple(rational(v, f"{path}[{i}][{j}]") for j, v in enumerate(row)))
+    return tuple(result)
+
+
+def _vector(raw: Any, path: str, d: int) -> tuple[Fraction, ...]:
+    values = sequence(raw, path)
+    if len(values) != d:
+        reject(path, f"must have {d} entries")
+    return tuple(rational(v, f"{path}[{i}]") for i, v in enumerate(values))
+
+
+def _mat_vec(
+    matrix: tuple[tuple[Fraction, ...], ...], vector: tuple[Fraction, ...]
+) -> tuple[Fraction, ...]:
+    return tuple(sum((a * x for a, x in zip(row, vector)), q(0)) for row in matrix)
+
+
+def _quadratic(
+    matrix: tuple[tuple[Fraction, ...], ...], vector: tuple[Fraction, ...]
+) -> Fraction:
+    return sum((x * y for x, y in zip(vector, _mat_vec(matrix, vector))), q(0))
+
+
+def _energy(
+    matrix: tuple[tuple[Fraction, ...], ...], vector: tuple[Fraction, ...]
+) -> Fraction:
+    return _quadratic(matrix, vector) / 2
+
+
+def _norm_sq(vector: tuple[Fraction, ...]) -> Fraction:
+    return sum((x * x for x in vector), q(0))
+
+
+def _det2(matrix: tuple[tuple[Fraction, ...], ...]) -> Fraction:
+    return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
+
+
+def _gershgorin_lower(matrix: tuple[tuple[Fraction, ...], ...]) -> Fraction:
+    d = len(matrix)
+    return min(
+        matrix[i][i]
+        - sum((abs(matrix[i][j]) for j in range(d) if j != i), q(0))
+        for i in range(d)
     )
-    if obj["algorithm"] != "sha256-v1":
-        reject(f"{path}.algorithm", "must be deterministic sha256-v1; salted/hash RNG is forbidden")
-    material = text(obj["seed_material"], f"{path}.seed_material")
-    seed = hex_digest(obj["seed_hex"], f"{path}.seed_hex", short=True)
-    expected = hashlib.sha256(material.encode("utf-8")).hexdigest()[:32]
-    if seed != expected:
-        reject(f"{path}.seed_hex", f"does not equal SHA-256(seed_material)[:32]; expected {expected}")
-    if boolean(obj["python_hash_used"], f"{path}.python_hash_used"):
-        reject(f"{path}.python_hash_used", "Python hash() is salted and forbidden")
 
 
-def verify_instance(value: Any) -> tuple[dict[str, Any], int]:
+def _verify_frozen_model_invariants() -> Fraction:
+    if SYNTHETIC_HESSIAN[0][1] != SYNTHETIC_HESSIAN[1][0]:
+        raise RuntimeError("frozen synthetic Hessian is not symmetric")
+    if SYNTHETIC_HESSIAN[0][0] <= 0 or _det2(SYNTHETIC_HESSIAN) <= 0:
+        raise RuntimeError("frozen synthetic Hessian is not positive definite")
+    # In two dimensions the only nonidentity coordinate permutation is swap.
+    # Unequal diagonal entries prove that swap is not an automorphism.
+    if SYNTHETIC_HESSIAN[0][0] == SYNTHETIC_HESSIAN[1][1]:
+        raise RuntimeError("frozen synthetic model unexpectedly has swap symmetry")
+    lower = _gershgorin_lower(SYNTHETIC_HESSIAN)
+    if lower <= 0:
+        raise RuntimeError("frozen synthetic Gershgorin lower bound is not positive")
+    return lower
+
+
+SYNTHETIC_GLOBAL_CURVATURE_LOWER = _verify_frozen_model_invariants()
+
+
+def verify_instance(value: Any) -> dict[str, Any]:
     path = "$.instance"
     obj = exact_fields(
         value,
@@ -203,115 +285,57 @@ def verify_instance(value: Any) -> tuple[dict[str, Any], int]:
             "dimension",
             "free_dimension",
             "anchor_coordinates",
-            "rng",
         },
     )
-    if obj["model"] != "synthetic-quadratic-self-test":
-        reject(
-            f"{path}.model",
-            "schema v1 has no reviewed full-N1 evaluator and accepts only the synthetic self-test",
-        )
-    supplied_hashes = {
-        "config_sha256": hex_digest(obj["config_sha256"], f"{path}.config_sha256"),
-        "energy_sha256": hex_digest(obj["energy_sha256"], f"{path}.energy_sha256"),
-        "analytic_constraints_sha256": hex_digest(
-            obj["analytic_constraints_sha256"], f"{path}.analytic_constraints_sha256"
-        ),
-    }
+    if obj["model"] != SYNTHETIC_CONFIG_SPEC["model"]:
+        reject(f"{path}.model", "schema v1 accepts only its executable frozen self-test")
     expected_hashes = {
         "config_sha256": canonical_sha256(SYNTHETIC_CONFIG_SPEC),
         "energy_sha256": canonical_sha256(SYNTHETIC_ENERGY_SPEC),
         "analytic_constraints_sha256": canonical_sha256(SYNTHETIC_ANALYTIC_SPEC),
     }
-    for key, supplied in supplied_hashes.items():
-        if supplied != expected_hashes[key]:
+    for key, expected in expected_hashes.items():
+        supplied = hex_digest(obj[key], f"{path}.{key}")
+        if supplied != expected:
             reject(
                 f"{path}.{key}",
-                "does not identify the executable v1 synthetic model; "
-                f"expected {expected_hashes[key]}",
+                f"does not identify the executable frozen model; expected {expected}",
             )
     dimension = integer(obj["dimension"], f"{path}.dimension", minimum=1)
     free_dimension = integer(obj["free_dimension"], f"{path}.free_dimension", minimum=1)
-    if free_dimension >= dimension:
-        reject(f"{path}.free_dimension", "must be smaller than dimension because an anchor is required")
     anchors = sequence(obj["anchor_coordinates"], f"{path}.anchor_coordinates")
-    if not anchors:
-        reject(f"{path}.anchor_coordinates", "must contain at least one clamped coordinate")
-    checked = [integer(v, f"{path}.anchor_coordinates[{i}]", minimum=0) for i, v in enumerate(anchors)]
-    if checked != sorted(set(checked)) or checked[-1] >= dimension:
-        reject(f"{path}.anchor_coordinates", "must be sorted, unique, and inside the instance dimension")
-    if dimension - len(checked) != free_dimension:
-        reject(f"{path}.free_dimension", "must equal dimension minus the number of anchors")
-    verify_rng(obj["rng"], f"{path}.rng")
-    return obj, free_dimension
+    if dimension != 3 or free_dimension != 2 or anchors != [0]:
+        reject(path, "dimension/free_dimension/anchor_coordinates must equal frozen [3,2,[0]]")
+    return obj
 
 
 def verify_root_box(
-    value: Any, path: str, d: int
-) -> tuple[str, list[Decimal], list[Decimal]]:
+    value: Any, path: str
+) -> tuple[str, list[Fraction], list[Fraction]]:
     obj = exact_fields(value, path, {"lo", "hi", "root_box_sha256"})
     lo_raw = sequence(obj["lo"], f"{path}.lo")
     hi_raw = sequence(obj["hi"], f"{path}.hi")
-    if len(lo_raw) != d or len(hi_raw) != d:
-        reject(path, f"lo and hi must each have free_dimension={d} entries")
-    lo = [decimal(v, f"{path}.lo[{i}]") for i, v in enumerate(lo_raw)]
-    hi = [decimal(v, f"{path}.hi[{i}]") for i, v in enumerate(hi_raw)]
+    if len(lo_raw) != 2 or len(hi_raw) != 2:
+        reject(path, "lo and hi must each have two free-coordinate entries")
+    lo = [rational(v, f"{path}.lo[{i}]") for i, v in enumerate(lo_raw)]
+    hi = [rational(v, f"{path}.hi[{i}]") for i, v in enumerate(hi_raw)]
     for i, (lower, upper) in enumerate(zip(lo, hi)):
-        if not lower < upper:
+        if lower >= upper:
             reject(path, f"coordinate {i} has a non-positive interval width")
         if not lower <= SYNTHETIC_ROOT[i] <= upper:
-            reject(path, f"coordinate {i} does not contain the executable model's exact root")
+            reject(path, f"coordinate {i} does not contain the exact analytic root")
     supplied = hex_digest(obj["root_box_sha256"], f"{path}.root_box_sha256")
     expected = canonical_sha256({"lo": lo_raw, "hi": hi_raw})
     if supplied != expected:
-        reject(f"{path}.root_box_sha256", f"root box content hash mismatch; expected {expected}")
+        reject(f"{path}.root_box_sha256", f"root-box content hash mismatch; expected {expected}")
     return supplied, lo, hi
 
 
-def verify_convergence(value: Any, path: str) -> None:
-    obj = exact_fields(
-        value,
-        path,
-        {
-            "status",
-            "termination_reason",
-            "iterations",
-            "max_iterations",
-            "gradient_tolerance",
-            "step_tolerance",
-            "energy_change_tolerance",
-            "final_gradient_norm",
-            "final_step_norm",
-            "final_energy_change",
-            "trace_samples",
-            "trace_sha256",
-        },
-    )
-    if obj["status"] != "converged" or obj["termination_reason"] != "tolerance":
-        reject(path, "unconverged/max-iteration endpoints are unresolved, never minima")
-    iterations = integer(obj["iterations"], f"{path}.iterations", minimum=1)
-    maximum = integer(obj["max_iterations"], f"{path}.max_iterations", minimum=1)
-    if iterations > maximum:
-        reject(f"{path}.iterations", "exceeds max_iterations")
-    checks = (
-        ("final_gradient_norm", "gradient_tolerance"),
-        ("final_step_norm", "step_tolerance"),
-        ("final_energy_change", "energy_change_tolerance"),
-    )
-    for actual_key, tolerance_key in checks:
-        actual = decimal(obj[actual_key], f"{path}.{actual_key}")
-        tolerance = decimal(obj[tolerance_key], f"{path}.{tolerance_key}")
-        if actual < 0 or tolerance <= 0 or actual > tolerance:
-            reject(f"{path}.{actual_key}", f"must be nonnegative and <= {tolerance_key}")
-    integer(obj["trace_samples"], f"{path}.trace_samples", minimum=2)
-    hex_digest(obj["trace_sha256"], f"{path}.trace_sha256")
-
-
 def _linear_interval(
-    coefficients: tuple[Decimal, ...], lo: list[Decimal], hi: list[Decimal]
-) -> tuple[Decimal, Decimal]:
-    lower = Decimal(0)
-    upper = Decimal(0)
+    coefficients: tuple[Fraction, ...], lo: list[Fraction], hi: list[Fraction]
+) -> tuple[Fraction, Fraction]:
+    lower = q(0)
+    upper = q(0)
     for coefficient, xlo, xhi in zip(coefficients, lo, hi):
         endpoints = (coefficient * xlo, coefficient * xhi)
         lower += min(endpoints)
@@ -320,141 +344,91 @@ def _linear_interval(
 
 
 def verify_root_validation(
-    value: Any, path: str, d: int, box_lo: list[Decimal], box_hi: list[Decimal]
-) -> None:
+    value: Any, path: str, box_lo: list[Fraction], box_hi: list[Fraction]
+) -> Fraction:
     obj = exact_fields(
         value,
         path,
-        {"method", "wrapped_coordinates", "gradient_intervals", "uniqueness_margin"},
+        {"method", "gradient_intervals", "claimed_uniqueness_lower"},
     )
-    if obj["method"] != "interval-newton-v1":
-        reject(f"{path}.method", "must be interval-newton-v1")
-    if not boolean(obj["wrapped_coordinates"], f"{path}.wrapped_coordinates"):
-        reject(f"{path}.wrapped_coordinates", "torus coordinates must be explicitly wrapped")
+    if obj["method"] != "exact-linear-box-v1":
+        reject(f"{path}.method", "must be exact-linear-box-v1")
     intervals = sequence(obj["gradient_intervals"], f"{path}.gradient_intervals")
-    if len(intervals) != d:
-        reject(f"{path}.gradient_intervals", f"must have free_dimension={d} entries")
+    if len(intervals) != 2:
+        reject(f"{path}.gradient_intervals", "must have two entries")
     for i, raw in enumerate(intervals):
         ipath = f"{path}.gradient_intervals[{i}]"
         interval = exact_fields(raw, ipath, {"lo", "hi"})
-        lo = decimal(interval["lo"], f"{ipath}.lo")
-        hi = decimal(interval["hi"], f"{ipath}.hi")
-        if not (lo <= 0 <= hi):
-            reject(ipath, "must enclose zero")
-        actual_lo, actual_hi = _linear_interval(SYNTHETIC_HESSIAN[i], box_lo, box_hi)
-        if lo > actual_lo or hi < actual_hi:
+        declared_lo = rational(interval["lo"], f"{ipath}.lo")
+        declared_hi = rational(interval["hi"], f"{ipath}.hi")
+        actual_lo, actual_hi = _linear_interval(
+            SYNTHETIC_HESSIAN[i], box_lo, box_hi
+        )
+        if declared_lo > actual_lo or declared_hi < actual_hi:
             reject(
                 ipath,
-                f"does not enclose the executable synthetic gradient interval [{actual_lo},{actual_hi}]",
+                "directed enclosure fails: declared interval "
+                f"[{fraction_text(declared_lo)},{fraction_text(declared_hi)}] "
+                "does not contain exact interval "
+                f"[{fraction_text(actual_lo)},{fraction_text(actual_hi)}]",
             )
-    uniqueness = decimal(obj["uniqueness_margin"], f"{path}.uniqueness_margin")
-    exact_gershgorin = min(
-        SYNTHETIC_HESSIAN[i][i]
-        - sum((abs(SYNTHETIC_HESSIAN[i][j]) for j in range(d) if j != i), Decimal(0))
-        for i in range(d)
+        if not declared_lo <= 0 <= declared_hi:
+            reject(ipath, "must enclose zero")
+    uniqueness = rational(
+        obj["claimed_uniqueness_lower"], f"{path}.claimed_uniqueness_lower"
     )
-    if uniqueness <= 0 or uniqueness > exact_gershgorin:
-        reject(f"{path}.uniqueness_margin", "must be positive")
+    if uniqueness <= 0 or uniqueness > SYNTHETIC_GLOBAL_CURVATURE_LOWER:
+        reject(
+            f"{path}.claimed_uniqueness_lower",
+            "must be positive and no greater than the exact frozen-model lower bound "
+            f"{fraction_text(SYNTHETIC_GLOBAL_CURVATURE_LOWER)}",
+        )
+    # The exact gradient is Hessian*z and det(Hessian)>0, so z=0 is the unique
+    # root globally.  No convergence trace is involved.
+    return uniqueness
 
 
-def verify_hessian(value: Any, path: str, d: int) -> Decimal:
-    obj = exact_fields(
-        value,
-        path,
-        {"method", "diagonal_lower", "offdiag_abs_upper", "eigen_lower_bound"},
+def verify_curvature(value: Any, path: str) -> Fraction:
+    obj = exact_fields(value, path, {"method", "claimed_eigen_lower_bound"})
+    if obj["method"] != "exact-frozen-gershgorin-v1":
+        reject(f"{path}.method", "must be exact-frozen-gershgorin-v1")
+    lower = rational(
+        obj["claimed_eigen_lower_bound"], f"{path}.claimed_eigen_lower_bound"
     )
-    if obj["method"] != "interval-gershgorin-v1":
-        reject(f"{path}.method", "must be interval-gershgorin-v1")
-    diag_raw = sequence(obj["diagonal_lower"], f"{path}.diagonal_lower")
-    off_raw = sequence(obj["offdiag_abs_upper"], f"{path}.offdiag_abs_upper")
-    if len(diag_raw) != d or len(off_raw) != d:
-        reject(path, f"Hessian witness must have dimension {d}")
-    diag = [decimal(v, f"{path}.diagonal_lower[{i}]") for i, v in enumerate(diag_raw)]
-    off: list[list[Decimal]] = []
-    for i, row_raw in enumerate(off_raw):
-        row_values = sequence(row_raw, f"{path}.offdiag_abs_upper[{i}]")
-        if len(row_values) != d:
-            reject(f"{path}.offdiag_abs_upper[{i}]", f"must have {d} entries")
-        row = [decimal(v, f"{path}.offdiag_abs_upper[{i}][{j}]") for j, v in enumerate(row_values)]
-        if any(v < 0 for v in row):
-            reject(f"{path}.offdiag_abs_upper[{i}]", "absolute upper bounds must be nonnegative")
-        if row[i] != 0:
-            reject(f"{path}.offdiag_abs_upper[{i}][{i}]", "diagonal entry must be zero")
-        off.append(row)
-    for i in range(d):
-        for j in range(d):
-            if off[i][j] != off[j][i]:
-                reject(path, "off-diagonal absolute-bound matrix must be symmetric")
-            if i != j and off[i][j] < abs(SYNTHETIC_HESSIAN[i][j]):
-                reject(path, f"off-diagonal bound [{i},{j}] misses the executable synthetic Hessian")
-        if diag[i] > SYNTHETIC_HESSIAN[i][i]:
-            reject(path, f"diagonal lower bound {i} exceeds the executable synthetic Hessian")
-    lower = decimal(obj["eigen_lower_bound"], f"{path}.eigen_lower_bound")
-    if lower <= 0:
-        reject(f"{path}.eigen_lower_bound", "saddle/non-positive curvature is forbidden")
-    for i in range(d):
-        margin = diag[i] - sum(off[i], Decimal(0))
-        if margin < lower:
-            reject(path, f"row {i} Gershgorin margin {margin} is below eigen_lower_bound {lower}")
+    if lower <= 0 or lower > SYNTHETIC_GLOBAL_CURVATURE_LOWER:
+        reject(
+            f"{path}.claimed_eigen_lower_bound",
+            "must be positive and no greater than exact Gershgorin lower bound "
+            f"{fraction_text(SYNTHETIC_GLOBAL_CURVATURE_LOWER)}",
+        )
     return lower
 
 
-def verify_symmetry(value: Any, path: str, d: int, root_box_sha256: str) -> str:
-    obj = exact_fields(
-        value,
-        path,
-        {
-            "method",
-            "gauge_anchor_present",
-            "free_incidence_rank",
-            "representative_sha256",
-            "orbit_member_sha256",
-        },
-    )
-    if obj["method"] != "enumerated-automorphisms-v1":
-        reject(f"{path}.method", "must be enumerated-automorphisms-v1")
-    if not boolean(obj["gauge_anchor_present"], f"{path}.gauge_anchor_present"):
-        reject(f"{path}.gauge_anchor_present", "unremoved global gauge orbit")
-    rank = integer(obj["free_incidence_rank"], f"{path}.free_incidence_rank", minimum=0)
-    if rank != d:
-        reject(f"{path}.free_incidence_rank", "gauge/flat direction: rank must equal free_dimension")
-    representative = hex_digest(obj["representative_sha256"], f"{path}.representative_sha256")
-    members_raw = sequence(obj["orbit_member_sha256"], f"{path}.orbit_member_sha256")
-    members = [hex_digest(v, f"{path}.orbit_member_sha256[{i}]") for i, v in enumerate(members_raw)]
-    if not members or members != sorted(set(members)):
-        reject(f"{path}.orbit_member_sha256", "must be nonempty, sorted, and unique")
-    if representative != members[0]:
-        reject(f"{path}.representative_sha256", "must be the lexicographically least orbit member")
-    if members != [root_box_sha256]:
-        reject(path, "the asymmetric synthetic model has the identity orbit only, represented by the root-box hash")
-    return representative
-
-
-def _distance_lower_to_box(
-    point: tuple[Decimal, ...], lo: list[Decimal], hi: list[Decimal]
-) -> Decimal:
-    squared = Decimal(0)
+def _distance_lower_sq_to_box(
+    point: tuple[Fraction, ...], lo: list[Fraction], hi: list[Fraction]
+) -> Fraction:
+    squared = q(0)
     for target, lower, upper in zip(point, lo, hi):
         if lower <= target <= upper:
-            distance = Decimal(0)
+            distance = q(0)
         else:
             distance = min(abs(target - lower), abs(target - upper))
         squared += distance * distance
-    return squared.sqrt()
+    return squared
 
 
-def _distance_upper_to_box(
-    point: tuple[Decimal, ...], lo: list[Decimal], hi: list[Decimal]
-) -> Decimal:
-    squared = Decimal(0)
+def _distance_upper_sq_to_box(
+    point: tuple[Fraction, ...], lo: list[Fraction], hi: list[Fraction]
+) -> Fraction:
+    squared = q(0)
     for target, lower, upper in zip(point, lo, hi):
         distance = max(abs(target - lower), abs(target - upper))
         squared += distance * distance
-    return squared.sqrt()
+    return squared
 
 
 def verify_decoder(
-    value: Any, path: str, box_lo: list[Decimal], box_hi: list[Decimal]
+    value: Any, path: str, box_lo: list[Fraction], box_hi: list[Fraction]
 ) -> str:
     obj = exact_fields(
         value,
@@ -468,91 +442,112 @@ def verify_decoder(
             "minimum_margin",
         },
     )
-    if obj["method"] != "interval-nearest-v1":
-        reject(f"{path}.method", "must be interval-nearest-v1")
+    if obj["method"] != "exact-frozen-codebook-v1":
+        reject(f"{path}.method", "must be exact-frozen-codebook-v1")
     label = text(obj["label"], f"{path}.label")
-    nearest = decimal(obj["nearest_distance_upper"], f"{path}.nearest_distance_upper")
-    second = decimal(obj["second_distance_lower"], f"{path}.second_distance_lower")
-    margin = decimal(obj["certified_margin"], f"{path}.certified_margin")
-    minimum = decimal(obj["minimum_margin"], f"{path}.minimum_margin")
-    if nearest < 0 or minimum <= 0 or margin != second - nearest or margin < minimum:
-        reject(path, "decoder interval margin is inconsistent or below its pinned minimum")
+    nearest = rational(obj["nearest_distance_upper"], f"{path}.nearest_distance_upper")
+    second = rational(obj["second_distance_lower"], f"{path}.second_distance_lower")
+    margin = rational(obj["certified_margin"], f"{path}.certified_margin")
+    minimum = rational(obj["minimum_margin"], f"{path}.minimum_margin")
+    if nearest < 0 or second < 0 or minimum <= 0:
+        reject(path, "distance bounds must be nonnegative and minimum_margin positive")
+    if margin != second - nearest or margin < minimum:
+        reject(path, "decoder margin is inconsistent or below its pinned minimum")
     if label != "SYNTHETIC-A":
-        reject(f"{path}.label", "the executable v1 synthetic root decodes only as SYNTHETIC-A")
-    actual_nearest_upper = _distance_upper_to_box(
+        reject(f"{path}.label", "the exact frozen root decodes only as SYNTHETIC-A")
+
+    # Compare squares exactly.  Taking a rounded sqrt can turn a value below the
+    # true distance into a purported upper bound; this direction is forbidden.
+    actual_nearest_upper_sq = _distance_upper_sq_to_box(
         SYNTHETIC_CODEBOOK["SYNTHETIC-A"], box_lo, box_hi
     )
-    actual_second_lower = _distance_lower_to_box(
+    actual_second_lower_sq = _distance_lower_sq_to_box(
         SYNTHETIC_CODEBOOK["SYNTHETIC-B"], box_lo, box_hi
     )
-    if nearest < actual_nearest_upper or second > actual_second_lower:
+    if nearest * nearest < actual_nearest_upper_sq:
         reject(
-            path,
-            "decoder bounds do not enclose distances computed from the executable synthetic codebook",
+            f"{path}.nearest_distance_upper",
+            "nearest-distance upper bound is below the exact box distance: "
+            f"claim^2={fraction_text(nearest * nearest)} < "
+            f"required={fraction_text(actual_nearest_upper_sq)}",
+        )
+    if second * second > actual_second_lower_sq:
+        reject(
+            f"{path}.second_distance_lower",
+            "second-distance lower bound exceeds the exact box distance: "
+            f"claim^2={fraction_text(second * second)} > "
+            f"available={fraction_text(actual_second_lower_sq)}",
         )
     return label
 
 
-def verify_isolation(value: Any, path: str, root_lower: Decimal) -> Decimal:
+def verify_isolation(
+    value: Any, path: str, root_curvature_lower: Fraction
+) -> Fraction:
     obj = exact_fields(
         value,
         path,
-        {"method", "radius", "hessian_lower_bound", "claimed_barrier_lower", "energy_interval_sha256"},
+        {"method", "radius", "hessian_lower_bound", "claimed_barrier_lower"},
     )
-    if obj["method"] != "interval-hessian-ball-v1":
+    if obj["method"] != "global-quadratic-ball-v1":
         reject(
             f"{path}.method",
-            "sampled path/NEB/high-chord evidence is not a lower-barrier proof",
+            "must be global-quadratic-ball-v1; sampled chord/NEB evidence is not a lower bound",
         )
-    radius = decimal(obj["radius"], f"{path}.radius")
-    curvature = decimal(obj["hessian_lower_bound"], f"{path}.hessian_lower_bound")
-    claimed = decimal(obj["claimed_barrier_lower"], f"{path}.claimed_barrier_lower")
-    hex_digest(obj["energy_interval_sha256"], f"{path}.energy_interval_sha256")
-    if radius <= 0 or curvature <= 0 or curvature > root_lower or claimed <= 0:
-        reject(path, "radius, curvature, and barrier must be positive; ball curvature cannot exceed root witness")
-    exact_gershgorin = Decimal("1.70")
-    if curvature > exact_gershgorin:
-        reject(path, "ball curvature exceeds the executable synthetic energy's global lower bound")
-    computed = curvature * radius * radius / Decimal(2)
+    radius = rational(obj["radius"], f"{path}.radius")
+    curvature = rational(obj["hessian_lower_bound"], f"{path}.hessian_lower_bound")
+    claimed = rational(obj["claimed_barrier_lower"], f"{path}.claimed_barrier_lower")
+    if radius <= 0 or curvature <= 0 or claimed <= 0:
+        reject(path, "radius, curvature, and claimed barrier must be positive")
+    if curvature > root_curvature_lower or curvature > SYNTHETIC_GLOBAL_CURVATURE_LOWER:
+        reject(path, "ball curvature cannot exceed either exact checked curvature lower bound")
+    computed = curvature * radius * radius / 2
     if claimed > computed:
-        reject(path, f"claimed barrier {claimed} exceeds m*r^2/2 = {computed}")
+        reject(
+            f"{path}.claimed_barrier_lower",
+            f"claim {fraction_text(claimed)} exceeds exact m*r^2/2={fraction_text(computed)}",
+        )
     return claimed
 
 
-def verify_root(value: Any, index: int, d: int) -> dict[str, Any]:
+def verify_root(value: Any, index: int) -> dict[str, Any]:
     path = f"$.roots[{index}]"
+    raw_obj = mapping(value, path)
+    if "convergence" in raw_obj:
+        reject(
+            f"{path}.convergence",
+            "schema v1 certifies an exact analytic root and refuses self-attested convergence traces",
+        )
+    if "discovery_rng" in raw_obj:
+        reject(
+            f"{path}.discovery_rng",
+            "schema v1 performs no random discovery and refuses RNG-use self-attestation",
+        )
+    if "symmetry" in raw_obj:
+        reject(
+            f"{path}.symmetry",
+            "schema v1 computes the frozen two-coordinate symmetry case and refuses rank/orbit declarations",
+        )
     obj = exact_fields(
-        value,
+        raw_obj,
         path,
-        {
-            "root_id",
-            "root_box",
-            "convergence",
-            "root_validation",
-            "hessian",
-            "symmetry",
-            "decoder",
-            "isolation",
-            "discovery_rng",
-        },
+        {"root_id", "root_box", "root_validation", "curvature", "decoder", "isolation"},
     )
     root_id = text(obj["root_id"], f"{path}.root_id")
-    box_hash, box_lo, box_hi = verify_root_box(obj["root_box"], f"{path}.root_box", d)
-    verify_convergence(obj["convergence"], f"{path}.convergence")
-    verify_root_validation(
-        obj["root_validation"], f"{path}.root_validation", d, box_lo, box_hi
+    if root_id != "root-000":
+        reject(f"{path}.root_id", "must equal the frozen analytic root id root-000")
+    box_hash, box_lo, box_hi = verify_root_box(obj["root_box"], f"{path}.root_box")
+    uniqueness = verify_root_validation(
+        obj["root_validation"], f"{path}.root_validation", box_lo, box_hi
     )
-    eigen_lower = verify_hessian(obj["hessian"], f"{path}.hessian", d)
-    representative = verify_symmetry(
-        obj["symmetry"], f"{path}.symmetry", d, box_hash
-    )
+    curvature = verify_curvature(obj["curvature"], f"{path}.curvature")
+    if curvature > uniqueness:
+        reject(f"{path}.curvature", "curvature claim cannot exceed the checked uniqueness lower bound")
     label = verify_decoder(obj["decoder"], f"{path}.decoder", box_lo, box_hi)
-    barrier = verify_isolation(obj["isolation"], f"{path}.isolation", eigen_lower)
-    verify_rng(obj["discovery_rng"], f"{path}.discovery_rng")
+    barrier = verify_isolation(obj["isolation"], f"{path}.isolation", curvature)
     return {
         "root_id": root_id,
         "box_hash": box_hash,
-        "representative": representative,
         "label": label,
         "barrier": barrier,
     }
@@ -565,15 +560,15 @@ def verify_certificate(value: Any) -> dict[str, Any]:
     if top["scope"] != "synthetic-checker-self-test":
         reject(
             "$.scope",
-            "schema v1 intentionally rejects full-torus evidence until a reviewed N1 interval evaluator exists",
+            "schema v1 rejects full-torus evidence until a reviewed N1 evaluator exists",
         )
-    instance, d = verify_instance(top["instance"])
+    instance = verify_instance(top["instance"])
     roots_raw = sequence(top["roots"], "$.roots")
     if not roots_raw:
-        reject("$.roots", "must contain at least one validated root")
+        reject("$.roots", "must contain the frozen analytic root")
 
-    # Cheap cross-root checks are intentionally early so the duplicate-label
-    # mutation cannot be masked by a later stale copied witness field.
+    # Preserve the semantic anti-inflation failure before the one-root frozen
+    # model check so a copied root cannot hide behind a generic cardinality error.
     root_ids: list[str] = []
     labels: list[str] = []
     for i, raw in enumerate(roots_raw):
@@ -584,16 +579,11 @@ def verify_certificate(value: Any) -> dict[str, Any]:
     if len(set(root_ids)) != len(root_ids):
         reject("$.roots", "duplicate root_id")
     if len(set(labels)) != len(labels):
-        reject("$.roots", "duplicate decoder label: multiple physical roots with one label count once")
-    if root_ids != sorted(root_ids):
-        reject("$.roots", "roots must be sorted by root_id")
+        reject("$.roots", "duplicate decoder label: multiple roots with one label count once")
+    if len(roots_raw) != 1:
+        reject("$.roots", "the executable frozen model has exactly one analytic root")
 
-    reports = [verify_root(raw, i, d) for i, raw in enumerate(roots_raw)]
-    for field in ("box_hash", "representative"):
-        values = [report[field] for report in reports]
-        if len(set(values)) != len(values):
-            reject("$.roots", f"duplicate {field}")
-
+    reports = [verify_root(raw, i) for i, raw in enumerate(roots_raw)]
     checkpoint = exact_fields(
         top["checkpoint"],
         "$.checkpoint",
@@ -601,46 +591,149 @@ def verify_certificate(value: Any) -> dict[str, Any]:
     )
     if checkpoint["schema"] != CHECKPOINT_SCHEMA or checkpoint["stage"] != "root-certified":
         reject("$.checkpoint", "malformed checkpoint schema/stage")
-    if integer(checkpoint["sequence"], "$.checkpoint.sequence", minimum=1) != len(reports):
-        reject("$.checkpoint.sequence", "must equal the number of certified roots")
-    hex_digest(checkpoint["previous_sha256"], "$.checkpoint.previous_sha256")
-    supplied_payload = hex_digest(checkpoint["payload_sha256"], "$.checkpoint.payload_sha256")
+    if integer(checkpoint["sequence"], "$.checkpoint.sequence", minimum=1) != 1:
+        reject("$.checkpoint.sequence", "schema v1 accepts only genesis sequence 1")
+    previous = hex_digest(checkpoint["previous_sha256"], "$.checkpoint.previous_sha256")
+    if previous != GENESIS_CHECKPOINT_SHA256:
+        reject(
+            "$.checkpoint.previous_sha256",
+            f"must link to frozen genesis predecessor {GENESIS_CHECKPOINT_SHA256}",
+        )
+    supplied_payload = hex_digest(
+        checkpoint["payload_sha256"], "$.checkpoint.payload_sha256"
+    )
     payload = {"scope": top["scope"], "instance": instance, "roots": roots_raw}
     expected_payload = canonical_sha256(payload)
     if supplied_payload != expected_payload:
-        reject("$.checkpoint.payload_sha256", f"checkpoint payload hash mismatch; expected {expected_payload}")
-
+        reject(
+            "$.checkpoint.payload_sha256",
+            f"checkpoint payload hash mismatch; expected {expected_payload}",
+        )
+    minimum_barrier = min(report["barrier"] for report in reports)
     return {
         "schema": SCHEMA,
         "scope": top["scope"],
         "root_count": len(reports),
         "labels": labels,
-        "minimum_barrier_lower": str(min(report["barrier"] for report in reports)),
+        "minimum_barrier_lower": fraction_text(minimum_barrier),
         "payload_sha256": expected_payload,
     }
 
 
+def verify_countermodel(value: Any) -> dict[str, Any]:
+    top = exact_fields(value, "$", {"schema", "id", "spec", "spec_sha256"})
+    if top["schema"] != COUNTERMODEL_SCHEMA:
+        reject("$.schema", f"must equal {COUNTERMODEL_SCHEMA}")
+    case_id = text(top["id"], "$.id")
+    if case_id not in COUNTERMODEL_SPECS:
+        reject("$.id", "unknown frozen countermodel")
+    expected_spec = COUNTERMODEL_SPECS[case_id]
+    if top["spec"] != expected_spec:
+        reject("$.spec", "must equal the executable frozen countermodel specification")
+    expected_hash = canonical_sha256(expected_spec)
+    if hex_digest(top["spec_sha256"], "$.spec_sha256") != expected_hash:
+        reject("$.spec_sha256", f"must equal frozen countermodel hash {expected_hash}")
+
+    spec = mapping(top["spec"], "$.spec")
+    hessian = _matrix(spec["hessian"], "$.spec.hessian", 2)
+    if hessian[0][1] != hessian[1][0]:
+        reject("$.spec.hessian", "must be symmetric")
+
+    if case_id == "saddle-quadratic":
+        critical = _vector(spec["critical_point"], "$.spec.critical_point", 2)
+        direction = _vector(spec["witness_direction"], "$.spec.witness_direction", 2)
+        curvature = _quadratic(hessian, direction)
+        if _mat_vec(hessian, critical) != (q(0), q(0)):
+            reject("$.spec.critical_point", "must be an exact critical point")
+        if direction == (q(0), q(0)) or curvature >= 0:
+            reject("$.spec", "saddle witness must have strictly negative exact curvature")
+        return {
+            "id": case_id,
+            "witness": "negative-curvature direction",
+            "curvature": fraction_text(curvature),
+        }
+
+    if case_id == "unanchored-gauge":
+        if spec["anchor_coordinates"] != []:
+            reject("$.spec.anchor_coordinates", "gauge countermodel must be unanchored")
+        critical = _vector(spec["critical_point"], "$.spec.critical_point", 2)
+        direction = _vector(spec["witness_direction"], "$.spec.witness_direction", 2)
+        image = _mat_vec(hessian, direction)
+        if _mat_vec(hessian, critical) != (q(0), q(0)):
+            reject("$.spec.critical_point", "must be an exact critical point")
+        if direction == (q(0), q(0)) or image != (q(0), q(0)):
+            reject("$.spec", "gauge witness must be a nonzero exact Hessian null direction")
+        return {
+            "id": case_id,
+            "witness": "unanchored zero-curvature gauge direction",
+            "curvature": "0",
+        }
+
+    if case_id == "curved-low-path":
+        if hessian[0][0] <= 0 or _det2(hessian) <= 0:
+            reject("$.spec.hessian", "path countermodel requires a convex quadratic")
+        root = _vector(spec["root"], "$.spec.root", 2)
+        radius = rational(spec["radius"], "$.spec.radius")
+        claimed = rational(
+            spec["false_claimed_barrier_lower"], "$.spec.false_claimed_barrier_lower"
+        )
+        chord = tuple(
+            _vector(raw, f"$.spec.sampled_high_chord[{i}]", 2)
+            for i, raw in enumerate(sequence(spec["sampled_high_chord"], "$.spec.sampled_high_chord"))
+        )
+        path = tuple(
+            _vector(raw, f"$.spec.explicit_curved_path[{i}]", 2)
+            for i, raw in enumerate(sequence(spec["explicit_curved_path"], "$.spec.explicit_curved_path"))
+        )
+        if len(chord) != 2 or len(path) < 3 or chord[0] != root or path[0] != root:
+            reject("$.spec", "paths must begin at the root and have their frozen lengths")
+        if _mat_vec(hessian, root) != (q(0), q(0)):
+            reject("$.spec.root", "must be an exact critical point")
+        if _norm_sq(chord[-1]) != radius * radius or _norm_sq(path[-1]) != radius * radius:
+            reject("$.spec", "both paths must end on the exact radius boundary")
+        if any(_norm_sq(point) > radius * radius for point in path[:-1]):
+            reject("$.spec.explicit_curved_path", "pre-boundary vertices must remain inside the ball")
+        if path[1][0] == 0:
+            reject("$.spec.explicit_curved_path", "middle vertex must make the path non-collinear")
+        high_chord_energy = _energy(hessian, chord[-1]) - _energy(hessian, root)
+        path_vertex_energies = [_energy(hessian, point) - _energy(hessian, root) for point in path]
+        path_upper = max(path_vertex_energies)
+        # Positive-definite quadratic energy is convex; on each polyline segment
+        # its value is at most the maximum of the endpoint values.  Therefore
+        # the maximum vertex energy is an exact continuous-path upper bound.
+        if claimed <= 0 or high_chord_energy < claimed or path_upper >= claimed:
+            reject("$.spec", "frozen paths do not refute the purported chord lower bound")
+        return {
+            "id": case_id,
+            "witness": "explicit curved path below sampled high chord",
+            "sampled_chord_energy": fraction_text(high_chord_energy),
+            "continuous_path_upper": fraction_text(path_upper),
+            "false_claimed_lower": fraction_text(claimed),
+        }
+
+    raise RuntimeError("unreachable countermodel dispatch")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("certificate", type=Path)
+    parser.add_argument("artifact", type=Path)
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
     try:
-        report = verify_certificate(load_json_strict(args.certificate))
+        artifact = load_json_strict(args.artifact)
+        if artifact.get("schema") == COUNTERMODEL_SCHEMA:
+            report = verify_countermodel(artifact)
+            kind = "COUNTERMODEL"
+        else:
+            report = verify_certificate(artifact)
+            kind = "CERTIFICATE"
     except CertificateError as exc:
         print(f"REJECT {exc}", file=sys.stderr)
         return 1
     if args.as_json:
-        print(json.dumps(report, sort_keys=True, separators=(",", ":")))
+        print(json.dumps({"kind": kind, **report}, sort_keys=True, separators=(",", ":")))
     else:
-        print(
-            "PASS"
-            f" schema={report['schema']}"
-            f" scope={report['scope']}"
-            f" roots={report['root_count']}"
-            f" min_barrier={report['minimum_barrier_lower']}"
-            f" payload_sha256={report['payload_sha256']}"
-        )
+        print(f"PASS kind={kind} " + " ".join(f"{key}={value}" for key, value in report.items()))
     return 0
 
 

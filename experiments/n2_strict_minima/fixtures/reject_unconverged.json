@@ -1,6 +1,6 @@
 {
   "schema": "foundation.n2-strict-minimum-mutation/v1",
-  "name": "maximum-iteration endpoint",
-  "operations": [{"op": "set", "path": "/roots/0/convergence/status", "value": "max-iterations"}],
-  "expect_error": "unconverged/max-iteration endpoints"
+  "name": "self-attested maximum-iteration trace is outside schema v1",
+  "operations": [{"op": "set", "path": "/roots/0/convergence", "value": {"status": "max-iterations", "trace_sha256": "6666666666666666666666666666666666666666666666666666666666666666"}}],
+  "expect_error": "refuses self-attested convergence traces"
 }

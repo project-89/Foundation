@@ -1,6 +1,6 @@
 {
   "schema": "foundation.n2-strict-minimum-mutation/v1",
-  "name": "gradient interval misses zero",
-  "operations": [{"op": "set", "path": "/roots/0/root_validation/gradient_intervals/0/lo", "value": "0.01"}],
-  "expect_error": "must enclose zero"
+  "name": "lower endpoint rounded inward by one millionth",
+  "operations": [{"op": "set", "path": "/roots/0/root_validation/gradient_intervals/0/lo", "value": "-0.020999"}],
+  "expect_error": "directed enclosure fails"
 }

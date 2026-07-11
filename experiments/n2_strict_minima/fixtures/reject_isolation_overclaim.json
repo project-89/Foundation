@@ -1,0 +1,6 @@
+{
+  "schema": "foundation.n2-strict-minimum-mutation/v1",
+  "name": "barrier lower bound rounded above exact m r squared over two",
+  "operations": [{"op": "set", "path": "/roots/0/isolation/claimed_barrier_lower", "value": "0.0375001"}],
+  "expect_error": "exceeds exact m*r^2/2"
+}

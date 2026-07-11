@@ -1,0 +1,11 @@
+{
+  "schema": "foundation.n2-strict-minimum-countermodel/v1",
+  "id": "saddle-quadratic",
+  "spec": {
+    "energy": "x^2 - 0.5*y^2",
+    "hessian": [["2", "0"], ["0", "-1"]],
+    "critical_point": ["0", "0"],
+    "witness_direction": ["0", "1"]
+  },
+  "spec_sha256": "7f989488157dc818f15f94288c000e8aa621cdd17fbfff554d0162fc544de58a"
+}
