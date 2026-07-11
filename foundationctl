@@ -15,6 +15,7 @@ import argparse
 import contextlib
 import datetime as dt
 import fcntl
+import functools
 import hashlib
 import json
 import os
@@ -255,6 +256,46 @@ def commit_time(commit: str, cwd: Path = ROOT) -> dt.datetime:
     if not commit_exists(commit, cwd=cwd):
         raise ProgramError(f"commit does not exist: {commit}")
     return parse_time(run_git("show", "-s", "--format=%cI", commit, cwd=cwd))
+
+
+@functools.lru_cache(maxsize=None)
+def commit_is_ancestor(ancestor: str, descendant: str) -> bool:
+    """Return whether two immutable commits have the required causal order."""
+    if not commit_exists(ancestor) or not commit_exists(descendant):
+        return False
+    proc = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", ancestor, descendant],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    return proc.returncode == 0
+
+
+@functools.lru_cache(maxsize=None)
+def event_path_intro_commit(path_text: str) -> str | None:
+    """Return the oldest commit that added an append-only event path."""
+    path = PurePosixPath(path_text)
+    if (
+        path.is_absolute()
+        or ".." in path.parts
+        or len(path.parts) != 3
+        or path.parts[:2] != ("program", "events")
+        or path.suffix != ".json"
+    ):
+        return None
+    commits = run_git(
+        "log", "--no-renames", "--diff-filter=A", "--format=%H", "--", path.as_posix(),
+        check=False,
+    ).splitlines()
+    return commits[-1] if commits else None
+
+
+def event_intro_commit(event: dict[str, Any]) -> str | None:
+    """Bind event availability to Git history, never to its self-reported time alone."""
+    path_text = event.get("_path")
+    return event_path_intro_commit(path_text) if isinstance(path_text, str) else None
 
 
 def git_common_dir() -> Path:
@@ -1593,6 +1634,7 @@ def validate_program(
     *,
     packet_overrides: dict[str, dict[str, Any]] | None = None,
     event_overrides: dict[str, dict[str, Any]] | None = None,
+    live_transition_ids: set[str] | None = None,
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -1867,12 +1909,26 @@ def validate_program(
                             if evidence_payload.get("verdict") not in evidence_spec.get("verdict", []):
                                 errors.append(f"{label}: history[{index}] wrong evidence verdict")
                             if enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
+                                live_transition = event_id in (live_transition_ids or set())
+                                if not live_transition:
+                                    causal_error = historical_evidence_availability_error(
+                                        evidence, event
+                                    )
+                                    if causal_error:
+                                        errors.append(
+                                            f"{label}: history[{index}] review is not causally "
+                                            f"available to transition: {causal_error}"
+                                        )
                                 latest = matching_transition_evidence(
                                     events,
                                     packet_id,
                                     event.get("actor", ""),
                                     role,
                                     evidence_spec,
+                                    historical_transition=None if live_transition else event,
+                                    live_session_id=(
+                                        payload.get("session") if live_transition else None
+                                    ),
                                 )
                                 if not latest or latest.get("id") != evidence_id:
                                     errors.append(
@@ -3230,12 +3286,133 @@ def packet_path(packet_id: str) -> Path:
     return PACKETS_DIR / f"{safe_name(packet_id)}.json"
 
 
+def event_order_key(event: dict[str, Any]) -> tuple[dt.datetime, str] | None:
+    """Total order inside one event-introduction transaction."""
+    try:
+        at = parse_time(event.get("at", ""))
+    except (TypeError, ValueError):
+        return None
+    event_id = event.get("id")
+    return (at, event_id) if isinstance(event_id, str) else None
+
+
+def historical_evidence_availability_error(
+    evidence: dict[str, Any], transition: dict[str, Any]
+) -> str | None:
+    """Explain why a review was not in the transition's committed causal past.
+
+    A self-reported timestamp is not proof that an event existed. The commit
+    that first added the review path must be an ancestor of the commit that
+    first added the transition path. Events added by the same transaction are
+    ordered deterministically by ``(at, id)``.
+    """
+    evidence_intro = event_intro_commit(evidence)
+    transition_intro = event_intro_commit(transition)
+    if transition_intro is None:
+        return "transition event has no committed introduction"
+    if evidence_intro is None:
+        return "review event has no committed introduction"
+    if not commit_is_ancestor(evidence_intro, transition_intro):
+        return (
+            f"review introduction {evidence_intro} is not an ancestor of "
+            f"transition introduction {transition_intro}"
+        )
+    if evidence_intro == transition_intro:
+        evidence_order = event_order_key(evidence)
+        transition_order = event_order_key(transition)
+        if evidence_order is None or transition_order is None:
+            return "same-commit review/transition order is malformed"
+        if evidence_order > transition_order:
+            return "review orders after transition within their shared introduction commit"
+    return None
+
+
+def latest_causally_available_event(
+    events: list[dict[str, Any]], transition: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Select the latest review available to one historical transition.
+
+    Strictly later introduction commits dominate earlier ones even if a later
+    event lies about its wall-clock time. Concurrent maximal commits are tied
+    deterministically by ``(at, id)``; same-commit candidates use that order as
+    well. This keeps the selection fail-closed against backdating while still
+    being deterministic after merges.
+    """
+    available = [
+        event
+        for event in events
+        if historical_evidence_availability_error(event, transition) is None
+    ]
+    return latest_git_introduced_event(available)
+
+
+def latest_git_introduced_event(
+    events: list[dict[str, Any]], *, ancestor_of: str | None = None
+) -> dict[str, Any] | None:
+    """Select by causal Git introduction, using event order only within a frontier."""
+    available = [
+        event
+        for event in events
+        if isinstance(event_intro_commit(event), str)
+        and (
+            ancestor_of is None
+            or commit_is_ancestor(event_intro_commit(event) or "", ancestor_of)
+        )
+    ]
+    if not available:
+        return None
+    maximal: list[dict[str, Any]] = []
+    for candidate in available:
+        candidate_intro = event_intro_commit(candidate)
+        dominated = any(
+            candidate_intro != event_intro_commit(other)
+            and isinstance(candidate_intro, str)
+            and isinstance(event_intro_commit(other), str)
+            and commit_is_ancestor(candidate_intro, event_intro_commit(other) or "")
+            for other in available
+        )
+        if not dominated:
+            maximal.append(candidate)
+    ordered = [(event_order_key(event), event) for event in maximal]
+    valid = [(key, event) for key, event in ordered if key is not None]
+    return max(valid, key=lambda item: item[0])[1] if valid else None
+
+
+def latest_live_transition_evidence(
+    events: list[dict[str, Any]], session_id: str | None
+) -> dict[str, Any] | None:
+    """Select live evidence without allowing committed-event backdating.
+
+    Reviews created by the active session and not yet committed are the newest
+    transaction class. Otherwise, immutable Git introduction order dominates
+    self-reported timestamps among reviews already committed at HEAD.
+    """
+    uncommitted = [
+        event
+        for event in events
+        if event_intro_commit(event) is None
+        and isinstance(session_id, str)
+        and event.get("payload", {}).get("session") == session_id
+    ]
+    if uncommitted:
+        ordered = [(event_order_key(event), event) for event in uncommitted]
+        valid = [(key, event) for key, event in ordered if key is not None]
+        return max(valid, key=lambda item: item[0])[1] if valid else None
+    return latest_git_introduced_event(
+        events,
+        ancestor_of=run_git("rev-parse", "HEAD"),
+    )
+
+
 def matching_transition_evidence(
     events: dict[str, dict[str, Any]],
     packet: str,
     actor: str,
     role: str,
     spec: dict[str, Any],
+    *,
+    historical_transition: dict[str, Any] | None = None,
+    live_session_id: str | None = None,
 ) -> dict[str, Any] | None:
     matches: list[dict[str, Any]] = []
     for event in events.values():
@@ -3247,11 +3424,9 @@ def matching_transition_evidence(
         if payload.get("review_kind") not in spec.get("review_kind", []):
             continue
         matches.append(event)
-    return max(
-        matches,
-        key=lambda event: (event.get("at", ""), event.get("id", "")),
-        default=None,
-    )
+    if historical_transition is not None:
+        return latest_causally_available_event(matches, historical_transition)
+    return latest_live_transition_evidence(matches, live_session_id)
 
 
 def cmd_transition(args: argparse.Namespace) -> int:
@@ -3311,6 +3486,7 @@ def cmd_transition(args: argparse.Namespace) -> int:
                 session["actor"],
                 session["role"],
                 evidence_spec,
+                live_session_id=session["id"],
             )
             if evidence is None:
                 raise ProgramError(
@@ -3374,6 +3550,7 @@ def cmd_transition(args: argparse.Namespace) -> int:
             strict=True,
             packet_overrides={args.packet: prospective_packet},
             event_overrides={event_record["id"]: event_record},
+            live_transition_ids={event_record["id"]},
         )
         if prospective_errors:
             raise ProgramError(
