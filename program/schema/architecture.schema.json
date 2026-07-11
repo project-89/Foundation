@@ -4,23 +4,33 @@
   "title": "Foundation Living Mind architecture",
   "type": "object",
   "required": [
-    "schema_version", "id", "title", "version", "north_star", "global_invariants",
-    "clocks", "organs", "interfaces", "critical_path", "capability_paths",
-    "coverage_frontier", "exogenous_channels", "thesis_boundaries"
+    "schema_version", "id", "title", "version", "map_status", "scientific_scope",
+    "north_star", "global_invariants", "clocks", "organs", "interfaces",
+    "critical_path", "capability_paths", "ablation_profiles", "actuation_policy",
+    "claim_coverage", "coverage_frontier", "exogenous_channels", "thesis_boundaries"
   ],
   "properties": {
     "$schema": {"type": "string"},
-    "schema_version": {"const": 1},
-    "id": {"type": "string", "pattern": "^LM-ARCH-V[0-9]+$"},
+    "schema_version": {"const": 2},
+    "id": {"const": "LM-ARCH-V3"},
     "title": {"type": "string", "minLength": 1},
     "version": {"type": "string", "minLength": 1},
+    "map_status": {"const": "synthesis_only"},
+    "scientific_scope": {"type": "string", "minLength": 1},
     "north_star": {"type": "string", "minLength": 1},
-    "global_invariants": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "global_invariants": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
     "clocks": {
       "type": "array", "minItems": 1,
       "items": {
         "type": "object", "required": ["id", "name", "order"],
-        "properties": {"id": {"type": "string"}, "name": {"type": "string", "minLength": 1}, "order": {"type": "integer"}},
+        "properties": {
+          "id": {"type": "string", "pattern": "^C[0-9]+$"},
+          "name": {"type": "string", "minLength": 1},
+          "order": {"type": "integer"}
+        },
         "additionalProperties": false
       }
     },
@@ -29,35 +39,111 @@
       "items": {
         "type": "object",
         "required": [
-          "id", "name", "node_kind", "claim_id", "state", "assumptions", "depends_on",
-          "inputs", "outputs", "trainable", "frozen_or_external", "clock", "experiment_ladder"
+          "id", "name", "node_kind", "claim_id", "state", "assumptions",
+          "depends_on", "input_ports", "output_ports", "trainable_parameters",
+          "frozen_or_external", "clock", "experiment_ladder"
         ],
         "properties": {
           "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]+$"},
           "name": {"type": "string", "minLength": 1},
           "node_kind": {"enum": ["boundary", "mechanism", "capability", "candidate_implementation", "composite", "deployment"]},
-          "claim_id": {"type": "string"},
+          "claim_id": {"type": "string", "minLength": 1},
           "state": {"type": "string", "minLength": 1},
-          "assumptions": {"type": "array", "items": {"type": "string"}},
+          "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
           "depends_on": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-          "inputs": {"type": "array", "items": {"type": "string"}},
-          "outputs": {"type": "array", "items": {"type": "string"}},
-          "trainable": {"type": "array", "items": {"type": "string"}},
-          "frozen_or_external": {"type": "array", "items": {"type": "string"}},
-          "clock": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "input_ports": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "description", "representation", "units", "gauge", "clocks", "required", "arbitration"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                "description": {"type": "string", "minLength": 1},
+                "representation": {"type": "string", "minLength": 1},
+                "units": {"type": "string", "minLength": 1},
+                "gauge": {"type": "string", "minLength": 1},
+                "clocks": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+                "required": {"type": "boolean"},
+                "arbitration": {"enum": ["single_producer", "explicit_arbiter"]}
+              },
+              "additionalProperties": false
+            }
+          },
+          "output_ports": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "description", "representation", "units", "gauge", "clocks", "required", "arbitration"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                "description": {"type": "string", "minLength": 1},
+                "representation": {"type": "string", "minLength": 1},
+                "units": {"type": "string", "minLength": 1},
+                "gauge": {"type": "string", "minLength": 1},
+                "clocks": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+                "required": {"type": "boolean"},
+                "arbitration": {"enum": ["single_producer", "explicit_arbiter"]}
+              },
+              "additionalProperties": false
+            }
+          },
+          "trainable_parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id", "owner", "status", "energy_membership", "local_information_ports",
+                "update_law", "application_port", "clock", "bounds", "scheduler_exclusions"
+              ],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                "owner": {"type": "string"},
+                "status": {"enum": ["formal_kernel", "empirical", "frontier"]},
+                "energy_membership": {"enum": ["in_energy", "out_of_energy", "external_device"]},
+                "local_information_ports": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+                "update_law": {
+                  "type": "object", "required": ["id", "description", "status", "application"],
+                  "properties": {
+                    "id": {"type": "string", "minLength": 1},
+                    "description": {"type": "string", "minLength": 1},
+                    "status": {"enum": ["formal_kernel", "empirical", "frontier"]},
+                    "application": {"enum": ["external_delta", "owner_local"]}
+                  },
+                  "additionalProperties": false
+                },
+                "application_port": {"type": "string", "minLength": 1},
+                "clock": {"type": "string"},
+                "bounds": {
+                  "type": "object", "required": ["policy", "lower", "upper", "units"],
+                  "properties": {
+                    "policy": {"type": "string", "minLength": 1},
+                    "lower": {"type": "string", "minLength": 1},
+                    "upper": {"type": "string", "minLength": 1},
+                    "units": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false
+                },
+                "scheduler_exclusions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+              },
+              "additionalProperties": false
+            }
+          },
+          "frozen_or_external": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "clock": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
           "experiment_ladder": {
             "type": "array", "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["id", "status", "packet_id", "predicate", "nulls", "promotion_gate", "artifacts"],
+              "required": ["id", "status", "packet_id", "predicate", "nulls", "promotion_gate", "artifacts", "evidence_class"],
               "properties": {
-                "id": {"type": "string"},
+                "id": {"type": "string", "minLength": 1},
                 "status": {"enum": ["open", "complete", "void", "referee_blocked"]},
                 "packet_id": {},
                 "predicate": {"type": "string", "minLength": 1},
-                "nulls": {"type": "array", "items": {"type": "string"}},
+                "nulls": {"type": "array", "items": {"type": "string", "minLength": 1}},
                 "promotion_gate": {"type": "string", "minLength": 1},
-                "artifacts": {"type": "array", "items": {"type": "string"}}
+                "artifacts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "evidence_class": {"enum": ["machine_checked", "empirical_result", "void_receipt", "referee_report", "synthesis_only"]}
               },
               "additionalProperties": false
             }
@@ -67,74 +153,230 @@
       }
     },
     "interfaces": {
-      "type": "array",
+      "type": "array", "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "from", "to", "payload", "producer_clock", "consumer_clock", "preconditions", "integration_gate", "feedback"],
+        "required": [
+          "id", "from", "from_port", "to", "to_port", "payload", "producer_clock",
+          "consumer_clock", "latency", "phase_semantics", "preconditions", "integration_gate", "feedback"
+        ],
         "properties": {
-          "id": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"},
+          "id": {"type": "string", "pattern": "^IF-[A-Z0-9-]+$"},
+          "from": {"type": "string"},
+          "from_port": {"type": "string"},
+          "to": {"type": "string"},
+          "to_port": {"type": "string"},
           "payload": {
-            "type": "object", "required": ["description", "representation", "units", "gauge"],
+            "type": "object", "required": ["representation", "units", "gauge"],
             "properties": {
-              "description": {"type": "string", "minLength": 1}, "representation": {"type": "string", "minLength": 1},
-              "units": {"type": "string", "minLength": 1}, "gauge": {"type": "string", "minLength": 1}
+              "representation": {"type": "string", "minLength": 1},
+              "units": {"type": "string", "minLength": 1},
+              "gauge": {"type": "string", "minLength": 1}
             },
             "additionalProperties": false
           },
-          "producer_clock": {"type": "string"}, "consumer_clock": {"type": "string"},
-          "preconditions": {"type": "array", "items": {"type": "string"}},
-          "integration_gate": {"type": "string", "minLength": 1}, "feedback": {"type": "boolean"}
+          "producer_clock": {"type": "string"},
+          "consumer_clock": {"type": "string"},
+          "latency": {
+            "type": "object", "required": ["basis_clock", "min_ticks", "max_ticks", "delivery"],
+            "properties": {
+              "basis_clock": {"type": "string"},
+              "min_ticks": {"type": "integer"},
+              "max_ticks": {"type": "integer"},
+              "delivery": {"enum": ["same_epoch", "next_epoch"]}
+            },
+            "additionalProperties": false
+          },
+          "phase_semantics": {
+            "type": "object", "required": ["producer_phase", "consumer_phase", "ordering"],
+            "properties": {
+              "producer_phase": {"type": "string", "minLength": 1},
+              "consumer_phase": {"type": "string", "minLength": 1},
+              "ordering": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "preconditions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "integration_gate": {"type": "string", "minLength": 1},
+          "feedback": {"type": "boolean"}
         },
         "additionalProperties": false
       }
     },
-    "critical_path": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "critical_path": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
     "capability_paths": {
-      "type": "array",
+      "type": "array", "minItems": 1,
       "items": {
-        "type": "object", "required": ["id", "name", "purpose", "nodes"],
+        "type": "object",
+        "required": ["id", "name", "purpose", "nodes", "profile_id", "required_capabilities", "language_requirement", "ablation_profile"],
         "properties": {
-          "id": {"type": "string"}, "name": {"type": "string"}, "purpose": {"type": "string"},
-          "nodes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+          "id": {"type": "string", "pattern": "^PATH-[A-Z0-9-]+$"},
+          "name": {"type": "string", "minLength": 1},
+          "purpose": {"type": "string", "minLength": 1},
+          "nodes": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+          "profile_id": {"type": "string", "pattern": "^PROFILE-[A-Z0-9-]+$"},
+          "required_capabilities": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+          "language_requirement": {"enum": ["required", "optional", "removable", "excluded"]},
+          "ablation_profile": {"type": "string"}
         },
         "additionalProperties": false
       }
+    },
+    "ablation_profiles": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "disabled_nodes", "disabled_ports", "disabled_exogenous", "preserved_path", "required_capabilities", "causal_gate"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^ABLATION-[A-Z0-9-]+$"},
+          "disabled_nodes": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+          "disabled_ports": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+          "disabled_exogenous": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+          "preserved_path": {"type": "string"},
+          "required_capabilities": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+          "causal_gate": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "actuation_policy": {
+      "type": "object",
+      "required": ["id", "decision_owner", "gate_interface", "actuator_owner", "world_interface", "world_input_port", "forbidden_parallel_world_writers", "arbitration"],
+      "properties": {
+        "id": {"const": "ACTUATOR-ROUTE-V1"},
+        "decision_owner": {"type": "string"},
+        "gate_interface": {"type": "string"},
+        "actuator_owner": {"type": "string"},
+        "world_interface": {"type": "string"},
+        "world_input_port": {"type": "string"},
+        "forbidden_parallel_world_writers": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+        "arbitration": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "claim_coverage": {
+      "type": "object", "required": ["organ_carried", "crosscutting"],
+      "properties": {
+        "organ_carried": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+        "crosscutting": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true}
+      },
+      "additionalProperties": false
     },
     "coverage_frontier": {
-      "type": "array",
+      "type": "array", "minItems": 1,
       "items": {
         "type": "object",
         "required": ["id", "class", "status", "criticality", "claim_id", "blocks", "hidden_assumptions", "strongest_nulls", "next_gate", "lean_targets"],
         "properties": {
           "id": {"type": "string", "pattern": "^GAP-[A-Z0-9-]+$"},
           "class": {"enum": ["missing_mechanism", "crosscutting_claim", "integration_contract"]},
-          "status": {"const": "frontier"}, "criticality": {"enum": ["minimal_learner", "continual_language", "autonomous_mind", "thesis", "deployment"]},
-          "claim_id": {}, "blocks": {"type": "array", "items": {"type": "string"}},
-          "hidden_assumptions": {"type": "array", "items": {"type": "string"}},
-          "strongest_nulls": {"type": "array", "items": {"type": "string"}},
-          "next_gate": {"type": "string", "minLength": 1}, "lean_targets": {"type": "array", "items": {"type": "string"}}
+          "status": {"const": "frontier"},
+          "criticality": {"enum": ["minimal_learner", "continual_language", "autonomous_mind", "thesis", "deployment"]},
+          "claim_id": {},
+          "blocks": {"type": "array", "items": {"type": "string"}},
+          "hidden_assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "strongest_nulls": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "next_gate": {"type": "string", "minLength": 1},
+          "lean_targets": {"type": "array", "items": {"type": "string", "minLength": 1}}
         },
         "additionalProperties": false
       }
     },
     "exogenous_channels": {
-      "type": "array",
+      "type": "array", "minItems": 1,
       "items": {
-        "type": "object", "required": ["id", "name", "consumers", "status", "legality"],
+        "type": "object",
+        "required": ["id", "name", "source", "payload", "producer_clock", "targets", "status", "provenance", "budget", "legality"],
         "properties": {
-          "id": {"type": "string"}, "name": {"type": "string"}, "consumers": {"type": "array", "items": {"type": "string"}},
-          "status": {"enum": ["external", "frontier"]}, "legality": {"type": "string", "minLength": 1}
+          "id": {"type": "string", "pattern": "^EX-[A-Z0-9-]+$"},
+          "name": {"type": "string", "minLength": 1},
+          "source": {
+            "type": "object", "required": ["kind", "description"],
+            "properties": {
+              "kind": {"enum": ["external_process", "organ_port"]},
+              "id": {"type": "string"},
+              "organ": {"type": "string"},
+              "port": {"type": "string"},
+              "description": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "payload": {
+            "type": "object", "required": ["representation", "units", "gauge"],
+            "properties": {
+              "representation": {"type": "string", "minLength": 1},
+              "units": {"type": "string", "minLength": 1},
+              "gauge": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "producer_clock": {"type": "string"},
+          "targets": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["organ", "port", "consumer_clock", "latency"],
+              "properties": {
+                "organ": {"type": "string"},
+                "port": {"type": "string"},
+                "consumer_clock": {"type": "string"},
+                "latency": {
+                  "type": "object", "required": ["basis_clock", "min_ticks", "max_ticks", "delivery"],
+                  "properties": {
+                    "basis_clock": {"type": "string"},
+                    "min_ticks": {"type": "integer"},
+                    "max_ticks": {"type": "integer"},
+                    "delivery": {"enum": ["same_epoch", "next_epoch"]}
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "status": {"enum": ["external", "frontier"]},
+          "provenance": {
+            "type": "object", "required": ["required_fields", "trust_boundary", "tamper_evidence"],
+            "properties": {
+              "required_fields": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+              "trust_boundary": {"type": "string", "minLength": 1},
+              "tamper_evidence": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "budget": {
+            "type": "object", "required": ["quantity", "limit", "units", "accounting"],
+            "properties": {
+              "quantity": {"type": "string", "minLength": 1},
+              "limit": {"type": "string", "minLength": 1},
+              "units": {"type": "string", "minLength": 1},
+              "accounting": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "legality": {
+            "type": "object", "required": ["allowed_phases", "forbidden_phases", "information_radius", "autonomous_claim_compatible", "rule"],
+            "properties": {
+              "allowed_phases": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "forbidden_phases": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "information_radius": {"type": "string", "minLength": 1},
+              "autonomous_claim_compatible": {"type": "boolean"},
+              "rule": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
         },
         "additionalProperties": false
       }
     },
     "thesis_boundaries": {
-      "type": "array",
+      "type": "array", "minItems": 1,
       "items": {
         "type": "object", "required": ["id", "claim_id", "status", "boundary"],
         "properties": {
-          "id": {"type": "string"}, "claim_id": {"type": "string"},
-          "status": {"enum": ["frontier", "refuted", "retired"]}, "boundary": {"type": "string", "minLength": 1}
+          "id": {"type": "string", "pattern": "^THESIS-[A-Z0-9-]+$"},
+          "claim_id": {"type": "string"},
+          "status": {"enum": ["frontier", "refuted", "retired"]},
+          "boundary": {"type": "string", "minLength": 1}
         },
         "additionalProperties": false
       }
