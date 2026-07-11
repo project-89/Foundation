@@ -170,7 +170,8 @@ immutable snapshot (legacy transitions read their immutable referee receipts),
 never whichever artifact statuses happen to be live today. The validator
 replays every receipt from the compiled Git baseline through those updates, so
 a hand-edited status, removed artifact, incomplete same-transaction candidate
-cohort, or drifted receipt identity fails closed. Reviewed receipts must already
+cohort, or drifted receipt identity fails closed. One review binds exactly one
+receipt-introduction transaction. Reviewed receipts must already
 exist in the reviewed commit's ancestry; older active generations can be
 superseded only when their receipt-introduction commits are strict ancestors of
 the reviewed cohort. Post-baseline events likewise name an ancestor candidate

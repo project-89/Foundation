@@ -850,10 +850,8 @@ def artifact_matches_receipt_errors(
         "bytes": payload.get("bytes"),
         "repo": payload.get("repo", "foundation"),
     }
-    if enforcement_applies(
-        receipt.get("at", ""),
-        receipt.get("commit", ""),
-        {"enforcement_cutover": PROGRAM_ENFORCEMENT_CUTOVER},
+    if durable_event_enforcement_applies(
+        receipt, {"enforcement_cutover": PROGRAM_ENFORCEMENT_CUTOVER}
     ):
         comparisons["commit"] = receipt.get("commit")
     for field, expected in comparisons.items():
@@ -1026,6 +1024,11 @@ def review_bound_artifact_rotation(
     # Every active artifact in the reviewed transaction(s), gate role(s), and
     # allowed kind set must be reviewed together.  This prevents approving one
     # half of a prereg/config pair and silently superseding its sibling.
+    if len(reviewed_intro_commits) != 1:
+        errors.append(
+            f"transition {key} review must bind exactly one receipt-introduction cohort; "
+            f"found={sorted(reviewed_intro_commits)}"
+        )
     candidate_cohort: set[str] = set()
     for artifact in packet.get("artifacts", []):
         if (
@@ -1114,6 +1117,15 @@ def event_is_after_artifact_anchor(event: dict[str, Any]) -> bool:
         # anchor and must carry the new snapshot now.
         return True
     return not commit_is_ancestor(intro, ARTIFACT_STATE_ANCHOR_COMMIT)
+
+
+def durable_event_enforcement_applies(
+    event: dict[str, Any], policy: dict[str, Any]
+) -> bool:
+    """Enforce new rules by causal anchor even when timestamps are forged."""
+    return event_is_after_artifact_anchor(event) or enforcement_applies(
+        event.get("at", ""), event.get("commit", ""), policy
+    )
 
 
 def event_introduction_integrity_errors(
@@ -1261,6 +1273,15 @@ def artifact_status_replay_errors(
                 f"baseline artifact receipt {receipt_id} from {initial_commit} is absent from current packet"
             )
             continue
+        receipt = events.get(receipt_id)
+        receipt_intro = event_intro_commit(receipt) if receipt else None
+        if receipt_intro is None or not commit_is_ancestor(
+            receipt_intro, initial_commit
+        ):
+            errors.append(
+                f"artifact {receipt_id} receipt introduction is not an ancestor of its first "
+                f"packet registration {initial_commit}"
+            )
         initial_identity = {
             key: value for key, value in initial_artifact.items() if key != "status"
         }
@@ -3148,7 +3169,11 @@ def validate_program(
                         errors.append(f"{label}: history[{index}] has invalid packet-created event")
                 else:
                     intro = packet_intro_commit(label)
-                    if intro is None or commit_time(intro) >= parse_time(policy["enforcement_cutover"]):
+                    if (
+                        intro is None
+                        or not commit_is_ancestor(intro, ARTIFACT_STATE_ANCHOR_COMMIT)
+                        or commit_time(intro) >= parse_time(policy["enforcement_cutover"])
+                    ):
                         errors.append(
                             f"{label}: post-enforcement initial packet requires a packet-created decision event"
                         )
@@ -3194,7 +3219,7 @@ def validate_program(
                                 errors.append(f"{label}: history[{index}] wrong evidence review_kind")
                             if evidence_payload.get("verdict") not in evidence_spec.get("verdict", []):
                                 errors.append(f"{label}: history[{index}] wrong evidence verdict")
-                            if enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
+                            if durable_event_enforcement_applies(event, policy):
                                 live_transition = event_id in (live_transition_ids or set())
                                 if not live_transition:
                                     causal_error = historical_evidence_availability_error(
@@ -3243,7 +3268,7 @@ def validate_program(
                                 )
                                 for artifact_error in artifact_errors:
                                     errors.append(f"{label}: {artifact_error}")
-                    elif enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
+                    elif durable_event_enforcement_applies(event, policy):
                         for artifact_error in transition_artifact_errors(packet, key, None, policy):
                             errors.append(f"{label}: {artifact_error}")
             previous = current
@@ -3324,9 +3349,7 @@ def validate_program(
                         or receipt_payload.get("sha256") != artifact.get("sha256")
                         or receipt_payload.get("bytes") != artifact.get("bytes")
                         or (
-                            enforcement_applies(
-                                receipt.get("at", ""), receipt.get("commit", ""), policy
-                            )
+                            durable_event_enforcement_applies(receipt, policy)
                             and receipt.get("commit") != artifact.get("commit")
                         )
                     ):
@@ -3404,7 +3427,7 @@ def validate_program(
                 errors.append(f"{label}: referee reviewed_commit does not exist: {reviewed}")
             if payload.get("role") not in {"referee", "built_rig_referee", "adjudicator", "auditor"}:
                 errors.append(f"{label}: referee event has invalid session role {payload.get('role')}")
-            if enforcement_applies(event.get("at", ""), event.get("commit", ""), policy):
+            if durable_event_enforcement_applies(event, policy):
                 if reviewed != event.get("commit"):
                     errors.append(f"{label}: referee review is not bound to its exact candidate commit")
                 for field in ("artifact_receipt_ids", "punch_closure_receipt_ids"):
@@ -3439,9 +3462,7 @@ def validate_program(
             report_blob_policy = {
                 "enforcement_cutover": REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER
             }
-            if enforcement_applies(
-                event.get("at", ""), event.get("commit", ""), report_blob_policy
-            ):
+            if durable_event_enforcement_applies(event, report_blob_policy):
                 report = payload.get("report")
                 expected_hash = payload.get("sha256")
                 report_metadata = (

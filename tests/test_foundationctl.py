@@ -267,6 +267,17 @@ class ProgramValidationTests(unittest.TestCase):
             context["events"],
         )[3]
         self.assertTrue(any("causal candidate cohort" in error for error in incomplete_errors))
+        mixed_generation_evidence = {
+            "payload": {"artifact_receipt_ids": v13_receipts + v14_receipts}
+        }
+        mixed_errors = CTL.review_bound_artifact_rotation(
+            packet,
+            "proposed->frozen",
+            mixed_generation_evidence,
+            context["policy"],
+            context["events"],
+        )[3]
+        self.assertTrue(any("exactly one receipt-introduction cohort" in error for error in mixed_errors))
         prepromoted_packet = copy.deepcopy(packet)
         next(
             item for item in prepromoted_packet["artifacts"]
@@ -452,6 +463,63 @@ class ProgramValidationTests(unittest.TestCase):
                 any(f"policy {field} cannot relax" in error for error in errors),
                 (field, errors),
             )
+
+    def test_post_anchor_event_cannot_backdate_out_of_enforcement(self):
+        event = {
+            "at": "2000-01-01T00:00:00Z",
+            "commit": "5151bdef3b4a14251a41b0991d233dae37e8bac7",
+        }
+        self.assertTrue(
+            CTL.durable_event_enforcement_applies(
+                event, {"enforcement_cutover": "2099-01-01T00:00:00Z"}
+            )
+        )
+
+    def test_packet_registration_cannot_cite_future_receipt(self):
+        head = CTL.run_git("rev-parse", "HEAD")
+        receipt_id = "future-receipt"
+        artifact = {
+            "kind": "fixture",
+            "path": "AGENT.md",
+            "repo": "foundation",
+            "status": "present",
+            "sha256": CTL.sha256_file(CTL.ROOT / "AGENT.md"),
+            "bytes": (CTL.ROOT / "AGENT.md").stat().st_size,
+            "commit": head,
+            "receipt_event_id": receipt_id,
+            "gate_role": "freeze_candidate",
+        }
+        receipt = {
+            "id": receipt_id,
+            "kind": "artifact",
+            "packet": "TEST-PACKET",
+            "at": "2026-07-11T23:00:00Z",
+            "commit": head,
+            "payload": {
+                "kind": "fixture",
+                "path": "AGENT.md",
+                "repo": "foundation",
+                "sha256": artifact["sha256"],
+                "bytes": artifact["bytes"],
+            },
+        }
+        packet = {"id": "TEST-PACKET", "artifacts": [artifact], "history": []}
+        with (
+            mock.patch.object(
+                CTL,
+                "packet_artifact_initial_records_at",
+                return_value={receipt_id: (head, copy.deepcopy(artifact))},
+            ),
+            mock.patch.object(CTL, "event_intro_commit", return_value="future-intro"),
+            mock.patch.object(CTL, "commit_is_ancestor", return_value=False),
+        ):
+            errors = CTL.artifact_status_replay_errors(
+                packet, {receipt_id: receipt}
+            )
+        self.assertTrue(
+            any("not an ancestor of its first packet registration" in error for error in errors),
+            errors,
+        )
 
     def test_historical_v13_freeze_does_not_depend_on_live_statuses(self):
         errors, _, context = CTL.validate_program(strict=True)
