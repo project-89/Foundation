@@ -45,6 +45,7 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from importlib.metadata import version as distribution_version
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Mapping, MutableMapping, Sequence
 
@@ -53,6 +54,7 @@ import numpy as np
 
 NP_SETERR_PRIOR = np.seterr(all="raise")
 NP_SETERR_CURRENT = np.geterr()
+JSONSCHEMA_VERSION = distribution_version("jsonschema")
 
 
 # ---------------------------------------------------------------------------
@@ -285,8 +287,8 @@ def validate_runtime(strict_blobs: bool) -> dict[str, Any]:
         failures.append(f"CPython {platform.python_version()} != 3.11.7")
     if np.__version__ != "2.3.4":
         failures.append(f"NumPy {np.__version__} != 2.3.4")
-    if jsonschema.__version__ != "4.25.1":
-        failures.append(f"jsonschema {jsonschema.__version__} != 4.25.1")
+    if JSONSCHEMA_VERSION != "4.25.1":
+        failures.append(f"jsonschema {JSONSCHEMA_VERSION} != 4.25.1")
     for name in THREAD_ENV:
         if os.environ.get(name) != "1":
             failures.append(f"{name}={os.environ.get(name)!r}")
@@ -312,7 +314,7 @@ def validate_runtime(strict_blobs: bool) -> dict[str, Any]:
     return {
         "python": platform.python_version(),
         "numpy": np.__version__,
-        "jsonschema": jsonschema.__version__,
+        "jsonschema": JSONSCHEMA_VERSION,
         "thread_environment": {name: os.environ[name] for name in THREAD_ENV},
         "np_seterr_prior": NP_SETERR_PRIOR,
         "np_seterr_current": NP_SETERR_CURRENT,
@@ -3485,7 +3487,10 @@ def validate_gradient_vector_fixtures(fixtures: Mapping[str, Any]) -> list[dict[
             if "pass_ep_reference" in expected and ep_pass != expected["pass_ep_reference"]:
                 raise RigInvalid("RIG-INVALID-G3-SELFTEST", f"{row['id']}/{block}/EP pass")
             conjunction = conjunction and bptt_pass
-            detail[block] = metrics
+            detail[block] = {
+                key: (value if math.isfinite(value) else "undefined-zero-candidate")
+                for key, value in metrics.items()
+            }
         if conjunction != row["expected_blockwise_conjunction"]:
             raise RigInvalid("RIG-INVALID-G3-SELFTEST", f"{row['id']} conjunction")
         traces.append({"id": row["id"], "passed": True, "detail": detail})
