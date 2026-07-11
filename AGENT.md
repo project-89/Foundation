@@ -6,7 +6,7 @@ a single day (2026-07-09), six of them the orchestrator's. The discipline is sca
 
 > **→ Then read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)** — the
 > distilled *judgment* (recurring traps, synthesis insights, roadmap, how to work with Michael). The
-> facts live in `git log` + `STATE.md`; that letter is the part that does not survive a context window.
+> facts live in `git HEAD` + `generated/` + `program/`; that letter preserves judgment across contexts.
 
 > **→ Then run `./foundationctl status` and `./foundationctl sessions`.** `STATE.md` is the compact
 > scientific synthesis; `program/` is the machine-checked claim/work/architecture graph; chat sessions
@@ -33,9 +33,9 @@ data, or NEITHER does.**
 - `passive_kernel.py:477` — `K_CRIT = 0.90  # critical medium op-point (routing_check.py:83 K_CRIT)`.
   Our arm was **pinned at a constant calibrated for a different substrate** (routing_check's 2D-XY
   torus edge). **N0 was never at criticality.**
-- `binding_by_relaxation.py` has exactly TWO arm functions — `arm_joint_relax` (:479), `arm_sequential`
-  (:487) — and a *task-instance shuffle*, but **NO random-medium null, ever** (grep = 0). The program's
-  ONLY positive has never faced the control that inverted the passive-kernel verdict.
+- The original `binding_by_relaxation.py` rig had only the joint/sequential arms and no random-medium
+  null. The matched 2026-07-10 follow-up supplied that missing control and binding survived. Preserve
+  both facts: the first vehicle was under-controlled; the repaired verdict is the clean organ positive.
 
 **THE SYMMETRY (the finding that matters most): the same flaw manufactured the strongest positive AND
 the strongest negative. The bias has no direction — it points wherever the asymmetry points.** We were
@@ -56,7 +56,8 @@ because it manufactured both of the earlier opposite framings.
   `K_CRIT` label imported from a different substrate. *Detector:* before importing ANY number/word, ask
   **which object** — bare/renorm · form/instance · static/dynamic · model-scope. Every catch went deeper.
 - **smuggling** (a derived value hidden inside a hypothesis binder). *Example:* the NK-jump conditional —
-  the guard is that **no hypothesis may contain `2/π` or `1/4`** (registry:629, grep-asserted). *Detector:*
+  the guard is that **no hypothesis may contain `2/π` or `1/4`** (`Foundation.Rung0.nelson_kosterlitz_jump`,
+  grep-asserted). *Detector:*
   grep the hypotheses of any conditional for the target value; if it's in the premises, the theorem is circular.
 - **passing-by-refusing** (an agent changes the instrument until the gate passes). *Example:* the rolling-EP
   fix agent **declined** to force a pass and reported VEHICLE-INFEASIBLE instead (verdict path byte-identical
@@ -80,16 +81,18 @@ because it manufactured both of the earlier opposite framings.
   after which referees killed two rigs in one day. *Fix (mandatory):* every referee prompt MUST carry
   **"a review that finds nothing is a FAILED review,"** and a referee that cannot return **FATAL** must be
   re-prompted until it can.
-- **THE AESTHETIC-INFERENCE PRIOR.** **Every aesthetically compelling inference this program tested turned
-  out wrong.** All eight:
-  1. criticality-is-beautiful → the-mind-lives-there — **contradicted** (the flow provably repels from 2/π).
+- **THE AESTHETIC-INFERENCE PRIOR.** Attractive interpretations in this program have repeatedly failed,
+  narrowed, or turned out to name the wrong object. Eight canonical corrections:
+  1. criticality-is-beautiful → use one imported operating point — **unsupported**; the arm was never at
+     criticality, and the evidence now requires a multiphase map rather than one universal point.
   2. 2/π-is-exact → name the helicity token "converges" — **down-tiered to CONSISTENT-WITH** (point estimate
      g_∞=0.504≈½, c_fit pinned at its −1 bound).
   3. bipartite-fixed-the-vortex → bipartite-fixes-routing — **refuted**; reciprocity is the axis, and a
      non-reciprocal K inside −∇H STILL cancels (`kuramotoGrad_eq_symPart`).
   4. δ-is-outside-EP — **refuted**; a Hermitian phase inside a cosine survives while a directed real coupling cancels.
   5. placement / dentate-gyrus buys something — **a quantization artifact** on a ruler quantized at 0.0625.
-  6. the-settle-organizes — **it contracts** (0.986→0.575 supervised, 0.814→0.053 unsupervised).
+  6. the-settle-organizes → **it contracts** — **refuted as stated**: that comparison mixed drive-space
+     and phase-space; verdict-scale depth decode rose 0.116→0.575→0.752 and was still rising.
   7. W2-was-the-wrong-ruler — **refuted by a control already sitting in the frozen JSON**.
   8. criticality-is-the-wrong-op-point — **the arm was never at criticality** ("the gradient is not dead").
 
@@ -109,11 +112,12 @@ No exceptions. "The rig passed" is not a result; "the rig beat the null that cou
 **These two claims have been borrowing each other's credibility. Separate them. Evidence for one is not
 evidence for the other.**
 
-**(i) "Energy-based physical systems can learn without backprop." — SUPPORTED (PROVEN-KERNEL).**
-`finiteTempEP` (`FiniteTempEP.lean:206`) is exact for any Fintype/energy/β: **IF the settled state is
-Gibbs, THEN the two-phase contrast IS the exact loss gradient.** CLR is a proven gradient flow
-(`CLR.lean:36`). EP's K-face **IS** LT-21's score identity with the TASK COST in place of I_H
-(`FiniteTempEP.lean:28`) — **ONE identity, two objectives.** Gradcheck 1.7e-11.
+**(i) "The finite-T two-phase contrast can supply a local learning identity." — PROVEN FORMAL CORE,
+RUNTIME OPEN.** `finiteTempEP` (`FiniteTempEP.lean:206`) is exact for any Fintype/energy/β: **IF the
+settled state is Gibbs, THEN the contrast IS the exact loss gradient.** CLR is a proven gradient flow
+(`CLR.lean:36`). EP's K-face is LT-21's score identity with TASK COST in place of I_H
+(`FiniteTempEP.lean:28`) — one identity, two objectives. Gradcheck 1.7e-11. This does **not** prove
+finite-depth engine parity, physical settling accuracy, scheduler isolation, or continual learning.
 **Caveat you must not drop:** T=0 EP is **Scellier–Bengio's envelope-theorem form**, carried not proven
 here (`FiniteTempEP.lean:48`) — **EP IS NOT OURS**; ours is the certified **finite-T** statement.
 *Untouched by everything below.*
@@ -136,12 +140,17 @@ The one end-to-end positive (**−46% PPL, backprop-off**) is a **Python prototy
 **"plateaus at F1 ≈ 0.025 because the entire frozen-branch CLR pathway was absent"** (`:16–17`) —
 **never replicated in the engine.**
 
+**CURRENT N2/ARCHITECTURE LEDGER:** the chain vehicle is formally VOID; the short-cycle amendment is
+retired; the C9 theory packet is a quarantined scout. Living Mind V3 is a synthesis-only declaration
+with 18 organs, 77 interfaces, 10 gaps, and 54 open/0 closed rungs. Its consistency PASS is not a
+scientific capability verdict. No complete mind, continual-language, or agency verdict exists.
+
 **THE CENTRAL FINDING — ASYMMETRIC OPTIMIZATION OF CONTROLS ("who gets swept").** See §0. Its frozen
 follow-ups are now inherited facts: passive-kernel arms tie at matched selection budget; binding survives
 the reservoir null; and "the gradient is dead" remains rejected. These repair the two old labels without
 establishing the larger coherence-first thesis.
 
-**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` remains the **only `kind: assumed` node in all 166**.
+**THE SECOND STRUCTURAL FACT.** `K_BKT = 2/π` remains the **only `kind: assumed` node in all 173**.
 `CLR.lean` proves repulsion only on the named `c=1` certificate slice; the later reconciliation shows the
 renormalized `c*≈0.607` bonds can pin at 2/π. Never collapse bare coupling, renormalized jump, memory edge,
 and task-optimal operating point into one object: the symmetric falsifier killed bare-2/π as the optimum
@@ -170,29 +179,24 @@ labelled. The label is the honest name for unfinished work — never permission 
 
 Authoritative sources, in order. **When prose and the compiler disagree, the compiler wins.**
 
-1. **`STATE.md`** — the live tracker (focus, ranked next actions, frozen tokens, frontiers). Run its
-   `⇄ SESSION PROTOCOL` block. **Caveat: STATE.md can lag** (it sat 44 nodes behind disk earlier this
-   arc). When its header disagrees with `git log` + `generated/registry.yaml`, trust the generated ledger.
-2. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine (two primitives, the substrate axioms,
+1. Run **`./foundationctl check --strict`**, `status`, and `sessions`; inspect exact `git HEAD`.
+2. Read **`generated/registry.yaml`**, `generated/program_status.md`, and the assigned packet/claims.
+   These are the compiled proof ledger and machine-checked work graph.
+3. Read **`STATE.md`** as compact synthesis, never as authority over those machine records.
+4. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine (two primitives, the substrate axioms,
    the one proven law, the constant-to-rung map, the epistemic ledger). If you read one theory file, this.
-3. **`docs/METHODOLOGY.md`** — the core loop + the four validation modes. Read once.
-4. **`ARCHITECTURE.md`** — how the repo enforces honesty (Lean = single source of truth; registry generated).
-5. **`SCAFFOLD_STATUS.md`** — compiler-confirmed state (trust over any prose that sounds finished).
-6. **`generated/registry.yaml`** — the node ledger, **auto-generated** by `gen_views`. A `proven` node
-   here is kernel-certified: `axiom_basis ⊆ {propext, Classical.choice, Quot.sound}`, `sorry: false`.
-7. **`generated/program_status.md` + the packet for your task** — generated operational view plus the
-   exact claim, assumptions, artifacts, role separation, and next legal transition. Never load every
-   dated document merely because it exists.
-8. **The dated errata + reconciliation docs** — `docs/ERRATA_2026-07-09.md` (both parts, E1–E11),
+5. **`docs/METHODOLOGY.md`** — the core loop + the four validation modes. Read once.
+6. **`ARCHITECTURE.md`** and **`SCAFFOLD_STATUS.md`** — repo rules and compiler-confirmed scaffold.
+7. **The dated errata + reconciliation docs** — `docs/ERRATA_2026-07-09.md` (both parts, E1–E11),
    `docs/SWEEP_RECONCILIATION_2026-07-09.md`, `docs/ARC_REVIEW_2026-07-09.md`. **Inherit these; never repeat them.**
-9. **Only then**, surface the specific prior work your task needs — from the index docs, not a blank grep:
+8. **Only then**, surface the specific prior work your task needs — from the index docs, not a blank grep:
    `docs/LT_MAP.md` (the 189-LT inventory + honest_status) · `docs/MIGRATION_STRATEGY.md` (the ordered
    Lean queue + next-10) · `docs/OPEN_DERIVATIONS.md` (the gap ledger: kind-A formalization vs kind-B physics).
 
-**Navigating the parent corpus** (`../` up to `06_intelligence/coherence_lattice/`): `research_registry/
-theorem_registry.yaml` `claim_label`s have **DRIFTED** — trust `LT_MAP.md`'s honest_status, not the tag.
-`journal/theory/YYYY-MM-DD-*.md` is the discovery trail (often the *real* story behind a polished paper).
-All surface-on-demand; **do not pre-load the 189 LT papers.**
+**Navigating the parent corpus:** use `foundationctl record-import`; it resolves the canonical nested
+repository even when a linked worktree lives elsewhere. Never hard-code `../`. Parent
+`research_registry/theorem_registry.yaml` labels have drifted — trust `LT_MAP.md` honest status.
+The dated journal is often the real story behind a polished paper. Surface on demand; do not pre-load it.
 
 ---
 
@@ -254,9 +258,9 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
 
 ## §6. Kernel state + methodology verdict (verify against disk)
 
-**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **166 nodes**, `node_count: 166`, allowlist
+**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **173 nodes**, `node_count: 173`, allowlist
 `{propext, Classical.choice, Quot.sound}` (some nodes use a 2-axiom subset — legal), **no `sorry`**,
-rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
+rung-clean, gate green. 172 `proven` + 1 `assumed` (= `K_BKT`).
 - Files landed this arc: `Cancellation.lean` (`antisym_dsum_symm_zero` — graph-independent;
   `kuramotoGrad_eq_symPart`) · `BindingRelaxation.lean` (`binding_omegaLimit_subset_critical` **CONDITIONAL
   on the unproven `hflow`**; uniqueness **CONDITIONAL on a named convexity hypothesis, NEVER global**) ·
@@ -268,8 +272,17 @@ rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
   energy is **unbounded-below and multivalued on the torus**, so EP's Gibbs premise fails. The frozen
   fair-gain channel test nevertheless found ω and clamp equally informative for inference; this is now an
   EP-legality-of-learning defect, not an information-transmission defect. Live EP training still needs the clamp.
-- `registry:59` pins **WHERE** the BKT edge sits (the edge locus), **NOT 2/π** itself. `registry:629`: the NK
-  jump is **CONDITIONAL and NOT proven**; **2/π stays IMPORTED**; no hypothesis contains 2/π or 1/4.
+- `Foundation.Bessel.band_edge_is_KBKT` pins **WHERE** the BKT edge sits, not 2/π itself.
+  `Foundation.Rung0.nelson_kosterlitz_jump` is **CONDITIONAL, not the missing physics premise**;
+  **2/π stays IMPORTED** and no hypothesis contains 2/π or 1/4.
+
+**C9 SCOPE FIREWALL.** Seven new nodes — `windingResidual_closure`,
+`anchoredUniformCycleHessian_posDef`, `c9StrictBranches_card`,
+`c9Principal_cos_pos_iff_mem`, `c9ConstraintBranchHessian_posDef`,
+`c9StrictIndex_cos_pos`, and `isolationBoundary_of_globalQuadraticLower` — prove only a constraint-
+subsystem analytic skeleton. They do **not** construct a concrete `Fin 9` root, prove persistence in full
+N1, certify four basins, or supply a path-crossing barrier. The exact-rational C9 checker in CI is an
+instrument regression with negative countermodels, not vehicle feasibility or steering evidence.
 
 **METHODOLOGY VERDICT (`docs/ARC_REVIEW_2026-07-09.md` §5, ERRATA E7):**
 - **The automated HARD GATES are LOAD-BEARING.** The anti-PPL pre-cert genuinely aborted a false token at
@@ -298,8 +311,8 @@ rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
 - **`SCAFFOLD_STATUS.md`:** keep it honest. Uncompiled Lean is `unverified-pending-build`, not done.
 
 **Repo hygiene (mechanical, load-bearing):**
-- **`foundation/` is a NESTED git repo** (its own `.git`; `git rev-parse --show-toplevel` = this dir).
-  **Never `git add` foundation from the parent** wayfaring repo — you'll capture it as a blob and corrupt state.
+- **Foundation is its own git repository.** The primary checkout is nested in wayfaring; linked worktrees
+  may live elsewhere. **Never stage Foundation from the parent** — you can capture it as a blob and corrupt state.
 - **ONE lake user at a time.** `lake build` / `ci/check.sh` hold a build lock; do not launch concurrent lake
   builds. `gen_views` runs *interpreted* (`lake env lean --run`) — no native mathlib compile.
 - **The gate is machine-enforced:** `bash ci/check.sh` runs build · axiom gate · generated-purity · certs.
@@ -307,9 +320,10 @@ rung-clean, gate green. 165 `proven` + 1 `assumed` (= `K_BKT`).
   `.github/workflows/foundation-ci.yml`; local full-gate receipts remain authoritative until a remote run exists.
 - **Provider-neutral coordination is machine-enforced:** `./foundationctl check --strict` validates claim,
   packet, organ, evidence, role-separation, dependency, transition, and WIP invariants. `session-start`
-  refuses overlapping write scopes; `handoff` and `record-artifact` emit immutable committed events.
-  Codex/Fable/Hermes may share the bus, but same-model or cross-model agent review is still not an
-  independent scientific replication.
+  refuses overlapping write scopes; durable mutations write content-addressed events that must be
+  committed with the work. The Codex/Fable/Hermes bus is cooperative local storage, not an automatic
+  network wakeup service: harnesses must poll or install an adapter. Fresh provider/model context is
+  procedural separation, never independent scientific replication.
 
 ---
 

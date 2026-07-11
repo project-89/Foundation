@@ -18,8 +18,9 @@
   "evidence": [
     {"kind": "implementation", "path": "foundationctl", "status": "present"},
     {"kind": "test", "path": "tests/test_foundationctl_integration.py", "status": "present"},
-    {"kind": "referee", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "referee", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "final-release-referee", "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "A temporary-repository exploit mutates durable state, forges a stage/evidence edge, overlaps an aliased lease, or silently drops a corrupted bus record while all committed checks pass.",
-  "next_obligation": "Re-referee the repaired exact commit; only then promote the packet and keep the threat-model boundary explicit."
+  "next_obligation": "Retain building until a separately authorized lifecycle action attaches the required verified built-candidate receipt; keep the cooperative-local threat boundary and provider polling requirement explicit."
 }
