@@ -1,0 +1,33 @@
+{
+  "actor": "codex-n2-theory-scout",
+  "at": "2026-07-11T10:48:49Z",
+  "branch": "codex/n2-c9-theory",
+  "commit": "005c6f4b55c3c6c08ba03e37e9be1fc5efcc5c9d",
+  "content_sha256": "b65edccee21bb652e31d6c47977a656e7aa8fc6ffb6028d12878a90ab7a8c735",
+  "id": "20260711T104849Z-LM-N2-C9-THEORY-handoff-b65edccee21b",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator cherry-picks through this handoff, regenerates registry, and runs exact integrated Lean/full CI.",
+      "CI may wire the checker only as a labeled scout regression; COUNTERMODEL exit zero must not count as positive evidence.",
+      "Before durable schema use, cross-assert evaluator/spec constants and cap/canonicalize rational spellings.",
+      "No transition, promotion, sweep, or continuation is authorized."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260711T104724Z-codex-n2-theory-scout-a48cbccc",
+    "status": "complete",
+    "summary": "Persisted the fresh read-only re-review of exact repair commit 4bce891. Verdict is PASS-WITH-PUNCHES for the quarantined schema-v1 self-test and Lean analytic skeleton. The prior Decimal FATAL is repaired; exact Fraction arithmetic, the rounded-down regression, fixed genesis linkage, unsupported-metadata rejection, and three executable countermodels were confirmed. This is not C9 feasibility or full-N1 evidence and the packet remains scout.",
+    "validation": [
+      "fresh referee verdict: PASS-WITH-PUNCHES on exact 4bce891",
+      "rounded-down sqrt exploit rejects after checkpoint payload rehash",
+      "Python suite: 5/5 PASS",
+      "countermodels confirmed: saddle -1, gauge 0, chord 10 versus curved path 1",
+      "Lean wording confirms no concrete Fin 9 root and no path-crossing theorem"
+    ]
+  },
+  "schema_version": 1
+}
