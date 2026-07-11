@@ -215,11 +215,13 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
     def test_merged_concurrent_review_frontier_blocks_conservatively(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "concurrent-review-frontier")
-            packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
+            packet_id = "FND-LEAN-MIND-BRIDGES"
+            referee_actor = "fresh-runtime-referee"
+            packet_path = repo / f"program/packets/{packet_id}.json"
             history_before = json.loads(packet_path.read_text(encoding="utf-8"))["history"]
-            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_1_REFEREE_2026-07-11.md"
+            report = "docs/EP_RUNTIME_BRIDGE_REFEREE_V2_2026-07-11.md"
             report_sha = hashlib.sha256((repo / report).read_bytes()).hexdigest()
-            receipt = "20260711T161656Z-LM-SEMANTIC-EAR-MOUTH-artifact-706c09dc6aa9"
+            receipt = "20260711T152156Z-FND-LEAN-MIND-BRIDGES-artifact-29abb0619e4c"
             base = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
 
             def write_review(
@@ -228,15 +230,15 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 core = {
                     "schema_version": 1,
                     "kind": "referee",
-                    "packet": "LM-SEMANTIC-EAR-MOUTH",
-                    "actor": "fresh-ear-mouth-referee",
+                    "packet": packet_id,
+                    "actor": referee_actor,
                     "at": at,
                     "commit": base,
                     "branch": branch,
                     "payload": {
                         "session": f"concurrent-{verdict.lower()}-fixture",
                         "role": "referee",
-                        "review_kind": "prereg",
+                        "review_kind": "design",
                         "verdict": verdict,
                         "report": report,
                         "sha256": report_sha,
@@ -249,7 +251,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 }
                 canonical = json.dumps(core, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
                 digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-                event_id = f"{stamp}-LM-SEMANTIC-EAR-MOUTH-referee-{digest[:12]}"
+                event_id = f"{stamp}-{packet_id}-referee-{digest[:12]}"
                 event = dict(core, id=event_id, content_sha256=digest)
                 path = repo / "program/events" / f"{event_id}.json"
                 path.write_text(
@@ -295,17 +297,17 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             start = run(
                 repo,
                 "./foundationctl", "session-start",
-                "--actor", "fresh-ear-mouth-referee", "--provider", "other",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "referee",
+                "--actor", referee_actor, "--provider", "other",
+                "--packet", packet_id, "--role", "referee",
                 "--mode", "write", "--path", report,
-                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+                "--path", f"program/packets/{packet_id}.json",
                 expect=0,
             )
             sid = start.stdout.splitlines()[0]
             blocked = run(
                 repo,
                 "./foundationctl", "transition",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
+                "--packet", packet_id, "--to", "frozen",
                 "--session", sid, "--reason", "concurrent FATAL must dominate PASS",
             )
             self.assertEqual(blocked.returncode, 2)
