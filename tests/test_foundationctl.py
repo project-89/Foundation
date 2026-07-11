@@ -473,6 +473,7 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(errors, [])
         architecture = context["architecture"]
         self.assertEqual(architecture["id"], "LM-ARCH-V3")
+        self.assertEqual(architecture["schema_version"], 3)
         self.assertEqual(architecture["map_status"], "synthesis_only")
         self.assertIn("WORLD", {organ["id"] for organ in architecture["organs"]})
         self.assertGreaterEqual(len(architecture["interfaces"]), 70)
@@ -482,6 +483,37 @@ class ProgramValidationTests(unittest.TestCase):
             {"ABLATION-LANGUAGE-REMOVABLE"},
         )
         self.assertTrue(all("from_port" in item and "latency" in item for item in architecture["interfaces"]))
+        self.assertEqual(
+            {
+                profile["id"]: len(profile["bindings"])
+                for profile in architecture["capability_profiles"]
+            },
+            {
+                "PROFILE-MINIMAL-ADAPTIVE": 9,
+                "PROFILE-CONTINUAL-LANGUAGE": 7,
+                "PROFILE-AUTONOMOUS-NONLINGUISTIC": 0,
+                "PROFILE-PI-PRODUCT": 7,
+                "PROFILE-ANALOG": 9,
+            },
+        )
+        autonomous = next(
+            item for item in architecture["capability_profiles"]
+            if item["id"] == "PROFILE-AUTONOMOUS-NONLINGUISTIC"
+        )
+        self.assertEqual(autonomous["control_class"], "autonomous_candidate")
+        self.assertEqual(autonomous["controller"]["id"], "AGENCY")
+        self.assertTrue(autonomous["claims_grounded_autonomous_loop"])
+        self.assertTrue(all(
+            profile["counts_as_autonomy_evidence"] is False
+            and all(binding["counts_as_autonomy_evidence"] is False for binding in profile["bindings"])
+            for profile in architecture["capability_profiles"]
+        ))
+        pi_path = next(
+            item for item in architecture["capability_paths"]
+            if item["id"] == "PATH-PI-PRODUCT"
+        )
+        self.assertIn("externally_scripted_grounded_loop", pi_path["required_capabilities"])
+        self.assertNotIn("grounded_world_loop", pi_path["required_capabilities"])
 
     def test_semantic_composite_rungs_close_independently_with_exact_receipts(self):
         errors, _, context = CTL.validate_program(strict=True)
@@ -869,6 +901,115 @@ class ProgramValidationTests(unittest.TestCase):
             "capability profile identity replaced",
             rename_capability_profile,
             "required capability profile drift",
+        )
+
+        def remove_required_profile_binding(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            profile["bindings"] = [
+                item for item in profile["bindings"]
+                if item["target"] != {"organ": "EAR", "port": "archive_replay"}
+            ]
+
+        rejected(
+            "missing profile binding cannot borrow from omitted ARCHIVE",
+            remove_required_profile_binding,
+            "required input EAR.archive_replay has 0 active sources",
+        )
+
+        def duplicate_profile_producer(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            duplicate = copy.deepcopy(profile["bindings"][0])
+            duplicate["id"] = "BIND-MINIMAL-EAR-REPLAY-OFF-DUPLICATE"
+            profile["bindings"].append(duplicate)
+
+        rejected(
+            "duplicate profile producer",
+            duplicate_profile_producer,
+            "required input EAR.archive_replay has 2 active sources",
+        )
+
+        def smuggle_omitted_organ_as_profile_source(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            binding = next(
+                item for item in profile["bindings"]
+                if item["target"] == {"organ": "EAR", "port": "archive_replay"}
+            )
+            binding["source"]["kind"] = "organ_port"
+            binding["source"]["id"] = "ARCHIVE.replay_drive"
+
+        rejected(
+            "omitted organ producer smuggled through profile binding",
+            smuggle_omitted_organ_as_profile_source,
+            "an omitted organ cannot be smuggled in as a profile producer",
+        )
+
+        def profile_binding_unknown_port(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            profile["bindings"][0]["target"]["port"] = "oracle_replay"
+
+        rejected(
+            "profile binding targets unknown port",
+            profile_binding_unknown_port,
+            "unknown target input port EAR.oracle_replay",
+        )
+
+        def profile_binding_payload_mismatch(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            profile["bindings"][0]["payload"]["units"] = "oracle units"
+
+        rejected(
+            "profile binding payload mismatch",
+            profile_binding_payload_mismatch,
+            "payload units mismatches target EAR.archive_replay",
+        )
+
+        def profile_binding_clock_mismatch(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            profile["bindings"][0]["consumer_clock"] = "C5"
+            profile["bindings"][0]["consumer_phase"] = "before_C5_read"
+
+        rejected(
+            "profile binding clock mismatch",
+            profile_binding_clock_mismatch,
+            "consumer clock absent from target port",
+        )
+
+        def inflate_external_profile_to_autonomy(architecture):
+            profile = next(
+                item for item in architecture["capability_profiles"]
+                if item["id"] == "PROFILE-MINIMAL-ADAPTIVE"
+            )
+            profile["control_class"] = "autonomous_candidate"
+            profile["claims_autonomy"] = True
+            profile["claims_grounded_autonomous_loop"] = True
+            profile["controller"] = {
+                "kind": "included_organ",
+                "id": "AGENCY",
+                "description": "Adversarial autonomy inflation with AGENCY omitted.",
+            }
+
+        rejected(
+            "external controller relabelled as autonomy",
+            inflate_external_profile_to_autonomy,
+            "claims autonomy without active AGENCY->MOUTH->WORLD decision route",
         )
 
         def free_form_phase(architecture):
