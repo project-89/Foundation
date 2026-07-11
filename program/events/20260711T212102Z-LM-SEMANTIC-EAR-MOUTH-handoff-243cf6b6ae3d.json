@@ -1,0 +1,26 @@
+{
+  "actor": "codex-ear-mouth-builder",
+  "at": "2026-07-11T21:21:02.113797Z",
+  "branch": "codex/semantic-v13-builder",
+  "commit": "6be346c30fab8ddcc9105489626dfa180d9b465c",
+  "content_sha256": "243cf6b6ae3d2c5de37ed18e9f0266f1bfd6b80aa328dca5f8eea77e7381b9f8",
+  "id": "20260711T212102Z-LM-SEMANTIC-EAR-MOUTH-handoff-243cf6b6ae3d",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh independent built-rig referee reviews source commit 850ac697ca3143ac8d23b61fdf154388074d8e15 and all five built_candidate receipts. Only referee PASS may transition ready_to_fire and hand the frozen rig to the executor for calibration."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T185111Z-codex-ear-mouth-builder-e79a9912",
+    "status": "complete",
+    "summary": "Built and hardened the exact frozen semantic ear/body/mouth v1.3 five-blob rig at source commit 850ac697ca3143ac8d23b61fdf154388074d8e15. Independent static machinery audit PASS. Clean CPython 3.11.7 smoke is non-scientific with token SMOKE-MACHINERY-PASS and artifact SHA-256 166adca249d0b0b8622d985e4d3cef0a0906c03ffd2fef476160e354b7f148fd; independent adjudicator valid=true. Five content-addressed built_candidate receipts are bound in the packet. No calibration or verdict mode ran; packet deliberately remains building.",
+    "validation": [
+      "Static audit PASS; exact compile/schema/fixture/mutation/schedule checks PASS; clean smoke all 14 checks true, 132 mutations, scientific=false, gates null, cursor 0; adjudicator valid=true; foundationctl check --strict PASS (26 claims, 9 packets, 96 events, 18 organs, 180 Lean nodes); foundationctl render --check PASS after ledger render."
+    ]
+  },
+  "schema_version": 1
+}
