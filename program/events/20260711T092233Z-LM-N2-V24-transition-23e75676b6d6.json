@@ -1,0 +1,19 @@
+{
+  "actor": "codex-n2-v24-artifact-adjudicator",
+  "at": "2026-07-11T09:22:33Z",
+  "branch": "codex/foundation-integration",
+  "commit": "70dacd61b553b5e09028bddf31ef94d66eb40ebc",
+  "content_sha256": "23e75676b6d6ef3a0f419005fbf8018298e947b8f577b4cba30db97241acd680",
+  "id": "20260711T092233Z-LM-N2-V24-transition-23e75676b6d6",
+  "kind": "transition",
+  "packet": "LM-N2-V24",
+  "payload": {
+    "evidence_event_id": "20260711T092232Z-LM-N2-V24-referee-31ad52199f4c",
+    "from": "running",
+    "reason": "Artifact adjudication confirms VEHICLE-INFEASIBLE-MULTISTABILITY; chain vehicle is dead and no downstream scientific token is licensed.",
+    "role": "adjudicator",
+    "session": "20260711T092232Z-codex-n2-v24-artifact-adjudicator-4fe9a75d",
+    "to": "void"
+  },
+  "schema_version": 1
+}

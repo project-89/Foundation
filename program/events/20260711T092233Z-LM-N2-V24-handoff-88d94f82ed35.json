@@ -1,0 +1,30 @@
+{
+  "actor": "codex-n2-v24-artifact-adjudicator",
+  "at": "2026-07-11T09:22:33Z",
+  "branch": "codex/foundation-integration",
+  "commit": "70dacd61b553b5e09028bddf31ef94d66eb40ebc",
+  "content_sha256": "88d94f82ed353f5bab6f11c19981c9c99f8ff6f3f506db5d2b7d02202cce2215",
+  "id": "20260711T092233Z-LM-N2-V24-handoff-88d94f82ed35",
+  "kind": "handoff",
+  "packet": "LM-N2-V24",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-N2-V24.json",
+      "?? program/events/20260711T092232Z-LM-N2-V24-referee-31ad52199f4c.json",
+      "?? program/events/20260711T092233Z-LM-N2-V24-transition-23e75676b6d6.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Update claim/state and open no new vehicle without design review."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260711T092232Z-codex-n2-v24-artifact-adjudicator-4fe9a75d",
+    "status": "complete",
+    "summary": "Artifact PASS recorded and LM-N2-V24 landed VOID. PASS is quarantined to vehicle infeasibility and cannot support steering efficacy or §13.",
+    "validation": [
+      "docs/referee_transcripts/N2_V24_ARTIFACT_ADJUDICATION_2026-07-11.md"
+    ]
+  },
+  "schema_version": 1
+}
