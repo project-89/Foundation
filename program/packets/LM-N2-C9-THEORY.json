@@ -49,7 +49,7 @@
   "artifacts": [
     {"kind": "design-review", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"},
     {"kind": "replication-continuation-gate", "path": "docs/N2_C9_REPLICATION_GATE_2026-07-11.md", "status": "present"},
-    {"kind": "lean-theory", "path": "Foundation/Rung0_Substrate/CycleWinding.lean", "status": "present"},
+    {"kind": "lean-theory", "path": "Foundation/Rung0_Substrate/CycleWinding.lean", "status": "verified", "sha256": "6395b9e66d82c8feba44eca423a6305d649ad64d022ed1ba5281dfd60186498b", "bytes": 24106, "commit": "c4ad60ac42acb70eb9203e431970dac4664ee779", "receipt_event_id": "20260711T193836Z-LM-N2-C9-THEORY-artifact-48067a0ffd96"},
     {"kind": "instrument-checker", "path": "certs/n2_strict_minima/check.py", "status": "present"},
     {"kind": "mutation-fixtures", "path": "experiments/n2_strict_minima/fixtures", "status": "present"},
     {"kind": "instrument-self-test", "path": "certs/n2_strict_minima/test_checker.py", "status": "present"},
