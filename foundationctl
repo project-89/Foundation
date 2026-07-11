@@ -1717,11 +1717,29 @@ def session_owns_event_path(session: dict[str, Any], path_text: str) -> bool:
     except ProgramError:
         return False
     payload = event.get("payload", {}) if isinstance(event, dict) else {}
-    return (
+    session_owned = (
         event.get("packet") == session.get("packet")
         and isinstance(payload, dict)
         and payload.get("session") == session.get("id")
     )
+    if session_owned:
+        return True
+    if session.get("role") != "integrator" or event.get("packet") != session.get("packet"):
+        return False
+    if event.get("id") != path.stem or event.get("content_sha256") != event_content_sha256(event):
+        return False
+    try:
+        started = parse_time(session["started_at"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    current_bytes = path.read_bytes()
+    for commit in run_git("log", "--all", "--format=%H", "--", path_text).splitlines():
+        try:
+            if commit_time(commit) <= started and committed_file_bytes(commit, path_text) == current_bytes:
+                return True
+        except (ProgramError, ValueError):
+            continue
+    return False
 
 
 def ensure_session_changes_covered(session: dict[str, Any]) -> None:

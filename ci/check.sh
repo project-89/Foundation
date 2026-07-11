@@ -52,6 +52,12 @@ echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 ./foundationctl render --check
 "$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
 
+echo "== Gate 3.6: quarantined N2 strict-minimum instrument regressions =="
+# This is a schema-v1 self-test, not C9 feasibility evidence. Its three executable
+# countermodels intentionally PASS when they reproduce a saddle, gauge null, and
+# false sampled-chord barrier; exit zero must never be counted as a positive basin.
+"$CERT_PYTHON" certs/n2_strict_minima/test_checker.py
+
 echo "== Gate 7: generated/ is a pure function of the build + program records =="
 git diff --exit-code generated/registry.yaml generated/program_status.md generated/program_graph.json \
   || { echo "FAIL: generated views are stale — run gen_views and './foundationctl render', then commit"; exit 1; }

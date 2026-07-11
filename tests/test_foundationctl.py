@@ -196,6 +196,20 @@ class ProgramValidationTests(unittest.TestCase):
         event["payload"]["decision"] = "fire"
         self.assertNotEqual(CTL.event_content_sha256(event), digest)
 
+    def test_integrator_may_import_only_exact_preexisting_same_packet_event(self):
+        path = CTL.EVENTS_DIR / "20260711T100726Z-LM-N2-C9-THEORY-handoff-0beab7692d84.json"
+        self.assertTrue(path.is_file())
+        session = {
+            "id": "integration-session",
+            "role": "integrator",
+            "packet": "LM-N2-C9-THEORY",
+            "started_at": "2099-01-01T00:00:00Z",
+        }
+        relative = str(path.relative_to(CTL.ROOT))
+        self.assertTrue(CTL.session_owns_event_path(session, relative))
+        self.assertFalse(CTL.session_owns_event_path(dict(session, role="builder"), relative))
+        self.assertFalse(CTL.session_owns_event_path(dict(session, packet="OPS-CONTROL-PLANE"), relative))
+
     def test_architecture_paths_and_interfaces_are_typed(self):
         errors, _, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
