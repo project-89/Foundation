@@ -56,25 +56,37 @@ Q2 is only adjudicated if at least one learned arm passes Q1 (no head-to-head be
      joint-satisfaction J ≈ 0.556 means ~44% of settles land in defect basins).
   3. **Census, per instance:** `N_census = 64` free settles (depth 300, the binding precedent) from
      varied random inits (seed stream 424247); a label is a CERTIFIED BASIN iff (a) occupancy ≥ 2,
-     (b) stability: 8/8 perturbation probes (σ = 0.05 rad, re-settle) return the same label, AND
-     (c) **barrier separation (the flatness guard):** for each certified pair, the scaffold energy
-     along the linear interpolation between their settled states exceeds BOTH endpoint energies by a
-     pinned `ε_barrier = 0.05·|E_endpoint|` at its max (the ridge probe) — flat-connected labels merge
-     into one basin.
+     (b) stability: 8/8 perturbation probes (σ = 0.05 rad, re-settle depth 300) return the same
+     label, AND (c) **barrier separation (the flatness guard; constants re-pinned per round-4 S2/M1 —
+     the v2.3 `0.05·|E_endpoint|` compared an INTENSIVE barrier to an EXTENSIVE energy and would have
+     merged everything, spuriously VOIDing the vehicle):** for each certified pair, the SCAFFOLD
+     energy (drive off) along the per-site WRAPPED-difference linear interpolation between their
+     settled states must exceed the HIGHER-energy endpoint by **`ε_barrier = 0.25·K_int`** (a quarter
+     of one medium bond — the intensive, bond-scale unit of a genuine defect barrier) at the path max;
+     otherwise the labels MERGE into one basin. Disclosure (one-sided by geometry): any straight path
+     from A to B must cross A's basin boundary, so path-max ≥ true saddle — geometric false-MERGE is
+     impossible; false-SEPARATE (a curved flat valley whose straight chord climbs an irrelevant bump)
+     remains possible and is the disclosed residual risk.
   4. **B = the number of certified basins per instance**, fixed BEFORE any training; keep instances
      with B ≥ 4. **If no instance in the pinned family reaches B ≥ 4 at the selected K_int, the frozen
      token is `VEHICLE-INFEASIBLE-MULTISTABILITY`** — a VOID outcome, never silent re-tuning.
-  N2's ear one-hot dim tracks B (+OTHER, below); A2's matrix likewise; the §1b kernel is defined over
-  the certified labels.
-- **Open-set labels (v2.3, round-3 S1 — the dynamics can leave the certified set; up to 40% of train
-  non-follows may land in third basins):** TRAIN — a pair whose realized `b_{t+1}` is uncertified maps
-  to a single `OTHER` class (kept, not dropped — preserves the stream's transition-rate integrity);
-  the OTHER-rate is REPORTED and gated: rate > 0.15 ⇒ the census under-covers the reachable set ⇒
-  `VOID(census-inadequate)`. N2's readout and A2's matrix train over B+1 classes (OTHER is a target
-  class, never actuated). TEST — ear input = nearest certified label by decode cost; actuation
-  distributions are restricted to the B certified classes (renormalized); prescriptions are drawn over
-  certified basins only; the hop is scored against the prescribed basin as usual. G1a's class set =
-  B + OTHER, stated.
+  The §1b kernel is defined over the certified labels; class shapes below (round-4 M2).
+- **Open-set labels (v2.3 round-3 S1; shapes + source-side handling pinned per round-4 M2):**
+  **OTHER is a TARGET-ONLY class.** Input side (both phases, both arms): any uncertified label —
+  a train-stream `b_t` after a non-follow, or a test-time read — maps to the NEAREST certified label
+  by decode cost, so N2's ear one-hot dim = **B** and A2's matrix rows = **B** (source classes).
+  Target side (train): a pair whose realized `b_{t+1}` is uncertified keeps target class `OTHER`
+  (kept, not dropped — preserves the stream's transition-rate integrity), so N2's readout and A2's
+  matrix columns = **B+1** (A2 is **B × (B+1)**). The OTHER-rate is REPORTED and gated: rate > 0.15 —
+  a frozen CONVENTION (~⅜ of the worst-case 40% non-follow budget), not a derived bound — ⇒ the
+  census under-covers the reachable set ⇒ `VOID(census-inadequate)`. Actuation distributions are
+  restricted to the B certified classes (renormalized; OTHER never actuated); prescriptions are drawn
+  over certified basins only; hops scored against the prescribed basin as usual. G1a's class set =
+  B + OTHER (targets), stated.
+- **Instances (pinned per round-4 M3):** ONE instance per verdict seed, drawn from rng stream
+  **424249**. The calibration census (§5) selects K_int ONLY; **the census is RE-RUN on each verdict
+  seed's instance at the frozen K_int** (calibration basins cannot supply verdict-instance basins),
+  and each seed's rig sizes to its own per-instance B.
 - **HONEST DYNAMICS (v2, replaces v1's refuted premise):** at T=0 the free spontaneous transition rate
   is ZERO (`BASIN_CREDIT_T:138`) — there is NO free basin process. All transitions in this rig are
   DRIVEN (§1b) or ACTUATED (§7). The A0 do-nothing floor is expected ≈ 0 and is reported as such.
@@ -215,7 +227,7 @@ selected cell).
   medium; arm-neutral — referee-confirmed). Census settle depth = 300 (pinned, §1).
 - Null seed streams (pinned): N-frozen-osc inits stream **424248**; N-frozen-mat Dirichlet rows stream
   424246 (§4); census inits 424247; K2 init 424245; W_rand 424243; W_struct mask 424244; kernel
-  successor sets 424242.
+  successor sets 424242; verdict-instance draws 424249 (§1, round-4 M3).
 - Inner fold selects on TRAINING sequences; outer fold scores HELD-OUT sequences never seen by any
   selection step. 2-fold cross-fit (binding reservoir precedent, `nested_cv_lift`). **No arm is pinned
   at an imported constant; no arm tunes on the score it is graded on.**
@@ -271,11 +283,14 @@ selected cell).
 ## §7 RULER (frozen)
 
 **TRAJECTORY-CONSISTENCY only:** fraction of prescribed hops realized. **Actuation cadence (pinned per
-re-referee M2, hold-per-hop):** at hop start, read `b_t` from the SETTLED state (the training
-distribution — never mid-transit flicker), compute the arm's drive ONCE, hold it constant for
-**exactly `N_HOP_SETTLE = 300` actuated settle steps** (binding `N_SETTLE_VERDICT=300` precedent),
-re-read at the checkpoint. Hop k is REALIZED iff the π₀ label at the checkpoint equals the prescribed
-basin. A state that never leaves basin A scores 0 on that hop. `L_seq = 3` hops per sequence,
+re-referee M2; checkpoint re-pinned per round-4 S1 — a label decoded UNDER DRIVE can be an elastic
+TILT, a drive-displaced equilibrium past the decode boundary that never entered the target basin):**
+at hop start, read `b_t` from the settled DRIVE-OFF state, compute the arm's drive ONCE, hold it
+constant for **exactly `N_HOP_SETTLE = 300` actuated settle steps** (binding `N_SETTLE_VERDICT=300`
+precedent), then **switch the drive OFF, free-re-settle for 300 steps, and decode.** Hop k is REALIZED
+iff the DRIVE-OFF settled label equals the prescribed basin — "hop" means ENTERED THE BASIN by
+construction (re-aligning the ruler with §1b's separatrix claim); the next hop's ear reads this same
+drive-off label. G2's planted pattern is certified against this same drive-off ruler. A state that never leaves basin A scores 0 on that hop. `L_seq = 3` hops per sequence,
 **`N_seq = 48` held-out T-sampled sequences per seed/fold** (`n_eff = N_seq = 48` — hops within a
 sequence are correlated, a missed early hop dooms later ones, so sequences are the independent unit;
 the "both hop directions" clause of v2.0 is DELETED per re-referee S1 — T is directed and reverse hops
@@ -340,6 +355,13 @@ reusing §1/§2 machinery by import or faithful port (cite source lines in code)
 checkpoint/resume-safe. The rig refuses `--run` until this doc's gate-commit is clean. Opus
 FATAL-capable referee reviews the BUILT rig against this doc before the gate-commit that arms `--run`.
 Verdict fires via `nohup` against the gate commit.
+
+**Census-pilot-first sequencing (round-4 M4, mandatory):** the builder implements and runs the CENSUS
+PILOT (census + K_int bootstrap on the calibration seeds) FIRST, and reports the per-K_int B
+distribution and occupancy histogram BEFORE building the arm/null machinery — the ≥4-diverse-defect-
+basins question is the campaign's live feasibility risk and must be answered at minimum build cost.
+**`N_census = 64` is FROZEN against adaptive inflation:** re-rolling a failed census until B ≥ 4 is
+tuning the instrument on its outcome — the `VEHICLE-INFEASIBLE-MULTISTABILITY` VOID must fire instead.
 
 ## §11 REFEREE RECORD
 
@@ -406,3 +428,23 @@ disclosed EAR_GRAD_SIGN calibration precedent. M3 → five cross-reference repai
 per-arm-null footer + generic T2 transforms, §5 null budget enumeration + N-frozen-osc stream 424248,
 §8 VOID list incl. G0 + census tokens, §6 header G4 scope). Re-freeze at the v2.3 gate-commit; the
 rig's `--run` gate must reference the v2.3 commit or later.
+
+## §12c v2.4 AMENDMENT RECORD (2026-07-11 — trigger: round-4 referee PASS-WITH-PUNCHES on the v2.3 census redesign; FINAL FREEZE)
+
+Round-4 (same referee, census-scope only) confirmed the v2.3 architecture — clamp genuinely breaks
+U(1) and kills the net-torque slide; dynamical census is the right object; ridge probe geometrically
+one-sided in the safe direction (false-merge impossible; false-separate the disclosed residual);
+bootstrap order sound; VOID tokens honest; all v2.3 cross-reference repairs verified landed — and
+returned six punches, all folded verbatim here: **S1** the driven-state checkpoint could score elastic
+TILTS as hops → §7 re-pinned: after the 300 actuated steps, drive OFF + free re-settle 300 + decode;
+hop = ENTERED THE BASIN; ear reads the drive-off label; G2 certified against the same drive-off ruler.
+**S2** `ε_barrier = 0.05·|E_endpoint|` was intensive-vs-extensive broken (would merge everything and
+spuriously VOID) → re-pinned `ε_barrier = 0.25·K_int` vs the higher-energy endpoint. **M1** wrapped
+per-site interpolation, scaffold-only probe energy, probe/stability depths stated, one-sidedness
+disclosure. **M2** OTHER is TARGET-only; input side maps uncertified → nearest certified (train AND
+test, both arms; ear rows B, A2 = B×(B+1)); 0.15 stated as frozen convention. **M3** one instance per
+verdict seed (stream 424249); census RE-RUN per verdict instance at frozen K_int; per-seed B sizing.
+**M4** census-pilot-first sequencing mandated in §10; N_census=64 frozen against adaptive re-rolls.
+Round-4's own words: "Nothing here requires another redesign." **v2.4 = the FROZEN verdict text**;
+the rig's `--run` gate must reference the v2.4 commit or later. Remaining pipeline: builder finishes
+against v2.4 → census pilot report → built-rig FATAL-capable referee → arm `--run` → fire.

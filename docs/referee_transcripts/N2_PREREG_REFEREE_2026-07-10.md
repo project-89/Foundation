@@ -187,3 +187,48 @@ omitted G0; T2 undefined if A2 alone STEERS (scope generically). (Carried note: 
 VOID" vs G4 report-only.)
 
 **VERDICT: FATAL (census) — redesign §1 vehicle spec per F1; fold S1/S2/M1/M2/M3. All folded in v2.3.**
+
+---
+---
+
+# ROUND 4 — REVIEW of the v2.3 CENSUS REDESIGN (same referee, 2026-07-11) → PASS-WITH-PUNCHES
+
+**Q1 (clamp):** correct fix — uniform rotation now twists every E-adjacent bond, zero mode gapped, no
+continuous symmetry remains, v2.2 net-torque slide dead. BUT the gap is SOFT (~15 boundary bonds
+restoring a ~97-site mode) and §7's checkpoint read the label UNDER DRIVE → **S1: elastic-TILT artifact
+channel** — a strong drive can hold the soft sector displaced past a decode boundary (~0.63 rad) as a
+drive-displaced equilibrium that decodes to the target without entering its basin; G2 would certify the
+same tilt. Fix: drive-off free re-settle (depth 300) before decode; hop = entered-the-basin; ear reads
+the drive-off label. (The differential vs N-frozen survives either way — the token wouldn't be vacuous,
+but it would measure decode-flipping, not navigation.)
+
+**Q2 (B ≥ 4 plausibility):** binding J≈0.556 gives defect MASS (44%), not defect DIVERSITY — the ~28
+defect settles must concentrate into ≥3 distinct labels at occupancy ≥2; with 125 possible tuples they
+could be too scattered (occupancy fails) or too stereotyped (B=2). Unmeasured either way → **M4**:
+census-pilot-first sequencing (feasibility answered at minimum build cost) + N_census=64 frozen against
+adaptive re-rolls (a re-rolled census is tuning the instrument on its outcome; the VOID must fire).
+
+**Q3 (ridge probe):** geometrically SOUND and one-sided the safe way — any straight path from A to B
+crosses A's boundary, so path-max ≥ true saddle: false-MERGE impossible; false-SEPARATE (curved flat
+valley, chord climbs an irrelevant bump) is the disclosed residual. And the U(1) rotation IS a straight
+line in ambient coordinates — the probe catches exactly the v2.2 artifact. BUT **S2: ε_barrier =
+0.05·|E_endpoint| is scale-BROKEN** — intensive barrier vs extensive energy: at L=10, |E| ≈ 50–500 so
+ε ≈ 2.5–27 while a genuine defect barrier is ~(1−cos 0.63)·(~12 bonds)·K_int ≈ 0.6–6 — systematically
+below ε across the whole grid ⇒ wholesale merging ⇒ spurious VEHICLE-INFEASIBLE-MULTISTABILITY: the rig
+was pre-doomed to VOID by a unit error in a frozen constant. Fix: ε_barrier = 0.25·K_int (bond-scale,
+intensive), reference = higher-energy endpoint. **M1**: wrapped per-site interpolation (path is
+branch-dependent otherwise), scaffold-only energy (drive off), depths stated, disclosure added.
+
+**Q4 (OTHER):** coherent except **M2**: §3 "B×B" contradicted §1's B+1 targets (pin A2 = B×(B+1));
+source-side handling at TRAIN was unpinned (pin nearest-certified for inputs, both phases both arms;
+OTHER is TARGET-only); 0.15 is a frozen convention, not derived — say so.
+
+**Q5 (bootstrap):** order + metric sound, arm-neutral. **M3**: instance count/draw unpinned — pin one
+instance per verdict seed (stream 424249), census RE-RUN per verdict instance at the frozen K_int
+(calibration census selects K_int only), per-seed B sizing.
+
+**Q6 (cross-refs):** all five v2.3 repairs verified landed; seed table collision-free; no new breaks
+beyond M2's.
+
+**VERDICT: PASS-WITH-PUNCHES — fold S1, S2, M1–M4, then freeze. "Nothing here requires another
+redesign." All six folded verbatim in v2.4.**
