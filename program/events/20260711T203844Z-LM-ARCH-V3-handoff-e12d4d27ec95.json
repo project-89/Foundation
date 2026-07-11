@@ -1,0 +1,29 @@
+{
+  "actor": "codex-lm-arch-builder",
+  "at": "2026-07-11T20:38:44.332794Z",
+  "branch": "codex/capability-path-port-closure",
+  "commit": "6d3b77be7234a5cca71548e00fed8e362d7521f9",
+  "content_sha256": "e12d4d27ec95a16c93bfd2345000c6433733d8d7674eeedf03eeda1d604d6e2d",
+  "id": "20260711T203844Z-LM-ARCH-V3-handoff-e12d4d27ec95",
+  "kind": "handoff",
+  "packet": "LM-ARCH-V3",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh referee should review commit 6d3b77b and the exact architecture/schema/validator/tests, then record an independent LM-ARCH-V3 verdict without promoting the scout packet."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260711T203819Z-codex-lm-arch-builder-964324a9",
+    "status": "complete",
+    "summary": "Closed the LM-ARCH-V3 capability-path port defect with five typed execution profiles. Recomputed pre-binding orphan counts 9/7/0/7/9; every live required included input now has exactly one active included interface, allowed exogenous source, or typed binding after ablation. Four profiles are explicitly externally controlled; only the autonomous candidate retains the real AGENCY-to-MOUTH-to-WORLD route. Pi no longer inflates an external workload into autonomy. Packet remains scout and map remains synthesis_only; no rung or claim moved.",
+    "validation": [
+      "./foundationctl check --strict: PASS (26 claims, 9 packets, 97 events, 18 organs, 186 Lean nodes)",
+      "./foundationctl render --check: PROGRAM VIEWS CURRENT",
+      "python3 -m unittest tests.test_foundationctl -v: 27/27 PASS",
+      "clean-commit rerun of adversarial session lifecycle integration test: PASS; remaining seven integration tests passed during the candidate run"
+    ]
+  },
+  "schema_version": 1
+}
