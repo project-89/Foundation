@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T15:28:21.929555Z",
+  "branch": "codex/foundation-integration",
+  "commit": "5d4733ff91dcb7485b141eea6cca81e8000c5c4d",
+  "content_sha256": "d6244061779c9be90c28462562e5b818f791308631ac6595f60245255d8e1e6b",
+  "id": "20260711T152821Z-FND-LEAN-MIND-BRIDGES-handoff-d6244061779c",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Translation-validate an exact clean Rust candidate: grounded Hessian, typed settle exits, positive finite configuration, sparse/f32 trace, and projected symmetric update."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260711T152814Z-codex-sol-f234fbfb",
+    "status": "complete",
+    "summary": "Integrated the fresh-refereed seven-node EP runtime contract, restored receipt integrity, registered exact artifact provenance, and refreshed the 180-node kernel ledger without promoting Rust conformance.",
+    "validation": [
+      "lake build PASS (8541 jobs)",
+      "lake env lean --run Tools/GenViews.lean PASS (180 nodes)",
+      "./foundationctl check --strict PASS",
+      "fresh design referee V2 PASS"
+    ]
+  },
+  "schema_version": 1
+}
