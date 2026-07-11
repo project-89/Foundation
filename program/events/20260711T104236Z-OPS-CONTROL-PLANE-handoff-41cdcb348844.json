@@ -1,0 +1,32 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-11T10:42:36.495033Z",
+  "branch": "codex/foundation-control-plane",
+  "commit": "c589918b40a867ccd33b3aa55e23876295b2fa6a",
+  "content_sha256": "41cdcb34884452290eed529ecd6bdd8c530ab95dc00bb0da7c3ad10957dc82aa",
+  "id": "20260711T104236Z-OPS-CONTROL-PLANE-handoff-41cdcb348844",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M foundationctl",
+      " M generated/program_status.md",
+      " M program/packets/OPS-CONTROL-PLANE.json",
+      " M tests/test_foundationctl_integration.py",
+      "?? docs/referee_transcripts/CONTROL_PLANE_RELEASE_REFEREE_2026-07-11.md"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit and run exact full gate, then one final release review."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260711T103938Z-codex-sol-e192f415",
+    "status": "complete",
+    "summary": "Final release FATAL repaired: evidence-gated transition rechecks worktree drift after review and allows only the bound report plus same-session events. Added PASS-then-drift regression; all 19 tests pass.",
+    "validation": [
+      "strict/render current; 19 Python tests; targeted post-review drift fixture"
+    ]
+  },
+  "schema_version": 1
+}
