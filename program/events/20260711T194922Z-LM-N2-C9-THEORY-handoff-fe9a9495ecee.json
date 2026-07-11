@@ -1,0 +1,30 @@
+{
+  "actor": "codex-n2-theory-author",
+  "at": "2026-07-11T19:49:22.902346Z",
+  "branch": "codex/n2-replication-formal",
+  "commit": "d371bd5554e0c538d1bc9eba52b2fac336a71808",
+  "content_sha256": "fe9a9495ecee40a1f610a8bf6ea7b5bbf2e0082a4548a6b52cf8bec351b6738f",
+  "id": "20260711T194922Z-LM-N2-C9-THEORY-handoff-fe9a9495ecee",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator: update the out-of-scope hard-coded proof-node test from 180 to 186 and repair the pre-existing semantic concurrent-review fixture that now attempts frozen-to-frozen; rerun full CI on the integrated commit.",
+      "Any future N2 production/full-N1 proposal must first preregister and fresh-context-review a nonsingular homotopy/completeness rule covering or lawfully quotienting all 64 endpoint products plus a safe-direction lower-barrier theorem."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260711T193820Z-codex-n2-theory-author-dd283da6",
+    "status": "complete",
+    "summary": "Closed the lawful N2 corrective formal scout: exact source-faithful three-channel branch counts 64/4/60; exact 100=3+27+70 coordinate partition and disjoint coverage; conditional background Hessian kernel/non-injectivity; continuation NO-GO pending a nonsingular homotopy/completeness rule and safe lower-barrier theorem. Packet remains scout; no continuation, sweep, census, production packet, or empirical compute ran.",
+    "validation": [
+      "lake build Foundation.Rung0_Substrate.CycleWinding Foundation: PASS, 8541 jobs; only pre-existing linter warnings",
+      "lake exe gen_views: PASS, 186 nodes, all proven within allowlist, no sorry, rung-clean",
+      "foundationctl check --strict: PASS; foundationctl render --check: CURRENT",
+      "ci/check.sh: Lean/GenViews/control gates PASS; Python suite 33/35, with stale hard-coded 180 node count and pre-existing frozen-to-frozen semantic fixture outside this narrow lease"
+    ]
+  },
+  "schema_version": 1
+}
