@@ -1,0 +1,19 @@
+{
+  "actor": "ear-mouth-executor",
+  "at": "2026-07-12T01:58:23.609448Z",
+  "branch": "codex/semantic-v14-calibration",
+  "commit": "ba047de31df5bdcf896d033c2a92e9b117d18b08",
+  "content_sha256": "ae94e370a8fcad91834b3031c4a66758fe5d127bd6cfdbecb42df483e5aa4b02",
+  "id": "20260712T015823Z-LM-SEMANTIC-EAR-MOUTH-transition-ae94e370a8fc",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "ready_to_fire",
+    "reason": "Distinct executor accepts the exact verified execution manifest and begins the one authorized frozen v1.4 calibration only; no rerun or verdict is authorized.",
+    "role": "executor",
+    "session": "20260712T015451Z-ear-mouth-executor-b6b8ec44",
+    "to": "running"
+  },
+  "schema_version": 1
+}

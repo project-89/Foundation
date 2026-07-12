@@ -305,11 +305,18 @@
       "event_id": "20260712T013945Z-LM-SEMANTIC-EAR-MOUTH-transition-b2fc7c1abe11",
       "reason": "Fresh v1.4 built-rig rereferee PASS on the exact five-receipt cohort after independent weighted-geometry, full checkpoint-accounting, deterministic machinery-smoke, and real M132 attacks; no scientific compute ran.",
       "stage": "ready_to_fire"
+    },
+    {
+      "actor": "ear-mouth-executor",
+      "at": "2026-07-12T01:58:23.609448Z",
+      "event_id": "20260712T015823Z-LM-SEMANTIC-EAR-MOUTH-transition-ae94e370a8fc",
+      "reason": "Distinct executor accepts the exact verified execution manifest and begins the one authorized frozen v1.4 calibration only; no rerun or verdict is authorized.",
+      "stage": "running"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Prepare and verify one exact execution manifest for the frozen v1.4 calibration. Only then may the distinct executor perform the lawful ready_to_fire-to-running transition and run calibration; no verdict is authorized.",
+  "next_action": "Run the exact frozen calibration command once, preserve all outputs unchanged, record a content-addressed calibration receipt, and hand off to the distinct fresh calibration adjudicator; no verdict.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -323,7 +330,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "ready_to_fire",
+  "stage": "running",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
