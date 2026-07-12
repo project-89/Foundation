@@ -1,0 +1,26 @@
+{
+  "actor": "codex-n2-theory-scout",
+  "at": "2026-07-12T02:14:24.905620Z",
+  "branch": "codex/n2-c9-next-theorem",
+  "commit": "e238d7fd3fd6fe3a33c696b93dbd157fe413e24e",
+  "content_sha256": "bcc9044d5a1e3db6fcfe88f619148c35634f7e10c4e3cfb96285cd6b4c53572b",
+  "id": "20260712T021424Z-LM-N2-C9-THEORY-handoff-bcc9044d5a1e",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Start a new scout lease for CycleBarrier.lean, prove the conditional path-crossing barrier theorem, and leave all C9 witness/completeness obligations open."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260712T020050Z-codex-n2-theory-scout-ad088631",
+    "status": "complete",
+    "summary": "Added the exact CycleBarrier Lean path to the C9 scout's committed write scope so the new safe-direction theorem can land without mutating the previously verified CycleWinding artifact or invalidating its receipt.",
+    "validation": [
+      "./foundationctl check --strict: PASS; ./foundationctl render --check: PASS"
+    ]
+  },
+  "schema_version": 1
+}
