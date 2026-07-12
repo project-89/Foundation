@@ -1,0 +1,63 @@
+{
+  "actor": "fresh-ear-mouth-built-referee",
+  "at": "2026-07-12T01:39:45.517567Z",
+  "branch": "codex/semantic-v14-built-rereferee",
+  "commit": "6ad509e27da8a255729758974fb13eb278a16b91",
+  "content_sha256": "b2fc7c1abe11f89fb98aefd5a8e0af063843e6539db6d87a38961da18fdc4f7c",
+  "id": "20260712T013945Z-LM-SEMANTIC-EAR-MOUTH-transition-b2fc7c1abe11",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260712T011617Z-LM-SEMANTIC-EAR-MOUTH-artifact-59f3beb07a47",
+      "20260712T011630Z-LM-SEMANTIC-EAR-MOUTH-artifact-4119c8cc503d",
+      "20260712T011643Z-LM-SEMANTIC-EAR-MOUTH-artifact-e2628cda2790",
+      "20260712T011656Z-LM-SEMANTIC-EAR-MOUTH-artifact-65211dba9900",
+      "20260712T011710Z-LM-SEMANTIC-EAR-MOUTH-artifact-faefd36c0c3f"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "present",
+        "gate_role": "built_candidate",
+        "path": "experiments/ep_kuramoto/semantic_ear_mouth.py",
+        "receipt_event_id": "20260712T011617Z-LM-SEMANTIC-EAR-MOUTH-artifact-59f3beb07a47",
+        "to_status": "verified"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "built_candidate",
+        "path": "experiments/ep_kuramoto/semantic_ear_mouth.schema.json",
+        "receipt_event_id": "20260712T011630Z-LM-SEMANTIC-EAR-MOUTH-artifact-4119c8cc503d",
+        "to_status": "verified"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "built_candidate",
+        "path": "experiments/ep_kuramoto/semantic_ear_mouth.requirements.txt",
+        "receipt_event_id": "20260712T011643Z-LM-SEMANTIC-EAR-MOUTH-artifact-e2628cda2790",
+        "to_status": "verified"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "built_candidate",
+        "path": "experiments/ep_kuramoto/semantic_ear_mouth_config.json",
+        "receipt_event_id": "20260712T011656Z-LM-SEMANTIC-EAR-MOUTH-artifact-65211dba9900",
+        "to_status": "verified"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "built_candidate",
+        "path": "experiments/ep_kuramoto/semantic_ear_mouth_adjudicator.py",
+        "receipt_event_id": "20260712T011710Z-LM-SEMANTIC-EAR-MOUTH-artifact-faefd36c0c3f",
+        "to_status": "verified"
+      }
+    ],
+    "evidence_event_id": "20260712T013917Z-LM-SEMANTIC-EAR-MOUTH-referee-79ec715a3923",
+    "from": "building",
+    "reason": "Fresh v1.4 built-rig rereferee PASS on the exact five-receipt cohort after independent weighted-geometry, full checkpoint-accounting, deterministic machinery-smoke, and real M132 attacks; no scientific compute ran.",
+    "role": "built_rig_referee",
+    "session": "20260712T012345Z-fresh-ear-mouth-built-referee-ad1bc992",
+    "to": "ready_to_fire"
+  },
+  "schema_version": 1
+}
