@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-12T00:31:52.941969Z",
+  "branch": "codex/semantic-v14-final-referee",
+  "commit": "5066644215c1baf1e01e8243600ceb308e7549d7",
+  "content_sha256": "09322753b2ac5ea2140d98b887be20b4fe4c7ccaf550dd4e61e90adbd8fc9141",
+  "id": "20260712T003152Z-OPS-CONTROL-PLANE-handoff-09322753b2ac",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit the merged 126-event views, fast-forward integration, then build only frozen semantic v1.4 F1/F2 surfaces and run machinery-only smoke."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260712T003106Z-codex-sol-9a57e836",
+    "status": "complete",
+    "summary": "Ancestry-merged the hostile-reviewed causal control series with the lawfully frozen semantic v1.4 lineage; refreshed deterministic program views. No scientific rig or compute ran.",
+    "validation": [
+      "control c63a013: 45/45 tests PASS in 1219.937s; hostile rereview PASS; merged strict PASS with 125 events before handoff"
+    ]
+  },
+  "schema_version": 1
+}
