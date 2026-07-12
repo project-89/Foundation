@@ -51,7 +51,7 @@
   "artifacts": [
     {"kind": "design-review", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"},
     {"kind": "theory-design", "path": "docs/N2_STRICT_MINIMUM_SAFE_BARRIER_2026-07-12.md", "status": "present"},
-    {"kind": "lean-theory-extension", "path": "Foundation/Rung0_Substrate/CycleBarrier.lean", "status": "present"},
+    {"kind": "lean-theory-extension", "path": "Foundation/Rung0_Substrate/CycleBarrier.lean", "status": "present", "sha256": "860e794d476312adaf56a773dfcb773a73828905fdf117db72be7b685206caf5", "bytes": 4677, "commit": "e9860bd8d807a22369d724b9b8f4852de0d9859a", "receipt_event_id": "20260712T200549Z-LM-N2-C9-THEORY-artifact-d466c0364a46"},
     {"kind": "replication-continuation-gate", "path": "docs/N2_C9_REPLICATION_GATE_2026-07-11.md", "status": "present"},
     {"kind": "lean-theory", "path": "Foundation/Rung0_Substrate/CycleWinding.lean", "status": "verified", "sha256": "6395b9e66d82c8feba44eca423a6305d649ad64d022ed1ba5281dfd60186498b", "bytes": 24106, "commit": "c4ad60ac42acb70eb9203e431970dac4664ee779", "receipt_event_id": "20260711T193836Z-LM-N2-C9-THEORY-artifact-48067a0ffd96"},
     {"kind": "instrument-checker", "path": "certs/n2_strict_minima/check.py", "status": "present"},
