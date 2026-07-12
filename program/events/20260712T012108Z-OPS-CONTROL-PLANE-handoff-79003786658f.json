@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-12T01:21:08.376137Z",
+  "branch": "codex/foundation-integration",
+  "commit": "d896c9933c12021fd703abc525cc766b30003b61",
+  "content_sha256": "79003786658f729472feb5276a93f72bb6a7c487da34a9e6851a3daa9c4b804b",
+  "id": "20260712T012108Z-OPS-CONTROL-PLANE-handoff-79003786658f",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Refresh 134-event views, commit, then obtain fresh built-rig review; no calibration before PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260712T012044Z-codex-sol-6f679dea",
+    "status": "complete",
+    "summary": "Fast-forwarded the exact semantic v1.4 built-rig lineage after clean source, F1/F2 PASS, machinery smoke, adjudication, and five-receipt cohort; refreshed deterministic views. No scientific compute ran.",
+    "validation": [
+      "strict PASS on builder handoff: 26 claims, 9 packets, 133 events, 18 organs, 186 Lean; smoke 14/14 and 132/132; exact F1/F2 PASS"
+    ]
+  },
+  "schema_version": 1
+}
