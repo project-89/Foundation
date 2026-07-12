@@ -312,11 +312,18 @@
       "event_id": "20260712T015823Z-LM-SEMANTIC-EAR-MOUTH-transition-ae94e370a8fc",
       "reason": "Distinct executor accepts the exact verified execution manifest and begins the one authorized frozen v1.4 calibration only; no rerun or verdict is authorized.",
       "stage": "running"
+    },
+    {
+      "actor": "ear-mouth-executor",
+      "at": "2026-07-12T16:45:16.272808Z",
+      "event_id": "20260712T164516Z-LM-SEMANTIC-EAR-MOUTH-transition-0ca74b608b0a",
+      "reason": "Incident FATAL event 20260712T021351Z-LM-SEMANTIC-EAR-MOUTH-referee-0f8d5b7f67b2 and report docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_4_CALIBRATION_PREFLIGHT_INCIDENT_REFEREE_2026-07-11.md establish an exact zero-science preflight abort: the v1.4 rig rejected Foundation-canonical lifecycle event bytes before calibration artifacts, seeds, gates, estimands, or tokens existed. Block without rerun, calibration, or verdict.",
+      "stage": "blocked"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Run the exact frozen calibration command once, preserve all outputs unchanged, record a content-addressed calibration receipt, and hand off to the distinct fresh calibration adjudicator; no verdict.",
+  "next_action": "Author narrow v1.5 serialization-boundary amendment plus separately reviewed exact execution-manifest cohort rotation; no rerun, calibration, or verdict.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -330,7 +337,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "running",
+  "stage": "blocked",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",

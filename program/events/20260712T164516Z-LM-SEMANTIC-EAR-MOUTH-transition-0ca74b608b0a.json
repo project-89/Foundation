@@ -1,0 +1,19 @@
+{
+  "actor": "ear-mouth-executor",
+  "at": "2026-07-12T16:45:16.272808Z",
+  "branch": "codex/semantic-v14-executor-closeout",
+  "commit": "41863bb1a09ac8c664dec9b342484aed249751ae",
+  "content_sha256": "0ca74b608b0a1b996db0600ba352089d27ac9b2d7502317060b2be4e34fc2a5e",
+  "id": "20260712T164516Z-LM-SEMANTIC-EAR-MOUTH-transition-0ca74b608b0a",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "running",
+    "reason": "Incident FATAL event 20260712T021351Z-LM-SEMANTIC-EAR-MOUTH-referee-0f8d5b7f67b2 and report docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_4_CALIBRATION_PREFLIGHT_INCIDENT_REFEREE_2026-07-11.md establish an exact zero-science preflight abort: the v1.4 rig rejected Foundation-canonical lifecycle event bytes before calibration artifacts, seeds, gates, estimands, or tokens existed. Block without rerun, calibration, or verdict.",
+    "role": "executor",
+    "session": "20260712T164113Z-ear-mouth-executor-5a6a43ee",
+    "to": "blocked"
+  },
+  "schema_version": 1
+}
