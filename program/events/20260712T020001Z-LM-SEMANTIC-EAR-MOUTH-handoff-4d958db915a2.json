@@ -1,0 +1,26 @@
+{
+  "actor": "ear-mouth-executor",
+  "at": "2026-07-12T02:00:01.994124Z",
+  "branch": "codex/semantic-v14-calibration",
+  "commit": "746378b6d9721c958814a9f20f2e71785bbbae7c",
+  "content_sha256": "4d958db915a21ae9f4c1ddc03d09a3f072e9031e2cbfc064aefe1a5b5ddd1f4c",
+  "id": "20260712T020001Z-LM-SEMANTIC-EAR-MOUTH-handoff-4d958db915a2",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct builder/control integrator must resolve the rig-versus-control-plane event serialization contract under fresh built-rig review. Preserve this failed launch; do not rerun calibration until a new lawful authorization explicitly permits it."
+    ],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260712T015451Z-ear-mouth-executor-b6b8ec44",
+    "status": "blocked",
+    "summary": "The one exact authorized v1.4 calibration command exited 1 during pre-run lifecycle authorization with RIG-INVALID-PROVENANCE because the reviewed ready_to_fire transition event is pretty stable JSON while the rig requires its compact canonical_json_bytes encoding. No calibration JSON, raw-array directory, result, scientific gate, or token was created. Executor did not rerun or repair; packet remains running at clean commit 746378b.",
+    "validation": [
+      "Exact command exit=1; git status clean; calibration/result/raw paths absent; failing event sha256=58f2ca5fb2618ea47aaaeb3719aac52382e2f68d5463f7d75f538eafc98ff604 bytes=2804."
+    ]
+  },
+  "schema_version": 1
+}
