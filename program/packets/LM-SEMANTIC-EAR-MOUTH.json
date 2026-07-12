@@ -231,11 +231,18 @@
       "event_id": "20260712T002227Z-LM-SEMANTIC-EAR-MOUTH-transition-14904bbb6d6f",
       "reason": "Fresh final preregistration referee PASS on exact v1.4 prereg and fixture receipts after independent geometry, checkpoint-boundary, conservation, and causal-rotation attacks; atomically supersede v1.3 freeze candidates and freeze v1.4. No rig or scientific compute ran.",
       "stage": "frozen"
+    },
+    {
+      "actor": "codex-ear-mouth-builder",
+      "at": "2026-07-12T00:35:12.695880Z",
+      "event_id": "20260712T003512Z-LM-SEMANTIC-EAR-MOUTH-transition-724c06581681",
+      "reason": "Begin exact frozen v1.4 F1/F2 rig implementation; no scientific compute.",
+      "stage": "building"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Build only the v1.4 F1/F2 repairs against the frozen v1.4 preregistration and fixtures; run machinery-only smoke, seal new built-candidate receipts, and obtain a fresh built-rig review. No calibration or verdict compute.",
+  "next_action": "Implement the frozen weighted-geometry and exact checkpoint-accounting repairs, seal one clean source commit, then machinery-only smoke.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -249,7 +256,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "frozen",
+  "stage": "building",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
