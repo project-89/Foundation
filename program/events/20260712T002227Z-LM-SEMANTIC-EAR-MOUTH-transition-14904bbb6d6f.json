@@ -1,0 +1,53 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-12T00:22:27.323255Z",
+  "branch": "codex/semantic-v14-final-referee",
+  "commit": "de4027078a75123e21dbdf3b7bb769742842596b",
+  "content_sha256": "14904bbb6d6f15159eb6109a40d0e567959c778f50c7638d0347b726aced9c7b",
+  "id": "20260712T002227Z-LM-SEMANTIC-EAR-MOUTH-transition-14904bbb6d6f",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
+      "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "frozen",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md",
+        "receipt_event_id": "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "frozen",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json",
+        "receipt_event_id": "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+        "receipt_event_id": "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+        "receipt_event_id": "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
+        "to_status": "frozen"
+      }
+    ],
+    "evidence_event_id": "20260712T002205Z-LM-SEMANTIC-EAR-MOUTH-referee-96870480fcd4",
+    "from": "proposed",
+    "reason": "Fresh final preregistration referee PASS on exact v1.4 prereg and fixture receipts after independent geometry, checkpoint-boundary, conservation, and causal-rotation attacks; atomically supersede v1.3 freeze candidates and freeze v1.4. No rig or scientific compute ran.",
+    "role": "referee",
+    "session": "20260712T001041Z-fresh-ear-mouth-referee-7cb2d855",
+    "to": "frozen"
+  },
+  "schema_version": 1
+}

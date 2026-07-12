@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-12T00:22:05.284407Z",
+  "branch": "codex/semantic-v14-final-referee",
+  "commit": "de4027078a75123e21dbdf3b7bb769742842596b",
+  "content_sha256": "96870480fcd4b0e9de43ac8cf00e496003f94b8f95356d5f56cb5823bca39c80",
+  "id": "20260712T002205Z-LM-SEMANTIC-EAR-MOUTH-referee-96870480fcd4",
+  "kind": "referee",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
+      "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8"
+    ],
+    "independence": "Fresh-context procedural separation in a dedicated worktree; author and builder supplied no edits; exact scientific objects and control rotation independently recomputed.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_FINAL_REREFEREE_2026-07-11.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "de4027078a75123e21dbdf3b7bb769742842596b",
+    "role": "referee",
+    "session": "20260712T001041Z-fresh-ear-mouth-referee-7cb2d855",
+    "sha256": "4b28b68ee2e5a3b350e944c9abd21b497678d67e67f9a65e11360122eb36e20f",
+    "summary": "Fresh final prereg rereview PASS: exact v1.4 receipt bytes, 72086-byte conservation projection, weighted geometry and all weight-consumption probes, M132 fixed-point bundle boundary, and repaired causal atomic-rotation semantics independently verified; no rig or scientific compute.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

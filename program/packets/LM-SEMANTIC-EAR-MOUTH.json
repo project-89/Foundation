@@ -45,7 +45,7 @@
       "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md",
       "receipt_event_id": "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
       "sha256": "a52f00cfccd19e240613b56e4d3b9c607ba9f16a8a9d1967bd0e406ee5f21dd4",
-      "status": "frozen"
+      "status": "superseded"
     },
     {
       "bytes": 73066,
@@ -55,7 +55,7 @@
       "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json",
       "receipt_event_id": "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01",
       "sha256": "add1c4a47835a9d9f4f8c3951b1001e3f3df7e57af0818f15052cf37bde2330d",
-      "status": "frozen"
+      "status": "superseded"
     },
     {
       "bytes": 377490,
@@ -115,7 +115,7 @@
       "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
       "receipt_event_id": "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
       "sha256": "c7a017484e291e65a86e94012e338aa91581afa72132a7c7be9f04fafd6cb109",
-      "status": "present"
+      "status": "frozen"
     },
     {
       "bytes": 79520,
@@ -125,7 +125,7 @@
       "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
       "receipt_event_id": "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
       "sha256": "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4",
-      "status": "present"
+      "status": "frozen"
     }
   ],
   "claim_ids": [
@@ -224,11 +224,18 @@
       "event_id": "20260711T215526Z-LM-SEMANTIC-EAR-MOUTH-transition-8988bdb6f9e3",
       "reason": "Author opens a narrowly scoped v1.4 clarification because immutable v1.3 contains an exact binary64 contradiction between weighted §2.4 geometry and G0A/M087 np.mean oracles. v1.4 will choose the already-defined weighted formula, pin its operation order and affected bits, and define final-record fixed-point checkpoint accounting; no threshold, seed, split, arm, manifest, budget cap, rig byte, calibration, or verdict changes are authorized.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-ear-mouth-referee",
+      "at": "2026-07-12T00:22:27.323255Z",
+      "event_id": "20260712T002227Z-LM-SEMANTIC-EAR-MOUTH-transition-14904bbb6d6f",
+      "reason": "Fresh final preregistration referee PASS on exact v1.4 prereg and fixture receipts after independent geometry, checkpoint-boundary, conservation, and causal-rotation attacks; atomically supersede v1.3 freeze candidates and freeze v1.4. No rig or scientific compute ran.",
+      "stage": "frozen"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Fresh independent preregistration referee reviews exact v1.4 author commit ae13f42086d535d2f4704967f00a41be01702467 and receipt events 20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614 plus 20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8; only on PASS may the referee atomically supersede the v1.3 freeze candidates, freeze v1.4, and transition proposed to frozen. No v1.4 rig implementation or compute before PASS.",
+  "next_action": "Build only the v1.4 F1/F2 repairs against the frozen v1.4 preregistration and fixtures; run machinery-only smoke, seal new built-candidate receipts, and obtain a fresh built-rig review. No calibration or verdict compute.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -242,7 +249,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "proposed",
+  "stage": "frozen",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
