@@ -1,0 +1,26 @@
+{
+  "actor": "ear-mouth-executor",
+  "at": "2026-07-12T20:04:05.261945Z",
+  "branch": "codex/semantic-v14-executor-closeout",
+  "commit": "d116414c531b752147ff283e47682cc3a5da65c4",
+  "content_sha256": "cae971c21a4a2f52b60f172b8a58bdb3de029a5483c257c17c539b9f6a52b463",
+  "id": "20260712T200405Z-LM-SEMANTIC-EAR-MOUTH-handoff-cae971c21a4a",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Author narrow v1.5 serialization-boundary amendment plus separately reviewed exact execution-manifest cohort rotation; no rerun, calibration, or verdict."
+    ],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260712T191618Z-ear-mouth-executor-4e6325e1",
+    "status": "complete",
+    "summary": "Executor closeout only: from exact integrated base 41863bb, recorded and committed the lawful LM-SEMANTIC-EAR-MOUTH running-to-blocked transition citing incident FATAL 20260712T021351Z-LM-SEMANTIC-EAR-MOUTH-referee-0f8d5b7f67b2 and its zero-science preflight report. No rig, prereg, manifest, experiment, claim, architecture, or generated file changed; no calibration, rerun, or verdict occurred. This recovery session records the durable handoff after the original closeout session expired following the already committed transition.",
+    "validation": [
+      "./foundationctl check --strict PASS: 26 claims, 9 packets, 144 events, 18 organs, 186 Lean nodes; transition commit d116414; exact worktree clean before handoff."
+    ]
+  },
+  "schema_version": 1
+}
