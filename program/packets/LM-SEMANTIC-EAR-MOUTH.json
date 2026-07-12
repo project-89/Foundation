@@ -319,11 +319,18 @@
       "event_id": "20260712T164516Z-LM-SEMANTIC-EAR-MOUTH-transition-0ca74b608b0a",
       "reason": "Incident FATAL event 20260712T021351Z-LM-SEMANTIC-EAR-MOUTH-referee-0f8d5b7f67b2 and report docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_4_CALIBRATION_PREFLIGHT_INCIDENT_REFEREE_2026-07-11.md establish an exact zero-science preflight abort: the v1.4 rig rejected Foundation-canonical lifecycle event bytes before calibration artifacts, seeds, gates, estimands, or tokens existed. Block without rerun, calibration, or verdict.",
       "stage": "blocked"
+    },
+    {
+      "actor": "codex-ear-mouth-author",
+      "at": "2026-07-12T20:05:59.467631Z",
+      "event_id": "20260712T200559Z-LM-SEMANTIC-EAR-MOUTH-transition-6c6fdee86f64",
+      "reason": "Open narrow v1.5 after the immutable v1.4 zero-science preflight FATAL: separate Foundation control-event bytes from scientific canonical artifacts, bind the exact current review/manifest cohorts, and authorize at most one post-repair calibration launch; every scientific choice remains frozen.",
+      "stage": "proposed"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Author narrow v1.5 serialization-boundary amendment plus separately reviewed exact execution-manifest cohort rotation; no rerun, calibration, or verdict.",
+  "next_action": "Author and content-address the v1.5 serialization-boundary amendment plus lifecycle fixtures; obtain a fresh preregistration referee PASS before any rig edit, execution manifest, preflight, calibration, or verdict.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -337,7 +344,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "blocked",
+  "stage": "proposed",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
