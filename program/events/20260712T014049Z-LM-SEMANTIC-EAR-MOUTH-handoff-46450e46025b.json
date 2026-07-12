@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ear-mouth-built-referee",
+  "at": "2026-07-12T01:40:49.651963Z",
+  "branch": "codex/semantic-v14-built-rereferee",
+  "commit": "f4d4e824403e163b15e45af2df0e7bc8bebb25d1",
+  "content_sha256": "46450e46025bed8d389c2ba4570877593af2752f4672607efb7c52d8e1049d79",
+  "id": "20260712T014049Z-LM-SEMANTIC-EAR-MOUTH-handoff-46450e46025b",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator ancestry-merges this branch. Then prepare and verify one exact execution manifest for frozen v1.4 calibration; only the distinct executor may lawfully transition ready_to_fire-to-running and run calibration. No verdict."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260712T012345Z-fresh-ear-mouth-built-referee-ad1bc992",
+    "status": "complete",
+    "summary": "Fresh semantic ear-mouth v1.4 built-rig rereferee PASS. Immutable report commit 6ad509e27da8a255729758974fb13eb278a16b91; referee event 20260712T013917Z-LM-SEMANTIC-EAR-MOUTH-referee-79ec715a3923 binds exactly five built receipts; atomic transition event 20260712T013945Z-LM-SEMANTIC-EAR-MOUTH-transition-b2fc7c1abe11 promotes them present-to-verified and moves building-to-ready_to_fire in transaction commit f4d4e824403e163b15e45af2df0e7bc8bebb25d1. Detached exact-source smoke SHA 083344fb9612a6c4e09282683c6c125213d9c9c6cd645fe9a64d2bf70d2015e3 is machinery-only; deterministic projection matches builder at 938ea4e6bb76cb88aa0b844e556b5ac4edadc943812a06074c5a7a5b3f4ffe61. No calibration, campaign training, verdict, or scientific token ran.",
+    "validation": [
+      "./foundationctl check --strict PASS: 26 claims, 9 packets, 136 events, 18 organs, 186 Lean nodes; exact five blobs/receipts PASS; F1 weighted operation/counterfactual/M057/M087 probes PASS; F2 23 hostile fixed-point/family/map/blob/collision/metadata/M132 probes PASS; exact-source smoke 14/14 and adjudicator valid=true."
+    ]
+  },
+  "schema_version": 1
+}
