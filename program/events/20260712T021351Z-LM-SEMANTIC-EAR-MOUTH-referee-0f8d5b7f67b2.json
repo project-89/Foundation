@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-ear-mouth-built-referee",
+  "at": "2026-07-12T02:13:51.592547Z",
+  "branch": "codex/semantic-v14-incident-referee",
+  "commit": "4cbe7b7976a2d9b985d64e0bf90ba02bc601ccd9",
+  "content_sha256": "0f8d5b7f67b2d26e1c04e2886986d1ef1667e0372ca26ee991eb1d0d210178cd",
+  "id": "20260712T021351Z-LM-SEMANTIC-EAR-MOUTH-referee-0f8d5b7f67b2",
+  "kind": "referee",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "independence": "Fresh isolated worktree at exact running base 746378b6; did not author prereg, rig, control plane, manifest, transition, or execution; did not run calibration/verdict or edit scientific files; independently reproduced Foundation hash/canonicality, exact rig preflight failure, runtime match, and absent outputs.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_4_CALIBRATION_PREFLIGHT_INCIDENT_REFEREE_2026-07-11.md",
+    "review_kind": "built_rig",
+    "reviewed_commit": "4cbe7b7976a2d9b985d64e0bf90ba02bc601ccd9",
+    "role": "built_rig_referee",
+    "session": "20260712T020620Z-fresh-ear-mouth-built-referee-17963a9d",
+    "sha256": "bc3e0e996a979ba7d34c18a50f1d27bec9ae09ba05f747050eda0b4e62d23067",
+    "summary": "FATAL: valid Foundation stable-JSON lifecycle events are rejected by the rig's compact scientific-artifact loader before calibration begins; all seven control events share the mismatch, zero scientific output exists, and lawful recovery requires blocking plus a narrowly reviewed v1.5 serialization boundary.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
