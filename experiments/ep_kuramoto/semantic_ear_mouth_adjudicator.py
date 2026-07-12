@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only adjudicator for canonical semantic-ear-mouth v1.3 artifacts."""
+"""Read-only adjudicator for canonical semantic-ear-mouth v1.4 artifacts."""
 
 from __future__ import annotations
 
@@ -32,8 +32,8 @@ HERE = Path(__file__).resolve().parent
 RIG = HERE / "semantic_ear_mouth.py"
 REPO_ROOT = HERE.parents[1]
 LOCAL_BLOBS = {
-    "prereg": REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md",
-    "fixture": REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json",
+    "prereg": REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+    "fixture": REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
     "rig": RIG,
     "schema": HERE / "semantic_ear_mouth.schema.json",
     "requirements": HERE / "semantic_ear_mouth.requirements.txt",
@@ -78,7 +78,7 @@ def bind_local_blob(row: dict, commit: str, expected_path: Path) -> None:
 
 
 def load_rig():
-    spec = importlib.util.spec_from_file_location("semantic_ear_mouth_v13_rig", RIG)
+    spec = importlib.util.spec_from_file_location("semantic_ear_mouth_v14_rig", RIG)
     if spec is None or spec.loader is None:
         raise RuntimeError("cannot load frozen rig")
     module = importlib.util.module_from_spec(spec)
@@ -137,7 +137,7 @@ def main() -> int:
     rig = load_rig()
     artifact = rig.validate_artifact_file(args.results.resolve())
     output = {
-        "adjudicator": "semantic-ear-mouth-v1.3",
+        "adjudicator": "semantic-ear-mouth-v1.4",
         "artifact": str(args.results),
         "artifact_sha256": hashlib.sha256(raw).hexdigest(),
         "artifact_bytes": len(raw),

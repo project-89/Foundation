@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Exact SEMANTIC EAR -> BODY -> MOUTH v1.3 instrument.
+"""Exact SEMANTIC EAR -> BODY -> MOUTH v1.4 instrument.
 
 The default mode is a machinery-only smoke test.  Calibration and verdict modes
 are deliberately locked behind committed lifecycle evidence.  This file does
 not use Torch, autograd, JIT compilation, worker pools, or a GPU.  Its physical
 reverse pass is the analytic sparse NumPy recurrence frozen in
-``docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md``.
+``docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md``.
 
 Scientific scope is intentionally small: a finite, synthetic, simultaneous
 three-symbol, one-action sensorimotor vehicle.  A PASS is not a language,
@@ -61,12 +61,12 @@ JSONSCHEMA_VERSION = distribution_version("jsonschema")
 # Frozen identities and constants
 # ---------------------------------------------------------------------------
 
-SCHEMA_VERSION = "semantic-ear-mouth-v1.3-artifact-1"
+SCHEMA_VERSION = "semantic-ear-mouth-v1.4-artifact-1"
 PACKET_ID = "LM-SEMANTIC-EAR-MOUTH"
-PREREG_SHA256 = "a52f00cfccd19e240613b56e4d3b9c607ba9f16a8a9d1967bd0e406ee5f21dd4"
-PREREG_BYTES = 73_679
-FIXTURE_SHA256 = "add1c4a47835a9d9f4f8c3951b1001e3f3df7e57af0818f15052cf37bde2330d"
-FIXTURE_BYTES = 73_066
+PREREG_SHA256 = "c7a017484e291e65a86e94012e338aa91581afa72132a7c7be9f04fafd6cb109"
+PREREG_BYTES = 83_175
+FIXTURE_SHA256 = "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4"
+FIXTURE_BYTES = 79_520
 PERM23_SHA256 = "5c2322484458ecd1d7c408a762b225dc81940767266b3ad681769e2ce0331969"
 IO_SHA256 = "341aacac661ccb210720bedaa9ead5d668fe5ea41a73532fc147c71e34040df1"
 IO_BYTES = 1 << 24
@@ -149,8 +149,8 @@ WORLD_FIELD = np.ascontiguousarray(
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PREREG_PATH = REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md"
-FIXTURE_PATH = REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json"
+PREREG_PATH = REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md"
+FIXTURE_PATH = REPO_ROOT / "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json"
 RIG_PATH = REPO_ROOT / "experiments/ep_kuramoto/semantic_ear_mouth.py"
 SCHEMA_PATH = REPO_ROOT / "experiments/ep_kuramoto/semantic_ear_mouth.schema.json"
 REQUIREMENTS_PATH = REPO_ROOT / "experiments/ep_kuramoto/semantic_ear_mouth.requirements.txt"
@@ -357,7 +357,7 @@ def validate_runtime(strict_blobs: bool) -> dict[str, Any]:
             "jsonschema": "4.25.1",
             "json_separators": [",", ":"],
             "array_endian": "<f8",
-            "checkpoint_bytes": CHECKPOINT_MAX_BYTES,
+            "checkpoint_accounting": "final-record-least-fixed-point",
         }
         if any(p_policy.get(key) != value for key, value in expected_policy.items()):
             failures.append("production provenance policy drift")
@@ -914,8 +914,6 @@ def geometry_pair_arrays(policy: Mapping[str, Any] | None = None) -> tuple[dict[
         policy["same_pairs"] != "unordered"
         or policy["cross_pairs"] != "all-cross"
         or policy["cross_matched_pairs"] != 64
-        or policy["wX_denominator"] != 4096
-        or policy["geometry_reduction"] != "np.mean"
     ):
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry policy")
     arrays: dict[str, np.ndarray] = {}
@@ -965,23 +963,65 @@ def geometry_pair_arrays(policy: Mapping[str, Any] | None = None) -> tuple[dict[
     return arrays, {"pair_hashes": hashes, "weight_hashes": weight_hashes}
 
 
-def geometry_gap(g: np.ndarray, arrays: Mapping[str, np.ndarray]) -> tuple[np.float64, list[np.float64]]:
+def _scalar_left_sum(values: np.ndarray) -> np.float64:
+    total = np.float64(0.0)
+    for value in values:
+        total = np.float64(total + np.float64(value))
+    return total
+
+
+def geometry_gap(
+    g: np.ndarray,
+    arrays: Mapping[str, np.ndarray],
+    policy: Mapping[str, Any] | None = None,
+) -> tuple[np.float64, list[np.float64]]:
+    """The one ordinary geometry path, including the mutation-only bad reduction.
+
+    Production always selects ``weighted-np-sum``.  M087 selects the closed
+    ``scalar-left-fold`` opcode and therefore changes the actual arithmetic
+    executed here; no detached expected-value sentinel can kill that mutation.
+    """
+
+    reduction = production_policy("G0A", policy)["geometry_reduction"]
+    if reduction not in ("weighted-np-sum", "scalar-left-fold"):
+        raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry reduction")
     g = array_le(g, "<f8")
     if g.shape != (256, 24) or np.any(np.linalg.norm(g, axis=1) <= 0.0):
         raise RigInvalid("RIG-INVALID-PROVENANCE", "geometry vector")
+    w_s = array_le(arrays["wS"], "<f8")
+    w_x = array_le(arrays["wX"], "<f8")
+    layout_weight = array_le(arrays["layout"], "<f8")
+    if w_s.shape != (4032,) or w_x.shape != (4096,) or layout_weight.shape != (2,):
+        raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry weight shape")
     layout_gaps: list[np.float64] = []
     for layout in (0, 1):
         same_idx = arrays[f"S{layout}"]
         cross_idx = arrays[f"X{layout}"]
         same = np.sum(g[same_idx[:, 0]] * g[same_idx[:, 1]], axis=1, dtype=np.float64)
         cross = np.sum(g[cross_idx[:, 0]] * g[cross_idx[:, 1]], axis=1, dtype=np.float64)
-        gap = np.mean(same, dtype=np.float64) - np.mean(cross, dtype=np.float64)
+        same_weighted = np.multiply(w_s, same, dtype=np.float64)
+        cross_weighted = np.multiply(w_x, cross, dtype=np.float64)
+        if reduction == "weighted-np-sum":
+            same_sum = np.sum(same_weighted, dtype=np.float64)
+            cross_sum = np.sum(cross_weighted, dtype=np.float64)
+        else:
+            same_sum = _scalar_left_sum(same_weighted)
+            cross_sum = _scalar_left_sum(cross_weighted)
+        gap = np.float64(same_sum) - np.float64(cross_sum)
         layout_gaps.append(np.float64(gap))
-    final = np.float64(0.5) * layout_gaps[0] + np.float64(0.5) * layout_gaps[1]
+    gaps = array_le(layout_gaps, "<f8")
+    weighted_gaps = np.multiply(layout_weight, gaps, dtype=np.float64)
+    final = (
+        np.sum(weighted_gaps, dtype=np.float64)
+        if reduction == "weighted-np-sum"
+        else _scalar_left_sum(weighted_gaps)
+    )
     return np.float64(final), layout_gaps
 
 
-def validate_geometry_fixtures(arrays: Mapping[str, np.ndarray]) -> dict[str, Any]:
+def validate_geometry_fixtures(
+    arrays: Mapping[str, np.ndarray], policy: Mapping[str, Any] | None = None
+) -> dict[str, Any]:
     theta = np.zeros((256, 12), dtype=np.float64)
     for pair in range(64):
         for target in (0, 1):
@@ -996,7 +1036,7 @@ def validate_geometry_fixtures(arrays: Mapping[str, np.ndarray]) -> dict[str, An
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "positive vector hash")
     if array_sha256(positive, "<f8") != "86b465ae6305428fbbfeaf23d4499eaabda26c14af873d5e36a7acb7d09f8389":
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "positive normalized hash")
-    positive_gap, positive_layouts = geometry_gap(positive, arrays)
+    positive_gap, positive_layouts = geometry_gap(positive, arrays, policy)
     rng = np.random.Generator(np.random.PCG64(990099100000))
     raw = array_le(rng.standard_normal(size=(256, 24), dtype=np.float64), "<f8")
     null = array_le(raw / np.linalg.norm(raw, axis=1, keepdims=True), "<f8")
@@ -1004,14 +1044,12 @@ def validate_geometry_fixtures(arrays: Mapping[str, np.ndarray]) -> dict[str, An
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "null raw hash")
     if array_sha256(null, "<f8") != "810d463d159ad20f85c5ba78d94800f71473e429e2ab1fa39939bd43a71c7e2d":
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "null normalized hash")
-    null_gap, null_layouts = geometry_gap(null, arrays)
-    if positive_gap != np.float64(2.0000000000000004) or any(
-        value != np.float64(2.0000000000000004) for value in positive_layouts
-    ):
+    null_gap, null_layouts = geometry_gap(null, arrays, policy)
+    if positive_gap != np.float64(2.0) or any(value != np.float64(2.0) for value in positive_layouts):
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "positive geometry reduction")
-    if null_gap != np.float64(-0.0018927865197537713) or null_layouts != [
-        np.float64(-0.0012156626369930921),
-        np.float64(-0.0025699104025144505),
+    if null_gap != np.float64(-0.0018927865197537722) or null_layouts != [
+        np.float64(-0.0012156626369930923),
+        np.float64(-0.0025699104025144522),
     ]:
         raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "null geometry reduction")
     return {
@@ -1019,6 +1057,128 @@ def validate_geometry_fixtures(arrays: Mapping[str, np.ndarray]) -> dict[str, An
         "positive_layout_gaps": [float(x) for x in positive_layouts],
         "null_gap": float(null_gap),
         "null_layout_gaps": [float(x) for x in null_layouts],
+    }
+
+
+def validate_geometry_weight_consumption(
+    arrays: Mapping[str, np.ndarray],
+    policy: Mapping[str, Any] | None = None,
+    *,
+    capture_raw: bool = False,
+) -> dict[str, Any]:
+    """Exercise wS, wX, and layout bytes through the ordinary geometry path."""
+
+    pristine = {name: array_le(arrays[name].copy(), "<f8") for name in ("wS", "wX", "layout")}
+    pristine_hashes = {name: array_sha256(value, "<f8") for name, value in pristine.items()}
+    expected_hashes = {
+        "wS": "15eafdea1e55e6e0355c5dda566aa8ae8717dbda870e66a74819f37a49e432a4",
+        "wX": "e10c380eb61db0a578df4851abb1fb37be07e34dacf8189b86eb2c171f049ea4",
+        "layout": "606e5166986dd9f186277d16e3d18bae3887a944a829487b59fd8672bbb20251",
+    }
+    if pristine_hashes != expected_hashes:
+        # This deliberately follows one production call below for M057: the
+        # mutated registered weight must be observed by the ruler itself.
+        pass
+    rng = np.random.Generator(np.random.PCG64(123456789))
+    raw = array_le(rng.standard_normal(size=(256, 24), dtype=np.float64), "<f8")
+    normalized = array_le(raw / np.linalg.norm(raw, axis=1, keepdims=True), "<f8")
+    if (
+        array_sha256(raw, "<f8") != "c172016c5aa29b5f420acc0c8b677762f053f1d86e1feed1d33c2310ce1ed5cf"
+        or array_sha256(normalized, "<f8")
+        != "8d06cd0dcc83ec4b409b66722e36c94298b4f15f4d1f8b1f00111a18b1675061"
+    ):
+        raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry probe bytes")
+    raw_receipts: dict[str, Any] = {}
+    if capture_raw:
+        if ACTIVE_ARRAY_STORE is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "geometry probe capture without raw store")
+        raw_receipts = {
+            "probe_raw": ACTIVE_ARRAY_STORE.write("g0a-weight-probe-raw", raw, "<f8"),
+            "probe_normalized": ACTIVE_ARRAY_STORE.write(
+                "g0a-weight-probe-normalized", normalized, "<f8"
+            ),
+            "counterfactual_targets": {},
+        }
+    base, base_layouts = geometry_gap(normalized, arrays, policy)
+    expected_base = np.float64(float.fromhex("-0x1.13a3b97c7842fp-9"))
+    expected_layouts = [
+        np.float64(float.fromhex("0x1.c17bf22e6e8fep-9")),
+        np.float64(float.fromhex("-0x1.f461b293af8aep-8")),
+    ]
+    if base == np.float64(float.fromhex("-0x1.13a3b97c78430p-9")) or base != expected_base or base_layouts != expected_layouts:
+        raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry weighted base probe")
+
+    rows = (
+        (
+            "wS",
+            lambda work: work["wS"].__setitem__(0, np.float64(2.0 / 4032.0)),
+            "8d4e2626c11b02930b42fe14963fe5f0041f34ad73a411398d8581f872c0fe78",
+            ("0x1.c178ab4de76c2p-9", "-0x1.f5fac6a583f6ap-8"),
+            "-0x1.153e70fe90409p-9",
+        ),
+        (
+            "wX",
+            lambda work: work["wX"].__setitem__(0, np.float64(2.0 / 4096.0)),
+            "1964c8548939091e4fa52bb7eeba6aa983d9ef24db0226bd7688318f1a16a50a",
+            ("0x1.cee210e196a39p-9", "-0x1.f27320fa1a30ap-8"),
+            "-0x1.0b0218894edeep-9",
+        ),
+        (
+            "layout",
+            lambda work: work.__setitem__("layout", array_le([0.75, 0.25], "<f8")),
+            "611f69649af5aab4d466503d4908d2964da385785091609cf56c66cc16c3bfa7",
+            ("0x1.c17bf22e6e8fep-9", "-0x1.f461b293af8aep-8"),
+            "0x1.5bb07163ec99cp-11",
+        ),
+    )
+    traces: list[dict[str, Any]] = []
+    for target, mutate, expected_hash, layout_hex, final_hex in rows:
+        work = dict(arrays)
+        for name, value in pristine.items():
+            work[name] = value.copy()
+        mutate(work)
+        if array_sha256(work[target], "<f8") != expected_hash:
+            raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", f"geometry {target} counterfactual bytes")
+        for name, expected in expected_hashes.items():
+            if name != target and array_sha256(work[name], "<f8") != expected:
+                raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry counterfactual cross-row carry")
+        unchanged_hashes = {
+            name: array_sha256(work[name], "<f8") for name in pristine if name != target
+        }
+        if capture_raw:
+            raw_receipts["counterfactual_targets"][target] = ACTIVE_ARRAY_STORE.write(
+                f"g0a-weight-probe-counterfactual-{target}", work[target], "<f8"
+            )
+        value, layouts = geometry_gap(normalized, work, policy)
+        expected_row = [np.float64(float.fromhex(item)) for item in layout_hex]
+        expected_value = np.float64(float.fromhex(final_hex))
+        if layouts != expected_row or value != expected_value or value == base:
+            raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", f"geometry {target} consumption")
+        for name, value0 in pristine.items():
+            work[name] = value0.copy()
+        restored_hashes = {name: array_sha256(work[name], "<f8") for name in pristine}
+        if restored_hashes != expected_hashes:
+            raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry counterfactual restore")
+        traces.append(
+            {
+                "target": target,
+                "array_sha256": expected_hash,
+                "unchanged_array_sha256": unchanged_hashes,
+                "restored_array_sha256": restored_hashes,
+                "layout_gaps": [float(item) for item in layouts],
+                "final": float(value),
+            }
+        )
+    if pristine_hashes != expected_hashes:
+        raise RigInvalid("VEHICLE-INFEASIBLE-GENERATOR-OR-RULER", "geometry registered weight hash")
+    return {
+        "raw_sha256": array_sha256(raw, "<f8"),
+        "normalized_sha256": array_sha256(normalized, "<f8"),
+        "weighted_final": float(base),
+        "weighted_layout_gaps": [float(item) for item in base_layouts],
+        "counterfactuals": traces,
+        "pristine_weight_hashes": pristine_hashes,
+        "raw_arrays": raw_receipts,
     }
 
 
@@ -1265,11 +1425,10 @@ def persist_settle_arrays(
         "P": ACTIVE_ARRAY_STORE.write(f"{prefix}-P", p_matrix, "<f8"),
         "J": ACTIVE_ARRAY_STORE.write(f"{prefix}-J", j_matrix, "<f8"),
     }
-    bundle_bytes = sum(item["bytes"] for item in refs.values())
-    if bundle_bytes > CHECKPOINT_MAX_BYTES:
-        raise RigInvalid("RIG-INVALID-PROVENANCE", f"settle bundle {bundle_bytes} > {CHECKPOINT_MAX_BYTES}")
     receipt["raw_arrays"] = refs
-    receipt["bundle_bytes"] = bundle_bytes
+    # The complete final-record accountant replaces this placeholder after
+    # the enclosing artifact (and hence the exact record bytes) exists.
+    receipt["bundle_bytes"] = 0
 
 
 def flush_deferred_settle_writes() -> None:
@@ -1834,11 +1993,8 @@ def persist_parameter_checkpoint(label: str, params: PhysicsParams) -> dict[str,
             "P": ACTIVE_ARRAY_STORE.write(f"checkpoint-{label}-P", params.P, "<f8"),
             "J": ACTIVE_ARRAY_STORE.write(f"checkpoint-{label}-J", params.J, "<f8"),
         }
-        bundle_bytes = sum(row["bytes"] for row in refs.values())
-        if bundle_bytes > CHECKPOINT_MAX_BYTES:
-            raise RigInvalid("RIG-INVALID-PROVENANCE", "parameter checkpoint bundle")
         record["raw_arrays"] = refs
-        record["bundle_bytes"] = bundle_bytes
+        record["bundle_bytes"] = 0
     return record
 
 
@@ -2373,8 +2529,6 @@ def train_baseline(
             checkpoint_refs[key] = ACTIVE_ARRAY_STORE.write(
                 f"baseline-{model.family}-final-{key}", value, "<f8"
             )
-        if sum(row["bytes"] for row in checkpoint_refs.values()) > CHECKPOINT_MAX_BYTES:
-            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint bundle")
     return model, {
         "epochs": epochs,
         "loss_first": losses[0] if losses else None,
@@ -2383,7 +2537,7 @@ def train_baseline(
         "moment_m_hashes": {key: array_sha256(value, "<f8") for key, value in sorted(moments_m.items())},
         "moment_v_hashes": {key: array_sha256(value, "<f8") for key, value in sorted(moments_v.items())},
         "checkpoint_raw_arrays": checkpoint_refs,
-        "checkpoint_bundle_bytes": sum(row["bytes"] for row in checkpoint_refs.values()),
+        "checkpoint_bundle_bytes": 0,
     }
 
 
@@ -4122,7 +4276,7 @@ PRISTINE_CONTRACT: dict[str, dict[str, Any]] = {
         "json_separators": [",", ":"],
         "array_endian": "<f8",
         "requirements_blob": "reviewed",
-        "checkpoint_bytes": 16_777_216,
+        "checkpoint_accounting": "final-record-least-fixed-point",
     },
     "G0A": {
         "select_residues": [4, 5],
@@ -4157,13 +4311,12 @@ PRISTINE_CONTRACT: dict[str, dict[str, Any]] = {
         "same_pairs": "unordered",
         "cross_pairs": "all-cross",
         "cross_matched_pairs": 64,
-        "wX_denominator": 4096,
         "geometry_pair_hash": "frozen",
         "off_tie_index": "pair-rank",
         "d0_tie_index": "pair-rank",
         "positive_theta_hash": "frozen",
         "component10_seed": 990099100000,
-        "geometry_reduction": "np.mean",
+        "geometry_reduction": "weighted-np-sum",
         "nonphysical_tie": "pair-rank-mod-2",
     },
     "GSETTLE": {
@@ -4303,6 +4456,9 @@ def build_validation_state() -> dict[str, Any]:
     state["P"]["reverse_intermediate"] = np.zeros((8, 24), dtype=np.float64)
     state["P"]["adjudicator_bytes"] = ADJUDICATOR_PATH.read_bytes() if ADJUDICATOR_PATH.exists() else b""
     state["P"]["artifact_metadata"] = {"rig_sha256": sha256_file(RIG_PATH)}
+    checkpoint_boundary = boundary_checkpoint_probe()["at_cap"]
+    state["P"]["checkpoint_boundary_record"] = checkpoint_boundary["record"]
+    state["P"]["checkpoint_boundary_metadata"] = checkpoint_boundary["metadata"]
     state["P"]["hashed_array"] = splits["TRAIN"].x.copy()
     state["P"]["requirements_bytes"] = REQUIREMENTS_PATH.read_bytes()
     state["P"]["call_log"] = []
@@ -4431,7 +4587,8 @@ def validate_p_state(row: Mapping[str, Any]) -> bool:
             and row["hashed_array"].dtype.str == "<f8"
             and row["requirements_blob"] == "reviewed"
             and row["requirements_bytes"] == b"jsonschema==4.25.1\nnumpy==2.3.4\n"
-            and row["checkpoint_bytes"] <= CHECKPOINT_MAX_BYTES
+            and row["checkpoint_accounting"] == "final-record-least-fixed-point"
+            and validate_boundary_checkpoint_state(row)
             and row["candidate_aliasing"] is False
             and row["depth_carry"] is False
             and row["scientific_float_dtype"] == "<f8"
@@ -4486,9 +4643,15 @@ def validate_g0a_state(row: Mapping[str, Any]) -> bool:
             expected_rewire, _ = rewire_table(MUTATION_SEED, parent, int(stream), split, policy=row)
             if not np.array_equal(value, expected_rewire):
                 return False
+        actual_arrays = row["geometry_arrays"]
+        # Registered weights enter the ordinary production operation before
+        # regeneration/hash equality.  M057 and M087 must die on their changed
+        # numerical output, not on a decorative policy sentinel.
+        validate_geometry_fixtures(actual_arrays, row)
+        validate_geometry_weight_consumption(actual_arrays, row)
         arrays, _ = geometry_pair_arrays(row)
         for name, expected in arrays.items():
-            if not np.array_equal(row["geometry_arrays"][name], expected):
+            if not np.array_equal(actual_arrays[name], expected):
                 return False
         theta = row["positive_theta"]
         vector = array_le(np.concatenate((np.cos(theta), np.sin(theta)), axis=1), "<f8")
@@ -4514,9 +4677,9 @@ def validate_g0a_state(row: Mapping[str, Any]) -> bool:
             "component9_draw_unit": "pair", "rewire_expansion": "shared-four", "z_raw_nu_e_columns": 12,
             "z_bi_order": "j-fast", "z_lb_shape": [256, 16], "baseline_feature_hash": True,
             "same_pairs": "unordered", "cross_pairs": "all-cross", "cross_matched_pairs": 64,
-            "wX_denominator": 4096, "geometry_pair_hash": "frozen", "off_tie_index": "pair-rank",
+            "geometry_pair_hash": "frozen", "off_tie_index": "pair-rank",
             "d0_tie_index": "pair-rank", "positive_theta_hash": "frozen", "component10_seed": 990099100000,
-            "geometry_reduction": "np.mean", "nonphysical_tie": "pair-rank-mod-2",
+            "geometry_reduction": "weighted-np-sum", "nonphysical_tie": "pair-rank-mod-2",
         }
         return all(row.get(key) == value for key, value in scalar_expected.items())
     except (RigInvalid, KeyError, TypeError, ValueError, IndexError, FloatingPointError):
@@ -4990,7 +5153,6 @@ def semantic_v13_mutation_M056(state: MutableMapping[str, Any]) -> None:
 @closed_opcode("M057", "wX uniform 1/4096 -> uniform 1/4032")
 def semantic_v13_mutation_M057(state: MutableMapping[str, Any]) -> None:
     state["G0A"]["geometry_arrays"]["wX"] = array_le(np.full(4096, 1.0 / 4032.0), "<f8")
-    _set(state, "G0A", "wX_denominator", 4032)
 
 
 @closed_opcode("M058", "geometry expected pair hash -> all-zero digest")
@@ -5151,9 +5313,9 @@ def semantic_v13_mutation_M086(state: MutableMapping[str, Any]) -> None:
     _set(state, "G0A", "component10_seed", 990099100001)
 
 
-@closed_opcode("M087", "production geometry np.mean reduction -> scalar left fold")
+@closed_opcode("M087", "production geometry weighted np.sum reduction -> scalar left fold")
 def semantic_v13_mutation_M087(state: MutableMapping[str, Any]) -> None:
-    _set(state, "G0A", "geometry_reduction", "left-fold")
+    _set(state, "G0A", "geometry_reduction", "scalar-left-fold")
 
 
 @closed_opcode("M088", "gate summary fixture GSETTLE row -> omitted")
@@ -5409,9 +5571,13 @@ def semantic_v13_mutation_M131(state: MutableMapping[str, Any]) -> None:
     _set(state, "G0B", "linear_layout_flip", False)
 
 
-@closed_opcode("M132", "complete checkpoint bytes 16777216 -> 16777217")
+@closed_opcode("M132", "real checkpoint raw bytes 16776984 -> 16776985; fixed-point bundle 16777216 -> 16777217")
 def semantic_v13_mutation_M132(state: MutableMapping[str, Any]) -> None:
-    _set(state, "P", "checkpoint_bytes", 16_777_217)
+    # M132 itself performs the real durable +1/restore transaction; it never
+    # passes by swapping a prewarmed shadow scalar.
+    above = boundary_checkpoint_probe(force_real=True)["above_cap"]
+    state["P"]["checkpoint_boundary_record"] = above["record"]
+    state["P"]["checkpoint_boundary_metadata"] = above["metadata"]
 
 
 def run_mutation_battery(fixtures: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -5485,6 +5651,7 @@ def production_g0a(model_seeds: Sequence[int], *, capture_raw: bool = False) -> 
     splits, census = data_census()
     arrays, geometry_hashes = geometry_pair_arrays()
     geometry = validate_geometry_fixtures(arrays)
+    geometry_consumption = validate_geometry_weight_consumption(arrays, capture_raw=capture_raw)
     m1 = m1_matrix()
     m1_receipt = validate_m1(m1, splits)
     raw_arrays: dict[str, Any] = {}
@@ -5607,6 +5774,7 @@ def production_g0a(model_seeds: Sequence[int], *, capture_raw: bool = False) -> 
         "m1": m1_receipt,
         "geometry_arrays": geometry_hashes,
         "geometry_fixtures": geometry,
+        "geometry_weight_consumption": geometry_consumption,
         "perm23_sha256": array_sha256(perm23(), "<i8"),
         "coordinate_ids": coordinate_id_receipt(),
         "body_edges": [list(edge) for edge in BODY_EDGES],
@@ -5781,6 +5949,30 @@ def raw_array_registry(artifact: Mapping[str, Any]) -> dict[str, Mapping[str, An
     return registry
 
 
+def checkpoint_accounting_registry(
+    artifact: Mapping[str, Any], local: Mapping[str, Mapping[str, Any]]
+) -> dict[str, Mapping[str, Any]]:
+    """Return all independently validated blobs reachable by embedded R_f.
+
+    A verdict embeds calibration checkpoint records at new JSON pointers while
+    owning only its fresh verdict raw ledger.  Those copied records remain
+    fully accounted through the separately validated calibration artifact.
+    """
+
+    combined = dict(local)
+    if artifact.get("mode") != "verdict":
+        return combined
+    calibration = validate_artifact_file(CALIBRATION_PATH)
+    if calibration.get("mode") != "calibrate" or calibration.get("status") != "complete":
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "verdict accounting calibration source")
+    calibration_registry = raw_array_registry(calibration)
+    for path, row in calibration_registry.items():
+        if path in combined:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"calibration/verdict raw path collision: {path}")
+        combined[path] = row
+    return combined
+
+
 def assert_registered_raw(record: Mapping[str, Any], registry: Mapping[str, Mapping[str, Any]]) -> np.ndarray:
     path = str(record.get("path", ""))
     if path not in registry or canonical_json_bytes(record) != canonical_json_bytes(registry[path]):
@@ -5812,38 +6004,828 @@ def validate_raw_reference_closure(artifact: Mapping[str, Any], registry: Mappin
             walk(artifact["payload"][key])
     else:
         walk(artifact["payload"])
-    if artifact["status"] != "invalid" and referenced != set(registry):
+    if referenced != set(registry):
         missing = sorted(set(registry) - referenced)
         raise RigInvalid("RIG-INVALID-PROVENANCE", f"orphan raw arrays: {missing[:3]}")
 
 
-def validate_checkpoint_bundles(value: Any, registry: Mapping[str, Mapping[str, Any]]) -> None:
+def _json_pointer_part(value: Any) -> str:
+    return str(value).replace("~", "~0").replace("/", "~1")
+
+
+def _checkpoint_family(value: Mapping[str, Any], *, scientific: bool) -> str | None:
+    """Recognize candidates from stable record identity, not optional totals.
+
+    This deliberately still recognizes a checkpoint after both its raw map and
+    total have been deleted, so deletion cannot make the record disappear from
+    the accounting inventory.
+    """
+
+    if not scientific:
+        return None
+    if value.get("kind") == "parameter-checkpoint":
+        return "parameter"
+    if "identity" in value and "energy_sha256" in value and "parameter_hashes" in value:
+        return "settle"
+    if "final_hashes" in value and "moment_m_hashes" in value and "moment_v_hashes" in value:
+        return "baseline"
+    return None
+
+
+def _checkpoint_spec(record: Mapping[str, Any], family: str) -> tuple[str, str, tuple[str, ...]]:
+    if family == "settle":
+        return "raw_arrays", "bundle_bytes", ("energies", "endpoint_norms", "theta", "theta_start", "P", "J")
+    if family == "parameter":
+        return "raw_arrays", "bundle_bytes", ("P", "J")
+    if family == "boundary":
+        return "raw_arrays", "bundle_bytes", ("blob",)
+    if family == "baseline":
+        hashes = record.get("final_hashes")
+        if not isinstance(hashes, Mapping) or not hashes:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline final hash map")
+        return "checkpoint_raw_arrays", "checkpoint_bundle_bytes", tuple(sorted(str(key) for key in hashes))
+    raise RigInvalid("RIG-INVALID-PROVENANCE", f"unknown checkpoint family {family}")
+
+
+def _checkpoint_inventory(
+    value: Any,
+    *,
+    scientific: bool,
+    pointer: str = "",
+) -> list[tuple[str, MutableMapping[str, Any], str]]:
+    found: list[tuple[str, MutableMapping[str, Any], str]] = []
+    if isinstance(value, MutableMapping):
+        family = _checkpoint_family(value, scientific=scientific)
+        if family is not None:
+            found.append((pointer, value, family))
+        for key, child in value.items():
+            if pointer == "/ledger" and key == "checkpoint_metadata":
+                continue
+            found.extend(
+                _checkpoint_inventory(
+                    child,
+                    scientific=scientific,
+                    pointer=f"{pointer}/{_json_pointer_part(key)}",
+                )
+            )
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            found.extend(
+                _checkpoint_inventory(child, scientific=scientific, pointer=f"{pointer}/{index}")
+            )
+    return found
+
+
+def _registered_reference(
+    value: Any,
+    registry: Mapping[str, Mapping[str, Any]],
+    label: str,
+    physical_paths: Mapping[str, Path] | None = None,
+) -> tuple[str, int]:
+    if not isinstance(value, Mapping) or set(value) != RAW_RECORD_KEYS:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} malformed/indirect raw reference")
+    path = str(value.get("path", ""))
+    registered = registry.get(path)
+    if registered is None or canonical_json_bytes(value) != canonical_json_bytes(registered):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} unregistered raw reference: {path}")
+    logical = Path(path)
+    if physical_paths is None:
+        if (
+            logical.is_absolute()
+            or path != logical.as_posix()
+            or any(part in (".", "..", "") for part in logical.parts)
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} noncanonical raw path: {path}")
+        raw_path = (REPO_ROOT / logical).resolve()
+        if not raw_path.is_relative_to(REPO_ROOT.resolve()):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} raw path escape: {path}")
+    else:
+        if path not in physical_paths:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} missing logical raw resolver: {path}")
+        raw_path = physical_paths[path].resolve()
+    try:
+        actual_bytes = raw_path.stat().st_size
+    except OSError as exc:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} missing raw file: {path}") from exc
+    dtype = str(value.get("dtype", ""))
+    shape = value.get("shape")
+    if (
+        dtype not in ("<f8", "<i8", "<u8", "|u1")
+        or not isinstance(shape, list)
+        or any(not isinstance(item, int) or isinstance(item, bool) or item < 0 for item in shape)
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} dtype/shape")
+    declared_bytes = require_json_int(value["bytes"], f"{label} raw bytes")
+    shape_bytes = math.prod(shape) * np.dtype(dtype).itemsize
+    digest = hashlib.sha256()
+    counted = 0
+    try:
+        with raw_path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                counted += len(chunk)
+                digest.update(chunk)
+    except OSError as exc:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} raw reread: {path}") from exc
+    if (
+        actual_bytes != declared_bytes
+        or counted != declared_bytes
+        or shape_bytes != declared_bytes
+        or digest.hexdigest() != value.get("sha256")
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} independently rechecked raw drift: {path}")
+    return str(raw_path), actual_bytes
+
+
+def _raw_occurrence_count(value: Any, *, inside_reference_map: bool = False) -> int:
     if isinstance(value, Mapping):
-        if "bundle_bytes" in value and isinstance(value.get("raw_arrays"), Mapping):
-            refs = value["raw_arrays"]
-            direct = [row for row in refs.values() if isinstance(row, Mapping) and set(row) == RAW_RECORD_KEYS]
-            total = sum(require_json_int(row["bytes"], "checkpoint raw bytes") for row in direct)
-            if total != require_json_int(value["bundle_bytes"], "checkpoint bundle bytes") or total > CHECKPOINT_MAX_BYTES:
-                raise RigInvalid("RIG-INVALID-PROVENANCE", "checkpoint bundle byte count")
-        if "checkpoint_bundle_bytes" in value and isinstance(value.get("checkpoint_raw_arrays"), Mapping):
-            refs = value["checkpoint_raw_arrays"]
-            total = sum(require_json_int(row["bytes"], "baseline checkpoint raw bytes") for row in refs.values())
-            if total != require_json_int(value["checkpoint_bundle_bytes"], "baseline checkpoint bundle bytes") or total > CHECKPOINT_MAX_BYTES:
-                raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint bundle byte count")
-            for key, row in refs.items():
-                array = assert_registered_raw(row, registry)
-                if value.get("final_hashes", {}).get(key) != array_sha256(array, "<f8"):
-                    raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint hash")
-        if value.get("kind") == "parameter-checkpoint" and isinstance(value.get("raw_arrays"), Mapping):
-            for key in ("P", "J"):
-                array = assert_registered_raw(value["raw_arrays"][key], registry)
-                if value.get("hashes", {}).get(key) != array_sha256(array, "<f8"):
-                    raise RigInvalid("RIG-INVALID-PROVENANCE", "physical checkpoint hash")
-        for child in value.values():
-            validate_checkpoint_bundles(child, registry)
-    elif isinstance(value, (list, tuple)):
-        for child in value:
-            validate_checkpoint_bundles(child, registry)
+        if set(value) == RAW_RECORD_KEYS:
+            if not inside_reference_map:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "checkpoint raw reference outside sanctioned map")
+            return 1
+        raw_like = "path" in value and bool(set(value) & {"dtype", "shape", "bytes", "sha256"})
+        if raw_like:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "malformed/superset checkpoint raw reference")
+        return sum(_raw_occurrence_count(child, inside_reference_map=False) for child in value.values())
+    if isinstance(value, list):
+        return sum(_raw_occurrence_count(child, inside_reference_map=False) for child in value)
+    return 0
+
+
+def _checkpoint_record_key_guard(record: Mapping[str, Any], family: str) -> None:
+    def sha_map(value: Any, keys: set[str], label: str) -> None:
+        if not isinstance(value, Mapping) or set(value) != keys or any(
+            not isinstance(item, str)
+            or len(item) != 64
+            or any(char not in "0123456789abcdef" for char in item)
+            for item in value.values()
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} exact SHA-256 map")
+
+    if family == "parameter":
+        expected = {"kind", "label", "hashes", "raw_arrays", "bundle_bytes"}
+        if (
+            set(record) != expected
+            or record.get("kind") != "parameter-checkpoint"
+            or not isinstance(record.get("label"), str)
+            or not record["label"]
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "parameter checkpoint exact record keys")
+        sha_map(record.get("hashes"), {"P", "J"}, "parameter checkpoint hashes")
+        return
+    if family == "baseline":
+        expected = {
+            "epochs", "loss_first", "loss_last_update_batch", "final_hashes",
+            "moment_m_hashes", "moment_v_hashes", "checkpoint_raw_arrays",
+            "checkpoint_bundle_bytes",
+        }
+        if set(record) != expected:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint exact record keys")
+        final_hashes = record.get("final_hashes")
+        if not isinstance(final_hashes, Mapping):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint final hashes")
+        keys = set(str(key) for key in final_hashes)
+        sha_map(final_hashes, keys, "baseline checkpoint final hashes")
+        sha_map(record.get("moment_m_hashes"), keys, "baseline checkpoint first moments")
+        sha_map(record.get("moment_v_hashes"), keys, "baseline checkpoint second moments")
+        return
+    if family == "boundary":
+        if set(record) != {"kind", "raw_arrays", "bundle_bytes"}:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "boundary checkpoint exact record keys")
+        return
+    if family == "settle":
+        required = {
+            "identity", "intervention", "K", "depth", "nudge_lambda", "energy_shape",
+            "energy_sha256", "energy_min", "energy_max", "endpoint_norm_shape",
+            "endpoint_norm_sha256", "endpoint_summaries", "first_failure", "theta_sha256",
+            "theta_start_sha256", "parameter_hashes", "batch_hashes", "raw_arrays", "bundle_bytes",
+        }
+        allowed = required | {"tape_shape", "tape_sha256"}
+        if not required <= set(record) or not set(record) <= allowed or (
+            ("tape_shape" in record) != ("tape_sha256" in record)
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "settle checkpoint exact record keys")
+        sha_map(record.get("parameter_hashes"), {"P", "J"}, "settle parameter hashes")
+        sha_map(
+            record.get("batch_hashes"),
+            {"x", "noise", "layout", "label", "target", "pair_rank"},
+            "settle batch hashes",
+        )
+        return
+    raise RigInvalid("RIG-INVALID-PROVENANCE", f"checkpoint key-guard family {family}")
+
+
+def _checkpoint_expected_arrays(
+    record: Mapping[str, Any], family: str, pointer: str | None
+) -> dict[str, tuple[str, list[int]]]:
+    if family == "parameter":
+        return {"P": ("<f8", [12, 48]), "J": ("<f8", [2, 8])}
+    if family == "settle":
+        energy_shape = record.get("energy_shape")
+        endpoint_shape = record.get("endpoint_norm_shape")
+        if (
+            not isinstance(energy_shape, list)
+            or len(energy_shape) != 2
+            or not isinstance(endpoint_shape, list)
+            or len(endpoint_shape) != 1
+            or endpoint_shape[0] != energy_shape[0]
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "settle checkpoint declared shapes")
+        state_width = N_BODY if "MOUTH-CUT" in str(record.get("intervention", "")) else N_TOTAL
+        return {
+            "energies": ("<f8", list(energy_shape)),
+            "endpoint_norms": ("<f8", list(endpoint_shape)),
+            "theta": ("<f8", [energy_shape[0], state_width]),
+            "theta_start": ("<f8", [energy_shape[0], state_width]),
+            "P": ("<f8", [12, 48]),
+            "J": ("<f8", [2, 8]),
+        }
+    if family == "baseline":
+        if pointer is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint pointer missing")
+        if "/DIRECT/" in pointer:
+            return {"W": ("<f8", [2, 64]), "b": ("<f8", [2])}
+        if "/MLP/" in pointer:
+            return {
+                "W1": ("<f8", [64, 64]), "b1": ("<f8", [64]),
+                "W2": ("<f8", [64, 64]), "b2": ("<f8", [64]),
+                "W3": ("<f8", [2, 64]), "b3": ("<f8", [2]),
+            }
+        if "/LINEAR-BYPASS/" in pointer:
+            return {"P": ("<f8", [12, 48]), "W": ("<f8", [2, 16]), "b": ("<f8", [2])}
+        if "/BILINEAR/" in pointer:
+            return {"W": ("<f8", [2, 304]), "b": ("<f8", [2])}
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"baseline checkpoint family pointer: {pointer}")
+    if family == "boundary":
+        raw = record.get("raw_arrays", {}).get("blob", {})
+        size = require_json_int(raw.get("bytes"), "boundary raw bytes")
+        return {"blob": ("|u1", [size])}
+    raise RigInvalid("RIG-INVALID-PROVENANCE", f"checkpoint semantic family {family}")
+
+
+def checkpoint_fixed_point(record: Mapping[str, Any], total_field: str, raw_bytes: int) -> tuple[int, bytes]:
+    current = 0
+    seen: set[int] = set()
+    for _ in range(128):
+        if current in seen:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "checkpoint fixed-point cycle")
+        seen.add(current)
+        candidate = copy.deepcopy(dict(record))
+        candidate[total_field] = current
+        metadata = canonical_json_bytes(candidate)
+        next_value = len(metadata) + raw_bytes
+        if next_value == current:
+            final = copy.deepcopy(dict(record))
+            final[total_field] = current
+            final_bytes = canonical_json_bytes(final)
+            if len(final_bytes) + raw_bytes != current:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "checkpoint fixed-point drift")
+            reached = current
+            break
+        current = next_value
+    else:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "checkpoint fixed-point nontermination")
+
+    # JSON integer rendering changes only at decimal digit boundaries.  Check
+    # every feasible digit class explicitly so a larger alternate fixed point
+    # (for example 9 and 10) cannot hide behind the least-root iteration.
+    roots: set[int] = set()
+    for digits in range(1, 33):
+        representative = 0 if digits == 1 else 10 ** (digits - 1)
+        probe = copy.deepcopy(dict(record))
+        probe[total_field] = representative
+        candidate = len(canonical_json_bytes(probe)) + raw_bytes
+        if len(str(candidate)) != digits:
+            continue
+        exact = copy.deepcopy(dict(record))
+        exact[total_field] = candidate
+        if len(canonical_json_bytes(exact)) + raw_bytes == candidate:
+            roots.add(candidate)
+    if roots != {reached}:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"checkpoint alternate fixed point(s): {sorted(roots)}")
+    return reached, final_bytes
+
+
+def validate_checkpoint_fixed_point_uniqueness_probe() -> dict[str, Any]:
+    try:
+        checkpoint_fixed_point({"b": 0}, "b", 1)
+    except RigInvalid as exc:
+        if "alternate fixed point" not in exc.message:
+            raise
+        return {"record": {"b": 0}, "raw_bytes": 1, "rejected_roots": [9, 10]}
+    raise RigInvalid("RIG-INVALID-G3-SELFTEST", "checkpoint alternate-root probe survived")
+
+
+def _checkpoint_summary(
+    record: Mapping[str, Any],
+    family: str,
+    registry: Mapping[str, Mapping[str, Any]],
+    *,
+    enforce_stored: bool,
+    enforce_cap: bool,
+    physical_paths: Mapping[str, Path] | None = None,
+    pointer: str | None = None,
+) -> tuple[int, bytes]:
+    _checkpoint_record_key_guard(record, family)
+    raw_field, total_field, expected_keys = _checkpoint_spec(record, family)
+    refs = record.get(raw_field)
+    if not isinstance(refs, Mapping) or tuple(sorted(str(key) for key in refs)) != tuple(sorted(expected_keys)):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{family} checkpoint exact reference keys")
+    paths: list[str] = []
+    raw_bytes = 0
+    expected_arrays = _checkpoint_expected_arrays(record, family, pointer)
+    if set(expected_arrays) != set(expected_keys):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{family} semantic checkpoint key schedule")
+    for key in expected_keys:
+        expected_dtype, expected_shape = expected_arrays[key]
+        row = refs.get(key)
+        if not isinstance(row, Mapping) or row.get("dtype") != expected_dtype or row.get("shape") != expected_shape:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"{family}/{key} semantic dtype/shape")
+        path, size = _registered_reference(
+            row, registry, f"{family}/{key}", physical_paths
+        )
+        paths.append(path)
+        raw_bytes += size
+    if len(paths) != len(set(paths)):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{family} checkpoint duplicate raw path")
+    outside = {key: value for key, value in record.items() if key != raw_field}
+    if _raw_occurrence_count(outside) != 0:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{family} checkpoint nested/outside-map raw reference")
+    total, metadata = checkpoint_fixed_point(record, total_field, raw_bytes)
+    if enforce_stored and require_json_int(record.get(total_field), f"{family} checkpoint total") != total:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{family} checkpoint fixed-point total")
+    if enforce_cap and total > CHECKPOINT_MAX_BYTES:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"{family} checkpoint {total} > {CHECKPOINT_MAX_BYTES}")
+    if family == "baseline":
+        for key in expected_keys:
+            if record["final_hashes"].get(key) != refs[key]["sha256"]:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint hash")
+    elif family == "parameter":
+        for key in expected_keys:
+            if record.get("hashes", {}).get(key) != refs[key]["sha256"]:
+                raise RigInvalid("RIG-INVALID-PROVENANCE", "physical checkpoint hash")
+    return total, metadata
+
+
+def _checkpoint_metadata_row(pointer: str, total: int, metadata: bytes) -> dict[str, Any]:
+    return {
+        "json_pointer": pointer,
+        "metadata_bytes": len(metadata),
+        "metadata_sha256": sha256_bytes(metadata),
+        "bundle_bytes": total,
+    }
+
+
+_BOUNDARY_CHECKPOINT_CACHE: dict[str, Any] | None = None
+
+
+def boundary_checkpoint_probe(*, force_real: bool = False) -> dict[str, Any]:
+    """Exercise M132 with one real file, append, restore, and shared accounting."""
+
+    global _BOUNDARY_CHECKPOINT_CACHE
+    if _BOUNDARY_CHECKPOINT_CACHE is not None and not force_real:
+        return copy.deepcopy(_BOUNDARY_CHECKPOINT_CACHE)
+    at_raw = {
+        "bytes": 16_776_984,
+        "dtype": "|u1",
+        "path": "boundary.bin",
+        "sha256": "f1685de03b56bdc9a14c26ffb62ebdd6639404a1c1660e7bf0282de9b499548b",
+        "shape": [16_776_984],
+    }
+    above_raw = {
+        "bytes": 16_776_985,
+        "dtype": "|u1",
+        "path": "boundary.bin",
+        "sha256": "3c9bd082b0674456bbdff627429f877e61982fd78c129ba028744e145bd3f563",
+        "shape": [16_776_985],
+    }
+    at_record = {"bundle_bytes": 16_777_216, "kind": "checkpoint-byte-boundary", "raw_arrays": {"blob": at_raw}}
+    above_record = {"bundle_bytes": 16_777_217, "kind": "checkpoint-byte-boundary", "raw_arrays": {"blob": above_raw}}
+    pointer = "/P/checkpoint_boundary_record"
+    with tempfile.TemporaryDirectory(prefix="semantic-ear-mouth-m132-") as directory:
+        path = Path(directory) / "boundary.bin"
+
+        def atomic_replace_zeros(size: int, label: str) -> None:
+            tmp = path.with_name(f".{label}.{uuid.uuid4().hex}.tmp")
+            try:
+                with tmp.open("xb") as handle:
+                    handle.truncate(size)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                os.replace(tmp, path)
+                dirfd = os.open(path.parent, os.O_RDONLY)
+                try:
+                    os.fsync(dirfd)
+                finally:
+                    os.close(dirfd)
+            finally:
+                if tmp.exists():
+                    tmp.unlink()
+
+        def atomic_append_zero() -> None:
+            tmp = path.with_name(f".append.{uuid.uuid4().hex}.tmp")
+            try:
+                with path.open("rb") as source, tmp.open("xb") as target:
+                    for chunk in iter(lambda: source.read(1 << 20), b""):
+                        if target.write(chunk) != len(chunk):
+                            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "M132 copy-before-append")
+                    if target.write(b"\x00") != 1:
+                        raise RigInvalid("RIG-INVALID-G3-SELFTEST", "M132 append")
+                    target.flush()
+                    os.fsync(target.fileno())
+                os.replace(tmp, path)
+                dirfd = os.open(path.parent, os.O_RDONLY)
+                try:
+                    os.fsync(dirfd)
+                finally:
+                    os.close(dirfd)
+            finally:
+                if tmp.exists():
+                    tmp.unlink()
+
+        atomic_replace_zeros(at_raw["bytes"], "at-cap")
+        physical = {"boundary.bin": path}
+        at_registry = {"boundary.bin": at_raw}
+        at_total, at_metadata = _checkpoint_summary(
+            at_record,
+            "boundary",
+            at_registry,
+            enforce_stored=True,
+            enforce_cap=True,
+            physical_paths=physical,
+        )
+        if (
+            at_total != 16_777_216
+            or len(at_metadata) != 232
+            or sha256_bytes(at_metadata) != "b2670da7e81795d5f091e035bcdf2f3bb888f87b5587b32ed73f205b920b4a4f"
+        ):
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "M132 at-cap fixture")
+        atomic_append_zero()
+        above_registry = {"boundary.bin": above_raw}
+        above_total, above_metadata = _checkpoint_summary(
+            above_record,
+            "boundary",
+            above_registry,
+            enforce_stored=True,
+            enforce_cap=False,
+            physical_paths=physical,
+        )
+        if (
+            above_total != 16_777_217
+            or len(above_metadata) != 232
+            or sha256_bytes(above_metadata) != "7436edf57db6261156152136a7358ccb87d5e8245416f8f02f9ca5f45a8bc664"
+            or above_total <= CHECKPOINT_MAX_BYTES
+        ):
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "M132 above-cap fixture")
+        try:
+            _checkpoint_summary(
+                above_record,
+                "boundary",
+                above_registry,
+                enforce_stored=True,
+                enforce_cap=True,
+                physical_paths=physical,
+            )
+        except RigInvalid as exc:
+            if exc.message != "boundary checkpoint 16777217 > 16777216":
+                raise
+        else:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "M132 ordinary cap branch survived")
+        atomic_replace_zeros(at_raw["bytes"], "restore")
+        restored_total, restored_metadata = _checkpoint_summary(
+            at_record,
+            "boundary",
+            at_registry,
+            enforce_stored=True,
+            enforce_cap=True,
+            physical_paths=physical,
+        )
+        if restored_total != at_total or restored_metadata != at_metadata:
+            raise RigInvalid("RIG-INVALID-G3-SELFTEST", "M132 atomic restore")
+    _BOUNDARY_CHECKPOINT_CACHE = {
+        "at_cap": {
+            "record": at_record,
+            "metadata": _checkpoint_metadata_row(pointer, at_total, at_metadata),
+        },
+        "above_cap": {
+            "record": above_record,
+            "metadata": _checkpoint_metadata_row(pointer, above_total, above_metadata),
+        },
+        "real_file_mutation": "atomic zero-filled 16776984 -> copy+append zero+replace -> atomic restore",
+    }
+    return copy.deepcopy(_BOUNDARY_CHECKPOINT_CACHE)
+
+
+def validate_boundary_checkpoint_state(row: Mapping[str, Any]) -> bool:
+    probe = boundary_checkpoint_probe()
+    record = row.get("checkpoint_boundary_record")
+    metadata = row.get("checkpoint_boundary_metadata")
+    if not isinstance(record, Mapping) or not isinstance(metadata, Mapping):
+        return False
+    raw = record.get("raw_arrays", {}).get("blob")
+    if not isinstance(raw, Mapping):
+        return False
+    try:
+        total, encoded = checkpoint_fixed_point(record, "bundle_bytes", require_json_int(raw.get("bytes"), "M132 raw bytes"))
+    except RigInvalid:
+        return False
+    regenerated = _checkpoint_metadata_row("/P/checkpoint_boundary_record", total, encoded)
+    known = probe["at_cap"] if canonical_json_bytes(record) == canonical_json_bytes(probe["at_cap"]["record"]) else probe["above_cap"]
+    return bool(
+        canonical_json_bytes(metadata) == canonical_json_bytes(regenerated)
+        and canonical_json_bytes(record) == canonical_json_bytes(known["record"])
+        and canonical_json_bytes(metadata) == canonical_json_bytes(known["metadata"])
+        and total <= CHECKPOINT_MAX_BYTES
+    )
+
+
+def finalize_checkpoint_accounting(artifact: MutableMapping[str, Any]) -> None:
+    """Seal all embedded checkpoint copies and their enclosing receipts."""
+
+    scientific = artifact.get("mode") in ("calibrate", "verdict")
+    artifact["ledger"]["checkpoint_metadata"] = []
+    if not scientific:
+        return
+    local_registry = raw_array_registry(artifact)
+    registry = checkpoint_accounting_registry(artifact, local_registry)
+    inventory = _checkpoint_inventory(artifact, scientific=True)
+    rows: list[dict[str, Any]] = []
+    for pointer, record, family in inventory:
+        _, total_field, _ = _checkpoint_spec(record, family)
+        total, _ = _checkpoint_summary(
+            record, family, registry, enforce_stored=False, enforce_cap=True, pointer=pointer
+        )
+        record[total_field] = total
+        total2, metadata = _checkpoint_summary(
+            record, family, registry, enforce_stored=True, enforce_cap=True, pointer=pointer
+        )
+        rows.append(_checkpoint_metadata_row(pointer, total2, metadata))
+    rows.sort(key=lambda row: row["json_pointer"])
+    if len({row["json_pointer"] for row in rows}) != len(rows):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "duplicate checkpoint metadata pointer")
+    artifact["ledger"]["checkpoint_metadata"] = rows
+
+
+def validate_gate_failure_carrier(artifact: Mapping[str, Any]) -> str | None:
+    if artifact.get("mode") not in ("calibrate", "verdict"):
+        return None
+    values = [artifact["gates"].get(name) for name in GATE_NAMES]
+    if artifact.get("status") == "complete":
+        if artifact.get("mode") == "calibrate" and any(value is not True for value in values):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "complete calibration gate vector")
+        return None
+    first_index = next((index for index, value in enumerate(values) if value is not True), None)
+    if first_index is None or values[first_index] is not False:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "failed scientific gate must be explicit false")
+    gate = GATE_NAMES[first_index]
+    if artifact.get("token") != GATE_TOKENS[gate]:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"failed gate/token mismatch {gate}")
+    # G0A and G0B intentionally share one vehicle token.  A genuine G0A stop
+    # cannot have crossed GB/G0B; this prevents relabeling a later G0B stop as
+    # an early G0A stop and deleting the completed baseline cohort.
+    if gate == "G0A" and any(
+        artifact["gates"].get(name) is not None for name in ("GB", "G0B", "G1", "G2R", "G2N", "G3")
+    ):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "G0A/G0B shared-token progression mismatch")
+    return gate
+
+
+def expected_checkpoint_schedule(
+    artifact: Mapping[str, Any],
+) -> tuple[dict[str, str], dict[str, tuple[str, ...]]]:
+    """Exact scientific JSON-pointer/label schedule for non-settle checkpoints."""
+
+    parameter: dict[str, str] = {}
+    baseline: dict[str, tuple[str, ...]] = {}
+    mode = str(artifact["mode"])
+    payload = artifact["payload"]
+    gates = artifact["gates"]
+    validate_gate_failure_carrier(artifact)
+    consumed = require_json_int(
+        artifact["ledger"]["manifest_cursor"]["consumed"], "checkpoint schedule cursor"
+    )
+    if mode == "calibrate":
+        require_baseline_cal = gates.get("G0B") is not None
+        require_g1 = gates.get("G1") is not None
+        require_g2 = gates.get("G2R") is not None or gates.get("G2N") is not None
+        require_physical = artifact.get("status") == "complete"
+        require_verdict_campaign = False
+    else:
+        # A verdict is authorized only from a complete calibration; these
+        # copied completed cohorts are mandatory even on a later invalid run.
+        require_baseline_cal = True
+        require_g1 = True
+        require_g2 = True
+        require_physical = consumed == sum(EXPECTED_MANIFEST_COUNTS.values())
+        require_verdict_campaign = require_physical
+    g1_prefix = sum(
+        EXPECTED_MANIFEST_COUNTS[row] for row in SETTLE_ROWS if row <= "S12"
+    )
+    g2_prefix = sum(
+        EXPECTED_MANIFEST_COUNTS[row] for row in SETTLE_ROWS if row <= "S22"
+    )
+    if require_g1 and consumed < g1_prefix:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"completed G1 stage cursor {consumed} < {g1_prefix}")
+    if require_g2 and consumed < g2_prefix:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", f"completed G2 stage cursor {consumed} < {g2_prefix}")
+    selection = payload.get("selection") if isinstance(payload.get("selection"), Mapping) else {}
+    selected_raw = selection.get("physics_j")
+    selected_j = int(selected_raw) if isinstance(selected_raw, int) and not isinstance(selected_raw, bool) else None
+    if (require_g1 or require_g2 or require_physical) and selected_j is None:
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "completed checkpoint stage lacks selected j")
+    baseline_keys = {
+        "DIRECT": ("W", "b"),
+        "MLP": ("W1", "W2", "W3", "b1", "b2", "b3"),
+        "LINEAR-BYPASS": ("P", "W", "b"),
+        "BILINEAR": ("W", "b"),
+    }
+    baseline_report = selection.get("baseline_report")
+    if require_baseline_cal and not isinstance(baseline_report, Mapping):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "completed G0B stage lacks baseline checkpoints")
+    if isinstance(baseline_report, Mapping):
+        for family in BASELINE_FAMILIES:
+            for candidate in range(12):
+                for seed in CALIBRATION_SEEDS:
+                    baseline[
+                        f"/payload/selection/baseline_report/{_json_pointer_part(family)}/candidates/{candidate}/{seed}/training"
+                    ] = tuple(sorted(baseline_keys[family]))
+    g1 = payload.get("g1")
+    if require_g1 and not isinstance(g1, Mapping):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "completed G1 stage lacks checkpoint payload")
+    if isinstance(g1, Mapping):
+        for seed in CALIBRATION_SEEDS:
+            for candidate in range(12):
+                key = _json_pointer_part(f"{seed}/{candidate}")
+                for epoch in range(16):
+                    pointer = f"/payload/g1/training/{key}/training_calls/{2 * epoch + 1}"
+                    parameter[pointer] = f"BPTT-candidate-{seed}-{candidate}-epoch-{epoch + 1}"
+    g2 = payload.get("g2")
+    if require_g2 and not isinstance(g2, Mapping):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "completed G2 stage lacks checkpoint payload")
+    if isinstance(g2, Mapping):
+        if selected_j is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "G2 checkpoint schedule lacks selected j")
+        for seed in CALIBRATION_SEEDS:
+            for epoch in range(4):
+                pointer = f"/payload/g2/construction/{seed}/calls/{4 * epoch + 3}"
+                parameter[pointer] = f"EP-candidate-{seed}-{selected_j}-epoch-{epoch + 1}"
+    if mode == "calibrate":
+        physical_container = payload.get("physical_calibration")
+        physical_root = "/payload/physical_calibration/training"
+        physical_seeds: Sequence[int] = CALIBRATION_SEEDS
+    else:
+        physical_container = payload.get("physical_training")
+        physical_root = "/payload/physical_training"
+        physical_seeds = VERDICT_SEEDS
+        baseline_verdict = payload.get("baseline_verdict")
+        if require_verdict_campaign and (not isinstance(baseline_verdict, Mapping) or not baseline_verdict):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "completed verdict stage lacks baseline checkpoints")
+        if isinstance(baseline_verdict, Mapping) and baseline_verdict:
+            for family in BASELINE_FAMILIES:
+                for seed in VERDICT_SEEDS:
+                    baseline[
+                        f"/payload/baseline_verdict/{_json_pointer_part(family)}/seeds/{seed}/training"
+                    ] = tuple(sorted(baseline_keys[family]))
+    physical_rows = (
+        physical_container.get("training")
+        if mode == "calibrate" and isinstance(physical_container, Mapping)
+        else physical_container
+    )
+    if require_physical and (not isinstance(physical_rows, Mapping) or not physical_rows):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "completed physical stage lacks parameter checkpoints")
+    if isinstance(physical_rows, Mapping) and physical_rows:
+        if selected_j is None:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "physical checkpoint schedule lacks selected j")
+        for parent in PHYSICAL_PARENTS:
+            for seed in physical_seeds:
+                for epoch in range(16):
+                    pointer = f"{physical_root}/{_json_pointer_part(parent)}/{seed}/calls/{4 * epoch + 3}"
+                    parameter[pointer] = f"EP-{parent}-{seed}-{selected_j}-epoch-{epoch + 1}"
+    return parameter, baseline
+
+
+def validate_parameter_checkpoint_links(artifact: Mapping[str, Any]) -> None:
+    """Bind every parameter checkpoint to the next settle or final carrier."""
+
+    def check(calls: Sequence[Mapping[str, Any]], stride: int, final_hashes: Mapping[str, Any], label: str) -> None:
+        if len(calls) % stride:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} checkpoint cadence length")
+        epochs = len(calls) // stride
+        for epoch in range(epochs):
+            parameter = calls[epoch * stride + stride - 1]
+            successor = (
+                calls[(epoch + 1) * stride]["parameter_hashes"]
+                if epoch + 1 < epochs
+                else final_hashes
+            )
+            if canonical_json_bytes(parameter.get("hashes")) != canonical_json_bytes(successor):
+                raise RigInvalid("RIG-INVALID-PROVENANCE", f"{label} parameter successor link epoch {epoch}")
+
+    g1_value = artifact["payload"].get("g1")
+    if isinstance(g1_value, Mapping):
+        for key, row in g1_value["training"].items():
+            check(row["training_calls"], 2, row["checkpoint"], f"G1/{key}")
+    g2_value = artifact["payload"].get("g2")
+    if isinstance(g2_value, Mapping):
+        for seed, row in g2_value["construction"].items():
+            check(row["calls"], 4, row["checkpoint"], f"G2/{seed}")
+    physical_value = artifact["payload"].get(
+        "physical_calibration" if artifact["mode"] == "calibrate" else "physical_training"
+    )
+    physical = (
+        physical_value.get("training")
+        if artifact["mode"] == "calibrate" and isinstance(physical_value, Mapping)
+        else physical_value
+    )
+    if isinstance(physical, Mapping):
+        for parent, seeds in physical.items():
+            for seed, row in seeds.items():
+                check(row["calls"], 4, row["checkpoint"], f"physical/{parent}/{seed}")
+
+
+def validate_baseline_checkpoint_content(
+    artifact: Mapping[str, Any], rows: Mapping[str, Mapping[str, Any]]
+) -> None:
+    """Recompute every completed baseline training checkpoint from its path identity."""
+
+    splits, _ = data_census()
+    for pointer, record in rows.items():
+        parts = pointer.split("/")
+        if len(parts) == 9 and parts[2:4] == ["selection", "baseline_report"]:
+            family = parts[4]
+            candidate = int(parts[6])
+            seed = int(parts[7])
+        elif len(parts) == 7 and parts[2] == "baseline_verdict":
+            family = parts[3]
+            seed = int(parts[5])
+            candidate = require_json_int(
+                artifact["payload"]["selection"]["baselines"][family],
+                f"baseline checkpoint frozen winner {family}",
+            )
+        else:
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"baseline checkpoint identity pointer: {pointer}")
+        if family not in BASELINE_FAMILIES or candidate not in range(12):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", f"baseline checkpoint identity: {pointer}")
+        lr, weight_decay, u = BASELINE_CANDIDATES[candidate]
+        train_noise = pair_noise(seed, splits)[0]["TRAIN"]
+        train = make_batch(splits["TRAIN"], train_noise)
+        initial, _ = initialize_baseline(family, seed, u)
+        _, expected = train_baseline(initial, train, lr, weight_decay, epochs=200)
+        for field in (
+            "epochs", "loss_first", "loss_last_update_batch", "final_hashes",
+            "moment_m_hashes", "moment_v_hashes",
+        ):
+            if canonical_json_bytes(record.get(field)) != canonical_json_bytes(expected[field]):
+                raise RigInvalid(
+                    "RIG-INVALID-PROVENANCE", f"baseline checkpoint content {pointer}/{field}"
+                )
+
+
+def validate_checkpoint_accounting(
+    artifact: Mapping[str, Any], registry: Mapping[str, Mapping[str, Any]]
+) -> None:
+    scientific = artifact.get("mode") in ("calibrate", "verdict")
+    inventory = _checkpoint_inventory(artifact, scientific=scientific)
+    expected: list[dict[str, Any]] = []
+    for pointer, record, family in inventory:
+        total, metadata = _checkpoint_summary(
+            record, family, registry, enforce_stored=True, enforce_cap=True, pointer=pointer
+        )
+        expected.append(_checkpoint_metadata_row(pointer, total, metadata))
+    expected.sort(key=lambda row: row["json_pointer"])
+    actual = artifact["ledger"].get("checkpoint_metadata")
+    if not isinstance(actual, list) or canonical_json_bytes(actual) != canonical_json_bytes(expected):
+        raise RigInvalid("RIG-INVALID-PROVENANCE", "checkpoint metadata inventory drift")
+    if scientific:
+        by_family: dict[str, list[tuple[str, Mapping[str, Any]]]] = {
+            name: [] for name in ("settle", "parameter", "baseline")
+        }
+        for pointer, record, family in inventory:
+            by_family[family].append((pointer, record))
+        mode = str(artifact["mode"])
+        expected_parameter, expected_baseline = expected_checkpoint_schedule(artifact)
+        actual_parameter = {pointer: record for pointer, record in by_family["parameter"]}
+        actual_baseline = {pointer: record for pointer, record in by_family["baseline"]}
+        if set(actual_parameter) != set(expected_parameter) or any(
+            actual_parameter[pointer].get("label") != label
+            for pointer, label in expected_parameter.items()
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "parameter checkpoint exact schedule")
+        if set(actual_baseline) != set(expected_baseline) or any(
+            tuple(sorted(str(key) for key in actual_baseline[pointer].get("final_hashes", {}))) != keys
+            for pointer, keys in expected_baseline.items()
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "baseline checkpoint exact schedule")
+        validate_parameter_checkpoint_links(artifact)
+        validate_baseline_checkpoint_content(artifact, actual_baseline)
+    if artifact.get("status") == "complete" and scientific:
+        mode = str(artifact["mode"])
+        ledger_receipts = artifact["ledger"]["call_receipts"]
+        settle_start = 0 if mode == "calibrate" else start_index_for_verdict()
+        expected_ledger_settle = int(artifact["ledger"]["manifest_cursor"]["consumed"]) - settle_start
+        if len(ledger_receipts) != expected_ledger_settle or any(
+            _checkpoint_family(row, scientific=True) != "settle" for row in ledger_receipts
+        ):
+            raise RigInvalid("RIG-INVALID-PROVENANCE", "settle checkpoint ledger completeness")
 
 
 def without_raw_references(value: Any) -> Any:
@@ -6424,9 +7406,6 @@ def validate_scientific_call_receipts(
             or not np.array_equal(endpoint_norms, terminal_norms)
             or energies.shape != (theta.shape[0], int(receipt["depth"]) + 1)
             or endpoint_norms.shape != (theta.shape[0],)
-            or require_json_int(receipt.get("bundle_bytes"), "settle bundle bytes")
-            != sum(require_json_int(row["bytes"], "raw record bytes") for row in refs.values())
-            or require_json_int(receipt.get("bundle_bytes"), "settle bundle bytes") > CHECKPOINT_MAX_BYTES
         ):
             raise RigInvalid("RIG-INVALID-PROVENANCE", f"call raw derivation {ordinal}")
         expected_failure: dict[str, Any] | None = None
@@ -6524,13 +7503,10 @@ def validate_artifact_object(artifact: Mapping[str, Any]) -> None:
             raise RigInvalid("RIG-INVALID-PROVENANCE", "raw artifact exceeds 4 GiB covenant")
         validate_scientific_call_receipts(artifact, expected_manifest, registry)
         validate_raw_reference_closure(artifact, registry)
-        validate_checkpoint_bundles(artifact["ledger"]["call_receipts"], registry)
-        if mode == "verdict":
-            for key in ("physical_training", "physical_verdict", "baseline_verdict"):
-                validate_checkpoint_bundles(artifact["payload"][key], registry)
-        else:
-            validate_checkpoint_bundles(artifact["payload"], registry)
+        accounting_registry = checkpoint_accounting_registry(artifact, registry)
+        validate_checkpoint_accounting(artifact, accounting_registry)
     if mode == "smoke":
+        validate_checkpoint_accounting(artifact, {})
         if artifact["scientific"] or artifact["status"] != "machinery_only" or artifact["token"] != "SMOKE-MACHINERY-PASS":
             raise RigInvalid("RIG-INVALID-G3-SELFTEST", "smoke scope")
         traces = artifact["payload"]["self_tests"]["mutation_traces"]
@@ -6807,6 +7783,7 @@ def run_smoke(command: Sequence[str]) -> dict[str, Any]:
             # ledger is reserved for identities in the frozen S00-S43 manifest.
             "call_receipts": [],
             "raw_arrays": [],
+            "checkpoint_metadata": [],
         },
         "payload": {
             "tokens": {"ear": None, "separation": None, "mouth": None, "composite": None},
@@ -6818,6 +7795,7 @@ def run_smoke(command: Sequence[str]) -> dict[str, Any]:
                 "gradient_vector_fixtures": gradient_fixtures,
                 "routers": routers,
                 "mutation_traces": mutations,
+                "checkpoint_fixed_point_uniqueness": validate_checkpoint_fixed_point_uniqueness_probe(),
             },
             "scope": (
                 "Machinery-only; no calibration/verdict seed optimization, gate result, scientific token, "
@@ -6825,6 +7803,7 @@ def run_smoke(command: Sequence[str]) -> dict[str, Any]:
             ),
         },
     }
+    finalize_checkpoint_accounting(artifact)
     validate_artifact_object(artifact)
     return artifact
 
@@ -8150,8 +9129,15 @@ def run_calibration(actor: str, command: Sequence[str]) -> dict[str, Any]:
     except RigInvalid as exc:
         token = exc.token
         status = "invalid" if exc.token.startswith("RIG-INVALID") else "stopped"
-        if exc.token == "RIG-INVALID-SETTLE":
-            gates["GSETTLE"] = False
+        failure_gate = {
+            "RIG-INVALID-PROVENANCE": "P",
+            "RIG-INVALID-SETTLE": "GSETTLE",
+            "RIG-INVALID-SCHEDULER": "G2R",
+            "RIG-INVALID-LOCAL-GRADIENT": "G2N",
+            "RIG-INVALID-G3-SELFTEST": "G3",
+        }.get(exc.token)
+        if failure_gate is not None:
+            gates[failure_gate] = False
         elif gates["G0A"] is None:
             gates["G0A"] = False
         payload["failure"] = {"token": exc.token, "message": exc.message}
@@ -8200,9 +9186,11 @@ def run_calibration(actor: str, command: Sequence[str]) -> dict[str, Any]:
             "budget": payload["gb"] or {},
             "call_receipts": call_receipts,
             "raw_arrays": store.records,
+            "checkpoint_metadata": [],
         },
         "payload": payload,
     }
+    finalize_checkpoint_accounting(artifact)
     validate_artifact_object(artifact)
     return artifact
 
@@ -8465,6 +9453,7 @@ def run_verdict(actor: str, command: Sequence[str]) -> dict[str, Any]:
                 "budget": calibration["payload"]["gb"],
                 "call_receipts": call_receipts,
                 "raw_arrays": store.records,
+                "checkpoint_metadata": [],
             },
             "payload": {
                 "tokens": {"ear": None, "separation": None, "mouth": None, "composite": None},
@@ -8487,6 +9476,7 @@ def run_verdict(actor: str, command: Sequence[str]) -> dict[str, Any]:
                 "scope": "Invalid verdict execution artifact only; no scientific claim or verdict token.",
             },
         }
+        finalize_checkpoint_accounting(artifact)
         validate_artifact_object(artifact)
         return artifact
     token = adjudication["tokens"]["composite"]
@@ -8521,6 +9511,7 @@ def run_verdict(actor: str, command: Sequence[str]) -> dict[str, Any]:
             "budget": calibration["payload"]["gb"],
             "call_receipts": call_receipts,
             "raw_arrays": store.records,
+            "checkpoint_metadata": [],
         },
         "payload": {
             "tokens": adjudication["tokens"],
@@ -8541,6 +9532,7 @@ def run_verdict(actor: str, command: Sequence[str]) -> dict[str, Any]:
             ),
         },
     }
+    finalize_checkpoint_accounting(artifact)
     validate_artifact_object(artifact)
     return artifact
 

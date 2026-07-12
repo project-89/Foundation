@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "semantic-ear-mouth.schema.json",
-  "title": "Semantic ear-body-mouth v1.3 artifact",
+  "title": "Semantic ear-body-mouth v1.4 artifact",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,7 +17,7 @@
     "payload"
   ],
   "properties": {
-    "schema_version": {"const": "semantic-ear-mouth-v1.3-artifact-1"},
+    "schema_version": {"const": "semantic-ear-mouth-v1.4-artifact-1"},
     "mode": {"enum": ["smoke", "calibrate", "verdict"]},
     "scientific": {"type": "boolean"},
     "status": {"enum": ["machinery_only", "stopped", "complete", "invalid"]},
@@ -351,10 +351,21 @@
         "bundle_bytes": {"type": "integer", "minimum": 0, "maximum": 16777216}
       }
     },
+    "checkpointMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["json_pointer", "metadata_bytes", "metadata_sha256", "bundle_bytes"],
+      "properties": {
+        "json_pointer": {"type": "string", "pattern": "^/"},
+        "metadata_bytes": {"type": "integer", "minimum": 1},
+        "metadata_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bundle_bytes": {"type": "integer", "minimum": 0, "maximum": 16777216}
+      }
+    },
     "ledger": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["settle_manifest", "manifest_cursor", "budget", "call_receipts", "raw_arrays"],
+      "required": ["settle_manifest", "manifest_cursor", "budget", "call_receipts", "raw_arrays", "checkpoint_metadata"],
       "properties": {
         "settle_manifest": {"$ref": "#/$defs/settleManifest"},
         "manifest_cursor": {
@@ -368,7 +379,11 @@
         },
         "budget": {"type": "object"},
         "call_receipts": {"type": "array", "items": {"$ref": "#/$defs/callReceipt"}},
-        "raw_arrays": {"type": "array", "items": {"$ref": "#/$defs/rawArray"}}
+        "raw_arrays": {"type": "array", "items": {"$ref": "#/$defs/rawArray"}},
+        "checkpoint_metadata": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/checkpointMetadata"}
+        }
       }
     },
     "smokeChecks": {
@@ -444,12 +459,15 @@
         "self_tests": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["boundary_traces", "gradient_vector_fixtures", "routers", "mutation_traces"],
+          "required": ["boundary_traces", "gradient_vector_fixtures", "routers", "mutation_traces", "checkpoint_fixed_point_uniqueness"],
           "properties": {
             "boundary_traces": {"type": "array", "minItems": 30, "maxItems": 30},
             "gradient_vector_fixtures": {"type": "array", "minItems": 4, "maxItems": 4},
             "routers": {"type": "object", "minProperties": 1},
-            "mutation_traces": {"type": "array", "minItems": 132, "maxItems": 132}
+            "mutation_traces": {"type": "array", "minItems": 132, "maxItems": 132},
+            "checkpoint_fixed_point_uniqueness": {
+              "const": {"record": {"b": 0}, "raw_bytes": 1, "rejected_roots": [9, 10]}
+            }
           }
         },
         "scope": {"type": "string", "minLength": 1}
