@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-12T00:28:07.518479Z",
+  "branch": "codex/freeze-rotation-control-fix",
+  "commit": "c63a0132e6709395842678a27905d650258fbec0",
+  "content_sha256": "e9095d711102cc1c6565ee607e18f6b1ec7114c12eecdee4f5b9b38b730c8c19",
+  "id": "20260712T002807Z-OPS-CONTROL-PLANE-handoff-e9095d711102",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh control-plane referee reviews exact commits; keep OPS-CONTROL-PLANE building until accepted."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260712T002807Z-codex-sol-ab145b2b",
+    "status": "complete",
+    "summary": "Built general causal artifact rotation from d390591: transition atomically promotes one complete receipt-introduction cohort, supersedes only strictly older causal cohorts, seals exact receipt/status deltas, replays all receipt statuses from the compiled Git anchor, binds event/receipt/report bytes and ancestry, and preserves historical superseded artifacts by their claimed commit blobs. Hostile referee PASS after 14 findings closed. No LM-SEMANTIC-EAR-MOUTH transition or packet status was performed.",
+    "validation": [
+      "./foundationctl check --strict PASS; ./foundationctl render --check PASS; python3 -m unittest tests.test_foundationctl tests.test_foundationctl_integration -v: 45/45 PASS in 1219.937s"
+    ]
+  },
+  "schema_version": 1
+}
