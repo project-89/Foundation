@@ -126,6 +126,56 @@
       "receipt_event_id": "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
       "sha256": "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4",
       "status": "frozen"
+    },
+    {
+      "bytes": 423977,
+      "commit": "0651e0366fd949aacff3c0ed13d05ad357a857b1",
+      "gate_role": "built_candidate",
+      "kind": "semantic-ear-mouth-v1.4-rig",
+      "path": "experiments/ep_kuramoto/semantic_ear_mouth.py",
+      "receipt_event_id": "20260712T011617Z-LM-SEMANTIC-EAR-MOUTH-artifact-59f3beb07a47",
+      "sha256": "8320a705a174f3c81716210ca27d80593a7e866bb2db8c1858d6559769f57f08",
+      "status": "present"
+    },
+    {
+      "bytes": 26508,
+      "commit": "0651e0366fd949aacff3c0ed13d05ad357a857b1",
+      "gate_role": "built_candidate",
+      "kind": "semantic-ear-mouth-v1.4-schema",
+      "path": "experiments/ep_kuramoto/semantic_ear_mouth.schema.json",
+      "receipt_event_id": "20260712T011630Z-LM-SEMANTIC-EAR-MOUTH-artifact-4119c8cc503d",
+      "sha256": "e3cd449d0de40c58ff7cf52b6152fe5b0dda462029c9156dd3630f8c72947a35",
+      "status": "present"
+    },
+    {
+      "bytes": 32,
+      "commit": "0651e0366fd949aacff3c0ed13d05ad357a857b1",
+      "gate_role": "built_candidate",
+      "kind": "semantic-ear-mouth-v1.4-requirements",
+      "path": "experiments/ep_kuramoto/semantic_ear_mouth.requirements.txt",
+      "receipt_event_id": "20260712T011643Z-LM-SEMANTIC-EAR-MOUTH-artifact-e2628cda2790",
+      "sha256": "e6a4eda44fde7ccef7e17633a36540f6818a964843859286e676b0cf490fb86f",
+      "status": "present"
+    },
+    {
+      "bytes": 1930,
+      "commit": "0651e0366fd949aacff3c0ed13d05ad357a857b1",
+      "gate_role": "built_candidate",
+      "kind": "semantic-ear-mouth-v1.4-config",
+      "path": "experiments/ep_kuramoto/semantic_ear_mouth_config.json",
+      "receipt_event_id": "20260712T011656Z-LM-SEMANTIC-EAR-MOUTH-artifact-65211dba9900",
+      "sha256": "1988de6d835afb1d818b42abbb2b6a89d3382833137cd24f9b341d20765b4e9a",
+      "status": "present"
+    },
+    {
+      "bytes": 5517,
+      "commit": "0651e0366fd949aacff3c0ed13d05ad357a857b1",
+      "gate_role": "built_candidate",
+      "kind": "semantic-ear-mouth-v1.4-adjudicator",
+      "path": "experiments/ep_kuramoto/semantic_ear_mouth_adjudicator.py",
+      "receipt_event_id": "20260712T011710Z-LM-SEMANTIC-EAR-MOUTH-artifact-faefd36c0c3f",
+      "sha256": "1fb17c0f43d6f44f38422ee372cba6a5272ddf2dd07f4d6989b6bd022d8bb100",
+      "status": "present"
     }
   ],
   "claim_ids": [
