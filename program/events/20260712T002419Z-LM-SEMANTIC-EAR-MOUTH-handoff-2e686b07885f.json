@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-12T00:24:19.795637Z",
+  "branch": "codex/semantic-v14-final-referee",
+  "commit": "2a1c11cca2a4d57dcca494982fabb574773817e6",
+  "content_sha256": "2e686b07885f434bd3c9fbd3354172a69f8b16aa2a626b62e3d6be6cd3217c59",
+  "id": "20260712T002419Z-LM-SEMANTIC-EAR-MOUTH-handoff-2e686b07885f",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator refreshes generated program views. Builder then implements only frozen v1.4 F1/F2 repairs, runs machinery-only smoke, seals new built-candidate receipts, and hands off to a fresh built-rig referee. No calibration or verdict compute."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260712T001041Z-fresh-ear-mouth-referee-7cb2d855",
+    "status": "complete",
+    "summary": "Fresh final v1.4 preregistration rereview PASS. Report commit de402707 binds exact 83,175-byte prereg and 79,520-byte fixture receipts after independent conservation, weighted geometry, counterfactual consumption, M132 fixed-point, and causal-rotation attacks. Transaction commit 2a1c11c atomically supersedes both v1.3 freeze candidates, freezes both v1.4 candidates, and moves LM-SEMANTIC-EAR-MOUTH proposed to frozen. No rig edit, smoke, calibration, training, or verdict compute occurred.",
+    "validation": [
+      "./foundationctl check --strict: PASS at 2a1c11c (26 claims, 9 packets, 123 events, 18 organs, 186 Lean nodes); ./foundationctl render --check: deterministic views require integration refresh because generated paths are outside this referee lease; geometry/checkpoint/conservation/control probes PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
