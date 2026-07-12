@@ -69,10 +69,12 @@
     {"kind": "v3-fourth-fatal-review", "path": "docs/referee_transcripts/LM_ARCH_V3_CLOSURE_REFEREE_2026-07-11.md", "status": "present"},
     {"kind": "v3-declaration-pass", "path": "docs/referee_transcripts/LM_ARCH_V3_DECLARATION_PASS_2026-07-11.md", "status": "present"},
     {"kind": "v3-capability-profile-repair-note", "path": "docs/LIVING_MIND_CAPABILITY_PROFILE_REPAIR_2026-07-11.md", "status": "present"},
-    {"kind": "v3-capability-profile-semantic-seal-note", "path": "docs/LIVING_MIND_CAPABILITY_PROFILE_SEMANTIC_SEAL_2026-07-11.md", "status": "present"}
+    {"kind": "v3-capability-profile-semantic-seal-note", "path": "docs/LIVING_MIND_CAPABILITY_PROFILE_SEMANTIC_SEAL_2026-07-11.md", "status": "present"},
+    {"kind": "v3-capability-profile-fatal", "path": "docs/referee_transcripts/LM_ARCH_V3_CAPABILITY_PROFILE_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "v3-capability-profile-pass", "path": "docs/referee_transcripts/LM_ARCH_V3_CAPABILITY_PROFILE_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "history": [
     {"stage": "scout", "at": "2026-07-11T08:46:45Z", "actor": "codex-sol", "reason": "Opened V3 after the V2 completeness claim was killed; V3 remains an unapproved coverage map until a new scoped referee cycle.", "legacy_import": true}
   ],
-  "next_action": "Keep LM-ARCH-V3 at scout as a synthesis-only map. Obtain an independent hostile rereview of the canonical capability-binding semantic seal while preserving the prior FATAL. Before any first rung closes, create and code-review a dedicated non-synthesis prereg packet with the exact predicate, evidence carrier, verification command and lifecycle roles."
+  "next_action": "Keep LM-ARCH-V3 at scout as a synthesis-only map. The capability-profile semantic-seal FATAL and later static PASS are both preserved, but establish no controller, capability or autonomy. Instantiate concrete traces, values and finite budgets only in separately reviewed non-synthesis packets, and require a dedicated closure prereg before any rung moves."
 }

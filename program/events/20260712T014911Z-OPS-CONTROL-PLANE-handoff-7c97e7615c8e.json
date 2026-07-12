@@ -1,0 +1,39 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-12T01:49:11.194215Z",
+  "branch": "codex/foundation-integration",
+  "commit": "268ebeb6b000a65ba62280feca556863b03e67ef",
+  "content_sha256": "7c97e7615c8eb0c8e4b305610b948d206497aa6c687e85202f8e30ce27ace8aa",
+  "id": "20260712T014911Z-OPS-CONTROL-PLANE-handoff-7c97e7615c8e",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M AGENT.md",
+      " M STATE.md",
+      " M generated/program_graph.json",
+      " M generated/program_status.md",
+      " M program/claims/LM-EAR-SEMANTIC.json",
+      " M program/claims/LM-MOUTH-LEARNED.json",
+      " M program/claims/LM-SEPARATION-SEMANTIC.json",
+      " M program/claims/OPS-CONTROL-INTEGRITY.json",
+      " M program/packets/LM-ARCH-V3.json",
+      " M program/packets/LM-N2-V24.json",
+      " M program/packets/LM-N2-V3-CYCLE.json",
+      " M program/packets/OPS-CONTROL-PLANE.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Refresh the post-handoff views, commit the reconciliation, then seal the calibration execution manifest and final OPS release payload on later exact commits."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260712T014356Z-codex-sol-8edb5450",
+    "status": "complete",
+    "summary": "Reconciled Living Mind architecture v3.5.1, semantic v1.4 ready-to-fire history, N2 successor routing, and causal control scars across STATE, AGENT, claims and packets without changing any scientific status or closing a rung.",
+    "validation": [
+      "./foundationctl check --strict PASS: 26 claims, 9 packets, 137 events, 18 organs, 186 Lean; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}

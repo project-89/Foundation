@@ -26,10 +26,15 @@
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/Mouth.lean", "status": "verified"},
     {"kind": "prereg", "path": "docs/EAR_MOUTH_TRAINING_PREREG_2026-07-10.md", "status": "frozen"},
     {"kind": "result", "path": "experiments/ep_kuramoto/ear_mouth_training_results.json", "status": "verified"},
-    {"kind": "prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md", "status": "frozen"},
-    {"kind": "prereg-fixtures", "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json", "status": "frozen"},
-    {"kind": "prereg-referee-pass", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_3_REFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_3.md", "status": "superseded"},
+    {"kind": "prereg-fixtures", "path": "docs/SEMANTIC_EAR_MOUTH_V1_3_FIXTURES.json", "status": "superseded"},
+    {"kind": "prereg-referee-pass", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_3_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "built-rig-fatal", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_BUILT_RIG_REFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "prereg", "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md", "status": "frozen"},
+    {"kind": "prereg-fixtures", "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json", "status": "frozen"},
+    {"kind": "prereg-rereferee-pass", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_FINAL_REREFEREE_2026-07-11.md", "status": "present"},
+    {"kind": "built-rig-rereferee-pass", "path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_4_BUILT_RIG_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "Oracle can decode but EP mouth cannot beat mouth-off/untrained/unigram; or oracle itself cannot decode, proving the body did not form the information.",
-  "next_obligation": "Build the exact frozen v1.3 rig, schema, requirements, config and adjudicator; run machinery-only smoke; then stop for an independent built-rig review. No calibration, training or verdict compute is authorized before that PASS."
+  "next_obligation": "Keep the claim frontier and its rung open. Prepare one verified execution manifest for the exact v1.4 calibration; only the distinct executor may run that frozen calibration. Calibration PASS is not claim evidence and authorizes no rung closure; no verdict compute is authorized until its separate lawful gate."
 }

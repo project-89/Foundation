@@ -142,15 +142,24 @@ The one end-to-end positive (**−46% PPL, backprop-off**) is a **Python prototy
 
 **CURRENT N2/ARCHITECTURE LEDGER:** the chain vehicle is formally VOID; the short-cycle amendment is
 retired; the C9 theory packet is a quarantined scout. Living Mind V3 is a synthesis-only declaration
-with 18 organs, 77 interfaces, 10 gaps, and 54 open/0 closed rungs. Its consistency PASS is not a
-scientific capability verdict. No complete mind, continual-language, or agency verdict exists.
+at version `3.5.1-scout-profile-semantic-seal`, with 18 organs, 77 interfaces, 10 gaps, and 54 open/0
+closed rungs. The capability-profile audit first returned FATAL on shape-only bindings; a canonical
+32-binding semantic seal later received static PASS. Its five profile orphan counts are `9/7/0/7/9`,
+but this proves no controller trace, finite budget, capability or autonomy. No complete mind,
+continual-language, or agency verdict exists.
 
 **CURRENT SEMANTIC EAR/MOUTH LEDGER:** preserve the whole failed-design chain. v1 is immutable FATAL
 (F1-F8); v1.1 is immutable FATAL (remaining F1-F6); v1.2 is immutable FATAL (missing planted bytes,
 non-executable gradient ruler, incomplete settle census, undefined I/O/timing boundary, ambiguous
 loss/ties, and a false token). Exact v1.3 preregistration and canonical fixture bytes received a fresh
-PASS and are frozen, but no v1.3 rig, smoke, calibration, training, or verdict existed at that freeze.
-It is therefore no scientific result. Even a later joint PASS is scoped to one finite synthetic
+PASS. Its later 14/14 machinery rig received a built-rig FATAL because production geometry ignored
+frozen weights and checkpoint accounting omitted canonical JSON; attempted repair then exposed an exact
+weighted-sum versus `np.mean` contradiction, so v1.3 was not patched in place. Narrow v1.4 preserved all
+thresholds/seeds/arms/budgets, received a fresh prereg PASS and atomic freeze, then exact source commit
+`0651e0366fd949aacff3c0ed13d05ad357a857b1` passed F1/F2 audits, 14/14 machinery checks, 132/132
+mutations, independent adjudication, and a fresh hostile built-rig review. The packet is
+`ready_to_fire`; all scientific gates/tokens remain null and no calibration, training, verdict, organ
+token, or rung closure exists. Even a later joint v1.4 verdict PASS is scoped to one finite synthetic
 one-step episode: three simultaneous symbols, two objects, and one externally requested action. It says
 nothing by itself about natural language, sequence memory, continual learning, thought, agency, or a mind.
 The code-reviewed future closure contracts for `EAR-2`, `SEPARATION-2`, and `MOUTH-3` are permissions,
@@ -297,13 +306,19 @@ green; only an exact clean `bash ci/check.sh` receipt covers the complete gate f
   `Foundation.Rung0.nelson_kosterlitz_jump` is **CONDITIONAL, not the missing physics premise**;
   **2/π stays IMPORTED** and no hypothesis contains 2/π or 1/4.
 
-**C9 SCOPE FIREWALL.** Seven new nodes — `windingResidual_closure`,
+**C9 SCOPE FIREWALL.** Thirteen nodes now include `windingResidual_closure`,
 `anchoredUniformCycleHessian_posDef`, `c9StrictBranches_card`,
 `c9Principal_cos_pos_iff_mem`, `c9ConstraintBranchHessian_posDef`,
-`c9StrictIndex_cos_pos`, and `isolationBoundary_of_globalQuadraticLower` — prove only a constraint-
-subsystem analytic skeleton. They do **not** construct a concrete `Fin 9` root, prove persistence in full
-N1, certify four basins, or supply a path-crossing barrier. The exact-rational C9 checker in CI is an
-instrument regression with negative countermodels, not vehicle feasibility or steering evidence.
+`c9StrictIndex_cos_pos`, `isolationBoundary_of_globalQuadraticLower`,
+`c9ReplicatedStrictBranches_card`, `c9ReplicatedDiagonal_card`,
+`c9ReplicatedOffDiagonal_card`, `c9CoordinatePartition_exact`,
+`c9BackgroundBasis_mem_hessianKernel`, and `c9ZeroMediumHessian_not_injective`. They prove only a
+constraint-subsystem analytic skeleton plus exact `64 = 4 + 60` branch and
+`100 = 3 + 27 + 70` coordinate accounting. Only four synchronized products are covered and seventy
+background coordinates make the zero-medium endpoint singular. They do **not** construct a concrete
+`Fin 9` root, prove persistence in full N1, certify four basins, or supply a path-crossing barrier. The
+exact-rational C9 checker in CI is an instrument regression with negative countermodels, not vehicle
+feasibility or steering evidence.
 
 **METHODOLOGY VERDICT (`docs/ARC_REVIEW_2026-07-09.md` §5, ERRATA E7):**
 - **The automated HARD GATES are LOAD-BEARING.** The anti-PPL pre-cert genuinely aborted a false token at
@@ -330,6 +345,11 @@ instrument regression with negative countermodels, not vehicle feasibility or st
 - **Referee reports are committed evidence:** finalize and commit the report with the exact candidate tree,
   then run `record-referee` at that HEAD. Never record a receipt from untracked or dirty report bytes, and
   never edit the report after recording it; a correction is a new committed report and a new receipt.
+- **Artifact status is event-sourced:** never hand-edit `frozen`, `superseded` or `verified`. One lawful
+  review-bound transition seals an exact complete receipt cohort plus every status delta; only strictly
+  older causal cohorts may be superseded. Historical validation replays that immutable snapshot rather
+  than interpreting today's packet status. Post-anchor event commits must be ancestry-merged or
+  fast-forwarded, never cherry-picked onto unrelated history.
 - **The spine doc:** when you change a claim, change its *label* and cite the *verified* source. Unverified ⇒
   mark provisional and say what is unverified.
 - **`SCAFFOLD_STATUS.md`:** keep it honest. Uncompiled Lean is `unverified-pending-build`, not done.

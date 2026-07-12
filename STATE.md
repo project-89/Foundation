@@ -59,10 +59,19 @@ asymmetry had manufactured opposite stories. Details and down-tiers live in
 ## Living Mind V3 declaration
 
 `program/architecture/living_mind.json` version
-`3.4.0-scout-preregistered-closure` is `synthesis_only`; packet `LM-ARCH-V3`
+`3.5.1-scout-profile-semantic-seal` is `synthesis_only`; packet `LM-ARCH-V3`
 remains `scout`. The declaration passed internal consistency review. That PASS
 means its interfaces, clocks, ablations, and seals agree; it validates no
 scientific mechanism or capability.
+
+The five typed capability profiles close their declared producer paths with
+orphan counts `9/7/0/7/9`. A hostile review first returned FATAL because those
+bindings were only shape-checked; the repair sealed one canonical 32-binding
+semantic registry and then received a static PASS. Four profiles explicitly
+depend on external producers; the structurally autonomous profile has no
+external profile binding and includes the `AGENCY -> MOUTH -> WORLD` path.
+These are wiring facts, not controller traces, finite budgets, autonomy, or
+capability evidence.
 
 The 18 organs are:
 
@@ -154,11 +163,21 @@ an exact evaluator, preregistration, and separately assigned fresh-context revie
   failed; it is not a mouth verdict.
 - The successor semantic vehicle preserves an immutable referee ladder: v1 was
   FATAL (F1-F8), v1.1 was FATAL (remaining F1-F6), and v1.2 was FATAL (fixture,
-  gradient-ruler, settle-census, I/O/timing, loss/tie, and token defects). Exact
-  v1.3 preregistration plus canonical fixtures received a fresh PASS and are
-  frozen. No v1.3 rig, smoke, calibration, training, or verdict existed at this
-  snapshot, so there is no new scientific result.
-- Even a future joint v1.3 PASS speaks only about a finite synthetic one-step
+  gradient-ruler, settle-census, I/O/timing, loss/tie, and token defects). v1.3
+  preregistration passed, but its 14/14 machinery rig received a built-rig FATAL:
+  the scientific geometry ignored frozen weights and checkpoint accounting
+  omitted canonical JSON. The attempted repair exposed an exact weighted-sum
+  versus `np.mean` contradiction in the immutable contract, so v1.3 was not
+  patched in place.
+- Narrow v1.4 chose the already-declared weighted operation and exact final-record
+  checkpoint fixed point without changing thresholds, seeds, arms or budgets.
+  Its preregistration passed and froze atomically. Exact five-blob source commit
+  `0651e0366fd949aacff3c0ed13d05ad357a857b1` then passed independent F1/F2 audits,
+  machinery smoke (14/14 checks, 132/132 mutations, all scientific gates/tokens
+  null), adjudication, and a fresh hostile built-rig review. The packet is
+  `ready_to_fire`; this is vehicle authorization, not a scientific result. No
+  calibration, training, verdict, organ token or rung closure exists.
+- Even a future joint v1.4 verdict PASS speaks only about a finite synthetic one-step
   two-object sensorimotor task: three symbols arrive simultaneously and one
   externally requested action ends the episode. It cannot establish natural
   language, sequence memory, continual learning, thought, agency, or a mind.
@@ -168,14 +187,14 @@ an exact evaluator, preregistration, and separately assigned fresh-context revie
 ## Machine queue
 
 - `FND-LEAN-MIND-BRIDGES` (`proposed`): refinement, EP error, scheduler invariants.
-- `LM-SEMANTIC-EAR-MOUTH` (`frozen`): build the exact v1.3 rig/schema/config/
-  requirements/adjudicator, run machinery-only smoke, then stop for independent
-  built-rig review; calibration is not yet authorized.
+- `LM-SEMANTIC-EAR-MOUTH` (`ready_to_fire`): seal one exact execution manifest;
+  then the distinct executor may run frozen v1.4 calibration only. A verdict is
+  not authorized by built-rig PASS.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-ARCH-V3` (`scout`): declaration only; first rung needs a non-synthesis prereg.
-- `OPS-CONTROL-PLANE` (`building`): core commit `45d5ac6` has a scoped release PASS;
-  current integrated bytes still need exact full CI, a verified built-candidate receipt,
-  and fresh built-rig review before lifecycle completion.
+- `OPS-CONTROL-PLANE`: the final integrated payload still needs one immutable
+  software manifest, exact clean full CI, a built-candidate receipt, and fresh
+  current-HEAD software review before lifecycle promotion.
 - Binding finite-size scaling and compression-teacher transfer follow P0 organs.
 
 `./foundationctl next --lane living_mind` is authoritative when this list ages.
@@ -198,9 +217,14 @@ messages are coordination, never scientific evidence.
 The control-plane scar is append-only too: receipt hardening first received a
 FATAL and then a V2 PASS; causal-history selection later received a FATAL for
 incomparable-frontier masking/cache staleness and then a rereferee PASS after
-conservative severity and HEAD-keyed repair. `OPS-CONTROL-PLANE` nevertheless
-remains `building` until the final integrated candidate itself has exact full
-CI, a verified built-candidate receipt, and fresh built-rig review.
+conservative severity and HEAD-keyed repair. The later artifact-rotation repair
+then closed fourteen more hostile findings: transitions seal complete causal
+receipt cohorts and exact status deltas, supersede only strictly older cohorts,
+replay every status from an immutable packet baseline, bind historical blobs at
+their causal commits, and preserve live referee reports. Post-anchor durable
+events must be fast-forwarded or ancestry-merged, never transplanted by
+cherry-pick. This hardening is not the final OPS release: the integrated payload
+still needs its immutable manifest, exact full CI and fresh software review.
 
 The original pre-integration Fable bytes are preserved at
 `/Users/parzival/workspace/oneirocom/project89/foundation-recovery/2026-07-11-pre-integration-6ddb7c3/`.
