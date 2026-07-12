@@ -3478,6 +3478,12 @@ def validate_program(
                     errors.append(
                         f"{label}: referee report SHA-256 does not identify bytes in reviewed commit: {report}"
                     )
+                if isinstance(report, str) and not Path(report).is_absolute():
+                    live_report = ROOT / report
+                    if not live_report.is_file():
+                        errors.append(f"{label}: hashed evidence is missing: {report}")
+                    elif sha256_file(live_report) != expected_hash:
+                        errors.append(f"{label}: SHA-256 mismatch for {report}")
         errors.extend(artifact_event_blob_errors(event, label))
         if event.get("kind") == "artifact" and payload.get("kind") == "mine-import":
             source = payload.get("source", {})
