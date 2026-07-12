@@ -1,0 +1,22 @@
+{
+  "actor": "ear-mouth-executor",
+  "at": "2026-07-12T01:56:58.081182Z",
+  "branch": "codex/semantic-v14-calibration",
+  "commit": "e534375da5c460d35c476618d14e338dd65636c1",
+  "content_sha256": "9bbfe6939dcbbf628976270c39119a862921ed885427b6de206c4b2a53544605",
+  "id": "20260712T015658Z-LM-SEMANTIC-EAR-MOUTH-artifact-9bbfe6939dcb",
+  "kind": "artifact",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "bytes": 4344,
+    "claim": "",
+    "command": "jq -e . experiments/ep_kuramoto/semantic_ear_mouth_execution_manifest.json && cmp experiments/ep_kuramoto/semantic_ear_mouth_execution_manifest.json <(jq -cS . experiments/ep_kuramoto/semantic_ear_mouth_execution_manifest.json)",
+    "kind": "execution-manifest",
+    "path": "experiments/ep_kuramoto/semantic_ear_mouth_execution_manifest.json",
+    "repo": "foundation",
+    "role": "executor",
+    "session": "20260712T015451Z-ear-mouth-executor-b6b8ec44",
+    "sha256": "52840e052f7ecdbab805f123ea44263a2cbfc715c81b436906dc533e88d0bcb8"
+  },
+  "schema_version": 1
+}
