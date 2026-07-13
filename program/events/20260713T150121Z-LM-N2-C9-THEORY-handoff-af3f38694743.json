@@ -1,0 +1,26 @@
+{
+  "actor": "codex-n2-theory-author",
+  "at": "2026-07-13T15:01:21.616330Z",
+  "branch": "codex/n2-c9-next-theorem",
+  "commit": "20988f14905190c1a7f734d2437ad2ae73e724aa",
+  "content_sha256": "af3f38694743d1c7e00fcaf20bd01a0f1a9f0dfbc8ffe2aa191b14995df2a982",
+  "id": "20260713T150121Z-LM-N2-C9-THEORY-handoff-af3f38694743",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh theory referee should review the exact CycleBarrier theorem and artifact receipt. Even on PASS, keep C9 at scout until a fresh prereg supplies full-energy root-specific positive ball enclosures and a nonsingular completeness/event rule covering or lawfully quotienting all 64 disclosed products."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260713T131439Z-codex-n2-theory-author-b5a1451e",
+    "status": "complete",
+    "summary": "Added a separate kernel-checked CycleBarrier module proving sphere crossing for arbitrary continuous paths and the conditional strictly positive m*r^2/2 escape barrier from a positive quadratic enclosure on a closed ball. Registered one new Rung-0 proof node and an exact artifact receipt while preserving the verified CycleWinding bytes. Packet remains scout: no C9 root, enclosure, completeness, quotient, continuation, feasibility, steering, verdict, or rung closure was claimed.",
+    "validation": [
+      "lake build Foundation.Rung0_Substrate.CycleBarrier Foundation: PASS (8542 jobs); GenViews: PASS at 187 nodes, no sorry, allowlist/rung clean; foundationctl check --strict: PASS (26 claims, 9 packets, 141 events, 18 organs, 187 nodes); render --check and git diff --check: PASS"
+    ]
+  },
+  "schema_version": 1
+}
