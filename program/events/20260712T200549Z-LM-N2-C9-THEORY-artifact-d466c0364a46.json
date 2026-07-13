@@ -1,0 +1,22 @@
+{
+  "actor": "codex-n2-theory-author",
+  "at": "2026-07-12T20:05:49.532835Z",
+  "branch": "codex/n2-c9-next-theorem",
+  "commit": "e9860bd8d807a22369d724b9b8f4852de0d9859a",
+  "content_sha256": "d466c0364a4661826d7a6d9fd10eff00376ce4565b5c1c57326fb6fb418926dd",
+  "id": "20260712T200549Z-LM-N2-C9-THEORY-artifact-d466c0364a46",
+  "kind": "artifact",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "bytes": 4677,
+    "claim": "LM-N2-STEERING",
+    "command": "lake build Foundation.Rung0_Substrate.CycleBarrier Foundation && lake env lean --run Tools/GenViews.lean",
+    "kind": "lean-theory-extension",
+    "path": "Foundation/Rung0_Substrate/CycleBarrier.lean",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260712T200527Z-codex-n2-theory-author-6423a4b9",
+    "sha256": "860e794d476312adaf56a773dfcb773a73828905fdf117db72be7b685206caf5"
+  },
+  "schema_version": 1
+}

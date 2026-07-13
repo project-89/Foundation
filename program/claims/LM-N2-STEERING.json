@@ -4,7 +4,7 @@
   "title": "Predictive N2 steering organ",
   "lane": "living_mind",
   "statement": "A reciprocal N2 learns next-basin structure locally and its prediction drives a fixed directional wire to produce reliable multi-hop N1 steering.",
-  "scope": "First positive rung would be goal-blind kernel following on quenched N1. The v2.4 chain is formally VOID and the short-cycle §13 proposal is retired after a FATAL review. This is not planning, reward learning, closed-loop co-adaptation or general temporal reasoning. The C9 Lean declarations are an analytic constraint skeleton only: source-faithful B_BAND=3 replication gives 64 zero-medium products (4 diagonal, 60 off-diagonal), while the exact L=10 partition leaves 70 background coordinates flat when the Hessian ignores them. These no-go facts and certs/n2_strict_minima/test_checker.py are quarantined theory/instrument regressions, not C9 feasibility or steering evidence.",
+  "scope": "First positive rung would be goal-blind kernel following on quenched N1. The v2.4 chain is formally VOID and the short-cycle §13 proposal is retired after a FATAL review. This is not planning, reward learning, closed-loop co-adaptation or general temporal reasoning. The C9 Lean declarations are an analytic constraint skeleton only: source-faithful B_BAND=3 replication gives 64 zero-medium products (4 diagonal, 60 off-diagonal), while the exact L=10 partition leaves 70 background coordinates flat when the Hessian ignores them. Lean now also proves the generic safe-direction implication from a positive quadratic enclosure on a closed ball to a strictly positive barrier along every continuous escape path, but constructs no C9 root or enclosure witness. These no-go facts, conditional implications and certs/n2_strict_minima/test_checker.py are quarantined theory/instrument regressions, not C9 feasibility or steering evidence.",
   "status": "frontier",
   "priority": "P0",
   "object_identity": "N2 oscillator versus a matched one-step transition matrix, each against its own untrained null, on strict stationary N1 basins.",
@@ -40,7 +40,8 @@
       "Foundation.Rung0.c9CoordinatePartition_exact",
       "Foundation.Rung0.c9BackgroundBasis_mem_hessianKernel",
       "Foundation.Rung0.c9ZeroMediumHessian_not_injective",
-      "Foundation.Rung0.isolationBoundary_of_globalQuadraticLower"
+      "Foundation.Rung0.isolationBoundary_of_globalQuadraticLower",
+      "Foundation.Rung0.positiveLowerEscapeBarrier_of_ballQuadraticLower"
     ],
     "certs": [],
     "instrument_regressions": ["certs/n2_strict_minima/test_checker.py"]
@@ -54,10 +55,11 @@
     {"kind": "referee", "path": "docs/referee_transcripts/N2_V24_BUILT_RIG_REFEREE_2026-07-11.md", "status": "verified"},
     {"kind": "adjudication", "path": "docs/referee_transcripts/N2_V24_ARTIFACT_ADJUDICATION_2026-07-11.md", "status": "verified"},
     {"kind": "design", "path": "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md", "status": "present"},
+    {"kind": "theory-design", "path": "docs/N2_STRICT_MINIMUM_SAFE_BARRIER_2026-07-12.md", "status": "present"},
     {"kind": "design-gate", "path": "docs/N2_C9_REPLICATION_GATE_2026-07-11.md", "status": "present"},
     {"kind": "instrument-referee", "path": "docs/referee_transcripts/N2_C9_THEORY_REFEREE_2026-07-11.md", "status": "present"},
     {"kind": "instrument-rereferee", "path": "docs/referee_transcripts/N2_C9_THEORY_REREFEREE_2026-07-11.md", "status": "present"}
   ],
   "strongest_falsifier": "A1 fails its fully untrained oscillator null or loses to the matched matrix; target, order and symmetric-wire transforms explain any apparent steering.",
-  "next_obligation": "Keep C9 at scout. Before any production/full-N1 packet or continuation, preregister and fresh-context-review a non-singular homotopy/completeness rule that covers or lawfully quotients all 64 zero-medium replicated products, plus a safe-direction lower-barrier theorem on the same full-energy roots; no continuation or family sweep is authorized."
+  "next_obligation": "Keep C9 at scout. The generic safe-direction path-crossing implication is proven, not its C9 premises. Before any production/full-N1 packet or continuation, preregister and fresh-context-review a non-singular homotopy/completeness rule that covers or lawfully quotients all 64 disclosed zero-medium products, plus concrete positive ball-enclosure witnesses on the same validated full-energy roots; no continuation or family sweep is authorized."
 }
