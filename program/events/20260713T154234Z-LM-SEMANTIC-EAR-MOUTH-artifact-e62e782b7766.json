@@ -1,0 +1,22 @@
+{
+  "actor": "codex-ear-mouth-author",
+  "at": "2026-07-13T15:42:34.803814Z",
+  "branch": "codex/semantic-v15-author",
+  "commit": "7176e5b47118b7dd357d84c263f503bd79bbadcb",
+  "content_sha256": "e62e782b7766afc4d35ac219c00da81c1525dbdae32529d047543007869dee92",
+  "id": "20260713T154234Z-LM-SEMANTIC-EAR-MOUTH-artifact-e62e782b7766",
+  "kind": "artifact",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "bytes": 79520,
+    "claim": "",
+    "command": "python3 -m json.tool docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+    "kind": "fixture-parent",
+    "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260713T151136Z-codex-ear-mouth-author-ee62e1fc",
+    "sha256": "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4"
+  },
+  "schema_version": 1
+}

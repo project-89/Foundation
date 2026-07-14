@@ -128,6 +128,46 @@
       "status": "frozen"
     },
     {
+      "bytes": 83175,
+      "commit": "7176e5b47118b7dd357d84c263f503bd79bbadcb",
+      "gate_role": "freeze_candidate",
+      "kind": "semantic-ear-mouth-v1.5-parent-prereg",
+      "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+      "receipt_event_id": "20260713T151844Z-LM-SEMANTIC-EAR-MOUTH-artifact-5120eaed64f3",
+      "sha256": "c7a017484e291e65a86e94012e338aa91581afa72132a7c7be9f04fafd6cb109",
+      "status": "present"
+    },
+    {
+      "bytes": 79520,
+      "commit": "7176e5b47118b7dd357d84c263f503bd79bbadcb",
+      "gate_role": "freeze_candidate",
+      "kind": "semantic-ear-mouth-v1.5-parent-fixture",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+      "receipt_event_id": "20260713T154234Z-LM-SEMANTIC-EAR-MOUTH-artifact-e62e782b7766",
+      "sha256": "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4",
+      "status": "present"
+    },
+    {
+      "bytes": 12315,
+      "commit": "7176e5b47118b7dd357d84c263f503bd79bbadcb",
+      "gate_role": "freeze_candidate",
+      "kind": "semantic-ear-mouth-v1.5-amendment",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_AMENDMENT.md",
+      "receipt_event_id": "20260713T163001Z-LM-SEMANTIC-EAR-MOUTH-artifact-60fb2eae0f57",
+      "sha256": "5f28061d4908701f3996ed44d150384584b26c1d5c2954a28d29f2b432f0f610",
+      "status": "present"
+    },
+    {
+      "bytes": 4789,
+      "commit": "7176e5b47118b7dd357d84c263f503bd79bbadcb",
+      "gate_role": "freeze_candidate",
+      "kind": "semantic-ear-mouth-v1.5-lifecycle-fixture",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_LIFECYCLE_FIXTURES.json",
+      "receipt_event_id": "20260713T170214Z-LM-SEMANTIC-EAR-MOUTH-artifact-46c6d249ee0e",
+      "sha256": "8fec0e21321e9cf605add52e4da819843d236d8224fdff005cf6be47bf8335d0",
+      "status": "present"
+    },
+    {
       "bytes": 423977,
       "commit": "0651e0366fd949aacff3c0ed13d05ad357a857b1",
       "gate_role": "built_candidate",
@@ -330,7 +370,7 @@
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Author and content-address the v1.5 serialization-boundary amendment plus lifecycle fixtures; obtain a fresh preregistration referee PASS before any rig edit, execution manifest, preflight, calibration, or verdict.",
+  "next_action": "Fresh preregistration referee must attack the exact four-receipt v1.5 composed freeze cohort: parent v1.4 prereg/fixture plus the serialization-boundary amendment and lifecycle fixture. No rig edit, execution manifest, preflight, calibration, or verdict is authorized before PASS and lawful freeze.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
