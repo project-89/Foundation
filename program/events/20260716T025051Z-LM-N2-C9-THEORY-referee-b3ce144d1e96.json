@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-n2-theory-referee",
+  "at": "2026-07-16T02:50:51.987149Z",
+  "branch": "codex/n2-barrier-referee",
+  "commit": "5e1c4a23aefffd9eaf3624ee1067732516397f2a",
+  "content_sha256": "b3ce144d1e966741d1319f2b021d69e8500f1204116dc1da992a9ac60c9a7bdb",
+  "id": "20260716T025051Z-LM-N2-C9-THEORY-referee-b3ce144d1e96",
+  "kind": "referee",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260712T200549Z-LM-N2-C9-THEORY-artifact-d466c0364a46"
+    ],
+    "independence": "Fresh isolated worktree at exact integrated 541745a; referee did not author theorem, note, ledger, or receipt; no source edit or simulation; independently compiled the module, printed all theorem axioms, audited endpoints and degeneracies, checked hashes/registry, and attacked every prohibited interpretation.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/N2_C9_CYCLE_BARRIER_REFEREE_2026-07-14.md",
+    "review_kind": "design",
+    "reviewed_commit": "5e1c4a23aefffd9eaf3624ee1067732516397f2a",
+    "role": "referee",
+    "session": "20260716T015853Z-fresh-n2-theory-referee-0f5f8d85",
+    "sha256": "567ccbfd60b0e3626dd57286db7201bf244651cd8e8292ef8e74e8dee93a4627",
+    "summary": "PASS narrowly: CycleBarrier kernel-checks the generic arbitrary-path lower-barrier implication with strict positive m/r guards and no new axioms; exact registry/claim/packet scope preserves no C9/full-N1 root, enclosure, 64-product completeness, basin, feasibility, or steering inference.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
