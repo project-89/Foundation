@@ -152,8 +152,11 @@ Every durable mutation (`record-artifact`, `record-import`, `record-referee`,
 session's packet, assigned role, worktree, branch and lease. Stage changes are
 content-addressed transition events. Freeze requires a hashed prereg/design
 artifact and review-bound receipt; ready-to-fire requires a verified rig or
-software artifact and review-bound receipt; running requires a verified
-execution/provenance manifest; terminal outcomes require a verified verdict
+software artifact and review-bound receipt. Launch is a separate receipt-bound
+transaction: the executor repeats `transition --artifact-receipt` for every
+member of one newly registered `execution_manifest` cohort, and the transition
+atomically promotes that cohort to `verified` while superseding only strictly
+older active manifest cohorts. Terminal outcomes require a verified verdict
 plus adjudication. Prerequisites name acceptable predecessor outcomes
 explicitly—for example `void`, not a generic terminal bucket. Pre-control-plane
 history, artifacts, and events live in an exact hash allowlist; timestamps
@@ -178,7 +181,14 @@ the reviewed cohort. Post-baseline events likewise name an ancestor candidate
 commit and must remain byte-identical to their introduction blob. Therefore
 receipt/review/transition commits must be merged along their candidate lineage;
 cherry-picking a new durable event onto an unrelated history is invalid.
-Transitions validate the
+Policy-marked non-review gates use the same exact cohort and status-delta
+snapshot without inventing a referee. Their caller-supplied receipts must form
+one complete causal introduction transaction in an allowed candidate status;
+missing, duplicate, partial, stale, mixed, or incomparable cohorts fail closed.
+An immutable compiled Git anchor preserves only transitions already introduced
+before this rule. Historical legacy checks bind their exact introduction and
+committed predecessor history, never a later verified artifact or a mutable
+policy exception, so an old manifest cannot authorize a new launch. Transitions validate the
 complete prospective packet and event in memory before either file is written.
 CI rejects deletion or rename of any committed event.
 

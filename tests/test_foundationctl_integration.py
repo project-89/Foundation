@@ -105,7 +105,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             "--report", report, "--summary", "committed report identity test",
         )
 
-    def test_review_bound_transition_atomically_rotates_semantic_generations(self):
+    def test_review_bound_transition_historically_seals_semantic_generations(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "atomic-artifact-rotation")
             packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
@@ -123,49 +123,16 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 for item in packet["artifacts"]
                 if item.get("receipt_event_id") in v13_receipts | set(v14_receipts)
             }
-            self.assertTrue(all(before[item] == "frozen" for item in v13_receipts))
-            self.assertTrue(all(before[item] == "present" for item in v14_receipts))
+            self.assertTrue(all(before[item] == "superseded" for item in v13_receipts))
+            self.assertTrue(all(before[item] == "frozen" for item in v14_receipts))
             self.assertEqual(run(repo, "./foundationctl", "check", "--strict").returncode, 0)
-
-            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_REFEREE_2026-07-11.md"
-            start = run(
-                repo,
-                "./foundationctl", "session-start",
-                "--actor", "fresh-ear-mouth-referee", "--provider", "other",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "referee",
-                "--mode", "write", "--path", report,
-                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
-                expect=0,
+            transition_event_path = (
+                "program/events/20260712T002227Z-LM-SEMANTIC-EAR-MOUTH-"
+                "transition-14904bbb6d6f.json"
             )
-            sid = start.stdout.splitlines()[0]
-            recorded = run(
-                repo,
-                "./foundationctl", "record-referee",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--session", sid,
-                "--review-kind", "prereg", "--verdict", "PASS",
-                "--report", report, "--summary", "atomic rotation fixture",
-                "--artifact-receipt", v14_receipts[0],
-                "--artifact-receipt", v14_receipts[1],
-                expect=0,
+            transition_event = json.loads(
+                (repo / transition_event_path).read_text(encoding="utf-8")
             )
-            review_event_path = recorded.stdout.strip()
-            transitioned = run(
-                repo,
-                "./foundationctl", "transition",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
-                "--session", sid, "--reason", "atomically freeze reviewed v1.4 receipts",
-                expect=0,
-            )
-            transition_event_path = transitioned.stdout.split("event=", 1)[1].strip()
-            packet = json.loads(packet_path.read_text(encoding="utf-8"))
-            after = {
-                item["receipt_event_id"]: item["status"]
-                for item in packet["artifacts"]
-                if item.get("receipt_event_id") in v13_receipts | set(v14_receipts)
-            }
-            self.assertTrue(all(after[item] == "superseded" for item in v13_receipts))
-            self.assertTrue(all(after[item] == "frozen" for item in v14_receipts))
-            transition_event = json.loads((repo / transition_event_path).read_text(encoding="utf-8"))
             self.assertEqual(
                 transition_event["payload"]["artifact_receipt_ids"], v14_receipts
             )
@@ -174,21 +141,6 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 {(item["from_status"], item["to_status"]) for item in updates},
                 {("frozen", "superseded"), ("present", "frozen")},
             )
-
-            run(
-                repo, "git", "add", review_event_path, transition_event_path,
-                str(packet_path.relative_to(repo)), expect=0,
-            )
-            run(repo, "git", "commit", "-m", "atomic semantic generation rotation", expect=0)
-            valid = run(repo, "./foundationctl", "check", "--strict")
-            self.assertEqual(valid.returncode, 0, valid.stdout)
-            packet = json.loads(packet_path.read_text(encoding="utf-8"))
-            old_freeze = next(
-                item for item in packet["history"]
-                if item.get("event_id")
-                == "20260711T184732Z-LM-SEMANTIC-EAR-MOUTH-transition-e6bcb9f36963"
-            )
-            self.assertEqual(old_freeze["stage"], "frozen")
 
             # A status-only packet edit cannot counterfeit a later lifecycle state.
             next(
@@ -200,30 +152,230 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertEqual(status_tamper.returncode, 1)
             self.assertIn("differs from immutable transition tail", status_tamper.stdout)
 
+    def test_nonreview_launch_requires_and_rotates_exact_manifest_receipts(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "receipt-bound-launch")
+            packet_rel = "program/packets/OPS-CONTROL-PLANE.json"
+            packet_path = repo / packet_rel
+
+            # This fixture exercises a second running packet without weakening
+            # the repository's production concurrency limit.
+            policy_path = repo / "program/policy.json"
+            policy = json.loads(policy_path.read_text(encoding="utf-8"))
+            policy["wip_limits"]["running_verdicts"] = 2
+            policy_path.write_text(json.dumps(policy, indent=2) + "\n", encoding="utf-8")
+            run(repo, "git", "add", "program/policy.json", expect=0)
+            run(repo, "git", "commit", "-m", "test allow second running packet", expect=0)
+
+            builder_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "builder",
+                "--mode", "write", "--path", "foundationctl", "--path", packet_rel,
+                expect=0,
+            )
+            builder_sid = builder_start.stdout.splitlines()[0]
+            built_recorded = run(
+                repo,
+                "./foundationctl", "record-artifact",
+                "--packet", "OPS-CONTROL-PLANE", "--session", builder_sid,
+                "--kind", "control-release", "--path", "foundationctl",
+                expect=0,
+            )
+            built_event_rel = built_recorded.stdout.strip()
+            built_event = json.loads((repo / built_event_rel).read_text(encoding="utf-8"))
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            packet["artifacts"].append({
+                "kind": built_event["payload"]["kind"],
+                "path": built_event["payload"]["path"],
+                "repo": built_event["payload"]["repo"],
+                "status": "present",
+                "sha256": built_event["payload"]["sha256"],
+                "bytes": built_event["payload"]["bytes"],
+                "commit": built_event["commit"],
+                "receipt_event_id": built_event["id"],
+                "gate_role": "built_candidate",
+            })
+            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+            run(repo, "git", "add", built_event_rel, packet_rel, expect=0)
+            run(repo, "git", "commit", "-m", "register control release fixture", expect=0)
+            builder_handoff = run(
+                repo,
+                "./foundationctl", "handoff", "--session", builder_sid,
+                "--status", "complete", "--summary", "release fixture registered",
+                expect=0,
+            ).stdout.strip()
+            run(repo, "git", "add", builder_handoff, expect=0)
+            run(repo, "git", "commit", "-m", "close fixture builder", expect=0)
+
+            report = "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md"
+            referee_sid = self.start_control_plane_referee(repo, report)
+            review_rel = run(
+                repo,
+                "./foundationctl", "record-referee",
+                "--packet", "OPS-CONTROL-PLANE", "--session", referee_sid,
+                "--review-kind", "software", "--verdict", "PASS",
+                "--report", report, "--summary", "fixture release pass",
+                "--artifact-receipt", built_event["id"],
+                expect=0,
+            ).stdout.strip()
+            ready = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
+                "--session", referee_sid, "--reason", "fixture release reviewed",
+                expect=0,
+            )
+            ready_event_rel = ready.stdout.split("event=", 1)[1].strip()
+            referee_handoff = run(
+                repo,
+                "./foundationctl", "handoff", "--session", referee_sid,
+                "--status", "complete", "--summary", "fixture ready to launch",
+                expect=0,
+            ).stdout.strip()
+            run(
+                repo, "git", "add", review_rel, ready_event_rel, referee_handoff, packet_rel,
+                expect=0,
+            )
+            run(repo, "git", "commit", "-m", "review fixture release", expect=0)
+
+            executor_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "foundation-ci", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "executor",
+                "--mode", "write", "--path", packet_rel,
+                "--path", "program/policy.json", "--path", "program/README.md",
+                expect=0,
+            )
+            executor_sid = executor_start.stdout.splitlines()[0]
+            manifest_event_rels = []
+            manifest_events = []
+            for manifest_path in ("program/policy.json", "program/README.md"):
+                recorded = run(
+                    repo,
+                    "./foundationctl", "record-artifact",
+                    "--packet", "OPS-CONTROL-PLANE", "--session", executor_sid,
+                    "--kind", "execution-manifest", "--path", manifest_path,
+                    expect=0,
+                )
+                event_rel = recorded.stdout.strip()
+                manifest_event_rels.append(event_rel)
+                manifest_events.append(
+                    json.loads((repo / event_rel).read_text(encoding="utf-8"))
+                )
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            for event in manifest_events:
+                packet["artifacts"].append({
+                    "kind": event["payload"]["kind"],
+                    "path": event["payload"]["path"],
+                    "repo": event["payload"]["repo"],
+                    "status": "present",
+                    "sha256": event["payload"]["sha256"],
+                    "bytes": event["payload"]["bytes"],
+                    "commit": event["commit"],
+                    "receipt_event_id": event["id"],
+                    "gate_role": "execution_manifest",
+                })
+            packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+            run(repo, "git", "add", packet_rel, *manifest_event_rels, expect=0)
+            run(repo, "git", "commit", "-m", "register exact launch cohort", expect=0)
+
+            missing = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "running",
+                "--session", executor_sid, "--reason", "missing receipts must fail",
+            )
+            self.assertEqual(missing.returncode, 2)
+            self.assertIn("requires at least one explicit --artifact-receipt", missing.stderr)
+
+            wrong = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "running",
+                "--session", executor_sid, "--reason", "wrong role must fail",
+                "--artifact-receipt", built_event["id"],
+            )
+            self.assertEqual(wrong.returncode, 2)
+            self.assertIn("wrong gate role", wrong.stderr)
+
+            partial = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "running",
+                "--session", executor_sid, "--reason", "partial cohort must fail",
+                "--artifact-receipt", manifest_events[0]["id"],
+            )
+            self.assertEqual(partial.returncode, 2)
+            self.assertIn("causal candidate cohort", partial.stderr)
+
+            launched = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "running",
+                "--session", executor_sid, "--reason", "consume exact launch cohort",
+                "--artifact-receipt", manifest_events[0]["id"],
+                "--artifact-receipt", manifest_events[1]["id"],
+                expect=0,
+            )
+            launch_event_rel = launched.stdout.split("event=", 1)[1].strip()
+            launch_event = json.loads((repo / launch_event_rel).read_text(encoding="utf-8"))
+            self.assertEqual(
+                launch_event["payload"]["artifact_receipt_ids"],
+                [manifest_events[0]["id"], manifest_events[1]["id"]],
+            )
+            self.assertEqual(
+                {item["to_status"] for item in launch_event["payload"]["artifact_status_updates"]},
+                {"verified"},
+            )
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            manifest_statuses = {
+                item["receipt_event_id"]: item["status"]
+                for item in packet["artifacts"]
+                if item.get("receipt_event_id") in {event["id"] for event in manifest_events}
+            }
+            self.assertEqual(set(manifest_statuses.values()), {"verified"})
+            executor_handoff = run(
+                repo,
+                "./foundationctl", "handoff", "--session", executor_sid,
+                "--status", "complete", "--summary", "exact cohort consumed",
+                expect=0,
+            ).stdout.strip()
+            run(
+                repo, "git", "add", launch_event_rel, executor_handoff, packet_rel,
+                expect=0,
+            )
+            run(repo, "git", "commit", "-m", "seal receipt-bound launch", expect=0)
+            valid = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(valid.returncode, 0, valid.stdout)
+
+            launch_event["payload"].pop("artifact_status_updates")
+            (repo / launch_event_rel).write_text(
+                json.dumps(launch_event, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            tampered = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(tampered.returncode, 1)
+            self.assertTrue(
+                "lacks its immutable artifact receipt/status snapshot" in tampered.stdout
+                or "event bytes differ from immutable introduction" in tampered.stdout,
+                tampered.stdout,
+            )
+
     def test_review_bound_transition_rejects_stale_review_without_rotation(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "stale-artifact-rotation")
-            packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
+            packet_path = repo / "program/packets/OPS-CONTROL-PLANE.json"
             before = packet_path.read_bytes()
-            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_REFEREE_2026-07-11.md"
-            start = run(
-                repo,
-                "./foundationctl", "session-start",
-                "--actor", "fresh-ear-mouth-referee", "--provider", "other",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "referee",
-                "--mode", "write", "--path", report,
-                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
-                expect=0,
-            )
-            sid = start.stdout.splitlines()[0]
+            report = "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md"
+            sid = self.start_control_plane_referee(repo, report)
             recorded = run(
                 repo,
                 "./foundationctl", "record-referee",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--session", sid,
-                "--review-kind", "prereg", "--verdict", "PASS",
+                "--packet", "OPS-CONTROL-PLANE", "--session", sid,
+                "--review-kind", "software", "--verdict", "PASS",
                 "--report", report, "--summary", "stale rotation fixture",
-                "--artifact-receipt", "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
-                "--artifact-receipt", "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
                 expect=0,
             )
             review_event_path = recorded.stdout.strip()
@@ -232,7 +384,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             blocked = run(
                 repo,
                 "./foundationctl", "transition",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
                 "--session", sid, "--reason", "stale review must not rotate",
             )
             self.assertEqual(blocked.returncode, 2)

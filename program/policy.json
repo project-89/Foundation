@@ -5,6 +5,7 @@
   "enforcement_cutover": "2026-07-11T09:32:00Z",
   "artifact_transition_snapshot_cutover": "2026-07-11T22:45:00Z",
   "artifact_status_baseline_commit": "d3905914658b545a9bdaacfd004c4437ef6de23a",
+  "receipt_bound_transition_anchor_commit": "41863bb1a09ac8c664dec9b342484aed249751ae",
   "initial_stages": ["scout", "proposed"],
   "lanes": {
     "living_mind": "Native resonant intelligence and continual language",
@@ -138,9 +139,12 @@
     },
     "ready_to_fire->running": {
       "statuses": ["verified"],
+      "promote_status": "verified",
+      "candidate_statuses": ["present"],
       "gate_roles": ["execution_manifest"],
       "minimum": 1,
-      "review_bound": false
+      "review_bound": false,
+      "receipt_bound": true
     },
     "running->adjudicating": {
       "statuses": ["verified"],

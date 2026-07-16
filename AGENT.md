@@ -350,6 +350,12 @@ feasibility or steering evidence.
   older causal cohorts may be superseded. Historical validation replays that immutable snapshot rather
   than interpreting today's packet status. Post-anchor event commits must be ancestry-merged or
   fast-forwarded, never cherry-picked onto unrelated history.
+- **Every launch consumes a fresh manifest cohort:** `ready_to_fire -> running` is a policy-marked
+  non-review receipt transaction, not an existence check. Pass every new `execution_manifest` receipt
+  explicitly to `transition`; it promotes that complete `present` cohort and supersedes only strictly
+  older active cohorts. Never reuse an already verified manifest for a later launch. The exact compiled
+  causal anchor admits only the pre-repair historical launches, validated against their committed
+  predecessor packets rather than today's live artifacts.
 - **The spine doc:** when you change a claim, change its *label* and cite the *verified* source. Unverified ⇒
   mark provisional and say what is unverified.
 - **`SCAFFOLD_STATUS.md`:** keep it honest. Uncompiled Lean is `unverified-pending-build`, not done.

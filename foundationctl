@@ -69,6 +69,13 @@ ARTIFACT_TRANSITION_SNAPSHOT_ENFORCEMENT_CUTOVER = "2026-07-11T22:45:00Z"
 # event introduced outside this anchor's causal past is new, even if its author
 # forges an old Git timestamp.
 ARTIFACT_STATE_ANCHOR_COMMIT = "d3905914658b545a9bdaacfd004c4437ef6de23a"
+# Non-review artifact gates gained the same transactional cohort rotation after
+# the semantic v1.4 preflight exposed a launch-reuse hole.  This exact commit is
+# the last accepted legacy tree: every transition event introduced outside its
+# causal past must name and rotate one complete receipt cohort.  The boundary
+# is compiled as well as mirrored in policy so neither timestamps nor an
+# editable allowlist can reopen the legacy path.
+RECEIPT_BOUND_TRANSITION_ANCHOR_COMMIT = "41863bb1a09ac8c664dec9b342484aed249751ae"
 ARTIFACT_ACTIVE_STATUSES = {"present", "frozen", "verified"}
 ARTIFACT_STATUS_TRANSITIONS = {
     "expected": {"present", "superseded"},
@@ -76,6 +83,15 @@ ARTIFACT_STATUS_TRANSITIONS = {
     "frozen": {"verified", "superseded"},
     "verified": {"superseded"},
     "superseded": set(),
+}
+REQUIRED_EXECUTION_LAUNCH_ROTATION = {
+    "statuses": ["verified"],
+    "promote_status": "verified",
+    "candidate_statuses": ["present"],
+    "gate_roles": ["execution_manifest"],
+    "minimum": 1,
+    "review_bound": False,
+    "receipt_bound": True,
 }
 
 ARCHITECTURE_FIELDS = (
@@ -1110,6 +1126,49 @@ def review_bound_artifact_rotation(
     return prospective, reviewed_receipts, updates, errors
 
 
+def receipt_bound_artifact_rotation(
+    packet: dict[str, Any],
+    key: str,
+    receipt_ids: list[str],
+    policy: dict[str, Any],
+    events: dict[str, dict[str, Any]],
+    *,
+    require_causal_receipts: bool = True,
+    candidate_commit: str | None = None,
+) -> tuple[dict[str, Any], list[str], list[dict[str, Any]], list[str]]:
+    """Rotate one explicitly selected cohort at a policy-marked non-review gate.
+
+    The causal/cohort/status contract is intentionally identical to a
+    review-bound rotation.  The authority differs: the caller's repeatable
+    ``--artifact-receipt`` arguments are the immutable binding instead of a
+    referee event.  Adapting only the local policy copy keeps one implementation
+    of the hostile cohort checks.
+    """
+    spec = policy.get("transition_artifact_requirements", {}).get(key, {})
+    if (
+        not isinstance(spec, dict)
+        or not spec.get("receipt_bound")
+        or spec.get("review_bound")
+    ):
+        return clean_record(packet), [], [], [
+            f"transition {key} is not a receipt-bound non-review gate"
+        ]
+    adapted_policy = dict(policy)
+    requirements = dict(policy.get("transition_artifact_requirements", {}))
+    requirements[key] = dict(spec, review_bound=True)
+    adapted_policy["transition_artifact_requirements"] = requirements
+    evidence = {"payload": {"artifact_receipt_ids": list(receipt_ids)}}
+    return review_bound_artifact_rotation(
+        packet,
+        key,
+        evidence,
+        adapted_policy,
+        events,
+        require_causal_receipts=require_causal_receipts,
+        candidate_commit=candidate_commit,
+    )
+
+
 def event_is_after_artifact_anchor(event: dict[str, Any]) -> bool:
     intro = event_intro_commit(event)
     if intro is None:
@@ -1155,6 +1214,14 @@ def transition_snapshot_enforcement_applies(
 ) -> bool:
     del policy  # the compiled Git anchor is deliberately not policy-relaxable
     return event_is_after_artifact_anchor(transition)
+
+
+def receipt_bound_transition_enforcement_applies(transition: dict[str, Any]) -> bool:
+    """Use one immutable causal cutover for non-review receipt transactions."""
+    intro = event_intro_commit(transition)
+    if intro is None:
+        return True
+    return not commit_is_ancestor(intro, RECEIPT_BOUND_TRANSITION_ANCHOR_COMMIT)
 
 
 def review_bound_transition_artifact_errors(
@@ -1251,6 +1318,80 @@ def review_bound_transition_artifact_errors(
                 f"expected={expected_update.get('gate_role')!r} "
                 f"actual={artifact.get('gate_role')!r}"
             )
+    return errors
+
+
+def receipt_bound_transition_artifact_errors(
+    current_packet: dict[str, Any],
+    key: str,
+    transition: dict[str, Any],
+    policy: dict[str, Any],
+    events: dict[str, dict[str, Any]],
+    *,
+    history_index: int | None = None,
+) -> list[str]:
+    """Reconstruct a receipt-bound rotation from its committed predecessor."""
+    payload = transition.get("payload", {})
+    receipt_ids = payload.get("artifact_receipt_ids")
+    evidence = {"payload": {"artifact_receipt_ids": receipt_ids}}
+    spec = policy.get("transition_artifact_requirements", {}).get(key, {})
+    adapted_policy = dict(policy)
+    requirements = dict(policy.get("transition_artifact_requirements", {}))
+    requirements[key] = dict(spec, review_bound=True)
+    adapted_policy["transition_artifact_requirements"] = requirements
+    return review_bound_transition_artifact_errors(
+        current_packet,
+        key,
+        evidence,
+        transition,
+        adapted_policy,
+        events,
+        history_index=history_index,
+    )
+
+
+def legacy_receipt_bound_transition_artifact_errors(
+    current_packet: dict[str, Any],
+    key: str,
+    transition: dict[str, Any],
+    policy: dict[str, Any],
+    *,
+    history_index: int | None = None,
+) -> list[str]:
+    """Validate an exact pre-cutover launch against its immutable causal seal.
+
+    Legacy compatibility never consults today's live artifacts or re-applies a
+    policy that did not exist when the transition landed.  The compiled anchor,
+    exact introduction bytes, committed predecessor stage, and history prefix
+    are the complete exception.  A later verified manifest therefore cannot
+    retroactively satisfy an older launch, and a newly introduced/backdated
+    event cannot enter this path.
+    """
+    packet_id = current_packet.get("id", "")
+    pre_packet = committed_packet_record(transition.get("commit", ""), packet_id)
+    if pre_packet is None:
+        return [f"transition {key} cannot load its committed pre-transition packet"]
+    errors: list[str] = []
+    intro = event_intro_commit(transition)
+    if intro is None or not commit_is_ancestor(
+        intro, RECEIPT_BOUND_TRANSITION_ANCHOR_COMMIT
+    ):
+        errors.append(
+            f"transition {key} is outside the immutable receipt-bound legacy anchor"
+        )
+    predecessor_stage = transition.get("payload", {}).get("from")
+    if pre_packet.get("stage") != predecessor_stage:
+        errors.append(
+            f"transition {key} committed predecessor stage is {pre_packet.get('stage')!r}, "
+            f"not {predecessor_stage!r}"
+        )
+    if history_index is not None:
+        expected_prefix = clean_record(current_packet).get("history", [])[:history_index]
+        if pre_packet.get("history") != expected_prefix:
+            errors.append(
+                f"transition {key} committed predecessor history is not the exact current history prefix"
+            )
+    del policy  # policy may evolve; the compiled causal seal is the exception
     return errors
 
 
@@ -2952,11 +3093,21 @@ def validate_program(
         unknown = sorted(set(spec.get("gate_roles", [])) - allowed_gate_roles)
         if unknown:
             errors.append(f"policy artifact gate {transition} uses unknown gate roles {unknown}")
-        if spec.get("review_bound"):
+        review_bound = bool(spec.get("review_bound"))
+        receipt_bound = bool(spec.get("receipt_bound"))
+        if review_bound and receipt_bound:
+            errors.append(
+                f"policy artifact gate {transition} cannot be both review_bound and receipt_bound"
+            )
+        if receipt_bound and transition in policy.get("transition_evidence", {}):
+            errors.append(
+                f"policy receipt-bound artifact gate {transition} must be non-review"
+            )
+        if review_bound or receipt_bound:
             promote_status = spec.get("promote_status")
             if promote_status not in set(spec.get("statuses", [])):
                 errors.append(
-                    f"policy review-bound artifact gate {transition} requires promote_status in statuses"
+                    f"policy rotating artifact gate {transition} requires promote_status in statuses"
                 )
             candidate_statuses = spec.get("candidate_statuses")
             if (
@@ -2965,8 +3116,28 @@ def validate_program(
                 or any(status not in ARTIFACT_STATUS_TRANSITIONS for status in candidate_statuses)
             ):
                 errors.append(
-                    f"policy review-bound artifact gate {transition} requires valid candidate_statuses"
+                    f"policy rotating artifact gate {transition} requires valid candidate_statuses"
                 )
+            elif receipt_bound:
+                if promote_status in candidate_statuses:
+                    errors.append(
+                        f"policy receipt-bound artifact gate {transition} cannot reuse its promoted status"
+                    )
+                for status in candidate_statuses:
+                    if promote_status not in ARTIFACT_STATUS_TRANSITIONS.get(status, set()):
+                        errors.append(
+                            f"policy receipt-bound artifact gate {transition} cannot rotate "
+                            f"{status!r} to {promote_status!r}"
+                        )
+    launch_spec = policy.get("transition_artifact_requirements", {}).get(
+        "ready_to_fire->running", {}
+    )
+    for field, expected in REQUIRED_EXECUTION_LAUNCH_ROTATION.items():
+        if launch_spec.get(field) != expected:
+            errors.append(
+                "policy ready_to_fire->running cannot relax the compiled fresh-manifest "
+                f"contract field {field}: expected={expected!r} actual={launch_spec.get(field)!r}"
+            )
     invalid_guarded = sorted(set(policy.get("prerequisite_guarded_stages", [])) - stages)
     if invalid_guarded:
         errors.append(f"policy prerequisite guards use unknown stages {invalid_guarded}")
@@ -2981,6 +3152,7 @@ def validate_program(
         "enforcement_cutover": PROGRAM_ENFORCEMENT_CUTOVER,
         "artifact_transition_snapshot_cutover": ARTIFACT_TRANSITION_SNAPSHOT_ENFORCEMENT_CUTOVER,
         "artifact_status_baseline_commit": ARTIFACT_STATE_ANCHOR_COMMIT,
+        "receipt_bound_transition_anchor_commit": RECEIPT_BOUND_TRANSITION_ANCHOR_COMMIT,
     }
     for field, expected in immutable_policy_boundaries.items():
         if policy.get(field) != expected:
@@ -2993,6 +3165,12 @@ def validate_program(
         ARTIFACT_STATE_ANCHOR_COMMIT, run_git("rev-parse", "HEAD")
     ):
         errors.append("artifact status baseline is not an ancestor of current HEAD")
+    if not commit_exists(RECEIPT_BOUND_TRANSITION_ANCHOR_COMMIT):
+        errors.append("compiled receipt-bound transition anchor commit does not exist")
+    elif not commit_is_ancestor(
+        RECEIPT_BOUND_TRANSITION_ANCHOR_COMMIT, run_git("rev-parse", "HEAD")
+    ):
+        errors.append("receipt-bound transition anchor is not an ancestor of current HEAD")
 
     claim_fields = (
         "id", "title", "lane", "statement", "scope", "status", "priority",
@@ -3196,10 +3374,13 @@ def validate_program(
                     if (
                         "artifact_receipt_ids" in payload
                         or "artifact_status_updates" in payload
-                    ) and not artifact_spec.get("review_bound"):
+                    ) and not (
+                        artifact_spec.get("review_bound")
+                        or artifact_spec.get("receipt_bound")
+                    ):
                         errors.append(
                             f"{label}: history[{index}] artifact rotation snapshot is only legal "
-                            f"for a review-bound gate"
+                            f"for a rotating artifact gate"
                         )
                     if role not in policy.get("transition_roles", {}).get(key, []):
                         errors.append(f"{label}: history[{index}] event role {role} cannot perform {key}")
@@ -3268,8 +3449,35 @@ def validate_program(
                                 )
                                 for artifact_error in artifact_errors:
                                     errors.append(f"{label}: {artifact_error}")
+                    elif artifact_spec.get("receipt_bound"):
+                        # This compatibility decision is exclusively causal.
+                        # Do not let an older timestamp cutover or legacy list
+                        # decide whether a launch needs the receipt snapshot.
+                        artifact_errors = (
+                            receipt_bound_transition_artifact_errors(
+                                packet,
+                                key,
+                                event,
+                                policy,
+                                events,
+                                history_index=index,
+                            )
+                            if receipt_bound_transition_enforcement_applies(event)
+                            else legacy_receipt_bound_transition_artifact_errors(
+                                packet,
+                                key,
+                                event,
+                                policy,
+                                history_index=index,
+                            )
+                        )
+                        for artifact_error in artifact_errors:
+                            errors.append(f"{label}: {artifact_error}")
                     elif durable_event_enforcement_applies(event, policy):
-                        for artifact_error in transition_artifact_errors(packet, key, None, policy):
+                        artifact_errors = transition_artifact_errors(
+                            packet, key, None, policy
+                        )
+                        for artifact_error in artifact_errors:
                             errors.append(f"{label}: {artifact_error}")
             previous = current
         for replay_error in artifact_status_replay_errors(packet, events):
@@ -4885,6 +5093,10 @@ def cmd_transition(args: argparse.Namespace) -> int:
         artifact_spec = policy.get("transition_artifact_requirements", {}).get(key, {})
         artifact_receipt_ids: list[str] = []
         artifact_status_updates: list[dict[str, Any]] = []
+        if args.artifact_receipt and not artifact_spec.get("receipt_bound"):
+            raise ProgramError(
+                "--artifact-receipt is only legal for a policy-marked receipt-bound transition"
+            )
         if artifact_spec.get("review_bound"):
             if evidence is None:
                 raise ProgramError(
@@ -4897,6 +5109,23 @@ def cmd_transition(args: argparse.Namespace) -> int:
                 artifact_errors,
             ) = review_bound_artifact_rotation(
                 packet, key, evidence, policy, context["events"]
+            )
+        elif artifact_spec.get("receipt_bound"):
+            if not args.artifact_receipt:
+                raise ProgramError(
+                    f"transition {key} requires at least one explicit --artifact-receipt"
+                )
+            (
+                prospective_packet,
+                artifact_receipt_ids,
+                artifact_status_updates,
+                artifact_errors,
+            ) = receipt_bound_artifact_rotation(
+                packet,
+                key,
+                list(args.artifact_receipt),
+                policy,
+                context["events"],
             )
         else:
             prospective_packet = clean_record(packet)
@@ -4911,7 +5140,7 @@ def cmd_transition(args: argparse.Namespace) -> int:
             "reason": args.reason,
             "evidence_event_id": evidence.get("id") if evidence else None,
         }
-        if artifact_spec.get("review_bound"):
+        if artifact_spec.get("review_bound") or artifact_spec.get("receipt_bound"):
             event_payload["artifact_receipt_ids"] = artifact_receipt_ids
             event_payload["artifact_status_updates"] = artifact_status_updates
         event_path, event_record = build_durable_event(
@@ -5122,6 +5351,15 @@ def build_parser() -> argparse.ArgumentParser:
     transition.add_argument("--session", required=True)
     transition.add_argument("--reason", required=True)
     transition.add_argument("--next-action")
+    transition.add_argument(
+        "--artifact-receipt",
+        action="append",
+        default=[],
+        help=(
+            "exact artifact receipt selected for a policy-marked non-review cohort "
+            "rotation (repeat once per cohort member)"
+        ),
+    )
     transition.set_defaults(func=cmd_transition)
 
     return parser

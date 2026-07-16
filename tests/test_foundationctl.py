@@ -149,7 +149,13 @@ class ProgramValidationTests(unittest.TestCase):
     def test_review_bound_rotation_is_causal_exact_and_replay_checked(self):
         errors, _, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
-        packet = copy.deepcopy(context["packets"]["LM-SEMANTIC-EAR-MOUTH"])
+        transition_id = "20260712T002227Z-LM-SEMANTIC-EAR-MOUTH-transition-14904bbb6d6f"
+        historical_transition = context["events"][transition_id]
+        packet = CTL.committed_packet_record(
+            historical_transition["commit"], "LM-SEMANTIC-EAR-MOUTH"
+        )
+        self.assertIsNotNone(packet)
+        packet = copy.deepcopy(packet)
         v13_receipts = [
             "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
             "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01",
@@ -176,20 +182,9 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertTrue(all(by_receipt[item]["status"] == "superseded" for item in v13_receipts))
         self.assertTrue(all(by_receipt[item]["status"] == "frozen" for item in v14_receipts))
 
-        transition = {
-            "id": "atomic-rotation-transition",
-            "kind": "transition",
-            "packet": packet["id"],
-            "actor": "fresh-ear-mouth-referee",
-            "at": "2026-07-11T23:00:00Z",
-            "commit": CTL.run_git("rev-parse", "HEAD"),
-            "payload": {
-                "from": "proposed",
-                "to": "frozen",
-                "artifact_receipt_ids": accepted,
-                "artifact_status_updates": updates,
-            },
-        }
+        transition = copy.deepcopy(historical_transition)
+        self.assertEqual(transition["payload"]["artifact_receipt_ids"], accepted)
+        self.assertEqual(transition["payload"]["artifact_status_updates"], updates)
         self.assertEqual(
             CTL.review_bound_transition_artifact_errors(
                 rotated,
@@ -383,23 +378,17 @@ class ProgramValidationTests(unittest.TestCase):
         )
         self.assertTrue(any("sha256 mismatch" in error for error in drift_errors), drift_errors)
 
-        replay_packet = copy.deepcopy(rotated)
-        replay_packet["history"].append(
-            {
-                "stage": "frozen",
-                "at": transition["at"],
-                "actor": transition["actor"],
-                "reason": "unit rotation",
-                "event_id": transition["id"],
-            }
+        replay_packet = copy.deepcopy(context["packets"]["LM-SEMANTIC-EAR-MOUTH"])
+        self.assertEqual(
+            CTL.artifact_status_replay_errors(replay_packet, context["events"]), []
         )
-        replay_events = dict(context["events"], **{transition["id"]: transition})
-        self.assertEqual(CTL.artifact_status_replay_errors(replay_packet, replay_events), [])
         next(
             item for item in replay_packet["artifacts"]
             if item.get("receipt_event_id") == v14_receipts[0]
         )["status"] = "present"
-        replay_errors = CTL.artifact_status_replay_errors(replay_packet, replay_events)
+        replay_errors = CTL.artifact_status_replay_errors(
+            replay_packet, context["events"]
+        )
         self.assertTrue(any("differs from immutable transition tail" in error for error in replay_errors))
 
         wrong_predecessor = copy.deepcopy(transition)
@@ -426,20 +415,271 @@ class ProgramValidationTests(unittest.TestCase):
         )
         self.assertTrue(any("exact current history prefix" in error for error in prefix_errors))
 
+    def test_nonreview_receipt_rotation_rejects_reuse_and_seals_exact_cohort(self):
+        key = "ready_to_fire->running"
+        head = CTL.run_git("rev-parse", "HEAD")
+        policy = copy.deepcopy(CTL.read_json(CTL.POLICY_PATH))
+        packet_id = "TEST-LAUNCH-COHORT"
+
+        def receipt(receipt_id, path, intro):
+            digest = (receipt_id[-1] * 64).replace("-", "a")[:64]
+            if not CTL.SHA256_RE.fullmatch(digest):
+                digest = "a" * 64
+            return {
+                "id": receipt_id,
+                "kind": "artifact",
+                "packet": packet_id,
+                "commit": head,
+                "_intro": intro,
+                "payload": {
+                    "path": path,
+                    "kind": "execution-manifest",
+                    "sha256": digest,
+                    "bytes": 10,
+                    "repo": "foundation",
+                },
+            }
+
+        def artifact(event, status, role="execution_manifest"):
+            return {
+                "path": event["payload"]["path"],
+                "kind": event["payload"]["kind"],
+                "sha256": event["payload"]["sha256"],
+                "bytes": event["payload"]["bytes"],
+                "commit": head,
+                "status": status,
+                "gate_role": role,
+                "receipt_event_id": event["id"],
+            }
+
+        old = receipt("receipt-old-a", "old-manifest.json", "intro-old")
+        new_a = receipt("receipt-new-a", "new-manifest-a.json", "intro-new")
+        new_b = receipt("receipt-new-b", "new-manifest-b.json", "intro-new")
+        events = {event["id"]: event for event in (old, new_a, new_b)}
+        packet = {
+            "id": packet_id,
+            "stage": "ready_to_fire",
+            "history": [],
+            "artifacts": [
+                artifact(old, "verified"),
+                artifact(new_a, "present"),
+                artifact(new_b, "present"),
+            ],
+        }
+
+        def ancestor(left, right):
+            if left == right:
+                return True
+            if right == head and left in {"intro-old", "intro-new"}:
+                return True
+            return left == "intro-old" and right == "intro-new"
+
+        with (
+            mock.patch.object(CTL, "event_intro_commit", side_effect=lambda event: event.get("_intro")),
+            mock.patch.object(CTL, "commit_is_ancestor", side_effect=ancestor),
+        ):
+            empty_errors = CTL.receipt_bound_artifact_rotation(
+                packet, key, [], policy, events, candidate_commit=head
+            )[3]
+            self.assertTrue(any("requires at least 1" in error for error in empty_errors))
+
+            incomplete_errors = CTL.receipt_bound_artifact_rotation(
+                packet, key, [new_a["id"]], policy, events, candidate_commit=head
+            )[3]
+            self.assertTrue(any("causal candidate cohort" in error for error in incomplete_errors))
+
+            def noncausal_ancestor(left, right):
+                if right == head and left == "intro-new":
+                    return False
+                return ancestor(left, right)
+
+            with mock.patch.object(
+                CTL, "commit_is_ancestor", side_effect=noncausal_ancestor
+            ):
+                noncausal_errors = CTL.receipt_bound_artifact_rotation(
+                    packet,
+                    key,
+                    [new_a["id"], new_b["id"]],
+                    policy,
+                    events,
+                    candidate_commit=head,
+                )[3]
+            self.assertTrue(
+                any("is not an ancestor of candidate" in error for error in noncausal_errors)
+            )
+
+            wrong_role_packet = copy.deepcopy(packet)
+            wrong_role_packet["artifacts"][1]["gate_role"] = "built_candidate"
+            wrong_role_errors = CTL.receipt_bound_artifact_rotation(
+                wrong_role_packet,
+                key,
+                [new_a["id"], new_b["id"]],
+                policy,
+                events,
+                candidate_commit=head,
+            )[3]
+            self.assertTrue(any("wrong gate role" in error for error in wrong_role_errors))
+
+            wrong_status_packet = copy.deepcopy(packet)
+            wrong_status_packet["artifacts"][1]["status"] = "verified"
+            wrong_status_errors = CTL.receipt_bound_artifact_rotation(
+                wrong_status_packet,
+                key,
+                [new_a["id"], new_b["id"]],
+                policy,
+                events,
+                candidate_commit=head,
+            )[3]
+            self.assertTrue(any("unauthorized candidate status" in error for error in wrong_status_errors))
+
+            reused_errors = CTL.receipt_bound_artifact_rotation(
+                packet, key, [old["id"]], policy, events, candidate_commit=head
+            )[3]
+            self.assertTrue(any("unauthorized candidate status" in error for error in reused_errors))
+            sole_old_packet = copy.deepcopy(packet)
+            sole_old_packet["artifacts"] = [copy.deepcopy(packet["artifacts"][0])]
+            sole_old_errors = CTL.receipt_bound_artifact_rotation(
+                sole_old_packet,
+                key,
+                [old["id"]],
+                policy,
+                events,
+                candidate_commit=head,
+            )[3]
+            self.assertTrue(
+                any("unauthorized candidate status" in error for error in sole_old_errors),
+                sole_old_errors,
+            )
+
+            duplicate_errors = CTL.receipt_bound_artifact_rotation(
+                packet,
+                key,
+                [new_a["id"], new_a["id"]],
+                policy,
+                events,
+                candidate_commit=head,
+            )[3]
+            self.assertTrue(any("contains duplicates" in error for error in duplicate_errors))
+
+            rotated, accepted, updates, rotation_errors = CTL.receipt_bound_artifact_rotation(
+                packet,
+                key,
+                [new_a["id"], new_b["id"]],
+                policy,
+                events,
+                candidate_commit=head,
+            )
+            self.assertEqual(rotation_errors, [])
+            self.assertEqual(accepted, [new_a["id"], new_b["id"]])
+            statuses = {
+                item["receipt_event_id"]: item["status"] for item in rotated["artifacts"]
+            }
+            self.assertEqual(statuses[old["id"]], "superseded")
+            self.assertEqual(statuses[new_a["id"]], "verified")
+            self.assertEqual(statuses[new_b["id"]], "verified")
+            self.assertEqual(
+                {(item["from_status"], item["to_status"]) for item in updates},
+                {("verified", "superseded"), ("present", "verified")},
+            )
+
+            transition = {
+                "id": "future-receipt-bound-transition",
+                "kind": "transition",
+                "packet": packet_id,
+                "commit": head,
+                "_intro": "transition-intro",
+                "payload": {
+                    "from": "ready_to_fire",
+                    "to": "running",
+                    "artifact_receipt_ids": accepted,
+                    "artifact_status_updates": updates,
+                },
+            }
+            with mock.patch.object(
+                CTL, "committed_packet_record", return_value=copy.deepcopy(packet)
+            ):
+                self.assertEqual(
+                    CTL.receipt_bound_transition_artifact_errors(
+                        rotated, key, transition, policy, events
+                    ),
+                    [],
+                )
+                deleted = copy.deepcopy(transition)
+                deleted["payload"].pop("artifact_status_updates")
+                deleted_errors = CTL.receipt_bound_transition_artifact_errors(
+                    rotated, key, deleted, policy, events
+                )
+                self.assertTrue(any("lacks its immutable" in error for error in deleted_errors))
+                tampered = copy.deepcopy(transition)
+                tampered["payload"]["artifact_status_updates"][0]["to_status"] = "verified"
+                tamper_errors = CTL.receipt_bound_transition_artifact_errors(
+                    rotated, key, tampered, policy, events
+                )
+                self.assertTrue(any("status snapshot differs" in error for error in tamper_errors))
+
+            concurrent = receipt("receipt-other-a", "other-manifest.json", "intro-other")
+            ambiguous_events = dict(events, **{concurrent["id"]: concurrent})
+            ambiguous_packet = copy.deepcopy(packet)
+            ambiguous_packet["artifacts"].append(artifact(concurrent, "present"))
+            ambiguous_errors = CTL.receipt_bound_artifact_rotation(
+                ambiguous_packet,
+                key,
+                [new_a["id"], new_b["id"]],
+                policy,
+                ambiguous_events,
+                candidate_commit=head,
+            )[3]
+            self.assertTrue(any("cannot supersede non-older" in error for error in ambiguous_errors))
+
+    def test_existing_launches_are_legacy_only_by_causal_anchor(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        legacy = (
+            (
+                "LM-N2-V24",
+                "20260711T092215Z-LM-N2-V24-transition-1e5c13c66341",
+            ),
+            (
+                "LM-SEMANTIC-EAR-MOUTH",
+                "20260712T015823Z-LM-SEMANTIC-EAR-MOUTH-transition-ae94e370a8fc",
+            ),
+        )
+        for packet_id, event_id in legacy:
+            packet = context["packets"][packet_id]
+            transition = context["events"][event_id]
+            history_index = next(
+                index
+                for index, item in enumerate(packet["history"])
+                if item.get("event_id") == event_id
+            )
+            self.assertFalse(CTL.receipt_bound_transition_enforcement_applies(transition))
+            self.assertEqual(
+                CTL.legacy_receipt_bound_transition_artifact_errors(
+                    packet,
+                    "ready_to_fire->running",
+                    transition,
+                    context["policy"],
+                    history_index=history_index,
+                ),
+                [],
+            )
+
     def test_unreviewed_receipt_status_cannot_be_hand_promoted(self):
         errors, _, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
         packet = copy.deepcopy(context["packets"]["LM-SEMANTIC-EAR-MOUTH"])
         receipt_id = "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614"
-        next(
+        artifact = next(
             item for item in packet["artifacts"]
             if item.get("receipt_event_id") == receipt_id
-        )["status"] = "frozen"
+        )
+        self.assertEqual(artifact["status"], "frozen")
+        artifact["status"] = "verified"
         errors, _, _ = CTL.validate_program(
             strict=True, packet_overrides={packet["id"]: packet}
         )
         self.assertTrue(
-            any("differs from immutable transition tail 'present'" in error for error in errors),
+            any("differs from immutable transition tail 'frozen'" in error for error in errors),
             errors,
         )
 
@@ -450,6 +690,7 @@ class ProgramValidationTests(unittest.TestCase):
             ("enforcement_cutover", "2099-01-01T00:00:00Z"),
             ("artifact_transition_snapshot_cutover", "2099-01-01T00:00:00Z"),
             ("artifact_status_baseline_commit", CTL.run_git("rev-parse", "HEAD")),
+            ("receipt_bound_transition_anchor_commit", CTL.ARTIFACT_STATE_ANCHOR_COMMIT),
         ):
             policy = copy.deepcopy(real_read_json(CTL.POLICY_PATH))
             policy[field] = forged
