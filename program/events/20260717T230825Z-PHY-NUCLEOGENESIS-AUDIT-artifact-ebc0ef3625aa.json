@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:08:25.904586Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "1265ac1edb5151f77c67fed3ac5e054fdf1201ca",
+  "content_sha256": "ebc0ef3625aa3354feabbb6ebeecc45ea1ced41585d621e887bccf852883cb21",
+  "id": "20260717T230825Z-PHY-NUCLEOGENESIS-AUDIT-artifact-ebc0ef3625aa",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 15553,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_REPRO_MANIFEST_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "0d2a38d7c2af4a040b4782ab6a14c778514923280ca1fe04374e68d3b0a8706d",
+    "source": {
+      "bytes": 19693,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/bin/transmutation.rs",
+      "head_blob_oid": "5276f89649f5a2f38ed58f29e79dfc3b103ace2b",
+      "mine_relative_path": "lattice_engine/src/bin/transmutation.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "006d182c7de24461f10575c9b3395fac1607be62b33e9764ac30299a3595d48e"
+    },
+    "transformation": "Separated four prescribed centers and global proxy evolution from reaction products, isotope accounting, binding energy, and nucleosynthesis."
+  },
+  "schema_version": 1
+}
