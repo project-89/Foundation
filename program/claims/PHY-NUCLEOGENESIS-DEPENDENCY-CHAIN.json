@@ -3,8 +3,8 @@
   "id": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
   "title": "Audited dependency chain from lattice primitives to claimed nucleogenesis",
   "lane": "physics",
-  "statement": "The parent corpus contains an executable and documentary dependency chain from oscillator/coupling primitives through lattice, particle, force, atomic and nucleogenesis claims, but Foundation has not established that the complete chain or its physical-identity bridges close.",
-  "scope": "A provenance-preserving audit of the exact parent source and result bytes pinned by PHY-NUCLEOGENESIS-AUDIT. This claim describes the existence and present epistemic state of the dependency chain; it is not a claim that nature instantiates the model, that a Standard Model is derived, or that matter was created from a vacuum.",
+  "statement": "The pinned parent corpus contains an executable and documentary dependency chain from oscillator/coupling primitives through lattice, particle, force, atomic and nucleogenesis claims, but the audited chain does not close: its Rust topology instrument fails the identity null and its physical-identity, force-law, continuum, dimensional, renormalization and spectroscopy bridges remain open, assumed, calibrated, falsified or speculative as recorded edge by edge.",
+  "scope": "A provenance-preserving audit of the exact parent source and result bytes pinned by PHY-NUCLEOGENESIS-AUDIT. This claim describes the existence and present epistemic state of the dependency chain and the deterministic identity-null failure of the current Rust charge formula; it is not a claim that nature instantiates the model, that a Standard Model is derived, or that matter was created from a vacuum.",
   "status": "frontier",
   "priority": "P0",
   "object_identity": "The finite-lattice Rust models, papers, dated journals, registry entries and saved artifacts named by the audit at a recorded parent commit/worktree state, distinguished from physical photons, electrons, protons, nuclei, force sectors and cosmological vacuum.",
@@ -43,9 +43,27 @@
       "kind": "foundation-audit-ledger",
       "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
       "repo": "foundation",
-      "availability": "optional"
+      "availability": "required"
+    },
+    {
+      "kind": "foundation-source-artifact-inventory",
+      "path": "docs/PHY_NUCLEOGENESIS_AUDIT_INVENTORY_2026-07-17.md",
+      "repo": "foundation",
+      "availability": "required"
+    },
+    {
+      "kind": "foundation-rust-reproducibility-manifest",
+      "path": "docs/PHY_NUCLEOGENESIS_REPRO_MANIFEST_2026-07-17.json",
+      "repo": "foundation",
+      "availability": "required"
+    },
+    {
+      "kind": "foundation-audit-report",
+      "path": "docs/PHY_NUCLEOGENESIS_AUDIT_REPORT_2026-07-17.md",
+      "repo": "foundation",
+      "availability": "required"
     }
   ],
-  "strongest_falsifier": "A source-complete audit shows that one or more named bridge premises are false or retired, or that no discriminating observable separates the modeled excitation/bound-state statistic from an adversarial alternative. Conversely, promotion requires a complete dependency chain with explicit vehicles and nulls, not another point agreement.",
-  "next_obligation": "Inventory and classify every edge used by the named Rust and paper artifacts, preserve contradictory and failed predecessors, receipt the exact parent bytes, and select one finite-lattice invariant with a Lean theorem, standalone reference conformance, deterministic certificate, planted positive and strongest null."
+  "strongest_falsifier": "The audit claim itself is falsified if a pinned source/result edge is misclassified or omitted. Promotion of any downstream physical claim remains stopped by the current identity result q_i = 6*atan(-1/10)/(4*pi) on every degree-four identity site; a valid replacement must pass frozen identity, gauge-equivalent and smooth-trivial nulls plus an independently known-degree positive across scale.",
+  "next_obligation": "After fresh adversarial review of this audit, open a separate narrow VS-TOPOLOGY-INSTRUMENT-CONTRACT packet: formalize the current formula and candidate null/invariance contract in Lean, freeze Rust-to-independent-reference fixtures and deterministic certificates, and preregister TOPOLOGY_INSTRUMENT_VALID / TOPOLOGY_INSTRUMENT_INVALID before execution. No particle or long genesis verdict run is permitted first."
 }

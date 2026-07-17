@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "id": "PHY-NUCLEOGENESIS-RUST-REPRO-2026-07-17",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "status": "retrospective-inspection-only-not-reproducible",
+  "generated_at": "2026-07-17",
+  "execution_policy": {
+    "new_build_launched": false,
+    "new_simulation_launched": false,
+    "reason": "The packet is an audit, not a verdict run. Code, config, toolchain, state, seeds, scale instrument, outcome tokens, and independent referee were not preregistered and frozen for existing runs.",
+    "existing_outputs_are": "retrospective evidence",
+    "existing_outputs_are_not": ["preregistered replication", "proof of a physical law", "proof of particle identity", "creation from vacuum"]
+  },
+  "parent_snapshot": {
+    "git_root": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+    "subtree": "06_intelligence/coherence_lattice",
+    "opening_head": "b41a079ba6849da2eb0bce1cb7d9d52c0fb0ccd7",
+    "closing_observation_time": "2026-07-17T22:38:21Z",
+    "closing_head": "a8989bd9e653260fbf23448616064e6731c01225",
+    "closing_tree": "a4b1120ed1230ebf3362d277bd836b37797f6b0a",
+    "head_moved_during_audit": true,
+    "worktree_dirty": true,
+    "porcelain_sha256": "6c41562e9610033002a94d3db8093682c3f2d92fb051b610a8da6285e5c8bdba",
+    "tracked_changes": 17,
+    "untracked_entries": 101,
+    "identity_rule": "Use per-file worktree SHA-256 and Git blob, not the moving branch name."
+  },
+  "toolchain": {
+    "historical_rustc": null,
+    "historical_cargo": null,
+    "historical_target_triple": null,
+    "historical_build_flags": null,
+    "historical_cargo_features": null,
+    "historical_executable_sha256": null,
+    "inspection_host_rustc": "1.90.0",
+    "inspection_host_cargo": "1.90.0",
+    "warning": "Inspection-host versions are not attributed to historical binaries."
+  },
+  "build_closure": {
+    "cargo_lock": {"path":"lattice_engine/Cargo.lock","sha256":"83ae7b6606a79324e7973e2b7fdda5c9da4f9021a2f0a9315d3ace0a4a7bbbdd","blob":"643cbba0abdaf97cd15eb0adb9d36bfcdbfc1da1","state":"clean"},
+    "common_sources": [
+      {"path":"lattice_engine/src/graph.rs","sha256":"1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06","blob":"2f2f3010a0837edf1df23d2ded9bb70e7f7ab739","state":"clean"},
+      {"path":"lattice_engine/src/topology.rs","sha256":"c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647","blob":"92ae60f1b8d492300a23e57ebe79c1696778e46a","state":"clean"},
+      {"path":"lattice_engine/src/frame.rs","sha256":"b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c","blob":"7179dc17be53e4fbe974747e3d0d7b436b4c85f5","state":"clean"},
+      {"path":"lattice_engine/src/gauge_clr.rs","sha256":"1cc8d7176da86e6c7286aa28e29eb502bca7fe467e44a4ba80586ea5698679bf","blob":"8825fa36067c8146f2b2eec1bdbd7194c8014d8b","state":"clean"},
+      {"path":"lattice_engine/src/em.rs","sha256":"c6ef8e107b4505c43072c6d3bf8e1438f038ce81ecd01be48f7fcf81b7aef0d6","blob":"60eddf2c0aecbeb4b56a8e82bda68bd67f35bcd4","state":"clean"},
+      {"path":"lattice_engine/src/gravity.rs","sha256":"700a2fff011fff3286302bb3fc5de12568f96302298d770a936f7b6fe0cc6dba","blob":"a6081976e2cb44ef78aabd24322638b456e3ebb5","state":"clean"},
+      {"path":"lattice_engine/src/fields.rs","sha256":"e6676d1c0e2efe64efdff25b47fd8c41521fec0b3567062007503fdc8a4a5637","worktree_blob":"5d6dd7686653231efc88da81fc99a6cfe74e9fd4","index_blob":"514a5eedcd4de3828f1ef80b5e885c7a591224d3","state":"modified"}
+    ],
+    "closure_complete": false,
+    "blocking_fact": "A transitive Rust source is dirty and historical executables/toolchains are not content-addressed. Present HEAD cannot identify the exact historical build."
+  },
+  "known_instrument_failures": [
+    {
+      "instrument": "skyrmion_charge_bare/skyrmion_charge_per_site",
+      "source": "lattice_engine/src/topology.rs:29-103",
+      "identity_formula": "q_per_site = 6*atan(-0.1)/(4*pi) = -0.047588276146... for degree four",
+      "identity_totals": {"L2":-0.761412418,"L4":-6.091299347,"L8":-48.730394773,"L16":-389.843158187,"L32":-3118.745265493},
+      "consequence": "Topology, particle, electric-charge density, mass density, EM, gravity, and cluster outputs are not scientifically interpretable until the instrument is replaced or adjudicated."
+    },
+    {
+      "instrument": "coulomb_force",
+      "source": "lattice_engine/src/em.rs:214-236",
+      "failure": "With dr=ri-rj, the negative coefficient attracts like charges.",
+      "consequence": "Force direction is wrong even before physical charge identity is considered."
+    },
+    {
+      "instrument": "compute_fiedler_eigenvector",
+      "source": "lattice_engine/src/gauge_clr.rs:269-334",
+      "failure": "Ordinary power iteration targets the largest Laplacian eigenmode, not the Fiedler mode; regular degree initialization may be zero.",
+      "consequence": "D9-exact and gauge-CLR spectral claims are uncertified."
+    }
+  ],
+  "binaries": [
+    {
+      "name": "genesis",
+      "source": {"path":"lattice_engine/src/bin/genesis.rs","sha256":"46aca6d8303a6ce95a404a191227500873c9ca9a4d73001edc7aa25c3e93d3c6","blob":"4cd31ac911f5393269cc92bffc9b99cc3a9b8912","state":"clean"},
+      "source_defaults": {"L":16,"seed":42,"steps":5000,"K_phi":4.0,"K0":8.0,"beta":2.0,"beta_wilson":2.0,"sigma_frame":0.25,"sigma_gauge":0.1,"phase_dt":0.1,"gauge_clr_eta":0.1,"gauge_clr_dt":0.01},
+      "vehicle": ["fixed periodic degree-four graph", "zero phases", "identity frames", "identity gauge links", "K0=8", "BKT-derived external stochastic forcing", "Xoshiro256++ seed", "Kuramoto updates", "frame/gauge Monte Carlo", "gauge CLR", "selected schedules and thresholds"],
+      "historical_runs": [
+        {
+          "command_from_log": "target/release/genesis -l 48 --steps 10000 --fast",
+          "seed_from_log": 42,
+          "N_from_log": 221184,
+          "log": {"path":"lattice_engine/out/genesis_l48_enhanced/run.log","sha256":"47afeba0fbb74d3e4bdc5769ccd2da9f4cf8ea43de6e3d0c7dcd123d51abe026","bytes":66662},
+          "curated_outputs": [
+            {"path":"lattice_engine/out/genesis_l48_enhanced/genesis_dashboard.png","sha256":"2e3dedc5b32bc59bb54c0767a68f914cb8718045ecb5f530fbd6b30a65e94ceb","bytes":261610},
+            {"path":"lattice_engine/out/genesis_l48_enhanced/genesis_particles_3d.png","sha256":"5cbacb9eec1054f9bae338ed508a611119eeac48f94b2cb6d9e30c4025f740e7","bytes":251816},
+            {"path":"lattice_engine/out/genesis_l48_enhanced/visualize.py","sha256":"6efc51cb5f3f0eb0fe17aaeb430fb943324d2344731b0edd147b6562849c4e99","bytes":7198}
+          ],
+          "observed_outcome": {"elapsed_seconds":3369.41,"cluster_histogram":{"absQ_0_1":16096,"absQ_1_2":190,"absQ_2_3":41,"absQ_3_4":7,"absQ_4_5":3,"absQ_6_7":2},"clusters_absQ_gt_1":243,"dashboard_claimed_real_particles":53},
+          "missing": ["full state", "RNG state", "executable digest", "toolchain", "complete config serialization", "independent null", "multiseed outcomes", "integer topology gate"],
+          "evidence_tier": "retrospective contaminated proxy output"
+        }
+      ],
+      "reproduction_status": "blocked-by-missing-build-and-state-receipts",
+      "evidence_tier": "retrospective contaminated proxy output"
+    },
+    {
+      "name": "proton_mass",
+      "source": {"path":"lattice_engine/src/bin/proton_mass.rs","sha256":"ac51bf389c5941b6a78369abaf498b4dc0adb8495b3b586515f9beab5a128d41","blob":"9f23baab5a24dcbec0d020e2ab8fec9ed2c2fc80","state":"clean"},
+      "source_defaults": {"L":8,"seed":42,"K0":8.0,"beta_grow":2.0,"beta_wilson":2.0,"sigma_frame":0.25,"sigma_gauge":0.1,"sigma_phase":0.3},
+      "vehicle": ["externally planted circulation", "grown frame/gauge texture", "scrambled/re-equilibrated reference that reuses evolved gauge state", "energy-deficit ratio", "comparison to 1836 target"],
+      "historical_command": null,
+      "durable_outputs": [],
+      "missing": ["stdout/log", "JSON", "state", "matched independent vacuum control", "multiseed distribution", "uncertainty", "particle discriminators"],
+      "evidence_tier": "source-only Rust implementation; no reproducible result"
+    },
+    {
+      "name": "hydrogen",
+      "source": {"path":"lattice_engine/src/bin/hydrogen.rs","sha256":"ad303df55274187036eeb374c23bf65a7f4b2d02487a5c5a96e511b3b3937fe3","blob":"4e0e1b9ed5dfaa6f2a0fdb684f5d0d38c1790e7e","state":"clean"},
+      "source_defaults": {"L":32,"seed":42,"K0":8.0,"beta":2.0,"beta_wilson":2.0,"sigma_frame":0.25,"sigma_gauge":0.1,"sigma_phase":0.3},
+      "vehicle": ["externally forced circulation vortex", "explicit hedgehog at selected separation", "local radial phase-energy deficit", "co-location statistic"],
+      "historical_command": null,
+      "durable_outputs": [],
+      "missing": ["stdout/log", "JSON", "vortex-only control", "hedgehog-only control", "Coulomb potential fit", "bound-state spectrum", "binding energy", "wavefunction normalization"],
+      "evidence_tier": "source-only Rust sketch; co-location is not spectroscopy"
+    },
+    {
+      "name": "deuterium",
+      "source": {"path":"lattice_engine/src/bin/deuterium.rs","sha256":"e281b9b87e08eff15b00a70a34af4b4b226f8ba773662c64984d21d8d53f08de","blob":"3bacc7f995ee84b69ac53132fe783e5c24e79755","state":"clean"},
+      "source_defaults": {"L":12,"seed":42,"separation":4.0,"K0":8.0,"beta":2.0,"beta_wilson":2.0,"sigma_frame":0.25,"sigma_gauge":0.1,"sigma_phase":0.3},
+      "vehicle": ["planted vortex", "planted opposite-winding antivortex labeled positron/neutron seed", "total M_sky comparison to twice single-D9 proxy"],
+      "historical_command": null,
+      "durable_outputs": [],
+      "missing": ["stdout/log", "JSON", "neutron classifier", "electric neutrality", "spin/isospin", "fermion statistics", "2.224 MeV binding", "deuteron spectrum"],
+      "evidence_tier": "source-only Rust counting sketch; no deuterium observable"
+    },
+    {
+      "name": "transmutation",
+      "source": {"path":"lattice_engine/src/bin/transmutation.rs","sha256":"006d182c7de24461f10575c9b3395fac1607be62b33e9764ac30299a3595d48e","blob":"5276f89649f5a2f38ed58f29e79dfc3b103ace2b","state":"clean"},
+      "source_defaults": {"L":16,"seed":42,"K0":8.0,"beta":2.0,"beta_wilson":2.0,"sigma_frame":0.25,"sigma_gauge":0.1},
+      "vehicle": ["four prescribed alternating circulation centers", "tetrahedral placement", "BKT-feedback noise schedule", "anneal schedule", "global M_sky/cos_dressed/Wilson summaries"],
+      "historical_command": null,
+      "durable_outputs": [],
+      "journal_only_outcome": {"derived_noise_reported_zero":true,"global_M_sky_ratio":2.36},
+      "missing": ["stdout/log", "JSON", "initial hydrogen classifier", "helium/isotope classifier", "reaction products", "charge/baryon/lepton accounting", "binding energy", "spectroscopy"],
+      "evidence_tier": "source plus journal summary; not transmutation or nucleosynthesis"
+    },
+    {
+      "name": "universe",
+      "source": {"path":"lattice_engine/src/bin/universe.rs","sha256":"f06a62803fe976b93b24e38a0bf7824a19a956f3938ac081d35475509866b099","blob":"e3f8233a0042b1e55cb6dc316c4e1f5346ae7ee9","state":"clean"},
+      "source_defaults": {"L":16,"seed":42,"steps":2000,"K_phi":4.0,"K0":8.0,"beta":2.0,"beta_wilson":2.0,"sigma_frame":0.25,"sigma_gauge":0.1,"em_every":50,"grav_every":100,"gauge_mc_every":2},
+      "fast_semantics": "--fast sets gauge_mc_every=10 and therefore changes update cadence/model trajectory, not merely implementation speed.",
+      "force_content": {"strong":"RMS electric-field-like phase/frame proxy","electromagnetic":"diagnostic Coulomb sum from topology q; no backreaction; force sign reversed","gravity":"diagnostic graph-Poisson from abs(q); no backreaction; saved force zero","weak_electroweak":"absent"},
+      "historical_runs": [
+        {"command_from_log":"target/release/universe -l 8 --steps 20000 --dump viz/frames_long --dump-every 20 --fast","seed":42,"log":{"path":"lattice_engine/viz/frames_long/gen.log","sha256":"2ff08635ccfa5e4bc1afb4e55905f1b2d879861a5687315e76ffa4dfea03075f","bytes":29437},"frames":{"count":1000,"bytes":85759920,"manifest_sha256":"128af0be95506cafe2b532db07aaeb445915a0365ad445e510bd1b5beb54813b"},"final":{"I_phase":0.5813,"R0":0.3032,"cos_dressed":0.5998,"M_sky":65.9,"Wilson":0.6219,"F_nuclear":3.5789,"F_EM":0.00071599,"F_gravity":0.0,"particle_candidates":40}},
+        {"command_from_log":"target/release/universe -l 16 --steps 5000 --dump viz/frames_universe_l16 --dump-every 25 --fast","seed":42,"log":{"path":"lattice_engine/viz/frames_universe_l16/run.log","sha256":"0c55a8ab403b671c05c2f74ce02851b6348d221a35ac3b0919867ef5de4c317a","bytes":13852},"frames":{"count":200,"bytes":139230126,"manifest_sha256":"5ca7f571de790c321ec18618f85945b2dd2a445f2ef148bbb568c5ebf0714c65"},"final":{"I_phase":0.5998,"R0":0.3032,"cos_dressed":0.7642,"M_sky":15.4,"Wilson":0.6991,"F_nuclear":3.9868,"F_EM":0.00019436,"F_gravity":0.0,"particle_candidates":536}},
+        {"command_from_log":"target/release/universe -l 32 --steps 5000 --dump viz/frames_l32 --dump-every 25 --fast","seed":42,"log":{"path":"lattice_engine/viz/frames_l32/gen.log","sha256":"17e3754dc0ca2e593268d7cac154f3557355caacb157e553aeb380c22f9788a3","bytes":13840},"frames":{"count":200,"bytes":1125912686,"manifest_sha256":"3af4099f77e8a1c174cb9a1e3df703c5f2d2699ab6735ff3eeec9800f13f5aff"},"final":{"I_phase":0.5975,"R0":0.3032,"cos_dressed":0.7631,"M_sky":113.0,"Wilson":0.6982,"F_nuclear":4.0134,"F_EM":0.00017740,"F_gravity":0.0,"particle_candidates":4594}},
+        {"command_from_log":"target/release/universe -l 32 --steps 5000 --dump viz/frames_universe_l32 --dump-every 50 --fast","seed":42,"log":{"path":"lattice_engine/viz/frames_universe_l32/run.log","sha256":"05aba63a83b38cb4cbd141f26865d19cd1c8d87ee94b83333ba5f84f82732207","bytes":13858},"frames":{"count":100,"bytes":562957088,"manifest_sha256":"4942cd7fbbe35628124796a0871db2435cc416c2763956c8c04202c369038c00"},"overlap_with_dump_every_25":{"equal":100,"different":0},"interpretation":"same-seed deterministic overlap, not independent replication"}
+      ],
+      "snapshot_limitations": ["phase/frame measurements can be pre-update while dumped site state is post-update", "full frames/gauge/K/RNG state absent", "no restart certificate", "no toolchain or executable hash", "gravity rounds to zero", "particle threshold inherits identity floor"],
+      "evidence_tier": "retrospective diagnostic execution with invalid/uncalibrated instruments"
+    }
+  ],
+  "next_run_prerequisites": {
+    "required_before_any_expensive_run": [
+      "fresh preregistration with a single primary endpoint and explicit both-way token",
+      "independent adversarial referee before execution",
+      "frozen clean commit or content-addressed dirty-source snapshots",
+      "Cargo.lock, rust-toolchain, target triple, features, compiler flags, executable digest",
+      "fully serialized config, graph, units, state, RNG algorithm/state, and seeds",
+      "scale-certified topology/force instruments",
+      "identity, gauge-equivalent, smooth-trivial, and randomized strongest nulls",
+      "planted known-degree positive with an independent reference implementation",
+      "multiscale stopping and resource caps",
+      "content-addressed stdout, state checkpoints, and outcome certificate",
+      "fresh actor for final scientific adjudication"
+    ],
+    "first_allowed_rung": "VS-TOPOLOGY-INSTRUMENT-CONTRACT",
+    "both_way_tokens": ["TOPOLOGY_INSTRUMENT_VALID", "TOPOLOGY_INSTRUMENT_INVALID"],
+    "expensive_genesis_or_universe_run_allowed_now": false
+  }
+}
