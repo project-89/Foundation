@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:27:13.835928Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "bba692fd529d132ee42ecd957d34dc743d2ab966",
+  "content_sha256": "4785f31d635faa1c4a25445d7c10c88b222331e64cfaa7b2771696d7b0e1f485",
+  "id": "20260717T232713Z-PHY-NUCLEOGENESIS-AUDIT-handoff-4785f31d635f",
+  "kind": "handoff",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh codex-phy-audit-referee must inspect immutable commit bba692fd529d132ee42ecd957d34dc743d2ab966, identify at least one material or fatal risk, and record an artifact/design verdict before any successor packet."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "status": "complete",
+    "summary": "Pinned parent source/result bytes; built 67-node/88-edge singly classified dependency graph with 23 contradictions; found exact extensive identity charge, reversed Coulomb force, absent weak sector, and unreproducible historical build closure; selected VS-TOPOLOGY-INSTRUMENT-CONTRACT without launching simulations.",
+    "validation": [
+      "./foundationctl check --strict PASS; jq graph/manifest/schema checks PASS; no parent write/build/simulation"
+    ]
+  },
+  "schema_version": 1
+}
