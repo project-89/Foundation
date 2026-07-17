@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-17T22:47:54.328654Z",
+  "branch": "codex/semantic-v15-r2-referee",
+  "commit": "7a297541ae8289cce41654dc7c02e05157086e2b",
+  "content_sha256": "1fdc73fb61d5819f9984e6bd18d4e66d6264d91b102a6e9ace2227b2868a58c1",
+  "id": "20260717T224754Z-LM-SEMANTIC-EAR-MOUTH-transition-1fdc73fb61d5",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "evidence_event_id": "20260717T224705Z-LM-SEMANTIC-EAR-MOUTH-referee-ae677119fadc",
+    "from": "proposed",
+    "reason": "Fresh revision-2 preregistration referee FATAL: M154 deletion before evidence snapshot erases the sole observable launch-consumption fact and permits a later O_EXCL reacquisition of ordinal 1; independently, production initialization is ordered both before built-rig review and after later execution-manifest creation. No artifact status rotates and no science ran.",
+    "role": "referee",
+    "session": "20260717T223340Z-fresh-ear-mouth-referee-3a1fa5a2",
+    "to": "referee_blocked"
+  },
+  "schema_version": 1
+}
