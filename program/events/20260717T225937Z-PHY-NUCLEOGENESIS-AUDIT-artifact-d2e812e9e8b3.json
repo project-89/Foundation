@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T22:59:37.205221Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "ea15aa92c81abb96e1384fd16447b2a1874b4dca",
+  "content_sha256": "d2e812e9e8b3921c42aed94b1d47a81367594064bb32c327763e53d0f57936b0",
+  "id": "20260717T225937Z-PHY-NUCLEOGENESIS-AUDIT-artifact-d2e812e9e8b3",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 19843,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_AUDIT_REPORT_2026-07-17.md",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "ba15372eea15b520c717d1953c26709cc203f9dd9a5dbcd00d5e72fddfc00bb0",
+    "source": {
+      "bytes": 17672,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/topology.rs",
+      "head_blob_oid": "92ae60f1b8d492300a23e57ebe79c1696778e46a",
+      "mine_relative_path": "lattice_engine/src/topology.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647"
+    },
+    "transformation": "Evaluated the exact Rust formula on identity frames and re-tiered all dependent charge and particle edges."
+  },
+  "schema_version": 1
+}
