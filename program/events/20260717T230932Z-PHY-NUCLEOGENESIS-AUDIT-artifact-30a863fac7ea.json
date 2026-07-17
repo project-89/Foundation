@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:09:32.694033Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "b501c1ba40a77b99e46616f303943efd67e1213c",
+  "content_sha256": "30a863fac7ea9e7535f7b5de0e92c1c737e0fe4cc4fcbb47c585a18cfbd810b5",
+  "id": "20260717T230932Z-PHY-NUCLEOGENESIS-AUDIT-artifact-30a863fac7ea",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 72401,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/experiments/lattice_theory/scripts/coupled_vortex_skyrmion.py",
+      "head_blob_oid": "b564104a5d718d5981610fe37ea9b353acbdce54",
+      "mine_relative_path": "experiments/lattice_theory/scripts/coupled_vortex_skyrmion.py",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "d507955e1d57e07ceb45f10371ca8638255f3a18b52464b08eaee3a792cc3c12"
+    },
+    "transformation": "Verified that negative lambda disables the coupling and that output filenames omit lambda, invalidating the advertised follow-ups."
+  },
+  "schema_version": 1
+}
