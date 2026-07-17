@@ -1,6 +1,6 @@
 # STATE — compact live synthesis
 
-Last reconciled: 2026-07-11. This is navigational memory, not machine truth.
+Last reconciled: 2026-07-17. This is navigational memory, not machine truth.
 When prose disagrees, trust exact `git HEAD`, `generated/registry.yaml`,
 `program/{claims,packets,architecture}`, and the executable gates.
 
@@ -115,6 +115,22 @@ countermodels. Its CI PASS certifies instrument behavior, not C9 feasibility.
 No continuation or sweep is authorized before a fresh concrete Fin 9/full-N1
 production evaluator, preregistration, and separately assigned fresh-context review.
 
+New packet `LM-N2-C9-CONTINUATION` (`proposed`, opened per that scout note) built
+the concrete Fin 9/full-N1 evaluator (`experiments/n2_strict_minima/continue_c9.py`)
+and ran the disclosed DEVELOPMENT continuation (memo prereg-safe step 4;
+`docs/N2_C9_CONTINUATION_PREREG_2026-07-17.md`). Readout — **not a frozen token**:
+all four analytic branches converge with strictly positive free-Hessian `lambda_min`
+(the `CycleWinding.lean` `cos rho_q > 0` skeleton PERSISTS through the full torus),
+BUT they merge to at most **2** decoder-distinct/phase-distinct basins (only at
+`K_int=0.3`; 0-1 at every stronger medium) — never the `>=4` the organ needs. The
+cut-edge (tree) ablation collapses to exactly 1 basin at every `K_int`, so the
+ring structure is genuine winding, not a band artifact. C9(w=2) is doomed-looking.
+Instrument ceiling disclosed: float `eigvalsh`, not interval-Newton; the Gershgorin
+lower bound is negative on the intact ring, so strict positivity is not
+interval-certified. Per memo step 5 the vehicle-family question returns to Michael
+(C4-or-C5 does not auto-activate); a frozen `VEHICLE-INFEASIBLE-MULTISTABILITY(v3)`
+token still needs the integrated v3 prereg with separately assigned fresh roles.
+
 ## Evidence scoreboard
 
 - Clean positive: joint binding survives the matched random-medium reservoir.
@@ -135,6 +151,9 @@ production evaluator, preregistration, and separately assigned fresh-context rev
 - `FND-LEAN-MIND-BRIDGES` (`proposed`): refinement, EP error, scheduler invariants.
 - `LM-SEMANTIC-EAR-MOUTH` (`proposed`): a learnable vehicle and frozen null slate.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
+- `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
+  continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;
+  vehicle-family decision returns to Michael. No frozen token emitted.
 - `LM-ARCH-V3` (`scout`): declaration only; first rung needs a non-synthesis prereg.
 - `OPS-CONTROL-PLANE` (`building`): core commit `45d5ac6` has a scoped release PASS;
   current integrated bytes still need exact full CI, a verified built-candidate receipt,

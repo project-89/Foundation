@@ -786,7 +786,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 47,
+  "event_count": 48,
   "packets": [
     {
       "claim_ids": [
@@ -868,6 +868,24 @@
       "priority": "P0",
       "stage": "scout",
       "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
+      "id": "LM-N2-C9-CONTINUATION",
+      "lane": "living_mind",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "scout"
+          ],
+          "packet": "LM-N2-C9-THEORY"
+        }
+      ],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "empirical"
     },
     {
       "claim_ids": [
