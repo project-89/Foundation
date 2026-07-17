@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:02:47.175536Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "231d914af97416af9bf3b7c3d98be0016c56e5b2",
+  "content_sha256": "fe97ae1eb304160cb1447d8a2b54a74118e22218ea1a12157e53af3ef230534b",
+  "id": "20260717T230247Z-PHY-NUCLEOGENESIS-AUDIT-artifact-fe97ae1eb304",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 15553,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_REPRO_MANIFEST_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "0d2a38d7c2af4a040b4782ab6a14c778514923280ca1fe04374e68d3b0a8706d",
+    "source": {
+      "bytes": 24004,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/bin/universe.rs",
+      "head_blob_oid": "e3f8233a0042b1e55cb6dc316c4e1f5346ae7ee9",
+      "mine_relative_path": "lattice_engine/src/bin/universe.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "f06a62803fe976b93b24e38a0bf7824a19a956f3938ac081d35475509866b099"
+    },
+    "transformation": "Extracted exact defaults and force diagnostics; recorded absent weak sector, no EM/gravity backreaction, and fast-cadence semantics."
+  },
+  "schema_version": 1
+}
