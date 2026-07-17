@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "OPS-DOMAIN-ROLE-SCOPE",
+  "title": "Mechanically scoped non-promoting domain handoff role",
+  "lane": "operations",
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "stage": "proposed",
+  "priority": "P0",
+  "work_kind": "operations",
+  "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
+  "success_criteria": [
+    "domain_architect is a known policy role and has no lifecycle transition authority",
+    "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
+    "Session creation rejects a role-scoped actor requesting any other packet path",
+    "Continuing mutation rejects a session whose role scope was removed or narrowed after lease creation",
+    "PHY-FLUID-MIGRATION binds codex-ns-domain only to docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+    "Strict program validation and focused integration tests pass"
+  ],
+  "prerequisites": [],
+  "roles": {
+    "orchestrator": "michael",
+    "author": "codex-role-scope-builder",
+    "referee": "fresh-role-scope-referee",
+    "builder": "codex-role-scope-builder",
+    "built_rig_referee": "fresh-role-scope-built-referee",
+    "executor": "foundation-ci",
+    "adjudicator": "fresh-role-scope-adjudicator",
+    "integrator": "codex-role-scope-integrator"
+  },
+  "write_scope": [
+    "foundationctl",
+    "program/policy.json",
+    "program/schema/packet.schema.json",
+    "program/README.md",
+    "tests/test_foundationctl_integration.py",
+    "program/packets/OPS-DOMAIN-ROLE-SCOPE.json",
+    "program/packets/PHY-FLUID-MIGRATION.json",
+    "generated/program_graph.json",
+    "generated/program_status.md"
+  ],
+  "artifacts": [
+    {
+      "kind": "cli",
+      "path": "foundationctl",
+      "status": "present"
+    },
+    {
+      "kind": "policy",
+      "path": "program/policy.json",
+      "status": "present"
+    },
+    {
+      "kind": "packet-schema",
+      "path": "program/schema/packet.schema.json",
+      "status": "present"
+    },
+    {
+      "kind": "integration-tests",
+      "path": "tests/test_foundationctl_integration.py",
+      "status": "present"
+    }
+  ],
+  "history": [
+    {
+      "stage": "proposed",
+      "at": "2026-07-17T18:50:21.316707Z",
+      "actor": "codex-role-scope-integrator",
+      "reason": "The fluid migration requires a domain expert handoff, but the existing packet-wide scope model cannot confine that actor mechanically; a separate operations amendment is required before any domain write.",
+      "initial": true,
+      "event_id": "20260717T185021Z-OPS-DOMAIN-ROLE-SCOPE-decision-8995971106ad"
+    }
+  ],
+  "next_action": "Claim the isolated operations lease, implement role-scoped write enforcement and tests, bind the fluid domain architect to the one handoff path, and commit the exact authorization before the expert writes."
+}
