@@ -186,6 +186,7 @@
     "orchestrator",
     "scout",
     "author",
+    "domain_architect",
     "referee",
     "builder",
     "built_rig_referee",
@@ -193,6 +194,12 @@
     "adjudicator",
     "integrator",
     "auditor"
+  ],
+  "role_scoped_write_roles": [
+    "domain_architect"
+  ],
+  "non_promoting_roles": [
+    "domain_architect"
   ],
   "role_separation": [
     ["author", "referee"],

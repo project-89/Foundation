@@ -34,6 +34,10 @@
     "program/policy.json",
     "program/schema/packet.schema.json",
     "program/README.md",
+    "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+    "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_SOFTWARE_REFEREE_2026-07-17.md",
     "tests/test_foundationctl_integration.py",
     "program/packets/OPS-DOMAIN-ROLE-SCOPE.json",
     "program/packets/PHY-FLUID-MIGRATION.json",
@@ -60,6 +64,26 @@
       "kind": "integration-tests",
       "path": "tests/test_foundationctl_integration.py",
       "status": "present"
+    },
+    {
+      "kind": "role-scope-design",
+      "path": "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+      "status": "expected"
+    },
+    {
+      "kind": "role-scope-software-manifest",
+      "path": "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+      "status": "expected"
+    },
+    {
+      "kind": "design-referee-report",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
+      "status": "expected"
+    },
+    {
+      "kind": "software-referee-report",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_SOFTWARE_REFEREE_2026-07-17.md",
+      "status": "expected"
     }
   ],
   "history": [

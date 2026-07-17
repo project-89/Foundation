@@ -1033,6 +1033,201 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertEqual(frozen_tamper.returncode, 1)
             self.assertIn("frozen/verified artifact SHA-256 mismatch", frozen_tamper.stdout)
 
+    def test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "domain-role-scope")
+            packet_path = repo / "program/packets/PHY-FLUID-MIGRATION.json"
+            policy_path = repo / "program/policy.json"
+
+            outside = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_CLAIM_LEDGER_2026-07-17.md",
+            )
+            self.assertEqual(outside.returncode, 2)
+            self.assertIn("outside role 'domain_architect' scope", outside.stderr)
+
+            descendant = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md/sidecar",
+            )
+            self.assertEqual(descendant.returncode, 2)
+            self.assertIn("outside role 'domain_architect' scope", descendant.stderr)
+            active_after_denials = json.loads(
+                run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
+            )
+            self.assertFalse(
+                any(item["actor"] == "codex-ns-domain" for item in active_after_denials)
+            )
+
+            allowed = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+                expect=0,
+            )
+            session_id = allowed.stdout.splitlines()[0]
+
+            sidecar = (
+                repo
+                / "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md/sidecar"
+            )
+            sidecar.parent.mkdir()
+            sidecar.write_text("forbidden descendant\n", encoding="utf-8")
+            descendant_mutation = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "descendant mutation must fail",
+            )
+            self.assertEqual(descendant_mutation.returncode, 2)
+            self.assertIn("changed paths outside its lease", descendant_mutation.stderr)
+            shutil.rmtree(sidecar.parent)
+
+            promotion = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "PHY-FLUID-MIGRATION", "--to", "frozen",
+                "--session", session_id,
+                "--reason", "domain architect must not promote",
+            )
+            self.assertEqual(promotion.returncode, 2)
+            self.assertIn("cannot perform this mutation", promotion.stderr)
+
+            handoff_path = (
+                repo / "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md"
+            )
+            handoff_path.write_text("exact-path handoff fixture\n", encoding="utf-8")
+            run(repo, "git", "add", str(handoff_path.relative_to(repo)), expect=0)
+            run(
+                repo, "git", "commit", "-m", "fixture: exact domain handoff",
+                expect=0,
+            )
+            events_before_denials = set((repo / "program/events").glob("*.json"))
+            artifact_denied = run(
+                repo,
+                "./foundationctl", "record-artifact",
+                "--packet", "PHY-FLUID-MIGRATION", "--session", session_id,
+                "--kind", "forbidden-promotion", "--path", str(handoff_path),
+            )
+            self.assertEqual(artifact_denied.returncode, 2)
+            self.assertIn("cannot perform this mutation", artifact_denied.stderr)
+            referee_denied = run(
+                repo,
+                "./foundationctl", "record-referee",
+                "--packet", "PHY-FLUID-MIGRATION", "--session", session_id,
+                "--review-kind", "design", "--verdict", "PASS",
+                "--report", str(handoff_path), "--summary", "forbidden review",
+            )
+            self.assertEqual(referee_denied.returncode, 2)
+            self.assertIn("cannot perform this mutation", referee_denied.stderr)
+            self.assertEqual(
+                events_before_denials, set((repo / "program/events").glob("*.json"))
+            )
+            positive_handoff = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "complete",
+                "--summary", "exact handoff path accepted",
+                expect=0,
+            )
+            run(repo, "git", "add", positive_handoff.stdout.strip(), expect=0)
+            run(
+                repo, "git", "commit", "-m", "fixture: domain handoff event",
+                expect=0,
+            )
+
+            second = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+                expect=0,
+            )
+            session_id = second.stdout.splitlines()[0]
+
+            original_packet = packet_path.read_text(encoding="utf-8")
+            packet = json.loads(original_packet)
+            packet["write_scope"] = [
+                scope
+                for scope in packet["write_scope"]
+                if not scope.startswith("docs/FLUID_DYNAMICS_")
+            ]
+            packet_path.write_text(
+                json.dumps(packet, indent=2) + "\n", encoding="utf-8"
+            )
+            globally_revoked = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "must fail after packet boundary removal",
+            )
+            self.assertEqual(globally_revoked.returncode, 2)
+            self.assertIn("no longer inside packet", globally_revoked.stderr)
+            packet_path.write_text(original_packet, encoding="utf-8")
+
+            packet = json.loads(original_packet)
+            packet.pop("role_write_scope")
+            packet_path.write_text(
+                json.dumps(packet, indent=2) + "\n", encoding="utf-8"
+            )
+            revoked = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "must fail after role boundary removal",
+            )
+            self.assertEqual(revoked.returncode, 2)
+            self.assertIn(
+                "requires a nonempty role_write_scope", revoked.stderr
+            )
+            invalid_scope = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(invalid_scope.returncode, 1)
+            self.assertIn(
+                "assigned role 'domain_architect' requires a nonempty role_write_scope",
+                invalid_scope.stdout,
+            )
+            packet_path.write_text(original_packet, encoding="utf-8")
+
+            packet = json.loads(original_packet)
+            packet["roles"]["author"] = "codex-ns-domain"
+            packet_path.write_text(
+                json.dumps(packet, indent=2) + "\n", encoding="utf-8"
+            )
+            alias_bypass = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(alias_bypass.returncode, 1)
+            self.assertIn("role-scoped actor 'codex-ns-domain'", alias_bypass.stdout)
+            packet_path.write_text(original_packet, encoding="utf-8")
+
+            original_policy = policy_path.read_text(encoding="utf-8")
+            policy = json.loads(original_policy)
+            policy["transition_roles"]["proposed->frozen"].append(
+                "domain_architect"
+            )
+            policy_path.write_text(
+                json.dumps(policy, indent=2) + "\n", encoding="utf-8"
+            )
+            accidental_promotion = run(
+                repo, "./foundationctl", "check", "--strict"
+            )
+            self.assertEqual(accidental_promotion.returncode, 1)
+            self.assertIn(
+                "non-promoting roles have lifecycle transition authority",
+                accidental_promotion.stdout,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

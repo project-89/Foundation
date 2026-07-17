@@ -2923,6 +2923,32 @@ def validate_program(
     stages = set(policy.get("packet_stages", []))
     priorities = set(policy.get("priorities", []))
     policy_roles = set(policy.get("roles", []))
+    raw_role_scoped_write_roles = policy.get("role_scoped_write_roles", [])
+    if (
+        not isinstance(raw_role_scoped_write_roles, list)
+        or any(not isinstance(role, str) or not role for role in raw_role_scoped_write_roles)
+        or len(set(raw_role_scoped_write_roles)) != len(raw_role_scoped_write_roles)
+    ):
+        errors.append("policy role_scoped_write_roles must be a unique list of nonempty role names")
+        role_scoped_write_roles: set[str] = set()
+    else:
+        role_scoped_write_roles = set(raw_role_scoped_write_roles)
+    raw_non_promoting_roles = policy.get("non_promoting_roles", [])
+    if (
+        not isinstance(raw_non_promoting_roles, list)
+        or any(not isinstance(role, str) or not role for role in raw_non_promoting_roles)
+        or len(set(raw_non_promoting_roles)) != len(raw_non_promoting_roles)
+    ):
+        errors.append("policy non_promoting_roles must be a unique list of nonempty role names")
+        non_promoting_roles: set[str] = set()
+    else:
+        non_promoting_roles = set(raw_non_promoting_roles)
+    unknown_role_scoped = sorted(role_scoped_write_roles - policy_roles)
+    if unknown_role_scoped:
+        errors.append(f"policy role_scoped_write_roles uses unknown roles {unknown_role_scoped}")
+    unknown_non_promoting = sorted(non_promoting_roles - policy_roles)
+    if unknown_non_promoting:
+        errors.append(f"policy non_promoting_roles uses unknown roles {unknown_non_promoting}")
     transition_keys = {
         f"{source}->{target}"
         for source, targets in policy.get("transitions", {}).items()
@@ -2937,6 +2963,16 @@ def validate_program(
         unknown = sorted(set(roles_for_transition) - policy_roles)
         if unknown:
             errors.append(f"policy transition {key} uses unknown roles {unknown}")
+    promoting_roles = {
+        role
+        for roles_for_transition in policy.get("transition_roles", {}).values()
+        for role in roles_for_transition
+    }
+    accidentally_promoting = sorted(non_promoting_roles & promoting_roles)
+    if accidentally_promoting:
+        errors.append(
+            f"policy non-promoting roles have lifecycle transition authority {accidentally_promoting}"
+        )
     unknown_evidence_keys = sorted(set(policy.get("transition_evidence", {})) - transition_keys)
     if unknown_evidence_keys:
         errors.append(f"policy evidence refers to unknown transitions {unknown_evidence_keys}")
@@ -3125,6 +3161,55 @@ def validate_program(
             a, b = roles.get(left), roles.get(right)
             if a and b and a == b:
                 errors.append(f"{label}: forbidden role collision {left}={right}={a}")
+        role_write_scope = packet.get("role_write_scope", {})
+        if not isinstance(role_write_scope, dict):
+            errors.append(f"{label}: role_write_scope must be an object")
+            role_write_scope = {}
+        for role, scoped_paths in role_write_scope.items():
+            if role not in roles:
+                errors.append(
+                    f"{label}: role_write_scope key {role!r} is not an assigned packet role"
+                )
+            if (
+                not isinstance(scoped_paths, list)
+                or not scoped_paths
+                or any(not isinstance(scope, str) or not scope for scope in scoped_paths)
+            ):
+                errors.append(
+                    f"{label}: role_write_scope[{role!r}] must be a nonempty list of concrete prefixes"
+                )
+                continue
+            for scope in scoped_paths:
+                try:
+                    concrete_scope = checked_scope(scope)
+                    if not packet_scope_allows(
+                        concrete_scope, packet.get("write_scope", [])
+                    ):
+                        errors.append(
+                            f"{label}: role_write_scope[{role!r}] path {concrete_scope!r} "
+                            "is outside the packet write_scope"
+                        )
+                except ProgramError as exc:
+                    errors.append(
+                        f"{label}: invalid role_write_scope[{role!r}] path: {exc}"
+                    )
+        for role in sorted(role_scoped_write_roles & set(roles)):
+            scoped_paths = role_write_scope.get(role)
+            if not isinstance(scoped_paths, list) or not scoped_paths:
+                errors.append(
+                    f"{label}: assigned role {role!r} requires a nonempty role_write_scope"
+                )
+            actor = roles.get(role)
+            actor_other_roles = sorted(
+                other_role
+                for other_role, other_actor in roles.items()
+                if other_role != role and actor and other_actor == actor
+            )
+            if actor_other_roles:
+                errors.append(
+                    f"{label}: role-scoped actor {actor!r} assigned to {role!r} "
+                    f"cannot also hold packet roles {actor_other_roles}"
+                )
         for scope in packet.get("write_scope", []):
             try:
                 checked_packet_pattern(scope)
@@ -3837,6 +3922,12 @@ def validate_session_record(session: Any, path: Path) -> dict[str, Any]:
         raise ProgramError(f"coordination bus corruption: {path} invalid mode/status")
     if not isinstance(session.get("write_scope"), list):
         raise ProgramError(f"coordination bus corruption: {path} write_scope is not a list")
+    if "role_scope_exact" in session and not isinstance(
+        session.get("role_scope_exact"), bool
+    ):
+        raise ProgramError(
+            f"coordination bus corruption: {path} role_scope_exact is not a boolean"
+        )
     try:
         parse_time(session["started_at"])
         parse_time(session["expires_at"])
@@ -3929,6 +4020,63 @@ def packet_scope_allows(requested: str, allowed_patterns: list[str]) -> bool:
     return False
 
 
+def packet_role_write_scopes(
+    packet: dict[str, Any], role: str, policy: dict[str, Any]
+) -> list[str] | None:
+    """Return a role's concrete packet-local write boundary, failing closed.
+
+    ``None`` means the role uses only the packet-wide boundary. Roles named by
+    policy as role-scoped must always have a nonempty packet-local boundary.
+    """
+    mapping = packet.get("role_write_scope", {})
+    if not isinstance(mapping, dict):
+        raise ProgramError("packet role_write_scope must be an object")
+    raw_scopes = mapping.get(role)
+    required = role in set(policy.get("role_scoped_write_roles", []))
+    if raw_scopes is None:
+        if required:
+            raise ProgramError(
+                f"assigned role {role!r} requires a nonempty role_write_scope"
+            )
+        return None
+    if (
+        not isinstance(raw_scopes, list)
+        or not raw_scopes
+        or any(not isinstance(scope, str) or not scope for scope in raw_scopes)
+        or len(set(raw_scopes)) != len(raw_scopes)
+    ):
+        raise ProgramError(
+            f"role_write_scope[{role!r}] must be a unique nonempty list of concrete prefixes"
+        )
+    return [checked_scope(scope) for scope in raw_scopes]
+
+
+def ensure_session_scope_still_authorized(
+    session: dict[str, Any], packet: dict[str, Any], policy: dict[str, Any]
+) -> None:
+    """Recheck a write lease against current packet and role boundaries."""
+    if session.get("mode") != "write":
+        return
+    packet_id = session.get("packet")
+    role = session.get("role")
+    if not isinstance(role, str) or not role:
+        raise ProgramError("write session has no valid role")
+    packet_scopes = packet.get("write_scope", [])
+    role_scopes = packet_role_write_scopes(packet, role, policy)
+    for raw_scope in session.get("write_scope", []):
+        scope = checked_scope(raw_scope)
+        if not packet_scope_allows(scope, packet_scopes):
+            raise ProgramError(
+                f"session write scope {scope!r} is no longer inside packet {packet_id} "
+                f"scope: {packet_scopes}"
+            )
+        if role_scopes is not None and scope not in role_scopes:
+            raise ProgramError(
+                f"session write scope {scope!r} is outside current role {role!r} "
+                f"scope for packet {packet_id}: {role_scopes}"
+            )
+
+
 def safe_name(value: str) -> str:
     cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "-", value).strip("-")
     if not cleaned:
@@ -3976,11 +4124,19 @@ def cmd_session_start(args: argparse.Namespace) -> int:
         raise ProgramError("write sessions require at least one explicit --path")
     scopes = [checked_scope(scope) for scope in (args.path or ["*"])]
     allowed_scopes = packet.get("write_scope", [])
+    role_allowed_scopes = packet_role_write_scopes(
+        packet, args.role, context["policy"]
+    )
     if args.mode == "write":
         for scope in scopes:
             if not packet_scope_allows(scope, allowed_scopes):
                 raise ProgramError(
                     f"write scope {scope!r} is outside packet {args.packet} scope: {allowed_scopes}"
+                )
+            if role_allowed_scopes is not None and scope not in role_allowed_scopes:
+                raise ProgramError(
+                    f"write scope {scope!r} is outside role {args.role!r} scope "
+                    f"for packet {args.packet}: {role_allowed_scopes}"
                 )
     home = coord_home()
     with bus_lock(home):
@@ -4012,6 +4168,7 @@ def cmd_session_start(args: argparse.Namespace) -> int:
             "role": args.role,
             "mode": args.mode,
             "write_scope": scopes if args.mode == "write" else [],
+            "role_scope_exact": role_allowed_scopes is not None,
             "branch": branch,
             "worktree": str(ROOT),
             "base_commit": run_git("rev-parse", "HEAD"),
@@ -4040,6 +4197,8 @@ def find_session(home: Path, session_id: str) -> tuple[Path, dict[str, Any]]:
 
 def session_covers(session: dict[str, Any], path_text: str) -> bool:
     path_scope = checked_scope(path_text)
+    if session.get("role_scope_exact") is True:
+        return path_scope in session.get("write_scope", [])
     return any(
         scope == "*" or path_scope == scope or path_scope.startswith(scope + "/")
         for scope in session.get("write_scope", [])
@@ -4173,6 +4332,9 @@ def authorize_session(
         raise ProgramError(
             f"session branch {session.get('branch')} does not match current branch {branch}"
         )
+    ensure_session_scope_still_authorized(
+        session, packet_record, read_json(POLICY_PATH)
+    )
     if require_write:
         ensure_session_changes_covered(session)
     for required in required_paths:

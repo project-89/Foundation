@@ -23,6 +23,7 @@
     "orchestrator": "michael",
     "scout": "codex-fluid-scout",
     "author": "codex-fluid-author",
+    "domain_architect": "codex-ns-domain",
     "referee": "fresh-fluid-referee",
     "builder": "codex-fluid-builder",
     "built_rig_referee": "fresh-fluid-built-referee",
@@ -34,6 +35,7 @@
     "Foundation/Rung0_Substrate/FluidPacket.lean",
     "Foundation.lean",
     "docs/FLUID_DYNAMICS_*",
+    "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
     "generated/program_graph.json",
     "generated/program_status.md",
     "generated/registry.yaml",
@@ -41,6 +43,11 @@
     "program/claims/PHY-NS-PACKET-DEPLETION.json",
     "program/packets/PHY-FLUID-MIGRATION.json"
   ],
+  "role_write_scope": {
+    "domain_architect": [
+      "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md"
+    ]
+  },
   "artifacts": [
     {
       "kind": "parent-mine",
