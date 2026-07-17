@@ -1830,7 +1830,25 @@
     },
     {
       "depends_on": [],
+      "id": "PHY-FINITE-PACKET-BILINEAR-EXPANSION",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
       "id": "PHY-NEGENTROPY-ACCOUNTING",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-FINITE-PACKET-BILINEAR-EXPANSION"
+      ],
+      "id": "PHY-NS-PACKET-DEPLETION",
       "lane": "physics",
       "lean_decls": [],
       "priority": "P0",
@@ -1871,7 +1889,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 142,
+  "event_count": 159,
   "packets": [
     {
       "claim_ids": [
@@ -2017,7 +2035,7 @@
       "lane": "living_mind",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "ready_to_fire",
+      "stage": "referee_blocked",
       "work_kind": "empirical"
     },
     {
@@ -2030,6 +2048,18 @@
       "priority": "P0",
       "stage": "building",
       "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "PHY-FINITE-PACKET-BILINEAR-EXPANSION",
+        "PHY-NS-PACKET-DEPLETION"
+      ],
+      "id": "PHY-FLUID-MIGRATION",
+      "lane": "physics",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "formal"
     },
     {
       "claim_ids": [

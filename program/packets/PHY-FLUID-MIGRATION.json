@@ -58,13 +58,13 @@
       "kind": "inventory",
       "repo": "foundation",
       "path": "docs/FLUID_DYNAMICS_MINE_INVENTORY_2026-07-17.md",
-      "status": "expected"
+      "status": "present"
     },
     {
       "kind": "claim-ledger",
       "repo": "foundation",
       "path": "docs/FLUID_DYNAMICS_CLAIM_LEDGER_2026-07-17.md",
-      "status": "expected"
+      "status": "present"
     },
     {
       "kind": "formal-carrier",
@@ -83,5 +83,5 @@
       "event_id": "20260717T180647Z-PHY-FLUID-MIGRATION-decision-873b2667020b"
     }
   ],
-  "next_action": "Claim the builder lease, land the provenance inventory and claim ledger before adding the minimal Lean carrier, and submit the exact committed candidate to fresh referee and adjudicator actors."
+  "next_action": "Checkpoint the provenance inventory and claim ledger, add only the finite packet-algebra Lean carrier, then submit the exact committed candidate to fresh referee and adjudicator actors. Any nontrivial PDE theorem waits for the durable domain handoff."
 }
