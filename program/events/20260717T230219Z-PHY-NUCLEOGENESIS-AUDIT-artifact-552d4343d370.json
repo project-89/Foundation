@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:02:19.750120Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "8bf376a2c88f2f9d6b3ce0b862cbd38eff5e4713",
+  "content_sha256": "552d4343d3705daeedcd6b364cfd02565b6b5ca8a72a56b3dc1daea3a994670f",
+  "id": "20260717T230219Z-PHY-NUCLEOGENESIS-AUDIT-artifact-552d4343d370",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 21772,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/gravity.rs",
+      "head_blob_oid": "a6081976e2cb44ef78aabd24322638b456e3ebb5",
+      "mine_relative_path": "lattice_engine/src/gravity.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "700a2fff011fff3286302bb3fc5de12568f96302298d770a936f7b6fe0cc6dba"
+    },
+    "transformation": "Separated assumed graph-Poisson implementation from an Einstein or physical gravity derivation; retained scale and tolerance failures."
+  },
+  "schema_version": 1
+}
