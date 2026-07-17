@@ -1,0 +1,31 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-17T23:00:22.124799Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "dd5fb67bba0115bf660e17d7b1227927c0b4719b",
+  "content_sha256": "5ac786e6fe0dfe938990efd8fb3305d017f52e442a4c30b049ddd10ba948ca85",
+  "id": "20260717T230022Z-FND-LEAN-MIND-BRIDGES-handoff-5ac786e6fe0d",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "From a clean receipted Rust candidate, implement the projected reciprocal K_fast transaction and typed settle exits; replace the misnamed full-graph Fiedler telemetry with the clamped free-Hessian operator before any deterministic-settle bridge claim."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260717T180139Z-codex-runtime-author-6a448df0",
+    "status": "complete",
+    "summary": "Delivered a receipted Lean-exported two-state finite-Gibbs reference: exact zero-nudge theorem instantiation, computable carrier-table exporter, tolerance-checked floating oracle with four analytic fixtures, complete estimator mutation matrix, true parameter-independent null, bounded streaming trace, projection rail controls, source/toolchain hashes, and CI wiring. No Rust conformance, continual-learning, language, living-mind, packet-stage, or architecture-rung closure is claimed.",
+    "validation": [
+      "PASS: lake build Foundation (8543 jobs).",
+      "PASS: GenViews (190 nodes; proven basis allowlisted, no sorry, rung-clean).",
+      "PASS: finite_gibbs_ep_cert.py (FINITE-GIBBS-REFERENCE-PASS).",
+      "PASS: foundationctl check --strict (26 claims, 9 packets, 162 pre-handoff events, 18 organs, 190 Lean nodes).",
+      "EXPECTED BASELINE FAIL: ci/check.sh reaches and passes the new gate, then render --check rejects stale generated/program_status.md and generated/program_graph.json.",
+      "EXPECTED BASELINE FAIL: focused test_committed_program_is_strictly_valid hard-codes 186 nodes versus registry 190; it already failed at the pre-slice 187."
+    ]
+  },
+  "schema_version": 1
+}
