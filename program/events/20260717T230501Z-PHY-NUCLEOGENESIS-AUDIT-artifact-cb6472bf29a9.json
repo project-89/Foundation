@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:05:01.440469Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "f13981b24b379e37b94614bbc73a6f5a1d729609",
+  "content_sha256": "cb6472bf29a9c72723c52f67c2146dfbae7fc9b0fe9a2b379c744d95b29b0cd7",
+  "id": "20260717T230501Z-PHY-NUCLEOGENESIS-AUDIT-artifact-cb6472bf29a9",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 56158,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/papers/current/lattice_theory/furry_theorem_trilinear_obstruction.md",
+      "head_blob_oid": "86a99d09e9a77ff7b691c923fe6d477d39059ffd",
+      "mine_relative_path": "papers/current/lattice_theory/furry_theorem_trilinear_obstruction.md",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "0d211ab44b05546cda67c9783b74e59e352f4c1a0d5fb6d1f591ccb1d57fd91f"
+    },
+    "transformation": "Preserved the C-even neutral cosine excitation and all-orders zero trilinear obstruction; recorded Wilson charge as an added axiom."
+  },
+  "schema_version": 1
+}
