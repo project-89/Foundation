@@ -1,0 +1,26 @@
+{
+  "actor": "codex-ear-mouth-author",
+  "at": "2026-07-17T23:58:15.240557Z",
+  "branch": "codex/semantic-v15-r3-author",
+  "commit": "8dd2067dbec6e24d87973e925fcf25828912de52",
+  "content_sha256": "f34e16907a48d39f64e62cc8619a38408c617fa477b805577aa38cc20894e44b",
+  "id": "20260717T235815Z-LM-SEMANTIC-EAR-MOUTH-handoff-f34e16907a48",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start a fresh author lease covering all eight composed R3 freeze-candidate paths plus the packet; receipt them together against exact candidate 8dd2067, register the cohort, strict-check, and hand off to a fresh formal prereg referee."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260717T225652Z-codex-ear-mouth-author-f979ac93",
+    "status": "paused",
+    "summary": "Committed the R3 repository-common ref-CAS addendum and canonical fixtures at 8dd2067 after Git 2.44 race/crash probes and two independent author-side audits found no remaining FATAL or MINOR issue. The initial lease omitted the six unchanged inherited cohort paths, so no artifact receipt was created; pausing cleanly to reopen an exact eight-path author lease. No science or production authority exists.",
+    "validation": [
+      "R3 amendment 27845 bytes sha256 a9d8ecb5215ab6c00418f3766013dc47b4be83a6387c27fc0972310592c02895; fixture 7994 bytes sha256 c8d4fee062380b0134f6d26547ec36f2f71ebdc2ff7ab4bbe3ec38d21a4329c3; author pre-review clean; foundationctl check --strict PASS before receipt attempt."
+    ]
+  },
+  "schema_version": 1
+}
