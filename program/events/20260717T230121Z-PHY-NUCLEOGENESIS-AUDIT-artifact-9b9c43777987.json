@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:01:21.934162Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "7af5ef64a8ce093f59629d43ca5e414504ee4c00",
+  "content_sha256": "9b9c43777987f6a3b5483e24ba25680d7b78cae58d4f34f768b682940d19f580",
+  "id": "20260717T230121Z-PHY-NUCLEOGENESIS-AUDIT-artifact-9b9c43777987",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 23635,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/frame.rs",
+      "head_blob_oid": "7179dc17be53e4fbe974747e3d0d7b436b4c85f5",
+      "mine_relative_path": "lattice_engine/src/frame.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c"
+    },
+    "transformation": "Recorded 3x3 SO(3) storage and re-tiered SU(2) lift, center, spin, and statistics bridges as open."
+  },
+  "schema_version": 1
+}
