@@ -1,0 +1,22 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:13:48.754743Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "d5de67f6d7f79e9364bf19c5f6a7abe43ca051ee",
+  "content_sha256": "51a359ba458099ff446e03102f4970d3cab21c28b74be2be62551c5df1fbbe7d",
+  "id": "20260717T231348Z-PHY-NUCLEOGENESIS-AUDIT-artifact-51a359ba4580",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 97610,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "command": "read-only jq byte audit: stored SKYRMION_DISSIPATED at sweep 600",
+    "kind": "retrospective-result-json",
+    "path": "parent:out/gauge_skyrmion_G2_L12_bg2.0_s42.json",
+    "repo": "external",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "90438634f2c1cddcd1a947d0cd6dbff4b074f62269bd4ce1f7d6b32963eb30c1"
+  },
+  "schema_version": 1
+}
