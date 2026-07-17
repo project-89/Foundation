@@ -1,0 +1,22 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-17T22:51:29.938589Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "ea4abaab3007750744975057c2f39f67ba2b07ee",
+  "content_sha256": "985360d08a90f3acae7199ce94892c5748deff7b5b8971fd7b3b6459d07803e2",
+  "id": "20260717T225129Z-FND-LEAN-MIND-BRIDGES-artifact-985360d08a90",
+  "kind": "artifact",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "bytes": 1130,
+    "claim": "LM-EP-LOCAL-LEARNING",
+    "command": "lake env lean --run certs/finite_gibbs_ep/EmitFiniteGibbsSpec.lean",
+    "kind": "lean-spec-exporter",
+    "path": "certs/finite_gibbs_ep/EmitFiniteGibbsSpec.lean",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T180139Z-codex-runtime-author-6a448df0",
+    "sha256": "11e621cfd76b24ca6be17699d0d5666af44719c7e775d2cf32b00bf15c769864"
+  },
+  "schema_version": 1
+}
