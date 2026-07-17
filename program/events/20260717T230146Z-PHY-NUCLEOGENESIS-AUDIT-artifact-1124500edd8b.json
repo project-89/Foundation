@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:01:46.457881Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "6b200e92f09ded7a4940392074728f8990968b64",
+  "content_sha256": "1124500edd8b93bd27e6cf5bbe81098c861e2bf9f47c8e5b15f372e12832faf0",
+  "id": "20260717T230146Z-PHY-NUCLEOGENESIS-AUDIT-artifact-1124500edd8b",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 18914,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/gauge_clr.rs",
+      "head_blob_oid": "8825fa36067c8146f2b2eec1bdbd7194c8014d8b",
+      "mine_relative_path": "lattice_engine/src/gauge_clr.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "1cc8d7176da86e6c7286aa28e29eb502bca7fe467e44a4ba80586ea5698679bf"
+    },
+    "transformation": "Audited spectral routine and budget proxy; recorded largest-mode power iteration versus the claimed Fiedler mode."
+  },
+  "schema_version": 1
+}
