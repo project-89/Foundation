@@ -1,20 +1,22 @@
 {
   "$schema": "../schema/claim.schema.json",
   "id": "PHY-NS-PACKET-DEPLETION",
-  "title": "Helical-packet depletion for Navier–Stokes stretching",
+  "title": "Uniform helical-packet depletion of Navier–Stokes stretching",
   "lane": "physics",
-  "statement": "A finite helical-packet decomposition reconstructs the vortex-stretching bilinear form exactly; extending that algebra to a global 3D incompressible Navier–Stokes regularity result requires a separately proved, solution-uniform depletion estimate on the dangerous positive packet blocks.",
-  "scope": "The Foundation rung covers only finite bilinear packet algebra and conditional enstrophy-budget arithmetic. It does not establish existence, uniqueness, smoothness, packet completeness in an infinite Fourier expansion, a universal depletion inequality, or Navier–Stokes global regularity.",
+  "statement": "The open target is a solution-uniform estimate on the dangerous positive helical-packet stretching blocks strong enough to be absorbed in the enstrophy budget for every admissible smooth three-dimensional incompressible Navier–Stokes trajectory.",
+  "scope": "This is a frontier claim only. The Foundation packet does not establish existence, uniqueness, smoothness, packet completeness in an infinite Fourier expansion, a universal depletion inequality, or Navier–Stokes global regularity.",
   "status": "frontier",
   "priority": "P0",
-  "object_identity": "The proved object is a finite family of vectors paired by a real bilinear stretching form. The frontier object is the time-dependent strain/vorticity pairing of a smooth divergence-free solution on the three-torus, with analytic convergence and uniform estimates that are not encoded by the finite algebra.",
+  "object_identity": "The object is the time-dependent strain/vorticity pairing of a smooth divergence-free solution on the three-torus, including the analytic packet decomposition and solution-uniform estimates. It is not the finite bilinear bookkeeping theorem in PHY-FINITE-PACKET-BILINEAR-EXPANSION.",
   "assumptions": [
-    "The formal carrier uses a finite packet index and a real bilinear form",
-    "Block symmetry is conditional on symmetry of the stretching form",
-    "Any PDE use must separately prove the analytic packet decomposition, enstrophy identity, and a uniform depletion estimate",
-    "Numerical Reynolds-number trends are observations, not premises of the Lean theorem"
+    "A smooth divergence-free Navier–Stokes trajectory on the three-torus exists on the interval under discussion",
+    "The helical packet decomposition and all infinite sum/integral interchanges are analytically justified",
+    "The proposed positive-block estimate is uniform over admissible solutions and initial data",
+    "Numerical Reynolds-number trends are observations, not proof premises"
   ],
-  "depends_on": [],
+  "depends_on": [
+    "PHY-FINITE-PACKET-BILINEAR-EXPANSION"
+  ],
   "formalization": {
     "lean_decls": [],
     "certs": [],
@@ -40,6 +42,6 @@
       "path": "experiments/physics/navier_stokes/JOURNAL.md"
     }
   ],
-  "strongest_falsifier": "The algebraic carrier is falsified by any finite packet family for which direct bilinear evaluation disagrees with the double block sum. The scientific depletion bridge is falsified if a preregistered event- or state-matched multi-initial-condition study finds that dangerous positive packet blocks do not admit the proposed uniform absorption bound, or if an analytic counterexample violates it.",
-  "next_obligation": "Inventory and re-tier the complete parent fluid mine, prove only the finite packet reconstruction/symmetry and conditional budget arithmetic, then preregister an event-conditioned depletion test with fixed negative controls before any numerical promotion."
+  "strongest_falsifier": "The depletion bridge is falsified if an admissible smooth solution violates the proposed uniform absorption bound. A preregistered event- or state-matched multi-initial-condition study in which dangerous positive packet blocks fail the bound is a strong numerical negative control but is not itself an analytic proof.",
+  "next_obligation": "After the finite algebra is machine-checked, obtain the independent domain handoff, state an analytic packet-completeness theorem and a solution-uniform absorption inequality, and preregister event-conditioned depletion tests with fixed negative controls before any numerical promotion."
 }

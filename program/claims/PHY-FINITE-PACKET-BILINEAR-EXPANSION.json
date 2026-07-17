@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-FINITE-PACKET-BILINEAR-EXPANSION",
+  "title": "Finite symmetric packet bilinear expansion",
+  "lane": "physics",
+  "statement": "For a finite family in a real module, a symmetric bilinear form has symmetric packet blocks, and its value on the packet sum equals the double sum of all packet blocks.",
+  "scope": "Finite algebra only. This claim does not construct helical projectors, prove an infinite packet decomposition, interchange sums with integrals, establish a fluid strain representation, prove depletion, or imply Navier–Stokes existence or regularity.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "The physical interpretation is the frozen-snapshot strain form B_u(x,y)=integral x dot S(u)y with the total velocity u and strain S(u) held fixed while the two vorticity slots are expanded. The full map omega maps to integral omega dot S(u(omega))omega is cubic, not the bilinear object formalized here.",
+  "assumptions": [
+    "The packet index type is finite",
+    "The carrier is an additive commutative real module",
+    "The packet pairing is bilinear",
+    "Block symmetry additionally assumes that the bilinear form is symmetric"
+  ],
+  "depends_on": [],
+  "formalization": {
+    "lean_decls": [],
+    "certs": [],
+    "instrument_regressions": []
+  },
+  "evidence": [
+    {
+      "kind": "parent-program-note",
+      "repo": "parent",
+      "availability": "optional",
+      "path": "papers/current/physics/ns_global_helical_packet_program.md"
+    }
+  ],
+  "strongest_falsifier": "A finite family and symmetric bilinear form for which either a block is not symmetric or direct evaluation on the packet total differs from the double block sum would falsify the statement; the Lean kernel check is the intended exhaustive symbolic gate.",
+  "next_obligation": "Land and machine-check the finite expansion theorem, register its declaration, and keep the separate analytic completeness and depletion obligations on the frontier claim."
+}
