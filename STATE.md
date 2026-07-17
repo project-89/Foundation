@@ -151,6 +151,29 @@ the C9 continuation applies to every cell. This reopens the vehicle-family quest
 multi-ring (not single-ring) candidate; it is a development signal, not a frozen token, and
 needs the same fresh-context review + integrated v3 prereg path before any feasibility claim.
 
+New packet `LM-N2-DYNK-MULTISTABILITY` (development probe, NOT a frozen verdict) then tested
+whether the single-ring ceiling is a STATIC-K crutch: does an adaptive/content-gated medium
+coupling rescue single-ring multistability where a static uniform K_int could not?
+(`experiments/n2_strict_minima/dynk_multistability.py`, reusing `continue_c9.py`/
+`substrate_search.py` read-only; prereg `docs/DYNK_MULTISTABILITY_PREREG_2026-07-17.md`; readout
+`docs/DYNK_MULTISTABILITY_2026-07-17.md`). Instrument change disclosed up front: the free-Hessian
+`eigvalsh` strict-min certificate does not apply once K is dynamical, so stability is certified by
+perturb-and-return (3 independent small kicks, re-relaxed, checked for return) instead — a weaker,
+numerical Lyapunov proxy, not an eigenvalue proof. Two bounded K-rules x 2 etas x 2 K_int = 8
+single-ring cells, 8 seeds each (4 Lean-proven winding branches + 4 random). **Prediction NOT
+SUPPORTED:** best single-ring cell (content-gated rule, `K_int=0.3`) reaches **3** certified
+perturb-stable distinct basins (6/8 seeds), short of the pre-registered >=4 bar. A naive Hebbian
+K-rule is strictly WORSE than the static baseline — it fully homogenizes the ring (0/8 seeds
+decoder-clean at any eta/K_int: runaway alignment amplifies the same global-sync collapse that
+kills static-K multistability, only faster). The content-gated rule is directionally better than
+naive Hebbian and roughly matches/modestly beats the noisy static ceiling, but does not close the
+gap to 4. A cheap two-ring check under the best single-ring (gated) combo gave the SAME 3 basins,
+not the 7-8 the static-K product-topology sweep found — but this check used only 8 seeds vs.
+`substrate_search.py`'s up to 50, so it is disclosed as under-sampled/directional, not a ceiling.
+**Net: the static-K "crutch" framing survives, qualified** — adaptive/gated K helps some but does
+not rescue single-ring multistability to the success bar with either concrete rule tried; multi-ring
+topology remains the only mechanism in this substrate family that has robustly cleared >=4.
+
 ## Evidence scoreboard
 
 - Clean positive: joint binding survives the matched random-medium reservoir.
@@ -178,6 +201,11 @@ needs the same fresh-context review + integrated v3 prereg path before any feasi
   number, symmetry-breaking anchor, product topology); single-ring axes reconfirm <=2-4 noisy ceiling,
   product topology (2-3 independent rings on one substrate) clears >=4 robustly at 2 couplings
   (7-8 basins). Development signal only; needs fresh-context referee before any feasibility claim.
+- `LM-N2-DYNK-MULTISTABILITY` (`proposed`): adaptive-K single-ring rescue probe; prediction NOT
+  supported (best single-ring cell = 3 basins, content-gated rule, short of >=4; naive Hebbian rule
+  strictly worse than static, full homogenization; cheap under-sampled two-ring check gave 3, not
+  the static sweep's 7-8). Instrument change (perturb-and-return, not eigvalsh) disclosed. Needs
+  fresh-context referee before any feasibility claim.
 - `LM-ARCH-V3` (`scout`): declaration only; first rung needs a non-synthesis prereg.
 - `OPS-CONTROL-PLANE` (`building`): core commit `45d5ac6` has a scoped release PASS;
   current integrated bytes still need exact full CI, a verified built-candidate receipt,
