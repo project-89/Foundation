@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-17T18:20:59.398158Z",
+  "branch": "codex/n2-steering-campaign-audit",
+  "commit": "b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431",
+  "content_sha256": "899776f4a7cd7f3a319869e11e30dcff69183231fc19f547d06a453c538cfd00",
+  "id": "20260717T182059Z-LM-N2-C9-THEORY-handoff-899776f4a7cd",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-THEORY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integration must ancestry-merge codex/n2-barrier-referee and this handoff branch, never cherry-pick post-anchor events; regenerate program views; run strict check, render check, checker fixtures, targeted Lean plus axiom audit, and full CI; keep C9 at scout. No production packet is lawful until a fresh prereg and referee close the 64-product completeness or lawful quotient rule and concrete positive ball-enclosure witnesses on the same full-energy roots."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260717T180032Z-codex-sol-d509a894",
+    "status": "complete",
+    "summary": "Authoritative N2 campaign reconstruction complete. LM-N2-V24 is already terminal void with VEHICLE-INFEASIBLE-MULTISTABILITY and exact registered result SHA 8a6d82d8a7865c5b59c6c4b584bd8db852f26ad628fb433fb2d435d987626b4e; no token was re-landed. LM-N2-V3-CYCLE is terminal retired after FATAL event 20260711T080830Z-LM-N2-V3-CYCLE-referee-0a70227f8606; §13 never froze and seeds 910-912 were not run. LM-N2-C9-THEORY remains scout/frontier; CycleBarrier SHA 860e794d476312adaf56a773dfcb773a73828905fdf117db72be7b685206caf5 is present only. A narrow conditional-theorem PASS exists off HEAD on codex/n2-barrier-referee tip f0718f18a9aad15b1d926709da0e04bd827c0f12, report SHA 567ccbfd60b0e3626dd57286db7201bf244651cd8e8292ef8e74e8dee93a4627, event 20260716T025051Z-LM-N2-C9-THEORY-referee-b3ce144d1e96; it authorizes no root, enclosure witness, continuation, census, sweep, feasibility, or steering. Generated program_status.md and program_graph.json are stale at this base. No scientific artifact or packet stage changed.",
+    "validation": [
+      "PASS: foundationctl check --strict = 26 claims, 9 packets, 158 events, 18 organs, 187 Lean nodes; strict-minimum checker = 6/6; targeted CycleWinding/CycleBarrier Lean build; four-declaration axiom audit = propext, Classical.choice, Quot.sound only; exact SHA audit. KNOWN FAIL: foundationctl render --check reports stale generated/program_status.md and generated/program_graph.json."
+    ]
+  },
+  "schema_version": 1
+}
