@@ -1,0 +1,28 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-17T18:00:05.540075Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431",
+  "content_sha256": "d0a9473972bfa05ca46e3dc50f1a08fcf0d39968bc5b8037c291865247e8f51d",
+  "id": "20260717T180005Z-FND-LEAN-MIND-BRIDGES-handoff-d0a9473972bf",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/FND-LEAN-MIND-BRIDGES.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Restart the assigned author role on the broadened scope and build the exact finite-Gibbs reference slice; preserve all architecture rungs as open."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260717T175332Z-codex-runtime-author-03b8b926",
+    "status": "complete",
+    "summary": "Expanded the FND-LEAN-MIND-BRIDGES committed write scope to admit one standalone finite-Gibbs EP certificate and its CI invocation. No claim, packet stage, runtime, architecture rung, or scientific status changed.",
+    "validation": [
+      "./foundationctl check --strict: PASS (26 claims, 9 packets, 158 events before this handoff, 18 organs, 187 Lean nodes); git diff --check: PASS"
+    ]
+  },
+  "schema_version": 1
+}
