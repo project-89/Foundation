@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T22:59:13.284329Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "c599b965fd16dcff819d0dd48aed633215ac014b",
+  "content_sha256": "a2547dfeac04838e85df43a073bcb54bccc6d288f563c98dc496ab4d6e1cfef1",
+  "id": "20260717T225913Z-PHY-NUCLEOGENESIS-AUDIT-artifact-a2547dfeac04",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 288626,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/research_registry/theorem_registry.yaml",
+      "head_blob_oid": "2f787f3fd66cb66110ec7a5855b31a496b46a498",
+      "mine_relative_path": "research_registry/theorem_registry.yaml",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "0faaa1b6b214af9f4fc10fdfa96711846615de59a9a724dd7bed80f0eedb65d7"
+    },
+    "transformation": "Compared registry statuses and dependencies to actual bytes; preserved falsified and open predecessors."
+  },
+  "schema_version": 1
+}
