@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:10:10.399681Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "8a1013aa0fddc17f5fc2612147b08c2b560e4a06",
+  "content_sha256": "5d2465a667d44abfe814eb40b95ba94f6bc527a2f06d9dcc61b6779ec19a976d",
+  "id": "20260717T231010Z-PHY-NUCLEOGENESIS-AUDIT-artifact-5d2465a667d4",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 19843,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_AUDIT_REPORT_2026-07-17.md",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "ba15372eea15b520c717d1953c26709cc203f9dd9a5dbcd00d5e72fddfc00bb0",
+    "source": {
+      "bytes": 6334,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/journal/theory/2026-03-04-lt195-gauge-confinement-skyrmion-stabilization.md",
+      "head_blob_oid": "a516ad0c307ade24e685aa099ece0e20e9a9f989",
+      "mine_relative_path": "journal/theory/2026-03-04-lt195-gauge-confinement-skyrmion-stabilization.md",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "48d26ce1f0c9ff3ab09246d01d64edd8a82657629ca5a94297ae7534946f0d46"
+    },
+    "transformation": "Preserved the G2 reinterpretation while keeping the stored SKYRMION_DISSIPATED verdict and proxy-only meaning visible."
+  },
+  "schema_version": 1
+}
