@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:06:08.311575Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "b2835d38602182b7186bd09c2af5437c0ee53ca6",
+  "content_sha256": "25469024b6c83a54d9c5c7d764158d0aec2c5cce1bfbe6a17b60ca83b95932d2",
+  "id": "20260717T230608Z-PHY-NUCLEOGENESIS-AUDIT-artifact-25469024b6c8",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 9253,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/papers/publication/mass_spectrum_diamond/scripts/mass_spectrum_verification.py",
+      "head_blob_oid": "9da5d33772a004aa7d71833a52ce6837bbdcf3fb",
+      "mine_relative_path": "papers/publication/mass_spectrum_diamond/scripts/mass_spectrum_verification.py",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "7c10c96b98e9531ad71999c27882329229b6b370cb29d336210595dbd20095ed"
+    },
+    "transformation": "Recorded target-present proton formula selection and kept effective-Casimir and energy-addition bridges open."
+  },
+  "schema_version": 1
+}
