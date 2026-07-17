@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:10:38.824664Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "50660d8e43b1a6e62b48ceae70cb00e29fb42aaf",
+  "content_sha256": "7bf10ec1ee2b0eac1ade4aca8f69e753d15417aae3b9fc3176097b8e9caf42e6",
+  "id": "20260717T231038Z-PHY-NUCLEOGENESIS-AUDIT-artifact-7bf10ec1ee2b",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 65147,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/experiments/lattice_theory/scripts/gauge_skyrmion.py",
+      "head_blob_oid": "dde35685cd600515868d1c2dde746273cabb8866",
+      "mine_relative_path": "experiments/lattice_theory/scripts/gauge_skyrmion.py",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "d232949f124151c4d5d77ae2c8929b2ad3f7cfab831af8f3eaab306b05a680ff"
+    },
+    "transformation": "Verified coherence-deficit M, mean-plaquette proxy, and zero Polyakov placeholder; kept topology and confinement bridges open."
+  },
+  "schema_version": 1
+}
