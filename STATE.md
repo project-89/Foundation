@@ -131,6 +131,26 @@ interval-certified. Per memo step 5 the vehicle-family question returns to Micha
 (C4-or-C5 does not auto-activate); a frozen `VEHICLE-INFEASIBLE-MULTISTABILITY(v3)`
 token still needs the integrated v3 prereg with separately assigned fresh roles.
 
+New packet `LM-N2-SUBSTRATE-SEARCH` (development, NOT a frozen verdict) then swept the
+substrate config space systematically instead of hand-picking one more candidate vehicle
+(`experiments/n2_strict_minima/substrate_search.py`, reusing `continue_c9.py`'s exact
+certifier; prereg `docs/SUBSTRATE_MULTISTABILITY_SEARCH_PREREG_2026-07-17.md`; readout
+`docs/SUBSTRATE_MULTISTABILITY_SEARCH_2026-07-17.md`). 30 cells across five axes
+(K_int fine/weak sweep, ring size, winding number, explicit symmetry-breaking anchor field,
+independent-ring product topology). **Single-ring axes reconfirm the C9 continuation's own
+`<=2` ceiling** (finer K_int resolution surfaces a noisy, non-monotonic 0-4 spread with no
+robust >=4 window; the apparent K=0.02/K=0.1 spikes are most plausibly a decode-margin
+threshold artifact of the near-decoupled limit, not a genuine medium-supported window; ring
+size, winding number, and anchor strength each top out at 3, non-robust). **Topology, not
+tuning, moves the needle:** placing two independent anchored C9(w=2) rings on one shared
+torus clears the >=4 bar robustly at two different couplings — 7 certified distinct basins
+at `K_int=0.3` (3/4 seed-combos robust across reinit reps), 8 at `K_int=0.9` (7/9 robust); a
+3-ring product gives 13 but is sparsely sampled (only 1 robustness-checked combo) and is
+reported as directional only. Same disclosed float-`eigvalsh`/negative-Gershgorin ceiling as
+the C9 continuation applies to every cell. This reopens the vehicle-family question toward a
+multi-ring (not single-ring) candidate; it is a development signal, not a frozen token, and
+needs the same fresh-context review + integrated v3 prereg path before any feasibility claim.
+
 ## Evidence scoreboard
 
 - Clean positive: joint binding survives the matched random-medium reservoir.
@@ -154,6 +174,10 @@ token still needs the integrated v3 prereg with separately assigned fresh roles.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;
   vehicle-family decision returns to Michael. No frozen token emitted.
+- `LM-N2-SUBSTRATE-SEARCH` (`proposed`): systematic config-space sweep (K_int, ring size, winding
+  number, symmetry-breaking anchor, product topology); single-ring axes reconfirm <=2-4 noisy ceiling,
+  product topology (2-3 independent rings on one substrate) clears >=4 robustly at 2 couplings
+  (7-8 basins). Development signal only; needs fresh-context referee before any feasibility claim.
 - `LM-ARCH-V3` (`scout`): declaration only; first rung needs a non-synthesis prereg.
 - `OPS-CONTROL-PLANE` (`building`): core commit `45d5ac6` has a scoped release PASS;
   current integrated bytes still need exact full CI, a verified built-candidate receipt,
