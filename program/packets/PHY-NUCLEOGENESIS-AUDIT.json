@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "PHY-NUCLEOGENESIS-AUDIT",
+  "title": "Nucleogenesis and fundamental-physics provenance audit",
+  "lane": "physics",
+  "claim_ids": [
+    "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"
+  ],
+  "stage": "scout",
+  "priority": "P0",
+  "work_kind": "synthesis",
+  "objective": "Audit the exact parent nucleogenesis and fundamental-physics source/result bytes, build an honest machine-addressable dependency graph from the two declared primitives, preserve failures and open bridges, and rank one smallest finite-lattice vertical slice for later formalization without launching a new verdict run.",
+  "success_criteria": [
+    "Parent repository commit, worktree dirt, tracked blob identities and relevant worktree SHA-256 values are recorded for every inventoried source and artifact",
+    "Every dependency edge is separately classified as kernel-proved, imported external mathematics, algebraic-unformalized, Rust implementation, numeric or empirical support, fit or calibration, input or assumption, open, falsified or retired, or analogy or speculation",
+    "The ledger distinguishes topology from particle identity, stable charge from proton identity, phase vortex from electron identity, and co-location from bound-state spectroscopy",
+    "The audit enumerates the full clean-lattice vehicle and keeps fermionic statistics, Lorentz and Dirac structure, gauge representation, charge, spin, locality, unitarity, continuum limit, dimensions and renormalization as explicit bridge obligations",
+    "Electroweak mixing and W/Z masses remain open; K-field massive or trapped responses and every negative generation route remain visible",
+    "The Rust reproducibility manifest records exact commands, code/config/seeds, outputs and retrospective status without claiming rerun or preregistered replication",
+    "A ranked proof-and-experiment ladder selects one information-gain-maximizing finite-lattice slice with a future Lean theorem, Rust-to-reference conformance, deterministic certificate, planted positive and strongest null",
+    "A fresh adversarial referee identifies at least one fatal or material overclaim risk; a review that finds nothing is recorded as failed review"
+  ],
+  "prerequisites": [],
+  "roles": {
+    "orchestrator": "michael",
+    "scout": "codex-phy-audit-scout",
+    "author": "codex-phy-audit-author",
+    "referee": "codex-phy-audit-referee",
+    "builder": "codex-phy-slice-builder",
+    "built_rig_referee": "codex-phy-slice-built-referee",
+    "executor": "foundation-ci",
+    "adjudicator": "fresh-phy-slice-adjudicator",
+    "integrator": "codex-phy-audit-integrator"
+  },
+  "write_scope": [
+    "docs/PHY_NUCLEOGENESIS_*",
+    "docs/referee_transcripts/PHY_NUCLEOGENESIS_*",
+    "program/claims/PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN.json",
+    "program/packets/PHY-NUCLEOGENESIS-AUDIT.json"
+  ],
+  "artifacts": [
+    {
+      "kind": "parent-synthesis-claim",
+      "repo": "parent",
+      "path": "papers/current/lattice_theory/grand_synthesis_physics_engine.md",
+      "status": "expected"
+    },
+    {
+      "kind": "source-artifact-inventory",
+      "repo": "foundation",
+      "path": "docs/PHY_NUCLEOGENESIS_AUDIT_INVENTORY_2026-07-17.md",
+      "status": "expected"
+    },
+    {
+      "kind": "dependency-graph",
+      "repo": "foundation",
+      "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+      "status": "expected"
+    },
+    {
+      "kind": "audit-report",
+      "repo": "foundation",
+      "path": "docs/PHY_NUCLEOGENESIS_AUDIT_REPORT_2026-07-17.md",
+      "status": "expected"
+    },
+    {
+      "kind": "rust-reproducibility-manifest",
+      "repo": "foundation",
+      "path": "docs/PHY_NUCLEOGENESIS_REPRO_MANIFEST_2026-07-17.json",
+      "status": "expected"
+    },
+    {
+      "kind": "adversarial-referee",
+      "repo": "foundation",
+      "path": "docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_REFEREE_2026-07-17.md",
+      "status": "expected"
+    }
+  ],
+  "history": [
+    {
+      "stage": "scout",
+      "at": "2026-07-17T18:43:06.654332Z",
+      "actor": "codex-phy-audit-author",
+      "reason": "A separate user-delegated physics mine requires a provenance-first, non-verdict scout packet before any Foundation audit author can claim a lawful path lease.",
+      "initial": true,
+      "event_id": "20260717T184306-PHY-NUCLEOGENESIS-AUDIT-decision-997f7549da18"
+    }
+  ],
+  "next_action": "Commit the bootstrap, claim the author lease, receipt the exact parent sources and retrospective outputs, then submit the completed audit bytes to a fresh adversarial referee before choosing any formal or experimental successor packet."
+}

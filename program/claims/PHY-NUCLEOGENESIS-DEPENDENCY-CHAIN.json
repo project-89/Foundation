@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+  "title": "Audited dependency chain from lattice primitives to claimed nucleogenesis",
+  "lane": "physics",
+  "statement": "The parent corpus contains an executable and documentary dependency chain from oscillator/coupling primitives through lattice, particle, force, atomic and nucleogenesis claims, but Foundation has not established that the complete chain or its physical-identity bridges close.",
+  "scope": "A provenance-preserving audit of the exact parent source and result bytes pinned by PHY-NUCLEOGENESIS-AUDIT. This claim describes the existence and present epistemic state of the dependency chain; it is not a claim that nature instantiates the model, that a Standard Model is derived, or that matter was created from a vacuum.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "The finite-lattice Rust models, papers, dated journals, registry entries and saved artifacts named by the audit at a recorded parent commit/worktree state, distinguished from physical photons, electrons, protons, nuclei, force sectors and cosmological vacuum.",
+  "assumptions": [
+    "The declared primitives are an oscillator carrying phase and amplitude, and a coupling; every additional lattice, dimensional, stochastic, boundary, seed, update-law, energy and information input must be enumerated rather than hidden under the phrase clean lattice.",
+    "A topological observable, stable localized excitation or co-location statistic does not by itself identify a physical particle or bound state.",
+    "Lean theorems certify only their abstract hypotheses, Rust execution certifies only implementation behavior, and retrospective numeric agreement is neither a proof of a law nor a preregistered replication.",
+    "Established external mathematics and measured physical constants remain imports until a bridge from the declared model is separately proved or tested."
+  ],
+  "depends_on": [],
+  "formalization": {
+    "lean_decls": [],
+    "certs": [],
+    "instrument_regressions": []
+  },
+  "evidence": [
+    {
+      "kind": "parent-synthesis-claim",
+      "path": "papers/current/lattice_theory/grand_synthesis_physics_engine.md",
+      "repo": "parent",
+      "availability": "required"
+    },
+    {
+      "kind": "parent-genesis-implementation",
+      "path": "lattice_engine/src/bin/genesis.rs",
+      "repo": "parent",
+      "availability": "required"
+    },
+    {
+      "kind": "parent-theorem-registry-claim",
+      "path": "research_registry/theorem_registry.yaml",
+      "repo": "parent",
+      "availability": "required"
+    },
+    {
+      "kind": "foundation-audit-ledger",
+      "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+      "repo": "foundation",
+      "availability": "optional"
+    }
+  ],
+  "strongest_falsifier": "A source-complete audit shows that one or more named bridge premises are false or retired, or that no discriminating observable separates the modeled excitation/bound-state statistic from an adversarial alternative. Conversely, promotion requires a complete dependency chain with explicit vehicles and nulls, not another point agreement.",
+  "next_obligation": "Inventory and classify every edge used by the named Rust and paper artifacts, preserve contradictory and failed predecessors, receipt the exact parent bytes, and select one finite-lattice invariant with a Lean theorem, standalone reference conformance, deterministic certificate, planted positive and strongest null."
+}
