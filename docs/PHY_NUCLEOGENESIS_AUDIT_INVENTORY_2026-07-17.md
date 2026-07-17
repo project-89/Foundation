@@ -18,11 +18,13 @@ Parent subtree: `06_intelligence/coherence_lattice`
 
 Opening parent HEAD: `b41a079ba6849da2eb0bce1cb7d9d52c0fb0ccd7`
 
-Closing audit snapshot at 2026-07-17T22:38:21Z: HEAD `a8989bd9e653260fbf23448616064e6731c01225`, tree `a4b1120ed1230ebf3362d277bd836b37797f6b0a`, branch `main`
+Intermediate audit snapshot at 2026-07-17T22:38:21Z: HEAD `a8989bd9e653260fbf23448616064e6731c01225`, tree `a4b1120ed1230ebf3362d277bd836b37797f6b0a`, branch `main`
 
-Parent movement during audit: yes; HEAD advanced by one commit while the audit was open. File-level blobs and worktree SHA-256 values below, not either moving branch name, are the identities used by this packet.
+Final parent observation used by this packet at 2026-07-17T23:20:08Z: HEAD `16f469589c46948ab15b5cee2a02616f8dd93a09`, tree `e5838ce55d688e2ae16abd30f1290f9ceda603b6`, branch `main`
 
-Closing porcelain digest: SHA-256 `6c41562e9610033002a94d3db8093682c3f2d92fb051b610a8da6285e5c8bdba` over `git status --porcelain=v1 -uall` bytes; 17 tracked changes and 101 untracked entries.
+Parent movement during audit: yes; HEAD advanced more than once while the audit was open. File-level blobs and worktree SHA-256 values below, not any moving branch name, are the identities used by this packet.
+
+Final observed porcelain digest: SHA-256 `252ef45ea4a81c55839f6f9fccb8e9042aec7c79877c05499c94337785bb6873` over `git status --porcelain=v1 -uall` bytes; 17 tracked changes and 97 untracked entries.
 
 Foundation audit base: `b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431`; bootstrap commit `c119ad746f078a8bcf8edc965a213f53f482610b` on `codex/phy-nucleogenesis-audit`.
 

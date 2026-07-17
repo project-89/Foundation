@@ -43,31 +43,42 @@
       "kind": "parent-synthesis-claim",
       "repo": "parent",
       "path": "papers/current/lattice_theory/grand_synthesis_physics_engine.md",
-      "status": "expected"
+      "status": "present",
+      "sha256": "c9312abe647948ba0df9f6be1e8d18ab836796cafaea96699784cb4669fc4d5a",
+      "bytes": 17923,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09"
     },
     {
       "kind": "source-artifact-inventory",
       "repo": "foundation",
       "path": "docs/PHY_NUCLEOGENESIS_AUDIT_INVENTORY_2026-07-17.md",
-      "status": "expected"
+      "status": "present"
     },
     {
       "kind": "dependency-graph",
       "repo": "foundation",
       "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
-      "status": "expected"
+      "status": "verified",
+      "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+      "bytes": 54145,
+      "commit": "851c2e880eb9e54b72abcd2ec5cb26664abf947f",
+      "receipt_event_id": "20260717T225534Z-PHY-NUCLEOGENESIS-AUDIT-artifact-7bd134602c93"
     },
     {
       "kind": "audit-report",
       "repo": "foundation",
       "path": "docs/PHY_NUCLEOGENESIS_AUDIT_REPORT_2026-07-17.md",
-      "status": "expected"
+      "status": "verified",
+      "sha256": "ba15372eea15b520c717d1953c26709cc203f9dd9a5dbcd00d5e72fddfc00bb0",
+      "bytes": 19843,
+      "commit": "900050a4312076f601ad0222060a989fc96869c4",
+      "receipt_event_id": "20260717T225559Z-PHY-NUCLEOGENESIS-AUDIT-artifact-259a7e2caa52"
     },
     {
       "kind": "rust-reproducibility-manifest",
       "repo": "foundation",
       "path": "docs/PHY_NUCLEOGENESIS_REPRO_MANIFEST_2026-07-17.json",
-      "status": "expected"
+      "status": "present"
     },
     {
       "kind": "adversarial-referee",
