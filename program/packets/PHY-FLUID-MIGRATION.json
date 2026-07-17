@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "PHY-FLUID-MIGRATION",
+  "title": "Fluid-dynamics mine audit and minimal formal rung",
+  "lane": "physics",
+  "claim_ids": [
+    "PHY-NS-PACKET-DEPLETION"
+  ],
+  "stage": "proposed",
+  "priority": "P0",
+  "work_kind": "formal",
+  "objective": "Build a provenance-preserving inventory and honest claim ledger for the parent fluid corpus, then migrate only the finite helical-packet algebra and conditional enstrophy-budget floor that the current Foundation can prove without importing a Navier–Stokes regularity claim.",
+  "success_criteria": [
+    "Every direct fluid/NS/Beltrami/CFD artifact family in the parent mine is inventoried with repository state, query coverage, and core source provenance",
+    "The claim ledger separates established mathematics, derived-but-unverified arguments, numerical observations, analogies, and speculative coherence/living-mind bridges",
+    "A minimal Lean theorem proves exact finite packet-block reconstruction under explicit bilinearity assumptions and states every symmetry or budget premise",
+    "No numerical result is used as a proof premise and no Navier–Stokes existence or regularity result is claimed",
+    "Parent sources, Foundation artifacts, registry nodes, and durable handoff events are content-addressed and strict checks pass"
+  ],
+  "prerequisites": [],
+  "roles": {
+    "orchestrator": "michael",
+    "scout": "codex-fluid-scout",
+    "author": "codex-fluid-author",
+    "referee": "fresh-fluid-referee",
+    "builder": "codex-fluid-builder",
+    "built_rig_referee": "fresh-fluid-built-referee",
+    "executor": "foundation-ci",
+    "adjudicator": "foundation-ci-audit",
+    "integrator": "codex-fluid-integrator"
+  },
+  "write_scope": [
+    "Foundation/Rung0_Substrate",
+    "Foundation.lean",
+    "docs/FLUID_DYNAMICS_*",
+    "generated",
+    "program/claims/PHY-NS-PACKET-DEPLETION.json",
+    "program/packets/PHY-FLUID-MIGRATION.json",
+    "program/events"
+  ],
+  "artifacts": [
+    {
+      "kind": "parent-mine",
+      "repo": "parent",
+      "path": "papers/current/physics/ns_global_helical_packet_program.md",
+      "status": "expected"
+    },
+    {
+      "kind": "parent-audit",
+      "repo": "parent",
+      "path": "audits/2026-05-11-cfd-status-audit.md",
+      "status": "expected"
+    },
+    {
+      "kind": "inventory",
+      "repo": "foundation",
+      "path": "docs/FLUID_DYNAMICS_MINE_INVENTORY_2026-07-17.md",
+      "status": "expected"
+    },
+    {
+      "kind": "claim-ledger",
+      "repo": "foundation",
+      "path": "docs/FLUID_DYNAMICS_CLAIM_LEDGER_2026-07-17.md",
+      "status": "expected"
+    },
+    {
+      "kind": "formal-carrier",
+      "repo": "foundation",
+      "path": "Foundation/Rung0_Substrate/FluidPacket.lean",
+      "status": "expected"
+    }
+  ],
+  "history": [
+    {
+      "stage": "proposed",
+      "at": "2026-07-17T17:51:51Z",
+      "actor": "codex-fluid-integrator",
+      "reason": "A separate user-delegated fluid mine requires a non-overlapping formal packet before any Foundation author can claim a lawful path lease.",
+      "initial": true
+    }
+  ],
+  "next_action": "Commit the packet bootstrap, claim the author lease, land the provenance inventory and claim ledger before adding the minimal Lean carrier."
+}
