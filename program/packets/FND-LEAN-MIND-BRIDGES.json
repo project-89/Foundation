@@ -11,6 +11,7 @@
   "success_criteria": [
     "Engine phase/coupling state has an explicit typed refinement map into the Lean model",
     "Centered finite-time EP update and settle-error assumptions are named and machine checked where theorem-shaped",
+    "A Lean-exported finite-Gibbs carrier instantiates the derivative theorem and a tolerance-checked floating mirror kills sign, scale, phase, projection, and invalid-configuration mutants before any Rust conformance claim",
     "Overlay-off, K_succ-off and trainable/frozen scheduler invariants are formalized",
     "Proof packets link to exact LT claims without smuggling values or empirical premises"
   ],
@@ -27,5 +28,5 @@
   "history": [
     {"stage": "proposed", "at": "2026-07-11T08:20:00Z", "actor": "codex-sol", "reason": "Living Mind critical path requires engine/object correspondence rather than parallel names.", "legacy_import": true}
   ],
-  "next_action": "Translation-validate one exact clean engine candidate: archive its source receipt, correct the grounded operator, type settle exits and finite-positive configuration, and prove sparse/f32 trace refinement for the projected reciprocal K_fast update."
+  "next_action": "Keep the finite-Gibbs reference as an oracle, then translation-validate one exact clean engine candidate without equating deterministic T=0 settling to that oracle: archive source bytes, correct the clamp-grounded operator, type settle exits and finite-positive configuration, and prove sparse/f32 trace refinement for the projected reciprocal K_fast update."
 }

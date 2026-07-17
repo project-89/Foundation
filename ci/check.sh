@@ -47,6 +47,9 @@ echo "== Gate 1/2/3: gen_views axiom gate (no undeclared sorry; basis ⊆ allowl
 # EXITS NON-ZERO if any `proven` node has a sorry or an off-allowlist axiom.
 lake env lean --run Tools/GenViews.lean
 
+echo "== Gate 3.4: Lean-exported finite-Gibbs EP floating reference =="
+"$CERT_PYTHON" certs/finite_gibbs_ep/finite_gibbs_ep_cert.py
+
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 ./foundationctl check --strict
 ./foundationctl render --check
