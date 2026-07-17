@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-17T22:49:49.384857Z",
+  "branch": "codex/semantic-v15-r2-referee",
+  "commit": "230fc0bfacf49319d7fa8821c57614bfc3b6825d",
+  "content_sha256": "3e28c0f4cacdaa302ef61896b9935524578d519212f9ca9387c0f36f8151cb8e",
+  "id": "20260717T224949Z-LM-SEMANTIC-EAR-MOUTH-handoff-3e28c0f4cacd",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Merge ancestry, not isolated event cherry-picks. Author and receipt a narrow revision-3 repair that preserves observable at-most-once consumption through deletion/replacement before snapshot, fixes M154 staging, and defines one satisfiable initialization/manifest/built-review order; then obtain fresh preregistration review. No build, production initialization, manifest, preflight, calibration, verdict, claim, or rung closure before PASS."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260717T223340Z-fresh-ear-mouth-referee-3a1fa5a2",
+    "status": "complete",
+    "summary": "Fresh semantic v1.5 R2 preregistration review completed FATAL against pre-report candidate 434b5b4 and exact six-receipt cohort. Immutable report commit 7a29754 finds that M154 deletion before evidence snapshot erases the sole launch-consumption fact and permits ordinal-1 reacquisition, while initialization is ordered both before built-rig review and after manifest creation. Referee ae677119fadc and transition 1fdc73fb61d5 are committed atomically at 230fc0b with packet referee_blocked. All six R2 candidates remain present; older statuses are unchanged. Receipt/Git/conservation/zero-science checks pass. No author science, smoke, preflight, calibration, or verdict.",
+    "validation": [
+      "./foundationctl check --strict PASS: 26 claims, 9 packets, 168 events, 18 organs, 187 Lean nodes; git diff --check PASS; packet referee_blocked; artifact census frozen=2, present=10, superseded=10, verified=7; no smoke/preflight/calibration/verdict/scientific execution."
+    ]
+  },
+  "schema_version": 1
+}
