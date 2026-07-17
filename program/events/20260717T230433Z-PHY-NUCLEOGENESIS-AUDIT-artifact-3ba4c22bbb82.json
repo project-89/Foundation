@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:04:33.307778Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "8896d65c2e66f462f8f3b635977e4dd8294634ce",
+  "content_sha256": "3ba4c22bbb82801938da041b3c5e1013ed5011d96656b0649a875a4bb7f22ddb",
+  "id": "20260717T230433Z-PHY-NUCLEOGENESIS-AUDIT-artifact-3ba4c22bbb82",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 59786,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/papers/current/lattice_theory/electron_photon_coupling_theorem.md",
+      "head_blob_oid": "75617cc77886d290f49dc94009b80f5bb769f4d2",
+      "mine_relative_path": "papers/current/lattice_theory/electron_photon_coupling_theorem.md",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "410a606278b480122068d308545214adc4b104b292884740a1976886b9ab7f1e"
+    },
+    "transformation": "Preserved scalar propagator/seagull scope and explicit missing Dirac, mass, generation, Thomson, and renormalization bridges."
+  },
+  "schema_version": 1
+}
