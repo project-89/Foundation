@@ -1,0 +1,37 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:00:01.156456Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "66cb3b2e2a934dcdd2865fa19ab9eb605e732b16",
+  "content_sha256": "57c60ace034fd7ddc6949a02b40b5fb0cc2ed453d94b3980ca3ac541281c9afe",
+  "id": "20260717T230001Z-PHY-NUCLEOGENESIS-AUDIT-artifact-57c60ace034f",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 54145,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "kind": "mine-import",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "source": {
+      "bytes": 19788,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/em.rs",
+      "head_blob_oid": "60eddf2c0aecbeb4b56a8e82bda68bd67f35bcd4",
+      "mine_relative_path": "lattice_engine/src/em.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "c6ef8e107b4505c43072c6d3bf8e1438f038ce81ecd01be48f7fcf81b7aef0d6"
+    },
+    "transformation": "Audited charge assumptions and pair-force sign; recorded the like-charge direction failure."
+  },
+  "schema_version": 1
+}
