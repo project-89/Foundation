@@ -1,0 +1,22 @@
+{
+  "actor": "codex-phy-audit-author",
+  "at": "2026-07-17T23:18:34.111337Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "aa549a7fb3f2c79a9804a4d70854c0e865c34ec5",
+  "content_sha256": "716b73355fd12077c03364df7a9667bd75e877f69ab19d1ba12cf7c5c578d637",
+  "id": "20260717T231834Z-PHY-NUCLEOGENESIS-AUDIT-artifact-716b73355fd1",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 66662,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "command": "read-only log audit: L48 seed42 10000-step fast retrospective run and raw cluster histogram",
+    "kind": "retrospective-run-log",
+    "path": "parent:lattice_engine/out/genesis_l48_enhanced/run.log",
+    "repo": "external",
+    "role": "author",
+    "session": "20260717T184701Z-codex-phy-audit-author-df186be6",
+    "sha256": "47afeba0fbb74d3e4bdc5769ccd2da9f4cf8ea43de6e3d0c7dcd123d51abe026"
+  },
+  "schema_version": 1
+}
