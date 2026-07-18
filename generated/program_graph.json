@@ -681,7 +681,15 @@
       "id": "LM-ROUTING-DIRECTIONAL",
       "lane": "living_mind",
       "lean_decls": [
-        "Foundation.Rung0.kuramotoGrad_eq_symPart"
+        "Foundation.Rung0.kuramotoGrad_eq_symPart",
+        "Foundation.Rung0.expScoreAffinity_symm",
+        "Foundation.Rung0.maskedExpScoreAffinity_symm",
+        "Foundation.Rung0.rowNormalizedAffinity_row_sum",
+        "Foundation.Rung0.epsilonRowNormalizedAffinity_row_sum_lt_one",
+        "Foundation.Rung0.rowNormalizedAffinity_detailedBalance",
+        "Foundation.Rung0.rowNormalizedAffinity_ne_transpose_of_rowSum_ne",
+        "Foundation.Rung0.threeNode_rowNormalizedAffinity_not_symm",
+        "Foundation.Rung0.rowNormalizedAffinity_kuramotoGrad_eq_symPart"
       ],
       "priority": "P0",
       "status": "frontier"
@@ -786,7 +794,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 48,
+  "event_count": 52,
   "packets": [
     {
       "claim_ids": [
