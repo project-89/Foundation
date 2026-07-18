@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T07:08:19.590174Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "d51da918298637790bc1ec1c47666033bc25e713",
+  "content_sha256": "1072809eef7d05701cd1c34f81cf99db149680550821dadbb4c7a6a005cf1ad4",
+  "id": "20260718T070819Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-1072809eef7d",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a replacement referee session leasing both packet and committed PASS report, record a current-commit lifecycle re-attestation over the unchanged cohort, then atomically freeze."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T070445Z-codex-phy-topology-referee-77c5df13",
+    "status": "paused",
+    "summary": "Freeze attempt fail-closed because the recorded PASS reviewed bec5ae2 while lifecycle HEAD was d51da91; subsequent zero-diff cohort verification showed the report and all v2.2 artifacts unchanged. No repository write, build, or execution occurred in this session.",
+    "validation": [
+      "git diff --stat bec5ae2..d51da91 across all v2.2 cohort files and PASS report => empty; transition refused stale evidence; record-referee refused missing report lease."
+    ]
+  },
+  "schema_version": 1
+}
