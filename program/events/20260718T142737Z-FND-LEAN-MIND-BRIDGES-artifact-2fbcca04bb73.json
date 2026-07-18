@@ -1,0 +1,22 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-18T14:27:37.677438Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "0e23817259780bc6d127e2c8f3568d1b31b5f756",
+  "content_sha256": "2fbcca04bb73cb2de4d0e3bcd495374ebbcfc9d1e227fc629bda257370d1f6d8",
+  "id": "20260718T142737Z-FND-LEAN-MIND-BRIDGES-artifact-2fbcca04bb73",
+  "kind": "artifact",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "bytes": 2622,
+    "claim": "LM-EP-LOCAL-LEARNING",
+    "command": "python3 -m json.tool certs/finite_gibbs_ep/engine_projected_pair_adapter_v2/historical_v1_observation.json",
+    "kind": "historical-negative-provenance",
+    "path": "certs/finite_gibbs_ep/engine_projected_pair_adapter_v2/historical_v1_observation.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260718T132319Z-codex-runtime-author-07a58c36",
+    "sha256": "b6b81fc6c6dc965e014a9bd66c5913d56737d30c6ed0b3d8563b2991b7976324"
+  },
+  "schema_version": 1
+}
