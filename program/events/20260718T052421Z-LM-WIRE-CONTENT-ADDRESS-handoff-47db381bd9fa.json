@@ -1,0 +1,26 @@
+{
+  "actor": "codex-wire-address-author",
+  "at": "2026-07-18T05:24:21.672189Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "c104d6319f577978423f6f9a0c317b01868a3437",
+  "content_sha256": "47db381bd9faa8bb2c15fb7523e850c91c846366f5d71e4008b4bbf3394cb0df",
+  "id": "20260718T052421Z-LM-WIRE-CONTENT-ADDRESS-handoff-47db381bd9fa",
+  "kind": "handoff",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh assigned preregistration referee reviews exact candidate commit c104d6319f577978423f6f9a0c317b01868a3437 and artifact receipt 20260718T052303Z-LM-WIRE-CONTENT-ADDRESS-artifact-5afc62ced606 against the preserved FATAL report; builder remains unauthorized unless referee moves proposed to frozen."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T042149Z-codex-wire-address-author-d503abd7",
+    "status": "complete",
+    "summary": "Completed the authorized LM-WIRE-CONTENT-ADDRESS FATAL preregistration repair on a new immutable path. The exact candidate and packet received two independent PASS audits; the amended prereg was committed, receipted, frozen in the packet, and returned from referee_blocked to proposed. No science, smoke, calibration, verdict, Lake, or full CI ran.",
+    "validation": [
+      "Independent PASS audits on amendment SHA 2714969d4645c89117fc5eada45a5250df87bd98f3df38562349268651b61590 and packet pre-receipt SHA 390c425435874695dfa6ed7ec7699fec657c6818e2c4f51ac7b631d68eb19bf9; git diff --check, JSON parse, and foundationctl check --strict PASS; 2,965-record seed firewall hashes/vectors/disjointness reproduced; historical prereg SHA unchanged; no scientific generator or PRNG run by author."
+    ]
+  },
+  "schema_version": 1
+}
