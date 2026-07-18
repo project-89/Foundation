@@ -56,6 +56,10 @@ lake build Foundation.Rung0_Substrate.ProjectedReciprocalUpdate
 echo "== Gate 3.4.2: standalone projected reciprocal f32 transaction =="
 "$CERT_PYTHON" certs/finite_gibbs_ep/projected_reciprocal_update/projected_reciprocal_update_cert.py
 
+echo "== Gate 3.4.3: pinned clean-engine scalar writer rejection =="
+lake build Foundation.Rung0_Substrate.EngineProjectedUpdateRejection
+"$CERT_PYTHON" certs/finite_gibbs_ep/engine_projected_update_rejection/engine_projected_update_rejection_cert.py
+
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 ./foundationctl check --strict
 ./foundationctl render --check
