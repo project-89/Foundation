@@ -42,6 +42,26 @@
       "status": "verified"
     },
     {
+      "bytes": 12979,
+      "commit": "9f616e6f09f1d3d72a689164cd0d3c955dcfa2d0",
+      "gate_role": "execution_manifest",
+      "kind": "domain-role-scope-execution-manifest-v1.0",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_MANIFEST_V1_0_2026-07-18.json",
+      "receipt_event_id": "20260718T214745Z-OPS-DOMAIN-ROLE-SCOPE-artifact-97d065d40381",
+      "sha256": "71f27e00b8d1ee339e90eedaf2bc33ada7ee77b8e3d292afd6ee26b3d1ba5ebf",
+      "status": "verified"
+    },
+    {
+      "bytes": 12884,
+      "commit": "9f616e6f09f1d3d72a689164cd0d3c955dcfa2d0",
+      "gate_role": "built_candidate",
+      "kind": "domain-role-scope-execution-closeout-software-manifest-v1.0",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_MANIFEST_V1_0_2026-07-18.json",
+      "receipt_event_id": "20260718T214816Z-OPS-DOMAIN-ROLE-SCOPE-artifact-df1e82e31347",
+      "sha256": "ff505dfdd98e5c79bb16e12ac024efdb0e6f5b7b2e6c59a2e8eed9e97598faaf",
+      "status": "present"
+    },
+    {
       "kind": "design-referee-report",
       "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
       "status": "expected"
@@ -102,7 +122,7 @@
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "A fresh codex-role-scope-builder session may author and receipt only the versioned execution manifest and execution-closeout software manifest, preserving the verified built software unchanged; then stop for fresh built review before any execution.",
+  "next_action": "A genuinely fresh fresh-role-scope-built-referee session must review the exact v1.0 scope repair, execution manifest, closeout manifest, two-receipt registration cohort, and unchanged control-plane objects; no execution or promotion before its verdict.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
