@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T09:07:45.510411Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "075cd9c4a9fae4faa8a718d34c8386bea06fec63",
+  "content_sha256": "fcaa7a976dd9b5a02d91751441b8076ff5098f1e1c28996b871c0301b4c04239",
+  "id": "20260718T090745Z-OPS-CONTROL-PLANE-handoff-fcaa7a976dd9",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Allow the already-running ten-test OPS focused gate to finish. If green, inspect and preserve the exact descendant commit for fresh review; do not authorize full CI until that candidate is clean and explicitly approved. Runtime repair must return through a new pinned Foundation author/referee descendant. Keep WIRE and semantic execution quarantined."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T084627Z-codex-sol-e2312c42",
+    "status": "complete",
+    "summary": "Sealed reviewed post-cutoff recovery addendum at 075cd9c: exact OPS 78fea787 red CI receipt and adopted three-file repair boundary; exact runtime pair-adapter application FATAL and quarantined two-file object; corrected 0/5 ancestry, 188-event authority, and stopped/quarantined WIRE custody. No source, packet, generated view, science, semantic execution, WIRE mutation, or N2 path changed.",
+    "validation": [
+      "Fresh independent recovery-addendum review PASS; jq empty PASS; git diff --check PASS; foundationctl check --strict PASS at 26 claims, 9 packets, 188 events, 18 organs, 187 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
