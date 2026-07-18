@@ -1,0 +1,26 @@
+{
+  "actor": "codex-wire-address-author",
+  "at": "2026-07-18T03:17:14.352151Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "5520a55b2bafbee766d631cca1513a6c63e77653",
+  "content_sha256": "7d425b8917949a779b79b3ea400b7338b86c224958d5e385887e44748fb2b4f0",
+  "id": "20260718T031714Z-LM-WIRE-CONTENT-ADDRESS-handoff-7d425b891794",
+  "kind": "handoff",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Author-role lifecycle session attaches the exact receipt/hash to the packet and transitions scout to proposed; then a fresh-context prereg referee reviews the exact candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T023804Z-codex-wire-address-author-10a04e57",
+    "status": "complete",
+    "summary": "Committed the 553-line exact-key wire preregistration at ae192a7 and recorded artifact receipt f97d54aa813b. Independent design and formal/runtime seam audits both returned PASS after all blockers were closed. No smoke, calibration, or verdict seeds were executed.",
+    "validation": [
+      "design critic PASS; formal/runtime seam PASS; git diff --cached --check; artifact sha256 1440443cc5c70364678d23ea47ee3c5f7b740f56b3e3160e66741741521a7d58"
+    ]
+  },
+  "schema_version": 1
+}
