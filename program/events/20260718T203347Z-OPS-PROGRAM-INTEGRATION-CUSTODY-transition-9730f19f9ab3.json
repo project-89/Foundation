@@ -1,0 +1,19 @@
+{
+  "actor": "codex-program-custody-builder",
+  "at": "2026-07-18T20:33:47.483200Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "c21fe6be913c6481418520dbb951767ee053de9f",
+  "content_sha256": "9730f19f9ab37c0dd55336df0bea71309ecc4594cd613dd8e618c30457cc0b4d",
+  "id": "20260718T203347Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-9730f19f9ab3",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "frozen",
+    "reason": "Begin the exact reviewed v1.2 custody build: bind this distinct builder transition, recompute F1/F2/F3 through the resulting clean left parent, construct only the frozen ancestry objects, run one exact clean full CI, register one v1.2 built candidate, and stop for fresh built review; no science, claim, rung, WIRE, semantic hostile, N2, runtime, topology, or PDE authority.",
+    "role": "builder",
+    "session": "20260718T203210Z-codex-program-custody-builder-e979cbc1",
+    "to": "building"
+  },
+  "schema_version": 1
+}

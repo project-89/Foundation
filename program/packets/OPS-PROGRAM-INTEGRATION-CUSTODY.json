@@ -112,6 +112,13 @@
       "event_id": "20260718T201507Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-74b60357fc90",
       "reason": "Fresh v1.2 prereg PASS binds exact receipt 20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f; cumulative linear-tail custody, exact PASS/freeze and builder-event causality, and the renderer-only two-view conflict/final-74 protocol are frozen without merge, build, CI, science, claim, or rung authority.",
       "stage": "frozen"
+    },
+    {
+      "actor": "codex-program-custody-builder",
+      "at": "2026-07-18T20:33:47.483200Z",
+      "event_id": "20260718T203347Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-9730f19f9ab3",
+      "reason": "Begin the exact reviewed v1.2 custody build: bind this distinct builder transition, recompute F1/F2/F3 through the resulting clean left parent, construct only the frozen ancestry objects, run one exact clean full CI, register one v1.2 built candidate, and stop for fresh built review; no science, claim, rung, WIRE, semantic hostile, N2, runtime, topology, or PDE authority.",
+      "stage": "building"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -266,7 +273,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "Stop for the distinct assigned builder. Only codex-program-custody-builder may perform frozen-to-building, then recompute F1/F2/F3, build the exact custody objects, regenerate only the two views, run one exact clean full CI, bind the v1.2 build manifest receipt, and stop for a fresh built-rig referee.",
+  "next_action": "Commit only this frozen-to-building event plus packet transaction; bind clean left parent L; recompute every frozen F1/F2/F3 predicate before anchor construction; STOP on mismatch.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -288,7 +295,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "frozen",
+  "stage": "building",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",
