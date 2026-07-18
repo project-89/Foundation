@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-18T19:06:59.439334Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "45d1084cc41aa81bcda95aab8a8c9fa920c44d7d",
+  "content_sha256": "73c616114c5fef4a6a954ed3c91522f2637be0b02fb23096e3310ef747d46ff6",
+  "id": "20260718T190659Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-73c616114c5f",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh author session for exact v1.2. Repair F1 cumulative first-parent tail custody, F2 exact frozen-to-building event/stage binding, and F3 mechanical overlap/conflict computation; seal one new receipt, author-transition referee_blocked to proposed, render/strict/handoff, and stop for fresh v1.2 prereg review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T184445Z-codex-program-custody-author-7a67adec",
+    "status": "complete",
+    "summary": "V1.1 stopped after independent adversarial audit. Preserved manifest commit 51939421f420a8cee5e96979563cee0811128b7e/tree f646a842548883894e4c79f3b8233a01a3c5a064, manifest 27781 bytes/SHA-256 2f7fe24a71c0d27e21665743b5d35124037ba1be3a4e43843c25d1abb64ec4b7, and sole truthful artifact event 20260718T185409Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e9b528b4b6bd/content e9b528b4b6bd89dec0bf56e1d26b4e8c620ce1c3a3e08351d02d06ce33ccd03d/file SHA d4dbd9f2ac189b349fcfe71f426b700c98eaed9bfbc54b946d617af00fc24e8c. Packet remains referee_blocked; v1.0 and v1.1 freeze candidates are present, not approved; no artifact status was hand-rotated. Durable F1/F2/F3 finding requires cumulative first-parent tail union/topology, exact frozen-to-building event/stage binding, and a mechanical no-rename/no-copy overlap protocol. Expanded only four exact v1.2 artifact paths; scope 89/SHA fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41. No transition, merge, build, CI, science, WIRE, semantic hostile surface, N2, runtime, topology, PDE, claim/rung promotion, or integration action.",
+    "validation": [
+      "Known precommit artifact-baseline bootstrap RED was exact and sole. Prospective temp-clone render changed only generated/program_graph.json and generated/program_status.md; exact view SHAs bd891cd4d753af395f94835612c1a9305328e91a067e7a46f5cef902eb8411f6 and 938f548e414fb1ee0f92e3bb6def03c3664902fc751367e7b241578b2e59cc27. Atomic actual commit 45d1084cc41aa81bcda95aab8a8c9fa920c44d7d/tree 89a58ca0298dd5a82c37a6c170a565270fb9e6c9. Immediate postcommit strict PASS 26 claims/10 packets/224 events/18 organs/187 Lean nodes; render --check PROGRAM VIEWS CURRENT; worktree clean."
+    ]
+  },
+  "schema_version": 1
+}
