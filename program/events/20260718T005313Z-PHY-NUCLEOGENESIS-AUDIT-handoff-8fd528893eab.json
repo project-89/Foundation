@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-audit-r2-referee",
+  "at": "2026-07-18T00:53:13.758389Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "b1904b967dd5b31093e1e56ab37d82b551afe25f",
+  "content_sha256": "8fd528893eab16b91a153a8f62bd8b1ffc51a70effe56df41d412cc1eefffa4c",
+  "id": "20260718T005313Z-PHY-NUCLEOGENESIS-AUDIT-handoff-8fd528893eab",
+  "kind": "handoff",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Close the audit repair without erasing R1 FATAL or P1-P3. Establish a separately reviewed Lean-first topology-instrument contract packet with exact source imports, strict/CI or explicit execution receipts, automatic negative regressions, Rust-reference conformance, deterministic certificate, planted positive, and strongest identity/gauge-equivalent nulls. Keep electron/proton downstream, atomic/force/large-scale later, and weak/electroweak explicitly open."
+    ],
+    "provider": "openai",
+    "role": "auditor",
+    "session": "20260718T004651Z-codex-phy-audit-r2-referee-1ae60fda",
+    "status": "complete",
+    "summary": "Fresh R2 artifact rereview recorded PASS-WITH-PUNCHES at report commit d938727 and referee event b1904b9. R1 F1 is repaired by E089-E093; exact relevant Rust hashes/calls and E001-E088 preservation were independently verified. Positive checker passed and six planted mutations rejected. No simulation ran.",
+    "validation": [
+      "python3 docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py PASS; six independent in-memory mutations rejected; exact SHA/byte and Rust call-anchor verification PASS; ./foundationctl check --strict baseline PASS (27 claims, 10 packets, 211 events, 18 organs, 187 Lean nodes); no Rust/Lean simulation or physics verdict run"
+    ]
+  },
+  "schema_version": 1
+}
