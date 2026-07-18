@@ -541,11 +541,18 @@
       "event_id": "20260718T013400Z-LM-SEMANTIC-EAR-MOUTH-transition-53e5bccccccb",
       "reason": "PASS referee event 20260718T013323Z-LM-SEMANTIC-EAR-MOUTH-referee-bf361ca93389 closes R2 F1/F2 and binds exactly the eight R3 freeze candidates.",
       "stage": "frozen"
+    },
+    {
+      "actor": "codex-ear-mouth-builder",
+      "at": "2026-07-18T04:20:26.047783Z",
+      "event_id": "20260718T042026Z-LM-SEMANTIC-EAR-MOUTH-transition-bfc1ddcbc109",
+      "reason": "Distinct builder accepted the exact frozen R3 cohort for implementation of typed-event, direct-ref-CAS, derived-mirror, manifest, and disposable zero-science smoke machinery only.",
+      "stage": "building"
     }
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Assign a distinct builder to implement the exact frozen typed-event, direct-ref-CAS, derived-mirror, manifest, and launch machinery; authorize only disposable zero-science machinery smoke until fresh built-rig review.",
+  "next_action": "Complete read-only implementation and command-surface audits; implement under hard disposable-root guards; run static/no-science checks first; do not initialize production authority or execute calibration/science before fresh built-rig review.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
@@ -559,7 +566,7 @@
     "orchestrator": "michael",
     "referee": "fresh-ear-mouth-referee"
   },
-  "stage": "frozen",
+  "stage": "building",
   "success_criteria": [
     "Same-vehicle BPTT clears the frozen informativeness gate at one globally selected physics cell whose candidate id is independent of every arm initialization and fixed map",
     "Held-out semantic recombinations are disjoint from TRAIN and SELECT while every atom and active slot-token coordinate is present in TRAIN",
