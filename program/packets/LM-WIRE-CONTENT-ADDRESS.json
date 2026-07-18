@@ -9,7 +9,13 @@
       "path": "docs/CONTENT_ADDRESSED_WIRE_PREREG_2026-07-18.md",
       "receipt_event_id": "20260718T031701Z-LM-WIRE-CONTENT-ADDRESS-artifact-f97d54aa813b",
       "sha256": "1440443cc5c70364678d23ea47ee3c5f7b740f56b3e3160e66741741521a7d58",
-      "status": "frozen"
+      "status": "superseded"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration",
+      "path": "docs/CONTENT_ADDRESSED_WIRE_PREREG_AMENDMENT_2026-07-18.md",
+      "status": "present"
     },
     {
       "kind": "built-rig",
@@ -22,9 +28,34 @@
       "status": "expected"
     },
     {
+      "kind": "smoke-results",
+      "path": "experiments/lm_wire_content_address/content_addressed_wire_smoke.json",
+      "status": "expected"
+    },
+    {
       "gate_role": "built_candidate",
       "kind": "built-candidate-manifest",
       "path": "experiments/lm_wire_content_address/built_candidate.json",
+      "status": "expected"
+    },
+    {
+      "kind": "capability-selection",
+      "path": "experiments/lm_wire_content_address/capability_selection.json",
+      "status": "expected"
+    },
+    {
+      "kind": "built-rig-review",
+      "path": "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_BUILT_RIG_REFEREE_2026-07-18.md",
+      "status": "expected"
+    },
+    {
+      "kind": "selection-audit",
+      "path": "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_SELECTION_AUDIT_2026-07-18.md",
+      "status": "expected"
+    },
+    {
+      "kind": "artifact-adjudication",
+      "path": "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_ARTIFACT_ADJUDICATION_2026-07-18.md",
       "status": "expected"
     },
     {
@@ -50,6 +81,14 @@
       "kind": "foundation-formal-boundary",
       "path": "Foundation/Rung0_Substrate/ContentAddressedWire.lean",
       "sha256": "14aa349864e1b73dbba1569d0bfd72065004a6ed593157d8274aecf35cdaa3eb",
+      "status": "present"
+    },
+    {
+      "bytes": 162,
+      "commit": "1cf559f0b945660fe462f2bd75e83e6a6aa548c1",
+      "kind": "python-dependency-lock",
+      "path": "requirements-certs.txt",
+      "sha256": "f996c1a1a916e69fe128d2dbd1db957f07fc7e683a0ddebae6e626895bbd5bb3",
       "status": "present"
     },
     {
@@ -186,12 +225,13 @@
   "id": "LM-WIRE-CONTENT-ADDRESS",
   "lane": "living_mind",
   "next_action": "A new author-role amendment must close every finding in CONTENT_ADDRESSED_WIRE_PREREG_REFEREE_2026-07-18.md, commit and receipt a new prereg hash, then return referee_blocked to proposed for a second fresh exact-candidate review. No builder session or scientific seed is authorized.",
-  "objective": "Freeze, replicate, and causally dissect the final executed N=24 Lohe S^15 exact-key routing microcosm from parent commit 16f46958 using fresh seeds and matched controls. Given only an address-only query and a continuously clamped key-payload source bank, determine whether a state-conditioned C2 coupling law selects and delivers the query-matched fresh payload through the Lohe dynamics, and which of content dependence, per-step recomputation, normalization, gain, topology, or transpose asymmetry carries the effect. The strongest positive result is a disclosed clamped-wire microcosm replication, not retained recall, semantic routing, N2 steering, learned routing, language, or closure of LM-ROUTING-DIRECTIONAL.",
+  "objective": "Freeze two distinct estimands on a fresh N=24 Lohe S^15 exact-key routing microcosm derived from parent commit 16f46958. The historical R-panel asks whether the parent's fixed beta=8 content-conditioned row operator reproduces field-pinned fresh-payload delivery against only fixed content-blind nulls. A separate capability panel gives content-conditioned A_C and static H_C identical held-out selection capacity, budgets, folds, objectives, row mass, and gain before comparing untouched worlds. Causal diagnostics then localize content dependence, recomputation, normalization family, topology or degree, address-only versus full-state affinity, and transpose asymmetry. The strongest outputs remain a disclosed clamped-wire microcosm replication and a matched-family capability result, not retained recall, semantic routing, N2 steering, learned routing, language, or closure of LM-ROUTING-DIRECTIONAL.",
   "prerequisites": [],
   "priority": "P0",
   "roles": {
     "adjudicator": "fresh-wire-address-adjudicator",
     "author": "codex-wire-address-author",
+    "auditor": "fresh-wire-address-selection-auditor",
     "builder": "codex-wire-address-builder",
     "built_rig_referee": "fresh-wire-address-built-rig-referee",
     "executor": "codex-wire-address-executor",
@@ -202,14 +242,14 @@
   },
   "stage": "referee_blocked",
   "success_criteria": [
-    "Before any fresh verdict seed is run, a final N=24, D=16, address/content-split vehicle, arm table, seed quarantine, budgets, statistics, token logic, and machine-verifier contract are durably frozen; the preregistration explicitly preserves the parent scout's N=40 prose versus N=24 code/results discrepancy and 1800-default versus 24000-persisted optimization-budget discrepancy.",
-    "Every arm receives the same address-only query and the same continuously clamped bank of exact keys plus per-trial fresh payloads; no receiver receives the answer index, destination label, matched payload, or full target state, and exact externally supplied keys, orthogonal address/content subspaces, source clamps, and any affinity dependence on received payload are disclosed as vehicle limitations.",
-    "The replication token CLAMPED-CONTENT-WIRE-MICROCOSM-REPLICATED is emitted only when the frozen content arm exceeds 0.90 routing accuracy and every frozen content-blind arm remains below 0.50 under the preregistered aggregate and per-seed reporting rules; all arms, margins, uncertainty summaries, and failed gates are persisted even when no positive token fires.",
-    "Query swaps redirect delivery to the newly matched source, and independently frozen key-shuffle, wrong-query, and payload-permutation interventions destroy or redirect the original match as preregistered; these interventions distinguish causal addressing and payload transport from a fixed favorite source, receiver bias, or payload leakage.",
-    "Controls symmetrically match topology, capacity, row or force budget, effective gain, drive schedule, settle budget, trial stream, and optimization or selection budget, and include at minimum a state-independent directed row-stochastic operator, a capacity-matched optimized static operator, a static row-normalized operator, a content operator frozen at t=0, symmetric-degree-normalized content coupling, pair-local unnormalized content coupling, and a no-wire or random baseline.",
-    "A frozen factorial attribution reports content congruence, per-step recomputation, normalization family, effective gain, topology or degree, address-only versus full-state affinity, and transpose asymmetry without treating transpose asymmetry as a required success condition; interactions and any underidentified contrasts are reported rather than narrated away.",
-    "DIRECT-QKV is an expected analytic ceiling and comparator, not part of the content-blind below-0.50 vehicle gate. The preregistration defines the A-to-I equivalence statistic before execution; if it passes, the instrument emits DIRECT-ATTENTION-EQUIVALENT, meaning the lattice implements attention-like delivery but adds no task capability on this vehicle.",
-    "A committed verifier recomputes hashes, seed disjointness, arm symmetry, routing scores, margins, interventions, factorial contrasts, A-to-I equivalence, and the finite token set from persisted raw results, failing closed on missing arms, budget drift, post-freeze mutation, or provenance mismatch.",
+    "Before smoke, calibration, or fresh verdict execution, a final N=24, D=16, address/content-split vehicle, two-panel arm table, versioned seed grammar and literal quarantine, budgets, world-level statistics, finite token logic, artifact barriers, and machine-verifier contract are durably frozen; the preregistration explicitly preserves the parent scout's N=40 prose versus N=24 code/results discrepancy and 1800-default versus 24000-persisted optimization-budget discrepancy.",
+    "Every instantiated arm receives the same address-only query and the same continuously clamped bank of exact keys plus per-trial fresh payloads; no receiver receives the answer index, destination label, matched payload, or full target state, and exact externally supplied keys, orthogonal address/content subspaces, source clamps, and any affinity dependence on received payload are disclosed as vehicle limitations. E/F/G may be uninstantiated only through their exact PASS-audited diagnostic-null contract.",
+    "The historical R-panel compares fixed A_R only with fixed J_R and K_R content-blind nulls; no selected arm can gate, invalidate, strengthen, or be inferentially contrasted with A_R. CLAMPED-CONTENT-WIRE-MICROCOSM-REPLICATED requires every one of eight 64-trial world panels to cross the frozen A_R accuracy, fixed-null, paired-gap, delivery, redirect, and abstention bars under exact world-level sign/intersection-union tests. L_R is a leakage control. All required arm or permitted diagnostic-null records, margins, descriptive intervals, world predicates, and failed gates persist even when no positive token fires.",
+    "Query swap, old-to-new key permutation, and old-to-new payload permutation redirect delivery to their explicitly indexed payload identities, while wrong/no-match is an absolute abstention test with frozen source-mass, response-norm, and payload-projection ceilings. These paired interventions distinguish causal addressing and payload transport from a fixed favorite source, receiver bias, diffuse near-zero output, or payload leakage.",
+    "The separate capability panel compares A_C and H_C under identical topology, 25-scalar capacity and domain, exact unit row mass, fixed global gain, drive schedule, settle budget, trial stream, four world folds, lexicographic objective, shared innovations, 768-candidate search, and 196608 scheduled calibration transports per family. Only the assigned executor after READY_TO_FIRE may run calibration from a clean calibration_launch_commit reached through the fully audited non-merge bound_science_commit, receipt-derived built_candidate_commit, and referee-reviewed built_review_commit chain. The sole delta to selection_commit is capability_selection.json; its receipt/packet/handoff alone produces selection_review_commit, and the fresh PASS audit report/event/handoff plus its exact phase-local packet update alone produces manifest_parent_commit. The selection contains both complete traces, the full ancestry proof, and two family-result records, each either a winner or explicit null. The manifest is the sole delta from manifest_parent_commit to receipt-derived manifest_commit; its receipt/packet update alone produces manifest_receipt_commit, and the clean READY_TO_FIRE-to-RUNNING transition alone produces verdict_launch_commit. Every scientific, selection, audit, and dependency byte remains hash-identical across those exact direct-parent edges, and no verdict generator or draw exists before all barriers pass. A faithfully verified explicit null may later emit CAPABILITY-PANEL-INVALID while the R-panel runs; an audit/provenance/symmetry/completeness/ancestry failure instead blocks before RUNNING or verdict and emits no experiment token. Capability tokens never alter the historical R-panel token.",
+    "A frozen factorial attribution reports content congruence, per-step recomputation, normalization family, effective gain, topology or degree, address-only versus full-state affinity, and transpose asymmetry without treating transpose asymmetry as a required success condition; interactions, underidentified contrasts, and any exact E/F/G diagnostic-null are reported rather than narrated away.",
+    "DIRECT-QKV is an analytic comparator, not a content-blind gate. DIRECT-QKV-ENDPOINT-LABEL-AGREEMENT may fire only after the R-panel replication token and only when I crosses the frozen world-level accuracy bar and has zero paired predicted-label disagreements with A_R in all eight worlds. It asserts endpoint label agreement only, not vector, margin, operator, trajectory, representation, learning, or general attention equivalence.",
+    "A committed verifier recomputes hashes and artifact barriers; the canonical embedded FROZEN_CONFIG object/bytes/hash; the complete non-merge calibration ancestry walk, exact selection and three-edge manifest chains, per-commit path and packet-field allowlists, and bound-science/built-candidate/built-review/calibration-launch/selection/selection-review/manifest-parent/manifest/manifest-receipt/verdict-launch identities; the exact 2965-record seed tuple inventory, seven seed vectors, quarantine hash, balance, and disjointness; R-versus-capability separation; both symmetric selection traces; routing scores, margins, world-level sign/IUT inference, interventions and abstention; factorial contrasts; endpoint-label agreement; operator identities; and both finite token sets. It fails closed on missing or extra records or required arms, asymmetric selection, budget drift, post-freeze mutation, disallowed ancestry, or provenance mismatch; the sole arm-absence exception is an exact PASS-audited E/F/G diagnostic-null record. The verdict artifact binds the prereg, rig, frozen config, runtime, commands, prelaunch commits and ancestry proofs, seeds, raw-results hash, verifier exit, both token families and diagnostics. Raw/verdict creation, their two receipts, RUNNING-to-ADJUDICATING, and the adjudicator's terminal review form a separate four-edge exact-delta tail through verdict_artifact_commit, verdict_receipt_commit, adjudication_review_commit, and adjudication_terminal_commit. Only the executor's verified verdict may enter ADJUDICATING; the fresh review binds exactly the gate-role verdict receipt, separately verifies raw, and gates only the terminal transition.",
     "Completion of this packet leaves LM-ROUTING-DIRECTIONAL at frontier and does not amend the Living Mind architecture. Any claim about compact semantic keys, unclamped or retained payloads, separatrix crossing, latch preservation, or native N2 actuation requires a separately refereed LM-WIRE-RETAINED-LATCH or successor packet with its own fresh evidence."
   ],
   "title": "Exact-key content-addressed C2 wire microcosm replication",
