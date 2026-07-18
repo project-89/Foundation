@@ -1,0 +1,2220 @@
+#!/usr/bin/env python3
+"""Static, synthetic design regressions for topology-instrument contract v2.4.
+
+This file parses design JSON and constructs synthetic in-memory manifests. It
+does not import or call rig.py, reference.py, certificate.py, negative.py,
+candidate Rust, an estimator, a detector, a mutation runner, or a simulation.
+It writes no fixture, transaction, runtime, certificate, result or token bytes.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+SCHEMA_PATH = HERE / "PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_4_2026-07-18.json"
+CATALOG_PATH = HERE / "PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_4_2026-07-18.json"
+NEGATIVE_PATH = HERE / "PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_4_2026-07-18.json"
+ORCHESTRATOR_PATH = HERE / "PHY_TOPOLOGY_INSTRUMENT_ORCHESTRATOR_CONTRACT_V2_4_2026-07-18.json"
+REGRESSION_PATH = Path(__file__).resolve()
+PREREG_PATH = HERE / "PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_4_2026-07-18.md"
+PACKET_PATH = ROOT / "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json"
+CLAIM_PATH = ROOT / "program/claims/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json"
+
+PREDICATES = [
+    "P_INVOCATION_AUTHORITY", "P_NO_OVERWRITE", "P_SCHEMA_PHASE",
+    "P_CONTENT_ADDRESS", "P_SOURCE_CLOSURE", "P_TOOLCHAIN_CONFIG_SEEDS",
+    "P_POLICY_BINDING", "P_DEFAULT_NEGATIVE_COHORT", "P_GRAPH_SHAPE",
+    "P_FINITE_BINARY32_WORDS", "P_REVERSE_LINK_CONVENTION",
+    "C_RAW_MULTIPLICITY", "C_BRANCH_SEMANTICS", "C_LOCAL_COMPLETENESS",
+    "C_PREFIX_TRACE", "S_DEGREE_SIGN", "D_CERTIFICATE_REPLAY",
+    "S_PURE_GAUGE_NULL", "S0_TRIVIALITY_REPLAY", "S0_INTERVAL_REPLAY",
+    "K0_STAR_CONTIGUITY_REPLAY", "K0_STAR_CHAIN_REPLAY",
+    "P_SCALE_CERTIFICATE", "P_PLANTED_POSITIVE", "P_STRONGEST_NULL",
+]
+MUTATION_IDS = [f"M{i:02d}" for i in range(1, 13)]
+FIRST_FALSE = {
+    "M01": "P_SOURCE_CLOSURE", "M02": "P_SOURCE_CLOSURE",
+    "M03": "S_DEGREE_SIGN", "M04": "S_PURE_GAUGE_NULL",
+    "M05": "P_POLICY_BINDING", "M06": "C_LOCAL_COMPLETENESS",
+    "M07": "C_RAW_MULTIPLICITY", "M08": "C_BRANCH_SEMANTICS",
+    "M09": "P_CONTENT_ADDRESS", "M10": "D_CERTIFICATE_REPLAY",
+    "M11": "P_DEFAULT_NEGATIVE_COHORT", "M12": "C_PREFIX_TRACE",
+}
+TOKENS = {
+    "M01": "RIG_INVALID_PROVENANCE", "M02": "RIG_INVALID_PROVENANCE",
+    "M03": "NEGATIVE_CAUGHT:M03", "M04": "NEGATIVE_CAUGHT:M04",
+    "M05": "RIG_INVALID_PROVENANCE", "M06": "NEGATIVE_CAUGHT:M06",
+    "M07": "NEGATIVE_CAUGHT:M07", "M08": "NEGATIVE_CAUGHT:M08",
+    "M09": "RIG_INVALID_PROVENANCE", "M10": "NEGATIVE_CAUGHT:M10",
+    "M11": "RIG_INVALID_PROVENANCE", "M12": "NEGATIVE_CAUGHT:M12",
+}
+STALE = {
+    "M01": ["candidate_git_tree_relation"],
+    "M02": ["candidate_git_tree_relation"],
+    "M05": ["baseline_science_policy_binding"],
+    "M09": ["deliberately_stale_nested_payload_sha256"],
+}
+DOMAIN_TX = "foundation:PHY-TOPOLOGY-INSTRUMENT-CONTRACT:mutation-transaction:v2.4"
+DOMAIN_SIG = "foundation:PHY-TOPOLOGY-INSTRUMENT-CONTRACT:mutation-test-signature:v2.4"
+ZERO_COMMIT = "0" * 40
+CANDIDATE_COMMIT = "2" * 40
+CANDIDATE_TREE = hashlib.sha1(("tree:" + CANDIDATE_COMMIT).encode()).hexdigest()
+BUILT_EVENT_COMMIT = "4" * 40
+TRANSITION_EVENT_COMMIT = "6" * 40
+RESULT_COMMIT = "7" * 40
+FROZEN_OPERATION_SCHEDULE = ["atan-ratio"]
+EXPECTED_BUILT_RECEIPTS = [
+    "20260718T000002Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000002",
+    "20260718T000005Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000005",
+    "20260718T000006Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000006",
+    "20260718T000007Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000007",
+    "20260718T000008Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000008",
+    "20260718T000009Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000009",
+    "20260718T000010Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000010",
+]
+BUILT_GATE_ROLES = [
+    "candidate-source-closure", "exact-input-cohort", "detector-vectors", "negative-contract",
+    "orchestrator-default-deny", "toolchain-configuration", "static-validation-receipt",
+]
+SYNTHETIC_STORE: dict[str, bytes] = {}
+INPUT_ARTIFACTS_BY_ID: dict[str, dict] = {}
+ACTIVE_VALIDATOR: Draft202012Validator | None = None
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def canonical(value: object) -> bytes:
+    """JCS-compatible encoding for this synthetic I-JSON subset."""
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+
+
+def foundation_event_content_sha256(event: dict) -> str:
+    core = {key: value for key, value in event.items() if key not in {"id", "content_sha256", "_path"}}
+    stable = json.dumps(core, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    return sha_bytes(stable.encode())
+
+
+def sha_bytes(value: bytes) -> str:
+    return hashlib.sha256(value).hexdigest()
+
+
+def sha_file(path: Path) -> str:
+    return sha_bytes(path.read_bytes())
+
+
+def mid(label: str) -> str:
+    return "sha256:" + sha_bytes(label.encode())
+
+
+def manifest_id_for_bytes(data: bytes) -> str:
+    return "sha256:" + sha_bytes(data)
+
+
+def internal_manifest_id(value: dict) -> str:
+    core = {key: item for key, item in value.items() if key != "manifest_id"}
+    return "sha256:" + sha_bytes(canonical(core))
+
+
+def bind_internal_manifest_id(value: dict) -> dict:
+    value["manifest_id"] = internal_manifest_id(value)
+    return value
+
+
+def artifact(label: str, encoding: str = "canonical-json", *, payload: bytes | None = None) -> dict:
+    data = payload if payload is not None else canonical({"synthetic_design_payload": label})
+    path = f"synthetic/{label}"
+    if path in SYNTHETIC_STORE:
+        assert SYNTHETIC_STORE[path] == data, f"synthetic artifact path collision with unequal bytes: {path}"
+    SYNTHETIC_STORE[path] = data
+    return {
+        "path": path,
+        "sha256": sha_bytes(data),
+        "bytes": len(data),
+        "encoding": encoding,
+    }
+
+
+def resolve(item: dict) -> bytes:
+    data = SYNTHETIC_STORE[item["path"]]
+    assert len(data) == item["bytes"] and sha_bytes(data) == item["sha256"]
+    return data
+
+
+def resolve_path(path: str) -> bytes:
+    return SYNTHETIC_STORE[path]
+
+
+def source(label: str, language: str = "python") -> dict:
+    item = artifact(f"source/{label}", "utf-8-source")
+    item.update(language=language, entrypoint="main")
+    return item
+
+
+def bindings(tag: str) -> dict:
+    return {
+        "candidate_commit": ZERO_COMMIT,
+        "candidate_tree": "1" * 40,
+        "source_closure_manifest": artifact(f"{tag}-source-closure"),
+        "orchestrator_source": source(f"{tag}-orchestrator.py"),
+        "configuration": artifact(f"{tag}-configuration"),
+        "toolchain_lock": artifact(f"{tag}-toolchain"),
+        "seed_manifest": artifact(f"{tag}-seeds"),
+        "policy_manifest": artifact(f"{tag}-policy"),
+    }
+
+
+def neighbor_contract(tag: str = "control") -> dict:
+    return {
+        "algorithm_id": "build_site_neighbors-global-first-occurrence-v2.4",
+        "source_order": "scan global raw edge index e from 0 through src.len-1; set i=src[e], j=dst[e]",
+        "duplicate_rule": "append j to neighbors[i] iff neighbors[i] does not already contain j; never sort; first global occurrence wins",
+        "derived_neighbor_list": artifact(f"{tag}-derived-neighbors"),
+        "derivation_trace": artifact(f"{tag}-neighbor-trace"),
+    }
+
+
+def current_input(control_id: str, mode: str, tag: str) -> dict:
+    dressed = mode == "gauge-dressed-normative"
+    scalar = control_id in {"CUT-POS-NEG", "BRANCH-ATAN-VS-ATAN2"}
+    return {
+        "mode": mode,
+        "n_nodes": 2,
+        "n_edges": 4,
+        "src": artifact(f"{tag}-src", "little-endian-u32-v1"),
+        "dst": artifact(f"{tag}-dst", "little-endian-u32-v1"),
+        "row_ptr": artifact(f"{tag}-row-ptr", "little-endian-u32-v1"),
+        "frames": artifact(f"{tag}-frames", "mat3-f32-word-row-major-v2.4"),
+        "gauge_links": artifact(f"{tag}-links", "mat3-f32-word-row-major-v2.4") if dressed else None,
+        "raw_edge_order": "stored-array-order-no-dedup-no-reorder",
+        "numeric_policy": "binary32-round-after-every-named-operation-v2.4",
+        "neighbor_derivation": neighbor_contract(tag) if mode == "bare-diagnostic" else None,
+        "s0_triviality_input": artifact(f"{tag}-s0-triviality-input") if control_id == "S0-SMOOTH-PERIODIC-RZ" else None,
+        "scalar_adversary_input": artifact(f"{tag}-scalar") if scalar else None,
+    }
+
+
+def successor_input(control_id: str, tag: str) -> dict:
+    k0_star = control_id == "K0-STAR-NONCONSTANT"
+    return {
+        "source_complex": artifact(f"{tag}-source-complex", "oriented-complex-v2.4"),
+        "source_orientation": artifact(f"{tag}-source-orientation", "integer-chain-v2.4"),
+        "target_complex": artifact(f"{tag}-target-complex", "oriented-complex-v2.4"),
+        "target_orientation": artifact(f"{tag}-target-orientation", "integer-chain-v2.4"),
+        "simplicial_map": artifact(f"{tag}-simplicial-map", "vertex-map-v2.4"),
+        "subdivision_transport": artifact(f"{tag}-subdivision", "subdivision-v2.4"),
+        "selected_target_cell": artifact(f"{tag}-selected-cell", "oriented-cell-v2.4"),
+        "certificate_input_bundle": artifact(f"{tag}-certificate-input"),
+        "k0_star_contiguity_input": artifact(f"{tag}-k0-contiguity") if k0_star else None,
+        "k0_star_chain_input": artifact(f"{tag}-k0-chain") if k0_star else None,
+    }
+
+
+def input_manifest(
+    control_id: str,
+    *,
+    fixture_class: str | None = None,
+    mode: str | None = None,
+    instance_index: int = 0,
+    subdivision_level: int | None = None,
+) -> dict:
+    successor = control_id == "K0-STAR-NONCONSTANT"
+    default_fixtures = {
+        "S0-SMOOTH-PERIODIC-RZ": "smooth-trivial-null",
+        "CUT-POS-NEG": "cutoff-adversary",
+        "BRANCH-ATAN-VS-ATAN2": "atan-branch-adversary",
+        "K0-STAR-NONCONSTANT": "known-degree-zero",
+    }
+    if control_id in {"K0-CONSTANT", "K0-STAR-NONCONSTANT", "K1-IDENTITY", "K-1-SWAP01", "KADD-TWO-IDENTITIES"}:
+        successor = True
+    selected_fixture = fixture_class or default_fixtures[control_id]
+    selected_mode = mode or ("gauge-dressed-normative" if control_id == "S0-SMOOTH-PERIODIC-RZ" else "bare-diagnostic")
+    tag = f"input-{control_id}-{instance_index}-L{subdivision_level if successor else 'NA'}"
+    value = {
+        "schema_version": "phy-topology-instrument-manifest-v2.4",
+        "manifest_phase": "input-manifest",
+        "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "design_only": False,
+        "execution_authorized": False,
+        "evidence_class": "content-addressed-input-only",
+        "manifest_id": mid("temporary"),
+        "control_id": control_id,
+        "instrument_track": "successor-oriented-degree" if successor else "current-meter-characterization",
+        "fixture_class": selected_fixture,
+        "instance_index": instance_index,
+        "subdivision_level": (0 if subdivision_level is None else subdivision_level) if successor else None,
+        "bindings": bindings(tag),
+        "current_input": None if successor else current_input(control_id, selected_mode, tag),
+        "successor_input": successor_input(control_id, tag) if successor else None,
+        "expected_both_way_tokens": (
+            ["TOPOLOGY_INSTRUMENT_VALID", "SUCCESSOR_ESTIMATOR_K0_MISMATCH"]
+            if control_id == "K0-STAR-NONCONSTANT" else
+            (["TOPOLOGY_INSTRUMENT_VALID", "TOPOLOGY_INSTRUMENT_INVALID"] if successor else
+             ["CURRENT_METER_NULL_VALID", "CURRENT_METER_NULL_INVALID"])
+        ),
+    }
+    return bind_internal_manifest_id(value)
+
+
+def build_input_cohort(catalog: dict, validator: Draft202012Validator) -> tuple[list[dict], dict, dict]:
+    manifests: list[dict] = []
+    for row in catalog["control_cohort"]["current_controls"]:
+        for instance_index in range(row["count"]):
+            manifests.append(input_manifest(
+                row["control_id"], fixture_class=row["fixture_class"], mode=row["mode"],
+                instance_index=instance_index,
+            ))
+    for row in catalog["control_cohort"]["successor_controls"]:
+        assert row["count"] == len(row["levels"])
+        for instance_index, level in enumerate(row["levels"]):
+            manifests.append(input_manifest(
+                row["control_id"], fixture_class=row["fixture_class"],
+                instance_index=instance_index, subdivision_level=level,
+            ))
+    assert len(manifests) == 74
+    artifacts = []
+    INPUT_ARTIFACTS_BY_ID.clear()
+    for ordinal, manifest in enumerate(manifests):
+        assert_valid(validator, f"cohort-input-{ordinal:02d}", manifest)
+        assert manifest["manifest_id"] == internal_manifest_id(manifest)
+        item = artifact(
+            f"input-manifests/{ordinal:02d}-{manifest['control_id']}-{manifest['instance_index']}.json",
+            payload=canonical(manifest),
+        )
+        artifacts.append(item)
+        assert manifest["manifest_id"] not in INPUT_ARTIFACTS_BY_ID
+        INPUT_ARTIFACTS_BY_ID[manifest["manifest_id"]] = item
+    ids = [manifest["manifest_id"] for manifest in manifests]
+    cohort = bind_internal_manifest_id({
+        "schema_version": "phy-topology-instrument-manifest-v2.4",
+        "manifest_phase": "input-cohort-manifest",
+        "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "design_only": False,
+        "execution_authorized": False,
+        "evidence_class": "content-addressed-input-cohort-only",
+        "manifest_id": mid("temporary"),
+        "immutable": True,
+        "input_manifest_ids": ids,
+        "input_manifests": artifacts,
+        "mutation_ids": MUTATION_IDS,
+    })
+    assert_valid(validator, "exact-74-input-cohort", cohort)
+    cohort_artifact = artifact("input-cohort/exact-74.json", payload=canonical(cohort))
+    return manifests, cohort, cohort_artifact
+
+
+def detector_manifest(vector_id: str) -> dict:
+    return bind_internal_manifest_id({
+        "schema_version": "phy-topology-instrument-manifest-v2.4",
+        "manifest_phase": "detector-vector-manifest",
+        "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "design_only": False,
+        "execution_authorized": False,
+        "evidence_class": "non-scientific-planted-detector-vector",
+        "manifest_id": mid("temporary"),
+        "vector_id": vector_id,
+        "detector_ids": ["M06", "M12"] if vector_id.endswith("PREFIX") else ["M10"],
+        "source_input_manifest": artifact(f"{vector_id}-input"),
+        "planted_trace": artifact(f"{vector_id}-trace"),
+        "planted_result": artifact(f"{vector_id}-result"),
+        "construction_spec": artifact(f"{vector_id}-construction"),
+        "independent_expected_replay": artifact(f"{vector_id}-replay"),
+        "forbidden_inferences": ["runtime-output", "scientific-evidence", "physical-particle-identity", "continuum-topology"],
+    })
+
+
+def test_binding(domain: bytes, value: object) -> str:
+    return sha_bytes(domain + b"\x00" + canonical(value))
+
+
+def resign_nested_invocation(state: dict) -> None:
+    invocation = state["invocation_authority"]["nested_invocation"]
+    state["invocation_authority"]["nested_invocation_id"] = manifest_id_for_bytes(canonical(invocation))
+    state["invocation_authority"]["nested_invocation_test_binding"] = test_binding(
+        b"topology-v2.4-nested-test-invocation", invocation
+    )
+
+
+def rebind_source(state: dict, payload: bytes) -> None:
+    state["source_closure"]["payload"] = payload
+    digest = sha_bytes(payload)
+    state["source_closure"]["declared_sha256"] = digest
+    state["source_closure"]["parent_child_id"] = "sha256:" + digest
+    state["source_closure"]["rebind_trace_complete"] = True
+
+
+def set_graph(state: dict, *, n_nodes: int, src: list[int], dst: list[int], row_ptr: list[int], gauge_links: list[str]) -> None:
+    graph = {"n_nodes": n_nodes, "n_edges": len(src), "src": src, "dst": dst, "row_ptr": row_ptr, "gauge_links": gauge_links}
+    state["graph"]["bundle"] = graph
+    state["graph"]["declared_sha256"] = sha_bytes(canonical(graph))
+    state["graph"]["coherent_rebind_complete"] = True
+    state["graph"]["reverse_link_words"] = [f"transpose({word})" for word in gauge_links]
+    state["graph"]["declared_reverse_link_words"] = [f"transpose({word})" for word in gauge_links]
+    state["raw_parallel_destinations"] = dst.copy()
+
+
+def baseline_probe_state(input_manifest_ids: list[str] | None = None) -> dict:
+    payload = [11, 22, 33]
+    nested_invocation = {
+        "mutation_cohort": MUTATION_IDS.copy(),
+        "scope": "one-isolated-test-only-probe",
+        "launch_capability": False,
+        "science_capability": False,
+    }
+    exact_input_ids = input_manifest_ids if input_manifest_ids is not None else [mid(f"input-{index:02d}") for index in range(74)]
+    assert len(exact_input_ids) == len(set(exact_input_ids)) == 74
+    outer_authority = {
+        "mutation_cohort": MUTATION_IDS.copy(),
+        "input_manifest_ids": exact_input_ids.copy(),
+        "immutable": True,
+        "test_only": True,
+    }
+    state = {
+        "invocation_authority": {
+            "nested_invocation": nested_invocation,
+            "nested_invocation_id": "",
+            "nested_invocation_test_binding": "",
+            "outer_authority": outer_authority,
+            "outer_authority_test_binding": test_binding(b"topology-v2.4-outer-test-authority", outer_authority),
+            "signer_role": "negative-test-only",
+        },
+        "no_overwrite": {"result_path_exists": False, "exclusive_create": True, "atomic_directory": True},
+        "schema_phase": {"schema_valid": True, "phase": "mutation-transaction-envelope", "closed_roles": True},
+        "nested_payload": payload,
+        "nested_declared_sha256": sha_bytes(canonical(payload)),
+        "source_closure": {"payload": b"baseline-source-v2.4", "declared_sha256": "", "parent_child_id": "", "rebind_trace_complete": False},
+        "toolchain_config_seeds": {
+            "toolchain_actual": sha_bytes(b"toolchain"), "toolchain_declared": sha_bytes(b"toolchain"),
+            "configuration_actual": sha_bytes(b"configuration"), "configuration_declared": sha_bytes(b"configuration"),
+            "seeds_actual": sha_bytes(b"seeds"), "seeds_declared": sha_bytes(b"seeds"),
+        },
+        "policy_mode": "exact-binary32-zero",
+        "expected_policy_mode": "exact-binary32-zero",
+        "graph": {"bundle": {}, "declared_sha256": "", "coherent_rebind_complete": False, "reverse_link_words": [], "declared_reverse_link_words": []},
+        "finite_binary32_words": ["00000000", "3f800000", "bf800000"],
+        "raw_parallel_destinations": [7, 7, 7, 7],
+        "branch_opcode": "atan-ratio",
+        "expected_branch_opcode": "atan-ratio",
+        "local_record_keys": ["r0", "r1", "r2"],
+        "expected_record_keys": ["r0", "r1", "r2"],
+        "prefix_record_order": ["r0", "r1", "r2"],
+        "expected_prefix_order": ["r0", "r1", "r2"],
+        "orientation_sign": 1,
+        "expected_degree_sign": 1,
+        "certificate_result": 1,
+        "certificate_replay_result": 1,
+        "gauge_link_expression": "R_i * transpose(R_j)",
+        "expected_gauge_link_expression": "R_i * transpose(R_j)",
+        "s0_triviality": {"certificate_valid": True, "replay_valid": True, "degree": 0},
+        "s0_interval": {"construction_valid": True, "replay_valid": True, "lower": -1, "upper": 1},
+        "k0_contiguity": {"certificate_valid": True, "replay_valid": True, "expected_degree": 0},
+        "k0_chain": {"certificate_valid": True, "replay_valid": True, "chain_boundary_zero": True},
+        "scale_certificate": {"valid": True, "instrument_resolution": 24, "required_resolution": 24},
+        "planted_positive": {"trace_valid": True, "expected": "caught", "observed": "caught"},
+        "strongest_null": {"trace_valid": True, "expected": "null", "observed": "null"},
+    }
+    resign_nested_invocation(state)
+    rebind_source(state, state["source_closure"]["payload"])
+    set_graph(
+        state,
+        n_nodes=8, src=[0, 0, 0, 0], dst=[7, 7, 7, 7], row_ptr=[0, 4, 4, 4, 4, 4, 4, 4, 4],
+        gauge_links=["g0", "g1", "g2", "g3"],
+    )
+    return state
+
+
+def construct_probe(mutation_id: str, input_manifest_ids: list[str] | None = None) -> dict:
+    baseline = baseline_probe_state(input_manifest_ids)
+    mutated = copy.deepcopy(baseline)
+    if mutation_id == "M01":
+        baseline_bytes = b"fn skyrmion_charge_bare() { 1 }\n"
+        at = baseline_bytes.index(b"1")
+        mutated_bytes = baseline_bytes[:at] + bytes([baseline_bytes[at] ^ 0x01]) + baseline_bytes[at + 1:]
+        operation = {"kind": "flip-byte", "offset_policy": "first non-whitespace byte after skyrmion_charge_bare declaration", "xor_hex": "01"}
+    elif mutation_id == "M02":
+        baseline_bytes = b"fn mat3_trace() { a + b + c }\n"
+        mutated_bytes = b"fn mat3_trace();\n"
+        operation = {"kind": "delete-declaration-body", "declaration": "mat3_trace"}
+    elif mutation_id == "M03":
+        baseline_value = [0, 1, 2, 3, 4]
+        mutated_value = [1, 0, 2, 3, 4]
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["orientation_sign"] = -1
+        operation = {"kind": "swap-oriented-cell-vertices", "cell_index": 0, "positions": [0, 1], "leave_expected_degree_unchanged": True}
+    elif mutation_id == "M04":
+        baseline_value = "R_i * transpose(R_j)"
+        mutated_value = "transpose(R_i) * R_j"
+        baseline_bytes, mutated_bytes = baseline_value.encode(), mutated_value.encode()
+        mutated["gauge_link_expression"] = mutated_value
+        operation = {"kind": "replace-expression", "from": baseline_value, "to": mutated_value}
+    elif mutation_id == "M05":
+        baseline_value = {"zero_rule": "exact-binary32-zero"}
+        mutated_value = {"zero_rule": "absolute-tolerance", "tolerance": "1/10"}
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["policy_mode"] = "absolute-tolerance-1/10"
+        operation = {"kind": "replace-exact-zero-with-absolute-tolerance", "tolerance": "1/10"}
+    elif mutation_id == "M06":
+        baseline_value = [{"key": key, "value": index} for index, key in enumerate(baseline["local_record_keys"])]
+        mutated_value = baseline_value[1:]
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["local_record_keys"] = mutated["local_record_keys"][1:]
+        operation = {"kind": "delete-real-planted-contribution-record", "canonical_key_index": 0, "retain_reported_total": True, "forbid_scaffold_target": True}
+    elif mutation_id == "M07":
+        baseline_value = {"n_nodes": 8, "src": [0, 0, 0, 0], "dst": [7, 7, 7, 7], "n_edges": 4, "row_ptr": [0, 4, 4, 4, 4, 4, 4, 4, 4], "gauge_links": ["g0", "g1", "g2", "g3"]}
+        mutated_value = {"n_nodes": 8, "src": [0], "dst": [7], "n_edges": 1, "row_ptr": [0, 1, 1, 1, 1, 1, 1, 1, 1], "gauge_links": ["g0"]}
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["raw_parallel_destinations"] = [7]
+        operation = {"kind": "deduplicate-parallel-destinations", "fixture_id": "A0-L1-PARALLEL", "coherently_recompute": ["src", "dst", "row_ptr", "n_edges"]}
+    elif mutation_id == "M08":
+        baseline_value, mutated_value = "atan-ratio", "atan2"
+        baseline_bytes, mutated_bytes = baseline_value.encode(), mutated_value.encode()
+        mutated["branch_opcode"] = mutated_value
+        operation = {"kind": "replace-operation", "from": "atan(numerator/denominator)", "to": "atan2(numerator,denominator)"}
+    elif mutation_id == "M09":
+        baseline_value = baseline["nested_payload"]
+        mutated_value = [baseline_value[1], baseline_value[0], *baseline_value[2:]]
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["nested_payload"] = mutated_value
+        operation = {"kind": "swap-canonical-array-elements", "indices": [0, 1], "retain_declared_sha256": True}
+    elif mutation_id == "M10":
+        baseline_value, mutated_value = 1, 2
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["certificate_result"] = mutated_value
+        operation = {"kind": "increment-real-planted-certificate-result", "delta": 1, "retain_planted_trace": True, "retain_candidate_output": True, "forbid_scaffold_target": True}
+    elif mutation_id == "M11":
+        baseline_value = MUTATION_IDS.copy()
+        mutated_value = [item for item in baseline_value if item != "M10"]
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["invocation_authority"]["nested_invocation"]["mutation_cohort"] = mutated_value
+        resign_nested_invocation(mutated)
+        operation = {"kind": "remove-mutation-id", "mutation_id": "M10", "outer_supervisor_unchanged": True}
+    elif mutation_id == "M12":
+        baseline_value = [{"key": key, "prefix": index + 1} for index, key in enumerate(baseline["prefix_record_order"])]
+        mutated_value = list(reversed(baseline_value))
+        baseline_bytes, mutated_bytes = canonical(baseline_value), canonical(mutated_value)
+        mutated["prefix_record_order"] = list(reversed(mutated["prefix_record_order"]))
+        operation = {"kind": "reverse-real-planted-prefix-record-order", "retain_final_total": True, "preserve_complete_record_set": True, "forbid_scaffold_target": True}
+    else:
+        raise AssertionError(mutation_id)
+    if mutation_id in {"M01", "M02", "M04", "M08"}:
+        rebind_source(baseline, baseline_bytes)
+        if mutation_id in {"M04", "M08"}:
+            rebind_source(mutated, mutated_bytes)
+        else:
+            mutated["source_closure"]["payload"] = mutated_bytes
+    if mutation_id == "M07":
+        set_graph(
+            mutated, n_nodes=8, src=[0], dst=[7], row_ptr=[0, 1, 1, 1, 1, 1, 1, 1, 1], gauge_links=["g0"],
+        )
+    assert baseline_bytes != mutated_bytes
+    return {"operation": operation, "baseline_bytes": baseline_bytes, "mutated_bytes": mutated_bytes, "baseline_state": baseline, "mutated_state": mutated}
+
+
+def token_from_observed_false(mutation_id: str, predicate: str) -> str:
+    if predicate in {"P_SOURCE_CLOSURE", "P_POLICY_BINDING", "P_CONTENT_ADDRESS", "P_DEFAULT_NEGATIVE_COHORT"}:
+        return "RIG_INVALID_PROVENANCE"
+    return f"NEGATIVE_CAUGHT:{mutation_id}"
+
+
+def p_invocation_authority(state: dict) -> bool:
+    value = state["invocation_authority"]
+    nested = value["nested_invocation"]
+    outer = value["outer_authority"]
+    return (
+        value["signer_role"] == "negative-test-only"
+        and value["nested_invocation_id"] == manifest_id_for_bytes(canonical(nested))
+        and value["nested_invocation_test_binding"] == test_binding(b"topology-v2.4-nested-test-invocation", nested)
+        and value["outer_authority_test_binding"] == test_binding(b"topology-v2.4-outer-test-authority", outer)
+        and outer["immutable"] is True and outer["test_only"] is True
+        and nested["launch_capability"] is False and nested["science_capability"] is False
+    )
+
+
+def p_no_overwrite(state: dict) -> bool:
+    fact = state["no_overwrite"]
+    return not fact["result_path_exists"] and fact["exclusive_create"] and fact["atomic_directory"]
+
+
+def p_schema_phase(state: dict) -> bool:
+    fact = state["schema_phase"]
+    return fact == {"schema_valid": True, "phase": "mutation-transaction-envelope", "closed_roles": True}
+
+
+def p_content_address(state: dict) -> bool:
+    return sha_bytes(canonical(state["nested_payload"])) == state["nested_declared_sha256"]
+
+
+def p_source_closure(state: dict) -> bool:
+    fact = state["source_closure"]
+    digest = sha_bytes(fact["payload"])
+    return fact["declared_sha256"] == digest and fact["parent_child_id"] == "sha256:" + digest and fact["rebind_trace_complete"]
+
+
+def p_toolchain_config_seeds(state: dict) -> bool:
+    fact = state["toolchain_config_seeds"]
+    return all(fact[f"{role}_actual"] == fact[f"{role}_declared"] for role in ("toolchain", "configuration", "seeds"))
+
+
+def p_policy_binding(state: dict) -> bool:
+    return state["policy_mode"] == state["expected_policy_mode"] == "exact-binary32-zero"
+
+
+def p_default_negative_cohort(state: dict) -> bool:
+    value = state["invocation_authority"]
+    nested = value["nested_invocation"]["mutation_cohort"]
+    outer = value["outer_authority"]
+    return (
+        nested == MUTATION_IDS and outer["mutation_cohort"] == MUTATION_IDS
+        and len(outer["input_manifest_ids"]) == len(set(outer["input_manifest_ids"])) == 74
+    )
+
+
+def p_graph_shape(state: dict) -> bool:
+    fact = state["graph"]
+    graph = fact["bundle"]
+    return (
+        graph["n_nodes"] == len(graph["row_ptr"]) - 1
+        and graph["n_edges"] == len(graph["src"]) == len(graph["dst"]) == len(graph["gauge_links"])
+        and graph["row_ptr"][0] == 0 and graph["row_ptr"][-1] == graph["n_edges"]
+        and all(graph["row_ptr"][index] <= graph["row_ptr"][index + 1] for index in range(graph["n_nodes"]))
+        and all(0 <= endpoint < graph["n_nodes"] for endpoint in graph["src"] + graph["dst"])
+        and all(
+            all(graph["src"][edge] == node for edge in range(graph["row_ptr"][node], graph["row_ptr"][node + 1]))
+            for node in range(graph["n_nodes"])
+        )
+        and fact["declared_sha256"] == sha_bytes(canonical(graph)) and fact["coherent_rebind_complete"]
+    )
+
+
+def p_finite_binary32_words(state: dict) -> bool:
+    return all(len(word) == 8 and int(word, 16) & 0x7F800000 != 0x7F800000 for word in state["finite_binary32_words"])
+
+
+def p_reverse_link_convention(state: dict) -> bool:
+    fact = state["graph"]
+    graph = fact["bundle"]
+    expected = [f"transpose({word})" for word in graph["gauge_links"]]
+    return fact["reverse_link_words"] == fact["declared_reverse_link_words"] == expected
+
+
+def c_raw_multiplicity(state: dict) -> bool:
+    return state["raw_parallel_destinations"] == [7, 7, 7, 7]
+
+
+def c_branch_semantics(state: dict) -> bool:
+    return state["branch_opcode"] == state["expected_branch_opcode"] == "atan-ratio"
+
+
+def c_local_completeness(state: dict) -> bool:
+    return len(state["local_record_keys"]) == len(state["expected_record_keys"]) and set(state["local_record_keys"]) == set(state["expected_record_keys"])
+
+
+def c_prefix_trace(state: dict) -> bool:
+    return state["prefix_record_order"] == state["expected_prefix_order"]
+
+
+def s_degree_sign(state: dict) -> bool:
+    return state["orientation_sign"] == state["expected_degree_sign"]
+
+
+def d_certificate_replay(state: dict) -> bool:
+    return state["certificate_result"] == state["certificate_replay_result"]
+
+
+def s_pure_gauge_null(state: dict) -> bool:
+    return state["gauge_link_expression"] == state["expected_gauge_link_expression"]
+
+
+def s0_triviality_replay(state: dict) -> bool:
+    fact = state["s0_triviality"]
+    return fact["certificate_valid"] and fact["replay_valid"] and fact["degree"] == 0
+
+
+def s0_interval_replay(state: dict) -> bool:
+    fact = state["s0_interval"]
+    return fact["construction_valid"] and fact["replay_valid"] and fact["lower"] <= fact["upper"]
+
+
+def k0_star_contiguity_replay(state: dict) -> bool:
+    fact = state["k0_contiguity"]
+    return fact["certificate_valid"] and fact["replay_valid"] and fact["expected_degree"] == 0
+
+
+def k0_star_chain_replay(state: dict) -> bool:
+    fact = state["k0_chain"]
+    return fact["certificate_valid"] and fact["replay_valid"] and fact["chain_boundary_zero"]
+
+
+def p_scale_certificate(state: dict) -> bool:
+    fact = state["scale_certificate"]
+    return fact["valid"] and fact["instrument_resolution"] >= fact["required_resolution"]
+
+
+def p_planted_positive(state: dict) -> bool:
+    fact = state["planted_positive"]
+    return fact["trace_valid"] and fact["expected"] == fact["observed"] == "caught"
+
+
+def p_strongest_null(state: dict) -> bool:
+    fact = state["strongest_null"]
+    return fact["trace_valid"] and fact["expected"] == fact["observed"] == "null"
+
+
+PREDICATE_EVALUATORS = {
+    "P_INVOCATION_AUTHORITY": p_invocation_authority,
+    "P_NO_OVERWRITE": p_no_overwrite,
+    "P_SCHEMA_PHASE": p_schema_phase,
+    "P_CONTENT_ADDRESS": p_content_address,
+    "P_SOURCE_CLOSURE": p_source_closure,
+    "P_TOOLCHAIN_CONFIG_SEEDS": p_toolchain_config_seeds,
+    "P_POLICY_BINDING": p_policy_binding,
+    "P_DEFAULT_NEGATIVE_COHORT": p_default_negative_cohort,
+    "P_GRAPH_SHAPE": p_graph_shape,
+    "P_FINITE_BINARY32_WORDS": p_finite_binary32_words,
+    "P_REVERSE_LINK_CONVENTION": p_reverse_link_convention,
+    "C_RAW_MULTIPLICITY": c_raw_multiplicity,
+    "C_BRANCH_SEMANTICS": c_branch_semantics,
+    "C_LOCAL_COMPLETENESS": c_local_completeness,
+    "C_PREFIX_TRACE": c_prefix_trace,
+    "S_DEGREE_SIGN": s_degree_sign,
+    "D_CERTIFICATE_REPLAY": d_certificate_replay,
+    "S_PURE_GAUGE_NULL": s_pure_gauge_null,
+    "S0_TRIVIALITY_REPLAY": s0_triviality_replay,
+    "S0_INTERVAL_REPLAY": s0_interval_replay,
+    "K0_STAR_CONTIGUITY_REPLAY": k0_star_contiguity_replay,
+    "K0_STAR_CHAIN_REPLAY": k0_star_chain_replay,
+    "P_SCALE_CERTIFICATE": p_scale_certificate,
+    "P_PLANTED_POSITIVE": p_planted_positive,
+    "P_STRONGEST_NULL": p_strongest_null,
+}
+
+
+def evaluate_predicates(state: dict) -> dict[str, bool]:
+    assert list(PREDICATE_EVALUATORS) == PREDICATES
+    return {predicate: bool(PREDICATE_EVALUATORS[predicate](state)) for predicate in PREDICATES}
+
+
+def tamper_exact_predicate(predicate: str, input_manifest_ids: list[str] | None = None) -> dict:
+    state = baseline_probe_state(input_manifest_ids)
+    if predicate == "P_INVOCATION_AUTHORITY":
+        state["invocation_authority"]["nested_invocation_test_binding"] = sha_bytes(b"tampered")
+    elif predicate == "P_NO_OVERWRITE":
+        state["no_overwrite"]["result_path_exists"] = True
+    elif predicate == "P_SCHEMA_PHASE":
+        state["schema_phase"]["closed_roles"] = False
+    elif predicate == "P_CONTENT_ADDRESS":
+        state["nested_payload"].append(44)
+    elif predicate == "P_SOURCE_CLOSURE":
+        state["source_closure"]["payload"] += b"-tampered"
+    elif predicate == "P_TOOLCHAIN_CONFIG_SEEDS":
+        state["toolchain_config_seeds"]["toolchain_actual"] = sha_bytes(b"tampered-toolchain")
+    elif predicate == "P_POLICY_BINDING":
+        state["policy_mode"] = "absolute-tolerance"
+    elif predicate == "P_DEFAULT_NEGATIVE_COHORT":
+        state["invocation_authority"]["nested_invocation"]["mutation_cohort"] = MUTATION_IDS[:-1]
+        resign_nested_invocation(state)
+    elif predicate == "P_GRAPH_SHAPE":
+        state["graph"]["bundle"]["row_ptr"][-1] = 3
+    elif predicate == "P_FINITE_BINARY32_WORDS":
+        state["finite_binary32_words"][0] = "7fc00000"
+    elif predicate == "P_REVERSE_LINK_CONVENTION":
+        state["graph"]["reverse_link_words"][0] = "not-a-transpose"
+    elif predicate == "C_RAW_MULTIPLICITY":
+        set_graph(state, n_nodes=8, src=[0], dst=[7], row_ptr=[0, 1, 1, 1, 1, 1, 1, 1, 1], gauge_links=["g0"])
+    elif predicate == "C_BRANCH_SEMANTICS":
+        state["branch_opcode"] = "atan2"
+    elif predicate == "C_LOCAL_COMPLETENESS":
+        state["local_record_keys"].pop()
+    elif predicate == "C_PREFIX_TRACE":
+        state["prefix_record_order"].reverse()
+    elif predicate == "S_DEGREE_SIGN":
+        state["orientation_sign"] = -1
+    elif predicate == "D_CERTIFICATE_REPLAY":
+        state["certificate_result"] += 1
+    elif predicate == "S_PURE_GAUGE_NULL":
+        state["gauge_link_expression"] = "transpose(R_i) * R_j"
+    elif predicate == "S0_TRIVIALITY_REPLAY":
+        state["s0_triviality"]["replay_valid"] = False
+    elif predicate == "S0_INTERVAL_REPLAY":
+        state["s0_interval"]["lower"], state["s0_interval"]["upper"] = 2, 1
+    elif predicate == "K0_STAR_CONTIGUITY_REPLAY":
+        state["k0_contiguity"]["replay_valid"] = False
+    elif predicate == "K0_STAR_CHAIN_REPLAY":
+        state["k0_chain"]["chain_boundary_zero"] = False
+    elif predicate == "P_SCALE_CERTIFICATE":
+        state["scale_certificate"]["instrument_resolution"] = 23
+    elif predicate == "P_PLANTED_POSITIVE":
+        state["planted_positive"]["observed"] = "missed"
+    elif predicate == "P_STRONGEST_NULL":
+        state["strongest_null"]["observed"] = "non-null"
+    else:
+        raise AssertionError(predicate)
+    return state
+
+
+def replay_from_evaluation(evaluation: dict[str, bool], applicability_sha: str) -> list[dict]:
+    false_positions = [index for index, predicate in enumerate(PREDICATES) if not evaluation[predicate]]
+    assert false_positions
+    stop = false_positions[0]
+    rows = []
+    for index, predicate in enumerate(PREDICATES):
+        if index < stop:
+            status, mutated_pass, evaluated = "PASS", True, True
+        elif index == stop:
+            status, mutated_pass, evaluated = "FIRST_FALSE", False, True
+        else:
+            status, mutated_pass, evaluated = "NOT_REACHED_AFTER_FIRST_FALSE", False, False
+        rows.append({
+            "order": index + 1,
+            "predicate": predicate,
+            "applicability_source_sha256": applicability_sha,
+            "status": status,
+            "baseline_pass": True,
+            "mutated_pass": mutated_pass,
+            "evaluated": evaluated,
+        })
+    return rows
+
+
+def mutation_envelope(mutation_id: str, input_ids: list[str]) -> dict:
+    probe = construct_probe(mutation_id, input_ids)
+    evaluation = evaluate_predicates(probe["mutated_state"])
+    assert len(input_ids) == len(set(input_ids)) == 74
+    supervisor_value = {"mutation_ids": MUTATION_IDS, "input_manifest_ids": input_ids, "immutable": True}
+    supervisor_artifact = artifact("immutable-supervisor", payload=canonical(supervisor_value))
+    applicability_value = {
+        "version": "v2.4",
+        "mutation_id": mutation_id,
+        "source": "frozen-negative-contract",
+        "predicate_records": [
+            {"order": index + 1, "predicate": predicate, "applicable": True, "na_reason": None}
+            for index, predicate in enumerate(PREDICATES)
+        ],
+    }
+    applicability_artifact = artifact(f"frozen-applicability-v2.4-{mutation_id}", payload=canonical(applicability_value))
+    baseline_policy = artifact("baseline-policy")
+    mutated_policy = artifact("mutated-policy-M05" if mutation_id == "M05" else "rebound-policy")
+    baseline_leaf = {"role": "leaf", "artifact_sha256": sha_bytes(probe["baseline_bytes"])}
+    mutated_leaf = {"role": "leaf", "artifact_sha256": sha_bytes(probe["mutated_bytes"])}
+    baseline_leaf_bytes, mutated_leaf_bytes = canonical(baseline_leaf), canonical(mutated_leaf)
+    baseline_leaf_id, mutated_leaf_id = manifest_id_for_bytes(baseline_leaf_bytes), manifest_id_for_bytes(mutated_leaf_bytes)
+    baseline_parent = {"role": "containing-manifest", "child_id": baseline_leaf_id, "mutation_id": mutation_id}
+    mutated_parent = {"role": "containing-manifest", "child_id": mutated_leaf_id, "mutation_id": mutation_id}
+    baseline_parent_bytes, mutated_parent_bytes = canonical(baseline_parent), canonical(mutated_parent)
+    baseline_parent_id, mutated_parent_id = manifest_id_for_bytes(baseline_parent_bytes), manifest_id_for_bytes(mutated_parent_bytes)
+    baseline_invocation = {"role": "test-invocation", "child_id": baseline_parent_id, "supervisor_sha256": supervisor_artifact["sha256"]}
+    mutated_invocation = {"role": "test-invocation", "child_id": mutated_parent_id, "supervisor_sha256": supervisor_artifact["sha256"]}
+    baseline_invocation_bytes, mutated_invocation_bytes = canonical(baseline_invocation), canonical(mutated_invocation)
+    baseline_id, mutated_id = manifest_id_for_bytes(baseline_invocation_bytes), manifest_id_for_bytes(mutated_invocation_bytes)
+    rebind_nodes = [
+        {"order": 1, "role": "leaf", "baseline_preimage": artifact(f"{mutation_id}-leaf-baseline-preimage", payload=baseline_leaf_bytes), "mutated_preimage": artifact(f"{mutation_id}-leaf-mutated-preimage", payload=mutated_leaf_bytes), "baseline_id": baseline_leaf_id, "mutated_id": mutated_leaf_id, "consumes_prior_mutated_id": None, "reason": "changed leaf bytes"},
+        {"order": 2, "role": "containing-manifest", "baseline_preimage": artifact(f"{mutation_id}-parent-baseline-preimage", payload=baseline_parent_bytes), "mutated_preimage": artifact(f"{mutation_id}-parent-mutated-preimage", payload=mutated_parent_bytes), "baseline_id": baseline_parent_id, "mutated_id": mutated_parent_id, "consumes_prior_mutated_id": mutated_leaf_id, "reason": "parent consumes rebound leaf"},
+        {"order": 3, "role": "test-invocation", "baseline_preimage": artifact(f"{mutation_id}-invocation-baseline-preimage", payload=baseline_invocation_bytes), "mutated_preimage": artifact(f"{mutation_id}-invocation-mutated-preimage", payload=mutated_invocation_bytes), "baseline_id": baseline_id, "mutated_id": mutated_id, "consumes_prior_mutated_id": mutated_parent_id, "reason": "test invocation consumes rebound parent"},
+    ]
+    core = {
+        "mutation_id": mutation_id,
+        "supervisor_sha256": supervisor_artifact["sha256"],
+        "baseline_manifest_id": baseline_id,
+        "mutated_manifest_id": mutated_id,
+        "baseline_policy_sha256": baseline_policy["sha256"],
+        "mutated_policy_sha256": mutated_policy["sha256"],
+        "candidate_commit": ZERO_COMMIT,
+    }
+    core_id = "sha256:" + sha_bytes(b"mutation-core-v2.4\x00" + canonical(core))
+    authority_event_id = "20260718T000000Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-decision-000000000000"
+    signer_identity = artifact("negative-test-signer")
+    signed_preimage = {
+        "domain_separator": DOMAIN_SIG,
+        "transaction_core_id": core_id,
+        "supervisor_sha256": supervisor_artifact["sha256"],
+        "baseline_manifest_id": baseline_id,
+        "mutated_manifest_id": mutated_id,
+        "baseline_policy_sha256": baseline_policy["sha256"],
+        "mutated_policy_sha256": mutated_policy["sha256"],
+        "candidate_commit": ZERO_COMMIT,
+        "test_signer_identity_sha256": signer_identity["sha256"],
+        "authority_event_id": authority_event_id,
+        "permitted_mutation_id": mutation_id,
+        "capability": "test-only-negative-harness-rebind",
+        "launch_capability": False,
+        "scientific_capability": False,
+        "final_result_capability": False,
+    }
+    signature_binding = {
+        "algorithm": "sha256-domain-separated-test-binding-v2.4-not-a-cryptographic-signature",
+        "signer_identity_sha256": signer_identity["sha256"],
+        "signed_preimage_sha256": sha_bytes(canonical(signed_preimage)),
+    }
+    signature_binding["binding_sha256"] = sha_bytes(
+        b"foundation:topology:negative-test-binding:v2.4\x00" + canonical(signature_binding)
+    )
+    baseline_bytes = artifact(f"{mutation_id}-baseline-bytes", "opaque-test-bytes", payload=probe["baseline_bytes"])
+    mutated_bytes = artifact(f"{mutation_id}-mutated-bytes", "opaque-test-bytes", payload=probe["mutated_bytes"])
+    envelope = {
+        "schema_version": "phy-topology-instrument-manifest-v2.4",
+        "manifest_phase": "mutation-transaction-envelope",
+        "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "design_only": False,
+        "execution_authorized": False,
+        "evidence_class": "test-only-negative-transaction",
+        "transaction_id": mid("temporary"),
+        "transaction_core_id": core_id,
+        "domain_separator": DOMAIN_TX,
+        "mutation_id": mutation_id,
+        "supervisor": {
+            "supervisor_manifest": supervisor_artifact,
+            "mutation_ids": MUTATION_IDS,
+            "input_manifest_ids": input_ids,
+            "probe_mutation_id": mutation_id,
+            "probe_may_mutate_supervisor": False,
+            "isolation_policy": "immutable-outer-supervisor-launches-one-addressed-probe-then-replays-all-predicates",
+        },
+        "baseline_manifest_id": baseline_id,
+        "mutated_manifest_id": mutated_id,
+        "deliberate_changes": [{
+            "role": f"{mutation_id}-target",
+            "operation": probe["operation"],
+            "baseline_bytes": baseline_bytes,
+            "baseline_sha256": baseline_bytes["sha256"],
+            "mutated_bytes": mutated_bytes,
+            "mutated_sha256": mutated_bytes["sha256"],
+            "address_recomputed": True,
+        }],
+        "bottom_up_rebinding": rebind_nodes,
+        "mutation_authority": {
+            "capability": "test-only-negative-harness-rebind",
+            "authority_event": authority_event_id,
+            "test_signer_identity": signer_identity,
+            "signed_preimage": signed_preimage,
+            "signature_algorithm": "sha256-domain-separated-test-binding-v2.4-not-a-cryptographic-signature",
+            "signature": artifact(f"{mutation_id}-signature", "synthetic-design-test-binding", payload=canonical(signature_binding)),
+            "science_authority_inherited": False,
+            "launch_capability": False,
+            "scientific_capability": False,
+            "final_result_capability": False,
+            "permitted_mutation_id": mutation_id,
+        },
+        "policy_binding": {
+            "baseline_policy": baseline_policy,
+            "mutated_policy": mutated_policy,
+            "policy_delta_intent": "deliberate-M05-policy-binding-negative" if mutation_id == "M05" else "none-rebound",
+            "baseline_science_policy_reused": False,
+        },
+        "ordered_predicate_replay": replay_from_evaluation(evaluation, applicability_artifact["sha256"]),
+        "applicability_matrix": applicability_artifact,
+        "applicability_frozen": True,
+        "intentionally_stale_fields": STALE.get(mutation_id, []),
+        "expected_first_false": next(predicate for predicate in PREDICATES if not evaluation[predicate]),
+        "outcome_token": token_from_observed_false(mutation_id, next(predicate for predicate in PREDICATES if not evaluation[predicate])),
+        "forbidden_science_use": True,
+    }
+    unsigned = copy.deepcopy(envelope)
+    del unsigned["transaction_id"]
+    envelope["transaction_id"] = "sha256:" + sha_bytes(DOMAIN_TX.encode() + b"\x00" + canonical(unsigned))
+    return envelope
+
+
+def mpfr_record(attempt: int, predecessor: dict | None) -> dict:
+    terminal = attempt == 1
+    selected = "3f800000"
+    record = {
+        "format_version": "mpfr-can-round-proof-v2.4",
+        "operation_index": 0,
+        "operation_name": "atan-ratio",
+        "input_f32_words": ["3f800000", "40000000"],
+        "working_precision_bits": 128 if attempt == 0 else 256,
+        "endpoint_encoding": "canonical-mpfr-hex-significand-p-exponent-with-signed-zero-v2.4",
+        "rndd_hex": "0x1.0p-1",
+        "rndu_hex": "0x1.0000000000001p-1",
+        "rndd_ternary": -1,
+        "rndu_ternary": 1,
+        "can_round_calls": [
+            {"endpoint_role": "lower-rndd", "error_bits": 120, "source_mode": "MPFR_RNDD", "target_mode": "MPFR_RNDN", "target_precision": 24, "result": terminal, "selected_f32_word": selected},
+            {"endpoint_role": "upper-rndu", "error_bits": 120, "source_mode": "MPFR_RNDU", "target_mode": "MPFR_RNDN", "target_precision": 24, "result": terminal, "selected_f32_word": selected},
+        ],
+        "lower_f32_word": "3f7fffff",
+        "upper_f32_word": "3f800000",
+        "midpoint_relation": "above-midpoint",
+        "tie_even_lsb": 0,
+        "selected_f32_word": selected,
+        "escalation": {
+            "attempt_index": attempt,
+            "predecessor_record_sha256": None if predecessor is None else sha_bytes(canonical(predecessor)),
+            "predecessor_precision_bits": None if predecessor is None else predecessor["working_precision_bits"],
+            "terminal": terminal,
+            "terminal_reason": "can-round-proved" if terminal else "escalate-precision",
+        },
+        "mpfr_version": "synthetic-design-version",
+        "gmp_version": "synthetic-design-version",
+        "mpfr_library_sha256": sha_bytes(b"mpfr-library"),
+        "gmp_library_sha256": sha_bytes(b"gmp-library"),
+        "mpfr_header_sha256": sha_bytes(b"mpfr-header"),
+        "binding_source_sha256": sha_bytes(b"binding-source"),
+        "dependency_manifest_sha256": sha_bytes(b"dependency-manifest"),
+        "reference_source_sha256": sha_bytes(b"reference-source"),
+        "independent_verifier_source_sha256": sha_bytes(b"independent-verifier"),
+        "trusted_base_disclosure": artifact(f"mpfr-trusted-base-attempt-{attempt}"),
+    }
+    return record
+
+
+SYNTHETIC_ROLE_MAP = {
+    "author": "synthetic-author",
+    "builder": "synthetic-builder",
+    "built_rig_referee": "synthetic-built-referee",
+    "executor": "synthetic-executor",
+    "referee": "synthetic-prereg-referee",
+}
+
+
+def synthetic_git_dag_value() -> dict:
+    return {
+        "parents": {
+            CANDIDATE_COMMIT: [],
+            BUILT_EVENT_COMMIT: [CANDIDATE_COMMIT],
+            TRANSITION_EVENT_COMMIT: [BUILT_EVENT_COMMIT],
+            RESULT_COMMIT: [TRANSITION_EVENT_COMMIT],
+        }
+    }
+
+
+def is_ancestor(dag: dict, ancestor: str, descendant: str) -> bool:
+    frontier = [descendant]
+    seen: set[str] = set()
+    while frontier:
+        current = frontier.pop()
+        if current == ancestor:
+            return True
+        if current in seen:
+            continue
+        seen.add(current)
+        frontier.extend(dag["parents"].get(current, []))
+    return False
+
+
+def built_closure() -> dict:
+    actor = SYNTHETIC_ROLE_MAP["built_rig_referee"]
+    reviewed_commit = CANDIDATE_COMMIT
+    reviewed_tree = CANDIDATE_TREE
+    report = artifact("built-report.md", "utf-8", payload=b"synthetic design-only built review PASS\n")
+    receipts = EXPECTED_BUILT_RECEIPTS.copy()
+    artifact_bindings = [
+        {"gate_role": gate_role, "receipt_event_id": receipt_id}
+        for gate_role, receipt_id in zip(BUILT_GATE_ROLES, receipts)
+    ]
+    candidate_value = {
+        "candidate_commit": reviewed_commit,
+        "candidate_tree": reviewed_tree,
+        "artifact_receipt_ids": receipts,
+        "artifact_bindings": artifact_bindings,
+        "builder": SYNTHETIC_ROLE_MAP["builder"],
+        "author": SYNTHETIC_ROLE_MAP["author"],
+    }
+    candidate = artifact("built-reviewed-candidate.json", payload=canonical(candidate_value))
+    reviewed_packet_value = {
+        "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "stage": "building",
+        "roles": SYNTHETIC_ROLE_MAP,
+        "artifacts": [
+            {**binding, "candidate_commit": reviewed_commit, "candidate_tree": reviewed_tree, "status": "present"}
+            for binding in artifact_bindings
+        ],
+    }
+    reviewed_packet = artifact("built-reviewed-packet.json", payload=canonical(reviewed_packet_value))
+    git_dag = artifact("synthetic-git-dag.json", payload=canonical(synthetic_git_dag_value()))
+    event = {
+        "actor": actor,
+        "at": "2026-07-18T00:00:01Z",
+        "branch": "codex/synthetic-design",
+        "commit": reviewed_commit,
+        "content_sha256": "",
+        "id": "20260718T000001Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-000000000001",
+        "kind": "referee",
+        "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "payload": {
+            "artifact_receipt_ids": receipts,
+            "report": report["path"],
+            "review_kind": "built_rig",
+            "reviewed_commit": reviewed_commit,
+            "role": "built_rig_referee",
+            "sha256": report["sha256"],
+            "verdict": "PASS",
+        },
+        "schema_version": 1,
+    }
+    event["content_sha256"] = foundation_event_content_sha256(event)
+    event_artifact = artifact("built-review-event.json", payload=canonical(event))
+    return {
+        "event_bytes": event_artifact,
+        "event_id": event["id"],
+        "event_kind": event["kind"],
+        "review_kind": event["payload"]["review_kind"],
+        "verdict": event["payload"]["verdict"],
+        "actor": event["actor"],
+        "payload_role": event["payload"]["role"],
+        "reviewed_commit": event["payload"]["reviewed_commit"],
+        "derived_reviewed_tree": reviewed_tree,
+        "reviewed_candidate_manifest": candidate,
+        "reviewed_packet_snapshot": reviewed_packet,
+        "git_dag": git_dag,
+        "report_path": event["payload"]["report"],
+        "report_sha256": event["payload"]["sha256"],
+        "bound_receipt_ids": event["payload"]["artifact_receipt_ids"],
+        "event_payload_commit": event["commit"],
+        "event_introduction_commit": BUILT_EVENT_COMMIT,
+        "ancestor_of_result_commit": True,
+        "actor_distinct_from_author": True,
+        "semantic_join_trace": artifact("built-review-join"),
+    }
+
+
+def authority_closure(input_manifest_id: str, signed_invocation: dict, result_bindings: dict) -> dict:
+    exact_command = result_bindings["exact_command"]
+    authority_preimage = {
+        "input_manifest_id": input_manifest_id,
+        "signed_invocation_sha256": signed_invocation["sha256"],
+        "source_closure_sha256": result_bindings["source_closure_manifest"]["sha256"],
+        "configuration_sha256": result_bindings["configuration"]["sha256"],
+        "toolchain_sha256": result_bindings["toolchain_receipt"]["sha256"],
+        "seeds_sha256": result_bindings["seeds"]["sha256"],
+        "policy_sha256": result_bindings["policy_manifest"]["sha256"],
+        "exact_command_sha256": sha_bytes(canonical(exact_command)),
+    }
+    closure_tag = sha_bytes(canonical(authority_preimage))
+    execution_manifest_value = {
+        "candidate_commit": CANDIDATE_COMMIT,
+        "candidate_tree": CANDIDATE_TREE,
+        "input_manifest_id": input_manifest_id,
+        "signed_invocation_sha256": signed_invocation["sha256"],
+        "source_closure_sha256": result_bindings["source_closure_manifest"]["sha256"],
+        "configuration_sha256": result_bindings["configuration"]["sha256"],
+        "toolchain_sha256": result_bindings["toolchain_receipt"]["sha256"],
+        "seeds_sha256": result_bindings["seeds"]["sha256"],
+        "policy_sha256": result_bindings["policy_manifest"]["sha256"],
+        "exact_command": exact_command,
+        "exact_command_sha256": sha_bytes(canonical(exact_command)),
+        "capability": "one-exact-execution-manifest-and-signed-invocation",
+        "execution_authorized": True,
+    }
+    execution_manifest = artifact(f"execution-manifest-{closure_tag}.json", payload=canonical(execution_manifest_value))
+    receipt_id = "20260718T000004Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-000000000004"
+    packet_value = {
+        "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "stage": "running",
+        "roles": SYNTHETIC_ROLE_MAP,
+        "artifacts": [{
+            "receipt_event_id": receipt_id,
+            "gate_role": "execution_manifest",
+            "status": "verified",
+            "path": execution_manifest["path"],
+            "sha256": execution_manifest["sha256"],
+            "bytes": execution_manifest["bytes"],
+        }],
+    }
+    packet_snapshot = artifact(f"running-packet-snapshot-{closure_tag}.json", payload=canonical(packet_value))
+    transition = {
+        "actor": SYNTHETIC_ROLE_MAP["executor"],
+        "at": "2026-07-18T00:00:03Z",
+        "branch": "codex/synthetic-design",
+        "commit": BUILT_EVENT_COMMIT,
+        "content_sha256": "",
+        "id": "20260718T000003Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-transition-000000000003",
+        "kind": "transition",
+        "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "payload": {
+            "evidence_event_id": None,
+            "from": "ready_to_fire",
+            "reason": "synthetic design closure only",
+            "role": "executor",
+            "session": "synthetic-session",
+            "to": "running",
+        },
+        "schema_version": 1,
+    }
+    transition["content_sha256"] = foundation_event_content_sha256(transition)
+    transition_artifact = artifact("running-transition-event.json", payload=canonical(transition))
+    return {
+        "transition_event": {
+            "event_bytes": transition_artifact,
+            "event_id": transition["id"],
+            "event_kind": transition["kind"],
+            "from_stage": transition["payload"]["from"],
+            "to_stage": transition["payload"]["to"],
+            "actor": transition["actor"],
+            "actor_role": transition["payload"]["role"],
+            "reason": transition["payload"]["reason"],
+            "event_payload_commit": transition["commit"],
+            "event_content_sha256": transition["content_sha256"],
+            "ancestor_of_result_commit": True,
+            "actor_distinct_from_builder_and_referee": True,
+        },
+        "transition_introduction_commit": TRANSITION_EVENT_COMMIT,
+        "packet_snapshot": packet_snapshot,
+        "git_dag": artifact("synthetic-git-dag.json", payload=canonical(synthetic_git_dag_value())),
+        "verified_execution_manifest_receipt_id": receipt_id,
+        "execution_manifest": execution_manifest,
+        "candidate_commit": execution_manifest_value["candidate_commit"],
+        "candidate_tree": execution_manifest_value["candidate_tree"],
+        "input_manifest_id": execution_manifest_value["input_manifest_id"],
+        "source_closure_sha256": execution_manifest_value["source_closure_sha256"],
+        "configuration_sha256": execution_manifest_value["configuration_sha256"],
+        "toolchain_sha256": execution_manifest_value["toolchain_sha256"],
+        "seeds_sha256": execution_manifest_value["seeds_sha256"],
+        "policy_sha256": execution_manifest_value["policy_sha256"],
+        "exact_command_sha256": execution_manifest_value["exact_command_sha256"],
+        "signed_invocation_sha256": execution_manifest_value["signed_invocation_sha256"],
+        "capability": execution_manifest_value["capability"],
+        "semantic_join_trace": artifact(f"authority-join-{closure_tag}"),
+        "all_join_checks_pass": True,
+    }
+
+
+def structured_artifact(label: str, role: str, **facts: object) -> dict:
+    return artifact(label, payload=canonical({"role": role, **facts}))
+
+
+def s0_machinery_carrier(input_manifest_id: str, certificate: str, requested_classification: str) -> dict:
+    valid = certificate != "S0_CERTIFICATE_INVALID"
+    assert requested_classification in {"S0_CONTAINS_ZERO", "S0_EXCLUDES_ZERO"}
+    classification = requested_classification if valid else "S0_CERTIFICATE_INVALID"
+    lower, upper = (-1, 1) if requested_classification == "S0_CONTAINS_ZERO" else (1, 2)
+    contains_zero = lower <= 0 <= upper
+    prefix = f"s0-machinery-{certificate}-{classification}"
+    return {
+        "input_manifest_id": input_manifest_id,
+        "triviality_input": structured_artifact(f"{prefix}-triviality-input", "triviality-input", degree=0),
+        "triviality_certificate": structured_artifact(f"{prefix}-triviality-certificate", "triviality-certificate", valid=valid),
+        "triviality_replay": structured_artifact(f"{prefix}-triviality-replay", "triviality-replay", valid=valid, degree=0),
+        "interval_construction": structured_artifact(f"{prefix}-interval-construction", "interval-construction", lower=lower, upper=upper),
+        "interval_certificate": structured_artifact(f"{prefix}-interval-certificate", "interval-certificate", valid=valid, lower=lower, upper=upper, contains_zero=contains_zero),
+        "interval_replay": structured_artifact(f"{prefix}-interval-replay", "interval-replay", valid=valid, lower=lower, upper=upper, contains_zero=contains_zero),
+        "classification_record": structured_artifact(f"{prefix}-classification", "classification", value=classification),
+        "triviality_replay_valid": valid,
+        "interval_replay_valid": valid,
+        "classification": classification,
+    }
+
+
+def k0_machinery_carrier(input_manifest_id: str, certificate: str, requested_classification: str) -> dict:
+    valid = certificate != "K0_REPLAY_INVALID"
+    assert requested_classification in {"K0_ESTIMATOR_MATCH", "K0_ESTIMATOR_MISMATCH"}
+    classification = requested_classification if valid else "K0_REPLAY_INVALID"
+    observed = 0 if classification == "K0_ESTIMATOR_MATCH" else 1
+    prefix = f"k0-machinery-{certificate}-{classification}"
+    return {
+        "input_manifest_id": input_manifest_id,
+        "contiguity_input": structured_artifact(f"{prefix}-contiguity-input", "contiguity-input", expected_degree=0),
+        "contiguity_certificate": structured_artifact(f"{prefix}-contiguity-certificate", "contiguity-certificate", valid=valid),
+        "contiguity_replay": structured_artifact(f"{prefix}-contiguity-replay", "contiguity-replay", valid=valid),
+        "chain_input": structured_artifact(f"{prefix}-chain-input", "chain-input", expected_degree=0),
+        "chain_certificate": structured_artifact(f"{prefix}-chain-certificate", "chain-certificate", valid=valid),
+        "chain_replay": structured_artifact(f"{prefix}-chain-replay", "chain-replay", valid=valid, boundary_zero=valid),
+        "signed_preimage_trace": structured_artifact(f"{prefix}-signed-preimage", "signed-preimage", valid=valid),
+        "estimator_result": structured_artifact(f"{prefix}-estimator", "estimator-result", replay_valid=valid, observed_degree=observed),
+        "classification_record": structured_artifact(f"{prefix}-classification", "classification", value=classification),
+        "contiguity_replay_valid": valid,
+        "chain_replay_valid": valid,
+        "signed_preimage_valid": valid,
+        "estimator_replay_valid": valid,
+        "expected_degree": 0,
+        "observed_degree": observed,
+        "classification": classification,
+    }
+
+
+def output_object(
+    schema: dict,
+    def_name: str,
+    *,
+    certificate: str,
+    null_status: str,
+    machinery_s0_classification: str,
+    machinery_k0_classification: str,
+    transactions: dict[str, dict] | None = None,
+    input_ids: list[str] | None = None,
+    s0_input_id: str | None = None,
+    k0_input_id: str | None = None,
+    machinery_artifact: dict | None = None,
+) -> dict:
+    result = {role: artifact(f"{def_name}-{role}") for role in schema["$defs"][def_name]["required"]}
+    if def_name == "machineryOutputs":
+        assert transactions is not None and input_ids is not None and s0_input_id and k0_input_id
+        result["input_cohort_74"] = artifact("machinery-input-cohort-74", payload=canonical(input_ids))
+        for mutation_id in MUTATION_IDS:
+            result[f"mutation_{mutation_id}"] = artifact(
+                f"machinery-transaction-{mutation_id}", payload=canonical(transactions[mutation_id])
+            )
+        result["s0_control_result"] = s0_machinery_carrier(s0_input_id, certificate, machinery_s0_classification)
+        result["k0_star_control_result"] = k0_machinery_carrier(k0_input_id, certificate, machinery_k0_classification)
+    elif def_name in {"currentScienceOutputs", "successorScienceOutputs"}:
+        assert machinery_artifact is not None
+        result["machinery_result_manifest"] = copy.deepcopy(machinery_artifact)
+        if def_name == "currentScienceOutputs":
+            contains_zero = null_status == "S0_CONTAINS_ZERO"
+            lower, upper = (-1, 1) if contains_zero else (1, 2)
+            result["s0_triviality_replay"] = structured_artifact(f"science-{null_status}-s0-triviality", "triviality-replay", valid=True, degree=0)
+            result["s0_interval_certificate"] = structured_artifact(f"science-{null_status}-s0-interval", "interval-certificate", valid=True, lower=lower, upper=upper, contains_zero=contains_zero)
+            result["s0_classification"] = structured_artifact(f"science-{null_status}-s0-classification", "classification", value=null_status)
+        else:
+            observed = 0 if null_status == "K0_ESTIMATOR_MATCH" else 1
+            result["successor_signed_preimage_trace"] = structured_artifact(f"science-{null_status}-signed-preimage", "signed-preimage", valid=True)
+            result["successor_degree_result"] = structured_artifact(f"science-{null_status}-degree", "estimator-result", replay_valid=True, observed_degree=observed)
+            result["k0_star_contiguity_replay"] = structured_artifact(f"science-{null_status}-contiguity", "contiguity-replay", valid=True)
+            result["k0_star_chain_replay"] = structured_artifact(f"science-{null_status}-chain", "chain-replay", valid=True, boundary_zero=True)
+            result["k0_star_classification"] = structured_artifact(f"science-{null_status}-classification", "classification", value=null_status)
+    return result
+
+
+def result_manifest(
+    schema: dict,
+    phase: str,
+    *,
+    input_artifact: dict,
+    certificate: str | None = None,
+    null_status: str | None = None,
+    transactions: dict[str, dict] | None = None,
+    input_ids: list[str] | None = None,
+    s0_input_id: str | None = None,
+    k0_input_id: str | None = None,
+    machinery_s0_classification: str = "S0_CONTAINS_ZERO",
+    machinery_k0_classification: str = "K0_ESTIMATOR_MATCH",
+    machinery_artifact: dict | None = None,
+) -> dict:
+    if phase in {"machinery-invalid-prefix", "machinery-validation"}:
+        control, track, evidence = "MACHINERY-COHORT-74", "machinery-both-tracks", "machinery-validation-result"
+        def_name = "machineryInvalidPrefixOutputs" if phase == "machinery-invalid-prefix" else "machineryOutputs"
+        certificate = certificate or ("NOT_REACHED" if phase == "machinery-invalid-prefix" else "ALL_VALID")
+        null_status = "NOT_EVALUATED"
+        machinery = "TOPOLOGY_MACHINERY_VALID" if certificate == "ALL_VALID" else "TOPOLOGY_MACHINERY_INVALID"
+        science = "NOT_RUN"
+    elif phase == "current-science":
+        control, track, evidence = "S0-SMOOTH-PERIODIC-RZ", "current-meter-characterization", "scientific-execution-result"
+        def_name = "currentScienceOutputs"
+        certificate, null_status, machinery = "ALL_VALID", null_status or "S0_EXCLUDES_ZERO", "TOPOLOGY_MACHINERY_VALID"
+        science = "CURRENT_METER_NULL_VALID" if null_status == "S0_CONTAINS_ZERO" else "CURRENT_METER_NULL_INVALID"
+    else:
+        control, track, evidence = "K0-STAR-NONCONSTANT", "successor-oriented-degree", "scientific-execution-result"
+        def_name = "successorScienceOutputs"
+        certificate, null_status, machinery = "ALL_VALID", null_status or "K0_ESTIMATOR_MISMATCH", "TOPOLOGY_MACHINERY_VALID"
+        science = "TOPOLOGY_INSTRUMENT_VALID" if null_status == "K0_ESTIMATOR_MATCH" else "SUCCESSOR_ESTIMATOR_K0_MISMATCH"
+    outputs = output_object(
+        schema, def_name, certificate=certificate, null_status=null_status,
+        machinery_s0_classification=machinery_s0_classification,
+        machinery_k0_classification=machinery_k0_classification,
+        transactions=transactions, input_ids=input_ids,
+        s0_input_id=s0_input_id, k0_input_id=k0_input_id, machinery_artifact=machinery_artifact,
+    )
+    if phase == "current-science":
+        first = mpfr_record(0, None)
+        second = mpfr_record(1, first)
+        records = [first, second]
+        index_value = {
+            "operation_schedule": FROZEN_OPERATION_SCHEDULE,
+            "ordered_record_sha256": [sha_bytes(canonical(record)) for record in records],
+        }
+        outputs["mpfr_proof_records"] = {
+            "index_artifact": artifact("mpfr-record-index", payload=canonical(index_value)),
+            "record_schema": "#/$defs/mpfrProofRecord",
+            "operation_schedule": FROZEN_OPERATION_SCHEDULE,
+            "records": records,
+            "independent_verifier": source("mpfr-independent-verifier.py"),
+        }
+    resolved_input = json.loads(resolve(input_artifact))
+    resolved_id = resolved_input["manifest_id"]
+    assert resolved_id == internal_manifest_id(resolved_input)
+    if resolved_input["manifest_phase"] == "input-cohort-manifest":
+        resolved_fixture = "exact-59-current-plus-15-successor"
+        resolved_mode = None
+        resolved_level = None
+    else:
+        resolved_fixture = resolved_input["fixture_class"]
+        resolved_mode = None if resolved_input["current_input"] is None else resolved_input["current_input"]["mode"]
+        resolved_level = resolved_input["subdivision_level"]
+    exact_command = ["topology_orchestrator_v2_4", "--input-manifest-id", resolved_id]
+    source_closure = artifact(
+        f"result-{phase}-source-closure.json",
+        payload=canonical({"candidate_commit": CANDIDATE_COMMIT, "candidate_tree": CANDIDATE_TREE, "closure_complete": True}),
+    )
+    result_bindings = {
+        "source_closure_manifest": source_closure,
+        "configuration": artifact(f"result-{phase}-configuration"),
+        "toolchain_receipt": artifact(f"result-{phase}-toolchain"),
+        "seeds": artifact(f"result-{phase}-seeds"),
+        "policy_manifest": artifact(f"result-{phase}-policy"),
+        "exact_command": exact_command,
+    }
+    signed_invocation_value = {
+        "candidate_commit": CANDIDATE_COMMIT,
+        "candidate_tree": CANDIDATE_TREE,
+        "input_manifest_id": resolved_id,
+        "source_closure_sha256": source_closure["sha256"],
+        "configuration_sha256": result_bindings["configuration"]["sha256"],
+        "toolchain_sha256": result_bindings["toolchain_receipt"]["sha256"],
+        "seeds_sha256": result_bindings["seeds"]["sha256"],
+        "policy_sha256": result_bindings["policy_manifest"]["sha256"],
+        "exact_command": exact_command,
+        "one_run": True,
+    }
+    signed_invocation = artifact(f"authority-signed-invocation-{phase}.json", payload=canonical(signed_invocation_value))
+    authority = authority_closure(resolved_id, signed_invocation, result_bindings)
+    value = {
+        "schema_version": "phy-topology-instrument-manifest-v2.4",
+        "manifest_phase": "post-authorization-result-manifest",
+        "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "design_only": False,
+        "execution_authorized": True,
+        "evidence_class": evidence,
+        "result_phase": phase,
+        "control_id": control,
+        "instrument_track": track,
+        "manifest_id": mid("temporary"),
+        "result_commit": RESULT_COMMIT,
+        "candidate_commit": CANDIDATE_COMMIT,
+        "candidate_tree": CANDIDATE_TREE,
+        "input_manifest": input_artifact,
+        "input_binding": {
+            "resolved_input_manifest_id": resolved_id,
+            "resolved_control_id": control,
+            "resolved_instrument_track": track,
+            "resolved_fixture_class": resolved_fixture,
+            "resolved_mode": resolved_mode,
+            "resolved_subdivision_level": resolved_level,
+            "resolution_trace": artifact(f"binding-{phase}"),
+        },
+        "built_rig_pass_closure": built_closure(),
+        "execution_authority_closure": authority,
+        "signed_invocation": signed_invocation,
+        "atomic_result_directory": "results/" + signed_invocation["sha256"],
+        "source_closure_manifest": result_bindings["source_closure_manifest"],
+        "configuration": result_bindings["configuration"],
+        "toolchain_receipt": result_bindings["toolchain_receipt"],
+        "policy_manifest": result_bindings["policy_manifest"],
+        "runtime_identity": artifact("result-runtime"),
+        "exact_command": exact_command,
+        "seeds": result_bindings["seeds"],
+        "outputs": outputs,
+        "carrier_alias_policy": "all semantic output roles have pairwise-distinct paths and independently pairwise-distinct sha256 content identities; no alias allowlist; aliases are fatal",
+        "certificate_replay_status": certificate,
+        "scientific_null_status": null_status,
+        "machinery_token": machinery,
+        "scientific_token": science,
+    }
+    return bind_internal_manifest_id(value)
+
+
+def assert_valid(validator: Draft202012Validator, name: str, value: dict) -> None:
+    errors = sorted(validator.iter_errors(value), key=lambda error: list(error.absolute_path))
+    if errors:
+        details = "\n".join(f"{name} {list(e.absolute_path)}: {e.message}" for e in errors[:12])
+        raise AssertionError(f"expected schema-valid synthetic design object:\n{details}")
+
+
+def assert_invalid(validator: Draft202012Validator, name: str, value: dict) -> None:
+    if not list(validator.iter_errors(value)):
+        raise AssertionError(f"expected schema rejection: {name}")
+
+
+def assert_semantic_reject(name: str, checker, value: dict) -> None:
+    if value.get("manifest_phase") == "post-authorization-result-manifest":
+        bind_internal_manifest_id(value)
+    try:
+        checker(value)
+    except AssertionError:
+        return
+    raise AssertionError(f"expected semantic rejection: {name}")
+
+
+def check_transaction(value: dict) -> None:
+    mutation_id = value["mutation_id"]
+    probe = construct_probe(mutation_id, value["supervisor"]["input_manifest_ids"])
+    change = value["deliberate_changes"][0]
+    assert change["operation"] == probe["operation"]
+    assert resolve(change["baseline_bytes"]) == probe["baseline_bytes"]
+    assert resolve(change["mutated_bytes"]) == probe["mutated_bytes"]
+    assert change["baseline_sha256"] == sha_bytes(probe["baseline_bytes"])
+    assert change["mutated_sha256"] == sha_bytes(probe["mutated_bytes"])
+    assert value["supervisor"]["mutation_ids"] == MUTATION_IDS
+    assert len(value["supervisor"]["input_manifest_ids"]) == 74
+    assert len(set(value["supervisor"]["input_manifest_ids"])) == 74
+    assert value["supervisor"]["probe_mutation_id"] == mutation_id
+    assert value["supervisor"]["probe_may_mutate_supervisor"] is False
+    assert value["applicability_frozen"] is True
+    assert value["expected_first_false"] == FIRST_FALSE[mutation_id]
+    assert value["intentionally_stale_fields"] == STALE.get(mutation_id, [])
+    orders = [item["order"] for item in value["bottom_up_rebinding"]]
+    assert orders == sorted(set(orders)) and orders == list(range(1, len(orders) + 1))
+    prior_mutated_id = None
+    for node in value["bottom_up_rebinding"]:
+        baseline_preimage = resolve(node["baseline_preimage"])
+        mutated_preimage = resolve(node["mutated_preimage"])
+        assert node["baseline_id"] == manifest_id_for_bytes(baseline_preimage)
+        assert node["mutated_id"] == manifest_id_for_bytes(mutated_preimage)
+        assert node["consumes_prior_mutated_id"] == prior_mutated_id
+        if prior_mutated_id is not None:
+            assert json.loads(mutated_preimage)["child_id"] == prior_mutated_id
+        prior_mutated_id = node["mutated_id"]
+    assert value["baseline_manifest_id"] == value["bottom_up_rebinding"][-1]["baseline_id"]
+    assert value["mutated_manifest_id"] == value["bottom_up_rebinding"][-1]["mutated_id"]
+    authority = value["mutation_authority"]
+    preimage = authority["signed_preimage"]
+    assert authority["permitted_mutation_id"] == mutation_id
+    assert preimage["permitted_mutation_id"] == mutation_id
+    assert preimage["transaction_core_id"] == value["transaction_core_id"]
+    assert preimage["supervisor_sha256"] == value["supervisor"]["supervisor_manifest"]["sha256"]
+    assert preimage["baseline_manifest_id"] == value["baseline_manifest_id"]
+    assert preimage["mutated_manifest_id"] == value["mutated_manifest_id"]
+    assert preimage["baseline_policy_sha256"] == value["policy_binding"]["baseline_policy"]["sha256"]
+    assert preimage["mutated_policy_sha256"] == value["policy_binding"]["mutated_policy"]["sha256"]
+    assert preimage["candidate_commit"] == ZERO_COMMIT
+    assert preimage["test_signer_identity_sha256"] == authority["test_signer_identity"]["sha256"]
+    assert preimage["authority_event_id"] == authority["authority_event"]
+    core = {
+        "mutation_id": mutation_id,
+        "supervisor_sha256": value["supervisor"]["supervisor_manifest"]["sha256"],
+        "baseline_manifest_id": value["baseline_manifest_id"],
+        "mutated_manifest_id": value["mutated_manifest_id"],
+        "baseline_policy_sha256": value["policy_binding"]["baseline_policy"]["sha256"],
+        "mutated_policy_sha256": value["policy_binding"]["mutated_policy"]["sha256"],
+        "candidate_commit": ZERO_COMMIT,
+    }
+    assert value["transaction_core_id"] == "sha256:" + sha_bytes(b"mutation-core-v2.4\x00" + canonical(core))
+    expected_binding = {
+        "algorithm": "sha256-domain-separated-test-binding-v2.4-not-a-cryptographic-signature",
+        "signer_identity_sha256": authority["test_signer_identity"]["sha256"],
+        "signed_preimage_sha256": sha_bytes(canonical(preimage)),
+    }
+    expected_binding["binding_sha256"] = sha_bytes(
+        b"foundation:topology:negative-test-binding:v2.4\x00" + canonical(expected_binding)
+    )
+    assert json.loads(resolve(authority["signature"])) == expected_binding
+    assert authority["launch_capability"] is authority["scientific_capability"] is authority["final_result_capability"] is False
+    rows = value["ordered_predicate_replay"]
+    evaluation = evaluate_predicates(probe["mutated_state"])
+    observed_first_false = next(predicate for predicate in PREDICATES if not evaluation[predicate])
+    assert observed_first_false == FIRST_FALSE[mutation_id]
+    assert value["outcome_token"] == token_from_observed_false(mutation_id, observed_first_false) == TOKENS[mutation_id]
+    applicability_sha = value["applicability_matrix"]["sha256"]
+    applicability = json.loads(resolve(value["applicability_matrix"]))
+    assert applicability["mutation_id"] == mutation_id and applicability["source"] == "frozen-negative-contract"
+    assert [row["predicate"] for row in applicability["predicate_records"]] == PREDICATES
+    assert [row["order"] for row in applicability["predicate_records"]] == list(range(1, 26))
+    assert all(row["applicable"] is True and row["na_reason"] is None for row in applicability["predicate_records"])
+    assert all(row["applicability_source_sha256"] == applicability_sha for row in rows)
+    assert rows == replay_from_evaluation(evaluation, applicability_sha)
+    assert [row["predicate"] for row in rows] == PREDICATES
+    assert [row["order"] for row in rows] == list(range(1, 26))
+    false_rows = [row for row in rows if row["evaluated"] and not row["mutated_pass"]]
+    assert len(false_rows) == 1 and false_rows[0]["predicate"] == FIRST_FALSE[mutation_id]
+    stop = PREDICATES.index(FIRST_FALSE[mutation_id])
+    for index, row in enumerate(rows):
+        if index < stop:
+            assert row["status"] == "PASS" and row["evaluated"] and row["mutated_pass"]
+        elif index == stop:
+            assert row["status"] == "FIRST_FALSE" and row["evaluated"] and not row["mutated_pass"]
+        else:
+            assert row["status"] == "NOT_REACHED_AFTER_FIRST_FALSE" and not row["evaluated"]
+    unsigned = copy.deepcopy(value)
+    claimed = unsigned.pop("transaction_id")
+    actual = "sha256:" + sha_bytes(DOMAIN_TX.encode() + b"\x00" + canonical(unsigned))
+    assert claimed == actual
+
+
+def artifact_identities(value: object) -> list[tuple[str, str]]:
+    if isinstance(value, dict) and {"path", "sha256", "bytes", "encoding"}.issubset(value):
+        return [(value["path"], value["sha256"])]
+    if isinstance(value, dict):
+        return [identity for item in value.values() for identity in artifact_identities(item)]
+    if isinstance(value, list):
+        return [identity for item in value for identity in artifact_identities(item)]
+    return []
+
+
+def selected_word_from_rounding_record(record: dict) -> str:
+    relation = record["midpoint_relation"]
+    lower, upper = record["lower_f32_word"], record["upper_f32_word"]
+    if relation == "below-midpoint":
+        return lower
+    if relation in {"above-midpoint", "exact-representable"}:
+        return upper
+    assert relation == "exact-midpoint" and record["tie_even_lsb"] == 0
+    candidates = [word for word in (lower, upper) if int(word, 16) & 1 == 0]
+    assert len(candidates) == 1
+    return candidates[0]
+
+
+def rebind_mpfr_index(carrier: dict, label: str) -> None:
+    carrier["index_artifact"] = artifact(
+        label,
+        payload=canonical({
+            "operation_schedule": carrier["operation_schedule"],
+            "ordered_record_sha256": [sha_bytes(canonical(record)) for record in carrier["records"]],
+        }),
+    )
+
+
+def check_mpfr(carrier: dict) -> None:
+    records = carrier["records"]
+    schedule = carrier["operation_schedule"]
+    assert schedule == FROZEN_OPERATION_SCHEDULE
+    assert len(records) >= 2
+    index = json.loads(resolve(carrier["index_artifact"]))
+    assert index == {
+        "operation_schedule": schedule,
+        "ordered_record_sha256": [sha_bytes(canonical(record)) for record in records],
+    }
+    terminal_names = set()
+    terminal_indices = []
+    for index_in_chain, record in enumerate(records):
+        esc = record["escalation"]
+        assert record["operation_index"] == schedule.index(record["operation_name"])
+        assert esc["attempt_index"] == index_in_chain
+        calls = record["can_round_calls"]
+        assert [call["endpoint_role"] for call in calls] == ["lower-rndd", "upper-rndu"]
+        assert [call["source_mode"] for call in calls] == ["MPFR_RNDD", "MPFR_RNDU"]
+        derived = selected_word_from_rounding_record(record)
+        assert calls[0]["selected_f32_word"] == calls[1]["selected_f32_word"] == record["selected_f32_word"] == derived
+        if index_in_chain == 0:
+            assert esc["predecessor_record_sha256"] is None and esc["predecessor_precision_bits"] is None
+            assert not esc["terminal"]
+        else:
+            previous = records[index_in_chain - 1]
+            assert esc["predecessor_record_sha256"] == sha_bytes(canonical(previous))
+            assert esc["predecessor_precision_bits"] == previous["working_precision_bits"]
+            assert record["working_precision_bits"] > previous["working_precision_bits"]
+        if not esc["terminal"]:
+            assert esc["terminal_reason"] == "escalate-precision"
+            assert [call["result"] for call in calls] == [False, False]
+        else:
+            assert esc["terminal_reason"] in {"can-round-proved", "exact-representable"}
+            assert [call["result"] for call in calls] == [True, True]
+            terminal_names.add(record["operation_name"])
+            terminal_indices.append(index_in_chain)
+    assert terminal_indices == [len(records) - 1]
+    assert terminal_names == set(schedule)
+
+
+def check_built_closure(closure: dict, result_commit: str) -> None:
+    event = json.loads(resolve(closure["event_bytes"]))
+    payload = event["payload"]
+    candidate = json.loads(resolve(closure["reviewed_candidate_manifest"]))
+    packet = json.loads(resolve(closure["reviewed_packet_snapshot"]))
+    dag = json.loads(resolve(closure["git_dag"]))
+    assert event["id"] == closure["event_id"]
+    assert event["kind"] == closure["event_kind"] == "referee"
+    assert payload["review_kind"] == closure["review_kind"] == "built_rig"
+    assert payload["verdict"] == closure["verdict"] == "PASS"
+    assert event["actor"] == closure["actor"] == packet["roles"]["built_rig_referee"]
+    assert event["actor"] not in {packet["roles"]["author"], packet["roles"]["builder"]}
+    assert payload["role"] == closure["payload_role"] == "built_rig_referee"
+    assert payload["reviewed_commit"] == closure["reviewed_commit"] == candidate["candidate_commit"]
+    derived_tree = hashlib.sha1(("tree:" + candidate["candidate_commit"]).encode()).hexdigest()
+    assert closure["derived_reviewed_tree"] == candidate["candidate_tree"] == derived_tree == CANDIDATE_TREE
+    assert payload["report"] == closure["report_path"]
+    report_bytes = resolve_path(payload["report"])
+    assert payload["sha256"] == closure["report_sha256"] == sha_bytes(report_bytes)
+    assert [row["gate_role"] for row in candidate["artifact_bindings"]] == BUILT_GATE_ROLES
+    expected_receipts = [row["receipt_event_id"] for row in candidate["artifact_bindings"]]
+    assert candidate["artifact_receipt_ids"] == expected_receipts
+    matching_rows = [row for row in packet["artifacts"] if row["candidate_commit"] == candidate["candidate_commit"] and row["candidate_tree"] == candidate["candidate_tree"] and row["status"] == "present"]
+    assert [row["gate_role"] for row in matching_rows] == BUILT_GATE_ROLES
+    packet_receipts = [row["receipt_event_id"] for row in matching_rows]
+    assert expected_receipts == packet_receipts
+    assert payload["artifact_receipt_ids"] == closure["bound_receipt_ids"] == expected_receipts
+    assert event["commit"] == closure["event_payload_commit"]
+    expected_content = foundation_event_content_sha256(event)
+    assert event["content_sha256"] == expected_content
+    derived_ancestor = is_ancestor(dag, closure["event_introduction_commit"], result_commit)
+    assert is_ancestor(dag, event["commit"], closure["event_introduction_commit"])
+    derived_distinct = event["actor"] not in {packet["roles"]["author"], packet["roles"]["builder"]}
+    assert closure["ancestor_of_result_commit"] is derived_ancestor is True
+    assert closure["actor_distinct_from_author"] is derived_distinct is True
+
+
+def check_authority_closure(closure: dict, result_commit: str) -> dict:
+    transition = json.loads(resolve(closure["transition_event"]["event_bytes"]))
+    transition_view = closure["transition_event"]
+    payload = transition["payload"]
+    dag = json.loads(resolve(closure["git_dag"]))
+    assert transition["id"] == transition_view["event_id"]
+    assert transition["kind"] == transition_view["event_kind"] == "transition"
+    assert payload["from"] == transition_view["from_stage"] == "ready_to_fire"
+    assert payload["to"] == transition_view["to_stage"] == "running"
+    assert payload["role"] == transition_view["actor_role"] == "executor"
+    assert transition["actor"] == transition_view["actor"]
+    assert payload["reason"] == transition_view["reason"]
+    assert transition["commit"] == transition_view["event_payload_commit"]
+    expected_content = foundation_event_content_sha256(transition)
+    assert transition["content_sha256"] == transition_view["event_content_sha256"] == expected_content
+    packet = json.loads(resolve(closure["packet_snapshot"]))
+    assert packet["id"] == "PHY-TOPOLOGY-INSTRUMENT-CONTRACT" and packet["stage"] == "running"
+    assert packet["roles"]["executor"] == transition["actor"]
+    derived_ancestor = is_ancestor(dag, closure["transition_introduction_commit"], result_commit)
+    assert is_ancestor(dag, transition["commit"], closure["transition_introduction_commit"])
+    derived_distinct = transition["actor"] not in {packet["roles"]["builder"], packet["roles"]["built_rig_referee"], packet["roles"]["referee"]}
+    assert transition_view["ancestor_of_result_commit"] is derived_ancestor is True
+    assert transition_view["actor_distinct_from_builder_and_referee"] is derived_distinct is True
+    matching = [row for row in packet["artifacts"] if row["receipt_event_id"] == closure["verified_execution_manifest_receipt_id"]]
+    assert len(matching) == 1
+    row = matching[0]
+    assert row["gate_role"] == "execution_manifest" and row["status"] == "verified"
+    manifest_bytes = resolve(closure["execution_manifest"])
+    assert row["path"] == closure["execution_manifest"]["path"]
+    assert row["sha256"] == sha_bytes(manifest_bytes) == closure["execution_manifest"]["sha256"]
+    assert row["bytes"] == len(manifest_bytes)
+    manifest = json.loads(manifest_bytes)
+    assert manifest["candidate_commit"] == closure["candidate_commit"]
+    assert manifest["candidate_tree"] == closure["candidate_tree"]
+    assert manifest["input_manifest_id"] == closure["input_manifest_id"]
+    assert manifest["signed_invocation_sha256"] == closure["signed_invocation_sha256"]
+    for field in ("source_closure_sha256", "configuration_sha256", "toolchain_sha256", "seeds_sha256", "policy_sha256", "exact_command_sha256"):
+        assert manifest[field] == closure[field]
+    assert manifest["exact_command_sha256"] == sha_bytes(canonical(manifest["exact_command"]))
+    assert manifest["capability"] == closure["capability"] == "one-exact-execution-manifest-and-signed-invocation"
+    assert manifest["execution_authorized"] is True and closure["all_join_checks_pass"] is True
+    return manifest
+
+
+def structured_payload(item: dict, role: str) -> dict:
+    payload = json.loads(resolve(item))
+    assert isinstance(payload, dict) and payload.get("role") == role
+    return payload
+
+
+def check_s0_machinery(carrier: dict, certificate_status: str) -> None:
+    expected_valid = certificate_status != "S0_CERTIFICATE_INVALID"
+    assert structured_payload(carrier["triviality_input"], "triviality-input")["degree"] == 0
+    assert structured_payload(carrier["triviality_certificate"], "triviality-certificate")["valid"] is expected_valid
+    replay = structured_payload(carrier["triviality_replay"], "triviality-replay")
+    assert replay["valid"] is expected_valid and replay["degree"] == 0
+    construction = structured_payload(carrier["interval_construction"], "interval-construction")
+    certificate = structured_payload(carrier["interval_certificate"], "interval-certificate")
+    interval_replay = structured_payload(carrier["interval_replay"], "interval-replay")
+    bounds = [(item["lower"], item["upper"]) for item in (construction, certificate, interval_replay)]
+    assert bounds[0] == bounds[1] == bounds[2] and bounds[0][0] <= bounds[0][1]
+    derived_contains_zero = bounds[0][0] <= 0 <= bounds[0][1]
+    assert certificate["valid"] is interval_replay["valid"] is expected_valid
+    assert certificate["contains_zero"] is interval_replay["contains_zero"] is derived_contains_zero
+    derived_classification = (
+        ("S0_CONTAINS_ZERO" if derived_contains_zero else "S0_EXCLUDES_ZERO")
+        if expected_valid else "S0_CERTIFICATE_INVALID"
+    )
+    assert structured_payload(carrier["classification_record"], "classification")["value"] == derived_classification
+    assert carrier["triviality_replay_valid"] is carrier["interval_replay_valid"] is expected_valid
+    assert carrier["classification"] == derived_classification
+
+
+def check_k0_machinery(carrier: dict, certificate_status: str) -> None:
+    expected_valid = certificate_status != "K0_REPLAY_INVALID"
+    assert structured_payload(carrier["contiguity_input"], "contiguity-input")["expected_degree"] == 0
+    assert structured_payload(carrier["contiguity_certificate"], "contiguity-certificate")["valid"] is expected_valid
+    assert structured_payload(carrier["contiguity_replay"], "contiguity-replay")["valid"] is expected_valid
+    assert structured_payload(carrier["chain_input"], "chain-input")["expected_degree"] == 0
+    assert structured_payload(carrier["chain_certificate"], "chain-certificate")["valid"] is expected_valid
+    assert structured_payload(carrier["chain_replay"], "chain-replay")["valid"] is expected_valid
+    assert structured_payload(carrier["signed_preimage_trace"], "signed-preimage")["valid"] is expected_valid
+    estimator = structured_payload(carrier["estimator_result"], "estimator-result")
+    assert estimator["replay_valid"] is expected_valid and estimator["observed_degree"] == carrier["observed_degree"]
+    expected_classification = carrier["classification"] if expected_valid else "K0_REPLAY_INVALID"
+    if expected_valid:
+        assert expected_classification in {"K0_ESTIMATOR_MATCH", "K0_ESTIMATOR_MISMATCH"}
+    assert structured_payload(carrier["classification_record"], "classification")["value"] == expected_classification
+    assert carrier["contiguity_replay_valid"] is carrier["chain_replay_valid"] is expected_valid
+    assert carrier["signed_preimage_valid"] is carrier["estimator_replay_valid"] is expected_valid
+    assert carrier["expected_degree"] == 0
+    assert carrier["classification"] == expected_classification
+    if expected_valid:
+        assert (carrier["observed_degree"] == 0) == (carrier["classification"] == "K0_ESTIMATOR_MATCH")
+
+
+def check_result(value: dict) -> None:
+    assert ACTIVE_VALIDATOR is not None
+    assert value["manifest_id"] == internal_manifest_id(value)
+    binding = value["input_binding"]
+    resolved_input = json.loads(resolve(value["input_manifest"]))
+    assert not list(ACTIVE_VALIDATOR.iter_errors(resolved_input))
+    assert resolved_input["manifest_id"] == internal_manifest_id(resolved_input) == binding["resolved_input_manifest_id"]
+    if resolved_input["manifest_phase"] == "input-cohort-manifest":
+        assert value["result_phase"] in {"machinery-invalid-prefix", "machinery-validation"}
+        assert binding["resolved_control_id"] == value["control_id"] == "MACHINERY-COHORT-74"
+        assert binding["resolved_instrument_track"] == value["instrument_track"] == "machinery-both-tracks"
+        assert binding["resolved_fixture_class"] == "exact-59-current-plus-15-successor"
+        assert binding["resolved_mode"] is None and binding["resolved_subdivision_level"] is None
+        ids = resolved_input["input_manifest_ids"]
+        assert len(ids) == len(set(ids)) == 74
+        assert len(resolved_input["input_manifests"]) == 74
+        for expected_id, item in zip(ids, resolved_input["input_manifests"]):
+            member = json.loads(resolve(item))
+            assert not list(ACTIVE_VALIDATOR.iter_errors(member))
+            assert member["manifest_phase"] == "input-manifest"
+            assert member["manifest_id"] == internal_manifest_id(member) == expected_id
+    else:
+        assert resolved_input["manifest_phase"] == "input-manifest"
+        assert binding["resolved_control_id"] == value["control_id"] == resolved_input["control_id"]
+        assert binding["resolved_instrument_track"] == value["instrument_track"] == resolved_input["instrument_track"]
+        assert binding["resolved_fixture_class"] == resolved_input["fixture_class"]
+        expected_mode = None if resolved_input["current_input"] is None else resolved_input["current_input"]["mode"]
+        assert binding["resolved_mode"] == expected_mode
+        assert binding["resolved_subdivision_level"] == resolved_input["subdivision_level"]
+        if value["result_phase"] == "current-science":
+            assert resolved_input["control_id"] == "S0-SMOOTH-PERIODIC-RZ"
+            assert resolved_input["fixture_class"] == "smooth-trivial-null" and expected_mode == "gauge-dressed-normative"
+            assert resolved_input["subdivision_level"] is None
+        else:
+            assert value["result_phase"] == "successor-science"
+            assert resolved_input["control_id"] == "K0-STAR-NONCONSTANT" and resolved_input["fixture_class"] == "known-degree-zero"
+            assert resolved_input["subdivision_level"] in {0, 1, 2}
+    identities = artifact_identities(value["outputs"])
+    paths = [path for path, _ in identities]
+    digests = [digest for _, digest in identities]
+    assert len(paths) == len(set(paths))
+    assert len(digests) == len(set(digests))
+    check_built_closure(value["built_rig_pass_closure"], value["result_commit"])
+    execution_manifest = check_authority_closure(value["execution_authority_closure"], value["result_commit"])
+    assert value["candidate_commit"] == value["execution_authority_closure"]["candidate_commit"] == value["built_rig_pass_closure"]["reviewed_commit"]
+    assert value["candidate_tree"] == value["execution_authority_closure"]["candidate_tree"] == value["built_rig_pass_closure"]["derived_reviewed_tree"]
+    assert value["execution_authority_closure"]["input_manifest_id"] == binding["resolved_input_manifest_id"]
+    assert value["execution_authority_closure"]["signed_invocation_sha256"] == value["signed_invocation"]["sha256"]
+    signed_invocation = json.loads(resolve(value["signed_invocation"]))
+    assert signed_invocation["candidate_commit"] == value["candidate_commit"]
+    assert signed_invocation["candidate_tree"] == value["candidate_tree"]
+    assert signed_invocation["input_manifest_id"] == binding["resolved_input_manifest_id"]
+    source_closure = json.loads(resolve(value["source_closure_manifest"]))
+    assert source_closure == {"candidate_commit": value["candidate_commit"], "candidate_tree": value["candidate_tree"], "closure_complete": True}
+    digest_joins = {
+        "source_closure_sha256": value["source_closure_manifest"]["sha256"],
+        "configuration_sha256": value["configuration"]["sha256"],
+        "toolchain_sha256": value["toolchain_receipt"]["sha256"],
+        "seeds_sha256": value["seeds"]["sha256"],
+        "policy_sha256": value["policy_manifest"]["sha256"],
+    }
+    for field, expected in digest_joins.items():
+        assert signed_invocation[field] == execution_manifest[field] == expected
+    assert signed_invocation["exact_command"] == execution_manifest["exact_command"] == value["exact_command"]
+    assert execution_manifest["exact_command_sha256"] == sha_bytes(canonical(value["exact_command"]))
+    if value["result_phase"] == "machinery-validation":
+        input_ids = json.loads(resolve(value["outputs"]["input_cohort_74"]))
+        assert input_ids == resolved_input["input_manifest_ids"]
+        for mutation_id in MUTATION_IDS:
+            transaction = json.loads(resolve(value["outputs"][f"mutation_{mutation_id}"]))
+            assert transaction["supervisor"]["input_manifest_ids"] == input_ids
+            check_transaction(transaction)
+        s0_ids = [manifest_id for manifest_id, item in zip(input_ids, resolved_input["input_manifests"]) if json.loads(resolve(item))["control_id"] == "S0-SMOOTH-PERIODIC-RZ"]
+        k0_ids = [manifest_id for manifest_id, item in zip(input_ids, resolved_input["input_manifests"]) if json.loads(resolve(item))["control_id"] == "K0-STAR-NONCONSTANT"]
+        assert value["outputs"]["s0_control_result"]["input_manifest_id"] in s0_ids
+        assert value["outputs"]["k0_star_control_result"]["input_manifest_id"] in k0_ids
+        check_s0_machinery(value["outputs"]["s0_control_result"], value["certificate_replay_status"])
+        check_k0_machinery(value["outputs"]["k0_star_control_result"], value["certificate_replay_status"])
+    elif value["result_phase"] in {"current-science", "successor-science"}:
+        machinery = json.loads(resolve(value["outputs"]["machinery_result_manifest"]))
+        assert machinery["result_phase"] == "machinery-validation"
+        assert machinery["machinery_token"] == "TOPOLOGY_MACHINERY_VALID"
+        check_result(machinery)
+        carrier_role = "s0_control_result" if value["result_phase"] == "current-science" else "k0_star_control_result"
+        assert machinery["outputs"][carrier_role]["input_manifest_id"] == binding["resolved_input_manifest_id"]
+        if value["result_phase"] == "current-science":
+            triviality = structured_payload(value["outputs"]["s0_triviality_replay"], "triviality-replay")
+            interval = structured_payload(value["outputs"]["s0_interval_certificate"], "interval-certificate")
+            classification = structured_payload(value["outputs"]["s0_classification"], "classification")["value"]
+            assert triviality["valid"] and triviality["degree"] == 0 and interval["valid"]
+            assert interval["lower"] <= interval["upper"]
+            derived_contains_zero = interval["lower"] <= 0 <= interval["upper"]
+            derived_classification = "S0_CONTAINS_ZERO" if derived_contains_zero else "S0_EXCLUDES_ZERO"
+            assert interval["contains_zero"] is derived_contains_zero
+            assert classification == derived_classification == value["scientific_null_status"] == machinery["outputs"][carrier_role]["classification"]
+            expected_token = "CURRENT_METER_NULL_VALID" if derived_contains_zero else "CURRENT_METER_NULL_INVALID"
+            assert value["scientific_token"] == expected_token
+        else:
+            signed = structured_payload(value["outputs"]["successor_signed_preimage_trace"], "signed-preimage")
+            degree = structured_payload(value["outputs"]["successor_degree_result"], "estimator-result")
+            contiguity = structured_payload(value["outputs"]["k0_star_contiguity_replay"], "contiguity-replay")
+            chain = structured_payload(value["outputs"]["k0_star_chain_replay"], "chain-replay")
+            classification = structured_payload(value["outputs"]["k0_star_classification"], "classification")["value"]
+            assert signed["valid"] and degree["replay_valid"] and contiguity["valid"] and chain["valid"] and chain["boundary_zero"]
+            assert degree["observed_degree"] == machinery["outputs"][carrier_role]["observed_degree"]
+            assert classification == value["scientific_null_status"] == machinery["outputs"][carrier_role]["classification"]
+            expected_token = "TOPOLOGY_INSTRUMENT_VALID" if degree["observed_degree"] == 0 else "SUCCESSOR_ESTIMATOR_K0_MISMATCH"
+            assert value["scientific_token"] == expected_token
+    if value["result_phase"] == "current-science":
+        check_mpfr(value["outputs"]["mpfr_proof_records"])
+
+
+def derive_neighbors(n_nodes: int, src: list[int], dst: list[int]) -> tuple[list[list[int]], list[dict]]:
+    assert len(src) == len(dst)
+    neighbors = [[] for _ in range(n_nodes)]
+    trace = []
+    for edge, (i, j) in enumerate(zip(src, dst)):
+        append = j not in neighbors[i]
+        if append:
+            neighbors[i].append(j)
+        trace.append({"edge": edge, "i": i, "j": j, "append": append})
+    return neighbors, trace
+
+
+def marked_json(text: str, start: str, end: str):
+    assert text.count(start) == text.count(end) == 1
+    return json.loads(text.split(start, 1)[1].split(end, 1)[0])
+
+
+def main() -> None:
+    global ACTIVE_VALIDATOR
+    SYNTHETIC_STORE.clear()
+    INPUT_ARTIFACTS_BY_ID.clear()
+    schema = load_json(SCHEMA_PATH)
+    catalog = load_json(CATALOG_PATH)
+    negative = load_json(NEGATIVE_PATH)
+    orchestrator = load_json(ORCHESTRATOR_PATH)
+    packet = load_json(PACKET_PATH)
+    claim = load_json(CLAIM_PATH)
+    prereg = PREREG_PATH.read_text(encoding="utf-8")
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    ACTIVE_VALIDATOR = validator
+
+    initial_failure = marked_json(
+        prereg,
+        "<!-- INITIAL_SCHEMA_FAILURE_JSON\n",
+        "\nEND_INITIAL_SCHEMA_FAILURE_JSON -->",
+    )
+    assert initial_failure == {
+        "attempt": "first-v2.4-static-schema-regression",
+        "exit_code": 1,
+        "object": "K0-STAR-NONCONSTANT-positive-input",
+        "schema_layer": "top-level-oneOf-via-nested-composition",
+        "cause": "generic-successor-token-conditional-collided-with-K0-star-specialized-both-way-token-tuple",
+        "machinery_ran": False,
+        "science_ran": False,
+        "repair": "exclude-K0-STAR-NONCONSTANT-from-the-generic-successor-token-conditional-and-retain-its-specialized-exact-token-tuple",
+        "pass_scope": "post-repair-only-not-retroactive-erasure",
+    }
+    post_refactor_failures = marked_json(
+        prereg,
+        "<!-- POST_REFACTOR_STATIC_FAILURES_JSON\n",
+        "\nEND_POST_REFACTOR_STATIC_FAILURES_JSON -->",
+    )
+    assert post_refactor_failures == [{
+        "attempt": "post-refactor-static-regression-1",
+        "exit_code": 1,
+        "failure": "authority-packet-snapshot-byte-hash-resolution-assertion",
+        "cause": "input-id-only-authority-path-aliased-different-phase-binding-bytes",
+        "machinery_ran": False,
+        "science_ran": False,
+        "repair": "full-canonical-authority-preimage-address-plus-unequal-path-collision-rejection-and-same-input-different-phase-regression",
+        "pass_scope": "future-post-repair-only-not-retroactive-erasure",
+    }]
+    author_repair_findings = marked_json(
+        prereg,
+        "<!-- AUTHOR_REPAIR_FINDINGS_JSON\n",
+        "\nEND_AUTHOR_REPAIR_FINDINGS_JSON -->",
+    )
+    assert author_repair_findings == [
+        {
+            "id": "AR1-S0-BOUNDS-DERIVED-SIGN",
+            "review_class": "replacement-read-only-consistency-review",
+            "prior_defect": "excluding-scenario-reused-minus-one-to-one-and-trusted-stored-boolean-or-label",
+            "repair": "use-one-to-two-excluding-bounds-require-construction-certificate-replay-agreement-and-derive-sign-from-bounds-plus-validity",
+            "attacks": ["boolean-vs-bounds", "label-vs-bounds", "certificate-vs-construction-replay-bounds"],
+            "machinery_ran": False,
+            "science_ran": False,
+        },
+        {
+            "id": "AR2-MPFR-TERMINAL-CHAIN",
+            "review_class": "replacement-read-only-consistency-review",
+            "prior_defect": "duplicate-terminals-and-records-after-terminal-were-not-closed",
+            "repair": "exactly-one-terminal-terminal-last-prior-calls-false-and-escalating-terminal-calls-true",
+            "attacks": ["duplicate-terminal", "post-terminal-record"],
+            "machinery_ran": False,
+            "science_ran": False,
+        },
+    ]
+
+    cohort_manifests, cohort_value, cohort_artifact = build_input_cohort(catalog, validator)
+    input_ids = cohort_value["input_manifest_ids"]
+    s0_manifest = next(value for value in cohort_manifests if value["control_id"] == "S0-SMOOTH-PERIODIC-RZ")
+    k0_manifest = next(value for value in cohort_manifests if value["control_id"] == "K0-STAR-NONCONSTANT")
+    s0_input_artifact = INPUT_ARTIFACTS_BY_ID[s0_manifest["manifest_id"]]
+    k0_input_artifact = INPUT_ARTIFACTS_BY_ID[k0_manifest["manifest_id"]]
+
+    # F2: exact control and detector identities.
+    controls = {name: input_manifest(name) for name in ["S0-SMOOTH-PERIODIC-RZ", "CUT-POS-NEG", "BRANCH-ATAN-VS-ATAN2", "K0-STAR-NONCONSTANT"]}
+    vectors = {name: detector_manifest(name) for name in ["DV-CURRENT-CONTRIBUTION-PREFIX", "DV-DEGREE-SIGNED-PREIMAGE"]}
+    for name, value in {**controls, **vectors}.items():
+        assert_valid(validator, name, value)
+
+    bad = copy.deepcopy(controls["S0-SMOOTH-PERIODIC-RZ"]); del bad["current_input"]["s0_triviality_input"]; assert_invalid(validator, "S0 witness deleted", bad)
+    bad = copy.deepcopy(controls["S0-SMOOTH-PERIODIC-RZ"]); bad["current_input"]["s0_triviality_input"] = None; assert_invalid(validator, "S0 witness null", bad)
+    bad = copy.deepcopy(controls["S0-SMOOTH-PERIODIC-RZ"]); bad["control_id"] += "-TYPO"; assert_invalid(validator, "control suffix", bad)
+    bad = copy.deepcopy(controls["S0-SMOOTH-PERIODIC-RZ"]); bad["instrument_track"] = "successor-oriented-degree"; assert_invalid(validator, "S0 wrong track", bad)
+    bad = copy.deepcopy(controls["S0-SMOOTH-PERIODIC-RZ"]); bad["current_input"]["mode"] = "bare-diagnostic"; bad["current_input"]["gauge_links"] = None; bad["current_input"]["neighbor_derivation"] = neighbor_contract(); assert_invalid(validator, "S0 wrong mode", bad)
+    bad = copy.deepcopy(controls["S0-SMOOTH-PERIODIC-RZ"]); bad["fixture_class"] = "identity-null"; assert_invalid(validator, "S0 wrong fixture", bad)
+    for control_id in ("CUT-POS-NEG", "BRANCH-ATAN-VS-ATAN2"):
+        bad = copy.deepcopy(controls[control_id]); del bad["current_input"]["scalar_adversary_input"]; assert_invalid(validator, f"{control_id} scalar deleted", bad)
+        bad = copy.deepcopy(controls[control_id]); bad["current_input"]["scalar_adversary_input"] = None; assert_invalid(validator, f"{control_id} scalar null", bad)
+        bad = copy.deepcopy(controls[control_id]); bad["fixture_class"] = "wrong"; assert_invalid(validator, f"{control_id} fixture spoof", bad)
+    for field in ("k0_star_contiguity_input", "k0_star_chain_input"):
+        bad = copy.deepcopy(controls["K0-STAR-NONCONSTANT"]); del bad["successor_input"][field]; assert_invalid(validator, f"K0 {field} deleted", bad)
+        bad = copy.deepcopy(controls["K0-STAR-NONCONSTANT"]); bad["successor_input"][field] = None; assert_invalid(validator, f"K0 {field} null", bad)
+    bad = copy.deepcopy(controls["K0-STAR-NONCONSTANT"]); bad["fixture_class"] = "known-degree-plus-one"; assert_invalid(validator, "K0 fixture spoof", bad)
+    bad = copy.deepcopy(controls["K0-STAR-NONCONSTANT"]); bad["subdivision_level"] = None; assert_invalid(validator, "K0 missing level", bad)
+    for detector_ids in (["M06"], ["M06", "M12", "M10"], ["M12", "M06"], ["M10"]):
+        bad = copy.deepcopy(vectors["DV-CURRENT-CONTRIBUTION-PREFIX"]); bad["detector_ids"] = detector_ids; assert_invalid(validator, f"vector exact set {detector_ids}", bad)
+    bad = copy.deepcopy(vectors["DV-DEGREE-SIGNED-PREIMAGE"]); bad["detector_ids"] = ["M06", "M12"]; assert_invalid(validator, "vector cross substitution", bad)
+
+    # F3: every exact transaction is schema-valid and semantically first-false.
+    baseline_evaluation = evaluate_predicates(baseline_probe_state(input_ids))
+    assert list(baseline_evaluation) == PREDICATES and all(baseline_evaluation.values())
+    for predicate in PREDICATES:
+        tampered_evaluation = evaluate_predicates(tamper_exact_predicate(predicate, input_ids))
+        false_predicates = [name for name in PREDICATES if not tampered_evaluation[name]]
+        assert false_predicates == [predicate]
+        assert all(tampered_evaluation[name] for name in PREDICATES[:PREDICATES.index(predicate)])
+
+    for mutation_id in ("M04", "M08"):
+        probe = construct_probe(mutation_id, input_ids)
+        evaluation = evaluate_predicates(probe["mutated_state"])
+        assert evaluation["P_SOURCE_CLOSURE"] is True and evaluation[FIRST_FALSE[mutation_id]] is False
+        probe["mutated_state"]["source_closure"]["parent_child_id"] = mid("stale-source-parent")
+        attacked = evaluate_predicates(probe["mutated_state"])
+        assert next(name for name in PREDICATES if not attacked[name]) == "P_SOURCE_CLOSURE"
+    m07_probe = construct_probe("M07", input_ids)
+    m07_eval = evaluate_predicates(m07_probe["mutated_state"])
+    assert m07_eval["P_GRAPH_SHAPE"] and m07_eval["P_REVERSE_LINK_CONVENTION"] and not m07_eval["C_RAW_MULTIPLICITY"]
+    m11_probe = construct_probe("M11", input_ids)
+    m11_eval = evaluate_predicates(m11_probe["mutated_state"])
+    assert m11_eval["P_INVOCATION_AUTHORITY"] and not m11_eval["P_DEFAULT_NEGATIVE_COHORT"]
+    attacked = copy.deepcopy(m11_probe["mutated_state"]); attacked["invocation_authority"]["nested_invocation_test_binding"] = sha_bytes(b"stale-nested-binding")
+    assert next(name for name in PREDICATES if not evaluate_predicates(attacked)[name]) == "P_INVOCATION_AUTHORITY"
+    attacked = copy.deepcopy(m11_probe["mutated_state"]); attacked["invocation_authority"]["outer_authority_test_binding"] = sha_bytes(b"stale-outer-authority")
+    assert next(name for name in PREDICATES if not evaluate_predicates(attacked)[name]) == "P_INVOCATION_AUTHORITY"
+
+    transactions = {mutation_id: mutation_envelope(mutation_id, input_ids) for mutation_id in MUTATION_IDS}
+    for mutation_id, value in transactions.items():
+        assert_valid(validator, mutation_id, value)
+        check_transaction(value)
+    bad = copy.deepcopy(transactions["M06"]); bad["ordered_predicate_replay"][0], bad["ordered_predicate_replay"][1] = bad["ordered_predicate_replay"][1], bad["ordered_predicate_replay"][0]; assert_invalid(validator, "predicate tuple reorder", bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["supervisor"]["mutation_ids"] = MUTATION_IDS[:-1]; assert_invalid(validator, "outer cohort deletion", bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["supervisor"]["input_manifest_ids"] = bad["supervisor"]["input_manifest_ids"][:-1]; assert_invalid(validator, "74 cohort deletion", bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["mutation_authority"]["launch_capability"] = True; assert_invalid(validator, "test signer launch scope", bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["applicability_frozen"] = False; assert_invalid(validator, "mutable applicability", bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["mutation_authority"]["signature"]["sha256"] = sha_bytes(b"wrong"); assert_semantic_reject("swapped signature", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["mutation_authority"]["test_signer_identity"] = artifact("wrong-negative-test-signer"); assert_semantic_reject("swapped signer identity", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["mutation_authority"]["authority_event"] = "20260718T000009Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-decision-000000000009"; assert_semantic_reject("swapped test authority event", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["transaction_id"] = mid("wrong-transaction"); assert_semantic_reject("swapped transaction", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["baseline_manifest_id"] = mid("wrong-baseline"); assert_semantic_reject("swapped baseline", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["mutation_authority"]["signed_preimage"]["candidate_commit"] = "9" * 40; unsigned = copy.deepcopy(bad); unsigned.pop("transaction_id"); bad["transaction_id"] = "sha256:" + sha_bytes(DOMAIN_TX.encode() + b"\x00" + canonical(unsigned)); assert_semantic_reject("swapped candidate", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["bottom_up_rebinding"].pop(1); assert_semantic_reject("omitted rebind", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); later = PREDICATES.index(FIRST_FALSE["M06"]) + 1; bad["ordered_predicate_replay"][later].update(status="FIRST_FALSE", evaluated=True, mutated_pass=False); assert_semantic_reject("second false", check_transaction, bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["outcome_token"] = "NEGATIVE_CAUGHT:M07"; assert_invalid(validator, "wrong exact token", bad)
+    bad = copy.deepcopy(transactions["M06"]); bad["intentionally_stale_fields"] = ["undeclared-stale-ancestor"]; assert_invalid(validator, "undeclared stale ancestor", bad)
+    bad = copy.deepcopy(transactions["M06"]); stop = PREDICATES.index(FIRST_FALSE["M06"]); bad["ordered_predicate_replay"][stop]["mutated_pass"] = True; assert_semantic_reject("FIRST_FALSE pass contradiction", check_transaction, bad)
+
+    # F1/F4: exact result carrier sets and reachable honest negative science.
+    machinery_valid = result_manifest(
+        schema, "machinery-validation", input_artifact=cohort_artifact, transactions=transactions, input_ids=input_ids,
+        s0_input_id=s0_manifest["manifest_id"], k0_input_id=k0_manifest["manifest_id"],
+    )
+    machinery_artifact = artifact(
+        "complete-machinery-result.json", payload=canonical(machinery_valid)
+    )
+    machinery_s0_negative = result_manifest(
+        schema, "machinery-validation", input_artifact=cohort_artifact, transactions=transactions, input_ids=input_ids,
+        s0_input_id=s0_manifest["manifest_id"], k0_input_id=k0_manifest["manifest_id"],
+        machinery_s0_classification="S0_EXCLUDES_ZERO",
+    )
+    machinery_s0_negative_artifact = artifact(
+        "complete-machinery-s0-excludes-zero.json", payload=canonical(machinery_s0_negative)
+    )
+    machinery_k0_mismatch = result_manifest(
+        schema, "machinery-validation", input_artifact=cohort_artifact, transactions=transactions, input_ids=input_ids,
+        s0_input_id=s0_manifest["manifest_id"], k0_input_id=k0_manifest["manifest_id"],
+        machinery_k0_classification="K0_ESTIMATOR_MISMATCH",
+    )
+    machinery_k0_mismatch_artifact = artifact(
+        "complete-machinery-k0-mismatch.json", payload=canonical(machinery_k0_mismatch)
+    )
+    results = {
+        "early-invalid": result_manifest(schema, "machinery-invalid-prefix", input_artifact=cohort_artifact),
+        "machinery-valid": machinery_valid,
+        "machinery-s0-negative-scenario": machinery_s0_negative,
+        "machinery-k0-mismatch-scenario": machinery_k0_mismatch,
+        "s0-cert-invalid": result_manifest(schema, "machinery-validation", input_artifact=cohort_artifact, certificate="S0_CERTIFICATE_INVALID", transactions=transactions, input_ids=input_ids, s0_input_id=s0_manifest["manifest_id"], k0_input_id=k0_manifest["manifest_id"]),
+        "k0-replay-invalid": result_manifest(schema, "machinery-validation", input_artifact=cohort_artifact, certificate="K0_REPLAY_INVALID", transactions=transactions, input_ids=input_ids, s0_input_id=s0_manifest["manifest_id"], k0_input_id=k0_manifest["manifest_id"]),
+        "s0-valid-negative": result_manifest(schema, "current-science", input_artifact=s0_input_artifact, null_status="S0_EXCLUDES_ZERO", machinery_artifact=machinery_s0_negative_artifact),
+        "s0-valid-positive": result_manifest(schema, "current-science", input_artifact=s0_input_artifact, null_status="S0_CONTAINS_ZERO", machinery_artifact=machinery_artifact),
+        "k0-mismatch": result_manifest(schema, "successor-science", input_artifact=k0_input_artifact, null_status="K0_ESTIMATOR_MISMATCH", machinery_artifact=machinery_k0_mismatch_artifact),
+        "k0-match": result_manifest(schema, "successor-science", input_artifact=k0_input_artifact, null_status="K0_ESTIMATOR_MATCH", machinery_artifact=machinery_artifact),
+    }
+    early_authority = results["early-invalid"]["execution_authority_closure"]
+    machinery_authority = results["machinery-valid"]["execution_authority_closure"]
+    assert early_authority["input_manifest_id"] == machinery_authority["input_manifest_id"]
+    assert early_authority["signed_invocation_sha256"] != machinery_authority["signed_invocation_sha256"]
+    assert early_authority["execution_manifest"]["path"] != machinery_authority["execution_manifest"]["path"]
+    assert early_authority["packet_snapshot"]["path"] != machinery_authority["packet_snapshot"]["path"]
+    for name, value in results.items():
+        assert_valid(validator, name, value)
+        check_result(value)
+    assert results["s0-valid-negative"]["machinery_token"] == "TOPOLOGY_MACHINERY_VALID"
+    assert results["s0-valid-negative"]["scientific_token"] == "CURRENT_METER_NULL_INVALID"
+    assert results["k0-mismatch"]["machinery_token"] == "TOPOLOGY_MACHINERY_VALID"
+    assert results["k0-mismatch"]["scientific_token"] == "SUCCESSOR_ESTIMATOR_K0_MISMATCH"
+    for name in ("machinery-valid", "s0-valid-positive", "s0-valid-negative", "k0-match", "k0-mismatch"):
+        for role in tuple(results[name]["outputs"]):
+            bad = copy.deepcopy(results[name]); del bad["outputs"][role]; assert_invalid(validator, f"{name} carrier deletion {role}", bad)
+    bad = copy.deepcopy(results["s0-valid-positive"]); bad["outputs"] = {"outcome_record": artifact("token-only")}; assert_invalid(validator, "token-only favorable", bad)
+    bad = copy.deepcopy(results["s0-valid-positive"]); bad["outputs"]["current_total_result"] = copy.deepcopy(bad["outputs"]["current_site_results"]); assert_semantic_reject("output alias", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-positive"]); original = bad["outputs"]["current_site_results"]; bad["outputs"]["current_total_result"] = artifact("same-content-different-path", payload=resolve(original)); assert_semantic_reject("same content different path alias", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-positive"]); bad["control_id"] = "K0-STAR-NONCONSTANT"; assert_invalid(validator, "current result control spoof", bad)
+    bad = copy.deepcopy(results["k0-mismatch"]); bad["scientific_token"] = "TOPOLOGY_INSTRUMENT_VALID"; assert_invalid(validator, "K0 mismatch favorable escape", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["scientific_token"] = "CURRENT_METER_NULL_VALID"; assert_invalid(validator, "S0 excludes-zero favorable escape", bad)
+    bad = copy.deepcopy(results["machinery-valid"]); bad["certificate_replay_status"] = "NOT_REACHED"; assert_invalid(validator, "complete machinery NOT_REACHED escape", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["input_binding"]["resolved_control_id"] = "spoof"; assert_semantic_reject("result/input discriminant mismatch", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); spoofed = json.loads(resolve(bad["input_manifest"])); spoofed["manifest_id"] = mid("spoofed-internal-id"); bad["input_manifest"] = artifact("attack-valid-input-spoofed-internal-id.json", payload=canonical(spoofed)); bad["input_binding"]["resolved_input_manifest_id"] = spoofed["manifest_id"]; assert_semantic_reject("addressed valid input with spoofed internal manifest id", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["input_manifest"] = artifact("attack-generic-non-input.json", payload=canonical({"generic": "not-an-input-manifest"})); assert_semantic_reject("generic addressed bytes substituted for input", check_result, bad)
+    bad = copy.deepcopy(results["machinery-valid"]); bad["outputs"]["s0_control_result"] = artifact("attack-opaque-s0-carrier"); assert_invalid(validator, "opaque S0 machinery carrier", bad)
+    bad = copy.deepcopy(results["machinery-valid"]); bad["outputs"]["k0_star_control_result"]["classification_record"] = structured_artifact("attack-k0-classification", "classification", value="K0_ESTIMATOR_MISMATCH"); assert_semantic_reject("typed K0 classification replay mismatch", check_result, bad)
+    bad = copy.deepcopy(results["machinery-s0-negative-scenario"]); replay = structured_payload(bad["outputs"]["s0_control_result"]["interval_replay"], "interval-replay"); replay["contains_zero"] = True; bad["outputs"]["s0_control_result"]["interval_replay"] = artifact("attack-s0-replay-boolean-vs-bounds.json", payload=canonical(replay)); assert_semantic_reject("S0 replay Boolean must derive from bounds", check_result, bad)
+    bad = copy.deepcopy(results["machinery-s0-negative-scenario"]); bad["outputs"]["s0_control_result"]["classification"] = "S0_CONTAINS_ZERO"; bad["outputs"]["s0_control_result"]["classification_record"] = structured_artifact("attack-s0-label-vs-bounds.json", "classification", value="S0_CONTAINS_ZERO"); assert_semantic_reject("S0 machinery label must derive from bounds", check_result, bad)
+    bad = copy.deepcopy(results["machinery-s0-negative-scenario"]); certificate_payload = structured_payload(bad["outputs"]["s0_control_result"]["interval_certificate"], "interval-certificate"); certificate_payload.update(lower=-1, upper=1, contains_zero=True); bad["outputs"]["s0_control_result"]["interval_certificate"] = artifact("attack-s0-certificate-bounds-disagree.json", payload=canonical(certificate_payload)); assert_semantic_reject("S0 construction certificate replay bounds agree", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["machinery_result_manifest"] = machinery_artifact; assert_semantic_reject("S0 science sign must match machinery ancestor", check_result, bad)
+    bad = copy.deepcopy(results["k0-mismatch"]); bad["outputs"]["machinery_result_manifest"] = machinery_artifact; assert_semantic_reject("K0 science sign must match machinery ancestor", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["s0_classification"] = artifact("attack-generic-s0-science-sign"); assert_semantic_reject("generic S0 artifact cannot assert sign", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); interval_payload = structured_payload(bad["outputs"]["s0_interval_certificate"], "interval-certificate"); interval_payload["contains_zero"] = True; bad["outputs"]["s0_interval_certificate"] = artifact("attack-science-s0-boolean-vs-bounds.json", payload=canonical(interval_payload)); assert_semantic_reject("science S0 Boolean must derive from bounds", check_result, bad)
+    bad = copy.deepcopy(results["k0-mismatch"]); bad["outputs"]["k0_star_classification"] = structured_artifact("attack-k0-science-sign", "classification", value="K0_ESTIMATOR_MATCH"); assert_semantic_reject("K0 science classification mismatch", check_result, bad)
+
+    # Exact global-e first-occurrence neighbor semantics.
+    neighbors, trace = derive_neighbors(3, [1, 0, 1, 1, 0, 2], [2, 2, 0, 2, 1, 1])
+    assert neighbors == [[2, 1], [2, 0], [1]]
+    assert [row["append"] for row in trace] == [True, True, True, False, True, True]
+
+    # Event and MPFR typed-carrier attacks.
+    bad = copy.deepcopy(results["s0-valid-negative"]); del bad["built_rig_pass_closure"]["event_bytes"]; assert_invalid(validator, "built event bytes deleted", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["built_rig_pass_closure"]["actor_distinct_from_author"] = False; assert_invalid(validator, "built actor separation", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["execution_authority_closure"]["all_join_checks_pass"] = False; assert_invalid(validator, "transition without authority closure", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["built_rig_pass_closure"]["report_sha256"] = sha_bytes(b"wrong-report"); assert_semantic_reject("built report digest swap", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["built_rig_pass_closure"]["actor"] = "synthetic-author"; assert_semantic_reject("built actor swap", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["built_rig_pass_closure"]["derived_reviewed_tree"] = "9" * 40; assert_semantic_reject("reviewed tree swap", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["built_rig_pass_closure"]["bound_receipt_ids"] = EXPECTED_BUILT_RECEIPTS[:1]; assert_semantic_reject("built receipt subset", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); dag = json.loads(resolve(bad["built_rig_pass_closure"]["git_dag"])); dag["parents"][RESULT_COMMIT] = []; bad["built_rig_pass_closure"]["git_dag"] = artifact("attack-built-dag.json", payload=canonical(dag)); assert_semantic_reject("built ancestry derived from DAG", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); built_packet = json.loads(resolve(bad["built_rig_pass_closure"]["reviewed_packet_snapshot"])); built_packet["roles"]["author"] = built_packet["roles"]["built_rig_referee"]; bad["built_rig_pass_closure"]["reviewed_packet_snapshot"] = artifact("attack-built-role-map.json", payload=canonical(built_packet)); assert_semantic_reject("built actor distinctness derived from packet roles", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"])
+    tampered_event = json.loads(resolve(bad["built_rig_pass_closure"]["event_bytes"])); tampered_event["content_sha256"] = sha_bytes(b"wrong-event-core")
+    bad["built_rig_pass_closure"]["event_bytes"] = artifact("attack-built-event-content.json", payload=canonical(tampered_event)); assert_semantic_reject("built event content hash", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"])
+    subset_event = json.loads(resolve(bad["built_rig_pass_closure"]["event_bytes"])); subset_event["payload"]["artifact_receipt_ids"] = EXPECTED_BUILT_RECEIPTS[:1]; subset_event["content_sha256"] = foundation_event_content_sha256(subset_event)
+    bad["built_rig_pass_closure"]["event_bytes"] = artifact("attack-built-event-subset.json", payload=canonical(subset_event)); bad["built_rig_pass_closure"]["bound_receipt_ids"] = EXPECTED_BUILT_RECEIPTS[:1]; assert_semantic_reject("built event+closure receipt subset", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"])
+    transition_event = json.loads(resolve(bad["execution_authority_closure"]["transition_event"]["event_bytes"])); transition_event["payload"]["from"] = "proposed"; transition_event["content_sha256"] = foundation_event_content_sha256(transition_event)
+    bad["execution_authority_closure"]["transition_event"]["event_bytes"] = artifact("attack-transition-stage.json", payload=canonical(transition_event)); assert_semantic_reject("transition stage bytes", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"])
+    packet_snapshot = json.loads(resolve(bad["execution_authority_closure"]["packet_snapshot"])); packet_snapshot["artifacts"] = []
+    bad["execution_authority_closure"]["packet_snapshot"] = artifact("attack-packet-snapshot.json", payload=canonical(packet_snapshot)); assert_semantic_reject("packet snapshot receipt deletion", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"])
+    execution_manifest = json.loads(resolve(bad["execution_authority_closure"]["execution_manifest"])); execution_manifest["input_manifest_id"] = mid("wrong-authority-input")
+    attacked_execution = artifact("attack-execution-manifest.json", payload=canonical(execution_manifest)); bad["execution_authority_closure"]["execution_manifest"] = attacked_execution; bad["execution_authority_closure"]["input_manifest_id"] = execution_manifest["input_manifest_id"]
+    packet_snapshot = json.loads(resolve(bad["execution_authority_closure"]["packet_snapshot"])); packet_snapshot["artifacts"][0].update(path=attacked_execution["path"], sha256=attacked_execution["sha256"], bytes=attacked_execution["bytes"]); bad["execution_authority_closure"]["packet_snapshot"] = artifact("attack-execution-input-packet.json", payload=canonical(packet_snapshot)); assert_semantic_reject("execution invocation binding", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); dag = json.loads(resolve(bad["execution_authority_closure"]["git_dag"])); dag["parents"][RESULT_COMMIT] = []; bad["execution_authority_closure"]["git_dag"] = artifact("attack-authority-dag.json", payload=canonical(dag)); assert_semantic_reject("execution ancestry derived from DAG", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); running_packet = json.loads(resolve(bad["execution_authority_closure"]["packet_snapshot"])); running_packet["roles"]["builder"] = running_packet["roles"]["executor"]; bad["execution_authority_closure"]["packet_snapshot"] = artifact("attack-executor-role-map.json", payload=canonical(running_packet)); assert_semantic_reject("executor distinctness derived from packet roles", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["candidate_commit"] = "8" * 40; assert_semantic_reject("result candidate cross join", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["source_closure_manifest"] = artifact("attack-source-closure.json", payload=canonical({"candidate_commit": "8" * 40, "candidate_tree": CANDIDATE_TREE, "closure_complete": True})); assert_semantic_reject("source closure candidate join", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["configuration"] = artifact("attack-configuration"); assert_semantic_reject("configuration execution-manifest join", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); invocation = json.loads(resolve(bad["signed_invocation"])); invocation["input_manifest_id"] = mid("wrong-signed-input"); bad["signed_invocation"] = artifact("attack-signed-invocation.json", payload=canonical(invocation)); assert_semantic_reject("signed invocation exact bytes join", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); del bad["outputs"]["mpfr_proof_records"]["records"][1]["can_round_calls"][1]; assert_invalid(validator, "upper can-round call deleted", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); calls = bad["outputs"]["mpfr_proof_records"]["records"][1]["can_round_calls"]; calls[0], calls[1] = calls[1], calls[0]; assert_invalid(validator, "can-round calls swapped", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); del bad["outputs"]["mpfr_proof_records"]["records"][1]["dependency_manifest_sha256"]; assert_invalid(validator, "MPFR dependency boundary deleted", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["mpfr_proof_records"]["records"][1]["escalation"]["predecessor_record_sha256"] = sha_bytes(b"wrong predecessor"); rebind_mpfr_index(bad["outputs"]["mpfr_proof_records"], "attack-mpfr-predecessor-index"); assert_semantic_reject("MPFR predecessor swap", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["mpfr_proof_records"]["records"][1]["can_round_calls"][1]["result"] = False; rebind_mpfr_index(bad["outputs"]["mpfr_proof_records"], "attack-mpfr-terminal-index"); assert_semantic_reject("terminal both can-round true", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["mpfr_proof_records"]["records"][1]["selected_f32_word"] = "3f7fffff"; bad["outputs"]["mpfr_proof_records"]["records"][1]["can_round_calls"][0]["selected_f32_word"] = "3f7fffff"; bad["outputs"]["mpfr_proof_records"]["records"][1]["can_round_calls"][1]["selected_f32_word"] = "3f7fffff"; rebind_mpfr_index(bad["outputs"]["mpfr_proof_records"], "attack-mpfr-selection-index"); assert_semantic_reject("derived midpoint selection", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["mpfr_proof_records"]["index_artifact"] = artifact("attack-mpfr-stale-index"); assert_semantic_reject("MPFR ordered record index", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["mpfr_proof_records"]["operation_schedule"] = ["atan-ratio", "uncovered-operation"]; rebind_mpfr_index(bad["outputs"]["mpfr_proof_records"], "attack-mpfr-schedule-index"); assert_semantic_reject("MPFR frozen schedule coverage", check_result, bad)
+    bad = copy.deepcopy(results["s0-valid-negative"]); bad["outputs"]["mpfr_proof_records"]["records"].append(copy.deepcopy(bad["outputs"]["mpfr_proof_records"]["records"][-1])); assert_invalid(validator, "MPFR duplicate terminal", bad)
+    bad = copy.deepcopy(results["s0-valid-negative"])
+    carrier = bad["outputs"]["mpfr_proof_records"]
+    post_terminal = copy.deepcopy(carrier["records"][0])
+    previous = carrier["records"][-1]
+    post_terminal["working_precision_bits"] = 512
+    post_terminal["escalation"] = {
+        "attempt_index": 2,
+        "predecessor_record_sha256": sha_bytes(canonical(previous)),
+        "predecessor_precision_bits": previous["working_precision_bits"],
+        "terminal": False,
+        "terminal_reason": "escalate-precision",
+    }
+    post_terminal["can_round_calls"][0]["result"] = False
+    post_terminal["can_round_calls"][1]["result"] = False
+    post_terminal["trusted_base_disclosure"] = artifact("attack-mpfr-post-terminal-trusted-base")
+    carrier["records"].append(post_terminal)
+    rebind_mpfr_index(carrier, "attack-mpfr-post-terminal-index")
+    assert_valid(validator, "MPFR post-terminal schema precondition", bad)
+    assert_semantic_reject("MPFR record after terminal", check_result, bad)
+
+    # Cross-file laws and immutable old evidence.
+    assert negative["predicate_order"] == PREDICATES == orchestrator["mandatory_predicate_order"]
+    assert [item["id"] for item in negative["mutations"]] == MUTATION_IDS
+    assert {item["id"]: item["expected_first_false"] for item in negative["mutations"]} == FIRST_FALSE
+    assert catalog["control_cohort"]["input_manifest_count"] == 74
+    assert catalog["control_cohort"]["current_count"] + catalog["control_cohort"]["successor_count"] == 74
+    assert packet["stage"] == "building" and packet["execution_authorized"] is False
+    assert packet["roles"] == {
+        "adjudicator": "fresh-phy-topology-adjudicator",
+        "auditor": "codex-phy-topology-v2-3-design-referee",
+        "author": "codex-phy-topology-author",
+        "builder": "codex-phy-topology-builder",
+        "built_rig_referee": "codex-phy-topology-built-referee",
+        "executor": "foundation-ci",
+        "integrator": "codex-phy-topology-integrator",
+        "orchestrator": "michael",
+        "referee": "codex-phy-topology-referee",
+        "scout": "codex-phy-topology-scout",
+    }
+    assert claim["status"] == "frontier"
+    old_rows = [row for row in packet["artifacts"] if row.get("receipt_event_id") in set(catalog["immutable_history"]["preserved_v2_2_built_receipts"] + catalog["immutable_history"]["preserved_v2_3_design_receipts"])]
+    assert len(old_rows) == 13
+    for row in old_rows:
+        path = ROOT / row["path"]
+        assert path.is_file() and path.stat().st_size == row["bytes"] and sha_file(path) == row["sha256"]
+    report = ROOT / catalog["bindings"]["v2_3_design_fatal_report_path"]
+    assert sha_file(report) == catalog["bindings"]["v2_3_design_fatal_report_sha256"]
+
+    expected_bindings = {
+        "manifest_schema_sha256": sha_file(SCHEMA_PATH),
+        "negative_contract_sha256": sha_file(NEGATIVE_PATH),
+        "orchestrator_contract_sha256": sha_file(ORCHESTRATOR_PATH),
+    }
+    for key, expected in expected_bindings.items():
+        assert catalog["bindings"][key] == expected
+    hashes = marked_json(prereg, "<!-- DESIGN_COHORT_HASHES_JSON\n", "\nEND_DESIGN_COHORT_HASHES_JSON -->")
+    assert hashes == {
+        SCHEMA_PATH.name: sha_file(SCHEMA_PATH),
+        CATALOG_PATH.name: sha_file(CATALOG_PATH),
+        NEGATIVE_PATH.name: sha_file(NEGATIVE_PATH),
+        ORCHESTRATOR_PATH.name: sha_file(ORCHESTRATOR_PATH),
+        REGRESSION_PATH.name: sha_file(REGRESSION_PATH),
+    }
+    receipts = marked_json(prereg, "<!-- PRESERVED_RECEIPTS_JSON\n", "\nEND_PRESERVED_RECEIPTS_JSON -->")
+    assert receipts == {
+        "v2_2_built": catalog["immutable_history"]["preserved_v2_2_built_receipts"],
+        "v2_3_design": catalog["immutable_history"]["preserved_v2_3_design_receipts"],
+    }
+    for phrase in ("execution_authorized: false", "packet stage `building`", "FATAL", "role-capacity", "no execution"):
+        assert phrase in prereg
+
+    print("schema-v2.4-draft-2020-12-meta-pass")
+    print("f1-exact-role-carriers-and-no-token-only-pass")
+    print("f2-control-conditionals-and-exact-detector-identities-pass")
+    print("f3-exact-m01-m12-content-addressed-first-false-transactions-pass")
+    print("f4-valid-negative-null-vs-invalid-machinery-reachability-pass")
+    print("neighbor-event-mpfr-boundary-static-regressions-pass")
+    print("immutable-old-receipts-fatal-and-execution-false-pass")
+    print("design-only: no candidate import, runtime byte, mutation, estimator, Rust or science run")
+
+
+if __name__ == "__main__":
+    main()

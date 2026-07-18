@@ -1,0 +1,1078 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundation.invalid/schema/phy-topology-instrument-v2.4.json",
+  "title": "PHY topology instrument v2.4 phase and evidence schema",
+  "description": "Design-only schema. It defines future content-addressed input, detector-vector, mutation-transaction and post-authorization result manifests; it is not a materialized fixture, executable instrument, certificate, result or authorization.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/inputManifest" },
+    { "$ref": "#/$defs/inputCohortManifest" },
+    { "$ref": "#/$defs/detectorVectorManifest" },
+    { "$ref": "#/$defs/mutationTransactionEnvelope" },
+    { "$ref": "#/$defs/resultManifest" }
+  ],
+  "x_design_status": {
+    "version": "2.4-design-candidate",
+    "design_only": true,
+    "execution_authorized": false,
+    "materialized_instances": 0,
+    "runtime_outputs": 0,
+    "scientific_claims": 0
+  },
+  "x_canonicalization": {
+    "json": "RFC8785-JCS-over-I-JSON",
+    "artifact_sha256": "sha256 of exact stored bytes",
+    "manifest_id": "sha256:JCS(manifest with manifest_id omitted)",
+    "mutation_transaction_id": "sha256:JCS(envelope with transaction_id omitted)",
+    "rebinding_order": "changed leaf bytes, changed leaf addresses, containing manifests bottom-up, signed invocation, test-only authority signature, transaction id",
+    "no_placeholder_hashes": true
+  },
+  "x_design_obligations": {
+    "exact_result_role_sets": "role-keyed closed objects make roles unique and phase/track/control specific; semantic carriers require independently unique paths and independently unique content digests",
+    "event_semantics": "future orchestrator must parse and verify structured events, ancestry, actor-role identity, report digest, exact receipts, distinctness and invocation-scoped authority",
+    "neighbor_semantics": "bare diagnostics use the frozen first-occurrence derivation and addressed derived neighbor-list bytes",
+    "mpfr_boundary": "future independent reference must emit the implementation-level can-round/midpoint/tie proof record defined here",
+    "evidence_status": "all are unbuilt design obligations"
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "gitCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "manifestId": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "receiptId": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-[a-z0-9_-]+-[0-9a-f]{12}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "addressedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "bytes", "encoding"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "encoding": { "type": "string", "minLength": 1 },
+        "records": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sourceArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "bytes", "encoding", "language", "entrypoint"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "encoding": { "type": "string", "minLength": 1 },
+        "records": { "type": "integer", "minimum": 0 },
+        "language": { "enum": ["python", "rust", "lean", "json-schema"] },
+        "entrypoint": { "type": "string", "minLength": 1 }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_commit",
+        "candidate_tree",
+        "source_closure_manifest",
+        "orchestrator_source",
+        "configuration",
+        "toolchain_lock",
+        "seed_manifest",
+        "policy_manifest"
+      ],
+      "properties": {
+        "candidate_commit": { "$ref": "#/$defs/gitCommit" },
+        "candidate_tree": { "$ref": "#/$defs/gitCommit" },
+        "source_closure_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "orchestrator_source": { "$ref": "#/$defs/sourceArtifact" },
+        "configuration": { "$ref": "#/$defs/addressedArtifact" },
+        "toolchain_lock": { "$ref": "#/$defs/addressedArtifact" },
+        "seed_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "policy_manifest": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "neighborDerivation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm_id", "source_order", "duplicate_rule", "derived_neighbor_list", "derivation_trace"],
+      "properties": {
+        "algorithm_id": { "const": "build_site_neighbors-global-first-occurrence-v2.4" },
+        "source_order": { "const": "scan global raw edge index e from 0 through src.len-1; set i=src[e], j=dst[e]" },
+        "duplicate_rule": { "const": "append j to neighbors[i] iff neighbors[i] does not already contain j; never sort; first global occurrence wins" },
+        "derived_neighbor_list": { "$ref": "#/$defs/addressedArtifact" },
+        "derivation_trace": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "currentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode", "n_nodes", "n_edges", "src", "dst", "row_ptr", "frames", "gauge_links",
+        "raw_edge_order", "numeric_policy", "neighbor_derivation", "s0_triviality_input",
+        "scalar_adversary_input"
+      ],
+      "properties": {
+        "mode": { "enum": ["gauge-dressed-normative", "bare-diagnostic", "preflight-only"] },
+        "n_nodes": { "type": "integer", "minimum": 1 },
+        "n_edges": { "type": "integer", "minimum": 0 },
+        "src": { "$ref": "#/$defs/addressedArtifact" },
+        "dst": { "$ref": "#/$defs/addressedArtifact" },
+        "row_ptr": { "$ref": "#/$defs/addressedArtifact" },
+        "frames": { "$ref": "#/$defs/addressedArtifact" },
+        "gauge_links": {
+          "oneOf": [{ "$ref": "#/$defs/addressedArtifact" }, { "type": "null" }]
+        },
+        "raw_edge_order": { "const": "stored-array-order-no-dedup-no-reorder" },
+        "numeric_policy": { "const": "binary32-round-after-every-named-operation-v2.4" },
+        "neighbor_derivation": {
+          "oneOf": [{ "$ref": "#/$defs/neighborDerivation" }, { "type": "null" }]
+        },
+        "s0_triviality_input": {
+          "oneOf": [{ "$ref": "#/$defs/addressedArtifact" }, { "type": "null" }]
+        },
+        "scalar_adversary_input": {
+          "oneOf": [{ "$ref": "#/$defs/addressedArtifact" }, { "type": "null" }]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "gauge-dressed-normative" } }, "required": ["mode"] },
+          "then": {
+            "properties": {
+              "gauge_links": { "$ref": "#/$defs/addressedArtifact" },
+              "neighbor_derivation": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "bare-diagnostic" } }, "required": ["mode"] },
+          "then": {
+            "properties": {
+              "gauge_links": { "type": "null" },
+              "neighbor_derivation": { "$ref": "#/$defs/neighborDerivation" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "preflight-only" } }, "required": ["mode"] },
+          "then": {
+            "properties": {
+              "gauge_links": { "type": "null" },
+              "neighbor_derivation": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "successorInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_complex", "source_orientation", "target_complex", "target_orientation", "simplicial_map",
+        "subdivision_transport", "selected_target_cell", "certificate_input_bundle",
+        "k0_star_contiguity_input", "k0_star_chain_input"
+      ],
+      "properties": {
+        "source_complex": { "$ref": "#/$defs/addressedArtifact" },
+        "source_orientation": { "$ref": "#/$defs/addressedArtifact" },
+        "target_complex": { "$ref": "#/$defs/addressedArtifact" },
+        "target_orientation": { "$ref": "#/$defs/addressedArtifact" },
+        "simplicial_map": { "$ref": "#/$defs/addressedArtifact" },
+        "subdivision_transport": { "$ref": "#/$defs/addressedArtifact" },
+        "selected_target_cell": { "$ref": "#/$defs/addressedArtifact" },
+        "certificate_input_bundle": { "$ref": "#/$defs/addressedArtifact" },
+        "k0_star_contiguity_input": {
+          "oneOf": [{ "$ref": "#/$defs/addressedArtifact" }, { "type": "null" }]
+        },
+        "k0_star_chain_input": {
+          "oneOf": [{ "$ref": "#/$defs/addressedArtifact" }, { "type": "null" }]
+        }
+      }
+    },
+    "inputManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "manifest_phase", "packet", "design_only", "execution_authorized", "evidence_class",
+        "manifest_id", "control_id", "instrument_track", "fixture_class", "instance_index", "subdivision_level", "bindings", "current_input",
+        "successor_input", "expected_both_way_tokens"
+      ],
+      "properties": {
+        "schema_version": { "const": "phy-topology-instrument-manifest-v2.4" },
+        "manifest_phase": { "const": "input-manifest" },
+        "packet": { "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT" },
+        "design_only": { "const": false },
+        "execution_authorized": { "const": false },
+        "evidence_class": { "const": "content-addressed-input-only" },
+        "manifest_id": { "$ref": "#/$defs/manifestId" },
+        "control_id": {
+          "enum": [
+            "C0-IDENTITY-TRACE", "N0-BARE-IDENTITY", "N1-DRESSED-IDENTITY", "N2-GLOBAL-G24",
+            "N3-LOCAL-PURE-GAUGE-G24", "S0-SMOOTH-PERIODIC-RZ", "A0-L1-PARALLEL",
+            "A1-OUTGOING-ORDER", "CUT-POS-NEG", "BRANCH-ATAN-VS-ATAN2", "SHAPE-REJECT",
+            "K0-CONSTANT", "K0-STAR-NONCONSTANT", "K1-IDENTITY", "K-1-SWAP01", "KADD-TWO-IDENTITIES"
+          ]
+        },
+        "instrument_track": { "enum": ["current-meter-characterization", "successor-oriented-degree"] },
+        "fixture_class": { "type": "string", "minLength": 1 },
+        "instance_index": { "type": "integer", "minimum": 0 },
+        "subdivision_level": { "oneOf": [{ "type": "integer", "minimum": 0, "maximum": 2 }, { "type": "null" }] },
+        "bindings": { "$ref": "#/$defs/binding" },
+        "current_input": { "oneOf": [{ "$ref": "#/$defs/currentInput" }, { "type": "null" }] },
+        "successor_input": { "oneOf": [{ "$ref": "#/$defs/successorInput" }, { "type": "null" }] },
+        "expected_both_way_tokens": {
+          "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }],
+          "items": false, "minItems": 2, "maxItems": 2
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "control_id": { "enum": ["C0-IDENTITY-TRACE", "N0-BARE-IDENTITY", "N1-DRESSED-IDENTITY", "N2-GLOBAL-G24", "N3-LOCAL-PURE-GAUGE-G24", "S0-SMOOTH-PERIODIC-RZ", "A0-L1-PARALLEL", "A1-OUTGOING-ORDER", "CUT-POS-NEG", "BRANCH-ATAN-VS-ATAN2", "SHAPE-REJECT"] } },
+            "required": ["control_id"]
+          },
+          "then": {
+            "properties": {
+              "instrument_track": { "const": "current-meter-characterization" },
+              "subdivision_level": { "type": "null" },
+              "current_input": { "$ref": "#/$defs/currentInput" },
+              "successor_input": { "type": "null" },
+              "expected_both_way_tokens": { "const": ["CURRENT_METER_NULL_VALID", "CURRENT_METER_NULL_INVALID"] }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "control_id": { "enum": ["K0-CONSTANT", "K0-STAR-NONCONSTANT", "K1-IDENTITY", "K-1-SWAP01", "KADD-TWO-IDENTITIES"] } },
+            "required": ["control_id"]
+          },
+          "then": {
+            "properties": {
+              "instrument_track": { "const": "successor-oriented-degree" },
+              "subdivision_level": { "type": "integer", "minimum": 0, "maximum": 2 },
+              "current_input": { "type": "null" },
+              "successor_input": { "$ref": "#/$defs/successorInput" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "control_id": { "enum": ["K0-CONSTANT", "K1-IDENTITY", "K-1-SWAP01", "KADD-TWO-IDENTITIES"] } }, "required": ["control_id"] },
+          "then": { "properties": { "expected_both_way_tokens": { "const": ["TOPOLOGY_INSTRUMENT_VALID", "TOPOLOGY_INSTRUMENT_INVALID"] } } }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "S0-SMOOTH-PERIODIC-RZ" } }, "required": ["control_id"] },
+          "then": {
+            "properties": {
+              "fixture_class": { "const": "smooth-trivial-null" },
+              "current_input": {
+                "allOf": [
+                  { "$ref": "#/$defs/currentInput" },
+                  { "properties": { "mode": { "const": "gauge-dressed-normative" }, "s0_triviality_input": { "$ref": "#/$defs/addressedArtifact" }, "scalar_adversary_input": { "type": "null" } }, "required": ["mode", "s0_triviality_input", "scalar_adversary_input"] }
+                ],
+                "unevaluatedProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "control_id": { "enum": ["CUT-POS-NEG", "BRANCH-ATAN-VS-ATAN2"] } }, "required": ["control_id"] },
+          "then": {
+            "properties": {
+              "current_input": {
+                "allOf": [
+                  { "$ref": "#/$defs/currentInput" },
+                  { "properties": { "mode": { "const": "bare-diagnostic" }, "scalar_adversary_input": { "$ref": "#/$defs/addressedArtifact" }, "s0_triviality_input": { "type": "null" } }, "required": ["mode", "scalar_adversary_input", "s0_triviality_input"] }
+                ],
+                "unevaluatedProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "CUT-POS-NEG" } }, "required": ["control_id"] },
+          "then": { "properties": { "fixture_class": { "const": "cutoff-adversary" } } }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "BRANCH-ATAN-VS-ATAN2" } }, "required": ["control_id"] },
+          "then": { "properties": { "fixture_class": { "const": "atan-branch-adversary" } } }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "K0-STAR-NONCONSTANT" } }, "required": ["control_id"] },
+          "then": {
+            "properties": {
+              "fixture_class": { "const": "known-degree-zero" },
+              "successor_input": {
+                "allOf": [
+                  { "$ref": "#/$defs/successorInput" },
+                  { "properties": { "k0_star_contiguity_input": { "$ref": "#/$defs/addressedArtifact" }, "k0_star_chain_input": { "$ref": "#/$defs/addressedArtifact" } } }
+                ],
+                "unevaluatedProperties": false
+              },
+              "expected_both_way_tokens": { "const": ["TOPOLOGY_INSTRUMENT_VALID", "SUCCESSOR_ESTIMATOR_K0_MISMATCH"] }
+            }
+          }
+        }
+      ]
+    },
+    "inputCohortManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "manifest_phase", "packet", "design_only", "execution_authorized",
+        "evidence_class", "manifest_id", "immutable", "input_manifest_ids", "input_manifests",
+        "mutation_ids"
+      ],
+      "properties": {
+        "schema_version": { "const": "phy-topology-instrument-manifest-v2.4" },
+        "manifest_phase": { "const": "input-cohort-manifest" },
+        "packet": { "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT" },
+        "design_only": { "const": false },
+        "execution_authorized": { "const": false },
+        "evidence_class": { "const": "content-addressed-input-cohort-only" },
+        "manifest_id": { "$ref": "#/$defs/manifestId" },
+        "immutable": { "const": true },
+        "input_manifest_ids": {
+          "type": "array", "minItems": 74, "maxItems": 74, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/manifestId" }
+        },
+        "input_manifests": {
+          "type": "array", "minItems": 74, "maxItems": 74,
+          "items": { "$ref": "#/$defs/addressedArtifact" }
+        },
+        "mutation_ids": {
+          "type": "array",
+          "prefixItems": [
+            { "const": "M01" }, { "const": "M02" }, { "const": "M03" }, { "const": "M04" },
+            { "const": "M05" }, { "const": "M06" }, { "const": "M07" }, { "const": "M08" },
+            { "const": "M09" }, { "const": "M10" }, { "const": "M11" }, { "const": "M12" }
+          ],
+          "items": false, "minItems": 12, "maxItems": 12
+        }
+      }
+    },
+    "detectorVectorManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "manifest_phase", "packet", "design_only", "execution_authorized", "evidence_class",
+        "manifest_id", "vector_id", "detector_ids", "source_input_manifest", "planted_trace", "planted_result",
+        "construction_spec", "independent_expected_replay", "forbidden_inferences"
+      ],
+      "properties": {
+        "schema_version": { "const": "phy-topology-instrument-manifest-v2.4" },
+        "manifest_phase": { "const": "detector-vector-manifest" },
+        "packet": { "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT" },
+        "design_only": { "const": false },
+        "execution_authorized": { "const": false },
+        "evidence_class": { "const": "non-scientific-planted-detector-vector" },
+        "manifest_id": { "$ref": "#/$defs/manifestId" },
+        "vector_id": { "enum": ["DV-CURRENT-CONTRIBUTION-PREFIX", "DV-DEGREE-SIGNED-PREIMAGE"] },
+        "detector_ids": {
+          "type": "array", "uniqueItems": true, "items": { "enum": ["M06", "M10", "M12"] }
+        },
+        "source_input_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "planted_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "planted_result": { "$ref": "#/$defs/addressedArtifact" },
+        "construction_spec": { "$ref": "#/$defs/addressedArtifact" },
+        "independent_expected_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "forbidden_inferences": { "const": ["runtime-output", "scientific-evidence", "physical-particle-identity", "continuum-topology"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "vector_id": { "const": "DV-CURRENT-CONTRIBUTION-PREFIX" } }, "required": ["vector_id"] },
+          "then": { "properties": { "detector_ids": { "const": ["M06", "M12"] } } }
+        },
+        {
+          "if": { "properties": { "vector_id": { "const": "DV-DEGREE-SIGNED-PREIMAGE" } }, "required": ["vector_id"] },
+          "then": { "properties": { "detector_ids": { "const": ["M10"] } } }
+        }
+      ]
+    },
+    "changedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "operation", "baseline_bytes", "baseline_sha256", "mutated_bytes", "mutated_sha256", "address_recomputed"],
+      "properties": {
+        "role": { "type": "string", "minLength": 1 },
+        "operation": { "type": "object", "minProperties": 1 },
+        "baseline_bytes": { "$ref": "#/$defs/addressedArtifact" },
+        "baseline_sha256": { "$ref": "#/$defs/sha256" },
+        "mutated_bytes": { "$ref": "#/$defs/addressedArtifact" },
+        "mutated_sha256": { "$ref": "#/$defs/sha256" },
+        "address_recomputed": { "const": true }
+      }
+    },
+    "reboundObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "role", "baseline_preimage", "mutated_preimage", "baseline_id", "mutated_id", "consumes_prior_mutated_id", "reason"],
+      "properties": {
+        "order": { "type": "integer", "minimum": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "baseline_preimage": { "$ref": "#/$defs/addressedArtifact" },
+        "mutated_preimage": { "$ref": "#/$defs/addressedArtifact" },
+        "baseline_id": { "$ref": "#/$defs/manifestId" },
+        "mutated_id": { "$ref": "#/$defs/manifestId" },
+        "consumes_prior_mutated_id": { "oneOf": [{ "$ref": "#/$defs/manifestId" }, { "type": "null" }] },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "predicateReplayItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "predicate", "applicability_source_sha256", "status", "baseline_pass", "mutated_pass", "evaluated"],
+      "properties": {
+        "order": { "type": "integer", "minimum": 1 },
+        "predicate": {
+          "enum": [
+            "P_INVOCATION_AUTHORITY", "P_NO_OVERWRITE", "P_SCHEMA_PHASE", "P_CONTENT_ADDRESS",
+            "P_SOURCE_CLOSURE", "P_TOOLCHAIN_CONFIG_SEEDS", "P_POLICY_BINDING", "P_DEFAULT_NEGATIVE_COHORT",
+            "P_GRAPH_SHAPE", "P_FINITE_BINARY32_WORDS", "P_REVERSE_LINK_CONVENTION", "C_RAW_MULTIPLICITY",
+            "C_BRANCH_SEMANTICS", "C_LOCAL_COMPLETENESS", "C_PREFIX_TRACE", "S_DEGREE_SIGN",
+            "D_CERTIFICATE_REPLAY", "S_PURE_GAUGE_NULL", "S0_TRIVIALITY_REPLAY", "S0_INTERVAL_REPLAY",
+            "K0_STAR_CONTIGUITY_REPLAY", "K0_STAR_CHAIN_REPLAY", "P_SCALE_CERTIFICATE",
+            "P_PLANTED_POSITIVE", "P_STRONGEST_NULL"
+          ]
+        },
+        "baseline_pass": { "const": true },
+        "applicability_source_sha256": { "$ref": "#/$defs/sha256" },
+        "status": { "enum": ["PASS", "NOT_APPLICABLE_BY_FROZEN_MATRIX", "FIRST_FALSE", "NOT_REACHED_AFTER_FIRST_FALSE"] },
+        "mutated_pass": { "type": "boolean" },
+        "evaluated": { "type": "boolean" }
+      }
+    },
+    "mutationAuthority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "authority_event", "test_signer_identity", "signed_preimage", "signature_algorithm", "signature", "science_authority_inherited", "launch_capability", "scientific_capability", "final_result_capability", "permitted_mutation_id"],
+      "properties": {
+        "capability": { "const": "test-only-negative-harness-rebind" },
+        "authority_event": { "$ref": "#/$defs/receiptId" },
+        "test_signer_identity": { "$ref": "#/$defs/addressedArtifact" },
+        "signed_preimage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["domain_separator", "transaction_core_id", "supervisor_sha256", "baseline_manifest_id", "mutated_manifest_id", "baseline_policy_sha256", "mutated_policy_sha256", "candidate_commit", "test_signer_identity_sha256", "authority_event_id", "permitted_mutation_id", "capability", "launch_capability", "scientific_capability", "final_result_capability"],
+          "properties": {
+            "domain_separator": { "const": "foundation:PHY-TOPOLOGY-INSTRUMENT-CONTRACT:mutation-test-signature:v2.4" },
+            "transaction_core_id": { "$ref": "#/$defs/manifestId" },
+            "supervisor_sha256": { "$ref": "#/$defs/sha256" },
+            "baseline_manifest_id": { "$ref": "#/$defs/manifestId" },
+            "mutated_manifest_id": { "$ref": "#/$defs/manifestId" },
+            "baseline_policy_sha256": { "$ref": "#/$defs/sha256" },
+            "mutated_policy_sha256": { "$ref": "#/$defs/sha256" },
+            "candidate_commit": { "$ref": "#/$defs/gitCommit" },
+            "test_signer_identity_sha256": { "$ref": "#/$defs/sha256" },
+            "authority_event_id": { "$ref": "#/$defs/receiptId" },
+            "permitted_mutation_id": { "enum": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"] },
+            "capability": { "const": "test-only-negative-harness-rebind" },
+            "launch_capability": { "const": false },
+            "scientific_capability": { "const": false },
+            "final_result_capability": { "const": false }
+          }
+        },
+        "signature_algorithm": { "const": "sha256-domain-separated-test-binding-v2.4-not-a-cryptographic-signature" },
+        "signature": { "$ref": "#/$defs/addressedArtifact" },
+        "science_authority_inherited": { "const": false },
+        "launch_capability": { "const": false },
+        "scientific_capability": { "const": false },
+        "final_result_capability": { "const": false },
+        "permitted_mutation_id": { "enum": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"] }
+      }
+    },
+    "policyBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline_policy", "mutated_policy", "policy_delta_intent", "baseline_science_policy_reused"],
+      "properties": {
+        "baseline_policy": { "$ref": "#/$defs/addressedArtifact" },
+        "mutated_policy": { "$ref": "#/$defs/addressedArtifact" },
+        "policy_delta_intent": { "enum": ["none-rebound", "deliberate-M05-policy-binding-negative"] },
+        "baseline_science_policy_reused": { "const": false }
+      }
+    },
+    "mutationSupervisor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supervisor_manifest", "mutation_ids", "input_manifest_ids", "probe_mutation_id", "probe_may_mutate_supervisor", "isolation_policy"],
+      "properties": {
+        "supervisor_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_ids": { "const": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"] },
+        "input_manifest_ids": { "type": "array", "minItems": 74, "maxItems": 74, "uniqueItems": true, "items": { "$ref": "#/$defs/manifestId" } },
+        "probe_mutation_id": { "enum": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"] },
+        "probe_may_mutate_supervisor": { "const": false },
+        "isolation_policy": { "const": "immutable-outer-supervisor-launches-one-addressed-probe-then-replays-all-predicates" }
+      }
+    },
+    "mutationTransactionEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "manifest_phase", "packet", "design_only", "execution_authorized", "evidence_class",
+        "transaction_id", "transaction_core_id", "domain_separator", "mutation_id", "supervisor", "baseline_manifest_id", "mutated_manifest_id", "deliberate_changes",
+        "bottom_up_rebinding", "mutation_authority", "policy_binding", "ordered_predicate_replay",
+        "applicability_matrix", "applicability_frozen", "intentionally_stale_fields", "expected_first_false", "outcome_token", "forbidden_science_use"
+      ],
+      "properties": {
+        "schema_version": { "const": "phy-topology-instrument-manifest-v2.4" },
+        "manifest_phase": { "const": "mutation-transaction-envelope" },
+        "packet": { "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT" },
+        "design_only": { "const": false },
+        "execution_authorized": { "const": false },
+        "evidence_class": { "const": "test-only-negative-transaction" },
+        "transaction_id": { "$ref": "#/$defs/manifestId" },
+        "transaction_core_id": { "$ref": "#/$defs/manifestId" },
+        "domain_separator": { "const": "foundation:PHY-TOPOLOGY-INSTRUMENT-CONTRACT:mutation-transaction:v2.4" },
+        "mutation_id": { "enum": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"] },
+        "supervisor": { "$ref": "#/$defs/mutationSupervisor" },
+        "baseline_manifest_id": { "$ref": "#/$defs/manifestId" },
+        "mutated_manifest_id": { "$ref": "#/$defs/manifestId" },
+        "deliberate_changes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/changedArtifact" } },
+        "bottom_up_rebinding": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/reboundObject" } },
+        "mutation_authority": { "$ref": "#/$defs/mutationAuthority" },
+        "policy_binding": { "$ref": "#/$defs/policyBinding" },
+        "ordered_predicate_replay": {
+          "type": "array",
+          "prefixItems": [
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 1 }, "predicate": { "const": "P_INVOCATION_AUTHORITY" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 2 }, "predicate": { "const": "P_NO_OVERWRITE" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 3 }, "predicate": { "const": "P_SCHEMA_PHASE" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 4 }, "predicate": { "const": "P_CONTENT_ADDRESS" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 5 }, "predicate": { "const": "P_SOURCE_CLOSURE" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 6 }, "predicate": { "const": "P_TOOLCHAIN_CONFIG_SEEDS" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 7 }, "predicate": { "const": "P_POLICY_BINDING" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 8 }, "predicate": { "const": "P_DEFAULT_NEGATIVE_COHORT" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 9 }, "predicate": { "const": "P_GRAPH_SHAPE" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 10 }, "predicate": { "const": "P_FINITE_BINARY32_WORDS" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 11 }, "predicate": { "const": "P_REVERSE_LINK_CONVENTION" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 12 }, "predicate": { "const": "C_RAW_MULTIPLICITY" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 13 }, "predicate": { "const": "C_BRANCH_SEMANTICS" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 14 }, "predicate": { "const": "C_LOCAL_COMPLETENESS" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 15 }, "predicate": { "const": "C_PREFIX_TRACE" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 16 }, "predicate": { "const": "S_DEGREE_SIGN" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 17 }, "predicate": { "const": "D_CERTIFICATE_REPLAY" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 18 }, "predicate": { "const": "S_PURE_GAUGE_NULL" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 19 }, "predicate": { "const": "S0_TRIVIALITY_REPLAY" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 20 }, "predicate": { "const": "S0_INTERVAL_REPLAY" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 21 }, "predicate": { "const": "K0_STAR_CONTIGUITY_REPLAY" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 22 }, "predicate": { "const": "K0_STAR_CHAIN_REPLAY" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 23 }, "predicate": { "const": "P_SCALE_CERTIFICATE" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 24 }, "predicate": { "const": "P_PLANTED_POSITIVE" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/predicateReplayItem" }, { "properties": { "order": { "const": 25 }, "predicate": { "const": "P_STRONGEST_NULL" } } }] }
+          ],
+          "items": false,
+          "minItems": 25,
+          "maxItems": 25
+        },
+        "applicability_matrix": { "$ref": "#/$defs/addressedArtifact" },
+        "applicability_frozen": { "const": true },
+        "intentionally_stale_fields": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "expected_first_false": {
+          "enum": ["P_SOURCE_CLOSURE", "S_DEGREE_SIGN", "S_PURE_GAUGE_NULL", "P_POLICY_BINDING", "C_LOCAL_COMPLETENESS", "C_RAW_MULTIPLICITY", "C_BRANCH_SEMANTICS", "P_CONTENT_ADDRESS", "D_CERTIFICATE_REPLAY", "P_DEFAULT_NEGATIVE_COHORT", "C_PREFIX_TRACE"]
+        },
+        "outcome_token": {
+          "enum": ["RIG_INVALID_PROVENANCE", "NEGATIVE_CAUGHT:M03", "NEGATIVE_CAUGHT:M04", "NEGATIVE_CAUGHT:M06", "NEGATIVE_CAUGHT:M07", "NEGATIVE_CAUGHT:M08", "NEGATIVE_CAUGHT:M10", "NEGATIVE_CAUGHT:M12"]
+        },
+        "forbidden_science_use": { "const": true }
+      },
+      "allOf": [
+        { "if": { "properties": { "mutation_id": { "const": "M01" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "P_SOURCE_CLOSURE" }, "outcome_token": { "const": "RIG_INVALID_PROVENANCE" }, "intentionally_stale_fields": { "const": ["candidate_git_tree_relation"] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M01" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M01" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M02" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "P_SOURCE_CLOSURE" }, "outcome_token": { "const": "RIG_INVALID_PROVENANCE" }, "intentionally_stale_fields": { "const": ["candidate_git_tree_relation"] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M02" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M02" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M03" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "S_DEGREE_SIGN" }, "outcome_token": { "const": "NEGATIVE_CAUGHT:M03" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M03" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M03" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M04" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "S_PURE_GAUGE_NULL" }, "outcome_token": { "const": "NEGATIVE_CAUGHT:M04" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M04" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M04" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M05" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "P_POLICY_BINDING" }, "outcome_token": { "const": "RIG_INVALID_PROVENANCE" }, "intentionally_stale_fields": { "const": ["baseline_science_policy_binding"] }, "policy_binding": { "properties": { "policy_delta_intent": { "const": "deliberate-M05-policy-binding-negative" } }, "required": ["policy_delta_intent"] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M05" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M05" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M06" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "C_LOCAL_COMPLETENESS" }, "outcome_token": { "const": "NEGATIVE_CAUGHT:M06" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M06" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M06" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M07" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "C_RAW_MULTIPLICITY" }, "outcome_token": { "const": "NEGATIVE_CAUGHT:M07" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M07" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M07" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M08" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "C_BRANCH_SEMANTICS" }, "outcome_token": { "const": "NEGATIVE_CAUGHT:M08" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M08" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M08" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M09" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "P_CONTENT_ADDRESS" }, "outcome_token": { "const": "RIG_INVALID_PROVENANCE" }, "intentionally_stale_fields": { "const": ["deliberately_stale_nested_payload_sha256"] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M09" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M09" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M10" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "D_CERTIFICATE_REPLAY" }, "outcome_token": { "const": "NEGATIVE_CAUGHT:M10" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M10" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M10" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M11" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "P_DEFAULT_NEGATIVE_COHORT" }, "outcome_token": { "const": "RIG_INVALID_PROVENANCE" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M11" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M11" } } } } } },
+        { "if": { "properties": { "mutation_id": { "const": "M12" } }, "required": ["mutation_id"] }, "then": { "properties": { "expected_first_false": { "const": "C_PREFIX_TRACE" }, "outcome_token": { "const": "NEGATIVE_CAUGHT:M12" }, "intentionally_stale_fields": { "const": [] }, "supervisor": { "properties": { "probe_mutation_id": { "const": "M12" } } }, "mutation_authority": { "properties": { "permitted_mutation_id": { "const": "M12" } } } } } }
+      ]
+    },
+    "builtReviewClosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_bytes", "event_id", "event_kind", "review_kind", "verdict", "actor", "payload_role", "reviewed_commit", "derived_reviewed_tree", "reviewed_candidate_manifest", "reviewed_packet_snapshot", "git_dag", "report_path", "report_sha256", "bound_receipt_ids", "event_payload_commit", "event_introduction_commit", "ancestor_of_result_commit", "actor_distinct_from_author", "semantic_join_trace"],
+      "properties": {
+        "event_bytes": { "$ref": "#/$defs/addressedArtifact" },
+        "event_id": { "$ref": "#/$defs/receiptId" },
+        "event_kind": { "const": "referee" },
+        "review_kind": { "const": "built_rig" },
+        "verdict": { "const": "PASS" },
+        "actor": { "type": "string", "minLength": 1 },
+        "payload_role": { "const": "built_rig_referee" },
+        "reviewed_commit": { "$ref": "#/$defs/gitCommit" },
+        "derived_reviewed_tree": { "$ref": "#/$defs/gitCommit" },
+        "reviewed_candidate_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "reviewed_packet_snapshot": { "$ref": "#/$defs/addressedArtifact" },
+        "git_dag": { "$ref": "#/$defs/addressedArtifact" },
+        "report_path": { "$ref": "#/$defs/relativePath" },
+        "report_sha256": { "$ref": "#/$defs/sha256" },
+        "bound_receipt_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/receiptId" } },
+        "event_payload_commit": { "$ref": "#/$defs/gitCommit" },
+        "event_introduction_commit": { "$ref": "#/$defs/gitCommit" },
+        "ancestor_of_result_commit": { "const": true },
+        "actor_distinct_from_author": { "const": true },
+        "semantic_join_trace": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "executionAuthorityEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_bytes", "event_id", "event_kind", "from_stage", "to_stage", "actor", "actor_role", "reason", "event_payload_commit", "event_content_sha256", "ancestor_of_result_commit", "actor_distinct_from_builder_and_referee"],
+      "properties": {
+        "event_bytes": { "$ref": "#/$defs/addressedArtifact" },
+        "event_id": { "$ref": "#/$defs/receiptId" },
+        "event_kind": { "const": "transition" },
+        "from_stage": { "const": "ready_to_fire" },
+        "to_stage": { "const": "running" },
+        "actor": { "type": "string", "minLength": 1 },
+        "actor_role": { "const": "executor" },
+        "reason": { "type": "string", "minLength": 1 },
+        "event_payload_commit": { "$ref": "#/$defs/gitCommit" },
+        "event_content_sha256": { "$ref": "#/$defs/sha256" },
+        "ancestor_of_result_commit": { "const": true },
+        "actor_distinct_from_builder_and_referee": { "const": true }
+      }
+    },
+    "executionAuthorityClosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transition_event", "transition_introduction_commit", "packet_snapshot", "git_dag", "verified_execution_manifest_receipt_id", "execution_manifest", "candidate_commit", "candidate_tree", "input_manifest_id", "source_closure_sha256", "configuration_sha256", "toolchain_sha256", "seeds_sha256", "policy_sha256", "exact_command_sha256", "signed_invocation_sha256", "capability", "semantic_join_trace", "all_join_checks_pass"],
+      "properties": {
+        "transition_event": { "$ref": "#/$defs/executionAuthorityEvent" },
+        "transition_introduction_commit": { "$ref": "#/$defs/gitCommit" },
+        "packet_snapshot": { "$ref": "#/$defs/addressedArtifact" },
+        "git_dag": { "$ref": "#/$defs/addressedArtifact" },
+        "verified_execution_manifest_receipt_id": { "$ref": "#/$defs/receiptId" },
+        "execution_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "candidate_commit": { "$ref": "#/$defs/gitCommit" },
+        "candidate_tree": { "$ref": "#/$defs/gitCommit" },
+        "input_manifest_id": { "$ref": "#/$defs/manifestId" },
+        "source_closure_sha256": { "$ref": "#/$defs/sha256" },
+        "configuration_sha256": { "$ref": "#/$defs/sha256" },
+        "toolchain_sha256": { "$ref": "#/$defs/sha256" },
+        "seeds_sha256": { "$ref": "#/$defs/sha256" },
+        "policy_sha256": { "$ref": "#/$defs/sha256" },
+        "exact_command_sha256": { "$ref": "#/$defs/sha256" },
+        "signed_invocation_sha256": { "$ref": "#/$defs/sha256" },
+        "capability": { "const": "one-exact-execution-manifest-and-signed-invocation" },
+        "semantic_join_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "all_join_checks_pass": { "const": true }
+      }
+    },
+    "canRoundCall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["endpoint_role", "error_bits", "source_mode", "target_mode", "target_precision", "result", "selected_f32_word"],
+      "properties": {
+        "endpoint_role": { "enum": ["lower-rndd", "upper-rndu"] },
+        "error_bits": { "type": "integer", "minimum": 2 },
+        "source_mode": { "enum": ["MPFR_RNDD", "MPFR_RNDU"] },
+        "target_mode": { "const": "MPFR_RNDN" },
+        "target_precision": { "const": 24 },
+        "result": { "type": "boolean" },
+        "selected_f32_word": { "type": "string", "pattern": "^[0-9a-f]{8}$" }
+      }
+    },
+    "mpfrProofRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format_version", "operation_index", "operation_name", "input_f32_words", "working_precision_bits", "endpoint_encoding", "rndd_hex", "rndu_hex", "rndd_ternary", "rndu_ternary", "can_round_calls", "lower_f32_word", "upper_f32_word", "midpoint_relation", "tie_even_lsb", "selected_f32_word", "escalation", "mpfr_version", "gmp_version", "mpfr_library_sha256", "gmp_library_sha256", "mpfr_header_sha256", "binding_source_sha256", "dependency_manifest_sha256", "reference_source_sha256", "independent_verifier_source_sha256", "trusted_base_disclosure"],
+      "properties": {
+        "format_version": { "const": "mpfr-can-round-proof-v2.4" },
+        "operation_index": { "type": "integer", "minimum": 0 },
+        "operation_name": { "type": "string", "minLength": 1 },
+        "input_f32_words": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9a-f]{8}$" } },
+        "working_precision_bits": { "type": "integer", "minimum": 64 },
+        "endpoint_encoding": { "const": "canonical-mpfr-hex-significand-p-exponent-with-signed-zero-v2.4" },
+        "rndd_hex": { "type": "string", "minLength": 1 },
+        "rndu_hex": { "type": "string", "minLength": 1 },
+        "rndd_ternary": { "enum": [-1, 0, 1] },
+        "rndu_ternary": { "enum": [-1, 0, 1] },
+        "can_round_calls": {
+          "type": "array",
+          "prefixItems": [
+            { "allOf": [{ "$ref": "#/$defs/canRoundCall" }, { "properties": { "endpoint_role": { "const": "lower-rndd" }, "source_mode": { "const": "MPFR_RNDD" } } }] },
+            { "allOf": [{ "$ref": "#/$defs/canRoundCall" }, { "properties": { "endpoint_role": { "const": "upper-rndu" }, "source_mode": { "const": "MPFR_RNDU" } } }] }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "lower_f32_word": { "type": "string", "pattern": "^[0-9a-f]{8}$" },
+        "upper_f32_word": { "type": "string", "pattern": "^[0-9a-f]{8}$" },
+        "midpoint_relation": { "enum": ["below-midpoint", "exact-midpoint", "above-midpoint", "exact-representable"] },
+        "tie_even_lsb": { "enum": [0, 1] },
+        "selected_f32_word": { "type": "string", "pattern": "^[0-9a-f]{8}$" },
+        "escalation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["attempt_index", "predecessor_record_sha256", "predecessor_precision_bits", "terminal", "terminal_reason"],
+          "properties": {
+            "attempt_index": { "type": "integer", "minimum": 0 },
+            "predecessor_record_sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+            "predecessor_precision_bits": { "oneOf": [{ "type": "integer", "minimum": 64 }, { "type": "null" }] },
+            "terminal": { "type": "boolean" },
+            "terminal_reason": { "enum": ["escalate-precision", "can-round-proved", "exact-representable", "precision-cap-invalid"] }
+          }
+        },
+        "mpfr_version": { "type": "string", "minLength": 1 },
+        "gmp_version": { "type": "string", "minLength": 1 },
+        "mpfr_library_sha256": { "$ref": "#/$defs/sha256" },
+        "gmp_library_sha256": { "$ref": "#/$defs/sha256" },
+        "mpfr_header_sha256": { "$ref": "#/$defs/sha256" },
+        "binding_source_sha256": { "$ref": "#/$defs/sha256" },
+        "dependency_manifest_sha256": { "$ref": "#/$defs/sha256" },
+        "reference_source_sha256": { "$ref": "#/$defs/sha256" },
+        "independent_verifier_source_sha256": { "$ref": "#/$defs/sha256" },
+        "trusted_base_disclosure": { "$ref": "#/$defs/addressedArtifact" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "escalation": { "properties": { "terminal": { "const": false } }, "required": ["terminal"] } }, "required": ["escalation"] },
+          "then": {
+            "properties": {
+              "escalation": { "properties": { "terminal_reason": { "const": "escalate-precision" } }, "required": ["terminal_reason"] },
+              "can_round_calls": { "prefixItems": [{ "properties": { "result": { "const": false } } }, { "properties": { "result": { "const": false } } }] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "escalation": { "properties": { "terminal": { "const": true } }, "required": ["terminal"] } }, "required": ["escalation"] },
+          "then": {
+            "properties": {
+              "escalation": { "properties": { "terminal_reason": { "enum": ["can-round-proved", "exact-representable"] } }, "required": ["terminal_reason"] },
+              "can_round_calls": { "prefixItems": [{ "properties": { "result": { "const": true } } }, { "properties": { "result": { "const": true } } }] }
+            }
+          }
+        }
+      ]
+    },
+    "mpfrProofCarrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index_artifact", "record_schema", "operation_schedule", "records", "independent_verifier"],
+      "properties": {
+        "index_artifact": { "$ref": "#/$defs/addressedArtifact" },
+        "record_schema": { "const": "#/$defs/mpfrProofRecord" },
+        "operation_schedule": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/mpfrProofRecord" },
+          "contains": {
+            "properties": {
+              "escalation": {
+                "properties": { "terminal": { "const": true } },
+                "required": ["terminal"]
+              }
+            },
+            "required": ["escalation"]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        "independent_verifier": { "$ref": "#/$defs/sourceArtifact" }
+      }
+    },
+    "inputResultBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resolved_input_manifest_id", "resolved_control_id", "resolved_instrument_track", "resolved_fixture_class", "resolved_mode", "resolved_subdivision_level", "resolution_trace"],
+      "properties": {
+        "resolved_input_manifest_id": { "$ref": "#/$defs/manifestId" },
+        "resolved_control_id": { "type": "string", "minLength": 1 },
+        "resolved_instrument_track": { "enum": ["machinery-both-tracks", "current-meter-characterization", "successor-oriented-degree"] },
+        "resolved_fixture_class": { "type": "string", "minLength": 1 },
+        "resolved_mode": { "oneOf": [{ "enum": ["gauge-dressed-normative", "bare-diagnostic", "preflight-only"] }, { "type": "null" }] },
+        "resolved_subdivision_level": { "oneOf": [{ "type": "integer", "minimum": 0, "maximum": 2 }, { "type": "null" }] },
+        "resolution_trace": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "s0MachineryCarrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_manifest_id", "triviality_input", "triviality_certificate", "triviality_replay", "interval_construction", "interval_certificate", "interval_replay", "classification_record", "triviality_replay_valid", "interval_replay_valid", "classification"],
+      "properties": {
+        "input_manifest_id": { "$ref": "#/$defs/manifestId" },
+        "triviality_input": { "$ref": "#/$defs/addressedArtifact" },
+        "triviality_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "triviality_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "interval_construction": { "$ref": "#/$defs/addressedArtifact" },
+        "interval_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "interval_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "classification_record": { "$ref": "#/$defs/addressedArtifact" },
+        "triviality_replay_valid": { "type": "boolean" },
+        "interval_replay_valid": { "type": "boolean" },
+        "classification": { "enum": ["S0_CONTAINS_ZERO", "S0_EXCLUDES_ZERO", "S0_CERTIFICATE_INVALID"] }
+      }
+    },
+    "k0MachineryCarrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_manifest_id", "contiguity_input", "contiguity_certificate", "contiguity_replay", "chain_input", "chain_certificate", "chain_replay", "signed_preimage_trace", "estimator_result", "classification_record", "contiguity_replay_valid", "chain_replay_valid", "signed_preimage_valid", "estimator_replay_valid", "expected_degree", "observed_degree", "classification"],
+      "properties": {
+        "input_manifest_id": { "$ref": "#/$defs/manifestId" },
+        "contiguity_input": { "$ref": "#/$defs/addressedArtifact" },
+        "contiguity_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "contiguity_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "chain_input": { "$ref": "#/$defs/addressedArtifact" },
+        "chain_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "chain_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "signed_preimage_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "estimator_result": { "$ref": "#/$defs/addressedArtifact" },
+        "classification_record": { "$ref": "#/$defs/addressedArtifact" },
+        "contiguity_replay_valid": { "type": "boolean" },
+        "chain_replay_valid": { "type": "boolean" },
+        "signed_preimage_valid": { "type": "boolean" },
+        "estimator_replay_valid": { "type": "boolean" },
+        "expected_degree": { "const": 0 },
+        "observed_degree": { "type": "integer" },
+        "classification": { "enum": ["K0_ESTIMATOR_MATCH", "K0_ESTIMATOR_MISMATCH", "K0_REPLAY_INVALID"] }
+      }
+    },
+    "machineryOutputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance_trace", "source_closure_trace", "event_semantics_trace", "invocation_authority_trace", "input_cohort_74",
+        "toolchain_trace", "detector_vector_current_result", "detector_vector_successor_result",
+        "mutation_M01", "mutation_M02", "mutation_M03", "mutation_M04", "mutation_M05", "mutation_M06",
+        "mutation_M07", "mutation_M08", "mutation_M09", "mutation_M10", "mutation_M11", "mutation_M12",
+        "mutation_predicate_replay", "scale_certificate", "s0_control_result", "k0_star_control_result", "outcome_record"
+      ],
+      "properties": {
+        "provenance_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "source_closure_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "event_semantics_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "invocation_authority_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "input_cohort_74": { "$ref": "#/$defs/addressedArtifact" },
+        "toolchain_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "detector_vector_current_result": { "$ref": "#/$defs/addressedArtifact" },
+        "detector_vector_successor_result": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M01": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M02": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M03": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M04": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M05": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M06": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M07": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M08": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M09": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M10": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M11": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_M12": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_predicate_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "scale_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "s0_control_result": { "$ref": "#/$defs/s0MachineryCarrier" },
+        "k0_star_control_result": { "$ref": "#/$defs/k0MachineryCarrier" },
+        "outcome_record": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "machineryInvalidPrefixOutputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provenance_trace", "event_semantics_trace", "failed_predicate_record", "outcome_record"],
+      "properties": {
+        "provenance_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "event_semantics_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "failed_predicate_record": { "$ref": "#/$defs/addressedArtifact" },
+        "outcome_record": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "currentScienceOutputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "machinery_result_manifest", "provenance_trace", "event_semantics_trace", "invocation_authority_trace",
+        "mutation_predicate_replay", "scale_certificate", "current_operation_trace", "current_site_results",
+        "current_total_result", "independent_rounding_trace", "mpfr_proof_records", "s0_triviality_replay",
+        "s0_interval_certificate", "s0_classification", "outcome_record"
+      ],
+      "properties": {
+        "machinery_result_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "provenance_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "event_semantics_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "invocation_authority_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_predicate_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "scale_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "current_operation_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "current_site_results": { "$ref": "#/$defs/addressedArtifact" },
+        "current_total_result": { "$ref": "#/$defs/addressedArtifact" },
+        "independent_rounding_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "mpfr_proof_records": { "$ref": "#/$defs/mpfrProofCarrier" },
+        "s0_triviality_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "s0_interval_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "s0_classification": { "$ref": "#/$defs/addressedArtifact" },
+        "outcome_record": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "successorScienceOutputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "machinery_result_manifest", "provenance_trace", "event_semantics_trace", "invocation_authority_trace",
+        "mutation_predicate_replay", "scale_certificate", "successor_signed_preimage_trace", "successor_degree_result",
+        "k0_star_contiguity_replay", "k0_star_chain_replay", "k0_star_classification", "outcome_record"
+      ],
+      "properties": {
+        "machinery_result_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "provenance_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "event_semantics_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "invocation_authority_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "mutation_predicate_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "scale_certificate": { "$ref": "#/$defs/addressedArtifact" },
+        "successor_signed_preimage_trace": { "$ref": "#/$defs/addressedArtifact" },
+        "successor_degree_result": { "$ref": "#/$defs/addressedArtifact" },
+        "k0_star_contiguity_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "k0_star_chain_replay": { "$ref": "#/$defs/addressedArtifact" },
+        "k0_star_classification": { "$ref": "#/$defs/addressedArtifact" },
+        "outcome_record": { "$ref": "#/$defs/addressedArtifact" }
+      }
+    },
+    "resultManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "manifest_phase", "packet", "design_only", "execution_authorized", "evidence_class",
+        "result_phase", "control_id", "instrument_track", "manifest_id", "result_commit", "candidate_commit", "candidate_tree", "input_manifest", "input_binding",
+        "built_rig_pass_closure", "execution_authority_closure", "signed_invocation", "atomic_result_directory",
+        "source_closure_manifest", "configuration", "toolchain_receipt", "policy_manifest", "runtime_identity", "exact_command", "seeds", "outputs",
+        "carrier_alias_policy", "certificate_replay_status", "scientific_null_status", "machinery_token", "scientific_token"
+      ],
+      "properties": {
+        "schema_version": { "const": "phy-topology-instrument-manifest-v2.4" },
+        "manifest_phase": { "const": "post-authorization-result-manifest" },
+        "packet": { "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT" },
+        "design_only": { "const": false },
+        "execution_authorized": { "const": true },
+        "evidence_class": { "enum": ["machinery-validation-result", "scientific-execution-result"] },
+        "result_phase": { "enum": ["machinery-invalid-prefix", "machinery-validation", "current-science", "successor-science"] },
+        "control_id": { "type": "string", "minLength": 1 },
+        "instrument_track": { "enum": ["machinery-both-tracks", "current-meter-characterization", "successor-oriented-degree"] },
+        "manifest_id": { "$ref": "#/$defs/manifestId" },
+        "result_commit": { "$ref": "#/$defs/gitCommit" },
+        "candidate_commit": { "$ref": "#/$defs/gitCommit" },
+        "candidate_tree": { "$ref": "#/$defs/gitCommit" },
+        "input_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "input_binding": { "$ref": "#/$defs/inputResultBinding" },
+        "built_rig_pass_closure": { "$ref": "#/$defs/builtReviewClosure" },
+        "execution_authority_closure": { "$ref": "#/$defs/executionAuthorityClosure" },
+        "signed_invocation": { "$ref": "#/$defs/addressedArtifact" },
+        "atomic_result_directory": { "type": "string", "pattern": "^results/[0-9a-f]{64}$" },
+        "source_closure_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "configuration": { "$ref": "#/$defs/addressedArtifact" },
+        "toolchain_receipt": { "$ref": "#/$defs/addressedArtifact" },
+        "policy_manifest": { "$ref": "#/$defs/addressedArtifact" },
+        "runtime_identity": { "$ref": "#/$defs/addressedArtifact" },
+        "exact_command": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "seeds": { "$ref": "#/$defs/addressedArtifact" },
+        "outputs": { "type": "object" },
+        "carrier_alias_policy": { "const": "all semantic output roles have pairwise-distinct paths and independently pairwise-distinct sha256 content identities; no alias allowlist; aliases are fatal" },
+        "certificate_replay_status": { "enum": ["NOT_REACHED", "ALL_VALID", "S0_CERTIFICATE_INVALID", "K0_REPLAY_INVALID", "OTHER_MACHINERY_INVALID"] },
+        "scientific_null_status": { "enum": ["NOT_EVALUATED", "S0_CONTAINS_ZERO", "S0_EXCLUDES_ZERO", "K0_ESTIMATOR_MATCH", "K0_ESTIMATOR_MISMATCH", "OTHER_CONTROL_MATCH", "OTHER_CONTROL_MISMATCH"] },
+        "machinery_token": { "enum": ["TOPOLOGY_MACHINERY_VALID", "TOPOLOGY_MACHINERY_INVALID"] },
+        "scientific_token": { "enum": ["NOT_RUN", "CURRENT_METER_NULL_VALID", "CURRENT_METER_NULL_INVALID", "TOPOLOGY_INSTRUMENT_VALID", "TOPOLOGY_INSTRUMENT_INVALID", "SUCCESSOR_ESTIMATOR_K0_MISMATCH"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "result_phase": { "const": "machinery-invalid-prefix" } }, "required": ["result_phase"] },
+          "then": {
+            "properties": {
+              "evidence_class": { "const": "machinery-validation-result" },
+              "control_id": { "const": "MACHINERY-COHORT-74" },
+              "instrument_track": { "const": "machinery-both-tracks" },
+              "outputs": { "$ref": "#/$defs/machineryInvalidPrefixOutputs" },
+              "certificate_replay_status": { "enum": ["NOT_REACHED", "OTHER_MACHINERY_INVALID"] },
+              "scientific_null_status": { "const": "NOT_EVALUATED" },
+              "machinery_token": { "const": "TOPOLOGY_MACHINERY_INVALID" },
+              "scientific_token": { "const": "NOT_RUN" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "result_phase": { "const": "machinery-validation" } }, "required": ["result_phase"] },
+          "then": {
+            "properties": {
+              "evidence_class": { "const": "machinery-validation-result" },
+              "control_id": { "const": "MACHINERY-COHORT-74" },
+              "instrument_track": { "const": "machinery-both-tracks" },
+              "outputs": { "$ref": "#/$defs/machineryOutputs" },
+              "certificate_replay_status": { "enum": ["ALL_VALID", "S0_CERTIFICATE_INVALID", "K0_REPLAY_INVALID"] },
+              "scientific_null_status": { "const": "NOT_EVALUATED" },
+              "scientific_token": { "const": "NOT_RUN" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "result_phase": { "const": "current-science" } }, "required": ["result_phase"] },
+          "then": {
+            "properties": {
+              "evidence_class": { "const": "scientific-execution-result" },
+              "control_id": { "const": "S0-SMOOTH-PERIODIC-RZ" },
+              "instrument_track": { "const": "current-meter-characterization" },
+              "outputs": { "$ref": "#/$defs/currentScienceOutputs" },
+              "certificate_replay_status": { "const": "ALL_VALID" },
+              "machinery_token": { "const": "TOPOLOGY_MACHINERY_VALID" },
+              "scientific_null_status": { "enum": ["S0_CONTAINS_ZERO", "S0_EXCLUDES_ZERO"] },
+              "scientific_token": { "enum": ["CURRENT_METER_NULL_VALID", "CURRENT_METER_NULL_INVALID"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "result_phase": { "const": "successor-science" } }, "required": ["result_phase"] },
+          "then": {
+            "properties": {
+              "evidence_class": { "const": "scientific-execution-result" },
+              "control_id": { "const": "K0-STAR-NONCONSTANT" },
+              "instrument_track": { "const": "successor-oriented-degree" },
+              "outputs": { "$ref": "#/$defs/successorScienceOutputs" },
+              "certificate_replay_status": { "const": "ALL_VALID" },
+              "machinery_token": { "const": "TOPOLOGY_MACHINERY_VALID" },
+              "scientific_null_status": { "enum": ["K0_ESTIMATOR_MATCH", "K0_ESTIMATOR_MISMATCH"] },
+              "scientific_token": { "enum": ["TOPOLOGY_INSTRUMENT_VALID", "TOPOLOGY_INSTRUMENT_INVALID", "SUCCESSOR_ESTIMATOR_K0_MISMATCH"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "result_phase": { "const": "machinery-validation" }, "certificate_replay_status": { "const": "ALL_VALID" } }, "required": ["result_phase", "certificate_replay_status"] },
+          "then": { "properties": { "machinery_token": { "const": "TOPOLOGY_MACHINERY_VALID" } } }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "S0-SMOOTH-PERIODIC-RZ" }, "scientific_null_status": { "const": "S0_CONTAINS_ZERO" } }, "required": ["control_id", "scientific_null_status"] },
+          "then": { "properties": { "scientific_token": { "const": "CURRENT_METER_NULL_VALID" } } }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "S0-SMOOTH-PERIODIC-RZ" }, "scientific_null_status": { "const": "S0_EXCLUDES_ZERO" } }, "required": ["control_id", "scientific_null_status"] },
+          "then": { "properties": { "scientific_token": { "const": "CURRENT_METER_NULL_INVALID" } } }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "K0-STAR-NONCONSTANT" }, "scientific_null_status": { "const": "K0_ESTIMATOR_MATCH" } }, "required": ["control_id", "scientific_null_status"] },
+          "then": { "properties": { "scientific_token": { "const": "TOPOLOGY_INSTRUMENT_VALID" } } }
+        },
+        {
+          "if": { "properties": { "control_id": { "const": "K0-STAR-NONCONSTANT" }, "scientific_null_status": { "const": "K0_ESTIMATOR_MISMATCH" } }, "required": ["control_id", "scientific_null_status"] },
+          "then": { "properties": { "scientific_token": { "const": "SUCCESSOR_ESTIMATOR_K0_MISMATCH" } } }
+        },
+        {
+          "if": { "properties": { "certificate_replay_status": { "enum": ["S0_CERTIFICATE_INVALID", "K0_REPLAY_INVALID"] } }, "required": ["certificate_replay_status"] },
+          "then": {
+            "properties": {
+              "machinery_token": { "const": "TOPOLOGY_MACHINERY_INVALID" },
+              "scientific_null_status": { "const": "NOT_EVALUATED" },
+              "scientific_token": { "const": "NOT_RUN" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
