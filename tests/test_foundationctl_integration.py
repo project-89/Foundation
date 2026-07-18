@@ -105,29 +105,180 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             "--report", report, "--summary", "committed report identity test",
         )
 
+    def test_rendered_handoff_requires_view_leases_and_stays_current(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "rendered-handoff")
+            status_path = repo / "generated/program_status.md"
+            graph_path = repo / "generated/program_graph.json"
+            original_status = status_path.read_text(encoding="utf-8")
+            original_graph = graph_path.read_text(encoding="utf-8")
+            initial_event_count = len(list((repo / "program/events").glob("*.json")))
+
+            partial_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "builder",
+                "--mode", "write",
+                "--path", "foundationctl",
+                "--path", "generated/program_status.md",
+                expect=0,
+            )
+            partial_session = partial_start.stdout.splitlines()[0]
+            blocked = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", partial_session, "--status", "complete",
+                "--summary", "missing graph lease must fail closed",
+                "--render-generated",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("generated/program_graph.json", blocked.stderr)
+            self.assertEqual(
+                len(list((repo / "program/events").glob("*.json"))),
+                initial_event_count,
+            )
+            active = json.loads(
+                run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
+            )
+            self.assertIn(partial_session, {item["id"] for item in active})
+
+            ordinary = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", partial_session, "--status", "paused",
+                "--summary", "default handoff remains non-rendering",
+                expect=0,
+            )
+            self.assertEqual(status_path.read_text(encoding="utf-8"), original_status)
+            self.assertEqual(graph_path.read_text(encoding="utf-8"), original_graph)
+            ordinary_event = ordinary.stdout.strip()
+            run(repo, "git", "add", ordinary_event, expect=0)
+            run(repo, "git", "commit", "-m", "fixture: ordinary handoff", expect=0)
+
+            rendered_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "builder",
+                "--mode", "write",
+                "--path", "generated/program_status.md",
+                "--path", "generated/program_graph.json",
+                expect=0,
+            )
+            rendered_session = rendered_start.stdout.splitlines()[0]
+            rendered = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", rendered_session, "--status", "complete",
+                "--summary", "render views through the handoff event",
+                "--render-generated",
+                expect=0,
+            )
+            rendered_event = rendered.stdout.strip()
+            expected_event_count = initial_event_count + 2
+            graph = json.loads(graph_path.read_text(encoding="utf-8"))
+            self.assertEqual(graph["event_count"], expected_event_count)
+            self.assertIn(
+                f"- Durable events: **{expected_event_count}**",
+                status_path.read_text(encoding="utf-8"),
+            )
+            run(repo, "./foundationctl", "render", "--check", expect=0)
+            active = json.loads(
+                run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
+            )
+            self.assertNotIn(rendered_session, {item["id"] for item in active})
+            changed_paths = {
+                line[3:]
+                for line in run(repo, "git", "status", "--porcelain", expect=0).stdout.splitlines()
+            }
+            self.assertEqual(
+                changed_paths,
+                {
+                    rendered_event,
+                    "generated/program_status.md",
+                    "generated/program_graph.json",
+                },
+            )
+
     def test_review_bound_transition_atomically_rotates_semantic_generations(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "atomic-artifact-rotation")
             packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
-            packet = json.loads(packet_path.read_text(encoding="utf-8"))
-            v13_receipts = {
-                "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
-                "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01",
-            }
-            v14_receipts = [
+            v14_receipts = {
                 "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
                 "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
+            }
+            v15_receipts = [
+                "20260713T151844Z-LM-SEMANTIC-EAR-MOUTH-artifact-5120eaed64f3",
+                "20260713T154234Z-LM-SEMANTIC-EAR-MOUTH-artifact-e62e782b7766",
+                "20260713T163001Z-LM-SEMANTIC-EAR-MOUTH-artifact-60fb2eae0f57",
+                "20260713T170214Z-LM-SEMANTIC-EAR-MOUTH-artifact-46c6d249ee0e",
             ]
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            self.assertEqual(packet["stage"], "referee_blocked")
+
+            author = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ear-mouth-author", "--provider", "other",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "author",
+                "--mode", "write",
+                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
+                expect=0,
+            )
+            author_sid = author.stdout.splitlines()[0]
+            reopened = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "proposed",
+                "--session", author_sid,
+                "--reason", "test-only lifecycle reopen; no scientific reauthorization",
+                expect=0,
+            )
+            reopened_event_path = reopened.stdout.split("event=", 1)[1].strip()
+            author_handoff = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", author_sid, "--status", "complete",
+                "--summary", "test-only lifecycle reopen; no scientific reauthorization",
+                expect=0,
+            ).stdout.strip()
+            run(
+                repo, "git", "add", reopened_event_path, author_handoff,
+                str(packet_path.relative_to(repo)), expect=0,
+            )
+            run(
+                repo, "git", "commit", "-m",
+                "test-only lifecycle reopen; no scientific reauthorization",
+                expect=0,
+            )
+
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
             before = {
                 item["receipt_event_id"]: item["status"]
                 for item in packet["artifacts"]
-                if item.get("receipt_event_id") in v13_receipts | set(v14_receipts)
+                if item.get("receipt_event_id") in v14_receipts | set(v15_receipts)
             }
-            self.assertTrue(all(before[item] == "frozen" for item in v13_receipts))
-            self.assertTrue(all(before[item] == "present" for item in v14_receipts))
-            self.assertEqual(run(repo, "./foundationctl", "check", "--strict").returncode, 0)
+            self.assertEqual(packet["stage"], "proposed")
+            self.assertTrue(all(before[item] == "frozen" for item in v14_receipts))
+            self.assertTrue(all(before[item] == "present" for item in v15_receipts))
 
-            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_REFEREE_2026-07-11.md"
+            report = (
+                "docs/referee_transcripts/"
+                "SEMANTIC_EAR_MOUTH_TEST_ONLY_V1_5_ATOMIC_ROTATION.md"
+            )
+            report_path = repo / report
+            report_path.write_text(
+                "# Test-only v1.5 atomic rotation report\n\n"
+                "TEST-ONLY PROVENANCE: synthetic integration fixture; no scientific "
+                "review or reauthorization.\n\n"
+                "This fixture binds exactly these four v1.5 artifact receipt IDs:\n"
+                + "".join(f"- `{receipt_id}`\n" for receipt_id in v15_receipts),
+                encoding="utf-8",
+            )
+            run(repo, "git", "add", report, expect=0)
+            run(repo, "git", "commit", "-m", "add synthetic test-only review", expect=0)
             start = run(
                 repo,
                 "./foundationctl", "session-start",
@@ -143,9 +294,11 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "./foundationctl", "record-referee",
                 "--packet", "LM-SEMANTIC-EAR-MOUTH", "--session", sid,
                 "--review-kind", "prereg", "--verdict", "PASS",
-                "--report", report, "--summary", "atomic rotation fixture",
-                "--artifact-receipt", v14_receipts[0],
-                "--artifact-receipt", v14_receipts[1],
+                "--report", report, "--summary", "atomic v1.5 rotation fixture",
+                "--artifact-receipt", v15_receipts[0],
+                "--artifact-receipt", v15_receipts[1],
+                "--artifact-receipt", v15_receipts[2],
+                "--artifact-receipt", v15_receipts[3],
                 expect=0,
             )
             review_event_path = recorded.stdout.strip()
@@ -153,27 +306,39 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 repo,
                 "./foundationctl", "transition",
                 "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
-                "--session", sid, "--reason", "atomically freeze reviewed v1.4 receipts",
+                "--session", sid,
+                "--reason", "atomically freeze reviewed v1.5 receipts",
                 expect=0,
             )
             transition_event_path = transitioned.stdout.split("event=", 1)[1].strip()
+            transition_event = json.loads(
+                (repo / transition_event_path).read_text(encoding="utf-8")
+            )
             packet = json.loads(packet_path.read_text(encoding="utf-8"))
             after = {
                 item["receipt_event_id"]: item["status"]
                 for item in packet["artifacts"]
-                if item.get("receipt_event_id") in v13_receipts | set(v14_receipts)
+                if item.get("receipt_event_id") in v14_receipts | set(v15_receipts)
             }
-            self.assertTrue(all(after[item] == "superseded" for item in v13_receipts))
-            self.assertTrue(all(after[item] == "frozen" for item in v14_receipts))
-            transition_event = json.loads((repo / transition_event_path).read_text(encoding="utf-8"))
+            self.assertEqual(packet["stage"], "frozen")
+            self.assertTrue(all(after[item] == "superseded" for item in v14_receipts))
+            self.assertTrue(all(after[item] == "frozen" for item in v15_receipts))
             self.assertEqual(
-                transition_event["payload"]["artifact_receipt_ids"], v14_receipts
+                transition_event["payload"]["artifact_receipt_ids"], v15_receipts
             )
             updates = transition_event["payload"]["artifact_status_updates"]
-            self.assertEqual(
-                {(item["from_status"], item["to_status"]) for item in updates},
-                {("frozen", "superseded"), ("present", "frozen")},
-            )
+            updates_by_receipt = {item["receipt_event_id"]: item for item in updates}
+            self.assertEqual(set(updates_by_receipt), v14_receipts | set(v15_receipts))
+            self.assertTrue(all(
+                updates_by_receipt[item]["from_status"] == "frozen"
+                and updates_by_receipt[item]["to_status"] == "superseded"
+                for item in v14_receipts
+            ))
+            self.assertTrue(all(
+                updates_by_receipt[item]["from_status"] == "present"
+                and updates_by_receipt[item]["to_status"] == "frozen"
+                for item in v15_receipts
+            ))
 
             run(
                 repo, "git", "add", review_event_path, transition_event_path,
@@ -182,7 +347,6 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             run(repo, "git", "commit", "-m", "atomic semantic generation rotation", expect=0)
             valid = run(repo, "./foundationctl", "check", "--strict")
             self.assertEqual(valid.returncode, 0, valid.stdout)
-            packet = json.loads(packet_path.read_text(encoding="utf-8"))
             old_freeze = next(
                 item for item in packet["history"]
                 if item.get("event_id")
@@ -193,7 +357,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             # A status-only packet edit cannot counterfeit a later lifecycle state.
             next(
                 item for item in packet["artifacts"]
-                if item.get("receipt_event_id") == v14_receipts[0]
+                if item.get("receipt_event_id") == v15_receipts[0]
             )["status"] = "present"
             packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
             status_tamper = run(repo, "./foundationctl", "check", "--strict")
@@ -203,46 +367,51 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
     def test_review_bound_transition_rejects_stale_review_without_rotation(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "stale-artifact-rotation")
-            packet_path = repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
+            packet_path = repo / "program/packets/OPS-CONTROL-PLANE.json"
             before = packet_path.read_bytes()
-            report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_4_REFEREE_2026-07-11.md"
-            start = run(
-                repo,
-                "./foundationctl", "session-start",
-                "--actor", "fresh-ear-mouth-referee", "--provider", "other",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--role", "referee",
-                "--mode", "write", "--path", report,
-                "--path", "program/packets/LM-SEMANTIC-EAR-MOUTH.json",
-                expect=0,
-            )
-            sid = start.stdout.splitlines()[0]
-            recorded = run(
-                repo,
-                "./foundationctl", "record-referee",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--session", sid,
-                "--review-kind", "prereg", "--verdict", "PASS",
-                "--report", report, "--summary", "stale rotation fixture",
-                "--artifact-receipt", "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
-                "--artifact-receipt", "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
-                expect=0,
-            )
+            report = "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md"
+            sid = self.start_control_plane_referee(repo, report)
+            recorded = self.record_control_plane_referee(repo, sid, report)
+            self.assertEqual(recorded.returncode, 0, recorded.stderr)
             review_event_path = recorded.stdout.strip()
             run(repo, "git", "add", review_event_path, expect=0)
             run(repo, "git", "commit", "-m", "commit review before attempted rotation", expect=0)
             blocked = run(
                 repo,
                 "./foundationctl", "transition",
-                "--packet", "LM-SEMANTIC-EAR-MOUTH", "--to", "frozen",
+                "--packet", "OPS-CONTROL-PLANE", "--to", "ready_to_fire",
                 "--session", sid, "--reason", "stale review must not rotate",
             )
             self.assertEqual(blocked.returncode, 2)
             self.assertIn("review is stale", blocked.stderr)
             self.assertEqual(packet_path.read_bytes(), before)
 
-    def test_later_backdated_review_does_not_rewrite_prior_history(self):
+    def test_later_same_actor_pass_does_not_rewrite_prior_fatal_transition(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "causal-later-review")
             report = "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_PREREG_V1_1_REFEREE_2026-07-11.md"
+            packet = json.loads(
+                (repo / "program/packets/LM-SEMANTIC-EAR-MOUTH.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(packet["stage"], "referee_blocked")
+            blocked_transition = json.loads(
+                (
+                    repo
+                    / "program/events"
+                    / f"{packet['history'][-1]['event_id']}.json"
+                ).read_text(encoding="utf-8")
+            )
+            fatal_review = json.loads(
+                (
+                    repo
+                    / "program/events"
+                    / f"{blocked_transition['payload']['evidence_event_id']}.json"
+                ).read_text(encoding="utf-8")
+            )
+            self.assertEqual(fatal_review["payload"]["verdict"], "FATAL")
+            self.assertEqual(fatal_review["actor"], blocked_transition["actor"])
             reviewed_commit = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
             core = {
                 "schema_version": 1,
@@ -258,10 +427,10 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                     "session": "later-backdated-review-fixture",
                     "role": "referee",
                     "review_kind": "prereg",
-                    "verdict": "FATAL",
+                    "verdict": "PASS",
                     "report": report,
                     "sha256": hashlib.sha256((repo / report).read_bytes()).hexdigest(),
-                    "summary": "later review cannot retroactively rewrite a transition",
+                    "summary": "later PASS cannot retroactively rewrite a FATAL transition",
                     "reviewed_commit": reviewed_commit,
                     "artifact_receipt_ids": [],
                     "punch_closure_receipt_ids": [],
@@ -278,7 +447,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             run(repo, "git", "add", str(event_path.relative_to(repo)), expect=0)
-            run(repo, "git", "commit", "-m", "add later backdated review", expect=0)
+            run(repo, "git", "commit", "-m", "add later backdated PASS", expect=0)
             valid = run(repo, "./foundationctl", "check", "--strict")
             self.assertEqual(valid.returncode, 0, valid.stdout)
 
@@ -853,7 +1022,12 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             packet_path.write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
             policy_path = prospective / "program/policy.json"
             policy = json.loads(policy_path.read_text(encoding="utf-8"))
-            policy["wip_limits"]["active_packets"] = 3
+            active_stages = set(policy["active_stages"])
+            active_count = sum(
+                json.loads(path.read_text(encoding="utf-8"))["stage"] in active_stages
+                for path in (prospective / "program/packets").glob("*.json")
+            )
+            policy["wip_limits"]["active_packets"] = active_count
             policy_path.write_text(json.dumps(policy, indent=2) + "\n", encoding="utf-8")
             run(prospective, "git", "add", str(packet_path.relative_to(prospective)), str(policy_path.relative_to(prospective)), expect=0)
             run(prospective, "git", "commit", "-m", "assign prospective scout", expect=0)
@@ -1032,6 +1206,289 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             frozen_tamper = run(repo, "./foundationctl", "check", "--strict")
             self.assertEqual(frozen_tamper.returncode, 1)
             self.assertIn("frozen/verified artifact SHA-256 mismatch", frozen_tamper.stdout)
+
+    def test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "domain-role-scope")
+            packet_path = repo / "program/packets/PHY-FLUID-MIGRATION.json"
+            policy_path = repo / "program/policy.json"
+
+            outside = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_CLAIM_LEDGER_2026-07-17.md",
+            )
+            self.assertEqual(outside.returncode, 2)
+            self.assertIn("outside role 'domain_architect' scope", outside.stderr)
+
+            descendant = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md/sidecar",
+            )
+            self.assertEqual(descendant.returncode, 2)
+            self.assertIn("outside role 'domain_architect' scope", descendant.stderr)
+            active_after_denials = json.loads(
+                run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
+            )
+            self.assertFalse(
+                any(item["actor"] == "codex-ns-domain" for item in active_after_denials)
+            )
+
+            allowed = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+                expect=0,
+            )
+            session_id = allowed.stdout.splitlines()[0]
+
+            handoff_path = (
+                repo / "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md"
+            )
+            original_handoff = handoff_path.read_bytes()
+            handoff_path.unlink()
+            handoff_path.mkdir()
+            sidecar = (
+                handoff_path / "sidecar"
+            )
+            sidecar.write_text("forbidden descendant\n", encoding="utf-8")
+            descendant_mutation = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "descendant mutation must fail",
+            )
+            self.assertEqual(descendant_mutation.returncode, 2)
+            self.assertIn("changed paths outside its lease", descendant_mutation.stderr)
+            shutil.rmtree(sidecar.parent)
+            handoff_path.write_bytes(original_handoff)
+
+            promotion = run(
+                repo,
+                "./foundationctl", "transition",
+                "--packet", "PHY-FLUID-MIGRATION", "--to", "frozen",
+                "--session", session_id,
+                "--reason", "domain architect must not promote",
+            )
+            self.assertEqual(promotion.returncode, 2)
+            self.assertIn("cannot perform this mutation", promotion.stderr)
+
+            handoff_path.write_text("exact-path handoff fixture\n", encoding="utf-8")
+            run(repo, "git", "add", str(handoff_path.relative_to(repo)), expect=0)
+            run(
+                repo, "git", "commit", "-m", "fixture: exact domain handoff",
+                expect=0,
+            )
+            events_before_denials = set((repo / "program/events").glob("*.json"))
+            artifact_denied = run(
+                repo,
+                "./foundationctl", "record-artifact",
+                "--packet", "PHY-FLUID-MIGRATION", "--session", session_id,
+                "--kind", "forbidden-promotion", "--path", str(handoff_path),
+            )
+            self.assertEqual(artifact_denied.returncode, 2)
+            self.assertIn("cannot perform this mutation", artifact_denied.stderr)
+            referee_denied = run(
+                repo,
+                "./foundationctl", "record-referee",
+                "--packet", "PHY-FLUID-MIGRATION", "--session", session_id,
+                "--review-kind", "design", "--verdict", "PASS",
+                "--report", str(handoff_path), "--summary", "forbidden review",
+            )
+            self.assertEqual(referee_denied.returncode, 2)
+            self.assertIn("cannot perform this mutation", referee_denied.stderr)
+            self.assertEqual(
+                events_before_denials, set((repo / "program/events").glob("*.json"))
+            )
+
+            parent_mine = Path(tmp_text)
+            run(parent_mine, "git", "init", expect=0)
+            run(parent_mine, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
+            run(parent_mine, "git", "config", "user.name", "Foundation Test", expect=0)
+            parent_source = parent_mine / "domain-source.md"
+            parent_source.write_text("tracked parent source\n", encoding="utf-8")
+            run(parent_mine, "git", "add", "domain-source.md", expect=0)
+            run(parent_mine, "git", "commit", "-m", "fixture: parent source", expect=0)
+            import_denied = run(
+                repo,
+                "./foundationctl", "record-import",
+                "--packet", "PHY-FLUID-MIGRATION", "--session", session_id,
+                "--source", "domain-source.md",
+                "--destination", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+                "--transformation", "domain architect import must not promote",
+            )
+            self.assertEqual(import_denied.returncode, 2)
+            self.assertIn("cannot perform this mutation", import_denied.stderr)
+            self.assertEqual(
+                events_before_denials, set((repo / "program/events").glob("*.json"))
+            )
+            positive_handoff = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "complete",
+                "--summary", "exact handoff path accepted",
+                expect=0,
+            )
+            run(repo, "git", "add", positive_handoff.stdout.strip(), expect=0)
+            run(
+                repo, "git", "commit", "-m", "fixture: domain handoff event",
+                expect=0,
+            )
+
+            second = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-ns-domain", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "domain_architect",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+                expect=0,
+            )
+            session_id = second.stdout.splitlines()[0]
+
+            original_packet = packet_path.read_text(encoding="utf-8")
+            packet = json.loads(original_packet)
+            packet["write_scope"] = [
+                scope
+                for scope in packet["write_scope"]
+                if not scope.startswith("docs/FLUID_DYNAMICS_")
+            ]
+            packet_path.write_text(
+                json.dumps(packet, indent=2) + "\n", encoding="utf-8"
+            )
+            globally_revoked = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "must fail after packet boundary removal",
+            )
+            self.assertEqual(globally_revoked.returncode, 2)
+            self.assertIn("no longer inside packet", globally_revoked.stderr)
+            packet_path.write_text(original_packet, encoding="utf-8")
+
+            session_record = (
+                repo
+                / ".git/foundation-coordination-v1/sessions"
+                / f"{session_id}.json"
+            )
+            session_json = json.loads(session_record.read_text(encoding="utf-8"))
+            session_json.pop("role_scope_exact")
+            session_record.write_text(
+                json.dumps(session_json, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            legacy_exact_missing = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "legacy role-scoped session must fail closed",
+            )
+            self.assertEqual(legacy_exact_missing.returncode, 2)
+            self.assertIn(
+                "legacy/prefix session must be restarted",
+                legacy_exact_missing.stderr,
+            )
+            session_json["role_scope_exact"] = True
+            session_record.write_text(
+                json.dumps(session_json, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+
+            packet = json.loads(original_packet)
+            packet.pop("role_write_scope")
+            packet_path.write_text(
+                json.dumps(packet, indent=2) + "\n", encoding="utf-8"
+            )
+            revoked = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "must fail after role boundary removal",
+            )
+            self.assertEqual(revoked.returncode, 2)
+            self.assertIn(
+                "requires a nonempty role_write_scope", revoked.stderr
+            )
+            invalid_scope = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(invalid_scope.returncode, 1)
+            self.assertIn(
+                "assigned role 'domain_architect' requires a nonempty role_write_scope",
+                invalid_scope.stdout,
+            )
+            packet_path.write_text(original_packet, encoding="utf-8")
+
+            packet = json.loads(original_packet)
+            packet["roles"]["author"] = "codex-ns-domain"
+            packet_path.write_text(
+                json.dumps(packet, indent=2) + "\n", encoding="utf-8"
+            )
+            alias_bypass = run(repo, "./foundationctl", "check", "--strict")
+            self.assertEqual(alias_bypass.returncode, 1)
+            self.assertIn("role-scoped actor 'codex-ns-domain'", alias_bypass.stdout)
+            packet_path.write_text(original_packet, encoding="utf-8")
+
+            original_policy = policy_path.read_text(encoding="utf-8")
+            policy = json.loads(original_policy)
+            policy["transition_roles"]["proposed->frozen"].append(
+                "domain_architect"
+            )
+            policy_path.write_text(
+                json.dumps(policy, indent=2) + "\n", encoding="utf-8"
+            )
+            accidental_promotion = run(
+                repo, "./foundationctl", "check", "--strict"
+            )
+            self.assertEqual(accidental_promotion.returncode, 1)
+            self.assertIn(
+                "non-promoting roles have lifecycle transition authority",
+                accidental_promotion.stdout,
+            )
+            policy_path.write_text(original_policy, encoding="utf-8")
+
+            close_second = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "close exact domain session before ordinary author fixture",
+                expect=0,
+            )
+            run(repo, "git", "add", close_second.stdout.strip(), expect=0)
+            run(repo, "git", "commit", "-m", "fixture: close second domain session", expect=0)
+
+            author_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-fluid-author", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "author",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_PREFIX_FIXTURE",
+                expect=0,
+            )
+            author_session = author_start.stdout.splitlines()[0]
+            ordinary_descendant = repo / "docs/FLUID_DYNAMICS_PREFIX_FIXTURE/child.md"
+            ordinary_descendant.parent.mkdir()
+            ordinary_descendant.write_text(
+                "ordinary prefix descendants remain covered\n",
+                encoding="utf-8",
+            )
+            ordinary_handoff = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", author_session, "--status", "paused",
+                "--summary", "ordinary prefix descendant accepted",
+                expect=0,
+            )
+            self.assertIn("program/events/", ordinary_handoff.stdout)
 
 
 if __name__ == "__main__":

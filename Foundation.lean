@@ -41,6 +41,7 @@ import Foundation.Rung0_Substrate.Zeeman
 import Foundation.Rung0_Substrate.WeylDenominator
 import Foundation.Rung0_Substrate.CycleWinding
 import Foundation.Rung0_Substrate.CycleBarrier
+import Foundation.Rung0_Substrate.FluidPacket
 import Foundation.Rung0_Substrate.EngineRuntimeBridge
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond

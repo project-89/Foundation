@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-18T00:39:54.995697Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "a73afb08fe24dc759420bc6e38d79a9b63f10f57",
+  "content_sha256": "45108b1616658fa3e6d4cf94e6046409df8a3a7df2a6258ab1fce84d331974b4",
+  "id": "20260718T003954Z-OPS-DOMAIN-ROLE-SCOPE-referee-45108b161665",
+  "kind": "referee",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517"
+    ],
+    "independence": "fresh built-referee actor/session; same repository and machine, not independent security replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_SOFTWARE_REFEREE_2026-07-17.md",
+    "review_kind": "software",
+    "reviewed_commit": "a73afb08fe24dc759420bc6e38d79a9b63f10f57",
+    "role": "built_rig_referee",
+    "session": "20260718T003310Z-fresh-role-scope-built-referee-8f133b31",
+    "sha256": "408eb458e2d6f480185ff306112fec85454df4a8e093791048b08a6c57b32351",
+    "summary": "PASS: exact domain_architect path lease, legacy exactness fail-closed behavior, non-promoting denials, ordinary prefix preservation, packet binding, and cooperative threat boundary reviewed at current transition candidate.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

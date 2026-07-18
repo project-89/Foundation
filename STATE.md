@@ -8,7 +8,7 @@ Current machine snapshot:
 
 - 26 claims: 2 proven, 2 empirical, 22 frontier.
 - 9 work packets; `./foundationctl status` and `next` decide the live queue.
-- 186 Lean nodes: 185 proven, 1 assumed (`K_BKT = 2/π`); no `sorry`; allowlist-clean and rung-clean.
+- 189 Lean nodes: 188 proven, 1 assumed (`K_BKT = 2/π`); no `sorry`; allowlist-clean and rung-clean.
 - Living Mind V3: 18 organs, 77 interfaces, 6 clocks, 10 gaps, 6 exogenous channels, 54/54 rungs open and 0 closed.
 
 Release truth is `bash ci/check.sh` on an exact clean commit; a remembered green run is not a receipt for later bytes.

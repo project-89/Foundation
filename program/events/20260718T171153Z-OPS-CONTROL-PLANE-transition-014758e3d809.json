@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-18T17:11:53.237817Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "a31cc176f1239d28eb2762d15202349424df50aa",
+  "content_sha256": "014758e3d809e6e24e88f21602144830fc65fc0a78ebe79732130b25b2f31549",
+  "id": "20260718T171153Z-OPS-CONTROL-PLANE-transition-014758e3d809",
+  "kind": "transition",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "present",
+        "gate_role": "built_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_SOFTWARE_MANIFEST_2026-07-18.json",
+        "receipt_event_id": "20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1",
+        "to_status": "verified"
+      }
+    ],
+    "evidence_event_id": "20260718T171046Z-OPS-CONTROL-PLANE-referee-4d03dd30de1e",
+    "from": "building",
+    "reason": "Fresh current-HEAD software PASS binds the exact single built candidate and authorizes only OPS lifecycle readiness; no claim, science, execution, or integration promotion.",
+    "role": "built_rig_referee",
+    "session": "20260718T170813Z-fresh-control-plane-referee-e5882556",
+    "to": "ready_to_fire"
+  },
+  "schema_version": 1
+}

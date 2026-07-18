@@ -1,0 +1,27 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T00:31:35.170599Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "49be65d778c99333988e75a382b87e8d4d34d664",
+  "content_sha256": "9dd4e66b445461a8810ad6f5b90442af5211b550d4bf8a53cbea79788a09837a",
+  "id": "20260718T003135Z-OPS-DOMAIN-ROLE-SCOPE-handoff-9dd4e66b4454",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh actor fresh-role-scope-built-referee must review exact software candidate commit 395c1de/manifest receipt cohort and decide building->ready_to_fire or built_referee_blocked."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T000453Z-codex-role-scope-builder-3b791f71",
+    "status": "complete",
+    "summary": "OPS-DOMAIN-ROLE-SCOPE software punches closed: legacy role-scoped sessions now fail closed without role_scope_exact; record-import denial is covered; ordinary unscoped prefix descendants remain accepted. Built-candidate manifest receipt 20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517 is committed.",
+    "validation": [
+      "./foundationctl check --strict PASS: 28 claims, 11 packets, 169 events, 18 organs, 187 Lean nodes",
+      "python -m unittest tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked PASS: Ran 1 test in 581.262s"
+    ]
+  },
+  "schema_version": 1
+}

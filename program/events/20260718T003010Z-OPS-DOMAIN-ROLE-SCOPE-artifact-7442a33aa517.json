@@ -1,0 +1,22 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T00:30:10.793500Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "970eceaed89f97819106f9a96b0473738ca391d1",
+  "content_sha256": "7442a33aa517ad174fc1a5d1718433be4778e1f2fbd67ef7b4b15388eff27a00",
+  "id": "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517",
+  "kind": "artifact",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "bytes": 4279,
+    "claim": "",
+    "command": "./foundationctl check --strict; python -m unittest tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked",
+    "kind": "role-scope-software-manifest",
+    "path": "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+    "repo": "foundation",
+    "role": "builder",
+    "session": "20260718T000453Z-codex-role-scope-builder-3b791f71",
+    "sha256": "84e80fa6711f3212aa88c3af50a558de6e5229840ad8a0ca880207cd6b862b93"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-17T23:25:25.098064Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "8e48a9217b44786cc6db435eb4fd2b5629cf2478",
+  "content_sha256": "267091d15c71968af28b81ac5a318955efdf7bddfa7d02f615550015aa7f3024",
+  "id": "20260717T232525Z-OPS-DOMAIN-ROLE-SCOPE-handoff-267091d15c71",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh-role-scope-referee must attack the exact committed design receipt and candidate, write its own report, record the review, and decide proposed-to-frozen."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260717T232038Z-codex-role-scope-builder-d3a8c250",
+    "status": "complete",
+    "summary": "Committed the exact role-scope design document and its freeze_candidate artifact receipt cohort. Strict validation passes at 163 events. No referee report was authored by this session.",
+    "validation": [
+      "./foundationctl check --strict: PASS (28 claims, 11 packets, 163 events, 18 organs, 187 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}

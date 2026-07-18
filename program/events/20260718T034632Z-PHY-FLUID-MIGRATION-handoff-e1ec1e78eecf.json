@@ -1,0 +1,26 @@
+{
+  "actor": "codex-fluid-integrator",
+  "at": "2026-07-18T03:46:32.336419Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "2f1c7628ea98b291e9c5c1b62e8f8634477c8e7f",
+  "content_sha256": "e1ec1e78eecf51126cde2b4c709774bcb51fbf2ec435de5ff096ab54342d0174",
+  "id": "20260718T034632Z-PHY-FLUID-MIGRATION-handoff-e1ec1e78eecf",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Add exact PHY-WEIGHTED-VORTICITY-GRADIENT claim and update PHY-FLUID-MIGRATION object identity before any promotion."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T034505Z-codex-fluid-integrator-c3b73a29",
+    "status": "complete",
+    "summary": "Interrupted generated-view refresh lease left active; no generated edits were made. Closing so the PHY-WEIGHTED-VORTICITY-GRADIENT claim object repair can proceed under a new exact lease.",
+    "validation": [
+      "No file changes under this lease."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-18T17:16:19.820359Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "7c48b2aeea80b0ae1ecabfa5406511819f5bccac",
+  "content_sha256": "1de278a39b8d9f2608cc2231e92e915904ba8992ab1718b698b8356099fb2a91",
+  "id": "20260718T171619Z-OPS-CONTROL-PLANE-handoff-1de278a39b8d",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Stop at ready_to_fire. Program lead may separately ancestry-merge this exact lineage into program authority, regenerate views, run strict/full CI proportionate to integration drift, and obtain fresh integration review. Do not start running, execution, WIRE, semantic, runtime, physics, or science work from this lifecycle state."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260718T170813Z-fresh-control-plane-referee-e5882556",
+    "status": "complete",
+    "summary": "Fresh current-HEAD OPS software PASS and lawful same-transaction readiness seal. Report commit a31cc176f1239d28eb2762d15202349424df50aa, report SHA-256 9ba991ab3ba216dc18920ddfa03b2cbf3265e68318eabd3879a854a2654e4ffa. Official review 20260718T171046Z-OPS-CONTROL-PLANE-referee-4d03dd30de1e and transition 20260718T171153Z-OPS-CONTROL-PLANE-transition-014758e3d809 were committed together with the packet at 7c48b2aeea80b0ae1ecabfa5406511819f5bccac. Packet moved building to ready_to_fire and exactly one built_candidate rotated present to verified. Candidate d3b85b9 code is byte-identical at current lineage; full-CI receipt SHA-256 1f3d79cd0a5bd58bcdc6d93de9ad59efa095f64013bb17c817a5758328caa0d7 remains exact. Ordinary precommit strict failed only because the uncommitted transition lacked an introduction commit; supported prospective transition validation passed and immediate postcommit strict passed 29/11/200/18/189. No tests, Lake, full CI, program integration, execution, WIRE, semantic, runtime, physics, or science action.",
+    "validation": [
+      "Identity/hash/ancestry/static regression audit PASS; manifest 4c40304f2bc24ac174f991c1154b4949c16fd850873681f51f2371b420d6f430; binary diff 46b6138d7d57b57b69067d2ea6789d4a7d14aa3b22d7ed7cc6a2a25a653b415b; post-transition strict PASS 29 claims/11 packets/200 events/18 organs/189 Lean nodes; generated views rendered through this handoff."
+    ]
+  },
+  "schema_version": 1
+}

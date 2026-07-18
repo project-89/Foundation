@@ -1,13 +1,142 @@
 {
   "$schema": "../schema/packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "cli",
+      "path": "foundationctl",
+      "status": "present"
+    },
+    {
+      "kind": "policy",
+      "path": "program/policy.json",
+      "status": "present"
+    },
+    {
+      "kind": "architecture",
+      "path": "program/architecture/living_mind.json",
+      "status": "present"
+    },
+    {
+      "kind": "generated-status",
+      "path": "generated/program_status.md",
+      "status": "present"
+    },
+    {
+      "kind": "installed-ci",
+      "path": ".github/workflows/foundation-ci.yml",
+      "status": "present"
+    },
+    {
+      "kind": "integration-tests",
+      "path": "tests/test_foundationctl_integration.py",
+      "status": "present"
+    },
+    {
+      "kind": "first-fatal-review",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "second-fatal-review",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_REREFEREE_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "candidate-integrity-fatal",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_QA_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "release-fatal",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_RELEASE_REFEREE_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "final-release-pass",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "receipt-hardening-fatal",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "receipt-hardening-pass",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_V2_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "causal-history-fatal",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REFEREE_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "kind": "causal-history-pass",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REREFEREE_2026-07-11.md",
+      "status": "present"
+    },
+    {
+      "bytes": 5803,
+      "commit": "a08e5c166ec814b85de7819c363e1f4dd9aee3ab",
+      "gate_role": "built_candidate",
+      "kind": "control-plane-causal-review-replay-software-manifest",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_SOFTWARE_MANIFEST_2026-07-18.json",
+      "receipt_event_id": "20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1",
+      "sha256": "4c40304f2bc24ac174f991c1154b4949c16fd850873681f51f2371b420d6f430",
+      "status": "verified"
+    }
+  ],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "history": [
+    {
+      "actor": "michael",
+      "at": "2026-07-11T08:00:00Z",
+      "legacy_import": true,
+      "reason": "Requested durable multi-session and cross-provider Foundation coordination.",
+      "stage": "proposed"
+    },
+    {
+      "actor": "codex-sol",
+      "at": "2026-07-11T08:01:00Z",
+      "legacy_import": true,
+      "reason": "Scoped to repository-native metadata and tooling without touching in-flight scientific artifacts.",
+      "stage": "frozen"
+    },
+    {
+      "actor": "codex-sol",
+      "at": "2026-07-11T08:02:00Z",
+      "legacy_import": true,
+      "reason": "Isolated worktree codex/foundation-control-plane created.",
+      "stage": "building"
+    },
+    {
+      "actor": "fresh-control-plane-referee",
+      "at": "2026-07-18T17:11:53.237817Z",
+      "event_id": "20260718T171153Z-OPS-CONTROL-PLANE-transition-014758e3d809",
+      "reason": "Fresh current-HEAD software PASS binds the exact single built candidate and authorizes only OPS lifecycle readiness; no claim, science, execution, or integration promotion.",
+      "stage": "ready_to_fire"
+    }
+  ],
   "id": "OPS-CONTROL-PLANE",
-  "title": "Provider-neutral Foundation research control plane",
   "lane": "operations",
-  "claim_ids": ["OPS-CONTROL-INTEGRITY"],
-  "stage": "building",
-  "priority": "P0",
-  "work_kind": "operations",
+  "next_action": "Stop at ready_to_fire. Program lead may separately ancestry-merge this exact lineage into program authority under regenerated views, strict/full CI proportionate to integration drift, and fresh integration review. Do not start running, execution, WIRE, semantic, runtime, physics, or science work from this transition.",
   "objective": "Make the Foundation repository the machine-checked durable memory for claims, proofs, certs, experiments, architecture, work ownership and cross-provider handoffs.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "foundation-ci-audit",
+    "author": "codex-sol",
+    "builder": "codex-sol",
+    "built_rig_referee": "fresh-control-plane-referee",
+    "executor": "foundation-ci",
+    "integrator": "codex-sol",
+    "orchestrator": "michael",
+    "referee": "fresh-control-plane-referee"
+  },
+  "stage": "ready_to_fire",
   "success_criteria": [
     "Claims, work packets and the Living Mind architecture validate without third-party Python dependencies",
     "Generated dashboards are deterministic and CI-enforced",
@@ -18,39 +147,19 @@
     "Parent imports carry git-root path/blob identity and reject self-import or unsnapshotted dirty sources",
     "A standalone Foundation-root CI workflow installs and executes every proof, program, integration and certificate gate"
   ],
-  "prerequisites": [],
-  "roles": {
-    "orchestrator": "michael",
-    "author": "codex-sol",
-    "referee": "fresh-control-plane-referee",
-    "builder": "codex-sol",
-    "built_rig_referee": "fresh-control-plane-referee",
-    "executor": "foundation-ci",
-    "adjudicator": "foundation-ci-audit",
-    "integrator": "codex-sol"
-  },
-  "write_scope": ["foundationctl", "program", "generated/program_*", "ci/check.sh", ".github/workflows/foundation-ci.yml", "requirements-certs.txt", "tests/test_foundationctl*", "AGENT.md", "STATE.md", "program/README.md", "docs/referee_transcripts/CONTROL_PLANE_*"],
-  "artifacts": [
-    {"kind": "cli", "path": "foundationctl", "status": "present"},
-    {"kind": "policy", "path": "program/policy.json", "status": "present"},
-    {"kind": "architecture", "path": "program/architecture/living_mind.json", "status": "present"},
-    {"kind": "generated-status", "path": "generated/program_status.md", "status": "present"},
-    {"kind": "installed-ci", "path": ".github/workflows/foundation-ci.yml", "status": "present"},
-    {"kind": "integration-tests", "path": "tests/test_foundationctl_integration.py", "status": "present"},
-    {"kind": "first-fatal-review", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "second-fatal-review", "path": "docs/referee_transcripts/CONTROL_PLANE_REREFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "candidate-integrity-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_QA_2026-07-11.md", "status": "present"},
-    {"kind": "release-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_RELEASE_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "final-release-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_FINAL_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "receipt-hardening-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_2026-07-11.md", "status": "present"},
-    {"kind": "receipt-hardening-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_V2_2026-07-11.md", "status": "present"},
-    {"kind": "causal-history-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "causal-history-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REREFEREE_2026-07-11.md", "status": "present"}
-  ],
-  "history": [
-    {"stage": "proposed", "at": "2026-07-11T08:00:00Z", "actor": "michael", "reason": "Requested durable multi-session and cross-provider Foundation coordination.", "legacy_import": true},
-    {"stage": "frozen", "at": "2026-07-11T08:01:00Z", "actor": "codex-sol", "reason": "Scoped to repository-native metadata and tooling without touching in-flight scientific artifacts.", "legacy_import": true},
-    {"stage": "building", "at": "2026-07-11T08:02:00Z", "actor": "codex-sol", "reason": "Isolated worktree codex/foundation-control-plane created.", "legacy_import": true}
-  ],
-  "next_action": "Seal the final integrated payload in one immutable commit-addressed software manifest, run exact clean full CI, bind one built-candidate receipt, and obtain a fresh current-HEAD software review before any lifecycle promotion. Preserve the cooperative-local threat boundary and all prior FATAL/PASS scars."
+  "title": "Provider-neutral Foundation research control plane",
+  "work_kind": "operations",
+  "write_scope": [
+    "foundationctl",
+    "program",
+    "generated/program_*",
+    "ci/check.sh",
+    ".github/workflows/foundation-ci.yml",
+    "requirements-certs.txt",
+    "tests/test_foundationctl*",
+    "AGENT.md",
+    "STATE.md",
+    "program/README.md",
+    "docs/referee_transcripts/CONTROL_PLANE_*"
+  ]
 }

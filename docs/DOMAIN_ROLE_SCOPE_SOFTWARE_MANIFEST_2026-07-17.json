@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "kind": "role-scope-software-manifest",
+  "gate_role": "built_candidate",
+  "candidate_commit": "c3f96b8d320e950a0e1d3bbee6e37645393239a1",
+  "scope": {
+    "role": "domain_architect",
+    "actor": "codex-ns-domain",
+    "packet": "PHY-FLUID-MIGRATION",
+    "exact_path": "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+    "non_promoting": true,
+    "ordinary_prefix_roles_preserved": true,
+    "threat_boundary": "cooperative local coordination bus; not an OS or adversarial filesystem sandbox"
+  },
+  "files": [
+    {
+      "path": "foundationctl",
+      "sha256": "c8cdd8db3428347b12adc646da92f258d56b9c41c6e56f6bbd0b62304928fe1b",
+      "bytes": 256005,
+      "notes": [
+        "Adds policy-validated role_scoped_write_roles and non_promoting_roles.",
+        "Requires exact session leases for role-scoped roles.",
+        "Fails closed when a live/legacy session lacks role_scope_exact after its role gains role_write_scope.",
+        "Checks current packet-wide and role-specific scopes before every mutation."
+      ]
+    },
+    {
+      "path": "tests/test_foundationctl_integration.py",
+      "sha256": "48efc8f2983a58e63be086e0f6d9d4ff30ad439fa3cde65c60b550042b5dc21b",
+      "bytes": 65685,
+      "notes": [
+        "Covers outside-path and descendant-path session-start denial for domain_architect.",
+        "Covers exact-path handoff success and descendant mutation denial.",
+        "Covers transition, record-artifact, record-referee, and record-import denial for domain_architect.",
+        "Covers role-scope revocation, missing exact-marker fail-closed behavior, actor-alias rejection, non-promoting policy rejection, and ordinary prefix descendant acceptance for an unscoped author role."
+      ]
+    },
+    {
+      "path": "program/policy.json",
+      "sha256": "3d120a85d1fb3e3a764da42ec42ba2e996ed271d8c05823a2a6be3601840c6e1",
+      "bytes": 9633,
+      "notes": [
+        "Defines domain_architect as a known role.",
+        "Lists domain_architect in role_scoped_write_roles and non_promoting_roles."
+      ]
+    },
+    {
+      "path": "program/schema/packet.schema.json",
+      "sha256": "2035a574de011fd1730ec767c6a808e407e2490d73d82540c3b0531bd75e980c",
+      "bytes": 3792,
+      "notes": [
+        "Allows optional role_write_scope object with concrete per-role path lists."
+      ]
+    },
+    {
+      "path": "program/packets/PHY-FLUID-MIGRATION.json",
+      "sha256": "eb22b34d4888bfbe78a44a968752d34b65e1ee8b4dd2ef5458bf5354e5d9d383",
+      "bytes": 3852,
+      "notes": [
+        "Assigns codex-ns-domain to domain_architect.",
+        "Binds domain_architect exactly to docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md.",
+        "Does not lease Lean, generated, claim, packet, rig, artifact, or referee paths to codex-ns-domain."
+      ]
+    },
+    {
+      "path": "program/README.md",
+      "sha256": "c7d1149558680d81566349fa2417d8c55bd6ed3bacf63ef5b3f2f18f54b180ea",
+      "bytes": 11920,
+      "notes": [
+        "Documents exact role-scoped write boundaries and cooperative bus threat model."
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "command": "./foundationctl check --strict",
+      "result": "PASS",
+      "observed": "28 claims, 11 packets, 168 events, 18 organs, 187 Lean nodes"
+    },
+    {
+      "command": "python -m unittest tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked",
+      "result": "PASS",
+      "observed": "Ran 1 test in 581.262s; OK"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "observed": "no whitespace errors"
+    }
+  ],
+  "known_caveats": [
+    "Fresh-context review is procedural separation, not independent security replication.",
+    "Full integration suite was not used as the success criterion for this OPS packet because unrelated stale LM-SEMANTIC-EAR-MOUTH fixture assertions were already known on this branch; the focused role-scope test and strict registry check passed."
+  ],
+  "next_review": {
+    "actor": "fresh-role-scope-built-referee",
+    "review_kind": "software",
+    "required_verdict": "PASS",
+    "reviewed_commit": "candidate tip after this manifest receipt is committed"
+  }
+}

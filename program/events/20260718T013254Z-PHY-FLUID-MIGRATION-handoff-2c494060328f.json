@@ -1,0 +1,29 @@
+{
+  "actor": "codex-fluid-builder",
+  "at": "2026-07-18T01:32:54.777373Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "04a254883289d17e35a5ae0c81f6bf8b453ec508",
+  "content_sha256": "2c494060328f886f24432dcb8b7ef009859aec6afe041b50ca5b7e22024b3c3f",
+  "id": "20260718T013254Z-PHY-FLUID-MIGRATION-handoff-2c494060328f",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "NS domain lane red-teams commit 117d63c7a76ec48582c926d7027284e9fadbbd3f and packet binding 04a2548, then fresh-fluid-referee reviews the exact candidate before any promotion."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T011300Z-codex-fluid-builder-d21b2b6b",
+    "status": "complete",
+    "summary": "Implemented only the finite weighted-gradient algebra rung in Foundation/Rung0_Substrate/FluidPacket.lean. Proved the pointwise identity, finite summed identity, and weighted direction-term inequality over a real inner-product space and finite coordinate type; included the orthogonality-removal mutation in comments. No event-conditioned absorption, numerical evidence, PDE theorem, or NS regularity claim added.",
+    "validation": [
+      "lake build Foundation.Rung0_Substrate.FluidPacket PASS (8494 jobs)",
+      "lake build Foundation PASS (8543 jobs; only pre-existing unrelated warnings)",
+      "lake env lean --run Tools/GenViews.lean PASS: 189 nodes, no sorry, allowlist-clean, rung-clean",
+      "./foundationctl check --strict PASS: 28 claims, 11 packets, 178 events, 18 organs, 189 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}

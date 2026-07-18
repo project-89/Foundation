@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-18T17:10:46.168194Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "a31cc176f1239d28eb2762d15202349424df50aa",
+  "content_sha256": "4d03dd30de1e2cad50888ae26279188d7bd0687ef6157841b29e254df7338636",
+  "id": "20260718T171046Z-OPS-CONTROL-PLANE-referee-4d03dd30de1e",
+  "kind": "referee",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1"
+    ],
+    "independence": "Genuinely fresh current-head built-rig referee task; independently re-read policy, schemas, packet, history, manifest, exact code/test diff, adversarial regressions, fluid custody merge, and authenticated receipt bytes. Prior Galileo and stale OPS PASS were treated only as custody evidence, not this verdict.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_CURRENT_HEAD_SOFTWARE_REFEREE_2026-07-18.md",
+    "review_kind": "software",
+    "reviewed_commit": "a31cc176f1239d28eb2762d15202349424df50aa",
+    "role": "built_rig_referee",
+    "session": "20260718T170813Z-fresh-control-plane-referee-e5882556",
+    "sha256": "9ba991ab3ba216dc18920ddfa03b2cbf3265e68318eabd3879a854a2654e4ffa",
+    "summary": "Fresh current-HEAD PASS for exact causal-review replay code, manifest-receipt cohort, authenticated receipts, and metadata-only descendant non-drift; no science or integration authority.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

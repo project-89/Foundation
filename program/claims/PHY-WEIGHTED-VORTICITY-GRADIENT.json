@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-WEIGHTED-VORTICITY-GRADIENT",
+  "title": "Finite weighted vorticity-gradient decomposition",
+  "lane": "physics",
+  "statement": "For any finite coordinate type J and real inner-product space V, with scalar a, coordinate scalars da : J -> R, vector n : V, and coordinate vector derivatives dn : J -> V, define domega j = (da j) • n + a • dn j. If inner n n = 1 and inner n (dn j) = 0 for every j, then sum_j ||domega j||^2 = sum_j (da j)^2 + a^2 * sum_j ||dn j||^2, and consequently a^2 * sum_j ||dn j||^2 <= sum_j ||domega j||^2.",
+  "scope": "Finite algebra only. The claim does not divide by a, assume a != 0, define n as omega/|omega|, choose a zero-vorticity-set convention, pass to an a.e. chart, integrate over space, invoke any PDE identity, prove absorption, or imply Navier-Stokes existence, continuation, or regularity.",
+  "status": "proven",
+  "priority": "P0",
+  "object_identity": "The object is exactly the finite real-inner-product identity and inequality formalized by Foundation.Rung0.fluidWeightedGradientDecomposition and Foundation.Rung0.fluidWeightedDirectionTerm_le_gradient in Foundation/Rung0_Substrate/FluidPacket.lean. It is not the finite helical packet bilinear expansion, not a cubic Navier-Stokes stretching map, and not a packet-depletion estimate.",
+  "assumptions": [
+    "J is a finite coordinate type, represented in Lean by [Fintype J]",
+    "V is a real inner-product space, represented in Lean by [NormedAddCommGroup V] and [InnerProductSpace R V]",
+    "a is a real scalar",
+    "da : J -> R is a finite family of real coordinate scalars",
+    "n : V is the direction vector",
+    "dn : J -> V is a finite family of coordinate direction derivatives",
+    "The unit-direction premise is inner R n n = 1",
+    "The tangent orthogonality premise is forall j, inner R n (dn j) = 0",
+    "domega j is defined as (da j) • n + a • dn j"
+  ],
+  "depends_on": [],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung0.fluidWeightedGradientDecomposition",
+      "Foundation.Rung0.fluidWeightedDirectionTerm_le_gradient"
+    ],
+    "certs": [],
+    "instrument_regressions": []
+  },
+  "evidence": [
+    {
+      "kind": "domain-handoff",
+      "repo": "foundation",
+      "availability": "required",
+      "path": "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+      "status": "present"
+    },
+    {
+      "kind": "domain-red-team-verdict",
+      "repo": "foundation",
+      "availability": "required",
+      "path": "docs/FLUID_DYNAMICS_NS_RED_TEAM_VERDICT_2026-07-18.md",
+      "status": "present"
+    },
+    {
+      "kind": "formal-carrier",
+      "repo": "foundation",
+      "availability": "required",
+      "path": "Foundation/Rung0_Substrate/FluidPacket.lean",
+      "status": "present"
+    }
+  ],
+  "strongest_falsifier": "The orthogonality premise is essential: if it is removed, take V = R, singleton J, and a = da = n = dn = 1. Then domega = 2, so the left side is 4 while the claimed right side is 2. Under the stated assumptions, any Lean-kernel counterexample to either registered declaration would falsify this claim.",
+  "next_obligation": "Object-identity referee PASS is recorded by event 20260718T040125Z-PHY-FLUID-MIGRATION-referee-1e3391022f0b. A genuinely fresh fresh-fluid-adjudicator must review the exact immutable Phase A bookkeeping candidate before any packet-stage promotion. Any zero-set/a.e. interpretation, spatial integral theorem, packet bilinear expansion, event-conditioned absorption theorem, or Navier-Stokes PDE claim must be stated and leased in a separate later packet."
+}

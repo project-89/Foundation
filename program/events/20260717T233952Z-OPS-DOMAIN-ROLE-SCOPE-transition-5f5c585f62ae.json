@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-role-scope-referee",
+  "at": "2026-07-17T23:39:52.436912Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "062dae649147ac949f8617808c351e716aa49e3e",
+  "content_sha256": "5f5c585f62ae249335005825fec989167f8c0601be7ecd186a85988ebc38d2f0",
+  "id": "20260717T233952Z-OPS-DOMAIN-ROLE-SCOPE-transition-5f5c585f62ae",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260717T232152Z-OPS-DOMAIN-ROLE-SCOPE-artifact-ed9a9668788a"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+        "receipt_event_id": "20260717T232152Z-OPS-DOMAIN-ROLE-SCOPE-artifact-ed9a9668788a",
+        "to_status": "frozen"
+      }
+    ],
+    "evidence_event_id": "20260717T233903Z-OPS-DOMAIN-ROLE-SCOPE-referee-9b18f0f8e2db",
+    "from": "proposed",
+    "reason": "Fresh design referee passed exact-path, actor-alias, revocation, and non-promotion review for the complete freeze-candidate receipt cohort.",
+    "role": "referee",
+    "session": "20260717T232613Z-fresh-role-scope-referee-32ccd5f3",
+    "to": "frozen"
+  },
+  "schema_version": 1
+}
