@@ -222,6 +222,83 @@
       "status": "present"
     },
     {
+      "bytes": 3080,
+      "commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+      "gate_role": "built_candidate",
+      "kind": "built-candidate-envelope",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_BUILT_MANIFEST_2026-07-18.json",
+      "receipt_event_id": "20260718T081212Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-16d51e6a2c89",
+      "repo": "foundation",
+      "sha256": "d67e89783a8be2230db7d37155e2cac1f09d9f2459803189d594753f9d713ef8",
+      "status": "present"
+    },
+    {
+      "bytes": 5070,
+      "commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+      "gate_role": "built_candidate",
+      "kind": "built-candidate-manifest",
+      "path": "experiments/phy-topology-instrument-contract/candidate_manifest.json",
+      "receipt_event_id": "20260718T081352Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-f3cc5e36a41b",
+      "repo": "foundation",
+      "sha256": "856f1971f9bf8989f2bfdc7700ee440568c1c85b3f2ce80ca5ee6334f95b92b0",
+      "status": "present"
+    },
+    {
+      "bytes": 51995,
+      "commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+      "gate_role": "built_candidate",
+      "kind": "built-input-fixture-index",
+      "path": "experiments/phy-topology-instrument-contract/fixtures/index.json",
+      "receipt_event_id": "20260718T081519Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-dfe0f6e7294b",
+      "repo": "foundation",
+      "sha256": "15462b2af169599809913694600e7e73d1b936e0b071a78ab445bdc0541862ab",
+      "status": "present"
+    },
+    {
+      "bytes": 18765,
+      "commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+      "gate_role": "built_candidate",
+      "kind": "built-negative-byte-cohort",
+      "path": "experiments/phy-topology-instrument-contract/mutations/cohort_manifest.json",
+      "receipt_event_id": "20260718T081646Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-b73f6a6eca97",
+      "repo": "foundation",
+      "sha256": "83bd81b57d289a1c3f1c176a425887629a74776e89c926548ee000d49c37d06f",
+      "status": "present"
+    },
+    {
+      "bytes": 1038,
+      "commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+      "gate_role": "built_candidate",
+      "kind": "built-dependency-graph",
+      "path": "experiments/phy-topology-instrument-contract/dependency_graph.json",
+      "receipt_event_id": "20260718T081816Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-0439c08ff4c7",
+      "repo": "foundation",
+      "sha256": "f0872ebd732e9002024eb7eee1ecccba00e526a4df761d439e8bf415d154037b",
+      "status": "present"
+    },
+    {
+      "bytes": 3124,
+      "commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+      "gate_role": "built_candidate",
+      "kind": "builder-validation-receipt",
+      "path": "experiments/phy-topology-instrument-contract/validation_receipt.json",
+      "receipt_event_id": "20260718T081943Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-197aae4f8174",
+      "repo": "foundation",
+      "sha256": "cf9ac00835fee4d3576a1d90ebe71623fa0d9d84f26dd0fb1c961fbff26c1a0d",
+      "status": "present"
+    },
+    {
+      "bytes": 7088,
+      "commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+      "gate_role": "built_candidate",
+      "kind": "builder-report",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_BUILT_CANDIDATE_2026-07-18.md",
+      "receipt_event_id": "20260718T082119Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3e25bfaed4ae",
+      "repo": "foundation",
+      "sha256": "89455996271fc83b74605701c8c470cb27c6cb6018348ca8a307404da47a484d",
+      "status": "present"
+    },
+    {
       "gate_role": "built_candidate",
       "kind": "conformance-rig",
       "path": "experiments/phy-topology-instrument-contract/rig.py",
@@ -262,7 +339,8 @@
     "The compiled v2 environment regenerates 188 rung-clean Lean nodes with no sorry or off-allowlist axiom; only identityTotalRef_diamond_contract is a registered topology node. Program views are regenerated from 36 claims, 12 packets and the live event ledger.",
     "Pre-rereview self-audit preserved v2 unchanged and opened v2.1 because v2 still allowed cross-track expected tokens and property/encoding substitution. V2.1 structurally seals both without changing Lean, source custody, controls or the negative contract.",
     "The v2.1 rereview was FATAL: deleting the smooth interval certificate remained schema-valid and mandatory M07 addressed no normative catalog control. Its advertised 8/8 planted suite was actually 7/8; the false receipt remains immutable.",
-    "V2.2 versions the negative contract, binds M07 exactly to A0-L1-PARALLEL, makes smooth/gauge/branch/homotopy/nonempty payload obligations structural, corrects the canonical-JSON sentence, updates the claim ledger, and persists a design-only 7-positive/15-negative plus exact-M01-M12 target-resolution checker. These are rereview candidates, not a design PASS or instrument result."
+    "V2.2 versions the negative contract, binds M07 exactly to A0-L1-PARALLEL, makes smooth/gauge/branch/homotopy/nonempty payload obligations structural, corrects the canonical-JSON sentence, updates the claim ledger, and persists a design-only 7-positive/15-negative plus exact-M01-M12 target-resolution checker. These are rereview candidates, not a design PASS or instrument result.",
+    "The execution-forbidden builder candidate at cd19d0b materializes 74 canonical input bundles and all M01-M12 byte pairs, compiles Rust without running tests or estimators, and preserves zero outcome tokens. Runtime-derived schema fields, S0 interval certificates, successor certificate traces/results, and a replayed K0-star homotopy certificate remain explicit built-rig punches rather than fabricated outputs."
   ],
   "entry_punches": [
     "Wire automatic graph/instrument checks into strict CI or record an explicit mandatory execution receipt.",
@@ -310,7 +388,7 @@
     "ledger_receipt_event_id": "20260718T010812Z-PHY-LEAN-FIRST-MIGRATION-artifact-e573a464afb2",
     "ledger_sha256": "5c39a691b1b64e173db7a05fac64d18601459df9f092a81cf6c5911553975420"
   },
-  "next_action": "Build and commit a content-addressed candidate, compile without executing the estimator, materialize frozen fixture and mutation bytes without scientific evaluation, then stop for a newly authorized independent built-rig referee.",
+  "next_action": "Stop with the exact execution-forbidden candidate and seven-receipt built cohort ready for a newly authorized independent built-rig referee. The referee must inspect every explicit punch and may not execute estimators, certificates, mutations, outcome rules, simulations, Lake, or full CI.",
   "objective": "Specify and referee the smallest exact finite contract for the current and any replacement topology instrument before any particle, force, atomic, nuclear or large-scale computation is admissible.",
   "prerequisites": [
     {
