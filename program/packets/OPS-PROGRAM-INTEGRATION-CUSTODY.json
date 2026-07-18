@@ -98,6 +98,13 @@
       "event_id": "20260718T182810Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-532a10516983",
       "reason": "Fresh v1.0 prereg FATAL: the lifecycle descendant already both-touches both imported generated views, while the frozen build contract unconditionally stops on any both-touched path and binds no actual incorporation parents/tree.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "codex-program-custody-author",
+      "at": "2026-07-18T19:44:53.496416Z",
+      "event_id": "20260718T194453Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-cf82aa579393",
+      "reason": "Author v1.2 closes the unreceipted v1.1/F1-F3 STOP set with cumulative sole-first-parent path custody, exact builder-transition/stage binding, a no-rename/no-copy two-view conflict protocol, final-tree verification of all 74 immutable OPS blobs, and exact same-introduction PASS-before-freeze event ordering; no merge, build, CI, or science ran.",
+      "stage": "proposed"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -252,7 +259,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "Close the stopped v1.1 author session without transition. A fresh author must create v1.2 with cumulative first-parent tail custody, exact frozen-to-building transition/stage binding, and a mechanical no-rename/no-copy overlap protocol. Fresh v1.2 prereg review remains mandatory before any merge.",
+  "next_action": "Stop for a genuinely fresh v1.2 prereg referee. Review exact manifest receipt 20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f and all v1.0/v1.1/FATAL/STOP scars. Only a fresh PASS may atomically freeze v1.2 and supersede v1.0/v1.1.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -274,7 +281,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "referee_blocked",
+  "stage": "proposed",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",
