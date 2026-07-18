@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-18T03:12:45.643425Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "9108289fb5619142863cf3442b83aae5468fb2a5",
+  "content_sha256": "40f9c6a6548586f845af9a2ba837eb61659785b62785183a182efc4965b06fa8",
+  "id": "20260718T031245Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-40f9c6a65485",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A narrow integrator must render current program views after the v2.1 events, run strict/render checks, then hand the exact v2.1 cohort to the independent referee. Bind v2.1 receipts 999df0781b59, 607406be4f48, 961708b73994 plus unchanged v2 Lean/negative/registry and source receipts."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T030621Z-codex-phy-topology-author-478e879a",
+    "status": "complete",
+    "summary": "Created immutable topology design v2.1 without editing receipted v2: schema now constrains track-specific outcome tokens and property-specific encodings; catalog and prereg bind new hashes while reusing unchanged Lean, source custody, controls and M01-M12 negative contract. Draft 2020-12 meta-check plus valid current/successor and eight planted invalid cases pass. No scientific execution occurred.",
+    "validation": [
+      "Schema v2.1 SHA 963ca863095ce2087b609549fd8ab35deba4ea1fa13ff8e0ff048f9bb3692fc9; catalog v2.1 SHA 93593186737d629880cdaa56cdf607b8578d15c32514bab337e6c010274476e1; prereg v2.1 SHA 4a9f15f9c831e74e4799142f7eadcb34c73861dff39e0a7058669d2217edba1a; foundationctl strict PASS 36/12/246/18/188 before handoff."
+    ]
+  },
+  "schema_version": 1
+}
