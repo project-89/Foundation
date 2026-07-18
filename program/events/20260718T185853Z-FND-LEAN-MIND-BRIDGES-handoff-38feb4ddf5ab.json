@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-07-18T18:58:53.943797Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "6ebc620039771c1fffbc61598f8e5a4445232655",
+  "content_sha256": "38feb4ddf5abacaf124139f9b4b085df8f4fad0501ab3228d9bea89ad9d6e0ce",
+  "id": "20260718T185853Z-FND-LEAN-MIND-BRIDGES-handoff-38feb4ddf5ab",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Keep FND-LEAN-MIND-BRIDGES at proposed; do not apply or merge the quarantined v1 production diff.",
+      "Any later builder promotion, built-rig review, production integration, packet transition, artifact rotation, BODY/LEARNING credit, settle experiment, or broader mind claim requires a separate authorized step and fresh evidence."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T185048Z-fresh-runtime-referee-36220bb1",
+    "status": "complete",
+    "summary": "Fresh independent software review of FND-LEAN-MIND-BRIDGES v3.3 projected-pair adapter evidence is complete with PASS. Clean baseline 5e00d1cad490056fc405bada0bdb42948298a4c7/tree fdc30fd3819a90460b0db255caecd90a087a03c3; report committed alone at 16ca4ca7a75dc12205d30ea051cb346fa19427bc/tree 09c91a1fcc766332800d6260850c69a3f1f814e9, report SHA fd2eab1b6337d8245a788900f72ee83941640b11fa861396c4f5f15ffb9bb783; official referee event 20260718T185647Z-FND-LEAN-MIND-BRIDGES-referee-9bf41e49a5f5 committed alone at 6ebc620039771c1fffbc61598f8e5a4445232655/tree 9d7730790f38bcc0a8a9720dc2a4ef06c930192d. The event binds exactly seven unique receipts: 31da0c621d80, e9db867eb322, 3ec964491f05, 69dfd8763edb, 1d41d4a2aa2d, d24a499f2978, 7b331f7fed3d. Duplicate unbound checker receipt 78703ca18dc9 is disclosed, payload-equal to 31da0c621d80, omitted from artifact_receipt_ids, and has no verdict effect. Static reconstruction covered all four original FATAL repairs, exact v2 patch/base/derived sources, abstract Lean boundary, immutable 35-file v3.2 cohort with nine green statuses and two 438/438 full runs, failed v3.2 Python 3.9 checker log, v3.3 interpreter/write repair, zero-runner/one-checker accounting, 20/20 temporary-clone mutants, byte-unchanged cohort, receipts, and production quarantine. No checker, runner, test, Cargo, Lean, ci/check.sh, CI, production mutation, packet transition, artifact rotation, promotion, or rung credit occurred. Packet remains proposed.",
+    "validation": [
+      "./foundationctl check --strict PASS at 6ebc620039771c1fffbc61598f8e5a4445232655: 26 claims, 9 packets, 209 events, 18 organs, 201 Lean nodes",
+      "report fd2eab1b6337d8245a788900f72ee83941640b11fa861396c4f5f15ffb9bb783/18879 committed alone at 16ca4ca7a75dc12205d30ea051cb346fa19427bc",
+      "referee event content SHA 9bf41e49a5f5b5e8ebc6cbb356845b5a9ecbf4a1a23c6ff350c45ec2d49b4b06, seven unique receipt IDs, duplicate receipt absent from binding array",
+      "production quarantine remains HEAD/tree 8fead7f0ab1a9170225e3b14f7ad38b9bba31f72/dbb0c371259e40b00e7e48ab98c400bc6f7f0294 with binary diff SHA 840ece853baefee75e16f0c084604f3be9a5b5e83003a39dd3e7156f5de23b22"
+    ]
+  },
+  "schema_version": 1
+}
