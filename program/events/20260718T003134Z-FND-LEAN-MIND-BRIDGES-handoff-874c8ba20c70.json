@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T00:31:34.108332Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "046107257d5ae43fe3ee33791d4eaa20056d2f30",
+  "content_sha256": "874c8ba20c7010a562ec727404e0e5fff5d98ce10df10ba9e6f11446510acc86",
+  "id": "20260718T003134Z-FND-LEAN-MIND-BRIDGES-handoff-874c8ba20c70",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260718T003049Z-FND-LEAN-MIND-BRIDGES-artifact-b2714423668a.json",
+      "?? program/events/20260718T003058Z-FND-LEAN-MIND-BRIDGES-artifact-c779f597f69c.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "After codex-role-scope-builder releases generated/program_status.md and generated/program_graph.json, start a narrow FND integrator session on this branch, run foundationctl render, verify render --check and strict check, commit generated views, and handoff complete. Then open a separate LM-WIRE-CONTENT-ADDRESS empirical packet; do not fire from parent scout seeds."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260717T232500Z-codex-sol-43d64e21",
+    "status": "paused",
+    "summary": "Kernelized the parent content-addressed Lohe scout into 181-node Foundation: symmetric masked affinity, ideal and epsilon normalization, transpose asymmetry, detailed balance, finite witness, and fixed-coupling energy boundary. LM-ROUTING-DIRECTIONAL remains frontier; exact-key 1.000/0.360 result is scout-only with N and budget errata, full-state feedback, clamp and matched-control limitations explicit. Fresh hostile review scientific punches closed. Two exact parent import receipts recorded.",
+    "validation": [
+      "PASS: lake env lean Foundation/Rung0_Substrate/ContentAddressedWire.lean; lake build Foundation (8541 jobs); GenViews 181 nodes, allowlist/no-sorry/rung-clean; foundationctl check --strict (26 claims, 10 packets, 51 events, 18 organs). EXPECTED PENDING: foundationctl render --check reports only generated/program_status.md and generated/program_graph.json stale; both paths are exclusively leased by OPS codex-role-scope-builder."
+    ]
+  },
+  "schema_version": 1
+}
