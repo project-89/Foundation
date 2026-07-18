@@ -1,0 +1,19 @@
+{
+  "actor": "codex-wire-address-author",
+  "at": "2026-07-18T05:23:43.151297Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "9f56abb3e89f04165eeb2953328efe84ca65c860",
+  "content_sha256": "40857dd1aa32ad06462052773df37620bcf22018c927dcfa4f9f32f6a6286d5b",
+  "id": "20260718T052343Z-LM-WIRE-CONTENT-ADDRESS-transition-40857dd1aa32",
+  "kind": "transition",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "referee_blocked",
+    "reason": "The new-path FATAL-repair amendment is committed and receipted at SHA-256 2714969d4645c89117fc5eada45a5250df87bd98f3df38562349268651b61590; two independent static audits find every original referee blocker and the executable lifecycle seams closed, with no scientific seed run.",
+    "role": "author",
+    "session": "20260718T042149Z-codex-wire-address-author-d503abd7",
+    "to": "proposed"
+  },
+  "schema_version": 1
+}

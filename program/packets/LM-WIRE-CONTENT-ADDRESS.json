@@ -12,10 +12,14 @@
       "status": "superseded"
     },
     {
+      "bytes": 79776,
+      "commit": "9f56abb3e89f04165eeb2953328efe84ca65c860",
       "gate_role": "freeze_candidate",
       "kind": "preregistration",
       "path": "docs/CONTENT_ADDRESSED_WIRE_PREREG_AMENDMENT_2026-07-18.md",
-      "status": "present"
+      "receipt_event_id": "20260718T052303Z-LM-WIRE-CONTENT-ADDRESS-artifact-5afc62ced606",
+      "sha256": "2714969d4645c89117fc5eada45a5250df87bd98f3df38562349268651b61590",
+      "status": "frozen"
     },
     {
       "kind": "built-rig",
@@ -220,18 +224,25 @@
       "event_id": "20260718T033154Z-LM-WIRE-CONTENT-ADDRESS-transition-ef11f1322a9f",
       "reason": "Fresh-context preregistration referee issued FATAL against exact proposed candidate 6d23fdf: unmatched selection budgets, underfrozen random seed grammar, and replication-unit/inference mismatch; causal intervention indexing/magnitude is an additional required repair.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "codex-wire-address-author",
+      "at": "2026-07-18T05:23:43.151297Z",
+      "event_id": "20260718T052343Z-LM-WIRE-CONTENT-ADDRESS-transition-40857dd1aa32",
+      "reason": "The new-path FATAL-repair amendment is committed and receipted at SHA-256 2714969d4645c89117fc5eada45a5250df87bd98f3df38562349268651b61590; two independent static audits find every original referee blocker and the executable lifecycle seams closed, with no scientific seed run.",
+      "stage": "proposed"
     }
   ],
   "id": "LM-WIRE-CONTENT-ADDRESS",
   "lane": "living_mind",
-  "next_action": "A new author-role amendment must close every finding in CONTENT_ADDRESSED_WIRE_PREREG_REFEREE_2026-07-18.md, commit and receipt a new prereg hash, then return referee_blocked to proposed for a second fresh exact-candidate review. No builder session or scientific seed is authorized.",
+  "next_action": "A fresh assigned preregistration referee must review the exact committed amendment, its receipt 20260718T052303Z-LM-WIRE-CONTENT-ADDRESS-artifact-5afc62ced606, and the preserved historical FATAL. No builder, smoke, calibration, verdict, or scientific seed is authorized unless that review moves the packet to FROZEN.",
   "objective": "Freeze two distinct estimands on a fresh N=24 Lohe S^15 exact-key routing microcosm derived from parent commit 16f46958. The historical R-panel asks whether the parent's fixed beta=8 content-conditioned row operator reproduces field-pinned fresh-payload delivery against only fixed content-blind nulls. A separate capability panel gives content-conditioned A_C and static H_C identical held-out selection capacity, budgets, folds, objectives, row mass, and gain before comparing untouched worlds. Causal diagnostics then localize content dependence, recomputation, normalization family, topology or degree, address-only versus full-state affinity, and transpose asymmetry. The strongest outputs remain a disclosed clamped-wire microcosm replication and a matched-family capability result, not retained recall, semantic routing, N2 steering, learned routing, language, or closure of LM-ROUTING-DIRECTIONAL.",
   "prerequisites": [],
   "priority": "P0",
   "roles": {
     "adjudicator": "fresh-wire-address-adjudicator",
-    "author": "codex-wire-address-author",
     "auditor": "fresh-wire-address-selection-auditor",
+    "author": "codex-wire-address-author",
     "builder": "codex-wire-address-builder",
     "built_rig_referee": "fresh-wire-address-built-rig-referee",
     "executor": "codex-wire-address-executor",
@@ -240,7 +251,7 @@
     "referee": "fresh-wire-address-prereg-referee",
     "scout": "codex-wire-address-scout"
   },
-  "stage": "referee_blocked",
+  "stage": "proposed",
   "success_criteria": [
     "Before smoke, calibration, or fresh verdict execution, a final N=24, D=16, address/content-split vehicle, two-panel arm table, versioned seed grammar and literal quarantine, budgets, world-level statistics, finite token logic, artifact barriers, and machine-verifier contract are durably frozen; the preregistration explicitly preserves the parent scout's N=40 prose versus N=24 code/results discrepancy and 1800-default versus 24000-persisted optimization-budget discrepancy.",
     "Every instantiated arm receives the same address-only query and the same continuously clamped bank of exact keys plus per-trial fresh payloads; no receiver receives the answer index, destination label, matched payload, or full target state, and exact externally supplied keys, orthogonal address/content subspaces, source clamps, and any affinity dependence on received payload are disclosed as vehicle limitations. E/F/G may be uninstantiated only through their exact PASS-audited diagnostic-null contract.",
