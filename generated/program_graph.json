@@ -1856,6 +1856,17 @@
     },
     {
       "depends_on": [],
+      "id": "PHY-WEIGHTED-VORTICITY-GRADIENT",
+      "lane": "physics",
+      "lean_decls": [
+        "Foundation.Rung0.fluidWeightedGradientDecomposition",
+        "Foundation.Rung0.fluidWeightedDirectionTerm_le_gradient"
+      ],
+      "priority": "P0",
+      "status": "proven"
+    },
+    {
+      "depends_on": [],
       "id": "XFER-COMPRESSION-GEOMETRY",
       "lane": "compression",
       "lean_decls": [],
@@ -1889,7 +1900,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 179,
+  "event_count": 185,
   "packets": [
     {
       "claim_ids": [
@@ -2062,8 +2073,7 @@
     },
     {
       "claim_ids": [
-        "PHY-FINITE-PACKET-BILINEAR-EXPANSION",
-        "PHY-NS-PACKET-DEPLETION"
+        "PHY-WEIGHTED-VORTICITY-GRADIENT"
       ],
       "id": "PHY-FLUID-MIGRATION",
       "lane": "physics",
