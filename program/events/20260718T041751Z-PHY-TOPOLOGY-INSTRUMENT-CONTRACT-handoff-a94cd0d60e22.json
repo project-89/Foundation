@@ -1,0 +1,28 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-18T04:17:51.206694Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "bbed9bb65814187d740459154c4d9340588e7f42",
+  "content_sha256": "a94cd0d60e224fa27059c911c2175a41471e8db1ba6d2dee7ff4f3ce64d402f6",
+  "id": "20260718T041751Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-a94cd0d60e22",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit this handoff, refresh generated program views under a non-overlapping integrator lease when available, and give the exact clean v2.2 cohort to a fresh FATAL-capable design rereview. Do not use Lake/full CI or build/run/materialize the instrument before coordination and design PASS."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T035345Z-codex-phy-topology-author-fca3eec5",
+    "status": "complete",
+    "summary": "Preserved the second v2.1 FATAL and authored immutable topology design v2.2 only. V2.2 versions the negative contract so M07 resolves exactly to A0-L1-PARALLEL; structurally requires smooth interval, local/smooth gauge links, cutoff/atan scalar traces, K0-star homotopy and positive artifact byte/item counts; fixes the nonfinite wording; updates claim/packet evidence; records later dirty-parent HEAD/tree/status while confirming the three scoped blobs/snapshots unchanged. Six exact artifacts are receipted at candidate bbed9bb. No Lake/full CI, Rust build/import, fixture/certificate materialization, mutation execution, estimator, simulation, scientific token, downstream packet, or parent modification occurred.",
+    "validation": [
+      "Persistent v2.2 checker PASS: Draft 2020-12 meta; 7 positive; 15 isolated invalid rejected; exact ordered M01-M12 target resolution",
+      "./foundationctl check --strict PASS: 36 claims, 12 packets, 256 events, 18 organs, 188 Lean nodes",
+      "jq empty PASS for all new JSON and ledgers; git diff --check PASS; worktree clean before handoff"
+    ]
+  },
+  "schema_version": 1
+}
