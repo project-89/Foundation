@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-18T20:24:10.848413Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "6b66e5704828d22ac4d22805a86f6fc3c3809d54",
+  "content_sha256": "8598118d83e680bbc6f51e6f2c8c6b7d0c1d29e18990aef26e29413775719876",
+  "id": "20260718T202410Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-8598118d83e6",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Stop. Only the distinct assigned actor codex-program-custody-builder may open a narrow builder lease, repair this correction-handoff-induced single-event view lag, perform frozen-to-building, and recompute every v1.2 F1/F2/F3 binding before anchor construction or merge.",
+      "After exact incorporation, the builder alone may run one clean full CI and bind the v1.2 build manifest receipt; then stop for fresh-program-custody-built-referee. No ready_to_fire, integration, claim, science, or rung credit precedes that fresh built-rig PASS."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T202136Z-fresh-program-custody-prereg-referee-1cc9e5e6",
+    "status": "complete",
+    "summary": "Administrative correction only. Prior handoff 20260718T201943Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-97f462bfa21f, preserved byte-for-byte and introduced at 799491d026858411dc852516aa25627d19a9f628, incorrectly stated that the committed v1.2 report was 17,306 bytes. The exact report blob at deb27e6832cf6c3d409e9318a3f90ffdc5265ad2 is 17,311 bytes. Its stated SHA-256 20fcae86a7c7611746413c62666c5b9d433424cbd440e44ddf413b07771d6991 was and remains correct. Commit 6b66e5704828d22ac4d22805a86f6fc3c3809d54/tree 50ec2a808e6e977d66fb1a6f2328e45f9d7a7047 canonically renders the inaccurate handoff into both views. No new referee verdict, transition, artifact rotation, merge, build, Lake/full CI, claim, science, WIRE, semantic, N2, runtime, topology, PDE, integration, or rung action occurred. This correction event is the sole event after the last render and intentionally leaves the ordinary one-closing-event view lag.",
+    "validation": [
+      "At 6b66e5704828d22ac4d22805a86f6fc3c3809d54: foundationctl check --strict PASS at 26 claims/10 packets/231 events/18 organs/187 Lean nodes; foundationctl render --check PROGRAM VIEWS CURRENT; worktree clean before this correction handoff."
+    ]
+  },
+  "schema_version": 1
+}
