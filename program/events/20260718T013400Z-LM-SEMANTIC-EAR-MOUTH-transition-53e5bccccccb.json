@@ -1,0 +1,171 @@
+{
+  "actor": "fresh-ear-mouth-referee",
+  "at": "2026-07-18T01:34:00.868431Z",
+  "branch": "codex/semantic-v15-r3-referee",
+  "commit": "af4ec2a8629a5c855114c97ac23199a21563aee8",
+  "content_sha256": "53e5bccccccb8bbe8d127e53763655ce415b9052525ad8f197b7245145601289",
+  "id": "20260718T013400Z-LM-SEMANTIC-EAR-MOUTH-transition-53e5bccccccb",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7c4e6ea04aa",
+      "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-99805b577505",
+      "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-76100e800d79",
+      "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-2acb7738a172",
+      "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-e9ece7188716",
+      "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-e9021cc68795",
+      "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-57356d098289",
+      "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-bbc5e03aa6f5"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "frozen",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+        "receipt_event_id": "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "frozen",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+        "receipt_event_id": "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+        "receipt_event_id": "20260713T151844Z-LM-SEMANTIC-EAR-MOUTH-artifact-5120eaed64f3",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+        "receipt_event_id": "20260713T154234Z-LM-SEMANTIC-EAR-MOUTH-artifact-e62e782b7766",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_AMENDMENT.md",
+        "receipt_event_id": "20260713T163001Z-LM-SEMANTIC-EAR-MOUTH-artifact-60fb2eae0f57",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_LIFECYCLE_FIXTURES.json",
+        "receipt_event_id": "20260713T170214Z-LM-SEMANTIC-EAR-MOUTH-artifact-46c6d249ee0e",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+        "receipt_event_id": "20260717T185151Z-LM-SEMANTIC-EAR-MOUTH-artifact-a4e24d0c7166",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+        "receipt_event_id": "20260717T185305Z-LM-SEMANTIC-EAR-MOUTH-artifact-b3a7e8d73165",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_AMENDMENT.md",
+        "receipt_event_id": "20260717T185327Z-LM-SEMANTIC-EAR-MOUTH-artifact-c434038f34ec",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_LIFECYCLE_FIXTURES.json",
+        "receipt_event_id": "20260717T185346Z-LM-SEMANTIC-EAR-MOUTH-artifact-e3f2e1958510",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_AMENDMENT.md",
+        "receipt_event_id": "20260717T185406Z-LM-SEMANTIC-EAR-MOUTH-artifact-48d8d80da2db",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_LAUNCH_FIXTURES.json",
+        "receipt_event_id": "20260717T185427Z-LM-SEMANTIC-EAR-MOUTH-artifact-0e2e9c85e245",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+        "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7c4e6ea04aa",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+        "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-99805b577505",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_AMENDMENT.md",
+        "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-76100e800d79",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_LIFECYCLE_FIXTURES.json",
+        "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-2acb7738a172",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_AMENDMENT.md",
+        "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-e9ece7188716",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_LAUNCH_FIXTURES.json",
+        "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-e9021cc68795",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R3_AMENDMENT.md",
+        "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-57356d098289",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R3_REF_CAS_FIXTURES.json",
+        "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-bbc5e03aa6f5",
+        "to_status": "frozen"
+      }
+    ],
+    "evidence_event_id": "20260718T013323Z-LM-SEMANTIC-EAR-MOUTH-referee-bf361ca93389",
+    "from": "proposed",
+    "reason": "PASS referee event 20260718T013323Z-LM-SEMANTIC-EAR-MOUTH-referee-bf361ca93389 closes R2 F1/F2 and binds exactly the eight R3 freeze candidates.",
+    "role": "referee",
+    "session": "20260718T011407Z-fresh-ear-mouth-referee-50a01b52",
+    "to": "frozen"
+  },
+  "schema_version": 1
+}
