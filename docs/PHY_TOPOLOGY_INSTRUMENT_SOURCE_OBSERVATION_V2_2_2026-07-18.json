@@ -1,0 +1,63 @@
+{
+  "schema_version": "phy-topology-instrument-source-observation-v2.2",
+  "captured_at_utc": "2026-07-18T03:54:22Z",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "authority_boundary": "This is a later read-only observation of the moving parent mine. It does not rewrite the original custody manifest, authorize parent modification, or promote parent labels into physical authority.",
+  "parent": {
+    "declared_mine_root": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice",
+    "git_root": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+    "head": "50ddf16b97086579e07b71baa79c84bb62da6d52",
+    "tree": "849822f45b608a081d7b056407f6c2ea049c2581",
+    "status_encoding": "git status --porcelain=v1 -z at git root",
+    "status_sha256": "fe3151556f39d0aea29e0030812fbff54dae7bbc23a8b91d4f51e4601ffd68ee",
+    "status_entries": 83,
+    "tracked_changed_entries": 17,
+    "untracked_entries": 66,
+    "dirty": true
+  },
+  "lineage": {
+    "audited_capture_head": "bb6aa28959148f6a24e6b17399af6a6b9eaffea0",
+    "import_observation_head": "bb966df05ba27dfc02e1f535262cf9699f8a1eb9",
+    "audited_capture_is_ancestor": true,
+    "scoped_diff_from_audited_capture": [],
+    "scoped_worktree_diff": [],
+    "interpretation": "The parent moved again and remained dirty, but the three-file semantic closure retained the same tracked blobs and worktree bytes. Custody stays content-addressed; the moving HEAD is not authority."
+  },
+  "semantic_closure": [
+    {
+      "path": "lattice_engine/src/topology.rs",
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/topology.rs",
+      "head_blob_oid": "92ae60f1b8d492300a23e57ebe79c1696778e46a",
+      "worktree_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647",
+      "bytes": 17672,
+      "foundation_snapshot": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_TOPOLOGY_RS_2026-07-18.rs",
+      "foundation_snapshot_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647",
+      "snapshot_equal": true,
+      "state": "clean tracked within dirty parent"
+    },
+    {
+      "path": "lattice_engine/src/frame.rs",
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/frame.rs",
+      "head_blob_oid": "7179dc17be53e4fbe974747e3d0d7b436b4c85f5",
+      "worktree_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c",
+      "bytes": 23635,
+      "foundation_snapshot": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_FRAME_RS_2026-07-18.rs",
+      "foundation_snapshot_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c",
+      "snapshot_equal": true,
+      "state": "clean tracked within dirty parent"
+    },
+    {
+      "path": "lattice_engine/src/graph.rs",
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/graph.rs",
+      "head_blob_oid": "2f2f3010a0837edf1df23d2ded9bb70e7f7ab739",
+      "worktree_sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06",
+      "bytes": 9087,
+      "foundation_snapshot": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_GRAPH_RS_2026-07-18.rs",
+      "foundation_snapshot_sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06",
+      "snapshot_equal": true,
+      "state": "clean tracked within dirty parent"
+    }
+  ],
+  "execution_authorized": false
+}
+

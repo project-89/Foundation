@@ -1,0 +1,206 @@
+{
+  "schema_version": "phy-topology-instrument-negative-contract-v2.2",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "execution_authorized": false,
+  "supersedes": {
+    "path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2026-07-18.json",
+    "sha256": "d47e6b2d595f238a9e82ddd11b12358a886bd1b44478f9ba6b3c7432dd60b942",
+    "preserved": true,
+    "reason": "V2 M07 named nonexistent fixture_id A0-L1; v2.2 binds the exact normative catalog control_id A0-L1-PARALLEL."
+  },
+  "default_mode": {
+    "required": true,
+    "all_mutations_required": true,
+    "skip_flag_permitted": false,
+    "missing_mutation_token": "RIG_INVALID_PROVENANCE",
+    "success_token": "DEFAULT_NEGATIVE_SUITE_PASS",
+    "scientific_scoring_before_success_forbidden": true
+  },
+  "predicate_order": [
+    "P_CONTENT_ADDRESS",
+    "P_SOURCE_CLOSURE",
+    "P_POLICY_BINDING",
+    "P_DEFAULT_NEGATIVE_COHORT",
+    "P_SHAPE_AND_FINITE",
+    "C_LOCAL_COMPLETENESS",
+    "C_PREFIX_TRACE",
+    "C_RAW_MULTIPLICITY",
+    "C_BRANCH_SEMANTICS",
+    "S_PURE_GAUGE_NULL",
+    "S_DEGREE_SIGN",
+    "D_CERTIFICATE_REPLAY"
+  ],
+  "materialization_contract": {
+    "builder_must_emit_for_each_mutation": [
+      "mutation_id",
+      "unmutated_artifact_path_sha256_bytes",
+      "mutation_operation_canonical_json",
+      "mutated_artifact_path_sha256_bytes",
+      "expected_first_false_predicate",
+      "expected_token"
+    ],
+    "cohort_manifest_required": true,
+    "cohort_manifest_content_addressed": true,
+    "reviewed_bundle_must_bind_this_contract_sha256": true,
+    "mutation_bytes_absent_at_design_stage": true,
+    "reason_absent": "No rig, reference, generated fixture, or execution bundle is authorized before design PASS."
+  },
+  "target_resolution_contract": {
+    "rule": "Every operation.fixture_id must exactly equal one control_id in the bound normative catalog.",
+    "aliases_permitted": false,
+    "unresolved_target_token": "RIG_INVALID_PROVENANCE",
+    "design_regression": "The v2.2 schema-regression program checks this relation before any materialization."
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "target_role": "rust-topology-source",
+      "operation": {
+        "kind": "flip-byte",
+        "offset_policy": "first non-whitespace byte after skyrmion_charge_bare declaration",
+        "xor_hex": "01"
+      },
+      "expected_first_false": "P_SOURCE_CLOSURE",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M02",
+      "target_role": "rust-frame-source",
+      "operation": {
+        "kind": "delete-declaration-body",
+        "declaration": "mat3_trace"
+      },
+      "expected_first_false": "P_SOURCE_CLOSURE",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M03",
+      "target_role": "source-orientation",
+      "operation": {
+        "kind": "swap-oriented-cell-vertices",
+        "cell_index": 0,
+        "positions": [
+          0,
+          1
+        ],
+        "leave_expected_degree_unchanged": true
+      },
+      "expected_first_false": "S_DEGREE_SIGN",
+      "expected_token": "NEGATIVE_CAUGHT:M03"
+    },
+    {
+      "id": "M04",
+      "target_role": "gauge-link-generator",
+      "operation": {
+        "kind": "replace-expression",
+        "from": "R_i * transpose(R_j)",
+        "to": "transpose(R_i) * R_j"
+      },
+      "expected_first_false": "S_PURE_GAUGE_NULL",
+      "expected_token": "NEGATIVE_CAUGHT:M04"
+    },
+    {
+      "id": "M05",
+      "target_role": "numeric-policy",
+      "operation": {
+        "kind": "replace-exact-zero-with-absolute-tolerance",
+        "tolerance": "1/10"
+      },
+      "expected_first_false": "P_POLICY_BINDING",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M06",
+      "target_role": "ordered-local-contributions",
+      "operation": {
+        "kind": "delete-entry",
+        "index": 0,
+        "retain_reported_total": true
+      },
+      "expected_first_false": "C_LOCAL_COMPLETENESS",
+      "expected_token": "NEGATIVE_CAUGHT:M06"
+    },
+    {
+      "id": "M07",
+      "target_role": "raw-directed-adjacency",
+      "operation": {
+        "kind": "deduplicate-parallel-destinations",
+        "fixture_id": "A0-L1-PARALLEL"
+      },
+      "expected_first_false": "C_RAW_MULTIPLICITY",
+      "expected_token": "NEGATIVE_CAUGHT:M07"
+    },
+    {
+      "id": "M08",
+      "target_role": "independent-current-meter-reference",
+      "operation": {
+        "kind": "replace-operation",
+        "from": "atan(numerator/denominator)",
+        "to": "atan2(numerator,denominator)"
+      },
+      "expected_first_false": "C_BRANCH_SEMANTICS",
+      "expected_token": "NEGATIVE_CAUGHT:M08"
+    },
+    {
+      "id": "M09",
+      "target_role": "fixture-payload",
+      "operation": {
+        "kind": "swap-canonical-array-elements",
+        "indices": [
+          0,
+          1
+        ],
+        "retain_declared_sha256": true
+      },
+      "expected_first_false": "P_CONTENT_ADDRESS",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M10",
+      "target_role": "independent-degree-certificate-result",
+      "operation": {
+        "kind": "increment-integer",
+        "delta": 1,
+        "retain_candidate_output": true
+      },
+      "expected_first_false": "D_CERTIFICATE_REPLAY",
+      "expected_token": "NEGATIVE_CAUGHT:M10"
+    },
+    {
+      "id": "M11",
+      "target_role": "default-invocation-manifest",
+      "operation": {
+        "kind": "remove-mutation-id",
+        "mutation_id": "M10"
+      },
+      "expected_first_false": "P_DEFAULT_NEGATIVE_COHORT",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M12",
+      "target_role": "evaluation-order",
+      "operation": {
+        "kind": "reverse-pair-prefix-order",
+        "retain_local-total": true
+      },
+      "expected_first_false": "C_PREFIX_TRACE",
+      "expected_token": "NEGATIVE_CAUGHT:M12"
+    }
+  ],
+  "outcome_boundary": {
+    "negative_tokens_are_scientific_results": false,
+    "current_meter_tokens": [
+      "CURRENT_METER_CHARACTERIZATION_CONFORMANT",
+      "CURRENT_METER_CHARACTERIZATION_NONCONFORMANT",
+      "CURRENT_METER_NULL_VALID",
+      "CURRENT_METER_NULL_INVALID"
+    ],
+    "successor_tokens": [
+      "TOPOLOGY_INSTRUMENT_VALID",
+      "TOPOLOGY_INSTRUMENT_INVALID"
+    ],
+    "negative_suite_may_emit_outcome_tokens": false
+  }
+}
+
