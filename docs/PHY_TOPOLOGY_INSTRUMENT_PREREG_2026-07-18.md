@@ -48,6 +48,12 @@ was dirty outside this closure. A future Rust build must freeze a complete crate
 and toolchain envelope in a new execution manifest; the present host Rust tools
 are observations, not pins.
 
+During immutable import receipt creation, the parent head advanced to
+`bb966df05ba27dfc02e1f535262cf9699f8a1eb9` through two unrelated descendant
+commits. The scoped git diff is empty, and all three blob OIDs and SHA-256 values
+are unchanged. Both head/status observations are preserved; the contract binds
+the exact bytes rather than pretending a moving branch name is immutable.
+
 Any source, dependency, fixture, schema, toolchain, compiler flag, platform,
 reference, or Lean-module hash mismatch stops before scientific computation and
 emits only `RIG_INVALID_PROVENANCE`.

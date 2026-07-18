@@ -17,6 +17,25 @@
     "dirty": true,
     "scoped_semantic_closure_clean": true
   },
+  "moving_head_import_observation": {
+    "observed_at_utc": "2026-07-18T01:49:32Z",
+    "head": "bb966df05ba27dfc02e1f535262cf9699f8a1eb9",
+    "tree": "37bfc4af1647ae83db46cd0110815cbe3451babb",
+    "status_encoding": "git status --porcelain=v1 -z at git root",
+    "status_sha256": "a4ef64282cb0ad8bbd32a0c6f05e65450679b073178c4800128c85766d499161",
+    "status_entries": 84,
+    "tracked_changed_entries": 17,
+    "untracked_entries": 67,
+    "ancestry": "descendant of the audited bb6aa28959148f6a24e6b17399af6a6b9eaffea0 capture by commits 3864e8bb and bb966df0",
+    "scoped_diff_from_audit_capture": "empty for topology.rs, frame.rs and graph.rs",
+    "scoped_blobs_and_worktree_bytes_unchanged": true,
+    "import_receipt_event_ids": [
+      "20260718T014800Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d3d7d9f0b6bd",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-1718c1de6259",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-23e69bfc6720"
+    ],
+    "interpretation": "The repository head moved during custody, so the manifest preserves both observations. Identity is bound by the unchanged blob OIDs, SHA-256 values and verbatim Foundation snapshots, not by a moving line anchor."
+  },
   "semantic_closure": [
     {
       "path": "lattice_engine/src/topology.rs",
