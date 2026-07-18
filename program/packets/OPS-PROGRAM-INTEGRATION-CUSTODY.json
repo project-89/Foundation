@@ -28,10 +28,14 @@
       "status": "expected"
     },
     {
+      "bytes": 27781,
+      "commit": "51939421f420a8cee5e96979563cee0811128b7e",
       "gate_role": "freeze_candidate",
       "kind": "program-integration-custody-prereg-manifest",
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
-      "status": "expected"
+      "receipt_event_id": "20260718T185409Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e9b528b4b6bd",
+      "sha256": "2f7fe24a71c0d27e21665743b5d35124037ba1be3a4e43843c25d1abb64ec4b7",
+      "status": "present"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -47,6 +51,28 @@
     {
       "kind": "program-integration-custody-built-referee",
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_1_2026-07-18.md",
+      "status": "expected"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "program-integration-custody-prereg-manifest",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
+      "status": "expected"
+    },
+    {
+      "kind": "program-integration-custody-prereg-referee",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_2_2026-07-18.md",
+      "status": "expected"
+    },
+    {
+      "gate_role": "built_candidate",
+      "kind": "program-integration-custody-build-manifest",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_2_2026-07-18.json",
+      "status": "expected"
+    },
+    {
+      "kind": "program-integration-custody-built-referee",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_2_2026-07-18.md",
       "status": "expected"
     }
   ],
@@ -197,11 +223,32 @@
       "tests/test_foundationctl.py",
       "tests/test_foundationctl_integration.py"
     ],
-    "write_scope_count": 85,
-    "write_scope_list_sha256": "338f26ea1da0711fdf2846b709554257ac52c75a5a7baee6997b9b5f95506f12"
+    "v1_1_design_finding": {
+      "artifact_receipt_event_id": "20260718T185409Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e9b528b4b6bd",
+      "finding": "Independent read-only adversarial audit stopped the exact v1.1 candidate before packet binding or lifecycle transition. The candidate exists and is registered as present evidence, not approved evidence.",
+      "manifest_commit": "51939421f420a8cee5e96979563cee0811128b7e",
+      "manifest_sha256": "2f7fe24a71c0d27e21665743b5d35124037ba1be3a4e43843c25d1abb64ec4b7",
+      "required_v1_2_repairs": [
+        {
+          "id": "F1-CUMULATIVE-FIRST-PARENT-TAIL",
+          "requirement": "Bind the exact first-parent commit/parent topology from the frozen anchor base through the builder-time left parent and the cumulative union of paths changed by every exclusive-tail commit. Reject modify-restore concealment, side merges, restored unauthorized paths, and any unenumerated lineage."
+        },
+        {
+          "id": "F2-EXACT-BUILDER-TRANSITION",
+          "requirement": "Bind the exact frozen-to-building transition event ID and introduction commit, require both in builder-left ancestry, and require the packet stage at the builder binding to be exactly building."
+        },
+        {
+          "id": "F3-MECHANICAL-OVERLAP-PROTOCOL",
+          "requirement": "Freeze a mechanical merge-base-relative endpoint path/conflict computation with rename and copy detection disabled, LC_ALL=C bytewise sorting, and exact one-LF-per-path serialization; add positive and negative controls for path and stage ambiguity."
+        }
+      ],
+      "status": "STOP-NO-TRANSITION"
+    },
+    "write_scope_count": 89,
+    "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "A distinct author must create v1.1, preserving the anchor object while binding actual incorporation parents/tree and an explicit exception only for deterministic regeneration of the two generated views; all other overlap/conflict remains STOP. Fresh review is required before any merge.",
+  "next_action": "Close the stopped v1.1 author session without transition. A fresh author must create v1.2 with cumulative first-parent tail custody, exact frozen-to-building transition/stage binding, and a mechanical no-rename/no-copy overlap protocol. Fresh v1.2 prereg review remains mandatory before any merge.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -254,12 +301,16 @@
     "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_SOFTWARE_REFEREE_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_0_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_1_2026-07-18.json",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_2_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_0_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_1_2026-07-18.md",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_2_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_0_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_1_2026-07-18.md",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_2_2026-07-18.md",
     "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
     "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_SOFTWARE_REFEREE_2026-07-17.md",
     "foundationctl",
