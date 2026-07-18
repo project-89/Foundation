@@ -1,0 +1,711 @@
+{
+  "attempt_accounting": {
+    "accepted_production_launches": 0,
+    "build_authorized": false,
+    "calibration_authorized": false,
+    "calibration_or_result_artifacts": 0,
+    "failed_v1_4_process_invocations": 1,
+    "production_execution_authorized": false,
+    "raw_stores": 0,
+    "ready_to_fire_authorized": false,
+    "safe_model_build_authorized": false,
+    "science_authorized": false,
+    "scientific_attempts_begun": 0,
+    "scientific_attempts_completed": 0,
+    "scientific_tokens": 0,
+    "verdict_launches_authorized": 0
+  },
+  "authority_automaton": {
+    "acquisition": {
+      "consumed": {
+        "next_state": "unchanged",
+        "result": "lost"
+      },
+      "incident": {
+        "next_state": "unchanged",
+        "result": "blocked"
+      },
+      "vacant": {
+        "next_state": "consumed(input_content_hash)",
+        "result": "won"
+      }
+    },
+    "forbidden_transitions": [
+      "consumed_to_vacant",
+      "incident_to_vacant",
+      "erase",
+      "reset",
+      "adopt_previous_winner",
+      "retry_to_win_after_consumption"
+    ],
+    "incident_transition": "validation_failure_moves_vacant_or_consumed_to_absorbing_incident",
+    "invariants": [
+      "at_most_one_won_result_per_schedule",
+      "consumed_is_monotone",
+      "incident_is_absorbing",
+      "loser_never_adopts_matching_content",
+      "injected_stop_never_rolls_back_state",
+      "external_side_effect_count_is_zero"
+    ],
+    "schedule_evaluation": "deterministic_left_fold_over_immutable_values",
+    "states": [
+      "vacant",
+      "consumed(content_hash)",
+      "incident(code,optional_content_hash)"
+    ]
+  },
+  "effective_contract": {
+    "new_objects": [
+      "docs/SEMANTIC_EAR_MOUTH_V1_6_SAFE_SURFACE_AMENDMENT.md",
+      "docs/SEMANTIC_EAR_MOUTH_V1_6_SAFE_SURFACE_FIXTURES.json"
+    ],
+    "override_ids": [
+      "M107",
+      "M108",
+      "M109",
+      "M110",
+      "M111",
+      "M112",
+      "M113",
+      "M114",
+      "M138",
+      "M143",
+      "M144",
+      "M145",
+      "M146",
+      "M147",
+      "M148",
+      "M149",
+      "M150",
+      "M151",
+      "M152",
+      "M153",
+      "M154",
+      "M155",
+      "M156",
+      "M157",
+      "M158",
+      "M159",
+      "M160",
+      "M161"
+    ],
+    "parent_objects": [
+      {
+        "bytes": 83175,
+        "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+        "sha256": "c7a017484e291e65a86e94012e338aa91581afa72132a7c7be9f04fafd6cb109"
+      },
+      {
+        "bytes": 79520,
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+        "sha256": "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4"
+      },
+      {
+        "bytes": 12315,
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_AMENDMENT.md",
+        "sha256": "5f28061d4908701f3996ed44d150384584b26c1d5c2954a28d29f2b432f0f610"
+      },
+      {
+        "bytes": 4789,
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_LIFECYCLE_FIXTURES.json",
+        "sha256": "8fec0e21321e9cf605add52e4da819843d236d8224fdff005cf6be47bf8335d0"
+      },
+      {
+        "bytes": 16408,
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_AMENDMENT.md",
+        "sha256": "57bc52a1be84fb456f3c9ab9bdc49d6ba6361f91981c073005c5260b6060804c"
+      },
+      {
+        "bytes": 5451,
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_LAUNCH_FIXTURES.json",
+        "sha256": "c4768346b55666f7c764e62043ed0e1c96fd8aac8f2ff3d1a8f04566676424d6"
+      },
+      {
+        "bytes": 27845,
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R3_AMENDMENT.md",
+        "sha256": "a9d8ecb5215ab6c00418f3766013dc47b4be83a6387c27fc0972310592c02895"
+      },
+      {
+        "bytes": 7994,
+        "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R3_REF_CAS_FIXTURES.json",
+        "sha256": "c8d4fee062380b0134f6d26547ec36f2f71ebdc2ff7ab4bbe3ec38d21a4329c3"
+      }
+    ],
+    "parent_objects_byte_conserved": true,
+    "retained_mutation_ranges": [
+      "M001-M106",
+      "M115-M137",
+      "M139-M142"
+    ]
+  },
+  "host_charge_receipt": {
+    "absence_disposition": {
+      "first_false_gate": "GB",
+      "token": "VEHICLE-INFEASIBLE-BUDGET"
+    },
+    "created_by_v1_6": false,
+    "required_for_gb": true,
+    "required_properties": [
+      "separately_preregistered",
+      "freshly_reviewed",
+      "host_surface_explicitly_approved",
+      "conservative_charge",
+      "immutable_receipt_identity"
+    ],
+    "synthetic_or_fixture_receipt_may_satisfy_gb": false
+  },
+  "injected_stop": {
+    "boundaries": [
+      "before_validation",
+      "after_validation_before_acquisition",
+      "after_acquisition_before_virtual_mirror",
+      "after_virtual_mirror_before_final_comparison",
+      "after_final_comparison_before_modeled_authorization"
+    ],
+    "implementation": "typed_data_constructor_only",
+    "cases": [
+      {
+        "boundary": "before_validation",
+        "contender_hashes": [
+          "hash_a"
+        ],
+        "expected_dispositions": [
+          "stopped",
+          "won"
+        ],
+        "expected_final_state": "consumed(hash_a)",
+        "expected_state_returned_by_stop": "vacant",
+        "restart_action": "acquire(hash_a)"
+      },
+      {
+        "boundary": "after_validation_before_acquisition",
+        "contender_hashes": [
+          "hash_a"
+        ],
+        "expected_dispositions": [
+          "stopped",
+          "won"
+        ],
+        "expected_final_state": "consumed(hash_a)",
+        "expected_state_returned_by_stop": "vacant",
+        "restart_action": "acquire(hash_a)"
+      },
+      {
+        "boundary": "after_acquisition_before_virtual_mirror",
+        "contender_hashes": [
+          "hash_a",
+          "hash_b"
+        ],
+        "expected_dispositions": [
+          "won",
+          "stopped",
+          "lost"
+        ],
+        "expected_final_state": "consumed(hash_a)",
+        "expected_state_returned_by_stop": "consumed(hash_a)",
+        "restart_action": "acquire(hash_b)"
+      },
+      {
+        "boundary": "after_virtual_mirror_before_final_comparison",
+        "contender_hashes": [
+          "hash_a",
+          "hash_b"
+        ],
+        "expected_dispositions": [
+          "won",
+          "stopped",
+          "lost"
+        ],
+        "expected_final_state": "consumed(hash_a)",
+        "expected_state_returned_by_stop": "consumed(hash_a)",
+        "restart_action": "acquire(hash_b)"
+      },
+      {
+        "boundary": "after_final_comparison_before_modeled_authorization",
+        "contender_hashes": [
+          "hash_a",
+          "hash_b"
+        ],
+        "expected_dispositions": [
+          "won",
+          "stopped",
+          "lost"
+        ],
+        "expected_final_state": "consumed(hash_a)",
+        "expected_state_returned_by_stop": "consumed(hash_a)",
+        "modeled_authorization_after_stop": false,
+        "restart_action": "acquire(hash_b)"
+      }
+    ],
+    "restart_semantics": "evaluate_new_pure_contender_from_returned_state",
+    "state_rollback": false
+  },
+  "lost_coverage": [
+    "actual_repository_introduction_ancestry_or_unique_introduction",
+    "real_repository_reference_atomicity_or_persistence",
+    "linked_worktree_exclusion",
+    "independent_clone_behavior",
+    "real_process_or_thread_concurrency",
+    "operating_system_death_signal_exit_or_retry",
+    "real_scheduler_or_buffered_write_behavior",
+    "stale_locks_or_ambiguous_native_failures",
+    "real_filesystem_durability_identity_links_modes_replacement_or_deletion",
+    "hooks_aliases_alternates_replacement_objects_or_repository_configuration",
+    "native_object_ids_reference_formats_packing_gc_or_storage_portability",
+    "executable_binary_launcher_or_environment_identity",
+    "host_power_loss_or_hostile_administrator",
+    "real_io_throughput_flush_publication_retirement_or_charge_timing"
+  ],
+  "mutation_overrides": [
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M107",
+      "pure_mutation": "declared_payload_length_differs_from_frozen_payload_length"
+    },
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M108",
+      "pure_mutation": "write_complete_transcript_token_absent"
+    },
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M109",
+      "pure_mutation": "payload_seal_transcript_token_absent"
+    },
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M110",
+      "pure_mutation": "publication_transition_transcript_token_absent"
+    },
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M111",
+      "pure_mutation": "declared_chunk_accounting_differs_from_frozen_accounting"
+    },
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M112",
+      "pure_mutation": "transcript_digest_or_count_comparison_absent_or_false"
+    },
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M113",
+      "pure_mutation": "retirement_transcript_token_absent"
+    },
+    {
+      "expected_first_false": "GB",
+      "expected_token": "VEHICLE-INFEASIBLE-BUDGET",
+      "id": "M114",
+      "pure_mutation": "accounting_finalization_transcript_token_absent"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M138",
+      "pure_mutation": "frozen_in_memory_event_dag_lacks_unique_introduction_for_named_bytes"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M143",
+      "pure_mutation": "initial_state_consumed_contender_nonadoption"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M144",
+      "pure_mutation": "partial_or_zero_virtual_mirror_with_vacant_authority"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M145",
+      "pure_mutation": "declarative_claim_schema_or_fixed_identity_field"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M146",
+      "pure_mutation": "declarative_manifest_identity_or_allowed_capability_set"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M147",
+      "pure_mutation": "frozen_lifecycle_or_manifest_identity"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M148",
+      "pure_mutation": "virtual_mirror_kind_link_count_or_mode_class"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M149",
+      "pure_mutation": "virtual_namespace_identity"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M150",
+      "pure_mutation": "sequential_second_contender"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M151",
+      "pure_mutation": "enumerate_both_same_cohort_contender_orders"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M152",
+      "pure_mutation": "enumerate_both_distinct_virtual_worktree_label_orders"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M153",
+      "injection_boundary": "after_acquisition_before_virtual_mirror",
+      "pure_mutation": "injected_stop_then_retry_contender"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M154",
+      "injection_boundary": "after_virtual_mirror_before_final_comparison",
+      "pure_mutation": "virtual_mirror_omission_then_retry_contender"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M155",
+      "pure_mutation": "immutable_authority_evidence_bytes_or_digest_metadata"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M156",
+      "pure_mutation": "scientific_state_sentinel_nonzero_before_both_authorization_flags"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M157",
+      "pure_mutation": "one_virtual_mirror_byte"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M158",
+      "pure_mutation": "byte_identical_virtual_mirror_with_different_virtual_identity"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M159",
+      "injection_boundary": "after_virtual_mirror_before_final_comparison",
+      "pure_mutation": "virtual_mirror_omission_plus_injected_stop_then_retry"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M160",
+      "pure_mutation": "initial_virtual_authority_has_forbidden_symbolic_kind_metadata"
+    },
+    {
+      "expected_first_false": "P",
+      "expected_token": "RIG-INVALID-PROVENANCE",
+      "id": "M161",
+      "pure_mutation": "one_synthetic_carrier_echo_field"
+    }
+  ],
+  "pure_schedule_cases": [
+    {
+      "expected_results": [
+        "won"
+      ],
+      "initial_state": "vacant",
+      "name": "single_contender"
+    },
+    {
+      "expected_results": [
+        "won",
+        "lost"
+      ],
+      "initial_state": "vacant",
+      "name": "sequential_duplicate_same_hash"
+    },
+    {
+      "expected_results": [
+        "won",
+        "lost"
+      ],
+      "initial_state": "vacant",
+      "name": "sequential_duplicate_different_hash"
+    },
+    {
+      "expected_results": [
+        "lost"
+      ],
+      "initial_state": "consumed(existing_hash)",
+      "name": "preconsumed_nonadoption"
+    },
+    {
+      "expected_results": [
+        "blocked"
+      ],
+      "initial_state": "incident(malformed_identity)",
+      "name": "incident_absorbing"
+    },
+    {
+      "expected_results": [
+        "stopped",
+        "won"
+      ],
+      "initial_state": "vacant",
+      "name": "stop_before_acquisition_then_restart"
+    },
+    {
+      "expected_results": [
+        "won",
+        "stopped",
+        "lost"
+      ],
+      "initial_state": "vacant",
+      "name": "stop_after_acquisition_then_restart"
+    }
+  ],
+  "contender_order_cases": [
+    {
+      "id": "M151",
+      "orders": [
+        {
+          "contenders": [
+            "same_cohort_a(hash_a)",
+            "same_cohort_b(hash_b)"
+          ],
+          "expected_dispositions": [
+            "won",
+            "lost"
+          ],
+          "expected_final_state": "consumed(hash_a)"
+        },
+        {
+          "contenders": [
+            "same_cohort_b(hash_b)",
+            "same_cohort_a(hash_a)"
+          ],
+          "expected_dispositions": [
+            "won",
+            "lost"
+          ],
+          "expected_final_state": "consumed(hash_b)"
+        }
+      ],
+      "schedule_mechanism": "pure_list_enumeration"
+    },
+    {
+      "id": "M152",
+      "orders": [
+        {
+          "contenders": [
+            "virtual_worktree_a(hash_a)",
+            "virtual_worktree_b(hash_b)"
+          ],
+          "expected_dispositions": [
+            "won",
+            "lost"
+          ],
+          "expected_final_state": "consumed(hash_a)"
+        },
+        {
+          "contenders": [
+            "virtual_worktree_b(hash_b)",
+            "virtual_worktree_a(hash_a)"
+          ],
+          "expected_dispositions": [
+            "won",
+            "lost"
+          ],
+          "expected_final_state": "consumed(hash_b)"
+        }
+      ],
+      "schedule_mechanism": "pure_list_enumeration"
+    }
+  ],
+  "safe_surface": {
+    "candidate_environment_clock_entropy_or_host_identity_reads": false,
+    "candidate_filesystem_access": false,
+    "candidate_imports": [],
+    "candidate_native_or_ffi_access": false,
+    "candidate_network_or_ipc_access": false,
+    "declarative_manifest_only": true,
+    "dynamic_evaluation_or_import": false,
+    "executable_argument_vectors_present": false,
+    "external_side_effects_expected": 0,
+    "host_binary_paths_present": false,
+    "implementation_created_by_this_amendment": false,
+    "scientific_rig_imported": false,
+    "shell_fragments_present": false,
+    "static_checker_runs_before_candidate_import_or_model_test": true
+  },
+  "scientific_conservation": {
+    "changed_categories": [],
+    "conserved_categories": [
+      "graph",
+      "oscillators",
+      "body",
+      "observations",
+      "interventions",
+      "datasets",
+      "generators",
+      "labels",
+      "splits",
+      "seeds",
+      "rng_bytes",
+      "arms",
+      "baselines",
+      "candidates",
+      "optimizer",
+      "epochs",
+      "thresholds",
+      "statistics",
+      "holm_family",
+      "geometry",
+      "settle_rules",
+      "checkpoint_rules",
+      "compute_caps",
+      "selection_rules",
+      "scientific_tokens",
+      "router_tokens",
+      "capability_boundary"
+    ],
+    "rung_credit": false
+  },
+  "static_checker_requirements": {
+    "candidate_import_allowlist": [],
+    "checker_allowed_host_access": [
+      "read_exact_declared_candidate_source_bytes",
+      "read_exact_frozen_v1_6_fixture_bytes"
+    ],
+    "checker_import_allowlist": [
+      "ast",
+      "hashlib",
+      "json",
+      "pathlib"
+    ],
+    "forbidden_capability_categories": [
+      "any_candidate_import",
+      "subprocess_or_shell_execution",
+      "process_creation_termination_signal_or_scheduler_control",
+      "candidate_filesystem_read_write_create_open_truncate_rename_replace_delete_link_metadata_or_directory_operation",
+      "network_socket_name_service_or_interprocess_communication",
+      "environment_clock_timer_randomness_entropy_or_host_identity_read",
+      "native_extension_ffi_dynamic_library_or_system_call_access",
+      "dynamic_evaluation_execution_compilation_or_import",
+      "repository_reference_or_configuration_mutation",
+      "hook_alias_alternate_or_replacement_object_manipulation",
+      "filesystem_deletion_replacement_rename_link_or_mode_mutation",
+      "reference_packing_or_garbage_collection",
+      "dynamic_or_reflective_scientific_rig_import",
+      "scientific_state_construction_before_authorization"
+    ],
+    "checker_forbidden_capability_categories": [
+      "candidate_import_or_execution",
+      "filesystem_write_or_arbitrary_path_inspection",
+      "network_or_ipc",
+      "environment_clock_entropy_or_host_identity_read",
+      "native_or_ffi_access",
+      "dynamic_evaluation_execution_compilation_or_import"
+    ],
+    "historical_rig_import_forbidden": true,
+    "inspection_mode": "source_text_and_syntax_tree_without_import",
+    "required_future_artifacts": [
+      "experiments/ep_kuramoto/semantic_ear_mouth_safe_model.py",
+      "experiments/ep_kuramoto/semantic_ear_mouth_safe_surface_static.py"
+    ]
+  },
+  "transcript_validator": {
+    "component_name": "safe_transcript_valid",
+    "component_is_scientific_gate": false,
+    "component_may_authorize_attempt": false,
+    "component_scientific_token": null,
+    "mutant_cases": [
+      {
+        "expected_component_value": false,
+        "id": "M107"
+      },
+      {
+        "expected_component_value": false,
+        "id": "M108"
+      },
+      {
+        "expected_component_value": false,
+        "id": "M109"
+      },
+      {
+        "expected_component_value": false,
+        "id": "M110"
+      },
+      {
+        "expected_component_value": false,
+        "id": "M111"
+      },
+      {
+        "expected_component_value": false,
+        "id": "M112"
+      },
+      {
+        "expected_component_value": false,
+        "id": "M113"
+      },
+      {
+        "expected_component_value": false,
+        "id": "M114"
+      }
+    ],
+    "overall_gb_without_host_charge_receipt": false,
+    "positive_case": {
+      "expected_component_value": true,
+      "fixture": "frozen_complete_synthetic_transcript"
+    }
+  },
+  "virtual_mirror": {
+    "allowed_transformations": [
+      "omit_immutable_bytes",
+      "mutate_one_immutable_byte",
+      "replace_virtual_identity",
+      "mutate_virtual_metadata"
+    ],
+    "host_filesystem_access": false,
+    "identity_replacement_fails_closed": true,
+    "representation": "immutable_byte_array_plus_virtual_metadata_record"
+  },
+  "schema_version": "semantic-ear-mouth-v1.6-safe-surface-fixtures-1",
+  "scope": "Pure launch-control model and transcript accounting only; no implementation, host-control execution, I/O measurement, calibration, science, result, claim promotion, or Living Mind rung.",
+  "review_requirements": [
+    "eight_parent_object_identities_match",
+    "scientific_choices_conserved",
+    "override_ids_complete_and_exclusive",
+    "no_executable_hostile_commands_or_argument_templates",
+    "automaton_monotone_and_at_most_one_modeled_winner",
+    "loser_nonadoption_and_absorbing_incidents",
+    "injected_stop_schedules_exhaustive",
+    "virtual_transformations_have_zero_external_effects",
+    "lost_coverage_complete",
+    "gb_fails_closed_without_charge_receipt",
+    "static_inspection_precedes_import_or_test",
+    "scientific_state_zero_before_authorization",
+    "pure_model_pass_grants_no_production_or_ready_to_fire_authority"
+  ]
+}
