@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-wire-address-prereg-referee",
+  "at": "2026-07-18T03:31:54.414178Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "6d23fdf01525b0ff0166c039c760fa0828886cf5",
+  "content_sha256": "ef11f1322a9f76adcfabe891ce3803c10f982b8cc656b349dbaf3406d32f9b2b",
+  "id": "20260718T033154Z-LM-WIRE-CONTENT-ADDRESS-transition-ef11f1322a9f",
+  "kind": "transition",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "evidence_event_id": "20260718T033139Z-LM-WIRE-CONTENT-ADDRESS-referee-22c24cc0b175",
+    "from": "proposed",
+    "reason": "Fresh-context preregistration referee issued FATAL against exact proposed candidate 6d23fdf: unmatched selection budgets, underfrozen random seed grammar, and replication-unit/inference mismatch; causal intervention indexing/magnitude is an additional required repair.",
+    "role": "referee",
+    "session": "20260718T031840Z-fresh-wire-address-prereg-referee-01cc89a7",
+    "to": "referee_blocked"
+  },
+  "schema_version": 1
+}

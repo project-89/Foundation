@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-wire-address-prereg-referee",
+  "at": "2026-07-18T03:31:39.842177Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "6d23fdf01525b0ff0166c039c760fa0828886cf5",
+  "content_sha256": "22c24cc0b17518d2e73b71927c647755289d42bb594cccaf54f7c54db657a40d",
+  "id": "20260718T033139Z-LM-WIRE-CONTENT-ADDRESS-referee-22c24cc0b175",
+  "kind": "referee",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T031701Z-LM-WIRE-CONTENT-ADDRESS-artifact-f97d54aa813b"
+    ],
+    "independence": "Fresh context; not scout, author, builder, executor, adjudicator, or integrator; rebuilt review from committed tree and pinned sources; no scientific seed run.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_PREREG_REFEREE_2026-07-18.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "6d23fdf01525b0ff0166c039c760fa0828886cf5",
+    "role": "referee",
+    "session": "20260718T031840Z-fresh-wire-address-prereg-referee-01cc89a7",
+    "sha256": "79bdfe9ccfab556430c7c6353761fb75ff67d93db404be1e2bdd91f804b70134",
+    "summary": "FATAL: primary selection budgets violate the packet's symmetric-control rule; the seed grammar is not executable/frozen; trial-level Wilson/Clopper-Pearson inference mismatches the declared world replication unit; intervention indexing and no-match magnitude also require repair.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
