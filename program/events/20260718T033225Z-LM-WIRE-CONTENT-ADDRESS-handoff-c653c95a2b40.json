@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-wire-address-prereg-referee",
+  "at": "2026-07-18T03:32:25.484736Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "694f9c53abf78f3af2cc559b1e918c9c49ba2583",
+  "content_sha256": "c653c95a2b40cb4d1d0ceb455ec65afb0c05907b6d854f297d5a61bedaad3ac3",
+  "id": "20260718T033225Z-LM-WIRE-CONTENT-ADDRESS-handoff-c653c95a2b40",
+  "kind": "handoff",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Assigned author amends and re-receipts the prereg, then transitions referee_blocked to proposed for a new exact-candidate review; builder remains unauthorized."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T031840Z-fresh-wire-address-prereg-referee-01cc89a7",
+    "status": "complete",
+    "summary": "Fresh independent prereg review issued FATAL and moved LM-WIRE-CONTENT-ADDRESS to referee_blocked at 694f9c5. Three redesign blockers: matched selection/control budgets, executable seed grammar, and replication-level inference; intervention indexing/no-match magnitude is a required punch. No seed ran.",
+    "validation": [
+      "./foundationctl check --strict PASS at blocked prospective state; report sha256 79bdfe9ccfab556430c7c6353761fb75ff67d93db404be1e2bdd91f804b70134"
+    ]
+  },
+  "schema_version": 1
+}
