@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-integrator",
+  "at": "2026-07-18T02:58:57.318815Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "3726777a48813d2631545e9c2ca2816bd90a28fe",
+  "content_sha256": "d8256074667a7ccf0e0cef8ad4903a940e105706f26436effa840561f0fdc3c4",
+  "id": "20260718T025857Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-d8256074667a",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "The independent codex-phy-topology-referee must rereview the exact v2 design and integrated cohort. Bind the six v2 design artifact receipts plus the stable generated-registry receipt; inspect current committed program views directly. Do not authorize a builder unless the rereview PASSes."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T024536Z-codex-phy-topology-integrator-b8014ae0",
+    "status": "complete",
+    "summary": "Integrated repaired topology design v2: Foundation.lean imports the exact module; compiled-environment GenViews regenerated 188 nodes with no sorry/offlist axioms and no rung leaks; identityTotalRef_diamond_contract is the sole registered topology node; live program views were rendered and checked at 36 claims, 12 packets, 241 events, 18 organs, 188 Lean nodes. Generated-view receipts are preserved as pre-receipt snapshots because event-counted views cannot include their own receipt without changing bytes. No Rust or scientific execution occurred.",
+    "validation": [
+      "Direct Lean and aggregator compile PASS; GenViews PASS 188 nodes allowed/no-sorry/rung-clean; Draft 2020-12 schema plus planted valid/invalid fixtures PASS; foundationctl strict PASS 36/12/241/18/188; render --check PASS at integration commit. Full ci/check.sh intentionally not run because it invokes the paused N2 regression and unrelated cert suite."
+    ]
+  },
+  "schema_version": 1
+}
