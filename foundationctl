@@ -4894,12 +4894,13 @@ def event_order_key(event: dict[str, Any]) -> tuple[dt.datetime, str] | None:
 def historical_evidence_availability_error(
     evidence: dict[str, Any], transition: dict[str, Any]
 ) -> str | None:
-    """Explain why a review was not in the transition's committed causal past.
+    """Explain why a review was unavailable when the transition was made.
 
-    A self-reported timestamp is not proof that an event existed. The commit
-    that first added the review path must be an ancestor of the commit that
-    first added the transition path. Events added by the same transaction are
-    ordered deterministically by ``(at, id)``.
+    The review's introduction must be in the transition's committed ancestry,
+    and its deterministic ``(at, id)`` order must not be after the transition.
+    The Git bound prevents later backdating; the event-order bound prevents a
+    future review already present in a delayed transition commit from rewriting
+    the transition.
     """
     evidence_intro = event_intro_commit(evidence)
     transition_intro = event_intro_commit(transition)
@@ -4912,13 +4913,12 @@ def historical_evidence_availability_error(
             f"review introduction {evidence_intro} is not an ancestor of "
             f"transition introduction {transition_intro}"
         )
-    if evidence_intro == transition_intro:
-        evidence_order = event_order_key(evidence)
-        transition_order = event_order_key(transition)
-        if evidence_order is None or transition_order is None:
-            return "same-commit review/transition order is malformed"
-        if evidence_order > transition_order:
-            return "review orders after transition within their shared introduction commit"
+    evidence_order = event_order_key(evidence)
+    transition_order = event_order_key(transition)
+    if evidence_order is None or transition_order is None:
+        return "review/transition event order is malformed"
+    if evidence_order > transition_order:
+        return "review orders after transition"
     return None
 
 

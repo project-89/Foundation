@@ -149,7 +149,15 @@ class ProgramValidationTests(unittest.TestCase):
     def test_review_bound_rotation_is_causal_exact_and_replay_checked(self):
         errors, _, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
-        packet = copy.deepcopy(context["packets"]["LM-SEMANTIC-EAR-MOUTH"])
+        transition_id = (
+            "20260712T002227Z-LM-SEMANTIC-EAR-MOUTH-transition-14904bbb6d6f"
+        )
+        transition = copy.deepcopy(context["events"][transition_id])
+        packet = CTL.committed_packet_record(
+            transition["commit"], "LM-SEMANTIC-EAR-MOUTH"
+        )
+        self.assertIsNotNone(packet)
+        packet = copy.deepcopy(packet)
         v13_receipts = [
             "20260711T183051Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7a6197880d8",
             "20260711T183052Z-LM-SEMANTIC-EAR-MOUTH-artifact-3dde8c41ea01",
@@ -158,13 +166,14 @@ class ProgramValidationTests(unittest.TestCase):
             "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614",
             "20260711T221152Z-LM-SEMANTIC-EAR-MOUTH-artifact-d1116e7a75f8",
         ]
-        evidence = {"payload": {"artifact_receipt_ids": v14_receipts}}
+        evidence = context["events"][transition["payload"]["evidence_event_id"]]
         rotated, accepted, updates, rotation_errors = CTL.review_bound_artifact_rotation(
             packet,
             "proposed->frozen",
             evidence,
             context["policy"],
             context["events"],
+            candidate_commit=transition["commit"],
         )
         self.assertEqual(rotation_errors, [])
         self.assertEqual(accepted, v14_receipts)
@@ -176,20 +185,8 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertTrue(all(by_receipt[item]["status"] == "superseded" for item in v13_receipts))
         self.assertTrue(all(by_receipt[item]["status"] == "frozen" for item in v14_receipts))
 
-        transition = {
-            "id": "atomic-rotation-transition",
-            "kind": "transition",
-            "packet": packet["id"],
-            "actor": "fresh-ear-mouth-referee",
-            "at": "2026-07-11T23:00:00Z",
-            "commit": CTL.run_git("rev-parse", "HEAD"),
-            "payload": {
-                "from": "proposed",
-                "to": "frozen",
-                "artifact_receipt_ids": accepted,
-                "artifact_status_updates": updates,
-            },
-        }
+        self.assertEqual(transition["payload"]["artifact_receipt_ids"], accepted)
+        self.assertEqual(transition["payload"]["artifact_status_updates"], updates)
         self.assertEqual(
             CTL.review_bound_transition_artifact_errors(
                 rotated,
@@ -239,6 +236,7 @@ class ProgramValidationTests(unittest.TestCase):
                 evidence,
                 context["policy"],
                 context["events"],
+                candidate_commit=transition["commit"],
             )[3]
         ))
         wrong_live_role = copy.deepcopy(rotated)
@@ -265,6 +263,7 @@ class ProgramValidationTests(unittest.TestCase):
             incomplete_evidence,
             context["policy"],
             context["events"],
+            candidate_commit=transition["commit"],
         )[3]
         self.assertTrue(any("causal candidate cohort" in error for error in incomplete_errors))
         mixed_generation_evidence = {
@@ -276,6 +275,7 @@ class ProgramValidationTests(unittest.TestCase):
             mixed_generation_evidence,
             context["policy"],
             context["events"],
+            candidate_commit=transition["commit"],
         )[3]
         self.assertTrue(any("exactly one receipt-introduction cohort" in error for error in mixed_errors))
         prepromoted_packet = copy.deepcopy(packet)
@@ -289,6 +289,7 @@ class ProgramValidationTests(unittest.TestCase):
             evidence,
             context["policy"],
             context["events"],
+            candidate_commit=transition["commit"],
         )[3]
         self.assertTrue(any("unauthorized candidate status" in error for error in prepromoted_errors))
 
@@ -302,6 +303,7 @@ class ProgramValidationTests(unittest.TestCase):
             incomplete_evidence,
             kind_policy,
             context["events"],
+            candidate_commit=transition["commit"],
         )
         self.assertEqual(kind_errors, [])
         fixture = next(
@@ -318,6 +320,7 @@ class ProgramValidationTests(unittest.TestCase):
             evidence,
             context["policy"],
             uncommitted_receipt_events,
+            candidate_commit=transition["commit"],
         )[3]
         self.assertTrue(any("has no committed introduction" in error for error in uncommitted_errors))
         real_event_intro = CTL.event_intro_commit
@@ -351,6 +354,7 @@ class ProgramValidationTests(unittest.TestCase):
             evidence,
             context["policy"],
             nonmatching_events,
+            candidate_commit=transition["commit"],
         )[3]
         self.assertTrue(any("unknown or wrong artifact receipt" in error for error in nonmatching_errors))
 
@@ -383,23 +387,17 @@ class ProgramValidationTests(unittest.TestCase):
         )
         self.assertTrue(any("sha256 mismatch" in error for error in drift_errors), drift_errors)
 
-        replay_packet = copy.deepcopy(rotated)
-        replay_packet["history"].append(
-            {
-                "stage": "frozen",
-                "at": transition["at"],
-                "actor": transition["actor"],
-                "reason": "unit rotation",
-                "event_id": transition["id"],
-            }
+        replay_packet = copy.deepcopy(context["packets"][packet["id"]])
+        self.assertEqual(
+            CTL.artifact_status_replay_errors(replay_packet, context["events"]), []
         )
-        replay_events = dict(context["events"], **{transition["id"]: transition})
-        self.assertEqual(CTL.artifact_status_replay_errors(replay_packet, replay_events), [])
         next(
             item for item in replay_packet["artifacts"]
             if item.get("receipt_event_id") == v14_receipts[0]
         )["status"] = "present"
-        replay_errors = CTL.artifact_status_replay_errors(replay_packet, replay_events)
+        replay_errors = CTL.artifact_status_replay_errors(
+            replay_packet, context["events"]
+        )
         self.assertTrue(any("differs from immutable transition tail" in error for error in replay_errors))
 
         wrong_predecessor = copy.deepcopy(transition)
@@ -430,7 +428,7 @@ class ProgramValidationTests(unittest.TestCase):
         errors, _, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
         packet = copy.deepcopy(context["packets"]["LM-SEMANTIC-EAR-MOUTH"])
-        receipt_id = "20260711T221147Z-LM-SEMANTIC-EAR-MOUTH-artifact-56b3d97de614"
+        receipt_id = "20260713T163001Z-LM-SEMANTIC-EAR-MOUTH-artifact-60fb2eae0f57"
         next(
             item for item in packet["artifacts"]
             if item.get("receipt_event_id") == receipt_id
@@ -695,6 +693,7 @@ class ProgramValidationTests(unittest.TestCase):
             "packet": "PACKET",
             "actor": "referee",
             "at": "2026-07-11T10:01:00Z",
+            "commit": "c1",
             "payload": {},
         }
         # It lies about its clock, but its Git introduction is later than the
@@ -726,6 +725,140 @@ class ProgramValidationTests(unittest.TestCase):
             self.assertIs(selected, old_pass)
             error = CTL.historical_evidence_availability_error(future_fatal, transition)
             self.assertIn("is not an ancestor", error or "")
+
+    def test_review_after_transition_introduction_cannot_rewrite_fatal_history(self):
+        spec = {"kind": "referee", "review_kind": ["prereg"]}
+        lawful_fatal = {
+            "id": "review-fatal",
+            "kind": "referee",
+            "packet": "PACKET",
+            "actor": "referee",
+            "at": "2026-07-11T10:00:00Z",
+            "payload": {
+                "role": "referee",
+                "review_kind": "prereg",
+                "verdict": "FATAL",
+            },
+        }
+        future_pass = copy.deepcopy(lawful_fatal)
+        # Even a forged old clock cannot make a post-candidate review available.
+        future_pass.update(id="review-pass", at="2000-01-01T00:00:00Z")
+        future_pass["payload"] = dict(lawful_fatal["payload"], verdict="PASS")
+        transition = {
+            "id": "transition-blocked",
+            "kind": "transition",
+            "packet": "PACKET",
+            "actor": "referee",
+            "at": "2026-07-11T10:01:00Z",
+            "commit": "candidate",
+            "payload": {"from": "proposed", "to": "referee_blocked"},
+        }
+        intros = {
+            "review-fatal": "fatal-intro",
+            "review-pass": "future-intro",
+            "transition-blocked": "transition-intro",
+        }
+        chain = ["fatal-intro", "candidate", "transition-intro", "future-intro"]
+        ancestors = {
+            (left, right)
+            for left_index, left in enumerate(chain)
+            for right in chain[left_index:]
+        }
+        with (
+            mock.patch.object(
+                CTL,
+                "event_intro_commit",
+                side_effect=lambda event: intros[event["id"]],
+            ),
+            mock.patch.object(
+                CTL,
+                "commit_is_ancestor",
+                side_effect=lambda left, right: (left, right) in ancestors,
+            ),
+        ):
+            selected = CTL.matching_transition_evidence(
+                {"fatal": lawful_fatal, "pass": future_pass},
+                "PACKET",
+                "referee",
+                "referee",
+                spec,
+                historical_transition=transition,
+            )
+            self.assertIs(selected, lawful_fatal)
+            error = CTL.historical_evidence_availability_error(
+                future_pass, transition
+            )
+            self.assertIn("transition introduction", error or "")
+
+    def test_review_introduced_between_candidate_and_transition_is_available(self):
+        spec = {"kind": "referee", "review_kind": ["software"]}
+        review = {
+            "id": "review-between",
+            "kind": "referee",
+            "packet": "OPS-DOMAIN-ROLE-SCOPE",
+            "actor": "fresh-domain-scope-referee",
+            "at": "2026-07-17T20:00:00Z",
+            "payload": {
+                "role": "referee",
+                "review_kind": "software",
+                "verdict": "PASS",
+            },
+        }
+        future_ordered = copy.deepcopy(review)
+        future_ordered.update(id="review-orders-after", at="2026-07-17T20:02:00Z")
+        transition = {
+            "id": "transition-after-review",
+            "kind": "transition",
+            "packet": "OPS-DOMAIN-ROLE-SCOPE",
+            "actor": "fresh-domain-scope-referee",
+            "at": "2026-07-17T20:01:00Z",
+            "commit": "062dae64",
+            "payload": {"from": "proposed", "to": "referee_blocked"},
+        }
+        intros = {
+            "review-between": "42f0f1c7",
+            "review-orders-after": "42f0f1c7",
+            "transition-after-review": "5a8d1a24",
+        }
+        ancestors = {
+            ("062dae64", "062dae64"),
+            ("42f0f1c7", "42f0f1c7"),
+            ("5a8d1a24", "5a8d1a24"),
+            ("062dae64", "42f0f1c7"),
+            ("062dae64", "5a8d1a24"),
+            ("42f0f1c7", "5a8d1a24"),
+        }
+        with (
+            mock.patch.object(
+                CTL,
+                "event_intro_commit",
+                side_effect=lambda event: intros[event["id"]],
+            ),
+            mock.patch.object(
+                CTL,
+                "commit_is_ancestor",
+                side_effect=lambda left, right: (left, right) in ancestors,
+            ),
+        ):
+            self.assertFalse(CTL.commit_is_ancestor("42f0f1c7", "062dae64"))
+            selected = CTL.matching_transition_evidence(
+                {"accepted": review, "future": future_ordered},
+                "OPS-DOMAIN-ROLE-SCOPE",
+                "fresh-domain-scope-referee",
+                "referee",
+                spec,
+                historical_transition=transition,
+            )
+            self.assertIs(selected, review)
+            self.assertIsNone(
+                CTL.historical_evidence_availability_error(review, transition)
+            )
+            self.assertIn(
+                "orders after transition",
+                CTL.historical_evidence_availability_error(
+                    future_ordered, transition
+                ) or "",
+            )
 
     def test_future_review_cannot_justify_an_earlier_transition(self):
         base_errors, _, context = CTL.validate_program(strict=True)
@@ -772,6 +905,7 @@ class ProgramValidationTests(unittest.TestCase):
         later_transition = {
             "id": "transition-later",
             "at": "2026-07-11T12:00:00Z",
+            "commit": "c2",
         }
         intros = {"review-pass": "c1", "review-fatal": "c2", "transition-later": "c3"}
         ancestors = {
@@ -839,6 +973,7 @@ class ProgramValidationTests(unittest.TestCase):
         pass_branch_transition = {
             "id": "pass-branch-transition",
             "at": "2099-01-01T00:01:00Z",
+            "commit": "pass-commit",
         }
         intros = {
             "concurrent-pass": "pass-commit",
