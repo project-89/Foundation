@@ -299,6 +299,72 @@
       "status": "present"
     },
     {
+      "bytes": 21252,
+      "commit": "376f362335042b214c66bb69b2148ce502d31539",
+      "gate_role": "freeze_candidate",
+      "kind": "phase-separated-manifest-schema-v2.3-design",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_3_2026-07-18.json",
+      "receipt_event_id": "20260718T161909Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-80b35fdcab85",
+      "repo": "foundation",
+      "sha256": "6a3a21af3ac832a8f15e1ecea6a3321a7470460b2cbb41ece0ee0a47c31813ce",
+      "status": "present"
+    },
+    {
+      "bytes": 29335,
+      "commit": "376f362335042b214c66bb69b2148ce502d31539",
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-catalog-v2.3-design",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_3_2026-07-18.json",
+      "receipt_event_id": "20260718T162334Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d59a6a773dde",
+      "repo": "foundation",
+      "sha256": "375d0131f1ad86c7fca3641e12df0035a1dc673a2ed87407e1528e8cb0236514",
+      "status": "present"
+    },
+    {
+      "bytes": 21459,
+      "commit": "376f362335042b214c66bb69b2148ce502d31539",
+      "gate_role": "freeze_candidate",
+      "kind": "negative-contract-v2.3-design",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_3_2026-07-18.json",
+      "receipt_event_id": "20260718T163120Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-7ae773f2b860",
+      "repo": "foundation",
+      "sha256": "aae9e9ed7d6725d58798d0039d62f5be1d658f3e7a4003b239c826b6bc2fd90c",
+      "status": "present"
+    },
+    {
+      "bytes": 15090,
+      "commit": "376f362335042b214c66bb69b2148ce502d31539",
+      "gate_role": "freeze_candidate",
+      "kind": "orchestrator-contract-v2.3-design",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_ORCHESTRATOR_CONTRACT_V2_3_2026-07-18.json",
+      "receipt_event_id": "20260718T163425Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-e968f323aa3f",
+      "repo": "foundation",
+      "sha256": "e9a9cfe7074251a5efa43ae9f565221cdd08d8d7482f65061c44bc8ee68de319",
+      "status": "present"
+    },
+    {
+      "bytes": 18609,
+      "commit": "376f362335042b214c66bb69b2148ce502d31539",
+      "gate_role": "freeze_candidate",
+      "kind": "design-regression-v2.3",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REGRESSIONS_V2_3_2026-07-18.py",
+      "receipt_event_id": "20260718T163609Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-40e202910483",
+      "repo": "foundation",
+      "sha256": "8fa78c9664e0ae714ae228060013f9aea3a9c3585fe9ca8fa26b90b7dd48bceb",
+      "status": "present"
+    },
+    {
+      "bytes": 16455,
+      "commit": "376f362335042b214c66bb69b2148ce502d31539",
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration-v2.3-design",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_3_2026-07-18.md",
+      "receipt_event_id": "20260718T163812Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-49b42d1c4beb",
+      "repo": "foundation",
+      "sha256": "5ff73136e8fdf6047ce296e1387f3ec3ceb061d539f9b360b855f28d87f4b58a",
+      "status": "present"
+    },
+    {
       "gate_role": "built_candidate",
       "kind": "conformance-rig",
       "path": "experiments/phy-topology-instrument-contract/rig.py",
