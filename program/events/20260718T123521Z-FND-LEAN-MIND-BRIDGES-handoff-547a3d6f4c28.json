@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-runtime-built-referee",
+  "at": "2026-07-18T12:35:21.452151Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "7c0b46e10ed359e42ed42ae9dde2fb2d5516d2d5",
+  "content_sha256": "547a3d6f4c281ae8860cf5a8caa022a02d0fcccd5f37d1703335a5efaeea4c94",
+  "id": "20260718T123521Z-FND-LEAN-MIND-BRIDGES-handoff-547a3d6f4c28",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh author must create a new versioned amendment with binary32 visible-rail enforcement, early-exit mask clearing, bounded-counter semantics, deterministic seeded full-suite evidence with immutable raw logs, new hashes/receipts, and fresh reviews; no repair or execution under this session."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260718T122938Z-fresh-runtime-built-referee-63dec65e",
+    "status": "complete",
+    "summary": "Independent static software review recorded FATAL for the exact runtime pair-adapter candidate. Report commit 97f3aad355cabb9194bd9eb14e87016ec83d4f03; referee event commit 7c0b46e10ed359e42ed42ae9dde2fb2d5516d2d5. Production runtime remained untouched and uncommitted.",
+    "validation": [
+      "./foundationctl check --strict: PASS (26 claims, 9 packets, 184 events, 18 organs, 198 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}
