@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T12:02:36.581919Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "a1187c9c3ac02e1e27793c8077fbcf1b6b84f828",
+  "content_sha256": "05862d0f260aab24df939245c3c22f9c98152adc54fade4853410eec05d9348f",
+  "id": "20260718T120236Z-OPS-CONTROL-PLANE-handoff-05862d0f260a",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct fresh current-HEAD software referee must review the exact manifest-receipt descendant; no promotion, transition, merge, or integration is authorized."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T115353Z-codex-sol-531d9a29",
+    "status": "complete",
+    "summary": "Completed the OPS-CONTROL-PLANE successor manifest/receipt builder sequence without code drift. Initial manifest introduction M a08e5c166ec814b85de7819c363e1f4dd9aee3ab was committed before a late request for advisory branch/clean/per-file-note and separately named boundary objects arrived. Governance accepted M unchanged because those fields are not schema requirements and M binds the required identities and authority exclusions in substance; no M2 was created, preserving the truthful receipt. Receipt registration R is a1187c9c3ac02e1e27793c8077fbcf1b6b84f828. Tested code remains d3b85b901f3b078758bb408a0bf816104477eb32 with full-CI SHA-256 1f3d79cd0a5bd58bcdc6d93de9ad59efa095f64013bb17c817a5758328caa0d7. No code, tests, policy, referee, transition, integration, WIRE, semantic, physics, or science content changed.",
+    "validation": [
+      "Manifest M a08e5c166ec814b85de7819c363e1f4dd9aee3ab: 5803 bytes, SHA-256 4c40304f2bc24ac174f991c1154b4949c16fd850873681f51f2371b420d6f430. Artifact receipt 20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1 has content SHA-256 b7bcc8f245b12e5480be5af025d78588254418b37095840e6d55b69810f08b34 and truthfully binds M. The precommit strict check was expected RED because artifact_status_replay_errors derives initial_records only from committed HEAD and has no prospective-revision interface; this was a bootstrap property, not an identity failure. After exact event+packet commit R a1187c9c3ac02e1e27793c8077fbcf1b6b84f828, strict PASS reported 29 claims / 11 packets / 192 events / 18 organs / 189 Lean nodes, with exactly one present OPS built_candidate and a clean tree."
+    ]
+  },
+  "schema_version": 1
+}
