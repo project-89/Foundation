@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-18T18:28:10.314389Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "8f745c1325a61ef7f0051a9f1da56200618ec078",
+  "content_sha256": "532a1051698318655d95ff15c34efe68e81b0cdd884895f3962693514df6f2a0",
+  "id": "20260718T182810Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-532a10516983",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": "20260718T182716Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-b8eab9627fa9",
+    "from": "proposed",
+    "reason": "Fresh v1.0 prereg FATAL: the lifecycle descendant already both-touches both imported generated views, while the frozen build contract unconditionally stops on any both-touched path and binds no actual incorporation parents/tree.",
+    "role": "referee",
+    "session": "20260718T181805Z-fresh-program-custody-prereg-referee-2bdb32e7",
+    "to": "referee_blocked"
+  },
+  "schema_version": 1
+}

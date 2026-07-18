@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-18T18:27:16.286790Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "8f745c1325a61ef7f0051a9f1da56200618ec078",
+  "content_sha256": "b8eab9627fa9abc99e56a84466a3028b6f2ce4a22ebfede034e70a6d7791ed90",
+  "id": "20260718T182716Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-b8eab9627fa9",
+  "kind": "referee",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T180219Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e44e0dc3fc10"
+    ],
+    "independence": "Fresh assigned prereg referee; independently read policy/schema/packet/manifest/events and recomputed Git anchors, cohorts, overlap, roles, receipt ancestry, bootstrap scars, and OPS review state. No prior verdict was inherited.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_0_2026-07-18.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "8f745c1325a61ef7f0051a9f1da56200618ec078",
+    "role": "referee",
+    "session": "20260718T181805Z-fresh-program-custody-prereg-referee-2bdb32e7",
+    "sha256": "023b893e3e71e3789888ce8fd1192b358181f2be78a04487c17d2d6eb71efbb3",
+    "summary": "FATAL: v1.0 exact anchor facts pass, but the live lifecycle descendant already both-touches the two imported generated views while the frozen build law makes every both-touched path STOP; actual incorporation parents/tree and the narrow regenerate-only exception are unbound.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}

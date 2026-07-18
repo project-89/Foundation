@@ -39,41 +39,48 @@
       "initial": true,
       "reason": "Create a dedicated operations authority for exact ancestry custody of the reviewed OPS/fluid lineage; no merge, execution, claim promotion, or science is authorized.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-program-custody-prereg-referee",
+      "at": "2026-07-18T18:28:10.314389Z",
+      "event_id": "20260718T182810Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-532a10516983",
+      "reason": "Fresh v1.0 prereg FATAL: the lifecycle descendant already both-touches both imported generated views, while the frozen build contract unconditionally stops on any both-touched path and binds no actual incorporation parents/tree.",
+      "stage": "referee_blocked"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
   "integration_custody": {
     "anchor": {
-      "program_base_commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
-      "program_base_tree": "4fe337a155bdddaed628b86541c9494dd92797e1",
-      "reviewed_ops_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c",
-      "reviewed_ops_tree": "965e18722a7f34775338b94733dbd43d6533a706",
-      "merge_base": "b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431",
-      "program_only_commits": 48,
-      "ops_only_commits": 75,
+      "both_touched_path_count": 0,
+      "conflict_count": 0,
       "exact_no_ff_parents": [
         "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
         "63d4439e498f02004c3ea89db241d9f03db78f4c"
       ],
+      "merge_base": "b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431",
+      "ops_only_commits": 75,
+      "program_base_commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+      "program_base_tree": "4fe337a155bdddaed628b86541c9494dd92797e1",
+      "program_only_commits": 48,
       "prospective_merge_tree": "045d48f4f0c57c43c3e9b1cfae155a0f6a724b7d",
-      "conflict_count": 0,
-      "both_touched_path_count": 0
+      "reviewed_ops_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c",
+      "reviewed_ops_tree": "965e18722a7f34775338b94733dbd43d6533a706"
     },
     "bootstrap_governance_scars": {
       "aborted_bootstrap_handoff": {
-        "event_id": "20260718T174502Z-OPS-CONTROL-PLANE-handoff-2950763f74ad",
         "content_sha256": "2950763f74ad025beb75b4caaf54d9178c5920d1d5b303f8a1717e384c82b5a9",
+        "event_id": "20260718T174502Z-OPS-CONTROL-PLANE-handoff-2950763f74ad",
         "introduction_commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f"
       },
-      "authorized_packet_created_decision": {
-        "event_id": "20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70",
-        "content_sha256": "3008d5981d7037e47b546bbb644c3da7dd0cd302abd9645a34b46114a752a15f",
-        "introduction_commit": "337b0cf07fc43ed845d935e9244f8ed7ac280191"
-      },
       "authorized_bootstrap_handoff": {
-        "event_id": "20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3",
         "content_sha256": "66782d1dc3d3a45f7a5560a6ba7ffee06f7ffacd137d9c262122fe0966764834",
+        "event_id": "20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3",
         "introduction_commit": "52fbcd8288608ad4691a25c1e4ea2aeccf62527f"
+      },
+      "authorized_packet_created_decision": {
+        "content_sha256": "3008d5981d7037e47b546bbb644c3da7dd0cd302abd9645a34b46114a752a15f",
+        "event_id": "20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70",
+        "introduction_commit": "337b0cf07fc43ed845d935e9244f8ed7ac280191"
       },
       "rule": "The program/events prefix was authorized for exactly one bootstrap session and exactly the packet-created decision plus its OPS closure handoff. It is a governance scar, not general event authority."
     },
@@ -84,8 +91,8 @@
         4
       ],
       "path": "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
-      "sha256": "36b724a1c8c4f4886e181c1b67bc3e6c24f9600dd4da4acea71c5ed195fc62a0",
-      "rule": "Preserve the imported blob byte-for-byte. The two trailing-space lines are an audit scar, not formatting authority."
+      "rule": "Preserve the imported blob byte-for-byte. The two trailing-space lines are an audit scar, not formatting authority.",
+      "sha256": "36b724a1c8c4f4886e181c1b67bc3e6c24f9600dd4da4acea71c5ed195fc62a0"
     },
     "imported_path_count": 76,
     "imported_path_list_sha256": "bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc",
@@ -172,7 +179,7 @@
     "write_scope_list_sha256": "b7dc3e23d006ff277786d5c626ebe31f9fbba1a379a6889a16ec316596b41ef0"
   },
   "lane": "operations",
-  "next_action": "Stop at proposed after the single freeze-candidate receipt and author handoff. Commission a genuinely fresh prereg referee; do not merge, transition, build, run CI, execute, promote a claim, or begin WIRE, semantic hostile-rig, N2, runtime, physics, or science work.",
+  "next_action": "A distinct author must create v1.1, preserving the anchor object while binding actual incorporation parents/tree and an explicit exception only for deterministic regeneration of the two generated views; all other overlap/conflict remains STOP. Fresh review is required before any merge.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -194,7 +201,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "proposed",
+  "stage": "referee_blocked",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",
