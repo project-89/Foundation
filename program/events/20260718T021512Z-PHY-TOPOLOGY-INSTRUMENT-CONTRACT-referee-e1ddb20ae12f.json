@@ -1,0 +1,32 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T02:15:12.057069Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "38ff3eee1fb9f87bde71f1b7242f67017bdf2587",
+  "content_sha256": "e1ddb20ae12f325462a1a49c1d8d3f7c165ab53c4b4316b9770cce437c36fb19",
+  "id": "20260718T021512Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-e1ddb20ae12f",
+  "kind": "referee",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T014800Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d3d7d9f0b6bd",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-1718c1de6259",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-23e69bfc6720",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-65e9c442b068",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-5ee95f2870ed",
+      "20260718T015255Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-ef8190ef6589",
+      "20260718T015255Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-0c65a688546c"
+    ],
+    "independence": "Fresh-context procedural separation from codex-phy-topology-author; source custody, Lean scope, fixture semantics, numeric policy, both-way tokens, actor separation, and execution prohibition were rechecked from exact bytes.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REFEREE_2026-07-18.md",
+    "review_kind": "design",
+    "reviewed_commit": "38ff3eee1fb9f87bde71f1b7242f67017bdf2587",
+    "role": "referee",
+    "session": "20260718T021059Z-codex-phy-topology-referee-6d294fd2",
+    "sha256": "1de0a4cdb360534fdcf3a34da8ff554864242e6ed247e79598641b678a993b1b",
+    "summary": "FATAL: the combined outcome makes VALID unreachable because the frozen current null is already nonzero, and the fixture schema cannot content-address the oriented complexes, maps, orientations, subdivisions, or independent degree certificates required by its own successor gate.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
