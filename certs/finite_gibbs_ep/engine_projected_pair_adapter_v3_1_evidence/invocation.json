@@ -1,0 +1,38 @@
+{
+  "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-1-EVIDENCE-INVOCATION-V1",
+  "working_directory": "/Users/parzival/.codex/worktrees/7804/foundation",
+  "source_git_repository": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+  "runtime_base_commit": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+  "runtime_base_tree": "dbb0c371259e40b00e7e48ab98c400bc6f7f0294",
+  "foundation_descendant_base_commit": "1c410314ef8a16bb26490b6891b550433cb76fc3",
+  "foundation_descendant_base_tree": "7ead0d5e5af3f6b2e263c3ba313a58c9aedc5bf0",
+  "v3_blocked_handoff_event": "20260718T160229Z-FND-LEAN-MIND-BRIDGES-handoff-6a5d5893b3a0",
+  "required_argument_count": 2,
+  "argument_order": [
+    "SOURCE_GIT_REPOSITORY",
+    "OUTPUT_DIRECTORY"
+  ],
+  "output_directory_strategy": "exact-absolute-initially-absent-temporary-directory",
+  "output_directory": "/tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314",
+  "runner_command": "cd /Users/parzival/.codex/worktrees/7804/foundation && bash certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_1_evidence/candidate_bound_evidence_runner_v3_1.sh /Users/parzival/workspace/oneirocom/project89/wayfaring /tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314",
+  "replay_command": "cd /Users/parzival/.codex/worktrees/7804/foundation && bash certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_1_evidence/candidate_bound_evidence_runner_v3_1.sh /Users/parzival/workspace/oneirocom/project89/wayfaring /tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314 && python3 certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_1_evidence/engine_projected_pair_adapter_v3_1_evidence_cert.py --cohort /tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314",
+  "authorized_heavy_run_count": 1,
+  "expected_layout": [
+    "raw",
+    "runs",
+    "final/inventory"
+  ],
+  "expected_full_library_named_tests": 438,
+  "expected_inventory_sha256": "f5a60ec4a5c0f2f9aa61a994f9b1f3566534bb22609ec24f66997febbfbfd621",
+  "list_footer_required": false,
+  "credit_exclusions": [
+    "production integration",
+    "packet transition",
+    "BODY rung",
+    "LEARNING rung",
+    "settle or gradient science",
+    "continual learning",
+    "language",
+    "living mind"
+  ]
+}
