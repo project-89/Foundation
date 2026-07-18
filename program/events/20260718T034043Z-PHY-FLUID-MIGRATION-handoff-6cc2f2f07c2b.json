@@ -1,0 +1,26 @@
+{
+  "actor": "codex-fluid-builder",
+  "at": "2026-07-18T03:40:43.369084Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "9fa817360b7272d60128ec49ced928795818d49d",
+  "content_sha256": "6cc2f2f07c2bb58e9e3e425e1bbaccd9a93b9d38b89935b77df04e12dd2b7643",
+  "id": "20260718T034043Z-PHY-FLUID-MIGRATION-handoff-6cc2f2f07c2b",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start fresh-fluid-referee for exact candidate review. Do not add event-conditioned absorption, PDE claims, numerical evidence, or NS regularity content in this packet."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T033855Z-codex-fluid-builder-249c8f6f",
+    "status": "complete",
+    "summary": "Recorded codex-ns-domain red-team PASS for candidate 117d63c7a76ec48582c926d7027284e9fadbbd3f at finite-algebra scope. Transcript docs/FLUID_DYNAMICS_NS_RED_TEAM_VERDICT_2026-07-18.md committed at 7642e07 and artifact receipt 20260718T034025Z-PHY-FLUID-MIGRATION-artifact-0d1ff646f79c committed at 9fa8173.",
+    "validation": [
+      "./foundationctl check --strict PASS before transcript: 28 claims, 11 packets, 179 events, 18 organs, 189 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
