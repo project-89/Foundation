@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T00:32:26.592739Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "05cf5646e78100b498363c7f002bc746840456f2",
+  "content_sha256": "e5c5218471d9abf67626c802cc61fdc0032b5715647fe8e89260de83f380076d",
+  "id": "20260718T003226Z-FND-LEAN-MIND-BRIDGES-handoff-e5c5218471d9",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a separate LM-WIRE-CONTENT-ADDRESS empirical packet with fresh role-separated preregistration. Parent commit 16f46958 remains scout evidence and supplies no verdict seeds."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T003205Z-codex-sol-42d148c0",
+    "status": "complete",
+    "summary": "Closed the final PASS-WITH-PUNCHES integration defect by regenerating only the two previously leased program views after their owner released them. Content-addressed wire formal cohort is now clean, machine-registered and dashboard-current.",
+    "validation": [
+      "PASS: foundationctl render --check; foundationctl check --strict (26 claims, 10 packets, 52 pre-handoff events, 18 organs, 181 Lean nodes); git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
