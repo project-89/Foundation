@@ -1,0 +1,19 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T22:17:55.724886Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "120810cfb90f9f7e784ed71a1eac2aaa8faf572a",
+  "content_sha256": "33800d9aa8c4444807d7cfcfc5c2e6076c35bf03d8ed621692f849fc9ae69f51",
+  "id": "20260718T221755Z-OPS-DOMAIN-ROLE-SCOPE-transition-33800d9aa8c4",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "built_referee_blocked",
+    "reason": "Versioned v1.1 execution-contract repair addressing all four v1.0 built-referee FATALs without modifying v1.0 evidence, implementation, policy, schema, tests, claims, or science.",
+    "role": "builder",
+    "session": "20260718T221725Z-codex-role-scope-builder-c12cb7f7",
+    "to": "building"
+  },
+  "schema_version": 1
+}

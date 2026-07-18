@@ -125,11 +125,18 @@
       "event_id": "20260718T220646Z-OPS-DOMAIN-ROLE-SCOPE-transition-2c0e65877e77",
       "reason": "Fresh software review found four execution-contract FATALs: ambiguous exact-source topology, noncanonical log/verdict serialization, no frozen policy-sufficient verdict receipt transaction, and incomplete STOP/FAIL lifecycle mapping.",
       "stage": "built_referee_blocked"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-18T22:17:55.724886Z",
+      "event_id": "20260718T221755Z-OPS-DOMAIN-ROLE-SCOPE-transition-33800d9aa8c4",
+      "reason": "Versioned v1.1 execution-contract repair addressing all four v1.0 built-referee FATALs without modifying v1.0 evidence, implementation, policy, schema, tests, claims, or science.",
+      "stage": "building"
     }
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "Author a new versioned execution-contract amendment and wholly new artifact/receipt cohort freezing exact source materialization, canonical evidence grammars, verdict receipt registration, and exhaustive STOP/FAIL/PASS lifecycle outcomes; obtain fresh built review before any execution.",
+  "next_action": "Add only the eight exact v1.1 contract, runner, future evidence, review, incident, and adjudication paths to packet write_scope; close Phase A before authoring artifacts.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
@@ -143,7 +150,7 @@
     "orchestrator": "michael",
     "referee": "fresh-role-scope-referee"
   },
-  "stage": "built_referee_blocked",
+  "stage": "building",
   "success_criteria": [
     "domain_architect is a known policy role and has no lifecycle transition authority",
     "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
