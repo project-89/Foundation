@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-18T07:03:39.434260Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "fb7dec7cca96db8ae223bca9fd33b10fcb05de90",
+  "content_sha256": "8cc6a547302087b46afc7d5971cd8e4953155668bf43995be8e2f6306b3be514",
+  "id": "20260718T070339Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-8cc6a5473020",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct codex-phy-topology-referee session may freeze only the exact PASS-backed proposal."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T070037Z-codex-phy-topology-author-6aa4017e",
+    "status": "complete",
+    "summary": "Recorded the exact immutable v2.2 design cohort and existing independent design PASS as the proposed topology-instrument contract; preserved both prior FATAL generations and execution_authorized=false.",
+    "validation": [
+      "./foundationctl check --strict => PROGRAM CHECK PASS: 36 claims, 12 packets, 261 events, 18 organs, 188 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
