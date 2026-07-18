@@ -292,6 +292,13 @@
       "event_id": "20260718T073535Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-transition-82ece18504b9",
       "reason": "Freeze exactly the six receipt-bound v2.2 design artifacts under PASS event 20260718T073322Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-9317032612cd and supersede only causally older freeze cohorts; preserve all failed artifacts and FATAL reports.",
       "stage": "frozen"
+    },
+    {
+      "actor": "codex-phy-topology-builder",
+      "at": "2026-07-18T07:44:33.954406Z",
+      "event_id": "20260718T074433Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-transition-e5ea3f12fc84",
+      "reason": "Begin the program-lead-authorized execution-forbidden topology instrument candidate against the exact frozen v2.2 cohort; compilation, static/unit checks, fixture inputs, and M01-M12 mutation-byte materialization only.",
+      "stage": "building"
     }
   ],
   "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
@@ -303,7 +310,7 @@
     "ledger_receipt_event_id": "20260718T010812Z-PHY-LEAN-FIRST-MIGRATION-artifact-e573a464afb2",
     "ledger_sha256": "5c39a691b1b64e173db7a05fac64d18601459df9f092a81cf6c5911553975420"
   },
-  "next_action": "A distinct builder session may build an execution-forbidden content-addressed candidate and materialize fixture plus M01-M12 mutation bytes. Estimator, mutation, verdict, simulation, Lake, and full-CI execution remain forbidden.",
+  "next_action": "Build and commit a content-addressed candidate, compile without executing the estimator, materialize frozen fixture and mutation bytes without scientific evaluation, then stop for a newly authorized independent built-rig referee.",
   "objective": "Specify and referee the smallest exact finite contract for the current and any replacement topology instrument before any particle, force, atomic, nuclear or large-scale computation is admissible.",
   "prerequisites": [
     {
@@ -326,7 +333,7 @@
     "referee": "codex-phy-topology-referee",
     "scout": "codex-phy-topology-scout"
   },
-  "stage": "frozen",
+  "stage": "building",
   "success_criteria": [
     "Exact parent source bytes for bare, dressed and per-site functions plus transitive definitions are imported with commit/blob/worktree hashes and dirty state",
     "Lean states and proves what the current finite formula computes on identity and globally rotated identity fixtures without calling it physical topology",
