@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T00:33:10.823971Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "3f6e1cf0513343203f471510ab8a982fce423886",
+  "content_sha256": "5ff8a880f6470d46417feb983f5187128a9ef74b06e92f44b1b7ed2f22b68bb5",
+  "id": "20260718T003310Z-FND-LEAN-MIND-BRIDGES-handoff-5ff8a880f647",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Render views including this handoff, commit event and views atomically, then open LM-WIRE-CONTENT-ADDRESS as a separate empirical packet."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T003304Z-codex-sol-40c7c502",
+    "status": "complete",
+    "summary": "Final event-count reconciliation session: no scientific or source files changed; this handoff is created before the generated views so their committed counts include every durable event.",
+    "validation": [
+      "Prior passes: full Foundation build, 181-node registry, strict program check, fresh hostile scientific review. This session changes generated views only."
+    ]
+  },
+  "schema_version": 1
+}
