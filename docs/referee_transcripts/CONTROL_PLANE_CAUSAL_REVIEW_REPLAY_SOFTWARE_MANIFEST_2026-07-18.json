@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "packet": "OPS-CONTROL-PLANE",
+  "kind": "control-plane-causal-review-replay-software-manifest",
+  "gate_role": "built_candidate",
+  "tested_code_candidate": {
+    "commit": "d3b85b901f3b078758bb408a0bf816104477eb32",
+    "tree": "b289a517dfb44544b32e649fb7f0a184525c20c2",
+    "sole_parent": "78fea787f92df6be1cb700cd6c1fcf42a4d11c91",
+    "binary_diff_sha256": "46b6138d7d57b57b69067d2ea6789d4a7d14aa3b22d7ed7cc6a2a25a653b415b",
+    "changed_path_count": 3,
+    "insertions": 316,
+    "deletions": 101,
+    "changed_paths": [
+      "foundationctl",
+      "tests/test_foundationctl.py",
+      "tests/test_foundationctl_integration.py"
+    ]
+  },
+  "files": [
+    {
+      "path": "foundationctl",
+      "blob": "ce12e25eee2b0aa51aea79e5e2635629f244ee98",
+      "bytes": 259385,
+      "sha256": "1a0dfec2339e1f04136240b947c75047d58911c39e5c3101c298ef4b11d6a487"
+    },
+    {
+      "path": "tests/test_foundationctl.py",
+      "blob": "bcc407e3195a9ed00c1081e24f458d7132abdc8e",
+      "bytes": 88143,
+      "sha256": "887cbc9dac24f1b8370e226b50543729336149d96764bff26232f897904c72b4"
+    },
+    {
+      "path": "tests/test_foundationctl_integration.py",
+      "blob": "b2cc7dc8c571cdef188674efa669a233d678b610",
+      "bytes": 73605,
+      "sha256": "1de10c56cb2f5ff4618846578f80bf351b0ff57229cdfb972c670b6fa225c24c"
+    }
+  ],
+  "custody_handoff": {
+    "commit": "9706dea7949d0c8e501379020cd6c37855ed5f92",
+    "tree": "f9663d42f7d3ae858827c0ee101b64ec152e46db",
+    "event_id": "20260718T114218Z-OPS-CONTROL-PLANE-handoff-a13959828f40",
+    "event_path": "program/events/20260718T114218Z-OPS-CONTROL-PLANE-handoff-a13959828f40.json",
+    "event_content_sha256": "a13959828f40bace219f0dded30a612533c97579e4a5a65b40daf315ffa23e75",
+    "status": "complete",
+    "metadata_only_after_tested_candidate": true,
+    "notes": "The custody commit introduces only the completed builder handoff event and two atomically regenerated program views. It does not alter the tested code candidate."
+  },
+  "receipts": [
+    {
+      "name": "predecessor_full_ci_red",
+      "path": "/tmp/foundation-78fea787-ci.log",
+      "bytes": 10351,
+      "mode": "0644",
+      "sha256": "366f692cdb4f5879e1c766d5354cc71dd2251ce7d22a52fc0cba27a0fbf98845",
+      "result": "RED",
+      "tests": 48,
+      "failures": 5,
+      "errors": 1,
+      "notes": "Preserved predecessor failure boundary; this receipt is evidence and not a PASS."
+    },
+    {
+      "name": "accepted_focused_red",
+      "path": "/tmp/20260718T063508Z-codex-sol-OPS-CONTROL-PLANE-focused-rerun-01.log",
+      "bytes": 4535,
+      "mode": "0644",
+      "sha256": "c4eaf3b3fcef54e6ac9794b71186088082bd379c52ec322e8b5c037c5173e1f0",
+      "result": "RED",
+      "tests_green": 12,
+      "tests_total": 13,
+      "sole_failure": "The test-only v1.5 report path was outside the packet write scope.",
+      "strict_result": "PASS",
+      "notes": "Preserved focused failure boundary; this receipt is evidence and not a PASS. The writable log is authenticated only by its recorded digest."
+    },
+    {
+      "name": "targeted_green",
+      "path": "/tmp/20260718T063508Z-codex-sol-OPS-CONTROL-PLANE-atomic-rerun-02.log",
+      "bytes": 670,
+      "mode": "0644",
+      "sha256": "18f60942639421346dba91e2c0009d6f80d822f221e1553161ece66d81a4c0d9",
+      "result": "PASS",
+      "tests": 1,
+      "strict_result": "PASS",
+      "notes": "The writable log is authenticated only by its recorded digest."
+    },
+    {
+      "name": "exact_candidate_full_ci",
+      "path": "/tmp/foundation-full-ci-d3b85b901f3b078758bb408a0bf816104477eb32-20260718T101403Z.log",
+      "bytes": 29668,
+      "mode": "0444",
+      "sha256": "1f3d79cd0a5bd58bcdc6d93de9ad59efa095f64013bb17c817a5758328caa0d7",
+      "result": "PASS",
+      "ci_exit": 0,
+      "control_plane_tests": 50,
+      "strict_counts": {
+        "claims": 29,
+        "packets": 11,
+        "events": 190,
+        "organs": 18,
+        "lean_nodes": 189
+      },
+      "all_gates_pass": true,
+      "environment_note": "The outer preflight PATH did not resolve lake. ci/check.sh established its own Elan/Lake environment and Gate 0 passed."
+    }
+  ],
+  "independent_read_only_audit": {
+    "task": "019f74fe-52fc-7dd3-acf0-ed852d52f739",
+    "auditor": "Galileo",
+    "verdict": "PASS",
+    "findings": [],
+    "official_foundation_referee": false,
+    "mutations_performed": false,
+    "notes": "Independent read-only static audit only. It is not an official Foundation referee report or event and grants no lifecycle authority."
+  },
+  "preserved_negative_and_boundary_statements": [
+    "The accepted focused red receipt remains RED evidence and must not be represented as a PASS.",
+    "The focused receipts are writable mode 0644 and are authenticated only by their exact SHA-256 digests.",
+    "The outer preflight PATH lacked lake; ci/check.sh established its own Elan/Lake environment and Gate 0 passed.",
+    "Existing certificate findings retain their original scopes and are not enlarged by this manifest.",
+    "Repository-local Git objects, locks, hashes, and cooperative coordination are not malicious-user authentication, an operating-system sandbox, adversarial-filesystem defense, or network wakeup.",
+    "This manifest supplies no Navier-Stokes, CLR, WIRE, semantic, Lean theorem, physics, empirical, rung, promotion, transition, merge, or integration authority."
+  ],
+  "review_boundary": {
+    "required_next_actor": "distinct fresh current-HEAD software referee",
+    "required_review_kind": "software",
+    "promotion_authorized": false,
+    "tests_or_ci_rerun_required_for_manifest_introduction": false,
+    "notes": "The official referee must review the current manifest-receipt HEAD. Galileo's earlier read-only PASS is supporting custody evidence only."
+  }
+}
