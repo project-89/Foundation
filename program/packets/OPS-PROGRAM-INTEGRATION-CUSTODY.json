@@ -2,10 +2,14 @@
   "$schema": "../schema/packet.schema.json",
   "artifacts": [
     {
+      "bytes": 18751,
+      "commit": "180f79629e9c9241a748e1a41cd722e1eb87c354",
       "gate_role": "freeze_candidate",
       "kind": "program-integration-custody-prereg-manifest",
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
-      "status": "expected"
+      "receipt_event_id": "20260718T180219Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e44e0dc3fc10",
+      "sha256": "743d9e673804d1f1770413b70ef0c61ee9f39ca4be7da460779e1710b170ad82",
+      "status": "present"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
