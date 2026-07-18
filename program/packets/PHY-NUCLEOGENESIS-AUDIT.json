@@ -132,9 +132,25 @@
       "kind": "adversarial-r2-referee",
       "repo": "foundation",
       "path": "docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md",
-      "status": "expected"
+      "status": "present",
+      "sha256": "b8abc3892a3a33512367320efc17affcec00a192c097cbeb7f06b40151caebf3",
+      "bytes": 10419,
+      "commit": "d938727bbc53ff6bae9065020523b789b951afed"
     }
   ],
+  "latest_review": {
+    "verdict": "PASS-WITH-PUNCHES",
+    "artifact_cohort_commit": "2a96ab883765da90a3e52bd663842523bc53be7b",
+    "report_commit": "d938727bbc53ff6bae9065020523b789b951afed",
+    "event_id": "20260718T005246Z-PHY-NUCLEOGENESIS-AUDIT-referee-c5388e5aa253",
+    "event_commit": "b1904b967dd5b31093e1e56ab37d82b551afe25f",
+    "punches": [
+      "The standalone graph checker is not wired into Foundation strict CI.",
+      "Line-anchor strings do not themselves re-hash or parse the moving parent source bytes.",
+      "The planted graph mutations are not exposed as a built-in default checker mode."
+    ],
+    "interpretation": "R1 F1 is repaired as an audit-ledger defect. The Rust topology instrument remains scientifically invalid and no physical claim or simulation is promoted."
+  },
   "history": [
     {
       "stage": "scout",
@@ -145,5 +161,5 @@
       "event_id": "20260717T184306-PHY-NUCLEOGENESIS-AUDIT-decision-997f7549da18"
     }
   ],
-  "next_action": "Fresh actor codex-phy-audit-r2-referee must inspect the immutable R2 graph/checker/addendum receipt cohort, reproduce positive and planted-negative graph checks, and issue a material adversarial verdict before any Lean topology slice or simulation opens. Preserve the R1 fatal review and all old receipts. Do not launch genesis, universe, atomic, force-sector, or other expensive runs."
+  "next_action": "Open a separate Lean-first migration program and only its topology-instrument contract scout. Carry R2 punches into that entry gate: exact source-byte imports, automatic planted-negative regressions, and strict/explicit execution receipts are mandatory. Electron and proton slices remain downstream; atomic, force-sector, nucleogenesis, genesis and universe work remain unopened; weak/electroweak stays explicitly open until implemented."
 }
