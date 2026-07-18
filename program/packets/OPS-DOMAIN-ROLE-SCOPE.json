@@ -39,7 +39,7 @@
       "path": "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
       "receipt_event_id": "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517",
       "sha256": "84e80fa6711f3212aa88c3af50a558de6e5229840ad8a0ca880207cd6b862b93",
-      "status": "present"
+      "status": "verified"
     },
     {
       "kind": "design-referee-report",
@@ -77,11 +77,18 @@
       "event_id": "20260718T000559Z-OPS-DOMAIN-ROLE-SCOPE-transition-66e399684144",
       "reason": "Frozen exact domain role-scope design passed fresh review; builder is starting software punch closure and built-candidate manifest work.",
       "stage": "building"
+    },
+    {
+      "actor": "fresh-role-scope-built-referee",
+      "at": "2026-07-18T00:40:25.705757Z",
+      "event_id": "20260718T004025Z-OPS-DOMAIN-ROLE-SCOPE-transition-e80308e41d64",
+      "reason": "Fresh software referee passed the exact domain role-scope built candidate and bound the built-candidate manifest receipt.",
+      "stage": "ready_to_fire"
     }
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "Close record-import denial, ordinary prefix regression, and legacy role-scope exactness checks; record immutable software manifest for fresh built review.",
+  "next_action": "Integrate the committed codex-ns-domain handoff into PHY-FLUID-MIGRATION, then proceed only with the finite weighted-gradient Lean rung under a fresh fluid referee.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
@@ -95,7 +102,7 @@
     "orchestrator": "michael",
     "referee": "fresh-role-scope-referee"
   },
-  "stage": "building",
+  "stage": "ready_to_fire",
   "success_criteria": [
     "domain_architect is a known policy role and has no lifecycle transition authority",
     "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
