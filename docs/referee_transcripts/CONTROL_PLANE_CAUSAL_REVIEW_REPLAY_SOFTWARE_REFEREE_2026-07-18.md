@@ -1,10 +1,10 @@
 # OPS control-plane causal-review replay — fresh software referee
 
-Date: 2026-07-18  
-Packet: `OPS-CONTROL-PLANE`  
-Referee actor: `fresh-control-plane-referee`  
-Role/session: `built_rig_referee` / `20260718T132159Z-fresh-control-plane-referee-c8251698`  
-Review kind: `software`  
+Date: 2026-07-18
+Packet: `OPS-CONTROL-PLANE`
+Referee actor: `fresh-control-plane-referee`
+Role/session: `built_rig_referee` / `20260718T132159Z-fresh-control-plane-referee-c8251698`
+Review kind: `software`
 Verdict: **PASS**
 
 ## Verdict boundary
