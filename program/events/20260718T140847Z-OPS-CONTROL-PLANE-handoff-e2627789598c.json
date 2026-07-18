@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T14:08:47.155507Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "38c1bfa278b3c3f9b2214d6c523160e59959930d",
+  "content_sha256": "e2627789598cf42219a7f673c9f29a074aa09d3767c317aa0050b249441bf417",
+  "id": "20260718T140847Z-OPS-CONTROL-PLANE-handoff-e2627789598c",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Requery live sessions before action. Runtime v2 may continue only inside its author lease and must earn fresh author/referee plus builder/built-referee review. A future semantic builder requires a separate pure-v1.6 lifecycle and built-rig review. WIRE remains stopped until the reviewed OPS/fluid ancestry is lawfully adjudicated and merged. Do not restart N2."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T133924Z-codex-sol-b1687943",
+    "status": "complete",
+    "summary": "Committed the independently reviewed two-file post-review recovery census at 38c1bfa278b3c3f9b2214d6c523160e59959930d, tree b1c389f61292a844562a243094c5bb2a693ef342. Semantic v1.6 is frozen with ten candidates and eight hostile R3 candidates superseded, with no automatic or active build authority and zero execution/science/rung credit. Runtime v1 and topology are official FATALs; OPS has scoped software PASS but remains building and nonintegrable; WIRE two-file quarantine is preserved; all 54 rungs remain open. No generated-view, packet, source, integration, science, or security-probe mutation occurred.",
+    "validation": [
+      "JSON parse PASS; git diff check PASS; independent final recovery-diff audit PASS with no findings; postcommit foundationctl check --strict PASS at 26 claims, 9 packets, 207 events, 18 organs, 187 Lean nodes. render --check is expected RED only for stale generated/program_status.md and generated/program_graph.json, both outside the lease and untouched. No full CI or science run."
+    ]
+  },
+  "schema_version": 1
+}
