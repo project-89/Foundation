@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "document_id": "CONTROL-PLANE-PROGRAM-INTEGRATION-CUSTODY-PREREG-MANIFEST-V1.2",
+  "version": "1.2.0",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "status": "candidate-unfrozen",
+  "purpose": "Close the three v1.1 adversarial findings with cumulative first-parent lineage custody, exact frozen-to-building transition and stage binding, and a mechanical no-rename/no-copy overlap and conflict protocol while preserving the exact anchor and imported blobs.",
+  "evidence_class": "operations-governance-only",
+  "version_chain": {
+    "v1_0": {
+      "manifest": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
+      "commit": "180f79629e9c9241a748e1a41cd722e1eb87c354",
+      "sha256": "743d9e673804d1f1770413b70ef0c61ee9f39ca4be7da460779e1710b170ad82",
+      "receipt_event_id": "20260718T180219Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e44e0dc3fc10",
+      "disposition": "present and unapproved; v1.0 FATAL is immutable"
+    },
+    "v1_1": {
+      "manifest": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
+      "commit": "51939421f420a8cee5e96979563cee0811128b7e",
+      "tree": "f646a842548883894e4c79f3b8233a01a3c5a064",
+      "bytes": 27781,
+      "sha256": "2f7fe24a71c0d27e21665743b5d35124037ba1be3a4e43843c25d1abb64ec4b7",
+      "receipt_event_id": "20260718T185409Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e9b528b4b6bd",
+      "receipt_content_sha256": "e9b528b4b6bd89dec0bf56e1d26b4e8c620ce1c3a3e08351d02d06ce33ccd03d",
+      "receipt_file_sha256": "d4dbd9f2ac189b349fcfe71f426b700c98eaed9bfbc54b946d617af00fc24e8c",
+      "disposition": "STOP-NO-TRANSITION; present means the artifact exists, not that it passed"
+    },
+    "v1_1_stop_commit": {
+      "commit": "45d1084cc41aa81bcda95aab8a8c9fa920c44d7d",
+      "tree": "89a58ca0298dd5a82c37a6c170a565270fb9e6c9",
+      "handoff_event_id": "20260718T190659Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-73c616114c5f",
+      "handoff_commit": "1dcf1d664303ffb0708bede2562fc9440d8af532",
+      "render_repair_commit": "3482b1b04ab799e655fe55d964b2272fb355db1a",
+      "rule": "Every v1.0 and v1.1 byte, receipt, event, history entry, finding, and handoff is immutable. V1.2 is a new candidate, never an in-place repair."
+    },
+    "rotation_rule": "The v1.0 and v1.1 receipts remain present. The author must not change their statuses. Only a future fresh v1.2 PASS proposed-to-frozen transaction may freeze the exact reviewed v1.2 receipt and supersede both earlier present receipts."
+  },
+  "v1_1_findings_closed": [
+    {
+      "id": "F1-CUMULATIVE-FIRST-PARENT-TAIL",
+      "finding": "An endpoint-only anchor-to-left diff can hide an unauthorized path that was changed and restored before the builder binds the left parent.",
+      "closure": "Bind every exclusive first-parent commit and its ordered parents, reject every side merge or unenumerated commit, compute every parent-to-child changed-path set with rename/copy detection disabled, and authorize against the cumulative union rather than only the endpoint diff."
+    },
+    {
+      "id": "F2-EXACT-BUILDER-TRANSITION",
+      "finding": "V1.1 did not require the exact frozen-to-building transition event and its introduction commit to be in builder-left ancestry or require packet stage building at the binding.",
+      "closure": "Bind and validate the exact transition event, introduction commit, first-parent ancestry, latest packet history entry, assigned actor/session, and stage=building at the builder binding."
+    },
+    {
+      "id": "F3-MECHANICAL-OVERLAP-PROTOCOL",
+      "finding": "V1.1 named expected overlap outcomes without freezing a mechanical path/conflict algorithm, rename/copy policy, locale, parser, or serialization.",
+      "closure": "Freeze merge-base-relative endpoint sets with diff.renames=false and --no-renames, NUL-safe parsing, LC_ALL=C byte sorting, one-LF-per-path digests, a zero-unmerged-index conflict test with merge.renames=false, and adversarial ambiguity controls."
+    }
+  ],
+  "authority_boundary": {
+    "claim_ids": [
+      "OPS-CONTROL-INTEGRITY"
+    ],
+    "prerequisite": {
+      "packet": "OPS-CONTROL-PLANE",
+      "acceptable_stages": [
+        "building",
+        "ready_to_fire"
+      ],
+      "exact_reviewed_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c"
+    },
+    "authorizes_after_fresh_v1_2_prereg_pass_only": [
+      "one exact anchor-custody commit",
+      "one exact no-fast-forward incorporation into the bound linear lifecycle descendant",
+      "deterministic regeneration of exactly two generated views",
+      "one exact clean full ci/check.sh run",
+      "one exact v1.2 build manifest and receipt",
+      "fresh built-rig review"
+    ],
+    "excludes": [
+      "any merge, build, or CI during author or prereg-referee phases",
+      "WIRE recovery",
+      "semantic hostile rig or any Git-ref/crash/filesystem-hostile smoke surface",
+      "N2",
+      "production runtime",
+      "topology or nucleogenesis",
+      "Navier-Stokes, CLR, PDE, physics, or empirical execution",
+      "Lean or theorem promotion",
+      "claim promotion",
+      "Living Mind rung closure"
+    ]
+  },
+  "anchor": {
+    "program_base_commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+    "program_base_tree": "4fe337a155bdddaed628b86541c9494dd92797e1",
+    "reviewed_ops_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c",
+    "reviewed_ops_tree": "965e18722a7f34775338b94733dbd43d6533a706",
+    "merge_base": "b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431",
+    "program_only_commits": 48,
+    "ops_only_commits": 75,
+    "ordered_parents": [
+      "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+      "63d4439e498f02004c3ea89db241d9f03db78f4c"
+    ],
+    "tree": "045d48f4f0c57c43c3e9b1cfae155a0f6a724b7d",
+    "conflict_count": 0,
+    "both_touched_path_count": 0,
+    "imported_path_count": 76,
+    "imported_path_list_sha256": "bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc",
+    "rule": "The builder must bind the created anchor-custody commit identity and prove every field exactly. Stale or alternative OPS ancestry, reordered parents, tree drift, blob drift, merge-base drift, different 48/75 divergence, conflict, overlap, or path drift is STOP."
+  },
+  "imported_cohort": {
+    "serialization": "UTF-8 paths in LC_ALL=C bytewise order, exactly one 0x0a byte after every path including the last",
+    "immutable_right_parent_blobs": {
+      "source_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c",
+      "source_tree": "965e18722a7f34775338b94733dbd43d6533a706",
+      "count": 74,
+      "path_list_sha256": "3e8e7c1dbd866ff698500ce3e5088904e771093536f6a5846de920bc0abc0f5c",
+      "binding_serialization": "path TAB mode TAB type TAB Git-object-id TAB byte-count TAB SHA-256 LF, LC_ALL=C path order",
+      "binding_sha256": "a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316",
+      "normative_path_list": "The exact 74-path array in v1.1 imported_cohort_split.immutable_right_parent_blobs.paths at SHA-256 2f7fe24a71c0d27e21665743b5d35124037ba1be3a4e43843c25d1abb64ec4b7.",
+      "rule": "All 74 anchor-tree blobs equal the exact reviewed OPS blobs. No edit, normalization, rename, copy, hand merge, or substitution is authorized."
+    },
+    "derived_view_exceptions": {
+      "count": 2,
+      "path_list_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+      "paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md"
+      ],
+      "rule": "These are the only imported paths that may be in the second-merge both-touched set. Both parent resolutions must be discarded and both files regenerated solely by foundationctl render from merged raw records before commit."
+    },
+    "union": {
+      "count": 76,
+      "path_list_sha256": "bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc",
+      "intersection_count": 0
+    }
+  },
+  "authoring_baseline_audit": {
+    "commit": "3482b1b04ab799e655fe55d964b2272fb355db1a",
+    "tree": "07409f0778946f57e045271f7c637c37e9de3485",
+    "anchor": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+    "exclusive_first_parent_commit_count": 17,
+    "all_exclusive_commit_count": 17,
+    "first_parent_equals_all_exclusive_set": true,
+    "side_merge_count": 0,
+    "cumulative_changed_path_count": 16,
+    "cumulative_changed_path_list_sha256": "750bcca5e0ab4354042fc4639eb319a4956429656d613eac729bb1a532d15d67",
+    "endpoint_changed_path_count": 16,
+    "endpoint_changed_path_list_sha256": "750bcca5e0ab4354042fc4639eb319a4956429656d613eac729bb1a532d15d67",
+    "modify_restore_only_path_count": 0,
+    "topology_serialization": "commit TAB space-separated-ordered-parents LF, first-parent order",
+    "topology_sha256": "66913b604f77277cc90ba6ab109bb8815064e5b4a91583b62ad185a45d3680e0",
+    "per_commit_path_table_serialization": "commit TAB sole-parent TAB path-count TAB path-list-sha256 LF, first-parent order",
+    "per_commit_path_table_sha256": "47f759f6860acae2461c917b2e96ff56b85eb15f955dbdb7e10c00f4e8dcd1fc",
+    "rule": "This is an authoring census, not a builder substitute. The builder must recompute all values through its later exact left parent."
+  },
+  "f1_cumulative_first_parent_tail_protocol": {
+    "inputs": {
+      "A": "anchor.program_base_commit",
+      "L": "actual builder-time left parent"
+    },
+    "environment": {
+      "locale": "LC_ALL=C",
+      "path_parser": "Read Git -z output as raw byte strings. Reject NUL, LF, invalid UTF-8, absolute paths, dot segments, and duplicate decoded paths before serialization.",
+      "path_serialization": "Sort unique UTF-8 path bytes in unsigned byte order and append exactly one LF byte after every path including the last.",
+      "git_identity": "Record git --version and the exact argv for every command in the build manifest."
+    },
+    "ancestry_checks": [
+      "git merge-base --is-ancestor A L must exit 0",
+      "git rev-list --first-parent --reverse A..L defines ordered list C",
+      "git rev-list --reverse A..L must contain exactly the same commits as C",
+      "for every C[i], git rev-list --parents -n 1 C[i] must return exactly one parent equal to A for i=0 or C[i-1] otherwise",
+      "any second parent, side ancestry, missing commit, duplicate commit, rewritten parent, or order mismatch is STOP"
+    ],
+    "per_commit_path_command": "git -c diff.renames=false diff-tree --no-renames --no-commit-id --name-only -z -r P C",
+    "per_commit_bindings": [
+      "commit ID",
+      "ordered parent list",
+      "commit tree",
+      "raw command argv and exit",
+      "sorted changed-path list, count, and SHA-256"
+    ],
+    "cumulative_union_rule": "Union every per-commit changed-path set across C. Bind the full sorted union, count, and SHA-256. Authority is evaluated against this cumulative union, not the A-to-L endpoint diff. A path changed and later restored remains in the union and remains subject to STOP.",
+    "endpoint_control_command": "git -c diff.renames=false diff --no-renames --name-only -z A L",
+    "endpoint_control_rule": "Bind endpoint list/count/SHA and cumulative-minus-endpoint list/count/SHA. Endpoint equality is diagnostic only and cannot erase cumulative history.",
+    "allowed_cumulative_surface": {
+      "exact_paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json",
+        "program/events/20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3.json"
+      ],
+      "exact_premerge_documents": [
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_0_2026-07-18.md",
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_2_2026-07-18.md"
+      ],
+      "event_rule": "Every other cumulative path under program/events must be an immutable parsed JSON event for OPS-PROGRAM-INTEGRATION-CUSTODY, with exact event ID, kind, actor, role, session, content SHA-256, and introduction commit recorded in the build manifest and consistent with this packet's author/referee/builder lifecycle.",
+      "premerge_exclusions": [
+        "v1.0 build manifest or built-referee report",
+        "v1.1 prereg-referee report, build manifest, or built-referee report",
+        "v1.2 build manifest or built-referee report",
+        "any unrelated packet, claim, proof, code, policy, schema, test, science, WIRE, semantic, N2, runtime, topology, or PDE path"
+      ],
+      "rule": "Every cumulative path must satisfy exactly one allowed category. Any unauthorized path is STOP even if its endpoint blob equals A."
+    },
+    "builder_manifest_bindings": [
+      "complete ordered first-parent commit list",
+      "complete ordered parent topology and topology digest",
+      "proof first-parent set equals all exclusive commits",
+      "per-commit tree/path tables and table digest",
+      "cumulative union list/count/SHA",
+      "endpoint list/count/SHA",
+      "modify-restore-only list/count/SHA",
+      "allowed-category classification for every cumulative path",
+      "zero unauthorized paths and zero side merges"
+    ]
+  },
+  "f2_exact_builder_transition_protocol": {
+    "required_transition": {
+      "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+      "kind": "transition",
+      "actor": "codex-program-custody-builder",
+      "payload_role": "builder",
+      "payload_from": "frozen",
+      "payload_to": "building"
+    },
+    "builder_time_bindings": [
+      "exact v1.2 prereg PASS report commit, event ID, content SHA-256, and introduction commit",
+      "exact v1.2 proposed-to-frozen transition event ID, content SHA-256, and introduction commit",
+      "exact frozen-to-building transition event ID, content SHA-256, event.commit field, and introduction commit",
+      "exact builder session ID, actor, role, base commit, branch, worktree, and leased paths",
+      "actual builder-time left parent and tree",
+      "packet blob, stage, latest history entry, and artifact snapshot at the builder binding"
+    ],
+    "introduction_check": "The exact frozen-to-building event path must first appear in its bound introduction commit and must be absent from that commit's sole parent. Its content SHA-256 and JSON fields must match the build manifest.",
+    "ancestry_check": "The v1.2 PASS event introduction, v1.2 freeze transition introduction, and frozen-to-building introduction commits must each occur in order on the exact first-parent list from A to L. The actual left parent must descend from all three.",
+    "stage_check": "At exact L, program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json must have stage exactly building, and its latest history entry must have stage building and event_id equal the bound frozen-to-building transition. Frozen, ready_to_fire, blocked, or any other stage is STOP.",
+    "uniqueness_check": "Exactly one frozen-to-building transition for this v1.2 frozen generation may occur between the v1.2 freeze introduction and L. A missing, duplicate, stale, wrong-actor, wrong-session, wrong-role, wrong-from/to, or later-overridden transition is STOP."
+  },
+  "f3_mechanical_overlap_conflict_protocol": {
+    "inputs": {
+      "A": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+      "L": "actual builder-time left parent",
+      "R": "exact anchor-custody commit"
+    },
+    "fixed_configuration": {
+      "locale": "LC_ALL=C",
+      "diff_renames": false,
+      "merge_renames": false,
+      "copy_detection": false,
+      "similarity_interpretation": "prohibited",
+      "path_parser": "NUL-safe raw bytes followed by UTF-8/path-safety validation",
+      "serialization": "LC_ALL=C unsigned-byte sort, unique paths, exactly one LF after every path including the last"
+    },
+    "left_endpoint_command": "git -c diff.renames=false diff --no-renames --name-only -z A L",
+    "right_endpoint_command": "git -c diff.renames=false diff --no-renames --name-only -z A R",
+    "raw_status_control": "git -c diff.renames=false diff --no-renames --raw -z A ENDPOINT",
+    "raw_status_rule": "No Rnn or Cnn status is accepted. With detection disabled, a rename must be represented as D plus A and a copy as A. Any parser emitting or interpreting rename/copy similarity is STOP.",
+    "set_rule": {
+      "left_endpoint": "Parse, validate, sort, list, count, and hash the A-to-L endpoint paths.",
+      "right_endpoint": "Must equal the exact 76 imported paths and SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc.",
+      "both_touched": "Exact set intersection of left_endpoint and right_endpoint.",
+      "required_both_touched_count": 2,
+      "required_both_touched_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+      "required_both_touched_paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md"
+      ],
+      "rule": "Any third path, missing view, duplicate, unsafe path, changed digest, or 74-path overlap is STOP."
+    },
+    "merge_preflight": {
+      "preconditions": [
+        "worktree and index clean at exact L",
+        "R has the exact anchor parents/tree",
+        "git merge-base L R equals A",
+        "all F1 and F2 checks pass"
+      ],
+      "command": "git -c merge.renames=false -c diff.renames=false merge --no-ff --no-commit R",
+      "conflict_command": "git ls-files --unmerged -z",
+      "required_unmerged_path_count": 0,
+      "rule": "The merge command must complete without any unmerged index entry. Any conflict, including on a generated view, is STOP. No hand conflict resolution is authorized."
+    },
+    "generated_view_regeneration": {
+      "rule": "Even though the two views merge without an unmerged entry, discard their provisional index/worktree resolutions. Run foundationctl render against the fully merged raw records before creating the no-fast-forward commit. Do not retain ours, theirs, auto-merge bytes, or a hand edit.",
+      "required_checks": [
+        "only the two generated view paths change during render",
+        "both rendered blob IDs, byte counts, and SHA-256 values are recorded",
+        "foundationctl render --check passes",
+        "foundationctl check --strict passes",
+        "the incorporation commit has ordered parents [L,R] and the recorded post-render tree"
+      ]
+    },
+    "builder_manifest_bindings": [
+      "exact argv, Git version, locale, parser rules, and exits",
+      "A, L, R commits and trees plus merge-base",
+      "left/right endpoint lists, counts, and SHA-256 values",
+      "raw status tables and proof no R/C status was interpreted",
+      "both-touched list/count/SHA",
+      "unmerged list/count/SHA",
+      "pre-render provisional view blobs and post-render exact view blobs",
+      "actual incorporation commit, tree, and ordered parents"
+    ]
+  },
+  "static_adversarial_predicates": [
+    {
+      "id": "P01-LINEAR-CUMULATIVE-TAIL",
+      "polarity": "positive",
+      "setup": "Every A..L exclusive commit is on the sole first-parent chain, every commit has exactly the expected sole parent, every per-commit path is enumerated, and the cumulative union is entirely allowed.",
+      "expected": "ACCEPT the tail census."
+    },
+    {
+      "id": "P02-EXACT-BUILDER-TRANSITION",
+      "polarity": "positive",
+      "setup": "The exact assigned builder's frozen-to-building event is first introduced on the linear tail after the v1.2 freeze, L descends from it, and packet stage/latest history are exactly building/that event.",
+      "expected": "ACCEPT the builder binding."
+    },
+    {
+      "id": "P03-EXACT-TWO-VIEW-OVERLAP",
+      "polarity": "positive",
+      "setup": "No-rename endpoint computation yields exact 76-path right set and exact two-view intersection, the no-rename merge has zero unmerged paths, and canonical rendering replaces only both views.",
+      "expected": "ACCEPT only after regenerated-view and strict/render checks pass."
+    },
+    {
+      "id": "N01-MODIFY-RESTORE",
+      "polarity": "negative",
+      "mutation": "A linear tail commit edits an unauthorized path and a later commit restores its anchor blob, so the endpoint diff hides it.",
+      "expected": "STOP because the cumulative per-commit union still contains the unauthorized path."
+    },
+    {
+      "id": "N02-UNRELATED-SIDE-MERGE",
+      "polarity": "negative",
+      "mutation": "Insert a cleanly resolved merge of an unrelated side branch whose final tree introduces no unauthorized endpoint difference.",
+      "expected": "STOP because a tail commit has a second parent and all-exclusive commits differ from the first-parent set."
+    },
+    {
+      "id": "N03-MISSING-BUILDER-TRANSITION",
+      "polarity": "negative",
+      "mutation": "No frozen-to-building event exists in L ancestry.",
+      "expected": "STOP before anchor construction or merge."
+    },
+    {
+      "id": "N04-WRONG-BUILDER-TRANSITION",
+      "polarity": "negative",
+      "mutation": "Bind a stale event, wrong introduction commit, wrong actor/session/role, or transition with wrong from/to fields.",
+      "expected": "STOP before anchor construction or merge."
+    },
+    {
+      "id": "N05-STAGE-DRIFT",
+      "polarity": "negative",
+      "mutation": "At L the packet stage is frozen, ready_to_fire, blocked, or otherwise not exactly building, or the latest history event differs.",
+      "expected": "STOP even if an older correct transition is in ancestry."
+    },
+    {
+      "id": "N06-RENAME-COPY-AMBIGUITY",
+      "polarity": "negative",
+      "mutation": "A fixture renames or copies a path, or a parser enables similarity detection and emits/interprets Rnn or Cnn.",
+      "expected": "STOP unless the canonical no-renames D/A endpoint and cumulative sets remain exact; any R/C interpretation, new path, missing path, third overlap, or digest drift is fatal."
+    },
+    {
+      "id": "N07-THIRD-OVERLAP",
+      "polarity": "negative",
+      "mutation": "Add generated/registry.yaml or any other third path to the merge-base-relative intersection.",
+      "expected": "STOP before merge."
+    },
+    {
+      "id": "N08-CONFLICT",
+      "polarity": "negative",
+      "mutation": "Produce one unmerged index entry on any path, including either generated view.",
+      "expected": "STOP; no hand resolution or regenerate-through-conflict."
+    },
+    {
+      "id": "N09-ANCHOR-OR-OPS-DRIFT",
+      "polarity": "negative",
+      "mutation": "Change the exact OPS parent, anchor parent order/tree/base/divergence/path/blob facts, or historical whitespace bytes.",
+      "expected": "STOP and require a new versioned preregistration."
+    },
+    {
+      "id": "N10-HAND-EDITED-VIEW",
+      "polarity": "negative",
+      "mutation": "Retain ours/theirs/auto-merge bytes or change either view after canonical render.",
+      "expected": "STOP on view identity or render --check mismatch."
+    }
+  ],
+  "historical_whitespace_exception": {
+    "path": "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+    "lines": [
+      3,
+      4
+    ],
+    "bytes": 4604,
+    "sha256": "36b724a1c8c4f4886e181c1b67bc3e6c24f9600dd4da4acea71c5ed195fc62a0",
+    "disposition": "PRESERVE-BYTES",
+    "rule": "This is one of the 74 immutable OPS blobs. The trailing spaces are an audit scar, not formatting authority."
+  },
+  "build_manifest_requirements": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_2_2026-07-18.json",
+    "required_bindings": [
+      "exact v1.2 manifest receipt, prereg PASS event/report, freeze event/commit, and frozen artifact rotation",
+      "exact F1 first-parent topology, all-exclusive equivalence, per-commit changed paths, cumulative union, endpoint control, and allowed classification",
+      "exact F2 builder session, frozen-to-building event/intro ancestry, packet stage building, and latest history",
+      "exact anchor-custody commit, ordered parents, tree, merge base, 48/75 divergence, zero anchor conflict/overlap, and 76-path digest",
+      "exact F3 no-rename/no-copy argv/environment/parser, endpoint sets, both-touched set, zero-unmerged set, regenerated view identities, and incorporation commit/parents/tree",
+      "74 immutable right-parent blob bindings and historical whitespace SHA",
+      "all positive and negative static predicate receipts",
+      "exact clean preflight branch/HEAD/tree/porcelain",
+      "foundationctl check --strict census and foundationctl render --check PASS",
+      "one and only one full /bin/bash ci/check.sh invocation",
+      "full-CI start/end/wall/exit and immutable log path/mode/bytes/SHA-256",
+      "explicit no-science/no-claim/no-rung exclusions"
+    ],
+    "artifact_rule": "Register exactly one present v1.2 built_candidate receipt. No historical manifest, unrelated packet, policy, schema, WIRE, semantic, N2, runtime, topology, PDE, claim, or rung may be edited.",
+    "review_rule": "A genuinely fresh fresh-program-custody-built-referee must independently review the exact incorporation object, build manifest, CI receipt, F1/F2/F3 computations, predicates, and exclusions and may return FATAL. No ready_to_fire or integration credit precedes PASS."
+  },
+  "lifecycle_contract": {
+    "author_transaction": "After this exact manifest receives one receipt, use the assigned author to transition referee_blocked to proposed. Leave all three freeze candidates present; do not hand-edit artifact status.",
+    "fresh_prereg_review": "A genuinely fresh referee writes a new v1.2 report and records a prereg verdict against its exact report commit and exact v1.2 receipt. Only on PASS may it perform proposed to frozen in the same uncommitted packet/event transaction.",
+    "rotation_rule": "The review-bound proposed-to-frozen transition must promote only reviewed v1.2 present-to-frozen and rotate v1.0 and v1.1 present-to-superseded. Any different snapshot is STOP.",
+    "builder_rule": "Only the distinct assigned builder may perform frozen-to-building. F2 must then validate that exact event and stage before any anchor or incorporation action."
+  },
+  "outcome_tokens": {
+    "prereg_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-2-PREREG-PASS",
+    "prereg_fail": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-2-PREREG-STOP",
+    "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-2-BUILD-PASS",
+    "build_fail": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-2-BUILD-STOP"
+  },
+  "next_action": "Seal this manifest as a provisional source commit and stop for an independent exact-commit adversarial audit before any artifact receipt, packet binding, lifecycle transition, merge, build, or CI."
+}
