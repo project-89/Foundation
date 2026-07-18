@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T02:34:27.375421Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "5846d0803259ebbd2fd3625e81f1e61a9ed208e9",
+  "content_sha256": "dd38f9868520e3169b94fc1f2684ae95525e997d757d1c093a85989d28b7c269",
+  "id": "20260718T023427Z-OPS-CONTROL-PLANE-handoff-dd38f9868520",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start a fresh OPS integrator session and create LM-WIRE-CONTENT-ADDRESS through packet-create; commit the packet, creation event, and generated views together before any packet-scoped author session."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T011813Z-codex-sol-397300e1",
+    "status": "complete",
+    "summary": "Implemented and independently reviewed fail-closed packet creation: OPS-authorized transactional births, canonical candidate/event/history binding, historical introduction validation, exact crash recovery, active-lease collision protection, CI full-history checkout, documentation, and 29-test adversarial coverage.",
+    "validation": [
+      "python3 -m unittest discover -s tests -v (29 PASS); ./foundationctl check --strict; ./foundationctl render --check; git diff --check; independent control_plane_review PASS"
+    ]
+  },
+  "schema_version": 1
+}
