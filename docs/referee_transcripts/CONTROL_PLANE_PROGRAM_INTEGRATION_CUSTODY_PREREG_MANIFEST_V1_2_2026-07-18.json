@@ -35,6 +35,25 @@
     },
     "rotation_rule": "The v1.0 and v1.1 receipts remain present. The author must not change their statuses. Only a future fresh v1.2 PASS proposed-to-frozen transaction may freeze the exact reviewed v1.2 receipt and supersede both earlier present receipts."
   },
+  "pre_receipt_audit_closure": {
+    "provisional_commit": "f8b0e73dd35231a439c9fc4edbc943f1f78f3425",
+    "provisional_tree": "a0cd0b3d4a884910c77ce26d1a92f104536ecb8a",
+    "provisional_bytes": 26945,
+    "provisional_sha256": "ee8f0b898df37a707143023909a4eeca8ef4a321d21e6c16e0a2c678c49e3df7",
+    "artifact_receipt_exists": false,
+    "packet_binding_exists": false,
+    "lifecycle_transition_exists": false,
+    "audit_verdict": {
+      "lifecycle_and_f2": "PASS",
+      "ancestry_and_f3": "STOP"
+    },
+    "stop_findings": [
+      "The exact two generated views must be the permitted pre-render unmerged path set, with their index stages bound; treating every conflict as fatal made the canonical render-only recovery route impossible.",
+      "The 74 immutable right-parent bindings must be recomputed against the final incorporation tree after render and again at built review, not only against the anchor tree.",
+      "The prereg PASS event and proposed-to-frozen transition must share one introduction commit and be causally ordered by their exact event (at,id) keys; historical absent payload.role fields must remain absent."
+    ],
+    "recovery_rule": "Because the provisional source had no receipt, packet binding, or transition, preserve it in ancestry and repair this same versioned v1.2 file only in a new descendant commit. Never amend, rebase, reset, delete, or rewrite the provisional object."
+  },
   "v1_1_findings_closed": [
     {
       "id": "F1-CUMULATIVE-FIRST-PARENT-TAIL",
@@ -49,7 +68,7 @@
     {
       "id": "F3-MECHANICAL-OVERLAP-PROTOCOL",
       "finding": "V1.1 named expected overlap outcomes without freezing a mechanical path/conflict algorithm, rename/copy policy, locale, parser, or serialization.",
-      "closure": "Freeze merge-base-relative endpoint sets with diff.renames=false and --no-renames, NUL-safe parsing, LC_ALL=C byte sorting, one-LF-per-path digests, a zero-unmerged-index conflict test with merge.renames=false, and adversarial ambiguity controls."
+      "closure": "Freeze merge-base-relative endpoint sets with diff.renames=false and --no-renames, NUL-safe parsing, LC_ALL=C byte sorting, one-LF-per-path digests, an exact two-view pre-render unmerged set with bound index stages, zero post-render unmerged entries, final-tree verification of all 74 immutable bindings, and adversarial ambiguity controls."
     }
   ],
   "authority_boundary": {
@@ -193,7 +212,14 @@
         "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
         "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_2_2026-07-18.md"
       ],
-      "event_rule": "Every other cumulative path under program/events must be an immutable parsed JSON event for OPS-PROGRAM-INTEGRATION-CUSTODY, with exact event ID, kind, actor, role, session, content SHA-256, and introduction commit recorded in the build manifest and consistent with this packet's author/referee/builder lifecycle.",
+      "event_rule": "Every other cumulative path under program/events must be an immutable parsed JSON event for OPS-PROGRAM-INTEGRATION-CUSTODY, with exact event ID, kind, actor, payload.role presence/value, session presence/value, content SHA-256, and introduction commit recorded in the build manifest and consistent with this packet's author/referee/builder lifecycle.",
+      "historical_event_shape_exception": {
+        "event_id": "20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70",
+        "kind": "decision",
+        "actor": "codex-sol",
+        "payload_role_presence": "absent",
+        "rule": "The historical bootstrap decision has no payload.role member. Record absence as absence. Adding null, author, orchestrator, or any fabricated role is byte drift and STOP."
+      },
       "premerge_exclusions": [
         "v1.0 build manifest or built-referee report",
         "v1.1 prereg-referee report, build manifest, or built-referee report",
@@ -232,7 +258,15 @@
       "packet blob, stage, latest history entry, and artifact snapshot at the builder binding"
     ],
     "introduction_check": "The exact frozen-to-building event path must first appear in its bound introduction commit and must be absent from that commit's sole parent. Its content SHA-256 and JSON fields must match the build manifest.",
-    "ancestry_check": "The v1.2 PASS event introduction, v1.2 freeze transition introduction, and frozen-to-building introduction commits must each occur in order on the exact first-parent list from A to L. The actual left parent must descend from all three.",
+    "same_introduction_prereg_freeze_order": {
+      "required_same_introduction_commit": true,
+      "pass_event": "Exact v1.2 prereg referee event with verdict PASS or fully closed PASS-WITH-PUNCHES.",
+      "freeze_event": "Exact proposed-to-frozen transition whose payload.evidence_event_id equals the PASS event ID.",
+      "event_order_key": "Parse each event's RFC3339 at value as a UTC instant and pair it with the exact event id: (at,id). Record both full keys in the referee event/transition transaction and build manifest.",
+      "required_order": "PASS event (at,id) must be strictly less than freeze transition (at,id). Equality, inversion, missing key, reparsed local time, or event-id substitution is STOP.",
+      "introduction_rule": "Both event paths must be absent from the sole parent and first appear together in the same exact introduction commit. The packet artifact-rotation/history snapshot must be committed in that same transaction."
+    },
+    "ancestry_check": "The shared v1.2 PASS/freeze introduction commit and the later frozen-to-building introduction commit must occur in that order on the exact first-parent list from A to L. The actual left parent must descend from both. Prose or commit order cannot substitute for the exact within-commit PASS-before-freeze (at,id) check.",
     "stage_check": "At exact L, program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json must have stage exactly building, and its latest history entry must have stage building and event_id equal the bound frozen-to-building transition. Frozen, ready_to_fire, blocked, or any other stage is STOP.",
     "uniqueness_check": "Exactly one frozen-to-building transition for this v1.2 frozen generation may occur between the v1.2 freeze introduction and L. A missing, duplicate, stale, wrong-actor, wrong-session, wrong-role, wrong-from/to, or later-overridden transition is STOP."
   },
@@ -276,18 +310,37 @@
       ],
       "command": "git -c merge.renames=false -c diff.renames=false merge --no-ff --no-commit R",
       "conflict_command": "git ls-files --unmerged -z",
-      "required_unmerged_path_count": 0,
-      "rule": "The merge command must complete without any unmerged index entry. Any conflict, including on a generated view, is STOP. No hand conflict resolution is authorized."
+      "unmerged_record_parser": "Parse each NUL record as mode SP object-id SP stage TAB path. Record every mode/object/stage/path tuple. Reject malformed records, unsafe paths, duplicate stage tuples, or any stage outside 1,2,3.",
+      "required_merge_exit": 1,
+      "required_unmerged_path_count": 2,
+      "required_unmerged_path_list_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+      "required_unmerged_paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md"
+      ],
+      "index_stage_binding": "For each required view, bind the complete sorted set of index stage records, including mode, object ID, stage number, path, record count, and exact LF-serialized table SHA-256.",
+      "rule": "Merge exit 1 is accepted only for the exact two derived-view conflicts. Any missing view, extra or non-view unmerged path, different path digest, malformed/missing stage record, merge exit other than 1, or non-conflict error is STOP. No manual ours/theirs or content resolution is authorized."
     },
     "generated_view_regeneration": {
-      "rule": "Even though the two views merge without an unmerged entry, discard their provisional index/worktree resolutions. Run foundationctl render against the fully merged raw records before creating the no-fast-forward commit. Do not retain ours, theirs, auto-merge bytes, or a hand edit.",
+      "rule": "With all raw records merged at stage 0 and exactly the two views unmerged, run foundationctl render directly from those raw records. Then invoke git add -- generated/program_graph.json generated/program_status.md exactly once to stage only the two canonical renderer outputs as conflict resolution. Do not inspect-and-choose, retain ours/theirs, edit conflict markers, or hand-modify either output.",
       "required_checks": [
-        "only the two generated view paths change during render",
+        "before render, snapshot and hash every non-view stage-0 index entry; after staging the two views, every non-view entry is byte-identical",
+        "only the two generated view paths are written by render and newly staged as resolutions",
         "both rendered blob IDs, byte counts, and SHA-256 values are recorded",
+        "post-render git ls-files --unmerged -z is empty",
         "foundationctl render --check passes",
         "foundationctl check --strict passes",
         "the incorporation commit has ordered parents [L,R] and the recorded post-render tree"
       ]
+    },
+    "final_immutable_binding_verification": {
+      "required_binding_count": 74,
+      "binding_serialization": "path TAB mode TAB type TAB Git-object-id TAB byte-count TAB SHA-256 LF, LC_ALL=C path order",
+      "required_binding_sha256": "a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316",
+      "post_render_check": "Before creating the incorporation commit, read every one of the 74 paths from the final stage-0 index and compare mode, type, object ID, byte count, and SHA-256 to the exact OPS/right-parent bindings. Zero mismatch is required.",
+      "post_commit_check": "Read the same 74 paths from the exact incorporation commit tree and recompute the binding digest. It must equal a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316 with zero mismatch.",
+      "built_review_check": "The fresh built referee independently repeats the final-tree 74-path comparison and records the full mismatch list, which must be empty.",
+      "delta_rule": "Between the pre-render merged index and final incorporation tree, no non-view stage-0 path may change. The complete resolution delta is exactly the two canonical rendered views at SHA-256 20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f. Any final non-view drift is STOP."
     },
     "builder_manifest_bindings": [
       "exact argv, Git version, locale, parser rules, and exits",
@@ -295,8 +348,11 @@
       "left/right endpoint lists, counts, and SHA-256 values",
       "raw status tables and proof no R/C status was interpreted",
       "both-touched list/count/SHA",
-      "unmerged list/count/SHA",
-      "pre-render provisional view blobs and post-render exact view blobs",
+      "pre-render exact two-view unmerged list/count/SHA and complete index stage tables",
+      "post-render zero-unmerged result and exact two-view git-add argv",
+      "pre-render non-view stage-0 index digest and post-render equality",
+      "pre-render conflicted view stage blobs and post-render exact view blobs",
+      "post-render index and post-commit final-tree 74-path binding digest a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316 with zero mismatch",
       "actual incorporation commit, tree, and ordered parents"
     ]
   },
@@ -314,10 +370,16 @@
       "expected": "ACCEPT the builder binding."
     },
     {
-      "id": "P03-EXACT-TWO-VIEW-OVERLAP",
+      "id": "P03-EXACT-TWO-VIEW-CONFLICT-RENDER",
       "polarity": "positive",
-      "setup": "No-rename endpoint computation yields exact 76-path right set and exact two-view intersection, the no-rename merge has zero unmerged paths, and canonical rendering replaces only both views.",
-      "expected": "ACCEPT only after regenerated-view and strict/render checks pass."
+      "setup": "No-rename endpoint computation yields the exact 76-path right set and exact two-view intersection. Merge exit 1 has an unmerged path set equal to exactly both derived views with bound index stages and no non-view conflict. Canonical rendering plus exact two-view git add clears the unmerged index.",
+      "expected": "ACCEPT only after zero post-render unmerged entries and strict/render checks pass."
+    },
+    {
+      "id": "P04-FINAL-74-IMMUTABLE",
+      "polarity": "positive",
+      "setup": "After renderer conflict resolution and again from the incorporation commit tree, all 74 non-view imported paths exactly reproduce OPS modes, types, object IDs, bytes, and SHA-256 values at binding digest a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316.",
+      "expected": "ACCEPT only with zero mismatch at builder and independent built review."
     },
     {
       "id": "N01-MODIFY-RESTORE",
@@ -362,10 +424,10 @@
       "expected": "STOP before merge."
     },
     {
-      "id": "N08-CONFLICT",
+      "id": "N08-NON-VIEW-OR-MALFORMED-CONFLICT",
       "polarity": "negative",
-      "mutation": "Produce one unmerged index entry on any path, including either generated view.",
-      "expected": "STOP; no hand resolution or regenerate-through-conflict."
+      "mutation": "Add one non-view conflict, omit either required view conflict, add a third unmerged path, corrupt a stage record, or return a merge exit other than the exact two-view conflict exit.",
+      "expected": "STOP before canonical rendering."
     },
     {
       "id": "N09-ANCHOR-OR-OPS-DRIFT",
@@ -378,6 +440,24 @@
       "polarity": "negative",
       "mutation": "Retain ours/theirs/auto-merge bytes or change either view after canonical render.",
       "expected": "STOP on view identity or render --check mismatch."
+    },
+    {
+      "id": "N11-MANUAL-CONFLICT-RESOLUTION",
+      "polarity": "negative",
+      "mutation": "Resolve either required view by checkout ours/theirs, content editing, conflict-marker editing, a noncanonical generator, or any git add other than the exact two-view canonical-render step.",
+      "expected": "STOP on command provenance, renderer identity, staged-path, blob, or render --check mismatch."
+    },
+    {
+      "id": "N12-FINAL-74-POST-MERGE-DRIFT",
+      "polarity": "negative",
+      "mutation": "Alter mode, type, Git object ID, bytes, or SHA-256 for any one of the 74 immutable paths after merge or between render and final commit.",
+      "expected": "STOP when the post-render index, final tree, or built-review digest differs from a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316."
+    },
+    {
+      "id": "N13-PREREG-FREEZE-EVENT-ORDER-INVERSION",
+      "polarity": "negative",
+      "mutation": "Give the freeze transition an (at,id) key less than or equal to the PASS event, introduce the two events in different commits, omit either key, or point evidence_event_id elsewhere.",
+      "expected": "STOP; no prose, commit listing order, or timestamp-only comparison substitutes for exact same-introduction PASS-before-freeze causality."
     }
   ],
   "historical_whitespace_exception": {
@@ -398,8 +478,9 @@
       "exact F1 first-parent topology, all-exclusive equivalence, per-commit changed paths, cumulative union, endpoint control, and allowed classification",
       "exact F2 builder session, frozen-to-building event/intro ancestry, packet stage building, and latest history",
       "exact anchor-custody commit, ordered parents, tree, merge base, 48/75 divergence, zero anchor conflict/overlap, and 76-path digest",
-      "exact F3 no-rename/no-copy argv/environment/parser, endpoint sets, both-touched set, zero-unmerged set, regenerated view identities, and incorporation commit/parents/tree",
-      "74 immutable right-parent blob bindings and historical whitespace SHA",
+      "exact F3 no-rename/no-copy argv/environment/parser, endpoint sets, both-touched set, exact two-view pre-render unmerged stage tables, zero post-render unmerged entries, regenerated view identities, and incorporation commit/parents/tree",
+      "74 immutable right-parent blob bindings and historical whitespace SHA, recomputed from the post-render index, final incorporation tree, and independent built review with zero mismatch",
+      "exact same-introduction v1.2 PASS/freeze event (at,id) keys, PASS-before-freeze ordering, and transition evidence_event_id binding",
       "all positive and negative static predicate receipts",
       "exact clean preflight branch/HEAD/tree/porcelain",
       "foundationctl check --strict census and foundationctl render --check PASS",
@@ -412,7 +493,7 @@
   },
   "lifecycle_contract": {
     "author_transaction": "After this exact manifest receives one receipt, use the assigned author to transition referee_blocked to proposed. Leave all three freeze candidates present; do not hand-edit artifact status.",
-    "fresh_prereg_review": "A genuinely fresh referee writes a new v1.2 report and records a prereg verdict against its exact report commit and exact v1.2 receipt. Only on PASS may it perform proposed to frozen in the same uncommitted packet/event transaction.",
+    "fresh_prereg_review": "A genuinely fresh referee writes a new v1.2 report and records a prereg verdict against its exact report commit and exact v1.2 receipt. Only on PASS may it perform proposed to frozen in the same uncommitted packet/event transaction. The PASS and freeze events must first appear in the same introduction commit, transition evidence_event_id must equal the PASS ID, and exact event (at,id) keys must satisfy PASS < freeze.",
     "rotation_rule": "The review-bound proposed-to-frozen transition must promote only reviewed v1.2 present-to-frozen and rotate v1.0 and v1.1 present-to-superseded. Any different snapshot is STOP.",
     "builder_rule": "Only the distinct assigned builder may perform frozen-to-building. F2 must then validate that exact event and stage before any anchor or incorporation action."
   },
@@ -422,5 +503,5 @@
     "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-2-BUILD-PASS",
     "build_fail": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-2-BUILD-STOP"
   },
-  "next_action": "Seal this manifest as a provisional source commit and stop for an independent exact-commit adversarial audit before any artifact receipt, packet binding, lifecycle transition, merge, build, or CI."
+  "next_action": "Commit this pre-receipt-audit repair as a new descendant of provisional f8b0e73 and stop for targeted exact-commit re-review. No artifact receipt, packet binding, lifecycle transition, merge, build, or CI before that ruling."
 }
