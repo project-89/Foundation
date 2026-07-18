@@ -244,7 +244,7 @@
   "bootstrap_governance_scars": {
     "aborted_session": {
       "event_id": "20260718T174502Z-OPS-CONTROL-PLANE-handoff-2950763f74ad",
-      "content_sha256": "2950763f74ad9bfa35167b15c5b0155fcdfc02873b6fa53abff6d2b529afaa43",
+      "content_sha256": "2950763f74ad025beb75b4caaf54d9178c5920d1d5b303f8a1717e384c82b5a9",
       "commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
       "reason": "The first bootstrap session was stopped before design writes because its directory lease lacked an explicit program-lead ruling."
     },
@@ -253,13 +253,19 @@
       "lease_prefix": "program/events",
       "allowed_event_writes": [
         "20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70",
-        "one OPS-CONTROL-PLANE closure handoff event"
+        "20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3"
       ],
       "decision_content_sha256": "3008d5981d7037e47b546bbb644c3da7dd0cd302abd9645a34b46114a752a15f",
       "rule": "This is a one-session packet-creation bootstrap exception caused by an unknowable content-addressed filename. It grants no general event authority."
     },
     "bootstrap_closure_event": {
-      "status": "pending; the distinct packet-author session must bind its exact event ID and content hash into this prereg before recording the sole freeze-candidate receipt"
+      "event_id": "20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3",
+      "content_sha256": "66782d1dc3d3a45f7a5560a6ba7ffee06f7ffacd137d9c262122fe0966764834",
+      "file_sha256": "6b49d5c2061006e67db28e3baf6505bf3a1d2f9a325f6dea9dbcf7bc309bd5e1",
+      "introduction_commit": "52fbcd8288608ad4691a25c1e4ea2aeccf62527f",
+      "claimed_candidate_commit": "337b0cf07fc43ed845d935e9244f8ed7ac280191",
+      "status": "bound",
+      "event_set_assertion": "Relative to bootstrap base 089616b14314295e9b5bf41b46ea9bfd7d57e01f, the only event paths introduced by the authorized session are the packet-created decision and this closure handoff."
     }
   },
   "frozen_build_contract": {

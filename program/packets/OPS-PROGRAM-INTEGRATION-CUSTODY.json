@@ -55,6 +55,24 @@
       "conflict_count": 0,
       "both_touched_path_count": 0
     },
+    "bootstrap_governance_scars": {
+      "aborted_bootstrap_handoff": {
+        "event_id": "20260718T174502Z-OPS-CONTROL-PLANE-handoff-2950763f74ad",
+        "content_sha256": "2950763f74ad025beb75b4caaf54d9178c5920d1d5b303f8a1717e384c82b5a9",
+        "introduction_commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f"
+      },
+      "authorized_packet_created_decision": {
+        "event_id": "20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70",
+        "content_sha256": "3008d5981d7037e47b546bbb644c3da7dd0cd302abd9645a34b46114a752a15f",
+        "introduction_commit": "337b0cf07fc43ed845d935e9244f8ed7ac280191"
+      },
+      "authorized_bootstrap_handoff": {
+        "event_id": "20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3",
+        "content_sha256": "66782d1dc3d3a45f7a5560a6ba7ffee06f7ffacd137d9c262122fe0966764834",
+        "introduction_commit": "52fbcd8288608ad4691a25c1e4ea2aeccf62527f"
+      },
+      "rule": "The program/events prefix was authorized for exactly one bootstrap session and exactly the packet-created decision plus its OPS closure handoff. It is a governance scar, not general event authority."
+    },
     "historical_whitespace_exception": {
       "bytes": 4604,
       "lines": [
