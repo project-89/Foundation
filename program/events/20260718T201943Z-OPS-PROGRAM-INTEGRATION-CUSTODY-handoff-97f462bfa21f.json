@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-18T20:19:43.886378Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "dd3991f9d4330903de9c8c5b7bd155dba7b61767",
+  "content_sha256": "97f462bfa21fd4eaf562f1295f446f2be05f6cb998bda01087ee0e1a1bca3af6",
+  "id": "20260718T201943Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-97f462bfa21f",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Stop. Only the distinct assigned actor codex-program-custody-builder may open a narrow builder lease, repair the single handoff-induced view lag, perform frozen-to-building, and then recompute every v1.2 F1/F2/F3 binding before any anchor construction or merge.",
+      "After exact incorporation, the builder alone may run one clean full CI and bind the v1.2 build manifest receipt; then stop for fresh-program-custody-built-referee. No ready_to_fire, integration, claim, science, or rung credit precedes that fresh built-rig PASS."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T195600Z-fresh-program-custody-prereg-referee-92c91cdf",
+    "status": "complete",
+    "summary": "Fresh v1.2 prereg PASS completed. Started clean at 6845ec8c1fd250929022410882d3edbd9fdd9b8d/tree 4fbad7ee and first repaired only the one-event-stale views at d6173bd7f48378b7564911f7002d677ffbb2afe6/tree 52807bf. New report committed at deb27e6832cf6c3d409e9318a3f90ffdc5265ad2, 17306 bytes/SHA-256 20fcae86a7c7611746413c62666c5b9d433424cbd440e44ddf413b07771d6991. Official PASS 20260718T201400Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-8e9f1ad7dc66 at 2026-07-18T20:14:00.856340Z and freeze 20260718T201507Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-74b60357fc90 at 2026-07-18T20:15:07.241674Z were committed together at 4ede91c4bf5398ccb13ef09cfda0fb72efff1982/tree 6b9f80b1ffaf5f4d79db81f0a0a619be8021eee1 with exact evidence binding and rotation v1.2 present-to-frozen, v1.0/v1.1 present-to-superseded. Canonical frozen views committed at dd3991f. No working-tree merge, builder transition, build, Lake/full CI, science, WIRE, semantic, N2, runtime, topology, PDE, claim, integration, or rung action occurred. This closing handoff is the sole new event after the last render and therefore intentionally leaves the generated views one event stale for the next assigned session.",
+    "validation": [
+      "Expected pre-introduction strict scar: exactly two errors, both caused by the uncommitted PASS/freeze events lacking Git introduction; no other error or warning.",
+      "After atomic 4ede91c commit and canonical render: foundationctl check --strict PASS at 26 claims/10 packets/230 events/18 organs/187 Lean nodes; foundationctl render --check PROGRAM VIEWS CURRENT."
+    ]
+  },
+  "schema_version": 1
+}
