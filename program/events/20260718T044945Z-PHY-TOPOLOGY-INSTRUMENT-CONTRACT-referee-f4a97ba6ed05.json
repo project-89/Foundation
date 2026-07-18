@@ -1,0 +1,38 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T04:49:45.425528Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "bec5ae271d9a4de20e75c1416394c468e1ba154c",
+  "content_sha256": "f4a97ba6ed058020884526db45e20a1db76bf5fba991f270a85b2236564dc163",
+  "id": "20260718T044945Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-f4a97ba6ed05",
+  "kind": "referee",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T014800Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d3d7d9f0b6bd",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-1718c1de6259",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-23e69bfc6720",
+      "20260718T015255Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-ef8190ef6589",
+      "20260718T024133Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-b538df84e228",
+      "20260718T024134Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-57a2d2ee2987",
+      "20260718T025402Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-9d7709de37be",
+      "20260718T040620Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-c558574ff99f",
+      "20260718T040821Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-cebdc019a6a0",
+      "20260718T041007Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3f1e803eed52",
+      "20260718T041146Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-03a287076839",
+      "20260718T041332Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-352e0711b443",
+      "20260718T041516Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-deefe65fce94"
+    ],
+    "independence": "Fresh FATAL-capable rereview distinct from the v2.2 author and integrator. No nested-agent output was relied upon. The referee independently inspected actual history, candidate artifacts, checker source, receipt ancestry/hashes, claim/packet/views, retained Lean/registry bytes without recompilation, scoped source custody, track reachability, actor boundaries, and execution prohibition.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_2_2026-07-18.md",
+    "review_kind": "design",
+    "reviewed_commit": "bec5ae271d9a4de20e75c1416394c468e1ba154c",
+    "role": "referee",
+    "session": "20260718T044441Z-codex-phy-topology-referee-f8108daf",
+    "sha256": "3d3e6531fcf51f8591d17ba02085775e2caebd2284c643ebf768952e9ee0d796",
+    "summary": "PASS: v2.2 structurally closes the optional smooth certificate, unresolved M07 target, nullable class payloads, empty data artifacts, stale claim ledger and nonfinite wording. Independent pinned checker replay passes Draft 2020-12 meta, seven positives, fifteen single-leaf invalids, and exact ordered M01-M12 target resolution. No punch closure is required; payload semantics and execution remain built-rig obligations.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
