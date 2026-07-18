@@ -1,0 +1,33 @@
+{
+  "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-EVIDENCE-INVOCATION-V1",
+  "working_directory": "/Users/parzival/.codex/worktrees/7804/foundation",
+  "source_git_repository": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+  "runtime_base_commit": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+  "runtime_base_tree": "dbb0c371259e40b00e7e48ab98c400bc6f7f0294",
+  "required_argument_count": 2,
+  "argument_order": [
+    "SOURCE_GIT_REPOSITORY",
+    "OUTPUT_DIRECTORY"
+  ],
+  "output_directory_strategy": "exact-absolute-absent-or-empty-temporary-directory",
+  "output_directory": "/tmp/foundation-pair-adapter-v3-evidence-official.0d639fab",
+  "runner_command": "cd /Users/parzival/.codex/worktrees/7804/foundation && bash certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_evidence/candidate_bound_evidence_runner_v3.sh /Users/parzival/workspace/oneirocom/project89/wayfaring /tmp/foundation-pair-adapter-v3-evidence-official.0d639fab",
+  "replay_command": "cd /Users/parzival/.codex/worktrees/7804/foundation && bash certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_evidence/candidate_bound_evidence_runner_v3.sh /Users/parzival/workspace/oneirocom/project89/wayfaring /tmp/foundation-pair-adapter-v3-evidence-official.0d639fab && python3 certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_evidence/engine_projected_pair_adapter_v3_evidence_cert.py --cohort /tmp/foundation-pair-adapter-v3-evidence-official.0d639fab",
+  "expected_layout": [
+    "raw",
+    "runs",
+    "final/inventory"
+  ],
+  "expected_full_library_named_tests": 438,
+  "expected_inventory_sha256": "f5a60ec4a5c0f2f9aa61a994f9b1f3566534bb22609ec24f66997febbfbfd621",
+  "credit_exclusions": [
+    "production integration",
+    "packet transition",
+    "BODY rung",
+    "LEARNING rung",
+    "settle or gradient science",
+    "continual learning",
+    "language",
+    "living mind"
+  ]
+}

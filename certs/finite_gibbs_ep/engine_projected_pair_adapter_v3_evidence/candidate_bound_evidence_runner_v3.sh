@@ -1,0 +1,589 @@
+#!/usr/bin/env bash
+# Reproduce the v3 evidence cohort for the immutable v2 runtime candidate.
+# Usage: candidate_bound_evidence_runner_v3.sh SOURCE_GIT_REPOSITORY OUTPUT_DIRECTORY
+set -euo pipefail
+
+if [[ "$#" -ne 2 ]]; then
+  echo "usage: $0 SOURCE_GIT_REPOSITORY OUTPUT_DIRECTORY" >&2
+  exit 64
+fi
+
+source_repository="$1"
+output_directory="$2"
+base_commit="8fead7f0ab1a9170225e3b14f7ad38b9bba31f72"
+base_tree="dbb0c371259e40b00e7e48ab98c400bc6f7f0294"
+crate_path="06_intelligence/coherence_lattice/lattice_engine"
+expected_patch_sha256="084b6648a17282e3c161a9e0d5347c49eb1dc02410529f372a8d3759c3f8c7aa"
+expected_cargo_toml_sha256="9d4d89cc64ac25997fa47462c58acd5b21299dc6611ebc5f6aaf6d240b57f2f2"
+expected_cargo_lock_sha256="83ae7b6606a79324e7973e2b7fdda5c9da4f9021a2f0a9315d3ace0a4a7bbbdd"
+expected_toolchain_sha256="9cbde07377abdce69bc9580adb0315d52e2a09d6494a2005550a7e6733d9688b"
+expected_toolchain_release="1.90.0"
+expected_rustc_commit="1159e78c4747b02ef996e55082b704c09b970588"
+expected_cargo_commit="840b83a10fb0e039a83f4d70ad032892c287570a"
+expected_inventory_count="438"
+expected_inventory_sha256="f5a60ec4a5c0f2f9aa61a994f9b1f3566534bb22609ec24f66997febbfbfd621"
+runner_directory="$(cd "$(dirname "$0")" && pwd -P)"
+runner_path="$runner_directory/$(basename "$0")"
+foundation_root="$(cd "$runner_directory/../../.." && pwd -P)"
+candidate_patch="$runner_directory/../engine_projected_pair_adapter_v2/engine_projected_pair_adapter_v2.patch"
+
+export GIT_NO_REPLACE_OBJECTS=1
+
+if ! git -C "$source_repository" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "source is not a Git repository: $source_repository" >&2
+  exit 65
+fi
+source_repository="$(git -C "$source_repository" rev-parse --show-toplevel)"
+
+if [[ -e "$output_directory" ]] &&
+   [[ -n "$(find "$output_directory" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]]; then
+  echo "output directory must be absent or empty: $output_directory" >&2
+  exit 66
+fi
+mkdir -p "$output_directory/raw" "$output_directory/runs" "$output_directory/final/inventory"
+output_directory="$(cd "$output_directory" && pwd -P)"
+case "$output_directory/" in
+  "$source_repository/"*|"$foundation_root/"*)
+    echo "output directory must remain outside source and Foundation repositories: $output_directory" >&2
+    exit 67
+    ;;
+esac
+raw_directory="$output_directory/raw"
+runs_directory="$output_directory/runs"
+inventory_directory="$output_directory/final/inventory"
+echo "EVIDENCE_OUTPUT_DIRECTORY=$output_directory"
+
+observed_tree="$(git -C "$source_repository" rev-parse "$base_commit^{tree}")" || exit 68
+if [[ "$observed_tree" != "$base_tree" ]]; then
+  echo "base tree mismatch: $observed_tree" >&2
+  exit 69
+fi
+
+observed_patch_sha256="$(shasum -a 256 "$candidate_patch" | awk '{print $1}')"
+if [[ "$observed_patch_sha256" != "$expected_patch_sha256" ]]; then
+  echo "candidate patch mismatch: $observed_patch_sha256" >&2
+  exit 70
+fi
+
+materialization_root="$(mktemp -d /tmp/foundation-pair-adapter-v3-run.XXXXXX)" || exit 71
+git -C "$source_repository" archive "$base_commit" "$crate_path" |
+  tar -x -C "$materialization_root" || exit 72
+candidate_crate="$materialization_root/$crate_path"
+observed_cargo_toml_sha256="$(shasum -a 256 "$candidate_crate/Cargo.toml" | awk '{print $1}')"
+observed_cargo_lock_sha256="$(shasum -a 256 "$candidate_crate/Cargo.lock" | awk '{print $1}')"
+if [[ "$observed_cargo_toml_sha256" != "$expected_cargo_toml_sha256" ]]; then
+  echo "Cargo.toml mismatch: $observed_cargo_toml_sha256" >&2
+  exit 73
+fi
+if [[ "$observed_cargo_lock_sha256" != "$expected_cargo_lock_sha256" ]]; then
+  echo "Cargo.lock mismatch: $observed_cargo_lock_sha256" >&2
+  exit 74
+fi
+git -C "$candidate_crate" apply --check "$candidate_patch" || exit 75
+git -C "$candidate_crate" apply "$candidate_patch" || exit 76
+
+toolchain_file="$candidate_crate/rust-toolchain.toml"
+observed_toolchain_sha256="$(shasum -a 256 "$toolchain_file" | awk '{print $1}')"
+if [[ "$observed_toolchain_sha256" != "$expected_toolchain_sha256" ]]; then
+  echo "toolchain file mismatch: $observed_toolchain_sha256" >&2
+  exit 77
+fi
+observed_toolchain_channel="$(awk -F'"' '/^[[:space:]]*channel[[:space:]]*=/{print $2; exit}' "$toolchain_file")"
+if [[ "$observed_toolchain_channel" != "$expected_toolchain_release" ]]; then
+  echo "toolchain channel mismatch: $observed_toolchain_channel" >&2
+  exit 78
+fi
+
+export CARGO_INCREMENTAL=0
+export LC_ALL=C
+export TZ=UTC
+export RUST_TEST_THREADS=1
+export RAYON_NUM_THREADS=1
+export CARGO_TERM_COLOR=never
+
+python3 - "$output_directory/final/invocation.json" "$runner_path" \
+  "$source_repository" "$output_directory" <<'PY'
+import json
+import sys
+
+path, runner, source, output = sys.argv[1:]
+record = {
+    "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-EVIDENCE-RUNNER-INVOCATION-V1",
+    "required_argument_count": 2,
+    "argv": [runner, source, output],
+    "source_git_repository": source,
+    "output_directory": output,
+}
+with open(path, "w", encoding="utf-8", newline="\n") as handle:
+    json.dump(record, handle, sort_keys=True, separators=(",", ":"))
+    handle.write("\n")
+PY
+
+environment_log="$raw_directory/v3-environment.log"
+if ! (
+  cd "$candidate_crate"
+  echo "schema=FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-EVIDENCE-ENVIRONMENT-V1"
+  echo "base_commit=$base_commit"
+  echo "base_tree=$base_tree"
+  echo "crate_path=$crate_path"
+  echo "source_repository=$source_repository"
+  echo "candidate_crate=$(pwd -P)"
+  echo "toolchain_capture_cwd=$(pwd -P)"
+  echo "candidate_patch_sha256=$observed_patch_sha256"
+  echo "runner_sha256=$(shasum -a 256 "$runner_path" | awk '{print $1}')"
+  echo "toolchain_file=rust-toolchain.toml"
+  echo "toolchain_file_sha256=$observed_toolchain_sha256"
+  echo "toolchain_channel=$observed_toolchain_channel"
+  echo "host_arch=$(uname -m)"
+  echo "host_os=$(uname -s)"
+  echo "CARGO_INCREMENTAL=$CARGO_INCREMENTAL"
+  echo "LC_ALL=$LC_ALL"
+  echo "TZ=$TZ"
+  echo "RUST_TEST_THREADS=$RUST_TEST_THREADS"
+  echo "RAYON_NUM_THREADS=$RAYON_NUM_THREADS"
+  echo "CARGO_TERM_COLOR=$CARGO_TERM_COLOR"
+  echo "rustc_identity_begin"
+  rustc -Vv
+  echo "rustc_identity_end"
+  echo "cargo_identity_begin"
+  cargo -Vv
+  echo "cargo_identity_end"
+) > "$environment_log" 2>&1; then
+  echo "toolchain capture failed inside reconstructed crate" >&2
+  exit 79
+fi
+
+observed_rustc_release="$(awk '
+  /^rustc_identity_begin$/ { inside=1; next }
+  /^rustc_identity_end$/ { inside=0 }
+  inside && /^release:/ { print $2; exit }
+' "$environment_log")"
+observed_cargo_release="$(awk '
+  /^cargo_identity_begin$/ { inside=1; next }
+  /^cargo_identity_end$/ { inside=0 }
+  inside && /^release:/ { print $2; exit }
+' "$environment_log")"
+observed_rustc_commit="$(awk '
+  /^rustc_identity_begin$/ { inside=1; next }
+  /^rustc_identity_end$/ { inside=0 }
+  inside && /^commit-hash:/ { print $2; exit }
+' "$environment_log")"
+observed_cargo_commit="$(awk '
+  /^cargo_identity_begin$/ { inside=1; next }
+  /^cargo_identity_end$/ { inside=0 }
+  inside && /^commit-hash:/ { print $2; exit }
+' "$environment_log")"
+if [[ "$observed_rustc_release" != "$expected_toolchain_release" ]]; then
+  echo "rustc release mismatch inside candidate crate: $observed_rustc_release" >&2
+  exit 80
+fi
+if [[ "$observed_cargo_release" != "$expected_toolchain_release" ]]; then
+  echo "cargo release mismatch inside candidate crate: $observed_cargo_release" >&2
+  exit 81
+fi
+if [[ "$observed_rustc_commit" != "$expected_rustc_commit" ]]; then
+  echo "rustc commit mismatch inside candidate crate: $observed_rustc_commit" >&2
+  exit 82
+fi
+if [[ "$observed_cargo_commit" != "$expected_cargo_commit" ]]; then
+  echo "cargo commit mismatch inside candidate crate: $observed_cargo_commit" >&2
+  exit 83
+fi
+
+python3 - "$output_directory/final/toolchain.json" "$candidate_crate" \
+  "$observed_toolchain_sha256" "$observed_toolchain_channel" \
+  "$observed_rustc_release" "$observed_rustc_commit" \
+  "$observed_cargo_release" "$observed_cargo_commit" <<'PY'
+import json
+import sys
+
+(
+    path,
+    capture_cwd,
+    file_sha256,
+    channel,
+    rustc_release,
+    rustc_commit,
+    cargo_release,
+    cargo_commit,
+) = sys.argv[1:]
+record = {
+    "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-TOOLCHAIN-V1",
+    "capture_cwd": capture_cwd,
+    "inside_reconstructed_candidate": True,
+    "toolchain_file": "rust-toolchain.toml",
+    "toolchain_file_sha256": file_sha256,
+    "channel": channel,
+    "rustc": {"release": rustc_release, "commit": rustc_commit},
+    "cargo": {"release": cargo_release, "commit": cargo_commit},
+}
+with open(path, "w", encoding="utf-8", newline="\n") as handle:
+    json.dump(record, handle, sort_keys=True, separators=(",", ":"))
+    handle.write("\n")
+PY
+
+run_one() {
+  local run_id="$1"
+  local profile="$2"
+  local filter="$3"
+  local target_key="$run_id"
+  if [[ "$run_id" == v3-focused-*-debug ]]; then
+    target_key="focused-debug"
+  elif [[ "$run_id" == v3-focused-*-release ]]; then
+    target_key="focused-release"
+  fi
+  local target_directory="$materialization_root/target-$target_key"
+  local stdout_path="$raw_directory/$run_id.stdout.log"
+  local stderr_path="$raw_directory/$run_id.stderr.log"
+  local status_path="$runs_directory/$run_id.status.json"
+  local -a command=(cargo test --locked --offline --no-default-features --lib)
+  if [[ "$profile" == "release" ]]; then
+    command+=(--release)
+  fi
+  if [[ -n "$filter" ]]; then
+    command+=("$filter")
+  fi
+  command+=(-- --test-threads=1)
+
+  set +e
+  (
+    cd "$candidate_crate" || exit 79
+    CARGO_TARGET_DIR="$target_directory" "${command[@]}"
+  ) > "$stdout_path" 2> "$stderr_path"
+  local run_exit=$?
+  set -e
+
+  local stdout_sha256 stderr_sha256 stdout_bytes stderr_bytes
+  stdout_sha256="$(shasum -a 256 "$stdout_path" | awk '{print $1}')"
+  stderr_sha256="$(shasum -a 256 "$stderr_path" | awk '{print $1}')"
+  stdout_bytes="$(wc -c < "$stdout_path" | tr -d ' ')"
+  stderr_bytes="$(wc -c < "$stderr_path" | tr -d ' ')"
+  python3 - "$status_path" "$run_id" "$profile" "$filter" "$run_exit" \
+    "raw/$run_id.stdout.log" "$stdout_sha256" "$stdout_bytes" \
+    "raw/$run_id.stderr.log" "$stderr_sha256" "$stderr_bytes" \
+    "$candidate_crate" <<'PY'
+import json
+import sys
+
+(
+    status_path,
+    run_id,
+    profile,
+    test_filter,
+    run_exit,
+    stdout_path,
+    stdout_sha256,
+    stdout_bytes,
+    stderr_path,
+    stderr_sha256,
+    stderr_bytes,
+    candidate_crate,
+) = sys.argv[1:]
+command = ["cargo", "test", "--locked", "--offline", "--no-default-features", "--lib"]
+if profile == "release":
+    command.append("--release")
+if test_filter:
+    command.append(test_filter)
+command.extend(["--", "--test-threads=1"])
+record = {
+    "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-EVIDENCE-RUN-V1",
+    "id": run_id,
+    "profile": profile,
+    "filter": test_filter,
+    "exit_code": int(run_exit),
+    "cwd": candidate_crate,
+    "command": command,
+    "stdout": {
+        "path": stdout_path,
+        "sha256": stdout_sha256,
+        "bytes": int(stdout_bytes),
+    },
+    "stderr": {
+        "path": stderr_path,
+        "sha256": stderr_sha256,
+        "bytes": int(stderr_bytes),
+    },
+}
+with open(status_path, "w", encoding="utf-8", newline="\n") as handle:
+    json.dump(record, handle, sort_keys=True, separators=(",", ":"))
+    handle.write("\n")
+PY
+  return "$run_exit"
+}
+
+run_inventory_list() {
+  local run_id="v3-full-library-list"
+  local target_directory="$materialization_root/target-$run_id"
+  local stdout_path="$raw_directory/$run_id.stdout.log"
+  local stderr_path="$raw_directory/$run_id.stderr.log"
+  local status_path="$runs_directory/$run_id.status.json"
+  local -a command=(
+    cargo test --locked --offline --no-default-features --lib --
+    --list --format terse --test-threads=1
+  )
+
+  set +e
+  (
+    cd "$candidate_crate" || exit 79
+    CARGO_TARGET_DIR="$target_directory" "${command[@]}"
+  ) > "$stdout_path" 2> "$stderr_path"
+  local run_exit=$?
+  set -e
+
+  local stdout_sha256 stderr_sha256 stdout_bytes stderr_bytes
+  stdout_sha256="$(shasum -a 256 "$stdout_path" | awk '{print $1}')"
+  stderr_sha256="$(shasum -a 256 "$stderr_path" | awk '{print $1}')"
+  stdout_bytes="$(wc -c < "$stdout_path" | tr -d ' ')"
+  stderr_bytes="$(wc -c < "$stderr_path" | tr -d ' ')"
+  python3 - "$status_path" "$run_id" "$run_exit" \
+    "raw/$run_id.stdout.log" "$stdout_sha256" "$stdout_bytes" \
+    "raw/$run_id.stderr.log" "$stderr_sha256" "$stderr_bytes" \
+    "$candidate_crate" <<'PY'
+import json
+import sys
+
+(
+    status_path,
+    run_id,
+    run_exit,
+    stdout_path,
+    stdout_sha256,
+    stdout_bytes,
+    stderr_path,
+    stderr_sha256,
+    stderr_bytes,
+    candidate_crate,
+) = sys.argv[1:]
+record = {
+    "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-EVIDENCE-RUN-V1",
+    "id": run_id,
+    "profile": "debug-list",
+    "filter": "--list --format terse",
+    "exit_code": int(run_exit),
+    "cwd": candidate_crate,
+    "command": [
+        "cargo", "test", "--locked", "--offline", "--no-default-features",
+        "--lib", "--", "--list", "--format", "terse", "--test-threads=1",
+    ],
+    "stdout": {
+        "path": stdout_path,
+        "sha256": stdout_sha256,
+        "bytes": int(stdout_bytes),
+    },
+    "stderr": {
+        "path": stderr_path,
+        "sha256": stderr_sha256,
+        "bytes": int(stderr_bytes),
+    },
+}
+with open(status_path, "w", encoding="utf-8", newline="\n") as handle:
+    json.dump(record, handle, sort_keys=True, separators=(",", ":"))
+    handle.write("\n")
+PY
+  return "$run_exit"
+}
+
+overall_exit=0
+run_one "v3-focused-pair-debug" "debug" "projected_pair_batch" || overall_exit=$?
+run_one "v3-focused-window-debug" "debug" "test_ep_window_every_early_exit_clears_prior_fire" || overall_exit=$?
+run_one "v3-focused-counters-debug" "debug" "test_ep_all_counters_saturate_at_u64_boundaries" || overall_exit=$?
+run_one "v3-focused-pair-release" "release" "projected_pair_batch" || overall_exit=$?
+run_one "v3-focused-window-release" "release" "test_ep_window_every_early_exit_clears_prior_fire" || overall_exit=$?
+run_one "v3-focused-counters-release" "release" "test_ep_all_counters_saturate_at_u64_boundaries" || overall_exit=$?
+run_inventory_list || overall_exit=$?
+run_one "v3-full-library-seeded-01" "debug" "" || overall_exit=$?
+run_one "v3-full-library-seeded-02" "debug" "" || overall_exit=$?
+if [[ "$overall_exit" -ne 0 ]]; then
+  echo "one or more candidate runs failed; cohort retained at $output_directory" >&2
+  exit "$overall_exit"
+fi
+
+python3 - "$output_directory" "$expected_inventory_count" "$expected_inventory_sha256" <<'PY'
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+expected_count = int(sys.argv[2])
+expected_sha256 = sys.argv[3]
+inventory_root = root / "final" / "inventory"
+green_pattern = re.compile(r"^test ([A-Za-z0-9_:]+) \.\.\. ok$")
+list_pattern = re.compile(r"^([A-Za-z0-9_:]+): test$")
+run_ids = ("v3-full-library-seeded-01", "v3-full-library-seeded-02")
+inventories = []
+for run_id in run_ids:
+    stdout = (root / "raw" / f"{run_id}.stdout.log").read_text(encoding="utf-8")
+    names = [match.group(1) for line in stdout.splitlines() if (match := green_pattern.fullmatch(line))]
+    if len(names) != expected_count:
+        raise SystemExit(f"{run_id}: expected {expected_count} passing names, observed {len(names)}")
+    if len(set(names)) != expected_count:
+        raise SystemExit(f"{run_id}: duplicate passing test name")
+    canonical = sorted(names)
+    summary = (
+        f"test result: ok. {expected_count} passed; 0 failed; 0 ignored; "
+        "0 measured; 0 filtered out;"
+    )
+    if stdout.count(f"running {expected_count} tests") != 1:
+        raise SystemExit(f"{run_id}: exact running-count line absent or duplicated")
+    if stdout.count(summary) != 1:
+        raise SystemExit(f"{run_id}: exact green summary absent")
+    data = ("\n".join(canonical) + "\n").encode("utf-8")
+    (inventory_root / f"{run_id}.txt").write_bytes(data)
+    inventories.append(data)
+if inventories[0] != inventories[1]:
+    raise SystemExit("full-library named outcomes diverge across the two runs")
+list_stdout = (root / "raw/v3-full-library-list.stdout.log").read_text(encoding="utf-8")
+listed_names = [
+    match.group(1)
+    for line in list_stdout.splitlines()
+    if (match := list_pattern.fullmatch(line))
+]
+if len(listed_names) != expected_count:
+    raise SystemExit(f"list mode: expected {expected_count} test names, observed {len(listed_names)}")
+if len(set(listed_names)) != expected_count:
+    raise SystemExit("list mode: duplicate test name")
+if list_stdout.count(f"{expected_count} tests, 0 benchmarks") != 1:
+    raise SystemExit("list mode: exact 438-test summary absent or duplicated")
+listed_data = ("\n".join(sorted(listed_names)) + "\n").encode("utf-8")
+(inventory_root / "v3-full-library-list.txt").write_bytes(listed_data)
+if listed_data != inventories[0]:
+    raise SystemExit("list-mode inventory differs from full green outcomes")
+observed_sha256 = hashlib.sha256(listed_data).hexdigest()
+if observed_sha256 != expected_sha256:
+    raise SystemExit(f"canonical inventory hash mismatch: {observed_sha256}")
+(inventory_root / "v3-full-library-test-inventory.txt").write_bytes(listed_data)
+PY
+
+runner_sha256="$(shasum -a 256 "$runner_path" | awk '{print $1}')"
+python3 - "$output_directory" "$source_repository" "$candidate_crate" \
+  "$base_commit" "$base_tree" "$observed_patch_sha256" "$runner_sha256" \
+  "$observed_toolchain_sha256" "$observed_toolchain_channel" \
+  "$observed_rustc_release" "$observed_rustc_commit" \
+  "$observed_cargo_release" "$observed_cargo_commit" \
+  "$expected_inventory_count" "$expected_inventory_sha256" <<'PY'
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+(
+    output_directory,
+    source_repository,
+    candidate_crate,
+    base_commit,
+    base_tree,
+    patch_sha256,
+    runner_sha256,
+    toolchain_sha256,
+    toolchain_channel,
+    rustc_release,
+    rustc_commit,
+    cargo_release,
+    cargo_commit,
+    inventory_count,
+    inventory_sha256,
+) = sys.argv[1:]
+root = Path(output_directory)
+run_ids = [
+    "v3-focused-pair-debug",
+    "v3-focused-window-debug",
+    "v3-focused-counters-debug",
+    "v3-focused-pair-release",
+    "v3-focused-window-release",
+    "v3-focused-counters-release",
+    "v3-full-library-list",
+    "v3-full-library-seeded-01",
+    "v3-full-library-seeded-02",
+]
+files = []
+for relative_root in (Path("raw"), Path("runs"), Path("final/inventory")):
+    for path in sorted((root / relative_root).rglob("*")):
+        if not path.is_file():
+            continue
+        data = path.read_bytes()
+        files.append({
+            "path": path.relative_to(root).as_posix(),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "bytes": len(data),
+        })
+for relative_path in (Path("final/invocation.json"), Path("final/toolchain.json")):
+    path = root / relative_path
+    data = path.read_bytes()
+    files.append({
+        "path": relative_path.as_posix(),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "bytes": len(data),
+    })
+files.sort(key=lambda item: item["path"])
+statuses = {}
+for run_id in run_ids:
+    status = json.loads((root / "runs" / f"{run_id}.status.json").read_text(encoding="utf-8"))
+    if status["exit_code"] != 0:
+        raise SystemExit(f"{run_id}: nonzero status in finalization")
+    statuses[run_id] = {
+        "status_path": f"runs/{run_id}.status.json",
+        "stdout_path": status["stdout"]["path"],
+        "stderr_path": status["stderr"]["path"],
+    }
+manifest = {
+    "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-EVIDENCE-MANIFEST-V1",
+    "verdict": "replayable-evidence-candidate-awaiting-independent-review",
+    "runtime_base": {
+        "commit": base_commit,
+        "tree": base_tree,
+        "cargo_toml_sha256": "9d4d89cc64ac25997fa47462c58acd5b21299dc6611ebc5f6aaf6d240b57f2f2",
+        "cargo_lock_sha256": "83ae7b6606a79324e7973e2b7fdda5c9da4f9021a2f0a9315d3ace0a4a7bbbdd",
+    },
+    "candidate_patch": {"sha256": patch_sha256, "bytes": 43889},
+    "runner_sha256": runner_sha256,
+    "invocation": {
+        "required_argument_count": 2,
+        "source_git_repository": source_repository,
+        "output_directory": str(root),
+    },
+    "layout": ["raw", "runs", "final/inventory"],
+    "toolchain": {
+        "capture_cwd": candidate_crate,
+        "inside_reconstructed_candidate": True,
+        "file": "rust-toolchain.toml",
+        "file_sha256": toolchain_sha256,
+        "channel": toolchain_channel,
+        "rustc_release": rustc_release,
+        "rustc_commit": rustc_commit,
+        "cargo_release": cargo_release,
+        "cargo_commit": cargo_commit,
+    },
+    "run_ids": run_ids,
+    "statuses": statuses,
+    "inventory": {
+        "count": int(inventory_count),
+        "sha256": inventory_sha256,
+        "canonical_path": "final/inventory/v3-full-library-test-inventory.txt",
+        "run_paths": [
+            "final/inventory/v3-full-library-list.txt",
+            "final/inventory/v3-full-library-seeded-01.txt",
+            "final/inventory/v3-full-library-seeded-02.txt",
+        ],
+        "runs_equal": True,
+    },
+    "files": files,
+    "complete": True,
+    "credit_exclusions": [
+        "production integration",
+        "packet transition",
+        "BODY rung",
+        "LEARNING rung",
+        "settle or gradient science",
+        "continual learning",
+        "language",
+        "living mind",
+    ],
+}
+manifest_path = root / "final" / "evidence_manifest.json"
+with manifest_path.open("w", encoding="utf-8", newline="\n") as handle:
+    json.dump(manifest, handle, sort_keys=True, separators=(",", ":"))
+    handle.write("\n")
+PY
+
+echo "ENGINE-PROJECTED-PAIR-ADAPTER-V3-EVIDENCE-RUNNER-PASS"
