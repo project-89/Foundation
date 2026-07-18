@@ -14,6 +14,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Lifecycle validation reconstructs exact introducing blobs, direct
+          # parents, historical role assignments, and event tombstones.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:

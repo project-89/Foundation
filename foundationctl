@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime as dt
+import errno
 import fcntl
 import hashlib
 import json
@@ -46,6 +47,20 @@ GENERATED_GRAPH = ROOT / "generated" / "program_graph.json"
 ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40,64}$")
+PACKET_CREATION_AUTHORITY = "OPS-CONTROL-PLANE"
+PACKET_CREATION_ROLES = {"orchestrator", "integrator"}
+REQUIRED_LEGACY_PACKET_CREATION_EVENTS = {
+    "20260717T175649Z-LM-N2-C9-CONTINUATION-decision-17d62464560f":
+        "17d62464560fbc9f56cb580c45722d141ad09ff8c9dd62233ea5645c0d3b360f",
+}
+REQUIRED_LEGACY_PACKET_CREATION_HISTORY = {
+    "LM-N2-C9-CONTINUATION:0":
+        "bece2c867808b64c7c2ba3c40c0817b32dc89464dea811cf3e87990ad984b8f1",
+}
+REQUIRED_LEGACY_PACKET_CREATION_NO_EVENT_HISTORY = {
+    "LM-N2-C9-THEORY:0":
+        "edde6357533771aef496209dbb2869dd1ff3b6b21615a4843dbcbd0ad7fc22c3",
+}
 
 ARCHITECTURE_FIELDS = (
     "schema_version", "id", "title", "version", "map_status", "scientific_scope",
@@ -368,6 +383,61 @@ def atomic_write(path: Path, content: str) -> None:
         tmp.unlink(missing_ok=True)
 
 
+def fsync_directory(path: Path) -> None:
+    """Flush a directory entry when the host filesystem supports it."""
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        try:
+            os.fsync(fd)
+        except OSError as exc:
+            if exc.errno not in {errno.EINVAL, errno.ENOTSUP}:
+                raise
+    finally:
+        os.close(fd)
+
+
+def atomic_create(path: Path, content: str) -> None:
+    """Atomically create a durable file without ever replacing an existing one."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    tmp = Path(tmp_name)
+    linked = False
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            os.link(tmp, path)
+            linked = True
+        except FileExistsError as exc:
+            raise ProgramError(
+                f"refusing to replace existing durable record: {path.relative_to(ROOT)}"
+            ) from exc
+        fsync_directory(path.parent)
+    except Exception:
+        if linked:
+            path.unlink(missing_ok=True)
+            fsync_directory(path.parent)
+        raise
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def remove_consumed_draft(path: Path) -> None:
+    """Best-effort cleanup after both authoritative birth records are durable."""
+    try:
+        path.unlink()
+        fsync_directory(path.parent)
+    except OSError as exc:
+        state = "remains at" if path.exists() else "removal was not durably confirmed for"
+        print(
+            f"WARNING: packet records are durable but consumed draft {state} "
+            f"{path.relative_to(ROOT)}: {exc}",
+            file=sys.stderr,
+        )
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -434,6 +504,55 @@ def packet_intro_commit(path_text: str) -> str | None:
         "log", "--diff-filter=A", "--format=%H", "--", path_text, check=False
     ).splitlines()
     return commits[-1] if commits else None
+
+
+def packet_candidate_core(packet: dict[str, Any]) -> dict[str, Any]:
+    """Return the immutable packet-create candidate, excluding lifecycle history."""
+    core = clean_record(packet)
+    core.pop("history", None)
+    return core
+
+
+def packet_candidate_sha256(packet: dict[str, Any]) -> str:
+    return record_sha256(packet_candidate_core(packet))
+
+
+def packet_creation_intro_candidate(
+    packet: dict[str, Any], path_text: str
+) -> tuple[str, str | None]:
+    """Hash the birth candidate, using its introducing Git blob once committed.
+
+    Packet fields legitimately evolve after creation. Reconstructing the candidate
+    from the introducing blob keeps the creation event historically stable while
+    still binding an uncommitted prospective packet to the bytes being validated.
+    """
+    intro = packet_intro_commit(path_text)
+    if intro is None:
+        return packet_candidate_sha256(packet), None
+    blob = committed_file_bytes(intro, path_text)
+    if blob is None:
+        raise ProgramError(f"cannot read packet introducing blob {intro}:{path_text}")
+    try:
+        introduced = json.loads(blob.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ProgramError(f"invalid packet JSON in introducing blob {intro}:{path_text}") from exc
+    if not isinstance(introduced, dict):
+        raise ProgramError(f"packet introducing blob is not an object: {intro}:{path_text}")
+    return packet_candidate_sha256(introduced), intro
+
+
+def committed_packet_roles(commit: str, packet_id: str) -> dict[str, Any] | None:
+    """Read historical role assignments from the exact authorization commit."""
+    path_text = f"program/packets/{packet_id}.json"
+    blob = committed_file_bytes(commit, path_text)
+    if blob is None:
+        return None
+    try:
+        packet = json.loads(blob.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    roles = packet.get("roles") if isinstance(packet, dict) else None
+    return roles if isinstance(roles, dict) else None
 
 
 def prerequisite_id(requirement: Any) -> str | None:
@@ -1733,6 +1852,30 @@ def validate_program(
     if set(packet_schema.get("properties", {}).get("priority", {}).get("enum", [])) != priorities:
         errors.append("packet.schema.json priority enum drifts from policy.json")
     packet_edges: dict[str, list[str]] = {}
+    creation_reference_counts: dict[str, int] = {}
+    actual_legacy_creation_events: dict[str, str] = {}
+    actual_legacy_creation_history: dict[str, str] = {}
+    actual_legacy_no_event_history: dict[str, str] = {}
+    legacy_creation_events = policy.get("legacy_allowlist", {}).get(
+        "packet_creation_events", {}
+    )
+    legacy_creation_history = policy.get("legacy_allowlist", {}).get(
+        "packet_creation_history", {}
+    )
+    legacy_no_event_history = policy.get("legacy_allowlist", {}).get(
+        "packet_creation_no_event_history", {}
+    )
+    if legacy_creation_events != REQUIRED_LEGACY_PACKET_CREATION_EVENTS:
+        errors.append("policy packet-creation event migration set drifts from code-pinned set")
+    if legacy_creation_history != REQUIRED_LEGACY_PACKET_CREATION_HISTORY:
+        errors.append("policy packet-creation history migration set drifts from code-pinned set")
+    if (
+        legacy_no_event_history
+        != REQUIRED_LEGACY_PACKET_CREATION_NO_EVENT_HISTORY
+    ):
+        errors.append(
+            "policy no-event packet-creation migration set drifts from code-pinned set"
+        )
     for packet_id, packet in packets.items():
         label = packet["_path"]
         errors.extend(schema_errors(clean_record(packet), packet_schema, label))
@@ -1815,19 +1958,112 @@ def validate_program(
                 event_id = item.get("event_id")
                 creation = events.get(event_id) if isinstance(event_id, str) else None
                 if creation:
+                    creation_reference_counts[event_id] = (
+                        creation_reference_counts.get(event_id, 0) + 1
+                    )
                     payload = creation.get("payload", {})
-                    if (
-                        creation.get("kind") != "decision"
-                        or creation.get("packet") != packet_id
-                        or payload.get("action") != "packet-created"
-                        or payload.get("stage") != current
-                    ):
-                        errors.append(f"{label}: history[{index}] has invalid packet-created event")
+                    history_key = f"{packet_id}:{index}"
+                    if event_id in legacy_creation_events:
+                        actual_legacy_creation_events[event_id] = creation.get(
+                            "content_sha256", ""
+                        )
+                        actual_legacy_creation_history[history_key] = record_sha256(item)
+                        if creation.get("content_sha256") != legacy_creation_events[event_id]:
+                            errors.append(
+                                f"{label}: history[{index}] legacy packet-created event hash drift"
+                            )
+                        if record_sha256(item) != legacy_creation_history.get(history_key):
+                            errors.append(
+                                f"{label}: history[{index}] legacy packet-created history drift"
+                            )
+                    else:
+                        if not isinstance(payload, dict):
+                            errors.append(
+                                f"{label}: history[{index}] packet-created payload must be an object"
+                            )
+                            payload = {}
+                        if (
+                            creation.get("kind") != "decision"
+                            or creation.get("packet") != packet_id
+                            or payload.get("action") != "packet-created"
+                            or payload.get("stage") != current
+                        ):
+                            errors.append(
+                                f"{label}: history[{index}] has invalid packet-created event"
+                            )
+                        if payload.get("authorized_by_packet") != PACKET_CREATION_AUTHORITY:
+                            errors.append(
+                                f"{label}: history[{index}] packet creation lacks OPS authority"
+                            )
+                        authority_role = payload.get("authorized_by_role")
+                        if authority_role not in PACKET_CREATION_ROLES:
+                            errors.append(
+                                f"{label}: history[{index}] packet creation has invalid OPS role "
+                                f"{authority_role!r}"
+                            )
+                        historical_roles = committed_packet_roles(
+                            creation.get("commit", ""), PACKET_CREATION_AUTHORITY
+                        )
+                        if (
+                            not historical_roles
+                            or historical_roles.get(authority_role) != creation.get("actor")
+                        ):
+                            errors.append(
+                                f"{label}: history[{index}] packet creator was not assigned the "
+                                "claimed OPS role at the authorization commit"
+                            )
+                        if (
+                            creation.get("actor") != item.get("actor")
+                            or creation.get("at") != item.get("at")
+                            or payload.get("reason") != item.get("reason")
+                            or payload.get("stage") != item.get("stage")
+                        ):
+                            errors.append(
+                                f"{label}: history[{index}] is not exactly bound to packet-created event"
+                            )
+                        try:
+                            expected_candidate, packet_intro = packet_creation_intro_candidate(
+                                packet, label
+                            )
+                        except ProgramError as exc:
+                            errors.append(f"{label}: history[{index}] {exc}")
+                            expected_candidate, packet_intro = "", None
+                        if payload.get("candidate_sha256") != expected_candidate:
+                            errors.append(
+                                f"{label}: history[{index}] packet creation candidate hash mismatch"
+                            )
+                        event_intro = packet_intro_commit(creation.get("_path", ""))
+                        if (
+                            packet_intro is not None
+                            or event_intro is not None
+                        ) and packet_intro != event_intro:
+                            errors.append(
+                                f"{label}: packet and packet-created event were not introduced together"
+                            )
+                        if packet_intro is not None and packet_intro == event_intro:
+                            parents = run_git(
+                                "show", "-s", "--format=%P", packet_intro
+                            ).split()
+                            if (
+                                not parents
+                                or parents[0] != creation.get("commit")
+                            ):
+                                errors.append(
+                                    f"{label}: packet creation authorization commit is not "
+                                    "the first parent of the joint birth commit"
+                                )
                 else:
-                    intro = packet_intro_commit(label)
-                    if intro is None or commit_time(intro) >= parse_time(policy["enforcement_cutover"]):
+                    history_key = f"{packet_id}:{index}"
+                    if history_key in legacy_no_event_history:
+                        actual_legacy_no_event_history[history_key] = record_sha256(item)
+                        if record_sha256(item) != legacy_no_event_history[history_key]:
+                            errors.append(
+                                f"{label}: history[{index}] legacy no-event creation history drift"
+                            )
+                    else:
                         errors.append(
-                            f"{label}: post-enforcement initial packet requires a packet-created decision event"
+                            f"{label}: every non-legacy initial packet requires a "
+                            "packet-created decision event"
                         )
             else:
                 event_id = item.get("event_id")
@@ -1992,6 +2228,20 @@ def validate_program(
         errors.append("policy legacy history allowlist differs from the exact committed legacy set")
     if actual_legacy_artifacts != allowed_legacy.get("artifacts", {}):
         errors.append("policy legacy artifact allowlist differs from the exact committed legacy set")
+    if actual_legacy_creation_events != allowed_legacy.get("packet_creation_events", {}):
+        errors.append(
+            "policy legacy packet-creation event allowlist differs from the exact committed set"
+        )
+    if actual_legacy_creation_history != allowed_legacy.get("packet_creation_history", {}):
+        errors.append(
+            "policy legacy packet-creation history allowlist differs from the exact committed set"
+        )
+    if actual_legacy_no_event_history != allowed_legacy.get(
+        "packet_creation_no_event_history", {}
+    ):
+        errors.append(
+            "policy legacy no-event packet-creation allowlist differs from the exact committed set"
+        )
 
     event_kinds = {"handoff", "artifact", "transition", "referee", "decision"}
     event_schema = read_json(EVENT_SCHEMA_PATH)
@@ -2160,6 +2410,28 @@ def validate_program(
     )
     if orphan_transitions:
         errors.append(f"transition events are not referenced by packet history {orphan_transitions}")
+    packet_creation_ids = {
+        event_id
+        for event_id, event in events.items()
+        if event.get("kind") == "decision"
+        and isinstance(event.get("payload"), dict)
+        and event["payload"].get("action") == "packet-created"
+    }
+    orphan_creations = sorted(packet_creation_ids - set(creation_reference_counts))
+    if orphan_creations:
+        errors.append(
+            f"packet-created decision events are not referenced by packet history {orphan_creations}"
+        )
+    multiply_referenced_creations = sorted(
+        event_id
+        for event_id, count in creation_reference_counts.items()
+        if count != 1
+    )
+    if multiply_referenced_creations:
+        errors.append(
+            "packet-created decision events must be referenced exactly once "
+            f"{multiply_referenced_creations}"
+        )
 
     architecture = read_json(ARCH_PATH)
     arch_schema = read_json(ARCH_SCHEMA_PATH)
@@ -3018,6 +3290,335 @@ def resolve_relative_file(root: Path, value: str, label: str) -> Path:
     return path
 
 
+def packet_with_creation_history(
+    candidate: dict[str, Any], event: dict[str, Any], reason: str
+) -> dict[str, Any]:
+    packet = clean_record(candidate)
+    packet["history"] = [
+        {
+            "stage": candidate.get("stage"),
+            "at": event.get("at"),
+            "actor": event.get("actor"),
+            "reason": reason,
+            "initial": True,
+            "event_id": event.get("id"),
+        }
+    ]
+    return packet
+
+
+def recoverable_packet_creation_events(
+    events: dict[str, dict[str, Any]],
+    *,
+    packet_id: str,
+    session: dict[str, Any],
+    candidate_hash: str,
+    stage: str,
+    reason: str,
+) -> list[tuple[Path, dict[str, Any]]]:
+    """Find an exact uncommitted event left by this command before packet create.
+
+    The two durable records cannot be renamed into separate directories in one
+    filesystem operation. A hard process kill can therefore strand the event
+    after its exclusive create. Only the same active OPS session, candidate,
+    stage, reason, branch, and unchanged HEAD may resume that transaction.
+    """
+    expected_payload = {
+        "session": session["id"],
+        "action": "packet-created",
+        "stage": stage,
+        "reason": reason,
+        "authorized_by_packet": PACKET_CREATION_AUTHORITY,
+        "authorized_by_role": session["role"],
+        "candidate_sha256": candidate_hash,
+    }
+    head = run_git("rev-parse", "HEAD")
+    branch = run_git("branch", "--show-current") or "DETACHED"
+    matches: list[tuple[Path, dict[str, Any]]] = []
+    for event in events.values():
+        path_text = event.get("_path")
+        event_id = event.get("id")
+        if not isinstance(path_text, str) or not isinstance(event_id, str):
+            continue
+        path = ROOT / path_text
+        if (
+            event.get("schema_version") != 1
+            or event.get("kind") != "decision"
+            or event.get("packet") != packet_id
+            or event.get("actor") != session["actor"]
+            or event.get("commit") != head
+            or event.get("branch") != branch
+            or event.get("payload") != expected_payload
+            or event.get("content_sha256") != event_content_sha256(event)
+            or not event_id.endswith(event.get("content_sha256", "")[:12])
+            or path.stem != event_id
+            or path.is_symlink()
+            or not path.is_file()
+            or packet_intro_commit(path_text) is not None
+        ):
+            continue
+        matches.append((path, clean_record(event)))
+    return matches
+
+
+def authorize_packet_creation_recovery_session(
+    home: Path,
+    session_path: Path,
+    session: dict[str, Any],
+    event: dict[str, Any],
+    required_paths: Iterable[str],
+) -> None:
+    """Authorize exact crash recovery, including after the original lease expired."""
+    if session.get("status") not in {"active", "expired"}:
+        raise ProgramError(
+            f"session {session.get('id')} ended as {session.get('status')}; "
+            "packet creation recovery requires its original active-or-expired lease"
+        )
+    try:
+        started = parse_time(session["started_at"])
+        expires = parse_time(session["expires_at"])
+        event_time = parse_time(event.get("at", ""))
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ProgramError("packet creation recovery has invalid lease/event time") from exc
+    if not (started <= event_time <= expires):
+        raise ProgramError(
+            "recoverable packet-created event lies outside the original session lease window"
+        )
+    if session.get("packet") != PACKET_CREATION_AUTHORITY:
+        raise ProgramError("packet creation recovery session does not own OPS-CONTROL-PLANE")
+    if session.get("role") not in PACKET_CREATION_ROLES:
+        raise ProgramError(
+            f"session role {session.get('role')} cannot recover packet creation"
+        )
+    if session.get("mode") != "write":
+        raise ProgramError("packet creation recovery session is read-only")
+    if Path(session.get("worktree", "")).resolve() != ROOT.resolve():
+        raise ProgramError("packet creation recovery session belongs to another worktree")
+    branch = run_git("branch", "--show-current") or "DETACHED"
+    if session.get("branch") != branch:
+        raise ProgramError("packet creation recovery session belongs to another branch")
+    ensure_session_changes_covered(session)
+    for required in required_paths:
+        if not session_covers(session, required):
+            raise ProgramError(
+                f"packet creation recovery session has no lease covering {required!r}"
+            )
+
+    for other in active_sessions(home):
+        if other.get("id") == session.get("id") or other.get("mode") != "write":
+            continue
+        if Path(other.get("worktree", "")).resolve() == ROOT.resolve():
+            raise ProgramError(
+                f"packet creation recovery collides with active worktree writer {other['id']}"
+            )
+        if any(
+            scopes_overlap(recovering, claimed)
+            for recovering in session.get("write_scope", [])
+            for claimed in other.get("write_scope", [])
+        ):
+            raise ProgramError(
+                f"packet creation recovery scopes collide with active writer {other['id']}"
+            )
+
+    if session.get("status") == "expired" or expires <= utc_now():
+        now = utc_now()
+        session.setdefault("recovery_original_expires_at", session["expires_at"])
+        session["status"] = "active"
+        session.pop("ended_at", None)
+        session["recovered_at"] = now.isoformat(timespec="microseconds").replace(
+            "+00:00", "Z"
+        )
+        session["expires_at"] = (
+            now + dt.timedelta(hours=1)
+        ).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        note = "Exact packet-create crash recovery reactivated this lease for one hour."
+        prior_note = session.get("recovery_note", "").strip()
+        session["recovery_note"] = f"{prior_note} {note}".strip()
+        atomic_write(session_path, stable_json(session))
+
+
+def cmd_packet_create(args: argparse.Namespace) -> int:
+    """Create a post-cutover packet and its initial decision event as one validated transaction.
+
+    Packet creation is the one lifecycle mutation that cannot be authorized by the
+    packet being created. It is therefore bootstrapped by an active
+    `OPS-CONTROL-PLANE` orchestrator/integrator session. The candidate lives
+    temporarily under `program/packet_drafts/`, carries no history, and is removed
+    only after the prospective packet+event state passes the complete validator and
+    both durable records have been written.
+    """
+    home = coord_home()
+    with bus_lock(home):
+        errors, _, context = validate_program(strict=False)
+
+        draft = resolve_relative_file(ROOT, args.spec, "packet draft")
+        draft_rel = str(draft.relative_to(ROOT))
+        if PurePosixPath(draft_rel).parts[:2] != ("program", "packet_drafts"):
+            raise ProgramError("packet drafts must live under program/packet_drafts/")
+        try:
+            draft_bytes = draft.read_bytes()
+            candidate = json.loads(draft_bytes.decode("utf-8"))
+        except OSError as exc:
+            raise ProgramError(f"cannot read packet draft {draft_rel}: {exc}") from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ProgramError(f"invalid JSON in packet draft {draft_rel}: {exc}") from exc
+        if not isinstance(candidate, dict):
+            raise ProgramError("packet draft must be a JSON object")
+        packet_id = candidate.get("id")
+        if not isinstance(packet_id, str) or not ID_RE.match(packet_id):
+            raise ProgramError(f"packet draft has invalid id {packet_id!r}")
+        if packet_id in context["packets"]:
+            raise ProgramError(f"packet already exists: {packet_id}")
+        target = packet_path(packet_id)
+        target_rel = str(target.relative_to(ROOT))
+        if target.exists():
+            raise ProgramError(f"packet path already exists: {target_rel}")
+        if candidate.get("history") not in (None, []):
+            raise ProgramError(
+                "packet draft history must be absent or empty; "
+                "packet-create owns the initial event"
+            )
+        stage = candidate.get("stage")
+        if not isinstance(stage, str):
+            raise ProgramError("packet draft stage must be a string")
+        if stage not in set(context["policy"].get("initial_stages", [])):
+            raise ProgramError(
+                f"packet draft stage {stage!r} is not an allowed initial stage: "
+                f"{context['policy'].get('initial_stages', [])}"
+            )
+        write_scope = candidate.get("write_scope")
+        if (
+            not isinstance(write_scope, list)
+            or any(not isinstance(item, str) for item in write_scope)
+        ):
+            raise ProgramError("packet draft write_scope must be a list of strings")
+        preflight_packet = clean_record(candidate)
+        preflight_packet["history"] = [
+            {
+                "stage": stage,
+                "at": "2000-01-01T00:00:00Z",
+                "actor": "packet-create-preflight",
+                "reason": "schema preflight only",
+                "initial": True,
+                "event_id": "packet-create-preflight",
+            }
+        ]
+        draft_schema_errors = schema_errors(
+            preflight_packet,
+            read_json(PACKET_SCHEMA_PATH),
+            f"packet draft {draft_rel}",
+        )
+        if draft_schema_errors:
+            raise ProgramError(
+                "packet draft fails schema preflight: "
+                + " | ".join(draft_schema_errors[:8])
+            )
+        if not packet_scope_allows(target_rel, write_scope):
+            raise ProgramError(
+                f"new packet write_scope must cover its own durable record {target_rel}"
+            )
+        if not isinstance(args.reason, str) or not args.reason.strip():
+            raise ProgramError("packet creation reason must be nonempty")
+
+        required_paths = [draft_rel, target_rel, "program/events"]
+        session_path, session = find_session(home, args.session)
+        candidate_hash = packet_candidate_sha256(candidate)
+        recoverable = recoverable_packet_creation_events(
+            context["events"],
+            packet_id=packet_id,
+            session=session,
+            candidate_hash=candidate_hash,
+            stage=stage,
+            reason=args.reason,
+        )
+        if len(recoverable) > 1:
+            raise ProgramError(
+                f"multiple recoverable packet-created events exist for {packet_id}; "
+                "manual audit required"
+            )
+        if recoverable:
+            event_path, event_record = recoverable[0]
+            authorize_packet_creation_recovery_session(
+                home, session_path, session, event_record, required_paths
+            )
+            prospective_packet = packet_with_creation_history(
+                candidate, event_record, args.reason
+            )
+            prospective_errors, _, _ = validate_program(
+                strict=True,
+                packet_overrides={packet_id: prospective_packet},
+                event_overrides={event_record["id"]: event_record},
+            )
+            if prospective_errors:
+                raise ProgramError(
+                    "packet creation recovery would leave an invalid program: "
+                    + " | ".join(prospective_errors[:8])
+                )
+            atomic_create(target, stable_json(prospective_packet))
+            remove_consumed_draft(draft)
+            print(
+                f"recovered {packet_id}; event={event_path.relative_to(ROOT)}"
+            )
+            return 0
+
+        _, session = authorize_session(
+            home,
+            args.session,
+            PACKET_CREATION_AUTHORITY,
+            PACKET_CREATION_ROLES,
+            required_paths=required_paths,
+        )
+        if errors:
+            raise ProgramError("program registry is invalid; run check")
+
+        event_path, event_record = build_durable_event(
+            packet_id,
+            session["actor"],
+            "decision",
+            {
+                "session": session["id"],
+                "action": "packet-created",
+                "stage": stage,
+                "reason": args.reason,
+                "authorized_by_packet": PACKET_CREATION_AUTHORITY,
+                "authorized_by_role": session["role"],
+                "candidate_sha256": candidate_hash,
+            },
+        )
+        prospective_packet = packet_with_creation_history(
+            candidate, event_record, args.reason
+        )
+        prospective_errors, _, _ = validate_program(
+            strict=True,
+            packet_overrides={packet_id: prospective_packet},
+            event_overrides={event_record["id"]: event_record},
+        )
+        if prospective_errors:
+            raise ProgramError(
+                "packet creation would leave an invalid program: "
+                + " | ".join(prospective_errors[:8])
+            )
+        # Persist the append-only event first, matching transition semantics. An
+        # interruption can then leave only an explicitly rejected orphan event,
+        # never a packet whose creation decision was silently lost. Both creates
+        # are exclusive so a concurrent or hand-authored target cannot be replaced.
+        event_created = False
+        target_created = False
+        try:
+            atomic_create(event_path, stable_json(event_record))
+            event_created = True
+            atomic_create(target, stable_json(prospective_packet))
+            target_created = True
+        except Exception:
+            if event_created and not target_created:
+                event_path.unlink(missing_ok=True)
+                fsync_directory(event_path.parent)
+            raise
+        remove_consumed_draft(draft)
+    print(f"created {packet_id}; event={event_path.relative_to(ROOT)}")
+    return 0
+
+
 def cmd_import(args: argparse.Namespace) -> int:
     """Record a completed parent-mine to Foundation provenance edge."""
     errors, _, context = validate_program(strict=False)
@@ -3474,6 +4075,19 @@ def build_parser() -> argparse.ArgumentParser:
     inbox.add_argument("--ack", action="store_true")
     inbox.add_argument("--json", action="store_true")
     inbox.set_defaults(func=cmd_inbox)
+
+    packet_create = sub.add_parser(
+        "packet-create",
+        help="create a new packet and its initial decision event under OPS authorization",
+    )
+    packet_create.add_argument("--session", required=True)
+    packet_create.add_argument(
+        "--spec",
+        required=True,
+        help="Foundation-relative JSON draft under program/packet_drafts/; history must be empty",
+    )
+    packet_create.add_argument("--reason", required=True)
+    packet_create.set_defaults(func=cmd_packet_create)
 
     artifact = sub.add_parser("record-artifact", help="hash an artifact and write an immutable receipt event")
     artifact.add_argument("--packet", required=True)

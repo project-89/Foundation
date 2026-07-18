@@ -77,6 +77,50 @@ End a session with a committed, immutable handoff record:
 The handoff becomes a new file under `program/events/`. Commit it with the work.
 Live chat is never the only copy of a decision.
 
+## Create a new packet without a bootstrap bypass
+
+Packet creation cannot be authorized by the packet that does not yet exist. Use
+an `OPS-CONTROL-PLANE` orchestrator or integrator session and a temporary draft;
+do not hand-author an initial history row or decision event.
+
+```bash
+./foundationctl session-start \
+  --actor codex-sol \
+  --provider openai \
+  --packet OPS-CONTROL-PLANE \
+  --role integrator \
+  --mode write \
+  --path program/packet_drafts/LM-EXAMPLE.json \
+  --path program/packets/LM-EXAMPLE.json \
+  --path program/events
+
+# Write the JSON candidate under program/packet_drafts/. Its `history` must be
+# absent or empty, its stage must be `scout` or `proposed`, and its write_scope
+# must cover program/packets/LM-EXAMPLE.json.
+./foundationctl packet-create \
+  --session SESSION_ID \
+  --spec program/packet_drafts/LM-EXAMPLE.json \
+  --reason "Why this new object needs its own lifecycle"
+```
+
+`packet-create` reads the candidate once under the coordination lock,
+prospectively validates the complete packet plus its content-addressed
+`packet-created` decision, and creates both durable paths without overwrite.
+The decision binds the canonical candidate hash, exact initial history row,
+authorizing OPS session, OPS role, and the historical OPS role assignment at
+the authorization commit. Commit the packet and event together before any
+role-specific packet session is started; split introducing commits are rejected.
+Creation timestamps never manufacture legacy status: the only older exceptions
+are exact hashes pinned in both `foundationctl` and `program/policy.json`. If a
+hard process stop strands the event before the packet create, the same original
+OPS session can repeat the exact command: only an uncommitted event matching the
+same candidate, stage, reason, actor, role, branch, unchanged HEAD, and original
+lease window is resumed. An expired exact-match session is reactivated for one
+recorded hour only after rejecting active worktree/scope collisions, keeping the
+birth protected through commit and handoff. CI therefore checks out full Git
+history so introducing blobs, direct parents, historical role assignments, and
+tombstones remain reconstructible.
+
 ## Mining the parent corpus
 
 Do not copy a polished-sounding parent claim and erase its history. After a

@@ -26,7 +26,7 @@ class ProgramValidationTests(unittest.TestCase):
         errors, warnings, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
-        self.assertEqual(len(context["proof_decls"]), 173)
+        self.assertEqual(len(context["proof_decls"]), 181)
         self.assertGreaterEqual(len(context["claims"]), 25)
         self.assertGreaterEqual(len(context["architecture"]["organs"]), 18)
 
@@ -187,6 +187,46 @@ class ProgramValidationTests(unittest.TestCase):
             self.assertEqual(CTL.active_sessions(home), [])
             saved = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(saved["status"], "expired")
+
+    def test_expired_packet_recovery_checks_full_lease_collision(self):
+        session = {
+            "id": "expired-creator",
+            "actor": "codex-sol",
+            "packet": "OPS-CONTROL-PLANE",
+            "role": "integrator",
+            "mode": "write",
+            "write_scope": ["program"],
+            "branch": CTL.run_git("branch", "--show-current") or "DETACHED",
+            "worktree": str(ROOT),
+            "started_at": "2020-01-01T00:00:00Z",
+            "expires_at": "2020-01-01T01:00:00Z",
+            "status": "expired",
+            "recovery_note": "",
+        }
+        event = {"at": "2020-01-01T00:30:00Z"}
+        other = {
+            "id": "current-claims-writer",
+            "mode": "write",
+            "worktree": "/tmp/another-foundation-worktree",
+            "write_scope": ["program/claims/LM-EXAMPLE.json"],
+        }
+        required_paths = [
+            "program/packet_drafts/LM-EXAMPLE.json",
+            "program/packets/LM-EXAMPLE.json",
+            "program/events",
+        ]
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            CTL, "ensure_session_changes_covered"
+        ), mock.patch.object(CTL, "active_sessions", return_value=[other]):
+            with self.assertRaisesRegex(CTL.ProgramError, "scopes collide"):
+                CTL.authorize_packet_creation_recovery_session(
+                    Path(tmp),
+                    Path(tmp) / "session.json",
+                    session,
+                    event,
+                    required_paths,
+                )
 
     def test_atomic_write_never_leaves_partial_temp(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -715,7 +755,11 @@ class ProgramValidationTests(unittest.TestCase):
                 transformation="object split and re-tier",
             )
             session = {"id": "session-test", "actor": "author-test", "role": "author"}
+            baseline_context = CTL.validate_program(strict=False)[2]
             with (
+                mock.patch.object(
+                    CTL, "validate_program", return_value=([], [], baseline_context)
+                ),
                 mock.patch.object(CTL, "parent_mine_root", return_value=mine),
                 mock.patch.object(CTL, "coord_home", return_value=tmp / "bus"),
                 mock.patch.object(CTL, "authorize_session", return_value=(tmp / "session.json", session)),
