@@ -30,7 +30,8 @@
     "built_rig_referee": "codex-phy-slice-built-referee",
     "executor": "foundation-ci",
     "adjudicator": "fresh-phy-slice-adjudicator",
-    "integrator": "codex-phy-audit-integrator"
+    "integrator": "codex-phy-audit-integrator",
+    "auditor": "codex-phy-audit-r2-referee"
   },
   "write_scope": [
     "docs/PHY_NUCLEOGENESIS_*",
@@ -96,6 +97,42 @@
       "sha256": "df73f84370fcecc1360a10fb880f8cfebcb8cd5f651c20ae9075dacdc950af69",
       "bytes": 8075,
       "commit": "ba9f89f86ade1381db95be61833a3e2d235cc124"
+    },
+    {
+      "kind": "dependency-graph-r2",
+      "repo": "foundation",
+      "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json",
+      "status": "present",
+      "sha256": "ec575fd10952e4c7427b5c71d41338a255227fec50ea79a4ccda22aad0ada60a",
+      "bytes": 59131,
+      "commit": "58770871687e348a27c90404ca7f50a2ddd400b2",
+      "receipt_event_id": "20260718T003625Z-PHY-NUCLEOGENESIS-AUDIT-artifact-39518e3f8f14"
+    },
+    {
+      "kind": "graph-integrity-check",
+      "repo": "foundation",
+      "path": "docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py",
+      "status": "present",
+      "sha256": "1414d6224299ca0f1fbd3f41ac8ec0a60321308476189b1a4be23f672fd7cfa5",
+      "bytes": 13054,
+      "commit": "58770871687e348a27c90404ca7f50a2ddd400b2",
+      "receipt_event_id": "20260718T003656Z-PHY-NUCLEOGENESIS-AUDIT-artifact-95334edde3af"
+    },
+    {
+      "kind": "audit-repair-addendum",
+      "repo": "foundation",
+      "path": "docs/PHY_NUCLEOGENESIS_AUDIT_REPAIR_2026-07-18.md",
+      "status": "present",
+      "sha256": "cb04f3f20ef3b14a1712e84ba77381919cc08928a7c6deed4316ed52c778d8e6",
+      "bytes": 2847,
+      "commit": "58770871687e348a27c90404ca7f50a2ddd400b2",
+      "receipt_event_id": "20260718T003727Z-PHY-NUCLEOGENESIS-AUDIT-artifact-a28f239b5996"
+    },
+    {
+      "kind": "adversarial-r2-referee",
+      "repo": "foundation",
+      "path": "docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md",
+      "status": "expected"
     }
   ],
   "history": [
@@ -108,5 +145,5 @@
       "event_id": "20260717T184306-PHY-NUCLEOGENESIS-AUDIT-decision-997f7549da18"
     }
   ],
-  "next_action": "FATAL F1: repair the dependency graph with direct executable T-RUST-Q edges into proton_mass, hydrogen, deuterium, transmutation, and universe M_sky consumers; add a fail-closed reachability check; freeze a new immutable audit candidate; and obtain a fresh referee verdict before opening or advancing VS-TOPOLOGY-INSTRUMENT-CONTRACT. Do not launch genesis or universe."
+  "next_action": "Fresh actor codex-phy-audit-r2-referee must inspect the immutable R2 graph/checker/addendum receipt cohort, reproduce positive and planted-negative graph checks, and issue a material adversarial verdict before any Lean topology slice or simulation opens. Preserve the R1 fatal review and all old receipts. Do not launch genesis, universe, atomic, force-sector, or other expensive runs."
 }
