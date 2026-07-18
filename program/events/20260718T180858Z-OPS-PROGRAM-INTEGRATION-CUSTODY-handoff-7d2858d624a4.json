@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-18T18:08:58.684980Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "b202b7f6060b68b6d467ff3ec7643edc5a4a674c",
+  "content_sha256": "7d2858d624a436fb339dd6e18d31d51a4bb8e0f31d7faf32619f93f13f77dc69",
+  "id": "20260718T180858Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-7d2858d624a4",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Stop. Commission a genuinely fresh OPS-PROGRAM-INTEGRATION-CUSTODY prereg referee assigned fresh-program-custody-prereg-referee. A review that finds nothing is a failed review. No proposed-to-frozen transition or merge may occur without that exact current-head review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T175838Z-codex-program-custody-author-926a0167",
+    "status": "complete",
+    "summary": "Finalized and registered exactly one OPS-PROGRAM-INTEGRATION-CUSTODY freeze candidate. Candidate commit 180f79629e9c9241a748e1a41cd722e1eb87c354/tree 7fc79af037a6107f67167989a1d9977cb7130f32; manifest 18751 bytes/SHA-256 743d9e673804d1f1770413b70ef0c61ee9f39ca4be7da460779e1710b170ad82. Receipt 20260718T180219Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e44e0dc3fc10, content SHA-256 e44e0dc3fc107cf34406d53a1ff9e7c8d4f9894d03a795047a33307a3f3feeb0, registered with packet at f91c1d463660044c2a168b645dfbf83cfe4a44cc/tree a8a44d3cdd740d2014018da17854850f5e119f64. Packet remains proposed. The manifest/packet bind base 089616b, exact OPS 63d4439, anchor tree 045d48f, 76 imported paths/SHA bb1ee598, 81 total scope/SHA b7dc3e23, zero conflicts/both-touched, immutable imported-path custody, the historical whitespace scar, the aborted bootstrap handoff, and the exact authorized two-event bootstrap set. No merge, transition, referee, full CI, code, policy, schema, test, Lean, science, WIRE, semantic hostile rig, N2, or runtime action.",
+    "validation": [
+      "Expected precommit receipt bootstrap RED contained exactly one no-committed-packet-baseline error and zero warnings. Immediate postcommit strict PASS: 26 claims/10 packets/218 events/18 organs/187 Lean nodes. Views current at b202b7f6060b68b6d467ff3ec7643edc5a4a674c before this closure event; current program lineage lacks atomic rendered handoff, so the closure event itself is the single explicit post-render view-staleness scar."
+    ]
+  },
+  "schema_version": 1
+}
