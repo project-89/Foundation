@@ -1,0 +1,29 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-18T16:37:32.063050Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "9be830e717f8954d32bf32a7d186b4adfd929e69",
+  "content_sha256": "4afd55b86b16757b852165ba7e4242752dc7fd566106ce09c31d818d3655dfb7",
+  "id": "20260718T163732Z-FND-LEAN-MIND-BRIDGES-handoff-4afd55b86b16",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a disjoint v3.2 author lease with wholly new identities and output. Record supplied literal argv and canonical resolved paths separately, prove their resolution relation, run path controls before sealing, then execute exactly one newly authorized heavy run and one sealed checker."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T160357Z-codex-runtime-author-bb0bd4d1",
+    "status": "blocked",
+    "summary": "V3.1 is an immutable provenance-blocked evidence candidate. Foundation was clean at sealed commit 9be830e717f8954d32bf32a7d186b4adfd929e69, tree f77099e469804a905ccba8206f0546a1e4b8233c. Sealed source identities: plan d5b3b71fd4d3dc11f58ac5a47ac85ae7cb4e046101fde546b52482693dfd05e4/5729 bytes; runner b2dc1128bc58fe20db329a0232c47898a24818bdfdf8fc2f65571b697fb16cff/22309; invocation 96d2660e388020e88602fcdaef5caba5cd36c98718dd19f6584438762b9d3d42/2236; checker ed3a0bbc337f3ebbc5846eeacaf43189081c92af732eb5707d10362141c28412/40369. The exact authorized runner executed exactly once and exited 0 with ENGINE-PROJECTED-PAIR-ADAPTER-V3-1-EVIDENCE-RUNNER-PASS. Its retained cohort is /tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314, canonically /private/tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314, 35 files, 340 KiB. The sealed checker executed exactly once and exited 1 with E_FINAL_INVOCATION: argv drift, before mutant execution. Cause: the runner silently replaced the supplied literal /tmp output argument with its pwd -P canonical /private/tmp spelling before recording argv; the checker required lexical equality to the sealed literal invocation. These spellings resolve to the same filesystem object but are different provenance representations. All nine run statuses are zero inside canonical reconstructed crate /tmp/foundation-pair-adapter-v3-1-run.HC9Czs/06_intelligence/coherence_lattice/lattice_engine. Both full runs are 438/438; list stdout is exactly 438 grammar lines, 25317 bytes, SHA febea4213a5ddf04f8db31ee5b54ac9f6d84af5a0a7583bb1b48eed68f55b20e. All four inventories are 438 names, 22689 bytes, SHA f5a60ec4a5c0f2f9aa61a994f9b1f3566534bb22609ec24f66997febbfbfd621. Manifest is ee04725577fcbf33bf7e176a757901fa6485dc2f9e21f0bcb78912e784d09800/8832; toolchain record 437f62f464665dd76407b638a408ca658016371766819a345ef6052c0ed4fb1a/531; cohort final invocation f4ae4d7c4675010dc7463c1f05c9097583fcf9e9fe35a892a45321495144c5ae/584. No v3.1 source or cohort byte was edited after sealing/run. No cohort import, validation, report, CI, claim, packet, receipt, transition, promotion, rung credit, science, production application, or integration occurred.",
+    "validation": [
+      "foundation_head=9be830e717f8954d32bf32a7d186b4adfd929e69 tree=f77099e469804a905ccba8206f0546a1e4b8233c clean=true",
+      "runner_exit=0 runner_token=ENGINE-PROJECTED-PAIR-ADAPTER-V3-1-EVIDENCE-RUNNER-PASS checker_exit=1 checker_error=E_FINAL_INVOCATION:argv_drift checker_runs=1 runner_runs=1",
+      "cohort_literal=/tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314 cohort_canonical=/private/tmp/foundation-pair-adapter-v3-1-evidence-official.1c410314 files=35 du_kib=340",
+      "statuses=9 all_zero=true full_runs=438/438,438/438 list_lines=438 inventory_sha256=f5a60ec4a5c0f2f9aa61a994f9b1f3566534bb22609ec24f66997febbfbfd621"
+    ]
+  },
+  "schema_version": 1
+}
