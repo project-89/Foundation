@@ -1,0 +1,26 @@
+{
+  "actor": "codex-wire-address-author",
+  "at": "2026-07-18T03:18:32.360478Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "93cce67c7a6a9cc4351c7a028edb161457cf72fc",
+  "content_sha256": "79d53deb2f5ffe89a42d50ea0d19d8b281f87810df9146bec18e41b248f20a42",
+  "id": "20260718T031832Z-LM-WIRE-CONTENT-ADDRESS-handoff-79d53deb2f5f",
+  "kind": "handoff",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Assigned fresh-wire-address-prereg-referee reviews exact proposed HEAD 93cce67 and the sole freeze-candidate receipt, then records a role-separated verdict."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T031733Z-codex-wire-address-author-da620cf3",
+    "status": "complete",
+    "summary": "Attached prereg artifact receipt f97d54aa813b to LM-WIRE-CONTENT-ADDRESS and advanced scout to proposed at 93cce67. Candidate is immutable for referee review; no seed execution occurred.",
+    "validation": [
+      "./foundationctl check --strict: PASS (26 claims, 11 packets, 60 events, 181 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}
