@@ -1,0 +1,28 @@
+{
+  "actor": "codex-phy-audit-r2-referee",
+  "at": "2026-07-18T00:52:46.401014Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "d938727bbc53ff6bae9065020523b789b951afed",
+  "content_sha256": "c5388e5aa2538208dd0c1c3b2ac2ff8085313b779d3954c5161eb9b1ea5d5772",
+  "id": "20260718T005246Z-PHY-NUCLEOGENESIS-AUDIT-referee-c5388e5aa253",
+  "kind": "referee",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T003625Z-PHY-NUCLEOGENESIS-AUDIT-artifact-39518e3f8f14",
+      "20260718T003656Z-PHY-NUCLEOGENESIS-AUDIT-artifact-95334edde3af",
+      "20260718T003727Z-PHY-NUCLEOGENESIS-AUDIT-artifact-a28f239b5996"
+    ],
+    "independence": "fresh-context procedural separation; not an independent scientific replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md",
+    "review_kind": "artifact",
+    "reviewed_commit": "d938727bbc53ff6bae9065020523b789b951afed",
+    "role": "auditor",
+    "session": "20260718T004651Z-codex-phy-audit-r2-referee-1ae60fda",
+    "sha256": "b8abc3892a3a33512367320efc17affcec00a192c097cbeb7f06b40151caebf3",
+    "summary": "R1 F1 is repaired: E089-E093 bind the falsified Rust topology meter to all five omitted consumers and exact predecessor bytes are preserved. Positive and six planted-negative checks pass/reject as required. Carry forward punches: checker is not strict-CI wired, anchor strings do not source-bind the moving parent, and planted negatives are not a built-in mode. No simulation or physics promotion.",
+    "verdict": "PASS-WITH-PUNCHES"
+  },
+  "schema_version": 1
+}
