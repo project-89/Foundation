@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T11:42:18.063000Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "d3b85b901f3b078758bb408a0bf816104477eb32",
+  "content_sha256": "a13959828f40bace219f0dded30a612533c97579e4a5a65b40daf315ffa23e75",
+  "id": "20260718T114218Z-OPS-CONTROL-PLANE-handoff-a13959828f40",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A separately leased successor builder must create and commit a candidate-bound software manifest and register exactly one present built_candidate receipt before any official Foundation referee event."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T063508Z-codex-sol-3391d07e",
+    "status": "complete",
+    "summary": "Completed OPS causal-review replay repair on exact tested candidate d3b85b901f3b078758bb408a0bf816104477eb32, tree b289a517dfb44544b32e649fb7f0a184525c20c2, parent 78fea787f92df6be1cb700cd6c1fcf42a4d11c91, binary diff SHA-256 46b6138d7d57b57b69067d2ea6789d4a7d14aa3b22d7ed7cc6a2a25a653b415b. Galileo independent read-only software audit PASS with no findings. No manifest, official referee event, lifecycle transition, merge, integration, WIRE, semantic, physics, or science action was performed.",
+    "validation": [
+      "Focused red receipt SHA-256 c4eaf3b3fcef54e6ac9794b71186088082bd379c52ec322e8b5c037c5173e1f0; targeted green receipt SHA-256 18f60942639421346dba91e2c0009d6f80d822f221e1553161ece66d81a4c0d9; exact full-CI immutable log /tmp/foundation-full-ci-d3b85b901f3b078758bb408a0bf816104477eb32-20260718T101403Z.log, 29668 bytes, mode 0444, SHA-256 1f3d79cd0a5bd58bcdc6d93de9ad59efa095f64013bb17c817a5758328caa0d7, CI_EXIT=0, 50 control-plane tests PASS, strict counts 29 claims / 11 packets / 190 events / 18 organs / 189 Lean nodes; Galileo read-only PASS/no findings."
+    ]
+  },
+  "schema_version": 1
+}
