@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T17:57:23.464525Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "337b0cf07fc43ed845d935e9244f8ed7ac280191",
+  "content_sha256": "66782d1dc3d3a45f7a5560a6ba7ffee06f7ffacd137d9c262122fe0966764834",
+  "id": "20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct assigned codex-program-custody-author session must bind this exact closure event ID/content hash into the prereg manifest, commit that final candidate, record exactly one freeze_candidate receipt, bind it in the packet, require immediate postcommit strict PASS, render views, close, and stop for a fresh prereg referee."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T174839Z-codex-sol-4df0d507",
+    "status": "complete",
+    "summary": "Introduced OPS-PROGRAM-INTEGRATION-CUSTODY at commit 337b0cf07fc43ed845d935e9244f8ed7ac280191/tree b9ffe77e6ae8befb29bdafdbb76a0e9afb1bea4b. The only non-closure event written under the explicitly authorized bootstrap prefix is packet-created decision 20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70, content SHA-256 3008d5981d7037e47b546bbb644c3da7dd0cd302abd9645a34b46114a752a15f, file SHA-256 d4b8decb9f4790727b6e1b9597da5873fad3a707f87bfc184fd9cbece4747f32. The manifest pins program base 089616b, OPS 63d4439, no-ff anchor tree 045d48f, 76 imported paths SHA bb1ee598, zero conflicts/both-touched, and the historical whitespace scar. No merge, transition, CI, code, policy, schema, test, Lean, science, WIRE, semantic hostile-rig, N2, or runtime action.",
+    "validation": [
+      "Precommit and postcommit strict PASS at 26 claims/10 packets/216 events/18 organs/187 Lean nodes; views current; exact imported path list 76/bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; total packet scope 81/b7dc3e23d006ff277786d5c626ebe31f9fbba1a379a6889a16ec316596b41ef0."
+    ]
+  },
+  "schema_version": 1
+}
