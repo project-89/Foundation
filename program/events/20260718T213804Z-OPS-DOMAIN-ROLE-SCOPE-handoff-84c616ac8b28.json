@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T21:38:04.582641Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "1174d20291158b056ff4f884101139799600079b",
+  "content_sha256": "84c616ac8b28b7d8675d03fdad4ac6e1b5a743778703c32e403a7bee8db64751",
+  "id": "20260718T213804Z-OPS-DOMAIN-ROLE-SCOPE-handoff-84c616ac8b28",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh codex-role-scope-builder lease at exact clean Phase A descendant for packet, generated views, and only the two versioned manifest paths; author and receipt those manifests, register one new present built_candidate, then stop for fresh built review before execution."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T213527Z-codex-role-scope-builder-63a2a271",
+    "status": "complete",
+    "summary": "Phase A completed the versioned OPS-DOMAIN-ROLE-SCOPE execution-closeout scope repair only. Transition commit d89004427450b8b2b797477d54b10fcbab2c443b reopens blocked->building for manifest closeout without code, policy, schema, tests, claims, or science changes. Scope-only commit 1174d20291158b056ff4f884101139799600079b adds exactly six versioned future evidence paths and preserves the existing verified software manifest/receipt unchanged. No artifact rows, manifests, execution, tests, full CI, Lake, adjudication, or other packet/worktree mutations occurred.",
+    "validation": [
+      "./foundationctl check --strict: PASS, 29 claims, 11 packets, 204 events, 18 organs, 189 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
