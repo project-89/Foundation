@@ -1,0 +1,32 @@
+{
+  "actor": "codex-phy-topology-built-referee",
+  "at": "2026-07-18T12:46:00.381709Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "acd9843cbb4ac15c5d431777d90514134e8d185a",
+  "content_sha256": "67dc674eb4a699416088d39c5166c3a4e850c423ae6e4024877820478772604e",
+  "id": "20260718T124600Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-67dc674eb4a6",
+  "kind": "referee",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T081212Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-16d51e6a2c89",
+      "20260718T081352Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-f3cc5e36a41b",
+      "20260718T081519Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-dfe0f6e7294b",
+      "20260718T081646Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-b73f6a6eca97",
+      "20260718T081816Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-0439c08ff4c7",
+      "20260718T081943Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-197aae4f8174",
+      "20260718T082119Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3e25bfaed4ae"
+    ],
+    "independence": "Fresh built_rig_referee actor with a narrow non-overlapping lease independently inspected exact source, frozen v2.2 design, all seven receipts, all 74 input bundles, all M01-M12 materialized byte cohorts, dependency boundaries, and execution locks. The coordinator/builder did not author the verdict. No rig, reference, certificate, predicate, mutation, Rust test/run, simulation, Lake, full CI, parent write, or downstream physics action occurred.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/PHY_TOPOLOGY_INSTRUMENT_BUILT_REFEREE_2026-07-18.md",
+    "review_kind": "built_rig",
+    "reviewed_commit": "acd9843cbb4ac15c5d431777d90514134e8d185a",
+    "role": "built_rig_referee",
+    "session": "20260718T122722Z-codex-phy-topology-built-referee-bed2856e",
+    "sha256": "b35d1d26d0e6442e959f1a9fea2e24c103a1e5170b4ec1b53bed861519622c30",
+    "summary": "FATAL: the exact execution-forbidden candidate preserves 74 addressed inputs, M01-M12 bytes, and zero execution, but violates the frozen pre-review materialization gate and lacks a runnable orchestrator, dressed-current path, MPFR atan reference, S0/homotopy certificate machinery, and mandatory predicate engine; author/design amendment and a new candidate are required.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
