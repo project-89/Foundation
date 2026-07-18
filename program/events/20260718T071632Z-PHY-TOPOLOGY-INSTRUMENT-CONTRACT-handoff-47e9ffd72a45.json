@@ -1,0 +1,28 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T07:16:32.220464Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "63a2cf210351040618b94dd6298a3a31a8a70b0e",
+  "content_sha256": "47e9ffd72a4562a581c42be2fc660eea592ea7c5b7a2f8e3162a64b4b625f9f9",
+  "id": "20260718T071632Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-47e9ffd72a45",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260718T071312Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-63053372f228.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Author role must bind each historical freeze-candidate row to its immutable receipt without altering artifact bytes, commit that packet-only metadata repair, then a fresh referee session must review current HEAD and freeze only the exact v2.2 cohort."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T070942Z-codex-phy-topology-referee-555e3ae5",
+    "status": "paused",
+    "summary": "Recorded a current-commit PASS re-attestation over unchanged v2.2 bytes, but freeze failed closed because packet artifact rows lack receipt_event_id/hash/bytes/commit identity and therefore cannot form the required single receipt-introduction cohort. No transition, build, or execution occurred.",
+    "validation": [
+      "v2.2 cohort diff bec5ae2..63a2cf2 => empty; record-referee event 20260718T071312Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-63053372f228 emitted; transition rejected every unbound receipt and found no exact cohort."
+    ]
+  },
+  "schema_version": 1
+}

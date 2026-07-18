@@ -1,0 +1,38 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T07:13:12.824813Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "63a2cf210351040618b94dd6298a3a31a8a70b0e",
+  "content_sha256": "63053372f22892bf027d16c497f7fed02bccceec78053804ff852844a3a39de2",
+  "id": "20260718T071312Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-63053372f228",
+  "kind": "referee",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T014800Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d3d7d9f0b6bd",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-1718c1de6259",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-23e69bfc6720",
+      "20260718T015255Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-ef8190ef6589",
+      "20260718T024133Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-b538df84e228",
+      "20260718T024134Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-57a2d2ee2987",
+      "20260718T025402Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-9d7709de37be",
+      "20260718T040620Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-c558574ff99f",
+      "20260718T040821Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-cebdc019a6a0",
+      "20260718T041007Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3f1e803eed52",
+      "20260718T041146Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-03a287076839",
+      "20260718T041332Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-352e0711b443",
+      "20260718T041516Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-deefe65fce94"
+    ],
+    "independence": "The design verdict was produced by the prior distinct FATAL-capable referee. This lifecycle referee independently verified zero byte diff across every v2.2 cohort artifact and its PASS report between bec5ae2 and current HEAD; no authoring, builder work, instrument execution, mutation execution, or scientific inference occurred.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_2_2026-07-18.md",
+    "review_kind": "design",
+    "reviewed_commit": "63a2cf210351040618b94dd6298a3a31a8a70b0e",
+    "role": "referee",
+    "session": "20260718T070942Z-codex-phy-topology-referee-555e3ae5",
+    "sha256": "3d3e6531fcf51f8591d17ba02085775e2caebd2284c643ebf768952e9ee0d796",
+    "summary": "PASS lifecycle re-attestation: the exact v2.2 cohort and report bytes are unchanged from the independent PASS at bec5ae2; only receipt, integration, handoff, proposal, and fail-closed lifecycle records differ. This binds the preserved verdict to current candidate 63a2cf2 and authorizes freeze only, never execution.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
