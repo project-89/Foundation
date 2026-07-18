@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-07-18T14:58:48.056238Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "aa8136c9f6923551f0971db2915769e6e7a910cc",
+  "content_sha256": "d83b8a7c1408d75f0b2690b9834b3becb079e5435466ad12302776021ab4b6a6",
+  "id": "20260718T145848Z-FND-LEAN-MIND-BRIDGES-handoff-d83b8a7c1408",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "A fresh author must create a versioned successor with a runnable two-argument receipt command, deterministic final-layout/inventory generation, in-crate toolchain capture, regenerated content-addressed evidence, and then request fresh independent review. Packet remains proposed."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T144830Z-fresh-runtime-referee-f7044d77",
+    "status": "complete",
+    "summary": "Independent v2 software referee complete. FATAL event 20260718T145805Z-FND-LEAN-MIND-BRIDGES-referee-107706f70c3c binds all eight receipts and report commit 6237475c21cd64d31fdf0a97d070ad6e99d76dd1. Runtime repairs survived static challenge, but the official runner command is invalid and the runner cannot reproduce the committed raw/runs/inventory cohort.",
+    "validation": [
+      "foundationctl strict pre-report PASS; exact base/derived hashes and production quarantine identity verified; receipt-recorded runner command replay exits 64; no Cargo, rustc, Lake, full CI, production write, transition, or rotation."
+    ]
+  },
+  "schema_version": 1
+}
