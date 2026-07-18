@@ -1,0 +1,260 @@
+{
+  "schema_version": "phy-topology-instrument-fixture-catalog-v2",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "execution_authorized": false,
+  "bindings": {
+    "fixture_schema_sha256": "b4c353417ab99e2e2d7737cdb7fbd7e87bca1dcecd07d506253e725e7cd1bbe1",
+    "negative_contract_sha256": "d47e6b2d595f238a9e82ddd11b12358a886bd1b44478f9ba6b3c7432dd60b942",
+    "lean_module_sha256": "fc6b8ec60610ef139e80e8b7e68396d4b70f3666d2a375a3cc52dc093a131934",
+    "topology_rs_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647",
+    "frame_rs_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c",
+    "graph_rs_sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06"
+  },
+  "canonical_encodings": {
+    "json": "RFC 8785 JCS, UTF-8, finite numbers forbidden in favor of integers/rationals/hex words where applicable",
+    "f32": "eight lowercase hexadecimal digits encoding the IEEE-754 binary32 word in big-endian display order",
+    "mat3": "nine f32 words in row-major order",
+    "indices": "zero-based unsigned integers",
+    "orientation": "ordered vertex tuple plus coefficient +1 or -1"
+  },
+  "current_meter_evaluation_order": {
+    "matrix_product_entry": "For each row-major output entry, evaluate (a0*b0 + a1*b1) + a2*b2 with binary32 rounding after each multiplication and addition, in source order.",
+    "numerator": "((((tr_ab - (tr_a * tr_b)) + tr_a) + tr_b) - 1.0f32), rounding after every operation.",
+    "denominator": "(((1.0f32 + tr_a) + tr_b) + tr_ab), rounding after every addition.",
+    "branch": "Contribute atan(numerator/denominator) iff abs(denominator) > 0x322bcc77; otherwise contribute +0x00000000.",
+    "site_pair_order": "site i ascending; raw/deduplicated entry position a ascending; b ascending over a+1..degree; no sorting unless the named fixture construction sorts before freezing bytes.",
+    "bare_total": "One binary32 q_total prefix across all accepted pair summands, then divide once by binary32 (4.0f32 * PI).",
+    "per_site": "One binary32 q_i prefix per site, divide each q_i by binary32 (4.0f32 * PI), store sites ascending.",
+    "dressed_total": "Build dressed links in raw src/dst index order, then one binary32 q_total prefix over sites and raw outgoing entry-pairs, then divide once.",
+    "required_materialized_traces": [
+      "ordered pair indices",
+      "tr_a",
+      "tr_b",
+      "tr_ab",
+      "numerator",
+      "denominator",
+      "branch-taken bit",
+      "atan word",
+      "accumulation prefix",
+      "site result",
+      "total result"
+    ]
+  },
+  "generators": {
+    "diamond_graph": {
+      "authority": "verbatim graph.rs snapshot bound above",
+      "function": "DiamondGraph::cubic_3d",
+      "site_count": "2*L^3",
+      "raw_directed_edge_count_for_L_ge_2": "8*L^3",
+      "deduplication": "build_site_neighbors retains first raw destination occurrence per site",
+      "special_L1": "four identical undirected (A,B) inputs become four parallel entries in each direction; deduplicated degree is one and raw outdegree is four"
+    },
+    "G24": {
+      "definition": "All 3x3 signed-permutation integer matrices with determinant +1.",
+      "enumeration": "Enumerate permutations of [0,1,2] lexicographically, then sign triples [-1,-1,-1] through [1,1,1] lexicographically; retain determinant +1; encode entries as exact 0x00000000, 0x3f800000 or 0xbf800000; sort retained row-major word tuples lexicographically.",
+      "count": 24
+    },
+    "pure_gauge": {
+      "site_frame": "R_i = G24[i mod 24]",
+      "directed_link": "V_ij = R_i * transpose(R_j) using exact signed-permutation multiplication",
+      "reverse_link": "V_ji = transpose(V_ij)",
+      "expected_dressed_relative": "transpose(R_i) * V_ij * R_j = identity exactly"
+    },
+    "smooth_periodic_rz": {
+      "site_decode": "For site i, cell=floor(i/2), ix=floor(cell/L^2). Both sublattice sites share ix.",
+      "angle": "theta_i = (1/16)*sin(2*pi*ix/L) radians",
+      "frame": "Rz(theta_i)",
+      "directed_link": "V_ij = R_i * transpose(R_j)",
+      "reference_arithmetic": "MPFR precision 256 bits, round each stored matrix/link entry once to nearest-ties-even binary32",
+      "triviality_certificate": "Explicit homotopy theta_i(t)=t*theta_i for t in [0,1], with periodic site indexing fixed.",
+      "numeric_null_policy": "An independently generated outward-rounded interval certificate must contain zero; its bound is frozen before Rust execution and may not be enlarged afterward. Exact identity and signed-permutation pure-gauge controls remain bitwise-zero criteria."
+    },
+    "boundary_delta4": {
+      "vertices": [0, 1, 2, 3, 4],
+      "ambient_orientation": [0, 1, 2, 3, 4],
+      "oriented_boundary_cells": [
+        {"vertices": [1, 2, 3, 4], "coefficient": 1},
+        {"vertices": [0, 2, 3, 4], "coefficient": -1},
+        {"vertices": [0, 1, 3, 4], "coefficient": 1},
+        {"vertices": [0, 1, 2, 4], "coefficient": -1},
+        {"vertices": [0, 1, 2, 3], "coefficient": 1}
+      ],
+      "target_selected_cell_level0": {"vertices": [0, 1, 2, 3], "coefficient": 1}
+    },
+    "barycentric_subdivision": {
+      "levels": [0, 1, 2],
+      "vertex_identity": "A new vertex is the canonical sorted tuple of vertices of one nonempty old simplex; shared faces share the same new vertex.",
+      "vertex_numbering": "Sort new vertex face-tuples first by tuple length, then lexicographically; assign consecutive zero-based ids.",
+      "top_cell_rule": "For each oriented old tetrahedron [v0,v1,v2,v3] and each permutation p of [0,1,2,3] in lexicographic order, emit [b({v_p0}), b({v_p0,v_p1}), b({v_p0,v_p1,v_p2}), b({v0,v1,v2,v3})] with coefficient old_coefficient*sign(p).",
+      "map_transport": "A barycenter vertex b(F) maps to b(sorted(unique(f(F)))); degenerate repetitions are retained in the vertex map and contribute zero to signed top-cell preimages.",
+      "selected_target_cell": "At each level choose the identity-permutation descendant of the previous selected target cell; record its explicit ordered vertices and coefficient as a payload.",
+      "iteration": "Apply the same rules recursively to the level-(k-1) source, target and vertex map."
+    },
+    "signed_preimage_certificate": {
+      "input": "Explicit source/target oriented complexes, simplicial vertex map, subdivision transport and selected oriented target top-cell.",
+      "algorithm": "For every source oriented top-cell in canonical order, map its ordered vertices. Add zero if the images repeat or do not equal the selected target vertex set. Otherwise add source_coefficient*target_coefficient*sign(permutation from mapped order to selected target order).",
+      "result": "Exact integer sum.",
+      "trace": "Emit one canonical record per source top-cell containing mapped tuple, degeneracy bit, permutation sign and signed contribution.",
+      "independence": "The certificate implementation is separately authored, may not import the successor estimator or fixture generator, and is reviewed from its dependency graph and exact source bytes."
+    }
+  },
+  "current_meter_controls": [
+    {
+      "control_id": "C0-IDENTITY-TRACE",
+      "fixture_class": "identity-null",
+      "construction": "One dummy degree-four site with identity center and four identity raw neighbor entries.",
+      "scales": [1],
+      "required_fact": "Every pair has traces (3,3,3), numerator -1, denominator 10 and a negative nonzero atan word; scientific exact-zero null fails if conformance passes."
+    },
+    {
+      "control_id": "N0-BARE-IDENTITY",
+      "fixture_class": "identity-null",
+      "construction": "Diamond graph, identity frames, deduplicated neighbors, bare function.",
+      "scales_L": [2, 4, 8, 16],
+      "scientific_criterion": "exact binary32 signed zero",
+      "expected_characterization": "nonzero negative extensive floor"
+    },
+    {
+      "control_id": "N1-DRESSED-IDENTITY",
+      "fixture_class": "identity-null",
+      "construction": "Diamond graph, identity frames, identity raw directed links, dressed function.",
+      "scales_L": [2, 4, 8, 16],
+      "scientific_criterion": "exact binary32 signed zero",
+      "expected_characterization": "nonzero negative extensive floor"
+    },
+    {
+      "control_id": "N2-GLOBAL-G24",
+      "fixture_class": "global-rotation-null",
+      "construction": "L=2 diamond graph; one fixture for each common frame in canonical G24; identity links.",
+      "scales_L": [2],
+      "variants": 24,
+      "scientific_criterion": "exact binary32 signed zero"
+    },
+    {
+      "control_id": "N3-LOCAL-PURE-GAUGE-G24",
+      "fixture_class": "local-pure-gauge-null",
+      "construction": "Diamond graph with canonical G24 site frames and pure-gauge links.",
+      "scales_L": [2, 4, 8, 16],
+      "scientific_criterion": "exact binary32 signed zero",
+      "lean_declaration": "Foundation.Rung2.TopologyInstrument.pureGaugeFiniteTotalRef_eq"
+    },
+    {
+      "control_id": "S0-SMOOTH-PERIODIC-RZ",
+      "fixture_class": "smooth-trivial-null",
+      "construction": "Smooth periodic Rz generator and explicit t-homotopy above, with pure-gauge links.",
+      "scales_L": [8, 16, 32],
+      "scientific_criterion": "independently frozen outward interval contains zero"
+    },
+    {
+      "control_id": "A0-L1-PARALLEL",
+      "fixture_class": "parallel-edge-adversary",
+      "construction": "DiamondGraph::cubic_3d(1), identity frames/links; compare bare deduplicated and dressed raw-entry paths.",
+      "scales_L": [1],
+      "required_fact": "Bare skips degree one and returns zero; dressed counts four raw entries and six pairs per site."
+    },
+    {
+      "control_id": "A1-OUTGOING-ORDER",
+      "fixture_class": "outgoing-order-adversary",
+      "construction": "For L=2 freeze original, reverse, rotate-left-one and destination-then-original-index stable-sort permutations of each raw outgoing list.",
+      "scales_L": [2],
+      "required_fact": "Every local prefix is exposed; no implementation may silently canonicalize order."
+    },
+    {
+      "control_id": "CUT-POS-NEG",
+      "fixture_class": "cutoff-adversary",
+      "construction": "Use center I, A=diag(-1,0,0), B=diag(0,delta,0), so traces are (-1,delta,0) and denominator is delta under source order.",
+      "delta_words": [
+        {"case": "positive-below", "hex": "322bcc76", "value": "9.99999905104687e-9", "branch": false},
+        {"case": "positive-at", "hex": "322bcc77", "value": "9.99999993922529e-9", "branch": false},
+        {"case": "positive-above", "hex": "322bcc78", "value": "1.000000082740371e-8", "branch": true},
+        {"case": "negative-below", "hex": "b22bcc76", "value": "-9.99999905104687e-9", "branch": false},
+        {"case": "negative-at", "hex": "b22bcc77", "value": "-9.99999993922529e-9", "branch": false},
+        {"case": "negative-above", "hex": "b22bcc78", "value": "-1.000000082740371e-8", "branch": true}
+      ]
+    },
+    {
+      "control_id": "BRANCH-ATAN-VS-ATAN2",
+      "fixture_class": "atan-branch-adversary",
+      "construction": "Center I, first neighbor frame -I, second neighbor frame zero. Then A=-I, B=0, tr(A)=-3, tr(B)=tr(AB)=0, numerator=-4 and denominator=-2.",
+      "required_fact": "Source atan(n/d)=atan(2) is positive; atan2(-4,-2) lies in the third quadrant and is negative."
+    },
+    {
+      "control_id": "SHAPE-REJECT",
+      "fixture_class": "malformed-preflight-only",
+      "variants": [
+        "src/dst length mismatch",
+        "gauge/src length mismatch",
+        "out-of-range node index",
+        "frames.len different from n_nodes",
+        "n_edges inconsistent with raw arrays",
+        "nonfinite matrix word",
+        "broken reverse-link transpose declaration"
+      ],
+      "required_fact": "Preflight rejects before target or reference invocation; emits only RIG_INVALID_PROVENANCE."
+    }
+  ],
+  "successor_degree_controls": [
+    {
+      "control_id": "K0-CONSTANT",
+      "fixture_class": "known-degree-zero",
+      "source": "one oriented boundary_delta4",
+      "target": "one oriented boundary_delta4",
+      "vertex_map": [0, 0, 0, 0, 0],
+      "levels": [0, 1, 2],
+      "independent_degree": 0
+    },
+    {
+      "control_id": "K0-STAR-NONCONSTANT",
+      "fixture_class": "known-degree-zero",
+      "source": "one oriented boundary_delta4",
+      "target": "one oriented boundary_delta4",
+      "vertex_map": [0, 1, 2, 3, 0],
+      "image_subcomplex": "closed target tetrahedron on vertices [0,1,2,3], hence contractible",
+      "homotopy_certificate": "simplicial contiguity/chain contraction to target vertex 0 is emitted and independently replayed; this is a finite PL trivial control, not a continuum smoothness claim",
+      "levels": [0, 1, 2],
+      "independent_degree": 0
+    },
+    {
+      "control_id": "K1-IDENTITY",
+      "fixture_class": "known-degree-plus-one",
+      "source": "one oriented boundary_delta4",
+      "target": "one oriented boundary_delta4",
+      "vertex_map": [0, 1, 2, 3, 4],
+      "levels": [0, 1, 2],
+      "independent_degree": 1
+    },
+    {
+      "control_id": "K-1-SWAP01",
+      "fixture_class": "known-degree-minus-one",
+      "source": "one oriented boundary_delta4",
+      "target": "one oriented boundary_delta4",
+      "vertex_map": [1, 0, 2, 3, 4],
+      "levels": [0, 1, 2],
+      "independent_degree": -1
+    },
+    {
+      "control_id": "KADD-TWO-IDENTITIES",
+      "fixture_class": "known-degree-additivity",
+      "source": "disjoint oriented-chain union of two boundary_delta4 copies with vertex sets [0..4] and [5..9]",
+      "target": "one oriented boundary_delta4",
+      "vertex_map": [0, 1, 2, 3, 4, 0, 1, 2, 3, 4],
+      "additivity_scope": "disjoint oriented source-chain components only; no claim about connected sums or physical superposition",
+      "levels": [0, 1, 2],
+      "independent_degree": 2
+    }
+  ],
+  "materialization_gate": {
+    "required_before_build_review": [
+      "content-addressed fixture-generator source",
+      "content-addressed current independent-reference source",
+      "content-addressed successor estimator source",
+      "content-addressed independent certificate source",
+      "one schema-valid manifest and every explicit payload for each control/scale/variant",
+      "certificate dependency graph proving the stated no-import boundary",
+      "materialized negative cohort bound to the v2 negative contract"
+    ],
+    "current_state": "none exist; design review only",
+    "execution_authorized": false
+  }
+}

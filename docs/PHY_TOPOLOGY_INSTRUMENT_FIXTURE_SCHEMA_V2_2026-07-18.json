@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundation:phy-topology-instrument:fixture-manifest:v2",
+  "title": "PHY topology-instrument fixture manifest v2",
+  "description": "Design schema with disjoint current-meter characterization and successor-degree tracks. It structurally binds every scientific payload; it does not authorize materialization or execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "control_id",
+    "instrument_track",
+    "fixture_class",
+    "source_binding",
+    "numeric_contract",
+    "current_payload",
+    "oriented_payload",
+    "expected"
+  ],
+  "properties": {
+    "schema_version": {"const": "phy-topology-instrument-fixture-v2"},
+    "fixture_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "control_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]*$"
+    },
+    "instrument_track": {
+      "enum": ["current-meter-characterization", "successor-oriented-degree"]
+    },
+    "fixture_class": {
+      "enum": [
+        "identity-null",
+        "global-rotation-null",
+        "local-pure-gauge-null",
+        "smooth-trivial-null",
+        "parallel-edge-adversary",
+        "outgoing-order-adversary",
+        "cutoff-adversary",
+        "atan-branch-adversary",
+        "malformed-preflight-only",
+        "known-degree-zero",
+        "known-degree-plus-one",
+        "known-degree-minus-one",
+        "known-degree-additivity"
+      ]
+    },
+    "source_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parent_head",
+        "topology_rs_sha256",
+        "frame_rs_sha256",
+        "graph_rs_sha256",
+        "lean_module_sha256",
+        "negative_contract_sha256",
+        "fixture_generator_source",
+        "current_reference_source",
+        "successor_estimator_source",
+        "independent_certificate_source"
+      ],
+      "properties": {
+        "parent_head": {"const": "bb6aa28959148f6a24e6b17399af6a6b9eaffea0"},
+        "topology_rs_sha256": {"const": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647"},
+        "frame_rs_sha256": {"const": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c"},
+        "graph_rs_sha256": {"const": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06"},
+        "lean_module_sha256": {"const": "fc6b8ec60610ef139e80e8b7e68396d4b70f3666d2a375a3cc52dc093a131934"},
+        "negative_contract_sha256": {"const": "d47e6b2d595f238a9e82ddd11b12358a886bd1b44478f9ba6b3c7432dd60b942"},
+        "fixture_generator_source": {"$ref": "#/$defs/sourceArtifact"},
+        "current_reference_source": {
+          "oneOf": [{"$ref": "#/$defs/sourceArtifact"}, {"type": "null"}]
+        },
+        "successor_estimator_source": {
+          "oneOf": [{"$ref": "#/$defs/sourceArtifact"}, {"type": "null"}]
+        },
+        "independent_certificate_source": {
+          "oneOf": [{"$ref": "#/$defs/sourceArtifact"}, {"type": "null"}]
+        }
+      }
+    },
+    "numeric_contract": {
+      "oneOf": [
+        {"$ref": "#/$defs/currentNumericContract"},
+        {"$ref": "#/$defs/exactDegreeNumericContract"}
+      ]
+    },
+    "current_payload": {
+      "oneOf": [{"$ref": "#/$defs/currentPayload"}, {"type": "null"}]
+    },
+    "oriented_payload": {
+      "oneOf": [{"$ref": "#/$defs/orientedPayload"}, {"type": "null"}]
+    },
+    "expected": {"$ref": "#/$defs/expected"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"instrument_track": {"const": "current-meter-characterization"}}, "required": ["instrument_track"]},
+      "then": {
+        "properties": {
+          "fixture_class": {
+            "enum": [
+              "identity-null",
+              "global-rotation-null",
+              "local-pure-gauge-null",
+              "smooth-trivial-null",
+              "parallel-edge-adversary",
+              "outgoing-order-adversary",
+              "cutoff-adversary",
+              "atan-branch-adversary",
+              "malformed-preflight-only"
+            ]
+          },
+          "numeric_contract": {"$ref": "#/$defs/currentNumericContract"},
+          "current_payload": {"$ref": "#/$defs/currentPayload"},
+          "oriented_payload": {"type": "null"},
+          "source_binding": {
+            "properties": {
+              "current_reference_source": {"$ref": "#/$defs/sourceArtifact"},
+              "successor_estimator_source": {"type": "null"},
+              "independent_certificate_source": {"type": "null"}
+            }
+          },
+          "expected": {"properties": {"independent_degree": {"type": "null"}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"instrument_track": {"const": "successor-oriented-degree"}}, "required": ["instrument_track"]},
+      "then": {
+        "properties": {
+          "fixture_class": {
+            "enum": [
+              "known-degree-zero",
+              "known-degree-plus-one",
+              "known-degree-minus-one",
+              "known-degree-additivity"
+            ]
+          },
+          "numeric_contract": {"$ref": "#/$defs/exactDegreeNumericContract"},
+          "current_payload": {"type": "null"},
+          "oriented_payload": {"$ref": "#/$defs/orientedPayload"},
+          "source_binding": {
+            "properties": {
+              "current_reference_source": {"type": "null"},
+              "successor_estimator_source": {"$ref": "#/$defs/sourceArtifact"},
+              "independent_certificate_source": {"$ref": "#/$defs/sourceArtifact"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fixture_class": {
+            "enum": ["identity-null", "global-rotation-null", "local-pure-gauge-null"]
+          }
+        },
+        "required": ["fixture_class"]
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "properties": {
+              "scientific_criterion": {
+                "properties": {"kind": {"const": "exact-binary32-zero"}, "bound": {"const": 0}}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"fixture_class": {"const": "smooth-trivial-null"}}, "required": ["fixture_class"]},
+      "then": {
+        "properties": {
+          "instrument_track": {"const": "current-meter-characterization"},
+          "expected": {
+            "properties": {
+              "scientific_criterion": {
+                "properties": {"kind": {"const": "certified-interval-contains-zero"}, "bound": {"const": 0}}
+              }
+            }
+          },
+          "current_payload": {
+            "properties": {
+              "smooth_interval_certificate": {"$ref": "#/$defs/dataArtifact"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"fixture_class": {"const": "known-degree-zero"}}, "required": ["fixture_class"]},
+      "then": {"properties": {"expected": {"properties": {"independent_degree": {"const": 0}, "scientific_criterion": {"properties": {"kind": {"const": "exact-integer-degree"}, "bound": {"const": 0}}}}}}}
+    },
+    {
+      "if": {"properties": {"fixture_class": {"const": "known-degree-plus-one"}}, "required": ["fixture_class"]},
+      "then": {"properties": {"expected": {"properties": {"independent_degree": {"const": 1}, "scientific_criterion": {"properties": {"kind": {"const": "exact-integer-degree"}, "bound": {"const": 0}}}}}}}
+    },
+    {
+      "if": {"properties": {"fixture_class": {"const": "known-degree-minus-one"}}, "required": ["fixture_class"]},
+      "then": {"properties": {"expected": {"properties": {"independent_degree": {"const": -1}, "scientific_criterion": {"properties": {"kind": {"const": "exact-integer-degree"}, "bound": {"const": 0}}}}}}}
+    },
+    {
+      "if": {"properties": {"fixture_class": {"const": "known-degree-additivity"}}, "required": ["fixture_class"]},
+      "then": {"properties": {"expected": {"properties": {"independent_degree": {"const": 2}, "scientific_criterion": {"properties": {"kind": {"const": "exact-integer-degree"}, "bound": {"const": 0}}}}}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "fixture_class": {
+            "enum": ["parallel-edge-adversary", "outgoing-order-adversary", "cutoff-adversary", "atan-branch-adversary", "malformed-preflight-only"]
+          }
+        },
+        "required": ["fixture_class"]
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "properties": {
+              "scientific_criterion": {"properties": {"kind": {"const": "characterization-only"}, "bound": {"const": 0}}}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))(?!.*//).+$"
+    },
+    "sourceArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "bytes", "language", "entrypoint"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "language": {"enum": ["rust", "lean", "python", "json", "other"]},
+        "entrypoint": {"type": "string", "minLength": 1}
+      }
+    },
+    "dataArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "bytes", "count", "encoding"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "count": {"type": "integer", "minimum": 0},
+        "encoding": {
+          "enum": [
+            "canonical-json",
+            "little-endian-u32-v1",
+            "mat3-f32-hex-row-major-v1",
+            "indexed-f32-hex-v1",
+            "indexed-prefix-f32-hex-v1",
+            "ordered-pair-indices-v1",
+            "oriented-simplicial-complex-v1",
+            "orientation-chain-v1",
+            "simplicial-vertex-map-v1",
+            "subdivision-transport-v1",
+            "selected-oriented-cell-v1",
+            "signed-preimage-trace-v1",
+            "exact-integer-result-v1",
+            "smooth-homotopy-certificate-v1",
+            "interval-certificate-v1",
+            "evaluation-order-v1"
+          ]
+        }
+      }
+    },
+    "currentNumericContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "matrix_arithmetic",
+        "atan_comparison",
+        "constant_null_comparison",
+        "evaluation_order"
+      ],
+      "properties": {
+        "kind": {"const": "ieee754-binary32-current-meter-v2"},
+        "matrix_arithmetic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "bound"],
+          "properties": {"mode": {"const": "bitwise"}, "bound": {"const": 0}}
+        },
+        "atan_comparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "max_ulp", "reference"],
+          "properties": {
+            "mode": {"const": "ulp"},
+            "max_ulp": {"const": 1},
+            "reference": {"const": "independent-mpfr-round-to-nearest-ties-even"}
+          }
+        },
+        "constant_null_comparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "accepted_words", "bound"],
+          "properties": {
+            "mode": {"const": "bitwise-zero"},
+            "accepted_words": {"const": ["00000000", "80000000"]},
+            "bound": {"const": 0}
+          }
+        },
+        "evaluation_order": {"$ref": "#/$defs/dataArtifact"}
+      }
+    },
+    "exactDegreeNumericContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "comparison", "bound"],
+      "properties": {
+        "kind": {"const": "exact-integer-degree-v2"},
+        "comparison": {"const": "integer-equality"},
+        "bound": {"const": 0}
+      }
+    },
+    "currentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_nodes",
+        "n_edges_declared",
+        "src",
+        "dst",
+        "row_ptr",
+        "raw_outdegree",
+        "deduplicated_neighbors",
+        "frames",
+        "gauge_links",
+        "ordered_pair_schedule",
+        "ordered_pair_contributions",
+        "ordered_prefixes",
+        "site_results",
+        "reference_total"
+      ],
+      "properties": {
+        "n_nodes": {"type": "integer", "minimum": 1},
+        "n_edges_declared": {"type": "integer", "minimum": 0},
+        "src": {"$ref": "#/$defs/dataArtifact"},
+        "dst": {"$ref": "#/$defs/dataArtifact"},
+        "row_ptr": {"$ref": "#/$defs/dataArtifact"},
+        "raw_outdegree": {"$ref": "#/$defs/dataArtifact"},
+        "deduplicated_neighbors": {"$ref": "#/$defs/dataArtifact"},
+        "frames": {"$ref": "#/$defs/dataArtifact"},
+        "gauge_links": {"oneOf": [{"$ref": "#/$defs/dataArtifact"}, {"type": "null"}]},
+        "ordered_pair_schedule": {"$ref": "#/$defs/dataArtifact"},
+        "ordered_pair_contributions": {"$ref": "#/$defs/dataArtifact"},
+        "ordered_prefixes": {"$ref": "#/$defs/dataArtifact"},
+        "site_results": {"$ref": "#/$defs/dataArtifact"},
+        "reference_total": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+        "scalar_trace_case": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tr_a_hex", "tr_b_hex", "tr_ab_hex", "numerator_hex", "denominator_hex"],
+              "properties": {
+                "tr_a_hex": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                "tr_b_hex": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                "tr_ab_hex": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                "numerator_hex": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                "denominator_hex": {"type": "string", "pattern": "^[0-9a-f]{8}$"}
+              }
+            },
+            {"type": "null"}
+          ]
+        },
+        "smooth_interval_certificate": {
+          "oneOf": [{"$ref": "#/$defs/dataArtifact"}, {"type": "null"}]
+        }
+      }
+    },
+    "orientedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subdivision_level",
+        "source_complex",
+        "source_orientation",
+        "target_complex",
+        "target_orientation",
+        "simplicial_map",
+        "subdivision_transport",
+        "selected_target_cell",
+        "certificate_input_bundle",
+        "certificate_trace",
+        "certificate_result",
+        "smooth_homotopy_certificate"
+      ],
+      "properties": {
+        "subdivision_level": {"enum": [0, 1, 2]},
+        "source_complex": {"$ref": "#/$defs/dataArtifact"},
+        "source_orientation": {"$ref": "#/$defs/dataArtifact"},
+        "target_complex": {"$ref": "#/$defs/dataArtifact"},
+        "target_orientation": {"$ref": "#/$defs/dataArtifact"},
+        "simplicial_map": {"$ref": "#/$defs/dataArtifact"},
+        "subdivision_transport": {"$ref": "#/$defs/dataArtifact"},
+        "selected_target_cell": {"$ref": "#/$defs/dataArtifact"},
+        "certificate_input_bundle": {"$ref": "#/$defs/dataArtifact"},
+        "certificate_trace": {"$ref": "#/$defs/dataArtifact"},
+        "certificate_result": {"$ref": "#/$defs/dataArtifact"},
+        "smooth_homotopy_certificate": {
+          "oneOf": [{"$ref": "#/$defs/dataArtifact"}, {"type": "null"}]
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_behavior",
+        "scientific_criterion",
+        "independent_degree",
+        "expected_track_token"
+      ],
+      "properties": {
+        "reference_behavior": {"$ref": "#/$defs/dataArtifact"},
+        "scientific_criterion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "bound"],
+          "properties": {
+            "kind": {
+              "enum": [
+                "exact-binary32-zero",
+                "certified-interval-contains-zero",
+                "exact-integer-degree",
+                "characterization-only"
+              ]
+            },
+            "bound": {"const": 0}
+          }
+        },
+        "independent_degree": {"type": ["integer", "null"]},
+        "expected_track_token": {
+          "enum": [
+            "CURRENT_METER_CHARACTERIZATION_CONFORMANT",
+            "CURRENT_METER_CHARACTERIZATION_NONCONFORMANT",
+            "CURRENT_METER_NULL_VALID",
+            "CURRENT_METER_NULL_INVALID",
+            "TOPOLOGY_INSTRUMENT_VALID",
+            "TOPOLOGY_INSTRUMENT_INVALID",
+            "RIG_INVALID_PROVENANCE"
+          ]
+        }
+      }
+    }
+  },
+  "x_canonicalization": {
+    "encoding": "UTF-8",
+    "json": "RFC 8785 JCS",
+    "allow_nan_or_infinity": false,
+    "fixture_id_preimage": "Canonicalize the complete object after removing fixture_id, then prefix lowercase SHA-256 with sha256:.",
+    "post_review_mutation": "forbidden"
+  },
+  "x_cross_artifact_preflight": [
+    "Every path is bundle-relative, resolves without symlinks or traversal, and matches declared SHA-256, byte count, item count and encoding.",
+    "The certificate input bundle canonically repeats the source/target complex, both orientations, map, subdivision transport and selected target-cell hashes; the replay checker requires exact equality with the explicit fields.",
+    "The independent certificate source may not import the successor estimator or fixture-generator module; the built-rig referee audits dependency graphs and source hashes.",
+    "For current payloads, src.count = dst.count = n_edges_declared, row_ptr.count = n_nodes+1, indices are in range, and gauge_links.count equals src.count when non-null.",
+    "ordered_pair_schedule, ordered_pair_contributions and ordered_prefixes have one-to-one indexed entries under the frozen evaluation-order artifact.",
+    "The reviewed execution bundle must bind the exact negative-contract SHA-256 and materialized all-mutation cohort before scientific scoring."
+  ],
+  "x_status": "design-only; no fixtures materialized and no execution authorized"
+}

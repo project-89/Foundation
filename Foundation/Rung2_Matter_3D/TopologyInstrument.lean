@@ -160,6 +160,81 @@ theorem localGaugeEquivalentIdentity_summand (Ri Rj : Mat3)
       Real.arctan ((-1 : ℝ) / 10) := by
   rw [dressedRelative_pureGauge Ri Rj hRi hRj, matrixAtanSummandRef_one]
 
+/-- Two independently chosen outgoing pure-gauge links both reduce to identity,
+so an actual neighbor-pair summand has the same floor. -/
+theorem localGaugeEquivalentPair_summand (Ri Rj Rk : Mat3)
+    (hRi : Ri.transpose * Ri = 1)
+    (hRj : Rj.transpose * Rj = 1)
+    (hRk : Rk.transpose * Rk = 1) :
+    matrixAtanSummandRef
+        (dressedRelative Ri (Ri * Rj.transpose) Rj)
+        (dressedRelative Ri (Ri * Rk.transpose) Rk) =
+      Real.arctan ((-1 : ℝ) / 10) := by
+  rw [dressedRelative_pureGauge Ri Rj hRi hRj,
+    dressedRelative_pureGauge Ri Rk hRi hRk, matrixAtanSummandRef_one]
+
+/-- Four raw outgoing entries produce the six explicit unordered index pairs
+used by the current dressed Rust loop.  Neighbor matrices may repeat: this is
+an entry-multiplicity contract, not a distinct-neighbor theorem. -/
+noncomputable def pureGaugeDegreeFourLocalRef
+    (Ri R0 R1 R2 R3 : Mat3) : ℝ :=
+  let g (Rj : Mat3) := dressedRelative Ri (Ri * Rj.transpose) Rj
+  (matrixAtanSummandRef (g R0) (g R1) +
+      matrixAtanSummandRef (g R0) (g R2) +
+      matrixAtanSummandRef (g R0) (g R3) +
+      matrixAtanSummandRef (g R1) (g R2) +
+      matrixAtanSummandRef (g R1) (g R3) +
+      matrixAtanSummandRef (g R2) (g R3)) /
+    (4 * Real.pi)
+
+/-- The four-entry pure-gauge local expression equals the degree-four identity
+floor, for four independently selected exact orthogonal neighbor frames. -/
+theorem pureGaugeDegreeFourLocalRef_eq (Ri R0 R1 R2 R3 : Mat3)
+    (hRi : Ri.transpose * Ri = 1)
+    (hR0 : R0.transpose * R0 = 1)
+    (hR1 : R1.transpose * R1 = 1)
+    (hR2 : R2.transpose * R2 = 1)
+    (hR3 : R3.transpose * R3 = 1) :
+    pureGaugeDegreeFourLocalRef Ri R0 R1 R2 R3 =
+      degreeFourIdentityLocalRef := by
+  simp only [pureGaugeDegreeFourLocalRef]
+  rw [localGaugeEquivalentPair_summand Ri R0 R1 hRi hR0 hR1,
+    localGaugeEquivalentPair_summand Ri R0 R2 hRi hR0 hR2,
+    localGaugeEquivalentPair_summand Ri R0 R3 hRi hR0 hR3,
+    localGaugeEquivalentPair_summand Ri R1 R2 hRi hR1 hR2,
+    localGaugeEquivalentPair_summand Ri R1 R3 hRi hR1 hR3,
+    localGaugeEquivalentPair_summand Ri R2 R3 hRi hR2 hR3,
+    degreeFourIdentityLocalRef_eq]
+  ring
+
+/-- A finite four-entry neighbor schedule.  Repeated targets are allowed so the
+definition matches raw Rust edge-entry multiplicity. -/
+noncomputable def pureGaugeSiteRef {n : ℕ}
+    (R : Fin n → Mat3) (nbr : Fin n → Fin 4 → Fin n) (i : Fin n) : ℝ :=
+  pureGaugeDegreeFourLocalRef (R i)
+    (R (nbr i 0)) (R (nbr i 1)) (R (nbr i 2)) (R (nbr i 3))
+
+theorem pureGaugeSiteRef_eq {n : ℕ}
+    (R : Fin n → Mat3) (nbr : Fin n → Fin 4 → Fin n)
+    (hR : ∀ i, (R i).transpose * R i = 1) (i : Fin n) :
+    pureGaugeSiteRef R nbr i = degreeFourIdentityLocalRef := by
+  exact pureGaugeDegreeFourLocalRef_eq
+    (R i) (R (nbr i 0)) (R (nbr i 1)) (R (nbr i 2)) (R (nbr i 3))
+    (hR i) (hR (nbr i 0)) (hR (nbr i 1)) (hR (nbr i 2)) (hR (nbr i 3))
+
+/-- Exact-real finite total for the four-entry pure-gauge fixture. -/
+noncomputable def pureGaugeFiniteTotalRef {n : ℕ}
+    (R : Fin n → Mat3) (nbr : Fin n → Fin 4 → Fin n) : ℝ :=
+  ∑ i, pureGaugeSiteRef R nbr i
+
+/-- The composed site/total theorem requested by the design referee. -/
+theorem pureGaugeFiniteTotalRef_eq {n : ℕ}
+    (R : Fin n → Mat3) (nbr : Fin n → Fin 4 → Fin n)
+    (hR : ∀ i, (R i).transpose * R i = 1) :
+    pureGaugeFiniteTotalRef R nbr = identityTotalRef n := by
+  simp [pureGaugeFiniteTotalRef, pureGaugeSiteRef_eq R nbr hR,
+    identityTotalRef]
+
 /-- Degree-four local reference evaluated on a common orthogonal frame and identity gauge links. -/
 noncomputable def globalRotatedIdentityLocalRef (H : Mat3) : ℝ :=
   6 * matrixAtanSummandRef (dressedRelative H 1 H) (dressedRelative H 1 H) /
@@ -192,5 +267,8 @@ def node_topology_identity_floor : NodeMeta :=
 #print axioms globalRotatedIdentityLocalRef_neg
 #print axioms dressedRelative_pureGauge
 #print axioms localGaugeEquivalentIdentity_summand
+#print axioms localGaugeEquivalentPair_summand
+#print axioms pureGaugeDegreeFourLocalRef_eq
+#print axioms pureGaugeFiniteTotalRef_eq
 
 end Foundation.Rung2.TopologyInstrument
