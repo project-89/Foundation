@@ -65,11 +65,18 @@
       "event_id": "20260717T233952Z-OPS-DOMAIN-ROLE-SCOPE-transition-5f5c585f62ae",
       "reason": "Fresh design referee passed exact-path, actor-alias, revocation, and non-promotion review for the complete freeze-candidate receipt cohort.",
       "stage": "frozen"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-18T00:05:59.199926Z",
+      "event_id": "20260718T000559Z-OPS-DOMAIN-ROLE-SCOPE-transition-66e399684144",
+      "reason": "Frozen exact domain role-scope design passed fresh review; builder is starting software punch closure and built-candidate manifest work.",
+      "stage": "building"
     }
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "Builder transitions to building, closes the three software punches, records an immutable built-candidate manifest, and submits exact committed bytes to fresh-role-scope-built-referee.",
+  "next_action": "Close record-import denial, ordinary prefix regression, and legacy role-scope exactness checks; record immutable software manifest for fresh built review.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
@@ -83,7 +90,7 @@
     "orchestrator": "michael",
     "referee": "fresh-role-scope-referee"
   },
-  "stage": "frozen",
+  "stage": "building",
   "success_criteria": [
     "domain_architect is a known policy role and has no lifecycle transition authority",
     "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
