@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-18T07:28:05.012541Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "759b002c862dc1dfe1a26d8ac8aa84fd321616a1",
+  "content_sha256": "21fa65b5dd532de547f11173467e769a0f58e117c02263d00c325a6c2d0b5d1e",
+  "id": "20260718T072805Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-21fa65b5dd53",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh referee session must review current clean HEAD, bind exactly the six v2.2 cohort receipts, and transition proposed to frozen atomically."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T072149Z-codex-phy-topology-author-4f37d597",
+    "status": "complete",
+    "summary": "Bound all 14 historical freeze-candidate rows to their exact immutable artifact receipts at commit 759b002; no artifact content changed. Legacy/v2/v2.1 generations remain active pending lawful supersession, and the six v2.2 rows form the newest single receipt-introduction cohort.",
+    "validation": [
+      "./foundationctl check --strict => PROGRAM CHECK PASS: 36 claims, 12 packets, 265 events, 18 organs, 188 Lean nodes; git diff --check and jq parse PASS."
+    ]
+  },
+  "schema_version": 1
+}
