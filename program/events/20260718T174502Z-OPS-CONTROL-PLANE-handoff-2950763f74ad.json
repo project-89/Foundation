@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T17:45:02.939274Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "f05cd706328f16c8474b3825a65c112411a9a405",
+  "content_sha256": "2950763f74ad025beb75b4caaf54d9178c5920d1d5b303f8a1717e384c82b5a9",
+  "id": "20260718T174502Z-OPS-CONTROL-PLANE-handoff-2950763f74ad",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Re-open only after resolving the post-enforcement packet-created decision-event bootstrap: the event must name the new packet, so it is not owned by an OPS-CONTROL-PLANE session under current session_owns_event_path semantics."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T174351Z-codex-sol-75b8d891",
+    "status": "blocked",
+    "summary": "Bootstrap author session closed before any custody design write because its requested program/events directory lease was broader than program-lead authorization. No packet, preregistration, merge, code, policy, schema, test, Lean, science, or lifecycle mutation was made.",
+    "validation": [
+      "Base remained exact f05cd706328f16c8474b3825a65c112411a9a405/tree 01cd7436dab1f9d19694141e1e46cfeca84d4078 before closure; no design paths changed."
+    ]
+  },
+  "schema_version": 1
+}
