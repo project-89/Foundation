@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T02:37:53.565184Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "b5de054ca25092f3858fdadbebfc7951e5ad0317",
+  "content_sha256": "3f7d2d909566fa84dbb8e4bcaae67ace79fe49c87a45ce4a91b3c8fd4cbc6365",
+  "id": "20260718T023753Z-OPS-CONTROL-PLANE-handoff-3f7d2d909566",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Role-separated author freezes the exact N=24/D=16 vehicle, factorial arms, fresh seeds, budgets, statistics, token algebra, and verifier contract in docs/CONTENT_ADDRESSED_WIRE_PREREG_2026-07-18.md; no verdict seed runs."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T023441Z-codex-sol-c36170af",
+    "status": "complete",
+    "summary": "Created LM-WIRE-CONTENT-ADDRESS through the fail-closed packet-create path and committed its packet, creation decision, and generated views atomically at b5de054. The scout is bounded to a clamped exact-key microcosm and cannot alter LM-ROUTING-DIRECTIONAL or architecture records.",
+    "validation": [
+      "./foundationctl check --strict; ./foundationctl render --check; joint birth parent b5de054^ equals authorization commit f4c65f0"
+    ]
+  },
+  "schema_version": 1
+}
