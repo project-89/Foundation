@@ -45,7 +45,17 @@
     {"kind": "receipt-hardening-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_2026-07-11.md", "status": "present"},
     {"kind": "receipt-hardening-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_REFEREE_RECEIPT_HARDENING_V2_2026-07-11.md", "status": "present"},
     {"kind": "causal-history-fatal", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REFEREE_2026-07-11.md", "status": "present"},
-    {"kind": "causal-history-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REREFEREE_2026-07-11.md", "status": "present"}
+    {"kind": "causal-history-pass", "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_HISTORY_REREFEREE_2026-07-11.md", "status": "present"},
+    {
+      "bytes": 5803,
+      "commit": "a08e5c166ec814b85de7819c363e1f4dd9aee3ab",
+      "gate_role": "built_candidate",
+      "kind": "control-plane-causal-review-replay-software-manifest",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_SOFTWARE_MANIFEST_2026-07-18.json",
+      "receipt_event_id": "20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1",
+      "sha256": "4c40304f2bc24ac174f991c1154b4949c16fd850873681f51f2371b420d6f430",
+      "status": "present"
+    }
   ],
   "history": [
     {"stage": "proposed", "at": "2026-07-11T08:00:00Z", "actor": "michael", "reason": "Requested durable multi-session and cross-provider Foundation coordination.", "legacy_import": true},
