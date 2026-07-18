@@ -17,8 +17,10 @@
   "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
   "evidence": [
     {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
-    {"kind":"audit-r2-referee","path":"docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md","repo":"foundation","status":"present","availability":"required"}
+    {"kind":"audit-r2-referee","path":"docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"migration-ledger","path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"migration-roadmap","path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.md","repo":"foundation","status":"present","availability":"required"}
   ],
   "strongest_falsifier": "The ladder fails if an old negative/open result disappears, a packet can authorize a downstream run before its prerequisites complete, or a finite formal/software result is promoted to physical identity without the named bridge observables.",
-  "next_obligation": "Freeze the migration ledger and open only the topology-instrument contract scout."
+  "next_obligation": "The migration ledger is content-addressed. Hand off only the topology-instrument scout for source custody and a Lean/preregistration design candidate; no rig execution or downstream packet is authorized."
 }

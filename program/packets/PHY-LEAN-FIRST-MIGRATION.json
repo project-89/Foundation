@@ -55,8 +55,26 @@
     "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json"
   ],
   "artifacts": [
-    {"kind":"migration-ledger","repo":"foundation","path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.json","status":"expected"},
-    {"kind":"migration-roadmap","repo":"foundation","path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.md","status":"expected"}
+    {
+      "kind":"migration-ledger",
+      "repo":"foundation",
+      "path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.json",
+      "status":"present",
+      "sha256":"5c39a691b1b64e173db7a05fac64d18601459df9f092a81cf6c5911553975420",
+      "bytes":13028,
+      "commit":"21761c59360a975e19ca440ce24ab16377f5e147",
+      "receipt_event_id":"20260718T010812Z-PHY-LEAN-FIRST-MIGRATION-artifact-e573a464afb2"
+    },
+    {
+      "kind":"migration-roadmap",
+      "repo":"foundation",
+      "path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.md",
+      "status":"present",
+      "sha256":"818ec76ac62a243f7231de6c874f5e1135681461a8c60dc62e15f09f8212de7d",
+      "bytes":7106,
+      "commit":"21761c59360a975e19ca440ce24ab16377f5e147",
+      "receipt_event_id":"20260718T010914Z-PHY-LEAN-FIRST-MIGRATION-artifact-627829477196"
+    }
   ],
   "audit_anchor": {
     "r1_graph_sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
@@ -83,5 +101,5 @@
       "event_id":"20260718T005811Z-PHY-LEAN-FIRST-MIGRATION-decision-40271a1e0bd0"
     }
   ],
-  "next_action": "Commit and receipt the migration ledger/roadmap, then hand off only the topology-instrument contract scout. Do not create executable electron, proton, force, atomic/nuclear, weak/electroweak or large-scale campaigns yet."
+  "next_action": "Hand off only PHY-TOPOLOGY-INSTRUMENT-CONTRACT to its author for exact source-byte imports and an immutable Lean/preregistration design candidate. Do not execute the rig or create downstream electron, proton, conformance, force, atomic/nuclear, weak/electroweak or large-scale packets."
 }
