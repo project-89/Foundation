@@ -1,0 +1,214 @@
+{
+  "schema_version": "domain-role-scope-execution-closeout-software-manifest-v1.0",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "kind": "domain-role-scope-execution-closeout-software-manifest-v1.0",
+  "gate_role": "built_candidate",
+  "status_contract": "present-until-fresh-built-review",
+  "objective": "Bind the versioned packet-scope repair and prospective execution contract that close the missing execution-gate lease surface without modifying or rerunning the already verified domain-role-scope implementation.",
+  "scope_amendment": {
+    "historical_design_path": "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+    "historical_design_bytes": 4604,
+    "historical_design_sha256": "36b724a1c8c4f4886e181c1b67bc3e6c24f9600dd4da4acea71c5ed195fc62a0",
+    "historical_design_blob": "81915c1dcd56a2d2ac7633433299fb2eff44e2a4",
+    "historical_freeze_receipt": "20260717T232152Z-OPS-DOMAIN-ROLE-SCOPE-artifact-ed9a9668788a",
+    "commissioned_base_commit": "69819eb907782d1379e61582eb45bbda4787cdc7",
+    "commissioned_base_tree": "7cfce67357c0bb332596a07939b04749ae4ccca3",
+    "blocked_to_building_commit": "d89004427450b8b2b797477d54b10fcbab2c443b",
+    "blocked_to_building_tree": "4de5a95212c6c81b0e2f79ea77520165378b5da6",
+    "scope_only_commit": "1174d20291158b056ff4f884101139799600079b",
+    "scope_only_tree": "17e6bb5494ddbd18544a0e116350103d433281b2",
+    "scope_handoff_commit": "3d64adc738d34338ddd364f79c0169fc9875b4cf",
+    "scope_handoff_tree": "4ffb9dab6d34ce5cc5f9cf32acc4e89ff9fb7f0a",
+    "scope_handoff_event": "20260718T213804Z-OPS-DOMAIN-ROLE-SCOPE-handoff-84c616ac8b28",
+    "packet_path": "program/packets/OPS-DOMAIN-ROLE-SCOPE.json",
+    "packet_blob": "270925eec48c73bd4127b8c98a8e1425377f46c9",
+    "packet_bytes": 7226,
+    "packet_sha256": "8bcd4ff3153f3c962f8e7a37201d7893596c142abe215cecf84e2b12941a7929",
+    "added_future_paths": [
+      "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_MANIFEST_V1_0_2026-07-18.json",
+      "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_MANIFEST_V1_0_2026-07-18.json",
+      "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_0_2026-07-18.md",
+      "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_LOG_V1_0_2026-07-18.txt",
+      "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_VERDICT_V1_0_2026-07-18.json",
+      "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_ADJUDICATION_V1_0_2026-07-18.md"
+    ],
+    "scope_rule": "These six concrete paths are the entire v1.0 execution-closeout expansion. No glob, implementation path, policy path, schema path, test path, claim path, or scientific output was added."
+  },
+  "execution_manifest": {
+    "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_MANIFEST_V1_0_2026-07-18.json",
+    "bytes": 12979,
+    "sha256": "71f27e00b8d1ee339e90eedaf2bc33ada7ee77b8e3d292afd6ee26b3d1ba5ebf",
+    "kind": "domain-role-scope-execution-manifest-v1.0",
+    "gate_role": "execution_manifest",
+    "required_registration_status": "verified",
+    "scope_candidate_commit": "3d64adc738d34338ddd364f79c0169fc9875b4cf",
+    "scope_candidate_tree": "4ffb9dab6d34ce5cc5f9cf32acc4e89ff9fb7f0a",
+    "execution_budget": "One operator invocation of the named focused unittest plus one operator invocation of ./foundationctl check --strict in one fresh isolated clone; no rerun."
+  },
+  "unchanged_control_plane_objects": [
+    {
+      "path": "foundationctl",
+      "blob": "ce12e25eee2b0aa51aea79e5e2635629f244ee98",
+      "bytes": 259385,
+      "sha256": "1a0dfec2339e1f04136240b947c75047d58911c39e5c3101c298ef4b11d6a487"
+    },
+    {
+      "path": "program/policy.json",
+      "blob": "c3df765b89e6d6e4cb7e4a8f495908a69c4052a3",
+      "bytes": 9633,
+      "sha256": "3d120a85d1fb3e3a764da42ec42ba2e996ed271d8c05823a2a6be3601840c6e1"
+    },
+    {
+      "path": "program/schema/packet.schema.json",
+      "blob": "430aaaf8769dc8856d8a7c0712cb1e0dc9917e77",
+      "bytes": 3792,
+      "sha256": "2035a574de011fd1730ec767c6a808e407e2490d73d82540c3b0531bd75e980c"
+    },
+    {
+      "path": "program/schema/event.schema.json",
+      "blob": "b373b052299998307763f82099b640fd01cec475",
+      "bytes": 831,
+      "sha256": "4f9d7ba3a872b1eb1b3ceb0e795dc67325f1f0500b23d23d90e9cc27e12c4158"
+    },
+    {
+      "path": "tests/test_foundationctl_integration.py",
+      "blob": "b2cc7dc8c571cdef188674efa669a233d678b610",
+      "bytes": 73605,
+      "sha256": "1de10c56cb2f5ff4618846578f80bf351b0ff57229cdfb972c670b6fa225c24c"
+    },
+    {
+      "path": "program/README.md",
+      "blob": "85c360f76acc5c2c4f3ed704b72fa3328d065a9b",
+      "bytes": 11920,
+      "sha256": "c7d1149558680d81566349fa2417d8c55bd6ed3bacf63ef5b3f2f18f54b180ea"
+    },
+    {
+      "path": "program/packets/PHY-FLUID-MIGRATION.json",
+      "blob": "0b2f034f03c3e25706e86d8b45b3e830e887661c",
+      "bytes": 4470,
+      "sha256": "10fdfb10c84123b55a592937c14cc09dea1d3ddc682a1aa0ec823ceb1ff8117c"
+    }
+  ],
+  "unchanged_object_proof": {
+    "range": "69819eb907782d1379e61582eb45bbda4787cdc7..3d64adc738d34338ddd364f79c0169fc9875b4cf",
+    "paths": [
+      "foundationctl",
+      "program/policy.json",
+      "program/schema/packet.schema.json",
+      "program/schema/event.schema.json",
+      "tests/test_foundationctl_integration.py",
+      "program/README.md",
+      "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+      "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+      "program/packets/PHY-FLUID-MIGRATION.json"
+    ],
+    "git_diff_exit": 0,
+    "meaning": "No bytes in the implementation, policy, schemas, focused test, operator documentation, historical design/software artifacts, or target fluid packet changed during the execution-closeout scope repair."
+  },
+  "historical_verified_built_receipt": {
+    "artifact_path": "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+    "artifact_blob": "f65dfac0095d7f0caa1d8fdb7ba9eb3ee5aad1a3",
+    "artifact_bytes": 4279,
+    "artifact_sha256": "84e80fa6711f3212aa88c3af50a558de6e5229840ad8a0ca880207cd6b862b93",
+    "event_id": "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517",
+    "event_content_sha256": "7442a33aa517ad174fc1a5d1718433be4778e1f2fbd67ef7b4b15388eff27a00",
+    "event_file_bytes": 1004,
+    "event_file_sha256": "d96a1db79e213df1c807b56fc0815f19f5f1cb7bf7910a88e0275e38993bbb36",
+    "event_commit": "970eceaed89f97819106f9a96b0473738ca391d1",
+    "gate_role": "built_candidate",
+    "status_before_new_review": "verified",
+    "historical_only": true,
+    "preservation_rule": "Do not edit, delete, re-record, or reinterpret this receipt or artifact. The new closeout built candidate supplements its execution lease surface; it does not claim a new implementation."
+  },
+  "new_receipt_cohort_contract": {
+    "manifest_introduction": "Commit exactly the two new manifest paths together and no other path. Both later artifact events must name that exact introduction commit and exact current artifact bytes.",
+    "record_artifact_invocation_count": 2,
+    "records": [
+      {
+        "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_MANIFEST_V1_0_2026-07-18.json",
+        "kind": "domain-role-scope-execution-manifest-v1.0",
+        "gate_role": "execution_manifest",
+        "status": "verified",
+        "expected_bytes": 12979,
+        "expected_sha256": "71f27e00b8d1ee339e90eedaf2bc33ada7ee77b8e3d292afd6ee26b3d1ba5ebf"
+      },
+      {
+        "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_MANIFEST_V1_0_2026-07-18.json",
+        "kind": "domain-role-scope-execution-closeout-software-manifest-v1.0",
+        "gate_role": "built_candidate",
+        "status": "present",
+        "expected_bytes": "bind after this file is finalized and before its single record-artifact invocation",
+        "expected_sha256": "bind after this file is finalized and before its single record-artifact invocation"
+      }
+    ],
+    "atomic_registration": "After exactly one record-artifact invocation per manifest, add both immutable event files and both exact packet artifact rows in one commit. At that commit the execution_manifest row is verified, the closeout built_candidate row is present, and no other new artifact row exists.",
+    "built_review_receipt_set": "The fresh software built referee must bind exactly the new closeout built_candidate receipt as the current built-candidate cohort. The execution-manifest receipt is separately checked as a verified execution gate and is not relabelled as a built candidate.",
+    "historical_status_rule": "The historical verified built receipt remains unchanged through Phase B registration. Any later event-sourced status rotation may occur only through a lawful fresh review transition; never hand-edit it."
+  },
+  "lifecycle_sequence": [
+    {
+      "step": 1,
+      "state": "blocked-to-building scope repair",
+      "status": "complete",
+      "authority": "codex-role-scope-builder Phase A",
+      "evidence": "d89004427450b8b2b797477d54b10fcbab2c443b and 3d64adc738d34338ddd364f79c0169fc9875b4cf"
+    },
+    {
+      "step": 2,
+      "state": "manifest and receipt registration",
+      "status": "this candidate",
+      "authority": "codex-role-scope-builder Phase B",
+      "rule": "Commit manifests, invoke record-artifact once per manifest, atomically register both events/rows, strict-check, rendered handoff, then stop."
+    },
+    {
+      "step": 3,
+      "state": "fresh built review",
+      "status": "future",
+      "authority": "fresh-role-scope-built-referee",
+      "rule": "Review exact scope repair, execution manifest, closeout manifest, receipt cohort, and unchanged object proof. PASS may transition building to ready_to_fire; FATAL must block."
+    },
+    {
+      "step": 4,
+      "state": "execution",
+      "status": "forbidden until step 3 PASS",
+      "authority": "foundation-ci",
+      "rule": "Use the verified execution manifest, transition lawfully to running, perform only its one-run protocol, and preserve both-way outputs."
+    },
+    {
+      "step": 5,
+      "state": "adjudication",
+      "status": "future",
+      "authority": "fresh-role-scope-adjudicator",
+      "rule": "Independently bind log/verdict receipts and choose only the policy-legal terminal outcome."
+    }
+  ],
+  "review_requirements": {
+    "review_kind": "software",
+    "assigned_actor": "fresh-role-scope-built-referee",
+    "fresh_session_required": true,
+    "review_that_finds_nothing": "failed review",
+    "must_attempt": [
+      "Substitute a code/policy/schema/test blob while preserving manifest prose.",
+      "Add a seventh scope path, a glob, a sibling path, or a descendant path.",
+      "Reuse or overwrite an output, duplicate either command, or run in a live worktree.",
+      "Detach raw streams from exits or omit the ordinary-prefix positive control.",
+      "Treat the historical software receipt as a new implementation receipt or promote science from this OPS execution."
+    ],
+    "pass_boundary": "A PASS authorizes only building-to-ready_to_fire for the exact new closeout built candidate. It does not itself authorize command launch, terminal adjudication, integration, or any claim/rung change."
+  },
+  "strongest_falsifiers": [
+    "Any control-plane implementation, policy, schema, focused test, README, target fluid packet, historical design, or historical software artifact differs across the commissioned repair range.",
+    "The packet admits an output path outside the six exact v1.0 additions or still lacks a required execution/log/verdict/adjudication path.",
+    "Either new receipt binds a different commit, kind, path, byte count, SHA-256, gate role, or status than this cohort contract.",
+    "More than one new present built_candidate exists, or the historical receipt is silently edited or re-recorded.",
+    "The future executor can pass after duplicate launch, stale scope, off-path write, promoting domain action, missing raw stream, or ordinary-prefix regression.",
+    "Any PASS is used as fluid, NS/CLR, formal theorem, security-audit, Living Mind, or architecture-rung evidence."
+  ],
+  "excluded_authority": [
+    "No focused test, strict execution run, full CI, Lake, Lean, GenViews, build, adjudication, or scientific command is authorized by this builder candidate.",
+    "No code, policy, schema, test, README, claim, proof, certificate, fluid, NS/CLR, semantic, WIRE, runtime, topology, N2, or Living Mind mutation is in scope.",
+    "No claim, theorem, empirical result, packet outside OPS-DOMAIN-ROLE-SCOPE, or architecture rung may receive credit.",
+    "Cooperative exact-path lease enforcement is not an OS sandbox or independent security audit."
+  ],
+  "builder_disposition": "Commit and receipt this exact two-manifest cohort, require strict replay, render a durable handoff, and stop for fresh built review. Do not execute the prospective manifest."
+}
