@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "PHY-LEAN-FIRST-MIGRATION",
+  "title": "Lean-first fundamental-physics migration program",
+  "lane": "physics",
+  "claim_ids": [
+    "PHY-LEAN-FIRST-MIGRATION-LADDER",
+    "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+    "PHY-ELECTRON-SLICE-CERTIFICATE",
+    "PHY-PROTON-SLICE-CERTIFICATE",
+    "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+    "PHY-FORCE-INSTRUMENT-CERTIFICATES",
+    "PHY-ATOMIC-NUCLEAR-SPECTROSCOPY",
+    "PHY-WEAK-ELECTROWEAK-BRIDGE",
+    "PHY-LARGE-SCALE-SIMULATION-GATE"
+  ],
+  "stage": "scout",
+  "priority": "P0",
+  "work_kind": "synthesis",
+  "objective": "Establish a provenance-preserving, machine-ordered Lean-first migration ladder that opens only exact finite claims and keeps every particle, force, law, atomic, nuclear and large-scale interpretation behind explicit bridge and conformance gates.",
+  "success_criteria": [
+    "The R1 88-edge graph, R1 FATAL, R2 repair cohort, R2 PASS-WITH-PUNCHES and all historical positive/negative artifacts remain content-addressed and visible",
+    "A machine-addressable ladder orders topology before electron/proton, electron/proton before cross-language conformance, conformance before force and atomic/nuclear instruments, and all of those before expensive simulations",
+    "Only the topology-instrument contract has an opened successor packet; downstream claim nodes do not authorize execution",
+    "Every rung separates exact finite formal/software claims from physical identity and nature-instantiation bridges",
+    "The three R2 referee punches are mandatory topology entry requirements",
+    "Weak/electroweak is explicitly open and blocks every all-four-forces or universe verdict until a real implementation receives its own provenance and contract"
+  ],
+  "prerequisites": [
+    {"packet":"PHY-NUCLEOGENESIS-AUDIT","acceptable_stages":["scout","complete"]}
+  ],
+  "roles": {
+    "orchestrator": "michael",
+    "scout": "codex-phy-migration-scout",
+    "author": "codex-phy-migration-author",
+    "referee": "codex-phy-migration-referee",
+    "builder": "codex-phy-migration-builder",
+    "built_rig_referee": "codex-phy-migration-built-referee",
+    "executor": "foundation-ci",
+    "adjudicator": "fresh-phy-migration-adjudicator",
+    "integrator": "codex-phy-migration-integrator"
+  },
+  "write_scope": [
+    "docs/PHY_LEAN_FIRST_MIGRATION_*",
+    "program/claims/PHY-LEAN-FIRST-MIGRATION-LADDER.json",
+    "program/claims/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json",
+    "program/claims/PHY-ELECTRON-SLICE-CERTIFICATE.json",
+    "program/claims/PHY-PROTON-SLICE-CERTIFICATE.json",
+    "program/claims/PHY-RUST-LEAN-REFERENCE-CONFORMANCE.json",
+    "program/claims/PHY-FORCE-INSTRUMENT-CERTIFICATES.json",
+    "program/claims/PHY-ATOMIC-NUCLEAR-SPECTROSCOPY.json",
+    "program/claims/PHY-WEAK-ELECTROWEAK-BRIDGE.json",
+    "program/claims/PHY-LARGE-SCALE-SIMULATION-GATE.json",
+    "program/packets/PHY-LEAN-FIRST-MIGRATION.json",
+    "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json"
+  ],
+  "artifacts": [
+    {"kind":"migration-ledger","repo":"foundation","path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.json","status":"expected"},
+    {"kind":"migration-roadmap","repo":"foundation","path":"docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.md","status":"expected"}
+  ],
+  "audit_anchor": {
+    "r1_graph_sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+    "r1_fatal_event": "20260718T000728Z-PHY-NUCLEOGENESIS-AUDIT-referee-44254009ae6a",
+    "r2_artifact_commit": "2a96ab883765da90a3e52bd663842523bc53be7b",
+    "r2_referee_event": "20260718T005246Z-PHY-NUCLEOGENESIS-AUDIT-referee-c5388e5aa253",
+    "r2_verdict": "PASS-WITH-PUNCHES"
+  },
+  "program_order": [
+    "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+    "PHY-ELECTRON-SLICE-CERTIFICATE + PHY-PROTON-SLICE-CERTIFICATE",
+    "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+    "PHY-FORCE-INSTRUMENT-CERTIFICATES",
+    "PHY-ATOMIC-NUCLEAR-SPECTROSCOPY",
+    "PHY-LARGE-SCALE-SIMULATION-GATE"
+  ],
+  "history": [
+    {
+      "stage":"scout",
+      "at":"2026-07-18T00:58:11.978091Z",
+      "actor":"codex-phy-migration-integrator",
+      "reason":"Establish a provenance-preserving Lean-first physics migration ladder after the repaired audit rereview; open no simulation and promote no physical identity.",
+      "initial":true,
+      "event_id":"20260718T005811Z-PHY-LEAN-FIRST-MIGRATION-decision-40271a1e0bd0"
+    }
+  ],
+  "next_action": "Commit and receipt the migration ledger/roadmap, then hand off only the topology-instrument contract scout. Do not create executable electron, proton, force, atomic/nuclear, weak/electroweak or large-scale campaigns yet."
+}

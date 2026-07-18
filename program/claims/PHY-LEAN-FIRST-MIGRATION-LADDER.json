@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-LEAN-FIRST-MIGRATION-LADDER",
+  "title": "Lean-first physics migration ordering",
+  "lane": "physics",
+  "statement": "The audited physics corpus is migrated only through precise finite claims in the order topology instrument, separately discriminated electron and proton candidates, Rust-Lean-independent-reference conformance, force and atomic/nuclear instruments, and finally preregistered large-scale simulations; no downstream rung borrows credibility from an upstream analogy or retrospective output.",
+  "scope": "A Foundation program-order and evidence-boundary claim over the pinned PHY-NUCLEOGENESIS-AUDIT artifacts. It does not assert that any physical particle, force, law, atom, nucleus, Standard Model, nucleogenesis process, or vacuum-creation mechanism has been derived.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A content-addressed migration ledger and its finite proof/software/experiment gates, distinct from the physical systems those future gates may test.",
+  "assumptions": [
+    "The R1 and R2 audit generations, receipts, failed routes, open bridges, and referee punches remain immutable provenance rather than being rewritten into a success narrative.",
+    "Only exact stated finite propositions enter Lean; physical interpretation remains a separately falsifiable bridge.",
+    "A downstream packet is not opened for execution merely because its name appears in the roadmap."
+  ],
+  "depends_on": ["PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"audit-r2-referee","path":"docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "The ladder fails if an old negative/open result disappears, a packet can authorize a downstream run before its prerequisites complete, or a finite formal/software result is promoted to physical identity without the named bridge observables.",
+  "next_obligation": "Freeze the migration ledger and open only the topology-instrument contract scout."
+}

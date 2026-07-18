@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-ATOMIC-NUCLEAR-SPECTROSCOPY",
+  "title": "Atomic and nuclear spectroscopy gate",
+  "lane": "physics",
+  "statement": "Hydrogen and deuterium claims require preregistered bound-state spectra and binding energies from separately certified electron, proton and force instruments; deuterium additionally requires an independently discriminated neutron, and transmutation requires product, conservation and nuclear-energy accounting.",
+  "scope": "Future atomic/nuclear finite studies. Co-location, radial deficit, opposite winding or aggregate topology ratios are retained only as sketches and cannot satisfy this claim.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "Specified bound-state Hamiltonian/instrument outputs and particle identities, distinguished from planted co-location or proxy counting.",
+  "assumptions": [
+    "Electron, proton and force-sector finite instruments have passed conformance.",
+    "A neutron identity gate precedes every deuteron or later nuclear claim.",
+    "Units, reference energies, finite-size errors and held-out observables are frozen."
+  ],
+  "depends_on": ["PHY-ELECTRON-SLICE-CERTIFICATE","PHY-PROTON-SLICE-CERTIFICATE","PHY-RUST-LEAN-REFERENCE-CONFORMANCE","PHY-FORCE-INSTRUMENT-CERTIFICATES"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "Separate controls remove the apparent binding, spectra/binding energies miss frozen targets outside uncertainty, neutron discrimination fails, or products/conservation cannot be identified.",
+  "next_obligation": "Remain unopened until electron, proton, conformance and finite force instruments complete."
+}

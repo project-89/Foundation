@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-PROTON-SLICE-CERTIFICATE",
+  "title": "Discriminating finite proton-candidate slice",
+  "lane": "physics",
+  "statement": "A stable or growing Skyrmion-like finite texture may be certified only for its exact charge, energy and stability observables; physical proton identity remains open until electric charge, baryon number, spin, fermionic statistics, mass gap, form factor, gauge representation and adversarial soliton alternatives are separately discriminated without target leakage.",
+  "scope": "A future finite proton-candidate packet after the topology instrument passes. It excludes retrospective proton/electron mass-formula agreement from proof of identity.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A specified finite frame/gauge texture and reference energy protocol, distinguished from a physical proton.",
+  "assumptions": [
+    "Topology-instrument validity is established first.",
+    "Reference-state reuse, boundary conditions and energy subtraction are explicit.",
+    "Measured target masses and after-the-fact formula choices are calibration evidence, not derivation."
+  ],
+  "depends_on": ["PHY-TOPOLOGY-INSTRUMENT-CONTRACT"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "The texture fails the certified topology/stability/energy controls, cannot exclude a generic soliton, or a reported mass result depends on target-guided selection or an unmatched reference state.",
+  "next_obligation": "Do not open the proton packet until the topology contract completes; then freeze one finite texture theorem and adversarial identity slate without claiming a physical proton."
+}

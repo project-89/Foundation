@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "title": "Finite topology-instrument contract",
+  "lane": "physics",
+  "statement": "For the exact degree-four identity fixture, the current parent Rust neighbor-pair formula has local value 6*atan(-1/10)/(4*pi) and extensive total 2*L^3 times that value; any successor charge instrument is admissible only after exact identity and gauge-equivalent nulls, orientation and sign laws, a known-degree planted positive, scale behavior, and Rust-Lean-independent-reference conformance are frozen and certified.",
+  "scope": "Exact finite graphs, frames, links, orientations and arithmetic matching the imported instrument bytes. A certificate identifies instrument behavior only; it does not identify a physical Skyrmion, electron, proton, charge density, mass density, atom, nucleus, or force.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "The explicitly imported Rust bare, dressed and per-site charge functions and a separately specified candidate finite-complex instrument, not continuum topology or a physical particle.",
+  "assumptions": [
+    "Graph adjacency, neighbor ordering, orientation, frame/link convention, gauge action and numeric representation are explicit fixture data.",
+    "The independent reference shares fixture bytes but no charge-computation code with Rust.",
+    "A planted positive has degree known independently of the candidate estimator and is not selected after observing its output."
+  ],
+  "depends_on": ["PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"repair-checker","path":"docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "Any identity or declared gauge-equivalent null is nonzero beyond the frozen bound, any planted-positive sign/degree or scale condition fails, or one local contribution differs across Rust, Lean evaluation and the independent reference.",
+  "next_obligation": "Import exact source bytes, write the Lean specification of what the current code computes, make planted negative controls automatic, preregister both-way tokens, and obtain design and built-rig reviews before execution."
+}

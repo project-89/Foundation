@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-FORCE-INSTRUMENT-CERTIFICATES",
+  "title": "Finite force-sector instrument certificates",
+  "lane": "physics",
+  "statement": "Electromagnetic, strong/Yang-Mills and gravitational computations are admitted only as separately certified finite instruments: EM must pass analytic sign and geometry fixtures, strong-sector claims require loop-size scaling rather than a point plaquette, and gravity must pass analytic Poisson/dimensional fixtures with source handling and backreaction status explicit.",
+  "scope": "Future finite diagnostic instruments after particle-slice conformance. It excludes weak/electroweak and does not assert continuum Maxwell, Yang-Mills or Einstein laws.",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "Specific finite diagnostic functions and fixtures, distinguished from complete physical force sectors or continuum laws.",
+  "assumptions": [
+    "Particle charge and mass inputs come only from already certified slices.",
+    "Dimensions, couplings, representations, boundary/source treatment and backreaction are explicit inputs.",
+    "Point agreement cannot establish a full force law or continuum sector."
+  ],
+  "depends_on": ["PHY-RUST-LEAN-REFERENCE-CONFORMANCE"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "Like-charge direction or analytic geometry is wrong, Wilson-loop scaling fails, gravity misses a nontrivial analytic fixture, or an instrument silently assumes the continuum law it claims to derive.",
+  "next_obligation": "Remain unopened until particle-slice conformance completes; weak/electroweak is handled by its separate open claim."
+}

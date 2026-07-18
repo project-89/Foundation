@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-WEAK-ELECTROWEAK-BRIDGE",
+  "title": "Weak and electroweak sector remains open",
+  "lane": "physics",
+  "statement": "At the pinned audit anchor, no weak/electroweak field representation, coupling, update law or discriminating observable is implemented in the Rust universe vehicle, and electroweak mixing plus W and Z masses remain open.",
+  "scope": "A source-byte and program-boundary statement at the audited parent snapshot, not a claim that the sector is impossible or that absence proves an alternative theory.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "The absent implementation and open bridge obligations at the pinned audit anchor, distinguished from the physical weak/electroweak sector.",
+  "assumptions": [
+    "A banner, analogy or point constant is not an implementation.",
+    "Implementation requires explicit state, representation, coupling, dynamics, observables and falsifiers.",
+    "Any future implementation receives a new provenance import and its own packet rather than rewriting this absence record."
+  ],
+  "depends_on": ["PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"audit-r2-referee","path":"docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "Pinned audited source bytes are shown to contain an explicit weak/electroweak representation, dynamics and observables omitted by the ledger.",
+  "next_obligation": "Keep the sector explicitly open. A future implementation must begin with exact source provenance and a separate finite contract before any all-four-forces or universe claim."
+}

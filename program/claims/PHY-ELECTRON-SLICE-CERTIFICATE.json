@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-ELECTRON-SLICE-CERTIFICATE",
+  "title": "Discriminating finite electron-candidate slice",
+  "lane": "physics",
+  "statement": "A phase vortex or scalar cosine-coupled excitation may be certified only as the exact finite carrier it implements; physical electron identity remains open until charge representation, transverse electron-photon response, Lorentz/Dirac structure, spin, fermionic statistics, locality/unitarity premises, mass and adversarial non-electron alternatives are separately discriminated.",
+  "scope": "A future finite electron-candidate packet after the topology instrument passes. The parent scalar-electron caveat and Furry trilinear obstruction remain binding negative facts.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A specified finite phase/frame/gauge excitation and its measured observables, distinguished from a physical spin-1/2 charged electron.",
+  "assumptions": [
+    "Topology-instrument validity is established first.",
+    "Wilson charge, spinor representation or charged coupling is counted as an added input unless separately derived.",
+    "Finite Pauli-matrix identities do not by themselves instantiate a relativistic fermion."
+  ],
+  "depends_on": ["PHY-TOPOLOGY-INSTRUMENT-CONTRACT"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "The candidate fails its frozen charge/representation/response tests, cannot exclude a neutral scalar or ordinary phase vortex, or requires unreported target-guided inputs.",
+  "next_obligation": "Do not open the electron packet until the topology contract completes; then specify one finite carrier theorem and one adversarial identity slate without claiming a physical electron."
+}

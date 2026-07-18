@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+  "title": "Rust-Lean-independent-reference conformance",
+  "lane": "physics",
+  "statement": "For each accepted finite physics slice, content-addressed fixtures determine graph, fields, orientation and parameters, and the Rust implementation, Lean-evaluable specification and independently implemented reference agree on every local contribution, aggregate and both-way outcome within an exact or preregistered numeric bound.",
+  "scope": "Translation validation for finite instruments only. Conformance proves implementation agreement with a specification, not that the specification describes nature.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "Three separately identified computations over identical immutable fixture bytes and toolchain receipts.",
+  "assumptions": [
+    "Reference code does not reuse Rust instrument logic.",
+    "Float width, evaluation order, tolerances and platform identity are frozen.",
+    "Every certificate exposes local values so aggregate cancellation cannot hide disagreement."
+  ],
+  "depends_on": ["PHY-TOPOLOGY-INSTRUMENT-CONTRACT","PHY-ELECTRON-SLICE-CERTIFICATE","PHY-PROTON-SLICE-CERTIFICATE"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-r2-referee","path":"docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "Any frozen local or aggregate value disagrees, a source or fixture hash drifts, or two implementations share the computation whose independence is claimed.",
+  "next_obligation": "Remain blocked until topology, electron-candidate and proton-candidate finite slices complete; then bind their exact cross-language certificates."
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-LARGE-SCALE-SIMULATION-GATE",
+  "title": "Large-scale physics simulation gate",
+  "lane": "physics",
+  "statement": "Genesis, universe, nucleogenesis, transmutation and other large-scale verdict runs remain unauthorized until every instrument they consume has passed its Lean/reference/Rust contract, exact source/config/seeds and scale are frozen, a strongest null and planted positive are preregistered, and distinct design, built-rig, execution and final-adjudication actors are assigned.",
+  "scope": "Program authorization for future expensive runs. Existing outputs remain retrospective evidence in the audit ledger and are never relabeled as preregistered replication.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "A future content-addressed execution campaign with explicit vehicle and null, distinguished from historical logs or creation from physical vacuum.",
+  "assumptions": [
+    "Every lattice, boundary, initial, stochastic, energy, seed, schedule and update-law input is enumerated.",
+    "No all-four-forces universe run is authorized while weak/electroweak remains open.",
+    "Fresh final adjudication is procedural separation, not independent scientific replication."
+  ],
+  "depends_on": ["PHY-RUST-LEAN-REFERENCE-CONFORMANCE","PHY-FORCE-INSTRUMENT-CERTIFICATES","PHY-ATOMIC-NUCLEAR-SPECTROSCOPY","PHY-WEAK-ELECTROWEAK-BRIDGE"],
+  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "evidence": [
+    {"kind":"audit-repro-manifest","path":"docs/PHY_NUCLEOGENESIS_REPRO_MANIFEST_2026-07-17.json","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"audit-r2-referee","path":"docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md","repo":"foundation","status":"present","availability":"required"}
+  ],
+  "strongest_falsifier": "The control plane permits an expensive run with an unmet dependency, unfrozen source/config/seed, missing scale certificate, absent both-way token, or no distinct final adjudicator.",
+  "next_obligation": "Remain closed. The only open construction work is the topology-instrument scout."
+}
