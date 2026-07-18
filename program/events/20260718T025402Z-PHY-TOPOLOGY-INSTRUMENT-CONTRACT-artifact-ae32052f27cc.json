@@ -1,0 +1,22 @@
+{
+  "actor": "codex-phy-topology-integrator",
+  "at": "2026-07-18T02:54:02.534852Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "3ef8befa1006ce28de11980cdcdde75689fc78fd",
+  "content_sha256": "ae32052f27ccc102ec78186f6584357d277c3f90dc2338529a1563d1dd36b415",
+  "id": "20260718T025402Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-ae32052f27cc",
+  "kind": "artifact",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "bytes": 71885,
+    "claim": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+    "command": "./foundationctl render; foundationctl check --strict PASS 36 claims 12 packets 238 events 18 organs 188 Lean nodes before receipts",
+    "kind": "generated-program-graph-v2",
+    "path": "generated/program_graph.json",
+    "repo": "foundation",
+    "role": "integrator",
+    "session": "20260718T024536Z-codex-phy-topology-integrator-b8014ae0",
+    "sha256": "d880c55a6654ad3f432b03392338bbd5b7bdee6c7bc120fbe4d4a8527488ca5e"
+  },
+  "schema_version": 1
+}
