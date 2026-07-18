@@ -593,6 +593,28 @@ class ProgramValidationTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), "{\"ok\": true}\n")
             self.assertEqual(list(path.parent.glob(".record.json.*")), [])
 
+    def test_atomic_write_group_rolls_back_partial_publish(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            existing = parent / "existing.txt"
+            new = parent / "new.txt"
+            existing.write_text("before\n", encoding="utf-8")
+            real_replace = os.replace
+
+            def fail_new_destination(source, destination):
+                if Path(destination) == new:
+                    raise OSError("injected replacement failure")
+                return real_replace(source, destination)
+
+            with mock.patch.object(CTL.os, "replace", side_effect=fail_new_destination):
+                with self.assertRaises(OSError):
+                    CTL.atomic_write_group(
+                        ((existing, "after\n"), (new, "created\n"))
+                    )
+            self.assertEqual(existing.read_text(encoding="utf-8"), "before\n")
+            self.assertFalse(new.exists())
+            self.assertEqual(list(parent.glob(".*.*")), [])
+
     def test_malformed_session_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)

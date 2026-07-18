@@ -105,6 +105,102 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             "--report", report, "--summary", "committed report identity test",
         )
 
+    def test_rendered_handoff_requires_view_leases_and_stays_current(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = self.clone_fixture(Path(tmp_text), "rendered-handoff")
+            status_path = repo / "generated/program_status.md"
+            graph_path = repo / "generated/program_graph.json"
+            original_status = status_path.read_text(encoding="utf-8")
+            original_graph = graph_path.read_text(encoding="utf-8")
+            initial_event_count = len(list((repo / "program/events").glob("*.json")))
+
+            partial_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "builder",
+                "--mode", "write",
+                "--path", "foundationctl",
+                "--path", "generated/program_status.md",
+                expect=0,
+            )
+            partial_session = partial_start.stdout.splitlines()[0]
+            blocked = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", partial_session, "--status", "complete",
+                "--summary", "missing graph lease must fail closed",
+                "--render-generated",
+            )
+            self.assertEqual(blocked.returncode, 2)
+            self.assertIn("generated/program_graph.json", blocked.stderr)
+            self.assertEqual(
+                len(list((repo / "program/events").glob("*.json"))),
+                initial_event_count,
+            )
+            active = json.loads(
+                run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
+            )
+            self.assertIn(partial_session, {item["id"] for item in active})
+
+            ordinary = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", partial_session, "--status", "paused",
+                "--summary", "default handoff remains non-rendering",
+                expect=0,
+            )
+            self.assertEqual(status_path.read_text(encoding="utf-8"), original_status)
+            self.assertEqual(graph_path.read_text(encoding="utf-8"), original_graph)
+            ordinary_event = ordinary.stdout.strip()
+            run(repo, "git", "add", ordinary_event, expect=0)
+            run(repo, "git", "commit", "-m", "fixture: ordinary handoff", expect=0)
+
+            rendered_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "other",
+                "--packet", "OPS-CONTROL-PLANE", "--role", "builder",
+                "--mode", "write",
+                "--path", "generated/program_status.md",
+                "--path", "generated/program_graph.json",
+                expect=0,
+            )
+            rendered_session = rendered_start.stdout.splitlines()[0]
+            rendered = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", rendered_session, "--status", "complete",
+                "--summary", "render views through the handoff event",
+                "--render-generated",
+                expect=0,
+            )
+            rendered_event = rendered.stdout.strip()
+            expected_event_count = initial_event_count + 2
+            graph = json.loads(graph_path.read_text(encoding="utf-8"))
+            self.assertEqual(graph["event_count"], expected_event_count)
+            self.assertIn(
+                f"- Durable events: **{expected_event_count}**",
+                status_path.read_text(encoding="utf-8"),
+            )
+            run(repo, "./foundationctl", "render", "--check", expect=0)
+            active = json.loads(
+                run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
+            )
+            self.assertNotIn(rendered_session, {item["id"] for item in active})
+            changed_paths = {
+                line[3:]
+                for line in run(repo, "git", "status", "--porcelain", expect=0).stdout.splitlines()
+            }
+            self.assertEqual(
+                changed_paths,
+                {
+                    rendered_event,
+                    "generated/program_status.md",
+                    "generated/program_graph.json",
+                },
+            )
+
     def test_review_bound_transition_atomically_rotates_semantic_generations(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             repo = self.clone_fixture(Path(tmp_text), "atomic-artifact-rotation")
