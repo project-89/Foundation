@@ -1,0 +1,59 @@
+{
+  "artifact_set": {
+    "candidate_manifest": {
+      "bytes": 5070,
+      "path": "experiments/phy-topology-instrument-contract/candidate_manifest.json",
+      "sha256": "856f1971f9bf8989f2bfdc7700ee440568c1c85b3f2ce80ca5ee6334f95b92b0"
+    },
+    "dependency_graph": {
+      "bytes": 1038,
+      "path": "experiments/phy-topology-instrument-contract/dependency_graph.json",
+      "sha256": "f0872ebd732e9002024eb7eee1ecccba00e526a4df761d439e8bf415d154037b"
+    },
+    "fixture_input_index": {
+      "bytes": 51995,
+      "path": "experiments/phy-topology-instrument-contract/fixtures/index.json",
+      "sha256": "15462b2af169599809913694600e7e73d1b936e0b071a78ab445bdc0541862ab"
+    },
+    "mutation_byte_cohort": {
+      "bytes": 18765,
+      "path": "experiments/phy-topology-instrument-contract/mutations/cohort_manifest.json",
+      "sha256": "83bd81b57d289a1c3f1c176a425887629a74776e89c926548ee000d49c37d06f"
+    },
+    "validation_receipt": {
+      "bytes": 3124,
+      "path": "experiments/phy-topology-instrument-contract/validation_receipt.json",
+      "sha256": "cf9ac00835fee4d3576a1d90ebe71623fa0d9d84f26dd0fb1c961fbff26c1a0d"
+    }
+  },
+  "builder_base_commit": "bda6626ca08fa3ed598ea1d041e59f1577187354",
+  "candidate_file_count": 339,
+  "candidate_file_payload_bytes": 53755117,
+  "design_bindings": {
+    "fixture_catalog_sha256": "d51ce5fda482cfb49150b920c7f3d28d1e13c1ba441e9091e011ea27b11c1312",
+    "fixture_schema_sha256": "4581e41fd8c43ee48b3b6dde7ea418552b3e710583dc69270dcf6ea0bf8b5f73",
+    "negative_contract_sha256": "c5a331305b53030fd97450cc6a6a0045e05885058ab5afce8d9353b2df8df85e",
+    "preregistration_sha256": "ee1a79a4a36a355339e033f8d191b46861663db59dda683a78d575d75c317408",
+    "source_observation_sha256": "0c7d7817750b1af3a5eeae366ca2e92d4baa30b39704b9a991c73d746345df9f"
+  },
+  "execution_authorized": false,
+  "fixture_input_count": 74,
+  "full_ci_runs": 0,
+  "known_punches": [
+    "No v2.2 schema-valid scientific fixture manifest exists because the frozen schema requires runtime-derived current traces and certificate outputs that this builder was forbidden to compute.",
+    "S0 interval certificates, successor certificate traces/results, and the K0-STAR-NONCONSTANT replayed homotopy certificate remain absent.",
+    "M06, M10, and M12 are byte-exact structural planted-negative scaffolds, explicitly not independent scientific outputs.",
+    "Rust/reference/certificate conformance and every outcome token remain unexecuted and unadjudicated."
+  ],
+  "lake_runs": 0,
+  "mutation_byte_pair_count": 12,
+  "mutation_executions": 0,
+  "next_legal_action": "A newly authorized independent built-rig referee must inspect this exact committed candidate. No estimator, certificate, mutation predicate, outcome rule, simulation, Lake, or full CI may run.",
+  "outcome_tokens_emitted": [],
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "runtime_outputs_materialized": false,
+  "schema_version": "phy-topology-instrument-built-envelope-v1",
+  "scientific_estimator_executions": 0,
+  "stage": "building",
+  "unit_test_executions": 0
+}

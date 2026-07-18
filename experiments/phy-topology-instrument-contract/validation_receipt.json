@@ -1,0 +1,88 @@
+{
+  "candidate_scope": "compile-only sources, deterministic input fixture materialization, and planted mutation-byte materialization",
+  "checks": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "kind": "static-format"
+    },
+    {
+      "command": "CARGO_TARGET_DIR=/tmp/phy-topology-cargo-check cargo check --locked --all-targets",
+      "exit_code": 0,
+      "kind": "rust-compile-only"
+    },
+    {
+      "command": "CARGO_TARGET_DIR=/tmp/phy-topology-cargo-test cargo test --locked --no-run",
+      "exit_code": 0,
+      "kind": "rust-test-binary-build-only",
+      "tests_executed": 0
+    },
+    {
+      "command": "CARGO_TARGET_DIR=/tmp/phy-topology-cargo-clippy cargo clippy --locked --all-targets -- -D warnings",
+      "exit_code": 101,
+      "finding": "clippy::manual_is_multiple_of at src/successor.rs parity check",
+      "kind": "preserved-static-failure"
+    },
+    {
+      "command": "CARGO_TARGET_DIR=/tmp/phy-topology-cargo-clippy-r2 cargo clippy --locked --all-targets -- -D warnings",
+      "exit_code": 0,
+      "kind": "rust-static-r2"
+    },
+    {
+      "command": "python -m py_compile rig.py static_preflight.py generator/fixture_generator.py negative/materialize_negative.py reference/current_reference.py reference/independent_certificate.py",
+      "exit_code": 0,
+      "kind": "python-syntax-only"
+    },
+    {
+      "command": "python docs/PHY_TOPOLOGY_INSTRUMENT_SCHEMA_REGRESSIONS_V2_2_2026-07-18.py",
+      "exit_code": 0,
+      "kind": "frozen-design-regression",
+      "output": [
+        "schema-v2.2-draft-2020-12-meta-pass",
+        "schema-v2.2-7-positive-15-isolated-negative-tests-pass",
+        "negative-v2.2-m01-m12-exact-target-resolution-pass",
+        "design-only: no fixture materialization, Rust import, estimator, or science run"
+      ]
+    },
+    {
+      "command": "python static_preflight.py --seal",
+      "exit_code": 0,
+      "kind": "static-content-preflight",
+      "output": [
+        "STATIC_PREFLIGHT_PASS",
+        "fixture-input-count=74",
+        "mutation-byte-pairs=12",
+        "scientific-executions=0",
+        "runtime-derived-fields=absent"
+      ]
+    }
+  ],
+  "created_at_utc": "2026-07-18T08:04:50Z",
+  "execution_authorized": false,
+  "fixture_index": {
+    "bytes": 51995,
+    "path": "fixtures/index.json",
+    "sha256": "15462b2af169599809913694600e7e73d1b936e0b071a78ab445bdc0541862ab"
+  },
+  "full_ci_runs": 0,
+  "lake_runs": 0,
+  "mutation_cohort": {
+    "bytes": 18765,
+    "path": "mutations/cohort_manifest.json",
+    "sha256": "83bd81b57d289a1c3f1c176a425887629a74776e89c926548ee000d49c37d06f"
+  },
+  "mutation_executions": 0,
+  "outcome_tokens_emitted": [],
+  "runtime_outputs_materialized": false,
+  "schema_version": "phy-topology-instrument-builder-validation-v1",
+  "scientific_estimator_executions": 0,
+  "toolchains": {
+    "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+    "jsonschema": "4.25.1",
+    "mpfr": "4.1.0",
+    "mpfr_library": "/opt/homebrew/lib/libmpfr.dylib",
+    "python": "Python 3.11.7",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+  },
+  "unit_test_executions": 0
+}
