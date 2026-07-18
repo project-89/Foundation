@@ -1,0 +1,22 @@
+{
+  "actor": "codex-phy-audit-integrator",
+  "at": "2026-07-18T00:36:25.120524Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "58770871687e348a27c90404ca7f50a2ddd400b2",
+  "content_sha256": "39518e3f8f14d24dc6b8a1301ba89d3ec5b83e06a244611229f4f343920cf866",
+  "id": "20260718T003625Z-PHY-NUCLEOGENESIS-AUDIT-artifact-39518e3f8f14",
+  "kind": "artifact",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "bytes": 59131,
+    "claim": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+    "command": "python3 docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py",
+    "kind": "dependency-graph-r2",
+    "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json",
+    "repo": "foundation",
+    "role": "integrator",
+    "session": "20260718T003050Z-codex-phy-audit-integrator-f2da1174",
+    "sha256": "ec575fd10952e4c7427b5c71d41338a255227fec50ea79a4ccda22aad0ada60a"
+  },
+  "schema_version": 1
+}
