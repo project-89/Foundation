@@ -35,6 +35,7 @@ import Foundation.Rung0_Substrate.BesselTuran
 import Foundation.Rung0_Substrate.NestedDepth
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
+import Foundation.Rung0_Substrate.ContentAddressedWire
 import Foundation.Rung0_Substrate.BindingContraction
 import Foundation.Rung0_Substrate.Mouth
 import Foundation.Rung0_Substrate.Zeeman

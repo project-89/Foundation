@@ -12,17 +12,24 @@
     "Engine phase/coupling state has an explicit typed refinement map into the Lean model",
     "Centered finite-time EP update and settle-error assumptions are named and machine checked where theorem-shaped",
     "Overlay-off, K_succ-off and trainable/frozen scheduler invariants are formalized",
+    "The content-addressed wire seam distinguishes symmetric raw affinity, ideal row-stochastic normalization, epsilon-stabilized runtime normalization, reversible transpose asymmetry, detailed balance and the reciprocal-energy cancellation boundary without promoting behavioral capability",
     "Proof packets link to exact LT claims without smuggling values or empirical premises"
   ],
   "prerequisites": [],
-  "roles": {"orchestrator": "michael", "author": "", "referee": "", "builder": "", "built_rig_referee": "", "executor": "foundation-ci", "adjudicator": "foundation-ci-audit", "integrator": "codex-sol"},
-  "write_scope": ["Foundation/Rung0_Substrate", "Foundation/Meta.lean", "Foundation.lean", "generated/registry.yaml", "program/claims", "program/packets/FND-LEAN-MIND-BRIDGES.json"],
+  "roles": {"orchestrator": "michael", "author": "", "referee": "fresh-content-wire-formal-referee", "builder": "", "built_rig_referee": "", "executor": "foundation-ci", "adjudicator": "foundation-ci-audit", "integrator": "codex-sol"},
+  "write_scope": ["Foundation/Rung0_Substrate", "Foundation/Meta.lean", "Foundation.lean", "docs/CONTENT_ADDRESSED_WIRE_*", "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_*", "generated/registry.yaml", "generated/program_graph.json", "generated/program_status.md", "program/claims", "program/packets/FND-LEAN-MIND-BRIDGES.json"],
   "artifacts": [
     {"kind": "queue", "path": "docs/LEAN_QUEUE_2026-07-08.md", "status": "present"},
-    {"kind": "engine-spec", "path": "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md", "status": "present"}
+    {"kind": "engine-spec", "path": "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md", "status": "present"},
+    {"kind": "formal-carrier", "path": "Foundation/Rung0_Substrate/ContentAddressedWire.lean", "status": "present"},
+    {"kind": "parent-scout-prereg", "repo": "parent", "path": "experiments/router_test/ROUTER_PREREG_2026-07-17.md", "status": "superseded", "sha256": "ceadb0239f49f39a68c8f84c2b112395ea3e4fe48e11445fc0aa0a28c53d0ffc", "bytes": 5059, "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09"},
+    {"kind": "parent-scout-rig", "repo": "parent", "path": "experiments/router_test/router_test.py", "status": "present", "sha256": "bd805f043649dbc8fb2f1d3a0e357dcdc7a3a138fcb72f82c22e45a4ec5fd45d", "bytes": 10879, "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09"},
+    {"kind": "parent-scout-report", "repo": "parent", "path": "experiments/router_test/ROUTER_TEST_2026-07-17.md", "status": "present", "sha256": "052593c7425a9ccf9b99aadab7b8ab9d0358eb542a8a3091d62f4afaa0dd3c24", "bytes": 6165, "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09"},
+    {"kind": "parent-scout-results", "repo": "parent", "path": "experiments/router_test/router_results.json", "status": "present", "sha256": "ac90f32f9e5430a32f52ed9bc57f76bd871f9dca2618f0b00364d0ac082d31af", "bytes": 1612, "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09"},
+    {"kind": "parent-scout-margins", "repo": "parent", "path": "experiments/router_test/router_margins.json", "status": "present", "sha256": "784bffcebdb3252a5e6425f51294891b73e0187f56bc1752e8df5147cb79137c", "bytes": 103307, "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09"}
   ],
   "history": [
     {"stage": "proposed", "at": "2026-07-11T08:20:00Z", "actor": "codex-sol", "reason": "Living Mind critical path requires engine/object correspondence rather than parallel names.", "legacy_import": true}
   ],
-  "next_action": "Atomize the first proof packet: engine oscillator/coupling refinement plus overlay-off EP scheduler invariant."
+  "next_action": "Open a separate empirical LM-WIRE-CONTENT-ADDRESS packet that freezes the actual N=24 vehicle before fresh seeds, preserves the N=40/N=24 and 1800/24000 errata, uses matched row-stochastic controls plus direct-attention and factorial content/recomputation/transpose-asymmetry tests, and bridges any surviving mechanism to native retained latch states. Continue the engine oscillator/coupling refinement and overlay-off EP scheduler invariant independently."
 }

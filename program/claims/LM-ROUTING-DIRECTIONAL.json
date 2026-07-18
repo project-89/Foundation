@@ -4,27 +4,42 @@
   "title": "Directional content routing",
   "lane": "living_mind",
   "statement": "A current semantic state selects and delivers the correct distant value or successor through an explicitly directional channel, distinct from generic fading memory.",
-  "scope": "Static and in-energy routing variants have repeatedly failed. Cancellation proves that antisymmetric real coupling cannot be hidden inside the reciprocal cosine energy.",
+  "scope": "Static and in-energy routing variants have repeatedly failed. At fixed coupling, cancellation proves that antisymmetric real coupling cannot be hidden inside the reciprocal cosine gradient; it does not differentiate through a hypothetical state-dependent energy. Parent commit 16f46958 is supporting scout evidence only: its final N=24 Lohe S^15 query/source vehicle hand-supplies exact keys, an orthogonal address/content split and continuously clamped fresh payloads; its affinity is recomputed from the entire evolving 16-D state, so received payload can feed back into selection. The final vehicle was not durably frozen before execution and differs from its static controls in normalization, gain and transpose symmetry. Its ideal row-normalized symmetric affinity is detailed-balanced, so A_ij != A_ji alone is not an irreversible causal arrow. The prose report says N=40 while code/results say N=24, and its reproduction command defaults to an 1800 budget while persisted results record 24000. It licenses a fresh WIRE experiment but closes no semantic-routing, retained-memory, separatrix-crossing, N2, language, or Living Mind claim.",
   "status": "frontier",
   "priority": "P0",
   "object_identity": "Task delivery and separatrix-crossing trajectory consistency through an out-of-energy wire, not state decodability or archive lookup.",
   "assumptions": [
     "A clean semantic key exists before settle",
+    "Address and payload contributions remain experimentally dissociable during transport",
     "The wire is outside the reciprocal EP energy during actuation",
     "Memory and routing scores are dissociated"
   ],
   "depends_on": ["LM-SEPARATION-SEMANTIC", "LM-BODY-RECIPROCAL"],
   "formalization": {
     "lean_decls": [
-      "Foundation.Rung0.kuramotoGrad_eq_symPart"
+      "Foundation.Rung0.kuramotoGrad_eq_symPart",
+      "Foundation.Rung0.expScoreAffinity_symm",
+      "Foundation.Rung0.maskedExpScoreAffinity_symm",
+      "Foundation.Rung0.rowNormalizedAffinity_row_sum",
+      "Foundation.Rung0.epsilonRowNormalizedAffinity_row_sum_lt_one",
+      "Foundation.Rung0.rowNormalizedAffinity_detailedBalance",
+      "Foundation.Rung0.rowNormalizedAffinity_ne_transpose_of_rowSum_ne",
+      "Foundation.Rung0.threeNode_rowNormalizedAffinity_not_symm",
+      "Foundation.Rung0.rowNormalizedAffinity_kuramotoGrad_eq_symPart"
     ],
     "certs": []
   },
   "evidence": [
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/Cancellation.lean", "status": "verified"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/ContentAddressedWire.lean", "status": "verified"},
     {"kind": "design", "path": "docs/OVERLAY_LEARNING_LAW_2026-07-10.md", "status": "present"},
-    {"kind": "result", "path": "experiments/ep_kuramoto/subcapacity_routing_results.json", "status": "verified"}
+    {"kind": "result", "path": "experiments/ep_kuramoto/subcapacity_routing_results.json", "status": "verified"},
+    {"kind": "mine-prereg-deviated", "path": "experiments/router_test/ROUTER_PREREG_2026-07-17.md", "repo": "parent", "status": "superseded"},
+    {"kind": "mine-rig-scout", "path": "experiments/router_test/router_test.py", "repo": "parent", "status": "present"},
+    {"kind": "mine-report-scout", "path": "experiments/router_test/ROUTER_TEST_2026-07-17.md", "repo": "parent", "status": "present"},
+    {"kind": "mine-result-scout", "path": "experiments/router_test/router_results.json", "repo": "parent", "status": "present"},
+    {"kind": "mine-margins-scout", "path": "experiments/router_test/router_margins.json", "repo": "parent", "status": "present"}
   ],
-  "strongest_falsifier": "Exact/ID-keyed Flash and attention oracles succeed while every state-derived directional wire fails under matched actuation and open-set controls.",
-  "next_obligation": "Stop adding static in-energy address schemes; test a separately learned reciprocal predictor driving a fixed out-of-energy wire."
+  "strongest_falsifier": "Under a freshly frozen final vehicle and symmetric selection budgets, a state-independent row-stochastic control or a direct no-dynamics attention readout matches the content arm, or the advantage disappears when content congruence, row normalization, transpose asymmetry, gain and per-step recomputation are factorially isolated; alternatively the mechanism succeeds only with exact externally supplied keys and continuous source clamps but fails on retained basin states or unseen semantic variants.",
+  "next_obligation": "Freeze the executed N=24 object before fresh seeds; independently match normalization, directionality, gain and selection budget; then test any surviving frozen-law C2 wire on native retained latch states. Do not promote parent commit 16f46958 beyond disclosed scout evidence."
 }
