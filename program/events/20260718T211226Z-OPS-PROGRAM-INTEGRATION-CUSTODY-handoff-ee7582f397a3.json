@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-builder",
+  "at": "2026-07-18T21:12:26.446987Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "60b34d50c9648f67cd9ad1ccb2d068e9b240ad80",
+  "content_sha256": "ee7582f397a38c6aef29c4754c19e3b42d8e2def5b5e345dbeba021fdc47d426",
+  "id": "20260718T211226Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-ee7582f397a3",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Lawfully release one operations-WIP slot, then create a new v1.3 preregistration with fresh review for two commits: M0 exact raw-ancestry [L-prime,R-prime] merge with only derived views absent, then M1 unchanged strict renderer from true merged ancestry and exactly two canonical views. Preserve v1.2 negative evidence; no in-place repair, WIP relaxation, validation bypass, synthetic HEAD, placeholder, ours/theirs, or direct ref plumbing."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T203210Z-codex-program-custody-builder-e979cbc1",
+    "status": "blocked",
+    "summary": "Custody v1.2 exact build stopped without CI or incorporation. Clean builder transition L was 398cc071013ac4894f9ba22fe787903f78d16f3c/tree a6adaeceb48795d0c7dc82b456e5be5cc11bddc7; F1/F2 independently PASS. Ordinary detached anchor R is 3fcf2f964f5aba4a0251fefe6c3d3ef758b92be2/tree 045d48f4f0c57c43c3e9b1cfae155a0f6a724b7d, exact parents [A,OPS], held clean. Exact L<-R merge produced only the two frozen view conflicts and exact 74 binding, but the single foundationctl render exited 1 before any write because merged-right introductions are not causal at HEAD=L and the merged registry genuinely exceeds WIP at 6>5 global and 3>2 operations. Render output was PTY-only; no filesystem log/hash exists and none was reconstructed. Conflict-marker hashes and four immutable transcript paths/hashes are bound in transition 20260718T211103Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-0a5c3028c9da. One authorized merge --abort restored clean L before the blocked transition commit 60b34d50c9648f67cd9ad1ccb2d068e9b240ad80/tree ffa5f58e5d0dc466823bf2abff21e2451dc671dc. No generated view render, CI/build/test, manifest/receipt, artifact rotation, claim/rung, science, or other-lane mutation occurred.",
+    "validation": [
+      "Exact clean-L strict before blocked transition: PASS 26 claims / 10 packets / 233 events / 18 organs / 187 Lean nodes. L/F1 transcript SHA 55e8e0c240c30ac077f9f765d000e7e403275cde57c098b844f506d92100cfa9; L/F2 SHA 4db73850faf3407cdde443e71798bddb6156b378b2f1172f9971b0b3fcc4e363; R/F3 SHA 3b1771ab868fcef63931327ae6cd9bf762bd59de8b706f2be3fa3240417baf24; pre-render index SHA 12fe45ed9dc59c811337e33dce4e95d62d29a64930b0512f368bbd986bd3862a; detached R clean; main clean at blocked commit before this handoff."
+    ]
+  },
+  "schema_version": 1
+}
