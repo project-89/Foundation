@@ -340,7 +340,7 @@
       "post_render_check": "Before creating the incorporation commit, read every one of the 74 paths from the final stage-0 index and compare mode, type, object ID, byte count, and SHA-256 to the exact OPS/right-parent bindings. Zero mismatch is required.",
       "post_commit_check": "Read the same 74 paths from the exact incorporation commit tree and recompute the binding digest. It must equal a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316 with zero mismatch.",
       "built_review_check": "The fresh built referee independently repeats the final-tree 74-path comparison and records the full mismatch list, which must be empty.",
-      "delta_rule": "Between the pre-render merged index and final incorporation tree, no non-view stage-0 path may change. The complete resolution delta is exactly the two canonical rendered views at SHA-256 20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f. Any final non-view drift is STOP."
+      "delta_rule": "Between the pre-render merged index and final incorporation tree, no non-view stage-0 path may change. The complete resolution-path set is exactly the two canonical generated-view paths; its required path-list SHA-256 is 20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f. The rendered view blob IDs, byte counts, and content SHA-256 values are dynamic exact build-manifest bindings and are never represented by that path-list digest. Any final non-view drift is STOP."
     },
     "builder_manifest_bindings": [
       "exact argv, Git version, locale, parser rules, and exits",
