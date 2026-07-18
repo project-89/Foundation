@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-builder",
+  "at": "2026-07-18T08:27:32.977921Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "0d6791d2cac0d83c2df73a68a6456f81d4ae12d1",
+  "content_sha256": "a0a9dca10a60078c00c4d3af6ddba0298725bec9b2ea0282163b49a7b38aa29f",
+  "id": "20260718T082732Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-a0a9dca10a60",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Stop. A newly authorized independent codex-phy-topology-built-referee must review the exact seven-receipt cohort and may issue FATAL/PASS-WITH-PUNCHES/PASS without executing the rig. No estimator, certificate, mutation predicate, outcome rule, simulation, Lake, full CI, parent write, or downstream physics is authorized."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T074310Z-codex-phy-topology-builder-cfee9b22",
+    "status": "complete",
+    "summary": "Built and committed the execution-forbidden topology candidate at cd19d0b; receipted seven exact blobs in shared cohort commit 931d2c8; bound them to packet at 0d6791d. Materialized 74 deterministic input bundles and M01-M12 byte pairs, compiled Rust and test binaries without execution, emitted zero outcome tokens, and preserved explicit runtime-output/certificate/scaffold punches.",
+    "validation": [
+      "STATIC_PREFLIGHT_PASS fixture-input-count=74 mutation-byte-pairs=12 scientific-executions=0 runtime-derived-fields=absent; ./foundationctl check --strict => PROGRAM CHECK PASS: 36 claims, 12 packets, 277 events, 18 organs, 188 Lean nodes; cargo check PASS; cargo test --no-run PASS with zero tests executed; Clippy R2 PASS; frozen schema regression PASS."
+    ]
+  },
+  "schema_version": 1
+}
