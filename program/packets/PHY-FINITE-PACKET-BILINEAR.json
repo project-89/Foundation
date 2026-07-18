@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "PHY-FINITE-PACKET-BILINEAR",
+  "title": "Finite frozen bilinear packet formal rung",
+  "lane": "physics",
+  "claim_ids": [
+    "PHY-FINITE-PACKET-BILINEAR-EXPANSION"
+  ],
+  "stage": "proposed",
+  "priority": "P0",
+  "work_kind": "formal",
+  "objective": "finite frozen bilinear packet expansion and explicit-symmetry block theorem only.",
+  "success_criteria": [
+    "The immutable formal candidate proves the finite frozen bilinear packet value equals the finite double sum of all packet blocks",
+    "Block symmetry is proved only under an explicit symmetry hypothesis on the frozen bilinear form",
+    "Two formal mutations are carried and rejected: nonadditive reconstruction failure and nonsymmetric R² block failure",
+    "No numerical or PDE claims are made, and no depletion or regularity claim enters this packet",
+    "The immutable Lean candidate later passes ./foundationctl check --strict and Lake checks"
+  ],
+  "prerequisites": [],
+  "roles": {
+    "orchestrator": "michael",
+    "author": "codex-fluid-bilinear-author",
+    "referee": "fresh-fluid-bilinear-referee",
+    "builder": "codex-fluid-bilinear-builder",
+    "built_rig_referee": "fresh-fluid-bilinear-built-referee",
+    "executor": "foundation-ci",
+    "adjudicator": "fresh-fluid-bilinear-adjudicator",
+    "integrator": "codex-fluid-bilinear-integrator"
+  },
+  "write_scope": [
+    "Foundation/Rung0_Substrate/FluidBilinearPacket.lean",
+    "Foundation.lean",
+    "docs/FLUID_BILINEAR_PACKET_*",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "generated/registry.yaml",
+    "program/claims/PHY-FINITE-PACKET-BILINEAR-EXPANSION.json",
+    "program/packets/PHY-FINITE-PACKET-BILINEAR.json"
+  ],
+  "artifacts": [
+    {
+      "kind": "formal-carrier",
+      "repo": "foundation",
+      "path": "Foundation/Rung0_Substrate/FluidBilinearPacket.lean",
+      "status": "expected"
+    }
+  ],
+  "history": [
+    {
+      "stage": "proposed",
+      "at": "2026-07-18T05:15:49Z",
+      "actor": "codex-fluid-bilinear-integrator",
+      "reason": "User-authorized separate second rung; this packet is firewalled from PHY-FLUID-MIGRATION and from PDE, depletion, and regularity claims.",
+      "initial": true,
+      "event_id": "20260718T051549Z-PHY-FINITE-PACKET-BILINEAR-decision-d919d1a0e3b6"
+    }
+  ],
+  "next_action": "builder acquires a separate lease and creates immutable Lean candidate; fresh referee required; no promotion."
+}
