@@ -228,6 +228,86 @@
       "status": "present"
     },
     {
+      "bytes": 83175,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "prereg-parent-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_PREREG_V1_4.md",
+      "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-f7c4e6ea04aa",
+      "sha256": "c7a017484e291e65a86e94012e338aa91581afa72132a7c7be9f04fafd6cb109",
+      "status": "present"
+    },
+    {
+      "bytes": 79520,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-parent-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_4_FIXTURES.json",
+      "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-99805b577505",
+      "sha256": "052b6efb38c305e67b912dac417c460369180eba974b5e26bb572c96587290f4",
+      "status": "present"
+    },
+    {
+      "bytes": 12315,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "prereg-lifecycle-parent-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_AMENDMENT.md",
+      "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-76100e800d79",
+      "sha256": "5f28061d4908701f3996ed44d150384584b26c1d5c2954a28d29f2b432f0f610",
+      "status": "present"
+    },
+    {
+      "bytes": 4789,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-lifecycle-parent-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_LIFECYCLE_FIXTURES.json",
+      "receipt_event_id": "20260718T000103Z-LM-SEMANTIC-EAR-MOUTH-artifact-2acb7738a172",
+      "sha256": "8fec0e21321e9cf605add52e4da819843d236d8224fdff005cf6be47bf8335d0",
+      "status": "present"
+    },
+    {
+      "bytes": 16408,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "prereg-launch-claim-parent-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_AMENDMENT.md",
+      "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-e9ece7188716",
+      "sha256": "57bc52a1be84fb456f3c9ab9bdc49d6ba6361f91981c073005c5260b6060804c",
+      "status": "present"
+    },
+    {
+      "bytes": 5451,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-launch-claim-parent-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R2_LAUNCH_FIXTURES.json",
+      "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-e9021cc68795",
+      "sha256": "c4768346b55666f7c764e62043ed0e1c96fd8aac8f2ff3d1a8f04566676424d6",
+      "status": "present"
+    },
+    {
+      "bytes": 27845,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "prereg-ref-cas-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R3_AMENDMENT.md",
+      "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-57356d098289",
+      "sha256": "a9d8ecb5215ab6c00418f3766013dc47b4be83a6387c27fc0972310592c02895",
+      "status": "present"
+    },
+    {
+      "bytes": 7994,
+      "commit": "0e81d93c42bd7e49fbefe820984adcf7ca8ef4fc",
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-ref-cas-r3",
+      "path": "docs/SEMANTIC_EAR_MOUTH_V1_5_R3_REF_CAS_FIXTURES.json",
+      "receipt_event_id": "20260718T000225Z-LM-SEMANTIC-EAR-MOUTH-artifact-bbc5e03aa6f5",
+      "sha256": "c8d4fee062380b0134f6d26547ec36f2f71ebdc2ff7ab4bbe3ec38d21a4329c3",
+      "status": "present"
+    },
+    {
       "bytes": 423977,
       "commit": "0651e0366fd949aacff3c0ed13d05ad357a857b1",
       "gate_role": "built_candidate",
@@ -458,7 +538,7 @@
   ],
   "id": "LM-SEMANTIC-EAR-MOUTH",
   "lane": "living_mind",
-  "next_action": "Author and receipt one complete composed R3 freeze cohort, then obtain fresh hostile preregistration review before any build, smoke, production manifest, preflight, claim, calibration, or verdict.",
+  "next_action": "Obtain a fresh hostile preregistration review of the exact eight-receipt R3 freeze cohort before any build, smoke, production manifest, preflight, authority claim, calibration, or verdict.",
   "objective": "Use an oracle/BPTT-learnable task to determine whether a locally learned semantic ear and physical mouth add held-out behavior beyond fixed maps and mouth-off controls.",
   "prerequisites": [],
   "priority": "P0",
