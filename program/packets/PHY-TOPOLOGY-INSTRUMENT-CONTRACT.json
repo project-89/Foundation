@@ -1,22 +1,200 @@
 {
   "$schema": "../schema/packet.schema.json",
-  "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
-  "title": "Topology instrument Lean/reference/Rust contract",
-  "lane": "physics",
-  "claim_ids": ["PHY-TOPOLOGY-INSTRUMENT-CONTRACT"],
-  "stage": "scout",
-  "priority": "P0",
-  "work_kind": "formal",
-  "objective": "Specify and referee the smallest exact finite contract for the current and any replacement topology instrument before any particle, force, atomic, nuclear or large-scale computation is admissible.",
-  "success_criteria": [
-    "Exact parent source bytes for bare, dressed and per-site functions plus transitive definitions are imported with commit/blob/worktree hashes and dirty state",
-    "Lean states and proves what the current finite formula computes on identity and globally rotated identity fixtures without calling it physical topology",
-    "A candidate contract states identity and local-gauge nulls, orientation/sign consistency, additivity scope and numeric error model",
-    "Rust, Lean evaluation and an independent reference consume identical content-addressed fixtures and expose every local contribution",
-    "Automatic planted negatives cover deleted dependency/source drift, sign/orientation corruption, gauge-action corruption and tolerance weakening",
-    "N0 identity at L=2,4,8,16, global and local gauge-equivalent nulls, smooth trivial controls and a separately known-degree planted positive are scale-certified",
-    "Preregistration freezes code, toolchains, fixtures, seeds if any, tolerances and TOPOLOGY_INSTRUMENT_VALID / TOPOLOGY_INSTRUMENT_INVALID before execution",
-    "Independent design and built-rig referees review unchanged candidates; execution and final adjudication use distinct actors"
+  "artifacts": [
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_2026-07-18.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "fixture-schema",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "lean-specification",
+      "path": "Foundation/Rung2_Matter_3D/TopologyInstrument.lean",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "source-provenance-manifest",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_MANIFEST_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "source-snapshot",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_TOPOLOGY_RS_2026-07-18.rs",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "source-snapshot",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_FRAME_RS_2026-07-18.rs",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "source-snapshot",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_GRAPH_RS_2026-07-18.rs",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "design-referee-fatal",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REFEREE_2026-07-18.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-schema-v2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-catalog-v2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "default-negative-contract-v2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration-v2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2026-07-18.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-schema-v2.1",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_1_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-catalog-v2.1",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_1_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration-v2.1",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_1_2026-07-18.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "design-referee-fatal-v2.1",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_1_2026-07-18.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "source-observation-v2.2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_OBSERVATION_V2_2_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "default-negative-contract-v2.2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-schema-v2.2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "design-regression-v2.2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SCHEMA_REGRESSIONS_V2_2_2026-07-18.py",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "fixture-catalog-v2.2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2_2026-07-18.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration-v2.2",
+      "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2_2026-07-18.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "generated-lean-registry-v2",
+      "path": "generated/registry.yaml",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "generated-program-graph-v2",
+      "path": "generated/program_graph.json",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "generated-program-status-v2",
+      "path": "generated/program_status.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "gate_role": "built_candidate",
+      "kind": "conformance-rig",
+      "path": "experiments/phy-topology-instrument-contract/rig.py",
+      "repo": "foundation",
+      "status": "expected"
+    },
+    {
+      "kind": "automatic-negative-regressions",
+      "path": "experiments/phy-topology-instrument-contract/negative.py",
+      "repo": "foundation",
+      "status": "expected"
+    },
+    {
+      "gate_role": "execution_manifest",
+      "kind": "execution-manifest",
+      "path": "experiments/phy-topology-instrument-contract/execution_manifest.json",
+      "repo": "foundation",
+      "status": "expected"
+    },
+    {
+      "gate_role": "verdict",
+      "kind": "verdict",
+      "path": "experiments/phy-topology-instrument-contract/artifacts/verdict.json",
+      "repo": "foundation",
+      "status": "expected"
+    }
+  ],
+  "claim_ids": [
+    "PHY-TOPOLOGY-INSTRUMENT-CONTRACT"
   ],
   "design_findings": [
     "The ideal-real transcription proves a strictly negative, extensive degree-four identity floor; the current expression therefore fails the frozen constant-map topology null.",
@@ -30,20 +208,74 @@
     "The v2.1 rereview was FATAL: deleting the smooth interval certificate remained schema-valid and mandatory M07 addressed no normative catalog control. Its advertised 8/8 planted suite was actually 7/8; the false receipt remains immutable.",
     "V2.2 versions the negative contract, binds M07 exactly to A0-L1-PARALLEL, makes smooth/gauge/branch/homotopy/nonempty payload obligations structural, corrects the canonical-JSON sentence, updates the claim ledger, and persists a design-only 7-positive/15-negative plus exact-M01-M12 target-resolution checker. These are rereview candidates, not a design PASS or instrument result."
   ],
-  "prerequisites": [
-    {"packet":"PHY-LEAN-FIRST-MIGRATION","acceptable_stages":["scout","complete"]}
+  "entry_punches": [
+    "Wire automatic graph/instrument checks into strict CI or record an explicit mandatory execution receipt.",
+    "Import and hash exact moving-parent source bytes; line-anchor strings alone are insufficient.",
+    "Make planted negative mutations a built-in default rig mode."
   ],
+  "execution_authorized": false,
+  "history": [
+    {
+      "actor": "codex-phy-topology-author",
+      "at": "2026-07-18T00:58:12.093376Z",
+      "event_id": "20260718T005812Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-decision-79ce80ed1975",
+      "initial": true,
+      "reason": "Open only the smallest topology-instrument contract scout; no execution is authorized before formal specification, source-byte custody, automatic negative controls, conformance, and independent reviews.",
+      "stage": "scout"
+    },
+    {
+      "actor": "codex-phy-topology-author",
+      "at": "2026-07-18T07:01:38.353763Z",
+      "event_id": "20260718T070138Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-transition-02807eeb26c7",
+      "reason": "Record the immutable v2.2 design cohort and independent PASS as the exact proposal candidate; both v2.0 and v2.1 FATAL scars remain preserved.",
+      "stage": "proposed"
+    }
+  ],
+  "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "lane": "physics",
+  "migration_anchor": {
+    "audit_r2_referee_event_id": "20260718T005246Z-PHY-NUCLEOGENESIS-AUDIT-referee-c5388e5aa253",
+    "ledger_commit": "21761c59360a975e19ca440ce24ab16377f5e147",
+    "ledger_path": "docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.json",
+    "ledger_receipt_event_id": "20260718T010812Z-PHY-LEAN-FIRST-MIGRATION-artifact-e573a464afb2",
+    "ledger_sha256": "5c39a691b1b64e173db7a05fac64d18601459df9f092a81cf6c5911553975420"
+  },
+  "next_action": "A distinct referee session must freeze only this exact v2.2 PASS-backed proposal before any builder stage begins.",
+  "objective": "Specify and referee the smallest exact finite contract for the current and any replacement topology instrument before any particle, force, atomic, nuclear or large-scale computation is admissible.",
+  "prerequisites": [
+    {
+      "acceptable_stages": [
+        "scout",
+        "complete"
+      ],
+      "packet": "PHY-LEAN-FIRST-MIGRATION"
+    }
+  ],
+  "priority": "P0",
   "roles": {
-    "orchestrator": "michael",
-    "scout": "codex-phy-topology-scout",
+    "adjudicator": "fresh-phy-topology-adjudicator",
     "author": "codex-phy-topology-author",
-    "referee": "codex-phy-topology-referee",
     "builder": "codex-phy-topology-builder",
     "built_rig_referee": "codex-phy-topology-built-referee",
     "executor": "foundation-ci",
-    "adjudicator": "fresh-phy-topology-adjudicator",
-    "integrator": "codex-phy-topology-integrator"
+    "integrator": "codex-phy-topology-integrator",
+    "orchestrator": "michael",
+    "referee": "codex-phy-topology-referee",
+    "scout": "codex-phy-topology-scout"
   },
+  "stage": "proposed",
+  "success_criteria": [
+    "Exact parent source bytes for bare, dressed and per-site functions plus transitive definitions are imported with commit/blob/worktree hashes and dirty state",
+    "Lean states and proves what the current finite formula computes on identity and globally rotated identity fixtures without calling it physical topology",
+    "A candidate contract states identity and local-gauge nulls, orientation/sign consistency, additivity scope and numeric error model",
+    "Rust, Lean evaluation and an independent reference consume identical content-addressed fixtures and expose every local contribution",
+    "Automatic planted negatives cover deleted dependency/source drift, sign/orientation corruption, gauge-action corruption and tolerance weakening",
+    "N0 identity at L=2,4,8,16, global and local gauge-equivalent nulls, smooth trivial controls and a separately known-degree planted positive are scale-certified",
+    "Preregistration freezes code, toolchains, fixtures, seeds if any, tolerances and TOPOLOGY_INSTRUMENT_VALID / TOPOLOGY_INSTRUMENT_INVALID before execution",
+    "Independent design and built-rig referees review unchanged candidates; execution and final adjudication use distinct actors"
+  ],
+  "title": "Topology instrument Lean/reference/Rust contract",
+  "work_kind": "formal",
   "write_scope": [
     "Foundation/Rung2_Matter_3D/TopologyInstrument.lean",
     "Foundation.lean",
@@ -55,60 +287,5 @@
     "generated/program_status.md",
     "program/claims/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json",
     "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json"
-  ],
-  "artifacts": [
-    {"kind":"preregistration","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_2026-07-18.md","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"fixture-schema","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_2026-07-18.json","status":"present"},
-    {"kind":"lean-specification","repo":"foundation","path":"Foundation/Rung2_Matter_3D/TopologyInstrument.lean","status":"present"},
-    {"kind":"source-provenance-manifest","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_MANIFEST_2026-07-18.json","status":"present"},
-    {"kind":"source-snapshot","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_TOPOLOGY_RS_2026-07-18.rs","status":"present"},
-    {"kind":"source-snapshot","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_FRAME_RS_2026-07-18.rs","status":"present"},
-    {"kind":"source-snapshot","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_GRAPH_RS_2026-07-18.rs","status":"present"},
-    {"kind":"design-referee-fatal","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REFEREE_2026-07-18.md","status":"present"},
-    {"kind":"fixture-schema-v2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"fixture-catalog-v2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"default-negative-contract-v2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"preregistration-v2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2026-07-18.md","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"fixture-schema-v2.1","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_1_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"fixture-catalog-v2.1","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_1_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"preregistration-v2.1","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_1_2026-07-18.md","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"design-referee-fatal-v2.1","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_1_2026-07-18.md","status":"present"},
-    {"kind":"source-observation-v2.2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_OBSERVATION_V2_2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"default-negative-contract-v2.2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"fixture-schema-v2.2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"design-regression-v2.2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SCHEMA_REGRESSIONS_V2_2_2026-07-18.py","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"fixture-catalog-v2.2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"preregistration-v2.2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2_2026-07-18.md","status":"present","gate_role":"freeze_candidate"},
-    {"kind":"generated-lean-registry-v2","repo":"foundation","path":"generated/registry.yaml","status":"present"},
-    {"kind":"generated-program-graph-v2","repo":"foundation","path":"generated/program_graph.json","status":"present"},
-    {"kind":"generated-program-status-v2","repo":"foundation","path":"generated/program_status.md","status":"present"},
-    {"kind":"conformance-rig","repo":"foundation","path":"experiments/phy-topology-instrument-contract/rig.py","status":"expected","gate_role":"built_candidate"},
-    {"kind":"automatic-negative-regressions","repo":"foundation","path":"experiments/phy-topology-instrument-contract/negative.py","status":"expected"},
-    {"kind":"execution-manifest","repo":"foundation","path":"experiments/phy-topology-instrument-contract/execution_manifest.json","status":"expected","gate_role":"execution_manifest"},
-    {"kind":"verdict","repo":"foundation","path":"experiments/phy-topology-instrument-contract/artifacts/verdict.json","status":"expected","gate_role":"verdict"}
-  ],
-  "entry_punches": [
-    "Wire automatic graph/instrument checks into strict CI or record an explicit mandatory execution receipt.",
-    "Import and hash exact moving-parent source bytes; line-anchor strings alone are insufficient.",
-    "Make planted negative mutations a built-in default rig mode."
-  ],
-  "migration_anchor": {
-    "ledger_path": "docs/PHY_LEAN_FIRST_MIGRATION_PROGRAM_2026-07-18.json",
-    "ledger_sha256": "5c39a691b1b64e173db7a05fac64d18601459df9f092a81cf6c5911553975420",
-    "ledger_commit": "21761c59360a975e19ca440ce24ab16377f5e147",
-    "ledger_receipt_event_id": "20260718T010812Z-PHY-LEAN-FIRST-MIGRATION-artifact-e573a464afb2",
-    "audit_r2_referee_event_id": "20260718T005246Z-PHY-NUCLEOGENESIS-AUDIT-referee-c5388e5aa253"
-  },
-  "execution_authorized": false,
-  "history": [
-    {
-      "stage":"scout",
-      "at":"2026-07-18T00:58:12.093376Z",
-      "actor":"codex-phy-topology-author",
-      "reason":"Open only the smallest topology-instrument contract scout; no execution is authorized before formal specification, source-byte custody, automatic negative controls, conformance, and independent reviews.",
-      "initial":true,
-      "event_id":"20260718T005812Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-decision-79ce80ed1975"
-    }
-  ],
-  "next_action": "Receipt and integrate the immutable v2.2 source-observation, negative-contract, schema, persistent-regression, catalog and preregistration cohort, then hand the exact clean candidate to a fresh FATAL-capable design rereview. Preserve both prior FATAL generations and every superseded byte. Do not build or run Rust, materialize fixtures, execute mutations, modify the parent, repair particle labels, or open any downstream packet before design PASS."
+  ]
 }
