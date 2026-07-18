@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_id": "LIVING-MIND-RECOVERY-2026-07-18",
   "recorded_at": "2026-07-18T04:04:12Z",
-  "last_updated_at": "2026-07-18T07:21:30Z",
+  "last_updated_at": "2026-07-18T08:47:09Z",
   "census_cutoff": "2026-07-18T07:10:00Z; active lanes may advance after this timestamp and must be re-queried before action",
   "purpose": "Machine-auditable recovery census, Living Mind rung map, and legal execution plan after the 2026-07-18 host-security recovery boundary.",
   "post_cutoff_escalations": [
@@ -30,6 +30,74 @@
       "recovery_decision": "Path A authorized sequentially. Let exact 78fea787 OPS CI terminate and preserve its two observed unit-test failures and final receipt. Then build a scoped OPS descendant with the historical as-of-transition fix and adversarial regression tests, run exact clean CI only after the current CI exits, and obtain fresh OPS review. Do not touch WIRE attempt bytes until that reviewed OPS lineage can be ancestry-merged; afterward quarantine the failed attempt explicitly and commission a genuinely fresh exact-descendant WIRE referee.",
       "forbidden": "Before the active OPS CI terminates: no overlapping build or integration. At all times: no forced WIRE transition, silent report/event repair, WIRE build/smoke/PRNG/science, WIRE candidate integration, or N2.",
       "read_only_probe_note": "One unsupported foundationctl packet show probe exited with an argparse error and made no mutation."
+    },
+    {
+      "observed_at": "2026-07-18T08:45:00Z recovery capture",
+      "lane": "OPS atomic rendered-handoff and historical-state repair",
+      "candidate_head": "78fea787f92df6be1cb700cd6c1fcf42a4d11c91",
+      "candidate_tree": "e2bf8e1d6798a568fa6270bba4c2f46770cbba69",
+      "worktree_clean_before_and_after_ci": true,
+      "full_ci": {
+        "result": "FAIL",
+        "effective_exit": "nonzero; set -e prevented the wrapper trailer from printing",
+        "log_path": "/tmp/foundation-78fea787-ci.log",
+        "log_bytes": 10351,
+        "log_sha256": "366f692cdb4f5879e1c766d5354cc71dd2251ce7d22a52fc0cba27a0fbf98845",
+        "lake": "PASS: 8543 jobs",
+        "gen_views": "PASS: 189 nodes, no sorry, rung-clean",
+        "strict_and_views": "PASS: 29 claims, 11 packets, 190 events, 18 organs, 189 Lean nodes; generated views current",
+        "unittest": "FAIL: 48 tests in 5771.703 seconds; 5 failures and 1 error"
+      },
+      "failures": [
+        "role-scoped exact-path fixture attempted mkdir on an existing handoff file",
+        "historical artifact rotation tests read present-time statuses instead of the committed pre-transition packet",
+        "the unreviewed-status test selected a receipt whose present status no longer exercised the intended candidate-status guard",
+        "the stale-review integration test attempted an already-illegal referee_blocked-to-frozen transition",
+        "the third-round fixture cascaded from the historical validation defect into an invalid registry"
+      ],
+      "recovery_decision": "Adopt the attributable three-file partial descendant under the existing OPS lease. Its exact interrupted diff changes only foundationctl and the two focused test files, has 167 insertions and 117 deletions, passes git diff --check, and has binary-diff SHA-256 19e4c90ce549ba521cdbe5f3c8a1bf961353c4c605a86310786e43d47b123863. Review and continue those bytes rather than discarding or overwriting them; run focused regressions and strict validation before any commit. No full CI, generated-view edit, WIP-policy change, packet mutation, WIRE mutation, science, or integration is yet authorized.",
+      "required_semantics": "Historical review selection and reviewed-artifact statuses are evaluated from evidence available at or before each transition and its committed pre-transition packet. A later same-actor PASS cannot rewrite an earlier lawful FATAL/referee_blocked transition, a future review cannot authorize a past transition, and live transitions still select the current latest review and reject stale evidence."
+    },
+    {
+      "observed_at": "2026-07-18T08:45:00Z recovery capture",
+      "lane": "production runtime projected reciprocal pair adapter",
+      "foundation_handoff": {
+        "branch": "codex/living-mind-grounded-operator",
+        "head": "a151d97afa3d21cfb2c48ef47edbe266ead7f9e8",
+        "tree": "96ab209ada59c2666c61afc37c737394617ec9cd",
+        "packet_stage": "proposed",
+        "active_session": false
+      },
+      "runtime_candidate": {
+        "worktree": "/Users/parzival/workspace/oneirocom/project89/wt-runtime-pair-adapter-integration",
+        "branch": "codex/runtime-pair-adapter-integration",
+        "base_commit": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+        "base_tree": "dbb0c371259e40b00e7e48ab98c400bc6f7f0294",
+        "patch_sha256": "0d3d43794c4311ba5e84393ba185a495f46b5349383ddd070d9054272eb292a1",
+        "fields_sha256": "15a576015c1a81e599c4c6c05e5b7e85617d44477251cd0bbc173c2fa72c5e1e",
+        "parallel_sha256": "a2298732c3a304a015128c660f12403de265587ffe0d9678a71f834eacb90edc",
+        "graph_sha256_unchanged": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06",
+        "status": "exactly two modified tracked files, uncommitted and quarantined after fresh adjudicator FATAL"
+      },
+      "checks": {
+        "owner_focused": "PASS: 5/5",
+        "owner_full_library": "PASS: 432/432",
+        "pair_adapter_certificate": "PASS: opt0/opt3 byte-identical; 10/10 mutants killed in both",
+        "current_writer_rejection_certificate": "PASS",
+        "fresh_adjudicator_replay": "one full-library run observed inherited/nondeterministic test_alpha_inter_bypassed_in_noise_phase failure at 431/432; isolated retry and second exact full run passed 432/432",
+        "formatter": "FAIL preserved: exact base 2796 sections, candidate 2807 sections; no formatting performed",
+        "toolchain": "Rust and Cargo 1.90.0; repository toolchain remains unpinned"
+      },
+      "fresh_adjudication": {
+        "verdict": "FATAL for candidate commit, receipt, integration, promotion, or rung credit",
+        "counterexamples": [
+          "binary32 cancellation: slow=1e30, fast=-1e30, delta=0 with rails [0.5,1.0] reports AppliedUnchanged while the stored raw reconstructed total is 0.0 outside the rails",
+          "an early-returning ep_window clears the aggregate flag but leaves prior ep_fired_edge bits stale despite the per-edge clearing contract",
+          "ep_updates and rejection counters can panic in debug or wrap in release after or around mutation at u64 exhaustion, so cumulative disposition-driven telemetry is not total"
+        ],
+        "still_open": "reverse-endpoint correctness, reverse-closed active-prefix completeness, later competing-writer exclusion, binary32-to-Lean refinement, deterministic full-suite behavior, and toolchain pinning"
+      },
+      "recovery_decision": "Do not commit or receipt the exact failed object. Preserve the worktree bytes as negative evidence. Any rail-postcondition, early-return mask, or counter-exhaustion repair is a newly pinned descendant that must return to a Foundation author/referee boundary with new hashes, controls, full runtime replay, and fresh adjudication. No production integration or scientific settle/gradient experiment is authorized."
     }
   ],
   "authority": {
@@ -38,15 +106,15 @@
     "branch": "codex/living-mind-program-lead",
     "baseline_commit": "f63c35ffff78b06ca3c842df5c14417aba7692c9",
     "baseline_subject": "handoff: integrate semantic v1.5 R3 PASS",
-    "current_commit": "384bbfb4ee40e4f51988e4129d66fd8f50d81fb5",
-    "current_subject": "program: begin semantic R3 machinery build",
+    "current_commit": "853d3b88c65d0a5971d5e496a0a7fe196e00c2fe",
+    "current_subject": "handoff: seal living mind successor census",
     "expected_baseline_match": false,
     "baseline_is_ancestor_of_current": true,
     "strict_check": {
       "result": "PASS",
       "claims": 26,
       "packets": 9,
-      "events": 187,
+      "events": 188,
       "organs": 18,
       "lean_nodes": 187
     },
@@ -79,8 +147,8 @@
       "receipt_count": 184,
       "receipt_commit": "8078b65",
       "added_event": "program/events/20260718T013857Z-LM-SEMANTIC-EAR-MOUTH-handoff-6c12738a0238.json",
-      "current_count": 187,
-      "finding": "The 184-event receipt is valid at its parent commit; f63c35f adds the 185th integration-handoff event, ec8e547 adds the recovery-census handoff, and 384bbfb adds the frozen-to-building transition only."
+      "current_count": 188,
+      "finding": "The 184-event receipt is valid at its parent commit; f63c35f adds the 185th integration-handoff event, ec8e547 adds the recovery-census handoff, 384bbfb adds the frozen-to-building transition only, and 853d3b8 adds the reviewed successor-census handoff."
     }
   },
   "evidence_classes": {
@@ -171,7 +239,7 @@
       "title": "Review living mind architecture (2)",
       "status": "active",
       "cwd": "/Users/parzival/.codex/worktrees/4c7b/foundation",
-      "custody": "WIRE coordinator; fresh preregistration referee and two independent challenge reviews are live; packet remains proposed and no build or seed is authorized"
+      "custody": "WIRE coordinator; science/control challenges passed, but the technically active referee session is stopped and its inaccurate report plus uncommitted event are quarantined; packet remains proposed and no transition, build, or seed is authorized"
     },
     {
       "thread_id": "019c3a5e-c124-7a61-b50a-7c989c63b3f0",
@@ -215,27 +283,7 @@
         "generated/program_graph.json"
       ],
       "expires_at": "2026-07-18T14:35:08Z",
-      "custody": "exact clean 78fea787 full CI in progress; software candidate only, no science or promotion"
-    },
-    {
-      "session": "20260718T064710Z-codex-runtime-author-1d9a1a0d",
-      "actor": "codex-runtime-author",
-      "packet": "FND-LEAN-MIND-BRIDGES",
-      "role": "author",
-      "branch": "codex/living-mind-grounded-operator",
-      "worktree": "/Users/parzival/.codex/worktrees/7804/foundation",
-      "paths": [
-        "Foundation/Rung0_Substrate/EngineProjectedPairAdapter.lean",
-        "Foundation.lean",
-        "generated/registry.yaml",
-        "certs/finite_gibbs_ep/engine_projected_pair_adapter",
-        "ci/check.sh",
-        "docs/EP_RUNTIME_BRIDGE_PAIR_ADAPTER_CANDIDATE_2026-07-18.md",
-        "program/claims/LM-EP-LOCAL-LEARNING.json",
-        "program/packets/FND-LEAN-MIND-BRIDGES.json"
-      ],
-      "expires_at": "2026-07-18T14:47:10Z",
-      "custody": "in-flight isolated adapter candidate; separate production-runtime application and fresh review remain mandatory"
+      "custody": "78fea787 exact CI is durably red; an attributable three-file partial descendant is preserved under this lease for adopted focused repair; no full CI, science, or promotion"
     },
     {
       "session": "20260718T065650Z-fresh-wire-address-prereg-referee-1378dd3f",
@@ -248,10 +296,10 @@
         "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_PREREG_AMENDMENT_REFEREE_2026-07-18.md"
       ],
       "expires_at": "2026-07-18T14:56:50Z",
-      "custody": "fresh review in progress; lifecycle remains proposed until and unless exact candidate passes"
+      "custody": "session is technically active but the referee stopped; the inaccurate uncommitted report/event are quarantined byte-for-byte and grant no mutation or transition authority"
     },
     {
-      "session": "20260718T070123Z-codex-sol-55401a1d",
+      "session": "20260718T084627Z-codex-sol-e2312c42",
       "actor": "codex-sol",
       "packet": "OPS-CONTROL-PLANE",
       "role": "integrator",
@@ -261,49 +309,46 @@
         "program/recovery/LIVING_MIND_RECOVERY_2026-07-18.json",
         "program/recovery/LIVING_MIND_RECOVERY_HANDOFF_2026-07-18.md"
       ],
-      "expires_at": "2026-07-18T09:01:23Z",
-      "custody": "this successor census update; expected to close through a durable handoff after review"
-    },
-    {
-      "session": "20260718T070942Z-codex-phy-topology-referee-555e3ae5",
-      "actor": "codex-phy-topology-referee",
-      "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
-      "role": "referee",
-      "branch": "codex/phy-nucleogenesis-audit",
-      "worktree": "/Users/parzival/.codex/worktrees/35d0/foundation",
-      "paths": [
-        "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json",
-        "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_2_2026-07-18.md"
-      ],
-      "expires_at": "2026-07-18T15:09:42Z",
-      "custody": "fresh exact-proposal freeze review in progress; proposal remains execution-forbidden and no builder stage is yet authorized"
+      "expires_at": "2026-07-18T16:46:27Z",
+      "custody": "post-cutoff recovery addendum for the exact OPS red receipt and runtime FATAL; no source, packet, generated-view, or science path is leased"
     }
   ],
   "lane_census": [
     {
       "lane": "integrated recovery authority",
       "branch": "codex/living-mind-program-lead",
-      "head": "384bbfb4ee40e4f51988e4129d66fd8f50d81fb5",
+      "head": "853d3b88c65d0a5971d5e496a0a7fe196e00c2fe",
       "worktree": "/Users/parzival/.codex/worktrees/f5a8/foundation",
-      "divergence_from_baseline": [0, 3],
+      "divergence_from_baseline": [0, 5],
       "dirty_paths": [],
       "packet_gate": "LM-SEMANTIC-EAR-MOUTH building; execution quarantined; OPS-CONTROL-PLANE building",
-      "next_legal_action": "Seal this reviewed successor census. Keep semantic execution quarantined and resolve the orphan lease only by lawful expiry or reviewed lifecycle recovery."
+      "next_legal_action": "Seal the post-cutoff OPS/runtime negative-evidence addendum. Keep semantic execution quarantined and resolve the orphan lease only by lawful expiry or reviewed lifecycle recovery."
     },
     {
       "lane": "runtime and Lean bridge",
       "branch": "codex/living-mind-grounded-operator",
-      "head": "e7b1fb9f287aa68014cbf550c2941e3bc63fceee",
+      "head": "a151d97afa3d21cfb2c48ef47edbe266ead7f9e8",
       "worktree": "/Users/parzival/.codex/worktrees/7804/foundation",
-      "divergence_from_baseline": [19, 15],
-      "dirty_paths": [
-        "Foundation/Rung0_Substrate/EngineProjectedPairAdapter.lean (untracked in-flight authorized scope)",
-        "certs/finite_gibbs_ep/engine_projected_pair_adapter/ (untracked in-flight authorized scope)"
-      ],
+      "divergence_from_baseline": [19, 18],
+      "dirty_paths": [],
       "packet_gate": "FND-LEAN-MIND-BRIDGES proposed",
-      "evidence": "195 registered Lean nodes at the last clean handoff; exact standalone projected transaction passes, while the pinned current production scalar writer is validly rejected for non-atomic pair behavior, hidden component asymmetry, silent half-skip, non-finite failures, and inaccurate telemetry.",
-      "blocker": "The isolated pair-adapter draft is not yet an immutable reviewed artifact and has not been applied to or validated in the separately owned production runtime.",
-      "next_legal_action": "Finish the isolated content-pinned candidate under the active lease, hand off cleanly, obtain fresh independent review, then use a separately leased runtime task for exact same-object application and validation."
+      "evidence": "Clean handoff tree 96ab209ada59c2666c61afc37c737394617ec9cd with 198 registered Lean nodes. The Foundation-owned patch, harness, certificate, validation ledger, design boundary, and Lean carrier are content-pinned; packet remains proposed and the author session is closed.",
+      "blocker": "The exact production-runtime application was freshly adjudicated FATAL on binary32 rail reconstruction, stale per-edge fired masks, and counter-exhaustion telemetry. The Foundation certificate did not cover those counterexamples.",
+      "next_legal_action": "Record the failed application as negative evidence. Any repair must be a newly pinned Foundation author/referee descendant with expanded controls before another production-runtime application; no settle or learning science."
+    },
+    {
+      "lane": "production runtime pair-adapter application",
+      "branch": "codex/runtime-pair-adapter-integration",
+      "head": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+      "worktree": "/Users/parzival/workspace/oneirocom/project89/wt-runtime-pair-adapter-integration",
+      "base_tree": "dbb0c371259e40b00e7e48ab98c400bc6f7f0294",
+      "dirty_paths": [
+        "06_intelligence/coherence_lattice/lattice_engine/src/fields.rs",
+        "06_intelligence/coherence_lattice/lattice_engine/src/parallel.rs"
+      ],
+      "packet_gate": "uncommitted application candidate; fresh runtime adjudication FATAL",
+      "evidence": "Exact patch application and derived hashes match the Foundation handoff. Focused tests and certificates pass; repeated full-library replay exposed one inherited nondeterministic failure before later passes. Fresh counterexamples invalidate the claimed rail/telemetry boundary.",
+      "next_legal_action": "Preserve exact failed bytes. Do not commit, receipt, integrate, format, or run science. Return repairs through a new content-pinned Foundation author/referee cycle."
     },
     {
       "lane": "dynamic-K and content-addressed WIRE",
@@ -311,11 +356,14 @@
       "head": "512818ebb071d3e70e0293f18e54b3e65008c9bd",
       "worktree": "/Users/parzival/workspace/oneirocom/project89/wt-content-addressed-wire",
       "divergence_from_baseline": [168, 29],
-      "dirty_paths": [],
-      "packet_gate": "LM-WIRE-CONTENT-ADDRESS proposed; fresh referee review in progress",
+      "dirty_paths": [
+        "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_PREREG_AMENDMENT_REFEREE_2026-07-18.md (quarantined untracked inaccurate report)",
+        "program/events/20260718T071422Z-LM-WIRE-CONTENT-ADDRESS-referee-8ecd45c34e67.json (quarantined untracked event)"
+      ],
+      "packet_gate": "LM-WIRE-CONTENT-ADDRESS proposed; technically active referee session stopped with quarantined attempt bytes",
       "evidence": "The 79,776-byte amendment is receipted, but artifact status frozen is not lifecycle FROZEN. The formal carrier proves only narrow reciprocity, normalization, detailed-balance, epsilon-deficit, and fixed-K cancellation facts.",
-      "blocker": "The preserved prior referee verdict is FATAL and no fresh verdict/event/report exists yet. Builder, smoke, calibration, seed, verdict, and integration files are absent.",
-      "next_legal_action": "Allow the fresh referee and independent challenges to finish against exact candidate c104d63. Only a genuine PASS may transition proposed to frozen; no build or seed."
+      "blocker": "The attempted fresh PASS report is inaccurate and its event is uncommitted; both are quarantined. The historical-time validator defect must be repaired and freshly reviewed before an exact corrected WIRE referee can start. Builder, smoke, calibration, seed, verdict, and integration files remain unauthorized.",
+      "next_legal_action": "Preserve the two quarantined bytes. After reviewed OPS ancestry is available, explicitly quarantine the failed attempt and commission a genuinely fresh corrected referee; no transition, build, or seed."
     },
     {
       "lane": "fluid migration",
@@ -343,10 +391,14 @@
       "head": "78fea787f92df6be1cb700cd6c1fcf42a4d11c91",
       "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/wt-fluid-ci-count-repair",
       "divergence_from_baseline": [19, 57],
-      "dirty_paths": [],
+      "dirty_paths": [
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ],
       "packet_gate": "OPS-CONTROL-PLANE building; no referee or promotion",
-      "evidence": "Exact five-path software candidate adds opt-in atomic rendered handoff with rollback and tests. Its exact clean full CI passed Lake 8543, GenViews 189, strict 29/11/190/18/189, and generated-view freshness before entering the downstream test/certificate battery; final receipt was still pending at census time.",
-      "next_legal_action": "Let the already-running exact CI finish. If green, use the new atomic handoff, commit its event plus refreshed views, then stop for a fresh OPS referee."
+      "evidence": "Exact 78fea787 full CI is durably red: Lake 8543, GenViews 189, strict 29/11/190/18/189, and views passed; 48 tests ended with 5 failures and 1 error. Log is 10,351 bytes, SHA-256 366f692cdb4f5879e1c766d5354cc71dd2251ce7d22a52fc0cba27a0fbf98845. An attributable three-file partial descendant is preserved with binary-diff SHA-256 19e4c90ce549ba521cdbe5f3c8a1bf961353c4c605a86310786e43d47b123863.",
+      "next_legal_action": "Adopt and review the preserved partial descendant under the existing lease, run only focused regressions and strict validation, then commit exact bytes if green. No generated-view edit or full CI until separately authorized; stop for fresh OPS review after one later exact clean CI."
     },
     {
       "lane": "nucleogenesis and topology instrument",
@@ -779,7 +831,7 @@
     {
       "severity": "blocking_for_generated_view_release",
       "paths": ["generated/program_status.md", "generated/program_graph.json"],
-      "finding": "Generated program views may report stale event/stage state; raw strict validation at 384bbfb reports 187 events. The isolated OPS repair candidate addresses atomic rendered handoff but is not integrated authority."
+      "finding": "Generated program views may report stale event/stage state; raw strict validation at 853d3b8 reports 188 events. The isolated OPS atomic-handoff candidate and its historical-state descendant are not integrated authority; exact 78fea787 CI is red."
     },
     {
       "severity": "scope_drift",
@@ -810,7 +862,7 @@
     ],
     "safe_next_actions": [
       "Use Codex task audit surfaces and durable receipts for provenance, not host-internal security files.",
-      "Let the exact clean OPS atomic-handoff CI finish and require a fresh software referee before any integration or lifecycle promotion.",
+      "Preserve the exact red 78fea787 OPS receipt, adopt the attributable three-file historical-state descendant under its existing lease, and require focused regressions, one later exact clean CI, and a fresh software referee before any integration or lifecycle promotion.",
       "Resolve the orphaned semantic lease through lawful expiry or reviewed lifecycle recovery; never recreate its missing owner state or edit session JSON.",
       "Before any semantic implementation or smoke, author and freshly review an amendment that replaces the hostile command surface with a host-approved test design.",
       "If a frozen route is rejected by host security, stop, amend the packet, and obtain fresh review."
@@ -818,9 +870,9 @@
   },
   "validation": {
     "json_parse": "PASS",
-    "strict_before_record_update": "PASS: 26 claims, 9 packets, 187 events, 18 organs, 187 Lean nodes",
-    "strict_after_record_edit": "PASS: 26 claims, 9 packets, 187 events, 18 organs, 187 Lean nodes",
-    "full_ci": "not started on this lineage; one separate exact clean CI was already running against OPS candidate 78fea787 and no competing Lake/full CI was launched",
+    "strict_before_record_update": "PASS: 26 claims, 9 packets, 188 events, 18 organs, 187 Lean nodes",
+    "strict_after_record_edit": "PASS: 26 claims, 9 packets, 188 events, 18 organs, 187 Lean nodes before this addendum's handoff event",
+    "full_ci": "not started on this program-authority lineage. Separate exact OPS candidate 78fea787 CI ended red after Lake/GenViews/strict/views passed and 48 tests produced 5 failures plus 1 error; runtime work used focused Cargo/certificate checks only, not Foundation full CI.",
     "semantic_static_audit": "PASS: executable implementation remains byte-identical v1.4; no R3 machinery; execution quarantined",
     "science_or_seed_commands_run_by_recovery_task": false,
     "security_probe_commands_run_by_recovery_task": false
