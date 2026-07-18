@@ -64,6 +64,10 @@ echo "== Gate 3.4.4: apply-ready pair-atomic engine adapter candidate =="
 lake build Foundation.Rung0_Substrate.EngineProjectedPairAdapter
 "$CERT_PYTHON" certs/finite_gibbs_ep/engine_projected_pair_adapter/engine_projected_pair_adapter_cert.py
 
+echo "== Gate 3.4.5: versioned visible-rail / total-counter adapter v2 candidate =="
+lake build Foundation.Rung0_Substrate.EngineProjectedPairAdapterV2
+"$CERT_PYTHON" certs/finite_gibbs_ep/engine_projected_pair_adapter_v2/engine_projected_pair_adapter_v2_cert.py
+
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 ./foundationctl check --strict
 ./foundationctl render --check

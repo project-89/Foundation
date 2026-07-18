@@ -1,0 +1,100 @@
+{
+  "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V2-VALIDATION-V1",
+  "verdict": "clean-receiptable-foundation-candidate-awaiting-independent-review",
+  "runtime_base": {
+    "commit": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+    "tree": "dbb0c371259e40b00e7e48ab98c400bc6f7f0294",
+    "cargo_toml": {"git_blob": "3a2529fa90a184fb85a32d24985b06a5ffe9efa8", "sha256": "9d4d89cc64ac25997fa47462c58acd5b21299dc6611ebc5f6aaf6d240b57f2f2"},
+    "cargo_lock": {"git_blob": "643cbba0abdaf97cd15eb0adb9d36bfcdbfc1da1", "sha256": "83ae7b6606a79324e7973e2b7fdda5c9da4f9021a2f0a9315d3ace0a4a7bbbdd"},
+    "fields": {"git_blob": "514a5eedcd4de3828f1ef80b5e885c7a591224d3", "sha256": "64509012a9c4616d7778aa10f4fc8d8a99a3f2151cf24a6ce0c27dfd867a677d"},
+    "parallel": {"git_blob": "ac62d4f34fec3fa35c73f3fa70432061d57e97bb", "sha256": "93850e14c2cb0fa3198329ced06dd3af451f56ab202a5c46d31efc48b93837ec"},
+    "graph_unchanged": {"git_blob": "2f2f3010a0837edf1df23d2ded9bb70e7f7ab739", "sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06"}
+  },
+  "quarantined_v1_runtime": {
+    "worktree": "/Users/parzival/workspace/oneirocom/project89/wt-runtime-pair-adapter-integration",
+    "head": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+    "tree": "dbb0c371259e40b00e7e48ab98c400bc6f7f0294",
+    "dirty_diff_sha256": "840ece853baefee75e16f0c084604f3be9a5b5e83003a39dd3e7156f5de23b22",
+    "status": "untouched-quarantined-negative-evidence"
+  },
+  "candidate_patch": {
+    "sha256": "084b6648a17282e3c161a9e0d5347c49eb1dc02410529f372a8d3759c3f8c7aa",
+    "bytes": 43889,
+    "target_count": 14,
+    "toolchain_pin": {"channel": "1.90.0", "sha256": "9cbde07377abdce69bc9580adb0315d52e2a09d6494a2005550a7e6733d9688b"},
+    "derived_source_sha256": {
+      "rust-toolchain.toml": "9cbde07377abdce69bc9580adb0315d52e2a09d6494a2005550a7e6733d9688b",
+      "src/em.rs": "f494d52e898f592a53f7fcc0e157f48cd4a42b37f8354957ed81ec9549657f54",
+      "src/fields.rs": "3791ef39497f37b047075e705f06023c0705ad1b794b7f79229a0e929c5ae780",
+      "src/flash.rs": "42575d4a500c74ae5fa301c298db01fb82d0778d9af6cc6e506f64dcf6759656",
+      "src/frame.rs": "8870643456358e633e8efd202ccb804ae4ce7cec6daf004dfce2d71b8019f6bf",
+      "src/gauge_clr.rs": "847e5fd2727613615897f54ac03178ef1c12af089736fbf4aec48eba176df71e",
+      "src/gauge_ext.rs": "e48ddb8d4423b31879ce775639cc06c64ed6a8e702565187cd6611d8293e203d",
+      "src/kuramoto.rs": "0c44a5c3788f8907ce4e93c8aa94feaa160005bbe0b7e521072264669f1d6d24",
+      "src/lib.rs": "bd380d239eaa1aae40da10c47d5a9c453b3800d414ad38a7ed366001bf57226e",
+      "src/living_step.rs": "426f207da27fd8692ea8f4075121da91816e3c87eab953d3d7fa2897849e1a96",
+      "src/living_step_fast.rs": "4b367c472cbb102bdb9fae024b9251bf8a2b49511b0e24987f132d7cef1c9396",
+      "src/metrics.rs": "dfab92a5a48fe10c253dba3c8d6b7b96f1e7bbffb1ae89e94857d8e67b6f666a",
+      "src/parallel.rs": "c8689a68506c1b07329fe9a8618318e579c898bf557ebab41c1b32277d5294b9",
+      "src/transformer.rs": "3d1301e604930574281a46b83fd80b27dc9d1f62b7c142098de0f3afb1a45374"
+    }
+  },
+  "artifacts": {
+    "patch": {"path": "engine_projected_pair_adapter_v2.patch", "sha256": "084b6648a17282e3c161a9e0d5347c49eb1dc02410529f372a8d3759c3f8c7aa", "bytes": 43889},
+    "harness": {"path": "engine_projected_pair_adapter_v2_harness.rs", "sha256": "ee49e1bce4d6685981ab8bbc726019ffaa147ab5fdbe1a31d32358cdc2237144", "bytes": 21442},
+    "certificate": {"path": "engine_projected_pair_adapter_v2_cert.py", "sha256": "e2aec6a9329cc9f99d0c1f23b73e40dedc93af33d1ab71be3909b8c1d711090b", "bytes": 26600},
+    "runner": {"path": "deterministic_full_library_runner.sh", "sha256": "6fa638f301a6d2a53e1fae11475b1f52ad48853e8d14e98fa8968efcc9acecad", "bytes": 4998},
+    "historical_observation": {"path": "historical_v1_observation.json", "sha256": "b6b81fc6c6dc965e014a9bd66c5913d56737d30c6ed0b3d8563b2991b7976324", "bytes": 2622},
+    "lean_contract": {"path": "Foundation/Rung0_Substrate/EngineProjectedPairAdapterV2.lean", "sha256": "6f951212071c7c4ad7ebe8b39a7dc3ab35596285726e1d7e1e1cabc04194bd3c", "bytes": 10297}
+  },
+  "environment_log": {"path": "raw/v2-environment.log", "sha256": "09ed7c8f11b77a356a4262a01347d30f54438dc20639f65b78a862b44eafdbfa", "bytes": 953},
+  "run_ids": [
+    "v2-focused-pair-debug",
+    "v2-focused-window-debug",
+    "v2-focused-counters-debug",
+    "v2-focused-pair-release",
+    "v2-focused-window-release",
+    "v2-focused-counters-release",
+    "v2-full-library-seeded-01",
+    "v2-full-library-seeded-02"
+  ],
+  "status_records": {
+    "v2-focused-pair-debug": {"sha256": "c4b7d623a05566ad7f91d3119f4bad1e8be0c36abc9de670d0b5dc6b3d67621c", "bytes": 487},
+    "v2-focused-window-debug": {"sha256": "ab59f469cdf200c26c13aeda50f4d02e37922b875119d47adbd9c90623e9f808", "bytes": 522},
+    "v2-focused-counters-debug": {"sha256": "435b0cba9b196aa97f7a2edcd8d39d34a46eaa61ba7f70b71c94b34e8c9a3006", "bytes": 526},
+    "v2-focused-pair-release": {"sha256": "6196f6df8d12090c65883491e36da91285d61d481c50e74c03701b8173f3d435", "bytes": 495},
+    "v2-focused-window-release": {"sha256": "5367daf7f70a51c36471d0c8e049c50d13373f6885190af8b1305cd8f6933d53", "bytes": 530},
+    "v2-focused-counters-release": {"sha256": "92f75dc2994d1285a127544658bf79c3a43d42f2ee4f88f669c627eff04c11da", "bytes": 534},
+    "v2-full-library-seeded-01": {"sha256": "cacb2dbb2c49baa4d5a8bd59a4b7a35dbd194f29dac3e087c3d87ac150d28266", "bytes": 481},
+    "v2-full-library-seeded-02": {"sha256": "4a4ba02b564eb66e90a76253ba66d34ce84194c023e4399039a856157bce1bb6", "bytes": 481}
+  },
+  "test_inventory": {
+    "path": "runs/v2-full-library-test-inventory.txt",
+    "sha256": "f5a60ec4a5c0f2f9aa61a994f9b1f3566534bb22609ec24f66997febbfbfd621",
+    "bytes": 22689,
+    "named_tests": 438,
+    "run_01_named_outcomes_equal_run_02": true
+  },
+  "results": {
+    "lean_module": "PASS",
+    "portable_profiles": ["opt0-overflow-on", "opt0-overflow-off", "opt3-overflow-on", "opt3-overflow-off"],
+    "dynamic_mutants_killed_in_every_profile": 17,
+    "static_mutants_killed": 3,
+    "focused_debug": {"passed_runs": 3, "failed_runs": 0},
+    "focused_release": {"passed_runs": 3, "failed_runs": 0},
+    "full_library_seeded": [
+      {"run": 1, "passed": 438, "failed": 0},
+      {"run": 2, "passed": 438, "failed": 0}
+    ],
+    "historical_431_432_raw_log_present": false
+  },
+  "open_boundaries": [
+    "The accepted Lean visible-arithmetic plan remains a premise; Rust f32 validation is checked by executable controls, not proved in the kernel.",
+    "Saturated counters are bounded observations and cease to encode exact event cardinality after u64::MAX.",
+    "Reverse-map involution does not alone prove endpoint reversal or active-prefix reverse closure.",
+    "Scheduler-wide exclusion of competing or later writers remains open.",
+    "Feature-gated candle/native-metal libraries and binaries are outside the no-default --lib deterministic surface.",
+    "The v2 patch is not applied to, committed in, or receipted from the production runtime."
+  ],
+  "credit_exclusions": ["production integration", "promotion", "BODY rung", "LEARNING rung", "finite settle", "gradient parity", "retention", "continual learning", "language", "living mind"]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V1-HISTORICAL-OBSERVATION-V1",
+  "status": "summary_only_negative_provenance",
+  "raw_log_present": false,
+  "raw_log_sha256": null,
+  "observation": {
+    "sequence": [
+      "fresh adjudicator full-library run reported 431 of 432 passing",
+      "the inherited test_alpha_inter_bypassed_in_noise_phase was the reported failure",
+      "an isolated retry was reported passing",
+      "a second exact full-library run was reported 432 of 432 passing"
+    ],
+    "interpretation": "The sequence is durable negative provenance for nondeterminism, not a replayable raw execution receipt. No historical stdout or stderr bytes survive and none are reconstructed here."
+  },
+  "v1_author_validation": {
+    "core_commit": "01328e2300bb48bd9650985fdff994c10da0c9cd",
+    "core_tree": "2589e8a63d1686cea1bb7e06e29c30fb80c82a48",
+    "validation_blob": "b232a3a758236f7c08e6dd20d2e3ddb4691109ff",
+    "validation_sha256": "441c39a913a052d8fbaa80cf90ee9e43e6f4b84ef2a96bff913cafc6e9a94e90",
+    "claim": "one summarized 432/432 run",
+    "raw_log_present": false
+  },
+  "v1_author_handoff": {
+    "commit": "a151d97afa3d21cfb2c48ef47edbe266ead7f9e8",
+    "tree": "96ab209ada59c2666c61afc37c737394617ec9cd",
+    "event_blob": "1c0fd7bf930f1d89684798c8a8dcfd7c74a8f31d",
+    "event_sha256": "bba541620435aeeb6a86dccb9246ec4b0e47bf4ff43823bb931798375adb6618",
+    "raw_log_present": false
+  },
+  "recovery_record": {
+    "commit": "075cd9c4a9fae4faa8a718d34c8386bea06fec63",
+    "tree": "b79f23fa878edabadd05b4e0fec14e627a1415c8",
+    "json_blob": "2eceef823ceabfea46aa62f232d3481212ea1ac0",
+    "json_sha256": "930105b8e129df7db6d0f74c3fff6f42c008cd5053029a2852f709b9cab448e1",
+    "handoff_blob": "e6246574858305227e0ed89d50e755d780aa3d0b",
+    "handoff_sha256": "05dc383ab57693974453b18e67249917ea244ea2f9488545d991fc5f3694d7b7",
+    "lineage_note": "divergent descendant from v1 author lineage; merge base b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431",
+    "raw_log_present": false
+  },
+  "official_fatal": {
+    "report_commit": "97f3aad355cabb9194bd9eb14e87016ec83d4f03",
+    "report_tree": "6756e104d128bf6769d9fbc5e39d56722d78416d",
+    "report_blob": "083e4297e74187478f7f2ac775ddc9482dd7e53b",
+    "report_sha256": "becbae2a30970c9e6899f47d27fa259a637310ab559ebc36031d07fa5b52fb95",
+    "event_id": "20260718T123346Z-FND-LEAN-MIND-BRIDGES-referee-f08aa57cb44e",
+    "event_commit": "7c0b46e10ed359e42ed42ae9dde2fb2d5516d2d5",
+    "accepted_final_handoff": "f11bc759d6848e900b3bdc2ed71b1c90ce8c97cc",
+    "verdict": "FATAL at the binary32/runtime refinement boundary"
+  }
+}

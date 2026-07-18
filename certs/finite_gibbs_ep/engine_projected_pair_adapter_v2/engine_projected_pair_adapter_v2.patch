@@ -1,0 +1,1090 @@
+diff --git a/rust-toolchain.toml b/rust-toolchain.toml
+new file mode 100644
+index 0000000..c3891f0
+--- /dev/null
++++ b/rust-toolchain.toml
+@@ -0,0 +1,3 @@
++[toolchain]
++channel = "1.90.0"
++profile = "minimal"
+diff --git a/src/em.rs b/src/em.rs
+index 60eddf2..5d3563f 100644
+--- a/src/em.rs
++++ b/src/em.rs
+@@ -396,7 +396,7 @@ mod tests {
+     fn test_gauge_potential_antisymmetry() {
+         // A_{ji} = -A_{ij} for reverse edges
+         let g = DiamondGraph::cubic_3d(4);
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x454d_0000_0000_0001);
+         let theta: Vec<f32> = (0..g.n_nodes)
+             .map(|_| rand::Rng::gen_range(&mut rng, 0.0..std::f32::consts::TAU))
+             .collect();
+diff --git a/src/fields.rs b/src/fields.rs
+index 514a5ee..646bf4f 100644
+--- a/src/fields.rs
++++ b/src/fields.rs
+@@ -128,6 +128,40 @@ impl PhaseField {
+ /// coherence_ascent §4.2). When `k_succ` is empty (default), behavior is
+ /// bit-for-bit identical to the K-only path. When populated (length n_edges),
+ /// `k_total_with_succ` adds `k_succ_bias * k_succ[e]` to the dynamics.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ProjectedPairReject {
++    EmptyBatch,
++    Shape,
++    Bounds,
++    ReverseMap,
++    NonFiniteInput,
++    SlowAsymmetry,
++    FastAsymmetry,
++    DeltaAsymmetry,
++    NonFiniteIntermediate,
++    VisibleTotalOutOfRails,
++    ResidualNotRepresentable,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ProjectedPairDisposition {
++    Rejected(ProjectedPairReject),
++    AppliedUnchanged { pairs: usize },
++    AppliedChanged { pairs: usize, changed_pairs: usize },
++}
++
++impl ProjectedPairDisposition {
++    #[inline]
++    pub fn applied(self) -> bool {
++        !matches!(self, Self::Rejected(_))
++    }
++
++    #[inline]
++    pub fn changed(self) -> bool {
++        matches!(self, Self::AppliedChanged { .. })
++    }
++}
++
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ pub struct CouplingField {
+     /// Slow coupling K_slow[e] (persistent, CLR baseline)
+@@ -242,6 +276,132 @@ impl CouplingField {
+         // If dk is NaN/inf, silently skip (guard behavior from sparse_clr.py:232)
+     }
+ 
++    /// Validate and atomically commit one projected reciprocal EP batch.
++    ///
++    /// Every active directed edge must belong to one exact reverse pair. Slow,
++    /// fast, and proposed delta words must match across each pair. All validation
++    /// and binary32 arithmetic complete before the first write; rejection leaves
++    /// the entire fast field unchanged. An accepted residual must reconstruct the
++    /// projected total bit-for-bit and that visible stored total must lie on the
++    /// inclusive rails. Each accepted pair is planned once and the same residual
++    /// word is committed to both directed halves.
++    pub fn apply_projected_reciprocal_batch(
++        &mut self,
++        active_edges: usize,
++        reverse: &[u32],
++        deltas: &[f32],
++    ) -> ProjectedPairDisposition {
++        use ProjectedPairDisposition::{AppliedChanged, AppliedUnchanged, Rejected};
++        use ProjectedPairReject::*;
++
++        if active_edges == 0 {
++            return Rejected(EmptyBatch);
++        }
++        if active_edges > self.n_edges
++            || active_edges > self.k_slow.len()
++            || active_edges > self.k_fast.len()
++            || active_edges > reverse.len()
++            || active_edges > deltas.len()
++        {
++            return Rejected(Shape);
++        }
++        if !self.k_min.is_finite()
++            || !self.k_max.is_finite()
++            || self.k_min >= self.k_max
++        {
++            return Rejected(Bounds);
++        }
++
++        let mut owned = vec![false; active_edges];
++        let mut plans: Vec<(usize, usize, f32, bool)> =
++            Vec::with_capacity(active_edges / 2);
++
++        for edge in 0..active_edges {
++            if owned[edge] {
++                continue;
++            }
++            let reverse_edge = reverse[edge] as usize;
++            if reverse_edge >= active_edges
++                || reverse_edge == edge
++                || reverse[reverse_edge] as usize != edge
++                || owned[reverse_edge]
++            {
++                return Rejected(ReverseMap);
++            }
++
++            let slow = self.k_slow[edge];
++            let reverse_slow = self.k_slow[reverse_edge];
++            let fast = self.k_fast[edge];
++            let reverse_fast = self.k_fast[reverse_edge];
++            let delta = deltas[edge];
++            let reverse_delta = deltas[reverse_edge];
++            if !slow.is_finite()
++                || !reverse_slow.is_finite()
++                || !fast.is_finite()
++                || !reverse_fast.is_finite()
++                || !delta.is_finite()
++                || !reverse_delta.is_finite()
++            {
++                return Rejected(NonFiniteInput);
++            }
++            if slow.to_bits() != reverse_slow.to_bits() {
++                return Rejected(SlowAsymmetry);
++            }
++            if fast.to_bits() != reverse_fast.to_bits() {
++                return Rejected(FastAsymmetry);
++            }
++            if delta.to_bits() != reverse_delta.to_bits() {
++                return Rejected(DeltaAsymmetry);
++            }
++
++            let updated_fast = fast + delta;
++            let raw_total = slow + updated_fast;
++            if !updated_fast.is_finite() || !raw_total.is_finite() {
++                return Rejected(NonFiniteIntermediate);
++            }
++            let projected_total = raw_total.clamp(self.k_min, self.k_max);
++            let planned_fast = projected_total - slow;
++            let visible_post_total = slow + planned_fast;
++            if !projected_total.is_finite()
++                || !planned_fast.is_finite()
++                || !visible_post_total.is_finite()
++            {
++                return Rejected(NonFiniteIntermediate);
++            }
++            if visible_post_total < self.k_min || visible_post_total > self.k_max {
++                return Rejected(VisibleTotalOutOfRails);
++            }
++            if visible_post_total.to_bits() != projected_total.to_bits() {
++                return Rejected(ResidualNotRepresentable);
++            }
++
++            let changed = planned_fast.to_bits() != fast.to_bits();
++            plans.push((edge, reverse_edge, planned_fast, changed));
++            owned[edge] = true;
++            owned[reverse_edge] = true;
++        }
++
++        if owned.iter().any(|is_owned| !is_owned) {
++            return Rejected(ReverseMap);
++        }
++
++        let changed_pairs = plans.iter().filter(|plan| plan.3).count();
++        let pairs = plans.len();
++        for (edge, reverse_edge, planned_fast, _) in plans {
++            self.k_fast[edge] = planned_fast;
++            self.k_fast[reverse_edge] = planned_fast;
++        }
++
++        if changed_pairs == 0 {
++            AppliedUnchanged { pairs }
++        } else {
++            AppliedChanged {
++                pairs,
++                changed_pairs,
++            }
++        }
++    }
++
+     /// Reset K_fast to zero on all edges.
+     pub fn reset_fast(&mut self) {
+         self.k_fast.fill(0.0);
+@@ -1127,7 +1287,7 @@ pub struct BandedState {
+ impl BandedState {
+     /// Create with random phases across bands, uniform coupling.
+     pub fn random(n_nodes: usize, n_bands: usize, n_edges: usize, k_init: f32) -> Self {
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4649_454c_4453_0000);
+         Self {
+             phases: (0..n_bands)
+                 .map(|_| PhaseField::random(n_nodes, &mut rng))
+@@ -1151,7 +1311,7 @@ mod tests {
+ 
+     #[test]
+     fn test_pas_disordered() {
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4649_454c_4453_0001);
+         let pf = PhaseField::random(10000, &mut rng);
+         assert!(pf.pas() < 0.1, "Random PAS should be near 0");
+     }
+@@ -1172,6 +1332,188 @@ mod tests {
+         assert!((cf.k_total(3) - 5.0).abs() < 1e-7, "Should clamp to k_max");
+     }
+ 
++    #[test]
++    fn test_projected_pair_batch_applies_once_and_reports_change() {
++        let mut cf = CouplingField::uniform(4, 0.5);
++        cf.k_max = 1.0;
++        let reverse = [1, 0, 3, 2];
++        let deltas = [-0.125, -0.125, 0.75, 0.75];
++        let disposition = cf.apply_projected_reciprocal_batch(4, &reverse, &deltas);
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::AppliedChanged {
++                pairs: 2,
++                changed_pairs: 2,
++            }
++        );
++        assert!(disposition.applied());
++        assert!(disposition.changed());
++        assert_eq!(cf.k_fast[0].to_bits(), 0.375f32.to_bits());
++        assert_eq!(cf.k_fast[0].to_bits(), cf.k_fast[1].to_bits());
++        assert_eq!(cf.k_fast[2].to_bits(), 1.0f32.to_bits());
++        assert_eq!(cf.k_fast[2].to_bits(), cf.k_fast[3].to_bits());
++    }
++
++    #[test]
++    fn test_projected_pair_batch_distinguishes_applied_unchanged() {
++        let mut cf = CouplingField::uniform(2, 0.5);
++        let disposition = cf.apply_projected_reciprocal_batch(2, &[1, 0], &[0.0, 0.0]);
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::AppliedUnchanged { pairs: 1 }
++        );
++        assert!(disposition.applied());
++        assert!(!disposition.changed());
++    }
++
++    #[test]
++    fn test_projected_pair_batch_rejects_without_partial_write() {
++        let scenarios: Vec<(CouplingField, Vec<u32>, Vec<f32>, ProjectedPairReject)> = vec![
++            {
++                let mut cf = CouplingField::uniform(2, 0.5);
++                cf.k_fast[0] = 20.0;
++                cf.k_fast[1] = 30.0;
++                (cf, vec![1, 0], vec![-15.0, -15.0], ProjectedPairReject::FastAsymmetry)
++            },
++            (
++                CouplingField::uniform(2, 0.5),
++                vec![1, 0],
++                vec![-0.125, f32::NAN],
++                ProjectedPairReject::NonFiniteInput,
++            ),
++            {
++                let mut cf = CouplingField::uniform(2, 0.5);
++                cf.k_fast.fill(f32::NAN);
++                (cf, vec![1, 0], vec![0.0, 0.0], ProjectedPairReject::NonFiniteInput)
++            },
++            {
++                let mut cf = CouplingField::uniform(2, 0.5);
++                cf.k_fast.fill(f32::MAX);
++                (cf, vec![1, 0], vec![f32::MAX, f32::MAX], ProjectedPairReject::NonFiniteIntermediate)
++            },
++            (
++                CouplingField::uniform(2, 0.5),
++                vec![u32::MAX, 0],
++                vec![0.0, 0.0],
++                ProjectedPairReject::ReverseMap,
++            ),
++        ];
++
++        for (mut cf, reverse, deltas, reason) in scenarios {
++            let before = cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>();
++            let disposition = cf.apply_projected_reciprocal_batch(2, &reverse, &deltas);
++            assert_eq!(disposition, ProjectedPairDisposition::Rejected(reason));
++            assert!(!disposition.applied());
++            assert_eq!(
++                cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
++                before,
++                "rejection must leave the complete fast field untouched"
++            );
++        }
++    }
++
++    #[test]
++    fn test_projected_pair_batch_late_rejection_rolls_back_earlier_plan() {
++        let mut cf = CouplingField::uniform(4, 0.5);
++        let before = cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>();
++        let disposition = cf.apply_projected_reciprocal_batch(
++            4,
++            &[1, 0, 3, 2],
++            &[-0.125, -0.125, 0.25, f32::NAN],
++        );
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::NonFiniteInput)
++        );
++        assert_eq!(
++            cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
++            before,
++            "a late invalid pair must roll back the earlier valid plan"
++        );
++    }
++
++    #[test]
++    fn test_projected_pair_batch_rejects_unrepresentable_visible_total_atomically() {
++        let mut cf = CouplingField::uniform(2, 0.0);
++        cf.k_min = 0.5;
++        cf.k_max = 1.0;
++        cf.k_slow.fill(1.0e30);
++        cf.k_fast.fill(-1.0e30);
++        let before = cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>();
++        let disposition = cf.apply_projected_reciprocal_batch(2, &[1, 0], &[0.0, 0.0]);
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::VisibleTotalOutOfRails)
++        );
++        assert_eq!(
++            cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
++            before,
++            "unrepresentable residual must reject before either half-edge is written"
++        );
++    }
++
++    #[test]
++    fn test_projected_pair_batch_late_unrepresentable_pair_rolls_back() {
++        let mut cf = CouplingField::uniform(4, 0.5);
++        cf.k_min = 0.5;
++        cf.k_max = 1.0;
++        cf.k_slow[2..4].fill(1.0e30);
++        cf.k_fast[2..4].fill(-1.0e30);
++        let before = cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>();
++        let disposition = cf.apply_projected_reciprocal_batch(
++            4,
++            &[1, 0, 3, 2],
++            &[0.25, 0.25, 0.0, 0.0],
++        );
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::VisibleTotalOutOfRails)
++        );
++        assert_eq!(
++            cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
++            before,
++            "a late visible-total failure must discard every earlier plan"
++        );
++    }
++
++    #[test]
++    fn test_projected_pair_batch_accepts_inclusive_representable_rail_edges() {
++        for (initial, delta, expected) in [(0.75f32, -0.5f32, 0.5f32), (0.75, 0.5, 1.0)] {
++            let mut cf = CouplingField::uniform(2, initial);
++            cf.k_min = 0.5;
++            cf.k_max = 1.0;
++            let disposition =
++                cf.apply_projected_reciprocal_batch(2, &[1, 0], &[delta, delta]);
++            assert!(disposition.applied());
++            assert_eq!((cf.k_slow[0] + cf.k_fast[0]).to_bits(), expected.to_bits());
++            assert_eq!(cf.k_fast[0].to_bits(), cf.k_fast[1].to_bits());
++        }
++    }
++
++    #[test]
++    fn test_projected_pair_batch_rejects_in_rail_but_inexact_reconstruction() {
++        // Word-level fixture found by exhaustive finite-word search in the v2
++        // certificate. The reconstructed total stays inside the rails, but it
++        // is not the projected binary32 word, so the residual is not faithful.
++        let mut cf = CouplingField::uniform(2, 0.0);
++        cf.k_min = f32::from_bits(0x3f00_0000);
++        cf.k_max = f32::from_bits(0x3f80_0000);
++        cf.k_slow.fill(f32::from_bits(0xbf34_6593));
++        cf.k_fast.fill(0.0);
++        let delta = 0.0;
++        let before = cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>();
++        let disposition =
++            cf.apply_projected_reciprocal_batch(2, &[1, 0], &[delta, delta]);
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::ResidualNotRepresentable)
++        );
++        assert_eq!(
++            cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
++            before
++        );
++    }
++
+     #[test]
+     fn test_local_pas() {
+         let g = DiamondGraph::sequence_1d(16, Some(4));
+diff --git a/src/flash.rs b/src/flash.rs
+index e82b117..d4fe27b 100644
+--- a/src/flash.rs
++++ b/src/flash.rs
+@@ -1848,7 +1848,7 @@ mod tests {
+     #[test]
+     fn test_fingerprint_unit_norm() {
+         let g = DiamondGraph::sequence_1d(64, Some(16));
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x464c_4153_4800_0001);
+         let pf = crate::fields::PhaseField::random(64, &mut rng);
+         let fp = FlashArchive::compute_fingerprint(&pf.theta, &g);
+ 
+diff --git a/src/frame.rs b/src/frame.rs
+index 7179dc1..e63364a 100644
+--- a/src/frame.rs
++++ b/src/frame.rs
+@@ -672,11 +672,18 @@ mod tests {
+         let g = DiamondGraph::cubic_3d(2);
+         let n = g.n_nodes;
+         let ne = g.src.len();
+-        let mut ff = FrameField::random(n, &mut rand::thread_rng());
++        let mut ff = FrameField::random(n, &mut crate::foundation_test_rng!(0x4652_414d_4500_0001));
+         let gf = GaugeField::identity(ne);
+         let k: Vec<f32> = vec![1.0; ne];
+         let config = FrameMCConfig::default();
+-        let ar = frame_mc_sweep(&mut ff, &gf, &k, &g, &config, &mut rand::thread_rng());
++        let ar = frame_mc_sweep(
++            &mut ff,
++            &gf,
++            &k,
++            &g,
++            &config,
++            &mut crate::foundation_test_rng!(0x4652_414d_4500_0002),
++        );
+         assert!(ar >= 0.0 && ar <= 1.0, "Bad acceptance rate: {}", ar);
+     }
+ }
+diff --git a/src/gauge_clr.rs b/src/gauge_clr.rs
+index 8825fa3..0c08495 100644
+--- a/src/gauge_clr.rs
++++ b/src/gauge_clr.rs
+@@ -489,7 +489,7 @@ mod tests {
+         let ne = g.src.len();
+ 
+         let ff = FrameField::identity(n);
+-        let mut gf = GaugeField::random(ne, &mut rand::thread_rng());
++        let mut gf = GaugeField::random(ne, &mut crate::foundation_test_rng!(0x4741_5547_4500_0001));
+         let k: Vec<f32> = vec![8.0; ne]; // D9 default K0
+         let (plaq_bonds, plaq_signs) = enumerate_hex_plaquettes(&g);
+         let btp = BondToPlaquette::build(ne, &plaq_bonds);
+@@ -529,8 +529,8 @@ mod tests {
+         let n = g.n_nodes;
+         let ne = g.src.len();
+ 
+-        let ff = FrameField::random(n, &mut rand::thread_rng());
+-        let mut gf = GaugeField::random(ne, &mut rand::thread_rng());
++        let ff = FrameField::random(n, &mut crate::foundation_test_rng!(0x4741_5547_4500_0002));
++        let mut gf = GaugeField::random(ne, &mut crate::foundation_test_rng!(0x4741_5547_4500_0003));
+         let k: Vec<f32> = vec![1.0; ne];
+         let (plaq_bonds, plaq_signs) = enumerate_hex_plaquettes(&g);
+         let btp = BondToPlaquette::build(ne, &plaq_bonds);
+diff --git a/src/gauge_ext.rs b/src/gauge_ext.rs
+index a3542f4..1a09c78 100644
+--- a/src/gauge_ext.rs
++++ b/src/gauge_ext.rs
+@@ -129,7 +129,7 @@ impl GaugeExtension {
+         let mut frame = FrameField::identity(n_max_nodes);
+         if config.frame_init_sigma > 0.0 {
+             let sigma = config.frame_init_sigma;
+-            let mut rng = rand::thread_rng();
++            let mut rng = crate::foundation_test_rng!(0x4741_5547_4558_0001);
+             for r in frame.r.iter_mut() {
+                 let w: [f32; 3] = [
+                     rng.gen_range(-sigma..sigma),
+@@ -237,7 +237,7 @@ impl GaugeExtension {
+         if self.config.frame_mc_interval > 0
+             && self.step_counter % self.config.frame_mc_interval == 0
+         {
+-            let mut rng = rand::thread_rng();
++            let mut rng = crate::foundation_test_rng!(0x4741_5547_4558_0002);
+             let _ = frame_mc_sweep(
+                 &mut self.frame,
+                 &self.gauge,
+diff --git a/src/kuramoto.rs b/src/kuramoto.rs
+index 181507a..9c9e48c 100644
+--- a/src/kuramoto.rs
++++ b/src/kuramoto.rs
+@@ -175,7 +175,7 @@ mod tests {
+     fn test_sync_from_coupling() {
+         // Strong coupling should synchronize random phases
+         let g = DiamondGraph::sequence_1d(32, Some(8));
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4b55_5241_4d4f_0001);
+         let mut phase = PhaseField::random(32, &mut rng);
+         let coupling = CouplingField::uniform(g.n_edges, 2.0);
+ 
+@@ -206,7 +206,7 @@ mod tests {
+     #[test]
+     fn test_noise_prevents_full_sync() {
+         let g = DiamondGraph::sequence_1d(32, Some(8));
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4b55_5241_4d4f_0002);
+         let mut phase = PhaseField::zeros(32); // start synchronized
+         let coupling = CouplingField::uniform(g.n_edges, 1.0);
+ 
+diff --git a/src/lib.rs b/src/lib.rs
+index 69a550f..fb43712 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -28,6 +28,30 @@
+ //! that the Rust trainers still use a detached lattice path rather than a
+ //! fully differentiable sparse-diamond attention stack.
+ 
++// Full-library tests must not drink from ambient entropy. Every no-default
++// library callsite that historically used `thread_rng()` is routed through this
++// site-labelled macro. Production builds retain the original entropy source;
++// test builds receive an independent, deterministic Xoshiro stream per site.
++#[cfg(test)]
++macro_rules! foundation_test_rng {
++    ($site:expr) => {{
++        use rand::SeedableRng as _;
++        rand_xoshiro::Xoshiro256PlusPlus::seed_from_u64(
++            0x4655_4e44_5632_0000u64 ^ ($site as u64),
++        )
++    }};
++}
++
++#[cfg(not(test))]
++macro_rules! foundation_test_rng {
++    ($site:expr) => {{
++        let _ = $site;
++        rand::thread_rng()
++    }};
++}
++
++pub(crate) use foundation_test_rng;
++
+ pub mod graph;
+ pub mod fields;
+ pub mod kuramoto;
+diff --git a/src/living_step.rs b/src/living_step.rs
+index c1b93c2..e8e4334 100644
+--- a/src/living_step.rs
++++ b/src/living_step.rs
+@@ -72,7 +72,7 @@ impl LivingLattice {
+     pub fn from_graph(graph: SparseGraph, config: LivingStepConfig) -> Self {
+         let n = graph.n_nodes;
+         let e = graph.n_edges;
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4c49_5649_4e47_0001);
+ 
+         let phase = PhaseField::random(n, &mut rng);
+         let coupling = CouplingField::uniform(e, 1.0);
+@@ -102,7 +102,7 @@ impl LivingLattice {
+     /// Returns (I_H, delta_I_H).
+     pub fn step(&mut self) -> (f32, f32) {
+         self.step_count += 1;
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4c49_5649_4e47_0002);
+ 
+         // 1. A9' cycling: get per-node noise scales
+         let per_node_ih = self.phase.local_pas(&self.graph);
+diff --git a/src/living_step_fast.rs b/src/living_step_fast.rs
+index 6fa14d1..f3885ae 100644
+--- a/src/living_step_fast.rs
++++ b/src/living_step_fast.rs
+@@ -182,7 +182,7 @@ impl FastLivingLattice {
+     pub fn from_graph(graph: SparseGraph) -> Self {
+         let n = graph.n_nodes;
+         let e = graph.n_edges;
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4c49_5646_4153_0001);
+ 
+         let phase = PhaseField::random(n, &mut rng);
+         let coupling = CouplingField::uniform(e, 1.0);
+@@ -245,7 +245,7 @@ impl FastLivingLattice {
+         );
+ 
+         // ── 3. Kuramoto dynamics (hot loop — uses fast_sin, pre-cached K) ──
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4c49_5646_4153_0002);
+         self.kuramoto_fast(&mut rng);
+ 
+         // ── 4. Refresh edge cache after phase update ──
+@@ -525,7 +525,7 @@ impl ParallelLivingLattice {
+ 
+             // Sequential update (writes to theta — harder to parallelize safely)
+             // Pre-sample noise
+-            let mut rng = rand::thread_rng();
++            let mut rng = crate::foundation_test_rng!(0x4c49_5646_4153_0003);
+             for i in 0..n {
+                 let ns = self.inner.buffers.noise_scale[i];
+                 let noise = ns * sqrt_dt * self.inner.buffers.normal.sample(&mut rng);
+diff --git a/src/metrics.rs b/src/metrics.rs
+index ec8abfe..846afc6 100644
+--- a/src/metrics.rs
++++ b/src/metrics.rs
+@@ -293,7 +293,7 @@ mod tests {
+     fn test_coherence_capital_disordered() {
+         // Random phases -> low I_phase -> low coherence capital.
+         let graph = DiamondGraph::sequence_1d(1000, Some(250));
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x4d45_5452_4943_0001);
+         let phases = PhaseField::random(1000, &mut rng);
+         let spectral = SpectralConstants::compute(&graph, 1.0);
+         let metrics = compute_coherence_metrics(&phases, &graph, &spectral, 0.7);
+diff --git a/src/parallel.rs b/src/parallel.rs
+index ac62d4f..f6d6595 100644
+--- a/src/parallel.rs
++++ b/src/parallel.rs
+@@ -10,7 +10,7 @@
+ 
+ use crate::a9::{A9Config, A9Phase};
+ use crate::clr::CanonCLRConfig;
+-use crate::fields::CouplingField;
++use crate::fields::{CouplingField, ProjectedPairDisposition};
+ use crate::graph::{DiamondGraph, SparseGraph};
+ use crate::spectral::SpectralConstants;
+ use rand::SeedableRng;
+@@ -29,6 +29,13 @@ fn wrap(mut t: f32) -> f32 {
+     t
+ }
+ 
++/// Total unsigned 64-bit telemetry successor. Saturation is deliberate: EP counters
++/// are bounded observations, not exact cardinalities after exhaustion.
++#[inline]
++fn ep_counter_next(value: u64) -> u64 {
++    value.saturating_add(1)
++}
++
+ /// Snapshot of L1 lattice state sufficient to undo a single spawn.
+ ///
+ /// Captures the full active edge arrays plus the new node's slot values,
+@@ -1101,12 +1108,17 @@ pub struct HighPerfLattice {
+     ep_fired_edge: Vec<bool>,
+     /// True iff `ep_window` produced a K-update this step (any edge fired).
+     ep_fired_this_step: bool,
+-    /// Telemetry: cumulative EP windows skipped by the A9′ cold-phase gate (a).
++    /// Telemetry: saturating cumulative EP windows skipped by the A9′ cold-phase gate (a).
+     ep_skips_phase: u64,
+-    /// Telemetry: cumulative EP windows skipped by the coherence gate (d).
++    /// Telemetry: saturating cumulative EP windows skipped by the coherence gate (d).
+     ep_skips_gate: u64,
+-    /// Telemetry: cumulative EP windows that applied a K-update.
++    /// Telemetry: saturating cumulative EP windows that applied a K-update.
+     ep_updates: u64,
++    /// Telemetry: saturating cumulative EP transactions rejected before any K write.
++    ep_write_rejections: u64,
++    /// Typed result of the most recent attempted EP write transaction. `None`
++    /// means no write reached the transaction boundary during this step.
++    ep_last_write_disposition: Option<ProjectedPairDisposition>,
+     /// Telemetry: last window's coherence-gate min_cos (NaN if none).
+     ep_last_min_cos: f32,
+     /// Telemetry: last window's certified depth N* from λ₂ (Guard e).
+@@ -1148,6 +1160,13 @@ impl HighPerfLattice {
+         Self::from_graph(DiamondGraph::cubic_3d(l))
+     }
+ 
++    /// Deterministic cubic constructor for evidence-bearing runs. Unlike
++    /// `new_cubic`, this path never samples ambient entropy before overwriting
++    /// phases: topology, initial phases, and the per-step stream share `seed`.
++    pub fn new_cubic_seeded(l: usize, seed: u64) -> Self {
++        Self::from_graph_seeded(DiamondGraph::cubic_3d(l), seed)
++    }
++
+     /// Build a Stochastic Block Model L1 lattice with `m` equal-size communities.
+     /// Within-community edges with probability `p_intra`, between with `p_inter`.
+     ///
+@@ -1277,11 +1296,27 @@ impl HighPerfLattice {
+     }
+ 
+     pub fn from_graph(graph: SparseGraph) -> Self {
++        Self::from_graph_with_phase_seed(graph, None)
++    }
++
++    /// Construct from a graph without touching ambient entropy. This is the
++    /// explicit constructor used by deterministic test and certificate paths.
++    pub fn from_graph_seeded(graph: SparseGraph, seed: u64) -> Self {
++        Self::from_graph_with_phase_seed(graph, Some(seed))
++    }
++
++    fn from_graph_with_phase_seed(graph: SparseGraph, phase_seed: Option<u64>) -> Self {
+         let n = graph.n_nodes;
+         let ne = graph.n_edges;
+-        let mut rng = rand::thread_rng();
+         let dist = rand_distr::Uniform::new(0.0f32, TAU);
+-        let theta: Vec<f32> = (0..n).map(|_| dist.sample(&mut rng)).collect();
++        let theta: Vec<f32> = if let Some(seed) = phase_seed {
++            let mixed = seed.wrapping_mul(0xD134_2543_DE82_EF95);
++            let mut rng = Xoshiro256PlusPlus::seed_from_u64(mixed);
++            (0..n).map(|_| dist.sample(&mut rng)).collect()
++        } else {
++            let mut rng = crate::foundation_test_rng!(0x5041_5241_4c4c_0001);
++            (0..n).map(|_| dist.sample(&mut rng)).collect()
++        };
+         let coupling = CouplingField::uniform(ne, 1.0);
+         // Weighted spectral: uniform K=1 initial weights. D_low/D_high use
+         // the weighted Laplacian directly so s_ij is evaluated on L_K, not
+@@ -1348,7 +1383,7 @@ impl HighPerfLattice {
+             dt: 0.05,
+             substeps,
+             step_count: 0,
+-            seed: 0,
++            seed: phase_seed.unwrap_or(0),
+             n_active: n,
+             ne_active: ne,
+             gauge: None,
+@@ -1433,6 +1468,8 @@ impl HighPerfLattice {
+             ep_skips_phase: 0,
+             ep_skips_gate: 0,
+             ep_updates: 0,
++            ep_write_rejections: 0,
++            ep_last_write_disposition: None,
+             ep_last_min_cos: f32::NAN,
+             ep_last_nstar: 0,
+             n, ne, graph,
+@@ -1645,7 +1682,7 @@ impl HighPerfLattice {
+             graph.row_ptr[i] = last_ptr;
+         }
+ 
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x5041_5241_4c4c_0002);
+         let dist = rand_distr::Uniform::new(0.0f32, TAU);
+ 
+         // Allocate all buffers at n_max capacity, but only n_init are meaningful
+@@ -1818,6 +1855,8 @@ impl HighPerfLattice {
+             ep_skips_phase: 0,
+             ep_skips_gate: 0,
+             ep_updates: 0,
++            ep_write_rejections: 0,
++            ep_last_write_disposition: None,
+             ep_last_min_cos: f32::NAN,
+             ep_last_nstar: 0,
+             n: n_max,
+@@ -5758,18 +5797,62 @@ impl HighPerfLattice {
+         any_output
+     }
+ 
++    /// Reset the current-window fire observation before any guard can return.
++    /// This deliberately does not erase capacity beyond the active edge prefix.
++    fn ep_clear_current_fire(&mut self) {
++        let ne = self.ne_active;
++        self.ep_fired_this_step = false;
++        if self.ep_fired_edge.len() < ne {
++            self.ep_fired_edge.resize(ne, false);
++        }
++        self.ep_fired_edge[..ne].fill(false);
++    }
++
++    /// Isolated EP write boundary. The coupling layer validates every active
++    /// reverse pair and every binary32 intermediate before committing any edge.
++    /// Fired masks and update telemetry are derived from the typed disposition,
++    /// never from mere invocation.
++    fn ep_commit_projected_deltas(
++        &mut self,
++        deltas: &[f32],
++    ) -> ProjectedPairDisposition {
++        let ne = self.ne_active;
++        self.ep_clear_current_fire();
++
++        // Both bounded successors are total and computed before the substrate
++        // call. Neither branch can panic or wrap after a successful write.
++        let next_updates = ep_counter_next(self.ep_updates);
++        let next_write_rejections = ep_counter_next(self.ep_write_rejections);
++
++        let reverse = self.graph.build_reverse_edge_map();
++        let disposition = self
++            .coupling
++            .apply_projected_reciprocal_batch(ne, &reverse, deltas);
++        self.ep_last_write_disposition = Some(disposition);
++        if disposition.applied() {
++            self.ep_fired_edge[..ne].fill(true);
++            self.ep_fired_this_step = true;
++            self.ep_updates = next_updates;
++        } else {
++            self.ep_write_rejections = next_write_rejections;
++        }
++        disposition
++    }
++
+     /// The integrated EP window (`EP_ENGINE_PORT_SPEC` §2), invoked from
+     /// `step()` between the free settle and the K-update. All five guards wire
+     /// here. Default OFF ⇒ early-return before touching any state.
+     fn ep_window(&mut self) {
+-        self.ep_fired_this_step = false;
++        self.ep_clear_current_fire();
++        self.ep_last_write_disposition = None;
+         if !self.ep_enabled || !self.ep_target_active {
+-            return; // bit-identical no-op path
++            return;
+         }
+ 
+         // Guard a — measure only in the cold A9′ phases.
+         if !self.ep_output_nodes_cold() {
+-            self.ep_skips_phase += 1;
++            let next_phase_skips = ep_counter_next(self.ep_skips_phase);
++            self.ep_skips_phase = next_phase_skips;
+             return;
+         }
+ 
+@@ -5795,7 +5878,8 @@ impl HighPerfLattice {
+ 
+         // Guard d — SKIP-UPDATE-AND-COUNT on gate FAIL.
+         if !m.gate.passed {
+-            self.ep_skips_gate += 1;
++            let next_gate_skips = ep_counter_next(self.ep_skips_gate);
++            self.ep_skips_gate = next_gate_skips;
+             return;
+         }
+ 
+@@ -5805,16 +5889,13 @@ impl HighPerfLattice {
+         // phase 5's CLR steps aside (replace, not augment).
+         let eta = self.ep_eta;
+         let ne = self.ne_active;
+-        if self.ep_fired_edge.len() < ne {
+-            self.ep_fired_edge.resize(ne, false);
+-        }
+-        for e in 0..ne {
+-            let dk = -eta * m.ep_grad[e];
+-            self.coupling.apply_dk_fast(e, dk);
+-            self.ep_fired_edge[e] = true;
+-        }
+-        self.ep_fired_this_step = true;
+-        self.ep_updates += 1;
++        let deltas: Vec<f32> = m
++            .ep_grad
++            .iter()
++            .take(ne)
++            .map(|gradient| -eta * *gradient)
++            .collect();
++        self.ep_commit_projected_deltas(&deltas);
+     }
+ 
+     /// EP telemetry: `(skips_phase, skips_gate, updates, last_min_cos, last_nstar)`.
+@@ -5828,6 +5909,12 @@ impl HighPerfLattice {
+         )
+     }
+ 
++    /// EP write-boundary telemetry: cumulative rejected transactions and the
++    /// typed disposition of the latest attempted transaction.
++    pub fn ep_write_telemetry(&self) -> (u64, Option<ProjectedPairDisposition>) {
++        (self.ep_write_rejections, self.ep_last_write_disposition)
++    }
++
+     fn a9_step_inline(&mut self) {
+         let cfg = &self.a9_config;
+         let n = self.n_active;
+@@ -5952,6 +6039,37 @@ impl MultiHeadEngine {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::fields::ProjectedPairReject;
++
++    fn ep_v2_test_lattice() -> HighPerfLattice {
++        let graph = crate::graph::SparseGraph::from_edges(2, &[(0, 1)]);
++        let mut lat = HighPerfLattice::from_graph_seeded(graph, 0x4550_5632_5445_5354);
++        lat.coupling.k_min = 0.0;
++        lat.coupling.k_max = 1.0;
++        lat.coupling.k_slow[..2].fill(0.0);
++        lat.coupling.k_fast[..2].fill(0.5);
++        lat
++    }
++
++    fn prime_ep_current_fire(lat: &mut HighPerfLattice) {
++        let disposition = lat.ep_commit_projected_deltas(&[0.0, 0.0]);
++        assert!(disposition.applied());
++        assert!(lat.ep_fired_this_step);
++        assert!(lat.ep_fired_edge[..2].iter().all(|fired| *fired));
++    }
++
++    fn assert_ep_current_fire_cleared(lat: &HighPerfLattice, before_fast: &[u32]) {
++        assert!(!lat.ep_fired_this_step);
++        assert!(lat.ep_fired_edge[..lat.ne_active].iter().all(|fired| !*fired));
++        assert_eq!(lat.ep_last_write_disposition, None);
++        assert_eq!(
++            lat.coupling.k_fast[..lat.ne_active]
++                .iter()
++                .map(|value| value.to_bits())
++                .collect::<Vec<_>>(),
++            before_fast
++        );
++    }
+ 
+     // ── EP nudged-phase: backward-compat A/B (bit-identical when OFF) ──
+     //
+@@ -6044,6 +6162,174 @@ mod tests {
+         assert!(lat.ep_field_reciprocity_ok(1e-6));
+     }
+ 
++    #[test]
++    fn test_ep_projected_pair_commit_rejection_is_atomic_and_honest() {
++        let graph = crate::graph::SparseGraph::from_edges(2, &[(0, 1)]);
++        let mut lat = HighPerfLattice::from_graph(graph);
++        lat.coupling.k_min = 0.0;
++        lat.coupling.k_max = 1.0;
++        lat.coupling.k_slow[..2].fill(0.0);
++        lat.coupling.k_fast[..2].fill(0.5);
++
++        let before = lat.coupling.k_fast[..2]
++            .iter()
++            .map(|value| value.to_bits())
++            .collect::<Vec<_>>();
++        let updates_before = lat.ep_updates;
++        let rejected = lat.ep_commit_projected_deltas(&[-0.125, f32::NAN]);
++        assert_eq!(
++            rejected,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::NonFiniteInput)
++        );
++        assert_eq!(
++            lat.coupling.k_fast[..2]
++                .iter()
++                .map(|value| value.to_bits())
++                .collect::<Vec<_>>(),
++            before
++        );
++        assert!(!lat.ep_fired_this_step);
++        assert!(lat.ep_fired_edge[..2].iter().all(|fired| !*fired));
++        assert_eq!(lat.ep_updates, updates_before);
++        assert_eq!(lat.ep_write_telemetry(), (1, Some(rejected)));
++
++        let applied = lat.ep_commit_projected_deltas(&[-0.125, -0.125]);
++        assert_eq!(
++            applied,
++            ProjectedPairDisposition::AppliedChanged {
++                pairs: 1,
++                changed_pairs: 1,
++            }
++        );
++        assert_eq!(lat.coupling.k_fast[0].to_bits(), 0.375f32.to_bits());
++        assert_eq!(lat.coupling.k_fast[0].to_bits(), lat.coupling.k_fast[1].to_bits());
++        assert!(lat.ep_fired_this_step);
++        assert!(lat.ep_fired_edge[..2].iter().all(|fired| *fired));
++        assert_eq!(lat.ep_updates, updates_before + 1);
++        assert_eq!(lat.ep_write_telemetry(), (1, Some(applied)));
++    }
++
++    #[test]
++    fn test_ep_window_every_early_exit_clears_prior_fire() {
++        // Disabled exit.
++        let mut disabled = ep_v2_test_lattice();
++        prime_ep_current_fire(&mut disabled);
++        let before = disabled.coupling.k_fast[..2]
++            .iter()
++            .map(|value| value.to_bits())
++            .collect::<Vec<_>>();
++        disabled.ep_enabled = false;
++        disabled.ep_target_active = true;
++        disabled.ep_window();
++        assert_ep_current_fire_cleared(&disabled, &before);
++
++        // Enabled but inactive-target exit.
++        let mut inactive = ep_v2_test_lattice();
++        prime_ep_current_fire(&mut inactive);
++        let before = inactive.coupling.k_fast[..2]
++            .iter()
++            .map(|value| value.to_bits())
++            .collect::<Vec<_>>();
++        inactive.ep_enabled = true;
++        inactive.ep_target_active = false;
++        inactive.ep_window();
++        assert_ep_current_fire_cleared(&inactive, &before);
++
++        // Cold-phase guard exit.
++        let mut phase = ep_v2_test_lattice();
++        prime_ep_current_fire(&mut phase);
++        let before = phase.coupling.k_fast[..2]
++            .iter()
++            .map(|value| value.to_bits())
++            .collect::<Vec<_>>();
++        phase.set_ep_config(true, 0.1, 0.01, 1e-6, 8, 0.9, true);
++        phase.set_ep_targets(&[true, false], &[false, true], &[0.0, 0.0]);
++        phase.a9_phases[1] = A9Phase::Noise;
++        let phase_skips = phase.ep_skips_phase;
++        phase.ep_window();
++        assert_eq!(phase.ep_skips_phase, ep_counter_next(phase_skips));
++        assert_ep_current_fire_cleared(&phase, &before);
++
++        // Coherence-gate exit: both nodes free means the component has no
++        // clamped grounding path, so the gate deterministically fails.
++        let mut gate = ep_v2_test_lattice();
++        prime_ep_current_fire(&mut gate);
++        let before = gate.coupling.k_fast[..2]
++            .iter()
++            .map(|value| value.to_bits())
++            .collect::<Vec<_>>();
++        gate.set_ep_config(true, 0.1, 0.01, 1e-6, 8, 0.9, true);
++        gate.set_ep_targets(&[false, false], &[true, false], &[0.0, 0.0]);
++        let gate_skips = gate.ep_skips_gate;
++        gate.ep_window();
++        assert_eq!(gate.ep_skips_gate, ep_counter_next(gate_skips));
++        assert_ep_current_fire_cleared(&gate, &before);
++    }
++
++    #[test]
++    fn test_ep_all_counters_saturate_at_u64_boundaries() {
++        assert_eq!(ep_counter_next(u64::MAX - 1), u64::MAX);
++        assert_eq!(ep_counter_next(u64::MAX), u64::MAX);
++
++        let mut update = ep_v2_test_lattice();
++        update.ep_updates = u64::MAX - 1;
++        let first = update.ep_commit_projected_deltas(&[0.125, 0.125]);
++        assert!(first.applied() && first.changed());
++        assert_eq!(update.ep_updates, u64::MAX);
++        let first_fast = update.coupling.k_fast[0].to_bits();
++        let second = update.ep_commit_projected_deltas(&[0.125, 0.125]);
++        assert!(second.applied() && second.changed());
++        assert_eq!(update.ep_updates, u64::MAX);
++        assert_ne!(update.coupling.k_fast[0].to_bits(), first_fast);
++        assert!(update.ep_fired_this_step);
++
++        let mut rejection = ep_v2_test_lattice();
++        rejection.ep_write_rejections = u64::MAX - 1;
++        let before = rejection.coupling.k_fast[..2]
++            .iter()
++            .map(|value| value.to_bits())
++            .collect::<Vec<_>>();
++        let first = rejection.ep_commit_projected_deltas(&[f32::NAN, f32::NAN]);
++        assert_eq!(
++            first,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::NonFiniteInput)
++        );
++        assert_eq!(rejection.ep_write_rejections, u64::MAX);
++        let second = rejection.ep_commit_projected_deltas(&[f32::NAN, f32::NAN]);
++        assert_eq!(rejection.ep_write_rejections, u64::MAX);
++        assert_eq!(second, first);
++        assert_eq!(
++            rejection.coupling.k_fast[..2]
++                .iter()
++                .map(|value| value.to_bits())
++                .collect::<Vec<_>>(),
++            before
++        );
++
++        let mut phase = ep_v2_test_lattice();
++        phase.ep_skips_phase = u64::MAX - 1;
++        phase.set_ep_config(true, 0.1, 0.01, 1e-6, 8, 0.9, true);
++        phase.set_ep_targets(&[true, false], &[false, true], &[0.0, 0.0]);
++        phase.a9_phases[1] = A9Phase::Noise;
++        phase.ep_window();
++        assert_eq!(phase.ep_skips_phase, u64::MAX);
++        prime_ep_current_fire(&mut phase);
++        phase.ep_window();
++        assert_eq!(phase.ep_skips_phase, u64::MAX);
++        assert!(!phase.ep_fired_this_step);
++
++        let mut gate = ep_v2_test_lattice();
++        gate.ep_skips_gate = u64::MAX - 1;
++        gate.set_ep_config(true, 0.1, 0.01, 1e-6, 8, 0.9, true);
++        gate.set_ep_targets(&[false, false], &[true, false], &[0.0, 0.0]);
++        gate.ep_window();
++        assert_eq!(gate.ep_skips_gate, u64::MAX);
++        prime_ep_current_fire(&mut gate);
++        gate.ep_window();
++        assert_eq!(gate.ep_skips_gate, u64::MAX);
++        assert!(!gate.ep_fired_this_step);
++    }
++
+     #[test]
+     fn test_highperf_sequence() {
+         let mut lat = HighPerfLattice::new_sequence(128);
+@@ -6530,7 +6816,7 @@ mod tests {
+         // Per LT-08 §v3, NOISE phase runs at α = 1.0 for all edges
+         // (uniform exploration). Nodes whose source is in NOISE phase
+         // must have k_eff == k_total regardless of cluster.
+-        let mut lat = HighPerfLattice::new_cubic(3);
++        let mut lat = HighPerfLattice::new_cubic_seeded(3, 0x4550_5632_414c_5048);
+         lat.enable_structure_preserving_consolidate(0.1);
+         lat.set_cluster_refresh_interval(10_000);
+ 
+diff --git a/src/transformer.rs b/src/transformer.rs
+index 6c5582e..ecb287b 100644
+--- a/src/transformer.rs
++++ b/src/transformer.rs
+@@ -400,7 +400,7 @@ impl LivingTransformer {
+         // ── 1. Initialize theta from Q ──
+         // Use atan2(q[pos][1], q[pos][0]) as initial phase, plus noise
+         let mut theta = vec![0.0f32; t];
+-        let mut rng = rand::thread_rng();
++        let mut rng = crate::foundation_test_rng!(0x5452_414e_5346_0001);
+         let noise_dist = Normal::new(0.0f32, self.config.theta_init_noise).unwrap();
+         for pos in 0..t {
+             let off = pos * d;

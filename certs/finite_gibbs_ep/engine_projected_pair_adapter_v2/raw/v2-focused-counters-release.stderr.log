@@ -1,0 +1,101 @@
+warning: unused import: `crate::kuramoto::KuramotoSolver`
+   --> src/clr.rs:230:9
+    |
+230 |     use crate::kuramoto::KuramotoSolver;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `fast_cos`
+  --> src/living_step_fast.rs:13:24
+   |
+13 | use crate::fast_math::{fast_cos, fast_sin, fast_sincos};
+   |                        ^^^^^^^^
+
+warning: unused import: `mat3_trace`
+  --> src/gauge_clr.rs:28:28
+   |
+28 |     cos_dressed, mat3_mul, mat3_trace, mat3_transpose, rodrigues, GaugeField, Mat3,
+   |                            ^^^^^^^^^^
+
+warning: unused import: `MAT3_IDENTITY`
+   --> src/topology.rs:456:48
+    |
+456 |     use crate::frame::{FrameField, GaugeField, MAT3_IDENTITY};
+    |                                                ^^^^^^^^^^^^^
+
+warning: variable `fact_m` is assigned to, but never used
+  --> src/bessel.rs:36:13
+   |
+36 |     let mut fact_m = 1.0f32; // m!
+   |             ^^^^^^
+   |
+   = note: consider using `_fact_m` instead
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ne`
+    --> src/parallel.rs:1690:13
+     |
+1690 |         let ne = ne_init;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_ne`
+
+warning: unused variable: `n`
+    --> src/parallel.rs:5299:13
+     |
+5299 |         let n = self.n_active;
+     |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: variable does not need to be mutable
+    --> src/bridge.rs:4498:13
+     |
+4498 |         let mut theta_a = make_test_theta(3, 4, 16);
+     |             ----^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `cd_before`
+   --> src/gauge_clr.rs:499:13
+    |
+499 |         let cd_before = ff.mean_cos_dressed(&gf, &g);
+    |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_cd_before`
+
+warning: unused variable: `positions`
+   --> src/gravity.rs:527:13
+    |
+527 |         let positions = diamond_positions(l);
+    |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_positions`
+
+warning: field `drive_scale` is never read
+   --> src/living_step_fast.rs:157:5
+    |
+135 | pub struct FastLivingLattice {
+    |            ----------------- field in this struct
+...
+157 |     drive_scale: f32,
+    |     ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: function `mlp_backward_sgd` is never used
+    --> src/bsucc.rs:1622:4
+     |
+1622 | fn mlp_backward_sgd(
+     |    ^^^^^^^^^^^^^^^^
+
+warning: constant `HBAR_C_MEV_FM` is never used
+  --> src/gravity.rs:37:7
+   |
+37 | const HBAR_C_MEV_FM: f64 = 197.326_980_4;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `M_E_MEV` is never used
+  --> src/gravity.rs:40:7
+   |
+40 | const M_E_MEV: f64 = 0.510_998_950;
+   |       ^^^^^^^
+
+warning: `lattice_engine` (lib test) generated 14 warnings (run `cargo fix --lib -p lattice_engine --tests` to apply 5 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running unittests src/lib.rs (/tmp/foundation-pair-adapter-v2-run.oOGTn9/target-focused-release/release/deps/lattice_engine-7df04ca739ed9361)
