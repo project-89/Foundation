@@ -1,0 +1,153 @@
+{
+  "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-VALIDATION-V1",
+  "observed_at": "2026-07-18T07:12:01Z",
+  "verdict": "apply-ready-candidate-not-production-integration",
+  "foundation_base": {
+    "commit": "e7b1fb9f287aa68014cbf550c2941e3bc63fceee",
+    "tree": "56cd2b557eba26be3472a298da89cb1f7ee0fc16"
+  },
+  "runtime_base": {
+    "commit": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+    "tree": "dbb0c371259e40b00e7e48ab98c400bc6f7f0294",
+    "objects": {
+      "src/fields.rs": {
+        "git_blob": "514a5eedcd4de3828f1ef80b5e885c7a591224d3",
+        "sha256": "64509012a9c4616d7778aa10f4fc8d8a99a3f2151cf24a6ce0c27dfd867a677d"
+      },
+      "src/parallel.rs": {
+        "git_blob": "ac62d4f34fec3fa35c73f3fa70432061d57e97bb",
+        "sha256": "93850e14c2cb0fa3198329ced06dd3af451f56ab202a5c46d31efc48b93837ec"
+      },
+      "src/graph.rs": {
+        "git_blob": "2f2f3010a0837edf1df23d2ded9bb70e7f7ab739",
+        "sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06"
+      }
+    }
+  },
+  "candidate_identity": {
+    "runtime_commit": null,
+    "runtime_tree": null,
+    "promotion_receipt": null,
+    "identity_rule": "exact runtime base tree plus patch SHA-256 plus derived full-source SHA-256 values",
+    "patch_sha256": "0d3d43794c4311ba5e84393ba185a495f46b5349383ddd070d9054272eb292a1",
+    "harness_sha256": "f87b896be38e7dd8e9fb0377b38ee39a6b9139a29a18d96050b7778fba1f3eb5",
+    "certificate_sha256": "3faf0b7ecd145a9ca585dca6a580f9fccb7aeb597fb8e3956d89108628f4f00b",
+    "derived_sources": {
+      "src/fields.rs": "15a576015c1a81e599c4c6c05e5b7e85617d44477251cd0bbc173c2fa72c5e1e",
+      "src/parallel.rs": "a2298732c3a304a015128c660f12403de265587ffe0d9678a71f834eacb90edc"
+    },
+    "cross_checked_blocks": {
+      "disposition_enums_sha256": "bfd26342bde7dd26972e48218d5c015716eaf560328f82ac368589bfd8ed22f0",
+      "pair_method_sha256": "8becd3f9590cf2b521f39a92b8606f6c3f341eca5528849c6db2617db43b06b9",
+      "ep_helper_sha256": "b98e71069c1bdcf627dc6202d6ae1d31abedc86cb9ab9f91102b6ae637fec555"
+    }
+  },
+  "toolchain": {
+    "rustc": "1.90.0 (1159e78c4 2025-09-14)",
+    "rust_host": "aarch64-apple-darwin",
+    "llvm": "20.1.8",
+    "cargo": "1.90.0 (840b83a10 2025-07-30)"
+  },
+  "checks": [
+    {
+      "id": "patch-applies-to-clean-base",
+      "command": "git apply --check engine_projected_pair_adapter.patch",
+      "result": "pass",
+      "exit_code": 0
+    },
+    {
+      "id": "focused-clean-archive-tests",
+      "command": "cargo test --locked --no-default-features --lib projected_pair -- --nocapture",
+      "result": "pass",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "full-clean-archive-library-tests",
+      "command": "cargo test --locked --no-default-features --lib",
+      "result": "pass",
+      "passed": 432,
+      "failed": 0,
+      "ignored": 0,
+      "existing_warnings": 14
+    },
+    {
+      "id": "lean-adapter-contract",
+      "command": "lake env lean Foundation/Rung0_Substrate/EngineProjectedPairAdapter.lean",
+      "result": "pass",
+      "exit_code": 0
+    },
+    {
+      "id": "portable-certificate",
+      "command": "python3 engine_projected_pair_adapter_cert.py",
+      "result": "pass",
+      "pass_token": "ENGINE-PROJECTED-PAIR-ADAPTER-CANDIDATE-PASS",
+      "witness_stdout_sha256": "ec9a1f1d9822f3f440c2826dcf4ace244c2e3bfaaf266e5199e76543ba3ff5fb",
+      "optimization_profiles": [0, 3],
+      "outputs_byte_identical": true,
+      "mutants_killed_per_profile": 10
+    },
+    {
+      "id": "base-repository-format-check",
+      "command": "cargo fmt --all -- --check",
+      "result": "fail-preserved",
+      "exit_code": 1,
+      "diff_sections": 2796,
+      "output_bytes": 2265926,
+      "output_sha256": "58c5a924fc1f02913e65af3b96f8962dcd624bcffd0dfe84f22cb4d4621274c7"
+    },
+    {
+      "id": "candidate-repository-format-check",
+      "command": "cargo fmt --all -- --check",
+      "result": "fail-preserved",
+      "exit_code": 1,
+      "diff_sections": 2807,
+      "output_bytes": 2258250,
+      "output_sha256": "a4b23db0dcfe0d3c93921a2b62a9877b1d29369b4adcf4fa011dcd0a2494ae93"
+    },
+    {
+      "id": "foundation-aggregate-build",
+      "command": "lake build Foundation",
+      "result": "pass",
+      "jobs": 8546
+    },
+    {
+      "id": "foundation-node-registry",
+      "command": "lake env lean --run Tools/GenViews.lean",
+      "result": "pass",
+      "lean_nodes": 198,
+      "sorry": 0,
+      "cross_rung_leaks": 0
+    },
+    {
+      "id": "foundation-program-strict",
+      "command": "./foundationctl check --strict",
+      "result": "pass",
+      "claims": 26,
+      "packets": 9,
+      "events": 176,
+      "organs": 18,
+      "lean_nodes": 198
+    },
+    {
+      "id": "ops-owned-generated-program-views",
+      "command": "./foundationctl render --check",
+      "result": "fail-preserved-external-lease",
+      "exit_code": 1,
+      "stale_paths": [
+        "generated/program_status.md",
+        "generated/program_graph.json"
+      ],
+      "owner_packet": "OPS-CONTROL-PLANE",
+      "owner_session": "20260718T063508Z-codex-sol-3391d07e",
+      "action_taken": "none"
+    }
+  ],
+  "scope_limits": [
+    "the runtime patch was tested only in a temporary clean archive and is not integrated",
+    "the portable certificate cross-checks and compiles exact candidate blocks but does not replay the parent full-crate suite",
+    "the Lean contract accepts the binary32 preflight verdict as an explicit premise",
+    "the repository-wide formatting gate is not green on either the exact clean base or candidate archive",
+    "no architecture rung, finite-depth gradient, retention, language, or living-mind claim"
+  ]
+}

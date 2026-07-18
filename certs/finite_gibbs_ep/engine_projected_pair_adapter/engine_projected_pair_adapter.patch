@@ -1,0 +1,459 @@
+--- a/src/fields.rs
++++ b/src/fields.rs
+@@ -128,6 +128,38 @@
+ /// coherence_ascent §4.2). When `k_succ` is empty (default), behavior is
+ /// bit-for-bit identical to the K-only path. When populated (length n_edges),
+ /// `k_total_with_succ` adds `k_succ_bias * k_succ[e]` to the dynamics.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ProjectedPairReject {
++    EmptyBatch,
++    Shape,
++    Bounds,
++    ReverseMap,
++    NonFiniteInput,
++    SlowAsymmetry,
++    FastAsymmetry,
++    DeltaAsymmetry,
++    NonFiniteIntermediate,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ProjectedPairDisposition {
++    Rejected(ProjectedPairReject),
++    AppliedUnchanged { pairs: usize },
++    AppliedChanged { pairs: usize, changed_pairs: usize },
++}
++
++impl ProjectedPairDisposition {
++    #[inline]
++    pub fn applied(self) -> bool {
++        !matches!(self, Self::Rejected(_))
++    }
++
++    #[inline]
++    pub fn changed(self) -> bool {
++        matches!(self, Self::AppliedChanged { .. })
++    }
++}
++
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ pub struct CouplingField {
+     /// Slow coupling K_slow[e] (persistent, CLR baseline)
+@@ -240,6 +272,124 @@
+             self.k_fast[e] = clamped - self.k_slow[e];
+         }
+         // If dk is NaN/inf, silently skip (guard behavior from sparse_clr.py:232)
++    }
++
++    /// Validate and atomically commit one projected reciprocal EP batch.
++    ///
++    /// Every active directed edge must belong to one exact reverse pair. Slow,
++    /// fast, and proposed delta words must match across each pair. All validation
++    /// and binary32 arithmetic complete before the first write; rejection leaves
++    /// the entire fast field unchanged. Each accepted pair is planned once and
++    /// the same residual word is committed to both directed halves.
++    pub fn apply_projected_reciprocal_batch(
++        &mut self,
++        active_edges: usize,
++        reverse: &[u32],
++        deltas: &[f32],
++    ) -> ProjectedPairDisposition {
++        use ProjectedPairDisposition::{AppliedChanged, AppliedUnchanged, Rejected};
++        use ProjectedPairReject::*;
++
++        if active_edges == 0 {
++            return Rejected(EmptyBatch);
++        }
++        if active_edges > self.n_edges
++            || active_edges > self.k_slow.len()
++            || active_edges > self.k_fast.len()
++            || active_edges > reverse.len()
++            || active_edges > deltas.len()
++        {
++            return Rejected(Shape);
++        }
++        if !self.k_min.is_finite()
++            || !self.k_max.is_finite()
++            || self.k_min >= self.k_max
++        {
++            return Rejected(Bounds);
++        }
++
++        let mut owned = vec![false; active_edges];
++        let mut plans: Vec<(usize, usize, f32, bool)> =
++            Vec::with_capacity(active_edges / 2);
++
++        for edge in 0..active_edges {
++            if owned[edge] {
++                continue;
++            }
++            let reverse_edge = reverse[edge] as usize;
++            if reverse_edge >= active_edges
++                || reverse_edge == edge
++                || reverse[reverse_edge] as usize != edge
++                || owned[reverse_edge]
++            {
++                return Rejected(ReverseMap);
++            }
++
++            let slow = self.k_slow[edge];
++            let reverse_slow = self.k_slow[reverse_edge];
++            let fast = self.k_fast[edge];
++            let reverse_fast = self.k_fast[reverse_edge];
++            let delta = deltas[edge];
++            let reverse_delta = deltas[reverse_edge];
++            if !slow.is_finite()
++                || !reverse_slow.is_finite()
++                || !fast.is_finite()
++                || !reverse_fast.is_finite()
++                || !delta.is_finite()
++                || !reverse_delta.is_finite()
++            {
++                return Rejected(NonFiniteInput);
++            }
++            if slow.to_bits() != reverse_slow.to_bits() {
++                return Rejected(SlowAsymmetry);
++            }
++            if fast.to_bits() != reverse_fast.to_bits() {
++                return Rejected(FastAsymmetry);
++            }
++            if delta.to_bits() != reverse_delta.to_bits() {
++                return Rejected(DeltaAsymmetry);
++            }
++
++            let updated_fast = fast + delta;
++            let raw_total = slow + updated_fast;
++            if !updated_fast.is_finite() || !raw_total.is_finite() {
++                return Rejected(NonFiniteIntermediate);
++            }
++            let projected_total = raw_total.clamp(self.k_min, self.k_max);
++            let planned_fast = projected_total - slow;
++            let visible_post_total = slow + planned_fast;
++            if !projected_total.is_finite()
++                || !planned_fast.is_finite()
++                || !visible_post_total.is_finite()
++            {
++                return Rejected(NonFiniteIntermediate);
++            }
++
++            let changed = planned_fast.to_bits() != fast.to_bits();
++            plans.push((edge, reverse_edge, planned_fast, changed));
++            owned[edge] = true;
++            owned[reverse_edge] = true;
++        }
++
++        if owned.iter().any(|is_owned| !is_owned) {
++            return Rejected(ReverseMap);
++        }
++
++        let changed_pairs = plans.iter().filter(|plan| plan.3).count();
++        let pairs = plans.len();
++        for (edge, reverse_edge, planned_fast, _) in plans {
++            self.k_fast[edge] = planned_fast;
++            self.k_fast[reverse_edge] = planned_fast;
++        }
++
++        if changed_pairs == 0 {
++            AppliedUnchanged { pairs }
++        } else {
++            AppliedChanged {
++                pairs,
++                changed_pairs,
++            }
++        }
+     }
+ 
+     /// Reset K_fast to zero on all edges.
+@@ -1170,6 +1320,106 @@
+         cf.k_max = 5.0;
+         cf.apply_dk_fast(3, 100.0);
+         assert!((cf.k_total(3) - 5.0).abs() < 1e-7, "Should clamp to k_max");
++    }
++
++    #[test]
++    fn test_projected_pair_batch_applies_once_and_reports_change() {
++        let mut cf = CouplingField::uniform(4, 0.5);
++        cf.k_max = 1.0;
++        let reverse = [1, 0, 3, 2];
++        let deltas = [-0.125, -0.125, 0.75, 0.75];
++        let disposition = cf.apply_projected_reciprocal_batch(4, &reverse, &deltas);
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::AppliedChanged {
++                pairs: 2,
++                changed_pairs: 2,
++            }
++        );
++        assert!(disposition.applied());
++        assert!(disposition.changed());
++        assert_eq!(cf.k_fast[0].to_bits(), 0.375f32.to_bits());
++        assert_eq!(cf.k_fast[0].to_bits(), cf.k_fast[1].to_bits());
++        assert_eq!(cf.k_fast[2].to_bits(), 1.0f32.to_bits());
++        assert_eq!(cf.k_fast[2].to_bits(), cf.k_fast[3].to_bits());
++    }
++
++    #[test]
++    fn test_projected_pair_batch_distinguishes_applied_unchanged() {
++        let mut cf = CouplingField::uniform(2, 0.5);
++        let disposition = cf.apply_projected_reciprocal_batch(2, &[1, 0], &[0.0, 0.0]);
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::AppliedUnchanged { pairs: 1 }
++        );
++        assert!(disposition.applied());
++        assert!(!disposition.changed());
++    }
++
++    #[test]
++    fn test_projected_pair_batch_rejects_without_partial_write() {
++        let scenarios: Vec<(CouplingField, Vec<u32>, Vec<f32>, ProjectedPairReject)> = vec![
++            {
++                let mut cf = CouplingField::uniform(2, 0.5);
++                cf.k_fast[0] = 20.0;
++                cf.k_fast[1] = 30.0;
++                (cf, vec![1, 0], vec![-15.0, -15.0], ProjectedPairReject::FastAsymmetry)
++            },
++            (
++                CouplingField::uniform(2, 0.5),
++                vec![1, 0],
++                vec![-0.125, f32::NAN],
++                ProjectedPairReject::NonFiniteInput,
++            ),
++            {
++                let mut cf = CouplingField::uniform(2, 0.5);
++                cf.k_fast.fill(f32::NAN);
++                (cf, vec![1, 0], vec![0.0, 0.0], ProjectedPairReject::NonFiniteInput)
++            },
++            {
++                let mut cf = CouplingField::uniform(2, 0.5);
++                cf.k_fast.fill(f32::MAX);
++                (cf, vec![1, 0], vec![f32::MAX, f32::MAX], ProjectedPairReject::NonFiniteIntermediate)
++            },
++            (
++                CouplingField::uniform(2, 0.5),
++                vec![u32::MAX, 0],
++                vec![0.0, 0.0],
++                ProjectedPairReject::ReverseMap,
++            ),
++        ];
++
++        for (mut cf, reverse, deltas, reason) in scenarios {
++            let before = cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>();
++            let disposition = cf.apply_projected_reciprocal_batch(2, &reverse, &deltas);
++            assert_eq!(disposition, ProjectedPairDisposition::Rejected(reason));
++            assert!(!disposition.applied());
++            assert_eq!(
++                cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
++                before,
++                "rejection must leave the complete fast field untouched"
++            );
++        }
++    }
++
++    #[test]
++    fn test_projected_pair_batch_late_rejection_rolls_back_earlier_plan() {
++        let mut cf = CouplingField::uniform(4, 0.5);
++        let before = cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>();
++        let disposition = cf.apply_projected_reciprocal_batch(
++            4,
++            &[1, 0, 3, 2],
++            &[-0.125, -0.125, 0.25, f32::NAN],
++        );
++        assert_eq!(
++            disposition,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::NonFiniteInput)
++        );
++        assert_eq!(
++            cf.k_fast.iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
++            before,
++            "a late invalid pair must roll back the earlier valid plan"
++        );
+     }
+ 
+     #[test]
+--- a/src/parallel.rs
++++ b/src/parallel.rs
+@@ -10,7 +10,7 @@
+ 
+ use crate::a9::{A9Config, A9Phase};
+ use crate::clr::CanonCLRConfig;
+-use crate::fields::CouplingField;
++use crate::fields::{CouplingField, ProjectedPairDisposition};
+ use crate::graph::{DiamondGraph, SparseGraph};
+ use crate::spectral::SpectralConstants;
+ use rand::SeedableRng;
+@@ -1107,6 +1107,11 @@
+     ep_skips_gate: u64,
+     /// Telemetry: cumulative EP windows that applied a K-update.
+     ep_updates: u64,
++    /// Telemetry: cumulative EP write transactions rejected before any K write.
++    ep_write_rejections: u64,
++    /// Typed result of the most recent attempted EP write transaction. `None`
++    /// means no write reached the transaction boundary during this step.
++    ep_last_write_disposition: Option<ProjectedPairDisposition>,
+     /// Telemetry: last window's coherence-gate min_cos (NaN if none).
+     ep_last_min_cos: f32,
+     /// Telemetry: last window's certified depth N* from λ₂ (Guard e).
+@@ -1433,6 +1438,8 @@
+             ep_skips_phase: 0,
+             ep_skips_gate: 0,
+             ep_updates: 0,
++            ep_write_rejections: 0,
++            ep_last_write_disposition: None,
+             ep_last_min_cos: f32::NAN,
+             ep_last_nstar: 0,
+             n, ne, graph,
+@@ -1818,6 +1825,8 @@
+             ep_skips_phase: 0,
+             ep_skips_gate: 0,
+             ep_updates: 0,
++            ep_write_rejections: 0,
++            ep_last_write_disposition: None,
+             ep_last_min_cos: f32::NAN,
+             ep_last_nstar: 0,
+             n: n_max,
+@@ -5756,6 +5765,36 @@
+             }
+         }
+         any_output
++    }
++
++    /// Isolated EP write boundary. The coupling layer validates every active
++    /// reverse pair and every binary32 intermediate before committing any edge.
++    /// Fired masks and update telemetry are derived from the typed disposition,
++    /// never from mere invocation.
++    fn ep_commit_projected_deltas(
++        &mut self,
++        deltas: &[f32],
++    ) -> ProjectedPairDisposition {
++        let ne = self.ne_active;
++        self.ep_fired_this_step = false;
++        if self.ep_fired_edge.len() < ne {
++            self.ep_fired_edge.resize(ne, false);
++        }
++        self.ep_fired_edge[..ne].fill(false);
++
++        let reverse = self.graph.build_reverse_edge_map();
++        let disposition = self
++            .coupling
++            .apply_projected_reciprocal_batch(ne, &reverse, deltas);
++        self.ep_last_write_disposition = Some(disposition);
++        if disposition.applied() {
++            self.ep_fired_edge[..ne].fill(true);
++            self.ep_fired_this_step = true;
++            self.ep_updates += 1;
++        } else {
++            self.ep_write_rejections += 1;
++        }
++        disposition
+     }
+ 
+     /// The integrated EP window (`EP_ENGINE_PORT_SPEC` §2), invoked from
+@@ -5763,6 +5802,7 @@
+     /// here. Default OFF ⇒ early-return before touching any state.
+     fn ep_window(&mut self) {
+         self.ep_fired_this_step = false;
++        self.ep_last_write_disposition = None;
+         if !self.ep_enabled || !self.ep_target_active {
+             return; // bit-identical no-op path
+         }
+@@ -5805,16 +5845,13 @@
+         // phase 5's CLR steps aside (replace, not augment).
+         let eta = self.ep_eta;
+         let ne = self.ne_active;
+-        if self.ep_fired_edge.len() < ne {
+-            self.ep_fired_edge.resize(ne, false);
+-        }
+-        for e in 0..ne {
+-            let dk = -eta * m.ep_grad[e];
+-            self.coupling.apply_dk_fast(e, dk);
+-            self.ep_fired_edge[e] = true;
+-        }
+-        self.ep_fired_this_step = true;
+-        self.ep_updates += 1;
++        let deltas: Vec<f32> = m
++            .ep_grad
++            .iter()
++            .take(ne)
++            .map(|gradient| -eta * *gradient)
++            .collect();
++        self.ep_commit_projected_deltas(&deltas);
+     }
+ 
+     /// EP telemetry: `(skips_phase, skips_gate, updates, last_min_cos, last_nstar)`.
+@@ -5828,6 +5865,12 @@
+         )
+     }
+ 
++    /// EP write-boundary telemetry: cumulative rejected transactions and the
++    /// typed disposition of the latest attempted transaction.
++    pub fn ep_write_telemetry(&self) -> (u64, Option<ProjectedPairDisposition>) {
++        (self.ep_write_rejections, self.ep_last_write_disposition)
++    }
++
+     fn a9_step_inline(&mut self) {
+         let cfg = &self.a9_config;
+         let n = self.n_active;
+@@ -5952,6 +5995,7 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::fields::ProjectedPairReject;
+ 
+     // ── EP nudged-phase: backward-compat A/B (bit-identical when OFF) ──
+     //
+@@ -6042,6 +6086,53 @@
+         // reciprocity guard holds on this default-config rig.
+         assert!(lat.ep_config_reciprocity_ok());
+         assert!(lat.ep_field_reciprocity_ok(1e-6));
++    }
++
++    #[test]
++    fn test_ep_projected_pair_commit_rejection_is_atomic_and_honest() {
++        let graph = crate::graph::SparseGraph::from_edges(2, &[(0, 1)]);
++        let mut lat = HighPerfLattice::from_graph(graph);
++        lat.coupling.k_min = 0.0;
++        lat.coupling.k_max = 1.0;
++        lat.coupling.k_slow[..2].fill(0.0);
++        lat.coupling.k_fast[..2].fill(0.5);
++
++        let before = lat.coupling.k_fast[..2]
++            .iter()
++            .map(|value| value.to_bits())
++            .collect::<Vec<_>>();
++        let updates_before = lat.ep_updates;
++        let rejected = lat.ep_commit_projected_deltas(&[-0.125, f32::NAN]);
++        assert_eq!(
++            rejected,
++            ProjectedPairDisposition::Rejected(ProjectedPairReject::NonFiniteInput)
++        );
++        assert_eq!(
++            lat.coupling.k_fast[..2]
++                .iter()
++                .map(|value| value.to_bits())
++                .collect::<Vec<_>>(),
++            before
++        );
++        assert!(!lat.ep_fired_this_step);
++        assert!(lat.ep_fired_edge[..2].iter().all(|fired| !*fired));
++        assert_eq!(lat.ep_updates, updates_before);
++        assert_eq!(lat.ep_write_telemetry(), (1, Some(rejected)));
++
++        let applied = lat.ep_commit_projected_deltas(&[-0.125, -0.125]);
++        assert_eq!(
++            applied,
++            ProjectedPairDisposition::AppliedChanged {
++                pairs: 1,
++                changed_pairs: 1,
++            }
++        );
++        assert_eq!(lat.coupling.k_fast[0].to_bits(), 0.375f32.to_bits());
++        assert_eq!(lat.coupling.k_fast[0].to_bits(), lat.coupling.k_fast[1].to_bits());
++        assert!(lat.ep_fired_this_step);
++        assert!(lat.ep_fired_edge[..2].iter().all(|fired| *fired));
++        assert_eq!(lat.ep_updates, updates_before + 1);
++        assert_eq!(lat.ep_write_telemetry(), (1, Some(applied)));
+     }
+ 
+     #[test]
+

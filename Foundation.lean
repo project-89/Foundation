@@ -25,6 +25,7 @@ import Foundation.Rung0_Substrate.FiniteTempEP
 import Foundation.Rung0_Substrate.FiniteGibbsEPReference
 import Foundation.Rung0_Substrate.ProjectedReciprocalUpdate
 import Foundation.Rung0_Substrate.EngineProjectedUpdateRejection
+import Foundation.Rung0_Substrate.EngineProjectedPairAdapter
 import Foundation.Rung0_Substrate.KKT
 import Foundation.Rung0_Substrate.ChannelCapacity
 import Foundation.Rung0_Substrate.ModeMap
