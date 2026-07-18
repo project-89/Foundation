@@ -1,0 +1,28 @@
+{
+  "actor": "codex-phy-audit-referee",
+  "at": "2026-07-18T00:10:09.208663Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "997259e4e88d6b668db21976799437eb0ef149f7",
+  "content_sha256": "185ef39df927fcd7f10ed5bcb14d0c5f21b20a587e2a28d47b3087fd10ed5f24",
+  "id": "20260718T001009Z-PHY-NUCLEOGENESIS-AUDIT-handoff-185ef39df927",
+  "kind": "handoff",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Author must add the five direct executable edges and a fail-closed reachability check, commit a new immutable candidate, and obtain a fresh referee verdict.",
+      "Do not open or advance VS-TOPOLOGY-INSTRUMENT-CONTRACT and do not launch genesis or universe until F1 is repaired."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260717T233157Z-codex-phy-audit-referee-15636561",
+    "status": "complete",
+    "summary": "FATAL artifact review recorded: the machine graph omits five direct executable dependencies from the failed T-RUST-Q estimator into proton_mass, hydrogen, deuterium, transmutation, and universe M_sky; four particle/nuclear nodes are unreachable from that instrument. Audit artifacts were not modified.",
+    "validation": [
+      "./foundationctl check --strict PASS: 27 claims, 10 packets, 205 events, 18 organs, 187 Lean nodes",
+      "immutable artifact hashes, graph vocabulary/endpoints, source anchors, and reachability independently checked"
+    ]
+  },
+  "schema_version": 1
+}
