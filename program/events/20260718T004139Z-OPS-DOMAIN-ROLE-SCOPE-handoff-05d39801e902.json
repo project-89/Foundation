@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-18T00:41:39.182878Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "0b933832f3986503abd5bd797fa23b082378c556",
+  "content_sha256": "05d39801e902a10194948cc282c512aa21ca627cd8540fdf678cb00532033c0a",
+  "id": "20260718T004139Z-OPS-DOMAIN-ROLE-SCOPE-handoff-05d39801e902",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start codex-ns-domain exact role-scoped session on PHY-FLUID-MIGRATION and integrate the committed NS domain handoff file/event, then continue only with the finite weighted-gradient Lean rung under fresh fluid review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260718T003310Z-fresh-role-scope-built-referee-8f133b31",
+    "status": "complete",
+    "summary": "Software review PASS recorded and OPS-DOMAIN-ROLE-SCOPE transitioned to ready_to_fire. Current authorization commit 0b93383 preserves codex-ns-domain/domain_architect exact path docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md and verifies the built-candidate manifest.",
+    "validation": [
+      "./foundationctl check --strict PASS: 28 claims, 11 packets, 173 events, 18 organs, 187 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
