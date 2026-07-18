@@ -18,6 +18,12 @@
     "Preregistration freezes code, toolchains, fixtures, seeds if any, tolerances and TOPOLOGY_INSTRUMENT_VALID / TOPOLOGY_INSTRUMENT_INVALID before execution",
     "Independent design and built-rig referees review unchanged candidates; execution and final adjudication use distinct actors"
   ],
+  "design_findings": [
+    "The ideal-real transcription proves a strictly negative, extensive degree-four identity floor; the current expression therefore fails the frozen constant-map topology null.",
+    "The dressed function computes a deduplicated neighbor list but sums raw directed outgoing edge entries, so parallel-edge multiplicity is observable and differs from bare behavior at L=1.",
+    "The target call paths contain no oriented 3-cells, boundary complex, cell orientation or SO(3)-to-SU(2) lift; no physical or homotopy identity follows from the current name.",
+    "Rust f32 evaluation order, libm behavior and complete crate/toolchain reproduction remain open and execution is forbidden."
+  ],
   "prerequisites": [
     {"packet":"PHY-LEAN-FIRST-MIGRATION","acceptable_stages":["scout","complete"]}
   ],
@@ -42,9 +48,13 @@
     "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json"
   ],
   "artifacts": [
-    {"kind":"preregistration","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_2026-07-18.md","status":"expected","gate_role":"freeze_candidate"},
-    {"kind":"lean-specification","repo":"foundation","path":"Foundation/Rung2_Matter_3D/TopologyInstrument.lean","status":"expected"},
-    {"kind":"source-provenance-manifest","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_MANIFEST_2026-07-18.json","status":"expected"},
+    {"kind":"preregistration","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_2026-07-18.md","status":"present","gate_role":"freeze_candidate"},
+    {"kind":"fixture-schema","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_2026-07-18.json","status":"present"},
+    {"kind":"lean-specification","repo":"foundation","path":"Foundation/Rung2_Matter_3D/TopologyInstrument.lean","status":"present"},
+    {"kind":"source-provenance-manifest","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_MANIFEST_2026-07-18.json","status":"present"},
+    {"kind":"source-snapshot","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_TOPOLOGY_RS_2026-07-18.rs","status":"present"},
+    {"kind":"source-snapshot","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_FRAME_RS_2026-07-18.rs","status":"present"},
+    {"kind":"source-snapshot","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_GRAPH_RS_2026-07-18.rs","status":"present"},
     {"kind":"conformance-rig","repo":"foundation","path":"experiments/phy-topology-instrument-contract/rig.py","status":"expected","gate_role":"built_candidate"},
     {"kind":"automatic-negative-regressions","repo":"foundation","path":"experiments/phy-topology-instrument-contract/negative.py","status":"expected"},
     {"kind":"execution-manifest","repo":"foundation","path":"experiments/phy-topology-instrument-contract/execution_manifest.json","status":"expected","gate_role":"execution_manifest"},
@@ -73,5 +83,5 @@
       "event_id":"20260718T005812Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-decision-79ce80ed1975"
     }
   ],
-  "next_action": "Scout exact source imports and write a preregistration/specification candidate only. Do not run the rig, modify the parent, repair particle labels, or open any downstream packet."
+  "next_action": "Commit and receipt the exact source snapshots, source manifest, Lean ideal-real identity-floor theorem, fixture schema and design preregistration; then obtain a fresh adversarial design review of the unchanged candidate. Do not build or run the Rust rig, modify the parent, repair particle labels, or open any downstream packet."
 }

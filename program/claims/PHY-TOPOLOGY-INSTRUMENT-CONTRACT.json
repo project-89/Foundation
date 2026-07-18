@@ -3,22 +3,31 @@
   "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
   "title": "Finite topology-instrument contract",
   "lane": "physics",
-  "statement": "For the exact degree-four identity fixture, the current parent Rust neighbor-pair formula has local value 6*atan(-1/10)/(4*pi) and extensive total 2*L^3 times that value; any successor charge instrument is admissible only after exact identity and gauge-equivalent nulls, orientation and sign laws, a known-degree planted positive, scale behavior, and Rust-Lean-independent-reference conformance are frozen and certified.",
-  "scope": "Exact finite graphs, frames, links, orientations and arithmetic matching the imported instrument bytes. A certificate identifies instrument behavior only; it does not identify a physical Skyrmion, electron, proton, charge density, mass density, atom, nucleus, or force.",
+  "statement": "Lean proves that the ideal-real transcription of the exact current parent neighbor-pair expression has local degree-four identity value 6*atan(-1/10)/(4*pi), strictly negative total 3*L^3*atan(-1/10)/pi for every positive declared diamond size, and the same floor on specified global-rotation and pure-gauge identity fixtures. Thus the current expression fails a constant-map topology null in that transcription. A successor finite-degree instrument remains admissible only after exact null, orientation, sign, known-degree, scale, and Rust-Lean-independent-reference obligations are certified.",
+  "scope": "Exact finite graphs, matrix frames, links, entry multiplicities and ideal-real arithmetic bound to the imported instrument bytes. Binary32 conformance and an oriented-finite-complex degree implementation remain open. A certificate identifies instrument behavior only; it does not identify a physical Skyrmion, electron, proton, charge density, mass density, atom, nucleus, force, continuum law, or instantiation in nature.",
   "status": "frontier",
   "priority": "P0",
-  "object_identity": "The explicitly imported Rust bare, dressed and per-site charge functions and a separately specified candidate finite-complex instrument, not continuum topology or a physical particle.",
+  "object_identity": "The explicitly imported Rust bare, dressed and per-site functions, their separately named ideal-real transcription, and a future oriented-finite-complex candidate. None is continuum topology or a physical particle by name alone.",
   "assumptions": [
-    "Graph adjacency, neighbor ordering, orientation, frame/link convention, gauge action and numeric representation are explicit fixture data.",
+    "The current Lean theorem assumes ideal real arithmetic and exact matrix orthogonality; it does not model f32 rounding, libm, cutoffs or accumulation order.",
+    "Graph adjacency, raw and deduplicated multiplicity, neighbor ordering, orientation, frame/link convention, gauge action and numeric representation are explicit fixture data.",
     "The independent reference shares fixture bytes but no charge-computation code with Rust.",
-    "A planted positive has degree known independently of the candidate estimator and is not selected after observing its output."
+    "A planted positive uses the oriented boundary of a 4-simplex and has degree known by a separate signed-preimage certificate, not by the candidate estimator or after observing output."
   ],
   "depends_on": ["PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"],
-  "formalization": {"lean_decls": [], "certs": [], "instrument_regressions": []},
+  "formalization": {
+    "lean_decls": [],
+    "certs": [],
+    "instrument_regressions": []
+  },
   "evidence": [
     {"kind":"audit-ledger-r2","path":"docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
-    {"kind":"repair-checker","path":"docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py","repo":"foundation","status":"present","availability":"required"}
+    {"kind":"repair-checker","path":"docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"source-provenance-manifest","path":"docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_MANIFEST_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"fixture-schema","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_2026-07-18.json","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"preregistration","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_2026-07-18.md","repo":"foundation","status":"present","availability":"required"},
+    {"kind":"lean","path":"Foundation/Rung2_Matter_3D/TopologyInstrument.lean","repo":"foundation","status":"present","availability":"required"}
   ],
-  "strongest_falsifier": "Any identity or declared gauge-equivalent null is nonzero beyond the frozen bound, any planted-positive sign/degree or scale condition fails, or one local contribution differs across Rust, Lean evaluation and the independent reference.",
-  "next_obligation": "Import exact source bytes, write the Lean specification of what the current code computes, make planted negative controls automatic, preregister both-way tokens, and obtain design and built-rig reviews before execution."
+  "strongest_falsifier": "The current meter is scientifically invalid under the frozen contract if any exact identity or declared gauge-equivalent constant fixture is nonzero; the Lean ideal-real theorem already establishes that failure for its transcription. A successor is invalid if any null, known-degree sign, orientation, additivity, scale, or local cross-implementation check fails.",
+  "next_obligation": "Obtain fresh adversarial design review of the exact source snapshots, directly compiled Lean theorem, fixture schema and preregistration. After the unrelated active Foundation.lean lease is released, a non-overlapping integrator must add the module import and regenerate the registry before listing its declarations in this claim. Only after design PASS may a separate builder freeze a complete Rust toolchain, implement the independent reference and default automatic negatives, and seek built-rig review; no execution or downstream particle packet is authorized."
 }

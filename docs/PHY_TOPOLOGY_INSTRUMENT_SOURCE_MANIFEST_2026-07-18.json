@@ -1,0 +1,182 @@
+{
+  "schema_version": "phy-topology-instrument-source-manifest-v1",
+  "captured_at_utc": "2026-07-18T01:25:39Z",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "authority_boundary": "These bytes establish what the parent program computes. Parent names, comments, theorem-registry labels, and saved outputs are claims under audit, not authority for topology or particle identity.",
+  "parent": {
+    "declared_mine_root": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice",
+    "git_root": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+    "remote": "git@github.com:Viridientia/wayfaring.git",
+    "head": "bb6aa28959148f6a24e6b17399af6a6b9eaffea0",
+    "tree": "ce86a30add8716ef78d1f6acaa1eb8b8e5f3c640",
+    "status_encoding": "git status --porcelain=v1 -z at git root",
+    "status_sha256": "2bfbb2f4da8ff212fe0cb7d8e243f249f22c475aae451515f524f7a7fa458fb9",
+    "status_entries": 83,
+    "tracked_changed_entries": 17,
+    "untracked_entries": 66,
+    "dirty": true,
+    "scoped_semantic_closure_clean": true
+  },
+  "semantic_closure": [
+    {
+      "path": "lattice_engine/src/topology.rs",
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/topology.rs",
+      "head_blob_oid": "92ae60f1b8d492300a23e57ebe79c1696778e46a",
+      "worktree_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647",
+      "bytes": 17672,
+      "state": "clean tracked",
+      "foundation_snapshot": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_TOPOLOGY_RS_2026-07-18.rs",
+      "foundation_snapshot_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647",
+      "anchors": {
+        "skyrmion_charge_bare": "lines 29-68",
+        "skyrmion_charge_per_site": "lines 73-104",
+        "build_site_neighbors": "lines 256-267",
+        "skyrmion_charge_dressed": "lines 273-332",
+        "identity_test": "lines 459-474"
+      }
+    },
+    {
+      "path": "lattice_engine/src/frame.rs",
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/frame.rs",
+      "head_blob_oid": "7179dc17be53e4fbe974747e3d0d7b436b4c85f5",
+      "worktree_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c",
+      "bytes": 23635,
+      "state": "clean tracked",
+      "foundation_snapshot": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_FRAME_RS_2026-07-18.rs",
+      "foundation_snapshot_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c",
+      "anchors": {
+        "Mat3": "line 36; [f32; 9], row-major by implementation",
+        "mat3_mul": "lines 47-56",
+        "mat3_transpose": "lines 60-64",
+        "mat3_trace": "lines 68-70"
+      }
+    },
+    {
+      "path": "lattice_engine/src/graph.rs",
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/graph.rs",
+      "head_blob_oid": "2f2f3010a0837edf1df23d2ded9bb70e7f7ab739",
+      "worktree_sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06",
+      "bytes": 9087,
+      "state": "clean tracked",
+      "foundation_snapshot": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_GRAPH_RS_2026-07-18.rs",
+      "foundation_snapshot_sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06",
+      "anchors": {
+        "SparseGraph": "lines 19-32",
+        "from_edges": "lines 47-87; stores each undirected input edge in both directions",
+        "DiamondGraph.cubic_3d": "lines 182-230; declares 2*L^3 sites and four input bonds per A site"
+      }
+    }
+  ],
+  "closure_argument": {
+    "bare_and_per_site": "Only the three matrix functions in frame.rs plus caller-supplied frame and adjacency arrays occur in the target call paths.",
+    "dressed": "Adds SparseGraph src/dst/n_nodes and build_site_neighbors. The deduplicated list returned by build_site_neighbors is assigned to _site_nbr and never used by the sum; the sum iterates raw directed edge entries.",
+    "project_defined_dependencies_outside_manifest": [],
+    "physical_geometry_absent": [
+      "coordinates",
+      "oriented 3-cells",
+      "tetrahedra",
+      "boundary complex",
+      "cell orientation",
+      "SO(3)-to-SU(2) lift"
+    ]
+  },
+  "exact_real_transcription": {
+    "identity_traces": {
+      "tr_A": 3,
+      "tr_B": 3,
+      "tr_AB": 3,
+      "numerator": -1,
+      "denominator": 10
+    },
+    "pair_value": "atan(-1/10)",
+    "degree_four_unordered_pairs": 6,
+    "local_value": "6*atan(-1/10)/(4*pi)",
+    "declared_site_count": "2*L^3",
+    "total_value": "3*L^3*atan(-1/10)/pi",
+    "sign_for_positive_L": "strictly negative",
+    "lean_module": "Foundation/Rung2_Matter_3D/TopologyInstrument.lean",
+    "lean_module_sha256": "7044bbdceb5c68ee63986e68c60239be0dec9d948c018771a71c15c8fc6d1614",
+    "lean_toolchain": "leanprover/lean4:v4.31.0-rc1 with mathlib d568c8c09630de097a046763c17b9ea99f95f950",
+    "lean_direct_compile": "PASS; module compiled directly because Foundation.lean was under an unrelated active lease",
+    "lean_axioms_observed": ["propext", "Classical.choice", "Quot.sound"],
+    "generated_registry_state": "open: module import and registry regeneration require a later non-overlapping integrator lease",
+    "lean_boundary": "The Lean theorem is an ideal-real transcription. It is not a theorem about Rust f32 evaluation or about homotopy degree."
+  },
+  "binary32_obligations": {
+    "minus_one_tenth_f32_hex": "0xbdcccccd",
+    "minus_one_tenth_f32_as_real": "-0.10000000149011612",
+    "host_atanf_result_hex_observed_during_read_only_audit": "0xbdcc1f14",
+    "host_atanf_result_as_real": "-0.09966865181922913",
+    "pi_source": "std::f32::consts::PI",
+    "required_future_certificate": "Freeze target triple, rustc, cargo, libm/atan behavior, compiler flags, source blobs, index order, local contributions, accumulation order, and comparison policy. No such certificate exists in this packet revision.",
+    "nonassociativity_consequence": "Bare accumulates all pair summands before one division; per-site divides each local sum first. sum(per_site) equals bare over exact reals but is not guaranteed bitwise in Rust f32."
+  },
+  "behavioral_hazards": [
+    {
+      "id": "H01",
+      "fact": "The identity configuration has a nonzero extensive floor on degree-four sites.",
+      "consequence": "The current formula fails a topology-charge identity null in the ideal-real transcription; it is not a finite-size term tending to zero."
+    },
+    {
+      "id": "H02",
+      "fact": "The code uses atan(numerator/denominator) and silently substitutes zero when |denominator| <= 1e-8f32.",
+      "consequence": "Quadrant information and branch crossings available to atan2 are absent."
+    },
+    {
+      "id": "H03",
+      "fact": "Dressed charge ignores the deduplicated neighbor list and counts raw outgoing edge multiplicity.",
+      "consequence": "Parallel edges alter the result. At L=1, bare deduplication sees one distinct neighbor while dressed identity sees four raw outgoing entries."
+    },
+    {
+      "id": "H04",
+      "fact": "Input lengths, indices, reverse-link transpose relations, orthogonality, and graph n_edges consistency are not validated by the target functions.",
+      "consequence": "Malformed inputs can panic or silently change multiplicity; the fixture schema and preflight must validate them independently."
+    },
+    {
+      "id": "H05",
+      "fact": "Mat3 is SO(3)-style storage.",
+      "consequence": "The SU(2) center and double-cover sign are unavailable, so physical baryon or fermion identity cannot follow from this observable."
+    },
+    {
+      "id": "H06",
+      "fact": "The existing identity test asserts only finiteness while its comment predicts decay with L.",
+      "consequence": "The test does not establish an identity null, convergence, topology, or physical charge, and its decay comment contradicts the exact-real algebra."
+    }
+  ],
+  "excluded_build_envelope": {
+    "reason": "This design revision does not build or execute the Rust crate. The semantic function closure is frozen; a later conformance build must freeze a separate complete crate/toolchain envelope.",
+    "clean_metadata": [
+      {
+        "path": "lattice_engine/src/lib.rs",
+        "head_blob_oid": "69a550feed1191879d3b93aa9adee18378670e17",
+        "worktree_sha256": "8d958d6483d05d1cd04b228695aeff28996259bd87d42ff4d76e3e8542021084",
+        "bytes": 3153
+      },
+      {
+        "path": "lattice_engine/Cargo.toml",
+        "head_blob_oid": "3a2529fa90a184fb85a32d24985b06a5ffe9efa8",
+        "worktree_sha256": "9d4d89cc64ac25997fa47462c58acd5b21299dc6611ebc5f6aaf6d240b57f2f2",
+        "bytes": 1433
+      },
+      {
+        "path": "lattice_engine/Cargo.lock",
+        "head_blob_oid": "643cbba0abdaf97cd15eb0adb9d36bfcdbfc1da1",
+        "worktree_sha256": "83ae7b6606a79324e7973e2b7fdda5c9da4f9021a2f0a9315d3ace0a4a7bbbdd",
+        "bytes": 75395
+      }
+    ],
+    "dirty_example_blocking_full_crate_reproduction": {
+      "path": "lattice_engine/src/fields.rs",
+      "head_blob_oid": "514a5eedcd4de3828f1ef80b5e885c7a591224d3",
+      "worktree_sha256": "e6676d1c0e2efe64efdff25b47fd8c41521fec0b3567062007503fdc8a4a5637",
+      "bytes": 68577,
+      "status": "tracked modified"
+    },
+    "host_tools_observed_not_pinned": {
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+      "rust_toolchain_file": "absent"
+    },
+    "execution_authorized": false
+  }
+}

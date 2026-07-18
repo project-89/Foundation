@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundation:phy-topology-instrument:fixture-manifest:v1",
+  "title": "PHY topology-instrument content-addressed fixture manifest",
+  "description": "Design-only schema. It freezes the data and provenance that a later independently reviewed rig must consume; it does not authorize fixture generation or execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "fixture_class",
+    "instrument_track",
+    "source_binding",
+    "numeric_contract",
+    "graph",
+    "frames",
+    "gauge_links",
+    "expected",
+    "payloads"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "phy-topology-instrument-fixture-v1"
+    },
+    "fixture_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 of canonical scientific payload bytes, excluding this fixture_id field and all run outputs."
+    },
+    "fixture_class": {
+      "enum": [
+        "identity",
+        "global-rotation-null",
+        "local-pure-gauge-null",
+        "smooth-trivial-null",
+        "known-degree-positive",
+        "known-degree-negative",
+        "parallel-edge-adversary",
+        "malformed-preflight-only"
+      ]
+    },
+    "instrument_track": {
+      "enum": [
+        "current-rust-characterization",
+        "oriented-finite-complex-candidate"
+      ]
+    },
+    "source_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parent_head",
+        "topology_rs_sha256",
+        "frame_rs_sha256",
+        "graph_rs_sha256",
+        "lean_module_sha256",
+        "reference_source_sha256"
+      ],
+      "properties": {
+        "parent_head": {"const": "bb6aa28959148f6a24e6b17399af6a6b9eaffea0"},
+        "topology_rs_sha256": {"const": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647"},
+        "frame_rs_sha256": {"const": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c"},
+        "graph_rs_sha256": {"const": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06"},
+        "lean_module_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "numeric_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["representation", "evaluation_order", "comparison"],
+      "properties": {
+        "representation": {
+          "enum": ["ieee754-binary32-hex", "exact-integer", "exact-rational", "lean-real-symbolic"]
+        },
+        "evaluation_order": {
+          "type": "string",
+          "minLength": 1
+        },
+        "comparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "bound"],
+          "properties": {
+            "mode": {"enum": ["bitwise", "ulp", "absolute", "exact"]},
+            "bound": {
+              "oneOf": [
+                {"type": "integer", "minimum": 0},
+                {"type": "number", "minimum": 0},
+                {"type": "string", "pattern": "^[0-9]+(/[1-9][0-9]*)?$"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_nodes",
+        "n_edges_declared",
+        "src_count",
+        "dst_count",
+        "raw_outdegree_sha256",
+        "deduplicated_neighbors_sha256",
+        "oriented_cells_sha256"
+      ],
+      "properties": {
+        "n_nodes": {"type": "integer", "minimum": 1},
+        "n_edges_declared": {"type": "integer", "minimum": 0},
+        "src_count": {"type": "integer", "minimum": 0},
+        "dst_count": {"type": "integer", "minimum": 0},
+        "raw_outdegree_sha256": {"$ref": "#/$defs/sha256"},
+        "deduplicated_neighbors_sha256": {"$ref": "#/$defs/sha256"},
+        "oriented_cells_sha256": {
+          "oneOf": [
+            {"$ref": "#/$defs/sha256"},
+            {"type": "null"}
+          ]
+        },
+        "diamond_L": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        }
+      }
+    },
+    "frames": {
+      "$ref": "#/$defs/arrayArtifact"
+    },
+    "gauge_links": {
+      "oneOf": [
+        {"$ref": "#/$defs/arrayArtifact"},
+        {"type": "null"}
+      ]
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["local_contributions", "total", "scientific_null", "independent_degree"],
+      "properties": {
+        "local_contributions": {"$ref": "#/$defs/arrayArtifact"},
+        "total": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["encoding", "value"],
+          "properties": {
+            "encoding": {"enum": ["f32-hex", "integer", "rational", "symbolic"]},
+            "value": {"type": ["string", "integer"]}
+          }
+        },
+        "scientific_null": {"type": "boolean"},
+        "independent_degree": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value", "certificate_kind", "certificate_sha256"],
+              "properties": {
+                "value": {"type": "integer"},
+                "certificate_kind": {"const": "oriented-simplicial-preimage-count"},
+                "certificate_sha256": {"$ref": "#/$defs/sha256"}
+              }
+            },
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "payloads": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/payload"}
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "source_sha256", "parameters", "materialized_payload_sha256"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "parameters": {"type": "object"},
+        "materialized_payload_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "path", "sha256", "bytes", "encoding"],
+      "properties": {
+        "role": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "encoding": {"enum": ["canonical-json", "little-endian-u32", "ieee754-binary32-hex", "utf8", "exact-integer-json"]}
+      }
+    },
+    "arrayArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "count", "element_encoding"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "count": {"type": "integer", "minimum": 0},
+        "element_encoding": {"enum": ["u32", "mat3-f32-hex-row-major", "f32-hex", "oriented-simplex", "integer"]}
+      }
+    }
+  },
+  "x_canonicalization": {
+    "encoding": "UTF-8",
+    "json": "RFC 8785 JCS",
+    "allow_nan_or_infinity": false,
+    "fixture_id_preimage": "Canonicalize the complete object after removing fixture_id; prefix the lowercase hex SHA-256 with sha256:.",
+    "scientific_payload_mutability": "forbidden after design review"
+  },
+  "x_preflight_invariants": [
+    "Every path is relative to the frozen execution bundle and resolves without symlinks or traversal.",
+    "Every payload byte count and SHA-256 matches before scientific code is imported or invoked.",
+    "src_count equals dst_count and equals every required gauge-link count.",
+    "All graph indices are less than n_nodes; n_edges_declared equals the frozen convention rather than being trusted blindly.",
+    "Every binary32 word is finite unless a malformed-preflight-only fixture explicitly plants a rejection.",
+    "Reverse-link and orthogonality predicates are checked when the fixture declares them.",
+    "Current-Rust fixtures carry null oriented_cells_sha256 and cannot claim independent_degree.",
+    "Known-degree fixtures carry an oriented complex and a separately checked integer certificate."
+  ]
+}
