@@ -1,0 +1,26 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-18T00:28:21.878301Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "43e646da88848ed2b20eab099ee1742a5a6a8b46",
+  "content_sha256": "0b14b82e9a4834fb97e631b131e0141e12e42d0fb49fa6c0dc7ac0d46e19369b",
+  "id": "20260718T002821Z-FND-LEAN-MIND-BRIDGES-handoff-0b14b82e9a48",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After codex-sol releases its active lease on Foundation.lean, generated/registry.yaml, and program/packets/FND-LEAN-MIND-BRIDGES.json, start a fresh author session, import ProjectedReciprocalUpdate, regenerate registry, update LM-EP-LOCAL-LEARNING and packet with only the corrected receipts, run full checks, commit, and hand off. Coordination message 20260718T002525Z-codex-runtime-author-fa95e3b3 was sent."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260717T232806Z-codex-runtime-author-aa73d800",
+    "status": "complete",
+    "summary": "Completed the noncolliding projected reciprocal transaction cohort at HEAD 43e646d on codex/living-mind-grounded-operator. Added exact-real conditional Lean contract; Foundation-owned std-only standalone Rust f32 transaction candidate with total/involutive reverse validation, component bit reciprocity, full finite preflight, pair-once atomic receipt, inactive identity, and frozen witnesses; independent Python oracle with one fixed four-pair dyadic fixture, 36 invalid controls, seven source mutants in opt0/opt3; CI gates and design audit. Registered receipts: corrected Lean 20260718T002417Z-FND-LEAN-MIND-BRIDGES-artifact-1d3beef8f789; Rust 20260718T001306Z-FND-LEAN-MIND-BRIDGES-artifact-c2ae44d3662f; cert 20260718T001431Z-FND-LEAN-MIND-BRIDGES-artifact-448a48658da9; design 20260718T001531Z-FND-LEAN-MIND-BRIDGES-artifact-08f304cfb396. Preserved superseded pre-codegen Lean receipt 57a8790bc434; it must not be attached. No production engine bytes or other worktrees were edited; no architecture rung is closed.",
+    "validation": [
+      "PASS lake build Foundation.Rung0_Substrate.ProjectedReciprocalUpdate (8494 jobs); PASS projected_reciprocal_update_cert.py (opt0=opt3, 36 rejected controls, 7/7 mutants killed in both); PASS foundationctl check --strict (26 claims, 9 packets, 168 events, 18 organs, 190 Lean nodes). Preserved earlier Lake codegen failures: missing noncomputable marker, then unmatched unnamed section; both corrected before the superseding receipt. Full GenViews/CI intentionally not run because active codex-sol owns generated/registry.yaml and Foundation.lean."
+    ]
+  },
+  "schema_version": 1
+}
