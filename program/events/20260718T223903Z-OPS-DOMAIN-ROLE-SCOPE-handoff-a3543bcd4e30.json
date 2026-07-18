@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T22:39:03.590362Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "fb63d59fa7e7e6a69567df19bbac80ef716f4dea",
+  "content_sha256": "a3543bcd4e30890ce794d7d2f48fa371d1e54923b533b17cc1ccb721fae66b68",
+  "id": "20260718T223903Z-OPS-DOMAIN-ROLE-SCOPE-handoff-a3543bcd4e30",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A replacement codex-role-scope-builder may open a fresh lease at this exact rendered handoff descendant and implement the prepared v1.1 amendment/runner checklist without touching v1.0 evidence or starting preflight/execution."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T222051Z-codex-role-scope-builder-d9ced313",
+    "status": "complete",
+    "summary": "Phase B v1.1 authorship stopped before any candidate byte was written. The worktree remained exact clean fb63d59fa7e7e6a69567df19bbac80ef716f4dea/tree 723bb812e5a4fecd4eeece966562242fc6d43613 throughout the lease. The static v1.1 design checklist is ready for a replacement builder. No contract amendment, runner, artifact, receipt, packet transition, test, self-check, preflight, clone, execution, full CI, Lake, code/policy/schema/test/claim/science mutation, or integration occurred.",
+    "validation": [
+      "Exact clean HEAD/tree fb63d59fa7e7e6a69567df19bbac80ef716f4dea / 723bb812e5a4fecd4eeece966562242fc6d43613; no candidate files or future execution outputs exist; no execution occurred."
+    ]
+  },
+  "schema_version": 1
+}
