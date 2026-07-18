@@ -1,0 +1,25 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T17:50:15.000000Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+  "content_sha256": "3008d5981d7037e47b546bbb644c3da7dd0cd302abd9645a34b46114a752a15f",
+  "id": "20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70",
+  "kind": "decision",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "action": "packet-created",
+    "bootstrap_authority": {
+      "allowed_event_writes": [
+        "this packet-created decision event",
+        "the OPS-CONTROL-PLANE bootstrap session closure handoff"
+      ],
+      "lease_prefix": "program/events",
+      "rationale": "Current machine law requires event.packet to equal the new packet, but a content-addressed event filename cannot be known before the randomized bootstrap session exists; the directory lease is a one-session bootstrap scar, not general event authority."
+    },
+    "reason": "Create a separate operations packet that confines ancestry custody for the exact reviewed OPS/fluid lineage before any program integration merge.",
+    "session": "20260718T174839Z-codex-sol-4df0d507",
+    "stage": "proposed"
+  },
+  "schema_version": 1
+}
