@@ -174,6 +174,34 @@ not the 7-8 the static-K product-topology sweep found — but this check used on
 not rescue single-ring multistability to the success bar with either concrete rule tried; multi-ring
 topology remains the only mechanism in this substrate family that has robustly cleared >=4.
 
+New packet `LM-N2-STEER-INTEGRATION` (development probe, NOT a frozen verdict) then ran THE
+INTEGRATION TEST: can a content-addressed K WRITE PULSE steer the two-ring substrate between its
+certified multistable basins? Composes the two measured mechanisms — the multistable substrate
+(`substrate_search.py` axisP_2ring_K09, 8 strict-min basins at K_int=0.9) and content-addressed K
+(`router_test.py`) — into a transient, gated write pulse: from an initial basin, drive toward a cue
+holding the target basin's phases via a content-addressed coupling active ONLY during the pulse
+(gating answers `DYNK_MULTISTABILITY`'s finding that permanent Hebbian K homogenizes the basins),
+then release, relax under the static medium, decode + certify (substrate_search's exact eigvalsh
+strict-min + decoder-margin certifier), identify arrival basin.
+(`experiments/n2_strict_minima/steer_integration.py`; prereg `docs/STEER_INTEGRATION_PREREG_2026-07-17.md`;
+readout `docs/STEER_INTEGRATION_2026-07-17.md`; 8 basins x 3 seeds x 56 ordered pairs/arm.)
+**Organ-existence proof: PARTIAL.** A content-addressed **full-state** write pulse steers between ALL
+8 attractors with **arrival 1.000** and the written state LATCHES (holds after release); the
+router-predicted content-vs-static contrast holds at the write — a fair equal-energy **block-static
+push reaches only 0.125** (it delivers a per-group mean, not a per-site-varying structured payload),
+and controls pass cleanly (random cue 0.06, no-pulse arrival 0 / **stay 1.000**). **BUT** steering
+requires actuating the **full state including the ~424-site medium bulk (88% of free DOF)**: a cue on
+the 54 **decodable band** sites alone does NOT latch (**0.125**) — the substrate does not pattern-
+complete a basin from its decodable content (diagnosed directly: a band cue delivers the target to
+the bands exactly, but the unaddressed medium drags the system back to the dominant basin on
+release). So it is a steering **actuator**, not yet a content-**recall** organ. The genuinely self-
+referential softmax-attention write form also fails (0.125); what steers is structured per-site
+delivery, not the router's exact softmax K (DEV-1, disclosed). Instrument note: the write is a stable
+kappa-descent (referee's shallow-minima overshoot risk confirmed and resolved — an earlier eta*sin
+map with gain>2 was chaotic). Robustness (referee R1): 8 distinct strict-min basins at K=0.9 but only
+1 reproduced across >=2 seeds; the steering + no-pulse-stay=1.000 results independently show all 8
+are reachable-and-holdable attractors. Development readout, no token; needs fresh-context referee.
+
 ## Evidence scoreboard
 
 - Clean positive: joint binding survives the matched random-medium reservoir.
@@ -206,6 +234,11 @@ topology remains the only mechanism in this substrate family that has robustly c
   strictly worse than static, full homogenization; cheap under-sampled two-ring check gave 3, not
   the static sweep's 7-8). Instrument change (perturb-and-return, not eigvalsh) disclosed. Needs
   fresh-context referee before any feasibility claim.
+- `LM-N2-STEER-INTEGRATION` (`proposed`): integration test — content-addressed K write pulse steers
+  the 8-basin two-ring substrate (K=0.9). PARTIAL organ-existence: full-state content write arrival
+  1.000 + latches, content>static (0.125) content>random (0.06), no-pulse stay 1.000; but decodable-
+  band-only cue fails to latch (0.125) — basins carried by the 424-site medium bulk, not the 54
+  decodable band sites. Actuator, not recall organ. Needs fresh-context referee before any claim.
 - `LM-ARCH-V3` (`scout`): declaration only; first rung needs a non-synthesis prereg.
 - `OPS-CONTROL-PLANE` (`building`): core commit `45d5ac6` has a scoped release PASS;
   current integrated bytes still need exact full CI, a verified built-candidate receipt,
