@@ -1,0 +1,26 @@
+{
+  "actor": "codex-wire-address-author",
+  "at": "2026-07-18T04:21:29.696907Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "dabdd4b5654fe5c639665799c6725d1a5d87b954",
+  "content_sha256": "288c1ed8283dc4412e9717773220149b962a7b668d6469faac5ad33848b2f1b3",
+  "id": "20260718T042129Z-LM-WIRE-CONTENT-ADDRESS-handoff-288c1ed8283d",
+  "kind": "handoff",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this handoff event, open a fresh author recovery session leased on the new amendment path and packet, restore the audited amended bytes under the new path, update packet freeze-candidate identity, then commit, receipt, and return referee_blocked to proposed."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T033238Z-codex-wire-address-author-a85cc29b",
+    "status": "paused",
+    "summary": "FATAL repair design completed and independently seam-audited, but immutable artifact validation forbids amending the receipted preregistration in place. Historical bytes were restored exactly. Continue under a new author lease using docs/CONTENT_ADDRESSED_WIRE_PREREG_AMENDMENT_2026-07-18.md plus the packet; no science ran.",
+    "validation": [
+      "Historical prereg SHA restored to 1440443cc5c70364678d23ea47ee3c5f7b740f56b3e3160e66741741521a7d58; ./foundationctl check --strict PASS; amended backups independently hash-matched; no Lake/full CI and no scientific generator."
+    ]
+  },
+  "schema_version": 1
+}
