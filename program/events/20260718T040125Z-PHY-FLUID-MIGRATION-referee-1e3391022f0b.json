@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-fluid-referee",
+  "at": "2026-07-18T04:01:25.432333Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "f3ce766198b58fdf52e62cc0fbb36f2d7605b5ef",
+  "content_sha256": "1e3391022f0b27d99118790ce7a83b28bf660812b8e69f198a2e0cad20b2b1c6",
+  "id": "20260718T040125Z-PHY-FLUID-MIGRATION-referee-1e3391022f0b",
+  "kind": "referee",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T013029Z-PHY-FLUID-MIGRATION-artifact-7b0219095803",
+      "20260718T034025Z-PHY-FLUID-MIGRATION-artifact-0d1ff646f79c"
+    ],
+    "independence": "Fresh-fluid-referee did not author the Lean carrier or the claim identity repair; review limited to finite algebra object identity and governance binding.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/FLUID_DYNAMICS_FRESH_FLUID_REFEREE_OBJECT_IDENTITY_2026-07-18.md",
+    "review_kind": "design",
+    "reviewed_commit": "f3ce766198b58fdf52e62cc0fbb36f2d7605b5ef",
+    "role": "referee",
+    "session": "20260718T035542Z-fresh-fluid-referee-e01c8723",
+    "sha256": "07efed78c90bb78f9fccc7b3004298a61e07bd74e754a71c165e2156c8e686e2",
+    "summary": "Fresh referee PASS: current candidate includes the 6586e7242169d4e25beffe24a682bbf381469767 object-identity repair plus this report; PHY-FLUID-MIGRATION now binds to PHY-WEIGHTED-VORTICITY-GRADIENT exactly, with packet-bilinear/depletion claims left frontier outside this packet; P3 API notes recorded as nonblocking.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
