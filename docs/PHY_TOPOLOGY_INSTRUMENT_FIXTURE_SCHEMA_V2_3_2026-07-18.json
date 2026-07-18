@@ -1,0 +1,817 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundation:phy-topology-instrument:manifest:v2.3",
+  "title": "PHY topology instrument phase-separated manifest v2.3",
+  "description": "Design-only schema separating immutable inputs, non-scientific planted detector vectors, and post-authorization runtime results. No instance is materialized by this amendment.",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/inputManifest"
+    },
+    {
+      "$ref": "#/$defs/detectorVectorManifest"
+    },
+    {
+      "$ref": "#/$defs/resultManifest"
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gitCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "receiptId": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-[A-Za-z0-9._-]+-[0-9a-f]{12}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[A-Za-z0-9._/-]+$"
+    },
+    "f32Word": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}$"
+    },
+    "addressedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "bytes",
+        "encoding"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "encoding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "records": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "sourceArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "bytes",
+        "encoding",
+        "language",
+        "entrypoint"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "encoding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "records": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "language": {
+          "enum": [
+            "rust",
+            "python"
+          ]
+        },
+        "entrypoint": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_commit",
+        "source_closure_manifest",
+        "orchestrator_source",
+        "configuration",
+        "toolchain_lock",
+        "seed_manifest"
+      ],
+      "properties": {
+        "candidate_commit": {
+          "$ref": "#/$defs/gitCommit"
+        },
+        "source_closure_manifest": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "orchestrator_source": {
+          "$ref": "#/$defs/sourceArtifact"
+        },
+        "configuration": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "toolchain_lock": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "seed_manifest": {
+          "$ref": "#/$defs/addressedArtifact"
+        }
+      }
+    },
+    "currentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "n_nodes",
+        "n_edges",
+        "src",
+        "dst",
+        "row_ptr",
+        "frames",
+        "gauge_links",
+        "raw_edge_order",
+        "numeric_policy"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "gauge-dressed-normative",
+            "bare-diagnostic"
+          ]
+        },
+        "n_nodes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n_edges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "src": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "dst": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "row_ptr": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "frames": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "gauge_links": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/addressedArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_edge_order": {
+          "const": "stored-array-order-no-dedup-no-reorder"
+        },
+        "numeric_policy": {
+          "const": "binary32-round-after-every-named-operation-v2.3"
+        },
+        "s0_triviality_input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/addressedArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scalar_adversary_input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/addressedArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "gauge-dressed-normative"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "gauge_links": {
+                "$ref": "#/$defs/addressedArtifact"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "bare-diagnostic"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "gauge_links": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "successorInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_complex",
+        "source_orientation",
+        "target_complex",
+        "target_orientation",
+        "simplicial_map",
+        "subdivision_transport",
+        "selected_target_cell",
+        "certificate_input_bundle"
+      ],
+      "properties": {
+        "source_complex": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "source_orientation": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "target_complex": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "target_orientation": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "simplicial_map": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "subdivision_transport": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "selected_target_cell": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "certificate_input_bundle": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "k0_star_contiguity_input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/addressedArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "k0_star_chain_input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/addressedArtifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "inputManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "manifest_phase",
+        "packet",
+        "design_only",
+        "execution_authorized",
+        "evidence_class",
+        "manifest_id",
+        "control_id",
+        "instrument_track",
+        "fixture_class",
+        "bindings",
+        "current_input",
+        "successor_input",
+        "expected_both_way_tokens"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "phy-topology-instrument-manifest-v2.3"
+        },
+        "manifest_phase": {
+          "const": "input-manifest"
+        },
+        "packet": {
+          "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT"
+        },
+        "design_only": {
+          "const": false
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "evidence_class": {
+          "const": "content-addressed-input-only"
+        },
+        "manifest_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "control_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._-]*$"
+        },
+        "instrument_track": {
+          "enum": [
+            "current-meter-characterization",
+            "successor-oriented-degree"
+          ]
+        },
+        "fixture_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bindings": {
+          "$ref": "#/$defs/binding"
+        },
+        "current_input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/currentInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "successor_input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/successorInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_both_way_tokens": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "instrument_track": {
+                "const": "current-meter-characterization"
+              }
+            },
+            "required": [
+              "instrument_track"
+            ]
+          },
+          "then": {
+            "properties": {
+              "current_input": {
+                "$ref": "#/$defs/currentInput"
+              },
+              "successor_input": {
+                "type": "null"
+              },
+              "expected_both_way_tokens": {
+                "const": [
+                  "CURRENT_METER_NULL_VALID",
+                  "CURRENT_METER_NULL_INVALID"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "instrument_track": {
+                "const": "successor-oriented-degree"
+              }
+            },
+            "required": [
+              "instrument_track"
+            ]
+          },
+          "then": {
+            "properties": {
+              "current_input": {
+                "type": "null"
+              },
+              "successor_input": {
+                "$ref": "#/$defs/successorInput"
+              },
+              "expected_both_way_tokens": {
+                "const": [
+                  "TOPOLOGY_INSTRUMENT_VALID",
+                  "TOPOLOGY_INSTRUMENT_INVALID"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "runtime_outputs"
+                ]
+              },
+              {
+                "required": [
+                  "scientific_token"
+                ]
+              },
+              {
+                "required": [
+                  "execution_authority_event"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detectorVectorManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "manifest_phase",
+        "packet",
+        "design_only",
+        "execution_authorized",
+        "evidence_class",
+        "manifest_id",
+        "vector_id",
+        "detector_ids",
+        "source_input_manifest",
+        "planted_trace",
+        "planted_result",
+        "construction_spec",
+        "independent_expected_replay",
+        "forbidden_inferences"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "phy-topology-instrument-manifest-v2.3"
+        },
+        "manifest_phase": {
+          "const": "detector-vector-manifest"
+        },
+        "packet": {
+          "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT"
+        },
+        "design_only": {
+          "const": false
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "evidence_class": {
+          "const": "non-scientific-planted-detector-vector"
+        },
+        "manifest_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "vector_id": {
+          "enum": [
+            "DV-CURRENT-CONTRIBUTION-PREFIX",
+            "DV-DEGREE-SIGNED-PREIMAGE"
+          ]
+        },
+        "detector_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "M06",
+              "M10",
+              "M12"
+            ]
+          }
+        },
+        "source_input_manifest": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "planted_trace": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "planted_result": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "construction_spec": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "independent_expected_replay": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "forbidden_inferences": {
+          "const": [
+            "runtime-output",
+            "scientific-evidence",
+            "physical-particle-identity",
+            "continuum-topology"
+          ]
+        }
+      }
+    },
+    "runtimeOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "artifact"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "current-operation-trace",
+            "current-site-results",
+            "current-total-result",
+            "independent-rounding-trace",
+            "s0-triviality-replay",
+            "s0-outward-interval-certificate",
+            "successor-signed-preimage-trace",
+            "successor-degree-result",
+            "k0-star-contiguity-replay",
+            "k0-star-chain-replay",
+            "mutation-detector-results",
+            "scale-certificate",
+            "outcome-record"
+          ]
+        },
+        "artifact": {
+          "$ref": "#/$defs/addressedArtifact"
+        }
+      }
+    },
+    "resultManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "manifest_phase",
+        "packet",
+        "design_only",
+        "execution_authorized",
+        "evidence_class",
+        "manifest_id",
+        "input_manifest",
+        "built_rig_pass_event",
+        "execution_authority_event",
+        "signed_invocation",
+        "atomic_result_directory",
+        "source_closure_manifest",
+        "toolchain_receipt",
+        "runtime_identity",
+        "exact_command",
+        "seeds",
+        "outputs",
+        "machinery_token",
+        "scientific_token"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "phy-topology-instrument-manifest-v2.3"
+        },
+        "manifest_phase": {
+          "const": "post-authorization-result-manifest"
+        },
+        "packet": {
+          "const": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT"
+        },
+        "design_only": {
+          "const": false
+        },
+        "execution_authorized": {
+          "const": true
+        },
+        "evidence_class": {
+          "enum": [
+            "machinery-validation-result",
+            "scientific-execution-result"
+          ]
+        },
+        "manifest_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "input_manifest": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "built_rig_pass_event": {
+          "$ref": "#/$defs/receiptId"
+        },
+        "execution_authority_event": {
+          "$ref": "#/$defs/receiptId"
+        },
+        "signed_invocation": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "atomic_result_directory": {
+          "type": "string",
+          "pattern": "^results/[0-9a-f]{64}$"
+        },
+        "source_closure_manifest": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "toolchain_receipt": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "runtime_identity": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "exact_command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "seeds": {
+          "$ref": "#/$defs/addressedArtifact"
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/runtimeOutput"
+          }
+        },
+        "machinery_token": {
+          "enum": [
+            "TOPOLOGY_MACHINERY_VALID",
+            "TOPOLOGY_MACHINERY_INVALID"
+          ]
+        },
+        "scientific_token": {
+          "enum": [
+            "NOT_RUN",
+            "CURRENT_METER_NULL_VALID",
+            "CURRENT_METER_NULL_INVALID",
+            "TOPOLOGY_INSTRUMENT_VALID",
+            "TOPOLOGY_INSTRUMENT_INVALID"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidence_class": {
+                "const": "machinery-validation-result"
+              }
+            },
+            "required": [
+              "evidence_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scientific_token": {
+                "const": "NOT_RUN"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_class": {
+                "const": "scientific-execution-result"
+              }
+            },
+            "required": [
+              "evidence_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "machinery_token": {
+                "const": "TOPOLOGY_MACHINERY_VALID"
+              },
+              "scientific_token": {
+                "enum": [
+                  "CURRENT_METER_NULL_VALID",
+                  "CURRENT_METER_NULL_INVALID",
+                  "TOPOLOGY_INSTRUMENT_VALID",
+                  "TOPOLOGY_INSTRUMENT_INVALID"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x_phase_law": {
+    "built_review_requires": [
+      "content-addressed input manifests",
+      "complete locked source and dependency closure",
+      "complete default-deny orchestrator source",
+      "non-scientific planted detector-vector manifests for every mandatory detector"
+    ],
+    "built_review_forbids_requiring": [
+      "runtime operation traces",
+      "runtime estimator totals",
+      "runtime S0 interval certificates",
+      "runtime K0-star replay results",
+      "mutation execution results",
+      "scientific tokens"
+    ],
+    "post_authorization_only": [
+      "post-authorization-result-manifest",
+      "runtime-derived bytes",
+      "machinery-validation tokens",
+      "scientific tokens"
+    ],
+    "authority_boundary": "A result manifest is schema-eligible only after an ancestral fresh built-rig PASS and a distinct execution-authority event. Schema eligibility is not authorization; the orchestrator must verify both exact receipts at launch."
+  },
+  "x_current_meter_scope": {
+    "normative_object": "raw-directed-edge gauge-dressed scalar/current meter",
+    "bare_and_pure_gauge": "controls and diagnostics only; neither substitutes for the normative dressed path",
+    "caveat": "This remains a scalar/current-meter characterization. A phase vortex or scalar trace is not a physical electron, and a finite charge-like number is not a particle identity.",
+    "forbidden_inference": "No manifest proves fermionic statistics, spin, charge representation, Lorentz/Dirac structure, locality, unitarity, continuum limit, renormalization, or identity as an electron, proton, Skyrmion, atom, nucleus, force, or law of nature."
+  },
+  "x_canonicalization": {
+    "json": "RFC 8785 JCS over UTF-8; nonfinite numbers forbidden",
+    "manifest_id_preimage": "Remove manifest_id, canonicalize the complete remaining object, SHA-256 the bytes, and prefix sha256:.",
+    "address_resolution": "All paths are relative to the manifest directory, symlink-free, traversal-free, unique, and byte/hash checked before any consumer runs.",
+    "overwrite": "forbidden"
+  },
+  "x_design_status": {
+    "version": "2.3-design-candidate",
+    "design_only": true,
+    "execution_authorized": false,
+    "materialized_instances": 0,
+    "runtime_outputs": 0,
+    "scientific_claims": 0
+  }
+}

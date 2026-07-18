@@ -1,0 +1,503 @@
+{
+  "schema_version": "phy-topology-instrument-fixture-catalog-v2.3",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "execution_authorized": false,
+  "bindings": {
+    "manifest_schema_path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_3_2026-07-18.json",
+    "manifest_schema_sha256": "6a3a21af3ac832a8f15e1ecea6a3321a7470460b2cbb41ece0ee0a47c31813ce",
+    "negative_contract_path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_3_2026-07-18.json",
+    "negative_contract_sha256": "aae9e9ed7d6725d58798d0039d62f5be1d658f3e7a4003b239c826b6bc2fd90c",
+    "orchestrator_contract_path": "docs/PHY_TOPOLOGY_INSTRUMENT_ORCHESTRATOR_CONTRACT_V2_3_2026-07-18.json",
+    "orchestrator_contract_sha256": "e9a9cfe7074251a5efa43ae9f565221cdd08d8d7482f65061c44bc8ee68de319",
+    "frozen_v2_2_schema_sha256": "4581e41fd8c43ee48b3b6dde7ea418552b3e710583dc69270dcf6ea0bf8b5f73",
+    "frozen_v2_2_catalog_sha256": "d51ce5fda482cfb49150b920c7f3d28d1e13c1ba441e9091e011ea27b11c1312",
+    "frozen_v2_2_negative_sha256": "c5a331305b53030fd97450cc6a6a0045e05885058ab5afce8d9353b2df8df85e",
+    "accepted_built_fatal_report_path": "docs/PHY_TOPOLOGY_INSTRUMENT_BUILT_REFEREE_2026-07-18.md",
+    "accepted_built_fatal_report_sha256": "b35d1d26d0e6442e959f1a9fea2e24c103a1e5170b4ec1b53bed861519622c30",
+    "accepted_built_fatal_event": "20260718T124600Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-67dc674eb4a6",
+    "accepted_built_fatal_commit": "acd9843cbb4ac15c5d431777d90514134e8d185a",
+    "failed_candidate_commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a",
+    "topology_rs_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647",
+    "frame_rs_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c",
+    "graph_rs_sha256": "1d1aa871868319da866f27c357b1c91256924bc2e904cf8bef2f0e9fa1f87b06",
+    "lean_module_sha256": "fc6b8ec60610ef139e80e8b7e68396d4b70f3666d2a375a3cc52dc093a131934"
+  },
+  "evidence_classes": {
+    "design": "A precise contract or static design regression. It proves only that the written design is internally machine-checkable.",
+    "built": "Content-addressed implementation/source/input/detector-vector bytes reviewed without running estimators, certificates, detectors, or science.",
+    "machinery_validation": "Post-authorization execution showing the frozen finite instrument detects planted positives, strongest nulls, scales, and M01-M12. Necessary but not scientific evidence.",
+    "scientific_execution": "A separately authorized run of the frozen estimator/control cohort with exact both-way tokens. Simulation agreement is not proof of a law.",
+    "adjudicated": "A fresh distinct adjudicator's event binding exact committed results. This alone may update an empirical claim, within the named finite scope.",
+    "lean": "Kernel proof about the stated abstract model only. It is not evidence that the Rust implementation conforms or that nature instantiates the model."
+  },
+  "lifecycle_deadlock_repair": {
+    "old_failure": "Frozen v2.2 required runtime-derived result payloads before built-rig review while the execution-forbidden builder was not authorized to create them.",
+    "input_manifest_phase": "Before built review, materialize one v2.3 input manifest for each exact control/scale/variant. It contains only frozen inputs, source/config/toolchain/seed bindings, and both-way token names; execution_authorized is false.",
+    "detector_vector_phase": "Before built review, materialize the two canonical non-scientific planted detector-vector manifests and their addressed literal planted trace/result bytes. These are construction artifacts, not candidate/runtime outputs.",
+    "result_manifest_phase": "Only after fresh built-rig PASS plus separate execution authority may the orchestrator create a post-authorization result manifest containing runtime traces, interval/certificate replay outputs, detector results, scale results, or scientific tokens.",
+    "built_review_gate": [
+      "complete content-addressed input-manifest cohort",
+      "complete locked orchestrator and transitive source/dependency closure",
+      "configuration, toolchain, environment, seed/no-randomness and serialization locks",
+      "two content-addressed non-scientific detector-vector manifests and exact construction/replay sources",
+      "static proof that every M01-M12 mutation resolves to a concrete future byte target and executable detector",
+      "zero pre-authorization result manifests and zero runtime-derived output claims"
+    ],
+    "not_required_at_built_review": [
+      "current contribution/prefix/site/total runtime traces",
+      "S0 interval certificate bytes",
+      "successor certificate traces/results",
+      "K0-star replay outputs",
+      "mutation predicate outputs",
+      "machinery or scientific tokens"
+    ]
+  },
+  "canonical_encodings": {
+    "json": "RFC 8785 JCS, UTF-8, no NaN or infinity",
+    "sha256": "lowercase hexadecimal SHA-256 of exact file bytes",
+    "binary32_word": "exactly eight lowercase hexadecimal digits in big-endian display order; decode bits directly, never through a decimal or host float parser",
+    "matrix3": "nine binary32 words in row-major order",
+    "indices": "zero-based unsigned integers; array order is semantic",
+    "integer_matrix": "canonical JSON signed base-10 integers, explicit row and column basis arrays, row-major nested arrays, no omitted zero entries",
+    "orientation": "ordered vertex tuple plus exact coefficient +1 or -1",
+    "path": "manifest-relative, symlink-free, traversal-free, unique"
+  },
+  "gauge_dressed_current_contract": {
+    "normative_status": "The raw-directed-edge gauge-dressed meter is normative. The bare meter, identity cases, and pure-gauge cases are controls/diagnostics and cannot substitute for it.",
+    "input_arrays": "n_nodes, src, dst, row_ptr, frames R_i, and one gauge link V_e for every raw edge e. src/dst/gauge indices are position-aligned and multiplicity-preserving.",
+    "raw_edge_semantics": "For site i, outgoing raw positions are exactly p in [row_ptr[i],row_ptr[i+1]) in stored order, with src[p]=i. Parallel destinations remain separate. No destination deduplication, stable sort, canonical reordering, or neighbor-edge lookup rewrite is permitted.",
+    "site_and_pair_order": "Visit sites i ascending. If raw outdegree row_ptr[i+1]-row_ptr[i] is less than 3, skip the site. Otherwise visit raw outgoing relative positions a ascending and b ascending with a<b. Record both absolute edge positions.",
+    "dressed_edge": "For raw edge e, compute G_e = transpose(R_src[e]) * V_e * R_dst[e] in two named matrix multiplications. Build G_e in raw edge index order.",
+    "pair_matrix": "For pair (a,b), compute AB = G_edge(a) * G_edge(b); do not transpose either pair member and do not replace with a group commutator.",
+    "trace_order": "tr(M) = RN32(RN32(M[0]+M[4])+M[8]).",
+    "numerator_order": "p0=RN32(tr_a*tr_b); p1=RN32(tr_ab-p0); p2=RN32(p1+tr_a); p3=RN32(p2+tr_b); numerator=RN32(p3-0x3f800000).",
+    "denominator_order": "d0=RN32(0x3f800000+tr_a); d1=RN32(d0+tr_b); denominator=RN32(d1+tr_ab).",
+    "branch": "abs is exact sign-bit clear. If abs(denominator)>cutoff word 0x322bcc77, ratio=RN32(numerator/denominator) and contribution=RN32_ATAN(ratio). Otherwise contribution is positive zero word 0x00000000. Equality to cutoff does not take the branch.",
+    "prefix": "Starting at positive zero, add each contribution once in the exact site/a/b order with RN32 after every addition; emit the key, all intermediate words, branch bit, contribution, and resulting prefix.",
+    "normalization": "pi word is 0x40490fdb. Compute normalization=RN32(0x40800000*pi)=0x41490fdb, then final_total=RN32(last_prefix/normalization). Per-site diagnostics restart prefix at positive zero for each site and divide once by the same normalization.",
+    "matrix_multiply_order": "For each row-major entry c[i,j], compute m0=RN32(a[i,0]*b[0,j]), m1=RN32(a[i,1]*b[1,j]), s01=RN32(m0+m1), m2=RN32(a[i,2]*b[2,j]), c[i,j]=RN32(s01+m2). No FMA, contraction, reassociation, SIMD lane reorder, excess precision, flush-to-zero, or fast-math.",
+    "bare_diagnostic": "The historical bare path uses its explicitly frozen deduplicated-neighbor array and skips deduplicated degree<3. Its trace is a characterization control only and cannot satisfy gauge-dressed conformance.",
+    "gauge_transformation": {
+      "local_action": "For independently chosen H_i in SO(3), R_i' = H_i R_i and V_e' = H_src[e] V_e transpose(H_dst[e]).",
+      "dressed_invariance": "In exact algebra, G_e' = transpose(R_src[e]') V_e' R_dst[e]' = G_e.",
+      "numeric_boundary": "Binary32 local-gauge fixtures test the frozen operation graph and bitwise/reference behavior; exact algebraic invariance does not license silently tolerant or reordered floating-point equality.",
+      "pure_gauge_control": "For site frames R_i, V_ij=R_i transpose(R_j) gives G_ij=I in exact algebra. It is a null/control, not the normative physical input distribution."
+    },
+    "scalar_caveat": "The object is a finite scalar/current-meter expression. Topological-looking stability, a vortex, co-location, or a charge-like scalar alone does not identify an electron, proton, Skyrmion, bound state, atom, nucleus, or force carrier."
+  },
+  "independent_rounding_reference": {
+    "independence": [
+      "Reference source may import only its receipted serialization and MPFR binding layer; no Rust/candidate/orchestrator/generator/reference-result import.",
+      "Its author/source/dependency graph are separately addressed from the candidate implementation.",
+      "Host math.atan, C libm atan, Python math.atan, Rust f32::atan, hardware approximate transcendental instructions, and candidate output are forbidden as authority."
+    ],
+    "binary32_decode": "Parse the 32 bits directly. For exponent 1..254 decode (-1)^s*(1+fraction/2^23)*2^(exponent-127); exponent 0 decodes signed zero or subnormal (-1)^s*(fraction/2^23)*2^-126; reject exponent 255. Preserve the input word and signed zero.",
+    "operation_rounding": "After every named add, subtract, multiply, divide, and atan, produce one IEEE-754 binary32 round-to-nearest ties-to-even word before the next operation. Transpose/index/abs/comparison are exact bit/integer operations. No FMA or reassociation.",
+    "mpfr_policy": {
+      "library": "GNU MPFR with exact version, shared-library bytes, headers/source release hash, compiler and binding source included in the future toolchain/dependency receipt.",
+      "basic_operations": "Decode operands exactly into MPFR; compute lower RNDD and upper RNDU bounds at p=128; use mpfr_can_round plus adjacent-binary32 midpoint/tie analysis to prove a unique nearest-ties-even binary32 word. If not unique, double p through 256,512,1024,2048,4096; failure to certify at 4096 is TOPOLOGY_MACHINERY_INVALID.",
+      "atan": "The exact rounded binary32 ratio word is the sole atan input. At each precision p, compute MPFR atan with RNDD and RNDU, retain both endpoints and MPFR ternary flags, and require the entire enclosure to round to one identical binary32 nearest-ties-even word with mpfr_can_round proof and no crossed midpoint/tie. Otherwise double p. Host atan is never consulted.",
+      "outward_intervals": "Certificate lower bounds use MPFR_RNDD and upper bounds use MPFR_RNDU at every named real enclosure operation. Endpoint order is checked after each operation.",
+      "environment": "Freeze MPFR/GMP versions and exact library hashes, interpreter/compiler and flags, CPU/OS identity, locale=C, rounding mode, denormal policy, thread count=1, and source/dependency receipts."
+    },
+    "fixed_words": {
+      "positive_zero": "00000000",
+      "negative_zero": "80000000",
+      "one": "3f800000",
+      "four": "40800000",
+      "pi": "40490fdb",
+      "four_times_pi": "41490fdb",
+      "denominator_cutoff": "322bcc77"
+    },
+    "per_operation_trace": [
+      "operation index and semantic key (site,a,b,stage,row,column)",
+      "opcode",
+      "ordered input words",
+      "MPFR precision",
+      "RNDD/RNDU endpoints and ternary flags",
+      "mpfr_can_round result and tie-even decision",
+      "rounded output word",
+      "candidate output word when conformance is evaluated"
+    ],
+    "bitwise_conformance_boundary": "The candidate and independent reference must agree bitwise at every named non-atan operation and trace field. The atan word must match the uniquely certified MPFR word; a mismatch is conformance failure, not an allowed ULP punch. Signed-zero policy is field-specific and explicit."
+  },
+  "s0_contract": {
+    "control_id": "S0-SMOOTH-PERIODIC-RZ",
+    "scales_L": [
+      8,
+      16,
+      32
+    ],
+    "exact_inputs": "Future input manifests address every stored binary32 frame/link word, raw graph arrays, periodic integer coordinate, and a separately stored exact decoded-rational angle lift. No decimal parsing is authoritative.",
+    "generator": "For cell x-coordinate ix and both sublattice sites, theta_i=(1/16)*sin(2*pi*ix/L), R_i=Rz(theta_i), V_ij=R_i transpose(R_j). Generation uses independently receipted MPFR and rounds each stored entry once to binary32 nearest-ties-even.",
+    "triviality_witness": {
+      "separate_object": "This witness establishes only that the named finite Rz site field lies in the trivial finite control class. It is not the current-value enclosure and cannot be inferred from a small current.",
+      "payload": "List every site angle as an exact decoded rational interval, every directed edge principal difference and integer branch lift k_e=0, every periodic fundamental-loop and named 2-cell signed edge sum, and a complete site/edge/loop coverage table.",
+      "replay": "Verify every angle interval lies strictly inside [-1/16,1/16], every principal edge difference lies strictly inside (-1/8,1/8), k_e=0, reverse-edge antisymmetry, all named closed sums are exactly zero in the integer lift, and every site/edge/cell appears once. The explicit homotopy H_i(t)=Rz(t*theta_i), t in [0,1], remains inside the same branch bounds and ends at the constant identity field.",
+      "token_pair": [
+        "S0_TRIVIALITY_REPLAY_PASS",
+        "S0_TRIVIALITY_REPLAY_FAIL"
+      ]
+    },
+    "numerical_enclosure": {
+      "separate_object": "This certificate encloses the normative gauge-dressed current operation graph on the exact input words. It does not prove triviality and may fail even when the triviality witness passes.",
+      "schedule": "Freeze the SHA-256 of the complete site/raw-position/pair/operation schedule before execution. Replay must cover it exactly with no omitted or reordered operation.",
+      "propagation": "Decode exact binary32 inputs; propagate MPFR RNDD/RNDU through each named matrix, trace, numerator, denominator, branch, ratio, atan, prefix, and normalization operation. Record every interval and precision-escalation proof.",
+      "branch_proof": "For every pair, prove from directed bounds that abs(denominator) is wholly > cutoff 0x322bcc77 or wholly <= cutoff. An enclosure that straddles the strict boundary is certificate failure; it cannot choose a branch by point estimate.",
+      "frozen_width_rule": "Before any run, the final normalized interval width must be <= exact rational 1/1099511627776 (2^-40) at every scale. Begin at 256 MPFR bits and double through 4096 only for proof precision; the admissible final width is never changed. Failure to meet it is S0_INTERVAL_CERTIFICATE_INVALID.",
+      "zero_rule": "If the valid final interval contains exact zero, emit S0_INTERVAL_CONTAINS_ZERO. If it excludes zero, emit S0_INTERVAL_EXCLUDES_ZERO and the current null is invalid. Never widen, recenter, retry, or switch arithmetic after seeing exclusion.",
+      "replay": "A distinct replay source reconstructs the schedule from the input manifest, verifies every outward endpoint and branch proof, checks the frozen width rule, and recomputes the token without importing candidate/reference/certificate-generation code."
+    },
+    "absent_now": "No S0 triviality or interval certificate bytes, replay outputs, or tokens are created by v2.3 design."
+  },
+  "k0_star_contract": {
+    "control_id": "K0-STAR-NONCONSTANT",
+    "scope": "Exact finite PL complexes and integer chain complexes at subdivision levels 0,1,2 only. No continuum homotopy group, smooth field, particle, charge, or nature claim follows.",
+    "finite_input": "Source and target are explicitly ordered oriented boundaries of the 4-simplex on vertices 0..4. The vertex map is [0,1,2,3,0]. Every nonempty simplex and orientation coefficient is named and addressed.",
+    "contiguity_witness": {
+      "constant_map": "c(v)=0 for every source vertex.",
+      "condition": "For every named source simplex sigma, canonical set f(sigma) union {0} must be one explicitly named target simplex. Emit sigma, f(sigma), the union, target-simplex index, and membership proof; require complete source-simplex coverage.",
+      "consequence": "The finite simplicial maps f and c are contiguous, hence their finite PL realizations are homotopic. This statement is confined to the addressed finite complexes."
+    },
+    "integer_chain_witness": {
+      "bases": "For every dimension k, list every oriented source and target k-simplex in canonical basis order.",
+      "matrices": "Emit exact integer boundary matrices B_source[k] and B_target[k], induced chain matrices F[k] and C[k], and homotopy matrices H[k]:C_k(source)->C_{k+1}(target), with dimensions and basis hashes.",
+      "boundary_checks": "Verify B[k-1]*B[k]=0 for source and target and B_target[k]*F[k]=F[k-1]*B_source[k] (likewise C) in every entry.",
+      "homotopy_identity": "For every k and every matrix entry, verify F[k]-C[k]=B_target[k+1]*H[k]+H[k-1]*B_source[k], taking missing endpoint matrices as exact zero.",
+      "coverage": "No unnamed simplex, implicit sparse zero, basis permutation, omitted dimension, or floating value is allowed."
+    },
+    "independence": "Contiguity/chain witness generation and replay are separately sourced from the successor estimator and signed-preimage certificate. Replay consumes only addressed finite input and integer matrices and imports neither candidate nor generator.",
+    "exact_replay_tokens": [
+      "K0_STAR_PL_AND_CHAIN_REPLAY_PASS",
+      "K0_STAR_PL_OR_CHAIN_REPLAY_FAIL"
+    ],
+    "absent_now": "No contiguity witness bytes, chain matrices, replay output, or token are created by v2.3 design."
+  },
+  "control_cohort": {
+    "input_manifest_count": 74,
+    "current_input_manifest_count": 59,
+    "successor_input_manifest_count": 15,
+    "detector_vector_manifest_count": 2,
+    "current_controls": [
+      {
+        "control_id": "C0-IDENTITY-TRACE",
+        "fixture_class": "identity-null",
+        "count": 1,
+        "mode": "bare-diagnostic",
+        "criterion": "Trace characterization; six nonzero negative pair contributions are expected, so the exact-zero scientific null must fail if conformance passes."
+      },
+      {
+        "control_id": "N0-BARE-IDENTITY",
+        "fixture_class": "identity-null",
+        "scales_L": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "count": 4,
+        "mode": "bare-diagnostic",
+        "criterion": "Exact binary32 signed zero is the null; historical algebra predicts a nonzero negative extensive floor."
+      },
+      {
+        "control_id": "N1-DRESSED-IDENTITY",
+        "fixture_class": "identity-null",
+        "scales_L": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "count": 4,
+        "mode": "gauge-dressed-normative",
+        "criterion": "Exact binary32 signed zero is the null."
+      },
+      {
+        "control_id": "N2-GLOBAL-G24",
+        "fixture_class": "global-rotation-null",
+        "scales_L": [
+          2
+        ],
+        "variants": 24,
+        "count": 24,
+        "mode": "gauge-dressed-normative",
+        "criterion": "Exact binary32 signed zero; all 24 determinant+1 signed-permutation matrices in canonical order."
+      },
+      {
+        "control_id": "N3-LOCAL-PURE-GAUGE-G24",
+        "fixture_class": "local-pure-gauge-null",
+        "scales_L": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "count": 4,
+        "mode": "gauge-dressed-normative",
+        "criterion": "Exact binary32 signed zero under explicit local action; pure gauge is a control, not a substitute for the normative dressed object."
+      },
+      {
+        "control_id": "S0-SMOOTH-PERIODIC-RZ",
+        "fixture_class": "smooth-trivial-null",
+        "scales_L": [
+          8,
+          16,
+          32
+        ],
+        "count": 3,
+        "mode": "gauge-dressed-normative",
+        "criterion": "Separate triviality replay PASS plus valid frozen-width outward interval; contains-zero and excludes-zero are both reachable honest tokens."
+      },
+      {
+        "control_id": "A0-L1-PARALLEL",
+        "fixture_class": "parallel-edge-adversary",
+        "scales_L": [
+          1
+        ],
+        "count": 1,
+        "mode": "gauge-dressed-normative",
+        "criterion": "Four parallel raw outgoing entries and six ordered a<b pairs per site; M07 must catch deduplication."
+      },
+      {
+        "control_id": "A1-OUTGOING-ORDER",
+        "fixture_class": "outgoing-order-adversary",
+        "variants": [
+          "original",
+          "reverse",
+          "rotate-left-one",
+          "destination-then-original-index-stable-sort"
+        ],
+        "count": 4,
+        "mode": "gauge-dressed-normative",
+        "criterion": "Every raw position and prefix remains observable; the implementation may not canonicalize."
+      },
+      {
+        "control_id": "CUT-POS-NEG",
+        "fixture_class": "cutoff-adversary",
+        "words": [
+          "322bcc76",
+          "322bcc77",
+          "322bcc78",
+          "b22bcc76",
+          "b22bcc77",
+          "b22bcc78"
+        ],
+        "expected_branch_bits": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "count": 6,
+        "mode": "bare-diagnostic",
+        "criterion": "Strict abs(denominator)>0x322bcc77."
+      },
+      {
+        "control_id": "BRANCH-ATAN-VS-ATAN2",
+        "fixture_class": "atan-branch-adversary",
+        "count": 1,
+        "mode": "bare-diagnostic",
+        "criterion": "A=-I,B=0 gives numerator=-4, denominator=-2; atan(n/d) is required and atan2 is forbidden."
+      },
+      {
+        "control_id": "SHAPE-REJECT",
+        "fixture_class": "malformed-preflight-only",
+        "variants": [
+          "src/dst length mismatch",
+          "gauge/src length mismatch",
+          "out-of-range node index",
+          "frame count mismatch",
+          "edge-count mismatch",
+          "nonfinite matrix word",
+          "broken reverse-link declaration"
+        ],
+        "count": 7,
+        "mode": "preflight-only",
+        "criterion": "Reject before candidate/reference/certificate process spawn with RIG_INVALID_PROVENANCE."
+      }
+    ],
+    "successor_controls": [
+      {
+        "control_id": "K0-CONSTANT",
+        "fixture_class": "known-degree-zero",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "count": 3,
+        "vertex_map": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "independent_degree": 0
+      },
+      {
+        "control_id": "K0-STAR-NONCONSTANT",
+        "fixture_class": "known-degree-zero",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "count": 3,
+        "vertex_map": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "independent_degree": 0,
+        "mandatory_extra": "Finite PL contiguity plus integer chain-homotopy replay at every level."
+      },
+      {
+        "control_id": "K1-IDENTITY",
+        "fixture_class": "known-degree-plus-one",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "count": 3,
+        "vertex_map": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "independent_degree": 1,
+        "role": "planted positive"
+      },
+      {
+        "control_id": "K-1-SWAP01",
+        "fixture_class": "known-degree-minus-one",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "count": 3,
+        "vertex_map": [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        "independent_degree": -1
+      },
+      {
+        "control_id": "KADD-TWO-IDENTITIES",
+        "fixture_class": "known-degree-additivity",
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "count": 3,
+        "vertex_map": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "independent_degree": 2,
+        "scope": "Disjoint finite oriented source-chain union only; no connected-sum or physical-superposition claim."
+      }
+    ]
+  },
+  "future_detector_vector_materialization": [
+    {
+      "vector_id": "DV-CURRENT-CONTRIBUTION-PREFIX",
+      "manifest_phase": "detector-vector-manifest",
+      "construction": "A separately authored literal builder consumes one addressed tiny dressed input and a canonical explicit operation table, then writes real planted contribution records, exact binary32 prefix records, and one final total. It does not call candidate Rust, reference, certificate, mutation, or orchestrator code.",
+      "required_bytes": [
+        "source input manifest",
+        "literal construction specification",
+        "planted trace",
+        "planted result",
+        "independent expected replay",
+        "source/dependency graph"
+      ],
+      "mutations": {
+        "M06": "Delete the first real planted contribution record while retaining the planted final total; C_LOCAL_COMPLETENESS must fail first.",
+        "M12": "Reverse the real planted trace/prefix record order while retaining the planted final total; C_PREFIX_TRACE must fail first."
+      },
+      "labels": [
+        "non-scientific",
+        "non-runtime-derived",
+        "machinery-only"
+      ]
+    },
+    {
+      "vector_id": "DV-DEGREE-SIGNED-PREIMAGE",
+      "manifest_phase": "detector-vector-manifest",
+      "construction": "A separately authored literal builder consumes the fixed K1 finite complex/map and emits the canonical signed-preimage trace and exact integer +1 planted result without calling candidate estimator/certificate/orchestrator code.",
+      "required_bytes": [
+        "source input manifest",
+        "literal construction specification",
+        "planted trace",
+        "planted result",
+        "independent expected replay",
+        "source/dependency graph"
+      ],
+      "mutations": {
+        "M10": "Increment the real planted result to +2 while retaining the real trace and candidate output; D_CERTIFICATE_REPLAY must fail first."
+      },
+      "labels": [
+        "non-scientific",
+        "non-runtime-derived",
+        "machinery-only"
+      ]
+    }
+  ],
+  "scale_and_control_gate": {
+    "before_science": [
+      "all input manifests and content addresses validate",
+      "both planted detector vectors pass unmutated",
+      "all M01-M12 return exact first-false predicates/tokens",
+      "complete frozen scale list passes without omission",
+      "K1-IDENTITY planted positive passes independent replay",
+      "S0 strongest current null returns its honest frozen token",
+      "K0-STAR strongest successor null returns its honest replay token"
+    ],
+    "both_way": "A positive control failure or strongest-null failure yields TOPOLOGY_MACHINERY_INVALID or the corresponding scientific INVALID token; there is no pass-only path.",
+    "selection_budget": "No arm, scale, threshold, precision ceiling, width limit, ordering, or token may be tuned on execution outputs. Precision escalation follows the same frozen schedule for candidate-favorable and null-favorable cases."
+  },
+  "explicit_absent_evidence": [
+    "No v2.3 input manifest bytes",
+    "No v2.3 detector-vector manifest or planted vector bytes",
+    "No v2.3 orchestrator implementation or binary",
+    "No independent MPFR reference implementation or trace",
+    "No S0 triviality witness, interval certificate, or replay",
+    "No K0-star contiguity/chain witness or replay",
+    "No executable detector result or M01-M12 execution",
+    "No scale certificate",
+    "No built-rig review",
+    "No execution authority",
+    "No machinery token",
+    "No scientific token",
+    "No adjudicated evidence"
+  ],
+  "scope_firewall": [
+    "Gauge-dressed current conformance does not prove continuum topology or physical charge.",
+    "A stable/growing charge-like scalar is not a proton or Skyrmion by identity alone.",
+    "A phase vortex is not a physical electron; the parent scalar-electron caveat remains open.",
+    "Finite PL degree/triviality witnesses do not establish Lorentz/Dirac structure, fermionic statistics, spin, gauge representation, locality, unitarity, dimensions, renormalization, or nature-instantiation.",
+    "No co-location establishes bound-state spectroscopy; no atomic, nuclear, force-sector, nucleogenesis, vacuum-creation, or Standard Model claim is licensed."
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": "phy-topology-instrument-orchestrator-contract-v2.3",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "implemented": false,
+  "execution_authorized": false,
+  "authority_statement": "This contract describes a future default-deny orchestrator. It is not an invocation, capability, build, machinery result, or scientific execution authority.",
+  "phase_law": {
+    "design_candidate": "The six v2.3 design artifacts may be statically reviewed at packet stage building without promotion.",
+    "built_candidate": "A later builder must materialize complete locked source/orchestrator/config/toolchain/seed closure, content-addressed input manifests, and non-scientific planted detector-vector manifests. No runtime result is required or allowed for built review.",
+    "built_rig_review": "A fresh distinct built-rig referee may inspect only the exact built bytes and may return FATAL, PASS-WITH-PUNCHES, or PASS. Only an exact PASS can be referenced by a later invocation.",
+    "execution_authority": "After built-rig PASS, a separate explicitly authorized actor must create a signed/frozen invocation bound to the exact PASS and candidate. Neither design review nor built-rig PASS alone authorizes launch.",
+    "machinery_validation": "The authorized orchestrator runs provenance/address/schema checks, planted vectors, M01-M12, scale certification, planted positive, and strongest null before science.",
+    "scientific_execution": "Only TOPOLOGY_MACHINERY_VALID may unlock the separately preregistered scientific estimator phase. Scientific results remain subject to distinct adjudication.",
+    "adjudicated_evidence": "Only a fresh distinct adjudicator may classify committed result bytes. Design, build, review, launch permission, and machinery PASS are not scientific evidence."
+  },
+  "sole_launch_surface": {
+    "future_entrypoint": "topology_orchestrator_v2_3",
+    "exact_cli_shape": [
+      "topology_orchestrator_v2_3",
+      "--invocation",
+      "<signed-frozen-invocation.json>",
+      "--capability-fd",
+      "<already-open-read-once-fd>"
+    ],
+    "capability_rule": "Read exactly one canonical capability document from the supplied already-open file descriptor, close it before any RNG/cursor/output/scientific state, and require its digest/signature/event binding to match the invocation. Environment variables, default files, interactive confirmation, network fetches, reusable bearer strings, and alternate file descriptors are forbidden.",
+    "no_hidden_launch_path": [
+      "No public library function may bypass invocation and capability validation.",
+      "No estimator/reference/certificate/mutation module may contain a standalone science-launch main.",
+      "No import side effect, test, build script, environment switch, debug flag, notebook, or alternate binary may invoke a detector or estimator.",
+      "The orchestrator owns the only process-spawn capability and passes children addressed read-only inputs plus one exclusive staging directory.",
+      "Any unknown option, extra positional argument, undeclared environment dependency, or unmatched source digest exits before output creation."
+    ]
+  },
+  "frozen_invocation_required_fields": [
+    "schema_version=phy-topology-instrument-invocation-v2.3",
+    "packet=PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+    "execution_authorized=true",
+    "candidate_commit and candidate_tree",
+    "clean Foundation identity receipt",
+    "exact v2.3 design receipt cohort",
+    "fresh built-rig PASS event and report receipt",
+    "distinct execution-authority event and signer identity",
+    "source-closure manifest and dependency graph",
+    "orchestrator source/binary addresses",
+    "configuration and every threshold/word",
+    "toolchain/library/environment receipts",
+    "input-manifest receipt list",
+    "detector-vector receipt list",
+    "exact ordered M01-M12 materialization receipt list",
+    "deterministic seed per component or explicit no-randomness token",
+    "scale list and scale-width/quantum rules",
+    "planted positive and strongest null IDs",
+    "mandatory predicate order",
+    "exact both-way tokens",
+    "exclusive result root and invocation-derived final directory",
+    "exact argv and zero undeclared environment inputs"
+  ],
+  "state_machine": {
+    "initial_state": "LOCKED",
+    "terminal_states": [
+      "SEALED_MACHINERY_RESULT",
+      "SEALED_MACHINERY_INVALID",
+      "SEALED_SCIENTIFIC_RESULT",
+      "ABORTED_NO_RESULT"
+    ],
+    "states": [
+      {
+        "state": "LOCKED",
+        "allowed_action": "Parse invocation/capability into memory, consume the capability once, and evaluate only P_INVOCATION_AUTHORITY. Write nothing.",
+        "success_transition": "AUTHORITY_BOUND",
+        "failure_transition": "ABORTED_NO_RESULT"
+      },
+      {
+        "state": "AUTHORITY_BOUND",
+        "allowed_action": "With no output directory and no child process, evaluate P_NO_OVERWRITE through P_REVERSE_LINK_CONVENTION exactly in mandatory order. This verifies the absent final path, schema phases, all addresses, complete source/dependency/config/toolchain/seed closure, policy, cohort, graph shapes, finite words, and reverse links.",
+        "success_transition": "STATIC_VALIDATED",
+        "failure_transition": "ABORTED_NO_RESULT"
+      },
+      {
+        "state": "STATIC_VALIDATED",
+        "allowed_action": "Recheck the final path is still absent, then atomically create one exclusive same-filesystem temporary directory with mode 0700, write a STARTED provenance record containing the completed ordered predicate trace, and fsync it. A no-replace final rename still guards the race after this check.",
+        "success_transition": "STAGING_RESERVED",
+        "failure_transition": "ABORTED_NO_RESULT"
+      },
+      {
+        "state": "STAGING_RESERVED",
+        "allowed_action": "Verify the fresh-read STARTED record and begin only the non-scientific detector baseline; no scientific estimator is eligible.",
+        "success_transition": "DETECTOR_BASELINE",
+        "failure_transition": "SEALED_MACHINERY_INVALID"
+      },
+      {
+        "state": "DETECTOR_BASELINE",
+        "allowed_action": "Replay the unmutated non-scientific planted vectors through C_RAW_MULTIPLICITY through D_CERTIFICATE_REPLAY in exact order; scientific_token remains NOT_RUN.",
+        "success_transition": "MUTATION_COHORT",
+        "failure_transition": "SEALED_MACHINERY_INVALID"
+      },
+      {
+        "state": "MUTATION_COHORT",
+        "allowed_action": "Apply exactly M01-M12 once each to isolated copies, require exact first-false predicate and token, destroy each isolated copy before the next, and never retry or tune.",
+        "success_transition": "SCALE_AND_NULL_CERTIFICATION",
+        "failure_transition": "SEALED_MACHINERY_INVALID"
+      },
+      {
+        "state": "SCALE_AND_NULL_CERTIFICATION",
+        "allowed_action": "Run the frozen scale-certified instrument, independent rounding reference, S0 two-part replay, K0-star two-part replay, planted K1 positive, and strongest S0/K0-star nulls in mandatory order. Emit machinery-only results; scientific_token remains NOT_RUN.",
+        "success_transition": "MACHINERY_VALID",
+        "failure_transition": "SEALED_MACHINERY_INVALID"
+      },
+      {
+        "state": "MACHINERY_VALID",
+        "allowed_action": "Write and fsync TOPOLOGY_MACHINERY_VALID plus the complete addressed machinery result manifest; verify all committed bytes from a fresh read.",
+        "success_transition": "SCIENCE_DISPATCH",
+        "failure_transition": "SEALED_MACHINERY_INVALID"
+      },
+      {
+        "state": "SCIENCE_DISPATCH",
+        "allowed_action": "Read the frozen invocation's explicit run_kind. A machinery-only invocation seals the machinery result with scientific_token NOT_RUN. A separately preregistered scientific invocation enters SCIENCE_RUNNING. Any absent, unknown, or inconsistent run_kind is machinery invalid.",
+        "branch_transitions": {
+          "run_kind=machinery-only": "SEALED_MACHINERY_RESULT",
+          "run_kind=scientific": "SCIENCE_RUNNING",
+          "otherwise": "SEALED_MACHINERY_INVALID"
+        }
+      },
+      {
+        "state": "SCIENCE_RUNNING",
+        "allowed_action": "Run only the frozen estimator/control cohort once; apply exact both-way rules without calibration, retry, selection, relabeling, or output overwrite.",
+        "success_transition": "RESULT_STAGED",
+        "failure_transition": "SEALED_MACHINERY_INVALID"
+      },
+      {
+        "state": "RESULT_STAGED",
+        "allowed_action": "Write complete post-authorization result manifest, exact outcome token, command/runtime/seeds/receipts, fsync files and directory, recompute every address, and close all writers.",
+        "success_transition": "SEALED_SCIENTIFIC_RESULT",
+        "failure_transition": "SEALED_MACHINERY_INVALID"
+      },
+      {
+        "state": "SEALED_MACHINERY_RESULT",
+        "allowed_action": "Require TOPOLOGY_MACHINERY_VALID and scientific_token NOT_RUN, fsync and fresh-read the complete machinery-only result, atomically rename once to the absent invocation-derived final path, and stop. No scientific inference.",
+        "success_transition": null,
+        "failure_transition": "ABORTED_NO_RESULT"
+      },
+      {
+        "state": "SEALED_MACHINERY_INVALID",
+        "allowed_action": "Write the first-false record and TOPOLOGY_MACHINERY_INVALID inside staging, fsync, atomically rename once to the invocation-derived final path, and stop. No science token other than NOT_RUN.",
+        "success_transition": null,
+        "failure_transition": "ABORTED_NO_RESULT"
+      },
+      {
+        "state": "SEALED_SCIENTIFIC_RESULT",
+        "allowed_action": "Atomically rename the fully fsynced staging directory once to the absent invocation-derived final path and return its digest. No later mutation.",
+        "success_transition": null,
+        "failure_transition": "ABORTED_NO_RESULT"
+      },
+      {
+        "state": "ABORTED_NO_RESULT",
+        "allowed_action": "Before staging: emit only a fixed stderr token and nonzero exit. After staging: leave no final directory; preserve an explicitly incomplete temp directory only if crash recovery law requires forensic bytes. Never resume it as a result.",
+        "success_transition": null,
+        "failure_transition": null
+      }
+    ]
+  },
+  "mandatory_predicate_order": [
+    "P_INVOCATION_AUTHORITY",
+    "P_NO_OVERWRITE",
+    "P_SCHEMA_PHASE",
+    "P_CONTENT_ADDRESS",
+    "P_SOURCE_CLOSURE",
+    "P_TOOLCHAIN_CONFIG_SEEDS",
+    "P_POLICY_BINDING",
+    "P_DEFAULT_NEGATIVE_COHORT",
+    "P_GRAPH_SHAPE",
+    "P_FINITE_BINARY32_WORDS",
+    "P_REVERSE_LINK_CONVENTION",
+    "C_RAW_MULTIPLICITY",
+    "C_BRANCH_SEMANTICS",
+    "C_LOCAL_COMPLETENESS",
+    "C_PREFIX_TRACE",
+    "S_DEGREE_SIGN",
+    "D_CERTIFICATE_REPLAY",
+    "S_PURE_GAUGE_NULL",
+    "S0_TRIVIALITY_REPLAY",
+    "S0_INTERVAL_REPLAY",
+    "K0_STAR_CONTIGUITY_REPLAY",
+    "K0_STAR_CHAIN_REPLAY",
+    "P_SCALE_CERTIFICATE",
+    "P_PLANTED_POSITIVE",
+    "P_STRONGEST_NULL"
+  ],
+  "mandatory_machinery_order": [
+    "unmutated detector-vector baseline",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "scale certificate",
+    "K1-IDENTITY planted positive",
+    "S0-SMOOTH-PERIODIC-RZ strongest current null",
+    "K0-STAR-NONCONSTANT strongest successor null"
+  ],
+  "atomic_output_contract": {
+    "final_path": "results/<lowercase invocation SHA-256>",
+    "precondition": "final path and any alias are absent",
+    "temporary_path": "same parent filesystem, exclusive random name not derived from a scientific token",
+    "overwrite": "forbidden even for identical bytes",
+    "commit": "fsync every file, fsync temporary directory, fresh-read and rehash complete manifest, close writers, atomic no-replace rename, fsync parent directory",
+    "crash": "A temporary directory is never a result and cannot be resumed; cleanup or forensic preservation is a separately logged non-scientific action.",
+    "network": "forbidden during launch and execution"
+  },
+  "source_dependency_closure": {
+    "required": [
+      "Git commit/tree/blob for every source",
+      "worktree-clean and file-byte hashes",
+      "transitive language imports and dynamic libraries",
+      "compiler/interpreter/MPFR versions and build flags",
+      "orchestrator, candidate, reference, certificate, vector generator, detector, and serialization sources",
+      "schema/catalog/negative/orchestrator/prereg receipts",
+      "configuration, exact constants, cutoff and PI words",
+      "seed/no-randomness declarations",
+      "locale, timezone, thread count, floating environment and CPU feature policy"
+    ],
+    "forbidden": [
+      "network resolution",
+      "PATH-selected unreceipted tool",
+      "host math.atan as authority",
+      "candidate import by the independent reference",
+      "candidate or generator import by independent certificate replay",
+      "undeclared plugin or environment option"
+    ]
+  },
+  "exact_tokens": {
+    "authority_failure": "RIG_INVALID_PROVENANCE",
+    "machinery_both_way": [
+      "TOPOLOGY_MACHINERY_VALID",
+      "TOPOLOGY_MACHINERY_INVALID"
+    ],
+    "current_science_both_way": [
+      "CURRENT_METER_NULL_VALID",
+      "CURRENT_METER_NULL_INVALID"
+    ],
+    "successor_science_both_way": [
+      "TOPOLOGY_INSTRUMENT_VALID",
+      "TOPOLOGY_INSTRUMENT_INVALID"
+    ],
+    "s0_replay_both_way": [
+      "S0_INTERVAL_CONTAINS_ZERO",
+      "S0_INTERVAL_EXCLUDES_ZERO"
+    ],
+    "k0_star_replay_both_way": [
+      "K0_STAR_PL_AND_CHAIN_REPLAY_PASS",
+      "K0_STAR_PL_OR_CHAIN_REPLAY_FAIL"
+    ],
+    "not_run": "NOT_RUN"
+  },
+  "fail_closed_rules": [
+    "The first false mandatory predicate fixes the failure record; later predicates and science do not run.",
+    "Missing bytes, missing receipts, ambiguity, parse disagreement, dependency drift, dirty state, stale ancestry, token mismatch, detector mismatch, scale omission, or nonfinite input is failure, never a punch.",
+    "No threshold may widen after observing an output; no result may be retried, overwritten, averaged, selected, or relabeled.",
+    "S0 zero exclusion is honestly S0_INTERVAL_EXCLUDES_ZERO; the interval may not be widened to save the null.",
+    "A failed strongest null yields the corresponding INVALID token even if the planted positive passes.",
+    "A machinery PASS proves only that the named finite instrument and controls behaved under the frozen invocation; it is not a continuum or particle result."
+  ],
+  "current_boundary": {
+    "packet_stage": "building",
+    "execution_authorized": false,
+    "permitted_effect_of_this_amendment": "new design candidate and fresh design audit only",
+    "requires_separate_authorization": [
+      "lifecycle route repair or transition",
+      "builder cycle",
+      "built-rig review",
+      "detector-vector materialization",
+      "instrument or mutation execution",
+      "scientific execution",
+      "downstream physics"
+    ]
+  }
+}

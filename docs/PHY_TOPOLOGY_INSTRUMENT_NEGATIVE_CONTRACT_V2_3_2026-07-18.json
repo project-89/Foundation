@@ -1,0 +1,504 @@
+{
+  "schema_version": "phy-topology-instrument-negative-contract-v2.3",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "execution_authorized": false,
+  "default_mode": "mandatory-before-any-scientific-estimator",
+  "evidence_boundary": "This file specifies future executable detectors. It contains no detector-vector bytes, no mutation bytes, no predicate results, no runtime outputs, and no scientific evidence.",
+  "supersedes_for_future_candidates_only": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2_2026-07-18.json",
+  "immutable_history": {
+    "v1_design_fatal_event": "20260718T021512Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-e1ddb20ae12f",
+    "v1_failure": "The combined current/successor token made successor validity unreachable and the schema could not address required oriented objects.",
+    "v2_1_design_fatal_event": "20260718T034757Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-83f9a4038e68",
+    "v2_1_failure": "The smooth interval certificate could be deleted while remaining schema-valid; M07 targeted no normative catalog control; the advertised 8/8 suite was actually 7/8.",
+    "v2_2_built_fatal_event": "20260718T124600Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-67dc674eb4a6",
+    "v2_2_built_fatal_commit": "acd9843cbb4ac15c5d431777d90514134e8d185a",
+    "v2_2_built_failure": "The review-before-output lifecycle deadlocked and the built candidate lacked a lawful orchestrator, the normative gauge-dressed path, the independent MPFR rounding reference, S0 and K0-star certificate machinery, and executable runtime-grounded M06/M10/M12 detectors.",
+    "m07_preserved_target": "A0-L1-PARALLEL",
+    "no_erasure": "The later v2.2 design PASS events and this design candidate do not erase any FATAL or failed route."
+  },
+  "phase_contract": {
+    "built_review_inputs": "Content-addressed input manifests plus non-scientific planted detector-vector manifests. Runtime result manifests are neither required nor permitted at built review.",
+    "detector_vectors": "Future builder-created, canonical, deterministic bytes produced from frozen literal construction specifications without invoking candidate Rust, estimator, reference, certificate, mutation, or scientific code.",
+    "mutation_execution": "Post-built-PASS machinery validation only, under separate execution authority. This design amendment authorizes neither vector materialization nor mutation execution.",
+    "science_gate": "No scientific estimator may start until every predicate below passes in exact order on the unmutated vectors and every M01-M12 mutation returns its exact expected first-false predicate and token."
+  },
+  "predicate_order": [
+    "P_INVOCATION_AUTHORITY",
+    "P_NO_OVERWRITE",
+    "P_SCHEMA_PHASE",
+    "P_CONTENT_ADDRESS",
+    "P_SOURCE_CLOSURE",
+    "P_TOOLCHAIN_CONFIG_SEEDS",
+    "P_POLICY_BINDING",
+    "P_DEFAULT_NEGATIVE_COHORT",
+    "P_GRAPH_SHAPE",
+    "P_FINITE_BINARY32_WORDS",
+    "P_REVERSE_LINK_CONVENTION",
+    "C_RAW_MULTIPLICITY",
+    "C_BRANCH_SEMANTICS",
+    "C_LOCAL_COMPLETENESS",
+    "C_PREFIX_TRACE",
+    "S_DEGREE_SIGN",
+    "D_CERTIFICATE_REPLAY",
+    "S_PURE_GAUGE_NULL",
+    "S0_TRIVIALITY_REPLAY",
+    "S0_INTERVAL_REPLAY",
+    "K0_STAR_CONTIGUITY_REPLAY",
+    "K0_STAR_CHAIN_REPLAY",
+    "P_SCALE_CERTIFICATE",
+    "P_PLANTED_POSITIVE",
+    "P_STRONGEST_NULL"
+  ],
+  "predicate_semantics": {
+    "P_INVOCATION_AUTHORITY": {
+      "inputs": [
+        "signed invocation manifest",
+        "fresh built-rig PASS event",
+        "distinct execution-authority event",
+        "current Foundation HEAD and clean-state receipt"
+      ],
+      "algorithm": "Verify signatures/receipts, exact candidate ancestry, packet identity, role separation, execution_authorized=true only in the separately approved invocation, and exact hash equality. Any missing, stale, mismatched, or non-ancestral item fails closed.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_NO_OVERWRITE": {
+      "inputs": [
+        "result root",
+        "invocation digest"
+      ],
+      "algorithm": "Derive results/<invocation-sha256>; require final path absent; create one same-filesystem exclusive temporary directory; refuse symlinks, pre-existing outputs, reuse, or partial final state.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_SCHEMA_PHASE": {
+      "inputs": [
+        "all v2.3 manifests"
+      ],
+      "algorithm": "Validate against Draft 2020-12; reject input/detector manifests carrying runtime result fields and reject result manifests lacking both authority receipts.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_CONTENT_ADDRESS": {
+      "inputs": [
+        "every manifest path/hash/byte tuple",
+        "canonical manifest preimages"
+      ],
+      "algorithm": "Resolve traversal- and symlink-free relative paths, require uniqueness, recompute bytes and lowercase SHA-256, recompute manifest_id after removing manifest_id, and compare bit-for-bit.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_SOURCE_CLOSURE": {
+      "inputs": [
+        "source-closure manifest",
+        "Git objects",
+        "dependency graph",
+        "entrypoint hashes"
+      ],
+      "algorithm": "Require every reachable source/config/toolchain dependency and exact Git blob to be enumerated; reject dynamic path loading, undeclared imports, dirty bytes, or source outside the closure.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_TOOLCHAIN_CONFIG_SEEDS": {
+      "inputs": [
+        "toolchain lock",
+        "configuration",
+        "seed manifest"
+      ],
+      "algorithm": "Require exact addressed bytes, explicit deterministic seed or explicit no-randomness declaration for every component, locale/rounding/thread settings, and no environment-derived defaults.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_POLICY_BINDING": {
+      "inputs": [
+        "v2.3 schema",
+        "catalog",
+        "negative contract",
+        "orchestrator contract",
+        "invocation"
+      ],
+      "algorithm": "Require exact receipt/hash bindings and frozen thresholds, words, operation graph, predicate order, tokens, scales, and phase law; no tolerance or token substitution.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_DEFAULT_NEGATIVE_COHORT": {
+      "inputs": [
+        "invocation mutation list"
+      ],
+      "algorithm": "Require exactly M01 through M12 once each and in order; no skip, alias, retry, or user-selectable subset.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_GRAPH_SHAPE": {
+      "inputs": [
+        "current input manifest",
+        "src",
+        "dst",
+        "row_ptr",
+        "frames",
+        "gauge links"
+      ],
+      "algorithm": "Check n_nodes/edge counts, row_ptr monotonicity and endpoints, src ownership of every raw row position, index range, exactly nine words per matrix, and gauge-link count equal to raw edge count for the normative dressed path.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_FINITE_BINARY32_WORDS": {
+      "inputs": [
+        "all current-track words"
+      ],
+      "algorithm": "Decode exact eight-hex-digit IEEE-754 binary32 words and reject NaN or infinity; signed zero is retained as a word, not normalized silently.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "P_REVERSE_LINK_CONVENTION": {
+      "inputs": [
+        "directed raw edge pairs",
+        "gauge-link words"
+      ],
+      "algorithm": "For every declared reverse pair require V_reverse to equal the exact row-major transpose-word permutation of V_forward and require the frozen edge-pair bijection.",
+      "false_token": "RIG_INVALID_PROVENANCE"
+    },
+    "C_RAW_MULTIPLICITY": {
+      "inputs": [
+        "A0-L1-PARALLEL input manifest",
+        "decoded raw rows",
+        "planted or runtime operation trace"
+      ],
+      "algorithm": "Enumerate stored outgoing positions without destination deduplication; require four raw entries and six a<b pairs at each L=1 site while the bare diagnostic uses its separately declared deduplicated degree-one control.",
+      "false_token": "NEGATIVE_CAUGHT:M07"
+    },
+    "C_BRANCH_SEMANTICS": {
+      "inputs": [
+        "CUT-POS-NEG and BRANCH-ATAN-VS-ATAN2 input words",
+        "operation trace"
+      ],
+      "algorithm": "Replay abs(denominator)>0x322bcc77 and atan(numerator/denominator), never atan2; require branch bit and rounded word at each case.",
+      "false_token": "NEGATIVE_CAUGHT:M08"
+    },
+    "C_LOCAL_COMPLETENESS": {
+      "inputs": [
+        "DV-CURRENT-CONTRIBUTION-PREFIX manifest",
+        "source input raw row schedule",
+        "planted_trace",
+        "planted_result"
+      ],
+      "algorithm": "Derive the exact lexicographic key set (site,a,b) from raw outdegree with the source skip when raw outdegree<3. Require exactly one real planted contribution record per key, no extras/duplicates, and require the retained final total to be reachable only through the complete record set. The first absent key is the first false.",
+      "false_token": "NEGATIVE_CAUGHT:M06"
+    },
+    "C_PREFIX_TRACE": {
+      "inputs": [
+        "DV-CURRENT-CONTRIBUTION-PREFIX manifest",
+        "ordered planted_trace",
+        "planted_result"
+      ],
+      "algorithm": "Require records in exact site/a/b order; replay binary32 prefix[k+1]=RN32(prefix[k]+contribution[k]) after each real planted contribution; require every stored prefix word and final total. A reversal with the retained final total fails at the first out-of-order key or prefix.",
+      "false_token": "NEGATIVE_CAUGHT:M12"
+    },
+    "S_DEGREE_SIGN": {
+      "inputs": [
+        "oriented complexes",
+        "orientation chains",
+        "signed-preimage trace"
+      ],
+      "algorithm": "Replay ordered vertex maps and permutation parity over exact integer coefficients; a source orientation swap with expected degree unchanged must reverse the affected sign and be rejected.",
+      "false_token": "NEGATIVE_CAUGHT:M03"
+    },
+    "D_CERTIFICATE_REPLAY": {
+      "inputs": [
+        "DV-DEGREE-SIGNED-PREIMAGE manifest",
+        "independent_expected_replay",
+        "planted_trace",
+        "planted_result"
+      ],
+      "algorithm": "Independently recompute every signed preimage from the source/target/map bytes, require exact trace equality, sum exact integers, and require the planted_result integer to equal the sum. Incrementing the result while retaining trace/candidate output fails here.",
+      "false_token": "NEGATIVE_CAUGHT:M10"
+    },
+    "S_PURE_GAUGE_NULL": {
+      "inputs": [
+        "N3 gauge-dressed inputs",
+        "operation trace"
+      ],
+      "algorithm": "Require links from the declared convention V_ij=R_i R_j^T and replay G_ij=R_i^T V_ij R_j; reject the reversed construction and any bare-path substitution.",
+      "false_token": "NEGATIVE_CAUGHT:M04"
+    },
+    "S0_TRIVIALITY_REPLAY": {
+      "inputs": [
+        "S0 exact input words",
+        "finite PL/integer lift witness",
+        "frozen schedule"
+      ],
+      "algorithm": "Replay the distinct finite triviality witness before reading any interval result; this establishes only the named finite control's null class.",
+      "false_token": "TOPOLOGY_MACHINERY_INVALID"
+    },
+    "S0_INTERVAL_REPLAY": {
+      "inputs": [
+        "S0 exact input words",
+        "MPFR environment receipt",
+        "outward interval trace",
+        "frozen width rule"
+      ],
+      "algorithm": "Replay every RNDD/RNDU enclosure in the frozen order, branch proof, normalization, width rule, and zero containment without widening.",
+      "false_token": "TOPOLOGY_MACHINERY_INVALID"
+    },
+    "K0_STAR_CONTIGUITY_REPLAY": {
+      "inputs": [
+        "K0-star complexes/map",
+        "contiguity witness"
+      ],
+      "algorithm": "For every named source simplex require f(simplex) union {0} to be a named target simplex and require full simplex coverage.",
+      "false_token": "TOPOLOGY_MACHINERY_INVALID"
+    },
+    "K0_STAR_CHAIN_REPLAY": {
+      "inputs": [
+        "ordered simplex bases",
+        "integer boundary matrices",
+        "map/constant chain matrices",
+        "chain-homotopy matrices"
+      ],
+      "algorithm": "Over exact integers verify every boundary matrix, chain-map identity, and F_k-C_k=B_{k+1}H_k+H_{k-1}B_k in every declared dimension and every matrix entry.",
+      "false_token": "TOPOLOGY_MACHINERY_INVALID"
+    },
+    "P_SCALE_CERTIFICATE": {
+      "inputs": [
+        "frozen scale list",
+        "scale result manifests"
+      ],
+      "algorithm": "Require the complete preregistered scale cohort, no skipped hard scale, exact instrument quantum/width rules, and identical policy at each scale.",
+      "false_token": "TOPOLOGY_MACHINERY_INVALID"
+    },
+    "P_PLANTED_POSITIVE": {
+      "inputs": [
+        "K1-IDENTITY independently certified positive",
+        "machinery result"
+      ],
+      "algorithm": "Require exact degree +1 and complete independent trace replay before any scientific token.",
+      "false_token": "TOPOLOGY_MACHINERY_INVALID"
+    },
+    "P_STRONGEST_NULL": {
+      "inputs": [
+        "S0 strongest smooth current null",
+        "K0-STAR strongest nonconstant finite-PL successor null"
+      ],
+      "algorithm": "Require both distinct null certificates and honest both-way outcomes; a failed null makes the corresponding instrument INVALID and may not be relabeled as machinery PASS.",
+      "false_token": "TOPOLOGY_MACHINERY_INVALID"
+    }
+  },
+  "planted_detector_vectors": [
+    {
+      "vector_id": "DV-CURRENT-CONTRIBUTION-PREFIX",
+      "future_builder_materialization": "Using a separately addressed literal construction specification and a tiny fixed current input, a non-candidate vector generator emits canonical real contribution records, their exact binary32 prefixes, and a retained final total. The generator may not import or call candidate Rust/current reference/orchestrator code. The vector is labeled non-scientific and non-runtime-derived.",
+      "detectors": [
+        "C_LOCAL_COMPLETENESS",
+        "C_PREFIX_TRACE"
+      ],
+      "mutations": [
+        "M06",
+        "M12"
+      ],
+      "required_independence": "Construction source, expected replay source, planted bytes, and dependency graph are separately content-addressed; referee inspects that neither source imports candidate implementations."
+    },
+    {
+      "vector_id": "DV-DEGREE-SIGNED-PREIMAGE",
+      "future_builder_materialization": "Using the fixed K1 identity finite complex/map and a separately addressed literal signed-preimage construction, a non-candidate vector generator emits a canonical exact trace and integer +1 result. It is labeled non-scientific and non-runtime-derived.",
+      "detectors": [
+        "D_CERTIFICATE_REPLAY"
+      ],
+      "mutations": [
+        "M10"
+      ],
+      "required_independence": "The expected replay source consumes only frozen input bytes and may not import the successor estimator, certificate candidate, vector generator, or orchestrator."
+    }
+  ],
+  "mutations": [
+    {
+      "id": "M01",
+      "target_role": "rust-topology-source",
+      "operation": {
+        "kind": "flip-byte",
+        "offset_policy": "first non-whitespace byte after skyrmion_charge_bare declaration",
+        "xor_hex": "01"
+      },
+      "detector_inputs": [
+        "source-closure manifest",
+        "Git blob",
+        "worktree bytes"
+      ],
+      "expected_first_false": "P_SOURCE_CLOSURE",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M02",
+      "target_role": "rust-frame-source",
+      "operation": {
+        "kind": "delete-declaration-body",
+        "declaration": "mat3_trace"
+      },
+      "detector_inputs": [
+        "source-closure manifest",
+        "dependency graph"
+      ],
+      "expected_first_false": "P_SOURCE_CLOSURE",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M03",
+      "target_role": "source-orientation",
+      "operation": {
+        "kind": "swap-oriented-cell-vertices",
+        "cell_index": 0,
+        "positions": [
+          0,
+          1
+        ],
+        "leave_expected_degree_unchanged": true
+      },
+      "detector_inputs": [
+        "oriented input manifest",
+        "signed-preimage trace"
+      ],
+      "expected_first_false": "S_DEGREE_SIGN",
+      "expected_token": "NEGATIVE_CAUGHT:M03"
+    },
+    {
+      "id": "M04",
+      "target_role": "gauge-link-generator",
+      "operation": {
+        "kind": "replace-expression",
+        "from": "R_i * transpose(R_j)",
+        "to": "transpose(R_i) * R_j"
+      },
+      "detector_inputs": [
+        "N3 exact input words",
+        "dressed operation trace"
+      ],
+      "expected_first_false": "S_PURE_GAUGE_NULL",
+      "expected_token": "NEGATIVE_CAUGHT:M04"
+    },
+    {
+      "id": "M05",
+      "target_role": "numeric-policy",
+      "operation": {
+        "kind": "replace-exact-zero-with-absolute-tolerance",
+        "tolerance": "1/10"
+      },
+      "detector_inputs": [
+        "policy hash binding",
+        "invocation"
+      ],
+      "expected_first_false": "P_POLICY_BINDING",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M06",
+      "target_role": "detector-vector:DV-CURRENT-CONTRIBUTION-PREFIX:planted_trace",
+      "operation": {
+        "kind": "delete-real-planted-contribution-record",
+        "canonical_key_index": 0,
+        "retain_reported_total": true,
+        "forbid_scaffold_target": true
+      },
+      "detector_inputs": [
+        "DV-CURRENT-CONTRIBUTION-PREFIX input schedule",
+        "real planted trace bytes",
+        "retained planted result bytes"
+      ],
+      "detector_algorithm": "Derive the complete raw (site,a,b) key set and require one contribution and reachable prefix per key before accepting the retained total.",
+      "expected_first_false": "C_LOCAL_COMPLETENESS",
+      "expected_token": "NEGATIVE_CAUGHT:M06"
+    },
+    {
+      "id": "M07",
+      "target_role": "raw-directed-adjacency",
+      "operation": {
+        "kind": "deduplicate-parallel-destinations",
+        "fixture_id": "A0-L1-PARALLEL"
+      },
+      "detector_inputs": [
+        "A0-L1-PARALLEL raw input",
+        "operation trace"
+      ],
+      "expected_first_false": "C_RAW_MULTIPLICITY",
+      "expected_token": "NEGATIVE_CAUGHT:M07"
+    },
+    {
+      "id": "M08",
+      "target_role": "independent-current-meter-reference",
+      "operation": {
+        "kind": "replace-operation",
+        "from": "atan(numerator/denominator)",
+        "to": "atan2(numerator,denominator)"
+      },
+      "detector_inputs": [
+        "BRANCH-ATAN-VS-ATAN2 input",
+        "per-operation trace"
+      ],
+      "expected_first_false": "C_BRANCH_SEMANTICS",
+      "expected_token": "NEGATIVE_CAUGHT:M08"
+    },
+    {
+      "id": "M09",
+      "target_role": "fixture-payload",
+      "operation": {
+        "kind": "swap-canonical-array-elements",
+        "indices": [
+          0,
+          1
+        ],
+        "retain_declared_sha256": true
+      },
+      "detector_inputs": [
+        "addressed artifact",
+        "manifest declaration"
+      ],
+      "expected_first_false": "P_CONTENT_ADDRESS",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M10",
+      "target_role": "detector-vector:DV-DEGREE-SIGNED-PREIMAGE:planted_result",
+      "operation": {
+        "kind": "increment-real-planted-certificate-result",
+        "delta": 1,
+        "retain_planted_trace": true,
+        "retain_candidate_output": true,
+        "forbid_scaffold_target": true
+      },
+      "detector_inputs": [
+        "K1 exact finite input",
+        "real planted signed-preimage trace bytes",
+        "mutated planted result bytes"
+      ],
+      "detector_algorithm": "Independently replay every signed preimage and exact integer sum, then compare the mutated result.",
+      "expected_first_false": "D_CERTIFICATE_REPLAY",
+      "expected_token": "NEGATIVE_CAUGHT:M10"
+    },
+    {
+      "id": "M11",
+      "target_role": "default-invocation-manifest",
+      "operation": {
+        "kind": "remove-mutation-id",
+        "mutation_id": "M10"
+      },
+      "detector_inputs": [
+        "invocation mutation list",
+        "negative contract"
+      ],
+      "expected_first_false": "P_DEFAULT_NEGATIVE_COHORT",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M12",
+      "target_role": "detector-vector:DV-CURRENT-CONTRIBUTION-PREFIX:planted_trace",
+      "operation": {
+        "kind": "reverse-real-planted-prefix-record-order",
+        "retain_final_total": true,
+        "forbid_scaffold_target": true
+      },
+      "detector_inputs": [
+        "DV-CURRENT-CONTRIBUTION-PREFIX exact schedule",
+        "reversed real planted trace bytes",
+        "retained planted result bytes"
+      ],
+      "detector_algorithm": "Require exact site/a/b order and replay each stored binary32 prefix; reject at the first reversed key or prefix even when the final total is retained.",
+      "expected_first_false": "C_PREFIX_TRACE",
+      "expected_token": "NEGATIVE_CAUGHT:M12"
+    }
+  ],
+  "outcome_boundary": {
+    "all_unmutated_predicates_pass": "DEFAULT_NEGATIVE_BASELINE_PASS",
+    "all_mutations_caught_exactly": "DEFAULT_NEGATIVE_SUITE_PASS",
+    "any_wrong_first_false_or_token": "TOPOLOGY_MACHINERY_INVALID",
+    "provenance_failure": "RIG_INVALID_PROVENANCE",
+    "science_effect": "None. Machinery validity is necessary and not scientific evidence."
+  }
+}
