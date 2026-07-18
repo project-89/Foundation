@@ -1,0 +1,29 @@
+{
+  "actor": "codex-phy-topology-integrator",
+  "at": "2026-07-18T04:25:40.052488Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "7b2d05fd55d77274c6685cb81f9db4faa6dd7d30",
+  "content_sha256": "86c26147726e53cf2e89492af923d6cce38157a9433e078e0a052117a1033468",
+  "id": "20260718T042540Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-86c26147726e",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit this integrator handoff and give the exact clean v2.2 cohort to codex-phy-topology-referee for a fresh FATAL-capable design rereview. Do not build, materialize, execute, use Lake/full CI, or open downstream physics before design PASS and coordination."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T042133Z-codex-phy-topology-integrator-90f041db",
+    "status": "complete",
+    "summary": "Integrated only deterministic generated/program_status.md and generated/program_graph.json through the v2.2 author handoff: 36 claims, 12 packets, 257 events, 18 organs, 188 Lean nodes. The claim frontier now names exact v2.2 receipts/rereview; generated/registry.yaml was not regenerated and still contains exactly one topology node, identityTotalRef_diamond_contract. No schema, catalog, prereg, source, Lean, registry, Rust, fixture, result, stage or scientific interpretation changed; no Lake/full CI or instrument execution occurred.",
+    "validation": [
+      "./foundationctl check --strict PASS: 36 claims, 12 packets, 257 events, 18 organs, 188 Lean nodes",
+      "./foundationctl render --check PASS: PROGRAM VIEWS CURRENT",
+      "Persistent v2.2 design regression PASS: 7 positive, 15 isolated invalid, exact M01-M12 target resolution",
+      "git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
