@@ -1,0 +1,22 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-18T18:09:47.383655Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "781144e052ccf8b2ba450319fe3f3bfde9422f4a",
+  "content_sha256": "e9db867eb322ee7ca8eaf86c645ea2f434f5ae22219ce381996956b45d8e4502",
+  "id": "20260718T180947Z-FND-LEAN-MIND-BRIDGES-artifact-e9db867eb322",
+  "kind": "artifact",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "bytes": 8664,
+    "claim": "LM-EP-LOCAL-LEARNING",
+    "command": "cd /Users/parzival/.codex/worktrees/7804/foundation && /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9 /Users/parzival/.codex/worktrees/7804/foundation/certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_3_checker/engine_projected_pair_adapter_v3_3_checker.py --cohort /tmp/foundation-pair-adapter-v3-2-evidence-official.976becd > /tmp/foundation-pair-adapter-v3-3-checker-official.019103351.stdout.txt 2> /tmp/foundation-pair-adapter-v3-3-checker-official.019103351.stderr.txt",
+    "kind": "checker-invocation-v3-3",
+    "path": "certs/finite_gibbs_ep/engine_projected_pair_adapter_v3_3_checker/invocation.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260718T173154Z-codex-runtime-author-e99818da",
+    "sha256": "5f561a449390ab53a359580d1ff57ed989b43c958763a97994f576264bb626da"
+  },
+  "schema_version": 1
+}
