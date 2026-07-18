@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-18T18:43:34.245476Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "4ac421d92ce271385eeb421284316bd6ed2dad8c",
+  "content_sha256": "419e06f22b35dcc11bba19b11fea51b7521a3255f8d126c4bc633f311da29974",
+  "id": "20260718T184334Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-419e06f22b35",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh author session under the expanded exact packet scope to author and receipt v1.1, transition referee_blocked to proposed, render, strict-check, hand off, and stop for fresh v1.1 prereg review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T183913Z-codex-program-custody-author-3cbcc8f6",
+    "status": "complete",
+    "summary": "Expanded only OPS-PROGRAM-INTEGRATION-CUSTODY packet scope and artifact expectations for the four exact versioned v1.1 prereg/referee/build-manifest/built-referee paths. Scope count 85, sorted newline-list SHA-256 338f26ea1da0711fdf2846b709554257ac52c75a5a7baee6997b9b5f95506f12. Packet remains referee_blocked; all v1.0 artifacts/events/history and the sole present v1.0 freeze candidate are unchanged. Scope/render commit 4ac421d92ce271385eeb421284316bd6ed2dad8c, tree 7d376185b734cfc2cfe66ca6ba7391d8d2504efc. No merge, build, CI, science, WIRE, semantic hostile surface, N2, runtime, topology, PDE, claim/rung promotion, or integration action.",
+    "validation": [
+      "Postcommit foundationctl check --strict PASS: 26 claims, 10 packets, 222 events, 18 organs, 187 Lean nodes. foundationctl render --check: PROGRAM VIEWS CURRENT. git status clean."
+    ]
+  },
+  "schema_version": 1
+}
