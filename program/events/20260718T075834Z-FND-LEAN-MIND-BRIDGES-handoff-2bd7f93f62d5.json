@@ -1,0 +1,26 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-07-18T07:58:34.224072Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "43ff8775da99adcaf3218a994bb3f9e61a5f7685",
+  "content_sha256": "2bd7f93f62d50aedf4f95b84c3dc15df1fb60d134603e614a090acad93786166",
+  "id": "20260718T075834Z-FND-LEAN-MIND-BRIDGES-handoff-2bd7f93f62d5",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "In a separately leased clean runtime worktree, independently review and apply patch SHA-256 0d3d43794c4311ba5e84393ba185a495f46b5349383ddd070d9054272eb292a1 to runtime base 8fead7f0ab1a9170225e3b14f7ad38b9bba31f72/tree dbb0c371259e40b00e7e48ab98c400bc6f7f0294, verify derived source hashes, resolve the preserved formatting failure, rerun candidate and rejection controls, then commit and receipt the same runtime object."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T064710Z-codex-runtime-author-1d9a1a0d",
+    "status": "complete",
+    "summary": "Completed the Foundation-owned pair-atomic projected writer candidate: exact-real Lean adapter contract, content-pinned runtime patch and harness, opt0/opt3 ten-mutant certificate, clean-archive test record, CI gate, claim/packet links, and six immutable artifact receipts. No production runtime was edited, committed, promoted, or claimed conformant.",
+    "validation": [
+      "PASS: lake build Foundation (8546 jobs); GenViews 198 nodes/no sorry/no rung leaks; candidate cert opt0=opt3 and 10/10 mutants killed per profile; clean archive focused 5/5 and full 432/432 no-default-feature library tests; foundationctl strict 26 claims/9 packets/182 events/18 organs/198 Lean nodes. PRESERVED FAILURES: cargo fmt --check fails on exact clean base and candidate; foundationctl render --check reports only OPS-owned generated/program_status.md and generated/program_graph.json stale."
+    ]
+  },
+  "schema_version": 1
+}
