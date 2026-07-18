@@ -794,7 +794,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 54,
+  "event_count": 56,
   "packets": [
     {
       "claim_ids": [
@@ -959,6 +959,17 @@
       "prerequisites": [],
       "priority": "P0",
       "stage": "proposed",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-ROUTING-DIRECTIONAL"
+      ],
+      "id": "LM-WIRE-CONTENT-ADDRESS",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
       "work_kind": "empirical"
     },
     {

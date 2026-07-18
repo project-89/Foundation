@@ -1,0 +1,205 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration",
+      "path": "docs/CONTENT_ADDRESSED_WIRE_PREREG_2026-07-18.md",
+      "status": "expected"
+    },
+    {
+      "kind": "built-rig",
+      "path": "experiments/lm_wire_content_address/content_addressed_wire.py",
+      "status": "expected"
+    },
+    {
+      "kind": "verifier",
+      "path": "experiments/lm_wire_content_address/verify_content_addressed_wire.py",
+      "status": "expected"
+    },
+    {
+      "gate_role": "built_candidate",
+      "kind": "built-candidate-manifest",
+      "path": "experiments/lm_wire_content_address/built_candidate.json",
+      "status": "expected"
+    },
+    {
+      "gate_role": "execution_manifest",
+      "kind": "execution-manifest",
+      "path": "experiments/lm_wire_content_address/execution_manifest.json",
+      "status": "expected"
+    },
+    {
+      "kind": "raw-results",
+      "path": "experiments/lm_wire_content_address/content_addressed_wire_results.json",
+      "status": "expected"
+    },
+    {
+      "gate_role": "verdict",
+      "kind": "verdict",
+      "path": "experiments/lm_wire_content_address/content_addressed_wire_verdict.json",
+      "status": "expected"
+    },
+    {
+      "bytes": 14889,
+      "commit": "046107257d5ae43fe3ee33791d4eaa20056d2f30",
+      "kind": "foundation-formal-boundary",
+      "path": "Foundation/Rung0_Substrate/ContentAddressedWire.lean",
+      "sha256": "14aa349864e1b73dbba1569d0bfd72065004a6ed593157d8274aecf35cdaa3eb",
+      "status": "present"
+    },
+    {
+      "bytes": 5059,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "kind": "parent-scout-prereg-deviated",
+      "path": "experiments/router_test/ROUTER_PREREG_2026-07-17.md",
+      "repo": "parent",
+      "sha256": "ceadb0239f49f39a68c8f84c2b112395ea3e4fe48e11445fc0aa0a28c53d0ffc",
+      "status": "superseded"
+    },
+    {
+      "bytes": 10879,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "kind": "parent-scout-rig",
+      "path": "experiments/router_test/router_test.py",
+      "repo": "parent",
+      "sha256": "bd805f043649dbc8fb2f1d3a0e357dcdc7a3a138fcb72f82c22e45a4ec5fd45d",
+      "status": "present"
+    },
+    {
+      "bytes": 6165,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "kind": "parent-scout-report",
+      "path": "experiments/router_test/ROUTER_TEST_2026-07-17.md",
+      "repo": "parent",
+      "sha256": "052593c7425a9ccf9b99aadab7b8ab9d0358eb542a8a3091d62f4afaa0dd3c24",
+      "status": "present"
+    },
+    {
+      "bytes": 1612,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "kind": "parent-scout-results",
+      "path": "experiments/router_test/router_results.json",
+      "repo": "parent",
+      "sha256": "ac90f32f9e5430a32f52ed9bc57f76bd871f9dca2618f0b00364d0ac082d31af",
+      "status": "present"
+    },
+    {
+      "bytes": 103307,
+      "commit": "16f469589c46948ab15b5cee2a02616f8dd93a09",
+      "kind": "parent-scout-margins",
+      "path": "experiments/router_test/router_margins.json",
+      "repo": "parent",
+      "sha256": "784bffcebdb3252a5e6425f51294891b73e0187f56bc1752e8df5147cb79137c",
+      "status": "present"
+    },
+    {
+      "bytes": 8449,
+      "commit": "704de82d209b903847680b0375ce56fa3c032ebb",
+      "kind": "parent-energy-scout-rig",
+      "path": "experiments/router_test/content_k_energy.py",
+      "repo": "parent",
+      "sha256": "3c234b628626bdbbe89ab09a7b8ad37628cafa7ed67f0dc3395d294baf6a97e7",
+      "status": "present"
+    },
+    {
+      "bytes": 1869,
+      "commit": "704de82d209b903847680b0375ce56fa3c032ebb",
+      "kind": "parent-energy-scout-results",
+      "path": "experiments/router_test/content_k_energy_results.json",
+      "repo": "parent",
+      "sha256": "c22635cf991d0f17cfee7667f56d85abbb4ab248c45f52603032fe157e7c7a13",
+      "status": "present"
+    },
+    {
+      "bytes": 16581,
+      "commit": "999525fe123ad4e79fb8f57dd370810e1fec7d67",
+      "kind": "foundation-development-energy-note",
+      "path": "docs/CONTENT_K_ENERGY_THEORY_2026-07-17.md",
+      "sha256": "1649d67f82122f1f92b9b5f6297cd69ca82b0d3beed567aa53d5adc0399a3493",
+      "status": "present"
+    },
+    {
+      "bytes": 7460,
+      "commit": "70f63289020e57a6466ec09987dcd1fe4c45aa47",
+      "kind": "foundation-oracle-steering-development-prereg",
+      "path": "docs/STEER_INTEGRATION_PREREG_2026-07-17.md",
+      "sha256": "bc802002ea6333609c2a2bc174736a050e0534308bd50e53f30e9252e0e07fa7",
+      "status": "present"
+    },
+    {
+      "bytes": 23129,
+      "commit": "70f63289020e57a6466ec09987dcd1fe4c45aa47",
+      "kind": "foundation-oracle-steering-development-rig",
+      "path": "experiments/n2_strict_minima/steer_integration.py",
+      "sha256": "a0ae24e9fb73e1a4415a696ae8dde651c5390f38ff43cd602468c0c616856d2b",
+      "status": "present"
+    },
+    {
+      "bytes": 10414,
+      "commit": "70f63289020e57a6466ec09987dcd1fe4c45aa47",
+      "kind": "foundation-oracle-steering-development-report",
+      "path": "docs/STEER_INTEGRATION_2026-07-17.md",
+      "sha256": "3c6f3b3430d035b45ee986b4aa1304008bb72e7652d1893de1f0e68f802391c9",
+      "status": "present"
+    },
+    {
+      "bytes": 3456,
+      "commit": "70f63289020e57a6466ec09987dcd1fe4c45aa47",
+      "kind": "foundation-oracle-steering-development-results",
+      "path": "experiments/n2_strict_minima/steer_integration_results_K0.9.json",
+      "sha256": "b9e3351b3fe1c648c79ba102c40ca1302745cc703707814d4b230b3137c21b20",
+      "status": "present"
+    }
+  ],
+  "claim_ids": [
+    "LM-ROUTING-DIRECTIONAL"
+  ],
+  "history": [
+    {
+      "actor": "codex-sol",
+      "at": "2026-07-18T02:36:24.634041Z",
+      "event_id": "20260718T023624Z-LM-WIRE-CONTENT-ADDRESS-decision-e195bf0eca2c",
+      "initial": true,
+      "reason": "Open a rigorously bounded empirical packet to replicate and causally dissect the parent content-addressed routing scout without promoting memory, semantic routing, architecture, or the frontier claim.",
+      "stage": "scout"
+    }
+  ],
+  "id": "LM-WIRE-CONTENT-ADDRESS",
+  "lane": "living_mind",
+  "next_action": "A fresh author writes and commits only the final preregistration and verifier contract, quarantining every seed used by the listed scout and development artifacts. Then a role-separated prereg referee either freezes the exact candidate or blocks it; no fresh verdict run, architecture amendment, retained-latch claim, or LM-ROUTING-DIRECTIONAL promotion is authorized from scout state.",
+  "objective": "Freeze, replicate, and causally dissect the final executed N=24 Lohe S^15 exact-key routing microcosm from parent commit 16f46958 using fresh seeds and matched controls. Given only an address-only query and a continuously clamped key-payload source bank, determine whether a state-conditioned C2 coupling law selects and delivers the query-matched fresh payload through the Lohe dynamics, and which of content dependence, per-step recomputation, normalization, gain, topology, or transpose asymmetry carries the effect. The strongest positive result is a disclosed clamped-wire microcosm replication, not retained recall, semantic routing, N2 steering, learned routing, language, or closure of LM-ROUTING-DIRECTIONAL.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "fresh-wire-address-adjudicator",
+    "author": "codex-wire-address-author",
+    "builder": "codex-wire-address-builder",
+    "built_rig_referee": "fresh-wire-address-built-rig-referee",
+    "executor": "codex-wire-address-executor",
+    "integrator": "codex-sol",
+    "orchestrator": "michael",
+    "referee": "fresh-wire-address-prereg-referee",
+    "scout": "codex-wire-address-scout"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Before any fresh verdict seed is run, a final N=24, D=16, address/content-split vehicle, arm table, seed quarantine, budgets, statistics, token logic, and machine-verifier contract are durably frozen; the preregistration explicitly preserves the parent scout's N=40 prose versus N=24 code/results discrepancy and 1800-default versus 24000-persisted optimization-budget discrepancy.",
+    "Every arm receives the same address-only query and the same continuously clamped bank of exact keys plus per-trial fresh payloads; no receiver receives the answer index, destination label, matched payload, or full target state, and exact externally supplied keys, orthogonal address/content subspaces, source clamps, and any affinity dependence on received payload are disclosed as vehicle limitations.",
+    "The replication token CLAMPED-CONTENT-WIRE-MICROCOSM-REPLICATED is emitted only when the frozen content arm exceeds 0.90 routing accuracy and every frozen content-blind arm remains below 0.50 under the preregistered aggregate and per-seed reporting rules; all arms, margins, uncertainty summaries, and failed gates are persisted even when no positive token fires.",
+    "Query swaps redirect delivery to the newly matched source, and independently frozen key-shuffle, wrong-query, and payload-permutation interventions destroy or redirect the original match as preregistered; these interventions distinguish causal addressing and payload transport from a fixed favorite source, receiver bias, or payload leakage.",
+    "Controls symmetrically match topology, capacity, row or force budget, effective gain, drive schedule, settle budget, trial stream, and optimization or selection budget, and include at minimum a state-independent directed row-stochastic operator, a capacity-matched optimized static operator, a static row-normalized operator, a content operator frozen at t=0, symmetric-degree-normalized content coupling, pair-local unnormalized content coupling, and a no-wire or random baseline.",
+    "A frozen factorial attribution reports content congruence, per-step recomputation, normalization family, effective gain, topology or degree, address-only versus full-state affinity, and transpose asymmetry without treating transpose asymmetry as a required success condition; interactions and any underidentified contrasts are reported rather than narrated away.",
+    "DIRECT-QKV is an expected analytic ceiling and comparator, not part of the content-blind below-0.50 vehicle gate. The preregistration defines the A-to-I equivalence statistic before execution; if it passes, the instrument emits DIRECT-ATTENTION-EQUIVALENT, meaning the lattice implements attention-like delivery but adds no task capability on this vehicle.",
+    "A committed verifier recomputes hashes, seed disjointness, arm symmetry, routing scores, margins, interventions, factorial contrasts, A-to-I equivalence, and the finite token set from persisted raw results, failing closed on missing arms, budget drift, post-freeze mutation, or provenance mismatch.",
+    "Completion of this packet leaves LM-ROUTING-DIRECTIONAL at frontier and does not amend the Living Mind architecture. Any claim about compact semantic keys, unclamped or retained payloads, separatrix crossing, latch preservation, or native N2 actuation requires a separately refereed LM-WIRE-RETAINED-LATCH or successor packet with its own fresh evidence."
+  ],
+  "title": "Exact-key content-addressed C2 wire microcosm replication",
+  "work_kind": "empirical",
+  "write_scope": [
+    "docs/CONTENT_ADDRESSED_WIRE_*",
+    "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_*",
+    "experiments/lm_wire_content_address",
+    "program/packets/LM-WIRE-CONTENT-ADDRESS.json"
+  ]
+}
