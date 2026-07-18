@@ -1,0 +1,19 @@
+{
+  "actor": "codex-program-custody-builder",
+  "at": "2026-07-18T21:11:03.585037Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "398cc071013ac4894f9ba22fe787903f78d16f3c",
+  "content_sha256": "0a5c3028c9dab96f8d51fd8373aeecbd3b3e6f75013577c0d1f401d0a7d75be5",
+  "id": "20260718T211103Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-0a5c3028c9da",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "building",
+    "reason": "V1.2 BUILD STOP after exact ordinary-porcelain R and exact two-view incorporation preflight. Independent audit confirms two blockers: (1) foundationctl render validates merged working-tree records against committed HEAD=L and therefore cannot see right-parent receipt/review/transition introductions before a two-parent commit; the single authorized render exited 1 before writing either view, leaving only conflict-marker bytes, and its stderr is PTY-only with no filesystem log, byte count, or SHA and will not be reconstructed or rerun; (2) the merged registry genuinely exceeds frozen policy at 6 active packets > 5 and 3 operations packets > 2. Evidence: L/F1 transcript /tmp/custody-v12-L-F1-398cc071.json, 50596 bytes, mode 0444, SHA-256 55e8e0c240c30ac077f9f765d000e7e403275cde57c098b844f506d92100cfa9; L/F2 transcript /tmp/custody-v12-L-F2-398cc071.json, 19247 bytes, mode 0444, SHA-256 4db73850faf3407cdde443e71798bddb6156b378b2f1172f9971b0b3fcc4e363; R/F3 transcript /tmp/custody-v12-R-F3-premerge-3fcf2f9.json, 101648 bytes, mode 0444, SHA-256 3b1771ab868fcef63931327ae6cd9bf762bd59de8b706f2be3fa3240417baf24; pre-render index transcript /tmp/custody-v12-I-pre-render-index.json, 738092 bytes, mode 0444, SHA-256 12fe45ed9dc59c811337e33dce4e95d62d29a64930b0512f368bbd986bd3862a; exact conflict-marker graph 69602 bytes/SHA-256 d8d7dfaf223863d65236a61bdf618408bb0e71eee55b5e7edf87e572fbf9f311 and status 18462 bytes/SHA-256 6a00386ff18b73fa0fb32f4778b40206fe613868c8d967579270517f1c0ced0d. One authorized merge --abort restored exact clean L 398cc071013ac4894f9ba22fe787903f78d16f3c/tree a6adaeceb48795d0c7dc82b456e5be5cc11bddc7; detached R 3fcf2f964f5aba4a0251fefe6c3d3ef758b92be2/tree 045d48f4f0c57c43c3e9b1cfae155a0f6a724b7d remains clean and held. No CI, build, receipt, artifact rotation, claim, rung, science, or other-lane action occurred.",
+    "role": "builder",
+    "session": "20260718T203210Z-codex-program-custody-builder-e979cbc1",
+    "to": "blocked"
+  },
+  "schema_version": 1
+}

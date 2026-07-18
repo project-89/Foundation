@@ -119,6 +119,13 @@
       "event_id": "20260718T203347Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-9730f19f9ab3",
       "reason": "Begin the exact reviewed v1.2 custody build: bind this distinct builder transition, recompute F1/F2/F3 through the resulting clean left parent, construct only the frozen ancestry objects, run one exact clean full CI, register one v1.2 built candidate, and stop for fresh built review; no science, claim, rung, WIRE, semantic hostile, N2, runtime, topology, or PDE authority.",
       "stage": "building"
+    },
+    {
+      "actor": "codex-program-custody-builder",
+      "at": "2026-07-18T21:11:03.585037Z",
+      "event_id": "20260718T211103Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-0a5c3028c9da",
+      "reason": "V1.2 BUILD STOP after exact ordinary-porcelain R and exact two-view incorporation preflight. Independent audit confirms two blockers: (1) foundationctl render validates merged working-tree records against committed HEAD=L and therefore cannot see right-parent receipt/review/transition introductions before a two-parent commit; the single authorized render exited 1 before writing either view, leaving only conflict-marker bytes, and its stderr is PTY-only with no filesystem log, byte count, or SHA and will not be reconstructed or rerun; (2) the merged registry genuinely exceeds frozen policy at 6 active packets > 5 and 3 operations packets > 2. Evidence: L/F1 transcript /tmp/custody-v12-L-F1-398cc071.json, 50596 bytes, mode 0444, SHA-256 55e8e0c240c30ac077f9f765d000e7e403275cde57c098b844f506d92100cfa9; L/F2 transcript /tmp/custody-v12-L-F2-398cc071.json, 19247 bytes, mode 0444, SHA-256 4db73850faf3407cdde443e71798bddb6156b378b2f1172f9971b0b3fcc4e363; R/F3 transcript /tmp/custody-v12-R-F3-premerge-3fcf2f9.json, 101648 bytes, mode 0444, SHA-256 3b1771ab868fcef63931327ae6cd9bf762bd59de8b706f2be3fa3240417baf24; pre-render index transcript /tmp/custody-v12-I-pre-render-index.json, 738092 bytes, mode 0444, SHA-256 12fe45ed9dc59c811337e33dce4e95d62d29a64930b0512f368bbd986bd3862a; exact conflict-marker graph 69602 bytes/SHA-256 d8d7dfaf223863d65236a61bdf618408bb0e71eee55b5e7edf87e572fbf9f311 and status 18462 bytes/SHA-256 6a00386ff18b73fa0fb32f4778b40206fe613868c8d967579270517f1c0ced0d. One authorized merge --abort restored exact clean L 398cc071013ac4894f9ba22fe787903f78d16f3c/tree a6adaeceb48795d0c7dc82b456e5be5cc11bddc7; detached R 3fcf2f964f5aba4a0251fefe6c3d3ef758b92be2/tree 045d48f4f0c57c43c3e9b1cfae155a0f6a724b7d remains clean and held. No CI, build, receipt, artifact rotation, claim, rung, science, or other-lane action occurred.",
+      "stage": "blocked"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -273,7 +280,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "Commit only this frozen-to-building event plus packet transaction; bind clean left parent L; recompute every frozen F1/F2/F3 predicate before anchor construction; STOP on mismatch.",
+  "next_action": "Lawfully release one operations-WIP slot, then author and freshly review a new v1.3 two-commit custody preregistration: M0 exact [L-prime,R-prime] raw-ancestry merge with only the two derived views absent, followed by M1 unchanged strict renderer from true merged ancestry and exactly the two canonical views. Preserve v1.2 as negative evidence; no in-place repair, renderer bypass, WIP relaxation, synthetic HEAD, placeholder, ours/theirs, or direct ref plumbing.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -295,7 +302,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "building",
+  "stage": "blocked",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",
