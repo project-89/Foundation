@@ -4063,6 +4063,11 @@ def ensure_session_scope_still_authorized(
         raise ProgramError("write session has no valid role")
     packet_scopes = packet.get("write_scope", [])
     role_scopes = packet_role_write_scopes(packet, role, policy)
+    if role_scopes is not None and session.get("role_scope_exact") is not True:
+        raise ProgramError(
+            f"session role {role!r} now has exact role_write_scope for packet "
+            f"{packet_id}; legacy/prefix session must be restarted"
+        )
     for raw_scope in session.get("write_scope", []):
         scope = checked_scope(raw_scope)
         if not packet_scope_allows(scope, packet_scopes):

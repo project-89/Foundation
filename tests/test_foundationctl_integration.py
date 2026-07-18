@@ -1134,6 +1134,28 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertEqual(
                 events_before_denials, set((repo / "program/events").glob("*.json"))
             )
+
+            parent_mine = Path(tmp_text)
+            run(parent_mine, "git", "init", expect=0)
+            run(parent_mine, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
+            run(parent_mine, "git", "config", "user.name", "Foundation Test", expect=0)
+            parent_source = parent_mine / "domain-source.md"
+            parent_source.write_text("tracked parent source\n", encoding="utf-8")
+            run(parent_mine, "git", "add", "domain-source.md", expect=0)
+            run(parent_mine, "git", "commit", "-m", "fixture: parent source", expect=0)
+            import_denied = run(
+                repo,
+                "./foundationctl", "record-import",
+                "--packet", "PHY-FLUID-MIGRATION", "--session", session_id,
+                "--source", "domain-source.md",
+                "--destination", "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+                "--transformation", "domain architect import must not promote",
+            )
+            self.assertEqual(import_denied.returncode, 2)
+            self.assertIn("cannot perform this mutation", import_denied.stderr)
+            self.assertEqual(
+                events_before_denials, set((repo / "program/events").glob("*.json"))
+            )
             positive_handoff = run(
                 repo,
                 "./foundationctl", "handoff",
@@ -1177,6 +1199,34 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             self.assertEqual(globally_revoked.returncode, 2)
             self.assertIn("no longer inside packet", globally_revoked.stderr)
             packet_path.write_text(original_packet, encoding="utf-8")
+
+            session_record = (
+                repo
+                / ".git/foundation-coordination-v1/sessions"
+                / f"{session_id}.json"
+            )
+            session_json = json.loads(session_record.read_text(encoding="utf-8"))
+            session_json.pop("role_scope_exact")
+            session_record.write_text(
+                json.dumps(session_json, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            legacy_exact_missing = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "legacy role-scoped session must fail closed",
+            )
+            self.assertEqual(legacy_exact_missing.returncode, 2)
+            self.assertIn(
+                "legacy/prefix session must be restarted",
+                legacy_exact_missing.stderr,
+            )
+            session_json["role_scope_exact"] = True
+            session_record.write_text(
+                json.dumps(session_json, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
 
             packet = json.loads(original_packet)
             packet.pop("role_write_scope")
@@ -1227,6 +1277,42 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "non-promoting roles have lifecycle transition authority",
                 accidental_promotion.stdout,
             )
+            policy_path.write_text(original_policy, encoding="utf-8")
+
+            close_second = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", session_id, "--status", "paused",
+                "--summary", "close exact domain session before ordinary author fixture",
+                expect=0,
+            )
+            run(repo, "git", "add", close_second.stdout.strip(), expect=0)
+            run(repo, "git", "commit", "-m", "fixture: close second domain session", expect=0)
+
+            author_start = run(
+                repo,
+                "./foundationctl", "session-start",
+                "--actor", "codex-fluid-author", "--provider", "other",
+                "--packet", "PHY-FLUID-MIGRATION", "--role", "author",
+                "--mode", "write",
+                "--path", "docs/FLUID_DYNAMICS_PREFIX_FIXTURE",
+                expect=0,
+            )
+            author_session = author_start.stdout.splitlines()[0]
+            ordinary_descendant = repo / "docs/FLUID_DYNAMICS_PREFIX_FIXTURE/child.md"
+            ordinary_descendant.parent.mkdir()
+            ordinary_descendant.write_text(
+                "ordinary prefix descendants remain covered\n",
+                encoding="utf-8",
+            )
+            ordinary_handoff = run(
+                repo,
+                "./foundationctl", "handoff",
+                "--session", author_session, "--status", "paused",
+                "--summary", "ordinary prefix descendant accepted",
+                expect=0,
+            )
+            self.assertIn("program/events/", ordinary_handoff.stdout)
 
 
 if __name__ == "__main__":
