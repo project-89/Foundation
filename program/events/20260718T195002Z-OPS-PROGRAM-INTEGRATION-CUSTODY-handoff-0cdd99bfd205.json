@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-18T19:50:02.920627Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "e333a69c5d6a11eb1e8b89b7bfcdb9b9cff8d433",
+  "content_sha256": "0cdd99bfd20558f3dac1fade335c8a6c4b5ac710f43135a0b9892d8c20e187bd",
+  "id": "20260718T195002Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-0cdd99bfd205",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Stop. Commission a genuinely fresh fresh-program-custody-prereg-referee for exact v1.2 manifest receipt 20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f. Referee must independently inspect all FATAL/STOP/provisional-audit scars and may return FATAL. Only exact PASS may record prereg event and proposed-to-frozen transition in the same introduction transaction with PASS (at,id) strictly before freeze and review-bound rotation v1.2 present-to-frozen plus v1.0/v1.1 present-to-superseded."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T190814Z-codex-program-custody-author-35f886f2",
+    "status": "complete",
+    "summary": "Completed versioned OPS-PROGRAM-INTEGRATION-CUSTODY v1.2 author repair. Preserved v1.0 FATAL and v1.1 STOP byte-for-byte. Provisional v1.2 f8b0e73 was independently audited before receipt; lifecycle/F2 passed and ancestry/F3 stopped. Descendants 211cb7d and 8615a267 closed exact two-view conflict/render custody, final-tree and built-review verification of all 74 immutable OPS bindings at digest a140629c, exact same-introduction PASS-before-freeze (at,id) ordering, and the path-list/content-digest distinction. Final manifest commit 8615a267fc1c847ca202bb678ed76aa2f32551ad/tree e8a33df223c974341bb3d4d4df759d264f3becab, 35544 bytes/SHA-256 f210d64f50315e9388af1452ab7bce4a4b229e6f959d7a9ea2ffc9899ed51c46. Record-artifact invoked exactly once: 20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f/content 65508b4ca08f57c7127126d49371e87d391f10270c515259678161813afcd8fe/file SHA c1cef449d30a27039d4988a9d84ca229fdbe341b34299051e59fd701c0822644. Atomic receipt/packet/views commit 6585712a7d3e8bbe31565845ca1693e854117b99. Assigned author transition event 20260718T194453Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-cf82aa579393/content cf82aa5793938203fa95352ba060b620bf2479cae943d8ddd142d4cc894cb53d committed with packet at d261db6; packet referee_blocked to proposed. Render commit e333a69c5d6a11eb1e8b89b7bfcdb9b9cff8d433/tree c579fdb36af452b1ada82257b1620b59c3b8b9be. V1.0, v1.1, and v1.2 freeze candidates all remain present; no hand supersession or freeze. No self-review, merge, build, full CI, science, WIRE, semantic hostile surface, N2, runtime, topology, PDE, claim/rung promotion, or integration action.",
+    "validation": [
+      "Known precommit artifact-baseline RED was exact and sole. Prospective render changed only the two generated views and passed strict 26 claims/10 packets/226 events/18 organs/187 Lean nodes. Atomic receipt commit immediate strict/render PASS. Author transition working transaction strict PASS 26/10/227/18/187. After transition/render commit e333a69, foundationctl check --strict PASS 26/10/227/18/187; foundationctl render --check PROGRAM VIEWS CURRENT; clean worktree."
+    ]
+  },
+  "schema_version": 1
+}
