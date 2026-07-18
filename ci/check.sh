@@ -50,7 +50,10 @@ lake env lean --run Tools/GenViews.lean
 echo "== Gate 3.4: Lean-exported finite-Gibbs EP floating reference =="
 "$CERT_PYTHON" certs/finite_gibbs_ep/finite_gibbs_ep_cert.py
 
-echo "== Gate 3.4.1: standalone projected reciprocal f32 transaction =="
+echo "== Gate 3.4.1: exact-real projected reciprocal transaction contract =="
+lake build Foundation.Rung0_Substrate.ProjectedReciprocalUpdate
+
+echo "== Gate 3.4.2: standalone projected reciprocal f32 transaction =="
 "$CERT_PYTHON" certs/finite_gibbs_ep/projected_reciprocal_update/projected_reciprocal_update_cert.py
 
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="

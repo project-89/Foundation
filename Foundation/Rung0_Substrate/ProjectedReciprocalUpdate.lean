@@ -31,6 +31,8 @@ import Foundation.Meta
 namespace Foundation.Rung0
 open Foundation.Meta
 
+noncomputable section
+
 /-- Valid decoded scalar configuration for the projected reciprocal transaction. -/
 structure ProjectedReciprocalConfig where
   inverseTemperature : ℝ
@@ -233,5 +235,7 @@ def node_applyProjectedReciprocalUpdate_preserves_reciprocity : NodeMeta :=
     kind := .proven
     title := "PROJECTED RECIPROCAL PAIR PRESERVATION (EXACT REAL, CONDITIONAL): exact componentwise reciprocal slow/fast/measurement inputs and reverse-closed activity imply an exactly reciprocal fast output; clamped-total equality alone is insufficient"
     paper := "docs/EP_RUNTIME_BRIDGE_PROJECTED_RECIPROCAL_2026-07-17.md sections 3-7" }
+
+end
 
 end Foundation.Rung0
