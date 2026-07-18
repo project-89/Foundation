@@ -9,7 +9,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
       "receipt_event_id": "20260718T180219Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e44e0dc3fc10",
       "sha256": "743d9e673804d1f1770413b70ef0c61ee9f39ca4be7da460779e1710b170ad82",
-      "status": "present"
+      "status": "superseded"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -35,7 +35,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
       "receipt_event_id": "20260718T185409Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e9b528b4b6bd",
       "sha256": "2f7fe24a71c0d27e21665743b5d35124037ba1be3a4e43843c25d1abb64ec4b7",
-      "status": "present"
+      "status": "superseded"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -61,7 +61,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
       "receipt_event_id": "20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f",
       "sha256": "f210d64f50315e9388af1452ab7bce4a4b229e6f959d7a9ea2ffc9899ed51c46",
-      "status": "present"
+      "status": "frozen"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -105,6 +105,13 @@
       "event_id": "20260718T194453Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-cf82aa579393",
       "reason": "Author v1.2 closes the unreceipted v1.1/F1-F3 STOP set with cumulative sole-first-parent path custody, exact builder-transition/stage binding, a no-rename/no-copy two-view conflict protocol, final-tree verification of all 74 immutable OPS blobs, and exact same-introduction PASS-before-freeze event ordering; no merge, build, CI, or science ran.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-program-custody-prereg-referee",
+      "at": "2026-07-18T20:15:07.241674Z",
+      "event_id": "20260718T201507Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-74b60357fc90",
+      "reason": "Fresh v1.2 prereg PASS binds exact receipt 20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f; cumulative linear-tail custody, exact PASS/freeze and builder-event causality, and the renderer-only two-view conflict/final-74 protocol are frozen without merge, build, CI, science, claim, or rung authority.",
+      "stage": "frozen"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -259,7 +266,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "Stop for a genuinely fresh v1.2 prereg referee. Review exact manifest receipt 20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f and all v1.0/v1.1/FATAL/STOP scars. Only a fresh PASS may atomically freeze v1.2 and supersede v1.0/v1.1.",
+  "next_action": "Stop for the distinct assigned builder. Only codex-program-custody-builder may perform frozen-to-building, then recompute F1/F2/F3, build the exact custody objects, regenerate only the two views, run one exact clean full CI, bind the v1.2 build manifest receipt, and stop for a fresh built-rig referee.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -281,7 +288,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "proposed",
+  "stage": "frozen",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",

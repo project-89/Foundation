@@ -1,0 +1,45 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-18T20:15:07.241674Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "deb27e6832cf6c3d409e9318a3f90ffdc5265ad2",
+  "content_sha256": "74b60357fc9000698d6aa74edb8f3ca6656657e130c8db73adea1893864e230d",
+  "id": "20260718T201507Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-74b60357fc90",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
+        "receipt_event_id": "20260718T180219Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e44e0dc3fc10",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
+        "receipt_event_id": "20260718T185409Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-e9b528b4b6bd",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
+        "receipt_event_id": "20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f",
+        "to_status": "frozen"
+      }
+    ],
+    "evidence_event_id": "20260718T201400Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-8e9f1ad7dc66",
+    "from": "proposed",
+    "reason": "Fresh v1.2 prereg PASS binds exact receipt 20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f; cumulative linear-tail custody, exact PASS/freeze and builder-event causality, and the renderer-only two-view conflict/final-74 protocol are frozen without merge, build, CI, science, claim, or rung authority.",
+    "role": "referee",
+    "session": "20260718T195600Z-fresh-program-custody-prereg-referee-92c91cdf",
+    "to": "frozen"
+  },
+  "schema_version": 1
+}

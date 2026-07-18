@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-18T20:14:00.856340Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "deb27e6832cf6c3d409e9318a3f90ffdc5265ad2",
+  "content_sha256": "8e9f1ad7dc66b03758bec969b9b4767f35d55191eead32834528a4912156c664",
+  "id": "20260718T201400Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-8e9f1ad7dc66",
+  "kind": "referee",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f"
+    ],
+    "independence": "Genuinely fresh assigned v1.2 prereg referee; independently read protocol, state, policy/schemas, packet, all v1.0/v1.1/v1.2 manifests and scars, exact receipts/events/transition/handoff, and recomputed Git anchors, lineage, endpoint/conflict sets, blob bindings, rotation, roles, and authority boundaries. Procedural separation, not scientific replication.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_2_2026-07-18.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "deb27e6832cf6c3d409e9318a3f90ffdc5265ad2",
+    "role": "referee",
+    "session": "20260718T195600Z-fresh-program-custody-prereg-referee-92c91cdf",
+    "sha256": "20fcae86a7c7611746413c62666c5b9d433424cbd440e44ddf413b07771d6991",
+    "summary": "PASS: v1.2 preserves the v1.0 FATAL and v1.1 STOP scars while closing cumulative first-parent custody, exact same-introduction PASS-before-freeze and later builder binding, and renderer-only two-view conflict resolution with final 74-blob equality.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
