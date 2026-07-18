@@ -4,10 +4,10 @@
   "title": "Local equilibrium learning without backpropagation",
   "lane": "living_mind",
   "statement": "For a finite Gibbs ensemble, the zero-nudge response, equivalently the limit of centered two-phase contrasts, is the exact derivative of expected task loss with respect to an in-energy parameter.",
-  "scope": "The lambda-to-zero finite-temperature identity, now instantiated on a two-state carrier whose computable tables are exported by Lean to a tolerance-checked floating reference with a bounded scalar write. Finite nonzero nudge is approximate. Deterministic finite-depth T=0 engine settles, sparse/f32 transactions, retention, and cross-time temporal credit are separate carried obligations.",
+  "scope": "The lambda-to-zero finite-temperature identity, instantiated on a two-state carrier whose computable tables are exported by Lean to a tolerance-checked floating reference. Separate supporting evidence specifies the source-order projected reciprocal K_fast transaction over exact reals and checks one Foundation-owned standalone Rust translation on a fixed binary32 domain. That transaction candidate is not the production engine or evidence that a deterministic finite-depth T=0 contrast is the Gibbs derivative. Finite nonzero nudge, same-object engine conformance, settling, retention, and cross-time temporal credit remain separate obligations.",
   "status": "proven",
   "priority": "P0",
-  "object_identity": "FiniteTempEP's finite Fintype Gibbs expectation identity, not a general theorem that every physical learner replaces BPTT.",
+  "object_identity": "FiniteTempEP's finite Fintype Gibbs expectation identity, plus a separately scoped projected-write carrier; neither is a general theorem that every physical learner replaces BPTT or that the current engine realizes this Gibbs object.",
   "assumptions": [
     "Finite Gibbs ensemble",
     "Differentiability hypotheses encoded by finiteTempEP",
@@ -26,7 +26,10 @@
       "Foundation.Rung0.binaryFiniteTempEP",
       "Foundation.Rung0.finiteGibbsProjectedStep_le_upper"
     ],
-    "certs": ["certs/finite_gibbs_ep/finite_gibbs_ep_cert.py"]
+    "certs": [
+      "certs/finite_gibbs_ep/finite_gibbs_ep_cert.py",
+      "certs/finite_gibbs_ep/projected_reciprocal_update/projected_reciprocal_update_cert.py"
+    ]
   },
   "evidence": [
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/FiniteTempEP.lean", "status": "verified"},
@@ -35,9 +38,13 @@
     {"kind": "lean", "path": "Foundation/Rung0_Substrate/FiniteGibbsEPReference.lean", "status": "present"},
     {"kind": "lean-spec-exporter", "path": "certs/finite_gibbs_ep/EmitFiniteGibbsSpec.lean", "status": "present"},
     {"kind": "machine-certificate", "path": "certs/finite_gibbs_ep/finite_gibbs_ep_cert.py", "status": "present"},
+    {"kind": "lean", "path": "Foundation/Rung0_Substrate/ProjectedReciprocalUpdate.lean", "status": "present"},
+    {"kind": "rust-reference-source", "path": "certs/finite_gibbs_ep/projected_reciprocal_update/projected_reciprocal_update.rs", "status": "present"},
+    {"kind": "machine-certificate", "path": "certs/finite_gibbs_ep/projected_reciprocal_update/projected_reciprocal_update_cert.py", "status": "present"},
+    {"kind": "design", "path": "docs/EP_RUNTIME_BRIDGE_PROJECTED_RECIPROCAL_2026-07-17.md", "status": "present"},
     {"kind": "design", "path": "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md", "status": "verified"},
     {"kind": "referee", "path": "docs/EP_RUNTIME_BRIDGE_REFEREE_V2_2026-07-11.md", "status": "verified"}
   ],
-  "strongest_falsifier": "On the Lean-exported two-state carrier, four fixed analytic fixtures must make the covariance oracle, K finite difference, and centered nudge mirror agree with second-order nudge convergence; sign, factor-of-two, one-sided, outside-energy, constant-loss, parameter-independent, invalid-configuration, ascent, and unclamped-rail controls must fail as planted. At engine depth, a later same-object Rust candidate must pass an analogous battery.",
-  "next_obligation": "Build translation validation for exact clean Rust bytes without identifying the current deterministic T=0 settler with this finite-Gibbs object: correct the clamp-grounded Hessian operator, type tolerance/plateau/max settle exits, certify positive finite configuration and per-sign error, and prove sparse/f32 scheduler traces plus projected reciprocal K_fast updates before using the rule for continual engine learning."
+  "strongest_falsifier": "On the Lean-exported two-state carrier, four fixed analytic fixtures must make the covariance oracle, K finite difference, and centered nudge mirror agree with second-order nudge convergence; sign, factor-of-two, one-sided, outside-energy, constant-loss, parameter-independent, invalid-configuration, ascent, and unclamped-rail controls must fail as planted. On the separate transaction carrier, opt0 and opt3 receipts must match an independent binary32 replay, 36 malformed or unsafe inputs must reject without partial stdout, and sign, scale, clamp, residual-storage, one-sided-write, inactive-write, and frozen-receipt mutants must fail. A later same-object engine candidate must pass this battery before runtime conformance is claimed.",
+  "next_obligation": "Expose a clean same-object engine transaction with total preflight, pair-once reciprocal commit, typed rejected/applied/changed disposition, and a structurally narrow K_fast write set; archive its exact source bytes and run the registered binary32 battery against that object. Then type tolerance/plateau/max settle exits, certify per-sign finite-depth error with overlays, homeostasis and competing writers frozen, and only afterwards test continual retention."
 }
