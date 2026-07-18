@@ -1,0 +1,36 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T03:47:57.536800Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "6f55d054756f79334c0d440aa5f23cb654905906",
+  "content_sha256": "83f9a4038e68aacb476ba3e15291fa01fee4592fd6bcbdda065f540a2a6f8505",
+  "id": "20260718T034757Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-83f9a4038e68",
+  "kind": "referee",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T014800Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d3d7d9f0b6bd",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-1718c1de6259",
+      "20260718T014932Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-23e69bfc6720",
+      "20260718T015255Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-ef8190ef6589",
+      "20260718T024133Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-b538df84e228",
+      "20260718T024134Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-57a2d2ee2987",
+      "20260718T024133Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-4abecabd9be7",
+      "20260718T025402Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-9d7709de37be",
+      "20260718T031129Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-999df0781b59",
+      "20260718T031129Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-607406be4f48",
+      "20260718T031129Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-961708b73994"
+    ],
+    "independence": "Fresh FATAL-capable rereview distinct from the v2.1 author and integrator; independently rechecked immutable history, receipt ancestry/hashes, schema meta/positive/negative cases, Lean module and aggregator in the pinned primary environment, registry/program views, source custody, packet/claim, actor separation, and execution prohibition.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_1_2026-07-18.md",
+    "review_kind": "design",
+    "reviewed_commit": "6f55d054756f79334c0d440aa5f23cb654905906",
+    "role": "referee",
+    "session": "20260718T033832Z-codex-phy-topology-referee-d8161e7c",
+    "sha256": "3a717e1d8a280d02178c3d80bb1ca421b79cdeeeeddb0402c35cbff2fce472a9",
+    "summary": "FATAL: v2.1 accepts a smooth-trivial manifest after deleting its mandatory interval certificate (planted schema suite is 7/8, contradicting receipt 999df0781b59), and mandatory M07 targets nonexistent catalog ID A0-L1 instead of A0-L1-PARALLEL.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
