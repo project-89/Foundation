@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-18T03:04:17.818664Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "124c7a417ad026e37a7dda8c97371bd3c4eb3cd4",
+  "content_sha256": "96218e8d6705e6cd8d3bf1d67ab3ffc4ae183504ab3d893a4d32c49111922c3d",
+  "id": "20260718T030417Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-96218e8d6705",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh author session for new v2.1 schema/catalog/preregistration paths; preserve v2 and its receipts unchanged, bind new hashes, validate planted cross-track and wrong-encoding negatives, then rereview."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260718T030140Z-codex-phy-topology-author-64aa430b",
+    "status": "complete",
+    "summary": "Pre-rereview self-audit found that the receipted v2 schema still allowed cross-track expected tokens and per-field encoding substitution. No receipted v2 artifact was edited: working changes were restored exactly, and the proposed strengthened schema bytes were saved outside the repository for a new immutable v2.1 path.",
+    "validation": [
+      "Restored v2 schema SHA-256 b4c353417ab99e2e2d7737cdb7fbd7e87bca1dcecd07d506253e725e7cd1bbe1; git worktree clean before handoff; no rig or scientific run."
+    ]
+  },
+  "schema_version": 1
+}
