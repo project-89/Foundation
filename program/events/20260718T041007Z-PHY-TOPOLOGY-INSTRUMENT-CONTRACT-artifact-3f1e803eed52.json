@@ -1,0 +1,22 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-18T04:10:07.040046Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "e7da0108d99a6e07063272d6a64789e59bd5f83e",
+  "content_sha256": "3f1e803eed528ef623024d82c40a7580d6ff2277c180da482cf21d24a14ee2a1",
+  "id": "20260718T041007Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3f1e803eed52",
+  "kind": "artifact",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "bytes": 32188,
+    "claim": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+    "command": "jq empty; jsonschema 4.25.1 Draft202012 meta PASS; persistent checker 7 positive/15 isolated invalid PASS; smooth deletion, null gauge, missing scalar, null homotopy, zero bytes/count all rejected; design only",
+    "kind": "fixture-schema-v2.2",
+    "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2_2026-07-18.json",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260718T035345Z-codex-phy-topology-author-fca3eec5",
+    "sha256": "4581e41fd8c43ee48b3b6dde7ea418552b3e710583dc69270dcf6ea0bf8b5f73"
+  },
+  "schema_version": 1
+}
