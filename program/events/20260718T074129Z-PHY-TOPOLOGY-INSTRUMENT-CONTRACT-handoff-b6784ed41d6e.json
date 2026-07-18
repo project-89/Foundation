@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T07:41:29.137483Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "fc98ff83e4f93a1415f403dfb2f6d4b64629c255",
+  "content_sha256": "b6784ed41d6ec32159dc2c09851f19e1b279c95c228ee052e0933dbde8336fb0",
+  "id": "20260718T074129Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-b6784ed41d6e",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct codex-phy-topology-builder session may transition frozen to building and create only the execution-forbidden candidate authorized by program lead."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T073031Z-codex-phy-topology-referee-276eb522",
+    "status": "complete",
+    "summary": "PASS-backed freeze committed at fc98ff8: six v2.2 receipt-bound design artifacts frozen; eight causally older gate artifacts superseded but retained; packet stage frozen and execution_authorized=false.",
+    "validation": [
+      "./foundationctl check --strict => PROGRAM CHECK PASS: 36 claims, 12 packets, 268 events, 18 organs, 188 Lean nodes; no Lake/full CI/build/science ran in referee stage."
+    ]
+  },
+  "schema_version": 1
+}
