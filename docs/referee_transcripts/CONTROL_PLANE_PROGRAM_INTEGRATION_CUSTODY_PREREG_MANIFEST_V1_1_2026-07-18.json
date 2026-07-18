@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "document_id": "CONTROL-PLANE-PROGRAM-INTEGRATION-CUSTODY-PREREG-MANIFEST-V1.1",
+  "version": "1.1.0",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "status": "candidate-unfrozen",
+  "purpose": "Repair only the second incorporation step rejected by the v1.0 referee while preserving the exact v1.0 anchor custody object, reviewed OPS lineage, imported cohort, audit scars, and all non-science authority boundaries.",
+  "evidence_class": "operations-governance-only",
+  "amends": {
+    "manifest": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
+    "manifest_sha256": "743d9e673804d1f1770413b70ef0c61ee9f39ca4be7da460779e1710b170ad82",
+    "fatal_report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_0_2026-07-18.md",
+    "fatal_report_sha256": "023b893e3e71e3789888ce8fd1192b358181f2be78a04487c17d2d6eb71efbb3",
+    "fatal_report_commit": "8f745c1325a61ef7f0051a9f1da56200618ec078",
+    "fatal_event_id": "20260718T182716Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-b8eab9627fa9",
+    "fatal_transition_event_id": "20260718T182810Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-532a10516983",
+    "fatal_transition_commit": "fb0a43af25d0b61147e780b89e055e13552bb85a",
+    "rule": "V1.0 bytes and history remain immutable. V1.1 is a new candidate. The author must not hand-supersede v1.0; only a future fresh PASS proposed-to-frozen lifecycle transaction may freeze the reviewed v1.1 receipt and supersede the unreviewed v1.0 receipt."
+  },
+  "fatal_closure": {
+    "finding": "V1.0 bound zero overlap only at the anchor and then unconditionally stopped on any later both-touched path, even though its lifecycle descendant necessarily both-touched both imported generated views.",
+    "repair": "Keep the anchor unchanged. At the second incorporation only, allow exactly generated/program_graph.json and generated/program_status.md to overlap, discard both parent versions, and regenerate both deterministically from merged raw records before committing. Every other overlap or conflict remains STOP.",
+    "scope": "No threshold, role, imported raw blob, anchor object, CI gate, review gate, or evidence claim is relaxed."
+  },
+  "authority_boundary": {
+    "claim_ids": [
+      "OPS-CONTROL-INTEGRITY"
+    ],
+    "prerequisite": {
+      "packet": "OPS-CONTROL-PLANE",
+      "acceptable_stages": [
+        "building",
+        "ready_to_fire"
+      ],
+      "exact_reviewed_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c"
+    },
+    "authorizes_after_fresh_prereg_pass_only": [
+      "construction of one anchor custody commit with the frozen parents and tree",
+      "one ancestry-preserving no-fast-forward incorporation into the exact builder-time lifecycle descendant",
+      "deterministic regeneration of exactly the two generated program views",
+      "one exact clean full ci/check.sh run",
+      "creation and receipt of one exact v1.1 build manifest",
+      "fresh built-rig review"
+    ],
+    "excludes": [
+      "WIRE recovery",
+      "semantic hostile rig or any Git-ref/crash/filesystem-hostile smoke surface",
+      "N2",
+      "production runtime",
+      "topology or nucleogenesis",
+      "Navier-Stokes, CLR, PDE, physics, or empirical execution",
+      "Lean or theorem promotion",
+      "claim promotion",
+      "Living Mind rung closure",
+      "integration before a fresh v1.1 prereg PASS"
+    ]
+  },
+  "anchor": {
+    "program_base_commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+    "program_base_tree": "4fe337a155bdddaed628b86541c9494dd92797e1",
+    "reviewed_ops_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c",
+    "reviewed_ops_tree": "965e18722a7f34775338b94733dbd43d6533a706",
+    "merge_base": "b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431",
+    "program_only_commits": 48,
+    "ops_only_commits": 75,
+    "exact_no_ff_parents": [
+      "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+      "63d4439e498f02004c3ea89db241d9f03db78f4c"
+    ],
+    "exact_tree": "045d48f4f0c57c43c3e9b1cfae155a0f6a724b7d",
+    "conflict_count": 0,
+    "both_touched_path_count": 0,
+    "imported_path_count": 76,
+    "imported_path_list_sha256": "bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc",
+    "rule": "These values are immutable. The builder must bind the created anchor-custody commit identity and prove its ordered parents and tree equal these values. Any parent, tree, merge-base, divergence, path, conflict, overlap, or blob drift is STOP."
+  },
+  "anchor_custody_object_contract": {
+    "construction": "After a fresh v1.1 prereg PASS and frozen-to-building transition, create exactly one commit object with ordered parents [program_base_commit, reviewed_ops_commit] and tree anchor.exact_tree. Do not cherry-pick durable events.",
+    "builder_time_bindings": [
+      "anchor_custody_commit",
+      "anchor_custody_ordered_parents",
+      "anchor_custody_tree",
+      "anchor_custody_merge_base",
+      "anchor_custody_program_only_commits",
+      "anchor_custody_ops_only_commits",
+      "anchor_custody_conflict_count",
+      "anchor_custody_both_touched_path_count"
+    ],
+    "ancestry_rule": "The created anchor-custody commit must be the exact second parent and an ancestor of the actual incorporation commit.",
+    "stop_conditions": [
+      "anchor commit parent order differs",
+      "anchor commit tree differs",
+      "reviewed OPS parent is stale, substituted, or not exactly 63d4439e498f02004c3ea89db241d9f03db78f4c",
+      "anchor merge base or 48/75 divergence differs",
+      "anchor conflict or both-touched count is nonzero",
+      "anchor object is synthesized by cherry-picking or hand-copying imported files"
+    ]
+  },
+  "imported_cohort_split": {
+    "serialization": "UTF-8 paths, LC_ALL=C bytewise sort, one LF after every path including the last",
+    "immutable_right_parent_blobs": {
+      "source_commit": "63d4439e498f02004c3ea89db241d9f03db78f4c",
+      "source_tree": "965e18722a7f34775338b94733dbd43d6533a706",
+      "count": 74,
+      "path_list_sha256": "3e8e7c1dbd866ff698500ce3e5088904e771093536f6a5846de920bc0abc0f5c",
+      "blob_binding_serialization": "path TAB mode TAB type TAB Git-object-id TAB byte-count TAB SHA-256 LF, LC_ALL=C path order",
+      "blob_binding_sha256": "a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316",
+      "anchor_tree_blob_mismatch_count": 0,
+      "paths": [
+        "AGENT.md",
+        "Foundation.lean",
+        "Foundation/Rung0_Substrate/FluidPacket.lean",
+        "STATE.md",
+        "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+        "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+        "docs/FLUID_DYNAMICS_CLAIM_LEDGER_2026-07-17.md",
+        "docs/FLUID_DYNAMICS_FRESH_FLUID_REFEREE_2026-07-18.md",
+        "docs/FLUID_DYNAMICS_FRESH_FLUID_REFEREE_OBJECT_IDENTITY_2026-07-18.md",
+        "docs/FLUID_DYNAMICS_MINE_INVENTORY_2026-07-17.md",
+        "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+        "docs/FLUID_DYNAMICS_NS_RED_TEAM_VERDICT_2026-07-18.md",
+        "docs/FLUID_DYNAMICS_WEIGHTED_GRADIENT_INTEGRATION_ADJUDICATION_2026-07-18.md",
+        "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_CURRENT_HEAD_SOFTWARE_REFEREE_2026-07-18.md",
+        "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_SOFTWARE_MANIFEST_2026-07-18.json",
+        "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_SOFTWARE_REFEREE_2026-07-18.md",
+        "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
+        "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_SOFTWARE_REFEREE_2026-07-17.md",
+        "foundationctl",
+        "generated/registry.yaml",
+        "program/README.md",
+        "program/claims/PHY-FINITE-PACKET-BILINEAR-EXPANSION.json",
+        "program/claims/PHY-NS-PACKET-DEPLETION.json",
+        "program/claims/PHY-WEIGHTED-VORTICITY-GRADIENT.json",
+        "program/events/20260717T180647Z-PHY-FLUID-MIGRATION-decision-873b2667020b.json",
+        "program/events/20260717T185003Z-PHY-FLUID-MIGRATION-handoff-aaa6526bf37b.json",
+        "program/events/20260717T185021Z-OPS-DOMAIN-ROLE-SCOPE-decision-8995971106ad.json",
+        "program/events/20260717T231024Z-PHY-FLUID-MIGRATION-handoff-2b6b5ef2cb75.json",
+        "program/events/20260717T231943Z-OPS-DOMAIN-ROLE-SCOPE-handoff-afe8663321d1.json",
+        "program/events/20260717T232152Z-OPS-DOMAIN-ROLE-SCOPE-artifact-ed9a9668788a.json",
+        "program/events/20260717T232525Z-OPS-DOMAIN-ROLE-SCOPE-handoff-267091d15c71.json",
+        "program/events/20260717T233903Z-OPS-DOMAIN-ROLE-SCOPE-referee-9b18f0f8e2db.json",
+        "program/events/20260717T233952Z-OPS-DOMAIN-ROLE-SCOPE-transition-5f5c585f62ae.json",
+        "program/events/20260718T000415Z-OPS-DOMAIN-ROLE-SCOPE-handoff-f965e565d280.json",
+        "program/events/20260718T000559Z-OPS-DOMAIN-ROLE-SCOPE-transition-66e399684144.json",
+        "program/events/20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517.json",
+        "program/events/20260718T003135Z-OPS-DOMAIN-ROLE-SCOPE-handoff-9dd4e66b4454.json",
+        "program/events/20260718T003834Z-OPS-DOMAIN-ROLE-SCOPE-referee-e457eb2c1559.json",
+        "program/events/20260718T003954Z-OPS-DOMAIN-ROLE-SCOPE-referee-45108b161665.json",
+        "program/events/20260718T004025Z-OPS-DOMAIN-ROLE-SCOPE-transition-e80308e41d64.json",
+        "program/events/20260718T004139Z-OPS-DOMAIN-ROLE-SCOPE-handoff-05d39801e902.json",
+        "program/events/20260718T004600Z-PHY-FLUID-MIGRATION-handoff-367784e76618.json",
+        "program/events/20260718T004719Z-PHY-FLUID-MIGRATION-handoff-f83367a6b86e.json",
+        "program/events/20260718T013029Z-PHY-FLUID-MIGRATION-artifact-7b0219095803.json",
+        "program/events/20260718T013254Z-PHY-FLUID-MIGRATION-handoff-2c494060328f.json",
+        "program/events/20260718T034025Z-PHY-FLUID-MIGRATION-artifact-0d1ff646f79c.json",
+        "program/events/20260718T034043Z-PHY-FLUID-MIGRATION-handoff-6cc2f2f07c2b.json",
+        "program/events/20260718T034350Z-PHY-FLUID-MIGRATION-referee-04ba8cc57541.json",
+        "program/events/20260718T034406Z-PHY-FLUID-MIGRATION-handoff-b4e9bd1ea06a.json",
+        "program/events/20260718T034632Z-PHY-FLUID-MIGRATION-handoff-e1ec1e78eecf.json",
+        "program/events/20260718T034925Z-PHY-FLUID-MIGRATION-handoff-add9f8cd5f5a.json",
+        "program/events/20260718T035424Z-PHY-FLUID-MIGRATION-handoff-a9b08b3cb1da.json",
+        "program/events/20260718T040125Z-PHY-FLUID-MIGRATION-referee-1e3391022f0b.json",
+        "program/events/20260718T040214Z-PHY-FLUID-MIGRATION-handoff-19695617907e.json",
+        "program/events/20260718T045600Z-PHY-FLUID-MIGRATION-handoff-3bba8fba63b2.json",
+        "program/events/20260718T062728Z-OPS-CONTROL-PLANE-handoff-a7a6f7a2aebf.json",
+        "program/events/20260718T114218Z-OPS-CONTROL-PLANE-handoff-a13959828f40.json",
+        "program/events/20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1.json",
+        "program/events/20260718T120236Z-OPS-CONTROL-PLANE-handoff-05862d0f260a.json",
+        "program/events/20260718T133102Z-OPS-CONTROL-PLANE-referee-d2667ab8673e.json",
+        "program/events/20260718T133155Z-OPS-CONTROL-PLANE-handoff-04358daf3c4b.json",
+        "program/events/20260718T163757Z-PHY-FLUID-MIGRATION-referee-76252b4c0bbc.json",
+        "program/events/20260718T163920Z-PHY-FLUID-MIGRATION-handoff-74ad9b655537.json",
+        "program/events/20260718T165540Z-PHY-FLUID-MIGRATION-handoff-8fea500b0116.json",
+        "program/events/20260718T171046Z-OPS-CONTROL-PLANE-referee-4d03dd30de1e.json",
+        "program/events/20260718T171153Z-OPS-CONTROL-PLANE-transition-014758e3d809.json",
+        "program/events/20260718T171619Z-OPS-CONTROL-PLANE-handoff-1de278a39b8d.json",
+        "program/packets/OPS-CONTROL-PLANE.json",
+        "program/packets/OPS-DOMAIN-ROLE-SCOPE.json",
+        "program/packets/PHY-FLUID-MIGRATION.json",
+        "program/policy.json",
+        "program/schema/packet.schema.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ],
+      "rule": "Every path must have exactly the source-commit mode, type, Git object ID, byte count, and SHA-256 encoded by the binding digest. No edit, normalization, conflict resolution, or substitution is authorized."
+    },
+    "derived_generated_view_exceptions": {
+      "count": 2,
+      "path_list_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+      "paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md"
+      ],
+      "rule": "These are the only imported paths that may be both-touched during the second incorporation. Both parent versions must be discarded; both files must be regenerated solely by foundationctl render from the fully merged raw records before the no-fast-forward incorporation commit. No hand edit, ours/theirs retention, partial merge, or third generated path is allowed."
+    },
+    "union_assertion": {
+      "count": 76,
+      "path_list_sha256": "bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc",
+      "intersection_count": 0,
+      "rule": "The 74 immutable paths and two derived-view paths are disjoint and their sorted union is exactly the frozen v1.0 76-path cohort."
+    }
+  },
+  "lifecycle_descendant_contract": {
+    "authoring_baseline": {
+      "commit": "950ca0e0b318968f3be93b5cc6891b651f2a6f9d",
+      "tree": "34613998ace441287095308d67641323dd2dd0e9",
+      "tail_base": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+      "tail_path_count": 13,
+      "tail_path_list_sha256": "615f5d8bcbb2dec9edcd32a7fa498b5cc3135d98cfbe596fb8dfd0f522a7d09e",
+      "imported_intersection_count": 2,
+      "imported_intersection_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+      "unauthorized_tail_path_count": 0
+    },
+    "reviewed_lifecycle_descendant": "The future v1.1 referee event must bind the exact committed v1.1 report and receipt. The future proposed-to-frozen transition and its artifact-rotation snapshot must be committed. The builder-time left parent must descend from the introduction commits of both that exact PASS event and that exact frozen transition.",
+    "builder_time_bindings": [
+      "v1_1_referee_report_commit",
+      "v1_1_referee_event_id and introduction commit",
+      "v1_1_freeze_transition_event_id and introduction commit",
+      "actual_builder_time_left_parent and tree",
+      "all tail paths changed from 089616b14314295e9b5bf41b46ea9bfd7d57e01f to the actual left parent",
+      "tail path count and LC_ALL=C newline-list SHA-256",
+      "tail blob identity table and digest",
+      "tail intersection with the 76 imported paths",
+      "tail paths outside the exact allowed lifecycle surface"
+    ],
+    "allowed_tail_surface": {
+      "exact_paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json",
+        "program/events/20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3.json"
+      ],
+      "exact_packet_artifact_paths": [
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_0_2026-07-18.md",
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
+        "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_1_2026-07-18.md"
+      ],
+      "event_rule": "Every other tail path under program/events must be an exact immutable JSON event whose packet field is OPS-PROGRAM-INTEGRATION-CUSTODY, whose event ID and introduction commit are enumerated in the build manifest, and whose kind/actor/role/session are consistent with this packet's recorded author, referee, or builder lifecycle. No prefix or packet field alone grants authority.",
+      "premerge_exclusion": "Neither v1.0 build artifact, the v1.1 build manifest, nor the v1.1 built-referee report may exist in the builder-time left parent. Those are respectively obsolete or post-incorporation artifacts.",
+      "rule": "Every tail path must be enumerated and digested in the build manifest and must satisfy exactly one allowed category. A path outside this surface is STOP."
+    },
+    "ancestry_rule": "The actual builder-time left parent must be a descendant of the v1.1 reviewed/frozen lifecycle and of authoring baseline 950ca0e0b318968f3be93b5cc6891b651f2a6f9d. Non-descendant, rewritten, rebased, or substituted left ancestry is STOP.",
+    "overlap_rule": "The builder-time tail may intersect the 76-path imported cohort in exactly the two derived generated views and no other path."
+  },
+  "second_incorporation_contract": {
+    "merge_method": "one no-fast-forward ancestry-preserving merge; no cherry-picks",
+    "ordered_parents": [
+      "actual_builder_time_left_parent",
+      "exact_anchor_custody_commit"
+    ],
+    "merge_base": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+    "allowed_both_touched_paths": [
+      "generated/program_graph.json",
+      "generated/program_status.md"
+    ],
+    "allowed_both_touched_path_count": 2,
+    "allowed_both_touched_path_list_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+    "unresolved_conflict_count": 0,
+    "raw_record_rule": "All non-view paths must merge without conflict. The 74 immutable paths must equal the exact OPS right-parent bindings. The packet lifecycle tail remains from the left parent. Any raw-record conflict or overlap outside the two views is STOP.",
+    "generated_view_rule": "Before creating the incorporation commit, remove both parent resolutions for both generated views and run foundationctl render once against the merged raw records. Commit only the deterministic regenerated bytes. Then foundationctl render --check must pass.",
+    "builder_time_bindings": [
+      "actual incorporation ordered parent commits and parent trees",
+      "actual incorporation commit and tree",
+      "actual merge base",
+      "exact both-touched path set and digest",
+      "unresolved conflict count",
+      "74 immutable imported blob binding digest",
+      "left-tail path and blob digests",
+      "regenerated generated/program_graph.json blob, bytes, and SHA-256",
+      "regenerated generated/program_status.md blob, bytes, and SHA-256"
+    ],
+    "stop_conditions": [
+      "actual first parent is not the exact builder-time left parent",
+      "actual second parent is not the exact anchor-custody commit",
+      "actual left parent is not a descendant of the frozen v1.1 lifecycle",
+      "reviewed OPS commit is not exact",
+      "any third both-touched path appears",
+      "any unresolved conflict appears",
+      "any of the 74 immutable bindings differs",
+      "any unauthorized lifecycle-tail path appears",
+      "either generated view retains an ours, theirs, hand-edited, or non-rendered blob",
+      "render --check or strict validation fails"
+    ]
+  },
+  "static_prereg_predicates": [
+    {
+      "id": "P01-ANCHOR-EXACT",
+      "polarity": "positive",
+      "setup": "Anchor commit has ordered parents 089616b14314295e9b5bf41b46ea9bfd7d57e01f and 63d4439e498f02004c3ea89db241d9f03db78f4c, tree 045d48f4f0c57c43c3e9b1cfae155a0f6a724b7d, merge base b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431, divergence 48/75, zero conflicts, zero both-touched paths, and exact 76-path digest.",
+      "expected": "ACCEPT anchor custody object."
+    },
+    {
+      "id": "P02-TWO-VIEW-REGEN",
+      "polarity": "positive",
+      "setup": "The actual descendant is valid, all tail paths are allowed, the both-touched set is exactly the two generated views, no other conflict exists, both views are discarded and regenerated from merged raw records, and render --check passes.",
+      "expected": "ACCEPT the exact two-view overlap only."
+    },
+    {
+      "id": "P03-IMMUTABLE-74",
+      "polarity": "positive",
+      "setup": "All 74 non-view imported paths match source commit 63d4439e498f02004c3ea89db241d9f03db78f4c at binding digest a140629ca85b0ad31c79f5b87fdc05eb79fe010bc2f0fa6005acf0a1fea32316.",
+      "expected": "ACCEPT immutable ancestry custody without edit authority."
+    },
+    {
+      "id": "N01-THIRD-OVERLAP",
+      "polarity": "negative",
+      "mutation": "Add any third path to the both-touched set, including generated/registry.yaml.",
+      "expected": "STOP before incorporation commit."
+    },
+    {
+      "id": "N02-CONFLICT",
+      "polarity": "negative",
+      "mutation": "Introduce one unresolved conflict on any raw or generated path.",
+      "expected": "STOP before incorporation commit."
+    },
+    {
+      "id": "N03-WRONG-OPS-PARENT",
+      "polarity": "negative",
+      "mutation": "Use any stale, descendant, ancestor, or alternative OPS parent instead of exact 63d4439e498f02004c3ea89db241d9f03db78f4c.",
+      "expected": "STOP; do not construct or incorporate the anchor."
+    },
+    {
+      "id": "N04-NON-DESCENDANT-LEFT",
+      "polarity": "negative",
+      "mutation": "Use a builder-time left parent that does not descend from the exact v1.1 PASS event and frozen transition introduction commits.",
+      "expected": "STOP; rewritten or parallel lifecycle ancestry is not accepted."
+    },
+    {
+      "id": "N05-UNAUTHORIZED-TAIL",
+      "polarity": "negative",
+      "mutation": "Add any tail path outside the exact packet artifact paths, packet JSON, two views, authorized bootstrap closure, or a parsed event for this packet.",
+      "expected": "STOP and require a new versioned preregistration."
+    },
+    {
+      "id": "N06-HAND-EDITED-VIEW",
+      "polarity": "negative",
+      "mutation": "Retain ours/theirs for either view or alter either rendered byte after foundationctl render.",
+      "expected": "STOP on blob mismatch or render --check failure."
+    },
+    {
+      "id": "N07-ANCHOR-DRIFT",
+      "polarity": "negative",
+      "mutation": "Change any anchor parent, parent order, tree, merge base, divergence count, imported path, blob, historical whitespace byte, or zero-conflict/zero-overlap fact.",
+      "expected": "STOP and require a new versioned preregistration."
+    }
+  ],
+  "historical_whitespace_exception": {
+    "path": "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+    "lines": [
+      3,
+      4
+    ],
+    "bytes": 4604,
+    "sha256": "36b724a1c8c4f4886e181c1b67bc3e6c24f9600dd4da4acea71c5ed195fc62a0",
+    "disposition": "PRESERVE-BYTES",
+    "rule": "The imported blob is one of the 74 immutable bindings. The trailing spaces are an audit scar, not formatting authority."
+  },
+  "bootstrap_governance_scars": {
+    "aborted_bootstrap_handoff": {
+      "event_id": "20260718T174502Z-OPS-CONTROL-PLANE-handoff-2950763f74ad",
+      "content_sha256": "2950763f74ad025beb75b4caaf54d9178c5920d1d5b303f8a1717e384c82b5a9",
+      "introduction_commit": "089616b14314295e9b5bf41b46ea9bfd7d57e01f"
+    },
+    "authorized_packet_decision": {
+      "event_id": "20260718T175015Z-OPS-PROGRAM-INTEGRATION-CUSTODY-decision-3008d5981d70",
+      "content_sha256": "3008d5981d7037e47b546bbb644c3da7dd0cd302abd9645a34b46114a752a15f",
+      "introduction_commit": "337b0cf07fc43ed845d935e9244f8ed7ac280191"
+    },
+    "authorized_bootstrap_closure": {
+      "event_id": "20260718T175723Z-OPS-CONTROL-PLANE-handoff-66782d1dc3d3",
+      "content_sha256": "66782d1dc3d3a45f7a5560a6ba7ffee06f7ffacd137d9c262122fe0966764834",
+      "introduction_commit": "52fbcd8288608ad4691a25c1e4ea2aeccf62527f"
+    },
+    "scope_expansion_handoff": {
+      "event_id": "20260718T184334Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-419e06f22b35",
+      "content_sha256": "419e06f22b35dcc11bba19b11fea51b7521a3255f8d126c4bc633f311da29974",
+      "introduction_commit": "950ca0e0b318968f3be93b5cc6891b651f2a6f9d",
+      "scope_commit": "4ac421d92ce271385eeb421284316bd6ed2dad8c",
+      "scope_tree": "7d376185b734cfc2cfe66ca6ba7391d8d2504efc",
+      "expanded_scope_count": 85,
+      "expanded_scope_list_sha256": "338f26ea1da0711fdf2846b709554257ac52c75a5a7baee6997b9b5f95506f12"
+    },
+    "rule": "All scars remain immutable and confer no general program/events or directory authority."
+  },
+  "build_manifest_requirements": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_1_2026-07-18.json",
+    "required_bindings": [
+      "exact v1.1 prereg manifest receipt and fresh frozen review/transition",
+      "exact anchor-custody commit identity, ordered parents, tree, merge base, 48/75 divergence, path digest, conflict count, and overlap count",
+      "exact v1.1 reviewed lifecycle commit, PASS event/commit, freeze event/commit, actual builder-time left parent/tree, and ancestry proofs",
+      "complete builder-time tail path list, count, path digest, blob table/digest, exact allowed-surface classification, and zero unauthorized paths",
+      "exact actual incorporation commit/tree/ordered parents/merge base",
+      "exact two-view overlap set and digest, zero other overlap, and zero unresolved conflicts",
+      "74 immutable right-parent blob path/binding digests",
+      "regenerated program_graph and program_status Git blob, byte count, and SHA-256 identities",
+      "foundationctl check --strict result and census",
+      "foundationctl render --check PASS",
+      "exact clean preflight branch/HEAD/tree/porcelain",
+      "one and only one full /bin/bash ci/check.sh invocation",
+      "full-CI start/end/wall time/exit, immutable log path, mode, byte count, and SHA-256",
+      "all negative/static predicate results",
+      "explicit exclusions and no claim/rung/science promotion"
+    ],
+    "artifact_rule": "Register exactly one present built_candidate receipt for this exact v1.1 build manifest. Do not edit the historical execution manifest or any unrelated packet.",
+    "review_rule": "A genuinely fresh actor fresh-program-custody-built-referee must review the exact build manifest, incorporation object, receipts, immutable CI log, predicates, and exclusions and may return FATAL. No ready_to_fire or integration credit precedes PASS."
+  },
+  "lifecycle_contract": {
+    "author_transaction": "Register exactly one v1.1 freeze_candidate receipt, then transition referee_blocked to proposed using the assigned author. Leave v1.0 and v1.1 candidates present; do not hand-edit status.",
+    "fresh_prereg_review": "A genuinely fresh assigned referee writes a new v1.1 report, records a prereg verdict against the exact report commit and exact v1.1 receipt, and only on PASS performs proposed to frozen in the same uncommitted packet/event transaction.",
+    "rotation_rule": "The control plane's review-bound proposed-to-frozen transition must promote only the reviewed v1.1 receipt present-to-frozen and rotate the unreviewed v1.0 receipt present-to-superseded. Any different artifact snapshot is STOP.",
+    "builder_rule": "Only after frozen-to-building by the distinct assigned builder may anchor construction, incorporation, regenerated views, exact full CI, and build-manifest receipt begin."
+  },
+  "outcome_tokens": {
+    "prereg_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-1-PREREG-PASS",
+    "prereg_fail": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-1-PREREG-STOP",
+    "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-1-BUILD-PASS",
+    "build_fail": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-1-BUILD-STOP"
+  },
+  "next_action": "Register this exact v1.1 manifest as one present freeze candidate, transition referee_blocked to proposed without manually rotating artifacts, render and strict-check, close the author session, and stop for a genuinely fresh v1.1 prereg referee. No merge, build, CI, or integration is authorized by authoring."
+}
