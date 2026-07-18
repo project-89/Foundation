@@ -1,0 +1,26 @@
+{
+  "actor": "codex-ear-mouth-builder",
+  "at": "2026-07-18T16:05:36.902270Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "ddd3bc9a8f2fc550f45962adcfc2dcc946bdf2c7",
+  "content_sha256": "80e93253dc86e743123e4506ea430ff0340025dfc16145ea0e249a91952665b6",
+  "id": "20260718T160536Z-LM-SEMANTIC-EAR-MOUTH-handoff-80e93253dc86",
+  "kind": "handoff",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commission a genuinely fresh built_rig_referee for exact a4225d3 source and the two ddd3bc9 receipt IDs. Review must be able to return FATAL and may only assess the pure model/static surface. Do not transition building to ready_to_fire; any PASS is nonpromoting and grants zero production, calibration, science, claim, or rung authority."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T154756Z-codex-ear-mouth-builder-b20f3cfc",
+    "status": "complete",
+    "summary": "Built only the frozen v1.6 pure safe surface. Lifecycle began at committed transition 17926324; exact two-file source commit a4225d3fe8dca91fb667c4aa23d55524b3d89ed7 has model 32094 bytes SHA-256 2aa823e2a25e082033f12617768e9980377dc765674bdf3d765a12a6c86be550 and AST checker 15596 bytes SHA-256 535059871cc9615d9c4f1d9d0d69f4900575127a0a532310106625e7bdf30952. Receipt commit ddd3bc9a8f2fc550f45962adcfc2dcc946bdf2c7 binds exactly two present built_candidate receipts. No historical rig, host-control route, production adapter, calibration, science, claim, rung, or ready_to_fire action occurred.",
+    "validation": [
+      "AST-only checker PASS before and after model execution; pure-model self-test PASS; ten frozen object bytes/digests and receipt ancestry PASS; jq/diff-check PASS; foundationctl check --strict PASS at 26 claims, 9 packets, 212 events, 18 organs, 187 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
