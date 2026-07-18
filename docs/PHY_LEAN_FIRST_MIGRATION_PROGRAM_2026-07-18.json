@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0.0",
+  "id": "PHY-LEAN-FIRST-MIGRATION-PROGRAM-2026-07-18",
+  "program_packet": "PHY-LEAN-FIRST-MIGRATION",
+  "first_open_packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "created_at": "2026-07-18",
+  "purpose": "Preserve the audited parent physics corpus while admitting only exact finite claims into Foundation and enforcing topology-before-particle-before-conformance-before-force/atomic-before-large-scale order.",
+  "audit_anchor": {
+    "packet": "PHY-NUCLEOGENESIS-AUDIT",
+    "r1_artifact_candidate": "bba692fd529d132ee42ecd957d34dc743d2ab966",
+    "r1_fatal_event_id": "20260718T000728Z-PHY-NUCLEOGENESIS-AUDIT-referee-44254009ae6a",
+    "r1_fatal_event_commit": "997259e4e88d6b668db21976799437eb0ef149f7",
+    "r2_artifact_candidate": "2a96ab883765da90a3e52bd663842523bc53be7b",
+    "r2_report_commit": "d938727bbc53ff6bae9065020523b789b951afed",
+    "r2_referee_event_id": "20260718T005246Z-PHY-NUCLEOGENESIS-AUDIT-referee-c5388e5aa253",
+    "r2_referee_event_commit": "b1904b967dd5b31093e1e56ab37d82b551afe25f",
+    "r2_verdict": "PASS-WITH-PUNCHES",
+    "audit_handoff_commit": "194347b2513e3be3ca1fa7aeeb854500c945cc7e"
+  },
+  "immutable_provenance": [
+    {
+      "generation": "R1-OMISSION-PRESERVED",
+      "kind": "dependency-graph",
+      "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_2026-07-17.json",
+      "sha256": "de08130f42036e3e0ab78b1ebe2efd1d2d12ce26e44060b0ca8e3052435e0e33",
+      "bytes": 54145,
+      "artifact_commit": "851c2e880eb9e54b72abcd2ec5cb26664abf947f",
+      "receipt_event_id": "20260717T225534Z-PHY-NUCLEOGENESIS-AUDIT-artifact-7bd134602c93",
+      "meaning": "Original 67-node/88-edge/23-contradiction graph; keeps the fatal five-edge omission visible."
+    },
+    {
+      "generation": "R1-FATAL",
+      "kind": "referee-report",
+      "path": "docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_REFEREE_2026-07-17.md",
+      "sha256": "df73f84370fcecc1360a10fb880f8cfebcb8cd5f651c20ae9075dacdc950af69",
+      "bytes": 8075,
+      "artifact_commit": "ba9f89f86ade1381db95be61833a3e2d235cc124",
+      "meaning": "FATAL F1 found the missing direct topology-meter consumers."
+    },
+    {
+      "generation": "R2-REPAIR",
+      "kind": "dependency-graph-r2",
+      "path": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json",
+      "sha256": "ec575fd10952e4c7427b5c71d41338a255227fec50ea79a4ccda22aad0ada60a",
+      "bytes": 59131,
+      "artifact_commit": "58770871687e348a27c90404ca7f50a2ddd400b2",
+      "receipt_event_id": "20260718T003625Z-PHY-NUCLEOGENESIS-AUDIT-artifact-39518e3f8f14",
+      "meaning": "67 nodes, 93 edges and 23 contradictions; E001-E088 are exact predecessor records and E089-E093 propagate the failed meter into all five omitted consumers."
+    },
+    {
+      "generation": "R2-REPAIR",
+      "kind": "graph-checker",
+      "path": "docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py",
+      "sha256": "1414d6224299ca0f1fbd3f41ac8ec0a60321308476189b1a4be23f672fd7cfa5",
+      "bytes": 13054,
+      "artifact_commit": "58770871687e348a27c90404ca7f50a2ddd400b2",
+      "receipt_event_id": "20260718T003656Z-PHY-NUCLEOGENESIS-AUDIT-artifact-95334edde3af",
+      "meaning": "Standalone structural and history-preservation guard; not a physical instrument certificate."
+    },
+    {
+      "generation": "R2-REVIEW",
+      "kind": "referee-report",
+      "path": "docs/referee_transcripts/PHY_NUCLEOGENESIS_AUDIT_R2_REFEREE_2026-07-18.md",
+      "sha256": "b8abc3892a3a33512367320efc17affcec00a192c097cbeb7f06b40151caebf3",
+      "bytes": 10419,
+      "artifact_commit": "d938727bbc53ff6bae9065020523b789b951afed",
+      "meaning": "PASS-WITH-PUNCHES repairs the audit graph only; it explicitly denies physics promotion."
+    },
+    {
+      "generation": "FULL-AUDIT-CUSTODY",
+      "kind": "source-artifact-inventory",
+      "path": "docs/PHY_NUCLEOGENESIS_AUDIT_INVENTORY_2026-07-17.md",
+      "sha256": "10f3751534cfcad7eabad803302dc30b419a9b7108c2f23631f5117c4218f7a8",
+      "bytes": 22529,
+      "artifact_commit": "4501a5345f3a904edf896bd8f84cc3dc7b02812c",
+      "meaning": "Parent commits, blobs, worktree hashes, dirt and old result artifacts remain the provenance source of record."
+    },
+    {
+      "generation": "FULL-AUDIT-CUSTODY",
+      "kind": "rust-reproducibility-manifest",
+      "path": "docs/PHY_NUCLEOGENESIS_REPRO_MANIFEST_2026-07-17.json",
+      "sha256": "82d9c2762cc218591db9328332425831b150b5e9328174c29326d5d47b8fa1f4",
+      "bytes": 15676,
+      "artifact_commit": "1886a58bbe4885a675b5806dae8efa6bfacf2728",
+      "meaning": "Historical commands and outputs remain retrospective and are not upgraded to replication."
+    }
+  ],
+  "epistemic_rule": {
+    "edge_vocabulary_source": "docs/PHY_NUCLEOGENESIS_DEPENDENCY_GRAPH_R2_2026-07-18.json",
+    "formalization_policy": "Lean files may state only exact definitions, finite algebra, invariants, bounds and explicitly conditional bridge theorems. They may not encode a physical label as an axiom and report it as derived.",
+    "software_policy": "Rust execution establishes only the behavior of exact imported code/config bytes.",
+    "nature_policy": "Neither Lean proof nor cross-language conformance is evidence that nature instantiates the model.",
+    "identity_policy": "Topology, persistence, co-location and point numerical agreement never establish particle, atom, nucleus or force identity without discriminating observables and adversarial alternatives."
+  },
+  "r2_punch_gates": [
+    {
+      "id": "P1-STRICT-EXECUTION",
+      "finding": "The graph checker is standalone and is not wired into Foundation strict CI.",
+      "topology_entry_requirement": "The successor rig must make its automatic checks mandatory through strict CI or a separately content-addressed execution receipt reviewed before use."
+    },
+    {
+      "id": "P2-SOURCE-BYTE-BINDING",
+      "finding": "Line-anchor strings do not themselves hash or parse the moving parent source.",
+      "topology_entry_requirement": "Import exact source snapshots or provenance records for every implemented function and transitive definition before formalizing it."
+    },
+    {
+      "id": "P3-AUTOMATIC-NEGATIVES",
+      "finding": "Planted graph mutations are not a built-in default checker mode.",
+      "topology_entry_requirement": "Ship automatic negative regressions for source drift, missing edges, sign/orientation corruption, gauge-action corruption and tolerance weakening."
+    }
+  ],
+  "rungs": [
+    {
+      "order": 1,
+      "id": "TOPOLOGY-INSTRUMENT",
+      "claim": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+      "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+      "state": "scout-open-design-only",
+      "requires": ["PHY-NUCLEOGENESIS-AUDIT R2 review recorded"],
+      "allowed_now": ["exact source imports", "Lean specification", "preregistration design", "fixture and automatic-negative design"],
+      "forbidden_now": ["rig execution", "particle interpretation", "genesis", "universe", "transmutation"],
+      "lean_targets": [
+        "Exact local identity evaluation of the current Rust formula",
+        "Exact total scaling on the certified degree-four finite graph",
+        "Definitions of identity/global/local-gauge null, orientation/sign and additive-scope contracts"
+      ],
+      "conformance": "Rust, Lean evaluation and independent reference expose every local and aggregate value over identical fixtures.",
+      "strongest_nulls": ["identity", "globally rotated identity", "locally gauge-equivalent identity", "smooth homotopically trivial textures", "randomized trivial controls"],
+      "planted_positive": "A separately specified oriented finite complex with known degree and frozen SU(2)/S3 lift data.",
+      "both_way_tokens": ["TOPOLOGY_INSTRUMENT_VALID", "TOPOLOGY_INSTRUMENT_INVALID"],
+      "exit_gate": "All null, positive, scale and conformance conditions pass under independent adjudication. INVALID or VOID opens no downstream packet."
+    },
+    {
+      "order": 2,
+      "id": "ELECTRON-CANDIDATE",
+      "claim": "PHY-ELECTRON-SLICE-CERTIFICATE",
+      "packet": null,
+      "state": "claim-only-blocked",
+      "requires": ["TOPOLOGY_INSTRUMENT_VALID"],
+      "precise_scope": "Finite carrier, winding/representation/response observables and explicit negative alternatives.",
+      "identity_bridges": ["electric charge", "transverse photon coupling", "Lorentz/Dirac structure", "spin", "fermionic statistics", "locality/unitarity", "mass"],
+      "preserved_negative": "The scalar cosine excitation is C-even/neutral and its charged trilinear vertex vanishes; Wilson charge is an added axiom."
+    },
+    {
+      "order": 2,
+      "id": "PROTON-CANDIDATE",
+      "claim": "PHY-PROTON-SLICE-CERTIFICATE",
+      "packet": null,
+      "state": "claim-only-blocked",
+      "requires": ["TOPOLOGY_INSTRUMENT_VALID"],
+      "precise_scope": "Finite texture charge, energy and stability with matched reference controls.",
+      "identity_bridges": ["electric charge", "baryon number", "spin", "fermionic statistics", "mass gap", "form factor", "gauge representation"],
+      "preserved_negative": "A stable or growing texture and target-guided mass formula are not a physical proton."
+    },
+    {
+      "order": 3,
+      "id": "PARTICLE-CONFORMANCE",
+      "claim": "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+      "packet": null,
+      "state": "claim-only-blocked",
+      "requires": ["certified finite electron-candidate slice", "certified finite proton-candidate slice"],
+      "exit_gate": "Every content-addressed local/aggregate value agrees across three independent carriers within frozen exact or numeric bounds.",
+      "interpretation_guard": "Conformance is translation validation, not nature evidence."
+    },
+    {
+      "order": 4,
+      "id": "FORCE-INSTRUMENTS",
+      "claim": "PHY-FORCE-INSTRUMENT-CERTIFICATES",
+      "packet": null,
+      "state": "claim-only-blocked",
+      "requires": ["PARTICLE-CONFORMANCE complete"],
+      "finite_targets": ["EM sign/geometry analytic fixtures", "Wilson-loop size scaling", "gravity Poisson/source/dimension fixtures"],
+      "excluded": ["weak/electroweak", "continuum Maxwell", "continuum Yang-Mills", "Einstein dynamics"]
+    },
+    {
+      "order": 5,
+      "id": "ATOMIC-NUCLEAR-SPECTROSCOPY",
+      "claim": "PHY-ATOMIC-NUCLEAR-SPECTROSCOPY",
+      "packet": null,
+      "state": "claim-only-blocked",
+      "requires": ["electron candidate complete", "proton candidate complete", "particle conformance complete", "finite force instruments complete"],
+      "finite_targets": ["hydrogen bound-state spectrum and binding", "independently discriminated neutron", "deuteron spectrum and binding", "product/conservation accounting before transmutation"],
+      "preserved_negatives": ["co-location is not 1s spectroscopy", "opposite winding is not a neutron", "aggregate topology ratio is not deuterium", "four-center growth is not nucleosynthesis"]
+    },
+    {
+      "order": 5,
+      "id": "WEAK-ELECTROWEAK-OPEN",
+      "claim": "PHY-WEAK-ELECTROWEAK-BRIDGE",
+      "packet": null,
+      "state": "explicitly-open-unimplemented",
+      "requires_for_future_implementation": ["exact source provenance", "field/representation", "coupling", "update law", "observables", "mixing and W/Z falsifiers"],
+      "blocks": ["all-four-forces claim", "universe verdict", "Standard Model claim"]
+    },
+    {
+      "order": 6,
+      "id": "LARGE-SCALE-SIMULATIONS",
+      "claim": "PHY-LARGE-SCALE-SIMULATION-GATE",
+      "packet": null,
+      "state": "closed",
+      "requires": ["all consumed instrument packets complete", "atomic/nuclear prerequisites complete", "weak/electroweak implemented for any all-four-force run", "frozen preregistration", "built-rig review", "verified execution manifest"],
+      "campaigns": ["genesis", "universe", "nucleogenesis", "transmutation", "large-scale force-sector runs"],
+      "vehicle_accounting": ["lattice", "dimension", "boundary conditions", "initial fields", "couplings and energy", "stochastic forcing", "seed", "update laws", "schedules", "measurement instruments"],
+      "authorization": false
+    }
+  ],
+  "current_authorization": {
+    "source_imports": "topology packet only",
+    "lean_specification": "topology packet only",
+    "preregistration_design": "topology packet only",
+    "instrument_execution": false,
+    "particle_packets": false,
+    "force_packets": false,
+    "atomic_or_nuclear_packets": false,
+    "weak_or_electroweak_packet": false,
+    "expensive_runs": false
+  },
+  "not_claimed": [
+    "physical electron",
+    "physical proton or neutron",
+    "hydrogen or deuterium spectrum",
+    "nucleosynthesis or transmutation",
+    "complete electromagnetic, strong, weak/electroweak or gravitational sector",
+    "Standard Model or all physical laws",
+    "matter creation from nothing or physical vacuum"
+  ],
+  "next_falsifiable_rung": "Produce an immutable topology preregistration/specification candidate that closes P1-P3 by design; obtain a fresh design referee before any fixture execution."
+}
