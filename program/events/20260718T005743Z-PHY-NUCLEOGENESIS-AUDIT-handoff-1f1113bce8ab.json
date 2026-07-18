@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-audit-integrator",
+  "at": "2026-07-18T00:57:43.889404Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "753e20f2eb626b6406be2cd1eee30dae8a5cf0d0",
+  "content_sha256": "1f1113bce8ab5ee7d9d880e9c00662b2885c163b66d77364fc753a922453b9da",
+  "id": "20260718T005743Z-PHY-NUCLEOGENESIS-AUDIT-handoff-1f1113bce8ab",
+  "kind": "handoff",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Bootstrap the separate PHY-LEAN-FIRST-MIGRATION program and open only the PHY-TOPOLOGY-INSTRUMENT-CONTRACT scout; downstream physical rungs remain gated."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T005556Z-codex-phy-audit-integrator-1a5a16b7",
+    "status": "complete",
+    "summary": "Bound the immutable R2 PASS-WITH-PUNCHES review into the audit packet and claim at 753e20f. Preserved R1 FATAL, R2 graph/checker/addendum receipts, report/event commits, and all three material punches. No source artifact, parent byte, Lean file, Rust code, or simulation was modified or run.",
+    "validation": [
+      "foundationctl check --strict PASS: 27 claims, 10 packets, 213 events, 18 organs, 187 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
