@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-audit-integrator",
+  "at": "2026-07-18T00:40:52.936415Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "2a96ab883765da90a3e52bd663842523bc53be7b",
+  "content_sha256": "a731a5ee60539b2121bc426d9bb97ac51fde6daab2217eca787d93ef4aa5da6f",
+  "id": "20260718T004052Z-PHY-NUCLEOGENESIS-AUDIT-handoff-a731a5ee6053",
+  "kind": "handoff",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh auditor codex-phy-audit-r2-referee must review exact candidate 2a96ab883765da90a3e52bd663842523bc53be7b and receipt cohort 39518e3f8f14/95334edde3af/a28f239b5996, reproduce positive and planted-negative checks, and issue a material adversarial verdict. No slice or simulation before verdict."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T003050Z-codex-phy-audit-integrator-f2da1174",
+    "status": "complete",
+    "summary": "Repaired fatal F1 without rewriting verified R1 bytes. Immutable candidate 2a96ab883765da90a3e52bd663842523bc53be7b binds R2 graph (67/93/23), fail-closed checker, repair addendum, and three artifact receipts. Added E089-E093 with exact Rust anchors and computation-only caveats; preserved E001-E088 and predecessor hash exactly.",
+    "validation": [
+      "PASS: Python 3.9 graph check; planted deletion of E089 rejected; reclassification of retired E021 rejected; predecessor SHA/bytes exact; foundationctl check --strict PASS 27 claims, 10 packets, 210 events, 18 organs, 187 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
