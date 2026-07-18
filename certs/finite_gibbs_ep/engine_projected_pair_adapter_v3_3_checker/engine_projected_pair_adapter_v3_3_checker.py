@@ -1866,14 +1866,18 @@ def verify_manifest_binding_boundary(root: Path) -> dict[str, Any]:
         },
     }
     require(bound == expected_bound, "E_MANIFEST_BINDING_SCOPE", repr(bound))
-    checker_keys: list[str] = []
+    checker_identity_keys: list[str] = []
+    non_identity_checker_rules: list[str] = []
     stack: list[Any] = [manifest]
     while stack:
         item = stack.pop()
         if isinstance(item, dict):
             for key, value in item.items():
-                if "checker" in str(key).lower() or "certificate" in str(key).lower():
-                    checker_keys.append(str(key))
+                normalized_key = str(key).lower()
+                if normalized_key == "checker_rule":
+                    non_identity_checker_rules.append(str(key))
+                elif "checker" in normalized_key or "certificate" in normalized_key:
+                    checker_identity_keys.append(str(key))
                 stack.append(value)
         elif isinstance(item, list):
             stack.extend(item)
@@ -1883,7 +1887,16 @@ def verify_manifest_binding_boundary(root: Path) -> dict[str, Any]:
         if isinstance(item, dict)
         and ("checker" in str(item.get("path", "")).lower() or "certificate" in str(item.get("path", "")).lower())
     ]
-    require(not checker_keys and not checker_files, "E_MANIFEST_CHECKER_SCOPE", repr(checker_keys + checker_files))
+    require(
+        non_identity_checker_rules == ["checker_rule"],
+        "E_MANIFEST_CHECKER_SCOPE",
+        repr(non_identity_checker_rules),
+    )
+    require(
+        not checker_identity_keys and not checker_files,
+        "E_MANIFEST_CHECKER_SCOPE",
+        repr(checker_identity_keys + checker_files),
+    )
     require(V3_2_FAILED_CHECKER_SHA256.encode("ascii") not in data, "E_MANIFEST_CHECKER_SCOPE", "checker SHA bound")
     require(V3_2_FAILED_STDERR_SHA256.encode("ascii") not in data, "E_MANIFEST_CHECKER_SCOPE", "stderr SHA bound")
     require(V3_2_SOURCE_COMMIT.encode("ascii") not in data, "E_MANIFEST_CHECKER_SCOPE", "Foundation source seal bound")
@@ -1894,8 +1907,9 @@ def verify_manifest_binding_boundary(root: Path) -> dict[str, Any]:
             "failed_checker_source_identity": True,
             "failed_checker_execution_logs": True,
             "foundation_v3_2_source_seal": True,
-            "checker_or_certificate_key_count": 0,
+            "checker_identity_key_count": 0,
             "checker_or_certificate_file_count": 0,
+            "non_identity_path_resolution_keys": ["checker_rule"],
         },
     }
 
@@ -1944,9 +1958,9 @@ def verify_v3_3_invocation(record: dict[str, Any], cohort_literal: Path) -> dict
             "runner_executions_in_v3_3": 0,
             "official_checker_executions_authorized": 1,
             "official_checker_executions_required": 1,
-            "preseal_control_executions_total": 4,
+            "preseal_control_executions_total": 6,
             "preseal_final_source_control_runs": 2,
-            "preseal_superseded_identity_probe_runs": 2,
+            "preseal_superseded_source_control_runs": 4,
             "preseal_controls_read_official_cohort": False,
             "preseal_controls_consume_official_checker_budget": False,
         },
