@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-v2-3-design-referee",
+  "at": "2026-07-18T17:05:28.421214Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "b7c468142adc51614154112c6b13567a8415337d",
+  "content_sha256": "2756feb1578e72a7d882fdea080f1aff183827914c5dce5f2c8804f28595013f",
+  "id": "20260718T170528Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-2756feb1578e",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Program lead may authorize only a new versioned author/design amendment closing F1-F4, followed by another fresh nonpromoting FATAL-capable audit. Preserve v2.3 and all earlier FATALs/receipts; no builder or execution is authorized."
+    ],
+    "provider": "openai",
+    "role": "auditor",
+    "session": "20260718T170040Z-codex-phy-topology-v2-3-design-referee-b5cd1641",
+    "status": "complete",
+    "summary": "Fresh independent static v2.3 design audit completed with FATAL. Report commit b7c468142adc51614154112c6b13567a8415337d/tree 249eefafcc96e91b75aefb126b6db29e51bd2686, report SHA-256 682192c1a228725d7fa0a3bc6942a19e54a66e2d7d8aaa5e3f5598c1d0333f80. FATAL findings: token-only scientific PASS is schema-valid; strongest-null inputs and detector identities are structurally optional/cross-substitutable; M01-M12 lacks a mutation rebinding envelope so earlier provenance gates pre-empt promised first-false detectors; valid negative nulls are conflated with machinery invalidity. No official referee event, packet/claim/artifact/stage change, transition, execution authority, build, detector/vector/runtime materialization, science, downstream physics, N2, Lake/full CI, or prohibited execution occurred.",
+    "validation": [
+      "./foundationctl check --strict => PASS after report commit: 36 claims, 12 packets, 287 events, 18 organs, 188 Lean nodes; exact six receipt hashes and prior built-FATAL report hash rechecked; report diff-check clean"
+    ]
+  },
+  "schema_version": 1
+}
