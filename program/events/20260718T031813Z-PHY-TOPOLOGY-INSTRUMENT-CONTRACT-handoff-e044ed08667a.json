@@ -1,0 +1,28 @@
+{
+  "actor": "codex-phy-topology-integrator",
+  "at": "2026-07-18T03:18:13.299517Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "4810ddd999485ffb498b7e97dce3cae60bb11882",
+  "content_sha256": "e044ed08667a0ea17c400cc38945975411133f07359bf19547eb7e4a2c18a844",
+  "id": "20260718T031813Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-e044ed08667a",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit this immutable integrator handoff, then give the exact candidate tip to codex-phy-topology-referee for a fresh FATAL-capable v2.1 design rereview; do not build or run the instrument before design PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T031607Z-codex-phy-topology-integrator-a62b881a",
+    "status": "complete",
+    "summary": "Refreshed only generated/program_status.md and generated/program_graph.json through the immutable v2.1 receipt and author-handoff ledger: 36 claims, 12 packets, 247 durable events, 18 organs, 188 Lean nodes. The topology registry remains limited to identityTotalRef_diamond_contract. No source, Lean, schema, fixture, rig, Rust, result, claim stage, parent byte, or scientific interpretation changed; no instrument or simulation ran.",
+    "validation": [
+      "./foundationctl check --strict PASS: 36 claims, 12 packets, 247 events, 18 organs, 188 Lean nodes",
+      "./foundationctl render --check PASS: PROGRAM VIEWS CURRENT",
+      "git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
