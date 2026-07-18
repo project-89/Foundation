@@ -2,20 +2,51 @@
   "schema_version": 1,
   "record_id": "LIVING-MIND-RECOVERY-2026-07-18",
   "recorded_at": "2026-07-18T04:04:12Z",
-  "last_updated_at": "2026-07-18T04:12:38Z",
+  "last_updated_at": "2026-07-18T07:21:30Z",
+  "census_cutoff": "2026-07-18T07:10:00Z; active lanes may advance after this timestamp and must be re-queried before action",
   "purpose": "Machine-auditable recovery census, Living Mind rung map, and legal execution plan after the 2026-07-18 host-security recovery boundary.",
+  "post_cutoff_escalations": [
+    {
+      "observed_at": "2026-07-18T07:14:22Z or later",
+      "lane": "dynamic-K and content-addressed WIRE",
+      "candidate_head": "512818ebb071d3e70e0293f18e54b3e65008c9bd",
+      "packet_stage": "proposed",
+      "science_and_control_review": "Independent science and control challenges PASS, but no lawful durable referee PASS or lifecycle freeze exists.",
+      "uncommitted_attempt": {
+        "report": {
+          "path": "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_PREREG_AMENDMENT_REFEREE_2026-07-18.md",
+          "bytes": 17136,
+          "sha256": "a7c8f7e9de3fe90cb361de7f8c26fae76dbedab39a2d63fb32c70f2b72c7b2d1"
+        },
+        "event": {
+          "path": "program/events/20260718T071422Z-LM-WIRE-CONTENT-ADDRESS-referee-8ecd45c34e67.json",
+          "bytes": 1584,
+          "sha256": "dfc798d7ae3758e6cfcfff73bf9d00e4682fb4692c483e1597cc1c3c43eccd45"
+        },
+        "status": "exact bytes quarantined in place and uncommitted; do not mutate, delete, rename, commit, or transition pending explicit recovery",
+        "error": "Report states a two-sided sign-test value 2/256, while the frozen preregistration correctly specifies one-sided 1/256. Gate direction is unchanged, but the bound report is inaccurate."
+      },
+      "control_plane_defect": "Historical transition validation selects matching referee evidence globally by actor/role/kind. A later same-referee PASS therefore retroactively makes an earlier lawful FATAL no longer latest and invalidates the old referee_blocked transition. Historical validation must select the latest applicable review at or before each transition event; command-time transition must still select the current latest review.",
+      "recovery_decision": "Path A authorized sequentially. Let exact 78fea787 OPS CI terminate and preserve its two observed unit-test failures and final receipt. Then build a scoped OPS descendant with the historical as-of-transition fix and adversarial regression tests, run exact clean CI only after the current CI exits, and obtain fresh OPS review. Do not touch WIRE attempt bytes until that reviewed OPS lineage can be ancestry-merged; afterward quarantine the failed attempt explicitly and commission a genuinely fresh exact-descendant WIRE referee.",
+      "forbidden": "Before the active OPS CI terminates: no overlapping build or integration. At all times: no forced WIRE transition, silent report/event repair, WIRE build/smoke/PRNG/science, WIRE candidate integration, or N2.",
+      "read_only_probe_note": "One unsupported foundationctl packet show probe exited with an argparse error and made no mutation."
+    }
+  ],
   "authority": {
     "scope": "Recovery coordination record only. Raw claims, packets, events, receipts, architecture records, theorem declarations, certificates, and adjudications remain authoritative for their own evidence classes.",
-    "worktree": "/Users/parzival/.codex/worktrees/c7f9/foundation",
+    "worktree": "/Users/parzival/.codex/worktrees/f5a8/foundation",
     "branch": "codex/living-mind-program-lead",
     "baseline_commit": "f63c35ffff78b06ca3c842df5c14417aba7692c9",
     "baseline_subject": "handoff: integrate semantic v1.5 R3 PASS",
-    "expected_baseline_match": true,
+    "current_commit": "384bbfb4ee40e4f51988e4129d66fd8f50d81fb5",
+    "current_subject": "program: begin semantic R3 machinery build",
+    "expected_baseline_match": false,
+    "baseline_is_ancestor_of_current": true,
     "strict_check": {
       "result": "PASS",
       "claims": 26,
       "packets": 9,
-      "events": 185,
+      "events": 187,
       "organs": 18,
       "lean_nodes": 187
     },
@@ -42,14 +73,14 @@
       "verified_ancestry_into_baseline": true,
       "verified_hashes": true,
       "science_run": false,
-      "next_legal_action": "A distinct builder may implement and run only disposable zero-science machinery smoke, followed by a fresh built-rig review."
+      "next_legal_action": "Execution is quarantined. Before any builder implementation or smoke, a fresh author/referee amendment must replace the security-shaped R3 command surface with a host-approved design; host rejection means stop, amend, and rereview."
     },
     "event_count_reconciliation": {
       "receipt_count": 184,
       "receipt_commit": "8078b65",
       "added_event": "program/events/20260718T013857Z-LM-SEMANTIC-EAR-MOUTH-handoff-6c12738a0238.json",
-      "current_count": 185,
-      "finding": "The 184-event receipt is valid at its parent commit; f63c35f adds the 185th integration-handoff event."
+      "current_count": 187,
+      "finding": "The 184-event receipt is valid at its parent commit; f63c35f adds the 185th integration-handoff event, ec8e547 adds the recovery-census handoff, and 384bbfb adds the frozen-to-building transition only."
     }
   },
   "evidence_classes": {
@@ -67,17 +98,38 @@
     {"id": "LM-N2-C9-THEORY", "stage": "scout"},
     {"id": "LM-N2-V24", "stage": "void"},
     {"id": "LM-N2-V3-CYCLE", "stage": "retired"},
-    {"id": "LM-SEMANTIC-EAR-MOUTH", "stage": "frozen"},
+    {"id": "LM-SEMANTIC-EAR-MOUTH", "stage": "building", "execution_quarantined": true},
     {"id": "OPS-CONTROL-PLANE", "stage": "building"},
     {"id": "XFER-TEACHER-SCOUT", "stage": "scout"}
   ],
   "task_census": [
     {
+      "thread_id": "019f73f8-5ecb-7ef3-8584-11f24a605971",
+      "title": "Living Mind program lead successor",
+      "status": "active",
+      "cwd": "/Users/parzival/.codex/worktrees/f5a8/foundation",
+      "custody": "current program lead; recovery record only; no science or candidate integration started"
+    },
+    {
+      "thread_id": "019f73ef-1539-7b21-9406-4af18ff057ef",
+      "title": "Take over Living Mind research (3)",
+      "status": "idle source handoff",
+      "cwd": "/Users/parzival/.codex/worktrees/7b05/foundation",
+      "custody": "clean detached handoff at 384bbfb; no write authority inferred"
+    },
+    {
+      "thread_id": "019f738e-037c-76f2-950a-f24e8cf1b464",
+      "title": "Take over Living Mind research (2)",
+      "status": "notLoaded",
+      "cwd": "/Users/parzival/.codex/worktrees/9a35/foundation",
+      "custody": "historical recovery task; worktree absent from the current Git inventory and no write authority inferred"
+    },
+    {
       "thread_id": "019f7353-6a7b-7e92-b712-106b1801e336",
       "title": "Take over Living Mind research",
-      "status": "active",
+      "status": "unrecoverable former owner",
       "cwd": "/Users/parzival/.codex/worktrees/c7f9/foundation",
-      "custody": "program lead and integration coordination"
+      "custody": "semantic-builder owner task cannot be resumed: archived rollout path and worktree are absent; its still-live lease is quarantined until lawful expiry or reviewed recovery"
     },
     {
       "thread_id": "019f4fd8-6f90-7ec1-9017-317bbbf9518f",
@@ -89,148 +141,228 @@
     {
       "thread_id": "019f712a-a26c-79c3-9333-f13a02e51da8",
       "title": "Audit Living Mind ladder",
-      "status": "idle",
+      "status": "active",
       "cwd": "/Users/parzival/.codex/worktrees/7804/foundation",
-      "custody": "completed runtime/Lean handoff at f5ff035"
+      "custody": "runtime/local-learning author lane; current pair-adapter candidate is in-flight and unadjudicated"
     },
     {
       "thread_id": "019f715b-2e6f-7bb1-9d6b-f3284e1f258c",
       "title": "Nucleogenesis & Fundamental Physics",
       "status": "active",
       "cwd": "/Users/parzival/.codex/worktrees/35d0/foundation",
-      "custody": "topology v2.2 author repair; no build or science"
+      "custody": "v2.2 design PASS may advance only to an execution-forbidden content-addressed builder candidate; no estimator, mutation verdict, simulation, Lake/full CI, or science"
     },
     {
       "thread_id": "019f712a-a519-7ec0-af64-5ff2cf344150",
       "title": "Survey Navier-Stokes provenance",
-      "status": "active",
+      "status": "interrupted/notLoaded",
       "cwd": "/Users/parzival/.codex/worktrees/f9ea/foundation",
-      "custody": "fluid migration lane; exact claim-identity referee PASS, packet still proposed"
+      "custody": "fluid branch survives at 4e9a9fa but the worktree is absent; packet remains proposed and lacks fresh adjudication"
+    },
+    {
+      "thread_id": "019f73e0-61ba-7360-a457-6cb72611aece",
+      "title": "Recover OPS-CONTROL-PLANE repair",
+      "status": "completed/notLoaded",
+      "cwd": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/wt-fluid-ci-count-repair",
+      "custody": "completed count-repair and blocked handoff at 9da4290; successor atomic-handoff candidate 78fea787 is under the separate active OPS lease"
     },
     {
       "thread_id": "019f7247-436f-7963-933e-db2843ab3c26",
       "title": "Review living mind architecture (2)",
       "status": "active",
       "cwd": "/Users/parzival/.codex/worktrees/4c7b/foundation",
-      "custody": "OPS/WIRE coordinator; current author writes occur only in wt-content-addressed-wire under its own lease"
+      "custody": "WIRE coordinator; fresh preregistration referee and two independent challenge reviews are live; packet remains proposed and no build or seed is authorized"
     },
     {
       "thread_id": "019c3a5e-c124-7a61-b50a-7c989c63b3f0",
       "title": "Navier Stokes",
       "status": "active",
       "cwd": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice",
-      "custody": "parent-mine NS/CLR derivation and negative-result ledger; no Foundation lease"
+      "custody": "parent-mine NS/CLR custody plus coordination of the isolated OPS repair; no new PDE/science or Foundation promotion authority"
     }
   ],
   "live_leases": [
     {
-      "session": "20260718T033238Z-codex-wire-address-author-a85cc29b",
-      "actor": "codex-wire-address-author",
-      "packet": "LM-WIRE-CONTENT-ADDRESS",
+      "session": "20260718T041900Z-codex-ear-mouth-builder-38b00f2c",
+      "actor": "codex-ear-mouth-builder",
+      "packet": "LM-SEMANTIC-EAR-MOUTH",
+      "role": "builder",
+      "branch": "codex/living-mind-program-lead",
+      "worktree": "/Users/parzival/.codex/worktrees/c7f9/foundation",
+      "paths": [
+        "experiments/ep_kuramoto/semantic_ear_mouth.py",
+        "experiments/ep_kuramoto/semantic_ear_mouth.schema.json",
+        "experiments/ep_kuramoto/semantic_ear_mouth_config.json",
+        "experiments/ep_kuramoto/semantic_ear_mouth_execution_manifest.json",
+        "docs/SEMANTIC_EAR_MOUTH_V1_5_R3_BUILDER_SMOKE.md",
+        "program/packets/LM-SEMANTIC-EAR-MOUTH.json"
+      ],
+      "expires_at": "2026-07-18T12:19:00Z",
+      "custody": "orphaned/quarantined: owner rollout and worktree are missing; do not steal, overlap, recreate, or edit session JSON"
+    },
+    {
+      "session": "20260718T063508Z-codex-sol-3391d07e",
+      "actor": "codex-sol",
+      "packet": "OPS-CONTROL-PLANE",
+      "role": "builder",
+      "branch": "codex/fluid-ci-count-repair",
+      "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/wt-fluid-ci-count-repair",
+      "paths": [
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "generated/program_status.md",
+        "generated/program_graph.json"
+      ],
+      "expires_at": "2026-07-18T14:35:08Z",
+      "custody": "exact clean 78fea787 full CI in progress; software candidate only, no science or promotion"
+    },
+    {
+      "session": "20260718T064710Z-codex-runtime-author-1d9a1a0d",
+      "actor": "codex-runtime-author",
+      "packet": "FND-LEAN-MIND-BRIDGES",
       "role": "author",
+      "branch": "codex/living-mind-grounded-operator",
+      "worktree": "/Users/parzival/.codex/worktrees/7804/foundation",
+      "paths": [
+        "Foundation/Rung0_Substrate/EngineProjectedPairAdapter.lean",
+        "Foundation.lean",
+        "generated/registry.yaml",
+        "certs/finite_gibbs_ep/engine_projected_pair_adapter",
+        "ci/check.sh",
+        "docs/EP_RUNTIME_BRIDGE_PAIR_ADAPTER_CANDIDATE_2026-07-18.md",
+        "program/claims/LM-EP-LOCAL-LEARNING.json",
+        "program/packets/FND-LEAN-MIND-BRIDGES.json"
+      ],
+      "expires_at": "2026-07-18T14:47:10Z",
+      "custody": "in-flight isolated adapter candidate; separate production-runtime application and fresh review remain mandatory"
+    },
+    {
+      "session": "20260718T065650Z-fresh-wire-address-prereg-referee-1378dd3f",
+      "actor": "fresh-wire-address-prereg-referee",
+      "packet": "LM-WIRE-CONTENT-ADDRESS",
+      "role": "referee",
       "branch": "codex/content-addressed-wire-formalization",
       "worktree": "/Users/parzival/workspace/oneirocom/project89/wt-content-addressed-wire",
       "paths": [
-        "docs/CONTENT_ADDRESSED_WIRE_PREREG_2026-07-18.md",
-        "program/packets/LM-WIRE-CONTENT-ADDRESS.json"
+        "docs/referee_transcripts/CONTENT_ADDRESSED_WIRE_PREREG_AMENDMENT_REFEREE_2026-07-18.md"
       ],
-      "expires_at": "2026-07-18T11:32:38Z"
+      "expires_at": "2026-07-18T14:56:50Z",
+      "custody": "fresh review in progress; lifecycle remains proposed until and unless exact candidate passes"
     },
     {
-      "session": "20260718T035345Z-codex-phy-topology-author-fca3eec5",
-      "actor": "codex-phy-topology-author",
-      "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
-      "role": "author",
-      "branch": "codex/phy-nucleogenesis-audit",
-      "worktree": "/Users/parzival/.codex/worktrees/35d0/foundation",
-      "paths": [
-        "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_OBSERVATION_V2_2_2026-07-18.json",
-        "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2_2026-07-18.json",
-        "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2_2026-07-18.json",
-        "docs/PHY_TOPOLOGY_INSTRUMENT_SCHEMA_REGRESSIONS_V2_2_2026-07-18.py",
-        "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2_2026-07-18.json",
-        "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2_2026-07-18.md",
-        "program/claims/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json",
-        "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json"
-      ],
-      "expires_at": "2026-07-18T11:53:45Z"
-    },
-    {
-      "session": "20260718T040247Z-codex-sol-593b62af",
+      "session": "20260718T070123Z-codex-sol-55401a1d",
       "actor": "codex-sol",
       "packet": "OPS-CONTROL-PLANE",
       "role": "integrator",
       "branch": "codex/living-mind-program-lead",
-      "worktree": "/Users/parzival/.codex/worktrees/c7f9/foundation",
+      "worktree": "/Users/parzival/.codex/worktrees/f5a8/foundation",
       "paths": [
         "program/recovery/LIVING_MIND_RECOVERY_2026-07-18.json",
         "program/recovery/LIVING_MIND_RECOVERY_HANDOFF_2026-07-18.md"
       ],
-      "expires_at": "2026-07-18T12:02:47Z"
+      "expires_at": "2026-07-18T09:01:23Z",
+      "custody": "this successor census update; expected to close through a durable handoff after review"
+    },
+    {
+      "session": "20260718T070942Z-codex-phy-topology-referee-555e3ae5",
+      "actor": "codex-phy-topology-referee",
+      "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+      "role": "referee",
+      "branch": "codex/phy-nucleogenesis-audit",
+      "worktree": "/Users/parzival/.codex/worktrees/35d0/foundation",
+      "paths": [
+        "program/packets/PHY-TOPOLOGY-INSTRUMENT-CONTRACT.json",
+        "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_2_2026-07-18.md"
+      ],
+      "expires_at": "2026-07-18T15:09:42Z",
+      "custody": "fresh exact-proposal freeze review in progress; proposal remains execution-forbidden and no builder stage is yet authorized"
     }
   ],
   "lane_census": [
     {
       "lane": "integrated recovery authority",
       "branch": "codex/living-mind-program-lead",
-      "head": "f63c35ffff78b06ca3c842df5c14417aba7692c9",
-      "worktree": "/Users/parzival/.codex/worktrees/c7f9/foundation",
-      "divergence_from_baseline": [0, 0],
-      "packet_gate": "LM-SEMANTIC-EAR-MOUTH frozen; OPS-CONTROL-PLANE building",
-      "next_legal_action": "Freeze this recovery record, complete exact clean checks, then enter the distinct semantic builder role."
+      "head": "384bbfb4ee40e4f51988e4129d66fd8f50d81fb5",
+      "worktree": "/Users/parzival/.codex/worktrees/f5a8/foundation",
+      "divergence_from_baseline": [0, 3],
+      "dirty_paths": [],
+      "packet_gate": "LM-SEMANTIC-EAR-MOUTH building; execution quarantined; OPS-CONTROL-PLANE building",
+      "next_legal_action": "Seal this reviewed successor census. Keep semantic execution quarantined and resolve the orphan lease only by lawful expiry or reviewed lifecycle recovery."
     },
     {
       "lane": "runtime and Lean bridge",
       "branch": "codex/living-mind-grounded-operator",
-      "head": "f5ff03593e50345e7a56eaf1b83f597a9002a8a2",
+      "head": "e7b1fb9f287aa68014cbf550c2941e3bc63fceee",
       "worktree": "/Users/parzival/.codex/worktrees/7804/foundation",
-      "divergence_from_baseline": [19, 12],
-      "dirty_paths": [],
+      "divergence_from_baseline": [19, 15],
+      "dirty_paths": [
+        "Foundation/Rung0_Substrate/EngineProjectedPairAdapter.lean (untracked in-flight authorized scope)",
+        "certs/finite_gibbs_ep/engine_projected_pair_adapter/ (untracked in-flight authorized scope)"
+      ],
       "packet_gate": "FND-LEAN-MIND-BRIDGES proposed",
-      "evidence": "193 registered Lean nodes; exact reference transaction and binary32 rejection controls pass on that branch.",
-      "blocker": "Production engine adapter must expose the same atomic reciprocal transaction and finite-settle parity.",
-      "next_legal_action": "Author a fresh runtime-conformance packet or amendment with same-object and scheduler-purity falsifiers."
+      "evidence": "195 registered Lean nodes at the last clean handoff; exact standalone projected transaction passes, while the pinned current production scalar writer is validly rejected for non-atomic pair behavior, hidden component asymmetry, silent half-skip, non-finite failures, and inaccurate telemetry.",
+      "blocker": "The isolated pair-adapter draft is not yet an immutable reviewed artifact and has not been applied to or validated in the separately owned production runtime.",
+      "next_legal_action": "Finish the isolated content-pinned candidate under the active lease, hand off cleanly, obtain fresh independent review, then use a separately leased runtime task for exact same-object application and validation."
     },
     {
       "lane": "dynamic-K and content-addressed WIRE",
       "branch": "codex/content-addressed-wire-formalization",
-      "head": "dabdd4b5654fe5c639665799c6725d1a5d87b954",
+      "head": "512818ebb071d3e70e0293f18e54b3e65008c9bd",
       "worktree": "/Users/parzival/workspace/oneirocom/project89/wt-content-addressed-wire",
-      "divergence_from_baseline": [168, 25],
-      "dirty_paths": [
-        "docs/CONTENT_ADDRESSED_WIRE_PREREG_2026-07-18.md",
-        "program/packets/LM-WIRE-CONTENT-ADDRESS.json"
-      ],
-      "packet_gate": "LM-WIRE-CONTENT-ADDRESS referee_blocked",
-      "blocker": "FATAL: unequal selection budgets, incomplete seed grammar, wrong inference unit, and ambiguous interventions/no-match rule.",
-      "next_legal_action": "Author-only amendment, exact receipt, transition to proposed, handoff, and fresh candidate rereview. No builder or seed."
+      "divergence_from_baseline": [168, 29],
+      "dirty_paths": [],
+      "packet_gate": "LM-WIRE-CONTENT-ADDRESS proposed; fresh referee review in progress",
+      "evidence": "The 79,776-byte amendment is receipted, but artifact status frozen is not lifecycle FROZEN. The formal carrier proves only narrow reciprocity, normalization, detailed-balance, epsilon-deficit, and fixed-K cancellation facts.",
+      "blocker": "The preserved prior referee verdict is FATAL and no fresh verdict/event/report exists yet. Builder, smoke, calibration, seed, verdict, and integration files are absent.",
+      "next_legal_action": "Allow the fresh referee and independent challenges to finish against exact candidate c104d63. Only a genuine PASS may transition proposed to frozen; no build or seed."
     },
     {
       "lane": "fluid migration",
       "branch": "codex/fluid-dynamics-foundation",
-      "head": "9070250e8d144241f29b3fd08bf8c987ca8c80fb",
-      "worktree": "/Users/parzival/.codex/worktrees/f9ea/foundation",
-      "divergence_from_baseline": [19, 52],
-      "dirty_paths": [],
+      "head": "4e9a9fabd4e4330ca12f79ffded521c8930e472d",
+      "worktree": null,
+      "divergence_from_baseline": [19, 54],
       "packet_gate": "PHY-FLUID-MIGRATION proposed",
-      "evidence": "Sole packet claim PHY-WEIGHTED-VORTICITY-GRADIENT is proven and binds only two exact finite declarations. Fresh exact claim-to-declaration identity referee PASS at event 20260718T040125Z-PHY-FLUID-MIGRATION-referee-1e3391022f0b; handoff event 20260718T040214Z-PHY-FLUID-MIGRATION-handoff-19695617907e. Branch strict PASS: 29 claims, 11 packets, 188 events, 18 organs, 189 Lean nodes.",
-      "next_legal_action": "Program lead may separately open a fresh adjudicator gate. Do not promote or merge from the referee task."
+      "evidence": "The weighted-gradient claim is proven and has design/object-identity referee PASSes, but the exact candidate lacks fresh adjudication.",
+      "next_legal_action": "Recover only through a fresh adjudicator/integrator boundary; no promotion or merge from author/referee evidence alone."
+    },
+    {
+      "lane": "fluid finite-packet bilinear proposal",
+      "branch": "codex/fluid-bilinear-packet",
+      "head": "3579bbfc59733ff4bbeba9731b4c24d4bf06c87b",
+      "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/wt-fluid-bilinear-packet",
+      "divergence_from_baseline": [19, 55],
+      "dirty_paths": [],
+      "packet_gate": "proposed/frontier; strict WIP policy fails with formal 3>2 and active 6>5",
+      "next_legal_action": "Do not build or integrate until existing packets lawfully release capacity; do not weaken WIP limits."
+    },
+    {
+      "lane": "OPS atomic rendered-handoff repair",
+      "branch": "codex/fluid-ci-count-repair",
+      "head": "78fea787f92df6be1cb700cd6c1fcf42a4d11c91",
+      "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/wt-fluid-ci-count-repair",
+      "divergence_from_baseline": [19, 57],
+      "dirty_paths": [],
+      "packet_gate": "OPS-CONTROL-PLANE building; no referee or promotion",
+      "evidence": "Exact five-path software candidate adds opt-in atomic rendered handoff with rollback and tests. Its exact clean full CI passed Lake 8543, GenViews 189, strict 29/11/190/18/189, and generated-view freshness before entering the downstream test/certificate battery; final receipt was still pending at census time.",
+      "next_legal_action": "Let the already-running exact CI finish. If green, use the new atomic handoff, commit its event plus refreshed views, then stop for a fresh OPS referee."
     },
     {
       "lane": "nucleogenesis and topology instrument",
       "branch": "codex/phy-nucleogenesis-audit",
-      "head": "9edbbef817155e6fcbf84b4fb76143e7503ca163",
+      "head": "63a2cf210351040618b94dd6298a3a31a8a70b0e",
       "worktree": "/Users/parzival/.codex/worktrees/35d0/foundation",
-      "divergence_from_baseline": [19, 87],
-      "dirty_scope": "Six new v2.2 design documents plus the leased claim and packet paths are in-flight.",
-      "packet_gate": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT scout; execution_authorized=false",
-      "blocker": "v2.1 FATAL: optional smooth certificate and M07 target A0-L1 absent from catalog.",
-      "next_legal_action": "Finish immutable v2.2 design repair, receipt, fresh hostile rereview. No fixture materialization, Rust build, Lake/full CI, or science."
+      "divergence_from_baseline": [19, 98],
+      "dirty_paths": [],
+      "packet_gate": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT proposed; v2.2 design PASS; execution_authorized=false; fresh freeze referee active",
+      "evidence": "Last durable strict validation at fb7dec7: PASS 36 claims, 12 packets, 261 events, 18 organs, 188 Lean nodes. d51da91 and 63a2cf2 add only two handoff events, giving 263 committed events at the census head; exact-head strict remains to be rerun after the active referee closes. Generated program views remain stale.",
+      "next_legal_action": "Let the active exact-proposal referee finish. Only a lawful freeze may permit a distinct builder for an execution-forbidden content-addressed candidate, Rust compilation/static-unit checks, fixtures, and M01-M12 mutation-byte materialization. Stop for fresh built-rig review; no estimator, mutation verdict, simulation, Lake/full CI, or science."
     },
     {
       "lane": "parent-mine Navier-Stokes and CLR",
       "branch": "main",
-      "head": "50ddf16b97086579e07b71baa79c84bb62da6d52",
+      "head": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
       "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice",
       "dirty_scope": "Shared parent mine is heavily dirty with unrelated user/task work; preserve all paths. The six scoped NS paths listed in parent_mine_navier_stokes_custody are uncommitted and unstaged at the recorded boundary.",
       "packet_gate": "No Foundation lease or promotion authority",
@@ -240,7 +372,7 @@
     {
       "lane": "primary development main",
       "branch": "main",
-      "head": "70f63289020e",
+      "head": "70f63289020e57a6466ec09987dcd1fe4c45aa47",
       "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation",
       "divergence_from_baseline": [168, 8],
       "dirty_scope": "Four untracked N2 continuation artifacts in the main/shared lineage.",
@@ -249,14 +381,20 @@
     }
   ],
   "worktree_inventory_summary": {
-    "foundation_worktrees_scanned": 56,
-    "local_branches_scanned": 56,
-    "historical_clean_worktrees_not_expanded_here": 44,
+    "foundation_worktrees_scanned": 58,
+    "local_branches_scanned": 59,
+    "historical_clean_worktrees_not_expanded_here": 48,
     "other_dirty_historical_worktrees": [
       "detached 4c7b: four untracked N2 outputs",
       "codex/n2-barrier-referee: two dirty generated-view paths",
       "codex/navier-stokes-mine-scout: two untracked claim/packet paths",
-      "semantic-v14-prereg-referee: stale packet and handoff event"
+      "semantic-v14-prereg-referee: stale packet and handoff event",
+      "runtime e7b1fb9: two untracked in-flight pair-adapter paths (one Lean file and one certificate directory) under the active author lease",
+      "Foundation main 70f6328: four untracked N2 continuation artifacts; N2 remains stopped",
+      "shared parent mine: extensive unrelated tracked and untracked user/task work; preserve all paths"
+    ],
+    "missing_active_session_worktrees": [
+      "/Users/parzival/.codex/worktrees/c7f9/foundation for orphaned semantic builder session 20260718T041900Z-codex-ear-mouth-builder-38b00f2c"
     ],
     "branches_without_worktrees": [
       "backup/invalid-ns-handoff-cherrypick-20260718@e8b4c8054401",
@@ -267,7 +405,8 @@
     "cwd": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice",
     "git_root": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
     "branch": "main",
-    "head": "50ddf16b97086579e07b71baa79c84bb62da6d52",
+    "head": "8fead7f0ab1a9170225e3b14f7ad38b9bba31f72",
+    "head_at_original_census": "50ddf16b97086579e07b71baa79c84bb62da6d52",
     "foundation_session_or_lease": null,
     "scoped_dirty_paths": [
       "experiments/physics/navier_stokes/JOURNAL.md",
@@ -543,7 +682,7 @@
         "order": 2,
         "name": "tiny semantic transduction",
         "target_rungs": ["EAR-2", "SEPARATION-2", "MOUTH-3"],
-        "gate": "R3 distinct-builder zero-science smoke and fresh built-rig review before calibration."
+        "gate": "Fresh author/referee redesign of the security-shaped R3 command surface, then a host-approved distinct-builder machinery gate and fresh built-rig review before calibration."
       },
       {
         "order": 3,
@@ -576,18 +715,18 @@
       "lane": "Recovery/control-plane integrity",
       "owner": "codex-sol as OPS integrator",
       "legal_now": true,
-      "action": "Commit this exact snapshot, finish strict/full checks, preserve lease/task boundaries, and correct stale mirrors only under a separately reviewed OPS candidate.",
-      "parallel_with": ["WIRE author repair", "topology v2.2 author repair", "fluid adjudicator decision"],
+      "action": "Commit this exact successor snapshot after independent record review, preserve lease/task boundaries, and leave the separately running OPS full CI bound to exact candidate 78fea787.",
+      "parallel_with": ["WIRE preregistration review", "topology execution-forbidden builder staging", "runtime pair-adapter authoring"],
       "conflicts": ["program generated views", "Foundation.lean", "shared packet/event histories"]
     },
     {
       "priority": "P1",
-      "lane": "Semantic R3 builder smoke",
-      "owner": "distinct codex-ear-mouth-builder",
-      "legal_now": true,
-      "action": "Build the frozen direct-ref CAS, derived mirror, typed event validation, and disposable smoke harness without production authority initialization or science.",
-      "guard": "Before hostile-route execution, require an explicit command-surface review and hard disposable-repository path guards. Host rejection is a stop/amend/rereview signal, never a bypass target.",
-      "exit": "Fresh built-rig referee PASS on exact candidate; calibration remains separately gated."
+      "lane": "Semantic R3 command-surface recovery",
+      "owner": "fresh author and independent referee after orphan-lease resolution",
+      "legal_now": false,
+      "action": "Do not implement or execute the frozen hostile smoke. First replace the security-shaped Git/ref/crash contract with a host-approved test surface through a new immutable amendment and fresh review.",
+      "guard": "The current rig and adjudicator remain v1.4 and construct scientific state before authorization. Do not execute, import, compile, probe, or partially reproduce them. Host rejection is a stop/amend/rereview signal, never a bypass target.",
+      "exit": "Lawful orphan-lease resolution plus fresh amendment referee PASS; only then may a distinct builder begin a zero-science machinery candidate."
     },
     {
       "priority": "P1",
@@ -595,23 +734,23 @@
       "owner": "fresh runtime author/builder roles",
       "legal_now": true,
       "action": "Translate the proven reciprocal transaction into the actual engine and prove/test same-object, finite-settle, scheduler, sparse, and binary32 parity.",
-      "parallel_with": ["Semantic R3 builder smoke"],
+      "parallel_with": ["WIRE preregistration review", "OPS software CI"],
       "exit": "Reviewed exact runtime conformance, not merely standalone reference agreement."
     },
     {
       "priority": "P2",
       "lane": "WIRE content-address preregistration",
-      "owner": "codex-wire-address-author, then fresh referee",
-      "legal_now": true,
-      "action": "Finish only the leased author repair, receipt exact bytes, transition to proposed, and obtain fresh review.",
-      "exit": "Fresh prereg PASS; still no capability credit until distinct build/smoke/experiment/adjudication."
+      "owner": "program lead recovery coordination; WIRE referee stopped",
+      "legal_now": false,
+      "action": "Preserve the two hashed uncommitted attempt artifacts byte-for-byte while path A repairs and freshly reviews historical-time validation. After ancestry-preserving OPS merge, explicitly quarantine the failed attempt and commission a genuinely fresh corrected exact-descendant referee.",
+      "exit": "Fresh corrected prereg PASS on a validator-sound descendant; still no capability credit until distinct build/smoke/experiment/adjudication."
     },
     {
       "priority": "P2",
       "lane": "Fluid and physics evidence migration",
       "owner": "separate fluid adjudicator and topology author/referee roles",
       "legal_now": true,
-      "action": "Adjudicate the exact fluid identity PASS separately; complete topology v2.2 design review. Keep NS theorem, computational CFD, empirical DNS, and parent-mine hypothesis evidence separate.",
+      "action": "Adjudicate the exact fluid identity PASS separately; permit topology only through its authorized execution-forbidden candidate and fresh built-rig review. Keep NS theorem, computational CFD, empirical DNS, and parent-mine hypothesis evidence separate.",
       "exit": "Ancestry-merge only adjudicated clean candidates after conflict review and exact clean CI."
     },
     {
@@ -635,17 +774,17 @@
     {
       "severity": "blocking_for_narrative_not_raw_strict",
       "paths": ["STATE.md", "generated/program_status.md"],
-      "finding": "They still describe semantic v1.4 ready_to_fire; the raw packet is R3 frozen and builder-only."
+      "finding": "They may lag the raw semantic lifecycle. The raw packet is R3 building, but all implementation/execution remains quarantined pending a new host-approved amendment."
     },
     {
       "severity": "blocking_for_generated_view_release",
       "paths": ["generated/program_status.md", "generated/program_graph.json"],
-      "finding": "Generated program views report stale event/stage state; raw strict validation reports 185 events."
+      "finding": "Generated program views may report stale event/stage state; raw strict validation at 384bbfb reports 187 events. The isolated OPS repair candidate addresses atomic rendered handoff but is not integrated authority."
     },
     {
       "severity": "scope_drift",
       "paths": ["program/claims/LM-EAR-SEMANTIC.json", "program/claims/LM-SEPARATION-SEMANTIC.json", "program/claims/LM-MOUTH-SEMANTIC.json"],
-      "finding": "Claim obligations still refer to the v1.4 execution manifest and must not override the R3 builder-only packet gate."
+      "finding": "Claim obligations and the executable rig still refer to v1.4. They must not override the R3 packet, the host-security quarantine, or the need for a new reviewed command-surface amendment."
     },
     {
       "severity": "architecture_gap",
@@ -655,12 +794,13 @@
   ],
   "security_recovery_boundary": {
     "evidence": [
-      "No semantic R3 builder session, authority initialization, disposable smoke, or science is durably recorded after freeze.",
+      "A semantic R3 builder transition and lease are durably recorded, but static audit proves the implementation remains byte-identical v1.4 and no implementation file, authority initialization, smoke, preflight, or science is recorded.",
+      "The semantic builder owner task cannot be resumed because its archived rollout file and c7f9 worktree are absent; the active lease therefore remains orphaned and quarantined until lawful expiry or reviewed recovery.",
       "Frozen R3 text contains direct Git-ref CAS, hook-path neutralization, alternates/replacement-object traps, crash schedules, chmod/fsync/unlink/inode replacement, gc pruning, and a disposable authority-ref deletion counterexample.",
       "Recent OPS fixtures also contain hard-link/unlink atomicity, expired-session fixture mutation/reactivation, shared clones, backdated Git metadata, and deletion of forged fixture events."
     ],
     "inference": "Either security-shaped cluster could trigger a host classifier for persistence, tampering, authorization bypass, hook neutralization, destructive Git manipulation, or process interference. Expired-session reactivation deserves fresh review because it restores a broader lease for one hour rather than a one-operation recovery capability.",
-    "unknown": "No host safeguard log or exact blocked tool trace is available. The triggering prompt, command, or tool call is unproven.",
+    "unknown": "Two successor sessions encountered host cybersecurity safeguards, but no host safeguard log or exact blocked tool trace is available. The triggering prompt, command, or tool call remains unproven.",
     "prohibited": [
       "Do not reproduce suspicious commands merely to identify the trigger.",
       "Do not disable, evade, weaken, or route around host security controls.",
@@ -670,15 +810,18 @@
     ],
     "safe_next_actions": [
       "Use Codex task audit surfaces and durable receipts for provenance, not host-internal security files.",
-      "Fresh-review the OPS control-plane candidate, especially expired-lease reactivation.",
-      "Before semantic hostile-route smoke, review the command surface and enforce an allowlisted disposable repository root.",
+      "Let the exact clean OPS atomic-handoff CI finish and require a fresh software referee before any integration or lifecycle promotion.",
+      "Resolve the orphaned semantic lease through lawful expiry or reviewed lifecycle recovery; never recreate its missing owner state or edit session JSON.",
+      "Before any semantic implementation or smoke, author and freshly review an amendment that replaces the hostile command surface with a host-approved test design.",
       "If a frozen route is rejected by host security, stop, amend the packet, and obtain fresh review."
     ]
   },
   "validation": {
     "json_parse": "PASS",
-    "strict_after_record": "PASS: 26 claims, 9 packets, 185 events, 18 organs, 187 Lean nodes",
-    "full_ci": "running_cold_build",
+    "strict_before_record_update": "PASS: 26 claims, 9 packets, 187 events, 18 organs, 187 Lean nodes",
+    "strict_after_record_edit": "PASS: 26 claims, 9 packets, 187 events, 18 organs, 187 Lean nodes",
+    "full_ci": "not started on this lineage; one separate exact clean CI was already running against OPS candidate 78fea787 and no competing Lake/full CI was launched",
+    "semantic_static_audit": "PASS: executable implementation remains byte-identical v1.4; no R3 machinery; execution quarantined",
     "science_or_seed_commands_run_by_recovery_task": false,
     "security_probe_commands_run_by_recovery_task": false
   }
