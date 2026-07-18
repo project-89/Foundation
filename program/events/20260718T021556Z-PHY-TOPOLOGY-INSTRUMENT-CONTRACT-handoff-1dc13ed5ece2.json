@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T02:15:56.605483Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "739b06a7941277c012d1c21d8f15f98fa9db9f58",
+  "content_sha256": "1dc13ed5ece2a0d926441a0fcbb727a0c9348367e6aab1ecb2b00358dab5d214",
+  "id": "20260718T021556Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-1dc13ed5ece2",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Author a new immutable design version with separate current/successor tokens and a structurally complete content-addressed oriented-complex schema; close every report finding, receipt a new full cohort, and obtain a fresh design rereview before any builder or downstream packet."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T021059Z-codex-phy-topology-referee-6d294fd2",
+    "status": "complete",
+    "summary": "Fresh adversarial design review returned FATAL on exact report commit 38ff3eee: the combined token makes VALID unreachable, and the schema cannot seal the oriented-degree fixtures/certificates. Six additional blocking punches cover the missing smooth null, pair-only pure-gauge theorem, absent atan/cutoff adversaries, prose-permissive f32 policy, prose-only default negatives, and deferred/stale generated integration. Candidate files were not repaired; no Rust build, fixture, rig, simulation, or execution occurred.",
+    "validation": [
+      "./foundationctl check --strict PASS at candidate; exact parent blobs/SHA/bytes/cmp and dual-head scoped diff PASS; pinned-primary direct Lean compile PASS with only propext/Classical.choice/Quot.sound; referee report/event committed."
+    ]
+  },
+  "schema_version": 1
+}
