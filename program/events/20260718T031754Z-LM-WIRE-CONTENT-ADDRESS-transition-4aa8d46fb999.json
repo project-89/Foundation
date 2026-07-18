@@ -1,0 +1,19 @@
+{
+  "actor": "codex-wire-address-author",
+  "at": "2026-07-18T03:17:54.464751Z",
+  "branch": "codex/content-addressed-wire-formalization",
+  "commit": "37797c7263c6eee7f668bf4a1b289c98332c1e62",
+  "content_sha256": "4aa8d46fb999c4ae408744a585d65ff9d54d95d4b4469c6ed87526487e7fd6d1",
+  "id": "20260718T031754Z-LM-WIRE-CONTENT-ADDRESS-transition-4aa8d46fb999",
+  "kind": "transition",
+  "packet": "LM-WIRE-CONTENT-ADDRESS",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "scout",
+    "reason": "The exact preregistration is committed and content-addressed, all internal design and formal/runtime blockers are closed, and no experimental seed has run; hand the immutable candidate to the assigned fresh-context referee.",
+    "role": "author",
+    "session": "20260718T031733Z-codex-wire-address-author-da620cf3",
+    "to": "proposed"
+  },
+  "schema_version": 1
+}

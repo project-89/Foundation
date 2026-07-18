@@ -2,10 +2,14 @@
   "$schema": "../schema/packet.schema.json",
   "artifacts": [
     {
+      "bytes": 30570,
+      "commit": "ae192a738bed53cedf10fac26a459e653bf65871",
       "gate_role": "freeze_candidate",
       "kind": "preregistration",
       "path": "docs/CONTENT_ADDRESSED_WIRE_PREREG_2026-07-18.md",
-      "status": "expected"
+      "receipt_event_id": "20260718T031701Z-LM-WIRE-CONTENT-ADDRESS-artifact-f97d54aa813b",
+      "sha256": "1440443cc5c70364678d23ea47ee3c5f7b740f56b3e3160e66741741521a7d58",
+      "status": "frozen"
     },
     {
       "kind": "built-rig",
@@ -163,11 +167,18 @@
       "initial": true,
       "reason": "Open a rigorously bounded empirical packet to replicate and causally dissect the parent content-addressed routing scout without promoting memory, semantic routing, architecture, or the frontier claim.",
       "stage": "scout"
+    },
+    {
+      "actor": "codex-wire-address-author",
+      "at": "2026-07-18T03:17:54.464751Z",
+      "event_id": "20260718T031754Z-LM-WIRE-CONTENT-ADDRESS-transition-4aa8d46fb999",
+      "reason": "The exact preregistration is committed and content-addressed, all internal design and formal/runtime blockers are closed, and no experimental seed has run; hand the immutable candidate to the assigned fresh-context referee.",
+      "stage": "proposed"
     }
   ],
   "id": "LM-WIRE-CONTENT-ADDRESS",
   "lane": "living_mind",
-  "next_action": "A fresh author writes and commits only the final preregistration and verifier contract, quarantining every seed used by the listed scout and development artifacts. Then a role-separated prereg referee either freezes the exact candidate or blocks it; no fresh verdict run, architecture amendment, retained-latch claim, or LM-ROUTING-DIRECTIONAL promotion is authorized from scout state.",
+  "next_action": "Fresh-wire-address-prereg-referee reviews the exact current PROPOSED candidate commit plus prereg receipt f97d54aa813b, writes the scoped referee report, and records PASS, PASS-WITH-PUNCHES, or FATAL before any builder session or seed execution.",
   "objective": "Freeze, replicate, and causally dissect the final executed N=24 Lohe S^15 exact-key routing microcosm from parent commit 16f46958 using fresh seeds and matched controls. Given only an address-only query and a continuously clamped key-payload source bank, determine whether a state-conditioned C2 coupling law selects and delivers the query-matched fresh payload through the Lohe dynamics, and which of content dependence, per-step recomputation, normalization, gain, topology, or transpose asymmetry carries the effect. The strongest positive result is a disclosed clamped-wire microcosm replication, not retained recall, semantic routing, N2 steering, learned routing, language, or closure of LM-ROUTING-DIRECTIONAL.",
   "prerequisites": [],
   "priority": "P0",
@@ -182,7 +193,7 @@
     "referee": "fresh-wire-address-prereg-referee",
     "scout": "codex-wire-address-scout"
   },
-  "stage": "scout",
+  "stage": "proposed",
   "success_criteria": [
     "Before any fresh verdict seed is run, a final N=24, D=16, address/content-split vehicle, arm table, seed quarantine, budgets, statistics, token logic, and machine-verifier contract are durably frozen; the preregistration explicitly preserves the parent scout's N=40 prose versus N=24 code/results discrepancy and 1800-default versus 24000-persisted optimization-budget discrepancy.",
     "Every arm receives the same address-only query and the same continuously clamped bank of exact keys plus per-trial fresh payloads; no receiver receives the answer index, destination label, matched payload, or full target state, and exact externally supplied keys, orthogonal address/content subspaces, source clamps, and any affinity dependence on received payload are disclosed as vehicle limitations.",
