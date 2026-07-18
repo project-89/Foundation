@@ -1,0 +1,32 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-07-18T18:56:47.235960Z",
+  "branch": "codex/living-mind-grounded-operator",
+  "commit": "16ca4ca7a75dc12205d30ea051cb346fa19427bc",
+  "content_sha256": "9bf41e49a5f5b5e8ebc6cbb356845b5a9ecbf4a1a23c6ff350c45ec2d49b4b06",
+  "id": "20260718T185647Z-FND-LEAN-MIND-BRIDGES-referee-9bf41e49a5f5",
+  "kind": "referee",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T180746Z-FND-LEAN-MIND-BRIDGES-artifact-31da0c621d80",
+      "20260718T180947Z-FND-LEAN-MIND-BRIDGES-artifact-e9db867eb322",
+      "20260718T181050Z-FND-LEAN-MIND-BRIDGES-artifact-3ec964491f05",
+      "20260718T181149Z-FND-LEAN-MIND-BRIDGES-artifact-69dfd8763edb",
+      "20260718T181248Z-FND-LEAN-MIND-BRIDGES-artifact-1d41d4a2aa2d",
+      "20260718T181337Z-FND-LEAN-MIND-BRIDGES-artifact-d24a499f2978",
+      "20260718T181438Z-FND-LEAN-MIND-BRIDGES-artifact-7b331f7fed3d"
+    ],
+    "independence": "Fresh referee actor and session, disjoint from the author; no author consultation on merits; independently read complete source, evidence, logs, receipts, governance, and quarantine; performed static/read-only reconstruction only and did not execute checker, runner, tests, Cargo, Lean, ci/check.sh, or CI.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/EP_RUNTIME_BRIDGE_PAIR_ADAPTER_V3_3_REFEREE_2026-07-18.md",
+    "review_kind": "software",
+    "reviewed_commit": "16ca4ca7a75dc12205d30ea051cb346fa19427bc",
+    "role": "referee",
+    "session": "20260718T185048Z-fresh-runtime-referee-36220bb1",
+    "sha256": "fd2eab1b6337d8245a788900f72ee83941640b11fa861396c4f5f15ffb9bb783",
+    "summary": "Independent static PASS for the v3.3 checker-only projected-pair adapter evidence at report-bearing commit 16ca4ca7a75dc12205d30ea051cb346fa19427bc. All four original runtime FATALs are repaired within the sealed candidate; v3.2 cohort, v3.3 Python 3.9 repair, zero-runner/one-checker accounting, 20 temporary-clone mutants, byte-unchanged cohort, production quarantine, and seven unique receipts were independently reconstructed. Duplicate unbound checker receipt 20260718T180835Z-FND-LEAN-MIND-BRIDGES-artifact-78703ca18dc9 has the same payload as the bound checker receipt, has zero packet artifact bindings, is not included in artifact_receipt_ids, and has no verdict effect. Evidence-only PASS: packet remains proposed; no production apply, transition, promotion, artifact rotation, BODY/LEARNING credit, science, or mind claim.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
