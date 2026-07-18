@@ -24,7 +24,8 @@
     "The target call paths contain no oriented 3-cells, boundary complex, cell orientation or SO(3)-to-SU(2) lift; no physical or homotopy identity follows from the current name.",
     "Rust f32 evaluation order, libm behavior and complete crate/toolchain reproduction remain open and execution is forbidden.",
     "V1 design review was FATAL because its combined token made successor validity unreachable and its schema could not address the oriented scientific objects it required.",
-    "V2 separates legacy characterization from successor validity, structurally binds oriented complexes/maps/certificates and binary32 order, freezes concrete smooth/cutoff/branch controls, and extends Lean to a four-entry finite pure-gauge total. These are repaired design bytes, not a design PASS or an executed instrument."
+    "V2 separates legacy characterization from successor validity, structurally binds oriented complexes/maps/certificates and binary32 order, freezes concrete smooth/cutoff/branch controls, and extends Lean to a four-entry finite pure-gauge total. These are repaired design bytes, not a design PASS or an executed instrument.",
+    "The compiled v2 environment regenerates 188 rung-clean Lean nodes with no sorry or off-allowlist axiom; only identityTotalRef_diamond_contract is a registered topology node. Program views are regenerated from 36 claims, 12 packets and the live event ledger."
   ],
   "prerequisites": [
     {"packet":"PHY-LEAN-FIRST-MIGRATION","acceptable_stages":["scout","complete"]}
@@ -65,6 +66,9 @@
     {"kind":"fixture-catalog-v2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
     {"kind":"default-negative-contract-v2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2026-07-18.json","status":"present","gate_role":"freeze_candidate"},
     {"kind":"preregistration-v2","repo":"foundation","path":"docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2026-07-18.md","status":"present","gate_role":"freeze_candidate"},
+    {"kind":"generated-lean-registry-v2","repo":"foundation","path":"generated/registry.yaml","status":"present"},
+    {"kind":"generated-program-graph-v2","repo":"foundation","path":"generated/program_graph.json","status":"present"},
+    {"kind":"generated-program-status-v2","repo":"foundation","path":"generated/program_status.md","status":"present"},
     {"kind":"conformance-rig","repo":"foundation","path":"experiments/phy-topology-instrument-contract/rig.py","status":"expected","gate_role":"built_candidate"},
     {"kind":"automatic-negative-regressions","repo":"foundation","path":"experiments/phy-topology-instrument-contract/negative.py","status":"expected"},
     {"kind":"execution-manifest","repo":"foundation","path":"experiments/phy-topology-instrument-contract/execution_manifest.json","status":"expected","gate_role":"execution_manifest"},
@@ -93,5 +97,5 @@
       "event_id":"20260718T005812Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-decision-79ce80ed1975"
     }
   ],
-  "next_action": "Seal and receipt the v2 repaired design cohort, then use a non-overlapping integrator lease to regenerate the Lean registry and program views and run complete gates. Obtain a fresh FATAL-capable design rereview of the unchanged v2 cohort. Do not build or run the Rust rig, materialize fixtures, modify the parent, repair particle labels, or open any downstream packet before design PASS."
+  "next_action": "Receipt the regenerated Lean registry and program views, run complete available gates, and hand the exact integrated v2 cohort to a fresh FATAL-capable design rereview. Do not build or run the Rust rig, materialize fixtures, modify the parent, repair particle labels, or open any downstream packet before design PASS."
 }

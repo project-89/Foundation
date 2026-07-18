@@ -1829,8 +1829,116 @@
       "status": "frontier"
     },
     {
+      "depends_on": [
+        "PHY-ELECTRON-SLICE-CERTIFICATE",
+        "PHY-PROTON-SLICE-CERTIFICATE",
+        "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+        "PHY-FORCE-INSTRUMENT-CERTIFICATES"
+      ],
+      "id": "PHY-ATOMIC-NUCLEAR-SPECTROSCOPY",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-TOPOLOGY-INSTRUMENT-CONTRACT"
+      ],
+      "id": "PHY-ELECTRON-SLICE-CERTIFICATE",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-RUST-LEAN-REFERENCE-CONFORMANCE"
+      ],
+      "id": "PHY-FORCE-INSTRUMENT-CERTIFICATES",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+        "PHY-FORCE-INSTRUMENT-CERTIFICATES",
+        "PHY-ATOMIC-NUCLEAR-SPECTROSCOPY",
+        "PHY-WEAK-ELECTROWEAK-BRIDGE"
+      ],
+      "id": "PHY-LARGE-SCALE-SIMULATION-GATE",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"
+      ],
+      "id": "PHY-LEAN-FIRST-MIGRATION-LADDER",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
       "depends_on": [],
       "id": "PHY-NEGENTROPY-ACCOUNTING",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-TOPOLOGY-INSTRUMENT-CONTRACT"
+      ],
+      "id": "PHY-PROTON-SLICE-CERTIFICATE",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "PHY-ELECTRON-SLICE-CERTIFICATE",
+        "PHY-PROTON-SLICE-CERTIFICATE"
+      ],
+      "id": "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"
+      ],
+      "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+      "lane": "physics",
+      "lean_decls": [
+        "Foundation.Rung2.TopologyInstrument.identityTotalRef_diamond_contract"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"
+      ],
+      "id": "PHY-WEAK-ELECTROWEAK-BRIDGE",
       "lane": "physics",
       "lean_decls": [],
       "priority": "P0",
@@ -1871,7 +1979,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 142,
+  "event_count": 238,
   "packets": [
     {
       "claim_ids": [
@@ -2017,7 +2125,7 @@
       "lane": "living_mind",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "ready_to_fire",
+      "stage": "referee_blocked",
       "work_kind": "empirical"
     },
     {
@@ -2030,6 +2138,63 @@
       "priority": "P0",
       "stage": "building",
       "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "PHY-LEAN-FIRST-MIGRATION-LADDER",
+        "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+        "PHY-ELECTRON-SLICE-CERTIFICATE",
+        "PHY-PROTON-SLICE-CERTIFICATE",
+        "PHY-RUST-LEAN-REFERENCE-CONFORMANCE",
+        "PHY-FORCE-INSTRUMENT-CERTIFICATES",
+        "PHY-ATOMIC-NUCLEAR-SPECTROSCOPY",
+        "PHY-WEAK-ELECTROWEAK-BRIDGE",
+        "PHY-LARGE-SCALE-SIMULATION-GATE"
+      ],
+      "id": "PHY-LEAN-FIRST-MIGRATION",
+      "lane": "physics",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "scout",
+            "complete"
+          ],
+          "packet": "PHY-NUCLEOGENESIS-AUDIT"
+        }
+      ],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"
+      ],
+      "id": "PHY-NUCLEOGENESIS-AUDIT",
+      "lane": "physics",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "PHY-TOPOLOGY-INSTRUMENT-CONTRACT"
+      ],
+      "id": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+      "lane": "physics",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "scout",
+            "complete"
+          ],
+          "packet": "PHY-LEAN-FIRST-MIGRATION"
+        }
+      ],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "formal"
     },
     {
       "claim_ids": [

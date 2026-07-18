@@ -17,7 +17,9 @@
   ],
   "depends_on": ["PHY-NUCLEOGENESIS-DEPENDENCY-CHAIN"],
   "formalization": {
-    "lean_decls": [],
+    "lean_decls": [
+      "Foundation.Rung2.TopologyInstrument.identityTotalRef_diamond_contract"
+    ],
     "certs": [],
     "instrument_regressions": []
   },
@@ -35,5 +37,5 @@
     {"kind":"lean","path":"Foundation/Rung2_Matter_3D/TopologyInstrument.lean","repo":"foundation","status":"present","availability":"required"}
   ],
   "strongest_falsifier": "Track A null validity fails if any exact identity/global/local pure-gauge fixture is nonzero or the smooth null misses its preregistered interval; conformance fails on any local/reference mismatch. Track B fails independently if any exact degree-zero, +1, -1, additivity, sign, orientation, relabeling, subdivision or certificate replay predicate fails.",
-  "next_obligation": "Commit and receipt the v2 Lean module, track-discriminated schema, explicit control catalog, hashed default-negative contract and v2 preregistration. Then a non-overlapping integrator must regenerate the Lean registry and program views, list only actually registered declarations, run full gates, and hand the exact receipt cohort back to a fresh FATAL-capable design rereview. No Rust build, fixture materialization, execution or downstream particle packet is authorized before design PASS."
+  "next_obligation": "Obtain a fresh FATAL-capable design rereview of the exact v2 artifact and generated-view receipt cohort. The registry certifies only identityTotalRef_diamond_contract; the additional compiled pure-gauge declarations remain module evidence and must not be represented as registered nodes. No Rust build, fixture materialization, execution or downstream particle packet is authorized before design PASS."
 }
