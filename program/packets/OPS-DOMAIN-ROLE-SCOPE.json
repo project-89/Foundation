@@ -91,11 +91,18 @@
       "event_id": "20260718T212729Z-OPS-DOMAIN-ROLE-SCOPE-transition-660a1e5611ee",
       "reason": "Repairable execution-gate scope blocker: the frozen packet write_scope contains no execution-manifest, execution-log, verdict, or adjudication paths, while policy requires verified execution_manifest and verdict artifacts for lawful execution. This blocks firing mechanically; it is not a failure of the built software and not a WIP convenience.",
       "stage": "blocked"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-18T21:36:21.636491Z",
+      "event_id": "20260718T213621Z-OPS-DOMAIN-ROLE-SCOPE-transition-d19336c0619a",
+      "reason": "Versioned scope/manifest closeout repairing the execution-gate lease defect without code, policy, schema, tests, claims, or science changes; the verified built software remains unchanged.",
+      "stage": "building"
     }
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "A new versioned author scope repair must add only the exact execution-manifest, execution-log, verdict, and adjudication evidence paths required by policy, obtain fresh review, and reopen lawfully before any execution; preserve the verified built software unchanged.",
+  "next_action": "Add only the six exact versioned execution-closeout evidence paths to packet write_scope, update next_action for a manifest-only successor, then stop Phase A with a rendered handoff.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
@@ -109,7 +116,7 @@
     "orchestrator": "michael",
     "referee": "fresh-role-scope-referee"
   },
-  "stage": "blocked",
+  "stage": "building",
   "success_criteria": [
     "domain_architect is a known policy role and has no lifecycle transition authority",
     "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
