@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-fluid-adjudicator",
+  "at": "2026-07-18T16:37:57.297274Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "68b603b2fe4bf2c7644dfe1921968dd2bb96fd14",
+  "content_sha256": "76252b4c0bbcc0cb1c9f950e6d231c7cdac0e1f8e852e0c50ddb2d3b80c528f6",
+  "id": "20260718T163757Z-PHY-FLUID-MIGRATION-referee-76252b4c0bbc",
+  "kind": "referee",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T013029Z-PHY-FLUID-MIGRATION-artifact-7b0219095803",
+      "20260718T034025Z-PHY-FLUID-MIGRATION-artifact-0d1ff646f79c"
+    ],
+    "independence": "Fresh packet-assigned adjudicator; static/read-only object and ancestry review on the same repository and machine, not independent theorem execution or scientific replication.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/FLUID_DYNAMICS_WEIGHTED_GRADIENT_INTEGRATION_ADJUDICATION_2026-07-18.md",
+    "review_kind": "artifact",
+    "reviewed_commit": "68b603b2fe4bf2c7644dfe1921968dd2bb96fd14",
+    "role": "adjudicator",
+    "session": "20260718T163324Z-fresh-fluid-adjudicator-0e566f62",
+    "sha256": "8fe5bd96a4bde1c7d05ef6b4fb3525f0fdc7937c28eb2657541efe6565e1d7fb",
+    "summary": "PASS for metadata and ancestry custody of the exact finite weighted-gradient carrier only; no lifecycle, NS/CLR, empirical, theorem-expansion, physics, or rung promotion. P3 API overstrength and missing parent import receipts remain explicit limitations.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
