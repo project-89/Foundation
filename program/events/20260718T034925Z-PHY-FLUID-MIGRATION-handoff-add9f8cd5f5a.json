@@ -1,0 +1,26 @@
+{
+  "actor": "codex-fluid-integrator",
+  "at": "2026-07-18T03:49:25.040089Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "916fc00ad37fea9dc11b63a2545d506c20ecdcec",
+  "content_sha256": "add9f8cd5f5ab34e7d151d14a68c90864f8e56283e77cac1dfcde803ee9c5df2",
+  "id": "20260718T034925Z-PHY-FLUID-MIGRATION-handoff-add9f8cd5f5a",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open scoped repair lease to add PHY-WEIGHTED-VORTICITY-GRADIENT claim, bind it into PHY-FLUID-MIGRATION, refresh generated views, and obtain fresh-fluid-referee review of object identity."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T034744Z-codex-fluid-integrator-516d63c2",
+    "status": "complete",
+    "summary": "Authorized exact claim path program/claims/PHY-WEIGHTED-VORTICITY-GRADIENT.json in PHY-FLUID-MIGRATION write_scope; no claim content authored under packet-only lease.",
+    "validation": [
+      "./foundationctl check --strict PASS before commit 916fc00."
+    ]
+  },
+  "schema_version": 1
+}
