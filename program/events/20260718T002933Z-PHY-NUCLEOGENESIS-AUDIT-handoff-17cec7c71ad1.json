@@ -1,0 +1,28 @@
+{
+  "actor": "codex-phy-audit-integrator",
+  "at": "2026-07-18T00:29:33.799637Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "e7ba2573c0f7922f6803e2db3605c2f9e4949c96",
+  "content_sha256": "17cec7c71ad1b149a16c40173a9b133400240164b1843bcef448f13b203e46ae",
+  "id": "20260718T002933Z-PHY-NUCLEOGENESIS-AUDIT-handoff-17cec7c71ad1",
+  "kind": "handoff",
+  "packet": "PHY-NUCLEOGENESIS-AUDIT",
+  "payload": {
+    "dirty_paths": [
+      "?? docs/PHY_NUCLEOGENESIS_GRAPH_CHECK_2026-07-18.py"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Resume in a new integrator lease covering R2 graph/addendum/checker/packet; do not edit the verified R1 artifacts."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T002125Z-codex-phy-audit-integrator-aaccaece",
+    "status": "paused",
+    "summary": "Recovery discovered the 88-edge graph and report are already verified immutable artifacts. Restored them byte-for-byte; retained only the uncommitted checker while expanding scope for an R2 graph and repair addendum.",
+    "validation": [
+      "Verified git diff --exit-code for both original artifacts; no parent writes or simulation runs."
+    ]
+  },
+  "schema_version": 1
+}
