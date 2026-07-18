@@ -1,0 +1,127 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T07:35:35.595070Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "9487836bf297dbd6609bca9ea56b36a27fee0e6f",
+  "content_sha256": "82ece18504b93963b4c6906bc6f02a02c97247f8e3d1d73c5c327c440a944fbd",
+  "id": "20260718T073535Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-transition-82ece18504b9",
+  "kind": "transition",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T040620Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-c558574ff99f",
+      "20260718T040821Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-cebdc019a6a0",
+      "20260718T041007Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3f1e803eed52",
+      "20260718T041146Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-03a287076839",
+      "20260718T041332Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-352e0711b443",
+      "20260718T041516Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-deefe65fce94"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_2026-07-18.md",
+        "receipt_event_id": "20260718T015255Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-0c65a688546c",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2026-07-18.json",
+        "receipt_event_id": "20260718T024134Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-b7d3da2bff97",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2026-07-18.json",
+        "receipt_event_id": "20260718T024134Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-6b9826e9153a",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2026-07-18.json",
+        "receipt_event_id": "20260718T024133Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-4abecabd9be7",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2026-07-18.md",
+        "receipt_event_id": "20260718T024134Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d674030e75c2",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_1_2026-07-18.json",
+        "receipt_event_id": "20260718T031129Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-999df0781b59",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_1_2026-07-18.json",
+        "receipt_event_id": "20260718T031129Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-607406be4f48",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_1_2026-07-18.md",
+        "receipt_event_id": "20260718T031129Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-961708b73994",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_OBSERVATION_V2_2_2026-07-18.json",
+        "receipt_event_id": "20260718T040620Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-c558574ff99f",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_2_2026-07-18.json",
+        "receipt_event_id": "20260718T040821Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-cebdc019a6a0",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_2_2026-07-18.json",
+        "receipt_event_id": "20260718T041007Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3f1e803eed52",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_SCHEMA_REGRESSIONS_V2_2_2026-07-18.py",
+        "receipt_event_id": "20260718T041146Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-03a287076839",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_CATALOG_V2_2_2026-07-18.json",
+        "receipt_event_id": "20260718T041332Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-352e0711b443",
+        "to_status": "frozen"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/PHY_TOPOLOGY_INSTRUMENT_PREREG_V2_2_2026-07-18.md",
+        "receipt_event_id": "20260718T041516Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-deefe65fce94",
+        "to_status": "frozen"
+      }
+    ],
+    "evidence_event_id": "20260718T073322Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-9317032612cd",
+    "from": "proposed",
+    "reason": "Freeze exactly the six receipt-bound v2.2 design artifacts under PASS event 20260718T073322Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-9317032612cd and supersede only causally older freeze cohorts; preserve all failed artifacts and FATAL reports.",
+    "role": "referee",
+    "session": "20260718T073031Z-codex-phy-topology-referee-276eb522",
+    "to": "frozen"
+  },
+  "schema_version": 1
+}

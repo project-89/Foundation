@@ -1,0 +1,31 @@
+{
+  "actor": "codex-phy-topology-referee",
+  "at": "2026-07-18T07:33:22.099587Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "9487836bf297dbd6609bca9ea56b36a27fee0e6f",
+  "content_sha256": "9317032612cdd500ace634f008de4e6bfd41ea31c28d6aeaf50b8f2e576c023d",
+  "id": "20260718T073322Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-9317032612cd",
+  "kind": "referee",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T040620Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-c558574ff99f",
+      "20260718T040821Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-cebdc019a6a0",
+      "20260718T041007Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3f1e803eed52",
+      "20260718T041146Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-03a287076839",
+      "20260718T041332Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-352e0711b443",
+      "20260718T041516Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-deefe65fce94"
+    ],
+    "independence": "Distinct referee role verified the prior PASS report, zero byte drift in the six v2.2 design artifacts, exact receipt fields, common introduction transaction, and preserved v2.0/v2.1 FATAL ancestry. No authoring, builder work, estimator, mutation, simulation, Lake, or full CI occurred.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REREFEREE_V2_2_2026-07-18.md",
+    "review_kind": "design",
+    "reviewed_commit": "9487836bf297dbd6609bca9ea56b36a27fee0e6f",
+    "role": "referee",
+    "session": "20260718T073031Z-codex-phy-topology-referee-276eb522",
+    "sha256": "3d3e6531fcf51f8591d17ba02085775e2caebd2284c643ebf768952e9ee0d796",
+    "summary": "PASS lifecycle freeze review: the independently passed v2.2 design bytes remain unchanged; commit 759b002 adds only exact packet-to-receipt identity metadata. The reviewed set is precisely the six v2.2 receipts from one introduction cohort. Freeze may supersede earlier generations but authorizes no build execution or science.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
