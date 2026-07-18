@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-18T13:31:55.513192Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "6b167d4216c9a5017331236187519f62eefcb00c",
+  "content_sha256": "04358daf3c4b0b33d0c8ddc9c938b3eeaa547b06933c180ceb6fbd697454af64",
+  "id": "20260718T133155Z-OPS-CONTROL-PLANE-handoff-04358daf3c4b",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Stop at PASS. OPS remains building with one present and zero verified built_candidate. Any lifecycle transition requires explicit program-lead authorization and a review current to that exact transition candidate; integration remains separately blocked on inherited fluid/domain adjudication."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260718T132159Z-fresh-control-plane-referee-c8251698",
+    "status": "complete",
+    "summary": "Fresh independent OPS software referee PASS. Final report bytes SHA-256 9c2761b11592e16d17230ed90a095dc9bbb3cd8cd0c0c1c27d746b95855a27b1 are committed at b9ab34988c4b626a11d3a7c34f8b6e1047d164ce (following a report-only formatting correction before any referee event). Official event 20260718T133102Z-OPS-CONTROL-PLANE-referee-d2667ab8673e binds exactly the single present built_candidate receipt, exact report, and reviewed commit with content SHA-256 d2667ab8673e9b7fa9d0db2d5d2cd06bbe4da96c281ccf57b3a37629a31ca714. No packet, policy, generated view, transition, artifact rotation, test, CI, Lake, integration, WIRE, physics, or science mutation occurred.",
+    "validation": [
+      "Static object/hash/diff/ancestry and regression audit PASS; authenticated manifest SHA-256 4c40304f2bc24ac174f991c1154b4949c16fd850873681f51f2371b420d6f430, candidate diff SHA-256 46b6138d7d57b57b69067d2ea6789d4a7d14aa3b22d7ed7cc6a2a25a653b415b, and full-CI log SHA-256 1f3d79cd0a5bd58bcdc6d93de9ad59efa095f64013bb17c817a5758328caa0d7; pre-report strict PASS 29/11/193/18/189 and render --check PROGRAM VIEWS CURRENT."
+    ]
+  },
+  "schema_version": 1
+}
