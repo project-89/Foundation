@@ -1,0 +1,40 @@
+{
+  "schema": "FOUNDATION-ENGINE-PROJECTED-PAIR-ADAPTER-V3-2-PATH-CONTROLS-V1",
+  "control_count": 8,
+  "controls": [
+    {
+      "id": "tmp-private-tmp-resolution-equivalence",
+      "accepted_by": "resolution-equivalence"
+    },
+    {
+      "id": "v3-1-lexical-equality",
+      "killed_by": "E_V3_1_FALSE_EQUALITY"
+    },
+    {
+      "id": "different-existing-target",
+      "killed_by": "E_PATH_OUTPUT_RESOLUTION"
+    },
+    {
+      "id": "missing-target",
+      "killed_by": "E_PATH_MISSING"
+    },
+    {
+      "id": "literal-only-alteration",
+      "killed_by": "E_PATH_OUTPUT_RESOLUTION"
+    },
+    {
+      "id": "canonical-only-alteration",
+      "killed_by": "E_PATH_OUTPUT_RESOLUTION"
+    },
+    {
+      "id": "coordinated-move",
+      "killed_by": "E_PATH_LITERAL_ARGV"
+    },
+    {
+      "id": "manifest-only-provenance-drift",
+      "killed_by": "E_PATH_MANIFEST_DRIFT"
+    }
+  ],
+  "heavy_runner_invoked": false,
+  "cohort_read": false
+}
