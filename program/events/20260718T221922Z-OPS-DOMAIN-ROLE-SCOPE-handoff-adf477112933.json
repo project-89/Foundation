@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T22:19:22.228509Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "4a8468ea474e66a5824730145ccbbf5f34725d71",
+  "content_sha256": "adf47711293325f5b47ee7115ffac010213ac41e7823feee50eb83c61c0e8a14",
+  "id": "20260718T221922Z-OPS-DOMAIN-ROLE-SCOPE-handoff-adf477112933",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh builder session at the exact clean Phase A descendant leasing only packet, generated views, v1.1 amendment, and v1.1 runner; author/seal the same-commit two-built-candidate cohort and stop for fresh FATAL-capable built review without preflight or execution."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T221725Z-codex-role-scope-builder-c12cb7f7",
+    "status": "complete",
+    "summary": "Phase A v1.1 scope repair complete. Transition commit 267e1738e3bbac21632e6b284ca0eb4d6a0a32c1 reopens built_referee_blocked->building without changing any v1.0 evidence. Scope-only commit 4a8468ea474e66a5824730145ccbbf5f34725d71 adds exactly eight concrete v1.1 amendment, runner, future review/preflight/log/verdict/incident/adjudication paths. No artifact row, v1.1 file, test, runner, preflight, execution, full CI, Lake, code/policy/schema/test/claim/science mutation, or integration occurred.",
+    "validation": [
+      "./foundationctl check --strict: PASS, 29 claims, 11 packets, 212 events, 18 organs, 189 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
