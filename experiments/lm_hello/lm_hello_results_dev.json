@@ -1,0 +1,63 @@
+{
+  "mode": "dev",
+  "tier": "DEVELOPMENT",
+  "calibration": {
+    "chance": 0.25,
+    "teacher_acc": 0.9990000128746033,
+    "linear_probe_pooled": 0.5733333333333334,
+    "bptt_ceiling": 0.53,
+    "margin_feas_bar": 0.15,
+    "room_ok": true,
+    "feasible": true
+  },
+  "arms": {
+    "full": {
+      "mean": 0.41833333333333333,
+      "std": 0.10499999999999998,
+      "ci_lo": 0.2728107577651419,
+      "ci_hi": 0.5638559089015247,
+      "n": 2,
+      "vals": [
+        0.31333333333333335,
+        0.5233333333333333
+      ]
+    },
+    "frozen_k": {
+      "mean": 0.3383333333333334,
+      "std": 0.024999999999999994,
+      "ci_lo": 0.30368510105519253,
+      "ci_hi": 0.3729815656114742,
+      "n": 2,
+      "vals": [
+        0.31333333333333335,
+        0.36333333333333334
+      ]
+    },
+    "shuffle": {
+      "mean": 0.4083333333333333,
+      "std": 0.09499999999999997,
+      "ci_lo": 0.2766700506763982,
+      "ci_hi": 0.5399966159902685,
+      "n": 2,
+      "vals": [
+        0.31333333333333335,
+        0.5033333333333333
+      ]
+    },
+    "bptt_ceil": {
+      "mean": 0.53,
+      "vals": [
+        0.53,
+        0.53
+      ]
+    }
+  },
+  "bars": {
+    "chance": 0.25,
+    "margin": 0.20999999999999996,
+    "margin_feas": 0.15
+  },
+  "quantum": 0.10499999999999998,
+  "verdict_token": "FAIL-NO-COMPETENCE",
+  "note": "DEVELOPMENT-tier: a FROZEN verdict requires separately-assigned fresh referees per protocol; this readout does not authorize any stage transition."
+}

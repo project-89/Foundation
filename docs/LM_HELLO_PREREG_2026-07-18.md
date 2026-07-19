@@ -194,3 +194,35 @@ readouts.
   descends; `cos(+est, FD) ≈ +0.92` at the operating depth in smoke) — a bookkeeping confirmation, not an
   outcome-fudge; the depth curve is reported (peak near `settle_iter≈20`, degrades by `≈80`).
 - **D5** CLR / dynamical-K medium selection out of scope (fixed learned `K`).
+- **D6** (found in calibration, disclosed) the finiteTempEP mouth gradient carries an explicit `β`
+  temperature factor (`coef = β·p·(L−Lbar)`); the delta-rule STEP SIZE is set `β`-independent (`grad /= β`)
+  so the learning rate is not confounded with the softmax temperature. The descent DIRECTION is exactly the
+  certified covariance; only the step scale is normalized. Applied identically to every arm.
+- **D7** (found in calibration, disclosed, load-bearing) the physical `±β` nudge is applied EXACTLY ONCE,
+  via `lam=±β` in the settle; the cost-gradient force passed to the settle is the RAW `∂C/∂θ_R`
+  (`coef = p·(L−Lbar)`), NOT `emt.nudge_force_R`'s `β`-scaled mouth gradient. Passing the `β`-scaled force
+  double-counts `β` (effective nudge `∼ β²`), the nudged equilibrium collapses onto the free one, and the
+  `K`-contrast vanishes (`|ΔK| = 0` exactly — the first-cut bug). With the single-`β` nudge, `K` moves and
+  the two-settle contrast is non-degenerate (`nudge_force_R_raw`).
+
+## 12. DEVELOPMENT-tier readout (2026-07-18, NOT a frozen verdict; 2 seeds, ungated `--dev`)
+
+`chance=0.25`; calibration teacher `0.999`, mean-pool linear probe `0.573`, BPTT feasibility ceiling `0.530`
+(> `chance+0.15` → feasible; a fresh oracle logistic probe on the terminal lattice features also reaches
+`0.53`, confirming the sequence information IS present in the settled state — not washed out). Arms
+(held-out): **full `0.418`** [seeds `0.313, 0.523`], **frozen_k `0.338`** [`0.313, 0.363`],
+**shuffle `0.408`** [`0.313, 0.503`]. Verdict token **FAIL** at this scale.
+
+Diagnosis (this is why the negative is diagnostic): (i) the physics-legal `K`-learning CAN drive the
+substrate to the feature-decodability ceiling — on seed 1, full `0.523 ≈` the `0.53` oracle/BPTT ceiling,
+beating the readout-only reservoir `0.363` by `+0.16`; (ii) but the benefit is **pairing-independent** —
+shuffle (`0.503`) ties full, so the `K`-update's effect is a generic feature-conditioning / readout-enabling
+effect, NOT teacher-decision-specific acquisition (the shuffle control catches it); (iii) it is seed-fragile
+(seed 0 flat at `0.313`). The 2-seed `quantum` inflates `MARGIN` to `0.21`, so nothing clears the bar — this
+is precisely why the frozen verdict needs `≥5` seeds and fresh referees. **What's missing for a positive:**
+a `K`-update with genuine target selectivity (the terminal single-contrast is dominated by target-independent
+de-synchronization) — e.g. per-token/trajectory credit (`LM-TEMPORAL-CREDIT`) — and/or a task/substrate
+regime where a random reservoir does NOT already reach the ceiling (the substrate-expressivity frontier).
+The oracle-probe control also shows the lattice features (`0.53`) do not beat the static pooled probe
+(`0.573`) here, so the substrate adds no value over static extraction on THIS task. All honest, all
+diagnostic; no frozen token emitted.

@@ -221,6 +221,23 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
 
 - `FND-LEAN-MIND-BRIDGES` (`proposed`): refinement, EP error, scheduler invariants.
 - `LM-SEMANTIC-EAR-MOUTH` (`proposed`): a learnable vehicle and frozen null slate.
+- `LM-HELLO` (`proposed`): the hello-world-of-the-living-mind teacher->lattice EP existence proof —
+  prereg `docs/LM_HELLO_PREREG_2026-07-18.md` FROZEN before statistics; rig `experiments/lm_hello/`.
+  Composition: RECEIVE (trained couplings K) + LEARN (certified two-settle EP contrast) +
+  embedding-drive EAR (teacher embeddings as soft Zeeman fields) + trained linear MOUTH (MOUTH-INERT-safe);
+  order-sensitive compositional-binding task; frozen 2-layer transformer teacher. Arms a(full)/b(frozen-K)/
+  c(shuffle)/d(BPTT-ceiling)/e(critic). Gradchecks: mouth EXACT (cos 1.000000), K-EP contrast
+  DERIVED-approximate (cos 0.92 smoke, config-dependent, sign confirmed vs FD); reachability 5/5.
+  Two rig bugs found+fixed in calibration and disclosed (D6 beta-confounded mouth step; **D7 double-beta
+  nudge — emt.nudge_force_R folds beta into the force AND settle applies lam=+-beta, so effective nudge ~
+  beta^2 and |dK|=0 exactly; single-beta raw nudge fixes it**). DEVELOPMENT readout (2 seeds, ungated):
+  teacher 0.999, pooled probe 0.573, BPTT+oracle feature ceiling 0.53; full 0.418 [0.313,0.523] >
+  frozen_k 0.338 [0.313,0.363] but == shuffle 0.408 [0.313,0.503] -> **FAIL / PAIRING-INDEPENDENT**: the
+  K-learning reaches the reservoir feature ceiling (seed-1 full 0.523~=0.53 ceiling, beats readout-only
+  reservoir) but pairing-INdependently (shuffle ties), so it conditions features generically, not teacher-
+  content-specifically; and the lattice features (0.53) do not beat the static pooled probe (0.573) on this
+  task. Diagnostic points at target-selectivity (temporal credit) + a reservoir-insufficient regime. No
+  frozen token; needs fresh referees + >=5 seeds before any freeze.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;

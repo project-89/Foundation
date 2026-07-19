@@ -43,17 +43,22 @@
     {
       "kind": "prereg",
       "path": "docs/LM_HELLO_PREREG_2026-07-18.md",
-      "status": "expected"
+      "status": "present"
     },
     {
       "kind": "rig",
       "path": "experiments/lm_hello/lm_hello.py",
-      "status": "expected"
+      "status": "present"
     },
     {
       "kind": "smoke",
       "path": "experiments/lm_hello/lm_hello_results_smoke.json",
-      "status": "expected"
+      "status": "present"
+    },
+    {
+      "kind": "development-readout",
+      "path": "experiments/lm_hello/lm_hello_results_dev.json",
+      "status": "present"
     }
   ],
   "history": [
@@ -66,5 +71,5 @@
       "event_id": "20260719T043739Z-LM-HELLO-decision-d470e3d41075"
     }
   ],
-  "next_action": "Author docs/LM_HELLO_PREREG_2026-07-18.md, build the checkpoint/resume-safe rig, run smoke + calibration; then a fresh separately-assigned referee reviews the prereg (must be able to return FATAL) before any freeze. No frozen verdict or stage transition is self-supplied from the development run."
+  "next_action": "Prereg + rig + smoke + calibration + a 2-seed DEVELOPMENT readout are done (FAIL/PAIRING-INDEPENDENT: full 0.418 > frozen_k 0.338 but == shuffle 0.408; K-learning conditions features generically, not teacher-content-specifically; disclosed D6/D7 rig fixes). A fresh separately-assigned referee must review the prereg + rig (must be able to return FATAL) before any freeze; a frozen verdict additionally needs >=5 seeds and returns the vehicle-family question (target-selectivity via temporal credit; a reservoir-insufficient regime) to Michael. No frozen token or stage transition is self-supplied from the development run."
 }
