@@ -343,6 +343,38 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   opposite failure mode, as v3's per-site-family saturation. No candidate recommended as the v4 vehicle; next
   step named (read per-site phase at each fact's OWN window, not every window) but not run in this budget.
   Dev-tier only; no frozen token; needs a fresh FATAL-capable referee before any freeze.
+- `LM-HELLO-V4-TASKGATE2` (`scout`, round-2 test of round-1's own named next step): does reading the flux
+  EVENT-LOCKED (full per-site cos/sin phase at each fact's own window + terminal; summary elsewhere) open the
+  middle regime between round-1 starvation and v3-round-1 saturation? Prereg
+  `docs/LM_HELLO_V4_TASKGATE2_PREREG_2026-07-19.md` committed BEFORE statistics; rig
+  `experiments/lm_hello/lm_hello_v4_taskgate2.py` (NEW file; v1/v2/v3 AND round-1's
+  `lm_hello_v4_taskgate.py` all untouched, read-only reused -- `BindTask`, substrates, bars, and the
+  adjudicator itself are imported and called VERBATIM, not re-derived). 2x2 mini-ablation
+  (BIND3/BIND4 x summary_only/event_locked) + BIND4-DEEP/event_locked (BIND4-DEEP/summary_only cited from
+  round 1, not re-run). **THE BRACKET PERSISTS: all 6 cells `GATE-FAIL-INFEASIBLE`**, leave-one-seed-out
+  robust. Event-locking (`D` 90->162/108->204/156->252, doubling-to-tripling the feature dimensionality)
+  moved BPTT by at most `∓0.010` in every candidate -- within cross-seed noise (spreads 0.02-0.05), not a
+  real effect; `bptt` stays at/below majority in every cell (required ~0.37-0.39, measured 0.163-0.203). S-R
+  bonus diagnostic: `S-R-NOT-REPRODUCED` on all 6 cells (gaps -0.008 to +0.019) -- event-locking does not
+  recover the wave-1 `BINDING-SURVIVES-RESERVOIR` signature either. Where the added information moved
+  anything, it was `oracle_random` (the FROZEN RANDOM medium) that picked it up at least as readily as BPTT
+  did -- room got slightly *worse*, not better, in 2/3 candidates. Reproduction check (summary_only re-run
+  fresh, both BIND3/BIND4): majority/pooled/bptt/oracle_random match round 1 exactly; oracle_structured
+  differs modestly, traced to a disclosed fix (D-TG2-1, `max(sd,1e-3)` floor removing round 1's own named
+  `~5e5x` feat_std blowup in the BIND4/seed2/oracle_structured cell) -- no qualitative change. **Verdict: the
+  feature-selection dial is NOT the controlling variable for this task family's learnability on this vehicle
+  -- the wave-1 CSP joint-relaxation binding lift (S-R=+0.1204) is CSP/relaxation-specific, not a general
+  property recoverable in an LM-HELLO-style flux-classification harness by choosing a genuinely-joint label
+  and reading the right windows; round-1's "binding names the task" recommendation is RE-SCOPED, not
+  retracted.** Disclosed, not-measured, sharper hypothesis: every decoder here is LINEAR over the flux
+  feature vector, and a K_ARY>=3-way modular sum is not realizable by a linear map over any fixed per-fact
+  encoding -- round 1's ring-embedding fix (encoding axis) and this round's event-locking (which-window axis)
+  each independently failed, consistent with the missing ingredient being the COMBINATION STEP itself, not
+  either axis tested so far. Named next steps (neither built): a learned nonlinear reader over the full
+  per-site-per-window family, or the N2-reads-N1 architecture (a second EP-legal oscillator network
+  performing the combination in its own settle) -- each needs its own fresh dual-gate pre-check before any
+  learner is built on it. Dev-tier only; no frozen token; needs a fresh FATAL-capable referee before any
+  freeze. Results: `docs/LM_HELLO_V4_TASKGATE2_RESULTS_2026-07-19.md`.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;

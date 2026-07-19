@@ -1,0 +1,54 @@
+{
+  "BIND3__summary_only": {
+    "majority": 0.25,
+    "pooled": 0.26666666666666666,
+    "bptt": 0.1,
+    "bptt_seconds": 1.4471330642700195,
+    "oracle_random_acc": 0.25,
+    "oracle_random_diag": {
+      "acc": 0.25,
+      "pred_max": 0.36666666666666664,
+      "n_distinct_pred": 5,
+      "feat_std": 1.030976944971812
+    },
+    "oracle_structured_acc": 0.3333333333333333,
+    "oracle_structured_diag": {
+      "acc": 0.3333333333333333,
+      "pred_max": 0.31666666666666665,
+      "n_distinct_pred": 5,
+      "feat_std": 0.8476393107158585
+    },
+    "D_feat": 90,
+    "locked_set": [
+      10
+    ]
+  },
+  "BIND3__event_locked": {
+    "majority": 0.25,
+    "pooled": 0.26666666666666666,
+    "bptt": 0.175,
+    "bptt_seconds": 0.4484279155731201,
+    "oracle_random_acc": 0.2833333333333333,
+    "oracle_random_diag": {
+      "acc": 0.2833333333333333,
+      "pred_max": 0.31666666666666665,
+      "n_distinct_pred": 5,
+      "feat_std": 1.0530976353199548
+    },
+    "oracle_structured_acc": 0.26666666666666666,
+    "oracle_structured_diag": {
+      "acc": 0.26666666666666666,
+      "pred_max": 0.2833333333333333,
+      "n_distinct_pred": 5,
+      "feat_std": 0.9248772310935601
+    },
+    "D_feat": 162,
+    "locked_set": [
+      1,
+      5,
+      9,
+      10
+    ]
+  },
+  "elapsed_s": 2.1965320110321045
+}

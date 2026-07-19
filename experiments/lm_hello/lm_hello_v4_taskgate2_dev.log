@@ -1,0 +1,36 @@
+  === cell BIND3__summary_only ===
+    [BIND3/summary_only seed=0] maj=0.253 pooled=0.178 bptt=0.187 (94s) oracle_R=0.192 oracle_S=0.192 D=90
+    [BIND3/summary_only seed=1] maj=0.225 pooled=0.228 bptt=0.187 (94s) oracle_R=0.233 oracle_S=0.228 D=90
+    [BIND3/summary_only seed=2] maj=0.236 pooled=0.206 bptt=0.170 (97s) oracle_R=0.183 oracle_S=0.183 D=90
+  [BIND3__summary_only] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.181 oracle_R=0.203 room=-0.022  SR=S-R-NOT-REPRODUCED (gap -0.002)
+  === cell BIND3__event_locked ===
+    [BIND3/event_locked seed=0] maj=0.253 pooled=0.178 bptt=0.203 (94s) oracle_R=0.211 oracle_S=0.211 D=162
+    [BIND3/event_locked seed=1] maj=0.225 pooled=0.228 bptt=0.177 (96s) oracle_R=0.244 oracle_S=0.239 D=162
+    [BIND3/event_locked seed=2] maj=0.236 pooled=0.206 bptt=0.173 (97s) oracle_R=0.189 oracle_S=0.217 D=162
+  [BIND3__event_locked] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.184 oracle_R=0.215 room=-0.030  SR=S-R-NOT-REPRODUCED (gap +0.007)
+  === cell BIND4__summary_only ===
+    [BIND4/summary_only seed=0] maj=0.244 pooled=0.178 bptt=0.193 (117s) oracle_R=0.208 oracle_S=0.225 D=108
+    [BIND4/summary_only seed=1] maj=0.217 pooled=0.203 bptt=0.173 (115s) oracle_R=0.194 oracle_S=0.231 D=108
+    [BIND4/summary_only seed=2] maj=0.211 pooled=0.211 bptt=0.220 (115s) oracle_R=0.211 oracle_S=0.217 D=108
+  [BIND4__summary_only] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.196 oracle_R=0.205 room=-0.009  SR=S-R-NOT-REPRODUCED (gap +0.019)
+  === cell BIND4__event_locked ===
+    [BIND4/event_locked seed=0] maj=0.244 pooled=0.178 bptt=0.190 (113s) oracle_R=0.197 oracle_S=0.247 D=204
+    [BIND4/event_locked seed=1] maj=0.217 pooled=0.203 bptt=0.180 (115s) oracle_R=0.217 oracle_S=0.208 D=204
+    [BIND4/event_locked seed=2] maj=0.211 pooled=0.211 bptt=0.187 (112s) oracle_R=0.186 oracle_S=0.200 D=204
+  [BIND4__event_locked] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.186 oracle_R=0.200 room=-0.014  SR=S-R-NOT-REPRODUCED (gap +0.019)
+  === cell BIND4-DEEP__event_locked ===
+    [BIND4-DEEP/event_locked seed=0] maj=0.233 pooled=0.233 bptt=0.127 (176s) oracle_R=0.206 oracle_S=0.186 D=252
+    [BIND4-DEEP/event_locked seed=1] maj=0.211 pooled=0.203 bptt=0.187 (177s) oracle_R=0.183 oracle_S=0.164 D=252
+    [BIND4-DEEP/event_locked seed=2] maj=0.203 pooled=0.194 bptt=0.183 (174s) oracle_R=0.181 oracle_S=0.194 D=252
+  [BIND4-DEEP__event_locked] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.166 oracle_R=0.190 room=-0.024  SR=S-R-NOT-REPRODUCED (gap -0.008)
+  [BIND4-DEEP__summary_only] (CITED, round 1) VERDICT=GATE-FAIL-INFEASIBLE  SR=S-R-NOT-REPRODUCED
+
+wrote /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v4_taskgate2_results.json (1853s total)
+
+=== GATE TABLE ===
+  BIND3__summary_only          maj=0.238 pooled=0.204 bptt=0.181 oracle_R=0.203 oracle_S=0.201 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)
+  BIND3__event_locked          maj=0.238 pooled=0.204 bptt=0.184 oracle_R=0.215 oracle_S=0.222 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)
+  BIND4__summary_only          maj=0.224 pooled=0.197 bptt=0.196 oracle_R=0.205 oracle_S=0.224 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)
+  BIND4__event_locked          maj=0.224 pooled=0.197 bptt=0.186 oracle_R=0.200 oracle_S=0.219 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)
+  BIND4-DEEP__event_locked     maj=0.216 pooled=0.210 bptt=0.166 oracle_R=0.190 oracle_S=0.181 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)
+  BIND4-DEEP__summary_only     [CITED] maj=0.214 pooled=0.203 bptt=0.150 oracle_R=0.175 oracle_S=0.197 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)

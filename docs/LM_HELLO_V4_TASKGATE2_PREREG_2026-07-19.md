@@ -370,6 +370,41 @@ section.*
 
 ---
 
-## 12. DEVELOPMENT-TIER READOUT — appended post-run, not yet written
+## 12. DEVELOPMENT-TIER READOUT (2026-07-19; 5 fresh cells x 3 seeds + 1 cited cell; frozen dev config;
+full detail in `docs/LM_HELLO_V4_TASKGATE2_RESULTS_2026-07-19.md`)
 
-*(placeholder; will be filled in after `--smoke` and `--dev` complete, per the gate in §10)*
+**THE BRACKET PERSISTS.** All 6 cells (`{BIND3,BIND4,BIND4-DEEP} x {summary_only,event_locked}`) are
+**`GATE-FAIL-INFEASIBLE`**, robust to leave-one-seed-out on every freshly-run cell. Event-locked reads (full
+per-site cos/sin phase at each fact's own window + terminal, `D` 90->162 / 108->204 / 156->252) moved `bptt`
+by at most `∓0.010` relative to the matched summary-only cell in every candidate — within cross-seed noise
+(observed spreads 0.02-0.05), not a real effect; `bptt` remains at or below majority itself in every cell
+(required `>= majority+0.15 ~ 0.37-0.39`, measured `0.163-0.203`). The bonus S-R diagnostic is
+**`S-R-NOT-REPRODUCED`** on all 6 cells (gaps -0.008 to +0.019, all far under `STRUCT_MARGIN=0.05`) —
+event-locking does not recover the wave-1 `BINDING-SURVIVES-RESERVOIR` signature either. A reproduction
+check (re-running `summary_only` fresh in this file for BIND3/BIND4) confirms `majority/pooled/bptt/
+oracle_random` reproduce round 1's committed numbers exactly; `oracle_structured` differs modestly, traced
+to a disclosed, deliberate fix (D-TG2-1: `max(sd,1e-3)` floor, removing the `~5e5x` feat_std blowup round 1's
+own results doc named in exactly the BIND4/seed2/oracle_structured cell) — no qualitative conclusion changes.
+A citation-transcription bug (BIND4-DEEP/summary_only cited with only 1 of 3 seeds) was caught by the
+reproduction check's own discipline and corrected before this readout was written.
+
+**Verdict, read plainly per the task mandate:** the feature-selection dial (which windows get rich per-site
+phase vs summary-only) is demonstrably **not** the controlling variable for this task family's
+learnability on this vehicle — neither extreme (v3-round-1's every-window family, which saturated an
+*easier* task) nor round-1's summary-only family, nor this round's named middle setting, lands in the
+feasible-and-reservoir-insufficient band. The binding lift measured in the wave-1 CSP/joint-relaxation
+vehicle (`S-R=+0.1204`) is **CSP/relaxation-specific**, not a general property recoverable by choosing a
+genuinely-joint supervised label and reading the right windows through a linear flux decoder — round 1's
+"binding names the task" recommendation is re-scoped, not retracted (SS6 of the results doc). A disclosed,
+not-measured, sharper hypothesis for *why*: every decoder here (BPTT's head, the oracle's logistic
+regression) is linear in the concatenated flux feature vector, and a `K_ARY>=3`-way modular sum is not
+realizable by a linear map over any fixed per-fact encoding — round 1's own ring-embedding diagnostic (fixing
+the encoding) and this round's event-locking (fixing which window is read) each independently failed to
+rescue feasibility, consistent with the missing ingredient being the **combination step itself**, not either
+axis tested so far. Named next steps (neither built here): a learned nonlinear reader over the full
+per-site-per-window family, or the N2-reads-N1 architecture (a second EP-legal oscillator network performing
+the combination in its own settle) — each would need its own fresh dual-gate pre-check before any learner is
+built on it.
+
+No frozen token; this is a development-tier pre-check (D-TG2-5); a frozen verdict, if ever wanted, requires
+separately-assigned fresh FATAL-capable referees.
