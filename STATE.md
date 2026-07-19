@@ -320,6 +320,29 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   substrate-fragility premise), and the v4 readout should be regularized / non-saturating, not just a
   delta-rule mouth. Dev tier only; no frozen token; still needs fresh FATAL-capable referees for any
   freeze.
+- `LM-HELLO-V4-TASKGATE` (`scout`, PRE-CHECK B, referee Rec-1): before building any v4 learner, gate the
+  CANDIDATE TASK itself with frozen probes only. Prereg `docs/LM_HELLO_V4_TASKGATE_PREREG_2026-07-19.md`
+  committed BEFORE statistics; rig `experiments/lm_hello/lm_hello_v4_taskgate.py` (NEW file, v1/v2/v3
+  untouched, read-only reused); results `docs/LM_HELLO_V4_TASKGATE_RESULTS_2026-07-18.md`. Task family:
+  weighted modular-sum k-ary BINDING (`BindTask`, `y=(sum w_k*v_k) mod C`, weights coprime to C -> EXACT
+  balance + PROVABLE genuine-jointness, no LUT search needed) -- the supervised translation of the wave-1
+  `BINDING-SURVIVES-RESERVOIR` CSP regime; 3 candidates (BIND3/BIND4/BIND4-DEEP, arity 3-4, scattered fact
+  positions, difficulty ladder). Dual gate reused v3's substrate/ear/flux/BPTT-ceiling stack verbatim +
+  `binding_by_relaxation`'s matched structured/random torus media (`K_CRIT=0.90`, `rho=4xK_CRIT`) as a bonus
+  S-vs-R diagnostic. **ALL THREE = `GATE-FAIL-INFEASIBLE`** (3 seeds, leave-one-seed-out robust): BPTT never
+  clears `majority+0.15` on any candidate (0.163-0.196 vs required ~0.37-0.39) -- the OPPOSITE failure mode
+  from v3 (reservoir-sufficient, no room); here nothing clears the FEASIBILITY leg at all. Two disclosed
+  robustness checks (D-V4-5, run before finalizing the token): 6.7x `n_train` + 3x epochs on BIND3 plateaus
+  at train-acc 0.327 / held-out 0.210 (a genuine converged ceiling -- ruling out under-training); a
+  group-structured RING ear embedding (matching `binding_by_relaxation`'s own ring codebook) gives no
+  material change (0.200) -- refutes the "wrong embedding" hypothesis. Bonus S-R diagnostic:
+  `S-R-NOT-REPRODUCED` on all three (gaps +0.008 to +0.019, well under the 0.05 margin) -- both frozen media
+  sit near chance TOGETHER, consistent with an upstream bottleneck. Diagnosed-not-tested likely cause: the
+  summary-only flux feature family for non-terminal windows (v3's own fix for round-1 reservoir-saturation)
+  may discard each SCATTERED fact's specific value for a genuinely-joint arity>=3 label -- the same dial,
+  opposite failure mode, as v3's per-site-family saturation. No candidate recommended as the v4 vehicle; next
+  step named (read per-site phase at each fact's OWN window, not every window) but not run in this budget.
+  Dev-tier only; no frozen token; needs a fresh FATAL-capable referee before any freeze.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;

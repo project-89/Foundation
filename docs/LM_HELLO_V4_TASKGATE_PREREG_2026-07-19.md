@@ -339,3 +339,24 @@ result distinct from a total null.
 theory, not run). §8 is the frozen both-way outcome space; §13 (not yet written) will append the measured
 numbers after `--dev` runs, exactly as `LM_HELLO_V3_PREREG_2026-07-18.md §13` did — never relabeling this
 section.*
+
+---
+
+## 12. DEVELOPMENT-TIER READOUT (2026-07-19; 3 seeds; frozen dev config; full detail in
+`docs/LM_HELLO_V4_TASKGATE_RESULTS_2026-07-19.md`)
+
+All three candidates: **`GATE-FAIL-INFEASIBLE`** (robust to leave-one-seed-out). BPTT never clears
+`majority+0.15` on any candidate (pooled `bptt` 0.181/0.196/0.163 vs required ≈0.37-0.39). `pooled_ok=true`
+on all three (the pooled linear probe does not beat majority — the anti-triviality precondition holds).
+Both oracle arms (random and structured) also sit near chance/majority on all three; the bonus S−R
+diagnostic is `S-R-NOT-REPRODUCED` on all three (gaps `+0.013/+0.008/+0.019`, all `< STRUCT_MARGIN=0.05`).
+**Two disclosed supplementary robustness checks (D-V4-5 mitigation, run before finalizing the token, both
+negative):** (i) 5x `n_train` (260→1200) + 3x `bptt_epochs` (100→300) on BIND3/seed 0 — train accuracy
+plateaus at 0.327 (loss plateaus ≈1.526), held-out 0.210 — a genuine convergent plateau, not
+under-training; (ii) a GROUP-STRUCTURED (ring) ear embedding in place of the frozen random JL projection —
+no material change (BPTT 0.200, oracle_random 0.214, oracle_structured 0.206). Neither check rescues
+feasibility. This is the decisive, reportable finding named in §8: **no candidate in this design family
+passes the dual gate at reasonable compute**, and the failure is at the FEASIBILITY leg, not the
+reservoir-insufficiency leg — the opposite failure mode from v3 (which was reservoir-SUFFICIENT). See the
+results doc for the full gate table, the likely bottleneck diagnosis (the summary-only flux feature family
+for non-terminal windows), and the forward recommendation.
