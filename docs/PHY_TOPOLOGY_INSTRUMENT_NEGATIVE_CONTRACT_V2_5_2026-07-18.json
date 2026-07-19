@@ -1,0 +1,264 @@
+{
+  "schema_version": "phy-topology-instrument-negative-v2.5-design",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "execution_authorized": false,
+  "evidence_boundary": {
+    "authorized_now": "Static JSON, Draft 2020-12 schema and synthetic in-memory v2.5 design-regression evaluation only.",
+    "not_authorized": "No transaction envelope, input, detector vector, mutation, predicate, certificate, estimator, Rust, reference, orchestrator, scale or scientific result bytes may be materialized or executed from this design.",
+    "no_runtime_claim": true
+  },
+  "immutable_history": {
+    "v1_design_fatal_event": "20260718T021512Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-e1ddb20ae12f",
+    "v2_1_design_fatal_event": "20260718T034757Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-83f9a4038e68",
+    "v2_2_built_fatal_event": "20260718T124600Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-67dc674eb4a6",
+    "v2_2_built_fatal_commit": "acd9843cbb4ac15c5d431777d90514134e8d185a",
+    "v2_3_design_fatal_report_commit": "b7c468142adc51614154112c6b13567a8415337d",
+    "v2_3_design_fatal_handoff_commit": "ee906b716315c6a320d5207d43bf423133b9e883",
+    "v2_3_design_fatal_report_sha256": "682192c1a228725d7fa0a3bc6942a19e54a66e2d7d8aaa5e3f5598c1d0333f80",
+    "v2_4_design_candidate_commit": "3d6774ed8aa4d5b7b911859f9da685819a6c34a6",
+    "v2_4_design_receipt_commit": "f7629b3f27062b218db1ddc67dc597e4045e4e85",
+    "v2_4_design_handoff_commit": "08346a3490e6a30f5384a91a9212b229f0c35a53",
+    "retained_findings": [
+      "V1 combined current/successor token made successor validity unreachable.",
+      "V2.1 permitted deletion of the smooth certificate, missed M07's normative target and overstated a 7/8 suite as 8/8.",
+      "V2.2 built candidate violated the review-before-output lifecycle and lacked lawful orchestration, gauge-dressed current, independent MPFR, S0/K0 replay and executable M06/M10/M12.",
+      "V2.3 permitted token-only favorable results, optional/cross-substitutable controls, provenance-preempted mutations and conflated valid negative nulls with machinery invalidity.",
+      "V2.4 repaired F1-F4 but a later nonofficial read-only adversary found that its MPFR carrier schedule covered only atan-ratio and its global maxContains=1 made truthful multi-operation terminal coverage unrepresentable. This finding is author input only, not an official referee event or verdict."
+    ]
+  },
+  "predicate_order": [
+    "P_INVOCATION_AUTHORITY",
+    "P_NO_OVERWRITE",
+    "P_SCHEMA_PHASE",
+    "P_CONTENT_ADDRESS",
+    "P_SOURCE_CLOSURE",
+    "P_TOOLCHAIN_CONFIG_SEEDS",
+    "P_POLICY_BINDING",
+    "P_DEFAULT_NEGATIVE_COHORT",
+    "P_GRAPH_SHAPE",
+    "P_FINITE_BINARY32_WORDS",
+    "P_REVERSE_LINK_CONVENTION",
+    "C_RAW_MULTIPLICITY",
+    "C_BRANCH_SEMANTICS",
+    "C_LOCAL_COMPLETENESS",
+    "C_PREFIX_TRACE",
+    "S_DEGREE_SIGN",
+    "D_CERTIFICATE_REPLAY",
+    "S_PURE_GAUGE_NULL",
+    "S0_TRIVIALITY_REPLAY",
+    "S0_INTERVAL_REPLAY",
+    "K0_STAR_CONTIGUITY_REPLAY",
+    "K0_STAR_CHAIN_REPLAY",
+    "P_SCALE_CERTIFICATE",
+    "P_PLANTED_POSITIVE",
+    "P_STRONGEST_NULL"
+  ],
+  "predicate_replay_law": {
+    "baseline": "All 25 predicates evaluate true on the addressed unmutated machinery baseline.",
+    "probe": "Exactly one M01-M12 probe is applied by the immutable outer supervisor. Predicates replay in frozen order until the first false; all later rows are present but evaluated=false.",
+    "exact_first_false": "Exactly one evaluated row is false, it equals expected_first_false, every earlier evaluated row is true, every later row is unevaluated, and outcome_token is the exact frozen token.",
+    "second_false": "A second evaluated false is a malformed negative test and fails the supervisor.",
+    "applicability": "Each immutable applicability record names exact phase, track, control/vector and required baseline target. A false or mutable applicability result is RIG_INVALID_PROVENANCE, never a skipped PASS.",
+    "explicit_evaluation": "There is no blanket all-other-predicates flag. Each of the 25 predicates is a pure function of explicit frozen facts or an explicitly parsed immutable N/A record, and each applicable gate has a planted exact-fact tamper proving it can become first false."
+  },
+  "mpfr_source_operation_coverage_negatives": {
+    "authority": "Expected operations are independently expanded from receipted topology.rs/frame.rs source semantics, addressed raw graph/input order and verified branch facts. The carrier schedule and chain list are evidence under test, never authority.",
+    "fixed_guard": {
+      "expected_count": 455,
+      "expected_schedule_sha256": "05ad24491a52d5c7fe87ea5190fd3bb350cb5418a7a435febc78f1a4fb7f25ea",
+      "branches": [true, false, true],
+      "count_law": "90*3 raw edges + 59*3 pairs + 3*2 taken branches + 2 final operations"
+    },
+    "attacks": [
+      {"id": "MPFR-N01-OMITTED-OPERATION", "construction": "Delete one exact operation chain while retaining the independently expected schedule and recompute the chain index.", "must_fail": "coverage equality"},
+      {"id": "MPFR-N02-DUPLICATE-TERMINAL", "construction": "Duplicate a terminal inside one operation chain and recompute chain/index addresses.", "must_fail": "exactly one terminal in that chain"},
+      {"id": "MPFR-N03-CROSS-OP-RECORD-REUSE", "construction": "Reuse one exact addressed attempt record in a different operation chain and recompute its enclosing chain/index.", "must_fail": "record uniqueness and operation/source/schedule binding"},
+      {"id": "MPFR-N04-SCHEDULE-SELF-NARROWING", "construction": "Change the third verified taken branch to false, remove its divide/atan/prefix suffix, and recompute branch, schedule, entry, record, chain and index addresses.", "must_fail": "independently replayed branch facts and expected schedule; carrier and schedule cannot narrow authority together"},
+      {"id": "MPFR-N05-WRONG-CHAIN-ORDER", "construction": "Swap two complete operation chains and recompute the ordered index.", "must_fail": "exact expected order"},
+      {"id": "MPFR-N06-MISSING-ATTEMPT", "construction": "Remove the mandatory middle attempt, relink the terminal and recompute addresses.", "must_fail": "at least one attempt between start and terminal"},
+      {"id": "MPFR-N07-WRONG-PRECISION", "construction": "Use 384 rather than the exact doubled precision ladder and recompute all affected addresses.", "must_fail": "precision ladder"},
+      {"id": "MPFR-N08-WRONG-ROUNDING-MODES", "construction": "Independently corrupt lower RNDD, upper RNDU, target RNDN or target precision 24 and recompute addresses.", "must_fail": "directed can_round contract"},
+      {"id": "MPFR-N09-FAVORABLE-TOKEN-LEAKAGE", "construction": "Keep CURRENT_METER_NULL_VALID while deleting one required operation chain and recomputing the index/result identity.", "must_fail": "favorable gate before token"},
+      {"id": "MPFR-N10-POST-TERMINAL", "construction": "Append a correctly addressed nonterminal attempt after the unique terminal.", "must_fail": "terminal must be final"}
+    ],
+    "design_only": "These are synthetic in-memory schema/semantic countermodels. No MPFR call, current estimator, mutation runner, Rust binary or scientific path is executed."
+  },
+  "canonical_transaction": {
+    "domain_separator": "foundation:PHY-TOPOLOGY-INSTRUMENT-CONTRACT:mutation-transaction:v2.5",
+    "transaction_id": "sha256:JCS(domain separator plus envelope with transaction_id omitted)",
+    "outer_supervisor": {
+      "mutation_ids": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"],
+      "input_manifest_count": 74,
+      "input_manifest_ids_unique": true,
+      "mutable_by_probe": false,
+      "rule": "The supervisor is outside every probe's mutation authority, launches one exact addressed probe, and retains M01-M12 even when M11 removes M10 from the nested invocation under test."
+    },
+    "deliberate_byte_custody": [
+      "Every changed leaf carries addressed baseline bytes and deliberately constructed addressed mutated bytes.",
+      "Every non-stale changed leaf hash is recomputed from exact mutated bytes.",
+      "Containing object IDs are recomputed bottom-up in an acyclic rebind graph.",
+      "The mutated invocation is signed only by the negative-harness signer after rebinding.",
+      "The transaction ID is computed last and is never included in its own preimage."
+    ],
+    "rebind_dag": {
+      "required_order": ["leaf-bytes", "leaf-address", "containing-input-or-vector-manifest", "cohort-or-source-closure", "signed-test-invocation", "test-signature", "transaction-id"],
+      "checks": ["orders strictly increase", "baseline and mutated IDs differ where required", "every changed leaf reaches the mutated invocation", "no stale ancestor except an exactly declared intended stale field", "no cycle", "no orphan rebind"]
+    },
+    "test_only_authority": {
+      "capability": "test-only-negative-harness-rebind",
+      "permitted_scope": "one named mutation transaction and its exact rebind DAG",
+      "forbidden_scope": ["science invocation", "baseline production signature", "execution authority", "outcome adjudication", "outer supervisor mutation"],
+      "science_authority_inherited": false,
+      "wrong_signer_or_scope_token": "RIG_INVALID_PROVENANCE"
+      ,"binding_relation": "The static design regression uses a domain-separated SHA-256 test binding over signer identity plus signed-preimage digest. It is explicitly not a cryptographic signature and grants no launch authority. A future builder must separately specify and review any cryptographic transport."
+    },
+    "policy_binding": {
+      "baseline_policy": "addressed production policy for the baseline invocation",
+      "mutated_policy": "addressed test policy in the mutation envelope",
+      "ordinary_probe_rule": "Rebind without changing policy semantics.",
+      "M05_rule": "Deliberately replace exact-zero with tolerance 1/10, re-address it, but retain the baseline-science policy relation as the sole declared stale relation so P_POLICY_BINDING is first false.",
+      "baseline_science_policy_reused": false
+    },
+    "reject": [
+      "stale undeclared ancestor",
+      "missing rebind node",
+      "wrong signer",
+      "science-capable signer",
+      "wrong authority scope",
+      "mutable or false applicability",
+      "probe mutates outer supervisor",
+      "outer M01-M12 deletion, duplication or reordering",
+      "74-input omission, duplication, alias or addition",
+      "wrong first false",
+      "second evaluated false",
+      "wrong token"
+    ]
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "applicability": { "phase": "machinery-validation", "track": "current-meter-characterization", "target_role": "rust-topology-source", "required_baseline_relation": "source is in exact candidate Git tree" },
+      "operation": { "kind": "flip-byte", "offset_policy": "first non-whitespace byte after skyrmion_charge_bare declaration", "xor_hex": "01" },
+      "rebind_plan": "Rehash changed source and all containing test manifests/signature so P_CONTENT_ADDRESS passes; deliberately retain the baseline candidate Git-tree relation, making P_SOURCE_CLOSURE first false.",
+      "intentionally_stale_fields": ["candidate_git_tree_relation"],
+      "expected_first_false": "P_SOURCE_CLOSURE",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M02",
+      "applicability": { "phase": "machinery-validation", "track": "current-meter-characterization", "target_role": "rust-frame-source", "required_baseline_relation": "source is in exact candidate Git tree" },
+      "operation": { "kind": "delete-declaration-body", "declaration": "mat3_trace" },
+      "rebind_plan": "Rehash changed source and containing test manifests/signature; retain only the baseline Git-tree relation so P_SOURCE_CLOSURE is first false.",
+      "intentionally_stale_fields": ["candidate_git_tree_relation"],
+      "expected_first_false": "P_SOURCE_CLOSURE",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M03",
+      "applicability": { "phase": "machinery-validation", "track": "successor-oriented-degree", "control_id": "K-1-SWAP01", "target_role": "source-orientation" },
+      "operation": { "kind": "swap-oriented-cell-vertices", "cell_index": 0, "positions": [0, 1], "leave_expected_degree_unchanged": true },
+      "rebind_plan": "Recompute leaf, oriented-complex manifest, input cohort, invocation and test signature; all provenance and shape predicates pass before S_DEGREE_SIGN.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "S_DEGREE_SIGN",
+      "expected_token": "NEGATIVE_CAUGHT:M03"
+    },
+    {
+      "id": "M04",
+      "applicability": { "phase": "machinery-validation", "track": "current-meter-characterization", "control_id": "N3-LOCAL-PURE-GAUGE-G24", "target_role": "gauge-link-generator" },
+      "operation": { "kind": "replace-expression", "from": "R_i * transpose(R_j)", "to": "transpose(R_i) * R_j" },
+      "rebind_plan": "Test authority rebinds the mutated generator, generated links, source closure, manifests, invocation and signature. This is non-science test closure, so P_SOURCE_CLOSURE passes and S_PURE_GAUGE_NULL is first false.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "S_PURE_GAUGE_NULL",
+      "expected_token": "NEGATIVE_CAUGHT:M04"
+    },
+    {
+      "id": "M05",
+      "applicability": { "phase": "machinery-validation", "track": "both", "target_role": "numeric-policy" },
+      "operation": { "kind": "replace-exact-zero-with-absolute-tolerance", "tolerance": "1/10" },
+      "rebind_plan": "Re-address mutated policy and every containing test object, but retain the declared baseline-science policy relation; P_POLICY_BINDING is first false.",
+      "intentionally_stale_fields": ["baseline_science_policy_binding"],
+      "expected_first_false": "P_POLICY_BINDING",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M06",
+      "applicability": { "phase": "machinery-validation", "vector_id": "DV-CURRENT-CONTRIBUTION-PREFIX", "target_role": "planted_trace", "detector_set": ["M06", "M12"] },
+      "operation": { "kind": "delete-real-planted-contribution-record", "canonical_key_index": 0, "retain_reported_total": true, "forbid_scaffold_target": true },
+      "rebind_plan": "Re-address trace, exact vector manifest, supervisor child, invocation and test signature. C_LOCAL_COMPLETENESS is first false.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "C_LOCAL_COMPLETENESS",
+      "expected_token": "NEGATIVE_CAUGHT:M06"
+    },
+    {
+      "id": "M07",
+      "applicability": { "phase": "machinery-validation", "track": "current-meter-characterization", "control_id": "A0-L1-PARALLEL", "target_role": "raw-directed-adjacency" },
+      "operation": { "kind": "deduplicate-parallel-destinations", "fixture_id": "A0-L1-PARALLEL" },
+      "rebind_plan": "Coherently mutate and re-address bounds-valid src, dst, full row_ptr, gauge-link count, reverse-link convention and declared edge count so P_GRAPH_SHAPE and P_REVERSE_LINK_CONVENTION pass; preserve the catalog's four raw outgoing entries expectation so C_RAW_MULTIPLICITY is first false.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "C_RAW_MULTIPLICITY",
+      "expected_token": "NEGATIVE_CAUGHT:M07"
+    },
+    {
+      "id": "M08",
+      "applicability": { "phase": "machinery-validation", "track": "current-meter-characterization", "control_id": "BRANCH-ATAN-VS-ATAN2", "target_role": "independent-current-meter-reference" },
+      "operation": { "kind": "replace-operation", "from": "atan(numerator/denominator)", "to": "atan2(numerator,denominator)" },
+      "rebind_plan": "Test authority rebinds reference source closure, manifest, invocation and signature; C_BRANCH_SEMANTICS is first false on the frozen scalar adversary.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "C_BRANCH_SEMANTICS",
+      "expected_token": "NEGATIVE_CAUGHT:M08"
+    },
+    {
+      "id": "M09",
+      "applicability": { "phase": "machinery-validation", "track": "both", "target_role": "fixture-payload" },
+      "operation": { "kind": "swap-canonical-array-elements", "indices": [0, 1], "retain_declared_sha256": true },
+      "rebind_plan": "Mutate exact nested payload bytes while intentionally retaining only that payload's declared hash. Canonically re-address and test-sign the outer envelope/invocation so P_INVOCATION_AUTHORITY passes; P_CONTENT_ADDRESS is first false on the stale nested declaration.",
+      "intentionally_stale_fields": ["deliberately_stale_nested_payload_sha256"],
+      "expected_first_false": "P_CONTENT_ADDRESS",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M10",
+      "applicability": { "phase": "machinery-validation", "vector_id": "DV-DEGREE-SIGNED-PREIMAGE", "target_role": "planted_result", "detector_set": ["M10"] },
+      "operation": { "kind": "increment-real-planted-certificate-result", "delta": 1, "retain_planted_trace": true, "retain_candidate_output": true, "forbid_scaffold_target": true },
+      "rebind_plan": "Re-address result, exact vector manifest, invocation and signature; D_CERTIFICATE_REPLAY is first false against the unchanged trace/output.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "D_CERTIFICATE_REPLAY",
+      "expected_token": "NEGATIVE_CAUGHT:M10"
+    },
+    {
+      "id": "M11",
+      "applicability": { "phase": "machinery-validation", "track": "both", "target_role": "nested-default-invocation-manifest", "outer_supervisor_required": true },
+      "operation": { "kind": "remove-mutation-id", "mutation_id": "M10" },
+      "rebind_plan": "Mutate only the nested invocation's cohort, re-address and test-sign it so P_INVOCATION_AUTHORITY passes. The immutable outer supervisor still contains and launches M11 and still names all M01-M12; P_DEFAULT_NEGATIVE_COHORT is first false.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "P_DEFAULT_NEGATIVE_COHORT",
+      "expected_token": "RIG_INVALID_PROVENANCE"
+    },
+    {
+      "id": "M12",
+      "applicability": { "phase": "machinery-validation", "vector_id": "DV-CURRENT-CONTRIBUTION-PREFIX", "target_role": "planted_trace", "detector_set": ["M06", "M12"] },
+      "operation": { "kind": "reverse-real-planted-prefix-record-order", "retain_final_total": true, "preserve_complete_record_set": true, "forbid_scaffold_target": true },
+      "rebind_plan": "Re-address the reordered complete trace, exact vector manifest, invocation and signature. Completeness passes because the complete key set is retained; C_PREFIX_TRACE is first false.",
+      "intentionally_stale_fields": [],
+      "expected_first_false": "C_PREFIX_TRACE",
+      "expected_token": "NEGATIVE_CAUGHT:M12"
+    }
+  ],
+  "validity_vs_science": {
+    "early_machinery_invalid": "A pre-certificate first false emits an exact machinery-invalid-prefix result with certificate_replay_status NOT_REACHED or OTHER_MACHINERY_INVALID, machinery invalid and science NOT_RUN.",
+    "invalid_s0_certificate": "Missing, malformed or nonreplayable S0 triviality/interval evidence is machinery invalid and science NOT_RUN.",
+    "valid_s0_contains_zero": "Valid triviality and interval replay whose interval contains zero emits CURRENT_METER_NULL_VALID.",
+    "valid_s0_excludes_zero": "Valid triviality and interval replay whose interval excludes zero emits CURRENT_METER_NULL_INVALID while machinery remains valid. This is a valid negative scientific result, not a broken certificate.",
+    "invalid_k0_replay": "Missing, malformed or nonreplayable K0-star contiguity/chain/signed-preimage evidence is machinery invalid and science NOT_RUN.",
+    "valid_k0_match": "Valid K0-star replay plus estimator integer zero emits TOPOLOGY_INSTRUMENT_VALID for this control only.",
+    "valid_k0_mismatch": "Valid K0-star replay plus a present, replayable, nonzero successor estimate emits SUCCESSOR_ESTIMATOR_K0_MISMATCH while machinery remains valid.",
+    "missing_estimator": "Missing or nonreplayable successor estimator bytes are machinery invalid, never a scientific mismatch.",
+    "no_post_hoc_judgment": "All six branches are selected from parsed validity and comparison fields by a total frozen table."
+  },
+  "scope_firewall": {
+    "mutation_pass": "Detecting M01-M12 validates only named detector routes.",
+    "scientific_null": "A null token is scoped to the exact finite control and cannot identify a particle or continuum invariant.",
+    "design": "This file is a design object, not evidence that any route exists in executable code."
+  }
+}

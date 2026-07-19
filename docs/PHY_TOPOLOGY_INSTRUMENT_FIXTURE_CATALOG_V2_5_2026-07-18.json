@@ -1,0 +1,218 @@
+{
+  "schema_version": "phy-topology-instrument-catalog-v2.5-design",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "execution_authorized": false,
+  "bindings": {
+    "manifest_schema_path": "docs/PHY_TOPOLOGY_INSTRUMENT_FIXTURE_SCHEMA_V2_5_2026-07-18.json",
+    "manifest_schema_sha256": "__SCHEMA_SHA256__",
+    "negative_contract_path": "docs/PHY_TOPOLOGY_INSTRUMENT_NEGATIVE_CONTRACT_V2_5_2026-07-18.json",
+    "negative_contract_sha256": "__NEGATIVE_SHA256__",
+    "orchestrator_contract_path": "docs/PHY_TOPOLOGY_INSTRUMENT_ORCHESTRATOR_CONTRACT_V2_5_2026-07-18.json",
+    "orchestrator_contract_sha256": "__ORCHESTRATOR_SHA256__",
+    "v2_3_design_fatal_report_path": "docs/PHY_TOPOLOGY_INSTRUMENT_DESIGN_REFEREE_V2_3_2026-07-18.md",
+    "v2_3_design_fatal_report_sha256": "682192c1a228725d7fa0a3bc6942a19e54a66e2d7d8aaa5e3f5598c1d0333f80",
+    "v2_3_design_fatal_report_commit": "b7c468142adc51614154112c6b13567a8415337d",
+    "v2_3_fatal_handoff_head": "ee906b716315c6a320d5207d43bf423133b9e883",
+    "v2_3_fatal_handoff_tree": "9a0b60ec9bdb56e313c22280a8c8754e97d8b4e2",
+    "accepted_v2_2_built_fatal_event": "20260718T124600Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-67dc674eb4a6",
+    "accepted_v2_2_built_fatal_commit": "acd9843cbb4ac15c5d431777d90514134e8d185a",
+    "failed_v2_2_candidate_commit": "cd19d0b0d722b6606bd9966ff97442f9c3bdee0a"
+    ,"sealed_v2_4_candidate_commit": "3d6774ed8aa4d5b7b911859f9da685819a6c34a6"
+    ,"sealed_v2_4_receipt_commit": "f7629b3f27062b218db1ddc67dc597e4045e4e85"
+    ,"sealed_v2_4_handoff_head": "08346a3490e6a30f5384a91a9212b229f0c35a53"
+    ,"sealed_v2_4_handoff_tree": "f7677b642f4a0a5595bc94f0638314e5092f5b60"
+  },
+  "immutable_history": {
+    "v1_design_fatal_event": "20260718T021512Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-e1ddb20ae12f",
+    "v2_1_design_fatal_event": "20260718T034757Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-83f9a4038e68",
+    "v2_2_built_fatal_event": "20260718T124600Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-referee-67dc674eb4a6",
+    "v2_2_built_fatal_commit": "acd9843cbb4ac15c5d431777d90514134e8d185a",
+    "v2_3_design_fatal_report_commit": "b7c468142adc51614154112c6b13567a8415337d",
+    "v2_3_design_fatal_handoff_commit": "ee906b716315c6a320d5207d43bf423133b9e883",
+    "v2_4_design_candidate_commit": "3d6774ed8aa4d5b7b911859f9da685819a6c34a6",
+    "v2_4_design_receipt_commit": "f7629b3f27062b218db1ddc67dc597e4045e4e85",
+    "v2_4_design_handoff_commit": "08346a3490e6a30f5384a91a9212b229f0c35a53",
+    "preserved_v2_2_built_receipts": [
+      "20260718T081212Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-16d51e6a2c89",
+      "20260718T081352Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-f3cc5e36a41b",
+      "20260718T081519Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-dfe0f6e7294b",
+      "20260718T081646Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-b73f6a6eca97",
+      "20260718T081816Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-0439c08ff4c7",
+      "20260718T081943Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-197aae4f8174",
+      "20260718T082119Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-3e25bfaed4ae"
+    ],
+    "preserved_v2_3_design_receipts": [
+      "20260718T161909Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-80b35fdcab85",
+      "20260718T162334Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-d59a6a773dde",
+      "20260718T163120Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-7ae773f2b860",
+      "20260718T163425Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-e968f323aa3f",
+      "20260718T163609Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-40e202910483",
+      "20260718T163812Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-49b42d1c4beb"
+    ],
+    "preserved_v2_4_design_receipts": [
+      "20260718T193407Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-0a2abc98daf1",
+      "20260718T193511Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-6634b778cd50",
+      "20260718T193631Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-bb870518f4b1",
+      "20260718T193732Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-12c056591ff4",
+      "20260718T193833Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-0592c35e1821",
+      "20260718T193938Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-artifact-ce42f897e441"
+    ],
+    "nonofficial_v2_4_adversarial_finding": "A fresh read-only actor found that the v2.4 carrier froze only atan-ratio and imposed a global single-terminal limit. This is an author design finding, not a Foundation referee event, verdict, transition or promotion authority.",
+    "no_erasure": "No v2.5 design statement changes, supersedes or upgrades any v2.4/older receipt, FATAL, candidate, negative scar or absent-evidence fact."
+  },
+  "lifecycle_repair": {
+    "phase_0_design": "This six-file v2.5 cohort only. JSON/schema/regression evaluation is static design validation, not an input, build, instrument or result.",
+    "phase_1_input_materialization": "Only after a fresh nonpromoting design review and separate builder authority may a builder materialize the exact 74 addressed input manifests, two detector vectors and immutable mutation supervisor.",
+    "phase_2_built_review": "A distinct built-rig referee reviews complete inputs, frozen source/config/toolchain, static detector targets, default-deny controls, and zero result bytes.",
+    "phase_3_execution_authority": "Only a later event with execute-one-exact-signed-invocation capability may authorize one addressed invocation after built-rig PASS.",
+    "phase_4_machinery": "The orchestrator emits either an exact early invalid-prefix result or a complete machinery result containing all 74 inputs, two planted detectors, M01-M12, scale, S0 and K0 carriers.",
+    "phase_5_science": "Scientific dispatch is possible only from a complete machinery-valid manifest; result carrier sets are exact closed role objects.",
+    "review_before_output_deadlock_resolved_by": "Built review requires frozen inputs and non-scientific detector vectors but expressly forbids runtime/result outputs; the result schema is prospective and cannot be instantiated until the separate authority event exists."
+  },
+  "control_cohort": {
+    "input_manifest_count": 74,
+    "membership_rule": "The immutable supervisor contains exactly 74 unique content addresses in catalog order; omission, duplication, aliasing or a 75th member fails P_DEFAULT_NEGATIVE_COHORT before machinery completeness.",
+    "current_count": 59,
+    "successor_count": 15,
+    "current_controls": [
+      { "control_id": "C0-IDENTITY-TRACE", "fixture_class": "identity-null", "count": 1, "mode": "bare-diagnostic" },
+      { "control_id": "N0-BARE-IDENTITY", "fixture_class": "identity-null", "scales_L": [2, 4, 8, 16], "count": 4, "mode": "bare-diagnostic" },
+      { "control_id": "N1-DRESSED-IDENTITY", "fixture_class": "identity-null", "scales_L": [2, 4, 8, 16], "count": 4, "mode": "gauge-dressed-normative" },
+      { "control_id": "N2-GLOBAL-G24", "fixture_class": "global-rotation-null", "variants": 24, "count": 24, "mode": "gauge-dressed-normative" },
+      { "control_id": "N3-LOCAL-PURE-GAUGE-G24", "fixture_class": "local-pure-gauge-null", "scales_L": [2, 4, 8, 16], "count": 4, "mode": "gauge-dressed-normative" },
+      { "control_id": "S0-SMOOTH-PERIODIC-RZ", "fixture_class": "smooth-trivial-null", "scales_L": [8, 16, 32], "count": 3, "mode": "gauge-dressed-normative", "mandatory": ["s0_triviality_input"] },
+      { "control_id": "A0-L1-PARALLEL", "fixture_class": "parallel-edge-adversary", "count": 1, "mode": "gauge-dressed-normative" },
+      { "control_id": "A1-OUTGOING-ORDER", "fixture_class": "outgoing-order-adversary", "variants": 4, "count": 4, "mode": "gauge-dressed-normative" },
+      { "control_id": "CUT-POS-NEG", "fixture_class": "cutoff-adversary", "count": 6, "mode": "bare-diagnostic", "mandatory": ["scalar_adversary_input"] },
+      { "control_id": "BRANCH-ATAN-VS-ATAN2", "fixture_class": "atan-branch-adversary", "count": 1, "mode": "bare-diagnostic", "mandatory": ["scalar_adversary_input"] },
+      { "control_id": "SHAPE-REJECT", "fixture_class": "malformed-preflight-only", "count": 7, "mode": "preflight-only" }
+    ],
+    "successor_controls": [
+      { "control_id": "K0-CONSTANT", "fixture_class": "known-degree-zero", "levels": [0, 1, 2], "count": 3, "independent_degree": 0 },
+      { "control_id": "K0-STAR-NONCONSTANT", "fixture_class": "known-degree-zero", "levels": [0, 1, 2], "count": 3, "independent_degree": 0, "mandatory": ["k0_star_contiguity_input", "k0_star_chain_input"] },
+      { "control_id": "K1-IDENTITY", "fixture_class": "known-degree-plus-one", "levels": [0, 1, 2], "count": 3, "independent_degree": 1 },
+      { "control_id": "K-1-SWAP01", "fixture_class": "known-degree-minus-one", "levels": [0, 1, 2], "count": 3, "independent_degree": -1 },
+      { "control_id": "KADD-TWO-IDENTITIES", "fixture_class": "known-degree-additivity", "levels": [0, 1, 2], "count": 3, "independent_degree": 2 }
+    ]
+  },
+  "structural_conditionals": {
+    "S0-SMOOTH-PERIODIC-RZ": { "track": "current-meter-characterization", "required_nonnull": ["current_input.s0_triviality_input"], "required_null": ["current_input.scalar_adversary_input"] },
+    "CUT-POS-NEG": { "track": "current-meter-characterization", "required_nonnull": ["current_input.scalar_adversary_input"], "required_null": ["current_input.s0_triviality_input"] },
+    "BRANCH-ATAN-VS-ATAN2": { "track": "current-meter-characterization", "required_nonnull": ["current_input.scalar_adversary_input"], "required_null": ["current_input.s0_triviality_input"] },
+    "K0-STAR-NONCONSTANT": { "track": "successor-oriented-degree", "required_nonnull": ["successor_input.k0_star_contiguity_input", "successor_input.k0_star_chain_input"] },
+    "detector_vectors": {
+      "DV-CURRENT-CONTRIBUTION-PREFIX": ["M06", "M12"],
+      "DV-DEGREE-SIGNED-PREIMAGE": ["M10"]
+    },
+    "reject": ["null mandatory input", "deleted mandatory input", "control typo or suffix", "cross-track payload", "wrong mode", "detector subset", "detector superset", "detector reversal", "cross-substitution"]
+  },
+  "gauge_dressed_current_contract": {
+    "normative_object": "The candidate/reference current is evaluated with addressed directed gauge links and stored raw outgoing-entry order. Pure-gauge frames alone are only controls.",
+    "bare_diagnostic_neighbor_derivation": {
+      "algorithm_id": "build_site_neighbors-global-first-occurrence-v2.5",
+      "algorithm": "Scan global raw edge index e=0..src.len-1; set i=src[e], j=dst[e]; append j to neighbors[i] exactly when neighbors[i] does not already contain j. Do not sort. Preserve the first global occurrence.",
+      "required_carriers": ["addressed derived neighbor list", "addressed per-edge append/skip derivation trace"]
+    },
+    "claim_limit": "No current-meter output alone proves conserved topological charge or physical particle identity."
+  },
+  "result_role_sets": {
+    "machinery-invalid-prefix": ["provenance_trace", "event_semantics_trace", "failed_predicate_record", "outcome_record"],
+    "machinery-validation": ["provenance_trace", "source_closure_trace", "event_semantics_trace", "invocation_authority_trace", "input_cohort_74", "toolchain_trace", "detector_vector_current_result", "detector_vector_successor_result", "mutation_M01", "mutation_M02", "mutation_M03", "mutation_M04", "mutation_M05", "mutation_M06", "mutation_M07", "mutation_M08", "mutation_M09", "mutation_M10", "mutation_M11", "mutation_M12", "mutation_predicate_replay", "scale_certificate", "s0_control_result", "k0_star_control_result", "outcome_record"],
+    "current-science": ["machinery_result_manifest", "provenance_trace", "event_semantics_trace", "invocation_authority_trace", "mutation_predicate_replay", "scale_certificate", "current_operation_trace", "current_site_results", "current_total_result", "independent_rounding_trace", "mpfr_proof_records", "s0_triviality_replay", "s0_interval_certificate", "s0_classification", "outcome_record"],
+    "successor-science": ["machinery_result_manifest", "provenance_trace", "event_semantics_trace", "invocation_authority_trace", "mutation_predicate_replay", "scale_certificate", "successor_signed_preimage_trace", "successor_degree_result", "k0_star_contiguity_replay", "k0_star_chain_replay", "k0_star_classification", "outcome_record"],
+    "law": "Each set is a role-keyed additionalProperties=false object. Paths and sha256 content identities are independently pairwise unique with no allowlist. S0/K0 machinery members are typed nested carriers, not opaque hashes. S0 construction, certificate and replay bounds must agree; contains-zero and classification derive from parsed bounds plus validity rather than stored labels. A favorable token cannot exist with an omitted carrier, alias or foreign role; science also resolves and revalidates the addressed complete machinery result."
+  },
+  "inherited_v2_4_repairs": {
+    "F1": "Exact closed phase-specific result role sets remain mandatory; no token-only favorable result.",
+    "F2": "Exact S0, scalar-adversary, K0-star and detector-vector identities remain structural and cross-substitution remains invalid.",
+    "F3": "The exact content-addressed M01-M12 transaction supervisor, pure 25-predicate replay and first-false/token routes remain unchanged.",
+    "F4": "Invalid machinery remains separate from valid negative S0/K0 science; CURRENT_METER_NULL_INVALID and SUCCESSOR_ESTIMATOR_K0_MISMATCH remain reachable without post-hoc judgment.",
+    "additional": "Global-edge first-occurrence neighbor derivation, Foundation event/DAG/role closure, S0 bounds-derived sign, K0 replay, duplicate-terminal and post-terminal scars all remain active."
+  },
+  "event_semantics": {
+    "built_review": ["Foundation event kind referee", "review_kind built_rig", "verdict PASS", "actor role built_rig_referee", "reviewed candidate commit/tree", "report digest", "receipt cohort derived from addressed candidate plus packet", "event ancestry derived from addressed Git DAG", "actor distinctness derived from packet roles"],
+    "execution_authority": ["Foundation event kind transition", "ready_to_fire -> running", "role executor", "verified exact execution_manifest receipt", "candidate commit/tree", "input manifest id", "source/config/toolchain/seeds/policy and command digests", "signed invocation digest", "event ancestry derived from addressed Git DAG", "actor distinctness derived from packet roles"],
+    "string_pattern_is_insufficient": true
+  },
+  "source_operation_graph_v2_5": {
+    "authority": {
+      "source_manifest_path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_MANIFEST_2026-07-18.json",
+      "source_manifest_sha256": "a43aee12fee45d5b215c820e76dd0a1aa8e40010c2fece635f42cb432323758f",
+      "topology_snapshot_path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_TOPOLOGY_RS_2026-07-18.rs",
+      "topology_snapshot_sha256": "c51474f0e51ce9822240fc3f7e0b345e07ecfcffbec8f20b0d5232ea9d33e647",
+      "frame_snapshot_path": "docs/PHY_TOPOLOGY_INSTRUMENT_SOURCE_FRAME_RS_2026-07-18.rs",
+      "frame_snapshot_sha256": "b580058e8e159e3da8d19c439464ec06a1bf4e5cd45c4d2bfa7a46fb139f558c",
+      "schedule_authority": "Derive from these immutable source bytes, addressed raw graph/input order and independently replayed branch facts. Never derive the expected set from the carrier schedule."
+    },
+    "rounded_templates": [
+      {"template_id": "T01-DRESSED-LEFT-MATMUL", "instances": "one per raw edge", "rounded_operations": "nine row-major entries, each exactly three multiplies and two ordered adds"},
+      {"template_id": "T02-DRESSED-RIGHT-MATMUL", "instances": "one per raw edge", "rounded_operations": "nine row-major entries, each exactly three multiplies and two ordered adds"},
+      {"template_id": "T03-PAIR-MATMUL", "instances": "one per source-order outgoing-position pair", "rounded_operations": "nine row-major entries, each exactly three multiplies and two ordered adds"},
+      {"template_ids": ["T04-TRACE-A", "T05-TRACE-B", "T06-TRACE-AB"], "instances": "three per pair", "rounded_operations": "two ordered diagonal adds per trace"},
+      {"template_id": "T07-NUMERATOR", "instances": "one per pair", "rounded_operations": ["tr_a*tr_b", "tr_ab-product", "+tr_a", "+tr_b", "-one"]},
+      {"template_id": "T08-DENOMINATOR", "instances": "one per pair", "rounded_operations": ["one+tr_a", "+tr_b", "+tr_ab"]},
+      {"template_ids": ["T09-BRANCH-DIVIDE", "T10-BRANCH-ATAN", "T11-PREFIX-ADD"], "instances": "only where independently verified abs(denominator)>cutoff", "rounded_operations": ["numerator/denominator", "atan(ratio)", "source-faithful q_total prefix add"]},
+      {"template_ids": ["T12-NORMALIZATION-MUL", "T13-NORMALIZATION-DIV"], "instances": "once per source-normative total", "rounded_operations": ["four*pi", "last_prefix/normalization"]}
+    ],
+    "count_law": "90*raw_edge_count + 59*pair_count + 3*taken_branch_count + 2",
+    "nonrounded_exclusions": [
+      "mat3 transpose is an exact index permutation",
+      "array indexing and loop control are integer/non-arithmetic",
+      "abs is exact sign-bit clear",
+      "strict cutoff comparison is non-rounded",
+      "stored binary32 constants are inputs, not new arithmetic",
+      "a false branch copies the prior prefix exactly and creates no rounded operation",
+      "serialization and site grouping add no per-site sum or normalization"
+    ],
+    "source_normative_total": "The only arithmetic total is the dressed source q_total prefix and final normalization. current_site_results may group contribution records by source site for serialization, but v2.5 adds no per-site arithmetic carrier.",
+    "fixed_synthetic_guard": {
+      "graph": {"n_nodes": 2, "src": [0, 0, 0], "dst": [1, 1, 1], "raw_edge_order": [0, 1, 2]},
+      "pair_order": ["s000:a000:b001:e000:e001", "s000:a000:b002:e000:e002", "s000:a001:b002:e001:e002"],
+      "branch_taken": [true, false, true],
+      "expected_operation_count": 455,
+      "expected_schedule_sha256": "05ad24491a52d5c7fe87ea5190fd3bb350cb5418a7a435febc78f1a4fb7f25ea",
+      "first_operation_id": "op:edge:e000:dress-left:r0:c0:mul0",
+      "last_operation_id": "op:final:normalization-div",
+      "representative_operation_ids": [
+        "op:edge:e000:dress-left:r0:c0:mul0",
+        "op:edge:e002:dress-right:r2:c2:add012",
+        "op:pair:s000:a000:b001:e000:e001:matrix:r0:c0:mul0",
+        "op:pair:s000:a001:b002:e001:e002:prefix:add",
+        "op:pair:s000:a001:b002:e001:e002:den:add-trab",
+        "op:final:normalization-div"
+      ],
+      "required_absent_false_branch_ids": [
+        "op:pair:s000:a000:b002:e000:e002:ratio:div",
+        "op:pair:s000:a000:b002:e000:e002:atan",
+        "op:pair:s000:a000:b002:e000:e002:prefix:add"
+      ],
+      "evidence_class": "synthetic design-only derivation; no MPFR or topology machinery ran"
+    }
+  },
+  "independent_rounding_reference": {
+    "proof_record": "mpfr-can-round-proof-v2.5",
+    "coverage_law": "Independently derive the exact expected schedule from source bytes, graph/input order and verified branch facts; require byte-equal ordered entries, count and schedule digest; require exactly one chain in exactly that order for every expected operation and forbid extras, omissions, reuse or self-narrowing.",
+    "per_operation_chain": "Exactly one start record first at 128 bits, at least one attempt record, exactly one terminal record last, no later record; precision doubles through at most 4096 and every predecessor binds the prior record digest and precision.",
+    "record_identity": "Every schedule entry, record and chain has a domain-separated canonical content digest; operation ID/index, opcode, template, source anchor and schedule-entry digest occur in every record. Record IDs/digests and chain IDs/digests are globally unique.",
+    "required_fields": ["exact operation and input f32 words", "source anchor/template and ordered dataflow", "RNDD/RNDU exact endpoints and ternary flags", "two mpfr_can_round calls: lower/RNDD and upper/RNDU with error bits, target precision=24, target MPFR_RNDN and Boolean", "selected word only at terminal and derived from endpoints/midpoint/tie-even facts", "neighbor f32 words", "escalation predecessor/precision and terminal reason", "MPFR/GMP version, library, header, binding and dependency hashes", "reference source hash", "independent verifier source hash", "trusted-base disclosure"],
+    "favorable_gate": "CURRENT_METER_NULL_VALID and every other favorable current token are unreachable unless independently expected schedule coverage, order, unique chains, record finality, directed modes and selected-word linkage all pass.",
+    "trusted_base_disclosure": "MPFR semantics, exact byte decoding, hash implementation and the independent verifier are imported executable dependencies. Agreement is conformance evidence, not a proof of nature or a Lean theorem."
+  },
+  "explicit_absent_evidence": [
+    "No materialized/runtime v2.5 input manifest or 74-member cohort bytes",
+    "No v2.5 detector-vector or mutation-transaction bytes",
+    "No v2.5 orchestrator, reference, certificate, detector or Rust implementation",
+    "No MPFR proof record, S0 certificate, K0 replay, mutation result or scale certificate",
+    "No v2.5 built-rig review or execution authority",
+    "No machinery token or scientific token",
+    "No topology estimator execution, physics simulation or particle inference"
+  ],
+  "scope_firewall": [
+    "Design schema validity is not built evidence.",
+    "A valid negative scientific null is not machinery failure.",
+    "A machinery token is not a scientific token.",
+    "A finite topological observable does not identify an electron, proton, neutron, atom or force.",
+    "No continuum, renormalization, Lorentz/Dirac, fermionic, gauge-representation, mass or nature-instantiation bridge is closed."
+  ]
+}

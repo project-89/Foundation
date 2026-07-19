@@ -1,0 +1,198 @@
+{
+  "schema_version": "phy-topology-instrument-orchestrator-v2.5-design",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "design_only": true,
+  "implemented": false,
+  "execution_authorized": false,
+  "authority_statement": "This document specifies a future single launch surface. It is neither an orchestrator implementation nor permission to launch one.",
+  "inheritance_statement": "V2.5 changes only the surviving MPFR source-operation coverage design. Every v2.4 F1-F4, neighbor, event-authority, S0/K0 reachability, mutation and negative-scar obligation remains active. The triggering read-only audit was nonofficial and created no Foundation referee authority.",
+  "sole_launch_surface": {
+    "future_entrypoint": "topology_orchestrator_v2_5 --invocation <addressed-execution-manifest>",
+    "direct_child_invocation_forbidden": ["rig.py", "reference.py", "certificate.py", "negative.py", "Rust topology binary", "mutation predicate", "scientific estimator"],
+    "atomic_result_root": "results/<sha256-of-signed-invocation>",
+    "no_overwrite": true,
+    "fail_closed": true
+  },
+  "lawful_authority_closure": {
+    "foundation_event": "Parse exact addressed Foundation transition event bytes with kind=transition, payload.role=executor, payload.from=ready_to_fire and payload.to=running.",
+    "event_limitation": "The transition payload itself does not carry candidate_commit, input_manifest_id, execution_manifest receipt or signed invocation digest and therefore is insufficient by itself.",
+    "semantic_join": [
+      "Resolve the Git commit that introduces the transition event and prove it is an ancestor of the result commit.",
+      "Load the packet snapshot at that introduction commit.",
+      "Resolve exactly one verified execution_manifest receipt from that snapshot.",
+      "Parse the addressed execution manifest and bind exact candidate commit/tree, 74-input cohort manifest, source/config/toolchain/seeds/policy, signed invocation digest and one-run capability.",
+      "Derive ancestry from addressed Git-DAG bytes and executor/author/builder/referee separation from the packet role map; self-attested Booleans are insufficient.",
+      "Emit an addressed semantic join trace and require all join checks true."
+    ],
+    "capability": "one-exact-execution-manifest-and-signed-invocation",
+    "authority_path_address": "Derive execution-manifest and packet-snapshot paths from the full canonical authority preimage: input ID, signed invocation, source, configuration, toolchain, seeds, policy and exact-command digests. Input-ID-only paths are forbidden because phases may share an input.",
+    "no_join_no_launch": true,
+    "current_status": "unbuilt design obligation; no current authority exists"
+  },
+  "built_review_closure": {
+    "event_bytes": "Address exact Foundation referee JSON bytes, not an event-id string.",
+    "parsed_fields": ["kind=referee", "payload.review_kind=built_rig", "payload.verdict=PASS", "payload.role=built_rig_referee", "payload.reviewed_commit", "payload.report", "payload.sha256", "payload.artifact_receipt_ids", "actor", "top-level commit and content_sha256"],
+    "derived_fields": ["reviewed Git tree from reviewed commit", "Git commit introducing event bytes", "ancestry to result commit from addressed Git-DAG bytes", "actor distinct from author/builder identities parsed from packet role bytes"],
+    "exact_receipt_rule": "Derive the complete receipt set from the addressed reviewed candidate and its packet snapshot; the event set must equal it exactly and any subset or superset is fatal.",
+    "string_regex_only_forbidden": true
+  },
+  "preflight_order": [
+    "resolve signed invocation bytes and recompute its address",
+    "prove no result directory exists",
+    "validate phase schema and exact control/track/fixture/mode/level conditionals",
+    "resolve every addressed byte and recompute every hash bottom-up",
+    "validate built-review semantic closure",
+    "validate lawful execution-authority closure",
+    "validate candidate source closure, toolchain, configuration, seed and policy bindings",
+    "validate exact 74 unique input membership and exact two detector-vector identities",
+    "validate immutable outer M01-M12 supervisor and every applicability record",
+    "only then permit a child process"
+  ],
+  "mandatory_predicate_order": [
+    "P_INVOCATION_AUTHORITY",
+    "P_NO_OVERWRITE",
+    "P_SCHEMA_PHASE",
+    "P_CONTENT_ADDRESS",
+    "P_SOURCE_CLOSURE",
+    "P_TOOLCHAIN_CONFIG_SEEDS",
+    "P_POLICY_BINDING",
+    "P_DEFAULT_NEGATIVE_COHORT",
+    "P_GRAPH_SHAPE",
+    "P_FINITE_BINARY32_WORDS",
+    "P_REVERSE_LINK_CONVENTION",
+    "C_RAW_MULTIPLICITY",
+    "C_BRANCH_SEMANTICS",
+    "C_LOCAL_COMPLETENESS",
+    "C_PREFIX_TRACE",
+    "S_DEGREE_SIGN",
+    "D_CERTIFICATE_REPLAY",
+    "S_PURE_GAUGE_NULL",
+    "S0_TRIVIALITY_REPLAY",
+    "S0_INTERVAL_REPLAY",
+    "K0_STAR_CONTIGUITY_REPLAY",
+    "K0_STAR_CHAIN_REPLAY",
+    "P_SCALE_CERTIFICATE",
+    "P_PLANTED_POSITIVE",
+    "P_STRONGEST_NULL"
+  ],
+  "phase_law": {
+    "design": "The current v2.5 files may be parsed and statically regressed only.",
+    "input": "Future input manifests and two non-scientific detector vectors contain no runtime result or token.",
+    "built_review": "Review addressed inputs/source/contracts/default-deny implementation with zero result bytes.",
+    "authority": "A lawful authority closure joins an actual ready_to_fire->running transition to one verified execution manifest and signed invocation.",
+    "machinery_invalid_prefix": "If an early predicate fails, write only the four exact prefix carriers and NOT_RUN; never fabricate later carriers.",
+    "machinery_complete": "Run exact outer M01-M12, 74-input, scale, S0 and K0 machinery and write every exact complete carrier before any machinery-valid token.",
+    "science": "Dispatch S0 current and K0-star successor branches only from an addressed machinery-complete manifest whose token is valid."
+  },
+  "input_binding_semantics": {
+    "rule": "Resolve result.input_manifest exact bytes, recompute its internal sha256:JCS(manifest without manifest_id), validate it under v2.5 schema, and require result control_id, instrument_track, fixture, mode, level and input_binding fields to equal parsed discriminants.",
+    "machinery_rule": "MACHINERY-COHORT-74 binds the immutable supervisor's exact ordered 74 unique manifest IDs rather than a spoofable single control.",
+    "current_rule": "current-science resolves only S0-SMOOTH-PERIODIC-RZ / smooth-trivial-null / gauge-dressed-normative with nonnull S0 input and null scalar adversary.",
+    "successor_rule": "successor-science resolves only K0-STAR-NONCONSTANT / known-degree-zero / level 0..2 with both K0 replay inputs.",
+    "mismatch_token": "RIG_INVALID_PROVENANCE"
+  },
+  "exact_result_role_sets": {
+    "carrier_representation": "Closed role-keyed JSON objects; role duplication is impossible syntactically; paths and sha256 content identities must each be independently pairwise unique with no alias allowlist.",
+    "machinery-invalid-prefix": ["provenance_trace", "event_semantics_trace", "failed_predicate_record", "outcome_record"],
+    "machinery-validation": ["provenance_trace", "source_closure_trace", "event_semantics_trace", "invocation_authority_trace", "input_cohort_74", "toolchain_trace", "detector_vector_current_result", "detector_vector_successor_result", "mutation_M01", "mutation_M02", "mutation_M03", "mutation_M04", "mutation_M05", "mutation_M06", "mutation_M07", "mutation_M08", "mutation_M09", "mutation_M10", "mutation_M11", "mutation_M12", "mutation_predicate_replay", "scale_certificate", "s0_control_result", "k0_star_control_result", "outcome_record"],
+    "current-science": ["machinery_result_manifest", "provenance_trace", "event_semantics_trace", "invocation_authority_trace", "mutation_predicate_replay", "scale_certificate", "current_operation_trace", "current_site_results", "current_total_result", "independent_rounding_trace", "mpfr_proof_records", "s0_triviality_replay", "s0_interval_certificate", "s0_classification", "outcome_record"],
+    "successor-science": ["machinery_result_manifest", "provenance_trace", "event_semantics_trace", "invocation_authority_trace", "mutation_predicate_replay", "scale_certificate", "successor_signed_preimage_trace", "successor_degree_result", "k0_star_contiguity_replay", "k0_star_chain_replay", "k0_star_classification", "outcome_record"],
+    "favorable_gate": "Resolve all role bytes, parse typed carriers including nested S0/K0 machinery carriers, enforce independent path and content nonaliasing, resolve and validate machinery ancestor, independently derive and cover every rounded source operation, and recompute outcome table before emitting token."
+  },
+  "typed_carrier_validation": {
+    "input_cohort_74": "Parse exact 74 unique manifest IDs in catalog order; all must resolve and have pairwise distinct addresses.",
+    "mutation_results": "Parse twelve canonical transaction envelopes; IDs M01-M12 exactly once; validate JCS/domain-separated IDs, rebind DAG, signer scope, applicability, ordered replay, first false and exact token.",
+    "mpfr_proof_records": "Independently derive the expected ordered source-operation schedule from immutable topology.rs/frame.rs hashes, addressed raw graph/input order and separately verified branch facts. Require carrier schedule equality and one unique ordered chain per operation with no extra/missing/reused chain. Parse every record against #/$defs/mpfrProofRecord; each chain has one start first, at least one attempt, one terminal last, exact doubling predecessor links, lower RNDD/upper RNDU can_round calls to p=24/RNDN, and terminal selected-word linkage. Duplicate terminals, post-terminal records, self-narrowed schedules and generic artifact hashes are invalid.",
+    "s0": "Parse triviality witness, interval construction, certificate, replay and classification separately; require the three ordered bound pairs identical, derive contains-zero from parsed bounds and derive classification from that sign plus replay validity. Stored Boolean/label fields are cross-checks only. Science classification and bounds-derived sign must equal the exact addressed machinery-valid scenario ancestor.",
+    "k0": "Parse contiguity, integer chain-homotopy, signed-preimage estimator trace and comparison separately; science observed degree/classification must equal the exact addressed machinery-valid scenario ancestor.",
+    "events": "Parse actual event bytes and semantic closures rather than matching IDs by regex."
+  },
+  "neighbor_semantics": {
+    "algorithm_id": "build_site_neighbors-global-first-occurrence-v2.5",
+    "algorithm": "Initialize neighbors for n sites. For global e=0..src.len-1 set i=src[e], j=dst[e]; append j to neighbors[i] only if it is not already present. Never sort. First global occurrence wins.",
+    "required_outputs": ["addressed derived neighbor-list bytes", "addressed edge-by-edge append/skip trace"],
+    "use": "bare diagnostic only; normative gauge-dressed current retains raw outgoing entries without deduplication"
+  },
+  "source_operation_orchestration": {
+    "independent_authority": "Load the receipted source manifest plus exact topology.rs/frame.rs snapshot hashes. Expand the template graph from addressed raw graph/input order. The carrier schedule cannot supply, narrow or override the expected operation set.",
+    "edge_expansion": "For every raw edge in stored order expand two mat3 products. For every row-major result entry emit three multiply operations and two left-to-right add operations.",
+    "pair_expansion": "For every source-site outgoing-position pair a<b in stored order expand one mat3 product, three traces of two ordered adds each, the exact five-operation numerator and three-operation denominator.",
+    "branch_fact_gate": "After independently replaying the exact denominator word, abs sign-clear and strict cutoff comparison, expand divide, atan and source q_total prefix add only for a taken branch. A false branch emits an exact unchanged-prefix-copy trace event but no rounded operation.",
+    "final_expansion": "After all pairs emit exactly one four*pi multiplication and one last-prefix/normalization division.",
+    "excluded_as_nonrounded": ["transpose/index permutation", "integer indexing and loop control", "abs sign-clear", "strict comparison", "stored constants", "false-branch prefix copy", "serialization/site grouping"],
+    "site_result_boundary": "Site results only group already addressed contribution records; no per-site sum or normalization may be introduced without adding and covering new rounded operation templates.",
+    "coverage_gate": [
+      "expected source schedule count, digest, entry IDs/digests and ordered operands equal the carrier schedule",
+      "one and only one chain per expected entry in the same order",
+      "record and chain identities are globally unique and bind operation ID/index, opcode, template, source anchor and schedule-entry digest",
+      "no favorable token until all expected chains and the independent verifier pass"
+    ],
+    "fixed_design_guard": {
+      "operation_count": 455,
+      "schedule_sha256": "05ad24491a52d5c7fe87ea5190fd3bb350cb5418a7a435febc78f1a4fb7f25ea",
+      "mixed_branch_pattern": [true, false, true],
+      "false_branch_has_no_divide_atan_prefix_operations": true
+    }
+  },
+  "mpfr_boundary": {
+    "reference": "A future independently authored MPFR reference computes every independently source-derived rounded operation with directed RNDD/RNDU endpoints and records ternary flags.",
+    "can_round": "Each operation chain begins with exactly one start at 128 bits, contains at least one attempt, and ends with exactly one terminal. Precision doubles through at most 4096; predecessor digest/precision links are exact. Every nonterminal has lower-RNDD and upper-RNDU calls false; the terminal has both true. Every call targets binary32 precision 24 and MPFR_RNDN.",
+    "binary32_selection": "Only the terminal selects a word. Record lower/upper f32 neighbors, exact midpoint relation, tie-even least-significant bit and selected word, and require both terminal calls to bind that derived word.",
+    "coverage": "Schedule coverage, order and uniqueness are checked before selected-word evidence or a favorable scientific token is accepted.",
+    "identity": "Record MPFR library hash, reference-source hash and independent-verifier-source hash.",
+    "trusted_base": ["MPFR arithmetic semantics", "binary32 decoding", "SHA-256/JCS", "independent verifier source"],
+    "claim_limit": "A parsed proof record is executable conformance evidence, not Lean proof or evidence that nature instantiates the model."
+  },
+  "mutation_orchestration": {
+    "outer_supervisor": "Immutable, content-addressed and outside every probe's authority; exact M01-M12 and exact 74 unique input IDs.",
+    "probe_isolation": "Fork one baseline into one test-only transaction; never mutate the production baseline in place.",
+    "rebind": "Recompute deliberate leaf bytes and hashes, bottom-up containing IDs, test invocation, test signature and transaction ID, with only exactly declared stale relations.",
+    "M11": "Mutates nested invocation only; outer supervisor still launches M11 and retains all twelve probes.",
+    "termination": "First false fixes the token; later predicates remain unevaluated; a second evaluated false invalidates the negative test."
+  },
+  "state_machine": {
+    "states": [
+      "DESIGN_ONLY",
+      "INPUTS_FROZEN_NO_RESULTS",
+      "BUILT_REVIEW_PASS",
+      "LAWFUL_AUTHORITY_CLOSED",
+      "MACHINERY_INVALID_PREFIX",
+      "MACHINERY_COMPLETE_INVALID",
+      "MACHINERY_COMPLETE_VALID",
+      "CURRENT_S0_NULL_VALID",
+      "CURRENT_S0_NULL_INVALID",
+      "SUCCESSOR_K0_VALID",
+      "SUCCESSOR_K0_MISMATCH"
+    ],
+    "transitions": [
+      { "from": "DESIGN_ONLY", "to": "INPUTS_FROZEN_NO_RESULTS", "guard": "future fresh design review plus separately authorized builder" },
+      { "from": "INPUTS_FROZEN_NO_RESULTS", "to": "BUILT_REVIEW_PASS", "guard": "actual built-rig referee PASS closure; zero result bytes" },
+      { "from": "BUILT_REVIEW_PASS", "to": "LAWFUL_AUTHORITY_CLOSED", "guard": "actual transition plus verified execution-manifest semantic closure" },
+      { "from": "LAWFUL_AUTHORITY_CLOSED", "to": "MACHINERY_INVALID_PREFIX", "guard": "early first false; exact prefix carriers only" },
+      { "from": "LAWFUL_AUTHORITY_CLOSED", "to": "MACHINERY_COMPLETE_INVALID", "guard": "late invalid S0/K0 certificate or other complete machinery failure" },
+      { "from": "LAWFUL_AUTHORITY_CLOSED", "to": "MACHINERY_COMPLETE_VALID", "guard": "all 25 baseline predicates, 12 probes, scale, S0 and K0 machinery complete" },
+      { "from": "MACHINERY_COMPLETE_VALID", "to": "CURRENT_S0_NULL_VALID", "guard": "valid S0 replay and interval contains zero" },
+      { "from": "MACHINERY_COMPLETE_VALID", "to": "CURRENT_S0_NULL_INVALID", "guard": "valid S0 replay and interval excludes zero" },
+      { "from": "MACHINERY_COMPLETE_VALID", "to": "SUCCESSOR_K0_VALID", "guard": "valid K0 replay and present replayable estimator equals zero" },
+      { "from": "MACHINERY_COMPLETE_VALID", "to": "SUCCESSOR_K0_MISMATCH", "guard": "valid K0 replay and present replayable estimator is nonzero" }
+    ]
+  },
+  "outcome_table": [
+    { "state": "MACHINERY_INVALID_PREFIX", "machinery_token": "TOPOLOGY_MACHINERY_INVALID", "scientific_token": "NOT_RUN" },
+    { "state": "MACHINERY_COMPLETE_INVALID", "machinery_token": "TOPOLOGY_MACHINERY_INVALID", "scientific_token": "NOT_RUN" },
+    { "state": "MACHINERY_COMPLETE_VALID", "machinery_token": "TOPOLOGY_MACHINERY_VALID", "scientific_token": "NOT_RUN" },
+    { "state": "CURRENT_S0_NULL_VALID", "machinery_token": "TOPOLOGY_MACHINERY_VALID", "scientific_token": "CURRENT_METER_NULL_VALID" },
+    { "state": "CURRENT_S0_NULL_INVALID", "machinery_token": "TOPOLOGY_MACHINERY_VALID", "scientific_token": "CURRENT_METER_NULL_INVALID" },
+    { "state": "SUCCESSOR_K0_VALID", "machinery_token": "TOPOLOGY_MACHINERY_VALID", "scientific_token": "TOPOLOGY_INSTRUMENT_VALID" },
+    { "state": "SUCCESSOR_K0_MISMATCH", "machinery_token": "TOPOLOGY_MACHINERY_VALID", "scientific_token": "SUCCESSOR_ESTIMATOR_K0_MISMATCH" }
+  ],
+  "fail_closed_rules": [
+    "No input/vector/result phase confusion.",
+    "No token-only result.",
+    "No arbitrary control, fixture, mode, level or detector set.",
+    "No generic artifact accepted where a typed carrier is required.",
+    "No transition event accepted without the semantic execution-manifest closure.",
+    "No result carrier alias.",
+    "No execution or science claim from this design file."
+  ]
+}
