@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-ear-mouth-built-referee",
+  "at": "2026-07-19T17:54:20.289347Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "fdc9dfc9813e6a58ce19c68f77053bddaba0f5c4",
+  "content_sha256": "22d71396e4af838210ded42ba70522255740c04f7d470831cf8c05754f78381d",
+  "id": "20260719T175420Z-LM-SEMANTIC-EAR-MOUTH-referee-22d71396e4af",
+  "kind": "referee",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T160149Z-LM-SEMANTIC-EAR-MOUTH-artifact-3c1bfc4f4fdd",
+      "20260718T160257Z-LM-SEMANTIC-EAR-MOUTH-artifact-0f6d07b7ee7a"
+    ],
+    "independence": "Fresh static rereview of exact committed source and receipt objects. Referee is distinct from author/builder/executor/adjudicator, did not import or execute either semantic program, and did not reproduce or probe the quarantined host-control surface.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_6_SAFE_SURFACE_BUILT_REREFEREE_2026-07-19.md",
+    "review_kind": "built_rig",
+    "reviewed_commit": "fdc9dfc9813e6a58ce19c68f77053bddaba0f5c4",
+    "role": "built_rig_referee",
+    "session": "20260719T174701Z-fresh-ear-mouth-built-referee-a2d5b928",
+    "sha256": "39d413c4625fd3e133f5354e0b6613799ba153041b6f36494ab4ae5b02b838a4",
+    "summary": "FATAL against full frozen v1.6 contract: untyped and non-total fail-closed boundary; collapsed M154/M159 routes; false values substituted for required absent tokens; consumed identity not bound to mirror/evidence; circular first-false oracle; structural checker cannot detect those semantic defects. Prior closed-fixture PASS remains preserved but nonpromoting. No semantic execution or host-control operation occurred.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
