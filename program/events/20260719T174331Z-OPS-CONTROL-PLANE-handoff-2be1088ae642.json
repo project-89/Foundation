@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-19T17:43:31.590748Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "cf70594c0f91b1fb8d2d947cfa8f53dd3ec33830",
+  "content_sha256": "2be1088ae64264a4bdf800eee0afdfc57bdcb1c53512ea48d33dd23b2d4e4e35",
+  "id": "20260719T174331Z-OPS-CONTROL-PLANE-handoff-2be1088ae642",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commission a distinct candidate-bound static built-rig referee for the semantic v1.6 safe surface; preserve the prior PASS as history, execute neither semantic implementation, and keep Fable in scout authority until its custody audit is complete."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260719T172320Z-codex-sol-be7621c9",
+    "status": "complete",
+    "summary": "Sealed the minimal Living Mind loop decision and agent cockpit in commits 5f4484a and cf70594. Artifacts: LIVING_MIND_MINIMAL_LOOP_DECISION_2026-07-19.md SHA-256 126a308109df62b6bbf845dfd6871fbed6b05fb39fcd69928b852fc06f4c157f; LIVING_MIND_COCKPIT_2026-07-19.md SHA-256 069763de06cac708558a0b6c25a1fd3b14fa3adf4fa4c512f1fcec0d57f52c7e; companion JSON SHA-256 d9fe200ac1bcf9d220e5ad6aecaa70749dca22d6f0fb81bd6a2b3db87ee84986. Independent audits passed after correction. Fable scout was sent custody guidance in bus message 20260719T173159Z-codex-sol-db129962. The semantic safe-surface prior durable technical PASS and new provisional static FATAL were both preserved without execution or lifecycle mutation.",
+    "validation": [
+      "foundationctl check --strict PASS: 26 claims, 10 packets, 235 events, 18 organs, 187 Lean nodes; git tree clean; cockpit JSON parses; artifact digests verified."
+    ]
+  },
+  "schema_version": 1
+}
