@@ -65,7 +65,7 @@ ep=  0   loss=1.6094  train_acc=0.205
 ep= 50   loss=1.5848  train_acc=0.273
 ep=100   loss=1.5393  train_acc=0.303
 ep=150   loss=1.5332  train_acc=0.312
-ep=200   loss=1.5304  train_acc=0.317   (interpolated; see raw log)
+ep=200   loss=1.5298  train_acc=0.319
 ep=250   loss=1.5302  train_acc=0.317
 ep=299   loss=1.5256  train_acc=0.326
 final held-out accuracy: 0.210   (majority = 0.253)
