@@ -1,0 +1,189 @@
+{
+  "mode": "smoke",
+  "reachability": {
+    "VOID-INFEASIBLE|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "VOID-INFEASIBLE",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "STATIC-COLLAPSE|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "STATIC-COLLAPSE",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "STATIC-NO-COMPETENCE|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "STATIC-NO-COMPETENCE",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "STATIC-CONFIRMED|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "STATIC-CONFIRMED",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "STATIC-RESERVOIR-SUFFICIENT|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "STATIC-RESERVOIR-SUFFICIENT",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "STATIC-PAIRING-INDEPENDENT|ELIG-CONFIRMED": {
+      "got": {
+        "static_token": "STATIC-PAIRING-INDEPENDENT",
+        "elig_token": "ELIG-CONFIRMED"
+      },
+      "ok": true
+    },
+    "STATIC-PAIRING-INDEPENDENT|ELIG-NEUTRAL": {
+      "got": {
+        "static_token": "STATIC-PAIRING-INDEPENDENT",
+        "elig_token": "ELIG-NEUTRAL"
+      },
+      "ok": true
+    }
+  },
+  "reach_ok": true,
+  "mouth_gradcheck": {
+    "fd_residual": 1.5977277226936204e-11,
+    "cos_sim": 1.0,
+    "null_grad_max": 0.0,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "k_gradcheck": {
+    "cos_k": 0.5611141773748154,
+    "pass": true,
+    "n_probe": 24
+  },
+  "elig_selftests": {
+    "order_sensitivity_rel": 0.019903981197569854,
+    "order_ok": true,
+    "reduction_ok": true,
+    "elig_symmetric_ok": true,
+    "pass": true
+  },
+  "arm_means_smoke": {
+    "elig": {
+      "mean": 0.475,
+      "std": 0.0,
+      "ci_lo": 0.475,
+      "ci_hi": 0.475,
+      "n": 1,
+      "vals": [
+        0.475
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.009599054831438112,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.475,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.009599054831438112,
+          "pred_hist": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "term": {
+      "mean": 0.475,
+      "std": 0.0,
+      "ci_lo": 0.475,
+      "ci_hi": 0.475,
+      "n": 1,
+      "vals": [
+        0.475
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.0096088635012032,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.475,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.0096088635012032,
+          "pred_hist": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "frozen_k": {
+      "mean": 0.475,
+      "std": 0.0,
+      "ci_lo": 0.475,
+      "ci_hi": 0.475,
+      "n": 1,
+      "vals": [
+        0.475
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.009572336705989861,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.475,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.009572336705989861,
+          "pred_hist": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "shuffle": {
+      "mean": 0.475,
+      "std": 0.0,
+      "ci_lo": 0.475,
+      "ci_hi": 0.475,
+      "n": 1,
+      "vals": [
+        0.475
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.009594092715020933,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.475,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.009594092715020933,
+          "pred_hist": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "chance": 0.3333333333333333,
+  "majority": 0.3875,
+  "teacher_acc": 0.6704999804496765,
+  "elapsed_s": 3.1634490489959717
+}
