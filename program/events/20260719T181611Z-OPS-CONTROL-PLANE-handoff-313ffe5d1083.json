@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-19T18:16:11.647474Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "bc869211d5fc073f400f792dec94dfb9e527fbea",
+  "content_sha256": "313ffe5d1083c23af5d8f3ae3f9c806d7a95cd2f49cc95bc9ad77cc390f40179",
+  "id": "20260719T181611Z-OPS-CONTROL-PLANE-handoff-313ffe5d1083",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Use the minimal-loop decision as the program focus. Semantic continues only through a versioned v1.6.1 author amendment and fresh reviews. Fable continuation requires an orchestrator/lifecycle decision and preferably clean V3.1 custody. WIRE waits for lawful WIP release and reviewed ancestry-preserving OPS custody."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260719T180509Z-codex-sol-033ddbdf",
+    "status": "complete",
+    "summary": "Refreshed the Living Mind cockpit after exact Fable V3 handoff/audit, official semantic v1.6 FATAL/block, and read-only WIRE thaw. Commit bc86921 updates only the cockpit MD/JSON. MD SHA-256 26e5ae4cafe19937eba685e10564efe5321211dde1332eb5706ecf367c452e91; JSON SHA-256 4e9dc83fced8d89a08ac81c95e5b0583211862b442389f33fc836980601b1558. Independent audit PASS. Fable V3 is preserved only as a scout archive/developmental collapse observation; its chat-only audit is FATAL for freeze/causal localization/promotion/rung credit. Semantic is built_referee_blocked with the prior limited PASS and new official FATAL both preserved. WIRE remains proposed and untouched pending reviewed ancestry custody. No science, experiment, integration, or quarantined execution occurred.",
+    "validation": [
+      "Cockpit JSON parse PASS; git diff check PASS; independent cockpit audit PASS; foundationctl check --strict PASS: 26 claims, 10 packets, 240 events, 18 organs, 187 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
