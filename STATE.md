@@ -289,6 +289,37 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   FRAGILIZE (v3).** The existence proof needs feasible AND reservoir-insufficient AND drift-robust —
   not found in the disclosed budget (24 calibration cells, 4 instrument iterations). ELIG doubly
   untriggered. No frozen token; needs a fresh separately-assigned FATAL-capable referee.
+  **[REFEREE, 2026-07-19] `docs/REFEREE_LM_HELLO_V3_2026-07-18.md` = SOUND-WITH-REPAIRS:** reproduction
+  bit-exact incl. a from-scratch re-derivation; R1-R7 all genuinely live; BUT the interpretation
+  MIS-LOCALIZES the failure. An oracle-on-drifted-K control (fresh standardization + logistic probe on
+  each drift arm's OWN final K) scores 1.000/1.000/0.993 — the drifted substrate's flux stays fully
+  decodable — while the EP-legal delta-rule mouth (frozen epoch-0 standardization racing a moving K)
+  collapses to 0.350. **`V3-COLLAPSE` is READOUT-side (stale standardization vs a moving substrate), NOT
+  "knife-edge fragile reservoir competence."** Also: frozen delta-rule readout 0.657 vs oracle 0.993 even
+  at ZERO drift (readout headroom exists independent of drift). Costed repair V3-R4: re-run the K-arms
+  with a drift-tracking readout; predicted to recover to >= frozen_k. **[PRE-CHECK A, 2026-07-19]**
+  `docs/LM_HELLO_V3_PRECHECKA_2026-07-18.md` (prereg) /
+  `docs/LM_HELLO_V3_PRECHECKA_RESULTS_2026-07-18.md` (results); rig
+  `experiments/lm_hello/lm_hello_v3_precheckA.py` (NEW file; v3 untouched, imported read-only). ONE
+  change: re-fit the flux-feature `(mu,sd)` every epoch instead of freezing at epoch 0 (two labeled
+  variants, TRACK-EPOCH/TRACK-FINAL); every update law, config, and seed held identical.
+  **REFEREE-CONFIRMED (both variants):** full/shuffle/randk all recover from the dead 0.350
+  (`pred_max=1.0`) fixed point to non-collapsed 0.58-0.70, in-band with `frozen_k` (0.65) — `frozen_k`
+  itself reproduces v3 BIT-FOR-BIT (built-in consistency check: zero K-drift means "re-fit every epoch"
+  is a no-op). **EXISTENCE-STILL-CLOSED both variants:** `full` ties `frozen_k` (0.636/0.644 vs
+  0.646/0.647) and does not clearly beat `shuffle` (TRACK-FINAL: shuffle 0.702 > full 0.644) — recovering
+  the readout answers "substrate or readout" (readout) without showing K-learning adds anything on this
+  vehicle. Orthogonal cheap check: a `mouth_inner` sweep on zero-drift `frozen_k` (unmodified
+  `v3.train_student`) climbs 0.646->0.750 (15->450 inner steps) but stays far off the oracle's 0.993 —
+  **HEADROOM-PARTIAL**, with a verified mechanism (numerically checked): the mouth's certified update is
+  an UNREGULARIZED delta rule on a linear expected-cost objective whose per-example gradient
+  `-beta*p_y(1-p_y)` saturates at both confidence extremes; instrumented on a real run, per-example `p_y`
+  hits `[0.0008, 0.998]` by epoch 15 while `max|u|` runs away >300x unchecked — benign (converges) on
+  static features, catastrophic (lands on a degenerate class) when features drift under stale
+  normalization. v4 implication: freeze-N1/learn-on-N2 stands on its own merits (NOT on a now-refuted
+  substrate-fragility premise), and the v4 readout should be regularized / non-saturating, not just a
+  delta-rule mouth. Dev tier only; no frozen token; still needs fresh FATAL-capable referees for any
+  freeze.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;

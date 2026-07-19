@@ -1,0 +1,18 @@
+== LM-HELLO v3 PRE-CHECK A: readout HEADROOM sweep (frozen_k, mouth_inner) ==
+  mouth_inner=15 seed=0 acc=0.657
+  mouth_inner=15 seed=1 acc=0.583
+  mouth_inner=15 seed=2 acc=0.697
+  mouth_inner=15: mean=0.6456  (oracle=0.9933)
+  mouth_inner=60 seed=0 acc=0.670
+  mouth_inner=60 seed=1 acc=0.607
+  mouth_inner=60 seed=2 acc=0.710
+  mouth_inner=60: mean=0.6622  (oracle=0.9933)
+  mouth_inner=150 seed=0 acc=0.720
+  mouth_inner=150 seed=1 acc=0.637
+  mouth_inner=150 seed=2 acc=0.713
+  mouth_inner=150: mean=0.6900  (oracle=0.9933)
+  mouth_inner=450 seed=0 acc=0.813
+  mouth_inner=450 seed=1 acc=0.700
+  mouth_inner=450 seed=2 acc=0.737
+  mouth_inner=450: mean=0.7500  (oracle=0.9933)
+  -> HEADROOM-PARTIAL  wrote /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v3_precheckA_headroom.json (462s)
