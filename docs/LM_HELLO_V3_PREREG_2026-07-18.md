@@ -100,6 +100,12 @@ embeddings (ear) + per-example argmax decisions (nudge targets; teacher accuracy
 
 ## 3. Substrate — driven region + latch rings (the memory-bearing vehicle)
 
+*[AMENDED by D-V3-10(iv), pre-arm: the latch probes came back dead (rings unwritable at window scale,
+κ_w up to 6) and the latch-ON cell failed the K-gradcheck pre-cert — the ring element is DROPPED from
+the verdict vehicle by its own gates; §8 history. The memory that operates in the verdict vehicle is
+the carried driven-region state, read time-resolved through the flux. The text below is the original
+pre-registered design, kept for the record.]*
+
 `N = N_E + N_R + N_H + 2·n_ring` free oscillators. Bands: ear `E`, readout `R`, hidden `H` (dense
 learnable symmetric `K`, v1's `FreeSubstrate` construction, `ear_mouth_training.py:67-135`), PLUS two
 **anchored frustrated winding rings** (n_ring=9, w=2, M=5) as latch sectors:
@@ -142,6 +148,11 @@ frozen into §8 and disclosed.
 
 ## 4. Readout — THE FLUX (time-resolved trajectory features + an EP-exact affine decoder)
 
+*[AMENDED by D-V3-10(i), pre-arm: the verdict feature family is the SUMMARY family — per window
+`[R_R, R_H, R_E, align_E, q̂_1, q̂_2, disp, settle_frac]`, plus the per-site `cos θ_R, sin θ_R` block
+at the TERMINAL window only. Round 1 measured the table below's per-site-per-window family as an
+echo-state readout (reservoir oracle 0.91–1.00) — no room for the learning question. §8 history.]*
+
 Per token window `t` (T windows), from the window's settle trajectory and terminal state `θ*_t`
 (lohe_driven_r2 feature family, transplanted to bands):
 
@@ -165,6 +176,11 @@ EXACTLY (cos > 0.999, residual < 2e-4, null ≡ 0) at the verdict config before 
 step size stays β-normalized (v1 D6, applied identically to every arm).
 
 ## 5. Learning — per-window certified EP contrasts (the nudge-placement resolution)
+
+*[AMENDED by D-V3-10(ii), pre-arm: the window-t nudge cost C̃_t now spans ALL smooth equilibrium
+features of window t's block (R_R, R_H, R_E, align_E, + terminal cos/sin) — forces on the R, H, E
+bands; truncation T2 below is thereby CLOSED; T1 (carry) and T3 (π₀/path) remain and are measured by
+the §8 config gradcheck (0.649).]*
 
 **The design tension, resolved explicitly.** The certified contrast (`FiniteTempEP.lean:206`:
 `∂_K⟨L⟩ = β·Cov_free(L, ∂_K u)`, estimated by the symmetric `±β` two-settle) is an EQUILIBRIUM statement;
@@ -273,26 +289,58 @@ pre-registered: choose the config with `bptt_ceiling ≥ majority + 0.15` that m
 does not reduce feasibility. If no cell is feasible → VOID-INFEASIBLE, arms do not run, and the negative
 is reported with the full grid.
 
-**FROZEN ANCHORS — TO BE FILLED BY `--calibrate` BEFORE ANY ARM IS SCORED, then this file is
-re-committed before `--dev`. At this commit the anchors are UNMEASURED; every value below is `TBD`:**
+**THE DISCLOSED CALIBRATION HISTORY (D-V3-10 — mechanism-not-statistics; every round on disk; no arm
+had been scored when any of this was decided).** Round 1 (pre-registered grid, per-site-per-window
+features, settle 10): every latch probe DEAD (rings never flip, MI 0.000, at κ_w up to 2.0); the
+frozen-reservoir ORACLE saturates the task (0.91–1.00) — the per-site flux family is an echo-state
+readout and leaves learning no room; BPTT arm under-optimized (0.35–0.60 < oracle). Round 2
+(feature family amended to the receivability line's own SUMMARY family — per-window `[R_R, R_H, R_E,
+align_E, q̂, disp, sfrac]` + per-site cos/sin at the TERMINAL window only; settle 20; BPTT repaired
+with frozen standardization + head-lr; grid extended by `C=4`): all C=3 cells FEASIBLE (BPTT
+0.79–0.94 ≫ majority+0.15) — **the v2 wall is broken by the flux readout** — but reservoir room ≈ 0
+everywhere and K-gradcheck at config 0.22 (R-band-only nudge left most of the loss's θ-dependence
+uncredited). Round 2b (estimator repairs, both PRE-ARM): the nudge extended to ALL smooth equilibrium
+features of the window block (`H ± β·C̃_t` with C̃_t any smooth function — the theorem's own scope;
+T2 truncation closed), and the settle deepened to 60 (toward the certified contrast's equilibrium
+premise; depth curve cos 0.35@40 → 0.66@60, reproducing v1's depth pattern). Latch probe round 2
+(κ_w up to 6, n_pulse 12, settle 20): rings STILL never flip — **window-scale drives cannot write
+ring latches** (third member of the STEER band-cue-negative family); the latch-ON cell also FAILS
+the K-gradcheck pre-cert (0.348 < 0.5). By the pre-registered gates the ring-latch element is
+DROPPED from the verdict vehicle: the memory that works is the carried driven-region state read
+through the flux. Full artifacts: `lm_hello_v3_calib_round1.json`, `lm_hello_v3_calib.json`,
+`gradcheck_decomp.json`, `gradcheck_depth.json`, `gradcheck_selected.json`, `gradcheck_g1latch0.json`,
+`depth60_grid.json` + logs.
+
+**FROZEN ANCHORS (measured; committed BEFORE any arm is scored):**
 
 ```
-selected config           = TBD (grid per above; selection rule pre-registered)
-chance                    = 1/3
-majority-class rate       = TBD   (balanced LUT: expected ~ chance - R1/R2)
-teacher accuracy          = TBD
-pooled linear probe       = TBD   (constant bag -> expected ~ chance; R5)
-floor = max(maj, pooled)  = TBD
-BPTT ceiling              = TBD   (imbalance-proof gate: >= majority + 0.15)
-reservoir-with-flux ceil  = TBD   (frozen-K + oracle logistic probe on the SAME flux features)
-latch probe               = TBD   (flip rate / content-MI / persistence; decides pulse branch per §3)
-mouth gradcheck (flux)    = TBD   (must be exact: cos > 0.999, resid < 2e-4, null == 0)
-K gradcheck @ config      = TBD   (>= 0.5 gate, honest operating-depth value, direction-only)
+selected config           = C=M=3, T=8, g=1, gappair, latch=OFF, pulse=OFF, settle_iter=60,
+                            beta=0.02, N=(N_E,N_R,N_H)=(10,10,12), feature family = round-2 summary
+chance                    = 0.333
+majority-class rate       = 0.380   (held-out n=300 empirical marginal; balanced LUT, +1.7sigma sample)
+teacher accuracy          = 0.999
+pooled linear probe       = 0.363   (constant bag: ~chance by construction — R5 floor is beatable)
+floor = max(maj, pooled)  = 0.380
+BPTT ceiling              = 0.993   (depth-60, seed 0; >= majority + 0.15 = 0.530 -> FEASIBLE)
+reservoir-with-flux ceil  = 0.993   (frozen-K + ORACLE logistic probe on the SAME flux features)
+latch probe               = 0 flips / MI 0.000 bits at kappa_w in {0, 4, 6} -> rings unwritable; latch
+                            dropped by gates (see history above)
+mouth gradcheck (flux)    = EXACT: cos 1.000000, resid 1.3e-11–1.5e-11, null <= 1.5e-19 (all configs)
+K gradcheck @ config      = cos_mean 0.649 over 6 seqs [0.846, 0.522, 0.826, 0.380, 0.663, 0.658]
+                            (>= 0.5 gate PASSES; honest operating-depth value, direction-only)
 ```
 
-Calibration health targets (disclosed, pre-registered): teacher high; pooled ≈ chance; majority ≈
-chance; `bptt_ceiling > majority + 0.15`; `reservoir_flux < bptt_ceiling − 0.10` (room for learning to
-matter); K-gradcheck `≥ 0.5` at config. The full disclosed grid lands in `lm_hello_v3_calib.json`.
+**ROOM DISCLOSURE (load-bearing for reading any positive):** at every feasible cell the reservoir
+ORACLE ties or beats BPTT (selected cell: 0.993 vs 0.993) — with a perfect readout, a frozen random
+substrate already solves this task family from the flux. The pre-registered existence question is
+therefore the MATCHED-BUDGET one (§7): does EP coupling-learning add over the frozen reservoir when
+both use the identical EP-legal delta-rule readout? A V3-CONFIRMED here is scoped to that budget
+(CLEAN_RIG rule 10) and the oracle numbers are reported alongside, always.
+
+Calibration health targets (pre-registered): teacher high ✓ (0.999); pooled ≈ chance ✓ (0.363);
+majority ≈ chance ✓ (0.380); `bptt_ceiling > majority + 0.15` ✓ (0.993); `reservoir_flux <
+bptt_ceiling − 0.10` ✗ — NOT met anywhere in the budget (disclosed above; the claim is scoped
+accordingly); K-gradcheck ≥ 0.5 at config ✓ (0.649).
 
 ## 9. Metric pre-cert (HARD-GATED FIRST; any fail → VOID before any arm)
 
@@ -338,6 +386,16 @@ return FATAL.
   is DERIVED-not-certified and runs only under its trigger.
 - **D-V3-9** CLR / dynamical-K medium selection out of scope (fixed learned `K`); the content-K
   Laplacian-normalized form (`CONTENT_K_ENERGY_THEORY_2026-07-17.md`) is available but NOT used here.
+- **D-V3-10** (calibration-driven design iteration, ALL pre-arm, fully disclosed in §8): (i) feature
+  family amended from per-site-per-window to the receivability line's summary family + terminal
+  per-site block, after round 1 showed the per-site family saturates the reservoir oracle; (ii) the
+  per-window nudge extended from the R band to ALL smooth equilibrium features of the window block
+  (closing truncation T2; the certified two-phase structure covers any smooth C̃(θ)); (iii)
+  settle_iter deepened 10→60 toward the contrast's equilibrium premise (depth curve measured); (iv)
+  the latch-ring element dropped from the verdict vehicle by its own pre-registered gates (probe dead
+  + pre-cert fail); (v) selection rule restated as feasibility → max reservoir room → max g (round 1
+  showed room, not g, is the scarce resource). No bar, floor, margin, seed, or arm definition was
+  changed at any point; no arm statistic existed when these decisions were made.
 
 ## 12. CLEAN_RIG_STANDARD checklist (lattice_engine/docs/CLEAN_RIG_STANDARD.md)
 
