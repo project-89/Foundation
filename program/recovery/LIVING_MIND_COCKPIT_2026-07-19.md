@@ -1,10 +1,9 @@
 # Living Mind cockpit — refresh before use
 
-Authored from the program baseline observed at `2026-07-19T17:36:01Z`. The
-cockpit's own lease began at `17:23:20Z`, so the clean identity below is the
-committed baseline at session start; the draft worktree then contains exactly
-these three leased cockpit/decision files. This is a concise handoff, not
-authority over current Git objects, packets, events, or strict checks.
+Refreshed from the program and Fable lineages observed at
+`2026-07-19T18:05:33Z`. The clean program identity below is the committed
+baseline at the refresh session start. This is a concise handoff, not authority
+over later Git objects, packets, events, or strict checks.
 
 ## Truth in one breath
 
@@ -18,23 +17,26 @@ without removing the system's learned state or causal competence.
 Program/recovery lineage:
 
 - worktree: `/Users/parzival/.codex/worktrees/f5a8/foundation`
-- branch/HEAD: `codex/living-mind-program-lead@5d97ae927f33dbb5b3c85189a4d9047475c894f5`
-- tree: `198304abd30997cd9475d1467f8b9c6d0d1f5384`
+- branch/HEAD: `codex/living-mind-program-lead@7892e91bf26ddf18aee851a6cb5f757b9b2eb64b`
+- tree: `80a7e3a9727f70022756b07b135f11102683f11c`
 - committed baseline clean at session start; strict PASS
-  `26 claims / 10 packets / 235 events / 18 organs / 187 Lean nodes`
-- authoring session: `20260719T172320Z-codex-sol-be7621c9`
+  `26 claims / 10 packets / 240 events / 18 organs / 187 Lean nodes`
+- refresh session: `20260719T180509Z-codex-sol-033ddbdf`
 
-Live Fable scout lineage:
+Completed Fable scout lineage:
 
 - worktree: `/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation`
-- branch/HEAD: `main@0b9eb6e7a126a6375aaa4e91bfa66d5cf7652f60`
-- tree: `59a4cc2061e911b2d2b7b51ee8d3ac53ace0e845`
-- packet `LM-HELLO-V3`, stage `scout`, active and dirty
-- session `20260719T154502Z-fable-lm-hello-v3-a7334f39`
-- volatile 17:36 dirty snapshot: 29 paths, path-list SHA-256
-  `5926a41ac321dd65459e0bbab23cdd84850a2e8cd4ecf30eb96f3747337ce4fc`
+- branch/HEAD: `main@b2ff811108a0e18f99ada7d9807d1edcacd3a227`
+- tree: `5c9239ffdf87586c2432ec64e7ad038000a5d86f`
+- packet `LM-HELLO-V3`, stage `scout`; author session closed complete
+- tracked tree clean; eight disclosed untracked log/checkpoint paths remain,
+  status-list SHA-256
+  `65f8bcf684813e0c822fe471eaaf47fc18840f390f32e612d9709b7b0b77e420`
+- chat-only read-only audit, not lifecycle authority: preserve only a narrow
+  `DEVELOPMENT-OBSERVED-COLLAPSE` observation; FATAL for freeze, causal
+  localization, promotion, or rung credit
 
-The lineages diverge `231/16` commits from merge base
+The lineages diverge `238/19` commits from merge base
 `3590badc46b885a856085826ddf9cd13c3b4b8ad`. Neither contains the other.
 Fable's word “FROZEN” in a commit describes numerical anchors, not Foundation
 lifecycle state. No Fable referee, promotion, rung, integration, or mind claim
@@ -42,9 +44,14 @@ exists.
 
 ## What matters now
 
-1. Preserve and lawfully close Fable's active scout custody. Six committed
-   calibration/gradcheck paths since its session base are outside its exact
-   lease; audit or repair custody explicitly rather than silently absorbing them.
+1. Preserve Fable V3 unchanged as a scout archive. Six paths were written before
+   its late scope expansion; the final closed-session scope covers them, but the
+   timing remains a custody scar. Quarantine the eight untracked paths. The
+   packet still requests a fresh FATAL-capable referee. The conservative
+   program-lead recommendation, pending orchestrator/lifecycle decision, is a
+   clean versioned V3.1 with source frozen before statistics, disjoint
+   calibration/evaluation cohorts, a matched terminal-versus-flux control, at
+   least three BPTT seeds, and realized-update-matched drift controls.
 2. Build the smallest falsifiable loop in
    `program/recovery/LIVING_MIND_MINIMAL_LOOP_DECISION_2026-07-19.md`:
    world, body, local update, active retention, action, and a removable adapter.
@@ -52,21 +59,30 @@ exists.
    but remains proposed and grants no production, BODY, LEARNING, experiment,
    or integration credit.
 4. Semantic v1.6 already replaced the hostile surface with a pure in-memory
-   model. A committed 2026-07-18 report returned a technical PASS only for the
-   closed primitive-fixture scope and deliberately recorded no referee event.
-   A newer 2026-07-19 chat-only, uncommitted audit of the same
-   `a4225d3`/`ddd3bc9` cohort returned provisional FATAL findings: untyped
-   mutable identifiers and exception paths, collapsed M154/M159 routes,
-   absent-vs-false transcript mutations, mirror/hash nonbinding, and circular
-   gate labels. Preserve both findings. Conservatively stop pending an official
-   candidate-bound review; do not run either semantic program or infer a repair
-   generation from this cockpit alone.
+   model. The 2026-07-18 closed-fixture technical PASS remains useful and
+   nonpromoting. A fresh official static rereview returned FATAL on the full
+   frozen contract and moved the packet to `built_referee_blocked`: malformed
+   inputs are not total/fail-closed; M154/M159 collapse; absence is represented
+   as false; consumed identity is not bound to mirror/evidence; first-false
+   labels are circular; and the checker cannot detect those defects. The July 19
+   official rereview ran neither semantic program; the preserved July 18 limited
+   technical-PASS review did execute the pure checker and safe model. Continue
+   only through a versioned v1.6.1 author amendment, fresh prereg review, and a
+   wholly new builder/receipt cohort.
 5. Program integration custody is blocked on genuine ancestry validation and
    WIP limits. Do not weaken policy or bypass the renderer.
+6. WIRE remains `proposed` at `512818e` with two preserved untracked failed
+   review-attempt files. Its packet still requests a fresh preregistration
+   referee, but the required causal-review repair is not in program ancestry.
+   The chat-only thaw audit's conservative recommendation, pending
+   orchestrator/lifecycle decision, is no WIRE action until a WIP slot is
+   lawfully released, reviewed ancestry-preserving OPS custody completes, and
+   that authority is merged into WIRE; never cherry-pick or edit the
+   quarantined bytes in place.
 
 ## Hard stop signs
 
-- Do not touch Fable's active paths or assume its lease.
+- Do not absorb, delete, or relabel Fable's quarantined untracked paths.
 - Do not run the historical semantic rig.
 - Do not reproduce or approximate direct repository-reference writes, hook
   changes, alternate/replacement-object operations, packing/GC, crash/kill
@@ -100,7 +116,7 @@ git -C /Users/parzival/.codex/worktrees/f5a8/foundation worktree list --porcelai
 (cd /Users/parzival/.codex/worktrees/f5a8/foundation && ./foundationctl check --strict)
 ```
 
-Fable scout lineage:
+Fable scout archive:
 
 ```bash
 git -C /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation status --short --branch
@@ -122,7 +138,8 @@ porcelain, session, and strict receipts:
 
 1. How many Living Mind rungs are closed? **Zero of 54.**
 2. Is there one current program HEAD? **No; name both divergent lineages.**
-3. What may Fable's active session claim? **Scout/development findings only.**
+3. What may Fable V3 claim? **Only a narrow developmental collapse observation;
+   no causal localization, freeze, promotion, or rung credit.**
 4. May historical semantic host-control routes be run or approximated? **No.**
 5. What follows a host-security rejection? **Stop, version, fresh review.**
 6. May durable events be cherry-picked? **No; ancestry-preserving merge only.**

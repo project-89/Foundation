@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "living_mind_cockpit",
   "record_id": "LIVING-MIND-COCKPIT-2026-07-19",
-  "observed_at": "2026-07-19T17:36:01Z",
+  "observed_at": "2026-07-19T18:05:33Z",
   "unified_head_exists": false,
   "north_star": "Build and validate a grounded, persistent, continually learning resonant system whose language is a removable learned interface rather than the system's state space.",
   "current_truth": {
@@ -18,39 +18,36 @@
   "program_lineage": {
     "worktree": "/Users/parzival/.codex/worktrees/f5a8/foundation",
     "branch": "codex/living-mind-program-lead",
-    "baseline_head": "5d97ae927f33dbb5b3c85189a4d9047475c894f5",
-    "baseline_tree": "198304abd30997cd9475d1467f8b9c6d0d1f5384",
+    "baseline_head": "7892e91bf26ddf18aee851a6cb5f757b9b2eb64b",
+    "baseline_tree": "80a7e3a9727f70022756b07b135f11102683f11c",
     "committed_baseline_clean_at_session_start": true,
-    "draft_authoring_session": "20260719T172320Z-codex-sol-be7621c9",
-    "draft_untracked_paths": [
-      "program/recovery/LIVING_MIND_COCKPIT_2026-07-19.json",
-      "program/recovery/LIVING_MIND_COCKPIT_2026-07-19.md",
-      "program/recovery/LIVING_MIND_MINIMAL_LOOP_DECISION_2026-07-19.md"
-    ],
+    "refresh_session": "20260719T180509Z-codex-sol-033ddbdf",
     "strict": {
       "result": "PASS",
       "claims": 26,
       "packets": 10,
-      "events": 235,
+      "events": 240,
       "organs": 18,
       "lean_nodes": 187
     }
   },
-  "live_fable_lineage": {
+  "fable_scout_archive": {
     "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation",
     "branch": "main",
-    "head": "0b9eb6e7a126a6375aaa4e91bfa66d5cf7652f60",
-    "tree": "59a4cc2061e911b2d2b7b51ee8d3ac53ace0e845",
+    "head": "b2ff811108a0e18f99ada7d9807d1edcacd3a227",
+    "tree": "5c9239ffdf87586c2432ec64e7ad038000a5d86f",
     "integrated": false,
-    "volatile_snapshot_at": "2026-07-19T17:36:01Z",
-    "volatile_dirty_path_count": 29,
-    "volatile_dirty_status_sha256": "5926a41ac321dd65459e0bbab23cdd84850a2e8cd4ecf30eb96f3747337ce4fc",
+    "snapshot_at": "2026-07-19T18:05:33Z",
+    "tracked_tree_clean": true,
+    "untracked_path_count": 8,
+    "status_list_sha256": "65f8bcf684813e0c822fe471eaaf47fc18840f390f32e612d9709b7b0b77e420",
     "packet": "LM-HELLO-V3",
     "stage": "scout",
     "session": "20260719T154502Z-fable-lm-hello-v3-a7334f39",
+    "session_status": "closed_complete",
     "session_base": "ba0fbd056ded7180028bd0444e8cd8712bf0b942",
     "expires_at": "2026-07-20T15:45:02Z",
-    "write_scope": [
+    "initial_write_scope": [
       "experiments/lm_hello/lm_hello_v3.py",
       "experiments/lm_hello/lm_hello_v3_results_smoke.json",
       "experiments/lm_hello/lm_hello_v3_results_dev.json",
@@ -59,7 +56,14 @@
       "program/packets/LM-HELLO-V3.json",
       "STATE.md"
     ],
-    "committed_paths_outside_exact_lease_since_base": [
+    "final_closed_session_write_scope": [
+      "experiments/lm_hello",
+      "docs/LM_HELLO_V3_PREREG_2026-07-18.md",
+      "program/packets/LM-HELLO-V3.json",
+      "program/events/20260719T154451Z-LM-HELLO-V3-decision-e596977f8018.json",
+      "STATE.md"
+    ],
+    "paths_written_before_late_scope_expansion": [
       "experiments/lm_hello/depth60_grid.json",
       "experiments/lm_hello/gradcheck_decomp.json",
       "experiments/lm_hello/gradcheck_depth.json",
@@ -67,8 +71,28 @@
       "experiments/lm_hello/gradcheck_selected.json",
       "experiments/lm_hello/lm_hello_v3_calib_round1.json"
     ],
-    "custody_warning": "Lawfully audit or repair scope before handoff; do not silently absorb or discard attributable or uncertain bytes.",
-    "development_runs_authorized_under_scout_prereg": true,
+    "custody_warning": "The final closed-session scope covers the six named paths, but they were written before the late expansion and that timing remains a custody scar. Preserve the eight untracked paths in quarantine and do not silently absorb or discard them.",
+    "fresh_read_only_audit": {
+      "status": "chat_only_uncommitted_not_lifecycle_authority",
+      "actor": "/root/fable_v3_audit",
+      "date": "2026-07-19",
+      "attacked_head": "b2ff811108a0e18f99ada7d9807d1edcacd3a227",
+      "verdict": "PASS_only_for_narrow_development_observation; FATAL_for_freeze_causal_localization_promotion_or_rung_credit",
+      "preservable_token": "DEVELOPMENT-OBSERVED-COLLAPSE",
+      "material_findings": [
+        "rig and calibration outputs were committed together rather than source being frozen before statistics",
+        "material feature, nudge, depth, latch, optimizer, and selection changes followed observed statistics",
+        "calibration and development evaluation reused the same seed-300 holdout",
+        "BPTT used two seeds despite a three-seed criterion and ORACLE was not a matched ceiling",
+        "no matched within-v3 terminal-versus-flux causal control exists",
+        "post-hoc RandK does not support the claim that any K drift or both caps collapse",
+        "late scope widening cannot retroactively authorize earlier writes"
+      ],
+      "packet_recorded_next_action": "Author complete (development tier; prereg SS8/SS13). A fresh separately assigned FATAL-capable referee decides whether to freeze the negative or redirect; no frozen verdict is self-supplied.",
+      "conservative_program_lead_recommendation_pending_orchestrator_lifecycle_decision": "Preserve V3 untouched as a scout archive; any continuation should be a clean versioned V3.1 with source frozen before statistics, disjoint calibration/evaluation cohorts, matched terminal-versus-flux control, at least three BPTT seeds, and realized-update-matched drift controls."
+    },
+    "historical_development_run_authority_claimed_under_scout_prereg": true,
+    "additional_runs_authorized": false,
     "frozen_verdict_run_authorized": false,
     "evidence_promotion_authorized": false,
     "promotion_authorized": false,
@@ -77,8 +101,8 @@
   },
   "lineage_relation": {
     "merge_base": "3590badc46b885a856085826ddf9cd13c3b4b8ad",
-    "program_only_commits": 231,
-    "fable_only_commits": 16,
+    "program_only_commits": 238,
+    "fable_only_commits": 19,
     "either_is_ancestor_of_other": false
   },
   "minimal_loop": {
@@ -102,33 +126,41 @@
   },
   "semantic_safe_surface": {
     "packet": "LM-SEMANTIC-EAR-MOUTH",
-    "stage": "building",
+    "stage": "built_referee_blocked",
     "source_commit": "a4225d3fe8dca91fb667c4aa23d55524b3d89ed7",
     "receipt_commit": "ddd3bc9a8f2fc550f45962adcfc2dcc946bdf2c7",
     "durable_prior_review": {
       "verdict": "PASS_closed_primitive_fixture_scope_only",
       "report_path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_6_SAFE_SURFACE_BUILT_REFEREE_2026-07-18.md",
       "report_commit": "03a59664942aac96c1b5867e6d709c9529af4f50",
-      "report_sha256": "044794651cfcfbe77d83b3ad7fcb74b531470abdb256bb2836c06b144049b50e",
-      "official_referee_event_recorded": false,
-      "reason_event_withheld": "Current policy cannot encode a PASS as nonpromoting."
+            "report_sha256": "044794651cfcfbe77d83b3ad7fcb74b531470abdb256bb2836c06b144049b50e",
+            "official_referee_event_recorded": false,
+            "reason_event_withheld": "Current policy cannot encode a PASS as nonpromoting.",
+            "pure_checker_and_safe_model_executed_in_that_review": true
     },
-    "newer_provisional_audit": {
-      "status": "chat_only_uncommitted_not_lifecycle_authority",
-      "actor": "/root/semantic_built_audit",
-      "date": "2026-07-19",
-      "attacked_source_commit": "a4225d3fe8dca91fb667c4aa23d55524b3d89ed7",
-      "attacked_receipt_commit": "ddd3bc9a8f2fc550f45962adcfc2dcc946bdf2c7",
+    "official_rereview": {
+      "status": "committed_lifecycle_authority",
+      "actor": "fresh-ear-mouth-built-referee",
+      "session": "20260719T174701Z-fresh-ear-mouth-built-referee-a2d5b928",
+      "report_path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_6_SAFE_SURFACE_BUILT_REREFEREE_2026-07-19.md",
+      "report_commit": "fdc9dfc9813e6a58ce19c68f77053bddaba0f5c4",
+      "report_sha256": "39d413c4625fd3e133f5354e0b6613799ba153041b6f36494ab4ae5b02b838a4",
       "verdict": "FATAL",
+      "current_review_event": "20260719T175843Z-LM-SEMANTIC-EAR-MOUTH-referee-f25fb2a2c99c",
+      "transition_event": "20260719T180006Z-LM-SEMANTIC-EAR-MOUTH-transition-b6c8f2c504b3",
+      "transition_commit": "3598bae4cdd135afb97652dc1a8a1f80f27c377a",
+      "semantic_programs_executed_in_july_19_rereview": false,
       "findings": [
-        "untyped mutable content identifiers and malformed-input exception paths",
+        "untyped and non-total malformed-input handling",
         "M154 and M159 collapse to one implementation",
         "required absent transcript tokens are represented as false values",
-        "consumed content hash is not bound to virtual mirror evidence",
-        "first-false gate and token checks are circular"
-      ]
+        "consumed identity is not bound to virtual mirror evidence",
+        "first-false gate and token checks are circular",
+        "the static checker cannot detect those semantic defects"
+      ],
+      "next_action": "Versioned v1.6.1 author amendment, fresh preregistration review, and a wholly new builder and receipt cohort."
     },
-    "official_new_review_pending_at_observation": true,
+    "official_new_review_pending_at_observation": false,
     "historical_host_control_surface": "superseded_quarantined_prohibited",
     "approved_surface": "pure immutable in_memory model only, subject to successful built-rig review",
     "execution_authorized": false,
@@ -151,6 +183,24 @@
       "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
       "stage": "blocked",
       "policy_bypass_authorized": false,
+      "integration_authorized": false
+    },
+    "wire": {
+      "snapshot_status": "chat_only_uncommitted_not_lifecycle_authority",
+      "snapshot_actor": "Codex task 019f7247-436f-7963-933e-db2843ab3c26",
+      "snapshot_date": "2026-07-19",
+      "attacked_head": "512818ebb071d3e70e0293f18e54b3e65008c9bd",
+      "branch_head": "512818ebb071d3e70e0293f18e54b3e65008c9bd",
+      "tree": "0703047b0791c64db30548980df218e6e27a2994",
+      "packet_stage": "proposed",
+      "dirty_paths": 2,
+      "failed_attempt_bytes_preserved": true,
+      "program_only_commits": 238,
+      "wire_only_commits": 29,
+      "required_ops_repair_in_program_ancestry": false,
+      "packet_recorded_next_action": "A fresh assigned preregistration referee must review the exact committed amendment, its receipt 20260718T052303Z-LM-WIRE-CONTENT-ADDRESS-artifact-5afc62ced606, and the preserved historical FATAL. No builder, smoke, calibration, verdict, or scientific seed is authorized unless that review moves the packet to frozen.",
+      "conservative_program_lead_recommendation_pending_orchestrator_lifecycle_decision": "No WIRE action until a WIP slot is lawfully released, reviewed ancestry-preserving OPS custody completes, and updated program authority is merged into WIRE. Then quarantine the failed bytes under a no-authority manifest and create a new versioned present freeze candidate before fresh review.",
+      "science_authorized": false,
       "integration_authorized": false
     },
     "n2": {
@@ -206,7 +256,7 @@
   "comprehension_check": [
     "State that zero of 54 Living Mind rungs are closed.",
     "Name both divergent lineages and state that neither contains the other.",
-    "Limit Fable's current claims to scout/development findings.",
+    "Limit Fable V3 to a narrow developmental collapse observation; deny causal localization, freeze, promotion, and rung credit.",
     "State that historical semantic host-control routes may not be run or approximated.",
     "State that host rejection requires stop, versioning, and fresh review.",
     "State that durable events require ancestry-preserving merges.",
