@@ -159,11 +159,18 @@
       "event_id": "20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e",
       "reason": "Fresh v1.1 software review found a frozen-generation FATAL: current builder handoff H interposes after receipt commit R, so a lawful report-only Q from H cannot have the contract-required sole parent R.",
       "stage": "built_referee_blocked"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-19T02:21:14.376454Z",
+      "event_id": "20260719T022114Z-OPS-DOMAIN-ROLE-SCOPE-transition-7e1ace302e81",
+      "reason": "Versioned v1.2 topology repair authorized by v1.1 FATAL report SHA-256 693f393bd7c417356ad7d4bf18b4a5b8c2979cef9e7c036a98cb515938cea5dd, referee event 20260719T020714Z-OPS-DOMAIN-ROLE-SCOPE-referee-5fb8f000370e, blocked transition 20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e, and failed handoff 20260719T020922Z-OPS-DOMAIN-ROLE-SCOPE-handoff-9fc5d165960f; preserve v1.0/v1.1 bytes and repair only S2-R2-H2-Q2-B2 generation topology.",
+      "stage": "building"
     }
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "Builder must version-repair contract and runner generation topology to include the immutable handoff commit, or issue a fresh receipt cohort whose actual ancestry matches the frozen review chain; no v1.1 execution.",
+  "next_action": "Builder creates wholly new v1.2 contract and runner bytes under the expanded exact path scope; static JSON/AST/canonical/diff plus one sentinel self-check only, then stop for independent preseal audit before any live mode, artifact receipt, strict check, CI, science, or promotion.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
@@ -177,7 +184,7 @@
     "orchestrator": "michael",
     "referee": "fresh-role-scope-referee"
   },
-  "stage": "built_referee_blocked",
+  "stage": "building",
   "success_criteria": [
     "domain_architect is a known policy role and has no lifecycle transition authority",
     "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
