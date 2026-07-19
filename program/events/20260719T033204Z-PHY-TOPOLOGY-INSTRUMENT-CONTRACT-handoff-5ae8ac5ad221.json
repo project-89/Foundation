@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-19T03:32:04.857115Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "9a839762d50ea05a8f75541e1fba430161ecc469",
+  "content_sha256": "5ae8ac5ad2215ab664fd45a1183239d7309598a7c57b8777bb744d954873f3e6",
+  "id": "20260719T033204Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-5ae8ac5ad221",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Under separate authorization, open a fresh v2.6 author/design session on wholly new paths to repair exact typed operand resolution and complete reachable dataflow closure, then seek fresh official nonpromoting review after role capacity lands."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260719T024443Z-codex-phy-topology-author-05d8ced6",
+    "status": "failed",
+    "summary": "V2.5 failed prevalidation fossil is preserved at commit 9a839762d50ea05a8f75541e1fba430161ecc469, tree 7b51c9eaf15ea131b4a3582261cf12c1061f4b1f, with the 455-operation schedule SHA-256 05ad24491a52d5c7fe87ea5190fd3bb350cb5418a7a435febc78f1a4fb7f25ea. Concrete falsifier: replace one chain record input_f32_words with unrelated valid finite words, then recompute record, chain, index, result, and manifest addresses; schema and check_mpfr would accept because records are not resolved against exact ordered fixture, frozen-constant, or predecessor-result operands, and derived matrix/trace operands are misclassified as input-word. No v2.5 validator, regression, hash seal, receipt, artifact row, build, MPFR/reference implementation, science run, transition, promotion, or rung credit occurred. V2.5 is failed and unreceipted; repair requires wholly new v2.6 paths.",
+    "validation": [
+      "Independent fossil audit PASS for the exact eight-path failed generation; control-plane identity, byte hashes, packet invariants, and clean commit were checked. V2.5 design validators, regressions, and hash seal were intentionally not run."
+    ]
+  },
+  "schema_version": 1
+}
