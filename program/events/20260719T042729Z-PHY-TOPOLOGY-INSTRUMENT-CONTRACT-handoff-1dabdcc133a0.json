@@ -1,0 +1,26 @@
+{
+  "actor": "codex-phy-topology-author",
+  "at": "2026-07-19T04:27:29.906006Z",
+  "branch": "codex/phy-nucleogenesis-audit",
+  "commit": "5ab265cfa461e6ef80b7e4e0a7cead93796944e8",
+  "content_sha256": "1dabdcc133a0e641bd044abe248f348ca45b82a7006de43465fdd69046f7ee27",
+  "id": "20260719T042729Z-PHY-TOPOLOGY-INSTRUMENT-CONTRACT-handoff-1dabdcc133a0",
+  "kind": "handoff",
+  "packet": "PHY-TOPOLOGY-INSTRUMENT-CONTRACT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Wait for program-lead control-plane recovery and a separate new versioned design authorization; do not start v2.7 or any review, validator, build, science, transition, receipt, promotion, or rung claim under this closed session."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260719T033938Z-codex-phy-topology-author-99742ec5",
+    "status": "failed",
+    "summary": "V2.6 is a failed quarantined, unreceipted prevalidation cohort fossilized at commit 5ab265cfa461e6ef80b7e4e0a7cead93796944e8, tree 55c3bdca8d8af51ed1c22479931c9e5e553052aa. Exact cohort: regression 522216a0ec153feb383200ef14fc8b5ed878ea13ba326815798630d95f2ee2b1 / 205400 bytes; catalog 57a33f5e3a3e9f030210388f7bd5675fccc6b81f0df94f739e716882c540249d / 21783 bytes; schema 697d8877dd310ab1173dcc8cbb8011259975980ccbec4782dec825fc3308ad70 / 77622 bytes; negative contract 1b891c5a40aa7c39cb4bc1bf13469c98ecacbfc262655df93dc1a352343b7193 / 20741 bytes; orchestrator contract 6d2b8a8e5585de4ccc5cc0ebb12084fbef6bcfe47968db6bd80457eaa75f0950 / 18721 bytes; preregistration b24299617d3c3d42880d04a0fa2d4da15587853f3b05e2be87d7cd9ebf94311f / 27327 bytes. Claim and packet remained byte-identical to the base at SHA-256 dd5723bf98791efad05b1e7bb1227ae0b54bd060a334aeed6f9e2e4ca6385998 and d995fca471e7de39ee24092db24996d576bb573260aa3fada14635c65e9cfec5; no artifact rows were added. Attributable in-flight race scar: authorized patch composition began 2026-07-19T03:47:52.958Z; pause was sent 03:51:58.926Z; pre-patch custody snapshot was captured 03:52:15.363Z; apply_patch mutated only the regression from 03:54:32.114Z through 03:54:32.153Z; queued pause and recovery messages arrived 03:54:32.191Z. The retained 44-hunk provenance diff is in /Users/parzival/.codex/sessions/2026/07/18/rollout-2026-07-18T20-36-43-019f7872-98b7-7fb3-a509-7520f18c46bc.jsonl lines 4469-4470 and was not used for restoration. Fresh independent read-only custody audit returned NONOFFICIAL FATAL: unchanged schema rejects the new typed carrier; check_mpfr does not consume or enforce resolver, authority, output, branch-copy, or reachable-closure fields; internal contradictions include wrong chain_index_value arity, impossible derivation dictionary equality, duplicate authority artifacts under uniqueness checks, and inconsistent schedule-hash recomputation; unresolved v2.6 placeholders conflict with retained failed-v2.5 05ad authority across files. No validator, design regression, imported draft execution, hash seal, receipt, artifact row, Rust, MPFR/reference implementation, Cargo, Lake, Lean, CI, physics or science run, transition, promotion, or rung credit occurred. These bytes were preserved, not adopted as a valid design, and remain failed.",
+    "validation": [
+      "Zero validator, regression, compiler, build, reference, simulation, or science execution; custody was established only by read-only Git, SHA-256, byte-count, text, session, and process inspection."
+    ]
+  },
+  "schema_version": 1
+}
