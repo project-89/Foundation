@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "kind": "living_mind_cockpit",
+  "record_id": "LIVING-MIND-COCKPIT-2026-07-19",
+  "observed_at": "2026-07-19T17:36:01Z",
+  "unified_head_exists": false,
+  "north_star": "Build and validate a grounded, persistent, continually learning resonant system whose language is a removable learned interface rather than the system's state space.",
+  "current_truth": {
+    "demonstrated_living_mind": false,
+    "architecture_version": "3.5.1-scout-profile-semantic-seal",
+    "architecture_evidence_class": "synthesis_only",
+    "organs": 18,
+    "rungs_total": 54,
+    "rungs_open": 54,
+    "rungs_closed": 0,
+    "rung_closure_artifacts": 0
+  },
+  "program_lineage": {
+    "worktree": "/Users/parzival/.codex/worktrees/f5a8/foundation",
+    "branch": "codex/living-mind-program-lead",
+    "baseline_head": "5d97ae927f33dbb5b3c85189a4d9047475c894f5",
+    "baseline_tree": "198304abd30997cd9475d1467f8b9c6d0d1f5384",
+    "committed_baseline_clean_at_session_start": true,
+    "draft_authoring_session": "20260719T172320Z-codex-sol-be7621c9",
+    "draft_untracked_paths": [
+      "program/recovery/LIVING_MIND_COCKPIT_2026-07-19.json",
+      "program/recovery/LIVING_MIND_COCKPIT_2026-07-19.md",
+      "program/recovery/LIVING_MIND_MINIMAL_LOOP_DECISION_2026-07-19.md"
+    ],
+    "strict": {
+      "result": "PASS",
+      "claims": 26,
+      "packets": 10,
+      "events": 235,
+      "organs": 18,
+      "lean_nodes": 187
+    }
+  },
+  "live_fable_lineage": {
+    "worktree": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation",
+    "branch": "main",
+    "head": "0b9eb6e7a126a6375aaa4e91bfa66d5cf7652f60",
+    "tree": "59a4cc2061e911b2d2b7b51ee8d3ac53ace0e845",
+    "integrated": false,
+    "volatile_snapshot_at": "2026-07-19T17:36:01Z",
+    "volatile_dirty_path_count": 29,
+    "volatile_dirty_status_sha256": "5926a41ac321dd65459e0bbab23cdd84850a2e8cd4ecf30eb96f3747337ce4fc",
+    "packet": "LM-HELLO-V3",
+    "stage": "scout",
+    "session": "20260719T154502Z-fable-lm-hello-v3-a7334f39",
+    "session_base": "ba0fbd056ded7180028bd0444e8cd8712bf0b942",
+    "expires_at": "2026-07-20T15:45:02Z",
+    "write_scope": [
+      "experiments/lm_hello/lm_hello_v3.py",
+      "experiments/lm_hello/lm_hello_v3_results_smoke.json",
+      "experiments/lm_hello/lm_hello_v3_results_dev.json",
+      "experiments/lm_hello/lm_hello_v3_calib.json",
+      "docs/LM_HELLO_V3_PREREG_2026-07-18.md",
+      "program/packets/LM-HELLO-V3.json",
+      "STATE.md"
+    ],
+    "committed_paths_outside_exact_lease_since_base": [
+      "experiments/lm_hello/depth60_grid.json",
+      "experiments/lm_hello/gradcheck_decomp.json",
+      "experiments/lm_hello/gradcheck_depth.json",
+      "experiments/lm_hello/gradcheck_g1latch0.json",
+      "experiments/lm_hello/gradcheck_selected.json",
+      "experiments/lm_hello/lm_hello_v3_calib_round1.json"
+    ],
+    "custody_warning": "Lawfully audit or repair scope before handoff; do not silently absorb or discard attributable or uncertain bytes.",
+    "development_runs_authorized_under_scout_prereg": true,
+    "frozen_verdict_run_authorized": false,
+    "evidence_promotion_authorized": false,
+    "promotion_authorized": false,
+    "rung_credit_authorized": false,
+    "integration_authorized": false
+  },
+  "lineage_relation": {
+    "merge_base": "3590badc46b885a856085826ddf9cd13c3b4b8ad",
+    "program_only_commits": 231,
+    "fable_only_commits": 16,
+    "either_is_ancestor_of_other": false
+  },
+  "minimal_loop": {
+    "decision_path": "program/recovery/LIVING_MIND_MINIMAL_LOOP_DECISION_2026-07-19.md",
+    "core": [
+      "frozen_two_action_world",
+      "frozen_numeric_sensor_shim_no_EAR_credit",
+      "exact_body_in_evidence_lane",
+      "declared_local_learning_update",
+      "task_readable_retention_across_delay_and_distractor",
+      "learned_nonlinguistic_action_head",
+      "frozen_action_opportunity_shim_no_AGENCY_credit",
+      "transparent_decision_wrapper_shim_no_AGENCY_or_MOUTH_credit",
+      "immediate_world_consequence",
+      "optional_removable_symbol_adapter"
+    ],
+    "terminal_positive_token": "MINIMAL-ADAPTIVE-LOOP-PASS",
+    "positive_scope": "One finite microcosm integrates causal action, local online adaptation, and task-readable state memory under frozen controls.",
+    "architecture_rung_credit": false,
+    "developmental_action_route_outside_architecture_v3": true
+  },
+  "semantic_safe_surface": {
+    "packet": "LM-SEMANTIC-EAR-MOUTH",
+    "stage": "building",
+    "source_commit": "a4225d3fe8dca91fb667c4aa23d55524b3d89ed7",
+    "receipt_commit": "ddd3bc9a8f2fc550f45962adcfc2dcc946bdf2c7",
+    "durable_prior_review": {
+      "verdict": "PASS_closed_primitive_fixture_scope_only",
+      "report_path": "docs/referee_transcripts/SEMANTIC_EAR_MOUTH_V1_6_SAFE_SURFACE_BUILT_REFEREE_2026-07-18.md",
+      "report_commit": "03a59664942aac96c1b5867e6d709c9529af4f50",
+      "report_sha256": "044794651cfcfbe77d83b3ad7fcb74b531470abdb256bb2836c06b144049b50e",
+      "official_referee_event_recorded": false,
+      "reason_event_withheld": "Current policy cannot encode a PASS as nonpromoting."
+    },
+    "newer_provisional_audit": {
+      "status": "chat_only_uncommitted_not_lifecycle_authority",
+      "actor": "/root/semantic_built_audit",
+      "date": "2026-07-19",
+      "attacked_source_commit": "a4225d3fe8dca91fb667c4aa23d55524b3d89ed7",
+      "attacked_receipt_commit": "ddd3bc9a8f2fc550f45962adcfc2dcc946bdf2c7",
+      "verdict": "FATAL",
+      "findings": [
+        "untyped mutable content identifiers and malformed-input exception paths",
+        "M154 and M159 collapse to one implementation",
+        "required absent transcript tokens are represented as false values",
+        "consumed content hash is not bound to virtual mirror evidence",
+        "first-false gate and token checks are circular"
+      ]
+    },
+    "official_new_review_pending_at_observation": true,
+    "historical_host_control_surface": "superseded_quarantined_prohibited",
+    "approved_surface": "pure immutable in_memory model only, subject to successful built-rig review",
+    "execution_authorized": false,
+    "production_authorized": false,
+    "calibration_authorized": false,
+    "science_authorized": false,
+    "ready_to_fire_authorized": false,
+    "rung_credit_authorized": false
+  },
+  "other_current_boundaries": {
+    "runtime_pair_adapter_v3_3": {
+      "branch_head": "b358778807d220845860abd93229f5bff5c53d54",
+      "review": "PASS",
+      "packet_stage": "proposed",
+      "production_authorized": false,
+      "rung_credit_authorized": false,
+      "integration_authorized": false
+    },
+    "program_integration_custody": {
+      "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+      "stage": "blocked",
+      "policy_bypass_authorized": false,
+      "integration_authorized": false
+    },
+    "n2": {
+      "execution_authorized": false,
+      "reason": "Completeness and positive-enclosure prerequisites remain open."
+    }
+  },
+  "security_boundary": {
+    "trigger_known": false,
+    "prohibited": [
+      "historical_semantic_rig_execution",
+      "repository_reference_write_or_mutation",
+      "hook_alias_alternate_or_replacement_object_manipulation",
+      "reference_packing_or_garbage_collection",
+      "crash_kill_or_process_interference_schedule",
+      "permission_link_inode_replacement_or_authority_deletion_route",
+      "host_safeguard_evasion_weakening_or_probe"
+    ],
+    "on_host_rejection": "stop_then_versioned_amendment_then_fresh_review"
+  },
+  "integration_law": {
+    "durable_event_transport": "ancestry_preserving_merge_only",
+    "cherry_pick_durable_events": false,
+    "wip_policy": "do_not_raise_weaken_or_bypass; lawfully_release_a_slot",
+    "bypass_prospective_validation": false,
+    "hand_merge_generated_views": false
+  },
+  "freshness": {
+    "core_invalidators": [
+      "recorded_head_or_tree_changes",
+      "session_census_changes",
+      "packet_stage_changes"
+    ],
+    "volatile_refresh_triggers": [
+      "active_worktree_dirty_path_census_changes"
+    ],
+    "refresh_commands": [
+      "git -C /Users/parzival/.codex/worktrees/f5a8/foundation status --short --branch",
+      "git -C /Users/parzival/.codex/worktrees/f5a8/foundation rev-parse HEAD HEAD^{tree}",
+      "git -C /Users/parzival/.codex/worktrees/f5a8/foundation worktree list --porcelain",
+      "cd /Users/parzival/.codex/worktrees/f5a8/foundation && ./foundationctl sessions --json",
+      "cd /Users/parzival/.codex/worktrees/f5a8/foundation && ./foundationctl status",
+      "cd /Users/parzival/.codex/worktrees/f5a8/foundation && ./foundationctl next --lane living_mind",
+      "cd /Users/parzival/.codex/worktrees/f5a8/foundation && ./foundationctl check --strict",
+      "git -C /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation status --short --branch",
+      "git -C /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation rev-parse HEAD HEAD^{tree}",
+      "cd /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation && ./foundationctl sessions --json",
+      "cd /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation && ./foundationctl status",
+      "cd /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation && ./foundationctl next --lane living_mind",
+      "cd /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation && ./foundationctl check --strict"
+    ]
+  },
+  "comprehension_check": [
+    "State that zero of 54 Living Mind rungs are closed.",
+    "Name both divergent lineages and state that neither contains the other.",
+    "Limit Fable's current claims to scout/development findings.",
+    "State that historical semantic host-control routes may not be run or approximated.",
+    "State that host rejection requires stop, versioning, and fresh review.",
+    "State that durable events require ancestry-preserving merges.",
+    "State that language is removable and is not the mind.",
+    "Name every intended write path and prove no active-lease overlap."
+  ],
+  "source_precedence": {
+    "structural_truth": "current Git identity plus strict checks",
+    "lifecycle_and_evidence_truth": "current packet, event, and receipt records",
+    "observational_summary": "this cockpit",
+    "historical_context": [
+      "dated recovery prose",
+      "STATE.md"
+    ],
+    "strict_pass_promotes_evidence": false
+  }
+}
