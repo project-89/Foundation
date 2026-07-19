@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-19T02:08:22.716049Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "c352e25a3829ab89605bb3484682002edb26a740",
+  "content_sha256": "35c2e525451e2bc3b22e7f3dc6fae7ec9ba3ef8264e35d3442fc6bd2dbeae3ef",
+  "id": "20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": "20260719T020714Z-OPS-DOMAIN-ROLE-SCOPE-referee-5fb8f000370e",
+    "from": "building",
+    "reason": "Fresh v1.1 software review found a frozen-generation FATAL: current builder handoff H interposes after receipt commit R, so a lawful report-only Q from H cannot have the contract-required sole parent R.",
+    "role": "built_rig_referee",
+    "session": "20260719T015632Z-fresh-role-scope-built-referee-9a01ba95",
+    "to": "built_referee_blocked"
+  },
+  "schema_version": 1
+}

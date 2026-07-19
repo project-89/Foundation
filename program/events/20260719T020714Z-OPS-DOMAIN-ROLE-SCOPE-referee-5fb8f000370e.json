@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-19T02:07:14.606805Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "c352e25a3829ab89605bb3484682002edb26a740",
+  "content_sha256": "5fb8f000370ee9cb8fe6e1171dd1c570f350d35209642cef75f13f5a5a7a6bcb",
+  "id": "20260719T020714Z-OPS-DOMAIN-ROLE-SCOPE-referee-5fb8f000370e",
+  "kind": "referee",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260719T014703Z-OPS-DOMAIN-ROLE-SCOPE-artifact-d672ae47cf2b",
+      "20260719T014746Z-OPS-DOMAIN-ROLE-SCOPE-artifact-f522561a96c4"
+    ],
+    "independence": "Fresh built-rig/software referee lease distinct from the builder, executor, and adjudicator; independent static source/AST/JSON/Git-lineage challenge only, with no runner mode, self-check, target test, strict check, CI, science, or execution.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_1_2026-07-18.md",
+    "review_kind": "software",
+    "reviewed_commit": "c352e25a3829ab89605bb3484682002edb26a740",
+    "role": "built_rig_referee",
+    "session": "20260719T015632Z-fresh-role-scope-built-referee-9a01ba95",
+    "sha256": "693f393bd7c417356ad7d4bf18b4a5b8c2979cef9e7c036a98cb515938cea5dd",
+    "summary": "FATAL: current H interposes a builder handoff commit after receipt introduction R, so any lawful report-only Q from current HEAD parents H while the frozen contract and runner require Q's sole parent to be exactly R; the otherwise-green v1.1 generation cannot validate.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}

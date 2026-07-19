@@ -152,11 +152,18 @@
       "event_id": "20260718T221755Z-OPS-DOMAIN-ROLE-SCOPE-transition-33800d9aa8c4",
       "reason": "Versioned v1.1 execution-contract repair addressing all four v1.0 built-referee FATALs without modifying v1.0 evidence, implementation, policy, schema, tests, claims, or science.",
       "stage": "building"
+    },
+    {
+      "actor": "fresh-role-scope-built-referee",
+      "at": "2026-07-19T02:08:22.716049Z",
+      "event_id": "20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e",
+      "reason": "Fresh v1.1 software review found a frozen-generation FATAL: current builder handoff H interposes after receipt commit R, so a lawful report-only Q from H cannot have the contract-required sole parent R.",
+      "stage": "built_referee_blocked"
     }
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "A fresh codex-role-scope-builder session may author only the v1.1 execution-contract amendment and stdlib runner, run syntax/JSON/self-check-only static controls, receipt both as one same-commit built-candidate cohort, and stop for fresh built review without preflight or execution.",
+  "next_action": "Builder must version-repair contract and runner generation topology to include the immutable handoff commit, or issue a fresh receipt cohort whose actual ancestry matches the frozen review chain; no v1.1 execution.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
@@ -170,7 +177,7 @@
     "orchestrator": "michael",
     "referee": "fresh-role-scope-referee"
   },
-  "stage": "building",
+  "stage": "built_referee_blocked",
   "success_criteria": [
     "domain_architect is a known policy role and has no lifecycle transition authority",
     "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
