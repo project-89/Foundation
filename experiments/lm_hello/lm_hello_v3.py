@@ -343,6 +343,8 @@ class SubstrateV3:
 # ================================================================================================
 QHAT_SCALE = 0.5
 DISP_SCALE = 10.0
+KSTEP_CAP = 0.005      # trust region: max per-epoch ||dK||_F as a fraction of ||K_random||_F (run-4 small-step regime; run-3 used 0.02 — disclosed)
+NUDGE_FMAX = 10.0      # safety clip on the per-site nudge force (inert at sane configs; counted)
 
 
 def ring_winding(th, ring):
@@ -566,6 +568,7 @@ def make_nudge_flux(sub, W, b, F_free, t, T, y_use, beta):
             s, c = np.sin(thR), np.cos(thR)
             f = -s[:, :, None] * wc[None, :, :] + c[:, :, None] * ws[None, :, :]
             force[:, sub.R] += np.einsum("bra,ba->br", f, coef)
+        np.clip(force, -NUDGE_FMAX, NUDGE_FMAX, out=force)   # safety clip (counted as inert insurance)
         return force
     return nudge
 
@@ -605,6 +608,12 @@ def k_contrast_batch(sub, K_learn, ear, W, b, F_free, eqs, y_use, beta, n_iter, 
 # STUDENT TRAINING (arms a/b/c/f) + SCORING with collapse diagnostics (R3)
 # ================================================================================================
 def train_student(sub, ear, task, X, y_target, cfg, seed, arm="full", pulse_cfg=None):
+    """D-V3-11 (disclosed, identical across arms): the decoder trains on STANDARDIZED features
+    F' = (F - mu)/sd with (mu, sd) FROZEN from the arm's own epoch-0 TRAIN features — an affine
+    reparametrization (the certified closed form is basis-independent), matching the probes'
+    standardization; plus `mouth_inner` delta steps per epoch on the epoch's fixed features (free —
+    no extra settles; still the exact closed form each step).  The K-nudge receives the RAW-space
+    equivalent weights Wr = W/sd, br = b - (mu/sd)@W, so u(theta) is IDENTICAL in both bases."""
     beta, n_iter = cfg["beta"], cfg["settle_iter"]
     A = task.M
     D = feat_offsets(sub, task.seq_len)[1]
@@ -612,10 +621,13 @@ def train_student(sub, ear, task, X, y_target, cfg, seed, arm="full", pulse_cfg=
     K = sub.K_random.copy()
     theta_init = wrap(rng.uniform(-np.pi, np.pi, sub.N))
     W, b = init_mouth_flat(D, A, seed)
-    train_k = arm in ("full", "shuffle", "elig")
+    train_k = arm in ("full", "shuffle", "elig", "randk")
     y_nudge = y_target.copy()
     if arm == "shuffle":
         y_nudge = y_target[rng.permutation(len(y_target))]
+    rng_drift = np.random.default_rng(seed + 9911)   # randk diagnostic arm's drift stream
+    mu = sd = None
+    inner = cfg.get("mouth_inner", 15)
     for epoch in range(cfg["epochs"]):
         want_trace = (arm == "elig")
         out = free_pass(sub, K, ear, X, theta_init, n_iter, pulse_cfg, want_trace=want_trace)
@@ -623,23 +635,50 @@ def train_student(sub, ear, task, X, y_target, cfg, seed, arm="full", pulse_cfg=
             F, eqs, e_hat = out
         else:
             (F, eqs), e_hat = out, None
+        if mu is None:
+            mu, sd = F.mean(0), F.std(0)             # frozen at epoch 0 (constants thereafter)
+            sd = np.where(sd < 1e-3, 1.0, sd)        # DEAD-FEATURE floor: a near-constant feature
+            # (e.g. sfrac==1 always) gets sd=1 -> F' ~ 0 and BOUNDED raw-space weights, instead of a
+            # 1/sd ~ 1e6 nudge-weight explosion (run-2 instrument failure, disclosed)
+        Fs = (F - mu) / sd
         # decoder delta rule on TRUE teacher targets in EVERY arm (arm-semantics note, docstring)
-        gW, gb = ep_grad_closed_flat(F, W, b, y_target, beta)
         gs = cfg["lr_mouth"] / beta
-        W -= gs * gW; b -= gs * gb
+        for _ in range(inner):
+            gW, gb = ep_grad_closed_flat(Fs, W, b, y_target, beta)
+            W -= gs * gW; b -= gs * gb
         if train_k:
-            est, est_g = k_contrast_batch(sub, K, ear, W, b, F, eqs, y_nudge, beta, n_iter,
-                                          e_hat=e_hat)
-            upd = est_g if arm == "elig" else est
-            K = K - cfg["lr_k"] * upd
+            if arm == "randk":
+                # DIAGNOSTIC control (post-run-3, disclosed, not pre-registered): random symmetric
+                # masked drift, norm-matched to the trust-region cap -- separates "EP-directed updates
+                # specifically collapse" from "any K drift collapses the reservoir readout".
+                R = rng_drift.normal(0, 1, K.shape)
+                upd = 0.5 * (R + R.T) * sub.mask
+                np.fill_diagonal(upd, 0.0)
+                upd = upd * (np.linalg.norm(sub.K_random) / np.linalg.norm(upd))
+            else:
+                Wr = W / sd[:, None]
+                br = b - (mu / sd) @ W
+                est, est_g = k_contrast_batch(sub, K, ear, Wr, br, F, eqs, y_nudge, beta, n_iter,
+                                              e_hat=e_hat)
+                upd = est_g if arm == "elig" else est
+            step_K = cfg["lr_k"] * upd
+            # TRUST REGION (run-2 instrument failure, disclosed): cap the per-epoch K step at
+            # KSTEP_CAP * ||K_random||_F so the update cannot wreck the substrate in one epoch.
+            # Direction unchanged; identical across arms.
+            cap = KSTEP_CAP * np.linalg.norm(sub.K_random)
+            nrm = np.linalg.norm(step_K)
+            if nrm > cap:
+                step_K = step_K * (cap / nrm)
+            K = K - step_K
             K = 0.5 * (K + K.T) * sub.mask
             np.fill_diagonal(K, 0.0)
-    return K, (W, b), theta_init
+    return K, (W, b, mu, sd), theta_init
 
 
 def score_student(sub, K, ear, task, X, y_true, mouth, theta_init, cfg, pulse_cfg=None):
-    W, b = mouth
+    W, b, mu, sd = mouth
     F, _ = free_pass(sub, K, ear, X, theta_init, cfg["settle_iter"], pulse_cfg)
+    F = (F - mu) / sd
     preds = np.argmax(mouth_u_flat(F, W, b), axis=1)
     A = task.M
     hist = np.bincount(preds, minlength=A) / len(X)

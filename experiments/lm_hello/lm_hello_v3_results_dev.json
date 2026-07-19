@@ -1,0 +1,210 @@
+{
+  "mode": "dev",
+  "tier": "DEVELOPMENT",
+  "calibration": {
+    "teacher_acc": 0.9994999766349792,
+    "majority": 0.38,
+    "pooled": 0.36333333333333334,
+    "floor": 0.38,
+    "reservoir_flux": 0.9933333333333333
+  },
+  "config": {
+    "C": 3,
+    "n_filler": 4,
+    "seq_len": 8,
+    "gap": 1,
+    "N_E": 10,
+    "N_R": 10,
+    "N_H": 12,
+    "latch": false,
+    "beta": 0.02,
+    "settle_iter": 60,
+    "lr_mouth": 0.01,
+    "lr_k": 0.15,
+    "epochs": 40,
+    "n_train": 240,
+    "n_heldout": 300,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "teacher_epochs": 50,
+    "teacher_dmodel": 32,
+    "teacher_ntrain": 3500,
+    "kappa_w": 0.0,
+    "n_pulse": 12,
+    "bptt_epochs": 120,
+    "bptt_n": 160,
+    "bptt_n_eval": 300,
+    "bptt_lr": 0.005,
+    "bptt_lr_head": 0.05
+  },
+  "arms": {
+    "full": {
+      "mean": 0.3499999999999999,
+      "std": 5.551115123125783e-17,
+      "n": 3,
+      "vals": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 1.0573725871969495,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.35,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.8400467684908135,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.35,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.8547510043721549,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.35,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 1.4773199887278796,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "frozen_k": {
+      "mean": 0.6455555555555555,
+      "std": 0.04693047129320636,
+      "n": 3,
+      "vals": [
+        0.6566666666666666,
+        0.5833333333333334,
+        0.6966666666666667
+      ],
+      "pred_max_mean": 0.42333333333333334,
+      "feat_std_mean": 0.9210736385888524,
+      "n_distinct_pred_mean": 3.0,
+      "collapsed": false,
+      "per_seed_diag": [
+        {
+          "acc": 0.6566666666666666,
+          "pred_max": 0.38333333333333336,
+          "n_distinct": 3,
+          "feat_std": 0.8686421547187588,
+          "pred_hist": [
+            0.38333333333333336,
+            0.26666666666666666,
+            0.35
+          ]
+        },
+        {
+          "acc": 0.5833333333333334,
+          "pred_max": 0.43,
+          "n_distinct": 3,
+          "feat_std": 1.00242007838971,
+          "pred_hist": [
+            0.33666666666666667,
+            0.43,
+            0.23333333333333334
+          ]
+        },
+        {
+          "acc": 0.6966666666666667,
+          "pred_max": 0.45666666666666667,
+          "n_distinct": 3,
+          "feat_std": 0.8921586826580887,
+          "pred_hist": [
+            0.20333333333333334,
+            0.34,
+            0.45666666666666667
+          ]
+        }
+      ]
+    },
+    "shuffle": {
+      "mean": 0.3499999999999999,
+      "std": 5.551115123125783e-17,
+      "n": 3,
+      "vals": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 1.2419799977649204,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.35,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.648541350770959,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.35,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.8468594915766937,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.35,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 2.2305391509471084,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "bptt_ceil": {
+      "mean": 0.7116666666666667,
+      "vals": [
+        0.9933333333333333,
+        0.43
+      ]
+    }
+  },
+  "bars": {
+    "chance": 0.3333333333333333,
+    "majority": 0.38,
+    "floor": 0.38,
+    "margin": 0.09386094258641273,
+    "margin_feas": 0.15
+  },
+  "quantum": 0.04693047129320636,
+  "static_token": "V3-COLLAPSE",
+  "elig_token": "ELIG-NOT-TRIGGERED",
+  "note": "DEVELOPMENT tier: a FROZEN verdict requires separately-assigned fresh referees; this readout authorizes no stage transition."
+}

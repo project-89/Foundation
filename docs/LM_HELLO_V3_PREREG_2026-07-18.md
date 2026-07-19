@@ -411,7 +411,64 @@ reservoir oracle probe localize failures (readout vs substrate vs rule). 8 pre-r
 §7, falsifying branches included. Rules 9/10: every citation in this file was read this session;
 verdict-scope sentences name their gate.
 
-## 13. DEVELOPMENT-tier readout
+## 13. DEVELOPMENT-tier readout (2026-07-19; 3 seeds; NOT a frozen verdict; ALL runs disclosed)
 
-*(To be appended by the authoring agent AFTER `--dev` completes, in a separate commit. At this commit no
-arm has been scored and no calibration statistic exists. Honest either way.)*
+**Instrument-iteration trail (dev runs 1–4, every artifact on disk):** run 1 — all arms collapse at
+0.298 because the delta-rule readout trained on RAW features (signal std ~0.02 on ~0.9 offsets) while
+every probe standardizes; fix D-V3-11 (frozen epoch-0 train-set standardization + inner mouth steps,
+identical across arms; affine reparametrization — the certified algebra is basis-independent; the
+K-nudge receives the exactly-equivalent raw-space weights). Run 2 — frozen_k healthy (0.657/0.580) but
+the K-arms EXPLODE (feat_std up to 7078): the sd floor was 1e-6, so a near-constant feature (settle_frac
+≡ 1) produced ~1e6 raw-space nudge weights; plus no trust region on the K step. Fixes: dead-feature sd
+floor; per-epoch trust region `‖ΔK‖_F ≤ 0.02·‖K_random‖_F`; nudge-force safety clip. Run 3 (cap 0.02)
+and run 4 (cap 0.005) — STABLE and IDENTICAL in pattern. Artifacts: `dev_v3_run{1,2,3}*.log/json`,
+`v3_ckpt_run{1,2,3}/`, `randk_control.json`.
+
+**The run-4 table** (`lm_hello_v3_results_dev.json`; anchors §8: majority 0.380, pooled 0.363, floor
+0.380, reservoir ORACLE 0.993; quantum 0.047, MARGIN 0.094):
+
+| arm | mean (3 seeds) | vals | pred_max | collapsed? |
+|---|---|---|---|---|
+| **full** (a) | **0.350** | `[0.350, 0.350, 0.350]` | 1.00 | **YES** |
+| frozen_k (b) | **0.646** | `[0.657, 0.583, 0.697]` | 0.38–0.46 | no |
+| shuffle (c) | 0.350 | `[0.350, 0.350, 0.350]` | 1.00 | YES |
+| bptt_ceil (d) | 0.712 | `[0.993, 0.430]` | — | — (gate: 0.712 ≥ 0.530 ✓ FEASIBLE) |
+| majority (e) | 0.380 | — | — | — |
+| **randk** (post-hoc localization control, NOT pre-registered) | **0.400** | `[0.350, 0.500, 0.350]` | 0.75–1.00 | YES (2/3 seeds) |
+
+**STATIC TOKEN: `V3-COLLAPSE`. ELIG: `ELIG-NOT-TRIGGERED`.** Identical at cap 0.02 and cap 0.005.
+
+**What the measurements actually say (the mechanism, named):**
+
+1. **The vehicle is REPAIRED — the first LM-HELLO vehicle to pass every calibration gate.** Reading
+   the flux breaks v2's wall: BPTT reaches 0.993 (seed 0) where v2's terminal readout capped at 0.382;
+   the frozen-K arm reads 0.646 under the EP-legal delta rule (non-collapse, +0.27 over the floor);
+   teacher 0.999; floors honest; mouth-EP exact; K-gradcheck 0.649 at config. The receivability
+   counterexample transplanted successfully: **flux reading is the repair for the terminal-readout
+   starvation that killed v1/v2.**
+2. **But the same flux readout SATURATES and FRAGILIZES.** The reservoir oracle (0.993) ties BPTT —
+   a frozen random substrate already solves the task from its flux (echo-state sufficiency; no room).
+   And the randk control shows the reservoir's competence is **knife-edge fragile to ANY K motion**:
+   norm-matched RANDOM drift collapses the readout exactly like the EP-directed and shuffled updates
+   do (0.350–0.500 vs frozen 0.646), at both trust-region sizes. Even exact-gradient BPTT is
+   seed-brittle here (0.993 vs 0.430).
+3. **Therefore the V3-COLLAPSE token is localized by its own control: it is NOT evidence about EP's
+   direction quality.** Every training walk of this magnitude — certified-EP, pairing-broken, or pure
+   noise — exits the narrow K-neighborhood the flux competence lives in. The coupling-learning
+   existence question is ILL-POSED on this vehicle: nothing for slow K-learning to add (reservoir
+   sufficient), everything for it to break (drift fragility).
+4. **The three-run arc now pins the tutelage wall precisely.** v2: terminal readouts STARVE (no
+   feasibility, even for BPTT). v3: flux readouts SATURATE + FRAGILIZE (no room, no robustness). The
+   existence proof needs a regime that is simultaneously (i) BPTT-feasible, (ii)
+   reservoir-INSUFFICIENT, and (iii) robust to K-motion of learning magnitude — and that regime was
+   not found anywhere in this disclosed budget (24 calibration cells + 4 instrument iterations). That
+   is the decisive, mechanism-named reportable finding the mandate asked for if it came out this way.
+5. **For the tutelage program:** the next stake is NOT a better credit rule (eligibility remains
+   doubly untriggered) but a vehicle in the intermediate regime — e.g. task families where the flux
+   of a random substrate is provably insufficient (higher-order compositions; C=4 was BPTT-infeasible
+   here — the feasible/insufficient bands may not overlap for this substrate family at this size) or
+   substrates whose flux read is invariant under K-drift (normalized/gauge-fixed readouts). A frozen
+   ≥5-seed run of THIS config would only re-measure the fragility; it needs fresh referees to decide
+   whether that is worth freezing as the negative token.
+
+No frozen token; a frozen verdict requires separately-assigned fresh referees who can return FATAL.

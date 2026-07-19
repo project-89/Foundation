@@ -86,81 +86,81 @@
   },
   "arm_means_smoke": {
     "full": {
-      "mean": 0.23333333333333334,
+      "mean": 0.45,
       "std": 0.0,
       "n": 1,
       "vals": [
-        0.23333333333333334
+        0.45
       ],
       "pred_max_mean": 1.0,
-      "feat_std_mean": 0.009942562654673158,
+      "feat_std_mean": 0.6596056093898437,
       "n_distinct_pred_mean": 1.0,
       "collapsed": true,
       "per_seed_diag": [
         {
-          "acc": 0.23333333333333334,
+          "acc": 0.45,
           "pred_max": 1.0,
           "n_distinct": 1,
-          "feat_std": 0.009942562654673158,
+          "feat_std": 0.6596056093898437,
           "pred_hist": [
+            1.0,
             0.0,
-            0.0,
-            1.0
+            0.0
           ]
         }
       ]
     },
     "frozen_k": {
-      "mean": 0.23333333333333334,
+      "mean": 0.2,
       "std": 0.0,
       "n": 1,
       "vals": [
-        0.23333333333333334
+        0.2
       ],
-      "pred_max_mean": 1.0,
-      "feat_std_mean": 0.009942688280041252,
-      "n_distinct_pred_mean": 1.0,
-      "collapsed": true,
+      "pred_max_mean": 0.45,
+      "feat_std_mean": 0.6595820687170243,
+      "n_distinct_pred_mean": 3.0,
+      "collapsed": false,
       "per_seed_diag": [
         {
-          "acc": 0.23333333333333334,
-          "pred_max": 1.0,
-          "n_distinct": 1,
-          "feat_std": 0.009942688280041252,
+          "acc": 0.2,
+          "pred_max": 0.45,
+          "n_distinct": 3,
+          "feat_std": 0.6595820687170243,
           "pred_hist": [
-            0.0,
-            0.0,
-            1.0
+            0.36666666666666664,
+            0.45,
+            0.18333333333333332
           ]
         }
       ]
     },
     "shuffle": {
-      "mean": 0.23333333333333334,
+      "mean": 0.45,
       "std": 0.0,
       "n": 1,
       "vals": [
-        0.23333333333333334
+        0.45
       ],
       "pred_max_mean": 1.0,
-      "feat_std_mean": 0.00994258977117172,
+      "feat_std_mean": 0.6303332022862143,
       "n_distinct_pred_mean": 1.0,
       "collapsed": true,
       "per_seed_diag": [
         {
-          "acc": 0.23333333333333334,
+          "acc": 0.45,
           "pred_max": 1.0,
           "n_distinct": 1,
-          "feat_std": 0.00994258977117172,
+          "feat_std": 0.6303332022862143,
           "pred_hist": [
+            1.0,
             0.0,
-            0.0,
-            1.0
+            0.0
           ]
         }
       ]
     }
   },
   "teacher_acc": 0.5009999871253967,
-  "elapsed_s": 5.4919140338897705
+  "elapsed_s": 5.501016855239868
 }

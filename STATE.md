@@ -273,11 +273,22 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   CycleWinding.lean branch set {-1,0,1,2}, coupled to the driven region; write-mechanism question
   resolved by a pre-registered latch probe, STEER-style transient pulses if natural writing is dead).
   LEARNING = the certified per-window two-settle EP contrast (ep_window idiom), static rung first;
-  eligibility held CONDITIONAL per the v2 structure. All v1-referee repairs (R1-R7) inherited. BPTT
-  feasibility calibrated BEFORE any EP arm (the v2 lesson); if NO config is feasible that is the
-  decisive reportable finding. Prereg `docs/LM_HELLO_V3_PREREG_2026-07-18.md` committed BEFORE
-  statistics; rig `experiments/lm_hello/lm_hello_v3.py`. Status: prereg+packet committed; rig/smoke/
-  calibration/dev pending. No frozen token; needs a fresh separately-assigned FATAL-capable referee.
+  eligibility held CONDITIONAL per the v2 structure. All v1-referee repairs (R1-R7) inherited. Prereg
+  `docs/LM_HELLO_V3_PREREG_2026-07-18.md` committed BEFORE statistics; rig
+  `experiments/lm_hello/lm_hello_v3.py`. DEVELOPMENT readout (3 seeds, all instrument iterations
+  disclosed, prereg SS8/SS13): **(1) the vehicle is REPAIRED** — reading the flux breaks v2's wall
+  (BPTT 0.993 vs v2's 0.382; frozen-K arm 0.646 non-collapse over floor 0.380; every calibration gate
+  passed, K-gradcheck 0.649 at config after closing truncation T2 + deepening to settle 60); the ring
+  latches are UNWRITABLE at window scale (0 flips at kappa<=6 — third member of the STEER
+  band-cue-negative family) and were dropped by their own gates. **(2) STATIC TOKEN = V3-COLLAPSE,
+  localized by its own control:** every K-training walk — certified-EP, shuffled, AND norm-matched
+  RANDOM drift — collapses the readout identically (0.35-0.50 vs frozen 0.646, at trust caps 0.02 and
+  0.005), so the collapse is NOT EP-specific: the flux competence of the random reservoir is
+  knife-edge FRAGILE to any K motion, and the reservoir ORACLE (0.993) already ties BPTT — no room.
+  **The tutelage wall is now pinned: terminal readouts STARVE (v2); flux readouts SATURATE +
+  FRAGILIZE (v3).** The existence proof needs feasible AND reservoir-insufficient AND drift-robust —
+  not found in the disclosed budget (24 calibration cells, 4 instrument iterations). ELIG doubly
+  untriggered. No frozen token; needs a fresh separately-assigned FATAL-capable referee.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;
