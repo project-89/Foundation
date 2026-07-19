@@ -263,6 +263,21 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   + no memory), not temporal credit. Next stake: a substrate whose terminal readout is non-collapsing and
   order/memory-bearing on a balanced task, BEFORE any eligibility experiment. No frozen token; needs a fresh
   separately-assigned referee (FATAL-capable) + >=5 seeds before any freeze.
+- `LM-HELLO-V3` (`scout`, pre-referee; cap-saturated scout entry per the V2 precedent — flagged for the
+  orchestrator): the third run of the teacher->lattice loop, designed from the three vehicle deaths (v1
+  degenerate; v2 VOID-INFEASIBLE: terminal-state readout has no usable sequence memory; rolling_ep
+  EAR/MOUTH VOID) + the receivability counterexample (STATIC_VS_LATTICE 3/3 LATTICE-NECESSARY,
+  LOHE_DRIVEN_R2 CONFIRMED: reading the response TRAJECTORY extracts what every endpoint read misses).
+  v3 = READ THE FLUX (per-token-window trajectory features, lohe_driven_r2 family, consumed by an
+  EP-exact affine decoder) + GIVE THE SUBSTRATE MEMORY (two anchored frustrated winding rings,
+  CycleWinding.lean branch set {-1,0,1,2}, coupled to the driven region; write-mechanism question
+  resolved by a pre-registered latch probe, STEER-style transient pulses if natural writing is dead).
+  LEARNING = the certified per-window two-settle EP contrast (ep_window idiom), static rung first;
+  eligibility held CONDITIONAL per the v2 structure. All v1-referee repairs (R1-R7) inherited. BPTT
+  feasibility calibrated BEFORE any EP arm (the v2 lesson); if NO config is feasible that is the
+  decisive reportable finding. Prereg `docs/LM_HELLO_V3_PREREG_2026-07-18.md` committed BEFORE
+  statistics; rig `experiments/lm_hello/lm_hello_v3.py`. Status: prereg+packet committed; rig/smoke/
+  calibration/dev pending. No frozen token; needs a fresh separately-assigned FATAL-capable referee.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;
