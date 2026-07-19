@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-19T05:33:51.400768Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "ddf3a43c3771089db9632410a24ab7e4d5c5b90b",
+  "content_sha256": "0ca5e50404d7f6e2daf311aa1c3d245b0e5b3da7932c3660c7971bfe6d4f86ac",
+  "id": "20260719T053351Z-OPS-DOMAIN-ROLE-SCOPE-handoff-0ca5e50404d7",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Builder must issue a new versioned v1.2.2 contract-and-runner repair. Do not run v1.2.1. Custody v1.3 remains blocked until OPS-DOMAIN-ROLE-SCOPE reaches a genuinely non-active terminal."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260719T052113Z-fresh-role-scope-built-referee-e1d408db",
+    "status": "failed",
+    "summary": "Official v1.2.1 software review is FATAL. Report-only Q2 is 5aceeecc845c37153ff2b32e144c2e94240e1bfb; atomic blocked B2 is ddf3a43c3771089db9632410a24ab7e4d5c5b90b. Report docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_2_1_2026-07-19.md has SHA-256 aa5dc0f9d8c9e265a12cb86b241a94529ea7166ab22143923bf10597b9a9bffb. Referee event 20260719T052805Z-OPS-DOMAIN-ROLE-SCOPE-referee-1a730e6e7ba9 binds the FATAL verdict; transition 20260719T052903Z-OPS-DOMAIN-ROLE-SCOPE-transition-2fc11fe8c1c9 moves building to built_referee_blocked. Three defects are bound: recovery maps incident collision invalidity to REFUSAL; PASS status rotations are validated as an unordered set; timestamp syntax is compared lexically rather than as real instants. Zero artifact statuses rotated. built_referee_blocked is active and does not release WIP.",
+    "validation": [
+      "Static-only audit verified S2-R2-H2-Q2-B2 ancestry, exact trees and changed paths, source and report byte hashes, receipt order and content digests, handoff introduction, frozen target bytes, canonical contract JSON, and runner AST/control-flow mirrors.",
+      "Sentinel stdout and stderr were inspected from the supplied capture only; the sentinel was not invoked.",
+      "No v1.2.1 runner, target, tests, strict-check command, CI, Lake build, or science execution was run."
+    ]
+  },
+  "schema_version": 1
+}
