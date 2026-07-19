@@ -247,7 +247,51 @@ having. A FROZEN verdict awaits separately-assigned fresh referees who can retur
 - **D-COND** the eligibility arm is always run but interpreted only under `STATIC-PAIRING-INDEPENDENT`.
 - **D5** CLR / dynamical-K medium selection out of scope (fixed learned `K`).
 
-## 12. DEVELOPMENT-tier readout (filled by the committed `--dev` run; NOT a frozen verdict)
+## 12. DEVELOPMENT-tier readout (2026-07-18, committed `--dev`; 3 seeds; NOT a frozen verdict)
 
-*Finalized with the frozen calibration anchors and the ≥3-seed dev arm table when the committed run lands;
-honest either way. No frozen token; a frozen verdict needs ≥5 seeds and separately-assigned fresh referees.*
+`chance=0.333`; calibration `teacher 1.000`, `majority 0.353`, `pooled 0.387`, `floor 0.387`, `reservoir
+0.357`, `K-gradcheck cos@config 0.780`; **BPTT ceiling `0.382`** (2 seeds `[0.392, 0.372]`).
+
+| arm | mean (3 seeds) | vals | collapsed? | pred_max | n_distinct | feat_std |
+|---|---|---|---|---|---|---|
+| **term** (a0, static — DECISIVE) | **0.326** | `[0.330, 0.330, 0.317]` | **YES** | 1.000 | 1.00 | 0.021 |
+| elig (a, conditional) | 0.326 | `[0.330, 0.330, 0.317]` | YES | 1.000 | 1.00 | 0.022 |
+| frozen_k (b) | 0.326 | `[0.330, 0.330, 0.317]` | YES | 1.000 | 1.00 | 0.022 |
+| shuffle (c) | 0.326 | `[0.330, 0.330, 0.317]` | YES | 1.000 | 1.00 | 0.022 |
+
+**STATIC TOKEN: `VOID-INFEASIBLE`. ELIG TOKEN: `ELIG-NOT-TRIGGERED`.** (`bptt_ceiling 0.382 < majority 0.353 +
+MARGIN_FEAS 0.15 = 0.503`.)
+
+**What the decisive run shows (honest either way — it came out VOID + collapse):**
+
+1. **The referee's core finding is CONFIRMED and EXTENDED.** v1's arm spread was majority-class collapse. On
+   the REPAIRED (balanced, R1) vehicle the majority-class crutch is gone (`majority 0.353 ≈ chance 0.333`), and
+   **every EP arm still collapses to a single-class readout** (`pred_max = 1.000`, `n_distinct = 1`,
+   `feat_std ≈ 0.021`; per-seed the readout predicts one class always). All four arms — including the
+   frozen-K reservoir — score the **identical 0.326**, which is BELOW the 0.353 majority floor. The collapse
+   is a property of the substrate/readout, not of which credit rule trains `K` (term = elig = frozen_k =
+   shuffle to the digit).
+
+2. **The vehicle is VOID-INFEASIBLE.** Even backprop-through-the-settle (BPTT `0.382`) cannot clear the
+   majority floor by the feasibility margin, and it barely exceeds the pooled probe (`0.387`). Across every
+   substrate size swept in calibration, the BPTT ceiling caps at `~0.39–0.44`. The near-memoryless carried
+   Kuramoto settle (terminal readout) **cannot bind even short-range sequence order** once the majority-class
+   shortcut is removed.
+
+3. **Therefore the decisive question is answered: NEITHER redirect branch obtains.** The repaired static rung
+   does NOT show pairing-dependent learning (`STATIC-CONFIRMED`), NOR non-collapse pairing-independence
+   (`STATIC-PAIRING-INDEPENDENT`, the only branch that would justify eligibility). It **collapses on an
+   infeasible vehicle.** The eligibility arm is correctly `ELIG-NOT-TRIGGERED` — **temporal-credit /
+   eligibility-trace EP is premature**, and for a deeper reason than the referee stated: not "static might
+   already work" but "the substrate cannot get any order-binding signal off the ground on a balanced vehicle,
+   even by backprop." The bottleneck is the SUBSTRATE (readout collapse + no memory), not the credit rule.
+
+4. **Consequence for the overlay learning law.** The eligibility×modulator (three-factor) design (§4) stands
+   drafted and machinery-verified (gradchecks, order-sensitivity, norm-matched a-vs-a0 comparison), but it has
+   **no vehicle to run on yet**: the successor-steering program (OVERLAY_LEARNING_LAW_2026-07-10.md) needs a
+   substrate whose terminal readout is (i) NON-collapsing and (ii) genuinely order/memory-bearing on a balanced
+   task — the "reservoir-insufficient, feasible, non-degenerate" regime this rig searched for and did not find
+   in the carried-vector-Kuramoto family. That search — a substrate that binds order without a majority
+   crutch — is the correct next stake, BEFORE any eligibility experiment.
+
+No frozen token; a frozen verdict needs ≥5 seeds and separately-assigned fresh referees who can return FATAL.

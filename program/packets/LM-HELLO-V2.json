@@ -47,7 +47,7 @@
     {"kind": "referee-input", "path": "docs/REFEREE_LM_HELLO_2026-07-18.md", "status": "present"},
     {"kind": "rig", "path": "experiments/lm_hello/lm_hello_v2.py", "status": "present"},
     {"kind": "smoke", "path": "experiments/lm_hello/lm_hello_v2_results_smoke.json", "status": "present"},
-    {"kind": "development-readout", "path": "experiments/lm_hello/lm_hello_v2_results_dev.json", "status": "expected"}
+    {"kind": "development-readout", "path": "experiments/lm_hello/lm_hello_v2_results_dev.json", "status": "present"}
   ],
   "history": [
     {
@@ -59,5 +59,5 @@
       "event_id": "20260719T064437Z-LM-HELLO-V2-decision-40453e9df951"
     }
   ],
-  "next_action": "Prereg + rig + smoke + calibration are done. Calibration finding (frozen anchors, prereg S7): after the R1 balance repair the near-memoryless carried Kuramoto settle CANNOT clear the majority floor by MARGIN_FEAS (BPTT ceiling 0.392 vs majority 0.353 + 0.15 = 0.503; BPTT ~= pooled probe 0.387 -> no room over static), across every substrate size swept (BPTT caps ~0.39-0.44) -> the repaired vehicle is VOID-INFEASIBLE, the pre-registered deepest correction to v1. The static-rung dev arm table is a disclosed sub-feasibility diagnostic. A fresh separately-assigned referee must review prereg + rig (must be able to return FATAL) before any freeze; the eligibility-trace design stays drafted-and-conditional until a substrate that can bind order on a balanced vehicle is found. No frozen token or stage transition self-supplied."
+  "next_action": "Prereg + rig + smoke + calibration + the decisive 3-seed --dev are DONE (development-tier, no frozen token). Result: STATIC TOKEN VOID-INFEASIBLE, ELIG ELIG-NOT-TRIGGERED. After the R1 balance repair, BPTT ceiling 0.382 < majority 0.353 + 0.15 = 0.503 (and ~= pooled 0.387 -> no room over static), and ALL EP arms (term/elig/frozen_k/shuffle) collapse identically to a single-class readout at 0.326 (below the majority floor; pred_max 1.000, n_distinct 1, feat_std 0.021). Confirms + extends the referee: v1's spread was majority-class collapse; on the balanced vehicle the collapse persists and the substrate cannot bind even short-range order (BPTT caps ~0.39-0.44 across all sizes swept). NEITHER redirect branch obtains (no pairing-dependent static learning, no non-collapse pairing-independence) -> eligibility-trace EP is doubly premature; the bottleneck is the SUBSTRATE (readout collapse + no memory), not temporal credit. Next stake: find a substrate whose terminal readout is non-collapsing and order/memory-bearing on a balanced task BEFORE any eligibility experiment. A fresh separately-assigned referee (FATAL-capable) advances scout->proposed; no frozen verdict self-supplied."
 }

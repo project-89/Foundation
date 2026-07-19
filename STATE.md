@@ -238,6 +238,31 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   content-specifically; and the lattice features (0.53) do not beat the static pooled probe (0.573) on this
   task. Diagnostic points at target-selectivity (temporal credit) + a reservoir-insufficient regime. No
   frozen token; needs fresh referees + >=5 seeds before any freeze.
+  **[REFEREE + SUPERSEDED-INTERP, 2026-07-18] `docs/REFEREE_LM_HELLO_2026-07-18.md` = SOUND-WITH-REPAIRS:
+  reproduction bit-exact, but the vehicle is degenerate — `Task(seed=0)` has a 53% MAJORITY CLASS scored
+  against chance=1/M=0.25; every arm collapsed the readout to ~one class; the "PAIRING-INDEPENDENT" diagnosis
+  above is REFUTED (majority-class collapse, not pairing-independence), the BPTT gate was fooled by imbalance
+  (0.53=majority), and K-EP cos@verdict-config ~0.60 not 0.92. R1-R7 repairs mandatory before any freeze. The
+  emitted token FAIL-NO-COMPETENCE stands; the narrative does not. See LM-HELLO-V2.**
+- `LM-HELLO-V2` (`scout`, pre-referee): the referee-driven REPAIR + re-run of the static rung. Prereg
+  `docs/LM_HELLO_V2_PREREG_2026-07-18.md` FROZEN before statistics; rig `experiments/lm_hello/lm_hello_v2.py`
+  (NEW files; v1 untouched). Implements R1-R7: balanced non-symmetric LUT (uniform label marginal, order
+  load-bearing), constant-bag order task, empirical-majority floor + control, feat_std/pred-hist collapse
+  guard, imbalance-proof feasibility gate, floor=max(majority,pooled), K-gradcheck AT config. Decisive rung =
+  the repaired STATIC (terminal-contrast) EP arm; the eligibility-trace EP rule (three-factor eligibility x
+  modulator; DERIVED-not-certified) is drafted + machinery-verified but held CONDITIONAL behind the static
+  rung (redirect). DEVELOPMENT readout (3 seeds, ungated): teacher 1.000, majority 0.353, pooled 0.387,
+  BPTT ceiling 0.382, reservoir 0.357, K-gradcheck cos@config 0.780. **STATIC TOKEN = VOID-INFEASIBLE**
+  (BPTT 0.382 < majority+0.15=0.503, ~= pooled -> no room over static), **ELIG = ELIG-NOT-TRIGGERED**, and
+  ALL EP arms (term/elig/frozen_k/shuffle) collapse IDENTICALLY to a single-class readout at 0.326 (BELOW the
+  majority floor; pred_max 1.000, n_distinct 1, feat_std 0.021). Confirms + extends the referee: v1's spread
+  was majority-class collapse; on the BALANCED vehicle the collapse persists and the near-memoryless carried
+  Kuramoto settle cannot bind even short-range order (BPTT caps ~0.39-0.44 across all substrate sizes swept).
+  **NEITHER redirect branch obtains** (no pairing-dependent static learning; no non-collapse pairing-
+  independence) -> eligibility-trace EP is doubly premature; the bottleneck is the SUBSTRATE (readout collapse
+  + no memory), not temporal credit. Next stake: a substrate whose terminal readout is non-collapsing and
+  order/memory-bearing on a balanced task, BEFORE any eligibility experiment. No frozen token; needs a fresh
+  separately-assigned referee (FATAL-capable) + >=5 seeds before any freeze.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;
