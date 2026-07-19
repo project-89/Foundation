@@ -25,7 +25,7 @@ thought, agency, language, autonomy, or a Living Mind.
 `WORLD -> BODY -> LEARNING -> RETENTION -> ACTION` is not presently a closed
 subgraph of Architecture V3.5.1. Its declared action route is
 `AGENCY -> MOUTH -> WORLD`, while AGENCY depends on most of the deferred
-architecture. The prototype therefore uses two explicitly external shims:
+architecture. The prototype therefore uses three explicitly external shims:
 
 - `SENSOR-SHIM`: a frozen numeric observation-to-body encoding. It earns no
   EAR or semantic evidence.
