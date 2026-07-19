@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-ear-mouth-built-referee",
+  "at": "2026-07-19T18:00:06.347949Z",
+  "branch": "codex/living-mind-program-lead",
+  "commit": "15881076998270d63334e58000614b3f0e406ad6",
+  "content_sha256": "b6c8f2c504b30a027b4c87c6591875ab1b801715a783457387432b9a04f5241b",
+  "id": "20260719T180006Z-LM-SEMANTIC-EAR-MOUTH-transition-b6c8f2c504b3",
+  "kind": "transition",
+  "packet": "LM-SEMANTIC-EAR-MOUTH",
+  "payload": {
+    "evidence_event_id": "20260719T175843Z-LM-SEMANTIC-EAR-MOUTH-referee-f25fb2a2c99c",
+    "from": "building",
+    "reason": "Current exact-descendant FATAL event 20260719T175843Z-LM-SEMANTIC-EAR-MOUTH-referee-f25fb2a2c99c rejects the v1.6 two-receipt build for six semantic conformance failures. The earlier event is preserved as the stale-transition audit scar; candidate code and report bytes did not drift. No semantic execution or host-control operation occurred.",
+    "role": "built_rig_referee",
+    "session": "20260719T174701Z-fresh-ear-mouth-built-referee-a2d5b928",
+    "to": "built_referee_blocked"
+  },
+  "schema_version": 1
+}
