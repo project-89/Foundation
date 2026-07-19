@@ -1,0 +1,35 @@
+{
+  "actor": "fable-lm-hello-v3",
+  "at": "2026-07-19T17:48:46.370022Z",
+  "branch": "main",
+  "commit": "e9a13c4fcff3daa5511045a7cb6aa3306997d359",
+  "content_sha256": "0a7fede17fa650ccd767bf793b431018b3aba7157a3f0d9a8b550eb84bac9337",
+  "id": "20260719T174846Z-LM-HELLO-V3-handoff-0a7fede17fa6",
+  "kind": "handoff",
+  "packet": "LM-HELLO-V3",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_hello/calib2.log",
+      "?? experiments/lm_hello/dev.log",
+      "?? experiments/lm_hello/dev2.log",
+      "?? experiments/lm_hello/dev_v2.log",
+      "?? experiments/lm_hello/v3_ckpt/",
+      "?? experiments/lm_hello/v3_ckpt_run1/",
+      "?? experiments/lm_hello/v3_ckpt_run2/",
+      "?? experiments/lm_hello/v3_ckpt_run3/"
+    ],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Assign a fresh separately-assigned FATAL-capable referee to LM-HELLO-V3 (scout->proposed); orchestrator decides cap slot + whether to freeze the mechanism-named negative or redirect toward a feasible AND reservoir-insufficient AND drift-robust vehicle regime"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260719T154502Z-fable-lm-hello-v3-a7334f39",
+    "status": "complete",
+    "summary": "LM-HELLO-V3 author session complete (development tier, no frozen token). Prereg committed BEFORE statistics (76f44f0); calibration arc + frozen anchors (0b9eb6e); dev readout (0be7365). Findings: (1) VEHICLE REPAIRED - the flux (time-resolved trajectory) readout breaks v2's terminal-readout wall: BPTT 0.993 vs v2's 0.382, frozen-K arm 0.646 non-collapse over floor 0.380, all calibration gates pass (mouth-EP exact; K-gradcheck 0.649 at config after closing truncation T2 with the full-smooth-feature nudge and deepening to settle 60). Ring latches unwritable at window scale (0 flips at kappa up to 6; third member of the STEER band-cue-negative family) - dropped by their own pre-registered gates. (2) STATIC TOKEN V3-COLLAPSE, localized by the post-hoc randk control: certified-EP, shuffled, AND norm-matched random K-drift all collapse the readout identically while frozen-K stays healthy; reservoir ORACLE 0.993 ties BPTT. The tutelage wall is pinned: terminal readouts STARVE (v2), flux readouts SATURATE + FRAGILIZE (v3); the existence proof needs feasible AND reservoir-insufficient AND drift-robust, not found in the disclosed budget (24 cells, 4 instrument iterations, all on disk). ELIG doubly untriggered.",
+    "validation": [
+      "./foundationctl check PASS at HEAD; smoke selftests PASS (ring branches, mouth-EP exact cos 1.000000, reachability 8/8); prereg-commit gate verified"
+    ]
+  },
+  "schema_version": 1
+}
