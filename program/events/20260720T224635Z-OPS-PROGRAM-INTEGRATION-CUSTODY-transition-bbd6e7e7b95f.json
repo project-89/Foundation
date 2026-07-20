@@ -1,0 +1,19 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-20T22:46:35.599711Z",
+  "branch": "codex/program-custody-v13-author",
+  "commit": "ccf15faed26c6e70632f53b8fae8ddbf6aaa2da0",
+  "content_sha256": "bbd6e7e7b95ff9f04a71b0c13b96f4da9e07e18a09a40502e01aff4fbfe87c1d",
+  "id": "20260720T224635Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-bbd6e7e7b95f",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "blocked",
+    "reason": "Author v1.3 replaces the v1.2 premature working-tree renderer with committed raw-ancestry M0 followed by renderer-only M1; exact R-prime 220b5b868e95578e715e5fe458c8f36e82835af2, the 123-path cohort, 121 immutable bindings, WIP limits, lifecycle roles, and host-security STOP rules are preregistered without merge, build, test, CI, execution, or science.",
+    "role": "author",
+    "session": "20260720T221901Z-codex-program-custody-author-6e612514",
+    "to": "proposed"
+  },
+  "schema_version": 1
+}
