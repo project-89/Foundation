@@ -104,6 +104,28 @@
       "kind": "program-integration-custody-built-referee",
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_2026-07-20.md",
       "status": "expected"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "program-integration-custody-prereg-manifest",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_1_2026-07-20.json",
+      "status": "expected"
+    },
+    {
+      "kind": "program-integration-custody-prereg-referee",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_1_2026-07-20.md",
+      "status": "expected"
+    },
+    {
+      "gate_role": "built_candidate",
+      "kind": "program-integration-custody-build-manifest",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_1_2026-07-20.json",
+      "status": "expected"
+    },
+    {
+      "kind": "program-integration-custody-built-referee",
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_1_2026-07-20.md",
+      "status": "expected"
     }
   ],
   "claim_ids": [
@@ -313,7 +335,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "A new role-separated FATAL-capable fresh-program-custody-prereg-referee must review only exact v1.3 receipt 20260720T224256Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-70c4be8cec36. Only an exact PASS may authorize proposed-to-frozen and the frozen receipt rotation; no merge, renderer, build, CI, execution, science, runtime, semantic hostile, WIRE, or N2 action before that PASS.",
+  "next_action": "A separately leased codex-program-custody-author must write only the versioned v1.3.1 preregistration amendment and bind the stopped v1.3 attempt as non-authoritative governance evidence: report commit bf2ccfc2d59c286f8be946e0c822516fc37bda22/tree e87df7f1cb8c05af8e6976aaa6be656adab3b2f8 and report SHA-256 278640b2e7b5c88a4775a8c797b673b997d52f439e380800ebd1df880594ca30/16609 bytes; preserved working packet SHA-256 26d859192b91a25469796dfd807fe962ca9ebe035885cde0ff709af47dcf000a/35331 bytes; uncommitted referee event SHA-256 be02db5ea0c2ca0f7ce0962b5d9ecd1554511ddae01eb9fbd60f29fdd8a6df17/1540 bytes; and uncommitted transition event SHA-256 6e4898980cc43e9c33f5fd2dca05f6a2accbc496d9185cb120cf2cc5f1057874/2018 bytes. V1.3.1 must define the required prospective transition validation, single ordinary transaction-introduction commit, and immediate postcommit strict validation without weakening any required-command STOP; then register a wholly new freeze candidate, hand off, and stop for a new role-separated FATAL-capable fresh-program-custody-prereg-referee. No commit, adoption, deletion, retry, or authority is granted to the stopped v1.3 bytes; no merge, renderer, build, CI, execution, science, runtime, semantic hostile, WIRE, or N2 action before the new exact PASS.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -368,18 +390,22 @@
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_1_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_2_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_2026-07-20.json",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_1_2026-07-20.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_0_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_1_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_2_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_2026-07-20.md",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_1_2026-07-20.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_1_2026-07-20.json",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_0_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_1_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_2_2026-07-18.md",
     "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2026-07-20.md",
+    "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_1_2026-07-20.md",
     "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
     "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_MANIFEST_V1_0_2026-07-18.json",
     "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_0_2026-07-18.md",
