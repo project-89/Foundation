@@ -548,7 +548,7 @@ def run_phase2_seed(cfg, cfg2, seed, train_S, train_a, quiet=False):
     return rec
 
 
-def phase2_cmd():
+def phase2_cmd(n2settle=None):
     ok, why = prereg_committed()
     if not ok:
         sys.exit(f"REFUSED: {why} (prereg-before-stats discipline)")
@@ -561,24 +561,32 @@ def phase2_cmd():
         sys.exit("REFUSED: ring gate did not pass on any config -- phase 2 does not run (prereg SS5)")
     t0 = time.time()
     cfg = v4.make_config("dev")
+    if n2settle is not None:                                # D-RING-2 (prereg SS12): settle-depth re-gate
+        cfg = dict(cfg); cfg["n2_settle"] = int(n2settle)
+        print(f"  [D-RING-2] settle-depth override n2_settle={cfg['n2_settle']} (disclosed deviation, "
+              f"development-tier exploratory; prereg SS12)", flush=True)
     row = tuple(p1[winner]["grid_row"])
     cfg2 = v4.grid_cfg2(row, K_ARY=len(v4g.CANDIDATES[TASK_NAME]["fact_pos"]))
-    print(f"=== phase 2 on winner {winner}: {cfg2} ===", flush=True)
+    p2_path = P2_JSON if n2settle is None else P2_JSON.replace(".json", f"_deep{cfg['n2_settle']}.json")
+    print(f"=== phase 2 on winner {winner}: {cfg2}  (n2_settle={cfg['n2_settle']}) ===", flush=True)
     results = {}
-    if os.path.exists(P2_JSON):
-        with open(P2_JSON) as f:
+    if os.path.exists(p2_path):
+        with open(p2_path) as f:
             results = json.load(f)
     if "gradcheck" not in results:
         results["gradcheck"] = ring_gradcheck_k(cfg, cfg2, operands(cfg, 0), seed=0)
-        with open(P2_JSON, "w") as f:
+        results["n2_settle"] = cfg["n2_settle"]
+        with open(p2_path, "w") as f:
             json.dump(results, f, indent=2, default=float)
     gc = results["gradcheck"]
+    print(f"  R6 K-gradcheck @ n2_settle={cfg['n2_settle']}: cos_S={gc['cos_S_mean']:.3f} "
+          f"cos_a={gc['cos_a_mean']:.3f} (pass_S={gc['pass_S']} pass_a={gc['pass_a']})", flush=True)
     train_S, train_a = bool(gc["pass_S"]), bool(gc["pass_a"])
     if not (train_S or train_a):
-        results["TOKEN"] = "V4-GRADCHECK-FAIL"
-        with open(P2_JSON, "w") as f:
+        results["TOKEN"] = "V4-GRADCHECK-FAIL" if n2settle is None else "V4-RING-GRADCHECK-FAIL(deep)"
+        with open(p2_path, "w") as f:
             json.dump(results, f, indent=2, default=float)
-        print("V4-GRADCHECK-FAIL: both families fail cos>=0.5 -- arms do not run (prereg SS8)")
+        print(f"{results['TOKEN']}: both families fail cos>=0.5 -- arms do not run (prereg SS8/SS12)")
         return results
     results["families"] = {"train_S": train_S, "train_a": train_a}
     per_seed = results.get("per_seed", [])
@@ -586,7 +594,7 @@ def phase2_cmd():
         print(f"  === seed {seed} ===", flush=True)
         per_seed.append(run_phase2_seed(cfg, cfg2, seed, train_S, train_a, quiet=False))
         results["per_seed"] = per_seed
-        with open(P2_JSON, "w") as f:
+        with open(p2_path, "w") as f:
             json.dump(results, f, indent=2, default=float)
     v = v4.adjudicate_phase2(per_seed, p1[winner]["VERDICT"]["bptt"])
     # rename token to the ring family (same bar logic, prereg SS7)
@@ -594,7 +602,7 @@ def phase2_cmd():
     results["VERDICT"] = v
     results["winner_config"] = cfg2
     results["elapsed_s"] = time.time() - t0
-    with open(P2_JSON, "w") as f:
+    with open(p2_path, "w") as f:
         json.dump(results, f, indent=2, default=float)
     print(f"\n=== PHASE-2 ARM TABLE (TRACK-FINAL, 3 seeds) ===")
     print(f"  floor={v['floor']:.3f}  bptt(cited)={v['bptt_cited']:.3f}")
@@ -611,13 +619,15 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--phase1", action="store_true")
     ap.add_argument("--phase2", action="store_true")
+    ap.add_argument("--n2settle", type=int, default=None,
+                    help="D-RING-2 settle-depth override for --phase2 (disclosed deviation, prereg SS12)")
     a = ap.parse_args()
     if a.smoke:
         smoke_cmd()
     elif a.phase1:
         phase1_cmd()
     elif a.phase2:
-        phase2_cmd()
+        phase2_cmd(n2settle=a.n2settle)
     else:
         ap.print_help()
 

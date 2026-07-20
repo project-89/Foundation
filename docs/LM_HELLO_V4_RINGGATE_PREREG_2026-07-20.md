@@ -268,3 +268,31 @@ scoring.
   `..._ringgate_phase2_results.json` (Phase 2, on PASS), `..._ringgate_smoke.json`; logs
   `ringgate_phase1.log` / `ringgate_phase2.log`; checkpoints `experiments/lm_hello/v4_ckpt/` (reused).
 - Results doc: `docs/LM_HELLO_V4_RINGGATE_RESULTS_2026-07-20.md`.
+
+## 12. DISCLOSED DEVIATION D-RING-2 (committed BEFORE the re-run statistics) — the settle-depth re-gate
+
+**What fired.** Phase 1 = `RING-GATE-PASS` on R1 (bptt 0.907, room +0.557, LOO-robust, fidelity 1.00) —
+overturning this prereg's own Claim-3 prediction: the ring code makes the combination BPTT-feasible where
+v4's random projection did not. Phase 2's pre-registered R6 K-gradcheck AT the frozen R1 config
+(`n2_settle=60`) then **FAILED both families** (cos_S 0.457, cos_a 0.434 < 0.5) → `V4-GRADCHECK-FAIL`,
+arms did not run (prereg §8, exactly as pre-committed). **This token stands as the Phase-2-at-n60 outcome;
+no bar is changed.**
+
+**The committed localization (disclosed, non-gating; scratch diagnostic, numbers transcribed verbatim,
+the v4 §3 precedent).** At the R1 config the strong `h2=4` ring drive leaves the `n_iter=60` settle deeply
+under-converged (max|Δθ vs n=600| = 2.68 rad at n=60), violating FiniteTempEP's equilibrium premise. The
+K-gradcheck cos is a pure function of settle convergence:
+`n2_settle 60→0.457/0.434 · 150→0.477/0.256 · 300→0.834/0.845 (PASS) · 600→1.000/1.000 (EP EXACT)`.
+At weaker drive `h2=1.5`, n=60 already gives 0.553/0.477 (converges faster). So the EP contrast IS the true
+loss gradient at equilibrium (FiniteTempEP as proven); the frozen `n_iter=60` simply did not reach it.
+
+**The single disclosed deviation (D-RING-2).** Re-run Phase 2 on the SAME frozen R1 config with the ONE
+change `n2_settle: 60 → 400` (a settle-depth increase justified by the committed convergence diagnostic;
+NOT a bar change). The R6 gradcheck is re-gated FIRST at n=400 and must PASS (cos≥0.5 per family) before any
+arm runs — if it fails, `V4-RING-GRADCHECK-FAIL(deep)` and arms don't run. The §7 arm set and verdict bars
+(`V4-RING-CONFIRMED` / RESERVOIR-SUFFICIENT / PAIRING-INDEPENDENT / LEARNER-FAIL) are UNCHANGED. Because
+this is an instrument-change-AFTER-a-gate-fired (the AGENT.md anti-pattern), the re-run is DEVELOPMENT-TIER
+and EXPLORATORY: it cannot self-supply a frozen verdict and requires the standing fresh FATAL-capable
+referee + production packet (already this whole thread's requirement) before any freeze. `bptt` is re-cited
+at n=400 as the ceiling for the same config.
+
