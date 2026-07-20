@@ -1,0 +1,29 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-20T22:50:16.398094Z",
+  "branch": "codex/program-custody-v13-author",
+  "commit": "b9229a7920cc77022dd6c80236dc1babf7ec36d5",
+  "content_sha256": "189f7a52ee5cc4ce92998fa83cad2383a92d8c79418174c298a9f113dd3152df",
+  "id": "20260720T225016Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-189f7a52ee5c",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commission a new role-separated FATAL-capable fresh-program-custody-prereg-referee to review exact v1.3 receipt 20260720T224256Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-70c4be8cec36 and exact author lineage. Only exact PASS may atomically freeze v1.3 and supersede v1.2; no merge, renderer against merged ancestry, build, test, CI, execution, science, runtime, semantic hostile, WIRE, or N2 before PASS."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260720T221901Z-codex-program-custody-author-6e612514",
+    "status": "complete",
+    "summary": "Crash-recovery author lane adopted the exact pre-crash 42093-byte v1.3 manifest at SHA-256 b4d79437418eee32fd5c600d75fa37d81706aafad5452160059cf6ed14bba76d after exact branch, lease, process, R-prime, 123-path cohort, 121-binding, WIP, lifecycle, alias, chronology, and security-stop recomputation. Manifest-only commit 7f8ae244d808ad259da2b44aa8f3929d413e6017; one receipt 20260720T224256Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-70c4be8cec36 registered at ccf15faed26c6e70632f53b8fae8ddbf6aaa2da0; only blocked-to-proposed transition 20260720T224635Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-bbd6e7e7b95f committed at b9229a7. Current views rendered once. No merge, build, test, CI, execution, science, runtime, semantic hostile, WIRE, or N2 action.",
+    "validation": [
+      "Static audit PASS 68 exact-object plus 30 adversarial structure predicates; post-receipt strict PASS 26 claims/10 packets/243 events/18 organs/187 Lean nodes; post-transition strict PASS 26/10/244/18/187; render-check PASS."
+    ]
+  },
+  "schema_version": 1
+}
