@@ -200,11 +200,18 @@
       "event_id": "20260719T054903Z-OPS-DOMAIN-ROLE-SCOPE-transition-a0d34ce65bcb",
       "reason": "Versioned v1.2.2 repair authorized by official v1.2.1 FATAL report SHA-256 aa5dc0f9d8c9e265a12cb86b241a94529ea7166ab22143923bf10597b9a9bffb, referee event 20260719T052805Z-OPS-DOMAIN-ROLE-SCOPE-referee-1a730e6e7ba9, and blocked transition 20260719T052903Z-OPS-DOMAIN-ROLE-SCOPE-transition-2fc11fe8c1c9; preserve all v1.2.1 bytes and scars, and repair only incident-collision invalidity precedence, the exact ordered six-row PASS rotation, and real UTC-instant comparisons including mixed fractional precision.",
       "stage": "building"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-20T21:14:54.000125Z",
+      "event_id": "20260720T211454Z-OPS-DOMAIN-ROLE-SCOPE-transition-d4989f9b6977",
+      "reason": "The partial v1.2.2 contract and runner bytes were written after the prior clean handoff outside an active lease. They remain preserved byte-for-byte in the original wt-fluid-ci-count-repair worktree but are unadopted and carry no authority; no test, build, or execution occurred. Continuing this operations repair chain is not required for the Living Mind minimal-loop critical path.",
+      "stage": "blocked"
     }
   ],
   "id": "OPS-DOMAIN-ROLE-SCOPE",
   "lane": "operations",
-  "next_action": "A second fresh codex-role-scope-builder session must author only the new v1.2.2 contract and runner under exact leases and perform static nonexecuting checks; do not run self-check, preflight, execute, recover-closeout, verify, target tests, strict evidence, CI, receipts, review, or promotion.",
+  "next_action": "A distinct codex-role-scope-integrator must independently verify the exact blocked transition, confirm the two preserved v1.2.2 orphan files remain byte-identical and outside authority, then retire OPS-DOMAIN-ROLE-SCOPE without adopting or executing them.",
   "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
   "prerequisites": [],
   "priority": "P0",
@@ -218,7 +225,7 @@
     "orchestrator": "michael",
     "referee": "fresh-role-scope-referee"
   },
-  "stage": "building",
+  "stage": "blocked",
   "success_criteria": [
     "domain_architect is a known policy role and has no lifecycle transition authority",
     "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
