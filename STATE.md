@@ -407,6 +407,38 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   WIRE (ring-phase operand code ψ∝2πw_kv_k/C — makes mod-C sum a native phase addition); scoped
   caveat: 400-epoch BPTT budget does not exclude grokking-type delayed generalization. Results:
   `docs/LM_HELLO_V4_RESULTS_2026-07-19.md`. Dev-tier only; no frozen token.
+- `LM-HELLO-V4-RINGGATE` (`scout`, entered as a scout thread — active-packet cap saturated; ORCHESTRATOR
+  NOTE: a production packet + fresh FATAL-capable referee cycle is required before any frozen verdict): the
+  maximally paradigm-native move the v4 results named — put the group structure in the WIRE. Ring-code fact
+  k's N2 bank to `ψ_k=2π w_k v_k/C` so BindTask's `(Σ w_k v_k) mod C` label IS the phase SUM `Σψ_k (mod 2π)`,
+  the substrate's own circle-group arithmetic. Prereg `docs/LM_HELLO_V4_RINGGATE_PREREG_2026-07-20.md`
+  committed BEFORE statistics (`1133db3`); rig `experiments/lm_hello/lm_hello_v4_ringgate.py` (NEW; all prior
+  lm_hello files read-only; smoke PASS: parity 1e-16, mouth exact, accumulator/twist-ladder recover the label
+  phase, leg-c linear ring read 0.195~chance). Three-way gate (BPTT ceiling / frozen-random-N2 / linear
+  ring-feature read) + 4 frozen mechanism probes. **PHASE 1 = RING-GATE-PASS on R1 — the FIRST feasibility
+  PASS in the whole LM-HELLO arc:** ring-coded BPTT reaches held-out **0.907** (3 seeds [0.906,0.892,0.925],
+  majority 0.238, room **+0.557**, LOO-robust, drive fidelity 1.00) where v4's random-projection wire capped
+  the IDENTICAL BPTT arm at 0.24 — the encoding was hiding the group structure; the ring code exposes it and
+  the trainable settle learns the combination. Overturns the v4 "combination-unlearnable" wall AND this
+  prereg's own Claim-3. Reservoir-insufficient (orN2 0.35, wire 0.23). Mechanism probes confirm the §2
+  derivation: barycenter (one Kuramoto summing site) 0.251≈chance + linear ring read 0.234≈chance (Kuramoto
+  mean-field / linear read canNOT add phases — Claims 2/5); accumulator + symmetric twist-ladder 1.000 (bond
+  FRUSTRATION adds — Claim 4, a FIXED wire, nothing learned); operands 1.00 decodable through the real N1
+  (delivery won). **PHASE 2 (n_settle=60) = V4-GRADCHECK-FAIL (pre-registered):** the R6 K-gradcheck failed
+  (cos 0.457/0.434<0.5); committed localization = pure settle UNDER-CONVERGENCE (strong h2=4 drive; gradcheck
+  cos rises monotonically with settle depth to 1.000 at n=600 — EP EXACT at equilibrium, FiniteTempEP as
+  proven). **PHASE 2 D-RING-2 (single disclosed deviation n_settle 60→400, committed BEFORE the re-run stats
+  `156bae3`; gradcheck now PASSES 0.961/0.985) = V4-RING-LEARNER-FAIL:** with a faithful EP gradient the
+  certified two-settle EP arm scores full 0.200 ≈ frozen 0.215 ≈ shuffle 0.215 ≈ chance (floor 0.238; not
+  collapsed) — the EP coupling learning is inert at the pre-registered budget. Budget-localization (disclosed
+  pilot): even at 5× trust region + 2× epochs the EP-moved couplings read only 0.389 by a strong oracle
+  (baseline 0.350), far short of BPTT 0.907 — not a simple budget artifact but a substantive gap between the
+  certified EP flow (+ ridge mouth) and exact-gradient BPTT on this landscape. **Net: the ring encoding WINS
+  the feasibility + reservoir-insufficiency legs (a first for the arc) and the equilibrium EP identity is
+  exact-at-convergence; the broken leg MOVES to the certified LEARNER reaching the feasible solution.**
+  Idealization disclosed (ring wire from ground-truth v_k = perfect-fixed-decoder, licensed by v4's 0.96-1.00
+  delivery; `oracle_wire_n1decode` reproduces the leg-c wall at 0.234). Dev-tier; no frozen token. Results:
+  `docs/LM_HELLO_V4_RINGGATE_RESULTS_2026-07-20.md`.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;
