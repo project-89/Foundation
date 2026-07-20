@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-20T22:57:54.969465Z",
+  "branch": "codex/program-custody-v13-view-refresh",
+  "commit": "eb75d23ccd0ea30050fb1d01908805944188372a",
+  "content_sha256": "dd4ed215a5cdfb1063747c81042ac7f6b20d2526afa390e71dca653641763d74",
+  "id": "20260720T225754Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-dd4ed215a5cd",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5-codex",
+    "next_actions": [
+      "Run the unchanged deterministic renderer exactly once before committing; require working transaction to contain only this handoff event plus generated/program_status.md and generated/program_graph.json, then require strict and render-check PASS and commit exactly those three paths. Stop for a fresh independent current-HEAD custody v1.3 referee; no transition or integration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260720T225628Z-codex-program-custody-integrator-abcb5f6d",
+    "status": "complete",
+    "summary": "Derived-view recovery for OPS-PROGRAM-INTEGRATION-CUSTODY v1.3 at exact source eb75d23ccd0ea30050fb1d01908805944188372a tree e8af8de0aec08e1967712c708ddda74650ff7cac. The author handoff event was introduced after the last generated-view render, leaving exactly generated/program_status.md and generated/program_graph.json stale. This handoff closes the narrow integrator session so the unchanged renderer can regenerate those two derived views in the same commit transaction. Provenance scar: two identical session-start requests overlapped after the first yielded silently; Foundation accepted this session and rejected the duplicate with one-writer-per-worktree exit 2. No packet, candidate, manifest, receipt, review, transition, merge, build, test, CI, or science mutation occurred.",
+    "validation": [
+      "Source HEAD eb75d23ccd0ea30050fb1d01908805944188372a and tree e8af8de0aec08e1967712c708ddda74650ff7cac were clean; pre-recovery strict was reported PASS at 26 claims, 10 packets, 245 events, 18 organs, 187 Lean nodes; stale derived views were exactly the two leased generated files; session scope was packet plus those two generated files; duplicate session-start failed closed with exit 2 and no repository mutation."
+    ]
+  },
+  "schema_version": 1
+}
