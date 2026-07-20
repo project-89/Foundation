@@ -375,6 +375,38 @@ are reachable-and-holdable attractors. Development readout, no token; needs fres
   performing the combination in its own settle) -- each needs its own fresh dual-gate pre-check before any
   learner is built on it. Dev-tier only; no frozen token; needs a fresh FATAL-capable referee before any
   freeze. Results: `docs/LM_HELLO_V4_TASKGATE2_RESULTS_2026-07-19.md`.
+- `LM-HELLO-V4` (`scout`, the N2-READS-N1 existence experiment; entered as a scout thread because the
+  active-packet cap is saturated — ORCHESTRATOR NOTE: a production packet + fresh FATAL-capable referee
+  cycle is required before this line can produce any frozen verdict): the quadruply-motivated
+  architecture (FiniteTempEP+Cancellation force a symmetric learner fed by per-site drives; OVERLAY §6
+  steering organ; freeze-N1/learn-elsewhere from the v3 referee + pre-check A; taskgate2's named
+  combination-step fix) got its dual-gate feasibility test. Prereg
+  `docs/LM_HELLO_V4_PREREG_2026-07-19.md` committed BEFORE statistics (8471e3b); rig
+  `experiments/lm_hello/lm_hello_v4.py` (NEW; all prior lm_hello files read-only; torch/numpy settle
+  parity 1e-16, mouth closed form PROVEN-exact, K-EP contrast on N2's {S_ij static, a_ij content-gains}
+  gradchecked cos 0.64/0.60 at smoke). Stack: N1 = frozen dense SubstrateV3 + frozen ear; wire = fixed
+  per-site drive from N1's fact-window states (the Cancellation-legal channel; per-bank and mixed
+  variants); N2 = content-addressed fast-K Kuramoto settle (pairlocal `S+a·exp(β(cosΔ−1))` = PROVEN
+  exact gradient flow, fully EP-legal; Laplacian `D^-1/2ÂD^-1/2` variant = routes with competitive
+  normalization, ~2% asymmetry disclosed), all-smooth [cos,sin] readout — single-equilibrium EP with
+  v3's T1/T3 truncations designed out. **GATE DID NOT PASS: all six configs (G1–G6, both forms, both
+  wires, 32/48 sites, β 4/8) `N2GATE-FAIL-INFEASIBLE` on BIND3** — BPTT through the N2 settle with
+  exact gradients reaches 0.218–0.242 vs required majority+0.15=0.388 (3 seeds, LOO-robust, frozen
+  probes never saturate). The pre-registered overfit rescue (G3/G5 at n_train=1200, cap 2) **fails
+  harder** (0.200/0.217; train converges to a genuine 0.29–0.32 plateau) — under-data ruled out.
+  **Phase 2 (certified EP arms, fully built + smoke-tested) correctly did not run** — the
+  pre-registered STOP. **The failure is LOCALIZED (disclosed post-hoc diagnostic): every operand v_k is
+  ~perfectly decodable from N1's fact-window state (0.999–1.000) AND from the wire bank drives
+  (0.96–1.00)** — N1 encodes, the wire delivers; the wall is the k-ary modular COMBINATION LEARNING
+  inside the settle. Taskgate2 §5.1 SHARPENED: not just linear decoders — a trainable nonlinear
+  equilibrium combiner of this family also fails to LEARN `(Σw_k v_k) mod 5` under exact gradients
+  while partially fitting in-sample. Three walls now align (linear read, settle-combiner, CSP-lift
+  non-transfer) → the BindTask group-operation label itself is the leading suspect (grokking-hard
+  class; nothing in the substrate family is group-structured). Named next moves: same gate on a
+  non-group-structured joint label (machinery is built and cheap); or put the group structure in the
+  WIRE (ring-phase operand code ψ∝2πw_kv_k/C — makes mod-C sum a native phase addition); scoped
+  caveat: 400-epoch BPTT budget does not exclude grokking-type delayed generalization. Results:
+  `docs/LM_HELLO_V4_RESULTS_2026-07-19.md`. Dev-tier only; no frozen token.
 - `LM-N2-C9-THEORY` (`scout`): quarantined; next work needs a fresh-context-reviewed production packet.
 - `LM-N2-C9-CONTINUATION` (`proposed`): concrete Fin 9/full-N1 evaluator built + disclosed development
   continuation ran; C9(w=2) yields <=2 full-torus basins (doomed-looking). Needs fresh-context referee;

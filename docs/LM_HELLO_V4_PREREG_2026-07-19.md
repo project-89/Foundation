@@ -232,3 +232,18 @@ A gated honest negative is first-class; no bar may be changed after this commit;
   `experiments/lm_hello/lm_hello_v4_phase2_results.json` (Phase 2),
   `experiments/lm_hello/lm_hello_v4_smoke.json`; logs `v4_phase1.log` / `v4_phase2.log`;
   checkpoints `experiments/lm_hello/v4_ckpt/`.
+
+---
+
+## 10. OUTCOME (appended 2026-07-20, after the runs; full readout in `docs/LM_HELLO_V4_RESULTS_2026-07-19.md`)
+
+**The gate did not pass.** All six grid configs `N2GATE-FAIL-INFEASIBLE` (bptt 0.218–0.242 vs required
+0.388; frozen probes never saturate), leave-one-seed-out robust. The §4 rescue contingency fired (G3,
+G5 — the two largest train−heldout gaps among three qualifiers, cap 2): both fail harder at
+`n_train=1200` (0.200/0.217; train converges to a genuine 0.29–0.32 plateau) — under-data ruled out.
+**RESCUE WINNER: NONE; Phase 2 did not run (the pre-registered STOP).** A disclosed post-hoc
+localization diagnostic finds every operand ~perfectly decodable from N1's fact-window state
+(0.999–1.000) and from the wire bank drives (0.96–1.00) — the wall is the k-ary modular COMBINATION
+LEARNING inside the N2 settle, not the instrument, wire, windows, or encoding. Deviations Dev-1/2/3
+disclosed in the results doc §6. Dev-tier; no frozen token; fresh FATAL-capable referee required
+before any freeze.

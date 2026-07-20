@@ -1,0 +1,65 @@
+qualifying configs (gap>=0.25): [('G3', 0.315), ('G5', 0.283), ('G4', 0.279)]; rescuing (cap 2): ['G3', 'G5']
+    [n1 seed=0] cached (3s)  maj=0.253 pooled=0.175
+/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v4.py:362: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  print(f"      bptt ep={ep:4d} loss={float(loss):.4f} train_acc={tr_acc:.3f}", flush=True)
+      bptt ep=   0 loss=1.6094 train_acc=0.205
+      bptt ep=  50 loss=1.5856 train_acc=0.256
+      bptt ep= 100 loss=1.5606 train_acc=0.303
+      bptt ep= 150 loss=1.5510 train_acc=0.299
+      bptt ep= 200 loss=1.5438 train_acc=0.308
+      bptt ep= 250 loss=1.5371 train_acc=0.309
+      bptt ep= 300 loss=1.5560 train_acc=0.296
+      bptt ep= 350 loss=1.5359 train_acc=0.304
+    [G3 seed=0] maj=0.253 bptt=0.172 (train 0.286, 752s) orN2=0.183 orWIRE=0.194
+    [n1 seed=1] cached (4s)  maj=0.225 pooled=0.172
+      bptt ep=   0 loss=1.6094 train_acc=0.213
+      bptt ep=  50 loss=1.5792 train_acc=0.257
+      bptt ep= 100 loss=1.5650 train_acc=0.271
+      bptt ep= 150 loss=1.5605 train_acc=0.282
+      bptt ep= 200 loss=1.5572 train_acc=0.281
+      bptt ep= 250 loss=1.5544 train_acc=0.295
+      bptt ep= 300 loss=1.5517 train_acc=0.298
+      bptt ep= 350 loss=1.5992 train_acc=0.263
+    [G3 seed=1] maj=0.225 bptt=0.197 (train 0.289, 752s) orN2=0.214 orWIRE=0.208
+    [n1 seed=2] cached (4s)  maj=0.236 pooled=0.233
+      bptt ep=   0 loss=1.6094 train_acc=0.197
+      bptt ep=  50 loss=1.5662 train_acc=0.251
+      bptt ep= 100 loss=1.5445 train_acc=0.295
+      bptt ep= 150 loss=1.5356 train_acc=0.298
+      bptt ep= 200 loss=1.5279 train_acc=0.308
+      bptt ep= 250 loss=1.5214 train_acc=0.310
+      bptt ep= 300 loss=1.5170 train_acc=0.318
+      bptt ep= 350 loss=1.5161 train_acc=0.332
+    [G3 seed=2] maj=0.236 bptt=0.231 (train 0.312, 763s) orN2=0.228 orWIRE=0.247
+  [G3-R1200] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.200 (need >= 0.388)  frozen_max=0.219  room=-0.019
+      bptt ep=   0 loss=1.6094 train_acc=0.205
+      bptt ep=  50 loss=1.5896 train_acc=0.257
+      bptt ep= 100 loss=1.5633 train_acc=0.293
+      bptt ep= 150 loss=1.5548 train_acc=0.298
+      bptt ep= 200 loss=1.5532 train_acc=0.292
+      bptt ep= 250 loss=1.5442 train_acc=0.299
+      bptt ep= 300 loss=1.5856 train_acc=0.279
+      bptt ep= 350 loss=1.5366 train_acc=0.321
+    [G5 seed=0] maj=0.253 bptt=0.192 (train 0.323, 1242s) orN2=0.197 orWIRE=0.194
+      bptt ep=   0 loss=1.6094 train_acc=0.213
+      bptt ep=  50 loss=1.5937 train_acc=0.237
+      bptt ep= 100 loss=1.5688 train_acc=0.278
+      bptt ep= 150 loss=1.5617 train_acc=0.298
+      bptt ep= 200 loss=1.5571 train_acc=0.303
+      bptt ep= 250 loss=1.5534 train_acc=0.312
+      bptt ep= 300 loss=1.5775 train_acc=0.278
+      bptt ep= 350 loss=1.5469 train_acc=0.322
+    [G5 seed=1] maj=0.225 bptt=0.219 (train 0.316, 1223s) orN2=0.219 orWIRE=0.208
+      bptt ep=   0 loss=1.6094 train_acc=0.197
+      bptt ep=  50 loss=1.5864 train_acc=0.262
+      bptt ep= 100 loss=1.5603 train_acc=0.287
+      bptt ep= 150 loss=1.5432 train_acc=0.292
+      bptt ep= 200 loss=1.5656 train_acc=0.277
+      bptt ep= 250 loss=1.5456 train_acc=0.297
+      bptt ep= 300 loss=1.5357 train_acc=0.309
+      bptt ep= 350 loss=1.6767 train_acc=0.247
+    [G5 seed=2] maj=0.236 bptt=0.239 (train 0.312, 1234s) orN2=0.233 orWIRE=0.247
+  [G5-R1200] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.217 (need >= 0.388)  frozen_max=0.221  room=-0.005
+
+RESCUE WINNER: NONE -- decisive negative stands, phase 2 does not run
