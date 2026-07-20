@@ -1,0 +1,28 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-20T22:03:36.016986Z",
+  "branch": "codex/program-custody-v13-bootstrap",
+  "commit": "6d50a0a1894558e535f8afe0b9f2b62ea37ecdb9",
+  "content_sha256": "cda43f82615a105c6febd2d09b90c1b0c5d0b489bad551f870eee3284ca17160",
+  "id": "20260720T220336Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-cda43f82615a",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a new separately leased Codex task/session under stable alias codex-program-custody-author. Write only the versioned v1.3 preregistration manifest bound to R-prime 220b5b868e95578e715e5fe458c8f36e82835af2/tree 02096394d285b88155b99e24546511bd8d94e6e0, register exactly one freeze_candidate receipt, perform only blocked-to-proposed, hand off, and stop for the role-separated FATAL-capable fresh-program-custody-prereg-referee."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260720T214952Z-codex-program-custody-integrator-46fb0cf5",
+    "status": "complete",
+    "summary": "Completed the clean scope-only v1.3 bootstrap at commit 6d50a0a1894558e535f8afe0b9f2b62ea37ecdb9/tree 361ef307c9f0223184b618b43e82947fe0822c67. The packet remains blocked. The bootstrap adds the four expected v1.3 artifact paths and the exact R-prime 123-path/140-unique-item integration scope while preserving every historical object, byte, negative result, and v1.2 scar. Stable role labels are aliases reused for causal lifecycle replay. V1.3 freshness requires a new Codex task/session, new commits, a new report, and new events; it does not mean an independent person or model and does not constitute replication. The referee remains role-separated from the author and FATAL-capable. No transition, receipt, v1.3 document, merge, build, CI, science, runtime, semantic hostile, WIRE, or N2 action occurred.",
+    "validation": [
+      "Fresh read-only recovery referee PASSed adoption of the attributable bootstrap bytes and stable-alias restoration.",
+      "Pre-handoff foundationctl check --strict PASS: 26 claims, 10 packets, 241 events, 18 organs, 187 Lean nodes.",
+      "Bootstrap diff SHA-256 a08164c5f8c19c08d691d3ebca2079fdf57e3fa6797b89f5e5280001de903743; changed only program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json; 74 insertions and 1 deletion."
+    ]
+  },
+  "schema_version": 1
+}
