@@ -93,6 +93,13 @@ def make_config(mode):
         return dict(mode="smoke", n_train=40, n_heldout=60, n1_settle=8, n2_settle=15,
                     seeds=[0], bptt_epochs=30, bptt_lr=5e-3, bptt_lr_head=5e-2,
                     ep_epochs=4, mouth_inner=10, lam=0.02, lr_mouth=0.01, lr_k=0.15)
+    if mode == "dev1200":
+        # the pre-registered overfit-rescue config (prereg SS4): n_train = bptt_n = 1200, everything
+        # else identical to dev.  A config that passes only here carries n_train=1200 into Phase 2
+        # for ALL arms symmetrically.
+        return dict(mode="dev1200", n_train=1200, n_heldout=360, n1_settle=25, n2_settle=60,
+                    seeds=[0, 1, 2], bptt_epochs=400, bptt_lr=5e-3, bptt_lr_head=5e-2,
+                    ep_epochs=60, mouth_inner=60, lam=0.02, lr_mouth=0.01, lr_k=0.15)
     return dict(mode="dev", n_train=260, n_heldout=360, n1_settle=25, n2_settle=60,
                 seeds=[0, 1, 2], bptt_epochs=400, bptt_lr=5e-3, bptt_lr_head=5e-2,
                 ep_epochs=60, mouth_inner=60, lam=0.02, lr_mouth=0.01, lr_k=0.15)
@@ -836,6 +843,73 @@ def phase1_cmd():
     return results
 
 
+def rescue_cmd():
+    """The pre-registered overfit-rescue contingency (prereg SS4): among N2GATE-FAIL-INFEASIBLE
+    configs with mean (train_acc - heldout_acc) >= 0.25, re-run AT MOST 2 (frozen selection rule:
+    the two LARGEST gaps; ties to grid order) once each at n_train = bptt_n = 1200.  Stops at the
+    first N2GATE-PASS.  Results stored as '<name>-R1200'; a pass sets winner accordingly."""
+    ok, why = prereg_committed()
+    if not ok:
+        sys.exit(f"REFUSED: {why} (prereg-before-stats discipline)")
+    if not os.path.exists(P1_JSON):
+        sys.exit("REFUSED: no phase-1 results (run --phase1 first)")
+    with open(P1_JSON) as f:
+        results = json.load(f)
+    if results.get("winner"):
+        print(f"winner already set ({results['winner']}) -- no rescue needed")
+        return results
+    qual = []
+    for row in GRID:
+        name = row[0]
+        rec = results.get(name)
+        if not rec or "VERDICT" not in rec:
+            continue
+        if not rec["VERDICT"]["TOKEN"].startswith("N2GATE-FAIL-INFEASIBLE"):
+            continue
+        gap = float(np.mean([s["bptt_train_acc"] for s in rec["per_seed"]])
+                    - np.mean([s["bptt"] for s in rec["per_seed"]]))
+        if gap >= 0.25:
+            qual.append((gap, name, row))
+    qual.sort(key=lambda t: -t[0])
+    chosen = qual[:2]
+    print(f"qualifying configs (gap>=0.25): {[(n, round(g,3)) for g, n, _ in qual]}; "
+          f"rescuing (cap 2): {[n for _, n, _ in chosen]}", flush=True)
+    results.setdefault("rescue_selection", {
+        "qualifying": [[n, g] for g, n, _ in qual],
+        "chosen": [n for _, n, _ in chosen],
+        "rule": "two largest mean train-heldout gaps among N2GATE-FAIL-INFEASIBLE, cap 2 (prereg SS4)"})
+    cfg = make_config("dev1200")
+    t0 = time.time()
+    winner = None
+    for gap, name, row in chosen:
+        if winner:
+            break
+        key = f"{name}-R1200"
+        per_seed = results.get(key, {}).get("per_seed", [])
+        for seed in cfg["seeds"][len(per_seed):]:
+            per_seed.append(run_phase1_seed(cfg, row, seed, quiet=False))
+            results[key] = {"per_seed": per_seed}
+            with open(P1_JSON, "w") as f:
+                json.dump(results, f, indent=2, default=float)
+        verdict = adjudicate_phase1(per_seed)
+        results[key]["VERDICT"] = verdict
+        results[key]["grid_row"] = list(row)
+        results[key]["rescue_gap_at_260"] = gap
+        with open(P1_JSON, "w") as f:
+            json.dump(results, f, indent=2, default=float)
+        print(f"  [{key}] TOKEN={verdict['TOKEN']}  bptt={verdict['bptt']:.3f} "
+              f"(need >= {verdict['majority'] + v4g.MARGIN_FEAS:.3f})  "
+              f"frozen_max={verdict['oracle_frozen_max']:.3f}  room={verdict['room']:+.3f}", flush=True)
+        if verdict["TOKEN"] == "N2GATE-PASS":
+            winner = key
+    results["winner"] = winner
+    results["rescue_elapsed_s"] = time.time() - t0
+    with open(P1_JSON, "w") as f:
+        json.dump(results, f, indent=2, default=float)
+    print(f"\nRESCUE WINNER: {winner if winner else 'NONE -- decisive negative stands, phase 2 does not run'}")
+    return results
+
+
 def phase2_cmd():
     ok, why = prereg_committed()
     if not ok:
@@ -848,7 +922,7 @@ def phase2_cmd():
     if not winner:
         sys.exit("REFUSED: phase-1 gate did not pass on any config -- phase 2 does not run (prereg SS4)")
     t0 = time.time()
-    cfg = make_config("dev")
+    cfg = make_config("dev1200" if winner.endswith("-R1200") else "dev")
     row = tuple(p1[winner]["grid_row"])
     cfg2 = grid_cfg2(row, K_ARY=len(v4g.CANDIDATES[TASK_NAME]["fact_pos"]))
     print(f"=== phase 2 on winner {winner}: {cfg2} ===", flush=True)
@@ -903,12 +977,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--phase1", action="store_true")
+    ap.add_argument("--rescue", action="store_true")
     ap.add_argument("--phase2", action="store_true")
     a = ap.parse_args()
     if a.smoke:
         smoke_cmd()
     elif a.phase1:
         phase1_cmd()
+    elif a.rescue:
+        rescue_cmd()
     elif a.phase2:
         phase2_cmd()
     else:

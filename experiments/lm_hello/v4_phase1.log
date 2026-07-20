@@ -1,0 +1,192 @@
+  === config G1: {'name': 'G1', 'form': 'pairlocal', 'wire': 'bank', 'n_bank': 8, 'n_hid': 8, 'beta': 4.0, 'h2': 1.5} ===
+    [n1 seed=0] cached (1s)  maj=0.253 pooled=0.178
+/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v4.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  print(f"      bptt ep={ep:4d} loss={float(loss):.4f} train_acc={tr_acc:.3f}", flush=True)
+      bptt ep=   0 loss=1.6094 train_acc=0.215
+      bptt ep=  50 loss=1.4352 train_acc=0.385
+      bptt ep= 100 loss=1.3950 train_acc=0.400
+      bptt ep= 150 loss=1.3282 train_acc=0.477
+      bptt ep= 200 loss=1.4011 train_acc=0.362
+      bptt ep= 250 loss=1.2828 train_acc=0.492
+      bptt ep= 300 loss=1.2560 train_acc=0.492
+      bptt ep= 350 loss=1.2263 train_acc=0.500
+    [G1 seed=0] maj=0.253 bptt=0.236 (train 0.400, 185s) orN2=0.206 orWIRE=0.236
+    [n1 seed=1] cached (2s)  maj=0.225 pooled=0.228
+      bptt ep=   0 loss=1.6094 train_acc=0.177
+      bptt ep=  50 loss=1.4081 train_acc=0.408
+      bptt ep= 100 loss=1.3576 train_acc=0.431
+      bptt ep= 150 loss=1.4169 train_acc=0.404
+      bptt ep= 200 loss=1.2997 train_acc=0.485
+      bptt ep= 250 loss=1.2767 train_acc=0.481
+      bptt ep= 300 loss=1.4996 train_acc=0.408
+      bptt ep= 350 loss=1.3125 train_acc=0.454
+    [G1 seed=1] maj=0.225 bptt=0.242 (train 0.519, 189s) orN2=0.233 orWIRE=0.231
+    [n1 seed=2] cached (2s)  maj=0.236 pooled=0.206
+      bptt ep=   0 loss=1.6094 train_acc=0.192
+      bptt ep=  50 loss=1.4377 train_acc=0.404
+      bptt ep= 100 loss=1.4706 train_acc=0.354
+      bptt ep= 150 loss=1.3150 train_acc=0.427
+      bptt ep= 200 loss=1.2698 train_acc=0.469
+      bptt ep= 250 loss=1.4290 train_acc=0.392
+      bptt ep= 300 loss=1.2060 train_acc=0.481
+      bptt ep= 350 loss=1.2211 train_acc=0.504
+    [G1 seed=2] maj=0.236 bptt=0.247 (train 0.485, 198s) orN2=0.194 orWIRE=0.192
+  [G1] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.242 (need >= 0.388)  frozen_max=0.221  room=+0.020
+  === config G2: {'name': 'G2', 'form': 'pairlocal', 'wire': 'bank', 'n_bank': 12, 'n_hid': 12, 'beta': 4.0, 'h2': 1.5} ===
+      bptt ep=   0 loss=1.6094 train_acc=0.215
+      bptt ep=  50 loss=1.7316 train_acc=0.212
+      bptt ep= 100 loss=1.4945 train_acc=0.346
+      bptt ep= 150 loss=1.4507 train_acc=0.392
+      bptt ep= 200 loss=1.4223 train_acc=0.388
+      bptt ep= 250 loss=1.4003 train_acc=0.404
+      bptt ep= 300 loss=1.3833 train_acc=0.415
+      bptt ep= 350 loss=1.4659 train_acc=0.400
+    [G2 seed=0] maj=0.253 bptt=0.228 (train 0.404, 233s) orN2=0.219 orWIRE=0.217
+      bptt ep=   0 loss=1.6094 train_acc=0.177
+      bptt ep=  50 loss=1.4589 train_acc=0.385
+      bptt ep= 100 loss=1.3733 train_acc=0.442
+      bptt ep= 150 loss=1.3334 train_acc=0.469
+      bptt ep= 200 loss=1.3653 train_acc=0.465
+      bptt ep= 250 loss=1.3084 train_acc=0.496
+      bptt ep= 300 loss=1.3493 train_acc=0.458
+      bptt ep= 350 loss=1.2856 train_acc=0.500
+    [G2 seed=1] maj=0.225 bptt=0.233 (train 0.512, 230s) orN2=0.261 orWIRE=0.239
+      bptt ep=   0 loss=1.6094 train_acc=0.192
+      bptt ep=  50 loss=1.4715 train_acc=0.385
+      bptt ep= 100 loss=1.4677 train_acc=0.338
+      bptt ep= 150 loss=1.5168 train_acc=0.319
+      bptt ep= 200 loss=1.3670 train_acc=0.400
+      bptt ep= 250 loss=1.6857 train_acc=0.308
+      bptt ep= 300 loss=1.3164 train_acc=0.462
+      bptt ep= 350 loss=1.6328 train_acc=0.308
+    [G2 seed=2] maj=0.236 bptt=0.233 (train 0.515, 233s) orN2=0.192 orWIRE=0.217
+  [G2] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.231 (need >= 0.388)  frozen_max=0.232  room=-0.001
+  === config G3: {'name': 'G3', 'form': 'pairlocal', 'wire': 'bank', 'n_bank': 12, 'n_hid': 12, 'beta': 8.0, 'h2': 2.5} ===
+      bptt ep=   0 loss=1.6094 train_acc=0.215
+      bptt ep=  50 loss=1.4186 train_acc=0.396
+      bptt ep= 100 loss=1.3475 train_acc=0.462
+      bptt ep= 150 loss=2.1007 train_acc=0.292
+      bptt ep= 200 loss=1.2851 train_acc=0.512
+      bptt ep= 250 loss=1.2292 train_acc=0.485
+      bptt ep= 300 loss=1.3069 train_acc=0.454
+      bptt ep= 350 loss=1.2355 train_acc=0.496
+    [G3 seed=0] maj=0.253 bptt=0.250 (train 0.481, 230s) orN2=0.211 orWIRE=0.217
+      bptt ep=   0 loss=1.6094 train_acc=0.177
+      bptt ep=  50 loss=1.3720 train_acc=0.450
+      bptt ep= 100 loss=1.2715 train_acc=0.496
+      bptt ep= 150 loss=1.2405 train_acc=0.496
+      bptt ep= 200 loss=1.1944 train_acc=0.523
+      bptt ep= 250 loss=1.1522 train_acc=0.542
+      bptt ep= 300 loss=1.1309 train_acc=0.523
+      bptt ep= 350 loss=1.6976 train_acc=0.408
+    [G3 seed=1] maj=0.225 bptt=0.233 (train 0.550, 233s) orN2=0.242 orWIRE=0.239
+      bptt ep=   0 loss=1.6094 train_acc=0.192
+      bptt ep=  50 loss=1.3211 train_acc=0.462
+      bptt ep= 100 loss=1.2295 train_acc=0.523
+      bptt ep= 150 loss=1.2296 train_acc=0.512
+      bptt ep= 200 loss=1.1212 train_acc=0.558
+      bptt ep= 250 loss=1.1342 train_acc=0.569
+      bptt ep= 300 loss=1.2030 train_acc=0.512
+      bptt ep= 350 loss=1.1543 train_acc=0.542
+    [G3 seed=2] maj=0.236 bptt=0.200 (train 0.596, 235s) orN2=0.194 orWIRE=0.217
+  [G3] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.228 (need >= 0.388)  frozen_max=0.225  room=+0.003
+  === config G4: {'name': 'G4', 'form': 'laplacian', 'wire': 'bank', 'n_bank': 8, 'n_hid': 8, 'beta': 4.0, 'h2': 1.5} ===
+      bptt ep=   0 loss=1.6094 train_acc=0.215
+      bptt ep=  50 loss=1.4108 train_acc=0.388
+      bptt ep= 100 loss=1.3681 train_acc=0.419
+      bptt ep= 150 loss=1.4149 train_acc=0.404
+      bptt ep= 200 loss=1.3269 train_acc=0.454
+      bptt ep= 250 loss=1.3329 train_acc=0.431
+      bptt ep= 300 loss=1.3556 train_acc=0.473
+      bptt ep= 350 loss=1.2995 train_acc=0.446
+    [G4 seed=0] maj=0.253 bptt=0.219 (train 0.485, 267s) orN2=0.183 orWIRE=0.236
+      bptt ep=   0 loss=1.6094 train_acc=0.177
+      bptt ep=  50 loss=1.3879 train_acc=0.431
+      bptt ep= 100 loss=1.3818 train_acc=0.419
+      bptt ep= 150 loss=1.4141 train_acc=0.438
+      bptt ep= 200 loss=1.3163 train_acc=0.477
+      bptt ep= 250 loss=1.2659 train_acc=0.508
+      bptt ep= 300 loss=1.4014 train_acc=0.419
+      bptt ep= 350 loss=1.2583 train_acc=0.492
+    [G4 seed=1] maj=0.225 bptt=0.203 (train 0.542, 263s) orN2=0.261 orWIRE=0.231
+      bptt ep=   0 loss=1.6094 train_acc=0.192
+      bptt ep=  50 loss=1.4681 train_acc=0.346
+      bptt ep= 100 loss=1.4560 train_acc=0.354
+      bptt ep= 150 loss=1.3435 train_acc=0.438
+      bptt ep= 200 loss=1.3591 train_acc=0.415
+      bptt ep= 250 loss=1.2727 train_acc=0.462
+      bptt ep= 300 loss=1.4142 train_acc=0.373
+      bptt ep= 350 loss=1.2401 train_acc=0.473
+    [G4 seed=2] maj=0.236 bptt=0.231 (train 0.462, 263s) orN2=0.214 orWIRE=0.192
+  [G4] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.218 (need >= 0.388)  frozen_max=0.237  room=-0.019
+  === config G5: {'name': 'G5', 'form': 'laplacian', 'wire': 'bank', 'n_bank': 12, 'n_hid': 12, 'beta': 8.0, 'h2': 2.5} ===
+      bptt ep=   0 loss=1.6094 train_acc=0.215
+      bptt ep=  50 loss=1.4001 train_acc=0.427
+      bptt ep= 100 loss=1.3744 train_acc=0.408
+      bptt ep= 150 loss=1.3011 train_acc=0.473
+      bptt ep= 200 loss=1.2665 train_acc=0.488
+      bptt ep= 250 loss=3.5907 train_acc=0.265
+      bptt ep= 300 loss=1.3086 train_acc=0.438
+      bptt ep= 350 loss=1.2597 train_acc=0.492
+    [G5 seed=0] maj=0.253 bptt=0.233 (train 0.512, 332s) orN2=0.217 orWIRE=0.217
+      bptt ep=   0 loss=1.6094 train_acc=0.177
+      bptt ep=  50 loss=1.3674 train_acc=0.408
+      bptt ep= 100 loss=1.3127 train_acc=0.446
+      bptt ep= 150 loss=1.2520 train_acc=0.504
+      bptt ep= 200 loss=1.2661 train_acc=0.473
+      bptt ep= 250 loss=1.2046 train_acc=0.515
+      bptt ep= 300 loss=1.3435 train_acc=0.446
+      bptt ep= 350 loss=1.2324 train_acc=0.485
+    [G5 seed=1] maj=0.225 bptt=0.244 (train 0.512, 331s) orN2=0.253 orWIRE=0.239
+      bptt ep=   0 loss=1.6094 train_acc=0.192
+      bptt ep=  50 loss=1.3506 train_acc=0.481
+      bptt ep= 100 loss=1.3253 train_acc=0.481
+      bptt ep= 150 loss=1.2116 train_acc=0.523
+      bptt ep= 200 loss=1.2199 train_acc=0.535
+      bptt ep= 250 loss=1.1721 train_acc=0.538
+      bptt ep= 300 loss=1.4961 train_acc=0.362
+      bptt ep= 350 loss=1.0469 train_acc=0.565
+    [G5 seed=2] maj=0.236 bptt=0.222 (train 0.527, 334s) orN2=0.197 orWIRE=0.217
+  [G5] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.233 (need >= 0.388)  frozen_max=0.229  room=+0.005
+  === config G6: {'name': 'G6', 'form': 'pairlocal', 'wire': 'mixed', 'n_bank': 12, 'n_hid': 12, 'beta': 4.0, 'h2': 1.5} ===
+      bptt ep=   0 loss=1.6094 train_acc=0.215
+      bptt ep=  50 loss=1.4586 train_acc=0.362
+      bptt ep= 100 loss=1.4093 train_acc=0.373
+      bptt ep= 150 loss=1.3819 train_acc=0.423
+      bptt ep= 200 loss=1.3523 train_acc=0.423
+      bptt ep= 250 loss=1.2898 train_acc=0.465
+      bptt ep= 300 loss=1.3651 train_acc=0.412
+      bptt ep= 350 loss=1.2649 train_acc=0.492
+    [G6 seed=0] maj=0.253 bptt=0.214 (train 0.350, 230s) orN2=0.225 orWIRE=0.231
+      bptt ep=   0 loss=1.6094 train_acc=0.177
+      bptt ep=  50 loss=1.4430 train_acc=0.377
+      bptt ep= 100 loss=1.3537 train_acc=0.458
+      bptt ep= 150 loss=1.3091 train_acc=0.508
+      bptt ep= 200 loss=1.3553 train_acc=0.458
+      bptt ep= 250 loss=1.2749 train_acc=0.542
+      bptt ep= 300 loss=1.3009 train_acc=0.481
+      bptt ep= 350 loss=1.2330 train_acc=0.554
+    [G6 seed=1] maj=0.225 bptt=0.219 (train 0.515, 231s) orN2=0.225 orWIRE=0.211
+      bptt ep=   0 loss=1.6094 train_acc=0.192
+      bptt ep=  50 loss=1.4795 train_acc=0.358
+      bptt ep= 100 loss=1.8749 train_acc=0.273
+      bptt ep= 150 loss=1.3402 train_acc=0.423
+      bptt ep= 200 loss=1.3468 train_acc=0.408
+      bptt ep= 250 loss=1.2408 train_acc=0.488
+      bptt ep= 300 loss=1.1963 train_acc=0.519
+      bptt ep= 350 loss=3.9004 train_acc=0.212
+    [G6 seed=2] maj=0.236 bptt=0.231 (train 0.331, 231s) orN2=0.181 orWIRE=0.172
+  [G6] TOKEN=N2GATE-FAIL-INFEASIBLE  bptt=0.221 (need >= 0.388)  frozen_max=0.212  room=+0.009
+
+wrote /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v4_results.json (4474s)
+
+=== PHASE-1 GATE TABLE ===
+  G1   maj=0.238 bptt=0.242 orN2=0.211 orWIRE=0.219 room=+0.020 -> N2GATE-FAIL-INFEASIBLE
+  G2   maj=0.238 bptt=0.231 orN2=0.224 orWIRE=0.224 room=-0.001 -> N2GATE-FAIL-INFEASIBLE
+  G3   maj=0.238 bptt=0.228 orN2=0.216 orWIRE=0.224 room=+0.003 -> N2GATE-FAIL-INFEASIBLE
+  G4   maj=0.238 bptt=0.218 orN2=0.219 orWIRE=0.219 room=-0.019 -> N2GATE-FAIL-INFEASIBLE
+  G5   maj=0.238 bptt=0.233 orN2=0.222 orWIRE=0.224 room=+0.005 -> N2GATE-FAIL-INFEASIBLE
+  G6   maj=0.238 bptt=0.221 orN2=0.210 orWIRE=0.205 room=+0.009 -> N2GATE-FAIL-INFEASIBLE
+
+WINNER: NONE -- decisive negative, phase 2 does not run
