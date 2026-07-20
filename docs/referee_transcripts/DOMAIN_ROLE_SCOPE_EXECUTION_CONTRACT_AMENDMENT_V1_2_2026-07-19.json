@@ -1,0 +1,1115 @@
+{
+  "artifact_kind": "domain-role-scope-execution-contract-amendment-v1.2",
+  "authority_boundary": "Finite cooperative OPS control-plane execution evidence only; no OS-sandbox, security-replication, science, physics, theorem, claim, packet-integration, promotion, or Living Mind rung authority.",
+  "base_contract": {
+    "artifact_path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_MANIFEST_V1_0_2026-07-18.json",
+    "artifact_receipt_id": "20260718T214745Z-OPS-DOMAIN-ROLE-SCOPE-artifact-97d065d40381",
+    "bytes": 12979,
+    "commit": "9f616e6f09f1d3d72a689164cd0d3c955dcfa2d0",
+    "gate_role": "execution_manifest",
+    "live_bytes_rule": "The current lifecycle-root bytes and the exact commit blob must both equal this same 12,979-byte SHA-256 identity; checking only packet metadata is insufficient.",
+    "loader_rule": "Load only after exact path/commit/12,979-byte/SHA-256/current-versus-commit-blob equality; decode strict UTF-8 and reject duplicate keys plus every nonfinite number, but preserve the immutable v1.0 serialization as legacy evidence and do not require v1.2 canonical reserialization.",
+    "sha256": "71f27e00b8d1ee339e90eedaf2bc33ada7ee77b8e3d292afd6ee26b3d1ba5ebf",
+    "status": "verified"
+  },
+  "canonical_json": {
+    "allow_nan": false,
+    "duplicate_keys": "reject recursively before schema validation",
+    "encoding": "UTF-8",
+    "ensure_ascii": true,
+    "final_byte": "LF",
+    "indent": 2,
+    "key_order": "lexicographic",
+    "legacy_frozen_exception": "The exact base_contract v1.0 blob is validated by base_contract.loader_rule rather than reserialized; this exception does not apply to any v1.2 carrier.",
+    "missing_keys": "reject",
+    "reserialization": "parsed value must reserialize byte-for-byte identically",
+    "unknown_keys": "reject"
+  },
+  "clone_topology": {
+    "attempt_root": "A is the absent absolute sibling path abs(C) + '.attempt-v1-2'; preflight pins its literal path, resolved path, and parent device/inode identity",
+    "checkout": "git -C C checkout --detach 3d64adc738d34338ddd364f79c0169fc9875b4cf",
+    "clone_argv": [
+      "/opt/homebrew/bin/git",
+      "clone",
+      "--no-local",
+      "--no-hardlinks",
+      "--no-checkout",
+      "L",
+      "C"
+    ],
+    "clone_destination": "C and A are fresh absent nonsymlink paths outside every live worktree and outside each other",
+    "clone_source": "L is the current clean reviewed OPS-DOMAIN-ROLE-SCOPE lineage; L need not equal the target commit",
+    "identity": "pin literal and resolved root, device, inode, Git common directory, HEAD, tree, detached state, porcelain bytes, source identity, and ancestry",
+    "only_execution_location": "Only C may run either target command",
+    "target_commit": "3d64adc738d34338ddd364f79c0169fc9875b4cf",
+    "target_tree": "4ffb9dab6d34ce5cc5f9cf32acc4e89ff9fb7f0a"
+  },
+  "command_contract": {
+    "command_1": {
+      "argv": [
+        "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+        "-m",
+        "unittest",
+        "tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked"
+      ],
+      "capture": "Redirect stdout and stderr separately to fresh temporary raw files; record exit code without set -e truncation.",
+      "cwd": "C",
+      "display_command": "python -m unittest tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked",
+      "name": "focused-domain-role-scope-regression",
+      "operator_invocation_count": 1,
+      "ordinal": 1,
+      "timeout_seconds": 1800,
+      "working_directory": "isolated clone root"
+    },
+    "command_2": {
+      "argv": [
+        "./foundationctl",
+        "check",
+        "--strict"
+      ],
+      "capture": "Redirect stdout and stderr separately to fresh temporary raw files; record exit code without set -e truncation.",
+      "cwd": "C",
+      "display_command": "./foundationctl check --strict",
+      "expected_success_line": "PROGRAM CHECK PASS: 29 claims, 11 packets, 205 events, 18 organs, 189 Lean nodes",
+      "name": "strict-program-check",
+      "operator_invocation_count": 1,
+      "ordinal": 2,
+      "timeout_seconds": 300,
+      "working_directory": "isolated clone root"
+    },
+    "complete_capture_rule": "Command 1 and then command 2 each launch exactly once with check=False; an ordinary nonzero command 1 does not suppress command 2",
+    "incomplete_rule": "A timeout, interruption, launch/capture exception, or incomplete ledger produces no verdict and authorizes no rerun",
+    "raw_stream_rule": "Four separate O_EXCL raw files preserve stdout/stderr bytes; every carrier stores base64, decoded byte count, and SHA-256 without text normalization"
+  },
+  "effective_contract": {
+    "conflict_rule": "Only the exact v1.0 JSON pointers listed in supersession_map are replaced. Every other byte-identified v1.0 pointer remains binding; broad topic prose cannot revive a superseded v1.0 execution path.",
+    "preserved_v1_0_pointers": [
+      "/authority_boundary",
+      "/behavioral_obligations",
+      "/decision_rule/pass_iff",
+      "/decision_rule/fail_if",
+      "/forbidden_work",
+      "/host_environment/architecture",
+      "/host_environment/git_version",
+      "/host_environment/operating_system",
+      "/host_environment/platform_string",
+      "/interpreter",
+      "/scope_candidate",
+      "/strongest_falsifiers",
+      "/top_level_commands"
+    ],
+    "supersession_map": [
+      {
+        "v1_0_pointers": [
+          "/materialization"
+        ],
+        "v1_2_pointers": [
+          "/clone_topology",
+          "/no_follow_no_replace"
+        ]
+      },
+      {
+        "v1_0_pointers": [
+          "/capture_contract"
+        ],
+        "v1_2_pointers": [
+          "/canonical_json",
+          "/official_paths",
+          "/schemas"
+        ]
+      },
+      {
+        "v1_0_pointers": [
+          "/preflight",
+          "/decision_rule/no_rerun"
+        ],
+        "v1_2_pointers": [
+          "/generation_contract",
+          "/lifecycle_contract",
+          "/output_registration",
+          "/precedence",
+          "/verify_contract"
+        ]
+      },
+      {
+        "reason": "v1.2 replaces inherited locale recording with one exact closed sanitized environment used by every target subprocess",
+        "v1_0_pointers": [
+          "/host_environment/locale_rule"
+        ],
+        "v1_2_pointers": [
+          "/sanitized_environment"
+        ]
+      },
+      {
+        "reason": "v1.2 launches exact argv vectors directly with shell disabled and captures each stream through exclusive descriptor-backed raw files, so no shell redirection or pipefail state participates",
+        "v1_0_pointers": [
+          "/host_environment/shell_requirement"
+        ],
+        "v1_2_pointers": [
+          "/command_contract/complete_capture_rule",
+          "/command_contract/raw_stream_rule",
+          "/no_follow_no_replace/creation"
+        ]
+      }
+    ]
+  },
+  "fatal_repairs": {
+    "F1": {
+      "finding": "source materialization had no mechanically satisfiable frozen topology",
+      "repair": "current reviewed L clones with --no-local/--no-hardlinks/--no-checkout into fresh C, then detaches exact target; A is separately frozen"
+    },
+    "F2": {
+      "finding": "log framing and verdict serialization were noncanonical",
+      "repair": "every carrier has an exact closed schema and canonical JSON byte grammar; raw streams are embedded and digest-bound"
+    },
+    "F3": {
+      "finding": "the policy-required verdict artifact and receipt transaction was absent",
+      "repair": "complete log is ordinary verified; verdict is gate_role=verdict verified; exactly two receipts are atomically registered"
+    },
+    "F4": {
+      "finding": "failure tokens were not mapped to complete lifecycle outcomes",
+      "repair": "preflight STOP, post-running incident, complete FAIL, and complete PASS each have exact outputs, receipts, transitions, and role separation"
+    },
+    "F5": {
+      "finding": "v1.1 froze S->R->Q->B, but the mandatory builder close produced an immutable handoff H between R and every lawful report-only Q",
+      "repair": "v1.2 requires the exact linear S2->R2->H2->Q2->B2 generation, where H2 changes only the builder handoff event and two generated views"
+    },
+    "referee_event_id": "20260718T220612Z-OPS-DOMAIN-ROLE-SCOPE-referee-1bd72a28d582",
+    "report_path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_0_2026-07-18.md",
+    "report_sha256": "d44eda37bd5e9258fe8fa981f77a328e40fa2fd748ed16bea396ecf8d5a76214",
+    "v1_1_generation_authority": {
+      "blocked_transition_content_sha256": "35c2e525451e2bc3b22e7f3dc6fae7ec9ba3ef8264e35d3442fc6bd2dbeae3ef",
+      "blocked_transition_event_id": "20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e",
+      "failed_handoff_content_sha256": "9fc5d165960fae98720b31d2c612ba8e1f38cf63b1b0b3ed7ecf46921241368b",
+      "failed_handoff_event_id": "20260719T020922Z-OPS-DOMAIN-ROLE-SCOPE-handoff-9fc5d165960f",
+      "fatal_review_content_sha256": "5fb8f000370ee9cb8fe6e1171dd1c570f350d35209642cef75f13f5a5a7a6bcb",
+      "fatal_review_event_id": "20260719T020714Z-OPS-DOMAIN-ROLE-SCOPE-referee-5fb8f000370e",
+      "report_commit": "c352e25a3829ab89605bb3484682002edb26a740",
+      "report_path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_1_2026-07-18.md",
+      "report_sha256": "693f393bd7c417356ad7d4bf18b4a5b8c2979cef9e7c036a98cb515938cea5dd",
+      "rule": "All four authority objects remain byte-identical to their immutable commits and ancestors of the v1.2 generation; the FATAL is a repair premise, never silently replaced.",
+      "verdict": "FATAL"
+    },
+    "verdict": "FATAL"
+  },
+  "frozen_bindings": {
+    "event_schema": {
+      "bytes": 831,
+      "path": "program/schema/event.schema.json",
+      "sha256": "4f9d7ba3a872b1eb1b3ceb0e795dc67325f1f0500b23d23d90e9cc27e12c4158"
+    },
+    "foundationctl": {
+      "bytes": 259385,
+      "path": "foundationctl",
+      "sha256": "1a0dfec2339e1f04136240b947c75047d58911c39e5c3101c298ef4b11d6a487"
+    },
+    "git": {
+      "path": "/opt/homebrew/bin/git",
+      "version_stdout": "git version 2.44.0\\n"
+    },
+    "host_environment": {
+      "architecture": "arm64",
+      "build_version_stdout": "24G90\\n",
+      "operating_system": "macOS 15.6.1 build 24G90",
+      "platform_string": "macOS-15.6.1-arm64-arm-64bit",
+      "product_version_stdout": "15.6.1\\n",
+      "shell_requirement_disposition": "superseded only at /effective_contract/supersession_map by direct shell-free descriptor capture"
+    },
+    "integration_test": {
+      "bytes": 73605,
+      "path": "tests/test_foundationctl_integration.py",
+      "sha256": "1de10c56cb2f5ff4618846578f80bf351b0ff57229cdfb972c670b6fa225c24c"
+    },
+    "interpreter": {
+      "argv_path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+      "base_prefix": "/Users/parzival/.pyenv/versions/3.11.7",
+      "bytes": 33816,
+      "cache_tag": "cpython-311",
+      "implementation": "CPython",
+      "pip_version": "25.3",
+      "probe_fields": [
+        "architecture",
+        "base_prefix",
+        "cache_tag",
+        "executable",
+        "implementation",
+        "pip_version",
+        "platform_string",
+        "soabi",
+        "venv_prefix",
+        "version",
+        "version_long"
+      ],
+      "probe_rule": "invoke argv_path with -I under sanitized_environment; parse one closed JSON object and require every probe_fields value exactly",
+      "real_path": "/Users/parzival/.pyenv/versions/3.11.7/bin/python3.11",
+      "sha256": "6999015a1fc8a43b8fe5381135cd1b49b0349a77b9717fae9f92d58fd662a8ab",
+      "soabi": "cpython-311-darwin",
+      "venv_prefix": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv",
+      "version": "3.11.7",
+      "version_long": "3.11.7 (main, Jan 13 2024, 11:55:36) [Clang 15.0.0 (clang-1500.1.0.2.5)]"
+    },
+    "packet_schema": {
+      "bytes": 3792,
+      "path": "program/schema/packet.schema.json",
+      "sha256": "2035a574de011fd1730ec767c6a808e407e2490d73d82540c3b0531bd75e980c"
+    },
+    "policy": {
+      "bytes": 9633,
+      "path": "program/policy.json",
+      "sha256": "3d120a85d1fb3e3a764da42ec42ba2e996ed271d8c05823a2a6be3601840c6e1"
+    },
+    "pyvenv_cfg": {
+      "bytes": 336,
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/pyvenv.cfg",
+      "sha256": "8118e5c297f7f33d66eb737e894732b8de72c196ac6dec075608263ad75bf098"
+    },
+    "readme": {
+      "bytes": 11920,
+      "path": "program/README.md",
+      "sha256": "c7d1149558680d81566349fa2417d8c55bd6ed3bacf63ef5b3f2f18f54b180ea"
+    },
+    "target_commit": "3d64adc738d34338ddd364f79c0169fc9875b4cf",
+    "target_tree": "4ffb9dab6d34ce5cc5f9cf32acc4e89ff9fb7f0a"
+  },
+  "generation_contract": {
+    "ancestry": [
+      "Source commit S2 changes exactly the contract and runner paths; both v1.2 packet rows bind S2 and the exact current bytes",
+      "Receipt commit R2 changes exactly packet plus the two artifact events and has sole parent S2",
+      "Builder-handoff commit H2 changes exactly one complete builder handoff event plus generated/program_graph.json and generated/program_status.md and has sole parent R2",
+      "Review-report commit Q2 changes exactly the one v1.2 software-referee report and has sole parent H2",
+      "Review/transition commit B2 changes exactly packet plus the PASS referee event and building->ready_to_fire transition and has sole parent Q2",
+      "The lifecycle HEAD contains the exact linear chain S2->R2->H2->Q2->B2; sibling receipt/handoff/report branches and later reconstruction are rejected"
+    ],
+    "base_execution_manifest": "receipt 97d065d40381 remains gate_role=execution_manifest,status=verified and byte-identical",
+    "current_v1_2": "exactly the contract and runner rows are gate_role=built_candidate,status=verified, share one source commit and one receipt-introduction commit, match their own relational packet/event joins, and every current artifact/referee/transition event plus report is byte-identical to its immutable introduction/review commit blob",
+    "fresh_review": "fresh-role-scope-built-referee, role built_rig_referee, review_kind software, verdict PASS, exact two-receipt cohort",
+    "repair_authority": "the immutable v1.1 FATAL report 693f393b..., review 5fb8f000..., blocked transition 35c2e525..., and failed handoff 9fc5d165... are exact ancestors and remain byte-identical",
+    "rotation": "historical built receipt 7442a33aa517 verified->superseded, closeout receipt df1e82e31347 present->superseded, v1.1 contract receipt d672ae47cf2b present->superseded, and v1.1 runner receipt f522561a96c4 present->superseded; both v1.2 rows present->verified",
+    "stale_or_mixed_generation": "reject"
+  },
+  "lifecycle_contract": {
+    "complete_fail": "canonical log+verdict; exact two-receipt registration; foundation-ci/executor running->adjudicating with reason DOMAIN_ROLE_SCOPE_V1_2_EXECUTION_FAIL verdict_receipt={VERDICT_RECEIPT} log_receipt={LOG_RECEIPT}; distinct fresh-role-scope-adjudicator artifact review then adjudicating->refuted",
+    "complete_pass": "canonical log+verdict; exact two-receipt registration; foundation-ci/executor running->adjudicating with reason DOMAIN_ROLE_SCOPE_V1_2_EXECUTION_PASS verdict_receipt={VERDICT_RECEIPT} log_receipt={LOG_RECEIPT}; distinct fresh-role-scope-adjudicator artifact review then adjudicating->complete",
+    "post_running_incident": "no log/verdict; one incident receipt; foundation-ci/executor running->blocked with reason DOMAIN_ROLE_SCOPE_V1_2_EXECUTION_INCIDENT incident_receipt={INCIDENT_RECEIPT} running_transition={RUNNING_TRANSITION}; no rerun",
+    "post_running_invalid_output": "an orphan/invalid log or verdict, incident collision, partial official publication, or malformed carrier is retained byte-for-byte and receives no artifact receipt; foundation-ci/executor performs a reason-bound running->blocked transition over the retained path/bytes/SHA identities, and only a new versioned reviewed campaign may continue",
+    "post_running_prejournal": "if exact running authority created the exact empty A but journal publication never occurred, recover-closeout first revalidates current preflight, A, C, generation, lifecycle, and running transition, launches zero target commands, and writes one post_running_prejournal incident; any nonempty/partial-journal A is invalidity, not recoverable",
+    "post_running_prelaunch": "if exact journal authority exists but raw creation stopped before launch, recover-closeout first revalidates current preflight, A, C, generation, lifecycle, transition, and every journal crosslink, then accepts only the exact ordered raw-file prefix with no marker, launches zero target commands, and writes one post_running_prelaunch incident binding the journal and prefix",
+    "preauthority_refusal": "failure before exact current built generation plus clean ready_to_fire authority is established writes no official carrier, materializes no clone, launches no target command, and returns STOP",
+    "preflight_publication_impossible": "after trusted authority and output absence, every operational check exception becomes the exact first-failed check in the canonical STOP preflight+incident pair; if a truthful carrier cannot be formed or either exclusive publication fails, preserve any scar and take the explicit blocked invalidity path without a substitute carrier",
+    "preflight_stop": "runner emits canonical preflight STOP plus canonical preflight_stop incident with zero target launches; it performs no Foundation registration; a separately leased executor commits exactly those two files, records exactly one receipt for each, atomically registers both event/row joins, then foundation-ci/executor transitions ready_to_fire->blocked with reason DOMAIN_ROLE_SCOPE_V1_2_PREFLIGHT_STOP preflight_receipt={PREFLIGHT_RECEIPT} incident_receipt={INCIDENT_RECEIPT}; zero target launches; no rerun",
+    "running_launch": "the exact ready_to_fire->running transition by foundation-ci/executor is the durable launch authority; its commit field equals the preflight receipt-registration introduction commit and its reason binds A plus the preflight receipt ID",
+    "void": "reserved for a separate artifact-invalidity review; never a command FAIL or ordinary interruption"
+  },
+  "modes": {
+    "execute": {
+      "argv": [
+        "RUNNER",
+        "execute",
+        "--lifecycle-root",
+        "L"
+      ],
+      "writes": "A journal/markers/raw captures and either official log+verdict or official incident; never both verdict and incident"
+    },
+    "preflight": {
+      "argv": [
+        "RUNNER",
+        "preflight",
+        "--lifecycle-root",
+        "L",
+        "--clone-root",
+        "C"
+      ],
+      "writes": "official preflight; on STOP also official incident; zero target launches"
+    },
+    "recover-closeout": {
+      "argv": [
+        "RUNNER",
+        "recover-closeout",
+        "--lifecycle-root",
+        "L"
+      ],
+      "writes": "only a new O_EXCL incident after exact running/preflight/journal/attempt validation; zero target launches"
+    },
+    "self-check": {
+      "argv": [
+        "RUNNER",
+        "self-check"
+      ],
+      "writes": "memory and disposable temporary self-check directory only; no subprocess"
+    },
+    "verify": {
+      "argv": [
+        "RUNNER",
+        "verify",
+        "--lifecycle-root",
+        "L"
+      ],
+      "writes": "none; status and output bytes must be identical before and after"
+    }
+  },
+  "mutation_controls": [
+    "duplicate, missing, unknown, noncanonical, or nonfinite JSON",
+    "invalid base64, byte count, digest, enum, type, argv, order, cwd, timeout, exit, or observation",
+    "stale, mixed, nonancestor, noncurrent, nonatomically introduced, or current-byte-versus-introduction-blob drifted generation/event/report",
+    "unsuperseded historical built candidate or drifted base 97d execution manifest",
+    "symlink, existing output, overwrite, inode replacement, wrong parent, wrong common directory, or live-worktree overlap",
+    "wrong target commit/tree, branch-attached clone, dirty prelaunch clone, or frozen control-file drift",
+    "wrong transition actor/role/from/to/reason/commit/parent/current HEAD",
+    "missing, duplicated, out-of-order, or extra receipt, launch marker, command, raw stream, output row, or status rotation",
+    "rerun after journal/marker/output collision",
+    "incident and verdict coexistence or orphan log/verdict"
+  ],
+  "no_follow_no_replace": {
+    "ancestry": "every official-path ancestor from L to the leaf and every A/C ancestor is lstat-checked; symlink components are refused",
+    "creation": "A, the journal, both launch markers, four raw files, and every official output use absent-path creation with O_CREAT|O_EXCL or mkdir-equivalent exclusivity",
+    "existing_paths": "any existing file, directory, dangling symlink, or output collision is retained and fails closed",
+    "identity": "record and recheck literal/resolved path plus device/inode for L/C/A/common directories and every durable A carrier before recovery or verification",
+    "replacement": "unlink, truncate, chmod-repair, rename-over, inode substitution, hardlink substitution, and byte repair are prohibited",
+    "repository_objects": "all receipt/report/transition introductions are resolved without following renames, must be immutable ancestors of current HEAD, and every current event/report byte sequence must equal the blob at its exact introduction/review commit"
+  },
+  "official_paths": {
+    "adjudication": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_ADJUDICATION_V1_2_2026-07-19.md",
+    "contract": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_2_2026-07-19.json",
+    "incident": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_INCIDENT_V1_2_2026-07-19.json",
+    "log": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_LOG_V1_2_2026-07-19.json",
+    "preflight": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_PREFLIGHT_V1_2_2026-07-19.json",
+    "referee": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_2_2026-07-19.md",
+    "runner": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_2_2026-07-19.py",
+    "verdict": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_VERDICT_V1_2_2026-07-19.json"
+  },
+  "output_registration": {
+    "complete": {
+      "receipt_calls": 2,
+      "rows": [
+        {
+          "kind": "domain-role-scope-execution-log-v1.2",
+          "status": "verified"
+        },
+        {
+          "gate_role": "verdict",
+          "kind": "domain-role-scope-execution-verdict-v1.2",
+          "status": "verified"
+        }
+      ],
+      "transaction": "one source commit containing exactly log+verdict with sole parent the running-transition introduction, followed by one atomic sole-parent commit containing exactly packet+both artifact events; both events share foundation-ci/executor/session and both ordinary log rows omit gate_role while verdict alone carries gate_role=verdict"
+    },
+    "incident": {
+      "receipt_calls": 1,
+      "row": {
+        "kind": "domain-role-scope-execution-incident-v1.2",
+        "status": "verified"
+      },
+      "transaction": "incident-only source commit with sole parent the running-transition introduction, then atomic sole-parent packet+one-event registration by one foundation-ci/executor session"
+    },
+    "preflight_pass": {
+      "receipt_calls": 1,
+      "row": {
+        "kind": "domain-role-scope-execution-preflight-v1.2",
+        "status": "verified"
+      },
+      "transaction": "preflight-only source commit with sole parent the embedded ready_to_fire lifecycle HEAD, then atomic sole-parent packet+one-event registration by one foundation-ci/executor session"
+    },
+    "preflight_stop": {
+      "receipt_calls": 2,
+      "rows": [
+        {
+          "kind": "domain-role-scope-execution-preflight-v1.2",
+          "status": "verified"
+        },
+        {
+          "kind": "domain-role-scope-execution-incident-v1.2",
+          "status": "verified"
+        }
+      ],
+      "transaction": "runner emission performs no Foundation registration; a separately leased executor makes one source commit containing exactly STOP preflight+incident with sole parent the embedded ready_to_fire lifecycle HEAD, then one atomic sole-parent commit containing exactly packet+both artifact events/rows under one foundation-ci/executor session before ready_to_fire->blocked"
+    },
+    "rule": "Every output path has exactly one Git introduction equal to its packet row commit. Output source commit precedes receipt creation; event+packet registration is atomic with exact changed-path sets and one session; ordinary preflight/log/incident rows omit gate_role entirely; only verdict carries gate_role=verdict; no source/event/row identity may be invented after review"
+  },
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "precedence": [
+    {
+      "condition": "incident exists AND (log exists OR verdict exists)",
+      "outcome": "invalid collision; preserve every byte, create no carrier/receipt, and take the reason-bound blocked invalidity path"
+    },
+    {
+      "condition": "verdict exists AND (log absent OR preflight is not canonical PASS OR verdict/log/crosslinks are invalid)",
+      "outcome": "invalid verdict cohort; preserve every byte, create no carrier/receipt, and take the reason-bound blocked invalidity path"
+    },
+    {
+      "condition": "log exists AND verdict absent",
+      "outcome": "invalid orphan log; preserve every byte, create no incident/verdict/receipt, and take the reason-bound blocked invalidity path"
+    },
+    {
+      "condition": "valid canonical complete log+verdict AND incident absent AND preflight is canonical PASS",
+      "outcome": "complete cohort; recover-closeout refuses; executor registers both then transitions running->adjudicating"
+    },
+    {
+      "condition": "valid canonical incident exists AND log/verdict absent",
+      "outcome": "preflight_stop registers preflight+incident then ready_to_fire->blocked; post-running incomplete registers incident then running->blocked; no rerun"
+    },
+    {
+      "condition": "canonical STOP preflight exists AND incident absent",
+      "outcome": "invalid partial STOP publication; preserve bytes, create no repair carrier/receipt, and take the reason-bound ready_to_fire->blocked invalidity path"
+    },
+    {
+      "condition": "canonical PASS preflight exists AND incident/log/verdict all absent",
+      "outcome": "await exact running authority or, if running authority was consumed and no journal is recoverable, create the versioned pre-journal incident defined by this contract"
+    }
+  ],
+  "sanitized_environment": {
+    "HOME": "/var/empty",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin:/opt/homebrew/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "TMPDIR": "/private/tmp",
+    "TZ": "UTC"
+  },
+  "schemas": {
+    "absent_path_ref": {
+      "properties": {
+        "logical_path": "nonempty absolute path string",
+        "parent": "identity",
+        "real_path": "nonempty canonical resolved path string"
+      },
+      "required_keys": [
+        "logical_path",
+        "parent",
+        "real_path"
+      ],
+      "rules": "logical_path and real_path identify the same absent leaf; parent is the exact existing nonsymlink parent identity; use of a present file, directory, hardlink, or dangling symlink is forbidden"
+    },
+    "check_record": {
+      "properties": {
+        "detail": "string, empty permitted",
+        "id": "enum from check_sequence.order",
+        "ok": "boolean"
+      },
+      "required_keys": [
+        "detail",
+        "id",
+        "ok"
+      ],
+      "rules": "one check ID occurs at most once and its boolean reports the named predicate without exception-class substitution"
+    },
+    "check_sequence": {
+      "item_schema": "check_record",
+      "order": [
+        "official_outputs",
+        "interpreter_git",
+        "lifecycle_frozen_files",
+        "process_census",
+        "clone_destination",
+        "attempt_destination",
+        "target_object",
+        "clone_materialization",
+        "clone_checkout",
+        "clone_identity",
+        "lifecycle_recheck"
+      ],
+      "pass_predicate": "exactly eleven records in order and every ok=true",
+      "stop_predicate": "an exact true prefix followed by exactly one first-failed ok=false record; no later record exists"
+    },
+    "clone_ref": {
+      "properties": {
+        "common_dir": "identity",
+        "detached": "boolean enum true",
+        "head": "lowercase hex40 enum frozen target commit",
+        "porcelain": "stream_record",
+        "root": "identity",
+        "source_root": "identity",
+        "tree": "lowercase hex40 enum frozen target tree"
+      },
+      "required_keys": [
+        "common_dir",
+        "detached",
+        "head",
+        "porcelain",
+        "root",
+        "source_root",
+        "tree"
+      ],
+      "rules": "C is detached at the exact target commit/tree, has a Git common directory distinct from L, and is porcelain-empty whenever launch authority or complete PASS/FAIL evidence is accepted"
+    },
+    "closure_rule": "For every named object below, required_keys is the exact key set, additional properties are forbidden, JSON types/enums/cross-field predicates in rules are normative, and the runner validator must enforce all of them before publication or acceptance.",
+    "command_plan": {
+      "properties": {
+        "argv": "nonempty string array equal to command_contract argv for ordinal",
+        "launch_marker_path": "absolute path string A/command-{ordinal}.launch.json",
+        "ordinal": "integer enum 1 or 2",
+        "stderr_path": "absolute path string A/command-{ordinal}.stderr.raw",
+        "stdout_path": "absolute path string A/command-{ordinal}.stdout.raw",
+        "timeout_seconds": "integer enum 1800 for ordinal 1 or 300 for ordinal 2"
+      },
+      "required_keys": [
+        "argv",
+        "launch_marker_path",
+        "ordinal",
+        "stderr_path",
+        "stdout_path",
+        "timeout_seconds"
+      ],
+      "rules": "journal.commands is exactly [ordinal 1 plan, ordinal 2 plan] with no duplicate path and every path beneath exact A"
+    },
+    "command_record": {
+      "properties": {
+        "argv": "nonempty string array equal to command_contract argv for ordinal",
+        "cwd": "nonempty path string equal to C.real_path",
+        "ended_at": "UTC timestamp",
+        "exit_code": "integer >= -255",
+        "name": "enum focused-domain-role-scope-regression for ordinal 1 or strict-program-check for ordinal 2",
+        "ordinal": "integer enum 1 or 2",
+        "started_at": "UTC timestamp",
+        "stderr": "stream_record",
+        "stdout": "stream_record",
+        "timed_out": "boolean enum false",
+        "timeout_seconds": "integer enum 1800 for ordinal 1 or 300 for ordinal 2"
+      },
+      "required_keys": [
+        "argv",
+        "cwd",
+        "ended_at",
+        "exit_code",
+        "name",
+        "ordinal",
+        "started_at",
+        "stderr",
+        "stdout",
+        "timed_out",
+        "timeout_seconds"
+      ],
+      "rules": "exact frozen argv/hyphenated v1.0 name/ordinal/cwd/timeout; ended_at >= started_at; complete records timed_out=false; separate stdout and stderr stream_record values"
+    },
+    "environment_ref": {
+      "properties": {
+        "HOME": "string enum /var/empty",
+        "LANG": "string enum C",
+        "LC_ALL": "string enum C",
+        "PATH": "string enum frozen sanitized PATH",
+        "PYTHONDONTWRITEBYTECODE": "string enum 1",
+        "PYTHONHASHSEED": "string enum 0",
+        "TMPDIR": "string enum /private/tmp",
+        "TZ": "string enum UTC"
+      },
+      "required_keys": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONHASHSEED",
+        "TMPDIR",
+        "TZ"
+      ],
+      "rules": "must equal sanitized_environment byte-for-byte; no inherited or extra variables enter either target subprocess"
+    },
+    "execution_identity_ref": {
+      "properties": {
+        "host": "closed object exactly equal to preserved v1.0 architecture, Git version, operating system/build, and platform string",
+        "interpreter": "closed object exactly equal to every field of the preserved v1.0 interpreter object"
+      },
+      "required_keys": [
+        "host",
+        "interpreter"
+      ],
+      "rules": "the runner probes every value before PASS and every command frontier; shell_requirement and locale_rule are absent only because their exact JSON pointers are explicitly superseded with reasons"
+    },
+    "file_ref": {
+      "properties": {
+        "bytes": "integer >= 0",
+        "device": "integer >= 0",
+        "inode": "integer >= 1",
+        "link_count": "integer enum 1",
+        "path": "nonempty path string",
+        "sha256": "lowercase hex64"
+      },
+      "required_keys": [
+        "bytes",
+        "device",
+        "inode",
+        "link_count",
+        "path",
+        "sha256"
+      ],
+      "rules": "lstat-verified regular file beneath a no-symlink ancestor chain; link_count=1"
+    },
+    "generation_ref": {
+      "properties": {
+        "builder_handoff_event_id": "OPS-DOMAIN-ROLE-SCOPE handoff event ID",
+        "built_review_event_id": "OPS-DOMAIN-ROLE-SCOPE referee event ID",
+        "built_transition_event_id": "OPS-DOMAIN-ROLE-SCOPE transition event ID",
+        "contract_receipt_event_id": "OPS-DOMAIN-ROLE-SCOPE artifact event ID",
+        "runner_receipt_event_id": "OPS-DOMAIN-ROLE-SCOPE artifact event ID",
+        "source_commit": "lowercase hex40"
+      },
+      "required_keys": [
+        "builder_handoff_event_id",
+        "built_review_event_id",
+        "built_transition_event_id",
+        "contract_receipt_event_id",
+        "runner_receipt_event_id",
+        "source_commit"
+      ],
+      "rules": "IDs are distinct where roles differ and resolve to the exact linear S2->R2->H2->Q2->B2 generation; every current event/report byte sequence equals its immutable introduction/review commit blob"
+    },
+    "identity": {
+      "properties": {
+        "device": "integer >= 0",
+        "inode": "integer >= 1",
+        "link_count": "integer >= 1",
+        "logical_path": "nonempty absolute path string",
+        "real_path": "nonempty canonical resolved path string"
+      },
+      "required_keys": [
+        "device",
+        "inode",
+        "link_count",
+        "logical_path",
+        "real_path"
+      ],
+      "rules": "lstat on a no-symlink ancestor chain must reproduce device/inode/link_count and real_path; identities compared across carriers are exact objects unless a named rule explicitly ignores porcelain only"
+    },
+    "incident": {
+      "properties": {
+        "artifact_kind": "enum domain-role-scope-execution-incident-v1.2",
+        "attempt": "null or identity according to failure_class",
+        "authority_boundary": "string enum frozen authority boundary",
+        "failure_class": "enum preflight_stop, post_running_prejournal, post_running_prelaunch, post_running_incomplete, post_running_interrupted",
+        "generation": "generation_ref",
+        "journal": "null or file_ref according to failure_class",
+        "kind": "enum execution_incident",
+        "launch_counts": "incident_launch_counts",
+        "launch_markers": "array of file_ref with cardinality equal to sum of launch_counts",
+        "lifecycle": "lifecycle_ref",
+        "lifecycle_target": "enum blocked",
+        "message": "nonempty string",
+        "no_rerun": "boolean enum true",
+        "packet": "enum OPS-DOMAIN-ROLE-SCOPE",
+        "preflight": "file_ref at exact official preflight path",
+        "raw_captures": "array of stream_record in raw_stream_sequence order/prefix",
+        "raw_files": "array of raw_file_ref in raw_stream_sequence order/prefix",
+        "rerun_permitted": "boolean enum false",
+        "running_transition_event_id": "null or OPS-DOMAIN-ROLE-SCOPE transition event ID according to failure_class",
+        "schema_version": "string enum 1.1",
+        "timestamp": "UTC timestamp",
+        "token": "enum DOMAIN-ROLE-SCOPE-V1-2-EXECUTION-INCIDENT"
+      },
+      "required_keys": [
+        "artifact_kind",
+        "attempt",
+        "authority_boundary",
+        "failure_class",
+        "generation",
+        "journal",
+        "kind",
+        "launch_counts",
+        "launch_markers",
+        "lifecycle",
+        "lifecycle_target",
+        "message",
+        "no_rerun",
+        "packet",
+        "preflight",
+        "raw_captures",
+        "raw_files",
+        "rerun_permitted",
+        "running_transition_event_id",
+        "schema_version",
+        "timestamp",
+        "token"
+      ],
+      "rules": "preflight ref is always exact; lifecycle_target=blocked and rerun_permitted=false. preflight_stop has null A/journal/transition and zero markers/raw/captures/launches. prejournal has exact A+running transition but null journal and zero markers/raw/captures/launches. prelaunch has exact A/journal, zero markers/launches, and the zero-to-four prefix of [(1,stdout),(1,stderr),(2,stdout),(2,stderr)] with equal captures. Other post-running incidents have that full four-item order and marker cardinality equal to launch counts."
+    },
+    "incident_launch_counts": {
+      "properties": {
+        "focused": "integer enum 0 or 1",
+        "strict": "integer enum 0 or 1"
+      },
+      "required_keys": [
+        "focused",
+        "strict"
+      ],
+      "rules": "strict=1 implies focused=1; preflight_stop, prejournal, and prelaunch require [focused,strict]=[0,0]"
+    },
+    "journal": {
+      "properties": {
+        "attempt": "identity",
+        "clone": "clone_ref",
+        "commands": "array of exactly two command_plan objects in ordinal order",
+        "generation": "generation_ref",
+        "kind": "enum launch_journal",
+        "lifecycle": "lifecycle_ref at stage running",
+        "packet": "enum OPS-DOMAIN-ROLE-SCOPE",
+        "preflight": "file_ref at exact official preflight path",
+        "rerun_permitted": "boolean enum false",
+        "running_transition_event_id": "OPS-DOMAIN-ROLE-SCOPE transition event ID",
+        "schema_version": "string enum 1.1",
+        "timestamp": "UTC timestamp",
+        "token": "enum DOMAIN-ROLE-SCOPE-V1-2-LAUNCH-ARMED"
+      },
+      "required_keys": [
+        "attempt",
+        "clone",
+        "commands",
+        "generation",
+        "kind",
+        "lifecycle",
+        "packet",
+        "preflight",
+        "rerun_permitted",
+        "running_transition_event_id",
+        "schema_version",
+        "timestamp",
+        "token"
+      ],
+      "rules": "before any recovery publication the runner centrally revalidates the journal byte identity and exact current preflight, A, C, generation, lifecycle, and running-transition crosslinks"
+    },
+    "launch_marker": {
+      "properties": {
+        "argv": "nonempty string array equal to command_contract argv for command_ordinal",
+        "command_ordinal": "integer enum 1 or 2",
+        "journal_sha256": "lowercase hex64 equal to exact journal digest",
+        "kind": "enum command_launch_marker",
+        "packet": "enum OPS-DOMAIN-ROLE-SCOPE",
+        "running_transition_event_id": "OPS-DOMAIN-ROLE-SCOPE transition event ID",
+        "schema_version": "string enum 1.1",
+        "timestamp": "UTC timestamp",
+        "token": "enum DOMAIN-ROLE-SCOPE-V1-2-COMMAND-{ordinal}-LAUNCH-CLAIMED"
+      },
+      "required_keys": [
+        "argv",
+        "command_ordinal",
+        "journal_sha256",
+        "kind",
+        "packet",
+        "running_transition_event_id",
+        "schema_version",
+        "timestamp",
+        "token"
+      ],
+      "rules": "O_EXCL immediately before the named command attempt; command 2 marker without command 1 marker is invalid"
+    },
+    "lifecycle_ref": {
+      "properties": {
+        "branch": "nonempty branch string",
+        "common_dir": "identity",
+        "head": "lowercase hex40",
+        "porcelain": "stream_record",
+        "root": "identity",
+        "stage": "enum ready_to_fire, running, blocked, adjudicating, complete, refuted as constrained by carrier",
+        "tree": "lowercase hex40"
+      },
+      "required_keys": [
+        "branch",
+        "common_dir",
+        "head",
+        "porcelain",
+        "root",
+        "stage",
+        "tree"
+      ],
+      "rules": "branch/common_dir/head/root/tree are exact; stage is carrier-specific; current operational authority also enforces the permitted dirty-path set against decoded porcelain bytes"
+    },
+    "log": {
+      "properties": {
+        "artifact_kind": "enum domain-role-scope-execution-log-v1.2",
+        "attempt": "identity",
+        "clone": "clone_ref",
+        "commands": "array [ordinal-1 command_record, ordinal-2 command_record]",
+        "environment": "environment_ref",
+        "execution_identity": "execution_identity_ref",
+        "generation": "generation_ref",
+        "journal": "file_ref",
+        "kind": "enum execution_log",
+        "launch_markers": "array of exactly two file_ref objects in ordinal order",
+        "lifecycle": "lifecycle_ref at stage running",
+        "packet": "enum OPS-DOMAIN-ROLE-SCOPE",
+        "post_run_porcelain": "stream_record whose decoded bytes are empty",
+        "preflight": "file_ref at exact official preflight path",
+        "process_census": "stream_record",
+        "rerun_permitted": "boolean enum false",
+        "running_transition_event_id": "OPS-DOMAIN-ROLE-SCOPE transition event ID",
+        "schema_version": "string enum 1.1",
+        "status": "enum COMPLETE",
+        "timestamps": "time_range",
+        "token": "enum DOMAIN-ROLE-SCOPE-V1-2-EXECUTION-CAPTURE-COMPLETE"
+      },
+      "required_keys": [
+        "artifact_kind",
+        "attempt",
+        "clone",
+        "commands",
+        "environment",
+        "execution_identity",
+        "generation",
+        "journal",
+        "kind",
+        "launch_markers",
+        "lifecycle",
+        "packet",
+        "post_run_porcelain",
+        "preflight",
+        "process_census",
+        "rerun_permitted",
+        "running_transition_event_id",
+        "schema_version",
+        "status",
+        "timestamps",
+        "token"
+      ],
+      "rules": "exactly two complete command records, same C real cwd, marker and journal crosslinks exact, status COMPLETE, rerun_permitted=false"
+    },
+    "materialization_ref": {
+      "properties": {
+        "checkout_stderr": "stream_record",
+        "checkout_stdout": "stream_record",
+        "clone_stderr": "stream_record",
+        "clone_stdout": "stream_record"
+      },
+      "required_keys": [
+        "checkout_stderr",
+        "checkout_stdout",
+        "clone_stderr",
+        "clone_stdout"
+      ],
+      "rules": "each stream binds the exact bytes observed for its one named materialization subprocess. Clone or checkout TimeoutExpired is caught locally before generic STOP normalization; its exact partial stdout/stderr bytes are retained, and None maps to empty only when that stream is truly absent. Only wholly unlaunched steps use the empty stream_record."
+    },
+    "observations": {
+      "properties": {
+        "strict_expected_line_count": "integer >= 0 counted only in command 2 stdout",
+        "unittest_ok_count": "integer >= 0 counted only as exact OK lines in command 1 stderr",
+        "unittest_ran_one_count": "integer >= 0 counted only as exact Ran 1 test timing lines in command 1 stderr"
+      },
+      "required_keys": [
+        "strict_expected_line_count",
+        "unittest_ok_count",
+        "unittest_ran_one_count"
+      ],
+      "rules": "PASS observation vector is exactly [1,1,1] in the required-key order; duplicate, absent, cross-stream, or stderr-only strict lines fail"
+    },
+    "preflight": {
+      "properties": {
+        "artifact_kind": "enum domain-role-scope-execution-preflight-v1.2",
+        "attempt": "absent_path_ref",
+        "checks": "check_sequence",
+        "clone": "null or clone_ref; PASS requires clone_ref",
+        "environment": "environment_ref",
+        "execution_identity": "null or execution_identity_ref; PASS requires execution_identity_ref",
+        "generation": "generation_ref",
+        "kind": "enum preflight",
+        "lifecycle": "lifecycle_ref at stage ready_to_fire",
+        "materialization": "materialization_ref",
+        "packet": "enum OPS-DOMAIN-ROLE-SCOPE",
+        "process_census": "stream_record",
+        "schema_version": "string enum 1.1",
+        "status": "enum PASS or STOP",
+        "strict_expected_line": "string enum frozen strict success line",
+        "target_command_launches": "integer enum 0",
+        "timestamps": "time_range",
+        "token": "enum DOMAIN-ROLE-SCOPE-V1-2-PREFLIGHT-{status}",
+        "transition_reason_template": "exact frozen running-launch reason template binding A and receipt placeholder"
+      },
+      "required_keys": [
+        "artifact_kind",
+        "attempt",
+        "checks",
+        "clone",
+        "environment",
+        "execution_identity",
+        "generation",
+        "kind",
+        "lifecycle",
+        "materialization",
+        "packet",
+        "process_census",
+        "schema_version",
+        "status",
+        "strict_expected_line",
+        "target_command_launches",
+        "timestamps",
+        "token",
+        "transition_reason_template"
+      ],
+      "rules": "after exact generation+ready_to_fire authority and output absence, every operational exception maps to the current check ID and the exact STOP sequence; preauthority failure writes nothing; inability to form/publish the truthful STOP pair is publication-impossible invalidity, never a substitute carrier"
+    },
+    "raw_file_ref": {
+      "properties": {
+        "bytes": "integer >= 0",
+        "command_ordinal": "integer enum 1 or 2",
+        "device": "integer >= 0",
+        "inode": "integer >= 1",
+        "link_count": "integer enum 1",
+        "path": "nonempty absolute path string equal to journal stream path",
+        "sha256": "lowercase hex64",
+        "stream": "enum stdout or stderr"
+      },
+      "required_keys": [
+        "bytes",
+        "command_ordinal",
+        "device",
+        "inode",
+        "link_count",
+        "path",
+        "sha256",
+        "stream"
+      ],
+      "rules": "lstat-verified regular file beneath a no-symlink ancestor chain; link_count=1; array placement must satisfy raw_stream_sequence"
+    },
+    "raw_stream_sequence": {
+      "items": "raw_file_ref",
+      "length": 4,
+      "order": [
+        {
+          "command_ordinal": 1,
+          "stream": "stdout"
+        },
+        {
+          "command_ordinal": 1,
+          "stream": "stderr"
+        },
+        {
+          "command_ordinal": 2,
+          "stream": "stdout"
+        },
+        {
+          "command_ordinal": 2,
+          "stream": "stderr"
+        }
+      ],
+      "rules": "complete log/verdict/incident evidence uses this exact full order; prelaunch incidents may use only its exact zero-to-four prefix; raw_captures has identical cardinality and index alignment"
+    },
+    "runner_mirror_rule": "These schemas are the normative frozen carrier contract. Runner validate_* functions are its executable byte/type/predicate/sequence mirror and may tighten neither authority nor semantics silently; passing runner code cannot substitute for an omitted contract predicate.",
+    "runner_validator_map": {
+      "absent_path_ref": "validate_absent_path_ref",
+      "check_record_and_sequence": "validate_check_records",
+      "clone_ref": "validate_clone_ref",
+      "command_plan": "validate_journal",
+      "command_record": "validate_command_record",
+      "environment_ref": "validate_environment_ref",
+      "execution_identity_ref": "validate_execution_identity_ref",
+      "file_ref": "validate_file_ref",
+      "generation_ref": "validate_generation_ref",
+      "identity": "validate_identity",
+      "incident": "validate_incident",
+      "incident_launch_counts": "validate_incident",
+      "journal": "validate_journal",
+      "launch_marker": "validate_launch_marker",
+      "lifecycle_ref": "validate_lifecycle_ref",
+      "log": "validate_log",
+      "materialization_ref": "validate_materialization",
+      "observations": "validate_verdict and derive_observations",
+      "preflight": "validate_preflight",
+      "raw_file_ref_and_sequence": "validate_raw_file_ref and validate_verdict or validate_incident",
+      "stream_record": "validate_stream",
+      "time_range": "validate_times",
+      "verdict": "validate_verdict"
+    },
+    "stream_record": {
+      "properties": {
+        "base64": "strict RFC 4648 base64 string",
+        "bytes": "integer >= 0",
+        "sha256": "lowercase hex64"
+      },
+      "required_keys": [
+        "base64",
+        "bytes",
+        "sha256"
+      ],
+      "rules": "strict base64 decoding must reproduce exact byte count and SHA-256"
+    },
+    "time_range": {
+      "properties": {
+        "finished_at": "UTC timestamp YYYY-MM-DDTHH:MM:SS[.ffffff]Z",
+        "started_at": "UTC timestamp YYYY-MM-DDTHH:MM:SS[.ffffff]Z"
+      },
+      "required_keys": [
+        "finished_at",
+        "started_at"
+      ],
+      "rules": "finished_at is lexicographically and temporally not earlier than started_at"
+    },
+    "verdict": {
+      "properties": {
+        "artifact_kind": "enum domain-role-scope-execution-verdict-v1.2",
+        "authority_boundary": "string enum frozen authority boundary",
+        "command_exit_codes": "array of exactly two integers in ordinal order",
+        "command_log": "file_ref at exact official log path",
+        "decision": "enum PASS or FAIL derived only by frozen predicate",
+        "generation": "generation_ref",
+        "journal": "file_ref",
+        "kind": "enum execution_verdict",
+        "launch_markers": "array of exactly two file_ref objects in ordinal order",
+        "lifecycle_target": "enum adjudicating",
+        "observations": "observations",
+        "packet": "enum OPS-DOMAIN-ROLE-SCOPE",
+        "preflight": "file_ref at exact official preflight path",
+        "raw_streams": "raw_stream_sequence",
+        "rerun_permitted": "boolean enum false",
+        "running_transition_event_id": "OPS-DOMAIN-ROLE-SCOPE transition event ID",
+        "schema_version": "string enum 1.1",
+        "timestamp": "UTC timestamp",
+        "token": "enum DOMAIN-ROLE-SCOPE-V1-2-EXECUTION-{decision}"
+      },
+      "required_keys": [
+        "artifact_kind",
+        "authority_boundary",
+        "command_exit_codes",
+        "command_log",
+        "decision",
+        "generation",
+        "journal",
+        "kind",
+        "launch_markers",
+        "lifecycle_target",
+        "observations",
+        "packet",
+        "preflight",
+        "raw_streams",
+        "rerun_permitted",
+        "running_transition_event_id",
+        "schema_version",
+        "timestamp",
+        "token"
+      ],
+      "rules": "PASS iff exits=[0,0] and observations=[1,1,1]; otherwise FAIL. raw_streams order is exactly [(1,stdout),(1,stderr),(2,stdout),(2,stderr)]; lifecycle_target=adjudicating; rerun_permitted=false"
+    }
+  },
+  "seal_status": "AUTHOR_REPAIR_CANDIDATE_FROZEN_STATIC_GREEN_NOT_REVIEWED_NOT_EXECUTABLE",
+  "security_boundary": {
+    "forbidden_git_environment": [
+      "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+      "GIT_COMMON_DIR",
+      "GIT_DIR",
+      "GIT_OBJECT_DIRECTORY",
+      "GIT_REPLACE_REF_BASE",
+      "GIT_WORK_TREE"
+    ],
+    "foundation_coord_home": "must be absent",
+    "host_controls": "never bypass, weaken, probe, or route around host security controls",
+    "process_census": "no competing ci/check.sh, lake build, GenViews, named target test, or foundationctl check --strict process outside the wrapper",
+    "prohibited_operations": "no direct ref writes, hook neutralization, alternates/replacement-object experiments, ref packing/GC, crash schedules, authority deletion, chmod repair, unlink repair, or inode replacement"
+  },
+  "self_check": {
+    "allowed_authorship_commands": "Python AST parse, JSON parse, git diff --check, and runner self-check only",
+    "forbidden_authorship_commands": "preflight, clone, execute, recover-closeout, verify against live state, target unittest, strict evidence command, full CI, Lake, science, receipt, transition, or integration",
+    "mutation_scope": "in-memory carriers and a disposable temporary directory outside official paths",
+    "subprocess_rule": "subprocess.run and subprocess.Popen are replaced with throwing sentinels during self-check"
+  },
+  "verify_contract": {
+    "allowed_cohorts": [
+      "preflight plus incident and no verdict",
+      "PASS preflight plus complete log+verdict and no incident"
+    ],
+    "allowed_packet_stages": [
+      "blocked",
+      "adjudicating",
+      "complete",
+      "refuted"
+    ],
+    "registered_outputs": "when a row exists, recompute current/source bytes and SHA, exact kind/gate/status, receipt payload, source parent, receipt-introduction ancestry, byte-equality of every current event/report to its immutable introduction/review blob, and atomic cohort identity",
+    "terminal_rule": "complete and refuted remain verifiable without changing the historical running carrier embedded in log/verdict",
+    "write_rule": "launch zero target commands; write nothing; compare Git porcelain and every official output byte before and after"
+  },
+  "version": "1.1"
+}

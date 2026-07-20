@@ -1,0 +1,19 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T21:36:21.636491Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "69819eb907782d1379e61582eb45bbda4787cdc7",
+  "content_sha256": "d19336c0619ac8f231ab0a281e11a2fd943e3892afe36ab1f6a4fd01a35b939c",
+  "id": "20260718T213621Z-OPS-DOMAIN-ROLE-SCOPE-transition-d19336c0619a",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "blocked",
+    "reason": "Versioned scope/manifest closeout repairing the execution-gate lease defect without code, policy, schema, tests, claims, or science changes; the verified built software remains unchanged.",
+    "role": "builder",
+    "session": "20260718T213527Z-codex-role-scope-builder-63a2a271",
+    "to": "building"
+  },
+  "schema_version": 1
+}

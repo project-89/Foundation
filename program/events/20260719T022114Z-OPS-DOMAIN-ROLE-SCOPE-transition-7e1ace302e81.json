@@ -1,0 +1,19 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T02:21:14.376454Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "894c7c66cc2c8d7d5696283aa3d31f82c4b27b2f",
+  "content_sha256": "7e1ace302e815ff8ddaae236b11eb20cb08078003606831e29c93bdb5f9e4cf7",
+  "id": "20260719T022114Z-OPS-DOMAIN-ROLE-SCOPE-transition-7e1ace302e81",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "built_referee_blocked",
+    "reason": "Versioned v1.2 topology repair authorized by v1.1 FATAL report SHA-256 693f393bd7c417356ad7d4bf18b4a5b8c2979cef9e7c036a98cb515938cea5dd, referee event 20260719T020714Z-OPS-DOMAIN-ROLE-SCOPE-referee-5fb8f000370e, blocked transition 20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e, and failed handoff 20260719T020922Z-OPS-DOMAIN-ROLE-SCOPE-handoff-9fc5d165960f; preserve v1.0/v1.1 bytes and repair only S2-R2-H2-Q2-B2 generation topology.",
+    "role": "builder",
+    "session": "20260719T021913Z-codex-role-scope-builder-11b163e3",
+    "to": "building"
+  },
+  "schema_version": 1
+}

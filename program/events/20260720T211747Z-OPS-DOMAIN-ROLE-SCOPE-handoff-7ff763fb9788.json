@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-20T21:17:47.550463Z",
+  "branch": "codex/domain-role-scope-retirement-builder",
+  "commit": "9e7ea604833e1b5ef843f4175256d170411b56c5",
+  "content_sha256": "7ff763fb9788d5d2edf05ea9e1d58c63770ba33c2a3ed49f5d68dfa9b0a298c4",
+  "id": "20260720T211747Z-OPS-DOMAIN-ROLE-SCOPE-handoff-7ff763fb9788",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct codex-role-scope-integrator must independently verify the blocked transition and orphan byte identities, then retire OPS-DOMAIN-ROLE-SCOPE without adopting or executing the orphan files."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260720T211330Z-codex-role-scope-builder-175ff6d0",
+    "status": "complete",
+    "summary": "Moved OPS-DOMAIN-ROLE-SCOPE from building to blocked on a clean exact descendant of 64e042a. The two v1.2.2 orphan files remain byte-for-byte in the original wt-fluid-ci-count-repair worktree only, unadopted and outside authority; no file content was inspected, no test/build/execution ran, and no original-worktree, generated-view, control-plane, science, semantic, WIRE, or N2 path was modified.",
+    "validation": [
+      "Transition commit 9e7ea604833e1b5ef843f4175256d170411b56c5; foundationctl check --strict PASS: 29 claims, 11 packets, 234 events, 18 organs, 189 Lean nodes; git diff --check PASS; clean tree."
+    ]
+  },
+  "schema_version": 1
+}

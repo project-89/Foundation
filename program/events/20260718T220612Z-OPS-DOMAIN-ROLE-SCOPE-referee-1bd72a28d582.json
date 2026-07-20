@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-18T22:06:12.489825Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "9b88498459d9bbcf934411c6c64c7760c94492d3",
+  "content_sha256": "1bd72a28d58290c9ca385db258268ee7017e0639dca5159e31a6be2ebd7836b1",
+  "id": "20260718T220612Z-OPS-DOMAIN-ROLE-SCOPE-referee-1bd72a28d582",
+  "kind": "referee",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T214816Z-OPS-DOMAIN-ROLE-SCOPE-artifact-df1e82e31347"
+    ],
+    "independence": "Fresh built-rig/software referee session distinct from both role-scope builders, prior referees, executor, and adjudicator; static/read-only challenge only, with no test or execution.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_0_2026-07-18.md",
+    "review_kind": "software",
+    "reviewed_commit": "9b88498459d9bbcf934411c6c64c7760c94492d3",
+    "role": "built_rig_referee",
+    "session": "20260718T220147Z-fresh-role-scope-built-referee-957e8d6e",
+    "sha256": "d44eda37bd5e9258fe8fa981f77a328e40fa2fd748ed16bea396ecf8d5a76214",
+    "summary": "FATAL: v1.0 lacks a mechanically frozen exact-source topology, canonical log/verdict grammar, policy-sufficient verdict receipt transaction, and exhaustive failure-to-lifecycle mapping; unchanged historical implementation evidence is preserved.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}

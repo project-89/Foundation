@@ -1,0 +1,19 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-20T21:14:54.000125Z",
+  "branch": "codex/domain-role-scope-retirement-builder",
+  "commit": "64e042ae35f0bd65b3dff712f8451d689cf760cc",
+  "content_sha256": "d4989f9b6977473ce87fbaf17866572ec8290260396a6f8ef0a0ebfc46c0c7a8",
+  "id": "20260720T211454Z-OPS-DOMAIN-ROLE-SCOPE-transition-d4989f9b6977",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "building",
+    "reason": "The partial v1.2.2 contract and runner bytes were written after the prior clean handoff outside an active lease. They remain preserved byte-for-byte in the original wt-fluid-ci-count-repair worktree but are unadopted and carry no authority; no test, build, or execution occurred. Continuing this operations repair chain is not required for the Living Mind minimal-loop critical path.",
+    "role": "builder",
+    "session": "20260720T211330Z-codex-role-scope-builder-175ff6d0",
+    "to": "blocked"
+  },
+  "schema_version": 1
+}

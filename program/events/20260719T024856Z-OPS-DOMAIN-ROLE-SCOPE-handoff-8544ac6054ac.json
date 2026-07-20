@@ -1,0 +1,30 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T02:48:56.279127Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "ac9e3204e6d79fb19d984dbe07270553a467889d",
+  "content_sha256": "8544ac6054ac02814223662895dc037ce18612190324e1369ed517c270a64243",
+  "id": "20260719T024856Z-OPS-DOMAIN-ROLE-SCOPE-handoff-8544ac6054ac",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh exact-path v1.2.1 builder; mechanically copy v1.2, repair S1/S2 and F1-F8 only, perform static checks, invoke exactly one sentinel self-check, and stop on failure or at uncommitted green bytes for independent preseal audit."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260719T024814Z-codex-role-scope-builder-3f1ecd03",
+    "status": "complete",
+    "summary": "v1.2.1 scope repair complete at packet commit ac9e3204e6d79fb19d984dbe07270553a467889d. Prior failed source 7baf7118b577e9efa66ae5016cdea4571f6967fd/tree 680c524790234a4effa671089d466b72b1b1c02e and closed-session event 20260719T024554Z-OPS-DOMAIN-ROLE-SCOPE-handoff-821ad3cd1298 remain immutable, unreceipted repair authority. Added exactly eight wholly new v1.2.1 paths; no runner rerun, receipt, live mode, target, strict/CI, science, or promotion.",
+    "validation": [
+      "TRANSCRIPTION RECOVERY: prior event 20260719T024554Z-OPS-DOMAIN-ROLE-SCOPE-handoff-821ad3cd1298 was semantically accurate but not byte-exact because shell transcription omitted single quotes. True sole diagnostic line exactly: DOMAIN-ROLE-SCOPE-EXECUTION-RUNNER-V1-2-STOP: event[20260718T230003Z-OPS-DOMAIN-ROLE-SCOPE-handoff-cccccccccccc].kind: expected one of ['artifact', 'referee', 'transition'], got 'handoff'. Exit 1; pre-fix runner 208823 bytes with SHA uncaptured; no rerun.",
+      "S1: sole pre-fix sentinel failed because validate_event omitted handoff; enum then directly corrected and statically context-safe because downstream consumers renarrow kinds, but corrected bytes were not rerun. S2: contract falsely claims AUTHOR_REPAIR_CANDIDATE_FROZEN_STATIC_GREEN_NOT_REVIEWED_NOT_EXECUTABLE while top-level version and runner/carrier schema identities remain 1.1.",
+      "F1: frozen v1.0 manifest receipt-introduction commit, parent, and exact changed-path transaction not bound. F2: generation and terminal-review top-level commit plus review/transition session and reason bindings incomplete. F3: promised canonical PASS-preflight-only cohort rejected by classifier. F4: recovery unconditionally requires A and cannot close A/journal-absent running scar.",
+      "F5: adjudication omitted from official-output frontier checks and verify snapshots. F6: invalid-output blocked path prose-only, retains impossible void language, and lacks exact mechanical carrier. F7: incoherent exit-code/token table; generic exceptions collapse to 1 while recovery/FAIL differ. F8: explicit cooperative-local residual and outer-Python contamination rejection missing. Security-shaped hostile operations remain quarantined.",
+      "Failed current identities: contract 54001 bytes/SHA-256 6a5c17e468862239c8b08ae8e8d881b5e4276fa453693cdf792de81b7d5ef04d; corrected-but-untested runner 208865 bytes/SHA-256 e9550cbdc153b608ad34e940e6351d0c396a52c7117134e886e3c9330f3d4405."
+    ]
+  },
+  "schema_version": 1
+}

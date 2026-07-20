@@ -1,0 +1,30 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T01:51:02.079280Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "4456986ee51dd9cf1742aa274bfd8bd7808fd11a",
+  "content_sha256": "5aed39e92c0479b95635a5a6e352fc48e5f4e7f89659b81a2e8bf3be8cbe048b",
+  "id": "20260719T015102Z-OPS-DOMAIN-ROLE-SCOPE-handoff-5aed39e92c04",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commission a fresh independent built-rig/software referee over exact S/R, both receipt events, and the frozen static self-check; do not transition or execute before a separate PASS."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260719T003247Z-codex-role-scope-builder-3c2251bb",
+    "status": "complete",
+    "summary": "Sealed the OPS-DOMAIN-ROLE-SCOPE v1.1 static author candidate at S 90d92cc469274f5373ba58dbdb9b9f65fed23235 and atomically registered exactly two present built_candidate receipts at R 4456986ee51dd9cf1742aa274bfd8bd7808fd11a; no runner live mode, clone, target test, transition, review, CI, science, or integration occurred.",
+    "validation": [
+      "contract: 51899 bytes; SHA-256 5810c255261a53013ea51bb0cdb14ab0bb795f9b02b5836866a2eaecfb28a87f",
+      "runner: 197477 bytes; SHA-256 6c6081b8c4369e1c788a9257d1373a732211cc132c43c9337a79b72309885b3d",
+      "sentinel self-check: DOMAIN-ROLE-SCOPE-EXECUTION-RUNNER-V1-1-SELF-CHECK-PASS; subprocess.run/Popen blocked; no target launch",
+      "receipts: 20260719T014703Z-OPS-DOMAIN-ROLE-SCOPE-artifact-d672ae47cf2b content d672ae47cf2b8511bb671effd7c68a7a93e37c261ddba4f9b0e7d3c5296222a0; 20260719T014746Z-OPS-DOMAIN-ROLE-SCOPE-artifact-f522561a96c4 content f522561a96c42d9c1e9bf684986c22ae51ab54abab7dec4c599e9eb1ca1b4a5f",
+      "precommit strict: expected bootstrap-only RED for the two uncommitted baselines; post-R strict PASS 29 claims/11 packets/217 events/18 organs/189 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}

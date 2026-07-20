@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-19T02:09:22.328623Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "527c8f04b0e7472e3cc8e54193972bfa67367b33",
+  "content_sha256": "9fc5d165960fae98720b31d2c612ba8e1f38cf63b1b0b3ed7ecf46921241368b",
+  "id": "20260719T020922Z-OPS-DOMAIN-ROLE-SCOPE-handoff-9fc5d165960f",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Builder must issue a versioned topology repair or fresh receipt generation; keep OPS-DOMAIN-ROLE-SCOPE blocked and do not run v1.1."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260719T015632Z-fresh-role-scope-built-referee-9a01ba95",
+    "status": "failed",
+    "summary": "Fresh v1.1 built-rig/software review is FATAL: the otherwise-green contract/runner generation requires report Q to parent receipt commit R exactly, but mandated intake H is already a distinct child of R, so a lawful report-only Q from current HEAD cannot validate.",
+    "validation": [
+      "Static only: exact clean H/tree; S/R/H parent and changed-path audit; canonical JSON and Python AST parse; exact candidate hashes; exact two-receipt content/payload/packet joins and immutable blob checks; v1.0 FATAL scar preservation; runner call-surface review. No runner mode, self-check, strict check, target test, clone, preflight, CI, science, or integration."
+    ]
+  },
+  "schema_version": 1
+}

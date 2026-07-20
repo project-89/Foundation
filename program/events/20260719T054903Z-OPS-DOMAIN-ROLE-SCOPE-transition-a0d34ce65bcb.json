@@ -1,0 +1,19 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T05:49:03.391310Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "fda7085e9ef7435c9c36e725dd8d2b16948fafdd",
+  "content_sha256": "a0d34ce65bcb44ca44491e181e59f685be6f56620982dd1fae11bb37a346c8cb",
+  "id": "20260719T054903Z-OPS-DOMAIN-ROLE-SCOPE-transition-a0d34ce65bcb",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "built_referee_blocked",
+    "reason": "Versioned v1.2.2 repair authorized by official v1.2.1 FATAL report SHA-256 aa5dc0f9d8c9e265a12cb86b241a94529ea7166ab22143923bf10597b9a9bffb, referee event 20260719T052805Z-OPS-DOMAIN-ROLE-SCOPE-referee-1a730e6e7ba9, and blocked transition 20260719T052903Z-OPS-DOMAIN-ROLE-SCOPE-transition-2fc11fe8c1c9; preserve all v1.2.1 bytes and scars, and repair only incident-collision invalidity precedence, the exact ordered six-row PASS rotation, and real UTC-instant comparisons including mixed fractional precision.",
+    "role": "builder",
+    "session": "20260719T054702Z-codex-role-scope-builder-de96835c",
+    "to": "building"
+  },
+  "schema_version": 1
+}

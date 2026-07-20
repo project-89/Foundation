@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-18T22:06:46.546512Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "9b88498459d9bbcf934411c6c64c7760c94492d3",
+  "content_sha256": "2c0e65877e779ef7937fb95ba61a23aec44abcfa996d2c6c508dfa2a27105e11",
+  "id": "20260718T220646Z-OPS-DOMAIN-ROLE-SCOPE-transition-2c0e65877e77",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": "20260718T220612Z-OPS-DOMAIN-ROLE-SCOPE-referee-1bd72a28d582",
+    "from": "building",
+    "reason": "Fresh software review found four execution-contract FATALs: ambiguous exact-source topology, noncanonical log/verdict serialization, no frozen policy-sufficient verdict receipt transaction, and incomplete STOP/FAIL lifecycle mapping.",
+    "role": "built_rig_referee",
+    "session": "20260718T220147Z-fresh-role-scope-built-referee-957e8d6e",
+    "to": "built_referee_blocked"
+  },
+  "schema_version": 1
+}
