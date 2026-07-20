@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "document_id": "CONTROL-PLANE-PROGRAM-INTEGRATION-CUSTODY-PREREG-MANIFEST-V1.3.1",
+  "version": "1.3.1",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "status": "candidate-unfrozen",
+  "evidence_class": "operations-governance-only",
+  "purpose": "Preserve the complete v1.3 custody design while replacing only its ambiguous review-transaction validation wording after the literal v1.3 STOP. V1.3.1 defines the supported prospective validator, ordinary introduction commit, and immediate postcommit strict check as one fail-closed protocol.",
+  "base_contract": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
+    "introduction_commit": "7f8ae244d808ad259da2b44aa8f3929d413e6017",
+    "introduction_tree": "eda0a8bc3a54837dc3344cc6de495c4d875f89c3",
+    "git_blob": "c0bbfe3ef1797fbef57dfcfd305f399e7408a7fc",
+    "bytes": 42093,
+    "sha256": "b4d79437418eee32fd5c600d75fa37d81706aafad5452160059cf6ed14bba76d",
+    "incorporation_rule": "The exact v1.3 bytes are incorporated by this object identity. No paraphrase in v1.3.1 narrows, replaces, or weakens them except the explicitly enumerated transaction-and-recovery delta below.",
+    "inherited_unchanged_sections": [
+      "version_chain",
+      "procedural_freshness_disclosure",
+      "authority_boundary",
+      "host_security_hard_stop",
+      "raw_ancestry_parent_r_prime",
+      "domain_retirement_and_orphan_boundary",
+      "future_l_prime_binding",
+      "wip_contract",
+      "m0_raw_ancestry_contract",
+      "m1_renderer_contract",
+      "tested_object_and_build_evidence_contract",
+      "all static positive and negative predicates except the clarified transaction interpretation of N12",
+      "all outcome boundaries and no-science authority exclusions"
+    ],
+    "exact_inherited_vehicle": {
+      "m0": "One ordinary two-parent raw-ancestry merge with ordered parents [dynamic exact L-prime, 220b5b868e95578e715e5fe458c8f36e82835af2], exact two derived views absent, exact 121 non-view bindings preserved, and strict validation only at committed M0.",
+      "m1": "One sole-parent renderer-only child of exact M0 adding exactly generated/program_graph.json and generated/program_status.md, followed by strict and render checks.",
+      "wip": "Exactly five active packets and exactly two active operations packets at M0 under unchanged policy limits; OPS-DOMAIN-ROLE-SCOPE remains retired.",
+      "security": "Only ordinary porcelain and read-only inspection described by v1.3 are allowed; direct refs, hook weakening, concealment, retries around denials, hostile probes, and every other v1.3 prohibition remain prohibited.",
+      "science": "No science, experiment, runtime application, semantic hostile surface, WIRE, N2, claim, theorem, Living Mind rung, Navier-Stokes, CLR, PDE, or physics authority is added."
+    }
+  },
+  "scientific_and_integration_delta": "NONE",
+  "stopped_v1_3_attempt": {
+    "disposition": "LITERAL-V1.3-STOP-NO-AUTHORITY",
+    "reason": "After the supported review and transition commands created a prospective working transaction, a standalone precommit foundationctl check --strict was invoked. Its deterministic rejection of the uncommitted event introduction fell under v1.3's literal any-validator-rejection STOP. That STOP is accepted as governance evidence and is not relabeled as PASS, a harmless warning, or an out-of-contract diagnostic.",
+    "committed_report": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2026-07-20.md",
+      "commit": "bf2ccfc2d59c286f8be946e0c822516fc37bda22",
+      "tree": "e87df7f1cb8c05af8e6976aaa6be656adab3b2f8",
+      "bytes": 16609,
+      "sha256": "278640b2e7b5c88a4775a8c797b673b997d52f439e380800ebd1df880594ca30",
+      "authority": "none for transition or freeze; historical review prose only"
+    },
+    "working_packet": {
+      "path": "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json",
+      "bytes": 35331,
+      "sha256": "26d859192b91a25469796dfd807fe962ca9ebe035885cde0ff709af47dcf000a",
+      "binary_diff_sha256": "db5cea247ffae0cb602dfa0fe3fc4c378f90a99ed1e968253c007d56afa741c4",
+      "authority": "none",
+      "replay": false,
+      "admissible_transition": false
+    },
+    "failed_referee_event": {
+      "path": "program/events/20260720T231850Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-7c1432aca4e9.json",
+      "event_id": "20260720T231850Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-7c1432aca4e9",
+      "content_sha256": "7c1432aca4e91f379dce770659d99b2861a0bdbd201d41d097498a724be5457d",
+      "bytes": 1540,
+      "file_sha256": "be02db5ea0c2ca0f7ce0962b5d9ecd1554511ddae01eb9fbd60f29fdd8a6df17",
+      "authority": "none",
+      "replay": false,
+      "admissible_transition": false
+    },
+    "failed_transition_event": {
+      "path": "program/events/20260720T231954Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-8a40ed8a2feb.json",
+      "event_id": "20260720T231954Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-8a40ed8a2feb",
+      "content_sha256": "8a40ed8a2feb3f055a6cab083ef0b186dd2d595a5fd46dd1ddcc37f6a9c9f222",
+      "bytes": 2018,
+      "file_sha256": "6e4898980cc43e9c33f5fd2dca05f6a2accbc496d9185cb120cf2cc5f1057874",
+      "authority": "none",
+      "replay": false,
+      "admissible_transition": false
+    },
+    "blocked_handoff_fossil": {
+      "path": "program/events/20260720T233036Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-19f581a3fc7a.json",
+      "event_id": "20260720T233036Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-19f581a3fc7a",
+      "content_sha256": "19f581a3fc7a33b6806c1b2ca3813a7d191a354d744659de680a0b660a12e3ea",
+      "bytes": 1543,
+      "file_sha256": "c55d842e79f06c62fc30fbbf7f138e150a1e9122ae952b9867ab53425eee1676",
+      "authority": "none",
+      "replay": false,
+      "admissible_transition": false
+    },
+    "dirty_state_bindings": {
+      "ordinary_porcelain_text": {
+        "bytes": 338,
+        "sha256": "b3dd97d23d65c51740befc7a2954eaad4b6aadb0f231a761ca75ad0bd56354b3",
+        "serialization": "Recovery-ruling ordinary git status porcelain text bytes, including line terminators, for the exact four-path fossil state."
+      },
+      "porcelain_v1_nul": {
+        "sha256": "5c5aa7b943b1052498eb086afb315422686535e1621511ab7afb78d6aeae6ab5",
+        "serialization": "Separately reverified git status --porcelain=v1 -z raw bytes for the same exact four-path fossil state."
+      },
+      "paths": [
+        "M program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json",
+        "?? program/events/20260720T231850Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-7c1432aca4e9.json",
+        "?? program/events/20260720T231954Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-8a40ed8a2feb.json",
+        "?? program/events/20260720T233036Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-19f581a3fc7a.json"
+      ],
+      "rule": "The text and NUL serializations are distinct controls and neither supersedes the other."
+    },
+    "clean_lineage_exclusion": "Every failed referee, transition, and blocked-handoff event path above must be absent from the clean v1.3.1 lineage. The stopped working packet bytes must not be committed, copied, adopted, replayed, or used as transition evidence. Their byte identities remain named evidence in this amendment only.",
+    "old_candidate_rule": "The committed v1.3 freeze candidate and its receipt remain immutable present history until a future exact v1.3.1 PASS transaction policy-rotates older active freeze candidates to superseded. No hand status edit is allowed."
+  },
+  "v1_3_1_transaction_amendment": {
+    "scope": "This is the sole normative change from v1.3.",
+    "clean_precommand_gate": [
+      "The exact report candidate HEAD and tree are committed and the worktree/index are clean.",
+      "foundationctl check --strict passes at that committed pre-command HEAD.",
+      "foundationctl render --check passes at that committed pre-command HEAD.",
+      "The current session, actor, role, packet stage, report path, reviewed receipt, reviewed commit, and write scope match exactly."
+    ],
+    "supported_prospective_validator": {
+      "definition": "For a new review-bound transition, the transition command's built-in validate_program call with packet_overrides, event_overrides, and live_transition_ids is the sole required pre-introduction validation of the not-yet-committed packet/event transaction.",
+      "requirement": "The supported transition command must exit zero only after its complete prospective packet, referee event, transition event, review evidence, artifact rotation, history, WIP, and policy state validate together.",
+      "stop": "Any record-referee failure, transition failure, built-in prospective-validation rejection, scope failure, or host-security rejection is STOP. Preserve exact state and require a new reviewed version; never bypass, weaken, hide, or retry around it."
+    },
+    "introduction_window": {
+      "begins": "The supported transition command exits zero after persisting its exact prospective packet and transition event while the exact referee event is also uncommitted in the same worktree.",
+      "allowed_actions": [
+        "read-only identity checks of HEAD/tree/session and the exact three-path dirty allowlist",
+        "read-only byte counts, SHA-256 values, JSON parsing, event IDs, content hashes, packet/history/artifact-rotation identities, and git diff --check",
+        "ordinary git add of exactly the packet, referee event, and transition event",
+        "one ordinary git commit introducing exactly those three paths"
+      ],
+      "prohibited_actions": [
+        "standalone foundationctl check --strict",
+        "foundationctl render or foundationctl render --check",
+        "any other validator that assumes uncommitted events already have committed introduction ancestry",
+        "any edit, regeneration, hand status change, event recreation, second record-referee, second transition, retry, stash, reset, amend, bypass, or fourth path"
+      ],
+      "ordinary_commit": "The exact three-path transaction must be introduced by one normal commit with no hook bypass, direct-ref operation, synthetic object, amend, or alternate mechanism.",
+      "commit_stop": "Any staging, hook, normal-commit, path-count, object, identity, or host-security failure is STOP with the exact state preserved and a new reviewed version required."
+    },
+    "immediate_postcommit_gate": {
+      "order": [
+        "Verify the ordinary commit has exactly one parent equal to the reviewed report HEAD and changed exactly the packet, referee event, and transition event.",
+        "Immediately run foundationctl check --strict at the new committed HEAD.",
+        "Immediately run foundationctl render --check at the same committed HEAD before any render or handoff."
+      ],
+      "required_result": "Both validators exit zero and the working tree remains clean before any derived-view refresh or handoff.",
+      "stop": "Any topology, strict, render-check, cleanliness, event-introduction, artifact-replay, or history failure is STOP. The commit is preserved as failed governance ancestry; no reset, amend, revert, deletion, bypass, or retry is authorized without a new reviewed version."
+    },
+    "why_no_precommit_standalone_strict": "Standalone strict resolves historical event-introduction ancestry only from committed HEAD and has no live-transition override interface. Before the ordinary introduction commit it therefore cannot represent a correct new event transaction. Omitting that unsupported invocation is a frozen protocol requirement, not a waiver of validation: the supported prospective validator runs before persistence, and strict plus render-check run immediately after committed introduction.",
+    "artifact_receipt_bootstrap": {
+      "author_protocol": "After this manifest-only commit passes strict and render-check, invoke record-artifact exactly once for the expected v1.3.1 freeze_candidate using the exact active author session, packet, kind, path, and claim OPS-CONTROL-INTEGRITY. Verify only the exact event-plus-packet dirty allowlist and immutable identities, then make one ordinary two-path introduction commit. Do not invoke standalone strict or render-check while that artifact event and packet registration are uncommitted.",
+      "postcommit": "Immediately after the exact two-path commit, foundationctl check --strict and foundationctl render --check must both pass before handoff.",
+      "stop": "Any record-artifact, allowlist, commit, immediate strict, or render-check failure is STOP under the same preserve-and-new-version rule."
+    },
+    "artifact_rotation_on_future_pass": "A fresh exact v1.3.1 PASS review must bind only the new v1.3.1 receipt. The supported policy rotation promotes v1.3.1 present-to-frozen and supersedes every causally older active freeze candidate, including v1.2 frozen and v1.3 present. V1.0 and v1.1 remain superseded. No manual rotation is permitted."
+  },
+  "author_lifecycle": {
+    "required_sequence": [
+      "Commit this v1.3.1 manifest alone.",
+      "Run committed-head strict and render-check.",
+      "Register exactly one new present v1.3.1 freeze_candidate receipt and introduce only its event plus packet in one ordinary commit under the artifact-receipt bootstrap above.",
+      "Run immediate postcommit strict and render-check.",
+      "Create one complete author handoff, render only the two derived views, and commit exactly the handoff event plus generated/program_graph.json and generated/program_status.md.",
+      "Run final strict and render-check, verify clean status and closed author session, and stop for a new role-separated FATAL-capable prereg referee."
+    ],
+    "forbidden": "No packet stage transition, referee report/event, merge, M0/M1 build action, test, Lake, full CI, execution, integration, science, runtime, semantic hostile, WIRE, N2, claim, theorem, or rung action is authorized in the author session."
+  },
+  "fresh_referee_requirement": "A new task/session under the stable assigned referee alias must review the exact v1.3.1 manifest and sole new receipt, explicitly adjudicate the literal v1.3 STOP and the transaction amendment, and may return FATAL. Only an exact PASS may enter the supported transaction protocol.",
+  "outcome_tokens": {
+    "prereg_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-1-PREREG-PASS",
+    "prereg_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-1-PREREG-STOP",
+    "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-1-BUILD-PASS",
+    "build_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-1-BUILD-STOP",
+    "retired": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-1-RETIRED-NO-EXECUTION"
+  },
+  "next_action": "Commit this amendment alone, register exactly one new v1.3.1 freeze_candidate receipt under the frozen artifact-bootstrap protocol, complete the author handoff with only derived-view refresh, close the session, and stop for a fresh FATAL-capable preregistration referee."
+}
