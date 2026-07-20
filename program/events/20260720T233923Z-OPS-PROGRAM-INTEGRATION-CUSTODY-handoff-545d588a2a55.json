@@ -1,0 +1,28 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-20T23:39:23.455494Z",
+  "branch": "codex/program-custody-v131-bootstrap",
+  "commit": "7f99fd855dfd249b120698bde791c93d76d50de6",
+  "content_sha256": "545d588a2a55482aa72c14023b1adbb093ef7f529c32da2067548ab475900c5c",
+  "id": "20260720T233923Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-545d588a2a55",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct codex-program-custody-author session may author only the versioned v1.3.1 preregistration amendment in the new exact scope, bind the stopped v1.3 attempt as non-authoritative governance evidence, register a wholly new freeze candidate, and stop for a new FATAL-capable preregistration review. Do not commit, adopt, delete, retry, or confer authority on the stopped v1.3 transaction; do not merge, render as custody build, run Lake/full CI, or touch science/runtime/semantic hostile/WIRE/N2 paths."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260720T233304Z-codex-program-custody-integrator-f5675b57",
+    "status": "complete",
+    "summary": "Bootstrapped only the v1.3.1 custody artifact/write scope at packet stage proposed. Commit 7f99fd855dfd249b120698bde791c93d76d50de6/tree d264bc516bdd0839f0cb02fa6d0be74513bb684a changes only the custody packet, adds exactly four expected V1_3_1 artifacts and four write-scope paths, preserves v1.2 frozen and v1.3 present, and preserves legacy integration_custody metadata. The stopped v1.3 attempt remains non-authoritative and byte-preserved in its dirty worktree: report commit bf2ccfc2d59c286f8be946e0c822516fc37bda22/tree e87df7f1cb8c05af8e6976aaa6be656adab3b2f8, report 16609 bytes/SHA-256 278640b2e7b5c88a4775a8c797b673b997d52f439e380800ebd1df880594ca30; packet 35331 bytes/SHA-256 26d859192b91a25469796dfd807fe962ca9ebe035885cde0ff709af47dcf000a and binary diff SHA-256 db5cea247ffae0cb602dfa0fe3fc4c378f90a99ed1e968253c007d56afa741c4; uncommitted referee event 1540 bytes/file SHA-256 be02db5ea0c2ca0f7ce0962b5d9ecd1554511ddae01eb9fbd60f29fdd8a6df17/content 7c1432aca4e91f379dce770659d99b2861a0bdbd201d41d097498a724be5457d; uncommitted transition event 2018 bytes/file SHA-256 6e4898980cc43e9c33f5fd2dca05f6a2accbc496d9185cb120cf2cc5f1057874/content 8a40ed8a2feb3f055a6cab083ef0b186dd2d595a5fd46dd1ddcc37f6a9c9f222; stopped-session handoff 1543 bytes/file SHA-256 c55d842e79f06c62fc30fbbf7f138e150a1e9122ae952b9867ab53425eee1676/content 19f581a3fc7a33b6806c1b2ca3813a7d191a354d744659de680a0b660a12e3ea.",
+    "validation": [
+      "Packet diff-check PASS; exactly one packet path changed.",
+      "Post-bootstrap strict PASS: 26 claims, 10 packets, 246 events, 18 organs, 187 Lean nodes.",
+      "Expanded write_scope count 144; LC_ALL=C sorted newline serialization SHA-256 e473c90fa98dbace4eba47a2288ae6506bac4afafa49429ab225c66e3704ba8e."
+    ]
+  },
+  "schema_version": 1
+}
