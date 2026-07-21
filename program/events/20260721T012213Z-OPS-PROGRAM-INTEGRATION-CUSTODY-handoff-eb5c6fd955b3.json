@@ -1,0 +1,27 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-21T01:22:13.437361Z",
+  "branch": "codex/program-custody-v134-scope",
+  "commit": "30dde3ebe442970f09b5a5dd23ae43a338443fc0",
+  "content_sha256": "eb5c6fd955b37919803b7ef525c4fbde32fb618999808190ec051b300b6586c7",
+  "id": "20260721T012213Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-eb5c6fd955b3",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A new separately leased codex-program-custody-author must issue only versioned v1.3.4 from clean scope-bootstrap ancestry. V1.3.4 must bind as immutable no-authority negative ancestry: the unreceipted v1.3.3 draft 185e79feb23dc7a0e79893a63555c26dab282c99/tree 145f92dba67aa16de71470ec0f1826e87bab29aa/blob 3682895691f0b9ddd00b225c2f59077349cfbd6f/24055 bytes/SHA-256 5bc029d438106a8e3b986c1dae262183eafce21b1f0c02f781a4e1bc061b0248; corrected manifest commit c13a8e3163016790f1b636075fc0b355fd3e177b/tree 84842c5f0c5c340f54981c3c0e6b2fffc6b9a093/blob 1fe7a4ddea5d31146a6eaf2178839738e2474c05/28654 bytes/SHA-256 2c24d8f67193e8983152cd0c6872c0c2df6a718986ec64e45f3c088cfe6f4787; duplicate uncommitted artifact fossils 20260721T011430Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-172da6acac30 (1007 bytes, file SHA-256 34c03590687d7499bc7a4cb600c1e2e76644a7a60259cf09f45b73b2c7caac4a, content 172da6acac300c6729ba851ea40bb9a795cde6244c0d90ed5b09da36f5a7d05b) and 20260721T011509Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-0884274d96cf (1007 bytes, file SHA-256 b18fb0b0f9995d8eaba1af84783140cffae472cfefc2299459114cbe8574f973, content 0884274d96cf0b63a5052fc1676116291a5eac464c953dafb628d3ed75caaad0); and blocked handoff fossil 20260721T011737Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-36fe581a951f (2305 bytes, file SHA-256 8cc6dd9247c667697a6c8de7834ee47699cfe50b68a0f6479fe87f31f50064c6, content 36fe581a951f934623b2da844507cd1c728d5554af079c23ff1d27ebfc6e3942). None of those three untracked fossils may be copied, committed, registered, replayed, deleted by the stopped worktree custodian, or used as authority. V1.3.4 must preserve the corrected exact-session/same-task-epilogue grammar, add a fail-closed no-retry command completion protocol for slow tool responses, register one wholly new freeze candidate exactly once, reopen only referee_blocked-to-proposed, close truthfully, and stop for a new role-separated FATAL-capable referee. No merge, build, test, Lake/full CI, execution, integration, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, or rung action before exact new PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260721T011950Z-codex-program-custody-integrator-780d997a",
+    "status": "complete",
+    "summary": "Bootstrapped only the V1.3.4 expected artifact paths, packet write scope, and exact negative-ancestry successor instruction from clean c13a8e3. No v1.3.3 fossil was copied or adopted; no receipt, transition, merge, build, test, CI, execution, integration, or science.",
+    "validation": [
+      "Packet-only commit 30dde3ebe442970f09b5a5dd23ae43a338443fc0 tree 97a2381be6c7b8669a46bb9e862bc3e4e55ed055; strict PASS 26 claims, 10 packets, 255 events, 18 organs, 187 Lean nodes.",
+      "Write scope now contains 156 unique paths with LC_ALL=C sorted one-LF digest f60aef22e6dbc1ace79029185b732d1fb425dabe1220c531054fbd06850ee456."
+    ]
+  },
+  "schema_version": 1
+}
