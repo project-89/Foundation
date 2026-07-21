@@ -1,0 +1,27 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-21T02:17:54.990189Z",
+  "branch": "codex/program-custody-v135-scope",
+  "commit": "4f4f3e940b9b6ff25f096028cafb8f89e044fdbf",
+  "content_sha256": "b5d883dc00d565c3e49aac6048e4bafd7f213ee20386f7b1af68025e4994a60c",
+  "id": "20260721T021754Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-b5d883dc00d5",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A new separately leased codex-program-custody-author must issue only V1.3.5 from this clean frozen V1.3.4 authority. Bind as immutable no-authority negative ancestry the stopped V1.3.4 builder worktree at HEAD/tree 8ac3a2ff0f558ed1523bb8aa7c38005563157f5e/22ecf26c2d76061fab3eedac5d689f1408cd6f94, its uncommitted transition fossil 20260721T020910Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-51a15900f2c0 (792 bytes, file SHA-256 74abd8d619cc318a43b7ecc3ccbaf725741a7c9301409948ba95b69c9b5ccfc8, content 51a15900f2c0ffac19327912e77533d90eb233ab06f61d89e863e14b2060fbc7), and blocked handoff fossil 20260721T021322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-f63e59321cc8 (1981 bytes, file SHA-256 4c4cd95a26250df1338f3bb88cef50c0f1cdede7cf685066c4b26ac0fb0102fd, content f63e59321cc8caccd6e0c1503021bd41013f3e9d8aec340036bb06e7e30f9291). Neither fossil or dirty packet may be adopted, copied, committed, registered, replayed, or used as authority. V1.3.5 must preserve single-use no-retry dispatch but replace wrapper-exit dependence with separately reviewed command-specific quiescent durable-state witnesses for artifact, transition, referee, handoff, and render: pin exact pre-state, argv/cwd/foundationctl blob, actor/session and unique dispatch; prove no matching live process; require exactly the complete deterministic post-state and no extra path; require independent read-only verification; absence/partial/extra/live-process ambiguity remains STOP. Only a wholly new V1.3.5 receipt/review/builder event may proceed. No merge, build, test, Lake/full CI, execution, integration, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, or rung action before exact new PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260721T021443Z-codex-program-custody-integrator-2960d48c",
+    "status": "complete",
+    "summary": "Bootstrapped only V1.3.5 expected paths, write scope, and exact state-based recovery direction from clean frozen V1.3.4 authority.",
+    "validation": [
+      "Packet-only commit 4f4f3e940b9b6ff25f096028cafb8f89e044fdbf tree a7bbef66a7f376dbd1c4b46cb725cc82773370de; strict PASS 26/10/262/18/187.",
+      "Write scope 160 unique paths, sorted LF digest 715cee0f8fbecda6439a771e8b91a0a02d262c67e7ffa0f8f1bcb54517330397."
+    ]
+  },
+  "schema_version": 1
+}
