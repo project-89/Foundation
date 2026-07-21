@@ -206,9 +206,13 @@
       "status": "expected"
     },
     {
+      "bytes": 30777,
+      "commit": "3dd13071888af6cf4ccc68cf78b90315b9eccd32",
       "kind": "program-integration-custody-builder-completion-amendment",
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILDER_COMPLETION_AMENDMENT_V1_3_5_2026-07-21.json",
-      "status": "expected"
+      "receipt_event_id": "20260721T033522Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-eae6eb992721",
+      "sha256": "4cec5b0f01b3987eccd5e6b1f2928eabba28df7dc043bfb433564e9ca4ef4249",
+      "status": "present"
     },
     {
       "kind": "program-integration-custody-builder-completion-amendment-referee",
@@ -455,7 +459,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "A new separately leased codex-program-custody-author must issue only the non-gating V1.3.5 builder-completion amendment from this clean frozen V1.3.4 authority. Preserve V1.3.4 ordinals 1-7 and frozen receipt as immutable authority; do not reopen, refreeze, rotate, supersede, or create another freeze candidate. Bind as immutable absent/no-authority negative ancestry the stopped V1.3.4 builder transition fossil 20260721T020910Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-51a15900f2c0 (792 bytes, file SHA-256 74abd8d619cc318a43b7ecc3ccbaf725741a7c9301409948ba95b69c9b5ccfc8, content 51a15900f2c0ffac19327912e77533d90eb233ab06f61d89e863e14b2060fbc7), blocked handoff fossil 20260721T021322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-f63e59321cc8 (1981 bytes, file SHA-256 4c4cd95a26250df1338f3bb88cef50c0f1cdede7cf685066c4b26ac0fb0102fd, content f63e59321cc8caccd6e0c1503021bd41013f3e9d8aec340036bb06e7e30f9291), and paused incorrect-scope handoff 20260721T022510Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-aa6b19043c3d (1348 bytes, file SHA-256 b0793d6f1cc436ee0f5e45ba258f539a1ea6ce69b1b03b89170ec6b1201f08cc, content aa6b19043c3dc736456e7e0cdd450425b0d43694a4431ef1ff050fd5f2923a5a). V1.3.5 adds a separately enumerated amendment/receipt/author-handoff/report/referee-event/referee-handoff prefix before a wholly new replacement builder transition; packet remains frozen until that final transition. The amendment must preserve single-use no-retry dispatch and define command-specific quiescent durable-state witnesses for artifact, transition, referee, handoff, and render: exact pre-state, argv/cwd/foundationctl blob, actor/session and unique dispatch; no matching live process; complete unique deterministic post-state and no extra path; independent read-only verification; absence/partial/extra/live-process ambiguity STOP. No merge, build, test, CI, execution, integration, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, or rung action before exact fresh amendment PASS and replacement builder transition.",
+  "next_action": "After exact amendment receipt registration and author handoff/view closeout, a genuinely fresh FATAL-capable amendment referee reviews only the exact V1.3.5 amendment receipt against the official frozen V1.3.4 authority and every named fossil. No merge, builder, CI, execution, or science.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
