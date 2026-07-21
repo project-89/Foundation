@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "document_id": "CONTROL-PLANE-PROGRAM-INTEGRATION-CUSTODY-PREREG-MANIFEST-V1-3-4",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "version": "1.3.4",
+  "status": "candidate_for_fresh_review",
+  "evidence_class": "operations",
+  "purpose": "Preserve the exact reviewed v1.3 custody vehicle while making the v1.3.3 duplicate receipt dispatch a permanent no-authority scar and freezing a fail-closed single-dispatch protocol that cannot retry after delayed or indeterminate tool completion.",
+  "authority_boundary": {
+    "inheritance": "The complete normative bytes of v1.3 at docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json and the explicit v1.3.3 session/commit grammar at commit c13a8e3163016790f1b636075fc0b355fd3e177b are incorporated. R-prime, the 123-path cohort, 121 non-view bindings, M0, M1, WIP limits, ordinary-commit requirements, host-security stops, tested-object chronology, role separation, no-execution retirement, and every no-science exclusion remain unchanged except where this version replaces version labels, base/grammar identities, fossil handling, and mutation-command completion rules.",
+    "scientific_delta": "NONE",
+    "forbidden": "No merge, build, test, Lake/full CI, execution, integration, production runtime change, semantic hostile surface, WIRE, N2, experiment, claim promotion, theorem promotion, architecture rung credit, or Living Mind capability is authorized by authoring or preregistration."
+  },
+  "scope_bootstrap": {
+    "base_commit": "00cc7f8cee159c2ea420f20fb8e26d72c96c6416",
+    "base_tree": "5e129af00f3f97c4246f066fc4995fb2664671f7",
+    "packet_commit": "30dde3ebe442970f09b5a5dd23ae43a338443fc0",
+    "packet_tree": "97a2381be6c7b8669a46bb9e862bc3e4e55ed055",
+    "handoff_event_id": "20260721T012213Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-eb5c6fd955b3",
+    "handoff_content_sha256": "eb5c6fd955b37919803b7ef525c4fbde32fb618999808190ec051b300b6586c7",
+    "handoff_file_sha256": "14bbc12a5a7fbba6892468a9b1fb01fc3a488f3abee559bbc1bef2f14cc34aa7",
+    "handoff_bytes": 3471,
+    "handoff_blob": "7239ebf588f978364db40f7e0b9b62ea23b9916b",
+    "write_scope_count": 156,
+    "write_scope_list_sha256": "f60aef22e6dbc1ace79029185b732d1fb425dabe1220c531054fbd06850ee456",
+    "packet_stage": "referee_blocked",
+    "rule": "This exact clean sole-parent scope lineage is the only V1_3_4 authoring base."
+  },
+  "v1_3_3_negative_ancestry": {
+    "draft": {
+      "commit": "185e79feb23dc7a0e79893a63555c26dab282c99",
+      "tree": "145f92dba67aa16de71470ec0f1826e87bab29aa",
+      "blob": "3682895691f0b9ddd00b225c2f59077349cfbd6f",
+      "bytes": 24055,
+      "sha256": "5bc029d438106a8e3b986c1dae262183eafce21b1f0c02f781a4e1bc061b0248",
+      "authority": "NONE; never receipted"
+    },
+    "corrected_candidate": {
+      "commit": "c13a8e3163016790f1b636075fc0b355fd3e177b",
+      "tree": "84842c5f0c5c340f54981c3c0e6b2fffc6b9a093",
+      "blob": "1fe7a4ddea5d31146a6eaf2178839738e2474c05",
+      "bytes": 28654,
+      "sha256": "2c24d8f67193e8983152cd0c6872c0c2df6a718986ec64e45f3c088cfe6f4787",
+      "pre_receipt_challenger": "PASS before dispatch; later invalidated operationally by duplicate accepted dispatch, not by a scientific or M0/M1 defect",
+      "authority": "NONE; no packet receipt registration or transition"
+    },
+    "untracked_fossils": [
+      {
+        "id": "20260721T011430Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-172da6acac30",
+        "kind": "artifact",
+        "bytes": 1007,
+        "file_sha256": "34c03590687d7499bc7a4cb600c1e2e76644a7a60259cf09f45b73b2c7caac4a",
+        "content_sha256": "172da6acac300c6729ba851ea40bb9a795cde6244c0d90ed5b09da36f5a7d05b",
+        "payload_commit": "c13a8e3163016790f1b636075fc0b355fd3e177b"
+      },
+      {
+        "id": "20260721T011509Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-0884274d96cf",
+        "kind": "artifact",
+        "bytes": 1007,
+        "file_sha256": "b18fb0b0f9995d8eaba1af84783140cffae472cfefc2299459114cbe8574f973",
+        "content_sha256": "0884274d96cf0b63a5052fc1676116291a5eac464c953dafb628d3ed75caaad0",
+        "payload_commit": "c13a8e3163016790f1b636075fc0b355fd3e177b"
+      },
+      {
+        "id": "20260721T011737Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-36fe581a951f",
+        "kind": "blocked_handoff",
+        "bytes": 2305,
+        "file_sha256": "8cc6dd9247c667697a6c8de7834ee47699cfe50b68a0f6479fe87f31f50064c6",
+        "content_sha256": "36fe581a951f934623b2da844507cd1c728d5554af079c23ff1d27ebfc6e3942"
+      }
+    ],
+    "cause": "The first record-artifact process remained active behind a delayed no-output tool response. A diagnostic retry dispatched the same mutating command before the first completion became visible. Both commands exited zero and created distinct valid own-session events.",
+    "conservation_rule": "The three fossils remain byte-for-byte only in the stopped v1.3.3 worktree. They are deliberately absent from this clean lineage and may not be copied, staged, committed, registered, replayed, selected, deleted by the stopped-worktree custodian, quarantined, or used as review/transition authority. Their identities are evidence of the STOP, not Foundation events in this lineage."
+  },
+  "single_dispatch_completion_protocol": {
+    "scope": "Every mutation-producing foundationctl command in the V1_3_4 author, referee, builder, built-referee, blocker, and retirement lifecycle, including record-artifact, record-referee, transition, handoff, and render.",
+    "pre_dispatch": [
+      "Bind exact clean HEAD/tree, active session ID, actor/role, argv byte vector, cwd, expected dirty allowlist, and a unique local dispatch label before invocation.",
+      "Prove no earlier process or dispatch with the same semantic mutation is active and no expected output event already exists.",
+      "For record-artifact, prove the V1_3_4 manifest is committed, immutable, exact-path expected, and has no V1_3_4 receipt event or packet registration."
+    ],
+    "dispatch": "Issue exactly one process invocation. The dispatch count becomes consumed when the process is launched, not when output is observed. A timeout, delayed response, missing trailer, lost process handle, UI restart, tool-cell completion ambiguity, or empty output never restores authority to dispatch again.",
+    "completion": "If the original process handle remains available, poll only that exact handle without writing stdin and without launching another command until it exits or the host declares it unavailable. After exit, use read-only status/process/file inspection to bind the exact outcome. Polling the original handle is not a second command dispatch.",
+    "indeterminate": "If the exact process handle is lost or completion cannot be proven, STOP immediately. Preserve every observed output byte/path, make no packet edit, do not retry, and require a new version. Absence of an event is not permission to retry.",
+    "success": "Only one zero exit plus exactly one expected event/output and no extra path may proceed. Verify identities read-only, then perform only the preregistered packet registration or commit. A second event, second process, unexpected path, or ambiguous completion is STOP.",
+    "forbidden": "No diagnostic retry, duplicate mutation, reconstructed command, second terminal, replacement task, process kill/restart, deletion, selection, concealment, reset, stash, amend, hook bypass, or post-hoc equivalence claim."
+  },
+  "static_path_contract": {
+    "inherited_table": "All 12 exact PRESENT-IMMUTABLE or ABSENT-THROUGH-L-PRIME rows in the corrected v1.3.3 manifest remain binding at the v1.3.4 base and every grammar commit, with the v1.3.3 manifest now exact PRESENT-IMMUTABLE at blob 1fe7a4ddea5d31146a6eaf2178839738e2474c05, 28654 bytes, SHA-256 2c24d8f67193e8983152cd0c6872c0c2df6a718986ec64e45f3c088cfe6f4787.",
+    "v1_3_3_absences": [
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_3_2026-07-20.md",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_3_2026-07-20.json",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_3_2026-07-20.md"
+    ],
+    "v1_3_4_manifest": "Absent at base; introduced exactly once at ordinal 1, then immutable through L-prime. Its exact commit/tree/blob/bytes/SHA-256 is bound before receipt and by the build manifest.",
+    "v1_3_4_referee": "Absent through ordinal 4; introduced exactly once at ordinal 5, then immutable through L-prime.",
+    "v1_3_4_build_paths": "The V1_3_4 build manifest and built-referee report remain absent from tree, index, and worktree through L-prime.",
+    "modify_restore": "Compute every parent-to-child path/blob delta and cumulative union. Endpoint equality cannot excuse any intermediate mutation."
+  },
+  "session_identity_contract": {
+    "author_session_id": "20260721T012529Z-codex-program-custody-author-a7a255de",
+    "author": "This exact session, actor codex-program-custody-author and role author owns ordinals 1 through 4. No replacement or second author session.",
+    "referee_session_symbol": "REFEREE_SESSION_ID",
+    "referee": "One future newly created session, actor fresh-program-custody-prereg-referee and role referee owns ordinals 5 through 7. The same ID binds report custody, referee event, transition, handoff, and build table.",
+    "builder_session_symbol": "BUILDER_SESSION_ID",
+    "builder": "One future newly created session, actor codex-program-custody-builder and role builder owns ordinal 8 and inherited M0/M1 build.",
+    "disequality": "AUTHOR_SESSION_ID, REFEREE_SESSION_ID, and BUILDER_SESSION_ID are pairwise distinct and begin only after the preceding closeout is clean, render-current, and session-absent.",
+    "terminal_epilogue": "For ordinals 4 and 7, immediately before handoff the active exact session leases both views and owns its future event path. Supported handoff creates exactly its own event and closes the session. The same exact task then has one nondelegable terminal epilogue: one canonical render dispatch under single_dispatch_completion_protocol, stage exactly its handoff event plus the two views, one ordinary commit, then read-only strict/render/clean/session-absent checks. No replacement task/session/actor/integrator/delegate may resume; interruption is STOP/new version."
+  },
+  "next_action_contract": {
+    "author_successor_referee": "After the exact V1_3_4 author handoff event and both canonical views are committed and strict/render-check/clean/session-absent gates pass, one new FATAL-capable fresh-program-custody-prereg-referee must review only the exact V1_3_4 receipt at that clean closeout HEAD. No author retry, merge, build, CI, execution, or science.",
+    "pass_successor_builder": "After exact PASS referee handoff/view closeout and final gates, one distinct codex-program-custody-builder may start and perform only the V1_3_4 frozen-to-building transition before inherited M0/M1. No merge begins before clean strict-valid L-prime.",
+    "fatal_successor_author": "After exact FATAL referee handoff/view closeout and final gates, a distinct author may issue only the next versioned repair. No retry, freeze, builder, merge, build, CI, execution, or science.",
+    "builder_m0_m1": "Construct only the exact v1.3-inherited V1_3_4 M0/M1 custody vehicle: recompute/bind L-prime and R-prime, ordinary two-parent M0 with both views absent and all 121 bindings intact, committed-M0 strict, then sole-parent renderer-only M1 with exactly both views and strict/render-check."
+  },
+  "ordered_l_prime_commit_grammar": {
+    "base": "00cc7f8cee159c2ea420f20fb8e26d72c96c6416",
+    "topology": "PASS L-prime is exactly the eighth sole-parent descendant of base. First-parent and all-exclusive lists equal these eight commits in order. No side merge, extra commit, amend, rebase, cherry-pick, squash, copied event, modify-restore, or unlisted path.",
+    "commits": [
+      {
+        "ordinal": 1,
+        "name": "AUTHOR-MANIFEST",
+        "session": "AUTHOR_SESSION_ID",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "paths": ["docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_4_2026-07-21.json"],
+        "rule": "One manifest-only introduction."
+      },
+      {
+        "ordinal": 2,
+        "name": "AUTHOR-RECEIPT-NEXT-ACTION",
+        "session": "AUTHOR_SESSION_ID",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 2,
+        "paths": ["exactly one new V1_3_4 artifact event", "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"],
+        "rule": "Dispatch record-artifact exactly once under single_dispatch_completion_protocol; register only that receipt and atomically replace packet next_action with author_successor_referee; one ordinary two-path commit; committed-head strict PASS; views expected stale."
+      },
+      {
+        "ordinal": 3,
+        "name": "AUTHOR-REOPEN-NEXT-ACTION",
+        "session": "AUTHOR_SESSION_ID",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 2,
+        "paths": ["exactly one referee_blocked-to-proposed transition event", "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"],
+        "rule": "Dispatch supported transition exactly once with --next-action byte-equal author_successor_referee; built-in prospective validator only; one ordinary commit; strict PASS; no render."
+      },
+      {
+        "ordinal": 4,
+        "name": "AUTHOR-HANDOFF-VIEWS",
+        "session": "AUTHOR_SESSION_ID",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 3,
+        "paths": ["exactly one complete own-session handoff event", "generated/program_graph.json", "generated/program_status.md"],
+        "rule": "Exact same-task terminal_epilogue; handoff next_action byte-equal author_successor_referee; final gates PASS."
+      },
+      {
+        "ordinal": 5,
+        "name": "REFEREE-REPORT",
+        "session": "REFEREE_SESSION_ID",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "paths": ["docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_4_2026-07-21.md"],
+        "rule": "One report-only commit at clean current-head candidate; PASS or FATAL."
+      },
+      {
+        "ordinal": 6,
+        "name": "REFEREE-EVENT-TRANSITION-NEXT-ACTION",
+        "session": "REFEREE_SESSION_ID",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "path_count": 3,
+        "paths": ["exactly one referee event binding only V1_3_4 receipt", "exactly one transition event", "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"],
+        "pass": "proposed-to-frozen, next_action pass_successor_builder, sole V1_3_4 receipt present-to-frozen, causally older active candidates superseded",
+        "fatal": "proposed-to-referee_blocked, next_action fatal_successor_author, no artifact rotation",
+        "rule": "Each mutation dispatch exactly once under single_dispatch_completion_protocol; one ordinary three-path commit; committed-head strict PASS; views expected stale."
+      },
+      {
+        "ordinal": 7,
+        "name": "REFEREE-HANDOFF-VIEWS",
+        "session": "REFEREE_SESSION_ID",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "path_count": 3,
+        "paths": ["exactly one complete own-session handoff event", "generated/program_graph.json", "generated/program_status.md"],
+        "rule": "Exact same-task terminal_epilogue; next_action matches PASS or FATAL successor; final gates PASS."
+      },
+      {
+        "ordinal": 8,
+        "name": "BUILDER-TRANSITION-L-PRIME",
+        "session": "BUILDER_SESSION_ID",
+        "actor": "codex-program-custody-builder",
+        "role": "builder",
+        "pass_branch_only": true,
+        "path_count": 2,
+        "paths": ["exactly one frozen-to-building transition event", "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"],
+        "rule": "Dispatch supported transition exactly once with next_action builder_m0_m1; one ordinary commit; strict PASS; this commit is L-prime."
+      }
+    ],
+    "fatal_branch": "FATAL ends after ordinal 7 at referee_blocked and omits ordinal 8.",
+    "event_count": "PASS introduces exactly seven packet events; FATAL exactly six. Any extra event or dispatch is STOP.",
+    "mutable_surface": "Only V1_3_4 manifest/report, packet, both views, and the exact grammar events may change."
+  },
+  "transaction_protocol": {
+    "precommand": "At ordinal-1 committed head before receipt, ordinal-5 committed report head before review transaction, and ordinal-7 closeout before builder, HEAD is clean and strict plus render-check PASS.",
+    "uncommitted": "Only built-in prospective validation and read-only identity/status/process inspection. No standalone strict/render, second mutation command, retry, reset, stash, amend, bypass, or extra path.",
+    "post_transaction": "After each ordinary event-plus-packet commit, strict PASS; views expected stale until the matching handoff closeout.",
+    "stop": "Any unexpected path, second dispatch/event, completion ambiguity, status, parent, blob, event, count, validator, hook, scope, or session failure is STOP; preserve exact state and require a new reviewed version."
+  },
+  "build_manifest_requirements": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_4_2026-07-21.json",
+    "built_referee_path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_4_2026-07-21.md",
+    "required": "Bind base, every ordered commit/session/path/blob/event/next_action/static-state row, all dispatch labels/process outcomes, exact L-prime/R-prime, inherited 121 bindings, M0/M1, one full-CI tested object/immutable receipt, WIP matrix, negative fossils, and all no-authority exclusions.",
+    "later": "Created only after reviewed freeze, builder L-prime, exact M0/M1, and the single full CI. Then one V1_3_4 built_candidate receipt and a fresh built referee."
+  },
+  "outcome_tokens": {
+    "prereg_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-4-PREREG-PASS",
+    "prereg_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-4-PREREG-STOP",
+    "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-4-BUILD-PASS",
+    "build_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-4-BUILD-STOP",
+    "retired": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-4-RETIRED-NO-EXECUTION"
+  },
+  "current_author_stop": "Commit only this manifest, run committed-head strict and render-check, then stop with AUTHOR_SESSION_ID active for an independent pre-receipt challenger. Do not dispatch record-artifact, edit packet, handoff, transition, merge, render-write, test, CI, execute, integrate, or touch science."
+}
