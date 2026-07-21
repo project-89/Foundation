@@ -1650,6 +1650,21 @@
     },
     {
       "depends_on": [
+        "XFER-TEACHER-LATTICE",
+        "LM-EP-LOCAL-LEARNING",
+        "LM-EAR-SEMANTIC",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-HELLO-EXISTENCE",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.finiteTempEP"
+      ],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
         "LM-BODY-RECIPROCAL",
         "LM-RETENTION-CRITICAL",
         "LM-SEPARATION-SEMANTIC",
@@ -1900,7 +1915,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 349,
+  "event_count": 361,
   "packets": [
     {
       "claim_ids": [
@@ -1982,6 +1997,96 @@
       "priority": "P0",
       "stage": "scout",
       "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "LM-HELLO-EXISTENCE",
+        "XFER-TEACHER-LATTICE",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "LM-HELLO",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P1",
+      "stage": "retired",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-HELLO-EXISTENCE",
+        "LM-TEMPORAL-CREDIT",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "LM-HELLO-V2",
+      "lane": "living_mind",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "proposed",
+            "referee_blocked",
+            "frozen",
+            "complete",
+            "void"
+          ],
+          "packet": "LM-HELLO"
+        }
+      ],
+      "priority": "P1",
+      "stage": "scout",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-HELLO-EXISTENCE",
+        "LM-TEMPORAL-CREDIT",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "LM-HELLO-V3",
+      "lane": "living_mind",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "proposed",
+            "referee_blocked",
+            "frozen",
+            "complete",
+            "void"
+          ],
+          "packet": "LM-HELLO"
+        },
+        {
+          "acceptable_stages": [
+            "scout",
+            "proposed",
+            "referee_blocked",
+            "frozen",
+            "complete",
+            "void"
+          ],
+          "packet": "LM-HELLO-V2"
+        }
+      ],
+      "priority": "P1",
+      "stage": "scout",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
+      "id": "LM-N2-C9-CONTINUATION",
+      "lane": "living_mind",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "scout"
+          ],
+          "packet": "LM-N2-C9-THEORY"
+        }
+      ],
+      "priority": "P0",
+      "stage": "retired",
+      "work_kind": "empirical"
     },
     {
       "claim_ids": [
