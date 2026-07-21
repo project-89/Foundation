@@ -1,0 +1,28 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-21T00:46:01.695556Z",
+  "branch": "codex/program-custody-v133-bootstrap",
+  "commit": "b14f15f657667513b2ff1f164a66fa5bb184462e",
+  "content_sha256": "2a95b96d36c8f5d107e6b6d3261ee656baa1b8c0843c2267b1aa077ed034ecac",
+  "id": "20260721T004601Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-2a95b96d36c8",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After this integrator closeout event and its two canonical derived views are committed, a distinct codex-program-custody-author may author only v1.3.3 under the new scope. It must bind the v1.3.2 FATAL; exact-blob or exact-absence pin every preexisting versioned static path through L-prime; freeze the exact ordered commit/path/actor/role/kind/count grammar with no extra commits; atomically install the successor-referee next_action in the author receipt transaction; require transition --next-action to install builder direction only on PASS; and make its eventual handoff point to the successor referee after the author closeout event/views commit, never instruct its already-closed session to render or commit. Then stop for a new FATAL-capable referee. No merge/build/CI/science."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260721T004151Z-codex-program-custody-integrator-7b5c0e65",
+    "status": "complete",
+    "summary": "Bootstrapped only the v1.3.3 custody artifact/write scope while packet stage remains referee_blocked. Commit b14f15f657667513b2ff1f164a66fa5bb184462e/tree 41f38217f87c837d76107ac408327adbf8adb1a9 changes only the custody packet, adds exactly four expected V1_3_3 artifacts and four write-scope paths, and preserves history, role bindings, legacy integration_custody metadata, v1.2 frozen, and v1.3/v1.3.1/v1.3.2 present without rotation. The official v1.3.2 FATAL lineage is bound as immutable negative ancestry: report commit b1945203ce46850fc518315e41f7ebd663cbe4d8/tree e12b8d33954453fd993c5404404d1e9e68110bd3, report 15182 bytes/SHA-256 3bd9ffbb61820e1f0260e6e82c79973fe29a6ed7b97a41000af32f81cb74913a; referee event 20260721T003524Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-d2d142568367, content d2d142568367c1f414730cf98a2657055581784cedf812163d6201d990fc44ad, file 1500 bytes/SHA-256 ace45072e4779ef367b194215a301757a1c221d957f4bdb3e6727eeceee2e48e; blocking transition 20260721T003616Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-d93487bb076c, content d93487bb076c426661f934c3d64865cc4884d6210948b42982fd7881ad964b4a, file 954 bytes/SHA-256 fed58742c2f9063fa88e202a54b1fcd70ee4e72c60090fbd645a74a32aab7dd2; three-path transaction commit 91074ddb3b7d91d3b800366d49ca0042868b0285/tree 9159aff914595c423b1d00a950c8696ed9521a5b; closeout commit d613fd70453124de97826018c619aac4694fe946/tree 96182011e2e9376df8f02cc51075bf37b0f6ed18 with handoff 20260721T003817Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-dc921def3728, content dc921def37287645e4b7079bd9a3ff156692191cc38cdceb4a0baef3d92877b6, file 2134 bytes/SHA-256 46f383ac1ab1214bfa2583e00e54ef1e9d1c06b859a0af0d3f5ca78e661e418b.",
+    "validation": [
+      "Packet diff-check PASS; exactly one packet path changed.",
+      "Post-bootstrap strict PASS: 26 claims, 10 packets, 254 events, 18 organs, 187 Lean nodes.",
+      "Expanded unique write_scope count 152; LC_ALL=C sorted newline serialization SHA-256 198012ef49672bb03cface49993d40dc2df5327e2a9965c8168cb6eb95bd2bfb."
+    ]
+  },
+  "schema_version": 1
+}
