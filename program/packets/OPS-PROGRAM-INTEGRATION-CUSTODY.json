@@ -266,6 +266,13 @@
       "event_id": "20260721T003616Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-d93487bb076c",
       "reason": "Fresh v1.3.2 prereg FATAL: current packet machine direction contradicts the completed author cohort, and the future L-prime surface does not pin old live blobs and absent old paths through L-prime.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "codex-program-custody-author",
+      "at": "2026-07-21T01:37:45.270983Z",
+      "event_id": "20260721T013745Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a1b2db7a1a3b",
+      "reason": "V1.3.4 exact candidate registered after independent pre-receipt PASS; reopen only for fresh preregistration review.",
+      "stage": "proposed"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -442,7 +449,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "referee_blocked",
+  "stage": "proposed",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",

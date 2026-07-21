@@ -1,0 +1,19 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-21T01:37:45.270983Z",
+  "branch": "codex/program-custody-v134-author",
+  "commit": "b0e959b729265ad96ec45d12816778c9fad8a1ac",
+  "content_sha256": "a1b2db7a1a3beafb10c909abb15878984ba852ca7fd73f36e0904630d709f117",
+  "id": "20260721T013745Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a1b2db7a1a3b",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "referee_blocked",
+    "reason": "V1.3.4 exact candidate registered after independent pre-receipt PASS; reopen only for fresh preregistration review.",
+    "role": "author",
+    "session": "20260721T012529Z-codex-program-custody-author-a7a255de",
+    "to": "proposed"
+  },
+  "schema_version": 1
+}
