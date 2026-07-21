@@ -1,0 +1,24 @@
+{
+  "actor": "fable-lm-hello",
+  "at": "2026-07-21T17:57:37.601790Z",
+  "branch": "codex/fable-development-retirement",
+  "commit": "17b55406b8a6742e57375ed2cc8622c4ac5af978",
+  "content_sha256": "8a2955483d5e6331683c0a62839ed22a25b702b336004d0ac763142954237000",
+  "id": "20260721T175737Z-LM-HELLO-handoff-8a2955483d5e",
+  "kind": "handoff",
+  "packet": "LM-HELLO",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Assigned integrator retires this completed development-only packet without claim or rung promotion."
+    ],
+    "provider": "other",
+    "role": "author",
+    "session": "20260721T175635Z-fable-lm-hello-345f1c88",
+    "status": "paused",
+    "summary": "No mutation performed; retirement requires the assigned integrator role.",
+    "validation": []
+  },
+  "schema_version": 1
+}
