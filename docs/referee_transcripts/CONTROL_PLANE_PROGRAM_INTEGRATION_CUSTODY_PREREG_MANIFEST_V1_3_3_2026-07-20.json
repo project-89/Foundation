@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "document_id": "CONTROL-PLANE-PROGRAM-INTEGRATION-CUSTODY-PREREG-MANIFEST-V1.3.3",
+  "version": "1.3.3",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "status": "candidate-unfrozen-pre-receipt-challenge",
+  "evidence_class": "operations-governance-only",
+  "purpose": "Preserve the exact v1.3 custody vehicle while closing v1.3.2 F1 and F2 with causally truthful packet direction, an exact commit grammar, and immutable bootstrap static-path state through builder L-prime.",
+  "scientific_and_integration_delta": "NONE",
+  "base_contract": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
+    "commit": "7f8ae244d808ad259da2b44aa8f3929d413e6017",
+    "bytes": 42093,
+    "sha256": "b4d79437418eee32fd5c600d75fa37d81706aafad5452160059cf6ed14bba76d",
+    "inheritance": "R-prime, its exact 123-path cohort and 121 non-view bindings, M0, M1, WIP limits/matrix, ordinary-commit requirements, host-security hard stops, tested-object chronology, and every no-science exclusion remain byte-bound normative requirements except where this version explicitly replaces lifecycle direction, L-prime grammar, version labels, and static path-state rules.",
+    "unchanged_bindings": {
+      "r_prime_commit": "220b5b868e95578e715e5fe458c8f36e82835af2",
+      "r_prime_tree": "02096394d285b88155b99e24546511bd8d94e6e0",
+      "cohort_count": 123,
+      "cohort_path_list_sha256": "74fd6a3825f35db915cd25aaef14023f3b268e616e4ee5c76730a2e57ddde752",
+      "nonview_count": 121,
+      "nonview_binding_table_bytes": 23666,
+      "nonview_binding_table_sha256": "b75f1f7a1bfd4d4a920b5caedea8e9fca1f3fad0ca9cfacc91b6db4e99853be6",
+      "derived_view_paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md"
+      ],
+      "derived_view_path_list_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+      "wip": "Exact five-active/two-operations v1.3 M0 matrix under unchanged policy; OPS-DOMAIN-ROLE-SCOPE remains retired.",
+      "security": "No hook weakening, direct ref/index/object operation, synthetic object, concealment, stash, rebase, cherry-pick, squash, ours/theirs resolution, crash probe, retry-around, hostile surface, or bypass is permitted.",
+      "authority": "No merge, build, test, Lake/full CI, integration, execution, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, physics, or Living Mind rung authority is added before the later exact reviewed gates."
+    }
+  },
+  "v1_3_2_official_fatal": {
+    "disposition": "FATAL-IMMUTABLE-NEGATIVE-ANCESTRY",
+    "report": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2_2026-07-20.md",
+      "commit": "b1945203ce46850fc518315e41f7ebd663cbe4d8",
+      "tree": "e12b8d33954453fd993c5404404d1e9e68110bd3",
+      "bytes": 15182,
+      "sha256": "3bd9ffbb61820e1f0260e6e82c79973fe29a6ed7b97a41000af32f81cb74913a"
+    },
+    "official_referee_event": {
+      "event_id": "20260721T003524Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-d2d142568367",
+      "content_sha256": "d2d142568367c1f414730cf98a2657055581784cedf812163d6201d990fc44ad",
+      "bytes": 1500,
+      "file_sha256": "ace45072e4779ef367b194215a301757a1c221d957f4bdb3e6727eeceee2e48e"
+    },
+    "blocking_transition": {
+      "event_id": "20260721T003616Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-d93487bb076c",
+      "content_sha256": "d93487bb076c426661f934c3d64865cc4884d6210948b42982fd7881ad964b4a",
+      "bytes": 954,
+      "file_sha256": "fed58742c2f9063fa88e202a54b1fcd70ee4e72c60090fbd645a74a32aab7dd2"
+    },
+    "transaction": {
+      "commit": "91074ddb3b7d91d3b800366d49ca0042868b0285",
+      "tree": "9159aff914595c423b1d00a950c8696ed9521a5b",
+      "result": "proposed-to-referee_blocked, artifact statuses unchanged, strict PASS 26/10/253/18/187"
+    },
+    "closeout": {
+      "commit": "d613fd70453124de97826018c619aac4694fe946",
+      "tree": "96182011e2e9376df8f02cc51075bf37b0f6ed18",
+      "handoff_event_id": "20260721T003817Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-dc921def3728",
+      "handoff_content_sha256": "dc921def37287645e4b7079bd9a3ff156692191cc38cdceb4a0baef3d92877b6",
+      "handoff_bytes": 2134,
+      "handoff_file_sha256": "46f383ac1ab1214bfa2583e00e54ef1e9d1c06b859a0af0d3f5ca78e661e418b"
+    },
+    "fatal_findings": {
+      "F1": "Packet next_action and canonical views still ordered already-completed v1.3.2 author work, contradicting the closing handoff and exact-once lifecycle.",
+      "F2": "The claimed finite L-prime surface listed old live and absent paths as mutable without pinning exact bootstrap blobs or continued absence."
+    },
+    "rule": "V1.3.2 remains negative governance evidence. No v1.3.2 action, event, receipt, report, transition, or handoff may be rerun, rewritten, replayed, or used as v1.3.3 authority."
+  },
+  "bootstrap": {
+    "commit": "439ccf5a1e22f1aa1bf6568ae90292c21314768f",
+    "tree": "4a99b90aa6fe59b9682dd020b4c671d0fa800fb6",
+    "packet_stage": "referee_blocked",
+    "rule": "Every static state below is evaluated at this exact clean bootstrap and must be reproduced exactly at builder L-prime unless the ordered grammar explicitly introduces a V1_3_3 prereg path once."
+  },
+  "bootstrap_static_path_state": [
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
+      "state": "PRESENT-IMMUTABLE",
+      "blob": "c0bbfe3ef1797fbef57dfcfd305f399e7408a7fc",
+      "bytes": 42093,
+      "sha256": "b4d79437418eee32fd5c600d75fa37d81706aafad5452160059cf6ed14bba76d"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2026-07-20.md",
+      "state": "PRESENT-IMMUTABLE",
+      "blob": "3517796800f8d72a2a27fa53b8b7b6e730bb74da",
+      "bytes": 16609,
+      "sha256": "278640b2e7b5c88a4775a8c797b673b997d52f439e380800ebd1df880594ca30"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_2026-07-20.json",
+      "state": "ABSENT-THROUGH-L-PRIME"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_2026-07-20.md",
+      "state": "ABSENT-THROUGH-L-PRIME"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_1_2026-07-20.json",
+      "state": "PRESENT-IMMUTABLE",
+      "blob": "88ef955f35285fa7b06c2a9d0174fe9c871345e7",
+      "bytes": 15006,
+      "sha256": "f8e65c603494f563b99bb99c0565a8f2a6481fa4ee1d3b9cc887e5aebe4a789a"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_1_2026-07-20.md",
+      "state": "ABSENT-THROUGH-L-PRIME"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_1_2026-07-20.json",
+      "state": "ABSENT-THROUGH-L-PRIME"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_1_2026-07-20.md",
+      "state": "ABSENT-THROUGH-L-PRIME"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2_2026-07-20.json",
+      "state": "PRESENT-IMMUTABLE",
+      "blob": "e0efea67b88636576b503729913608fe2ac4129c",
+      "bytes": 16488,
+      "sha256": "0b3668492ad4d0a4d4b0456fdcfc6f9e9aa615d8a1355b4dd83370c5bfb42120"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2_2026-07-20.md",
+      "state": "PRESENT-IMMUTABLE",
+      "blob": "edb202e170b4be689762823d10b10b0ba2d0f048",
+      "bytes": 15182,
+      "sha256": "3bd9ffbb61820e1f0260e6e82c79973fe29a6ed7b97a41000af32f81cb74913a"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_2_2026-07-20.json",
+      "state": "ABSENT-THROUGH-L-PRIME"
+    },
+    {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_2_2026-07-20.md",
+      "state": "ABSENT-THROUGH-L-PRIME"
+    }
+  ],
+  "v1_3_3_static_path_rules": {
+    "prereg_manifest": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_3_2026-07-20.json",
+      "bootstrap_state": "ABSENT",
+      "introduction": "Exactly once in ordered commit 1, then immutable byte-for-byte through L-prime. Its commit/tree/blob/bytes/SHA-256 must be bound before receipt and again in the build manifest."
+    },
+    "prereg_referee": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_3_2026-07-20.md",
+      "bootstrap_state": "ABSENT",
+      "introduction": "Exactly once in ordered commit 4, then immutable byte-for-byte through L-prime. Its commit/tree/blob/bytes/SHA-256 must be bound by the referee event and build manifest."
+    },
+    "build_manifest": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_3_2026-07-20.json",
+      "state_through_l_prime": "ABSENT",
+      "generation": "V1_3_3 only after M0/M1 and exact CI"
+    },
+    "built_referee": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_3_2026-07-20.md",
+      "state_through_l_prime": "ABSENT",
+      "generation": "V1_3_3 only after the V1_3_3 build candidate"
+    },
+    "immutable_historical_rule": "Every PRESENT-IMMUTABLE row must have the same blob/bytes/SHA at every grammar commit and L-prime. Every ABSENT-THROUGH-L-PRIME row must remain absent from tree, index, and worktree. Any old-path edit, delete, modify-restore, or absent-path introduction is STOP even if packet write_scope names the path."
+  },
+  "next_action_contract": {
+    "f1_rule": "Packet next_action is machine authority. Every packet-changing transaction below must install its exact successor instruction atomically. Handoff next_action must address only successor work after that handoff event and both derived views have been introduced by its closeout commit; it must never order rendering, staging, committing, checking, or other work by its already-closed session.",
+    "author_successor_referee": "After the exact V1_3_3 author handoff event and both canonical views are committed and final strict/render-check/clean/session-absent gates pass, a new FATAL-capable fresh-program-custody-prereg-referee must review only the exact V1_3_3 receipt at that clean closeout HEAD. No author retry, merge, build, CI, execution, or science is authorized.",
+    "pass_successor_builder": "After the exact PASS referee handoff event and both canonical views are committed and final strict/render-check/clean/session-absent gates pass, a distinct codex-program-custody-builder may start at that clean HEAD and perform only the V1_3_3 frozen-to-building transition before the preregistered M0/M1 build. No merge begins before the builder transition introduction commit is clean and strict-valid.",
+    "fatal_successor_author": "After the exact FATAL referee handoff event and both canonical views are committed and final strict/render-check/clean/session-absent gates pass, a distinct author may issue only the next versioned repair named by that FATAL. No retry, freeze, builder, merge, build, CI, execution, or science is authorized.",
+    "builder_m0_m1": "Construct only the exact v1.3-inherited V1_3_3 M0/M1 custody vehicle: recompute and bind L-prime and R-prime, make ordinary two-parent M0 with both views absent and all 121 bindings intact, strict-check committed M0, then render sole-parent M1 with exactly both views, strict/render-check M1, and stop on any drift or denial."
+  },
+  "ordered_l_prime_commit_grammar": {
+    "base": "439ccf5a1e22f1aa1bf6568ae90292c21314768f",
+    "topology": "On the PASS branch, L-prime is exactly the eighth sole-parent descendant of base. Each commit has exactly one parent equal to base or the immediately preceding grammar commit. First-parent and all-exclusive lists must both equal the eight commits in this exact order. No side merge, extra commit, amend, rebase, cherry-pick, squash, copied event, modify-restore, or unlisted path is allowed.",
+    "commits": [
+      {
+        "ordinal": 1,
+        "name": "AUTHOR-MANIFEST",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 1,
+        "paths": [
+          "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_3_2026-07-20.json"
+        ],
+        "rule": "Manifest-only one-time introduction."
+      },
+      {
+        "ordinal": 2,
+        "name": "AUTHOR-RECEIPT-NEXT-ACTION",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 2,
+        "path_grammar": [
+          "exactly one new OPS-PROGRAM-INTEGRATION-CUSTODY artifact event for the sole V1_3_3 freeze_candidate",
+          "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+        ],
+        "command_rule": "Invoke record-artifact exactly once; use apply_patch to register only that exact receipt and atomically replace packet next_action with author_successor_referee. No standalone validator while the two paths are uncommitted. Commit exactly both paths once, then strict-check committed HEAD; views are expected stale.",
+        "packet_postcondition": "stage remains referee_blocked; exactly one new V1_3_3 present receipt; next_action equals author_successor_referee"
+      },
+      {
+        "ordinal": 3,
+        "name": "AUTHOR-REOPEN-NEXT-ACTION",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 2,
+        "path_grammar": [
+          "exactly one new OPS-PROGRAM-INTEGRATION-CUSTODY transition event for referee_blocked-to-proposed",
+          "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+        ],
+        "command_rule": "From the exact clean ordinal-2 commit, use the supported referee_blocked-to-proposed transition exactly once with --next-action equal byte-for-byte to author_successor_referee. Its built-in prospective validator is the sole uncommitted program validator. One ordinary two-path commit, then immediate strict PASS; views remain expected stale and render-check is not invoked.",
+        "packet_postcondition": "stage proposed; sole V1_3_3 receipt remains present; next_action equals author_successor_referee"
+      },
+      {
+        "ordinal": 4,
+        "name": "AUTHOR-HANDOFF-VIEWS",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 3,
+        "path_grammar": [
+          "exactly one new complete handoff event",
+          "generated/program_graph.json",
+          "generated/program_status.md"
+        ],
+        "handoff_next_action": "Byte-for-byte author_successor_referee, phrased as successor work after this closeout is committed.",
+        "rule": "After one complete handoff, a distinct live integrator or explicitly authorized closeout actor renders exactly both views and makes this one closeout commit; final strict/render-check/clean/session-absent gates pass. The closed author is never instructed to perform its own closeout."
+      },
+      {
+        "ordinal": 5,
+        "name": "REFEREE-REPORT",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "path_count": 1,
+        "paths": [
+          "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_3_2026-07-20.md"
+        ],
+        "rule": "Report-only one-time introduction at a clean current-head candidate; verdict may be PASS or FATAL."
+      },
+      {
+        "ordinal": 6,
+        "name": "REFEREE-EVENT-TRANSITION-NEXT-ACTION",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "path_count": 3,
+        "path_grammar": [
+          "exactly one new OPS-PROGRAM-INTEGRATION-CUSTODY referee event binding only the V1_3_3 receipt",
+          "exactly one new OPS-PROGRAM-INTEGRATION-CUSTODY transition event",
+          "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+        ],
+        "pass_rule": "Use supported proposed-to-frozen transition --next-action equal byte-for-byte to pass_successor_builder; built-in prospective validation must PASS; policy rotates only the sole current cohort frozen and causally older active candidates superseded.",
+        "fatal_rule": "Use supported proposed-to-referee_blocked transition --next-action equal byte-for-byte to fatal_successor_author; no artifact rotation.",
+        "introduction_rule": "No standalone strict/render while three paths are uncommitted. One ordinary three-path commit, then immediate strict PASS; views are expected stale."
+      },
+      {
+        "ordinal": 7,
+        "name": "REFEREE-HANDOFF-VIEWS",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "path_count": 3,
+        "path_grammar": [
+          "exactly one new complete handoff event",
+          "generated/program_graph.json",
+          "generated/program_status.md"
+        ],
+        "pass_handoff_next_action": "Byte-for-byte pass_successor_builder, phrased as successor work after this closeout is committed.",
+        "fatal_handoff_next_action": "Byte-for-byte fatal_successor_author, phrased as successor work after this closeout is committed.",
+        "rule": "A distinct closeout actor renders exactly both views and makes this one closeout commit; final strict/render-check/clean/session-absent gates pass. The closed referee is never instructed to perform its own closeout."
+      },
+      {
+        "ordinal": 8,
+        "name": "BUILDER-TRANSITION-L-PRIME",
+        "actor": "codex-program-custody-builder",
+        "role": "builder",
+        "pass_branch_only": true,
+        "path_count": 2,
+        "path_grammar": [
+          "exactly one new OPS-PROGRAM-INTEGRATION-CUSTODY transition event",
+          "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+        ],
+        "command_rule": "Use supported frozen-to-building transition --next-action equal byte-for-byte to builder_m0_m1. One ordinary two-path commit; immediate strict PASS; this commit is L-prime.",
+        "packet_postcondition": "stage building; latest history and next_action are exact V1_3_3 builder generation"
+      }
+    ],
+    "fatal_branch": "A FATAL branch ends after ordinal 7 at referee_blocked and never has ordinal 8. It must satisfy the same first-seven topology, path, static-state, event, next_action, handoff, view, and final-gate rules.",
+    "mutable_static_paths": [
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_3_2026-07-20.json",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_3_2026-07-20.md",
+      "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json",
+      "generated/program_graph.json",
+      "generated/program_status.md",
+      "only the exact seven grammar-bound packet events on the PASS branch or exact six on the FATAL branch"
+    ],
+    "event_count_rule": "PASS branch from bootstrap through L-prime introduces exactly seven packet events: author artifact, author proposed transition, author handoff, referee review, referee freeze transition, referee handoff, and builder transition. FATAL branch introduces exactly six, replacing freeze by blocking transition and omitting builder transition. Any additional event is STOP.",
+    "modify_restore_rule": "Compute every parent-to-child changed-path and blob transition plus the cumulative union. Endpoint equality cannot excuse an intermediate edit. Any unlisted intermediate mutation, including a restored bootstrap blob, is STOP."
+  },
+  "build_manifest_requirements": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_3_2026-07-20.json",
+    "built_referee_path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_3_2026-07-20.md",
+    "version_rule": "Every build, report, receipt, outcome token, latest-generation label, and packet instruction is exclusively V1_3_3. Any older version label used as current authority is STOP.",
+    "required_l_prime_table": "Bind an exact ordered eight-row table containing for every grammar commit: ordinal, commit, sole parent, tree, actor, role, semantic kind, exact changed-path count/list/digest, every path mode/blob/bytes/SHA before and after, every event ID/content/file identity, packet stage, packet next_action bytes/SHA, view blobs when changed, and strict/render results at required gates.",
+    "static_state_recheck": "Recompute every bootstrap_static_path_state row at every commit and L-prime; bind exact equality/absence results. Bind V1_3_3 manifest/report one-time introductions and immutability. Prove every pre-V1_3_3 build and built-referee path remains absent through L-prime.",
+    "cumulative_recheck": "Bind first-parent/all-exclusive equality, per-commit parent/tree/path/blob/event table, cumulative changed-path union, exact event count/grammar, and no modify-restore. Any missing row, extra commit, old-path drift, formerly absent introduction, extra event, or endpoint-only proof is STOP.",
+    "later_build": "Only after exact frozen review and builder L-prime may the unchanged v1.3 M0/M1 and one-full-CI build chronology proceed. The build manifest itself is created only after exact tested M1 and CI and then receives one V1_3_3 built_candidate receipt and fresh V1_3_3 built review."
+  },
+  "transaction_and_closeout_protocol": {
+    "precommand": "At bootstrap before author receipt work, at the committed referee-report head before referee transaction, and at the post-referee closeout head before builder transition, exact committed HEAD must be clean and foundationctl check --strict plus foundationctl render --check must PASS. Ordinal 3 is the sole exception: it begins immediately from clean ordinal 2 after strict PASS while views are intentionally stale; no render or render-check is allowed until ordinal 4 closeout.",
+    "uncommitted_window": "Use only supported command built-in prospective validation and read-only identity/diff checks while new events and packet are uncommitted. No standalone strict, render, render-check, second command, retry, amend, reset, stash, bypass, or extra path.",
+    "post_transaction": "After each exact ordinary event-plus-packet commit, immediate strict must PASS. Views are expected stale; do not invoke render-check before handoff/view closeout.",
+    "closeout": "The role owner records exactly one complete handoff whose next_action names only successor work after closeout. A distinct explicitly authorized closeout actor renders exactly both derived views and commits exactly handoff plus views. Final strict and render-check pass, status is clean, and the role session is absent.",
+    "stop": "Any unexpected path, status, next_action, parent, blob, event, count, strict/render result, hook refusal, scope/host denial, prospective rejection, or session failure is STOP; preserve exact state and require a new reviewed version without bypass or retry-around."
+  },
+  "outcome_tokens": {
+    "prereg_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-3-PREREG-PASS",
+    "prereg_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-3-PREREG-STOP",
+    "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-3-BUILD-PASS",
+    "build_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-3-BUILD-STOP",
+    "retired": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-3-RETIRED-NO-EXECUTION"
+  },
+  "current_author_stop": "Commit only this manifest, run committed-head strict and render-check, then stop with the author session still active for a pre-receipt independent challenger. Do not record an artifact, edit the packet, hand off, close the session, transition, merge, render-write, test, Lake/full CI, execute, integrate, or touch science."
+}
