@@ -1,0 +1,27 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-21T02:29:02.101182Z",
+  "branch": "codex/program-custody-v135-scope-correction",
+  "commit": "baf02d85ae61d030deef2b0108132773d6a4c637",
+  "content_sha256": "4141516d30f19f565c877413988b28170493815053ac138fb37341b1e4f69d50",
+  "id": "20260721T022902Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-4141516d30f1",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A new separately leased codex-program-custody-author must issue only the non-gating V1.3.5 builder-completion amendment from this clean frozen V1.3.4 authority. Preserve V1.3.4 ordinals 1-7 and frozen receipt as immutable authority; do not reopen, refreeze, rotate, supersede, or create another freeze candidate. Bind as immutable absent/no-authority negative ancestry the stopped V1.3.4 builder transition fossil 20260721T020910Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-51a15900f2c0 (792 bytes, file SHA-256 74abd8d619cc318a43b7ecc3ccbaf725741a7c9301409948ba95b69c9b5ccfc8, content 51a15900f2c0ffac19327912e77533d90eb233ab06f61d89e863e14b2060fbc7), blocked handoff fossil 20260721T021322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-f63e59321cc8 (1981 bytes, file SHA-256 4c4cd95a26250df1338f3bb88cef50c0f1cdede7cf685066c4b26ac0fb0102fd, content f63e59321cc8caccd6e0c1503021bd41013f3e9d8aec340036bb06e7e30f9291), and paused incorrect-scope handoff 20260721T022510Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-aa6b19043c3d (1348 bytes, file SHA-256 b0793d6f1cc436ee0f5e45ba258f539a1ea6ce69b1b03b89170ec6b1201f08cc, content aa6b19043c3dc736456e7e0cdd450425b0d43694a4431ef1ff050fd5f2923a5a). V1.3.5 adds a separately enumerated amendment/receipt/author-handoff/report/referee-event/referee-handoff prefix before a wholly new replacement builder transition; packet remains frozen until that final transition. The amendment must preserve single-use no-retry dispatch and define command-specific quiescent durable-state witnesses for artifact, transition, referee, handoff, and render: exact pre-state, argv/cwd/foundationctl blob, actor/session and unique dispatch; no matching live process; complete unique deterministic post-state and no extra path; independent read-only verification; absence/partial/extra/live-process ambiguity STOP. No merge, build, test, CI, execution, integration, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, or rung action before exact fresh amendment PASS and replacement builder transition."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260721T022635Z-codex-program-custody-integrator-be23e289",
+    "status": "complete",
+    "summary": "Corrected V1.3.5 scope from a second freeze candidate to a non-gating builder-completion amendment that preserves frozen V1.3.4 authority and inserts a freshly reviewed completion-witness prefix before replacement ordinal 8.",
+    "validation": [
+      "Packet-only correction baf02d85ae61d030deef2b0108132773d6a4c637 tree c76686b02d6e1cd3bd15f0eaea5e29dff9ac4fc8; strict PASS 26/10/263/18/187.",
+      "Corrected scope remains 160 unique paths with sorted LF digest 6c7399ddbd51633f96b29a75783fced4e1fd1a5501350bb1420013f84f8284f5."
+    ]
+  },
+  "schema_version": 1
+}
