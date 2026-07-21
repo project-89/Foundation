@@ -1,0 +1,24 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-21T00:15:23.411222Z",
+  "branch": "codex/program-custody-v132-author",
+  "commit": "c1dff002bf7cd2d5d5865bcc729a89ac5c377f39",
+  "content_sha256": "dd335da3ebd59fce715f65de401b8d4d75fe31b09d4dbd2e327f950fa5bc5664",
+  "id": "20260721T001523Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-dd335da3ebd5",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Render exactly generated/program_graph.json and generated/program_status.md from this handoff, commit only this handoff event plus those two views, require final strict/render-check PASS and clean/session-absent state, then stop for a new FATAL-capable V1_3_2 preregistration referee. No transition, merge, build, CI, execution, or science."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260721T000816Z-codex-program-custody-author-c00906aa",
+    "status": "complete",
+    "summary": "V1.3.2 authoring complete. Manifest-only commit 075f0361b527db4e307834dd13fd4ccc8dec6b7e/tree 8c2830aa3b133e3988726c848cb4429fe0a7248c binds 16488 bytes/SHA-256 0b3668492ad4d0a4d4b0456fdcfc6f9e9aa615d8a1355b4dd83370c5bfb42120. It preserves exact v1.3 M0/M1/R-prime/121 bindings/WIP/security/science exclusions, binds v1.3.1 FATAL ancestry, explicitly replaces the V1_3_2 left-tail/build/referee surface, and freezes truthful event-introduction then render-closeout sequencing. Record-artifact invoked exactly once: 20260721T001349Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-af4b0e786eef/content af4b0e786eefec68a3bd7670a10612fa7c20f78e3738500d3f1ddbc82650585e/file SHA-256 a22e4f0f911d3c4fb7e35ee47e59776849bd83b6e01a0decaf90865a50ff805c. Exact two-path receipt commit c1dff002bf7cd2d5d5865bcc729a89ac5c377f39/tree b466dc28667f27c4edc895fb2bda7a52005ee2f4. Pre-receipt strict PASS 26/10/249/18/187 and views current; immediate post-receipt strict PASS 26/10/250/18/187. Post-receipt views are intentionally stale until this handoff plus canonical two-view closeout.",
+    "validation": []
+  },
+  "schema_version": 1
+}
