@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T00:36:16.906638Z",
+  "branch": "codex/program-custody-v132-referee",
+  "commit": "b1945203ce46850fc518315e41f7ebd663cbe4d8",
+  "content_sha256": "d93487bb076c426661f934c3d64865cc4884d6210948b42982fd7881ad964b4a",
+  "id": "20260721T003616Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-d93487bb076c",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": "20260721T003524Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-d2d142568367",
+    "from": "proposed",
+    "reason": "Fresh v1.3.2 prereg FATAL: current packet machine direction contradicts the completed author cohort, and the future L-prime surface does not pin old live blobs and absent old paths through L-prime.",
+    "role": "referee",
+    "session": "20260721T001945Z-fresh-program-custody-prereg-referee-807920b2",
+    "to": "referee_blocked"
+  },
+  "schema_version": 1
+}

@@ -211,6 +211,13 @@
       "event_id": "20260720T224635Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-bbd6e7e7b95f",
       "reason": "Author v1.3 replaces the v1.2 premature working-tree renderer with committed raw-ancestry M0 followed by renderer-only M1; exact R-prime 220b5b868e95578e715e5fe458c8f36e82835af2, the 123-path cohort, 121 immutable bindings, WIP limits, lifecycle roles, and host-security STOP rules are preregistered without merge, build, test, CI, execution, or science.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-program-custody-prereg-referee",
+      "at": "2026-07-21T00:36:16.906638Z",
+      "event_id": "20260721T003616Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-d93487bb076c",
+      "reason": "Fresh v1.3.2 prereg FATAL: current packet machine direction contradicts the completed author cohort, and the future L-prime surface does not pin old live blobs and absent old paths through L-prime.",
+      "stage": "referee_blocked"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -365,7 +372,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "A separately leased codex-program-custody-author must write only the versioned v1.3.2 preregistration amendment and bind v1.3.1 receipt registration commit 60b94082f59df2bffdcd25e54c1981e7d464ab11/tree df67f3028ef2d7f8a92a2820b577e0ccf875e3bc plus blocked handoff fossil 20260720T235658Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-21def98bdf8f as non-authoritative governance evidence. V1.3.2 must explicitly fix both v1.3.1 FATALs: every future L-prime allowlist and build/referee surface must name the exact V1_3_2 paths rather than inherited V1_3 substitutions, and the receipt plus future referee/transition protocols must sequence derived-view regeneration truthfully after event-introduction commits instead of requiring render-check while committed views are necessarily stale. Required prospective validation and immediate postcommit strict remain fail-closed; the versioned protocol must state the exact allowed event/view commits and final render-checks without weakening any STOP. Then register a wholly new freeze candidate, hand off, and stop for a new role-separated FATAL-capable fresh-program-custody-prereg-referee. Preserve v1.3.1 ancestry and fossil bytes; no transition, merge, custody render/build, Lake/full CI, execution, science, runtime, semantic hostile, WIRE, or N2 action before the new exact PASS.",
+  "next_action": "A separately leased codex-program-custody-author must issue versioned v1.3.3 and preserve v1.3, v1.3.1, and v1.3.2 as immutable negative ancestry. V1.3.3 must bind this FATAL report/event/transition; replace packet next_action during each lifecycle transition or registration transaction so packet, canonical views, and handoff agree on the exact next legal actor/action; pin every preexisting V1_3 and V1_3_1 static live path to exact bootstrap and L-prime blobs and every absent old report/build path to continued absence; restrict the mutable static L-prime surface to exact V1_3_3 manifest/report, packet, and two views; and reduce dynamic events to an explicit exact role/kind/count grammar whose identities are bound in the V1_3_3 build manifest. Register a wholly new freeze candidate, truthfully close and render, then stop for a new FATAL-capable referee. No merge, build, test, Lake/full CI, execution, integration, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, or rung action before exact new PASS.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -387,7 +394,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "proposed",
+  "stage": "referee_blocked",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",

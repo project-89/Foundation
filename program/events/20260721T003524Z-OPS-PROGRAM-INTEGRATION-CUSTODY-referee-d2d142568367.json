@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T00:35:24.338440Z",
+  "branch": "codex/program-custody-v132-referee",
+  "commit": "b1945203ce46850fc518315e41f7ebd663cbe4d8",
+  "content_sha256": "d2d142568367c1f414730cf98a2657055581784cedf812163d6201d990fc44ad",
+  "id": "20260721T003524Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-d2d142568367",
+  "kind": "referee",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260721T001349Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-af4b0e786eef"
+    ],
+    "independence": "Fresh task/session/worktree, role-separated from author and FATAL-capable; static object audit only, no tests, merge, build, CI, execution, or science.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2_2026-07-20.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "b1945203ce46850fc518315e41f7ebd663cbe4d8",
+    "role": "referee",
+    "session": "20260721T001945Z-fresh-program-custody-prereg-referee-807920b2",
+    "sha256": "3bd9ffbb61820e1f0260e6e82c79973fe29a6ed7b97a41000af32f81cb74913a",
+    "summary": "Fresh v1.3.2 prereg FATAL: committed machine next_action still orders the already-completed v1.3.2 author cohort, and the claimed finite L-prime surface leaves old versioned paths mutable or introducible without exact endpoint blob/absence bindings.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
