@@ -1,0 +1,15 @@
+  latch probe kappa_w=0.0: flip=0.00 MI=0.000b persist=1.00 states=1 score=0.000
+  latch probe kappa_w=0.6: flip=0.00 MI=0.000b persist=1.00 states=1 score=0.000
+  latch probe kappa_w=1.2: flip=0.00 MI=0.000b persist=1.00 states=1 score=0.000
+  latch probe kappa_w=2.0: flip=0.00 MI=0.000b persist=1.00 states=1 score=0.000
+  -> selected write mechanism: NATURAL (no pulse)
+  [g0_latch1_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.477 resv=1.000 feasible=False gap_resv=-0.523  (44s)
+  [g0_latch0_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.350 resv=0.907 feasible=False gap_resv=-0.557  (74s)
+  [g1_latch1_k0.0] teacher=0.999 maj=0.380 pooled=0.363 bptt=0.487 resv=1.000 feasible=False gap_resv=-0.513  (118s)
+  [g1_latch0_k0.0] teacher=0.999 maj=0.380 pooled=0.363 bptt=0.600 resv=0.960 feasible=True gap_resv=-0.360  (150s)
+  [g2_latch1_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.447 resv=1.000 feasible=False gap_resv=-0.553  (195s)
+  [g2_latch0_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.410 resv=0.980 feasible=False gap_resv=-0.570  (225s)
+  SELECTED g1_latch0_k0.0: bptt=0.600 maj=0.380 pooled=0.363 resv=0.960
+  mouth gradcheck: pass=True cos=1.000000 resid=1.20e-11 null=2.7e-19
+  K gradcheck@config: pass=False cos_mean=0.359 vals=[0.481, 0.289, 0.243, 0.423]
+  wrote lm_hello_v3_calib.json (236s)

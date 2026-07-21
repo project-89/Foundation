@@ -1,0 +1,16 @@
+  latch probe kappa_w=0.0: flip=0.00 MI=0.000b persist=1.00 states=1 score=0.000
+  latch probe kappa_w=4.0: flip=0.00 MI=0.000b persist=1.00 states=1 score=0.000
+  latch probe kappa_w=6.0: flip=0.00 MI=0.000b persist=1.00 states=1 score=0.000
+  -> selected write mechanism: NATURAL (no pulse)
+  [C3_g0_latch1_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.787 resv=0.940 feasible=True gap_resv=-0.153  (103s)
+  [C3_g0_latch0_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.873 resv=0.883 feasible=True gap_resv=-0.010  (171s)
+  [C3_g1_latch1_k0.0] teacher=0.999 maj=0.380 pooled=0.363 bptt=0.863 resv=0.960 feasible=True gap_resv=-0.097  (274s)
+  [C3_g1_latch0_k0.0] teacher=0.999 maj=0.380 pooled=0.363 bptt=0.837 resv=0.883 feasible=True gap_resv=-0.047  (344s)
+  [C3_g2_latch1_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.940 resv=0.980 feasible=True gap_resv=-0.040  (445s)
+  [C3_g2_latch0_k0.0] teacher=1.000 maj=0.380 pooled=0.343 bptt=0.877 resv=0.880 feasible=True gap_resv=-0.003  (513s)
+  [C4_g1_latch1_k0.0] teacher=1.000 maj=0.270 pooled=0.263 bptt=0.577 resv=0.623 feasible=True gap_resv=-0.047  (617s)
+  [C4_g1_latch0_k0.0] teacher=1.000 maj=0.270 pooled=0.263 bptt=0.437 resv=0.510 feasible=True gap_resv=-0.073  (687s)
+  SELECTED C3_g2_latch0_k0.0: bptt=0.877 maj=0.380 pooled=0.343 resv=0.880
+  mouth gradcheck: pass=True cos=1.000000 resid=1.46e-11 null=3.7e-19
+  K gradcheck@config: pass=False cos_mean=0.219 vals=[0.172, 0.35, 0.142, 0.212]
+  wrote lm_hello_v3_calib.json (699s)

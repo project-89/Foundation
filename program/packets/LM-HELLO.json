@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "prereg",
+      "path": "docs/LM_HELLO_PREREG_2026-07-18.md",
+      "status": "present"
+    },
+    {
+      "kind": "rig",
+      "path": "experiments/lm_hello/lm_hello.py",
+      "status": "present"
+    },
+    {
+      "kind": "smoke",
+      "path": "experiments/lm_hello/lm_hello_results_smoke.json",
+      "status": "present"
+    },
+    {
+      "kind": "development-readout",
+      "path": "experiments/lm_hello/lm_hello_results_dev.json",
+      "status": "present"
+    }
+  ],
+  "claim_ids": [
+    "LM-HELLO-EXISTENCE",
+    "XFER-TEACHER-LATTICE",
+    "LM-EP-LOCAL-LEARNING"
+  ],
+  "history": [
+    {
+      "actor": "fable-lm-hello",
+      "at": "2026-07-19T04:37:39.829882Z",
+      "event_id": "20260719T043739Z-LM-HELLO-decision-d470e3d41075",
+      "initial": true,
+      "reason": "Opened the hello-world-of-the-living-mind existence packet: compose RECEIVE (lattice coupling), LEARN (certified EP contrast as teacher-receive), a MOUTH-INERT-safe trained linear readout, embedding-drive ear; design around the known walls; author prereg + build rig, development-tier only.",
+      "stage": "proposed"
+    },
+    {
+      "actor": "codex-sol",
+      "at": "2026-07-21T17:59:56.807460Z",
+      "event_id": "20260721T175956Z-LM-HELLO-transition-2d350a2db322",
+      "reason": "Development sequence completed with negative and localized findings; preserve all evidence and release the active WIP slot without promoting a claim or rung.",
+      "stage": "retired"
+    }
+  ],
+  "id": "LM-HELLO",
+  "lane": "living_mind",
+  "next_action": "Prereg + rig + smoke + calibration + a 2-seed DEVELOPMENT readout are done (FAIL/PAIRING-INDEPENDENT: full 0.418 > frozen_k 0.338 but == shuffle 0.408; K-learning conditions features generically, not teacher-content-specifically; disclosed D6/D7 rig fixes). A fresh separately-assigned referee must review the prereg + rig (must be able to return FATAL) before any freeze; a frozen verdict additionally needs >=5 seeds and returns the vehicle-family question (target-selectivity via temporal credit; a reservoir-insufficient regime) to Michael. No frozen token or stage transition is self-supplied from the development run.",
+  "objective": "Pre-register and build the minimal end-to-end existence proof that a resonance substrate acquires task competence from a frozen transformer teacher through the certified physics-legal (EP two-phase contrast) channel, with controls that make a positive unimpeachable and a negative diagnostic.",
+  "prerequisites": [],
+  "priority": "P1",
+  "roles": {
+    "adjudicator": "foundationctl-check",
+    "author": "fable-lm-hello",
+    "builder": "fable-lm-hello",
+    "built_rig_referee": "",
+    "executor": "foundationctl-render",
+    "integrator": "codex-sol",
+    "orchestrator": "michael",
+    "referee": "",
+    "scout": "fable-lm-hello"
+  },
+  "stage": "retired",
+  "success_criteria": [
+    "A backprop-feasible small M-way classification task with a frozen transformer teacher, where a linear probe on raw pooled embeddings does NOT solve it perfectly (calibrated and disclosed, so the lattice has room to add value)",
+    "Embedding-driven ear (token embeddings as EP-legal Zeeman external fields), soft-clamp settle, linear readout trained by a local delta rule; every trainable element declares its update law and EP-legality",
+    "All arms pre-registered: (a) full loop teacher-nudged EP; (b) frozen-coupling readout-only control; (c) shuffled-nudge control; (d) backprop feasibility ceiling; optional (e) critic-gated",
+    "Exact numeric success/partial/fail bars frozen before the graded run, with seeds and CI; the existence claim is arm-a > chance+margin AND arm-a > arm-b AND arm-a > arm-c, arm-d clears chance else VOID",
+    "Checkpoint/resume-safe rig; smoke + calibration (mechanism, disclosed) run; EP gradcheck and adjudicator reachability selftest pass",
+    "A fresh, separately-assigned referee can return FATAL and must pass before this packet is frozen; no frozen verdict is self-supplied"
+  ],
+  "title": "LM-HELLO: hello-world of the living mind (teacher-to-lattice EP existence proof)",
+  "work_kind": "empirical",
+  "write_scope": [
+    "experiments/lm_hello",
+    "docs/LM_HELLO_PREREG_2026-07-18.md",
+    "program/claims/LM-HELLO-EXISTENCE.json",
+    "program/packets/LM-HELLO.json",
+    "STATE.md"
+  ]
+}

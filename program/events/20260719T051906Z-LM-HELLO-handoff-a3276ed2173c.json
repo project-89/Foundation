@@ -1,0 +1,26 @@
+{
+  "actor": "fable-lm-hello",
+  "at": "2026-07-19T05:19:06.587433Z",
+  "branch": "main",
+  "commit": "bf5c46a52f775b41a124e06a3609ca94ed621854",
+  "content_sha256": "a3276ed2173cf34cff89e574fd30e2bc02742174f2268406cb0904d6714fdbea",
+  "id": "20260719T051906Z-LM-HELLO-handoff-a3276ed2173c",
+  "kind": "handoff",
+  "packet": "LM-HELLO",
+  "payload": {
+    "dirty_paths": [],
+    "model": "opus-4.8",
+    "next_actions": [
+      "Fresh separately-assigned referee reviews prereg + rig (must be able to return FATAL) before any freeze",
+      "A frozen verdict additionally needs >=5 seeds",
+      "Vehicle-family question (target-selectivity via temporal credit; a reservoir-insufficient regime where random-K does NOT already reach the ceiling) returns to Michael"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260719T043739Z-fable-lm-hello-8ccc81a8",
+    "status": "complete",
+    "summary": "LM-HELLO authored + built: prereg frozen before statistics; rig with certified two-settle EP K-contrast + embedding-drive ear + MOUTH-INERT-safe trained linear readout; order-sensitive teacher-labeled task. Gradchecks mouth EXACT / K DERIVED-approximate (cos 0.92, sign confirmed); reachability 5/5. Two rig bugs found+fixed+disclosed in calibration (D6 beta-step, D7 double-beta nudge -> |dK|=0). DEVELOPMENT readout (2 seeds): full 0.418 > frozen_k 0.338 but == shuffle 0.408 -> FAIL/PAIRING-INDEPENDENT (generic feature-conditioning, not teacher-content-specific); lattice features 0.53 do not beat static pooled probe 0.573. Feasible (BPTT+oracle ceiling 0.53). No frozen token emitted.",
+    "validation": "./foundationctl check -> PASS (27 claims, 11 packets, 50 events); python lm_hello.py --smoke -> mouth cos 1.000000, K cos 0.92, reachability 5/5"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "prereg-and-development-readout",
+      "path": "docs/N2_C9_CONTINUATION_PREREG_2026-07-17.md",
+      "status": "present"
+    },
+    {
+      "kind": "continuation-evaluator",
+      "path": "experiments/n2_strict_minima/continue_c9.py",
+      "status": "present"
+    },
+    {
+      "kind": "development-results",
+      "path": "experiments/n2_strict_minima/continue_c9_results.json",
+      "status": "present"
+    }
+  ],
+  "claim_ids": [
+    "LM-N2-STEERING"
+  ],
+  "history": [
+    {
+      "actor": "fable-n2-c9-continuation",
+      "at": "2026-07-17T17:54:50Z",
+      "event_id": "20260717T175649Z-LM-N2-C9-CONTINUATION-decision-17d62464560f",
+      "initial": true,
+      "reason": "Opened the new packet the LM-N2-C9-THEORY scout note requires for any concrete Fin-9/full-N1 continuation; ran the disclosed development probe (memo step 4). Readout: the four analytic branches persist with positive curvature but collapse to <=2 decoder-distinct basins in the full torus (never >=4); C9(w=2) is doomed-looking. No frozen token; awaiting fresh-context referee and Michael's vehicle-family decision.",
+      "stage": "proposed"
+    },
+    {
+      "actor": "michael",
+      "at": "2026-07-21T18:00:24.626755Z",
+      "event_id": "20260721T180024Z-LM-N2-C9-CONTINUATION-transition-0a727594e4aa",
+      "reason": "Completed development continuation found fewer than four basins and returned the vehicle-family decision; preserve the negative finding and release the active WIP slot without feasibility credit.",
+      "stage": "retired"
+    }
+  ],
+  "id": "LM-N2-C9-CONTINUATION",
+  "lane": "living_mind",
+  "next_action": "Fresh-context referee reviews the built continuation evaluator against docs/N2_C9_CONTINUATION_PREREG_2026-07-17.md. The <4 development readout returns the vehicle-family question to Michael per memo prereg-safe step 5 (C4-or-C5 does not auto-activate). No stage transition or frozen feasibility token is authorized from the development probe alone.",
+  "objective": "Continue the four kernel-proven analytic C9(w=2) winding branches into the full twisted-XY N1 torus and measure, as a DISCLOSED DEVELOPMENT probe (memo prereg-safe step 4), how many persist as strict, decoder-distinct, isolated minima. Emit NO frozen feasibility token; supply the evidence a future integrated v3 prereg (steps 6-7) or a new-family design review would consume.",
+  "prerequisites": [
+    {
+      "acceptable_stages": [
+        "scout"
+      ],
+      "packet": "LM-N2-C9-THEORY"
+    }
+  ],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "fresh-n2-c9-continuation-adjudicator",
+    "author": "fable-n2-c9-continuation-author",
+    "builder": "fable-n2-c9-continuation-builder",
+    "integrator": "michael",
+    "orchestrator": "michael",
+    "referee": "fresh-n2-c9-continuation-referee"
+  },
+  "stage": "retired",
+  "success_criteria": [
+    "A concrete Fin-9/full-N1 continuation evaluator exists, is checkpoint/resume-safe, converges each seeded analytic root to gradient-norm stationarity (not a fixed depth), and certifies strict local minimum by free-Hessian eigenvalue with a Gershgorin cross-check, decoder margin, distinctness clustering and quadratic isolation bound",
+    "The four analytic branches q in {-1,0,1,2} are seeded by the exact uniform-residual construction and their full-torus persistence is reported per K_int with the cut-edge mechanism ablation",
+    "The readout is labelled DEVELOPMENT with a disclosed float-certificate ceiling (not the interval-Newton/exact-LDL^T instrument), emits no frozen token and triggers no packet stage transition",
+    "A frozen C9-FEASIBLE / VEHICLE-INFEASIBLE-MULTISTABILITY(v3) verdict requires a separate integrated v3 prereg with fresh prereg-referee, builder, built-rig-referee and adjudicator; this development probe cannot execute or authorize it"
+  ],
+  "title": "N2 C9(w=2) concrete Fin-9/full-N1 continuation (disclosed development probe)",
+  "work_kind": "empirical",
+  "write_scope": [
+    "docs/N2_C9_CONTINUATION_*",
+    "experiments/n2_strict_minima/continue_c9*",
+    "program/packets/LM-N2-C9-CONTINUATION.json"
+  ]
+}

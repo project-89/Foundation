@@ -1,0 +1,16 @@
+== LM-HELLO v3 DEV readout ==
+  teacher=0.999 majority=0.380 pooled=0.363 floor=0.380 reservoir_flux=0.993
+  arm=full seed=0 acc=0.350 pred_max=1.00 feat_std=0.028
+  arm=frozen_k seed=0 acc=0.350 pred_max=1.00 feat_std=0.028
+  arm=shuffle seed=0 acc=0.350 pred_max=1.00 feat_std=0.028
+  arm=full seed=1 acc=0.273 pred_max=0.95 feat_std=0.034
+  arm=frozen_k seed=1 acc=0.273 pred_max=0.95 feat_std=0.034
+  arm=shuffle seed=1 acc=0.273 pred_max=0.95 feat_std=0.034
+  arm=full seed=2 acc=0.270 pred_max=1.00 feat_std=0.024
+  arm=frozen_k seed=2 acc=0.270 pred_max=1.00 feat_std=0.025
+  arm=shuffle seed=2 acc=0.270 pred_max=1.00 feat_std=0.024
+  bptt seed=0 acc=0.993
+  bptt seed=1 acc=0.430
+  full=0.298 frozen_k=0.298 shuffle=0.298 bptt=0.712 margin=0.074
+  STATIC TOKEN [DEVELOPMENT]: V3-COLLAPSE   ELIG: ELIG-NOT-TRIGGERED
+  wrote lm_hello_v3_results_dev.json

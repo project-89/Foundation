@@ -1,0 +1,251 @@
+{
+  "mode": "dev",
+  "tier": "DEVELOPMENT",
+  "calibration": {
+    "chance": 0.3333333333333333,
+    "majority_class_rate": 0.35333333333333333,
+    "linear_probe_pooled": 0.38666666666666666,
+    "floor": 0.38666666666666666,
+    "teacher_acc": 1.0,
+    "bptt_ceiling": 0.392,
+    "reservoir_feature_ceiling": 0.3566666666666667,
+    "k_gradcheck_cos_at_config": 0.7798439257119177,
+    "k_gradcheck_cos_vals": [
+      0.8038150403192195,
+      0.8784246501289742,
+      0.757449164437874,
+      0.6796868479616028
+    ],
+    "mode": "tailpair",
+    "margin_feas_bar": 0.15,
+    "teacher_beats_floor": true,
+    "pooled_near_chance": true,
+    "feasible_vs_majority": false,
+    "lattice_room_over_static": false,
+    "reservoir_insufficient": false
+  },
+  "arms": {
+    "elig": {
+      "mean": 0.32555555555555554,
+      "std": 0.0062853936105471036,
+      "ci_lo": 0.3184429631172518,
+      "ci_hi": 0.3326681479938593,
+      "n": 3,
+      "vals": [
+        0.33,
+        0.33,
+        0.31666666666666665
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.021652552427962157,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.013360062240941283,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.032017904872375866,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.31666666666666665,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.019579690170569316,
+          "pred_hist": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "term": {
+      "mean": 0.32555555555555554,
+      "std": 0.0062853936105471036,
+      "ci_lo": 0.3184429631172518,
+      "ci_hi": 0.3326681479938593,
+      "n": 3,
+      "vals": [
+        0.33,
+        0.33,
+        0.31666666666666665
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.02115038389425786,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.011001803978405347,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.032605347442678054,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.31666666666666665,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.01984400026169018,
+          "pred_hist": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "frozen_k": {
+      "mean": 0.32555555555555554,
+      "std": 0.0062853936105471036,
+      "ci_lo": 0.3184429631172518,
+      "ci_hi": 0.3326681479938593,
+      "n": 3,
+      "vals": [
+        0.33,
+        0.33,
+        0.31666666666666665
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.021613996018601502,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.013396528405907401,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.032056498415976874,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.31666666666666665,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.019388961233920227,
+          "pred_hist": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "shuffle": {
+      "mean": 0.32555555555555554,
+      "std": 0.0062853936105471036,
+      "ci_lo": 0.3184429631172518,
+      "ci_hi": 0.3326681479938593,
+      "n": 3,
+      "vals": [
+        0.33,
+        0.33,
+        0.31666666666666665
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.02156651987493861,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.013251167783068193,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.33,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.03190430675484837,
+          "pred_hist": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "acc": 0.31666666666666665,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.019544085086899265,
+          "pred_hist": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "bptt_ceil": {
+      "mean": 0.382,
+      "vals": [
+        0.392,
+        0.372
+      ]
+    }
+  },
+  "bars": {
+    "chance": 0.3333333333333333,
+    "majority": 0.35333333333333333,
+    "floor": 0.38666666666666666,
+    "margin": 0.012570787221094207,
+    "margin_feas": 0.15
+  },
+  "quantum": 0.0062853936105471036,
+  "static_token": "VOID-INFEASIBLE",
+  "elig_token": "ELIG-NOT-TRIGGERED",
+  "note": "DEVELOPMENT-tier: a FROZEN verdict requires separately-assigned fresh referees per protocol; this readout does not authorize any stage transition.  The decisive rung is the repaired STATIC (term) arm; the eligibility arm is interpreted only under STATIC-PAIRING-INDEPENDENT (redirect from REFEREE_LM_HELLO_2026-07-18.md)."
+}

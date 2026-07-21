@@ -1,0 +1,27 @@
+{
+  "actor": "michael",
+  "at": "2026-07-21T18:00:34.703599Z",
+  "branch": "codex/fable-development-retirement",
+  "commit": "642c9e1332775de91eaa26f885c01dfea2bba508",
+  "content_sha256": "0954984165c8ce2e36f40498aede076f168eb655cfa0ff0256ca46cc6678a418",
+  "id": "20260721T180034Z-LM-N2-C9-CONTINUATION-handoff-0954984165c8",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-CONTINUATION",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-N2-C9-CONTINUATION.json",
+      "?? program/events/20260721T180024Z-LM-N2-C9-CONTINUATION-transition-0a727594e4aa.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Any new vehicle-family experiment starts separately under the simplified EXPERIMENT lane; Lean consequences use the LEAN lane."
+    ],
+    "provider": "other",
+    "role": "integrator",
+    "session": "20260721T180018Z-michael-2c838a68",
+    "status": "complete",
+    "summary": "Retired completed C9 continuation development packet after its negative fewer-than-four-basin result; no feasibility token or rung credit.",
+    "validation": []
+  },
+  "schema_version": 1
+}

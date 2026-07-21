@@ -1,0 +1,605 @@
+{
+  "BIND3__summary_only": {
+    "per_seed": [
+      {
+        "majority": 0.25277777777777777,
+        "pooled": 0.17777777777777778,
+        "bptt": 0.18666666666666668,
+        "bptt_seconds": 93.90951180458069,
+        "oracle_random_acc": 0.19166666666666668,
+        "oracle_random_diag": {
+          "acc": 0.19166666666666668,
+          "pred_max": 0.2611111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9386086672955913
+        },
+        "oracle_structured_acc": 0.19166666666666668,
+        "oracle_structured_diag": {
+          "acc": 0.19166666666666668,
+          "pred_max": 0.24166666666666667,
+          "n_distinct_pred": 5,
+          "feat_std": 0.7833266359610735
+        },
+        "D_feat": 90,
+        "locked_set": [
+          10
+        ]
+      },
+      {
+        "majority": 0.225,
+        "pooled": 0.22777777777777777,
+        "bptt": 0.18666666666666668,
+        "bptt_seconds": 94.10562515258789,
+        "oracle_random_acc": 0.23333333333333334,
+        "oracle_random_diag": {
+          "acc": 0.23333333333333334,
+          "pred_max": 0.3,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9553284340309296
+        },
+        "oracle_structured_acc": 0.22777777777777777,
+        "oracle_structured_diag": {
+          "acc": 0.22777777777777777,
+          "pred_max": 0.3111111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.7675595108845281
+        },
+        "D_feat": 90,
+        "locked_set": [
+          10
+        ]
+      },
+      {
+        "majority": 0.2361111111111111,
+        "pooled": 0.20555555555555555,
+        "bptt": 0.17,
+        "bptt_seconds": 97.07835173606873,
+        "oracle_random_acc": 0.18333333333333332,
+        "oracle_random_diag": {
+          "acc": 0.18333333333333332,
+          "pred_max": 0.2638888888888889,
+          "n_distinct_pred": 5,
+          "feat_std": 0.917262402067318
+        },
+        "oracle_structured_acc": 0.18333333333333332,
+        "oracle_structured_diag": {
+          "acc": 0.18333333333333332,
+          "pred_max": 0.24444444444444444,
+          "n_distinct_pred": 5,
+          "feat_std": 0.8397963570069062
+        },
+        "D_feat": 90,
+        "locked_set": [
+          10
+        ]
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.23796296296296293,
+      "pooled": 0.20370370370370372,
+      "pooled_ok": true,
+      "bptt": 0.1811111111111111,
+      "oracle_random": 0.2027777777777778,
+      "oracle_structured": 0.20092592592592592,
+      "room_bptt_minus_random": -0.021666666666666695,
+      "sr_gap_structured_minus_random": -0.0018518518518518823,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "BIND3__event_locked": {
+    "per_seed": [
+      {
+        "majority": 0.25277777777777777,
+        "pooled": 0.17777777777777778,
+        "bptt": 0.20333333333333334,
+        "bptt_seconds": 93.8571789264679,
+        "oracle_random_acc": 0.2111111111111111,
+        "oracle_random_diag": {
+          "acc": 0.2111111111111111,
+          "pred_max": 0.4722222222222222,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9717920118088499
+        },
+        "oracle_structured_acc": 0.2111111111111111,
+        "oracle_structured_diag": {
+          "acc": 0.2111111111111111,
+          "pred_max": 0.24166666666666667,
+          "n_distinct_pred": 5,
+          "feat_std": 0.8957181573316085
+        },
+        "D_feat": 162,
+        "locked_set": [
+          1,
+          5,
+          9,
+          10
+        ]
+      },
+      {
+        "majority": 0.225,
+        "pooled": 0.22777777777777777,
+        "bptt": 0.17666666666666667,
+        "bptt_seconds": 95.67529511451721,
+        "oracle_random_acc": 0.24444444444444444,
+        "oracle_random_diag": {
+          "acc": 0.24444444444444444,
+          "pred_max": 0.2861111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9704372325389988
+        },
+        "oracle_structured_acc": 0.2388888888888889,
+        "oracle_structured_diag": {
+          "acc": 0.2388888888888889,
+          "pred_max": 0.275,
+          "n_distinct_pred": 5,
+          "feat_std": 0.8703122160787774
+        },
+        "D_feat": 162,
+        "locked_set": [
+          1,
+          5,
+          9,
+          10
+        ]
+      },
+      {
+        "majority": 0.2361111111111111,
+        "pooled": 0.20555555555555555,
+        "bptt": 0.17333333333333334,
+        "bptt_seconds": 97.09803581237793,
+        "oracle_random_acc": 0.18888888888888888,
+        "oracle_random_diag": {
+          "acc": 0.18888888888888888,
+          "pred_max": 0.25555555555555554,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9455111348606869
+        },
+        "oracle_structured_acc": 0.21666666666666667,
+        "oracle_structured_diag": {
+          "acc": 0.21666666666666667,
+          "pred_max": 0.22777777777777777,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9028207052545697
+        },
+        "D_feat": 162,
+        "locked_set": [
+          1,
+          5,
+          9,
+          10
+        ]
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.23796296296296293,
+      "pooled": 0.20370370370370372,
+      "pooled_ok": true,
+      "bptt": 0.18444444444444444,
+      "oracle_random": 0.2148148148148148,
+      "oracle_structured": 0.22222222222222224,
+      "room_bptt_minus_random": -0.030370370370370353,
+      "sr_gap_structured_minus_random": 0.007407407407407446,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "BIND4__summary_only": {
+    "per_seed": [
+      {
+        "majority": 0.24444444444444444,
+        "pooled": 0.17777777777777778,
+        "bptt": 0.19333333333333333,
+        "bptt_seconds": 117.28500819206238,
+        "oracle_random_acc": 0.20833333333333334,
+        "oracle_random_diag": {
+          "acc": 0.20833333333333334,
+          "pred_max": 0.275,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9328270232068466
+        },
+        "oracle_structured_acc": 0.225,
+        "oracle_structured_diag": {
+          "acc": 0.225,
+          "pred_max": 0.29444444444444445,
+          "n_distinct_pred": 5,
+          "feat_std": 0.7782614832256901
+        },
+        "D_feat": 108,
+        "locked_set": [
+          13
+        ]
+      },
+      {
+        "majority": 0.21666666666666667,
+        "pooled": 0.20277777777777778,
+        "bptt": 0.17333333333333334,
+        "bptt_seconds": 115.38341784477234,
+        "oracle_random_acc": 0.19444444444444445,
+        "oracle_random_diag": {
+          "acc": 0.19444444444444445,
+          "pred_max": 0.24166666666666667,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9281370251677019
+        },
+        "oracle_structured_acc": 0.23055555555555557,
+        "oracle_structured_diag": {
+          "acc": 0.23055555555555557,
+          "pred_max": 0.28055555555555556,
+          "n_distinct_pred": 5,
+          "feat_std": 0.8390255391197211
+        },
+        "D_feat": 108,
+        "locked_set": [
+          13
+        ]
+      },
+      {
+        "majority": 0.2111111111111111,
+        "pooled": 0.2111111111111111,
+        "bptt": 0.22,
+        "bptt_seconds": 115.2623188495636,
+        "oracle_random_acc": 0.2111111111111111,
+        "oracle_random_diag": {
+          "acc": 0.2111111111111111,
+          "pred_max": 0.2638888888888889,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9353894445827826
+        },
+        "oracle_structured_acc": 0.21666666666666667,
+        "oracle_structured_diag": {
+          "acc": 0.21666666666666667,
+          "pred_max": 0.3194444444444444,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9798832718216988
+        },
+        "D_feat": 108,
+        "locked_set": [
+          13
+        ]
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.2240740740740741,
+      "pooled": 0.19722222222222222,
+      "pooled_ok": true,
+      "bptt": 0.19555555555555557,
+      "oracle_random": 0.20462962962962963,
+      "oracle_structured": 0.2240740740740741,
+      "room_bptt_minus_random": -0.009074074074074068,
+      "sr_gap_structured_minus_random": 0.01944444444444446,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "BIND4__event_locked": {
+    "per_seed": [
+      {
+        "majority": 0.24444444444444444,
+        "pooled": 0.17777777777777778,
+        "bptt": 0.19,
+        "bptt_seconds": 113.11166501045227,
+        "oracle_random_acc": 0.19722222222222222,
+        "oracle_random_diag": {
+          "acc": 0.19722222222222222,
+          "pred_max": 0.4222222222222222,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9616201521808413
+        },
+        "oracle_structured_acc": 0.24722222222222223,
+        "oracle_structured_diag": {
+          "acc": 0.24722222222222223,
+          "pred_max": 0.2861111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.8713854032019425
+        },
+        "D_feat": 204,
+        "locked_set": [
+          1,
+          5,
+          9,
+          12,
+          13
+        ]
+      },
+      {
+        "majority": 0.21666666666666667,
+        "pooled": 0.20277777777777778,
+        "bptt": 0.18,
+        "bptt_seconds": 114.50427889823914,
+        "oracle_random_acc": 0.21666666666666667,
+        "oracle_random_diag": {
+          "acc": 0.21666666666666667,
+          "pred_max": 0.225,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9565111075888729
+        },
+        "oracle_structured_acc": 0.20833333333333334,
+        "oracle_structured_diag": {
+          "acc": 0.20833333333333334,
+          "pred_max": 0.2972222222222222,
+          "n_distinct_pred": 5,
+          "feat_std": 0.88178888199431
+        },
+        "D_feat": 204,
+        "locked_set": [
+          1,
+          5,
+          9,
+          12,
+          13
+        ]
+      },
+      {
+        "majority": 0.2111111111111111,
+        "pooled": 0.2111111111111111,
+        "bptt": 0.18666666666666668,
+        "bptt_seconds": 112.21004223823547,
+        "oracle_random_acc": 0.18611111111111112,
+        "oracle_random_diag": {
+          "acc": 0.18611111111111112,
+          "pred_max": 0.2861111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9336450136306457
+        },
+        "oracle_structured_acc": 0.2,
+        "oracle_structured_diag": {
+          "acc": 0.2,
+          "pred_max": 0.3,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9807499384936952
+        },
+        "D_feat": 204,
+        "locked_set": [
+          1,
+          5,
+          9,
+          12,
+          13
+        ]
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.2240740740740741,
+      "pooled": 0.19722222222222222,
+      "pooled_ok": true,
+      "bptt": 0.18555555555555556,
+      "oracle_random": 0.19999999999999998,
+      "oracle_structured": 0.21851851851851856,
+      "room_bptt_minus_random": -0.014444444444444426,
+      "sr_gap_structured_minus_random": 0.018518518518518573,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "BIND4-DEEP__event_locked": {
+    "per_seed": [
+      {
+        "majority": 0.23333333333333334,
+        "pooled": 0.23333333333333334,
+        "bptt": 0.12666666666666668,
+        "bptt_seconds": 175.79044318199158,
+        "oracle_random_acc": 0.20555555555555555,
+        "oracle_random_diag": {
+          "acc": 0.20555555555555555,
+          "pred_max": 0.30833333333333335,
+          "n_distinct_pred": 5,
+          "feat_std": 1.4649332322963455
+        },
+        "oracle_structured_acc": 0.18611111111111112,
+        "oracle_structured_diag": {
+          "acc": 0.18611111111111112,
+          "pred_max": 0.25555555555555554,
+          "n_distinct_pred": 5,
+          "feat_std": 0.8417476305797829
+        },
+        "D_feat": 252,
+        "locked_set": [
+          1,
+          7,
+          13,
+          19,
+          21
+        ]
+      },
+      {
+        "majority": 0.2111111111111111,
+        "pooled": 0.20277777777777778,
+        "bptt": 0.18666666666666668,
+        "bptt_seconds": 176.6212329864502,
+        "oracle_random_acc": 0.18333333333333332,
+        "oracle_random_diag": {
+          "acc": 0.18333333333333332,
+          "pred_max": 0.22777777777777777,
+          "n_distinct_pred": 5,
+          "feat_std": 3.213141739979069
+        },
+        "oracle_structured_acc": 0.1638888888888889,
+        "oracle_structured_diag": {
+          "acc": 0.1638888888888889,
+          "pred_max": 0.2361111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.8106331659739284
+        },
+        "D_feat": 252,
+        "locked_set": [
+          1,
+          7,
+          13,
+          19,
+          21
+        ]
+      },
+      {
+        "majority": 0.20277777777777778,
+        "pooled": 0.19444444444444445,
+        "bptt": 0.18333333333333332,
+        "bptt_seconds": 174.32345414161682,
+        "oracle_random_acc": 0.18055555555555555,
+        "oracle_random_diag": {
+          "acc": 0.18055555555555555,
+          "pred_max": 0.24444444444444444,
+          "n_distinct_pred": 5,
+          "feat_std": 1.01031150739079
+        },
+        "oracle_structured_acc": 0.19444444444444445,
+        "oracle_structured_diag": {
+          "acc": 0.19444444444444445,
+          "pred_max": 0.25833333333333336,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9392223207572657
+        },
+        "D_feat": 252,
+        "locked_set": [
+          1,
+          7,
+          13,
+          19,
+          21
+        ]
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.2157407407407407,
+      "pooled": 0.21018518518518517,
+      "pooled_ok": true,
+      "bptt": 0.16555555555555557,
+      "oracle_random": 0.1898148148148148,
+      "oracle_structured": 0.18148148148148147,
+      "room_bptt_minus_random": -0.02425925925925923,
+      "sr_gap_structured_minus_random": -0.008333333333333331,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "BIND4-DEEP__summary_only": {
+    "per_seed": [
+      {
+        "majority": 0.23333333333333334,
+        "pooled": 0.23333333333333334,
+        "bptt": 0.15333333333333332,
+        "oracle_random_acc": 0.16111111111111112,
+        "oracle_structured_acc": 0.19722222222222222,
+        "oracle_random_diag": {
+          "acc": 0.16111111111111112,
+          "pred_max": 0.33611111111111114,
+          "n_distinct_pred": 5,
+          "feat_std": 1350307.1341249894
+        },
+        "oracle_structured_diag": {
+          "acc": 0.19722222222222222,
+          "pred_max": 0.225,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9858456318776015
+        }
+      },
+      {
+        "majority": 0.2111111111111111,
+        "pooled": 0.20277777777777778,
+        "bptt": 0.18,
+        "oracle_random_acc": 0.18888888888888888,
+        "oracle_structured_acc": 0.18888888888888888,
+        "oracle_random_diag": {
+          "acc": 0.18888888888888888,
+          "pred_max": 0.25555555555555554,
+          "n_distinct_pred": 5,
+          "feat_std": 3882133.010188137
+        },
+        "oracle_structured_diag": {
+          "acc": 0.18888888888888888,
+          "pred_max": 0.2222222222222222,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9726784702764135
+        }
+      },
+      {
+        "majority": 0.20277777777777778,
+        "pooled": 0.19444444444444445,
+        "bptt": 0.15666666666666668,
+        "oracle_random_acc": 0.17222222222222222,
+        "oracle_structured_acc": 0.19166666666666668,
+        "oracle_random_diag": {
+          "acc": 0.17222222222222222,
+          "pred_max": 0.275,
+          "n_distinct_pred": 5,
+          "feat_std": 0.987832164077218
+        },
+        "oracle_structured_diag": {
+          "acc": 0.19166666666666668,
+          "pred_max": 0.26666666666666666,
+          "n_distinct_pred": 5,
+          "feat_std": 1.0017729350901416
+        }
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.2157407407407407,
+      "pooled": 0.21018518518518517,
+      "pooled_ok": true,
+      "bptt": 0.16333333333333333,
+      "oracle_random": 0.17407407407407405,
+      "oracle_structured": 0.19259259259259257,
+      "room_bptt_minus_random": -0.010740740740740717,
+      "sr_gap_structured_minus_random": 0.018518518518518517,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    },
+    "CITED": true,
+    "source": "experiments/lm_hello/lm_hello_v4_taskgate_results.json (round 1, committed 0492c12)"
+  },
+  "elapsed_s": 1853.4485478401184
+}

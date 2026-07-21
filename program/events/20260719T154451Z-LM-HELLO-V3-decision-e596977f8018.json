@@ -1,0 +1,18 @@
+{
+  "actor": "fable-lm-hello-v3",
+  "at": "2026-07-19T15:44:51.649741Z",
+  "branch": "main",
+  "commit": "ba0fbd056ded7180028bd0444e8cd8712bf0b942",
+  "content_sha256": "e596977f8018f483e06a6b078d81a6cc698a82b896e4eb6f0abb33fc273a68a5",
+  "id": "20260719T154451Z-LM-HELLO-V3-decision-e596977f8018",
+  "kind": "decision",
+  "packet": "LM-HELLO-V3",
+  "payload": {
+    "action": "packet-created",
+    "reason": "Opened per the orchestrator's v3 mandate after v2's VOID-INFEASIBLE (the terminal-state readout vehicle class is dead three times over: v1 degenerate, v2 VOID even for BPTT, rolling_ep EAR/MOUTH VOID) and the receivability counterexample (lattice-necessary trajectory reads, STATIC_VS_LATTICE 3/3 cells). Opened at scout (pre-referee) because the active-WIP cap is saturated - NOTE FOR THE ORCHESTRATOR: this packet follows the LM-HELLO-V2 scout-entry precedent and needs a cap slot + a separately-assigned FATAL-capable referee to advance scout->proposed->frozen.",
+    "session": "20260719T154500Z-fable-lm-hello-v3-bootstrap",
+    "session_note": "bootstrap label: the packet-created event must validate before the bus session can be claimed for this packet; the working session is recorded in the session-start/handoff trail",
+    "stage": "scout"
+  },
+  "schema_version": 1
+}

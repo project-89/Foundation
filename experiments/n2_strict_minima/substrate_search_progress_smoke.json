@@ -1,0 +1,1811 @@
+{
+  "results": {
+    "axisK_K0.3": {
+      "cell_tag": "axisK_K0.3",
+      "ring_defs": [
+        [
+          "V",
+          9,
+          2
+        ]
+      ],
+      "K_int": 0.3,
+      "L": 10,
+      "anchor": 0.0,
+      "n_seed_combos": 5,
+      "n_reps": 2,
+      "n_strict_min": 0,
+      "n_decoder_clean": 10,
+      "n_certified_roots": 0,
+      "n_distinct_value_tuples_certified": 0,
+      "n_distinct_phase_clusters": 3,
+      "n_certified_distinct_basins": 0,
+      "n_combos_certified_robust_across_reps": 0,
+      "n_combos_certified_total": 0,
+      "lambda_min_range": [
+        0.021474829436888623,
+        0.024331027033801064
+      ],
+      "gershgorin_all_positive": false,
+      "roots_sample": [
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0006428653458010313,
+          "converged": false,
+          "lambda_min": 0.024331027033801064,
+          "lambda_max": 9.836942306004294,
+          "gershgorin_lower": -0.1900579926804289,
+          "min_decode_margin": 0.3193366982864613,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "d535bd248f608d83"
+        },
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.0010638774883242,
+          "converged": false,
+          "lambda_min": 0.024229675945957298,
+          "lambda_max": 9.836128457944623,
+          "gershgorin_lower": -0.1963252343534574,
+          "min_decode_margin": 0.21922498375299293,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "acd9ea066d65bd8e"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0005954582778916907,
+          "converged": false,
+          "lambda_min": 0.024258535557137462,
+          "lambda_max": 9.836363007895356,
+          "gershgorin_lower": -0.19461135862048273,
+          "min_decode_margin": 0.24679886044927013,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "f7cf9b1c4a554db9"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.00026420369960963343,
+          "converged": false,
+          "lambda_min": 0.024278462559509228,
+          "lambda_max": 9.836523765966975,
+          "gershgorin_lower": -0.19339650256152208,
+          "min_decode_margin": 0.2662537022629772,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "ca75869ee9d5bd22"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 6.216032574866276e-07,
+          "converged": false,
+          "lambda_min": 0.02429403716168316,
+          "lambda_max": 9.836648658696046,
+          "gershgorin_lower": -0.19242816240523375,
+          "min_decode_margin": 0.28170759725075156,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "58041feec5a999be"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 7.809038296286396e-05,
+          "converged": false,
+          "lambda_min": 0.02429864013274002,
+          "lambda_max": 9.83668543511112,
+          "gershgorin_lower": -0.19213870752516637,
+          "min_decode_margin": 0.2863179491311906,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "78c9d706afa6f2ab"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 3.5400808182834125e-05,
+          "converged": false,
+          "lambda_min": 0.021474829436888623,
+          "lambda_max": 9.42601518611765,
+          "gershgorin_lower": -0.2999982277291524,
+          "min_decode_margin": 0.21803186587404044,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "c54e05bd8d8bd9a7"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 2.6545358177216183e-05,
+          "converged": false,
+          "lambda_min": 0.021478337068156498,
+          "lambda_max": 9.426377432705989,
+          "gershgorin_lower": -0.2999967041041134,
+          "min_decode_margin": 0.22271977734999593,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "f04ed8f97839d194"
+        }
+      ]
+    },
+    "axisK_K0.9": {
+      "cell_tag": "axisK_K0.9",
+      "ring_defs": [
+        [
+          "V",
+          9,
+          2
+        ]
+      ],
+      "K_int": 0.9,
+      "L": 10,
+      "anchor": 0.0,
+      "n_seed_combos": 5,
+      "n_reps": 2,
+      "n_strict_min": 0,
+      "n_decoder_clean": 1,
+      "n_certified_roots": 0,
+      "n_distinct_value_tuples_certified": 0,
+      "n_distinct_phase_clusters": 2,
+      "n_certified_distinct_basins": 0,
+      "n_combos_certified_robust_across_reps": 0,
+      "n_combos_certified_total": 0,
+      "lambda_min_range": [
+        0.050803868961209864,
+        0.0528541884839111
+      ],
+      "gershgorin_all_positive": false,
+      "roots_sample": [
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 8.275809095660558e-06,
+          "converged": false,
+          "lambda_min": 0.05081222783094386,
+          "lambda_max": 14.232240269139822,
+          "gershgorin_lower": -0.07901999820210381,
+          "min_decode_margin": 0.06344730929065212,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "ec1deba6d3c71e1f"
+        },
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 6.097458700446423e-05,
+          "converged": false,
+          "lambda_min": 0.05080514778755285,
+          "lambda_max": 14.232180418926191,
+          "gershgorin_lower": -0.0797249933980888,
+          "min_decode_margin": 0.0663549302989681,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "f5e486b6cfa9fb1f"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 7.346813002037655e-05,
+          "converged": false,
+          "lambda_min": 0.050803868961209864,
+          "lambda_max": 14.232169608639818,
+          "gershgorin_lower": -0.07985220868452192,
+          "min_decode_margin": 0.06687956224582514,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "4abf7e34bd3b705d"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 2.603021153873772e-05,
+          "converged": false,
+          "lambda_min": 0.050808722210662016,
+          "lambda_max": 14.232210634722495,
+          "gershgorin_lower": -0.07936921558665677,
+          "min_decode_margin": 0.06488764247702583,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "2177f45eff1dc08b"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 1.2992708754603483e-05,
+          "converged": false,
+          "lambda_min": 0.050810054879658006,
+          "lambda_max": 14.232221900282504,
+          "gershgorin_lower": -0.07923649347416539,
+          "min_decode_margin": 0.06434024727411569,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "21efe368e86ec730"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 1.2363760715852767e-06,
+          "converged": false,
+          "lambda_min": 0.050811508777438896,
+          "lambda_max": 14.232234190673243,
+          "gershgorin_lower": -0.0790916510147257,
+          "min_decode_margin": 0.06374284666966301,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "b95d6a9efef8c7cc"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.000217165595043773,
+          "converged": false,
+          "lambda_min": 0.050833498735365246,
+          "lambda_max": 14.232420084844959,
+          "gershgorin_lower": -0.07689491646778723,
+          "min_decode_margin": 0.05468032847395021,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "b8f5220ace35a723"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 4.304297745234831e-05,
+          "converged": false,
+          "lambda_min": 0.05081577703220358,
+          "lambda_max": 14.232270272187296,
+          "gershgorin_lower": -0.07866614839410602,
+          "min_decode_margin": 0.061987767216528655,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "1eeceb48ea139724"
+        }
+      ]
+    },
+    "axisN_N9": {
+      "cell_tag": "axisN_N9",
+      "ring_defs": [
+        [
+          "V",
+          9,
+          2
+        ]
+      ],
+      "K_int": 0.3,
+      "L": 11,
+      "anchor": 0.0,
+      "n_seed_combos": 5,
+      "n_reps": 2,
+      "n_strict_min": 0,
+      "n_decoder_clean": 5,
+      "n_certified_roots": 0,
+      "n_distinct_value_tuples_certified": 0,
+      "n_distinct_phase_clusters": 7,
+      "n_certified_distinct_basins": 0,
+      "n_combos_certified_robust_across_reps": 0,
+      "n_combos_certified_total": 0,
+      "lambda_min_range": [
+        0.003811385752689646,
+        0.020977252588826004
+      ],
+      "gershgorin_all_positive": false,
+      "roots_sample": [
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.004644619906081858,
+          "converged": false,
+          "lambda_min": 0.003811385752689646,
+          "lambda_max": 9.20437518106189,
+          "gershgorin_lower": -0.5526589669972455,
+          "min_decode_margin": 0.04564686077479374,
+          "value_tuple": [
+            0,
+            0,
+            1,
+            1,
+            3,
+            4,
+            0,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "44d80eb5e477489e"
+        },
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.0007151806077010069,
+          "converged": false,
+          "lambda_min": 0.020925009491996775,
+          "lambda_max": 9.863292976532161,
+          "gershgorin_lower": -8.881784197001252e-16,
+          "min_decode_margin": 0.09171544394871545,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "0376b1f81f4ccd96"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0003675655206495116,
+          "converged": false,
+          "lambda_min": 0.020939340722826803,
+          "lambda_max": 9.86321616104669,
+          "gershgorin_lower": -1.7763568394002505e-15,
+          "min_decode_margin": 0.11336827333966881,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "ff7d762d1dea8219"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.001768254691995371,
+          "converged": false,
+          "lambda_min": 0.02087869108210639,
+          "lambda_max": 9.863508652340727,
+          "gershgorin_lower": -8.881784197001252e-16,
+          "min_decode_margin": 0.02595690407361939,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "390937ce79fb74aa"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0006120086969945964,
+          "converged": false,
+          "lambda_min": 0.020977252588826004,
+          "lambda_max": 9.862984130543442,
+          "gershgorin_lower": -8.881784197001252e-16,
+          "min_decode_margin": 0.17424243234861414,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "e372cdc399518207"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.0004885370939639987,
+          "converged": false,
+          "lambda_min": 0.02093440653936107,
+          "lambda_max": 9.863243220910686,
+          "gershgorin_lower": -1.7763568394002505e-15,
+          "min_decode_margin": 0.10583635592392315,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "22bb55ad73c54834"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0032758754444144654,
+          "converged": false,
+          "lambda_min": 0.018080056141538573,
+          "lambda_max": 9.396892732988388,
+          "gershgorin_lower": -0.16460245611650248,
+          "min_decode_margin": 0.16698152462595672,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "94f23ed053d3b5ac"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 2.019254868992383e-05,
+          "converged": false,
+          "lambda_min": 0.018873166535757956,
+          "lambda_max": 9.416215007668518,
+          "gershgorin_lower": -0.12662779261897383,
+          "min_decode_margin": 0.052580215109447326,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "a5998479da06bf42"
+        }
+      ]
+    },
+    "axisW_w2": {
+      "cell_tag": "axisW_w2",
+      "ring_defs": [
+        [
+          "V",
+          9,
+          2
+        ]
+      ],
+      "K_int": 0.3,
+      "L": 10,
+      "anchor": 0.0,
+      "n_seed_combos": 5,
+      "n_reps": 2,
+      "n_strict_min": 0,
+      "n_decoder_clean": 10,
+      "n_certified_roots": 0,
+      "n_distinct_value_tuples_certified": 0,
+      "n_distinct_phase_clusters": 3,
+      "n_certified_distinct_basins": 0,
+      "n_combos_certified_robust_across_reps": 0,
+      "n_combos_certified_total": 0,
+      "lambda_min_range": [
+        0.021474829436888623,
+        0.024331027033801064
+      ],
+      "gershgorin_all_positive": false,
+      "roots_sample": [
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0006428653458010313,
+          "converged": false,
+          "lambda_min": 0.024331027033801064,
+          "lambda_max": 9.836942306004294,
+          "gershgorin_lower": -0.1900579926804289,
+          "min_decode_margin": 0.3193366982864613,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "d535bd248f608d83"
+        },
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.0010638774883242,
+          "converged": false,
+          "lambda_min": 0.024229675945957298,
+          "lambda_max": 9.836128457944623,
+          "gershgorin_lower": -0.1963252343534574,
+          "min_decode_margin": 0.21922498375299293,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "acd9ea066d65bd8e"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0005954582778916907,
+          "converged": false,
+          "lambda_min": 0.024258535557137462,
+          "lambda_max": 9.836363007895356,
+          "gershgorin_lower": -0.19461135862048273,
+          "min_decode_margin": 0.24679886044927013,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "f7cf9b1c4a554db9"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.00026420369960963343,
+          "converged": false,
+          "lambda_min": 0.024278462559509228,
+          "lambda_max": 9.836523765966975,
+          "gershgorin_lower": -0.19339650256152208,
+          "min_decode_margin": 0.2662537022629772,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "ca75869ee9d5bd22"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 6.216032574866276e-07,
+          "converged": false,
+          "lambda_min": 0.02429403716168316,
+          "lambda_max": 9.836648658696046,
+          "gershgorin_lower": -0.19242816240523375,
+          "min_decode_margin": 0.28170759725075156,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "58041feec5a999be"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 7.809038296286396e-05,
+          "converged": false,
+          "lambda_min": 0.02429864013274002,
+          "lambda_max": 9.83668543511112,
+          "gershgorin_lower": -0.19213870752516637,
+          "min_decode_margin": 0.2863179491311906,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "78c9d706afa6f2ab"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 3.5400808182834125e-05,
+          "converged": false,
+          "lambda_min": 0.021474829436888623,
+          "lambda_max": 9.42601518611765,
+          "gershgorin_lower": -0.2999982277291524,
+          "min_decode_margin": 0.21803186587404044,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "c54e05bd8d8bd9a7"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 2.6545358177216183e-05,
+          "converged": false,
+          "lambda_min": 0.021478337068156498,
+          "lambda_max": 9.426377432705989,
+          "gershgorin_lower": -0.2999967041041134,
+          "min_decode_margin": 0.22271977734999593,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "f04ed8f97839d194"
+        }
+      ]
+    },
+    "axisA_a0.0": {
+      "cell_tag": "axisA_a0.0",
+      "ring_defs": [
+        [
+          "V",
+          9,
+          2
+        ]
+      ],
+      "K_int": 0.3,
+      "L": 10,
+      "anchor": 0.0,
+      "n_seed_combos": 5,
+      "n_reps": 2,
+      "n_strict_min": 0,
+      "n_decoder_clean": 10,
+      "n_certified_roots": 0,
+      "n_distinct_value_tuples_certified": 0,
+      "n_distinct_phase_clusters": 3,
+      "n_certified_distinct_basins": 0,
+      "n_combos_certified_robust_across_reps": 0,
+      "n_combos_certified_total": 0,
+      "lambda_min_range": [
+        0.021474829436888623,
+        0.024331027033801064
+      ],
+      "gershgorin_all_positive": false,
+      "roots_sample": [
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0006428653458010313,
+          "converged": false,
+          "lambda_min": 0.024331027033801064,
+          "lambda_max": 9.836942306004294,
+          "gershgorin_lower": -0.1900579926804289,
+          "min_decode_margin": 0.3193366982864613,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "d535bd248f608d83"
+        },
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.0010638774883242,
+          "converged": false,
+          "lambda_min": 0.024229675945957298,
+          "lambda_max": 9.836128457944623,
+          "gershgorin_lower": -0.1963252343534574,
+          "min_decode_margin": 0.21922498375299293,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "acd9ea066d65bd8e"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.0005954582778916907,
+          "converged": false,
+          "lambda_min": 0.024258535557137462,
+          "lambda_max": 9.836363007895356,
+          "gershgorin_lower": -0.19461135862048273,
+          "min_decode_margin": 0.24679886044927013,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "f7cf9b1c4a554db9"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.00026420369960963343,
+          "converged": false,
+          "lambda_min": 0.024278462559509228,
+          "lambda_max": 9.836523765966975,
+          "gershgorin_lower": -0.19339650256152208,
+          "min_decode_margin": 0.2662537022629772,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "ca75869ee9d5bd22"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 6.216032574866276e-07,
+          "converged": false,
+          "lambda_min": 0.02429403716168316,
+          "lambda_max": 9.836648658696046,
+          "gershgorin_lower": -0.19242816240523375,
+          "min_decode_margin": 0.28170759725075156,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "58041feec5a999be"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 7.809038296286396e-05,
+          "converged": false,
+          "lambda_min": 0.02429864013274002,
+          "lambda_max": 9.83668543511112,
+          "gershgorin_lower": -0.19213870752516637,
+          "min_decode_margin": 0.2863179491311906,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "78c9d706afa6f2ab"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 3.5400808182834125e-05,
+          "converged": false,
+          "lambda_min": 0.021474829436888623,
+          "lambda_max": 9.42601518611765,
+          "gershgorin_lower": -0.2999982277291524,
+          "min_decode_margin": 0.21803186587404044,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "c54e05bd8d8bd9a7"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 2.6545358177216183e-05,
+          "converged": false,
+          "lambda_min": 0.021478337068156498,
+          "lambda_max": 9.426377432705989,
+          "gershgorin_lower": -0.2999967041041134,
+          "min_decode_margin": 0.22271977734999593,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "f04ed8f97839d194"
+        }
+      ]
+    },
+    "axisA_a0.1": {
+      "cell_tag": "axisA_a0.1",
+      "ring_defs": [
+        [
+          "V",
+          9,
+          2
+        ]
+      ],
+      "K_int": 0.3,
+      "L": 10,
+      "anchor": 0.1,
+      "n_seed_combos": 5,
+      "n_reps": 2,
+      "n_strict_min": 10,
+      "n_decoder_clean": 10,
+      "n_certified_roots": 10,
+      "n_distinct_value_tuples_certified": 2,
+      "n_distinct_phase_clusters": 2,
+      "n_certified_distinct_basins": 2,
+      "n_combos_certified_robust_across_reps": 5,
+      "n_combos_certified_total": 5,
+      "lambda_min_range": [
+        0.11294412561254046,
+        0.11633377753449435
+      ],
+      "gershgorin_all_positive": false,
+      "roots_sample": [
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 0,
+          "iters": 2500,
+          "final_grad_inf": 3.2135157972124073e-09,
+          "converged": true,
+          "lambda_min": 0.11294412816122823,
+          "lambda_max": 9.899307377306169,
+          "gershgorin_lower": -0.021719191493887458,
+          "min_decode_margin": 0.1227804977115754,
+          "value_tuple": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "ea7b848ed23a8a8a"
+        },
+        {
+          "combo": [
+            -2
+          ],
+          "rep": 1,
+          "iters": 2000,
+          "final_grad_inf": 7.618947572493595e-08,
+          "converged": true,
+          "lambda_min": 0.11294414462802956,
+          "lambda_max": 9.899307383396234,
+          "gershgorin_lower": -0.021719155367473597,
+          "min_decode_margin": 0.12278158668469141,
+          "value_tuple": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "14d297bd5fc20990"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 0,
+          "iters": 3500,
+          "final_grad_inf": 3.726917028462617e-09,
+          "converged": true,
+          "lambda_min": 0.11294412827706851,
+          "lambda_max": 9.899307377349004,
+          "gershgorin_lower": -0.021719191239757407,
+          "min_decode_margin": 0.12278050537195706,
+          "value_tuple": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "0dffeebb97929256"
+        },
+        {
+          "combo": [
+            -1
+          ],
+          "rep": 1,
+          "iters": 2500,
+          "final_grad_inf": 2.8003277630778145e-08,
+          "converged": true,
+          "lambda_min": 0.11294413375387581,
+          "lambda_max": 9.899307379375085,
+          "gershgorin_lower": -0.02171917922497979,
+          "min_decode_margin": 0.12278086754161377,
+          "value_tuple": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "01976ede6abd2d9c"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 0,
+          "iters": 2500,
+          "final_grad_inf": 2.972438267745403e-09,
+          "converged": true,
+          "lambda_min": 0.11294412676537086,
+          "lambda_max": 9.899307376789922,
+          "gershgorin_lower": -0.02171919455626181,
+          "min_decode_margin": 0.12278040540124069,
+          "value_tuple": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "6cc970263ba57588"
+        },
+        {
+          "combo": [
+            0
+          ],
+          "rep": 1,
+          "iters": 2500,
+          "final_grad_inf": 8.081380141466976e-09,
+          "converged": true,
+          "lambda_min": 0.11294412561254046,
+          "lambda_max": 9.899307376363572,
+          "gershgorin_lower": -0.021719197085459108,
+          "min_decode_margin": 0.12278032916269122,
+          "value_tuple": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "185d8e51cf1346ea"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 0,
+          "iters": 2000,
+          "final_grad_inf": 6.724783905339565e-08,
+          "converged": true,
+          "lambda_min": 0.11633377436674279,
+          "lambda_max": 9.570974031531684,
+          "gershgorin_lower": -0.300547086340365,
+          "min_decode_margin": 0.13248087973870748,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "97f9c947ad8b3959"
+        },
+        {
+          "combo": [
+            1
+          ],
+          "rep": 1,
+          "iters": 1500,
+          "final_grad_inf": 5.480124641230044e-08,
+          "converged": true,
+          "lambda_min": 0.11633377487308309,
+          "lambda_max": 9.570974044001424,
+          "gershgorin_lower": -0.30054708377415196,
+          "min_decode_margin": 0.1324806707477516,
+          "value_tuple": [
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          "strict_min": true,
+          "decoder_clean": true,
+          "theta_free_hash": "f3b1d604932b20a7"
+        }
+      ]
+    },
+    "axisP_2ring": {
+      "cell_tag": "axisP_2ring",
+      "ring_defs": [
+        [
+          "A",
+          9,
+          2
+        ],
+        [
+          "B",
+          9,
+          2
+        ]
+      ],
+      "K_int": 0.3,
+      "L": 22,
+      "anchor": 0.0,
+      "n_seed_combos": 25,
+      "n_reps": 2,
+      "n_strict_min": 0,
+      "n_decoder_clean": 19,
+      "n_certified_roots": 0,
+      "n_distinct_value_tuples_certified": 0,
+      "n_distinct_phase_clusters": 50,
+      "n_certified_distinct_basins": 0,
+      "n_combos_certified_robust_across_reps": 0,
+      "n_combos_certified_total": 0,
+      "lambda_min_range": [
+        -0.15342813080877796,
+        0.005634150068961473
+      ],
+      "gershgorin_all_positive": false,
+      "roots_sample": [
+        {
+          "combo": [
+            -2,
+            -2
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.010082088120581534,
+          "converged": false,
+          "lambda_min": 0.004575444980228247,
+          "lambda_max": 9.892545767785288,
+          "gershgorin_lower": -0.6947366199563116,
+          "min_decode_margin": 0.04011220939030169,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "1e9606b5d0a42b9f"
+        },
+        {
+          "combo": [
+            -2,
+            -2
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.023962622113386955,
+          "converged": false,
+          "lambda_min": 0.002591177748380241,
+          "lambda_max": 9.83527970929225,
+          "gershgorin_lower": -0.5823704042531181,
+          "min_decode_margin": 0.049991993476717456,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            0,
+            1,
+            1
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "3b4e7c75ea0a7924"
+        },
+        {
+          "combo": [
+            -2,
+            -1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.010077287459873047,
+          "converged": false,
+          "lambda_min": 0.0035505709449548148,
+          "lambda_max": 9.524806691471468,
+          "gershgorin_lower": -0.6136274191118005,
+          "min_decode_margin": 0.02404485012299462,
+          "value_tuple": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            0,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "ed5fc60f9b01ded2"
+        },
+        {
+          "combo": [
+            -2,
+            -1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.006772076210923739,
+          "converged": false,
+          "lambda_min": -0.04030610966938381,
+          "lambda_max": 10.053808724152528,
+          "gershgorin_lower": -0.4910795139496998,
+          "min_decode_margin": 0.10447596832724992,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "609975736b9b2593"
+        },
+        {
+          "combo": [
+            -2,
+            0
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.05563185967347742,
+          "converged": false,
+          "lambda_min": -0.12760636921706633,
+          "lambda_max": 9.893983079604833,
+          "gershgorin_lower": -0.5874542378793906,
+          "min_decode_margin": 0.027104891412253806,
+          "value_tuple": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            4,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "0d629532f80399a5"
+        },
+        {
+          "combo": [
+            -2,
+            0
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.038968153268866934,
+          "converged": false,
+          "lambda_min": 0.003168068171372346,
+          "lambda_max": 9.884629939459888,
+          "gershgorin_lower": -0.438987179939283,
+          "min_decode_margin": 0.08514195395050939,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "149f403e02e0aff0"
+        },
+        {
+          "combo": [
+            -2,
+            1
+          ],
+          "rep": 0,
+          "iters": 4000,
+          "final_grad_inf": 0.06289018223186495,
+          "converged": false,
+          "lambda_min": 0.004568806302674931,
+          "lambda_max": 9.815900591457266,
+          "gershgorin_lower": -0.3669926388374831,
+          "min_decode_margin": 0.055967940213436096,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            2
+          ],
+          "strict_min": false,
+          "decoder_clean": false,
+          "theta_free_hash": "2bfc38a0992c0c8c"
+        },
+        {
+          "combo": [
+            -2,
+            1
+          ],
+          "rep": 1,
+          "iters": 4000,
+          "final_grad_inf": 0.005154366696505139,
+          "converged": false,
+          "lambda_min": 0.005042643484571963,
+          "lambda_max": 9.83255899331672,
+          "gershgorin_lower": -0.7369405444618757,
+          "min_decode_margin": 0.12959345370898068,
+          "value_tuple": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            4,
+            4,
+            4,
+            3,
+            3,
+            2
+          ],
+          "strict_min": false,
+          "decoder_clean": true,
+          "theta_free_hash": "2097c6b4d2188ea9"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-21T18:00:07.037746Z",
+  "branch": "codex/fable-development-retirement",
+  "commit": "0781c87261899c97d6fc2c0af3d0823693745890",
+  "content_sha256": "6a5a3b7e4aed0e9007e11549d67635465c6754e00a81518977343d60295a7e26",
+  "id": "20260721T180007Z-LM-HELLO-handoff-6a5a3b7e4aed",
+  "kind": "handoff",
+  "packet": "LM-HELLO",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/LM-HELLO.json",
+      "?? program/events/20260721T175956Z-LM-HELLO-transition-2d350a2db322.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate preserved development evidence and open new work only under the simplified lane appropriate to its claim class."
+    ],
+    "provider": "other",
+    "role": "integrator",
+    "session": "20260721T175949Z-codex-sol-e383c8ca",
+    "status": "complete",
+    "summary": "Retired completed LM-HELLO development packet; all negative evidence and exact ancestry preserved; no claim, rung, or capability promoted.",
+    "validation": []
+  },
+  "schema_version": 1
+}

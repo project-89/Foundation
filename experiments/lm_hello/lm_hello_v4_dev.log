@@ -1,0 +1,22 @@
+  === candidate BIND3 ===
+    [BIND3 seed=0] maj=0.253 pooled=0.178 bptt=0.187 (98s) oracle_R=0.192 oracle_S=0.200
+    [BIND3 seed=1] maj=0.225 pooled=0.228 bptt=0.187 (100s) oracle_R=0.233 oracle_S=0.244
+    [BIND3 seed=2] maj=0.236 pooled=0.206 bptt=0.170 (100s) oracle_R=0.183 oracle_S=0.203
+  [BIND3] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.181 oracle_R=0.203 room=-0.022  SR=S-R-NOT-REPRODUCED (gap +0.013)
+  === candidate BIND4 ===
+    [BIND4 seed=0] maj=0.244 pooled=0.178 bptt=0.193 (124s) oracle_R=0.214 oracle_S=0.231
+    [BIND4 seed=1] maj=0.217 pooled=0.203 bptt=0.173 (124s) oracle_R=0.194 oracle_S=0.200
+    [BIND4 seed=2] maj=0.211 pooled=0.211 bptt=0.220 (122s) oracle_R=0.208 oracle_S=0.211
+  [BIND4] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.196 oracle_R=0.206 room=-0.010  SR=S-R-NOT-REPRODUCED (gap +0.008)
+  === candidate BIND4-DEEP ===
+    [BIND4-DEEP seed=0] maj=0.233 pooled=0.233 bptt=0.153 (177s) oracle_R=0.161 oracle_S=0.197
+    [BIND4-DEEP seed=1] maj=0.211 pooled=0.203 bptt=0.180 (176s) oracle_R=0.189 oracle_S=0.189
+    [BIND4-DEEP seed=2] maj=0.203 pooled=0.194 bptt=0.157 (178s) oracle_R=0.172 oracle_S=0.192
+  [BIND4-DEEP] VERDICT=GATE-FAIL-INFEASIBLE  bptt=0.163 oracle_R=0.174 room=-0.011  SR=S-R-NOT-REPRODUCED (gap +0.019)
+
+wrote /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v4_taskgate_results.json (1247s total)
+
+=== GATE TABLE ===
+  BIND3        maj=0.238 pooled=0.204 bptt=0.181 oracle_R=0.203 oracle_S=0.216 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)
+  BIND4        maj=0.224 pooled=0.197 bptt=0.196 oracle_R=0.206 oracle_S=0.214 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)
+  BIND4-DEEP   maj=0.216 pooled=0.210 bptt=0.163 oracle_R=0.174 oracle_S=0.193 -> GATE-FAIL-INFEASIBLE  (S-R-NOT-REPRODUCED)

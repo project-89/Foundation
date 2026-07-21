@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "LM-HELLO-EXISTENCE",
+  "title": "Minimal end-to-end existence proof: task competence acquired through a physics-legal channel",
+  "lane": "living_mind",
+  "statement": "A resonance substrate (vector-Kuramoto/Lohe lattice, embedding-driven ear, linear readout) can acquire reliable above-controls competence on a small M-way classification task from a frozen transformer teacher, where the only supervision reaching the lattice couplings is the certified two-phase EP contrast (a symmetric +-beta nudge toward the teacher-derived target on the readout band), no backprop through the lattice.",
+  "scope": "Minimal hello-world existence claim only: ANY reliable above-controls competence acquired through the EP-legal channel on a static (per-example) classification task. This is not language, agency, thought, routing, temporal credit, or dynamic-trajectory transfer. Static equilibrium transfer is the first rung; the readout is a locally-trained linear decoder, not the engine mouth (MOUTH-INERT).",
+  "status": "frontier",
+  "priority": "P1",
+  "object_identity": "Held-out M-way accuracy of a lattice student whose couplings are trained ONLY by teacher-nudged free-vs-nudged EP contrast, measured against (b) a frozen-coupling readout-only control, (c) a shuffled-nudge control, and (d) a backprop feasibility ceiling on the same features. The claimed quantity is the coupling-learning increment (arm-a minus arm-b) on held-out data, not raw accuracy.",
+  "assumptions": [
+    "Frozen, cached transformer teacher; per-example teacher decisions are the only target signal",
+    "The task is backprop-feasible (arm-d clears chance by a preregistered margin) so a failure is diagnostic, not vehicle-infeasible (the EAR/MOUTH lesson)",
+    "The ear is embedding-driven (unit-vector token embeddings as external Zeeman fields), not hash->omega (CHANNELS-EQUIVALENT: hash has no semantic operator)",
+    "Settle is soft-clamped (driven, EP-legal), not hard-clamped (hard-clamped sites have zero gradient)",
+    "The linear readout is trained by a local delta rule (EP-legal, argued); anything requiring backprop through the lattice is illegal and excluded"
+  ],
+  "depends_on": ["XFER-TEACHER-LATTICE", "LM-EP-LOCAL-LEARNING", "LM-EAR-SEMANTIC", "LM-MOUTH-LEARNED"],
+  "formalization": {"lean_decls": ["Foundation.Rung0.finiteTempEP"], "certs": []},
+  "evidence": [
+    {"kind": "prereg", "path": "docs/LM_HELLO_PREREG_2026-07-18.md", "status": "expected"},
+    {"kind": "rig", "path": "experiments/lm_hello/lm_hello.py", "status": "expected"}
+  ],
+  "strongest_falsifier": "Arm-a does not beat arm-b (frozen-coupling readout-only) by the preregistered margin on held-out data (the lattice's coupling learning adds nothing beyond a fixed reservoir + trained readout), OR arm-a ties arm-c (shuffled nudge; learning does not depend on input-target pairing), OR arm-d fails to clear chance (vehicle-infeasible; the task is unlearnable and the run is VOID, not a negative about the substrate).",
+  "next_obligation": "Author the frozen prereg, build the checkpoint/resume-safe rig, run smoke + calibration (mechanism, disclosed), and if repo gates permit run a DEVELOPMENT-tier readout; a FROZEN verdict awaits separately-assigned fresh referees per protocol."
+}

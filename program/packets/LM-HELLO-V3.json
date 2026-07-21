@@ -1,0 +1,102 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "LM-HELLO-V3",
+  "title": "LM-HELLO v3: read the flux + give the substrate memory (the first vehicle every measurement endorses)",
+  "lane": "living_mind",
+  "claim_ids": [
+    "LM-HELLO-EXISTENCE",
+    "LM-TEMPORAL-CREDIT",
+    "LM-EP-LOCAL-LEARNING"
+  ],
+  "stage": "scout",
+  "priority": "P1",
+  "work_kind": "empirical",
+  "objective": "Third run of the transformer-teaches-lattice loop, designed from the three vehicle deaths (v1 majority-class degenerate; v2 VOID-INFEASIBLE: the carried vector-Kuramoto settle with a TERMINAL-STATE readout has no usable sequence memory) and the receivability counterexample (STATIC_VS_LATTICE / LOHE_DRIVEN_R2: reading the time-resolved RESPONSE TRAJECTORY of the same substrate family extracts temporal structure that every static/terminal readout misses). v3 changes exactly the two components every measurement endorses: (1) READOUT = THE FLUX (per-token-window trajectory features, lohe_driven_r2 family) consumed by an EP-exact affine decoder; (2) SUBSTRATE = memory-bearing (two anchored frustrated winding rings, the referee-narrowed multistable latch structure, coupled to the driven region). Learning stays the certified two-settle EP contrast on couplings (static rung first, per the v2 conditional structure), with per-window contrasts warm-started from each window's free equilibrium (ep_window idiom). BPTT feasibility is calibrated BEFORE any EP arm; all referee repairs (R1-R7) are inherited.",
+  "success_criteria": [
+    "A NEW rig (experiments/lm_hello/lm_hello_v3.py) and prereg (docs/LM_HELLO_V3_PREREG_2026-07-18.md) that leave every v1/v2 file untouched, committed BEFORE any statistics",
+    "All v1-referee repairs inherited and live: balanced LUT, empirical-majority floor + control, feature-collapse guard, imbalance-proof feasibility gate, floor = max(majority, pooled), gradchecks AT the verdict config",
+    "An EP-legality accounting table (certified / DERIVED / excluded-from-credit) covering the flux readout, the per-window nudge placement, the latch substrate, and any write mechanism",
+    "The BPTT-feasibility calibration search (task gap x latch on/off x write-pulse on/off) disclosed as mechanism-not-statistics; if NO configuration is feasible, that is the decisive reportable finding and the arms do not run",
+    "Development readout (>=3 seeds) of arms full / frozen-K-with-flux / shuffle / BPTT / majority, with collapse diagnostics and pre-registered bars; eligibility arm run only under the v2 conditional (STATIC-PAIRING-INDEPENDENT)",
+    "A fresh, separately-assigned referee can return FATAL and must pass before this packet is frozen; no frozen verdict is self-supplied"
+  ],
+  "prerequisites": [
+    {
+      "packet": "LM-HELLO",
+      "acceptable_stages": [
+        "proposed",
+        "referee_blocked",
+        "frozen",
+        "complete",
+        "void"
+      ]
+    },
+    {
+      "packet": "LM-HELLO-V2",
+      "acceptable_stages": [
+        "scout",
+        "proposed",
+        "referee_blocked",
+        "frozen",
+        "complete",
+        "void"
+      ]
+    }
+  ],
+  "roles": {
+    "orchestrator": "michael",
+    "scout": "fable-lm-hello-v3",
+    "author": "fable-lm-hello-v3",
+    "referee": "",
+    "builder": "fable-lm-hello-v3",
+    "built_rig_referee": "",
+    "executor": "foundationctl-render",
+    "adjudicator": "foundationctl-check",
+    "integrator": "codex-sol"
+  },
+  "write_scope": [
+    "experiments/lm_hello",
+    "docs/LM_HELLO_V3_PREREG_2026-07-18.md",
+    "program/packets/LM-HELLO-V3.json",
+    "program/events/20260719T154451Z-LM-HELLO-V3-decision-e596977f8018.json",
+    "STATE.md"
+  ],
+  "artifacts": [
+    {
+      "kind": "prereg",
+      "path": "docs/LM_HELLO_V3_PREREG_2026-07-18.md",
+      "status": "present"
+    },
+    {
+      "kind": "referee-input",
+      "path": "docs/REFEREE_LM_HELLO_2026-07-18.md",
+      "status": "present"
+    },
+    {
+      "kind": "rig",
+      "path": "experiments/lm_hello/lm_hello_v3.py",
+      "status": "expected"
+    },
+    {
+      "kind": "smoke",
+      "path": "experiments/lm_hello/lm_hello_v3_results_smoke.json",
+      "status": "expected"
+    },
+    {
+      "kind": "development-readout",
+      "path": "experiments/lm_hello/lm_hello_v3_results_dev.json",
+      "status": "expected"
+    }
+  ],
+  "history": [
+    {
+      "stage": "scout",
+      "at": "2026-07-19T15:44:51.649741Z",
+      "actor": "fable-lm-hello-v3",
+      "reason": "Opened per the orchestrator's v3 mandate after v2's VOID-INFEASIBLE (the terminal-state readout vehicle class is dead three times over: v1 degenerate, v2 VOID even for BPTT, rolling_ep EAR/MOUTH VOID) and the receivability counterexample (lattice-necessary trajectory reads, STATIC_VS_LATTICE 3/3 cells). Opened at scout (pre-referee) because the active-WIP cap is saturated - NOTE FOR THE ORCHESTRATOR: this packet follows the LM-HELLO-V2 scout-entry precedent and needs a cap slot + a separately-assigned FATAL-capable referee to advance scout->proposed->frozen.",
+      "initial": true,
+      "event_id": "20260719T154451Z-LM-HELLO-V3-decision-e596977f8018"
+    }
+  ],
+  "next_action": "Author complete (development tier; prereg SS8/SS13). Findings: (1) VEHICLE REPAIRED - the flux readout breaks v2's terminal-readout wall (BPTT 0.993 vs 0.382; frozen-K arm 0.646 non-collapse; all calibration gates passed, K-gradcheck 0.649 at config); ring latches unwritable at window scale (dropped by their own gates). (2) STATIC TOKEN V3-COLLAPSE, localized by the post-hoc randk control: certified-EP, shuffled, AND norm-matched random K-drift all collapse the readout identically while frozen-K stays healthy - the collapse is NOT EP-specific; the reservoir's flux competence is fragile to any K motion, and the reservoir ORACLE (0.993) ties BPTT (no room). The tutelage wall is pinned: terminal readouts starve (v2), flux readouts saturate + fragilize (v3); the existence proof needs feasible AND reservoir-insufficient AND drift-robust, not found in the disclosed budget. ELIG-NOT-TRIGGERED. A fresh separately-assigned FATAL-capable referee decides whether to freeze the negative or redirect; no frozen verdict self-supplied."
+}

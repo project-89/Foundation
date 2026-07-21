@@ -1,0 +1,258 @@
+{
+  "BIND3": {
+    "per_seed": [
+      {
+        "majority": 0.25277777777777777,
+        "pooled": 0.17777777777777778,
+        "bptt": 0.18666666666666668,
+        "bptt_seconds": 97.90471291542053,
+        "oracle_random_acc": 0.19166666666666668,
+        "oracle_random_diag": {
+          "acc": 0.19166666666666668,
+          "pred_max": 0.2611111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9487562824348285
+        },
+        "oracle_structured_acc": 0.2,
+        "oracle_structured_diag": {
+          "acc": 0.2,
+          "pred_max": 0.2361111111111111,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9582892501252815
+        }
+      },
+      {
+        "majority": 0.225,
+        "pooled": 0.22777777777777777,
+        "bptt": 0.18666666666666668,
+        "bptt_seconds": 99.94525218009949,
+        "oracle_random_acc": 0.23333333333333334,
+        "oracle_random_diag": {
+          "acc": 0.23333333333333334,
+          "pred_max": 0.3,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9553283547534797
+        },
+        "oracle_structured_acc": 0.24444444444444444,
+        "oracle_structured_diag": {
+          "acc": 0.24444444444444444,
+          "pred_max": 0.26944444444444443,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9709519068124169
+        }
+      },
+      {
+        "majority": 0.2361111111111111,
+        "pooled": 0.20555555555555555,
+        "bptt": 0.17,
+        "bptt_seconds": 99.77658128738403,
+        "oracle_random_acc": 0.18333333333333332,
+        "oracle_random_diag": {
+          "acc": 0.18333333333333332,
+          "pred_max": 0.25833333333333336,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9268227874924825
+        },
+        "oracle_structured_acc": 0.20277777777777778,
+        "oracle_structured_diag": {
+          "acc": 0.20277777777777778,
+          "pred_max": 0.23055555555555557,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9589188026408861
+        }
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.23796296296296293,
+      "pooled": 0.20370370370370372,
+      "pooled_ok": true,
+      "bptt": 0.1811111111111111,
+      "oracle_random": 0.2027777777777778,
+      "oracle_structured": 0.2157407407407407,
+      "room_bptt_minus_random": -0.021666666666666695,
+      "sr_gap_structured_minus_random": 0.012962962962962898,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "BIND4": {
+    "per_seed": [
+      {
+        "majority": 0.24444444444444444,
+        "pooled": 0.17777777777777778,
+        "bptt": 0.19333333333333333,
+        "bptt_seconds": 124.16749811172485,
+        "oracle_random_acc": 0.21388888888888888,
+        "oracle_random_diag": {
+          "acc": 0.21388888888888888,
+          "pred_max": 0.26944444444444443,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9415573468832076
+        },
+        "oracle_structured_acc": 0.23055555555555557,
+        "oracle_structured_diag": {
+          "acc": 0.23055555555555557,
+          "pred_max": 0.2833333333333333,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9727805397471629
+        }
+      },
+      {
+        "majority": 0.21666666666666667,
+        "pooled": 0.20277777777777778,
+        "bptt": 0.17333333333333334,
+        "bptt_seconds": 123.58499526977539,
+        "oracle_random_acc": 0.19444444444444445,
+        "oracle_random_diag": {
+          "acc": 0.19444444444444445,
+          "pred_max": 0.24166666666666667,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9281369431614442
+        },
+        "oracle_structured_acc": 0.2,
+        "oracle_structured_diag": {
+          "acc": 0.2,
+          "pred_max": 0.26666666666666666,
+          "n_distinct_pred": 5,
+          "feat_std": 1.0309081753529215
+        }
+      },
+      {
+        "majority": 0.2111111111111111,
+        "pooled": 0.2111111111111111,
+        "bptt": 0.22,
+        "bptt_seconds": 122.33886909484863,
+        "oracle_random_acc": 0.20833333333333334,
+        "oracle_random_diag": {
+          "acc": 0.20833333333333334,
+          "pred_max": 0.25833333333333336,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9392120733207002
+        },
+        "oracle_structured_acc": 0.2111111111111111,
+        "oracle_structured_diag": {
+          "acc": 0.2111111111111111,
+          "pred_max": 0.28055555555555556,
+          "n_distinct_pred": 5,
+          "feat_std": 496886.9540453214
+        }
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.2240740740740741,
+      "pooled": 0.19722222222222222,
+      "pooled_ok": true,
+      "bptt": 0.19555555555555557,
+      "oracle_random": 0.20555555555555557,
+      "oracle_structured": 0.2138888888888889,
+      "room_bptt_minus_random": -0.010000000000000009,
+      "sr_gap_structured_minus_random": 0.008333333333333331,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "BIND4-DEEP": {
+    "per_seed": [
+      {
+        "majority": 0.23333333333333334,
+        "pooled": 0.23333333333333334,
+        "bptt": 0.15333333333333332,
+        "bptt_seconds": 176.95544695854187,
+        "oracle_random_acc": 0.16111111111111112,
+        "oracle_random_diag": {
+          "acc": 0.16111111111111112,
+          "pred_max": 0.33611111111111114,
+          "n_distinct_pred": 5,
+          "feat_std": 1350307.1341249894
+        },
+        "oracle_structured_acc": 0.19722222222222222,
+        "oracle_structured_diag": {
+          "acc": 0.19722222222222222,
+          "pred_max": 0.225,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9858456318776015
+        }
+      },
+      {
+        "majority": 0.2111111111111111,
+        "pooled": 0.20277777777777778,
+        "bptt": 0.18,
+        "bptt_seconds": 176.28593802452087,
+        "oracle_random_acc": 0.18888888888888888,
+        "oracle_random_diag": {
+          "acc": 0.18888888888888888,
+          "pred_max": 0.25555555555555554,
+          "n_distinct_pred": 5,
+          "feat_std": 3882133.010188137
+        },
+        "oracle_structured_acc": 0.18888888888888888,
+        "oracle_structured_diag": {
+          "acc": 0.18888888888888888,
+          "pred_max": 0.2222222222222222,
+          "n_distinct_pred": 5,
+          "feat_std": 0.9726784702764135
+        }
+      },
+      {
+        "majority": 0.20277777777777778,
+        "pooled": 0.19444444444444445,
+        "bptt": 0.15666666666666668,
+        "bptt_seconds": 177.6579327583313,
+        "oracle_random_acc": 0.17222222222222222,
+        "oracle_random_diag": {
+          "acc": 0.17222222222222222,
+          "pred_max": 0.275,
+          "n_distinct_pred": 5,
+          "feat_std": 0.987832164077218
+        },
+        "oracle_structured_acc": 0.19166666666666668,
+        "oracle_structured_diag": {
+          "acc": 0.19166666666666668,
+          "pred_max": 0.26666666666666666,
+          "n_distinct_pred": 5,
+          "feat_std": 1.0017729350901416
+        }
+      }
+    ],
+    "VERDICT": {
+      "TOKEN": "GATE-FAIL-INFEASIBLE",
+      "feasible": false,
+      "reservoir_insufficient": null,
+      "leave_one_out": [
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE",
+        "GATE-FAIL-INFEASIBLE"
+      ],
+      "majority": 0.2157407407407407,
+      "pooled": 0.21018518518518517,
+      "pooled_ok": true,
+      "bptt": 0.16333333333333333,
+      "oracle_random": 0.17407407407407405,
+      "oracle_structured": 0.19259259259259257,
+      "room_bptt_minus_random": -0.010740740740740717,
+      "sr_gap_structured_minus_random": 0.018518518518518517,
+      "SR_TOKEN": "S-R-NOT-REPRODUCED",
+      "oracle_random_collapsed": false,
+      "oracle_structured_collapsed": false
+    }
+  },
+  "elapsed_s": 1246.7354521751404
+}

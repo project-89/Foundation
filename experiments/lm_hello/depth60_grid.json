@@ -1,0 +1,50 @@
+{
+  "C3_g2_latch0": {
+    "C": 3,
+    "gap": 2,
+    "latch": false,
+    "majority": 0.38,
+    "pooled": 0.3433333333333333,
+    "teacher": 1.0,
+    "bptt": 0.88,
+    "resv": 0.99,
+    "feasible": true,
+    "room": -0.10999999999999999
+  },
+  "C3_g1_latch0": {
+    "C": 3,
+    "gap": 1,
+    "latch": false,
+    "majority": 0.38,
+    "pooled": 0.36333333333333334,
+    "teacher": 0.9994999766349792,
+    "bptt": 0.9933333333333333,
+    "resv": 0.9933333333333333,
+    "feasible": true,
+    "room": 0.0
+  },
+  "C3_g2_latch1": {
+    "C": 3,
+    "gap": 2,
+    "latch": true,
+    "majority": 0.38,
+    "pooled": 0.3433333333333333,
+    "teacher": 1.0,
+    "bptt": 0.9133333333333333,
+    "resv": 0.9,
+    "feasible": true,
+    "room": 0.013333333333333308
+  },
+  "C4_g1_latch1": {
+    "C": 4,
+    "gap": 1,
+    "latch": true,
+    "majority": 0.27,
+    "pooled": 0.2633333333333333,
+    "teacher": 1.0,
+    "bptt": 0.4166666666666667,
+    "resv": 0.5,
+    "feasible": false,
+    "room": -0.08333333333333331
+  }
+}
