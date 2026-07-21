@@ -61,7 +61,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
       "receipt_event_id": "20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f",
       "sha256": "f210d64f50315e9388af1452ab7bce4a4b229e6f959d7a9ea2ffc9899ed51c46",
-      "status": "frozen"
+      "status": "superseded"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -87,7 +87,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
       "receipt_event_id": "20260720T224256Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-70c4be8cec36",
       "sha256": "b4d79437418eee32fd5c600d75fa37d81706aafad5452160059cf6ed14bba76d",
-      "status": "present"
+      "status": "superseded"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -113,7 +113,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_1_2026-07-20.json",
       "receipt_event_id": "20260720T235322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-23900edcb4c5",
       "sha256": "f8e65c603494f563b99bb99c0565a8f2a6481fa4ee1d3b9cc887e5aebe4a789a",
-      "status": "present"
+      "status": "superseded"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -139,7 +139,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2_2026-07-20.json",
       "receipt_event_id": "20260721T001349Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-af4b0e786eef",
       "sha256": "0b3668492ad4d0a4d4b0456fdcfc6f9e9aa615d8a1355b4dd83370c5bfb42120",
-      "status": "present"
+      "status": "superseded"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -187,7 +187,7 @@
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_4_2026-07-21.json",
       "receipt_event_id": "20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006",
       "sha256": "d0659f64b9ae8050771d80474c2a0c8e1ea2201dbb84ec9d9139eff8d602cd58",
-      "status": "present"
+      "status": "frozen"
     },
     {
       "kind": "program-integration-custody-prereg-referee",
@@ -273,6 +273,13 @@
       "event_id": "20260721T013745Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a1b2db7a1a3b",
       "reason": "V1.3.4 exact candidate registered after independent pre-receipt PASS; reopen only for fresh preregistration review.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-program-custody-prereg-referee",
+      "at": "2026-07-21T01:59:24.419858Z",
+      "event_id": "20260721T015924Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a4d5ea0a2088",
+      "reason": "Fresh v1.3.4 prereg PASS bound to exact report commit f56c3f593d427ae7b685e976e4d6f4d0ea1deed2 and sole receipt 20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006; freeze only, with no merge, build, CI, execution, science, theorem, claim, or rung authority.",
+      "stage": "frozen"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -427,7 +434,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "After the exact V1_3_4 author handoff event and both canonical views are committed and strict/render-check/clean/session-absent gates pass, one new FATAL-capable fresh-program-custody-prereg-referee must review only the exact V1_3_4 receipt at that clean closeout HEAD. No author retry, merge, build, CI, execution, or science.",
+  "next_action": "After exact PASS referee handoff/view closeout and final gates, one distinct codex-program-custody-builder may start and perform only the V1_3_4 frozen-to-building transition before inherited M0/M1. No merge begins before clean strict-valid L-prime.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -449,7 +456,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "proposed",
+  "stage": "frozen",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",

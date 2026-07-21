@@ -1,0 +1,59 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T01:59:24.419858Z",
+  "branch": "codex/program-custody-v134-referee",
+  "commit": "f56c3f593d427ae7b685e976e4d6f4d0ea1deed2",
+  "content_sha256": "a4d5ea0a20885e319b76fd7141098da4c51d064df228772ef075f6c647bd795b",
+  "id": "20260721T015924Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a4d5ea0a2088",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "frozen",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_2_2026-07-18.json",
+        "receipt_event_id": "20260718T193855Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-65508b4ca08f",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
+        "receipt_event_id": "20260720T224256Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-70c4be8cec36",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_1_2026-07-20.json",
+        "receipt_event_id": "20260720T235322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-23900edcb4c5",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2_2026-07-20.json",
+        "receipt_event_id": "20260721T001349Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-af4b0e786eef",
+        "to_status": "superseded"
+      },
+      {
+        "from_status": "present",
+        "gate_role": "freeze_candidate",
+        "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_4_2026-07-21.json",
+        "receipt_event_id": "20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006",
+        "to_status": "frozen"
+      }
+    ],
+    "evidence_event_id": "20260721T015835Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-471c9c5acf5d",
+    "from": "proposed",
+    "reason": "Fresh v1.3.4 prereg PASS bound to exact report commit f56c3f593d427ae7b685e976e4d6f4d0ea1deed2 and sole receipt 20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006; freeze only, with no merge, build, CI, execution, science, theorem, claim, or rung authority.",
+    "role": "referee",
+    "session": "20260721T014631Z-fresh-program-custody-prereg-referee-4e2d910c",
+    "to": "frozen"
+  },
+  "schema_version": 1
+}

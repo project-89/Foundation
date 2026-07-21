@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T01:58:35.283639Z",
+  "branch": "codex/program-custody-v134-referee",
+  "commit": "f56c3f593d427ae7b685e976e4d6f4d0ea1deed2",
+  "content_sha256": "471c9c5acf5d279e25efbc7db8f51526945168dfe20392647e86f53f55670939",
+  "id": "20260721T015835Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-471c9c5acf5d",
+  "kind": "referee",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006"
+    ],
+    "independence": "Fresh session, task, branch, and shared-object worktree; role-separated from the author and FATAL-capable. Static Git/object, lifecycle, schema/policy, stopped-fossil, ancestry, path/blob, session, R-prime, and transition-semantics audit only; no test, merge, build, CI, execution, or science.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_4_2026-07-21.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "f56c3f593d427ae7b685e976e4d6f4d0ea1deed2",
+    "role": "referee",
+    "session": "20260721T014631Z-fresh-program-custody-prereg-referee-4e2d910c",
+    "sha256": "068333ad11c962776a87e97d8b5d43fac2f50ad958266db2163f5c01ba2df59c",
+    "summary": "Fresh v1.3.4 prereg PASS: exact author grammar, immutable static surface, negative duplicate-dispatch ancestry, single-dispatch fail-closed completion law, R-prime bindings, and inherited M0/M1 custody vehicle all pass static review; no merge, build, CI, execution, science, theorem, claim, or rung authority.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
