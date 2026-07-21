@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-21T03:37:28.943412Z",
+  "branch": "codex/program-custody-v135-amendment-author",
+  "commit": "c88b1f77a41d246b7169304f36bd386f05e42d97",
+  "content_sha256": "a8f608530995da915fe737d25f979dbadc3442fe5d67b0db0fc5b24014183206",
+  "id": "20260721T033728Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-a8f608530995",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After exact amendment receipt registration and author handoff/view closeout, a genuinely fresh FATAL-capable amendment referee reviews only the exact V1.3.5 amendment receipt against the official frozen V1.3.4 authority and every named fossil. No merge, builder, CI, execution, or science."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260721T023534Z-codex-program-custody-author-d1cc2e6f",
+    "status": "complete",
+    "summary": "V1.3.5 non-gating builder-completion amendment author closeout: exact manifest 3dd1307/blob a5da786/30777 bytes/SHA-256 4cec5b0f; receipt eae6eb992721 registered at c88b1f7; official V1.3.4 freeze conserved; challenger PASS; no transition, merge, build, CI, execution, or science.",
+    "validation": [
+      "V135-AH-01; manifest strict PASS 26/10/264/18/187 and render current; post-receipt strict PASS 26/10/265/18/187; artifact dispatch argv SHA-256 0297de5bf7d8015901a4edcf275cffe79089e6d2ee71d6d708ff5fe2c1e0de9d; one exact receipt only; worktree clean."
+    ]
+  },
+  "schema_version": 1
+}
