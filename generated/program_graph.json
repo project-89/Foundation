@@ -1,0 +1,2118 @@
+{
+  "architecture": {
+    "capability_paths": [
+      {
+        "ablation_profile": "none",
+        "id": "PATH-MINIMAL-ADAPTIVE",
+        "language_requirement": "optional",
+        "name": "Minimal adaptive learner",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "TEMPORAL"
+        ],
+        "profile_id": "PROFILE-MINIMAL-ADAPTIVE",
+        "purpose": "Grounded input, local update, informative output and active delayed task.",
+        "required_capabilities": [
+          "grounded_observation",
+          "local_parameter_update",
+          "informative_action",
+          "delayed_credit"
+        ]
+      },
+      {
+        "ablation_profile": "none",
+        "id": "PATH-CONTINUAL-LANGUAGE",
+        "language_requirement": "required",
+        "name": "Continual native language",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "WIRE",
+          "N2",
+          "TEMPORAL",
+          "HOMEOSTAT",
+          "LANGUAGE"
+        ],
+        "profile_id": "PROFILE-CONTINUAL-LANGUAGE",
+        "purpose": "Semantic composition, predictive capability, output, retention and continual control.",
+        "required_capabilities": [
+          "semantic_generalization",
+          "binding",
+          "retention",
+          "prediction",
+          "continual_learning",
+          "language_use"
+        ]
+      },
+      {
+        "ablation_profile": "ABLATION-LANGUAGE-REMOVABLE",
+        "id": "PATH-AUTONOMOUS-MIND",
+        "language_requirement": "removable",
+        "name": "Autonomous living mind",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "WIRE",
+          "N2",
+          "TEMPORAL",
+          "ARCHIVE",
+          "HOMEOSTAT",
+          "THOUGHT",
+          "AGENCY"
+        ],
+        "profile_id": "PROFILE-AUTONOMOUS-NONLINGUISTIC",
+        "purpose": "Grounded world loop, useful thought, archive, homeostasis and agency.",
+        "required_capabilities": [
+          "grounded_world_loop",
+          "internal_state_evolution",
+          "archive_replay",
+          "agency",
+          "nonlinguistic_action"
+        ]
+      },
+      {
+        "ablation_profile": "none",
+        "id": "PATH-PI-PRODUCT",
+        "language_requirement": "required",
+        "name": "Raspberry Pi product path",
+        "nodes": [
+          "WORLD",
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION",
+          "MOUTH",
+          "WIRE",
+          "N2",
+          "TEMPORAL",
+          "HOMEOSTAT",
+          "LANGUAGE",
+          "PI"
+        ],
+        "profile_id": "PROFILE-PI-PRODUCT",
+        "purpose": "Validated continual language plus an explicitly externally scripted measured deployment loop.",
+        "required_capabilities": [
+          "continual_language",
+          "measured_resource_trace",
+          "externally_scripted_grounded_loop"
+        ]
+      },
+      {
+        "ablation_profile": "none",
+        "id": "PATH-ANALOG",
+        "language_requirement": "excluded",
+        "name": "Analog substrate path",
+        "nodes": [
+          "BODY",
+          "LEARNING",
+          "EAR",
+          "MOUTH",
+          "ANALOG"
+        ],
+        "profile_id": "PROFILE-ANALOG",
+        "purpose": "Transfer the validated reciprocal settle, input and readout to hardware.",
+        "required_capabilities": [
+          "settle_parity",
+          "local_update_parity",
+          "transduction_accounting"
+        ]
+      }
+    ],
+    "capability_profiles": [
+      {
+        "allowed_exogenous": [
+          "EX-TEACHER",
+          "EX-NUDGE",
+          "EX-OUTCOME",
+          "EX-WORK"
+        ],
+        "bindings": [
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "No archive information enters through this binding.",
+              "limit": "zero",
+              "quantity": "replay_events",
+              "units": "events"
+            },
+            "consumer_clock": "C3",
+            "consumer_phase": "before_C3_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-EAR-REPLAY-OFF",
+            "mode": "replay_off",
+            "payload": {
+              "gauge": "semantic reference",
+              "representation": "bounded episode or replay drive with selection receipt",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "The replay input is hard-off for the complete profile.",
+              "id": "minimal-replay-off",
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "archive_replay"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C0",
+            "consumer_phase": "before_C0_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-EAR-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "minimal-ear-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-MOUTH-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "minimal-mouth-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "Every decision is external-controller information and excluded from autonomy evidence.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_decisions",
+              "units": "events"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-MOUTH-DECISION",
+            "mode": "externally_scripted_decision",
+            "payload": {
+              "gauge": "none",
+              "representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload",
+              "units": "categorical"
+            },
+            "source": {
+              "description": "A packet-frozen script selects each decision supplied to MOUTH.",
+              "id": "minimal-decision-script",
+              "kind": "external_controller",
+              "owner": "minimal-adaptive-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_decision"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-TEMPORAL-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "minimal-temporal-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "TEMPORAL",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-LEARNING-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "minimal-learning-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "LEARNING",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "All write-event information is charged to the external controller.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_write_events",
+              "units": "events"
+            },
+            "consumer_clock": "C2",
+            "consumer_phase": "before_C2_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-RETENTION-WRITE",
+            "mode": "externally_scripted_write_event",
+            "payload": {
+              "gauge": "root quotient",
+              "representation": "candidate trajectory or counterfactual with causal trace",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "A packet-frozen script declares the retention write events.",
+              "id": "minimal-write-script",
+              "kind": "external_controller",
+              "owner": "minimal-adaptive-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "RETENTION",
+              "port": "write_event"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "Schedule selection is external and reported separately.",
+              "limit": "one packet-frozen finite schedule",
+              "quantity": "schedule_values",
+              "units": "values"
+            },
+            "consumer_clock": "C4",
+            "consumer_phase": "before_C4_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-BODY-SCHEDULE",
+            "mode": "frozen_schedule",
+            "payload": {
+              "gauge": "none",
+              "representation": "phase, noise, and coupling schedule with validity window",
+              "units": "parameter-specific"
+            },
+            "source": {
+              "description": "The complete schedule is frozen before execution.",
+              "id": "minimal-frozen-schedule",
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "BODY",
+              "port": "homeostatic_schedule"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "No directional-wire work or information is supplied.",
+              "limit": "exactly zero",
+              "quantity": "directed_force_amplitude",
+              "units": "radian per unit time"
+            },
+            "consumer_clock": "C2",
+            "consumer_phase": "before_C2_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-MINIMAL-BODY-ZERO-WIRE",
+            "mode": "zero_wire",
+            "payload": {
+              "gauge": "phase covariant",
+              "representation": "directed force or prescription with source and target roots",
+              "units": "radian per unit time"
+            },
+            "source": {
+              "description": "The directional force is identically zero for the complete profile.",
+              "id": "minimal-zero-wire",
+              "kind": "profile_constant",
+              "owner": "PROFILE-MINIMAL-ADAPTIVE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "BODY",
+              "port": "directed_force"
+            }
+          }
+        ],
+        "claims_autonomy": false,
+        "claims_grounded_autonomous_loop": false,
+        "control_class": "non_autonomous_external_controller",
+        "controller": {
+          "description": "A packet-frozen external controller supplies decisions and write events; this profile is not autonomy evidence.",
+          "id": "minimal-adaptive-frozen-controller",
+          "kind": "external_script"
+        },
+        "counts_as_autonomy_evidence": false,
+        "id": "PROFILE-MINIMAL-ADAPTIVE",
+        "path_id": "PATH-MINIMAL-ADAPTIVE"
+      },
+      {
+        "allowed_exogenous": [
+          "EX-TEACHER",
+          "EX-NUDGE",
+          "EX-GOAL",
+          "EX-OUTCOME",
+          "EX-WORK"
+        ],
+        "bindings": [
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "No archive information enters through this binding.",
+              "limit": "zero",
+              "quantity": "replay_events",
+              "units": "events"
+            },
+            "consumer_clock": "C3",
+            "consumer_phase": "before_C3_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-CONTINUAL-EAR-REPLAY-OFF",
+            "mode": "replay_off",
+            "payload": {
+              "gauge": "semantic reference",
+              "representation": "bounded episode or replay drive with selection receipt",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "Archive replay is hard-off because ARCHIVE is omitted.",
+              "id": "continual-replay-off",
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "archive_replay"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C0",
+            "consumer_phase": "before_C0_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-CONTINUAL-EAR-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "continual-ear-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-CONTINUAL-MOUTH-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "continual-mouth-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "Every decision is external-controller information and excluded from autonomy evidence.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_decisions",
+              "units": "events"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-CONTINUAL-MOUTH-DECISION",
+            "mode": "externally_scripted_decision",
+            "payload": {
+              "gauge": "none",
+              "representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload",
+              "units": "categorical"
+            },
+            "source": {
+              "description": "A packet-frozen script selects each decision supplied to MOUTH.",
+              "id": "continual-decision-script",
+              "kind": "external_controller",
+              "owner": "continual-language-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_decision"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-CONTINUAL-TEMPORAL-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "continual-temporal-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "TEMPORAL",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-CONTINUAL-LEARNING-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "continual-learning-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-CONTINUAL-LANGUAGE",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "LEARNING",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "All write-event information is charged to the external controller.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_write_events",
+              "units": "events"
+            },
+            "consumer_clock": "C2",
+            "consumer_phase": "before_C2_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-CONTINUAL-RETENTION-WRITE",
+            "mode": "externally_scripted_write_event",
+            "payload": {
+              "gauge": "root quotient",
+              "representation": "candidate trajectory or counterfactual with causal trace",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "A packet-frozen script declares the retention write events.",
+              "id": "continual-write-script",
+              "kind": "external_controller",
+              "owner": "continual-language-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "RETENTION",
+              "port": "write_event"
+            }
+          }
+        ],
+        "claims_autonomy": false,
+        "claims_grounded_autonomous_loop": false,
+        "control_class": "non_autonomous_external_controller",
+        "controller": {
+          "description": "A packet-frozen external controller supplies decisions and retention writes; language capability is not autonomy.",
+          "id": "continual-language-frozen-controller",
+          "kind": "external_script"
+        },
+        "counts_as_autonomy_evidence": false,
+        "id": "PROFILE-CONTINUAL-LANGUAGE",
+        "path_id": "PATH-CONTINUAL-LANGUAGE"
+      },
+      {
+        "allowed_exogenous": [
+          "EX-GOAL",
+          "EX-OUTCOME",
+          "EX-WORK"
+        ],
+        "bindings": [],
+        "claims_autonomy": true,
+        "claims_grounded_autonomous_loop": true,
+        "control_class": "autonomous_candidate",
+        "controller": {
+          "description": "Included AGENCY selects a typed decision that reaches MOUTH and then WORLD through the sole declared actuator route.",
+          "id": "AGENCY",
+          "kind": "included_organ"
+        },
+        "counts_as_autonomy_evidence": false,
+        "id": "PROFILE-AUTONOMOUS-NONLINGUISTIC",
+        "path_id": "PATH-AUTONOMOUS-MIND"
+      },
+      {
+        "allowed_exogenous": [
+          "EX-TEACHER",
+          "EX-NUDGE",
+          "EX-GOAL",
+          "EX-OUTCOME",
+          "EX-WORK"
+        ],
+        "bindings": [
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "No archive information enters through this binding.",
+              "limit": "zero",
+              "quantity": "replay_events",
+              "units": "events"
+            },
+            "consumer_clock": "C3",
+            "consumer_phase": "before_C3_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-PI-EAR-REPLAY-OFF",
+            "mode": "replay_off",
+            "payload": {
+              "gauge": "semantic reference",
+              "representation": "bounded episode or replay drive with selection receipt",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "Archive replay is hard-off because ARCHIVE is omitted.",
+              "id": "pi-replay-off",
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "archive_replay"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C0",
+            "consumer_phase": "before_C0_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-PI-EAR-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "pi-ear-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-PI-MOUTH-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "pi-mouth-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "Every decision is external-controller information and excluded from autonomy evidence.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_decisions",
+              "units": "events"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-PI-MOUTH-DECISION",
+            "mode": "externally_scripted_decision",
+            "payload": {
+              "gauge": "none",
+              "representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload",
+              "units": "categorical"
+            },
+            "source": {
+              "description": "A packet-frozen script selects each measured decision supplied to MOUTH.",
+              "id": "pi-decision-script",
+              "kind": "external_controller",
+              "owner": "pi-product-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_decision"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-PI-TEMPORAL-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "pi-temporal-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "TEMPORAL",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-PI-LEARNING-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "pi-learning-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-PI-PRODUCT",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "LEARNING",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "All write-event information is charged to the external controller.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_write_events",
+              "units": "events"
+            },
+            "consumer_clock": "C2",
+            "consumer_phase": "before_C2_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-PI-RETENTION-WRITE",
+            "mode": "externally_scripted_write_event",
+            "payload": {
+              "gauge": "root quotient",
+              "representation": "candidate trajectory or counterfactual with causal trace",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "A packet-frozen script declares retention write events during the measured workload.",
+              "id": "pi-write-script",
+              "kind": "external_controller",
+              "owner": "pi-product-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "RETENTION",
+              "port": "write_event"
+            }
+          }
+        ],
+        "claims_autonomy": false,
+        "claims_grounded_autonomous_loop": false,
+        "control_class": "non_autonomous_external_controller",
+        "controller": {
+          "description": "A packet-frozen external controller drives the measured product workload; the profile claims no autonomous loop.",
+          "id": "pi-product-frozen-controller",
+          "kind": "external_script"
+        },
+        "counts_as_autonomy_evidence": false,
+        "id": "PROFILE-PI-PRODUCT",
+        "path_id": "PATH-PI-PRODUCT"
+      },
+      {
+        "allowed_exogenous": [
+          "EX-TEACHER",
+          "EX-NUDGE",
+          "EX-WORK"
+        ],
+        "bindings": [
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "All observation information is charged to the external bench controller.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_observations",
+              "units": "frames"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-EAR-OBSERVATION",
+            "mode": "externally_scripted_world_observation",
+            "payload": {
+              "gauge": "none",
+              "representation": "timestamped observation frame with sensor provenance",
+              "units": "environment-defined"
+            },
+            "source": {
+              "description": "The bench controller supplies a packet-frozen observation trace because WORLD is omitted.",
+              "id": "analog-observation-script",
+              "kind": "external_controller",
+              "owner": "analog-bench-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "world_observation"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "No archive information enters through this binding.",
+              "limit": "zero",
+              "quantity": "replay_events",
+              "units": "events"
+            },
+            "consumer_clock": "C3",
+            "consumer_phase": "before_C3_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-EAR-REPLAY-OFF",
+            "mode": "replay_off",
+            "payload": {
+              "gauge": "semantic reference",
+              "representation": "bounded episode or replay drive with selection receipt",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "Archive replay is hard-off because ARCHIVE is omitted.",
+              "id": "analog-replay-off",
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "archive_replay"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C0",
+            "consumer_phase": "before_C0_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-EAR-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "analog-ear-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "EAR",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-MOUTH-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "analog-mouth-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "Every decision is external-controller information and excluded from autonomy evidence.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_decisions",
+              "units": "events"
+            },
+            "consumer_clock": "C5",
+            "consumer_phase": "before_C5_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-MOUTH-DECISION",
+            "mode": "externally_scripted_decision",
+            "payload": {
+              "gauge": "none",
+              "representation": "tagged Listen/Think/Replay/Learn/Speak/Act decision union; Act carries action_id and typed action payload",
+              "units": "categorical"
+            },
+            "source": {
+              "description": "The bench controller supplies a packet-frozen decision trace for readout parity.",
+              "id": "analog-decision-script",
+              "kind": "external_controller",
+              "owner": "analog-bench-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "MOUTH",
+              "port": "agency_decision"
+            }
+          },
+          {
+            "binding_type": "external_input",
+            "budget": {
+              "accounting": "All temporal-credit information is charged to the external bench controller.",
+              "limit": "packet-frozen finite trace",
+              "quantity": "scripted_temporal_signals",
+              "units": "events"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-LEARNING-TEMPORAL",
+            "mode": "externally_scripted_temporal_signal",
+            "payload": {
+              "gauge": "parameter-specific",
+              "representation": "credit-weighted update signal with delay receipt",
+              "units": "normalized"
+            },
+            "source": {
+              "description": "The bench controller supplies a packet-frozen temporal-credit trace because TEMPORAL is omitted.",
+              "id": "analog-temporal-script",
+              "kind": "external_controller",
+              "owner": "analog-bench-frozen-controller",
+              "provenance": "declared_external_controller_channel_frozen_before_run"
+            },
+            "target": {
+              "organ": "LEARNING",
+              "port": "temporal_credit"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "The constant gate is reported as external control.",
+              "limit": "one frozen ALLOW value per profile",
+              "quantity": "gate_values",
+              "units": "values"
+            },
+            "consumer_clock": "C1",
+            "consumer_phase": "before_C1_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-LEARNING-ALLOW",
+            "mode": "allow_agency_gate",
+            "payload": {
+              "gauge": "none",
+              "representation": "typed allow/deny gate with reason and timestamp",
+              "units": "boolean"
+            },
+            "source": {
+              "description": "A frozen ALLOW value replaces the omitted agency gate.",
+              "id": "analog-learning-allow",
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "LEARNING",
+              "port": "agency_gate"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "Schedule selection is external and reported separately.",
+              "limit": "one packet-frozen finite schedule",
+              "quantity": "schedule_values",
+              "units": "values"
+            },
+            "consumer_clock": "C4",
+            "consumer_phase": "before_C4_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-BODY-SCHEDULE",
+            "mode": "frozen_schedule",
+            "payload": {
+              "gauge": "none",
+              "representation": "phase, noise, and coupling schedule with validity window",
+              "units": "parameter-specific"
+            },
+            "source": {
+              "description": "The complete bench schedule is frozen before execution.",
+              "id": "analog-frozen-schedule",
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "BODY",
+              "port": "homeostatic_schedule"
+            }
+          },
+          {
+            "binding_type": "constant",
+            "budget": {
+              "accounting": "No directional-wire work or information is supplied.",
+              "limit": "exactly zero",
+              "quantity": "directed_force_amplitude",
+              "units": "radian per unit time"
+            },
+            "consumer_clock": "C2",
+            "consumer_phase": "before_C2_read",
+            "counts_as_autonomy_evidence": false,
+            "id": "BIND-ANALOG-BODY-ZERO-WIRE",
+            "mode": "zero_wire",
+            "payload": {
+              "gauge": "phase covariant",
+              "representation": "directed force or prescription with source and target roots",
+              "units": "radian per unit time"
+            },
+            "source": {
+              "description": "The directional force is identically zero for the complete bench profile.",
+              "id": "analog-zero-wire",
+              "kind": "profile_constant",
+              "owner": "PROFILE-ANALOG",
+              "provenance": "declared_profile_constant_frozen_before_run"
+            },
+            "target": {
+              "organ": "BODY",
+              "port": "directed_force"
+            }
+          }
+        ],
+        "claims_autonomy": false,
+        "claims_grounded_autonomous_loop": false,
+        "control_class": "non_autonomous_external_controller",
+        "controller": {
+          "description": "A packet-frozen bench controller supplies observations, decisions, and temporal signals for substrate parity only.",
+          "id": "analog-bench-frozen-controller",
+          "kind": "external_script"
+        },
+        "counts_as_autonomy_evidence": false,
+        "id": "PROFILE-ANALOG",
+        "path_id": "PATH-ANALOG"
+      }
+    ],
+    "coverage_frontier": [
+      {
+        "blocks": [
+          "EAR",
+          "MOUTH",
+          "TEMPORAL",
+          "LANGUAGE"
+        ],
+        "claim_id": "LM-EP-LOCAL-LEARNING",
+        "class": "missing_mechanism",
+        "criticality": "minimal_learner",
+        "id": "GAP-LEARNING-RUNTIME"
+      },
+      {
+        "blocks": [
+          "LANGUAGE",
+          "AGENCY"
+        ],
+        "claim_id": null,
+        "class": "integration_contract",
+        "criticality": "continual_language",
+        "id": "GAP-STABILITY-PLASTICITY"
+      },
+      {
+        "blocks": [
+          "AGENCY"
+        ],
+        "claim_id": "LM-WORLD-ACTION-LOOP",
+        "class": "missing_mechanism",
+        "criticality": "autonomous_mind",
+        "id": "GAP-GROUNDED-WORLD-ACTION-LOOP"
+      },
+      {
+        "blocks": [
+          "TEMPORAL",
+          "AGENCY"
+        ],
+        "claim_id": null,
+        "class": "missing_mechanism",
+        "criticality": "autonomous_mind",
+        "id": "GAP-VALUE-MODULATOR"
+      },
+      {
+        "blocks": [
+          "THOUGHT",
+          "LANGUAGE"
+        ],
+        "claim_id": "LM-RETENTION-CRITICAL",
+        "class": "missing_mechanism",
+        "criticality": "continual_language",
+        "id": "GAP-WORKING-CONTEXT"
+      },
+      {
+        "blocks": [],
+        "claim_id": null,
+        "class": "missing_mechanism",
+        "criticality": "thesis",
+        "id": "GAP-AMPLITUDE-DRIVEN-BODY"
+      },
+      {
+        "blocks": [],
+        "claim_id": "LM-COHERENCE-CAUSAL",
+        "class": "crosscutting_claim",
+        "criticality": "thesis",
+        "id": "GAP-COHERENCE-CAUSAL-ADVANTAGE"
+      },
+      {
+        "blocks": [],
+        "claim_id": "PHY-NEGENTROPY-ACCOUNTING",
+        "class": "crosscutting_claim",
+        "criticality": "thesis",
+        "id": "GAP-THERMODYNAMIC-ACCOUNTING"
+      },
+      {
+        "blocks": [
+          "ANALOG"
+        ],
+        "claim_id": "FND-SCALE-SUBSTRATE-INVARIANCE",
+        "class": "crosscutting_claim",
+        "criticality": "thesis",
+        "id": "GAP-SCALE-SUBSTRATE-TRANSFER"
+      },
+      {
+        "blocks": [
+          "PI",
+          "ANALOG"
+        ],
+        "claim_id": "LM-RESOURCE-ADVANTAGE",
+        "class": "crosscutting_claim",
+        "criticality": "deployment",
+        "id": "GAP-RESOURCE-SCALING"
+      }
+    ],
+    "id": "LM-ARCH-V3",
+    "organs": [
+      {
+        "claim_id": "LM-WORLD-ACTION-LOOP",
+        "depends_on": [],
+        "id": "WORLD",
+        "state": "frontier-explicit-boundary"
+      },
+      {
+        "claim_id": "LM-BODY-RECIPROCAL",
+        "depends_on": [],
+        "id": "BODY",
+        "state": "formal-core-closed_behavior-mixed"
+      },
+      {
+        "claim_id": "LM-EP-LOCAL-LEARNING",
+        "depends_on": [
+          "BODY"
+        ],
+        "id": "LEARNING",
+        "state": "exact-gibbs-theorem_runtime-open"
+      },
+      {
+        "claim_id": "LM-EAR-SEMANTIC",
+        "depends_on": [
+          "BODY",
+          "LEARNING"
+        ],
+        "id": "EAR",
+        "state": "formal-trainability-closed_semantics-open"
+      },
+      {
+        "claim_id": "LM-BINDING-JOINT",
+        "depends_on": [
+          "BODY",
+          "EAR"
+        ],
+        "id": "BINDING",
+        "state": "one-clean-positive"
+      },
+      {
+        "claim_id": "LM-RETENTION-CRITICAL",
+        "depends_on": [
+          "BODY"
+        ],
+        "id": "RETENTION",
+        "state": "correlation-confirmed_task-carry-open"
+      },
+      {
+        "claim_id": "LM-SEPARATION-SEMANTIC",
+        "depends_on": [
+          "BODY",
+          "EAR"
+        ],
+        "id": "SEPARATION",
+        "state": "fixed-map-positive_learned-open"
+      },
+      {
+        "claim_id": "LM-MOUTH-LEARNED",
+        "depends_on": [
+          "BODY",
+          "LEARNING"
+        ],
+        "id": "MOUTH",
+        "state": "formal-trainability-closed_behavior-void"
+      },
+      {
+        "claim_id": "LM-ROUTING-DIRECTIONAL",
+        "depends_on": [
+          "BODY",
+          "SEPARATION"
+        ],
+        "id": "WIRE",
+        "state": "theorem-forced-slot_behavior-open"
+      },
+      {
+        "claim_id": "LM-N2-STEERING",
+        "depends_on": [
+          "BODY",
+          "BINDING",
+          "SEPARATION",
+          "WIRE",
+          "EAR",
+          "MOUTH"
+        ],
+        "id": "N2",
+        "state": "v2.4-void_v3-design-blocked"
+      },
+      {
+        "claim_id": "LM-TEMPORAL-CREDIT",
+        "depends_on": [
+          "LEARNING",
+          "RETENTION"
+        ],
+        "id": "TEMPORAL",
+        "state": "open-negative-prior"
+      },
+      {
+        "claim_id": "LM-ARCHIVE-REPLAY",
+        "depends_on": [
+          "EAR",
+          "SEPARATION",
+          "LEARNING",
+          "TEMPORAL"
+        ],
+        "id": "ARCHIVE",
+        "state": "parent-implementation_foundation-efficacy-open"
+      },
+      {
+        "claim_id": "LM-HOMEOSTAT-MULTIPHASE",
+        "depends_on": [
+          "BODY",
+          "BINDING",
+          "RETENTION",
+          "SEPARATION"
+        ],
+        "id": "HOMEOSTAT",
+        "state": "phase-map-empirical_controller-open"
+      },
+      {
+        "claim_id": "LM-THOUGHT-CONTINUOUS",
+        "depends_on": [
+          "BINDING",
+          "N2",
+          "RETENTION",
+          "MOUTH",
+          "TEMPORAL",
+          "ARCHIVE",
+          "HOMEOSTAT"
+        ],
+        "id": "THOUGHT",
+        "state": "conjecture"
+      },
+      {
+        "claim_id": "LM-AGENCY-VIABILITY",
+        "depends_on": [
+          "WORLD",
+          "THOUGHT",
+          "ARCHIVE",
+          "MOUTH",
+          "HOMEOSTAT"
+        ],
+        "id": "AGENCY",
+        "state": "untested"
+      },
+      {
+        "claim_id": "LM-LANGUAGE-CONTINUAL",
+        "depends_on": [
+          "EAR",
+          "BINDING",
+          "SEPARATION",
+          "N2",
+          "MOUTH",
+          "TEMPORAL",
+          "HOMEOSTAT"
+        ],
+        "id": "LANGUAGE",
+        "state": "blocked-on-organs"
+      },
+      {
+        "claim_id": "LM-DEPLOY-PI",
+        "depends_on": [
+          "LANGUAGE"
+        ],
+        "id": "PI",
+        "state": "microbenchmark-ready_mind-blocked"
+      },
+      {
+        "claim_id": "LM-DEPLOY-ANALOG",
+        "depends_on": [
+          "BODY",
+          "EAR",
+          "MOUTH"
+        ],
+        "id": "ANALOG",
+        "state": "roadmap"
+      }
+    ],
+    "thesis_boundaries": [
+      {
+        "boundary": "Correlation or dynamical usefulness does not establish coherence as the causal advantage.",
+        "claim_id": "LM-COHERENCE-CAUSAL",
+        "id": "THESIS-COHERENCE",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Local ordering is compatible with the second law only through explicit open-system work and entropy export.",
+        "claim_id": "PHY-NEGENTROPY-ACCOUNTING",
+        "id": "THESIS-NEGENTROPY",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Finite-graph proofs and one device do not establish a scale-invariant universal law.",
+        "claim_id": "FND-SCALE-SUBSTRATE-INVARIANCE",
+        "id": "THESIS-SCALE",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Geometric resemblance is not mechanistic identity without held-out dynamics and interventions.",
+        "claim_id": "XFER-OSCILLATOR-IDENTIFICATION",
+        "id": "THESIS-TRANSFORMER",
+        "status": "frontier"
+      },
+      {
+        "boundary": "Kernel speed and Pi feasibility do not establish cheap superintelligence.",
+        "claim_id": "LM-RESOURCE-ADVANTAGE",
+        "id": "THESIS-RESOURCE",
+        "status": "frontier"
+      },
+      {
+        "boundary": "The one-operating-point doctrine is retired; a multiphase selector must predict out of sample or it becomes unfalsifiable.",
+        "claim_id": "LM-HOMEOSTAT-MULTIPHASE",
+        "id": "THESIS-MULTIPHASE",
+        "status": "frontier"
+      }
+    ],
+    "version": "3.5.1-scout-profile-semantic-seal"
+  },
+  "claims": [
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "FND-SCALE-SUBSTRATE-INVARIANCE",
+      "lane": "foundation",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-WORLD-ACTION-LOOP",
+        "LM-THOUGHT-CONTINUOUS",
+        "LM-ARCHIVE-REPLAY",
+        "LM-MOUTH-LEARNED",
+        "LM-HOMEOSTAT-MULTIPHASE"
+      ],
+      "id": "LM-AGENCY-VIABILITY",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EAR-SEMANTIC",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-EP-LOCAL-LEARNING",
+        "LM-TEMPORAL-CREDIT"
+      ],
+      "id": "LM-ARCHIVE-REPLAY",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EAR-SEMANTIC"
+      ],
+      "id": "LM-BINDING-JOINT",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.binding_omegaLimit_subset_critical",
+        "Foundation.Rung0.binding_unique_critical_of_strictMonoGrad",
+        "Foundation.Rung0.binding_omegaLimit_indep_of_init"
+      ],
+      "priority": "P0",
+      "status": "empirical"
+    },
+    {
+      "depends_on": [],
+      "id": "LM-BODY-RECIPROCAL",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.kuramoto_hasGradientAt",
+        "Foundation.Rung0.kuramoto_converges_to_PLMs",
+        "Foundation.Rung0.kuramotoGrad_eq_symPart",
+        "Foundation.Rung0.EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad"
+      ],
+      "priority": "P0",
+      "status": "proven"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-COHERENCE-CAUSAL",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EAR-SEMANTIC",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-DEPLOY-ANALOG",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P3",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-LANGUAGE-CONTINUAL"
+      ],
+      "id": "LM-DEPLOY-PI",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P2",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "LM-EAR-SEMANTIC",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.zeemanEnergy_bddBelow",
+        "Foundation.Rung0.drivenEnergy_bddBelow",
+        "Foundation.Rung0.zeeman_hasGradientAt",
+        "Foundation.Rung0.zeemanEarMagEP",
+        "Foundation.Rung0.zeemanEarPhaseEP"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-EP-LOCAL-LEARNING",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.finiteTempEP",
+        "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential",
+        "Foundation.Rung0.centeredFiniteEP_decomposition",
+        "Foundation.Rung0.centeredSettleError_abs_le",
+        "Foundation.Rung0.epMeasurementState_safe",
+        "Foundation.Rung0.epUpdateState_trainable_iff"
+      ],
+      "priority": "P0",
+      "status": "proven"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-RETENTION-CRITICAL",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-BINDING-JOINT"
+      ],
+      "id": "LM-HOMEOSTAT-MULTIPHASE",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.edge_law_pinned",
+        "Foundation.Rung0.saturated_ascent_tendsto_wall",
+        "Foundation.Rung0.product_saturated_ascent_tendsto_wall",
+        "Foundation.Rung0.reduced_l2_converges_and_pinned",
+        "Foundation.Rung0.fiedler_sum_zero"
+      ],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EAR-SEMANTIC",
+        "LM-BINDING-JOINT",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-N2-STEERING",
+        "LM-MOUTH-LEARNED",
+        "LM-TEMPORAL-CREDIT",
+        "LM-HOMEOSTAT-MULTIPHASE"
+      ],
+      "id": "LM-LANGUAGE-CONTINUAL",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "LM-MOUTH-LEARNED",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.mouthCouplingEP",
+        "Foundation.Rung0.mouth_bond_hasDerivAt",
+        "Foundation.Rung0.mouthCouplingEP_affine"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL",
+        "LM-BINDING-JOINT",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-EAR-SEMANTIC",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-N2-STEERING",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.kuramotoGrad_eq_symPart",
+        "Foundation.Rung0.finiteTempEP",
+        "Foundation.Rung0.zeemanEarMagEP",
+        "Foundation.Rung0.mouthCouplingEP_affine",
+        "Foundation.Rung0.windingResidual_closure",
+        "Foundation.Rung0.anchoredUniformCycleHessian_posDef",
+        "Foundation.Rung0.c9StrictBranches_card",
+        "Foundation.Rung0.c9Principal_cos_pos_iff_mem",
+        "Foundation.Rung0.c9ConstraintBranchHessian_posDef",
+        "Foundation.Rung0.c9StrictIndex_cos_pos",
+        "Foundation.Rung0.c9ReplicatedStrictBranches_card",
+        "Foundation.Rung0.c9ReplicatedDiagonal_card",
+        "Foundation.Rung0.c9ReplicatedOffDiagonal_card",
+        "Foundation.Rung0.c9CoordinatePartition_exact",
+        "Foundation.Rung0.c9BackgroundBasis_mem_hessianKernel",
+        "Foundation.Rung0.c9ZeroMediumHessian_not_injective",
+        "Foundation.Rung0.isolationBoundary_of_globalQuadraticLower",
+        "Foundation.Rung0.positiveLowerEscapeBarrier_of_ballQuadraticLower"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-DEPLOY-PI"
+      ],
+      "id": "LM-RESOURCE-ADVANTAGE",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-RETENTION-CRITICAL",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.qlro_amplitude",
+        "Foundation.Bessel.band_edge_is_KBKT"
+      ],
+      "priority": "P1",
+      "status": "empirical"
+    },
+    {
+      "depends_on": [
+        "LM-SEPARATION-SEMANTIC",
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-ROUTING-DIRECTIONAL",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.kuramotoGrad_eq_symPart"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EAR-SEMANTIC",
+        "LM-BODY-RECIPROCAL"
+      ],
+      "id": "LM-SEPARATION-SEMANTIC",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.differentiation_separates",
+        "Foundation.Rung0.fixedpoints_ne_of_nondegen",
+        "Foundation.Rung0.clamps_separate_of_nondegen"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-EP-LOCAL-LEARNING",
+        "LM-RETENTION-CRITICAL"
+      ],
+      "id": "LM-TEMPORAL-CREDIT",
+      "lane": "living_mind",
+      "lean_decls": [
+        "Foundation.Rung0.finiteTempEP"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "LM-BINDING-JOINT",
+        "LM-RETENTION-CRITICAL",
+        "LM-N2-STEERING",
+        "LM-MOUTH-LEARNED",
+        "LM-TEMPORAL-CREDIT",
+        "LM-ARCHIVE-REPLAY",
+        "LM-HOMEOSTAT-MULTIPHASE"
+      ],
+      "id": "LM-THOUGHT-CONTINUOUS",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "LM-WORLD-ACTION-LOOP",
+      "lane": "living_mind",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "OPS-CONTROL-INTEGRITY",
+      "lane": "operations",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "PHY-FINITE-PACKET-BILINEAR-EXPANSION",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "PHY-NEGENTROPY-ACCOUNTING",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "PHY-FINITE-PACKET-BILINEAR-EXPANSION"
+      ],
+      "id": "PHY-NS-PACKET-DEPLETION",
+      "lane": "physics",
+      "lean_decls": [],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
+      "id": "PHY-WEIGHTED-VORTICITY-GRADIENT",
+      "lane": "physics",
+      "lean_decls": [
+        "Foundation.Rung0.fluidWeightedGradientDecomposition",
+        "Foundation.Rung0.fluidWeightedDirectionTerm_le_gradient"
+      ],
+      "priority": "P0",
+      "status": "proven"
+    },
+    {
+      "depends_on": [],
+      "id": "XFER-COMPRESSION-GEOMETRY",
+      "lane": "compression",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "XFER-COMPRESSION-GEOMETRY"
+      ],
+      "id": "XFER-OSCILLATOR-IDENTIFICATION",
+      "lane": "compression",
+      "lean_decls": [],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [
+        "XFER-COMPRESSION-GEOMETRY",
+        "LM-EAR-SEMANTIC",
+        "LM-BODY-RECIPROCAL",
+        "LM-MOUTH-LEARNED",
+        "LM-TEMPORAL-CREDIT"
+      ],
+      "id": "XFER-TEACHER-LATTICE",
+      "lane": "compression",
+      "lean_decls": [
+        "Foundation.Rung0.finiteTempEP"
+      ],
+      "priority": "P1",
+      "status": "frontier"
+    }
+  ],
+  "event_count": 348,
+  "packets": [
+    {
+      "claim_ids": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-HOMEOSTAT-MULTIPHASE",
+        "LM-TEMPORAL-CREDIT"
+      ],
+      "id": "FND-LEAN-MIND-BRIDGES",
+      "lane": "foundation",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "LM-BODY-RECIPROCAL",
+        "LM-EAR-SEMANTIC",
+        "LM-BINDING-JOINT",
+        "LM-RETENTION-CRITICAL",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-N2-STEERING",
+        "LM-MOUTH-LEARNED",
+        "LM-ARCHIVE-REPLAY",
+        "LM-THOUGHT-CONTINUOUS",
+        "LM-HOMEOSTAT-MULTIPHASE",
+        "LM-TEMPORAL-CREDIT",
+        "LM-AGENCY-VIABILITY",
+        "LM-LANGUAGE-CONTINUAL",
+        "LM-DEPLOY-PI",
+        "LM-DEPLOY-ANALOG"
+      ],
+      "id": "LM-ARCH-V2",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "retired",
+      "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "LM-WORLD-ACTION-LOOP",
+        "LM-BODY-RECIPROCAL",
+        "LM-EP-LOCAL-LEARNING",
+        "LM-EAR-SEMANTIC",
+        "LM-BINDING-JOINT",
+        "LM-RETENTION-CRITICAL",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-MOUTH-LEARNED",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-N2-STEERING",
+        "LM-TEMPORAL-CREDIT",
+        "LM-ARCHIVE-REPLAY",
+        "LM-HOMEOSTAT-MULTIPHASE",
+        "LM-THOUGHT-CONTINUOUS",
+        "LM-AGENCY-VIABILITY",
+        "LM-LANGUAGE-CONTINUAL",
+        "LM-DEPLOY-PI",
+        "LM-DEPLOY-ANALOG",
+        "LM-COHERENCE-CAUSAL",
+        "PHY-NEGENTROPY-ACCOUNTING",
+        "FND-SCALE-SUBSTRATE-INVARIANCE",
+        "LM-RESOURCE-ADVANTAGE",
+        "XFER-OSCILLATOR-IDENTIFICATION"
+      ],
+      "id": "LM-ARCH-V3",
+      "lane": "living_mind",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "complete"
+          ],
+          "packet": "OPS-CONTROL-PLANE"
+        }
+      ],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
+      "id": "LM-N2-C9-THEORY",
+      "lane": "living_mind",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "void"
+          ],
+          "packet": "LM-N2-V24"
+        },
+        {
+          "acceptable_stages": [
+            "retired"
+          ],
+          "packet": "LM-N2-V3-CYCLE"
+        }
+      ],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
+      "id": "LM-N2-V24",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "void",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-N2-STEERING"
+      ],
+      "id": "LM-N2-V3-CYCLE",
+      "lane": "living_mind",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "void"
+          ],
+          "packet": "LM-N2-V24"
+        }
+      ],
+      "priority": "P0",
+      "stage": "retired",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "LM-EAR-SEMANTIC",
+        "LM-SEPARATION-SEMANTIC",
+        "LM-MOUTH-LEARNED"
+      ],
+      "id": "LM-SEMANTIC-EAR-MOUTH",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "built_referee_blocked",
+      "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-CONTROL-PLANE",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "ready_to_fire",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-DOMAIN-ROLE-SCOPE",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "retired",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+      "lane": "operations",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "building",
+            "ready_to_fire"
+          ],
+          "packet": "OPS-CONTROL-PLANE"
+        }
+      ],
+      "priority": "P0",
+      "stage": "building",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "PHY-WEIGHTED-VORTICITY-GRADIENT"
+      ],
+      "id": "PHY-FLUID-MIGRATION",
+      "lane": "physics",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "XFER-COMPRESSION-GEOMETRY",
+        "XFER-TEACHER-LATTICE"
+      ],
+      "id": "XFER-TEACHER-SCOUT",
+      "lane": "compression",
+      "prerequisites": [],
+      "priority": "P1",
+      "stage": "scout",
+      "work_kind": "synthesis"
+    }
+  ],
+  "schema_version": 1
+}
