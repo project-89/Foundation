@@ -1,0 +1,28 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-07-21T00:02:52.082265Z",
+  "branch": "codex/program-custody-v132-bootstrap",
+  "commit": "ecf4ceaa63101ccbbd7005e1f22e91924cae75ae",
+  "content_sha256": "38d0041dade42c0ab346b5e073d7c881ccbdf1fc5be539514389571e2a7d7d94",
+  "id": "20260721T000252Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-38d0041dade4",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct codex-program-custody-author may write only the versioned v1.3.2 preregistration amendment. It must bind v1.3.1 as FATAL governance ancestry, name exact V1_3_2 L-prime/build/referee surfaces, and specify truthful receipt and future referee/transition derived-view sequencing after event-introduction commits while retaining prospective validation and immediate strict STOPs. It may register one wholly new freeze candidate, complete its author handoff with only the explicitly frozen derived-view refresh, close, and stop for a new FATAL-capable preregistration referee. No transition, merge, custody build, Lake/full CI, execution, science, runtime, semantic hostile, WIRE, or N2 action is authorized."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260720T235830Z-codex-program-custody-integrator-67255230",
+    "status": "complete",
+    "summary": "Bootstrapped only the v1.3.2 custody artifact/write scope at packet stage proposed. Commit ecf4ceaa63101ccbbd7005e1f22e91924cae75ae/tree 1c6c0bd6dd9c82034f8e115cab62183132594d3d changes only the custody packet, adds exactly four expected V1_3_2 artifacts and four write-scope paths, preserves v1.2 frozen, v1.3 present, v1.3.1 present, and all history/legacy integration_custody metadata. The v1.3.1 attempt remains non-authoritative preserved ancestry: manifest commit fe491383159e287a58720b819f0a85f3209e6b20/tree 58a11e4366be756786b20d7271e7ec042902f346, manifest 15006 bytes/SHA-256 f8e65c603494f563b99bb99c0565a8f2a6481fa4ee1d3b9cc887e5aebe4a789a; receipt event 20260720T235322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-23900edcb4c5, content 23900edcb4c5989584b12e9cb2a8604f534fa13aac4f98771b21d76810323b2f, file 931 bytes/SHA-256 25cb006b1862ee2588e0fc83ed253321b4da9fac326f9caac026d1461b06ff2e; receipt registration commit 60b94082f59df2bffdcd25e54c1981e7d464ab11/tree df67f3028ef2d7f8a92a2820b577e0ccf875e3bc, candidate diff SHA-256 4958151545f94ea7ee5233003e15833b1d28a0dcb1c62fce5b073d6c8955bda8. Its immediate postcommit strict passed 26 claims/10 packets/248 events/18 organs/187 Lean nodes, but render-check was RED because both derived views were necessarily stale after receipt introduction. Static audit also found the inherited V1_3 future L-prime allowed surface and V1_3 build-manifest path contradicted the packet expected V1_3_1 paths. The blocked handoff fossil remains uncommitted in its stopped worktree: 20260720T235658Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-21def98bdf8f, content 21def98bdf8f6bb3dc9d00a0251dbd527d5f0863a6c833641433ee6be2565e0c, file 1500 bytes/SHA-256 3a918cc10f0b19db52157022ab89f6ac81294c98e74e61ea5b3473b35253713a.",
+    "validation": [
+      "Packet diff-check PASS; exactly one packet path changed.",
+      "Post-bootstrap strict PASS: 26 claims, 10 packets, 248 events, 18 organs, 187 Lean nodes.",
+      "Expanded unique write_scope count 148; LC_ALL=C sorted newline serialization SHA-256 226815bbb46d6f0de036dc4bd7cedf3a9539b0422bfd2c0e5f494aae372035d7."
+    ]
+  },
+  "schema_version": 1
+}
