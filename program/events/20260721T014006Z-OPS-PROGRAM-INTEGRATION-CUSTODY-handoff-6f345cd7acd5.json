@@ -1,0 +1,27 @@
+{
+  "actor": "codex-program-custody-author",
+  "at": "2026-07-21T01:40:06.723559Z",
+  "branch": "codex/program-custody-v134-author",
+  "commit": "cbe31fc7bf1d4389d0e4a85e57e81b7458b647a0",
+  "content_sha256": "6f345cd7acd516f9976719c2ed5a96604866ab9c23e0ac9a2fe9df1ef7764201",
+  "id": "20260721T014006Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-6f345cd7acd5",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After the exact V1_3_4 author handoff event and both canonical views are committed and strict/render-check/clean/session-absent gates pass, one new FATAL-capable fresh-program-custody-prereg-referee must review only the exact V1_3_4 receipt at that clean closeout HEAD. No author retry, merge, build, CI, execution, or science."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260721T012529Z-codex-program-custody-author-a7a255de",
+    "status": "complete",
+    "summary": "Completed V1.3.4 author ordinals 1-3 under the frozen single-dispatch protocol; stopping for fresh preregistration review after same-task view closeout.",
+    "validation": [
+      "Manifest c62afed3288c8ad5b2ab680ed716ef9f28d54f7f/tree 3917637c3f578e596139fcdeb5738c71e865c997/blob 61bf4a870d475579cc43b2e82049897f3eb26169/18977 bytes/SHA-256 d0659f64b9ae8050771d80474c2a0c8e1ea2201dbb84ec9d9139eff8d602cd58; pre-receipt challenger PASS.",
+      "Receipt event 20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006 committed at b0e959b729265ad96ec45d12816778c9fad8a1ac; reopen event 20260721T013745Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a1b2db7a1a3b committed at cbe31fc7bf1d4389d0e4a85e57e81b7458b647a0; strict PASS 26/10/258/18/187."
+    ]
+  },
+  "schema_version": 1
+}
