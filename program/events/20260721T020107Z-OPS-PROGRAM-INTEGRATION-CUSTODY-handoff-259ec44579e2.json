@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T02:01:07.901392Z",
+  "branch": "codex/program-custody-v134-referee",
+  "commit": "65634319affcef72f987f6f5a29c0218e59c3d4b",
+  "content_sha256": "259ec44579e269ae818729765657cfac81f4fcea03b27dcad2b167a7023078ac",
+  "id": "20260721T020107Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-259ec44579e2",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After exact PASS referee handoff/view closeout and final gates, one distinct codex-program-custody-builder may start and perform only the V1_3_4 frozen-to-building transition before inherited M0/M1. No merge begins before clean strict-valid L-prime."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260721T014631Z-fresh-program-custody-prereg-referee-4e2d910c",
+    "status": "complete",
+    "summary": "Fresh V1.3.4 prereg referee PASS complete. Report-only commit f56c3f593d427ae7b685e976e4d6f4d0ea1deed2; review/transition commit 65634319affcef72f987f6f5a29c0218e59c3d4b. Sole V1.3.4 receipt frozen, causally older active candidates superseded, packet frozen. No merge, build, test, CI, execution, science, theorem, claim, or rung action.",
+    "validation": [
+      "Report SHA-256 068333ad11c962776a87e97d8b5d43fac2f50ad958266db2163f5c01ba2df59c; referee event 20260721T015835Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-471c9c5acf5d; transition event 20260721T015924Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a4d5ea0a2088; post-transaction strict PASS at 26 claims/10 packets/261 events/18 organs/187 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
