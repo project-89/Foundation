@@ -1,0 +1,19 @@
+{
+  "actor": "codex-program-custody-builder",
+  "at": "2026-07-21T04:10:05.761957Z",
+  "branch": "codex/program-custody-v135-builder",
+  "commit": "1ac09fc87ae96017d576274beded9b173c3d1905",
+  "content_sha256": "e27efc655d4eb4131b30cf7e553d8d6de3fe6897dda945d6b122c5adcf126519",
+  "id": "20260721T041005Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-e27efc655d4e",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "frozen",
+    "reason": "Begin exact reviewed v1.3.5 custody build after official amendment PASS and clean referee closeout; preserve V1.3.4 freeze authority and perform only inherited M0/M1.",
+    "role": "builder",
+    "session": "20260721T040635Z-codex-program-custody-builder-44869465",
+    "to": "building"
+  },
+  "schema_version": 1
+}

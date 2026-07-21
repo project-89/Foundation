@@ -305,6 +305,13 @@
       "event_id": "20260721T015924Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a4d5ea0a2088",
       "reason": "Fresh v1.3.4 prereg PASS bound to exact report commit f56c3f593d427ae7b685e976e4d6f4d0ea1deed2 and sole receipt 20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006; freeze only, with no merge, build, CI, execution, science, theorem, claim, or rung authority.",
       "stage": "frozen"
+    },
+    {
+      "actor": "codex-program-custody-builder",
+      "at": "2026-07-21T04:10:05.761957Z",
+      "event_id": "20260721T041005Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-e27efc655d4e",
+      "reason": "Begin exact reviewed v1.3.5 custody build after official amendment PASS and clean referee closeout; preserve V1.3.4 freeze authority and perform only inherited M0/M1.",
+      "stage": "building"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -459,7 +466,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "After exact PASS referee event and referee handoff/view closeout, one distinct replacement codex-program-custody-builder may perform only the frozen-to-building transition before inherited M0/M1. No merge begins before clean strict-valid L-prime.",
+  "next_action": "Construct only the exact V1.3-inherited V1.3.5 custody vehicle: recompute and bind L-prime and R-prime, preserve the exact 123-path cohort and 121 non-view bindings, create ordinary true two-parent M0 with both views absent, run committed-M0 strict, then create sole-parent renderer-only M1 with exactly both views and strict/render-check. Preserve WIP limits and host-security STOPs.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -481,7 +488,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "frozen",
+  "stage": "building",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",
