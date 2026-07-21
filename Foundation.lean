@@ -49,6 +49,7 @@ import Foundation.Rung0_Substrate.MatrixBond
 import Foundation.Rung0_Substrate.BondTwistAlgebra
 import Foundation.Rung0_Substrate.NullBroadcast
 import Foundation.Rung0_Substrate.GduPrecondition
+import Foundation.Rung0_Substrate.BondQuadrature
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
