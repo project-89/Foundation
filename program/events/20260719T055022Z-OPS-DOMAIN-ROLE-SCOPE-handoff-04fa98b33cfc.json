@@ -1,0 +1,28 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T05:50:22.575205Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "c58275d7615b8b1dbf52e6a19c559e5cdbc902bf",
+  "content_sha256": "04fa98b33cfc3ce4635d6e1f2b8a02afbc86c4e5e81140d31f2ae3e0b15ce19b",
+  "id": "20260719T055022Z-OPS-DOMAIN-ROLE-SCOPE-handoff-04fa98b33cfc",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Open a SECOND fresh codex-role-scope-builder/builder write session at this exact clean descendant, leasing exactly the two v1.2.2 source paths plus packet and generated views; author new bytes and perform only static nonexecuting checks. Do not run self-check or later lifecycle."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260719T054702Z-codex-role-scope-builder-de96835c",
+    "status": "complete",
+    "summary": "Phase-1 v1.2.2 scope bootstrap complete. Packet-only commit fda7085e9ef7435c9c36e725dd8d2b16948fafdd (tree 4afd8f650c329096148effa602d2fc9fa51fb1f0) adds exactly the v1.2.2 contract and runner paths. Transition commit c58275d records built_referee_blocked->building through event 20260719T054903Z-OPS-DOMAIN-ROLE-SCOPE-transition-a0d34ce65bcb, binding official v1.2.1 FATAL report SHA-256 aa5dc0f9d8c9e265a12cb86b241a94529ea7166ab22143923bf10597b9a9bffb and only the three authorized repairs. No v1.2.2 source byte, runner mode, test, strict evidence command, CI, receipt, review, promotion, or science action occurred.",
+    "validation": [
+      "Initial exact clean O a0a562c6cc31e15308292c14e22d641e3a67e19a/tree f156ce5aef96c167519a28f8c7b3d142aee6388d; sessions empty; strict PASS 29 claims/11 packets/231 events/18 organs/189 Lean nodes.",
+      "Scope expansion changed one packet by exactly two inserted write_scope strings; JSON parse and git diff --check PASS.",
+      "Transition prospective strict validation passed inside foundationctl; event content_sha256 a0d34ce65bcb44ca44491e181e59f685be6f56620982dd1fae11bb37a346c8cb; event file SHA-256 2c336b439832637a844ecc9b5b9647b8087a95db35f44b04a3513c2f2d2890ef."
+    ]
+  },
+  "schema_version": 1
+}

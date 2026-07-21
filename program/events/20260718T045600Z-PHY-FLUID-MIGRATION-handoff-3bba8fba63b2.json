@@ -1,0 +1,26 @@
+{
+  "actor": "codex-fluid-integrator",
+  "at": "2026-07-18T04:56:00.714721Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "3b75f5e91aef62db2b505cc1b4c965e392e99646",
+  "content_sha256": "3bba8fba63b2e068b0f25eba07a1498d979bd9aabf2f87ed09aabfb25c92ff61",
+  "id": "20260718T045600Z-PHY-FLUID-MIGRATION-handoff-3bba8fba63b2",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely fresh fresh-fluid-adjudicator must review exact candidate 3b75f5e91aef62db2b505cc1b4c965e392e99646; builder/integrator must not promote."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T045236Z-codex-fluid-integrator-85dc31f1",
+    "status": "complete",
+    "summary": "Closed PHY-FLUID-MIGRATION bookkeeping only: updated packet/claim obligations to cite completed object-identity referee, refreshed generated views to 188 durable events, and committed immutable Phase A candidate 3b75f5e91aef62db2b505cc1b4c965e392e99646. No promotion or Lean change.",
+    "validation": [
+      "./foundationctl check --strict PASS: 29 claims, 11 packets, 188 events, 18 organs, 189 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}

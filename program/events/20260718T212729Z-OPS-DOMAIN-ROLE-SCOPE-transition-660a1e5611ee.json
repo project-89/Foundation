@@ -1,0 +1,19 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-07-18T21:27:29.244881Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "63d4439e498f02004c3ea89db241d9f03db78f4c",
+  "content_sha256": "660a1e5611ee4c78415fc80ab3ffe54c7ba6ba06c7599aa9fb518e3a60ebbafa",
+  "id": "20260718T212729Z-OPS-DOMAIN-ROLE-SCOPE-transition-660a1e5611ee",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "ready_to_fire",
+    "reason": "Repairable execution-gate scope blocker: the frozen packet write_scope contains no execution-manifest, execution-log, verdict, or adjudication paths, while policy requires verified execution_manifest and verdict artifacts for lawful execution. This blocks firing mechanically; it is not a failure of the built software and not a WIP convenience.",
+    "role": "executor",
+    "session": "20260718T212648Z-foundation-ci-1a2bcc51",
+    "to": "blocked"
+  },
+  "schema_version": 1
+}

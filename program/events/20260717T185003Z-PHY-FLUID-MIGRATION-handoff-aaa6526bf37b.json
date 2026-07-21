@@ -1,0 +1,26 @@
+{
+  "actor": "codex-fluid-builder",
+  "at": "2026-07-17T18:50:03.042688Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "e6149057d875f37acc4bbae0bbfd87414360be4f",
+  "content_sha256": "aaa6526bf37bf586dce71aff35dc7620028fc2d2afbe2e929220f1bb612e2bfb",
+  "id": "20260717T185003Z-PHY-FLUID-MIGRATION-handoff-aaa6526bf37b",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Land a separately leased control-plane amendment that adds a non-promoting role-scoped domain_architect role, then bind codex-ns-domain only to docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md before resuming PHY-FLUID-MIGRATION."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260717T182447Z-codex-fluid-builder-4d61aeb1",
+    "status": "paused",
+    "summary": "Checkpointed the parent-mine inventory and evidence-tiered claim ledger at e614905. No Lean carrier was committed; the untracked draft was removed. Work pauses at the mandatory domain-architect governance gate because current policy has no role-scoped domain_architect role.",
+    "validation": [
+      "./foundationctl check --strict PASS at e614905 (28 claims, 10 packets, 159 events, 18 organs, 187 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}

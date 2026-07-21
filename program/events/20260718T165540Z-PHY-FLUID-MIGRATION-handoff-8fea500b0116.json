@@ -1,0 +1,29 @@
+{
+  "actor": "codex-fluid-integrator",
+  "at": "2026-07-18T16:55:40.711894Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "31b2502cc60099b48ba2a184b69cf17ee53d78a9",
+  "content_sha256": "8fea500b01160f32acb54f9e5ffd2202db717e0e0a96343f67091fe7bb719827",
+  "id": "20260718T165540Z-PHY-FLUID-MIGRATION-handoff-8fea500b0116",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commission a genuinely fresh current-HEAD OPS-CONTROL-PLANE software referee under a separate lease; preserve the existing built-candidate identity and do not promote until an exact current review is lawfully bound.",
+      "Any later program-authority integration remains a distinct ancestry merge with regenerated views, strict/full CI proportionate to drift, and fresh integration review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T165043Z-codex-fluid-integrator-1a222229",
+    "status": "complete",
+    "summary": "Ancestry-preserving no-ff merge of exact clean fluid adjudication head bea4ccdb27238c897af530d502051a6e340313d3 into exact OPS head b5efeac17eaa17fb47e1a9a53c293f39cc75c183. Merge base 4e9a9fabd4e4330ca12f79ffded521c8930e472d; pre-merge divergence OPS 12/fluid 3. Imported only the nonpromoting fluid custody adjudication report and its referee/handoff events. Generated views were regenerated through foundationctl; no raw conflict, source, Lean, test, packet, claim, policy, WIRE, semantic, N2, physics, empirical, lifecycle-transition, promotion, or program-authority integration change. Full CI/Lake was not rerun because the imported lineage is metadata-only and no source/Lean/test drift exists.",
+    "validation": [
+      "Merge commit f7ff271fb2f64b333f19678a45d17728ff763099 has parents b5efeac17eaa17fb47e1a9a53c293f39cc75c183 and bea4ccdb27238c897af530d502051a6e340313d3; both are ancestors of HEAD.",
+      "./foundationctl render --check: PROGRAM VIEWS CURRENT at clean 31b2502 descendant.",
+      "./foundationctl check --strict: PASS, 29 claims, 11 packets, 197 events, 18 organs, 189 Lean nodes before this handoff event."
+    ]
+  },
+  "schema_version": 1
+}

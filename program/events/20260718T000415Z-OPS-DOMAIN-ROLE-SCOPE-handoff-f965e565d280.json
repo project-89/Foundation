@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-role-scope-referee",
+  "at": "2026-07-18T00:04:15.119522Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "d79ef9f4b965b93879f4be43a7bac1b111d2b20e",
+  "content_sha256": "f965e565d2809bdb9bccde9800a337de64a3343961809e8ee18cd3a0919dc29a",
+  "id": "20260718T000415Z-OPS-DOMAIN-ROLE-SCOPE-handoff-f965e565d280",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Start codex-role-scope-builder, transition OPS-DOMAIN-ROLE-SCOPE to building, close software punches, record a built-candidate manifest, and submit to fresh-role-scope-built-referee."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260717T232613Z-fresh-role-scope-referee-32ccd5f3",
+    "status": "complete",
+    "summary": "Design referee PASS and frozen transition are committed; three software punches remain for the builder/built-referee gate.",
+    "validation": [
+      "./foundationctl check --strict PASS at d79ef9f after render refresh."
+    ]
+  },
+  "schema_version": 1
+}

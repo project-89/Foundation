@@ -1,0 +1,22 @@
+{
+  "actor": "codex-fluid-builder",
+  "at": "2026-07-18T01:30:29.421718Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "117d63c7a76ec48582c926d7027284e9fadbbd3f",
+  "content_sha256": "7b0219095803c882a7d22393a2bf95e199d9be30c339af687bc2a7c3d400cb9c",
+  "id": "20260718T013029Z-PHY-FLUID-MIGRATION-artifact-7b0219095803",
+  "kind": "artifact",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "bytes": 4321,
+    "claim": "",
+    "command": "lake build Foundation.Rung0_Substrate.FluidPacket; lake build Foundation; lake env lean --run Tools/GenViews.lean",
+    "kind": "formal-carrier",
+    "path": "Foundation/Rung0_Substrate/FluidPacket.lean",
+    "repo": "foundation",
+    "role": "builder",
+    "session": "20260718T011300Z-codex-fluid-builder-d21b2b6b",
+    "sha256": "23fdee9293137f4b627a657eb6df78a138839000c797943abcabb352bf2968e5"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-fluid-referee",
+  "at": "2026-07-18T04:02:14.176857Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "59ede05a2484acf4e735ba31d64fa64c3f809653",
+  "content_sha256": "19695617907e9b10e1742eac41c30b6afb58426f10483bea468bc04b9e57c06e",
+  "id": "20260718T040214Z-PHY-FLUID-MIGRATION-handoff-19695617907e",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Program lead may independently decide whether to open a fresh-fluid-adjudicator gate; keep PHY-FLUID-MIGRATION proposed and do not promote or merge from this task."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T035542Z-fresh-fluid-referee-e01c8723",
+    "status": "complete",
+    "summary": "Fresh object-identity referee PASS recorded for the exact current candidate; claim-to-declaration binding, scope boundary, falsifier, and nonblocking P3 API notes reviewed. No promotion or adjudication performed.",
+    "validation": [
+      "Referee report commit f3ce766198b58fdf52e62cc0fbb36f2d7605b5ef; receipt event 20260718T040125Z-PHY-FLUID-MIGRATION-referee-1e3391022f0b committed at 59ede05."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T02:22:52.110267Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "6249a2c4a5456d09bbb5965ab089ddf5775745c3",
+  "content_sha256": "60ebcea1e0d90578d0e2c787c78db42ef2ac558c969b7b8f2370d3ee27317378",
+  "id": "20260719T022252Z-OPS-DOMAIN-ROLE-SCOPE-handoff-60ebcea1e0d9",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh exact-path v1.2 builder session and prepare only uncommitted static-green contract/runner bytes for independent preseal audit."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260719T021913Z-codex-role-scope-builder-11b163e3",
+    "status": "complete",
+    "summary": "Scoped bootstrap complete: write_scope expanded by exactly eight wholly new v1.2 paths at 894c7c66cc2c8d7d5696283aa3d31f82c4b27b2f; packet reopened built_referee_blocked to building at 6249a2c4a5456d09bbb5965ab089ddf5775745c3 under the official v1.1 FATAL report/review/transition/handoff authority. One successful transition event exists; a diagnostic retry emitted illegal building-to-building and made no mutation.",
+    "validation": [
+      "JSON parse and git diff --check passed for scope/transition changes; no strict check, live runner mode, clone, target test, CI, artifact receipt, science, or promotion was run."
+    ]
+  },
+  "schema_version": 1
+}

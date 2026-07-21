@@ -66,6 +66,16 @@
     },
     "roles": {"type": "object", "additionalProperties": {"type": "string"}},
     "write_scope": {"type": "array", "items": {"type": "string"}},
+    "role_write_scope": {
+      "type": "object",
+      "propertyNames": {"type": "string", "minLength": 1},
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1},
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
     "artifacts": {
       "type": "array",
       "items": {

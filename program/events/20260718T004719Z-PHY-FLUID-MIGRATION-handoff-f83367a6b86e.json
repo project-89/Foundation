@@ -1,0 +1,26 @@
+{
+  "actor": "codex-fluid-integrator",
+  "at": "2026-07-18T00:47:19.278600Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "b94f097ac308f9d4207dcc827ef095689ce91f0d",
+  "content_sha256": "f83367a6b86ea1e61907832c5c6ef5daec0e8ba2fcfc108c98cfd11bce9e7d94",
+  "id": "20260718T004719Z-PHY-FLUID-MIGRATION-handoff-f83367a6b86e",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Continue PHY-FLUID-MIGRATION with only the finite weighted-gradient Lean rung and fresh-fluid-referee review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T004634Z-codex-fluid-integrator-d4347b77",
+    "status": "complete",
+    "summary": "Refreshed generated program views after the NS domain handoff integration event.",
+    "validation": [
+      "./foundationctl render completed; generated/program_graph.json and generated/program_status.md committed at b94f097."
+    ]
+  },
+  "schema_version": 1
+}

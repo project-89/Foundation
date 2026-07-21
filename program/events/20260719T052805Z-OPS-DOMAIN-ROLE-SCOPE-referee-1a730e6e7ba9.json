@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-19T05:28:05.195116Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "5aceeecc845c37153ff2b32e144c2e94240e1bfb",
+  "content_sha256": "1a730e6e7ba9b5c0a4f9917d1b78003193ae33bde41f09dea3205039ab9528c9",
+  "id": "20260719T052805Z-OPS-DOMAIN-ROLE-SCOPE-referee-1a730e6e7ba9",
+  "kind": "referee",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260719T044815Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7093f53d179c",
+      "20260719T044847Z-OPS-DOMAIN-ROLE-SCOPE-artifact-38fc67ac5fa6"
+    ],
+    "independence": "Fresh built-rig/software referee lease distinct from builder, executor, and adjudicator; independent static source/AST/JSON/Git-lineage and contract-runner challenge only; no runner mode, sentinel, target, strict, CI, science, or execution.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_2_1_2026-07-19.md",
+    "review_kind": "software",
+    "reviewed_commit": "5aceeecc845c37153ff2b32e144c2e94240e1bfb",
+    "role": "built_rig_referee",
+    "session": "20260719T052113Z-fresh-role-scope-built-referee-e1d408db",
+    "sha256": "aa5dc0f9d8c9e265a12cb86b241a94529ea7166ab22143923bf10597b9a9bffb",
+    "summary": "FATAL: recover-closeout maps incident+log/verdict collisions to REFUSAL instead of invalidity; six status rotations are set-compared rather than order-checked; timestamp validators omit temporal parsing.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}

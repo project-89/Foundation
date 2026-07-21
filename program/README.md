@@ -39,6 +39,20 @@ base; one out-of-lease path fails the operation. Roles cannot be claimed while
 blank and cannot be overridden from the CLI: assign distinct actors in the
 packet and commit that decision first. Only one writer may inhabit a worktree.
 
+A packet may narrow one assigned role further with `role_write_scope`. These
+entries are concrete Foundation-relative paths, never globs, and a write
+session must request one of them exactly while also fitting inside the
+packet-wide scope. The resulting session lease covers only the named path, not
+its descendants. Roles listed in
+policy `role_scoped_write_roles` require that boundary in every packet where
+they are assigned; their actor cannot hold a second role in the same packet.
+The intersection is checked when a lease is created and again before every
+later mutation, so removing or narrowing the role boundary revokes an existing
+lease. Policy `non_promoting_roles` are rejected if they appear in any packet
+lifecycle transition. `domain_architect` uses both protections: it may write a
+dedicated source-audit handoff and end its session, but it cannot promote claims,
+artifacts, or packet stages.
+
 Claude Code/Fable, Codex, Hermes, and humans use the same CLI. By default the
 live bus lives under the Foundation repository's git common directory, so all
 Foundation worktrees on this machine see the same leases and inboxes. Set

@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-18T22:08:05.411961Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "19c2cab7c4b39624c67bf70518cc5a285bfaba4a",
+  "content_sha256": "fe78108def125f06852b0fda6a8c2970a329745910174596e1d85c329092377e",
+  "id": "20260718T220805Z-OPS-DOMAIN-ROLE-SCOPE-handoff-fe78108def12",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Author a new versioned execution-contract amendment and new receipt cohort with exact source topology, canonical log/verdict grammar, frozen verdict receipt transaction, and exhaustive STOP/FAIL/PASS lifecycle mapping; obtain fresh built review before execution."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260718T220147Z-fresh-role-scope-built-referee-957e8d6e",
+    "status": "complete",
+    "summary": "Fresh independent software review completed FATAL for v1.0. Report commit 9b88498459d9bbcf934411c6c64c7760c94492d3/tree 20fce3b0ef85ada41630c2849d9a40d9eac579ed; report SHA-256 d44eda37bd5e9258fe8fa981f77a328e40fa2fd748ed16bea396ecf8d5a76214. Official referee event 20260718T220612Z-OPS-DOMAIN-ROLE-SCOPE-referee-1bd72a28d582 binds only closeout receipt 20260718T214816Z-OPS-DOMAIN-ROLE-SCOPE-artifact-df1e82e31347. Atomic FATAL transition event 20260718T220646Z-OPS-DOMAIN-ROLE-SCOPE-transition-2c0e65877e77 moved building to built_referee_blocked at commit 19c2cab. No artifact status rotated; no execution or test ran.",
+    "validation": [
+      "Static/read-only audit only: exact object/hash/ancestry, packet-scope, interpreter/environment, receipt cohort, policy transition gates, output-path absence, and four adversarial executor-readiness falsifiers. No focused test, strict execution campaign, full CI, Lake, Lean, GenViews build, or science command."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,31 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T00:26:35.489473Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "ed8bb1c25d5ab77564fe93853286f2173c75d56c",
+  "content_sha256": "5a47ebe2f172bc26a746466a622435265133f2affedc562c9858b0cf1497c318",
+  "id": "20260719T002635Z-OPS-DOMAIN-ROLE-SCOPE-handoff-5a47ebe2f172",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [
+      "?? docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_1_2026-07-18.json",
+      "?? docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_1_2026-07-18.py"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "A separately leased successor builder must explicitly adopt both preserved untracked v1.1 files and author a new exact-byte revision addressing the confirmed preseal findings before fresh independent review.",
+      "Do not run any live runner mode, target test, strict check, clone, artifact registration, packet transition, promotion, or integration from the frozen FATAL hashes."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T224219Z-codex-role-scope-builder-65868c59",
+    "status": "failed",
+    "summary": "Preseal independent audit verdict FATAL on the frozen OPS-DOMAIN-ROLE-SCOPE v1.1 author draft. Frozen contract: 24810 bytes, SHA-256 41bf2b9d029538eb4a186325d04361eb55ab3feab1103bdafc519ee9dbf80df4. Frozen runner: 138134 bytes, SHA-256 231fc4b1939689eafe39c056acf64691fa425a17573ea52c0c784a3976da2c67. No source write occurred after that freeze. The two exact untracked files remain preserved; no preflight, clone, target command, strict check, CI, Lake, artifact, transition, integration, or science action ran.",
+    "validation": [
+      "Independent preseal audit: FATAL; the frozen old-hash draft must not execute or receive artifact credit.",
+      "Custody: HEAD ed8bb1c25d5ab77564fe93853286f2173c75d56c, tree 2058209442b35cd1870a29783e9d63db4e5d79f9; only the two leased v1.1 source files were untracked before handoff."
+    ]
+  },
+  "schema_version": 1
+}

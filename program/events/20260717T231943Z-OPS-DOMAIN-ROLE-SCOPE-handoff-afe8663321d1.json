@@ -1,0 +1,28 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-17T23:19:43.944522Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "81a41714e364b326a5c1a88829e0804f660ed758",
+  "content_sha256": "afe8663321d1799438fc3fc55d8931a1a68bfe0d8e7902787ea50e8db4c3135c",
+  "id": "20260717T231943Z-OPS-DOMAIN-ROLE-SCOPE-handoff-afe8663321d1",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh domain-role-scope referee must review exact committed design candidate and transition proposed to frozen."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260717T185246Z-codex-role-scope-builder-777a641e",
+    "status": "complete",
+    "summary": "Committed exact role-scoped domain authorization at 81a41714e364b326a5c1a88829e0804f660ed758. Policy makes domain_architect role-scoped and non-promoting; PHY-FLUID-MIGRATION assigns codex-ns-domain only the exact handoff path; session creation, continuing authorization, changed-path coverage, actor-alias, promotion, artifact, referee, descendant, and revocation falsifiers pass. Full integration suite reached stale pre-existing semantic fixture failures in tests that assert prior LM-SEMANTIC-EAR-MOUTH receipt statuses/stage; this packet did not touch that semantic packet.",
+    "validation": [
+      "./foundationctl check --strict: PASS (28 claims, 11 packets, 161 events, 18 organs, 187 Lean nodes)",
+      "focused domain role-scope integration test: PASS",
+      "full integration suite: control-plane cases before stale semantic fixtures PASS; two pre-existing semantic fixture assertions fail on current packet state"
+    ]
+  },
+  "schema_version": 1
+}

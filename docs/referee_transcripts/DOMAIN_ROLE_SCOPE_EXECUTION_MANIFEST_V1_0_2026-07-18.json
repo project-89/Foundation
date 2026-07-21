@@ -1,0 +1,193 @@
+{
+  "schema_version": "domain-role-scope-execution-manifest-v1.0",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "kind": "domain-role-scope-execution-manifest-v1.0",
+  "gate_role": "execution_manifest",
+  "status_contract": "verified",
+  "purpose": "Prospectively freeze one isolated execution of the existing domain-role-scope integration regression and one strict program check. This is a control-plane execution gate only, not new software, policy, schema, claim, theorem, physics, or scientific evidence.",
+  "scope_candidate": {
+    "branch": "codex/fluid-ci-count-repair",
+    "commit": "3d64adc738d34338ddd364f79c0169fc9875b4cf",
+    "tree": "4ffb9dab6d34ce5cc5f9cf32acc4e89ff9fb7f0a",
+    "commissioned_base_commit": "69819eb907782d1379e61582eb45bbda4787cdc7",
+    "commissioned_base_tree": "7cfce67357c0bb332596a07939b04749ae4ccca3",
+    "blocked_to_building_commit": "d89004427450b8b2b797477d54b10fcbab2c443b",
+    "scope_only_commit": "1174d20291158b056ff4f884101139799600079b",
+    "phase_a_handoff_event": "20260718T213804Z-OPS-DOMAIN-ROLE-SCOPE-handoff-84c616ac8b28",
+    "packet": {
+      "path": "program/packets/OPS-DOMAIN-ROLE-SCOPE.json",
+      "blob": "270925eec48c73bd4127b8c98a8e1425377f46c9",
+      "bytes": 7226,
+      "sha256": "8bcd4ff3153f3c962f8e7a37201d7893596c142abe215cecf84e2b12941a7929",
+      "stage": "building"
+    },
+    "repair_delta": "From commissioned base through the Phase A handoff, only the OPS-DOMAIN-ROLE-SCOPE packet, its new transition/handoff events, and deterministic generated views changed. foundationctl, policy, schemas, tests, claims, scientific artifacts, and the verified historical software receipt did not change."
+  },
+  "historical_verified_software": {
+    "artifact_path": "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+    "artifact_bytes": 4279,
+    "artifact_sha256": "84e80fa6711f3212aa88c3af50a558de6e5229840ad8a0ca880207cd6b862b93",
+    "artifact_blob": "f65dfac0095d7f0caa1d8fdb7ba9eb3ee5aad1a3",
+    "receipt_event_id": "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517",
+    "receipt_content_sha256": "7442a33aa517ad174fc1a5d1718433be4778e1f2fbd67ef7b4b15388eff27a00",
+    "receipt_file_bytes": 1004,
+    "receipt_file_sha256": "d96a1db79e213df1c807b56fc0815f19f5f1cb7bf7910a88e0275e38993bbb36",
+    "receipt_commit": "970eceaed89f97819106f9a96b0473738ca391d1",
+    "packet_gate_role": "built_candidate",
+    "packet_status_at_scope_candidate": "verified",
+    "rule": "The receipt, artifact bytes, and implementation history are immutable historical evidence. This execution closeout adds no replacement implementation."
+  },
+  "interpreter": {
+    "argv_executable": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+    "real_executable": "/Users/parzival/.pyenv/versions/3.11.7/bin/python3.11",
+    "implementation": "CPython",
+    "version": "3.11.7",
+    "version_long": "3.11.7 (main, Jan 13 2024, 11:55:36) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+    "cache_tag": "cpython-311",
+    "soabi": "cpython-311-darwin",
+    "executable_bytes": 33816,
+    "executable_sha256": "6999015a1fc8a43b8fe5381135cd1b49b0349a77b9717fae9f92d58fd662a8ab",
+    "venv_prefix": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv",
+    "base_prefix": "/Users/parzival/.pyenv/versions/3.11.7",
+    "pyvenv_cfg_bytes": 336,
+    "pyvenv_cfg_sha256": "8118e5c297f7f33d66eb737e894732b8de72c196ac6dec075608263ad75bf098",
+    "pip_version": "25.3",
+    "dependency_note": "The named integration test and foundationctl use the repository and Python standard-library control-plane surface; no scientific Python dependency is part of this execution claim."
+  },
+  "host_environment": {
+    "operating_system": "macOS 15.6.1 build 24G90",
+    "architecture": "arm64",
+    "platform_string": "macOS-15.6.1-arm64-arm-64bit",
+    "git_version": "2.44.0",
+    "shell_requirement": "/bin/bash or /bin/zsh with byte-preserving redirection and pipefail disabled for the two independently captured exit codes",
+    "locale_rule": "Record LC_ALL and LANG in the execution log. Do not change them after preflight."
+  },
+  "materialization": {
+    "kind": "isolated-temporary-clone",
+    "source": "the clean Foundation Git repository containing scope_candidate.commit",
+    "temporary_root": "fresh mktemp directory outside every live Foundation worktree",
+    "clone_rule": "git clone --no-local --no-hardlinks, then checkout --detach the exact scope_candidate.commit",
+    "required_identity": {
+      "head": "3d64adc738d34338ddd364f79c0169fc9875b4cf",
+      "tree": "4ffb9dab6d34ce5cc5f9cf32acc4e89ff9fb7f0a",
+      "porcelain_bytes": 0
+    },
+    "coordination_rule": "Use the isolated clone's own Git common directory and coordination state. Do not point FOUNDATION_COORD_HOME at any live worktree.",
+    "retention_rule": "On any STOP or nonzero command, preserve the temporary clone and all raw captures read-only and report their path; never repair or rerun in place."
+  },
+  "preflight": {
+    "must_all_hold_before_any_command": [
+      "The source worktree and isolated clone have the exact required HEAD/tree and zero porcelain bytes.",
+      "The interpreter real path, version, executable bytes/SHA-256, and pyvenv.cfg bytes/SHA-256 exactly match this manifest.",
+      "No other ci/check.sh, lake build, Lean GenViews, unittest/test_foundationctl, or foundationctl check process is active outside the executor wrapper.",
+      "The execution log, verdict, and adjudication output paths are absent as both files and directories.",
+      "No prior v1.0 temporary clone or capture is being reused.",
+      "The five frozen behavioral obligations are still present in the exact named test source blob."
+    ],
+    "process_census": "Capture ps -axo pid,ppid,etime,command before launch. A competing matching process is a STOP token, not a reason to wait silently or launch concurrently.",
+    "failure_token": "DOMAIN-ROLE-SCOPE-V1-0-PREFLIGHT-STOP",
+    "launches_after_failure": 0
+  },
+  "top_level_commands": [
+    {
+      "ordinal": 1,
+      "name": "focused-domain-role-scope-regression",
+      "display_command": "python -m unittest tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked",
+      "argv": [
+        "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+        "-m",
+        "unittest",
+        "tests.test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked"
+      ],
+      "working_directory": "isolated clone root",
+      "operator_invocation_count": 1,
+      "capture": "Redirect stdout and stderr separately to fresh temporary raw files; record exit code without set -e truncation."
+    },
+    {
+      "ordinal": 2,
+      "name": "strict-program-check",
+      "display_command": "./foundationctl check --strict",
+      "argv": [
+        "./foundationctl",
+        "check",
+        "--strict"
+      ],
+      "working_directory": "isolated clone root",
+      "operator_invocation_count": 1,
+      "capture": "Redirect stdout and stderr separately to fresh temporary raw files; record exit code without set -e truncation.",
+      "expected_success_line": "PROGRAM CHECK PASS: 29 claims, 11 packets, 205 events, 18 organs, 189 Lean nodes"
+    }
+  ],
+  "nested_command_disclosure": "The single frozen integration test itself intentionally launches foundationctl subcommands, including strict negative controls, inside its own disposable fixture. The one-invocation budget above governs operator-level launches of the named unittest command and the separate final strict command; it does not rewrite or suppress subprocesses already committed inside that one test.",
+  "behavioral_obligations": [
+    {
+      "id": "positive-exact-path",
+      "requirement": "The assigned domain_architect may lease and durably hand off exactly docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md."
+    },
+    {
+      "id": "off-path-and-descendant-denial",
+      "requirement": "A sibling path, a path spelled as an exact-path descendant, and a descendant mutation are denied without creating promoting evidence."
+    },
+    {
+      "id": "stale-scope-revocation",
+      "requirement": "Removing the packet boundary, removing role_write_scope, or removing the exact-session marker revokes or fails closed for the live narrow session."
+    },
+    {
+      "id": "nonpromotion",
+      "requirement": "domain_architect cannot transition, record artifacts/imports/referee evidence, or gain lifecycle authority through an actor alias or policy edit."
+    },
+    {
+      "id": "ordinary-prefix-control",
+      "requirement": "An ordinary unscoped author directory lease still covers its descendant, proving the repair did not globally convert prefix leases to exact-file leases."
+    }
+  ],
+  "capture_contract": {
+    "temporary_raw_files": [
+      "focused.stdout.raw",
+      "focused.stderr.raw",
+      "strict.stdout.raw",
+      "strict.stderr.raw"
+    ],
+    "execution_log_path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_LOG_V1_0_2026-07-18.txt",
+    "execution_log_format": "UTF-8 header with exact command argv, cwd, environment identity, timestamps, process census, exit codes, and byte counts/SHA-256 values, followed by four length-delimited sections embedding each raw stream byte-for-byte. No normalization, truncation, terminal copy, or merged-stream reconstruction is permitted.",
+    "verdict_path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_VERDICT_V1_0_2026-07-18.json",
+    "adjudication_path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_ADJUDICATION_V1_0_2026-07-18.md",
+    "verdict_rule": "The executor may write the verdict only from the retained raw captures and exact preflight identity. The adjudication path remains absent until a distinct adjudicator acts.",
+    "immutability": "Commit log and verdict before recording receipts. Never overwrite either output; any correction is a new versioned campaign."
+  },
+  "decision_rule": {
+    "pass_token": "DOMAIN-ROLE-SCOPE-EXECUTION-V1-0-PASS",
+    "pass_iff": [
+      "Every preflight predicate is true.",
+      "Each top-level command is invoked exactly once in ordinal order.",
+      "Both command exit codes are zero.",
+      "The unittest raw capture reports exactly one test and OK.",
+      "The final strict raw capture contains the exact expected success line once.",
+      "All four raw streams, process census, environment identity, commands, exits, byte counts, and SHA-256 values are bound into the immutable log and verdict."
+    ],
+    "fail_token": "DOMAIN-ROLE-SCOPE-EXECUTION-V1-0-FAIL",
+    "fail_if": [
+      "Any preflight predicate is false after launch authority is granted.",
+      "Either command exits nonzero, is skipped after the first launch, is duplicated, or runs from a different object/environment.",
+      "The named test fails any positive, denial, revocation, nonpromotion, or ordinary-prefix obligation.",
+      "Raw output is missing, altered, truncated, merged without reversible framing, or detached from its exit code.",
+      "Any forbidden work occurs."
+    ],
+    "no_rerun": "A FAIL, host interruption, timeout, output collision, identity drift, or incomplete capture is final for v1.0. Preserve it and stop; do not delete outputs, change predicates, wait-and-retry, or rerun."
+  },
+  "forbidden_work": [
+    "No full CI, ci/check.sh, Lake build, Lean build, GenViews execution, or additional unit/integration test.",
+    "No foundationctl, policy, schema, test, README, claim, proof, certificate, or scientific code edit.",
+    "No fluid, Navier-Stokes, CLR, semantic, WIRE, runtime, topology, N2, or Living Mind science execution or evidence claim.",
+    "No packet promotion beyond the separately reviewed lifecycle, no claim/rung promotion, and no integration or merge.",
+    "No threshold change, output repair, result reinterpretation, or second launch."
+  ],
+  "strongest_falsifiers": [
+    "One successful exact-path write accompanied by any accepted sibling or descendant write.",
+    "A stale or legacy session remains authorized after its exact role scope is removed or narrowed.",
+    "domain_architect performs any promoting mutation or gains authority through an alias.",
+    "The ordinary unscoped-prefix positive control fails, showing an unintended global semantics change.",
+    "The current code/policy/schema/test object differs from the receipt-bound manifest without a new reviewed version."
+  ],
+  "authority_boundary": "Even a PASS authorizes only a fresh adjudication of this finite control-plane execution. It proves cooperative Foundation lease behavior under the exact test fixture; it is not OS sandboxing, independent security replication, scientific evidence, a fluid result, or a Living Mind rung closure."
+}

@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-18T00:40:25.705757Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "a73afb08fe24dc759420bc6e38d79a9b63f10f57",
+  "content_sha256": "e80308e41d6471fc09153adf371653c827f1ca7e9a6071f56eb04f8e7a8cac80",
+  "id": "20260718T004025Z-OPS-DOMAIN-ROLE-SCOPE-transition-e80308e41d64",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517"
+    ],
+    "artifact_status_updates": [
+      {
+        "from_status": "present",
+        "gate_role": "built_candidate",
+        "path": "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+        "receipt_event_id": "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517",
+        "to_status": "verified"
+      }
+    ],
+    "evidence_event_id": "20260718T003954Z-OPS-DOMAIN-ROLE-SCOPE-referee-45108b161665",
+    "from": "building",
+    "reason": "Fresh software referee passed the exact domain role-scope built candidate and bound the built-candidate manifest receipt.",
+    "role": "built_rig_referee",
+    "session": "20260718T003310Z-fresh-role-scope-built-referee-8f133b31",
+    "to": "ready_to_fire"
+  },
+  "schema_version": 1
+}

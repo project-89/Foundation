@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-07-18T06:27:28.318271Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "26079a5679d07cd26b0299a5edf5be86d935d107",
+  "content_sha256": "a7a6f7a2aebf45878d74a5d0ddab89e31d8788f93615b5dd036d3b98041320c2",
+  "id": "20260718T062728Z-OPS-CONTROL-PLANE-handoff-a7a6f7a2aebf",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh OPS-CONTROL-PLANE builder leases generated/program_status.md and generated/program_graph.json, regenerates deterministic views after this handoff event, commits only those authorized outputs, and reruns exact clean bash ci/check.sh; request a fresh OPS referee only after full CI passes."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T052930Z-codex-sol-1cac25dc",
+    "status": "blocked",
+    "summary": "Recovered the orphaned count drift and committed only AGENT.md, STATE.md, and tests/test_foundationctl.py as 26079a5679d07cd26b0299a5edf5be86d935d107. Exact clean CI failed outside the leased scope at Gate 3.5 because generated program views are stale; no out-of-scope edit was made and CI left the tree clean.",
+    "validation": [
+      "./foundationctl check --strict: PASS (29 claims, 11 packets, 189 events, 18 organs, 189 Lean nodes); python3 -m unittest -v tests.test_foundationctl.ProgramValidationTests.test_committed_program_is_strictly_valid: PASS (1 test); git diff --check: PASS; bash ci/check.sh on 26079a5679d07cd26b0299a5edf5be86d935d107: FAIL at Gate 3.5 - generated program views are stale: generated/program_status.md, generated/program_graph.json (Lake build 8543 jobs PASS; GenViews 189 nodes/no sorry/rung-clean PASS; strict program check PASS)."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-role-scope-referee",
+  "at": "2026-07-17T23:39:03.025284Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "062dae649147ac949f8617808c351e716aa49e3e",
+  "content_sha256": "9b18f0f8e2db7750d3b40f358f89eaf75cf18e207462dd3f711844e984c8767b",
+  "id": "20260717T233903Z-OPS-DOMAIN-ROLE-SCOPE-referee-9b18f0f8e2db",
+  "kind": "referee",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260717T232152Z-OPS-DOMAIN-ROLE-SCOPE-artifact-ed9a9668788a"
+    ],
+    "independence": "fresh-role fresh-context procedural separation; same repository and machine, not independent security replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
+    "review_kind": "design",
+    "reviewed_commit": "062dae649147ac949f8617808c351e716aa49e3e",
+    "role": "referee",
+    "session": "20260717T232613Z-fresh-role-scope-referee-32ccd5f3",
+    "sha256": "d1ad80da206a11c6b53a32664d383f3d8e9370a68a2c833579e5568c7a77bc65",
+    "summary": "PASS for design freeze only: exact-path, alias, revocation, non-promotion, and ordinary-role attacks reviewed; three non-blocking software punches carried to built review.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

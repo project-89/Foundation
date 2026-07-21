@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-role-scope-built-referee",
+  "at": "2026-07-19T05:29:03.571180Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "5aceeecc845c37153ff2b32e144c2e94240e1bfb",
+  "content_sha256": "2fc11fe8c1c9eb570240ef8fec9add0883bbc9306ca98a04602bb739daabc8ef",
+  "id": "20260719T052903Z-OPS-DOMAIN-ROLE-SCOPE-transition-2fc11fe8c1c9",
+  "kind": "transition",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "evidence_event_id": "20260719T052805Z-OPS-DOMAIN-ROLE-SCOPE-referee-1a730e6e7ba9",
+    "from": "building",
+    "reason": "Fresh v1.2.1 software review found three FATAL contract-mirror defects: recovery remaps incident collisions to REFUSAL, status-rotation order is unenforced, and timestamps are not temporally validated.",
+    "role": "built_rig_referee",
+    "session": "20260719T052113Z-fresh-role-scope-built-referee-e1d408db",
+    "to": "built_referee_blocked"
+  },
+  "schema_version": 1
+}

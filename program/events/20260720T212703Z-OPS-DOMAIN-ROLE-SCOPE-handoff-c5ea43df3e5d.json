@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-integrator",
+  "at": "2026-07-20T21:27:03.150648Z",
+  "branch": "codex/domain-role-scope-retirement-integrator",
+  "commit": "683159f31dc796c84a654014161fc1b1c67bdffc",
+  "content_sha256": "c5ea43df3e5d1956107b0498aa14f43e97239fd5122ca17148dce7327513c417",
+  "id": "20260720T212703Z-OPS-DOMAIN-ROLE-SCOPE-handoff-c5ea43df3e5d",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "No further OPS-DOMAIN-ROLE-SCOPE work: preserve its negative ancestry and the two outside-authority v1.2.2 orphan byte identities."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260720T212212Z-codex-role-scope-integrator-e9d5d41f",
+    "status": "complete",
+    "summary": "Retired OPS-DOMAIN-ROLE-SCOPE on exact transition commit 683159f31dc796c84a654014161fc1b1c67bdffc/tree 7a13ea51d68f917386f6e185c077691518f1d55a after independently verifying the clean blocked handoff ancestry and the two preserved outside-authority v1.2.2 orphan identities: 110668 bytes/SHA-256 66586d637d99859d809ecd5e68bd4ecf66c0d94a91b1022ebeaf94296d44ff6e and 373229 bytes/SHA-256 5b0d76d26248ccf09c35b9d2451620ca243d423c3762fe0b2cc8fd2579047983. Repeated execution-contract repairs and fresh FATALs remain negative ancestry; the previously delivered role-scoping software remains historical operations machinery. Retirement releases WIP for ancestry custody and the Living Mind minimal-loop critical path. No orphan adoption/execution, science, claim, rung, runtime, semantic, WIRE, N2, CI, Lake, policy, schema, test, code, or other-packet action occurred.",
+    "validation": [
+      "Transition event 20260720T212302Z-OPS-DOMAIN-ROLE-SCOPE-transition-1c1907d0f6b9; P_retired 683159f31dc796c84a654014161fc1b1c67bdffc/tree 7a13ea51d68f917386f6e185c077691518f1d55a; foundationctl check --strict PASS: 29 claims, 11 packets, 236 events, 18 organs, 189 Lean nodes; git diff --check PASS."
+    ]
+  },
+  "schema_version": 1
+}

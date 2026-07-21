@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-07-18T21:29:14.377103Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "b97c1134111dcb640a727287c5722b532bdd2daa",
+  "content_sha256": "806189088ec4567dc69d2ad35983e91273efee5d503e596322010f791e37283b",
+  "id": "20260718T212914Z-OPS-DOMAIN-ROLE-SCOPE-handoff-806189088ec4",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A new versioned author scope repair must add only the exact policy-required execution-manifest, execution-log, verdict, and adjudication evidence paths, undergo fresh review, and reopen lawfully before any execution; preserve the verified built software unchanged."
+    ],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260718T212648Z-foundation-ci-1a2bcc51",
+    "status": "complete",
+    "summary": "Executor completed only the authorized repairable execution-gate block. OPS-DOMAIN-ROLE-SCOPE transitioned ready_to_fire->blocked via event 20260718T212729Z-OPS-DOMAIN-ROLE-SCOPE-transition-660a1e5611ee at commit b97c1134111dcb640a727287c5722b532bdd2daa/tree 29294f05ec98e46bb687bb8b053327e553b0a03b because the frozen write_scope lacks execution-manifest, execution-log, verdict, and adjudication paths required for lawful execution. The verified built software and its receipt remain unchanged; this is not a software failure or WIP convenience. No test, CI, build, execution, retirement, completion, policy, scope, artifact, claim, fluid science, semantic, WIRE, runtime, topology, NS, or N2 mutation occurred.",
+    "validation": [
+      "./foundationctl check --strict: PASS, 29 claims, 11 packets, 202 events, 18 organs, 189 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}

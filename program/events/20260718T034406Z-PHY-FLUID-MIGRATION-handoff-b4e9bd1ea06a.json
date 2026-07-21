@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-fluid-referee",
+  "at": "2026-07-18T03:44:06.436725Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "a71b345a0285fe7e2311c471fa31a3e0f1029966",
+  "content_sha256": "b4e9bd1ea06afbfc0a80ea676390858c95f3d055f00c16189de1d3918a8335ff",
+  "id": "20260718T034406Z-PHY-FLUID-MIGRATION-handoff-b4e9bd1ea06a",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "If promoting lifecycle stage later, do it only through the existing packet policy with exact candidate/review receipts. Keep event-conditioned absorption and PDE estimates in separate packet authorization."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260718T034131Z-fresh-fluid-referee-41e7b945",
+    "status": "complete",
+    "summary": "Fresh-fluid-referee PASS recorded for the finite weighted-gradient Lean rung. Report docs/FLUID_DYNAMICS_FRESH_FLUID_REFEREE_2026-07-18.md committed at 80f1cdd; referee event 20260718T034350Z-PHY-FLUID-MIGRATION-referee-04ba8cc57541 committed at a71b345. No event-conditioned absorption, PDE claim, numerical evidence, or NS regularity promotion performed.",
+    "validation": [
+      "/Users/parzival/.elan/bin/lake build Foundation.Rung0_Substrate.FluidPacket PASS",
+      "/Users/parzival/.elan/bin/lake build Foundation PASS"
+    ]
+  },
+  "schema_version": 1
+}

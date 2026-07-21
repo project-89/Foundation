@@ -1,0 +1,26 @@
+{
+  "actor": "codex-fluid-integrator",
+  "at": "2026-07-18T00:46:00.175284Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "a17209b9a89575ced7374516d61b63cd7bdd4eb2",
+  "content_sha256": "367784e7661889746db62d677d78ec23085c65fbce1aea5d89fba21d02f26258",
+  "id": "20260718T004600Z-PHY-FLUID-MIGRATION-handoff-367784e76618",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Proceed under PHY-FLUID-MIGRATION only with the finite weighted-gradient algebra Lean rung in Foundation.Rung0, then submit exact candidate to fresh-fluid-referee. Do not promote NS regularity or event-conditioned absorption without a new packet/lease."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260718T004511Z-codex-fluid-integrator-938f5167",
+    "status": "complete",
+    "summary": "Integrated NS domain handoff by merging source branch codex/ns-domain-handoff, preserving fdd7738 and cbd63a7 ancestry. Handoff doc SHA256 is 3f87fb6b2bf45fca0b3b8074366890b6ee22044cac72d87ea3212861b9d20efa. Refreshed generated program views.",
+    "validation": [
+      "./foundationctl check --strict PASS after merge: 28 claims, 11 packets, 175 events, 18 organs, 187 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}

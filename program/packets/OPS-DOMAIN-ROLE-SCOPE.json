@@ -1,0 +1,293 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [
+    {
+      "kind": "cli",
+      "path": "foundationctl",
+      "status": "present"
+    },
+    {
+      "kind": "policy",
+      "path": "program/policy.json",
+      "status": "present"
+    },
+    {
+      "kind": "packet-schema",
+      "path": "program/schema/packet.schema.json",
+      "status": "present"
+    },
+    {
+      "kind": "integration-tests",
+      "path": "tests/test_foundationctl_integration.py",
+      "status": "present"
+    },
+    {
+      "bytes": 4604,
+      "commit": "11a4af411afe8b7c7bcff4d74a2c4621cd00fd8e",
+      "gate_role": "freeze_candidate",
+      "kind": "role-scope-design",
+      "path": "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+      "receipt_event_id": "20260717T232152Z-OPS-DOMAIN-ROLE-SCOPE-artifact-ed9a9668788a",
+      "sha256": "36b724a1c8c4f4886e181c1b67bc3e6c24f9600dd4da4acea71c5ed195fc62a0",
+      "status": "frozen"
+    },
+    {
+      "bytes": 4279,
+      "commit": "970eceaed89f97819106f9a96b0473738ca391d1",
+      "gate_role": "built_candidate",
+      "kind": "role-scope-software-manifest",
+      "path": "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+      "receipt_event_id": "20260718T003010Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7442a33aa517",
+      "sha256": "84e80fa6711f3212aa88c3af50a558de6e5229840ad8a0ca880207cd6b862b93",
+      "status": "verified"
+    },
+    {
+      "bytes": 12979,
+      "commit": "9f616e6f09f1d3d72a689164cd0d3c955dcfa2d0",
+      "gate_role": "execution_manifest",
+      "kind": "domain-role-scope-execution-manifest-v1.0",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_MANIFEST_V1_0_2026-07-18.json",
+      "receipt_event_id": "20260718T214745Z-OPS-DOMAIN-ROLE-SCOPE-artifact-97d065d40381",
+      "sha256": "71f27e00b8d1ee339e90eedaf2bc33ada7ee77b8e3d292afd6ee26b3d1ba5ebf",
+      "status": "verified"
+    },
+    {
+      "bytes": 12884,
+      "commit": "9f616e6f09f1d3d72a689164cd0d3c955dcfa2d0",
+      "gate_role": "built_candidate",
+      "kind": "domain-role-scope-execution-closeout-software-manifest-v1.0",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_MANIFEST_V1_0_2026-07-18.json",
+      "receipt_event_id": "20260718T214816Z-OPS-DOMAIN-ROLE-SCOPE-artifact-df1e82e31347",
+      "sha256": "ff505dfdd98e5c79bb16e12ac024efdb0e6f5b7b2e6c59a2e8eed9e97598faaf",
+      "status": "present"
+    },
+    {
+      "bytes": 51899,
+      "commit": "90d92cc469274f5373ba58dbdb9b9f65fed23235",
+      "gate_role": "built_candidate",
+      "kind": "domain-role-scope-execution-contract-amendment-v1.1",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_1_2026-07-18.json",
+      "receipt_event_id": "20260719T014703Z-OPS-DOMAIN-ROLE-SCOPE-artifact-d672ae47cf2b",
+      "sha256": "5810c255261a53013ea51bb0cdb14ab0bb795f9b02b5836866a2eaecfb28a87f",
+      "status": "present"
+    },
+    {
+      "bytes": 197477,
+      "commit": "90d92cc469274f5373ba58dbdb9b9f65fed23235",
+      "gate_role": "built_candidate",
+      "kind": "domain-role-scope-execution-runner-v1.1",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_1_2026-07-18.py",
+      "receipt_event_id": "20260719T014746Z-OPS-DOMAIN-ROLE-SCOPE-artifact-f522561a96c4",
+      "sha256": "6c6081b8c4369e1c788a9257d1373a732211cc132c43c9337a79b72309885b3d",
+      "status": "present"
+    },
+    {
+      "bytes": 76036,
+      "commit": "aba166b2e5ac36a29f0313524b30141b46f156d7",
+      "gate_role": "built_candidate",
+      "kind": "domain-role-scope-execution-contract-amendment-v1.2.1",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_2_1_2026-07-19.json",
+      "receipt_event_id": "20260719T044815Z-OPS-DOMAIN-ROLE-SCOPE-artifact-7093f53d179c",
+      "sha256": "15e5b63c70caa4d1a896796f1cb03221b28e9a735f66534524bf302bb8792081",
+      "status": "present"
+    },
+    {
+      "bytes": 286503,
+      "commit": "aba166b2e5ac36a29f0313524b30141b46f156d7",
+      "gate_role": "built_candidate",
+      "kind": "domain-role-scope-execution-runner-v1.2.1",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_2_1_2026-07-19.py",
+      "receipt_event_id": "20260719T044847Z-OPS-DOMAIN-ROLE-SCOPE-artifact-38fc67ac5fa6",
+      "sha256": "8859170e525258ce8b2f9450b2a4700d63ae9f1302d6a2cbf397c80a2daf21a9",
+      "status": "present"
+    },
+    {
+      "kind": "design-referee-report",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
+      "status": "expected"
+    },
+    {
+      "kind": "software-referee-report",
+      "path": "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_SOFTWARE_REFEREE_2026-07-17.md",
+      "status": "expected"
+    }
+  ],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "history": [
+    {
+      "actor": "codex-role-scope-integrator",
+      "at": "2026-07-17T18:50:21.316707Z",
+      "event_id": "20260717T185021Z-OPS-DOMAIN-ROLE-SCOPE-decision-8995971106ad",
+      "initial": true,
+      "reason": "The fluid migration requires a domain expert handoff, but the existing packet-wide scope model cannot confine that actor mechanically; a separate operations amendment is required before any domain write.",
+      "stage": "proposed"
+    },
+    {
+      "actor": "fresh-role-scope-referee",
+      "at": "2026-07-17T23:39:52.436912Z",
+      "event_id": "20260717T233952Z-OPS-DOMAIN-ROLE-SCOPE-transition-5f5c585f62ae",
+      "reason": "Fresh design referee passed exact-path, actor-alias, revocation, and non-promotion review for the complete freeze-candidate receipt cohort.",
+      "stage": "frozen"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-18T00:05:59.199926Z",
+      "event_id": "20260718T000559Z-OPS-DOMAIN-ROLE-SCOPE-transition-66e399684144",
+      "reason": "Frozen exact domain role-scope design passed fresh review; builder is starting software punch closure and built-candidate manifest work.",
+      "stage": "building"
+    },
+    {
+      "actor": "fresh-role-scope-built-referee",
+      "at": "2026-07-18T00:40:25.705757Z",
+      "event_id": "20260718T004025Z-OPS-DOMAIN-ROLE-SCOPE-transition-e80308e41d64",
+      "reason": "Fresh software referee passed the exact domain role-scope built candidate and bound the built-candidate manifest receipt.",
+      "stage": "ready_to_fire"
+    },
+    {
+      "actor": "foundation-ci",
+      "at": "2026-07-18T21:27:29.244881Z",
+      "event_id": "20260718T212729Z-OPS-DOMAIN-ROLE-SCOPE-transition-660a1e5611ee",
+      "reason": "Repairable execution-gate scope blocker: the frozen packet write_scope contains no execution-manifest, execution-log, verdict, or adjudication paths, while policy requires verified execution_manifest and verdict artifacts for lawful execution. This blocks firing mechanically; it is not a failure of the built software and not a WIP convenience.",
+      "stage": "blocked"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-18T21:36:21.636491Z",
+      "event_id": "20260718T213621Z-OPS-DOMAIN-ROLE-SCOPE-transition-d19336c0619a",
+      "reason": "Versioned scope/manifest closeout repairing the execution-gate lease defect without code, policy, schema, tests, claims, or science changes; the verified built software remains unchanged.",
+      "stage": "building"
+    },
+    {
+      "actor": "fresh-role-scope-built-referee",
+      "at": "2026-07-18T22:06:46.546512Z",
+      "event_id": "20260718T220646Z-OPS-DOMAIN-ROLE-SCOPE-transition-2c0e65877e77",
+      "reason": "Fresh software review found four execution-contract FATALs: ambiguous exact-source topology, noncanonical log/verdict serialization, no frozen policy-sufficient verdict receipt transaction, and incomplete STOP/FAIL lifecycle mapping.",
+      "stage": "built_referee_blocked"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-18T22:17:55.724886Z",
+      "event_id": "20260718T221755Z-OPS-DOMAIN-ROLE-SCOPE-transition-33800d9aa8c4",
+      "reason": "Versioned v1.1 execution-contract repair addressing all four v1.0 built-referee FATALs without modifying v1.0 evidence, implementation, policy, schema, tests, claims, or science.",
+      "stage": "building"
+    },
+    {
+      "actor": "fresh-role-scope-built-referee",
+      "at": "2026-07-19T02:08:22.716049Z",
+      "event_id": "20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e",
+      "reason": "Fresh v1.1 software review found a frozen-generation FATAL: current builder handoff H interposes after receipt commit R, so a lawful report-only Q from H cannot have the contract-required sole parent R.",
+      "stage": "built_referee_blocked"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-19T02:21:14.376454Z",
+      "event_id": "20260719T022114Z-OPS-DOMAIN-ROLE-SCOPE-transition-7e1ace302e81",
+      "reason": "Versioned v1.2 topology repair authorized by v1.1 FATAL report SHA-256 693f393bd7c417356ad7d4bf18b4a5b8c2979cef9e7c036a98cb515938cea5dd, referee event 20260719T020714Z-OPS-DOMAIN-ROLE-SCOPE-referee-5fb8f000370e, blocked transition 20260719T020822Z-OPS-DOMAIN-ROLE-SCOPE-transition-35c2e525451e, and failed handoff 20260719T020922Z-OPS-DOMAIN-ROLE-SCOPE-handoff-9fc5d165960f; preserve v1.0/v1.1 bytes and repair only S2-R2-H2-Q2-B2 generation topology.",
+      "stage": "building"
+    },
+    {
+      "actor": "fresh-role-scope-built-referee",
+      "at": "2026-07-19T05:29:03.571180Z",
+      "event_id": "20260719T052903Z-OPS-DOMAIN-ROLE-SCOPE-transition-2fc11fe8c1c9",
+      "reason": "Fresh v1.2.1 software review found three FATAL contract-mirror defects: recovery remaps incident collisions to REFUSAL, status-rotation order is unenforced, and timestamps are not temporally validated.",
+      "stage": "built_referee_blocked"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-19T05:49:03.391310Z",
+      "event_id": "20260719T054903Z-OPS-DOMAIN-ROLE-SCOPE-transition-a0d34ce65bcb",
+      "reason": "Versioned v1.2.2 repair authorized by official v1.2.1 FATAL report SHA-256 aa5dc0f9d8c9e265a12cb86b241a94529ea7166ab22143923bf10597b9a9bffb, referee event 20260719T052805Z-OPS-DOMAIN-ROLE-SCOPE-referee-1a730e6e7ba9, and blocked transition 20260719T052903Z-OPS-DOMAIN-ROLE-SCOPE-transition-2fc11fe8c1c9; preserve all v1.2.1 bytes and scars, and repair only incident-collision invalidity precedence, the exact ordered six-row PASS rotation, and real UTC-instant comparisons including mixed fractional precision.",
+      "stage": "building"
+    },
+    {
+      "actor": "codex-role-scope-builder",
+      "at": "2026-07-20T21:14:54.000125Z",
+      "event_id": "20260720T211454Z-OPS-DOMAIN-ROLE-SCOPE-transition-d4989f9b6977",
+      "reason": "The partial v1.2.2 contract and runner bytes were written after the prior clean handoff outside an active lease. They remain preserved byte-for-byte in the original wt-fluid-ci-count-repair worktree but are unadopted and carry no authority; no test, build, or execution occurred. Continuing this operations repair chain is not required for the Living Mind minimal-loop critical path.",
+      "stage": "blocked"
+    },
+    {
+      "actor": "codex-role-scope-integrator",
+      "at": "2026-07-20T21:23:02.734984Z",
+      "event_id": "20260720T212302Z-OPS-DOMAIN-ROLE-SCOPE-transition-1c1907d0f6b9",
+      "reason": "Repeated versioned execution-contract repairs produced successive fresh FATAL reviews without a lawful executable generation. The later v1.2.2 contract and runner remain preserved outside authority in the original worktree at 110668 bytes/SHA-256 66586d637d99859d809ecd5e68bd4ecf66c0d94a91b1022ebeaf94296d44ff6e and 373229 bytes/SHA-256 5b0d76d26248ccf09c35b9d2451620ca243d423c3762fe0b2cc8fd2579047983. The mechanically scoped non-promoting domain role software already served its historical purpose. Retirement releases operations WIP for ancestry custody and the Living Mind minimal-loop critical path; it implies no science, claim promotion, or architecture-rung closure.",
+      "stage": "retired"
+    }
+  ],
+  "id": "OPS-DOMAIN-ROLE-SCOPE",
+  "lane": "operations",
+  "next_action": "No further work: preserve the negative ancestry and the two outside-authority v1.2.2 orphan byte identities without adoption or execution.",
+  "objective": "Add a non-promoting domain_architect role whose requested and continuing write lease is mechanically intersected with an exact per-role packet scope, then authorize codex-ns-domain to write only the fluid-domain handoff document.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "fresh-role-scope-adjudicator",
+    "author": "codex-role-scope-builder",
+    "builder": "codex-role-scope-builder",
+    "built_rig_referee": "fresh-role-scope-built-referee",
+    "executor": "foundation-ci",
+    "integrator": "codex-role-scope-integrator",
+    "orchestrator": "michael",
+    "referee": "fresh-role-scope-referee"
+  },
+  "stage": "retired",
+  "success_criteria": [
+    "domain_architect is a known policy role and has no lifecycle transition authority",
+    "Packets can bind concrete write prefixes to one role independently of the packet-wide write scope",
+    "Session creation rejects a role-scoped actor requesting any other packet path",
+    "Continuing mutation rejects a session whose role scope was removed or narrowed after lease creation",
+    "PHY-FLUID-MIGRATION binds codex-ns-domain only to docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md",
+    "Strict program validation and focused integration tests pass"
+  ],
+  "title": "Mechanically scoped non-promoting domain handoff role",
+  "work_kind": "operations",
+  "write_scope": [
+    "foundationctl",
+    "program/policy.json",
+    "program/schema/packet.schema.json",
+    "program/README.md",
+    "docs/DOMAIN_ROLE_SCOPE_AMENDMENT_2026-07-17.md",
+    "docs/DOMAIN_ROLE_SCOPE_SOFTWARE_MANIFEST_2026-07-17.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_DESIGN_REFEREE_2026-07-17.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_SOFTWARE_REFEREE_2026-07-17.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_MANIFEST_V1_0_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_MANIFEST_V1_0_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_0_2026-07-18.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_LOG_V1_0_2026-07-18.txt",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_VERDICT_V1_0_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_ADJUDICATION_V1_0_2026-07-18.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_1_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_1_2026-07-18.py",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_1_2026-07-18.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_PREFLIGHT_V1_1_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_LOG_V1_1_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_VERDICT_V1_1_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_INCIDENT_V1_1_2026-07-18.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_ADJUDICATION_V1_1_2026-07-18.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_2_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_2_2026-07-19.py",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_2_2026-07-19.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_PREFLIGHT_V1_2_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_LOG_V1_2_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_VERDICT_V1_2_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_INCIDENT_V1_2_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_ADJUDICATION_V1_2_2026-07-19.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_2_1_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_2_1_2026-07-19.py",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CLOSEOUT_SOFTWARE_REFEREE_V1_2_1_2026-07-19.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_PREFLIGHT_V1_2_1_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_LOG_V1_2_1_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_VERDICT_V1_2_1_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_INCIDENT_V1_2_1_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_ADJUDICATION_V1_2_1_2026-07-19.md",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_CONTRACT_AMENDMENT_V1_2_2_2026-07-19.json",
+    "docs/referee_transcripts/DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_2_2_2026-07-19.py",
+    "tests/test_foundationctl_integration.py",
+    "program/packets/OPS-DOMAIN-ROLE-SCOPE.json",
+    "program/packets/PHY-FLUID-MIGRATION.json",
+    "generated/program_graph.json",
+    "generated/program_status.md"
+  ]
+}

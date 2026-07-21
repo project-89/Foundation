@@ -1,0 +1,26 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-18T21:50:53.201442Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "3bde329ab05f60de272c7f8ac73be9b197c846ca",
+  "content_sha256": "dcff5415a80147268aaa4826e746e570bdd328f26282f8c913b0c847a7bf0389",
+  "id": "20260718T215053Z-OPS-DOMAIN-ROLE-SCOPE-handoff-dcff5415a801",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely fresh fresh-role-scope-built-referee must review exact scope candidate 3d64adc738d34338ddd364f79c0169fc9875b4cf, manifest commit 9f616e6f09f1d3d72a689164cd0d3c955dcfa2d0, registration commit 3bde329ab05f60de272c7f8ac73be9b197c846ca, both new receipt events, unchanged object bindings, and one-run STOP semantics. No execution or promotion before that verdict."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260718T213936Z-codex-role-scope-builder-779c1db2",
+    "status": "complete",
+    "summary": "Phase B completed the versioned OPS-DOMAIN-ROLE-SCOPE execution-closeout manifest build only. Manifest commit 9f616e6f09f1d3d72a689164cd0d3c955dcfa2d0/tree ab4c946e61766ddecaf1bf1532c1fcfe4dd71300 adds exactly two JSON manifests: execution manifest 12,979 bytes SHA-256 71f27e00b8d1ee339e90eedaf2bc33ada7ee77b8e3d292afd6ee26b3d1ba5ebf and closeout built-candidate manifest 12,884 bytes SHA-256 ff505dfdd98e5c79bb16e12ac024efdb0e6f5b7b2e6c59a2e8eed9e97598faaf. record-artifact was invoked exactly once per manifest, producing receipts 20260718T214745Z-OPS-DOMAIN-ROLE-SCOPE-artifact-97d065d40381 and 20260718T214816Z-OPS-DOMAIN-ROLE-SCOPE-artifact-df1e82e31347. Atomic registration commit 3bde329ab05f60de272c7f8ac73be9b197c846ca/tree bb1ed1f1de54d4674ea68a4fefc794bb0c45e04e records the execution_manifest as verified and the sole new built_candidate as present while preserving the historical verified software receipt. The prospective precommit strict gate failed only with the two expected no-committed-packet-baseline bootstrap errors; immediate postcommit strict passed. No focused test, execution, full CI, Lake, Lean, GenViews outside rendered views, adjudication, code/policy/schema/test/claim/science mutation, merge, integration, or other worktree action occurred.",
+    "validation": [
+      "Prospective ./foundationctl check --strict: expected bootstrap RED only, 2 no-committed-packet-baseline errors, 0 warnings; immediate postcommit ./foundationctl check --strict: PASS, 29 claims, 11 packets, 207 events, 18 organs, 189 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}

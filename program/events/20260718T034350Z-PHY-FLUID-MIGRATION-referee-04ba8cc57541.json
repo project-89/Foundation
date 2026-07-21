@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-fluid-referee",
+  "at": "2026-07-18T03:43:50.644352Z",
+  "branch": "codex/fluid-dynamics-foundation",
+  "commit": "80f1cdd78ab8be38c4fc75c6b861a8d5ff882c8d",
+  "content_sha256": "04ba8cc575410b8d0132d78c7a53083eff3e443f46face910bc60d5fbe5518d1",
+  "id": "20260718T034350Z-PHY-FLUID-MIGRATION-referee-04ba8cc57541",
+  "kind": "referee",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T013029Z-PHY-FLUID-MIGRATION-artifact-7b0219095803",
+      "20260718T034025Z-PHY-FLUID-MIGRATION-artifact-0d1ff646f79c"
+    ],
+    "independence": "fresh-fluid-referee actor/session; same repository and machine, not independent scientific replication",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/FLUID_DYNAMICS_FRESH_FLUID_REFEREE_2026-07-18.md",
+    "review_kind": "design",
+    "reviewed_commit": "80f1cdd78ab8be38c4fc75c6b861a8d5ff882c8d",
+    "role": "referee",
+    "session": "20260718T034131Z-fresh-fluid-referee-41e7b945",
+    "sha256": "cd845c25704ee8c59464a8c92b5a39156f08a1a543a32694e85207975bfe0078",
+    "summary": "PASS: finite weighted-gradient algebra candidate has explicit unit and orthogonality premises, pointwise-to-sum proof, no division by a, valid orthogonality mutation, and no PDE/NS regularity promotion.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

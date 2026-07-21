@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-control-plane-referee",
+  "at": "2026-07-18T13:31:02.096600Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "b9ab34988c4b626a11d3a7c34f8b6e1047d164ce",
+  "content_sha256": "d2667ab8673e9b7fa9d0db2d5d2cd06bbe4da96c281ccf57b3a37629a31ca714",
+  "id": "20260718T133102Z-OPS-CONTROL-PLANE-referee-d2667ab8673e",
+  "kind": "referee",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260718T115644Z-OPS-CONTROL-PLANE-artifact-b7bcc8f245b1"
+    ],
+    "independence": "Fresh built-rig referee; independently re-read exact code diff, policy, packet, manifest, events, fixtures, and authenticated receipts. Galileo's earlier read-only audit was treated only as custody evidence, not as this verdict.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_CAUSAL_REVIEW_REPLAY_SOFTWARE_REFEREE_2026-07-18.md",
+    "review_kind": "software",
+    "reviewed_commit": "b9ab34988c4b626a11d3a7c34f8b6e1047d164ce",
+    "role": "built_rig_referee",
+    "session": "20260718T132159Z-fresh-control-plane-referee-c8251698",
+    "sha256": "9c2761b11592e16d17230ed90a095dc9bbb3cd8cd0c0c1c27d746b95855a27b1",
+    "summary": "Fresh static PASS for exact causal-review replay code and manifest-receipt custody; historical introduction plus global event-order causality is repaired, artifact replay and live stale/nonlatest/drift gates remain strict, and no science or integration authority is granted.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

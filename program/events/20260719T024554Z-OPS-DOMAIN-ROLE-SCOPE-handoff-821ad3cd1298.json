@@ -1,0 +1,35 @@
+{
+  "actor": "codex-role-scope-builder",
+  "at": "2026-07-19T02:45:54.534502Z",
+  "branch": "codex/fluid-ci-count-repair",
+  "commit": "7baf7118b577e9efa66ae5016cdea4571f6967fd",
+  "content_sha256": "821ad3cd1298ece397cfb616eae89c95834b75a298db123196d42063fd19c6fb",
+  "id": "20260719T024554Z-OPS-DOMAIN-ROLE-SCOPE-handoff-821ad3cd1298",
+  "kind": "handoff",
+  "packet": "OPS-DOMAIN-ROLE-SCOPE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Create wholly new v1.2.1 contract and runner generation under a fresh lease, repair S1/S2 and F1-F8, bind this failed source commit and handoff as repair authority, allow one sentinel self-check only after static checks, and stop for independent preseal audit."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260719T022419Z-codex-role-scope-builder-691fb2b1",
+    "status": "failed",
+    "summary": "FAILED UNRECEIPTED PRESEAL GENERATION: source commit 7baf7118b577e9efa66ae5016cdea4571f6967fd, tree 680c524790234a4effa671089d466b72b1b1c02e. Contract is 54001 bytes/SHA-256 6a5c17e468862239c8b08ae8e8d881b5e4276fa453693cdf792de81b7d5ef04d; corrected-but-untested runner is 208865 bytes/SHA-256 e9550cbdc153b608ad34e940e6351d0c396a52c7117134e886e3c9330f3d4405. No packet artifact row, receipt, built/static-green credit, live mode, target test, strict check, CI, science, or promotion exists.",
+    "validation": [
+      "S1: sole command was exact venv Python plus DOMAIN_ROLE_SCOPE_EXECUTION_RUNNER_V1_2_2026-07-19.py self-check; exit 1; exact terminal line: DOMAIN-ROLE-SCOPE-EXECUTION-RUNNER-V1-2-STOP: event[20260718T230003Z-OPS-DOMAIN-ROLE-SCOPE-handoff-cccccccccccc].kind: expected one of [artifact, referee, transition], got handoff. Pre-fix runner was 208823 bytes; its SHA was not captured and is not reconstructed. Handoff enum was directly admitted afterward and is statically context-safe because downstream consumers renarrow kinds, but current bytes were never rerun.",
+      "S2: current contract falsely claims AUTHOR_REPAIR_CANDIDATE_FROZEN_STATIC_GREEN_NOT_REVIEWED_NOT_EXECUTABLE while top-level version and runner/carrier schema identities remain 1.1.",
+      "F1: frozen v1.0 manifest receipt-introduction commit, parent, and exact changed-path transaction are not bound.",
+      "F2: generation and terminal-review top-level commit plus review/transition session and reason bindings are incomplete.",
+      "F3: the promised canonical PASS-preflight-only cohort is rejected by the classifier.",
+      "F4: recovery unconditionally requires attempt root A and cannot close an A/journal-absent running scar.",
+      "F5: adjudication is omitted from official-output frontier checks and verify snapshots.",
+      "F6: invalid-output blocked path is prose-only, retains impossible void language, and has no exact mechanical carrier.",
+      "F7: no coherent exact exit-code/token table exists; generic exceptions collapse to 1 while recovery and FAIL differ.",
+      "F8: explicit cooperative-local residual and outer-Python contamination rejection are missing. Security-shaped hostile operations remain quarantined."
+    ]
+  },
+  "schema_version": 1
+}
