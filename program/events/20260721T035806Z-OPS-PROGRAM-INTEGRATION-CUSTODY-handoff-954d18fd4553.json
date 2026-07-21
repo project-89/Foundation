@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T03:58:06.534681Z",
+  "branch": "codex/program-custody-v135-amendment-referee",
+  "commit": "71a38ba16bc782eaa5c33e1e316bdae1de85325e",
+  "content_sha256": "954d18fd45534fc6118490c4a56b31a38746fdc507a8e71dc7cd183f57b16d39",
+  "id": "20260721T035806Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-954d18fd4553",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After exact PASS referee event and referee handoff/view closeout, one distinct replacement codex-program-custody-builder may perform only the frozen-to-building transition before inherited M0/M1. No merge begins before clean strict-valid L-prime."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260721T034743Z-fresh-program-custody-prereg-referee-9ac75374",
+    "status": "complete",
+    "summary": "V135-RH-01: fresh V1.3.5 completion-amendment referee PASS complete. Report commit 65e130f9d63cbad21d4954100069da114a1b37b3; event/packet commit 71a38ba16bc782eaa5c33e1e316bdae1de85325e. Packet remains frozen; official V1.3.4 receipt remains frozen; V1.3.5 non-gating receipt remains present. No transition, merge, build, CI, execution, or science.",
+    "validation": [
+      "Report 7525 bytes/SHA-256 5cd65aadb3bb735f3f1589e2b98dd5cb16aaefbd704d1a9065df8b8b7fe9e418; referee event 20260721T035621Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-2b78a41a0edd, file SHA-256 27debf0ea2b738e5b23f06704ba3d168d53eb5af2350700983ef9d710f9cf92a; V135-RR-01 argv NUL-SHA-256 04dadbfbc6dac7850980ca97ccb89907028fbd6e8e0549528fff299bc4695267; post-event commit strict PASS 26/10/267/18/187."
+    ]
+  },
+  "schema_version": 1
+}
