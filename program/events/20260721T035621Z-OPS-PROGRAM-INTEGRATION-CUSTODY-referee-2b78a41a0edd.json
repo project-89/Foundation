@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T03:56:21.133942Z",
+  "branch": "codex/program-custody-v135-amendment-referee",
+  "commit": "65e130f9d63cbad21d4954100069da114a1b37b3",
+  "content_sha256": "2b78a41a0edd3049094ec35f17303aff9dff93f43a62218ab16d07cfac738b8c",
+  "id": "20260721T035621Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-2b78a41a0edd",
+  "kind": "referee",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260721T033522Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-eae6eb992721"
+    ],
+    "independence": "Fresh session, task, branch, and shared-object worktree; role-separated from the amendment author and FATAL-capable. Static Git/object, packet, receipt, fossil, session, command-witness, frozen-authority, tail-grammar, and inherited-boundary audit only; no transition, merge, build, CI, execution, or science.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILDER_COMPLETION_AMENDMENT_REFEREE_V1_3_5_2026-07-21.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "65e130f9d63cbad21d4954100069da114a1b37b3",
+    "role": "referee",
+    "session": "20260721T034743Z-fresh-program-custody-prereg-referee-9ac75374",
+    "sha256": "5cd65aadb3bb735f3f1589e2b98dd5cb16aaefbd704d1a9065df8b8b7fe9e418",
+    "summary": "V135-RR-01: fresh V1.3.5 completion-amendment PASS; official V1.3.4 freeze conserved, non-gating receipt exact, fossils excluded, and command-specific quiescent durable completion witnesses fail closed; no transition, merge, build, CI, execution, science, theorem, claim, or rung authority.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
