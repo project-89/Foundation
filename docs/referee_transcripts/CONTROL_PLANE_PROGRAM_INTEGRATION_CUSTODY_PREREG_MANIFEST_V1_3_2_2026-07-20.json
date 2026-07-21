@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "document_id": "CONTROL-PLANE-PROGRAM-INTEGRATION-CUSTODY-PREREG-MANIFEST-V1.3.2",
+  "version": "1.3.2",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "status": "candidate-unfrozen",
+  "evidence_class": "operations-governance-only",
+  "purpose": "Preserve the exact v1.3 M0/M1 custody vehicle while closing both v1.3.1 FATALs: version-specific path surfaces are explicit, and derived-view validation occurs only after event-introduction commits are rendered into a distinct closeout commit.",
+  "scientific_and_integration_delta": "NONE",
+  "base_contract": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
+    "introduction_commit": "7f8ae244d808ad259da2b44aa8f3929d413e6017",
+    "introduction_tree": "eda0a8bc3a54837dc3344cc6de495c4d875f89c3",
+    "git_blob": "c0bbfe3ef1797fbef57dfcfd305f399e7408a7fc",
+    "bytes": 42093,
+    "sha256": "b4d79437418eee32fd5c600d75fa37d81706aafad5452160059cf6ed14bba76d",
+    "incorporation_rule": "The exact v1.3 bytes remain normative for R-prime, its 123-path cohort and 121 non-view bindings, M0, M1, WIP, host security, negative ancestry, tested-object chronology, and all science exclusions, except where v1.3.2 explicitly replaces future_l_prime_binding, version-specific build/referee paths and labels, or event/view transaction sequencing.",
+    "unchanged_load_bearing_bindings": {
+      "r_prime_commit": "220b5b868e95578e715e5fe458c8f36e82835af2",
+      "r_prime_tree": "02096394d285b88155b99e24546511bd8d94e6e0",
+      "imported_cohort_count": 123,
+      "imported_cohort_path_list_sha256": "74fd6a3825f35db915cd25aaef14023f3b268e616e4ee5c76730a2e57ddde752",
+      "nonview_binding_count": 121,
+      "nonview_binding_table_bytes": 23666,
+      "nonview_binding_table_sha256": "b75f1f7a1bfd4d4a920b5caedea8e9fca1f3fad0ca9cfacc91b6db4e99853be6",
+      "derived_view_path_list_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f",
+      "m0": "One ordinary two-parent raw-ancestry merge with ordered parents [dynamic exact L-prime, R-prime], exactly both generated views absent, all 121 bindings preserved, and strict validation only after ordinary M0 commit.",
+      "m1": "One sole-parent renderer-only child of exact M0 adding exactly generated/program_graph.json and generated/program_status.md, followed by strict and render-check PASS.",
+      "wip": "Exact v1.3 five-active/two-operations matrix under unchanged policy; OPS-DOMAIN-ROLE-SCOPE remains retired.",
+      "security": "Every v1.3 host-security prohibition and fail-closed STOP remains unchanged; no hook weakening, direct refs, synthetic objects, concealment, retry-around, crash probe, hostile operation, or bypass is permitted.",
+      "authority": "No merge, integration, test, CI, execution, science, runtime application, semantic hostile surface, WIRE, N2, claim, theorem, physics, or Living Mind rung authority is added by preregistration."
+    }
+  },
+  "v1_3_1_negative_ancestry": {
+    "disposition": "FATAL-AS-WRITTEN-NO-AUTHORITY",
+    "manifest": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_1_2026-07-20.json",
+      "commit": "fe491383159e287a58720b819f0a85f3209e6b20",
+      "tree": "58a11e4366be756786b20d7271e7ec042902f346",
+      "bytes": 15006,
+      "sha256": "f8e65c603494f563b99bb99c0565a8f2a6481fa4ee1d3b9cc887e5aebe4a789a",
+      "authority": "none"
+    },
+    "receipt_registration": {
+      "commit": "60b94082f59df2bffdcd25e54c1981e7d464ab11",
+      "tree": "df67f3028ef2d7f8a92a2820b577e0ccf875e3bc",
+      "candidate_diff_sha256": "4958151545f94ea7ee5233003e15833b1d28a0dcb1c62fce5b073d6c8955bda8",
+      "event": {
+        "path": "program/events/20260720T235322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-23900edcb4c5.json",
+        "event_id": "20260720T235322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-23900edcb4c5",
+        "content_sha256": "23900edcb4c5989584b12e9cb2a8604f534fa13aac4f98771b21d76810323b2f",
+        "bytes": 931,
+        "file_sha256": "25cb006b1862ee2588e0fc83ed253321b4da9fac326f9caac026d1461b06ff2e"
+      },
+      "strict": "PASS: 26 claims, 10 packets, 248 events, 18 organs, 187 Lean nodes",
+      "render_check": "RED: generated/program_status.md and generated/program_graph.json were necessarily stale after the receipt-event introduction commit",
+      "authority": "none beyond immutable negative governance ancestry"
+    },
+    "blocked_handoff_fossil": {
+      "path": "program/events/20260720T235658Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-21def98bdf8f.json",
+      "event_id": "20260720T235658Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-21def98bdf8f",
+      "content_sha256": "21def98bdf8f6bb3dc9d00a0251dbd527d5f0863a6c833641433ee6be2565e0c",
+      "bytes": 1500,
+      "file_sha256": "3a918cc10f0b19db52157022ab89f6ac81294c98e74e61ea5b3473b35253713a",
+      "committed": false,
+      "authority": "none",
+      "replay": false,
+      "admissible_transition": false
+    },
+    "fatal_findings": [
+      "V1.3.1 inherited v1.3 future_l_prime_binding unchanged, so the finite left-tail surface named only V1_3 prereg manifest/report paths while the packet required V1_3_1 paths.",
+      "V1.3.1 inherited the exact V1_3 build-manifest path while the packet required V1_3_1 build and built-referee paths; prose elsewhere could not silently substitute exact paths.",
+      "V1.3.1 required render-check immediately after an event-introduction commit even though that committed event necessarily made both generated views stale."
+    ],
+    "conservation_rule": "Preserve the committed v1.3.1 manifest and receipt ancestry and the uncommitted blocked-handoff fossil identity. Never edit, delete, retry, replay, adopt, or treat any v1.3.1 object as freeze or build authority. A future exact v1.3.2 PASS may policy-rotate older active freeze candidates; no hand status edit is permitted."
+  },
+  "future_l_prime_binding_override": {
+    "replacement_rule": "This object replaces v1.3 future_l_prime_binding in full. The builder must use v1.3.2 generation labels and this exact finite surface; no implicit version substitution is permitted.",
+    "bootstrap_commit": "aac9373358149a04b55830fd3f8827f0640592fe",
+    "bootstrap_tree": "982c4ff5b197441dbf6729216831bf99d12cc5eb",
+    "definition": "L-prime is the exact clean sole-parent introduction commit of the assigned builder v1.3.2 frozen-to-building transition. It is dynamic and must not be guessed before the v1.3.2 prereg lifecycle closes.",
+    "required_generation": "V1_3_2",
+    "required_lineage": [
+      "exact v1.3.2 manifest introduction and sole new freeze_candidate receipt introduction",
+      "exact v1.3.2 author handoff plus deterministic two-view closeout",
+      "exact fresh v1.3.2 prereg report commit and official PASS event",
+      "exact v1.3.2 proposed-to-frozen transition with review binding and policy artifact rotation",
+      "exact v1.3.2 referee handoff plus deterministic two-view closeout",
+      "exact assigned builder v1.3.2 frozen-to-building transition whose ordinary introduction commit is L-prime"
+    ],
+    "finite_allowed_surface": [
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2026-07-20.md",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_1_2026-07-20.json",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_1_2026-07-20.md",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2_2026-07-20.json",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2_2026-07-20.md",
+      "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json",
+      "generated/program_graph.json",
+      "generated/program_status.md",
+      "immutable parsed program/events paths whose packet is OPS-PROGRAM-INTEGRATION-CUSTODY and whose exact actor, session, role, kind, commit, event ID, content SHA-256, file bytes, and file SHA-256 are bound in the v1.3.2 build manifest"
+    ],
+    "topology_protocol": "Use the exact v1.3 first-parent/all-exclusive/per-commit NUL-safe cumulative-path protocol from bootstrap through L-prime. First-parent and all-exclusive sets must be identical; every commit must have one expected parent; every changed path must be in the finite surface; modify-restore, side ancestry, copied events, stale generation, and extra paths are STOP.",
+    "required_builder_state": {
+      "actor": "codex-program-custody-builder",
+      "role": "builder",
+      "packet_stage": "building",
+      "latest_history": "exact V1_3_2 frozen-to-building event",
+      "unique_v1_3_2_builder_transition_count": 1,
+      "merge_base_with_r_prime": "089616b14314295e9b5bf41b46ea9bfd7d57e01f",
+      "endpoint_intersection_count": 2,
+      "endpoint_intersection_paths": [
+        "generated/program_graph.json",
+        "generated/program_status.md"
+      ],
+      "endpoint_intersection_path_list_sha256": "20b79d0b9e235af3574486009df604db98073c6a3aa4c6694c6af9b07156088f"
+    },
+    "stop_rule": "Any V1_3 or V1_3_1 latest generation, omitted V1_3_2 path, extra cumulative path, side ancestry, stale event, wrong actor/session/role, non-clean L-prime, or intersection drift is STOP before M0."
+  },
+  "v1_3_2_build_surface_override": {
+    "replacement_rule": "Every build, review, token, manifest, report, and generation label inherited from v1.3 is replaced by V1_3_2 for this lifecycle.",
+    "build_manifest": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_2_2026-07-20.json",
+    "built_referee_report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_2_2026-07-20.md",
+    "prereg_manifest": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2_2026-07-20.json",
+    "prereg_referee_report": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_2_2026-07-20.md",
+    "tested_candidate": "Exact clean V1_3_2 M1 commit/tree under the unchanged v1.3 M0/M1 and one-full-CI contract.",
+    "built_receipt": "Exactly one present built_candidate receipt for the committed V1_3_2 build manifest, later reviewed only by the exact V1_3_2 built referee.",
+    "outcome_tokens": {
+      "prereg_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-2-PREREG-PASS",
+      "prereg_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-2-PREREG-STOP",
+      "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-2-BUILD-PASS",
+      "build_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-2-BUILD-STOP",
+      "retired": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-2-RETIRED-NO-EXECUTION"
+    },
+    "stop_rule": "Any V1_3 or V1_3_1 build path, report path, latest-generation label, receipt cohort, or outcome token in the V1_3_2 builder/built-referee lifecycle is STOP."
+  },
+  "event_and_view_transaction_protocol": {
+    "common_precommand_gate": [
+      "The exact candidate/report HEAD and tree are committed; worktree and index are clean.",
+      "foundationctl check --strict passes at that committed HEAD.",
+      "foundationctl render --check passes at that committed HEAD.",
+      "Session, actor, role, packet stage, receipt cohort, reviewed commit, and write scope match exactly."
+    ],
+    "author_receipt_transaction": {
+      "commands": [
+        "Invoke record-artifact exactly once for the expected V1_3_2 freeze_candidate using the exact author session, packet, kind, path, and OPS-CONTROL-INTEGRITY claim.",
+        "Use apply_patch only to register that exact receipt in the packet.",
+        "Verify the exact two-path dirty allowlist, event/content hashes, manifest bytes/hash, packet entry, JSON parse, and diff-check without standalone program validation.",
+        "Make one ordinary commit introducing exactly the artifact event and packet."
+      ],
+      "uncommitted_window_prohibitions": "No standalone strict, render, render-check, second receipt, edit of the manifest/event identity, hand status change, retry, stash, reset, amend, bypass, or third path while the receipt event and packet are uncommitted.",
+      "immediate_postcommit": "Run foundationctl check --strict exactly after the ordinary two-path introduction commit. It must PASS. Do not run render-check here: both generated views are expected and required to be stale because a new committed event exists.",
+      "closeout": "Invoke one complete author handoff, then invoke the canonical renderer exactly once. Verify the dirty set is exactly the handoff event plus generated/program_graph.json and generated/program_status.md; make one ordinary three-path closeout commit. Then strict and render-check must both PASS, status must be clean, and the author session must be absent."
+    },
+    "future_referee_transition_transaction": {
+      "precondition": "A fresh FATAL-capable referee has committed only the exact V1_3_2 report and passes the common precommand gate while reviewing only the sole new V1_3_2 receipt.",
+      "prospective_validator": "The supported transition command built-in validate_program call with packet_overrides, event_overrides, and live_transition_ids is the sole required validator of the not-yet-committed transition transaction.",
+      "commands": [
+        "Invoke record-referee exactly once for the exact V1_3_2 report/receipt and accepted PASS verdict.",
+        "Without an intervening commit, invoke the supported proposed-to-frozen transition exactly once; its built-in prospective validator must PASS.",
+        "Verify the exact three-path dirty allowlist, review/transition chronology and identities, policy artifact rotation, JSON parse, and diff-check without standalone program validation.",
+        "Make one ordinary commit introducing exactly the referee event, transition event, and packet."
+      ],
+      "uncommitted_window_prohibitions": "No standalone strict, render, render-check, second review, second transition, edit, retry, stash, reset, amend, bypass, or fourth path while the three-path transaction is uncommitted.",
+      "immediate_postcommit": "Run foundationctl check --strict at the ordinary three-path introduction commit. It must PASS. Both views are then expected stale; do not require or invoke render-check before closeout.",
+      "closeout": "Invoke one complete referee handoff, render exactly the two canonical views once, and commit exactly the handoff event plus both views. Final strict and render-check must PASS; status must be clean and the referee session absent.",
+      "artifact_rotation": "On exact V1_3_2 PASS only, promote the sole V1_3_2 present receipt to frozen and policy-supersede every causally older active freeze candidate, including V1_2 frozen, V1_3 present, and V1_3_1 present. Never hand-edit status."
+    },
+    "fail_closed_rule": "Any unexpected path, identity, status, strict result, render result, hook refusal, normal-commit refusal, scope denial, host-security denial, prospective-validator rejection, renderer retry, or final cleanliness/session failure is STOP. Preserve exact state, issue a new reviewed version, and never bypass, hide, rewrite, or retry around the failure."
+  },
+  "author_lifecycle": {
+    "required_sequence": [
+      "Commit this V1_3_2 manifest alone and require strict plus render-check PASS.",
+      "Register exactly one V1_3_2 freeze_candidate under the author receipt transaction and require immediate postcommit strict PASS.",
+      "Complete one handoff, render only the two derived views, commit exactly handoff plus views, and require final strict plus render-check PASS, clean status, and no active author session.",
+      "Stop for a new role-separated FATAL-capable V1_3_2 prereg referee."
+    ],
+    "forbidden": "No transition, referee event/report, merge, M0/M1 construction, test, Lake, full CI, execution, integration, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, or rung action is authorized for the author."
+  },
+  "next_action": "Commit this V1_3_2 amendment alone, register exactly one new freeze candidate under the two-path receipt protocol, complete the author handoff plus two-view closeout, pass final strict/render checks, close the session, and stop for a fresh FATAL-capable preregistration referee."
+}
