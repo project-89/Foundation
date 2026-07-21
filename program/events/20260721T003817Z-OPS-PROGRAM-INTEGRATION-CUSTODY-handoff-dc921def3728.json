@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-program-custody-prereg-referee",
+  "at": "2026-07-21T00:38:17.678819Z",
+  "branch": "codex/program-custody-v132-referee",
+  "commit": "91074ddb3b7d91d3b800366d49ca0042868b0285",
+  "content_sha256": "dc921def37287645e4b7079bd9a3ff156692191cc38cdceb4a0baef3d92877b6",
+  "id": "20260721T003817Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-dc921def3728",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A new codex-program-custody-author session must author and receipt v1.3.3 only: bind this FATAL; keep packet next_action, views, and handoffs causally truthful; freeze old static blobs/absences through L-prime; restrict mutable static paths to V1_3_3; and close the exact event grammar. Then stop for a fresh FATAL-capable referee. No merge/build/CI/science."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260721T001945Z-fresh-program-custody-prereg-referee-807920b2",
+    "status": "complete",
+    "summary": "Fresh v1.3.2 prereg FATAL is durable. Report commit b1945203ce46850fc518315e41f7ebd663cbe4d8/tree e12b8d33954453fd993c5404404d1e9e68110bd3 binds report 15182 bytes/SHA-256 3bd9ffbb61820e1f0260e6e82c79973fe29a6ed7b97a41000af32f81cb74913a. Official FATAL event 20260721T003524Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-d2d142568367 binds only v1.3.2 receipt af4b0e786eef; transition 20260721T003616Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-d93487bb076c blocks proposed to referee_blocked without artifact rotation and replaces stale next_action with exact v1.3.3 repair work. Three-path transaction commit 91074dd preserves ordinary ancestry; immediate strict PASS 26 claims/10 packets/253 events/18 organs/187 Lean nodes. No merge, build, test, CI, execution, integration, science, runtime, semantic hostile surface, WIRE, N2, claim, theorem, or rung action occurred.",
+    "validation": [
+      "./foundationctl check --strict: PASS after three-path introduction commit (26 claims, 10 packets, 253 events, 18 organs, 187 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}
