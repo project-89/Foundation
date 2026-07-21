@@ -1,0 +1,74 @@
+{
+  "mode": "smoke",
+  "reachability": {
+    "LM-HELLO-CONFIRMED": {
+      "got": "LM-HELLO-CONFIRMED",
+      "ok": true
+    },
+    "PARTIAL-RESERVOIR-SUFFICIENT": {
+      "got": "PARTIAL-RESERVOIR-SUFFICIENT",
+      "ok": true
+    },
+    "FAIL-PAIRING-INDEPENDENT": {
+      "got": "FAIL-PAIRING-INDEPENDENT",
+      "ok": true
+    },
+    "FAIL-NO-COMPETENCE": {
+      "got": "FAIL-NO-COMPETENCE",
+      "ok": true
+    },
+    "VOID-INFEASIBLE": {
+      "got": "VOID-INFEASIBLE",
+      "ok": true
+    }
+  },
+  "reach_ok": true,
+  "mouth_gradcheck": {
+    "fd_residual": 1.5977277226936204e-11,
+    "cos_sim": 1.0,
+    "null_grad_max": 0.0,
+    "detect_ok": true,
+    "null_ok": true,
+    "pass": true
+  },
+  "k_gradcheck": {
+    "cos_k": 0.9163028853977815,
+    "pass": true,
+    "n_probe": 24
+  },
+  "arm_means_smoke": {
+    "full": {
+      "mean": 0.275,
+      "std": 0.0,
+      "ci_lo": 0.275,
+      "ci_hi": 0.275,
+      "n": 1,
+      "vals": [
+        0.275
+      ]
+    },
+    "frozen_k": {
+      "mean": 0.275,
+      "std": 0.0,
+      "ci_lo": 0.275,
+      "ci_hi": 0.275,
+      "n": 1,
+      "vals": [
+        0.275
+      ]
+    },
+    "shuffle": {
+      "mean": 0.275,
+      "std": 0.0,
+      "ci_lo": 0.275,
+      "ci_hi": 0.275,
+      "n": 1,
+      "vals": [
+        0.275
+      ]
+    }
+  },
+  "chance": 0.3333333333333333,
+  "teacher_acc": 0.824999988079071,
+  "elapsed_s": 2.5573248863220215
+}

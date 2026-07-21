@@ -1,0 +1,166 @@
+{
+  "mode": "smoke",
+  "ring_branch": {
+    "occupied_branches": [
+      -1,
+      0,
+      1
+    ],
+    "integer_ok": true,
+    "in_range_ok": true,
+    "n_branches": 3,
+    "pass": true
+  },
+  "mouth_gradcheck": {
+    "cos_sim": 1.0,
+    "fd_residual": 1.433397974967554e-11,
+    "null_grad_max": 1.0927878942388561e-18,
+    "pass": true
+  },
+  "k_gradcheck_smoke": {
+    "cos_vals": [
+      0.8194490013542124,
+      0.7810735222211383
+    ],
+    "cos_mean": 0.8002612617876754,
+    "pass": true
+  },
+  "reachability_ok": true,
+  "reachability": {
+    "VOID-INFEASIBLE|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "VOID-INFEASIBLE",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "V3-COLLAPSE|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "V3-COLLAPSE",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "V3-NO-COMPETENCE|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "V3-NO-COMPETENCE",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "V3-PAIRING-INDEPENDENT|ELIG-PENDING": {
+      "got": {
+        "static_token": "V3-PAIRING-INDEPENDENT",
+        "elig_token": "ELIG-PENDING"
+      },
+      "ok": true
+    },
+    "V3-PAIRING-INDEPENDENT|ELIG-CONFIRMED": {
+      "got": {
+        "static_token": "V3-PAIRING-INDEPENDENT",
+        "elig_token": "ELIG-CONFIRMED"
+      },
+      "ok": true
+    },
+    "V3-PAIRING-INDEPENDENT|ELIG-NEUTRAL": {
+      "got": {
+        "static_token": "V3-PAIRING-INDEPENDENT",
+        "elig_token": "ELIG-NEUTRAL"
+      },
+      "ok": true
+    },
+    "V3-RESERVOIR-SUFFICIENT|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "V3-RESERVOIR-SUFFICIENT",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    },
+    "V3-CONFIRMED|ELIG-NOT-TRIGGERED": {
+      "got": {
+        "static_token": "V3-CONFIRMED",
+        "elig_token": "ELIG-NOT-TRIGGERED"
+      },
+      "ok": true
+    }
+  },
+  "arm_means_smoke": {
+    "full": {
+      "mean": 0.45,
+      "std": 0.0,
+      "n": 1,
+      "vals": [
+        0.45
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.6596056093898437,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.45,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.6596056093898437,
+          "pred_hist": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "frozen_k": {
+      "mean": 0.2,
+      "std": 0.0,
+      "n": 1,
+      "vals": [
+        0.2
+      ],
+      "pred_max_mean": 0.45,
+      "feat_std_mean": 0.6595820687170243,
+      "n_distinct_pred_mean": 3.0,
+      "collapsed": false,
+      "per_seed_diag": [
+        {
+          "acc": 0.2,
+          "pred_max": 0.45,
+          "n_distinct": 3,
+          "feat_std": 0.6595820687170243,
+          "pred_hist": [
+            0.36666666666666664,
+            0.45,
+            0.18333333333333332
+          ]
+        }
+      ]
+    },
+    "shuffle": {
+      "mean": 0.45,
+      "std": 0.0,
+      "n": 1,
+      "vals": [
+        0.45
+      ],
+      "pred_max_mean": 1.0,
+      "feat_std_mean": 0.6303332022862143,
+      "n_distinct_pred_mean": 1.0,
+      "collapsed": true,
+      "per_seed_diag": [
+        {
+          "acc": 0.45,
+          "pred_max": 1.0,
+          "n_distinct": 1,
+          "feat_std": 0.6303332022862143,
+          "pred_hist": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "teacher_acc": 0.5009999871253967,
+  "elapsed_s": 5.501016855239868
+}

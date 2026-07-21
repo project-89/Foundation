@@ -1,0 +1,31 @@
+{
+  "actor": "fable-n2-c9-continuation-author",
+  "at": "2026-07-17T17:58:54.949873Z",
+  "branch": "main",
+  "commit": "a1dcee18e2d1c5e536b55c0f726cafdb814606b6",
+  "content_sha256": "ebc0d37ea2568abee45d2fc343936d278e48ebff12f237f3268f4e43e39baf24",
+  "id": "20260717T175854Z-LM-N2-C9-CONTINUATION-handoff-ebc0d37ea256",
+  "kind": "handoff",
+  "packet": "LM-N2-C9-CONTINUATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "opus-4-8",
+    "next_actions": [
+      "Fresh-context referee reviews built evaluator at a1dcee1 against docs/N2_C9_CONTINUATION_PREREG_2026-07-17.md",
+      "Vehicle-family decision returns to Michael per memo step 5 (C4-or-C5 does not auto-activate)",
+      "A frozen VEHICLE-INFEASIBLE-MULTISTABILITY(v3) token needs the integrated v3 prereg with separately assigned fresh roles",
+      "If a future vehicle is pursued, upgrade the float certificate to interval-Newton/exact-LDL^T per the memo 8-point protocol"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260717T175649Z-fable-n2-c9-continuation-author-c6e3f45c",
+    "status": "complete",
+    "summary": "Opened LM-N2-C9-CONTINUATION and ran the disclosed full-N1 development continuation (memo step 4). The four analytic C9(w=2) winding branches persist with strictly positive free-Hessian lambda_min but merge to <=2 decoder-distinct basins in the full torus (never >=4); cut-edge ablation collapses to 1 basin. C9(w=2) doomed-looking. No frozen token; float-certificate ceiling disclosed.",
+    "validation": [
+      "foundationctl check: PASS (26 claims, 10 packets, 48 events)",
+      "continue_c9.py --run: 32/32 continuations converged grad<1e-7; results committed a1dcee1",
+      "continue_c9.py --smoke: PASS"
+    ]
+  },
+  "schema_version": 1
+}

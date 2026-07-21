@@ -1,0 +1,30 @@
+== LM-HELLO v3 PRE-CHECK A: DRIFT-TRACKING readout (dev, 3 seeds) ==
+-- TRACK-EPOCH --
+  [track=epoch] arm=full seed=0 acc=0.770 pred_max=0.41 drift=0.081
+  [track=epoch] arm=frozen_k seed=0 acc=0.657 pred_max=0.38 drift=0.000
+  [track=epoch] arm=shuffle seed=0 acc=0.377 pred_max=0.93 drift=0.042
+  [track=epoch] arm=randk seed=0 acc=0.557 pred_max=0.38 drift=0.032
+  [track=epoch] arm=full seed=1 acc=0.583 pred_max=0.57 drift=0.041
+  [track=epoch] arm=frozen_k seed=1 acc=0.583 pred_max=0.43 drift=0.000
+  [track=epoch] arm=shuffle seed=1 acc=0.637 pred_max=0.52 drift=0.037
+  [track=epoch] arm=randk seed=1 acc=0.603 pred_max=0.37 drift=0.031
+  [track=epoch] arm=full seed=2 acc=0.553 pred_max=0.33 drift=0.029
+  [track=epoch] arm=frozen_k seed=2 acc=0.697 pred_max=0.46 drift=0.000
+  [track=epoch] arm=shuffle seed=2 acc=0.723 pred_max=0.39 drift=0.026
+  [track=epoch] arm=randk seed=2 acc=0.747 pred_max=0.58 drift=0.034
+  TRACK-EPOCH: full=0.636 frozen_k=0.646 shuffle=0.579 randk=0.636  -> REFEREE-CONFIRMED / EXISTENCE-STILL-CLOSED
+-- TRACK-FINAL --
+  [track=final] arm=full seed=0 acc=0.787 pred_max=0.36 drift=0.081
+  [track=final] arm=frozen_k seed=0 acc=0.657 pred_max=0.38 drift=0.000
+  [track=final] arm=shuffle seed=0 acc=0.713 pred_max=0.42 drift=0.042
+  [track=final] arm=randk seed=0 acc=0.580 pred_max=0.38 drift=0.032
+  [track=final] arm=full seed=1 acc=0.577 pred_max=0.56 drift=0.041
+  [track=final] arm=frozen_k seed=1 acc=0.587 pred_max=0.43 drift=0.000
+  [track=final] arm=shuffle seed=1 acc=0.663 pred_max=0.47 drift=0.037
+  [track=final] arm=randk seed=1 acc=0.590 pred_max=0.46 drift=0.031
+  [track=final] arm=full seed=2 acc=0.570 pred_max=0.35 drift=0.029
+  [track=final] arm=frozen_k seed=2 acc=0.697 pred_max=0.46 drift=0.000
+  [track=final] arm=shuffle seed=2 acc=0.730 pred_max=0.39 drift=0.026
+  [track=final] arm=randk seed=2 acc=0.683 pred_max=0.44 drift=0.034
+  TRACK-FINAL: full=0.644 frozen_k=0.647 shuffle=0.702 randk=0.618  -> REFEREE-CONFIRMED / EXISTENCE-STILL-CLOSED
+  wrote /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v3_precheckA_results_dev.json (1871s)

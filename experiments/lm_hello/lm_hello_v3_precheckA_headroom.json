@@ -1,0 +1,51 @@
+{
+  "mode": "precheckA_headroom",
+  "tier": "DEVELOPMENT",
+  "oracle": 0.9933333333333333,
+  "sweep": {
+    "15": {
+      "mean": 0.6455555555555555,
+      "vals": [
+        0.6566666666666666,
+        0.5833333333333334,
+        0.6966666666666667
+      ]
+    },
+    "60": {
+      "mean": 0.6622222222222223,
+      "vals": [
+        0.67,
+        0.6066666666666667,
+        0.71
+      ]
+    },
+    "150": {
+      "mean": 0.6900000000000001,
+      "vals": [
+        0.72,
+        0.6366666666666667,
+        0.7133333333333334
+      ]
+    },
+    "450": {
+      "mean": 0.75,
+      "vals": [
+        0.8133333333333334,
+        0.7,
+        0.7366666666666667
+      ]
+    }
+  },
+  "baseline_inner15": 0.6455555555555555,
+  "best": {
+    "mean": 0.75,
+    "vals": [
+      0.8133333333333334,
+      0.7,
+      0.7366666666666667
+    ]
+  },
+  "token": "HEADROOM-PARTIAL",
+  "elapsed_s": 462.4079439640045,
+  "note": "zero-drift, arm=frozen_k only; v3.train_student UNMODIFIED (only cfg['mouth_inner'] varied) -- orthogonal to the drift-tracking rig above."
+}

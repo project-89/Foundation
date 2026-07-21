@@ -1,0 +1,168 @@
+{
+  "grid": {
+    "g0_latch1_k0.0": {
+      "gap": 0,
+      "latch": true,
+      "kappa_w": 0.0,
+      "teacher_acc": 1.0,
+      "majority": 0.38,
+      "pooled": 0.3433333333333333,
+      "bptt_ceiling": 0.4766666666666667,
+      "reservoir_flux": 1.0,
+      "feasible": false,
+      "reservoir_gap": -0.5233333333333333
+    },
+    "g0_latch0_k0.0": {
+      "gap": 0,
+      "latch": false,
+      "kappa_w": 0.0,
+      "teacher_acc": 1.0,
+      "majority": 0.38,
+      "pooled": 0.3433333333333333,
+      "bptt_ceiling": 0.35,
+      "reservoir_flux": 0.9066666666666666,
+      "feasible": false,
+      "reservoir_gap": -0.5566666666666666
+    },
+    "g1_latch1_k0.0": {
+      "gap": 1,
+      "latch": true,
+      "kappa_w": 0.0,
+      "teacher_acc": 0.9994999766349792,
+      "majority": 0.38,
+      "pooled": 0.36333333333333334,
+      "bptt_ceiling": 0.4866666666666667,
+      "reservoir_flux": 1.0,
+      "feasible": false,
+      "reservoir_gap": -0.5133333333333333
+    },
+    "g1_latch0_k0.0": {
+      "gap": 1,
+      "latch": false,
+      "kappa_w": 0.0,
+      "teacher_acc": 0.9994999766349792,
+      "majority": 0.38,
+      "pooled": 0.36333333333333334,
+      "bptt_ceiling": 0.6,
+      "reservoir_flux": 0.96,
+      "feasible": true,
+      "reservoir_gap": -0.36
+    },
+    "g2_latch1_k0.0": {
+      "gap": 2,
+      "latch": true,
+      "kappa_w": 0.0,
+      "teacher_acc": 1.0,
+      "majority": 0.38,
+      "pooled": 0.3433333333333333,
+      "bptt_ceiling": 0.44666666666666666,
+      "reservoir_flux": 1.0,
+      "feasible": false,
+      "reservoir_gap": -0.5533333333333333
+    },
+    "g2_latch0_k0.0": {
+      "gap": 2,
+      "latch": false,
+      "kappa_w": 0.0,
+      "teacher_acc": 1.0,
+      "majority": 0.38,
+      "pooled": 0.3433333333333333,
+      "bptt_ceiling": 0.41,
+      "reservoir_flux": 0.98,
+      "feasible": false,
+      "reservoir_gap": -0.5700000000000001
+    }
+  },
+  "latch_probe": {
+    "rows": {
+      "0.0": {
+        "applicable": true,
+        "flip_rate": 0.0,
+        "content_MI_bits": 0.0,
+        "persistence": 1.0,
+        "n_states_seen": 1,
+        "natural_ok": false,
+        "kappa_w": 0.0,
+        "score": 0.0
+      },
+      "0.6": {
+        "applicable": true,
+        "flip_rate": 0.0,
+        "content_MI_bits": 0.0,
+        "persistence": 1.0,
+        "n_states_seen": 1,
+        "natural_ok": false,
+        "kappa_w": 0.6,
+        "score": 0.0
+      },
+      "1.2": {
+        "applicable": true,
+        "flip_rate": 0.0,
+        "content_MI_bits": 0.0,
+        "persistence": 1.0,
+        "n_states_seen": 1,
+        "natural_ok": false,
+        "kappa_w": 1.2,
+        "score": 0.0
+      },
+      "2.0": {
+        "applicable": true,
+        "flip_rate": 0.0,
+        "content_MI_bits": 0.0,
+        "persistence": 1.0,
+        "n_states_seen": 1,
+        "natural_ok": false,
+        "kappa_w": 2.0,
+        "score": 0.0
+      }
+    },
+    "selected_kappa_w": 0.0,
+    "natural_ok": false
+  },
+  "selected_cell": "g1_latch0_k0.0",
+  "selected": {
+    "config": {
+      "C": 3,
+      "n_filler": 4,
+      "seq_len": 8,
+      "gap": 1,
+      "N_E": 10,
+      "N_R": 10,
+      "N_H": 12,
+      "latch": false,
+      "beta": 0.02,
+      "settle_iter": 10,
+      "lr_mouth": 0.01,
+      "lr_k": 0.15,
+      "epochs": 40,
+      "n_train": 240,
+      "n_heldout": 300,
+      "teacher_epochs": 50,
+      "teacher_dmodel": 32,
+      "teacher_ntrain": 3500,
+      "kappa_w": 0.0,
+      "n_pulse": 5,
+      "bptt_epochs": 80,
+      "bptt_n": 160,
+      "bptt_n_eval": 300,
+      "bptt_lr": 0.005
+    },
+    "mouth_gradcheck": {
+      "cos_sim": 0.9999999999999999,
+      "fd_residual": 1.196958482850563e-11,
+      "null_grad_max": 2.673441203918353e-19,
+      "pass": true
+    },
+    "k_gradcheck": {
+      "cos_vals": [
+        0.48084274062525817,
+        0.2893006378728147,
+        0.24333623485791517,
+        0.4233660611384128
+      ],
+      "cos_mean": 0.3592114186236002,
+      "pass": false
+    }
+  },
+  "elapsed_s": 236.03771018981934
+}

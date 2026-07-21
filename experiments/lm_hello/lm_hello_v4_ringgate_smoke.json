@@ -1,0 +1,51 @@
+{
+  "parity": {
+    "pairlocal": 1.1102230246251565e-16,
+    "laplacian": 8.881784197001252e-16
+  },
+  "mouth_gradcheck": {
+    "cos_sim": 1.0,
+    "fd_residual": 1.830133841782683e-11,
+    "null_grad_max": 3.179816887721761e-19,
+    "pass": true
+  },
+  "selftest": {
+    "acc_err": 8.881784197001252e-16,
+    "ladder_acc": 1.0,
+    "tw_err": 2.1146417950035357e-11,
+    "twist_acc": 1.0,
+    "wire_acc": 0.195,
+    "chance": 0.2
+  },
+  "phase1_smoke": {
+    "majority": 0.25,
+    "pooled": 0.21666666666666667,
+    "bptt": 0.31666666666666665,
+    "bptt_train_acc": 1.0,
+    "bptt_diag": {
+      "acc": 0.31666666666666665,
+      "train_acc": 1.0,
+      "pred_max": 0.31666666666666665,
+      "n_distinct_pred": 5
+    },
+    "bptt_seconds": 1.371135950088501,
+    "oracle_randN2": 0.3333333333333333,
+    "oracle_randN2_diag": {
+      "acc": 0.3333333333333333,
+      "pred_max": 0.3,
+      "n_distinct_pred": 5,
+      "feat_std": 1.0371407546786262
+    },
+    "oracle_wire": 0.18333333333333332,
+    "drive_fidelity": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oracle_wire_n1decode": 0.15,
+    "oracle_barycenter": 0.25,
+    "oracle_ladder": 1.0,
+    "oracle_twistsettle": 1.0
+  },
+  "elapsed_s": 2.2483577728271484
+}

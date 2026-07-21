@@ -1,0 +1,21 @@
+[    0s] building catalog (K_int=0.9) mem=0.04GB (band free sites=54, medium bulk=424)
+    catalog: 8 distinct strict-min basins kept (members=[21, 1, 1, 1, 1, 1, 1, 1], reproduced>=2: 1)
+      basin 0: lmin=0.0138 tuple=(0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1)
+      basin 1: lmin=0.0133 tuple=(0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 4, 4, 4, 3, 3, 2, 2, 2)
+      basin 2: lmin=0.0128 tuple=(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3)
+      basin 3: lmin=0.0125 tuple=(0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 4, 4, 3, 3, 2, 2, 2, 2)
+      basin 4: lmin=0.0123 tuple=(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1)
+      basin 5: lmin=0.0116 tuple=(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 2, 2)
+      basin 6: lmin=0.0112 tuple=(0, 0, 4, 4, 4, 4, 3, 3, 3, 0, 0, 0, 0, 1, 1, 1, 1, 1)
+      basin 7: lmin=0.0042 tuple=(4, 3, 3, 3, 2, 2, 2, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 2)
+    seed 0 done (242s)  content_full=1.000 content_band=0.125 static_full=0.125 attn_full=0.125 random_full=0.107 nopulse=0.000
+    seed 1 done (433s)  content_full=1.000 content_band=0.125 static_full=0.125 attn_full=0.125 random_full=0.080 nopulse=0.000
+    seed 2 done (618s)  content_full=1.000 content_band=0.125 static_full=0.125 attn_full=0.125 random_full=0.060 nopulse=0.000
+[  618s] building swap targets for non-disturbance ...
+    6 valid single-ring-swap targets
+
+wrote /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/n2_strict_minima/steer_integration_results_K0.9.json
+=== ARRIVAL === {'content_full': 1.0, 'content_band': 0.125, 'static_full': 0.125, 'attn_full': 0.125, 'random_full': 0.06, 'nopulse': 0.0}
+=== NON-DISTURBANCE preserved === {'content_full': 1.0, 'static_full': 1.0, 'content_band': 1.0}
+=== NON-DISTURBANCE arrived === {'content_full': 1.0, 'static_full': 1.0, 'content_band': 1.0}
+=== nopulse stay === 1.0

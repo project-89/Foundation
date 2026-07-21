@@ -1,0 +1,17 @@
+{
+  "actor": "fable-lm-hello-v2",
+  "at": "2026-07-19T06:44:37.790762Z",
+  "branch": "main",
+  "commit": "886f1d182c0e15929883cde561aa8cdfd3a49747",
+  "content_sha256": "40453e9df95172af0a3090c353e337bbefc21648136e4082d23fa829d7f8243d",
+  "id": "20260719T064437Z-LM-HELLO-V2-decision-40453e9df951",
+  "kind": "decision",
+  "packet": "LM-HELLO-V2",
+  "payload": {
+    "action": "packet-created",
+    "reason": "Open LM-HELLO-V2 (scout, pre-referee) per the v1 fresh-context referee redirect (docs/REFEREE_LM_HELLO_2026-07-18.md): repair the degenerate v1 vehicle (R1-R7), re-run the static (terminal-contrast) EP rung on the repaired balanced vehicle, hold eligibility-trace EP conditional. Author prereg + build rig + calibration + development readout; v1 files untouched. Opened at scout to respect the active-WIP cap (queue already at limit); a fresh separately-assigned referee advances scout->proposed->frozen. No frozen token self-supplied.",
+    "session": "20260718T224500Z-fable-lm-hello-v2",
+    "stage": "scout"
+  },
+  "schema_version": 1
+}
