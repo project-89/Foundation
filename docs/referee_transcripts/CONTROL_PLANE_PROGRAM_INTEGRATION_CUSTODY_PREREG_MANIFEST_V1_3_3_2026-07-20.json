@@ -75,7 +75,7 @@
     "commit": "439ccf5a1e22f1aa1bf6568ae90292c21314768f",
     "tree": "4a99b90aa6fe59b9682dd020b4c671d0fa800fb6",
     "packet_stage": "referee_blocked",
-    "rule": "Every static state below is evaluated at this exact clean bootstrap and must be reproduced exactly at builder L-prime unless the ordered grammar explicitly introduces a V1_3_3 prereg path once."
+    "rule": "Every static state below is evaluated at this exact clean bootstrap and must be reproduced exactly at builder L-prime unless the ordered grammar explicitly introduces the V1_3_3 manifest draft, its sole pre-receipt correction, or the V1_3_3 referee report."
   },
   "bootstrap_static_path_state": [
     {
@@ -146,12 +146,12 @@
     "prereg_manifest": {
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_3_2026-07-20.json",
       "bootstrap_state": "ABSENT",
-      "introduction": "Exactly once in ordered commit 1, then immutable byte-for-byte through L-prime. Its commit/tree/blob/bytes/SHA-256 must be bound before receipt and again in the build manifest."
+      "introduction": "The draft was introduced exactly once at 185e79feb23dc7a0e79893a63555c26dab282c99, tree 145f92dba67aa16de71470ec0f1826e87bab29aa, blob 3682895691f0b9ddd00b225c2f59077349cfbd6f, 24055 bytes, SHA-256 5bc029d438106a8e3b986c1dae262183eafce21b1f0c02f781a4e1bc061b0248. Ordered commit 1 is the sole correction after the pre-receipt challenger; its resulting commit/tree/blob/bytes/SHA-256 is the only receipt-bound candidate and remains immutable through L-prime. No artifact receipt exists for the draft."
     },
     "prereg_referee": {
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_3_2026-07-20.md",
       "bootstrap_state": "ABSENT",
-      "introduction": "Exactly once in ordered commit 4, then immutable byte-for-byte through L-prime. Its commit/tree/blob/bytes/SHA-256 must be bound by the referee event and build manifest."
+      "introduction": "Exactly once in ordered commit 5, then immutable byte-for-byte through L-prime. Its commit/tree/blob/bytes/SHA-256 must be bound by the referee event and build manifest."
     },
     "build_manifest": {
       "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_3_2026-07-20.json",
@@ -165,6 +165,16 @@
     },
     "immutable_historical_rule": "Every PRESENT-IMMUTABLE row must have the same blob/bytes/SHA at every grammar commit and L-prime. Every ABSENT-THROUGH-L-PRIME row must remain absent from tree, index, and worktree. Any old-path edit, delete, modify-restore, or absent-path introduction is STOP even if packet write_scope names the path."
   },
+  "session_identity_contract": {
+    "author_session_id": "20260721T005020Z-codex-program-custody-author-c6cbc326",
+    "author_rule": "The exact author session above, actor codex-program-custody-author and role author owns ordered commits 1 through 4. No replacement, reopened, aliased, or second author session may perform any part of that sequence.",
+    "referee_session_symbol": "REFEREE_SESSION_ID",
+    "referee_rule": "A single future newly created REFEREE_SESSION_ID, actor fresh-program-custody-prereg-referee and role referee owns ordered commits 5 through 7. The same exact session ID must appear in the report custody record, referee event, transition evidence, handoff event, and required build table. No session switch is allowed.",
+    "builder_session_symbol": "BUILDER_SESSION_ID",
+    "builder_rule": "A single future newly created BUILDER_SESSION_ID, actor codex-program-custody-builder and role builder owns ordered commit 8 and the later inherited M0/M1 build. It is distinct from AUTHOR_SESSION_ID and REFEREE_SESSION_ID.",
+    "disequality": "AUTHOR_SESSION_ID, REFEREE_SESSION_ID, and BUILDER_SESSION_ID are pairwise distinct; their actors and roles match their frozen assignments. Every future session begins only after the preceding exact handoff closeout commit is clean, strict-valid, render-current, and its predecessor session is absent.",
+    "same_task_epilogue": "At ordered commits 4 and 7, the exact role-owning task that invoked handoff retains only a nondelegable terminal epilogue after foundationctl closes its session: one canonical render, stage exactly its newly created own-session handoff event plus generated/program_graph.json and generated/program_status.md, one ordinary commit, then read-only strict, render-check, clean, and session-absent checks. Immediately before handoff the active session must lease both views and own its future event path by the supported session convention. No replacement task, actor, session, integrator, or delegate may perform or resume the epilogue. Any interruption, drift, extra path, failed render/commit/check, or task loss is STOP and requires a new version; the epilogue cannot be retried or resumed."
+  },
   "next_action_contract": {
     "f1_rule": "Packet next_action is machine authority. Every packet-changing transaction below must install its exact successor instruction atomically. Handoff next_action must address only successor work after that handoff event and both derived views have been introduced by its closeout commit; it must never order rendering, staging, committing, checking, or other work by its already-closed session.",
     "author_successor_referee": "After the exact V1_3_3 author handoff event and both canonical views are committed and final strict/render-check/clean/session-absent gates pass, a new FATAL-capable fresh-program-custody-prereg-referee must review only the exact V1_3_3 receipt at that clean closeout HEAD. No author retry, merge, build, CI, execution, or science is authorized.",
@@ -173,19 +183,20 @@
     "builder_m0_m1": "Construct only the exact v1.3-inherited V1_3_3 M0/M1 custody vehicle: recompute and bind L-prime and R-prime, make ordinary two-parent M0 with both views absent and all 121 bindings intact, strict-check committed M0, then render sole-parent M1 with exactly both views, strict/render-check M1, and stop on any drift or denial."
   },
   "ordered_l_prime_commit_grammar": {
-    "base": "439ccf5a1e22f1aa1bf6568ae90292c21314768f",
+    "base": "185e79feb23dc7a0e79893a63555c26dab282c99",
+    "base_rule": "This base is the immutable unreceipted manifest draft. Its sole parent is bootstrap handoff 439ccf5a1e22f1aa1bf6568ae90292c21314768f. The draft identity is recorded in v1_3_3_static_path_rules and never has authority independent of the corrected receipt-bound candidate.",
     "topology": "On the PASS branch, L-prime is exactly the eighth sole-parent descendant of base. Each commit has exactly one parent equal to base or the immediately preceding grammar commit. First-parent and all-exclusive lists must both equal the eight commits in this exact order. No side merge, extra commit, amend, rebase, cherry-pick, squash, copied event, modify-restore, or unlisted path is allowed.",
     "commits": [
       {
         "ordinal": 1,
-        "name": "AUTHOR-MANIFEST",
+        "name": "AUTHOR-MANIFEST-CORRECTION",
         "actor": "codex-program-custody-author",
         "role": "author",
         "path_count": 1,
         "paths": [
           "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_3_2026-07-20.json"
         ],
-        "rule": "Manifest-only one-time introduction."
+        "rule": "Manifest-only correction of the unreceipted base draft, closing the pre-receipt challenger punches. This exact corrected commit/tree/blob/bytes/SHA-256 is the sole candidate eligible for the ordinal-2 artifact receipt. No amend, reset, replacement path, or receipt for the base draft."
       },
       {
         "ordinal": 2,
@@ -225,7 +236,8 @@
           "generated/program_status.md"
         ],
         "handoff_next_action": "Byte-for-byte author_successor_referee, phrased as successor work after this closeout is committed.",
-        "rule": "After one complete handoff, a distinct live integrator or explicitly authorized closeout actor renders exactly both views and makes this one closeout commit; final strict/render-check/clean/session-absent gates pass. The closed author is never instructed to perform its own closeout."
+        "session_rule": "The handoff payload session is exactly AUTHOR_SESSION_ID. The same exact author task performs only the frozen nondelegable same_task_epilogue after its session closes.",
+        "rule": "Immediately before handoff, AUTHOR_SESSION_ID is active and leases both views. The supported handoff creates exactly its own event and closes that session. The same task then canonically renders, commits exactly event plus two views once, and performs only the final read-only gates. No distinct closeout actor, integrator, replacement session, or delegate is permitted."
       },
       {
         "ordinal": 5,
@@ -236,6 +248,7 @@
         "paths": [
           "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_3_2026-07-20.md"
         ],
+        "session_rule": "REFEREE_SESSION_ID is newly created after ordinal 4 and remains the same exact session through ordinal 7; it is distinct from AUTHOR_SESSION_ID and BUILDER_SESSION_ID.",
         "rule": "Report-only one-time introduction at a clean current-head candidate; verdict may be PASS or FATAL."
       },
       {
@@ -266,13 +279,15 @@
         ],
         "pass_handoff_next_action": "Byte-for-byte pass_successor_builder, phrased as successor work after this closeout is committed.",
         "fatal_handoff_next_action": "Byte-for-byte fatal_successor_author, phrased as successor work after this closeout is committed.",
-        "rule": "A distinct closeout actor renders exactly both views and makes this one closeout commit; final strict/render-check/clean/session-absent gates pass. The closed referee is never instructed to perform its own closeout."
+        "session_rule": "The handoff payload session is exactly REFEREE_SESSION_ID. The same exact referee task performs only the frozen nondelegable same_task_epilogue after its session closes.",
+        "rule": "Immediately before handoff, REFEREE_SESSION_ID is active and leases both views. The supported handoff creates exactly its own event and closes that session. The same task then canonically renders, commits exactly event plus two views once, and performs only the final read-only gates. No distinct closeout actor, integrator, replacement session, or delegate is permitted."
       },
       {
         "ordinal": 8,
         "name": "BUILDER-TRANSITION-L-PRIME",
         "actor": "codex-program-custody-builder",
         "role": "builder",
+        "session_rule": "The transition event session is exactly BUILDER_SESSION_ID, newly created after ordinal 7 and distinct from AUTHOR_SESSION_ID and REFEREE_SESSION_ID.",
         "pass_branch_only": true,
         "path_count": 2,
         "path_grammar": [
@@ -299,8 +314,8 @@
     "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_3_2026-07-20.json",
     "built_referee_path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_3_2026-07-20.md",
     "version_rule": "Every build, report, receipt, outcome token, latest-generation label, and packet instruction is exclusively V1_3_3. Any older version label used as current authority is STOP.",
-    "required_l_prime_table": "Bind an exact ordered eight-row table containing for every grammar commit: ordinal, commit, sole parent, tree, actor, role, semantic kind, exact changed-path count/list/digest, every path mode/blob/bytes/SHA before and after, every event ID/content/file identity, packet stage, packet next_action bytes/SHA, view blobs when changed, and strict/render results at required gates.",
-    "static_state_recheck": "Recompute every bootstrap_static_path_state row at every commit and L-prime; bind exact equality/absence results. Bind V1_3_3 manifest/report one-time introductions and immutability. Prove every pre-V1_3_3 build and built-referee path remains absent through L-prime.",
+    "required_l_prime_table": "Bind the immutable unreceipted draft base and an exact ordered eight-row table containing for every grammar commit: ordinal, commit, sole parent, tree, task identity, exact session ID, actor, role, semantic kind, exact changed-path count/list/digest, every path mode/blob/bytes/SHA before and after, every event ID/content/file identity including payload session equality, packet stage, packet next_action bytes/SHA, view blobs when changed, and strict/render results at required gates.",
+    "static_state_recheck": "Recompute every bootstrap_static_path_state row at every commit and L-prime; bind exact equality/absence results. Bind the V1_3_3 manifest draft, its sole correction, the corrected candidate's post-correction immutability, and the referee report's one-time introduction and immutability. Prove every pre-V1_3_3 build and built-referee path remains absent through L-prime.",
     "cumulative_recheck": "Bind first-parent/all-exclusive equality, per-commit parent/tree/path/blob/event table, cumulative changed-path union, exact event count/grammar, and no modify-restore. Any missing row, extra commit, old-path drift, formerly absent introduction, extra event, or endpoint-only proof is STOP.",
     "later_build": "Only after exact frozen review and builder L-prime may the unchanged v1.3 M0/M1 and one-full-CI build chronology proceed. The build manifest itself is created only after exact tested M1 and CI and then receives one V1_3_3 built_candidate receipt and fresh V1_3_3 built review."
   },
@@ -308,7 +323,7 @@
     "precommand": "At bootstrap before author receipt work, at the committed referee-report head before referee transaction, and at the post-referee closeout head before builder transition, exact committed HEAD must be clean and foundationctl check --strict plus foundationctl render --check must PASS. Ordinal 3 is the sole exception: it begins immediately from clean ordinal 2 after strict PASS while views are intentionally stale; no render or render-check is allowed until ordinal 4 closeout.",
     "uncommitted_window": "Use only supported command built-in prospective validation and read-only identity/diff checks while new events and packet are uncommitted. No standalone strict, render, render-check, second command, retry, amend, reset, stash, bypass, or extra path.",
     "post_transaction": "After each exact ordinary event-plus-packet commit, immediate strict must PASS. Views are expected stale; do not invoke render-check before handoff/view closeout.",
-    "closeout": "The role owner records exactly one complete handoff whose next_action names only successor work after closeout. A distinct explicitly authorized closeout actor renders exactly both derived views and commits exactly handoff plus views. Final strict and render-check pass, status is clean, and the role session is absent.",
+    "closeout": "The exact role-owning session records exactly one complete handoff whose next_action names only successor work after closeout. The same exact task then uses only the nondelegable terminal epilogue in session_identity_contract to render exactly both derived views, commit exactly its own handoff event plus both views once, and perform read-only final gates. No live replacement session, distinct actor, integrator, delegate, retry, or resumed epilogue exists. Final strict and render-check pass, status is clean, and the exact role session is absent.",
     "stop": "Any unexpected path, status, next_action, parent, blob, event, count, strict/render result, hook refusal, scope/host denial, prospective rejection, or session failure is STOP; preserve exact state and require a new reviewed version without bypass or retry-around."
   },
   "outcome_tokens": {
@@ -318,5 +333,5 @@
     "build_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-3-BUILD-STOP",
     "retired": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-3-RETIRED-NO-EXECUTION"
   },
-  "current_author_stop": "Commit only this manifest, run committed-head strict and render-check, then stop with the author session still active for a pre-receipt independent challenger. Do not record an artifact, edit the packet, hand off, close the session, transition, merge, render-write, test, Lake/full CI, execute, integrate, or touch science."
+  "current_author_stop": "Commit only this manifest correction, run committed-head strict and render-check, then stop with the exact author session still active for a pre-receipt independent challenger. Do not record an artifact, edit the packet, hand off, close the session, transition, merge, render-write, test, Lake/full CI, execute, integrate, or touch science."
 }
