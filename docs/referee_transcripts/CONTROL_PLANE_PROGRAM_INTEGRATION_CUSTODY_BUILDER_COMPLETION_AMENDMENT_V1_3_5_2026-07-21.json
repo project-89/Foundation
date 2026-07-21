@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "document_id": "CONTROL-PLANE-PROGRAM-INTEGRATION-CUSTODY-BUILDER-COMPLETION-AMENDMENT-V1-3-5",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "version": "1.3.5",
+  "status": "candidate_for_fresh_amendment_review",
+  "evidence_class": "operations",
+  "artifact_kind": "program-integration-custody-builder-completion-amendment",
+  "gate_role": null,
+  "purpose": "Add a non-gating, freshly reviewed completion-witness prefix before a replacement builder may consume the already frozen V1.3.4 authority. This amendment does not reopen or refreeze the packet and does not create or rotate a freeze candidate.",
+  "authority_boundary": {
+    "scientific_delta": "NONE",
+    "operations_delta": "Replace wrapper-exit dependence for future mutation commands with command-specific, quiescent, durable-state completion witnesses while conserving the official V1.3.4 freeze and its ordinals 1 through 7 byte-for-byte.",
+    "inheritance": "The complete normative bytes of V1.3, the corrected V1.3.3 grammar, and the official V1.3.4 manifest and PASS/freeze lineage are incorporated. R-prime, the 123-path cohort, 121 non-view bindings, M0, M1, WIP limits, ordinary-commit requirements, host-security stops, tested-object chronology, role separation, no-execution retirement, and every no-science exclusion remain unchanged except for the separately enumerated V1.3.5 amendment-to-L-prime tail below.",
+    "official_freeze": "The sole freeze authority remains V1.3.4 artifact receipt 20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006 at status frozen. It must not be reopened, refrozen, superseded, rotated, copied, or replaced by this amendment.",
+    "non_gating_receipt": "The V1.3.5 amendment receipt has kind program-integration-custody-builder-completion-amendment, has no gate_role, remains a non-gating operations artifact, and may never participate in artifact status rotation or claim scientific authority.",
+    "forbidden": "No merge, build, test, Lake/full CI, execution, integration, production runtime change, semantic hostile surface, WIRE, N2, experiment, claim promotion, theorem promotion, architecture rung credit, or Living Mind capability is authorized before exact amendment PASS, clean referee closeout, and the replacement builder transition. Host-security rejection is STOP, never bypass authority."
+  },
+  "corrected_scope_bootstrap": {
+    "incorrect_scope_base_commit": "560f908ed56de394945e5d91a5deb5a9b07ab190",
+    "correction_commit": "baf02d85ae61d030deef2b0108132773d6a4c637",
+    "correction_tree": "c76686b02d6e1cd3bd15f0eaea5e29dff9ac4fc8",
+    "base_commit": "471d5996a188afe303a8c672c8a9404bfd59c3e7",
+    "base_tree": "7938eac21130e7592af2338c90541cea60a4b969",
+    "handoff_event_id": "20260721T022902Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-4141516d30f1",
+    "handoff_content_sha256": "4141516d30f19f565c877413988b28170493815053ac138fb37341b1e4f69d50",
+    "handoff_file_sha256": "344429db3535af884fe576df1a3910e25808e2835faf7f4a551190969abcc258",
+    "handoff_bytes": 3313,
+    "handoff_blob": "bec87ab1d5e8a360d2c3327378d9530ab6875817",
+    "packet_blob": "69bd6f42821d94705a90175649b9baceef97c460",
+    "packet_bytes": 45649,
+    "packet_sha256": "6ca2d50241b21c9d5ba962fa0a646d6d9c2c58bc188a2d2462bb31c5e5cc5dbe",
+    "packet_next_action_sha256": "573cae565c22aa8f1f87b6f86d39f3fbbb3be2ba66e82ecbec690ff44316ede2",
+    "packet_stage": "frozen",
+    "active_sessions_at_base": [],
+    "rule": "This exact clean sole-parent corrected-scope lineage is the only V1.3.5 authoring base. The earlier second-freeze interpretation has no authority."
+  },
+  "official_v1_3_4_authority": {
+    "manifest": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_4_2026-07-21.json",
+      "introduction_commit": "c62afed3288c8ad5b2ab680ed716ef9f28d54f7f",
+      "blob": "61bf4a870d475579cc43b2e82049897f3eb26169",
+      "bytes": 18977,
+      "sha256": "d0659f64b9ae8050771d80474c2a0c8e1ea2201dbb84ec9d9139eff8d602cd58"
+    },
+    "receipt": {
+      "id": "20260721T013445Z-OPS-PROGRAM-INTEGRATION-CUSTODY-artifact-84e8b80d4006",
+      "content_sha256": "84e8b80d4006e3c8cae47173b8903fc9c95c417ab01be9cd07af8482f0a2b72a",
+      "file_sha256": "283352ce54b3651d671b9704d528a521a70c9cbebdc91d0b1d1b9e233f2dcada",
+      "bytes": 1007,
+      "status_at_base": "frozen"
+    },
+    "referee_report": {
+      "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_REFEREE_V1_3_4_2026-07-21.md",
+      "commit": "f56c3f593d427ae7b685e976e4d6f4d0ea1deed2",
+      "tree": "3eb3c6aeefc13dccbc8e220bd1ea2294d0326d79",
+      "blob": "f04180c4b66448f3fa360a98ce25f6275889ad17",
+      "bytes": 9773,
+      "sha256": "068333ad11c962776a87e97d8b5d43fac2f50ad958266db2163f5c01ba2df59c"
+    },
+    "referee_event": {
+      "id": "20260721T015835Z-OPS-PROGRAM-INTEGRATION-CUSTODY-referee-471c9c5acf5d",
+      "content_sha256": "471c9c5acf5d279e25efbc7db8f51526945168dfe20392647e86f53f55670939",
+      "file_sha256": "16bd04efb62432199938a1e7d28ccf9e2bf9fdd6bce0cc7815c90726bd742bb0",
+      "bytes": 1701,
+      "verdict": "PASS"
+    },
+    "freeze_transaction": {
+      "commit": "65634319affcef72f987f6f5a29c0218e59c3d4b",
+      "tree": "9755343ca5f48e5cca3322f13bbc02c36d2fe160",
+      "transition_event_id": "20260721T015924Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-a4d5ea0a2088",
+      "transition_content_sha256": "a4d5ea0a20885e319b76fd7141098da4c51d064df228772ef075f6c647bd795b",
+      "transition_file_sha256": "e7b527d3d3161ab1414fd3b13c45f21f59e80752c8636ffdbb5ad031f286b3f3",
+      "transition_bytes": 2936
+    },
+    "referee_closeout": {
+      "commit": "8ac3a2ff0f558ed1523bb8aa7c38005563157f5e",
+      "tree": "22ecf26c2d76061fab3eedac5d689f1408cd6f94",
+      "handoff_event_id": "20260721T020107Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-259ec44579e2",
+      "handoff_content_sha256": "259ec44579e269ae818729765657cfac81f4fcea03b27dcad2b167a7023078ac",
+      "handoff_file_sha256": "c6e1721bb45de3dbb4ed4ec06948a4def505ae37925306149146067e06c72d68",
+      "handoff_bytes": 1704
+    },
+    "ordinal_conservation": "V1.3.4 ordinals 1 through 7 are a closed immutable prefix. V1.3.5 does not renumber, repeat, repair in place, reinterpret, or append a second freeze transaction to that prefix."
+  },
+  "negative_ancestry": {
+    "stopped_v1_3_4_builder": {
+      "worktree_head": "8ac3a2ff0f558ed1523bb8aa7c38005563157f5e",
+      "worktree_tree": "22ecf26c2d76061fab3eedac5d689f1408cd6f94",
+      "transition_fossil": {
+        "path": "program/events/20260721T020910Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-51a15900f2c0.json",
+        "bytes": 792,
+        "file_sha256": "74abd8d619cc318a43b7ecc3ccbaf725741a7c9301409948ba95b69c9b5ccfc8",
+        "content_sha256": "51a15900f2c0ffac19327912e77533d90eb233ab06f61d89e863e14b2060fbc7",
+        "session": "20260721T020818Z-codex-program-custody-builder-84380240"
+      },
+      "blocked_handoff_fossil": {
+        "path": "program/events/20260721T021322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-f63e59321cc8.json",
+        "bytes": 1981,
+        "file_sha256": "4c4cd95a26250df1338f3bb88cef50c0f1cdede7cf685066c4b26ac0fb0102fd",
+        "content_sha256": "f63e59321cc8caccd6e0c1503021bd41013f3e9d8aec340036bb06e7e30f9291"
+      }
+    },
+    "incorrect_v1_3_5_scope": {
+      "base_commit": "560f908ed56de394945e5d91a5deb5a9b07ab190",
+      "paused_handoff_fossil": {
+        "path": "program/events/20260721T022510Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-aa6b19043c3d.json",
+        "bytes": 1348,
+        "file_sha256": "b0793d6f1cc436ee0f5e45ba258f539a1ea6ce69b1b03b89170ec6b1201f08cc",
+        "content_sha256": "aa6b19043c3dc736456e7e0cdd450425b0d43694a4431ef1ff050fd5f2923a5a"
+      }
+    },
+    "conservation_rule": "Every named fossil remains byte-for-byte only in its stopped worktree and is absent from the corrected lineage. A fossil and any associated dirty packet may not be copied, staged, committed, registered, replayed, selected, deleted by this task, quarantined into the live event loader, or used as review, transition, build, merge, or scientific authority. Their identities are negative evidence only."
+  },
+  "foundationctl_identity": {
+    "path": "foundationctl",
+    "blob": "a98a61ef772d1e1920027618db55a21d2086c5ae",
+    "bytes": 248269,
+    "sha256": "f603b0f9de762a0812a8de0773569eaa191b66e8824dbaaadbf5536ba113aef1",
+    "rule": "Every future mutation dispatch binds this exact identity or a separately versioned and freshly reviewed amendment. Any control-plane drift before L-prime is STOP/new version."
+  },
+  "single_use_quiescent_completion_protocol": {
+    "scope": "Every mutation-producing foundationctl command in the V1.3.5 amendment author, amendment referee, replacement builder, later builder, built-referee, blocker, and retirement lifecycle, including record-artifact, record-referee, transition, handoff, and render.",
+    "pre_dispatch": [
+      "Bind exact pre-HEAD/tree, index and worktree status, expected pre-dirty set, canonical cwd, exact argv byte vector and SHA-256, exact foundationctl path/blob/bytes/SHA-256, actor, role, active session ID, and a unique dispatch ID plus semantic-mutation key.",
+      "Prove the active session owns every possible output path, no earlier dispatch with the same semantic key is active, no matching output exists, and the expected post-path allowlist is complete.",
+      "Record the bound pre-state in the enclosing commit table or handoff/build manifest before any later authority consumes the result."
+    ],
+    "consumption": "Authority is consumed when the process is launched. Zero output, a delayed tool response, timeout, lost wrapper/process handle, UI or host restart, missing exit/trailer, or an apparent absent output never restores authority and never permits redispatch.",
+    "original_handle": "If the original process handle remains available, poll only that exact handle without stdin or mutation. Do not kill, restart, reconstruct, or launch a diagnostic duplicate.",
+    "quiescent_recovery": "If wrapper exit is missing or indeterminate, a separately identified read-only verifier may accept semantic completion only after proving no OS process matches the exact canonical cwd, executable/interpreter and foundationctl identity, argv digest, active session, dispatch ID, or semantic key, and after proving the complete unique deterministic durable post-state for that command with no extra path.",
+    "independent_verifier": "The verifier performs no mutation and binds its process census, Git status, file bytes and hashes, parsed JSON identities, session registry, and command-specific canonical derivation. The verifier must be distinct from the mutating dispatch and its observations must be preserved in the next authorized manifest/handoff.",
+    "stop": "A live matching process, absent or partial post-state, more than one matching event/output, any unexpected path, race, parser ambiguity, mismatch, unverifiable process census, or inability to distinguish pre-existing from introduced bytes is STOP/new version. No best-effort inference.",
+    "forbidden": "No retry, redispatch, second terminal, reconstructed command, kill/restart, deletion, event selection, concealment, reset, stash, amend, hook bypass, manual session JSON edit, or post-hoc equivalence claim."
+  },
+  "command_specific_durable_witnesses": {
+    "record_artifact": {
+      "expected_post_state": "Exactly one new artifact event and no other command-produced path. It must bind packet OPS-PROGRAM-INTEGRATION-CUSTODY, exact actor/branch/pre-HEAD/session/role, kind program-integration-custody-builder-completion-amendment, exact amendment path, claim null, payload commit/blob/bytes/SHA-256, valid event ID and content_sha256, and no second matching event in any loaded event path.",
+      "packet_registration": "The command does not edit the packet. Only after the event is quiescent and independently verified may the author add exactly one non-gating expected_artifact record plus next_action in the same ordinary commit as the event. Stage remains frozen and all artifact statuses remain unchanged.",
+      "failure": "Missing, duplicate, mismatched, or extra output is STOP. Never invoke record-artifact again for this amendment."
+    },
+    "record_referee": {
+      "expected_post_state": "Exactly one new referee event and no other command-produced path. It binds only the V1.3.5 non-gating amendment receipt, exact amendment-referee report path/blob/bytes/SHA-256, reviewed report commit, actor fresh-program-custody-prereg-referee, exact active referee session, and PASS or FATAL with a valid event ID/content hash. No second matching review exists.",
+      "packet_registration": "After independent verification, the same ordinary commit may pair the event with only a packet next_action edit. Stage remains frozen, no transition event is created, and no artifact status rotates. PASS points to the replacement builder; FATAL points to a new versioned author repair.",
+      "failure": "A report punch, FATAL, missing or extra receipt binding, stale reviewed commit, duplicate event, or extra path forbids builder authority."
+    },
+    "transition": {
+      "expected_post_state": "Exactly one transition event plus the packet mutation, and no other path. For V1.3.5 the only authorized transition is the final replacement-builder frozen-to-building transition with exact actor/session/role, from/to states, reason, next_action, history entry, packet stage, and unchanged artifact identities/statuses.",
+      "prospective_validation": "The supported transition command's built-in prospective validation is part of the deterministic dispatch. After the ordinary two-path commit, an independent read-only verifier checks exact event/packet correspondence and committed-head strict validity.",
+      "failure": "Any earlier transition, proposed/refrozen/referee_blocked detour, artifact rotation, duplicate transition, or extra path is STOP/new version."
+    },
+    "handoff": {
+      "expected_post_state": "Exactly one complete own-session handoff event and no other command-produced path. It binds the exact session, status complete, summary, validation, next_action, pre-dispatch dirty_paths, and causes that exact session to disappear from the active census.",
+      "same_task_epilogue": "After quiescent independent verification, the same task—not a replacement actor—performs the one render dispatch and ordinary handoff-plus-views commit. If the task cannot finish that epilogue, STOP/new version.",
+      "failure": "An active residual session, second handoff, wrong dirty set, unexpected event, or ambiguous close is STOP."
+    },
+    "render": {
+      "pre_state": "Before dispatch the dirty set is exactly the verified handoff event; HEAD and index otherwise match the last committed transaction and both generated views are the committed pre-handoff bytes.",
+      "expected_post_state": "Exactly generated/program_graph.json and generated/program_status.md change in addition to the handoff event. Both are byte-equal to an independent canonical render from the same raw claims, packets, events, architecture, Lean registry, policy, schema, and foundationctl identity; no other path changes.",
+      "verification": "After quiescence, independent read-only verification binds the three-path status and canonical bytes. The ordinary three-path commit is followed by strict, render --check, clean-status, and session-absent checks.",
+      "failure": "One stale view, noncanonical bytes, an extra path, live matching process, or ambiguous completion is STOP/new version."
+    }
+  },
+  "session_identity_contract": {
+    "author_session_id": "20260721T023534Z-codex-program-custody-author-d1cc2e6f",
+    "author": "This exact session, actor codex-program-custody-author, provider openai, model gpt-5, role author, base 471d5996a188afe303a8c672c8a9404bfd59c3e7 owns tail commits 1 through 3. No replacement or second author session.",
+    "amendment_referee_session_symbol": "AMENDMENT_REFEREE_SESSION_ID",
+    "amendment_referee": "One future newly created session assigned to actor fresh-program-custody-prereg-referee, role referee, write-leased only to the V1.3.5 amendment-referee report, packet, and both views. It owns tail commits 4 through 6. Its concrete generated ID is frozen in the report and commit table before record-referee dispatch.",
+    "replacement_builder_session_symbol": "REPLACEMENT_BUILDER_SESSION_ID",
+    "replacement_builder": "One future newly created session assigned to actor codex-program-custody-builder, role builder, beginning only after exact PASS referee closeout. It owns tail commit 7 and inherited M0/M1 work. Its concrete generated ID is frozen before transition dispatch.",
+    "disequality": "The exact author, amendment-referee, replacement-builder, stopped V1.3.4 builder 20260721T020818Z-codex-program-custody-builder-84380240, corrected-scope author, challenger, later built-referee, and integrator session IDs are pairwise distinct. Each successor begins only after the preceding closeout is committed, clean, render-current, strict-valid, and session-absent.",
+    "actors": {
+      "author": "codex-program-custody-author",
+      "amendment_referee": "fresh-program-custody-prereg-referee",
+      "replacement_builder": "codex-program-custody-builder",
+      "later_built_referee": "fresh-program-custody-built-referee",
+      "later_integrator": "codex-program-custody-integrator"
+    }
+  },
+  "next_action_contract": {
+    "author_successor_referee": "After exact amendment receipt registration and author handoff/view closeout, a genuinely fresh FATAL-capable amendment referee reviews only the exact V1.3.5 amendment receipt against the official frozen V1.3.4 authority and every named fossil. No merge, builder, CI, execution, or science.",
+    "pass_successor_builder": "After exact PASS referee event and referee handoff/view closeout, one distinct replacement codex-program-custody-builder may perform only the frozen-to-building transition before inherited M0/M1. No merge begins before clean strict-valid L-prime.",
+    "fatal_successor_author": "A FATAL or punched review leaves the packet frozen and ends after referee closeout. A distinct author may issue only a new versioned amendment; no retry, builder, transition, merge, build, CI, execution, or science.",
+    "builder_m0_m1": "Construct only the exact V1.3-inherited V1.3.5 custody vehicle: recompute and bind L-prime and R-prime, preserve the exact 123-path cohort and 121 non-view bindings, create ordinary true two-parent M0 with both views absent, run committed-M0 strict, then create sole-parent renderer-only M1 with exactly both views and strict/render-check. Preserve WIP limits and host-security STOPs."
+  },
+  "ordered_amendment_to_l_prime_tail": {
+    "base": "471d5996a188afe303a8c672c8a9404bfd59c3e7",
+    "topology": "PASS L-prime is exactly the seventh sole-parent descendant of the corrected base. First-parent and all-exclusive lists equal these seven commits in order. The earlier official V1.3.4 ordinals 1 through 7 remain an immutable prefix outside this separately numbered tail. No side merge, extra commit, amend, rebase, cherry-pick, squash, copied fossil/event, modify-restore, or unlisted path.",
+    "commits": [
+      {
+        "tail_ordinal": 1,
+        "name": "AUTHOR-AMENDMENT",
+        "session": "20260721T023534Z-codex-program-custody-author-d1cc2e6f",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "paths": [
+          "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILDER_COMPLETION_AMENDMENT_V1_3_5_2026-07-21.json"
+        ],
+        "rule": "One amendment-manifest-only introduction from exact corrected base."
+      },
+      {
+        "tail_ordinal": 2,
+        "name": "AUTHOR-NON-GATING-RECEIPT-NEXT-ACTION",
+        "session": "20260721T023534Z-codex-program-custody-author-d1cc2e6f",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 2,
+        "paths": [
+          "exactly one new V1.3.5 amendment artifact event",
+          "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+        ],
+        "rule": "Dispatch record-artifact once under the quiescent protocol; register exactly one non-gating kind program-integration-custody-builder-completion-amendment with no gate_role; atomically replace only packet next_action with author_successor_referee; stage stays frozen; no artifact rotation; one ordinary two-path commit; committed-head strict PASS; views expected stale."
+      },
+      {
+        "tail_ordinal": 3,
+        "name": "AUTHOR-HANDOFF-VIEWS",
+        "session": "20260721T023534Z-codex-program-custody-author-d1cc2e6f",
+        "actor": "codex-program-custody-author",
+        "role": "author",
+        "path_count": 3,
+        "paths": [
+          "exactly one complete own-session handoff event",
+          "generated/program_graph.json",
+          "generated/program_status.md"
+        ],
+        "rule": "Use command-specific handoff witness and exact same-task render epilogue; next_action equals author_successor_referee; final strict/render/clean/session-absent gates PASS; stage remains frozen."
+      },
+      {
+        "tail_ordinal": 4,
+        "name": "AMENDMENT-REFEREE-REPORT",
+        "session": "AMENDMENT_REFEREE_SESSION_ID",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "paths": [
+          "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILDER_COMPLETION_AMENDMENT_REFEREE_V1_3_5_2026-07-21.md"
+        ],
+        "rule": "One report-only commit at the exact clean current-head amendment candidate; independently challenge every command witness, frozen-authority conservation, fossil exclusion, and inherited M0/M1 boundary; verdict PASS or FATAL."
+      },
+      {
+        "tail_ordinal": 5,
+        "name": "AMENDMENT-REFEREE-EVENT-NEXT-ACTION",
+        "session": "AMENDMENT_REFEREE_SESSION_ID",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "path_count": 2,
+        "paths": [
+          "exactly one referee event binding only the V1.3.5 non-gating amendment receipt",
+          "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+        ],
+        "pass": "Packet remains frozen; next_action becomes pass_successor_builder; V1.3.4 receipt remains frozen; V1.3.5 amendment receipt remains non-gating without status rotation; no transition event.",
+        "fatal": "Packet remains frozen; next_action becomes fatal_successor_author; no artifact rotation and no transition event.",
+        "rule": "Dispatch record-referee once under the quiescent protocol, independently verify its sole event, then pair only that event and packet next_action in one ordinary two-path commit; committed-head strict PASS; views expected stale."
+      },
+      {
+        "tail_ordinal": 6,
+        "name": "AMENDMENT-REFEREE-HANDOFF-VIEWS",
+        "session": "AMENDMENT_REFEREE_SESSION_ID",
+        "actor": "fresh-program-custody-prereg-referee",
+        "role": "referee",
+        "path_count": 3,
+        "paths": [
+          "exactly one complete own-session handoff event",
+          "generated/program_graph.json",
+          "generated/program_status.md"
+        ],
+        "rule": "Use command-specific handoff witness and exact same-task render epilogue; next_action matches PASS or FATAL; final strict/render/clean/session-absent gates PASS; stage remains frozen."
+      },
+      {
+        "tail_ordinal": 7,
+        "name": "REPLACEMENT-BUILDER-TRANSITION-L-PRIME",
+        "session": "REPLACEMENT_BUILDER_SESSION_ID",
+        "actor": "codex-program-custody-builder",
+        "role": "builder",
+        "pass_branch_only": true,
+        "path_count": 2,
+        "paths": [
+          "exactly one frozen-to-building transition event",
+          "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+        ],
+        "rule": "After exact PASS closeout only, dispatch the supported frozen-to-building transition once with next_action builder_m0_m1. The event and packet are one ordinary commit; V1.3.4 receipt remains frozen; V1.3.5 amendment receipt does not rotate; committed-head strict PASS; this commit is L-prime."
+      }
+    ],
+    "fatal_branch": "FATAL ends after tail ordinal 6 with the packet still frozen and omits ordinal 7.",
+    "event_count": "PASS introduces exactly five packet events: amendment artifact, author handoff, amendment referee, referee handoff, replacement-builder transition. FATAL introduces exactly four and omits the builder transition. Any extra event or dispatch is STOP.",
+    "mutable_surface": "Only the V1.3.5 amendment/report, packet, both views, and exact tail events may change before L-prime."
+  },
+  "static_path_contract": {
+    "inherited_table": "All exact PRESENT-IMMUTABLE and ABSENT-THROUGH-L-PRIME rows incorporated by official V1.3.4 remain binding at the corrected base and every tail commit. Parent-to-child and cumulative path/blob deltas are computed; endpoint equality cannot excuse intermediate mutation.",
+    "v1_3_4_authority_paths": "The V1.3.4 manifest, receipt event, referee report/event, transition event, and closeout event remain exact PRESENT-IMMUTABLE. The packet may change only as enumerated and never changes V1.3.4 receipt identity or frozen status before or at L-prime.",
+    "v1_3_5_amendment": "Absent at base; introduced exactly at tail ordinal 1, then immutable through L-prime. Its exact commit/tree/blob/bytes/SHA-256 is bound before receipt and later by the build manifest.",
+    "v1_3_5_amendment_referee": "Absent through tail ordinal 3; introduced exactly at ordinal 4, then immutable through L-prime.",
+    "v1_3_5_build_paths": [
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_5_2026-07-21.json",
+      "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_5_2026-07-21.md"
+    ],
+    "build_path_rule": "Both V1.3.5 build paths remain absent from tree, index, and worktree through L-prime. They may be introduced only after reviewed amendment PASS, replacement-builder L-prime, exact inherited M0/M1, and one exact-object full CI."
+  },
+  "transaction_protocol": {
+    "precommand": "At tail-1 committed head before receipt, tail-4 committed report head before review event, tail-6 clean closeout before builder, and every handoff/render dispatch, HEAD/status/session/process state meets the exact command witness and strict plus render-check gates applicable to that committed state.",
+    "uncommitted": "Only the supported command's prospective validation and read-only identity/status/process inspection. No standalone write-producing check, second mutation command, retry, reset, stash, amend, bypass, or extra path.",
+    "post_transaction": "After each ordinary event-plus-packet commit, strict PASS; views may be stale only until the immediately matching same-task handoff/render closeout.",
+    "ordinary_commits": "Every enumerated commit is an ordinary commit with its exact sole parent and exact path allowlist. No hook bypass, ref manipulation, history rewrite, or direct session-store edit.",
+    "stop": "Any unexpected path, second dispatch/event, completion ambiguity, status, parent, blob, event, count, validator, hook, scope, lease, or session failure is STOP. Preserve exact bytes and require a new reviewed version."
+  },
+  "inherited_m0_m1_and_wip_boundary": {
+    "r_prime": "Use the exact reviewed V1.3 definition of R-prime and recompute it from the clean replacement-builder L-prime. No narrative substitute or stale pin.",
+    "cohort": "Preserve exactly the inherited 123-path cohort and all 121 non-view bindings across the raw ancestry merge. Generated views are never hand-merged.",
+    "m0": "M0 is the exact ordinary true two-parent raw-ancestry merge prescribed by V1.3, with both generated views absent, exact parent order and inventory, no cherry-pick/rebase/squash/reimplementation, and committed-M0 strict validation.",
+    "m1": "M1 is the sole-parent renderer-only child of M0, changing exactly generated/program_graph.json and generated/program_status.md to canonical bytes, followed by strict and render --check.",
+    "wip": "All inherited WIP capacity, domain-scope retirement, tested-object, integration custody, and release conditions remain binding. V1.3.5 grants no new WIP slot and cannot start M0 until its inherited predicates are satisfied.",
+    "security": "No direct ref writes, hook neutralization, alternate/replacement-object manipulation, crash/kill schedule, chmod/unlink/inode replacement, ref packing/GC probe, authority deletion, or other quarantined semantic hostile operation is authorized. Host rejection is a governance stop and amendment trigger."
+  },
+  "build_manifest_requirements": {
+    "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILD_MANIFEST_V1_3_5_2026-07-21.json",
+    "built_referee_path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_BUILT_REFEREE_V1_3_5_2026-07-21.md",
+    "required": "Bind the corrected base, this amendment and review, all seven ordered tail commits/sessions/paths/blobs/events/next_actions, every dispatch label/process outcome/quiescent witness, exact L-prime/R-prime, inherited 121 non-view bindings and 123-path cohort, exact M0/M1, one full-CI tested object and immutable receipt, WIP matrix, all negative fossils, official V1.3.4 conservation, and every no-authority/no-science exclusion.",
+    "later": "Created only after amendment PASS, replacement-builder L-prime, exact M0/M1, and the single exact-object full CI. Then exactly one V1.3.5 built_candidate receipt and a genuinely fresh built referee may be considered; none is authorized here."
+  },
+  "outcome_tokens": {
+    "amendment_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-5-AMENDMENT-PASS",
+    "amendment_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-5-AMENDMENT-STOP",
+    "build_pass": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-5-BUILD-PASS",
+    "build_stop": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-5-BUILD-STOP",
+    "retired": "OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-5-RETIRED-NO-EXECUTION"
+  },
+  "current_author_stop": "Commit only this amendment manifest, run committed-head foundationctl check --strict and render --check sequentially, then stop with exact author session 20260721T023534Z-codex-program-custody-author-d1cc2e6f active for an independent pre-receipt challenger. Do not dispatch record-artifact, edit packet, handoff, transition, merge, render-write, test, Lake/full CI, execute, integrate, or touch science."
+}
