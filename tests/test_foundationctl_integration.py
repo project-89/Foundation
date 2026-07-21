@@ -10,6 +10,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# These adversarial integration tests were authored and accepted against this
+# exact program-ledger state.  The executable, policy, and schemas under test
+# are overlaid from ROOT below, but research packets/events remain pinned so a
+# later scientific lifecycle transition cannot silently rewrite the fixture's
+# starting stages.
+CONTROL_PLANE_FIXTURE_BASE = "d3b85b901f3b078758bb408a0bf816104477eb32"
+
 
 def run(cwd: Path, *args: str, expect: int | None = None) -> subprocess.CompletedProcess[str]:
     proc = subprocess.run(args, cwd=cwd, text=True, capture_output=True, check=False)
@@ -24,23 +31,26 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
     def clone_fixture(self, parent: Path, name: str) -> Path:
         repo = parent / name
         run(parent, "git", "clone", "--shared", str(ROOT), str(repo), expect=0)
-        shutil.copytree(
-            ROOT,
+        run(
             repo,
-            dirs_exist_ok=True,
-            ignore=shutil.ignore_patterns(".git", ".lake", "__pycache__", "*.pyc"),
+            "git",
+            "checkout",
+            "-B",
+            f"codex/{name}",
+            CONTROL_PLANE_FIXTURE_BASE,
+            expect=0,
         )
-        for cloned in sorted(repo.rglob("*"), reverse=True):
-            relative = cloned.relative_to(repo)
-            if ".git" in relative.parts or ".lake" in relative.parts:
-                continue
-            if cloned.is_file() and not (ROOT / relative).exists():
-                cloned.unlink()
+        shutil.copy2(ROOT / "foundationctl", repo / "foundationctl")
+        shutil.copy2(ROOT / "program/policy.json", repo / "program/policy.json")
+        shutil.copytree(
+            ROOT / "program/schema",
+            repo / "program/schema",
+            dirs_exist_ok=True,
+        )
         run(repo, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
         run(repo, "git", "config", "user.name", "Foundation Test", expect=0)
         run(repo, "git", "add", "-A", expect=0)
         run(repo, "git", "commit", "--allow-empty", "-m", "second-round fixture", expect=0)
-        run(repo, "git", "branch", "-M", f"codex/{name}", expect=0)
         run(repo, "./foundationctl", "check", "--strict", expect=0)
         return repo
 

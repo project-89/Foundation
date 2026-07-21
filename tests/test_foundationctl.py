@@ -429,15 +429,20 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(errors, [])
         packet = copy.deepcopy(context["packets"]["LM-SEMANTIC-EAR-MOUTH"])
         receipt_id = "20260713T163001Z-LM-SEMANTIC-EAR-MOUTH-artifact-60fb2eae0f57"
-        next(
+        artifact = next(
             item for item in packet["artifacts"]
             if item.get("receipt_event_id") == receipt_id
-        )["status"] = "frozen"
+        )
+        immutable_status = artifact["status"]
+        artifact["status"] = "present" if immutable_status != "present" else "frozen"
         errors, _, _ = CTL.validate_program(
             strict=True, packet_overrides={packet["id"]: packet}
         )
         self.assertTrue(
-            any("differs from immutable transition tail 'present'" in error for error in errors),
+            any(
+                f"differs from immutable transition tail '{immutable_status}'" in error
+                for error in errors
+            ),
             errors,
         )
 
