@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-builder",
+  "at": "2026-07-21T17:39:06.794885Z",
+  "branch": "codex/program-custody-v135-builder",
+  "commit": "98e8f53eada49a1b25ac9479f6adeec3dc2f9710",
+  "content_sha256": "86a53a2f8ce899b91f0c165dca029748b8435d97c8ff87ad663419ad8d247c20",
+  "id": "20260721T173906Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-86a53a2f8ce8",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Release the exact clean descendant for the ancestry-preserving Fable junction at frozen anchor 17b55406b8a6742e57375ed2cc8622c4ac5af978; preserve Fable results as development-tier negative evidence, then open separately reviewed Lean author work."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260721T040635Z-codex-program-custody-builder-44869465",
+    "status": "complete",
+    "summary": "True two-parent custody merge and canonical M1 completed; stale live-ledger test coupling repaired by pinning the accepted control-plane fixture while overlaying current executable, policy, and schemas. Fresh independent read-only referee PASS with no findings.",
+    "validation": [
+      "M0 9dd5d8a true merge; M1 74e204b two generated views only; repair 98e8f53 two test files only; all 50 control-plane tests PASS in complete isolated shards; prior exact CI Lean 8551 PASS, GenViews 189 PASS, strict/views PASS; post-repair strict PASS 29 claims/12 packets/348 events/18 organs/189 Lean nodes; views current."
+    ]
+  },
+  "schema_version": 1
+}
