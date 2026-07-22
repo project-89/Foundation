@@ -67,3 +67,4 @@ import Foundation.Rung2_Matter_3D.BravaisBound
 import Foundation.Rung2_Matter_3D.CodimTwo
 import Foundation.Rung2_Matter_3D.Simplex
 import Foundation.Rung2_Matter_3D.CoherenceSelection
+import Foundation.Rung2_Matter_3D.CoherenceResourceSelection
