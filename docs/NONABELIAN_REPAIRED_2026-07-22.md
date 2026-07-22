@@ -59,10 +59,11 @@ this note falsely claimed `specialUnitaryGroup` "occurs through `frobTangentProj
 `frobTangentProj` is a plain homogeneous Frobenius projection and mentions no group). It is a
 valid ambient matrix equality on the genuine representation. The genuine membership + tangent
 certification is supplied by the NETWORK-COMPOSITION node
-(`su2_membership_tangent_certified`, `networkLoheRHS_tangent_certified`, `su2TangentAt` — the
-type certifies `toMatrixℂ z ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ` and the transported vector
+(`su2_membership_tangent_certified`, `networkLoheVelocity_su2_certified` /
+`network_su2N_certified`, `su2TangentAt` — the type certifies, under unit hypotheses,
+`toMatrixℂ z ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ` and the transported velocity
 ∈ the skew-Hermitian-translate tangent space; see
-`docs/NETWORK_COMPOSITION_2026-07-22.md` step 6). Defect closed THERE, not here.
+`docs/NETWORK_COMPOSITION_2026-07-22.md` step 6 + §DOMAIN). Defect closed THERE, not here.
 
 ### DEFECT-2 — Lohe RHS was circular (defined as `−tangentProj`, then "proved" equal to it)
 **Fix commit:** `e764279` (`lean/repair-su2-lohe-2026-07-22`)
