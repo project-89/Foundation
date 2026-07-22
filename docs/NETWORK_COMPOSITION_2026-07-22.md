@@ -23,8 +23,8 @@ The `-2026-07-22` node defined `networkLoheRHS := −(q_i·su2Proj(star q_i·Dri
 proved `t = 2•networkLoheRHS` for the constrained gradient `t`. But the proved gradient is
 `t = −2P(Drive)`, so the DESCENT direction is `q̇_i = −t = +2P(Drive)` — i.e. the object *named*
 `networkLoheRHS` (an ODE right-hand side) equalled the *scaled gradient* and pointed UPHILL. GT's
-two-site check (q₁=1, q₂=i) exhibits it. **Repair:** drop the leading minus and rename to the actual
-velocity,
+two-site check (q₁=1, q₂=i) exhibits it. **Repair:** drop the leading minus and name the positive
+projected-drive field,
 
   `networkLoheVelocity K r q i := q i * su2Proj (star (q i) * quatDrive K r q i)`   ( = `+P(Drive)` ),
 
@@ -32,9 +32,11 @@ with the physical headline stated as `−t = 2 • networkLoheVelocity` (`networ
 and the gradient headline correspondingly `t = −2 • networkLoheVelocity` (`network_composition`).
 `loheRHS = −networkLoheVelocity` (`loheRHS_quatDrive_eq_neg_velocity`, rfl). Nothing internal
 changed — the *identities* were always correct; only the physical label/sign is fixed so that the
-thing called *velocity* is the direction the descent actually moves.
+named field points in the direction descent moves. The actual ordered-double-sum flow carries the
+derived factor two shown in the headline.
 
-*Two-site downhill check (verifying the fix).* Sites `{1,2}`, `q₁=1`, `q₂=i`, `K₁₂=K₂₁=1`, `r≡1`
+*Two-site downhill check (verifying the fix).* Sites `{1,2}`, `q₁=1`, `q₂=i`, `K₁₁=K₂₂=0`,
+`K₁₂=K₂₁=1`, `r≡1`
 (reciprocal: `star 1 = 1`). Then `quatDrive₁ = i`, `networkLoheVelocity₁ = su2Proj(i) = i`, so
 `q̇₁ = 2i` rotates `q₁=1` TOWARD `q₂=i`, RAISING the alignment `⟪q₁,q₂⟫` from 0 and LOWERING
 `quatEnergy = −2⟪q₁,q₂⟫` — genuinely downhill. The old `networkLoheRHS₁ = −i` moved `q₁` toward `−i`,
@@ -171,9 +173,9 @@ gradient is not `−2·Drive`); `hz` feeds both the sphere-gradient uniqueness a
   `toMatrixℂ z ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ` **and**
   `toMatrixℂ (tangentProj z g) ∈ su2TangentAt (toMatrixℂ z)` (upgrading `toMatrixℂ_tangentProj`,
   whose type mentioned neither — GT's finding).
-- `networkLoheVelocity_tangent_certified` — the network velocity itself is a certified SU(2) tangent
-  vector at the transported state (honestly UNCONDITIONAL: tangency alone does not witness
-  special-unitarity — that is the corollary's job).
+- `networkLoheVelocity_tangent_certified` — the network field has the algebraic `U·𝔰𝔲(2)` carrier
+  form. This is unconditional and therefore is not, alone, a genuine SU(2)-tangent certificate;
+  group membership is supplied by the conjunctions below.
 - **`networkLoheVelocity_su2_certified (hq : ‖q_i‖ = 1)`** — BOTH memberships:
   `toMatrixℂ q_i ∈ specialUnitaryGroup (Fin 2) ℂ` AND velocity `∈ su2TangentAt (toMatrixℂ q_i)`; not
   satisfiable at `q_i = 0` (§DOMAIN).
@@ -212,7 +214,7 @@ drive is the proven sitewise sum.
 
 ## 3. Axiom table
 
-All 20 declarations of the node: `[propext, Classical.choice, Quot.sound]` (verified with
+All 21 declarations of the node: `[propext, Classical.choice, Quot.sound]` (verified with
 `#print axioms`, no `sorryAx`): `quat_re_mul_comm`, `real_inner_quaternion_mul_left`,
 `motherEnergy_update_expansion`, `motherEnergy_toMatrixℂ`, `motherDrive_toMatrixℂ`,
 `quatEnergy_update_expansion`, `hasGradientAt_quatEnergy_update`, `loheRHS_quatDrive_eq_neg_velocity`,

@@ -194,8 +194,8 @@ package captures the full set of upstream gaps; it is intentionally **not** buil
 
 ## Consumption note for the bridge-3 agent
 
-`SphereGradient.lean` is **not** imported into `Foundation.lean`'s main graph (kept a
-standalone upstream candidate). To wire it, `import Foundation.Upstream.SphereGradient`
-and use `InnerProductSpace.projTangent` / `isConstrainedGradient_projTangent` /
+Historical note: `SphereGradient.lean` began as a standalone upstream candidate. It is now imported
+by `Foundation.lean` on the unified non-Abelian descendant and consumed by `BridgeLohe.lean`. Use
+`InnerProductSpace.projTangent` / `isConstrainedGradient_projTangent` /
 `projTangent_eq_starProjection`. The ambient space `ℂ^{d×d}` with the real-part inner
 product is a real inner product space (and complete, finite-dim), so all hypotheses hold.

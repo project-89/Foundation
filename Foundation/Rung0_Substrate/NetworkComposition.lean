@@ -76,10 +76,10 @@ parametrization.
 
 ### Steps 3+5 — the network Lohe VELOCITY and THE COMPOSITION THEOREM.
 
-**SIGN CONVENTION (GT hard-stop 1 repair, 2026-07-22).** The network Lohe VELOCITY is GT's exact
+**SIGN CONVENTION (GT hard-stop 1 repair, 2026-07-22).** The network Lohe velocity field is GT's exact
 prescription — the repaired independent (group + 𝔰𝔲(2)) form with the REAL network drive in place of
-the arbitrary `g`, taken as the actual descent velocity `q̇_i` (`+P(Drive)`, downhill), NOT the
-uphill gradient:
+the arbitrary `g`, taken as the positive projected drive (`+P(Drive)`, downhill), NOT the uphill
+gradient. The energy normalization is applied in the composition theorem below:
 
   networkLoheVelocity_i(q) := q_i · su2Proj( star q_i · ∑_j K_ij r_ij q_j )   ( = +P(Drive) ).
 
@@ -109,15 +109,16 @@ descent flow is the Lohe flow at effective coupling 2K (4K for the pulled-back m
 ### Step 6 — SU(2) membership + tangent certification.
 
 `su2TangentAt U := {A | ∃ X, Xᴴ = −X ∧ Tr X = 0 ∧ A = U·X}` — the left-translate of the genuine
-Lie algebra 𝔰𝔲(2), i.e. THE tangent space of SU(2) at U. Proven: for unit `z`,
+Lie algebra 𝔰𝔲(2); when `U ∈ SU(2)`, this is the tangent space of SU(2) at U. Proven: for unit `z`,
 `toMatrixℂ z ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ` AND the transported projected vector
 `toMatrixℂ (tangentProj z g)` IS in `su2TangentAt (toMatrixℂ z)` (`su2_membership_tangent_certified`)
 — the type now certifies genuine SU(2) membership and genuine tangency, repairing GT's finding that
-`toMatrixℂ_tangentProj`'s type mentioned neither. The network velocity itself is certified tangent
-(`networkLoheVelocity_tangent_certified`); under unit states+connections the full SU(2)^N corollary
-(`network_su2N_certified`) certifies BOTH state/connection group-membership AND per-site tangency (no
-custom set satisfiable at 0 — GT hard-stop 2 repair); the skew-Hermitian-TIMES-U (right-translate)
-form is also supplied (`su2TangentAt_right_form`, Y = U X Uᴴ).
+`toMatrixℂ_tangentProj`'s type mentioned neither. The bare network field has the algebraic U·𝔰𝔲(2)
+form (`networkLoheVelocity_tangent_certified`), but that fact alone does not establish `U ∈ SU(2)`.
+Under unit states+connections the full SU(2)^N corollary (`network_su2N_certified`) certifies BOTH
+state/connection group-membership AND per-site tangency; its full conjunction cannot hold at zero,
+although the bare carrier fact can. The skew-Hermitian-TIMES-U (right-translate) form is also supplied
+(`su2TangentAt_right_form`, Y = U X Uᴴ).
 
 HONEST STATUS: `proven` (kernel-clean, zero sorry) for every declaration in this file. The single
 deferred item of the arc remains the one already on record: a Frobenius
@@ -498,14 +499,15 @@ theorem hasGradientAt_quatEnergy_update {ι : Type*} [Fintype ι] [DecidableEq �
 
 /-! ### STEP 3 — the network Lohe VELOCITY: explicit in `K`, `r`, `q`, from group + 𝔰𝔲(2) alone.
 
-**SIGN CONVENTION (GT hard-stop 1 repair, 2026-07-22).** The object named here is the actual
-descent VELOCITY `q̇_i` — the direction the constrained gradient flow moves — NOT the gradient. It is
-`+P(Drive)` (the projected drive), so the physical Lohe ODE reads `q̇_i = −t = 2•networkLoheVelocity`
+**SIGN CONVENTION (GT hard-stop 1 repair, 2026-07-22).** The object named here is the positive
+projected-drive field — the direction the constrained gradient flow moves, before the energy's
+normalization factor is applied — NOT the gradient. It is `+P(Drive)`, so the physical Lohe ODE for
+the ordered-double-sum energy reads `q̇_i = −t = 2•networkLoheVelocity`
 (descent, downhill). The earlier `networkLoheRHS := −P(Drive)` equalled the (scaled) GRADIENT and thus
 pointed UPHILL — an ODE-RHS label on the ascent direction. Fixed by removing the leading `−`:
 `networkLoheVelocity := +(q_i · su2Proj(star q_i · Drive)) = −loheRHS(q_i, Drive)` (see
 `loheRHS_quatDrive_eq_neg_velocity`). Two-site downhill sanity: sites {1,2}, `q₁ = 1`, `q₂ = i`,
-`K₁₂ = K₂₁ = 1`, `r ≡ 1` (reciprocal: `star 1 = 1`). Then `quatDrive₁ = i`,
+`K₁₁ = K₂₂ = 0`, `K₁₂ = K₂₁ = 1`, `r ≡ 1` (reciprocal: `star 1 = 1`). Then `quatDrive₁ = i`,
 `networkLoheVelocity₁ = su2Proj(i) = i`, so `q̇₁ = 2•i` rotates `q₁ = 1` TOWARD `q₂ = i`, RAISING the
 alignment `⟪q₁, q₂⟫` and LOWERING `quatEnergy = −2⟪q₁,q₂⟫` — genuinely downhill. The old
 `networkLoheRHS₁ = −i` moved `q₁` toward `−i`, away from `q₂`: uphill. -/
@@ -516,10 +518,11 @@ drive `∑_j K_ij r_ij q_j` in place of the arbitrary `g`:
 
   `networkLoheVelocity_i(q) = q_i · su2Proj( star q_i · ∑_j K_ij·r_ij·q_j )` .
 
-This is `+P(Drive)`: the actual velocity `q̇_i` of the constrained gradient-DESCENT flow (downhill on
-the energy), NOT the gradient. Built from quaternion multiplication and the 𝔰𝔲(2) projection ALONE —
-no `tangentProj` token, no abstract vector. Explicit in the coupling matrix `K`, the connection `r`,
-and the neighboring states `q_j`. -/
+This is `+P(Drive)`: the positive projected-drive field, NOT the gradient. For the ordered-double-sum
+energy the actual descent velocity is `2 • networkLoheVelocity`; for its pulled-back mother energy
+read in the quaternion metric it is `4 • networkLoheVelocity`. Built from quaternion multiplication
+and the 𝔰𝔲(2) projection ALONE — no `tangentProj` token, no abstract vector. Explicit in the coupling
+matrix `K`, the connection `r`, and the neighboring states `q_j`. -/
 noncomputable def networkLoheVelocity {ι : Type*} [Fintype ι] (K : ι → ι → ℝ)
     (r : ι → ι → ℍ) (q : ι → ℍ) (i : ι) : ℍ :=
   q i * su2Proj (star (q i) * quatDrive K r q i)
@@ -607,8 +610,8 @@ network Lohe velocity at coupling `2K`,
   `q̇_i = −t = 2 • networkLoheVelocity K r q i` ,
 
 which by construction points DOWNHILL on the energy (two-site sanity in the `networkLoheVelocity`
-docstring). This is the `−t = RHS` headline: the thing called velocity IS the direction the descent
-actually moves. -/
+docstring). This is the `−t = RHS` headline: the named field has the correct descent orientation and
+the theorem exposes its exact factor two. -/
 theorem network_composition_descent {ι : Type*} [Fintype ι] [DecidableEq ι]
     (K : ι → ι → ℝ) (r : ι → ι → ℍ) (q : ι → ℍ) (i : ι)
     (hK : ∀ j, K i j = K j i) (hr : ∀ j, r j i = star (r i j))
@@ -714,10 +717,10 @@ theorem normSq_one_of_norm_one {z : ℍ} (h : ‖z‖ = 1) : Quaternion.normSq z
   have hzz : ⟪z, z⟫ = (1:ℝ) := by rw [real_inner_self_eq_norm_sq, h]; norm_num
   rw [← Quaternion.inner_self]; exact hzz
 
-/-- **STEP 6 — the network Lohe velocity is a certified SU(2) tangent vector** (unconditional in the
-states: tangency holds at ANY `q_i`, unit or not — the tangent-space membership alone does NOT
-witness special-unitarity, which is exactly why the SU(2)^N corollary `network_su2N_certified` below
-ADDS the state-membership conclusion under the unit hypothesis). The `toMatrixℂ` image of
+/-- **STEP 6 — the network Lohe field has the algebraic U·𝔰𝔲(2) carrier form** (unconditional in the
+states: this algebraic membership holds at ANY `q_i`, unit or not, and alone does NOT witness
+special-unitarity or genuine manifold tangency; the SU(2)^N corollary `network_su2N_certified` below
+ADDS state membership under the unit hypothesis). The `toMatrixℂ` image of
 `networkLoheVelocity_i = +(q_i · su2Proj(star q_i · Drive))` is `U · X` with
 `X = toMatrixℂ(su2Proj(star q_i·Drive)) ∈ 𝔰𝔲(2)` (skew-Hermitian + traceless), so it lies in
 `su2TangentAt (toMatrixℂ q_i)`. No leading negation now — the velocity is the positive projected
@@ -757,9 +760,12 @@ special-unitary group, and every site velocity is tangent there:
     site is in the tangent space at that site's SU(2) point.
 
 Both unit hypotheses are LOAD-BEARING (anti-ceremony): `hq` drives the state memberships, `hr` the
-connection memberships, each via `normSq_one_of_norm_one` → `toMatrixℂ_mem_specialUnitaryGroup`. No
-conjunct is satisfiable at `0`: `0 ∉ specialUnitaryGroup`. This is the domain repair — the headline
-now assumes and concludes genuine SU(2)^N membership, not merely a custom set that `0` satisfies. -/
+connection memberships, each via `normSq_one_of_norm_one` → `toMatrixℂ_mem_specialUnitaryGroup`.
+The full conjunction is not satisfiable at the zero state or zero connection because its group-
+membership conjunct fails (`0 ∉ specialUnitaryGroup`); the bare algebraic tangent-form conjunct alone
+can hold at zero and is not used as a membership certificate. This is the domain repair — the
+headline now assumes and concludes genuine SU(2)^N membership, not merely a custom set that `0`
+satisfies. -/
 theorem network_su2N_certified {ι : Type*} [Fintype ι] (K : ι → ι → ℝ)
     (r : ι → ι → ℍ) (q : ι → ℍ) (hq : ∀ j, ‖q j‖ = 1) (hr : ∀ a b, ‖r a b‖ = 1) :
     (∀ j, Quaternion.toMatrixℂ (q j) ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) ∧
@@ -820,7 +826,7 @@ def node_network_composition : NodeMeta :=
 
 def node_network_composition_descent : NodeMeta :=
   { decl := ``network_composition_descent, rung := 0, kind := .proven,
-    title := "NETWORK COMPOSITION step 5 (descent form) — the PHYSICAL Lohe flow: −t = 2 • networkLoheVelocity K r q i, i.e. q̇_i = −t = +2P(Drive) points DOWNHILL on quatEnergy (two-site sanity q₁=1,q₂=i in the def docstring). The −t = RHS headline: the thing called velocity IS the direction descent moves. Sign-repair witness for GT hard-stop 1.",
+    title := "NETWORK COMPOSITION step 5 (descent form) — the PHYSICAL Lohe flow: −t = 2 • networkLoheVelocity K r q i, i.e. q̇_i = −t = +2P(Drive) points DOWNHILL on quatEnergy (two-site sanity q₁=1,q₂=i with zero diagonal in the def docstring). The named field has the correct descent orientation and the theorem exposes its exact factor two. Sign-repair witness for GT hard-stop 1.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 5 / sign convention" }
 
 def node_network_composition_mother : NodeMeta :=
@@ -840,7 +846,7 @@ def node_su2_membership_tangent_certified : NodeMeta :=
 
 def node_networkLoheVelocity_tangent_certified : NodeMeta :=
   { decl := ``networkLoheVelocity_tangent_certified, rung := 0, kind := .proven,
-    title := "NETWORK COMPOSITION step 6 — the network Lohe VELOCITY is a certified SU(2) tangent vector: toMatrixℂ(networkLoheVelocity K r q i) ∈ su2TangentAt (toMatrixℂ q_i) = U·𝔰𝔲(2), X = toMatrixℂ(su2Proj(star q_i·Drive)) skew-Hermitian+traceless. Unconditional in the states (tangency alone does NOT witness special-unitarity — that is the SU(2)^N corollary's job). Sign-repaired: positive velocity, no leading negation.",
+    title := "NETWORK COMPOSITION step 6 — the network projected-drive field has the algebraic U·𝔰𝔲(2) form: toMatrixℂ(networkLoheVelocity K r q i) ∈ su2TangentAt (toMatrixℂ q_i), X = toMatrixℂ(su2Proj(star q_i·Drive)) skew-Hermitian+traceless. Unconditional in the states: this carrier fact alone does NOT witness that U is special-unitary and therefore is not, by itself, a genuine SU(2)-tangent certificate; the single-site and SU(2)^N conjunctions supply membership. Sign-repaired: positive projected drive, no leading negation.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 6" }
 
 def node_networkLoheVelocity_su2_certified : NodeMeta :=
@@ -850,7 +856,7 @@ def node_networkLoheVelocity_su2_certified : NodeMeta :=
 
 def node_network_su2N_certified : NodeMeta :=
   { decl := ``network_su2N_certified, rung := 0, kind := .proven,
-    title := "★ NETWORK COMPOSITION step 6 — THE SU(2)^N COROLLARY (GT hard-stop 2 closure): under ∀j ‖q j‖=1 AND ∀ab ‖r a b‖=1, (i) ∀j toMatrixℂ(q j) ∈ specialUnitaryGroup (transported config is a genuine SU(2)^N point), (ii) ∀ab toMatrixℂ(r a b) ∈ specialUnitaryGroup (genuine SU(2) connection), (iii) ∀i toMatrixℂ(networkLoheVelocity_i) ∈ su2TangentAt(toMatrixℂ q_i) (velocity tangent at each site's SU(2) point). Both unit hyps LOAD-BEARING (hq→states, hr→connections via normSq_one_of_norm_one→toMatrixℂ_mem_specialUnitaryGroup); no conjunct satisfiable at 0.",
+    title := "★ NETWORK COMPOSITION step 6 — THE SU(2)^N COROLLARY (GT hard-stop 2 closure): under ∀j ‖q j‖=1 AND ∀ab ‖r a b‖=1, (i) ∀j toMatrixℂ(q j) ∈ specialUnitaryGroup (transported config is a genuine SU(2)^N point), (ii) ∀ab toMatrixℂ(r a b) ∈ specialUnitaryGroup (genuine SU(2) connection), (iii) ∀i toMatrixℂ(networkLoheVelocity_i) ∈ su2TangentAt(toMatrixℂ q_i) (velocity tangent at each site's SU(2) point). Both unit hyps LOAD-BEARING (hq→states, hr→connections via normSq_one_of_norm_one→toMatrixℂ_mem_specialUnitaryGroup); the full conjunction cannot hold at zero because group membership fails, although the bare algebraic tangent-form conjunct can.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 6" }
 
 end Foundation.Rung0

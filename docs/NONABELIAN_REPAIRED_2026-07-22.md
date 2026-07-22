@@ -106,7 +106,9 @@ came in on the repair branches and survives the merge intact.
 the metric-2 lemma `frobReInner_toMatrixℂ`, `star_su2Proj`, and the load-bearing hf sphere
 theorem `HasGradientAt.isConstrainedGradient_sphere`.
 
-No residual prose implies SU(2) closure from a generic node.
+The unified descendant adds explicit scope-correction headers to the historical bridge documents so
+no residual prose credits SU(2) closure to a generic node; the group-specific closure is credited to
+the repaired `su2Proj` and network-composition theorems.
 
 ### Merge-seam reconciliation (genuine merge custody)
 The repaired defect-3 changed `isConstrainedGradient_sphere`'s conclusion from
