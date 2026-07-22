@@ -67,9 +67,16 @@ Namespace `InnerProductSpace`. Zero `sorry`; axioms = blessed three only.
    - `isConstrainedGradient_projTangent (hx : ‖x‖ = 1) : IsConstrainedGradient x g (projTangent x g)` (existence),
    - `IsConstrainedGradient.unique` (uniqueness — the difference is tangent and orthogonal to all tangents, hence self-orthogonal, hence zero).
 
-4. `HasGradientAt.isConstrainedGradient_sphere [CompleteSpace E] (hx : ‖x‖ = 1)`
-   `(hf : HasGradientAt f g x) : IsConstrainedGradient x g (projTangent x g)`
-   — the bridge from the ambient `HasGradientAt` hypothesis to the constrained gradient.
+4. `IsConstrainedGradientFor (f : E → ℝ) (x t : E) : Prop :=`
+   `⟪x, t⟫_ℝ = 0 ∧ ∀ v, ⟪x, v⟫_ℝ = 0 → ⟪t, v⟫_ℝ = fderiv ℝ f x v`
+   — the constrained gradient of the **actual function `f`**, characterised against
+   `f`'s own within-sphere differential `fderiv ℝ f x` (not an abstract vector `g`).
+
+5. `HasGradientAt.isConstrainedGradient_sphere [CompleteSpace E] (hx : ‖x‖ = 1)`
+   `(hf : HasGradientAt f g x) : IsConstrainedGradientFor f x (projTangent x g)`
+   — the bridge from the ambient `HasGradientAt f g x` hypothesis to the constrained
+   gradient **of `f`**: on the tangent space, `projTangent x g` represents `f`'s own
+   differential. See the defect-3 repair note below for how `hf` is load-bearing.
 
 ## The core theorem, precisely
 
@@ -78,7 +85,42 @@ For a real inner product space `E`, `x` with `‖x‖ = 1`, and ambient gradient
 > the constrained/Riemannian gradient of `f|_{sphere}` at `x` is
 > `g − ⟪x, g⟫ • x`, which is (i) tangent (`⟪x, ·⟫ = 0`), (ii) equal to the orthogonal
 > projection of `g` onto `(ℝ ∙ x)ᗮ`, and (iii) the unique tangent vector representing the
-> ambient differential `v ↦ ⟪g, v⟫` on the tangent space.
+> ambient differential `v ↦ ⟪g, v⟫` on the tangent space — and, via `hf`, that ambient
+> differential **is** `f`'s own differential: `⟪projTangent x g, v⟫ = (fderiv ℝ f x) v`
+> for every tangent `v`.
+
+## Defect-3 repair (2026-07-22): `hf` is now load-bearing
+
+GT review flagged that the pre-repair bridge theorem accepted `_hf : HasGradientAt f g x`
+and **never used it** — its conclusion `IsConstrainedGradient x g (projTangent x g)` was an
+abstract fact about the vector `g`, provable as `isConstrainedGradient_projTangent hx g`
+with no reference to `f`. The `f`-connection was decorative.
+
+Repair: the conclusion is changed to the new predicate `IsConstrainedGradientFor f x t`,
+whose functional side is `f`'s **actual** within-sphere differential `fderiv ℝ f x v`
+(not `⟪g, v⟫`). The proof now consumes `hf` in its proof term:
+
+```lean
+theorem HasGradientAt.isConstrainedGradient_sphere [CompleteSpace E]
+    {f : E → ℝ} {x g : E} (hx : ‖x‖ = 1) (hf : HasGradientAt f g x) :
+    IsConstrainedGradientFor f x (projTangent x g) := by
+  obtain ⟨htan, hrep⟩ := isConstrainedGradient_projTangent hx g
+  refine ⟨htan, fun v hv => ?_⟩
+  rw [hrep v hv]
+  rw [hf.hasFDerivAt.fderiv, InnerProductSpace.toDual_apply_apply]
+```
+
+The step `rw [hf.hasFDerivAt.fderiv, …]` is where `hf` is load-bearing: `hf.hasFDerivAt`
+gives `HasFDerivAt f (toDual ℝ E g) x`, and `.fderiv` rewrites the goal's `fderiv ℝ f x`
+to `toDual ℝ E g`; `toDual_apply_apply` then evaluates it to `⟪g, v⟫`, closing against the
+generic-core equation `⟪projTangent x g, v⟫ = ⟪g, v⟫`. Delete `hf` and the term fails to
+typecheck (`fderiv ℝ f x` cannot be identified with `⟪g, ·⟫`). The theorem is now genuinely
+about `f`'s gradient on the sphere.
+
+The generic core (`IsConstrainedGradient`, `isConstrainedGradient_projTangent`,
+`IsConstrainedGradient.unique`, and the `projTangent` algebra) is retained unchanged as the
+reusable, `f`-independent core. Nothing was weakened or `sorry`-ed; build is GREEN and
+axioms remain the blessed three.
 
 ## CLOSED / DEFERRED
 
@@ -110,7 +152,8 @@ For a real inner product space `E`, `x` with `‖x‖ = 1`, and ambient gradient
 | `isConstrainedGradient_projTangent` | propext, Classical.choice, Quot.sound |
 | `IsConstrainedGradient.unique` | propext, Classical.choice, Quot.sound |
 | `projTangent_eq_starProjection` | propext, Classical.choice, Quot.sound |
-| `HasGradientAt.isConstrainedGradient_sphere` | propext, Classical.choice, Quot.sound |
+| `IsConstrainedGradientFor` | propext, Classical.choice, Quot.sound |
+| `HasGradientAt.isConstrainedGradient_sphere` (hf load-bearing) | propext, Classical.choice, Quot.sound |
 
 ### Referee checklist
 

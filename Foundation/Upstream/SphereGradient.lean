@@ -7,6 +7,7 @@ It contains NO `Foundation.*` imports and no substrate-specific definitions.
 -/
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-!
 # Gradient of a function restricted to the unit sphere
@@ -33,8 +34,13 @@ machinery), the substrate-sufficient core:
   `IsConstrainedGradient.unique` — a self-contained characterization of the
   constrained gradient as the unique tangent Riesz vector of the restricted
   differential, and that `g - ⟪x, g⟫ • x` is it;
+* `IsConstrainedGradientFor` — the constrained gradient of the **actual function `f`**,
+  characterised against `f`'s own within-sphere differential `fderiv ℝ f x` (not an
+  abstract ambient vector);
 * `HasGradientAt.isConstrainedGradient_sphere` — the bridge from the ambient
-  `HasGradientAt` hypothesis to the constrained gradient.
+  `HasGradientAt f g x` hypothesis to the constrained gradient *of `f`*: on the tangent
+  space, `projTangent x g` represents `f`'s differential. The differentiability
+  hypothesis is load-bearing (consumed via `hf.hasFDerivAt.fderiv`).
 
 The full *manifold* restatement (via `HasGradientWithinAt` / an intrinsic
 Riemannian-gradient definition on `Metric.sphere`) is deliberately **not** attempted
@@ -132,19 +138,38 @@ theorem IsConstrainedGradient.unique {x g t₁ t₂ : E}
   have hself : ⟪t₁ - t₂, t₁ - t₂⟫_ℝ = 0 := key _ hdiff_tan
   exact sub_eq_zero.mp ((inner_self_eq_zero (𝕜 := ℝ)).mp hself)
 
-/-- **Bridge from the ambient gradient.**
+/-- **Constrained gradient of an actual function `f`.**
+
+`t` is the constrained (Riemannian) gradient at a sphere point `x` of the function `f`
+iff `t` is tangent (`⟪x, t⟫ = 0`) and, on the tangent space `(ℝ ∙ x)ᗮ`, the linear
+functional `v ↦ ⟪t, v⟫` agrees with the *actual differential of `f`*, `fderiv ℝ f x`.
+
+Unlike `IsConstrainedGradient` — which characterises `t` against an abstract ambient
+vector `g` — this predicate is stated directly against `f`'s within-sphere
+differential, so a theorem concluding it is genuinely *about `f`*. -/
+def IsConstrainedGradientFor (f : E → ℝ) (x t : E) : Prop :=
+  ⟪x, t⟫_ℝ = 0 ∧ ∀ v : E, ⟪x, v⟫_ℝ = 0 → ⟪t, v⟫_ℝ = fderiv ℝ f x v
+
+/-- **Bridge from the ambient gradient — with `f`'s derivative load-bearing.**
 
 If `f : E → ℝ` has ambient gradient `g` at a point `x` on the unit sphere, then the
-projected gradient `g - ⟪x, g⟫ • x` is the constrained (Riemannian) gradient of the
-restriction `f|_{sphere}` at `x`.
+projected gradient `g - ⟪x, g⟫ • x` is the constrained (Riemannian) gradient *of `f`*
+at `x`: on every tangent direction `v`, `⟪projTangent x g, v⟫ = (fderiv ℝ f x) v`, i.e.
+the tangent vector `projTangent x g` represents `f`'s own within-sphere differential.
 
-The differential of `f` at `x` acts on a tangent vector `v` as `⟪g, v⟫`, so the
-constrained gradient is the unique tangent vector representing that functional on the
-tangent space — which is exactly the orthogonal projection of `g`. -/
+The differentiability hypothesis `hf` is consumed via `hf.hasFDerivAt.fderiv`, which
+identifies `fderiv ℝ f x` with `toDual ℝ E g` and hence `(fderiv ℝ f x) v = ⟪g, v⟫`.
+This is what makes the theorem a statement about `f`'s gradient on the sphere rather
+than an abstract fact about the vector `g`. -/
 theorem HasGradientAt.isConstrainedGradient_sphere [CompleteSpace E]
-    {f : E → ℝ} {x g : E} (hx : ‖x‖ = 1) (_hf : HasGradientAt f g x) :
-    IsConstrainedGradient x g (projTangent x g) :=
-  isConstrainedGradient_projTangent hx g
+    {f : E → ℝ} {x g : E} (hx : ‖x‖ = 1) (hf : HasGradientAt f g x) :
+    IsConstrainedGradientFor f x (projTangent x g) := by
+  obtain ⟨htan, hrep⟩ := isConstrainedGradient_projTangent hx g
+  refine ⟨htan, fun v hv => ?_⟩
+  -- Generic core: `⟪projTangent x g, v⟫ = ⟪g, v⟫` on the tangent space.
+  rw [hrep v hv]
+  -- `hf` is load-bearing: it identifies `f`'s differential with `v ↦ ⟪g, v⟫`.
+  rw [hf.hasFDerivAt.fderiv, InnerProductSpace.toDual_apply_apply]
 
 end Real
 
