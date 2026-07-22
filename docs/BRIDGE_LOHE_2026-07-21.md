@@ -115,3 +115,54 @@ All = the blessed three. Zero sorries in the file ("sorry" appears only in prose
       instance), not sorry'd or faked; the SU(2)≅S³ route is fully closed.
 - [x] Lightweight Lean lane: Lean file + copied consumed upstream/bridge files + Foundation.lean imports
       + this docs note; no STATE / packet / event / claim / rung-registry mutation.
+
+---
+
+# GT-REVIEW REPAIR (2026-07-22) — defects 1 & 2 closed on branch `lean/repair-su2-lohe-2026-07-22`
+
+GT judged bridges 2 & 3 CEREMONIAL for two reasons; both are now repaired zero-sorry (blessed-3 axioms).
+
+## Defect 1 — invariance was transported through `ℍ ≅ ℝ⁴`, not the genuine SU(2) map; ×2 unhandled
+
+**FIXED** in `BridgeSU2.lean`, routing through the ACTUAL `Quaternion.toMatrixℂ` (image ∈
+`Matrix.specialUnitaryGroup (Fin 2) ℂ`), with the Frobenius metric-doubling made explicit.
+
+- **Metric-2 lemma (`frobReInner_toMatrixℂ`)** — `⟪toMatrixℂ p, toMatrixℂ q⟫_F = 2·⟪p,q⟫`. The ×2 is
+  `Tr I₂` from the 2×2 embedding. Proof: `(toMatrixℂ p)ᴴ = toMatrixℂ (star p)` (new `*`-hom fact in
+  `QuaternionSU2.lean`), `toMatrixℂ` multiplicative, `Tr(toMatrixℂ w) = 2·Re w`, `Re(star p·q)=Re(p·star q)`.
+- **Genuine SU(2) transport (`toMatrixℂ_tangentProj`)** — for unit `z`,
+  `toMatrixℂ (tangentProj z g) = frobTangentProj (toMatrixℂ z) (toMatrixℂ g)`, where `frobTangentProj`
+  is the HOMOGENEOUS Frobenius tangent projection `g − (⟪g,z⟫_F/⟪z,z⟫_F)·z`. `toMatrixℂ` is CONFORMAL
+  (not isometric) — a unit quaternion lands on the radius-√2 sphere (`frobReInner_toMatrixℂ_self_of_unit`
+  = 2 = `Tr(UᴴU)`, the genuine SU(2) constraint radius). The ×2 is carried as `2⟪g,z⟫/2⟪z,z⟫` and cancels;
+  the radius-agnostic projection is what makes it survive, so the factor is HANDLED, not swept.
+- The old `linearIsometryEquivTuple` (`ℍ≅ℝ⁴`) theorems are RESCOPED as GENERIC S³ results in the node titles.
+
+## Defect 2 — "Lohe velocity" was DEFINED as `−tangentProj`, then "proved" equal to it (circular)
+
+**FIXED** in `BridgeLohe.lean` with an INDEPENDENT su(2) Lohe RHS, no reference to `tangentProj`:
+
+```
+su2Proj q := q − (q.re : ℍ)                       -- 𝔰𝔲(2) (skew-Hermitian, traceless) projection
+loheRHS z g := − ( z * su2Proj (star z * g) )     -- left-translate drive to id, project to 𝔰𝔲(2), translate back
+```
+
+- `su2Proj` genuineness: `toMatrixℂ (su2Proj q)` is SKEW-HERMITIAN (`toMatrixℂ_su2Proj_conjTranspose`)
+  and TRACELESS (`toMatrixℂ_su2Proj_trace`) — a genuine element of the Lie algebra `𝔰𝔲(2)`.
+- **Core identity (`loheRHS_eq_neg_tangentProj`)** — for unit `z`, `loheRHS z g = − tangentProj z g`.
+  This is a genuine quaternion-algebra identity `z·Im(star z·g) = tangentProj z g` (content: `z·star z=‖z‖²=1`,
+  `Re(star z·g)=⟪g,z⟫`), NOT definitional unfolding.
+- **Closure (`lohe_rhs_eq_induced_metric_gradient`)** — for unit `z`, `loheRHS z g = − t` where `t` is the
+  UNIQUE induced-metric constrained gradient (`IsConstrainedGradient z g t`). The projected-gradient flow is
+  matched to an INDEPENDENTLY-specified su(2) Lohe ODE, closing the circularity. The old `loheVelocity` /
+  `induced_metric_lohe_flow_eq` are RESCOPED as GENERIC unit-sphere descent (`loheRHS_eq_loheVelocity`
+  records the match).
+
+## Honest remaining scope (unchanged, NOT sorry'd)
+
+- The genuine SU(2)/su(2) results live on `E = ℍ` (which carries `InnerProductSpace ℝ ℍ`). The concrete
+  `Matrix (Fin d) ℂ` coordinate restatement still needs the missing `InnerProductSpace ℝ (Matrix …)`
+  Frobenius instance — the SAME named obstruction bridge (1) flagged. On the SU(2) substrate itself the
+  transport and Lohe closure are fully established.
+- `#print axioms` = `[propext, Classical.choice, Quot.sound]` on all repaired theorems (metric-2, genuine
+  transport, core identity, closure, `*`-hom, su(2) genuineness).

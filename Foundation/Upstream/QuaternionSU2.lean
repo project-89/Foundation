@@ -232,6 +232,31 @@ theorem unitaryToSpecialUnitaryGroup_surjective :
     · rw [Quaternion.self_mul_star, hq]; exact Quaternion.coe_one
   exact ⟨⟨q, hmem⟩, Subtype.ext hqM⟩
 
+/-- **`toMatrixℂ` is a `*`-homomorphism**: `(toMatrixℂ q)ᴴ = toMatrixℂ (star q)`. Together with
+`toMatrixℂ_mul` this makes the quaternion representation intertwine quaternion conjugation with the
+matrix conjugate-transpose — so a PURE-IMAGINARY quaternion (`star q = -q`) maps to a genuine
+skew-Hermitian matrix (`(toMatrixℂ q)ᴴ = -toMatrixℂ q`), i.e. into the Lie algebra `𝔰𝔲(2)`. -/
+theorem toMatrixℂ_conjTranspose (q : ℍ) : (toMatrixℂ q)ᴴ = toMatrixℂ (star q) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+      Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.head_fin_const, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+      Quaternion.imK_star, Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+      Complex.neg_re, Complex.neg_im, neg_neg, and_self, true_and, and_true]
+
+/-- **The trace of `toMatrixℂ q` is `2·Re q`** (as a complex number). The diagonal entries are
+`q.re + q.imI·i` and `q.re − q.imI·i`, summing to `2·q.re`. This is the load-bearing normalization for
+the Frobenius metric: it forces the metric-doubling factor `⟪toMatrixℂ p, toMatrixℂ q⟫_F = 2·⟪p,q⟫`. -/
+theorem toMatrixℂ_trace (q : ℍ) : (toMatrixℂ q).trace = ((2 * q.re : ℝ) : ℂ) := by
+  rw [Matrix.trace_fin_two]
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.of_apply]
+  apply Complex.ext <;>
+    simp only [Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im] <;> ring
+
 /-- **THE GROUP ISOMORPHISM unit-quaternions ≅ SU(2).** The unit quaternions (`unitary ℍ`, a group)
 are isomorphic as a group to the special unitary group `Matrix.specialUnitaryGroup (Fin 2) ℂ` via
 the explicit 2×2 complex-matrix representation `toMatrixℂ`. This is the classical accidental
