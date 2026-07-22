@@ -1,7 +1,9 @@
 # Coordination four from finite coherence resources
 
-Date: 2026-07-22  
-Lean node: `Foundation/Rung2_Matter_3D/CoherenceResourceSelection.lean`  
+Date: 2026-07-22
+
+Lean node: `Foundation/Rung2_Matter_3D/CoherenceResourceSelection.lean`
+
 Status: kernel theorem with one explicit physical bridge; no empirical or Living Mind rung credit
 
 ## 1. Exact result
@@ -139,4 +141,3 @@ homogeneous specialization is `R₀(B/z)^z` (or is bounded above by a strictly d
 
 > `z = 4` is no longer an imported integer inside the fixed-resource joint-coherence model, but the
 > model-to-physics composition law remains an explicit frontier.
-
