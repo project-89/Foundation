@@ -1,10 +1,12 @@
-# Coordination four from finite coherence resources
+# Conditional coordination four under a fixed-budget product score
 
 Date: 2026-07-22
 
 Lean node: `Foundation/Rung2_Matter_3D/CoherenceResourceSelection.lean`
 
-Status: kernel theorem with one explicit physical bridge; no empirical or Living Mind rung credit
+Status: kernel-certified implication and geometry-only no-go; conditional on a fixed dimensionless
+per-center budget, equal allocation, multiplicative composition, and score-maximizing topology
+selection; no empirical or Living Mind rung credit
 
 ## 1. Exact result
 
@@ -12,8 +14,8 @@ The new route does **not** derive coordination four from balance, unit bond leng
 isotropic response, and three-dimensional spanning alone. Those conditions admit both the
 tetrahedral four-star and the octahedral six-star.
 
-Instead, it makes a finite-resource selection principle explicit. If a positive total coupling
-budget `B` is divided equally over `z` bonds, define
+Instead, it stipulates—rather than derives—a candidate fixed-resource product score. If a positive
+total coupling budget `B` is divided equally over `z` bonds, define
 
 \[
 J_B(z) = R_0(B/z)^z.
@@ -51,7 +53,8 @@ Lean verifies that one and the same six-vector object is:
 
 The theorem `coherentSpanningCoordination_six` is therefore a machine-checked counterexample to
 any claim that those geometric coherence-response conditions alone force `z = 4`. This is the
-load-bearing falsifier: removing the new resource objective restores a real `z = 6` model.
+load-bearing falsifier: removing the new resource objective leaves an explicit `z = 6` witness
+satisfying the formal local-star predicate.
 
 ## 3. Why the score decreases
 
@@ -74,13 +77,16 @@ Writing `a = R₀(B/m)` and `b = R₀(B/n)` therefore gives `0 < a < b < 1`. The
 a^m < a^n < b^n.
 \]
 
-This is theorem `fixedBudgetJointCoherence_strictAnti`. It uses no fitted threshold, no selected
+This is theorem `fixedBudgetProductScore_strictAnti`. It uses no fitted threshold, no selected
 integer, and no critical-coupling value.
+
+This monotonicity is generic to any strictly increasing response valued in `(0,1)`; it is not by
+itself a distinctive prediction of the von Mises/Kuramoto substrate.
 
 ## 4. The selector theorem
 
 `IsCoherentSpanningCoordination z` requires a single homogeneous star with the five properties
-listed in §2. `IsFixedBudgetJointCoherenceOptimal B z` additionally says that its coordination
+listed in §2. `IsFixedBudgetProductScoreOptimal B z` additionally says that its coordination
 maximizes `J_B` over every geometrically admissible coordination.
 
 The selector has three load-bearing parts:
@@ -89,19 +95,19 @@ The selector has three load-bearing parts:
    every admissible coordination to satisfy `4 ≤ z`;
 2. `coherentSpanningCoordination_four`: the normalized tetrahedron proves that `z = 4` is actually
    admissible, rather than merely a lower bound;
-3. `fixedBudgetJointCoherence_strictAnti`: every larger positive coordination has a strictly
+3. `fixedBudgetProductScore_strictAnti`: every larger positive coordination has a strictly
    smaller score.
 
 Together they prove:
 
 ```text
-fixed_budget_joint_coherence_optimal_forces_z4
+fixed_budget_product_score_optimal_forces_z4
   (B > 0)
   (z maximizes J_B over coherent spanning stars)
   : z = 4
 ```
 
-The corollary `fixed_budget_joint_coherence_optimal_lt_six` proves the previously imported
+The corollary `fixed_budget_product_score_optimal_lt_six` proves the previously imported
 `z < 6` conclusion from the same explicit premise.
 
 ## 5. Evidence and scope ledger
@@ -118,26 +124,29 @@ The corollary `fixed_budget_joint_coherence_optimal_lt_six` proves the previousl
 | The fine-structure constant follows | not addressed |
 | A Living Mind capability or rung closes | not claimed |
 
-The product should be read as a homogeneous **joint-coherence objective**, not silently as a
-probability. `R₀` is an order parameter, and bonds sharing a center may be correlated. A future
-physical derivation must explain why simultaneous viability composes multiplicatively, or replace
+The product should be read as a stipulated homogeneous **product score**, not silently as a
+probability or measured joint statistic. `R₀` is an order parameter, and bonds sharing a center may
+be correlated. A future physical derivation must explain why simultaneous viability composes
+multiplicatively, or replace
 `J_B` with a correlated joint functional and prove the same strict resource penalty.
 
 ## 6. Falsifiers and next bridge
 
 The selector fails as a physical explanation if any of the following occurs:
 
-1. the correct joint-coherence functional is not decreasing with coordination under a fixed total
+1. the correct joint functional is not decreasing with coordination under a fixed total
    resource budget;
 2. correlations between incident bonds reverse the product penalty;
-3. the physical system does not optimize joint coherence over admissible local stars; or
-4. the coupling resource is per-bond rather than fixed per center, so increasing `z` does not dilute
-   each bond.
+3. the physical system does not optimize the product score over admissible local stars.
+
+A per-bond budget invalidates the dilution story but does not defeat the stipulated product score,
+which still decreases by multiplying another subunit factor. This shows that multiplicative
+composition—not finite resource alone—is load-bearing.
 
 The smallest next theorem is therefore not another integer squeeze. It is a composition bridge:
 derive, from an explicit local stochastic or free-energy model, a joint viability functional whose
 homogeneous specialization is `R₀(B/z)^z` (or is bounded above by a strictly decreasing function of
 `z`). Until that bridge is proved or measured, the honest label is:
 
-> `z = 4` is no longer an imported integer inside the fixed-resource joint-coherence model, but the
-> model-to-physics composition law remains an explicit frontier.
+> Within the stipulated fixed-budget product-score model, `z` is selected rather than inserted as
+> a literal. None of the model-to-physics assumptions is yet derived.

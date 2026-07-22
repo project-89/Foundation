@@ -1383,13 +1383,13 @@ nodes:
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "Six-arm falsifier: the octahedral star is unit, balanced, isotropically tight, nonempty, and spanning, so coherence-response geometry alone does not force z=4"
-  - decl: Foundation.Rung2.CoherenceResourceSelection.fixedBudgetJointCoherence_strictAnti
+  - decl: Foundation.Rung2.CoherenceResourceSelection.fixedBudgetProductScore_strictAnti
     rung: 2
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "Fixed-budget product coherence J_B(z)=R₀(B/z)^z strictly decreases for every positive coordination (no BKT value or z ceiling)"
-  - decl: Foundation.Rung2.CoherenceResourceSelection.fixed_budget_joint_coherence_optimal_forces_z4
+    title: "Fixed-budget product score J_B(z)=R₀(B/z)^z strictly decreases for every positive coordination (no BKT value or z ceiling)"
+  - decl: Foundation.Rung2.CoherenceResourceSelection.fixed_budget_product_score_optimal_forces_z4
     rung: 2
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
