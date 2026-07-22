@@ -1,6 +1,7 @@
 # Non-Abelian Bridge — Repaired & Consolidated (2026-07-22)
 
-**Branch:** `lean/nonabelian-repaired-2026-07-22`  **HEAD:** `d520bfc`
+**Branch:** `lean/nonabelian-repaired-2026-07-22`  **HEAD:** `7098943` (this ledger commit; the
+Lean theorem content is complete at its parent merge `d520bfc` — both verified ancestors)
 **Base junction:** `a517e744` (`mother-primitive: GT scope amendment`)
 **Build:** `lake build` GREEN (8558 jobs, warnings only — unused-simp-arg linter). Zero sorries.
 **Axioms:** every bridge/upstream theorem reduces to the blessed-3 `[propext, Classical.choice, Quot.sound]` — no `sorryAx`.
@@ -51,10 +52,17 @@ of the 2×2 complex matrices is handled by the metric-doubling lemma
 `frobReInner_toMatrixℂ : ⟪toMatrixℂ p, toMatrixℂ q⟫_F = 2·⟪p,q⟫` (it cancels in the
 `2⟪g,z⟫/2⟪z,z⟫` ratio).
 
-**Mechanical evidence (verified):** the statement of `toMatrixℂ_tangentProj` references
-`toMatrixℂ`, `specialUnitaryGroup` (via `frobTangentProj` on the SU(2) matrices), and the
-Frobenius inner product `frobReInner` — i.e. it lives on the genuine SU(2) representation, not
-ℝ⁴. Defect CLOSED.
+**Mechanical evidence (corrected 2026-07-22):** the statement of `toMatrixℂ_tangentProj`
+references `toMatrixℂ` and the Frobenius inner product `frobReInner` — but its TYPE mentions
+NEITHER `Matrix.specialUnitaryGroup` NOR a tangent-space certification (an earlier version of
+this note falsely claimed `specialUnitaryGroup` "occurs through `frobTangentProj`";
+`frobTangentProj` is a plain homogeneous Frobenius projection and mentions no group). It is a
+valid ambient matrix equality on the genuine representation. The genuine membership + tangent
+certification is supplied by the NETWORK-COMPOSITION node
+(`su2_membership_tangent_certified`, `networkLoheRHS_tangent_certified`, `su2TangentAt` — the
+type certifies `toMatrixℂ z ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ` and the transported vector
+∈ the skew-Hermitian-translate tangent space; see
+`docs/NETWORK_COMPOSITION_2026-07-22.md` step 6). Defect closed THERE, not here.
 
 ### DEFECT-2 — Lohe RHS was circular (defined as `−tangentProj`, then "proved" equal to it)
 **Fix commit:** `e764279` (`lean/repair-su2-lohe-2026-07-22`)

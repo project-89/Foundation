@@ -1,8 +1,10 @@
 # NON-ABELIAN BRIDGE (3) — INDUCED-METRIC EQUIVALENCE TO THE INTRINSIC LOHE FLOW (2026-07-22)
 
 **File:** `Foundation/Rung0_Substrate/BridgeLohe.lean` · **Branch:** `lean/bridge3-lohe-2026-07-21`
-(off junction `a517e744`). **Build:** `lake build` GREEN, warm-cache reused (only the 3 copied
-consumed files + BridgeLohe compiled; no from-scratch Mathlib rebuild). **Closes the third and final
+(off junction `a517e744`; superseded custody note — on the true-merged branch
+`lean/nonabelian-repaired-2026-07-22` every consumed file is a GENUINE merge ancestor, not a
+byte-copy). **Build:** `lake build` GREEN, warm-cache reused (only the 3 consumed files +
+BridgeLohe compiled; no from-scratch Mathlib rebuild). **Closes the third and final
 bridge of the mother-primitive capstone.** (The BKT bridge is SEPARATE and out of scope.)
 
 ## What this node closes
@@ -62,14 +64,14 @@ intrinsic Mathlib gradient. Instead:
 
 ## What it consumed (both closed pieces + bridge 1)
 
-- **Sphere-gradient** (upstream `Foundation.Upstream.SphereGradient`, copied in):
+- **Sphere-gradient** (upstream `Foundation.Upstream.SphereGradient`; genuine merge ancestor on the true-merged branch):
   `IsConstrainedGradient`, `isConstrainedGradient_projTangent`, `IsConstrainedGradient.unique`,
   `HasGradientAt.isConstrainedGradient_sphere` — the induced-metric constrained gradient + UNIQUENESS.
-- **SU(2) ≅ S³ iso** (`Foundation.Upstream.QuaternionSU2` + `Foundation.Rung0_Substrate.BridgeSU2`,
-  copied in): `tangentProj_linearIsometryEquiv` (equivariance), `Quaternion.linearIsometryEquivTuple`
+- **SU(2) ≅ S³ iso** (`Foundation.Upstream.QuaternionSU2` + `Foundation.Rung0_Substrate.BridgeSU2`;
+  genuine merge ancestors on the true-merged branch): `tangentProj_linearIsometryEquiv` (equivariance), `Quaternion.linearIsometryEquivTuple`
   (genuine `ℍ ≅ ℝ⁴`, unit sphere S³ = genuine `specialUnitaryGroup` via
   `unitaryMulEquivSpecialUnitaryGroup`).
-- **Bridge 1** (`Foundation.Rung0_Substrate.BridgeRiesz`, copied in): `bondReLin_eq_frobReInner`,
+- **Bridge 1** (`Foundation.Rung0_Substrate.BridgeRiesz`; genuine merge ancestor on the true-merged branch): `bondReLin_eq_frobReInner`,
   `bondReTr_gradient` — the ambient gradient VECTOR `R·V`.
 
 ## CLOSED / DEFERRED (honest, no sorry)
@@ -113,7 +115,7 @@ All = the blessed three. Zero sorries in the file ("sorry" appears only in prose
       the SU(2) side goes through the genuine `unitaryMulEquivSpecialUnitaryGroup` (bridge 2).
 - [x] DEFERRED piece stated as a precise named proposition (missing Frobenius `InnerProductSpace ℝ Matrix`
       instance), not sorry'd or faked; the SU(2)≅S³ route is fully closed.
-- [x] Lightweight Lean lane: Lean file + copied consumed upstream/bridge files + Foundation.lean imports
+- [x] Lightweight Lean lane: Lean file + consumed upstream/bridge files (true-merged ancestry) + Foundation.lean imports
       + this docs note; no STATE / packet / event / claim / rung-registry mutation.
 
 ---

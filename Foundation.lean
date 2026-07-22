@@ -58,6 +58,7 @@ import Foundation.Upstream.QuaternionSU2
 import Foundation.Rung0_Substrate.BridgeRiesz
 import Foundation.Rung0_Substrate.BridgeSU2
 import Foundation.Rung0_Substrate.BridgeLohe
+import Foundation.Rung0_Substrate.NetworkComposition
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
