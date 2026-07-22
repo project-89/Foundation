@@ -48,6 +48,7 @@ import Foundation.Rung0_Substrate.CharacterLattice
 import Foundation.Rung0_Substrate.MatrixBond
 import Foundation.Rung0_Substrate.BondTwistAlgebra
 import Foundation.Rung0_Substrate.NullBroadcast
+import Foundation.Rung0_Substrate.RetentionPlasticity
 import Foundation.Rung0_Substrate.GduPrecondition
 import Foundation.Rung0_Substrate.BondQuadrature
 import Foundation.Rung0_Substrate.GaugeRooting

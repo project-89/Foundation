@@ -33,6 +33,7 @@ HONEST STATUS: `proven` (kernel-clean, no sorry).
 -/
 import Mathlib
 import Foundation.Meta
+import Foundation.Rung0_Substrate.Kuramoto
 import Foundation.Rung0_Substrate.Cancellation
 
 namespace Foundation.Rung0
@@ -140,6 +141,45 @@ theorem symUpdate_differenced_active :
     have := congrFun (congrFun h 0) 1
     norm_num [symPart] at this
 
+/-! ### ROOTING TO THE ACTUAL SUBSTRATE FORCE (`kuramotoGrad`). -/
+
+-- The null-broadcast theorem above lives at the level of the symmetric-subspace PROJECTION (`symPart`).
+-- We now root it to the ACTUAL Kuramoto force `kuramotoGrad` (Kuramoto.lean): the substrate's force reads
+-- ONLY the symmetric part of a coupling (`kuramotoGrad_eq_symPart`, Cancellation.lean, itself rooted in
+-- `kuramotoGrad`), so a broadcast update whose symmetric projection is null exerts LITERALLY ZERO FORCE
+-- on the oscillators — not merely "no symmetric-subspace component". This turns the linear-algebra null
+-- result into a statement about the real phase dynamics `φ̇ = −kuramotoGrad`.
+
+/-- **NULL BROADCAST ⇒ ZERO SUBSTRATE FORCE (rooted).** A three-factor update `Δ_ij = L_ij · e_ij` with an
+antisymmetric trace `e` and a bond-symmetric (in particular global-scalar) learning signal `L`, viewed as
+a coupling, exerts IDENTICALLY ZERO Kuramoto force: `kuramotoGrad Δ φ = 0` at every configuration `φ`.
+Load-bearing chain: the force sees only `symPart Δ` (`kuramotoGrad_eq_symPart`), and `symPart Δ = 0`
+(`symUpdate_broadcast_null`). So the "global scalar is inert" statement is about the ACTUAL substrate
+`kuramotoGrad`, not just its symmetric-subspace projection. -/
+theorem broadcast_kuramotoGrad_null {n : ℕ} {e L : Fin n → Fin n → ℝ}
+    (he : BondAntisym e) (hL : BondSym L) (φ : EuclideanSpace ℝ (Fin n)) :
+    kuramotoGrad (fun i j => L i j * e i j) φ = 0 := by
+  rw [kuramotoGrad_eq_symPart, symUpdate_broadcast_null he hL]
+  simp [kuramotoGrad]
+
+/-- **Scalar-broadcast force nullity (the neuromodulatory channel exerts no force).** A single global
+reward scalar `r` gating any antisymmetric trace, as a coupling, exerts zero Kuramoto force. -/
+theorem broadcast_globalScalar_kuramotoGrad_null {n : ℕ} {e : Fin n → Fin n → ℝ}
+    (he : BondAntisym e) (r : ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    kuramotoGrad (fun i j => r * e i j) φ = 0 :=
+  broadcast_kuramotoGrad_null he (fun _ _ => rfl) φ
+
+/-- **End-to-end substrate force nullity (rooted, hypothesis DERIVED).** The eligibility trace built by
+the leaky recursion from the XY torque `sin(θ_i−θ_j)` (whose antisymmetry is DERIVED, not assumed —
+`eligibility_antisym` ∘ `xyDrive_antisym`), gated by a global scalar, exerts ZERO Kuramoto force on the
+oscillators. This is the null-broadcast law stated on the real phase dynamics `φ̇ = −kuramotoGrad`. -/
+theorem traceLaw_globalScalar_kuramotoGrad_null {n : ℕ} (κ η r : ℝ) (θ : ℕ → Fin n → ℝ) (T : ℕ)
+    (φ : EuclideanSpace ℝ (Fin n)) :
+    kuramotoGrad
+        (fun i j => r * eligibility κ η (fun t i j => Real.sin (θ t i - θ t j)) T i j) φ = 0 :=
+  broadcast_globalScalar_kuramotoGrad_null
+    (eligibility_antisym κ η _ (fun t => xyDrive_antisym (θ t)) T) r φ
+
 /-- Registry record. -/
 def node_symUpdate_broadcast_null : NodeMeta :=
   { decl := ``symUpdate_broadcast_null, rung := 0, kind := .proven,
@@ -155,5 +195,15 @@ def node_eligibility_antisym : NodeMeta :=
   { decl := ``eligibility_antisym, rung := 0, kind := .proven,
     title := "The leaky eligibility recursion e(t+1)=κe(t)−ηf(t) preserves bond-antisymmetry at every time — the null theorem's hypothesis is DERIVED from the XY torque, not assumed",
     paper := "TRACE_LAW_DERIVATION_2026-07-20.md §2.2" }
+
+def node_broadcast_kuramotoGrad_null : NodeMeta :=
+  { decl := ``broadcast_kuramotoGrad_null, rung := 0, kind := .proven,
+    title := "NULL BROADCAST ⇒ ZERO SUBSTRATE FORCE (rooted to kuramotoGrad): a bond-symmetric-gated antisymmetric-trace update exerts IDENTICALLY ZERO Kuramoto force kuramotoGrad Δ φ = 0 — via kuramotoGrad_eq_symPart (force sees only symPart) + symUpdate_broadcast_null (symPart = 0); the null result on the REAL phase dynamics φ̇=−kuramotoGrad, not just the symmetric-subspace projection",
+    paper := "roots symUpdate_broadcast_null on kuramotoGrad via Cancellation.kuramotoGrad_eq_symPart; TRACE_LAW_DERIVATION_2026-07-20.md §2.1/§4.2" }
+
+def node_traceLaw_globalScalar_kuramotoGrad_null : NodeMeta :=
+  { decl := ``traceLaw_globalScalar_kuramotoGrad_null, rung := 0, kind := .proven,
+    title := "END-TO-END SUBSTRATE FORCE NULLITY (rooted): the XY-torque eligibility trace (antisymmetry DERIVED via eligibility_antisym∘xyDrive_antisym), gated by a global scalar, exerts ZERO Kuramoto force on the oscillators",
+    paper := "eligibility_antisym + broadcast_kuramotoGrad_null; TRACE_LAW_RESULTS_2026-07-20.md verdict (c)" }
 
 end Foundation.Rung0
