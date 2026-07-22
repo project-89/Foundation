@@ -53,6 +53,7 @@ import Foundation.Rung0_Substrate.GduPrecondition
 import Foundation.Rung0_Substrate.BondQuadrature
 import Foundation.Rung0_Substrate.GaugeRooting
 import Foundation.Rung0_Substrate.MotherPrimitive
+import Foundation.Rung0_Substrate.BridgeRiesz
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
