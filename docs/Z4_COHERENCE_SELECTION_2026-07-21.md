@@ -1,8 +1,8 @@
 # Conditional coordination four from homogeneous response premises
 
-Date: 2026-07-21  
-Lane: lightweight Lean theorem lane  
-Branch: `lean/z4-coherence-selection-2026-07-21`  
+Date: 2026-07-21
+Lane: lightweight Lean theorem lane
+Branch: `lean/z4-coherence-selection-2026-07-21`
 Base: `a517e744aceb8638f2878a95467ef21702b988a7`
 
 ## 1. Verdict and exact boundary
