@@ -122,6 +122,33 @@ For a real inner product space `E`, `x` with `‖x‖ = 1`, and ambient gradient
       `CompleteSpace` only enters the `HasGradientAt` bridge via the Riesz `∇`).
 - [ ] Naming aligns with Mathlib `starProjection_*` conventions.
 
+## Companion upstream gap (recorded, not built here): Frobenius inner product on `Matrix`
+
+Surfaced by the bridge-1 (Riesz) agent. At this pin there is **no**
+`InnerProductSpace ℝ (Matrix m n ℂ)` (nor over `RCLike 𝕜`) instance. Confirmed by survey:
+
+- `Analysis/Matrix/Normed.lean` gives `Matrix` its default norm = the **entrywise sup-norm**,
+  which is not the Frobenius/ℓ² norm and does not come from an inner product.
+- Inner-product-space instances near matrices exist only for `EuclideanSpace` / `PiLp 2`
+  (`Analysis/InnerProductSpace/PiL2.lean`), `lp _ 2` (`l2Space.lean`), and tensor products
+  (`InnerProductSpace/TensorProduct.lean:147`) — **none for `Matrix`**.
+- Consequently the Frobenius inner product `⟪A, B⟫ = Re Tr(Aᴴ B)` is only a non-instance
+  `def` in the substrate, so the abstract Riesz `toDual` cannot fire on `Matrix` directly —
+  which is why bridge 1 had to close via explicit trace algebra.
+
+Why it is general / PR-worthy: `Matrix m n 𝕜` (finite `m n`) with the Frobenius inner product
+`∑ i j, conj (A i j) * (B i j)` is `RCLike`-general and is the natural type-synonym analogue
+of the existing `EuclideanSpace`/`PiLp 2` instances (it is literally `PiLp 2` over `m × n`).
+Target Mathlib file: a `Matrix`-flavored companion to `Analysis/InnerProductSpace/PiL2.lean`
+(e.g. a `Matrix.frobenius`/`WithLp 2 (Matrix m n 𝕜)` synonym carrying the instance), mirroring
+how `EuclideanSpace` wraps `PiLp 2` to avoid clobbering `Matrix`'s default sup-norm instance.
+
+Impact on this deliverable: **none** — `SphereGradient.lean` is stated over an abstract real
+inner product space, so once such a Frobenius instance exists the sphere-gradient result
+applies to the substrate's `ℂ^{d×d}` ambient space with no change. It is listed here so the PR
+package captures the full set of upstream gaps; it is intentionally **not** built in this file
+(separate, larger, orthogonal contribution).
+
 ## Consumption note for the bridge-3 agent
 
 `SphereGradient.lean` is **not** imported into `Foundation.lean`'s main graph (kept a
