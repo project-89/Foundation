@@ -36,6 +36,8 @@ HONEST STATUS: `proven` (kernel-clean, no sorry).
 
 import Mathlib
 import Foundation.Meta
+import Foundation.Rung0_Substrate.Kuramoto
+import Foundation.Rung0_Substrate.BondTwistAlgebra
 
 namespace Foundation.Rung0
 
@@ -45,6 +47,43 @@ open Foundation.Meta
 
 /-- The twisted / frustrated single-bond energy `H = − K cos(θᵢ − θⱼ − φ)`. -/
 noncomputable def bondH (K φ θi θj : ℝ) : ℝ := -K * Real.cos (θi - θj - φ)
+
+/-! ### ROOTING — `bondH` IS the single-bond summand of the substrate energy.
+
+Per the ROOTING STANDARD the identities below (`twist_eq_neg_force`, the quadrature correspondence)
+must be about the ACTUAL Kuramoto/XY substrate energy's bond term, not a lookalike. The two lemmas
+here discharge exactly that, analogously to `BondTwistAlgebra.twistedBondEnergy_untwisted_eq_kuramoto`:
+`bondH` is literally the `(i,j)` summand of `twistedBondEnergy` (the twisted substrate energy) and, at
+zero twist, of `kuramotoEnergy` itself. Both reassembly theorems name a substrate primitive on the
+LHS and unfold it in the proof, so `bondH` is proven-identical to the substrate bond term. -/
+
+/-- **`bondH` is the summand of the (twisted) substrate energy.** `twistedBondEnergy J Δ φ` (the frozen
+frustrated-XY energy of `BondTwistAlgebra`, whose `Δ ≡ 0` reduction to `kuramotoEnergy` is proven there)
+is the double sum of single bonds `bondH (J i j) (Δ i j) (φ i) (φ j)`. So the object `bondH` this file
+differentiates is exactly one term of the substrate energy. -/
+theorem twistedBondEnergy_eq_bondH_sum {n : ℕ} (J Δ : Fin n → Fin n → ℝ)
+    (φ : EuclideanSpace ℝ (Fin n)) :
+    twistedBondEnergy J Δ φ = ∑ i, ∑ j, bondH (J i j) (Δ i j) (φ i) (φ j) := by
+  unfold twistedBondEnergy
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  simp only [bondH]; ring
+
+/-- **`bondH` is the summand of the untwisted substrate energy (`bondH_eq_kuramoto_summand`).** At zero
+twist the bond `bondH (K i j) 0 (φ i) (φ j)` is exactly the `(i,j)` term of the Kuramoto/XY coherence
+energy `kuramotoEnergy K φ = −∑ K_{ij} cos(φ_i−φ_j)`. This is the root: everything `BondQuadrature`
+proves about `bondH` is a statement about the ACTUAL substrate energy's bond term. -/
+theorem kuramotoEnergy_eq_bondH_sum {n : ℕ} (K : Fin n → Fin n → ℝ)
+    (φ : EuclideanSpace ℝ (Fin n)) :
+    kuramotoEnergy K φ = ∑ i, ∑ j, bondH (K i j) 0 (φ i) (φ j) := by
+  unfold kuramotoEnergy
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  simp only [bondH, sub_zero]; ring
 
 /-- The twisted argument `D = (θᵢ − θⱼ) − φ`. -/
 noncomputable def bondArg (φ θi θj : ℝ) : ℝ := θi - θj - φ
@@ -136,6 +175,11 @@ def node_twist_eq_neg_force : NodeMeta :=
   { decl := ``twist_eq_neg_force, rung := 0, kind := .proven,
     title := "SINGLE-BOND QUADRATURE, load-bearing leg: the twist-gradient IS minus the settle force (∂H/∂φ = −∂H/∂θᵢ) — the identity licensing the trace law's force-sensitivity to be read as the current/twist channel; NOT the Re/Im repackaging of e^{iD}",
     paper := "QUADRATURE_CONJECTURE_2026-07-20.md §1.1-§1.3" }
+
+def node_kuramotoEnergy_eq_bondH_sum : NodeMeta :=
+  { decl := ``kuramotoEnergy_eq_bondH_sum, rung := 0, kind := .proven,
+    title := "ROOTING: bondH IS the substrate bond term — kuramotoEnergy K φ = ∑_ij bondH (K_ij) 0 (φ_i)(φ_j); so twist_eq_neg_force and the quadrature identity are about the ACTUAL Kuramoto/XY energy's single bond, not a lookalike (cf. twistedBondEnergy_eq_bondH_sum for the twisted energy)",
+    paper := "QUADRATURE_CONJECTURE_2026-07-20.md §1.1; roots bondH on kuramotoEnergy (Kuramoto.lean) / twistedBondEnergy (BondTwistAlgebra.lean)" }
 
 def node_quadrature_channels : NodeMeta :=
   { decl := ``quadrature_channels, rung := 0, kind := .proven,

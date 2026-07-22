@@ -28,6 +28,7 @@ HONEST STATUS: `proven` (kernel-clean, no sorry).
 -/
 import Mathlib
 import Foundation.Meta
+import Foundation.Rung0_Substrate.Kuramoto
 
 namespace Foundation.Rung0
 open Foundation.Meta
@@ -62,9 +63,55 @@ theorem transitionMatrix_isSymm {n : ℕ} (η : ℝ) (H : Matrix (Fin n) (Fin n)
   simpa [Matrix.IsSymm, Matrix.transpose_sub, Matrix.transpose_smul] using
     congrArg (fun A => (1 : Matrix (Fin n) (Fin n) ℝ) - η • A) hH
 
+/-! ### ROOTING — the GDU precondition on the ACTUAL substrate energy (kuramotoEnergy).
+
+The abstract `transitionForm_symm_of_energy` above is genuinely more general (ANY scalar `Φ` on ANY
+real inner-product space). Per the ROOTING STANDARD it is KEPT, and a rooted corollary is added that
+instantiates `E := EuclideanSpace ℝ (Fin n)` and `Φ := kuramotoEnergy K`. The corollary's Hessian is
+literally the second derivative of the Kuramoto/XY coherence energy `H(φ) = −∑ K_{ij} cos(φ_i−φ_j)`,
+so the transition-form symmetry is Clairaut ON THE SUBSTRATE ENERGY — not a matrix identity from an
+assumed-symmetric `H`. The proof term load-bearingly uses `kuramotoEnergy` (its C² smoothness). -/
+
+/-- The Kuramoto/XY coherence energy is `C²` (a finite sum of cosines of continuous-linear coordinate
+differences; each factor is smooth). Load-bearing for the rooted GDU corollary: it supplies the exact
+regularity Clairaut needs — the substrate energy is twice continuously differentiable, so its Hessian
+is symmetric. -/
+theorem kuramotoEnergy_contDiff {n : ℕ} (K : Fin n → Fin n → ℝ) :
+    ContDiff ℝ 2 (kuramotoEnergy K) := by
+  unfold kuramotoEnergy
+  refine ContDiff.neg (ContDiff.sum (fun i _ => ContDiff.sum (fun j _ => ?_)))
+  have hi : ContDiff ℝ 2 (fun φ : EuclideanSpace ℝ (Fin n) => φ i) := by
+    simpa [EuclideanSpace.coe_proj] using (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff (n := 2)
+  have hj : ContDiff ℝ 2 (fun φ : EuclideanSpace ℝ (Fin n) => φ j) := by
+    simpa [EuclideanSpace.coe_proj] using (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff (n := 2)
+  exact contDiff_const.mul ((Real.contDiff_cos.of_le le_top).comp (hi.sub hj))
+
+/-- **ROOTED GDU PRECONDITION (the deliverable).** The settle IS gradient descent on the Kuramoto
+coherence energy, so its transition form `I − ηH` has `H = ` the Hessian of `kuramotoEnergy K`
+SPECIFICALLY. Symmetry of `I − ηH` follows from Clairaut's theorem applied to the actual substrate
+energy (which is `C²` by `kuramotoEnergy_contDiff`) — no symmetry is assumed. This is the abstract
+`transitionForm_symm_of_energy` fired on `Φ := kuramotoEnergy K`; its proof term reaches
+`kuramotoEnergy` through the smoothness hypotheses `h1`, `h2`. -/
+theorem transitionForm_symm_of_kuramotoEnergy {n : ℕ} (K : Fin n → Fin n → ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) (η : ℝ) (v w : EuclideanSpace ℝ (Fin n)) :
+    transitionForm η (fun a b => fderiv ℝ (fderiv ℝ (kuramotoEnergy K)) x a b) v w
+      = transitionForm η (fun a b => fderiv ℝ (fderiv ℝ (kuramotoEnergy K)) x a b) w v := by
+  have hcd : ContDiff ℝ 2 (kuramotoEnergy K) := kuramotoEnergy_contDiff K
+  have h1 : ∀ y, HasFDerivAt (kuramotoEnergy K) (fderiv ℝ (kuramotoEnergy K) y) y :=
+    fun y => (hcd.differentiable (by norm_num)).differentiableAt.hasFDerivAt
+  have h2 : HasFDerivAt (fderiv ℝ (kuramotoEnergy K))
+      (fderiv ℝ (fderiv ℝ (kuramotoEnergy K)) x) x :=
+    ((hcd.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)).differentiableAt.hasFDerivAt
+  exact transitionForm_symm_of_energy h1 h2 η v w
+
 def node_transitionForm_symm_of_energy : NodeMeta :=
   { decl := ``transitionForm_symm_of_energy, rung := 0, kind := .proven,
     title := "GDU PRECONDITION: the settle deriving from a scalar energy Φ FORCES the transition form I − ηH to be symmetric (via Clairaut on Φ) — the structural clause the finite-horizon EP line stands on; NOT the trivial matrix corollary from an assumed symmetric H",
     paper := "LMH_FHEP_DERIVATION_2026-07-20.md §0 clause 1" }
+
+def node_transitionForm_symm_of_kuramotoEnergy : NodeMeta :=
+  { decl := ``transitionForm_symm_of_kuramotoEnergy, rung := 0, kind := .proven,
+    title := "GDU PRECONDITION, ROOTED on the substrate: for Φ := kuramotoEnergy K the transition form I − ηH (H = Hessian of the Kuramoto/XY energy) is symmetric — Clairaut on the ACTUAL coherence energy (C² via kuramotoEnergy_contDiff), not an abstract Φ nor an assumed matrix symmetry",
+    paper := "LMH_FHEP_DERIVATION_2026-07-20.md §0 clause 1; instantiates transitionForm_symm_of_energy on kuramotoEnergy (Kuramoto.lean)" }
 
 end Foundation.Rung0
