@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "generated_note": "The authoritative list of this program's sovereign git roots. It exists because on 2026-08-02 a search that never left the WAYFARING root concluded a real Lean theorem in the FOUNDATION root was fabricated, and published the accusation (scar 10049c3f, counter-erratum 86836700). Operating law: exploration may happen anywhere; a scientific decision happens in FOUNDATION; runtime truth crosses into FOUNDATION only by receipt. A claim of absence is not a finding until 'foundationctl search-roots' has produced a receipt carrying every field in search_receipt_fields.",
+  "roots": [
+    {
+      "id": "FOUNDATION",
+      "role": "court",
+      "sovereign": true,
+      "canonical_ref": "main",
+      "path_env": "FOUNDATION_ROOT",
+      "pinned_observation": {
+        "commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "observed_utc": "2026-08-02",
+        "note": "Canonical architecture, claims, packets, preregs, fixtures, reviews, verdicts, receipts, Lean proofs, and compact reproducible experiments with certificates. Node count MUST be counted from source at canonical_ref, never from generated/registry.yaml and never from prose."
+      },
+      "known_decoys": [
+        {
+          "relative_hint": "<WAYFARING_ROOT>/06_intelligence/coherence_lattice/foundation",
+          "why": "A worktree of this repository sitting INSIDE the mine, on an older branch. It looks canonical and is not. Reading it as FOUNDATION produced the 2026-08-02 scar."
+        },
+        {
+          "relative_hint": "sibling worktrees at <workspace>/wt-* and ~/.codex/worktrees/*/foundation",
+          "why": "Legitimate worktrees of this root, but each is on its own branch. None is authoritative; only canonical_ref is."
+        }
+      ]
+    },
+    {
+      "id": "WAYFARING",
+      "role": "mine",
+      "sovereign": true,
+      "canonical_ref": "main",
+      "path_env": "WAYFARING_ROOT",
+      "pinned_observation": {
+        "commit": "d5b0fd1dc6958c872d88313cc1aeb242d1160a13",
+        "observed_utc": "2026-08-02",
+        "note": "Research mine: archaeology, exploratory scouts, transformer-transfer work, older rigs and large raw artifacts. Holds THE THREAD, which is a human-readable MIRROR of FOUNDATION and a mining index -- never a second authority."
+      },
+      "consumes": [
+        {
+          "root_id": "FOUNDATION",
+          "snapshot_commit": "17b55406b8a6742e57375ed2cc8622c4ac5af978",
+          "manifest": "06_intelligence/coherence_lattice/coherence-lattice-compression/scripts/analysis/lmh_vendor/PROVENANCE.md"
+        }
+      ]
+    },
+    {
+      "id": "LATTICE-ENGINE",
+      "role": "engine_room",
+      "sovereign": false,
+      "canonical_ref": "main",
+      "path_env": "WAYFARING_ROOT",
+      "pinned_observation": {
+        "commit": "d5b0fd1dc6958c872d88313cc1aeb242d1160a13",
+        "observed_utc": "2026-08-02",
+        "note": "Rust implementation at 06_intelligence/coherence_lattice/lattice_engine (a subtree of WAYFARING, not sovereign). Production implementation, scale, scheduler, gauge dynamics, performance. Crosses into FOUNDATION only by receipt; its optional default-off SO(3) gauge sector does not enforce the reciprocal-inverse hypothesis the Lohe composition theorem requires."
+      }
+    }
+  ],
+  "search_receipt_fields": [
+    "roots_manifest_sha256",
+    "resolved_git_common_dir_per_root",
+    "canonical_ref_per_root",
+    "resolved_commit_per_root",
+    "resolved_tree_per_root",
+    "checkout_head_and_ahead_behind_per_root",
+    "include_paths",
+    "exclude_paths",
+    "exact_query",
+    "result_count_per_root"
+  ]
+}

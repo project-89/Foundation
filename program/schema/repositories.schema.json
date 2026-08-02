@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/repositories.schema.json",
+  "title": "Foundation roots registry",
+  "description": "The authoritative list of the program's sovereign git roots. Exists because a search confined to one root was published as a finding about another (2026-08-02 scar). Logical IDs and canonical refs only -- NEVER absolute machine paths; those belong in environment configuration.",
+  "type": "object",
+  "required": ["version", "generated_note", "roots", "search_receipt_fields"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "generated_note": {
+      "type": "string",
+      "description": "Why this file exists and the rule it enforces."
+    },
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "sovereign", "canonical_ref", "path_env"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$",
+            "description": "Logical repository ID. Never a path."
+          },
+          "role": {
+            "type": "string",
+            "enum": ["court", "mine", "engine_room"],
+            "description": "court = scientific decisions land here; mine = exploration/archaeology/large raw artifacts; engine_room = production implementation, pinned and validated back by receipt."
+          },
+          "sovereign": {
+            "type": "boolean",
+            "description": "True if this is its own git repository (not a subtree of another root)."
+          },
+          "canonical_ref": {
+            "type": "string",
+            "description": "The ref that is authoritative for this root, e.g. 'main'. A checkout does not outrank it."
+          },
+          "path_env": {
+            "type": "string",
+            "description": "Name of the environment variable holding this root's local path. The path itself is deliberately NOT stored here."
+          },
+          "pinned_observation": {
+            "type": "object",
+            "description": "The commit at which this root was last observed by a cross-root census. Drift is reported, never silently reconciled.",
+            "required": ["commit", "observed_utc"],
+            "additionalProperties": false,
+            "properties": {
+              "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+              "observed_utc": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          },
+          "known_decoys": {
+            "type": "array",
+            "description": "Checkouts that LOOK canonical and are not. Reading one of these as the root is the documented failure mode.",
+            "items": {
+              "type": "object",
+              "required": ["relative_hint", "why"],
+              "additionalProperties": false,
+              "properties": {
+                "relative_hint": { "type": "string" },
+                "why": { "type": "string" }
+              }
+            }
+          },
+          "consumes": {
+            "type": "array",
+            "description": "Vendor seams: roots whose content this root embeds as a frozen snapshot.",
+            "items": {
+              "type": "object",
+              "required": ["root_id", "snapshot_commit", "manifest"],
+              "additionalProperties": false,
+              "properties": {
+                "root_id": { "type": "string" },
+                "snapshot_commit": { "type": "string" },
+                "manifest": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "search_receipt_fields": {
+      "type": "array",
+      "description": "Fields every negative-search receipt MUST carry. A claim of absence without a receipt carrying all of these is a question, not a finding.",
+      "items": { "type": "string" },
+      "minItems": 1
+    }
+  }
+}
