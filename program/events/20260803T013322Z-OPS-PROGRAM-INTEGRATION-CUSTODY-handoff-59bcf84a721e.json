@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-builder",
+  "at": "2026-08-03T01:33:22.494528Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "2cc465a9d7874de84bbb3cc0880fad583113bb18",
+  "content_sha256": "59bcf84a721e35d9363aa7e96c90fabdeb51cd0411b3c11c489c0052204b5c52",
+  "id": "20260803T013322Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-59bcf84a721e",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct codex-program-custody-integrator transitions blocked to retired with no execution or scientific credit, then closes its session with canonical views."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260803T012935Z-codex-program-custody-builder-b1440d60",
+    "status": "complete",
+    "summary": "Custody BUILD-STOP committed at 2cc465a after frozen tested-object audit: C remains exact M1 74e204b, no exact-C full-CI receipt exists, and post-M1 98e8f53 changes two tests outside the allowed governance descendants. A mistakenly started diagnostic CI at 98e8f53 was stopped during Gate 0 and preserved as immutable 57547-byte log SHA-256 afe80b8981afe1b1cb71646ece81b29eec691c0571d47562fd42a0c07c7a8431. No build PASS, execution, science, claim, or rung credit.",
+    "validation": [
+      "./foundationctl check --strict PASS at 2cc465a: 30 claims, 16 packets, 362 events, 18 organs, 255 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
