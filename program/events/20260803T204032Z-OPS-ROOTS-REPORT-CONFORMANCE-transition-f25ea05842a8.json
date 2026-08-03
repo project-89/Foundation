@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-roots-contract-referee",
+  "at": "2026-08-03T20:40:32.557659Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "da417d75d774d76a4b680d1595a96457ac06e3e2",
+  "content_sha256": "f25ea05842a8ccc52cd388cf14690bd3ce15f37dd56018c8b4db07a8a8156109",
+  "id": "20260803T204032Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-f25ea05842a8",
+  "kind": "transition",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "evidence_event_id": "20260803T203921Z-OPS-ROOTS-REPORT-CONFORMANCE-referee-10e8fb94c7d5",
+    "from": "proposed",
+    "reason": "Fresh contract review FATAL: v1.0 permits a schema-valid partial-root search to assert program-wide absence and does not enforce the registry, lifecycle, component-edge, or reporting invariants it claims.",
+    "role": "referee",
+    "session": "20260803T203547Z-fresh-roots-contract-referee-456dccba",
+    "to": "referee_blocked"
+  },
+  "schema_version": 1
+}

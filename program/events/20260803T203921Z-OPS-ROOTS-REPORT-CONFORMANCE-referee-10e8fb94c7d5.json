@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-roots-contract-referee",
+  "at": "2026-08-03T20:39:21.665679Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "da417d75d774d76a4b680d1595a96457ac06e3e2",
+  "content_sha256": "10e8fb94c7d5cf7dfbe993533a48d9134c10029d01038c79b4d11fee5a362b76",
+  "id": "20260803T203921Z-OPS-ROOTS-REPORT-CONFORMANCE-referee-10e8fb94c7d5",
+  "kind": "referee",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260803T175357Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-186c738725c5"
+    ],
+    "independence": "Fresh OpenAI contract referee, distinct actor/provider from Claude Fable author; no candidate authorship, implementation, science execution, or prior lifecycle role.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_CONTRACT_REFEREE_2026-08-03.md",
+    "review_kind": "design",
+    "reviewed_commit": "da417d75d774d76a4b680d1595a96457ac06e3e2",
+    "role": "referee",
+    "session": "20260803T203547Z-fresh-roots-contract-referee-456dccba",
+    "sha256": "c900a046b50c8cc0ab94cd9e1845a928f7295c6dc00858744418e80c5f817ad9",
+    "summary": "FATAL: the v1.0 receipt schema permits partial one-root, noncanonical, nonzero-exit evidence to claim program-wide absence; registry uniqueness/referential claims are unenforced; current Foundation validation ignores and does not wire the schemas; frozen artifact lifecycle is unbound; component consumption and reporting bindings remain inexpressible or underspecified.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
