@@ -1,0 +1,19 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-03T01:47:29.656015Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "fe4d60160950572e921c4cdb25a9315449032f49",
+  "content_sha256": "ccd1703aab4a31599e1baab05c4ffac2a0b0d958c371ea3d23f22de6901305d0",
+  "id": "20260803T014729Z-OPS-CONTROL-PLANE-transition-ccd1703aab4a",
+  "kind": "transition",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "blocked",
+    "reason": "Retire the sealed no-execution control-plane generation after ancestry integration. Its verified causal-review-replay artifact and complete review history remain immutable evidence; execution was inapplicable and no scientific claim or rung is promoted.",
+    "role": "integrator",
+    "session": "20260803T014622Z-codex-sol-302cc656",
+    "to": "retired"
+  },
+  "schema_version": 1
+}

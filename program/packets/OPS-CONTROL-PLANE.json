@@ -125,11 +125,18 @@
       "event_id": "20260803T014230Z-OPS-CONTROL-PLANE-transition-45c8af6358ef",
       "reason": "Execution is intentionally withheld. The reviewed causal-replay software generation is ancestry-integrated, but its packet explicitly forbids running and has no execution manifest. Current authority has advanced materially, and cross-root resolution plus reporting conformance is a new contract requiring a new reviewed generation. Preserve every historical manifest, receipt, review, and ready transition unchanged; no execution or science.",
       "stage": "blocked"
+    },
+    {
+      "actor": "codex-sol",
+      "at": "2026-08-03T01:47:29.656015Z",
+      "event_id": "20260803T014729Z-OPS-CONTROL-PLANE-transition-ccd1703aab4a",
+      "reason": "Retire the sealed no-execution control-plane generation after ancestry integration. Its verified causal-review-replay artifact and complete review history remain immutable evidence; execution was inapplicable and no scientific claim or rung is promoted.",
+      "stage": "retired"
     }
   ],
   "id": "OPS-CONTROL-PLANE",
   "lane": "operations",
-  "next_action": "Distinct integrator retires this no-execution control-plane generation. A fresh narrow roots and reporting-conformance packet with new role assignments will carry the successor work; do not mutate the old sealed cohort.",
+  "next_action": "Open a fresh narrow operations packet for roots discovery, cross-root negative-search receipts, reporting conformance, stale-count repair, and CI enforcement, with truthful new author and builder assignments. Preserve the retired packet unchanged.",
   "objective": "Make the Foundation repository the machine-checked durable memory for claims, proofs, certs, experiments, architecture, work ownership and cross-provider handoffs.",
   "prerequisites": [],
   "priority": "P0",
@@ -143,7 +150,7 @@
     "orchestrator": "michael",
     "referee": "fresh-control-plane-referee"
   },
-  "stage": "blocked",
+  "stage": "retired",
   "success_criteria": [
     "Claims, work packets and the Living Mind architecture validate without third-party Python dependencies",
     "Generated dashboards are deterministic and CI-enforced",
