@@ -1,0 +1,19 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-08-03T01:36:43.030808Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "aff22a7b9aa8867fc3113624dc1d1f8e83837576",
+  "content_sha256": "9d3e0e5827162bd2bdf9fc20f36e974b4ef155455b4a3cc16d83eca40d696a3b",
+  "id": "20260803T013643Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-9d3e0e582716",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "blocked",
+    "reason": "Retire the ancestry-custody vehicle after the truthful V1.3.5 BUILD-STOP. M0/M1 ancestry remains preserved in main, but exact tested-candidate full-CI and built-review authority were not earned. There is no execution phase and no scientific, claim, theorem, or rung credit.",
+    "role": "integrator",
+    "session": "20260803T013532Z-codex-program-custody-integrator-6d1f42bc",
+    "to": "retired"
+  },
+  "schema_version": 1
+}

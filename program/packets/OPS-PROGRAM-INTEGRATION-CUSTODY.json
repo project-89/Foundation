@@ -319,6 +319,13 @@
       "event_id": "20260803T013127Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-b29bde95d46e",
       "reason": "BUILD-STOP: frozen v1.3 defines tested candidate C as exact M1 74e204b448338604a978a7e9578c033baf7fb91b/tree 6a5dd4617a5fa9f0104e5cbfbca9d406e2ebd050 and requires one exact-C full CI receipt. No such receipt exists. Post-M1 98e8f53eada49a1b25ac9479f6adeec3dc2f9710/tree 8af8876dc69b649f962b5abf9aa132bc96489416 changes two test files and is not an allowed governance descendant. A diagnostic CI at 98e8f53 was stopped during Gate 0 before completion; immutable partial log 57547 bytes SHA-256 afe80b8981afe1b1cb71646ece81b29eec691c0571d47562fd42a0c07c7a8431. No build PASS, execution, scientific claim, or rung credit.",
       "stage": "blocked"
+    },
+    {
+      "actor": "codex-program-custody-integrator",
+      "at": "2026-08-03T01:36:43.030808Z",
+      "event_id": "20260803T013643Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-9d3e0e582716",
+      "reason": "Retire the ancestry-custody vehicle after the truthful V1.3.5 BUILD-STOP. M0/M1 ancestry remains preserved in main, but exact tested-candidate full-CI and built-review authority were not earned. There is no execution phase and no scientific, claim, theorem, or rung credit.",
+      "stage": "retired"
     }
   ],
   "id": "OPS-PROGRAM-INTEGRATION-CUSTODY",
@@ -473,7 +480,7 @@
     "write_scope_list_sha256": "fb7aef036490c76d48cbeb6a4c7c2c1de028a3d38db66a038e5be8506dbbde41"
   },
   "lane": "operations",
-  "next_action": "Distinct codex-program-custody-integrator retires this blocked ancestry-custody packet with OPS-PROGRAM-INTEGRATION-CUSTODY-V1-3-5-RETIRED-NO-EXECUTION. Preserve M0, M1, the later fixture repair, and the BUILD-STOP scar; no execution or science.",
+  "next_action": "Custody is closed. Program lead may now disposition OPS-CONTROL-PLANE ready_to_fire to blocked to proposed for a versioned roots and reporting-conformance successor; this custody packet does not resume without a new explicit versioned decision.",
   "objective": "Constrain an ancestry-preserving integration of the exact reviewed OPS/fluid lineage into program authority to a preregistered object, exact imported path cohort, immutable audit scars, regenerated views, strict/full CI, and fresh independent review.",
   "prerequisites": [
     {
@@ -495,7 +502,7 @@
     "orchestrator": "michael",
     "referee": "fresh-program-custody-prereg-referee"
   },
-  "stage": "blocked",
+  "stage": "retired",
   "success_criteria": [
     "The anchor custody merge object is a no-fast-forward two-parent commit whose parents, tree, merge base, divergence, conflict count, and both-touched-path count equal the frozen manifest exactly.",
     "The imported cohort is exactly 76 LC_ALL=C-sorted paths with newline-list SHA-256 bb1ee598260cea645685ebf3cad50fdeb61d3c6365d3528d421c48a9cd4488dc; any added, omitted, renamed, or byte-edited imported path stops the integration.",
