@@ -1,0 +1,19 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-08-03T01:42:30.487011Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "4de1f2704c1e95447809ce87807b94ed4e8d99d9",
+  "content_sha256": "45c8af6358ef344a98eae5ed5ba8715f386e0a3999eed0807b3c1c8546e39dc9",
+  "id": "20260803T014230Z-OPS-CONTROL-PLANE-transition-45c8af6358ef",
+  "kind": "transition",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "ready_to_fire",
+    "reason": "Execution is intentionally withheld. The reviewed causal-replay software generation is ancestry-integrated, but its packet explicitly forbids running and has no execution manifest. Current authority has advanced materially, and cross-root resolution plus reporting conformance is a new contract requiring a new reviewed generation. Preserve every historical manifest, receipt, review, and ready transition unchanged; no execution or science.",
+    "role": "executor",
+    "session": "20260803T014101Z-foundation-ci-310ebee4",
+    "to": "blocked"
+  },
+  "schema_version": 1
+}
