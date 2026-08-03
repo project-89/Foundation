@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-03T23:23:14.731687Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "14325cfd9a6d37f7b7a2288ee0c59972da22ca26",
+  "content_sha256": "7c562e12be2a411f812e0a0c77fbc9f2d3758be12c34b8d6ac944b05f5c7277c",
+  "id": "20260803T232314Z-OPS-ROOTS-REPORT-CONFORMANCE-handoff-7c562e12be2a",
+  "kind": "handoff",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/OPS-ROOTS-REPORT-CONFORMANCE.json",
+      "?? program/events/20260803T232238Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-531969274894.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Bootstrap OPS-ROOTS-REPORT-CONFORMANCE-V2 as a fresh packet with new immutable referee roles and the seven minimal v1.2 success constraints; then close bootstrap custody before claude-fable starts an author lease."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260803T232128Z-codex-sol-ea62ba2c",
+    "status": "complete",
+    "summary": "Retired OPS-ROOTS-REPORT-CONFORMANCE directly from proposed under the assigned integrator. The packet produced no implementation or promotion; v1.0/v1.1 bytes, receipts, factual census, typed edge, independent FATAL findings, and role-replay/bootstrap scars remain preserved. Retirement frees the global and operations WIP slot before V2 birth.",
+    "validation": [
+      "Policy-authorized proposed-to-retired transition; no review evidence required; no design artifact edited; no tests, CI, science, semantic/N2, curvature, or host-security action."
+    ]
+  },
+  "schema_version": 1
+}

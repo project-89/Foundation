@@ -1,0 +1,19 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-03T23:22:38.323753Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "14325cfd9a6d37f7b7a2288ee0c59972da22ca26",
+  "content_sha256": "531969274894ed6355dc6fc8af76cde64980e78f4807ae9db4511ef071bd8776",
+  "id": "20260803T232238Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-531969274894",
+  "kind": "transition",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "proposed",
+    "reason": "Retire the twice-failed, unimplemented roots/report design without promotion. Independent v1.1 review established FATAL counterexamples, while the current role-assignment replay defect prevents recording that verdict with a genuinely new referee without retroactively invalidating immutable v1.0 events. Preserve the honest retraction, factual census, typed edge, five receipt identities, and all scars; grant no software, science, or Living Mind credit.",
+    "role": "integrator",
+    "session": "20260803T232128Z-codex-sol-ea62ba2c",
+    "to": "retired"
+  },
+  "schema_version": 1
+}
