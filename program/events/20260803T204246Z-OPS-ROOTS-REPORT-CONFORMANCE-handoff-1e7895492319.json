@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-roots-contract-referee",
+  "at": "2026-08-03T20:42:46.262377Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "199e0ce63ae45d84ede41ed7e18c360dac50d318",
+  "content_sha256": "1e789549231906e6260d17ac2bf9ff062f05a4ce71a158074ff1508e61d809b9",
+  "id": "20260803T204246Z-OPS-ROOTS-REPORT-CONFORMANCE-handoff-1e7895492319",
+  "kind": "handoff",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Author claude-fable must create a versioned v1.1 amendment that closes F1-F6 and the ten exact repair requirements in the referee report, registers the complete design cohort as present freeze candidates, then lawfully returns referee_blocked->proposed for a genuinely fresh review. No implementation or promotion before that review."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260803T203547Z-fresh-roots-contract-referee-456dccba",
+    "status": "complete",
+    "summary": "Fresh independent contract review completed with FATAL. Report-only commit da417d75d774d76a4b680d1595a96457ac06e3e2/tree 9cb473131d83516d4db087438971847b9b3711ed binds author design 2b4500888ba3d1b50fae894029e9e8de8af49547/tree a5b7e38a4db9cc207a350be40f85046339a4fbc1, final author handoff 391ebb92aeddcc45b7a4116896d5da4b9eb2fb76/tree 06ee938313be9e543479d31113013e1dd59c6e3a, and artifact receipt 20260803T175357Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-186c738725c5. Official FATAL event 20260803T203921Z-OPS-ROOTS-REPORT-CONFORMANCE-referee-10e8fb94c7d5 and transition event 20260803T204032Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-f25ea05842a8 were committed together at 199e0ce63ae45d84ede41ed7e18c360dac50d318/tree 30bcd2f12c0cb10491f09a9f52f6c50edb4a6dcb. Packet is referee_blocked. No candidate schemas/design, implementation, tests, CI, science, semantic/N2, curvature, or record-artifact code were changed.",
+    "validation": [
+      "foundationctl check --strict PASS at 199e0ce: 30 claims, 17 packets, 374 events, 18 organs, 255 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
