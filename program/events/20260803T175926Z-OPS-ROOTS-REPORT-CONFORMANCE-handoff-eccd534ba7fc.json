@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-03T17:59:26.337884Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "d60c3133a0ee8b2113a87ae88f4d06b300f89068",
+  "content_sha256": "eccd534ba7fc793c5cc3f44425bbef66863deada5ad2a7a1b4f1fce62c8d73f7",
+  "id": "20260803T175926Z-OPS-ROOTS-REPORT-CONFORMANCE-handoff-eccd534ba7fc",
+  "kind": "handoff",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Fresh contract referee (fresh-roots-contract-referee) reviews the frozen design at commit 2b45008 before ANY implementation. Author must not self-review (role separation author/referee). After a PASS, the builder phase implements in this order: read-only resolver (roots --check / search-roots), reporting-conformance checker, the ten-row adversarial test matrix with its four passing controls, CI wiring, generated-view and stale node-count prose repair -- then a distinct fresh software referee reviews the exact built candidate and its failure paths. Also triage the record-artifact hang on program/ paths. LM-CURVATURE-ADDRESS remains separate and unopened."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260803T174703Z-claude-fable-b494f9e4",
+    "status": "complete",
+    "summary": "Freeze candidate v1.0 authored and committed at 2b45008 on fable/ops-roots-report-conformance-2026-08-03 (base 2a9ba9a, tree 3e53d5b). Four design artifacts: docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_0.md (freeze candidate), program/repositories.json, program/schema/repositories.schema.json, program/schema/search_receipt.schema.json. DESIGN ONLY -- no resolver, no conformance checker, no tests, no CI wiring authored, per the pre-review scope fence. All seven reviewed defects of parked draft ef714ac repaired: (1) the lmh_vendor consumes edge is NOT declarable -- verified dead at WAYFARING@main -- and is recorded under pending_import with its reason; (2) LATTICE-ENGINE and COMPRESSION are modelled as COMPONENTS of WAYFARING by git-common-directory identity, each with verified_at proving the subpath live at the parent canonical ref (1032 and 361 entries); (3) schema tightened to root-commit identity, unique IDs, git-ref pattern, env-NAME-only pattern making a path-shaped value unrepresentable, referential integrity, closed enums, additionalProperties false throughout; (4) resolver/checker/tests/CI specified but deliberately unimplemented; (5) count_truth records the generated/compiled registry pipeline as authoritative and source-text grepping as a smoke check, correcting the earlier draft's inverse assertion; (6) roots discovered by common-directory identity, COMPRESSION verified NOT sovereign; (7) resolver contract is strictly read-only and excludes the quarantined command surface. The search-receipt schema has demonstrated teeth: the 2026-08-02 scar replayed as a receipt is rejected by schema conditional, the same evidence scoped as scope_limited_absence is accepted, absence-with-hits is rejected, and the clean complete-scope control passes. foundationctl check --strict PASSES: 30 claims, 17 packets, 370 events, 18 organs, 255 Lean nodes. DEFECT FOUND, NOT FIXED (out of pre-review scope, reported for the implementation phase): record-artifact completed normally for the docs/ path but hangs indefinitely (SIGTERM at 60s and 120s, clean tree, no lock held, no stray process) for paths under program/ -- so only the freeze_candidate artifact is event-registered; the other three are committed in the tree but unregistered.",
+    "validation": []
+  },
+  "schema_version": 1
+}
