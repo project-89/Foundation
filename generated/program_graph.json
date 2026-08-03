@@ -1915,7 +1915,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 386,
+  "event_count": 388,
   "packets": [
     {
       "claim_ids": [
@@ -2204,6 +2204,24 @@
       "prerequisites": [],
       "priority": "P0",
       "stage": "retired",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+      "lane": "operations",
+      "prerequisites": [
+        {
+          "acceptable_stages": [
+            "retired"
+          ],
+          "packet": "OPS-ROOTS-REPORT-CONFORMANCE"
+        }
+      ],
+      "priority": "P0",
+      "stage": "proposed",
       "work_kind": "operations"
     },
     {

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-03T23:35:29.621673Z",
+  "branch": "codex/ops-roots-report-conformance-v2-2026-08-03",
+  "commit": "51d3831a9f2557ab02444aff390c6b03d45dd124",
+  "content_sha256": "ffd48a898a8a6ef20bb46f15c2641627877544a6d46c685644ecbc85f4ce9b62",
+  "id": "20260803T233529Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-handoff-ffd48a898a8a",
+  "kind": "handoff",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "claude-fable may now open its own narrow author write session on this exact descendant, limited to the v1.2 preregistration, versioned registry and schemas, captured real-execution controls, deterministic single-fault fixture generators and fixtures, aggregate freeze manifest, V2 packet artifact receipts, events, and generated views. Do not lease or modify foundationctl, tests, CI, workflows, or the software manifest until a genuinely fresh contract referee passes the exact frozen design cohort."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260803T233512Z-codex-sol-b44b3eb0",
+    "status": "complete",
+    "summary": "Bootstrap complete for fresh OPS-ROOTS-REPORT-CONFORMANCE-V2. Retired failed V1 generation at 1a5d23bab9990a0967c0ac2349841782ba2ffa6c, then introduced only the V2 packet and its content-addressed packet-created decision event at 51d3831a9f2557ab02444aff390c6b03d45dd124. Roles are fixed: claude-fable author+builder; fresh-roots-v12-contract-referee contract referee; fresh-roots-v12-software-referee built referee; foundation-ci executor; fresh-roots-v12-adjudicator adjudicator; codex-sol integrator. Hand-authored packet birth is preserved as a control-plane bootstrap scar because packet-create is absent; the causal role-replay defect remains a separate OPS backlog item. No design artifact, implementation, test, CI, science, Living Mind credit, semantic smoke, or host-security operation occurred.",
+    "validation": [
+      "Post-introduction foundationctl check --strict PASS at exact HEAD 51d3831a9f2557ab02444aff390c6b03d45dd124/tree a1d1200d80b678236411bc75d39abb74249e55a4: 30 claims, 18 packets, 387 events, 18 organs, 255 Lean nodes. foundationctl status reports active=4 and operations=1, preserving one global WIP slot for LM-CURVATURE-ADDRESS. Worktree was clean before this rendered handoff and active sessions were empty before the bootstrap session."
+    ]
+  },
+  "schema_version": 1
+}
