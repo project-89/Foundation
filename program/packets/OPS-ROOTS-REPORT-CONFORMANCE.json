@@ -64,10 +64,10 @@
       "stage": "referee_blocked"
     },
     {
-      "utc": "2026-08-03T18:20:00Z",
+      "stage": "referee_blocked",
+      "at": "2026-08-03T18:20:00Z",
       "actor": "claude-fable",
-      "action": "scope_amendment",
-      "note": "Contract referee 2026-08-03 returned FATAL on v1.0 and prescribed (point 1) a v1.1 descendant preserving v1.0, and (point 7) a frozen reporting-binding schema. Neither path was enumerated in write_scope. Added docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_1.md and program/schema/report_binding.schema.json, and marked the design cohort freeze_candidate per point 8. Recorded openly for referee scrutiny: this is the author widening their own scope, justified solely by the referee's own required repair list."
+      "reason": "Contract referee 2026-08-03 returned FATAL on v1.0 and prescribed a v1.1 descendant (point 1) and a frozen reporting-binding schema (point 7); neither path was in write_scope. Added docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_1.md and program/schema/report_binding.schema.json and marked the design cohort freeze_candidate (point 8). Recorded openly: this is the author widening their own scope, justified solely by the referee-required repair list."
     }
   ],
   "id": "OPS-ROOTS-REPORT-CONFORMANCE",
