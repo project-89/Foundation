@@ -8,22 +8,37 @@
       "status": "expected"
     },
     {
+      "bytes": 6050,
+      "commit": "59c8a7817e1475b252258df968e975dec0ac90fc",
+      "gate_role": "freeze_candidate",
       "kind": "roots-registry",
       "path": "program/repositories.json",
-      "status": "expected",
-      "gate_role": "freeze_candidate"
+      "receipt_event_id": "20260803T212622Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-efd5a2129bfe",
+      "repo": "foundation",
+      "sha256": "46962d03280e5ff9d6d0db26abcc0ddedfe44b8a6f5cb9c898f59d7935dd31f5",
+      "status": "present"
     },
     {
+      "bytes": 14893,
+      "commit": "59c8a7817e1475b252258df968e975dec0ac90fc",
+      "gate_role": "freeze_candidate",
       "kind": "roots-registry-schema",
       "path": "program/schema/repositories.schema.json",
-      "status": "expected",
-      "gate_role": "freeze_candidate"
+      "receipt_event_id": "20260803T212728Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-0be87b9717f1",
+      "repo": "foundation",
+      "sha256": "bd116904475a0b8306f4858fff459a7e0a1264c1b4da7c564820c94f2ae0340b",
+      "status": "present"
     },
     {
+      "bytes": 14853,
+      "commit": "59c8a7817e1475b252258df968e975dec0ac90fc",
+      "gate_role": "freeze_candidate",
       "kind": "search-receipt-schema",
       "path": "program/schema/search_receipt.schema.json",
-      "status": "expected",
-      "gate_role": "freeze_candidate"
+      "receipt_event_id": "20260803T212837Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-eb957a8b3927",
+      "repo": "foundation",
+      "sha256": "da6f9dff84a41e9ccd62a59fd4d3b78b000e773ccf1a8e560c1485254ccef735",
+      "status": "present"
     },
     {
       "gate_role": "built_candidate",
@@ -32,16 +47,26 @@
       "status": "expected"
     },
     {
+      "bytes": 29567,
+      "commit": "59c8a7817e1475b252258df968e975dec0ac90fc",
       "gate_role": "freeze_candidate",
       "kind": "preregistration",
       "path": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_1.md",
-      "status": "expected"
+      "receipt_event_id": "20260803T212355Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-6316f7a759d7",
+      "repo": "foundation",
+      "sha256": "83d6b0d0378fb0cadbec9fcd8cd6171cc3f64ddb8c21ec2230764e582d5744c4",
+      "status": "present"
     },
     {
+      "bytes": 15868,
+      "commit": "59c8a7817e1475b252258df968e975dec0ac90fc",
       "gate_role": "freeze_candidate",
       "kind": "report-binding-schema",
       "path": "program/schema/report_binding.schema.json",
-      "status": "expected"
+      "receipt_event_id": "20260803T212942Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-fc9367172c9f",
+      "repo": "foundation",
+      "sha256": "acda7823bfd95904b520bf57bec9fca70f547087d93e7f7f126e9d188a74eed0",
+      "status": "present"
     }
   ],
   "claim_ids": [
