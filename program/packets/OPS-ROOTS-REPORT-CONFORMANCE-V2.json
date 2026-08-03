@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration",
+      "path": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_2.md",
+      "status": "expected"
+    },
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "freeze-cohort-manifest",
+      "path": "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_FREEZE_MANIFEST.json",
+      "status": "expected"
+    },
+    {
+      "gate_role": "built_candidate",
+      "kind": "software-manifest",
+      "path": "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_SOFTWARE_MANIFEST.json",
+      "status": "expected"
+    }
+  ],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "historical_inputs": {
+    "authority": "historical-negative-input-only",
+    "design_cohort_commit": "59c8a7817e1475b252258df968e975dec0ac90fc",
+    "design_cohort_tree": "f378c45ce39ee9a6039616a0fae178d5ba8cf976",
+    "disposition": "independent-read-only-FATAL; official referee event unavailable because current role-assignment replay is retroactive",
+    "excluded_receipt_event_ids": [
+      "20260803T212355Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-6316f7a759d7",
+      "20260803T212622Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-efd5a2129bfe",
+      "20260803T212728Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-0be87b9717f1",
+      "20260803T212837Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-eb957a8b3927",
+      "20260803T212942Z-OPS-ROOTS-REPORT-CONFORMANCE-artifact-fc9367172c9f"
+    ],
+    "failure_handoff_event_id": "20260803T223514Z-OPS-ROOTS-REPORT-CONFORMANCE-handoff-f266aeb5215d",
+    "freeze_cohort_eligible": false,
+    "head": "14325cfd9a6d37f7b7a2288ee0c59972da22ca26",
+    "retirement_commit": "1a5d23bab9990a0967c0ac2349841782ba2ffa6c",
+    "source_packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+    "tree": "2c8075c0609250d3cf8bc3d8205d41b27b5cd8c1"
+  },
+  "history": [
+    {
+      "actor": "codex-sol",
+      "at": "2026-08-03T23:25:14.051086Z",
+      "event_id": "20260803T232514Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-decision-2dc6de55f070",
+      "initial": true,
+      "reason": "Open a fresh, minimal operations generation after retiring the twice-failed unimplemented v1.0/v1.1 packet. V2 converts search and report evidence from writer assertions into execution-captured, content-bound objects; no prior artifact or review authority transfers.",
+      "stage": "proposed"
+    }
+  ],
+  "id": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+  "lane": "operations",
+  "next_action": "After the exact two-path packet-birth commit passes strict validation, the assigned integrator must open a narrow events/generated-view lease and durably hand off the bootstrap. Only then may claude-fable open an author lease limited to the v1.2 preregistration, versioned registry and schemas, captured controls, deterministic fixture generators, freeze manifest, packet receipts, events, and generated views. No foundationctl, test, CI, or software implementation may begin until a fresh contract referee passes the exact frozen cohort.",
+  "objective": "Deliver a small, execution-bound canonical-root registry and generated-report checker whose controls are captured from real read-only executions, whose adversaries are deterministic single-fault mutations, and whose complete design cohort is frozen through one lifecycle-receipted manifest.",
+  "prerequisites": [
+    {
+      "acceptable_stages": [
+        "retired"
+      ],
+      "packet": "OPS-ROOTS-REPORT-CONFORMANCE"
+    }
+  ],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "fresh-roots-v12-adjudicator",
+    "author": "claude-fable",
+    "builder": "claude-fable",
+    "built_rig_referee": "fresh-roots-v12-software-referee",
+    "executor": "foundation-ci",
+    "integrator": "codex-sol",
+    "orchestrator": "michael",
+    "referee": "fresh-roots-v12-contract-referee"
+  },
+  "stage": "proposed",
+  "success_criteria": [
+    "Search scope is canonical refs only: exactly one fully qualified canonical ref, resolved commit, and tree per registered sovereign root. All-refs, branch-union, and worktree-union domains are unrepresentable. Program-wide absence requires the searched root-ID set to equal the registered sovereign-root set and requires omitted and unavailable roots to be empty.",
+    "Only deterministic generated reports are conformant. Annotated prose mode, hand-authored governed spans, free-form verdicts, and verdict exemptions do not exist in the v1.2 contract.",
+    "Every positive search-control fixture is captured from an actual read-only process execution. Raw stdout, stderr, exit status, argv, stdin or query, filters, tool identity, and resolved Git objects are preserved and content-bound; no result body or result count is hand-authored.",
+    "Every rejecting fixture is produced by a pinned deterministic generator as exactly one named semantic-fault mutation of a named captured positive control. The manifest binds the parent control, mutation operator, generated bytes, and expected rejection; unchanged controls must pass.",
+    "Each receipt binds and cross-validates the raw argv byte vector, stdin or query bytes, include and exclude filters, resolved root IDs, canonical refs, commits and trees, raw stdout and stderr, result paths and counts, tool bytes and version, and exit status. Any missing or inconsistent member fails closed.",
+    "For every governed report value, the selected source value's canonical rendered bytes equal the designated report-span bytes exactly. The complete generated report bytes and digest are also bound, and a typed slot manifest forbids selecting an intermediate or wrong-role field.",
+    "One lifecycle-receipted freeze manifest binds the exact path, Git blob, byte count, and SHA-256 of the versioned registry, every schema, every generator, every fixture, the pinned toolchain, renderer, template, and every other design input. No unmanifested design input can authorize freezing.",
+    "All V2 freeze candidates are introduced after V2 packet birth and use new receipts. No v1.0/v1.1 receipt, artifact object, or freeze authority is reused; the retired lineage is historical negative input only.",
+    "A genuinely fresh contract referee reviews the exact design cohort before implementation. A different genuinely fresh software referee reviews the exact built candidate and failure paths. The author is not either referee or the adjudicator, and the builder is not the software referee.",
+    "The packet grants operations evidence only and authorizes no science, empirical result, theorem, Living Mind capability, architecture-rung credit, hostile semantic smoke, or host-security probing."
+  ],
+  "title": "Execution-bound cross-root scope and generated-report conformance",
+  "work_kind": "operations",
+  "write_scope": [
+    "foundationctl",
+    "program/packets/OPS-ROOTS-REPORT-CONFORMANCE-V2.json",
+    "program/repositories_v1_2.json",
+    "program/schema/repositories_v1_2.schema.json",
+    "program/schema/search_receipt_v1_2.schema.json",
+    "program/schema/report_binding_v1_2.schema.json",
+    "program/schema/roots_report_conformance_manifest_v1_2.schema.json",
+    "tests/fixtures/roots_report_conformance_v1_2",
+    "tests/fixture_generators/roots_report_conformance_v1_2",
+    "tests/test_foundationctl.py",
+    "tests/test_foundationctl_integration.py",
+    "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_2.md",
+    "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_FREEZE_MANIFEST.json",
+    "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_CONTRACT_REFEREE.md",
+    "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_SOFTWARE_MANIFEST.json",
+    "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_SOFTWARE_REFEREE.md",
+    "ci/check.sh",
+    ".github/workflows/foundation-ci.yml",
+    "generated/program_status.md",
+    "generated/program_graph.json",
+    "program/events"
+  ]
+}
