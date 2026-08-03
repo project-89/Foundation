@@ -1,0 +1,26 @@
+{
+  "actor": "codex-program-custody-integrator",
+  "at": "2026-08-03T01:38:37.642355Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "564e5f4d07dac6769abad4232be651e9ab79f5a2",
+  "content_sha256": "19f345bbef64b5b49584819f404dbdb5e2b3d5aee517406a3ab418f5edd40e48",
+  "id": "20260803T013837Z-OPS-PROGRAM-INTEGRATION-CUSTODY-handoff-19f345bbef64",
+  "kind": "handoff",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "With custody retired, program lead may block and reopen OPS-CONTROL-PLANE as a versioned roots and reporting-conformance successor."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260803T013532Z-codex-program-custody-integrator-6d1f42bc",
+    "status": "complete",
+    "summary": "OPS-PROGRAM-INTEGRATION-CUSTODY retired after explicit V1.3.5 BUILD-STOP. M0/M1 ancestry and the later 98e8f53 fixture repair remain preserved, but no exact-C full-CI/build PASS, execution, science, claim, theorem, or rung credit is asserted.",
+    "validation": [
+      "./foundationctl check --strict PASS at 564e5f4: 30 claims, 16 packets, 364 events, 18 organs, 255 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
