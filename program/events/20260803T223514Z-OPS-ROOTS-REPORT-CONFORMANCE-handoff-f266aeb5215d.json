@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-03T22:35:14.569703Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "338fa26a7f6282e29cdc4977fec57cceb135a60b",
+  "content_sha256": "f266aeb5215d31e4534c082eff71d6274d9d3164d210fc9f543d13d38a656882",
+  "id": "20260803T223514Z-OPS-ROOTS-REPORT-CONFORMANCE-handoff-f266aeb5215d",
+  "kind": "handoff",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Do not reuse the old referee actor and do not edit immutable events. Repair role-assignment replay causally under a separately reviewed OPS control-plane generation, or open a new versioned packet whose fresh role assignments do not reinterpret this packet's history; then record the independently established v1.1 FATAL."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260803T223045Z-codex-sol-2b30b52f",
+    "status": "blocked",
+    "summary": "Attempted custody-only assignment of a genuinely new v1.1 referee, then restored the exact packet bytes after prospective validation failed. Current Foundation validation applies the present roles.referee assignment retroactively to immutable v1.0 referee, transition, and handoff events; changing the actor makes those historical events invalid. No design artifact, receipt, packet history, or lifecycle stage was changed.",
+    "validation": [
+      "Failed handoff emitted no event and no generated mutation; packet restored byte-for-byte; independent read-only review verdict FATAL; no implementation, tests, CI, science, semantic/N2, curvature, or security-probe action."
+    ]
+  },
+  "schema_version": 1
+}
