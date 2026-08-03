@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-03T01:49:12.330589Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "c8c469fcfa05e3ece275b56817f27866b24fc5c5",
+  "content_sha256": "ac6e0d19712bdb357c9d20c9539455841fb0523d7cc34dd644adc9915fe4fdca",
+  "id": "20260803T014912Z-OPS-CONTROL-PLANE-handoff-ac6e0d19712b",
+  "kind": "handoff",
+  "packet": "OPS-CONTROL-PLANE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Create a narrow roots and reporting-conformance operations packet with truthful Fable author/builder roles and fresh referees; then open LM-CURVATURE-ADDRESS in the remaining global slot."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260803T014622Z-codex-sol-302cc656",
+    "status": "complete",
+    "summary": "OPS-CONTROL-PLANE retired as a sealed no-execution generation. Its verified software artifact and historical reviews remain immutable; no execution or scientific promotion occurred. A fresh packet is required because changing current role assignments would invalidate historical transition-role bindings.",
+    "validation": [
+      "./foundationctl check --strict PASS at c8c469f: 30 claims, 16 packets, 368 events, 18 organs, 255 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
