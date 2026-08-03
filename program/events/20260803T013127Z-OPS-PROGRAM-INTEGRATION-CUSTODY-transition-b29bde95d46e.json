@@ -1,0 +1,19 @@
+{
+  "actor": "codex-program-custody-builder",
+  "at": "2026-08-03T01:31:27.781027Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+  "content_sha256": "b29bde95d46e2084273eda8c987a7c19d499667c87b3b0e350841289f10e5ffc",
+  "id": "20260803T013127Z-OPS-PROGRAM-INTEGRATION-CUSTODY-transition-b29bde95d46e",
+  "kind": "transition",
+  "packet": "OPS-PROGRAM-INTEGRATION-CUSTODY",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "building",
+    "reason": "BUILD-STOP: frozen v1.3 defines tested candidate C as exact M1 74e204b448338604a978a7e9578c033baf7fb91b/tree 6a5dd4617a5fa9f0104e5cbfbca9d406e2ebd050 and requires one exact-C full CI receipt. No such receipt exists. Post-M1 98e8f53eada49a1b25ac9479f6adeec3dc2f9710/tree 8af8876dc69b649f962b5abf9aa132bc96489416 changes two test files and is not an allowed governance descendant. A diagnostic CI at 98e8f53 was stopped during Gate 0 before completion; immutable partial log 57547 bytes SHA-256 afe80b8981afe1b1cb71646ece81b29eec691c0571d47562fd42a0c07c7a8431. No build PASS, execution, scientific claim, or rung credit.",
+    "role": "builder",
+    "session": "20260803T012935Z-codex-program-custody-builder-b1440d60",
+    "to": "blocked"
+  },
+  "schema_version": 1
+}
