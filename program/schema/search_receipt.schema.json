@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://project89.org/foundation/search_receipt.schema.json",
-  "title": "Cross-root search receipt",
-  "description": "The evidence object a cross-root search must emit before any absence may be asserted. Its central rule is structural, not advisory: a receipt whose scope is incomplete CANNOT express a program-wide absence claim. Exists because on 2026-08-02 an absence observed in one root was published as a finding about another.",
+  "title": "Cross-root search receipt (v1.1.0)",
+  "description": "The evidence object a cross-root search must emit before any absence may be asserted. Exists because on 2026-08-02 an absence observed in one root was published as a finding about another. WHAT THIS SCHEMA DOES AND DOES NOT DO: pure JSON Schema cannot compare a value at one instance location to a value at another, cannot enforce uniqueness by a selected key (uniqueItems compares whole items), cannot express set equality, and cannot read Git or the filesystem. The v1.0 claim that this schema alone made partial-scope-as-total unrepresentable was FALSE and is retracted. The property is delivered by FOUR layers together: (1) this schema, judged by the pinned Draft 2020-12 validator named in tool.validator; (2) the cross-object checks enumerated in x-validator-obligations; (3) Git verification of every declared object; (4) the committed fixtures under tests/fixtures/roots_registry. Under a program-wide absence claim this schema reduces the partition obligation to exactly one residual set equality -- {roots_searched[*].root_id} = registry_root_ids -- which is obligation VO-1.",
   "type": "object",
   "required": [
     "schema_version",
     "registry",
+    "registry_root_ids",
     "tool",
     "query",
     "filters",
@@ -17,32 +18,94 @@
     "conclusion"
   ],
   "additionalProperties": false,
+  "x-validator-obligations": [
+    {
+      "id": "VO-1",
+      "statement": "PARTITION: {roots_searched[*].root_id}, {roots_omitted[*].root_id} and {roots_unavailable[*].root_id} are pairwise disjoint and their union equals registry_root_ids.",
+      "why_not_schema": "JSON Schema cannot express set equality or set operations across instance locations.",
+      "fixtures": ["S_A17_partition_incomplete.json", "S_A7B_referee_bypass.json"]
+    },
+    {
+      "id": "VO-2",
+      "statement": "REGISTRY UNIVERSE: the document at registry.path hashes to registry.sha256, declares registry.registry_version, and its roots[*].id set equals registry_root_ids exactly.",
+      "why_not_schema": "Requires reading another document and comparing sets.",
+      "fixtures": ["S_A18_declared_universe_mismatch.json"]
+    },
+    {
+      "id": "VO-3",
+      "statement": "UNIQUE SEARCHED IDS: roots_searched[*].root_id are pairwise distinct. uniqueItems is necessary but not sufficient -- it compares whole objects.",
+      "why_not_schema": "uniqueItems has whole-item semantics; there is no unique-by-key keyword.",
+      "fixtures": ["S_A16_duplicate_searched_root_id.json"]
+    },
+    {
+      "id": "VO-4",
+      "statement": "ROOT IDENTITY: for every searched/omitted/unavailable root_id, the receipt's root_commit equals the bound registry's root_commit for that id.",
+      "why_not_schema": "Cross-document value comparison.",
+      "fixtures": ["S_A18_declared_universe_mismatch.json"]
+    },
+    {
+      "id": "VO-5",
+      "statement": "CANONICAL-OBJECT CORRESPONDENCE: resolved_commit is the tip of resolved_ref; resolved_tree is that commit's tree; resolved_is_canonical is true if and only if resolved_commit equals the tip of canonical_ref; ahead/behind/dirty are recomputed, never trusted.",
+      "why_not_schema": "Requires reading Git objects.",
+      "fixtures": ["S_A6_noncanonical_resolution.json"]
+    },
+    {
+      "id": "VO-6",
+      "statement": "ABSENCE COMPLETENESS: a program_wide_absence additionally requires that VO-1 holds with empty omitted/unavailable sets, so that every registry root was actually searched. The zero-result, zero-omission, zero-unavailable, complete-scope and exit_status==0 halves of this rule ARE schema-decidable and are encoded below.",
+      "why_not_schema": "The residual 'every registry root' half is VO-1.",
+      "fixtures": ["S_A7B_referee_bypass.json", "S_A7_partial_scope_program_wide.json", "S_C3_complete_scope_absence.json"]
+    },
+    {
+      "id": "VO-18",
+      "statement": "TOOLCHAIN: these schemas MUST be judged by a full Draft 2020-12 implementation (see tests/fixtures/roots_registry/TOOLCHAIN.json). foundationctl.schema_errors implements only a subset (type/const/enum/minLength/pattern/format/minItems/uniqueItems/items/required/properties/additionalProperties) and silently ignores $ref, $defs, allOf, anyOf, oneOf, if/then, maxItems, minimum and maximum -- every load-bearing rule in this file. It MUST NOT be used to validate this schema.",
+      "why_not_schema": "A schema cannot constrain the engine that reads it.",
+      "fixtures": ["TOOLCHAIN.json"]
+    }
+  ],
   "$defs": {
     "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-    "identifier": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$" }
+    "identifier": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$", "minLength": 2, "maxLength": 64 }
   },
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0.0" },
+    "schema_version": { "type": "string", "const": "1.1.0" },
     "registry": {
       "type": "object",
-      "description": "Which registry defined the universe of roots. Without this, 'all roots' is unfalsifiable.",
+      "description": "Which registry defined the universe of roots. Without this, 'all roots' is unfalsifiable. The digest is checked against the file by VO-2, never by this schema.",
       "required": ["path", "sha256", "registry_version"],
       "additionalProperties": false,
       "properties": {
         "path": { "type": "string", "minLength": 1 },
         "sha256": { "$ref": "#/$defs/sha256" },
-        "registry_version": { "type": "string" }
+        "registry_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
       }
+    },
+    "registry_root_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/identifier" },
+      "description": "THE COMPLETE ROOT SET of the bound registry, transcribed into the receipt so the partition obligation has a left-hand side that lives inside the object. This is a WRITER ASSERTION: the schema cannot check it against the registry. VO-2 does."
     },
     "tool": {
       "type": "object",
-      "required": ["name", "version", "invocation_sha256"],
+      "required": ["name", "version", "invocation_sha256", "validator"],
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "version": { "type": "string", "minLength": 1 },
-        "invocation_sha256": { "$ref": "#/$defs/sha256" }
+        "invocation_sha256": { "$ref": "#/$defs/sha256" },
+        "validator": {
+          "type": "object",
+          "description": "The pinned schema engine that judged this receipt. Recorded because the same document validates differently under a partial implementation.",
+          "required": ["implementation", "version", "dialect"],
+          "additionalProperties": false,
+          "properties": {
+            "implementation": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 },
+            "dialect": { "type": "string", "const": "https://json-schema.org/draft/2020-12/schema" }
+          }
+        }
       }
     },
     "query": {
@@ -59,7 +122,7 @@
     },
     "filters": {
       "type": "object",
-      "required": ["include_paths", "exclude_paths"],
+      "required": ["include_paths", "exclude_paths", "ref_domain"],
       "additionalProperties": false,
       "properties": {
         "include_paths": { "type": "array", "items": { "type": "string" } },
@@ -67,7 +130,7 @@
         "ref_domain": {
           "type": "string",
           "enum": ["canonical_ref_only", "all_local_branches", "all_refs_including_worktrees"],
-          "description": "WHICH refs were searched. An absence at canonical_ref says nothing about branches, and vice versa."
+          "description": "WHICH refs were searched. MANDATORY in v1.1.0 (it was optional in v1.0, which is half of finding F1): an absence at canonical_ref says nothing about branches, and vice versa."
         }
       }
     },
@@ -77,14 +140,29 @@
       "uniqueItems": true,
       "items": {
         "type": "object",
-        "required": ["root_id", "root_commit", "resolved_ref", "resolved_commit", "resolved_tree", "result_count"],
+        "required": [
+          "root_id",
+          "root_commit",
+          "canonical_ref",
+          "resolved_ref",
+          "resolved_commit",
+          "resolved_tree",
+          "resolved_is_canonical",
+          "checkout_head",
+          "ahead",
+          "behind",
+          "dirty",
+          "result_count"
+        ],
         "additionalProperties": false,
         "properties": {
           "root_id": { "$ref": "#/$defs/identifier" },
           "root_commit": { "$ref": "#/$defs/sha1" },
-          "resolved_ref": { "type": "string" },
+          "canonical_ref": { "type": "string", "minLength": 1, "description": "The ref the registry declares canonical for this root, transcribed so resolved_is_canonical is meaningful inside the object." },
+          "resolved_ref": { "type": "string", "minLength": 1 },
           "resolved_commit": { "$ref": "#/$defs/sha1" },
           "resolved_tree": { "$ref": "#/$defs/sha1" },
+          "resolved_is_canonical": { "type": "boolean", "description": "WRITER ASSERTION that resolved_commit is the tip of canonical_ref. Recomputed by VO-5. Making it an explicit required boolean means a non-canonical search can no longer be silent." },
           "checkout_head": { "$ref": "#/$defs/sha1" },
           "ahead": { "type": "integer", "minimum": 0 },
           "behind": { "type": "integer", "minimum": 0 },
@@ -96,7 +174,7 @@
     "roots_omitted": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Roots in the registry that this search did NOT cover. Non-empty here forbids a program-wide claim.",
+      "description": "Roots in the registry that this search did NOT cover. Non-empty here forbids a program-wide claim. Self-reported; VO-1 is what stops an empty list from lying.",
       "items": {
         "type": "object",
         "required": ["root_id", "reason"],
@@ -122,7 +200,7 @@
         }
       }
     },
-    "exit_status": { "type": "integer" },
+    "exit_status": { "type": "integer", "description": "The search tool's exit status. Any absence claim requires 0: a crashed or truncated search is not evidence of absence." },
     "conclusion": {
       "type": "object",
       "required": ["claim_type", "scope", "text"],
@@ -131,7 +209,7 @@
         "claim_type": {
           "type": "string",
           "enum": ["present", "scope_limited_absence", "program_wide_absence", "indeterminate"],
-          "description": "'program_wide_absence' is the ONLY claim that entitles a reader to say the program does not contain something, and the conditional below makes it unreachable unless every registry root was searched with zero omissions and zero unavailables."
+          "description": "'program_wide_absence' is the only claim that entitles a reader to say the program does not contain something."
         },
         "scope": { "type": "string", "enum": ["complete", "partial"] },
         "text": { "type": "string", "minLength": 1 }
@@ -140,12 +218,13 @@
   },
   "allOf": [
     {
-      "description": "STRUCTURAL RULE: incomplete scope cannot yield a program-wide absence claim.",
+      "title": "R1",
+      "description": "Declared incompleteness cannot yield a program-wide absence claim.",
       "if": {
         "anyOf": [
-          { "properties": { "roots_omitted": { "minItems": 1 } }, "required": ["roots_omitted"] },
-          { "properties": { "roots_unavailable": { "minItems": 1 } }, "required": ["roots_unavailable"] },
-          { "properties": { "conclusion": { "properties": { "scope": { "const": "partial" } } } } }
+          { "required": ["roots_omitted"], "properties": { "roots_omitted": { "minItems": 1 } } },
+          { "required": ["roots_unavailable"], "properties": { "roots_unavailable": { "minItems": 1 } } },
+          { "required": ["conclusion"], "properties": { "conclusion": { "required": ["scope"], "properties": { "scope": { "const": "partial" } } } } }
         ]
       },
       "then": {
@@ -157,17 +236,53 @@
       }
     },
     {
-      "description": "A program-wide absence additionally requires complete scope AND zero hits in every searched root.",
+      "title": "R2",
+      "description": "A program-wide absence requires complete scope, no omissions, no unavailables, zero hits everywhere, and a clean exit. What remains after this rule is exactly the set equality of VO-1.",
       "if": {
-        "properties": { "conclusion": { "properties": { "claim_type": { "const": "program_wide_absence" } }, "required": ["claim_type"] } },
-        "required": ["conclusion"]
+        "required": ["conclusion"],
+        "properties": { "conclusion": { "required": ["claim_type"], "properties": { "claim_type": { "const": "program_wide_absence" } } } }
       },
       "then": {
         "properties": {
           "conclusion": { "properties": { "scope": { "const": "complete" } } },
           "roots_omitted": { "maxItems": 0 },
           "roots_unavailable": { "maxItems": 0 },
-          "roots_searched": { "items": { "properties": { "result_count": { "const": 0 } } } }
+          "roots_searched": { "items": { "properties": { "result_count": { "const": 0 } } } },
+          "exit_status": { "const": 0 }
+        }
+      }
+    },
+    {
+      "title": "R3",
+      "description": "ANY absence claim -- program-wide or scope-limited -- requires a successful exit. Closes half of finding F1.",
+      "if": {
+        "required": ["conclusion"],
+        "properties": { "conclusion": { "required": ["claim_type"], "properties": { "claim_type": { "enum": ["program_wide_absence", "scope_limited_absence"] } } } }
+      },
+      "then": { "properties": { "exit_status": { "const": 0 } } }
+    },
+    {
+      "title": "R4",
+      "description": "A canonical-ref-only search cannot report a root resolved off canonical ref. Closes the resolved_ref='not-main' half of finding F1 at schema level.",
+      "if": {
+        "required": ["filters"],
+        "properties": { "filters": { "required": ["ref_domain"], "properties": { "ref_domain": { "const": "canonical_ref_only" } } } }
+      },
+      "then": {
+        "properties": { "roots_searched": { "items": { "properties": { "resolved_is_canonical": { "const": true } } } } }
+      }
+    },
+    {
+      "title": "R5",
+      "description": "Complete scope means nothing was omitted or unavailable, whatever the claim type.",
+      "if": {
+        "required": ["conclusion"],
+        "properties": { "conclusion": { "required": ["scope"], "properties": { "scope": { "const": "complete" } } } }
+      },
+      "then": {
+        "properties": {
+          "roots_omitted": { "maxItems": 0 },
+          "roots_unavailable": { "maxItems": 0 }
         }
       }
     }

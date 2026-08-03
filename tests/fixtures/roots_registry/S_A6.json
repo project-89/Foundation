@@ -1,0 +1,90 @@
+{
+  "fixture_id": "S_A6",
+  "title": "canonical-ref-only search reporting a non-canonical resolution",
+  "target_schema": "program/schema/search_receipt.schema.json",
+  "expect": "reject",
+  "scope_of_expectation": "full_validator",
+  "schema_verdict": "reject",
+  "decided_by": "schema",
+  "obligations": [
+    "VO-5"
+  ],
+  "reason": "A6 from v1.0 section 7: primary-checkout substitution. The FOUNDATION checkout sits inside WAYFARING and routinely holds a non-canonical branch; on 2026-08-02 reading it as canonical produced a published accusation. Rule R4 makes the combination unrepresentable at schema level; VO-5 is what stops resolved_is_canonical from simply being lied about.",
+  "instance": {
+    "schema_version": "1.1.0",
+    "registry": {
+      "path": "program/repositories.json",
+      "sha256": "46962d03280e5ff9d6d0db26abcc0ddedfe44b8a6f5cb9c898f59d7935dd31f5",
+      "registry_version": "1.1.0"
+    },
+    "registry_root_ids": [
+      "FOUNDATION",
+      "WAYFARING"
+    ],
+    "tool": {
+      "name": "foundationctl search-roots",
+      "version": "unbuilt-design-v1.1.0",
+      "invocation_sha256": "bc387ed089697c2cba6ccd60727ef72f02724430c5111efe6a92961b089e3639",
+      "validator": {
+        "implementation": "python-jsonschema",
+        "version": "4.25.1",
+        "dialect": "https://json-schema.org/draft/2020-12/schema"
+      }
+    },
+    "query": {
+      "bytes_base64": "V0VJR0hURUQtVk9SVElDSVRZLUdSQURJRU5U",
+      "sha256": "c601088fb653efda1e2e4f5ec2d05e34a859d7a73e1b0f2e7c84f062ae366c7d",
+      "kind": "fixed_string",
+      "case_insensitive": false
+    },
+    "filters": {
+      "include_paths": [],
+      "exclude_paths": [],
+      "ref_domain": "canonical_ref_only"
+    },
+    "roots_searched": [
+      {
+        "root_id": "FOUNDATION",
+        "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec",
+        "canonical_ref": "main",
+        "resolved_ref": "fable/some-worktree-branch",
+        "resolved_commit": "1111111111111111111111111111111111111111",
+        "resolved_tree": "2222222222222222222222222222222222222222",
+        "resolved_is_canonical": false,
+        "checkout_head": "1111111111111111111111111111111111111111",
+        "ahead": 0,
+        "behind": 12,
+        "dirty": false,
+        "result_count": 3
+      },
+      {
+        "root_id": "WAYFARING",
+        "root_commit": "8815f291814c23ed45103d26e5bf891e0461b5bc",
+        "canonical_ref": "main",
+        "resolved_ref": "main",
+        "resolved_commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "resolved_tree": "2442f6bc3d77138f35410b412c8fdec2b85253a2",
+        "resolved_is_canonical": true,
+        "checkout_head": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "ahead": 0,
+        "behind": 0,
+        "dirty": false,
+        "result_count": 0
+      }
+    ],
+    "roots_omitted": [],
+    "roots_unavailable": [],
+    "exit_status": 0,
+    "conclusion": {
+      "claim_type": "present",
+      "scope": "complete",
+      "text": "Three matches in FOUNDATION."
+    }
+  },
+  "schema_errors_observed": [
+    {
+      "path": "/roots_searched/0/resolved_is_canonical",
+      "message": "True was expected"
+    }
+  ]
+}

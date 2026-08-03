@@ -1,0 +1,79 @@
+{
+  "fixture_id": "B_A20",
+  "title": "annotated report with numeric tokens that no binding covers",
+  "target_schema": "program/schema/report_binding.schema.json",
+  "expect": "reject",
+  "scope_of_expectation": "full_validator",
+  "schema_verdict": "accept",
+  "decided_by": "cross_object_check",
+  "obligations": [
+    "VO-15"
+  ],
+  "reason": "The report named here is the real v1.0 preregistration, which contains many numeric tokens (1032, 361, 89, 8, 2026, ...) and exactly one binding with an empty exemptions list. The schema accepts, because coverage is interval-and-regex algebra over the report bytes, not a schema property. VO-15 rejects. This is what stops 'bind one number and call the document governed'.",
+  "instance": {
+    "schema_version": "1.1.0",
+    "report": {
+      "sovereign_root": {
+        "root_id": "FOUNDATION",
+        "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec"
+      },
+      "commit": "e050fe9c45069d883c0b35a24a475e509baa576b",
+      "tree": "f35f97bf2a1d7991690e479f2e1d67d640829f4e",
+      "path": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_0.md",
+      "blob": "fb0db60e2694267aa070e46a515e36a9a414e29d",
+      "sha256": "3c67074ca7da8fe43c987fef46c4ccc8f302cbe94e4547b7c646665a088335b9",
+      "bytes": 10572,
+      "encoding": "utf-8",
+      "binding_mode": "annotated"
+    },
+    "governed_field_rule": {
+      "numeric_token_regex": "[0-9]+(?:[.,][0-9]+)*(?:[eE][+-]?[0-9]+)?%?",
+      "regex_semantics": "leftmost_longest_nonoverlapping",
+      "verdict_lexicon": [
+        "PASS",
+        "PASS-WITH-PUNCHES",
+        "FAIL",
+        "FATAL",
+        "CONFIRMED",
+        "CONFIRMED-NARROW",
+        "REFUTED",
+        "FALSIFIED",
+        "RETRACTED",
+        "VOID",
+        "INCONCLUSIVE"
+      ],
+      "exemptions": []
+    },
+    "bindings": [
+      {
+        "binding_id": "compression-entry-count",
+        "report_span": {
+          "byte_start": 3040,
+          "byte_end": 3044
+        },
+        "source": {
+          "sovereign_root": {
+            "root_id": "FOUNDATION",
+            "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec"
+          },
+          "commit": "e050fe9c45069d883c0b35a24a475e509baa576b",
+          "tree": "f35f97bf2a1d7991690e479f2e1d67d640829f4e",
+          "path": "program/repositories.json",
+          "blob": "f4740e3db51f0ca08b125059c670e6dfe811d4d1"
+        },
+        "selection": {
+          "semantics": "canonical_json_value",
+          "json_pointer": "/components/0/verified_at/entry_count",
+          "canonicalization": "RFC8785-JCS",
+          "value_type": "number"
+        },
+        "digest": {
+          "algorithm": "sha256",
+          "value": "340ab11db8d1a7435cb4b4a0492a9eee7b8e388e3e4a1714bcd3b69df3d8f1e1",
+          "over": "canonical_json_serialization"
+        },
+        "rendered_text": "1032"
+      }
+    ]
+  }
+}

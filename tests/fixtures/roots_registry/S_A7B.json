@@ -1,0 +1,84 @@
+{
+  "fixture_id": "S_A7B",
+  "title": "MANDATORY NEGATIVE: the referee's exact v1.0 bypass",
+  "target_schema": "program/schema/search_receipt.schema.json",
+  "expect": "reject",
+  "scope_of_expectation": "full_validator",
+  "schema_verdict": "reject",
+  "decided_by": "schema",
+  "obligations": [
+    "VO-1",
+    "VO-6"
+  ],
+  "reason": "The counterexample from the 2026-08-03 FATAL, verbatim: only FOUNDATION in roots_searched while the registry names two roots; roots_omitted=[] and roots_unavailable=[] self-reported; no filters.ref_domain; resolved_ref='not-main' with syntactically shaped commit/tree ids; exit_status=17; conclusion program_wide_absence at complete scope. Under v1.0 this validated. Under v1.1 the pinned schema rejects it at three independent points -- filters.ref_domain is now required, rule R2 forces exit_status==0 under a program-wide absence, and rule R3 forces exit_status==0 under ANY absence claim -- and VO-1 rejects it a fourth time on the partition. Removing any one repair still leaves it rejected.",
+  "instance": {
+    "schema_version": "1.1.0",
+    "registry": {
+      "path": "program/repositories.json",
+      "sha256": "46962d03280e5ff9d6d0db26abcc0ddedfe44b8a6f5cb9c898f59d7935dd31f5",
+      "registry_version": "1.1.0"
+    },
+    "registry_root_ids": [
+      "FOUNDATION",
+      "WAYFARING"
+    ],
+    "tool": {
+      "name": "foundationctl search-roots",
+      "version": "unbuilt-design-v1.1.0",
+      "invocation_sha256": "bc387ed089697c2cba6ccd60727ef72f02724430c5111efe6a92961b089e3639",
+      "validator": {
+        "implementation": "python-jsonschema",
+        "version": "4.25.1",
+        "dialect": "https://json-schema.org/draft/2020-12/schema"
+      }
+    },
+    "query": {
+      "bytes_base64": "V0VJR0hURUQtVk9SVElDSVRZLUdSQURJRU5U",
+      "sha256": "c601088fb653efda1e2e4f5ec2d05e34a859d7a73e1b0f2e7c84f062ae366c7d",
+      "kind": "fixed_string",
+      "case_insensitive": false
+    },
+    "filters": {
+      "include_paths": [],
+      "exclude_paths": []
+    },
+    "roots_searched": [
+      {
+        "root_id": "FOUNDATION",
+        "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec",
+        "canonical_ref": "main",
+        "resolved_ref": "not-main",
+        "resolved_commit": "1111111111111111111111111111111111111111",
+        "resolved_tree": "2222222222222222222222222222222222222222",
+        "resolved_is_canonical": false,
+        "checkout_head": "1111111111111111111111111111111111111111",
+        "ahead": 0,
+        "behind": 0,
+        "dirty": false,
+        "result_count": 0
+      }
+    ],
+    "roots_omitted": [],
+    "roots_unavailable": [],
+    "exit_status": 17,
+    "conclusion": {
+      "claim_type": "program_wide_absence",
+      "scope": "complete",
+      "text": "No match for the query in any registry root at canonical ref."
+    }
+  },
+  "schema_errors_observed": [
+    {
+      "path": "/exit_status",
+      "message": "0 was expected"
+    },
+    {
+      "path": "/exit_status",
+      "message": "0 was expected"
+    },
+    {
+      "path": "/filters",
+      "message": "'ref_domain' is a required property"
+    }
+  ]
+}

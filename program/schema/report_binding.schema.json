@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/report_binding.schema.json",
+  "title": "Reporting-conformance binding (v1.1.0)",
+  "description": "Closes finding F6: reporting conformance was prose, so two implementations could disagree while both claimed conformance. This object freezes, for one governed report, the sovereign root identity and artifact blob identity of every source it quotes, the JSON Pointer into that source, WHETHER the pointer selects a raw lexical byte span or a canonically serialized JSON value, the canonicalization and digest algorithm used for non-string values, the renderer/template identity, and a DECIDABLE rule for what counts as a governed figure or verdict. WHAT THIS SCHEMA DOES AND DOES NOT DO: it fixes the vocabulary and requires every field. It cannot recompute a digest, read a Git blob, regenerate a report, or check that spans partition the report -- those are obligations VO-14 through VO-16, exercised by the fixtures under tests/fixtures/roots_registry.",
+  "type": "object",
+  "required": ["schema_version", "report", "governed_field_rule", "bindings"],
+  "additionalProperties": false,
+  "x-validator-obligations": [
+    {
+      "id": "VO-14",
+      "statement": "DIGEST CORRESPONDENCE: for every binding, read source.blob at source.commit/source.path, apply selection.semantics, and recompute digest.value. raw_lexical_span digests the exact bytes [byte_start, byte_end) of the blob. canonical_json_value parses the blob as JSON, resolves selection.json_pointer, serializes the resulting value with RFC 8785 JCS, and digests those UTF-8 bytes. A mismatch -- including a figure bound to an intermediate field that merely looks right -- is a conformance failure.",
+      "why_not_schema": "Requires reading Git objects and computing hashes.",
+      "fixtures": ["B_A8_intermediate_field_binding.json", "B_C4_bound_figure.json"]
+    },
+    {
+      "id": "VO-15",
+      "statement": "GOVERNED COVERAGE: in binding_mode 'generated', every byte offset in [0, report.bytes) is covered by exactly one of a binding report_span, a coverage.literal_spans entry, or a governed_field_rule.exemptions span; each literal span's bytes are byte-identical to the template blob's bytes at its template_byte_start. In binding_mode 'annotated', every match of governed_field_rule.numeric_token_regex under leftmost-longest non-overlapping semantics, and every occurrence of a governed_field_rule.verdict_lexicon member as a whole match of the same tokenizer, is covered by a binding report_span or a declared exemption.",
+      "why_not_schema": "Requires interval algebra over the report bytes and regex evaluation.",
+      "fixtures": ["B_A20_ungoverned_numeric_token.json", "B_C4_bound_figure.json"]
+    },
+    {
+      "id": "VO-16",
+      "statement": "RENDERER IDENTITY: renderer.template_blob exists at renderer.template_commit under renderer.template_path, and re-running the named renderer version over (bindings, template) reproduces the report bytes byte-identically to report.sha256. The structured object is the source of truth; the prose is generated.",
+      "why_not_schema": "Requires executing the renderer.",
+      "fixtures": ["B_C4_bound_figure.json"]
+    },
+    {
+      "id": "VO-18",
+      "statement": "TOOLCHAIN: judged only by a full Draft 2020-12 implementation (tests/fixtures/roots_registry/TOOLCHAIN.json). foundationctl.schema_errors ignores $ref, oneOf, if/then and maxItems and MUST NOT be used.",
+      "why_not_schema": "A schema cannot constrain the engine that reads it.",
+      "fixtures": ["TOOLCHAIN.json"]
+    }
+  ],
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "identifier": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$", "minLength": 2, "maxLength": 64 },
+    "repo_relative_path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*//)(?!.*(^|/)\\.\\.(/|$))(?!.*~)[^\\\\:*?\"<>|]{1,512}(?<!/)$"
+    },
+    "json_pointer": {
+      "type": "string",
+      "pattern": "^(?:/(?:[^~/]|~[01])*)*$",
+      "description": "RFC 6901 JSON Pointer. The empty string selects the whole document."
+    },
+    "sovereign_root": {
+      "type": "object",
+      "description": "WHICH repository the quoted bytes live in, identified the only host-independent way: by its root commit.",
+      "required": ["root_id", "root_commit"],
+      "additionalProperties": false,
+      "properties": {
+        "root_id": { "$ref": "#/$defs/identifier" },
+        "root_commit": { "$ref": "#/$defs/sha1" }
+      }
+    },
+    "byte_span": {
+      "type": "object",
+      "description": "Half-open byte interval [byte_start, byte_end) over the raw bytes of the named object. Byte offsets, never character offsets.",
+      "required": ["byte_start", "byte_end"],
+      "additionalProperties": false,
+      "properties": {
+        "byte_start": { "type": "integer", "minimum": 0 },
+        "byte_end": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.1.0" },
+    "report": {
+      "type": "object",
+      "description": "The governed rendered document itself, pinned as an exact committed blob.",
+      "required": ["sovereign_root", "commit", "tree", "path", "blob", "sha256", "bytes", "binding_mode", "encoding"],
+      "additionalProperties": false,
+      "properties": {
+        "sovereign_root": { "$ref": "#/$defs/sovereign_root" },
+        "commit": { "$ref": "#/$defs/sha1" },
+        "tree": { "$ref": "#/$defs/sha1" },
+        "path": { "$ref": "#/$defs/repo_relative_path" },
+        "blob": { "$ref": "#/$defs/sha1" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "encoding": { "type": "string", "const": "utf-8", "description": "Strict UTF-8. A decode failure is a conformance failure, because span arithmetic is only meaningful over a decodable document." },
+        "binding_mode": {
+          "type": "string",
+          "enum": ["generated", "annotated"],
+          "description": "'generated': the report is emitted from the structured object through the named template, and the coverage partition is total -- no byte escapes classification. 'annotated': the report was hand-written and the lexical governed-token rule applies. 'generated' is the intended steady state; 'annotated' exists so existing prose can be brought under the contract without a rewrite."
+        }
+      }
+    },
+    "renderer": {
+      "type": "object",
+      "description": "A structured verdict object is the source of truth; the human-readable report is GENERATED from it. Naming the renderer and template by identity is what makes that claim checkable (VO-16).",
+      "required": ["name", "version", "template_path", "template_commit", "template_blob", "determinism"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "template_path": { "$ref": "#/$defs/repo_relative_path" },
+        "template_commit": { "$ref": "#/$defs/sha1" },
+        "template_blob": { "$ref": "#/$defs/sha1" },
+        "determinism": { "type": "string", "const": "byte_identical_regeneration" }
+      }
+    },
+    "governed_field_rule": {
+      "type": "object",
+      "description": "THE DECIDABLE BOUNDARY of a governed figure or verdict. Every field is const-frozen: changing the rule requires a schema version bump, and the rule that governed a given report is visible inside that report's own binding object. The regex deliberately over-captures (version numbers, dates, section numbers); the cure is the exemptions list, which makes every ungoverned number explicit, reasoned and countable instead of silent.",
+      "required": ["numeric_token_regex", "regex_semantics", "verdict_lexicon", "exemptions"],
+      "additionalProperties": false,
+      "properties": {
+        "numeric_token_regex": {
+          "type": "string",
+          "const": "[0-9]+(?:[.,][0-9]+)*(?:[eE][+-]?[0-9]+)?%?"
+        },
+        "regex_semantics": {
+          "type": "string",
+          "const": "leftmost_longest_nonoverlapping",
+          "description": "Scan left to right; at each position take the longest match; matches do not overlap. The frozen pattern is alternation-free with greedy quantifiers, so leftmost-first and leftmost-longest engines agree on it."
+        },
+        "verdict_lexicon": {
+          "type": "array",
+          "description": "The closed, case-sensitive set of verdict tokens that are governed wherever they appear. Closed on purpose: growing it is a schema version bump, not a judgement call at writing time.",
+          "const": [
+            "PASS",
+            "PASS-WITH-PUNCHES",
+            "FAIL",
+            "FATAL",
+            "CONFIRMED",
+            "CONFIRMED-NARROW",
+            "REFUTED",
+            "FALSIFIED",
+            "RETRACTED",
+            "VOID",
+            "INCONCLUSIVE"
+          ]
+        },
+        "exemptions": {
+          "type": "array",
+          "description": "Spans that match the governed rule but are not quoted evidence. Each needs a reason. An empty list is the strongest position; a long list is a visible cost.",
+          "items": {
+            "type": "object",
+            "required": ["span", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "span": { "$ref": "#/$defs/byte_span" },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "description": "Required in binding_mode 'generated' (rule G1 below). The literal spans are the parts of the report that came from the template rather than from data; together with the bindings and exemptions they must tile the report exactly (VO-15).",
+      "required": ["literal_spans"],
+      "additionalProperties": false,
+      "properties": {
+        "literal_spans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["span", "template_byte_start"],
+            "additionalProperties": false,
+            "properties": {
+              "span": { "$ref": "#/$defs/byte_span" },
+              "template_byte_start": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["binding_id", "report_span", "source", "selection", "digest"],
+        "additionalProperties": false,
+        "properties": {
+          "binding_id": { "type": "string", "minLength": 1 },
+          "report_span": { "$ref": "#/$defs/byte_span" },
+          "source": {
+            "type": "object",
+            "description": "The exact committed artifact the figure came from. Path alone is not identity: the blob is.",
+            "required": ["sovereign_root", "commit", "tree", "path", "blob"],
+            "additionalProperties": false,
+            "properties": {
+              "sovereign_root": { "$ref": "#/$defs/sovereign_root" },
+              "commit": { "$ref": "#/$defs/sha1" },
+              "tree": { "$ref": "#/$defs/sha1" },
+              "path": { "$ref": "#/$defs/repo_relative_path" },
+              "blob": { "$ref": "#/$defs/sha1" }
+            }
+          },
+          "selection": {
+            "description": "EXPLICIT selection semantics. v1.0 said 'JSON Pointer plus the selected bytes' without deciding whether the bytes are the raw lexical span in the file or the canonical serialization of the parsed value; those differ for every non-string value (whitespace, number formatting, key order), which is exactly how two conforming implementations could disagree.",
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["semantics", "span"],
+                "additionalProperties": false,
+                "properties": {
+                  "semantics": { "const": "raw_lexical_span" },
+                  "span": { "$ref": "#/$defs/byte_span" },
+                  "json_pointer": { "$ref": "#/$defs/json_pointer" }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["semantics", "json_pointer", "canonicalization", "value_type"],
+                "additionalProperties": false,
+                "properties": {
+                  "semantics": { "const": "canonical_json_value" },
+                  "json_pointer": { "$ref": "#/$defs/json_pointer" },
+                  "canonicalization": {
+                    "type": "string",
+                    "const": "RFC8785-JCS",
+                    "description": "RFC 8785 JSON Canonicalization Scheme: UTF-8, no insignificant whitespace, lexicographic key order by UTF-16 code unit, ECMAScript Number::toString for numbers. The digest is over those bytes."
+                  },
+                  "value_type": { "type": "string", "enum": ["string", "number", "boolean", "null", "object", "array"] }
+                }
+              }
+            ]
+          },
+          "digest": {
+            "type": "object",
+            "required": ["algorithm", "value", "over"],
+            "additionalProperties": false,
+            "properties": {
+              "algorithm": { "type": "string", "const": "sha256" },
+              "value": { "$ref": "#/$defs/sha256" },
+              "over": { "type": "string", "enum": ["selected_raw_bytes", "canonical_json_serialization"] }
+            }
+          },
+          "rendered_text": {
+            "type": "string",
+            "description": "Optional: the exact text the renderer emitted for this binding. Convenience for humans; it is never authority. Authority is source + selection + digest."
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "title": "G1",
+      "description": "A generated report must name its renderer and declare its literal coverage, so the partition of VO-15 has all three parts and VO-16 has something to re-run. 'renderer' is required exactly where a renderer exists: an 'annotated' report is hand-written, and demanding a fictitious renderer identity for it would buy a field and lose a fact. Annotated mode is not the cheap escape it looks like -- it carries the strictly harder lexical obligation in VO-15, where every numeric token and verdict token in the whole document must be bound or explicitly exempted.",
+      "if": {
+        "required": ["report"],
+        "properties": { "report": { "required": ["binding_mode"], "properties": { "binding_mode": { "const": "generated" } } } }
+      },
+      "then": { "required": ["renderer", "coverage"] }
+    },
+    {
+      "title": "G2",
+      "description": "Digest domain must agree with selection semantics, for every binding. A raw span cannot be digested as a canonical serialization, or vice versa -- that mismatch is precisely how two implementations could both claim conformance while disagreeing.",
+      "properties": {
+        "bindings": {
+          "items": {
+            "anyOf": [
+              {
+                "properties": {
+                  "selection": { "properties": { "semantics": { "const": "canonical_json_value" } } },
+                  "digest": { "properties": { "over": { "const": "canonical_json_serialization" } } }
+                }
+              },
+              {
+                "properties": {
+                  "selection": { "properties": { "semantics": { "const": "raw_lexical_span" } } },
+                  "digest": { "properties": { "over": { "const": "selected_raw_bytes" } } }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

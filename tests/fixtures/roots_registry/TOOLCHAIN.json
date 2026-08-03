@@ -1,0 +1,38 @@
+{
+  "purpose": "Identity of the toolchain that judges the schemas and fixtures in this directory. Committed because the 2026-08-03 contract review found that v1.0's schema demonstrations had no committed command, fixture, log or toolchain and were therefore not durable evidence.",
+  "authored_utc": "2026-08-03T21:07:26Z",
+  "authored_by": "claude-fable",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "validator": {
+    "implementation": "python-jsonschema",
+    "version": "4.25.1",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "validator_class": "jsonschema.validators.Draft202012Validator",
+  "python": {
+    "implementation": "CPython",
+    "version": "3.11.7"
+  },
+  "schemas_judged": [
+    "program/schema/repositories.schema.json",
+    "program/schema/search_receipt.schema.json",
+    "program/schema/report_binding.schema.json"
+  ],
+  "decision_layers": {
+    "schema": "Decidable by the pinned Draft 2020-12 validator applied to the instance alone.",
+    "cross_object_check": "Not schema-decidable. Requires set algebra over the instance and/or comparison against another committed document (the bound registry, the report bytes). No Git access required.",
+    "git_verification": "Not schema-decidable. Requires reading Git objects: commits, trees, blobs, ref tips, entry counts."
+  },
+  "fixture_field_contract": {
+    "expect": "Verdict of the FULL validator (schema plus every listed obligation).",
+    "schema_verdict": "Verdict of the pinned schema ALONE. A fixture with expect=reject and schema_verdict=accept is a deliberate proof that the property is not a schema property.",
+    "decided_by": "The layer at which a rejection is first decided.",
+    "scope_of_expectation": "full_validator when every layer can be evaluated against committed objects; schema_only when a layer cannot be evaluated in a design-only generation, in which case the fixture's reason states exactly what is and is not asserted.",
+    "obligations": "Validator obligation ids from the prereg's VALIDATOR OBLIGATIONS table.",
+    "instance": "The object under test, inline.",
+    "instance_path": "Repository-relative path to the object under test, used instead of 'instance' when the object is a live committed file.",
+    "schema_errors_observed": "For fixtures whose schema_verdict is reject: the exact messages the pinned validator produced at authoring time. Reproducible, not decorative."
+  },
+  "not_yet_built": "There is no executable fixture harness in this generation. This is a design-only generation; the resolver, the conformance checker, the harness and CI wiring are authored in the implementation generation, after a fresh contract review. Every schema_verdict recorded here was computed with the pinned toolchain above at authoring time and is reproducible from the committed data alone.",
+  "intended_invocation": "For each fixture F in this directory: load F.target_schema, load F.instance or F.instance_path, run Draft202012Validator, and assert the result equals F.schema_verdict; then run the obligations named in F.obligations and assert the combined result equals F.expect."
+}

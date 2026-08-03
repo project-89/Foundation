@@ -1,0 +1,21 @@
+{
+  "fixture_id": "R_C1",
+  "title": "CONTROL: the live v1.1.0 registry validates",
+  "target_schema": "program/schema/repositories.schema.json",
+  "expect": "accept",
+  "scope_of_expectation": "full_validator",
+  "schema_verdict": "accept",
+  "decided_by": "schema",
+  "obligations": [
+    "VO-7",
+    "VO-8",
+    "VO-9",
+    "VO-10",
+    "VO-11",
+    "VO-12",
+    "VO-13",
+    "VO-17"
+  ],
+  "reason": "The registry this generation freezes must itself pass every layer. It also carries the typed component endpoint introduced for F5 (pending_import[0].consumer is kind=component), so this control is simultaneously the positive proof that typed endpoints are expressible.",
+  "instance_path": "program/repositories.json"
+}

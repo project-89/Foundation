@@ -1,7 +1,14 @@
 {
-  "schema_version": "1.0.0",
-  "registry_version": "1.0.0",
+  "schema_version": "1.1.0",
+  "registry_version": "1.1.0",
   "operating_law": "Exploration may happen anywhere. A scientific decision happens in FOUNDATION. Runtime truth crosses into FOUNDATION only by receipt.",
+  "validator_contract": {
+    "implementation": "python-jsonschema",
+    "version": "4.25.1",
+    "dialect": "https://json-schema.org/draft/2020-12/schema",
+    "obligations_doc": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_1.md",
+    "fixtures_dir": "tests/fixtures/roots_registry"
+  },
   "roots": [
     {
       "id": "FOUNDATION",
@@ -12,9 +19,9 @@
       "observation": {
         "commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
         "tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d",
-        "observed_utc": "2026-08-03T17:47:03Z",
+        "observed_utc": "2026-08-03T21:07:26Z",
         "observed_by": "claude-fable",
-        "note": "Canonical architecture, claims, packets, preregs, fixtures, reviews, verdicts, receipts, Lean proofs, and compact reproducible experiments with certificates. This pin is a PIN, not a currency claim: the packet that commissioned this registry is not an ancestor of canonical_ref at pin time."
+        "note": "Canonical architecture, claims, packets, preregs, fixtures, reviews, verdicts, receipts, Lean proofs, and compact reproducible experiments with certificates. This pin is a PIN, not a currency claim: the packet that commissioned this registry is not an ancestor of canonical_ref at pin time. Re-verified at v1.1.0 by git rev-parse refs/heads/main and refs/heads/main^{tree}."
       },
       "primary_checkout_hazard": {
         "located_under_root_id": "WAYFARING",
@@ -31,9 +38,9 @@
       "observation": {
         "commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
         "tree": "2442f6bc3d77138f35410b412c8fdec2b85253a2",
-        "observed_utc": "2026-08-03T17:47:03Z",
+        "observed_utc": "2026-08-03T21:07:26Z",
         "observed_by": "claude-fable",
-        "note": "Research mine: archaeology, exploratory scouts, transformer-transfer work, older rigs, and large raw artifacts. Holds THE THREAD, which is a human-readable mirror and mining index of FOUNDATION -- never a second authority."
+        "note": "Research mine: archaeology, exploratory scouts, transformer-transfer work, older rigs, and large raw artifacts. Holds THE THREAD, which is a human-readable mirror and mining index of FOUNDATION -- never a second authority. Re-verified at v1.1.0 by git rev-parse refs/heads/main and refs/heads/main^{tree}."
       }
     }
   ],
@@ -42,7 +49,7 @@
       "id": "COMPRESSION",
       "parent_root_id": "WAYFARING",
       "subpath": "06_intelligence/coherence_lattice/coherence-lattice-compression",
-      "role_note": "The write/catalogue and fold-KV line. Looks like an independent project and is not: its Git common directory is WAYFARING's. Classified by common-directory identity, not by directory appearance.",
+      "role_note": "The write/catalogue and fold-KV line. Looks like an independent project and is not: its Git common directory is WAYFARING's (git rev-parse --git-common-dir resolves to ../../../.git). Classified by common-directory identity, not by directory appearance.",
       "verified_at": { "ref": "main", "commit": "e2450e26cd737c8fbb9780d6e23148d72b267971", "entry_count": 1032 }
     },
     {
@@ -57,9 +64,14 @@
   "pending_import": [
     {
       "kind": "consumes",
-      "summary": "COMPRESSION vendors a frozen snapshot of FOUNDATION at 17b55406b8a6742e57375ed2cc8622c4ac5af978, declared by scripts/analysis/lmh_vendor/PROVENANCE.md under the component subpath, and byte-verified identical to FOUNDATION for every file it uses.",
-      "blocked_because": "The manifest does not resolve at WAYFARING's canonical_ref -- it exists only on a development branch. An earlier draft (ef714ac) declared this edge live by validating the path against the author's own checkout instead of the declared canonical object. That is the exact defect this registry exists to prevent, so the edge is recorded here as PENDING and is NOT declarable until the manifest is merged to canonical_ref.",
-      "evidence_ref": "codex/nds0-carrier-stream-v1-2"
+      "summary": "COMPRESSION (a component of WAYFARING) vendors a frozen snapshot of the FOUNDATION root, declared by scripts/analysis/lmh_vendor/PROVENANCE.md under the component subpath. Recorded here with the TYPED endpoints it will carry when it goes live, so the component-level fact is never widened to 'WAYFARING consumes FOUNDATION'.",
+      "blocked_because": "The manifest does not resolve at WAYFARING's canonical_ref -- re-verified at v1.1.0: git ls-tree -r refs/heads/main -- 06_intelligence/coherence_lattice/coherence-lattice-compression/scripts/analysis/lmh_vendor/ returns nothing, while the same query at refs/heads/codex/nds0-carrier-stream-v1-2 returns the manifest at blob 2ef72681f845f47f3f57e22cee5ed9236224292b. An earlier draft (ef714ac) declared this edge live by validating the path against the author's own checkout instead of the declared canonical object. That is the exact defect this registry exists to prevent, so the edge stays PENDING until the manifest is merged to canonical_ref.",
+      "consumer": { "kind": "component", "root_id": "WAYFARING", "component_id": "COMPRESSION" },
+      "supplier": { "kind": "root", "root_id": "FOUNDATION" },
+      "snapshot_commit": "17b55406b8a6742e57375ed2cc8622c4ac5af978",
+      "manifest_path": "06_intelligence/coherence_lattice/coherence-lattice-compression/scripts/analysis/lmh_vendor/PROVENANCE.md",
+      "evidence_ref": "codex/nds0-carrier-stream-v1-2",
+      "evidence_blob": "2ef72681f845f47f3f57e22cee5ed9236224292b"
     }
   ],
   "count_truth": {

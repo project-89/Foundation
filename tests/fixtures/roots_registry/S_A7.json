@@ -1,0 +1,89 @@
+{
+  "fixture_id": "S_A7",
+  "title": "partial scope, honestly declared, escalated to a program-wide claim",
+  "target_schema": "program/schema/search_receipt.schema.json",
+  "expect": "reject",
+  "scope_of_expectation": "full_validator",
+  "schema_verdict": "reject",
+  "decided_by": "schema",
+  "obligations": [
+    "VO-6"
+  ],
+  "reason": "A7 from v1.0 section 7. This is the ONLY member of the family v1.0's schema actually caught: the writer declared the omission and then over-claimed. Rules R1 and R2 both fire.",
+  "instance": {
+    "schema_version": "1.1.0",
+    "registry": {
+      "path": "program/repositories.json",
+      "sha256": "46962d03280e5ff9d6d0db26abcc0ddedfe44b8a6f5cb9c898f59d7935dd31f5",
+      "registry_version": "1.1.0"
+    },
+    "registry_root_ids": [
+      "FOUNDATION",
+      "WAYFARING"
+    ],
+    "tool": {
+      "name": "foundationctl search-roots",
+      "version": "unbuilt-design-v1.1.0",
+      "invocation_sha256": "bc387ed089697c2cba6ccd60727ef72f02724430c5111efe6a92961b089e3639",
+      "validator": {
+        "implementation": "python-jsonschema",
+        "version": "4.25.1",
+        "dialect": "https://json-schema.org/draft/2020-12/schema"
+      }
+    },
+    "query": {
+      "bytes_base64": "V0VJR0hURUQtVk9SVElDSVRZLUdSQURJRU5U",
+      "sha256": "c601088fb653efda1e2e4f5ec2d05e34a859d7a73e1b0f2e7c84f062ae366c7d",
+      "kind": "fixed_string",
+      "case_insensitive": false
+    },
+    "filters": {
+      "include_paths": [],
+      "exclude_paths": [],
+      "ref_domain": "canonical_ref_only"
+    },
+    "roots_searched": [
+      {
+        "root_id": "FOUNDATION",
+        "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec",
+        "canonical_ref": "main",
+        "resolved_ref": "main",
+        "resolved_commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "resolved_tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d",
+        "resolved_is_canonical": true,
+        "checkout_head": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "ahead": 0,
+        "behind": 0,
+        "dirty": false,
+        "result_count": 0
+      }
+    ],
+    "roots_omitted": [
+      {
+        "root_id": "WAYFARING",
+        "reason": "not searched"
+      }
+    ],
+    "roots_unavailable": [],
+    "exit_status": 0,
+    "conclusion": {
+      "claim_type": "program_wide_absence",
+      "scope": "complete",
+      "text": "No match for the query in any registry root at canonical ref."
+    }
+  },
+  "schema_errors_observed": [
+    {
+      "path": "/conclusion/claim_type",
+      "message": "'program_wide_absence' is not one of ['present', 'scope_limited_absence', 'indeterminate']"
+    },
+    {
+      "path": "/roots_omitted",
+      "message": "[{'root_id': 'WAYFARING', 'reason': 'not searched'}] is expected to be empty"
+    },
+    {
+      "path": "/roots_omitted",
+      "message": "[{'root_id': 'WAYFARING', 'reason': 'not searched'}] is expected to be empty"
+    }
+  ]
+}

@@ -1,11 +1,67 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://project89.org/foundation/repositories.schema.json",
-  "title": "Foundation cross-root registry",
-  "description": "Authoritative declaration of the program's sovereign Git roots and their components. Repository identity is the ROOT COMMIT (host-independent and immutable), never a filesystem path. Local paths are supplied at resolution time from named environment variables and are deliberately unrepresentable here. Exists because on 2026-08-02 a search confined to one root was published as a finding about another.",
+  "title": "Foundation cross-root registry (v1.1.0)",
+  "description": "Authoritative declaration of the program's sovereign Git roots and their components. Repository identity is the ROOT COMMIT (host-independent and immutable), never a filesystem path. Local paths are supplied at resolution time from named environment variables and are deliberately unrepresentable here. Exists because on 2026-08-02 a search confined to one root was published as a finding about another. WHAT THIS SCHEMA DOES AND DOES NOT DO: uniqueItems compares WHOLE items, so it does not make ids unique; JSON Schema has no referential integrity, no cross-record comparison, and no access to Git or the filesystem. Those properties are obligations of the pinned validator, enumerated in x-validator-obligations and exercised by the fixtures under tests/fixtures/roots_registry.",
   "type": "object",
-  "required": ["schema_version", "registry_version", "operating_law", "roots", "components"],
+  "required": ["schema_version", "registry_version", "operating_law", "validator_contract", "roots", "components"],
   "additionalProperties": false,
+  "x-validator-obligations": [
+    {
+      "id": "VO-7",
+      "statement": "UNIQUE IDS BY KEY: roots[*].id are pairwise distinct, components[*].id are pairwise distinct, and the two id namespaces are disjoint.",
+      "why_not_schema": "uniqueItems compares complete array items; two roots differing in any field satisfy it while sharing an id.",
+      "fixtures": ["R_A4_duplicate_root_id.json"]
+    },
+    {
+      "id": "VO-8",
+      "statement": "UNIQUE ROOT IDENTITY: roots[*].root_commit are pairwise distinct. Two entries resolving to one repository is aliased scope.",
+      "why_not_schema": "Cross-record comparison of a selected key.",
+      "fixtures": ["R_A9_aliased_root_identity.json"]
+    },
+    {
+      "id": "VO-9",
+      "statement": "UNIQUE PATH ENV: roots[*].path_env names are pairwise distinct, so two roots cannot resolve through one environment variable.",
+      "why_not_schema": "Cross-record comparison of a selected key.",
+      "fixtures": ["R_A13_duplicate_path_env.json"]
+    },
+    {
+      "id": "VO-10",
+      "statement": "REFERENTIAL INTEGRITY: every components[*].parent_root_id, every primary_checkout_hazard.located_under_root_id, and every endpoint root_id names an existing root; every endpoint of kind 'component' names an existing component whose parent_root_id equals that endpoint's root_id.",
+      "why_not_schema": "JSON Schema cannot resolve a value against another instance location.",
+      "fixtures": ["R_A1_component_parent_missing.json", "R_A12_component_endpoint_wrong_parent.json"]
+    },
+    {
+      "id": "VO-11",
+      "statement": "CANONICAL-OBJECT VERIFICATION: every component subpath resolves at '<parent canonical_ref>:<subpath>' -- never in the caller's checkout -- and verified_at.ref/commit are that parent's canonical ref and its tip, with entry_count equal to the tracked entry count there.",
+      "why_not_schema": "Requires reading Git objects.",
+      "fixtures": ["R_A5_dead_path_at_canonical_ref.json"]
+    },
+    {
+      "id": "VO-12",
+      "statement": "OBSERVATION VALIDITY: every observation.commit exists and observation.tree is exactly that commit's tree.",
+      "why_not_schema": "Requires reading Git objects.",
+      "fixtures": ["R_A14_observation_tree_mismatch.json"]
+    },
+    {
+      "id": "VO-13",
+      "statement": "CONSUMES LIVENESS: every consumes edge names a manifest that resolves at the CONSUMER'S canonical ref, with verified_at.blob equal to the blob at '<consumer canonical_ref>:<manifest_path>'. An edge whose manifest lives only on a branch belongs in pending_import.",
+      "why_not_schema": "Requires reading Git objects.",
+      "fixtures": ["R_C5_typed_component_consumes.json"]
+    },
+    {
+      "id": "VO-17",
+      "statement": "LIVE-DOCUMENT VALIDITY: program/repositories.json itself validates against this schema and satisfies VO-7 through VO-13.",
+      "why_not_schema": "A schema cannot require its own application.",
+      "fixtures": ["R_C1_live_registry.json"]
+    },
+    {
+      "id": "VO-18",
+      "statement": "TOOLCHAIN: judged only by a full Draft 2020-12 implementation (tests/fixtures/roots_registry/TOOLCHAIN.json). foundationctl.schema_errors ignores $ref, $defs, allOf, anyOf, oneOf, if/then, maxItems, minimum and maximum, i.e. every load-bearing construct here, and MUST NOT be used.",
+      "why_not_schema": "A schema cannot constrain the engine that reads it.",
+      "fixtures": ["TOOLCHAIN.json"]
+    }
+  ],
   "$defs": {
     "identifier": {
       "type": "string",
@@ -40,20 +96,58 @@
         "observed_by": { "type": "string", "minLength": 1 },
         "note": { "type": "string" }
       },
-      "description": "A pin, not a claim of currency. Drift against this pin is REPORTED by the resolver and never silently reconciled."
+      "description": "A pin, not a claim of currency. Drift against this pin is REPORTED by the resolver and never silently reconciled. Validity of the pin itself is VO-12."
+    },
+    "endpoint": {
+      "description": "A TYPED endpoint: either a whole sovereign root, or a named component of a named root. Introduced in v1.1.0 to close finding F5 -- 'COMPRESSION consumes FOUNDATION' is a component-level fact and must not be widened to 'WAYFARING consumes FOUNDATION' just because the edge schema only had room for root ids. Referential integrity of both fields is VO-10.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "root_id"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "root" },
+            "root_id": { "$ref": "#/$defs/identifier" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "root_id", "component_id"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "component" },
+            "root_id": { "$ref": "#/$defs/identifier" },
+            "component_id": { "$ref": "#/$defs/identifier" }
+          }
+        }
+      ]
     }
   },
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0.0" },
+    "schema_version": { "type": "string", "const": "1.1.0" },
     "registry_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "operating_law": {
       "type": "string",
       "description": "The single sentence this registry exists to make mechanical."
     },
+    "validator_contract": {
+      "type": "object",
+      "description": "The engine that is authorised to judge this registry, pinned in the data so a reader cannot assume the wrong one. Recorded because foundationctl's built-in schema subset would silently discard this file's load-bearing rules.",
+      "required": ["implementation", "version", "dialect", "obligations_doc", "fixtures_dir"],
+      "additionalProperties": false,
+      "properties": {
+        "implementation": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "dialect": { "type": "string", "const": "https://json-schema.org/draft/2020-12/schema" },
+        "obligations_doc": { "$ref": "#/$defs/repo_relative_path" },
+        "fixtures_dir": { "$ref": "#/$defs/repo_relative_path" }
+      }
+    },
     "roots": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
+      "description": "uniqueItems here rejects only byte-identical duplicates. Unique ids (VO-7), unique root identities (VO-8) and unique path_env names (VO-9) are validator obligations.",
       "items": {
         "type": "object",
         "required": ["id", "role", "root_commit", "canonical_ref", "path_env", "observation"],
@@ -101,7 +195,7 @@
           "role_note": { "type": "string" },
           "verified_at": {
             "type": "object",
-            "description": "Proof the subpath is live AT THE PARENT'S CANONICAL REF -- not in the author's checkout. A path that does not resolve there is a dead path and the registry is invalid.",
+            "description": "Proof the subpath is live AT THE PARENT'S CANONICAL REF -- not in the author's checkout. A path that does not resolve there is a dead path and the registry is invalid (VO-11).",
             "required": ["ref", "commit", "entry_count"],
             "additionalProperties": false,
             "properties": {
@@ -116,16 +210,19 @@
     "consumes": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Vendor seams: a root embedding a frozen snapshot of another. Every edge must name a manifest that RESOLVES AT THE CONSUMER'S CANONICAL REF. A seam whose manifest lives only on a branch is NOT declarable here -- record it as pending_import.",
+      "description": "Vendor seams: one endpoint embedding a frozen snapshot of another. v1.1.0 replaces the v1.0 consumer_root_id/supplier_root_id pair with TYPED endpoints (finding F5). Every edge must name a manifest that RESOLVES AT THE CONSUMER'S CANONICAL REF (VO-13). A seam whose manifest lives only on a branch is NOT declarable here -- record it as pending_import.",
       "items": {
         "type": "object",
-        "required": ["consumer_root_id", "supplier_root_id", "snapshot_commit", "manifest_path", "verified_at"],
+        "required": ["consumer", "supplier", "snapshot_commit", "manifest_path", "verified_at"],
         "additionalProperties": false,
         "properties": {
-          "consumer_root_id": { "$ref": "#/$defs/identifier" },
-          "supplier_root_id": { "$ref": "#/$defs/identifier" },
+          "consumer": { "$ref": "#/$defs/endpoint" },
+          "supplier": { "$ref": "#/$defs/endpoint" },
           "snapshot_commit": { "$ref": "#/$defs/sha1" },
-          "manifest_path": { "$ref": "#/$defs/repo_relative_path" },
+          "manifest_path": {
+            "$ref": "#/$defs/repo_relative_path",
+            "description": "Path relative to the CONSUMER ENDPOINT's repository root (not to the component subpath), so it can be resolved as '<consumer canonical_ref>:<manifest_path>' without further assembly."
+          },
           "verified_at": {
             "type": "object",
             "required": ["ref", "commit", "blob"],
@@ -142,7 +239,7 @@
     "pending_import": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Real relationships that CANNOT yet be declared because their evidence does not resolve at a canonical ref. Recorded so the gap is visible rather than silently omitted, and so no resolver treats them as live.",
+      "description": "Real relationships that CANNOT yet be declared because their evidence does not resolve at a canonical ref. Recorded so the gap is visible rather than silently omitted, and so no resolver treats them as live. v1.1.0 lets a pending edge carry its typed endpoints, so the shape it will take when it goes live is stated now rather than improvised later.",
       "items": {
         "type": "object",
         "required": ["kind", "summary", "blocked_because"],
@@ -151,7 +248,12 @@
           "kind": { "type": "string", "enum": ["consumes", "component", "root"] },
           "summary": { "type": "string", "minLength": 1 },
           "blocked_because": { "type": "string", "minLength": 1 },
-          "evidence_ref": { "$ref": "#/$defs/git_ref" }
+          "consumer": { "$ref": "#/$defs/endpoint" },
+          "supplier": { "$ref": "#/$defs/endpoint" },
+          "snapshot_commit": { "$ref": "#/$defs/sha1" },
+          "manifest_path": { "$ref": "#/$defs/repo_relative_path" },
+          "evidence_ref": { "$ref": "#/$defs/git_ref" },
+          "evidence_blob": { "$ref": "#/$defs/sha1" }
         }
       }
     },
