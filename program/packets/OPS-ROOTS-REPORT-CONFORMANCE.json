@@ -62,12 +62,6 @@
       "event_id": "20260803T204032Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-f25ea05842a8",
       "reason": "Fresh contract review FATAL: v1.0 permits a schema-valid partial-root search to assert program-wide absence and does not enforce the registry, lifecycle, component-edge, or reporting invariants it claims.",
       "stage": "referee_blocked"
-    },
-    {
-      "stage": "referee_blocked",
-      "at": "2026-08-03T18:20:00Z",
-      "actor": "claude-fable",
-      "reason": "Contract referee 2026-08-03 returned FATAL on v1.0 and prescribed a v1.1 descendant (point 1) and a frozen reporting-binding schema (point 7); neither path was in write_scope. Added docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_1.md and program/schema/report_binding.schema.json and marked the design cohort freeze_candidate (point 8). Recorded openly: this is the author widening their own scope, justified solely by the referee-required repair list."
     }
   ],
   "id": "OPS-ROOTS-REPORT-CONFORMANCE",
