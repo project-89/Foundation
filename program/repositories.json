@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "registry_version": "1.0.0",
+  "operating_law": "Exploration may happen anywhere. A scientific decision happens in FOUNDATION. Runtime truth crosses into FOUNDATION only by receipt.",
+  "roots": [
+    {
+      "id": "FOUNDATION",
+      "role": "court",
+      "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec",
+      "canonical_ref": "main",
+      "path_env": "FOUNDATION_ROOT",
+      "observation": {
+        "commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d",
+        "observed_utc": "2026-08-03T17:47:03Z",
+        "observed_by": "claude-fable",
+        "note": "Canonical architecture, claims, packets, preregs, fixtures, reviews, verdicts, receipts, Lean proofs, and compact reproducible experiments with certificates. This pin is a PIN, not a currency claim: the packet that commissioned this registry is not an ancestor of canonical_ref at pin time."
+      },
+      "primary_checkout_hazard": {
+        "located_under_root_id": "WAYFARING",
+        "subpath": "06_intelligence/coherence_lattice/foundation",
+        "why": "This is FOUNDATION's PRIMARY repository directory -- its .git is the common directory every sibling worktree shares -- but the branch checked out there is routinely NOT canonical_ref. It is not a separate or fake repository; the hazard is reading whatever branch it happens to hold as if it were canonical. On 2026-08-02 that produced a published accusation that a real theorem was fabricated (scar 10049c3f, counter-erratum 86836700). A resolver MUST compare resolved commit against canonical_ref and report ahead/behind rather than trusting the checkout."
+      }
+    },
+    {
+      "id": "WAYFARING",
+      "role": "mine",
+      "root_commit": "8815f291814c23ed45103d26e5bf891e0461b5bc",
+      "canonical_ref": "main",
+      "path_env": "WAYFARING_ROOT",
+      "observation": {
+        "commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "tree": "2442f6bc3d77138f35410b412c8fdec2b85253a2",
+        "observed_utc": "2026-08-03T17:47:03Z",
+        "observed_by": "claude-fable",
+        "note": "Research mine: archaeology, exploratory scouts, transformer-transfer work, older rigs, and large raw artifacts. Holds THE THREAD, which is a human-readable mirror and mining index of FOUNDATION -- never a second authority."
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "COMPRESSION",
+      "parent_root_id": "WAYFARING",
+      "subpath": "06_intelligence/coherence_lattice/coherence-lattice-compression",
+      "role_note": "The write/catalogue and fold-KV line. Looks like an independent project and is not: its Git common directory is WAYFARING's. Classified by common-directory identity, not by directory appearance.",
+      "verified_at": { "ref": "main", "commit": "e2450e26cd737c8fbb9780d6e23148d72b267971", "entry_count": 1032 }
+    },
+    {
+      "id": "LATTICE-ENGINE",
+      "parent_root_id": "WAYFARING",
+      "subpath": "06_intelligence/coherence_lattice/lattice_engine",
+      "role_note": "The Rust engine (future engine room). A component of WAYFARING, NOT a sovereign root -- an earlier draft modelled it as one, which was a defect. Its optional default-off SO(3) gauge sector does not enforce the reciprocal-inverse hypothesis the Lohe composition theorem assumes, so it may not cross into FOUNDATION except by receipt.",
+      "verified_at": { "ref": "main", "commit": "e2450e26cd737c8fbb9780d6e23148d72b267971", "entry_count": 361 }
+    }
+  ],
+  "consumes": [],
+  "pending_import": [
+    {
+      "kind": "consumes",
+      "summary": "COMPRESSION vendors a frozen snapshot of FOUNDATION at 17b55406b8a6742e57375ed2cc8622c4ac5af978, declared by scripts/analysis/lmh_vendor/PROVENANCE.md under the component subpath, and byte-verified identical to FOUNDATION for every file it uses.",
+      "blocked_because": "The manifest does not resolve at WAYFARING's canonical_ref -- it exists only on a development branch. An earlier draft (ef714ac) declared this edge live by validating the path against the author's own checkout instead of the declared canonical object. That is the exact defect this registry exists to prevent, so the edge is recorded here as PENDING and is NOT declarable until the manifest is merged to canonical_ref.",
+      "evidence_ref": "codex/nds0-carrier-stream-v1-2"
+    }
+  ],
+  "count_truth": {
+    "authority": "Registered-node totals come from the generated/compiled registry pipeline, whose outputs CI proves are a pure function of their authoritative inputs.",
+    "not_authority": "Source-text grepping of node declarations is a smoke check only and may disagree. An earlier draft asserted the inverse rule; the real 2026-08-02 failure was reading a non-canonical checkout, not reading a generated file."
+  }
+}

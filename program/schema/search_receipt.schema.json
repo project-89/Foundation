@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/search_receipt.schema.json",
+  "title": "Cross-root search receipt",
+  "description": "The evidence object a cross-root search must emit before any absence may be asserted. Its central rule is structural, not advisory: a receipt whose scope is incomplete CANNOT express a program-wide absence claim. Exists because on 2026-08-02 an absence observed in one root was published as a finding about another.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry",
+    "tool",
+    "query",
+    "filters",
+    "roots_searched",
+    "roots_omitted",
+    "roots_unavailable",
+    "exit_status",
+    "conclusion"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "identifier": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$" }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "registry": {
+      "type": "object",
+      "description": "Which registry defined the universe of roots. Without this, 'all roots' is unfalsifiable.",
+      "required": ["path", "sha256", "registry_version"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "registry_version": { "type": "string" }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "invocation_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "invocation_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "query": {
+      "type": "object",
+      "description": "The query as BYTES, not as a rendered string: a shell-mangled or locale-folded pattern is a different query.",
+      "required": ["bytes_base64", "sha256", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "bytes_base64": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "kind": { "type": "string", "enum": ["fixed_string", "basic_regex", "extended_regex", "pcre", "path_glob"] },
+        "case_insensitive": { "type": "boolean" }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "required": ["include_paths", "exclude_paths"],
+      "additionalProperties": false,
+      "properties": {
+        "include_paths": { "type": "array", "items": { "type": "string" } },
+        "exclude_paths": { "type": "array", "items": { "type": "string" } },
+        "ref_domain": {
+          "type": "string",
+          "enum": ["canonical_ref_only", "all_local_branches", "all_refs_including_worktrees"],
+          "description": "WHICH refs were searched. An absence at canonical_ref says nothing about branches, and vice versa."
+        }
+      }
+    },
+    "roots_searched": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["root_id", "root_commit", "resolved_ref", "resolved_commit", "resolved_tree", "result_count"],
+        "additionalProperties": false,
+        "properties": {
+          "root_id": { "$ref": "#/$defs/identifier" },
+          "root_commit": { "$ref": "#/$defs/sha1" },
+          "resolved_ref": { "type": "string" },
+          "resolved_commit": { "$ref": "#/$defs/sha1" },
+          "resolved_tree": { "$ref": "#/$defs/sha1" },
+          "checkout_head": { "$ref": "#/$defs/sha1" },
+          "ahead": { "type": "integer", "minimum": 0 },
+          "behind": { "type": "integer", "minimum": 0 },
+          "dirty": { "type": "boolean" },
+          "result_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "roots_omitted": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Roots in the registry that this search did NOT cover. Non-empty here forbids a program-wide claim.",
+      "items": {
+        "type": "object",
+        "required": ["root_id", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "root_id": { "$ref": "#/$defs/identifier" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "roots_unavailable": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Roots that could not be resolved (missing path env, ambiguous identity, unreadable). Non-empty here forbids a program-wide claim.",
+      "items": {
+        "type": "object",
+        "required": ["root_id", "failure"],
+        "additionalProperties": false,
+        "properties": {
+          "root_id": { "$ref": "#/$defs/identifier" },
+          "failure": { "type": "string", "enum": ["path_env_unset", "path_missing", "identity_mismatch", "ambiguous_identity", "unreadable", "ref_missing"] },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "exit_status": { "type": "integer" },
+    "conclusion": {
+      "type": "object",
+      "required": ["claim_type", "scope", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "claim_type": {
+          "type": "string",
+          "enum": ["present", "scope_limited_absence", "program_wide_absence", "indeterminate"],
+          "description": "'program_wide_absence' is the ONLY claim that entitles a reader to say the program does not contain something, and the conditional below makes it unreachable unless every registry root was searched with zero omissions and zero unavailables."
+        },
+        "scope": { "type": "string", "enum": ["complete", "partial"] },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "STRUCTURAL RULE: incomplete scope cannot yield a program-wide absence claim.",
+      "if": {
+        "anyOf": [
+          { "properties": { "roots_omitted": { "minItems": 1 } }, "required": ["roots_omitted"] },
+          { "properties": { "roots_unavailable": { "minItems": 1 } }, "required": ["roots_unavailable"] },
+          { "properties": { "conclusion": { "properties": { "scope": { "const": "partial" } } } } }
+        ]
+      },
+      "then": {
+        "properties": {
+          "conclusion": {
+            "properties": { "claim_type": { "enum": ["present", "scope_limited_absence", "indeterminate"] } }
+          }
+        }
+      }
+    },
+    {
+      "description": "A program-wide absence additionally requires complete scope AND zero hits in every searched root.",
+      "if": {
+        "properties": { "conclusion": { "properties": { "claim_type": { "const": "program_wide_absence" } }, "required": ["claim_type"] } },
+        "required": ["conclusion"]
+      },
+      "then": {
+        "properties": {
+          "conclusion": { "properties": { "scope": { "const": "complete" } } },
+          "roots_omitted": { "maxItems": 0 },
+          "roots_unavailable": { "maxItems": 0 },
+          "roots_searched": { "items": { "properties": { "result_count": { "const": 0 } } } }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/repositories.schema.json",
+  "title": "Foundation cross-root registry",
+  "description": "Authoritative declaration of the program's sovereign Git roots and their components. Repository identity is the ROOT COMMIT (host-independent and immutable), never a filesystem path. Local paths are supplied at resolution time from named environment variables and are deliberately unrepresentable here. Exists because on 2026-08-02 a search confined to one root was published as a finding about another.",
+  "type": "object",
+  "required": ["schema_version", "registry_version", "operating_law", "roots", "components"],
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "git_ref": {
+      "type": "string",
+      "pattern": "^(?!.*\\.\\.)(?!.*[~^:?*\\[\\\\])(?!/)(?!.*//)(?!.*/$)(?!.*\\.lock$)[A-Za-z0-9._/-]{1,255}$",
+      "description": "A syntactically valid Git ref name. Rejects '..', ref-punctuation, leading/trailing slash, and '.lock'."
+    },
+    "env_var_name": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{2,63}$",
+      "description": "Name of an environment variable holding a local path. Must be an env NAME -- a value containing '/' or '\\' or '~' or '.' is rejected by construction."
+    },
+    "repo_relative_path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*//)(?!.*(^|/)\\.\\.(/|$))(?!.*~)[^\\\\:*?\"<>|]{1,512}(?<!/)$",
+      "description": "A path relative to a repository root. Absolute paths, '..' traversal, '~', backslashes and drive-shaped strings are rejected."
+    },
+    "observation": {
+      "type": "object",
+      "required": ["commit", "tree", "observed_utc", "observed_by"],
+      "additionalProperties": false,
+      "properties": {
+        "commit": { "$ref": "#/$defs/sha1" },
+        "tree": { "$ref": "#/$defs/sha1" },
+        "observed_utc": { "type": "string", "format": "date-time" },
+        "observed_by": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      },
+      "description": "A pin, not a claim of currency. Drift against this pin is REPORTED by the resolver and never silently reconciled."
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "registry_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "operating_law": {
+      "type": "string",
+      "description": "The single sentence this registry exists to make mechanical."
+    },
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "root_commit", "canonical_ref", "path_env", "observation"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/identifier" },
+          "role": {
+            "type": "string",
+            "enum": ["court", "mine", "engine_room"],
+            "description": "court: scientific decisions land here. mine: exploration, archaeology, large raw artifacts. engine_room: production implementation, crossing in only by receipt."
+          },
+          "root_commit": {
+            "$ref": "#/$defs/sha1",
+            "description": "THE IDENTITY. The repository's initial commit. Host-independent, immutable, and the only value a resolver may use to decide 'is this checkout that root?'."
+          },
+          "canonical_ref": { "$ref": "#/$defs/git_ref" },
+          "path_env": { "$ref": "#/$defs/env_var_name" },
+          "observation": { "$ref": "#/$defs/observation" },
+          "primary_checkout_hazard": {
+            "type": "object",
+            "description": "A checkout of THIS root that a reader is likely to mistake for the canonical ref. Not a different repository -- the same repository on a non-canonical branch. Recording it is mandatory where one is known.",
+            "required": ["located_under_root_id", "subpath", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "located_under_root_id": { "$ref": "#/$defs/identifier" },
+              "subpath": { "$ref": "#/$defs/repo_relative_path" },
+              "why": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Directories that LOOK like independent projects but share a parent root's Git common directory. Modelling them as roots is a defect; a resolver must classify by common-directory identity, not by directory appearance.",
+      "items": {
+        "type": "object",
+        "required": ["id", "parent_root_id", "subpath", "verified_at"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/identifier" },
+          "parent_root_id": { "$ref": "#/$defs/identifier" },
+          "subpath": { "$ref": "#/$defs/repo_relative_path" },
+          "role_note": { "type": "string" },
+          "verified_at": {
+            "type": "object",
+            "description": "Proof the subpath is live AT THE PARENT'S CANONICAL REF -- not in the author's checkout. A path that does not resolve there is a dead path and the registry is invalid.",
+            "required": ["ref", "commit", "entry_count"],
+            "additionalProperties": false,
+            "properties": {
+              "ref": { "$ref": "#/$defs/git_ref" },
+              "commit": { "$ref": "#/$defs/sha1" },
+              "entry_count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "consumes": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Vendor seams: a root embedding a frozen snapshot of another. Every edge must name a manifest that RESOLVES AT THE CONSUMER'S CANONICAL REF. A seam whose manifest lives only on a branch is NOT declarable here -- record it as pending_import.",
+      "items": {
+        "type": "object",
+        "required": ["consumer_root_id", "supplier_root_id", "snapshot_commit", "manifest_path", "verified_at"],
+        "additionalProperties": false,
+        "properties": {
+          "consumer_root_id": { "$ref": "#/$defs/identifier" },
+          "supplier_root_id": { "$ref": "#/$defs/identifier" },
+          "snapshot_commit": { "$ref": "#/$defs/sha1" },
+          "manifest_path": { "$ref": "#/$defs/repo_relative_path" },
+          "verified_at": {
+            "type": "object",
+            "required": ["ref", "commit", "blob"],
+            "additionalProperties": false,
+            "properties": {
+              "ref": { "$ref": "#/$defs/git_ref" },
+              "commit": { "$ref": "#/$defs/sha1" },
+              "blob": { "$ref": "#/$defs/sha1" }
+            }
+          }
+        }
+      }
+    },
+    "pending_import": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Real relationships that CANNOT yet be declared because their evidence does not resolve at a canonical ref. Recorded so the gap is visible rather than silently omitted, and so no resolver treats them as live.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "summary", "blocked_because"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "type": "string", "enum": ["consumes", "component", "root"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "blocked_because": { "type": "string", "minLength": 1 },
+          "evidence_ref": { "$ref": "#/$defs/git_ref" }
+        }
+      }
+    },
+    "count_truth": {
+      "type": "object",
+      "description": "Where registered-node totals come from. Recorded because an earlier draft asserted the inverse and was wrong.",
+      "required": ["authority", "not_authority"],
+      "additionalProperties": false,
+      "properties": {
+        "authority": { "type": "string", "minLength": 1 },
+        "not_authority": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
