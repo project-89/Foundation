@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [
+    {
+      "gate_role": "freeze_candidate",
+      "kind": "preregistration",
+      "path": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_0.md",
+      "status": "expected"
+    },
+    {
+      "kind": "roots-registry",
+      "path": "program/repositories.json",
+      "status": "expected"
+    },
+    {
+      "kind": "roots-registry-schema",
+      "path": "program/schema/repositories.schema.json",
+      "status": "expected"
+    },
+    {
+      "kind": "search-receipt-schema",
+      "path": "program/schema/search_receipt.schema.json",
+      "status": "expected"
+    },
+    {
+      "gate_role": "built_candidate",
+      "kind": "software-manifest",
+      "path": "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_SOFTWARE_MANIFEST_V1_0_2026-08-03.json",
+      "status": "expected"
+    }
+  ],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "history": [
+    {
+      "actor": "codex-sol",
+      "at": "2026-08-03T01:55:13.837824Z",
+      "event_id": "20260803T015513Z-OPS-ROOTS-REPORT-CONFORMANCE-decision-d3d2391c5470",
+      "initial": true,
+      "reason": "Open a fresh operations generation for machine-checkable repository scope and reporting provenance after the prior control and custody vehicles were retired without execution or science credit.",
+      "stage": "proposed"
+    }
+  ],
+  "id": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "lane": "operations",
+  "next_action": "The assigned author must start a fresh session on a clean descendant of this packet introduction, import only the useful two-file content from parked draft ef714ac3953129add2ebe999e5d4b2fa07919214, and repair every reviewed defect before requesting a fresh contract review. In particular: resolve paths against each declared canonical Git object rather than the caller's checkout; model coherence-lattice-compression and lattice_engine as WAYFARING components discovered through Git common-directory identity; reject dead paths, stale decoys, absolute machine paths, duplicate or dangling identities, free-form statuses, partial-root negative claims, and quoted figures lacking exact source-field bindings. Do not run science, touch semantic/N2 execution, probe host controls, or open LM-CURVATURE-ADDRESS under this packet.",
+  "objective": "Make the scope of the Living Mind program and the provenance of reported results mechanically resolvable across sovereign Git roots, so a local checkout, stale decoy, intermediate result, or unbound quotation cannot silently masquerade as the whole program.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "fresh-roots-adjudicator",
+    "author": "claude-fable",
+    "builder": "claude-fable",
+    "built_rig_referee": "fresh-roots-software-referee",
+    "executor": "foundation-ci",
+    "integrator": "codex-sol",
+    "orchestrator": "michael",
+    "referee": "fresh-roots-contract-referee"
+  },
+  "stage": "proposed",
+  "success_criteria": [
+    "A versioned schema and registry distinguish sovereign Git roots from components, declare canonical refs and observation pins, record known stale decoys, express consumes relationships, and contain no host-specific absolute paths.",
+    "A read-only resolver derives repository identity from Git common-directory facts, verifies every declared path at the declared canonical object rather than the caller's checkout, reports ancestry and drift, and fails closed on missing, ambiguous, dirty, stale, or aliased scope without mutating Git or probing quarantined security surfaces.",
+    "Every cross-root negative-search receipt binds the exact root set, canonical commits and trees, query bytes, path/domain filters, result counts, omitted or unavailable roots, tool identity, exit status, and an explicit scope-limited conclusion; incomplete scope cannot yield a program-wide absence claim.",
+    "A reporting-conformance checker binds every governed quoted number or verdict to an exact committed artifact path, field selector, bytes, digest, commit, and tree, and rejects prose that quotes an intermediate or mismatched source as the final result.",
+    "Adversarial tests prove rejection of a deliberately bad component edge, free-form status, host-absolute path, duplicate identity, dead-at-canonical-ref path, stale-decoy substitution, partial-root negative claim, and mismatched quoted figure while preserving valid controls.",
+    "Generated program views and human-facing node-count prose are repaired from the compiled registry pipeline and CI proves generated files remain a pure function of their authoritative inputs.",
+    "A fresh contract referee reviews the frozen design before implementation; a distinct fresh software referee reviews the exact built candidate and failure paths before any execution or integration decision.",
+    "The packet produces operations evidence only: no physics, semantic, empirical, theorem, Living Mind capability, or architecture-rung credit is granted."
+  ],
+  "title": "Cross-root registry and reporting conformance",
+  "work_kind": "operations",
+  "write_scope": [
+    "foundationctl",
+    "program/packets/OPS-ROOTS-REPORT-CONFORMANCE.json",
+    "program/repositories.json",
+    "program/schema/repositories.schema.json",
+    "program/schema/search_receipt.schema.json",
+    "program/events",
+    "generated/program_status.md",
+    "generated/program_graph.json",
+    "ci/check.sh",
+    ".github/workflows/foundation-ci.yml",
+    "tests/test_foundationctl.py",
+    "tests/test_foundationctl_integration.py",
+    "tests/fixtures/roots_registry",
+    "AGENT.md",
+    "STATE.md",
+    "program/README.md",
+    "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_0.md",
+    "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_*"
+  ]
+}

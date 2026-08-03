@@ -1,0 +1,18 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-03T01:55:13.837824Z",
+  "branch": "codex/ops-custody-closeout-2026-08-02",
+  "commit": "bea7d693b244d8464f047fdf83f58a4d53f4caf8",
+  "content_sha256": "d3d2391c5470aa27a39527fc7c8d70a5e3b5f42e267073796541c5a383bef442",
+  "id": "20260803T015513Z-OPS-ROOTS-REPORT-CONFORMANCE-decision-d3d2391c5470",
+  "kind": "decision",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "action": "packet-created",
+    "reason": "Open a fresh, narrowly scoped operations generation after retiring the sealed custody and control-plane vehicles. This packet makes repository scope and quoted-result provenance machine-checkable; it authorizes no science, semantic execution, host-security probing, or Living Mind rung promotion.",
+    "session": "20260803T015513Z-codex-sol-roots-bootstrap",
+    "session_note": "bootstrap label: the packet-created event and initial proposed history must exist before the assigned author can lawfully start a packet session",
+    "stage": "proposed"
+  },
+  "schema_version": 1
+}
