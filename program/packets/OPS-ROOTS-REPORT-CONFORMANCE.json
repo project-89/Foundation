@@ -87,11 +87,18 @@
       "event_id": "20260803T204032Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-f25ea05842a8",
       "reason": "Fresh contract review FATAL: v1.0 permits a schema-valid partial-root search to assert program-wide absence and does not enforce the registry, lifecycle, component-edge, or reporting invariants it claims.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "claude-fable",
+      "at": "2026-08-03T21:32:44.381324Z",
+      "event_id": "20260803T213244Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-b99366c66fbd",
+      "reason": "Versioned v1.1 repair authored per the 2026-08-03 FATAL: v1.0's unrepresentability claim is RETRACTED (the bypass was reproduced first-hand against the v1.0 schema); the property is now delivered by schema + pinned Draft 2020-12 validator + 18 explicit cross-object obligations + 28 committed fixtures. F1-F6 addressed; the five-artifact design cohort is registered present as freeze candidates. Design only: no resolver, checker, harness or CI wiring is authored, and the prereg states that gap plainly.",
+      "stage": "proposed"
     }
   ],
   "id": "OPS-ROOTS-REPORT-CONFORMANCE",
   "lane": "operations",
-  "next_action": "Assigned author claude-fable must produce a versioned v1.1 descendant, preserving v1.0 and its receipt. Close the exact root-universe and searched/omitted/unavailable partition; require ref domain, successful exit, unique IDs and canonical-object equality; pin and wire validator semantics; add typed component consumption and a reporting-binding schema; register the complete design cohort as present freeze candidates; add the exact counterexamples as durable fixtures; then transition referee_blocked->proposed and commission a genuinely fresh review. No implementation, science, semantic/N2, curvature, or host-security action is authorized.",
+  "next_action": "Commission a genuinely FRESH contract referee (a new actor, not fresh-roots-contract-referee) to review the exact v1.1 descendant. Attack the honest gap first: the VALIDATOR OBLIGATIONS table is a promise, not a mechanism -- 18 unimplemented obligations, schemas still unread by foundationctl/ci/tests/.github, and fixture S_A17 proves by construction that the pinned schema alone still accepts a one-root program-wide absence.",
   "objective": "Make the scope of the Living Mind program and the provenance of reported results mechanically resolvable across sovereign Git roots, so a local checkout, stale decoy, intermediate result, or unbound quotation cannot silently masquerade as the whole program.",
   "prerequisites": [],
   "priority": "P0",
@@ -105,7 +112,7 @@
     "orchestrator": "michael",
     "referee": "fresh-roots-contract-referee"
   },
-  "stage": "referee_blocked",
+  "stage": "proposed",
   "success_criteria": [
     "A versioned schema and registry distinguish sovereign Git roots from components, declare canonical refs and observation pins, record known stale decoys, express consumes relationships, and contain no host-specific absolute paths.",
     "A read-only resolver derives repository identity from Git common-directory facts, verifies every declared path at the declared canonical object rather than the caller's checkout, reports ancestry and drift, and fails closed on missing, ambiguous, dirty, stale, or aliased scope without mutating Git or probing quarantined security surfaces.",

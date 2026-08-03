@@ -1,0 +1,19 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-03T21:32:44.381324Z",
+  "branch": "fable/ops-roots-report-conformance-2026-08-03",
+  "commit": "95b3e418a0494a6a9792a0b1ce042ba6ca13c297",
+  "content_sha256": "b99366c66fbd9aa19bceda6ddf9510386a6edaf3fa53d9633f684839734e093e",
+  "id": "20260803T213244Z-OPS-ROOTS-REPORT-CONFORMANCE-transition-b99366c66fbd",
+  "kind": "transition",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "referee_blocked",
+    "reason": "Versioned v1.1 repair authored per the 2026-08-03 FATAL: v1.0's unrepresentability claim is RETRACTED (the bypass was reproduced first-hand against the v1.0 schema); the property is now delivered by schema + pinned Draft 2020-12 validator + 18 explicit cross-object obligations + 28 committed fixtures. F1-F6 addressed; the five-artifact design cohort is registered present as freeze candidates. Design only: no resolver, checker, harness or CI wiring is authored, and the prereg states that gap plainly.",
+    "role": "author",
+    "session": "20260803T210100Z-claude-fable-bdeca952",
+    "to": "proposed"
+  },
+  "schema_version": 1
+}
