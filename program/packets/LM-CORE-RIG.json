@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "LM-HELLO-EXISTENCE",
+    "LM-WORLD-ACTION-LOOP"
+  ],
+  "history": [
+    {
+      "actor": "codex-sol",
+      "at": "2026-08-04T22:00:20.000000Z",
+      "event_id": "20260804T220020Z-LM-CORE-RIG-decision-3cae5fe789bb",
+      "initial": true,
+      "reason": "Open one lightweight development scout for the canonical deterministic Living Mind rig. The rig will make every organ selectable, reproducible, ablatable, and traceable while granting no claim, capability, or architecture-rung credit. Full lifecycle applies only when a later evidence packet seeks promotion.",
+      "stage": "scout"
+    }
+  ],
+  "id": "LM-CORE-RIG",
+  "lane": "living_mind",
+  "next_action": "Build only the deterministic development harness first: keyed per-organ RNG streams, typed C0-C5 event log, explicit organ ownership, no-op adapters, mechanism registry, generated status board, and planted replay/ablation/severance tests. Then port existing U(1), SU(2), and connection-geometry mechanisms one at a time from exact reviewed Foundation objects. Do not run a graded science cohort, touch semantic quarantine, execute N2, promote a claim, or close a rung from this scout.",
+  "objective": "Build one standalone, deterministic, modular Living Mind development rig inside Foundation. Every organ and carrier is feature-gated; every state read/write is logged against the architecture clocks; every mechanism is linked to exact formal and empirical provenance, known defects, and three separate statuses (demonstrated, independently validated, integrated). The rig must support isolated unit checks, causal ablations, pairwise integration, and eventually the removable-language closed loop without depending on the Rust engine.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "",
+    "author": "",
+    "builder": "",
+    "built_rig_referee": "",
+    "executor": "",
+    "integrator": "codex-sol",
+    "orchestrator": "michael",
+    "referee": "",
+    "scout": "codex-sol"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "One root seed deterministically derives independent PCG64DXSM streams from (root seed, organ, arm, episode, replicate) without Python hash(); enabling an unrelated organ cannot perturb another organ's stream.",
+    "The rig exposes one enable flag per architecture organ plus typed body backend, connection mode, retention carrier, learning, replay, homeostat, thought-drive, teacher, oracle, and removable-language controls.",
+    "A typed append-only event trace records C0-C5 clock, organ, operation, owned state, payload schema, and causal parent for every read, write, settle, update, decision, action, and consequence.",
+    "A mechanism registry maps every implemented flag to organ and rung IDs, exact Lean declarations, exact empirical artifacts, known defects, controls, and separate demonstrated / independently_validated / integrated statuses. A human status board is generated from this registry, never edited as authority.",
+    "Tests cover mathematical conformance, bit-replay determinism, organ state ownership, scheduler exclusions, interface contracts, truth severance, carrier corruption, causal ablations, pairwise integration, and language removal.",
+    "No reader, action head, learner, or serialized state can access hidden target, answer, pristine pre-delay state, or unfrozen source data; controls must be able to win and failures remain recorded.",
+    "The first implementation sequence is harness and no-op organs, then U(1)/SU(2) body and connection geometry, then carriers/readers, local learning, temporal/wire mechanisms, world/action, and finally the removable language adapter.",
+    "Scout outputs are development evidence only. Any claim, capability, integration, or rung credit requires a new exact preregistration, fresh FATAL-capable review, disjoint evidence cohort, and claim-bound receipts."
+  ],
+  "title": "Canonical deterministic Living Mind development rig",
+  "work_kind": "empirical",
+  "write_scope": [
+    "experiments/lm_core",
+    "program/packets/LM-CORE-RIG.json",
+    "program/events",
+    "generated/program_graph.json",
+    "generated/program_status.md"
+  ]
+}

@@ -1915,7 +1915,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 401,
+  "event_count": 402,
   "packets": [
     {
       "claim_ids": [
@@ -1997,6 +1997,18 @@
       "priority": "P0",
       "stage": "scout",
       "work_kind": "synthesis"
+    },
+    {
+      "claim_ids": [
+        "LM-HELLO-EXISTENCE",
+        "LM-WORLD-ACTION-LOOP"
+      ],
+      "id": "LM-CORE-RIG",
+      "lane": "living_mind",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "empirical"
     },
     {
       "claim_ids": [
