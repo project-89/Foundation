@@ -2,16 +2,81 @@
   "$schema": "../schema/packet.schema.json",
   "artifacts": [
     {
+      "bytes": 27675,
+      "commit": "cd10d5509ffaacf59fb7f99ec4850d791a6717b8",
       "gate_role": "freeze_candidate",
       "kind": "preregistration",
       "path": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_2.md",
-      "status": "expected"
+      "receipt_event_id": "20260804T001315Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-5accfb878269",
+      "repo": "foundation",
+      "sha256": "0ce3f4095ce5d959f99ca497061d0314af7d1474c1acba7dc9c1a55f378c73ba",
+      "status": "present"
     },
     {
+      "bytes": 8073,
+      "commit": "cd10d5509ffaacf59fb7f99ec4850d791a6717b8",
+      "gate_role": "freeze_candidate",
+      "kind": "registry",
+      "path": "program/repositories_v1_2.json",
+      "receipt_event_id": "20260804T001425Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-0fbcd65fc6f6",
+      "repo": "foundation",
+      "sha256": "1889a9f899b1c801e07122d718b125d7fa5e45b7b0180e0e8d2b93537173e890",
+      "status": "present"
+    },
+    {
+      "bytes": 12641,
+      "commit": "cd10d5509ffaacf59fb7f99ec4850d791a6717b8",
+      "gate_role": "freeze_candidate",
+      "kind": "schema",
+      "path": "program/schema/repositories_v1_2.schema.json",
+      "receipt_event_id": "20260804T001528Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-cad101492ff0",
+      "repo": "foundation",
+      "sha256": "0ca472a486a094457f3d935c03f364553dc699e205b96721145627c029fdb840",
+      "status": "present"
+    },
+    {
+      "bytes": 20344,
+      "commit": "cd10d5509ffaacf59fb7f99ec4850d791a6717b8",
+      "gate_role": "freeze_candidate",
+      "kind": "schema",
+      "path": "program/schema/search_receipt_v1_2.schema.json",
+      "receipt_event_id": "20260804T001640Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-07acd65195c4",
+      "repo": "foundation",
+      "sha256": "419cbb3cdc9747b6f56158f04303b39d71917d8e7c3e3175c6b439661587b2d3",
+      "status": "present"
+    },
+    {
+      "bytes": 13332,
+      "commit": "cd10d5509ffaacf59fb7f99ec4850d791a6717b8",
+      "gate_role": "freeze_candidate",
+      "kind": "schema",
+      "path": "program/schema/report_binding_v1_2.schema.json",
+      "receipt_event_id": "20260804T001752Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-afa6a6ad1bae",
+      "repo": "foundation",
+      "sha256": "0bdfce15da1ea9ff7694b862f2375ae9bfc09d554083d916ed0a5817eb4f5a97",
+      "status": "present"
+    },
+    {
+      "bytes": 8684,
+      "commit": "cd10d5509ffaacf59fb7f99ec4850d791a6717b8",
+      "gate_role": "freeze_candidate",
+      "kind": "schema",
+      "path": "program/schema/roots_report_conformance_manifest_v1_2.schema.json",
+      "receipt_event_id": "20260804T001902Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-65ad1cfdab5d",
+      "repo": "foundation",
+      "sha256": "5c394d9f974155eb363d8be4f8b108327ef7b7370a8543040453adeebe50f232",
+      "status": "present"
+    },
+    {
+      "bytes": 28283,
+      "commit": "cd10d5509ffaacf59fb7f99ec4850d791a6717b8",
       "gate_role": "freeze_candidate",
       "kind": "freeze-cohort-manifest",
       "path": "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_FREEZE_MANIFEST.json",
-      "status": "expected"
+      "receipt_event_id": "20260804T002026Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-284ca7198c2c",
+      "repo": "foundation",
+      "sha256": "c8b2db492812b09d9eff01935926094fa4a924df66918b828ccf899f411b4420",
+      "status": "present"
     },
     {
       "gate_role": "built_candidate",
