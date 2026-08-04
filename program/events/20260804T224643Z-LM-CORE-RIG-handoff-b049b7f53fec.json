@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-04T22:46:43.206053Z",
+  "branch": "codex/lm-core-rig-2026-08-04",
+  "commit": "ce8dfb5d8c3aa3f39ebd7d94ed64e42101d514d0",
+  "content_sha256": "b049b7f53fec318bdf319239abe950485a5a0a061f4173aaa20b10ca9674cbc8",
+  "id": "20260804T224643Z-LM-CORE-RIG-handoff-b049b7f53fec",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Review and implement the content-bound many-record evidence-ledger v2; import legacy rows as legacy_discovered_unadjudicated with retractions and defects intact; then implement the smallest U(1) body adapter from exact reviewed Foundation objects. Keep all scientific selectors fail-closed until their adapters and mutants exist."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260804T220604Z-codex-sol-914fcfdc",
+    "status": "complete",
+    "summary": "Committed the canonical Living Mind development scaffold: 18 no-op organ adapters, 54-rung architecture binding, an empty fail-closed evidence ledger, deterministic role-keyed PCG64DXSM streams, immutable owner ports, strict JSON, typed state read/write provenance, event replay, content-bound executable/run identity, generated status, and stdout-only output. Two adversarial audits first returned FATAL and their concrete attacks were repaired; the exact descendant received a fresh targeted PASS. No scientific adapter, cohort, claim, rung credit, semantic operation, or N2 action occurred.",
+    "validation": [
+      "Python 3.11.7 / NumPy 2.3.4: scaffold self-test PASS (18 organs, 54 rungs, 14 events, trace 6567b4b77f6f7a955a0c34768655edb06674586428904341cf5d9d7077a5a3ca); 24 focused adversarial unit tests PASS; render_status --check PASS; git diff --check PASS; fresh read-only referee PASS on rig SHA a80f8c0e7241405fc58f397342da59738e1410f43d5efef9cd75c52cd1497c88 and tests SHA e610d11e12d3a261559d77d6dda765e2e79d2ea90d63b0f82d41dd2954273641. Same-process Python is explicitly not claimed as an OS security boundary."
+    ]
+  },
+  "schema_version": 1
+}
