@@ -1,0 +1,53 @@
+{
+  "adapter_id": "lm-core-u1-formula-v1",
+  "authority": "formula_binding_only_no_dynamics_or_rung_credit",
+  "binding_commit": "6e73b68f8e1ff5941f3afe0bb86d6692eab468c6",
+  "claim_id": "LM-BODY-RECIPROCAL",
+  "formal_basis": [
+    {
+      "blob": "82d915a2f581c79aefe6046f24a9a7512d09aa30",
+      "bytes": 10600,
+      "declarations": [
+        "Foundation.Rung0.kuramotoEnergy",
+        "Foundation.Rung0.kuramotoGrad",
+        "Foundation.Rung0.kuramoto_hasGradientAt"
+      ],
+      "path": "Foundation/Rung0_Substrate/Kuramoto.lean",
+      "sha256": "340654723d45d5e5f263cff6a39a4e2e07fb107e12b4c3c0fafd4170757049a1"
+    },
+    {
+      "blob": "d3cfc3f5376ef34752a570ca74be2661613af895",
+      "bytes": 16223,
+      "declarations": [
+        "Foundation.Rung0.symPart",
+        "Foundation.Rung0.kuramotoEnergy_eq_symPart",
+        "Foundation.Rung0.kuramotoGrad_eq_symPart"
+      ],
+      "path": "Foundation/Rung0_Substrate/Cancellation.lean",
+      "sha256": "dfd8b91fb389eb87f26ae925fe9b806bfa84d6df27db0d70c93f78a5ec14f1f5"
+    },
+    {
+      "blob": "a7d366d97258854cfdd5f5e35d00112854ea17d5",
+      "bytes": 16901,
+      "declarations": [
+        "Foundation.Rung0.EngineEnergySnapshot.toKuramotoMatrix",
+        "Foundation.Rung0.EngineEnergySnapshot.runtimeKuramotoDriftAt",
+        "Foundation.Rung0.EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad"
+      ],
+      "path": "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+      "sha256": "f3c676ae99512188ad4ee5d03cd1f200c56029cdc53159d236937ce6f190731f"
+    }
+  ],
+  "known_boundaries": [
+    "Float64 formula conformance is not a real-number theorem or a binary32 refinement.",
+    "No phase step, numerical integrator, settling, convergence, learning, or task capability is implemented.",
+    "Only reciprocal non-negative runtime couplings enter the runtime bridge; general canonical energy/gradient formulas remain algebraic.",
+    "Claim-level formal proof does not close BODY-1, BODY-2, or BODY-3."
+  ],
+  "rung_ids": [
+    "BODY-1",
+    "BODY-2",
+    "BODY-3"
+  ],
+  "schema_version": 1
+}
