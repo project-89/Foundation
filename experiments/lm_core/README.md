@@ -14,11 +14,16 @@ boring bones that keep future experiments honest:
   evidence ledger; and
 - a generated status board.
 
-The current adapters are intentionally no-ops. They prove harness behavior,
-not mind behavior. Scientific backend, connection, carrier, teacher, and
-oracle selectors fail with `UNIMPLEMENTED_CONTROL`; they never silently no-op.
-Existing U(1), SU(2), connection, carrier, learning, and closed-loop
-mechanisms enter one at a time from exact reviewed Foundation objects.
+The organ adapters are intentionally no-ops. They prove harness behavior, not
+mind behavior. A separate `U1FormulaAdapter` now provides the first reviewed
+mathematical seam: float64 evaluations of the pinned Foundation Kuramoto
+energy, gradient, reciprocal runtime drift, and mandatory factor-two
+normalization. It is deliberately not connected to the scheduler and exposes
+no step, solver, settling, or learning operation. Scientific backend,
+connection, carrier, teacher, and oracle selectors therefore still fail with
+`UNIMPLEMENTED_CONTROL`; they never silently no-op. Existing U(1), SU(2),
+connection, carrier, learning, and closed-loop mechanisms enter one at a time
+from exact reviewed Foundation objects.
 Historical Wayfaring results remain `not_imported` until they cross with an
 exact provenance record and fresh scope review.
 
