@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-04T23:16:16.037697Z",
+  "branch": "codex/lm-core-rig-2026-08-04",
+  "commit": "cfc4e9e3144a8e558e7fc2828217ff851478d65d",
+  "content_sha256": "3554f20e2b512bf407f4dd92fc3dcc4bd5eb212ab865efae3023bfac17b357b9",
+  "id": "20260804T231616Z-LM-CORE-RIG-handoff-3554f20e2b51",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Build and freshly attack evidence-ledger v2, then import legacy evidence as unadjudicated with exact defects and retractions. Only afterward connect this U1 formula surface in isolated-unit mode and build a separately reviewed finite-step adapter."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260804T231234Z-codex-sol-eb301525",
+    "status": "complete",
+    "summary": "Reopened the LM-CORE-RIG scout after a second independent FATAL exposed mixed Python/NumPy type erasure in the initial U1 formula adapter. Preserved the original handoff as an audit scar. Commit f738e803d59b47dfce61dc2c64b5a1ef27e61ef9 validates source scalar types before NumPy conversion and rejects lossy integers, booleans, mixed-type promotion, and non-positive or non-integer matrix dimensions. Commit cfc4e9e3144a8e558e7fc2828217ff851478d65d records the corrected boundary.",
+    "validation": [
+      "Two fresh exact-byte reviewers PASS adapter ccf873d5f92b008d05fdd74fb7c5351fa027b43a78ab2446648aa289d48f4f23, binding 4c96eab8c53fb992d894e520ef28688135e507d486c299e92e0c2925cde9e469, and tests 269c419b83e6711c5334c9b5c9e07f472ca4569671b46f36aaa9e94b03ef28f5. Combined suite 35/35 PASS; independent 360-case oracle max errors energy 5.33e-15, gradient 1.78e-15, runtime drift versus negative gradient at K_runtime/2 8.88e-16; scaffold self-test trace 6567b4b77f6f7a955a0c34768655edb06674586428904341cf5d9d7077a5a3ca; status render current; diff-check PASS. No Lake, full CI, graded science, semantic execution, or N2."
+    ]
+  },
+  "schema_version": 1
+}
