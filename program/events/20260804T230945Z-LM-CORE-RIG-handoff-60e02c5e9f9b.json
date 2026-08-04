@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-04T23:09:45.432175Z",
+  "branch": "codex/lm-core-rig-2026-08-04",
+  "commit": "844d85a2bfcbf8b71be3fb29866e8d715a860ef3",
+  "content_sha256": "60e02c5e9f9b544ba23fdd62815ce238b824947ff1ff6bcca3c735856ea2ba4d",
+  "id": "20260804T230945Z-LM-CORE-RIG-handoff-60e02c5e9f9b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Build and freshly attack evidence-ledger v2; import legacy results only as legacy_discovered_unadjudicated with exact retractions and defects; then connect the exact U(1) formula adapter in isolated-unit mode and add a separately reviewed finite-step adapter. Keep all scientific selectors fail-closed until implemented."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260804T225434Z-codex-sol-ae9633bc",
+    "status": "complete",
+    "summary": "Committed the first reviewed mathematical adapter for the canonical Living Mind rig. cbfabe30b85f1984bb7438536f0765797a0a29a7 binds a float64 U(1) formula surface to exact Kuramoto, Cancellation, and EngineRuntimeBridge source objects; 844d85a2bfcbf8b71be3fb29866e8d715a860ef3 records its narrow boundary. The adapter is deliberately unconnected to the scheduler and grants no solver, dynamics, learning, evidence, capability, or rung credit.",
+    "validation": [
+      "Fresh exact-byte adversarial PASS on adapter ecef6c9962ae190c592a96f39a5de9486f127d6b83a97d14087afd77ff2dd9a0, binding 4c96eab8c53fb992d894e520ef28688135e507d486c299e92e0c2925cde9e469, and tests d1dc03bc9bada6b48e8f47258fc03e334ca8c104cea37daa7d844130e0d6db47. Combined focused suite 35/35 PASS under Python 3.11.7 and NumPy 2.3.4; scaffold self-test trace 6567b4b77f6f7a955a0c34768655edb06674586428904341cf5d9d7077a5a3ca; generated status current; diff-check PASS. No Lake, full CI, science cohort, semantic execution, or N2."
+    ]
+  },
+  "schema_version": 1
+}
