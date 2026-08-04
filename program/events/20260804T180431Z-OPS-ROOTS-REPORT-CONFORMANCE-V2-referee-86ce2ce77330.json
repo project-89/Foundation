@@ -1,0 +1,32 @@
+{
+  "actor": "fresh-roots-v12-contract-referee",
+  "at": "2026-08-04T18:04:31.801421Z",
+  "branch": "codex/ops-roots-report-conformance-v2-2026-08-03",
+  "commit": "503abfbee466a0799ff2ee2d5439bbf56c0f4b84",
+  "content_sha256": "86ce2ce773308091414454ea18485c0e39512895208d3f5f348f0d15a0e3612f",
+  "id": "20260804T180431Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-referee-86ce2ce77330",
+  "kind": "referee",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+  "payload": {
+    "artifact_receipt_ids": [
+      "20260804T001315Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-5accfb878269",
+      "20260804T001425Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-0fbcd65fc6f6",
+      "20260804T001528Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-cad101492ff0",
+      "20260804T001640Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-07acd65195c4",
+      "20260804T001752Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-afa6a6ad1bae",
+      "20260804T001902Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-65ad1cfdab5d",
+      "20260804T002026Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-artifact-284ca7198c2c"
+    ],
+    "independence": "Fresh OpenAI referee; distinct from author/builder claude-fable, executor foundation-ci, future software referee, adjudicator, and integrator; no candidate authorship, implementation, prior review ownership, or science execution.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/ROOTS_REPORT_CONFORMANCE_V1_2_CONTRACT_REFEREE.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "503abfbee466a0799ff2ee2d5439bbf56c0f4b84",
+    "role": "referee",
+    "session": "20260804T180013Z-fresh-roots-v12-contract-referee-28d07b97",
+    "sha256": "22aa43576303e9117e7e0ea5e84ba07c851a525fa47ab0f7e71f5b6f114cbe1b",
+    "summary": "FATAL: authentic v1.2 captures and regeneration do not cure four load-bearing contract bypasses: identical-value source-pointer transposition, missing execution-to-capture/root and query/stdin/environment/tool cross-validation, historical-pin/current-tip self-invalidation, and filtered partial scope promoted to unqualified program-wide absence.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}

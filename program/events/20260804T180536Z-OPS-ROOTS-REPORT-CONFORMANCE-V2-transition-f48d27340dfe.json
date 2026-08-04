@@ -1,0 +1,19 @@
+{
+  "actor": "fresh-roots-v12-contract-referee",
+  "at": "2026-08-04T18:05:36.216765Z",
+  "branch": "codex/ops-roots-report-conformance-v2-2026-08-03",
+  "commit": "503abfbee466a0799ff2ee2d5439bbf56c0f4b84",
+  "content_sha256": "f48d27340dfe81b3410f9856046599f8a1ad9246f9805e316d81446814a5a0c7",
+  "id": "20260804T180536Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-transition-f48d27340dfe",
+  "kind": "transition",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+  "payload": {
+    "evidence_event_id": "20260804T180431Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-referee-86ce2ce77330",
+    "from": "proposed",
+    "reason": "Fresh prereg referee FATAL on exact v1.2 cohort: source-slot provenance can be transposed at identical values; execution records are not tied to capture/root identity or fully cross-validated; VO-4 invalidates historical pins after lawful ref advancement; and filtered path scope can masquerade as program-wide absence.",
+    "role": "referee",
+    "session": "20260804T180013Z-fresh-roots-v12-contract-referee-28d07b97",
+    "to": "referee_blocked"
+  },
+  "schema_version": 1
+}

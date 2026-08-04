@@ -115,11 +115,18 @@
       "initial": true,
       "reason": "Open a fresh, minimal operations generation after retiring the twice-failed unimplemented v1.0/v1.1 packet. V2 converts search and report evidence from writer assertions into execution-captured, content-bound objects; no prior artifact or review authority transfers.",
       "stage": "proposed"
+    },
+    {
+      "actor": "fresh-roots-v12-contract-referee",
+      "at": "2026-08-04T18:05:36.216765Z",
+      "event_id": "20260804T180536Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-transition-f48d27340dfe",
+      "reason": "Fresh prereg referee FATAL on exact v1.2 cohort: source-slot provenance can be transposed at identical values; execution records are not tied to capture/root identity or fully cross-validated; VO-4 invalidates historical pins after lawful ref advancement; and filtered path scope can masquerade as program-wide absence.",
+      "stage": "referee_blocked"
     }
   ],
   "id": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
   "lane": "operations",
-  "next_action": "After the exact two-path packet-birth commit passes strict validation, the assigned integrator must open a narrow events/generated-view lease and durably hand off the bootstrap. Only then may claude-fable open an author lease limited to the v1.2 preregistration, versioned registry and schemas, captured controls, deterministic fixture generators, freeze manifest, packet receipts, events, and generated views. No foundationctl, test, CI, or software implementation may begin until a fresh contract referee passes the exact frozen cohort.",
+  "next_action": "STOP. No in-place v1.2 mutation, checker implementation, tests, CI, transition toward frozen, promotion, or program/science use. Either retire V2 and open a fresh V3 packet with wholly versioned objects, new receipts, and a genuinely fresh actor, or first complete a separately authored and reviewed causal role-history repair before authorizing any versioned amended generation.",
   "objective": "Deliver a small, execution-bound canonical-root registry and generated-report checker whose controls are captured from real read-only executions, whose adversaries are deterministic single-fault mutations, and whose complete design cohort is frozen through one lifecycle-receipted manifest.",
   "prerequisites": [
     {
@@ -140,7 +147,7 @@
     "orchestrator": "michael",
     "referee": "fresh-roots-v12-contract-referee"
   },
-  "stage": "proposed",
+  "stage": "referee_blocked",
   "success_criteria": [
     "Search scope is canonical refs only: exactly one fully qualified canonical ref, resolved commit, and tree per registered sovereign root. All-refs, branch-union, and worktree-union domains are unrepresentable. Program-wide absence requires the searched root-ID set to equal the registered sovereign-root set and requires omitted and unavailable roots to be empty.",
     "Only deterministic generated reports are conformant. Annotated prose mode, hand-authored governed spans, free-form verdicts, and verdict exemptions do not exist in the v1.2 contract.",
