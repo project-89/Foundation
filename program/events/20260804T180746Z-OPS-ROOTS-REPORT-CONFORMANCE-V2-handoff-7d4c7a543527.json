@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-roots-v12-contract-referee",
+  "at": "2026-08-04T18:07:46.825569Z",
+  "branch": "codex/ops-roots-report-conformance-v2-2026-08-03",
+  "commit": "bece3df5ec838c451b54dc8b42220340125a6ecb",
+  "content_sha256": "7d4c7a54352759609cb1c154e96b151187bac781813874a3d04a4268764809b9",
+  "id": "20260804T180746Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-handoff-7d4c7a543527",
+  "kind": "handoff",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "STOP. No in-place v1.2 mutation, checker implementation, tests, CI, transition toward frozen, promotion, or program/science use. Either retire V2 and open a fresh V3 packet with wholly versioned objects, new receipts, and a genuinely fresh actor, or first complete a separately authored and reviewed causal role-history repair before authorizing any versioned amended generation."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260804T180013Z-fresh-roots-v12-contract-referee-28d07b97",
+    "status": "complete",
+    "summary": "Fresh independent v1.2 prereg contract review COMPLETE with FATAL. Exact reviewed candidate 245d2901a7f99e196946784c3130b00b5f7cdcc1/tree 74bc6dbef97df74131ee372a6a66a3c0c4657d61. Verified-good evidence preserved: independent execution audit replayed 17/17 captures byte-identically and regenerated 26/26 derived files; capture bundle SHA e3949eb2525e4b8d7429f4e734b911a870ebdbc01ce7a8462ddeefdcd0edeeff. Report-only commit 503abfbee466a0799ff2ee2d5439bbf56c0f4b84/tree a5b0e9f42c196376f85785207cd444a2fbc60be9; report 15123 bytes/SHA 22aa43576303e9117e7e0ea5e84ba07c851a525fa47ab0f7e71f5b6f114cbe1b. Official FATAL event 20260804T180431Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-referee-86ce2ce77330 binds all seven present freeze-candidate receipts. Same-session transition event 20260804T180536Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-transition-f48d27340dfe moved proposed to referee_blocked. Transition commit bece3df5ec838c451b54dc8b42220340125a6ecb/tree 1d008fab4eed6a6755d51721dfb6763e6ea5bf69. Fatal basis: identical-value source-pointer transposition passes every declared report obligation; embedded executions are not tied to capture/root identity and query/stdin/environment/tool members are not cross-validated; VO-4 self-invalidates historical pins after lawful ref advancement; filtered path scope can masquerade as unqualified program-wide absence. Operations only: no implementation, tests, CI, science, semantic, curvature, N2, theorem, rung, or capability action.",
+    "validation": [
+      "Post-transition foundationctl check --strict PASS: 30 claims, 18 packets, 398 events, 18 organs, 255 Lean nodes. Report diff-check clean; report committed alone; referee and transition committed together; worktree clean before handoff."
+    ]
+  },
+  "schema_version": 1
+}
