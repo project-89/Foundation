@@ -1,0 +1,220 @@
+{
+  "document": {
+    "conclusion": {
+      "claim_type": "present",
+      "total_matching_file_count": 3,
+      "total_matching_line_count": 5
+    },
+    "generated_by": {
+      "capture_bundle": {
+        "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+        "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+      },
+      "generator": {
+        "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+        "modules": [
+          {
+            "bytes": 12358,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+            "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+          },
+          {
+            "bytes": 6399,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+            "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+          },
+          {
+            "bytes": 66063,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+            "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+          }
+        ]
+      },
+      "timestamp_source": "process wall clock, UTC, second resolution"
+    },
+    "note": "A filtered root-scoped search. Its counts are strictly smaller than SR-C1's unfiltered FOUNDATION leg; the filters are part of the bound argv, so a receipt cannot quietly drop them and inherit the unfiltered reading.",
+    "query": {
+      "bytes": 27,
+      "bytes_b64": "V0VJR0hURUQtVk9SVElDSVRZLUdSQURJRU5U",
+      "sha256": "c601088fb653efda1e2e4f5ec2d05e34a859d7a73e1b0f2e7c84f062ae366c7d",
+      "text": "WEIGHTED-VORTICITY-GRADIENT"
+    },
+    "receipt_digest": "0991e1898945be0e74ca4b0522e748957fe74ca17154e85be587e08cb6524047",
+    "receipt_id": "SR-C4",
+    "registry": {
+      "bytes": 8073,
+      "path": "program/repositories_v1_2.json",
+      "sha256": "1889a9f899b1c801e07122d718b125d7fa5e45b7b0180e0e8d2b93537173e890"
+    },
+    "roots_searched": [
+      {
+        "argv_query_index": 8,
+        "canonical_ref": "refs/heads/main",
+        "derived": {
+          "matching_file_count": 3,
+          "matching_line_count": 5,
+          "results": [
+            {
+              "matching_line_count": 1,
+              "path": "program/claims/PHY-WEIGHTED-VORTICITY-GRADIENT.json"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "program/packets/PHY-FLUID-MIGRATION.json"
+            }
+          ],
+          "tool_contract": "git-grep-fixed-string-count-nul-v1"
+        },
+        "execution": {
+          "argv": [
+            "git",
+            "grep",
+            "-c",
+            "-z",
+            "-I",
+            "--no-color",
+            "-F",
+            "-e",
+            "WEIGHTED-VORTICITY-GRADIENT",
+            "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+            "--",
+            "program/",
+            ":(exclude)program/events"
+          ],
+          "argv_sha256": "98bb2d51a00f54c32998d44f463ca101b04ff234e4eba38909e96afa1b02ea41",
+          "cwd_host_path_recorded": false,
+          "cwd_root_id": "FOUNDATION",
+          "env_inherited_bound": false,
+          "env_overrides": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_SYSTEM": "/dev/null",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "GIT_PAGER": "cat",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "C",
+            "LC_ALL": "C",
+            "PAGER": "cat",
+            "TZ": "UTC"
+          },
+          "execution_digest": "a2d0858db230e611081b2c19d7e7b7184eb394f4853bb6518c2fb1c71ccaf2e2",
+          "execution_id": "EX-0017",
+          "exit_status": 0,
+          "finished_utc": "2026-08-04T00:04:31Z",
+          "purpose": "search",
+          "started_utc": "2026-08-04T00:04:31Z",
+          "stderr_b64": "",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_b64": "",
+          "stdin_bytes": 0,
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_b64": "NGM1ZmZiYTJkZDg4NjA2NGM2NjMyOTUyN2ZiMTYyNmZjOGFlMGJlMzpwcm9ncmFtL2NsYWltcy9QSFktV0VJR0hURUQtVk9SVElDSVRZLUdSQURJRU5ULmpzb24AMQo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOnByb2dyYW0vcGFja2V0cy9PUFMtUFJPR1JBTS1JTlRFR1JBVElPTi1DVVNUT0RZLmpzb24AMgo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOnByb2dyYW0vcGFja2V0cy9QSFktRkxVSUQtTUlHUkFUSU9OLmpzb24AMgo=",
+          "stdout_bytes": 275,
+          "stdout_sha256": "c84b0535a7a050bfc32513f5f4595b5b8f0e3f33ef016d1c18cb06e65c579f66",
+          "tool": {
+            "executable_binding_scope": "host-observed; the executable digest is not portable evidence and is recorded for local reproduction only. The portable tool binding is version_stdout_sha256.",
+            "executable_sha256": "9b6db83b6aeb810f7da445573f487aa3ae1967e4cff94d3af3a8183d86b01813",
+            "name": "git",
+            "version_argv": [
+              "git",
+              "--version"
+            ],
+            "version_stdout": "git version 2.44.0\n",
+            "version_stdout_sha256": "cfd469869de12c8e10e1a4b57dabe759e14c64754a90000e1812a63e5b6e76dc"
+          }
+        },
+        "filters": {
+          "pathspec_exclude": [],
+          "pathspec_include": [
+            "program/"
+          ]
+        },
+        "resolved_commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "resolved_tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d",
+        "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec",
+        "root_id": "FOUNDATION"
+      }
+    ],
+    "schema_version": "1.2.0",
+    "scope": {
+      "kind": "root_scoped",
+      "root_ids": [
+        "FOUNDATION"
+      ]
+    },
+    "tool_contract": "git-grep-fixed-string-count-nul-v1"
+  },
+  "fixture": {
+    "document_kind": "search_receipt_v1_2",
+    "expected_detectors": [
+      "VO-9"
+    ],
+    "expected_verdict": "reject",
+    "fault": {
+      "digest_resealed": true,
+      "fault_class": "filter_erasure",
+      "from": [
+        "program/events"
+      ],
+      "json_pointer": "/roots_searched/0/filters/pathspec_exclude",
+      "operator": "set_scalar_and_reseal",
+      "to": []
+    },
+    "fixture_id": "SR_M11_filters_dropped",
+    "note": "A narrowed search re-presented as a broader one; the bound argv still carries the exclusion.",
+    "parent_control": {
+      "fixture_id": "SR_C4_filtered_root_scoped",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C4_filtered_root_scoped.json",
+      "sha256": "e5f0e4bf3de3263fb28374fe648dbc9046d2d189e7cdae9e9e9c4378690f5100"
+    },
+    "provenance": {
+      "capture_bundle": {
+        "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+        "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+      },
+      "captured_utc": "2026-08-04T00:04:23Z",
+      "generator": {
+        "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+        "modules": [
+          {
+            "bytes": 12358,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+            "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+          },
+          {
+            "bytes": 6399,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+            "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+          },
+          {
+            "bytes": 66063,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+            "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+          }
+        ]
+      },
+      "generator_argv": [
+        "generate.py",
+        "emit"
+      ],
+      "timestamp_source": "process wall clock, UTC, second resolution"
+    },
+    "role": "adversarial_mutation",
+    "schema_binding": {
+      "path": "program/schema/search_receipt_v1_2.schema.json",
+      "pointer": "#/$defs/document",
+      "sha256": "419cbb3cdc9747b6f56158f04303b39d71917d8e7c3e3175c6b439661587b2d3",
+      "validator": {
+        "dialect": "https://json-schema.org/draft/2020-12/schema",
+        "implementation": "python-jsonschema",
+        "validator_class": "Draft202012Validator",
+        "version": "4.25.1"
+      }
+    },
+    "schema_verdict": "accept"
+  }
+}

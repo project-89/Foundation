@@ -1,0 +1,315 @@
+{
+  "renderer_id": "roots_report_renderer_v1_2",
+  "report_bytes": 2122,
+  "report_sha256": "c27e81a0a8a10c34a81c90ff40c75c862e4f80070a49d07da5c5743791449b14",
+  "schema_version": "1.2.0",
+  "slots": [
+    {
+      "byte_length": 15,
+      "byte_offset": 328,
+      "bytes_sha256": "f921bd05e68b03740c450e565e0e6173e546193170b2dd404ddb6f153e9b5bf3",
+      "slot_key": "root:FOUNDATION:canonical_ref",
+      "slot_role": "root_canonical_ref",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 359,
+      "bytes_sha256": "4203dbf37aff910339fbeb846d81a65add6001bec54fce2994398bc5d2f5dc62",
+      "slot_key": "root:FOUNDATION:root_commit",
+      "slot_role": "root_root_commit",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 419,
+      "bytes_sha256": "a136087ae5a9d19836f16f025068c882f18126b6611e55770a8e3ee258fdc5b4",
+      "slot_key": "root:FOUNDATION:resolved_commit",
+      "slot_role": "root_resolved_commit",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 477,
+      "bytes_sha256": "e4b33ef1e02c07287094073d7a31f7739bcd863f97e63b149870b1aeb9b9cd2d",
+      "slot_key": "root:FOUNDATION:resolved_tree",
+      "slot_role": "root_resolved_tree",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 15,
+      "byte_offset": 551,
+      "bytes_sha256": "f921bd05e68b03740c450e565e0e6173e546193170b2dd404ddb6f153e9b5bf3",
+      "slot_key": "root:WAYFARING:canonical_ref",
+      "slot_role": "root_canonical_ref",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 582,
+      "bytes_sha256": "6a4e6e786eef7720a024657c939d44de8cdbe7cdf8677e83af197d9c69e000a6",
+      "slot_key": "root:WAYFARING:root_commit",
+      "slot_role": "root_root_commit",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 642,
+      "bytes_sha256": "cb89a2360de9566527a583bdf0dc77a4a3a548a3171ec823bb9caa4197696a42",
+      "slot_key": "root:WAYFARING:resolved_commit",
+      "slot_role": "root_resolved_commit",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 700,
+      "bytes_sha256": "b483ccbe900992d5d8ec8852294a0a510a49788da7e63049a012c34e1055ac9d",
+      "slot_key": "root:WAYFARING:resolved_tree",
+      "slot_role": "root_resolved_tree",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 4,
+      "byte_offset": 895,
+      "bytes_sha256": "340ab11db8d1a7435cb4b4a0492a9eee7b8e388e3e4a1714bcd3b69df3d8f1e1",
+      "slot_key": "component:COMPRESSION:tracked_entry_count",
+      "slot_role": "component_tracked_entry_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 918,
+      "bytes_sha256": "4bb97bcb49dbe722eb025cb71aad99ef3e1bb26bf63fe87c5ed5dba4418fa33f",
+      "slot_key": "component:COMPRESSION:subtree_object",
+      "slot_role": "component_subtree_object",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 3,
+      "byte_offset": 1086,
+      "bytes_sha256": "73daa9289ddd08a53ba86f065ddb07bf915aba208bec652e999613d2a8444228",
+      "slot_key": "component:LATTICE-ENGINE:tracked_entry_count",
+      "slot_role": "component_tracked_entry_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 40,
+      "byte_offset": 1108,
+      "bytes_sha256": "b5428073ef67c36ff337a1e32ca06404102f79e944d2d6baa5881ee66e39168b",
+      "slot_key": "component:LATTICE-ENGINE:subtree_object",
+      "slot_role": "component_subtree_object",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 2,
+      "byte_offset": 1269,
+      "bytes_sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+      "slot_key": "search:SR-C1:FOUNDATION:matching_file_count",
+      "slot_role": "search_matching_file_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 2,
+      "byte_offset": 1301,
+      "bytes_sha256": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+      "slot_key": "search:SR-C1:FOUNDATION:matching_line_count",
+      "slot_role": "search_matching_line_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1330,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C1:FOUNDATION:exit_status",
+      "slot_role": "search_exit_status",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1360,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C1:WAYFARING:matching_file_count",
+      "slot_role": "search_matching_file_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1390,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C1:WAYFARING:matching_line_count",
+      "slot_role": "search_matching_line_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1417,
+      "bytes_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "slot_key": "search:SR-C1:WAYFARING:exit_status",
+      "slot_role": "search_exit_status",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 7,
+      "byte_offset": 1433,
+      "bytes_sha256": "4d4c7eee2e28d03cb2dbf3df639c3290ade66e18755e83caade2d8f37bd8c044",
+      "slot_key": "search:SR-C1:conclusion",
+      "slot_role": "search_conclusion",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1551,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C2:FOUNDATION:matching_file_count",
+      "slot_role": "search_matching_file_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1582,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C2:FOUNDATION:matching_line_count",
+      "slot_role": "search_matching_line_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1610,
+      "bytes_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "slot_key": "search:SR-C2:FOUNDATION:exit_status",
+      "slot_role": "search_exit_status",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1640,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C2:WAYFARING:matching_file_count",
+      "slot_role": "search_matching_file_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1670,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C2:WAYFARING:matching_line_count",
+      "slot_role": "search_matching_line_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1697,
+      "bytes_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "slot_key": "search:SR-C2:WAYFARING:exit_status",
+      "slot_role": "search_exit_status",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 20,
+      "byte_offset": 1713,
+      "bytes_sha256": "35fc5de4bc06f2e9dc4574fcb4a4f709a9d4ef16838f40e86109d7844bdaf5c5",
+      "slot_key": "search:SR-C2:conclusion",
+      "slot_role": "search_conclusion",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1839,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C3:WAYFARING:matching_file_count",
+      "slot_role": "search_matching_file_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1869,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C3:WAYFARING:matching_line_count",
+      "slot_role": "search_matching_line_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 1896,
+      "bytes_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "slot_key": "search:SR-C3:WAYFARING:exit_status",
+      "slot_role": "search_exit_status",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 19,
+      "byte_offset": 1912,
+      "bytes_sha256": "e91ee7fd8a86bf9b74d8ad4734e4e46f66d564f23d1e03be4db93dfd3d474cd1",
+      "slot_key": "search:SR-C3:conclusion",
+      "slot_role": "search_conclusion",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 2038,
+      "bytes_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "slot_key": "search:SR-C4:FOUNDATION:matching_file_count",
+      "slot_role": "search_matching_file_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 2069,
+      "bytes_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "slot_key": "search:SR-C4:FOUNDATION:matching_line_count",
+      "slot_role": "search_matching_line_count",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 1,
+      "byte_offset": 2097,
+      "bytes_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "slot_key": "search:SR-C4:FOUNDATION:exit_status",
+      "slot_role": "search_exit_status",
+      "value_renderer": "decimal_int",
+      "value_type": "integer"
+    },
+    {
+      "byte_length": 7,
+      "byte_offset": 2113,
+      "bytes_sha256": "4d4c7eee2e28d03cb2dbf3df639c3290ade66e18755e83caade2d8f37bd8c044",
+      "slot_key": "search:SR-C4:conclusion",
+      "slot_role": "search_conclusion",
+      "value_renderer": "raw_string",
+      "value_type": "string"
+    }
+  ],
+  "template_id": "roots_report_md_v1"
+}

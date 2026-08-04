@@ -1,0 +1,351 @@
+{
+  "cohort": "roots_report_conformance_v1_2",
+  "fixture_count": 21,
+  "fixtures": [
+    {
+      "bytes": 14373,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C1_program_wide_present.json",
+      "role": "positive_control",
+      "sha256": "2aff3451a740e9149f63216e8606277b18fb5a423902aac8a65632df4555a647"
+    },
+    {
+      "bytes": 10420,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C2_program_wide_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C2_program_wide_absence.json",
+      "role": "positive_control",
+      "sha256": "5e22541fb4590c4afa8f541cf8f23ee1bbf7c3930a45e9c3f2322da6d9c8762c"
+    },
+    {
+      "bytes": 7337,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C3_root_scoped_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C3_root_scoped_absence.json",
+      "role": "positive_control",
+      "sha256": "f9ffc89d0e0d07da56db0124075819378efebaf10bd8191dc61fd19894886b9b"
+    },
+    {
+      "bytes": 8316,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C4_filtered_root_scoped",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C4_filtered_root_scoped.json",
+      "role": "positive_control",
+      "sha256": "e5f0e4bf3de3263fb28374fe648dbc9046d2d189e7cdae9e9e9c4378690f5100"
+    },
+    {
+      "bytes": 29699,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/RB_C1_roots_report_bindings.json",
+      "role": "positive_control",
+      "sha256": "446b3515946b6838bfeec44bb8898040bfc9f06f39cba5f03257f0a3e7bca967"
+    },
+    {
+      "bytes": 14923,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-6",
+        "VO-8",
+        "VO-10"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "fabricated_result_count",
+      "fixture_id": "SR_M01_fabricated_result_count",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M01_fabricated_result_count.json",
+      "role": "adversarial_mutation",
+      "sha256": "3ddeeea16855c2cbdad58e464c54878443740060d4a11a6f9a4dd820dcdfff59"
+    },
+    {
+      "bytes": 13261,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-8"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "fabricated_result_count",
+      "fixture_id": "SR_M02_fabricated_count_resealed",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M02_fabricated_count_resealed.json",
+      "role": "adversarial_mutation",
+      "sha256": "74e6f1728169f88e2617d6342c8fecd057bdbffdc161befefb4f9bcfc71cf036"
+    },
+    {
+      "bytes": 7965,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-2",
+        "VO-1"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "partial_scope_claiming_program_wide",
+      "fixture_id": "SR_M03_dropped_searched_root",
+      "parent_control": "SR_C2_program_wide_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M03_dropped_searched_root.json",
+      "role": "adversarial_mutation",
+      "sha256": "936a9e1fd9f0d8289ba02330e7331004fa72748bccc36d4aef68ead2f827ab16"
+    },
+    {
+      "bytes": 8113,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-1"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "partial_scope_claiming_program_wide",
+      "fixture_id": "SR_M04_shrunk_declared_universe",
+      "parent_control": "SR_C2_program_wide_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M04_shrunk_declared_universe.json",
+      "role": "adversarial_mutation",
+      "sha256": "e355a1771126f08753e9e8800fcb847f2ca36361ea85143f2fb57078192aac29"
+    },
+    {
+      "bytes": 14795,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-3"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "noncanonical_ref",
+      "fixture_id": "SR_M05_noncanonical_ref",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M05_noncanonical_ref.json",
+      "role": "adversarial_mutation",
+      "sha256": "dd7bb507e0c10a8fad784dfeea8a36b706f02791f6b5b94cf8cbaac3312af1c5"
+    },
+    {
+      "bytes": 15037,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-4",
+        "VO-8"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "ref_tip_substitution",
+      "fixture_id": "SR_M06_resolved_commit_not_ref_tip",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M06_resolved_commit_not_ref_tip.json",
+      "role": "adversarial_mutation",
+      "sha256": "d559b6ad99c20c00a53e61e1e94d8ddf3c635f5eadaa36abbec3abb4cff9edb0"
+    },
+    {
+      "bytes": 14757,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-10"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "outcome_mapping_violation",
+      "fixture_id": "SR_M07_exit_status_outcome_contradiction",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M07_exit_status_outcome_contradiction.json",
+      "role": "adversarial_mutation",
+      "sha256": "a2469a82432fac7fdfe77bde7279caabdf1c858ce252df93b8fd608957585322"
+    },
+    {
+      "bytes": 14918,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-5",
+        "VO-6",
+        "VO-7"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "raw_output_digest_broken",
+      "fixture_id": "SR_M08_stdout_digest_broken",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M08_stdout_digest_broken.json",
+      "role": "adversarial_mutation",
+      "sha256": "ad4b576c601a2edea65fdfb0a090dce44394aff7bc7d6d66e144804cf56aa366"
+    },
+    {
+      "bytes": 14875,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-9"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "argv_query_divergence",
+      "fixture_id": "SR_M09_argv_query_divergence",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M09_argv_query_divergence.json",
+      "role": "adversarial_mutation",
+      "sha256": "9a1d52eb3a19c865daa1c3c68a7bdea576238b2e45b439311b7547db4932abb9"
+    },
+    {
+      "bytes": 7843,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-11",
+        "VO-1"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "scope_promotion",
+      "fixture_id": "SR_M10_scope_upgraded",
+      "parent_control": "SR_C3_root_scoped_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M10_scope_upgraded.json",
+      "role": "adversarial_mutation",
+      "sha256": "90dc60b4d99dede7e2ee69cf67c4e8b5e48b348e17704a464e6cf51b11235db0"
+    },
+    {
+      "bytes": 8705,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-9"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "filter_erasure",
+      "fixture_id": "SR_M11_filters_dropped",
+      "parent_control": "SR_C4_filtered_root_scoped",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M11_filters_dropped.json",
+      "role": "adversarial_mutation",
+      "sha256": "e7c75b11b0659901956e2f6e8fd720ee24ac615df5e679f5ca1d46b34e8856e9"
+    },
+    {
+      "bytes": 30519,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-13",
+        "VO-16"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "bound_value_not_printed_in_its_slot",
+      "fixture_id": "RB_M01_span_points_at_sibling_slot",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M01_span_points_at_sibling_slot.json",
+      "role": "adversarial_mutation",
+      "sha256": "9a684b5a75a6ab6608ef78f81d5c301c3f068e4186a709745d8e2112acf7227e"
+    },
+    {
+      "bytes": 30159,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-14",
+        "VO-16"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "selected_value_not_from_source",
+      "fixture_id": "RB_M02_bound_value_replaced",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M02_bound_value_replaced.json",
+      "role": "adversarial_mutation",
+      "sha256": "5a65c9bc2ab8a83baade1d40c01d622ab74fa58d81ca6f9c6f81e6dc77b3da13"
+    },
+    {
+      "bytes": 30457,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-13"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "right_bytes_wrong_slot",
+      "fixture_id": "RB_M03_slot_key_swapped_identical_bytes",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M03_slot_key_swapped_identical_bytes.json",
+      "role": "adversarial_mutation",
+      "sha256": "9fc8e6e516fb579572a7fc1adb15e5aab10a6cd72e9b8a82b56c447a5f3b84e0"
+    },
+    {
+      "bytes": 30203,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-17",
+        "VO-14"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "intermediate_or_wrong_role_selection",
+      "fixture_id": "RB_M04_pointer_to_intermediate",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M04_pointer_to_intermediate.json",
+      "role": "adversarial_mutation",
+      "sha256": "2e410776a585ee1bd5ff72e4c798b48e491ed4c3f8dc998837b309bba830fa85"
+    },
+    {
+      "bytes": 30228,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-12",
+        "VO-18"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "report_identity_broken",
+      "fixture_id": "RB_M05_report_digest_broken",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M05_report_digest_broken.json",
+      "role": "adversarial_mutation",
+      "sha256": "9b4d58ae743389fe1f32322036a3a098e2611c587a1a1be2df045c1beeb8aa4c"
+    }
+  ],
+  "generated_by": {
+    "capture_bundle": {
+      "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+    },
+    "generator": {
+      "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+      "modules": [
+        {
+          "bytes": 12358,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+          "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+        },
+        {
+          "bytes": 6399,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+          "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+        },
+        {
+          "bytes": 66063,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+          "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+        }
+      ]
+    },
+    "timestamp_source": "process wall clock, UTC, second resolution"
+  },
+  "obligations": {
+    "VO-1": "Program-wide scope requires the searched root-id set to EQUAL the sovereign-root set read out of the bound registry bytes.",
+    "VO-10": "Tool outcome mapping: git-grep exit 0 iff at least one matching file, exit 1 iff none; any other exit fails closed.",
+    "VO-11": "conclusion.claim_type is consistent with scope.kind and with the derived counts.",
+    "VO-12": "The bound report's sha256 and byte count equal the named report file's bytes.",
+    "VO-13": "Every binding's slot_key exists in the bound slot manifest and its byte_offset, byte_length and slot_role match exactly.",
+    "VO-14": "Every binding's json_pointer resolves, in the sha256-verified named source document, to the declared selected_value.",
+    "VO-15": "render(selected_value, value_renderer) equals the declared rendered bytes.",
+    "VO-16": "CONSTRAINT 6: report_bytes[byte_offset : byte_offset+byte_length] equals the rendered bytes, byte for byte.",
+    "VO-17": "The selected value is a leaf scalar of the declared value_type and the slot_role admits that source role.",
+    "VO-18": "Every design input is present in the freeze manifest with matching path, byte count, sha256 and Git blob id; no cohort file is unmanifested.",
+    "VO-19": "Every repository-relative path referenced by any cohort object resolves on disk.",
+    "VO-2": "scope.root_ids equals the set of roots_searched[*].root_id, with no duplicates.",
+    "VO-20": "Every adversarial fixture names an existing parent control and exactly one injected fault; unchanged controls must be accepted.",
+    "VO-3": "Each searched root's canonical_ref and root_commit equal the registry's values for that root id.",
+    "VO-4": "resolved_commit and resolved_tree equal what the canonical ref actually resolves to on re-execution.",
+    "VO-5": "execution_digest recomputes over the canonical serialization of the execution record.",
+    "VO-6": "receipt_digest recomputes over the canonical serialization of the whole receipt document.",
+    "VO-7": "stdout/stderr digests and byte counts recompute from the preserved raw bytes.",
+    "VO-8": "Derived counts and result paths are exactly the declared tool contract's parse of the raw stdout bytes.",
+    "VO-9": "argv carries the query bytes at the declared position and its pathspec section is exactly the declared filters."
+  },
+  "schema_closed_obligations": {
+    "VO-10": "per-leg if/then on exit_status vs matching_file_count",
+    "VO-11": "if/then on conclusion.claim_type vs scope.kind",
+    "VO-17": "value_type enum and required leaf typing on each binding"
+  },
+  "schema_version": "1.2.0",
+  "validator_contract": {
+    "dialect": "https://json-schema.org/draft/2020-12/schema",
+    "implementation": "python-jsonschema",
+    "validator_class": "Draft202012Validator"
+  }
+}

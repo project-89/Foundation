@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/repositories_v1_2.schema.json",
+  "title": "Foundation sovereign-root registry v1.2",
+  "description": "Canonical-refs-only registry of sovereign roots and their components. Every commit, tree, subtree object and count in a conformant instance is derived from captured read-only process output by the pinned generator; none is hand-authored. This schema is a LOCAL-OBJECT validator only: the cross-object obligations it cannot express are enumerated in x-validator-obligations and each is bound to a committed fixture.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_version",
+    "generated_by",
+    "operating_law",
+    "canonical_ref_policy",
+    "pin_semantics",
+    "roots",
+    "components",
+    "consumes",
+    "pending_import",
+    "checkout_hazards",
+    "registry_digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.2.0"},
+    "registry_version": {"const": "1.2.0"},
+    "generated_by": {"$ref": "#/$defs/generated_by"},
+    "operating_law": {"type": "string", "minLength": 1},
+    "pin_semantics": {"type": "string", "minLength": 1},
+    "canonical_ref_policy": {
+      "type": "object",
+      "required": ["constraint", "statement", "canonical_ref"],
+      "additionalProperties": false,
+      "properties": {
+        "constraint": {"const": "canonical-refs-only"},
+        "statement": {"type": "string", "minLength": 1},
+        "canonical_ref": {"$ref": "#/$defs/qualified_ref"}
+      }
+    },
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/root"}
+    },
+    "components": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/component"}
+    },
+    "consumes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/consumes_edge"}
+    },
+    "pending_import": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/pending_edge"}
+    },
+    "checkout_hazards": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/hazard"}
+    },
+    "registry_digest": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "oid": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "identifier": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$"},
+    "qualified_ref": {
+      "type": "string",
+      "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$",
+      "description": "CONSTRAINT 1. A root declares exactly one fully qualified canonical ref. There is deliberately no ref-domain enum anywhere in v1.2: with additionalProperties false throughout, an all-refs, branch-union or worktree-union mode has no vocabulary in which to be written."
+    },
+    "subpath": {
+      "type": "string",
+      "pattern": "^[^/][^\\x00]*$",
+      "description": "Repository-relative POSIX path. Absolute and host-specific paths are unrepresentable."
+    },
+    "execution_id": {"type": "string", "pattern": "^EX-[0-9]{4}$"},
+    "generated_by": {
+      "type": "object",
+      "required": [
+        "generator",
+        "capture_bundle",
+        "timestamp_source",
+        "hand_authored_fields",
+        "captured_fields_note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "generator": {
+          "type": "object",
+          "required": ["modules", "bundle_sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "modules": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["path", "sha256", "bytes"],
+                "additionalProperties": false,
+                "properties": {
+                  "path": {"$ref": "#/$defs/subpath"},
+                  "sha256": {"$ref": "#/$defs/sha256"},
+                  "bytes": {"type": "integer", "minimum": 0}
+                }
+              }
+            },
+            "bundle_sha256": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "capture_bundle": {
+          "type": "object",
+          "required": ["path", "bundle_digest"],
+          "additionalProperties": false,
+          "properties": {
+            "path": {"$ref": "#/$defs/subpath"},
+            "bundle_digest": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "timestamp_source": {"type": "string", "minLength": 1},
+        "hand_authored_fields": {"type": "array", "items": {"type": "string"}},
+        "captured_fields_note": {"type": "string", "minLength": 1}
+      }
+    },
+    "root": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "role_note",
+        "canonical_ref",
+        "root_commit",
+        "path_env",
+        "observation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "role": {"enum": ["court", "mine"]},
+        "role_note": {"type": "string", "minLength": 1},
+        "canonical_ref": {"$ref": "#/$defs/qualified_ref"},
+        "root_commit": {"$ref": "#/$defs/oid"},
+        "path_env": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "observation": {
+          "type": "object",
+          "required": ["resolved_commit", "resolved_tree", "captured_utc", "execution_ids"],
+          "additionalProperties": false,
+          "properties": {
+            "resolved_commit": {"$ref": "#/$defs/oid"},
+            "resolved_tree": {"$ref": "#/$defs/oid"},
+            "captured_utc": {"type": "string", "format": "date-time"},
+            "execution_ids": {
+              "type": "object",
+              "required": ["root_commit", "resolved_commit", "resolved_tree"],
+              "additionalProperties": false,
+              "properties": {
+                "root_commit": {"$ref": "#/$defs/execution_id"},
+                "resolved_commit": {"$ref": "#/$defs/execution_id"},
+                "resolved_tree": {"$ref": "#/$defs/execution_id"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["id", "parent_root_id", "subpath", "role_note", "verified_at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "parent_root_id": {"$ref": "#/$defs/identifier"},
+        "subpath": {"$ref": "#/$defs/subpath"},
+        "role_note": {"type": "string", "minLength": 1},
+        "verified_at": {
+          "type": "object",
+          "required": [
+            "canonical_ref",
+            "resolved_commit",
+            "tool_contract",
+            "tracked_entry_count",
+            "subtree_object",
+            "execution_ids"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "canonical_ref": {"$ref": "#/$defs/qualified_ref"},
+            "resolved_commit": {"$ref": "#/$defs/oid"},
+            "tool_contract": {"const": "git-ls-tree-recursive-nul-name-only-v1"},
+            "tracked_entry_count": {"type": "integer", "minimum": 0},
+            "subtree_object": {"$ref": "#/$defs/oid"},
+            "execution_ids": {
+              "type": "object",
+              "required": ["tracked_entries", "subtree_object"],
+              "additionalProperties": false,
+              "properties": {
+                "tracked_entries": {"$ref": "#/$defs/execution_id"},
+                "subtree_object": {"$ref": "#/$defs/execution_id"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "endpoint": {
+      "description": "Typed endpoint. A component-level fact can never be widened to its parent root, and a root-level fact can never be narrowed to a component, because the two are different shapes.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "root_id"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"const": "root"},
+            "root_id": {"$ref": "#/$defs/identifier"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "root_id", "component_id"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"const": "component"},
+            "root_id": {"$ref": "#/$defs/identifier"},
+            "component_id": {"$ref": "#/$defs/identifier"}
+          }
+        }
+      ]
+    },
+    "consumes_edge": {
+      "type": "object",
+      "required": ["edge_id", "consumer", "supplier", "snapshot_commit", "manifest_subpath", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "edge_id": {"type": "string", "minLength": 1},
+        "consumer": {"$ref": "#/$defs/endpoint"},
+        "supplier": {"$ref": "#/$defs/endpoint"},
+        "snapshot_commit": {"$ref": "#/$defs/oid"},
+        "manifest_subpath": {"$ref": "#/$defs/subpath"},
+        "evidence": {"$ref": "#/$defs/path_evidence"}
+      }
+    },
+    "pending_edge": {
+      "type": "object",
+      "required": [
+        "pending_id",
+        "kind",
+        "consumer",
+        "supplier",
+        "manifest_subpath",
+        "summary",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pending_id": {"type": "string", "minLength": 1},
+        "kind": {"const": "consumes"},
+        "consumer": {"$ref": "#/$defs/endpoint"},
+        "supplier": {"$ref": "#/$defs/endpoint"},
+        "manifest_subpath": {"$ref": "#/$defs/subpath"},
+        "summary": {"type": "string", "minLength": 1},
+        "status": {"enum": ["pending", "resolvable"]},
+        "evidence": {"$ref": "#/$defs/path_evidence"}
+      }
+    },
+    "hazard": {
+      "type": "object",
+      "required": ["hazard_id", "root_id", "observed_under_root_id", "subpath", "why", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "hazard_id": {"type": "string", "minLength": 1},
+        "root_id": {"$ref": "#/$defs/identifier"},
+        "observed_under_root_id": {"$ref": "#/$defs/identifier"},
+        "subpath": {"$ref": "#/$defs/subpath"},
+        "why": {"type": "string", "minLength": 1},
+        "evidence": {"$ref": "#/$defs/path_evidence"}
+      }
+    },
+    "path_evidence": {
+      "type": "object",
+      "required": ["canonical_ref", "resolved_commit", "tool_contract", "tracked_entry_count", "execution_id"],
+      "additionalProperties": true,
+      "properties": {
+        "canonical_ref": {"$ref": "#/$defs/qualified_ref"},
+        "resolved_commit": {"$ref": "#/$defs/oid"},
+        "tool_contract": {"const": "git-ls-tree-recursive-nul-name-only-v1"},
+        "tracked_entry_count": {"type": "integer", "minimum": 0},
+        "execution_id": {"$ref": "#/$defs/execution_id"},
+        "blocked_because": {"type": "string", "minLength": 1},
+        "reading": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "x-validator-contract": {
+    "implementation": "python-jsonschema",
+    "dialect": "https://json-schema.org/draft/2020-12/schema",
+    "validator_class": "Draft202012Validator",
+    "obligations_doc": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_2.md",
+    "fixtures_index": "tests/fixtures/roots_report_conformance_v1_2/INDEX.json"
+  },
+  "x-validator-obligations": {
+    "note": "These are NOT schema properties. JSON Schema cannot compare values across instance locations, cannot read another document, and cannot re-execute a process. Each obligation below is a checker obligation with at least one committed fixture. v1.2 makes no unrepresentability claim on the schema's behalf.",
+    "open": [
+      "VO-3 canonical-ref identity: a receipt's per-root canonical_ref and root_commit must equal this registry's values for that root id.",
+      "VO-4 ref-tip correspondence: observation.resolved_commit/resolved_tree must equal what the canonical ref actually resolves to on re-execution.",
+      "VO-7 raw-output digests must recompute from the capture bundle's preserved bytes.",
+      "VO-8 tracked_entry_count and subtree_object must be exactly the declared tool contract's parse of the referenced execution's raw stdout.",
+      "VO-18 every design input must appear in the freeze manifest with matching digest.",
+      "unique-by-key: root ids, component ids and path_env names must be unique and the root/component namespaces disjoint (uniqueItems compares whole items, not keys).",
+      "referential integrity: every parent_root_id, endpoint root_id/component_id and hazard root reference must name a record that exists here."
+    ]
+  }
+}

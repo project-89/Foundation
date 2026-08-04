@@ -1,0 +1,201 @@
+{
+  "document": {
+    "conclusion": {
+      "claim_type": "program_wide_absence",
+      "total_matching_file_count": 0,
+      "total_matching_line_count": 0
+    },
+    "generated_by": {
+      "capture_bundle": {
+        "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+        "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+      },
+      "generator": {
+        "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+        "modules": [
+          {
+            "bytes": 12358,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+            "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+          },
+          {
+            "bytes": 6399,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+            "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+          },
+          {
+            "bytes": 66063,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+            "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+          }
+        ]
+      },
+      "timestamp_source": "process wall clock, UTC, second resolution"
+    },
+    "note": "The only lawful program-wide absence in this cohort: every registered sovereign root searched at its canonical ref, zero matches, exit status 1 in each root. The absence is pinned to the captured commits; the probe token necessarily exists at later FOUNDATION commits that contain this cohort.",
+    "query": {
+      "bytes": 30,
+      "bytes_b64": "Uk9PVFMtVjEyLUFCU0VOQ0UtUFJPQkUtOUYzQTJD",
+      "sha256": "496eb1e6576d8ddbf3433949a9294d808e24f6f3795838feb1ed46bc08af63ca",
+      "text": "ROOTS-V12-ABSENCE-PROBE-9F3A2C"
+    },
+    "receipt_digest": "e7412add2f22df84bc9bcc0deeccf8db3adf2b6eca0905b4fc1403a8f3cae903",
+    "receipt_id": "SR-C2",
+    "registry": {
+      "bytes": 8073,
+      "path": "program/repositories_v1_2.json",
+      "sha256": "1889a9f899b1c801e07122d718b125d7fa5e45b7b0180e0e8d2b93537173e890"
+    },
+    "roots_searched": [
+      {
+        "argv_query_index": 8,
+        "canonical_ref": "refs/heads/main",
+        "derived": {
+          "matching_file_count": 0,
+          "matching_line_count": 0,
+          "results": [],
+          "tool_contract": "git-grep-fixed-string-count-nul-v1"
+        },
+        "execution": {
+          "argv": [
+            "git",
+            "grep",
+            "-c",
+            "-z",
+            "-I",
+            "--no-color",
+            "-F",
+            "-e",
+            "ROOTS-V12-ABSENCE-PROBE-9F3A2C",
+            "4c5ffba2dd886064c66329527fb1626fc8ae0be3"
+          ],
+          "argv_sha256": "a9c774e86613e9ae8c3951925e58db151ef1b0ad7e6297744628ae568bcb7dd4",
+          "cwd_host_path_recorded": false,
+          "cwd_root_id": "FOUNDATION",
+          "env_inherited_bound": false,
+          "env_overrides": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_SYSTEM": "/dev/null",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "GIT_PAGER": "cat",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "C",
+            "LC_ALL": "C",
+            "PAGER": "cat",
+            "TZ": "UTC"
+          },
+          "execution_digest": "a3fc4b86f2ad12ecb20f0cae0dd260686c1936b175b12deb17979614fd25d31d",
+          "execution_id": "EX-0015",
+          "exit_status": 1,
+          "finished_utc": "2026-08-04T00:04:29Z",
+          "purpose": "search",
+          "started_utc": "2026-08-04T00:04:29Z",
+          "stderr_b64": "",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_b64": "",
+          "stdin_bytes": 0,
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_b64": "",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tool": {
+            "executable_binding_scope": "host-observed; the executable digest is not portable evidence and is recorded for local reproduction only. The portable tool binding is version_stdout_sha256.",
+            "executable_sha256": "9b6db83b6aeb810f7da445573f487aa3ae1967e4cff94d3af3a8183d86b01813",
+            "name": "git",
+            "version_argv": [
+              "git",
+              "--version"
+            ],
+            "version_stdout": "git version 2.44.0\n",
+            "version_stdout_sha256": "cfd469869de12c8e10e1a4b57dabe759e14c64754a90000e1812a63e5b6e76dc"
+          }
+        },
+        "filters": {
+          "pathspec_exclude": [],
+          "pathspec_include": []
+        },
+        "resolved_commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "resolved_tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d",
+        "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec",
+        "root_id": "FOUNDATION"
+      }
+    ],
+    "schema_version": "1.2.0",
+    "scope": {
+      "kind": "program_wide",
+      "root_ids": [
+        "FOUNDATION",
+        "WAYFARING"
+      ]
+    },
+    "tool_contract": "git-grep-fixed-string-count-nul-v1"
+  },
+  "fixture": {
+    "document_kind": "search_receipt_v1_2",
+    "expected_detectors": [
+      "VO-2",
+      "VO-1"
+    ],
+    "expected_verdict": "reject",
+    "fault": {
+      "digest_resealed": true,
+      "fault_class": "partial_scope_claiming_program_wide",
+      "json_pointer": "/roots_searched/1",
+      "operator": "delete_array_item",
+      "removed_root_id": "WAYFARING"
+    },
+    "fixture_id": "SR_M03_dropped_searched_root",
+    "note": "A program-wide absence with one root silently unsearched, while scope.root_ids still names both. Rejected without reading the registry, by intra-document set equality.",
+    "parent_control": {
+      "fixture_id": "SR_C2_program_wide_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C2_program_wide_absence.json",
+      "sha256": "5e22541fb4590c4afa8f541cf8f23ee1bbf7c3930a45e9c3f2322da6d9c8762c"
+    },
+    "provenance": {
+      "capture_bundle": {
+        "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+        "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+      },
+      "captured_utc": "2026-08-04T00:04:23Z",
+      "generator": {
+        "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+        "modules": [
+          {
+            "bytes": 12358,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+            "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+          },
+          {
+            "bytes": 6399,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+            "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+          },
+          {
+            "bytes": 66063,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+            "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+          }
+        ]
+      },
+      "generator_argv": [
+        "generate.py",
+        "emit"
+      ],
+      "timestamp_source": "process wall clock, UTC, second resolution"
+    },
+    "role": "adversarial_mutation",
+    "schema_binding": {
+      "path": "program/schema/search_receipt_v1_2.schema.json",
+      "pointer": "#/$defs/document",
+      "sha256": "419cbb3cdc9747b6f56158f04303b39d71917d8e7c3e3175c6b439661587b2d3",
+      "validator": {
+        "dialect": "https://json-schema.org/draft/2020-12/schema",
+        "implementation": "python-jsonschema",
+        "validator_class": "Draft202012Validator",
+        "version": "4.25.1"
+      }
+    },
+    "schema_verdict": "accept"
+  }
+}

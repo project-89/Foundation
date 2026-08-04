@@ -1,0 +1,634 @@
+{
+  "authority": "This manifest is the complete enumeration of the v1.2 design inputs. No design input outside this list may authorize freezing, and every listed input is bound by exact path, byte count, SHA-256 and Git blob id.",
+  "base": {
+    "commit": "236f75b74a8b988e10269c830bc31188309f4eb6",
+    "note": "HEAD at manifest generation. The exact design commit and tree are recorded in this generation's artifact receipts and handoff, because a manifest cannot contain the digest of the commit that contains the manifest."
+  },
+  "claim": "OPS-CONTROL-INTEGRITY",
+  "counts": {
+    "design_inputs": 36,
+    "fixtures": 21,
+    "generator_modules": 3,
+    "schemas": 4
+  },
+  "design_inputs": [
+    {
+      "bytes": 27675,
+      "git_blob": "ede31490be2885ba8439b024ac906bb25df635d5",
+      "path": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_2.md",
+      "role": "preregistration",
+      "sha256": "0ce3f4095ce5d959f99ca497061d0314af7d1474c1acba7dc9c1a55f378c73ba"
+    },
+    {
+      "bytes": 8073,
+      "git_blob": "e05ddd0ce0989dfb9bc440ac597a55c5f6ab6940",
+      "path": "program/repositories_v1_2.json",
+      "role": "versioned_registry",
+      "sha256": "1889a9f899b1c801e07122d718b125d7fa5e45b7b0180e0e8d2b93537173e890"
+    },
+    {
+      "bytes": 12641,
+      "git_blob": "fdf8c78298ca207f8c38c7ee03c370b1001c1a8d",
+      "path": "program/schema/repositories_v1_2.schema.json",
+      "role": "schema",
+      "sha256": "0ca472a486a094457f3d935c03f364553dc699e205b96721145627c029fdb840"
+    },
+    {
+      "bytes": 20344,
+      "git_blob": "112e8ef2090783879729a3d1f3bb6ea57b78508f",
+      "path": "program/schema/search_receipt_v1_2.schema.json",
+      "role": "schema",
+      "sha256": "419cbb3cdc9747b6f56158f04303b39d71917d8e7c3e3175c6b439661587b2d3"
+    },
+    {
+      "bytes": 13332,
+      "git_blob": "ef9cd7dfaf5c44bb7f9140d44d1f94f5ac3ab508",
+      "path": "program/schema/report_binding_v1_2.schema.json",
+      "role": "schema",
+      "sha256": "0bdfce15da1ea9ff7694b862f2375ae9bfc09d554083d916ed0a5817eb4f5a97"
+    },
+    {
+      "bytes": 8684,
+      "git_blob": "66e225e07af2f97f681cc433c32657153f60af1b",
+      "path": "program/schema/roots_report_conformance_manifest_v1_2.schema.json",
+      "role": "schema",
+      "sha256": "5c394d9f974155eb363d8be4f8b108327ef7b7370a8543040453adeebe50f232"
+    },
+    {
+      "bytes": 12358,
+      "git_blob": "5183e5113444a038579ba920a478ff09a1ee391c",
+      "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+      "role": "generator_module",
+      "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+    },
+    {
+      "bytes": 6399,
+      "git_blob": "3600e7257e10a8245eeb439ab05fe0ccbe740c62",
+      "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+      "role": "generator_module",
+      "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+    },
+    {
+      "bytes": 66063,
+      "git_blob": "cdc3b7d1e54c0afcec08aaf5eb4ff4b96e308b87",
+      "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+      "role": "generator_module",
+      "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+    },
+    {
+      "bytes": 24808,
+      "git_blob": "93bcb0dee34d9f48129c0df52f70a55bfbb940a0",
+      "path": "tests/fixture_generators/roots_report_conformance_v1_2/verify.py",
+      "role": "verifier_module",
+      "sha256": "1815f5f3116901e8e861d8b77464da31a3cf8380f25149b437786a5a243756f3"
+    },
+    {
+      "bytes": 3860,
+      "git_blob": "d67fdc77409be11fc40fced3f512ae4eb74156ce",
+      "path": "tests/fixture_generators/roots_report_conformance_v1_2/README.md",
+      "role": "generator_readme",
+      "sha256": "1047351bdf142fb28b0bc1f15dd0d7e4d5aa194991ebb4f91e7b2d545954ada6"
+    },
+    {
+      "bytes": 233792,
+      "git_blob": "4c584fda79dacd408f0614c8707f7962cf540ac7",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json",
+      "role": "capture_bundle",
+      "sha256": "e3949eb2525e4b8d7429f4e734b911a870ebdbc01ce7a8462ddeefdcd0edeeff"
+    },
+    {
+      "bytes": 2122,
+      "git_blob": "679d8dcd1e85a4d30db30e22a600a10c4072aec2",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/report/roots_report.md",
+      "role": "generated_report",
+      "sha256": "c27e81a0a8a10c34a81c90ff40c75c862e4f80070a49d07da5c5743791449b14"
+    },
+    {
+      "bytes": 11267,
+      "git_blob": "05d770b576f51a04996471fad04bb850414f648f",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/report/roots_report_slots.json",
+      "role": "report_slot_manifest",
+      "sha256": "e130e7770fe298079db8308c4be2f7e571e65ee9ce372cf58709a1a572e5a562"
+    },
+    {
+      "bytes": 15207,
+      "git_blob": "aab5208087a66c5360d74a9f935c8bdc17ac16e7",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/INDEX.json",
+      "role": "fixture_index",
+      "sha256": "2a620c5abc04c04363099dff3222233e01d0073bd482fd82591525733243be62"
+    },
+    {
+      "bytes": 14373,
+      "git_blob": "a0dee1466c04bbf301bcee59356f178b19725cfb",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C1_program_wide_present.json",
+      "role": "positive_control",
+      "sha256": "2aff3451a740e9149f63216e8606277b18fb5a423902aac8a65632df4555a647"
+    },
+    {
+      "bytes": 10420,
+      "git_blob": "867ee0a6b8aad8e50ad9dc0462c6f737be0c54c1",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C2_program_wide_absence.json",
+      "role": "positive_control",
+      "sha256": "5e22541fb4590c4afa8f541cf8f23ee1bbf7c3930a45e9c3f2322da6d9c8762c"
+    },
+    {
+      "bytes": 7337,
+      "git_blob": "0489fa9924e3187ac8177d7374fce2a961bbd8b7",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C3_root_scoped_absence.json",
+      "role": "positive_control",
+      "sha256": "f9ffc89d0e0d07da56db0124075819378efebaf10bd8191dc61fd19894886b9b"
+    },
+    {
+      "bytes": 8316,
+      "git_blob": "c94d15f7598ca9cc340898fbb4bfb44e38103ab8",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C4_filtered_root_scoped.json",
+      "role": "positive_control",
+      "sha256": "e5f0e4bf3de3263fb28374fe648dbc9046d2d189e7cdae9e9e9c4378690f5100"
+    },
+    {
+      "bytes": 29699,
+      "git_blob": "b029a0f2050718fd50fe0034c6e80ad10056f005",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/RB_C1_roots_report_bindings.json",
+      "role": "positive_control",
+      "sha256": "446b3515946b6838bfeec44bb8898040bfc9f06f39cba5f03257f0a3e7bca967"
+    },
+    {
+      "bytes": 14923,
+      "git_blob": "1ede0c8c0e15dfb28825067ac94afc18ac1a1561",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M01_fabricated_result_count.json",
+      "role": "adversarial_fixture",
+      "sha256": "3ddeeea16855c2cbdad58e464c54878443740060d4a11a6f9a4dd820dcdfff59"
+    },
+    {
+      "bytes": 13261,
+      "git_blob": "49ea9145cf75b9951e7d397d51c17891ba437783",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M02_fabricated_count_resealed.json",
+      "role": "adversarial_fixture",
+      "sha256": "74e6f1728169f88e2617d6342c8fecd057bdbffdc161befefb4f9bcfc71cf036"
+    },
+    {
+      "bytes": 7965,
+      "git_blob": "060976c48e3622474f5a916c4e4c57f3132e0fbd",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M03_dropped_searched_root.json",
+      "role": "adversarial_fixture",
+      "sha256": "936a9e1fd9f0d8289ba02330e7331004fa72748bccc36d4aef68ead2f827ab16"
+    },
+    {
+      "bytes": 8113,
+      "git_blob": "611e318d3013269ef641027591a6c699ed916a1d",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M04_shrunk_declared_universe.json",
+      "role": "adversarial_fixture",
+      "sha256": "e355a1771126f08753e9e8800fcb847f2ca36361ea85143f2fb57078192aac29"
+    },
+    {
+      "bytes": 14795,
+      "git_blob": "5a65210b7a01ff780bb2baf49e6df7196718a914",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M05_noncanonical_ref.json",
+      "role": "adversarial_fixture",
+      "sha256": "dd7bb507e0c10a8fad784dfeea8a36b706f02791f6b5b94cf8cbaac3312af1c5"
+    },
+    {
+      "bytes": 15037,
+      "git_blob": "e46b328f26ff057f63119f58cf707bd84ce76729",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M06_resolved_commit_not_ref_tip.json",
+      "role": "adversarial_fixture",
+      "sha256": "d559b6ad99c20c00a53e61e1e94d8ddf3c635f5eadaa36abbec3abb4cff9edb0"
+    },
+    {
+      "bytes": 14757,
+      "git_blob": "7d87e3c719495b6a6e30ad760fbcba9c32625af6",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M07_exit_status_outcome_contradiction.json",
+      "role": "adversarial_fixture",
+      "sha256": "a2469a82432fac7fdfe77bde7279caabdf1c858ce252df93b8fd608957585322"
+    },
+    {
+      "bytes": 14918,
+      "git_blob": "51965278dd56d4ef783ed7b215b98c8e292fc182",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M08_stdout_digest_broken.json",
+      "role": "adversarial_fixture",
+      "sha256": "ad4b576c601a2edea65fdfb0a090dce44394aff7bc7d6d66e144804cf56aa366"
+    },
+    {
+      "bytes": 14875,
+      "git_blob": "363a3ad46361e5c8a735c4b4a04a46b4dfdb96e6",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M09_argv_query_divergence.json",
+      "role": "adversarial_fixture",
+      "sha256": "9a1d52eb3a19c865daa1c3c68a7bdea576238b2e45b439311b7547db4932abb9"
+    },
+    {
+      "bytes": 7843,
+      "git_blob": "9141e5c7d46d0c4aa534374964ed93ab2e5caa71",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M10_scope_upgraded.json",
+      "role": "adversarial_fixture",
+      "sha256": "90dc60b4d99dede7e2ee69cf67c4e8b5e48b348e17704a464e6cf51b11235db0"
+    },
+    {
+      "bytes": 8705,
+      "git_blob": "30b807f1dbf97473a0d434b23b897576bdfc401b",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M11_filters_dropped.json",
+      "role": "adversarial_fixture",
+      "sha256": "e7c75b11b0659901956e2f6e8fd720ee24ac615df5e679f5ca1d46b34e8856e9"
+    },
+    {
+      "bytes": 30519,
+      "git_blob": "db758dbddbb6c5502c35bd84a57e01f03259cf05",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M01_span_points_at_sibling_slot.json",
+      "role": "adversarial_fixture",
+      "sha256": "9a684b5a75a6ab6608ef78f81d5c301c3f068e4186a709745d8e2112acf7227e"
+    },
+    {
+      "bytes": 30159,
+      "git_blob": "2d7eb4288f0c23131d2e0b2b7202aceced1f13be",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M02_bound_value_replaced.json",
+      "role": "adversarial_fixture",
+      "sha256": "5a65c9bc2ab8a83baade1d40c01d622ab74fa58d81ca6f9c6f81e6dc77b3da13"
+    },
+    {
+      "bytes": 30457,
+      "git_blob": "8a0fcb77153f9ff8c3cd62b6ff41009e0fd4d19b",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M03_slot_key_swapped_identical_bytes.json",
+      "role": "adversarial_fixture",
+      "sha256": "9fc8e6e516fb579572a7fc1adb15e5aab10a6cd72e9b8a82b56c447a5f3b84e0"
+    },
+    {
+      "bytes": 30203,
+      "git_blob": "828ca313dbd86fb8cf951470c0223e86e99c2e2a",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M04_pointer_to_intermediate.json",
+      "role": "adversarial_fixture",
+      "sha256": "2e410776a585ee1bd5ff72e4c798b48e491ed4c3f8dc998837b309bba830fa85"
+    },
+    {
+      "bytes": 30228,
+      "git_blob": "e871ba2064358303d5de3030aa2eee0a74518eab",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M05_report_digest_broken.json",
+      "role": "adversarial_fixture",
+      "sha256": "9b4d58ae743389fe1f32322036a3a098e2611c587a1a1be2df045c1beeb8aa4c"
+    }
+  ],
+  "fixture_ledger": [
+    {
+      "bytes": 14373,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C1_program_wide_present.json",
+      "role": "positive_control",
+      "sha256": "2aff3451a740e9149f63216e8606277b18fb5a423902aac8a65632df4555a647"
+    },
+    {
+      "bytes": 10420,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C2_program_wide_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C2_program_wide_absence.json",
+      "role": "positive_control",
+      "sha256": "5e22541fb4590c4afa8f541cf8f23ee1bbf7c3930a45e9c3f2322da6d9c8762c"
+    },
+    {
+      "bytes": 7337,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C3_root_scoped_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C3_root_scoped_absence.json",
+      "role": "positive_control",
+      "sha256": "f9ffc89d0e0d07da56db0124075819378efebaf10bd8191dc61fd19894886b9b"
+    },
+    {
+      "bytes": 8316,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "SR_C4_filtered_root_scoped",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C4_filtered_root_scoped.json",
+      "role": "positive_control",
+      "sha256": "e5f0e4bf3de3263fb28374fe648dbc9046d2d189e7cdae9e9e9c4378690f5100"
+    },
+    {
+      "bytes": 29699,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [],
+      "expected_verdict": "accept",
+      "fixture_id": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/RB_C1_roots_report_bindings.json",
+      "role": "positive_control",
+      "sha256": "446b3515946b6838bfeec44bb8898040bfc9f06f39cba5f03257f0a3e7bca967"
+    },
+    {
+      "bytes": 14923,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-6",
+        "VO-8",
+        "VO-10"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "fabricated_result_count",
+      "fixture_id": "SR_M01_fabricated_result_count",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M01_fabricated_result_count.json",
+      "role": "adversarial_mutation",
+      "sha256": "3ddeeea16855c2cbdad58e464c54878443740060d4a11a6f9a4dd820dcdfff59"
+    },
+    {
+      "bytes": 13261,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-8"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "fabricated_result_count",
+      "fixture_id": "SR_M02_fabricated_count_resealed",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M02_fabricated_count_resealed.json",
+      "role": "adversarial_mutation",
+      "sha256": "74e6f1728169f88e2617d6342c8fecd057bdbffdc161befefb4f9bcfc71cf036"
+    },
+    {
+      "bytes": 7965,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-2",
+        "VO-1"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "partial_scope_claiming_program_wide",
+      "fixture_id": "SR_M03_dropped_searched_root",
+      "parent_control": "SR_C2_program_wide_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M03_dropped_searched_root.json",
+      "role": "adversarial_mutation",
+      "sha256": "936a9e1fd9f0d8289ba02330e7331004fa72748bccc36d4aef68ead2f827ab16"
+    },
+    {
+      "bytes": 8113,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-1"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "partial_scope_claiming_program_wide",
+      "fixture_id": "SR_M04_shrunk_declared_universe",
+      "parent_control": "SR_C2_program_wide_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M04_shrunk_declared_universe.json",
+      "role": "adversarial_mutation",
+      "sha256": "e355a1771126f08753e9e8800fcb847f2ca36361ea85143f2fb57078192aac29"
+    },
+    {
+      "bytes": 14795,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-3"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "noncanonical_ref",
+      "fixture_id": "SR_M05_noncanonical_ref",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M05_noncanonical_ref.json",
+      "role": "adversarial_mutation",
+      "sha256": "dd7bb507e0c10a8fad784dfeea8a36b706f02791f6b5b94cf8cbaac3312af1c5"
+    },
+    {
+      "bytes": 15037,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-4",
+        "VO-8"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "ref_tip_substitution",
+      "fixture_id": "SR_M06_resolved_commit_not_ref_tip",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M06_resolved_commit_not_ref_tip.json",
+      "role": "adversarial_mutation",
+      "sha256": "d559b6ad99c20c00a53e61e1e94d8ddf3c635f5eadaa36abbec3abb4cff9edb0"
+    },
+    {
+      "bytes": 14757,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-10"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "outcome_mapping_violation",
+      "fixture_id": "SR_M07_exit_status_outcome_contradiction",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M07_exit_status_outcome_contradiction.json",
+      "role": "adversarial_mutation",
+      "sha256": "a2469a82432fac7fdfe77bde7279caabdf1c858ce252df93b8fd608957585322"
+    },
+    {
+      "bytes": 14918,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-5",
+        "VO-6",
+        "VO-7"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "raw_output_digest_broken",
+      "fixture_id": "SR_M08_stdout_digest_broken",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M08_stdout_digest_broken.json",
+      "role": "adversarial_mutation",
+      "sha256": "ad4b576c601a2edea65fdfb0a090dce44394aff7bc7d6d66e144804cf56aa366"
+    },
+    {
+      "bytes": 14875,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-9"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "argv_query_divergence",
+      "fixture_id": "SR_M09_argv_query_divergence",
+      "parent_control": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M09_argv_query_divergence.json",
+      "role": "adversarial_mutation",
+      "sha256": "9a1d52eb3a19c865daa1c3c68a7bdea576238b2e45b439311b7547db4932abb9"
+    },
+    {
+      "bytes": 7843,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-11",
+        "VO-1"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "scope_promotion",
+      "fixture_id": "SR_M10_scope_upgraded",
+      "parent_control": "SR_C3_root_scoped_absence",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M10_scope_upgraded.json",
+      "role": "adversarial_mutation",
+      "sha256": "90dc60b4d99dede7e2ee69cf67c4e8b5e48b348e17704a464e6cf51b11235db0"
+    },
+    {
+      "bytes": 8705,
+      "document_kind": "search_receipt_v1_2",
+      "expected_detectors": [
+        "VO-9"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "filter_erasure",
+      "fixture_id": "SR_M11_filters_dropped",
+      "parent_control": "SR_C4_filtered_root_scoped",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/SR_M11_filters_dropped.json",
+      "role": "adversarial_mutation",
+      "sha256": "e7c75b11b0659901956e2f6e8fd720ee24ac615df5e679f5ca1d46b34e8856e9"
+    },
+    {
+      "bytes": 30519,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-13",
+        "VO-16"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "bound_value_not_printed_in_its_slot",
+      "fixture_id": "RB_M01_span_points_at_sibling_slot",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M01_span_points_at_sibling_slot.json",
+      "role": "adversarial_mutation",
+      "sha256": "9a684b5a75a6ab6608ef78f81d5c301c3f068e4186a709745d8e2112acf7227e"
+    },
+    {
+      "bytes": 30159,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-14",
+        "VO-16"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "selected_value_not_from_source",
+      "fixture_id": "RB_M02_bound_value_replaced",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M02_bound_value_replaced.json",
+      "role": "adversarial_mutation",
+      "sha256": "5a65c9bc2ab8a83baade1d40c01d622ab74fa58d81ca6f9c6f81e6dc77b3da13"
+    },
+    {
+      "bytes": 30457,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-13"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "right_bytes_wrong_slot",
+      "fixture_id": "RB_M03_slot_key_swapped_identical_bytes",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M03_slot_key_swapped_identical_bytes.json",
+      "role": "adversarial_mutation",
+      "sha256": "9fc8e6e516fb579572a7fc1adb15e5aab10a6cd72e9b8a82b56c447a5f3b84e0"
+    },
+    {
+      "bytes": 30203,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-17",
+        "VO-14"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "intermediate_or_wrong_role_selection",
+      "fixture_id": "RB_M04_pointer_to_intermediate",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M04_pointer_to_intermediate.json",
+      "role": "adversarial_mutation",
+      "sha256": "2e410776a585ee1bd5ff72e4c798b48e491ed4c3f8dc998837b309bba830fa85"
+    },
+    {
+      "bytes": 30228,
+      "document_kind": "report_binding_v1_2",
+      "expected_detectors": [
+        "VO-12",
+        "VO-18"
+      ],
+      "expected_verdict": "reject",
+      "fault_class": "report_identity_broken",
+      "fixture_id": "RB_M05_report_digest_broken",
+      "parent_control": "RB_C1_roots_report_bindings",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/mutations/RB_M05_report_digest_broken.json",
+      "role": "adversarial_mutation",
+      "sha256": "9b4d58ae743389fe1f32322036a3a098e2611c587a1a1be2df045c1beeb8aa4c"
+    }
+  ],
+  "generated_by": {
+    "capture_bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+    "captured_utc": "2026-08-04T00:04:23Z",
+    "generator": {
+      "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+      "modules": [
+        {
+          "bytes": 12358,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+          "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+        },
+        {
+          "bytes": 6399,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+          "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+        },
+        {
+          "bytes": 66063,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+          "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+        }
+      ]
+    },
+    "generator_argv": [
+      "generate.py",
+      "manifest"
+    ],
+    "timestamp_source": "process wall clock, UTC, second resolution"
+  },
+  "historical_inputs_disposition": "The v1.0 and v1.1 objects (program/repositories.json, program/schema/{repositories,search_receipt,report_binding}.schema.json, tests/fixtures/roots_registry/, docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_0.md and _V1_1.md) are HISTORICAL NEGATIVE INPUT ONLY. They are not members of this cohort, no value was copied from them, and no review authority transfers.",
+  "manifest_digest": "2beeddac642ff23ba4725a05ad9d31a512bf6eb72352faea10da02fb5fbde265",
+  "manifest_kind": "roots_report_conformance_v1_2_freeze",
+  "obligations": {
+    "VO-1": "Program-wide scope requires the searched root-id set to EQUAL the sovereign-root set read out of the bound registry bytes.",
+    "VO-10": "Tool outcome mapping: git-grep exit 0 iff at least one matching file, exit 1 iff none; any other exit fails closed.",
+    "VO-11": "conclusion.claim_type is consistent with scope.kind and with the derived counts.",
+    "VO-12": "The bound report's sha256 and byte count equal the named report file's bytes.",
+    "VO-13": "Every binding's slot_key exists in the bound slot manifest and its byte_offset, byte_length and slot_role match exactly.",
+    "VO-14": "Every binding's json_pointer resolves, in the sha256-verified named source document, to the declared selected_value.",
+    "VO-15": "render(selected_value, value_renderer) equals the declared rendered bytes.",
+    "VO-16": "CONSTRAINT 6: report_bytes[byte_offset : byte_offset+byte_length] equals the rendered bytes, byte for byte.",
+    "VO-17": "The selected value is a leaf scalar of the declared value_type and the slot_role admits that source role.",
+    "VO-18": "Every design input is present in the freeze manifest with matching path, byte count, sha256 and Git blob id; no cohort file is unmanifested.",
+    "VO-19": "Every repository-relative path referenced by any cohort object resolves on disk.",
+    "VO-2": "scope.root_ids equals the set of roots_searched[*].root_id, with no duplicates.",
+    "VO-20": "Every adversarial fixture names an existing parent control and exactly one injected fault; unchanged controls must be accepted.",
+    "VO-3": "Each searched root's canonical_ref and root_commit equal the registry's values for that root id.",
+    "VO-4": "resolved_commit and resolved_tree equal what the canonical ref actually resolves to on re-execution.",
+    "VO-5": "execution_digest recomputes over the canonical serialization of the execution record.",
+    "VO-6": "receipt_digest recomputes over the canonical serialization of the whole receipt document.",
+    "VO-7": "stdout/stderr digests and byte counts recompute from the preserved raw bytes.",
+    "VO-8": "Derived counts and result paths are exactly the declared tool contract's parse of the raw stdout bytes.",
+    "VO-9": "argv carries the query bytes at the declared position and its pathspec section is exactly the declared filters."
+  },
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+  "schema_version": "1.2.0",
+  "toolchain": [
+    {
+      "binding_scope": "host-observed; the executable digest is not portable evidence and is recorded for local reproduction only. The portable tool binding is version_stdout_sha256.",
+      "executable_sha256": "9b6db83b6aeb810f7da445573f487aa3ae1967e4cff94d3af3a8183d86b01813",
+      "tool": "git",
+      "version_stdout": "git version 2.44.0\n",
+      "version_stdout_sha256": "cfd469869de12c8e10e1a4b57dabe759e14c64754a90000e1812a63e5b6e76dc"
+    },
+    {
+      "binding_scope": "host-observed; portable binding is version_stdout_sha256",
+      "executable_sha256": "6999015a1fc8a43b8fe5381135cd1b49b0349a77b9717fae9f92d58fd662a8ab",
+      "tool": "python",
+      "version_stdout": "3.11.7 (main, Jan 13 2024, 11:55:36) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+      "version_stdout_sha256": "d330e199c50260fca454af3f848b32624b7d93bfaff603357c7e2f73063c1870"
+    },
+    {
+      "binding_scope": "declared package version; the validator dialect is Draft 2020-12",
+      "executable_sha256": null,
+      "tool": "python-jsonschema",
+      "version_stdout": "4.25.1",
+      "version_stdout_sha256": "f6366e16b3000063f0af3498c7b18d37417823ef722ec1579ff205117ebe9e64"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/report_binding_v1_2.schema.json",
+  "title": "Generated-report value binding v1.2 (fixture envelope)",
+  "description": "CONSTRAINT 2 (generated reports only) and CONSTRAINT 6 (exact span equality). A v1.2 report binding names one report byte string produced by a pinned renderer, the typed slot manifest that renderer emitted in the same pass, and one binding per governed slot. Each binding selects a leaf scalar from a digest-verified source document by JSON Pointer, declares its canonical rendered bytes, and declares the exact byte span of the report those bytes must occupy. There is no annotated-prose mode, no hand-authored governed span, no free-form verdict and no verdict exemption: the vocabulary contains none of them.",
+  "type": "object",
+  "required": ["fixture", "document"],
+  "additionalProperties": false,
+  "properties": {
+    "fixture": {"$ref": "#/$defs/fixture"},
+    "document": {"$ref": "#/$defs/document"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "subpath": {"type": "string", "pattern": "^[^/][^\\u0000]*$"},
+    "base64": {"type": "string", "pattern": "^[A-Za-z0-9+/]*={0,2}$"},
+    "file_ref": {
+      "type": "object",
+      "required": ["path", "sha256", "bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"$ref": "#/$defs/subpath"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "generator_ref": {
+      "type": "object",
+      "required": ["modules", "bundle_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "modules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/file_ref"}},
+        "bundle_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "capture_ref": {
+      "type": "object",
+      "required": ["path", "bundle_digest"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"$ref": "#/$defs/subpath"},
+        "bundle_digest": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "required": [
+        "fixture_id",
+        "document_kind",
+        "role",
+        "expected_verdict",
+        "expected_detectors",
+        "note",
+        "provenance",
+        "schema_binding",
+        "schema_verdict"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fixture_id": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"},
+        "document_kind": {"const": "report_binding_v1_2"},
+        "role": {"enum": ["positive_control", "adversarial_mutation"]},
+        "expected_verdict": {"enum": ["accept", "reject"]},
+        "schema_verdict": {"enum": ["accept", "reject"]},
+        "expected_detectors": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^VO-[0-9]+$"},
+          "uniqueItems": true
+        },
+        "note": {"type": "string"},
+        "provenance": {
+          "type": "object",
+          "required": [
+            "generator",
+            "generator_argv",
+            "capture_bundle",
+            "timestamp_source",
+            "captured_utc"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "generator": {"$ref": "#/$defs/generator_ref"},
+            "generator_argv": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "capture_bundle": {"$ref": "#/$defs/capture_ref"},
+            "timestamp_source": {"type": "string", "minLength": 1},
+            "captured_utc": {"type": "string", "format": "date-time"}
+          }
+        },
+        "schema_binding": {
+          "type": "object",
+          "required": ["path", "sha256", "pointer", "validator"],
+          "additionalProperties": false,
+          "properties": {
+            "path": {"$ref": "#/$defs/subpath"},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "pointer": {"const": "#/$defs/document"},
+            "validator": {
+              "type": "object",
+              "required": ["implementation", "version", "dialect", "validator_class"],
+              "additionalProperties": false,
+              "properties": {
+                "implementation": {"const": "python-jsonschema"},
+                "version": {"type": "string", "minLength": 1},
+                "dialect": {"const": "https://json-schema.org/draft/2020-12/schema"},
+                "validator_class": {"const": "Draft202012Validator"}
+              }
+            }
+          }
+        },
+        "parent_control": {
+          "type": "object",
+          "required": ["fixture_id", "path", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "fixture_id": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"},
+            "path": {"$ref": "#/$defs/subpath"},
+            "sha256": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "fault": {
+          "type": "object",
+          "required": ["operator", "json_pointer", "fault_class", "digest_resealed"],
+          "additionalProperties": true,
+          "properties": {
+            "operator": {"type": "string", "minLength": 1},
+            "json_pointer": {"type": "string", "pattern": "^/"},
+            "fault_class": {"type": "string", "minLength": 1},
+            "digest_resealed": {"type": "boolean"}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"role": {"const": "adversarial_mutation"}}, "required": ["role"]},
+          "then": {
+            "required": ["parent_control", "fault"],
+            "properties": {"expected_verdict": {"const": "reject"}}
+          }
+        },
+        {
+          "if": {"properties": {"role": {"const": "positive_control"}}, "required": ["role"]},
+          "then": {
+            "properties": {"expected_verdict": {"const": "accept"}},
+            "not": {"anyOf": [{"required": ["fault"]}, {"required": ["parent_control"]}]}
+          }
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "slot_key",
+        "slot_role",
+        "source_id",
+        "json_pointer",
+        "selected_value",
+        "value_type",
+        "value_renderer",
+        "rendered_b64",
+        "rendered_bytes",
+        "rendered_sha256",
+        "span",
+        "span_b64",
+        "span_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slot_key": {"type": "string", "minLength": 1},
+        "slot_role": {
+          "enum": [
+            "root_canonical_ref",
+            "root_root_commit",
+            "root_resolved_commit",
+            "root_resolved_tree",
+            "component_tracked_entry_count",
+            "component_subtree_object",
+            "search_matching_file_count",
+            "search_matching_line_count",
+            "search_exit_status",
+            "search_conclusion"
+          ],
+          "description": "The typed slot vocabulary. A binding cannot name a role the renderer does not emit, and cannot leave a printed value ungoverned."
+        },
+        "source_id": {"type": "string", "minLength": 1},
+        "json_pointer": {"type": "string", "pattern": "^/"},
+        "selected_value": {
+          "type": ["string", "integer"],
+          "description": "VO-17: a governed slot may select only a LEAF SCALAR. Selecting an intermediate object or array is unrepresentable here."
+        },
+        "value_type": {"enum": ["string", "integer"]},
+        "value_renderer": {"enum": ["raw_string", "decimal_int"]},
+        "rendered_b64": {"$ref": "#/$defs/base64"},
+        "rendered_bytes": {"type": "integer", "minimum": 1},
+        "rendered_sha256": {"$ref": "#/$defs/sha256"},
+        "span": {
+          "type": "object",
+          "required": ["byte_offset", "byte_length"],
+          "additionalProperties": false,
+          "properties": {
+            "byte_offset": {"type": "integer", "minimum": 0},
+            "byte_length": {"type": "integer", "minimum": 1}
+          }
+        },
+        "span_b64": {"$ref": "#/$defs/base64"},
+        "span_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"value_renderer": {"const": "decimal_int"}}, "required": ["value_renderer"]},
+          "then": {
+            "properties": {
+              "value_type": {"const": "integer"},
+              "selected_value": {"type": "integer"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"value_renderer": {"const": "raw_string"}}, "required": ["value_renderer"]},
+          "then": {
+            "properties": {
+              "value_type": {"const": "string"},
+              "selected_value": {"type": "string"}
+            }
+          }
+        }
+      ]
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "binding_id",
+        "report",
+        "sources",
+        "bindings",
+        "governed_slot_coverage",
+        "binding_digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {"const": "1.2.0"},
+        "binding_id": {"type": "string", "pattern": "^RB-[A-Z0-9]+$"},
+        "report": {
+          "type": "object",
+          "required": ["path", "sha256", "bytes", "renderer", "slot_manifest"],
+          "additionalProperties": false,
+          "properties": {
+            "path": {"$ref": "#/$defs/subpath"},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "bytes": {"type": "integer", "minimum": 1},
+            "renderer": {
+              "type": "object",
+              "required": ["renderer_id", "template_id", "module_path", "module_sha256"],
+              "additionalProperties": false,
+              "properties": {
+                "renderer_id": {
+                  "const": "roots_report_renderer_v1_2",
+                  "description": "CONSTRAINT 2: only a pinned generated renderer can produce a conformant report."
+                },
+                "template_id": {"const": "roots_report_md_v1"},
+                "module_path": {"$ref": "#/$defs/subpath"},
+                "module_sha256": {"$ref": "#/$defs/sha256"}
+              }
+            },
+            "slot_manifest": {"$ref": "#/$defs/file_ref"}
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["source_id", "path", "sha256", "bytes", "document_root_pointer"],
+            "additionalProperties": false,
+            "properties": {
+              "source_id": {"type": "string", "minLength": 1},
+              "path": {"$ref": "#/$defs/subpath"},
+              "sha256": {"$ref": "#/$defs/sha256"},
+              "bytes": {"type": "integer", "minimum": 0},
+              "document_root_pointer": {"type": "string", "pattern": "^(|/[^\\u0000]*)$"}
+            }
+          }
+        },
+        "bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/binding"}
+        },
+        "governed_slot_coverage": {
+          "type": "object",
+          "required": ["slots_in_manifest", "slots_bound", "rule"],
+          "additionalProperties": false,
+          "properties": {
+            "slots_in_manifest": {"type": "integer", "minimum": 1},
+            "slots_bound": {"type": "integer", "minimum": 1},
+            "rule": {"type": "string", "minLength": 1}
+          }
+        },
+        "binding_digest": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  },
+  "x-validator-contract": {
+    "implementation": "python-jsonschema",
+    "dialect": "https://json-schema.org/draft/2020-12/schema",
+    "validator_class": "Draft202012Validator",
+    "obligations_doc": "docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_2.md",
+    "fixtures_index": "tests/fixtures/roots_report_conformance_v1_2/INDEX.json"
+  },
+  "x-validator-obligations": {
+    "note": "v1.2 makes NO unrepresentability claim on this schema's behalf beyond what is listed as closed.",
+    "closed": [
+      "CONSTRAINT 2 vocabulary: renderer_id and template_id are consts and additionalProperties is false, so there is no annotated-prose mode, no hand-authored governed span, and no verdict-exemption field to set.",
+      "VO-17 leaf typing: selected_value admits only string or integer, and the renderer/value_type/selected_value triple must agree."
+    ],
+    "open": [
+      "VO-12 report.sha256 and report.bytes must equal the named report file's actual bytes.",
+      "VO-13 every slot_key must exist in the bound slot manifest with exactly this byte_offset, byte_length and slot_role. This is what stops a binding whose bytes happen to match some OTHER slot -- fixture RB_M03_slot_key_swapped_identical_bytes is exactly that object and this schema ACCEPTS it.",
+      "VO-14 json_pointer must resolve, in the sha256-verified named source, to selected_value.",
+      "VO-15 render(selected_value, value_renderer) must equal rendered_b64.",
+      "VO-16 CONSTRAINT 6: report_bytes[byte_offset : byte_offset + byte_length] must equal the rendered bytes exactly. A schema cannot open the report file.",
+      "governed-slot completeness: slots_bound must equal slots_in_manifest and the bound slot_keys must be exactly the manifest's."
+    ]
+  }
+}

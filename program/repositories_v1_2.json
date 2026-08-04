@@ -1,0 +1,170 @@
+{
+  "canonical_ref_policy": {
+    "canonical_ref": "refs/heads/main",
+    "constraint": "canonical-refs-only",
+    "statement": "Each sovereign root declares exactly ONE fully qualified canonical ref. There is no ref-domain enum, no all-refs mode, no branch-union mode and no worktree-union mode in v1.2. A search or observation that resolves anything other than the declared canonical ref of the named root is not evidence about that root."
+  },
+  "checkout_hazards": [
+    {
+      "evidence": {
+        "canonical_ref": "refs/heads/main",
+        "execution_id": "EX-0011",
+        "reading": "tracked_entry_count == 0 means the directory is NOT part of the observed root's canonical tree; it is a filesystem neighbour only.",
+        "resolved_commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "tool_contract": "git-ls-tree-recursive-nul-name-only-v1",
+        "tracked_entry_count": 0
+      },
+      "hazard_id": "FOUNDATION-PRIMARY-CHECKOUT",
+      "observed_under_root_id": "WAYFARING",
+      "root_id": "FOUNDATION",
+      "subpath": "06_intelligence/coherence_lattice/foundation",
+      "why": "FOUNDATION's primary working directory lives at this filesystem location, but the branch checked out there is routinely NOT the canonical ref. Reading that checkout as if it were canonical is the failure this registry exists to prevent. A resolver MUST resolve the canonical ref and compare, never trust a working directory."
+    }
+  ],
+  "components": [
+    {
+      "id": "COMPRESSION",
+      "parent_root_id": "WAYFARING",
+      "role_note": "The write/catalogue and fold-KV line. Looks like an independent project and is not: it has no Git root of its own and is carried inside WAYFARING's tree. Classified by tree membership, not by directory appearance.",
+      "subpath": "06_intelligence/coherence_lattice/coherence-lattice-compression",
+      "verified_at": {
+        "canonical_ref": "refs/heads/main",
+        "execution_ids": {
+          "subtree_object": "EX-0008",
+          "tracked_entries": "EX-0007"
+        },
+        "resolved_commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "subtree_object": "083609eedb3b66b061a070126d714a15035ce2f5",
+        "tool_contract": "git-ls-tree-recursive-nul-name-only-v1",
+        "tracked_entry_count": 1032
+      }
+    },
+    {
+      "id": "LATTICE-ENGINE",
+      "parent_root_id": "WAYFARING",
+      "role_note": "The Rust engine. A component of WAYFARING, not a sovereign root; an earlier draft modelled it as one, which was a defect.",
+      "subpath": "06_intelligence/coherence_lattice/lattice_engine",
+      "verified_at": {
+        "canonical_ref": "refs/heads/main",
+        "execution_ids": {
+          "subtree_object": "EX-0010",
+          "tracked_entries": "EX-0009"
+        },
+        "resolved_commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "subtree_object": "29d382e73ff399ef14314fa5c0679c2d4aa01f98",
+        "tool_contract": "git-ls-tree-recursive-nul-name-only-v1",
+        "tracked_entry_count": 361
+      }
+    }
+  ],
+  "consumes": [],
+  "generated_by": {
+    "capture_bundle": {
+      "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+    },
+    "captured_fields_note": "Every commit, tree, subtree object and count in this document was derived from raw captured process output; none was typed.",
+    "generator": {
+      "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+      "modules": [
+        {
+          "bytes": 12358,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+          "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+        },
+        {
+          "bytes": 6399,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+          "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+        },
+        {
+          "bytes": 66063,
+          "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+          "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+        }
+      ]
+    },
+    "hand_authored_fields": [
+      "roots[*].id",
+      "roots[*].role",
+      "roots[*].role_note",
+      "roots[*].path_env",
+      "components[*].id",
+      "components[*].parent_root_id",
+      "components[*].subpath",
+      "components[*].role_note",
+      "checkout_hazards[*].why",
+      "pending_import[*].summary"
+    ],
+    "timestamp_source": "process wall clock, UTC, second resolution"
+  },
+  "operating_law": "Exploration may happen anywhere. A scientific decision happens in the court root. Runtime truth crosses into the court only by receipt.",
+  "pending_import": [
+    {
+      "consumer": {
+        "component_id": "COMPRESSION",
+        "kind": "component",
+        "root_id": "WAYFARING"
+      },
+      "evidence": {
+        "blocked_because": "The declared manifest subpath resolves to zero tracked entries at the consumer root's canonical ref. Under constraint 1 no other ref may be cited as evidence, so the edge stays pending rather than borrowing a branch that happens to carry the file.",
+        "canonical_ref": "refs/heads/main",
+        "execution_id": "EX-0012",
+        "resolved_commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "tool_contract": "git-ls-tree-recursive-nul-name-only-v1",
+        "tracked_entry_count": 0
+      },
+      "kind": "consumes",
+      "manifest_subpath": "06_intelligence/coherence_lattice/coherence-lattice-compression/scripts/analysis/lmh_vendor/PROVENANCE.md",
+      "pending_id": "COMPRESSION-VENDORS-FOUNDATION",
+      "status": "pending",
+      "summary": "COMPRESSION is expected to vendor a frozen FOUNDATION snapshot declared by a provenance manifest under its subpath. Recorded with TYPED endpoints so a component-level fact is never widened to 'WAYFARING consumes FOUNDATION'.",
+      "supplier": {
+        "kind": "root",
+        "root_id": "FOUNDATION"
+      }
+    }
+  ],
+  "pin_semantics": "observation.resolved_commit is a PIN taken at capture time, not a currency claim. The design cohort that produced this registry is NOT an ancestor of the court's canonical ref at pin time; it lives on its packet branch until lawfully merged.",
+  "registry_digest": "b76dfa9639edc06eda82aa75d4e3bdaacae878c32d68896723198232718dc6f5",
+  "registry_version": "1.2.0",
+  "roots": [
+    {
+      "canonical_ref": "refs/heads/main",
+      "id": "FOUNDATION",
+      "observation": {
+        "captured_utc": "2026-08-04T00:04:23Z",
+        "execution_ids": {
+          "resolved_commit": "EX-0002",
+          "resolved_tree": "EX-0003",
+          "root_commit": "EX-0001"
+        },
+        "resolved_commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "resolved_tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d"
+      },
+      "path_env": "FOUNDATION_ROOT",
+      "role": "court",
+      "role_note": "Canonical court: claims, packets, preregistrations, referee transcripts, receipts, Lean proofs and reproducible certificates. A scientific decision happens here or it has not happened.",
+      "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec"
+    },
+    {
+      "canonical_ref": "refs/heads/main",
+      "id": "WAYFARING",
+      "observation": {
+        "captured_utc": "2026-08-04T00:04:23Z",
+        "execution_ids": {
+          "resolved_commit": "EX-0005",
+          "resolved_tree": "EX-0006",
+          "root_commit": "EX-0004"
+        },
+        "resolved_commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "resolved_tree": "2442f6bc3d77138f35410b412c8fdec2b85253a2"
+      },
+      "path_env": "WAYFARING_ROOT",
+      "role": "mine",
+      "role_note": "Research mine: archaeology, exploratory scouts, older rigs and large raw artifacts. Never a second authority; runtime truth crosses into the court only by receipt.",
+      "root_commit": "8815f291814c23ed45103d26e5bf891e0461b5bc"
+    }
+  ],
+  "schema_version": "1.2.0"
+}

@@ -1,0 +1,327 @@
+{
+  "document": {
+    "conclusion": {
+      "claim_type": "present",
+      "total_matching_file_count": 13,
+      "total_matching_line_count": 19
+    },
+    "generated_by": {
+      "capture_bundle": {
+        "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+        "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+      },
+      "generator": {
+        "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+        "modules": [
+          {
+            "bytes": 12358,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+            "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+          },
+          {
+            "bytes": 6399,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+            "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+          },
+          {
+            "bytes": 66063,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+            "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+          }
+        ]
+      },
+      "timestamp_source": "process wall clock, UTC, second resolution"
+    },
+    "note": "Program-wide search for a token that is present in the court and absent from the mine. A single-root receipt over the same token would read 'absent' while the program holds real matches: that is the exact scope confusion v1.2 must make undeclarable.",
+    "query": {
+      "bytes": 27,
+      "bytes_b64": "V0VJR0hURUQtVk9SVElDSVRZLUdSQURJRU5U",
+      "sha256": "c601088fb653efda1e2e4f5ec2d05e34a859d7a73e1b0f2e7c84f062ae366c7d",
+      "text": "WEIGHTED-VORTICITY-GRADIENT"
+    },
+    "receipt_digest": "9f2381ed9c326b90d9b00fbcf7446875ad990bb13b53423ea4b8d7cca0cd9838",
+    "receipt_id": "SR-C1",
+    "registry": {
+      "bytes": 8073,
+      "path": "program/repositories_v1_2.json",
+      "sha256": "1889a9f899b1c801e07122d718b125d7fa5e45b7b0180e0e8d2b93537173e890"
+    },
+    "roots_searched": [
+      {
+        "argv_query_index": 8,
+        "canonical_ref": "refs/heads/main",
+        "derived": {
+          "matching_file_count": 13,
+          "matching_line_count": 19,
+          "results": [
+            {
+              "matching_line_count": 1,
+              "path": "docs/FLUID_DYNAMICS_FRESH_FLUID_REFEREE_OBJECT_IDENTITY_2026-07-18.md"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_0_2026-07-18.json"
+            },
+            {
+              "matching_line_count": 1,
+              "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_1_2026-07-18.json"
+            },
+            {
+              "matching_line_count": 1,
+              "path": "docs/referee_transcripts/CONTROL_PLANE_PROGRAM_INTEGRATION_CUSTODY_PREREG_MANIFEST_V1_3_2026-07-20.json"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "generated/program_graph.json"
+            },
+            {
+              "matching_line_count": 1,
+              "path": "generated/program_status.md"
+            },
+            {
+              "matching_line_count": 1,
+              "path": "program/claims/PHY-WEIGHTED-VORTICITY-GRADIENT.json"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "program/events/20260718T034632Z-PHY-FLUID-MIGRATION-handoff-e1ec1e78eecf.json"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "program/events/20260718T034925Z-PHY-FLUID-MIGRATION-handoff-add9f8cd5f5a.json"
+            },
+            {
+              "matching_line_count": 1,
+              "path": "program/events/20260718T035424Z-PHY-FLUID-MIGRATION-handoff-a9b08b3cb1da.json"
+            },
+            {
+              "matching_line_count": 1,
+              "path": "program/events/20260718T040125Z-PHY-FLUID-MIGRATION-referee-1e3391022f0b.json"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "program/packets/OPS-PROGRAM-INTEGRATION-CUSTODY.json"
+            },
+            {
+              "matching_line_count": 2,
+              "path": "program/packets/PHY-FLUID-MIGRATION.json"
+            }
+          ],
+          "tool_contract": "git-grep-fixed-string-count-nul-v1"
+        },
+        "execution": {
+          "argv": [
+            "git",
+            "grep",
+            "-c",
+            "-z",
+            "-I",
+            "--no-color",
+            "-F",
+            "-e",
+            "ROOTS-V12-ABSENCE-PROBE-9F3A2C",
+            "4c5ffba2dd886064c66329527fb1626fc8ae0be3"
+          ],
+          "argv_sha256": "a9c774e86613e9ae8c3951925e58db151ef1b0ad7e6297744628ae568bcb7dd4",
+          "cwd_host_path_recorded": false,
+          "cwd_root_id": "FOUNDATION",
+          "env_inherited_bound": false,
+          "env_overrides": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_SYSTEM": "/dev/null",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "GIT_PAGER": "cat",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "C",
+            "LC_ALL": "C",
+            "PAGER": "cat",
+            "TZ": "UTC"
+          },
+          "execution_digest": "f080cd6a0b1ce59e0620f09e10fd6fa0f5894ca738e530834f306dffef56df61",
+          "execution_id": "EX-0013",
+          "exit_status": 0,
+          "finished_utc": "2026-08-04T00:04:24Z",
+          "purpose": "search",
+          "started_utc": "2026-08-04T00:04:24Z",
+          "stderr_b64": "",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_b64": "",
+          "stdin_bytes": 0,
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_b64": "NGM1ZmZiYTJkZDg4NjA2NGM2NjMyOTUyN2ZiMTYyNmZjOGFlMGJlMzpkb2NzL0ZMVUlEX0RZTkFNSUNTX0ZSRVNIX0ZMVUlEX1JFRkVSRUVfT0JKRUNUX0lERU5USVRZXzIwMjYtMDctMTgubWQAMQo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOmRvY3MvcmVmZXJlZV90cmFuc2NyaXB0cy9DT05UUk9MX1BMQU5FX1BST0dSQU1fSU5URUdSQVRJT05fQ1VTVE9EWV9QUkVSRUdfTUFOSUZFU1RfVjFfMF8yMDI2LTA3LTE4Lmpzb24AMgo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOmRvY3MvcmVmZXJlZV90cmFuc2NyaXB0cy9DT05UUk9MX1BMQU5FX1BST0dSQU1fSU5URUdSQVRJT05fQ1VTVE9EWV9QUkVSRUdfTUFOSUZFU1RfVjFfMV8yMDI2LTA3LTE4Lmpzb24AMQo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOmRvY3MvcmVmZXJlZV90cmFuc2NyaXB0cy9DT05UUk9MX1BMQU5FX1BST0dSQU1fSU5URUdSQVRJT05fQ1VTVE9EWV9QUkVSRUdfTUFOSUZFU1RfVjFfM18yMDI2LTA3LTIwLmpzb24AMQo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOmdlbmVyYXRlZC9wcm9ncmFtX2dyYXBoLmpzb24AMgo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOmdlbmVyYXRlZC9wcm9ncmFtX3N0YXR1cy5tZAAxCjRjNWZmYmEyZGQ4ODYwNjRjNjYzMjk1MjdmYjE2MjZmYzhhZTBiZTM6cHJvZ3JhbS9jbGFpbXMvUEhZLVdFSUdIVEVELVZPUlRJQ0lUWS1HUkFESUVOVC5qc29uADEKNGM1ZmZiYTJkZDg4NjA2NGM2NjMyOTUyN2ZiMTYyNmZjOGFlMGJlMzpwcm9ncmFtL2V2ZW50cy8yMDI2MDcxOFQwMzQ2MzJaLVBIWS1GTFVJRC1NSUdSQVRJT04taGFuZG9mZi1lMWVjMWU3OGVlY2YuanNvbgAyCjRjNWZmYmEyZGQ4ODYwNjRjNjYzMjk1MjdmYjE2MjZmYzhhZTBiZTM6cHJvZ3JhbS9ldmVudHMvMjAyNjA3MThUMDM0OTI1Wi1QSFktRkxVSUQtTUlHUkFUSU9OLWhhbmRvZmYtYWRkOWY4Y2Q1ZjVhLmpzb24AMgo0YzVmZmJhMmRkODg2MDY0YzY2MzI5NTI3ZmIxNjI2ZmM4YWUwYmUzOnByb2dyYW0vZXZlbnRzLzIwMjYwNzE4VDAzNTQyNFotUEhZLUZMVUlELU1JR1JBVElPTi1oYW5kb2ZmLWE5YjA4YjNjYjFkYS5qc29uADEKNGM1ZmZiYTJkZDg4NjA2NGM2NjMyOTUyN2ZiMTYyNmZjOGFlMGJlMzpwcm9ncmFtL2V2ZW50cy8yMDI2MDcxOFQwNDAxMjVaLVBIWS1GTFVJRC1NSUdSQVRJT04tcmVmZXJlZS0xZTMzOTEwMjJmMGIuanNvbgAxCjRjNWZmYmEyZGQ4ODYwNjRjNjYzMjk1MjdmYjE2MjZmYzhhZTBiZTM6cHJvZ3JhbS9wYWNrZXRzL09QUy1QUk9HUkFNLUlOVEVHUkFUSU9OLUNVU1RPRFkuanNvbgAyCjRjNWZmYmEyZGQ4ODYwNjRjNjYzMjk1MjdmYjE2MjZmYzhhZTBiZTM6cHJvZ3JhbS9wYWNrZXRzL1BIWS1GTFVJRC1NSUdSQVRJT04uanNvbgAyCg==",
+          "stdout_bytes": 1456,
+          "stdout_sha256": "542c97dfc54f8dab66e91469c4a3ab9e6dcea7987a17b795ca084e6a479736d3",
+          "tool": {
+            "executable_binding_scope": "host-observed; the executable digest is not portable evidence and is recorded for local reproduction only. The portable tool binding is version_stdout_sha256.",
+            "executable_sha256": "9b6db83b6aeb810f7da445573f487aa3ae1967e4cff94d3af3a8183d86b01813",
+            "name": "git",
+            "version_argv": [
+              "git",
+              "--version"
+            ],
+            "version_stdout": "git version 2.44.0\n",
+            "version_stdout_sha256": "cfd469869de12c8e10e1a4b57dabe759e14c64754a90000e1812a63e5b6e76dc"
+          }
+        },
+        "filters": {
+          "pathspec_exclude": [],
+          "pathspec_include": []
+        },
+        "resolved_commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+        "resolved_tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d",
+        "root_commit": "5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec",
+        "root_id": "FOUNDATION"
+      },
+      {
+        "argv_query_index": 8,
+        "canonical_ref": "refs/heads/main",
+        "derived": {
+          "matching_file_count": 0,
+          "matching_line_count": 0,
+          "results": [],
+          "tool_contract": "git-grep-fixed-string-count-nul-v1"
+        },
+        "execution": {
+          "argv": [
+            "git",
+            "grep",
+            "-c",
+            "-z",
+            "-I",
+            "--no-color",
+            "-F",
+            "-e",
+            "WEIGHTED-VORTICITY-GRADIENT",
+            "e2450e26cd737c8fbb9780d6e23148d72b267971"
+          ],
+          "argv_sha256": "a68d56dfe11eef323a102d1d915b340c19b493d4c1340f6345302050124b9e77",
+          "cwd_host_path_recorded": false,
+          "cwd_root_id": "WAYFARING",
+          "env_inherited_bound": false,
+          "env_overrides": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_SYSTEM": "/dev/null",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "GIT_PAGER": "cat",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "C",
+            "LC_ALL": "C",
+            "PAGER": "cat",
+            "TZ": "UTC"
+          },
+          "execution_digest": "4204ab32c56764d311edc0fba8b114e437533757db5556133304506513464025",
+          "execution_id": "EX-0014",
+          "exit_status": 1,
+          "finished_utc": "2026-08-04T00:04:29Z",
+          "purpose": "search",
+          "started_utc": "2026-08-04T00:04:24Z",
+          "stderr_b64": "",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_b64": "",
+          "stdin_bytes": 0,
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_b64": "",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tool": {
+            "executable_binding_scope": "host-observed; the executable digest is not portable evidence and is recorded for local reproduction only. The portable tool binding is version_stdout_sha256.",
+            "executable_sha256": "9b6db83b6aeb810f7da445573f487aa3ae1967e4cff94d3af3a8183d86b01813",
+            "name": "git",
+            "version_argv": [
+              "git",
+              "--version"
+            ],
+            "version_stdout": "git version 2.44.0\n",
+            "version_stdout_sha256": "cfd469869de12c8e10e1a4b57dabe759e14c64754a90000e1812a63e5b6e76dc"
+          }
+        },
+        "filters": {
+          "pathspec_exclude": [],
+          "pathspec_include": []
+        },
+        "resolved_commit": "e2450e26cd737c8fbb9780d6e23148d72b267971",
+        "resolved_tree": "2442f6bc3d77138f35410b412c8fdec2b85253a2",
+        "root_commit": "8815f291814c23ed45103d26e5bf891e0461b5bc",
+        "root_id": "WAYFARING"
+      }
+    ],
+    "schema_version": "1.2.0",
+    "scope": {
+      "kind": "program_wide",
+      "root_ids": [
+        "FOUNDATION",
+        "WAYFARING"
+      ]
+    },
+    "tool_contract": "git-grep-fixed-string-count-nul-v1"
+  },
+  "fixture": {
+    "document_kind": "search_receipt_v1_2",
+    "expected_detectors": [
+      "VO-9"
+    ],
+    "expected_verdict": "reject",
+    "fault": {
+      "digest_resealed": true,
+      "fault_class": "argv_query_divergence",
+      "from": "WEIGHTED-VORTICITY-GRADIENT",
+      "json_pointer": "/roots_searched/0/execution/argv/8",
+      "operator": "set_scalar_and_reseal",
+      "to": "ROOTS-V12-ABSENCE-PROBE-9F3A2C"
+    },
+    "fixture_id": "SR_M09_argv_query_divergence",
+    "note": "The receipt claims one query and the argv it says it ran carries another. Constraint 5 binds argv and query together precisely so this cannot be an editing accident.",
+    "parent_control": {
+      "fixture_id": "SR_C1_program_wide_present",
+      "path": "tests/fixtures/roots_report_conformance_v1_2/controls/SR_C1_program_wide_present.json",
+      "sha256": "2aff3451a740e9149f63216e8606277b18fb5a423902aac8a65632df4555a647"
+    },
+    "provenance": {
+      "capture_bundle": {
+        "bundle_digest": "ca5a2d22ff346151d12e61053f0bf5f145f09861cae4fb68c7ab326c77f96b00",
+        "path": "tests/fixtures/roots_report_conformance_v1_2/capture/execution_bundle.json"
+      },
+      "captured_utc": "2026-08-04T00:04:23Z",
+      "generator": {
+        "bundle_sha256": "6b08915449e4fe451b585ec9dcb97b783e890f99f821529fa929c1175adadc05",
+        "modules": [
+          {
+            "bytes": 12358,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/common.py",
+            "sha256": "986a1c523d30eebb41636a472be72aceaae8ca17f689269e2043546a68858833"
+          },
+          {
+            "bytes": 6399,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/renderer.py",
+            "sha256": "2c7da256612709d53fc031924d3f929a0c59cede238c2ee95a9f12ca9f1ab4d6"
+          },
+          {
+            "bytes": 66063,
+            "path": "tests/fixture_generators/roots_report_conformance_v1_2/generate.py",
+            "sha256": "d2ca216f4e007f30400bfd09eef64deb65f09c2914990bbb2f1cb4000e48c1ec"
+          }
+        ]
+      },
+      "generator_argv": [
+        "generate.py",
+        "emit"
+      ],
+      "timestamp_source": "process wall clock, UTC, second resolution"
+    },
+    "role": "adversarial_mutation",
+    "schema_binding": {
+      "path": "program/schema/search_receipt_v1_2.schema.json",
+      "pointer": "#/$defs/document",
+      "sha256": "419cbb3cdc9747b6f56158f04303b39d71917d8e7c3e3175c6b439661587b2d3",
+      "validator": {
+        "dialect": "https://json-schema.org/draft/2020-12/schema",
+        "implementation": "python-jsonschema",
+        "validator_class": "Draft202012Validator",
+        "version": "4.25.1"
+      }
+    },
+    "schema_verdict": "accept"
+  }
+}
