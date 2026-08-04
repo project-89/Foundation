@@ -174,6 +174,39 @@ def verify_formal_binding(binding_path: Path = BINDING_PATH) -> dict[str, Any]:
 
 
 def _strict_float64_array(value: Any, *, label: str) -> np.ndarray:
+    def validate_source_scalar(item: Any) -> None:
+        if isinstance(item, np.ndarray):
+            for child in item.flat:
+                validate_source_scalar(child)
+            return
+        if isinstance(item, (list, tuple)):
+            for child in item:
+                validate_source_scalar(child)
+            return
+        if isinstance(item, (bool, np.bool_)):
+            raise U1FormulaError(f"{label} must not contain boolean values")
+        if isinstance(item, (int, np.integer)):
+            integer = int(item)
+            try:
+                converted_integer = float(integer)
+            except (OverflowError, ValueError) as error:
+                raise U1FormulaError(
+                    f"{label} contains an integer not representable as float64"
+                ) from error
+            if not math.isfinite(converted_integer) or int(converted_integer) != integer:
+                raise U1FormulaError(
+                    f"{label} contains an integer not exactly representable as float64"
+                )
+            return
+        if isinstance(item, (float, np.floating)):
+            if isinstance(item, np.floating) and item.dtype.itemsize > 8:
+                raise U1FormulaError(f"{label} contains a float wider than float64")
+            if not math.isfinite(float(item)):
+                raise U1FormulaError(f"{label} contains a non-finite value")
+            return
+        raise U1FormulaError(f"{label} must contain real non-boolean numeric values")
+
+    validate_source_scalar(value)
     raw = np.asarray(value)
     if raw.dtype.kind not in {"f", "i", "u"} or raw.dtype.itemsize > 8:
         raise U1FormulaError(f"{label} must contain real non-boolean numeric values")
@@ -201,6 +234,8 @@ def _phase_vector(phase: Any) -> np.ndarray:
 
 
 def _square_matrix(coupling: Any, n: int) -> np.ndarray:
+    if type(n) is not int or n <= 0:
+        raise U1FormulaError("matrix dimension must be a positive integer")
     value = _strict_float64_array(coupling, label="coupling")
     if value.shape != (n, n):
         raise U1FormulaError(f"coupling must have shape {(n, n)}")

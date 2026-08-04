@@ -148,6 +148,15 @@ class U1FormulaAdapterTests(unittest.TestCase):
         with self.assertRaises(U1FormulaError):
             runtime_drift(np.array([False, True]), np.eye(2))
         with self.assertRaises(U1FormulaError):
+            runtime_drift([False, 0.0], np.eye(2))
+        with self.assertRaises(U1FormulaError):
+            runtime_drift(phase, [[False, 1.0], [1.0, False]])
+        with self.assertRaises(U1FormulaError):
+            runtime_drift(
+                phase,
+                [[0.0, 2**53 + 1], [float(2**53), 0.0]],
+            )
+        with self.assertRaises(U1FormulaError):
             kuramoto_energy(np.zeros(2), np.full((2, 2), 1e308))
         with self.assertRaises(U1FormulaError):
             symmetric_part(np.full((2, 2), 1e308))
@@ -156,6 +165,9 @@ class U1FormulaAdapterTests(unittest.TestCase):
                 phase,
                 np.array([[0, 2**53], [2**53 + 1, 0]], dtype=np.int64),
             )
+        for invalid_n in (1.0, True, 0, -1):
+            with self.subTest(invalid_n=invalid_n), self.assertRaises(U1FormulaError):
+                runtime_to_energy_coupling(np.eye(1), invalid_n)
 
     def test_binding_mutations_are_rejected_without_touching_source(self) -> None:
         original = BINDING_PATH.read_bytes()
