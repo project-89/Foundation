@@ -1,0 +1,31 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-04T21:56:23.414070Z",
+  "branch": "codex/lm-core-rig-2026-08-04",
+  "commit": "ba30345881b6ee45ead9a87f98727afb4db489db",
+  "content_sha256": "b62502cb33464b59c4fce145d2ce75bbbfcf8b9ef6a00a473536ae6779ebd55e",
+  "id": "20260804T215623Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-handoff-b62502cb3346",
+  "kind": "handoff",
+  "packet": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md",
+      " M program/packets/OPS-ROOTS-REPORT-CONFORMANCE-V2.json",
+      "?? program/events/20260804T215306Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-transition-9238ba468b56.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Open a separate LM-CORE-RIG scout with deterministic per-organ RNG, typed event logging, mechanism flags, ablations, and a generated three-axis evidence board. Keep claims and all 54 architecture rungs open until separately reviewed evidence earns credit."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260804T215142Z-codex-sol-01e3618a",
+    "status": "complete",
+    "summary": "Retired the independently FATAL OPS roots/report V2 generation without modifying its design artifacts, receipts, review, or findings. No V3 was opened. This releases an operations/global WIP slot so Foundation can resume canonical Living Mind scout experiments while remaining the private program court pending IP review.",
+    "validation": [
+      "git diff --check PASS; foundationctl check --strict PASS (30 claims, 18 packets, 400 events before handoff, 18 organs, 255 Lean nodes); foundationctl render --check PASS"
+    ]
+  },
+  "schema_version": 1
+}

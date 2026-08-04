@@ -122,11 +122,18 @@
       "event_id": "20260804T180536Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-transition-f48d27340dfe",
       "reason": "Fresh prereg referee FATAL on exact v1.2 cohort: source-slot provenance can be transposed at identical values; execution records are not tied to capture/root identity or fully cross-validated; VO-4 invalidates historical pins after lawful ref advancement; and filtered path scope can masquerade as program-wide absence.",
       "stage": "referee_blocked"
+    },
+    {
+      "actor": "codex-sol",
+      "at": "2026-08-04T21:53:06.242816Z",
+      "event_id": "20260804T215306Z-OPS-ROOTS-REPORT-CONFORMANCE-V2-transition-9238ba468b56",
+      "reason": "Retire the independently FATAL v1.2 roots/report contract without mutation or promotion. Preserve its factual repository census, execution captures, reviews, receipts, and defects as historical negative evidence; do not open V3. Foundation is the single private program court, so cross-root absence enforcement is not on the scientific critical path.",
+      "stage": "retired"
     }
   ],
   "id": "OPS-ROOTS-REPORT-CONFORMANCE-V2",
   "lane": "operations",
-  "next_action": "STOP. No in-place v1.2 mutation, checker implementation, tests, CI, transition toward frozen, promotion, or program/science use. Either retire V2 and open a fresh V3 packet with wholly versioned objects, new receipts, and a genuinely fresh actor, or first complete a separately authored and reviewed causal role-history repair before authorizing any versioned amended generation.",
+  "next_action": "Do not continue this operations generation. Keep Foundation private pending IP review; use the existing scout lane for a canonical deterministic Living Mind rig, and import parent-mine evidence individually with exact provenance before any claim or rung credit.",
   "objective": "Deliver a small, execution-bound canonical-root registry and generated-report checker whose controls are captured from real read-only executions, whose adversaries are deterministic single-fault mutations, and whose complete design cohort is frozen through one lifecycle-receipted manifest.",
   "prerequisites": [
     {
@@ -147,7 +154,7 @@
     "orchestrator": "michael",
     "referee": "fresh-roots-v12-contract-referee"
   },
-  "stage": "referee_blocked",
+  "stage": "retired",
   "success_criteria": [
     "Search scope is canonical refs only: exactly one fully qualified canonical ref, resolved commit, and tree per registered sovereign root. All-refs, branch-union, and worktree-union domains are unrepresentable. Program-wide absence requires the searched root-ID set to equal the registered sovereign-root set and requires omitted and unavailable roots to be empty.",
     "Only deterministic generated reports are conformant. Annotated prose mode, hand-authored governed spans, free-form verdicts, and verdict exemptions do not exist in the v1.2 contract.",
