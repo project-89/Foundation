@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-05T21:09:47.086180Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "dec79d5c3c57a5ea55fb361bccfc4ae749ec7550",
+  "content_sha256": "0e2beec5b99844f4052d707a4a504bb9d8c3dc9e801389f0938668cc3c2797fd",
+  "id": "20260805T210947Z-LM-CORE-RIG-handoff-0e2beec5b998",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Re-lease including experiments/lm_core/rig.py."
+    ],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260805T210908Z-claude-fable-3ab3536e",
+    "status": "complete",
+    "summary": "Scoped incorrectly: the renderer repair also requires rig.py (the status vocabulary). Re-leasing with the correct path set. No files changed.",
+    "validation": []
+  },
+  "schema_version": 1
+}
