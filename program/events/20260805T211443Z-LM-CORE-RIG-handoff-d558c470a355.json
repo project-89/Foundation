@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-05T21:14:43.331182Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "856a93d9ea32d6e850d621c586bb13e5caad48f6",
+  "content_sha256": "d558c470a355634612462da21d8fc9ec572cdc25cab96bbacb117ce3caa16177",
+  "id": "20260805T211443Z-LM-CORE-RIG-handoff-d558c470a355",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Steps 2-6, in order and narrow. (2) INDEPENDENT review of evidence-ledger-v2 -- design-only, authored by claude-fable, cannot be self-reviewed. (3) Commit the replacement prereg ALONE on a clean descendant: no runner, no results, no adapter in the same commit; ancestry must show prereg strictly precedes any number. (4) Implement ONLINE CAUSAL stepping: each step reads the preceding state and the exact coupling (not merely its digest), emits data-parent links, and retains raw records so the trajectory is recomputable from the record alone. (5) Acceptance test that matters: a FULLY RESEALED FORGED trajectory MUST FAIL -- arbitrary energies, missing steps, false seeds and forged coupling digests must all be rejected, or the seam proves nothing about causation. (6) Fresh DISJOINT seeds, then independent results review. The 1729/20260805/104729 cohort is retained as a REGRESSION FIXTURE and may not score the replacement. Process-level custody gap to close in the successor: bind a unique PROCESS NONCE per session and reject concurrent ownership -- two processes sharing one session ID is invisible to the ledger."
+    ],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260805T211101Z-claude-fable-229efa41",
+    "status": "complete",
+    "summary": "Step 1 complete. Correction appended (0605bc9) and the stale renderer repaired. render_status --check was failing two ways: hardcoded 'no-op adapters only' prose that went false when BODY was wired, and a RigError crash introduced by my own correction setting an unregistered development_status. Both fixed: rig.py registers post_hoc_development_diagnostic_unpreregistered as a third tier and requires such a record to disclose the defects barring it from demonstration; render_status.py derives the build-slice line from records rather than asserting prose no record can contradict; README unstaled; the test that asserted BODY == development_demonstration is converted into a guard against re-promotion. 60/60 tests, self-test PASS, --check CURRENT, check --strict PASS at 413 events.",
+    "validation": []
+  },
+  "schema_version": 1
+}
