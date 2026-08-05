@@ -429,7 +429,19 @@ class RegistryTransitionTests(unittest.TestCase):
             record for record in registry["mechanisms"] if record["organ_id"] == "BODY"
         )
         self.assertEqual(body["implementation_status"], "u1_reciprocal_drift_seam")
-        self.assertEqual(body["development_status"], "development_demonstration")
+        # RETRACTED 2026-08-05: the 2026-08-05 review returned FATAL for the demonstration
+        # claim (prereg not committed first; stepping transcribed, not causally traced; fully
+        # resealed forged trajectories validate). This assertion now GUARDS AGAINST
+        # RE-PROMOTION: BODY holds a post-hoc diagnostic and may not silently become a
+        # demonstration without a preregistered, causally traced replacement experiment.
+        self.assertEqual(
+            body["development_status"], "post_hoc_development_diagnostic_unpreregistered"
+        )
+        self.assertNotEqual(body["development_status"], "development_demonstration")
+        self.assertTrue(
+            body["known_defects"],
+            "a post-hoc diagnostic must disclose why it is not a demonstration",
+        )
         self.assertEqual(body["independent_validation"], "not_reviewed")
         self.assertEqual(body["integration_status"], "not_integrated")
         self.assertIs(body["counts_toward_gate"], False)

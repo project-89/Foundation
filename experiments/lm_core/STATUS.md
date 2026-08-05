@@ -9,7 +9,7 @@ Mechanism evidence ledger: **0 imported records** (schema v1 is fail-closed and 
 | Organ | Flag | Rungs | Implementation | Development | Independent | Integration |
 |---|---|---|---|---|---|---|
 | WORLD | `organ.world` | WORLD-1, WORLD-2 | noop_scaffold | not_imported | not_reviewed | not_integrated |
-| BODY | `organ.body` | BODY-1, BODY-2, BODY-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
+| BODY | `organ.body` | BODY-1, BODY-2, BODY-3 | u1_reciprocal_drift_seam | post_hoc_development_diagnostic_unpreregistered | not_reviewed | not_integrated |
 | LEARNING | `organ.learning` | LEARNING-1, LEARNING-2, LEARNING-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 | EAR | `organ.ear` | EAR-1, EAR-2, EAR-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 | BINDING | `organ.binding` | BINDING-1, BINDING-2, BINDING-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
@@ -27,5 +27,5 @@ Mechanism evidence ledger: **0 imported records** (schema v1 is fail-closed and 
 | PI | `organ.pi` | PI-1, PI-2, PI-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 | ANALOG | `organ.analog` | ANALOG-1, ANALOG-2, ANALOG-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 
-Current build slice: deterministic harness and no-op organ adapters only.
+Current build slice: deterministic harness; 17 of 18 organ adapters still no-op; wired: BODY (u1_reciprocal_drift_seam, post_hoc_development_diagnostic_unpreregistered).
 Historical evidence remains in Foundation/Wayfaring and is not silently promoted; its content-bound typed import requires a reviewed evidence-ledger v2.

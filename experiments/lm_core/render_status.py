@@ -8,6 +8,7 @@ from pathlib import Path
 
 from rig import (
     EVIDENCE_LEDGER_PATH,
+    NOOP_IMPLEMENTATION_STATUS,
     load_architecture,
     load_json,
     validate_evidence_ledger,
@@ -18,6 +19,28 @@ from rig import (
 HERE = Path(__file__).resolve().parent
 REGISTRY_PATH = HERE / "mechanisms.json"
 STATUS_PATH = HERE / "STATUS.md"
+
+
+def build_slice_line(records) -> str:
+    """Describe the current build slice FROM THE RECORDS, never from hardcoded prose.
+
+    The previous hardcoded sentence ("no-op organ adapters only") silently became false the
+    moment the first adapter landed, and the renderer went on asserting it until a reviewer
+    caught it. A generated board must not contain a claim that no record can contradict.
+    """
+    total = len(records)
+    noop = sum(1 for r in records if r.get("implementation_status") == NOOP_IMPLEMENTATION_STATUS)
+    if total - noop == 0:
+        return "Current build slice: deterministic harness and no-op organ adapters only."
+    named = ", ".join(
+        f"{r['organ_id']} ({r['implementation_status']}, {r['development_status']})"
+        for r in sorted(records, key=lambda x: x["organ_id"])
+        if r.get("implementation_status") != NOOP_IMPLEMENTATION_STATUS
+    )
+    return (
+        f"Current build slice: deterministic harness; {noop} of {total} organ adapters still "
+        f"no-op; wired: {named}."
+    )
 
 
 def render() -> str:
@@ -56,7 +79,7 @@ def render() -> str:
     lines.extend(
         [
             "",
-            "Current build slice: deterministic harness and no-op organ adapters only.",
+            build_slice_line(records),
             "Historical evidence remains in Foundation/Wayfaring and is not silently promoted; "
             "its content-bound typed import requires a reviewed evidence-ledger v2.",
             "",

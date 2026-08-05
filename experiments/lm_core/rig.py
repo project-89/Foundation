@@ -63,7 +63,18 @@ SUBSTRATE_DISABLED = {
 SEAM_IMPLEMENTATION_STATUS = "u1_reciprocal_drift_seam"
 NOOP_IMPLEMENTATION_STATUS = "noop_scaffold"
 ALLOWED_IMPLEMENTATION_STATUS = {NOOP_IMPLEMENTATION_STATUS, SEAM_IMPLEMENTATION_STATUS}
-ALLOWED_DEVELOPMENT_STATUS = {"not_imported", "development_demonstration"}
+ALLOWED_DEVELOPMENT_STATUS = {
+    "not_imported",
+    # A builder-run, UNPREREGISTERED, non-causally-traced result. Named 2026-08-05 after the
+    # substrate-seam review returned FATAL for the demonstration claim and PASS for the
+    # mathematics: the equation moved, but the court did not witness it move. Distinct from a
+    # demonstration and it may never be promoted into one -- a replacement experiment must be
+    # preregistered ALONE and causally traced.
+    "post_hoc_development_diagnostic_unpreregistered",
+    # Preregistered (prereg committed BEFORE any runner or result) and causally traced.
+    "development_demonstration",
+}
+DIAGNOSTIC_DEVELOPMENT_STATUS = "post_hoc_development_diagnostic_unpreregistered"
 
 
 class RigError(RuntimeError):
@@ -804,6 +815,13 @@ def validate_mechanism_registry(
             )
         if development_status != "not_imported" and implementation_status == NOOP_IMPLEMENTATION_STATUS:
             raise RigError(f"a no-op scaffold cannot claim a development demonstration: {organ_id}")
+        # A diagnostic is not a demonstration: it may not be reported as one, and the organ
+        # carrying it must disclose why (prereg-first violated, or not causally traced).
+        if development_status == DIAGNOSTIC_DEVELOPMENT_STATUS and not record.get("known_defects"):
+            raise RigError(
+                f"a post-hoc diagnostic must disclose the defects that bar it from being a "
+                f"demonstration: {organ_id}"
+            )
         # The three states stay orthogonal: wiring an organ never reviews or
         # integrates it, and never earns evidence or gate credit.
         if record.get("independent_validation") != "not_reviewed":
