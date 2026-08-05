@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-05T19:22:01.025425Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "0605bc99a08d91518edde26cb2adfdd8d4e3ed87",
+  "content_sha256": "1cf21b63db521d67df18c1b1aa4826f3a707e9e3f60a8bf4d7ab4b5d9502208d",
+  "id": "20260805T192201Z-LM-CORE-RIG-handoff-1cf21b63db52",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Do NOT merge or rerun the scar. Next: (a) fix render_status.py, which hardcodes obsolete 'no-op adapters only' prose, BEFORE regenerating views; (b) independent review of the evidence-ledger-v2 design, which remains design-only and was authored by claude-fable so cannot be self-reviewed; (c) a NEW PREREG-ONLY commit on a clean descendant, committed and reviewed before any runner or result exists; (d) then build a genuinely causal seam in which every step reads the preceding state and the exact coupling, emits data-parent links, retains raw records, and REJECTS fully resealed mutants -- a fabricated-but-resealed trajectory must FAIL or the seam proves nothing about causation; (e) fresh disjoint seeds only after that boundary is independently reviewed, since the current seeds are burned for acceptance purposes."
+    ],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260805T191945Z-claude-fable-240b3097",
+    "status": "complete",
+    "summary": "Correction appended beside the preserved scar 14ce251/1409b447. Retracted: prereg-first (verified false in git ancestry -- all three files first appear in one commit), causal tracing (zero state_read, zero data_parents, resealed mutants pass), 'strictly descends' (518/508/631 exactly-flat steps; correct term is non-increasing then float64-stationary), and the reported lease collision (session history shows one builder session, sequential and lawfully scoped -- withdrawn; the real hazard was two processes directed at one session ID, invisible to custody). BODY relabelled post_hoc_development_diagnostic_unpreregistered; independent_validation not_reviewed, integration_status not_integrated, counts_toward_gate false. Mathematics unchanged and sound: sign convention, factor-of-two, Lipschitz bound, step condition, exact replay of all five runs, zero positive energy steps, both negative controls failing as required. check --strict PASS.",
+    "validation": []
+  },
+  "schema_version": 1
+}
