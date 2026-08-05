@@ -24,19 +24,46 @@ from typing import Any, Iterable, Mapping
 
 import numpy as np
 
+from adapters import u1_substrate_seam
+from adapters.u1_body import U1FormulaError
+
 
 ROOT = Path(__file__).resolve().parents[2]
 ARCHITECTURE_PATH = ROOT / "program" / "architecture" / "living_mind.json"
 REGISTRY_PATH = Path(__file__).with_name("mechanisms.json")
 EVIDENCE_LEDGER_PATH = Path(__file__).with_name("evidence_ledger.json")
+ADAPTERS_DIR = Path(__file__).resolve().parent / "adapters"
+U1_BODY_PATH = ADAPTERS_DIR / "u1_body.py"
+U1_SUBSTRATE_SEAM_PATH = ADAPTERS_DIR / "u1_substrate_seam.py"
+ADAPTER_GENERATION = "u1_substrate_seam_v1"
 
 SCAFFOLD_CONTROL = "unimplemented"
-BODY_BACKENDS = {SCAFFOLD_CONTROL}
+SUBSTRATE_BACKEND = "u1_reciprocal_drift"
+BODY_BACKENDS = {SCAFFOLD_CONTROL, SUBSTRATE_BACKEND}
 CONNECTION_MODES = {SCAFFOLD_CONTROL}
 RETENTION_CARRIERS = {SCAFFOLD_CONTROL}
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 STATE_KEY = re.compile(r"heartbeat/(C[0-5])")
+
+# The architecture has no organ named SUBSTRATE.  Its substrate organ is BODY
+# (claim LM-BODY-RECIPROCAL), whose adapter is bound to Foundation/Rung0_Substrate.
+SUBSTRATE_ORGAN = "BODY"
+SUBSTRATE_CLOCK = "C0"
+SUBSTRATE_PLAN_KEY = "substrate/plan"
+SUBSTRATE_STEP_KEY = "substrate/step"
+SUBSTRATE_DISABLED = {
+    "substrate_nodes": 0,
+    "substrate_step_size": 0.0,
+    "substrate_step_count": 0,
+    "substrate_direction": "none",
+    "substrate_allow_unstable_step": False,
+}
+
+SEAM_IMPLEMENTATION_STATUS = "u1_reciprocal_drift_seam"
+NOOP_IMPLEMENTATION_STATUS = "noop_scaffold"
+ALLOWED_IMPLEMENTATION_STATUS = {NOOP_IMPLEMENTATION_STATUS, SEAM_IMPLEMENTATION_STATUS}
+ALLOWED_DEVELOPMENT_STATUS = {"not_imported", "development_demonstration"}
 
 
 class RigError(RuntimeError):
@@ -191,6 +218,41 @@ class RigConfig:
     retention_carrier: str = SCAFFOLD_CONTROL
     teacher_enabled: bool = False
     oracle_enabled: bool = False
+    substrate_nodes: int = 0
+    substrate_step_size: float = 0.0
+    substrate_step_count: int = 0
+    substrate_direction: str = "none"
+    substrate_allow_unstable_step: bool = False
+
+    def _normalized_substrate(self, enabled: tuple[str, ...]) -> None:
+        """Fail closed on every substrate-seam configuration mistake."""
+
+        declared = {name: getattr(self, name) for name in SUBSTRATE_DISABLED}
+        if self.body_backend != SUBSTRATE_BACKEND:
+            for name, sentinel in SUBSTRATE_DISABLED.items():
+                if type(declared[name]) is not type(sentinel) or declared[name] != sentinel:
+                    raise RigError(
+                        f"substrate parameter {name} requires body_backend={SUBSTRATE_BACKEND}"
+                    )
+            return
+        if enabled != (SUBSTRATE_ORGAN,):
+            raise RigError(
+                f"ISOLATED_UNIT_REQUIRED: body_backend={SUBSTRATE_BACKEND} runs with "
+                f"{SUBSTRATE_ORGAN} as the only enabled organ"
+            )
+        _strict_int(self.substrate_nodes, label="substrate_nodes", minimum=2)
+        if _strict_float(self.substrate_step_size, label="substrate_step_size") <= 0.0:
+            raise RigError("substrate_step_size must be strictly positive")
+        _strict_int(self.substrate_step_count, label="substrate_step_count", minimum=1)
+        if self.substrate_direction not in u1_substrate_seam.DIRECTIONS:
+            raise RigError(
+                f"substrate_direction must be one of {list(u1_substrate_seam.DIRECTIONS)}"
+            )
+        if (
+            self.substrate_allow_unstable_step is not True
+            and self.substrate_allow_unstable_step is not False
+        ):
+            raise RigError("substrate_allow_unstable_step must be a boolean")
 
     def normalized(self, known_organs: Iterable[str]) -> "RigConfig":
         known = set(known_organs)
@@ -218,6 +280,7 @@ class RigConfig:
             raise RigError("UNIMPLEMENTED_CONTROL: teacher_enabled")
         if self.oracle_enabled:
             raise RigError("UNIMPLEMENTED_CONTROL: oracle_enabled")
+        self._normalized_substrate(enabled)
         return RigConfig(
             root_seed=self.root_seed,
             enabled_organs=enabled,
@@ -229,6 +292,11 @@ class RigConfig:
             retention_carrier=self.retention_carrier,
             teacher_enabled=False,
             oracle_enabled=False,
+            substrate_nodes=self.substrate_nodes,
+            substrate_step_size=self.substrate_step_size,
+            substrate_step_count=self.substrate_step_count,
+            substrate_direction=self.substrate_direction,
+            substrate_allow_unstable_step=self.substrate_allow_unstable_step,
         )
 
     def as_dict(self) -> dict[str, Any]:
@@ -243,6 +311,11 @@ class RigConfig:
             "retention_carrier": self.retention_carrier,
             "teacher_enabled": self.teacher_enabled,
             "oracle_enabled": self.oracle_enabled,
+            "substrate_nodes": self.substrate_nodes,
+            "substrate_step_size": self.substrate_step_size,
+            "substrate_step_count": self.substrate_step_count,
+            "substrate_direction": self.substrate_direction,
+            "substrate_allow_unstable_step": self.substrate_allow_unstable_step,
         }
 
 
@@ -333,6 +406,33 @@ class StoreSnapshot:
     events: tuple[dict[str, Any], ...]
 
 
+def _strict_int(value: Any, *, label: str, minimum: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+        raise RigError(f"{label} must be an integer >= {minimum}")
+    return value
+
+
+def _strict_float(value: Any, *, label: str, minimum: float | None = None) -> float:
+    if isinstance(value, bool) or not isinstance(value, float):
+        raise RigError(f"{label} must be a float")
+    if not math.isfinite(value):
+        raise RigError(f"{label} must be finite")
+    if minimum is not None and value < minimum:
+        raise RigError(f"{label} must be >= {minimum}")
+    return value
+
+
+def state_key_clock(key: str) -> str:
+    """Return the single clock a registered state key may be written on."""
+
+    match = STATE_KEY.fullmatch(key)
+    if match is not None:
+        return match.group(1)
+    if key in (SUBSTRATE_PLAN_KEY, SUBSTRATE_STEP_KEY):
+        return SUBSTRATE_CLOCK
+    raise RigError(f"unregistered scaffold state key: {key}")
+
+
 def _validate_heartbeat(key: str, value: Any, clock: str) -> dict[str, Any]:
     match = STATE_KEY.fullmatch(key)
     if match is None or match.group(1) != clock:
@@ -348,6 +448,67 @@ def _validate_heartbeat(key: str, value: Any, clock: str) -> dict[str, Any]:
     if isinstance(nonce, bool) or not isinstance(nonce, int) or not 0 <= nonce < 2**64:
         raise RigError("heartbeat nonce_u64 is out of range")
     return clean
+
+
+def _validate_substrate_plan(value: Any, clock: str) -> dict[str, Any]:
+    clean = jsonable(value)
+    expected = {
+        "episode", "clock", "node_count", "step_size", "step_count", "direction",
+        "allow_unstable_step", "gradient_lipschitz_bound", "max_stable_step",
+        "runtime_coupling_sha256", "initial_phase_sha256",
+    }
+    if not isinstance(clean, dict) or set(clean) != expected:
+        raise RigError("substrate plan value has an invalid schema")
+    if clean["clock"] != clock or clock != SUBSTRATE_CLOCK:
+        raise RigError("substrate plan clock mismatch")
+    _strict_int(clean["episode"], label="substrate plan episode", minimum=0)
+    _strict_int(clean["node_count"], label="substrate plan node_count", minimum=1)
+    _strict_int(clean["step_count"], label="substrate plan step_count", minimum=1)
+    for name in ("step_size", "gradient_lipschitz_bound", "max_stable_step"):
+        if _strict_float(clean[name], label=f"substrate plan {name}") <= 0.0:
+            raise RigError(f"substrate plan {name} must be strictly positive")
+    if clean["direction"] not in u1_substrate_seam.DIRECTIONS:
+        raise RigError("substrate plan direction is unregistered")
+    if clean["allow_unstable_step"] is not True and clean["allow_unstable_step"] is not False:
+        raise RigError("substrate plan allow_unstable_step must be a boolean")
+    if clean["step_size"] > clean["max_stable_step"] and clean["allow_unstable_step"] is not True:
+        raise RigError("substrate plan step exceeds its own recorded stability bound")
+    for name in ("runtime_coupling_sha256", "initial_phase_sha256"):
+        digest = clean[name]
+        if not isinstance(digest, str) or HEX64.fullmatch(digest) is None:
+            raise RigError(f"substrate plan {name} must be a SHA-256 digest")
+    return clean
+
+
+def _validate_substrate_step(value: Any, clock: str) -> dict[str, Any]:
+    clean = jsonable(value)
+    expected = {"episode", "clock", "step_index", "energy", "gradient_norm", "phase"}
+    if not isinstance(clean, dict) or set(clean) != expected:
+        raise RigError("substrate step value has an invalid schema")
+    if clean["clock"] != clock or clock != SUBSTRATE_CLOCK:
+        raise RigError("substrate step clock mismatch")
+    _strict_int(clean["episode"], label="substrate step episode", minimum=0)
+    _strict_int(clean["step_index"], label="substrate step_index", minimum=0)
+    _strict_float(clean["energy"], label="substrate step energy")
+    _strict_float(clean["gradient_norm"], label="substrate step gradient_norm", minimum=0.0)
+    phase = clean["phase"]
+    if not isinstance(phase, list) or not phase:
+        raise RigError("substrate step phase must be a non-empty list")
+    for item in phase:
+        _strict_float(item, label="substrate step phase entry")
+    return clean
+
+
+def _validate_state_value(key: str, value: Any, clock: str, owner: str) -> dict[str, Any]:
+    if clock != state_key_clock(key):
+        raise RigError(f"state key {key} is not registered on {clock}")
+    if key in (SUBSTRATE_PLAN_KEY, SUBSTRATE_STEP_KEY) and owner != SUBSTRATE_ORGAN:
+        raise RigError(f"only {SUBSTRATE_ORGAN} may own {key}")
+    if key == SUBSTRATE_PLAN_KEY:
+        return _validate_substrate_plan(value, clock)
+    if key == SUBSTRATE_STEP_KEY:
+        return _validate_substrate_step(value, clock)
+    return _validate_heartbeat(key, value, clock)
 
 
 class OrganPort:
@@ -451,7 +612,7 @@ class OwnedState:
         if owner not in self.__snapshot.cells:
             raise RigError(f"unknown state owner: {owner}")
         self._validate_schedule(owner, clock)
-        clean = _validate_heartbeat(key, value, clock)
+        clean = _validate_state_value(key, value, clock, owner)
         value_bytes = canonical_bytes(clean)
         value_sha = sha256_bytes(value_bytes)
         previous = self.__snapshot.cells[owner].get(key)
@@ -631,18 +792,29 @@ def validate_mechanism_registry(
         if flag in flags:
             raise RigError(f"duplicate mechanism feature flag: {flag}")
         flags.add(flag)
-        exact_scaffold = {
-            "implementation_status": "noop_scaffold",
-            "development_status": "not_imported",
-            "independent_validation": "not_reviewed",
-            "integration_status": "not_integrated",
-            "counts_toward_gate": False,
-            "formal_nodes": [],
-            "empirical_artifacts": [],
-        }
-        for key, expected in exact_scaffold.items():
-            if record.get(key) != expected:
-                raise RigError(f"schema v1 forbids status/evidence promotion for {organ_id}: {key}")
+        implementation_status = record.get("implementation_status")
+        development_status = record.get("development_status")
+        if implementation_status not in ALLOWED_IMPLEMENTATION_STATUS:
+            raise RigError(f"unregistered implementation status for {organ_id}")
+        if development_status not in ALLOWED_DEVELOPMENT_STATUS:
+            raise RigError(f"unregistered development status for {organ_id}")
+        if implementation_status == SEAM_IMPLEMENTATION_STATUS and organ_id != SUBSTRATE_ORGAN:
+            raise RigError(
+                f"only {SUBSTRATE_ORGAN} may declare the U(1) reciprocal drift seam: {organ_id}"
+            )
+        if development_status != "not_imported" and implementation_status == NOOP_IMPLEMENTATION_STATUS:
+            raise RigError(f"a no-op scaffold cannot claim a development demonstration: {organ_id}")
+        # The three states stay orthogonal: wiring an organ never reviews or
+        # integrates it, and never earns evidence or gate credit.
+        if record.get("independent_validation") != "not_reviewed":
+            raise RigError(f"schema v1 forbids self-granted independent validation: {organ_id}")
+        if record.get("integration_status") != "not_integrated":
+            raise RigError(f"schema v1 forbids integration promotion: {organ_id}")
+        if record.get("counts_toward_gate") is not False:
+            raise RigError(f"schema v1 forbids gate credit: {organ_id}")
+        for key in ("formal_nodes", "empirical_artifacts"):
+            if record.get(key) != [] or not isinstance(record.get(key), list):
+                raise RigError(f"schema v1 forbids evidence promotion for {organ_id}: {key}")
         defects = record.get("known_defects")
         if not isinstance(defects, list) or not defects or any(
             not isinstance(item, str) or not item.strip() for item in defects
@@ -681,7 +853,9 @@ def current_implementation_identity() -> dict[str, str]:
         "rig_sha256": sha256_bytes(Path(__file__).read_bytes()),
         "organ_adapter_registry_sha256": sha256_bytes(REGISTRY_PATH.read_bytes()),
         "mechanism_evidence_ledger_sha256": sha256_bytes(EVIDENCE_LEDGER_PATH.read_bytes()),
-        "adapter_generation": "noop_scaffold_v1",
+        "u1_body_adapter_sha256": sha256_bytes(U1_BODY_PATH.read_bytes()),
+        "u1_substrate_seam_sha256": sha256_bytes(U1_SUBSTRATE_SEAM_PATH.read_bytes()),
+        "adapter_generation": ADAPTER_GENERATION,
     }
 
 
@@ -700,7 +874,9 @@ def _parse_record_config(raw: Any, organ_ids: Iterable[str]) -> RigConfig:
     expected_keys = {
         "root_seed", "enabled_organs", "steps", "replicate", "arm",
         "body_backend", "connection_mode", "retention_carrier",
-        "teacher_enabled", "oracle_enabled",
+        "teacher_enabled", "oracle_enabled", "substrate_nodes",
+        "substrate_step_size", "substrate_step_count", "substrate_direction",
+        "substrate_allow_unstable_step",
     }
     if not isinstance(raw, dict) or set(raw) != expected_keys:
         raise RigError("record config has unexpected fields")
@@ -719,6 +895,11 @@ def _parse_record_config(raw: Any, organ_ids: Iterable[str]) -> RigConfig:
         retention_carrier=raw["retention_carrier"],
         teacher_enabled=raw["teacher_enabled"],
         oracle_enabled=raw["oracle_enabled"],
+        substrate_nodes=raw["substrate_nodes"],
+        substrate_step_size=raw["substrate_step_size"],
+        substrate_step_count=raw["substrate_step_count"],
+        substrate_direction=raw["substrate_direction"],
+        substrate_allow_unstable_step=raw["substrate_allow_unstable_step"],
     ).normalized(organ_ids)
     if config.as_dict() != raw:
         raise RigError("record config is not in canonical normalized form")
@@ -742,8 +923,7 @@ def _parse_record_grants(
             raise RigError("record read grant references an unknown organ")
         if grant.clock not in allowed_clocks or grant.clock not in organ_clocks[grant.requester]:
             raise RigError("record read grant uses an invalid requester clock")
-        key_match = STATE_KEY.fullmatch(grant.key)
-        if key_match is None or key_match.group(1) not in organ_clocks[grant.owner]:
+        if state_key_clock(grant.key) not in organ_clocks[grant.owner]:
             raise RigError("record read grant names an unregistered owner state key")
         grants.append(grant)
     if len(set(grants)) != len(grants):
@@ -802,7 +982,7 @@ def replay_state_from_events(
             if set(payload) != {"value", "value_sha256", "version", "stream_id"}:
                 raise RigError("write payload has unexpected fields")
             key = event.get("state_key")
-            clean_value = _validate_heartbeat(key, payload.get("value"), clock)
+            clean_value = _validate_state_value(key, payload.get("value"), clock, organ)
             if payload.get("value") != clean_value:
                 raise RigError("write payload is not canonical")
             if not isinstance(payload.get("stream_id"), str) or HEX64.fullmatch(payload["stream_id"]) is None:
@@ -916,8 +1096,10 @@ def validate_record(record: dict[str, Any]) -> None:
     grants = _parse_record_grants(
         clean["read_grants"], organ_clocks=organ_clocks, allowed_clocks=allowed_clocks
     )
-    if expected_implementation["adapter_generation"] == "noop_scaffold_v1" and grants:
-        raise RigError("noop scaffold records cannot declare cross-organ read grants")
+    if grants:
+        raise RigError(
+            "no reviewed adapter generation may declare cross-organ read grants"
+        )
     expected_record_sha = clean.get("record_sha256")
     envelope = {key: value for key, value in clean.items() if key != "record_sha256"}
     if expected_record_sha != sha256_bytes(canonical_bytes(envelope)):
@@ -983,6 +1165,80 @@ class LivingMindRig:
         )
         self.rng = KeyedRNGFactory(self.config.root_seed)
 
+    def _substrate_instance(self, episode: int) -> tuple[dict[str, Any], dict[str, Any], Any, Any]:
+        """Deterministic keyed instance: reciprocal coupling and initial phase."""
+
+        nodes = self.config.substrate_nodes
+        coupling_descriptor, coupling_stream = self.rng.stream(
+            SUBSTRATE_ORGAN,
+            self.config.arm,
+            episode,
+            self.config.replicate,
+            component=SUBSTRATE_CLOCK,
+            operation="substrate_runtime_coupling",
+            sample=0,
+        )
+        raw = coupling_stream.random((nodes, nodes))
+        coupling = (raw + raw.T) / 2.0
+        np.fill_diagonal(coupling, 0.0)
+        phase_descriptor, phase_stream = self.rng.stream(
+            SUBSTRATE_ORGAN,
+            self.config.arm,
+            episode,
+            self.config.replicate,
+            component=SUBSTRATE_CLOCK,
+            operation="substrate_initial_phase",
+            sample=0,
+        )
+        phase = phase_stream.uniform(-math.pi, math.pi, size=nodes)
+        return coupling_descriptor, phase_descriptor, coupling, phase
+
+    def _run_substrate_seam(self, port: OrganPort, episode: int) -> None:
+        coupling_descriptor, phase_descriptor, coupling, phase = self._substrate_instance(episode)
+        try:
+            run = u1_substrate_seam.integrate(
+                phase=phase,
+                runtime_coupling=coupling,
+                step_size=self.config.substrate_step_size,
+                step_count=self.config.substrate_step_count,
+                direction=self.config.substrate_direction,
+                allow_unstable_step=self.config.substrate_allow_unstable_step,
+            )
+        except U1FormulaError as error:
+            raise RigError(f"SUBSTRATE_SEAM_REFUSED: {error}") from error
+        port.write(
+            key=SUBSTRATE_PLAN_KEY,
+            value={
+                "episode": episode,
+                "clock": SUBSTRATE_CLOCK,
+                "node_count": run["node_count"],
+                "step_size": run["step_size"],
+                "step_count": run["step_count"],
+                "direction": run["direction"],
+                "allow_unstable_step": run["allow_unstable_step"],
+                "gradient_lipschitz_bound": run["gradient_lipschitz_bound"],
+                "max_stable_step": run["max_stable_step"],
+                "runtime_coupling_sha256": run["runtime_coupling_sha256"],
+                "initial_phase_sha256": run["initial_phase_sha256"],
+            },
+            clock=SUBSTRATE_CLOCK,
+            stream_id=coupling_descriptor["stream_id"],
+        )
+        for step in run["steps"]:
+            port.write(
+                key=SUBSTRATE_STEP_KEY,
+                value={
+                    "episode": episode,
+                    "clock": SUBSTRATE_CLOCK,
+                    "step_index": step["step_index"],
+                    "energy": step["energy"],
+                    "gradient_norm": step["gradient_norm"],
+                    "phase": step["phase"],
+                },
+                clock=SUBSTRATE_CLOCK,
+                stream_id=phase_descriptor["stream_id"],
+            )
+
     def run(self) -> dict[str, Any]:
         ports = {organ: self.__state.port(organ) for organ in self.organs}
         for episode in range(self.config.steps):
@@ -1012,6 +1268,12 @@ class LivingMindRig:
                         clock=clock_id,
                         stream_id=descriptor["stream_id"],
                     )
+                    if (
+                        organ_id == SUBSTRATE_ORGAN
+                        and clock_id == SUBSTRATE_CLOCK
+                        and self.config.body_backend == SUBSTRATE_BACKEND
+                    ):
+                        self._run_substrate_seam(ports[organ_id], episode)
         record: dict[str, Any] = {
             "schema_version": 1,
             "kind": "lm_core_development_trace",
@@ -1093,6 +1355,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--retention-carrier", default=SCAFFOLD_CONTROL)
     parser.add_argument("--teacher-enabled", action="store_true")
     parser.add_argument("--oracle-enabled", action="store_true")
+    parser.add_argument("--substrate-nodes", type=int, default=0)
+    parser.add_argument("--substrate-step-size", type=float, default=0.0)
+    parser.add_argument("--substrate-step-count", type=int, default=0)
+    parser.add_argument("--substrate-direction", default="none")
+    parser.add_argument("--substrate-allow-unstable-step", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     return parser.parse_args()
 
@@ -1115,6 +1382,11 @@ def main() -> int:
         retention_carrier=args.retention_carrier,
         teacher_enabled=args.teacher_enabled,
         oracle_enabled=args.oracle_enabled,
+        substrate_nodes=args.substrate_nodes,
+        substrate_step_size=args.substrate_step_size,
+        substrate_step_count=args.substrate_step_count,
+        substrate_direction=args.substrate_direction,
+        substrate_allow_unstable_step=args.substrate_allow_unstable_step,
     ).normalized(known)
     record = LivingMindRig(config).run()
     sys.stdout.write(json.dumps(record, allow_nan=False, indent=2, sort_keys=True) + "\n")
