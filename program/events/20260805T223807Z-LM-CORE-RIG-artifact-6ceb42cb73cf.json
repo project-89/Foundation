@@ -1,0 +1,22 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-05T22:38:07.254691Z",
+  "branch": "fable/lm-core-evidence-ledger-v2-2026-08-05",
+  "commit": "c6f6c98d35022216eb575701b6d64cacbad188e3",
+  "content_sha256": "6ceb42cb73cf32ac367f5c50980eb0fc0f352a033ad1752528a6f45218690d96",
+  "id": "20260805T223807Z-LM-CORE-RIG-artifact-6ceb42cb73cf",
+  "kind": "artifact",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "bytes": 72159,
+    "claim": "",
+    "command": "python3 experiments/lm_core/design_probe_ledger_v2_1.py -> exit 0; 54 rejected-after mutants, 5 cross-version witnesses (v2 accepted -> v2.1 rejected, incl. the F1 no-binding mechanism verbatim), 23 accepted-and-mapped-to-obligations, 9 census identities, 77 fixtures reproducible, 15/15 declared paths resolve, 3 synthetic paths asserted absent",
+    "kind": "evidence-ledger-v2-1-design-probe",
+    "path": "experiments/lm_core/design_probe_ledger_v2_1.py",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260805T220630Z-claude-fable-34bb4d2d",
+    "sha256": "b1ff20fa770723e972ee0c6a10cf74855670d023f8373da00ddf8f7cdec9ba69"
+  },
+  "schema_version": 1
+}
