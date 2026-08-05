@@ -1,0 +1,1099 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/lm_core_evidence_ledger_v2.schema.json",
+  "title": "Living Mind core rig mechanism evidence ledger v2 (creditless legacy import)",
+  "description": "DESIGN ARTIFACT. Nothing validates a live instance against this schema yet: experiments/lm_core/rig.py implements schema v1 only and hard-rejects any v2 document, and ./foundationctl check does not read experiments/lm_core. This file is a contract proposal awaiting fresh-lm-core-contract-referee review. v2 carries five SEPARATELY TYPED record families in five sibling arrays -- mechanism, negative, retraction, defect, review -- which are never collapsed and never summarized into a single works flag. Every record enters as legacy_discovered_unadjudicated and creditless. Deliberately flattened with no $ref, allOf, anyOf, oneOf, if/then or not, because the primary validator implements none of them.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "authority",
+    "packet",
+    "architecture",
+    "registry_binding",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "integer", "const": 2},
+    "kind": {"type": "string", "const": "mechanism_evidence_ledger"},
+    "authority": {"type": "string", "const": "legacy_discovered_unadjudicated_import_no_claim_capability_or_rung_credit"},
+    "packet": {"type": "string", "const": "LM-CORE-RIG"},
+    "architecture": {
+      "type": "object",
+      "description": "Content binding to program/architecture/living_mind.json, mirroring the mechanisms.json architecture block field for field.",
+      "required": ["blob", "bytes", "commit", "id", "path", "sha256", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "id": {"type": "string", "const": "LM-ARCH-V3"},
+        "path": {"type": "string", "const": "program/architecture/living_mind.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "registry_binding": {
+      "type": "object",
+      "description": "Content binding to the sovereign-root registry whose root set the provenance.root_id enum mirrors. Equality of the two sets is obligation LO-5, not a schema guarantee.",
+      "required": ["path", "sha256", "bytes", "registry_version"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string", "const": "program/repositories_v1_2.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "registry_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "records": {
+      "type": "object",
+      "description": "Five type-segregated arrays. There is no heterogeneous record list and no discriminator-plus-optional-fields shape, because the primary validator cannot express per-type required fields inside one array. Segregation is what makes the five types mechanically distinct.",
+      "required": ["mechanism", "negative", "retraction", "defect", "review"],
+      "additionalProperties": false,
+      "properties": {
+
+        "mechanism": {
+          "type": "array",
+          "description": "A claimed capability. Binds intended organ/rung, feature flag, and its deterministic controls.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "record_type",
+              "title",
+              "statement",
+              "scope_ceiling",
+              "entry_state",
+              "credit",
+              "states",
+              "provenance",
+              "evidence_tier",
+              "known_defects",
+              "intended_integration_point",
+              "import_receipt",
+              "claim_id",
+              "mechanism_kind",
+              "formal_basis",
+              "empirical_artifacts",
+              "deterministic_controls"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string", "pattern": "^LMEV-MECH-[0-9]{4}$"},
+              "record_type": {"type": "string", "const": "mechanism"},
+              "title": {"type": "string", "minLength": 1},
+              "statement": {"type": "string", "minLength": 1},
+              "scope_ceiling": {"type": "string", "minLength": 1},
+              "entry_state": {"type": "string", "const": "legacy_discovered_unadjudicated"},
+              "credit": {
+                "type": "object",
+                "required": ["authority", "counts_toward_gate", "grants_capability_credit", "grants_claim_credit", "grants_rung_credit", "promotes_packet_stage"],
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {"type": "string", "const": "legacy_import_no_claim_capability_or_rung_credit"},
+                  "counts_toward_gate": {"type": "boolean", "const": false},
+                  "grants_capability_credit": {"type": "boolean", "const": false},
+                  "grants_claim_credit": {"type": "boolean", "const": false},
+                  "grants_rung_credit": {"type": "boolean", "const": false},
+                  "promotes_packet_stage": {"type": "boolean", "const": false}
+                }
+              },
+              "states": {
+                "type": "object",
+                "required": ["demonstrated", "independently_validated", "integrated"],
+                "additionalProperties": false,
+                "properties": {
+                  "demonstrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["demo_none", "demo_source_asserted", "demo_rig_reproduced"]},
+                      "adjudicated_value": {"type": "string", "const": "demo_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "independently_validated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["indep_none", "indep_source_asserted", "indep_fresh_review_passed"]},
+                      "adjudicated_value": {"type": "string", "const": "indep_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "integrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["integ_none", "integ_source_asserted", "integ_rig_wired"]},
+                      "adjudicated_value": {"type": "string", "const": "integ_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "type": "object",
+                "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                "additionalProperties": false,
+                "properties": {
+                  "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                  "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                  "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                  "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "bytes": {"type": "integer", "minimum": 0},
+                  "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                }
+              },
+              "evidence_tier": {"enum": ["formal_lean_proof", "reproducible_certificate", "receipt_bound_experiment", "dev_receipt", "logged_run_no_receipt", "narrative_report_only", "unassessed_at_import"]},
+              "known_defects": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "intended_integration_point": {
+                "type": "object",
+                "required": ["kind", "organ_id", "feature_flag", "rung_ids", "clocks", "statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {"type": "string", "const": "organ_rung"},
+                  "organ_id": {"enum": ["WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION", "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE", "HOMEOSTAT", "THOUGHT", "AGENCY", "LANGUAGE", "PI", "ANALOG", "NONE"]},
+                  "feature_flag": {"type": "string", "pattern": "^(organ\\.[a-z0-9]+|none)$"},
+                  "rung_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z0-9]+-[0-9]+$"}},
+                  "clocks": {"type": "array", "uniqueItems": true, "items": {"enum": ["C0", "C1", "C2", "C3", "C4", "C5"]}},
+                  "statement": {"type": "string", "minLength": 1}
+                }
+              },
+              "import_receipt": {
+                "type": "object",
+                "required": ["session", "actor", "role", "packet", "imported_utc", "import_event_id"],
+                "additionalProperties": false,
+                "properties": {
+                  "session": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-z][a-z0-9-]*-[0-9a-f]{8}$"},
+                  "actor": {"type": "string", "minLength": 1},
+                  "role": {"type": "string", "const": "builder"},
+                  "packet": {"type": "string", "const": "LM-CORE-RIG"},
+                  "imported_utc": {"type": "string", "format": "date-time"},
+                  "import_event_id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-LM-CORE-RIG-(artifact|handoff|referee|decision|transition)-[0-9a-f]{12}$"}
+                }
+              },
+              "claim_id": {"type": "string", "pattern": "^LM-[A-Z0-9]+(?:-[A-Z0-9]+)*$"},
+              "mechanism_kind": {"enum": ["formal_result", "numerical_result", "empirical_result", "engineering_capability", "instrument"]},
+              "formal_basis": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "required": ["declarations", "provenance"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "declarations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.']*$"}},
+                    "provenance": {
+                      "type": "object",
+                      "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                        "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                        "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                        "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                        "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                        "bytes": {"type": "integer", "minimum": 0},
+                        "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                      }
+                    }
+                  }
+                }
+              },
+              "empirical_artifacts": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "required": ["kind", "statement", "provenance"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {"type": "string", "minLength": 1},
+                    "statement": {"type": "string", "minLength": 1},
+                    "provenance": {
+                      "type": "object",
+                      "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                        "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                        "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                        "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                        "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                        "bytes": {"type": "integer", "minimum": 0},
+                        "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                      }
+                    }
+                  }
+                }
+              },
+              "deterministic_controls": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "required": ["control_id", "control_kind", "statement", "expected_outcome_if_mechanism_absent", "control_can_win", "stream_key", "import_status"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "control_id": {"type": "string", "pattern": "^CTL-[0-9]{4}$"},
+                    "control_kind": {"enum": ["ablation", "shuffle", "seed_permutation", "null_carrier", "truth_severance", "carrier_corruption", "arm_swap", "frozen_source", "language_removal", "bit_replay"]},
+                    "statement": {"type": "string", "minLength": 1},
+                    "expected_outcome_if_mechanism_absent": {"type": "string", "minLength": 1},
+                    "control_can_win": {"type": "boolean", "const": true},
+                    "stream_key": {
+                      "type": "object",
+                      "required": ["organ", "arm", "episode", "replicate"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "organ": {"enum": ["WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION", "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE", "HOMEOSTAT", "THOUGHT", "AGENCY", "LANGUAGE", "PI", "ANALOG", "NONE"]},
+                        "arm": {"type": "string", "minLength": 1},
+                        "episode": {"type": "integer", "minimum": 0},
+                        "replicate": {"type": "integer", "minimum": 0}
+                      }
+                    },
+                    "import_status": {"enum": ["specified_not_run", "run_in_source_not_rig", "unknown_at_import"]}
+                  }
+                }
+              }
+            }
+          }
+        },
+
+        "negative": {
+          "type": "array",
+          "description": "A result establishing that something does not work or does not exist. A first-class family with its own identifier space, never a flag on a mechanism record.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "record_type",
+              "title",
+              "statement",
+              "scope_ceiling",
+              "entry_state",
+              "credit",
+              "states",
+              "provenance",
+              "evidence_tier",
+              "known_defects",
+              "intended_integration_point",
+              "import_receipt",
+              "negative_kind",
+              "falsified_statement",
+              "falsification_scope",
+              "positive_control",
+              "bears_on_record_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string", "pattern": "^LMEV-NEG-[0-9]{4}$"},
+              "record_type": {"type": "string", "const": "negative"},
+              "title": {"type": "string", "minLength": 1},
+              "statement": {"type": "string", "minLength": 1},
+              "scope_ceiling": {"type": "string", "minLength": 1},
+              "entry_state": {"type": "string", "const": "legacy_discovered_unadjudicated"},
+              "credit": {
+                "type": "object",
+                "required": ["authority", "counts_toward_gate", "grants_capability_credit", "grants_claim_credit", "grants_rung_credit", "promotes_packet_stage"],
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {"type": "string", "const": "legacy_import_no_claim_capability_or_rung_credit"},
+                  "counts_toward_gate": {"type": "boolean", "const": false},
+                  "grants_capability_credit": {"type": "boolean", "const": false},
+                  "grants_claim_credit": {"type": "boolean", "const": false},
+                  "grants_rung_credit": {"type": "boolean", "const": false},
+                  "promotes_packet_stage": {"type": "boolean", "const": false}
+                }
+              },
+              "states": {
+                "type": "object",
+                "required": ["demonstrated", "independently_validated", "integrated"],
+                "additionalProperties": false,
+                "properties": {
+                  "demonstrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["demo_none", "demo_source_asserted", "demo_rig_reproduced"]},
+                      "adjudicated_value": {"type": "string", "const": "demo_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "independently_validated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["indep_none", "indep_source_asserted", "indep_fresh_review_passed"]},
+                      "adjudicated_value": {"type": "string", "const": "indep_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "integrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["integ_none", "integ_source_asserted", "integ_rig_wired"]},
+                      "adjudicated_value": {"type": "string", "const": "integ_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "type": "object",
+                "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                "additionalProperties": false,
+                "properties": {
+                  "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                  "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                  "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                  "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "bytes": {"type": "integer", "minimum": 0},
+                  "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                }
+              },
+              "evidence_tier": {"enum": ["formal_lean_proof", "reproducible_certificate", "receipt_bound_experiment", "dev_receipt", "logged_run_no_receipt", "narrative_report_only", "unassessed_at_import"]},
+              "known_defects": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "intended_integration_point": {
+                "type": "object",
+                "required": ["kind", "organ_id", "feature_flag", "rung_ids", "clocks", "statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {"enum": ["organ_rung", "rig_harness", "contract_process", "unassigned"]},
+                  "organ_id": {"enum": ["WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION", "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE", "HOMEOSTAT", "THOUGHT", "AGENCY", "LANGUAGE", "PI", "ANALOG", "NONE"]},
+                  "feature_flag": {"type": "string", "pattern": "^(organ\\.[a-z0-9]+|none)$"},
+                  "rung_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z0-9]+-[0-9]+$"}},
+                  "clocks": {"type": "array", "uniqueItems": true, "items": {"enum": ["C0", "C1", "C2", "C3", "C4", "C5"]}},
+                  "statement": {"type": "string", "minLength": 1}
+                }
+              },
+              "import_receipt": {
+                "type": "object",
+                "required": ["session", "actor", "role", "packet", "imported_utc", "import_event_id"],
+                "additionalProperties": false,
+                "properties": {
+                  "session": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-z][a-z0-9-]*-[0-9a-f]{8}$"},
+                  "actor": {"type": "string", "minLength": 1},
+                  "role": {"type": "string", "const": "builder"},
+                  "packet": {"type": "string", "const": "LM-CORE-RIG"},
+                  "imported_utc": {"type": "string", "format": "date-time"},
+                  "import_event_id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-LM-CORE-RIG-(artifact|handoff|referee|decision|transition)-[0-9a-f]{12}$"}
+                }
+              },
+              "negative_kind": {"enum": ["no_effect_under_control", "claimed_object_does_not_exist", "predicted_relation_absent", "mechanism_was_dead_code", "measurement_artifact_explained_result", "vehicle_infeasible"]},
+              "falsified_statement": {"type": "string", "minLength": 1},
+              "falsification_scope": {
+                "type": "object",
+                "required": ["scope_kind", "scope_statement", "does_not_generalize_beyond", "cohort_statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "scope_kind": {"enum": ["single_configuration", "parameter_range", "seed_cohort", "implementation_family", "architecture_class", "within_this_rig_only"]},
+                  "scope_statement": {"type": "string", "minLength": 1},
+                  "does_not_generalize_beyond": {"type": "string", "minLength": 1},
+                  "cohort_statement": {"type": "string", "minLength": 1}
+                }
+              },
+              "positive_control": {
+                "type": "object",
+                "required": ["present", "statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "present": {"enum": ["yes", "no", "unknown_at_import"]},
+                  "statement": {"type": "string", "minLength": 1}
+                }
+              },
+              "bears_on_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}}
+            }
+          }
+        },
+
+        "retraction": {
+          "type": "array",
+          "description": "A previously asserted claim withdrawn. Binds the superseded assertion, its replacement, and the adjudication that forced it.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "record_type",
+              "title",
+              "statement",
+              "scope_ceiling",
+              "entry_state",
+              "credit",
+              "states",
+              "provenance",
+              "evidence_tier",
+              "known_defects",
+              "intended_integration_point",
+              "import_receipt",
+              "superseded_assertion",
+              "replacement",
+              "forcing_adjudication",
+              "retraction_completeness"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string", "pattern": "^LMEV-RETR-[0-9]{4}$"},
+              "record_type": {"type": "string", "const": "retraction"},
+              "title": {"type": "string", "minLength": 1},
+              "statement": {"type": "string", "minLength": 1},
+              "scope_ceiling": {"type": "string", "minLength": 1},
+              "entry_state": {"type": "string", "const": "legacy_discovered_unadjudicated"},
+              "credit": {
+                "type": "object",
+                "required": ["authority", "counts_toward_gate", "grants_capability_credit", "grants_claim_credit", "grants_rung_credit", "promotes_packet_stage"],
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {"type": "string", "const": "legacy_import_no_claim_capability_or_rung_credit"},
+                  "counts_toward_gate": {"type": "boolean", "const": false},
+                  "grants_capability_credit": {"type": "boolean", "const": false},
+                  "grants_claim_credit": {"type": "boolean", "const": false},
+                  "grants_rung_credit": {"type": "boolean", "const": false},
+                  "promotes_packet_stage": {"type": "boolean", "const": false}
+                }
+              },
+              "states": {
+                "type": "object",
+                "required": ["demonstrated", "independently_validated", "integrated"],
+                "additionalProperties": false,
+                "properties": {
+                  "demonstrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["demo_none", "demo_source_asserted", "demo_rig_reproduced"]},
+                      "adjudicated_value": {"type": "string", "const": "demo_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "independently_validated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["indep_none", "indep_source_asserted", "indep_fresh_review_passed"]},
+                      "adjudicated_value": {"type": "string", "const": "indep_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "integrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["integ_none", "integ_source_asserted", "integ_rig_wired"]},
+                      "adjudicated_value": {"type": "string", "const": "integ_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "type": "object",
+                "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                "additionalProperties": false,
+                "properties": {
+                  "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                  "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                  "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                  "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "bytes": {"type": "integer", "minimum": 0},
+                  "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                }
+              },
+              "evidence_tier": {"enum": ["formal_lean_proof", "reproducible_certificate", "receipt_bound_experiment", "dev_receipt", "logged_run_no_receipt", "narrative_report_only", "unassessed_at_import"]},
+              "known_defects": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "intended_integration_point": {
+                "type": "object",
+                "required": ["kind", "organ_id", "feature_flag", "rung_ids", "clocks", "statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {"enum": ["organ_rung", "rig_harness", "contract_process", "unassigned"]},
+                  "organ_id": {"enum": ["WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION", "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE", "HOMEOSTAT", "THOUGHT", "AGENCY", "LANGUAGE", "PI", "ANALOG", "NONE"]},
+                  "feature_flag": {"type": "string", "pattern": "^(organ\\.[a-z0-9]+|none)$"},
+                  "rung_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z0-9]+-[0-9]+$"}},
+                  "clocks": {"type": "array", "uniqueItems": true, "items": {"enum": ["C0", "C1", "C2", "C3", "C4", "C5"]}},
+                  "statement": {"type": "string", "minLength": 1}
+                }
+              },
+              "import_receipt": {
+                "type": "object",
+                "required": ["session", "actor", "role", "packet", "imported_utc", "import_event_id"],
+                "additionalProperties": false,
+                "properties": {
+                  "session": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-z][a-z0-9-]*-[0-9a-f]{8}$"},
+                  "actor": {"type": "string", "minLength": 1},
+                  "role": {"type": "string", "const": "builder"},
+                  "packet": {"type": "string", "const": "LM-CORE-RIG"},
+                  "imported_utc": {"type": "string", "format": "date-time"},
+                  "import_event_id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-LM-CORE-RIG-(artifact|handoff|referee|decision|transition)-[0-9a-f]{12}$"}
+                }
+              },
+              "superseded_assertion": {
+                "type": "object",
+                "required": ["statement", "asserted_record_id", "asserted_provenance"],
+                "additionalProperties": false,
+                "properties": {
+                  "statement": {"type": "string", "minLength": 1},
+                  "asserted_record_id": {"type": "string", "pattern": "^(LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}|NONE)$"},
+                  "asserted_provenance": {
+                    "type": "object",
+                    "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                      "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                      "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                      "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                      "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "bytes": {"type": "integer", "minimum": 0},
+                      "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                    }
+                  }
+                }
+              },
+              "replacement": {
+                "type": "object",
+                "required": ["replacement_kind", "statement", "replacement_provenance"],
+                "additionalProperties": false,
+                "properties": {
+                  "replacement_kind": {"enum": ["narrowed_claim", "opposite_claim", "scope_restriction", "void_no_replacement", "superseded_by_record"]},
+                  "statement": {"type": "string", "minLength": 1},
+                  "replacement_provenance": {
+                    "type": "object",
+                    "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                      "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                      "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                      "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                      "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "bytes": {"type": "integer", "minimum": 0},
+                      "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                    }
+                  }
+                }
+              },
+              "forcing_adjudication": {
+                "type": "object",
+                "required": ["review_record_id", "verdict", "adjudication_provenance"],
+                "additionalProperties": false,
+                "properties": {
+                  "review_record_id": {"type": "string", "pattern": "^LMEV-REV-[0-9]{4}$"},
+                  "verdict": {"enum": ["FATAL", "PASS-WITH-PUNCHES", "PASS"]},
+                  "adjudication_provenance": {
+                    "type": "object",
+                    "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                      "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                      "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                      "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                      "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "bytes": {"type": "integer", "minimum": 0},
+                      "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                    }
+                  }
+                }
+              },
+              "retraction_completeness": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "required": ["site_status", "site_provenance"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "site_status": {"enum": ["corrected", "stamped_erratum", "still_uncorrected", "unreachable_archive"]},
+                    "site_provenance": {
+                      "type": "object",
+                      "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                        "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                        "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                        "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                        "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                        "bytes": {"type": "integer", "minimum": 0},
+                        "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+
+        "defect": {
+          "type": "array",
+          "description": "A flaw in an instrument, rig, contract, or process. Records whether it is fixed and where.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "record_type",
+              "title",
+              "statement",
+              "scope_ceiling",
+              "entry_state",
+              "credit",
+              "states",
+              "provenance",
+              "evidence_tier",
+              "known_defects",
+              "intended_integration_point",
+              "import_receipt",
+              "defect_surface",
+              "severity",
+              "fix_status",
+              "invalidates_record_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string", "pattern": "^LMEV-DEF-[0-9]{4}$"},
+              "record_type": {"type": "string", "const": "defect"},
+              "title": {"type": "string", "minLength": 1},
+              "statement": {"type": "string", "minLength": 1},
+              "scope_ceiling": {"type": "string", "minLength": 1},
+              "entry_state": {"type": "string", "const": "legacy_discovered_unadjudicated"},
+              "credit": {
+                "type": "object",
+                "required": ["authority", "counts_toward_gate", "grants_capability_credit", "grants_claim_credit", "grants_rung_credit", "promotes_packet_stage"],
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {"type": "string", "const": "legacy_import_no_claim_capability_or_rung_credit"},
+                  "counts_toward_gate": {"type": "boolean", "const": false},
+                  "grants_capability_credit": {"type": "boolean", "const": false},
+                  "grants_claim_credit": {"type": "boolean", "const": false},
+                  "grants_rung_credit": {"type": "boolean", "const": false},
+                  "promotes_packet_stage": {"type": "boolean", "const": false}
+                }
+              },
+              "states": {
+                "type": "object",
+                "required": ["demonstrated", "independently_validated", "integrated"],
+                "additionalProperties": false,
+                "properties": {
+                  "demonstrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["demo_none", "demo_source_asserted", "demo_rig_reproduced"]},
+                      "adjudicated_value": {"type": "string", "const": "demo_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "independently_validated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["indep_none", "indep_source_asserted", "indep_fresh_review_passed"]},
+                      "adjudicated_value": {"type": "string", "const": "indep_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "integrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["integ_none", "integ_source_asserted", "integ_rig_wired"]},
+                      "adjudicated_value": {"type": "string", "const": "integ_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "type": "object",
+                "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                "additionalProperties": false,
+                "properties": {
+                  "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                  "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                  "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                  "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "bytes": {"type": "integer", "minimum": 0},
+                  "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                }
+              },
+              "evidence_tier": {"enum": ["formal_lean_proof", "reproducible_certificate", "receipt_bound_experiment", "dev_receipt", "logged_run_no_receipt", "narrative_report_only", "unassessed_at_import"]},
+              "known_defects": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "intended_integration_point": {
+                "type": "object",
+                "required": ["kind", "organ_id", "feature_flag", "rung_ids", "clocks", "statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {"enum": ["organ_rung", "rig_harness", "contract_process", "unassigned"]},
+                  "organ_id": {"enum": ["WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION", "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE", "HOMEOSTAT", "THOUGHT", "AGENCY", "LANGUAGE", "PI", "ANALOG", "NONE"]},
+                  "feature_flag": {"type": "string", "pattern": "^(organ\\.[a-z0-9]+|none)$"},
+                  "rung_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z0-9]+-[0-9]+$"}},
+                  "clocks": {"type": "array", "uniqueItems": true, "items": {"enum": ["C0", "C1", "C2", "C3", "C4", "C5"]}},
+                  "statement": {"type": "string", "minLength": 1}
+                }
+              },
+              "import_receipt": {
+                "type": "object",
+                "required": ["session", "actor", "role", "packet", "imported_utc", "import_event_id"],
+                "additionalProperties": false,
+                "properties": {
+                  "session": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-z][a-z0-9-]*-[0-9a-f]{8}$"},
+                  "actor": {"type": "string", "minLength": 1},
+                  "role": {"type": "string", "const": "builder"},
+                  "packet": {"type": "string", "const": "LM-CORE-RIG"},
+                  "imported_utc": {"type": "string", "format": "date-time"},
+                  "import_event_id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-LM-CORE-RIG-(artifact|handoff|referee|decision|transition)-[0-9a-f]{12}$"}
+                }
+              },
+              "defect_surface": {"enum": ["instrument", "rig", "contract", "process", "data", "documentation"]},
+              "severity": {"enum": ["fatal", "material", "cosmetic", "unassessed"]},
+              "fix_status": {
+                "type": "object",
+                "description": "state records whether it is fixed; fix_provenance records where. For any state other than fixed, fix_provenance locates the most recent authoritative statement of the defect's status.",
+                "required": ["state", "fix_provenance", "verification"],
+                "additionalProperties": false,
+                "properties": {
+                  "state": {"enum": ["open", "fixed", "wont_fix", "superseded", "unknown_at_import"]},
+                  "fix_provenance": {
+                    "type": "object",
+                    "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                      "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                      "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                      "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                      "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "bytes": {"type": "integer", "minimum": 0},
+                      "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                    }
+                  },
+                  "verification": {
+                    "type": "object",
+                    "required": ["kind", "statement"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {"enum": ["regression_test", "mutant_test", "re_review", "reproduction", "none"]},
+                      "statement": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              },
+              "invalidates_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}}
+            }
+          }
+        },
+
+        "review": {
+          "type": "array",
+          "description": "An adjudication. Carries a machine verdict and the exact object reviewed.",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "record_id",
+              "record_type",
+              "title",
+              "statement",
+              "scope_ceiling",
+              "entry_state",
+              "credit",
+              "states",
+              "provenance",
+              "evidence_tier",
+              "known_defects",
+              "intended_integration_point",
+              "import_receipt",
+              "review_kind",
+              "verdict",
+              "verdict_scope",
+              "reviewed_object",
+              "reviewer",
+              "punches"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string", "pattern": "^LMEV-REV-[0-9]{4}$"},
+              "record_type": {"type": "string", "const": "review"},
+              "title": {"type": "string", "minLength": 1},
+              "statement": {"type": "string", "minLength": 1},
+              "scope_ceiling": {"type": "string", "minLength": 1},
+              "entry_state": {"type": "string", "const": "legacy_discovered_unadjudicated"},
+              "credit": {
+                "type": "object",
+                "required": ["authority", "counts_toward_gate", "grants_capability_credit", "grants_claim_credit", "grants_rung_credit", "promotes_packet_stage"],
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {"type": "string", "const": "legacy_import_no_claim_capability_or_rung_credit"},
+                  "counts_toward_gate": {"type": "boolean", "const": false},
+                  "grants_capability_credit": {"type": "boolean", "const": false},
+                  "grants_claim_credit": {"type": "boolean", "const": false},
+                  "grants_rung_credit": {"type": "boolean", "const": false},
+                  "promotes_packet_stage": {"type": "boolean", "const": false}
+                }
+              },
+              "states": {
+                "type": "object",
+                "required": ["demonstrated", "independently_validated", "integrated"],
+                "additionalProperties": false,
+                "properties": {
+                  "demonstrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["demo_none", "demo_source_asserted", "demo_rig_reproduced"]},
+                      "adjudicated_value": {"type": "string", "const": "demo_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "independently_validated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["indep_none", "indep_source_asserted", "indep_fresh_review_passed"]},
+                      "adjudicated_value": {"type": "string", "const": "indep_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  },
+                  "integrated": {
+                    "type": "object",
+                    "required": ["source_asserted_value", "adjudicated_value", "basis_record_ids", "basis_note"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_asserted_value": {"enum": ["integ_none", "integ_source_asserted", "integ_rig_wired"]},
+                      "adjudicated_value": {"type": "string", "const": "integ_none"},
+                      "basis_record_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^LMEV-(MECH|NEG|RETR|DEF|REV)-[0-9]{4}$"}},
+                      "basis_note": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "type": "object",
+                "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                "additionalProperties": false,
+                "properties": {
+                  "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                  "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                  "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                  "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                  "bytes": {"type": "integer", "minimum": 0},
+                  "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                }
+              },
+              "evidence_tier": {"enum": ["formal_lean_proof", "reproducible_certificate", "receipt_bound_experiment", "dev_receipt", "logged_run_no_receipt", "narrative_report_only", "unassessed_at_import"]},
+              "known_defects": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "intended_integration_point": {
+                "type": "object",
+                "required": ["kind", "organ_id", "feature_flag", "rung_ids", "clocks", "statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {"enum": ["organ_rung", "rig_harness", "contract_process", "unassigned"]},
+                  "organ_id": {"enum": ["WORLD", "BODY", "LEARNING", "EAR", "BINDING", "RETENTION", "SEPARATION", "MOUTH", "WIRE", "N2", "TEMPORAL", "ARCHIVE", "HOMEOSTAT", "THOUGHT", "AGENCY", "LANGUAGE", "PI", "ANALOG", "NONE"]},
+                  "feature_flag": {"type": "string", "pattern": "^(organ\\.[a-z0-9]+|none)$"},
+                  "rung_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z0-9]+-[0-9]+$"}},
+                  "clocks": {"type": "array", "uniqueItems": true, "items": {"enum": ["C0", "C1", "C2", "C3", "C4", "C5"]}},
+                  "statement": {"type": "string", "minLength": 1}
+                }
+              },
+              "import_receipt": {
+                "type": "object",
+                "required": ["session", "actor", "role", "packet", "imported_utc", "import_event_id"],
+                "additionalProperties": false,
+                "properties": {
+                  "session": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-z][a-z0-9-]*-[0-9a-f]{8}$"},
+                  "actor": {"type": "string", "minLength": 1},
+                  "role": {"type": "string", "const": "builder"},
+                  "packet": {"type": "string", "const": "LM-CORE-RIG"},
+                  "imported_utc": {"type": "string", "format": "date-time"},
+                  "import_event_id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-LM-CORE-RIG-(artifact|handoff|referee|decision|transition)-[0-9a-f]{12}$"}
+                }
+              },
+              "review_kind": {"enum": ["prereg", "design", "built_rig", "artifact", "software"]},
+              "verdict": {"enum": ["FATAL", "PASS-WITH-PUNCHES", "PASS"]},
+              "verdict_scope": {"type": "string", "minLength": 1},
+              "reviewed_object": {
+                "type": "object",
+                "required": ["object_kind", "object_statement", "digest_pinned", "provenance"],
+                "additionalProperties": false,
+                "properties": {
+                  "object_kind": {"enum": ["file", "commit", "record", "packet", "claim", "rig_run", "document_section"]},
+                  "object_statement": {"type": "string", "minLength": 1},
+                  "digest_pinned": {"type": "boolean", "const": true},
+                  "provenance": {
+                    "type": "object",
+                    "required": ["root_id", "component_id", "canonical_ref", "commit", "path", "sha256", "blob", "bytes", "resolution_status"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "root_id": {"enum": ["FOUNDATION", "WAYFARING"]},
+                      "component_id": {"enum": ["COMPRESSION", "LATTICE-ENGINE", "NONE"]},
+                      "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+                      "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "path": {"type": "string", "minLength": 1, "pattern": "^[^/][^\\u0000]*$"},
+                      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                      "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                      "bytes": {"type": "integer", "minimum": 0},
+                      "resolution_status": {"type": "string", "const": "resolved_at_named_commit"}
+                    }
+                  }
+                }
+              },
+              "reviewer": {
+                "type": "object",
+                "required": ["actor", "freshness", "independence"],
+                "additionalProperties": false,
+                "properties": {
+                  "actor": {"type": "string", "minLength": 1},
+                  "freshness": {"enum": ["fresh_context", "same_context", "unknown_at_import"]},
+                  "independence": {"enum": ["independent", "same_author", "unknown_at_import"]}
+                }
+              },
+              "punches": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "required": ["punch_id", "statement", "status"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "punch_id": {"type": "string", "pattern": "^PUNCH-[0-9]{3}$"},
+                    "statement": {"type": "string", "minLength": 1},
+                    "status": {"enum": ["open", "closed", "unknown_at_import"]}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-validator-contract": {
+    "primary": {
+      "implementation": "foundationctl.schema_errors",
+      "path": "foundationctl",
+      "supported_keywords": ["type", "const", "enum", "minLength", "pattern", "format", "minItems", "uniqueItems", "items", "required", "properties", "additionalProperties"],
+      "unsupported_keywords_deliberately_avoided": ["$ref", "$defs", "allOf", "anyOf", "oneOf", "not", "if", "then", "else", "maxItems", "maxLength", "propertyNames", "patternProperties", "dependentRequired", "contains"],
+      "note": "This validator is not currently wired to any evidence-ledger path. See obligation LO-1."
+    },
+    "secondary": {
+      "implementation": "python-jsonschema",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "validator_class": "Draft202012Validator",
+      "note": "Optional. Only the secondary validator enforces the minimum keyword used in this document."
+    },
+    "keywords_used_here_that_the_primary_validator_ignores": ["minimum", "description", "title", "$schema", "$id"],
+    "obligations_doc": "experiments/lm_core/EVIDENCE_LEDGER_V2_DESIGN.md",
+    "probe": "experiments/lm_core/design_probe_ledger_v2.py"
+  },
+  "x-validator-obligations": {
+    "note": "v2 makes no unrepresentability claim on this schema's behalf. What the schema closes locally is listed under closed; everything else is a named checker obligation that does not exist yet.",
+    "closed": [
+      "Type segregation: the five record families live in five sibling arrays with disjoint record_id patterns and a const record_type, so a negative cannot be filed as a mechanism and no record carries a merged works flag.",
+      "Per-type required fields: each array's items schema carries its own required list and additionalProperties false.",
+      "Creditless entry: entry_state is const legacy_discovered_unadjudicated and every credit member is a typed boolean const false, so no record can represent capability credit or gate participation.",
+      "Three-state orthogonality: states has exactly three sibling members, each with its own disjoint token vocabulary, and additionalProperties false forbids any rollup member; every adjudicated_value is const-pinned to its axis null token.",
+      "Verdict vocabulary: review.verdict and retraction.forcing_adjudication.verdict admit only FATAL, PASS-WITH-PUNCHES, PASS.",
+      "Provenance completeness: every provenance object requires root_id, canonical_ref, commit, path, sha256, blob and bytes, and there is no representable way to record an unresolved source.",
+      "Importer role: import_receipt.role is const builder, so a record imported under an author lease is invalid.",
+      "Controls: every mechanism record requires at least one deterministic control with a stream key, and a control cannot assert it ran in this rig at import time."
+    ],
+    "open": [
+      "LO-1 no validator is wired: rig.py implements v1 only and rejects v2; foundationctl check does not read experiments/lm_core.",
+      "LO-2 record_id uniqueness: uniqueItems compares whole objects, not the record_id key.",
+      "LO-3 referential integrity of every cross-record id field.",
+      "LO-4 provenance resolution against Git at the named commit.",
+      "LO-5 root_id enum equality with the bound registry's sovereign-root set.",
+      "LO-6 intended_integration_point consistency with the bound architecture.",
+      "LO-7 verdict/punch coupling (PASS-WITH-PUNCHES requires at least one punch).",
+      "LO-8 retraction completeness against a repository-wide search receipt.",
+      "LO-9 numeric lower bounds under the primary validator.",
+      "LO-10 upper bounds on array and string sizes.",
+      "LO-11 no downstream consumer may conjoin the three states.",
+      "LO-12 totality of the STATUS.md derivation.",
+      "LO-13 migration of rig.py, render_status.py and the implementation identity to v2.",
+      "LO-14 canonical record ordering for deterministic hashing.",
+      "LO-15 schema property-set guard against a later rollup field."
+    ]
+  },
+  "x-referenced-paths": [
+    "foundationctl",
+    "experiments/lm_core/README.md",
+    "experiments/lm_core/STATUS.md",
+    "experiments/lm_core/evidence_ledger.json",
+    "experiments/lm_core/evidence_ledger_v2.schema.json",
+    "experiments/lm_core/mechanisms.json",
+    "experiments/lm_core/rig.py",
+    "experiments/lm_core/render_status.py",
+    "experiments/lm_core/design_probe_ledger_v2.py",
+    "experiments/lm_core/EVIDENCE_LEDGER_V2_DESIGN.md",
+    "program/architecture/living_mind.json",
+    "program/repositories_v1_2.json"
+  ]
+}
