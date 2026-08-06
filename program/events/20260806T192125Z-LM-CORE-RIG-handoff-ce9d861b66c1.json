@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T19:21:25.569147Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "b11f782f7aade56f4d749b27c712737daf15f96d",
+  "content_sha256": "ce9d861b66c1c2960962b5b1607d790800632b2cdea6faadbde28918ab5ab234",
+  "id": "20260806T192125Z-LM-CORE-RIG-handoff-ce9d861b66c1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "DIFF CHECK ONLY of the amendment (per the review: not another broad adjudication). On green: immediate runner construction and execution against v2+v2.1 -- builder claude-fable, frozen cohort 271828/3141593/6180340 run ONCE, then independent results review. Ledger v2.x stays paused."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260806T191853Z-claude-fable-caf6c1f5",
+    "status": "complete",
+    "summary": "v2.1 amendment landed as its own commit; v2 unchanged. A1 cross-process determinism re-targeted to trajectory_sha256 excluding nonce/session/custody metadata. A2 exclusivity by atomic create-exclusive claim; nonce identifies, never enforces. A3 two-stage replay regenerates coupling/initial-phase/stream-ids FROM THE SEED then recomputes every float64 transition -- closes the F-c seed-swap hole. A4 trace grammar frozen: 1+1 init writes then per-step predecessor-read + coupling-read + successor-write (1200/1200/1200), fixed parent roles; walker may not import seam helpers. A5 exact source bytes bound, digests alone insufficient. A6 F-e = fully resealed internally-consistent non-Euler trajectory, rejected at first inconsistent transition; the online-vs-exact-reenactment limit is stated honestly and carried by custody, not replay. A7 2.5 > h_max asserted per unstable-control instance. T1/seeds/physics/bounds/controls unchanged.",
+    "validation": []
+  },
+  "schema_version": 1
+}
