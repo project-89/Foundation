@@ -1,0 +1,22 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T21:39:59.998027Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+  "content_sha256": "dd3a705c74792f62447640edd47082606626607fa996ac08a440c1df29d636fe",
+  "id": "20260806T213959Z-LM-CORE-RIG-artifact-dd3a705c7479",
+  "kind": "artifact",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "bytes": 12038,
+    "claim": "",
+    "command": "python3 experiments/lm_core/tests/causal_trace_walker.py experiments/lm_core/dev/substrate_seam_v2_raw/scoring_seed_271828.json",
+    "kind": "verification-tool",
+    "path": "experiments/lm_core/tests/causal_trace_walker.py",
+    "repo": "foundation",
+    "role": "builder",
+    "session": "20260806T210831Z-claude-fable-2962e4df",
+    "sha256": "7553d8f3320b8e06bffbfe56ffcf6679db04896c1a3d32d97bbf19ea24cfa9ad"
+  },
+  "schema_version": 1
+}

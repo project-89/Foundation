@@ -1,0 +1,31 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T21:40:31.162388Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+  "content_sha256": "27d63d321e02aeb55a50f7cdb69c6e4578f59c25799225b50139a8057370e701",
+  "id": "20260806T214031Z-LM-CORE-RIG-handoff-27d63d321e02",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260806T213840Z-LM-CORE-RIG-artifact-eb64d6593276.json",
+      "?? program/events/20260806T213959Z-LM-CORE-RIG-artifact-dd3a705c7479.json"
+    ],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "INDEPENDENT RESULTS REVIEW of the causal cohort at commit e7c17b7 / tree 9bd5975: attack the six forgeries' completeness, the two-stage replay's tightness, the A4 grammar reading (no-parent initial write, no heartbeats), and the implementation_status / registry-digest decisions in known_defects."
+    ],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260806T210831Z-claude-fable-2962e4df",
+    "status": "complete",
+    "summary": "CAUSAL SUBSTRATE SEAM: built and run once. FULL PASS on the frozen contract (prereg v2 @ 00ff9fa + v2.1 @ 00d2870 + A4 @ 0930d6b). Commit e7c17b7, tree 9bd5975. Requesting the INDEPENDENT RESULTS REVIEW.\n\nANCESTRY (the R1 check, run): prereg 00ff9fa/00d2870/0930d6b -> runner 324b0f0 (code+tests, zero numbers) -> results e7c17b7. Three commits, that order, verified with git log --diff-filter=A.\n\nCOHORT: seeds 271828 / 3141593 / 6180340, n=8, h=0.01, 1200 steps, 3602 events per run = the frozen A4 grammar exactly (1 coupling-init write + 1 initial-state write + 1200x(predecessor read + coupling read + parented write)). Ran once, nothing tuned.\n\nT1 exact float64 descent PASS: 0 positive deltas in 3x1200 transitions. 650/542/618 steps exactly flat -- NON-INCREASING then float64-stationary, not strictly descending (the 2026-08-05 R3 correction applies to this cohort too).\nT2 PASS: final ||grad|| = 4.01e-14 / 8.62e-14 / 2.43e-14, bound 1e-8.\nT3 PASS: trajectory_sha256 reproduced by a fresh process via CLI on all three seeds; record_sha256 differs on all three, exactly as A1 predicts.\n  0eb4368b3f3108f95d08b4a71ecf614f4e5363912f7fdc58e66caab9befc7867 (271828)\n  a573bcba587d19a5a25826812a8c529c7cf1be2e7c3ea79c14cacfa2782e3155 (3141593)\n  cbb028452921cce003eb0ae13716268a65b46847a6693e8ea3ecc40731193977 (6180340)\nT4 PASS: all six resealed forgeries rejected, and ALL SIX FIRST PASS the rig's structural validation -- so recompute-and-compare is what catches them, not a stale digest. F-a stage 2 (energy), F-b stage 2 (phase at the deleted index; built stronger than the frozen text -- declared step count reduced to match), F-c stage 1 (regenerated coupling, as required), F-d stage 1, F-e stage 2 at step 1 (Heun; monotone and walker-clean before replay kills it), F-f stage 2 (successor not parented on its immediate predecessor).\nT5 PASS: independent walker 3/3, 2400 receipts followed per run; transcribed negative fixture FAILS on the grammar. The fixture was given a valid nonce on purpose so it could not be dismissed on a custody technicality.\nNC PASS: ascent violates T1 1200/1200 per seed; h=2.5 with the per-instance A7 assertion (h/h_max = 103.7/104.6/107.6) violates T1 on 620/641/626.\n\nBODY -> development_demonstration. independent_validation not_reviewed, integration_status not_integrated, counts_toward_gate false. 83/83 tests green (60 pre-existing + 23 new); check --strict PASS.\n\nFOUR THINGS THE REVIEWER SHOULD ATTACK:\n1. implementation_status was NOT changed. A new vocabulary term means editing rig.py after the scoring run, and the raw records embed rig.py's exact source bytes under A5; a committed record whose embedded source disagrees with the tree is worse than a stale status string. Disclosed in known_defects. This is a deviation from the tasking wording; the prereg (which governs) requires only the development_status move.\n2. This transition invalidates the organ_adapter_registry_sha256 recorded in the results, because the rig's implementation identity hashes mechanisms.json. Unavoidable for ANY post-run transition -- the run predates the status it authorizes -- but it means committed records stop re-validating against a later tree. Structural issue in the rig, worth a decision.\n3. A4's totals force the initial-state write to have NO data parents (1200 coupling reads, not 1201). Step 0's content is still accountable: stage 1 regenerates its phase from the seed, stage 2 recomputes its energy and gradient. Reading it any other way breaks the frozen arithmetic.\n4. A causal run emits NO heartbeats, so its event log is the grammar and nothing else. That is the strict reading of \"any other shape is INVALID\"; the alternative was a walker that skips events, which is a walker with a hole in it.\n\nDISCLOSURE: during construction I ran a 1200-step descend on seed 271828 as a timing check and saw its T1/T2 outcome before the official cohort. Nothing was tunable and nothing was tuned -- every parameter was frozen by the prereg -- but the reviewer should know the number was seen first.\n\nA6 stands unclosed by construction: replay proves transition consistency and recorded causation, not that the run was online rather than an exact offline reenactment. Carried by custody, not by any test here.",
+    "validation": [
+      "83/83 lm_core tests pass (python3 -m unittest tests.test_rig tests.test_u1_body tests.test_substrate_seam tests.test_causal_seam)",
+      "foundationctl check --strict PASS",
+      "prereg-first ancestry verified: git log --diff-filter=A on prereg/runner/results gives 00ff9fa,00d2870,0930d6b -> 324b0f0 -> e7c17b7"
+    ]
+  },
+  "schema_version": 1
+}

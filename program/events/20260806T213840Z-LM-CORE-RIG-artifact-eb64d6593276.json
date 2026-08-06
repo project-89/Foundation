@@ -1,0 +1,22 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T21:38:40.623387Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+  "content_sha256": "eb64d65932766df9f527d691aa0d73215f2cc385679a2f1eb91f88929ecc5026",
+  "id": "20260806T213840Z-LM-CORE-RIG-artifact-eb64d6593276",
+  "kind": "artifact",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "bytes": 26034,
+    "claim": "",
+    "command": "python3 experiments/lm_core/adapters/causal_cohort_runner.py",
+    "kind": "experiment-results",
+    "path": "experiments/lm_core/dev/substrate_seam_v2_results.json",
+    "repo": "foundation",
+    "role": "builder",
+    "session": "20260806T210831Z-claude-fable-2962e4df",
+    "sha256": "87a79916649632e598aff14abe762733d90acd732c09156e12476e5e0bd32163"
+  },
+  "schema_version": 1
+}
