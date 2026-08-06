@@ -39,6 +39,9 @@ U1_SUBSTRATE_SEAM_PATH = ADAPTERS_DIR / "u1_substrate_seam.py"
 U1_CAUSAL_SEAM_PATH = ADAPTERS_DIR / "u1_causal_seam.py"
 U1_CAUSAL_REPLAY_PATH = ADAPTERS_DIR / "u1_causal_replay.py"
 ADAPTER_GENERATION = "u1_causal_seam_v2"
+MANIFESTS_DIR = Path(__file__).with_name("manifests")
+EXECUTION_MANIFEST_KIND = "lm_core_execution_manifest"
+EXECUTION_MANIFEST_AUTHORITY = "immutable_execution_facts_no_status_or_review"
 
 SCAFFOLD_CONTROL = "unimplemented"
 SUBSTRATE_BACKEND = "u1_reciprocal_drift"
@@ -89,6 +92,39 @@ ALLOWED_DEVELOPMENT_STATUS = {
     "development_demonstration",
 }
 DIAGNOSTIC_DEVELOPMENT_STATUS = "post_hoc_development_diagnostic_unpreregistered"
+
+# --- Chassis: a mechanism record carries THREE orthogonal states. ---
+# The full field set of one mechanism record in the organ-adapter registry.
+MECHANISM_RECORD_FIELDS = frozenset({
+    "organ_id", "claim_id", "depends_on", "clocks", "rung_ids", "feature_flag",
+    "implementation_status", "development_status", "independent_validation",
+    "integration_status", "counts_toward_gate", "formal_nodes",
+    "empirical_artifacts", "known_defects",
+})
+# EXECUTION-MANIFEST fields are facts ABOUT A RUN: which organ, which flag, which
+# clocks/rungs it is bound to, and which implementation vocabulary was live when
+# it ran. They are pure functions of the architecture and the committed adapter
+# set, so they are immutable over a mechanism's life. Only these enter the digest
+# that a sealed execution record binds and validates against forever.
+EXECUTION_MANIFEST_MECHANISM_FIELDS = (
+    "organ_id", "claim_id", "depends_on", "clocks", "rung_ids",
+    "feature_flag", "implementation_status",
+)
+# STATUS/REVIEW fields are the mechanism's mutable lifecycle. They change lawfully
+# as a mechanism is reviewed, integrated, or annotated, and they MUST NOT enter
+# the immutable digest -- otherwise a later, lawful status edit would retroactively
+# break every already-sealed record that hashed the whole registry file.
+STATUS_REVIEW_MECHANISM_FIELDS = (
+    "development_status", "independent_validation", "integration_status",
+    "counts_toward_gate", "formal_nodes", "empirical_artifacts", "known_defects",
+)
+# The split must remain a clean partition: nothing may be both a run-fact and a
+# lifecycle-fact, and every registered field must land on exactly one side.
+assert set(EXECUTION_MANIFEST_MECHANISM_FIELDS).isdisjoint(STATUS_REVIEW_MECHANISM_FIELDS)
+assert (
+    set(EXECUTION_MANIFEST_MECHANISM_FIELDS) | set(STATUS_REVIEW_MECHANISM_FIELDS)
+    == set(MECHANISM_RECORD_FIELDS)
+)
 
 
 class RigError(RuntimeError):
@@ -876,12 +912,7 @@ def validate_mechanism_registry(
     records = registry.get("mechanisms")
     if not isinstance(records, list):
         raise RigError("organ adapter registry mechanisms must be a list")
-    expected_record_keys = {
-        "organ_id", "claim_id", "depends_on", "clocks", "rung_ids", "feature_flag",
-        "implementation_status", "development_status", "independent_validation",
-        "integration_status", "counts_toward_gate", "formal_nodes",
-        "empirical_artifacts", "known_defects",
-    }
+    expected_record_keys = set(MECHANISM_RECORD_FIELDS)
     by_organ: dict[str, dict[str, Any]] = {}
     flags: set[str] = set()
     for record in records:
@@ -958,10 +989,48 @@ def validate_evidence_ledger(ledger: dict[str, Any]) -> None:
         raise RigError("schema v1 evidence ledger must remain empty; use reviewed schema v2")
 
 
+def registry_execution_projection(registry: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Return the immutable, status-stripped projection of the organ-adapter registry.
+
+    Every field kept here is a fact about a RUN (which organ, flag, clocks, rungs,
+    and which implementation vocabulary was live), and is a pure function of the
+    architecture and the committed adapter set. None of the mutable status/review
+    lifecycle survives, so re-projecting the registry after ANY lawful status edit
+    yields a byte-identical object -- and therefore an identical digest. This is
+    what breaks the old coupling between a status transition and run identity.
+    """
+
+    mechanisms = registry.get("mechanisms")
+    if not isinstance(mechanisms, list):
+        raise RigError("registry mechanisms must be a list to project")
+    projection: list[dict[str, Any]] = []
+    for mechanism in mechanisms:
+        if not isinstance(mechanism, dict):
+            raise RigError("registry mechanism must be an object to project")
+        missing = [f for f in EXECUTION_MANIFEST_MECHANISM_FIELDS if f not in mechanism]
+        if missing:
+            raise RigError(f"registry mechanism missing execution-manifest fields: {missing}")
+        projection.append({f: mechanism[f] for f in EXECUTION_MANIFEST_MECHANISM_FIELDS})
+    projection.sort(key=lambda item: item["organ_id"])
+    return projection
+
+
+def execution_manifest_digest(registry: Mapping[str, Any] | None = None) -> str:
+    """Digest of the immutable execution-manifest projection (never of mutable status)."""
+
+    if registry is None:
+        registry = load_json(REGISTRY_PATH)
+    return sha256_bytes(canonical_bytes(registry_execution_projection(registry)))
+
+
 def current_implementation_identity() -> dict[str, str]:
     return {
         "rig_sha256": sha256_bytes(Path(__file__).read_bytes()),
-        "organ_adapter_registry_sha256": sha256_bytes(REGISTRY_PATH.read_bytes()),
+        # The digest of the IMMUTABLE execution-manifest projection of the registry,
+        # NOT of mechanisms.json itself. A lawful status/review/known-defects edit
+        # leaves this value unchanged, so a sealed record never stops validating
+        # because its mechanism was later reviewed. See CHASSIS_MANIFEST_SEPARATION.md.
+        "execution_manifest_sha256": execution_manifest_digest(),
         "mechanism_evidence_ledger_sha256": sha256_bytes(EVIDENCE_LEDGER_PATH.read_bytes()),
         "u1_body_adapter_sha256": sha256_bytes(U1_BODY_PATH.read_bytes()),
         "u1_substrate_seam_sha256": sha256_bytes(U1_SUBSTRATE_SEAM_PATH.read_bytes()),
@@ -969,6 +1038,226 @@ def current_implementation_identity() -> dict[str, str]:
         "u1_causal_replay_sha256": sha256_bytes(U1_CAUSAL_REPLAY_PATH.read_bytes()),
         "adapter_generation": ADAPTER_GENERATION,
     }
+
+
+# The source-digest fields of an implementation identity: everything that is a
+# committed source artifact, independent of any registry digest scheme. They are
+# what a historical record must match against its bound manifest byte-for-byte.
+IMPLEMENTATION_SOURCE_FIELDS = (
+    "rig_sha256",
+    "mechanism_evidence_ledger_sha256",
+    "u1_body_adapter_sha256",
+    "u1_substrate_seam_sha256",
+    "u1_causal_seam_sha256",
+    "u1_causal_replay_sha256",
+    "adapter_generation",
+)
+# The registry-derived digest keys, keyed by scheme. A record carries exactly one.
+# The pre-chassis scheme hashed the whole registry FILE (mutable status included);
+# the current scheme hashes only the immutable execution-manifest projection.
+LEGACY_REGISTRY_DIGEST_KEY = "organ_adapter_registry_sha256"
+EXECUTION_MANIFEST_DIGEST_KEY = "execution_manifest_sha256"
+
+
+def build_execution_manifest(
+    *,
+    run_label: str,
+    packet: str,
+    source_registry_bytes: bytes,
+    implementation_source_digests: Mapping[str, str],
+    architecture: Mapping[str, Any] | None = None,
+    source_commit: str | None = None,
+    source_registry_snapshot: str | None = None,
+) -> dict[str, Any]:
+    """Construct a self-verifying immutable execution manifest for one run.
+
+    ``source_registry_bytes`` are the EXACT bytes of the organ-adapter registry as
+    it existed when the run executed. Its whole-file SHA-256 is recorded as
+    ``source_registry_sha256`` -- the digest a pre-chassis sealed record carries --
+    while the manifest's own ``execution_manifest_sha256`` is taken over the
+    status-stripped projection of those same bytes. The manifest thus binds the
+    legacy digest to the immutable projection without ever letting mutable status
+    into the projection digest.
+    """
+
+    registry = json.loads(
+        source_registry_bytes.decode("utf-8"),
+        object_pairs_hook=_unique_object,
+        parse_constant=_reject_json_constant,
+    )
+    projection = registry_execution_projection(registry)
+    for field in IMPLEMENTATION_SOURCE_FIELDS:
+        if field not in implementation_source_digests:
+            raise RigError(f"execution manifest missing implementation source digest: {field}")
+    manifest: dict[str, Any] = {
+        "schema_version": 1,
+        "kind": EXECUTION_MANIFEST_KIND,
+        "authority": EXECUTION_MANIFEST_AUTHORITY,
+        "run_label": run_label,
+        "packet": packet,
+        "source_registry_sha256": sha256_bytes(source_registry_bytes),
+        "execution_manifest_sha256": sha256_bytes(canonical_bytes(projection)),
+        "registry_execution_projection": projection,
+        "implementation_source_digests": {
+            field: implementation_source_digests[field] for field in IMPLEMENTATION_SOURCE_FIELDS
+        },
+    }
+    if source_registry_snapshot is not None:
+        manifest["source_registry_snapshot"] = source_registry_snapshot
+    if source_commit is not None:
+        manifest["source_commit"] = source_commit
+    if architecture is not None:
+        manifest["architecture"] = dict(architecture)
+    return manifest
+
+
+def validate_execution_manifest(
+    manifest: Mapping[str, Any], *, snapshot_bytes: bytes | None = None
+) -> None:
+    """Fail closed unless the manifest is a faithful projection of its snapshot.
+
+    When ``snapshot_bytes`` are supplied (the committed byte-exact registry), this
+    re-derives the projection and both digests from them and requires an exact
+    match, so a manifest cannot claim a projection or a legacy digest that its
+    snapshot does not produce. This never reads today's mechanisms.json.
+    """
+
+    required = {
+        "schema_version", "kind", "authority", "run_label", "packet",
+        "source_registry_sha256", "execution_manifest_sha256",
+        "registry_execution_projection", "implementation_source_digests",
+    }
+    optional = {"source_registry_snapshot", "source_commit", "architecture"}
+    keys = set(manifest)
+    if not required <= keys or not keys <= (required | optional):
+        raise RigError("execution manifest has unexpected fields")
+    if manifest["schema_version"] != 1:
+        raise RigError("execution manifest schema version mismatch")
+    if manifest["kind"] != EXECUTION_MANIFEST_KIND:
+        raise RigError("execution manifest kind mismatch")
+    if manifest["authority"] != EXECUTION_MANIFEST_AUTHORITY:
+        raise RigError("execution manifest authority mismatch")
+    for key in ("source_registry_sha256", "execution_manifest_sha256"):
+        if not isinstance(manifest[key], str) or HEX64.fullmatch(manifest[key]) is None:
+            raise RigError(f"execution manifest {key} must be a lowercase sha-256 digest")
+    projection = manifest["registry_execution_projection"]
+    if not isinstance(projection, list):
+        raise RigError("execution manifest projection must be a list")
+    if manifest["execution_manifest_sha256"] != sha256_bytes(canonical_bytes(projection)):
+        raise RigError("execution manifest digest does not match its projection")
+    digests = manifest["implementation_source_digests"]
+    if not isinstance(digests, dict) or set(digests) != set(IMPLEMENTATION_SOURCE_FIELDS):
+        raise RigError("execution manifest implementation source digests are malformed")
+    for field in IMPLEMENTATION_SOURCE_FIELDS:
+        value = digests[field]
+        if field == "adapter_generation":
+            if not isinstance(value, str) or not value:
+                raise RigError("execution manifest adapter_generation must be a non-empty string")
+        elif not isinstance(value, str) or HEX64.fullmatch(value) is None:
+            raise RigError(f"execution manifest {field} must be a lowercase sha-256 digest")
+    if snapshot_bytes is not None:
+        if sha256_bytes(snapshot_bytes) != manifest["source_registry_sha256"]:
+            raise RigError("execution manifest source_registry_sha256 does not match its snapshot")
+        registry = json.loads(
+            snapshot_bytes.decode("utf-8"),
+            object_pairs_hook=_unique_object,
+            parse_constant=_reject_json_constant,
+        )
+        if registry_execution_projection(registry) != projection:
+            raise RigError("execution manifest projection is not the snapshot's projection")
+
+
+def _record_registry_digest(implementation: Mapping[str, Any]) -> tuple[str, str]:
+    """Return (scheme_key, digest) for whichever registry digest a record carries."""
+
+    present = [
+        key for key in (EXECUTION_MANIFEST_DIGEST_KEY, LEGACY_REGISTRY_DIGEST_KEY)
+        if key in implementation
+    ]
+    if len(present) != 1:
+        raise RigError(
+            "a record implementation must carry exactly one registry digest "
+            f"(one of {EXECUTION_MANIFEST_DIGEST_KEY}, {LEGACY_REGISTRY_DIGEST_KEY})"
+        )
+    key = present[0]
+    value = implementation[key]
+    if not isinstance(value, str) or HEX64.fullmatch(value) is None:
+        raise RigError(f"record {key} must be a lowercase sha-256 digest")
+    return key, value
+
+
+def implementation_matches_manifest(
+    implementation: Mapping[str, Any], manifest: Mapping[str, Any]
+) -> bool:
+    """True iff a record's implementation identity is the run bound to this manifest.
+
+    Matches whichever registry-digest scheme the record uses -- the legacy whole-file
+    digest against ``source_registry_sha256``, or the current projection digest
+    against ``execution_manifest_sha256`` -- and then requires every committed
+    source digest to equal the manifest's pinned value. mechanisms.json is never
+    consulted, so a later status transition cannot change the verdict.
+    """
+
+    key, digest = _record_registry_digest(implementation)
+    bound = (
+        manifest["source_registry_sha256"]
+        if key == LEGACY_REGISTRY_DIGEST_KEY
+        else manifest["execution_manifest_sha256"]
+    )
+    if digest != bound:
+        return False
+    pinned = manifest["implementation_source_digests"]
+    for field in IMPLEMENTATION_SOURCE_FIELDS:
+        if implementation.get(field) != pinned[field]:
+            return False
+    # The record must carry the source digests and its one registry digest, nothing more.
+    if set(implementation) != set(IMPLEMENTATION_SOURCE_FIELDS) | {key}:
+        return False
+    return True
+
+
+def load_execution_manifests(manifests_dir: Path = MANIFESTS_DIR) -> list[dict[str, Any]]:
+    """Load and self-verify every committed execution manifest under ``manifests_dir``.
+
+    Each manifest is validated against its committed byte-exact registry snapshot
+    when one is referenced, so a tampered projection or a lying legacy digest fails
+    closed before it can vouch for any record.
+    """
+
+    manifests: list[dict[str, Any]] = []
+    if not manifests_dir.exists():
+        return manifests
+    for path in sorted(manifests_dir.glob("*/manifest.json")):
+        manifest = load_json(path)
+        snapshot_bytes: bytes | None = None
+        snapshot_name = manifest.get("source_registry_snapshot")
+        if snapshot_name is not None:
+            snapshot_path = path.with_name(str(snapshot_name))
+            snapshot_bytes = snapshot_path.read_bytes()
+        validate_execution_manifest(manifest, snapshot_bytes=snapshot_bytes)
+        manifests.append(manifest)
+    return manifests
+
+
+def validate_record_identity_against_manifests(
+    record: Mapping[str, Any], manifests_dir: Path = MANIFESTS_DIR
+) -> dict[str, Any]:
+    """Validate a historical record's identity against its BOUND execution manifest.
+
+    This is the path for already-sealed records: it resolves the manifest the
+    record's implementation digest binds -- never today's mechanisms.json -- and
+    returns that manifest. Raises RigError if no committed manifest matches, which
+    is a fail-closed refusal, not a silent pass.
+    """
+
+    implementation = record.get("implementation")
+    if not isinstance(implementation, dict):
+        raise RigError("record has no implementation identity to validate")
+    _record_registry_digest(implementation)  # shape check, fail closed early
+    for manifest in load_execution_manifests(manifests_dir):
+        if implementation_matches_manifest(implementation, manifest):
+            return dict(manifest)
+    raise RigError("no committed execution manifest binds this record's implementation identity")
 
 
 def current_runtime_identity(rng_algorithm_id: str) -> dict[str, str]:

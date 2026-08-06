@@ -1,0 +1,395 @@
+{
+  "authority": "immutable_execution_facts_no_status_or_review",
+  "execution_manifest_sha256": "8b07efc94f6c37ef7f5a39f5fd96549eaa9e90672e78a4816f0716e9743159d3",
+  "implementation_source_digests": {
+    "adapter_generation": "u1_causal_seam_v2",
+    "mechanism_evidence_ledger_sha256": "4f6c1109b34dfe10870a678f0831f2031a58f69e28ca23b7d038b148c605da18",
+    "rig_sha256": "eec3e6f1121d9e87e120a10b092fad45dd851692540b79c198a17f9bd77b92c7",
+    "u1_body_adapter_sha256": "ccf873d5f92b008d05fdd74fb7c5351fa027b43a78ab2446648aa289d48f4f23",
+    "u1_causal_replay_sha256": "cd4df08f75b3b73d337aabd184197a501a5257fd379958112607d9c174c3e443",
+    "u1_causal_seam_sha256": "a9c43c6f1a010da7dd936d2ecd9e33512550b32bd50e70d703e5a7522956db2f",
+    "u1_substrate_seam_sha256": "4b0b4b01398d3c514fa40a98fd2fabacbaabac33e308fc457a7cf48eeb7ebded"
+  },
+  "kind": "lm_core_execution_manifest",
+  "packet": "LM-CORE-RIG",
+  "registry_execution_projection": [
+    {
+      "claim_id": "LM-AGENCY-VIABILITY",
+      "clocks": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "depends_on": [
+        "WORLD",
+        "THOUGHT",
+        "ARCHIVE",
+        "MOUTH",
+        "HOMEOSTAT"
+      ],
+      "feature_flag": "organ.agency",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "AGENCY",
+      "rung_ids": [
+        "AGENCY-1",
+        "AGENCY-2",
+        "AGENCY-3"
+      ]
+    },
+    {
+      "claim_id": "LM-DEPLOY-ANALOG",
+      "clocks": [
+        "C0",
+        "C1"
+      ],
+      "depends_on": [
+        "BODY",
+        "EAR",
+        "MOUTH"
+      ],
+      "feature_flag": "organ.analog",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "ANALOG",
+      "rung_ids": [
+        "ANALOG-1",
+        "ANALOG-2",
+        "ANALOG-3"
+      ]
+    },
+    {
+      "claim_id": "LM-ARCHIVE-REPLAY",
+      "clocks": [
+        "C1",
+        "C3"
+      ],
+      "depends_on": [
+        "EAR",
+        "SEPARATION",
+        "LEARNING",
+        "TEMPORAL"
+      ],
+      "feature_flag": "organ.archive",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "ARCHIVE",
+      "rung_ids": [
+        "ARCHIVE-1",
+        "ARCHIVE-2",
+        "ARCHIVE-3"
+      ]
+    },
+    {
+      "claim_id": "LM-BINDING-JOINT",
+      "clocks": [
+        "C0",
+        "C1"
+      ],
+      "depends_on": [
+        "BODY",
+        "EAR"
+      ],
+      "feature_flag": "organ.binding",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "BINDING",
+      "rung_ids": [
+        "BINDING-1",
+        "BINDING-2",
+        "BINDING-3"
+      ]
+    },
+    {
+      "claim_id": "LM-BODY-RECIPROCAL",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "depends_on": [],
+      "feature_flag": "organ.body",
+      "implementation_status": "u1_reciprocal_drift_seam",
+      "organ_id": "BODY",
+      "rung_ids": [
+        "BODY-1",
+        "BODY-2",
+        "BODY-3"
+      ]
+    },
+    {
+      "claim_id": "LM-EAR-SEMANTIC",
+      "clocks": [
+        "C0",
+        "C1",
+        "C3",
+        "C5"
+      ],
+      "depends_on": [
+        "BODY",
+        "LEARNING"
+      ],
+      "feature_flag": "organ.ear",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "EAR",
+      "rung_ids": [
+        "EAR-1",
+        "EAR-2",
+        "EAR-3"
+      ]
+    },
+    {
+      "claim_id": "LM-HOMEOSTAT-MULTIPHASE",
+      "clocks": [
+        "C4"
+      ],
+      "depends_on": [
+        "BODY",
+        "BINDING",
+        "RETENTION",
+        "SEPARATION"
+      ],
+      "feature_flag": "organ.homeostat",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "HOMEOSTAT",
+      "rung_ids": [
+        "HOMEOSTAT-1",
+        "HOMEOSTAT-2",
+        "HOMEOSTAT-3"
+      ]
+    },
+    {
+      "claim_id": "LM-LANGUAGE-CONTINUAL",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "depends_on": [
+        "EAR",
+        "BINDING",
+        "SEPARATION",
+        "N2",
+        "MOUTH",
+        "TEMPORAL",
+        "HOMEOSTAT"
+      ],
+      "feature_flag": "organ.language",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "LANGUAGE",
+      "rung_ids": [
+        "LANGUAGE-1",
+        "LANGUAGE-2",
+        "LANGUAGE-3"
+      ]
+    },
+    {
+      "claim_id": "LM-EP-LOCAL-LEARNING",
+      "clocks": [
+        "C1"
+      ],
+      "depends_on": [
+        "BODY"
+      ],
+      "feature_flag": "organ.learning",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "LEARNING",
+      "rung_ids": [
+        "LEARNING-1",
+        "LEARNING-2",
+        "LEARNING-3"
+      ]
+    },
+    {
+      "claim_id": "LM-MOUTH-LEARNED",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C5"
+      ],
+      "depends_on": [
+        "BODY",
+        "LEARNING"
+      ],
+      "feature_flag": "organ.mouth",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "MOUTH",
+      "rung_ids": [
+        "MOUTH-1",
+        "MOUTH-2",
+        "MOUTH-3"
+      ]
+    },
+    {
+      "claim_id": "LM-N2-STEERING",
+      "clocks": [
+        "C1",
+        "C2"
+      ],
+      "depends_on": [
+        "BODY",
+        "BINDING",
+        "SEPARATION",
+        "WIRE",
+        "EAR",
+        "MOUTH"
+      ],
+      "feature_flag": "organ.n2",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "N2",
+      "rung_ids": [
+        "N2-1",
+        "N2-2",
+        "N2-3",
+        "N2-4"
+      ]
+    },
+    {
+      "claim_id": "LM-DEPLOY-PI",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "depends_on": [
+        "LANGUAGE"
+      ],
+      "feature_flag": "organ.pi",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "PI",
+      "rung_ids": [
+        "PI-1",
+        "PI-2",
+        "PI-3"
+      ]
+    },
+    {
+      "claim_id": "LM-RETENTION-CRITICAL",
+      "clocks": [
+        "C0",
+        "C2",
+        "C4"
+      ],
+      "depends_on": [
+        "BODY"
+      ],
+      "feature_flag": "organ.retention",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "RETENTION",
+      "rung_ids": [
+        "RETENTION-1",
+        "RETENTION-2",
+        "RETENTION-3"
+      ]
+    },
+    {
+      "claim_id": "LM-SEPARATION-SEMANTIC",
+      "clocks": [
+        "C0",
+        "C1"
+      ],
+      "depends_on": [
+        "BODY",
+        "EAR"
+      ],
+      "feature_flag": "organ.separation",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "SEPARATION",
+      "rung_ids": [
+        "SEPARATION-1",
+        "SEPARATION-2",
+        "SEPARATION-3"
+      ]
+    },
+    {
+      "claim_id": "LM-TEMPORAL-CREDIT",
+      "clocks": [
+        "C1",
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "depends_on": [
+        "LEARNING",
+        "RETENTION"
+      ],
+      "feature_flag": "organ.temporal",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "TEMPORAL",
+      "rung_ids": [
+        "TEMPORAL-1",
+        "TEMPORAL-2",
+        "TEMPORAL-3"
+      ]
+    },
+    {
+      "claim_id": "LM-THOUGHT-CONTINUOUS",
+      "clocks": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "depends_on": [
+        "BINDING",
+        "N2",
+        "RETENTION",
+        "MOUTH",
+        "TEMPORAL",
+        "ARCHIVE",
+        "HOMEOSTAT"
+      ],
+      "feature_flag": "organ.thought",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "THOUGHT",
+      "rung_ids": [
+        "THOUGHT-1",
+        "THOUGHT-2",
+        "THOUGHT-3"
+      ]
+    },
+    {
+      "claim_id": "LM-ROUTING-DIRECTIONAL",
+      "clocks": [
+        "C2"
+      ],
+      "depends_on": [
+        "BODY",
+        "SEPARATION"
+      ],
+      "feature_flag": "organ.wire",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "WIRE",
+      "rung_ids": [
+        "WIRE-1",
+        "WIRE-2",
+        "WIRE-3"
+      ]
+    },
+    {
+      "claim_id": "LM-WORLD-ACTION-LOOP",
+      "clocks": [
+        "C2",
+        "C5"
+      ],
+      "depends_on": [],
+      "feature_flag": "organ.world",
+      "implementation_status": "noop_scaffold",
+      "organ_id": "WORLD",
+      "rung_ids": [
+        "WORLD-1",
+        "WORLD-2"
+      ]
+    }
+  ],
+  "run_label": "body_causal_seam_v2",
+  "schema_version": 1,
+  "source_commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+  "source_registry_sha256": "7c8eebff6b6d43272292045b394e23c7b8d480736ecf957500864047254e0de3",
+  "source_registry_snapshot": "registry_snapshot.json"
+}

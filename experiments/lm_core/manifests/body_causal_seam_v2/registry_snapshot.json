@@ -1,0 +1,566 @@
+{
+  "architecture": {
+    "blob": "b58d752cabd814add187fc45d2c06a008cc4a099",
+    "bytes": 245384,
+    "commit": "a12131198c1b7eb5eedba6d600ae306375996ccd",
+    "id": "LM-ARCH-V3",
+    "path": "program/architecture/living_mind.json",
+    "sha256": "19762f8f4c655ec931e9823bf7ffdd89b89b981d46cc48dfea5c3599a6e418d9",
+    "version": "3.5.1-scout-profile-semantic-seal"
+  },
+  "authority": "development_registry_no_claim_or_rung_credit",
+  "kind": "organ_adapter_registry",
+  "mechanisms": [
+    {
+      "claim_id": "LM-WORLD-ACTION-LOOP",
+      "clocks": [
+        "C2",
+        "C5"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.world",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "No canonical causal world-action experiment has been imported."
+      ],
+      "organ_id": "WORLD",
+      "rung_ids": [
+        "WORLD-1",
+        "WORLD-2"
+      ]
+    },
+    {
+      "claim_id": "LM-BODY-RECIPROCAL",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [],
+      "development_status": "post_hoc_development_diagnostic_unpreregistered",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.body",
+      "formal_nodes": [],
+      "implementation_status": "u1_reciprocal_drift_seam",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "The finite-step seam is a development-lane demonstration only: it is builder-run, unreviewed, unintegrated, and earns no rung, packet, or gate credit.",
+        "SU(2) remains unimplemented; only the reciprocal U(1) drift is wired.",
+        "Float64 finite-step conformance is not a real-number theorem and proves no discrete descent lemma; Foundation's kuramoto_converges_to_PLMs is a continuous-flow statement that a finite-step run can only be checked against for consistency.",
+        "The seam observes the critical set only. Reaching {grad H = 0} is not reaching a stable phase-locked mode; no second-order condition is evaluated.",
+        "The step bound uses Foundation's explicitly non-sharp kuramotoGrad_lipschitz constant, so it is conservative by an unquantified margin and a step above it need not diverge.",
+        "Evidence scope is one n=8 random reciprocal instance family, one step size, three seeds; no parameter study, no convergence-rate result, no task.",
+        "Cross-machine bit reproducibility is not claimed: sin/cos are libm-dependent. The record binds platform, numpy version, and bit generator so drift is detectable, not prevented.",
+        "STATUS.md is generated from this file and is STALE after this transition; it is owned by another lane and was not regenerated here, so render_status.py --check now exits non-zero. Run render_status.py --write before trusting the board.",
+        "experiments/lm_core/README.md is outside this session's write lease and is now STALE: it still says every organ adapter is a no-op and that the U(1) adapter exposes no step, solver, or settling operation.",
+        "Only clock C0 is wired. BODY's C1/C2/C4 passes still write no-op heartbeats, and no input or output port of the architecture BODY record is implemented.",
+        "The seam runs in isolated-unit mode by construction; nothing about multi-organ behaviour is demonstrated and cross-organ read grants remain refused.",
+        "RETRACTED 2026-08-05 (fresh review FATAL): prereg-first VIOLATED -- prereg, runner and results all first appear in 14ce251; the cohort is post-hoc, not preregistered.",
+        "RETRACTED 2026-08-05: not causally traced -- zero state_read events, zero data_parents; fully resealed fabricated trajectories pass validation.",
+        "CORRECTED 2026-08-05: energy is NON-INCREASING then float64-stationary (518/508/631 exactly-flat steps of 1200), not strictly descending.",
+        "Record is not self-contained: coupling digest stored but not the coupling; raw records, runner identity and complete formal-source bindings absent."
+      ],
+      "organ_id": "BODY",
+      "rung_ids": [
+        "BODY-1",
+        "BODY-2",
+        "BODY-3"
+      ]
+    },
+    {
+      "claim_id": "LM-EP-LOCAL-LEARNING",
+      "clocks": [
+        "C1"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.learning",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Finite-temperature EP is conditional on exact Gibbs settling; runtime trace refinement remains open."
+      ],
+      "organ_id": "LEARNING",
+      "rung_ids": [
+        "LEARNING-1",
+        "LEARNING-2",
+        "LEARNING-3"
+      ]
+    },
+    {
+      "claim_id": "LM-EAR-SEMANTIC",
+      "clocks": [
+        "C0",
+        "C1",
+        "C3",
+        "C5"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "LEARNING"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.ear",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Historical semantic command surface is quarantined and may not be run or approximated."
+      ],
+      "organ_id": "EAR",
+      "rung_ids": [
+        "EAR-1",
+        "EAR-2",
+        "EAR-3"
+      ]
+    },
+    {
+      "claim_id": "LM-BINDING-JOINT",
+      "clocks": [
+        "C0",
+        "C1"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "EAR"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.binding",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "The clean joint-relaxation positive is toy-scoped and has not been ported into this rig."
+      ],
+      "organ_id": "BINDING",
+      "rung_ids": [
+        "BINDING-1",
+        "BINDING-2",
+        "BINDING-3"
+      ]
+    },
+    {
+      "claim_id": "LM-RETENTION-CRITICAL",
+      "clocks": [
+        "C0",
+        "C2",
+        "C4"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.retention",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Correlation-level retention is not task-readable working memory."
+      ],
+      "organ_id": "RETENTION",
+      "rung_ids": [
+        "RETENTION-1",
+        "RETENTION-2",
+        "RETENTION-3"
+      ]
+    },
+    {
+      "claim_id": "LM-SEPARATION-SEMANTIC",
+      "clocks": [
+        "C0",
+        "C1"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "EAR"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.separation",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "No claim-bound separation result has been imported."
+      ],
+      "organ_id": "SEPARATION",
+      "rung_ids": [
+        "SEPARATION-1",
+        "SEPARATION-2",
+        "SEPARATION-3"
+      ]
+    },
+    {
+      "claim_id": "LM-MOUTH-LEARNED",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C5"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "LEARNING"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.mouth",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Historical semantic command surface is quarantined; no learned autonomous actuator has been imported."
+      ],
+      "organ_id": "MOUTH",
+      "rung_ids": [
+        "MOUTH-1",
+        "MOUTH-2",
+        "MOUTH-3"
+      ]
+    },
+    {
+      "claim_id": "LM-ROUTING-DIRECTIONAL",
+      "clocks": [
+        "C2"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "SEPARATION"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.wire",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Content-address and curvature/addressing evidence remains unadjudicated; pure-gauge routes are nonfunctional."
+      ],
+      "organ_id": "WIRE",
+      "rung_ids": [
+        "WIRE-1",
+        "WIRE-2",
+        "WIRE-3"
+      ]
+    },
+    {
+      "claim_id": "LM-N2-STEERING",
+      "clocks": [
+        "C1",
+        "C2"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "BINDING",
+        "SEPARATION",
+        "WIRE",
+        "EAR",
+        "MOUTH"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.n2",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "N2 execution remains prohibited pending completeness and positive-enclosure prerequisites."
+      ],
+      "organ_id": "N2",
+      "rung_ids": [
+        "N2-1",
+        "N2-2",
+        "N2-3",
+        "N2-4"
+      ]
+    },
+    {
+      "claim_id": "LM-TEMPORAL-CREDIT",
+      "clocks": [
+        "C1",
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "LEARNING",
+        "RETENTION"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.temporal",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "No validated delayed local-credit mechanism is imported."
+      ],
+      "organ_id": "TEMPORAL",
+      "rung_ids": [
+        "TEMPORAL-1",
+        "TEMPORAL-2",
+        "TEMPORAL-3"
+      ]
+    },
+    {
+      "claim_id": "LM-ARCHIVE-REPLAY",
+      "clocks": [
+        "C1",
+        "C3"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "EAR",
+        "SEPARATION",
+        "LEARNING",
+        "TEMPORAL"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.archive",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "No autonomous replay/consolidation experiment is imported."
+      ],
+      "organ_id": "ARCHIVE",
+      "rung_ids": [
+        "ARCHIVE-1",
+        "ARCHIVE-2",
+        "ARCHIVE-3"
+      ]
+    },
+    {
+      "claim_id": "LM-HOMEOSTAT-MULTIPHASE",
+      "clocks": [
+        "C4"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "BINDING",
+        "RETENTION",
+        "SEPARATION"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.homeostat",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "The endogenous value/modulator mechanism remains open."
+      ],
+      "organ_id": "HOMEOSTAT",
+      "rung_ids": [
+        "HOMEOSTAT-1",
+        "HOMEOSTAT-2",
+        "HOMEOSTAT-3"
+      ]
+    },
+    {
+      "claim_id": "LM-THOUGHT-CONTINUOUS",
+      "clocks": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BINDING",
+        "N2",
+        "RETENTION",
+        "MOUTH",
+        "TEMPORAL",
+        "ARCHIVE",
+        "HOMEOSTAT"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.thought",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Continuous non-settling thought and endogenous destination generation remain open."
+      ],
+      "organ_id": "THOUGHT",
+      "rung_ids": [
+        "THOUGHT-1",
+        "THOUGHT-2",
+        "THOUGHT-3"
+      ]
+    },
+    {
+      "claim_id": "LM-AGENCY-VIABILITY",
+      "clocks": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "WORLD",
+        "THOUGHT",
+        "ARCHIVE",
+        "MOUTH",
+        "HOMEOSTAT"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.agency",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "No architecture-valid self-generated action/viability loop is imported."
+      ],
+      "organ_id": "AGENCY",
+      "rung_ids": [
+        "AGENCY-1",
+        "AGENCY-2",
+        "AGENCY-3"
+      ]
+    },
+    {
+      "claim_id": "LM-LANGUAGE-CONTINUAL",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "EAR",
+        "BINDING",
+        "SEPARATION",
+        "N2",
+        "MOUTH",
+        "TEMPORAL",
+        "HOMEOSTAT"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.language",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "A removable learned language interface has not been validated."
+      ],
+      "organ_id": "LANGUAGE",
+      "rung_ids": [
+        "LANGUAGE-1",
+        "LANGUAGE-2",
+        "LANGUAGE-3"
+      ]
+    },
+    {
+      "claim_id": "LM-DEPLOY-PI",
+      "clocks": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "LANGUAGE"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.pi",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Task-normalized resource scaling remains open."
+      ],
+      "organ_id": "PI",
+      "rung_ids": [
+        "PI-1",
+        "PI-2",
+        "PI-3"
+      ]
+    },
+    {
+      "claim_id": "LM-DEPLOY-ANALOG",
+      "clocks": [
+        "C0",
+        "C1"
+      ],
+      "counts_toward_gate": false,
+      "depends_on": [
+        "BODY",
+        "EAR",
+        "MOUTH"
+      ],
+      "development_status": "not_imported",
+      "empirical_artifacts": [],
+      "feature_flag": "organ.analog",
+      "formal_nodes": [],
+      "implementation_status": "noop_scaffold",
+      "independent_validation": "not_reviewed",
+      "integration_status": "not_integrated",
+      "known_defects": [
+        "Scale, substrate transfer, and thermodynamic accounting remain open."
+      ],
+      "organ_id": "ANALOG",
+      "rung_ids": [
+        "ANALOG-1",
+        "ANALOG-2",
+        "ANALOG-3"
+      ]
+    }
+  ],
+  "packet": "LM-CORE-RIG",
+  "schema_version": 1
+}
