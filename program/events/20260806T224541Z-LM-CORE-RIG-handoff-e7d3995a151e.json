@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T22:45:41.654525Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "a79d8879cce5f9714ad6c377ac712746bf26b832",
+  "content_sha256": "e7d3995a151e1f7b5a76628ad1d6c01df95cd62f8e09c6194be6f275e7dfa191",
+  "id": "20260806T224541Z-LM-CORE-RIG-handoff-e7d3995a151e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "ONE focused review of RETENTION_PREREG_V1.md. Attack lines in section 7: is MAINTENANCE-OFF genuinely load-bearing or can a static carrier pass it; is the carrier-only boundary airtight against a reader reconstructing the target from BODY state correlated with the carrier; is F-d (non-dynamical carrier trajectory) tight enough that replay must reject it; is the T1 bar high enough to refuse a near-degenerate carrier. On PASS: author the v1.1 amendment pinning carrier width/decode/maintenance dynamics (new commit, still pre-runner), then a diff check, then causal build + frozen run once + independent results review. On FATAL: RETENTION prereg v2 by new commit, never in place. Ledger v2.x stays paused."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260806T224305Z-claude-fable-2600c88c",
+    "status": "complete",
+    "summary": "RETENTION prereg v1 committed alone (99 lines, no runner/adapter/result); ancestry proves prereg precedes any number. Tests persistence-through-evolution: write -> seal truth -> D=200 witnessed BODY steps -> carrier-only read. Fresh disjoint seeds 1618033/2718281/1414213. Three controls with frozen required directions; MAINTENANCE-OFF is the load-bearing one (a static carrier passing it makes retention trivial). Built to the substrate-seam standard: T4 five resealed forgeries must each fail two-stage replay, T5 independent walker not importing seam helpers, A1 trajectory_sha256 determinism, A6 carried over. Carrier width/decode/maintenance-rule deliberately NOT fixed here -- a v1.1 amendment (new commit) pins them before any number, preserving ancestry. counts_toward_gate stays false; ceiling is development_demonstration.",
+    "validation": []
+  },
+  "schema_version": 1
+}
