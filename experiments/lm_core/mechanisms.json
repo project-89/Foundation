@@ -68,7 +68,8 @@
         "STATUS.md is generated from this file and is STALE after this transition; it is owned by another lane and was not regenerated here, so render_status.py --check exits non-zero. Run render_status.py --write before trusting the board.",
         "experiments/lm_core/README.md is outside this session's write lease and is STALE: it still says every organ adapter is a no-op and that the U(1) adapter exposes no step, solver, or settling operation.",
         "Only clock C0 is wired. BODY's C1/C2/C4 passes are not exercised by the causal seam at all, and no input or output port of the architecture BODY record is implemented.",
-        "The seam runs in isolated-unit, single-episode mode by construction; nothing about multi-organ behaviour is demonstrated and cross-organ read grants remain refused."
+        "The seam runs in isolated-unit, single-episode mode by construction; nothing about multi-organ behaviour is demonstrated and cross-organ read grants remain refused.",
+        "INDEPENDENT RESULTS REVIEW 2026-08-06 = PASS-WITH-NARROWING (dev-tier); narrowings: 271828 construction-exposed so 2 blind + 1 exposed, not ran-once-blind; F-f caught by parent-traversal not physics; A6 (no wall-clock attestation) stands; execution-time registry digest invalidated by later status edits -> historical records validate against their bound manifest, not today registry."
       ],
       "organ_id": "BODY",
       "rung_ids": [
