@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T21:07:18.195185Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "0930d6b04e06abf14e6f8a9a9f3f64b54f403af6",
+  "content_sha256": "2ef411202a7e728e28bbea6cc1d62663bb5528b4e0115171c5dd2e792bfd6993",
+  "id": "20260806T210718Z-LM-CORE-RIG-handoff-2ef411202a7e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Builder implements the causal seam to v2 (00ff9fa) + v2.1 amendment (00d2870) + A4 clarification; frozen cohort 271828/3141593/6180340 run ONCE; independent results review after."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260806T210644Z-claude-fable-93648523",
+    "status": "complete",
+    "summary": "A4 clarification committed alone (writes parent state_read receipts via read_event_id, roles previous_state and coupling; walker follows receipts to k-1 and the immutable coupling init). Diff check 7/8 -> 8/8. DEV-CLEAR. Runner construction authorized.",
+    "validation": []
+  },
+  "schema_version": 1
+}
