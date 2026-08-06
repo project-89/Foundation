@@ -1,0 +1,22 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T22:37:07.961482Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "5a61980fb079141adcd0390f1834933fb47995a2",
+  "content_sha256": "f62015848651f2636cf21cdb38a28a884e6afe6dd63f3606624a47427b7366e0",
+  "id": "20260806T223707Z-LM-CORE-RIG-artifact-f62015848651",
+  "kind": "artifact",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "bytes": 7520,
+    "claim": "",
+    "command": "manifests built via rig.build_execution_manifest from git show e7c17b7~1:mechanisms.json; self-verified by rig.validate_execution_manifest",
+    "kind": "chassis-repair",
+    "path": "experiments/lm_core/dev/CHASSIS_MANIFEST_SEPARATION.md",
+    "repo": "foundation",
+    "role": "builder",
+    "session": "20260806T221049Z-claude-fable-737b22e3",
+    "sha256": "9f05257dec78bb93d2c3d54136aa97d2c3270872daf87ae70cac5d5c3d6f0fbc"
+  },
+  "schema_version": 1
+}

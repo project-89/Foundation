@@ -1,0 +1,28 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T22:37:22.455560Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "5a61980fb079141adcd0390f1834933fb47995a2",
+  "content_sha256": "8af06af851c141550aa4690ef0e00426cc870d3637ada5c7258a66330511caae",
+  "id": "20260806T223722Z-LM-CORE-RIG-handoff-8af06af851c1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260806T223707Z-LM-CORE-RIG-artifact-f62015848651.json"
+    ],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "build RETENTION (prereg-only first)"
+    ],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260806T221049Z-claude-fable-737b22e3",
+    "status": "complete",
+    "summary": "CHASSIS: split immutable execution manifest (organ_id/claim_id/depends_on/clocks/rung_ids/feature_flag/implementation_status + rig/adapter source digests) from mutable status/review state (development_status/independent_validation/integration_status/counts_toward_gate/formal_nodes/empirical_artifacts/known_defects). current_implementation_identity now emits execution_manifest_sha256 over the status-stripped projection, so a status edit no longer moves run identity. Committed manifests/body_causal_seam_v2/{registry_snapshot.json (sha256==7c8eebff, the digest sealed records carry), manifest.json}; validate_record_identity_against_manifests binds all 10 sealed BODY records to their manifest without editing them. 97 tests pass; check --strict PASS. Commit 5a61980.",
+    "validation": [
+      "python3 -m pytest experiments/lm_core/tests -q => 97 passed; ./foundationctl check --strict => PASS (30 claims/424 events/18 organs/255 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}
