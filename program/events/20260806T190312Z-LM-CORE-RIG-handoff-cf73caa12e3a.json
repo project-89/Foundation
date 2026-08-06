@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T19:03:12.995320Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "79b9a97c5ff92a32aba7404b4ba99bcc49499d39",
+  "content_sha256": "cf73caa12e3a4eea7b85b6833945e819f141f7aef8b13960c1809477607d2aa3",
+  "id": "20260806T190312Z-LM-CORE-RIG-handoff-cf73caa12e3a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "ONE focused review of SUBSTRATE_SEAM_PREREG_V2.md at 00ff9fa before any runner is built. Reviewer attack lines invited in §7: completeness of the forgery set (is there a resealing replay cannot catch?), exactness of T1, the process-nonce mechanism, and whether recompute-and-compare is specified tightly enough to refuse the fully-fabricated-trajectory forgery F-e. After a PASS: builder implements the causal seam to §3, runs the frozen cohort once, and hands results to an independent results review. On any FATAL: prereg v2.1 by new commit, never in place."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260806T185940Z-claude-fable-fe89295e",
+    "status": "complete",
+    "summary": "Step 3 executed per GT correction: prereg-only commit 00ff9fa from corrected HEAD 31bcfe9 — exactly one file, 92 lines, no runner, no adapter, no result; git ancestry proves the prereg strictly precedes every number it governs. Old scoring seeds 1729/20260805/104729 BURNED (regression fixtures only); fresh cohort 271828/3141593/6180340 FROZEN pre-runner. Causal-stepping contract frozen: read-before-write with data_parents per step, exact inputs embedded (coupling matrix itself, not digest), raw records content-bound with runner identity, process nonce closing the two-processes-one-session gap, fail-closed discipline unweakened. Acceptance frozen: T1 exact float64 descent (no tolerance), T2 final gradient <= 1e-8, T3 fresh-process determinism, T4 SIX resealed forgery classes each of which MUST be rejected by recompute-and-compare replay (altered energy, deleted step, swapped seed, swapped coupling, fully fabricated plausible trajectory, rewired data_parents), T5 trace completeness by an independent walker, plus two must-fail dynamics controls. v2.x evidence ledger PAUSED per GT and explicitly a non-prerequisite. check --strict PASS.",
+    "validation": []
+  },
+  "schema_version": 1
+}
