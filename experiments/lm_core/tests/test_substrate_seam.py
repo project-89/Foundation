@@ -429,18 +429,27 @@ class RegistryTransitionTests(unittest.TestCase):
             record for record in registry["mechanisms"] if record["organ_id"] == "BODY"
         )
         self.assertEqual(body["implementation_status"], "u1_reciprocal_drift_seam")
-        # RETRACTED 2026-08-05: the 2026-08-05 review returned FATAL for the demonstration
-        # claim (prereg not committed first; stepping transcribed, not causally traced; fully
-        # resealed forged trajectories validate). This assertion now GUARDS AGAINST
-        # RE-PROMOTION: BODY holds a post-hoc diagnostic and may not silently become a
-        # demonstration without a preregistered, causally traced replacement experiment.
-        self.assertEqual(
+        # 2026-08-05: the review returned FATAL for the demonstration claim (prereg not
+        # committed first; stepping transcribed, not causally traced; fully resealed forged
+        # trajectories validate), and this assertion guarded the diagnostic tier against
+        # silent re-promotion.
+        #
+        # 2026-08-06: the replacement experiment the guard demanded was built and run. Its
+        # preregistration chain -- SUBSTRATE_SEAM_PREREG_V2.md @ 00ff9fa, the v2.1 amendment
+        # @ 00d2870 and the A4 clarification @ 0930d6b -- strictly precedes every number in
+        # Git ancestry, the stepping is causally traced (1200 predecessor reads + 1200
+        # coupling reads + 1200 parented writes per run, verified by an independent walker),
+        # and all six fully resealed forgeries are rejected by two-stage replay. The guard
+        # therefore now tracks the LAWFUL transition: it asserts the demonstration tier and,
+        # below, that the tier above it is still refused. Moving this line again requires the
+        # same thing it required last time -- a preregistered, causally traced experiment.
+        self.assertEqual(body["development_status"], "development_demonstration")
+        self.assertNotEqual(
             body["development_status"], "post_hoc_development_diagnostic_unpreregistered"
         )
-        self.assertNotEqual(body["development_status"], "development_demonstration")
         self.assertTrue(
             body["known_defects"],
-            "a post-hoc diagnostic must disclose why it is not a demonstration",
+            "a development demonstration must still disclose what it does not show",
         )
         self.assertEqual(body["independent_validation"], "not_reviewed")
         self.assertEqual(body["integration_status"], "not_integrated")
