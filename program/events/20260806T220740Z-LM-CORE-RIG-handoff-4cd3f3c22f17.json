@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-06T22:07:40.641698Z",
+  "branch": "fable/lm-core-substrate-seam-2026-08-05",
+  "commit": "4e6172be7e2b17ea8f149d34c159b620787f5232",
+  "content_sha256": "4cd3f3c22f17f261cced6180d9b47114c5d075ba8b826fc489d6c3ecc7b7ec2b",
+  "id": "20260806T220740Z-LM-CORE-RIG-handoff-4cd3f3c22f17",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Two steps, in order. (1) CHASSIS REPAIR: separate immutable EXECUTION MANIFESTS from mutable mechanism status/review state, so a historical execution record validates against the registry digest it was BOUND TO at run time, not today's mechanisms.json -- closing narrowing 4 and the builder's disclosed 'any post-run transition invalidates organ_adapter_registry_sha256' defect. (2) Build RETENTION as the next isolated adapter: write -> seal truth -> delayed BODY evolution -> carrier-only read, with three controls: no-write, carrier-corruption, and maintenance-off. Prereg-only commit first (ancestry proving it precedes any number), then causal build to the substrate-seam standard (read-parented, resealed-forgery-must-fail, independent walker), then independent results review. Ledger v2.x stays paused."
+    ],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260806T220324Z-claude-fable-d677fa51",
+    "status": "complete",
+    "summary": "Independent results review recorded: PASS-WITH-NARROWING, BODY earns development_demonstration at dev-tier. Four narrowings bound to the record. Do not rerun BODY.",
+    "validation": []
+  },
+  "schema_version": 1
+}
