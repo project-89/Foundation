@@ -16,6 +16,7 @@ import json
 import math
 import platform
 import re
+import secrets
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -24,7 +25,7 @@ from typing import Any, Iterable, Mapping
 
 import numpy as np
 
-from adapters import u1_substrate_seam
+from adapters import u1_causal_seam, u1_substrate_seam
 from adapters.u1_body import U1FormulaError
 
 
@@ -35,11 +36,19 @@ EVIDENCE_LEDGER_PATH = Path(__file__).with_name("evidence_ledger.json")
 ADAPTERS_DIR = Path(__file__).resolve().parent / "adapters"
 U1_BODY_PATH = ADAPTERS_DIR / "u1_body.py"
 U1_SUBSTRATE_SEAM_PATH = ADAPTERS_DIR / "u1_substrate_seam.py"
-ADAPTER_GENERATION = "u1_substrate_seam_v1"
+U1_CAUSAL_SEAM_PATH = ADAPTERS_DIR / "u1_causal_seam.py"
+U1_CAUSAL_REPLAY_PATH = ADAPTERS_DIR / "u1_causal_replay.py"
+ADAPTER_GENERATION = "u1_causal_seam_v2"
 
 SCAFFOLD_CONTROL = "unimplemented"
 SUBSTRATE_BACKEND = "u1_reciprocal_drift"
-BODY_BACKENDS = {SCAFFOLD_CONTROL, SUBSTRATE_BACKEND}
+# The preregistered (SUBSTRATE_SEAM_PREREG_V2 + v2.1 + A4) online causal seam.
+# It is a SEPARATE backend from the retracted transcribed seam above, which is
+# kept intact as the reviewed negative boundary and as the walker's negative
+# fixture: a transcribed run must FAIL the independent trace walker.
+CAUSAL_BACKEND = "u1_reciprocal_drift_causal"
+SEAM_BACKENDS = {SUBSTRATE_BACKEND, CAUSAL_BACKEND}
+BODY_BACKENDS = {SCAFFOLD_CONTROL, *SEAM_BACKENDS}
 CONNECTION_MODES = {SCAFFOLD_CONTROL}
 RETENTION_CARRIERS = {SCAFFOLD_CONTROL}
 HEX40 = re.compile(r"[0-9a-f]{40}")
@@ -52,6 +61,11 @@ SUBSTRATE_ORGAN = "BODY"
 SUBSTRATE_CLOCK = "C0"
 SUBSTRATE_PLAN_KEY = "substrate/plan"
 SUBSTRATE_STEP_KEY = "substrate/step"
+# The immutable coupling-initialization cell of the causal seam.  Unlike
+# `substrate/plan` it carries the coupling MATRIX and the initial phase vector
+# themselves, so the trajectory is recomputable from the record alone (prereg
+# v2 section 3.2), and it is what every step's `coupling` read receipt sources.
+SUBSTRATE_COUPLING_KEY = "substrate/coupling"
 SUBSTRATE_DISABLED = {
     "substrate_nodes": 0,
     "substrate_step_size": 0.0,
@@ -239,7 +253,7 @@ class RigConfig:
         """Fail closed on every substrate-seam configuration mistake."""
 
         declared = {name: getattr(self, name) for name in SUBSTRATE_DISABLED}
-        if self.body_backend != SUBSTRATE_BACKEND:
+        if self.body_backend not in SEAM_BACKENDS:
             for name, sentinel in SUBSTRATE_DISABLED.items():
                 if type(declared[name]) is not type(sentinel) or declared[name] != sentinel:
                     raise RigError(
@@ -248,9 +262,13 @@ class RigConfig:
             return
         if enabled != (SUBSTRATE_ORGAN,):
             raise RigError(
-                f"ISOLATED_UNIT_REQUIRED: body_backend={SUBSTRATE_BACKEND} runs with "
+                f"ISOLATED_UNIT_REQUIRED: body_backend={self.body_backend} runs with "
                 f"{SUBSTRATE_ORGAN} as the only enabled organ"
             )
+        if self.body_backend == CAUSAL_BACKEND and self.steps != 1:
+            # The frozen A4 trace grammar is stated per run; a second episode
+            # would append a second grammar to the same event log.
+            raise RigError("SINGLE_EPISODE_REQUIRED: the causal seam runs exactly one episode")
         _strict_int(self.substrate_nodes, label="substrate_nodes", minimum=2)
         if _strict_float(self.substrate_step_size, label="substrate_step_size") <= 0.0:
             raise RigError("substrate_step_size must be strictly positive")
@@ -439,7 +457,7 @@ def state_key_clock(key: str) -> str:
     match = STATE_KEY.fullmatch(key)
     if match is not None:
         return match.group(1)
-    if key in (SUBSTRATE_PLAN_KEY, SUBSTRATE_STEP_KEY):
+    if key in (SUBSTRATE_PLAN_KEY, SUBSTRATE_STEP_KEY, SUBSTRATE_COUPLING_KEY):
         return SUBSTRATE_CLOCK
     raise RigError(f"unregistered scaffold state key: {key}")
 
@@ -491,6 +509,63 @@ def _validate_substrate_plan(value: Any, clock: str) -> dict[str, Any]:
     return clean
 
 
+def _validate_substrate_coupling(value: Any, clock: str) -> dict[str, Any]:
+    """The immutable causal-seam instance cell: exact inputs, not digests alone."""
+
+    clean = jsonable(value)
+    expected = {
+        "episode", "clock", "node_count", "step_size", "step_count", "direction",
+        "allow_unstable_step", "gradient_lipschitz_bound", "max_stable_step",
+        "runtime_coupling", "runtime_coupling_sha256",
+        "initial_phase", "initial_phase_sha256",
+    }
+    if not isinstance(clean, dict) or set(clean) != expected:
+        raise RigError("substrate coupling value has an invalid schema")
+    if clean["clock"] != clock or clock != SUBSTRATE_CLOCK:
+        raise RigError("substrate coupling clock mismatch")
+    _strict_int(clean["episode"], label="substrate coupling episode", minimum=0)
+    nodes = _strict_int(clean["node_count"], label="substrate coupling node_count", minimum=2)
+    _strict_int(clean["step_count"], label="substrate coupling step_count", minimum=1)
+    for name in ("step_size", "gradient_lipschitz_bound", "max_stable_step"):
+        if _strict_float(clean[name], label=f"substrate coupling {name}") <= 0.0:
+            raise RigError(f"substrate coupling {name} must be strictly positive")
+    if clean["direction"] not in u1_substrate_seam.DIRECTIONS:
+        raise RigError("substrate coupling direction is unregistered")
+    if clean["allow_unstable_step"] is not True and clean["allow_unstable_step"] is not False:
+        raise RigError("substrate coupling allow_unstable_step must be a boolean")
+    if clean["step_size"] > clean["max_stable_step"] and clean["allow_unstable_step"] is not True:
+        raise RigError("substrate coupling step exceeds its own recorded stability bound")
+    matrix = clean["runtime_coupling"]
+    if not isinstance(matrix, list) or len(matrix) != nodes:
+        raise RigError("substrate coupling matrix must be a square row list")
+    for row in matrix:
+        if not isinstance(row, list) or len(row) != nodes:
+            raise RigError("substrate coupling matrix must be a square row list")
+        for item in row:
+            if _strict_float(item, label="substrate coupling entry") < 0.0:
+                raise RigError("substrate coupling entries must be non-negative")
+    for i in range(nodes):
+        if matrix[i][i] != 0.0:
+            raise RigError("substrate coupling diagonal must be exactly zero")
+        for j in range(nodes):
+            if matrix[i][j] != matrix[j][i]:
+                raise RigError("substrate coupling must be exactly reciprocal")
+    phase = clean["initial_phase"]
+    if not isinstance(phase, list) or len(phase) != nodes:
+        raise RigError("substrate coupling initial phase must match the node count")
+    for item in phase:
+        _strict_float(item, label="substrate coupling initial phase entry")
+    for name in ("runtime_coupling_sha256", "initial_phase_sha256"):
+        digest = clean[name]
+        if not isinstance(digest, str) or HEX64.fullmatch(digest) is None:
+            raise RigError(f"substrate coupling {name} must be a SHA-256 digest")
+    if clean["runtime_coupling_sha256"] != u1_causal_seam.float_matrix_sha256(matrix):
+        raise RigError("substrate coupling matrix digest mismatch")
+    if clean["initial_phase_sha256"] != u1_causal_seam.float_vector_sha256(phase):
+        raise RigError("substrate coupling initial phase digest mismatch")
+    return clean
+
+
 def _validate_substrate_step(value: Any, clock: str) -> dict[str, Any]:
     clean = jsonable(value)
     expected = {"episode", "clock", "step_index", "energy", "gradient_norm", "phase"}
@@ -513,10 +588,15 @@ def _validate_substrate_step(value: Any, clock: str) -> dict[str, Any]:
 def _validate_state_value(key: str, value: Any, clock: str, owner: str) -> dict[str, Any]:
     if clock != state_key_clock(key):
         raise RigError(f"state key {key} is not registered on {clock}")
-    if key in (SUBSTRATE_PLAN_KEY, SUBSTRATE_STEP_KEY) and owner != SUBSTRATE_ORGAN:
+    if (
+        key in (SUBSTRATE_PLAN_KEY, SUBSTRATE_STEP_KEY, SUBSTRATE_COUPLING_KEY)
+        and owner != SUBSTRATE_ORGAN
+    ):
         raise RigError(f"only {SUBSTRATE_ORGAN} may own {key}")
     if key == SUBSTRATE_PLAN_KEY:
         return _validate_substrate_plan(value, clock)
+    if key == SUBSTRATE_COUPLING_KEY:
+        return _validate_substrate_coupling(value, clock)
     if key == SUBSTRATE_STEP_KEY:
         return _validate_substrate_step(value, clock)
     return _validate_heartbeat(key, value, clock)
@@ -574,9 +654,19 @@ class OwnedState:
         allowed_clocks: set[str],
         organ_clocks: dict[str, set[str]],
         read_grants: Iterable[ReadGrant] = (),
+        process_nonce: str | None = None,
     ):
         organ_ids = tuple(organs)
         self.__run_id = run_id
+        if process_nonce is not None and (
+            not isinstance(process_nonce, str) or HEX64.fullmatch(process_nonce) is None
+        ):
+            raise RigError("process nonce must be a 64-character lowercase hex string")
+        # A2: the nonce IDENTIFIES the owning process in every event.  It
+        # enforces nothing on its own -- exclusivity is the ownership claim.
+        self.__nonce_field: dict[str, str] = (
+            {} if process_nonce is None else {"process_nonce": process_nonce}
+        )
         self.__allowed_clocks = set(allowed_clocks)
         self.__organ_clocks = {key: set(value) for key, value in organ_clocks.items()}
         self.__grants = frozenset(read_grants)
@@ -645,6 +735,7 @@ class OwnedState:
         index = len(self.__snapshot.events)
         sequence_parent = self.__snapshot.events[-1]["event_id"] if self.__snapshot.events else None
         core = {
+            **self.__nonce_field,
             "schema_version": 1,
             "run_id": self.__run_id,
             "index": index,
@@ -690,6 +781,7 @@ class OwnedState:
         index = len(self.__snapshot.events)
         sequence_parent = self.__snapshot.events[-1]["event_id"] if self.__snapshot.events else None
         core = {
+            **self.__nonce_field,
             "schema_version": 1,
             "run_id": self.__run_id,
             "index": index,
@@ -873,6 +965,8 @@ def current_implementation_identity() -> dict[str, str]:
         "mechanism_evidence_ledger_sha256": sha256_bytes(EVIDENCE_LEDGER_PATH.read_bytes()),
         "u1_body_adapter_sha256": sha256_bytes(U1_BODY_PATH.read_bytes()),
         "u1_substrate_seam_sha256": sha256_bytes(U1_SUBSTRATE_SEAM_PATH.read_bytes()),
+        "u1_causal_seam_sha256": sha256_bytes(U1_CAUSAL_SEAM_PATH.read_bytes()),
+        "u1_causal_replay_sha256": sha256_bytes(U1_CAUSAL_REPLAY_PATH.read_bytes()),
         "adapter_generation": ADAPTER_GENERATION,
     }
 
@@ -958,6 +1052,7 @@ def replay_state_from_events(
     read_grants: frozenset[ReadGrant],
     run_id: str,
     events: list[dict[str, Any]],
+    process_nonce: str | None = None,
 ) -> dict[str, Any]:
     organ_ids = tuple(organs)
     cells: dict[str, dict[str, dict[str, Any]]] = {organ: {} for organ in organ_ids}
@@ -968,9 +1063,13 @@ def replay_state_from_events(
         "state_key", "sequence_parent", "state_parent", "data_parents",
         "payload", "event_id",
     }
+    if process_nonce is not None:
+        expected_event_keys = expected_event_keys | {"process_nonce"}
     for index, event in enumerate(events):
         if not isinstance(event, dict) or set(event) != expected_event_keys:
             raise RigError("event has unexpected fields")
+        if process_nonce is not None and event.get("process_nonce") != process_nonce:
+            raise RigError("event process nonce mismatch")
         if event.get("schema_version") != 1:
             raise RigError("event schema version mismatch")
         if event.get("index") != index or event.get("run_id") != run_id:
@@ -1067,10 +1166,15 @@ def validate_record(record: dict[str, Any]) -> None:
     expected_keys = {
         "schema_version", "kind", "authority", "run_id", "architecture",
         "implementation", "config", "runtime", "state", "read_grants",
-        "events", "trace_sha256", "record_sha256",
+        "events", "process_nonce", "trace_sha256", "record_sha256",
     }
     if set(clean) != expected_keys:
         raise RigError("record has unexpected top-level fields")
+    process_nonce = clean.get("process_nonce")
+    if process_nonce is not None and (
+        not isinstance(process_nonce, str) or HEX64.fullmatch(process_nonce) is None
+    ):
+        raise RigError("record process nonce must be null or a lowercase hex digest")
     if clean.get("schema_version") != 1:
         raise RigError("record schema version mismatch")
     if clean.get("kind") != "lm_core_development_trace":
@@ -1093,6 +1197,8 @@ def validate_record(record: dict[str, Any]) -> None:
     if clean["implementation"] != expected_implementation:
         raise RigError("record implementation identity mismatch")
     config = _parse_record_config(clean["config"], organ_records)
+    if config.body_backend == CAUSAL_BACKEND and process_nonce is None:
+        raise RigError("the causal seam requires a process nonce in every event")
     expected_run_id = sha256_bytes(
         canonical_bytes(
             {
@@ -1141,13 +1247,15 @@ def validate_record(record: dict[str, Any]) -> None:
         read_grants=grants,
         run_id=clean["run_id"],
         events=clean["events"],
+        process_nonce=process_nonce,
     )
     if replayed != clean["state"]:
         raise RigError("record state does not equal event replay")
 
 
 class LivingMindRig:
-    def __init__(self, config: RigConfig):
+    def __init__(self, config: RigConfig, *, process_nonce: str | None = None):
+        self.process_nonce = process_nonce
         self.architecture, architecture_identity = load_architecture()
         self.organs = {organ["id"]: organ for organ in self.architecture["organs"]}
         self.clocks = {
@@ -1155,6 +1263,11 @@ class LivingMindRig:
             for clock in sorted(self.architecture["clocks"], key=lambda item: item["order"])
         }
         self.config = config.normalized(self.organs)
+        if self.config.body_backend == CAUSAL_BACKEND and self.process_nonce is None:
+            raise RigError(
+                "the causal seam requires an explicit process nonce; the run owner "
+                "must be identifiable in every event"
+            )
         self.registry = load_json(REGISTRY_PATH)
         self.evidence_ledger = load_json(EVIDENCE_LEDGER_PATH)
         validate_mechanism_registry(self.architecture, architecture_identity, self.registry)
@@ -1180,36 +1293,33 @@ class LivingMindRig:
             allowed_clocks=set(self.clocks),
             organ_clocks=organ_clocks,
             read_grants=(),
+            process_nonce=self.process_nonce,
         )
         self.rng = KeyedRNGFactory(self.config.root_seed)
 
     def _substrate_instance(self, episode: int) -> tuple[dict[str, Any], dict[str, Any], Any, Any]:
-        """Deterministic keyed instance: reciprocal coupling and initial phase."""
+        """Deterministic keyed instance: reciprocal coupling and initial phase.
 
-        nodes = self.config.substrate_nodes
-        coupling_descriptor, coupling_stream = self.rng.stream(
-            SUBSTRATE_ORGAN,
-            self.config.arm,
-            episode,
-            self.config.replicate,
+        The derivation itself lives in ``u1_causal_seam.derive_instance`` so the
+        rig and the two-stage replay cannot drift apart: A3 requires replay to
+        regenerate this instance from the seed alone via the frozen derivation.
+        """
+
+        instance = u1_causal_seam.derive_instance(
+            rng_factory=self.rng,
+            organ=SUBSTRATE_ORGAN,
+            arm=self.config.arm,
+            episode=episode,
+            replicate=self.config.replicate,
             component=SUBSTRATE_CLOCK,
-            operation="substrate_runtime_coupling",
-            sample=0,
+            nodes=self.config.substrate_nodes,
         )
-        raw = coupling_stream.random((nodes, nodes))
-        coupling = (raw + raw.T) / 2.0
-        np.fill_diagonal(coupling, 0.0)
-        phase_descriptor, phase_stream = self.rng.stream(
-            SUBSTRATE_ORGAN,
-            self.config.arm,
-            episode,
-            self.config.replicate,
-            component=SUBSTRATE_CLOCK,
-            operation="substrate_initial_phase",
-            sample=0,
+        return (
+            instance["coupling_descriptor"],
+            instance["phase_descriptor"],
+            instance["runtime_coupling"],
+            instance["initial_phase"],
         )
-        phase = phase_stream.uniform(-math.pi, math.pi, size=nodes)
-        return coupling_descriptor, phase_descriptor, coupling, phase
 
     def _run_substrate_seam(self, port: OrganPort, episode: int) -> None:
         coupling_descriptor, phase_descriptor, coupling, phase = self._substrate_instance(episode)
@@ -1257,8 +1367,42 @@ class LivingMindRig:
                 stream_id=phase_descriptor["stream_id"],
             )
 
+    def _run_causal_seam(self, port: OrganPort, episode: int) -> None:
+        """Online causal stepping: read predecessor + coupling, then write.
+
+        The frozen A4 grammar is produced here and nowhere else: one
+        coupling-initialization write, one initial-state write, then per step
+        one predecessor-state read, one coupling read, and one successor write
+        whose data parents are exactly those two read receipts.
+        """
+
+        coupling_descriptor, phase_descriptor, coupling, phase = self._substrate_instance(episode)
+        try:
+            u1_causal_seam.step_causal_trajectory(
+                port=port,
+                coupling_key=SUBSTRATE_COUPLING_KEY,
+                step_key=SUBSTRATE_STEP_KEY,
+                clock=SUBSTRATE_CLOCK,
+                episode=episode,
+                runtime_coupling=coupling,
+                initial_phase=phase,
+                step_size=self.config.substrate_step_size,
+                step_count=self.config.substrate_step_count,
+                direction=self.config.substrate_direction,
+                allow_unstable_step=self.config.substrate_allow_unstable_step,
+                coupling_stream_id=coupling_descriptor["stream_id"],
+                phase_stream_id=phase_descriptor["stream_id"],
+            )
+        except U1FormulaError as error:
+            raise RigError(f"SUBSTRATE_SEAM_REFUSED: {error}") from error
+
     def run(self) -> dict[str, Any]:
         ports = {organ: self.__state.port(organ) for organ in self.organs}
+        if self.config.body_backend == CAUSAL_BACKEND:
+            # A4 freezes the whole event log of a scoring run: nothing but the
+            # causal grammar may appear in it, so no heartbeat is emitted.
+            self._run_causal_seam(ports[SUBSTRATE_ORGAN], 0)
+            return self._sealed_record()
         for episode in range(self.config.steps):
             for clock_id in self.clocks:
                 for organ_id in self.organs:
@@ -1292,6 +1436,9 @@ class LivingMindRig:
                         and self.config.body_backend == SUBSTRATE_BACKEND
                     ):
                         self._run_substrate_seam(ports[organ_id], episode)
+        return self._sealed_record()
+
+    def _sealed_record(self) -> dict[str, Any]:
         record: dict[str, Any] = {
             "schema_version": 1,
             "kind": "lm_core_development_trace",
@@ -1304,6 +1451,7 @@ class LivingMindRig:
             "state": self.__state._audit_snapshot(),
             "read_grants": self.__state.grants_for_record(),
             "events": self.__state._events_for_record(),
+            "process_nonce": self.process_nonce,
         }
         trace_core = {
             "run_id": record["run_id"],
@@ -1378,6 +1526,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--substrate-step-count", type=int, default=0)
     parser.add_argument("--substrate-direction", default="none")
     parser.add_argument("--substrate-allow-unstable-step", action="store_true")
+    parser.add_argument("--process-nonce", default=None)
     parser.add_argument("--self-test", action="store_true")
     return parser.parse_args()
 
@@ -1406,7 +1555,10 @@ def main() -> int:
         substrate_direction=args.substrate_direction,
         substrate_allow_unstable_step=args.substrate_allow_unstable_step,
     ).normalized(known)
-    record = LivingMindRig(config).run()
+    process_nonce = args.process_nonce
+    if process_nonce is None and config.body_backend == CAUSAL_BACKEND:
+        process_nonce = secrets.token_hex(32)
+    record = LivingMindRig(config, process_nonce=process_nonce).run()
     sys.stdout.write(json.dumps(record, allow_nan=False, indent=2, sort_keys=True) + "\n")
     return 0
 
