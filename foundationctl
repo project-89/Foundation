@@ -4395,6 +4395,10 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
             str(GENERATED_LM_STATUS.relative_to(ROOT)),
             str(GENERATED_LM_INVENTORY.relative_to(ROOT)),
         }:
+            # A generated view cannot use its own index/HEAD membership as
+            # content: committing the view would immediately change that bit
+            # and make the view stale by construction.
+            item.pop("tracked_at_head", None)
             item["content_identity"] = "self_generated_not_self_hashed"
         elif path_text in tree_blobs:
             blob_oid, digest, size = tree_blobs[path_text]
