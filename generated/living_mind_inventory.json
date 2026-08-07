@@ -2874,6 +2874,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 4111,
+      "categories": [
+        "authority"
+      ],
+      "git_blob_oid": "79b54c4825629a0a15542c335d20b75d15485d3b",
+      "ledger_record_ids": [],
+      "path": "ci/check.sh",
+      "sha256": "43611f244a61da6dc634ee39f84ab835a420248b71d47af6886a485a6f2e5ad5",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 16517,
       "categories": [
         "formal_or_certificate_source"
@@ -4237,14 +4248,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 293151,
+      "bytes": 293264,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "313bb706782824d10e16e52a29835c137e5e60ef",
+      "git_blob_oid": "592c231428c0925e9535e62919898b702c0d085d",
       "ledger_record_ids": [],
       "path": "foundationctl",
-      "sha256": "a50ef1875c36d6339101938e555ab59a705ad0940547851249cfe70d3b4efd25",
+      "sha256": "12f337a525057ca7d69b600187695560ac28bd780697719af8477d0c4927e506",
       "tracked_at_head": true
     },
     {
@@ -6915,6 +6926,28 @@
       "ledger_record_ids": [],
       "path": "program/schema/living_mind_evidence.schema.json",
       "sha256": "335e56bbc0e2f4c59f36091b90c617edc2bcad1afa67c73fb2807a9dcfec5f7f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 103454,
+      "categories": [
+        "authority"
+      ],
+      "git_blob_oid": "43cd75506aeab8b60ac6ec88da430e381cdab3ee",
+      "ledger_record_ids": [],
+      "path": "tests/test_foundationctl.py",
+      "sha256": "f30067a81a2bb7cc5015ad4cf782ed690b153197798ca558e47601cb076ab961",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 78123,
+      "categories": [
+        "authority"
+      ],
+      "git_blob_oid": "a61d39ff4d0f423abc939af87a15d97e64c87dbf",
+      "ledger_record_ids": [],
+      "path": "tests/test_foundationctl_integration.py",
+      "sha256": "58f7c7c08880eb9596289f9f721a7fbe7dfe93ac6c204a5faa5d27eac981ccff",
       "tracked_at_head": true
     }
   ],
