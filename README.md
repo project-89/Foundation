@@ -1,5 +1,10 @@
 # Coherence-First Foundation
 
+> **Living Mind:** begin at [`LIVING_MIND.md`](LIVING_MIND.md). It is the stable
+> doorway to the architecture, formal registry, evidence ledger, executable
+> rig, generated views, and all-ref audit; do not reconstruct status from this
+> README.
+
 *A machine-checked, drift-proof derivation chain for the Coherence Lattice program —
 one substrate (oscillators + plastic coupling), one law (coherence ascent), and an
 escalation grid from which physics (EM, matter/α, the strong sector, gravity) is meant

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "FOUNDATION-LIVING-MIND-ALL-REF-AUDIT-2026-08-06",
+  "kind": "discovery_only_all_ref_reconciliation_snapshot",
+  "authority": "creditless_reconciliation_only_no_scientific_claim_rung_gate_or_integration_credit",
+  "observed_canonical_main": {
+    "commit": "4c5ffba2dd886064c66329527fb1626fc8ae0be3",
+    "tree": "683d6162f6a1cb3571e35ca58072b7cefd91500d"
+  },
+  "census": {
+    "named_refs": 130,
+    "local_heads": 121,
+    "codex_snapshots": 5,
+    "transient_turn_diff_refs": 3,
+    "stash_refs": 1,
+    "branch_tips_not_ancestral_to_main": 47,
+    "commits_across_named_refs": 1139,
+    "commits_on_main": 748,
+    "commits_reachable_off_main": 391,
+    "non_merge_commits_reachable_off_main": 388,
+    "dangling_commits_inspected": 9,
+    "current_main_paths": 3526,
+    "paths_ever_present_on_main": 3533,
+    "paths_touched_off_main": 1111,
+    "paths_without_on_main_counterpart": 930,
+    "refreshed_evidence_index_rows": 1110,
+    "off_main_only_evidence_rows": 929,
+    "rows_with_on_main_counterpart": 181,
+    "decision_bearing_rows_excluding_data_and_ledger": 237,
+    "decision_bearing_rows_off_main_only": 159,
+    "evidence_like_objects_on_current_main": 3309,
+    "canonical_organs": 18,
+    "canonical_experiment_rungs": 54,
+    "rungs_with_packet_ids": 7,
+    "organs_with_packet_bound_rungs": 6,
+    "heuristic_status_collisions_requiring_adjudication": 29,
+    "stale_references_reported_by_legacy_generator": 18,
+    "selected_objects_resolved_at_selected_commit": 1109,
+    "selected_objects_exposing_deleting_revert_bug": 1
+  },
+  "files": [
+    {
+      "path": "experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md",
+      "bytes": 10944,
+      "sha256": "61f38e8261b6dcc827f6ac2f9001fbf226cf2a640d5a9c528265825503b16a2b",
+      "role": "human_audit_report"
+    },
+    {
+      "path": "experiments/lm_core/audit/all-refs.tsv",
+      "bytes": 22125,
+      "sha256": "580e7834151d5c93e1e9bba05f5d9e871f074f1691893130ae0dfba7880c4ab3",
+      "role": "exact_named_ref_inventory"
+    },
+    {
+      "path": "experiments/lm_core/audit/allref-index-objects.tsv",
+      "bytes": 224751,
+      "sha256": "fc640923a3fae54a0e5ca58dcdcf2e0c89d6958a68997a30bd7ce186edc50fba",
+      "role": "selected_evidence_object_inventory"
+    },
+    {
+      "path": "experiments/lm_core/audit/living-mind-rungs.tsv",
+      "bytes": 9366,
+      "sha256": "850dd4dd38189264f3b2aaa0da9fe12993c05ccf37674eb37a64155056a879b2",
+      "role": "canonical_54_rung_inventory"
+    },
+    {
+      "path": "experiments/lm_core/audit/dangling-commit-details.tsv",
+      "bytes": 1020,
+      "sha256": "a22f2c9f4565cf6673fc8d14da56032fcea0666086ff4c3cf4fc7b15c2a40f4e",
+      "role": "inspected_unreachable_commit_inventory"
+    }
+  ],
+  "interpretation_rules": [
+    "This snapshot discovers and locates evidence; it does not adjudicate it.",
+    "An indexed object earns no scientific, claim, packet, architecture-rung, gate, or integration credit merely by appearing here.",
+    "Heuristic status collisions and the deleting-revert selection bug must be resolved semantically before import.",
+    "The existing 18-organ and 54-rung architecture is the sole mapping namespace; no parallel ladder is created.",
+    "Historical results remain unadjudicated until an exact evidence edge is accepted by the central ledger."
+  ]
+}

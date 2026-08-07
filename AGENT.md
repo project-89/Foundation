@@ -4,6 +4,11 @@
 not an essay. It encodes failures that actually happened in this repo — including nine corrections in
 a single day (2026-07-09), six of them the orchestrator's. The discipline is scar tissue. Follow it.*
 
+> **Living Mind work has one doorway:** read [`LIVING_MIND.md`](LIVING_MIND.md)
+> before searching, designing, or reporting. It routes each question to its
+> authoritative machine source and to the all-ref discovery audit. A negative
+> search of one checkout is not a Foundation-wide finding.
+
 > **→ Then read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)** — the
 > distilled *judgment* (recurring traps, synthesis insights, roadmap, how to work with Michael). The
 > facts live in `git HEAD` + `generated/` + `program/`; that letter preserves judgment across contexts.
@@ -203,7 +208,9 @@ Authoritative sources, in order. **When prose and the compiler disagree, the com
 1. Run **`./foundationctl check --strict`**, `status`, and `sessions`; inspect exact `git HEAD`.
 2. Read **`generated/registry.yaml`**, `generated/program_status.md`, and the assigned packet/claims.
    These are the compiled proof ledger and machine-checked work graph.
-3. Read **`STATE.md`** as compact synthesis, never as authority over those machine records.
+3. For Living Mind work, read **`LIVING_MIND.md`** and follow its authority
+   order. Read **`STATE.md`** only as dated synthesis, never as authority over
+   machine records.
 4. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine (two primitives, the substrate axioms,
    the one proven law, the constant-to-rung map, the epistemic ledger). If you read one theory file, this.
 5. **`docs/METHODOLOGY.md`** — the core loop + the four validation modes. Read once.

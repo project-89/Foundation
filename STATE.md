@@ -1,10 +1,15 @@
 # STATE — compact live synthesis
 
+> **Living Mind status does not live here.** Start at
+> [`LIVING_MIND.md`](LIVING_MIND.md), then read its linked machine records and
+> generated views. The Living Mind prose below is retained as historical
+> synthesis and may not be used to override those records.
+
 Last reconciled: 2026-07-17. This is navigational memory, not machine truth.
 When prose disagrees, trust exact `git HEAD`, `generated/registry.yaml`,
 `program/{claims,packets,architecture}`, and the executable gates.
 
-Current machine snapshot:
+Historical machine snapshot at that reconciliation boundary:
 
 - 26 claims: 2 proven, 2 empirical, 22 frontier.
 - 9 work packets; `./foundationctl status` and `next` decide the live queue.

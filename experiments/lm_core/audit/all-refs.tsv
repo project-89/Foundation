@@ -1,0 +1,130 @@
+refs/codex/snapshots/2c4ce9794fa35dbbb51716a90db8b19e20fc1390	4e9a9fabd4e4330ca12f79ffded521c8930e472d	2026-07-17T21:56:38-07:00	handoff: close weighted-gradient bookkeeping lease
+refs/codex/snapshots/803ff79b18ce776869c31209fff02bae55cbfedb	45110fb0d704b35fc02ead2eafad75f900783373	2026-07-17T11:22:01-07:00	handoff: preserve N2 campaign stop gate
+refs/codex/snapshots/95c2988d45e31af92f1548db5a6b6b50859b1a1b	384bbfb4ee40e4f51988e4129d66fd8f50d81fb5	2026-07-17T21:23:31-07:00	program: begin semantic R3 machinery build
+refs/codex/snapshots/bb919a431b5c7dfa9a6a0f8ffa4fd7c8353505f2	384bbfb4ee40e4f51988e4129d66fd8f50d81fb5	2026-07-17T21:23:31-07:00	program: begin semantic R3 machinery build
+refs/codex/snapshots/c62f70db896be24b48b2742cf4b38c45913fc3d1	384bbfb4ee40e4f51988e4129d66fd8f50d81fb5	2026-07-17T21:23:31-07:00	program: begin semantic R3 machinery build
+refs/codex/turn-diffs/captures/1786057950535/a808d545-a143-421f-b873-ac2f3e17c8e4/base	8af8876dc69b649f962b5abf9aa132bc96489416		
+refs/codex/turn-diffs/checkpoints/01b22e2339abe1e2badbb1933782f31fa27f292d9e6c4b75a05c27cfe169916e/547adfa5624ed9d9350a63a10be2b73ee36de3184749472babad0f49ac45c450/1785798687443/80cace6c-5dc1-4425-bd68-3ff87cd7ac2a	8af8876dc69b649f962b5abf9aa132bc96489416		
+refs/codex/turn-diffs/checkpoints/26ac5f2e87aa88d695a9f3372092c7313b9d8339e9464866c7bc1cb0ed194813/aae0f636b59f812dafb1d2b80aa3314f7984bc041d6f1f38da6a231aca212f7f/1786057640513/2c821b46-502c-46ec-ad68-1b20c5c850fb	8af8876dc69b649f962b5abf9aa132bc96489416		
+refs/heads/anchor/fable-campaign-2026-07-20	40d3a9a9e267914aa212aebf213efeb3bd4f8d96	2026-07-20T08:58:20-07:00	lm_hello v4: DUAL GATE VERDICT — N2GATE-FAIL-INFEASIBLE across the whole design space (6 configs + 2 licensed n=1200 rescues); Phase 2 correctly did not run; failure LOCALIZED to the combination-learning step (operands ~1.000 decodable at N2's input; the settle cannot learn the k-ary modular sum)
+refs/heads/anchor/merge-parent-2026-07-20	17b55406b8a6742e57375ed2cc8622c4ac5af978	2026-07-20T12:13:26-07:00	lm_hello v4 RING-PHASE GATE: VERDICT — encoding WINS feasibility (first PASS in the arc), the certified-LEARNER leg is the new wall (results doc + STATE + D-RING-2 arms)
+refs/heads/backup/invalid-ns-handoff-cherrypick-20260718	e8b4c8054401c5220d2b48e526831160ff92c903	2026-07-17T17:43:02-07:00	Revert "handoff: record NS domain audit"
+refs/heads/codex/capability-path-port-closure	ba59a276be6856e4a40b268cce5cabe6639dc0b2	2026-07-11T14:39:05-06:00	coordination: hand off capability profile closure
+refs/heads/codex/capability-path-referee	8820e3b8567d95f65411b8348b990efe25ba922d	2026-07-11T14:51:57-06:00	coordination: hand off capability profile FATAL
+refs/heads/codex/capability-path-rereferee	d45ab1125546964f034f0b91b8fc043e94705ffa	2026-07-11T15:14:44-06:00	coordination: hand off capability semantic rereview
+refs/heads/codex/capability-profile-semantic-seal	13548072473eefe018ff8d46beeba7b8b0dbed29	2026-07-11T15:04:12-06:00	coordination: hand off capability semantic seal
+refs/heads/codex/causal-review-fix	4682307bf203899304ae7e07c68bfcf39b488127	2026-07-11T11:10:56-06:00	control: resolve concurrent review frontiers conservatively
+refs/heads/codex/causal-review-referee	5c27331f904d6ac883abc66850d47c7f3618f448	2026-07-11T11:17:57-06:00	control: rereferee causal history repair
+refs/heads/codex/content-addressed-wire-formalization	512818ebb071d3e70e0293f18e54b3e65008c9bd	2026-07-17T22:24:29-07:00	program: hand off wire prereg to referee
+refs/heads/codex/domain-role-scope-retirement-builder	63288cea043b6ec6f40c24a3ec71c70b942d4ef2	2026-07-20T14:17:59-07:00	program: hand off blocked domain scope repair
+refs/heads/codex/domain-role-scope-retirement-integrator	5c7845ad9dde4f8c309f225618173504f450fc77	2026-07-20T14:27:52-07:00	program: hand off retired domain role scope
+refs/heads/codex/execution-manifest-rotation-builder	0d17f96dc0f29c91b63f8e92009ebd0124bc2dc1	2026-07-15T21:00:41-06:00	control: seal execution manifest launch cohorts
+refs/heads/codex/fable-development-retirement	7a48aea19f86d179005706784d55204da85d77d6	2026-07-21T11:01:11-07:00	program: render Fable retirement views
+refs/heads/codex/fable-foundation-junction	a0cce3cc0622fbc86c6ed72351808d909d78ed73	2026-07-21T10:54:03-07:00	program: join Fable development ancestry
+refs/heads/codex/fable-foundation-junction-v2	a517e744aceb8638f2878a95467ef21702b988a7	2026-07-21T22:42:48-07:00	mother-primitive: GT scope amendment — differential (not gradient), generic unit-sphere (not SU(2)), EP-ingredient, three bridges
+refs/heads/codex/fluid-bilinear-packet	3579bbfc59733ff4bbeba9731b4c24d4bf06c87b	2026-07-17T22:18:33-07:00	program: bootstrap finite bilinear packet
+refs/heads/codex/fluid-ci-count-repair	64e042ae35f0bd65b3dff712f8451d689cf760cc	2026-07-18T22:51:41-07:00	program: hand off domain role scope v1.2.2 scope
+refs/heads/codex/fluid-dynamics-foundation	bea4ccdb27238c897af530d502051a6e340313d3	2026-07-18T09:39:33-07:00	handoff: close fluid custody adjudication
+refs/heads/codex/fnd-runtime-bridge	0c0054ac480335105bdd611dad4343d916abc6ba	2026-07-11T09:19:42-06:00	foundation: record immutable runtime referee V2
+refs/heads/codex/foundation-control-plane	7fe9350fe4a08130a90b01c2a989eb94826cdcec	2026-07-11T05:00:21-06:00	foundation: record final control-plane release PASS
+refs/heads/codex/foundation-integration	f63c35ffff78b06ca3c842df5c14417aba7692c9	2026-07-17T20:34:34-07:00	handoff: integrate semantic v1.5 R3 PASS
+refs/heads/codex/freeze-rotation-control-fix	460dfee559fb6843f58f17eeca69d398465da145	2026-07-11T18:28:58-06:00	generated: render causal rotation handoff
+refs/heads/codex/ledger-closure-repair	5c1a5e28ca5cd988004e512557c75911698c3829	2026-07-11T13:02:54-06:00	coordination: hand off ledger closure repair
+refs/heads/codex/living-mind-grounded-operator	b358778807d220845860abd93229f5bff5c53d54	2026-07-18T11:59:13-07:00	foundation: hand off pair-adapter v3.3 referee
+refs/heads/codex/living-mind-program-lead	bc50ba868e40b467b38c50c3019c0f6504587561	2026-07-19T11:16:20-07:00	handoff: seal refreshed living-mind cockpit
+refs/heads/codex/living-mind-runtime-rung	b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431	2026-07-15T21:01:23-06:00	handoff: semantic v1.5 prereg FATAL
+refs/heads/codex/living-mind-v3-closure	e5b5d7262ac76b5f1ced3cb4e66e51189439ff88	2026-07-11T05:17:51-06:00	program: hand off closed architecture candidate
+refs/heads/codex/lm-core-rig-2026-08-04	a506ff2b6c549f05c65de7400bf35820203b4e21	2026-08-05T10:16:11-07:00	program: hand off core rig role assignment
+refs/heads/codex/lm-minimal-adaptive-loop	bc50ba868e40b467b38c50c3019c0f6504587561	2026-07-19T11:16:20-07:00	handoff: seal refreshed living-mind cockpit
+refs/heads/codex/lm-typed-spine-independent-review	1a788838f6e23118717d3804d415e44e175db67f	2026-07-30T00:18:47-07:00	handoff: close typed-spine external referee
+refs/heads/codex/n2-barrier-referee	f0718f18a9aad15b1d926709da0e04bd827c0f12	2026-07-15T20:53:52-06:00	program: record N2 CycleBarrier referee PASS
+refs/heads/codex/n2-c9-next-theorem	201695d0d9c23ae688a9af08dfc1090e3b60fd33	2026-07-13T11:02:21-06:00	docs: refresh C9 barrier handoff views
+refs/heads/codex/n2-c9-theory	03e63bf2f31f9bba49a8287e30cea45e06b27834	2026-07-11T04:49:14-06:00	program: record C9 checker PASS-WITH-PUNCHES
+refs/heads/codex/n2-replication-formal	d4b5afd88513acb4d146c50d2e903926a91108d7	2026-07-11T13:49:22-06:00	coordination: hand off N2 replication gate
+refs/heads/codex/n2-steering-campaign-audit	45110fb0d704b35fc02ead2eafad75f900783373	2026-07-17T11:22:01-07:00	handoff: preserve N2 campaign stop gate
+refs/heads/codex/n2-theory-referee	e62e4d293dfe41a1235a6adcf845fcfe14d4c5e4	2026-07-11T14:09:30-06:00	coordination: receipt N2 replication referee
+refs/heads/codex/n2-v24-closeout	a5b8053b5a24b41a0a48c100c30e230c6874fe66	2026-07-11T03:11:36-06:00	foundation: specify N2 strict-minimum vehicle design
+refs/heads/codex/navier-stokes-mine-scout	b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431	2026-07-15T21:01:23-06:00	handoff: semantic v1.5 prereg FATAL
+refs/heads/codex/ns-domain-handoff	cbd63a7f2b3e9d47e4de0d6ed2053b9ab86c430c	2026-07-17T16:10:33-07:00	handoff: record NS domain audit
+refs/heads/codex/ops-custody-closeout-2026-08-02	2a9ba9aa0b8bab129d5787a4dcabd3987c741fdc	2026-08-02T18:57:51-07:00	program: open roots and reporting conformance
+refs/heads/codex/ops-roots-report-conformance-v2-2026-08-03	ba30345881b6ee45ead9a87f98727afb4db489db	2026-08-04T11:08:59-07:00	handoff: seal roots conformance v1.2 FATAL review
+refs/heads/codex/phy-nucleogenesis-audit	3f385a38c965c841331b28b7613a2474e24268db	2026-07-18T21:27:48-07:00	PHY: record failed quarantined topology v2.6 handoff
+refs/heads/codex/program-custody-v13-author	eb75d23ccd0ea30050fb1d01908805944188372a	2026-07-20T15:50:46-07:00	handoff: close custody v1.3 author
+refs/heads/codex/program-custody-v13-bootstrap	ba8db4582337103b3413b84014a18bc79267e17d	2026-07-20T15:07:22-07:00	program: hand off custody v1.3 bootstrap
+refs/heads/codex/program-custody-v13-current-referee	bf2ccfc2d59c286f8be946e0c822516fc37bda22	2026-07-20T16:17:12-07:00	referee: pass custody v1.3 preregistration
+refs/heads/codex/program-custody-v13-referee	eb75d23ccd0ea30050fb1d01908805944188372a	2026-07-20T15:50:46-07:00	handoff: close custody v1.3 author
+refs/heads/codex/program-custody-v13-view-refresh	add21274e5d0f69f93fb238b3b3245286c004d4b	2026-07-20T16:02:18-07:00	handoff: refresh custody v1.3 views
+refs/heads/codex/program-custody-v131-author	60b94082f59df2bffdcd25e54c1981e7d464ab11	2026-07-20T16:54:12-07:00	program: register custody v1.3.1 candidate
+refs/heads/codex/program-custody-v131-bootstrap	3474b2c1382426e4e2dc7bec5d7b8f3dfbe1247f	2026-07-20T16:41:33-07:00	handoff: close custody v1.3.1 scope bootstrap
+refs/heads/codex/program-custody-v132-author	1cbd2054ae9abe8157fef438518db287ba816a3a	2026-07-20T17:16:27-07:00	handoff: close custody v1.3.2 author
+refs/heads/codex/program-custody-v132-bootstrap	aac9373358149a04b55830fd3f8827f0640592fe	2026-07-20T17:03:56-07:00	handoff: close custody v1.3.2 scope bootstrap
+refs/heads/codex/program-custody-v132-referee	d613fd70453124de97826018c619aac4694fe946	2026-07-20T17:39:15-07:00	handoff: close custody v1.3.2 referee
+refs/heads/codex/program-custody-v133-author	c13a8e3163016790f1b636075fc0b355fd3e177b	2026-07-20T18:11:27-07:00	program: repair custody v1.3.3 session grammar
+refs/heads/codex/program-custody-v133-bootstrap	439ccf5a1e22f1aa1bf6568ae90292c21314768f	2026-07-20T17:47:02-07:00	handoff: close custody v1.3.3 scope bootstrap
+refs/heads/codex/program-custody-v134-author	e68aa70e4fcfd9cb7b0de6c4bff0039f29a1fc51	2026-07-20T18:41:34-07:00	handoff: close custody v1.3.4 author
+refs/heads/codex/program-custody-v134-builder	8ac3a2ff0f558ed1523bb8aa7c38005563157f5e	2026-07-20T19:02:46-07:00	handoff: close custody v1.3.4 referee
+refs/heads/codex/program-custody-v134-referee	8ac3a2ff0f558ed1523bb8aa7c38005563157f5e	2026-07-20T19:02:46-07:00	handoff: close custody v1.3.4 referee
+refs/heads/codex/program-custody-v134-scope	00cc7f8cee159c2ea420f20fb8e26d72c96c6416	2026-07-20T18:23:02-07:00	handoff: close custody v1.3.4 scope bootstrap
+refs/heads/codex/program-custody-v135-amendment-author	f3deda88110a9af651530a7dd08cc74a8b6306fe	2026-07-20T20:40:01-07:00	handoff: close custody v1.3.5 amendment author
+refs/heads/codex/program-custody-v135-amendment-referee	1ac09fc87ae96017d576274beded9b173c3d1905	2026-07-20T20:59:19-07:00	handoff: close custody v1.3.5 amendment referee
+refs/heads/codex/program-custody-v135-author	560f908ed56de394945e5d91a5deb5a9b07ab190	2026-07-20T19:18:53-07:00	handoff: close custody v1.3.5 scope bootstrap
+refs/heads/codex/program-custody-v135-builder	1eb891afc7d1aa118c498d25b9f5ba9b5305c42b	2026-07-21T10:45:51-07:00	handoff: close merged custody builder
+refs/heads/codex/program-custody-v135-fixture-repair	74e204b448338604a978a7e9578c033baf7fb91b	2026-07-20T21:21:36-07:00	program: regenerate merged custody views
+refs/heads/codex/program-custody-v135-scope	560f908ed56de394945e5d91a5deb5a9b07ab190	2026-07-20T19:18:53-07:00	handoff: close custody v1.3.5 scope bootstrap
+refs/heads/codex/program-custody-v135-scope-correction	471d5996a188afe303a8c672c8a9404bfd59c3e7	2026-07-20T19:29:58-07:00	handoff: close corrected custody v1.3.5 scope
+refs/heads/codex/program-right-consolidation	220b5b868e95578e715e5fe458c8f36e82835af2	2026-07-20T14:40:35-07:00	program: consolidate raw OPS custody ancestry
+refs/heads/codex/referee-receipt-hardening	64f0ad9cfa8cd0cfc5ae6b51fe1686ba7f8ea522	2026-07-11T10:23:21-06:00	program: record receipt-hardening V2 PASS
+refs/heads/codex/semantic-built-referee	dda748cba9f7b9eedbfffde2843d0e0aca494ab4	2026-07-11T15:40:51-06:00	generated: render semantic built-rig block
+refs/heads/codex/semantic-ear-mouth	7bfb8a3e60054ef9e05f319129b1093d0e7c0ba2	2026-07-11T10:34:39-06:00	program: hand off blocked semantic v1.1 review
+refs/heads/codex/semantic-ear-mouth-v12	d67e322e43d41c0b6365fa5bc938ec79977215b9	2026-07-11T10:55:40-06:00	docs: repair semantic ear-mouth prereg v1.2
+refs/heads/codex/semantic-v12-referee	13b50b590fcdd8ff1ef09d006f9c7b2671db6307	2026-07-11T11:37:38-06:00	program: record semantic v1.2 FATAL review
+refs/heads/codex/semantic-v13	6ba02b6eae47bd01e2fa6b99df34b5640dbbfc39	2026-07-11T12:29:41-06:00	docs: preregister semantic ear-mouth v1.3
+refs/heads/codex/semantic-v13-builder	90de11a737b47cd53b43389b9562295388ea2640	2026-07-11T15:21:21-06:00	program: close semantic v1.3 builder handoff
+refs/heads/codex/semantic-v13-fixtures	13b50b590fcdd8ff1ef09d006f9c7b2671db6307	2026-07-11T11:37:38-06:00	program: record semantic v1.2 FATAL review
+refs/heads/codex/semantic-v13-referee	f1e2d097b6bd08c7c7911010d32acfb82059c230	2026-07-11T12:47:55-06:00	program: freeze semantic ear-mouth v1.3
+refs/heads/codex/semantic-v13-rerebuild	2a2017255bac5143773ef7776728f20c5ab37205	2026-07-11T15:54:42-06:00	program: close blocked semantic v1.3 repair
+refs/heads/codex/semantic-v14-author	929ab1382260ab2b0fa5567a2aa39f2b65345e27	2026-07-11T16:14:20-06:00	program: hand off semantic v1.4 for fresh review
+refs/heads/codex/semantic-v14-builder-final	d896c9933c12021fd703abc525cc766b30003b61	2026-07-11T19:18:52-06:00	program: hand off semantic v1.4 rig
+refs/heads/codex/semantic-v14-built-rereferee	268ebeb6b000a65ba62280feca556863b03e67ef	2026-07-11T19:40:55-06:00	program: hand off semantic v1.4 built-rig PASS
+refs/heads/codex/semantic-v14-calibration	d49e557a63f6423d6273a648255e7def6073d9d7	2026-07-11T20:00:06-06:00	program: preserve blocked semantic calibration launch
+refs/heads/codex/semantic-v14-executor-closeout	9d8ca5ef9fc7f2e808f0f51fd9c96222643056cc	2026-07-12T14:04:13-06:00	program: hand off semantic v1.4 executor closeout
+refs/heads/codex/semantic-v14-final-referee	ba4d1a301bb517ee48162cf78dcca14e647c0010	2026-07-11T18:32:24-06:00	program: reconcile causal control and semantic freeze
+refs/heads/codex/semantic-v14-incident-referee	64721111676822bb002e97a395023c6752e06ef4	2026-07-11T20:15:20-06:00	program: hand off semantic preflight incident
+refs/heads/codex/semantic-v14-prereg-referee	583b7c81dfc92b5e4d93fb8ffa83a1dd5ba17e3a	2026-07-11T16:41:35-06:00	referee: pass and freeze semantic v1.4 candidates
+refs/heads/codex/semantic-v14-referee-fast	e4e038668d866cf1f4124ba10945a744744687bb	2026-07-11T16:32:39-06:00	referee: pass semantic ear-mouth prereg v1.4
+refs/heads/codex/semantic-v14-referee-min	672ca21e8d2f292d7d04b3768daf163b021d2025	2026-07-11T16:38:40-06:00	docs: pass semantic v1.4 preregistration review
+refs/heads/codex/semantic-v14-referee-record	922dcb475b5e5d026424f029d2aaf57d6df45a5b	2026-07-11T17:13:43-06:00	program: abort stale semantic freeze transaction
+refs/heads/codex/semantic-v15-author	da5c7ee34bd489883f6713502703386e7366e5df	2026-07-14T02:44:46-06:00	program: hand off semantic v1.5 preregistration
+refs/heads/codex/semantic-v15-prereg-referee	b2d48aef5e0dc446ec3be7eda0d1db7cf7bb3431	2026-07-15T21:01:23-06:00	handoff: semantic v1.5 prereg FATAL
+refs/heads/codex/semantic-v15-r2-author	434b5b4f7d095986ad8f798ca1585b5e3fb67380	2026-07-17T15:31:12-07:00	handoff: semantic v1.5 R2 preregistration
+refs/heads/codex/semantic-v15-r2-referee	b7fd8ef4ca697dccf1c8ebc1550e591d73857a82	2026-07-17T15:49:58-07:00	handoff: semantic v1.5 R2 prereg FATAL
+refs/heads/codex/semantic-v15-r3-author	a2163b2e323a5d45b6c9dd4e5781b9ffd10625c9	2026-07-17T18:12:01-07:00	handoff: semantic v1.5 R3 preregistration
+refs/heads/codex/semantic-v15-r3-referee	41ebce0a569733ff2009987e5c56f53e604ad7d1	2026-07-17T18:36:35-07:00	handoff: semantic ear-mouth R3 referee PASS
+refs/heads/codex/substrate-unified-2026-07-22	4c5ffba2dd886064c66329527fb1626fc8ae0be3	2026-07-22T12:50:42-07:00	generated: register unified substrate proofs
+refs/heads/codex/z4-resource-selection-2026-07-22	5a9c794f28a8fe238650535026f6e00969b2b568	2026-07-22T16:32:59-07:00	foundation: sharpen z4 selector scope
+refs/heads/docs/fable-triage-brief-2026-07-21	487c1754ee67429d974311f4e9dde0b7ee43b1b6	2026-07-21T14:41:59-07:00	docs: proposed referee triage brief for 2026-07-20/21 campaign
+refs/heads/fable/lm-core-evidence-ledger-v2-2026-08-05	40750048a6ab3a644df2ca927e106d6af7e8cdd2	2026-08-06T10:31:51-07:00	program: artifact receipts and completion handoff for the evidence-ledger v2.2 CONTRACT REPAIR (DESIGN ONLY)
+refs/heads/fable/lm-core-substrate-seam-2026-08-05	f243ad5623ddddf3174065cae0b024777518d34a	2026-08-06T15:45:41-07:00	handoff event: RETENTION prereg v1 session
+refs/heads/fable/ops-roots-report-conformance-2026-08-03	1a5d23bab9990a0967c0ac2349841782ba2ffa6c	2026-08-03T16:24:28-07:00	program: retire failed roots conformance generation
+refs/heads/lean/bridge-riesz-2026-07-21	80929c09640ccdb8f01b385967ca2d54f1003f78	2026-07-21T23:53:05-07:00	bridge-riesz: close non-abelian bridge (1) — Riesz representation of the mother primitive's ambient differential as the explicit gradient vector R·V (bondReLin R V U = ⟪R·V,U⟫_F), zero-sorry
+refs/heads/lean/bridge-su2-2026-07-21	502c489091ed875ad36fe4e12cfa61aff42ecab9	2026-07-22T00:09:57-07:00	bridge-su2 (2): explicit unit-quaternions ≅ SU(2) ≅ S³ + vector-field invariance
+refs/heads/lean/bridge3-lohe-2026-07-21	bf4a195ea57055edc382b880969ba9560120fe4b	2026-07-22T00:19:40-07:00	bridge3-lohe: close non-abelian bridge (3) — induced-metric equivalence to the intrinsic Lohe flow
+refs/heads/lean/fable-first-wave-2026-07-21	f7ce34cdeef29626d7617897f2b4ae0d59a51f81	2026-07-21T14:02:32-07:00	lean: N-QUAD — the single-bond quadrature identity (BondQuadrature.lean)
+refs/heads/lean/fable-retention-plasticity-2026-07-21	1efa7838ef3189a578df090077c13d4700bb911d	2026-07-21T17:45:15-07:00	lean: RETENTION–PLASTICITY (GT seam 3) — impossibility + segregated escape
+refs/heads/lean/mother-primitive-2026-07-21	75b4d852e5f1024d52c7f3a710d039f4f2564954	2026-07-21T21:45:51-07:00	mother-primitive: flat-ambient oscillator law — Kuramoto IS the U(1) restriction (headline), + the Mathlib gradient dodge
+refs/heads/lean/mother-primitive-amended-2026-07-21	a517e744aceb8638f2878a95467ef21702b988a7	2026-07-21T22:42:48-07:00	mother-primitive: GT scope amendment — differential (not gradient), generic unit-sphere (not SU(2)), EP-ingredient, three bridges
+refs/heads/lean/network-composition-2026-07-22	d52c4ee6de518c715d9d37ed9ae193074a920ebc	2026-07-22T10:58:04-07:00	network-composition: the six-step closure — motherEnergy sitewise factor-2 gradient → network Lohe RHS (t=2•RHS / 4•RHS), SU(2) tangent certified; ledger repairs
+refs/heads/lean/network-composition-v2-2026-07-22	d6d91035709b8607bd52524729082350fe95c8ac	2026-07-22T12:21:09-07:00	network-composition v2: GT sign+domain hard-stop repair
+refs/heads/lean/nonabelian-repaired-2026-07-22	70989432993406be5236dc65dea5c2650e544b94	2026-07-22T09:38:34-07:00	docs: consolidated non-abelian-repaired ledger (defects+fixes, rescope map, deferral, custody, axiom table)
+refs/heads/lean/nonabelian-unified-2026-07-22	7770d77cfc311d2c29886b99625d392cfac82e17	2026-07-22T00:27:17-07:00	nonabelian-unified: reconcile 3 non-abelian bridges + upstream lemmas into one green branch
+refs/heads/lean/repair-sphere-gradient-2026-07-22	279a65e80b89ab87c3263a1ed56b5c69240e720d	2026-07-22T09:14:57-07:00	sphere-gradient: repair GT defect-3 — make hf load-bearing via f's differential
+refs/heads/lean/repair-su2-lohe-2026-07-22	e764279332c705d7870381815d98b4bdc79e023a	2026-07-22T09:26:31-07:00	repair-su2-lohe: close GT defects 1 & 2 (genuine SU(2) transport + independent su(2) Lohe RHS)
+refs/heads/lean/root-coupling-2026-07-21	b6f6c29e4cdb064a1ecca182a6aec60cff7acf56	2026-07-21T19:32:37-07:00	lean: root coupling/learning-law nodes to Kuramoto primitives (root-coupling)
+refs/heads/lean/root-gauge-2026-07-21	f7ce34cdeef29626d7617897f2b4ae0d59a51f81	2026-07-21T14:02:32-07:00	lean: N-QUAD — the single-bond quadrature identity (BondQuadrature.lean)
+refs/heads/lean/root-settle-2026-07-21	34c141cda07af9fbb6c333bdcc378b3bd7471808	2026-07-21T19:32:19-07:00	root-settle: root GduPrecondition + BondQuadrature on the Kuramoto substrate
+refs/heads/lean/root-unified-2026-07-21	96916ea6b34ee484a398214895e935c59cf86c92	2026-07-21T20:25:08-07:00	lean: root-unified — reconcile 4 rooting branches into one green kernel state
+refs/heads/lean/upstream-sphere-gradient-2026-07-21	89e31709912db38cd30d819a39391a00cb6c2950	2026-07-21T23:54:31-07:00	upstream-doc: record Frobenius InnerProductSpace-on-Matrix companion gap (bridge-1 surfaced)
+refs/heads/lean/z4-coherence-selection-2026-07-21	be244b3ea6729e391b9cc69f6b3a569a7d01c907	2026-07-22T00:34:47-07:00	docs: clean z4 selector receipt whitespace
+refs/heads/main	4c5ffba2dd886064c66329527fb1626fc8ae0be3	2026-07-22T12:50:42-07:00	generated: register unified substrate proofs
+refs/heads/ops/roots-registry-2026-08-02	ef714ac3953129add2ebe999e5d4b2fa07919214	2026-08-02T16:23:47-07:00	ops(roots): authoritative roots registry + schema — logical IDs, canonical refs, roles, pinned observations; NO machine paths
+refs/stash	e655692a4d5284f7f05ae89a73d1887286695a07	2026-07-11T06:32:17-06:00	On main: pre-integration Fable work at 6ddb7c; byte archive foundation-recovery/2026-07-11-pre-integration-6ddb7c3

@@ -1,5 +1,9 @@
 # Foundation Research Control Plane
 
+For Living Mind work, [`../LIVING_MIND.md`](../LIVING_MIND.md) is the stable
+human doorway. The validated records in this directory remain authoritative;
+the doorway only routes readers to them and never duplicates their status.
+
 The Foundation is the polished, executable record. The parent coherence-lattice
 repository is the mine: claims are brought here only after object identification,
 verification, honest re-tiering, and dependency placement.
