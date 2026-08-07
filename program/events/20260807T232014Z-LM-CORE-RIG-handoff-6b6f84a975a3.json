@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-07T23:20:14.195315Z",
+  "branch": "fable/retention-carrier-2026-08-07",
+  "commit": "323bd1a7b751f02ac561ddaf0d6431d62730d95a",
+  "content_sha256": "6b6f84a975a34b8ac081f465ac1d704c53e36da1fccb4e3cadc65d2a81120585",
+  "id": "20260807T232014Z-LM-CORE-RIG-handoff-6b6f84a975a3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Add creditless LMEV-0058 for the amendment."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260807T231508Z-claude-fable-9735edea",
+    "status": "complete",
+    "summary": "Amendment committed; spine rule requires a paired evidence record. Re-leasing to include program/living_mind/evidence.json.",
+    "validation": []
+  },
+  "schema_version": 1
+}
