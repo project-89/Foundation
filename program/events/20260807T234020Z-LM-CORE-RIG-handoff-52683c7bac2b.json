@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-07T23:40:20.990152Z",
+  "branch": "fable/retention-carrier-2026-08-07",
+  "commit": "07c98f21aec17244b2c56f52acd046119b72eb86",
+  "content_sha256": "52683c7bac2b800086daea0e0f05b196458cd521685c801ee5f92299ca3f1b10",
+  "id": "20260807T234020Z-LM-CORE-RIG-handoff-52683c7bac2b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Diff check of the amendment, then build the retention/carrier seam to v1 + v1.1: deterministic write-delay-read on the K carrier with K-native decode, the theta-snapshot blind arm as a built-in negative control, corruption ablation, sequence-read control, and MAINTENANCE-OFF. Same standard as the substrate seam: causal read-parented records, two-stage replay regenerating from seed, resealed forgeries must fail, independent walker not importing seam helpers. Fresh seeds 1618033/2718281/1414213. Then WIRE routing/readout integration as the next tranche. Two process notes for whoever builds: an lm_core dev artifact and its LMEV record must land as one unit (artifact commit then record commit naming it -- a record cannot name a commit that does not yet exist); and 'git checkout -- <file>' restores from the INDEX, not HEAD, which silently carried a broken record into a commit here."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260807T232828Z-claude-fable-19504f66",
+    "status": "complete",
+    "summary": "RETENTION v1.1 carrier amendment landed (artifact f50c58f + paired creditless LMEV-0058); check --strict PASS at 434 events. Carrier pinned to K from bound ledger evidence rather than memory: LMEV-0046 (0.755 functional / 0.731 direct vs chance 0.167, survives theta reset; 0.144 is the blind arm). Decode is K-native (settle-under-K, direct matvec); the theta-snapshot read is pinned as a NEGATIVE CONTROL with a known expected value below chance -- if it recovers above 0.167 the read is not carrier-native and the run is void. Write bounded to <=20% of free DOF against the actuator confound (steer-integration latched 8/8 at 1.000 while writing ~88% of free DOF; cue-only scored chance). Maintenance is K-local consolidation on written bonds; MAINTENANCE-OFF remains the load-bearing control. Corruption must collapse content toward chance per LMEV-0051, whose False SEVERANCE_CONFIRMED criterion is explicitly NOT inherited. Sequence-read control added per LMEV-0050. LMEV-0055 honored: 'winding' is used as no join key. No credit granted anywhere; all 54 rungs remain open.",
+    "validation": []
+  },
+  "schema_version": 1
+}
