@@ -411,6 +411,12 @@ def build() -> dict[str, Any]:
 
 
 def render_tsv(payload: dict[str, Any]) -> str:
+    def render_ids(values: list[str]) -> str:
+        # Preserve all eight TSV columns without emitting Git-trailing tabs for
+        # empty suffix columns. The marker is display-only; JSON remains the
+        # machine authority.
+        return ",".join(values) if values else "[]"
+
     columns = [
         "declaration",
         "kind",
@@ -427,11 +433,11 @@ def render_tsv(payload: dict[str, Any]) -> str:
             row["declaration"],
             row["kind"],
             row["assignment"]["claim"],
-            ",".join(row["claim_ids"]),
-            ",".join(row["living_mind_claim_ids"]),
-            ",".join(row["organ_ids"]),
-            ",".join(row["rung_ids"]),
-            ",".join(row["frontier_ids"]),
+            render_ids(row["claim_ids"]),
+            render_ids(row["living_mind_claim_ids"]),
+            render_ids(row["organ_ids"]),
+            render_ids(row["rung_ids"]),
+            render_ids(row["frontier_ids"]),
         ]
         if any("\t" in value or "\n" in value for value in values):
             raise MapError(f"TSV-unsafe value in {row['declaration']}")
