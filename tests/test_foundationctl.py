@@ -251,6 +251,81 @@ class ProgramValidationTests(unittest.TestCase):
                 errors = self._living_mind_errors(mutate)
                 self.assertTrue(any(expected in error for error in errors), errors)
 
+    def test_living_mind_ledger_derives_git_causal_witness_order(self):
+        evidence, schema, architecture, claims = self._living_mind_fixture()
+        record = evidence["records"][5]
+        prereg = next(
+            source for source in record["source_objects"]
+            if source["role"] == "preregistration"
+        )
+        result = next(
+            source for source in record["source_objects"] if source["role"] == "result"
+        )
+        prereg["role"], result["role"] = result["role"], prereg["role"]
+        with mock.patch.object(
+            CTL, "living_mind_source_object_errors", return_value=[]
+        ):
+            errors = CTL.living_mind_evidence_validation_errors(
+                evidence, schema, architecture, claims
+            )
+        self.assertTrue(
+            any("preregistration must strictly precede result" in error for error in errors),
+            errors,
+        )
+
+        evidence, schema, architecture, claims = self._living_mind_fixture()
+        record = evidence["records"][5]
+        implementation = next(
+            source for source in record["source_objects"]
+            if source["role"] == "implementation"
+        )
+        review = next(
+            source for source in record["source_objects"]
+            if source["role"] == "independent_review"
+        )
+        implementation["role"], review["role"] = review["role"], implementation["role"]
+        with mock.patch.object(
+            CTL, "living_mind_source_object_errors", return_value=[]
+        ):
+            errors = CTL.living_mind_evidence_validation_errors(
+                evidence, schema, architecture, claims
+            )
+        self.assertTrue(
+            any("independent review must strictly follow result" in error for error in errors),
+            errors,
+        )
+
+    def test_living_mind_semantic_checks_fail_closed_after_schema_errors(self):
+        _, schema, architecture, claims = self._living_mind_fixture()
+        malformed = {
+            "schema_version": 1,
+            "id": "LM-EVIDENCE-V1",
+            "authority": "creditless_reconciliation_only_no_claim_packet_capability_or_rung_credit",
+            "architecture_binding": [],
+            "records": [{"id": {"not": "a string"}, "mapping": "not-an-object"}],
+        }
+        errors = CTL.living_mind_evidence_validation_errors(
+            malformed, schema, architecture, claims
+        )
+        self.assertTrue(errors)
+        self.assertTrue(any("schema" in error for error in errors), errors)
+
+    def test_living_mind_manifest_relations_and_markdown_have_teeth(self):
+        errors = self._living_mind_errors(
+            lambda value: value["records"][0]["source_objects"][2].update(
+                sha256="0" * 64
+            )
+        )
+        self.assertTrue(any("audit manifest file set/digests" in error for error in errors), errors)
+
+        errors = self._living_mind_errors(
+            lambda value: value["records"][5]["relations"].append(
+                copy.deepcopy(value["records"][5]["relations"][0])
+            )
+        )
+        self.assertTrue(any("array items must be unique" in error for error in errors), errors)
+        self.assertEqual(CTL.markdown_cell("one|two\nthree"), "one\\|two three")
+
     def test_living_mind_ledger_rejects_uncited_dev_artifact_and_blank_prose(self):
         errors = self._living_mind_errors(
             lambda value: None,

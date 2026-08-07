@@ -4335,6 +4335,9 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
     for path_text in (
         "LIVING_MIND.md",
         "foundationctl",
+        "ci/check.sh",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
         str(ARCH_PATH.relative_to(ROOT)),
         str(LM_EVIDENCE_PATH.relative_to(ROOT)),
         str(LM_EVIDENCE_SCHEMA_PATH.relative_to(ROOT)),
