@@ -5112,6 +5112,62 @@
         "Keeping it in a separate record prevents its role from being misread as governing the report and inventory objects in LMEV-0056.",
         "Historical packet custody is non-promoting and makes no lifecycle change."
       ]
+    },
+    {
+      "id": "LMEV-0058",
+      "title": "RETENTION v1.1 carrier amendment pins K as the carrier from bound evidence",
+      "statement": "The held RETENTION preregistration is amended to pin its carrier, decode, write bound, maintenance rule, corruption bar and sequence control from records already in this ledger rather than from memory: the carrier is the coupling field K, the decode is K-native, and the theta-snapshot read becomes a negative control with a known expected value below chance. It is a design amendment; no experiment has run and no cited record is validated or integrated by it.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "witnessed",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "design_amendment_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "PENDING_COMMIT",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_1_CARRIER_AMENDMENT.md",
+          "git_blob_oid": "e0e3c7c06389e254f6e40ba535ef66c90d95a016",
+          "sha256": "2f4f1180747bc30eabca77b8aff163bfd63813a523c6c05cda238b607b1e9e9f",
+          "bytes": 5372,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [
+        {
+          "type": "amends",
+          "target": "LMEV-0005"
+        }
+      ],
+      "limitations": [
+        "Design parameters only: no carrier, reader, maintenance law or cohort result is admitted by this amendment.",
+        "Every record it cites as a design input (LMEV-0046, LMEV-0050, LMEV-0051) is source_reported, not independently validated and not integrated; citation here grants none of them credit.",
+        "It does not inherit LMEV-0051's SEVERANCE_CONFIRMED criterion, whose literal boolean was False.",
+        "'Winding' is a cross-root vocabulary collision (LMEV-0055) and is used as no join key in this design."
+      ]
     }
   ]
 }
