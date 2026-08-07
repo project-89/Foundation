@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/living_mind_import.schema.json",
+  "title": "Creditless Living Mind historical import bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "packet_id",
+    "authority",
+    "request_binding",
+    "capture_binding",
+    "origin_repositories",
+    "sources",
+    "causal_witnesses",
+    "payload_inventory",
+    "bundle_payload_sha256"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "id": {"type": "string", "pattern": "^LMHI-[A-Z0-9-]+$"},
+    "packet_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]*$"},
+    "authority": {
+      "type": "string",
+      "const": "verbatim_historical_custody_non_promoting_no_credit"
+    },
+    "request_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "path", "git_blob_oid", "sha256", "bytes"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+        "path": {"type": "string", "pattern": "^experiments/lm_core/reconciliation/[A-Za-z0-9._/-]+\\.json$"},
+        "git_blob_oid": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer"}
+      }
+    },
+    "capture_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "path", "git_blob_oid", "sha256", "bytes"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+        "path": {"type": "string", "const": "foundationctl"},
+        "git_blob_oid": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer"}
+      }
+    },
+    "origin_repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "object_format", "registered_root_commit", "captured_root_commits",
+          "canonical_ref", "source_commits", "captured_ref_tips"
+        ],
+        "properties": {
+          "id": {"type": "string", "enum": ["FOUNDATION", "WAYFARING"]},
+          "object_format": {"type": "string", "enum": ["sha1", "sha256"]},
+          "registered_root_commit": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+          "canonical_ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9._/-]+$"},
+          "captured_root_commits": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"}
+          },
+          "source_commits": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"}
+          },
+          "captured_ref_tips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref", "commit"],
+              "properties": {
+                "ref": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9._/-]+$"},
+                "commit": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "repository", "commit", "path", "mode", "blob_oid", "sha256",
+          "bytes", "custody_path", "tree_path_oids", "intended_role", "canonical_reachability", "observed_refs"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^IMPQ-[0-9]{3,4}$"},
+          "repository": {"type": "string", "enum": ["FOUNDATION", "WAYFARING"]},
+          "commit": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+          "path": {"type": "string", "minLength": 1},
+          "mode": {"type": "string", "enum": ["100644", "100755"]},
+          "blob_oid": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer"},
+          "custody_path": {"type": "string", "pattern": "^program/imports/living_mind/LMHI-[A-Z0-9-]+/objects/IMPQ-[0-9]{3,4}\\.raw$"},
+          "tree_path_oids": {
+            "type": "array", "minItems": 1,
+            "items": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"}
+          },
+          "intended_role": {
+            "type": "string",
+            "enum": [
+              "audit_scope_handoff", "audit_manifest", "audit_report", "audit_inventory",
+              "abandoned_design", "design_probe", "formal_claim", "preregistration",
+              "preregistration_amendment", "implementation", "runner", "replay_validator",
+              "result", "raw_record", "chassis_protocol", "independent_review",
+              "negative_control", "correction", "retraction"
+            ]
+          },
+          "canonical_reachability": {
+            "type": "string",
+            "enum": ["reachable", "not_reachable"]
+          },
+          "observed_refs": {
+            "type": "array", "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^refs/heads/[A-Za-z0-9._/-]+$"}
+          }
+        }
+      }
+    },
+    "causal_witnesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "earlier_source_id", "later_source_id", "relation"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^LMCW-[A-Z0-9-]+$"},
+          "earlier_source_id": {"type": "string", "pattern": "^IMPQ-[0-9]{3,4}$"},
+          "later_source_id": {"type": "string", "pattern": "^IMPQ-[0-9]{3,4}$"},
+          "relation": {"type": "string", "enum": ["strict_ancestor", "same_commit", "unordered"]}
+        }
+      }
+    },
+    "payload_inventory": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "repository", "git_type", "git_oid", "sha256", "bytes"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "kind": {"type": "string", "enum": ["source_blob", "commit_proof", "tree_proof"]},
+          "repository": {"type": "string", "enum": ["FOUNDATION", "WAYFARING"]},
+          "git_type": {"type": "string", "enum": ["blob", "commit", "tree"]},
+          "git_oid": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer"}
+        }
+      }
+    },
+    "bundle_payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

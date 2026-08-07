@@ -180,6 +180,16 @@
                     "correction",
                     "retraction"
                   ]
+                },
+                "import_binding": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["bundle_id", "source_id", "receipt_event_id"],
+                  "properties": {
+                    "bundle_id": {"type": "string", "pattern": "^LMHI-[A-Z0-9-]+$"},
+                    "source_id": {"type": "string", "pattern": "^IMPQ-[0-9]{3,4}$"},
+                    "receipt_event_id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[A-Z0-9-]+-artifact-[0-9a-f]{12}$"}
+                  }
                 }
               }
             }

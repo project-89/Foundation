@@ -1,9 +1,11 @@
 import copy
+import hashlib
 import importlib.machinery
 import importlib.util
 import json
 import os
 import subprocess
+import shutil
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -132,6 +134,507 @@ class ProgramValidationTests(unittest.TestCase):
         nonancestor["commit"] = "19f151f1fd743aad6904515b578b59190f1c9ae4"
         errors = CTL.living_mind_source_object_errors(nonancestor, "source")
         self.assertTrue(any("not in HEAD ancestry" in error for error in errors), errors)
+
+    def test_living_mind_import_git_proof_recomputes_commit_tree_and_blob(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            repo = Path(tmp_text)
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "import-proof@example.invalid"],
+                cwd=repo,
+                check=True,
+            )
+            subprocess.run(
+                ["git", "config", "user.name", "Import Proof"], cwd=repo, check=True
+            )
+            source = repo / "nested" / "evidence.bin"
+            source.parent.mkdir()
+            source.write_bytes(b"historical\x00evidence\xff")
+            subprocess.run(["git", "add", "nested/evidence.bin"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-qm", "evidence"], cwd=repo, check=True)
+            commit = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=repo, text=True,
+                capture_output=True, check=True,
+            ).stdout.strip()
+            object_format = subprocess.run(
+                ["git", "rev-parse", "--show-object-format"], cwd=repo, text=True,
+                capture_output=True, check=True,
+            ).stdout.strip()
+            raw_commits, graph = CTL.collect_commit_closure(repo, [commit])
+            self.assertEqual(set(raw_commits), {commit})
+            self.assertEqual(CTL.git_object_oid("commit", raw_commits[commit], object_format), commit)
+            tree_path, mode, blob_oid, raw_trees = CTL.capture_tree_path(
+                repo, graph[commit][0], "nested/evidence.bin", object_format
+            )
+            self.assertEqual(mode, "100644")
+            self.assertEqual(len(tree_path), 2)
+            self.assertEqual(set(tree_path), set(raw_trees))
+            blob = CTL.git_object_bytes(repo, blob_oid, "blob")
+            self.assertEqual(blob, b"historical\x00evidence\xff")
+            self.assertEqual(CTL.git_object_oid("blob", blob, object_format), blob_oid)
+            self.assertNotEqual(
+                CTL.git_object_oid("blob", blob + b"tamper", object_format), blob_oid
+            )
+            duplicate_tree = (
+                f"tree {graph[commit][0]}\ntree {graph[commit][0]}\n"
+                "author Test <test@example.invalid> 1 +0000\n"
+                "committer Test <test@example.invalid> 1 +0000\n\nmessage\n"
+            ).encode("ascii")
+            with self.assertRaisesRegex(CTL.ProgramError, "exactly one tree"):
+                CTL.parse_commit_object(duplicate_tree)
+
+    def test_living_mind_import_request_rejects_aliases_duplicates_and_bad_witnesses(self):
+        def source(source_id, path="evidence/result.json"):
+            return {
+                "id": source_id,
+                "repository": "WAYFARING",
+                "commit": "1" * 40,
+                "path": path,
+                "expected_blob_oid": "2" * 40,
+                "expected_sha256": "3" * 64,
+                "expected_bytes": 10,
+                "observed_ref": "refs/heads/main",
+                "intended_role": "result",
+                "why": "historical custody",
+            }
+
+        request = {
+            "schema_version": 1,
+            "id": "LM-HISTORICAL-IMPORT-REQUEST-TEST",
+            "authority": "capture_request_only_non_promoting_no_credit",
+            "bundle_id": "LMHI-TEST-V1",
+            "packet_id": "LM-CORE-RIG",
+            "purpose": "test exact capture",
+            "sources": [source("IMPQ-001"), source("IMPQ-002", "evidence/review.md")],
+            "causal_witnesses": [
+                {
+                    "id": "LMCW-RESULT-REVIEW",
+                    "earlier_source_id": "IMPQ-001",
+                    "later_source_id": "IMPQ-002",
+                    "relation": "strict_ancestor",
+                }
+            ],
+            "scope_limitations": ["custody only"],
+        }
+        self.assertEqual(CTL.import_request_errors(request, "request"), [])
+
+        traversal = copy.deepcopy(request)
+        traversal["sources"][0]["path"] = "../escape"
+        self.assertTrue(
+            any("normalized" in error for error in CTL.import_request_errors(traversal, "request"))
+        )
+        duplicate = copy.deepcopy(request)
+        duplicate["sources"][1] = copy.deepcopy(duplicate["sources"][0])
+        self.assertTrue(
+            any("duplicate source" in error for error in CTL.import_request_errors(duplicate, "request"))
+        )
+        bad_role = copy.deepcopy(request)
+        bad_role["sources"][0]["intended_role"] = "preregistration-ish"
+        self.assertTrue(
+            any("intended_role" in error for error in CTL.import_request_errors(bad_role, "request"))
+        )
+        self_witness = copy.deepcopy(request)
+        self_witness["causal_witnesses"][0]["later_source_id"] = "IMPQ-001"
+        self.assertTrue(
+            any("cannot relate a source to itself" in error for error in CTL.import_request_errors(self_witness, "request"))
+        )
+
+    def test_living_mind_import_receipts_are_permanently_non_promoting(self):
+        artifact = {
+            "kind": CTL.LM_IMPORT_ARTIFACT_KIND,
+            "path": "program/imports/living_mind/LMHI-TEST-V1/manifest.json",
+            "status": "verified",
+            "gate_role": "built_candidate",
+            "receipt_event_id": "receipt-import",
+        }
+        spec = {"gate_roles": ["built_candidate"], "minimum": 1}
+        self.assertFalse(CTL.artifact_matches_gate_spec(artifact, spec))
+        errors = CTL.transition_artifact_errors(
+            {"artifacts": [artifact]}, "building->ready_to_fire", None,
+            {"transition_artifact_requirements": {"building->ready_to_fire": spec}},
+        )
+        self.assertTrue(any("requires at least 1" in error for error in errors), errors)
+        receipt = {
+            "id": "receipt-import",
+            "kind": "artifact",
+            "packet": "LM-CORE-RIG",
+            "payload": {
+                "kind": CTL.LM_IMPORT_ARTIFACT_KIND,
+                "path": artifact["path"],
+            },
+        }
+        self.assertTrue(CTL.is_non_promoting_artifact_event(receipt))
+        errors = CTL.artifact_matches_receipt_errors(
+            "LM-CORE-RIG", artifact, "receipt-import", {"receipt-import": receipt}
+        )
+        self.assertEqual(
+            errors,
+            ["historical import receipt receipt-import is permanently non-promoting"],
+        )
+        aliases = [
+            "./program/imports/living_mind/LMHI-TEST-V1/manifest.json",
+            "program//imports/living_mind/LMHI-TEST-V1/manifest.json",
+            "scratch/../program/imports/living_mind/LMHI-TEST-V1/manifest.json",
+            "program\\imports\\living_mind\\LMHI-TEST-V1\\manifest.json",
+            str(CTL.ROOT / "program/imports/living_mind/LMHI-TEST-V1/manifest.json"),
+        ]
+        for path_alias in aliases:
+            with self.subTest(path_alias=path_alias):
+                self.assertTrue(CTL.is_living_mind_import_path(path_alias))
+                aliased_artifact = dict(artifact, path=path_alias)
+                self.assertFalse(CTL.artifact_matches_gate_spec(aliased_artifact, spec))
+                aliased_event = copy.deepcopy(receipt)
+                aliased_event["payload"]["path"] = path_alias
+                self.assertTrue(CTL.is_non_promoting_artifact_event(aliased_event))
+
+    def test_living_mind_import_proof_kind_type_and_path_cannot_be_relabelled(self):
+        oid = "a" * 40
+        valid = {
+            "kind": "commit_proof",
+            "repository": "WAYFARING",
+            "git_type": "commit",
+            "git_oid": oid,
+            "path": f"program/imports/living_mind/LMHI-TEST-V1/proof/WAYFARING/commits/{oid}.raw",
+        }
+        self.assertEqual(
+            CTL.living_mind_import_payload_contract_errors(
+                "LMHI-TEST-V1", valid, "payload"
+            ),
+            [],
+        )
+        fake_blob = dict(valid, git_type="blob")
+        self.assertTrue(
+            any(
+                "kind/git_type" in error
+                for error in CTL.living_mind_import_payload_contract_errors(
+                    "LMHI-TEST-V1", fake_blob, "payload"
+                )
+            )
+        )
+        aliased = dict(valid, path=f"program/imports/living_mind/LMHI-TEST-V1/proof/{oid}.raw")
+        self.assertTrue(
+            any(
+                "not canonical" in error
+                for error in CTL.living_mind_import_payload_contract_errors(
+                    "LMHI-TEST-V1", aliased, "payload"
+                )
+            )
+        )
+
+    def test_living_mind_import_bundle_replays_without_origin_and_fails_closed(self):
+        self.maxDiff = None
+        schema = CTL.read_json(CTL.LM_IMPORT_SCHEMA_PATH)
+
+        def git(repo, *args):
+            return subprocess.run(
+                ["git", *args], cwd=repo, text=True, capture_output=True, check=True
+            ).stdout.strip()
+
+        def initialize(repo):
+            repo.mkdir(parents=True)
+            git(repo, "init", "-q", "-b", "main")
+            git(repo, "config", "user.email", "import-e2e@example.invalid")
+            git(repo, "config", "user.name", "Import E2E")
+
+        with tempfile.TemporaryDirectory() as tmp_text:
+            temp_root = Path(tmp_text)
+            origin = (temp_root / "origin").resolve()
+            foundation = (temp_root / "foundation").resolve()
+            initialize(origin)
+            (origin / "README.md").write_text("root\n", encoding="utf-8")
+            git(origin, "add", "README.md")
+            git(origin, "commit", "-qm", "root")
+            origin_root = git(origin, "rev-parse", "HEAD")
+            prereg_bytes = b"frozen before result\n"
+            result_bytes = b'{"verdict":"negative"}\n'
+            (origin / "prereg.md").write_bytes(prereg_bytes)
+            (origin / "result.json").write_bytes(result_bytes)
+            git(origin, "add", "prereg.md", "result.json")
+            git(origin, "commit", "-qm", "same-commit historical pair")
+            source_commit = git(origin, "rev-parse", "HEAD")
+            object_format = git(origin, "rev-parse", "--show-object-format")
+            raw_commits, graph = CTL.collect_commit_closure(origin, [source_commit])
+
+            source_specs = [
+                ("IMPQ-001", "prereg.md", prereg_bytes, "preregistration"),
+                ("IMPQ-002", "result.json", result_bytes, "result"),
+            ]
+            raw_trees = {}
+            captured_sources = []
+            for source_id, path_text, expected_bytes, role in source_specs:
+                tree_path, mode, blob_oid, path_trees = CTL.capture_tree_path(
+                    origin, graph[source_commit][0], path_text, object_format
+                )
+                raw_trees.update(path_trees)
+                self.assertEqual(CTL.git_object_bytes(origin, blob_oid, "blob"), expected_bytes)
+                captured_sources.append(
+                    (source_id, path_text, expected_bytes, role, tree_path, mode, blob_oid)
+                )
+
+            initialize(foundation)
+            (foundation / "foundationctl").write_text("#!/bin/sh\n", encoding="utf-8")
+            git(foundation, "add", "foundationctl")
+            git(foundation, "commit", "-qm", "foundation root")
+            foundation_root = git(foundation, "rev-parse", "HEAD")
+            registry_path = foundation / "program" / "repositories.json"
+            request_path = (
+                foundation
+                / "experiments/lm_core/reconciliation/LM_HISTORICAL_IMPORT_REQUEST_TEST.json"
+            )
+            registry_path.parent.mkdir(parents=True)
+            request_path.parent.mkdir(parents=True)
+            registry_path.write_text(
+                json.dumps(
+                    {
+                        "roots": [
+                            {"id": "FOUNDATION", "root_commit": foundation_root, "canonical_ref": "main"},
+                            {"id": "WAYFARING", "root_commit": origin_root, "canonical_ref": "main"},
+                        ]
+                    },
+                    sort_keys=True,
+                ),
+                encoding="utf-8",
+            )
+            request_sources = []
+            for source_id, path_text, content, role, _, _, blob_oid in captured_sources:
+                request_sources.append(
+                    {
+                        "id": source_id,
+                        "repository": "WAYFARING",
+                        "commit": source_commit,
+                        "path": path_text,
+                        "expected_blob_oid": blob_oid,
+                        "expected_sha256": hashlib.sha256(content).hexdigest(),
+                        "expected_bytes": len(content),
+                        "observed_ref": None,
+                        "intended_role": role,
+                        "why": "synthetic historical custody",
+                    }
+                )
+            witness = {
+                "id": "LMCW-SAME-COMMIT",
+                "earlier_source_id": "IMPQ-001",
+                "later_source_id": "IMPQ-002",
+                "relation": "same_commit",
+            }
+            request = {
+                "schema_version": 1,
+                "id": "LM-HISTORICAL-IMPORT-REQUEST-TEST",
+                "authority": "capture_request_only_non_promoting_no_credit",
+                "bundle_id": "LMHI-TEST-E2E-V1",
+                "packet_id": "LM-CORE-RIG",
+                "purpose": "exercise the complete historical import validator",
+                "sources": request_sources,
+                "causal_witnesses": [witness],
+                "scope_limitations": ["self-consistent custody, not signed origin attestation"],
+            }
+            request_path.write_text(json.dumps(request, sort_keys=True), encoding="utf-8")
+            git(foundation, "add", "program/repositories.json", str(request_path.relative_to(foundation)))
+            git(foundation, "commit", "-qm", "freeze import request")
+            request_commit = git(foundation, "rev-parse", "HEAD")
+
+            bundle_id = request["bundle_id"]
+            bundle_rel = f"program/imports/living_mind/{bundle_id}"
+            bundle = foundation / bundle_rel
+            bundle.mkdir(parents=True)
+            inventory = []
+
+            def write_payload(relative, content, kind, git_type, oid):
+                path = bundle / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+                inventory.append(
+                    {
+                        "path": f"{bundle_rel}/{relative}",
+                        "kind": kind,
+                        "repository": "WAYFARING",
+                        "git_type": git_type,
+                        "git_oid": oid,
+                        "sha256": hashlib.sha256(content).hexdigest(),
+                        "bytes": len(content),
+                    }
+                )
+
+            for oid, content in sorted(raw_commits.items()):
+                write_payload(f"proof/WAYFARING/commits/{oid}.raw", content, "commit_proof", "commit", oid)
+            for oid, content in sorted(raw_trees.items()):
+                write_payload(f"proof/WAYFARING/trees/{oid}.raw", content, "tree_proof", "tree", oid)
+            manifest_sources = []
+            for source_id, path_text, content, role, tree_path, mode, blob_oid in captured_sources:
+                write_payload(f"objects/{source_id}.raw", content, "source_blob", "blob", blob_oid)
+                manifest_sources.append(
+                    {
+                        "id": source_id,
+                        "repository": "WAYFARING",
+                        "commit": source_commit,
+                        "path": path_text,
+                        "mode": mode,
+                        "blob_oid": blob_oid,
+                        "sha256": hashlib.sha256(content).hexdigest(),
+                        "bytes": len(content),
+                        "custody_path": f"{bundle_rel}/objects/{source_id}.raw",
+                        "tree_path_oids": tree_path,
+                        "intended_role": role,
+                        "canonical_reachability": "reachable",
+                        "observed_refs": [],
+                    }
+                )
+            inventory.sort(key=lambda item: item["path"])
+
+            def binding(path_text):
+                content = (foundation / path_text).read_bytes()
+                return {
+                    "commit": request_commit,
+                    "path": path_text,
+                    "git_blob_oid": git(foundation, "rev-parse", f"{request_commit}:{path_text}"),
+                    "sha256": hashlib.sha256(content).hexdigest(),
+                    "bytes": len(content),
+                }
+
+            manifest = {
+                "schema_version": 1,
+                "id": bundle_id,
+                "packet_id": "LM-CORE-RIG",
+                "authority": "verbatim_historical_custody_non_promoting_no_credit",
+                "request_binding": binding(str(request_path.relative_to(foundation))),
+                "capture_binding": binding("foundationctl"),
+                "origin_repositories": [
+                    {
+                        "id": "WAYFARING",
+                        "object_format": object_format,
+                        "registered_root_commit": origin_root,
+                        "captured_root_commits": [origin_root],
+                        "canonical_ref": "refs/heads/main",
+                        "source_commits": [source_commit],
+                        "captured_ref_tips": [
+                            {"ref": "refs/heads/main", "commit": source_commit}
+                        ],
+                    }
+                ],
+                "sources": manifest_sources,
+                "causal_witnesses": [witness],
+                "payload_inventory": inventory,
+                "bundle_payload_sha256": CTL.record_sha256(inventory),
+            }
+            manifest_path = bundle / "manifest.json"
+            manifest_path.write_text(CTL.stable_json(manifest), encoding="utf-8")
+            git(foundation, "add", bundle_rel)
+            git(foundation, "commit", "-qm", "capture historical bundle")
+
+            receipt_payload = {
+                "session": "synthetic-session",
+                "role": "scout",
+                "kind": CTL.LM_IMPORT_ARTIFACT_KIND,
+                "path": f"{bundle_rel}/manifest.json",
+                "repo": "foundation",
+                "sha256": CTL.sha256_file(manifest_path),
+                "bytes": manifest_path.stat().st_size,
+                "bundle_id": bundle_id,
+                "bundle_payload_sha256": manifest["bundle_payload_sha256"],
+                "source_count": 2,
+                "non_promoting": True,
+                "request_commit": request_commit,
+                "request_path": str(request_path.relative_to(foundation)),
+                "claim": CTL.LM_IMPORT_RECEIPT_CLAIM,
+            }
+            events = {
+                "receipt": {
+                    "kind": "artifact",
+                    "packet": "LM-CORE-RIG",
+                    "actor": "synthetic",
+                    "payload": receipt_payload,
+                }
+            }
+
+            original_run_git = CTL.run_git
+            original_commit_exists = CTL.commit_exists
+
+            def temp_run_git(*args, cwd=None, check=True):
+                return original_run_git(
+                    *args, cwd=foundation if cwd is None else cwd, check=check
+                )
+
+            def temp_commit_exists(commit, cwd=None):
+                return original_commit_exists(
+                    commit, cwd=foundation if cwd is None else cwd
+                )
+
+            with mock.patch.multiple(
+                CTL,
+                ROOT=foundation,
+                LM_IMPORT_ROOT=foundation / "program/imports/living_mind",
+                REPOSITORIES_PATH=registry_path,
+                run_git=temp_run_git,
+                commit_exists=temp_commit_exists,
+            ):
+                CTL.commit_is_ancestor.cache_clear()
+                shutil.rmtree(origin)
+                errors, imports = CTL.living_mind_import_validation_errors(schema, events)
+                self.assertEqual(errors, [])
+                self.assertEqual(imports[bundle_id]["receipt_event_id"], "receipt")
+                symlink_alias = foundation / "docs/import-link"
+                symlink_alias.parent.mkdir(parents=True, exist_ok=True)
+                symlink_alias.symlink_to(manifest_path)
+                self.assertTrue(CTL.is_living_mind_import_path("docs/import-link"))
+                symlink_alias.unlink()
+                with mock.patch.object(
+                    CTL,
+                    "validate_program",
+                    return_value=([], [], {"packets": {"LM-CORE-RIG": {}}}),
+                ):
+                    with self.assertRaisesRegex(
+                        CTL.ProgramError, "cannot serve as a referee report"
+                    ):
+                        CTL.cmd_referee(
+                            SimpleNamespace(
+                                packet="LM-CORE-RIG",
+                                report=str(manifest_path),
+                            )
+                        )
+
+                original_manifest = manifest_path.read_bytes()
+                altered = json.loads(original_manifest)
+                altered["sources"][0]["intended_role"] = "result"
+                manifest_path.write_text(CTL.stable_json(altered), encoding="utf-8")
+                errors, _ = CTL.living_mind_import_validation_errors(schema, events)
+                self.assertTrue(any("intended role drifts" in error for error in errors), errors)
+                manifest_path.write_bytes(original_manifest)
+
+                altered = json.loads(original_manifest)
+                altered["causal_witnesses"][0]["relation"] = "strict_ancestor"
+                manifest_path.write_text(CTL.stable_json(altered), encoding="utf-8")
+                errors, _ = CTL.living_mind_import_validation_errors(schema, events)
+                self.assertTrue(any("differs from preserved graph" in error for error in errors), errors)
+                manifest_path.write_bytes(original_manifest)
+
+                for kind in ("commit_proof", "tree_proof", "source_blob"):
+                    row = next(item for item in inventory if item["kind"] == kind)
+                    path = foundation / row["path"]
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"tamper")
+                    errors, _ = CTL.living_mind_import_validation_errors(schema, events)
+                    self.assertTrue(any("mismatch" in error or "differs" in error for error in errors), errors)
+                    path.write_bytes(original)
+
+                source_path = foundation / manifest_sources[0]["custody_path"]
+                source_original = source_path.read_bytes()
+                source_path.unlink()
+                errors, _ = CTL.living_mind_import_validation_errors(schema, events)
+                self.assertTrue(any("missing" in error or "not a regular file" in error for error in errors), errors)
+                source_path.write_bytes(source_original)
+
+                extra_path = bundle / "extra.raw"
+                extra_path.write_bytes(b"extra")
+                errors, _ = CTL.living_mind_import_validation_errors(schema, events)
+                self.assertTrue(any("extra=" in error for error in errors), errors)
+                extra_path.unlink()
+
+                gitlink_path = f"{bundle_rel}/gitlink"
+                git(foundation, "update-index", "--add", "--cacheinfo", f"160000,{request_commit},{gitlink_path}")
+                git(foundation, "commit", "-qm", "synthetic gitlink attack")
+                errors, _ = CTL.living_mind_import_validation_errors(schema, events)
+                self.assertTrue(any("committed bundle tree differs" in error for error in errors), errors)
+            CTL.commit_is_ancestor.cache_clear()
 
     def test_living_mind_ledger_rejects_unmapped_or_misowned_evidence(self):
         mutations = {

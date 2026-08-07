@@ -43,6 +43,9 @@ EVENT_SCHEMA_PATH = PROGRAM / "schema" / "event.schema.json"
 ARCH_SCHEMA_PATH = PROGRAM / "schema" / "architecture.schema.json"
 LM_EVIDENCE_PATH = PROGRAM / "living_mind" / "evidence.json"
 LM_EVIDENCE_SCHEMA_PATH = PROGRAM / "schema" / "living_mind_evidence.schema.json"
+LM_IMPORT_ROOT = PROGRAM / "imports" / "living_mind"
+LM_IMPORT_SCHEMA_PATH = PROGRAM / "schema" / "living_mind_import.schema.json"
+REPOSITORIES_PATH = PROGRAM / "repositories.json"
 PROOF_REGISTRY = ROOT / "generated" / "registry.yaml"
 GENERATED_STATUS = ROOT / "generated" / "program_status.md"
 GENERATED_GRAPH = ROOT / "generated" / "program_graph.json"
@@ -55,6 +58,18 @@ LM_EVIDENCE_RELATION_TYPES = {
     "supports", "contradicts", "refutes", "limits", "instrument_only",
     "corrects", "supersedes", "retracts",
 }
+LM_EVIDENCE_SOURCE_ROLES = {
+    "audit_scope_handoff", "audit_manifest", "audit_report", "audit_inventory",
+    "abandoned_design", "design_probe", "formal_claim", "preregistration",
+    "preregistration_amendment", "implementation", "runner", "replay_validator",
+    "result", "raw_record", "chassis_protocol", "independent_review",
+    "negative_control", "correction", "retraction",
+}
+LM_IMPORT_ARTIFACT_KIND = "living-mind-historical-import"
+LM_IMPORT_RECEIPT_CLAIM = (
+    "Historical custody only; grants no claim, packet, capability, integration, or rung credit."
+)
+NON_PROMOTING_ARTIFACT_KINDS = {LM_IMPORT_ARTIFACT_KIND}
 
 # Exact cutover for the committed-referee-report invariant. Earlier immutable
 # referee events predate report-first commits; event time alone cannot be used
@@ -824,6 +839,361 @@ def require_worktree_matches_commit(path: Path, path_text: str, commit: str) -> 
         )
 
 
+def git_object_bytes(repo: Path, oid: str, expected_type: str | None = None) -> bytes:
+    """Read one immutable Git object as raw content, never through a checkout."""
+    object_type = run_git("cat-file", "-t", oid, cwd=repo, check=False)
+    if not object_type:
+        raise ProgramError(f"missing Git object {oid} in {repo}")
+    if expected_type and object_type != expected_type:
+        raise ProgramError(
+            f"Git object {oid} has type {object_type!r}, expected {expected_type!r}"
+        )
+    proc = subprocess.run(
+        ["git", "cat-file", object_type, oid], cwd=repo, capture_output=True, check=False
+    )
+    if proc.returncode:
+        raise ProgramError(proc.stderr.decode("utf-8", errors="replace").strip())
+    return proc.stdout
+
+
+def git_object_oid(object_type: str, content: bytes, object_format: str) -> str:
+    """Recompute the content address of a loose Git object."""
+    if object_format not in {"sha1", "sha256"}:
+        raise ProgramError(f"unsupported Git object format {object_format!r}")
+    digest = hashlib.new(object_format)
+    digest.update(f"{object_type} {len(content)}\0".encode("ascii"))
+    digest.update(content)
+    return digest.hexdigest()
+
+
+def parse_commit_object(content: bytes) -> tuple[str, list[str]]:
+    """Return the tree and ordered parents from raw commit content."""
+    header = content.split(b"\n\n", 1)[0]
+    lines = header.splitlines()
+    if not lines or not lines[0].startswith(b"tree "):
+        raise ProgramError("raw Git commit must begin with exactly one tree header")
+    tree_lines = [line for line in lines if line.startswith(b"tree ")]
+    if len(tree_lines) != 1:
+        raise ProgramError("raw Git commit must contain exactly one tree header")
+    try:
+        tree = lines[0][5:].decode("ascii", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise ProgramError("malformed raw Git commit tree header") from exc
+    parents: list[str] = []
+    parent_region = True
+    for line in lines[1:]:
+        if line.startswith(b"parent "):
+            if not parent_region:
+                raise ProgramError("raw Git commit has a parent outside the canonical header region")
+            try:
+                parents.append(line[7:].decode("ascii", errors="strict"))
+            except UnicodeDecodeError as exc:
+                raise ProgramError("malformed raw Git commit parent header") from exc
+        else:
+            parent_region = False
+    if not COMMIT_RE.fullmatch(tree) or any(
+        not COMMIT_RE.fullmatch(parent) or len(parent) != len(tree) for parent in parents
+    ) or len(parents) != len(set(parents)):
+        raise ProgramError("malformed raw Git commit object")
+    return tree, parents
+
+
+def parse_tree_object(
+    content: bytes, object_format: str
+) -> list[tuple[str, bytes, str]]:
+    """Parse raw Git tree entries as (mode, name bytes, object id)."""
+    oid_bytes = 20 if object_format == "sha1" else 32 if object_format == "sha256" else 0
+    if not oid_bytes:
+        raise ProgramError(f"unsupported Git object format {object_format!r}")
+    entries: list[tuple[str, bytes, str]] = []
+    cursor = 0
+    while cursor < len(content):
+        try:
+            mode_end = content.index(b" ", cursor)
+            name_end = content.index(b"\0", mode_end + 1)
+        except ValueError as exc:
+            raise ProgramError("malformed raw Git tree object") from exc
+        oid_start = name_end + 1
+        oid_end = oid_start + oid_bytes
+        if oid_end > len(content):
+            raise ProgramError("truncated raw Git tree object")
+        try:
+            mode = content[cursor:mode_end].decode("ascii", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise ProgramError("non-ASCII Git tree mode") from exc
+        name = content[mode_end + 1:name_end]
+        if not name or b"/" in name or name in {b".", b".."}:
+            raise ProgramError("invalid Git tree entry name")
+        entries.append((mode, name, content[oid_start:oid_end].hex()))
+        cursor = oid_end
+    return entries
+
+
+def repository_specs() -> dict[str, dict[str, Any]]:
+    """Load the small immutable-identity subset of the roots registry."""
+    registry = read_json(REPOSITORIES_PATH)
+    roots = registry.get("roots", []) if isinstance(registry, dict) else []
+    specs: dict[str, dict[str, Any]] = {}
+    for root in roots if isinstance(roots, list) else []:
+        if not isinstance(root, dict):
+            raise ProgramError("program/repositories.json roots must be objects")
+        root_id = root.get("id")
+        root_commit = root.get("root_commit")
+        canonical_ref = root.get("canonical_ref")
+        if (
+            root_id not in {"FOUNDATION", "WAYFARING"}
+            or root_id in specs
+            or not isinstance(root_commit, str)
+            or not COMMIT_RE.fullmatch(root_commit)
+            or not isinstance(canonical_ref, str)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", canonical_ref)
+            or canonical_ref.startswith("-")
+            or canonical_ref.endswith("/")
+            or ".." in canonical_ref
+            or "/." in canonical_ref
+        ):
+            raise ProgramError("program/repositories.json has an invalid root identity")
+        specs[root_id] = {
+            "id": root_id,
+            "root_commit": root_commit,
+            "canonical_ref": f"refs/heads/{canonical_ref}",
+        }
+    if set(specs) != {"FOUNDATION", "WAYFARING"}:
+        raise ProgramError("program/repositories.json must identify FOUNDATION and WAYFARING")
+    return specs
+
+
+def repository_checkout(repository_id: str) -> Path:
+    """Resolve a capture source without ever recording its host path."""
+    if repository_id == "FOUNDATION":
+        return ROOT
+    if repository_id == "WAYFARING":
+        configured = os.environ.get("WAYFARING_ROOT")
+        if configured:
+            candidate = Path(configured).expanduser().resolve()
+        else:
+            candidate = Path(
+                run_git("rev-parse", "--show-toplevel", cwd=parent_mine_root())
+            ).resolve()
+        if not (candidate / ".git").exists():
+            raise ProgramError(f"WAYFARING_ROOT is not a Git worktree: {candidate}")
+        return candidate
+    raise ProgramError(f"unsupported import repository {repository_id!r}")
+
+
+def normalized_repo_path(value: Any, label: str) -> str:
+    if not isinstance(value, str) or not value:
+        raise ProgramError(f"{label} must be a nonempty string")
+    path = PurePosixPath(value)
+    if path.is_absolute() or ".." in path.parts or str(path) in {"", "."}:
+        raise ProgramError(f"{label} must be normalized and repository-relative")
+    if path.as_posix() != value:
+        raise ProgramError(f"{label} must use canonical POSIX spelling")
+    try:
+        value.encode("utf-8", errors="strict")
+    except UnicodeEncodeError as exc:
+        raise ProgramError(f"{label} is not valid UTF-8") from exc
+    return value
+
+
+def commit_graph_relation(
+    graph: dict[str, tuple[str, list[str]]], earlier: str, later: str
+) -> str:
+    if earlier == later:
+        return "same_commit"
+    pending = [later]
+    seen: set[str] = set()
+    while pending:
+        current = pending.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        if current == earlier:
+            return "strict_ancestor"
+        node = graph.get(current)
+        if node is not None:
+            pending.extend(node[1])
+    return "unordered"
+
+
+def collect_commit_closure(
+    repo: Path, anchors: Iterable[str]
+) -> tuple[dict[str, bytes], dict[str, tuple[str, list[str]]]]:
+    raw_objects: dict[str, bytes] = {}
+    graph: dict[str, tuple[str, list[str]]] = {}
+    pending = list(dict.fromkeys(anchors))
+    while pending:
+        oid = pending.pop()
+        if oid in graph:
+            continue
+        raw = git_object_bytes(repo, oid, "commit")
+        tree, parents = parse_commit_object(raw)
+        raw_objects[oid] = raw
+        graph[oid] = (tree, parents)
+        pending.extend(parents)
+    return raw_objects, graph
+
+
+def capture_tree_path(
+    repo: Path, tree_oid: str, path_text: str, object_format: str
+) -> tuple[list[str], str, str, dict[str, bytes]]:
+    """Walk one source path and retain every tree needed to replay the walk."""
+    parts = normalized_repo_path(path_text, "source path").split("/")
+    tree_oids: list[str] = []
+    raw_trees: dict[str, bytes] = {}
+    current_tree = tree_oid
+    for index, part in enumerate(parts):
+        raw = git_object_bytes(repo, current_tree, "tree")
+        raw_trees[current_tree] = raw
+        tree_oids.append(current_tree)
+        wanted = part.encode("utf-8")
+        matches = [entry for entry in parse_tree_object(raw, object_format) if entry[1] == wanted]
+        if len(matches) != 1:
+            raise ProgramError(f"source path component {part!r} is absent or ambiguous in {path_text}")
+        mode, _, oid = matches[0]
+        final = index == len(parts) - 1
+        if final:
+            if mode not in {"100644", "100755"}:
+                raise ProgramError(
+                    f"historical import source must be a regular file, got mode {mode}: {path_text}"
+                )
+            return tree_oids, mode, oid, raw_trees
+        if mode != "40000":
+            raise ProgramError(f"source path traverses a non-tree component: {path_text}")
+        current_tree = oid
+    raise ProgramError(f"empty source path: {path_text}")
+
+
+def import_request_errors(request: Any, label: str) -> list[str]:
+    """Validate the capture request without pretending JSON Schema proves Git facts."""
+    errors: list[str] = []
+    if not isinstance(request, dict):
+        return [f"{label}: request must be an object"]
+    required = {
+        "schema_version", "id", "authority", "bundle_id", "purpose", "sources",
+        "packet_id", "causal_witnesses", "scope_limitations",
+    }
+    if set(request) != required:
+        errors.append(
+            f"{label}: request fields differ: missing={sorted(required - set(request))} "
+            f"extra={sorted(set(request) - required)}"
+        )
+    if request.get("schema_version") != 1:
+        errors.append(f"{label}: schema_version must be 1")
+    if not isinstance(request.get("id"), str) or not re.fullmatch(
+        r"LM-HISTORICAL-IMPORT-REQUEST-[A-Z0-9-]+", request.get("id", "")
+    ):
+        errors.append(f"{label}: invalid request id")
+    if request.get("authority") != "capture_request_only_non_promoting_no_credit":
+        errors.append(f"{label}: request authority is not creditless")
+    bundle_id = request.get("bundle_id")
+    if not isinstance(bundle_id, str) or not re.fullmatch(r"LMHI-[A-Z0-9-]+", bundle_id):
+        errors.append(f"{label}: invalid bundle_id {bundle_id!r}")
+    if not isinstance(request.get("packet_id"), str) or not re.fullmatch(
+        r"[A-Z0-9][A-Z0-9_-]*", request.get("packet_id", "")
+    ):
+        errors.append(f"{label}: invalid packet_id {request.get('packet_id')!r}")
+    if not str(request.get("purpose", "")).strip():
+        errors.append(f"{label}: purpose must contain non-whitespace text")
+    limitations = request.get("scope_limitations")
+    if (
+        not isinstance(limitations, list)
+        or not limitations
+        or any(not isinstance(item, str) or not item.strip() for item in limitations)
+    ):
+        errors.append(f"{label}: scope_limitations must be nonempty strings")
+    sources = request.get("sources")
+    if not isinstance(sources, list) or not sources:
+        return errors + [f"{label}: sources must be a nonempty array"]
+    source_ids: list[Any] = []
+    source_keys: list[tuple[Any, Any, Any]] = []
+    source_required = {
+        "id", "repository", "commit", "path", "expected_blob_oid", "expected_sha256",
+        "expected_bytes", "observed_ref", "intended_role", "why",
+    }
+    for index, source in enumerate(sources):
+        source_label = f"{label}.sources[{index}]"
+        if not isinstance(source, dict):
+            errors.append(f"{source_label}: source must be an object")
+            continue
+        if set(source) != source_required:
+            errors.append(
+                f"{source_label}: fields differ: missing={sorted(source_required - set(source))} "
+                f"extra={sorted(set(source) - source_required)}"
+            )
+        source_id = source.get("id")
+        if not isinstance(source_id, str) or not re.fullmatch(r"IMPQ-[0-9]{3,4}", source_id):
+            errors.append(f"{source_label}: invalid source id {source_id!r}")
+        source_ids.append(source_id)
+        repository = source.get("repository")
+        if repository not in {"FOUNDATION", "WAYFARING"}:
+            errors.append(f"{source_label}: unsupported repository {repository!r}")
+        commit = source.get("commit")
+        if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
+            errors.append(f"{source_label}: invalid commit {commit!r}")
+        try:
+            path_text = normalized_repo_path(source.get("path"), f"{source_label}.path")
+        except ProgramError as exc:
+            errors.append(str(exc))
+            path_text = source.get("path")
+        source_keys.append((repository, commit, path_text))
+        if not isinstance(source.get("expected_blob_oid"), str) or not COMMIT_RE.fullmatch(
+            source.get("expected_blob_oid", "")
+        ):
+            errors.append(f"{source_label}: invalid expected_blob_oid")
+        if not isinstance(source.get("expected_sha256"), str) or not SHA256_RE.fullmatch(
+            source.get("expected_sha256", "")
+        ):
+            errors.append(f"{source_label}: invalid expected_sha256")
+        if not isinstance(source.get("expected_bytes"), int) or source.get("expected_bytes") < 0:
+            errors.append(f"{source_label}: expected_bytes must be nonnegative")
+        observed_ref = source.get("observed_ref")
+        if observed_ref is not None and (
+            not isinstance(observed_ref, str)
+            or not re.fullmatch(r"refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*", observed_ref)
+            or observed_ref.endswith("/")
+            or ".." in observed_ref
+            or "/." in observed_ref
+        ):
+            errors.append(f"{source_label}: observed_ref must be null or a full branch ref")
+        if source.get("intended_role") not in LM_EVIDENCE_SOURCE_ROLES:
+            errors.append(f"{source_label}: intended_role is not a ledger source role")
+        if not isinstance(source.get("why"), str) or not source.get("why").strip():
+            errors.append(f"{source_label}: why is required")
+    if source_ids != sorted(source_ids):
+        errors.append(f"{label}: sources must be sorted by id")
+    if len(source_ids) != len(set(source_ids)):
+        errors.append(f"{label}: duplicate source ids")
+    if len(source_keys) != len(set(source_keys)):
+        errors.append(f"{label}: duplicate source identities")
+    known_ids = set(source_ids)
+    witnesses = request.get("causal_witnesses")
+    if not isinstance(witnesses, list):
+        return errors + [f"{label}: causal_witnesses must be an array"]
+    witness_ids: list[Any] = []
+    for index, witness in enumerate(witnesses):
+        witness_label = f"{label}.causal_witnesses[{index}]"
+        if not isinstance(witness, dict) or set(witness) != {
+            "id", "earlier_source_id", "later_source_id", "relation"
+        }:
+            errors.append(f"{witness_label}: malformed witness")
+            continue
+        witness_ids.append(witness.get("id"))
+        if not isinstance(witness.get("id"), str) or not re.fullmatch(
+            r"LMCW-[A-Z0-9-]+", witness.get("id", "")
+        ):
+            errors.append(f"{witness_label}: invalid witness id")
+        if witness.get("earlier_source_id") not in known_ids or witness.get("later_source_id") not in known_ids:
+            errors.append(f"{witness_label}: witness references an unknown source")
+        if witness.get("earlier_source_id") == witness.get("later_source_id"):
+            errors.append(f"{witness_label}: witness cannot relate a source to itself")
+        if witness.get("relation") not in {"strict_ancestor", "same_commit", "unordered"}:
+            errors.append(f"{witness_label}: invalid relation")
+    if witness_ids != sorted(witness_ids) or len(witness_ids) != len(set(witness_ids)):
+        errors.append(f"{label}: witness ids must be sorted and unique")
+    return sorted(set(errors))
+
+
 def record_sha256(value: Any) -> str:
     """Hash one JSON value with the repository's canonical serialization."""
     return hashlib.sha256(stable_json(value).encode("utf-8")).hexdigest()
@@ -874,6 +1244,11 @@ def matching_packet_artifacts(packet: dict[str, Any], spec: dict[str, Any]) -> l
 def artifact_matches_gate_spec(
     artifact: dict[str, Any], spec: dict[str, Any]
 ) -> bool:
+    if (
+        artifact.get("kind") in NON_PROMOTING_ARTIFACT_KINDS
+        or is_living_mind_import_path(artifact.get("path"))
+    ):
+        return False
     kinds = set(spec.get("kinds", []))
     gate_roles = set(spec.get("gate_roles", []))
     return (
@@ -960,6 +1335,8 @@ def artifact_matches_receipt_errors(
         or receipt.get("id") != receipt_id
     ):
         return [f"unknown or wrong artifact receipt event {receipt_id}"]
+    if is_non_promoting_artifact_event(receipt):
+        return [f"historical import receipt {receipt_id} is permanently non-promoting"]
     errors: list[str] = []
     if available_at_commit is not None:
         intro = event_intro_commit(receipt)
@@ -2853,6 +3230,10 @@ def architecture_validation_errors(
                     errors.append(f"experiment ladder {step_id}: closure artifact differs from preregistration")
                 commit = artifact.get("commit")
                 path_text = artifact.get("path")
+                if is_living_mind_import_path(path_text):
+                    errors.append(
+                        f"experiment ladder {step_id}: historical import custody cannot close a rung"
+                    )
                 if status in closed_evidence and path_text in regression_paths:
                     errors.append(
                         f"experiment ladder {step_id}: instrument regression cannot close a terminal rung"
@@ -2892,6 +3273,10 @@ def architecture_validation_errors(
                         )
                 event = events.get(event_id)
                 payload = event.get("payload", {}) if isinstance(event, dict) else {}
+                if payload.get("kind") in NON_PROMOTING_ARTIFACT_KINDS:
+                    errors.append(
+                        f"experiment ladder {step_id}: non-promoting receipt cannot close a rung"
+                    )
                 if (
                     not event
                     or event.get("kind") != "artifact"
@@ -3022,6 +3407,656 @@ def architecture_validation_errors(
     return sorted(set(errors))
 
 
+def is_living_mind_import_path(value: Any) -> bool:
+    if not isinstance(value, str) or not value:
+        return False
+    raw_path = Path(value).expanduser()
+    if raw_path.is_absolute():
+        try:
+            value = raw_path.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return False
+
+    def lexical_import_path(path_text: str) -> bool:
+        parts: list[str] = []
+        for part in path_text.replace("\\", "/").split("/"):
+            if part in {"", "."}:
+                continue
+            if part == "..":
+                if parts:
+                    parts.pop()
+                continue
+            parts.append(part)
+        normalized = "/".join(parts)
+        return normalized == "program/imports/living_mind" or normalized.startswith(
+            "program/imports/living_mind/"
+        )
+
+    if lexical_import_path(value):
+        return True
+    try:
+        resolved_relative = (ROOT / value).resolve().relative_to(ROOT.resolve()).as_posix()
+    except (OSError, ValueError):
+        return False
+    return lexical_import_path(resolved_relative)
+
+
+def is_non_promoting_artifact_event(event: Any) -> bool:
+    if not isinstance(event, dict) or event.get("kind") != "artifact":
+        return False
+    payload = event.get("payload", {})
+    return isinstance(payload, dict) and (
+        payload.get("kind") in NON_PROMOTING_ARTIFACT_KINDS
+        or is_living_mind_import_path(payload.get("path"))
+    )
+
+
+def living_mind_import_payload_contract_errors(
+    bundle_id: str, item: dict[str, Any], label: str
+) -> list[str]:
+    kind = item.get("kind")
+    repository_id = item.get("repository")
+    path_text = item.get("path")
+    expected_git_type = {
+        "source_blob": "blob",
+        "commit_proof": "commit",
+        "tree_proof": "tree",
+    }.get(kind)
+    errors: list[str] = []
+    if item.get("git_type") != expected_git_type:
+        errors.append(f"{label}: payload kind/git_type pairing is invalid")
+    expected_path: str | None = None
+    if kind == "commit_proof":
+        expected_path = (
+            f"program/imports/living_mind/{bundle_id}/proof/{repository_id}/"
+            f"commits/{item.get('git_oid')}.raw"
+        )
+    elif kind == "tree_proof":
+        expected_path = (
+            f"program/imports/living_mind/{bundle_id}/proof/{repository_id}/"
+            f"trees/{item.get('git_oid')}.raw"
+        )
+    elif kind == "source_blob" and isinstance(path_text, str) and re.fullmatch(
+        rf"program/imports/living_mind/{re.escape(bundle_id)}/objects/IMPQ-[0-9]{{3,4}}\.raw",
+        path_text,
+    ):
+        expected_path = path_text
+    if expected_path is None or path_text != expected_path:
+        errors.append(f"{label}: payload path is not canonical for its kind and oid")
+    return errors
+
+
+def living_mind_import_validation_errors(
+    schema: dict[str, Any], events: dict[str, dict[str, Any]]
+) -> tuple[list[str], dict[str, dict[str, Any]]]:
+    """Verify every import solely from Foundation-held bytes and Git proofs."""
+    errors: list[str] = []
+    imports: dict[str, dict[str, Any]] = {}
+    import_role_enum = (
+        schema.get("properties", {}).get("sources", {}).get("items", {})
+        .get("properties", {}).get("intended_role", {}).get("enum", [])
+    )
+    if set(import_role_enum) != LM_EVIDENCE_SOURCE_ROLES:
+        errors.append("living_mind import source-role vocabulary drifts from foundationctl")
+    specs: dict[str, dict[str, Any]] = {}
+    try:
+        specs = repository_specs()
+    except ProgramError as exc:
+        errors.append(str(exc))
+    if not LM_IMPORT_ROOT.exists():
+        return sorted(set(errors)), imports
+    tracked_paths = set(run_git("ls-files", check=False).splitlines())
+    head = run_git("rev-parse", "HEAD")
+    root_children = sorted(LM_IMPORT_ROOT.iterdir(), key=lambda path: path.name)
+    for stray in root_children:
+        if not stray.is_dir() or stray.is_symlink():
+            errors.append(
+                f"{stray.relative_to(ROOT)}: import root may contain only regular bundle directories"
+            )
+            continue
+        bundle_id = stray.name
+        manifest_path = stray / "manifest.json"
+        manifest_rel = str(manifest_path.relative_to(ROOT))
+        if manifest_path.is_symlink() or not manifest_path.is_file():
+            errors.append(f"{manifest_rel}: missing regular manifest")
+            continue
+        try:
+            manifest = read_json(manifest_path)
+        except ProgramError as exc:
+            errors.append(str(exc))
+            continue
+        manifest_errors = schema_errors(manifest, schema, manifest_rel)
+        errors.extend(manifest_errors)
+        if manifest_errors or not isinstance(manifest, dict):
+            continue
+        if manifest.get("id") != bundle_id:
+            errors.append(f"{manifest_rel}: bundle directory must equal manifest id")
+        if manifest_rel not in tracked_paths:
+            errors.append(f"{manifest_rel}: import manifest is not tracked at HEAD")
+        for binding_name in ("request_binding", "capture_binding"):
+            binding = manifest.get(binding_name, {})
+            source = dict(binding) if isinstance(binding, dict) else {}
+            source["repository"] = "FOUNDATION"
+            errors.extend(
+                living_mind_source_object_errors(source, f"{manifest_rel}.{binding_name}")
+            )
+
+        request_binding = manifest.get("request_binding", {})
+        request: dict[str, Any] | None = None
+        try:
+            request_bytes = committed_file_bytes(
+                request_binding["commit"], request_binding["path"]
+            )
+            request = (
+                json.loads(
+                    request_bytes.decode("utf-8"), object_pairs_hook=reject_duplicate_json_keys
+                )
+                if request_bytes is not None
+                else None
+            )
+        except (KeyError, UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError) as exc:
+            errors.append(f"{manifest_rel}: import request cannot be parsed: {exc}")
+        if request is not None:
+            errors.extend(import_request_errors(request, request_binding.get("path", "request")))
+            if request.get("bundle_id") != bundle_id:
+                errors.append(f"{manifest_rel}: request bundle id differs from manifest")
+
+        inventory = manifest.get("payload_inventory", [])
+        inventory_paths = [item.get("path") for item in inventory if isinstance(item, dict)]
+        if inventory_paths != sorted(inventory_paths):
+            errors.append(f"{manifest_rel}: payload inventory must be sorted by path")
+        if len(inventory_paths) != len(set(inventory_paths)):
+            errors.append(f"{manifest_rel}: duplicate payload inventory paths")
+        if manifest.get("bundle_payload_sha256") != record_sha256(inventory):
+            errors.append(f"{manifest_rel}: bundle payload digest mismatch")
+        actual_paths: list[str] = []
+        expected_directory_paths: set[str] = {str(stray.relative_to(ROOT))}
+        for expected_path in [manifest_rel] + inventory_paths:
+            parent = PurePosixPath(expected_path).parent
+            bundle_root_path = PurePosixPath(str(stray.relative_to(ROOT)))
+            while parent != bundle_root_path.parent and parent != PurePosixPath("."):
+                if str(parent).startswith(str(bundle_root_path)):
+                    expected_directory_paths.add(parent.as_posix())
+                if parent == bundle_root_path:
+                    break
+                parent = parent.parent
+        for candidate in sorted(stray.rglob("*")):
+            if candidate.is_symlink():
+                errors.append(f"{candidate.relative_to(ROOT)}: symlinks are forbidden in import bundles")
+            if candidate.is_file() or candidate.is_symlink():
+                actual_paths.append(str(candidate.relative_to(ROOT)))
+            elif candidate.is_dir():
+                if str(candidate.relative_to(ROOT)) not in expected_directory_paths:
+                    errors.append(
+                        f"{candidate.relative_to(ROOT)}: undeclared directory in import bundle"
+                    )
+            else:
+                errors.append(
+                    f"{candidate.relative_to(ROOT)}: special filesystem object in import bundle"
+                )
+        expected_paths = sorted([manifest_rel] + inventory_paths)
+        head_bundle_inventory = committed_tree_blob_inventory(head, expected_paths)
+        if actual_paths != expected_paths:
+            errors.append(
+                f"{manifest_rel}: bundle tree differs from exact inventory: "
+                f"missing={sorted(set(expected_paths) - set(actual_paths))} "
+                f"extra={sorted(set(actual_paths) - set(expected_paths))}"
+            )
+        head_tree_proc = subprocess.run(
+            ["git", "ls-tree", "-r", "-z", head, "--", str(stray.relative_to(ROOT))],
+            cwd=ROOT,
+            capture_output=True,
+            check=False,
+        )
+        head_tree_entries: dict[str, tuple[str, str]] = {}
+        if head_tree_proc.returncode:
+            errors.append(f"{manifest_rel}: cannot read committed bundle tree")
+        else:
+            for raw_entry in head_tree_proc.stdout.split(b"\0"):
+                if not raw_entry or b"\t" not in raw_entry:
+                    continue
+                metadata, raw_path = raw_entry.split(b"\t", 1)
+                parts = metadata.decode("ascii", errors="replace").split()
+                path_text = raw_path.decode("utf-8", errors="surrogateescape")
+                if len(parts) != 3:
+                    errors.append(f"{manifest_rel}: malformed committed tree entry")
+                    continue
+                head_tree_entries[path_text] = (parts[0], parts[1])
+            if sorted(head_tree_entries) != expected_paths:
+                errors.append(
+                    f"{manifest_rel}: committed bundle tree differs from exact inventory: "
+                    f"missing={sorted(set(expected_paths) - set(head_tree_entries))} "
+                    f"extra={sorted(set(head_tree_entries) - set(expected_paths))}"
+                )
+            for path_text, (mode, object_type) in head_tree_entries.items():
+                if mode not in {"100644", "100755"} or object_type != "blob":
+                    errors.append(
+                        f"{manifest_rel}: committed bundle entry is not a regular blob: "
+                        f"{path_text} mode={mode} type={object_type}"
+                    )
+        manifest_head = head_bundle_inventory.get(manifest_rel)
+        if manifest_head is None or (manifest_head[1], manifest_head[2]) != (
+            sha256_file(manifest_path), manifest_path.stat().st_size
+        ):
+            errors.append(f"{manifest_rel}: live manifest differs from current HEAD")
+
+        repository_rows = manifest.get("origin_repositories", [])
+        repository_index = {
+            row.get("id"): row for row in repository_rows if isinstance(row, dict)
+        }
+        if len(repository_index) != len(repository_rows):
+            errors.append(f"{manifest_rel}: duplicate origin repository ids")
+        source_rows = manifest.get("sources", [])
+        source_ids = [row.get("id") for row in source_rows if isinstance(row, dict)]
+        if source_ids != sorted(source_ids) or len(source_ids) != len(set(source_ids)):
+            errors.append(f"{manifest_rel}: source ids must be sorted and unique")
+        source_index = {
+            row.get("id"): row for row in source_rows if isinstance(row, dict)
+        }
+        source_keys = [
+            (row.get("repository"), row.get("commit"), row.get("path"))
+            for row in source_rows if isinstance(row, dict)
+        ]
+        if len(source_keys) != len(set(source_keys)):
+            errors.append(f"{manifest_rel}: duplicate historical source identities")
+        expected_source_blob_paths = {
+            f"program/imports/living_mind/{bundle_id}/objects/{source_id}.raw"
+            for source_id in source_ids
+            if isinstance(source_id, str)
+        }
+        declared_custody_paths = [
+            row.get("custody_path") for row in source_rows if isinstance(row, dict)
+        ]
+        if set(declared_custody_paths) != expected_source_blob_paths or len(
+            declared_custody_paths
+        ) != len(set(declared_custody_paths)):
+            errors.append(
+                f"{manifest_rel}: source custody paths must be one-to-one and derived from source ids"
+            )
+
+        payload_bytes: dict[str, bytes] = {}
+        payload_rows: dict[str, dict[str, Any]] = {}
+        proof_object_keys = [
+            (item.get("repository"), item.get("git_type"), item.get("git_oid"))
+            for item in inventory
+            if isinstance(item, dict) and item.get("kind") in {"commit_proof", "tree_proof"}
+        ]
+        if len(proof_object_keys) != len(set(proof_object_keys)):
+            errors.append(f"{manifest_rel}: duplicate Git proof objects")
+        inventory_source_blob_paths = {
+            item.get("path") for item in inventory
+            if isinstance(item, dict) and item.get("kind") == "source_blob"
+        }
+        if inventory_source_blob_paths != expected_source_blob_paths:
+            errors.append(
+                f"{manifest_rel}: source-blob inventory differs from manifest sources: "
+                f"missing={sorted(expected_source_blob_paths - inventory_source_blob_paths)} "
+                f"extra={sorted(inventory_source_blob_paths - expected_source_blob_paths)}"
+            )
+        for index, item in enumerate(inventory):
+            if not isinstance(item, dict):
+                continue
+            item_label = f"{manifest_rel}.payload_inventory[{index}]"
+            path_text = item.get("path")
+            if not isinstance(path_text, str) or not path_text.startswith(
+                f"program/imports/living_mind/{bundle_id}/"
+            ):
+                errors.append(f"{item_label}: payload path escapes its bundle")
+                continue
+            try:
+                normalized_repo_path(path_text, f"{item_label}.path")
+            except ProgramError as exc:
+                errors.append(str(exc))
+                continue
+            path = ROOT / path_text
+            if path_text not in tracked_paths:
+                errors.append(f"{item_label}: payload is not tracked at HEAD")
+            if path.is_symlink() or not path.is_file():
+                errors.append(f"{item_label}: payload is not a regular file")
+                continue
+            content = path.read_bytes()
+            committed_item = head_bundle_inventory.get(path_text)
+            if committed_item is None or (committed_item[1], committed_item[2]) != (
+                hashlib.sha256(content).hexdigest(), len(content)
+            ):
+                errors.append(f"{item_label}: payload differs from current HEAD")
+            if (hashlib.sha256(content).hexdigest(), len(content)) != (
+                item.get("sha256"), item.get("bytes")
+            ):
+                errors.append(f"{item_label}: payload SHA-256/byte count mismatch")
+            repository_id = item.get("repository")
+            repo_row = repository_index.get(repository_id, {})
+            object_format = repo_row.get("object_format")
+            errors.extend(living_mind_import_payload_contract_errors(bundle_id, item, item_label))
+            try:
+                recomputed_oid = git_object_oid(item.get("git_type"), content, object_format)
+            except (ProgramError, TypeError) as exc:
+                errors.append(f"{item_label}: cannot recompute Git object id: {exc}")
+                recomputed_oid = None
+            if recomputed_oid != item.get("git_oid"):
+                errors.append(f"{item_label}: Git object id mismatch")
+            payload_bytes[path_text] = content
+            payload_rows[path_text] = item
+
+        graphs: dict[str, dict[str, tuple[str, list[str]]]] = {}
+        tree_maps: dict[str, dict[str, bytes]] = {}
+        for repository_id, repo_row in repository_index.items():
+            repo_label = f"{manifest_rel}.origin_repositories[{repository_id}]"
+            if repository_id not in specs:
+                errors.append(f"{repo_label}: unknown registered repository")
+                continue
+            if repo_row.get("registered_root_commit") != specs[repository_id]["root_commit"]:
+                errors.append(f"{repo_label}: registered root commit drifts from registry")
+            if repo_row.get("canonical_ref") != specs[repository_id]["canonical_ref"]:
+                errors.append(f"{repo_label}: canonical ref drifts from registry")
+            object_format = repo_row.get("object_format")
+            commit_rows = [
+                item for item in inventory
+                if isinstance(item, dict)
+                and item.get("repository") == repository_id
+                and item.get("kind") == "commit_proof"
+            ]
+            tree_rows = [
+                item for item in inventory
+                if isinstance(item, dict)
+                and item.get("repository") == repository_id
+                and item.get("kind") == "tree_proof"
+            ]
+            graph: dict[str, tuple[str, list[str]]] = {}
+            for item in commit_rows:
+                oid = item.get("git_oid")
+                content = payload_bytes.get(item.get("path"))
+                if not isinstance(oid, str) or content is None:
+                    continue
+                try:
+                    graph[oid] = parse_commit_object(content)
+                except (ProgramError, UnicodeDecodeError) as exc:
+                    errors.append(f"{repo_label}: malformed commit proof {oid}: {exc}")
+            graphs[repository_id] = graph
+            tree_map = {
+                item.get("git_oid"): payload_bytes[item.get("path")]
+                for item in tree_rows
+                if isinstance(item.get("git_oid"), str) and item.get("path") in payload_bytes
+            }
+            tree_maps[repository_id] = tree_map
+            anchors = set(repo_row.get("source_commits", [])) | {
+                item.get("commit")
+                for item in repo_row.get("captured_ref_tips", [])
+                if isinstance(item, dict)
+            }
+            reachable: set[str] = set()
+            pending = list(anchors)
+            while pending:
+                oid = pending.pop()
+                if oid in reachable:
+                    continue
+                reachable.add(oid)
+                node = graph.get(oid)
+                if node is None:
+                    errors.append(f"{repo_label}: missing commit proof {oid}")
+                    continue
+                pending.extend(node[1])
+            if reachable != set(graph):
+                errors.append(
+                    f"{repo_label}: commit proof closure has missing or disconnected objects: "
+                    f"missing={sorted(reachable - set(graph))} extra={sorted(set(graph) - reachable)}"
+                )
+            roots = sorted(oid for oid, (_, parents) in graph.items() if not parents)
+            if roots != repo_row.get("captured_root_commits"):
+                errors.append(f"{repo_label}: captured root set differs from commit graph")
+            if roots != [repo_row.get("registered_root_commit")]:
+                errors.append(
+                    f"{repo_label}: captured history must have exactly the registered repository root"
+                )
+            expected_source_commits = sorted({
+                source.get("commit")
+                for source in source_rows
+                if isinstance(source, dict) and source.get("repository") == repository_id
+            })
+            if repo_row.get("source_commits") != expected_source_commits:
+                errors.append(f"{repo_label}: source commit set differs from source rows")
+            ref_rows = repo_row.get("captured_ref_tips", [])
+            ref_names = [item.get("ref") for item in ref_rows if isinstance(item, dict)]
+            if ref_names != sorted(ref_names) or len(ref_names) != len(set(ref_names)):
+                errors.append(f"{repo_label}: captured refs must be sorted and unique")
+            for ref_row in ref_rows:
+                if not isinstance(ref_row, dict) or ref_row.get("commit") not in graph:
+                    errors.append(f"{repo_label}: captured ref tip lacks commit proof")
+            expected_ref_names = {
+                repo_row.get("canonical_ref")
+            } | {
+                ref
+                for source in source_rows
+                if isinstance(source, dict) and source.get("repository") == repository_id
+                for ref in source.get("observed_refs", [])
+                if isinstance(ref, str)
+            }
+            if set(ref_names) != expected_ref_names:
+                errors.append(f"{repo_label}: captured branch set differs from canonical/requested refs")
+            registered_root = repo_row.get("registered_root_commit")
+            for anchor in expected_source_commits + [
+                row.get("commit") for row in ref_rows if isinstance(row, dict)
+            ]:
+                if not isinstance(anchor, str) or commit_graph_relation(
+                    graph, registered_root, anchor
+                ) not in {"same_commit", "strict_ancestor"}:
+                    errors.append(
+                        f"{repo_label}: source/ref anchor {anchor!r} does not descend from registered root"
+                    )
+            del object_format
+
+        used_trees: dict[str, set[str]] = {repository_id: set() for repository_id in repository_index}
+        for index, source in enumerate(source_rows):
+            if not isinstance(source, dict):
+                continue
+            source_label = f"{manifest_rel}.sources[{index}]"
+            repository_id = source.get("repository")
+            repo_row = repository_index.get(repository_id, {})
+            graph = graphs.get(repository_id, {})
+            tree_map = tree_maps.get(repository_id, {})
+            object_format = repo_row.get("object_format")
+            commit_node = graph.get(source.get("commit"))
+            if commit_node is None:
+                errors.append(f"{source_label}: source commit lacks proof")
+                continue
+            try:
+                parts = normalized_repo_path(source.get("path"), f"{source_label}.path").split("/")
+            except ProgramError as exc:
+                errors.append(str(exc))
+                continue
+            current_tree = commit_node[0]
+            declared_tree_path = source.get("tree_path_oids", [])
+            if not isinstance(declared_tree_path, list) or len(declared_tree_path) != len(parts):
+                errors.append(f"{source_label}: tree path length differs from source path")
+                continue
+            final_mode: str | None = None
+            final_oid: str | None = None
+            for part_index, part in enumerate(parts):
+                if declared_tree_path[part_index] != current_tree:
+                    errors.append(f"{source_label}: declared tree path does not follow commit tree")
+                    break
+                raw_tree = tree_map.get(current_tree)
+                if raw_tree is None:
+                    errors.append(f"{source_label}: missing tree proof {current_tree}")
+                    break
+                used_trees.setdefault(repository_id, set()).add(current_tree)
+                try:
+                    matches = [
+                        item for item in parse_tree_object(raw_tree, object_format)
+                        if item[1] == part.encode("utf-8")
+                    ]
+                except (ProgramError, UnicodeEncodeError) as exc:
+                    errors.append(f"{source_label}: malformed tree proof: {exc}")
+                    break
+                if len(matches) != 1:
+                    errors.append(f"{source_label}: path component is absent or ambiguous")
+                    break
+                mode, _, oid = matches[0]
+                if part_index == len(parts) - 1:
+                    final_mode, final_oid = mode, oid
+                elif mode != "40000":
+                    errors.append(f"{source_label}: path traverses non-tree mode {mode}")
+                    break
+                else:
+                    current_tree = oid
+            if final_mode != source.get("mode") or final_mode not in {"100644", "100755"}:
+                errors.append(f"{source_label}: final file mode mismatch or is not regular")
+            if final_oid != source.get("blob_oid"):
+                errors.append(f"{source_label}: commit/tree/path does not identify declared blob")
+            custody_path = source.get("custody_path")
+            custody_row = payload_rows.get(custody_path, {})
+            custody_bytes = payload_bytes.get(custody_path)
+            if (
+                custody_row.get("kind") != "source_blob"
+                or custody_row.get("repository") != repository_id
+                or custody_row.get("git_type") != "blob"
+                or custody_row.get("git_oid") != source.get("blob_oid")
+                or custody_bytes is None
+            ):
+                errors.append(f"{source_label}: custody payload does not identify source blob")
+            elif (hashlib.sha256(custody_bytes).hexdigest(), len(custody_bytes)) != (
+                source.get("sha256"), source.get("bytes")
+            ):
+                errors.append(f"{source_label}: custody bytes differ from source identity")
+            observed_refs = source.get("observed_refs", [])
+            ref_tips = {
+                item.get("ref"): item.get("commit")
+                for item in repo_row.get("captured_ref_tips", [])
+                if isinstance(item, dict)
+            }
+            canonical_tip = ref_tips.get(repo_row.get("canonical_ref"))
+            canonical_relation = commit_graph_relation(
+                graph, source.get("commit"), canonical_tip
+            ) if isinstance(canonical_tip, str) else "unordered"
+            expected_canonical_reachability = (
+                "reachable"
+                if canonical_relation in {"same_commit", "strict_ancestor"}
+                else "not_reachable"
+            )
+            if source.get("canonical_reachability") != expected_canonical_reachability:
+                errors.append(f"{source_label}: canonical reachability differs from preserved graph")
+            for ref in observed_refs:
+                tip = ref_tips.get(ref)
+                if tip is None or commit_graph_relation(graph, source.get("commit"), tip) not in {
+                    "same_commit", "strict_ancestor"
+                }:
+                    errors.append(f"{source_label}: observed ref reachability is not proven")
+        for repository_id, tree_map in tree_maps.items():
+            if used_trees.get(repository_id, set()) != set(tree_map):
+                errors.append(
+                    f"{manifest_rel}: {repository_id} tree proof set has missing or unused objects"
+                )
+
+        witnesses = manifest.get("causal_witnesses", [])
+        witness_ids = [item.get("id") for item in witnesses if isinstance(item, dict)]
+        if witness_ids != sorted(witness_ids) or len(witness_ids) != len(set(witness_ids)):
+            errors.append(f"{manifest_rel}: causal witness ids must be sorted and unique")
+        for witness in witnesses:
+            if not isinstance(witness, dict):
+                continue
+            earlier = source_index.get(witness.get("earlier_source_id"))
+            later = source_index.get(witness.get("later_source_id"))
+            if not earlier or not later:
+                errors.append(f"{manifest_rel}: causal witness references unknown source")
+                continue
+            relation = "unordered"
+            if earlier.get("repository") == later.get("repository"):
+                relation = commit_graph_relation(
+                    graphs.get(earlier.get("repository"), {}),
+                    earlier.get("commit"),
+                    later.get("commit"),
+                )
+            if relation != witness.get("relation"):
+                errors.append(f"{manifest_rel}: causal witness differs from preserved graph")
+
+        if request is not None:
+            if manifest.get("packet_id") != request.get("packet_id"):
+                errors.append(f"{manifest_rel}: packet id differs from request")
+            requested_sources = {item.get("id"): item for item in request.get("sources", [])}
+            if set(requested_sources) != set(source_index):
+                errors.append(f"{manifest_rel}: manifest source set differs from request")
+            for source_id, requested in requested_sources.items():
+                actual = source_index.get(source_id, {})
+                expected_identity = (
+                    requested.get("repository"), requested.get("commit"), requested.get("path"),
+                    requested.get("expected_blob_oid"), requested.get("expected_sha256"),
+                    requested.get("expected_bytes"),
+                )
+                actual_identity = (
+                    actual.get("repository"), actual.get("commit"), actual.get("path"),
+                    actual.get("blob_oid"), actual.get("sha256"), actual.get("bytes"),
+                )
+                if expected_identity != actual_identity:
+                    errors.append(f"{manifest_rel}: source {source_id} differs from frozen request")
+                expected_refs = [requested["observed_ref"]] if requested.get("observed_ref") else []
+                if actual.get("observed_refs") != expected_refs:
+                    errors.append(f"{manifest_rel}: source {source_id} ref observation drifts")
+                if actual.get("intended_role") != requested.get("intended_role"):
+                    errors.append(f"{manifest_rel}: source {source_id} intended role drifts")
+            if request.get("causal_witnesses") != witnesses:
+                errors.append(f"{manifest_rel}: causal witness set differs from request")
+
+        imports[bundle_id] = {
+            "manifest": manifest,
+            "manifest_path": manifest_rel,
+            "sources": source_index,
+            "graphs": graphs,
+            "receipt_event_id": None,
+        }
+
+    import_events: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for event_id, event in events.items():
+        payload = event.get("payload", {})
+        if event.get("kind") != "artifact" or payload.get("kind") != LM_IMPORT_ARTIFACT_KIND:
+            continue
+        bundle_id = payload.get("bundle_id")
+        import_events.setdefault(bundle_id, []).append((event_id, event))
+    for bundle_id, event_rows in import_events.items():
+        if bundle_id not in imports:
+            errors.append(f"import receipt names unknown bundle {bundle_id}")
+            continue
+        if len(event_rows) != 1:
+            errors.append(f"import bundle {bundle_id} has duplicate receipt events")
+            continue
+        event_id, event = event_rows[0]
+        payload = event.get("payload", {})
+        manifest = imports[bundle_id]["manifest"]
+        manifest_path = imports[bundle_id]["manifest_path"]
+        manifest_file = ROOT / manifest_path
+        expected_payload = {
+            "kind": LM_IMPORT_ARTIFACT_KIND,
+            "path": manifest_path,
+            "repo": "foundation",
+            "sha256": sha256_file(manifest_file),
+            "bytes": manifest_file.stat().st_size,
+            "bundle_id": bundle_id,
+            "bundle_payload_sha256": manifest.get("bundle_payload_sha256"),
+            "source_count": len(manifest.get("sources", [])),
+            "non_promoting": True,
+            "request_commit": manifest.get("request_binding", {}).get("commit"),
+            "request_path": manifest.get("request_binding", {}).get("path"),
+            "claim": LM_IMPORT_RECEIPT_CLAIM,
+        }
+        expected_keys = set(expected_payload) | {"session", "role"}
+        if set(payload) != expected_keys:
+            errors.append(
+                f"import receipt {event_id} payload fields differ: "
+                f"missing={sorted(expected_keys - set(payload))} "
+                f"extra={sorted(set(payload) - expected_keys)}"
+            )
+        if event.get("packet") != manifest.get("packet_id"):
+            errors.append(f"import receipt {event_id} packet mismatch")
+        if not isinstance(payload.get("session"), str) or not payload.get("session"):
+            errors.append(f"import receipt {event_id} lacks a session")
+        if payload.get("role") not in {"author", "builder", "integrator", "auditor", "scout"}:
+            errors.append(f"import receipt {event_id} has an invalid custody role")
+        for field, expected in expected_payload.items():
+            if payload.get(field) != expected:
+                errors.append(f"import receipt {event_id} {field} mismatch")
+        imports[bundle_id]["receipt_event_id"] = event_id
+    return sorted(set(errors)), imports
+
+
 def living_mind_source_object_errors(source: Any, label: str) -> list[str]:
     """Verify that one evidence pointer names immutable bytes in this Git object store."""
     errors: list[str] = []
@@ -3062,6 +4097,7 @@ def living_mind_evidence_validation_errors(
     schema: dict[str, Any],
     architecture: dict[str, Any],
     claims: dict[str, dict[str, Any]],
+    imports: dict[str, dict[str, Any]] | None = None,
 ) -> list[str]:
     """Validate the creditless Living Mind reconciliation spine.
 
@@ -3080,7 +4116,25 @@ def living_mind_evidence_validation_errors(
     )
     if set(relation_enum) != LM_EVIDENCE_RELATION_TYPES:
         errors.append("living_mind evidence relation vocabulary drifts from foundationctl")
+    source_role_enum = (
+        schema.get("properties", {}).get("records", {}).get("items", {})
+        .get("properties", {}).get("source_objects", {}).get("items", {})
+        .get("properties", {}).get("role", {}).get("enum", [])
+    )
+    if set(source_role_enum) != LM_EVIDENCE_SOURCE_ROLES:
+        errors.append("living_mind evidence source-role vocabulary drifts from foundationctl")
     tracked_paths = set(run_git("ls-files", check=False).splitlines())
+    import_index = imports or {}
+    origin_graphs: dict[str, dict[str, tuple[str, list[str]]]] = {}
+    for bundle_id, bundle in import_index.items():
+        for repository_id, graph in bundle.get("graphs", {}).items():
+            merged = origin_graphs.setdefault(repository_id, {})
+            for oid, node in graph.items():
+                if oid in merged and merged[oid] != node:
+                    errors.append(
+                        f"Living Mind import graph {repository_id}:{oid} drifts across bundles"
+                    )
+                merged[oid] = node
 
     architecture_binding = evidence.get("architecture_binding", {})
     binding_source = dict(architecture_binding) if isinstance(architecture_binding, dict) else {}
@@ -3158,7 +4212,7 @@ def living_mind_evidence_validation_errors(
         sources = record.get("source_objects", [])
         source_keys: list[tuple[Any, Any]] = []
         source_roles: set[str] = set()
-        source_commits_by_role: dict[str, list[str]] = {}
+        source_nodes_by_role: dict[str, list[tuple[str, str, bool]]] = {}
         for source_index, source in enumerate(sources if isinstance(sources, list) else []):
             errors.extend(
                 living_mind_source_object_errors(
@@ -3171,34 +4225,111 @@ def living_mind_evidence_validation_errors(
                     cited_paths.add(source["path"])
                 if isinstance(source.get("role"), str):
                     source_roles.add(source["role"])
-                    source_commits_by_role.setdefault(source["role"], []).append(source.get("commit"))
+                    origin_repository = "FOUNDATION"
+                    origin_commit = source.get("commit")
+                    imported = False
+                    binding = source.get("import_binding")
+                    if is_living_mind_import_path(source.get("path")) and not isinstance(binding, dict):
+                        errors.append(
+                            f"{record_label}.source_objects[{source_index}]: import custody path lacks import_binding"
+                        )
+                    if isinstance(binding, dict):
+                        imported = True
+                        if not is_living_mind_import_path(source.get("path")):
+                            errors.append(
+                                f"{record_label}.source_objects[{source_index}]: import_binding requires an import custody path"
+                            )
+                        bundle = import_index.get(binding.get("bundle_id"))
+                        imported_source = (
+                            bundle.get("sources", {}).get(binding.get("source_id"))
+                            if isinstance(bundle, dict)
+                            else None
+                        )
+                        if bundle is None or imported_source is None:
+                            errors.append(
+                                f"{record_label}.source_objects[{source_index}]: unknown import bundle/source binding"
+                            )
+                        else:
+                            if binding.get("receipt_event_id") != bundle.get("receipt_event_id"):
+                                errors.append(
+                                    f"{record_label}.source_objects[{source_index}]: import receipt binding is absent or mismatched"
+                                )
+                            if source.get("path") != imported_source.get("custody_path"):
+                                errors.append(
+                                    f"{record_label}.source_objects[{source_index}]: custody path differs from import manifest"
+                                )
+                            if (source.get("sha256"), source.get("bytes")) != (
+                                imported_source.get("sha256"), imported_source.get("bytes")
+                            ):
+                                errors.append(
+                                    f"{record_label}.source_objects[{source_index}]: custody identity differs from import manifest"
+                                )
+                            if source.get("role") != imported_source.get("intended_role"):
+                                errors.append(
+                                    f"{record_label}.source_objects[{source_index}]: ledger role differs from frozen import role"
+                                )
+                            intro_commits = run_git(
+                                "log", "--diff-filter=A", "--format=%H", "--", source.get("path", ""),
+                                check=False,
+                            ).splitlines()
+                            if not intro_commits or source.get("commit") != intro_commits[-1]:
+                                errors.append(
+                                    f"{record_label}.source_objects[{source_index}]: source commit must be the custody path introduction"
+                                )
+                            origin_repository = imported_source.get("repository")
+                            origin_commit = imported_source.get("commit")
+                    source_nodes_by_role.setdefault(source["role"], []).append(
+                        (origin_repository, origin_commit, imported)
+                    )
                 if source.get("path") not in tracked_paths:
                     errors.append(
                         f"{record_label}.source_objects[{source_index}]: source is not tracked at HEAD"
                     )
         if len(source_keys) != len(set(source_keys)):
             errors.append(f"{record_label}: duplicate source object")
-        result_commits = source_commits_by_role.get("result", [])
-        prereg_commits = (
-            source_commits_by_role.get("preregistration", [])
-            + source_commits_by_role.get("preregistration_amendment", [])
+        result_nodes = source_nodes_by_role.get("result", [])
+        prereg_nodes = (
+            source_nodes_by_role.get("preregistration", [])
+            + source_nodes_by_role.get("preregistration_amendment", [])
         )
         if record.get("disposition") not in {"void", "retracted"}:
-            for prereg_commit in prereg_commits:
-                for result_commit in result_commits:
-                    if (
-                        prereg_commit == result_commit
-                        or not commit_is_ancestor(prereg_commit, result_commit)
-                    ):
+            for prereg_repository, prereg_commit, prereg_imported in prereg_nodes:
+                for result_repository, result_commit, result_imported in result_nodes:
+                    strictly_precedes = False
+                    if prereg_repository == result_repository:
+                        if prereg_imported and result_imported:
+                            strictly_precedes = commit_graph_relation(
+                                origin_graphs.get(prereg_repository, {}),
+                                prereg_commit,
+                                result_commit,
+                            ) == "strict_ancestor"
+                        elif not prereg_imported and not result_imported:
+                            strictly_precedes = (
+                                prereg_commit != result_commit
+                                and commit_is_ancestor(prereg_commit, result_commit)
+                            )
+                    if not strictly_precedes:
                         errors.append(
                             f"{record_label}: preregistration must strictly precede result in Git ancestry"
                         )
-            for review_commit in source_commits_by_role.get("independent_review", []):
-                for result_commit in result_commits:
-                    if (
-                        review_commit == result_commit
-                        or not commit_is_ancestor(result_commit, review_commit)
-                    ):
+            for review_repository, review_commit, review_imported in source_nodes_by_role.get(
+                "independent_review", []
+            ):
+                for result_repository, result_commit, result_imported in result_nodes:
+                    strictly_follows = False
+                    if review_repository == result_repository:
+                        if review_imported and result_imported:
+                            strictly_follows = commit_graph_relation(
+                                origin_graphs.get(review_repository, {}),
+                                result_commit,
+                                review_commit,
+                            ) == "strict_ancestor"
+                        elif not review_imported and not result_imported:
+                            strictly_follows = (
+                                result_commit != review_commit
+                                and commit_is_ancestor(result_commit, review_commit)
+                            )
+                    if not strictly_follows:
                         errors.append(
                             f"{record_label}: independent review must strictly follow result in Git ancestry"
                         )
@@ -3511,6 +4642,11 @@ def validate_program(
             errors.append(f"{label}: proven claim requires at least one proven Lean declaration")
         certs = formal.get("certs", []) if isinstance(formal, dict) else []
         if isinstance(formal, dict):
+            for formal_path in certs + formal.get("instrument_regressions", []):
+                if is_living_mind_import_path(formal_path):
+                    errors.append(
+                        f"{label}: historical import custody may not enter claim formalization"
+                    )
             errors.extend(formalization_machine_check_errors(label, formal, executed_certs))
         if claim.get("status") in {"numeric", "empirical"} and not certs:
             errors.append(
@@ -3524,6 +4660,10 @@ def validate_program(
             if not isinstance(path_text, str) or not path_text:
                 errors.append(f"{label}: each evidence item requires a nonempty path")
                 continue
+            if is_living_mind_import_path(path_text):
+                errors.append(
+                    f"{label}: historical import custody may not enter claim evidence"
+                )
             if path_text:
                 present, resolved = repo_path_status(path_text, evidence.get("repo", "foundation"))
                 expectation = evidence.get("availability", "required")
@@ -3803,6 +4943,13 @@ def validate_program(
             if not isinstance(artifact, dict) or not {"kind", "path", "status"} <= set(artifact):
                 errors.append(f"{label}: artifact requires kind, path, status")
                 continue
+            if (
+                artifact.get("kind") in NON_PROMOTING_ARTIFACT_KINDS
+                or is_living_mind_import_path(artifact.get("path"))
+            ):
+                errors.append(
+                    f"{label}: Living Mind historical imports may not enter packet artifacts"
+                )
             if artifact["status"] in {"present", "frozen", "verified"}:
                 present, resolved = repo_path_status(artifact["path"], artifact.get("repo", "foundation"))
                 if not present:
@@ -3960,6 +5107,10 @@ def validate_program(
                                 or receipt.get("packet") != event.get("packet")
                             ):
                                 errors.append(f"{label}: invalid bound artifact receipt {receipt_id}")
+                            elif is_non_promoting_artifact_event(receipt):
+                                errors.append(
+                                    f"{label}: historical import receipt is non-promoting and cannot enter a referee decision"
+                                )
                             elif event_is_after_artifact_anchor(event) and (
                                 event_intro_commit(receipt) is None
                                 or not commit_is_ancestor(
@@ -3983,6 +5134,10 @@ def validate_program(
             if durable_event_enforcement_applies(event, report_blob_policy):
                 report = payload.get("report")
                 expected_hash = payload.get("sha256")
+                if is_living_mind_import_path(report):
+                    errors.append(
+                        f"{label}: historical import custody bytes cannot serve as a referee report"
+                    )
                 report_metadata = (
                     committed_blob_metadata(reviewed, report)
                     if isinstance(reviewed, str) and isinstance(report, str)
@@ -4087,10 +5242,19 @@ def validate_program(
     errors.extend(architecture_validation_errors(
         architecture, claims, packets, arch_schema, events=events
     ))
+    living_mind_import_schema = read_json(LM_IMPORT_SCHEMA_PATH)
+    import_errors, living_mind_imports = living_mind_import_validation_errors(
+        living_mind_import_schema, events
+    )
+    errors.extend(import_errors)
     living_mind_evidence = read_json(LM_EVIDENCE_PATH)
     living_mind_evidence_schema = read_json(LM_EVIDENCE_SCHEMA_PATH)
     errors.extend(living_mind_evidence_validation_errors(
-        living_mind_evidence, living_mind_evidence_schema, architecture, claims
+        living_mind_evidence,
+        living_mind_evidence_schema,
+        architecture,
+        claims,
+        living_mind_imports,
     ))
 
     active_stages = set(policy.get("active_stages", []))
@@ -4114,6 +5278,7 @@ def validate_program(
         "events": events,
         "architecture": architecture,
         "living_mind_evidence": living_mind_evidence,
+        "living_mind_imports": living_mind_imports,
         "proof_decls": proof_decls,
     }
     return sorted(set(errors)), sorted(set(warnings)), context
@@ -4341,6 +5506,7 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
         str(ARCH_PATH.relative_to(ROOT)),
         str(LM_EVIDENCE_PATH.relative_to(ROOT)),
         str(LM_EVIDENCE_SCHEMA_PATH.relative_to(ROOT)),
+        str(LM_IMPORT_SCHEMA_PATH.relative_to(ROOT)),
         str(PROOF_REGISTRY.relative_to(ROOT)),
     ):
         categorize(path_text, "authority")
@@ -4366,6 +5532,11 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
             categorize(path_text, "lean_source")
     for source_path in cited_by_path:
         categorize(source_path, "evidence_source")
+    for bundle in context.get("living_mind_imports", {}).values():
+        categorize(bundle["manifest_path"], "historical_import_manifest")
+        for item in bundle["manifest"].get("payload_inventory", []):
+            if isinstance(item, dict) and isinstance(item.get("path"), str):
+                categorize(item["path"], "historical_import_payload")
     for path_text in tracked_at_head:
         if (
             path_text.startswith("docs/LIVING_MIND")
@@ -4465,11 +5636,23 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
                     "sha256": source["sha256"],
                     "bytes": source["bytes"],
                     "role": source["role"],
+                    "import_binding": source.get("import_binding"),
                 }
                 for record in records
                 for source in record["source_objects"]
             ],
         },
+        "historical_imports": [
+            {
+                "id": bundle_id,
+                "path": bundle["manifest_path"],
+                "source_count": len(bundle["manifest"].get("sources", [])),
+                "payload_sha256": bundle["manifest"].get("bundle_payload_sha256"),
+                "receipt_event_id": bundle.get("receipt_event_id"),
+                "authority": bundle["manifest"].get("authority"),
+            }
+            for bundle_id, bundle in sorted(context.get("living_mind_imports", {}).items())
+        ],
         "claims": [
             {
                 "id": claim_id,
@@ -4529,6 +5712,8 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
         f"- Organs: **{len(architecture['organs'])}**",
         f"- Rungs: **{sum(len(o['experiment_ladder']) for o in architecture['organs'])}**",
         f"- Evidence records: **{len(records)}**",
+        f"- Historical import bundles: **{len(context.get('living_mind_imports', {}))}** "
+        "(custody only; never promotion evidence)",
         f"- Kernel declarations inventoried: **{len(context['proof_decls'])}**",
         "",
         "## Organ evidence map",
@@ -5394,6 +6579,10 @@ def cmd_artifact(args: argparse.Namespace) -> int:
         display = args.display_path
         repo = "external"
     if repo == "foundation":
+        if is_living_mind_import_path(display):
+            raise ProgramError(
+                "historical import bundles require record-living-mind-import and cannot be re-receipted"
+            )
         require_worktree_matches_commit(path, display, run_git("rev-parse", "HEAD"))
     home = coord_home()
     with bus_lock(home):
@@ -5436,6 +6625,467 @@ def resolve_relative_file(root: Path, value: str, label: str) -> Path:
     if not path.is_file():
         raise ProgramError(f"{label} is not a file: {path}")
     return path
+
+
+def reject_rewritten_or_shallow_git_graph(repo: Path, repository_id: str) -> None:
+    replacements = run_git("replace", "-l", cwd=repo, check=False).splitlines()
+    if replacements:
+        raise ProgramError(
+            f"{repository_id}: Git replacement objects make ancestry non-canonical: {replacements}"
+        )
+    git_dir = Path(run_git("rev-parse", "--git-dir", cwd=repo))
+    common_dir = Path(run_git("rev-parse", "--git-common-dir", cwd=repo))
+    if not git_dir.is_absolute():
+        git_dir = (repo / git_dir).resolve()
+    if not common_dir.is_absolute():
+        common_dir = (repo / common_dir).resolve()
+    for path, label in (
+        (git_dir / "shallow", "shallow boundary"),
+        (common_dir / "shallow", "common shallow boundary"),
+        (git_dir / "info" / "grafts", "grafts"),
+        (common_dir / "info" / "grafts", "common grafts"),
+    ):
+        if path.is_file() and path.stat().st_size:
+            raise ProgramError(f"{repository_id}: {label} make ancestry non-canonical: {path}")
+
+
+def fsync_file_and_directories(root: Path) -> None:
+    """Durably flush a completed capture tree before its atomic publication."""
+    for path in sorted((item for item in root.rglob("*") if item.is_file())):
+        descriptor = os.open(path, os.O_RDONLY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+    directories = [path for path in root.rglob("*") if path.is_dir()]
+    for path in sorted(directories, key=lambda item: len(item.parts), reverse=True) + [root]:
+        descriptor = os.open(path, os.O_RDONLY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+
+
+def exclusive_operation_lock(home: Path, name: str, payload: dict[str, Any]) -> Path:
+    """Acquire a fail-closed per-operation fence outside the repository."""
+    lock_root = home / "operation_locks"
+    lock_root.mkdir(parents=True, exist_ok=True)
+    lock_path = lock_root / f"{safe_name(name)}.lock"
+    try:
+        descriptor = os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError as exc:
+        raise ProgramError(f"operation already fenced by {lock_path}") from exc
+    try:
+        encoded = stable_json(payload).encode("utf-8")
+        os.write(descriptor, encoded)
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+    return lock_path
+
+
+def cmd_capture_living_mind_import(args: argparse.Namespace) -> int:
+    """Capture exact origin objects and their Git proof closure into Foundation."""
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
+    request_path = resolve_relative_file(ROOT, args.request, "import request")
+    request_rel = str(request_path.relative_to(ROOT))
+    head = run_git("rev-parse", "HEAD")
+    require_worktree_matches_commit(request_path, request_rel, head)
+    request = read_json(request_path)
+    request_errors = import_request_errors(request, request_rel)
+    if request_errors:
+        raise ProgramError("invalid import request: " + "; ".join(request_errors))
+    if request["packet_id"] != args.packet:
+        raise ProgramError(
+            f"import request owns packet {request['packet_id']}, not {args.packet}"
+        )
+    bundle_id = request["bundle_id"]
+    bundle_rel = f"program/imports/living_mind/{bundle_id}"
+    bundle_dir = ROOT / bundle_rel
+    if bundle_dir.exists():
+        raise ProgramError(f"import bundle already exists: {bundle_rel}")
+    changed = sorted(working_tree_changed_paths())
+    if changed:
+        raise ProgramError(
+            "capture requires a clean worktree so request and tool bytes are immutable: "
+            + ", ".join(changed)
+        )
+    home = coord_home()
+    with bus_lock(home):
+        authorize_session(
+            home,
+            args.session,
+            args.packet,
+            {"author", "builder", "integrator", "auditor", "scout"},
+            required_paths=[request_rel, bundle_rel],
+        )
+
+    specs = repository_specs()
+    request_metadata = committed_blob_metadata(head, request_rel)
+    tool_metadata = committed_blob_metadata(head, "foundationctl")
+    if request_metadata is None or tool_metadata is None:
+        raise ProgramError("capture request and foundationctl must be committed at current HEAD")
+    request_blob = run_git("rev-parse", f"{head}:{request_rel}")
+    tool_blob = run_git("rev-parse", f"{head}:foundationctl")
+
+    sources_by_repo: dict[str, list[dict[str, Any]]] = {}
+    for source in request["sources"]:
+        sources_by_repo.setdefault(source["repository"], []).append(source)
+
+    LM_IMPORT_ROOT.mkdir(parents=True, exist_ok=True)
+    stage_root = home / "import_capture_stages"
+    stage_root.mkdir(parents=True, exist_ok=True)
+    stage: Path | None = None
+    inventory: list[dict[str, Any]] = []
+    manifest_repositories: list[dict[str, Any]] = []
+    manifest_sources: list[dict[str, Any]] = []
+    graphs: dict[str, dict[str, tuple[str, list[str]]]] = {}
+
+    operation_lock = exclusive_operation_lock(
+        home,
+        f"living-mind-import-{bundle_id}",
+        {
+            "bundle_id": bundle_id,
+            "head": head,
+            "packet": args.packet,
+            "pid": os.getpid(),
+            "session": args.session,
+        },
+    )
+
+    def write_payload(
+        relative: str,
+        content: bytes,
+        *,
+        kind: str,
+        repository: str,
+        git_type: str,
+        git_oid_value: str,
+    ) -> None:
+        relative = normalized_repo_path(relative, "bundle payload path")
+        destination = stage / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(content)
+        inventory.append({
+            "path": f"{bundle_rel}/{relative}",
+            "kind": kind,
+            "repository": repository,
+            "git_type": git_type,
+            "git_oid": git_oid_value,
+            "sha256": hashlib.sha256(content).hexdigest(),
+            "bytes": len(content),
+        })
+
+    try:
+        stage = Path(tempfile.mkdtemp(prefix=f".{bundle_id}.", dir=stage_root))
+        if stage.stat().st_dev != LM_IMPORT_ROOT.stat().st_dev:
+            raise ProgramError("capture stage and Foundation import root are on different filesystems")
+        for repository_id in sorted(sources_by_repo):
+            repo = repository_checkout(repository_id)
+            reject_rewritten_or_shallow_git_graph(repo, repository_id)
+            object_format = run_git("rev-parse", "--show-object-format", cwd=repo)
+            if object_format not in {"sha1", "sha256"}:
+                raise ProgramError(
+                    f"{repository_id}: unsupported object format {object_format!r}"
+                )
+            canonical_ref = specs[repository_id]["canonical_ref"]
+            canonical_tip = run_git(
+                "rev-parse", f"{canonical_ref}^{{commit}}", cwd=repo, check=False
+            )
+            if not COMMIT_RE.fullmatch(canonical_tip):
+                raise ProgramError(
+                    f"{repository_id}: canonical branch does not resolve: {canonical_ref}"
+                )
+            ref_tips: dict[str, str] = {canonical_ref: canonical_tip}
+            source_commits = sorted({source["commit"] for source in sources_by_repo[repository_id]})
+            for source in sources_by_repo[repository_id]:
+                commit = source["commit"]
+                if not commit_exists(commit, cwd=repo):
+                    raise ProgramError(f"{repository_id}: missing source commit {commit}")
+                observed_ref = source.get("observed_ref")
+                if observed_ref:
+                    tip = run_git(
+                        "rev-parse", f"{observed_ref}^{{commit}}", cwd=repo, check=False
+                    )
+                    if not COMMIT_RE.fullmatch(tip):
+                        raise ProgramError(
+                            f"{repository_id}: observed ref does not resolve: {observed_ref}"
+                        )
+                    proc = subprocess.run(
+                        ["git", "merge-base", "--is-ancestor", commit, tip],
+                        cwd=repo,
+                        capture_output=True,
+                        check=False,
+                    )
+                    if proc.returncode:
+                        raise ProgramError(
+                            f"{repository_id}: {commit} is not reachable from {observed_ref} ({tip})"
+                        )
+                    ref_tips[observed_ref] = tip
+            anchors = source_commits + sorted(set(ref_tips.values()))
+            raw_commits, graph = collect_commit_closure(repo, anchors)
+            graphs[repository_id] = graph
+            roots = sorted(oid for oid, (_, parents) in graph.items() if not parents)
+            registered_root = specs[repository_id]["root_commit"]
+            if roots != [registered_root]:
+                raise ProgramError(
+                    f"{repository_id}: captured history roots {roots} differ from registered root "
+                    f"{registered_root}"
+                )
+            for anchor in source_commits + sorted(set(ref_tips.values())):
+                if commit_graph_relation(graph, registered_root, anchor) not in {
+                    "same_commit", "strict_ancestor"
+                }:
+                    raise ProgramError(
+                        f"{repository_id}: anchor {anchor} does not descend from registered root"
+                    )
+            for oid in sorted(raw_commits):
+                raw = raw_commits[oid]
+                if git_object_oid("commit", raw, object_format) != oid:
+                    raise ProgramError(f"{repository_id}: commit object id mismatch {oid}")
+                write_payload(
+                    f"proof/{repository_id}/commits/{oid}.raw",
+                    raw,
+                    kind="commit_proof",
+                    repository=repository_id,
+                    git_type="commit",
+                    git_oid_value=oid,
+                )
+
+            raw_trees: dict[str, bytes] = {}
+            for source in sources_by_repo[repository_id]:
+                source_id = source["id"]
+                commit = source["commit"]
+                path_text = source["path"]
+                commit_tree = graph[commit][0]
+                tree_path_oids, mode, blob_oid, path_trees = capture_tree_path(
+                    repo, commit_tree, path_text, object_format
+                )
+                raw_trees.update(path_trees)
+                blob = git_object_bytes(repo, blob_oid, "blob")
+                actual_sha = hashlib.sha256(blob).hexdigest()
+                expected = (
+                    source["expected_blob_oid"],
+                    source["expected_sha256"],
+                    source["expected_bytes"],
+                )
+                actual = (blob_oid, actual_sha, len(blob))
+                if actual != expected:
+                    raise ProgramError(
+                        f"{source_id}: origin object differs from frozen request: "
+                        f"expected={expected} actual={actual}"
+                    )
+                custody_rel = f"objects/{source_id}.raw"
+                write_payload(
+                    custody_rel,
+                    blob,
+                    kind="source_blob",
+                    repository=repository_id,
+                    git_type="blob",
+                    git_oid_value=blob_oid,
+                )
+                observed_refs = [source["observed_ref"]] if source.get("observed_ref") else []
+                canonical_relation = commit_graph_relation(graph, commit, canonical_tip)
+                manifest_sources.append({
+                    "id": source_id,
+                    "repository": repository_id,
+                    "commit": commit,
+                    "path": path_text,
+                    "mode": mode,
+                    "blob_oid": blob_oid,
+                    "sha256": actual_sha,
+                    "bytes": len(blob),
+                    "custody_path": f"{bundle_rel}/{custody_rel}",
+                    "tree_path_oids": tree_path_oids,
+                    "intended_role": source["intended_role"],
+                    "canonical_reachability": (
+                        "reachable"
+                        if canonical_relation in {"same_commit", "strict_ancestor"}
+                        else "not_reachable"
+                    ),
+                    "observed_refs": observed_refs,
+                })
+            for oid in sorted(raw_trees):
+                raw = raw_trees[oid]
+                if git_object_oid("tree", raw, object_format) != oid:
+                    raise ProgramError(f"{repository_id}: tree object id mismatch {oid}")
+                write_payload(
+                    f"proof/{repository_id}/trees/{oid}.raw",
+                    raw,
+                    kind="tree_proof",
+                    repository=repository_id,
+                    git_type="tree",
+                    git_oid_value=oid,
+                )
+            manifest_repositories.append({
+                "id": repository_id,
+                "object_format": object_format,
+                "registered_root_commit": registered_root,
+                "captured_root_commits": roots,
+                "canonical_ref": canonical_ref,
+                "source_commits": source_commits,
+                "captured_ref_tips": [
+                    {"ref": ref, "commit": tip} for ref, tip in sorted(ref_tips.items())
+                ],
+            })
+
+        source_index = {source["id"]: source for source in manifest_sources}
+        manifest_witnesses: list[dict[str, Any]] = []
+        for witness in request["causal_witnesses"]:
+            earlier = source_index[witness["earlier_source_id"]]
+            later = source_index[witness["later_source_id"]]
+            relation = "unordered"
+            if earlier["repository"] == later["repository"]:
+                relation = commit_graph_relation(
+                    graphs[earlier["repository"]], earlier["commit"], later["commit"]
+                )
+            if relation != witness["relation"]:
+                raise ProgramError(
+                    f"{witness['id']}: requested relation {witness['relation']} "
+                    f"differs from captured Git graph {relation}"
+                )
+            manifest_witnesses.append(dict(witness))
+
+        inventory.sort(key=lambda item: item["path"])
+        manifest_sources.sort(key=lambda item: item["id"])
+        manifest_repositories.sort(key=lambda item: item["id"])
+        manifest_witnesses.sort(key=lambda item: item["id"])
+        manifest = {
+            "schema_version": 1,
+            "id": bundle_id,
+            "packet_id": request["packet_id"],
+            "authority": "verbatim_historical_custody_non_promoting_no_credit",
+            "request_binding": {
+                "commit": head,
+                "path": request_rel,
+                "git_blob_oid": request_blob,
+                "sha256": request_metadata[0],
+                "bytes": request_metadata[1],
+            },
+            "capture_binding": {
+                "commit": head,
+                "path": "foundationctl",
+                "git_blob_oid": tool_blob,
+                "sha256": tool_metadata[0],
+                "bytes": tool_metadata[1],
+            },
+            "origin_repositories": manifest_repositories,
+            "sources": manifest_sources,
+            "causal_witnesses": manifest_witnesses,
+            "payload_inventory": inventory,
+            "bundle_payload_sha256": record_sha256(inventory),
+        }
+        (stage / "manifest.json").write_text(stable_json(manifest), encoding="utf-8")
+        fsync_file_and_directories(stage)
+        with bus_lock(home):
+            authorize_session(
+                home,
+                args.session,
+                args.packet,
+                {"author", "builder", "integrator", "auditor", "scout"},
+                required_paths=[request_rel, bundle_rel],
+            )
+            if run_git("rev-parse", "HEAD") != head:
+                raise ProgramError("HEAD changed during import capture")
+            require_worktree_matches_commit(request_path, request_rel, head)
+            require_worktree_matches_commit(ROOT / "foundationctl", "foundationctl", head)
+            changed = sorted(working_tree_changed_paths())
+            if changed:
+                raise ProgramError(
+                    "Foundation worktree changed during import capture: " + ", ".join(changed)
+                )
+            if bundle_dir.exists():
+                raise ProgramError(f"import bundle appeared during capture: {bundle_rel}")
+            os.replace(stage, bundle_dir)
+            stage = None
+            parent_descriptor = os.open(LM_IMPORT_ROOT, os.O_RDONLY)
+            try:
+                os.fsync(parent_descriptor)
+            finally:
+                os.close(parent_descriptor)
+    except BaseException:
+        if stage is not None and stage.exists():
+            shutil.rmtree(stage)
+        raise
+    finally:
+        operation_lock.unlink(missing_ok=True)
+    print(f"{bundle_rel}/manifest.json")
+    return 0
+
+
+def cmd_record_living_mind_import(args: argparse.Namespace) -> int:
+    """Receipt one already committed, independently replayable import bundle."""
+    errors, _, context = validate_program(strict=False)
+    if errors:
+        raise ProgramError("program registry is invalid; run check")
+    if args.packet not in context["packets"]:
+        raise ProgramError(f"unknown packet {args.packet}")
+    bundle = context.get("living_mind_imports", {}).get(args.bundle)
+    if bundle is None:
+        raise ProgramError(f"unknown or invalid Living Mind import bundle {args.bundle}")
+    if bundle.get("receipt_event_id"):
+        raise ProgramError(
+            f"Living Mind import bundle already has receipt {bundle['receipt_event_id']}"
+        )
+    manifest = bundle["manifest"]
+    manifest_rel = bundle["manifest_path"]
+    manifest_path = ROOT / manifest_rel
+    head = run_git("rev-parse", "HEAD")
+    if args.packet != manifest.get("packet_id"):
+        raise ProgramError(
+            f"import bundle owns packet {manifest.get('packet_id')}, not {args.packet}"
+        )
+    require_worktree_matches_commit(manifest_path, manifest_rel, head)
+    manifest_sha256 = sha256_file(manifest_path)
+    manifest_bytes = manifest_path.stat().st_size
+    home = coord_home()
+    with bus_lock(home):
+        _, session = authorize_session(
+            home,
+            args.session,
+            args.packet,
+            {"author", "builder", "integrator", "auditor", "scout"},
+            required_paths=[manifest_rel],
+        )
+        if run_git("rev-parse", "HEAD") != head:
+            raise ProgramError("HEAD changed after import receipt validation")
+        if working_tree_changed_paths():
+            raise ProgramError("import receipt requires a clean worktree")
+        require_worktree_matches_commit(manifest_path, manifest_rel, head)
+        if (sha256_file(manifest_path), manifest_path.stat().st_size) != (
+            manifest_sha256, manifest_bytes
+        ):
+            raise ProgramError("import manifest changed after validation")
+        event_path, event = build_durable_event(
+            args.packet,
+            session["actor"],
+            "artifact",
+            {
+                "session": session["id"],
+                "role": session["role"],
+                "kind": LM_IMPORT_ARTIFACT_KIND,
+                "path": manifest_rel,
+                "repo": "foundation",
+                "sha256": manifest_sha256,
+                "bytes": manifest_bytes,
+                "bundle_id": manifest["id"],
+                "bundle_payload_sha256": manifest["bundle_payload_sha256"],
+                "source_count": len(manifest["sources"]),
+                "non_promoting": True,
+                "request_commit": manifest["request_binding"]["commit"],
+                "request_path": manifest["request_binding"]["path"],
+                "claim": LM_IMPORT_RECEIPT_CLAIM,
+            },
+        )
+        if event.get("commit") != head:
+            raise ProgramError("HEAD changed while constructing import receipt")
+        atomic_write(event_path, stable_json(event))
+    print(event_path.relative_to(ROOT))
+    return 0
 
 
 def cmd_import(args: argparse.Namespace) -> int:
@@ -5546,6 +7196,10 @@ def cmd_referee(args: argparse.Namespace) -> int:
         display = str(path.relative_to(ROOT))
     except ValueError as exc:
         raise ProgramError("referee report must live in the Foundation repository") from exc
+    if is_living_mind_import_path(display):
+        raise ProgramError(
+            "historical import custody bytes are non-promoting and cannot serve as a referee report"
+        )
     reviewed_commit = args.reviewed_commit or run_git("rev-parse", "HEAD")
     if not commit_exists(reviewed_commit):
         raise ProgramError(f"reviewed commit does not exist: {reviewed_commit}")
@@ -5571,6 +7225,10 @@ def cmd_referee(args: argparse.Namespace) -> int:
             or receipt.get("packet") != args.packet
         ):
             raise ProgramError(f"invalid artifact receipt for referee binding: {receipt_id}")
+        if is_non_promoting_artifact_event(receipt):
+            raise ProgramError(
+                f"historical import receipt is non-promoting and cannot be referee evidence: {receipt_id}"
+            )
         receipt_intro = event_intro_commit(receipt)
         if receipt_intro is None or not commit_is_ancestor(
             receipt_intro, reviewed_commit
@@ -6095,6 +7753,26 @@ def build_parser() -> argparse.ArgumentParser:
     artifact.add_argument("--allow-external", action="store_true")
     artifact.add_argument("--display-path")
     artifact.set_defaults(func=cmd_artifact)
+
+    capture_import = sub.add_parser(
+        "capture-living-mind-import",
+        help="capture exact historical Git objects into a non-promoting proof bundle",
+    )
+    capture_import.add_argument("--packet", required=True)
+    capture_import.add_argument("--session", required=True)
+    capture_import.add_argument(
+        "--request", required=True, help="committed Foundation-relative capture request"
+    )
+    capture_import.set_defaults(func=cmd_capture_living_mind_import)
+
+    receipt_import = sub.add_parser(
+        "record-living-mind-import",
+        help="receipt one committed historical import bundle without promotion authority",
+    )
+    receipt_import.add_argument("--packet", required=True)
+    receipt_import.add_argument("--session", required=True)
+    receipt_import.add_argument("--bundle", required=True)
+    receipt_import.set_defaults(func=cmd_record_living_mind_import)
 
     mine_import = sub.add_parser(
         "record-import",
