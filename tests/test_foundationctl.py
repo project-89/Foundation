@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import shutil
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -67,6 +68,24 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(
             [item for item in living_inventory["files"] if item.get("missing")]
         )
+
+    def test_living_mind_formal_declaration_map_is_current(self):
+        checker = (
+            ROOT
+            / "experiments"
+            / "lm_core"
+            / "reconciliation"
+            / "formal_map"
+            / "build_formal_declaration_map.py"
+        )
+        result = subprocess.run(
+            [sys.executable, str(checker), "--check"],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def _living_mind_fixture(self):
         claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)

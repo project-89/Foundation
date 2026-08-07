@@ -18,20 +18,32 @@ them, the machine record wins and the prose is stale.
    [`program/living_mind/evidence.json`](program/living_mind/evidence.json)
    binds evidence to the architecture. An artifact that is merely found in Git
    or mentioned in a document has no credit until it has an accepted edge here.
-4. **Claims and lifecycle:** [`program/claims/`](program/claims/) defines exact
+4. **Historical custody and reconciliation:**
+   [`program/imports/living_mind/`](program/imports/living_mind/) preserves exact
+   off-main and external Git objects inside Foundation without granting them
+   authority. The current corrected reconciliation, its reproducible builder,
+   and its scope report live under
+   [`experiments/lm_core/reconciliation/`](experiments/lm_core/reconciliation/).
+   Imported bytes are evidence to adjudicate, never promotion by relocation.
+5. **Formal declaration crosswalk:**
+   [`experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json`](experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json)
+   accounts for every registered Lean declaration and records only mechanically
+   supported claim, organ, and frontier links. An unlinked theorem remains a
+   theorem; it does not silently become a Living Mind capability claim.
+6. **Claims and lifecycle:** [`program/claims/`](program/claims/) defines exact
    claims; [`program/packets/`](program/packets/) and
    [`program/events/`](program/events/) record authorization, custody, review,
    and transitions. These layers do not borrow authority from one another.
-5. **Executable development bench:**
+7. **Executable development bench:**
    [`experiments/lm_core/README.md`](experiments/lm_core/README.md) describes the
    modular rig. Its local mechanism registry and evidence ledger are
    development instruments, not the program-wide authority.
-6. **Generated current views:**
+8. **Generated current views:**
    [`generated/living_mind_status.md`](generated/living_mind_status.md) and
    [`generated/living_mind_inventory.json`](generated/living_mind_inventory.json)
    are disposable renderings of the sources above. Regenerate them; never hand
    repair them.
-7. **Historical discovery audit:**
+9. **Historical discovery audit:**
    [`experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md`](experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md)
    and its [`manifest.json`](experiments/lm_core/audit/manifest.json) inventory
    off-main and dangling work. Discovery is creditless: the audit is a map of
@@ -61,6 +73,12 @@ integration; integration is not a closed rung. These states remain separate.
 - Every evidence edge is typed (`supports`, `contradicts`, `refutes`, `limits`,
   `instrument_only`, `corrects`, `supersedes`, or `retracts`) and content-bound
   to exact bytes.
+- Preregistration chronology is derived from the preserved Git graph, not prose.
+  `same_commit`, `absent`, and `partially_witnessed` evidence may remain useful
+  development history but cannot masquerade as a witnessed demonstration.
+- External or off-main objects enter through a non-promoting custody capsule and
+  receipt. Moving bytes into Foundation never grants scientific or lifecycle
+  credit.
 - Negative results, retractions, instrument defects, and narrowing reviews are
   first-class evidence and may not be deleted by a later positive result.
 - Status boards are generated. Human documents link to them and do not mirror

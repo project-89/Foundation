@@ -4468,9 +4468,20 @@ def living_mind_evidence_validation_errors(
         except (ProgramError, json.JSONDecodeError, ValueError, TypeError, KeyError) as exc:
             errors.append(f"{record_label}: audit manifest cannot be parsed: {exc}")
             continue
+        manifest_files = manifest.get("files")
+        if not isinstance(manifest_files, list):
+            # Historical imports preserve the author's frozen role vocabulary.
+            # Some old queues used `audit_manifest` for packet/lifecycle snapshots,
+            # which are documentary JSON objects rather than file manifests.  They
+            # remain creditless imported custody, but must not be interpreted as a
+            # `files[]` manifest.  Live Foundation sources retain the strict rule.
+            if isinstance(manifest_source.get("import_binding"), dict):
+                continue
+            errors.append(f"{record_label}: audit manifest lacks a files array")
+            continue
         declared = {
             (item.get("path"), item.get("sha256"), item.get("bytes"))
-            for item in manifest.get("files", [])
+            for item in manifest_files
             if isinstance(item, dict)
         }
         bound = {
