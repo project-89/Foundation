@@ -5119,7 +5119,7 @@
       "statement": "The held RETENTION preregistration is amended to pin its carrier, decode, write bound, maintenance rule, corruption bar and sequence control from records already in this ledger rather than from memory: the carrier is the coupling field K, the decode is K-native, and the theta-snapshot read becomes a negative control with a known expected value below chance. It is a design amendment; no experiment has run and no cited record is validated or integrated by it.",
       "kind": "protocol",
       "disposition": "mixed",
-      "chronology": "witnessed",
+      "chronology": "not_applicable",
       "states": {
         "demonstrated": "not_demonstrated",
         "reviewed": "not_reviewed",
@@ -5131,7 +5131,7 @@
         "packet": false,
         "capability": false,
         "rung": false,
-        "authority": "design_amendment_no_credit"
+        "authority": "historical_reconciliation_no_credit"
       },
       "mapping": {
         "organ_ids": [
@@ -5148,7 +5148,7 @@
       "source_objects": [
         {
           "repository": "FOUNDATION",
-          "commit": "PENDING_COMMIT",
+          "commit": "f50c58f579faa3cf46a03803e397c544afe417c6",
           "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_1_CARRIER_AMENDMENT.md",
           "git_blob_oid": "e0e3c7c06389e254f6e40ba535ef66c90d95a016",
           "sha256": "2f4f1180747bc30eabca77b8aff163bfd63813a523c6c05cda238b607b1e9e9f",
@@ -5158,15 +5158,17 @@
       ],
       "relations": [
         {
-          "type": "amends",
+          "type": "supports",
           "target": "LMEV-0005"
         }
       ],
       "limitations": [
         "Design parameters only: no carrier, reader, maintenance law or cohort result is admitted by this amendment.",
-        "Every record it cites as a design input (LMEV-0046, LMEV-0050, LMEV-0051) is source_reported, not independently validated and not integrated; citation here grants none of them credit.",
+        "Every record cited as a design input (LMEV-0046, LMEV-0050, LMEV-0051) is source_reported, not independently validated and not integrated; citation grants none of them credit.",
         "It does not inherit LMEV-0051's SEVERANCE_CONFIRMED criterion, whose literal boolean was False.",
-        "'Winding' is a cross-root vocabulary collision (LMEV-0055) and is used as no join key in this design."
+        "'Winding' is a cross-root vocabulary collision (LMEV-0055) and is used as no join key in this design.",
+        "DECLARED VOCABULARY SUBSTITUTION: the relation enum has no 'amends' or 'refines' term; 'supports' is used for the LMEV-0005 edge. The amendment does not correct, refute or supersede v1 -- v1 is unchanged and still governs.",
+        "CHRONOLOGY: the validator derives this from Git and returns not_applicable for a design amendment with no result to precede. That derived value governs; the author-asserted value was overruled."
       ]
     }
   ]
