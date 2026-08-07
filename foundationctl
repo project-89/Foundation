@@ -65,6 +65,9 @@ LM_EVIDENCE_SOURCE_ROLES = {
     "result", "raw_record", "chassis_protocol", "independent_review",
     "negative_control", "correction", "retraction",
 }
+LM_EVIDENCE_CHRONOLOGY_TYPES = {
+    "witnessed", "same_commit", "absent", "partially_witnessed", "not_applicable",
+}
 LM_IMPORT_ARTIFACT_KIND = "living-mind-historical-import"
 LM_IMPORT_RECEIPT_CLAIM = (
     "Historical custody only; grants no claim, packet, capability, integration, or rung credit."
@@ -4123,6 +4126,12 @@ def living_mind_evidence_validation_errors(
     )
     if set(source_role_enum) != LM_EVIDENCE_SOURCE_ROLES:
         errors.append("living_mind evidence source-role vocabulary drifts from foundationctl")
+    chronology_enum = (
+        schema.get("properties", {}).get("records", {}).get("items", {})
+        .get("properties", {}).get("chronology", {}).get("enum", [])
+    )
+    if set(chronology_enum) != LM_EVIDENCE_CHRONOLOGY_TYPES:
+        errors.append("living_mind evidence chronology vocabulary drifts from foundationctl")
     tracked_paths = set(run_git("ls-files", check=False).splitlines())
     import_index = imports or {}
     origin_graphs: dict[str, dict[str, tuple[str, list[str]]]] = {}
@@ -4292,47 +4301,61 @@ def living_mind_evidence_validation_errors(
             source_nodes_by_role.get("preregistration", [])
             + source_nodes_by_role.get("preregistration_amendment", [])
         )
-        if record.get("disposition") not in {"void", "retracted"}:
-            for prereg_repository, prereg_commit, prereg_imported in prereg_nodes:
-                for result_repository, result_commit, result_imported in result_nodes:
-                    strictly_precedes = False
-                    if prereg_repository == result_repository:
-                        if prereg_imported and result_imported:
-                            strictly_precedes = commit_graph_relation(
-                                origin_graphs.get(prereg_repository, {}),
-                                prereg_commit,
-                                result_commit,
-                            ) == "strict_ancestor"
-                        elif not prereg_imported and not result_imported:
-                            strictly_precedes = (
-                                prereg_commit != result_commit
-                                and commit_is_ancestor(prereg_commit, result_commit)
-                            )
-                    if not strictly_precedes:
-                        errors.append(
-                            f"{record_label}: preregistration must strictly precede result in Git ancestry"
-                        )
-            for review_repository, review_commit, review_imported in source_nodes_by_role.get(
-                "independent_review", []
-            ):
-                for result_repository, result_commit, result_imported in result_nodes:
-                    strictly_follows = False
-                    if review_repository == result_repository:
-                        if review_imported and result_imported:
-                            strictly_follows = commit_graph_relation(
-                                origin_graphs.get(review_repository, {}),
-                                result_commit,
-                                review_commit,
-                            ) == "strict_ancestor"
-                        elif not review_imported and not result_imported:
-                            strictly_follows = (
-                                result_commit != review_commit
-                                and commit_is_ancestor(result_commit, review_commit)
-                            )
-                    if not strictly_follows:
-                        errors.append(
-                            f"{record_label}: independent review must strictly follow result in Git ancestry"
-                        )
+        def source_relation(
+            earlier: tuple[str, str, bool], later: tuple[str, str, bool]
+        ) -> str:
+            earlier_repository, earlier_commit, earlier_imported = earlier
+            later_repository, later_commit, later_imported = later
+            if earlier_repository != later_repository or earlier_imported != later_imported:
+                return "unordered"
+            if earlier_imported:
+                return commit_graph_relation(
+                    origin_graphs.get(earlier_repository, {}), earlier_commit, later_commit
+                )
+            if earlier_commit == later_commit:
+                return "same_commit"
+            return (
+                "strict_ancestor"
+                if commit_is_ancestor(earlier_commit, later_commit)
+                else "unordered"
+            )
+
+        chronology_relations = [
+            source_relation(prereg, result)
+            for prereg in prereg_nodes
+            for result in result_nodes
+        ]
+        if not result_nodes:
+            derived_chronology = "not_applicable"
+        elif not prereg_nodes:
+            derived_chronology = "absent"
+        elif chronology_relations and all(
+            relation == "strict_ancestor" for relation in chronology_relations
+        ):
+            derived_chronology = "witnessed"
+        elif chronology_relations and all(
+            relation == "same_commit" for relation in chronology_relations
+        ):
+            derived_chronology = "same_commit"
+        elif any(
+            relation in {"strict_ancestor", "same_commit"}
+            for relation in chronology_relations
+        ):
+            derived_chronology = "partially_witnessed"
+        else:
+            derived_chronology = "absent"
+        if record.get("chronology") != derived_chronology:
+            errors.append(
+                f"{record_label}: chronology must equal Git-derived {derived_chronology!r}; "
+                f"found {record.get('chronology')!r}"
+            )
+
+        for review_node in source_nodes_by_role.get("independent_review", []):
+            for result_node in result_nodes:
+                if source_relation(result_node, review_node) != "strict_ancestor":
+                    errors.append(
+                        f"{record_label}: independent review must strictly follow result in Git ancestry"
+                    )
 
         for relation_index, relation in enumerate(record.get("relations", [])):
             if not isinstance(relation, dict):
@@ -4368,6 +4391,10 @@ def living_mind_evidence_validation_errors(
             if states.get("integrated") != "not_integrated":
                 errors.append(f"{record_label}: v1 cannot grant integration")
             if states.get("demonstrated") == "development_demonstration":
+                if record.get("chronology") != "witnessed":
+                    errors.append(
+                        f"{record_label}: development demonstration requires witnessed preregistration chronology"
+                    )
                 if record.get("kind") != "empirical_result":
                     errors.append(
                         f"{record_label}: only empirical_result may be a development demonstration"

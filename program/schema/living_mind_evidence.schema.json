@@ -41,6 +41,7 @@
           "statement",
           "kind",
           "disposition",
+          "chronology",
           "states",
           "credit",
           "mapping",
@@ -67,6 +68,16 @@
           "disposition": {
             "type": "string",
             "enum": ["positive", "negative", "mixed", "void", "retracted"]
+          },
+          "chronology": {
+            "type": "string",
+            "enum": [
+              "witnessed",
+              "same_commit",
+              "absent",
+              "partially_witnessed",
+              "not_applicable"
+            ]
           },
           "states": {
             "type": "object",

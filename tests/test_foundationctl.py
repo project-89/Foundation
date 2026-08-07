@@ -772,7 +772,7 @@ class ProgramValidationTests(unittest.TestCase):
                 evidence, schema, architecture, claims
             )
         self.assertTrue(
-            any("preregistration must strictly precede result" in error for error in errors),
+            any("chronology must equal Git-derived" in error for error in errors),
             errors,
         )
 
@@ -796,6 +796,104 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertTrue(
             any("independent review must strictly follow result" in error for error in errors),
             errors,
+        )
+
+    def test_living_mind_chronology_is_derived_and_disposition_symmetric(self):
+        def record_by_id(value, record_id):
+            return next(record for record in value["records"] if record["id"] == record_id)
+
+        for disposition in ("positive", "negative"):
+            with self.subTest(disposition=disposition):
+                def same_commit(value):
+                    record = record_by_id(value, "LMEV-0006")
+                    result_commit = next(
+                        source["commit"]
+                        for source in record["source_objects"]
+                        if source["role"] == "result"
+                    )
+                    for source in record["source_objects"]:
+                        if source["role"] in {"preregistration", "preregistration_amendment"}:
+                            source["commit"] = result_commit
+                    record["chronology"] = "same_commit"
+                    record["disposition"] = disposition
+                    record["states"]["demonstrated"] = "source_reported"
+
+                errors = self._living_mind_errors(same_commit)
+                self.assertFalse(
+                    [error for error in errors if "chronology" in error], errors
+                )
+
+        def partially_witnessed(value):
+            record = record_by_id(value, "LMEV-0006")
+            result_commit = next(
+                source["commit"]
+                for source in record["source_objects"]
+                if source["role"] == "result"
+            )
+            amendment = next(
+                source for source in record["source_objects"]
+                if source["role"] == "preregistration_amendment"
+            )
+            amendment["commit"] = result_commit
+            record["chronology"] = "partially_witnessed"
+            record["states"]["demonstrated"] = "source_reported"
+
+        errors = self._living_mind_errors(partially_witnessed)
+        self.assertFalse([error for error in errors if "chronology" in error], errors)
+
+        def absent(value):
+            record = record_by_id(value, "LMEV-0006")
+            for source in record["source_objects"]:
+                if source["role"] in {"preregistration", "preregistration_amendment"}:
+                    source["role"] = "implementation"
+            record["chronology"] = "absent"
+            record["states"]["demonstrated"] = "source_reported"
+
+        errors = self._living_mind_errors(absent)
+        self.assertFalse([error for error in errors if "chronology" in error], errors)
+
+        errors = self._living_mind_errors(
+            lambda value: record_by_id(value, "LMEV-0004").update(chronology="absent")
+        )
+        self.assertTrue(
+            any("chronology must equal Git-derived 'not_applicable'" in error for error in errors),
+            errors,
+        )
+
+    def test_living_mind_nonwitnessed_chronology_cannot_be_demonstration(self):
+        def mutate(value):
+            record = next(record for record in value["records"] if record["id"] == "LMEV-0006")
+            result_commit = next(
+                source["commit"]
+                for source in record["source_objects"]
+                if source["role"] == "result"
+            )
+            for source in record["source_objects"]:
+                if source["role"] in {"preregistration", "preregistration_amendment"}:
+                    source["commit"] = result_commit
+            record["chronology"] = "same_commit"
+
+        errors = self._living_mind_errors(mutate)
+        self.assertTrue(
+            any(
+                "development demonstration requires witnessed preregistration chronology" in error
+                for error in errors
+            ),
+            errors,
+        )
+
+    def test_living_mind_chronology_vocabulary_is_closed(self):
+        evidence, schema, architecture, claims = self._living_mind_fixture()
+        chronology = (
+            schema["properties"]["records"]["items"]["properties"]["chronology"]["enum"]
+        )
+        self.assertEqual(set(chronology), CTL.LM_EVIDENCE_CHRONOLOGY_TYPES)
+        chronology.append("claimed_preregistered")
+        errors = CTL.living_mind_evidence_validation_errors(
+            evidence, schema, architecture, claims
+        )
+        self.assertTrue(
+            any("chronology vocabulary drifts" in error for error in errors), errors
         )
 
     def test_living_mind_semantic_checks_fail_closed_after_schema_errors(self):
