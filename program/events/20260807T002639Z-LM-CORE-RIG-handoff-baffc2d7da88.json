@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-07T00:26:39.662607Z",
+  "branch": "codex/lm-canonical-reconciliation-2026-08-06",
+  "commit": "c9f27c75572aede76d7cd8f5435ce8fe4f2aa870",
+  "content_sha256": "baffc2d7da8833518e639b9c006d8d43b9437b781b4dc8d9cdac582dada2044e",
+  "id": "20260807T002639Z-LM-CORE-RIG-handoff-baffc2d7da88",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start a fresh scout implementation lease on the newly authorized paths; build the central doorway and creditless audit map, add fail-closed validators and generated views, reconcile BODY review wording, and do not run RETENTION."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260807T002339Z-codex-sol-344f593f",
+    "status": "complete",
+    "summary": "Expanded LM-CORE-RIG scout scope for one canonical Living Mind entry point, evidence spine, generated status/inventory, and CI drift guards. No science, architecture, claim, packet-stage, or rung state changed.",
+    "validation": [
+      "foundationctl check --strict PASS at scope commit: 30 claims, 19 packets, 428 events, 18 organs, 255 Lean nodes; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
