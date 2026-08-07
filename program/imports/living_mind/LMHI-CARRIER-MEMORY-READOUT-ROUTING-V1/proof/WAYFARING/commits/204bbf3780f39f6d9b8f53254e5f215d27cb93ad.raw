@@ -1,0 +1,45 @@
+tree 43e58418145024667160c4ae3b73d5ff6bc74f4a
+parent c01ef9bd3b22f964db8ef00e94fbdd29f51051b0
+author Michael <m.sharpe@project89.org> 1785396896 -0700
+committer Michael <m.sharpe@project89.org> 1785396896 -0700
+
+cross_validation adjudication: both golden-vector failures decided in writing — 8/10 -> 10/10
+
+Closes RUNNER_TRUST_AND_CONFORMANCE_2026-07-27 action item #1. The suite was
+unreachable ~60 days, then RED for two real reasons. Both are adjudicated here
+against the record, and in both cases THE RUST IS CANON and the frozen Python
+vector was the stale side. No Rust line was changed by either fix.
+
+FAIL-1 spectral_constants — the vector froze tau_PLM = 0.7, the R0 erratum
+literal, as an EXPECTED value the Rust cannot produce (it hardcodes canon
+TAU_PLM = 0.30320246 at spectral.rs:38, checked here against
+I1(2/pi)/I0(2/pi) = 0.3032024617). arccos^2(0.30320246)/arccos^2(0.7) =
+1.5945244/0.6326593 = 2.5203525 predicts the measured D_low ratio 2.5204602 to
+4.3e-5 — so the corrected D_low = 0.05043784487903065 is recomputed from canon
+and THEN found to agree, not tuned to the Rust output. A SECOND staleness was
+masked behind the first (assert! aborts): the same vector also froze the
+pre-2026-03-31 arccos^2/(4 ln N) form for D_high; corrected to
+K*d_max*(1-tau)/tau = 9.192505100387377, a factor 50.36.
+
+FAIL-2 canon_clr_step — a SLOT CONTRACT divergence, not a physics divergence:
+offset exactly K_init = 1.0 at every index, with the CLR trajectory agreeing to
+2.2e-7 because clr.rs decays on k_total and applies dk to k_fast. Adjudicated
+RUST-CANON from three independent citations: LT-181 §6.8 + its §8 implementation
+reference (which names CouplingField::uniform), the canonical-mechanism table at
+l0_lattice_differentiation_canonical.md:294, and commit 4dd44267 (2026-04-23),
+which made the swap deliberately with 14 unit tests after measuring the fossil
+init's K_slow_mean decline. The vector dates from 2026-04-02 — canon moved three
+weeks after it was frozen and nothing re-ran it.
+
+Also recorded: the generator is reproducible (all 10 rewritten, exactly 2
+modified — the 8 green vectors return byte-identical); and OPEN-1, a live PR-4
+instance — the vector declares K_max = 2.0, the harness sets 100.0, uniform
+defaults to 10.0, and the clamp is inert at these inputs, so three
+disagreeing bounds have never been exercised. Not fixed: that needs a new
+saturating vector, not a repair.
+
+Engine work is isolated on fix/cross-validation-unbreak (c05bf78e compile
+repair, 084820db both vector fixes; 10/10 MEASURED there). MERGING IS THE
+LEAD'S DECISION.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

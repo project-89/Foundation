@@ -1,0 +1,47 @@
+tree 7f69111f5c9b729de3cf3d107dc11193262f2dee
+parent 5e9a4b8f5e38ac962deb9df57d41805aeb9d2c8b
+author Michael <m.sharpe@project89.org> 1776447254 -0700
+committer Michael <m.sharpe@project89.org> 1776447254 -0700
+
+Design: organic CLR recovery — drop LoRA, re-equilibrate as oscillator system
+
+Motivated by v11 overfit disaster + v9/v10 showing LoRA is either
+ineffective or actively harmful on IT models with self-distill cal.
+Only v5 (base, WikiText cal) genuinely benefited from LoRA.
+
+Core thesis: the transformer IS a Kuramoto coupled oscillator system on
+S^(d-1). LoRA treats it as a black-box matmul chain. Physics says
+post-pruning damage should be healed by in-system re-equilibration via
+CLR dynamics, not external adapter parameters trained on narrow loss.
+
+The design reuses existing Living Mind primitives already in the codebase:
+- Shannon-CLR ascent (clr_optimize/clr_repair.py, validated 125-239% on GPT-2)
+- A9' cycling (CONSOLIDATE/NOISE/ANNEAL) from exp103_living_mind
+- Coherence capital C = I_phase × ρ as recovery objective
+- Legality gates (ΔI_H > 0, PAS band) preventing memorization
+- Optional K-patch retrieval via Flash archive for strong damage cases
+
+Why this doesn't overfit like LoRA:
+- No gradient on any corpus; CLR uses phase alignment signal
+- No external parameters; updates existing K_ij couplings
+- Legality gate rejects updates that destroy coherence
+- A9' noise cycling escapes memorization basins
+
+Implementation path (next session):
+1. Build Shannon-weighted gradient recovery (Option B from
+   2026-04-16-clr-lora-interleave-design.md): autodiff gradient × Fiedler
+   weighting, scales to Gemma 4 26B
+2. Wrap in A9' cycling lifted from exp103_living_mind
+3. Measure against coherence capital, not eval CE drop
+4. Add --recovery-mode {none, lora, clr, clr-a9, shannon-weighted} flag
+5. Default IT models to clr-a9 once validated; base stays lora
+
+Validation target: re-run v11 recipe with --recovery-mode clr-a9.
+Success = coherent external chat at Δ ~+0.5-1.5 (real recovery, not
+memorization). Retires LoRA from IT pipeline if achieved.
+
+This is the Living Mind × Optimization branch unification predicted in
+three_branches_synthesis.md. The v11 overfit was the empirical signal
+to commit to it.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

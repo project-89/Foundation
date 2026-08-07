@@ -1,0 +1,42 @@
+tree 14275c955fc109d5baa7a46e07e302c5ee352171
+parent c5b13da994c9f8fe5805b5f751ffb80556dca3d3
+author Michael <m.sharpe@project89.org> 1785180075 -0700
+committer Michael <m.sharpe@project89.org> 1785180075 -0700
+
+foundation-index: read-only all-ref evidence index (308 off-main commits, 722 orphan artifacts)
+
+The program's diagnosed failure mirrors its substrate's: structure is stored,
+retrieval is the wall. 308 commits sit off `main` across 113 branches and
+nothing indexed them. This is the reader.
+
+Census confirmed at source (all three prior figures correct): 113 local
+branches, 1056 commits across all refs, 748 on `main`, 308 off-main.
+
+902 artifacts indexed, 722 with no on-main path counterpart; 190 are
+decision-bearing once fixture/receipt bulk is excluded, 113 of those
+off-main-only.
+
+Key finding: the ENTIRE PHY physics lane — 10 claims and 4 packets covering the
+topology instrument, the nucleogenesis dependency audit, the Lean-first
+migration ladder, and the electron/proton/force/spectroscopy certificate chain —
+exists only off `main`. Nothing on `main` names any of it.
+
+Also surfaced: 12 HARD status contradictions (an artifact retired in one ledger
+and consumed as live in another), 24 BLOCKED rows carrying FATAL referee
+verdicts, and zero self-declared retractions across the whole off-main archive —
+the last verified by exhaustive scan, not assumed.
+
+Three extraction defects were found and fixed during construction, each of the
+same shape (mistaking prose for a verdict):
+  * a naive `sorry` substring match reported kernel-clean Lean files as
+    unproved, because the house docstring reads "no `sorry`";
+  * severity-ordered token matching read "PASS-WITH-PUNCHES for the v2.4 early
+    census VOID only" as a retraction;
+  * a free-text fallback let any document *discussing* a VOID inherit it.
+The fallback is now removed outright: a file with no explicit declaration is
+UNKNOWN and says so. Under-reporting is recoverable; inventing a verdict is not.
+
+All Foundation access is read-only (rev-list/log/show/cat-file/branch/ls-tree/
+grep, guarded by an allowlist); no checkout, merge, push, or config change.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

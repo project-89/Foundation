@@ -1,0 +1,34 @@
+tree 1ec03677572fbc8b9e7ac83bf24b3ada0567b111
+parent 4e46ae9209a2d9885abc5ea10623fc2ad4005e56
+author Michael <m.sharpe@project89.org> 1783236881 -0700
+committer Michael <m.sharpe@project89.org> 1783236881 -0700
+
+foundation: THE EDGE LAW (statics) — K_BKT pinning as CONSTRAINED ASCENT, kernel-certified band-edge identity (74→77 nodes)
+
+VERIFIED (build green 8524; gen_views 77 nodes rung-clean; #print axioms on all three new theorems
+= blessed three — independently re-run):
+
+NEW Foundation/Rung0_Substrate/BandEdge.lean:
+  • band_edge_is_KBKT — R₀(K/D) = R₀(2/π) ⟺ K/D = 2/π (K,D>0), via R0_strictMonoOn injectivity:
+    THE LEGALITY BAND'S HOT EDGE IS THE BKT LINE in (K,D). No free parameter left in D_high.
+  • band_edge_D_high — D_high = πK/2 exactly (the decalibration collapse, now kernel).
+  • tau_star_coherent_pos — τ*-coherent ⇒ cos > 0 (rides R0_two_div_pi_bound): the edge certifies
+    the alignment SIGN, discharging GroundedLaplacian's positive-weight hypothesis.
+
+docs/EDGE_LAW_PINNING_2026-07-04.md — THE PINNING KEYSTONE, STATICS HALF (conditional, honest):
+the homeostatic operating point is a BOUNDARY optimum of the constrained program; the active
+boundary is the BKT line; μ > 0 = the exchange rate. Composition of three in-tree facts:
+  (1) REPEL (cert, PASS, re-read): drift at K_BKT = +0.1192 ≠ 0 — the objective gradient does NOT
+      vanish at the edge ⇒ the KKT INTERIOR branch (μ=0, f'=0) is MECHANICALLY EXCLUDED;
+  (2) the band edge = BKT line (kernel, above);
+  (3) kkt_stationarity_1d (kernel) ⇒ boundary branch: μ = +0.1192η > 0.
+EXPLAINS: interior self-tuning refuted because it is FALSE (pin is μ>0 not f'=0) · A9′ bang-bang
+because boundary-riding controllers are bang-bang (UNIFIED §3.ii) · α read AT the edge because the
+system LIVES on the boundary (R₀(2/π)⁴ evaluation mechanical, not anthropic).
+HONEST SCOPE (stated everywhere): 2/π stays THE import (this derives WHY the system sits there,
+not the number) · β=K/D per-bond effective coupling is LT-18 carried physics · the band is a
+GRAPH-LOCAL analogue of the BKT line (2D-XY correspondence NOT derived) · G2 sector/wall form open
+(bulk runs at K_bulk=1.60 > 2/π; the ceiling binds the marginal sector) · THE DYNAMICS HALF (the
+loop actually converging to the KKT point — T-PD, UNIFIED G3) is FRONTIER/unproven.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

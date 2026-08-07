@@ -1,0 +1,106 @@
+tree 46f4add512ac57c82beb03595558cef4ef20c735
+parent c9b3d129c8ab80010dfca65ec73b6230bfbbd20e
+author Michael <m.sharpe@project89.org> 1785621285 -0700
+committer Michael <m.sharpe@project89.org> 1785621285 -0700
+
+CC-1 FRESH BUILD REVIEW of the repaired runner @ c9b3d129 -- VERDICT: REVIEW-DEFECT (2 blocking, 3 minor); all five external blockers CLOSED, two residues on paths the same frozen clauses also cover
+
+REVIEWED BYTES, verified three ways (committed blob at c9b3d129 == worktree == the claimed hash):
+  scripts/analysis/catalogue_convergence_1.py
+  3e2e376371785e3e657eec6b2dfca33fac3c2ea9791417722d91a05cfabb1388
+  cc1_budget_manifest.template.json
+  e0fa985d7e05f9cbe1efb989bee829367af9b9033b09401a50da7be1c9b813fb
+
+This SHA is the SHA of the bytes the review EXAMINED.  It is NOT a clearance.  This document
+authorizes no execution of any kind, the pilot included.
+
+THE FIVE EXTERNAL BLOCKERS, each re-verified at source against the NEW bytes rather than read
+off a build check.  ALL FIVE CLOSED: (1) the build-review gate is `_preflight`'s first statement
+in BOTH modes -- exercised on four refusal paths, all abort before any scaffold; (2)
+`catalogue_yield` has exactly ONE production assignment site, inside `assemble_catalogue`, whose
+only production caller sits AFTER the Method-B block, so no path computes a published catalogue
+or yield from A-only after a Method-B discovery; (3) the pilot's 10+10 is asserted EXACTLY, both
+before and after the run, an overrun is a completeness failure at every one of the six places
+completeness is computed with CC1-OVERRUN-NOT-INCOMPLETE as the cross-check, and the manifest
+validator is strict, closed and provenance-bound with the whole acyclic chain verified before any
+scaffold; (4) plateau is five clauses over final evidence only, B1-B4 growth cannot defeat it, the
+joint GROWS+PLATEAU outcome is reachable, and each of the four final-evidence sources defeats it
+alone; (5) all six evidence classes are emitted per realization and the fail-closed check has
+teeth, proven on a TEMPORARY copy of the runner.
+
+TWO BLOCKING DEFECTS, both residues of the repair -- a frozen clause satisfied on the census path
+and not on a second path the same clause covers.
+
+  D1  MAJOR, PILOT-SCOPED.  `_run_realization:3446-3448` feeds `assemble_catalogue` a
+      `mb_finished_for_catalogue` disjunct whose second arm fires for the scope-limited PILOT, so
+      the pilot's realization artifact advertises `catalogue_A_union_B`, `catalogue_yield` and
+      both downstream yields from a Method B that ran 20 of its frozen seeds on a Method A that
+      ran 1 of its 6 batches, and stamps `method_b_incomplete: false`.  `CATALOGUE-YIELD` requires
+      NULL "because a catalogue advertised from an unfinished search is a false number", and
+      `COST-PILOT, RECOVERY REPLACEMENT` says a partial pilot may NEVER be reported or quoted.
+      This is a FOURTH declared reading, improvised in a code comment rather than surfaced, and
+      the only one of the four that moves in the FAVOURABLE direction.  REJECTED.
+
+  D2  MAJOR, MAIN-SCOPED.  REQUIRED-EVIDENCE item SIX is universal ("EVERY count-bearing field of
+      EVERY artifact") and names the long-iteration diagnostic column by name; `mode_main`
+      projects six keys out of the per-realization record and drops the `denominator`, and
+      `assert_required_evidence` is called from exactly one place, so
+      CC1-REQUIRED-EVIDENCE-MISSING never runs on cc1_main_results.json at all.
+
+WHY A MAIN-SCOPED DEFECT BLOCKS THE PILOT.  The chain binds the receipt to the reviewed bytes:
+the gate forces --build-review-sha256 == runner_sha256(), the pilot stamps that SHA into the
+receipt, and MAIN refuses unless the receipt's producing-runner SHA equals the reviewed SHA on
+its command line.  Editing the runner after the pilot runs therefore invalidates the receipt, and
+a receipt that cannot be used is a pilot that must be re-run -- which costs the burn of shift
+7207, an advance to 8408, and a further committed amendment.  Every defect requiring a runner
+edit before MAIN must be repaired BEFORE the pilot spends a shift.
+
+THREE MINOR.  D3 PILOT does run a data-dependent-trip-count loop -- the O(k^2) full pairwise
+distance matrix item THREE mandates, bounded by 1296^2 -- with a double-digit-megabyte sidecar,
+disclosed so the operator does not mistake it for a hang (~300 MB across MAIN; the BUDGET
+AMENDMENT should say so).  D4 the item-ONE presence check omits basin_index/sigma_index, which
+ARE emitted, so the check surface is narrower than the frozen list.  D5 a stale "27 carried
+frozen strings" comment.
+
+THE THREE DECLARED READINGS, ADJUDICATED.  (1) "final union" = the Method-A union for
+SEARCH-PARTIES-DISAGREE and plateau clause 4: CONFIRMED permissible, and for plateau PROVABLY
+IMMATERIAL -- plateau needs c3 AND c4, and c3 forces B subset of A, hence A union B = A, so
+clause 4 is identical under both readings; for the positive component the reading is
+anti-favourable and loses no finding, since any missed witness fires METHOD-B-ADDS instead.
+(2) clause 5's "that realization's union" = Method-A-only: CONFIRMED permissible and
+anti-favourable -- the smaller set makes the study's only negative component HARDER to obtain.
+(3) Method-B-only tuples at members = 0 sorting last: CONFIRMED permissible, non-load-bearing --
+the BASIN-JITTER basin index reads `method_a_union_INTERMEDIATE`, not the catalogue, and the one
+order-dependent clause (TARGET RESERVATION) was voided in full by amendment-1 A6.
+
+INDEPENDENTLY RE-DERIVED, NOT TRUSTED.  My own fence walker (line-oriented, records info strings,
+fails on unbalanced fences) partitions all FIVE contract documents: 56 fenced lines = 34 carried +
+22 retired + 0 unaccounted, exactly the RECOVERY AMENDMENT section 9 table, with every carried
+string byte-identical to a fenced line of its OWN document and present in no other, and every
+retired prefix uniquely locatable across all five.  All five SHAs pin to their committed blobs;
+each contract document was committed alone; c9b3d129 touched only the runner and the template.
+Tamper refusal exercised on /tmp copies of three documents, six cases, six aborts.  My own AST
+closure -- deliberately more permissive than the runner's, treating any si/ss/bb attribute load as
+an edge and walking class bodies -- reaches 86 functions from mode_self_check and ZERO forbidden
+vendored calls; a dynamic run of --self-check under RAISING SENTINELS on all nine confirms it,
+with only 4 permitted deterministic scaffold builds.  build_substrate reaches no RNG, no
+relaxation and no search at source.  The burn: mb_stream_seed is the SOLE seed derivation, all
+fifteen call sites route through it, default_rng appears in executable code at exactly two lines
+and both are seeded from it, 6006 never reaches an executable shift, and slot 98's disjointness is
+stronger than required -- no seed_seed value is shared at all, since 201 > 64.
+
+NO RUN.  No cc1_raw, no manifest, no receipt, no pilot or main artifact existed before or exists
+after.  git status is byte-identical to the pre-review snapshot.  Executed ONLY py_compile, the
+runner's --self-check (twice, once under my own sentinels, with its subprocess entries), five
+refusal-path invocations that abort before any scaffold, and three read-only analysis scripts in
+/tmp.  NO --pilot, NO --main, no catalogue build, no relaxation, no search, no number.
+
+foundation/ is READ-ONLY and was neither read nor written nor staged; the untracked files in this
+checkout are not ours and were never touched; no git configuration was changed; only this document
+is staged.
+
+NEXT: repair D1 and D2, re-commit frozen, and submit the NEW bytes for one fresh read-only review.
+The repaired runner will have a different SHA-256, and that new SHA -- not the one above -- is what
+the pilot must quote.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

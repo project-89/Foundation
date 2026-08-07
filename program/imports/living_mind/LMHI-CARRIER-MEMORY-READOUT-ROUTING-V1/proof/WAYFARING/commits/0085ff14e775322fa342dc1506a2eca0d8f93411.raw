@@ -1,0 +1,20 @@
+tree a540b20f98bdfe9b0689e787000945a9bd163485
+parent 5152518a6884d6863d36487573c73f2833b2d40c
+author Michael <m.sharpe@project89.org> 1784441911 -0700
+committer Michael <m.sharpe@project89.org> 1784441911 -0700
+
+reservoir control: lattice beats matched ESN on all 3 hard cells (MIXED overall — criticality axis inconsistent)
+
+Answers the named-skeptic's move on static-vs-lattice's LATTICE-NECESSARY result ("any nonlinear
+recurrent map does this — you rediscovered reservoir computing"). A matched tanh ESN (spectral
+radius swept 0.5/0.9/1.2, best reported) plus a leaky-integrator robustness arm both fall well
+short of the lattice on all 3 R3 hard cells (paradigm margin +0.077 to +0.126, no generic arm
+reaches CONFIRMED) -- the reservoir-computing rebuttal is decisively refuted. The companion
+criticality-axis test (fixed-kappa sweep bracketing the confirmed E arm, plus the H60
+controller-held R*~0.605 point) is genuinely mixed: only 1/3 cells shows the predicted
+degrade-off-critical signature, and where kappa-sensitivity is strongest (nothink) the actively
+critical H60 point is the *weakest* arm, not the strongest. Net verdict MIXED per the frozen rule:
+paradigm-specific relative to generic reservoir computing, but not yet established as specifically
+a criticality effect in the R*~0.60 sense used elsewhere in this program.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

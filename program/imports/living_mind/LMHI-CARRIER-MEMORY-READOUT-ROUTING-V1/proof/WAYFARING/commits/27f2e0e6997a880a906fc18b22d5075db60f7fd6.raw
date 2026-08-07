@@ -1,0 +1,16 @@
+tree 812dec5c3012028ad08b1141a96fecf2ce4502c4
+parent 95b6a639f50639652334e5563cec112dac75267b
+author Michael <m.sharpe@project89.org> 1784608083 -0700
+committer Michael <m.sharpe@project89.org> 1784608083 -0700
+
+READOUT-CONDITIONING: gap SOLVED but H-COND REFUTED -- the certified mouth's defect is its OBJECTIVE, not conditioning
+
+Legal least-squares mouth on identical [cos,sin] features, same 60 local GD steps: 0.817/0.778/0.717
+vs incumbent EP-covariance mouth 0.269/0.267/0.211 (oracle ceiling 0.917/0.886/0.917). Primary bar
+(>=0.60 certified-legal) cleared 3/3.
+
+Whitening/per-direction shrinkage = pure null (22 cells, <=0.03 spread). Signal is not in low-variance
+directions (registered centroid c = 0.21-0.24, REFUTED 3/3). Budget/Adam null (30 cells): the incumbent
+objective CONVERGES to 0.27-0.36 -- not underfit, just a bad optimum.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

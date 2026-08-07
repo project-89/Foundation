@@ -1,0 +1,16 @@
+tree b1f845e68249b5a8b8f24668dbd8bb53fa233ef0
+parent bc42eff52193edb0e2a8775d5b63f2c01f4757ef
+author Michael <m.sharpe@project89.org> 1784592193 -0700
+committer Michael <m.sharpe@project89.org> 1784592193 -0700
+
+tail-anchor (waterbed) prereg: pinned-cal 3-arm bulk-vs-tail KL anchor
+
+PREREG committed BEFORE launch. Tests whether a KL repair anchor computed on
+long-tail knowledge prompts (arm B) protects the knowledge tail better than the
+same anchor on bulk/generic prompts (arm A), at equal PPL — the waterbed
+hypothesis — with a shared PINNED self-distill calibration across all 3 arms
+(A generates+saves to GCS; B,C reuse) to kill the calibration lottery that made
+the prior lambda-sweep uninterpretable. Arm C = pinned-cal lambda=0 control.
+Size-matched (62) bulk/tail corpora, disjoint from the held-out eval battery.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

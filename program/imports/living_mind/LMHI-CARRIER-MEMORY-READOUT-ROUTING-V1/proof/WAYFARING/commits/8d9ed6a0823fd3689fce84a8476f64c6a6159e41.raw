@@ -1,0 +1,44 @@
+tree eed81f7d2d36d0142ce0054217945040c1d17e9c
+parent 38914911c1660ac995c7e5caf7b631e694762fc9
+author Michael <m.sharpe@project89.org> 1778645324 -0700
+committer Michael <m.sharpe@project89.org> 1778645324 -0700
+
+feat+canon: gold-answer PPL test + LM-25 trajectory back-pressure proposal
+
+Three artifacts from the 2026-05-12 evening eval session:
+
+1. generate_metal --score-continuation TEXT: new mode that forward-passes
+   over (prompt + continuation), computes per-token NLL on the continuation
+   positions, prints JSON to stdout, exits. Used by the gold-answer PPL
+   test to score gold vs shuffled-baseline answers under the same prompt
+   without requiring closed-book generation.
+
+2. scripts/eval_gold_answer_ppl.py: harness that iterates the SQuAD dev
+   set, scores each (question, gold_answer) and (question, shuffled_gold),
+   reports mean/median PPL + win rate. The right diagnostic for the
+   canonical claim — does the model assign more probability to correct
+   answers than to random ones?
+
+   Result on variant A step_200000:
+     n=50, gold PPL mean/med 84265/3624, shuf 50046/2977
+     win rate 48% (24W / 26L / 0T), NO PREFERENCE
+   Aligns with F1=0.022 closed-book result — F1 was mostly token-overlap
+   noise. Gold-PPL confirms no systematic fact-recall at this scale.
+
+   But individual variance is huge: Q31/Q35/Q39 show 20-100× gold
+   preference; others reverse. Partial fact-encoding exists,
+   inconsistently. This pattern motivates LM-25.
+
+3. LM-25 trajectory back-pressure (PROPOSED): user observation —
+   transformer attention has a growing integrated bias from prior tokens;
+   the L1 substrate has forward drives + first-order phase momentum but
+   NO within-trajectory integral. Proposed mechanism: EMA over active
+   PLM identities → drive bias in Kuramoto step. Predicted to fix the
+   gold-PPL null result by making the question token-stream integrate
+   into L1 state by "Answer:" position rather than dissolving
+   token-by-token. ~½ day to implement. Composes with LM-24.
+
+Eval result JSONs not committed (under out/, gitignored). Final aggregate
+captured in the LM-25 entry's empirical_priors and this commit message.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

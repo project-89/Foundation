@@ -1,0 +1,45 @@
+tree aefb2c99738f589240e65f3d2ab9ad2ca006d7b6
+parent 3128b369c4782a3cb602e6422553c115d12bfaaa
+author Michael <m.sharpe@project89.org> 1777352468 -0700
+committer Michael <m.sharpe@project89.org> 1777352468 -0700
+
+PARADIGM_HANDOFF_2026_04_27 + session 2 signoff (activation-aware MLP)
+
+Comprehensive handoff for next instance covering today's three arcs:
+  1. Layer-skip + crystallization paradigm test (closed: generic transformer
+     property, ~1.20× ceiling without aux training)
+  2. Transformer-optimization audit (3 parallel agents, ~2200 lines, plus
+     STATUS.md companion + corrections after pushback)
+  3. Activation-aware MLP Phase 0.5/0.6/0.7 PPL validation + Phase 1A
+     Metal foundation + Phase 1B kernel spec
+
+Headline finding: 40% activation sparsity costs +1.4% PPL on Qwen3-8B
+with NO recovery needed. Larger models tolerate higher sparsity natively
+(SmolLM2-360M: +14% raw, Qwen3-8B: +1.4% raw = 10x cleaner). Activation-
+aware sparse MLP is a runtime kernel optimization that stacks
+multiplicatively with v12's static compression.
+
+What's shipped today:
+- llama.cpp fork: dec3d7c14 (head cluster sidecar + layer-skip foundation),
+  3ec020d0c (activation-aware MLP Phase 1A: GGUF metadata + loader + build hook)
+- Research repo: 13 commits covering audit, paper drafts, GIT negatives,
+  pipeline integration, layer-skip + crystallization, Phase 0.5/0.6/0.7
+  receipts, Phase 1A calibration script + submodule bump, Phase 1B spec
+
+What's NOT yet shipped:
+- Phase 1B Metal kernel (top-k + ggml_get_rows graph rewrite for actual
+  decode speedup). Spec'd as 5-8 day work in PHASE_1B_KERNEL_SPEC.md.
+  Predicted +18% decode at 40% sparsity on Gemma 4 26B-A4B Q3_K_M.
+
+Personal signoff records: pushback discipline (user caught audit's
+mischaracterization of activation-aware MLP as "designed but not built"),
+Phase 0.7 attn+MLP target diagnosis (recovery needs targets matched to
+damage), 10x cleaner damage profile on Qwen3-8B vs SmolLM2-360M.
+
+Next-instance roadmap (Tier 1):
+  1. Phase 1B kernel (5-8 days, biggest payoff)
+  2. v4b Stage 12 export blocker (~20 min, trivial unblock)
+  3. Bilinear MLP pipeline integration (1-2 days, validated module)
+  4. Layer-band-asymmetric compression experiment (1-3 days, paradigm test)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

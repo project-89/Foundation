@@ -1,0 +1,366 @@
+# ASCENT-v1 — RESULTS (2026-07-27)
+
+**Tier: DEVELOPMENT.** No Living-Mind rung, no capability claim, no canon claim, no Lean claim.
+
+**SCOPE LABEL — reproduced VERBATIM from the prereg §0, and it governs every number below:**
+
+> **EXTERNAL EXACT-MODEL READER — this reader owns a copy of the write/erosion forward model; it is an
+> instrument reading the carrier, not an organ of the being; nothing here bears on endogenous readout.**
+
+*Precision footnote (prereg §0):* the reader's copy is the **noiseless write map only**,
+`order ↦ logmap_of(su2_U(order, emb))`. It does not model the erosion. The label is kept verbatim as
+mandated; the "erosion" half of it is not exercised here.
+
+Prereg `docs/analysis/ASCENT_V1_PREREG_2026-07-27.md`, committed **ALONE and FIRST** @ `b8900e60`
+(1 file: verified `git show --name-only`), strict ancestor of this results commit (verified
+`git merge-base --is-ancestor`). Amendment `docs/analysis/ASCENT_V1_AMENDMENT_A_2026-07-27.md` @
+`2f635356`, also committed before the run and also a strict ancestor. Verdict conjunction reproduced
+VERBATIM in `scripts/analysis/ascent_v1.py::verdict`. Manifest hash `60cd42b033830874…`.
+Runtime 142 s. **1 296 000 capped reads; 0 cap violations; 0 total-call violations.**
+
+---
+
+## VERDICT
+
+```
+CAPPED_NONENUMERATIVE_SEQUENCE_READOUT = False
+```
+
+**Blocked by two clauses, both named and both adjudicated below, neither of them the reader:**
+
+| clause | value | why |
+|---|---|---|
+| `GATES` (12 gates) | **True** | all pass |
+| `INFO_PRESENT` | **True at all 20 cells** | the oracle reads every cell above chance |
+| `READS[ASCENTM][b][L,400]` | **True at every L ≥ 3, every budget** | the capped reader beats chance |
+| `SUBFACTORIAL ∧ SUBSTANTIVE` | **True at L=4 (SWEEP1), L=5, L=6** | by construction |
+| **`CONTROLS_CLEAN`** | **False** | the `NOWRITE` control sits above chance in 17 of 240 cell-tests, and **the excess survives a pairing-destroying null** (§5) |
+| **`SEVERANCE`** | **False** | `SR1_JOINT` fails to collapse at **2 of 16** read-positive cells; 1 of those 2 survives the pairing null (§6) |
+
+**`CAPPED_NONENUM_READ` fired at `L=4/CAP_SWEEP1`, `L=5/{SWEEP1,QUAD}`, `L=6/{SWEEP1,QUAD}`** — the
+substantive, strictly sub-enumerative reads exist. They do not carry the top conjunction because
+`CONTROLS_CLEAN` and `SEVERANCE` are global conjunctions and they failed. **That is the preregistered rule
+and it is honored: the verdict is False.**
+
+Tokens emitted (only preregistered ones):
+`L3-CANNOT-DISCRIMINATE` · `CAP-BINDS-AT-L2` · `CAP-BINDS-AT-L4` ·
+`ASCENT-AT-CHANCE-AT-L2-BUDGET-{CAP_SWEEP1,CAP_QUAD,CAP_CUBIC}` ·
+`CAPPED-READ-AT-L4-BUDGET-CAP_SWEEP1` · `CAPPED-READ-AT-L5-BUDGET-{CAP_SWEEP1,CAP_QUAD}` ·
+`CAPPED-READ-AT-L6-BUDGET-{CAP_SWEEP1,CAP_QUAD}` · **`CONTROL-LEAK`** · **`SEVERANCE-FAILS`** ·
+`SR1-AXIS-DOES-NOT-COLLAPSE` · `SR1-NORM-DOES-NOT-COLLAPSE` · `SR1-GEOM-DOES-NOT-COLLAPSE` ·
+`CAPPED-NONENUMERATIVE-SEQUENCE-READOUT-NOT-DEMONSTRATED`.
+
+**`ASCENT-BOUGHT-WITH-EVALUATIONS` was NOT emitted.** The pre-written expected negative — that a
+sub-enumerative cap drives ASCENT to chance — **did not happen**, and saying so is as much an obligation
+as reporting the failures. What happened instead is §3: accuracy is bought monotonically with evaluations
+but does **not** collapse to chance; at L=6 the reader reads 17× chance on 4.2% of the search space.
+
+---
+
+## 1. THE HEADLINE — THE SCOUT'S CELL CANNOT SUPPORT THE CLAIM, AND NOW IT IS MEASURED
+
+The scout's number was **L=3, T=400 held-out, 0.697, in ~5.4 forward evaluations**
+(`RECURSION_AND_UNIFICATION_2026-07-27.md` §3.4). `3! = 6`.
+
+**Measured here, on fresh seeds and untouched geometries, with the cap enforced:**
+
+| | L=3, T=400 |
+|---|---|
+| `L!` — the whole search space | **6** |
+| `ASCENTM @ CAP_QUAD` realized distinct evaluations | **4.29 mean, 5 max** = **71.5% of `L!`** |
+| `ASCENTM @ CAP_QUAD` accuracy | **0.6208** (chance 0.1667, oracle 0.8097) |
+| `ASCENT1 @ CAP_SWEEP1` (exactly one sweep, 4 evals = 66.7% of `L!`) | 0.5819 |
+
+**The reader spends between two thirds and three quarters of the entire hypothesis space at L=3.** This was
+preregistered as a structural fact (§1.1 of the prereg): no evaluation cap at L=3 can distinguish
+"non-enumerative" from "enumerative", because one neighbourhood sweep is already `1 + C(3,2) = 4` of 6.
+The token `L3-CANNOT-DISCRIMINATE` is emitted by construction and the top conjunction excludes L ≤ 3.
+
+**So: the scout's celebrated cell was a near-exhaustive search.** That is the first honest correction, it
+was stated before the run, and it is now a measurement rather than an argument.
+
+At **L=2 the cap is 1 evaluation**, the reader cannot move, and it scores **exactly 0.5000 = chance in all
+4 delay cells and all 3 budgets** — preregistered as a property of the cap, not a failure of the reader.
+
+---
+
+## 2. READER × BUDGET × L × DELAY, FRESH GEOMETRIES
+
+`*` = CI90 lower bound on (accuracy − chance) > 0, paired over 6 seeds. Chance = `1/L!`.
+`BRUTE` is the **`O(L!)` ORACLE — information presence ONLY, never a capability, never a readability claim.**
+
+| reader @ budget | L | chance | T=0 | T=100 | T=400 | T=1600 |
+|---|---|---|---|---|---|---|
+| **BRUTE (ORACLE)** | 2 | 0.5000 | 0.9986* | 0.9875* | 0.9806* | 0.9361* |
+| | 3 | 0.1667 | 0.9917* | 0.8847* | **0.8097*** | 0.6903* |
+| | 4 | 0.0417 | 0.9667* | 0.6264* | 0.4917* | 0.3486* |
+| | 5 | 0.0083 | 0.9250* | 0.3556* | 0.2333* | 0.1347* |
+| | 6 | 0.0014 | 0.8083* | 0.1613* | 0.0847* | 0.0373* |
+| `ASCENT1 @ CAP_SWEEP1` (= `ASCENTM`, one sweep, no restart possible) | 2 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 0.5000 |
+| | 3 | 0.1667 | 0.6611* | 0.6111* | 0.5819* | 0.5153* |
+| | 4 | 0.0417 | 0.2889* | 0.2333* | 0.2111* | 0.1736* |
+| | 5 | 0.0083 | 0.0889* | 0.0639* | 0.0583* | 0.0444* |
+| | 6 | 0.0014 | 0.0215* | 0.0148* | **0.0137*** | 0.0106* |
+| `ASCENT1 @ CAP_QUAD` | 3 | 0.1667 | 0.6611* | 0.6111* | 0.5819* | 0.5153* |
+| | 4 | 0.0417 | 0.5569* | 0.4139* | 0.3486* | 0.2569* |
+| | 5 | 0.0083 | 0.2028* | 0.1236* | 0.1014* | 0.0764* |
+| | 6 | 0.0014 | 0.0565* | 0.0282* | 0.0231* | 0.0153* |
+| **`ASCENTM @ CAP_QUAD`** (verdict reader/budget) | 2 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 0.5000 |
+| | 3 | 0.1667 | 0.7069* | 0.6500* | **0.6208*** | 0.5431* |
+| | 4 | 0.0417 | 0.6444* | 0.4569* | 0.3806* | 0.2736* |
+| | 5 | 0.0083 | 0.2069* | 0.1278* | **0.1069*** | 0.0778* |
+| | 6 | 0.0014 | 0.0579* | 0.0292* | **0.0236*** | 0.0155* |
+| `ASCENT1 @ CAP_CUBIC` | 4 | 0.0417 | 0.5736* | 0.4194* | 0.3611* | 0.2653* |
+| | 5 | 0.0083 | 0.2778* | 0.1583* | 0.1194* | 0.0889* |
+| | 6 | 0.0014 | 0.0942* | 0.0382* | **0.0308*** | 0.0183* |
+| `ASCENTM @ CAP_CUBIC` | 4 | 0.0417 | 0.9431* | 0.6167* | 0.4917* | 0.3458* |
+| | 5 | 0.0083 | 0.9222* | 0.3514* | 0.2319* | 0.1347* |
+| | 6 | 0.0014 | 0.6454* | 0.1421* | 0.0773* | 0.0338* |
+| `PAIRCOM` (reference, known-failing) | 3 | 0.1667 | 0.1750 | 0.1708 | 0.1653 | 0.1597 |
+| | 6 | 0.0014 | 0.0019 | 0.0023 | 0.0019 | 0.0019 |
+| `AXIS_SORT` (reference) | 3 | 0.1667 | 0.1667 | 0.1639 | 0.1653 | 0.1694 |
+| | 6 | 0.0014 | 0.0016 | 0.0014 | 0.0016 | 0.0012 |
+| `DEGEN_SORTED` / `DEGEN_FIXEDPERM` | all | 1/L! | exactly 1/L! | exactly 1/L! | exactly 1/L! | exactly 1/L! |
+
+**Replication of the scout on fresh geometry.** The scout's single-start L=6/T=400 was **0.034 in 44.1
+evaluations**; `ASCENT1 @ CAP_CUBIC` here is **0.0308 in 41.71 evaluations** — the single-descent behaviour
+reproduces closely on seeds and token identities it has never seen. The L=3 numbers come out slightly lower
+than the scout's (0.62 vs 0.697), which is expected: different manifest, and a binding cap.
+
+---
+
+## 3. THE EVALUATION-COUNT DISTRIBUTION AGAINST THE CAP — THE CENTRAL DELIVERABLE
+
+`ASCENTM`, MAIN arm, all cells pooled per (budget, L). `frac@cap` = fraction of reads that hit the cap.
+
+| L | `L!` | budget | cap | mean | median | p90 | max | frac@cap | cap/`L!` |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 2 | all three | 1 | 1.00 | 1 | 1 | 1 | **1.000** | 0.500 |
+| 3 | 6 | SWEEP1 | 4 | 4.00 | 4 | 4 | 4 | 1.000 | 0.667 |
+| 3 | 6 | QUAD / CUBIC | 5 | 4.29 | 4 | 5 | 5 | 0.285 | 0.833 |
+| 4 | 24 | SWEEP1 | 7 | 7.00 | 7 | 7 | 7 | 1.000 | 0.292 |
+| 4 | 24 | QUAD | 16 | 15.31 | 16 | 16 | 16 | 0.697 | 0.667 |
+| 4 | 24 | CUBIC | 23 | 22.87 | 23 | 23 | 23 | 0.890 | 0.958 |
+| 5 | 120 | SWEEP1 | 11 | 11.00 | 11 | 11 | 11 | 1.000 | 0.092 |
+| 5 | 120 | QUAD | 25 | 20.48 | 20 | 21 | 23 | 0.000 | 0.208 |
+| 5 | 120 | CUBIC | 119 | 118.11 | 119 | 119 | 119 | 0.567 | 0.992 |
+| 6 | 720 | SWEEP1 | 16 | 16.00 | 16 | 16 | 16 | 1.000 | 0.022 |
+| 6 | 720 | QUAD | 36 | 30.42 | 30 | 31 | 33 | 0.000 | 0.050 |
+| 6 | 720 | CUBIC | 432 | 428.88 | 429 | 432 | 432 | 0.197 | 0.600 |
+
+**Read three things off this table.**
+
+1. **The cap was never violated, in 1 296 000 reads.** `G7` re-asserted it from the logs; the in-flight
+   `BudgetExceeded` abort never fired in the reported run. "Non-enumerative" is now a checked property.
+2. **At L ≥ 5 under `CAP_QUAD` the cap does not even bind** (frac@cap = 0.000, mean 20.5/25 and 30.4/36).
+   What stops the reader is the preregistered *sweep-fits-or-halt* rule (§3.3), not the budget. **The
+   realized counts, not the caps, are the honest denominators**, and they are 17.1% and 4.2% of `L!`.
+3. **`ASCENT1 @ CAP_CUBIC` at L=6 spends only 41.71 of its 432 evaluations** — a single descent *converges*
+   at ~42 forward evaluations at L=6 and cannot use more budget. Every further point of accuracy comes from
+   **restarts**: `ASCENTM @ CAP_CUBIC` spends 428.88 and reaches 0.0773 against oracle 0.0847.
+
+### 3.1 THE PURCHASE CURVE — "was the scout's performance bought with evaluations?" YES, AND MEASURABLY
+
+`ASCENTM`, T=400, MAIN. `evals` = realized mean distinct forward evaluations.
+
+| L | oracle | budget | evals | evals/`L!` | accuracy | **accuracy / oracle** | × chance |
+|---|---|---|---|---|---|---|---|
+| 3 | 0.8097 | SWEEP1 | 4.00 | 66.7% | 0.5819 | 71.9% | 3.5× |
+| 3 | 0.8097 | QUAD | 4.29 | 71.5% | 0.6208 | 76.7% | 3.7× |
+| 4 | 0.4917 | SWEEP1 | 7.00 | 29.2% | 0.2111 | 42.9% | 5.1× |
+| 4 | 0.4917 | QUAD | 15.31 | 63.8% | 0.3806 | 77.4% | 9.1× |
+| 4 | 0.4917 | CUBIC | 22.87 | 95.3% | 0.4917 | **100.0%** | 11.8× |
+| 5 | 0.2333 | SWEEP1 | 11.00 | 9.2% | 0.0583 | 25.0% | 7.0× |
+| 5 | 0.2333 | QUAD | 20.48 | 17.1% | 0.1069 | 45.8% | 12.8× |
+| 5 | 0.2333 | CUBIC | 118.11 | 98.4% | 0.2319 | **99.4%** | 27.8× |
+| 6 | 0.0847 | SWEEP1 | 16.00 | 2.2% | 0.0137 | 16.2% | 9.9× |
+| 6 | 0.0847 | QUAD | 30.42 | 4.2% | 0.0236 | 27.9% | **17.0×** |
+| 6 | 0.0847 | CUBIC | 428.88 | 59.6% | 0.0773 | 91.3% | 55.7× |
+
+**Both halves of this must be said, and neither may be dropped.**
+
+- **The purchase is real and it is the dominant law.** `accuracy/oracle` tracks `evals/L!` closely at every
+  `L`: spend ~95–98% of the space and you get 99–100% of the oracle; spend 4% and you get 28%. **The
+  scout's "the polynomial advantage is real and visible by L=6" was true only in the trivial sense that
+  45.7 < 720; the accuracy it bought at that price was 28% of the oracle's, and the scout never priced it.**
+- **But the pre-written expected negative did NOT occur.** Accuracy does **not** fall to chance under a
+  strictly sub-enumerative cap. At L=6/T=400 with **4.2% of the hypothesis space** the reader is at
+  **17× chance**, and §5's pairing-destroying null confirms that read is real (obs 0.0236 vs null 0.0015,
+  CI90 `[+0.018, +0.026]`). At L=5 with 17.1% of the space it is at 12.8× chance. `CAP_CUBIC` at
+  `2L³` is **not sub-enumerative anywhere in this grid** (0.60–0.99 of `L!`; `2L³ < L!` first holds at
+  `L = 7`) and is excluded from the conjunction by construction — a polynomial *formula* is not a
+  non-enumerative *budget* at small `L`, and the table is the demonstration.
+
+**Multi-start buys very little under a cap.** `ASCENT1` vs `ASCENTM` at `CAP_QUAD`, L=6/T=400: 0.0231 vs
+0.0236 (29.26 vs 30.42 evals). The scout's multi-start column reached the oracle *only* by spending `L!`.
+
+---
+
+## 4. GATES — ALL TWELVE PASS
+
+`G0` truth leak 0 (post-seal `GuardedTruth` reads across every arm, cell and seed) · `G1a` signatures clean ·
+`G1b` 240 probes × 6 insertion shufflings, 0 failures · `G2` medium evolved (drift 0.244→0.489 at L=3,
+0.457→0.678 at L=6) · `G3` balanced draw exact · `G3b` `p_true_eq_sorted == 1/L!` to `<1e-12` in every
+`(L, seed)` — **the prior prereg's U(1)-control defect cannot recur, by construction** · `G4` both
+degenerate readers exactly `1/L!` (`<1e-12`) in all 20 cells · `G5` seeds 200–205 and pools 24–31 / 32–35
+disjoint from every prior run, **0 fitted parameters in the rig** · `G6` memoised forward table bitwise
+identical to on-demand evaluation, 240 probes · `G7` **0 cap violations and 0 total-call violations in
+1 296 000 reads** · `G8` the maintenance setpoint `E` is **bit-identical across all episodes sharing a
+token set** — the predecessor's `E = 0.02·‖a₀‖` order leak is *proved* absent, not argued absent ·
+`G9` U(1) candidates bit-identical (`max|v − v₀| == 0.0`).
+
+---
+
+## 5. THE CONTROL FAILURE — REPORTED, ADJUDICATED, AND NOT EXPLAINED AWAY
+
+`CONTROLS_CLEAN = False`. The `U1` control is **exactly at chance in all 120 of its tests — maximum
+deviation from `1/L!` across every reader, budget and cell is `0`**, as the balanced draw guarantees by
+construction (this is the repair of the prior prereg's control defect, and it worked). The **`NOWRITE`** control —
+a random direction scaled to the canonical sorted-token holonomy norm — is above chance in **17 of 240**
+cell-tests, in these groups:
+
+| control | reader | budget | L | cells | accuracy | chance |
+|---|---|---|---|---|---|---|
+| NOWRITE | ASCENT1 ≡ ASCENTM | CAP_SWEEP1 | 4 | all 4 T | 0.0528–0.0556 | 0.0417 |
+| NOWRITE | ASCENT1 | CAP_QUAD | 6 | all 4 T | 0.0023–0.0028 | 0.0014 |
+| NOWRITE | ASCENTM | CAP_QUAD | 6 | 3 of 4 T | 0.0023–0.0028 | 0.0014 |
+| NOWRITE | ASCENT1 | CAP_CUBIC | 4, 6 | 1 T each | 0.0542 / 0.0026 | 0.0417 / 0.0014 |
+
+**Two things were checked post-hoc** (`scripts/analysis/ascent_v1_posthoc.py`, **POST-HOC, NOT
+PREREGISTERED, changes no verdict**):
+
+1. **Multiplicity.** `CONTROLS_CLEAN` is a conjunction over **240 uncorrected one-sided 5% tests**
+   (2 controls × 2 readers × 3 budgets × 20 cells). 17 fired against ~12 expected under a perfectly clean
+   rig; at the level of *independent* groups (the 4 delay cells are nested snapshots of one trajectory)
+   6 of 60 fired against ~3 expected, and `P(the conjunction holds | perfectly clean) ≤ 4.6e−2`.
+   **This clause was close to unsatisfiable as I wrote it. That is a defect in my own preregistration and I
+   own it** — a global conjunction over 240 uncorrected tests is a coin-flip against the rig even when the
+   rig is right.
+2. **A pairing-destroying null** (truth cyclically shifted within each `(L, seed)` cell by `k = 1…24`;
+   every marginal preserved, only the episode-level pairing destroyed). **The excess SURVIVES at 15 of the
+   16 tested NOWRITE cells** — e.g. L=4/T=400 obs 0.0556 vs null 0.0403, CI90 `[+0.0063, +0.0242]`;
+   L=6/T=400 obs 0.00231 vs null 0.00143, CI90 `[+0.0002, +0.0016]`.
+
+**Honest status: a real, bounded residual coupling in the `NOWRITE` construction that I could not reduce to
+a mechanism.** It is **not** multiplicity alone — it survives the pairing null. It is bounded at **+0.014
+absolute at L=4 and +0.001 at L=6**, and it is per-group only a ~1.5–2σ count excess (40 vs 30 hits in 720
+episodes at L=4). The predecessor rig found a control anomaly of the same family and the same size on
+*different* geometries (`SEQUENCE_READER_2026-07-27.md` §5: NOWRITE 0.19–0.20 vs 0.1667 at L=3, surviving
+its own pairing null) — which raises the prior that this is a property of the **norm-matched random
+direction construction**, not of these seeds. It is flagged, it is unexplained, and it stands.
+
+**What it does and does not do to the headline.** Unlike the predecessor's rig — where the readers sat
+*below* the contaminated floor — the MAIN reads here **clear the leaky floor by an order of magnitude**:
+at L=6/T=400 MAIN is 0.0236 against a NOWRITE floor of 0.0023 (**10×**), and at L=5 the NOWRITE control is
+not flagged at all. That does **not** rescue the verdict, because `CONTROLS_CLEAN` is global and
+preregistered, and the verdict is `False`. It is stated so that the failure is not read as larger than it is.
+
+---
+
+## 6. THE SEVERANCE FAILURE, AND THE FULL SR-1 TABLE
+
+`SEVERANCE = False`. `SR1_JOINT` (axis ∧ norm ∧ token set destroyed simultaneously) collapses at **14 of
+the 16** read-positive cells and fails at exactly two:
+
+| cell | MAIN | SR1_JOINT | chance | survives the pairing null? |
+|---|---|---|---|---|
+| L=3, T=400 | 0.6208 | 0.1917 | 0.1667 | **yes** — obs 0.1917 vs null 0.1665, CI90 `[+0.006, +0.047]` |
+| L=4, T=100 | 0.4569 | 0.0514 | 0.0417 | **no** — obs 0.0514 vs null 0.0438, CI90 `[−0.002, +0.017]` |
+
+So one of the two severance failures is a scoring artifact and the other is the **same +0.025 residue as
+the `NOWRITE` leak, in the arm that is constructed the same way** (a norm-matched random direction). The
+predecessor recorded exactly this identification: *"The same residue appears at `SR1_AXIS`, L=3, T=1600
+(0.197) … The two anomalies are the same object."* Independently reproduced here on fresh geometry.
+
+### Per-invariant collapse, verdict reader `ASCENTM @ CAP_QUAD`, over the 16 read-positive cells
+
+| invariant | collapses | verdict |
+|---|---|---|
+| **I1 AXIS** `a/‖a‖` | 13/16 | **THE CHANNEL** (fails at L=3/T=100, L=5/T=400, L=6/T=0) |
+| **I2 NORM** = SU(2) conjugacy class | **0/16** | **NOT a severable channel** — randomising the norm alone barely moves the reader |
+| **I4 TOKEN SET** | 16/16 | complete channel (trivially — it is handed to the reader) |
+| **I5 READ-SIDE GEOMETRY** | 13/16 | complete channel except at L=3, where the residue floor (0.179–0.190) sits above chance |
+| **JOINT (I1∧I2∧I4)** | 14/16 | **`SEVERANCE = False`** on the two cells in the table above |
+| **I3 SETPOINT `E`** *(expected NO collapse)* | **0/16 ✓** | order-free, as designed — 0.585/0.101/0.023 vs MAIN 0.621/0.107/0.024 |
+| **I8 ASCENT START POINT** *(expected NO collapse)* | **0/16 ✓** | the start smuggles no order — 0.608/0.090/0.027 vs MAIN 0.621/0.107/0.024 |
+| **I9 RESTART RNG STREAM** *(expected NO collapse)* | **0/16 ✓** | 0.622/0.104/0.024 vs MAIN 0.621/0.107/0.024 |
+
+**The three negative controls introduced by this rig all behaved exactly as preregistered.** No
+`SR1-*-COLLAPSES-UNEXPECTEDLY` token was emitted. Together with `G8` (E bit-identical within a token set)
+this is the clean, transferable hygiene result: **the reader's own state — start point, restart stream, and
+the maintenance setpoint — carries no order information, and the predecessor's `E = 0.02·‖a₀‖` leak is
+provably gone.**
+
+`SR1_NORM` never collapsing replicates the predecessor's finding on fresh geometry: **the axis is the
+channel; the norm is not a severable one.** Any future rig that severs by "randomise the direction, keep
+the magnitude" is not severing.
+
+---
+
+## 7. WHAT THIS ESTABLISHES AND WHAT IT DOES NOT
+
+**Established (at the scope of §0 — an external instrument that owns the forward model):**
+
+1. **The scout's headline was near-exhaustive.** At L=3 the reader spends 4.29 of 6 candidates (71.5%).
+   `L3-CANNOT-DISCRIMINATE`, and it was said before the run, not after.
+2. **A hard cap stated as a formula in `L` was enforced across 1 296 000 reads with zero violations**, and
+   the realized evaluation counts are reported as distributions. "Non-enumerative" is now checkable.
+3. **Accuracy is bought with evaluations, monotonically, and the exchange rate is measured** (§3.1):
+   `accuracy/oracle` tracks `evals/L!` at every `L`.
+4. **But it does not collapse to chance.** At L=6 with 4.2% of the space the reader reads 17× chance
+   (0.0236 vs 0.00139), and that read survives a pairing-destroying null by a wide margin.
+5. **A polynomial formula is not a non-enumerative budget at small `L`.** `2L³ ≥ L!` for every `L ≤ 6`.
+6. **The reader's own state carries no order** (I3, I8, I9 negative controls, plus `G8`), and the
+   predecessor's setpoint leak is proved absent.
+7. **The norm is not a severable channel; the axis is** — independently replicated on fresh geometry.
+
+**NOT established, and must not be claimed:**
+
+- **No lower bound of any kind, and no complexity claim.** `READ-REQUIRES-SEARCH` remains retracted.
+  **Nothing here shows ASCENT is polynomial**: unrestricted local search over orders can traverse
+  factorially many configurations, and the cap is an *imposed* budget, not a proof of one.
+- **The verdict is `False`.** The controls leaked and the joint severance failed at 2 of 16 cells. Neither
+  failure is the reader's, but both are preregistered blocking clauses and the verdict stands as emitted.
+- **Nothing about endogenous readout.** The reader owns the forward model (§0). It is an instrument.
+- **Nothing about the delay-escape / bounded-stream question.** This rig makes no attempt at the
+  "bounded, non-periodic, content-sensitive, causally dependent on both halves" bar and no number here may
+  be cited toward it.
+- **No Living-Mind rung, no capability claim.**
+
+**The one-line frontier statement:** *an external instrument that owns the write model can read a length-6
+order back out of one eroded SU(2) holonomy at 17× chance while touching 4% of the hypothesis space — but
+the exchange rate between evaluations and accuracy is close to linear in `evals/L!`, so what the scout sold
+as a polynomial reader is a search that was priced in the wrong currency.*
+
+---
+
+## 8. PROVENANCE — `SUPPLIED` IS EMPTY
+
+Per-link table realised as preregistered (§11). Truth is read exactly once, by the write, before
+`GuardedTruth.seal()`; post-seal reads across all arms, cells and seeds = **0** (`G0`). Readers receive only
+`(eroded carrier a_T, frozenset of tokens, public geometry)`. **PATH, not presence:** the manifest row —
+which holds `order` and `pattern` — is never passed into any organ; the reader is handed a *restricted*
+per-episode dict containing only the three public, order-free seeds (`restart_seed`, `altrestart_seed`,
+`altstart_seed`). The forward-model table is a declared memoisation of a pure function of public geometry
+and the token set, asserted bitwise identical to on-demand evaluation (`G6`). Scoring happens in the
+harness, outside every organ, on PATTERNS. `SUPPLIED` = **(empty)**.
+
+---
+
+## 9. FILES
+
+| file | what |
+|---|---|
+| `docs/analysis/ASCENT_V1_PREREG_2026-07-27.md` | prereg, committed ALONE and FIRST @ `b8900e60` |
+| `docs/analysis/ASCENT_V1_AMENDMENT_A_2026-07-27.md` | amendment (repeat-call bound), committed before the run @ `2f635356` |
+| `scripts/analysis/ascent_v1.py` | the rig; verdict conjunction VERBATIM from prereg §9 |
+| `scripts/analysis/ascent_v1_results.json` | full results — raw per-seed for every arm × reader × budget × cell, plus every evaluation-count distribution |
+| `scripts/analysis/ascent_v1.log` | run log |
+| `scripts/analysis/ascent_v1_ABORTED_2026-07-27.log` | the first run, aborted by the mis-sized repeat bound — preserved, not deleted |
+| `scripts/analysis/ascent_v1_posthoc.py` / `_posthoc.json` / `_posthoc.log` | **POST-HOC** multiplicity accounting + pairing-destroying null (§5, §6); changes no preregistered verdict |
+
+Existing committed rigs (`sequence_reader.py`, `sequence_retention_splice.py`, `composition_repair.py`,
+`final_repair.py`, `combined_repair.py`, `full_physics_loop.py`, `scaled_loop.py`) were **not modified**;
+their primitives are imported verbatim. The single declared adaptation, `calibrate_sign_pool` (used by the
+two reference readers only — ASCENT uses no sign bit), is asserted equal to `final_repair.calibrate_sign`
+at runtime.

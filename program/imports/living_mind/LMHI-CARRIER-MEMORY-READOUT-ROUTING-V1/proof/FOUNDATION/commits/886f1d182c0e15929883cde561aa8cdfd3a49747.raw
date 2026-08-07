@@ -1,0 +1,33 @@
+tree e39ceebc03cd9c42749f37b23c2ffd47e2c30e0c
+parent e7b6137b7da79872dbd4ce7e4658f4da2856336f
+author Michael <m.sharpe@project89.org> 1784441274 -0700
+committer Michael <m.sharpe@project89.org> 1784441274 -0700
+
+referee: fresh-context adversarial review of the LM-HELLO existence-proof experiment
+
+Reproduction bit-exact (smoke/dev byte-identical to committed JSONs; teacher 0.999,
+probe 0.573, ceiling 0.53, full 0.418 / frozen_k 0.338 / shuffle 0.408, token
+FAIL-NO-COMPETENCE). Verdict: SOUND-WITH-REPAIRS (honest development-tier negative,
+correct machine token) but NOT fit for the frozen >=5-seed run and the diagnostic
+narrative over-reads.
+
+Decisive break (reran): the Task(seed=0) instance carries a 53% MAJORITY CLASS, scored
+against chance=1/M=0.25. Every arm collapses the readout to a single class (feat_std~0.03);
+reported accuracies are all below the 0.53 majority floor, and the best seed (full-1 0.523,
+shuffle-1 0.503) is majority-class prediction. Refuted by rerun: the packet/STATE
+'PAIRING-INDEPENDENT' label (it is majority-class collapse, not pairing-independent learning;
+emitted token FAIL-NO-COMPETENCE is the accurate one); the S12 'sequence info IS present /
+not washed out' claim (oracle logreg on lattice features = 0.530 predicting ONE class always);
+the 'pooling-hard' vehicle premise (pooled probe 0.573 > lattice ceiling 0.53); the BPTT
+feasibility gate (0.53 == majority rate, so imbalance fools it). K-EP gradcheck at the verdict
+config is cos~0.60 at operating depth (non-monotonic in depth), not the smoke-only 0.92.
+
+Survives: bit-exact reproduction; mouth EP closed form PROVEN-exact; D7 double-beta fix
+correct; EP-legality clean (no secret backprop); adjudicator conservatively correct; held the
+verdict for fresh referees. Costed repairs R1-R7 (balance labels; majority-class baseline +
+control arm; feature-collapse guard; imbalance-proof feasibility gate; beat the static probe;
+gradcheck at verdict config; retract the over-claims). v2 (temporal-credit/eligibility-trace EP)
+assessed PREMATURE until the vehicle is repaired. No STATE verdict changed.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

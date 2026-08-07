@@ -1,0 +1,33 @@
+tree 843e6ecac1571326a5dbde269566a559a321a4d1
+parent 66ad35b50a0cd8d57578e40544624721ab24d1e1
+author Michael <m.sharpe@project89.org> 1782252805 -0600
+committer Michael <m.sharpe@project89.org> 1782252805 -0600
+
+Living Mind §12.8 readout frontier → WordMind Restoration Ladder R1 (meaning-keyed memory)
+
+Arc (2026-06-20 → 06-23) localizing why the substrate is "alive but not influencing,"
+and the WordMind ladder restoring the original spec one falsifiable rung at a time.
+
+Findings (canon: master §12.8/§12.9, LM-05 promo log, the ladder doc):
+- WORLD_I: L0's coupling manifold (pos = ln_f hidden mean) holds paraphrase-invariant
+  meaning; the histogram Flash key + token-hash drive both discard it (input-side problem).
+- redesigned-B: wiring meaning into L1 via the additive listen drive is NULL at the L1
+  decodability intermediate (vs token + norm-matched random-L0). Source-independent
+  criticality/injection tension ⇒ influence must be COUPLING, not FIELD.
+- key side WORKS: full manifold position retrieves paraphrases 15× chance where the
+  histogram key is at chance ⇒ meaning is retrievable where it couldn't be injected.
+- R1 (memory): pos-keyed B_succ steering generalizes across paraphrase; gain sweep ⇒
+  ONE limit = key accuracy (oracle NLL→0). Task-fit whitened key meets the WITHIN-
+  distribution scale bar (top-1 0.85 @ 2000 facts) BUT the cross-distribution validity
+  gate FAILS (whiten(A)→A 0.89 vs whiten(A)→styleB 0.26) — the invariance is largely
+  FIT, not real. R1 NOT closed; next = diverse multi-style basis + held-out-style C.
+- R2 (substrate/reasoning) QUEUED: structural anchoring (NOT drive-retarget), spr probe
+  from step one, own spec + design review.
+
+Adds: 6 analysis binaries (lm_05_paraphrase_invariance, l0_manifold_paraphrase,
+fit_l0_manifold_basis, l0_key_retrieval, r1_meaning_keyed_memory, r1_dump_reps),
+encode_manifold_position_drive + l0_manifold listen arm (train_metal/encoding),
+decodability + R1 harness scripts + scale-corpus generator, novel-fact corpora, and the
+ladder/spec/audit docs. Default-off flags; out/ artifacts not committed (regenerable).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

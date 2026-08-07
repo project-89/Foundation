@@ -1,0 +1,20 @@
+tree 85051fb016710036c076f1f9e96ad9f02dd806ef
+parent fb651c9a6e58e68f13ba2480a1bf8bb3f6dd9f0d
+author Michael <m.sharpe@project89.org> 1780244480 -0600
+committer Michael <m.sharpe@project89.org> 1780244480 -0600
+
+docs: correct K_bulk->16/pi^2 status — living-regime reproduces (~1.5% low), refutation was wrong dynamics
+
+The §3 K_BKT box over-extended the (correct, narrow) single-lambda self-tuning
+refutation into falsely claiming the K_bulk->16/pi^2 observation 'does not
+reproduce / lands at 2.1 in every run.' That conflated two fixed points:
+- thermal/no-vortex channel: overshoots to ~2.1-2.7 (the prior pass measured this)
+- Kuramoto/PLM-frozen + vortex channel (what the alpha derivation uses): K_bulk
+  ~1.597 +/- 0.009 at L=8 (24-run grid), -1.5% from 16/pi^2
+
+Corrected to: K_bulk->16/pi^2 is EMPIRICAL-conditional/partially-derived
+(algebraically forced given vortex marginality; ~1.5%-consistent sims; 0.2%
+independent r* spectral coincidence from lt191_overnight_report.txt; open: tight
+FSS + lambda-control). Errata flags recalibrated. All cited files verified to exist.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

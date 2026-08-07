@@ -1,0 +1,22 @@
+tree 4e03b7d211e63584532e4866a2302de1c6ae126b
+parent f3e92cf60f71ba5c29c8dedee6aa9ad88e844984
+author Michael <m.sharpe@project89.org> 1782007999 -0600
+committer Michael <m.sharpe@project89.org> 1782007999 -0600
+
+Rung-2: saturate the Bravais floor -- z=d+1 achievable + diamond tetrahedron spans R^3
+
+Foundation/Rung2_Matter_3D/BravaisBound.lean -- two more theorems, full build green, axiom
+basis = [propext, Classical.choice, Quot.sound], no sorryAx (gen_views, 16 nodes):
+- bravais_bound_tight: the floor z>=d+1 is TIGHT -- there exist d+1 vectors (the corner simplex
+  0, e_0, .., e_{d-1}) whose differences span R^d. So z=d+1 is the EXACT minimum, not just a bound.
+- diamond_tetrahedron_spans: the four tetrahedral vectors (1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)
+  span R^3 (explicit e_i = -1/4(...) combos of the NN-differences, det -16 != 0). The physical
+  diamond REALIZES z=4.
+
+With diamond_z_ge_four, the full statement is now kernel-certified: a bipartite 2-site lattice
+spanning R^3 has z >= 4, AND z = 4 is achieved by the diamond simplex. Only the DYNAMICAL selection
+of the minimum (the open complexity free energy F = E - T*S) remains FRONTIER.
+
+generated/registry.yaml regenerated (14 -> 16 nodes). STATE.md and SCAFFOLD_STATUS.md updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

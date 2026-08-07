@@ -1,0 +1,12 @@
+tree 883ecf0c4c7ec6eb81e996f02f98781280005103
+parent e84e53dd9c59afda7b60e4c93f3f77e61b4b7992
+author Michael <m.sharpe@project89.org> 1784606419 -0700
+committer Michael <m.sharpe@project89.org> 1784606419 -0700
+
+regime-aware tau: fold in the last 3 study-B cells (50 -> 53) that landed before the run was stopped
+
+Changes tau=0.35 at K=16 (37 -> 49 fires, 54% -> 61% wrong-fact) and the K=16
+per-cell wrong counts. Verdict is unchanged: z>=3 is 6 pp better than tau=0.35
+at K=16 and tied at K=8, short of the 10 pp the prereg demanded.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

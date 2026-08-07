@@ -1,0 +1,18 @@
+tree 0fa592ce81c201b93314418f5acb8cef2bb75c89
+parent ea37c80c356228af7479cc1ab7145260dce8a86f
+author Michael <m.sharpe@project89.org> 1784593450 -0700
+committer Michael <m.sharpe@project89.org> 1784593450 -0700
+
+retrieval-sector feasibility: unfold inert for semantic facts (0/25); restoration rides in-context text + shallow floor-fold; verbatim recall + persistence robust
+
+Verdict: 'facts in the retrieval sector not weights' is TRUE today only for
+verbatim key-value recall (living_cache 10/12, 89.6ms rehydrate, 18.9x smaller
+state) and for paraphrased facts within ~2x the 256 exact window (kuramoto and
+lindblad de-spiraled and restored). --fold-unfold never changed a recall outcome
+on paraphrased probes (0/25 cells) and never fired a prompt-side trigger;
+floor-fold paraphrase recall degrades non-monotonically past ~2x the exact
+window. Gap list: semantic unfold trigger, fact-boundary span sizing, GGUF
+KV-state persistence, crash hardening.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

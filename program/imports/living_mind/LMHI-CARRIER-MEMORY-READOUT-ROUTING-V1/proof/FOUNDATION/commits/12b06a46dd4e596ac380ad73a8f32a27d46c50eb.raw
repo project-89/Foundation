@@ -1,0 +1,41 @@
+tree 24f516f56887c00b97b1ee69136a43109b63ee64
+parent fbb91b29ea569cba4622892abd0372810e3f618d
+author Michael <m.sharpe@project89.org> 1782973967 -0700
+committer Michael <m.sharpe@project89.org> 1782973967 -0700
+
+foundation: lower-work wave — LT-03 + LT-186/60/61 certs (CI-enforced), z=4 keystone PRE-REGISTRATION
+
+VERIFIED (both certs run exit-0 by hand; full `bash ci/check.sh` green end-to-end with all 5 certs
+in Gate 4; z4 prereg reviewed §2/§4 in detail):
+
+NEW certs/noise_band/noise_band_cert.py (LT-03, the noise/annealing keystone):
+  analytic D_low/D_high skeleton REPRODUCES (24 doc numbers OK); 4 FINDINGS where doc numbers do
+  not reproduce, true values encoded (F1 R_crit=10.24 not 8.74 — doc's ν₇ expression evaluates to
+  0.586 not 3.414; F2 the "kNN ring" λ₁ used everywhere is the plain-cycle value, true K_thresh
+  13.4 not 67.0; F3 grid rows not reproducible; F4 doc self-inconsistency on the SBM band);
+  5 calibrations labeled CALIBRATED not derived (R_crit=2.5 headline) — the doc's "no free
+  parameters remain" is refuted, matching LT_1_20_REVIEW's honest "mixed" status.
+
+NEW certs/bessel_ratios/bessel_ratios_cert.py (LT-186 ratios + LT-60/61 roots):
+  4/π ratio EXACT · K_cross=8/π² an EMPIRICAL identification (0.57%), not derived ·
+  R₀(K_cross)=3/8 NOT exact (true 0.3752747682, 0.073% — guards against future "exact" upgrade) ·
+  roots r_c=1.5277445891, K*=0.9697524681, K_t=2.2807437188 confirmed to 10 digits from their
+  defining equations · 3 doc errors permanently encoded (D1 "K_cross=2·K_BKT" wrong; D2 α=1/63
+  table error, truth 1/50.42; D3 r_c=2/r_max symbol slip, number right formula wrong) ·
+  ⚠ TWO distinct "R₀" functions across the corpus (von Mises I₁/I₀ vs SO(3) a₁/a₀) kept explicit.
+
+ci/check.sh: both certs wired into Gate 4 (now 5 certs, all enforced).
+
+NEW docs/KEYSTONE_Z4_PREREG_DRAFT_2026-06-24.md — the z=4 crystallization pre-registration (DRAFT,
+pending adversarial freeze-gate): blocker structurally diagnosed (bipartite ⇒ −1∈spec(P) exactly ⇒
+B_fb≡0 on the ENTIRE Dirac-constrained competitor set — machine-verified fresh); second latent
+defect found (C_per_site double-normalizes by N); candidate non-degenerate native observables
+analyzed; frozen protocol with both-way falsifiers + blind-preservation (pre-leak 2026-06-20 lock
+retained; the blocked run leaked a raw-I_φ living-regime ordering, diamond first — disclosed);
+mandatory pre-flight degeneracy audit; Lean receiving nodes named; global amorphous-graph roadmap
+(engine lacks edge-birth machinery — named gap). Findings: LT-82's λ₁/d_max="0.134 for both" fails
+fresh recompute for BCC (0.191) — flagged upstream.
+
+STATE.md: wave closed; NEXT ACTION #1 is now THE KEYSTONE RUN (freeze-gate → pre-flight → execute).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

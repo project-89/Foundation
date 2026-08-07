@@ -1,0 +1,32 @@
+tree b7e764d533ff2eb5e1c3d2e5e900997a49b937c6
+parent 0f1142afdca28a094df3010c85997d5c9a29608f
+author Michael <m.sharpe@project89.org> 1783529759 -0600
+committer Michael <m.sharpe@project89.org> 1783529759 -0600
+
+foundation: THE BKT ARC LANDS — KERNEL 115 (verified): the FIRST MACHINE-CHECKED NELSON-KOSTERLITZ ARGUMENT (conditional: H2 spin-wave + H3 unbinding + H4 monotone-limit ⟹ K_R(Tc⁻)=2/π ∧ η(Tc⁻)=1/4; anti-circularity grep-asserted — the VALUE appears in no hypothesis) + the dressed-MS bet honestly KILLED with an exact inequality + helicity v4 built (HELD: the v3-repro smoke leg failed, fix before fire)
+
+B1 (referee APPROVE, independently reproduced; my re-verify: blessed three on the headline nodes,
+gen_views 115 green): NelsonKosterlitz.lean — nelson_kosterlitz_jump / nk_stiffness_limit /
+nk_jump_value / nk_jump_from_above. The jump VALUE is DERIVED from our marginality kernel via
+left-limit uniqueness (𝓝[<]Tc, tendsto_nhds_unique → F(Kc)=0 → the uniqueness leg forces 2/π); the
+direction pinned (approached from above = the NK downward discontinuity). THE HYPOTHESES ARE THE
+FIELD'S RESIDUE, machine-named: H2 (η=1/(2πK_R), ⊂[V-EXP]) · H3 (unbinding at F=0 — the referee's
+honest tension: inter-derivable with the conclusion via uniqueness, so its worth rests on
+unbinding-at-F=0 as an INDEPENDENT physics input = item-4 Link B, stated) · H4 (monotone K_R limit,
+=[H-STIFF]/L1 DERIVED-FORM). The jump is NOT proven; 2/π stays IMPORTED; what changed: the NK
+argument now EXISTS as checked mathematics with its assumptions surfaced exactly.
+
+B2 (the research bet, killed honestly): DRESSED_MS_2026-07-08 — the MS exponent = −½·R_eff of the
+WEIGHT's conductance network (a real derived identity); the dressing SPLITS: D1 static inhomogeneity
+(shift-reachable, ~lnL/L²→0) vs D2 fluctuation renormalization (WHERE THE JUMP LIVES) — and D2 is
+PROVABLY unreachable by the first-moment bound: rescaling the shift toward K_R strictly WORSENS it
+(½u²−u ≥ −½, equality only at u=1 — exact). Reaching K_R needs the vortex-gas coarse-graining whose
+control step IS Conjecture F1. So dressed-MS = a legal minor refinement of Link-C, NOT a route to
+the jump. The bet was placed, computed, and closed with a theorem-grade reason — no lingering hope.
+
+B3 (built, gated, HELD — referee punch): helicity_v4 + prereg on disk (the agent schema-choked;
+work recovered); the smoke's v3-reproduction leg returned NO-CONVERGENCE (the free-WM fit did not
+recover g_∞≈0.668 on v3-size data) — MUST reproduce the v3 region before the production fire. Named
+follow-on; the verdict is NOT fired.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,27 @@
+tree 227c7afcb82329c253794cdea1f8b78b177f5adb
+parent 6b6ea55909674fa86e2ad2b7cba44b1f23df2814
+author Michael <m.sharpe@project89.org> 1785349804 -0700
+committer Michael <m.sharpe@project89.org> 1785349804 -0700
+
+frontier_report v0.2: schema-gated, repo-relative, LM namespace, quarantine
+
+The generator now REFUSES TO RUN unless validate.py's schema layer and
+integrity layer both pass on both v0.2 sources, and refuses to WRITE if any
+absolute path leaks into the artifact. --check passes.
+
+- reads the v0.2 index and target only; the v0.1 index is no longer an input
+- the v0.1 keyword regexes that inferred positive/negative from a verdict
+  string are DELETED. Inference from prose is the failure mode the whole v0.2
+  pass exists to remove; every status rendered is one of the three typed
+  fields, and progress_label is always printed next to "carries NO authority"
+- rung sections are LM-R0..LM-R11 + LM-I1..LM-I9; legacy T/F/M appear only in
+  the crosswalk, and only T1 carries a status of its own (the dual-status anchor)
+- foundation is located via $LM_FOUNDATION_ROOT or discovery, never a hardcoded
+  absolute path (same fix applied to validate.py); registry.yaml is read via
+  `git show` at the PINNED commit, not at a mutable branch
+- adds: twelve-control anchor table (0/12 receipted), frontier order with the
+  Rust parity AUDIT QUARANTINE rendered as blocking NOTHING, cross_validation
+  as instrument maintenance, the two verbatim ASCENT strings, the four
+  conceptual repairs, coverage against the live 54, and bound vs UNBINDABLE edges
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

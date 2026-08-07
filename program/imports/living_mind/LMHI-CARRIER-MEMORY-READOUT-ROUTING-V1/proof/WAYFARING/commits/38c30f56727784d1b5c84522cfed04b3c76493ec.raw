@@ -1,0 +1,55 @@
+tree dc166cd9116c6053e8c94529ace4edeb5107bec7
+parent b7e6c7b0f0f90a272dc5b711ac525af7b764e2fb
+author Michael <m.sharpe@project89.org> 1776645384 -0700
+committer Michael <m.sharpe@project89.org> 1776645384 -0700
+
+Physical compaction for continuous-CLR (opt-in via --continuous-clr-compact)
+
+continuous-CLR zeroes weight slices but leaves tensor shapes intact, so
+pruned dimensions still eat inference compute even though they write zero
+to the residual. Compaction physically removes them.
+
+clr_optimize/compaction.py:
+  compact_continuous_clr_pruned_units(model, info, pruned_units)
+  - channel: remove rows from gate/up_proj, columns from down_proj.
+             down_proj.bias (from mean_replace) preserved since it's
+             d_model-sized, not d_ff-sized — the first-moment absorption
+             stays valid.
+  - head:    GQA-aware. Remove o_proj columns + Q rows only in whole-
+             KV-group increments (preserves n_q_heads % n_kv_heads == 0
+             invariant required by attention kernels). Partially-pruned
+             KV groups stay intact.
+  - expert:  delegates to existing moe.compact_moe_experts
+  - qk_pair: skipped (within-head compaction breaks RoPE of surviving
+             pairs in the same head)
+
+scripts/smoke_compaction.py:
+  Round-trip test: continuous-CLR → compaction → CE compare.
+  Confirms compaction is MATH INVARIANT (CE drift == 0 on SmolLM2-135M)
+  while physically reducing parameter count.
+
+scripts/compact_continuous_clr_artifact.py:
+  Post-hoc compaction for exported models. Detects dead dimensions from
+  weight norms (no pruned_units log needed), compacts, re-saves. Used to
+  retrofit v2-ceiling artifact: 1053 dead channels in 3 layers removed
+  cleanly with 0 CE drift.
+
+scripts/full_pipeline_a100.py:
+  --continuous-clr-compact  opt-in flag, Stage 11.5 before export.
+  DEFAULT OFF because per-layer variable intermediate_size breaks
+  upstream llama.cpp GGUF loading. Enable only for HF-native deployment
+  or when using a llama.cpp fork that supports heterogeneous layer
+  shapes. When off, zero slices still compress well under Q3_K_M quant
+  (zero blocks are essentially free in block-quantized formats).
+
+Known limitation: llama.cpp assumes uniform intermediate_size across
+layers. Compacted GGUFs (produced by convert_hf_to_gguf.py from
+compacted safetensors) convert successfully but llama-bench fails at
+load time with heterogeneous shapes. The sequential pipeline avoids
+this via head-only compaction (which the fork's dead-head patches
+already handle). Channel compaction → variable d_ff → not yet runtime-
+compatible. Future: patch the fork to accept per-layer ff metadata, OR
+add a uniform-compaction mode that takes the min pruned-count across
+all layers.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

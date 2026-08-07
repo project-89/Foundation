@@ -1,0 +1,30 @@
+tree 6cb4fc674bebced19140e56ae219d4cc92e19644
+parent e1077960eede3cdae0a64e2694086370eccc612d
+author Michael <m.sharpe@project89.org> 1782254612 -0600
+committer Michael <m.sharpe@project89.org> 1782254612 -0600
+
+foundation: Theorem-L arc Stage 3 — gradient flow ⇒ ω-limit ⊆ phase-locked modes (arc COMPLETE)
+
+VERIFIED (gen_views: 29 nodes, all proven ⊆ allowlist, no sorry, rung-clean; gate
+green): the capstone of the genuine ascent law,
+
+  lasalle_gradientFlow_omegaLimit_subset_critical :
+    gradient flow φ̇=−∇H, H→c  ⟹  ∀ y ∈ ω(x), ∇H(y) = 0
+
+i.e. the ω-limit set consists of CRITICAL POINTS = phase-locked modes. Proof: on the
+invariant ω-limit H≡c (Stage 2), so d/dt H(ϕ s y)=0; but the gradient-flow rate
+(Stage 1) gives d/dt H(ϕ s y)=−‖∇H(y)‖²; uniqueness of the derivative ⇒ ∇H(y)=0.
+This is the program's central "converges to PLMs" claim, kernel-certified, replacing
+the circular canon Theorem 7.1 (which merely assumed dC/dt≥0 as A10.2). Registry 28→29.
+
+HONEST CAVEAT (documented in the theorem + STATE): forward-invariance of the ω-limit
+is taken as an explicit flow hypothesis (hinv) rather than derived inline — it is
+exactly mathlib's Flow.isInvariant_omegaLimit, but inlining that over an abstract
+Hilbert space is an isDefEq performance pit in this mathlib (times out even at 4M
+heartbeats; bisected and confirmed). A known-true structural fact, not a math gap.
+Internalizing it (resolve the perf pit / specialize to EuclideanSpace) is queued polish.
+
+The three-stage arc (Ascent.lean descent + LaSalle.lean core + this capstone) is the
+genuine ascent law the program always claimed but never had in the kernel.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,124 @@
+# COMPOSITION-REPAIR — ADVERSARIAL REVIEW (2026-07-23)
+
+**Reviewer stance:** hard, GT's supplied-answer lens. READ-ONLY on the committed rig; probes run in scratch.
+**Under review:** `COMPOSITION_REPAIR_PREREG_2026-07-23.md @ ee3d0db0` (ALONE/FIRST),
+`scripts/analysis/composition_repair.py` + `_results.json` + `COMPOSITION_REPAIR_2026-07-23.md @ 91ad94dd`.
+**Central question:** after `truth.seal()` (`composition_repair.py:280`), are the TRUE order / fact→value /
+pristine answer patterns genuinely UNREACHABLE by every reader/revision/action — or does truth leak via an alias?
+
+## VERDICT: SURVIVES-NARROW
+
+Truth is genuinely severed from the being's decode paths. The supplied-answer defect GT FATAL'd in the
+original (`phase_frame_composition.py` `:205/:223/:82/:129`) is **not** present here: I forced each carrier
+decode to a constant and the corresponding output collapsed to chance — proving the outputs are driven by the
+physical carriers, not by the ambient truth still sitting in plain locals. Q1–Q6 all touch genuine carrier
+mechanisms. **One narrow correction:** the `GuardedTruth` tripwire (Q0) is belt-and-suspenders over an *unused
+copy* — it guards a private `_store` that no reader ever consults, so `reads_after_seal==0` is satisfied
+**vacuously**. The load-bearing severance guarantee is the reader **signatures** plus the carrier-corruption
+ablation below, NOT the tripwire. That is a framing scope-correction, not a leak.
+
+---
+
+## Per-check findings
+
+### CHECK 1 — GuardedTruth real vs decorative; the "second live reference" escape → **CONCERN (narrow), not FAIL**
+The tripwire itself is real: armed and probed, every normal path raises `TruthLeak` (`:110-133`).
+Probe (`/tmp/probe1.py`): post-seal `order()`, `binding(0)`, `value_pattern(0)`, attribute reads of
+`_order/_bindings/_value_patterns`, and `__getitem__` **all BLOCKED** (raised), `reads_after_seal` reached 7.
+(A `object.__getattribute__(gt,"_store")` bypass exists but no organ does that.)
+
+BUT — the classic escape the previous reviewer missed *is* structurally present and must be named:
+**GuardedTruth wraps COPIES** (`:100-104` deep-copies order/bindings/value_patterns into `_store`), while the
+true values remain live in plain function locals: `first, second = m["order"]` (`:257`), `v0,v1` (`:258`),
+`world_values` (`:260`), `prereq={first:set(),second:{first}}` (`:297`). The readers never receive the
+`GuardedTruth` object at all, so `reads_after_seal==0` means **"the guard was never consulted"**, exactly the
+ambiguity the brief warned about. The guard is therefore decorative w.r.t. severance.
+
+Why this is NOT fatal: severance does not rest on the guard — it rests on **what the readers close over**. I
+enumerated every organ signature:
+- `read_order_su2(a_state, emb)` `:178`/called `:307` — eroded SU(2) carrier + public token geometry only.
+- `read_value_by_fact(K, addr, patterns, rng)` `:161`/`:313` — carrier K + public fact-address + public codebook.
+- `localize_and_revise_K(K, addrs, cur_vals, patterns, world_values, rng)` `:198`/`:302` — carrier + observations.
+- `execute_two_step(read_order, retrieved, world_values, prereq)` `:226`/`:320` — carrier outputs; `world_values`/`prereq` used for **scoring + the environmental prerequisite gate only**.
+None receives `(first,second)`, `value_id`, or `patterns[value_id]`. The plain-local truth feeds only (a) the
+experimenter's scorer, (b) the physical prerequisite constraint, (c) the noisy world-observation stream. See CHECK 5/verdict for why (b)/(c) are legitimate and non-supplying.
+
+### CHECK 2 — order_ok == 1.000 (CI [+0.500,+0.500]): degenerate/unerodable, or real continuous carrier? → **PASS**
+Order is carried by the continuous SU(2) algebra 3-vector `a_state`, eroded every delay step (`:288`
+magnitude decay `1-SU2_DECAY` + axis noise), restored by `maintain_vec` (`:289`). It is NOT a discrete
+untouched variable. Decisive evidence it is the *same* carrier eroding: MAINTENANCE-OFF order_ok = 0.521 ≈
+chance (per-seed spread [0.625..0.375]) — with restoration off the magnitude collapses toward identity and the
+2-candidate logmap decode (`read_order_su2` `:178-189`, brute-force over both permutations) goes to chance.
+1.000 under maintenance is robust-not-trivial: a well-separated 2-way decode from a magnitude-restored
+continuous state. **Ablation probe** (`/tmp/probe2.py`): forcing `read_order_su2` to return a constant `(0,1)`
+or `(1,0)` collapses FULL order_ok to 0.44/0.56 — so order_ok is driven by the eroded-carrier decode, and the
+`prereq` plain-local does **not** leak the answer (if it did, order_ok would stay 1.0). Q1/Q3 genuine.
+
+### CHECK 3 — fact-cue secretly the answer? → **PASS**
+The value cue is the fact-address `addr` (`geo["addr"][f]`, random U(-π,π) on ADDR sites, `:348`) — generated
+independently of the value assignment (`IM.make_patterns`). The answer lives only in K via the pre-seal Hebbian
+imprint `bind_pattern(addr, patterns[b_f])` (`:275`), and retrieval settles CONTENT under K then classifies
+against the *whole* public codebook (`:161-175`) — never indexes `patterns[value_id]`. Ablation: forcing
+`read_value_by_fact→0` drops content_ok to 0.25; FRAME-ONLY (K not imprinted) gives 0.141 ≈ 1/6. Content is
+driven by the K basin, not by the cue or by `world_values`. Q2/Q4 genuine associative completion.
+
+### CHECK 4 — ablations fail for the right structural reason → **PASS**
+PHASE-ONLY order 0.510: `read_order_phase` (`:191-195`) returns a fixed function of `patterns` (commutative
+U(1) statistic) that is uncorrelated with the episode's committed order → chance by algebra, not a hobbled
+reader. FRAME-ONLY content 0.141: `w["phase"]=0` → retrieved is a random int (`:317`) → chance. Algebra guard
+runs before any arm (`:361-367`): ‖U_AB−U_BA‖=1.527>0, expmap/logmap round-trip 0. Structural, path-confirmed.
+
+### CHECK 5 — Q6 revision rewrites the carrier, or scored against a supplied target? → **PASS**
+`localize_and_revise_K` (`:198-223`) never receives `cfact`; it localizes the stale fact by mismatch of the
+**carrier-read** belief `cur_vals` (`:298`, itself from `read_value_by_fact`) against a noisy observation
+stream, then SUPERSEDE-writes K in place: `K += REVISE_W*(bind_J(patterns[maj]) − bind_J(patterns[cur_vals[f]]))`.
+`maj` = majority of noisy world observations (legitimate experience, P_NOISE=0.10), not an oracle. `revised_ok`
+(`:321`) reads the value back **from the revised K** via `read_value_by_fact`, then compares to `world_values`.
+It is a genuine perception→K→readout round-trip: REVISION-OFF gives 0.000 (stale K), FULL 1.000, Δ‖K‖=+4.46.
+The 1.000-vs-0.000 is clean because low-noise majority + strong supersede reliably flip the basin — not a
+tautology (the value physically transits K; forcing the K read to a constant would break it, per CHECK 3).
+
+### CHECK 6 — rig integrity → **PASS**
+`ee3d0db0` (prereg) touched ONLY the prereg file (`git show --stat`: 1 file, +121). The `.py` verdict
+conjunction (`:422` + token names `:424-441`) matches the prereg VERBATIM block (prereg `:79-85`) and the
+results doc (`:20-26`). Manifest built once and shared across all arms (`build_manifests` `:328`, same `M` fed
+to every arm in the loop `:380`) → byte-identical by construction; hash `29d99ddc…` matches the claim.
+Per-seed pairing real (`raw[a][k]` per-seed means, paired CI). DELAY0 sanity valid (order 1.000/content 0.979,
+isolates "holds across delay"). **Full run reproduced byte-identically** (k_delta 4.463000723899188, all tokens
+match; regenerated `_results.json` restored to the committed version, no committed file modified).
+
+---
+
+## The one leak I tried hardest to find — and whether it existed
+**The alias escape: does the true order/value leak into a reader through a plain manifest local
+(`first`/`second`/`world_values`/`prereq`) that bypasses the copy-based GuardedTruth?** This is the exact class
+GT caught before and the guard does NOT cover it (it guards copies). I settled it empirically by corrupting
+each carrier decode to a constant: order_ok collapsed 1.000→~0.50 and content_ok 0.94→0.25. **If any truth
+local were supplying the answer, the outputs would have held; they collapsed to chance.** The leak does not
+exist — the being's emitted order and values are produced solely from `a_state`, `K`, the public fact-address,
+and the public codebook. The plain-local truth reaches only the experimenter's scorer, the physical
+prerequisite gate (which gates but cannot make a wrong decode score right), and the noisy observation stream.
+
+## Scope corrections (the "NARROW")
+1. **Q0/GuardedTruth is decorative, not the severance guarantee.** It traps reads of an unused copy;
+   `reads_after_seal==0` is vacuously true. State severance as resting on the reader **signatures** +
+   the carrier-corruption ablation, not on the tripwire. (No conjunct fails; framing only.)
+2. **Q5 maintenance is load-bearing on ORDER only** (already disclosed by the author, prereg §6 / results §3):
+   value survives the direction-preserving `living_K_step` erosion without maintenance (MAINT-OFF content 0.719).
+   Q5 rides on order via `task`. Correctly scoped.
+
+## Exact claim wording GT should see
+> COMPOSITION_REPAIRED = True at DEV TIER. Across a 400-step eroding idle delay in one persistent process,
+> committed order is held by an SU(2) holonomy carrier and reconstructed from the eroded algebra state alone
+> (FULL order_ok 1.000; MAINT-OFF 0.521 ≈ chance — the same carrier eroding), fact→value is retrieved by
+> fact-address cue from the phase/K attractor (content 0.859 vs chance 0.167; FRAME-ONLY 0.141), and a changed
+> binding is relearned by in-place Hebbian rewrite of K (revised_ok 1.000 vs REVISION-OFF 0.000, Δ‖K‖=+4.46).
+> The supplied-answer defect is REMOVED: no reader/revision/action receives the order tuple, value_id, or
+> pristine answer pattern post-seal — verified structurally (signatures) AND by adversarial carrier-corruption
+> ablation (forcing any decode to a constant collapses its output to chance, so no ambient truth-local leaks in).
+> NARROW: the GuardedTruth tripwire guards a copy the readers never consult, so Q0 is satisfied vacuously — the
+> severance guarantee is the signatures + ablation, not the tripwire; and maintenance is load-bearing on the
+> ORDER channel only (value survives the direction-preserving erosion), both author-disclosed. NO rung /
+> capability / Lean / canon claim.
+
+*Co-Authored-By: Claude Opus 4.8*

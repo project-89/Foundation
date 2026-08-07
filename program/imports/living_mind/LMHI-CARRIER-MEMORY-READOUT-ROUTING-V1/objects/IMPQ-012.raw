@@ -1,0 +1,115 @@
+# K-CARRIER — RESULTS
+
+**Date:** 2026-07-22 · **EXP-LT-217** · branch `exp/EXP-LT-217-fable-geometric-transfer`
+**Prereg (ancestor, committed ALONE and FIRST):** `K_CARRIER_PREREG_2026-07-22.md` @ commit `1d54c34c`
+(rules 6/7 clean; verdict rules reproduced verbatim in the script). Script `scripts/analysis/k_carrier.py`;
+artifacts `k_carrier_results.json`, `k_carrier_run.log`. Dev-tier, **6 seeds**, numpy/CPU deterministic.
+Foundation FROZEN. Organs reused verbatim: `git_transfer` coupling medium (`hebb_J`/`complete`/`organ_drift`),
+`scaled_loop.paired_ci`, `full_physics_loop.enc_ksucc` (the S3 K_succ signal). **No gradient-trained
+component** (Hebbian write + closed-form/GD-LS decoders + fixed living-K flow) → no gradcheck required (rule 2);
+stated, not skipped.
+
+## The question this settles
+
+FULL_PHYSICS_LOOP **S1** read "K-quench (1.0→0.4) erases nothing" as **C1: memory is not in the couplings**.
+But the live loop's write path targets θ (winding) and the slow LS stores and **never writes to the medium
+couplings** (MECHANISM_AUDIT §C1). S1 therefore measured *the irrelevance of a carrier nobody wrote to* — not
+K's capacity. This experiment runs what S1 could not: **write to K by construction, then read K with K-native
+readouts.**
+
+## Write verification (mandatory precondition — passed)
+
+Hebbian imprint of P=6 associations into the medium couplings: `‖ΔK‖_F = 13.9` (write landed), while the
+co-resident **θ-buffer and slow-store are bit-identical before/after** (Δ = 0.0, 0.0). The write targets K and
+K alone. Separation metrics: completion overlap +0.572, top eigen-gap 1.92.
+
+## Q1 — CAN K STORE → **YES, via K-native reads; the θ-read is BLIND** (structure-present/readout-blind, resolved)
+
+The decisive carrier×readout row (K-WRITE column), frozen bar = `mean−chance ≥ 0.25` AND paired-CI90 vs
+no-write `> 0`. Chance = 1/6 = 0.167.
+
+| Readout (of the K-written memory) | acc | no-write | shuffled | CI90 vs no-write | verdict |
+|---|---|---|---|---|---|
+| **R-K2 FUNCTIONAL** (settle under K, complete) | **0.755** | 0.088 | 0.162 | [+0.616, +0.722] | **RECOVERS** |
+| **R-K1 DIRECT structural** (single K@u read, no settling) | **0.731** | 0.593 | — | [+0.116, +0.162] | **RECOVERS** |
+| **R-K3 θ-snapshot** (cue state, K not engaged) | 0.144 | 0.167 | — | [−0.046, +0.0] | **BLIND** |
+
+- `K_STORES_FUNCTIONAL = TRUE`, `K_STORES_SPECTRAL = TRUE`, `K_THETA_BLIND = TRUE` →
+  **`Q1_STRUCTURE_PRESENT_READOUT_RESOLVED = TRUE`.** The association is fully present in the couplings and
+  recovered by both K-native reads (engage K by settling under it, or by a single matvec of its action), while
+  the standard θ-snapshot — which never engages the couplings — sits **at chance** on the completion target.
+- The shuffled-label null (0.162) and no-write baseline (0.088) confirm R-K2 is not painting. The exact motif
+  the arc kept hitting (S3 `NO_ORDER_VEHICLE`; R4 "structure present, readout limited") is here **resolved by
+  reading the right carrier**: K carries what you write to it; you must read K natively.
+
+## Q2 — CARRIER ISOLATION + θ-RESET SURVIVAL → both **confirmed**
+
+- **`K_WRITE_ISOLATED = TRUE`** — writing associations into K leaves the co-resident θ-buffer and slow-store
+  bit-identical, and an independent slow-store's own recall is **undisturbed** (retention 1.000 → 1.000, drop
+  CI90 = [0, 0]). Writing to one carrier does not touch the others (the S1 map, run in reverse).
+- **`K_SURVIVES_THETA_RESET = TRUE`** — after **scrambling the phase STATE** (random θ_init before probing),
+  K-native recall = **0.727** vs no-write 0.176 (CI90 [+0.426, +0.676]), and is *identical* to the un-reset
+  recall (0.727). The memory rides the **couplings**, not the state — exactly the carrier test S1 could not
+  run (S1 quenched K but never wrote it). A θ-carried memory would have been destroyed by the reset; this one
+  is not.
+
+## Q3 — CAPACITY + LIVING-K DECAY → holds to load 0.67; the autonomous living flow **erodes** (gently)
+
+**Capacity** (R-K2, recovers at the frozen bar across the sweep):
+
+| P | 2 | 3 | 4 | 6 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|---|
+| load P/N | 0.08 | 0.13 | 0.17 | 0.25 | 0.33 | 0.50 | **0.67** |
+| recall | 0.94 | 0.95 | 0.90 | 0.74 | 0.67 | 0.49 | 0.37 |
+| recovers? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+- **`K_CAPACITY_Pstar = 16`** (load 0.67, the sweep ceiling — not yet the true capacity limit). Graceful
+  degradation, always well above chance+baseline; the Hebbian coupling medium holds many associations at once.
+- **`LIVING_ERODES = TRUE`** — after τ=40 steps of the **autonomous** living-K flow (CLR homeostasis toward the
+  `R₀(K_BKT)=0.30320246` band, no pattern re-presentation), recall falls 0.755 → 0.681 (Δ CI90
+  [−0.116, −0.037]). The living flow with **no rehearsal relaxes the imprint structure toward the critical
+  band and gently washes it out** — it does not spontaneously refresh a written memory. (This is the honest
+  answer to Michael's stability question: a living medium needs re-presentation/write-back to *sustain*
+  written content; free-running it erodes. Consistent with the arc's "criticality is RUNNING-sustained" being
+  about the *critical band*, not about *specific stored content*.)
+
+## Q4 — THE ORDER-READOUT CONNECTION (S3 `NO_ORDER_VEHICLE`) → **directional, not CI-certified** (honest partial)
+
+Apply a K-native read to S3's recorded-but-unread K_succ directed coupling `M = outer(emb_next, emb_prev)`.
+Flat read = the S3 θ-style read on raw entries `M.ravel()`; K-native read = the **antisymmetric (directed)
+component `M − Mᵀ` + functional responses `M·e`, `Mᵀ·e`** (reading the couplings by their directed action).
+
+| read | order-disc bit (chance 0.5) | vs flat CI90 |
+|---|---|---|
+| flat `M.ravel()` (S3-style) | 0.542 | — |
+| **K-native (antisym + action)** | **0.667** | [−0.125, +0.333] |
+
+- `S3_ORDER_KNATIVE_RECOVERS = FALSE` at the preregistered bar (needs mean ≥ 0.75 AND CI90 > 0 vs flat). The
+  K-native read is **directionally better** (0.667 vs 0.542; hits 1.000 in 3/6 seeds) but **not significant**
+  at this resolution: with Wn=4 tokens the held-out test set is only 4 binary pairs/seed, so per-seed values
+  are quantized to {0, .25, .5, .75, 1} and the CI is wide. **The trend supports the readout-not-capacity
+  diagnosis but does not certify it.** v2 target: larger token alphabet (Wn≥8) for a finer order-bit test.
+  Negative preserved.
+
+## Honest resolution — *does K carry memory in the loop?*
+
+**Yes: K carries what you WRITE to it, and yields it to K-NATIVE reads.** Writing associations into the medium
+couplings (Hebbian, ‖ΔK‖_F=13.9, isolated from the other carriers) produces memory that (Q1) is recovered by
+functional completion (0.755) and by a direct structural read of K's action (0.731) while being **invisible to
+the standard θ-snapshot** (0.144, chance) → `Q1_STRUCTURE_PRESENT_READOUT_RESOLVED`; that (Q2) **survives a
+θ-state reset** (0.727, carrier-clean) and does not disturb the θ/store carriers; and that (Q3) scales to load
+0.67 but is **eroded by a free-running living flow without rehearsal** (`LIVING_ERODES`).
+
+**This rescopes S1's C1.** "K-quench erases nothing" was a true statement about *a K nobody wrote to* — not a
+statement about K's capacity. When the write path targets K, the couplings are a **bona-fide memory carrier**;
+the arc's recurring failure was **reading the substrate the wrong way**, and R-K1/R-K2 are the right way. The
+one place the K-native read did **not** yet clear the bar is the S3 order signal (Q4) — directional but
+resolution-limited, the named v2 step.
+
+## Token ledger
+```
+Q1: K_STORES_FUNCTIONAL=T  K_STORES_SPECTRAL=T  K_THETA_BLIND=T  Q1_STRUCTURE_PRESENT_READOUT_RESOLVED=T
+Q2: K_WRITE_ISOLATED=T     K_SURVIVES_THETA_RESET=T
+Q3: K_CAPACITY_Pstar=16 (load 0.67)  LIVING_ERODES=T (Δ CI90 [-0.116,-0.037])
+Q4: S3_ORDER_KNATIVE_RECOVERS=F (knative 0.667 vs flat 0.542; CI90 [-0.125,+0.333] — directional, v2)
+```

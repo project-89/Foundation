@@ -1,0 +1,30 @@
+[R2.1] carrier-corruption ablation -- reuses composition_repair.py VERBATIM
+[manifest] hash=29d99ddc81ba1e40 (matches committed repair)
+  [BASELINE-FULL] order=1.000 content=0.859 reads_after_seal=0
+  [MODE-CARRIER/constant] order=0.448 content=0.135 reads_after_seal=0
+  [MODE-CARRIER/randomized] order=0.594 content=0.203 reads_after_seal=0
+  [MODE-CLAMP] order=0.469 content=0.188 reads_after_seal=0
+
+=== VERDICT ===
+{
+ "SEVERANCE_CONFIRMED": false,
+ "severance_re_opened_defect": true,
+ "mode_carrier_both_variants_collapse": false,
+ "mode_clamp_collapse": false,
+ "order_means": {
+  "carrier-constant": 0.448,
+  "carrier-randomized": 0.594,
+  "clamp": 0.469
+ },
+ "content_means": {
+  "carrier-constant": 0.135,
+  "carrier-randomized": 0.203,
+  "clamp": 0.188
+ },
+ "baseline": {
+  "order": 1.0,
+  "content": 0.859
+ }
+}
+[env] python=3.11.7 numpy=2.3.4 git=c0432e1de753
+DONE

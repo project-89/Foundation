@@ -1,0 +1,32 @@
+tree 0b44de1301f5eafa8bdb27918581e51c07e12643
+parent c890c2561517756f3457a4f905d29fd0d6686f44
+author Michael <m.sharpe@project89.org> 1784927020 -0700
+committer Michael <m.sharpe@project89.org> 1784927020 -0700
+
+experiment: re-score the NDS1 discarded burn-in window
+
+Deterministic replay of all 72 NDS-1 construction trajectories behind a hard
+custody gate, then the UNCHANGED frozen decoder applied to the previously
+discarded [0, 10*tau_x) window.
+
+Custody: 432/432 committed SHA-256 digests reproduce byte-for-byte, all 72
+scored-window metric and clause dicts reproduce exactly, max scalar delta 0.0.
+NDS1-NO-MECHANISM-WINDOW is bit-reproducible.
+
+Primary: LIVE burn-in memory-to-memory transitions = 1 (cell 2, rho=2,
+tau=512, rank 2, memory 2 -> memory 1 on the d_min link, exit 729, confirm
+1956), QUENCHED = 0. Paired bootstrap CI90 [0.0000, 0.0833], lower bound 0.
+Token BURNIN-INITIATION-NOT-ESTABLISHED. Initiation rests on n=1 and is NOT
+established as a general capability.
+
+Custody hole closed: full-resolution burn-in distance arrays, whole-trajectory
+label sequences, stride-50 full distances and final theta persisted (360
+arrays).
+
+Exploratory (not part of the verdict): admitting the 4th component changes
+nothing (unlocked-diagnostic steps are 0 everywhere); quench-projection
+labelling shows 13/36 LIVE vs 0/36 QUENCHED trajectories changing bare-K
+basin during the burn-in, with every one of the 27 changes crossing a d_min
+link.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

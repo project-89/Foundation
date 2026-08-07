@@ -1,0 +1,70 @@
+tree 6964575b7be6daef7c85db7818e9bd144c546082
+parent 70153ffc8a2cb8a2665be44c320d59828818f793
+author Michael <m.sharpe@project89.org> 1784937984 -0700
+committer Michael <m.sharpe@project89.org> 1784937984 -0700
+
+synthesis: splice result + Foundation as primary archive — retention is not the blocker, the READER is
+
+Two things ran today: the sequence-retention splice (601fd5ad) and a sweep of
+Foundation (canon main 4c5ffba) read as the program's primary archive. This is
+the synthesis. Dev tier; no Living-Mind rung; no canon or Lean claim.
+
+SPLICE. Both sentences load-bearing. (a) A length-L order DOES survive an
+evolving eroding medium across elapsed time without ever being handed to the
+decoder — RET true in 20/20 cells, L=3 at delay 400 gives 0.875 vs 0.167 chance
+(CI90 [+0.635,+0.781]), L=5 at 400 gives 0.573 vs 0.0083. T=0 column is
+0.938-1.000 so the write primitive is nowhere the limit. NO-CEILING-WITHIN-GRID:
+L_50(400)=5 where two independent prereg criteria predicted 4. (b) The verdict
+is MULTI-ITEM-PERSISTENT-SEQUENCE-MEMORY-NOT-DEMONSTRATED because two of my own
+null-control clauses failed. Not re-run under changed rules.
+
+THE REAL BOUNDARY IS THE READER, NOT THE CARRIER. At L=2 the O(L^2) commutator
+reader ties exhaustive search exactly. At L>=3 it is at or below chance while
+search still finds the order at 0.875. READ-REQUIRES-SEARCH. Retention does not
+fail at L=3 and does not fail anywhere in the grid; the capacity boundary of the
+carrier-reader pair is at L=2 and it belongs to the READER.
+
+FOUNDATION CORRECTIONS (verified by command, not memory): the "~9,327 .lean
+files / zero anchor hits" finding is an artifact of scanning .lake/ — Foundation
+is 68 .lean files on main, registry node_count 255, zero real sorry. d*=1.0 and
+1.133J are NOT Foundation constants (zero hits repo-wide). LMH_LEAN_INTAKE_SPEC
+NOT FOUND across all 113 refs and full-text grep; the intake family is in the
+Lean source, not a document. STATE.md is stale by 66 nodes (says 189, registry
+says 255 on the same commit) and the whole non-abelian rooting arc is invisible
+in it. MotherPrimitive's DEFERRED headers and three node titles are stale — all
+three bridges closed on main. ROOTING_SWEEP's "one gate" is half-true: the bond
+half is closed, the plaquette (Wilson) half is genuinely open.
+
+TOP UNUSED FOUNDATION ASSETS. (1) RetentionPlasticity.lean — kernel-checked
+no-go: in one shared carrier with overlapping codes, perfect retention forces
+zero new encoding, rooted on real Kuramoto couplings; segregated_escape names
+the only exit; TWO_VARIABLE_SUBSTRATE prices it at FAST_CAPACITY ~= 1, so
+multi-item needs multiple segregated registers. (2) BondTwistAlgebra
+twistedTwist_active — an EP-legal AND provably active directed local actuator
+(-4 vs -2 witness), which is the "lawful local actuator" the program lists as
+undiagnosed. (3) STEER_INTEGRATION — a write-and-latch actuator already run with
+SR-1-shaped ablations (content_full 1.000, random_full 0.060 below chance,
+static_full 0.125 at matched energy, nopulse stay 1.000) and a precise
+diagnosis: the missing piece is pattern-completion, not the write.
+
+ADAPTIVE K. Foundation licenses it only in quenched slices — CLR at frozen
+phase (one bond), 1-D/decoupled saturated ascent with monotonicity assumed,
+finiteTempEP given exact Gibbs settling. No joint (phi,K) state space, no
+fast-slow Lyapunov function, no preconditioned metric, no theorem on when a
+learning rule fails to settle. The silence is structural: time-varying K breaks
+the Flow group law, so the argument fails at INVARIANCE, not at descent.
+
+THE STRATEGIC READ. The node forbidding a persistent endogenous carrier and the
+nodes guaranteeing settling are the SAME nodes — BindingContraction proves the
+free medium erases its own initial condition under exactly the settling
+hypotheses. You cannot have "retain it" and "settle" from one hypothesis set.
+
+NEXT: the endogenous-destination test on the STEER 8-basin substrate — generate
+a destination from the medium's own transient, FREEZE and commit it before any
+drive, then apply the unchanged content_full actuator, with conjugacy-class SR-1
+and degenerate controls scored against their own base rate. Chosen over a
+non-search decoder because on this carrier decoding is already free by
+construction, and over the splice re-run because that buys a token, not a
+capability.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

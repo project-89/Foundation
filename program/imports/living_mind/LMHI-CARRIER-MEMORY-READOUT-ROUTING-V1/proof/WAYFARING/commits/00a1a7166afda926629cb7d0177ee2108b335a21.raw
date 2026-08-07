@@ -1,0 +1,25 @@
+tree 0eb74ed7635ca8b4550bfa0cf1e21e0bfc86119c
+parent a6c3fd51a3e727ecf4f3fa6083bdeec784b585a0
+author Michael <m.sharpe@project89.org> 1783378194 -0700
+committer Michael <m.sharpe@project89.org> 1783378194 -0700
+
+clr_bkt_soc: add Lyapunov derivation, vortex K_bulk cert, and vortex-necessity control scripts
+
+Three self-contained (numpy/scipy-only) certificate scripts for the CLR/BKT/SOC
+paper, plus their JSON result outputs:
+
+- clr_bkt_lyapunov_derivation.py: attempts to show K_BKT = 2/pi is the unique
+  dynamical attractor of the coupled CLR + vortex system via a single-lambda
+  Lyapunov functional with an RG-derived vortex free energy. Result: finds a
+  minimum at K_BKT but the cliff is shallow relative to the audit threshold
+  (VERDICT: "DERIVED-WEAK").
+- clr_vortex_kbulk_cert.py: reproduces CLR dynamics around a seeded vortex on
+  a 2D XY lattice, distinguishing the bulk far-field fixed point (16/pi^2)
+  from the vortex marginal-coupling value (2/pi), including the LT-214
+  multi-K_init thermal-nucleation protocol.
+- vortex_necessity_control.py: decisive control comparing CLR flow with vs.
+  without the vortex-dressed drive across three cost conventions, reporting
+  Jacobian sign and settling point honestly, including convention-dependence
+  (verdict: vortex necessity "partial").
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

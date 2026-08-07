@@ -1,0 +1,17 @@
+tree 57bc5c0f1d9d065e2a0a93017c93930f4f239bb2
+parent c870e4c57985bf25d4ede9041a2c52006da9253b
+author Michael <m.sharpe@project89.org> 1780268542 -0600
+committer Michael <m.sharpe@project89.org> 1780268542 -0600
+
+Correct FSS spec: no Rust K_bulk validation bin exists; spec a new kbulk_fss.rs
+
+Verification caught my own overclaims in the first draft: genesis.rs is matter-genesis
+(M_sky/Wilson), NOT a K_bulk-vs-r measurement, and has none of the CLI/convergence-flag/
+output I'd described; cited modules diamond.rs/phase.rs don't exist (real: graph.rs,
+fields.rs, bessel.rs, clr.rs, kuramoto.rs, spectral.rs). Honest answer to 'do we have
+Rust validation scripts?': NO — K_bulk-FSS was Python-only (the L<=8 cap). Spec now calls
+for a NEW bin kbulk_fss.rs porting the da1 co-evolution loop (primitives exist + unit-tested,
+so plumbing not new physics), with a Step-0 requirement to reproduce the Python 1.597 anchor
+at L=6,8 before trusting L=10,12. All extant cited paths verified; to-be-created paths marked.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

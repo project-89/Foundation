@@ -1,0 +1,53 @@
+tree 73a26ec9d0a0bba5b85367d078f6de9505a60fa1
+parent c97bb2baced919b026abcdefd7d92c995be68303
+author Michael <m.sharpe@project89.org> 1785448809 -0700
+committer Michael <m.sharpe@project89.org> 1785448809 -0700
+
+ASCENT-T2 CONTRACT v5: NON-AUTHOR REVIEW -> CONTRACT-DEFECT (G1-G10)
+
+Ran the self-check (148 PASS / 0 FAIL, exit 0, 13.4s, byte-identical to the
+committed output) and the tracer self-test (exit 0).  All seven pinned blobs
+match HEAD.
+
+CLOSED, and two verified independently:
+  F1 -- rank 13 genuinely FIRES on a record whose severance/signal fields are
+        measured; the v4 clause on the same record returns SEVERANCE-FAILS.
+  F4 -- reproduced from v1 WITHOUT the author's scripts: manifest hash
+        60cd42b0... regenerated through v1's own build_manifest, and 144/144
+        reference cells exact against acc.MAIN.ASCENTM, max abs err 0.000e+00.
+  F2, F5-F12 -- closed against a clause and a fixture each.  11 of 12.
+
+BLOCKING (F3 is NOT closed):
+  G1  sec 4.1's channel enumeration is short.  Seven adversarial readers I
+      wrote beat chance at 450x with Phi1 <= 8 against B(6) = 36: class
+      attribute, threading.local, small int < 2^20, sorted-key, undeclared
+      candidate source, sys.settrace(None), 90-wide vectorised chunks.
+      sec 4.1's claim that the value/identity choices "can only over-charge
+      ... never under-charge an evasive one" is FALSE.
+  G2  Phi1 is a self-declaration: candidate-ness comes only from reader-invoked
+      wrappers (forward_model never marks its inputs), and sec 4.1 demoted the
+      static scan from "the fence" to "a cross-check".  An empty sec 13.6
+      joint-argument list is compliant and yields Phi1 = Phi3 = 0.
+  G3  nothing asserts the instrument is installed; sys.settrace(None) zeroes
+      Phi1 and Phi3 with no trigger, no fixture, no sec 14 disclosure.
+
+  The sec 4.4 backstop does NOT hold: a full 720-rank episode-dependent
+  prescreen laundered through G1's channels measures 1.86x per-read, inside
+  both [0.25,4] and [0.1,8].  sec 4.3's replacement affirmative claim is false
+  in the same way its v4 predecessor was.
+
+SAME-PASS: G4 (Phi1 counts calls not work; the flagship fixture itself
+evaluates all 720 in one numpy call at selfcheck:880), G5 (EXECUTED_MODULES
+and call-site attribution are prose -- the committed tracer does neither).
+
+MINIMAL: G6 (rank-13 assertion overstates; I4's CHANNEL certificate unmeasured),
+G7 (I4 == a relabelled CARRIER-PAIRBREAK; AXIS-SEVERANCE == I5 byte-for-byte;
+the discriminating test's clause (a) re-asserts arm P's own gate), G8 (five of
+the 148 assertions are the literal True), G9 (cohort A embedding seeds 600..605
+collide with cohort D manifest seeds), G10 (61 vs 71 fixtures; the seed
+mitigation hashes its own text).
+
+The 17x result stands exactly at its earned scope, unchanged.
+Status: T2 BLOCKED -- CONTRACT v5 RETURNED CONTRACT-DEFECT.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,22 @@
+tree 1cb835ac8c50398d8563efc4c7f736080ae12d5f
+parent a517e744aceb8638f2878a95467ef21702b988a7
+author Michael <m.sharpe@project89.org> 1784703220 -0700
+committer Michael <m.sharpe@project89.org> 1784703220 -0700
+
+upstream-candidate: sphere/constrained-gradient = projected ambient gradient (Mathlib-only, zero-sorry)
+
+New file Foundation/Upstream/SphereGradient.lean (imports only Mathlib, PR-ready):
+the general characterization that the Riemannian gradient of f|_sphere at a unit
+point x is the orthogonal projection of the ambient gradient onto the tangent
+space (ℝ∙x)ᗮ, i.e. g − ⟪x,g⟫•x. Closes the reusable core of bridge 3.
+
+- orthogonalComplement_singleton_starProjection (RCLike): (𝕜∙v)ᗮ proj = w − ⟪v,w⟫•v
+- projTangent + tangency + = starProjection onto (ℝ∙x)ᗮ
+- IsConstrainedGradient predicate + existence + uniqueness
+- HasGradientAt.isConstrainedGradient_sphere bridge
+
+Axioms = blessed three only; zero sorry. Not wired into Foundation.lean's graph
+(standalone upstream candidate). Survey + PR framing in
+docs/UPSTREAM_SPHERE_GRADIENT_2026-07-21.md.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

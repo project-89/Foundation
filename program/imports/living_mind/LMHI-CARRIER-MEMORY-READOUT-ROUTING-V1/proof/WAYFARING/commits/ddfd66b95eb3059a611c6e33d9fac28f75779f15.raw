@@ -1,0 +1,26 @@
+tree c35c67f8fd9c6d6293102973ab2143eecf45d8dd
+parent d5851afde4c0f03abf26b3673e30d56962672d24
+author Michael <m.sharpe@project89.org> 1777711179 -0700
+committer Michael <m.sharpe@project89.org> 1777711179 -0700
+
+bloom_doom: live-log cross-check is always-on (not just on outliers)
+
+The previous v2 only invoked live runtime telemetry when outliers
+were detected in the spread series. But during long maturation
+plateaus where intra-cluster coherence rises without strong
+cross-cluster differentiation, the spread metric can decline
+gradually without producing outliers — and the panel falsely
+classifies STAGNANT.
+
+Fix: hoist the live-log fetch out of the outlier-conditional block.
+Always pull NPD ema, L1 state, IH_L1 from the run's recent log
+lines and use them as authoritative substrate health signal.
+Override STAGNANT/DOOM/DESCENDING with TRANSITION whenever live
+shows healthy substrate (NPD ≥ 3, L1 in CRITICAL/DISORDERED).
+
+apr81 v2 step 130K now correctly reads TRANSITION with live_npd_ema
+4.88, live_l1_state CRITICAL, bloom 0.4, doom 0.0 — matching the
+substrate's actual healthy mid-maturation state, not the misleading
+spread-metric-down false alarm.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

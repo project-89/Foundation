@@ -1,0 +1,39 @@
+tree 94e628e2bbe2888be9f6acb570eadad3d12ddcf2
+parent 0f12e2fa263116dfd2bc48129e47fcbf5b82817f
+author Michael <m.sharpe@project89.org> 1785439062 -0700
+committer Michael <m.sharpe@project89.org> 1785439062 -0700
+
+v0.3 suite AMENDED and RE-RUN: 22 attacks, 22/22 rejected, SUITE-PASS
+
+A19 = review N2 (re-seal after a semantic upgrade) -> REJECTED, names ADJUDICATION TABLE
+DRIFT. A20 = review N9 (referee A01 verbatim, re-aimed at repo_registry.json) -> REJECTED,
+names provenance_extra. A21 = review N12 (pinned_commit disagrees with pinned_sources) ->
+REJECTED, names pinned_commit. A22 = DEFECT 4 probe (born_v0_3 row keeping a legacy block
+and omitting born_basis) -> REJECTED, names born_basis. All four were ACCEPTED (or, for
+A22, inexpressible) before the repairs.
+
+Two seals now, not one: the frozen prereg blob e998ff27c445 at bd47269d must still be
+byte-identical with its original 18-attack verdict line -- amending does not release
+custody of it -- AND the compiled verdict string must be byte-identical to the fenced line
+in the committed amendment blob 1a58540a538d at 38e52a87. Both held.
+
+  attacks 22 - v0.3 rejected 22/22 (accepted 0, unnamed 0)
+  v0.2 accepted 9 (referee's five 5/5, N/A 9) - both baselines CLEAN
+  V03_ADVERSARIAL_SUITE_PASS = True - FROZEN OUTCOME = SUITE-PASS
+
+The first run's 18/18 SUITE-PASS at 2049780b stands unretracted on the record as a fact
+about the 18-attack object. The suite was not wrong; it was incomplete, and a suite that
+passes while three seams are open is now written into the README as the sharpest thing a
+reviewer should know about this object's history.
+
+Also: frontier report regenerated, --check OK; README corrected -- the "eleven-member
+THOUGHT-2 motion-clause family" does not reproduce (12 links / 7 tests_predicate / 6
+MOTION CLAUSE; the inheriting family is the 6 named by row id), and the review's own
+recount of 6 tests_predicate is off by one, the seventh being IDLE_MIND. V03_RUN_SUMMARY
+section 4 records where the two parked rows landed and the two reasons they were not
+admissible as written.
+
+No rung changes state; foundation/ read-only; c01ef9bd untouched; repair item 12 UNMET.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

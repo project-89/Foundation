@@ -1,0 +1,19 @@
+tree 98053b88d8c0ab9bc3abe3cafc5abd91c3bde777
+parent 280f6b278419431184870d87cc35556c1350a1e7
+author Michael <m.sharpe@project89.org> 1782276493 -0600
+committer Michael <m.sharpe@project89.org> 1782276493 -0600
+
+foundation: session wrap-up — tighten STATE (29 nodes; two arcs done; re-ranked backlog)
+
+Doc-only. STATE.md rewritten to the ~150-line target (was accreting to ~290):
+- header + Last-verified-state updated to 29 nodes and the two arcs landed this
+  session (R₀(2/π) value chain; the genuine ascent law Ascent+LaSalle);
+- Next actions re-ranked (R₀ / Theorem-L / z=4-structural removed as DONE; top picks
+  now: finish the ascent-law arc by packaging the coherence flow as a concrete Flow,
+  CI-on-remote, the LT-18/02 migration queue, α follow-ons, registry-drift errata);
+- the canon-Thm-7.1-circular finding and the Flow-vs-bare-function diagnosis recorded
+  in Recent decisions / Process note;
+- history compressed, keystones + durable decisions preserved.
+No Lean change; gate green, registry unchanged (29 nodes).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

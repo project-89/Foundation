@@ -1,0 +1,28 @@
+tree 4814f981e96545f78f290b5ceb2c46c0f309c641
+parent 02b9ca3d3007fd1b2981b792158ee4598e9d200c
+author Michael <m.sharpe@project89.org> 1783145742 -0700
+committer Michael <m.sharpe@project89.org> 1783145742 -0700
+
+foundation: T5 amplitude-as-precision — derivation + pre-registered rescue verdict (PRECISION DIES)
+
+Foundation-side half of the T5 arc (LM-side rig + spec committed in the parent repo, c8024744;
+raw run artifacts under parent out/exp96_pure_lattice/, gitignored by that repo's convention,
+independently reproduced by the adversarial referee):
+
+docs/T5_AMPLITUDE_PRECISION_2026-07-02.md — the derivation: von Mises generative model (a ≡ κ),
+fixed point a* = R₀⁻¹(r) (rides kernel-certified d/dK log I₀ = R₀ + the new R0Monotone.lean
+χ>0), three-law adjudication (rig law = Fisher-metric flow of the same F; LT-02/Axiom 6 law
+REPLACED — provably collapses), homoscedastic degeneracy derived (WS2-B null retrodicted),
+product-weighting a_i·a_j confirmed (MC). ADDENDUM records the kill condition FIRING.
+
+docs/T5_RESCUE_PREREG_2026-07-02.md — the pre-registration + verdict record: branch 5,
+PRECISION DIES on the exp96 family (drop_w 5.96 ≥ 3; Δ_het −1.36 < bar 2.98; signature wrong
+sign; homoscedastic control replicates WS2-B; robust on untouched seeds); amplitude closes at
+"decorative"; 3 escape routes recorded, each requiring a NEW prereg. Errata appended
+(linearization claim superseded; line cite; process fix: preregs git-committed before runs).
+
+certs/t5_amplitude_precision/t5_verification.py — 38 assertions, exit 0 (deliberately NOT in
+ci/check.sh: it verifies the derivation's mathematics, which is conditional on the modeling
+choice — not a foundation-substrate invariant).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

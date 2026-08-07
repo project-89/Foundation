@@ -1,0 +1,19 @@
+tree cf0b25acd3a6bcb6dc6e865fae29bdb4af8c1f9c
+parent ea32473d9656981d75231f99bf89a098d166f735
+author Michael <m.sharpe@project89.org> 1781987675 -0600
+committer Michael <m.sharpe@project89.org> 1781987675 -0600
+
+Migrate batch: N-CLR-FIEDLER (Σ S=0), K_BKT=2/π imported label, R₀(2/π) value cert
+
+- Rung0_Substrate/Fiedler.lean — N-CLR-FIEDLER budget neutrality: Σ_i (g_i − ⟨g⟩) = 0, so the
+  structural channel redistributes coupling but cannot move the scalar mean ⟨K⟩ (proven; the bulk
+  is the Shannon channel's job). axioms ⊆ allowlist, no sorryAx.
+- Rung1_EM_2D/Critical.lean — K_BKT = 2/π recorded as IMPORTED (Kosterlitz vortex-marginality,
+  2D-XY; NOT a CLR output) + the marginality arithmetic π·K_BKT = 2 (proven). First Rung-1 node.
+- certs/R0_value/r0_cert.py — R₀(2/π) = 0.30320246 value cert (matches to 1.7e-9), the standing
+  0.2975 erratum guard; standalone numpy+scipy. Runs PASS.
+
+Full build green (8503 jobs). Rung-0 substrate + the imported critical value are now migrated;
+records updated (registry.yaml, SCAFFOLD_STATUS.md, STATE.md, docs/MIGRATION_PLAN.md).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

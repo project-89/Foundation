@@ -1,0 +1,29 @@
+tree f93de886c44fea3e8069ada8275e3a3e4fd0a4b8
+parent 7514c9eb33b42e1b872c3ba9c39af65c44a94564
+author Michael <m.sharpe@project89.org> 1785522094 -0700
+committer Michael <m.sharpe@project89.org> 1785522094 -0700
+
+ACTIVATION-R2 prereg: re-earn the activation gate at novel-distractor scope
+
+Committed ALONE and FIRST, code-free, before any statistic.
+
+Fixes the four defects the 2026-07-31 adversarial audit found in GATE-1:
+  n_eff=1 -> 5 fresh substrate instances (new basins; 4 of 5 new bonds via
+  ring twists), n_eff = SUBSTRATES not seeds; the 2-fact bar -> 3 genuinely
+  independent clauses (persist, catalogue false-engage, NOVEL-MISMATCH
+  false-engage); the distractor-free stream -> mixed 16-cue stream with 7
+  mismatched novel distractors per block; and the un-named act -> ACTIVATE
+  named explicitly, with WRITE (carve_fast) and ROUTE declared SUPPLIED.
+
+Bar: persist >= 0.50 AND eng_c <= 0.25 AND eng_nm <= 0.25 on CI90 bounds
+across substrates. Two nulls per E-arm (global shuffle + novel-stratified,
+the latter non-degenerate only because novel distractors now exist).
+Mandatory pre-run discrimination check (ALWAYS/NEVER must FAIL) with a
+DEGENERATE abort; ANCHOR-REPRO against committed GATE-1 per-seed values
+with a REPRO-FAIL abort.
+
+Budgets: NOVEL-CONFIRMED 25% / CATALOGUE-ONLY 55% (the expected negative,
+written out) / INDETERMINATE 15% / DEGENERATE 3% / REPRO-FAIL 2%.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

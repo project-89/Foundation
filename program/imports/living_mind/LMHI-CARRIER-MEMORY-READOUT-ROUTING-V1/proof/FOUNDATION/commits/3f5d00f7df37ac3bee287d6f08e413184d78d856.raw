@@ -1,0 +1,19 @@
+tree e1e1b12f4fb626477b1c6e8457643b8d6ea86cea
+parent baa2f8f07cf59f61eb33b2ea0060f30a5c171bdc
+author Michael <m.sharpe@project89.org> 1781992223 -0600
+committer Michael <m.sharpe@project89.org> 1781992223 -0600
+
+LT_MAP: condensed index of all 189 theorem-registry entries (LT-01..221) + migration status
+
+docs/LT_MAP.md — auto-extracted from research_registry/theorem_registry.yaml (faithful: the
+registry's own title + first key-claim/note per entry, not re-summarized). For each LT: a couple-
+sentence summary, the registry claim_label, and migration status into foundation/.
+
+Coverage: 189 LT entries. Migrated/recorded so far = 8: LT-60/80/89 (✓ Lean-proven), LT-01/21/82/174
+(◐ partial), LT-214 (✗ refuted). The other 181 are not yet migrated.
+
+Registry-label distribution: EMPIRICALLY_SUPPORTED 110, PROVED 49, HYPOTHESIS 19, DERIVED 6,
+ARTIFACT_RISK 2, FALSIFIED/REFUTED_BY_EXPERIMENT/PLANNED 1 each. NB many PROVED labels overclaim vs
+honest status (see docs/LT_1_20_REVIEW.md drift flags). STATE pointer added.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

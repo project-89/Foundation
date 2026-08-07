@@ -1,0 +1,33 @@
+tree 5d32f8429bfa886d045d392114eb3d24dc1d2030
+parent aaa947d55565fba4f55cfb6f5dd860e1a53d0b90
+author Michael <m.sharpe@project89.org> 1783409002 -0700
+committer Michael <m.sharpe@project89.org> 1783409002 -0700
+
+foundation: z=4 ASCENT VERDICT = DEGENERATE (frozen) — halt depends on init (not a selection); BUT the physics inside: the Edge-Law band CEILING is REAL and binds at exactly z=5.02=D_ref/K_BKT (3 cells, μ up to 0.52), the conserved-budget floors NEVER bind, and floors(4)+ceiling(5) SANDWICH the corridor z∈[4,5] — with no space-filling z=5 lattice, REALIZABILITY may be the missing selector (named HYPOTHESIS)
+
+FROZEN VERDICT: DEGENERATE (8 cells, gate a1c44e3; per-init modal split: random-sparse→BINDS-at-5,
+srs→RUNS-AWAY; prereg §6 rule applied verbatim — halt depends on init ⇒ not a selection). Anti-
+smuggling grep PASS; the ceiling is an arithmetic of imports (D_ref/K_BKT), no literal 4 anywhere.
+
+WHAT THE CELLS ESTABLISHED (beyond the token):
+  • THE CEILING IS REAL: all 3 BINDS cells halt at z̄=5.000 exactly, the 4c Edge-Law band ceiling
+    tight and direction-relevant, μ_top up to 0.5234 — the hand-arithmetic's z≈5.02 prediction
+    reproduced DYNAMICALLY from two different inits. Constraint-pinning exists; it pins at 5, not 4.
+  • THE LIVE TWIST ANSWERED: under the conserved diluting budget the ascent does NOT flip down onto
+    the z=4 floors — conserve cells wander to z̄ 4.1-4.9, terminal directions mixed, μ=0 (no wall
+    pressing). The ⌈π⌉/d+1 floors never bind. The floor-catch-at-4 branch is dead in this dynamics.
+  • NO CELL HALTS AT 4. Combined with the capital-max FAIL (d99f099): z=4 is not selected as an
+    interior optimum NOR as the binding wall of this constraint set.
+
+THE CONSTRUCTIVE RESIDUE (recorded as HYPOTHESIS, the named next question): the proven floors
+(z ≥ ⌈π⌉ = 4, z ≥ d+1 = 4; kernel) and the now-dynamically-confirmed ceiling (z ≤ 5.02; Edge-Law
+band arithmetic) SANDWICH the allowed coordination to the corridor z ∈ [4,5]. Integer lattices in
+the corridor: {4, 5}. And there is NO regular space-filling z=5 lattice in d=3 (the P2 cone_z5 was
+a geometric star, not a crystal). IF realizability-as-a-crystal is admitted as a constraint, diamond
+(z=4) is the UNIQUE realizable coordination in the physics-allowed corridor — selection = corridor
+(derived walls) + geometric realizability (crystallography). UNTESTED as a theorem; the missing
+piece is deriving "space-filling regular lattice" as a requirement of the substrate rather than an
+assumption. CANON_LOCK E4: capital-max REFUTED · constrained-ascent DEGENERATE-with-real-ceiling-at-5
+· corridor+realizability = the named live hypothesis. z=4 stays SELECTED/IMPORTED, honestly.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

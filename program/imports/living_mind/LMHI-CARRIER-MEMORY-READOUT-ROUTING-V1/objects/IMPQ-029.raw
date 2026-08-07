@@ -1,0 +1,150 @@
+# WINDING-TRAINABILITY — PRE-REGISTRATION: can the certified learning laws WRITE / HOLD / READ topological winding memory on the twisted-XY ring?
+
+**Date:** 2026-07-20 · **Tier:** development / scout (EXP-LT-217, fable geometric-transfer). Worktree
+`exp/EXP-LT-217-fable-geometric-transfer`. **Frozen gates — committed BEFORE any verdict statistic.**
+Rig: `scripts/analysis/lmh_winding.py` (new file; does not mutate `lmh_bond_numerics.py` / `lmh_fhep.py` /
+`lmh_ep_gap.py`). numpy/CPU deterministic; torch used only as the excluded-as-illegal BPTT gradcheck
+oracle. Foundation repo FROZEN / read-only. This dev-tier line cannot self-freeze a verdict; it awaits
+foundation import + a fresh FATAL-capable referee.
+
+**Discipline (never round a tier up).** PROVEN = kernel-certified Lean (cited `file:decl`) or standard
+math. DERIVED = algebra here. EMPIRICAL = a number from `lmh_winding.py` this session. CONJECTURE /
+FRONTIER = open, named. Every foundation citation was read this session (INTEGRITY-SCAR rule); nothing is
+attributed unread.
+
+---
+
+## 0. The object and why it is the decisive test
+
+The substrate-native memory variable is the **cycle winding number** `q ∈ ℤ` — the gauge-invariant loop
+holonomy of the twisted-XY ring (`LMH_BOND_ALGEBRA §1.2`: "closed-loop holonomy = a quantized winding
+sector = MEMORY"). Its properties are already kernel-certified in the FROZEN layer
+(`CycleWinding.lean`, read this session): the uniform residual closes to the requested total twist
+(`windingResidual_closure`), a uniform residual is a critical point (`cycleVertexGradient_uniform`), the
+C9(w=2) strict branches are exactly `{-1,0,1,2}` each with `cos ρ_q>0` (`c9StrictBranches_card`,
+`c9Principal_cos_pos_iff_mem`), each sector is an isolated positive-definite basin
+(`anchoredUniformCycleHessian_posDef`), with an isolation barrier `≥ m·r²/2`
+(`isolationBarrier_of_quadraticLower`). **Honest scope (the file's own note, lines 16–22): these are
+constraint-subsystem implications; full-torus persistence, decoder margins, basin occupancy, and
+STEERABILITY are NOT proven there.** This experiment supplies exactly the un-proven half by numerics: can
+the CERTIFIED LEARNING LAWS write, hold, and read this sector?
+
+**The substrate (native).** `n`-site ring, directed edges `i→(i+1) mod n`. Trainable twists
+`φ = (φ_0,…,φ_{n-1})` (the discrete U(1) connection). Free phases `θ` relax by gradient flow on the
+pair-local energy
+```
+    Φ(θ) = − Σ_i J cos(θ_{i+1} − θ_i − φ_i)  + anchor,      anchor = ½·h·(1−cos θ_0)   (site 0 pinned).
+```
+The anchor is the single pinned reference that (i) fixes the decoder origin, (ii) removes the global-rotation
+zero mode (EP non-degeneracy E1), (iii) supplies the separatrix — the "one operation wearing three hats"
+of `LMH_BOND_ALGEBRA §3`. Winding readout `w(θ) = round( Σ_i wrap(θ_{i+1}−θ_i) / 2π )` (the native
+two-endpoint holonomy read, `LMH_BOND_ALGEBRA §3`, N6). Working scale `n=16`, `J=1`, `h=8` (dt·h<2 Euler
+stability); `n=32` cross-check for barrier scaling.
+
+**The certified class (legality — is training φ in-class?) — DERIVED, decisive.** The CONTENT_K certified
+class is pair-local gradient flow on `Φ` (`CONTENT_K_ENERGY_THEORY`, PROVEN pair-local gradient). The twist
+`φ_i` is a *parameter of the very same primitive energy* `Φ`. Its gradient is
+```
+    ∂Φ/∂φ_i = − J sin(θ_{i+1} − θ_i − φ_i),
+```
+which is **(i) pair-local** (reads only θ_i, θ_{i+1}), **(ii) activity-only** (a function of the settled
+state), **(iii) the sin / CURRENT channel** — precisely the channel the bond-algebra separation lemma
+identifies as where the antisymmetric twist deposits directed content and *evades* the Cancellation wall
+(`LMH_BOND_ALGEBRA §1.4`: `−cos(θ_i−θ_j−φ_ij) = −cos·cos φ − sin·sin φ`; the `φ`-gradient rides
+`sin(θ_i−θ_j)`, the current channel an antisymmetric scalar *weight* provably cannot reach,
+`Cancellation.kuramotoGrad_eq_symPart`). Therefore the equilibrium EP estimator
+`est_{φ_i} = (1/2λ)[∂Φ/∂φ_i(θ⁺) − ∂Φ/∂φ_i(θ⁻)]` is **exactly as EP-legal as the certified coupling
+contrast** — same primitive Φ, same pair-locality, same two-nudged-settle instrument. **Verdict on
+legality: training φ is IN the certified class** (the twist is a legal parameter of the pair-local energy;
+its update is a current-channel contrast). This is the legality derivation the deliverable requires; the
+open question is not legality but EFFICACY.
+
+## 1. The equilibrium-vs-transient hypothesis (pre-committed, the contrast with H-STRUCT)
+
+`LMH_EP_GAP` / H-STRUCT found gate competence is **transient-borne** (the equilibrium contrast walks away;
+only FHEP, carrying the transient, holds it). **We pre-register the OPPOSITE prediction for winding:
+winding memory is EQUILIBRIUM-BORNE** — `q` is a property of the *settled cycle* (a quantized invariant of
+the fixed point, `CycleWinding` critical-point + PD-basin theorems), so it should be equilibrium-READABLE
+and equilibrium-HELD, and the equilibrium law should suffice where FHEP's transient machinery is not
+needed. If confirmed, winding and gate-competence dissociate on the equilibrium/transient axis — the sharp
+theoretical payoff.
+
+## 2. The three questions and their arms
+
+Laws (arms), all on the twists φ (and, where noted, per-site state drives):
+- **(A) equilibrium EP on φ** — symmetric ±λ two-settle contrast of `∂Φ/∂φ` (the certified class; §0).
+- **(B) FHEP on φ** — finite-horizon stored-trajectory backward-adjoint contrast of `∂Φ/∂φ` (the
+  `lmh_fhep.py` machinery, retargeted to the ring twist parameter; law B).
+- **(C) BPTT oracle ceiling** — exact `dL/dφ` through the T-step settle (analytic adjoint; torch autograd
+  cross-check). The best achievable; excluded-as-illegal, ceiling only.
+- **(D) random / untrained floor** — random φ, no learning.
+
+**Q1 WRITE — can a certified law PLACE winding?** Target `w* ∈ {−1,0,+1}` specified by a teacher/nudge at
+readout sites (pull θ toward the uniform winding-`w*` config `θ_i = 2π w* i/n`). Two sub-tests:
+- **W-COLD (connection write):** each law trains φ with the winding-`w*` teacher; readout at the
+  **cold-settled** state (θ_0=0 init). Metric: cold-settle winding == w*, success rate over
+  `w*×seeds`.
+- **W-DRIVE (state-injection write):** sweep a per-site state drive of strength `d` toward the winding-`w*`
+  config, release, settle, read. Metric: success vs `d`; report threshold `d*` (the SOFT_BISTABLE
+  write-threshold instrument). Report whether trained-φ lowers `d*`.
+
+**Q2 HOLD — stay-at-solution + physical protection.**
+- **H-LEARN (acceptance instrument, per FHEP):** init the STATE at a written winding-`w*` config; run each
+  law with a "hold w*" teacher; does the law HOLD (readout stays w* over the budget) or KICK the state out
+  of the basin? Metric: winding retention over epochs.
+- **H-PHYS (topological protection, NO learning):** init at winding-`w*`; (a) noise-free settle retention;
+  (b) mountain-pass barrier between adjacent sectors (the `_mountain_pass_barrier` instrument from
+  `lmh_bond_numerics.py`, reused); (c) single-kick Langevin retention curve vs noise σ → critical σ*.
+  Report barrier in units of J and its `n`-scaling (`n=16` vs `32`).
+
+**Q3 READ — can the certified readout distinguish winding states?** (a) native holonomy read
+`w(θ*)` exactness on settled sector states; (b) a linear/ridge readout on `[cos θ, sin θ]` site features
+classifying `w* ∈ {−1,0,+1}`, measured at the **settled (equilibrium)** state. Metric: readout accuracy.
+
+## 3. FROZEN verdict rules (decided before any statistic)
+
+| token | fires iff |
+|---|---|
+| **Q1 WRITE-BY-CONNECTION** | a certified law (A or B) reaches cold-settle write success ≥ 0.75 over `w*×seeds`, within `BPTT_GAP=0.15` of ceiling C |
+| **Q1 WRITE-STIFF (negative)** | even the BPTT ceiling C fails cold-settle write (success < 0.5) — the connection cannot place winding; write is not a connection operation |
+| **Q1 WRITE-BY-DRIVE** | W-DRIVE reaches ≥ 0.9 success above a finite threshold `d*` (write is a state injection) |
+| **Q2 HOLD-LEARN** | each of A, B holds winding retention ≥ 0.9 over the budget (no kick-out); WALK if retention < 0.5 |
+| **Q2 PROTECTED** | noise-free retention = 1.0 AND a finite mountain-pass barrier > 0; report σ* |
+| **Q3 EQUILIBRIUM-READABLE** | native read exact AND ridge accuracy ≥ 0.95 at the settled state |
+| **EQUILIBRIUM-BORNE (headline)** | Q3 EQUILIBRIUM-READABLE AND Q2 PROTECTED AND (equilibrium arm A ≈ FHEP arm B on whatever Q1/Q2 the laws can do, i.e. no transient advantage) |
+
+`BPTT_GAP=0.15`, success threshold `0.75`, walk threshold `0.5`, ridge bar `0.95` — all frozen here.
+Aggregate over seeds `{0,1,2}` by mean; single-seed-removal re-adjudication annotated if it flips a token.
+
+## 4. Pre-committed predictions (grounded in this session's mechanics probes — labeled as predictions)
+
+- **Q1 W-COLD → WRITE-STIFF (negative) predicted.** Probe: cold settle returns q=0 for all total twist
+  `Δ/2π ∈ [−1.5,1.5]`; a 60-iter exact-gradient (BPTT) train of φ on the cold-settle winding-1 soft loss
+  left winding=0 and `Δ=0` (the symmetric teacher cancels net twist). The cold-settle winding is
+  basin-trapped and its connection-gradient does not cross the sector boundary. Predict all laws fail.
+- **Q1 W-DRIVE → WRITE-BY-DRIVE predicted**, threshold `d*` finite (probe: `d*≈7` at `h=8`, n=16). Write is
+  a topologically-stiff STATE injection, matching `SOFT_BISTABLE §1` ("a drive-writable register must have
+  an energetic, not topological, barrier — the winding latch is write-stiff") and `P1`.
+- **Q2 H-PHYS → PROTECTED but FINITE predicted.** Noise-free retention 1.0 (PD basin, CycleWinding);
+  under noise, a bond-scale kick unwinds a bare unit-J ring (probe: σ≈0.2 already unwinds n=16) — real but
+  modest protection, growing with J and (nontrivially) n. Report the barrier honestly.
+- **Q3 → EQUILIBRIUM-READABLE predicted** (native read exact; ridge ≈1.0), and the **EQUILIBRIUM-BORNE**
+  headline predicted to fire — the dissociation from transient-borne gate competence.
+
+## 5. Analog-substrate lens (report, do not gate)
+For each PASS note the physical requirement: equilibrium EP + native read + noise-hold need only
+**settle-and-measure** (analog-friendly → keeps the analog pathway OPEN); FHEP needs a **stored trajectory +
+backward sweep** (analog-awkward); a state-drive write needs a **per-site actuator + separatrix crossing**
+(non-equilibrium). The pre-committed reading: if READ/HOLD are equilibrium (A) and only WRITE needs a
+drive, then winding memory is analog-native for storage/recall and the write is the sole non-equilibrium
+cost.
+
+## 6. Files & non-claims
+Rig `scripts/analysis/lmh_winding.py`; results `lmh_winding_results.json`. Read-only foundation cited
+(verified this session): `CycleWinding.lean`, `Cancellation.lean`, `CONTENT_K_ENERGY_THEORY_2026-07-17.md`,
+`WINDING_READOUT_DESIGN_2026-07-05.md`, `N2_C9_CONTINUATION_PREREG_2026-07-17.md`. Companion:
+`LMH_BOND_ALGEBRA_2026-07-20.md`, `LMH_SOFT_BISTABLE_2026-07-20.md`, `LMH_FHEP_{DERIVATION,RESULTS}_2026-07-20.md`.
+NON-CLAIMS: a single-ring numpy rig at n≤32 is not an engine or language result; barriers/thresholds are
+isolated-motif float-precision (same instrument ceiling as `continue_c9.py`); dev-tier, awaits import +
+referee.
+<!-- FREEZE LINE — nothing above this line is edited after the registering commit. -->

@@ -1,0 +1,36 @@
+tree b3a4d4446ab40928812594d0ebfa7d83cbc0632a
+parent 45532ac11735e280f9debd2de22b29c5ec38f937
+author Michael <m.sharpe@project89.org> 1780103540 -0700
+committer Michael <m.sharpe@project89.org> 1780103540 -0700
+
+Living Mind §12.3: CLOSE the bp-off regression arc + ship --update-retrieved-entries-lr
+
+Forensic workflow (6 lenses + 3 adversarial refuters) resolved the long-horizon
+"regression" — no further experiment warranted:
+
+- Largely a CHECKPOINT-ANCHORING ARTIFACT: held-out NLL is a flat ~7.5-7.6 plateau
+  (105K=7.50/120K=7.60/130K=7.59) with one transient dip at 110K=7.32; the "+0.13/33%"
+  is the 110K->120K leg alone (reversion from a transient optimum). Robust envelope ~11%;
+  115/120/130K step-deltas statistically null. The PEAK_R=0.392 verdict harnesses are
+  circular (only ask "re-find the 110K dip") — why all single-flag ablations scored INERT.
+- The 110K dip is real + mechanistic: L0 K-field CLR push kf_mean (sole corrective force
+  on frozen L0) peaks exactly at 110000 then exhausts as heads settle. ~10K continual IS
+  the early-stop point (textbook overfitting, gen-gap 1.71x). bp_on shows none (kf_mean~0).
+- DISTRIBUTED in the substrate, not a channel: drift is global across BOTH L0_mouth AND
+  L0_only (parallel, corr 0.72). Exp A killed the projector (finding #3). Single-locus
+  update_retrieved_entries geometrically refuted (mouth-bias only; can't touch L0_only).
+- ARCHITECTURE NEVER REGRESSED: mouth-advantage 2.2-2.4x, win-rate 38/38, first-token-rank
+  improving. Only absolute gold-PPL calibration on a 38-prompt set drifts.
+
+VERDICT: bp-off validated through the ~10K optimum (PASS_PRIMARY_ROBUST, ~61% drop);
+long-horizon "regression" = artifact + distributed overfitting on a mis-posed 38-fact
+micro-corpus, NOT architectural. Joint-ablation shown non-decisive (joint_all_off not a
+true freeze; circular verdict; n=1 noise > thresholds). Real open question = finding #2 /
+§12.7 (token-ID-blind L1 drive); L0-grounding experiment is the next/final arc.
+
+Tooling: --update-retrieved-entries-lr gates the last un-flagged mutator (bridge
+update_retrieved_entries, was hardcoded lr=0.02), default 0.02 = exact no-op. Bin-only
+change; clean release build. Available but unused (the experiment it would feed is
+non-decisive). Forensic record: workflow wf_02955028-73f.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

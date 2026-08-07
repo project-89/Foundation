@@ -1,0 +1,27 @@
+tree c991f412b978be60b6457107166aae8346eb2cc7
+parent 5709b0f0554a921aa68fe3f9ce2a964246bc3f60
+author Michael <m.sharpe@project89.org> 1784667752 -0700
+committer Michael <m.sharpe@project89.org> 1784667752 -0700
+
+lean: N-QUAD — the single-bond quadrature identity (BondQuadrature.lean)
+
+Authors the quadrature conjecture's algebraic core against
+QUADRATURE_CONJECTURE_2026-07-20.md §1.1-§1.3.
+
+LOAD-BEARING: twist_eq_neg_force — the bond identity dH/dphi = -dH/dtheta_i.
+This is the one new step the conjecture rests on: the trace law differentiates
+the settle FORCE along the coupling (a velocity-sensitivity), NOT H w.r.t. phi.
+Those are a priori distinct objects and coincide only through this identity.
+Stated over arbitrary derivative values pinned by uniqueness, so it cannot be
+met vacuously.
+
+Recorded and labelled as NOT the claim: quadrature_unit_phasor (Re/Im of
+e^{iD} is Complex.exp_mul_I repackaged). Honest scope in-file: exact per bond
+at the leading harmonic only, and the correct object is the UNIT phasor —
+quadrature_amplitude_asymmetry witnesses that d/dK is amplitude-blind while
+d/dphi carries K, so the two channels are NOT Re/Im of one K·e^{iD}.
+
+lake build: 8550 jobs, success, zero sorries.
+#print axioms on all 8 declarations: [propext, Classical.choice, Quot.sound].
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

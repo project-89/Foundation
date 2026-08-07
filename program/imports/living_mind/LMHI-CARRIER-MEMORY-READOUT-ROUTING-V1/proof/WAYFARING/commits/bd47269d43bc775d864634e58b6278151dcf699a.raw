@@ -1,0 +1,25 @@
+tree 3b9f352166a9c896e33f889ea9cbc83ef45f8dae
+parent cd8bd876c9e8f8ff41c75e78fe601b3ecb5fc3ee
+author Michael <m.sharpe@project89.org> 1785397092 -0700
+committer Michael <m.sharpe@project89.org> 1785397092 -0700
+
+v0.3 prereg: adversarial validation suite, 18 attacks, verdict frozen
+
+Committed ALONE and FIRST, code-free, before any v0.3 object exists.
+
+Tests one claim: the v0.3 validator rejects every enumerated attack while
+the v0.2 validator accepted the referee's five (the reviewed negative
+boundary at c01ef9bd, preserved unchanged).
+
+Attack set frozen at 18: A01-A05 are the referee's F4 mutations verbatim;
+A06-A18 cover the remaining F6 seams (row-set drift, missing architecture
+source, capability-vs-rung substitution, semantic predicate mismatch,
+false exact identity variants, free-form unknown status, duplicate ids,
+count drift, covers_rung_ids drift, smuggled gate credit, hand-authored
+architecture status).
+
+Predictions stated FIRST, including ACCEPTED for A06/A07 against v0.2.
+A09 detection mechanism declared honestly in advance: an adjudication seal
+enforces custody of a human adjudication, not correctness of it.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

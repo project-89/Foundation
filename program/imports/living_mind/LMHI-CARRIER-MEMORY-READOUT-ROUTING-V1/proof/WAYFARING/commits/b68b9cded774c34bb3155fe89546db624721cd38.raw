@@ -1,0 +1,36 @@
+tree 9d08a36377536848df6ba7c52842a6a7ee284318
+parent 18850a6312bf2917048fdbacd2dd0d48685d8db4
+author Michael <m.sharpe@project89.org> 1779333133 -0700
+committer Michael <m.sharpe@project89.org> 1779333133 -0700
+
+journal: v17.5 + v17.6 results appended; v17.7 in-flight
+
+Three sections added to the v17.x attribution-chain journal:
+
+v17.5 result (K-patch ablation, DOUBLE NEGATIVE): ~11% spike count
+unchanged from v17.4 baseline + spike magnitudes 3-6× WORSE (24,204 max).
+K-patch reinjection was DAMPENING spike magnitudes, not triggering count.
+Should stay enabled in production.
+
+v17.6 result (B_succ accumulator ablation, PARTIAL CONTRIBUTOR ~19%):
+spike count 486/5000 = 9.72% (vs v17.4 ~12%). Modest improvement but
+single largest spike of entire v17.x series (grad_norm 98,230 with
+L0.o_weight=98,128 at step 4985) occurred — underlying trigger still
+present.
+
+v17.7 in flight (K_succ trajectory memory ablation): strongest remaining
+hypothesis. Three constraints from prior chain satisfied (K-not-noise,
+K-not-logit, K-as-middle-layer-surge-trigger).
+
+Section "What this attribution chain has established" expanded from 5
+to 9 bullet points incorporating v17.5/6 findings. Key new finding:
+dlogits_l2 stable at 0.03 across ALL spikes in ALL variants is the
+decisive constraint — trigger is in forward activation pathway, NOT at
+loss/logit-bias path. Rules out Mouth projector, episodic-via-bridge,
+B_succ-via-bridge hypotheses.
+
+Section "Remaining candidates" lists episodic, aux losses, back-pressure,
+Hebbian, gap monitor, Mouth projector for future iterations, with
+dlogits stability constraint filtering them.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

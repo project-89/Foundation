@@ -1,0 +1,60 @@
+tree 37e8d0e1baea56874467a6123f1a15dde116a698
+parent 7da39483fb66602d40829ff6958bbd599472c7bb
+author Michael <m.sharpe@project89.org> 1785535755 -0700
+committer Michael <m.sharpe@project89.org> 1785535755 -0700
+
+WRITE-GATE-2 NON-AUTHOR REVIEW: CONFIRMED-NARROW (bit-exact rerun; the finding is seed-invariant)
+
+VERDICT: CONFIRMED-NARROW.  The token WRITE2-CEILING-SPARSE is correct and its
+arithmetic reproduces by independent execution: 40 built, Tier-A 2/40, GATE-0 1/40,
+K=5 required, abort fires.  Every load-bearing number re-ran BIT-EXACTLY -- the
+calibration cell (72/72 margins, worst delta 0.0), four substrate builds including
+the near-miss cand 21 at 31 swaps, and both Tier-A cells' complete GATE-0.
+
+NAME-THE-ACT: not FATAL.  carve_fast at write_gate_2.py:571 inside `if engaged:` at
+:570, re-derived independently; a reviewer-written tracer that reads the delta_fast
+the policy ACTUALLY RECEIVES (not the runner's own local variable) shows every
+stream's first event is a gate, dfast exactly zero there, zero carves without a
+preceding gate, and carves == True decisions.  No plastic update precedes any gate
+decision on the scored path.
+
+THE ABORT HELD: no endogenous arm was scored in any committed artifact (results JSON
+carries no arms/derived/verdict/diagnostics keys; path JSON carries no endogenous
+persist/kept/Grel and no decision vectors).  GATE-0 used instrument arms only,
+statically and dynamically.  K honoured.
+
+THE REVIEWER'S ATTACK FAILED TO BREAK THE FINDING, WHICH IS ITS STRONGEST SUPPORT:
+the prereg's SEED CONTINGENCY never ran because the abort fired inside the screen.
+Executed it -- both Tier-A cells give identical GATE-0 verdicts at seeds 51/52/53
+with spread 0.000000.  "1 in 40" is not a statement about seed 51.
+
+ADDED: the survivorship claim is TRUE AND SHARPER THAN CLAIMED.  Over 42 committed
+prior (2,2) scans exactly five shifts have 8 basins -- {0, 606, 3333, 8888, 9999} --
+and those are exactly the five (2,2) calibration cells, with NOTHING left over; the
+same holds off-axis at shift 0.  The nine calibration cells are not a sample of the
+8-basin population, they are the whole of it.  Fresh 6/40 = 15% agrees with the
+committed prior 5/42 = 11.9%.
+
+SIX DEFECTS, none touching the token: D1 the results doc's carve-site enumeration
+omits build_tables:484 (instrument; the fact is disclosed elsewhere in the same
+section); D2 the Tier-A screen (8/32/16) that killed 38 of 40 is NOT byte-identity
+fenced -- it matches the prereg prose exactly and is fenced by git, but a prose edit
+does not trip the gate (demonstrated by the abort exercise's negative control);
+D3 the prereg's "roughly 1 in 3" contradicts the union of the scans its own 3.1
+enumerates (5/42, not 4/12) and is an 8-basin rate not a Tier-A rate -- budget-only,
+and it errs in the CONSERVATIVE direction; D4 the builder's T1 is tautological and
+is replaced here by a probe that carries information; D5 the frozen GATE-0 string is
+internally ambiguous about who may run on a PASSING cell (wording, not a breach);
+D6 the first aborted launch's log is not committed, so its "diff is empty" claim
+stays UNVERIFIED -- mooted for cand 01 by independent re-execution.
+
+RECEIPT-STATUS under rule 2: the builder's run is RECEIPT-GRADE with that one gap.
+
+SCOPE, both directions: WRITE-ENGAGE stays UNADJUDICATED -- not EMPTY, not SUPPLIED,
+not refuted.  LM-R1 stays NOT OPENED.  E7 stays 0/12.  ENDOGENOUS / ORACLE-ONLY /
+SQUEEZE are all UNADJUDICATED.  Medium topology UNVERIFIED in both directions.  The
+review endorses the forbidden-moves list without reservation and re-measured cand 21
+at 31 so nobody has to take the near-miss on trust.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

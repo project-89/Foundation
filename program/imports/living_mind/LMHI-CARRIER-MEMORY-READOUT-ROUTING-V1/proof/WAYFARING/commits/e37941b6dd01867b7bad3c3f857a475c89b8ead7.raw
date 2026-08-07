@@ -1,0 +1,39 @@
+tree e6ff045ed6f5a6148365c5b2d4f9be826de8ef81
+parent 3d67af765cd45d94ec932516477278edb1a3829c
+author Michael <m.sharpe@project89.org> 1785398216 -0700
+committer Michael <m.sharpe@project89.org> 1785398216 -0700
+
+v0.3 stage 1: pinned repo registry, byte-verified sources, fail-closed schemas, validator
+
+Referee repair items 5-8.
+
+repo_registry.json  - repo IDENTITY is the root-commit fingerprint, never a path.
+  foundation 5f21c5c4 (no remote), wayfaring 8815f291. Unresolvable-pointer policy:
+  authority `none`, and an abbreviated commit is never an identity.
+
+pinned_sources.json - 11 identities, each repo_id + full 40-hex commit + path +
+  blob_oid + sha256 + bytes, produced by git cat-file. All 8 objects the referee
+  published in its own tables cross-check byte-for-byte (arch blob b58d752c/245384,
+  arch schema da7ce1fa/26941, policy c3df765b/9633, and the five v0.2 objects).
+  Referee report itself bound: foundation@1a788838 blob f9a5eadd, 14140 bytes,
+  sha256 670d398e... as supplied.
+
+schemas/ - unevaluatedProperties:false on every authority object. rung_id is a
+  pattern over the 18 real organs, so a capability-goal id cannot be substituted.
+  counts_toward_gate is const false. identity_full forbids abbreviated commits and
+  absolute paths; identity_none requires an explicit unresolvable_reason.
+
+requirements.lock - CPython 3.11.7 + exact dependency closure + explicit resolution
+  order. /usr/bin/python3 (3.9.6, no jsonschema) is refused by name.
+
+validate_v0_3.py - fail-closed. Refuses to run on an unpinned interpreter with no
+  override flag, and SELF-TESTS that its jsonschema build actually enforces
+  unevaluatedProperties (a build that ignores it would report PASS on referee
+  mutation A01, making every closure claim vacuous). The architecture authority is
+  SUPPLIED and re-verified by blob/sha256/bytes/path-at-commit every run; absence is
+  FATAL rather than a silent loss of 54-rung validation. Carried-forward v0.2 prose
+  blocks are checked BYTE-IDENTICAL against the pinned blobs, which is stronger than
+  schema closure. All counts, coverage, unions and the adjudication seal are
+  recomputed, never read.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

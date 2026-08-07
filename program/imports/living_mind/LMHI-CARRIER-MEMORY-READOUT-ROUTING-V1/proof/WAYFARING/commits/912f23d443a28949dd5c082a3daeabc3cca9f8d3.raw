@@ -1,0 +1,53 @@
+tree 6b1e35d9fe436ad236a3bcd4d5e7d8b61d8c1a04
+parent 963e1853d91991facd15968978284b57d55e98c7
+author Michael <m.sharpe@project89.org> 1776461547 -0700
+committer Michael <m.sharpe@project89.org> 1776461547 -0700
+
+A100 scaling plan: Candle port path to cross-platform CUDA training
+
+Document the strategy for scaling Living Mind training beyond the
+M1 Max ceiling. Target: 10-100× training throughput on A100/H100.
+
+Analysis:
+  Current bottleneck — M1 Max gives ~4 it/s (3 backprop, 6 frozen),
+  500K steps = 35h. Real scaling-law experiments need 10M+ steps
+  and 50M-1B parameters, which requires proper CUDA hardware.
+
+Three porting options evaluated:
+  A) Full custom CUDA rewrite — 2-4 wk, duplicate code path forever
+  B) Port to Candle (HF cross-platform Rust ML) — 2-3 wk, runs on
+     Metal + CUDA + CPU from one codebase
+  C) Port to Burn — more portable but less mature
+
+Recommendation: Option B (Candle). Reasons:
+  - We're already partially on Candle via bsucc_candle.rs
+  - One codebase for all backends
+  - Candle ecosystem unlocks HF safetensors and pre-trained model
+    loading (useful for geometric distillation experiments per
+    LIVING_MIND_V2 §7.2: Gemma/Llama as teacher)
+
+Five-phase plan (Phase 2.a through 2.e):
+  2.a Backend abstraction — refactor MetalTrainer behind a Backend
+      trait. Pure refactor, ~3 days, no behavior change.
+  2.b Candle backend — implement CandleTrainer<B>. ~1-2 weeks.
+      Acceptance: apr20 replica within Δ ± 0.005.
+  2.c CUDA validation — run on A100 spot, verify Δ ± 0.01. ~3 days.
+  2.d Scale sweep — 1M, 5M, 10M steps × 15M/50M/100M params.
+      ~1 week wall clock + $50-200 cloud.
+  2.e Data scaling — FineWeb or similar, streaming tokenization.
+      ~1 week + $200-1000.
+
+Decision gates at each phase. Total cost estimate $300-1000 for
+the full scaling experiment.
+
+Critical physics preserved (backend-agnostic):
+  - U_FREEZE = 0.5536, U_UNFREEZE = 0.6968 (BKT derived)
+  - τ_death = 0.96/√d
+  - Sparse z=4 diamond topology
+  - A9' cycling, CLR dynamics, Flash archive
+  "The physics commutes with the backend."
+
+Timing: start port decision after apr21 500K completes and we
+confirm the architecture isn't saturated at M1-feasible scale.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

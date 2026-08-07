@@ -1,0 +1,45 @@
+tree f6532f40ad9e9561493fcc6072f9c695134c8b2d
+parent 6a4f06e17424f22d3190a5fd204606ff74d060f7
+author Michael <m.sharpe@project89.org> 1785192234 -0700
+committer Michael <m.sharpe@project89.org> 1785192234 -0700
+
+corrected-order synthesis: parity bug fixed + CIRCULATION-NULL, ASCENT capped verdict False, BCH sound-reason dead, NAR-1 gated
+
+Synthesis of the four tracks the independent audit ordered. One file, no new
+measurement — every number is traced to a record read at source.
+
+1. theta_lattice edge parity: bug confirmed at source (:694 vs :760, channels
+   0<->1 and 2<->3 transposed); the SCALAR engine was the sole outlier, so
+   pre-fix scalar runs reported the energy of a different Hamiltonian than the
+   one integrated. Bites at alpha=0 too, whenever K is per-channel non-uniform
+   (i.e. after any plasticity). Fixed on fix/theta-lattice-edge-parity
+   @ 34cca546 in an isolated worktree, 42 unit tests (22 fail pre-fix).
+   The fix is UNMERGED; main still has the bug.
+2. Sakaguchi assay on the repaired engine: VERDICT CIRCULATION-NULL on all
+   three arms. Bounded, extremely active (~30k gross winding transitions/seed),
+   directionless below ~1.3e-4 of gross activity; dt-refinement stable. The
+   rigid-rotation confound was real (ARM-SYM omega_rigid = -0.3125) and was
+   removed by construction, verified.
+3. ASCENT-v1: CAPPED_NONENUMERATIVE_SEQUENCE_READOUT = False, blocked by
+   CONTROLS_CLEAN and SEVERANCE, neither of them the reader. The scout's L=3
+   0.697 was a near-exhaustive search (71.5% of L!). But the pre-written
+   expected negative did NOT occur: 17x chance at L=6 on 4.2% of the space,
+   surviving a pairing-destroying null.
+4. BCH: the falsification was buggy (naive a x b instead of 2 a x b, 2^(k-1)
+   too small at depth k) — two constants wrong by exactly 2x and 4x, always in
+   the direction that flattered the series. Verdict survives for a sound
+   reason: median radius of convergence 0.928 with the carrier at t=1, and on
+   50% of episodes no truncation of any order <=20 beats S=0. The square-at-L=3
+   rank argument survives and is strengthened.
+5. Escape question at true scope: the route that escapes (delay in a linear
+   loop) is unbounded; the route that is bounded (compact nonlinear substrate)
+   has not escaped. No rig has yet put both properties in one system.
+   Single next experiment: NAR-1's F3 and F4 pre-run gates only (~0.5 day),
+   which can reject the carrier or the observable before a 4-5 day build.
+6. 21 explicit ledger corrections, including two disclosed defects in my own
+   preregistrations (Sakaguchi V5/V7 vacuous at Omega~0; ASCENT CONTROLS_CLEAN
+   a conjunction over 240 uncorrected tests).
+
+Nothing here clears GT's bar for an earned positive.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

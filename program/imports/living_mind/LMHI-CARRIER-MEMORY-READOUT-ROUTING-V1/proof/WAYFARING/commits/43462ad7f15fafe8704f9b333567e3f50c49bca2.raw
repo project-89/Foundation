@@ -1,0 +1,35 @@
+tree 637f20693974a1210f609665d4f818cdc2fcf672
+parent 9694fa758c1b112e920046deeaf1d3092646ad45
+author Michael <m.sharpe@project89.org> 1777359098 -0700
+committer Michael <m.sharpe@project89.org> 1777359098 -0700
+
+apr55: H10 validation launcher (full 50K-step Living-Lattice run)
+
+50K-step run against the H10 prediction from DRIVE_SYSTEM.md §9:
+  "with Flavor B active during 50K L1-only SLEEP steps from a healthy
+  substrate, dream-session ΔPPL on held-out batches drops by ≥ 5%
+  (≤ −0.05 in CE units)"
+
+Same flag stack as apr54 (--freeze-l0 --bridge-pin --flavor-b
+--gap-monitor --living-mind --no-save), extended to --steps 220000
+from start_step=170001. Resumes from apr51/step_170000_no_bridge
+(empty bridge) so every store fresh-builds an L1-derived B_succ
+entry — clean signal for measuring the cumulative effect.
+
+apr54 (1K probe, d781dc3c + 87e500b5 + 502ac340 + d1d7c619 + 059a1f01)
+showed:
+  - 36/36 = 100% nontrivial LivingLatticeMind generations
+  - 3600 templated questions seeded
+  - bridge_q_post 0.03 → 0.872
+But mean_grad_l2 ≈ 0.0000 at 4-decimal display, leaving open whether
+the cumulative SGD effect over 50K steps moves PPL or whether K_Q
+smoothing kills the signal. apr55 answers it.
+
+Wall budget: ~3-4 hours @ ~4.2 it/s (apr54 measured throughput).
+
+Pass criterion: post-period mean PPL (steps 215000..220000) ≤
+exp(-0.05) × pre-period mean PPL (steps 170100..175000) ≈
+0.951 × pre-mean. The launcher's footer documents the awk pipeline
+to compute Δ post-run.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

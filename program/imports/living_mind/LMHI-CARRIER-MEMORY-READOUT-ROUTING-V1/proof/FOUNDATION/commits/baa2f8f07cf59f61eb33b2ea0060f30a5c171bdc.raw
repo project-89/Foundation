@@ -1,0 +1,19 @@
+tree 8fabfb9f469bd2ec2a874c8928f3047e04694974
+parent c960e3ae45932624062848ac614809f28ff7b8fa
+author Michael <m.sharpe@project89.org> 1781990670 -0600
+committer Michael <m.sharpe@project89.org> 1781990670 -0600
+
+LT-1..20 registry review: the noise/annealing/lattice-fundamentals band mapped honestly
+
+docs/LT_1_20_REVIEW.md — citation-verified survey (workflow wf_b5ec4b65). Findings:
+- LT-1..20 is ONE stack: nearly every entry consumes the Gibbs measure at β=K/D and its metastable
+  noise band [D_low,D_high] (LT-03), driven by the A9' NOISE→CONSOLIDATE→ANNEAL cycle (LT-05/06/07/08).
+- Honest reality is far more conditional than the registry's PROVED tags: only LT-18 (Gibbs
+  entropy–order monotonicity) and LT-15 (mode-map continuity) are cleanly proven within scope;
+  LT-06 is EMPIRICAL (numerical sweep, a 100× noise bug was the blocker); LT-20 is a status-map.
+- Migration picks (ranked): LT-18 [lean] · LT-15 [lean] · LT-16 [cert] · LT-02 [lean] · LT-03 [cert] · LT-10 [empirical].
+- 11 drift flags: registry claim_labels that overclaim vs honest status (a future registry-honesty pass).
+
+STATE Next-actions + errata backlog updated; review feeds the climb (LT-18 is the top pick).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

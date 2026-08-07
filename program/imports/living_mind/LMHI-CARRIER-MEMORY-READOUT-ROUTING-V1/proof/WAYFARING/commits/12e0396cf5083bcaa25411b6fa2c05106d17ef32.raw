@@ -1,0 +1,38 @@
+tree f92718fdf82f9c2c08c95b3ca7db257236171f42
+parent f0fff30e8c25d8da3099f162f9545d424fa5cbaf
+author Michael <m.sharpe@project89.org> 1784627766 -0700
+committer Michael <m.sharpe@project89.org> 1784627766 -0700
+
+fast/slow scaling: escape survives 4x but NO COMMON DESIGN; span=4; gate composes with addressing
+
+CORRECTION included: an earlier revision fitted a two-point power law to the
+1x->2x band edges and predicted closure by 4x near beta~0.2. The L=44 data
+FALSIFIES this -- low beta is dead at 4x (0.000 for all beta<=0.45) and the
+surviving band is at HIGH beta (1.00-1.25). Reported as falsified in place.
+
+Q1/Q3 corrected picture (organ-free beta curve, reproduces shard cells exactly):
+  bar-meeting beta   1x {0.50-0.80, 2.0-3.0} | 2x {0.35-0.40, 1.5-3.0} | 4x {1.00,1.25}
+  INTERSECTION = EMPTY -> no single design works at more than one size, and the
+  optimum moves NON-MONOTONICALLY (0.55 -> 0.40 -> 1.25) so it cannot be
+  extrapolated. Peak persist declines 0.875 -> 0.625 -> 0.500 (no extrapolation
+  claimed). Frozen-grid token ESCAPE_DIES_AT_SCALE fires and is reported as such.
+
+Scale-free half: catalogue protection EXACT at every N and every beta (8/8,
+12/12, 14/14 kept; arrival pinned to the no-write ceiling 1.000/0.917/0.786).
+
+Q2: R gated registers on one medium are BIT-IDENTICALLY independent (never
+summed); R=8 per-register pattern equals the single-register result exactly.
+SHARED-sum collapses 0/R -> two-variable capacity~1 is a property of sharing a
+field, not of the medium.
+
+Q3: SPAN = 4. Cue-gated arrival EQUALS oracle-gated exactly up to R=4; the
+14.7% steering cue supplies the gate with NO oracle, closing TWO_VARIABLE's
+open qualification. At R=4 every mis-selection is an EMPTY register.
+
+Q5: budget bites at dynamic range + per-size re-search, not component count.
+
+Negatives preserved: falsified prediction, empty intersection, R=8 selection
+0.667, similarity split backwards (unresolved), seed-bridge anomaly disclosed
+and traced, L=44 SHARED incomplete.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

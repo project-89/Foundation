@@ -1,0 +1,14 @@
+tree 5aa18fb23fcda9a9f8b6f2dd044102d6aa523839
+parent c37a365268ad0aac784d85ed7d775b031840bc22
+author Michael <m.sharpe@project89.org> 1783781396 -0600
+committer Michael <m.sharpe@project89.org> 1783781396 -0600
+
+fold: FOLD-AWARE TRAINING poc — QAT analogy confirmed (42-62% fold-KL cut, held-out)
+
+Distillation (full-KV teacher || fold-reading LoRA student) with a differentiable
+single-position fold surrogate; evaluated with the REAL hard fold. Held-out natural
+text: fold-KL median down 42-62% (pre-reg threshold 25%), C3-L still stacks (5.1x
+combined), full-KV PPL +5.7% (honest cost). The fold is a training-time inductive
+bias, not just a runtime trick.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

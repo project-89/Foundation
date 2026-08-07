@@ -1,0 +1,36 @@
+tree 44fe84b9ac408f7fee20218bbb619dffb74f4fb8
+parent d046172b8a77e48744b4b5a8324cf5d9d426687c
+author Michael <m.sharpe@project89.org> 1785524037 -0700
+committer Michael <m.sharpe@project89.org> 1785524037 -0700
+
+TRUE WRITE GATE = WRITE-CEILING-FAIL: the ORACLE ceiling does not clear the frozen bar
+
+A pre-registered ABORT. A0 ORACLE -- a perfect write gate -- returns persist 0.375 (CI90 lb 0.242)
+against the frozen clause persist >= 0.50, so W1-W4, their shuffled nulls, their corrupted controls
+and the 20 threshold-sweep arms never ran and NO endogenous arm is adjudicated. All four tokens are
+UNDETERMINED, not FALSE. No provenance cell was emptied; the act de-supplied is NONE.
+
+THE ABORT IS THE FINDING. A0 persist by substrate: 0.750 (shift 0, the certified reference cell of
+TWO_VARIABLE/GATE-0/GATE-1) / 0.250 (shift 3333) / 0.125 (shift 8888) -- same builder, same K_int,
+same beta=0.5 carve, same scorer, REPRO_OK to the digit on shift 0. TWO_VARIABLE's persist=0.75, the
+number Q1_GATED_ESCAPE rests on and GATE-1's bar was calibrated around, is a property of substrate
+instance 0. Two of three independently generated 8-basin cells fail the escape's own first clause.
+This is exactly the GATE-1 review's replication item (b); it came back negative. Seeds carry zero
+information (sd=0 within every substrate); n_eff = 3 and it is the SUBSTRATE axis.
+
+Anti-GATE-1 check (rule 1) is executable and passed: carve_fast at true_write_gate.py:302, inside
+`if engaged:` at 301, verified by the runner reading its own source, which aborts if false. Contrast
+gate1_endogenous.py:147, where all eight carves existed before the first gate call.
+
+Reported and committed, never barred: COLD/WARM signal raw. Three of four signals carry a novelty
+signal in the right direction (+0.077/+0.149/+0.044 rad) with the zero crossing in the wrong place;
+W3 is proved an exact identity (gain == cost per bond) and retired; W1 WARM is a register-MATCH
+detector ordered self 0.958 > cross 0.613 > catalogue 0.297 -- the ACTIVATION signal, which wants the
+OPPOSITE sign to a write gate. At delta_fast=0, which novel target is designated has no substrate
+correlate at all: cross-target discrimination is analytically impossible, not merely unmeasured.
+
+Artifacts committed (rule 2): per-cell JSON, full run log, byte-identity abort transcript (exercised,
+fired on a one-character edit), construction-time substrate scan.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

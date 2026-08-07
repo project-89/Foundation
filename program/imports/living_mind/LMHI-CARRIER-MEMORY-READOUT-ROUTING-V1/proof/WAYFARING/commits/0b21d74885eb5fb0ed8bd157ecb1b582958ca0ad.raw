@@ -1,0 +1,12 @@
+tree 19de65b53e22bad2864a2bf0fc4efd196886bdc7
+parent 33ab79b1822f16231b7e241aa4b28f18f5333c0e
+author Michael <m.sharpe@project89.org> 1784618425 -0700
+committer Michael <m.sharpe@project89.org> 1784618425 -0700
+
+EXP-LT-217: coherence-criticality link — dead-but-loud = query reads ordered common-mode (quadrature blind spot), not over-ordered keys
+
+H1 refuted (key order parameter R flat 0.591 vs 0.605/0.590 across dead/live on E2B).
+H2 refuted-as-identity/reframed (loudness = query coupling to common key mode; dead L4 head +0.267 vs live ~0; fix = subtract order param = mean-centring, empirically validated).
+H3 rejected (no prior per-layer coherence numbers on E2B/v12 fold models).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

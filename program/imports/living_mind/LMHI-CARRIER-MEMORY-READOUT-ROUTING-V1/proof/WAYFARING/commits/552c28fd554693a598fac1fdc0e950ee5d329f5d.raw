@@ -1,0 +1,14 @@
+tree 53156d536c0e37d05f5524bcfdecabd4ba3c6f95
+parent 30e769b9354b85b5cf3450915d41f268847a003f
+author Michael <m.sharpe@project89.org> 1784620123 -0700
+committer Michael <m.sharpe@project89.org> 1784620123 -0700
+
+EXP-LT-217 factorized substrate: multiplicative capacity CONFIRMED (slope=log m exact), segregated consolidation ESCAPES two-variable wall
+
+Q1 MULTIPLICATIVE_CAPACITY FIRES: log-capacity slope=1.0986=log m to 4 digits (flat ctrl 0); exponent exact at g=0, breaks at inter-factor coupling ~0.3-0.4 J (g*=0.8 fid<0.5).
+Q2 SEGREGATED_ESCAPE FIRES: new item persists + 8/8 priors retained (segregated registers); shared-medium floor reproduces two-variable 0/8 catastrophe; breaks at inter-register g=0.4.
+Q3 GRACEFUL: factorized completion 2-3x flat at every K.
+Q4 wrong-item rate factorized << flat (0.25 vs 0.62 -> 0.47 vs 0.95); |cos| decorrelation token NOT fired (metric artefact, preserved negative).
+Q5 BOM: m^F code space from LINEAR 2*F*N live state; permanent multi-item storage LINEAR in items (R registers).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

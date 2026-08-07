@@ -1,0 +1,41 @@
+tree 670207d9150f129754b7f503bce336f10ae4e76a
+parent 9b7c1ee3753051f0ff2dba8fcb2362d10d559f06
+author Michael <m.sharpe@project89.org> 1777309623 -0700
+committer Michael <m.sharpe@project89.org> 1777309623 -0700
+
+Layer-skip early-exit + crystallization paradigm test (2026-04-27)
+
+Documents and ships infrastructure for layer-skip self-speculative drafting,
+plus the empirical probe that revealed a refined paradigm finding.
+
+Infrastructure (in llama.cpp submodule, commit dec3d7c14):
+- llama_context_params.clr_n_layer_draft + CLR_N_LAYER_DRAFT env var
+- Build-loop hooks in gemma4-iswa.cpp and llama.cpp model builds
+- Mechanism validated: M=15/30 -> 1.60x decode speedup on M1 Max v12 Q3_K_M
+
+Crystallization probe (test scripts):
+- test_layer_skip_accept_rate.sh: single-prompt M-sweep, baseline timings
+- test_layer_skip_crystallization.sh: 6-prompt M-sweep at M in {20,23,25,28,30}
+- test_crystallization_control.sh: same probe on SmolLM2-360M (control)
+
+Findings (see journal/theory/2026-04-27-...):
+- v12 (recovered) outputs correct first token (Tokyo, Jupiter, Rome, Four)
+  at M=23/30 = 77% across 4/4 prompts. v12 verifier wraps in [Start thinking]
+  preamble; drafter at M=23 outputs bare semantic answer.
+- SmolLM2-360M-Instruct (unrecovered control) crystallizes at M=27-28/32 =
+  84-87% on the one prompt it can answer. Ratio ~78-87% across both models -
+  not unique to clr-a9. Generic transformer property.
+- REFINED finding: clr-a9 may have factorized v12 into semantic band
+  (layers 0-23, holds factual content) and stylistic band (24-30, applies
+  chat-template wrapping). Suggests a new compression axis: layer-band-
+  asymmetric pruning (compress 24-30 harder).
+- Speedup math is hostile (Leviathan-Kalman ceiling <=1.20x at c=0.77);
+  pure layer-skip is not a shippable speedup without aux training.
+
+Also: v12-deeper run finalized at PPL 76.44 (held-out, 3.61x vs uncompressed)
+- worse than v12-original 5.08x. Healing-ceiling hit; v12-original stays
+production. Detailed in journal entry.
+
+Submodule llama.cpp updated to dec3d7c14 (the runtime infrastructure).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

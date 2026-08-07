@@ -1,0 +1,55 @@
+tree 04dea5d68d6dfae555e686afa423f099af1a6b4d
+parent 5e9a6424ff257795555ed3cc3c11336f6f55dac3
+author Michael <m.sharpe@project89.org> 1778810786 -0700
+committer Michael <m.sharpe@project89.org> 1778810786 -0700
+
+LM-17 Path A: V4 retrieval correctness PASS — A9' warmup is the gotcha
+
+V4 conjunctive Product retrieval on v9 step_249999 with n=100 SQuAD
+self-retrieval:
+
+| Configuration               | Top-1 | Top-5 | Stability      |
+|-----------------------------|-------|-------|----------------|
+| Full canonical back-to-back | 0.99  | 0.99  | 0.975–1.000    |
+| Histogram-only back-to-back | 0.99  | 0.99  | 0.979–1.000    |
+| Full post-warmup (drift dx) | 1.00  | 1.00  | 0.975–1.000    |
+| Histogram-only post-warmup  | 0.99  | 0.99  | 0.982–1.000    |
+
+Shuffled baseline: 0/100 across all configs. Pre-registered PASS:
+top-1 ≥ 0.95 AND shuffled ≤ 0.05.
+
+## Diagnostic journey
+
+Initial run via Bridge methods reported top-1 = 0.48 / stability
+0.53–0.91. Initial hypothesis (Metal kernel nondeterminism) was
+WRONG. Root cause: A9' regime cycling
+(`metal_transformer.rs:1789::a9_cycle_l0`) runs INSIDE every forward
+pass and shifts K_slow/K_fast. The first ~100 inferences after
+checkpoint load are a transient phase where A9' restabilizes; θ
+drifts substantially across this window. After ~100 inferences,
+A9' is in steady state and θ drift per-inference becomes negligible.
+
+The original Bridge test ran 100 stores + 100 queries from a freshly
+loaded checkpoint — question 0's store happened at A9' transient
+phase 0, its query at phase ~100 — drift compounded across Product
+aggregation → top-1 = 0.48. The corrected test (back-to-back per
+question, or post-warmup) sees only ~1 inference drift → top-1 = 0.99.
+
+## Production implication for Phase 6
+
+Eval harness needs to either (a) warm up with ~100 inferences before
+measuring, (b) disable a9_cycle_l0 during eval, or (c) use the more
+drift-tolerant histogram-only encoding. Recommendation: option (a),
+lowest-friction.
+
+## Bonus: histogram-only encoding
+
+Added `flash::compute_canonical_fingerprint_histogram_only` —
+just the 64-bin Δθ cos histogram block, L2-normalized. Drops the
+per-position sin/cos block, which is more sensitive to θ drift than
+the bin-count histogram. Tested side-by-side; comparable retrieval
+correctness (0.99 vs 0.99) with marginally better stability
+(0.979–1.000 vs 0.975–1.000 on back-to-back). Future production
+paths may prefer this for drift robustness.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

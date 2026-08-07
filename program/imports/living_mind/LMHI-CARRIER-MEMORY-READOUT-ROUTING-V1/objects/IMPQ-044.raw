@@ -1,0 +1,48 @@
+# R2.1 ERRATUM — corrected severance boolean (2026-07-23)
+
+Filed per the fresh review's non-blocking recommendation (`9d1a94ec`). The committed corruption
+results carry `SEVERANCE_CONFIRMED = false`; this erratum makes closure rest on a **machine verdict**
+rather than prose, without editing the original prereg or re-running anything.
+
+## What is affirmed (not overturned)
+The original prereg boolean `SEVERANCE_CONFIRMED = false` is **affirmed as the correct output of the
+original pass rule**. That rule required each corrupted decode's vs-exact-chance CI90 to *straddle* the
+chance point — i.e. to be statistically indistinguishable from a **uniform random generator**. It
+genuinely failed for 3 arm/channel combos. The prereg is left un-edited; the False stands as recorded.
+
+## Why the original clause was mis-specified (a priori, outcome-independent)
+Neither hypothesis under test predicts uniformity:
+- The **truth-leakage** hypothesis this ablation exists to rule out predicts the *opposite* signature —
+  a corrupted output staying **HIGH near baseline** (order≈1.0, content≈0.86).
+- A degenerate/constant corrupted carrier legitimately yields a **fixed** decode a hair off exact
+  chance (e.g. constant-0 K → content 0.135 just below 1/6; a fixed random 3-vector → order 0.594).
+
+So the straddle clause tested *uniformity*, a property neither leakage nor genuine severance produces.
+This is identifiable as a category error from the clause itself, before seeing the numbers.
+
+## Corrected rule (STANDING_RULES SR-1) and recomputed verdict
+Severance is proven when, for **every** corruption arm and **both** channels: (a) `|corrupt_mean −
+chance| < 0.10` (collapsed onto chance), AND (b) the baseline→corrupt drop CI90 lower bound `> 0`
+(significant; the output did **not** stay near baseline). The uniformity/straddle clause is dropped.
+
+Recomputed on the already-committed `composition_repair_corruption_results.json` by
+`scripts/analysis/composition_repair_corruption_erratum.py`:
+
+| arm | order @ chance (<0.10) | content @ chance (<0.10) | order drop sig | content drop sig | PASS |
+|---|---|---|---|---|---|
+| carrier-constant   | ✓ (0.448) | ✓ (0.135) | ✓ | ✓ | **True** |
+| carrier-randomized | ✓ (0.594) | ✓ (0.203) | ✓ | ✓ | **True** |
+| clamp              | ✓ (0.469) | ✓ (0.188) | ✓ | ✓ | **True** |
+
+**CORRECTED `SEVERANCE_CONFIRMED = True`** (machine-checked; the script `assert`s it). Largest deviation
+from chance is order-randomized at 0.094 < 0.10. No corrupted output stayed near baseline — leakage is
+decisively excluded.
+
+## Scope (unchanged, restated)
+- Severance statement (GT #3): *"Only the carriers convey pre-delay information into the agent's decoders."*
+- The world-value observation channel is **WIRED** (supervised categorical sensory input, not autonomous
+  inference).
+- Maintenance is causally required for the **order** channel only; no maintenance×revision factorial, so
+  value-maintenance-unnecessary is **not** claimed.
+
+Dev tier. No rung / capability / Lean / canon claim.

@@ -1,0 +1,26 @@
+tree 74bc6dbef97df74131ee372a6a66a3c0c4657d61
+parent ae855182a298bba56d58755970a8c90c11720700
+author Michael <m.sharpe@project89.org> 1785803263 -0700
+committer Michael <m.sharpe@project89.org> 1785803263 -0700
+
+handoff: v1.2 design cohort complete; awaiting fresh contract review
+
+Session 20260803T234230Z-claude-fable-4f2e7d78 closed complete. Design only:
+no resolver, no checker, no CI wiring, no foundationctl change, no
+tests/test_* case, no lifecycle promotion.
+
+Design cohort commit cd10d5509ffaacf59fb7f99ec4850d791a6717b8
+             tree   38896413013b6ec7e20455b20be740473f0ea461
+Receipted    commit ae855182a298bba56d58755970a8c90c11720700
+             tree   00597fea7305b7875473b9d2d94c6e4311ae66da
+
+Next action requests fresh-roots-v12-contract-referee to review that exact
+descendant, FATAL-capable, distinct from author and adjudicator, and told
+that a review which finds nothing is a failed review. No implementation is
+authorized before that PASS.
+
+Nine validation entries are recorded on the handoff event rather than left
+empty -- the v1.0 referee's specific criticism of the previous generation.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

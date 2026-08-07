@@ -1,0 +1,23 @@
+tree fd89aa6c5f7f1c7a0062005c490b07c04512cd0e
+parent bd6865bba87e133a0ded813c74065bd9632e449c
+author Michael <m.sharpe@project89.org> 1783413937 -0700
+committer Michael <m.sharpe@project89.org> 1783413937 -0700
+
+foundation: KERNEL +4 nodes → 99 (INDEPENDENTLY RE-VERIFIED by orchestrator: lake build green, gen_views 99 nodes all-proven⊆allowlist no-sorry rung-clean, #print axioms = blessed three on all 4). Two threads land: z=4 equiangular ceiling + the 1/r vortex-profile FORM from primitives
+
+THREAD 1 — z=4 SELECTION (Simplex.lean, from the z=4-vs-z=5 derivation, doc bd6865b): equiangular_card_le_dim
+{n d}: n ≤ d+1 (affine-independence of differences, mirroring BravaisBound) + equiangular_le_four_dim3:
+n ≤ 4. Completes the equiangular ladder (floor z≥d+1 + ceiling ≤5.02 + THIS equiangular upper bound +
+the pinning value). NOTE the honest gap stays open (in the doc): the physics forces only ISOTROPY, not
+equiangularity — this kernel bound is the geometric HALF; the uniform-K premise is the open physics link.
+
+THREAD 2 — 2/π VORTEX-ENERGY FORM (VortexMarginality.lean, T-3): vortex_azimuthal_gradient (the winding
+constraint g·2πr=2π ⇒ azimuthal gradient = 1/r, winding-per-circumference) + vortex_energy_minimizing
+(the 1/r radial profile minimizes the energy: radial-excess integral ≥ 0). Moves item-3 from
+IMPORTED(continuum-XY form) → DERIVED for the profile shape. HONEST SCOPE (referee caveat, in the doc):
+the kernel proof is WITHIN the rotationally-symmetric ansatz (azimuthal 1/r hardcoded, continuum
+integral_nonneg); the full 2D-winding-1 minimizer reduction + the continuum limit remain CARRIED; the
+"lattice PSD-Laplacian" headline is DERIVED-prose+NUMERIC, not kernel. 2/π stays IMPORTED — no canon
+tier changed.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

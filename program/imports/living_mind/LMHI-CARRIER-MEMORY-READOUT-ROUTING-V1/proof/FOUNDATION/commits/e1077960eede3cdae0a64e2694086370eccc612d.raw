@@ -1,0 +1,26 @@
+tree 6f6a98510d3f654dd1ecf43fff3943b705918b81
+parent b3bdb35629bc32ebc83831ac6e6ac5e9a3123eba
+author Michael <m.sharpe@project89.org> 1782249301 -0600
+committer Michael <m.sharpe@project89.org> 1782249301 -0600
+
+foundation: Theorem-L arc Stage 2 — LaSalle invariance principle (core)
+
+VERIFIED (#print axioms lasalle_const_on_omegaLimit / tendsto_lyapunov_atInf =
+[propext, Classical.choice, Quot.sound]; gen_views: 28 nodes, gates pass): new
+LaSalle.lean, built on mathlib's Dynamics/OmegaLimit (LaSalle/Lyapunov absent from
+mathlib → upstreamable):
+
+  tendsto_lyapunov_atInf       : V antitone-along-flow + bddBelow ⇒ V(ϕ t x) → inf
+  lasalle_const_on_omegaLimit  : V continuous, V(ϕ t x) → c ⇒ V ≡ c on ω(x)
+
+The core LaSalle conclusion: V is constant on the ω-limit set (proved via
+mem_omegaLimit_iff_frequently₂ → MapClusterPt → a T2 separation / frequently-meets-
+eventually contradiction). Together with mathlib's isInvariant_omegaLimit, ω(x) is an
+INVARIANT subset of the level set {V = c} — descent has stopped on the limit set.
+For the coherence gradient flow (Ascent.lean, V̇=−‖∇H‖²) this means the limit set
+consists of critical points (∇H=0) = phase-locked modes. Registry 26→28.
+
+NEXT (Stage 3): close V̇=0 ⇒ ∇H=0 on the invariant ω-limit (flow differentiability
+via PicardLindelof) + the I_φ ↔ −H capital bridge — completing the genuine ascent law.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,43 @@
+tree 606705cb20f39560e9789f3eb3729b6f849e64db
+parent 21b953d337004f6e26ac955ee7ea8da34b0cecd2
+author Michael <m.sharpe@project89.org> 1784503495 -0700
+committer Michael <m.sharpe@project89.org> 1784503495 -0700
+
+lm_hello v4 taskgate round 2: EVENT-LOCKED feature variant — the bracket
+persists, all 6 cells GATE-FAIL-INFEASIBLE
+
+Tests round 1's own named next step: does reading per-site cos/sin phase at
+each fact's own presentation window (+ terminal), summary features elsewhere,
+open the feasible-and-reservoir-insufficient middle regime between round-1
+starvation and v3-round-1 saturation? 2x2 mini-ablation (BIND3/BIND4 x
+summary_only/event_locked) + BIND4-DEEP/event_locked, reusing BindTask, the
+substrates, the bars, and the adjudicator VERBATIM from round 1
+(lm_hello_v4_taskgate.py, read-only) — only the flux feature family
+(free_pass_ev/bptt_ceiling_ev/oracle_probe_ev, this file) is new.
+
+Result: all 6 cells GATE-FAIL-INFEASIBLE, leave-one-seed-out robust.
+Event-locking (D 90->162/108->204/156->252) moves BPTT by at most 0.010 in
+every candidate — within cross-seed noise, not a real effect; BPTT stays at
+or below majority regardless of feature family. S-R bonus diagnostic does
+not reproduce under event-locking either (gaps -0.008 to +0.019, all under
+the 0.05 margin). Where the added information moved anything, the FROZEN
+RANDOM medium's oracle picked it up at least as readily as BPTT did.
+
+Verdict: the feature-selection dial is not the controlling variable for this
+task family's learnability on this vehicle. The wave-1 CSP joint-relaxation
+binding lift (S-R=+0.1204) is CSP/relaxation-specific, not a general property
+recoverable in a supervised flux-classification harness by choosing a
+genuinely-joint label and reading the right windows — round 1's "binding
+names the task" recommendation is re-scoped, not retracted. Disclosed (not
+measured) sharper hypothesis: every decoder here is linear over the flux
+feature vector, and a K_ARY>=3-way modular sum is not realizable by a linear
+map over any fixed per-fact encoding — round 1's ring-embedding fix and this
+round's event-locking each independently failed, consistent with the missing
+ingredient being the combination step itself. Named next steps: a learned
+nonlinear reader, or the N2-reads-N1 architecture (a second EP-legal
+oscillator performing the combination in its own settle).
+
+A citation-transcription bug (BIND4-DEEP/summary_only cited with 1 of 3
+seeds) was caught by the reproduction check's own discipline and corrected
+before the results doc was written. Dev-tier only; no frozen token; needs a
+fresh FATAL-capable referee before any freeze.

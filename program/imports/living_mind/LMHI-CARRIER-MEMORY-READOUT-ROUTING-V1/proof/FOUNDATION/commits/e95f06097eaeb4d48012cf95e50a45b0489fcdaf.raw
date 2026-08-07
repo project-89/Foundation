@@ -1,0 +1,23 @@
+tree 4d592d3fe72e0b861a40ff2487ebf595a5528d4b
+parent 5775b066fbe5a43cd105038ca7a8356632825ac0
+author Michael <m.sharpe@project89.org> 1782197101 -0600
+committer Michael <m.sharpe@project89.org> 1782197101 -0600
+
+foundation: α R₀⁻⁴ skeleton kernel-certified (rides R₀ node); set Theorem-L as next arc
+
+VERIFIED (#print axioms Foundation.Bessel.inv_R0_pow4_skeleton = [propext,
+Classical.choice, Quot.sound]; gen_views: 24 nodes, gates pass):
+
+  inv_R0_pow4_skeleton : 118.1 < 1 / R0 (2/π)^4 ∧ 1 / R0 (2/π)^4 < 118.6
+
+the integer-rigid R₀⁻⁴ skeleton of 1/α (= 118.32, ~97% of ln(1/α) on the log
+scale), riding the R0_two_div_pi_bound node via pow_le_pow_left₀. Registry 23→24
+(node_alpha_skeleton, rung 0). HONEST: skeleton only — the full 1/α_BKT=137.032
+needs the (4/π)^{1/√e+α/2π} rpow factor (separate task), and rests on imported 2/π
++ selected z=4.
+
+Also records the chosen next major arc in STATE.md: close Theorem L (the ascent law
+dC/dt≥0 → PLMs) by building LaSalle on mathlib's Dynamics/OmegaLimit + Flow
+(LaSalle itself absent from mathlib; precursors present).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

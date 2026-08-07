@@ -1,0 +1,95 @@
+# COMPOSITION-REPAIR — RESULTS (2026-07-23)
+
+**EXP-LT-217, dev tier. NO rung / capability / Lean / canon claim.** Branch
+`exp/EXP-LT-217-fable-geometric-transfer`; foundation canon (main `4c5ffba`) untouched.
+Prereg `COMPOSITION_REPAIR_PREREG_2026-07-23.md @ ee3d0db0` (committed ALONE and FIRST).
+Rig `scripts/analysis/composition_repair.py`; raw `composition_repair_results.json`; log
+`composition_repair_run.log`. Manifest SHA-256 `29d99ddc81ba1e40…` (byte-identical across ALL arms).
+6 seeds × 16 episodes; paired CI90 (`scaled_loop.paired_ci`, n=10000). numpy CPU deterministic.
+
+## 1. Headline
+**All seven pre-registered terms PASS → `COMPOSITION_REPAIRED = True`.** With truth sealed at end of
+encoding and the anti-oracle tripwire armed for every arm, the accepted organs **do compose in one persistent
+state across a 400-step eroding idle delay** — order held by the SU(2) holonomy carrier, value retrieved by
+fact-cue from the phase/K attractor, revision written in place into K. **The supplied-answer defect GT flagged
+is removed**: no reader receives the order tuple, `value_id`, or the pristine answer pattern after the seal
+(0 post-seal reads across the whole run).
+
+## 2. Verdicts (VERBATIM conjunction)
+```
+COMPOSITION_REPAIRED = Q1_carrier_holds_order_across_delay
+                   AND Q2_carrier_retrieves_value_by_fact_cue
+                   AND Q3_full_beats_phase_only
+                   AND Q4_full_beats_frame_only
+                   AND Q5_maintenance_load_bearing_across_delay
+                   AND Q6_revision_rewrites_carrier
+                   AND Q0_zero_post_seal_truth_reads
+```
+
+| Q | Test (paired CI90, pre-stated direction) | Value | CI90 (of the tested difference) | Verdict |
+|---|------------------------------------------|-------|-----|---------|
+| Q0 | total `reads_after_seal` == 0 (HARD tripwire) | 0 | — | **PASS** |
+| Q1 | FULL `order_ok` − chance(0.5) > 0 | order = 1.000 | [+0.500, +0.500] | **PASS** |
+| Q2 | FULL `content_ok` − chance(1/6) > 0 | content = 0.859 | [+0.635, +0.745] | **PASS** |
+| Q3 | (FULL − PHASE-ONLY) `order_ok` > 0 | 1.000 vs 0.510 | [+0.406, +0.562] | **PASS** |
+| Q4 | (FULL − FRAME-ONLY) `content_ok` > 0 | 0.859 vs 0.141 | [+0.661, +0.771] | **PASS** |
+| Q5 | (FULL − MAINTENANCE-OFF) `task` > 0 | 0.859 vs 0.380 | [+0.375, +0.589] | **PASS** |
+| Q6 | (FULL − REVISION-OFF) `revised_ok` > 0 **and** FULL `k_delta` > 0 | 1.000 vs 0.000; Δ‖K‖=+4.46 | [+1.000, +1.000] | **PASS** |
+
+Algebra check (before any arm): ‖U_AB − U_BA‖ = 1.527 > 0 (SU(2) order carrier is noncommutative);
+expmap/logmap round-trip residual = 0.0. DELAY=0 sanity arm: order_ok = 1.000, content_ok = 0.979 — the
+readers CAN retrieve from a fresh carrier, so Q1/Q2 isolate "the carrier HOLDS across the delay".
+
+## 3. Does the carrier actually hold across the delay? (the whole point)
+**Order — YES, and maintenance is load-bearing.** FULL order_ok = 1.000 for all 6 seeds. With maintenance OFF,
+the SU(2) magnitude decays toward identity over 400 steps and MAINTENANCE-OFF order_ok collapses to 0.521
+(≈ chance 0.5; per-seed [0.625, 0.75, 0.375, 0.562, 0.438, 0.375]). Scale-restoration on the algebra state is
+what keeps the two-candidate logmap decode correct.
+
+**Value — YES across the delay, but maintenance is NOT load-bearing on this channel (honest caveat, pre-stated).**
+FULL content_ok = 0.859 (per-seed [0.938, 0.812, 0.969, 0.844, 0.719, 0.875]) vs chance 0.167. But
+MAINTENANCE-OFF content_ok is still 0.719 — because the accepted `living_K_step` erosion is **radial /
+direction-preserving**, so phase/K value recall is approximately norm-covariant and survives erosion without
+maintenance. This is exactly GT's own narrowing of rung-1 and was flagged in the prereg (§6). Q5 therefore
+passes on the ORDER channel (MAINTENANCE-OFF task 0.380 ≪ FULL 0.859, driven by order collapse). We do NOT
+claim maintenance is load-bearing for value.
+
+## 4. Anti-oracle proof — no reader receives truth post-seal (SUPPLIED column empty)
+Seal point: `composition_repair.py:280` `truth.seal()`. Everything below runs on carriers + query only.
+Tripwire verified to fire on all six post-seal read paths (accessor methods, direct `_order/_bindings/
+_value_patterns` attribute access, and `__getitem__`): each raises `TruthLeak`, incrementing
+`reads_after_seal`. In the confirmatory run `reads_after_seal_total == 0`.
+
+Per-link provenance table:
+
+| Link | Organ (file:line) | Cue / input it receives | Truth it does NOT get | SUPPLIED |
+|------|-------------------|-------------------------|-----------------------|----------|
+| Encode order | `:271-273` `CR.su2_U(o, emb)`; `o=truth.order()` at `:267` (**pre-seal**) | true order → SU(2) holonomy, ONCE | — | — |
+| Encode value | `:275` `GT.hebb_J([bind_pattern(addr_f, patterns[b_f])])`; `b_f=truth.binding(f)` at `:268` (**pre-seal**) | true bindings → K, ONCE | — | — |
+| **SEAL** | `:280` `truth.seal()` | — | order, bindings, pristine patterns now abort-on-read | — |
+| Order reader | `read_order_su2` `:178`; called `:307` | eroded SU(2) state `a_state` + public `emb` only | NOT handed `(first, second)` | **∅** |
+| Value reader | `read_value_by_fact` `:161`; called `:313` | FACT-address `addrs[f]` (query) + K + public codebook `patterns` | NOT handed `value_id`, NOT `patterns[value_id]` | **∅** |
+| Revision | `localize_and_revise_K` `:198`; called `:302` | noisy world stream + carrier-read `cur_vals` | never told which fact changed; writes into K in place | **∅** |
+| Action | `execute_two_step` `:226`; called `:320-321` | reconstructed `read_order` + retrieved `retrieved` | nothing else | **∅** |
+
+None of `read_order_su2`, `read_value_by_fact`, `localize_and_revise_K`, `execute_two_step` takes the
+`GuardedTruth` object as an argument — enforcement is structural (cannot name it) AND dynamic (the tripwire).
+Contrast with the FATAL original: `phase_frame_composition.py:205/223` (order supplied), `:82` (pristine
+answer pattern supplied), `:129` (dict rewrite). All four leaks are closed here.
+
+## 5. How the ablations fail (structural, not crippled readers)
+- **PHASE-ONLY** order_ok = 0.510 ≈ chance: with no SU(2) carrier, order is read from the commutative phase
+  sector (U(1)) which carries no committed-order information — failure by algebra, not a hobbled reader.
+- **FRAME-ONLY** content_ok = 0.141 ≈ chance 0.167: phase content removed → value emitted at random.
+- **BRIDGE-SHUFFLED** order_ok = 0.594: scrambling the fact↔token decode binding degrades order — the
+  sector-coupling is load-bearing.
+- **REVISION-OFF** revised_ok = 0.000: the stale binding persists, so the changed fact is always wrong.
+
+## 6. Candid statement
+The supplied-answer defect is, to the best of this build's ability, **truly removed**: the order tuple,
+`value_id`, and pristine answer patterns are structurally unreachable and dynamically trapped after the seal;
+0 post-seal reads; the physical carriers (SU(2) state + K) are the sole path across the delay; DELAY=0 vs
+DELAY=400 isolates "holds across the delay". The composition is a genuine positive at development tier.
+One honest scope limit, pre-stated and not hidden: maintenance is load-bearing only on the ORDER channel;
+the value channel survives the (direction-preserving) accepted erosion without maintenance, so Q5 is carried
+by order. A fresh adversarial review (GT's exact supplied-answer lens) reviews this next; no self-approval.

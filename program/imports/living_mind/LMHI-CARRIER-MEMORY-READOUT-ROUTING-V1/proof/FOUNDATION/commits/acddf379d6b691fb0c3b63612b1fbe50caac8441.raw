@@ -1,0 +1,24 @@
+tree fdd85cdb15df7dcf2e6fb8d1a82fe68c1b32c29e
+parent 4848f826bfc2c1ad63646742c86b6982b8bc47fa
+author Michael <m.sharpe@project89.org> 1782021016 -0600
+committer Michael <m.sharpe@project89.org> 1782021016 -0600
+
+Rung-2: simplex equiangularity (s + d*c = 0), kernel-certified; gen_views maxHeartbeats fix
+
+Foundation/Rung2_Matter_3D/Simplex.lean (sub-namespace Foundation.Rung2.Simplex to avoid
+Diamond.lean name clashes) -- 2 theorems, full build green, axiom basis = [propext,
+Classical.choice, Quot.sound], no sorryAx (gen_views, 22 nodes):
+- equiangular_zero_sum_inner: equal-norm, equiangular, zero-sum d+1 vectors satisfy s + d*c = 0
+  (so c = -s/d) -- the coordinate-free fact that the z=d+1 simplex is the maximally-symmetric
+  equiangular bond set. Proven from 0 = ||sum delta||^2 (no explicit simplex coordinates).
+- diamond_equiangular: the d=3 instance on the actual tetrahedron (s=3, c=-1 => 3 + 3*(-1) = 0),
+  tying Diamond.lean to the general theorem. Generalizes the diamond's delta_i.delta_j=-1,
+  |delta|^2=3 to all d (LT-85 sec 2.1).
+
+Tools/GenViews.lean: set maxHeartbeats 0 in the Core context -- gen_views is a TOOL, not a proof,
+and collectAxioms over the heavier InnerProductSpace nodes exceeds the default 200k-heartbeat budget
+(was silently leaving the registry at 20 nodes).
+
+generated/registry.yaml regenerated (20 -> 22 nodes). STATE.md + SCAFFOLD_STATUS.md updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

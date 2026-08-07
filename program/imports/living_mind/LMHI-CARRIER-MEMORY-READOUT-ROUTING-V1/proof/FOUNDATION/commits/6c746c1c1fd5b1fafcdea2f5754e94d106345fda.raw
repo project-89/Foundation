@@ -1,0 +1,32 @@
+tree a75cced47f95c754f4ac61aeaf2d2cbac2cf7215
+parent 73127302c985c728c7852e5572cdd44df8a603f2
+author Michael <m.sharpe@project89.org> 1783290073 -0700
+committer Michael <m.sharpe@project89.org> 1783290073 -0700
+
+foundation: THE CLOSING WAVE — network T-PD at paper level (H1–H10 ledger, no smuggling, referee-verified) + kernel 85→89 + the L1 LEMMA prereg (GATE COMMIT; referee punch applied)
+
+Referee PASS (kernel re-verified: 89 nodes, blessed three on all 5 new theorems; no hypothesis
+smuggling in T-PD; punch applied: x_para relabeled EMPIRICAL-ANCHORED, the μ/η "nails" line
+downgraded to CONSISTENCY, band-widening disclosed).
+
+T-PD THEOREM (TPD_THEOREM_2026-07-05.md, PROVEN-PAPER reduced 1-D/scalar-g form, conditional on
+H1–H10): fast settle (kuramoto_converges_to_PLMs + E1 + local-basin LSI via Bakry–Émery-under-E1 —
+the refuted-global-LSI catch CLOSED locally) → slow descent (Adiabatic A(i) + estimator budget) →
+projected ascent onto the wall (saturated_ascent_tendsto_wall + edge_law_pinned). All 7 RG_BRIDGE
+lemmas dispatched (2 proven-paper, 2 not-needed-under-named-strengthening, 3 carried-shrunk);
+honest split: "the rest point IS the wall (proven); reaching a rest point a.s. is carried
+(G3-i Markov-noise SA, citation unpinned)". Same-object guard at the conclusion: T-PD lands on
+[EFF-K_eff], NOT [RENORM-Υ] — the gap between them is exactly L1.
+
+KERNEL (ProjectedAscent.lean, 89 nodes): product_saturated_ascent_tendsto_wall (multi-dim
+decoupled, unconditional) · the composed converge-AND-pin corollary (wall limit + μ>0, one chain)
+· SCHA uniqueness RIGOROUSLY REDUCED to the Turán inequality I₁²>I₀I₂ ([SCHA-SHARP], numerically
+certified both-endpoint-tight, honestly CARRIED — Cauchy–Schwarz provably gives the wrong
+direction; a genuine sharp Bessel fact for the upstream queue).
+
+L1 LEMMA (L1_LEMMA + PREREG, gated by THIS commit): Υ = K_eff_all·(1 − x_core − x_sw(D) − x_para),
+x_sw DERIVED (Debye–Waller), x_core DERIVED (the v1 floor, now a term), x_para EMPIRICAL-ANCHORED
+with its SIZE-SCALING as the tested prediction (fresh L=48 arm). Tokens: L1-LEMMA-VERIFIED /
+VIOLATED / UNRESOLVED. The H-STIFF-VIOLATED v1 token stands in the record.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,12 @@
+tree 6d7102b65adacbbf3b8478a27f83fed328f7979d
+parent 450907fc638506136456e56142d2191137549c8c
+author Michael <m.sharpe@project89.org> 1785350886 -0700
+committer Michael <m.sharpe@project89.org> 1785350886 -0700
+
+ladder v0.2: generator reads split ascent source keys; report regenerated; --check green
+
+Follow-up to 450907fc, which passed validation but broke the generator (stale 'source' key).
+The --check refusal on the stale report is the generator's own gate working as designed.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

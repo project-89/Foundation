@@ -1,0 +1,39 @@
+tree 954191d6a58ec4c1d82449de954b17790ad4a5a5
+parent a506ff2b6c549f05c65de7400bf35820203b4e21
+author Michael <m.sharpe@project89.org> 1785951900 -0700
+committer Michael <m.sharpe@project89.org> 1785951900 -0700
+
+lm_core: evidence-ledger v2 contract -- DESIGN ONLY, AUTHOR ROLE, records empty
+
+Authors the evidence-ledger v2 contract for packet LM-CORE-RIG under the AUTHOR
+role of session 20260805T172526Z-claude-fable-0712be2d.  DESIGN ONLY: no record
+was imported, no record exists, and experiments/lm_core/evidence_ledger.json is
+untouched -- it remains schema v1 with "records": [].  rig.py still implements
+and enforces v1 only; nothing validates against v2 yet.
+
+Adds:
+  experiments/lm_core/evidence_ledger_v2.schema.json  the contract
+  experiments/lm_core/EVIDENCE_LEDGER_V2_DESIGN.md    the specification
+  experiments/lm_core/design_probe_ledger_v2.py       the design-time probe
+
+Five separately typed record families -- mechanism, negative, retraction,
+defect, review -- in five sibling arrays, never collapsed and never reduced to a
+single works flag.  Per-type required fields are bought with topology because
+the pinned primary validator (foundationctl.schema_errors) implements no
+$ref/allOf/oneOf/if-then.  Every record enters legacy_discovered_unadjudicated
+and creditless: entry_state is a const, and every credit member is a typed
+boolean const false.  The three states (demonstrated, independently_validated,
+integrated) are three sibling objects with nine pairwise-distinct ladder tokens,
+additionalProperties false to forbid a rollup, and const-pinned adjudicated
+values.  Provenance (root, canonical ref, commit, path, sha256, blob, bytes) is
+required at all 13 sites with no representable unresolved value.
+
+The probe measures rather than asserts: 30 mutants rejected, 12 mutants ACCEPTED
+and mapped to named obligations that have no checker (LO-1..LO-15 are listed in
+the spec, unpapered).  All 22 referenced paths resolve.  Existing rig behaviour
+is unchanged: 35 tests pass, --self-test PASS, STATUS.md current.
+
+Requests fresh-lm-core-contract-referee review before any implementation or
+import.  Grants no claim, capability, packet promotion, or rung credit.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

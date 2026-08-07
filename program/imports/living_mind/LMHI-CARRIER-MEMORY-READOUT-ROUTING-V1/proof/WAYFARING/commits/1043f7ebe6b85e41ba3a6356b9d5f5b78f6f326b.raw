@@ -1,0 +1,17 @@
+tree 62658445e47719236db4764ea655ee8d4754dc81
+parent cbbce1c08901e639938e3537ba11598b8beffc77
+author Michael <m.sharpe@project89.org> 1785522166 -0700
+committer Michael <m.sharpe@project89.org> 1785522166 -0700
+
+TRUE WRITE GATE PREREG: the write-engagement decision (frozen, alone and first, code-free)
+
+delta_fast starts at zero; the gate is computed before any plastic update exists and its output
+causally enables carve_fast. Successor to GATE-1 named in the 07-31 adversarial-audit amendment
+(3fdfc1dd): GATE-1 gated ACTIVATION of an already-written register, not the decision to learn.
+
+Three independent 8-basin substrates (enumerated construction-time rule), 3 fresh seeds, 9 cells,
+1296 write decisions per arm, 39 arms. Bar frozen verbatim; expected negative WRITE-GATE-ORACLE-ONLY
+at 55 percent written out.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

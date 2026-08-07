@@ -1,0 +1,39 @@
+tree d3b6fb7c2340605c58a3ea022992efc5ac75667b
+parent c6d56d4e9052332ac9c575f614f7989d81af64f2
+author Michael <m.sharpe@project89.org> 1777324028 -0700
+committer Michael <m.sharpe@project89.org> 1777324028 -0700
+
+2026-04-27 session: ROADMAP rewrite + Backprop Fadeout Theorem validated
+
+ROADMAP.md replaces the Q4-2024 prototype-era doc with the canonical
+forward plan reflecting:
+- The drive system canon (Theorem L, Theorem C, LT-22 monotonicity)
+- The U gauge (BKT-derived, native, NOT a manifold — separate from
+  the deprecated wandering_drive.py GRAM concept)
+- apr49 dashboard analysis (bridge death failure mode)
+- The corrected freeze gate (manifold-novelty AND-composite of
+  SNR_grad + Flash miss + K_slow consolidation activity)
+- The inverted paradigm: L1 as primary computational space; standard
+  transformers have the manifold as a frozen approximation, we have
+  it as a live instance
+- Phase C / Flavor B / speech-control drive sequencing
+
+Two journal entries capture the dated record:
+- apr49-drift-and-frozen-default-hypothesis: dashboard analysis,
+  U=0.96 at PPL=1.8 puzzle, U-composite-too-strict diagnosis
+- backprop-fadeout-validated-and-bridge-pin-canonical: apr50/apr51
+  empirical results, Mechanism A' validation, lifelong manifold-
+  extension framing in §7 (the load-bearing reframe)
+
+Three launchers preserved for reproducibility:
+- launch_apr49_canonical_ascent_locked.sh (substrate baseline run)
+- launch_apr50_frozen_l0_test.sh (frozen-L0 hypothesis test)
+- launch_apr51_frozen_l0_bridge_pin.sh (frozen+A' validation)
+
+Final result: PPL parity at 2x throughput with backprop OFF, on the
+same substrate. Backprop is doing essentially no useful work on the
+converged substrate. CLR + Flash + L1 dynamics + A + A' carry the
+prediction. This is the canonical operating regime; backprop is
+reserved for genuine manifold extension on novel content.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

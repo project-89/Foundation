@@ -1,0 +1,23 @@
+tree f9213beb8ddb404e9a052661e786bce11ec9a228
+parent b55da56bf5771019f393b4117c98eb1a526a1b40
+author Michael <m.sharpe@project89.org> 1783411503 -0700
+committer Michael <m.sharpe@project89.org> 1783411503 -0700
+
+chore(gitignore): untrack + ignore accidental embedded repos, nested .claude state, and caches
+
+No .gitmodules exists, so every mode-160000 gitlink in the tree was an accidental embed
+(a `git add` of a directory that happened to contain .git), committed as a bare pointer with
+no URL — useless as a submodule and noisy in status. Untracked via `git rm --cached` (working
+copies untouched) and added ignore rules:
+
+- embedded repos: foundation/, llama.cpp/, standalone/, papers/standalone/,
+  experiments/audio_deepfake/speech_df_arena/, experiments/autoresearch/,
+  papers/publication/koide_frame_dressing/.gpd
+- .claude worktree gitlinks (agent-a83e3dd4/a925a1dc/a9e23a83) + scheduled_tasks.lock
+- broadened .claude ignores to any depth (**/.claude/worktrees/, scheduled_tasks.lock,
+  settings.local.json) and added **/.cache/
+
+Working-tree copies of all these remain in place; they are simply no longer tracked by the
+parent repo. foundation/ still needs its own remote or a proper submodule decision.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

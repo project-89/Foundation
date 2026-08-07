@@ -1,0 +1,57 @@
+tree 97445b5cbebf367a17f92503a366e158304cf0c3
+parent 6b9ed71d12c09fb2a1993621ff46d03124ca2738
+author Michael <m.sharpe@project89.org> 1776637127 -0700
+committer Michael <m.sharpe@project89.org> 1776637127 -0700
+
+Continuous-CLR v2 + clr-a9 + mean-replace + layer-joint probe
+
+Captures the 2026-04-17 → 2026-04-19 compression engineering arc in one commit
+(none of this code had been tracked previously).
+
+clr_optimize/ package — physics-native primitives:
+  - shannon_recovery.py  organic clr-a9 recovery (Shannon-weighted + A9' +
+                         Casimir projection + coherence-capital gate),
+                         RecoveryContext for continuous-CLR reuse
+  - casimir_basis.py     uncentered activation SVD (empirical low-l basis)
+  - coupling_graph.py    Fiedler graph (dense eigh, per-head slicing)
+  - plm_analysis.py      head-level I_phase_local, NPD, HC(G) a priori
+  - continuous_clr.py    interleaved prune+micro-CLR, 4 axes (head/channel/
+                         expert/qk_pair), cross-axis normalization
+                         (rank+1)/n/param_count, adaptive batching 1-8
+
+Scripts:
+  - full_pipeline_a100.py    --recovery-mode {none,lora,clr,clr-a9,
+                             shannon-weighted,continuous-clr} + full
+                             continuous-clr CLI surface
+  - smoke_continuous_clr{,_v2,_mean_replace}.py  progressive smokes
+  - stress_continuous_clr.py speed_benchmark_* launch_*  stress + bench
+  - cloud/                   provision, finalize, vm_bootstrap, A/B launcher
+  - explore_layer_joint_compression.py  local layer-ablation probe
+  - validate_recovery_modes.py external_eval_v12.py convert_v12_to_gguf.sh
+
+Docs:
+  - CLR_DYNAMICS_ON_MODELS.md        physics of prune+sculpt+recover
+  - CONTINUOUS_CLR_COMPRESSION.md    v1 design (interleaved prune+micro-CLR)
+  - CONTINUOUS_CLR_V2_DESIGN.md      multi-axis + cross-axis normalization
+  - FULL_MODEL_ANATOMY.md            measurement framework
+  - ORGANIC_CLR_RECOVERY_DESIGN.md   clr-a9 mechanism design
+  - CORE_PHYSICS.md + MASTER.md + MODEL_REGISTRY.md  updated with 04-17
+                                     through 04-19 findings
+
+Validation (pre-commit):
+  - v12 Gemma 4 IT: clr-a9 recovery → WikiText PPL 54.27 vs uncompressed
+    275.67 (5.08× better), chat quality preserved, 0 gate rollbacks across
+    420 recovery steps. First production beyond-baseline result.
+  - Qwen3-8B v2 cloud: 880 prunes in 90 min, 0 rejections, 0 rollbacks,
+    5.7% bf16 param reduction at Δ+0.083
+  - SmolLM2 stress v1: 37.4% head compression, 0 emergency rollbacks
+  - Mean-replace smoke: 5/5 assertions pass; bias absorption + restore
+    reconstruction error < 1e-4
+  - Layer-joint probe: joint d_eff=1.14/30 on SmolLM2, 6 of 30 layers
+    gate-accepted before physical ceiling (30-min run on M1 Max CPU)
+
+New: --continuous-clr-prune-op {zero,mean_replace} absorbs pruned channel's
+mean contribution into down_proj.bias (preserves first-moment downstream
+layers are equilibrated against). Channel axis only for v1.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

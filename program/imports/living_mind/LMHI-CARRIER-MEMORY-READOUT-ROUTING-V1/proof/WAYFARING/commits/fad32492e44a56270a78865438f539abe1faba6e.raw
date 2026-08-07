@@ -1,0 +1,32 @@
+tree 575accc646ad9efcb862762efadbc0169f8464d4
+parent 1995a387c0d31aacc9aabaa574a8be735202a83d
+author Michael <m.sharpe@project89.org> 1776982952 -0700
+committer Michael <m.sharpe@project89.org> 1776982952 -0700
+
+LT-181: Canonical Hebbian Reconsolidation theorem (PREDICTED, apr31 pending)
+
+Standalone theorem paper establishing the c_elig-gated K_slow ratchet as
+the canonical Hebbian mechanism on the L1 sparse Kuramoto lattice.
+
+Contributions:
+- Definition 2.1: canonical reconsolidation update with c_elig > τ_PLM gate
+- Proposition 2.2: locked structure = detected structure (symmetric closure
+  with LT-58 PLM threshold)
+- Lemma 3.1: CLR equilibration drives L1 K_fast negative on phase-locked
+  edges → K_fast-magnitude gating (apr30 heuristic) excludes the edges
+  reconsolidation should target
+- Theorem 4.1: orthogonal composition with Shannon-CLR (LT-174); bridges
+  and intra-cluster edges activate disjoint mechanisms via shared c_elig
+- Corollary 5.1-5.2: under canonical gate + Shannon push, R = K_intra/K_inter
+  acquires positive drift and crosses R_crit ≈ 2.5 in finite time, sustaining
+  NPD_spec ≥ 2
+
+Empirical predictions for apr31_canonical_celig (§6) at steps 5K, 30K, 100K,
+300K, 500K with apr30 baseline comparison. Step 5K already shows the predicted
+direction (K_slow=1.014 vs apr30's 0.941 at same step).
+
+Status: PREDICTED — verification protocol in §10. Becomes VERIFIED if apr31
+sustains NPD=2 past step 300K; FALSIFIED-WITH-DIAGNOSTIC if any §6.6 failure
+mode manifests (mechanism becomes refined, not discarded).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

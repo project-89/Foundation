@@ -1,0 +1,36 @@
+tree bad4aa556d7eaaaf600fde91277a4201421a144b
+parent 086e551abb336d5b36e118eb977cd34f6b1a5a9c
+author Michael <m.sharpe@project89.org> 1783377941 -0700
+committer Michael <m.sharpe@project89.org> 1783377941 -0700
+
+physics/ns: global helical-packet stretching diagnostic (packet blocks + first sweep)
+
+Introduces the global replacement for the single-carrier near-Beltrami
+program: decompose vorticity into helical shell packets omega =
+sum Omega_{j,sigma} and measure the vortex-stretching bilinear form
+S_{alpha,beta} block by block, exactly reconstructing total stretching.
+
+- papers/current/physics/ns_global_helical_packet_program.md: formal
+  note defining the packet block matrix and the sharpened 5-part
+  global proof target (UV safety, restricted-cumulant depletion,
+  helicity-minority control, finite-dim low-shell bound, Gronwall
+  combination).
+- experiments/.../ns_global_helical_packet_blocks.py +
+  ns_global_helical_packet_blocks_results.json: first diagnostic run
+  (N=32, Re=100, ABC/Taylor-Green/Kida-Pelz/random ICs). Finds
+  zero-helicity flows are balanced (~0.5) minority-helicity systems
+  whose dangerous stretching is carried by opposite-helicity shell
+  blocks, not a small Beltrami residual.
+- experiments/.../ns_global_helical_packet_sweep.py +
+  ns_global_helical_packet_sweep_results.json: first Re-sweep
+  (Re=100..1000) across 5 ICs. Fixed-time comparison shows no
+  Re-depletion (S/(nu P) grows ~linearly with Re while block
+  amplitudes stay roughly flat) -- flagged as a calibration result,
+  not evidence for or against global depletion; next sweep should be
+  event- or state-matched rather than fixed-time.
+- JOURNAL.md: Entries 50-51 (F305-F315) recording the program shift,
+  the diagnostic, the smoke result, the sweep, and the process
+  correction.
+- ns_bkt_fourier_crossover_results.json: updated run data.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

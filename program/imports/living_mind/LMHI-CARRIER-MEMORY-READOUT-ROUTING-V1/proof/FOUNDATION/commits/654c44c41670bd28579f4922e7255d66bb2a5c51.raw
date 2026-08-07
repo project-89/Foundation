@@ -1,0 +1,26 @@
+tree dc5696c66b0d05cca8f3dd2050429f03df5e70c1
+parent 38f2e88b6ed326110a5940a05554559203410190
+author Michael <m.sharpe@project89.org> 1782195151 -0600
+committer Michael <m.sharpe@project89.org> 1782195151 -0600
+
+foundation: R₀(2/π) interval bound Stages 2-3 (Taylor-remainder enclosures), kernel-clean
+
+VERIFIED (bash ci/check.sh green; #print axioms on I0_taylor_le, I1_taylor_le =
+[propext, Classical.choice, Quot.sound], no sorryAx): two-sided Lagrange-remainder
+enclosures of the von-Mises Bessel integrals, via a cleaner architecture than the
+integral_tsum plan — a finite degree-11 Taylor expansion bounded uniformly by
+Real.exp_bound (valid since |K cosθ| ≤ |K| ≤ 1), integrated term-by-term against
+the explicit Wallis values W0..W12 (no dominated-convergence, no infinite-sum reindex,
+no summability plumbing):
+  |I₀(K) − Σⱼ₌₀..₅ (K/2)^{2j}/(j!)²|     ≤ |K|¹²·13/(12!·12)
+  |I₁(K) − Σⱼ₌₀..₅ (K/2)^{2j+1}/(j!(j+1)!)| ≤ |K|¹²·13/(12!·12)
+Also adds explicit Wallis values W2,W4,W6,W8,W10,W12 (chained via the recursion)
+and W3,W5,W7,W9,W11 (=0). Built on integral_cos_pow, Real.exp_bound,
+intervalIntegral.{integral_finsetSum, integral_const_mul, norm_integral_le_of_norm_le_const}.
+Registry unchanged (22 nodes — enclosures not yet NodeMeta nodes).
+
+CLAIMED / NOT YET DONE: Stage 4 (numeric finish) — at K=2/π bound S₀,S₁,C by rationals
+and combine to R₀=I₁/I₀ ∈ a tight interval excluding the 0.2975 erratum, as a theorem +
+NodeMeta node wired into ci/check.sh.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

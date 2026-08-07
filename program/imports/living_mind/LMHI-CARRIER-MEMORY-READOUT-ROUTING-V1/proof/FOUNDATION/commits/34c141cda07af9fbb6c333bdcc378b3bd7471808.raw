@@ -1,0 +1,25 @@
+tree c7bab03880d5c2c13d203c913382a3e97622e303
+parent 4496ee538563a0b30adb25b5feb486ce705fd8be
+author Michael <m.sharpe@project89.org> 1784687539 -0700
+committer Michael <m.sharpe@project89.org> 1784687539 -0700
+
+root-settle: root GduPrecondition + BondQuadrature on the Kuramoto substrate
+
+Both settle-dynamics nodes were free-standing (abstract inner-product
+Clairaut; a bondH lookalike). Root them so their proof terms load-bearingly
+reach kuramotoEnergy, per the ROOTING STANDARD (BondTwistAlgebra gold bar).
+
+GduPrecondition: KEEP the abstract transitionForm_symm_of_energy; ADD rooted
+corollary transitionForm_symm_of_kuramotoEnergy — the transition form I-ηH
+with H = Hessian of kuramotoEnergy K is symmetric by Clairaut ON the real
+substrate energy (C² via new kuramotoEnergy_contDiff).
+
+BondQuadrature: prove bondH IS the single-bond summand of the substrate energy
+(kuramotoEnergy_eq_bondH_sum at zero twist; twistedBondEnergy_eq_bondH_sum for
+the twisted energy) — so twist_eq_neg_force and the quadrature identity are
+about the actual energy's bond term. N-QUAD scope boundary unchanged.
+
+lake build GREEN (8552 jobs), zero sorries; #print axioms = blessed three on
+all 4 new theorems. Docs: docs/ROOT_SETTLE_2026-07-21.md.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

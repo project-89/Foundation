@@ -1,0 +1,21 @@
+tree 96749718dd72d0e65516cb56cb3c2dfb6808d2cd
+author Michael <m.sharpe@project89.org> 1780156895 -0700
+committer Michael <m.sharpe@project89.org> 1780156895 -0700
+
+Foundation repo: verified green scaffold (anti-drift Lean machine)
+
+Standalone repo for the coherence-first derivation chain. The Lean project is the
+single source of truth; the registry/dependency-graph are generated from the compiled
+environment, never hand-edited — "if it drifts, it doesn't compile."
+
+This first commit captures a compiler-confirmed state:
+- Lean v4.31.0-rc1 + mathlib @d568c8c (pinned in lake-manifest.json)
+- lake build green (8496 jobs)
+- 3 seed proofs (Rung-2 diamond simplex: bond dot=-1, |d|^2=3, zero centroid)
+- #print axioms confirms each rests on [propext, Classical.choice, Quot.sound]
+  only, no sorryAx -> the "proven means proven" gate is empirically demonstrated
+
+Not yet: gen_views implementation, CI wiring + the sorry-must-go-red negative test,
+the LT ledger import. Tracked honestly in SCAFFOLD_STATUS.md.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

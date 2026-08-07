@@ -1,0 +1,31 @@
+tree a11765b0ea5ee760db670a6f41f45092540f6451
+parent 7a5034eaeaf048958449df47fbf9c15e9c8f0a88
+author Michael <m.sharpe@project89.org> 1777474664 -0700
+committer Michael <m.sharpe@project89.org> 1777474664 -0700
+
+Phase 1D production benchmark on Gemma 4 26B-A4B-it: -2.9% (flat)
+
+llama.cpp submodule bumps for the merged-gate_up_exps support and the
+production benchmark on Gemma 4 26B-A4B-it Q3_K_M.
+
+scripts/calibrate_activation_tau.py: added an MPS workaround for HF
+transformers' Gemma 4 MoE forward (grouped_mm_experts_forward calls
+torch.histc on int32 which MPS doesn't implement). Patches
+torch.histc to cast int -> float on MPS only; no effect on CPU/CUDA.
+
+Production benchmark result:
+  dense:           53.98 +/- 1.57 t/s
+  Phase 1D (40%):  52.42 +/-  0.19 t/s     (-2.9%, within noise)
+
+Confirms Phase 1D fires (smoke output coherent), but the +18%
+prediction is unrealizable at moe_intermediate_size=704 per expert.
+Per-token weight-read decomposition shows the theoretical saving is
+~5% of MLP, fully eaten by the per-op overhead of extra graph nodes
+(silu, top_k, get_rows, mul, scale, set_rows, reshapes) per layer x
+n_expert_used.
+
+The infrastructure is correct (validated by the coherent generation
+matching dense for the prompt prefix) but the kernel arc as currently
+designed cannot beat dense quantized matmul on tested scales.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

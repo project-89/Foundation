@@ -1,0 +1,43 @@
+tree 8dc967fbc1c595dfa6add8da7e58e7207e6323c5
+parent b313b439f406b8578bb95e26359b9b927ecc5d0c
+author Michael <m.sharpe@project89.org> 1785184473 -0700
+committer Michael <m.sharpe@project89.org> 1785184473 -0700
+
+recursion synthesis: non-adjointness is necessary and provably insufficient; DELAY is the missing ingredient; reading wall is invertibility (ASCENT reads L=3 held-out 0.697)
+
+Answers the program lead's question (two hemispheres / two mirrors / strange loop) at DEV tier.
+No Living-Mind rung, no canon value, no Lean node. One new document, nothing else touched.
+
+Headline results, all verified this session:
+
+- DERIVED + verified: for a linear two-layer loop with arbitrary timescales,
+  V = 1/2(t1||T||^2 + t2||P||^2) gives Vdot = -x^T(S - M_sym)x, because x^T M_anti x = 0
+  identically -- Cancellation.antisym_dsum_symm_zero one level up. A purely non-adjoint
+  seam therefore settles at EVERY gain and EVERY timescale ratio (numerics: 7e-28 at
+  Gamma=5). Non-adjointness buys "no scalar potential" and does NOT buy "no Lyapunov
+  function", "no point attractor", or itinerancy.
+- Delay breaks the cancellation (x(t) and x(t-tau) are different vectors). Same purely
+  non-adjoint seam: tau=0 -> 7.1e-28; tau=0.5 -> 3.1e+03 at Gamma=2. Gain>1 AND delay
+  both necessary; neither sufficient.
+- Corrects the record: the O(1/tau2) suppression in DRIVE_PRINCIPLE 3.2 is an artifact of
+  using E1 as the candidate function; tau cancels in the tau-weighted V.
+- Reading wall re-diagnosed as INVERTIBILITY, not capacity or rank: raw pairwise bit is at
+  chance from L=3 (0.514/0.511/0.500) but de-conjugated it is 1.0000 at L=3,4,5; carrier
+  norm is exactly a cyclic-class invariant (spread 8.9e-16, (L-1)! distinct norms).
+- BCH-residual reader FALSIFIED BEFORE RUNNING: ||X||+||Y|| = 3.17 vs Dynkin radius
+  ln2 = 0.693; even given the TRUE order bits the 2nd-order truncation error is
+  2.30x||a|| and 1.18x the residual it is meant to explain. Dropped from the queue.
+- Replacement ran: ASCENT (analysis-by-synthesis hill-climb, zero fit, O(L^3) forward
+  evals) reads L=3/T=400 HELD-OUT at 0.697 vs chance 0.1667 and oracle 0.735, using the
+  rig's own manifest/write/erosion/oracle code (oracle reproduces published numbers
+  exactly). DEV SCOUT -- does not overturn the frozen four-reader verdict.
+- Unification verdict: settling and reading are TWO problems (vector-field vs static-map),
+  sequentially related; the shared error was one-shot feedforward where a loop was needed.
+  "Read organ = anti-settling organ" is false as stated -- ASCENT is maximally adjoint-like
+  and settling is its success criterion -- but its discrete output breaks the two-layer
+  gradient condition structurally.
+- Next experiment: NAR-1 as a (lambda, tau_d) 2x2, whose lambda=0/tau=0 control is a
+  theorem, preceded by a one-hour circulation check on theta_lattice.py's already-shipped
+  non-reciprocal Sakaguchi phase-lag field.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

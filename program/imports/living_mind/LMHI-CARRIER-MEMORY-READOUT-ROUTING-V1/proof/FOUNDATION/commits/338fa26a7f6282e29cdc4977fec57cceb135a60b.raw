@@ -1,0 +1,14 @@
+tree 4320bc14cee42b3b1976978bfdd27b52d62fd91e
+parent 40c878b5a366672c1dd4411fc89420e3eb8a223a
+author Michael <m.sharpe@project89.org> 1785792882 -0700
+committer Michael <m.sharpe@project89.org> 1785792882 -0700
+
+handoff: v1.1 design cohort complete; awaiting a genuinely fresh contract review
+
+Records the exact lineage (base, design cohort, receipt and transition commits with
+their trees), the per-finding closure for F1-F6, the eight items v1.1 does NOT close,
+and the fixture statistics. Also reports a control-plane defect left unpatched by
+scope: foundationctl bus_lock is an unbounded blocking flock with no timeout and no
+holder diagnostics.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

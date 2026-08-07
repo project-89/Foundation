@@ -1,0 +1,16 @@
+tree 8104ed1c58d00dd520f611e6ec983e3c6d50234d
+parent 626f804e9f5219a2d2225383efc55f536c1e4d88
+author Michael <m.sharpe@project89.org> 1785532003 -0700
+committer Michael <m.sharpe@project89.org> 1785532003 -0700
+
+WRITE-GATE-2 CALIBRATION RECORD (ALONE, before any scoring substrate is built)
+
+TAU_W1 = -0.134473042683, TAU_W2 = 0.182182589062, TAU_W4 = 0.139197716294; VACUOUS SIGNALS = none.
+Training balanced accuracy 0.607 / 0.641 / 0.542 on 212 pooled cues.  Declared against the run,
+before it: every calibrated tau lands in a HIGH-ENGAGE regime (0.74 / 0.71 / 0.84, TNR 0.30 / 0.34 /
+0.17) and the catalogue survives no write at all, so kept >= 0.75 is in jeopardy before a scoring
+substrate exists; and W4's signal points the WRONG WAY on this labelling (pos 0.21289 < neg
+0.21610).  NO-RETUNING is in force.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

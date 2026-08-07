@@ -1,0 +1,36 @@
+tree 0c0e41e208b8429ae9fd78f1eb705f78969f0c03
+parent 15384ec86514e97208bdc15cdf5d2d5895f8243f
+author Michael <m.sharpe@project89.org> 1785190161 -0700
+committer Michael <m.sharpe@project89.org> 1785190161 -0700
+
+prereg: ASCENT-v1 -- honest reader scout with a HARD evaluation cap
+
+Preregisters the corrected version of the ASCENT dev scout (RECURSION_AND_UNIFICATION
+sec 3.4: L=3/T=400 held-out 0.697 in ~5.4 forward evals, no prereg, no eval cap,
+multi-start silently using L! evaluations).
+
+Centre of the rig: a HARD EVALUATION CAP stated as a formula in L and enforced in
+code with an ABORT --
+  CAP_SWEEP1(L) = min(1 + L(L-1)/2, L!-1)
+  CAP_QUAD(L)   = min(L^2,          L!-1)
+  CAP_CUBIC(L)  = min(2 L^3,        L!-1)
+so "non-enumerative" is a checkable property of the run, not a vibe.
+
+Pre-stated headline reframe: L=2 and L=3 are STRUCTURALLY incapable of supporting a
+non-enumerative claim (the scout spent 5.4 of L!=6 evals); the top conjunction requires
+CAP <= 0.5*L!, which admits only L in {4,5,6} and excludes CAP_CUBIC entirely (2L^3 < L!
+first holds at L=7).
+
+Fresh seeds 200-205 (emb 500-505), fresh token pools 24-31/32-35, all disjoint from
+every prior run. Balanced draw so the U(1) control scores chance BY CONSTRUCTION and
+p_true_eq_sorted == 1/L! exactly (the prior prereg defect). Amended SR-1 enumerates
+every retained invariant INCLUDING the three the reader itself introduces (start point,
+restart RNG, forward-model copy) -- the prior rig leaked E = 0.02*||a_0|| through
+maintenance. Scope label verbatim: EXTERNAL EXACT-MODEL READER, nothing here bears on
+endogenous readout.
+
+Pre-written expected negative: ASCENT-BOUGHT-WITH-EVALUATIONS.
+
+DEV tier. Committed ALONE and FIRST. A prereg is a plan, not evidence.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

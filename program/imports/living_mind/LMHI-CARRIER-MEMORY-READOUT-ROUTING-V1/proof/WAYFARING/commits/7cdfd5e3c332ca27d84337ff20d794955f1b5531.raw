@@ -1,0 +1,19 @@
+tree 2a61dd43c96b5226b8a58e4d9032cf45b0ddc9af
+parent 9cbaf504a5c1b319344958c5aa966ea96d65eb40
+author Michael <m.sharpe@project89.org> 1783378316 -0700
+committer Michael <m.sharpe@project89.org> 1783378316 -0700
+
+compression: wire C2 contrast-residual flip test into validate_geometric_kv_logits + gemma4-26b-16k launcher
+
+- validate_geometric_kv_logits.py: add --contrast-directions-json /
+  --contrast-residual-rank; load per-sample value-space discriminant
+  directions from contrast_oracle_gradients' contrast_directions.json
+  (schema_version 1), gate application per-head on policy opt-in, and
+  thread the resolved per-sample directions through the decode patch
+  (Gemma4GeometricDecodePatch) so compaction stays bit-identical when
+  the rank flag or directions are absent.
+- launch_contrast_oracle_gemma4_26b_16k.sh: replace the old
+  oracle-resurrection flip-budget loop (stage 2) with a single C2
+  contrast-residual flip test invocation over f1 baseline / f2
+  variance-split control / contrast_r1 policies at matched budget,
+  consuming stage 1's new contrast_directions.json output.

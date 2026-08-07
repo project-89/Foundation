@@ -1,0 +1,22 @@
+tree cb4e496321c8ee57bd6c9127123d129468d325ea
+parent b6f6c29e4cdb064a1ecca182a6aec60cff7acf56
+author Michael <m.sharpe@project89.org> 1784690708 -0700
+committer Michael <m.sharpe@project89.org> 1784690708 -0700
+
+lean: root-unified — reconcile 4 rooting branches into one green kernel state
+
+Fast-forwarded to root-coupling (b6f6c29), the linear-stack superset of
+gauge->settle->coupling (UNION of all Foundation.lean imports, no conflicts).
+RetentionPlasticity: coupling's file is a strict superset of the retention
+branch (SharedVariable section byte-identical + CouplingRoot added); nothing
+lost. Brought over retention branch's unique doc.
+
+Added consolidated docs/ROOTING_SWEEP_2026-07-21.md: full per-node scoreboard,
+axiom table (23 rooted theorems = blessed-3), referee checklists, honest summary
+(abelian substrate fully rooted; non-abelian sector gated on one named missing
+SU(2)-bond-energy primitive).
+
+lake build GREEN (8552 jobs), zero sorries. All rooted theorems
+#print axioms = [propext, Classical.choice, Quot.sound].
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

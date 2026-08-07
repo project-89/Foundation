@@ -1,0 +1,60 @@
+tree 5dae9fa6701796a9c85fed3f5c4be385b87e0969
+parent b5381b8375bb0f1ff55697e7928709b76c2a9eba
+author Michael <m.sharpe@project89.org> 1785446937 -0700
+committer Michael <m.sharpe@project89.org> 1785446937 -0700
+
+ASCENT-T2 CONTRACT v5: F1-F12 closed, and the two prose mechanisms are now CODE
+
+Supersedes ASCENT_T2_CONTRACT_V4_2026-07-30.md (e75f7cc0), returned
+CONTRACT-DEFECT by a non-author review at a37c1e9e (F1-F12).  Carries v4's
+verified core verbatim -- the review's own list: E1's arithmetic, E4, E6, E2,
+E3, E10, E12, E13, E14, E16, the Phi2/Phi3 ceiling derivation, R-DESC's
+output-identity argument, sec 1's scope discipline, the quarantine receipts,
+the charging rule, and the integrity -> budget -> validity -> signal spine.
+
+The v5 failure class: v4 died on CERTIFICATE-VS-PROSE gaps.  Two were fatal in
+opposite directions -- an order-freeness clause that made the SUCCESS token
+unreachable (F1) and a Phi1 definition that charged ZERO on the reference
+implementation (F3).  v5's rule is that every mechanism the contract relies on
+is a committed module or a measured fixture.
+
+F1  order-freeness re-derived into FOUR classes with PAIRED certificates:
+    CHANNEL (I1 direction, I4 frame) must NOT be publicly recomputable and must
+    destroy; PUBLIC-RECEIVED (I2 norm) must BE recomputable and must NOT
+    destroy -- the clause v4 had backwards; PUBLIC-INSTRUMENT (I5 axis) must be
+    recomputable and does destroy; MEDIUM-ONLY (I3) never crosses.  Plus a
+    discriminating test (public part fixed -> survives; non-public part from a
+    public draw -> dies).  The self-check's planted-signal fixture MEASURES all
+    of it and adjudicates to rank 13; the same measured record under v4's
+    clause returns SEVERANCE-FAILS.
+F2  BOTH scored cohorts exactly balanced (the reviewer's highest-leverage rec,
+    adopted in full).  chat = 1/L! derived everywhere, G4 restored VERBATIM,
+    the 12.5x MDE band deleted.  The i.i.d. law survives as diagnostic cohort D.
+F3  Phi1 by REACHABILITY AT THE CALL, enforced by the committed tracer.
+F4  a committed per-episode cohort-R reference artifact (144/144 exact vs v1).
+F5  seeds enumerated, N_TOTAL frozen at 34560; deviation -> rank 1.
+F6  reader modules pinned by git blob OID.
+F7  CP0 process-image certificate (argv, environ, module set, stdin).
+F8  memo-satisfiable repeats increment Phi2 only; distinct == Phi1 <= Phi2.
+F9  joint control bound 7.0 (a theorem) -> 3.0 (binds, < 4*delta = 6.0).
+F10 every NOT-FIRE fixture is that token's own FIRE record, trigger reverted.
+F11 the five unmodelled triggers implemented and fixtured; R-DESC exercised.
+F12 (a) 3 record keys vs 5 channels; (b) closure hash TOTAL; (c) prep_reader
+    recomputed per read and dropped from the allowlist; (d) cohort R/D
+    accuracies may not be quoted; (e) P-NORMINV's statistic frozen as a
+    formula; (f) the calibration threshold needs its own MC error bar.
+
+SELF-CAUGHT-3: v4's freshness clause was UNSATISFIABLE -- v1's BWN_A = 40
+leaves four unused token ids and each fresh cohort needs eight.  Fixed by
+BWN_A_T2 = 128 with the prefix-extension property verified by running it.
+SELF-CAUGHT-4: the percentile bootstrap OVER-covers at p = 1/720, n = 8640
+(0.9260 +- 0.0059, 4.4 SE); v4's symmetric +-0.02 rank-7 rule would have fired
+on a correct analysis.
+
+Valid only alongside t2_contract_v5_selfcheck.py @ e2d2341c (148 PASS, 0 FAIL,
+exit 0, 13.5s, byte-reproducible), t2_phi1_tracer.py @ fa4e3177 and
+t2_cohortR_reference.json @ ed29272c.
+
+Status: T2 BLOCKED -- CONTRACT v5 AWAITING FRESH REVIEW.  DEVELOPMENT tier.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

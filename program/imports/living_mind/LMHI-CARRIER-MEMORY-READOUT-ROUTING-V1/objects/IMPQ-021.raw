@@ -1,0 +1,327 @@
+# SEQUENCE READER — RESULTS (2026-07-27)
+
+**Tier: DEVELOPMENT.** No Living-Mind rung, no capability claim, no canon claim, no Lean claim.
+Prereg `docs/analysis/SEQUENCE_READER_PREREG_2026-07-27.md`, committed **ALONE and FIRST** @ `c5b13da9`
+(1 file), strict ancestor of this results commit. Verdict conjunction reproduced VERBATIM in
+`scripts/analysis/sequence_reader.py::verdict`. Manifest hash `bff963eaf76ab0db…`. Runtime 223 s.
+
+---
+
+## VERDICT
+
+```
+HELDOUT_NONENUMERATIVE_SEQUENCE_READOUT = False
+```
+
+**This is the pre-stated honest negative, and it is the outcome. Reported plainly, not softened:**
+
+> No non-enumerative reader beats chance at L ≥ 3 on held-out geometries, while exhaustive search still
+> recovers the order — the information is present but **not polynomially readable BY ANY READER WE
+> TRIED**, which is a statement about our reader slate, not a lower bound.
+
+At the headline cell **L=3, T=400, held-out geometries**: the O(L!) oracle reads the order at **0.735**
+against chance 0.1667 (CI90 on the margin **[+0.514, +0.621]**) — the information is unambiguously there.
+Every one of the four preregistered non-enumerative readers sits **at chance**, and every one of them
+sits **below the NO-WRITE control (0.192)**:
+
+| reader | L=3, T=400 | CI90 vs chance | beats chance? |
+|---|---|---|---|
+| `BRUTE` (**ORACLE — O(L!) — information-presence ONLY, never a capability**) | **0.735** | [+0.514, +0.621] | — |
+| `RIDGE_RANK` (fitted, transferable) | 0.188 | [−0.007, +0.050] | no |
+| `PAIRCOM` (known-failing baseline) | 0.175 | [−0.053, +0.069] | no |
+| `PEEL_BIDIR` (greedy peel, zero-fit) | 0.172 | [−0.008, +0.021] | no |
+| `AXIS_SORT` (order statistic, zero-fit) | 0.146 | [−0.040, +0.003] | no |
+| `CENTROID_PERM` (fitted **AND enumerative** — diagnostic) | 0.185 | [−0.008, +0.043] | no |
+| `DEGEN_SORTED` / `DEGEN_FIXEDPERM` (degenerate controls) | 0.1667 / 0.1667 | [0, 0] | no |
+| `NOWRITE` control | 0.192 | — | (see §5) |
+| chance = 1/3! | 0.1667 | | |
+
+**Eight gates all pass**: `G0` truth-leak 0 · `G1a` signatures clean · `G1b` 240 probes × 6 insertion
+shufflings, 0 failures · `G2` medium evolved · `G3` balanced draw exact · `G4` degenerate readers at
+chance to < 1e−12 · `G5` held-out disjoint, fit families touched = `['TRAIN']` · `G6` calibration
+equivalent to `final_repair.calibrate_sign`.
+
+Named tokens (only preregistered ones emitted):
+`CONTROL-LEAK` · `SR1-AXIS-DOES-NOT-COLLAPSE` · `SR1-NORM-DOES-NOT-COLLAPSE` ·
+**`LEAK-WAS-LOAD-BEARING`** · **`E-SEVERS`** · `INFO-CEILING-AT-L6` · `PRACTICAL-CEILING-AT-L3` ·
+`MODEL-CONFIRMED` · `NONENUM-READER-PAIRCOM-BEATS-CHANCE-AT-L5` ·
+`NONENUM-READER-PAIRCOM-BEATS-CHANCE-AT-L6` · `NONENUM-READER-RIDGE_RANK-BEATS-CHANCE-AT-L6` ·
+`FITTED-READER-TRANSFERS` · `ENUMERATIVE-FITTED-CEILING-0.185` ·
+`HELDOUT-NONENUMERATIVE-SEQUENCE-READOUT-NOT-DEMONSTRATED`.
+
+**`READ-REQUIRES-SEARCH` is RETRACTED** and was not emitted. Six readers failing is still six readers,
+not a lower bound over polynomial readers.
+
+---
+
+## 1. READER × L × DELAY, HELD-OUT GEOMETRIES (unseen seeds AND unseen tokens)
+
+`*` = CI90 lower bound on (accuracy − chance) > 0. Chance = 1/L!.
+
+| reader | L | chance | T=0 | T=100 | T=400 | T=1600 |
+|---|---|---|---|---|---|---|
+| **BRUTE (ORACLE)** | 2 | 0.5000 | 0.996* | 0.972* | 0.936* | 0.889* |
+| | 3 | 0.1667 | 0.956* | 0.806* | 0.735* | 0.597* |
+| | 4 | 0.0417 | 0.906* | 0.560* | 0.449* | 0.346* |
+| | 5 | 0.0083 | 0.818* | 0.276* | 0.183* | 0.124* |
+| | 6 | 0.0014 | 0.695* | 0.130* | 0.070* | 0.029* |
+| PAIRCOM | 2 | 0.5000 | 0.996* | 0.972* | 0.936* | 0.889* |
+| | 3 | 0.1667 | 0.164 | 0.175 | 0.175 | 0.160 |
+| | 4 | 0.0417 | 0.032 | 0.031 | 0.032 | 0.029 |
+| | 5 | 0.0083 | 0.011 | 0.010 | 0.012* | 0.010 |
+| | 6 | 0.0014 | 0.002 | 0.003* | 0.003* | 0.002 |
+| PEEL_BIDIR | 2 | 0.5000 | 0.511 | 0.519 | 0.468 | 0.493 |
+| | 3 | 0.1667 | 0.176 | 0.172 | 0.172 | 0.165 |
+| | 4 | 0.0417 | 0.036 | 0.042 | 0.049 | 0.037 |
+| | 5 | 0.0083 | 0.006 | 0.006 | 0.008 | 0.003 |
+| | 6 | 0.0014 | 0.001 | 0.001 | 0.000 | 0.003* |
+| AXIS_SORT | 2 | 0.5000 | 0.532 | 0.532* | 0.539 | 0.501 |
+| | 3 | 0.1667 | 0.144 | 0.142 | 0.146 | 0.160 |
+| | 4 | 0.0417 | 0.053 | 0.042 | 0.049 | 0.043 |
+| | 5 | 0.0083 | 0.011 | 0.010 | 0.010 | 0.010 |
+| | 6 | 0.0014 | 0.001 | 0.001 | 0.001 | 0.001 |
+| RIDGE_RANK (fitted) | 2 | 0.5000 | 0.978* | 0.967* | 0.933* | 0.886* |
+| | 3 | 0.1667 | 0.176 | 0.176 | 0.188 | 0.189 |
+| | 4 | 0.0417 | 0.035 | 0.037 | 0.037 | 0.031 |
+| | 5 | 0.0083 | 0.010 | 0.010 | 0.006 | 0.007 |
+| | 6 | 0.0014 | 0.002 | 0.002 | 0.003* | 0.001 |
+| CENTROID_PERM (fitted, **enumerative**) | 2 | 0.5000 | 0.985* | 0.968* | 0.933* | 0.886* |
+| | 3 | 0.1667 | 0.175 | 0.172 | 0.185 | 0.164 |
+| | 4 | 0.0417 | 0.040 | 0.031 | 0.033 | 0.036 |
+| | 5 | 0.0083 | 0.011 | 0.007 | 0.006 | 0.011 |
+| | 6 | 0.0014 | 0.001 | 0.001 | 0.001 | 0.001 |
+| DEGEN_SORTED / DEGEN_FIXEDPERM | all | 1/L! | exactly 1/L! | exactly 1/L! | exactly 1/L! | exactly 1/L! |
+
+### What this table says
+
+- **L = 2 is solved and L ≥ 3 is not.** At L=2 the order is ONE BIT and it lives on a single commutator
+  axis: `PAIRCOM` matches the oracle to the third decimal (0.936 vs 0.936 at T=400), and both fitted
+  readers do too. At L=3 every non-enumerative reader collapses to chance while the oracle still reads
+  0.735. **The wall is between one bit and two.**
+- **Fitting does not rescue it.** `RIDGE_RANK` is fit on 1500 labelled TRAIN examples per (L,T) and its
+  features are geometry-relative by design so that transfer is *possible*. It transfers perfectly at L=2
+  (0.933 held-out) and not at all at L≥3. The TRAIN-family diagnostic at L=3,T=400 is 0.161 — it does not
+  even fit its own training family. **This is not a transfer failure; it is a hypothesis-class failure.**
+- **Enumerating the classes does not rescue it either.** `CENTROID_PERM` — the closest analogue of the
+  archived `centroid_labeled` 0.753 reader, given the same 250 labelled examples per seed — reaches only
+  0.185 at L=3,T=400 held-out. (At L=6 only 621 of 720 pattern classes had any fitting example at all;
+  the enumerative fitted reader is starved by construction, which is one more reason it is not a reader.)
+- **`AXIS_SORT`, the adapted order-statistic sweep, is the weakest of all** and sits *below* chance at
+  L=3. The adaptation is stated in advance in the prereg and in the code: **the archived sweep reader
+  assumed SEPARATE PER-ITEM STORES to argsort over; there are none here, there is one compressed SU(2)
+  holonomy**, so the sweep had to run over the L public token axes instead. That is a strictly weaker
+  object and it behaves like one.
+
+### The three marginal `BEATS-CHANCE` flags — adjudicated post-hoc, and they do not survive as capability
+
+`PAIRCOM` at L=5 (0.0125 vs 0.0083) and L=6 (0.0028 vs 0.0014), and `RIDGE_RANK` at L=6 (0.0028 vs
+0.0014), were flagged by the preregistered CI. `scripts/analysis/sequence_reader_posthoc.py` re-scores
+every reader against a **pairing-destroying null** (truth cyclically shifted within each cell by
+k = 1…24; every marginal preserved exactly, only the episode-level pairing destroyed). Held-out, T=400:
+
+| reader | L=3 | L=4 | L=5 | L=6 |
+|---|---|---|---|---|
+| PAIRCOM | 0.1750 / null 0.1667 | 0.0319 / null 0.0430 | **0.0125 / null 0.0086 \*** | **0.0028 / null 0.0012 \*** |
+| RIDGE_RANK | 0.1875 / null 0.1637 | 0.0375 / null 0.0404 | 0.0056 / null 0.0092 | **0.0028 / null 0.0013 \*** |
+| PEEL_BIDIR | 0.1722 / null 0.1690 | 0.0486 / null 0.0399 | 0.0083 / null 0.0086 | 0.0002 / null 0.0015 |
+| AXIS_SORT | 0.1458 / null 0.1688 | 0.0486 / null 0.0416 | 0.0097 / null 0.0078 | 0.0009 / null 0.0014 |
+
+The three flags **do** survive the pairing null, so there is a real residual signal — and it is
+**0.4 and 0.16 percentage points absolute**, it is **NON-MONOTONE in L** (absent at L=3 and L=4, where
+the same readers sit at or *below* their own null), and it arrives exactly where chance is smallest.
+**That is not a readout capability.** It is at most a whisper of pairwise structure that becomes
+detectable only because 1/120 and 1/720 are tiny. Stated as measured; claimed as nothing.
+
+---
+
+## 2. THE ORACLE ROW — INFORMATION PRESENCE ONLY
+
+**`BRUTE` is O(L!) exhaustive search. It answers "is the information present?" and nothing else. It is
+not a capability and is not used to support any readability claim.** (Prereg correction 4; the
+predecessor reported it as a reader.)
+
+| | T=0 | T=100 | T=400 | T=1600 |
+|---|---|---|---|---|
+| `L_info(T)` — largest L with information present up to it | 6 | 6 | 6 | **6** |
+| `L_50(T)` — largest L with oracle ≥ 0.50 up to it | 6 | 4 | 3 | **3** |
+
+**The information survives to L = 6 through 1600 eroding steps** — the grid still contains no
+information ceiling even after quadrupling the delay past the predecessor's. The *practical* oracle
+ceiling is L = 3 at long delay. Carrier drift is strongly sublinear — at L=3 the relative drift
+‖a_T − a₀‖/‖a₀‖ is **0.246 → 0.343 → 0.499** at T = 100 / 400 / 1600 while the carrier norm is held at
+1.581 → 1.582 → 1.585 — which is why quadrupling the delay costs the oracle only 0.735 → 0.597.
+
+**Preregistered capacity model: 20 / 20 cells within tolerance 0.15 → `MODEL-CONFIRMED`.** The model was
+computed before the run on the TRAIN family with an independent RNG stream. It is slightly optimistic at
+short delay/small L (L=4,T=0: predicted 0.982, observed 0.906) and slightly pessimistic at long
+delay/large L (L=6,T=1600: predicted 0.002, observed 0.029).
+
+---
+
+## 3. PER-INVARIANT SR-1 — THE TRANSFERABLE DELIVERABLE
+
+Every quantity that survives the delay, enumerated (prereg §4.1) and corrupted individually and jointly.
+`c` = collapsed (significantly below MAIN **and** not significantly above chance); `-` = did not collapse.
+Oracle reader, MAIN trajectory, held-out family.
+
+| invariant | L2 | L3 | L4 | L5 | L6 | verdict |
+|---|---|---|---|---|---|---|
+| **I1 AXIS** `a/‖a‖` | c c c c | c c c **-** | **-** c c **-** | **-** c c c | **-** c c c | **THE CHANNEL** — collapses at 15/20 cells |
+| **I2 NORM** = SU(2) conjugacy class | - - - - | - - - - | - - - - | - - - - | - - - - | **NOT a severable channel** — 0/20 |
+| **I3 SETPOINT `E`** (delay-start severance) | see §4 | | | | | **LOAD-BEARING in `LEGACY_E`** |
+| **I4 TOKEN SET** | c c c c | c c c c | c c c c | c c c c | c c c c | collapses 20/20 |
+| **I5 READ-SIDE GEOMETRY** | c c c c | c c c c | c c c c | c c c c | c c c c | collapses 20/20 |
+| **JOINT (I1∧I2∧I4)** | c c c c | c c c c | c c c c | c c c c | c c c c | **`SEVERANCE = True`, 20/20** |
+
+(cells in T order 0 / 100 / 400 / 1600.)
+
+**Read this carefully, because it is the part that transfers:**
+
+1. **`SEVERANCE = True`.** Destroying axis, norm and token set together drives every information-present
+   cell to chance. The predecessor's SR-1 is upheld in its conclusion — but only now is it *proven*, by
+   corrupting every retained invariant rather than just the axis.
+2. **The axis is the channel; the norm is not.** Randomising the norm alone (`SR1_NORM`) barely moves the
+   oracle at all (L=3,T=400: 0.710 vs MAIN 0.735). Randomising the axis alone collapses it.
+3. **But the norm is not empty either.** `SR1_AXIS` fails to collapse at 5 of 20 cells — at **T=0 for
+   L ≥ 4** (0.071 / 0.022 / 0.009 vs chance 0.042 / 0.008 / 0.0014) and at L=3,4 at T=1600. At T=0 the
+   carrier norm is exactly ‖a₀‖ = ‖logmap(su2_U(order))‖, which **is** a function of the order. So
+   **destroying the axis alone is not a severance at zero delay** — a fact the predecessor's SR-1, which
+   randomised the axis at matched norm, could not have seen. **Any future rig that severs by
+   "randomise the direction, keep the magnitude" is not severing.**
+4. Token set and read-side geometry are complete channels in the trivial sense: corrupt either and
+   nothing is readable. They are handed to the reader by design, so this is a sanity result, not news.
+
+---
+
+## 4. THE MAINTENANCE-SETPOINT LEAK — QUANTIFIED, AND IT WAS LARGE
+
+The predecessor retained `E = 0.02·‖a₀‖`, an **order-dependent** scalar, and reused it at every
+maintenance step, so the persisted state was `(a, E)`. The prereg's leak decision (§2.2) was **BOTH**:
+`MAIN` uses an order-free setpoint `E = 0.02·‖logmap(su2_U(sorted(tokens)))‖` (a pure function of the
+token set the reader already receives); `LEGACY_E` keeps the leaky setpoint, **declares `E` part of the
+carrier**, and `LEGACY_E_SR1E` severs it at delay start (`E` is never consumed by a reader, so a
+read-time corruption of `E` would have been a null dressed up as a severance — that distinction was
+preregistered).
+
+Oracle accuracy, held-out family:
+
+| L | T | MAIN (order-free) | LEGACY_E (leaky) | LEGACY_E_SR1E (E severed) | CI90 legacy − main |
+|---|---|---|---|---|---|
+| 3 | 400 | 0.735 | 0.850 | 0.713 | — |
+| 4 | 400 | 0.449 | 0.700 | 0.428 | [+0.190, +0.301] |
+| 5 | 100 | 0.276 | 0.656 | 0.272 | **max: +0.379** |
+| 5 | 400 | 0.183 | 0.469 | 0.193 | [+0.214, +0.356] |
+| 6 | 100 | 0.130 | 0.459 | 0.127 | [+0.261, +0.390] |
+| 6 | 400 | 0.070 | 0.273 | 0.069 | — |
+
+**`LEAK-WAS-LOAD-BEARING` and `E-SEVERS`.** The leaked scalar was worth up to **+0.379 absolute oracle
+accuracy** (L=5, T=100: 0.656 → 0.276), and severing `E` alone returns the leaky arm to the order-free
+arm's level at every cell. At T=0 the three arms are identical to three decimals, as they must be —
+`E` acts only through the maintenance history.
+
+**Consequence for the predecessor's record.** `sequence_retention_splice_results.json` reports
+`L3_T400.MAIN_brute = 0.875` under the leaky setpoint. The corrected, order-free measurement of the same
+quantity here (different pools/seeds, so not a like-for-like replacement) is **0.735**. The order really
+does survive the delay — the retention signal is real and it is not the leak — but **the leak was a
+substantial fraction of the reported margin at every L ≥ 4, and "only the physical carrier persisted"
+was false as written.**
+
+---
+
+## 5. BALANCED CONTROLS — AND ONE HONEST CONTROL FAILURE
+
+The balanced permutation-pattern draw does exactly what it was designed to do. In every one of the 20
+cells, on both families:
+
+- `P(true == sorted)` = **0.500000 / 0.166667 / 0.041667 / 0.008333 / 0.001389** — *identical to chance
+  by construction*, at every L. The predecessor's L=2 gap (0.5521 vs 0.5) cannot recur.
+- `DEGEN_SORTED` and `DEGEN_FIXEDPERM` score **exactly** 1/L! (to < 1e−12) in all 20 cells × 2 families.
+- The `U1` control scores **exactly** 1/L! in all 20 cells (all L! candidates bit-identical; asserted
+  `max|v − v₀| == 0.0`). The predecessor's `CONTROL-LEAK` at L=2 was the token draw; it is gone.
+
+**`CONTROL-LEAK` fired anyway, from a different source, and I am not going to bury it.** The `NOWRITE`
+control — a random direction scaled to the canonical sorted-token holonomy norm — sits above chance in
+**3 of 20 cells, all at L = 3, T > 0**: 0.1889 / 0.1917 / 0.2000 vs 0.1667, margins +0.022 to +0.033.
+
+What I established post-hoc:
+
+- It **survives the pairing-destroying null** at L=3,T=400 (0.1917 vs null 0.1635, CI90 [+0.014, +0.042]),
+  so it is not a marginal artifact of the scoring.
+- It is **absent in the TRAIN family under an identical protocol** (0.1611 vs null 0.1681, CI90
+  [−0.019, +0.003]), **absent at L=2, 4, 5, 6**, and absent at L=3, T=0.
+- The `NOWRITE` decoder does over-produce the identity pattern (0.199 vs 0.167 expected), which is
+  mechanistically unsurprising — a random carrier is norm-matched *by construction* to the identity-
+  pattern candidate — but norm-matching alone cannot bias the *accuracy*, because the true pattern is
+  balanced and independent of it.
+- The same residue appears at `SR1_AXIS`, L=3, T=1600 (0.197), i.e. in the other arm whose carrier is a
+  norm-matched random direction. The two anomalies are the same object.
+
+**Honest status: a family-specific, L=3-specific, +0.03-bounded coupling in the HELD manifest
+realization that I could not reduce to a mechanism.** It is reported as `CONTROL-LEAK`, the three L=3
+T>0 cells are flagged control-compromised, and **it changes nothing about the headline**, because at
+L=3, T=400 the best non-enumerative reader (0.188) is *below* the leaky NOWRITE control (0.192) — the
+readers do not clear even the contaminated floor.
+
+---
+
+## 6. WHAT THIS DOES AND DOES NOT ESTABLISH
+
+**Established:**
+1. The order of L ≤ 6 tokens survives 1600 steps of an evolving eroding medium in ONE compressed SU(2)
+   holonomy, with truth sealed at write and every retained invariant severable jointly — **and now with
+   an order-free maintenance setpoint, so the carrier really is the only episode-specific thing that
+   crosses the delay.**
+2. **The predecessor's setpoint leak was real and worth up to +0.379 absolute.**
+3. **The axis is the channel; the norm is a second, weak, non-severable one that carries real order
+   information at zero delay.** "Randomise the direction at matched norm" is not a severance.
+4. **Retrieval is the wall.** Six readers — pairwise/local, greedy-sequential, order-statistic sweep,
+   fitted-linear, fitted-enumerative, and the exhaustive oracle — separate cleanly into "the oracle" and
+   "chance", with the boundary between L=2 and L=3.
+
+**NOT established, and must not be claimed:**
+- **No lower bound of any kind.** Six readers failed. The archived order-statistic sweep was designed for
+  separate per-item stores and had to be adapted downward to a single compressed holonomy; a reader
+  designed *natively* for a composed holonomy — an approximate non-commutative deconvolution, a
+  Baker–Campbell–Hausdorff series inversion, a learned sequential decoder — has not been tried.
+- **No claim that the fitted readers were given their best shot at L ≥ 3.** `RIDGE_RANK` fails on its own
+  TRAIN family at L=3 (0.161), so its feature basis, not its transfer, is what is broken. A richer
+  geometry-relative basis is the obvious next move and it is untested.
+- **No endogenous key, no endogenous destination, no actuator.** This rig tests one link: **read**.
+- **No Living-Mind rung and no capability claim.**
+
+**The one-line frontier statement:** *we can store a length-6 order for 1600 steps and we can only read
+it back by trying all L! possibilities; the smallest non-enumerative reader that works stops working
+between one bit and two.*
+
+---
+
+## 7. PROVENANCE — `SUPPLIED` IS EMPTY
+
+Per-link table as preregistered (§11 of the prereg), realised without change. Truth is read exactly once,
+by the write, before `GuardedTruth.seal()`; post-seal reads across all families, arms, cells and seeds =
+**0**. Readers receive only `(eroded carrier, frozenset of tokens, public geometry / CAL-pool sign bits /
+TRAIN-fit parameters)`. Fitted parameters touched family set = `['TRAIN']` (gate G5). Scoring happens in
+the harness, outside every organ, on PATTERNS so that a token-set corruption still yields a comparable
+answer instead of a trivial zero.
+
+One implementation detail worth recording against the prereg's link 7: erosion noise is drawn per episode
+from that episode's own `erode_seed`, pre-materialised for the full 1600 steps, so the noise is
+**byte-identical across every arm** and the delay checkpoints are **strict nested prefixes** of one
+trajectory. `SUPPLIED` = **(empty)**.
+
+---
+
+## 8. FILES
+
+| file | what |
+|---|---|
+| `docs/analysis/SEQUENCE_READER_PREREG_2026-07-27.md` | prereg, committed ALONE and FIRST @ `c5b13da9` |
+| `scripts/analysis/sequence_reader.py` | the rig; verdict conjunction VERBATIM from prereg §9 |
+| `scripts/analysis/sequence_reader_results.json` | full results, **raw per-seed** for every arm × reader × cell × family |
+| `scripts/analysis/sequence_reader_traces.json` | per-episode carrier traces |
+| `scripts/analysis/sequence_reader.log` | run log |
+| `scripts/analysis/sequence_reader_posthoc.py` / `_posthoc.json` / `_posthoc.log` | **POST-HOC** pairing-null adjudication (§1, §5); changes no preregistered verdict |
+
+Existing rigs (`sequence_retention_splice.py`, `composition_repair.py`, `final_repair.py`) were **not
+modified**; their primitives are imported verbatim. The single declared adaptation,
+`calibrate_sign_pool`, is asserted equivalent to `final_repair.calibrate_sign` at runtime (gate G6).

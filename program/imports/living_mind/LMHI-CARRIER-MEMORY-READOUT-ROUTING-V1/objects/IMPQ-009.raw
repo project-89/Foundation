@@ -1,0 +1,137 @@
+# LOHE DYNAMICAL-K FALSIFIER — pre-registration — 2026-07-17
+
+Written BEFORE any test statistic is computed. Thresholds fixed here. This is a
+falsifier: it can confirm OR refute the synthesis below, and a refutation is a
+first-class reported result.
+
+## The synthesis being tested
+
+Yesterday's Lohe receivability test (`LOHE_RECEIVABILITY_2026-07-17.md`) found:
+
+- **T1 PASS** — the lattice RECEIVES stream dynamics (real-vs-time-shuffle LOO
+  AUC 0.99998): coupling reads the ORDER of the stream, not just static content.
+- **T3 REDUNDANT** — correctness info from the coupled readout stays redundant
+  with per-token perplexity (combined − confounds gain +0.017 / +0.049, both at
+  or under the 0.05 complementarity bar) at both adequately-powered primaries.
+
+BUT that run used **QUENCHED (static) K** — an explicitly labeled approximation.
+
+**The synthesis (this test's hypothesis):** static K disables the substrate's
+central mechanism — *content-addressed dynamical coupling*, the attention analog.
+The correctness / routing channel is hypothesized to live in the K-DYNAMICS
+itself, not in the phase response at fixed K. Therefore, letting K adapt during
+the drive should OPEN the correctness channel that stayed shut under quenched K.
+
+**PREDICTION (pre-registered):** under dynamical K, T3 flips toward
+**COMPLEMENTARY** — combined − confounds gain **> 0.05** at ≥1 adequately-powered
+primary, in ≥1 of the two K-dynamics variants.
+
+**FALSIFIER CLAUSE:** if T3 stays REDUNDANT (gain ≤ 0.05) at both primaries under
+BOTH dynamical-K variants, the synthesis is **WRONG** and we say so plainly: the
+redundancy is not a fixed-substrate artifact; the correctness ceiling relative to
+perplexity survives making the coupling dynamical. That is the falsifier doing
+its job.
+
+## Design — one lever changed from the quenched run
+
+Everything else is held identical to `lohe_receivability.py` (same 359 usable
+generations from `sot_v3_generations.json`, same bge-base-en-v1.5 embedding cache
+`lohe_embeddings_cache.npz` — NOT re-embedded, same 5-word spans, same N=128
+oscillators on S^767, same ring-k6 topology, same driven_frac 0.5, mu=2.0,
+dt=0.05, dwell=15, 200-span subsample, SEED=42, same LOO-logistic + confound
+protocol, same T1/T2/T3 structure and thresholds). The ONE lever: **K becomes
+DYNAMICAL during the drive.**
+
+Generalized internal coupling with a per-edge coupling K_ij on the ring edges:
+
+    SW_i   = Σ_{j~i} K_ij · x_j                 (weighted neighbor field)
+    dx_i   = P_tan_i(SW_i)  +  [driven] μ·P_tan_i(h(t))
+    P_tan_i(v) = v − (x_i·v) x_i ;  renormalize each Euler step.
+
+With K_ij ≡ κ (constant) this reduces EXACTLY to the quenched dynamics
+(SW = κ·Σx_j). Three arms, all pre-registered:
+
+### Arm Q — QUENCHED (control)
+K_ij ≡ κ = 1.0, frozen. Re-run under identical protocol/seed as yesterday
+(numbers must reproduce the published quenched result within run-to-run
+determinism; deviations disclosed).
+
+### Arm A — SLOW PLASTICITY (substrate-native CLR / Hebbian)
+The engine's canon CLR law (`lattice_engine/src/clr.rs`), transcribed to the
+Lohe substrate (phase coherence cos(θ_j−θ_i) → sphere dot x_i·x_j):
+
+    C_elig_ij(t+1) = (1−α)·C_elig_ij(t) + α·(x_i·x_j)      # EMA eligibility
+    ΔR(t)          = R(t) − R_baseline                       # coherence advantage
+    R_baseline     ← (1−α_b)·R_baseline + α_b·R(t)
+    dK_ij          = η·C_elig_ij·ΔR − 2ηλ·K_ij               # canon CLR rule
+    K_ij           ← clip( K_ij + clamp(dK_ij, ±max_dk), 0, K_MAX )
+
+Pre-registered constants (canon-derived, NOT tuned to target): η=0.02,
+λ=0.05, α=1/τ_e with τ_e=20, α_b=1/τ_baseline with τ_baseline=50, max_dk=0.05,
+K_MAX=4.0, K init = κ = 1.0 (so it starts at the quenched substrate and adapts).
+K is bounded to keep the sim stable (the canon L2 decay term + clip). This is
+"K is DYNAMICAL" canon done honestly: content-driven slow plasticity gated by
+whether coupling that edge IMPROVED global order.
+
+### Arm C — FAST CONTENT-ADDRESSED K (attention analog)
+K recomputed every step from current node states — the explicit attention analog:
+
+    K_ij(t) = k·κ · softmax_{j~i}( β · (x_i·x_j) )
+
+i.e. each node's k neighbor weights are a softmax over current pairwise
+similarity (β=4.0), scaled by k·κ so the row's total coupling budget matches the
+quenched arm (k edges × κ). This is content-addressed routing: which neighbors a
+node couples to is set by instantaneous state overlap, recomputed each step,
+bounded by the softmax (rows sum to k·κ). No learning across the stream — pure
+fast, state-dependent gating.
+
+## New native observables (the routing law itself)
+
+Because K now evolves, the K-MATRIX and its trajectory are additional
+substrate-native observables — exactly the "routing law" the synthesis says
+carries the signal. Appended to the lattice feature set for arms A and C (arm Q
+uses the original 10 features only, since its K is degenerate-constant):
+
+- **k_mean, k_std, k_range** — spectral/dispersion stats of the final edge
+  couplings (how much structure the K-matrix acquired).
+- **k_row_entropy** — mean Shannon entropy of the final normalized K-rows
+  (routing sharpness; low = peaked/selective routing, the attention analog).
+- **k_drift_energy** — mean over the run of mean-edge |dK| (how much K moved;
+  the "K-drift energy").
+- **k_align_stream** — Pearson corr across edges between the final K_ij and the
+  time-mean pairwise coherence C̄_ij = ⟨x_i·x_j⟩_t (did K align with the stream's
+  co-activation structure).
+
+## Pre-registered tests + thresholds (unchanged bars)
+
+**T1 STRUCTURE (receivability gate).** Real vs per-generation time-shuffle. Pool
+real+shuffled lattice feature vectors (incl. K-features for A/C), label real=1,
+LOO-logistic AUC + Wilcoxon signed-rank on align_mean.
+  - PASS: AUC ≥ 0.60 AND Wilcoxon p < 0.01. Expected to STAY PASS in all arms.
+
+**T2 CAPABILITY.** Spearman rho (align_mean per condition vs accuracy), raw and
+after partialling [mean_nll, n_gen]. n=5 conditions — underpowered, reported as
+color not decision. PASS |rho_raw|≥0.9 & |rho_resid|≥0.7.
+
+**T3 CORRECTNESS (the crux).** Correct-vs-wrong LOO-logistic AUC at the two v3
+primaries (Qwen2.5-0.5B 44/28, SmolLM2-1.7B 38/34): AUC(lattice),
+AUC(confounds=[mean_nll,n_gen]), AUC(combined = lattice⊕confounds).
+  - COMPLEMENTARY: combined − confounds **> 0.05** at a primary.
+  - REDUNDANT: gain ≤ 0.05.
+
+## Interpretation map (fixed in advance) — three-way
+
+- **Any dynamical arm (A or C) flips T3 to COMPLEMENTARY at ≥1 primary while
+  quenched stays REDUNDANT → SYNTHESIS CONFIRMED:** the correctness/routing
+  channel lives in K-dynamics; making the coupling dynamical opens what the
+  static substrate hid; the K-observables are the carrier.
+- **Dynamical arms move the gain toward but not past 0.05, or flip only one
+  primary / one weak arm → SYNTHESIS PARTIAL:** dynamical K helps but does not
+  decisively clear the perplexity ceiling.
+- **Both dynamical arms stay REDUNDANT at both primaries → SYNTHESIS FALSIFIED:**
+  the redundancy is NOT a fixed-substrate artifact; the correctness-vs-perplexity
+  ceiling survives dynamical coupling. Reported plainly as a first-class result.
+- T1 is the gate (expected pass in all arms); T2 colors, does not decide.
+
+A falsification (both dynamical arms REDUNDANT) is a real, reported, first-class
+result — the falsifier working as designed.

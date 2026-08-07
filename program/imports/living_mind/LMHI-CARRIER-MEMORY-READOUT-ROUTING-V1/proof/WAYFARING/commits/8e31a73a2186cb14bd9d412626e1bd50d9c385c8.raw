@@ -1,0 +1,20 @@
+tree b12118dba3e0f9cb0180d5ae99203f1dbc8bf49f
+parent de90d5ea748106a2249f2e9281f665df79908c36
+author Michael <m.sharpe@project89.org> 1785524688 -0700
+committer Michael <m.sharpe@project89.org> 1785524688 -0700
+
+ACTIVATION-R2 raw artifacts: results JSON, run log, abort exercise, pilot log
+
+RULE 2 -- artifacts or it is a reading. Committed:
+  activation_r2_results.json (422 KB) -- per-substrate per-seed outcomes for
+    all 12 arms, the full per-arm 8x16 decision matrices, every scoring
+    lookup table (KEPT/ARR/NOV/CROSSP/CROSSA), permutation-null summaries
+    with per-cell p, the machine-checked structural fence report, the
+    anchor-repro deltas, and the verdict block.
+  activation_r2.log -- the complete run transcript.
+  activation_r2_abort_exercise.log -- the byte-identity abort EXERCISED on a
+    tampered prereg copy (22449 -> 22448 bytes) plus the untampered control.
+  activation_r2_pilot.log -- the pre-prereg rig-viability pilot outputs.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

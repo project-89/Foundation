@@ -1,0 +1,25 @@
+tree e61180f8b96a2842af1e5667efbc94865698ff89
+parent 1d9e920cd57ae294ac7114a78a1fde17e52c30df
+author Michael <m.sharpe@project89.org> 1781984789 -0600
+committer Michael <m.sharpe@project89.org> 1781984789 -0600
+
+Rung-0 substrate migration: primitives, LT-01 capital algebra, von Mises Bessel ratio (no axiom)
+
+First real Lean migration lap into foundation/, grounded by a citation-verified corpus sweep
+(docs/MIGRATION_PLAN.md). All proven nodes kernel-certified: #print axioms ⊆ AXIOM_ALLOWLIST,
+no sorryAx (verified live on Lean v4.31.0-rc1 + mathlib d568c8c).
+
+Proven:
+- Rung0_Substrate/Primitives.lean — the two primitives (oscillator O=(φ∈S¹,a≥0), coupling K≥0)
+- Rung0_Substrate/Capital.lean — LT-01 capital C=I_φ·ρ + both-required, product-rule, saturation
+- Rung0_Substrate/Bessel.lean — I₀,I₁ via the von Mises integral; d/dK log I₀ = R₀ proven by
+  differentiation-under-the-integral (I₀′=I₁) — built FROM SCRATCH, no axiom
+
+Honest scope held (the discipline): the capital algebra and Bessel identity are proven; the
+conditional ascent law (LT-01 Thm 7.1 / Theorem L, LaSalle-gated) and diamond emergence
+(Conjecture S) stay frontier — labeled, not overclaimed.
+
+Also: AGENT.md gains the migration-mission §0.5; STATE.md / SCAFFOLD_STATUS.md / generated/
+registry.yaml updated; docs/MIGRATION_PLAN.md records the 20-node DAG, honest statuses, open Qs.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

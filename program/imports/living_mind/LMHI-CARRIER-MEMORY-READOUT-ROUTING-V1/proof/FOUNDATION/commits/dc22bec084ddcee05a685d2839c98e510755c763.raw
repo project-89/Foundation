@@ -1,0 +1,34 @@
+tree 4c752b259408300b96f4fc1d1224fc25977a092b
+parent 76d5d6fc7d5c3c1d81c3e7aa0c3b3c1f83c6624a
+author Michael <m.sharpe@project89.org> 1782288910 -0600
+committer Michael <m.sharpe@project89.org> 1782288910 -0600
+
+foundation: ascent-law arc COMPLETE — global Kuramoto Flow built, convergence-to-PLMs unconditional (39→42 nodes)
+
+VERIFIED (build + gen_views gate green, 42 nodes, all 41 proven ⊆ AXIOM_ALLOWLIST, no sorry,
+rung-clean; #print axioms kuramoto_converges_to_PLMs = [propext, Classical.choice, Quot.sound],
+no sorryAx — independently re-run):
+
+NEW Foundation/Rung0_Substrate/KuramotoFlowGlobal.lean — the global Kuramoto coherence flow,
+assembled by hand (mathlib has NO Flow-from-vector-field constructor):
+  • field facts: kuramotoField_contDiff (C^∞), kuramotoField_bounded (‖−∇H‖ ≤ ∑|K|·‖eᵢ−eⱼ‖)
+  • GLOBAL EXISTENCE (manifold route): kuramoto_exists_global_integralCurve via
+    contMDiff_vectorSpace_iff_contDiff (the CMDiff↔ContDiff reduction) + uniform-ε from
+    IsPicardLindelof.of_time_independent (field bounded+Lipschitz) + exists_isMIntegralCurve_of_
+    isMIntegralCurveOn; converted to native HasDerivAt → kuramotoSol (solution operator)
+  • Flow assembly: Grönwall x-bounds (dist_le_of_trajectories_ODE, two-sided via reflection) +
+    t-Lipschitz → joint_cont (joint continuity); group law via kuramoto_integralCurve_unique →
+    kuramotoFlow : Flow ℝ (EuclideanSpace ℝ (Fin n))
+  • kuramotoFlow_velocity discharges kuramoto_lasalle's hflow
+  • kuramoto_converges_to_PLMs : ∀ x, ∀ y ∈ omegaLimit atTop (kuramotoFlow K) {x}, kuramotoGrad K y = 0
+    — THE ASCENT LAW, UNCONDITIONAL on the real Kuramoto system (no assumed dynamics, no Flow on faith)
+
+This closes the Theorem-L arc that began by source-verifying canon Thm 7.1 is circular: the genuine
+"coherence dynamics converge to phase-locked modes" is now kernel-certified end-to-end.
+
+Reusable spinoff (upstreamable to mathlib): bounded + globally-Lipschitz autonomous field ⇒ global Flow.
+
+Construction de-risked by compiling spikes (wf_62ac20dc-c55, wf_5f8b094a-3a2); the assembled file
+independently re-verified (build, gen_views gate, #print axioms) before commit.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

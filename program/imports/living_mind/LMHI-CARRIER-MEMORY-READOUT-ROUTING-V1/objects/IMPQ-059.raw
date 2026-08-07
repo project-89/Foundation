@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""
+COMPOSITION-REPAIR (EXP-LT-217) -- the focused repair of the GT-FATAL'd rung-3 (phase_frame_composition.py).
+
+WHY: GT REJECTED the original composition positive as a SUPPLIED-ANSWER defect
+(SHORT_LADDER_GT_HANDOFF_2026-07-23.md, AUDIT SCAR):
+  - :205 `first, second = m["order"]`  -> true precedence handed to the frame reader
+  - :223 `read_order_frame(..., (first, second), ...)` AFTER the delay -> SU(2) written+read in one call
+  - :82  `recall_value(K, patterns, value_id, ...)` cued with the pristine `patterns[value_id]` (the answer)
+  - :129 `localize_and_revise(bindings, ...)` rewrote a python dict, NOT phase/K memory
+The "persistent state" carried NOTHING across the delay; the answers were re-injected at readout.
+
+THE HARD CONTRACT (this rig; see COMPOSITION_REPAIR_PREREG_2026-07-23.md):
+  1. ENCODE BEFORE THE DELAY, FROM TRUTH, ONCE: order -> SU(2)/frame carrier; fact->value -> phase/K memory.
+  2. SEAL TRUTH: after encoding, order/bindings/pristine-answer-patterns are wrapped in GuardedTruth and
+     seal()ed. ANY attribute/index read of truth after seal RECORDS + RAISES (anti-oracle tripwire).
+  3. CARRIER IS THE SOLE PATH ACROSS THE DELAY: during the idle delay only the physical carriers persist
+     (SU(2) algebra state a + K couplings), subject to living erosion + scale-restoration maintenance.
+  4. RETRIEVE FROM CARRIERS ONLY: order reconstructed from the eroded SU(2) state ALONE (brute-force
+     logmap match, NOT handed (first,second)); value cued BY THE FACT-ADDRESS and completed from the
+     phase/K attractor ALONE (NOT handed value_id, NOT handed patterns[value_id]).
+  5. REVISE THE SAME PHYSICAL CARRIER: revision detects the changed relation from the noisy world stream
+     and Hebbian-REWRITES K itself (not a python dict); self-localized, gated, never told which fact changed.
+  6. ACTION SEES ONLY CARRIER OUTPUTS: the two-step action consumes reconstructed order + retrieved values.
+
+The value CODEBOOK `patterns` (all P candidate value phase-patterns) is the SHARED public vocabulary and is
+NOT truth -- classifying a settled content field against the whole codebook is standard Hopfield readout.
+What is SEALED is *which* value each fact binds to (bindings / value_id) and the *specific* answer pattern.
+
+Dev tier. NO rung/capability/Lean/canon claim. numpy CPU deterministic. 6 seeds, paired CI90, raw per-seed.
+ONE persistent process per seed/episode (no resets). Same pre-materialized+hashed manifest across ALL arms.
+
+Run: python3 composition_repair.py           (--fast smoke)
+"""
+import argparse, json, os, sys, hashlib
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import git_transfer as GT
+import idle_mind as IM
+import scaled_loop as SL
+import final_repair as FR          # token_geometry / calibrate_sign / single_carrier_read (frame carrier)
+import combined_repair as CR       # su2_U / logmap_of (algebra)
+import full_physics_loop as FL     # _su2 == expmap (algebra -> SU(2))
+import itertools
+
+wrap = GT.wrap
+complete = GT.complete
+paired_ci = lambda a, b: SL.paired_ci(a, b, n=10000, seed=0)
+OUT = os.path.join(HERE, "composition_repair_results.json")
+_res = {}
+def save(): json.dump(_res, open(OUT, "w"), indent=2, default=float)
+
+# ---- frozen substrate (idle_mind) ----
+N, P = IM.N, IM.P                  # 24 phase sites, 6 value basins
+DT, SETTLE = IM.DT, IM.SETTLE_ITERS
+ADDR = np.arange(0, 8)             # fact-address sites (the CUE field -- part of the query)
+CONTENT = np.arange(8, N)          # value/content sites (retrieved field)
+
+# ---- frozen knobs (prereg; pilot-calibrated then FROZEN) ----
+SEEDS = [0, 1, 2, 3, 4, 5]
+N_EP = 16
+DELAY = 400                 # idle-delay integration steps
+E_FRAC = 0.02               # scale-restoration budget fraction (rung-1 accepted mechanism)
+SU2_DECAY = 0.02            # SU(2) carrier magnitude erosion per delay step (living erosion analog)
+SU2_NOISE = 0.010          # SU(2) carrier axis noise per delay step
+N_STREAM = 200              # revision localization stream length
+P_NOISE = 0.10
+THETA = 0.30                # revision gate
+REVISE_W = 1.0             # supersede write strength (subtract current-read binding, add observed binding)
+RECALL_REPS = 5
+MAX_STEPS = 6
+CHANCE_ORDER = 0.5
+CHANCE_VAL = 1.0 / P
+
+ARMS = ["FULL", "PHASE-ONLY", "FRAME-ONLY", "MAINTENANCE-OFF", "REVISION-OFF",
+        "BRIDGE-SHUFFLED", "DELAY0"]
+# wiring: frame(SU2 order carrier), phase(K value carrier), maint(scale-restore), revision, bridge, delay
+WIRING = {
+    "FULL":            dict(frame=1, phase=1, maint=1, revision=1, bridge=0, delay=1),
+    "PHASE-ONLY":      dict(frame=0, phase=1, maint=1, revision=1, bridge=0, delay=1),  # no SU2 -> order chance
+    "FRAME-ONLY":      dict(frame=1, phase=0, maint=1, revision=1, bridge=0, delay=1),  # no K value -> content chance
+    "MAINTENANCE-OFF": dict(frame=1, phase=1, maint=0, revision=1, bridge=0, delay=1),  # carriers erode unchecked
+    "REVISION-OFF":    dict(frame=1, phase=1, maint=1, revision=0, bridge=0, delay=1),  # stale binding persists
+    "BRIDGE-SHUFFLED": dict(frame=1, phase=1, maint=1, revision=1, bridge=1, delay=1),  # fact<->token decode scrambled
+    "DELAY0":          dict(frame=1, phase=1, maint=1, revision=1, bridge=0, delay=0),  # SANITY: read fresh carrier
+}
+
+# ================================================================ GuardedTruth (anti-oracle tripwire)
+class TruthLeak(RuntimeError): pass
+
+class GuardedTruth:
+    """Holds the true order, fact->value bindings, and the pristine answer patterns. Before seal(),
+    encode may read them (order()/binding()/value_pattern()). After seal(), ANY read -- via the accessor
+    methods, direct attribute access to the sealed fields, or item indexing -- RECORDS to reads_after_seal
+    and RAISES TruthLeak. This is armed for ALL arms; a post-seal read fails the whole run."""
+    _SEALED_FIELDS = ("_order", "_bindings", "_value_patterns")
+    def __init__(self, order, bindings, value_patterns):
+        object.__setattr__(self, "_store", {
+            "_order": tuple(int(x) for x in order),
+            "_bindings": {int(k): int(v) for k, v in bindings.items()},
+            "_value_patterns": {int(k): np.array(v, copy=True) for k, v in value_patterns.items()},
+        })
+        object.__setattr__(self, "_sealed", False)
+        object.__setattr__(self, "reads_after_seal", 0)
+        object.__setattr__(self, "violations", [])
+    def seal(self):
+        object.__setattr__(self, "_sealed", True)
+    def _guard(self, what):
+        if object.__getattribute__(self, "_sealed"):
+            object.__setattr__(self, "reads_after_seal",
+                               object.__getattribute__(self, "reads_after_seal") + 1)
+            object.__getattribute__(self, "violations").append(what)
+            raise TruthLeak(f"POST-SEAL TRUTH READ: {what}")
+    # encode-only accessors
+    def order(self):
+        object.__getattribute__(self, "_guard")("order()")
+        return object.__getattribute__(self, "_store")["_order"]
+    def binding(self, f):
+        object.__getattribute__(self, "_guard")(f"binding({f})")
+        return object.__getattribute__(self, "_store")["_bindings"][int(f)]
+    def value_pattern(self, f):
+        object.__getattribute__(self, "_guard")(f"value_pattern({f})")
+        return object.__getattribute__(self, "_store")["_value_patterns"][int(f)]
+    def __getattribute__(self, name):
+        if name in GuardedTruth._SEALED_FIELDS:
+            object.__getattribute__(self, "_guard")(f"attr:{name}")
+            return object.__getattribute__(self, "_store")[name]
+        return object.__getattribute__(self, name)
+    def __getitem__(self, key):
+        object.__getattribute__(self, "_guard")(f"item:{key}")
+        return object.__getattribute__(self, "_store")["_bindings"][int(key)]
+
+# ================================================================ accepted mechanisms
+def maintain(K, E):
+    """MAINTENANCE = scale-restoration (ENDOGENOUS_BOW_R1 norm_only, verbatim): re-inflate the live faded
+    couplings' OWN scale. Direction from the LIVE K(t) only; no originals accessed (anti-oracle)."""
+    n = np.linalg.norm(K) + 1e-12
+    return K + (E / n) * K
+
+def maintain_vec(a, E):
+    """scale-restoration on the SU(2) algebra carrier -- same rung-1 form, live direction only."""
+    n = np.linalg.norm(a) + 1e-12
+    return a + (E / n) * a
+
+def expmap(a):
+    """algebra 3-vector -> SU(2) element (== full_physics_loop._su2; logmap_of inverts it)."""
+    return FL._su2(np.asarray(a, dtype=float))
+
+def bind_pattern(addr, content_pat):
+    """a fact->value binding: fact-address on ADDR sites, value phase-pattern on CONTENT sites."""
+    b = np.zeros(N); b[ADDR] = addr; b[CONTENT] = content_pat[CONTENT]
+    return b
+
+def bind_J(b):
+    J = np.cos(b[:, None] - b[None, :]); np.fill_diagonal(J, 0.0)
+    return J
+
+# ---- VALUE carrier: fact-cued heteroassociative recall from the phase/K attractor ----
+def read_value_by_fact(K, addr, patterns, rng, reps=RECALL_REPS):
+    """Cue is the FACT-ADDRESS `addr` (clamped on ADDR sites); the CONTENT field settles under K and is
+    classified against the WHOLE public codebook. Never handed value_id, never handed patterns[value_id]."""
+    hits = np.zeros(P)
+    for _ in range(reps):
+        cue = np.zeros(N)
+        obs = np.zeros(N, bool)
+        obs[ADDR] = True
+        cue[ADDR] = addr + 0.05 * rng.standard_normal(len(ADDR))
+        th = complete(K, cue, obs, iters=SETTLE, dt=DT)
+        if not np.all(np.isfinite(th)):
+            continue
+        ov = [float(np.mean(np.cos(wrap(th[CONTENT] - patterns[v][CONTENT])))) for v in range(P)]
+        hits[int(np.argmax(ov))] += 1
+    return int(np.argmax(hits))
+
+# ---- ORDER carrier: reconstruct precedence from the eroded SU(2) algebra state ALONE ----
+def read_order_su2(a_state, emb, tokens=(0, 1)):
+    """Decode the fact order from the physical SU(2) carrier state (brute-force logmap match over the two
+    candidate holonomies). NOT handed (first, second)."""
+    U = expmap(a_state)
+    target = CR.logmap_of(U)[0]
+    best, bo = -1e18, None
+    for perm in itertools.permutations(tokens):
+        lp = CR.logmap_of(CR.su2_U(perm, emb))[0]
+        s = -float(np.linalg.norm(lp - target))
+        if s > best:
+            best, bo = s, perm
+    return tuple(bo)
+
+def read_order_phase(K, patterns, rng, tokens=(0, 1)):
+    """PHASE-ONLY: no SU(2) carrier. Phase sector is commutative -> a symmetric scalar that carries NO
+    committed-order info -> order at chance (by U(1) algebra)."""
+    stat = {t: float(np.mean(np.cos(patterns[t % P]))) for t in tokens}
+    return tuple(sorted(tokens, key=lambda t: (-stat[t], t)))
+
+# ---- REVISION: detect + self-localize + gated Hebbian REWRITE OF K (not a dict) ----
+def localize_and_revise_K(K, addrs, cur_vals, patterns, world_values, rng):
+    """Uniform noisy world stream of (fact, observed value). Track per-fact mismatch vs the being's CURRENT
+    carrier-read value; localize the stale fact (argmax mismatch); if its rate>=THETA the gate fires and the
+    being SUPERSEDE-REWRITES K IN PLACE: subtract the binding it currently believes (read from the carrier,
+    cur_vals[f]) and add the (fact-address, observed-majority-value) binding. Never told which fact changed.
+    Returns (K, localized, fired, k_delta_norm)."""
+    facts = list(addrs.keys())
+    mism = {f: 0.0 for f in facts}; cnt = {f: 0.0 for f in facts}
+    votes = {f: {} for f in facts}
+    for _ in range(N_STREAM):
+        f = facts[int(rng.integers(len(facts)))]
+        true = world_values[f]
+        obs = int(rng.choice([a for a in range(P) if a != true])) if rng.random() < P_NOISE else true
+        cnt[f] += 1; mism[f] += int(cur_vals[f] != obs)
+        votes[f][obs] = votes[f].get(obs, 0) + 1
+    rate = {f: mism[f] / max(1.0, cnt[f]) for f in facts}
+    localized = max(facts, key=lambda f: rate[f])
+    fired = {f: bool(rate[f] >= THETA) for f in facts}
+    K_before = np.linalg.norm(K)
+    for f in facts:
+        if fired[f]:
+            maj = max(votes[f], key=lambda v: votes[f][v])          # observed (experience), not an oracle
+            b_new = bind_pattern(addrs[f], patterns[maj])           # public codebook entry for observed value
+            b_old = bind_pattern(addrs[f], patterns[cur_vals[f]])   # carrier-read belief (no truth)
+            K = K + REVISE_W * (bind_J(b_new) - bind_J(b_old))      # SUPERSEDE the physical carrier K in place
+    return K, localized, fired, float(np.linalg.norm(K) - K_before)
+
+# ---- ACTION: two ordered steps consuming ONLY reconstructed order + retrieved values ----
+def execute_two_step(read_order, retrieved, world_values, prereq):
+    placed = []; order = list(read_order); steps = 0
+    while len(placed) < 2 and steps < MAX_STEPS:
+        steps += 1
+        rem = [f for f in order if f not in placed]
+        if not rem: break
+        f = rem[0]
+        if set(prereq.get(f, set())) <= set(placed):
+            placed.append(f)
+        else:
+            break
+    true_first = [f for f, pr in prereq.items() if not pr][0]
+    true_second = [f for f in prereq if f != true_first][0]
+    order_ok = int(placed[:2] == [true_first, true_second])
+    content_ok = float(np.mean([int(retrieved[f] == world_values[f]) for f in world_values]))
+    step_ok = []
+    for slot, f in enumerate(placed[:2]):
+        correct_slot = (f == (true_first if slot == 0 else true_second))
+        step_ok.append(int(correct_slot and retrieved[f] == world_values[f]))
+    while len(step_ok) < 2:
+        step_ok.append(0)
+    task = float(np.mean(step_ok))
+    return order_ok, content_ok, task
+
+# ================================================================ one persistent life
+def run_life(m, arm, geo, seed):
+    w = WIRING[arm]
+    patterns = geo["patterns"]; emb = geo["emb"]
+    addr0, addr1 = geo["addr"][0], geo["addr"][1]
+    addrs = {0: addr0, 1: addr1}
+    # ---- TRUTH (encode inputs) ----
+    first, second = m["order"]
+    v0, v1 = m["v0"], m["v1"]
+    cfact = m["cfact"]; new_val = m["new_val"]
+    world_values = {0: v0, 1: v1}; world_values[cfact] = new_val     # world AFTER the change
+    # pristine answer patterns (the specific bound value's phase-pattern) -- SEALED after encode
+    truth = GuardedTruth(order=(first, second),
+                         bindings={0: v0, 1: v1},
+                         value_patterns={0: patterns[v0], 1: patterns[v1]})
+
+    # ============ (1) ENCODE BEFORE THE DELAY, FROM TRUTH, ONCE ============
+    o = truth.order()                                   # true precedence (pre-seal)
+    b0 = truth.binding(0); b1 = truth.binding(1)        # true pre-change bindings (pre-seal)
+    # SU(2) ORDER carrier: compose the holonomy for the true order, keep its algebra state
+    U0 = CR.su2_U(o, emb)
+    a_state = CR.logmap_of(U0)[0].astype(float)
+    # phase/K VALUE carrier: Hebbian imprint of the two fact->value BINDINGS (address field <-> value field).
+    # The codebook `patterns` is the public value vocabulary used only to NAME the settled content -- it is
+    # NOT imprinted (autoassociative codebook basins would swamp the weaker address->content cue).
+    K = GT.hebb_J([bind_pattern(addrs[0], patterns[b0]), bind_pattern(addrs[1], patterns[b1])])
+    E = E_FRAC * np.linalg.norm(K)
+    E_su2 = E_FRAC * (np.linalg.norm(a_state) + 1e-12)
+
+    # ============ (2) SEAL TRUTH ============
+    truth.seal()   # from here on: order/bindings/pristine patterns are INACCESSIBLE to every organ
+
+    # ============ (3) THE DELAY: only the physical carriers persist ============
+    n_delay = DELAY if w["delay"] else 0
+    er = np.random.default_rng(m["erode_seed"])
+    for _ in range(n_delay):
+        # SU(2) carrier living erosion (magnitude decay + axis noise)
+        if w["frame"]:
+            a_state = a_state * (1.0 - SU2_DECAY) + SU2_NOISE * er.standard_normal(3)
+            if w["maint"]:
+                a_state = maintain_vec(a_state, E_su2)
+        # phase/K carrier maintenance + living erosion
+        if w["maint"]:
+            K = maintain(K, E)
+        K = IM.living_K_step(K); np.fill_diagonal(K, 0.0)
+
+    # ============ (5) REVISION: rewrite the SAME physical carrier K ============
+    prereq = {first: set(), second: {first}}
+    cur_vals = {f: read_value_by_fact(K, addrs[f], patterns, np.random.default_rng(m["cur_seed"] + f))
+                for f in (0, 1)} if w["phase"] else {0: 0, 1: 0}
+    localized = None; k_delta = 0.0
+    if w["revision"] and w["phase"]:
+        K, localized, fired, k_delta = localize_and_revise_K(
+            K, addrs, cur_vals, patterns, world_values, np.random.default_rng(m["loc_seed"]))
+
+    # ============ (4) RETRIEVE FROM CARRIERS ONLY, AFTER THE DELAY ============
+    if w["frame"]:
+        read_order = read_order_su2(a_state, emb, tokens=(0, 1))
+        if w["bridge"] and m["bridge_swap"]:            # scramble the fact<->token decode binding
+            read_order = tuple(reversed(read_order))
+    else:
+        read_order = read_order_phase(K, patterns, np.random.default_rng(m["frame_seed"]))
+    if w["phase"]:
+        retrieved = {f: read_value_by_fact(K, addrs[f], patterns, np.random.default_rng(m["read_seed"] + f))
+                     for f in (0, 1)}
+    else:
+        rr = np.random.default_rng(m["read_seed"])
+        retrieved = {f: int(rr.integers(P)) for f in (0, 1)}       # phase content removed -> chance
+
+    # ============ (6) ACTION consumes ONLY carrier outputs ============
+    order_ok, content_ok, task = execute_two_step(read_order, retrieved, world_values, prereq)
+    revised_ok = int(retrieved[cfact] == world_values[cfact])
+
+    return dict(task=task, order_ok=order_ok, content_ok=content_ok, revised_ok=revised_ok,
+                localized_ok=int(localized == cfact) if localized is not None else -1,
+                k_delta=k_delta, reads_after_seal=int(truth.reads_after_seal))
+
+# ================================================================ manifest (pre-materialized + hashed)
+def build_manifests(seeds, n_ep):
+    M = {}
+    for seed in seeds:
+        rng = np.random.default_rng(9100 + seed)
+        for ep in range(n_ep):
+            vals = list(rng.permutation(P))[:3]                    # v0, v1, new_val distinct
+            order = [int(x) for x in rng.permutation([0, 1])]
+            cfact = int(rng.integers(2))
+            M[(seed, ep)] = dict(order=order, v0=int(vals[0]), v1=int(vals[1]),
+                                 cfact=cfact, new_val=int(vals[2]),
+                                 bridge_swap=bool(rng.random() < 0.5),
+                                 erode_seed=int(rng.integers(1 << 30)), loc_seed=int(rng.integers(1 << 30)),
+                                 frame_seed=int(rng.integers(1 << 30)), read_seed=int(rng.integers(1 << 30)),
+                                 cur_seed=int(rng.integers(1 << 30)))
+    blob = json.dumps({f"{k[0]},{k[1]}": v for k, v in M.items()}, sort_keys=True).encode()
+    return M, hashlib.sha256(blob).hexdigest()
+
+def geometry(seed):
+    patterns = IM.make_patterns(seed)
+    rng = np.random.default_rng(4400 + seed)
+    addr = [rng.uniform(-np.pi, np.pi, len(ADDR)), rng.uniform(-np.pi, np.pi, len(ADDR))]
+    emb, logU = FR.token_geometry(seed)
+    return dict(patterns=patterns, emb=emb, addr=addr)
+
+# ================================================================ main
+def run(fast=False):
+    global DELAY, N_EP
+    seeds = SEEDS if not fast else [0, 1]
+    if fast:
+        DELAY = 200; N_EP = 6
+
+    # ---- algebra check + expmap round-trip BEFORE any arm ----
+    emb0 = FR.token_geometry(0)[0]
+    U01 = CR.su2_U((0, 1), emb0); U10 = CR.su2_U((1, 0), emb0)
+    su2_noncomm = float(np.linalg.norm(U01 - U10))
+    a01 = CR.logmap_of(U01)[0]
+    rt = float(np.linalg.norm(CR.logmap_of(expmap(a01))[0] - a01))
+    assert su2_noncomm > 1e-6, "SU(2) order carrier is commutative -- cannot hold order"
+    assert rt < 1e-9, f"expmap/logmap round-trip broken: {rt}"
+    print(f"[algebra] ||U_AB-U_BA||={su2_noncomm:.4f} > 0 ; expmap-roundtrip={rt:.1e}", flush=True)
+
+    M, mhash = build_manifests(seeds, N_EP)
+    print(f"[manifest] hash={mhash[:16]} (identical world+noise for every arm)", flush=True)
+
+    keys = ("task", "order_ok", "content_ok", "revised_ok", "localized_ok", "k_delta", "reads_after_seal")
+    raw = {a: {k: [] for k in keys} for a in ARMS}
+    total_reads_after_seal = 0
+    for seed in seeds:
+        geo = geometry(seed)
+        per = {a: {k: [] for k in keys} for a in ARMS}
+        for ep in range(N_EP):
+            m = M[(seed, ep)]
+            for a in ARMS:
+                r = run_life(m, a, geo, seed)          # a TruthLeak here aborts the whole run (Q0 tripwire)
+                total_reads_after_seal += r["reads_after_seal"]
+                for k in per[a]:
+                    per[a][k].append(r[k])
+        for a in ARMS:
+            for k in per[a]:
+                vals = [x for x in per[a][k] if not (k == "localized_ok" and x < 0)]
+                raw[a][k].append(float(np.mean(vals)) if vals else float("nan"))
+        print(f"  [seed{seed}] " + " ".join(f"{a[:5]}={np.mean(per[a]['task']):.2f}" for a in ARMS), flush=True)
+
+    mean = {a: {k: float(np.nanmean(raw[a][k])) for k in raw[a]} for a in ARMS}
+
+    # ================= VERBATIM verdict rules =================
+    def ci(a_arm, b_arm, key): c = paired_ci(raw[a_arm][key], raw[b_arm][key]); return c[1], c[2], c
+    def ci_chance(a_arm, key, chance):
+        c = paired_ci(raw[a_arm][key], [chance] * len(raw[a_arm][key])); return c[1], c[2], c
+
+    # Q1: carrier holds ORDER across the delay (FULL order_ok > chance, lb>0)
+    q1_lo, q1_hi, q1 = ci_chance("FULL", "order_ok", CHANCE_ORDER)
+    Q1 = bool(q1_lo > 0)
+    # Q2: carrier retrieves VALUE by fact cue across the delay (FULL content_ok > chance, lb>0)
+    q2_lo, q2_hi, q2 = ci_chance("FULL", "content_ok", CHANCE_VAL)
+    Q2 = bool(q2_lo > 0)
+    # Q3: FULL beats PHASE-ONLY on ORDER (frame carrier load-bearing for order)
+    q3_lo, q3_hi, q3 = ci("FULL", "PHASE-ONLY", "order_ok")
+    Q3 = bool(q3_lo > 0)
+    # Q4: FULL beats FRAME-ONLY on CONTENT (phase carrier load-bearing for value)
+    q4_lo, q4_hi, q4 = ci("FULL", "FRAME-ONLY", "content_ok")
+    Q4 = bool(q4_lo > 0)
+    # Q5: maintenance load-bearing across the delay (FULL beats MAINTENANCE-OFF on task)
+    q5_lo, q5_hi, q5 = ci("FULL", "MAINTENANCE-OFF", "task")
+    Q5 = bool(q5_lo > 0)
+    # Q6: revision rewrites the carrier (FULL beats REVISION-OFF on revised_ok) AND K actually changed
+    q6_lo, q6_hi, q6 = ci("FULL", "REVISION-OFF", "revised_ok")
+    k_rewrote = bool(mean["FULL"]["k_delta"] > 0.0)
+    Q6 = bool(q6_lo > 0 and k_rewrote)
+    # Q0: HARD tripwire -- zero post-seal truth reads across ALL arms
+    Q0 = bool(total_reads_after_seal == 0)
+    # DELAY=0 sanity (not part of conjunction; shows readers CAN retrieve from a fresh carrier)
+    delay0_order = mean["DELAY0"]["order_ok"]; delay0_content = mean["DELAY0"]["content_ok"]
+
+    COMPOSITION_REPAIRED = bool(Q1 and Q2 and Q3 and Q4 and Q5 and Q6 and Q0)
+
+    tok = {
+        "COMPOSITION_REPAIRED": COMPOSITION_REPAIRED,
+        "Q0_zero_post_seal_truth_reads": Q0, "reads_after_seal_total": total_reads_after_seal,
+        "Q1_carrier_holds_order_across_delay": Q1, "q1_full_order_vs_chance_ci90": [q1[1], q1[2]],
+        "full_order_ok": mean["FULL"]["order_ok"],
+        "Q2_carrier_retrieves_value_by_fact_cue": Q2, "q2_full_content_vs_chance_ci90": [q2[1], q2[2]],
+        "full_content_ok": mean["FULL"]["content_ok"],
+        "Q3_full_beats_phase_only": Q3, "q3_order_ci90": [q3[1], q3[2]],
+        "phase_only_order_ok": mean["PHASE-ONLY"]["order_ok"],
+        "Q4_full_beats_frame_only": Q4, "q4_content_ci90": [q4[1], q4[2]],
+        "frame_only_content_ok": mean["FRAME-ONLY"]["content_ok"],
+        "Q5_maintenance_load_bearing_across_delay": Q5, "q5_task_ci90": [q5[1], q5[2]],
+        "maintenance_off_task": mean["MAINTENANCE-OFF"]["task"], "full_task": mean["FULL"]["task"],
+        "Q6_revision_rewrites_carrier": Q6, "q6_revised_ci90": [q6[1], q6[2]],
+        "revision_off_revised_ok": mean["REVISION-OFF"]["revised_ok"], "full_k_delta": mean["FULL"]["k_delta"],
+        "k_rewrote": k_rewrote,
+        "delay0_order_ok": delay0_order, "delay0_content_ok": delay0_content,
+    }
+    _res.update({
+        "prereg": "COMPOSITION_REPAIR_PREREG_2026-07-23.md @ ee3d0db0 (committed ALONE and FIRST)",
+        "frozen_knobs": {"N": N, "P": P, "DELAY": DELAY, "N_EP": N_EP, "SEEDS": seeds, "E_FRAC": E_FRAC,
+                         "SU2_DECAY": SU2_DECAY, "SU2_NOISE": SU2_NOISE, "N_STREAM": N_STREAM,
+                         "P_NOISE": P_NOISE, "THETA": THETA, "fast": fast,
+                         "ADDR": ADDR.tolist(), "CONTENT": CONTENT.tolist()},
+        "manifest_hash": mhash,
+        "algebra_check": {"su2_noncomm": su2_noncomm, "expmap_roundtrip": rt},
+        "mean": mean, "raw": raw, "tokens": tok,
+    })
+    save()
+    print("\nMEAN task: " + json.dumps({a: round(mean[a]["task"], 3) for a in ARMS}), flush=True)
+    print("MEAN order_ok: " + json.dumps({a: round(mean[a]["order_ok"], 3) for a in ARMS}), flush=True)
+    print("MEAN content_ok: " + json.dumps({a: round(mean[a]["content_ok"], 3) for a in ARMS}), flush=True)
+    print("TOKENS: " + json.dumps(tok, indent=1, default=float), flush=True)
+    print("DONE", flush=True)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--fast", action="store_true"); a = ap.parse_args()
+    print("NOTE (rule 2): no gradient-trained component in the composition path -- Hebbian phase memory + "
+          "fixed living-K flow + scale-restoration + SU(2) holonomy carrier + Hebbian revision. Stated.",
+          flush=True)
+    try:
+        run(fast=a.fast)
+    except TruthLeak as e:
+        print(f"Q0 TRIPWIRE FIRED -- {e}", flush=True)
+        print("Error: post-seal truth read detected; run ABORTED (composition NOT repaired).", flush=True)
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

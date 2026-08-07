@@ -1,0 +1,41 @@
+tree 11cff4a6d38de0ca34c76645049e886d009706bc
+parent 7560544fb1f69bdb0ddea700f01f265a6b2c441c
+author Michael <m.sharpe@project89.org> 1783365831 -0700
+committer Michael <m.sharpe@project89.org> 1783365831 -0700
+
+foundation: THE THREE ROUTING SCOUTS — a coherent theory of why routing failed + the ranked path forward (gauge/fast-weight/I0-softmax; design-level, web-verified, in-tree-anchored)
+
+S2 THE DEEP MATH (the spine): an asymmetric coupling entering a COSINE ENERGY acts only through its
+symmetric part — the antisymmetric (query≠key) component CANCELS from the force identically. So
+genuine QK asymmetry can ONLY enter as non-gradient dynamics: **attention-ness and EP-hostility are
+the SAME OBJECT.** Unifies the correspondence prereg's break points B1/B3 (W_V lives in the fast
+non-gradient overlay). Fast-weight = the most DIRECT transcription (QK^T literally) but least native,
+highest chaos-prior; bench position: the named fallback if resonance fails.
+
+S1 THE UNIFICATION (reorganizes the program): gauge and resonance are TWO CORNERS OF ONE AXIS — the
+edge phase-offset A_ij. Resonance = TIME-LINEAR DRIVEN gauge A=(ω_j−ω_i)t (non-gradient, EP-broken,
+chaos-risk, needs sustained limit cycles = EXACTLY the defect the resonance referee caught). STATIC
+gauge = time-independent EQUILIBRIUM gauge (Hermitian twist K⊙e^{iA}: gradient flow ⇒ EP-clean
+DERIVED not hoped — FiniteTempEP/k_eff-reciprocity/E1/CLR all survive verbatim on H_A — and CANNOT
+chaos). Static gauge occupies the corner that removes BOTH of resonance's named failure modes while
+keeping the identical address/interference structure. 2-key toy analytic: A≡0 → value-mean → chance
+(ROUTING-FAILS reproduced analytically); gauge-configured offsets → single-pattern retrieval.
+Pre-test = a settle_gauge drop-in on the EXISTING routing+readout rigs (~2.8h). ENGINE AUDIT: the
+SU(2) sector is BUILT default-OFF; gauge_clr_step does NOT call symmetrize (frame.rs:265) = the App-A
+EP-break path live if ever enabled.
+
+S3 THE CAPACITY AUDIT (explains the FAIL from first principles + honest self-refutation): the scout's
+own premise REFUTED-BY-ANALYSIS — log I0's lse is over ANGLE not PATTERNS (the von Mises normalizer,
+Bessel.lean:87), R0 saturates: NO latent exponential capacity; pairwise cos coupling has CLASSICAL
+phasor capacity α_c ≈ 0.038 (below binary-Hopfield 0.138). THE AUDIT ON THE ACTUAL RIG: routing task
+R_BINDINGS=8 vs N_INT=100 ⇒ ceiling ≈ 3.8 patterns — **the task exceeded classical capacity ~2×.**
+ROUTING-FAILS now has TWO independent first-principles explanations: no content-write mechanism
+(S1/S2) AND over-capacity load (S3). MANDATE for every future routing test: R ≤ ⌊α_c·N⌋ or scale N —
+otherwise even a working mechanism fails the rig.
+
+THE RANKED PROGRAM: (1) resonance mechanism-existence sweep (in flight — free-dynamics locking);
+(2) if LOCKING-IMPOSSIBLE → static-gauge pre-test IMMEDIATELY (removes exactly the failed drive);
+(3) fast-weight = the fallback whose failure would evidence substrate-irreducibility; (4) all runs
+capacity-compliant per S3. Plus the decisive cross-scout arm: Ω=0-vs-Ω≠0 adjudicates the unification.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

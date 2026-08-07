@@ -1,0 +1,157 @@
+# FACTORIZED SUBSTRATE — does the torus/NPD architecture deliver multiplicative capacity?
+
+Date: 2026-07-21 · EXP-LT-217 · branch `exp/EXP-LT-217-fable-geometric-transfer`
+Prereg: `FACTORIZED_SUBSTRATE_PREREG_2026-07-21.md` (frozen @ 30e769b9 **before any statistic**).
+Rig: `scripts/analysis/factorized_substrate.py` · results `factorized_substrate_results.json` · log
+`factorized_substrate_run.log`. Foundation FROZEN (read-only). CPU/numpy deterministic, 25 s total.
+
+Merges the two converged frontiers: **SEGREGATED CONSOLIDATION** (two-variable verdict: permanent
+storage needs a dedicated non-shared slow store per item; shared-medium replay fails) and **FACTORIAL
+CAPACITY** (torus/NPD: capacity should be multiplicative in independent ring factors). Per-factor ring
+primitives imported VERBATIM from the winding rig (`lmh_winding.py`): twisted-XY ring N=16, native
+holonomy read, drive-write validated d*=1.0, topological hold barrier 1.133 J. An **item** = a composite
+code (s₁,…,s_F) ∈ {−1,0,1}^F; a **register** = one F-ring stack; writes = per-factor drive pulses
+(d=1.5); reads = per-factor `winding()`; optional inter-factor/inter-register coupling g swept from 0.
+
+## THE DECISIVE FIGURE — log(capacity) vs F  (g = 0)
+
+```
+ F |  fidelity | capacity = m^F·fid | log(capacity)   FLAT ctrl | log(flat)
+---+-----------+--------------------+--------------   ---------+----------
+ 1 |   1.000   |         3.0        |    1.099          3.0    |   1.099
+ 2 |   1.000   |         9.0        |    2.197          3.0    |   1.099
+ 3 |   1.000   |        27.0        |    3.296          3.0    |   1.099
+ 4 |   1.000   |        81.0        |    4.394          3.0    |   1.099
+
+ slope(log cap vs F)  factorized = 1.0986   flat = 8e-17   log m = 1.0986
+```
+
+**The exponent is EXACT.** log-capacity rises linearly in F with slope = log m to 4 significant figures
+(m=3 ⇒ log 3 = 1.0986); the flat single-ring control at matched total sites is a horizontal line at
+log m (it holds one coordinate, m states, independent of F). Capacity is **multiplicative (m^F), not
+additive (F·m)** — decisively, by construction, because independent topologically-protected rings put
+the substrate into any of m^F composite states one-at-a-time with per-item write→read fidelity 1.000.
+
+## Verdicts (each paired to its floor)
+
+| Q | token | frozen bar | measured | verdict |
+|---|---|---|---|---|
+| Q1 | **MULTIPLICATIVE_CAPACITY** | slope ∈ [log m−0.15, log m] ∧ flat<0.15 | fac **1.0986** = log m; flat 8e-17 | **FIRES** |
+| Q1 | exponent break g* | smallest g, fid<0.5 (F=3) | **g\*=0.8** (fid 1.0 → g≤0.2; 0.70 @0.4; 0.11 @0.8) | measured |
+| Q2 | **SEGREGATED_ESCAPE** | new persist ≥0.5 ∧ prior ≥6/8 (g=0) | new **1**, prior **8/8** | **FIRES** |
+| Q2 | consolidation g-break | g where prior <6/8 | **g=0.4** (8/8 → g≤0.1; 6/8 @0.2; 2/8 @0.4) | measured |
+| Q2 | SHARED-medium floor | two-variable analog | prior **0/8** (one register = one code) | reproduced |
+| Q3 | **Q3_GRACEFUL** | fac recall ≥ flat at matched K | fac ≥ flat at **all** K (2–3×) | **FIRES** |
+| Q4 | **Q4_LOWER_WRONG_RATE** | fac wrong ≤ flat | fac 0.25→0.47, flat 0.62→0.95 | **FIRES** |
+| Q4 | **Q4_DECORRELATED** (\|cos\|) | fac \|cos\| < flat | fac 0.32 > flat 0.25–0.32 | **does NOT fire** (negative, below) |
+
+## Q1 — the exponent, and where it breaks
+
+At g=0 fidelity is 1.000 for every F (all F=4's 81 codes round-trip exactly); the slope is log m to 4
+digits — the strongest possible confirmation of multiplicative capacity. **Coupling sweep (F=3):** the
+exponent is robust to weak inter-factor cross-talk — fidelity stays 1.000 through g=0.2 (≈22 % of the
+intra-ring J=1), falls to 0.704 at g=0.4, and collapses to 0.111 (chance-ish, rings dragged into a
+common winding) at g≥0.8. **Factor independence — and therefore the exponent — breaks when inter-factor
+coupling reaches ~0.3–0.4 J.** Below that the phase-aligning cross-talk is under the topological barrier
+(1.133 J) and each ring holds its own sector.
+
+## Q2 — segregated consolidation ESCAPES the two-variable failure
+
+Carving a new item into its **own** register while 8 prior items sit in **their own** registers: the new
+item persists (1) **and** all 8 priors are retained (8/8) at g=0 — clearing the bar the two-variable
+shared-medium consolidation could not (its Q3 destroyed the catalogue). The **shared-medium floor**,
+reproduced here (all 9 items driven into ONE register), keeps **0/8** priors — one shared register holds
+exactly one code, exactly the two-variable "capacity ≈ 1" result. The escape is a **segregation** escape,
+precisely the derived requirement from `TWO_VARIABLE_SUBSTRATE_2026-07-21.md §8` ("a dedicated, reserved,
+non-shared slow store per consolidated item"). It survives weak inter-register coupling (8/8 to g=0.1,
+6/8 at g=0.2) and breaks at g=0.4 (2/8): **sharing substrate between registers re-imports interference**
+— consistent with, and quantifying, the two-variable conclusion.
+
+## Q3 — coordinate-wise completion degrades more gracefully
+
+Cue 2 of 4 coordinates, recover the full item by nearest stored item consistent with the cue:
+
+| K | factorized recall | flat recall |
+|---|---|---|
+| 8 | 0.500 | 0.375 |
+| 16 | 0.438 | 0.188 |
+| 32 | 0.281 | 0.094 |
+| 64 | 0.141 | 0.047 |
+
+Factorized recall dominates flat at every K (2–3×). Both fall with K — factorized because a 2-coordinate
+cue can only disambiguate m²=9 buckets (revealing more coordinates raises the ceiling multiplicatively);
+flat because the single ring collapses K items onto m=3 slots. **Factorized completion degrades
+gracefully; flat collapses** — the predicted direction.
+
+## Q4 — discrimination by construction
+
+| K | wrong-item rate factorized | flat | \|cos\| fac | \|cos\| flat |
+|---|---|---|---|---|
+| 8 | **0.250** | 0.625 | 0.321 | 0.250 |
+| 16 | **0.438** | 0.812 | 0.365 | 0.292 |
+| 32 | **0.375** | 0.906 | 0.320 | 0.312 |
+| 64 | **0.469** | 0.953 | 0.327 | 0.323 |
+
+Noisy-cue nearest-neighbour wrong-item rate is far lower for the product code (flat runs to 0.95 as K≫m
+because it has only m distinguishable slots — the flat-store capacity ceiling from
+`MEMORY_DISCRIMINATION_2026-07-20.md`). **PRESERVED NEGATIVE:** the mean-|cos| decorrelation token does
+**NOT** fire — factorized |cos| (~0.32) exceeds flat |cos| (~0.25–0.32). This is a genuine (and honest)
+artefact of the metric, not of the architecture: the flat i-mod-m store's three sector patterns are
+mutually **orthogonal Fourier modes** (cos = 0 between distinct sectors, 1 among the many duplicates), so
+its mean |cos| is deceptively low even though it retrieves catastrophically. Product codes that share a
+coordinate overlap in that ring block (cos = (F−1)/F per shared coord), lifting mean |cos|. The
+**operationally decisive** discrimination measure — wrong-item rate — favours the factorized code by a
+wide, widening margin; |cos| is the wrong instrument for a degenerate flat store, and we report it as
+measured rather than dropping it.
+
+## Q5 — analog BOM for the factorized organ
+
+| line | per register (F rings) | scaling |
+|---|---|---|
+| sites / bonds | F·N | linear in F |
+| φ twist (slow store) | F·N | linear in F |
+| live readout state (cos,sin) | 2·F·N | linear in F |
+| **addressable code space** | **m^F** | **exponential in F** |
+| per-bond slow scalars | 2 (w, φ) | vs 4 in the two-variable gated organ |
+| permanent storage, R items | R·(F·N) sites | linear in items |
+
+**Headline of the BOM:** an **exponential (m^F) addressable code space from a live-state budget that is
+LINEAR (2·F·N) in F** per register. The per-bond cost is *cheaper* than the two-variable gated organ (2
+scalars vs 4) because the winding register needs no fast/gate/trace overlay — storage and recall are
+analog-native (settle-and-read); the only non-equilibrium cost is the write drive pulse.
+
+## Implication for the Living-Mind ledger — honest
+
+> The torus/NPD architecture **delivers the multiplicative capacity the Living Mind's language ambition
+> requires**: F independent winding rings give an m^F addressable, cleanly-discriminable composite code
+> from a physical substrate whose live state is only linear in F, and the code exponent is EXACT (slope =
+> log m to 4 digits) so long as inter-factor coupling stays below ~0.3–0.4 J (≈⅓ of the topological
+> barrier). It also **escapes the two-variable shared-medium consolidation wall** — a new item and the
+> full prior set both survive **because** each item owns a segregated (reserved, non-shared) register,
+> exactly the requirement two-variable derived; the shared-medium floor reproduces the 0/8 catastrophe.
+
+**Where it fails / the honest ceilings (preserved):**
+1. The m^F capacity is the **representable / addressable** code space — one item is held *live* per
+   register at a time. **Simultaneous permanent multi-item storage costs one register per item (R·F·N,
+   LINEAR in items), not exponential.** The exponent buys a huge *addressable* space and by-construction
+   discrimination, not free simultaneous storage.
+2. The exponent **breaks at inter-factor coupling ≈0.3–0.4 J** (fid 0.70 @0.4, 0.11 @0.8); segregated
+   consolidation breaks at inter-register coupling ≈0.4 J (6/8 @0.2, 2/8 @0.4). Economising by sharing
+   substrate re-imports the two-variable interference. Independence is not free — it is paid for in
+   reserved, weakly-coupled hardware.
+3. Coordinate-wise completion is **ceilinged by the number of revealed coordinates** (m^reveal): a
+   partial cue recovers a full item only up to that multiplicative bucket count. It degrades gracefully
+   and always beats flat, but recall is not perfect for K beyond m^reveal.
+4. The decorrelation |cos| token did not fire (metric artefact, §Q4); discrimination is nonetheless
+   established operationally by wrong-item rate.
+
+**Non-claims:** single-ring numpy motif at N=16; float-precision instrument; F≤4, m=3; dev-tier. The
+inter-factor/inter-register coupling is a modelled chain (one geometry); g* is order-of-magnitude
+(≈⅓ J), not a pinned constant. Capacity fidelity measured on ≤200 sampled codes per F (all 81 at F=4).
+Every arm, every g, every K reported as measured; no arm dropped.
+
+## Files
+- `scripts/analysis/factorized_substrate.py` (rig; imports `lmh_winding.py` verbatim)
+- `scripts/analysis/factorized_substrate_results.json`
+- `scripts/analysis/factorized_substrate_run.log`
+- prereg `docs/analysis/FACTORIZED_SUBSTRATE_PREREG_2026-07-21.md`

@@ -1,0 +1,10 @@
+tree 4208ce911275ed75cbb09ff49114afaafcb22617
+parent f57ac326be76b80a74b14a031fe559d99153e688
+author Michael <m.sharpe@project89.org> 1783754550 -0600
+committer Michael <m.sharpe@project89.org> 1783754550 -0600
+
+foundation: N2 vehicle scout (EXPLORATORY) — frustrated CYCLES clear the census bar the chain vehicle failed.
+
+Chain-vehicle census pilot artifact committed (n2_steering_census_pilot.json: K_int_frozen=0.9, feasible=FALSE, median B < 4 everywhere, 16x-oversampling ceiling — the v2.4 VEHICLE-INFEASIBLE-MULTISTABILITY condition; formal token lands when the rig fires). Scout (n2_vehicle_scout.py, v2.4 census procedure reproduced EXACTLY, only the instance family differs; seeds 930-932 + stream 424250, disjoint from all pinned streams): loop-sum-obstructed rings (deltas sum to w != 0 mod 5) at w=2 clear the bar — median certified-B = 6/6/7 at n_ring=4/5/6, K_int=0.3; per-seed B=[5,7,6] at n5; barrier margins 1.9-14.7 vs eps=0.075 (comfortable); ridge probe correctly merged one genuinely flat-connected pair. Physics: trees have no frustration (chain constraints propagate uniquely from the clamp -> defect-poor); the ring's loop-sum obstruction forces defect placements = distinct decodable barrier-separated basins; diversity peaks at WEAK medium (0.3) — multistability is another function living in its own phase (multi-phase map). NOT fishing: family changed on physics grounds; no within-family re-rolls; the chain token stands; v3 must re-certify BLIND on fresh calibration seeds {910-912}.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

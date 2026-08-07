@@ -1,0 +1,13 @@
+tree 6a604e659017cd9fa7998948000a44e969b806bd
+parent 31f740c1c306b58afa3a65ec90c5ee52a4b40095
+author Michael <m.sharpe@project89.org> 1784694354 -0700
+committer Michael <m.sharpe@project89.org> 1784694354 -0700
+
+MOTHER-PRIMITIVE: one Lohe bond form roots both sectors; flat-ambient formulation dodges Mathlib Lie-group-gradient blocker
+
+C1 CONFIRMED (kernel): Kuramoto = U(1) restriction of H_G=-sum K Re Tr(U_i^H R U_j) (matrixBond_scalar_eq_cos, already zero-sorry).
+C2 CONFIRMED: spinor pair=SU(2)=S^3; frozen modulus=abelian Clifford torus; agrees with EMERGENT_SU2.
+C3 CONFIRMED (the dodge): flat ambient C^2/C^{2x2} + normalization constraint => gradient is ordinary fderiv (Mathlib HAS); SU(2) descent = ambient grad projected onto tangent space (explicit, isometric-embedding) => no Lie-group Riemannian gradient needed.
+C4 PARTIAL: U(1) leg already kernel-proven; all flat-ambient Mathlib primitives confirmed present; full non-abelian compile DEFERRED (fresh worktree lacks 7.9G .lake cache) - not faked.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

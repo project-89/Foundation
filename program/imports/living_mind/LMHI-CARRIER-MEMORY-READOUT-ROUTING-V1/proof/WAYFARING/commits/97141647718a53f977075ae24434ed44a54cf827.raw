@@ -1,0 +1,26 @@
+tree cb0a32084af04b63f5bc0290ec0e0486b7d40882
+parent 4fdfe50eb78817bfd8ecfe744596f12c806738b3
+author Michael <m.sharpe@project89.org> 1785400341 -0700
+committer Michael <m.sharpe@project89.org> 1785400341 -0700
+
+v0.3 fresh exact-descendant review (repair item 12): NOT-READY — 3 open seams
+
+Verified by execution. Committed suite reproduces exactly (18/18 rejected, 5/5 referee
+mutations accepted by v0.2, prereg seal byte-identical at e998ff27c445). Independently
+re-verified all 96 full row identities + 11 pinned sources via git cat-file; objects
+regenerate byte-identically from adjudication.py; all ten F7 items met by the ASCENT
+contract; interpreter/authority pinning refuses cleanly at rc=2.
+
+12 new attacks, 9 rejected, 3 pass-throughs:
+- N2 the adjudication seal is SELF-REFERENTIAL — re-seal after upgrading a link and the
+  validator passes with zero errors. It is the sole enforcement of repair item 9.
+- N9 repo_registry.json is NOT schema-validated (its $schema file does not exist), so the
+  referee's own A01 mutation — free-form status + absolute host path — is ACCEPTED.
+- N12 registry pinned_commit is decorative; it may contradict pinned_sources.json.
+
+Also: 5 surviving 8-char commits in fields the identity walker cannot see, and a README
+count ("eleven-member THOUGHT-2 family") that does not reproduce. Fixes 1-3 are small.
+
+Repair item 12 remains UNMET. No import, no rung closure, no experiment.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

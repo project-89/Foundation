@@ -1,0 +1,38 @@
+tree a7461d2953f67acd9eddf66911a725056494c027
+parent 8e31a73a2186cb14bd9d412626e1bd50d9c385c8
+author Michael <m.sharpe@project89.org> 1785524705 -0700
+committer Michael <m.sharpe@project89.org> 1785524705 -0700
+
+ACTIVATION-R2 results: token ACTIVATION-INDETERMINATE
+
+The pre-committed residual (15%). Neither positive branch fired, and the
+reason is a defect in MY substrate selection, stated first: clause 1
+(persist >= 0.50) was unreachable by the ORACLE CEILING on 4 of 5 fresh
+substrates -- the beta=0.5 escape does not generalise off the anchor cell
+(oracle persist 0.750 -> 0.100 fresh mean, 0.000 on three). Both branches
+require a clause-1 verdict, so both were unreachable in fact. The prereg
+has no ceiling-viability abort; that fix belongs in the next prereg.
+
+What WAS established, with committed raw:
+ - the GATE-1 reviewer's uncommitted cross-target numbers reproduce EXACTLY
+   on the anchor (E1 0.268 / E2 0.250 / E3 0.339) and are now committed;
+ - novel-mismatch false-engage over 5 fresh substrates: E1 0.161 (ub 0.239)
+   / E2 0.182 (ub 0.279) / E3 0.296 (ub 0.400) -- so the arm ordering
+   INVERTS between distractor classes on fresh substrates too (E3 best on
+   catalogue at 0.075, worst on novel);
+ - E1 is the only arm clearing both false-engage clauses, by +0.011, and it
+   FAILS clause 3 under either transpose leave-one-out (0.268 / 0.269);
+ - all three arms beat a NON-DEGENERATE novel-stratified null (E1 at
+   p < 1/2000 on every fresh cell) -- target-specific structure measured for
+   the first time, and small;
+ - the GATE-1 audit identity kept = 8(1-eng_c) BREAKS on U1/U2 (up to 0.375
+   basins): it was an anchor-cell property, not a design property. The
+   prereg's pre-declared prediction is thereby partially falsified, as
+   pre-committed;
+ - anchor reproduction of GATE-1 is bit-exact (all deltas 0.0);
+ - structural fence on ACTIVATE holds: 0 of 378 identity objects reachable
+   from the policy module to depth 3; custody audit [] for E arms and FIRES
+   on A0; identity-scramble 0/2304 declared ANALYTICALLY FORCED.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

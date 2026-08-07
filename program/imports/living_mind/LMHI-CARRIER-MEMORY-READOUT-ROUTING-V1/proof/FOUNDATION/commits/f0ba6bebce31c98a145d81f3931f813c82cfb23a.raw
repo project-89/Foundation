@@ -1,0 +1,29 @@
+tree 30eb3d0e26b7e413076492cc327e90b76fd53536
+parent 6e72985042ed8f1ccc529771b2f1f0b637cb773e
+author Michael <m.sharpe@project89.org> 1783151403 -0700
+committer Michael <m.sharpe@project89.org> 1783151403 -0700
+
+foundation: von Mises CHANNEL CAPACITY kernel-certified (67→71 nodes) — the information face joins the free-energy face; LT-78 Cor 9.2 kernel-refuted
+
+VERIFIED (build green 8522 jobs; gen_views gate green, 71 nodes, no sorry, rung-clean;
+#print axioms on all 7 theorems = [propext, Classical.choice, Quot.sound] — independently re-run):
+
+NEW Foundation/Rung0_Substrate/ChannelCapacity.lean (Tier-1 of the Shannon survey shortlist):
+  • channelCapacity(β) = −log I₀ + β·R₀ (LT-64 closed form) with the three faces PROVEN:
+    C = zpe − β(1−R₀) (capacity = ZPE minus coherence deficit) · C = log 2π − S_vM (capacity =
+    entropy deficit from uniform) · C(0) = 0 (the CORRECT half of LT-64 Cor 2.2)
+  • channelCapacity_hasDerivAt + _deriv_pos — dC/dβ = β·χ > 0 (rides R0_deriv_pos):
+    KERNEL-REFUTES LT-78 Cor 9.2's "dC/dK = R₀" (labeled DERIVED in the corpus, FALSE — survey
+    ERROR 3); docstring also records the LT-64 Cor 2.2 β→∞ erratum (survey ERROR 1)
+  • clrPotential_eq_capacity_sub — AT THE CLR FIXED POINT (R₀ = 2K/r), the CERTIFIED CLR
+    potential decomposes: V/η = channelCapacity − K²/r — the learning rule's Lyapunov value IS
+    information transmitted minus coupling spent (LT-67 Thm 3.2, conditional form, stated
+    against the actual CLR.lean object at c := 1)
+  • renyi2 = 2K − log I₀(2K) (LT-68 Parseval form; Parseval itself honestly CARRIED) +
+    renyi2_eq_capacity_add: S₂(K) = C(2K) + 2K(1−R₀(2K))
+
+The free-energy program now has both faces in the kernel: thermodynamic (Gibbs/FDT/entropy/
+Hellmann-Feynman/finite-T EP/KKT) and informational (capacity/entropy-deficit/CLR-decomposition)
+— one certified object family (I₀/I₁/Iₙ/R₀) underneath both.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

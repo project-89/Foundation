@@ -1,0 +1,15 @@
+tree b5d2940fb92a6c486efcace58a6734d65eb6433a
+parent 3e929787fb5c9a3a9ce8eae903c8eb214f581f83
+author Michael <m.sharpe@project89.org> 1784495509 -0700
+committer Michael <m.sharpe@project89.org> 1784495509 -0700
+
+LM-HELLO-V3: pre-register PRE-CHECK A (referee Rec-2a) — drift-tracking readout test (prereg frozen BEFORE stats)
+
+Referee docs/REFEREE_LM_HELLO_V3_2026-07-18.md diagnosed V3-COLLAPSE as readout-side
+(frozen epoch-0 standardization racing a drifting K), not substrate fragility, via an
+oracle-on-drifted-K control (1.000/1.000/0.993 vs the arms' 0.350/0.350/0.350-0.500).
+This pre-check (V3-R4) pre-registers the direct empirical test: replace ONLY the
+readout standardization schedule (frozen -> per-epoch re-fit) under the IDENTICAL
+certified EP mouth/K update laws, same dev config/seeds, and states the bar
+(recover to >= frozen_k - margin) before any arm is scored. Also pre-registers the
+cheap adjacent headroom check (mouth_inner sweep on frozen_k, referee corollary 1).

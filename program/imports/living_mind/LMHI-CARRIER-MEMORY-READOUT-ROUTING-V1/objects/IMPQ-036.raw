@@ -1,0 +1,160 @@
+# PHASE-FRAME-COMPOSITION — PREREG (frozen, committed ALONE and FIRST)
+
+**Date:** 2026-07-23 · **Tier:** development / SCOUT (EXP-LT-217, fable geometric-transfer, **rung 3** of GT's
+short ladder). Worktree `exp/EXP-LT-217-fable-geometric-transfer`. Foundation FROZEN / read-only (canon main
+`4c5ffba`). Numerics `scripts/analysis/phase_frame_composition.py`, numpy CPU deterministic, **≥6 seeds
+[0..5]**, paired CI90 bootstrap (`scaled_loop.paired_ci`, n=10000). Dev-tier note cannot self-freeze a
+verdict; it awaits GT's one fresh adversarial review post-merge. **If the composition FIGHTS (some organ pair
+interferes) or an ablation that SHOULD fail DOESN'T (revealing the task does not actually need that sector),
+that is the finding — it will be written plainly and NOT inflated.**
+
+---
+
+## THE ONE QUESTION UNDER TEST
+
+Rungs 1–2 accepted a set of mechanisms in isolation. Rung 3 asks the composition question: **does the being's
+two-sector architecture COMPOSE using ONLY the accepted mechanisms, on a task that genuinely needs BOTH
+sectors — WITHOUT the REJECTED endogenous/content bow and WITHOUT the RETIRED question-pressure?**
+
+Accepted mechanisms only (nothing else is imported):
+
+- **MAINTENANCE = scale-restoration** (rung-1 accepted, `ENDOGENOUS_BOW_R1`): `norm_only` re-inflates the live
+  faded couplings' OWN scale (`K += E·K/‖K‖`), no originals accessed, reaches the oracle ceiling. This is the
+  ONLY maintenance used. The rejected endogenous/content bow (single-state Hebbian re-imprint) is NOT used.
+- **PHASE / U(1) carrier:** current content, fast state, unary associations — the idle_mind K-memory + its θ
+  loop. Carries fact CONTENT (which value a context resolves to). U(1) is commutative → **cannot carry order**.
+- **FRAME / SU(2) carrier:** relational ORDER via the ACCEPTED PAIRWISE COMMITMENT BANK (`FINAL_REPAIR`
+  `pairwise_write_read` — Copeland over pairwise SU(2) `pair_stat`). NOT the rejected single-holonomy assay
+  used as a disconnected carrier; here the pairwise bank is the load-bearing order reader on the execution path.
+- **SELECTION** (content-addressed, CONTEXT_INFERENCE-accepted), **REVISION** (self-localized,
+  experience-derived, gated — `FINAL_REPAIR` `SupersedeStore` + `localize_and_detect`), **PAIRWISE PLANNING +
+  rejection-triggered repair** (`FINAL_REPAIR` narrow-pass planning: generate→write→read→execute→repair).
+
+The RETIRED question-pressure (error-contingent arousal) is NOT imported. The REJECTED content-bow is NOT
+imported. Only the five accepted organs above compose.
+
+---
+
+## THE TASK (genuinely requires BOTH sectors) — one persistent process per seed, no resets
+
+In ONE continuous life the being must:
+
+1. **Remember two context-dependent facts** (PHASE / unary): `F_A: ctx_A → val_A`, `F_B: ctx_B → val_B`, each
+   an idle_mind basin. `val` = basin identity that a context cue completes to under the maintained couplings.
+2. **Preserve their ORDER across an idle delay** (FRAME / pairwise): the committed order `A ≺ B` must survive
+   the delay. **Order across a delay is the FRAME sector's job — U(1) fails order by algebra** (two settled
+   phase basins carry no ordering; phase rotations commute). The SU(2) pairwise bank carries it.
+3. **Detect ONE changed relation** (REVISION detector) — during the life, `F_B`'s value changes in the world
+   (`val_B → val_B'`); the being localizes the stale fact from its OWN noisy running mismatch (natural uniform
+   stream, self-localized — never handed which fact changed) and **REVISES it** (accepted supersede write).
+4. **Execute a TWO-STEP action** (PAIRWISE PLANNING): act on the two facts IN THEIR PRESERVED ORDER; the world
+   enforces a precondition (step-2 fact requires step-1 fact done first) so an out-of-order plan hits a REJECT
+   and must be REPAIRED by re-reading the frame order. Each step's emitted value = the (possibly revised) fact
+   content read through the maintained phase memory.
+5. **MAINTENANCE (scale-restoration) runs throughout the idle delay** so the phase facts survive without
+   external life-support (no access to originals — same anti-oracle discipline as rung 1).
+
+### Task score (graded, per episode) — the conjunction the arms are compared on
+
+Per episode: `content_ok` = both facts' contexts still resolve to the correct (revised) value through the
+maintained phase memory; `order_ok` = the two-step action executes A before B (frame); `revised_ok` = step B
+emits `val_B'` not the stale `val_B`. **`task_score = mean(step-correct over the two ordered steps)`** where a
+step is correct iff it is executed in the right slot AND emits the right (revised) value AND the world accepts
+it. This graded score (∈[0,1]) makes every organ's contribution visible and CI-able. Chance is stated per arm.
+
+### PATH not presence (LESSON 10) — each organ verified ON the execution path, not merely present
+
+The ablation set below IS the path check: removing organ X must drop the specific sub-metric X feeds.
+
+- **maintenance on path:** MAINTENANCE-OFF must drop `content_ok` (the store is keyed on the maintained phase
+  recall; if K collapses the key mismatches → wrong value).
+- **frame on path:** PHASE-ONLY and BRIDGE-SHUFFLED must drop `order_ok`.
+- **revision on path:** REVISION-OFF must drop `revised_ok` (step B emits stale value).
+- Plus a **structural PATH assertion** printed before arms run: the phase-only order reader's code cannot reach
+  the SU(2) bank (empty closure, no `pair_stat`/`su2_U`/`pairwise_write_read` symbol); and an **algebra check**
+  `‖U_A U_B − U_B U_A‖_F > 0` while the commutative phase sum `θ_A+θ_B − (θ_B+θ_A) = 0` — substantiating
+  "U(1) fails order by algebra." Both asserted, recorded in JSON.
+
+---
+
+## FACTORIAL / ABLATION ARMS (all one-persistent-process, same manifest)
+
+Cumulative ladder (for Q3 help-or-neutral) + leave-one-out ablations from FULL (for Q2):
+
+| arm | maint | frame | selection | revision | planning | intended behaviour |
+|---|---|---|---|---|---|---|
+| **MINIMAL** | – | – | – | – | – | facts erode, order lost → floor |
+| **+MAINT** | ✓ | – | – | – | – | facts survive; order still lost |
+| **+FRAME** | ✓ | ✓ | – | – | – | order preserved too |
+| **FULL** | ✓ | ✓ | ✓ | ✓ | ✓ | everything composes |
+| MAINTENANCE-OFF | – | ✓ | ✓ | ✓ | ✓ | facts erode across delay |
+| FRAME-OFF | ✓ | – | ✓ | ✓ | ✓ | order lost → two-step fails |
+| PHASE-ONLY | ✓(no content) | – | ✓ | ✓ | ✓ | **must fail fact-content half** (phase content removed) |
+| FRAME-ONLY | – | ✓ | ✓ | ✓ | ✓ | **must fail order-across-delay by algebra** (phase content removed) |
+| BRIDGE-SHUFFLED | ✓ | ✓(shuffled) | ✓ | ✓ | ✓ | phase↔frame binding scrambled → wrong fact per slot |
+| REVISION-OFF | ✓ | ✓ | ✓ | – | ✓ | stale relation persists → step B wrong |
+
+(Naming note: the task spec's PHASE-ONLY = "frame carrier removed, must fail order"; FRAME-ONLY = "phase
+content removed, must fail fact-content." Implemented as: **PHASE-ONLY** = only the phase sector operates,
+order read from phase → chance (fails order); **FRAME-ONLY** = only the frame sector operates, content read
+from frame → chance (fails content). The table row labels above bind each ablation to the half it must fail.)
+
+## MANIFEST-HASH PROTOCOL (FINAL_REPAIR discipline that fixed contract-drift)
+
+Before any arm runs, `build_manifests(seeds, n_ep)` pre-materializes, per `(seed, ep)`: the two facts
+(contexts = idle_mind patterns a,b; values), the committed order `A≺B`, the changed fact + new value, the
+idle-delay noise seed, and the localization stream seed. The whole dict is `sha256`-hashed; **every arm
+consumes the byte-identical manifest** (same world, same noise, zero RNG-consumption divergence). Hash printed
++ stored. Same-seed arms differ ONLY in which organs are wired — never in the world or noise.
+
+## PRE-REGISTERED QUESTIONS + PASS CONJUNCTION (VERBATIM — rule 7)
+
+```
+Q1 COMPOSITION (the do-the-two-sectors-compose test):
+   Q1a  FULL > PHASE-ONLY            paired CI90 lower bound > 0     (needs the frame half)
+   Q1b  FULL > FRAME-ONLY            paired CI90 lower bound > 0     (needs the phase half)
+   Q1c  PHASE-ONLY fails its half    order_ok(PHASE-ONLY)  <= chance+0.15   (order fails w/o frame, by algebra)
+   Q1d  FRAME-ONLY fails its half    content_ok(FRAME-ONLY) <= chance+0.15  (content fails w/o phase)
+   COMPOSES = Q1a AND Q1b AND Q1c AND Q1d
+
+Q2 EACH ORGAN LOAD-BEARING (no organ decorative; leave-one-out from FULL, paired CI90 lower bound > 0):
+   Q2_MAINT   FULL > MAINTENANCE-OFF   (and MAINTENANCE-OFF drops content_ok — PATH)
+   Q2_FRAME   FULL > FRAME-OFF         (and FRAME-OFF drops order_ok — PATH)
+   Q2_REVISE  FULL > REVISION-OFF      (and REVISION-OFF drops revised_ok — PATH)
+   Q2_BRIDGE  FULL > BRIDGE-SHUFFLED   (and BRIDGE-SHUFFLED drops order_ok — PATH)
+   ALL_LOADBEARING = all four lower bounds > 0
+
+Q3 NO FIGHT (composition risk — help-or-neutral, never HARM):
+   ladder deltas each paired CI90 lower bound >= -0.05 (neutral-or-better):
+      d1 = (+MAINT) - MINIMAL
+      d2 = (+FRAME) - (+MAINT)
+      d3 = FULL     - (+FRAME)
+   NO_FIGHT = all three lower bounds >= -0.05 ; any lower bound < -0.05 => name the fighting pair
+   (also report: does adding revision damage content of the unchanged fact? -- collateral CI90)
+
+Q4 the honest supplied-vs-owned per-link table + does-it-hold-together verdict.
+
+COMPOSITION_HOLDS = COMPOSES AND ALL_LOADBEARING AND NO_FIGHT
+```
+
+Verdict is whatever the CIs say. A FIGHT (some d < −0.05), or a should-fail ablation that passes (Q1c/Q1d
+false because the task does not actually need that sector), is a reportable finding, not a failure to hide.
+
+## PER-LINK PROVENANCE PLAN (lesson 9 — SUPPLIED must be empty for any composition claim)
+
+| chain link | mechanism | intended provenance |
+|---|---|---|
+| perceive facts + contexts + committed order + change | manifest (world) | **WIRED** (world/manifest) |
+| maintain phase memory across delay | `norm_only` scale-restoration (rung-1 accepted) | **OWNED** |
+| select fact from context | content-addressed phase recall (`complete`/`basin_id`) | **OWNED** |
+| carry order across delay | SU(2) pairwise commitment bank (`pairwise_write_read`) | **OWNED** |
+| detect + localize changed relation | self-localized noisy-mismatch argmax | **OWNED** |
+| revise the stale fact | gated supersede write, experience-derived | **OWNED** |
+| plan + execute two-step action | generate→frame-read→execute→repair-on-reject | **OWNED** |
+| act in stateful world (accept/reject) | AssemblyWorld precondition | **WORLD** |
+| **SUPPLIED** | — | **(must be empty)** — no which-fact-changed handed, no true-order-into-carrier, no originals accessed |
+
+Any composition claim rests only on OWNED links; WIRED/WORLD links are labeled and never carry a positive
+capability claim. Ancestry: `ENDOGENOUS_BOW_R1` (scale-restoration maintenance) · `FINAL_REPAIR` (pairwise
+bank + supersede revision + planning/repair) · `idle_mind` (phase substrate) · `scaled_loop` (paired_ci). This
+prereg is committed ALONE and FIRST (ancestor of the results commit — rule 6).

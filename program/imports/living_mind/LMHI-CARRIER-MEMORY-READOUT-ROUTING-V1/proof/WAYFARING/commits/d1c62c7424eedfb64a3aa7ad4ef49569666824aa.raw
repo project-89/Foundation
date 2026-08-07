@@ -1,0 +1,23 @@
+tree f330bb331e0ceb1c994a2f4a0ca79467e9fc6345
+parent 4b5b3b45601a744a471a5e6e3cb28c94f3c16154
+author Michael <m.sharpe@project89.org> 1784334389 -0700
+committer Michael <m.sharpe@project89.org> 1784334389 -0700
+
+fold runtime: productize as local chat artifact + honest README
+
+P1: llama-cli interactive chat with --fold-kv/--fold-unfold works (fold flags
+thread through common->cparams; server-backend prefill streams the prompt in
+n_batch chunks so a pasted document folds as it prefills; EOF-spin fixed in the
+fork). P3: FOLD_RUNTIME_README.md — what it is, build-from-fork, flags, measured
+results (flat 44.5-46 t/s + ~13 GB to 1M ctx; needle 9/9 with unfold; KL bands),
+plainly-stated known limits, bring-your-own-GGUF note, and a DO-NOT-PUBLISH-YET
+banner (internal until provisional-filing sequencing clears, NOVELTY_MAP §3).
+P2 (gated C3-L graph rung) reported precisely blocked — invasive kq_b+mass-gate
+graph surgery whose KL gate is un-measurable on the current memory-thrashing
+host; host-side Sigma-k2 is already plumbed, only the graph read remains.
+
+Fresh confirmation on the shipped binary (fold-bench needle A/B): stock recalls
+BLUE-7391, fold-only misses (needle blurred into bins), fold+unfold restores
+exact recall. Fork code: llama.cpp commit 55774b894.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

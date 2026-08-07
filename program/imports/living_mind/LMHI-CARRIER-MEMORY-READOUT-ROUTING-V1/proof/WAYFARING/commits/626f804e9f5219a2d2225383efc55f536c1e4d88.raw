@@ -1,0 +1,15 @@
+tree b5197326e3b0f72e9160dbe926f2a773a99ca09b
+parent 4951d37312845e23fde41ae6e564a5c38fd5c9b8
+author Michael <m.sharpe@project89.org> 1785531995 -0700
+committer Michael <m.sharpe@project89.org> 1785531995 -0700
+
+WRITE-GATE-2 calibration RIG + raw + log (nine burned cells only; no scoring substrate built)
+
+Fits tau_1/tau_2/tau_4 on the nine burned calibration cells and on nothing else, exactly as
+prereg 4951d373 section 7.2 froze: vacuity check FIRST (none vacuous), then the balanced-accuracy
+maximiser over midpoints of consecutive distinct margins, ties to the smallest tau, 12 sig digits.
+212 cues = 140 novel (y=1 iff persists under the beta=0.5 oracle carve) + 72 catalogue (y=0),
+35 positives.  W3 not run: RETIRED ON A PROOF.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

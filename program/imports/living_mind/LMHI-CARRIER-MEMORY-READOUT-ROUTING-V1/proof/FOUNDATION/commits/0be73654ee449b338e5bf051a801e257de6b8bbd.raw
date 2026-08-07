@@ -1,0 +1,24 @@
+tree c8d0db32d4c0a8f4f70bb18ec805a584d01bb337
+parent 0b9eb6e7a126a6375aaa4e91bfa66d5cf7652f60
+author Michael <m.sharpe@project89.org> 1784483169 -0700
+committer Michael <m.sharpe@project89.org> 1784483169 -0700
+
+LM-HELLO-V3: dev readout — VEHICLE REPAIRED (flux breaks the v2 wall) but V3-COLLAPSE, localized: ANY K-drift collapses the fragile reservoir read
+
+Development readout (3 seeds; every instrument iteration disclosed, runs 1-4 +
+artifacts): (1) the flux readout REPAIRS the vehicle - BPTT 0.993 where v2's
+terminal readout capped 0.382; frozen-K arm 0.646 non-collapse over floor
+0.380; all calibration gates pass. Ring latches unwritable at window scale
+(0 flips at kappa<=6) - dropped by their own gates. (2) STATIC TOKEN =
+V3-COLLAPSE at trust caps 0.02 AND 0.005 - but the post-hoc norm-matched
+random-drift control (randk 0.35-0.50) collapses IDENTICALLY to the EP and
+shuffle arms, so the collapse is NOT EP-specific: the reservoir's flux
+competence is knife-edge fragile to any K motion, and the reservoir ORACLE
+(0.993) already ties BPTT (no room for learning to add). The tutelage wall is
+pinned: terminal readouts STARVE (v2); flux readouts SATURATE + FRAGILIZE
+(v3). The existence proof needs feasible AND reservoir-insufficient AND
+drift-robust - not found in the disclosed budget. ELIG doubly untriggered.
+No frozen token; fresh separately-assigned FATAL-capable referee next.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

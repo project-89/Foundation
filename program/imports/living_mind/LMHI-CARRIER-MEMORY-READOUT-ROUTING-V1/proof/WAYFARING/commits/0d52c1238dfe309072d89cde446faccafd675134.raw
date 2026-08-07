@@ -1,0 +1,20 @@
+tree 48cfde942438c2276f0dfdcfed4143e07c6ab9cf
+parent 514375cf6786c029d5e2cc825e3d424e0e6fda23
+author Michael <m.sharpe@project89.org> 1784616231 -0700
+committer Michael <m.sharpe@project89.org> 1784616231 -0700
+
+V12 LAYER-SIGNAL: verdict + per-layer table + analysis (E2B replicates on deployment artifact)
+
+Shipped fold-kv scorer measured on v12 q3km via ROWDUMP. Content signal REAL at
+fold layers 11/17/23/29 (paired dAUC CI excludes zero vs deranged-target null;
+best layer 23 +0.169 [+0.117,+0.223]); layer 5 = DEAD-BUT-LOUD (d+0.006 flat
+null, raw cosine 0.234 outbids 3 of 4 live layers) -- the E2B layer-4 pathology
+reproduced. v12 prior = PRIMACY (layer 5), flipping E2B's recency as predicted.
+Row-argmax top-1 ~0 everywhere; span-mean (W~16) lifts layer 23 to 0.131 vs 0.049
+null. Retrieval premise SURVIVES on the deployment artifact; sector still not
+deployable (~13% ceiling). Alignment token-for-token verified (5774==5774).
+
+Implied trigger change = SPEC ONLY (drop layer 5 / per-layer contrast / span-mean);
+nothing enabled, shipped defaults re-verified unchanged by re-run.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

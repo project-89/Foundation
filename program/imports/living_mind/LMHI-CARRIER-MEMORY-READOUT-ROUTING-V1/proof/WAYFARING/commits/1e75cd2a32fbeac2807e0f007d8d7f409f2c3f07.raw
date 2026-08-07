@@ -1,0 +1,29 @@
+tree 4ce3fdce9b14a39493013309d2a4ae91796915df
+parent 2049780bce9a07b98a367810f1bfead499495b8f
+author Michael <m.sharpe@project89.org> 1785398862 -0700
+committer Michael <m.sharpe@project89.org> 1785398862 -0700
+
+v0.3 stage 5: frontier report regenerated from v0.3 sources, --check green
+
+Referee repair item 9's carry-forward: the v0.2 report's source-derived construction
+was ruled PASSING and is preserved. Strengthened in v0.3 — the generator REFUSES TO
+RUN unless validate_v0_3.py passes in FULL (interpreter lock, dialect self-test, both
+schemas, every immutable identity, every cross-object join), not merely the schema
+layer as in v0.2.
+
+395 lines, zero absolute filesystem paths, --check green: the committed report is
+byte-equal to a fresh generation modulo the timestamp line.
+
+Sections: the referee disposition and the six v0.3 non-claims; two typed layers with
+the four gate-text/state-machine contradictions tabulated; capability coverage in both
+directions; the full adjudication delta with the referee's twelve named-collision
+links; identity stats and all five authority-none rows named; four status axes with
+the divergence object; seven architecture gaps plus the routing/linkage
+reconciliation; typed evidence per rung for all 54; the adversarial suite table; and
+the ASCENT earned/unearned wording verbatim.
+
+Also improved LM-I8's goals_covering_no_rung entry, which had shown generated-union
+boilerplate instead of the actual finding: its emptiness is INHERITED from LM-R11, so
+no architecture predicate exists anywhere beneath it and nothing under it can close.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

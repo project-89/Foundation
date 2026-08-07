@@ -1,0 +1,26 @@
+tree afcbf700491d638f309a27d391f63111d410c655
+parent 053bda12183e87050a140f18e55a5c7b78188026
+author Michael <m.sharpe@project89.org> 1783284634 -0700
+committer Michael <m.sharpe@project89.org> 1783284634 -0700
+
+foundation: L1 DIRECT CHECK verdict — H-STIFF-VIOLATED as frozen (ANNEAL 2.5% vs ±2% band); layered: CONSOLIDATE IN-band 0.9933, size-trend rising to 1, the pre-disclosed ~2% geometric floor is the suspect; NOISE_REGIME = LOCAL-THERMALIZED (band-selective defense REFUTED)
+
+Frozen token recorded verbatim: H-STIFF-VIOLATED (ρ_ANNEAL=0.9752 misses the frozen ±2% band by
+0.5%). NO relabeling. The layered record:
+  • ρ_CONSOLIDATE = 0.9933 (IN band, 0.67% dressing) · ρ_ANNEAL = 0.9752 (2.5%) · ρ_NOISE = 0.699
+    (breaks O(1) as predicted; x_sw meas 0.257 vs pred 0.18) · CONTROL(thermal β=2/π) ρ≈0 (fully
+    renormalized, as predicted). The dressing PHYSICS is quantitatively right in both directions.
+  • G3 size trend: ρ_CONSOLIDATE 0.9822→0.9897→0.9933 (L=16/24/32) — rising TOWARD 1.
+  • The builder's PRE-RUN honest-gap named exactly this failure mode: a ~2% GEOMETRIC FLOOR
+    (helicity sums all bonds incl. ~2% dead core; K_eff averages surviving only — an apples-to-
+    oranges denominator), with ρ_ANNEAL sitting at the band edge in the smoke. Disclosed BEFORE
+    the verdict — the v1-edge-memory pattern, this time caught in advance.
+  ⇒ NEXT (a NEW prereg, not a rescue): the apples-to-apples variant (Υ and K_eff over the SAME
+  bond set) adjudicates floor-vs-real-dressing. Until then [H-STIFF] carries the VIOLATED token
+  at the ANNEAL point + the in-band CONSOLIDATE result.
+  • SECONDARY (a real finding): NOISE_REGIME = LOCAL-THERMALIZED — the L1 scoping's pivotal
+    untested gap resolves AGAINST the band-selective defense: NOISE dresses local bonds (naive
+    x_sw=D/4K). [H-STIFF] can hold ONLY via cold-phase evaluation — the A9′ cycle's CONSOLIDATE/
+    ANNEAL phases — never during NOISE. Sharpens, does not kill, the bridge.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,47 @@
+tree 65fa0f8955f05f5959c0e028bd556e779522fce4
+parent c4d483871ef60c1e3a35e5ca8288b8d35d25f30e
+author Michael <m.sharpe@project89.org> 1784934569 -0700
+committer Michael <m.sharpe@project89.org> 1784934569 -0700
+
+analysis: holonomy-arithmetic recollection audit — adjudicated (5 lenses)
+
+Adjudicates Michael's from-memory recollection of the holonomy/arithmetic,
+minimum-energy-write, slow/fast K, BKT power-law memory, memory-vs-routing,
+frame-trajectory, planning, and Shannon-CLR/Fiedler/alpha claims.
+
+Headline findings (all re-read at source, not relayed):
+- NO experiment has ever stored a sequence of length >= 3 in a physical
+  carrier and recovered it after any elapsed time. Write exists at L=3 with
+  no delay (final_repair.py:483, single_roundtrip 1.0); retention exists at
+  L=2 across a 400-step eroding delay with truth sealed
+  (composition_repair.py:64,178,280). Never joined.
+- Non-gradient write CONFIRMED: lmh_winding_results.json threshold d*=1.0
+  (0.0 below, 1.0 at and above through d=10), while eqEP/FHEP/BPTT/random
+  all sit at the 0.3333 do-nothing row. It has NEVER fired endogenously.
+- Compute-basis claim CONTRADICTED: CharacterLattice.lean:40-60
+  no_variable_angle_product + GaugeRooting.lean:80 rooted onto our own bond;
+  zero semiring/monoid structure in Rung0_Substrate; intake spec REJECTs the
+  counter-machine sufficiency argument.
+- "Power-law memory at BKT" CONTRADICTED at 2/pi: edge_memory_v2_results.json
+  labels beta=0.63662 BULK (alpha ~1.8-2.1, tau_e ~1.06); POWER-MARGINAL only
+  for beta >= 1.12, censored at 2000 for beta >= 1.6.
+- Memory-vs-routing tradeoff CONTRADICTED: routing_check_results.json spans
+  tau_e 0.59 -> 600 across three coupling regimes while routing stays at
+  chance in all three (0.126/0.133/0.126 vs 0.125).
+- Fiedler channel is NOT the router: unnormalized L vs D^-1/2 A D^-1/2, write
+  law vs read operator, and Fiedler is a (mean-projected) GRADIENT while the
+  router's power is exactly the non-gradient part. Unbuilt seam named:
+  d B_fb / d K on the random-walk operator (canon_metrics.py:235-243).
+- No CLR/Fiedler dependence in the alpha derivation (alpha_cert.py:24-38).
+- Consolidated shelf: 20 validated-or-proven mechanisms in no live rig
+  (12 from SUBSTRATE_FRONTIER + 8 new here).
+- Correction to SUBSTRATE_FRONTIER row 31: the odd variable s_ij is never
+  manufactured; usage_signal is already exactly symmetric (cos even, K
+  symmetry enforced at nds1_stream_v1_kernel.py:106-107), verified
+  numerically.
+- Dominant next experiment = the sequence-retention splice (L x DELAY sweep),
+  explicitly ranked ABOVE the currently-planned NDS-2.
+
+Dev tier. No Living-Mind rung, no canon claim.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

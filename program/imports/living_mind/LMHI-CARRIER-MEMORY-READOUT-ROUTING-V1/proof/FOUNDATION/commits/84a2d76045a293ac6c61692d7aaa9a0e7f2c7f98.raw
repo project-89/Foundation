@@ -1,0 +1,21 @@
+tree 1d9874a47677ee575129f619b732a2c2bd85cc2b
+parent 18d566f824cb311f2c2c8684284562e700d9d15c
+author Michael <m.sharpe@project89.org> 1783180891 -0700
+committer Michael <m.sharpe@project89.org> 1783180891 -0700
+
+foundation: BAND INTERSECTION — verdict: PHASE-RESOLVED NESTING (the two headline claims never collide)
+
+Engine D ≡ toy T (same Langevin convention, verified kuramoto.rs:111,114 vs instrument :209);
+invariant β=K/D. NOISE (β 1.08–2.00) maps OUTSIDE EP-viability (β_crit≈2.7–3.4, T_crit=0.152
+[0.144,0.173], 17-arm sweep); ANNEAL (32–60) + CONSOLIDATE (∞/217) far inside — confirmed by
+direct simulation (NOISE-mapped temps FAIL; ANNEAL-mapped 0.0130 posts the BEST ratio in the
+sweep — mild settling noise helps). The viability edge sits INSIDE the legality band, splitting
+it hot-legal (escape) / cold-legal (gradient learning): the A9′ cycle time-multiplexes D at
+fixed K — criticality (K-side) and EP-dies-hot (D-side) are about different axes. Verdict
+projection-robust (per-bond vs per-node ~16× disagreement, same side either way). Honest
+moderators recorded (soft shoulder; hot arms retain ~half-strength descent). PRESCRIPTION:
+gate EP measurement on the A9′ phase flag; D_anneal=0.05 clears by ≥11.7×; D_noise=1.5 must
+never host an EP measurement. FLAG en route: deployed spectral.rs:33 still hardcodes τ=0.30
+(decalibration not propagated) + degree-form d_high — engine follow-up.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

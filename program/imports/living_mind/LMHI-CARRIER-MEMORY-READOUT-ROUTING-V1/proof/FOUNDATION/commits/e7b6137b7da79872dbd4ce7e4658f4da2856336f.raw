@@ -1,0 +1,14 @@
+tree 0265e38518462c2bc28b6b00a1d39eb171a4e303
+parent bf5c46a52f775b41a124e06a3609ca94ed621854
+author Michael <m.sharpe@project89.org> 1784438357 -0700
+committer Michael <m.sharpe@project89.org> 1784438357 -0700
+
+LM-HELLO: committed session handoff event (author complete, development-tier)
+
+Durable handoff record under program/events. Status complete; validation
+./foundationctl check PASS + smoke gradchecks. Next: fresh separately-assigned
+referee (able to return FATAL) before any freeze; >=5 seeds for a frozen verdict;
+vehicle-family question returns to Michael.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

@@ -1,0 +1,19 @@
+tree 17a989fdd049a8cace5ba0a612048506937cc202
+parent 459aa59563e69d100b4ed8a1dfcfb785bdbfd229
+author Michael <m.sharpe@project89.org> 1781990372 -0600
+committer Michael <m.sharpe@project89.org> 1781990372 -0600
+
+α read-out cert: 1/α_BKT = 137.032 from the Lean-built R₀ (honestly labeled)
+
+certs/alpha_readout/alpha_cert.py — standalone numpy+scipy, mirrors the α paper's verification:
+  α_BKT = R₀(2/π)^4 · (π/4)^(1/√e + α/2π)  (self-consistent) ⇒ 1/α_BKT = 137.032051 (−28.8 ppm
+  from CODATA 137.035999). The 1/R₀⁴ = 118.32 star-vertex skeleton (z=4) is ~97% of ln(1/α).
+
+This ties the kernel-clean R₀ (Foundation/Rung0_Substrate/Bessel.lean) to the marquee constant.
+HONEST: "no fitted parameters" but NOT zero inputs — IMPORTED 2/π + SELECTED z=4; the measured
+1/137.035999 needs a further VP/LCE step whose first-principles coefficient is OPEN (not
+parameter-free). Consistent with the errata pass.
+
+SCAFFOLD_STATUS + STATE updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

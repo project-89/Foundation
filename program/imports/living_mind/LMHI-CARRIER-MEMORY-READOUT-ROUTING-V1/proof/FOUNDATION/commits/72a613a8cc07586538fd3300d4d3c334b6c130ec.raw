@@ -1,0 +1,27 @@
+tree 7ae9c320658582d38a3b12079b1d82ca91b5958a
+parent 4ab2904a8ff99c433359b48032f89e91728f889f
+author Michael <m.sharpe@project89.org> 1783370155 -0700
+committer Michael <m.sharpe@project89.org> 1783370155 -0700
+
+foundation: z=4 ASCENT — GATE COMMIT (referee's 3 blockers fixed + live-twist arm first-class; smoke ALL PASS; every token now reachable)
+
+FIXES (all validated in smoke): (1) incoherence guard — BINDS requires a DIRECTION-RELEVANT wall
+(ceiling-if-UP / floor-if-DOWN); a floor tight under an UP ascent ⇒ RUNS-AWAY + guard_fired; (2)
+μ_top direction-filtered — parity/connectivity rejections excluded, only direction-relevant wall
+rejections count; (3) prediction⇄token reconciled — floors-only DEFAULT now RUNS-AWAY every seed
+(the spurious-BINDS latch is dead; the honest null reachable); + locality-stability arm (r_local
+3/5/8; a z=4 halt must be locality-STABLE to count); (4) LIVE-TWIST first-class — conserve_budget
+mode (ΣK fixed at z-free K_BKT·E_seed, per-bond K dilutes), direction logged per step (smoke shows
+genuine UP/DOWN turnover). Anti-smuggling grep-assert passes (no literal 4, no diamond).
+
+SMOKE VALIDATIONS OF THE ARITHMETIC: 4c-enabled at D_ref=D* ⇒ BINDS at z_bar=5.000, ceiling tight,
+μ=0.298, dir UP — the hand-derived z≈5 ceiling reproduced dynamically (readout, not hardcode).
+Floors-only ⇒ RUNS-AWAY. Unconstrained ⇒ RUNS-AWAY (z 2.1→21).
+
+LAUNCH (prereg-sanctioned reduction, documented): the decisive subset first — seed-init srs +
+random-sparse, annealed, budget-mode static+conserve (the live twist IS the experiment), r_local=5
+core with the locality sub-sweep deferred to the winning config per the amendment; 4c enabled at
+the z-free D_ref = D* = 3.19573 (the keystone's frozen geometry-blind operating point). Full
+cross-product (~327h) explicitly NOT run; the reduction is scoped in the ⚠ amendment.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

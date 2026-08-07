@@ -1,0 +1,48 @@
+tree 12171a7fb05eb3a93007143250e0c08a1e5545eb
+parent b7ec66c75d3853a3fe26c2f80ddda94fbb3a79a1
+author Michael <m.sharpe@project89.org> 1776381575 -0700
+committer Michael <m.sharpe@project89.org> 1776381575 -0700
+
+Phase 1.e planning artifacts: correlation analyzer + gate/scope-limit designs
+
+Three design-and-analysis deliverables for the L1-steered backprop
+rewiring sequence (LIVING_MIND_V2 §5). All three target the work that
+follows the apr17_race_fix_smoke completion.
+
+scripts/analyze_u_correlation.py
+  Python analyzer that parses the per-step text log (U=/U5= fields) and
+  correlates U(t) trajectories against per-checkpoint eval Δ from
+  eval_metal_matrix reports. Computes Pearson + Spearman over
+  per-checkpoint windows with configurable size (default 1000 steps).
+  Tags the hypothesis result: SUPPORTED if r ≤ -0.3, REFUTED if r ≥ 0.3,
+  WEAK otherwise. Optional matplotlib plot of U vs Δ side-by-side.
+  Smoke-tested against the in-progress apr17 run (step 15K checkpoint).
+
+docs/U_AS_GATE_DESIGN.md
+  Rewiring design for freeze/unfreeze/growth predicates to read U
+  instead of flash_quality + capital. Includes:
+    - Current gate state and its diagnosed failure mode
+      (flash_quality is a recognition signal, not a routing signal)
+    - Target predicate with EMA-filtered U and self-calibrating Otsu
+      thresholds (bootstrap constants provided for cold-start)
+    - Decision matrix for 3-of-5 vs 5-of-5 based on correlation
+    - Growth trigger rewiring: loss-stagnation → sustained high U
+    - Spawn-acceptance gate with rollback mechanism (new)
+    - 7-phase migration plan, each phase gated on no-regression
+    - Risk inventory: noise, bootstrapping, fixed-point, growth coupling
+    - 5 concrete success criteria for the rewired system
+
+docs/SCOPE_LIMITED_BACKPROP_DESIGN.md
+  Three-level scope-limiting design per §5.4:
+    - Level A (batch scalar): grad_scale = clamp(u_filtered, 0.1, 1).
+      One-line change. Ship first.
+    - Level B (per-sequence): plumbs bridge retrieval per-sample.
+      1-2 week refactor; defer if Level A wins.
+    - Level C (per-token): Metal kernel extension to accept mask[B,T],
+      mixes batch U with per-token CE as the confusion signal.
+  Includes compute-savings estimate (~60% at Level A), Adam interaction
+  risk, feedback-loop mitigation, and 4 success criteria.
+
+All three artifacts gated on apr17 run completion + correlation analysis.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

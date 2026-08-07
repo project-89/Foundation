@@ -1,0 +1,16 @@
+tree cfac5fb6ae60704805f601ef130099309ef03187
+parent b88e9bdfb3dc01a7da83d50588f71be1b37acd59
+author Michael <m.sharpe@project89.org> 1784926003 -0700
+committer Michael <m.sharpe@project89.org> 1784926003 -0700
+
+analysis: preregister the NDS1 burn-in re-score
+
+Alone-and-first preregistration for re-scoring the discarded [0,10*tau_x)
+window of GT's NDS-1 construction with the unchanged frozen instrument, via
+deterministic replay behind a hard custody gate.
+
+States up front that the LIVE burn-in transition count (1) is already
+derivable from the committed raw, that the QUENCHED burn-in count is not
+recorded anywhere, and that a null is the expected and publishable outcome.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

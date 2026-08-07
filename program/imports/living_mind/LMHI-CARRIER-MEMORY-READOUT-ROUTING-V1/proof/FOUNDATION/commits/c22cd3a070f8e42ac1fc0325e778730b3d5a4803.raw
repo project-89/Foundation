@@ -1,0 +1,24 @@
+tree 1d13af510b7eb5abf5c079e74db47fcba6905973
+parent e95f06097eaeb4d48012cf95e50a45b0489fcdaf
+author Michael <m.sharpe@project89.org> 1782197429 -0600
+committer Michael <m.sharpe@project89.org> 1782197429 -0600
+
+foundation: scope Theorem-L arc — SOURCE-VERIFIED finding that canon Thm 7.1 is circular
+
+Scoping the chosen Theorem-L arc surfaced (and I verified directly from the canon)
+that "Theorem 7.1 (coherence ascent)" does NOT derive dC/dt≥0: its proof
+(canon/v4_2026-02-14/01_coherence_capital_product_theorem.md:740) reads "Item (1)
+is exactly assumption (A10.2)", and A10.2 (line 720) assumes dC/dt ≥ δ₊. So the
+central "one law" bakes ascent into a hypothesis; LaSalle is not used in 7.1 (the
+genuine Lyapunov content is the auxiliary Thm 7.2, Lohe/Kuramoto consensus).
+
+Reframes the arc to the GENUINE Lyapunov-descent law:
+  (1) Kuramoto gradient-flow descent dH/dt = -‖∇_φ H‖² ≤ 0 (LT-02 core; provable now),
+  (2) LaSalle on mathlib Dynamics/OmegaLimit+Flow+PicardLindelof (real contribution),
+  (3) H-descent → C-ascent.
+mathlib survey: omegaLimit/isInvariant_omegaLimit/nonempty_omegaLimit_of_isCompact_absorbing,
+Flow/IsInvariant, IsPicardLindelof, tendsto_atTop_ciSup all present; LaSalle/Lyapunov absent.
+
+No Lean change this commit — STATE.md scoping record only.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

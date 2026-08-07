@@ -1,0 +1,51 @@
+tree 1880569653474d77b4c72c80f2f22f7d7fd29831
+parent 1932a1f9e808aeb5352c722257cd4c2832b92285
+author Michael <m.sharpe@project89.org> 1783635384 -0600
+committer Michael <m.sharpe@project89.org> 1783635384 -0600
+
+foundation: FROZEN TOKEN — PHYSICS-DECORATIVE + PASSIVE-KERNEL. A generic random reservoir beats our critical trained lattice by 2.25× at the one task the settle exists for. All three seeds.
+
+THE HEADROOM VERDICT (joint constraint satisfaction, g=1.000 genuinely-joint, greedy-unsolvable,
+raw drive CANNOT solve it; four arms behind ONE identical EP-trained mouth at matched ACTUAL DOF 36/36/36/36):
+    J0  our architecture (critical, EP-trained medium)   = 0.379
+    J1  no-settle (drive clamp only)                     = 0.126
+    J2  shuffled TRAINED couplings                       = 0.368
+    J3  generic random reservoir, same constraint bonds  = 0.854   (ρ* swept: 0.6/0.9/0.6)
+    chance = 0.040.  Per-seed J3 = 0.863 / 0.837 / 0.863 — it wins EVERY seed, decisively.
+
+THREE READINGS, all forced:
+1. SETTLE-IS-INERT does NOT fire. The settle genuinely computes: 0.379 vs 0.126 no-settle (3×), 9.5×
+   chance. RECURRENCE DOES WORK. The lattice is not decorative as a *mechanism*.
+2. PASSIVE-KERNEL fires. Shuffling the EP-TRAINED couplings costs nothing (0.379 → 0.368). Corroborated
+   by the training telemetry itself: EP moved the medium by ‖ΔK‖=0.274 on ‖K_init‖=19.156 — 1.4% — for a
+   1.8% loss improvement. EP-training the MEDIUM is decorative on this task. (EP training the MOUTH is
+   not in question; the mouth is trained in every arm.)
+3. PHYSICS-DECORATIVE fires, and worse than the name suggests: our physics is not merely non-load-bearing,
+   it is ACTIVELY WORSE than generic random couplings — by 2.25×, every seed.
+
+DISCLOSED ASYMMETRY (a limitation, NOT a defence): per prereg §2's anti-strawman clause we swept N3's
+spectral radius to its BEST value and pinned N0 at K_CRIT by doctrine. So the comparison is "our lattice
+AT CRITICALITY vs a random reservoir AT ITS OPTIMUM." We handicapped ourselves with our own Edge Law. The
+fair follow-up is to sweep N0's operating point too. If N0-at-best still loses, the physics is genuinely
+worse. If N0-at-best matches N3, the finding becomes "CRITICALITY IS THE WRONG OPERATING POINT" — which
+is itself major, and CONVERGES with today's independent result that separation lives in the ORDERED phase
+(monotone in coupling, optimum stiff, not at the edge, not at 2/π). Note N3's own optimum ρ*=0.6-0.9 is
+sub-critical/ordered — the same direction. Two independent rigs now point away from the critical band as
+the computational operating point.
+
+THE COMMON (classification) TASK VOIDED ITSELF — raw drive decodes at 1.000, the RAW-HEADROOM gate fired,
+the ceiling confound confirmed exactly as §0/§1.1 predicted. That guard is what W2-STANDS lacked.
+
+PROVENANCE OF THE RESULT: before the strawman fixes this same rig returned LATTICE-DOES-WORK off three
+rigged nulls (J1 read random phases, N2 shuffled an UNTRAINED K, N3 carried NO constraint bonds). It
+passed its own smoke, pre-cert, EP gradcheck (1.7e-11) and six-token self-test. Only a referee instructed
+that "a review finding nothing is a FAILED review" caught it. Adversarial SCORING is not adversarial
+CONTROLS. With honest nulls the answer inverted completely.
+
+WHAT SURVIVES UNTOUCHED (theorems do not depend on the architecture being good): the EP theorem
+(Scellier–Bengio at T=0; our certified finite-T form), the CLR gradient-flow theorem and its unification
+with EP (one score identity, two objectives), the cancellation lemma, the binding atom, the growth ops,
+the Zeeman/mouth isomorphisms, the binding⊥separation trade-off law (this verdict CONFIRMS it), and the
+entire physics sector (α / BKT / gravity — no margin here contains z=4, K_BKT, R₀ or α).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

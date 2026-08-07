@@ -1,0 +1,26 @@
+tree 1ae9d808c5b1329a034d5f1f75ebf4ce5d508e55
+parent 69c6cfe856bc5c9daba3952edd780ac2f6cabe5b
+author Michael <m.sharpe@project89.org> 1782973586 -0700
+committer Michael <m.sharpe@project89.org> 1782973586 -0700
+
+foundation: general-Iₙ Bessel family — LT-57 Thm 4.1 spectral-ratio recursion PROMOTED carried→proven (55→58 nodes)
+
+VERIFIED (build green 8517 jobs; gen_views gate green, 58 nodes, all 57 proven ⊆ AXIOM_ALLOWLIST,
+no sorry, rung-clean; #print axioms on In_recurrence / spectralRatio_recurrence =
+[propext, Classical.choice, Quot.sound] — independently re-run):
+
+NEW Foundation/Rung0_Substrate/BesselFamily.lean — the general von Mises Bessel family:
+  • In n K = (1/π)∫₀^π e^{K cos θ} cos(nθ) dθ, with In_zero/In_one tying it to the existing I0/I1 tree
+  • In_recurrence — the three-term recurrence (n+1)·Iₙ₊₁ = (K/2)·(Iₙ − Iₙ₊₂), proven by a single
+    FTC-2 in θ (boundary e^{K cos θ} sin((n+1)θ) vanishes at 0, π) + product-to-sum
+    (2 sin x sin y = cos(x−y) − cos(x+y)) — no differentiation under the integral needed
+  • spectralRatio n K = Iₙ/I₀ with r₀ = 1, r₁ = R₀ = C
+  • spectralRatio_recurrence — LT-57 THEOREM 4.1 PROMOTED carried→proven:
+    r_{n+2} = r_n − (2(n+1)/K)·r_{n+1}; every spectral ratio is determined by the coherence
+    C = r₁ and the coupling K alone (e.g. r₂ = 1 − 2C/K by one application)
+
+EntropySpectrum.lean: carried-scope notes annotated "(PROMOTED: BesselFamily.lean)" — first
+carried item the migration loop has un-carried. LT-53's λₙ = 2πIₙ transfer-matrix reading stays
+carried context (the 2π cancels in every ratio).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

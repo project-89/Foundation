@@ -1,0 +1,26 @@
+tree bb74221806fdc72b8c17cdda0212cf9b1185c58b
+parent 9b4c3ebcad9b6e1e02461752a5fde45dcc9adb6b
+author Michael <m.sharpe@project89.org> 1784613495 -0700
+committer Michael <m.sharpe@project89.org> 1784613495 -0700
+
+retained-key signal: VERDICT (a) SIGNAL EXISTS + metric wrong -- and layer 4 is a flat null
+
+Offline, no trigger. E2B python fold path (chosen for raw key/query tensors).
+64 facts, M=5661 retained rows, owner layers 4/9/14.
+
+- Content signal REAL at layers 9/14: paired AUC delta vs a DERANGED target
+  +0.14..+0.22, bootstrap CI excluding 0. (b) and (c) both ruled out.
+- Folding did NOT destroy it: pre-fold true-attention-geometry upper bound
+  (0.833 AUC) does not beat the retained-key cosine (0.728) materially.
+- LAYER 4 = FLAT NULL (delta +0.004 [-0.013,+0.021]) with the HIGHEST raw
+  cosines -- it outbids the layers that work. Drop it from the index.
+- Prereg's AUC null of 0.500 was MIS-SPECIFIED (positional scorer gives 0.83
+  AUC at 0.00 top-1); corrected in the open with a derangement control.
+- Learned probe: best AUC anywhere (0.924, +0.218) and WORST top-1 (0.033).
+  Ranking, not peaking. Not the fix on its own.
+- POST-HOC: 32-row span-mean is what moves top-1: 0.115 -> 0.197 vs 0.000 null.
+- Honest ceiling ~20%. Premise survives; a tau tweak does not rescue it.
+- Preserved negatives: whitening WORSE than cosine; unrope/prerope match_space
+  is a mathematical no-op; positional prior is RECENCY here vs PRIMACY on v12.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,16 @@
+tree 195467c69ac6123803bda09afd50c5a570230d2a
+parent a5e9ced47c0b3401d83ae12f676401ab3957e28a
+author Michael <m.sharpe@project89.org> 1784580690 -0700
+committer Michael <m.sharpe@project89.org> 1784580690 -0700
+
+LMH EP-gap: prereg + vendored lm_hello snapshot (commit 17b55406) BEFORE stats
+
+EXP-LT-217. Pre-registers the EP-vs-BPTT learner-gap decisive experiment
+licensed by the v4 ring gate: is the certified equilibrium-contrast flow's
+LEARNER-FAIL (full 0.20 vs BPTT 0.907) an OPTIMIZATION problem or a STRUCTURAL
+gap? Discriminators: the stay-at-solution probe (sharpest), trajectory
+gradcheck, schedule sweep. Vendored rig is a verbatim snapshot; no runtime
+import crosses the frozen-foundation boundary.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

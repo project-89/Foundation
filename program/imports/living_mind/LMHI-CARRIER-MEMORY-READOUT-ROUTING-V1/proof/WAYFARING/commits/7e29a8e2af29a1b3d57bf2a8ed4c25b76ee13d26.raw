@@ -1,0 +1,39 @@
+tree 7c0d28d406539caeb5e9f2ae22a1b1a300798125
+parent 18e4ea4545fdc5d720f5dfda70c1439cd52af2ec
+author Michael <m.sharpe@project89.org> 1785193397 -0700
+committer Michael <m.sharpe@project89.org> 1785193397 -0700
+
+runner-trust: census (13/62 engine) + golden vectors RUN — 2/10 FAIL, both diagnosed
+
+The recent science does not run off the Rust library: 13 of 62 capability rows
+are engine-evidenced; ~35 ran on 169 standalone NumPy rigs.
+
+NEW, first-hand: the Python<->Rust conformance suite is not merely stale — forced
+to run it is RED. 8/10 pass, 2/10 fail, both exactly diagnosed:
+  - spectral_constants: the vector froze tau_PLM = 0.7, the R0 erratum literal.
+    arccos^2(0.30320246)/arccos^2(0.7) = 2.52035 vs observed D_low ratio 2.52049.
+    The check is correct; the artifact is stale.
+  - canon_clr_step: CouplingField::uniform seeds k_fast, the Python generator
+    seeds k_slow — offset exactly K_slow_init = 1.0. Physics agrees to 2.2e-7;
+    the CONTRACT diverges.
+`cargo test --test cross_validation` has been unreachable for 60 days, brought
+down by 11 stale ReconsolidationConfig literals in an unrelated binary.
+
+Divergences: 6 UNKNOWN-parity sites (Kuramoto A-vs-B — 18 production binaries on
+the unvectored path; winding x6; decoder stack; gauge wiring; SU(2) expmap;
+capital_proxy). living_K_step reconfirmed a PURE RADIAL RESCALE (cos = 1.0 exactly,
+by algebra, both impls) — LIVING_ERODES erodes only norm.
+
+Lean sovereignty HOLDS and is machine-enforced: 255 nodes / 254 proven / 0 sorry /
+0 off-allowlist axioms / 0 cert premises / 0 extern / 0 axiom decls. The
+living-mind drift was NOT a violation — but the four labels appear in exactly one
+doc and one Rust table nothing reads.
+
+Corrections issued: the C04 "0 hits, cannot be checked by anyone ever" verdict is
+WITHDRAWN (stale-checkout artifact — the descent is proven on main at 4c5ffba);
+"cross_validation fails to build" is narrowed; compute_d_replay content-resonance
+is NOT REPRODUCED (absent, not disabled).
+
+First action: unbreak cargo test, then adjudicate the two failures in writing.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

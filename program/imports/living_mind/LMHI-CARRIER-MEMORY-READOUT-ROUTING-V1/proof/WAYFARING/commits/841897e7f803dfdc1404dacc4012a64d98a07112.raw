@@ -1,0 +1,53 @@
+tree 7fcf492afbf6564fb2b83947834ff944afe759ce
+parent b8900e60b8474e2a794b9adbb878082bcd5785d8
+author Michael <m.sharpe@project89.org> 1785190252 -0700
+committer Michael <m.sharpe@project89.org> 1785190252 -0700
+
+NAR-1 AMENDED design: rewritten to the bounded/aperiodic/content-sensitive/both-halves bar
+
+Design doc only. Not a prereg, not evidence, not run.
+
+Amends RECURSION_AND_UNIFICATION_2026-07-27.md section 5, which would have
+accepted blow-up (the 3.1e3 entry is exponential divergence of a linear
+system, not a stream) or a metronome (parallel metric reporting instead of
+ordered hard stops).
+
+- System: two frustrated Kuramoto rings N=12, internal dynamics exactly
+  -dE/dtheta, all asymmetry in a bilinear gauge-invariant probe seam
+  (lambda family, S identical at every lambda), delay tau_d.
+- Delay: PRIMARY = pure lag. Eroding trace demoted to arm T2 with the
+  kernel-realizability trap addressed explicitly (Erlang/linear-chain trick
+  gives a finite-dim ODE that may re-admit a quadratic Lyapunov function;
+  preregistered LMI feasibility check, stated as sufficient-only).
+- Nonlinearity: boundedness is structural (compact torus + a-priori bound on
+  theta-dot computed at build time). Blow-up is replaced by three named
+  tokens: BLOWUP-NUMERICAL, RUNNING-PHASE (relative winding), DESYNC.
+- Scan replaces the 2x2: two planes (lambda x tau_d, eps x tau_d) with DDE
+  characteristic roots computed two independent ways, rigid-rotation zero
+  modes quotiented out, and the predicted stability boundary overlaid on the
+  empirical one as a preregistered check in both directions (subcritical /
+  wrong-fixed-point / Hopf mismatches pre-named).
+- Verdict ladder with absolute precedence and hard stops:
+  (i) reject blow-up, (ii) reject periodic AND quasiperiodic, (iii) bounded
+  aperiodic recurrence vs IAAFT surrogate null + second labeller,
+  (iv) causal on both legs AND on the delay history (history ablated by
+  buffer-mean, not by tau_d=0) with paired BCa CIs and a sham control,
+  (v) cue-dependent successors: CC = I(next;cue|current) with permutation
+  null, PLUS the weather discriminator (between/within invariant-measure F
+  statistic, persistence beyond 5/lambda_max). Cues are sub-label by
+  construction so clause (v) is falsifiable rather than degenerate.
+- Pre-run falsifiability gate F1-F10: each clause must be shown CAPABLE of
+  firing on this carrier (F3 Lorenz-passes/surrogate-fails, F4 carrier census
+  rejecting a forest label graph) before any scientific run.
+- Pre-written expected negative (oscillator), expected false positive
+  (WEATHER: bounded chaos, cue-insensitive), probability budget, and the
+  explicit list of what a full pass would NOT establish (dev tier, no
+  Living-Mind rung, no destination generation, nothing carved).
+- Dependencies: NO dependency on theta_lattice.py, by design (its scalar
+  :694 and vectorized :760 engines denote opposite neighbors, verified at
+  source; every directed phase-lag result there is uninterpretable until
+  parity is repaired and unit-tested on non-uniform K and non-zero alpha).
+  ASCENT is optional and forbidden inside the Stage-A loop; BCH is suspended,
+  not falsified, and has no bearing either way.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,33 @@
+tree 1ebf6b6557345e489122be4403a979996a9cf5af
+parent 5294f7db6de3d6e2807856545cd34234ef6ce1bb
+author Michael <m.sharpe@project89.org> 1784667536 -0700
+committer Michael <m.sharpe@project89.org> 1784667536 -0700
+
+lean port: six LMH first-wave + learning-law nodes (lightweight lane)
+
+Ports the compiled staging project's six zero-sorry nodes onto the junction
+authority, rewired to import the REAL Foundation modules instead of staging's
+vendored copies:
+
+  PlaquetteCurvature  sums-vs-products (load-bearing: J_z != 0 non-degeneracy)
+  CharacterLattice    no variable angle-product (the IMPOSSIBILITY direction)
+  MatrixBond          SU(2) fixed-connection reciprocity (energy-symmetry only)
+  BondTwistAlgebra    data/control separation (load-bearing: twistedTwist_active;
+                      inert leg cites frozen kuramotoEnergy_antisym_eq_zero)
+  NullBroadcast       NULL-BROADCAST zero projection (reuses frozen Cancellation.symPart;
+                      antisymmetry DERIVED via eligibility_antisym; non-vacuity witness present)
+  GduPrecondition     transition symmetry FROM Clairaut on the energy, not assumed
+
+Pins verified unchanged vs staging (toolchain v4.31.0-rc1, byte-identical
+lake-manifest.json); the five vendored dependency files were byte-identical to
+the junction's real ones apart from provenance headers, so no statement drift
+and no reconciliation was needed.
+
+lake build: 8549 jobs, success, zero sorries.
+#print axioms on all 23 declarations: [propext, Classical.choice, Quot.sound].
+
+Lightweight lane: Lean files + Foundation.lean imports + the port doc only.
+No STATE.md / packet / event / claim changes. The experimental findings these
+theorems accompany remain dev-tier pending referee.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,63 @@
+# WINDING-TRAINABILITY — RESULTS: winding memory is EQUILIBRIUM-BORNE (all frozen tokens adjudicated)
+
+**Date:** 2026-07-20 · **Tier:** development / scout (EXP-LT-217). Prereg (frozen BEFORE statistics):
+`WINDING_TRAINABILITY_PREREG_2026-07-20.md` (commit a279c3f3). Rig `scripts/analysis/lmh_winding.py`;
+artifact `scripts/analysis/lmh_winding_results.json`; log `lmh_winding_run.log`. Dev-tier: awaits
+foundation import + FATAL-capable referee; no self-frozen verdict.
+
+## 0. INSTRUMENT ERRATUM (disclosed first — invalidated one full run)
+
+The first `--all` run (2026-07-20 ~17:35) ran with a **sign bug in `drift()`**: the pair term returned
+`sin(b_i) − sin(b_{i−1})` = **−∂Φ/∂θ** (gradient ASCENT on the coupling energy; anchor/drive terms were
+descent-correct). Symptoms: settled states unwound (Q3 native_holds_intended = 0.147, ridge 0.218) —
+directly contradicting the kernel-certified PD-basin theorem (`anchoredUniformCycleHessian_posDef`),
+which is what exposed the bug. The BPTT torch oracle reused the same flipped drift, so the FHEP↔BPTT
+gradcheck could not catch it (both consistent with the wrong physics). Fix: `drift()` and
+`bptt_grad_phi()` corrected to `g_i = sin(b_{i−1}) − sin(b_i) = +∂Φ/∂θ_i`; FHEP's compensating
+`return −est` dropped (post-fix gradcheck cos(FHEP,BPTT) = **+1.0000** at both probe points). Buggy-run
+numbers appear NOWHERE below; `lmh_winding_results.json` was regenerated from scratch. Sanity checks
+post-fix: all three sectors hold from jittered inits; ring energy monotone-decreases under settle.
+Prereg §4's probe numbers (σ≈0.2 unwinds; d*≈7) were taken with the buggy ascent dynamics and are
+superseded by the fixed-physics values below.
+
+## 1. Adjudication of the FROZEN tokens (gates from prereg §3, untouched)
+
+| token | frozen bar | measured | verdict |
+|---|---|---|---|
+| Q1 WRITE-BY-CONNECTION | law ≥0.75 and within 0.15 of ceiling | eqEP 0.333, FHEP 0.333, BPTT 0.333, random 0.333 | **does not fire** |
+| Q1 WRITE-STIFF (negative) | BPTT ceiling < 0.5 | BPTT 0.333 | **FIRES** |
+| Q1 WRITE-BY-DRIVE | ≥0.9 success above finite d* | d* = **1.0** (0.5→0.0, 1.0→1.0, monotone above) | **FIRES** |
+| Q2 HOLD-LEARN | eqEP and FHEP retention ≥0.9 | eqEP 1.000, FHEP 1.000 (BPTT 1.000) | **FIRES** |
+| Q2 PROTECTED | noise-free = 1.0 and barrier > 0 | noise-free 1.0; barrier_straight = **1.133 J**; σ* = none found (retention 1.0 through σ=0.5, 0.9 at σ=0.8) | **FIRES** |
+| Q3 EQUILIBRIUM-READABLE | native exact and ridge ≥0.95 | native_holds_intended 1.000; ridge holdout **1.000** (180 states, 3 balanced classes) | **FIRES** |
+| **EQUILIBRIUM-BORNE (headline)** | Q3 ∧ Q2-PROTECTED ∧ (A ≈ B, no transient advantage) | all fire; eqEP ≡ FHEP on every sub-test (hold 1.000 = 1.000; write 0.333 = 0.333) | **FIRES** |
+
+Gradcheck: cos(FHEP, BPTT) = 1.0000 (random_phi, twisted_phi) — FHEP is truncated-BPTT, PASS.
+cos(eqEP, BPTT) = 0.65 / 0.96 — the equilibrium contrast is partially aligned, as expected.
+
+## 2. Reading (matches every prereg §4 prediction in direction)
+
+1. **WRITE-STIFF confirmed at the ceiling.** The 0.333 = exactly the w*=0 row (cold settle is already
+   q=0); w*=±1 never written by ANY law including exact BPTT. The connection gradient cannot cross a
+   sector boundary from the cold basin — write is **not a connection operation**. (Predicted.)
+2. **Write is a state injection, and it is CHEAP post-fix: d* = 1.0** (bond scale J=1, h=8) — not the
+   buggy-probe d*≈7. One-J-scale per-site drive toward the target config writes any sector at 100%.
+3. **Both certified laws HOLD perfectly and identically** (1.000) — no kick-out, no transient advantage.
+4. **Topological protection is STRONG in the fixed physics:** barrier 1.133 J between adjacent sectors;
+   single-kick σ up to 0.5 retains 1.000 (0.9 at σ=0.8). The prereg's "modest protection" expectation
+   was an artifact of the ascent-dynamics probe.
+5. **Equilibrium read is perfect** (native holonomy exact by construction on settled states; linear
+   ridge 1.000 holdout at the settled state).
+
+**Headline: winding memory and gate competence DISSOCIATE on the equilibrium/transient axis** —
+`LMH_EP_GAP`/FHEP found gate competence transient-borne (equilibrium EP walks away; FHEP holds it);
+winding is equilibrium-borne (equilibrium EP suffices everywhere FHEP does; the settled sector carries
+the memory). Analog lens (prereg §5): READ and HOLD need only settle-and-measure (analog-native);
+the sole non-equilibrium cost is the WRITE, a d≈J per-site drive pulse. The winding register is
+**analog-native for storage/recall; write = one drive pulse**.
+
+## 3. Files
+- `scripts/analysis/lmh_winding.py` (rig, sign-fixed; erratum documented in-line)
+- `scripts/analysis/lmh_winding_results.json` (post-fix artifact, complete)
+- `scripts/analysis/lmh_winding_run.log`
+- Non-claims: single-ring numpy motif at n=16; float-precision instrument; dev-tier.

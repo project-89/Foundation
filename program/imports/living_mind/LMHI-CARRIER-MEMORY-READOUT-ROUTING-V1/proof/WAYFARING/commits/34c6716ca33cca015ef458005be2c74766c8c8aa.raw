@@ -1,0 +1,68 @@
+tree 58572362707679c7186d9e9876c18697bccfd3bf
+parent 1f4ae3be5bc60b3dec654d39edbbd20051eaeac1
+author Michael <m.sharpe@project89.org> 1778816807 -0700
+committer Michael <m.sharpe@project89.org> 1778816807 -0700
+
+LM-17 Phase 6 final: apply-scale is the dominant lever, V4 marginal at high scale
+
+Five-measurement Phase 6 sweep on v9 step_249999, SQuAD dev:
+
+Arm                                   apply-scale  n    win rate
+V3 baseline                                5         100   0.460
+V4 Option A (one-hot rebuild)              5         100   0.450
+V4 Option B (soft-decay rebuild)           5         100   0.460
+V3 control                                50          30   0.600
+V4 Option B (high scale)                  50          30   0.633
+
+Diagnosis from the sweep:
+
+1. V4 conjunctive retrieve is architecturally sound. All isolated
+   mechanism probes pass (schema, anatomy, discrim 19× better than V3,
+   retrieval correctness 0.99 top-1, 8/8 aggregator unit tests).
+
+2. The win-rate ceiling at default apply-scale is NOT at retrieval routing.
+   V4's 19× discrimination produces ZERO per-question win-rate change at
+   apply-scale=5. The bias contribution to mouth logits is too small at
+   that magnitude for retrieval-routing improvements to surface.
+
+3. Bias magnitude is the actual production lever. Going from scale=5 to
+   scale=50 lifts BOTH V3 and V4 win rates by ~0.10-0.13 on n=30. The
+   bridge-to-mouth bias channel was operating below the threshold needed
+   to express retrieval routing's contribution.
+
+4. V4 still marginally helps at sufficient bias magnitude. At scale=50
+   on n=30: V4 = 0.633 vs V3 = 0.600 (+0.033, single question swing).
+   Suggestive but not statistically decisive at small n.
+
+## The deeper insight
+
+The LM-24 closure journal phrased the basin-selection bottleneck as
+"canonical fingerprint retrieval" — at the encoding layer. The full
+Phase 6 sweep shows this was incomplete: the bottleneck is "retrieval
+encoding × bias magnitude". V4 fixes the encoding; --flash-plan-apply-scale
+fixes the magnitude. Either alone falls short; both produce the largest
+gain.
+
+## Honest LM-17 status
+
+PASS (architectural):
+  - V4 schema, anatomy, write, retrieve all isolated-test-validated
+  - Discrimination passes ≤0.25 threshold by 11× margin
+  - Retrieval correctness passes ≥0.95 threshold
+
+PARTIAL (prescriptive):
+  - V4 alone does NOT solve win-rate at default settings
+  - Marginal contribution at high apply-scale (+0.03, n=30, indistinct from noise)
+  - Dominant lever: bias magnitude, not encoding
+
+Recommendation: promote LM-17 mechanism layer to VALIDATED. Retract the
+prescriptive claim that V4 alone fixes win-rate. Note --flash-plan-apply-scale
+as the dominant production lever; V4 as a small persistent multiplier.
+
+## What's next (if continuing)
+
+Sweep apply-scale on n=100 with V4 active to find sweet spot. Pre-register:
+V4 with optimal apply-scale should pass ≥0.55 on n=100, satisfying
+original Phase 6 criterion via the magnitude lever.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,34 @@
+tree 560097ad904aa93f8d1093bfd1af4361c2e901ce
+parent 6f2b9845fafa3d6010a4ed8a672d78c7ce485d4a
+author Michael <m.sharpe@project89.org> 1783399709 -0700
+committer Michael <m.sharpe@project89.org> 1783399709 -0700
+
+foundation: FLASH VERDICT = FLASH-ROUTES-BUT-TRIVIAL (frozen) — THE OVERLAY WORKS (ID-keyed ceiling 1.000) but the SUBSTRATE FINGERPRINT can't key it (fp=0.088 < chance, d'≈1.0); the missing organ is now NAMED: a pattern-separation key-encoder (the dentate gyrus), not the raw readout
+
+FROZEN TOKEN: FLASH-ROUTES-BUT-TRIVIAL (3 seeds, gate 6f2b984). Anti-cheat A0 PASS (oracles at
+chance, memory-only fails). Results:
+  • ID-keyed ceiling = 1.000 EVERY cell — THE WIRE WORKS. A dedicated content-addressable overlay,
+    given clean keys, routes perfectly. The architecture (lattice=medium + Flash=wire) is SOUND.
+  • substrate-fp = 0.088 at criticality, BELOW chance 0.125, and BELOW the fixed-K baseline 0.145
+    (g_flash=−0.057); d'≈1.00 every cell (inter-key separation ≈ intra-key noise = no usable margin);
+    best fingerprint family varies (F1_raw dis/crit, F4_wind ord) and STILL fails. The substrate's
+    raw readout fingerprints do NOT separate keys across contexts.
+
+THE DIAGNOSIS (connects to WORLD_I + the LM-05 invariance tension, both PRIOR findings): this is NOT
+the medium-scrambling failure of the three in-medium mechanisms. The overlay transports fine. The
+failure is UPSTREAM: content-addressing across different contexts needs a key that is INVARIANT to
+context yet DISCRIMINATIVE across keys. LM-05's 1.000 was SELF-retrieval (same-state identity =
+trivially invariant); routing requires cross-context match, and the histogram/PLM/winding fingerprint
+discriminates in-context but collapses cross-context (d'→1). This is exactly WORLD_I
+(reference_l0_manifold_world_i): the coupling MANIFOLD holds paraphrase-invariant meaning but the
+histogram KEY discards it.
+
+FOUR ROUTING FAILs, now a precise thesis: (1) fixed-K no mechanism · (2) resonance coupling-kills-
+frequency · (3) gauge coupling-kills-phase-offset · (4) Flash — the WIRE works, the KEY doesn't. The
+substrate is a memory medium; a dedicated overlay routes IFF given separable keys; the substrate's
+raw fingerprints are not separable. THE NAMED MISSING ORGAN: a learned PATTERN-SEPARATION key-encoder
+(the dentate gyrus — expansion + sparsification + orthogonalization; or the WORLD_I coupling-manifold-
+position key) mapping substrate state -> context-invariant separable key. That is the constructive
+next test, not another in-medium mechanism.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

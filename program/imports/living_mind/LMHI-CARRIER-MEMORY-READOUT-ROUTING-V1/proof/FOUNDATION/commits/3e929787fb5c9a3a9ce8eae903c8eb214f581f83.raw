@@ -1,0 +1,29 @@
+tree 70158f25402efda4e3b7e56f023a28a1ef79e818
+parent b2ff811108a0e18f99ada7d9807d1edcacd3a227
+author Michael <m.sharpe@project89.org> 1784492047 -0700
+committer Michael <m.sharpe@project89.org> 1784492047 -0700
+
+referee: fresh-context adversarial review of LM-HELLO-V3 (read-the-flux vehicle) + v4 synthesis
+
+Part 1: reproduction bit-exact (smoke gradchecks, K-gradcheck@config 0.649, reservoir
+oracle 0.993, dev arms full/frozen_k/shuffle/randk from scratch). R1-R7 all live.
+Verdict SOUND-WITH-REPAIRS: the machine token V3-COLLAPSE and discipline are sound, but the
+localization is wrong. A control the author did not run -- ORACLE readout on each drift arm's
+OWN final K -- scores 1.000/1.000/0.993 while the delta-rule readout collapses to 0.350. The
+substrate flux is drift-ROBUST; the collapse is a READOUT-side pathology (delta-rule mouth under
+frozen epoch-0 standardization co-trained against a moving K). The 'flux competence lives in a
+narrow K-neighborhood' / 'knife-edge fragile' reading is over-attributed to the substrate. Costed
+interpretive repairs + the one missing control. Trilemma re-adjudicated. Integrity notes benign.
+
+Part 2 (v4 synthesis): FiniteTempEP + Cancellation + CONTENT_K_ENERGY FORCE the instrument/learner
+split -- the only EP-legal learner is a symmetric in-energy substrate; directed routing is inert
+in the settle. This is exactly OVERLAY sec6's N2 steering-organ hypothesis arriving from another
+direction; two design lines + three theorems converge. binding-survives-reservoir (S-R=+0.12)
+does not contradict v3's reservoir-saturation -- it names the reservoir-insufficient task (binding,
+intermediate K) v4 should use. CycleWinding explains the dead latch (topological barrier) and points
+to a soft bistable. Top-3 v4 recs with cheapest discriminating tests.
+
+No frozen token; no STATE verdict changed (referee/author separation).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

@@ -1,0 +1,22 @@
+tree 9bdcc6ded8e33b4952762f0697fbc536a7381069
+parent 38d8d39109ea6a73b644a198499bed61b6ee2587
+author Michael <m.sharpe@project89.org> 1783438173 -0700
+committer Michael <m.sharpe@project89.org> 1783438173 -0700
+
+foundation: z=4 UNIFORM-K TEST — GATE COMMIT (referee ACCEPT-WITH-REVISION applied). The test is internally gold-standard (byte-identical uniform arm, exact mean-K/degree match, order-param-matched operating point, both tokens reachable, no z=4/diamond in dynamics). REVISION: the COLLAPSE closer is DOWN-TIERED — "uniform-K ⇒ edge-transitivity" runs backwards, so a collapse licenses "uniform-K load-bearing" (necessary-not-sufficient), re-routed through OUR OWN equiangular/simplex kernel (Route E) modulo two named bridges, NOT the five-regular-nets theorem. Fires against this commit
+
+THE GAP THE REFEREE CAUGHT (§11 revision): edge-transitive ⇒ uniform-K, NOT the converse. So a
+COLLAPSE cannot license "substrate must be edge-transitive" ⇒ cannot use five-regular-nets to exclude
+z=5. CORRECTED chain: COLLAPSE ⇒ uniform effective-K required ⇒ [BRIDGE B1: K_eff=f(angle), the SCHA
+cos_eff link] ⇒ equiangular required ⇒ [KERNEL equiangular_card_le_dim] z≤d+1=4 ⇒ z=5 out ⇒ z=4
+DERIVED. Two named residual bridges this test does NOT validate: B1 (bare-K↔dressed-K↔angle — the test
+grades BARE K on a uniform torus; the z=5 mechanism is angle-induced dressed-K) + B2 (2D-XY QLRO →
+3D coordination). REVISED SEMANTICS: LOAD-BEARING = necessary-not-sufficient (needs B1+B2 as
+follow-ons); NOT-NEEDED = the cleaner keystone outcome (undercuts BOTH exclusion routes ⇒ z=4 stays
+SELECTED). "z=4 DERIVED" RETRACTED from this test's licensing; the honest ceiling = "uniform-K
+load-bearing ⇒ z=4 derivable via Route-E-modulo-B1-B2".
+
+Frozen tokens + rig UNCHANGED (same physics measured; only the interpretation corrected). Smoke 7/7
+PASS (c=0 byte-identical to V2, both tokens reachable). Runtime ~7-9h single-core.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

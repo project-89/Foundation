@@ -1,0 +1,37 @@
+tree e7a2696a47ec83f6c5a5e3ae47a245508e2ce172
+parent 8ca17eddd3254c87fb6bba216d142ed3bc68bcdd
+author Michael <m.sharpe@project89.org> 1783638582 -0600
+committer Michael <m.sharpe@project89.org> 1783638582 -0600
+
+foundation: ERRATA II — THE ROOT CAUSE IS METHODOLOGICAL, NOT PHYSICAL. "Asymmetric optimization of controls." The same flaw manufactured our best positive AND our worst negative. Both of today's headline verdicts are down-tiered.
+
+E8 PHYSICS-DECORATIVE is NOT ESTABLISHED. Verified on disk myself: (a) passive_kernel.py:1682 —
+`arms["N3"] = n3_sweep[best_rho]` with best_rho = max(...J): the random reservoir SELECTED ITS SPECTRAL
+RADIUS BY MAXIMIZING THE SCORE IT WAS GRADED ON. No held-out selection. (b) :477 — K_CRIT=0.90 is pinned
+with provenance `routing_check.py:83`, a constant calibrated for a DIFFERENT SUBSTRATE. So "our physics is
+2.25× worse than random" compares a TEST-SET-OPTIMIZED competitor against a DOCTRINE-PINNED arm at an
+imported constant. Not established. Not refuted. WE DO NOT KNOW.
+   AND N0 WAS NEVER AT CRITICALITY — so my reframe ("criticality is the wrong operating point; the critical
+band kills the learning gradient") collapses too. Not because it is false, but because the experiment never
+tested it. The sweep: "The gradient is not dead. Reject as root cause." That was reframe #7 and it died the
+way the other six did.
+
+E9 BINDING — THE PROGRAM'S ONLY POSITIVE — IS SUSPECT. binding_by_relaxation.py has exactly two arms
+(arm_joint_relax, arm_sequential). There is NO random-medium null. There never was. The single positive
+result in the mind-side arc has never faced the control that inverted the passive-kernel verdict.
+
+E10 THE SYMMETRY (the finding that matters): the SAME flaw manufactured the strongest positive (binding,
+no null; the first passive-kernel run, three hobbled nulls) and the strongest negative (PHYSICS-DECORATIVE,
+competitor swept on the test set against a pinned arm). THE BIAS HAS NO DIRECTION — it points wherever the
+asymmetry points. We were not fooling ourselves optimistically; we were fooling ourselves in whichever
+direction the controls happened to be uneven. Both today's celebration and today's despair were premature.
+FALSIFIER (specified): re-run with BOTH N0's medium coupling AND N3's ρ swept on a NESTED-CV grid at
+MATCHED SELECTION BUDGET. Structured lattice still loses ⇒ the negative is REAL. Tie ⇒ artifact confirmed.
+
+E11 For the record: K_BKT=2/π is the ONLY `kind: assumed` node in all 166. And CLR.lean:12-13, our own
+kernel, our own words: "that value is IMPORTED, and the bulk flow provably REPELS from it." Our learning
+rule provably runs away from the point our doctrine says the mind must sit at. That contradiction has been
+written in the repo, unread. It does not settle the operating-point question (E8: we never tested it) — but
+nobody should have needed a sweep to notice it.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

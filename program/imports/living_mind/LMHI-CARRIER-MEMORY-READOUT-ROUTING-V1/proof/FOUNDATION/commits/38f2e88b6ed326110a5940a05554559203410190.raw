@@ -1,0 +1,20 @@
+tree e880817d73872fffdb087c396fedf0be64bec1fe
+parent 7497a3dc72cb9b16bcbfb529f054feea65a1a51f
+author Michael <m.sharpe@project89.org> 1782193288 -0600
+committer Michael <m.sharpe@project89.org> 1782193288 -0600
+
+foundation: R₀(2/π) interval bound Stage 1 (Wallis integrals), kernel-clean
+
+VERIFIED (bash ci/check.sh green; #print axioms = [propext, Classical.choice,
+Quot.sound], no sorryAx): new Rung0_Substrate/R0Interval.lean proves the Wallis
+integrals on [0,π] — W n = ∫₀^π cosⁿθ dθ with W 0=π, W 1=0, recursion
+W(n+2)=(n+1)/(n+2)·W n (integral_cos_pow boundary vanishes since sin 0=sin π=0),
+odd-vanishing W(2j+1)=0, and the closed form W(2j)=π·C(2j,j)/4ʲ (via
+Nat.succ_mul_centralBinom_succ). Wired into Foundation.lean; registry unchanged
+(22 nodes — no NodeMeta yet, the final R₀ value theorem will be the node).
+
+CLAIMED / NOT YET DONE: Stages 2–4 of the R₀(2/π) interval bound (series bridge
+I₀/I₁ = Σ via integral_tsum; geometric-tail enclosure; interval-divide to
+|R₀(2/π)−0.30320246|<1e-9). This commit is Stage 1 (the Wallis foundation) only.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

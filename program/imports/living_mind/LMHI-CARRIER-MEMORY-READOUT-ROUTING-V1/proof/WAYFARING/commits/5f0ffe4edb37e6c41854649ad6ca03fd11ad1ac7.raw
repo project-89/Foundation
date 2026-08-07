@@ -1,0 +1,93 @@
+tree fe01789db20bc39a1fe6a0c1d7ba17a0a9cc3b38
+parent 82f197a71c933a811847a89e3c5e5a9cb5afa607
+author Michael <m.sharpe@project89.org> 1784935363 -0700
+committer Michael <m.sharpe@project89.org> 1784935363 -0700
+
+capability registry + forgetting fix: 73 cited rows, 3 verified lost retractions, 4 dead registries
+
+CAPABILITY_REGISTRY_2026-07-24.md — the single canonical list of what this program
+has established. 62 capability rows + 11 custody-defect rows, every row citing a
+file:line opened or a commit body read during the sweep. All 44 cited SHAs resolved
+with `git log -1`. Provenance is marked per row ([SRC] / [ADJ] / [COMMIT-ONLY] /
+[LEDGER-ONLY] / [UNVERIFIED]); UNVERIFIED is used 4 times rather than guessing.
+
+  THE ONE RULE: a retraction must be as easy to find as the claim it kills.
+  RETRACTED/SUPERSEDED rows stay in the table, visibly marked, linked to successors.
+  Negatives are 21/62 rows (34%): 14 FALSIFIED + 5 RETRACTED + 2 SUPERSEDED.
+
+Three lost retractions verified, of which one was previously undetected:
+  - best-of-k +0.194 -> +0.042 CI [-0.056,+0.139] (12cfd0a5, NOT on main; a0228bf5 IS)
+  - MOUTH-INERT/VEHICLE-INFEASIBLE superseded 07-20 by 7abfc612; MEMORY.md:11 uncorrected
+  - NEW: lohe R2 "confirmed non-equilibrium channel" voided next day by 74b1d9e5
+    (LOHE_DRIVEN_R3:14 = MIXED/FRAGILE); still standing unmarked in the ledger at
+    reference_dynk_campaign_2026_07_17.md:43. A third instance of the same mechanism.
+
+Two upstream lens claims CORRECTED by direct read:
+  - LM-29 is `status: PROPOSED` in its own header while its promotion log (:251),
+    00_LM_INDEX.md:87, commit 899db42d and LM-30:27 all say VALIDATED/PASS_PRIMARY.
+    A `grep "^status:"` census of the canon returns the wrong answer for that entry.
+  - LM-28/29/30/31 are NOT absent from every index — they are fully indexed in
+    00_LM_INDEX.md, which the upstream sweep excluded from its corpus. They are
+    absent from the five 2026-07-era indexes only.
+
+Highest-value recovery: CAP-009 / LM-30 — a criteria-frozen, pre-registered test
+that turns R0cos + vMF bwd + LM-28 + L0 Shannon-CLR on SIMULTANEOUSLY, written
+2026-05-20, in no 2026-07 index, and apparently never run. It is a written instance
+of exactly the integration step LIVING_MIND_ROADMAP:743 says never happens.
+
+16 rows recovered whose only home is a commit message; 8 of those are hard negatives
+(incl. an impossibility result, the GIT falsifier firing NEGATIVE, and an adversarial
+negative against K_BKT=2/pi). The negatives were least likely to be indexed.
+
+FORGETTING_FIX_2026-07-24.md — the autopsy and the protocol.
+
+  A protocol already existed FOUR times over and all four rotted, at four dates:
+  00_LM_INDEX.md (2026-05-28), CURRENT_STATE.md (content-frozen; the one 07 commit is
+  a timestamp bump), experiment_registry.yaml (2026-04-19, zero "2026-07" strings),
+  id_reservations.jsonl + theorem_experiment_matrix.md (2026-03-30). The two commands
+  AGENT.md makes mandatory are unmodified since 2026-02-13.
+
+  Why they rotted — three defects, each verified at source, none behavioural:
+    D1 registry-safety.yml sits at coherence_lattice/.github/, but the repo root is
+       wayfaring/ and has no .github/ — Actions never read it. Decorative since day one.
+    D2 .githooks/ is not at the repo root and core.hooksPath is still the default, so
+       the hook was never installed and a relative path could not resolve if it were.
+    D3 both gates trigger on edits to research_registry/** — so NOT updating is free
+       while updating means fighting 84 pre-existing lint errors (verified, exit 1).
+  A gate that cannot fire is indistinguishable from a gate that passes.
+
+  The fix inverts D3: a commit whose message carries a verdict token MUST touch
+  CAPABILITIES.yaml in the same commit — silence is what fails. Four asserts:
+  --verdict-gate, --resolve (citation must resolve; the integrity-scar guard),
+  --reachability (fails when a VALIDATED row is on main and its superseder is not —
+  fires TODAY on best-of-k and the Mouth), --drift (default-off sites + alias
+  collisions). Reading surface is GENERATED, never hand-maintained.
+
+  Stated honestly and up front: this WILL rot too unless main is merged forward, the
+  CI gate moves to the repo root, and the hooks path is made absolute. A markdown
+  table maintained by goodwill is precisely what already failed four times.
+
+Scar-at-the-bottom: 237 docs scanned, 23 mechanically flagged, 12 genuine after
+removing prereg/design docs, 5 hand-verified. The larger and more dangerous class is
+SILENT supersession — 7 verified docs with a live positive headline and ZERO warning
+marker anywhere in the file, incl. BESTOFK_VERIFIER_2026-07-18.md:17 which still
+reads "TEST-TIME UTILITY CONFIRMED". Minimal fix: a banner at the TOP of the
+superseded doc, written in the same commit, enforced by a --banners assert.
+
+Also registered as custody defects: foundation/ is a separate repo with NO remote,
+gitignored at .gitignore:81, 1056 commits, invisible to every `git log --all` sweep
+of the parent; the running ledger is 315,722 bytes outside git (111 files, "fatal:
+not a git repository"); and two EMPIRICALLY_SUPPORTED -> HYPOTHESIS re-tiers survive
+ONLY as an uncommitted working-tree diff that a `git checkout` would silently revert.
+
+Placement: docs/analysis/, not research_registry/ — stated and argued in the fix doc.
+research_registry/ has the better schema but is red (84 errors), content-frozen since
+April, and has never once used its own superseded/RETRACT vocabulary (0 of 189
+theorem entries). Migration condition is explicit: move it there once the CI gate and
+hooks path are fixed and the lint baseline is frozen. Until then that move only hides
+it faster. 00_LM_INDEX.md should be REOPENED, not replaced — it already holds LM-04
+and LM-13 as visible retractions.
+
+Dev tier. No Living-Mind rung, no canon claim, no theorem tier created or changed.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

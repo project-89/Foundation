@@ -1,0 +1,35 @@
+tree 56f4787bf9cadf69cfe65695a160dfad06ef436d
+parent 4eec262744b1f897399a55ba1e71a4c1b6437dac
+author Michael <m.sharpe@project89.org> 1783377883 -0700
+committer Michael <m.sharpe@project89.org> 1783377883 -0700
+
+compression: geomkv contrast-oracle scripts, calibration/hard-set audits, summarization benchmark harness
+
+- clr_optimize/geometric_kv.py: add query-landmark selection, contrast-residual
+  discriminant-preserving summary path, content_medoid summary mode (with
+  matching test coverage in test_geometric_kv.py)
+- clr_optimize: add chart_phase.py + tests, add uv.lock
+- new scripts/contrast_oracle_gradients.py + contrast_twopoint_estimator.py:
+  gradient-oracle contrast scoring for the 16K hard-set (Roadmap C1a/C1b),
+  plus score_geometric_kv_signature_gate.py and local/cloud runner scripts
+  (run_contrast_oracle_16k.sh, run_twopoint_parity.sh,
+  launch_contrast_oracle_gemma4_26b_16k.sh, launch_c1oracle_with_failover.sh,
+  retry_c1oracle_until_capacity.sh, cleanup_c1oracle_vm.sh)
+- scripts/validate_geometric_kv_logits.py: substantial extension (695 lines
+  changed) for the CE/logit validation harness
+- cloud launchers: pin transformers==5.5.0 (was >=5.5.0); ce_validate watcher
+  script switched to tmux session + direct stdout logging instead of
+  backgrounded nohup redirection
+- new scripts/benchmarks/summarization/: prepare_prompts.py + generation/
+  validation/analysis scripts and launchers for the real-text (Gatsby/Moby
+  Dick) summarization benchmark, testing whether geometric KV compression's
+  O(1) closure claim holds outside the repeated-prompt diagnostic
+- new docs: COMPRESSION_PLAY_DISTILLED_2026-07-06.md (theory + empirical
+  record + roadmap), docs/CALIBRATION_AUDIT_2026-07-06.md (constant
+  provenance audit), docs/HARD_SET_AUDIT_2026-07-06.md (adjudication of the
+  six 16K samples resistant to every compression actuator tried so far)
+- journal/2026-05-14-geometric-kv-16k-closure-transfer.md: journal entry on
+  16K closure-transfer results
+
+Excluded: scripts/benchmarks/summarization/.cache/ (gitignore-style download
+cache of public-domain source texts, regenerable via prepare_prompts.py).

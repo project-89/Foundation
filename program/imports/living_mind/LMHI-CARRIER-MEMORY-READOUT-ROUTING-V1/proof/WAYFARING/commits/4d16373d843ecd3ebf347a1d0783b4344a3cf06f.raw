@@ -1,0 +1,28 @@
+tree 4b9c67955a9568ac1debadfe4178034c59b1a80d
+parent 912f23d443a28949dd5c082a3daeabc3cca9f8d3
+author Michael <m.sharpe@project89.org> 1776461623 -0700
+committer Michael <m.sharpe@project89.org> 1776461623 -0700
+
+apr21 500K orchestrator: eval + qualitative + 5-run summary
+
+Overnight pipeline for the 500K scaling run. When apr21 exits
+(~22-35h from launch):
+  1. Quick health gate + FREEZE/UNFREEZE stats with trigger breakdown
+  2. Evals at 9 milestone checkpoints (100K / 150K / 200K / ... / 499999)
+     Sparser than apr20's every-5K because we care about trends, not
+     per-checkpoint detail.
+  3. U correlation analysis with 5000-step rolling window
+  4. Qualitative generation bench — 10 diverse prompts on final
+     checkpoint, output saved to out/apr21_qualitative/samples.txt.
+     This is the first place we ask "did more training improve
+     generation quality?" — the answer to the user's core question
+     "does the organism produce coherent language?".
+  5. Five-run side-by-side (apr17/18/19/20/21) with freeze stats
+     and Δ trajectory at matching steps where available.
+
+Polls every 5 min (vs 60s for apr20) since this run is 10× longer.
+
+Exits with a "next steps" summary pointing to A100_SCALING_PLAN.md
+for the port decision or the data-path investigation fallback.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

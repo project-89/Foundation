@@ -1,0 +1,28 @@
+tree 7f6f279258e936f0ab814c1a03ceb0a53e8ed384
+parent 654c44c41670bd28579f4922e7255d66bb2a5c51
+author Michael <m.sharpe@project89.org> 1782196143 -0600
+committer Michael <m.sharpe@project89.org> 1782196143 -0600
+
+foundation: R₀(2/π) interval bound COMPLETE (Stage 4) — kernel-certified flagship node
+
+VERIFIED (#print axioms Foundation.Bessel.R0_two_div_pi_bound = [propext,
+Classical.choice, Quot.sound], no sorryAx; gen_views: 23 nodes, axiom + rung gates
+pass): the marquee cert→derived task is done. New theorem
+
+  R0_two_div_pi_bound : 0.3031 < R0 (2/π) ∧ R0 (2/π) < 0.3033
+
+with registry node node_R0_value (rung 0, proven). Combines the Taylor-remainder
+enclosures I0_taylor_le/I1_taylor_le with π ∈ (3.1415, 3.1416) (Real.pi_gt_d4 /
+pi_lt_d4 ⇒ 1/π ∈ (0.3183, 0.31832)) and the remainder C ≤ 1e-7 to pin I₀,I₁ to
+rational intervals, then bounds the quotient. So R₀(2/π) = 0.30320246 to the cert's
+tolerance and is decisively NOT the 0.2975 erratum — now a KERNEL theorem-violation,
+not merely a cert failure. Registry regenerated 22→23 nodes (committed).
+
+The whole chain (Wallis → enclosures → value) is axiom-free beyond the mathlib three
+and uses NO integral_tsum (finite Taylor + Real.exp_bound + Wallis — cleaner than the
+OPEN_DERIVATIONS series-bridge plan).
+
+NEXT (cheap, now that the R₀ machinery exists): α_BKT=137.032, the LT-186 ratios,
+the Bessel-ratio roots; optionally tighten R₀ to 1e-7 with pi_gt_d20/lt_d20.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

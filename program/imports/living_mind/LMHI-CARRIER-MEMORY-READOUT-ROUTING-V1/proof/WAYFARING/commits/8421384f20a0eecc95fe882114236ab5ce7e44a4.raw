@@ -1,0 +1,21 @@
+tree cc81dea5e446acf60f45995e5c8b761c339fd0d6
+parent e369d85be48b59ad5b3494e006ed4b642e1f2101
+author Michael <m.sharpe@project89.org> 1777323872 -0700
+committer Michael <m.sharpe@project89.org> 1777323872 -0700
+
+Mechanism A' wiring: call site + telemetry + --bridge-pin CLI flag
+
+Wires CouplingField::consolidate_bridge_pin into the L1 lattice step()
+on the same cadence as Mechanism A (consolidation_interval=200),
+configured via new --bridge-pin CLI flag (default OFF).
+
+Validated empirically (apr51, 22,400 frozen+pinned steps):
+- K_inter converges to K_BKT=2/π in 5 ticks (1000 steps)
+- Bidirectional restoring force confirmed (force flips sign
+  as K crosses K_BKT, classical RG fixed-point behavior)
+- 974,278 cumulative pin updates fired with zero errors,
+  zero S2 escape pulses
+- Substrate L1=393→482 nodes during pinned operation
+- Steady-state oscillation amplitude ~5% around K_BKT
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

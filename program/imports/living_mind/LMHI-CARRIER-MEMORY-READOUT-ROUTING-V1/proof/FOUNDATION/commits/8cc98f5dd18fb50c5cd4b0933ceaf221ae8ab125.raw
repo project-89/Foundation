@@ -1,0 +1,8 @@
+tree e53eb2373aaaefd2080e66ca4e4c050acffb213c
+parent 017a9e8f81ac68d59787fc4ec90b0e25c52e5785
+author Michael <m.sharpe@project89.org> 1783561960 -0600
+committer Michael <m.sharpe@project89.org> 1783561960 -0600
+
+foundation: MULTI-BAND × NPD CAPACITY — GATE COMMIT (referee PASS + all 7 punches fixed): the recovered apr66/67 thread, now fairly testable. THEORY: capacity law m≈2.8·√n_eff (Fisher@r=R₀(2/π)) · matched-DOF sign law Φ(K,ρ) with ρ*(3)≈0.49 (answer NOT presupposed; ρ measured reported-only in the rig) · retrodicts the 1.000→0.904 finest-tier degradation · KEY FINDING: the archived 3-band engine had NO cross-band coupling — Q2 (the B3 value-transform) is genuinely NEW physics, never built. RIG: matched-DOF+budget asserted in code (48==48, rel_err 0) · metric PRE-CERTIFICATION hard-gated first (the anti-PPL clause — every metric must detect its plant and reject its null) · causal cross-band control (0.874 on / 0.000 off) · margin-based Q2 adjudication (exact-transform plant → WORKS, identity → TRIVIAL-COPY, random → NO-TRANSFORM — all reachable) · knee-interior guard + honest UNRESOLVED token for Q1 · deterministic (digest e72fa1c4 across PYTHONHASHSEED). Tokens: Q1 {BANDS-BUY-CAPACITY / BANDS-EQUIVALENT-TO-SITES / BANDS-HURT / UNRESOLVED} · Q2 {CROSS-BAND-TRANSFORM-WORKS / TRIVIAL-COPY / NO-TRANSFORM}. Verdict ~60 min, fires against this commit when the CPU frees
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

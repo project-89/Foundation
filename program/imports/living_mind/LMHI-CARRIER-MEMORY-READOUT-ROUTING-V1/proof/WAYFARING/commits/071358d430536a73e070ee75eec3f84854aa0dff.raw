@@ -1,0 +1,61 @@
+tree 3d6787d246db730427254ae6d9fc467ebf9278cc
+parent 1f2b6a7de3254a7596216dcd971602da4c38bb59
+author Michael <m.sharpe@project89.org> 1785571049 -0700
+committer Michael <m.sharpe@project89.org> 1785571049 -0700
+
+CC-1 RUNNER BUILD CHECK (internal dry-run, ALONE, code-free): BUILD-DEFECT, 10 numbered, no redesign
+
+Internal build check of the frozen CC-1 runner @ 1f2b6a7d against the closed contract (prereg
+c004771a + amendment-1 835cafbb + amendment-2 c0c0b294, CONTRACT-CLOSED at 4cf226dc), written
+before the short external (GPT) BUILD review. NOTHING WAS RUN beyond what the standing rules allow:
+py_compile, --self-check, --main twice for the REFUSAL paths only (both refused before any scaffold
+existed, exit 1), and a six-line numpy reproduction of amendment-2's E1.a enumeration. No census, no
+catalogue call, no relaxation, no search, no cell, no pilot; docs/analysis/cc1_raw still does not
+exist and no budget manifest exists at the frozen path.
+
+WHAT PASSES. The 27 frozen strings were compared MECHANICALLY, not eyeballed: FROZEN parsed out of
+the runner with ast.literal_eval, every fenced line re-extracted from the three documents, all 27
+byte-identical, each found in its declared document and in no other, 6/11/10 split as amendment-2
+requires. I additionally ran the check the runner's own freeze_check does NOT do -- carry-set
+COMPLETENESS by name against amendment-2's list: missing = [] and extra = [] in all three documents.
+17/17 retired strings uniquely located and absent. The fresh six parsed out of the FRESH HAMILTONIANS
+string equal the code list in order, with reserve ((4,3),0) and pilot ((4,4),6006); CENSUS CELLS order
+equals SELECTED; denominators 13/7, 7/4 incl. anchor, 6/6, 19/13 all asserted; the grid arithmetic
+mirrors build_catalog:183-193 exactly. E3's four plateau clauses are all implemented with the
+BASIN-JITTER arm included and any-new-tuple-defeats-plateau enforced from any arm; A2 precedence is
+correct in code; every count carries a Hamiltonian denominator. MAIN's refusal was proven by reading
+the path AND by invoking it. Self-check cannot reach build_catalog -- AST call-graph closure from
+mode_self_check touches only si.build_substrate, bb.codeword, ss.q_candidates. The three wrappers
+were checked against the vendored source: build_catalog really does resolve ss.full_seed and the
+module globals relax/certify, the signatures match the positional call sites, each returns the
+original's exact value, all restored in a finally. Resume is idempotent with no double counting.
+E1's numpy claim reproduces independently (numpy 2.3.4, indices [69,36,70,43,16,15], four distinct
+twist pairs, (2,4) already scored), so the committed-list remedy the runner carries is warranted.
+
+THE TEN DEFECTS. D1 a budget-exhausted batch DISCARDS every tuple it certified -- BudgetExhausted
+raises out of the middle of build_catalog, basins stays [], and run_realization ignores the returned
+`certified` list, which can silently defeat SEARCH-UNION-GROWS whose frozen completeness precondition
+is NONE. D2 CENSUS-HAMILTONIAN-DRIFT / CERTIFIER-IDENTITY-DRIFT are whole-process aborts, not the
+per-cell VOID-and-continue the frozen string specifies; no VOID state exists anywhere. D3 the BUDGET
+LADDER's long-iteration diagnostic column is never computed. D4 the three contract documents are
+CLI-overridable in MAIN and their bytes are never pinned, so the byte-identity gate reduces to "some
+file you name contains these 27 lines". D5 "B0 reproduces production" is asserted on the q-window
+only, never on the module's own production knobs. D6 the frozen Method-B RNG streams collide with
+themselves at >= 10 basins and with the unstructured arm inside the selected 13; rng_seed provenance
+is therefore not unique and the runner does not disclose it. D7 resume is per-cell-complete only and
+a resumed cell escapes the identity guard entirely. D8 union_members double-counts the nested rungs
+and is the primary sort key. D9 the union ordering cites a VOIDED clause. D10 the budget manifest is
+being made the vehicle for a Method-B design parameter chosen after the pilot is seen.
+
+D1-D5 should be fixed before the external reviewer spends its budget; D6-D10 are disclosure and
+precision repairs. No redesign, every fix local, and no improvisation was found that moves a measured
+number in a favourable direction. The handoff note tells GPT to attack the instrumentation seam and
+the incompleteness path and not to re-check the frozen strings.
+
+LM-R1 stays NOT OPENED, E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WRITE-GATE-2's abort is not
+re-adjudicated, no family-wide rate is quoted. foundation/ untouched; the untracked
+shannon-calibration files are not ours and were never touched; the runner is unmodified by this
+check -- this document names defects, it does not fix them.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

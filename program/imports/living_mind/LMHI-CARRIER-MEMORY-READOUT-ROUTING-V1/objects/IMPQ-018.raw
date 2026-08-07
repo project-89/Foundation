@@ -1,0 +1,166 @@
+# PHASE-FRAME-COMPOSITION — the two sectors COMPOSE with only the accepted mechanisms. **COMPOSITION_HOLDS = TRUE.**
+
+**Date:** 2026-07-23 · **Tier:** development / SCOUT (EXP-LT-217, fable geometric-transfer, **rung 3** of GT's
+short ladder). Worktree `exp/EXP-LT-217-fable-geometric-transfer`. Foundation FROZEN / read-only (canon main
+`4c5ffba`). Prereg `PHASE_FRAME_COMPOSITION_PREREG_2026-07-23.md` frozen + committed ALONE and FIRST @
+`e3ab7fc3` (ancestor of these results — rule 6). Numerics `scripts/analysis/phase_frame_composition.py` (+
+`..._results.json` RAW per-seed, `..._run.log`), numpy CPU deterministic, **6 seeds [0..5]**, **16 episodes**
+per cell, paired CI90 bootstrap (`scaled_loop.paired_ci`, n=10000). **ONE persistent process per seed/episode
+(no resets); one pre-materialized+hashed manifest `e831adf014861714` consumed byte-identically by every arm.**
+This dev-tier note cannot self-freeze a verdict; it awaits GT's one fresh adversarial review post-merge.
+
+**Headline.** On a task that genuinely needs BOTH sectors, the being's two-sector architecture **composes using
+ONLY the accepted mechanisms** — scale-restoration maintenance, the U(1) phase carrier, the SU(2) pairwise
+commitment bank, content-addressed selection, self-localized gated revision, pairwise planning — with **NO
+rejected content-bow and NO retired question-pressure**. Each organ is load-bearing (leave-one-out from FULL,
+all paired CI90 lower bounds > 0), each sits ON the execution path (removing it drops exactly the sub-metric it
+feeds), and **no organ pair fights** (every ladder increment is help-or-neutral). The two ablations that must
+fail by construction do fail: **PHASE-ONLY loses order** (U(1) cannot carry order — verified by algebra) and
+**FRAME-ONLY loses content**. Nothing is inflated; the honest limits are named below.
+
+---
+
+## THE ARMS — final task scores (6 seeds × 16 episodes, one life each) + sub-metrics
+
+| arm | task | order_ok | content_ok | revised_ok | localize | note |
+|---|---|---|---|---|---|---|
+| MINIMAL (no maint, no frame) | 0.135 | 0.594 | 0.255 | 0.05 | — | floor: facts erode, order guessed |
+| + MAINT (scale-restoration) | 0.203 | 0.594 | 0.323 | 0.04 | — | facts survive; order still lost |
+| + FRAME (pairwise bank) | 0.323 | **1.000** | 0.323 | 0.04 | — | order preserved too |
+| **FULL** (maint+frame+select+revise+plan) | **0.604** | **1.000** | **0.604** | **0.604** | 1.00 | everything composes |
+| MAINTENANCE-OFF | 0.458 | 1.000 | **0.458** | 0.458 | 1.00 | content drops (facts erode) |
+| FRAME-OFF ≡ PHASE-ONLY | 0.406 | **0.594** | 0.604 | 0.604 | 1.00 | order drops (no frame) |
+| FRAME-ONLY (phase content removed) | 0.182 | 1.000 | **0.182** | 0.16 | 1.00 | content = chance (1/P) |
+| BRIDGE-SHUFFLED | 0.276 | **0.469** | 0.604 | 0.604 | 1.00 | order drops (binding scrambled) |
+| REVISION-OFF | 0.323 | 1.000 | 0.323 | **0.04** | — | stale relation persists |
+
+`task` = mean over the two ordered steps of (correct precedence slot AND correct/revised value AND world-
+accepted). Chance for `order_ok` = 0.5; for the value emitted per step = 1/P = 0.167. Localization is perfect
+(rate 1.00, 6/6 both facts) and **zero real spurious writes** (`real_fa = 0` every arm — genuine sensor noise
+never triggers a write). Raw per-seed `task` in the JSON; e.g. FULL `[0.625,0.281,0.531,0.469,0.875,0.844]` vs
+FRAME-ONLY `[0.219,0.188,0.219,0.156,0.125,0.188]`.
+
+**Note (honest):** FRAME-OFF and PHASE-ONLY are the SAME manipulation — removing the frame carrier *is* the
+phase-only condition — so they return identical numbers by construction. Both are reported (PHASE-ONLY names
+the composition ablation; FRAME-OFF names the Q2 leave-one-out); they are one arm under two labels.
+
+---
+
+## THE ALGEBRA — U(1) fails order, structurally (not a tuning choice)
+
+Verified BEFORE any arm ran (asserted, recorded in JSON): the SU(2) carrier is **non-commutative** —
+`‖U_A U_B − U_B U_A‖_F = 1.527 > 0` — so the ordered product encodes `A≺B ≠ B≺A`; while the U(1)/phase carrier
+is **commutative** — the phase sum `(θ_A+θ_B) − (θ_B+θ_A) = 0` exactly. Two settled phase basins carry no
+ordering. This is *why* the PHASE-ONLY order reader (which by a structural PATH check cannot reach the SU(2)
+bank — empty closure, no `pairwise_write_read`/`pair_stat`/`su2_U`/`emb`/`logU` symbol) can only return a
+symmetric statistic and lands at chance (order_ok 0.594 ≈ 0.5). **Order across a delay is the frame sector's
+job by algebra, and the phase sector demonstrably cannot do it.**
+
+---
+
+## VERDICTS — Q1–Q3 (each conjunct with paired CI90; rule reproduced verbatim in the script)
+
+### Q1 COMPOSITION — do the two sectors compose? **COMPOSES = TRUE**
+
+| conjunct | value | CI90 (paired) |
+|---|---|---|
+| Q1a `FULL > PHASE-ONLY` (needs the frame half) | **TRUE** | **[+0.125, +0.266]** |
+| Q1b `FULL > FRAME-ONLY` (needs the phase half) | **TRUE** | **[+0.276, +0.573]** |
+| Q1c PHASE-ONLY fails order (`order_ok ≤ 0.65`) | **TRUE** | order_ok = 0.594 (≈ chance 0.5) |
+| Q1d FRAME-ONLY fails content (`content_ok ≤ 1/P+0.15`) | **TRUE** | content_ok = 0.182 (≈ chance 0.167) |
+
+FULL beats each single-sector ablation, and each ablation fails exactly the half it removed — the definition of
+a genuine two-sector composition. Neither sector alone suffices; both are required and both contribute.
+
+### Q2 EACH ORGAN LOAD-BEARING — no organ decorative? **ALL_LOADBEARING = TRUE**
+
+| leave-one-out from FULL | `FULL − arm` CI90 | PATH sub-metric drop |
+|---|---|---|
+| MAINTENANCE-OFF | **[+0.078, +0.214]** | content_ok 0.604 → 0.458 ✓ |
+| FRAME-OFF | **[+0.125, +0.266]** | order_ok 1.000 → 0.594 ✓ |
+| REVISION-OFF | **[+0.188, +0.370]** | revised_ok 0.604 → 0.042 ✓ |
+| BRIDGE-SHUFFLED | **[+0.260, +0.406]** | order_ok 1.000 → 0.469 ✓ |
+
+Every organ removed degrades the full task (lower bound > 0) AND drops precisely the sub-metric it feeds
+(LESSON 10 PATH, not presence): maintenance feeds content, frame feeds order, revision feeds the revised value,
+and the phase↔frame **bridge** is itself load-bearing — scrambling the sector coupling collapses order even
+though both sectors are individually intact. The composition's *coupling* is real, not incidental.
+
+### Q3 NO FIGHT — help-or-neutral, never harm? **NO_FIGHT = TRUE (no pair fights)**
+
+| ladder increment | delta CI90 | verdict |
+|---|---|---|
+| d1 = (+MAINT) − MINIMAL | **[+0.031, +0.104]** | maintenance helps |
+| d2 = (+FRAME) − (+MAINT) | **[+0.073, +0.161]** | frame helps |
+| d3 = FULL − (+FRAME) | **[+0.188, +0.370]** | selection+revision+planning help |
+
+Every increment's lower bound ≥ −0.05 (all strictly positive here) — **no organ interferes with another.**
+`fights = []`. Composition risk checked and absent: adding the frame carrier does not disturb the maintained
+phase content (content_ok is 0.323 in both +MAINT and +FRAME); adding revision does not damage the unchanged
+fact (revision rewrites ONLY the self-localized changed binding — the untouched fact's recall is identical in
+FULL and REVISION-OFF by construction, so no collateral is possible; total content rises, CI90 [+0.188,+0.370]).
+
+**`COMPOSITION_HOLDS = COMPOSES ∧ ALL_LOADBEARING ∧ NO_FIGHT = TRUE.`**
+
+---
+
+## Q4 — per-link provenance (lesson 9; SUPPLIED empty for the composition claim)
+
+| chain link | mechanism | provenance | outcome |
+|---|---|---|---|
+| perceive facts / contexts / committed order / world change | pre-materialized manifest | **WIRED** (world) | hash `e831adf0…`, identical across arms |
+| maintain phase memory across the idle delay | `norm_only` scale-restoration (rung-1 accepted, verbatim) | **OWNED** | content_ok 0.604 vs 0.458 off — load-bearing |
+| select a fact's value from context | content-addressed phase recall (`complete`/`basin_id`) | **OWNED** | on path (feeds content) |
+| carry ORDER across the delay | SU(2) pairwise commitment bank (`pairwise_write_read`) | **OWNED** | order_ok 1.000 vs 0.594 off — load-bearing |
+| detect + localize the changed relation | self-localized noisy-mismatch argmax | **OWNED** | localize 1.00 (6/6), 0 spurious writes |
+| revise the stale fact | gated supersede write, experience-derived | **OWNED** | revised_ok 0.604 vs 0.042 off — load-bearing |
+| phase↔frame bridge (the sector coupling) | fact↔token binding | **OWNED** | scrambling it collapses order (0.469) — load-bearing |
+| plan + execute the two-step action | stepwise placement + reject-triggered repair | **OWNED** (inert here — see limits) | carries the ordered execution |
+| act in the stateful world (accept / reject) | `AssemblyWorld` precondition | **WORLD** | precedence enforced by the world |
+| **SUPPLIED** | — | **(empty)** | no which-fact-changed handed; no true-order written into the carrier by hand; no originals accessed |
+
+Every positive capability rests on an OWNED link. WIRED/WORLD links (the manifest, the world's accept/reject)
+are labeled and carry no capability claim. **SUPPLIED is empty:** the being is never told which fact changed
+(it self-localizes from its own noisy running mismatch, rate 1.00), the carrier is written from the committed
+order over tokens and *read back* (not handed the answer), and no original pattern/coupling is accessed by the
+maintenance (`norm_only` re-inflates the live K's own scale — the rung-1 anti-oracle discipline).
+
+**Does it hold together? YES.** The composition is a genuine two-sector one: the phase sector holds and
+maintains content but *cannot* carry order (by algebra), the frame sector carries order but holds no content,
+and the task fails unless both — plus the bridge that couples them, plus revision — are present and correctly
+wired. Removing any one drops exactly its contribution; adding any one never harms another.
+
+---
+
+## Honest scope / limits / negatives (preserved)
+
+- **Dev-tier, no FATAL self-freeze.** Baselines reproduce the ancestor rigs: maintenance = `ENDOGENOUS_BOW_R1`
+  `norm_only`; frame = `FINAL_REPAIR` pairwise bank; revision/localization = `FINAL_REPAIR` supersede
+  mechanism. The negative controls behave as designed.
+- **Maintenance's effect is real but modest** (content 0.604 → 0.458 without it, not → chance). Consistent with
+  the rung-1 finding that passive decay *preserves the pattern direction* and only collapses the norm — recall
+  degrades gracefully, it does not vanish. Maintenance is load-bearing but not the dominant driver of content;
+  selection/revision and the frame contribute more of the task score.
+- **Planning/repair is essentially INERT in this simple 2-step world** — the two-step ordered action IS carried
+  by the frame read; the reject-triggered repair re-reads a *stable* deterministic carrier and so adds no new
+  information (it breaks rather than looping). Planning is present on the execution path (stepwise placement,
+  reject observed via the world) but is not separately load-bearing here, and it is NOT in the Q2 conjunction.
+  This mirrors `FINAL_REPAIR`'s own honest finding that reach saturates on a single-block world. A world with
+  hidden preconditions discovered only via reject would give repair a real job; that is not tested here.
+- **FRAME-OFF ≡ PHASE-ONLY** (one manipulation, two labels) — stated above; not an independent result.
+- **The revision "collateral" check** compares total content, not the isolated unchanged fact; the unchanged
+  fact is untouched by construction, so the positive CI reflects revision *improving* total content, not the
+  absence of a measured harm to a separately-varied fact. Named, not hidden.
+
+## Files / config / ancestry
+
+- `scripts/analysis/phase_frame_composition.py` · `phase_frame_composition_results.json` (RAW per-seed) ·
+  `phase_frame_composition_run.log`
+- Frozen knobs: N=24, P=6, DELAY=400, 6 seeds [0..5], 16 episodes; E_FRAC=0.01, N_STREAM=200, P_NOISE=0.10,
+  THETA=0.30, RECALL_REPS=5, MAX_STEPS=6. Manifest hash `e831adf014861714`.
+- Ancestry: `ENDOGENOUS_BOW_R1_2026-07-23` (scale-restoration maintenance = the accepted rung-1 mechanism) ·
+  `FINAL_REPAIR_2026-07-22` (pairwise SU(2) commitment bank + supersede revision + self-localization +
+  planning/repair) · `idle_mind` (phase substrate: make_patterns/write_K/living_K_step/complete/basin_id) ·
+  `combined_repair`/`full_physics_loop` (su2_U/_su2 — the frame algebra) · `scaled_loop` (paired_ci). Prereg
+  `e3ab7fc3` committed ALONE and FIRST (ancestor of these results — rule 6). No rejected content-bow, no
+  retired question-pressure — accepted mechanisms only.

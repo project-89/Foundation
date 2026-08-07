@@ -1,0 +1,29 @@
+tree 5e31e62a0a9856f6019c9e670b6c66b1b7e61c8b
+parent 463240f6de557c3d0e53954b30b185e9bf6a7b5c
+author Michael <m.sharpe@project89.org> 1783407937 -0700
+committer Michael <m.sharpe@project89.org> 1783407937 -0700
+
+foundation: SETTLE-TIMECOURSE KEY — GATE COMMIT (the confound-break test: is DG-FAILS-INFO-ABSENT the SUBSTRATE or the FINGERPRINT? read the key at a ladder of settle depths × {RAW uncompressed, FP histogram}, with a RAW-DRIVE(t0) anchor as the info-provably-present control). Fires against this commit
+
+THE ONE VARIABLE = WHEN the key is read: wraps ev.settle_n to record the step-trajectory (+ inject
+per-context input noise σ_in=0.30) while returning the BYTE-IDENTICAL final state (faithfulness
+asserted: FP full-depth no-injection = the unwrapped wire bit-for-bit, 0.183==0.183); rebinds
+fr.fingerprint to read trajectory[d]. Wire (ca3_retrieve), task, anti-cheat A0, §11 dissociation,
+ID-ceiling, DG floor — all reused VERBATIM.
+
+THE CONFOUND BREAK (user-surfaced, folded in): TWO key families at every depth — FP (the DG-tested
+histogram) and RAW ([cosθ,sinθ] uncompressed, same sites) — isolating fingerprint-lossiness from
+settle-washout. Plus the RAW-DRIVE(t0) UPSTREAM ANCHOR (raw over the noisy clamped KEY_SLC) = the
+info-provably-present control. Deep token SPLIT: FINGERPRINT-INADEQUATE (RAW routes where FP fails +
+anchor routes ⇒ readout is the culprit, DG "info absent" mis-scoped to the histogram) vs
+INFO-ABSENT-EVEN-RAW (RAW collapses even at the provably-present anchor ⇒ the only token that earns
+a substrate-limit claim). KEY-SURVIVES-UPSTREAM / SEPARABILITY-DECAYS per family. All 4 tokens fire
+on synthetics; INFO-ABSENT-EVEN-RAW correctly does NOT fire on smoke (anchor routes 1.000) — the
+substrate-limit verdict is not pre-doomed.
+
+SMOKE curve (L=6, machinery only): anchor RAW-DRIVE(t0) acc=1.000 d'=11.9 (info present upstream);
+reservoir reads BUILD with settle (FP acc 0.000→0.150, RAW 0.000→0.183 across depth 0→30) rather
+than obviously washing — exactly why the verdict scale is needed. Runtime ~1.5h optimized
+single-pass (settle once, read all depths+families off the one trajectory, numbers identical).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

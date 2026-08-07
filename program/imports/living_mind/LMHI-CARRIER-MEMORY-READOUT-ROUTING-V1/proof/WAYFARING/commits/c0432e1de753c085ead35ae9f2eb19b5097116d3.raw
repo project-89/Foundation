@@ -1,0 +1,13 @@
+tree 41bb85079a9efce850582447b031c82f9f080b17
+parent eeab5ba4f86b939d7e785f3195252f073f4a53e7
+author Michael <m.sharpe@project89.org> 1784825478 -0700
+committer Michael <m.sharpe@project89.org> 1784825478 -0700
+
+composition-repair R2.1: prereg + carrier-corruption harness (ALONE, FIRST, PRE-EXECUTION)
+
+Closes GT's PASS-NARROW gap: the severance-proving carrier-corruption ablation
+ran only in /tmp (advreview eeab5ba4) and was never committed. This commits the
+prereg + harness BEFORE any execution; the results commit will be its child.
+Harness reuses composition_repair.py @ 91ad94dd VERBATIM (unmodified). Dev tier.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,17 @@
+tree b873a256ac4054b54b808315c59b43e35b6704b0
+parent 8c98c1302dca2126546ee75548b339683c8fb670
+author Michael <m.sharpe@project89.org> 1784614738 -0700
+committer Michael <m.sharpe@project89.org> 1784614738 -0700
+
+V12 LAYER-SIGNAL: prereg-lite (frozen before numbers) + harvest driver
+
+Replicates RETAINED_KEY_SIGNAL_2026-07-20 on the deployment artifact (v12 q3km
+through llama.cpp fold-kv) instead of E2B/python. v12 fold layers read from the
+runtime: 5, 11, 17, 23, 29 -- all scored, global argmax over layers.
+
+Bars declared before any number: signal = paired dAUC CI excludes zero vs the
+DERANGED-target null; dead-but-loud = CI spans zero AND raw cosine >= a
+signal-bearing layer. Alignment gate aborts unless HF and llama.cpp tokenize the
+context token-for-token identically.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

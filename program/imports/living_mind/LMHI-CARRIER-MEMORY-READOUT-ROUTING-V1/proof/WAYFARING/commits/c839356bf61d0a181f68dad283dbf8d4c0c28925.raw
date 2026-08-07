@@ -1,0 +1,30 @@
+tree b96a24e31568247634c6a2565183c5676f1b1e2a
+parent 2d32c3594d1728c0b35574199390514988ab083f
+author Michael <m.sharpe@project89.org> 1783639544 -0600
+committer Michael <m.sharpe@project89.org> 1783639544 -0600
+
+transfer: SOT v3 (long-CoT, powered) — REDUNDANT AGAIN; geometry is a shadow of the token distribution
+
+Pre-registered, powered (SmolLM2-1.7B acc 0.528 with 38/34 correct/wrong;
+Qwen2.5-0.5B 0.611 with 44/28 — v2's 10-negative weakness fixed):
+
+  T-A dissociation: NOT COMPLEMENTARY. Combined-minus-confounds +0.033 /
+      -0.030 (bar 0.05). v2's redundancy verdict survives the long horizon.
+  Geometry-alone FADES at long horizon (0.60-0.63 vs v2's 0.823) — and so
+      does perplexity (0.59-0.64 vs 0.965): the hard-task regime collapses
+      both signals in lockstep; no gap opens for geometry.
+  T-B early warning (first test): effectively NEGATIVE. Half-trajectory
+      geometry <=0.56 at primaries; the one nominal "complementary" cell is
+      flagged as an artifact (confound model below chance there).
+
+Transfer-premise standing after v1/v2/v3: band-profile geometry is
+embedder-invariant (20.5x) and capability-tinted, but for CORRECTNESS it is
+twice-confirmed legible-but-redundant — a shadow of the token distribution,
+not an extra channel. Live remaining cells: long-CoT models at mid-accuracy
+(Qwen3-think saturated 0.875, 9 negatives — unpowered, though it reproduced
+geometry-alone 0.824 at 535 tokens) and non-correctness properties (style,
+reasoning breadth). Deviations disclosed (base-model lengths 83-129 tok
+under the 150-400 target; fp16 for 1.7B after watchdog trip).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

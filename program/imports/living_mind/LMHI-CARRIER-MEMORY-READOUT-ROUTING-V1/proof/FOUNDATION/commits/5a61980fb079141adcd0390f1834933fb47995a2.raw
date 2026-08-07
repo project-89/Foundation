@@ -1,0 +1,38 @@
+tree e18a1eae5234c8cc9a0f1d99e3b41273ef56d0a5
+parent 05961e293ff98c828661adfbd3942a767b457242
+author Michael <m.sharpe@project89.org> 1786055474 -0700
+committer Michael <m.sharpe@project89.org> 1786055474 -0700
+
+CHASSIS: split immutable EXECUTION MANIFEST from mutable STATUS/REVIEW state
+
+Closes results-review narrowing 4 and the disclosed defect "any post-run
+status transition invalidates organ_adapter_registry_sha256".
+
+Run identity hashed the whole mechanisms.json, which carries mutable
+status/review fields. When BODY moved to development_demonstration the
+whole-file digest changed and every sealed record that embedded the
+run-time digest stopped re-validating -- a lawful status edit retroactively
+broke sealed evidence.
+
+Fix (chassis only; no science/RETENTION/ledger):
+- Partition the 14 mechanism fields into EXECUTION_MANIFEST_MECHANISM_FIELDS
+  (organ_id, claim_id, depends_on, clocks, rung_ids, feature_flag,
+  implementation_status) and STATUS_REVIEW_MECHANISM_FIELDS; assert the split
+  is a clean partition at import.
+- registry_execution_projection / execution_manifest_digest hash only the
+  immutable projection. current_implementation_identity now emits
+  execution_manifest_sha256 in place of organ_adapter_registry_sha256; a
+  status edit no longer moves run identity.
+- Commit manifests/body_causal_seam_v2/{registry_snapshot.json, manifest.json}:
+  a byte-exact pre-transition registry snapshot (sha256 == 7c8eebff, the digest
+  the sealed records carry) plus a self-verifying execution manifest.
+  validate_record_identity_against_manifests validates a sealed record against
+  its BOUND manifest, never today's mechanisms.json. All 10 sealed BODY records
+  bind it unchanged; none were re-sealed.
+
+Tests: 14 new (status-edit invariance incl. the real BODY transition;
+immutable-edit sensitivity; sealed-record validation after a status change;
+fail-closed on tampered projection / lying digest / mutated snapshot /
+both-or-neither digest). Full suite 97 passed. check --strict PASS.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

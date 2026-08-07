@@ -1,0 +1,58 @@
+tree 1c0ecc139e3fa72a918e5ee9f786f5b9f540e000
+parent 567a8af63ba04b35f27bf01838f545d2ec56027b
+author Michael <m.sharpe@project89.org> 1777232733 -0700
+committer Michael <m.sharpe@project89.org> 1777232733 -0700
+
+Bug 9 fix: CAG-reject + L1SpawnGate rollback race → rebuild_row_ptr OOB
+
+apr48 crashed at step 9600 with:
+  thread 'main' panicked at src/parallel.rs:2465:34:
+  index out of bounds: the len is 1102 but the index is 1102
+
+═══════════════════════════════════════════════════════
+Sequence (reconstructed from log):
+═══════════════════════════════════════════════════════
+1. Hebbian fires inside l1.step(). Captures snap.n_edges_before = X.
+   Adds 8 directed edges. n_edges = X + 8 = 1102. Probation enters.
+2. External L1SpawnGate (train_metal.rs) fires try_grow_with_snapshot
+   at step 9530 — independent state machine. snap.ne_before_L = 1102.
+   Adds 8 more edges. n_edges = 1110.
+3. At step 9600, L1 spawn settles → REJECT. rollback_spawn truncates
+   src/dst to ne_before_L = 1102. n_edges = 1102. Consistent so far.
+4. Hebbian's CAG settle ends shortly after. REJECT path runs:
+     self.graph.src.truncate(ne_before);  // ne_before = X+8 ≥ 1102
+     self.graph.n_edges = ne_before;       // n_edges = X+8 = e.g. 1110
+   But truncate is no-op if src.len() (1102) < ne_before (X+8). Result:
+   n_edges = X+8 > src.len() = 1102. INCONSISTENT.
+5. rebuild_row_ptr loops e in 0..n_edges, crashes at src[1102] OOB.
+
+═══════════════════════════════════════════════════════
+Fix (parallel.rs):
+═══════════════════════════════════════════════════════
+1. CAG-reject path: defensive bail when ne_before > src.len(). Same
+   pattern as Bug 7 (rollback_spawn defensive). The snapshot is stale —
+   substrate already moved past the state we'd restore to.
+
+2. rebuild_row_ptr: self-heal hardening. Clamps n_edges to
+   min(n_edges, src.len(), dst.len()), truncates per-edge buffers to
+   match, and skips out-of-range src indices in the degree count.
+   Last line of defense if any future code path leaves the invariant
+   n_edges == src.len() broken.
+
+═══════════════════════════════════════════════════════
+Tests:
+═══════════════════════════════════════════════════════
+- test_audit_bug9_cag_reject_stale_snapshot: forges the apr48 race by
+  manually truncating src/dst below the in-flight CAG snapshot, then
+  steps until settle. Pre-fix: PANIC. Post-fix: defensive bail.
+- test_audit_bug9_rebuild_row_ptr_self_heals: forges n_edges > src.len()
+  directly, calls try_grow (which calls rebuild_row_ptr). Pre-fix:
+  PANIC. Post-fix: clamps and continues.
+
+291/291 lib tests green across 3 consecutive runs.
+
+═══════════════════════════════════════════════════════
+apr48 was killed at step 9600 by this bug. Fresh launch needed.
+═══════════════════════════════════════════════════════
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

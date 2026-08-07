@@ -1,0 +1,28 @@
+tree e020bf607033d6c8ca3a7b115a915ac38a36252f
+parent a1894b483b372e3a1a07fc7e8b3a9f83b22806d3
+author Michael <m.sharpe@project89.org> 1783791760 -0600
+committer Michael <m.sharpe@project89.org> 1783791760 -0600
+
+fold: CROSS-ARCH validation — fold is measured-universal across 5 dense RoPE families, C3-L is NOT
+
+Generalizes the fold-KV runner (fold_runner.py: ArchSpec adapter + generic
+FoldedRunner) so one runner drives Qwen3/Qwen2/Llama-MHA/Llama-GQA/Phi-3 with
+only the enumerated per-arch adjustments (q/k-norm optional, fused-qkv split,
+GQA/head_dim/inv_freq read off the module). scripts/analysis/fold_cross_arch.py
+runs the committed bench protocol on natural text (moby_dick) across all five.
+
+Findings (docs/analysis/FOLD_CROSS_ARCH_2026-07-11.md):
+- Correctness gate PASSES 5/5 (top1=1.0, KL_max<1e-6) — adapter wired right.
+- Entries/layer = 256+O(log T) (+1/doubling) and folded latency slope flatter
+  than full-KV on every family; llama_mha full-KV OOMs at 4k (the memory wall).
+- C3-L FAILS as a universal prediction: it repairs the damaged regime but
+  INFLATES KL where the floor is already near-exact (positive Laplace bias
+  compounds across all folded layers in dense models). Genuine finding; needs a
+  quality-gated Laplace term. Diverges from the Gemma hybrid result (3 fold
+  layers) for that reason.
+
+Deviations: llama_mha@4096 OOM (fp32 O(T^2) prefill); Phi-3 capped at 1024
+(SWA=2047); Mistral/gated-Llama-3.2 not pullable (Llama covered by SmolLM2).
+Tests 18/18 green (added test_adapter.py: 3 configs + short-context exactness).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

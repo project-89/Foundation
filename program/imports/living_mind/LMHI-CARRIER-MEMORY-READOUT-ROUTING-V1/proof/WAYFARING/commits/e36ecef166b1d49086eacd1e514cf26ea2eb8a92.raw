@@ -1,0 +1,21 @@
+tree 8a0522874a531638680d3f0e9e078adf19ae4b6c
+parent 861497ef62f5748f9fea79f53afb811dfabe4b05
+author Michael <m.sharpe@project89.org> 1784603933 -0700
+committer Michael <m.sharpe@project89.org> 1784603933 -0700
+
+fold-addressing RESULTS: the 0/25 semantic-unfold miss is a THRESHOLD miss, not an addressing miss
+
+7 arms x 25 cells, paired on the feasibility battery:
+- CONTENT-FRAME = NULL (-0.001 mean cosine, 25/25 byte-identical generations);
+  RoPE was never the barrier — low-freq dim pairs carry the surviving cosine.
+- SELF-QUERY = weak positive, addressing-only (+0.008); rescues shallow cells at
+  low tau despite the note-to-self often being factually WRONG (surface-form
+  effect, not correctness).
+- The finding neither hypothesis predicted: the SHIPPED trigger already ranks
+  the fact's own row first on 97.1% of scored steps; it just never reaches
+  tau=0.52 (paraphrase tops out ~0.49). tau=0.40 -> 22/25 fire at 93% precision,
+  +self-query -> 25/25 at 95%.
+- Answer quality NOT adjudicated (n=128 truncation); addressing only. Does not
+  revive N2 SPINE H2.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

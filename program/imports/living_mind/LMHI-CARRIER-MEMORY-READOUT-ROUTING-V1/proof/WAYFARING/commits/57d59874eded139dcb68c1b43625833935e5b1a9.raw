@@ -1,0 +1,58 @@
+tree 3692badfe35b1b3ef7f4280e6eb5d2138449052e
+parent 03d42c78b49325633c697d60aeccbd6101fd68a5
+author Michael <m.sharpe@project89.org> 1785348236 -0700
+committer Michael <m.sharpe@project89.org> 1785348236 -0700
+
+v0.2 ladder objects: dual status, four repairs, real schemas, validator
+
+Salvages and completes the stalled v0.2 target build. Kept and verified:
+the LM-R0..LM-R11 / LM-I1..LM-I9 ladders, the 21-row T/F/M crosswalk,
+namespace_decision, evidence routing for all 101 rows, non_claims, scope
+reconciliation. Nothing working was rewritten.
+
+Added:
+
+- dual_status_model: development_status / evidence_status / rung_status as
+  three separately typed fields on all 21 rungs, with the v0.1 free-form
+  `status` demoted to the typed `progress_label` (no authority). Anchored on
+  T1 = DEMONSTRATED / OPEN / OPEN, with the twelve controls of the 2026-07-19
+  contract enumerated verbatim (foundation@4c5ffba2:program/recovery/
+  LIVING_MIND_MINIMAL_LOOP_DECISION_2026-07-19.md :93-97, read at source),
+  0 of 12 receipted.
+
+- conceptual_repairs (a)-(d). (a) is backed by the actual Lean nodes, read at
+  foundation@4c5ffba2:Foundation/Rung0_Substrate/NullBroadcast.lean (blob
+  38caa82f, git hash-object verified against the working tree):
+  symUpdate_broadcast_null (he : BondAntisym e) (hL : BondSym L), with the
+  non-vacuity complement symUpdate_differenced_active carried as the licence.
+  The theorem forbids a bond-symmetric (uniform scalar) gate counted as
+  structured symmetric learning; it does not forbid every outcome signal.
+
+- ascent_decision with the earned/unearned wording reproduced verbatim and
+  schema-pinned as const strings. R2 OPEN.
+
+- frontier_order: R2 lazy-ASCENT first, corrected F3/F4 gates in parallel,
+  NAR-1 behind both, R1 endogenous write after R2, semantic and N2 blocked.
+  The theta-lattice parity defect is AUDIT QUARANTINE and blocks nothing
+  (schema enforces quarantine.blocks == []). cross_validation unbreak is
+  instrument maintenance, on no ladder.
+
+- evidence_routing normalized to typed {rung_ids, rung_assignment}: 90 of 101
+  rows mapped to a live rung, 11 explicitly unassigned (INFRA). No row is left
+  with an empty rung_ids and no marker. All rows remain
+  lifecycle=legacy_discovered_unadjudicated.
+
+- target.schema.json + evidence_index.schema.json: typed enums only, required
+  rung_ids (empty only with rung_assignment "unassigned"), edges as
+  integrity-checked object refs with inverse-pair resolution, artifact identity
+  exact {repo, commit, path|blob_sha} or declared partial, repo-relative paths,
+  no mutable branch names as identity.
+
+- validate.py, two layers (JSON Schema + integrity). TARGET: PASS on both.
+  The index is reported as a non-fatal audit: its 27 edges use the v0.1
+  free-form `target` key, several of whose values are prose rather than row
+  ids. That migration is Stage 2.
+
+No experiment was run. No claim was created. 0 rungs CLOSED.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

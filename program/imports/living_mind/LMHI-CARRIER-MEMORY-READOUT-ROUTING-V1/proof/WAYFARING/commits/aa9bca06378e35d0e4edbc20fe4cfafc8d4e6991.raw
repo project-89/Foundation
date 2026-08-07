@@ -1,0 +1,23 @@
+tree 099db3fa3fe374ef48c505173082d43384417ad9
+parent c8024744202c1e498158646115348ebd28552c27
+author Michael <m.sharpe@project89.org> 1783147835 -0700
+committer Michael <m.sharpe@project89.org> 1783147835 -0700
+
+§4.5 trajectory diagnostic: settling destroys drive similarity → M-1 substrate leg CLOSED; only attractor identity survives
+
+train_l1_trajectory now returns (endpoint θ, traj_mean_cos, traj_mean_sin) — per-token settled
+snapshots pooled; dump carries tcos/tsin; r1_l1_siggap.py --rep traj scores it.
+
+Four frozen re-eval arms (run_m2_traj_diag.sh; endpoint cross-check reproduced §4.4 bit-exactly):
+M0 TRAJ (real−scram) = +0.001 ≈ 0 — a drive carrying +0.055 synonym pattern-similarity leaves
+NO trace even in the per-token settled snapshots. Pre-registered branch (iii): the settled state
+is attractor-dominated; only attractor IDENTITY survives settling (~21 basins vs 2000 facts —
+too coarse; basin gap ≈ 0 everywhere). Coupling-not-field holds all the way down.
+
+Closure (spec §4.5.1): substrate-built invariance via similarity-preserving drive + Hebbian
+binding = NULL, clean-rig, endpoint AND trajectory, frozen AND trained. The one live
+substrate-meaning route is structural (R2/WS3: anchor Flash-PLMs into K so attractor identity
+IS the semantic code). Program weight per the review's decision structure: M-8 + WS4 + WS3,
+with M-9 (criticality→task-relevance) still the gating unknown.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

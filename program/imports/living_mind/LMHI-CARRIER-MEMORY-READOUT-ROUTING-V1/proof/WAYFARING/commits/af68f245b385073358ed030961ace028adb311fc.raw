@@ -1,0 +1,26 @@
+tree fe59eaedd923c4ad6041eac62b5004b6b2adfabb
+parent cf63e1f85d9b49e4c02d01ad17e1265c153ad708
+author Michael <m.sharpe@project89.org> 1784603552 -0700
+committer Michael <m.sharpe@project89.org> 1784603552 -0700
+
+trace-law: eligibility traces HOLD the transient competence 3/3 seeds on 34% gradient alignment -- FHEP's reverse clock is NOT required for stabilisation
+
+G1 partial (cos_S +0.344 clears 0.30 floor, cos_a +0.112 does not -> scored
+misaligned per prereg). G2 HOLD 3/3 (max drop 0.014, identical to exact-gradient
+FHEP; equilibrium EP walks 0.825->0.500). G3 does-not-learn 3/3 (0.33-0.41 vs
+bar 0.60) -- same as FHEP at cos 1.0, so the learn-from-random blocker is NOT
+the credit-assignment law. G4: alignment monotone in trace memory, saturating
+by ~100 steps -> physically reasonable tau, no strike.
+
+New analytic negative: the scalar/dopamine-like broadcast learning signal is
+EXACTLY null on an XY substrate -- the eligibility trace is antisymmetric in
+(i,j) while the couplings are symmetric, so a bond-symmetric signal has zero
+symmetric part (verified to machine zero). Error must be per-site and differenced
+across the bond.
+
+Cost ledger: one leaky scalar per bond, T-independent, no stored trajectory, no
+reverse clock, no weight transport. The price theorem's debt is payable in
+analog-available currency for holding.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

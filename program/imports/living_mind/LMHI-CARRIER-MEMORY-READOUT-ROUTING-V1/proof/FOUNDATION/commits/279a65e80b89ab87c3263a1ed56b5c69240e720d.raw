@@ -1,0 +1,20 @@
+tree 9a1e221cb88ab9263834d710a82fb03845397f26
+parent 89e31709912db38cd30d819a39391a00cb6c2950
+author Michael <m.sharpe@project89.org> 1784736897 -0700
+committer Michael <m.sharpe@project89.org> 1784736897 -0700
+
+sphere-gradient: repair GT defect-3 — make hf load-bearing via f's differential
+
+The bridge theorem HasGradientAt.isConstrainedGradient_sphere accepted
+_hf : HasGradientAt f g x and never used it; its conclusion was an abstract
+fact about g (isConstrainedGradient_projTangent hx g), so the f-connection
+was decorative.
+
+Repair: introduce IsConstrainedGradientFor f x t, whose functional side is
+f's actual within-sphere differential (fderiv R f x v). The bridge now concludes
+that predicate and consumes hf via hf.hasFDerivAt.fderiv + toDual_apply_apply,
+identifying fderiv R f x with v -> <g,v>. Deleting hf breaks the proof term.
+Generic core (IsConstrainedGradient, uniqueness, projTangent algebra) retained
+unchanged. Build GREEN, zero sorries, axioms = blessed three.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

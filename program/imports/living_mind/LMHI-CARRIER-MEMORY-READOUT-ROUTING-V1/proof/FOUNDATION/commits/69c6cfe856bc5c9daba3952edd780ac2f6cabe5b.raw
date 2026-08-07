@@ -1,0 +1,33 @@
+tree bb56848738a81dc0184fecceb7e6918099dd8176
+parent 592dec7436b05f8048ba981d98a4bcbdb527b469
+author Michael <m.sharpe@project89.org> 1782972062 -0700
+committer Michael <m.sharpe@project89.org> 1782972062 -0700
+
+foundation: migration loop — LT-57 Entropy-Spectrum dictionary + LT_MAP status refresh (50→55 nodes)
+
+VERIFIED (build green 8516 jobs; gen_views gate green, 55 nodes, all 54 proven ⊆ AXIOM_ALLOWLIST,
+no sorry, rung-clean; #print axioms on I1_pos / massGap_eq_neg_log_R0 / zpe_eq_integral =
+[propext, Classical.choice, Quot.sound] — independently re-run):
+
+NEW Foundation/Rung0_Substrate/EntropySpectrum.lean — LT-57's thermodynamic↔spectral dictionary,
+Bessel-identity core riding the kernel-certified I0/I1/R0 tree:
+  • I1_pos — I₁(K) > 0 for K > 0 (π−θ reflection: π·I₁ = ∫₀^{π/2}(e^{K cos u}−e^{−K cos u})cos u;
+    the one genuinely new analytic fact)
+  • massGap_eq_neg_log_R0 — Thm 3.1, THE CENTRAL IDENTITY m = −log C (mass gap IS minus-log-coherence)
+  • R0_eq_exp_neg_massGap — Cor 3.2, C = e^{−m}
+  • susceptibility_eq — Thm 3.5 χ = 1 − C² − C/β (rides existing hasDerivAt_R0; correspondence explicit)
+  • zpe_hasDerivAt + zpe_eq_integral — Thm 3.3, ZPE = ∫₀^β (1−C) in FULL FTC form (zero-point energy
+    accumulates the coherence deficit); continuous_I1/continuous_R0 proven through K=0 (public, reusable)
+
+HONEST SCOPE (carried, named): Thm 4.1 spectral-ratio recursion (needs the general Iₙ family — future
+Bessel.lean extension) · Thm 3.6/4.2/Cor 4.3 full bijection (needs LT-18 continuum f(C)) · Thm 5.1
+Third-Law limit equivalences · LT-53 transfer-matrix context · corpus §6 not-derived boundary.
+
+HOUSEKEEPING: docs/LT_MAP.md migration-status column refreshed in one pass against the 55-node
+registry (7 → 14 migrated ✓/◐): LT-02/15/18/57/85/106/187 flipped to ◐ with per-row receipts;
+LT-60/82/01 notes updated (R₀ value bound, z≥4 floor, circular-Thm-7.1 replacement). STATE.md current.
+
+Core loop followed: source read in full; honest kernel identified; proof delegated with verified
+lemma names; independently re-verified (build, gen_views, #print axioms) before commit.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

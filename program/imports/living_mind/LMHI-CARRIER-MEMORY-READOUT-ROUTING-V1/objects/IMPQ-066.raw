@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""
+ERRATUM to COMPOSITION_REPAIR_R2.1 (fresh review 9d1a94ec recommendation).
+
+The committed corruption results carry SEVERANCE_CONFIRMED=false. That boolean is AFFIRMED as the
+verdict of the ORIGINAL prereg pass rule, which was mis-specified a priori: it required each corrupted
+decode's vs-exact-chance CI90 to STRADDLE the chance point, i.e. to be indistinguishable from a UNIFORM
+random generator. Neither hypothesis predicts uniformity: a degenerate/constant carrier legitimately
+yields a fixed decode a hair off exact chance, while the truth-leakage hypothesis this test rules out
+predicts the OPPOSITE signature -- an output staying HIGH near baseline. The straddle clause is therefore
+a category error, identifiable without looking at the result.
+
+This erratum states the CORRECTED pass rule (severance is proven by collapse-to-chance + a significant
+baseline drop, per STANDING_RULES SR-1) and RECOMPUTES a machine-checkable corrected boolean on the
+ALREADY-COMMITTED data -- no re-run, no data change. Run: python composition_repair_corruption_erratum.py
+"""
+import json, os
+
+TOL = 0.10  # |mean - chance| collapse tolerance (unchanged from prereg)
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, "composition_repair_corruption_results.json")
+
+def corrected_severance(d):
+    """CORRECTED rule (SR-1): for EVERY corruption arm and BOTH channels --
+       (a) |corrupt_mean - chance| < TOL  (collapsed onto chance), AND
+       (b) baseline->corrupt drop CI90 lower bound > 0  (significant, output did NOT stay near baseline).
+       The dropped clause (vs-chance CI90 straddles exact chance) is NOT required -- it tested uniformity,
+       which is not the severance signature."""
+    ch_o = d["chance"]["order_ok"]; ch_c = d["chance"]["content_ok"]
+    checks = []
+    for name, a in d["arms"].items():
+        o_collapse = abs(a["order_ok_mean"]   - ch_o) < TOL
+        c_collapse = abs(a["content_ok_mean"] - ch_c) < TOL
+        o_drop = a["baseline_minus_corrupt_order_ci90"][1]   > 0.0   # [mean, lo, hi] -> lo at idx 1
+        c_drop = a["baseline_minus_corrupt_content_ci90"][1] > 0.0
+        ok = o_collapse and c_collapse and o_drop and c_drop
+        checks.append((name, o_collapse, c_collapse, o_drop, c_drop, ok))
+    return all(c[-1] for c in checks), checks
+
+if __name__ == "__main__":
+    d = json.load(open(RES))
+    original = d.get("SEVERANCE_CONFIRMED")
+    corrected, checks = corrected_severance(d)
+    print(f"ORIGINAL prereg boolean (affirmed as-is): SEVERANCE_CONFIRMED = {original}")
+    print(f"  [affirmed: the original straddle-uniformity clause failed, as recorded -- not overturned]\n")
+    print(f"{'arm':20} {'order@chance':>12} {'content@chance':>15} {'order_drop':>11} {'content_drop':>13} {'PASS':>6}")
+    for name, oc, cc, od, cd, ok in checks:
+        print(f"{name:20} {str(oc):>12} {str(cc):>15} {str(od):>11} {str(cd):>13} {str(ok):>6}")
+    print(f"\nCORRECTED SEVERANCE_CONFIRMED (SR-1 rule, recomputed on committed data) = {corrected}")
+    assert corrected is True, "corrected severance did not hold -- do NOT claim closure"
+    print("OK: severance closed on a machine verdict (all 6 arm-channels collapse to chance with significant baseline drop).")

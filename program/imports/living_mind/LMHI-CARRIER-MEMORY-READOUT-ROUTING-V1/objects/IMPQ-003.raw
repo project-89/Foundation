@@ -1,0 +1,91 @@
+{
+  "config": {
+    "D": 16,
+    "ADDR_D": 8,
+    "CONT_D": 8,
+    "N": 24,
+    "M": 4,
+    "n_in": 8,
+    "n_src": 4,
+    "T_steps": 150,
+    "dt": 0.1,
+    "F_query": 3.0,
+    "F_src": 6.0,
+    "n_test": 200,
+    "n_train": 100,
+    "es_budget": 24000,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "chance": 0.25
+  },
+  "summary": {
+    "static_random": {
+      "acc_mean": 0.205,
+      "acc_std": 0.015491933384829671,
+      "acc_per_seed": [
+        0.21,
+        0.21,
+        0.22,
+        0.21,
+        0.175
+      ],
+      "margin_mean": -0.2828896377817278
+    },
+    "static_optimized": {
+      "acc_mean": 0.36,
+      "acc_std": 0.07476630257007498,
+      "acc_per_seed": [
+        0.305,
+        0.465,
+        0.27,
+        0.33,
+        0.43
+      ],
+      "margin_mean": -0.28779964439677763
+    },
+    "content_clipexp": {
+      "acc_mean": 1.0,
+      "acc_std": 0.0,
+      "acc_per_seed": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "margin_mean": 0.6288628523781589
+    },
+    "content_softmax": {
+      "acc_mean": 1.0,
+      "acc_std": 0.0,
+      "acc_per_seed": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "margin_mean": 0.6595356613020409
+    },
+    "content_plastic": {
+      "acc_mean": 0.9039999999999999,
+      "acc_std": 0.0848174510345601,
+      "acc_per_seed": [
+        0.97,
+        1.0,
+        0.765,
+        0.855,
+        0.93
+      ],
+      "margin_mean": 0.30102484231329363
+    }
+  },
+  "static_best": 0.36,
+  "content_best": 1.0,
+  "verdict": "CONFIRMED (synthesis holds)"
+}

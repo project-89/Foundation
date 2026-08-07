@@ -1,0 +1,18 @@
+tree 7632babe831d965a3c22812419e6b4b7eb9333c0
+parent be60726fc2fc9bf3407571acbf6e3e8efc595bf0
+author Michael <m.sharpe@project89.org> 1784331498 -0700
+committer Michael <m.sharpe@project89.org> 1784331498 -0700
+
+referee: fresh-context adversarial review of the 3 N2 substrate-multistability probes
+
+All three (C9 continuation, substrate search, dynK) reproduce bit-exact on rerun.
+Verdicts: C9=SOUND, substrate=SOUND-WITH-REPAIRS, dynK=SOUND (negatives as labeled).
+Key breaks: substrate two-ring headline double-counts non-robust basins (K=0.3 is
+7 raw / 3 robust <4; only K=0.9 clears >=4 robustly) and is not controlled against a
+size/seed-budget confound; positive two-ring minima are shallow (lambda_min~1e-3)
+where the float certificate is weakest. Interval certification assessed FEASIBLE/cheap
+(matrices <=1e3; blocker is engineering, hours-days), load-bearing only for the positive
+two-ring result, not the negatives. Costed upgrade list U1-U8. No STATE verdict changed.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

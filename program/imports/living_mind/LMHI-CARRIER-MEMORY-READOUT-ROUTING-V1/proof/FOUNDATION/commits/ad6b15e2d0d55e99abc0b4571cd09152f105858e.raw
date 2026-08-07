@@ -1,0 +1,27 @@
+tree 88266df50c67a00aee1825caeca5ff210f76760e
+parent 68320070bd3c36c86591dd7fcceb753f647c5d70
+author Michael <m.sharpe@project89.org> 1782018776 -0600
+committer Michael <m.sharpe@project89.org> 1782018776 -0600
+
+Rung-2: formalize the codim-2 nodal core (point->line->surface ladder), kernel-certified
+
+Foundation/Rung2_Matter_3D/CodimTwo.lean -- 4 theorems, full build green, axiom basis =
+[propext, Classical.choice, Quot.sound], no sorryAx (gen_views, 20 nodes):
+- codim_two_kernel: a submersive C-valued linear map (the structure factor's differential at a
+  regular zero) has kernel/tangent dim d-2 (rank-nullity + finrank_R C = 2). This is the rigorous
+  CORE -- why band touchings are codimension 2 (= the real dimension of C).
+- codim_two_dirac_points / _nodal_line / _nodal_surface: the dimensional ladder d=2->0 (honeycomb
+  POINTS), d=3->1 (diamond LINE), d=4->2 (SURFACE) -- the honeycomb-points -> diamond-lines
+  structure, the necessity half of the 2D->3D rung promotion (point defects annihilate by
+  diffusion; line defects cannot annihilate pointwise -> persistent matter).
+
+HONEST SCOPE: the GLOBAL statement -- f^-1(0) is a smooth (d-2)-MANIFOLD when 0 is a regular value --
+is a genuine MATHLIB GAP (the regular-value theorem is unformalized; there is no Submanifold /
+codimension notion to even state it; the local IFT core exists at
+HasStrictFDerivAt.implicitToOpenPartialHomeomorph but globalization is the missing upstream
+construction). So we certify the dimension count; the manifold packaging is FRONTIER/upstream,
+documented in the file header -- not a node.
+
+generated/registry.yaml regenerated (16 -> 20 nodes). STATE.md and SCAFFOLD_STATUS.md updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

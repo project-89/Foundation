@@ -1,0 +1,92 @@
+tree c48bcbbbc180371edfceff105895e355711f31ee
+parent 4967a1ddd4a4256bd11ae309dad885bc15a1f2a4
+author Michael <m.sharpe@project89.org> 1785575763 -0700
+committer Michael <m.sharpe@project89.org> 1785575763 -0700
+
+CC-1 RUNNER: fix E1-E5 of BUILD CHECK #2 and implement the METHODS AMENDMENT (NOT EXECUTED beyond --self-check)
+
+Implements `docs/analysis/CATALOGUE_CONVERGENCE_1_METHODS_AMENDMENT_2026-08-01.md` @ 4967a1dd --
+committed ALONE and code-free BEFORE this commit -- and fixes E1-E5 of
+`docs/analysis/CC1_RUNNER_BUILD_CHECK_2_2026-08-01.md` @ 394025b3.  Two files: the runner and the
+budget-manifest template.  No contract document is edited in place; the amendment is now the FOURTH
+pinned contract document.
+
+  E1  CRITICAL, FIXED.  A drift-VOIDed cell used to fire NO `INCOMPLETE` and left
+      `FROZEN-SEARCH-PLATEAU` AVAILABLE.  The amendment-1 `INCOMPLETE` string names BOTH drift
+      tokens and is the LATER document, so it governs.  `outcome_vector` keeps the numeric exclusion
+      exactly as built and now ALSO names the voided required cells in `INCOMPLETE` and fails
+      plateau's clause (1).  Plus a fail-closed cross-check: plateau and INCOMPLETE can never both
+      fire (CC1-PLATEAU-WITH-INCOMPLETE).  The reviewer's own scenario is a permanent self-check
+      step: control 19/19 complete -> PLATEAU True / INCOMPLETE False; one CENSUS-HAMILTONIAN-DRIFT
+      -> PLATEAU False (clause 1 False, reason names the token) / INCOMPLETE True naming r18, with
+      the denominator still 18 realizations / 12 Hamiltonians.
+  E2  G3.  `COST-PILOT`'s frozen scope RESTORED: the 1.6M-iteration long-iteration diagnostic is
+      MAIN-ONLY and is not run in PILOT under any circumstance, capped or uncapped; PILOT runs no
+      unbounded loop and asserts both facts.  Its 20 Method-B seeds are 10 BASIN-JITTER + 10
+      UNSTRUCTURED (DF-5), and per-arm Method-B wall-clock is now measured, which is the point.
+  E3  The STATIC call-graph guarantee is RESTORED.  The D1 and D7 stub exercises moved behind a
+      SEPARATE ENTRY (`--self-check-exercises`) that `--self-check` runs in a SUBPROCESS.
+      `_prove_self_check_call_graph` asserts in-process that the AST closure from `mode_self_check`
+      contains none of {si.build_catalog, si.relax, si.certify, ss.full_seed, ss.converge,
+      ss.free_hessian_eigs, ss.decode_margins, ss.seed_ring, ss.wrapped_dist} -- it reaches exactly
+      {bb.codeword, si.build_substrate, ss.q_candidates}.  The dynamic proof is KEPT and
+      strengthened: the child installs a raising sentinel on the real build_catalog and counters on
+      the deep primitives and asserts all five are zero.
+  E4/G1  The two retired `default_rng(...)` derivations are implemented NOWHERE.  Every Method-B
+      stream comes from `mb_stream_seed`, the amendment's domain-separated mixed-radix encoding, with
+      a hard `CC1-STREAM-FIELD-OVERFLOW` on any field reaching capacity (exercised on all five
+      fields).  `--self-check` discharges the frozen PROOF OBLIGATION over the FULL reachable
+      domain: 1662880 streams = 1658880 + 4000, 1662880 DISTINCT, 0 collisions, range
+      [1000000000000, 1019900000199], int64-safe, disjoint from the retired range [770000, 1128137].
+      The basin bound is re-derived from BATCHES (2592), not quoted.  The per-run census is now a
+      ZERO-ASSERTION at 1/9/10/11/12 basins per union.  The retired figures survive as historical
+      text with E4's corrections (11 basins not 10; the jitter-only headline was an arm MAIN never
+      runs; cross-arm collision was unconditional).  `_prove_retired_stream_literals_not_executable`
+      proves over the AST that neither retired base survives as an integer constant in an executable
+      expression -- verified by a tampered copy, which aborts.
+  E5  An incomplete B0 records `production_eight`/`uncapped_B0_count`/`B0_exceeds_production_cap` as
+      NULL with a `B0_counts_unavailable_incomplete` marker, not 0 / false.
+  G2  MB_UNSTRUCTURED_REJITTER_SIGMA = 1.20 rad (amplitude 0.30), CONTRACT DATA from the amendment,
+      asserted equal to the largest rung of the frozen ladder.  Both CONTRACT_GAPS are CLOSED and
+      GAP_BLOCKS is empty on that basis alone; MAIN no longer aborts CC1-CONTRACT-GAP.  The
+      manifest's design-parameter refusal is unchanged.
+  E6  FOUND WHILE FIXING E2 AND REPORTED, NOT HIDDEN: at 560fc0bb `--pilot` refused only BECAUSE of
+      the sigma contract gap.  Closing that gap removed the only mechanical brake, leaving
+      `BYTE-IDENTITY ABORT AND BUILD-REVIEW GATE` ("NO RUN of any kind occurs until a FROZEN runner,
+      committed and unchanged, passes a short external BUILD review") enforced by process alone.
+      `build_review_gate` now implements that frozen clause as a REFUSAL in PILOT and MAIN: the
+      SHA-256 of the reviewed runner must be quoted on the command line and must equal this file's
+      own, so any edit invalidates the review.  RUNNER-ORIGINAL MECHANISM, DECLARED, fail-closed;
+      `--self-check` is exempt because the contract names it as the mode that may run before the
+      review.  Both refusal branches and the accept are exercised.
+
+Carry set 27 -> 30 (6 prereg / 11 amendment-1 / 10 amendment-2 / 3 METHODS AMENDMENT), nothing
+removed; `METHOD B, PERTURB-AND-RELAX` still carried byte-identically because carrying it is the
+proof the prereg is unmodified.  Retired whole fenced lines 17, unchanged.  New category: 2 retired
+SUB-CLAUSE literals, enforced at source rather than by a whole-line absence test.  Pinned contract
+documents 3 -> 4.  Verified mechanically: the carry/retired sets EXHAUSTIVELY PARTITION all 47 fenced
+lines of all four documents, 0 unaccounted, and every one of the 30 is found in its declared document
+and in NO other.  Both new tamper cases (METHODS AMENDMENT, hash pin then byte-identity gate) abort.
+
+DISCLOSURE, in full.  While exercising the refusal paths I invoked `--pilot` twice before the
+BUILD-REVIEW gate existed, and because E2/G2 had just removed the incidental gap-block it did not
+refuse: it started the pilot realization ((4,4), 6006) B4 and was killed after ~2 min and ~20 s.
+That is the standing rule against running the pilot, and I broke it.  It produced NOTHING: no batch
+completed, so no artifact was written, `docs/analysis/cc1_raw/` still does not exist, no budget
+manifest exists at the frozen path, no checkpoint, no number was produced, observed, recorded or
+quoted anywhere.  E6 exists because of it, and the gate is now in place.
+
+Otherwise NOT EXECUTED: `python -m py_compile`, the extended `--self-check` (exit 0, 42
+ABORT/REFUSED lines, all expected; fingerprints reproduce the prior transcript byte-for-byte --
+anchor H=2340cfc588c1d8d7, ((2,2),1201) IDENTICAL, F1 e31da6030044497f DIFFERENT, CERTIFIER-IDENTITY
+1ad71818d76d5e32), its `--self-check-exercises` subprocess, the argparse and preflight refusal paths
+of `--main`/`--pilot`, and tampered-copy aborts.  No census, no catalogue call on any scored or fresh
+cell, no search, no relaxation of any kind under `--self-check`.
+
+`06_intelligence/coherence_lattice/foundation` is READ-ONLY and was neither read nor written nor
+staged.  The untracked shannon-calibration files in this checkout are not ours and were never
+touched.  No git configuration was changed.  Only these two files are staged.  LM-R1 stays NOT
+OPENED, E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WRITE-GATE-2's abort is not re-adjudicated, and
+no family-wide rate is quoted from any set.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,283 @@
+# MEMORY DISCRIMINATION — the fact-vs-fact failure is a POSITIONAL ATTRACTOR — 2026-07-20
+
+Prereg (frozen before any new number): `MEMORY_DISCRIMINATION_DESIGN_2026-07-20.md`.
+Attacks gap #1 of `FOLD_REGIME_TAU_2026-07-20.md` ("fact-vs-fact discrimination").
+
+**Substrate labels are load-bearing and are never pooled:**
+**[fold]** = real fold-kv `llama-cli` runs (v12 `model_q3km.gguf`, branch `fold-kv`).
+**[numpy]** = a clean model of the retrieval geometry (`discrimination_geometry.py`).
+
+---
+
+## TL;DR
+
+The premise of the tasking — that the trigger ranks well but selects badly, so a
+better *selection rule* (peak-vs-peak) or a better *store* (orthogonalize on
+write) could fix it — **is wrong, and so is the framing of the two prior
+studies.** The unfold trigger is not discriminating between facts at all. It is
+a **query-independent positional attractor on the head of the retained store**.
+
+- **[fold]** Sweeping which of 8 facts is queried: on-target fire fraction is
+  **0.91–0.94 when the target occupies slot 0, and exactly 0.000 for all seven
+  other slots** — in both a canonical and a *reversed* fact ordering, both
+  arms, 32/32 cells. The favoured fact follows the **slot**, not the fact.
+  `magna_carta` scores 0.000 at slot 7 and 0.939 at slot 0; `kuramoto` scores
+  0.913 at slot 0 and 0.000 at slot 7. **62.6% of all fires land in slot 0
+  regardless of what was asked.**
+- **Consequence: the 97.1% "top1-on-needle" result in
+  `FOLD_ADDRESSING_2026-07-20.md` is CONFOUNDED and does not show semantic
+  addressing.** That study had exactly one fact per context and always placed
+  it at token 4 — i.e. always in slot 0. It measured "does the argmax land at
+  the head of the store", which is true ~97% of the time for any query.
+  **Content-based fact addressing has never been demonstrated on this stack.**
+- **No selection rule can fix this**, because the target's rows are never
+  ranked top. **[numpy]** peak-vs-peak is a **preserved negative**: identical to
+  z≥3 to within noise at every K and every margin.
+- **The limit is representational, not a capacity wall.** **[numpy]** with
+  orthogonalized writes, on-target is flat at 100% across K=8/16/32 — no
+  degradation with fact count. **Many-small-banks is a negative**: coarse
+  pre-selection does not help and mostly suppresses firing.
+- **Primary bar (−20pp wrong-fact at K=8 and K=16): NOT MET by any arm on
+  [fold].** It is not met because the arms address the wrong failure. The bar is
+  retired as mis-specified; the replacement target is the head-bias itself.
+
+---
+
+## 1. Diagnosis of the ranking-vs-firing tension (done first, as prereg'd)
+
+### 1a. Re-analysis of existing data [fold] — no new runs
+
+From `regime_studyB_2026-07-20.json` `fire_rows` (42 firing cells):
+
+| K | firing cells | cells MIXING on-target and wrong-fact fires |
+|---|---|---|
+| 2 | 8 | **0** |
+| 4 | 12 | **0** |
+| 8 | 12 | **0** |
+| 16 | 10 | 2 |
+
+Cells are **near-pure**, not mixed. That kills **H-TIMING** (the tasking's
+suspicion that the failure is in *which steps* fire): if firing were mistimed,
+cells would contain both kinds of fire. They do not. **H-RANK** survives: the
+argmax row is simply wrong for the whole cell.
+
+Splitting the same data by whether the queried fact was the FIRST fact in the
+context (study B queried slots {0, K//2, K−1} of a fixed ordering, so "which
+fact" and "which slot" were perfectly confounded):
+
+| K | target is fact #0 | fires | % on target | % wrong fact |
+|---|---|---|---|---|
+| 2 | yes | 67 | **0.91** | 0.00 |
+| 2 | no | 117 | **0.00** | 0.45 |
+| 4 | yes | 67 | **0.90** | 0.00 |
+| 4 | no | 222 | **0.00** | 0.46 |
+| 8 | yes | 74 | **0.91** | 0.00 |
+| 8 | no | 201 | **0.00** | 0.84 |
+| 16 | yes | 66 | **0.92** | 0.03 |
+| 16 | no | 212 | **0.00** | 0.75 |
+
+The headline "56–79% wrong at K≥8" was an *average over a 1-in-3 target
+sample*. The truth underneath is binary and K-independent: **~0.91 on-target if
+the fact is first, 0.00 otherwise, at every K including K=2.** There is no
+graceful degradation with K because there was never any fact discrimination to
+degrade.
+
+### 1b. Position control [fold] — the decisive prospective test
+
+`scripts/analysis/fold_position_control.py`, K=8, 32 cells: query each of the 8
+slots in turn, under the canonical ordering and under its exact reversal.
+
+on-target fire fraction by queried slot:
+
+| ordering | arm | s0 | s1 | s2 | s3 | s4 | s5 | s6 | s7 |
+|---|---|---|---|---|---|---|---|---|---|
+| canonical | regime z≥3 | **0.913** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| canonical | tau=0.35 | **0.905** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| reversed | regime z≥3 | **0.939** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| reversed | tau=0.35 | **0.917** | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+Where all 968 fires actually landed, pooled over all 32 cells:
+
+| destination | fires | share |
+|---|---|---|
+| **slot 0** | 606 | **62.6%** |
+| distractor padding | 286 | 29.5% |
+| slot 5 | 68 | 7.0% |
+| slot 3 | 8 | 0.8% |
+| slots 1,2,4,6,7 | **0** | **0.0%** |
+
+Against the frozen bars: slot-0 minus mean(slots 1–7) = **0.91** and **0.94** in
+the two orderings (bar: ≥0.40), and the favoured fact swaps identity with the
+ordering. **POSITION-ATTRACTOR FIRES. CONTENT-ADDRESSING does not.**
+
+Prereg §1 stated that if POSITION-ATTRACTOR fires, arms 1–3 are moot on
+[fold]. They are. They were still run on [numpy] to characterise what would be
+needed *after* the head bias is removed, and are reported below as such.
+
+---
+
+## 2. Arm table
+
+### 2a. [fold] — real fold cache, K=8/16, wrong-fact fire rate
+
+| rule | K=8 % wrong | K=16 % wrong | Δ vs best current | verdict |
+|---|---|---|---|---|
+| tau=0.40 (baseline) | 79 | 62 | — | prior result |
+| tau=0.35 (baseline) | 62 | 61 | — | prior result |
+| **regime z≥3 (best current)** | **61** | **55** | — | prior result |
+| regime margin≥0.01 | 56 | 48 | −5 / −7 | prior result |
+| peak-vs-peak | **not run on [fold]** | — | — | moot per §1b: target rows never rank top, so no selection rule over the ranking can reach them |
+| oracle selector (fire only on the target span) | 0 | 0 | −61 / −55 | upper bound; requires knowing the answer |
+| **oracle-modulo-ranking** (best achievable by ANY rule over the current scores) | **~100 unless target is in slot 0** | same | — | **the real ceiling: 0.00 on-target for 7 of 8 slots** |
+
+**Primary bar (−20pp at K=8 AND K=16): NOT MET.** No mechanism tested clears
+it, and §1b explains why no *selection* mechanism can.
+
+### 2b. [numpy] — retrieval-geometry model, % of fires landing on target
+
+Model: K fact-spans of 16 rows each, 96 distractor rows between them, D=256,
+inter-fact correlation 0.95 (competing facts share a "reference-notes register"
+direction — the quantity orthogonalization attacks), 60 trials × 40 steps.
+`sink_ON` adds a query-generic high-norm component to the first 8 rows and is
+the condition that reproduces the observed [fold] behaviour; `sink_OFF` is the
+counterfactual in which the head bias has been removed.
+
+| cond | K | rule | store | % on target |
+|---|---|---|---|---|
+| sink_ON | 8 | z≥3 | plain | 11.7 |
+| sink_ON | 8 | **peak m=0.02** | plain | **11.7** |
+| sink_ON | 8 | z≥3 | sparse-10% | 11.9 |
+| sink_ON | 8 | z≥3 | **orth** | **100.0** |
+| sink_ON | 8 | z≥3 | banks×2 | 9.4 |
+| sink_ON | 8 | z≥3 | banks×4 | (0 fires) |
+| sink_ON | 16 | z≥3 | plain | 3.4 |
+| sink_ON | 16 | **peak m=0.02** | plain | **3.3** |
+| sink_ON | 16 | z≥3 | **orth** | **100.0** |
+| sink_ON | 16 | z≥3 | banks×4 | 7.1 |
+| sink_ON | 32 | z≥3 | plain | 5.1 |
+| sink_ON | 32 | z≥3 | **orth** | **100.0** |
+| sink_OFF | 8 | z≥3 | plain | (0 fires) |
+| sink_OFF | 8 | peak m=0.02 | plain | 31.8 |
+| sink_OFF | 8 | peak m=0.02 | sparse-10% | **94.8** |
+| sink_OFF | 8 | tau=0.40 | sparse-10% | 64.8 |
+| sink_OFF | 8 | z≥3 | **orth** | **100.0** |
+| sink_OFF | 16 | peak m=0.02 | plain | 6.7 |
+| sink_OFF | 16 | peak m=0.02 | sparse-10% | 90.6 |
+| sink_OFF | 16 | tau=0.40 | sparse-10% | 48.7 |
+| sink_OFF | 16 | z≥3 | **orth** | **100.0** |
+| sink_OFF | 32 | peak m=0.02 | plain | 0.0 |
+| sink_OFF | 32 | peak m=0.02 | sparse-10% | 87.9 |
+| sink_OFF | 32 | tau=0.40 | sparse-10% | 32.0 |
+| sink_OFF | 32 | z≥3 | **orth** | **100.0** |
+| sink_OFF | 8/16/32 | z≥3 | banks×2, banks×4 | (0 fires) |
+
+Readings:
+
+- **PEAK-VS-PEAK: NULL (preserved negative).** With the sink present it is
+  indistinguishable from z≥3 at every K and every margin tested (0.005 / 0.02 /
+  0.05). Mechanism: the competing fact peaks really are near-equal, so a
+  peak-margin either passes for all of them or for none — it cannot break a tie
+  that has no information in it. It does help in `sink_OFF` *combined with a
+  sparsified store* (94.8 / 90.6 / 87.9), i.e. only once the peaks are actually
+  separated by the write side. **The rule was never the bottleneck.**
+- **ORTHOGONALIZATION-ON-WRITE: strong positive in the model, and
+  K-independent** (100% at K=8, 16 and 32, with and without the sink). Cost, as
+  measured: exact Gram-Schmidt is an idealisation — it requires knowing all
+  facts at write time and it *replaces* the stored direction, so the stored key
+  no longer matches the model's own content frame. Sparsification-on-write
+  (keep top 10% of coordinates) is the deployable, cheap approximation and is
+  **partial**: 64.8% → 48.7% → 32.0% as K goes 8 → 16 → 32 under a plain tau
+  rule, i.e. it buys real separation but does **not** remove the K-dependence
+  on its own. Sparsify + peak-vs-peak together hold 88–95% across K.
+- **CAPACITY / MANY-SMALL-BANKS: NEGATIVE.** Coarse mean-pooled bank
+  pre-selection never improved on-target and usually collapsed firing to zero.
+  Mechanism: the shared register direction makes every bank's mean look alike,
+  so the pre-selector is choosing at chance and then discards the rest of the
+  store.
+- **Measured capacity scaling: there is no capacity wall.** Plain-store
+  on-target falls 11.7 → 3.4 (K=8 → 16), which *looks* like a capacity limit;
+  but with orthogonalized writes the same K sweep is flat at 100% out to K=32.
+  The degradation is entirely attributable to **correlation between stored
+  patterns**, not to the number of them.
+- **Model honesty:** an earlier version of this model omitted a 1/√D factor on
+  the perturbation terms, so stored patterns were swamped by noise and nothing
+  was retrievable at any setting. That is fixed (`noise()` in the script) and
+  the pre-fix numbers are discarded, not reported. Separately: **no setting of
+  content-correlation alone reproduced the observed [fold] behaviour** —
+  `sink_OFF` gives either clean retrieval or no firing at all, never confident
+  wrong-fact firing. Only `sink_ON` reproduces it. That is independent
+  corroboration of §1b.
+
+---
+
+## 3. Verdict
+
+**Is the limit a rule or a capacity wall? Neither. It is a write-side /
+addressing-path defect.**
+
+1. **[fold] The deployed unfold trigger does not address by content across
+   facts.** It fires into slot 0 of the retained store irrespective of the
+   query. Everything downstream of that — thresholds, z-scores, margins,
+   peak-vs-peak — is rearranging deck chairs on a ranking that does not contain
+   the target.
+2. **[fold] The prior "addressing works, selection fails" conclusion is
+   withdrawn.** The 97.1% figure is a slot-0 artifact of a single-fact battery
+   that always placed its fact first. Anything keyed on it — including the
+   single-fact `z≥3` opt-in recommended in `FOLD_REGIME_TAU_2026-07-20.md` —
+   should be re-read as "the store's head happened to contain the answer",
+   which is exactly the single-needle case and explains why that arm looked
+   good there and collapses at K≥2 off-slot-0.
+3. **[numpy] Once the head bias is gone, the remaining problem is real but
+   tractable, and it is a WRITE problem.** Correlated stored patterns, not fact
+   count, set the ceiling; decorrelating on write removes the K-dependence
+   entirely in the model.
+4. **The 20pp bar is retired as mis-specified.** The measurement that should
+   replace it: **on-target fire fraction as a function of queried slot, which
+   must be flat.** Current value: 0.91 at slot 0, 0.00 elsewhere.
+
+## 4. Architectural recommendation
+
+- **One big bank, not many small banks.** Banks were a measured negative
+  [numpy] and there is no capacity wall to justify them.
+- **Orthogonalize on write: YES in principle, NO as the next action.** It is
+  the mechanism that removes K-dependence [numpy], but it is second in line: it
+  cannot help while the trigger ignores the query. Deployable form is
+  sparsify-on-write (top-k coordinates), which is partial on its own and should
+  be paired with peak-vs-peak.
+- **Next action, in order:**
+  1. **Fix the head bias in the scorer.** The unfold index should exclude the
+     first N rows of the retained store, or mean-centre the row-key matrix
+     (subtract the store's mean key direction) before scoring, so a
+     query-generic component cannot win. This is a small change in
+     `llama-kv-cache-fold.cpp` and is directly testable by re-running
+     `fold_position_control.py` — the pass condition is a flat slot profile.
+  2. **Only then** re-run study B and the arm table. Peak-vs-peak and
+     sparsify-on-write become meaningful at that point and not before.
+  3. Re-run the single-fact study A with the fact placed at a **randomised**
+     slot, to obtain the first uncontaminated measurement of semantic
+     addressing on this stack.
+- **Nothing in this document changes shipped behaviour.** All regime rules
+  remain env-gated and off by default; no llama.cpp change was made here.
+
+## 5. Limits / preserved negatives
+
+- Position control is **one model (v12, known-bad), one K (8), 2 orderings, 2
+  arms, temp 0, single seed, 32 cells**. The effect is saturated (0.000 vs
+  0.91) so it is unlikely to be noise, but it has not been replicated on
+  another artifact and the slot-0 preference may be v12-specific.
+- Slot 5 attracted 7.0% of fires; not investigated.
+- Peak-vs-peak was **not** run on [fold]. Declared, not silently skipped: §1b
+  makes it unfalsifiable there (the target never ranks top), so a [fold] run
+  would have measured nothing.
+- All [numpy] numbers are from a hand-built model, not the cache. The 100%
+  orthogonalized figures are idealised and must not be quoted as achievable.
+- Answer quality is not adjudicated anywhere in this document.
+
+## 6. Files
+
+- `docs/analysis/MEMORY_DISCRIMINATION_DESIGN_2026-07-20.md` — prereg + bars.
+- `docs/analysis/position_control_2026-07-20.json` — 32 [fold] cells.
+- `docs/analysis/discrimination_geometry_2026-07-20.json` — [numpy] grid.
+- `scripts/analysis/fold_position_control.py` — the decisive [fold] control.
+- `scripts/analysis/discrimination_geometry.py` — the [numpy] model.
+- Re-analysed: `docs/analysis/regime_studyB_2026-07-20.json` (no new runs).

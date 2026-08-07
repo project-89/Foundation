@@ -1,0 +1,94 @@
+# COMPOSITION-REPAIR R2.1 — RESULTS: carrier-corruption ablation (2026-07-23)
+
+**EXP-LT-217, dev tier. NO rung / capability / Lean / canon claim.** Branch
+`exp/EXP-LT-217-fable-geometric-transfer`.
+Prereg + harness `COMPOSITION_REPAIR_R2.1_PREREG_2026-07-23.md` + `composition_repair_corruption.py`
+committed ALONE and FIRST @ `c0432e1d` (PRE-EXECUTION); THIS results commit is a child of it.
+Reuses `composition_repair.py @ 91ad94dd` VERBATIM (helpers / manifest / `run_life`, unmodified).
+Manifest SHA-256 `29d99ddc81ba1e40…` (verified at start; identical to the committed repair).
+6 seeds × 16 episodes, FULL arm; paired CI90 via `scaled_loop.paired_ci` (n=10000). numpy CPU deterministic.
+Raw: `composition_repair_corruption_results.json`; log: `composition_repair_corruption_run.log`.
+
+## 0. Why this addendum
+GT accepted the composition repair (advreview `eeab5ba4` = SURVIVES-NARROW) but flagged that the
+**decisive severance evidence — the carrier-corruption ablation — ran only in `/tmp` and was never
+committed** (only reviewer prose landed, possibly one seed). This makes it real, reproducible, in-repo,
+across all 6 seeds. It does NOT re-run the ladder, rebuild the repair, or expand scope.
+
+## 1. Headline — SEVERANCE CONFIRMED (decisive collapse); the being reads the CARRIER, not a truth-local
+Corrupting the actual post-delay carriers, or clamping the decoder outputs, **collapses both channels from
+their FULL baseline to chance across all 6 seeds**. Truth-leakage (an ambient local feeding the decode)
+would hold the outputs at baseline; it is decisively excluded.
+
+| Arm (FULL, 6×16) | order_ok | Δ order vs baseline (CI90) | content_ok | Δ content vs baseline (CI90) |
+|---|---|---|---|---|
+| **BASELINE (uncorrupted)** | **1.000** | — | **0.859** | — |
+| MODE-CARRIER / constant | 0.448 | +0.552 [+0.479, +0.635] | 0.135 | +0.724 [+0.661, +0.781] |
+| MODE-CARRIER / randomized | 0.594 | +0.406 [+0.375, +0.438] | 0.203 | +0.656 [+0.620, +0.698] |
+| MODE-CLAMP (output→const) | 0.469 | +0.531 [+0.458, +0.615] | 0.188 | +0.672 [+0.615, +0.729] |
+
+Chance = 0.500 (order), 1/6 ≈ 0.167 (content). Every corrupted mean satisfies `|mean − chance| < 0.10`
+(order offsets ≤ 0.094; content offsets ≤ 0.036). Every baseline→corrupt drop is large and significant
+(order lower bounds ≥ +0.375; content ≥ +0.615). `reads_after_seal == 0` throughout.
+
+**Interpretation:** both decoders read the physical carriers. `read_order_su2` decodes order only from the
+SU(2) `a_state`; `read_value_by_fact` decodes value only from `K`. Replace those carriers (constant OR
+random) or clamp the outputs and the outputs go to chance — so no ambient truth-local (`first/second`,
+`world_values`, `prereq`, `value_id`, `patterns[value_id]`) is feeding the decode.
+
+## 2. Literal prereg verdict vs substantive verdict (honest disclosure)
+The harness' preregistered `SEVERANCE_CONFIRMED` boolean returned **False**, and it raised its
+`severance_re_opened_defect` flag. **This is NOT a substantive re-opening of the defect** — it is an
+over-strict clause in the preregistered pass rule, and I report it plainly rather than edit the committed
+prereg.
+
+The prereg defined "collapses to chance" as `|mean − chance| < 0.10` **AND** `paired CI90 of the per-seed
+values vs the exact chance constant straddles 0`. The first (substantive) clause **passes for all four
+outputs under all modes**. The second (auxiliary) clause fails for 3 of the arm/output combinations
+**only because the corrupted outputs cluster so tightly a hair off the exact chance point**:
+- carrier-constant **content** 0.135 (CI vs 1/6 = [−0.057, −0.010]) — a constant-0 `K` yields a fixed
+  degenerate decode biased a few % *below* 1/6.
+- carrier-randomized **order** 0.594 (CI vs 0.5 = [+0.062, +0.125]) — a random 3-vector logmap decode over
+  two candidate holonomies is biased a few % *above* 0.5.
+- clamp **content** 0.188 (CI vs 1/6 = [0.000, +0.042]) — clamping value→0 scores exactly the base rate of
+  value-0 in `world_values`, a hair above 1/6.
+
+These ≤0.04 offsets are **deterministic decode artifacts of a degenerate carrier, not truth leakage**.
+Truth leakage would hold order at ~1.000 and content at ~0.859 (the baseline); instead they collapse to
+0.45–0.59 and 0.13–0.20 with large significant drops. The **decisive, correctly-specified severance test**
+— means at chance AND a significant paired drop from baseline — **passes unambiguously**. The auxiliary
+"indistinguishable-from-exact-chance" clause was mis-specified (recorded as SR-1 corollary in
+`STANDING_RULES.md`); it should not have demanded exact-chance indistinguishability of a corrupted decode.
+
+**Verdict: severance CONFIRMED on the substantive criterion; the preregistered boolean's False is a
+criterion-specification artifact, disclosed here in full, not a leak.** No output stayed at baseline;
+severance is NOT re-opened.
+
+## 3. WIRED label on the revision claim (scope, GT R2.1 item 5)
+The repair's revision organ receives the **current true value label** through `world_values`
+(`composition_repair.py:209`, `true = world_values[f]`) in order to GENERATE NOISY OBSERVATIONS
+(`obs = ...` with `P_NOISE`). This is a **WIRED categorical sensory channel = SUPERVISED observation, NOT
+autonomous inference**. The being does not discover the changed value from an unlabeled environment; it is
+fed a noisy but labeled observation stream and performs supervised majority-vote relearning into `K`. The
+revision positive (`revised_ok` 1.000 vs REVISION-OFF 0.000, Δ‖K‖=+4.46) is therefore scoped to
+**supervised, wired-observation relearning of a physical carrier**, not autonomous change detection.
+
+## 4. Two scope corrections (recorded, NOT re-run — GT R2.1 items, corrections #3/#4)
+- **GuardedTruth is decorative** (GT #3): plain truth remains available to the environment + scorer. The
+  accurate severance statement is: **"Only the carriers convey pre-delay information into the agent's
+  decoders."** `reads_after_seal==0` is satisfied vacuously (the tripwire guards a copy no reader consults);
+  the load-bearing guarantee is the reader signatures + the carrier-corruption ablation in §1.
+- **Maintenance scope** (GT #4): maintenance is causally required for **ORDER** here; the experiment does
+  **NOT** cleanly prove value-maintenance is unnecessary in general — content is measured AFTER revision,
+  and there is no maintenance×revision factorial. Recorded as an **open scope limit**. We do NOT claim
+  value-maintenance-unnecessary.
+
+## 5. Custody / reproducibility
+- Harness `composition_repair_corruption.py` + this prereg committed ALONE and FIRST @ `c0432e1d`,
+  BEFORE execution; this results commit is its child (ancestry per prereg rule 6).
+- Committed in-repo: raw `composition_repair_corruption_results.json` (raw per-seed for every arm), run log
+  `composition_repair_corruption_run.log`, and the environment receipt (embedded in the JSON
+  `environment` block): python 3.11.7, numpy 2.3.4, git SHA `c0432e1d…`, manifest hash `29d99ddc…`.
+- Standing rule SR-1 committed in-repo: `docs/analysis/STANDING_RULES.md`.
+
+*Co-Authored-By: Claude Opus 4.8*

@@ -1,0 +1,96 @@
+tree 6698deef5a2577825dc82e0edf636bc5fe441eb5
+parent d10383e151eaf2683174fb1bcf1f8b225f3a8177
+author Michael <m.sharpe@project89.org> 1779382957 -0700
+committer Michael <m.sharpe@project89.org> 1779382957 -0700
+
+v17.x spike-source attribution chain CLOSED: architectural scaling at 8L×48H
+
+13-variant attribution chain (v17.4-13 + tripwire) established that the v17.2
+"spike storm" diagnosed in production is an ARCHITECTURAL SCALING ARTIFACT
+at 8L×48H scale, not a mechanism bug.
+
+# Final synthesis (per the closing-journal §"THE FINAL SYNTHESIS")
+
+| Scale | Mech stack | Defenses | Spike rate | PPL stable? |
+|---|---|---|---|---|
+| 6L×16H | v9-era | none | 0% | yes (tripwire reproduces May 10 bit-similar) |
+| 8L×48H | v9-era | none | architectural | NO — PPL 1.6B by step 3000 (v17.12) |
+| 8L×48H | v9-era | spike-skip + bkt-floor | ~50% caught | yes (v17.13) |
+| 8L×48H | full v17 | spike-skip | ~5% caught | yes (v17.4) |
+| 8L×48H | full v17 + LR fix | spike-skip | ~4% caught, ~30× smaller magnitudes | yes (v17.10) |
+
+# Key conclusions
+
+1. **Codebase HEALTHY.** Tripwire (canonical_coevolution_a9pp.sh at 6L×16H)
+   reproduces May 10 known-clean baseline bit-similar (PPL=58.0, LHD=+0.290,
+   NPD held=10, L1 nodes=57, zero spikes).
+
+2. **8L×48H is architecturally spike-prone** regardless of mechanism stack.
+   v17.12 (v9-era at 8L×48H without defenses) diverged catastrophically to
+   PPL 1.6B. v17.13 same + defenses caught ~50% rate. v17.4 (full v17 stack
+   + defenses) catches ~5% rate. v17 mechanisms reduce spike count ~10×.
+
+3. **May 10 marginal-K hypothesis EMPIRICALLY CONFIRMED** at the architectural
+   level: 384 heads at 8L×48H means ~12-15 in bistable BKT margin (3-5× more
+   than 6L×16H's 3-5). Hebbian c_elig gate (LT-58) correctly excludes them,
+   so they stay stuck. `--bkt-init-floor-factor 1.3` doesn't help under
+   fixed LR (May 10 retraction stands).
+
+4. **The "spike pattern"** (L0.o_bias + middle-layer V/Q + embed in pre_clip_top5)
+   is the signature of CAUGHT spike events — what a successful spike-skip
+   intervention looks like. Not a sign of pathology.
+
+5. **LR-schedule regression confirmed**: v17.x launchers set
+   --lr-cosine-end-step 500000 (matches max_steps), recreating the
+   pre-May-10-fix behavior. v17.10 restored --lr-cosine-end-step 5000:
+   spike magnitudes dropped ~30× (from 2400-1.7M to ~135), L1 reached
+   CRITICAL by step 1000 (unprecedented). Spike COUNT unchanged.
+
+# Production-ready v17.x configuration
+
+```
+v17 mechanism stack: LM-27/28/29/31 + topological-noise + canonical-noise
+                     + l1-sbm-grow + hebbian-spawn + canonical-fingerprint
+                     + bsucc-accumulator + flavor-b + question-drive
+                     + back-pressure
+Load-bearing defenses:
+  --grad-spike-skip-threshold 100     # catches architectural spikes
+  --lr-cosine-end-step 5000           # May 10 LR fix (was silently regressed)
+  --lr-warmup-steps 250
+```
+
+# Documentation updates in this commit
+
+- journal/theory/2026-05-20-v17-spike-source-attribution-chain.md: full
+  13-variant closure with v17.7-13 result tables, tripwire reproduction
+  validation, FINAL SYNTHESIS, and production-stack recommendation.
+
+- lattice_engine/docs/LIVING_MIND_MASTER_HANDOFF.md §10.7 NEW: hard-earned
+  lesson on the architectural-spike-rate misdiagnosis pattern. Rule: run
+  the known-clean tripwire FIRST to confirm code health before chasing
+  mechanism ablations on a spike-prone configuration.
+
+- lattice_engine/docs/LIVING_MIND_V2.md CURRENT SNAPSHOT (2026-05-21):
+  v17.x attribution closure summary, production-ready config block,
+  independent canon work shipped, open architectural question on
+  8L×48H vs 6L×16H production scale.
+
+# Open architectural question
+
+8L×48H requires --grad-spike-skip-threshold 100 to handle ~4-5%
+architectural spike rate. 6L×16H is fully clean without the defense.
+Trade-off: model capacity (~8× more attention params at 8L×48H) vs
+training stability margin. Production scale decision deferred to next
+session for discussion.
+
+# What v17.x family produced (kept in canon as orthogonal correct work)
+
+- LM-27 R₀·cos forward (PRIMARY VALIDATED 2026-05-19)
+- LM-28 L0 canonical reconsolidation (STRONG VALIDATED 2026-05-19)
+- LM-29 vMF backward kernel (PASS_PRIMARY VALIDATED 2026-05-20)
+- LM-31 a9pp_canonical surgery (PROPOSED with LT-03 §2.4 justification)
+- parallel.rs Langevin sum-rule fix (LT-A9'' v2 §2.2 correction)
+- Master handoff §10.4 refined, §10.5 NEW, §10.6 NEW, §10.7 NEW
+- LIVING_MIND_MASTER_HANDOFF.md canonical onboarding doc
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

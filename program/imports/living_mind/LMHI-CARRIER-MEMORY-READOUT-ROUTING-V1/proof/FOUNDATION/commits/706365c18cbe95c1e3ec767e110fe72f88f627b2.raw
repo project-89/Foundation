@@ -1,0 +1,33 @@
+tree 48ac1379b591d4cebcdb3c3ded38b8a14aec5882
+parent e76f4c5fa875910f5bcd0de3f6962fd1427767e5
+author Michael <m.sharpe@project89.org> 1783191225 -0700
+committer Michael <m.sharpe@project89.org> 1783191225 -0700
+
+foundation: T3 FISHER DISAMBIGUATION settled — "accessible beats informative" is a THEOREM of estimator precision (D-noise, not K-structure); no collision with criticality
+
+Closes EP_GAP_LEDGER Appendix C item 3. Full certified-frame sweep (7 rows, ANNEAL-mapped
+T=0.013 → NOISE-mapped T=0.48, deterministic).
+
+VERDICT: I(D) — the EP estimator's Fisher information per unit wallclock — is MONOTONE DECREASING
+across the entire accessible band, peaks at the coldest point, NO interior bump (gate G1 PASS —
+the one thing the derivation could not settle analytically; an interior peak was "not excluded").
+  • DERIVED (§1): I(D) ∝ 1/D at BOTH ends — cold signal saturates while variance·mixing vanishes
+    linearly (one power of D); hot signal dies 1/D² (24 direct input-output bonds; hidden-mediated
+    faster) while the LSI mixing-speedup buys back only one power. No informative-hot competitor.
+  • MEASURED: G1 peak-at-coldest PASS (1.04e-2 → 1.82e-4 monotone); G2 cold zero-parameter OU
+    variance law (82.776·T) within 22% PASS; G4 FD-vs-covariance-identity gradient cos ≥ 0.95 PASS.
+  • G3 (hot asymptotic direct-bond law) FAIL — HONEST SCOPE: the viable+legal band never gets
+    asymptotically hot (β=K/D ≈ 2 even at T=0.48), so the T→∞ 1/T² mechanism is out of range; the
+    QUALITATIVE hot falloff is confirmed by G1's monotonicity. Recorded as scope, not contradiction.
+
+WHAT IT SETTLES: "accessible beats informative" is a theorem of ESTIMATOR PRECISION and a D-NOISE
+statement (fixed coupling K, sweep noise D) — NOT a K-structure statement. So it does NOT collide
+with learn-best-at-criticality (K-side, Fisher-max operating point): orthogonal axes, the same
+orthogonality the band-intersection check found (A9′ time-multiplexes D at fixed K). Within the
+legal band, cooling pays information all the way to T*≈1.6e-8 where the Gap-4 systematic bias
+floors take over — the coldest usable phase (CONSOLIDATE/ANNEAL) is where EP measurement belongs.
+
+Honest scope: toy, single 20-oscillator instance, one seed/row; transferable objects are the
+formulas + the monotone verdict, not the absolute I values.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

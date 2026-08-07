@@ -1,0 +1,36 @@
+tree 47d3f2875bd4f509cbd09fcaecef20c07f486c39
+parent 1dee723387c6952828176c735c17bd8b5ff80ad6
+author Michael <m.sharpe@project89.org> 1783316709 -0700
+committer Michael <m.sharpe@project89.org> 1783316709 -0700
+
+foundation: STAGE the attention↔coupling frontier — 2 preregs FROZEN with the referee's two blocking fixes applied (rhyme-guard + memory/routing dissociation)
+
+Pre-registers the deepest open question ("does the CRITICAL lattice do attention's COMPUTATION —
+content routing — not just its learning+memory?") to the program's standard: observable + both-way
+verdict frozen BEFORE any run; NOTHING claimed proven. Referee PASS-CONDITIONAL; both required fixes
+applied before this freeze commit.
+
+THE CORRESPONDENCE (ATTENTION_CORRESPONDENCE_PREREG): the ladder transformer→Universal→DEQ→
+interacting-particle(Geshkovski)→Kuramoto, each rung tiered + all 6 papers web-verified real. The
+exact Q/K/V↔lattice map delivered as an HONEST PARTIAL with 6 loud break points (softmax-vs-sin,
+chord-vs-tangent, W_V has NO scalar-phase analog [B3, the weakest], content-routing=RHYME-until-T2,
+sphere-vs-torus, depth-clock-vs-settle-clock). Load-bearing anchor VERBATIM-confirmed: Nunley
+arXiv:2606.11585 Lemma 2 — "the value update IS the Kuramoto coupling direction for fixed attention
+weights." Numeric probe cos=1.000 (V=I, circle tangent) reproduced bit-exact, labeled EXPLORATORY.
+FIX 1 (rhyme, blocking, APPLIED): softened "K_eff=2/π is PRECISELY Geshkovski's Kuramoto K_c" — the
+6th same-value/wrong-object catch: our 2/π is a 2D BKT vortex-confinement threshold, Geshkovski's is
+a mean-field sync point (classical K_c=2/(π·g(0)), distribution-dependent, NOT 2/π). Shared claim
+downgraded to the qualitative three-regime STRUCTURE; the value 2/π is ours (BKT), not imported.
+
+THE ROUTING EXPERIMENT (ROUTING_EXPERIMENT_PREREG): associative recall requiring content-addressing
+(middle-position query ⇒ zero recency/primacy info; A0 anti-cheat hard-gate; contractive-ESN
+memory-only control must FAIL). 3-phase K-sweep (disordered/critical/ordered) + attention induction-
+head ceiling + RIDGE-vs-EP dual readout (makes the branch-4 whisper testable). FIX 2 (task confound,
+blocking, APPLIED §11): added the MEMORY/ROUTING DISSOCIATION — a 2×2 (content-addressed routing task
+× position-addressed memory-control task) with routing pre-registered as the INTERACTION term
+[acc_crit(route)−acc_offcrit(route)]−[acc_crit(mem)−acc_offcrit(mem)], holding the already-proven
+QLRO memory CONSTANT by design; new MEMORY-CONFOUND token if the critical win is memory not routing.
+Build status: rig implements routing arms a-d; the memory-control task + interaction adjudicator are
+the REQUIRED remaining build before the verdict gate (prereg frozen as of this commit).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

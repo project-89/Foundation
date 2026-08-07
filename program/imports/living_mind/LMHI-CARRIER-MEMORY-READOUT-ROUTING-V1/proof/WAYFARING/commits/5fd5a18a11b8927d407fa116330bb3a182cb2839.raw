@@ -1,0 +1,35 @@
+tree b1bebd9d272766dea6e0f639aeb826ab7fa1c3fd
+parent e07b89c7910197597a6afd193e618d99aa6dd691
+author Michael <m.sharpe@project89.org> 1783494598 -0600
+committer Michael <m.sharpe@project89.org> 1783494598 -0600
+
+compression: ±β SUSCEPTIBILITY PROBE — built, verified, pre-registered (the surviving gate instrument)
+
+After margin (blind) and variant-disagreement (dead: identical wrong token from
+every direction) were measured out, the magnitude probe is the last instrument
+standing. This ships it end-to-end, adversarially verified (8-agent workflow):
+
+- docs/SUSCEPTIBILITY_PROBE_PREREG_2026-07-07.md — H1 (±β merged-mass response
+  separates top1_agree), H2 (summary-attention-mass one-point control, registered
+  predicted-NULL), H3 (response ~ true damage KL). Decision rules FIXED pre-run:
+  SUCCESS AUC>=0.90 + 0 missed hard-six at <=20% FPR · PARTIAL 0.75-0.90 ·
+  REFUTED <0.75 -> sampled exact-shadow gating (cost stated). Named risk:
+  deep-capture insensitivity (the strong-attractor finding may make knife-edges
+  insensitive even to summary jitter — exactly what H1 tests).
+- harness --susceptibility-betas: merged-entry log_mass ± β (mergedness from
+  block.merged metadata, NOT log_mass>0 — free_energy fits arbitrary bias);
+  prefill AND compaction reused across the β ladder (decode-only re-runs,
+  use_cache=False, cache read-only — invariant traced); β=0 bit-identical;
+  emits sym_kl/top1_flip/margin_drift/max_sym_kl/summary_attention_mass.
+  19/19 tests green (new: mask+offset unit test).
+- evaluator --mode probe: exact Mann-Whitney AUC + ROC + operating points +
+  prereg verdict printout; FAILS LOUDLY on absent fields (the bogus-100% class
+  of bug is structurally excluded); --self-test 5 cases green.
+- launcher SUSCEPTIBILITY_BETAS knob + conditional chart-map gate + FINALIZE-time
+  field grep (missing-flag mistakes surface at the watcher, not at analysis).
+
+Validation run: 26 samples (0..23,30,59), f1 policy, β ±{0.125,0.25,0.5,1.0},
+labels from the run's own baseline arm. Launching next.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

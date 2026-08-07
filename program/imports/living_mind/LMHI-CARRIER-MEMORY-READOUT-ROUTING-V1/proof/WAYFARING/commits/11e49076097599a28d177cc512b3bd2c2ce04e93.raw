@@ -1,0 +1,43 @@
+tree 4f00c744cc936534cf89a833069f35b7b3c376f7
+parent 6e2851da15c069ba853071e64769693ed3aba3e9
+author Michael <m.sharpe@project89.org> 1785438112 -0700
+committer Michael <m.sharpe@project89.org> 1785438112 -0700
+
+F3-at-measured-alphabet: FROZEN instrument for the gate's own four amendments (pre-run)
+
+Committed BEFORE the run it affects, per the standing rules. Nothing has been run at full
+geometry; only --smoke at reduced N/ICs/surrogates, and no threshold, clause, token or rule
+string is touched after any full-geometry output is seen.
+
+Executes the four amendments NAR1_F3F4_GATES_2026-07-30.md sections 3.4/5.2/5.3 demanded:
+  AM1 measure |A| from family B's OWN certified basins (2000 ICs/ring, seed stream disjoint
+      from the F4 gate's 730424251), do not assume 16; planted cycle built as an EXACTLY
+      periodic float trajectory (tiled single period) so the prior run's quantile-boundary
+      float-jitter contamination cannot recur; explicit iid-uniform arm the observable must
+      NOT fire on.
+  AM2 N_SURR = 199 (min attainable rank p = 1/200 = 0.005 vs the design's 1/21).
+  AM3 A2 band and P2 threshold RE-DERIVED at the estimable order n* (|A|^n* <= N/10) from the
+      design's OWN two references (:377 period-p and iid, matched length), 200 draws each:
+      A2_LO := q99(clock), A2_HI := q01(iid), P2 := A2_LO. The rule never looks at a chaos
+      plant, so the band is not fitted to what it tests.
+  AM4 DET under the design's OWN embedding (:376 FNN dimension, delay = first autocorrelation
+      zero) to test the prior run's 0.95-between-Roessler-and-period-12 inversion. A1 band in
+      force = design [0.15,0.95] if it separates, else a pre-committed 3-sigma re-derivation
+      off reference families that EXCLUDE every object under test (periodic refs 6..20 without
+      12; noise refs fresh iid + IAAFT of a different Lorenz seed).
+
+Token: OBSERVABLE-VALID-AT-<A> iff W1..W7 (alphabet measured not assumed; cycle vs aperiodic
+separates; does not fire on noise; null attainable AND attained; estimable order; DET orders
+chaos below periodicity under FNN; both labellers incl. the UNFAVOURABLE measured-marginal one
+carrying family B's certified basin occupancies). Else OBSERVABLE-DEGENERATE-AT-<A>, naming
+every failing sub-clause, and reporting whether |A| = 9 and 4 still pass so the coarsening
+question stays answerable.
+
+Estimators are imported UNMODIFIED from nar1_f3_observable_gate.py; the family-B certifier is
+imported UNMODIFIED from nar1_f4_carrier_gate.py. foundation/ stays READ-ONLY
+(sys.dont_write_bytecode set before any import reaches it).
+
+Scores no hypothesis, claims no capability, says nothing about any substrate's physics.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

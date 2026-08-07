@@ -1,0 +1,15 @@
+tree 068000d8e70eb727ab56c766405bbf1fbf7fa3f6
+parent f7ce34cdeef29626d7617897f2b4ae0d59a51f81
+author Michael <m.sharpe@project89.org> 1784687334 -0700
+committer Michael <m.sharpe@project89.org> 1784687334 -0700
+
+root-gauge: root CharacterLattice + MatrixBond(abelian) to bond-phase primitives; Plaquette NOT-ROOTABLE-YET
+
+CharacterLattice ROOTED: bondH_twist_periodic (energy 2pi-periodic in twist => substrate
+is a U(1) calculator) + no_substrate_bond_phasor_product (bondArg onto R => no-product
+bites the substrate's own holonomy). MatrixBond abelian sector ROOTED: matrixBond_scalar_eq_cos
+(1x1 matrix-Lohe bond energy = cos(bondArg) = twisted Kuramoto bond). Plaquette + MatrixBond
+non-abelian NOT-ROOTABLE-YET: missing the fixed-SU(2)-connection bond/plaquette energy primitive.
+Blessed-three axioms on all theorems; lake build GREEN.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

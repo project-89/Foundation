@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""THE ROUTER TEST — content-addressed dynamical K vs static K on selective,
+address-based content delivery in a Lohe / vector-Kuramoto oscillator lattice.
+
+Pre-registered: experiments/router_test/ROUTER_PREREG_2026-07-17.md
+(Design note DEV-1, see results doc: to forbid the trivial "key-anchor leak", the
+task uses a SUBSPACE-ENCODED payload — address subspace gates, content subspace
+carries a fresh random payload per trial with NO anchor, so no region's readout is
+pre-aligned to the thing being classified. This is the clean attention microcosm.)
+
+Nodes: n_in QUERY nodes + M regions x n_src SOURCE nodes.
+Each vector x in S^{d-1}, d = ADDR_D + CONT_D (address half | content half).
+- QUERY nodes: driven in the ADDRESS half toward alpha_p (the presented address);
+  content half is FREE and receives the routed payload.
+- SOURCE nodes of region r: driven in address half -> alpha_r (fixed per region) and
+  in content half -> c_r (random unit vector, drawn fresh EACH TRIAL). Sources are
+  strongly pinned = a memory bank holding M addressed payloads.
+Topology: QUERY <-> every SOURCE; sources mutually unconnected; query cohesion.
+Because the query carries ~0 content, x_query . x_source ~= address similarity, so a
+pairwise content-addressed coupling g(x_i.x_j) is gated by the address match — the
+payload of the address-matching source flows into the query's content half.
+Readout: a_r = <mean query content-half, c_r>; predicted region = argmax_r a_r.
+Correct if == p. Contents are random & anchor-free => no trivial leak; chance = 1/M.
+"""
+import json, os, threading, time
+import numpy as np
+
+# ---------------- watchdog (HARD RULE) ----------------
+def _watchdog():
+    try:
+        import psutil
+    except Exception:
+        return
+    while True:
+        avail = psutil.virtual_memory().available / 2**30
+        if avail < 6.0:
+            print(f"[watchdog] avail {avail:.2f} GiB < 6 -> exit", flush=True)
+            os._exit(1)
+        time.sleep(2.0)
+threading.Thread(target=_watchdog, daemon=True).start()
+
+# ---------------- geometry ----------------
+ADDR_D, CONT_D = 8, 8
+D = ADDR_D + CONT_D
+A = slice(0, ADDR_D)          # address subspace
+C = slice(ADDR_D, D)          # content subspace
+N_IN, N_SRC, M = 8, 4, 4
+N = N_IN + M * N_SRC
+DT = 0.1
+T_STEPS = 150
+F_QUERY = 3.0                 # drive on query ADDRESS half only
+F_SRC = 6.0                  # drive pinning sources (address + content)
+
+IN_IDX = np.arange(0, N_IN)
+SRC_IDX = [np.arange(N_IN + r*N_SRC, N_IN + (r+1)*N_SRC) for r in range(M)]
+
+# node type: 0 = query, 1+r = source region r
+TYPE = np.zeros(N, dtype=int)
+for r in range(M):
+    TYPE[SRC_IDX[r]] = 1 + r
+NTYPES = 1 + M
+
+# ---------------- topology mask (fixed, shared by ALL arms) ----------------
+MASK = np.zeros((N, N))
+for r in range(M):
+    for i in IN_IDX:
+        MASK[i, SRC_IDX[r]] = 1.0; MASK[SRC_IDX[r], i] = 1.0    # query <-> sources
+MASK[np.ix_(IN_IDX, IN_IDX)] = 1.0                              # query cohesion
+np.fill_diagonal(MASK, 0.0)
+
+
+def normalize(x):
+    return x / (np.linalg.norm(x, axis=1, keepdims=True) + 1e-12)
+
+
+def rand_unit(rng, n, d):
+    return normalize(rng.standard_normal((n, d)))
+
+
+def make_world(seed):
+    rng = np.random.default_rng(seed)
+    # region addresses: unit vectors that live ENTIRELY in the address subspace
+    alpha = np.zeros((M, D))
+    alpha[:, A] = rand_unit(rng, M, ADDR_D)
+    return rng, alpha
+
+
+def draw_contents(rng):
+    """fresh random content payloads c_r (unit vectors in the content subspace)."""
+    c = np.zeros((M, D))
+    c[:, C] = rand_unit(rng, M, CONT_D)
+    return c
+
+
+def field(p, alpha, contents):
+    """External field (N,D). Query: address half -> alpha_p (content half free).
+    Sources: address half -> alpha_r and content half -> c_r."""
+    F = np.zeros((N, D))
+    F[IN_IDX, A] = F_QUERY * alpha[p, A]                        # query address only
+    for r in range(M):
+        F[SRC_IDX[r], A] = F_SRC * alpha[r, A]
+        F[SRC_IDX[r], C] = F_SRC * contents[r, C]
+    return F
+
+
+def simulate(Kmat, x0, F, content=False, beta=6.0, sim_floor=0.0,
+             softmax=False, plastic=False):
+    x = x0.copy()
+    W = np.zeros((N, N)) if plastic else None
+    for t in range(T_STEPS):
+        if content:
+            S = x @ x.T
+            if softmax:
+                Z = beta * S
+                Z = Z - Z.max(axis=1, keepdims=True)
+                Kraw = np.exp(Z) * MASK
+            else:
+                Kraw = np.exp(beta * S)
+                if sim_floor > 0:
+                    Kraw[S < sim_floor] = 0.0
+                Kraw = Kraw * MASK
+            np.fill_diagonal(Kraw, 0.0)
+            K = Kraw / (Kraw.sum(axis=1, keepdims=True) + 1e-12)
+            if plastic:
+                W = 0.98 * W + 0.02 * (S * MASK)
+                K = K + 0.3 * np.clip(W, 0, None)
+        else:
+            K = Kmat
+        h = K @ x + F
+        h = h - np.sum(h * x, axis=1, keepdims=True) * x       # tangent projection
+        x = normalize(x + DT * h)
+    return x
+
+
+def readout(x, contents):
+    q = x[IN_IDX][:, C].mean(axis=0)                           # query content-half mean
+    q = q / (np.linalg.norm(q) + 1e-12)
+    a = np.array([float(q @ contents[r, C]) for r in range(M)])
+    return a
+
+
+def eval_arm(Kmat, rng, alpha, n_trials, content=False, **kw):
+    correct = 0; margins = []
+    for _ in range(n_trials):
+        p = rng.integers(0, M)
+        contents = draw_contents(rng)
+        x0 = rand_unit(rng, N, D)
+        F = field(p, alpha, contents)
+        xf = simulate(Kmat, x0, F, content=content, **kw)
+        a = readout(xf, contents)
+        correct += int(int(np.argmax(a)) == p)
+        margins.append(float(a[p] - np.delete(a, p).max()))
+    return correct / n_trials, np.array(margins)
+
+
+# ---------------- static K parameterizations ----------------
+def block_to_matrix(B):
+    K = B[TYPE][:, TYPE] * MASK
+    np.fill_diagonal(K, 0.0)
+    return K
+
+
+def random_static(rng):
+    B = np.abs(rng.standard_normal((NTYPES, NTYPES))) * 0.6
+    B = 0.5 * (B + B.T)
+    return block_to_matrix(B)
+
+
+def optimize_static(rng, alpha, n_train=100, budget=1800):
+    ntri = NTYPES * (NTYPES + 1) // 2
+    iu = np.triu_indices(NTYPES)
+
+    def vec_to_B(v):
+        B = np.zeros((NTYPES, NTYPES)); B[iu] = v
+        return B + B.T - np.diag(np.diag(B))
+
+    train = [(rng.integers(0, M), draw_contents(rng), rand_unit(rng, N, D))
+             for _ in range(n_train)]
+
+    def fitness(v):
+        K = block_to_matrix(vec_to_B(v)); c = 0
+        for p, contents, x0 in train:
+            xf = simulate(K, x0, field(p, alpha, contents), content=False)
+            c += int(int(np.argmax(readout(xf, contents))) == p)
+        return c / len(train)
+
+    lam, mu = 16, 5
+    mean = np.abs(rng.standard_normal(ntri)) * 0.4
+    sigma = 0.5
+    best_v, best_f = mean.copy(), fitness(mean); evals = len(train)
+    while evals < budget:
+        pop = mean[None, :] + sigma * rng.standard_normal((lam, ntri))
+        fits = np.array([fitness(v) for v in pop]); evals += lam * len(train)
+        order = np.argsort(-fits); mean = pop[order[:mu]].mean(axis=0)
+        if fits[order[0]] > best_f:
+            best_f, best_v = fits[order[0]], pop[order[0]].copy()
+        sigma = max(sigma * 0.93, 0.05)
+    return block_to_matrix(vec_to_B(best_v)), best_f
+
+
+# ---------------- main ----------------
+def run(seeds=(0,1,2,3,4), n_test=200, n_train=100, budget=1800):
+    arms_names = ["static_random", "static_optimized", "content_clipexp",
+                  "content_softmax", "content_plastic"]
+    results = {a: {"acc": [], "margin_mean": []} for a in arms_names}
+    margin_dump = {a: [] for a in arms_names}
+    for seed in seeds:
+        t0 = time.time()
+        rng, alpha = make_world(seed)
+        Kopt, train_f = optimize_static(np.random.default_rng(seed+1000), alpha, n_train, budget)
+        Krand = random_static(np.random.default_rng(seed+2000))
+
+        def score(Kmat, content=False, **kw):
+            return eval_arm(Kmat, np.random.default_rng(seed+7), alpha, n_test,
+                            content=content, **kw)
+
+        arms = {
+            "static_random":    (Krand, dict(content=False)),
+            "static_optimized": (Kopt,  dict(content=False)),
+            "content_clipexp":  (None,  dict(content=True, softmax=False, beta=6.0)),
+            "content_softmax":  (None,  dict(content=True, softmax=True, beta=8.0)),
+            "content_plastic":  (None,  dict(content=True, softmax=False, beta=6.0, plastic=True)),
+        }
+        for a, (Km, kw) in arms.items():
+            acc, margins = score(Km, **kw)
+            results[a]["acc"].append(acc)
+            results[a]["margin_mean"].append(float(margins.mean()))
+            margin_dump[a].append(margins.tolist())
+        print(f"[seed {seed}] opt_train={train_f:.3f} "
+              + " ".join(f"{a.split('_')[-1]}={results[a]['acc'][-1]:.3f}" for a in arms_names)
+              + f"  ({time.time()-t0:.1f}s)", flush=True)
+
+    summary = {}
+    for a in arms_names:
+        acc = np.array(results[a]["acc"])
+        summary[a] = {"acc_mean": float(acc.mean()), "acc_std": float(acc.std()),
+                      "acc_per_seed": results[a]["acc"],
+                      "margin_mean": float(np.mean(results[a]["margin_mean"]))}
+    static_best = max(summary["static_random"]["acc_mean"], summary["static_optimized"]["acc_mean"])
+    content_best = max(summary["content_clipexp"]["acc_mean"],
+                       summary["content_softmax"]["acc_mean"],
+                       summary["content_plastic"]["acc_mean"])
+    if content_best < 0.50:
+        verdict = "TASK-FAILURE"
+    elif static_best >= 0.50:
+        verdict = "STATIC-SUFFICES (synthesis falsified)"
+    elif content_best > 0.90:
+        verdict = "CONFIRMED (synthesis holds)"
+    else:
+        verdict = "INCONCLUSIVE"
+    out = {"config": {"D": D, "ADDR_D": ADDR_D, "CONT_D": CONT_D, "N": N, "M": M,
+                      "n_in": N_IN, "n_src": N_SRC, "T_steps": T_STEPS, "dt": DT,
+                      "F_query": F_QUERY, "F_src": F_SRC, "n_test": n_test,
+                      "n_train": n_train, "es_budget": budget, "seeds": list(seeds),
+                      "chance": 1.0/M},
+           "summary": summary, "static_best": static_best,
+           "content_best": content_best, "verdict": verdict}
+    here = os.path.dirname(os.path.abspath(__file__))
+    json.dump(out, open(os.path.join(here, "router_results.json"), "w"), indent=2)
+    json.dump(margin_dump, open(os.path.join(here, "router_margins.json"), "w"))
+    print("\n=== VERDICT:", verdict, "===")
+    print(f"static_best={static_best:.3f} content_best={content_best:.3f} chance=0.25")
+    for a in arms_names:
+        s = summary[a]
+        print(f"  {a:20s} acc={s['acc_mean']:.3f}±{s['acc_std']:.3f} margin={s['margin_mean']:+.3f}")
+    return out
+
+
+if __name__ == "__main__":
+    run()

@@ -1,0 +1,26 @@
+tree 216ae747e006e6fbdbac3b09d1568acb11bef28c
+parent 11e49076097599a28d177cc512b3bd2c2ce04e93
+author Michael <m.sharpe@project89.org> 1785438398 -0700
+committer Michael <m.sharpe@project89.org> 1785438398 -0700
+
+v0.3: born_rows.py final shape — Track B splits into two rows, one link per (row, rung)
+
+Checking the parked prose rows instead of trusting them found two reasons they were not
+admissible to the index as written, both caught by rules that already existed:
+
+1. basis.artifact must BE the row's own artifact. The parked links used the gate-results
+   JSONs as basis while the row pointed at the receipts document. Rebound to the row
+   pointer; the results JSONs move to supporting_identities and are named in each reason.
+2. one link per (row, rung). The parked Track B row carried TWO links to THOUGHT-2, which
+   validate_v0_3.py rejects as `duplicate link to THOUGHT-2`. Rather than weaken that rule
+   to fit new rows, Track B lands as TWO born rows: NAR1_F4_CARRIER_GATE and
+   NAR1_F3_OBSERVABLE_GATE. That is also the truer shape -- separate gates, separate
+   instruments, separate results, separate verdict tokens, which the parked row had joined
+   with a hyphen.
+
+Neither rule was relaxed. All 12 identities from V03_RUN_SUMMARY section 4 pass the
+five-leg git check and both typed links are schema-clean against #/$defs/link; the two
+failures above are integrity, not schema.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

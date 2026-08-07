@@ -1,0 +1,35 @@
+tree 5e56d15c874fc6bb48aa2f17f0050592be1c7508
+parent 7e29a8e2af29a1b3d57bf2a8ed4c25b76ee13d26
+author Michael <m.sharpe@project89.org> 1785195057 -0700
+committer Michael <m.sharpe@project89.org> 1785195057 -0700
+
+ASCENT collision adjudicated at source: GPT-CORRECT-FOR-SCOUT-ONLY
+
+The audit's objection ("the efficient reader precomputes all permutations") lands on
+the SCOUT and only there: its multi-start spent exactly L! at L<=4 (self-disclosed,
+RECURSION_AND_UNIFICATION §3.4), its code was never committed, and it inherited the
+full-table build from sequence_reader.py:185-197.
+
+The CAPPED rig does build an L! forward table (ascent_v1.py:195-209, called
+unconditionally at :267 -- the concession), but the table is carrier-free geometry, the
+cap is enforced on actual scores in q() (:275-287), and the final argmin ranges over the
+visited set (:328). Proven by instrumented replay with the table physically deleted
+(V=None): all 12 committed L=6 accuracies reproduce to <1e-12 at 30.3-30.6 forward
+evaluations per read out of 720 (4.20-4.25%). The cap never binds at L=6 (max 33 of 36).
+
+T2 therefore starts from a live 17x direction-borne, pairing-null-surviving signal, not
+from zero. Named mechanism proposed for the two control defects (NOWRITE 17/240,
+SEVERANCE 2/16): a norm channel that NOWRITE and SR1_AXIS ride and SR1_NORM shows the
+main read does not need. Falsifiable T2 spec + prediction included.
+
+Also: independent source verification of the Foundation audit's ledger claims, with
+three corrections (254 proven + 1 assumed, not 255 kernel-certified; recovery/cockpit/
+STATE.md does not exist on main; packets key on `stage` not `status`), one nuance
+(STATE.md's architecture block is current, only its machine counts are stale), and an
+exact reconciliation of the 466/204 vs 259/55 artifact counts as three scopes of the
+same tree (264 differing in all three).
+
+DEV TIER. No Living-Mind rung, no capability claim, no canon claim. PROPOSAL artifacts
+for Foundation import; nothing written into foundation/program/.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

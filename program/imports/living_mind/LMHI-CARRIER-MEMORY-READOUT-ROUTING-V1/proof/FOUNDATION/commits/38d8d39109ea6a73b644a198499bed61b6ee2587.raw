@@ -1,0 +1,35 @@
+tree 56f99ac6b88cb317df69300e0d26f7424ff8ed6e
+parent 50ca2990a64c8cd84333b6080294c97d8e2b22fa
+author Michael <m.sharpe@project89.org> 1783423222 -0700
+committer Michael <m.sharpe@project89.org> 1783423222 -0700
+
+foundation: SETTLE-TIMECOURSE VERDICT = MIXED (winner=RAW) — the confound BREAKS CLEANLY: info is ROBUSTLY present + routable at the INPUT DRIVE (anchor acc=1.000, d'=10.85, even at σ_in=0.30) but ABSENT from the reservoir at EVERY settle depth (RAW & FP both ≤chance, faintly building not decaying). NOT washout, NOT primarily fingerprint. The problem is the DRIVE→RESERVOIR coupling. Route on L0, not L1
+
+FROZEN TOKEN: MIXED (winner=RAW; 3 seeds, gate aaa947d). Anti-cheat A0 PASS. The 2×N grid your
+question created reads cleanly:
+  • ANCHOR (RAW-DRIVE, input band, info-provably-present): d'=10.85, acc=1.000 — even under injected
+    σ_in=0.30 input noise (smoke scan: 0.30→1.000, 0.60→0.89). The discriminative key IS present and
+    robustly routable AT THE INPUT/DRIVE (L0) side.
+  • RESERVOIR reads (both RAW-uncompressed and FP-histogram), ALL depths d0→d60: near/below chance.
+    RAW d60=0.080, FP d60=0.016 (chance 0.125). Faint UPWARD trend with settle depth (0 until ~d45),
+    NOT a decay ⇒ SEPARABILITY-DECAYS-THROUGH-SETTLE is FALSE (the reservoir never had it to wash out).
+  • RAW > FP consistently (d60 0.080 vs 0.016 = 5×) ⇒ the fingerprint DOES discard some signal
+    (FINGERPRINT-INADEQUATE is partly true), BUT RAW fails too ⇒ that is not the main cause.
+
+THE CLEAN DIAGNOSIS (the confound your question broke apart): the failure is NEITHER settle-washout
+NOR primarily fingerprint-lossiness. It is that the DRIVE→RESERVOIR (L0→L1) COUPLING does not transfer
+content-discrimination INTO the reservoir at all — the reservoir reflects gross input state but not
+fine key-identity, at any settle depth. DG-FAILS-INFO-ABSENT was correctly scoped to the L1 RESERVOIR;
+this proves the info is NOT absent from the substrate INPUT — it is present and routable at L0, lost in
+transit to L1. Exactly the WORLD_I wire diagnosis, now measured on the routing task.
+
+CONSTRUCTIVE RESOLUTION (the architecture the 6 routing verdicts converge on): the router keys on the
+INPUT/DRIVE (L0) representation — where routing WORKS (anchor 1.000, robust to noise) — NOT on the
+settled reservoir (L1). Lattice L1 = memory + EP-learning (proven); content-routing = an L0-keyed Flash
+overlay. This is the hippocampal wiring (entorhinal INPUT keys the store, not the recurrent reservoir)
+and the WORLD_I fix (key on L0's manifold position). Sobering honest note: for ROUTING the input/L0
+representation is load-bearing — the reservoir cannot content-address itself; for MEMORY+LEARNING the
+lattice is. The next buildable test = an L0/drive-keyed Flash overlay (anchor says it routes; make it
+the real arm on paraphrase/cross-context keys, capacity-compliant).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

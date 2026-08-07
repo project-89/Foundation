@@ -1,0 +1,41 @@
+tree 657b152f2be2ddbb8974276a80223cae1f8d1ba0
+parent 95b9f5e70bf4cbcabf1d960f13d3a38e4c731c73
+author Michael <m.sharpe@project89.org> 1778702403 -0700
+committer Michael <m.sharpe@project89.org> 1778702403 -0700
+
+LM-24 canonical-retrieve self-distillation: implementation + math verified
+
+Closes the loop between canonical channel (Flash writes/retrieves) and
+mouth backprop. At each training step (subject to gating), canonical retrieve
+fires, the aggregated b_succ vector becomes a soft target distribution
+q = softmax(target_bias/tau), and the mouth's projector SGD-steps on
+KL(q || p). Substrate teaches itself which tokens its own canonical
+channel believes should follow this fingerprint.
+
+Implementation (4 layers):
+  - bridge.rs::aggregate_b_succ_for_distillation — weighted-sum aggregator
+    over retrieve_*_with_indices output, returns V-dim soft-target
+  - phase_momentum.rs::sgd_step_kl — KL-gradient SGD on PhaseMomentumProjector;
+    grad = (p - q) in pre-softmax space, structurally identical to CE
+  - living_mind.rs::train_with_distribution — wires l1 → projector
+  - train_metal.rs CLI: --canonical-self-distill-{alpha,min-sim,min-bq,
+    tau,update-every} + training-loop wiring with [self_distill] telemetry
+
+Mechanism math VALIDATED (tests/lm24_mechanism_test.rs, 3/3 PASS):
+  (1) Repeated SGD reduces KL(q || p) monotonically (0 uphill of 20 steps)
+  (2) KL with one-hot target ≡ CE step on that token (max diff = 0.000000)
+  (3) Bridge aggregator returns expected weighted sum bit-exact
+
+Test (2) is the strongest: KL with a near-delta target gives an update
+bit-identical to CE on that token, confirming the gradient implementation.
+
+Smoke-tested live: LM-24 fires (kl_mean=1.3948 updates=1) when resumed
+from v8 step_199999. Status: PROPOSED → UNDER_TEST.
+
+v9 launcher (scripts/launch_apr_q1_v9_lm24.sh) resumes from v8
+step_199999 and adds 50K steps with both LM-25 back-pressure AND LM-24
+self-distillation active. Predicted: win rate on SQuAD gold-PPL improves
+from v8's 0.450 → ≥0.55 (basin selection fix). Pre-registered
+fail criteria documented in canon entry.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

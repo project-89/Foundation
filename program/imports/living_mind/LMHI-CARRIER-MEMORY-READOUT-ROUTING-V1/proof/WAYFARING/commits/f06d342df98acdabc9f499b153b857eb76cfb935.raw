@@ -1,0 +1,21 @@
+tree a426b42f8b8872d53a4f39630a6a1509e86f56cd
+parent 66e73cd27d218b719b400dc101f55b2369a9dd38
+author Michael <m.sharpe@project89.org> 1785439589 -0700
+committer Michael <m.sharpe@project89.org> 1785439589 -0700
+
+T2 BLOCKING ITEM: no prereg written — contract v2 returned CONTRACT-DEFECT
+
+The dispatch conditional was not met. The fresh review (3ec905a4) ruled
+CONTRACT-DEFECT, so T2_LAZY_PREREG_2026-07-30.md was NOT authored; this
+defect list is committed as the blocking item instead. No T2 number moved.
+
+D1-D8 blocking, D9/D10 same-pass, D11/D12 disclosure. The three fatal ones
+share one shape: the contract fences the objects F7 named and leaves the v1
+rig's largest factorial object (the L! forward-value table, default-on)
+outside it. D1 re-verified at source here (ascent_v1.py:195-208,167,283-287,
+491); the rest are cited as the review's findings, not re-derived.
+
+The parked prereg contents are recorded verbatim so the next attempt starts
+from the list rather than from memory.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

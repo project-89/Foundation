@@ -1,0 +1,84 @@
+tree ce43570556b5b3371168a1f4c828950d4c8f8fd3
+parent 1db121c2fd7e2451f15e99d5dcd55c41a561cf8a
+author Michael <m.sharpe@project89.org> 1785576746 -0700
+committer Michael <m.sharpe@project89.org> 1785576746 -0700
+
+CC-1 RUNNER BUILD CHECK #3 on the AMENDED contract + fixed runner (internal, ALONE, code-free): READY-FOR-EXTERNAL-BUILD-REVIEW
+
+The third and FINAL internal gate before the short external (GPT) BUILD review.  Checks the METHODS
+AMENDMENT `docs/analysis/CATALOGUE_CONVERGENCE_1_METHODS_AMENDMENT_2026-08-01.md` @ 4967a1dd for
+CONTRACT SOUNDNESS, and `scripts/analysis/catalogue_convergence_1.py` +
+`scripts/analysis/cc1_budget_manifest.template.json` @ 1db121c2 against the contract as amended.
+Verifies E1-E5 of `docs/analysis/CC1_RUNNER_BUILD_CHECK_2_2026-08-01.md` @ 394025b3 and the
+runner-original E6.
+
+VERDICT: READY-FOR-EXTERNAL-BUILD-REVIEW.  No build defect.  Seven non-blocking observations
+(N1-N7), each recorded and none of them a reason to hold the review.
+
+  CONTRACT.  The amendment closes G1 (stream derivation), G2 (unstructured re-jitter sigma) and G3
+  (pilot scope) without contradicting any surviving clause -- I walked METHOD B's six untouched
+  components, METHOD-B-ADDS, COST-PILOT, BUDGET MANIFEST AND MAIN-MODE REFUSAL, and the whole
+  not-touched list.  Committed ALONE, code-free, 377 lines, ONE file, BEFORE the two-file code
+  commit; no prior document edited in place.  Carry/retired sets re-partitioned by my own extractor
+  over ALL FOUR documents: 47 fenced lines = 30 carried + 17 retired, ZERO unaccounted (17/6/11 |
+  17/11/6 | 10/10/0 | 3/3/0), each of the 30 in its declared document and in NO other, all 30
+  distinct.  Four pinned SHA-256s equal the committed blobs AND the worktree files; runner worktree
+  == blob at ba2cd2de.  The one interpretive move that carries weight -- a carried, byte-identical
+  frozen string now containing two literals the runner is forbidden to implement -- is declared in
+  five places and is flagged as the reviewer's first target.
+
+  E1 CRITICAL, FIXED, verified by my own construction and EXHAUSTIVELY: over all 19 single-void
+     placements, on BOTH drift tokens, on selected and on fresh cells, and with two simultaneous
+     voids, INCOMPLETE always fires and FROZEN-SEARCH-PLATEAU is always unavailable, while the
+     void's NUMBERS stay out of every denominator (19/13 -> 18/12 for a unique Hamiltonian, ->
+     18/13 for a replicated one -- the Hamiltonian arithmetic is right, not merely decremented).
+     Control: 19/19 complete still fires plateau, so the fix is not a blanket suppression.
+     CC1-PLATEAU-WITH-INCOMPLETE is provably unreachable, which is the correct property for it.
+  E2 FIXED (amendment G3), with a MAIN CONTROL proving the gate is mode-scoped and not dead code:
+     faithful-stub B4, 324/1296 non-converged -- PILOT recomputes 0 and emits a NOT-RUN record with
+     no extra guard row; MAIN on the identical batch recomputes 324.  The pilot's 20 seeds are the
+     frozen 10 + 10 in canonical order, arms stream-disjoint.
+  E3 FIXED.  I rebuilt the AST closure independently and MORE PERMISSIVELY (harvesting class-method
+     bodies too): mode_self_check -> {bb.codeword, si.build_substrate, ss.q_candidates}, check #1's
+     set restored, forbidden set NONE; mode_pilot/mode_main/mode_self_check_exercises carry the full
+     vendored set, so the separation is real.  The only module attributes assigned in the parent
+     process are the cell's own identity globals, both restored in a finally.
+  E4 FIXED (amendment G1).  Full domain enumerated by me from the DOCUMENT text, not the code:
+     1662880 streams = 1658880 + 4000, 1662880 DISTINCT, 0 collisions, [1e12, 1019900000199],
+     int64-safe, disjoint from the retired [770000, 1128137].  Retired pair re-derived from scratch:
+     same domain -> 117344 distinct; jitter self-collision begins at ELEVEN basins (0 at 10, 576
+     lost at 11), cross-arm collision UNCONDITIONAL (288 colliding seeds at ONE basin), 11096 ->
+     9304 reproduced a third time.  Basin bound 2592 verified at source in build_catalog:190-211
+     (exactly one append per continuation).  Disclosure repair confirmed by grep: zero stale
+     "10 or more"/"below 10" outside the correction text.
+  E5 FIXED, verified ON DISK and with a control: interrupted B0 -> None/None/None + marker, with
+     n_distinct_tuples_certified_before_interruption = 3 and the tuples still in the union;
+     complete B0 -> 3 / False / False.
+  E6 DECLARED, fail-closed, FIRST in _preflight (--main --manifest-sha256 still dies at the gate);
+     all three branches exercised from the CLI.  The disclosed rule-break checks out independently:
+     no cc1_raw/, no manifest, no checkpoint, no pilot artifact anywhere in the worktree.
+
+  IMPROVISATION AUDIT.  8 abort tokens added, 0 removed, 23 unchanged; every one fail-closed.  No
+  improvisation changes a measured number or moves a verdict toward the flattering direction.  MAIN's
+  refusal set is complete and NO contract-gap abort remains reachable -- verified by driving mode_main
+  in-process against a valid /tmp manifest with raising sentinels, which prints CONTRACT GAPS: NONE
+  and reaches the first realization with the build_catalog sentinel never firing.
+
+NOT RUN.  py_compile; --self-check (exit 0, 42 parent-process ABORT/REFUSED lines, fingerprints
+reproduce byte-for-byte: 2340cfc588c1d8d7 / e31da6030044497f DIFFERENT / 1ad71818d76d5e32) and its
+subprocess child (zero real vendored calls); TWELVE refusal-path invocations -- --pilot was invoked
+ONLY with a missing or deliberately-wrong --build-review-sha256, NEVER with a matching one; four
+tampered-copy --self-check runs under a /tmp symlink harness, since deleted, all four aborting
+(retired literal, self-check-reaches-the-census, frozen-string mismatch, contract-data); in-process
+exercises behind stubs and raising sentinels writing only into tempfile.TemporaryDirectory().  No
+census, no catalogue call on any real cell, no relaxation, no search, NO PILOT.  docs/analysis/cc1_raw
+still does not exist and no budget manifest exists at the frozen path, re-checked after every
+invocation.
+
+foundation/ is READ-ONLY and was neither read nor written nor staged.  The untracked
+shannon-calibration files are not ours and were never touched.  No git configuration was changed.
+The runner, the template and all four contract documents are UNMODIFIED by this check; only this
+file is staged.  LM-R1 stays NOT OPENED, E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WRITE-GATE-2's
+abort is not re-adjudicated, and no family-wide rate is quoted from any set.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,24 @@
+tree e74c945366322a93f9cd6d96b6ced56cdd97863a
+parent 725e598e2a79e38c5499058586c6e1422166f0a4
+author Michael <m.sharpe@project89.org> 1777215679 -0700
+committer Michael <m.sharpe@project89.org> 1777215679 -0700
+
+Bug 8 fix: compute_fingerprint OOB when phases shorter than graph
+
+apr47 v2 crashed at step ~5K post-checkpoint with:
+  thread 'main' panicked at src/flash.rs:525:38:
+  index out of bounds: the len is 74 but the index is 74
+
+Cause: bridge.rs callers pass per-head_phases sized to L0 head count
+(e.g., 74), while graph.src/dst can index up to L1's full active node
+count. The mismatch is innocuous for callers building fingerprints over
+their own subgraph, but the inner loop assumed phases.len() ≥ graph
+node max.
+
+Fix: defensive guard inside compute_fingerprint — skip edges where
+either endpoint exceeds phases.len(). Same defensive-skip pattern as
+Bug 4/5/6/7 — assumes-buffer-big-enough class.
+
+Tests: 287/287 lib green. apr47 resumed from step_005000 with the fix.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

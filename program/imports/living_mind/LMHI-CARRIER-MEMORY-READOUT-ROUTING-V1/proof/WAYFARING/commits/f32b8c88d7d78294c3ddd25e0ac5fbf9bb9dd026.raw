@@ -1,0 +1,13 @@
+tree 976fb26d3a651d6b7e619a49e82f47e1b23bcfea
+parent 0add5401d6fb8cc34fd7b33b800782e30c4f005a
+author Michael <m.sharpe@project89.org> 1784791535 -0700
+committer Michael <m.sharpe@project89.org> 1784791535 -0700
+
+ENDOGENOUS-BOW-R1: endogenous replay direction FALSE (clean negative) — ties passive, crushed by norm-only, but SWAP content-causal (+0.944)
+
+Self-generated single-state Hebbian corrupts direction (dir_sim 1.00->0.305 = strike interference);
+content-free scale restoration (norm_only) matches oracle ceiling 0.657. Anti-oracle guarantee
+structurally enforced+verified (6 non-oracle PASS, oracle FAILS by design; zero guard leakage);
+energy matched numerically (cum 208.4 all arms). 6 seeds, paired CI90.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,32 @@
+tree d7396591a8678f3b50b0a6007cdabe8f03620bf9
+parent 29835f8003e1dcb6a88158c6469b43cb051a9977
+author Michael <m.sharpe@project89.org> 1780104303 -0700
+committer Michael <m.sharpe@project89.org> 1780104303 -0700
+
+Living Mind §12.7: L0-grounding listen-drive mechanism (default-off)
+
+Implements the architect-decided "L1 reads L0's geometry" as an ADDITIVE listen
+drive, composing with replay/question/wander (LM-13b additivity; Theorem-C ceiling
+Σβ<β_max). The ω token anchor is retained (option c: stable coordinate frame +
+L0-grounded semantic pull).
+
+- parallel.rs: listen_target_buffer/_active/_beta fields + set_listen_target /
+  clear_listen_target / listen_beta_active; additive β_listen·sin(θ*_listen − θ)
+  term in all three integrator paths (predicted_phases_one_step + step() parallel
+  and sequential branches).
+- encoding.rs: encode_phase_seq_drive (variant ii: L0 canonical-fingerprint head
+  phases → drive layout, zero-param, unifies listen target with Flash key).
+  (encode_l0_phase_drive / variant i shipped in 1990b9b5.)
+- train_metal.rs: CLI --beta-listen (default 0.0 = no-op), --listen-target-source
+  {token|l0_hidden|l0_phase} (default token), --l0-listen-proj-seed; wired at the
+  main training-loop drive site, sourcing the target from the trainer's already-
+  exposed last_final_out_at_pos (variant i) / last_theta (variant ii) — NO new
+  trainer plumbing. Control = token-phase target (same additive form, isolates
+  SOURCE); treatment = L0-grounded.
+
+Default-off (β_listen=0); 451/451 lib tests green; clean release build. The headline
+GROUNDING_HELPS/INERT experiment (substrate marginal contribution = L0_mouth−L0_only
+gap, token vs L0-grounded source) is pending the design workflow's locked corpus/
+arms/pre-registration.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

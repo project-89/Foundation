@@ -1,0 +1,20 @@
+tree 0d3ff4a2273bdf53f30c32cf341df68e2cc4bcf8
+parent 84a2d76045a293ac6c61692d7aaa9a0e7f2c7f98
+author Michael <m.sharpe@project89.org> 1783180891 -0700
+committer Michael <m.sharpe@project89.org> 1783180891 -0700
+
+foundation: EP VEHICLE pre-registration + implementation + smoke — PREREG COMMITTED BEFORE VERDICT (this commit IS the gate)
+
+Recurrent Kuramoto stream learner per ledger Appendix B: 8 clamped input osc streaming token
+phase-codes causally, 16 internal + 8 output free, symmetric trainable K (P=468), 12-token
+Markov grammar (chance ladder 0.083/0.25/0.75). Frozen: H-ORDER EP ≈ BPTT ≫ zo with √(πP/2)
+= 27.11; metrics; 5-branch rule + both-way falsifiers; N* self-certification (seed-42:
+μ_min=0.0494 → N*=2421, escalation rule honored); leak certificate MECHANICAL and PASSING
+(predictions at t bit-identical under replacement of all tokens > t — eval AND training paths,
+all three arms). Smoke-discovered physics (prereg amendment A1, before freeze): toy β=0.1
+branch-hops on this vehicle (≥0.03); β=0.003 continuation clean, O(β²) bias 4.2e-3. BPTT arm
+proven a fair oracle (cos vs implicit-adjoint 0.99999995; FD spot-check 1.0000000). Isotropy
+premise measured on-vehicle: 0.990. Smoke = harness proof only, NOT interpreted. Verdict:
+3 seeds × 25 epochs, projected 6.75h, launched only after this commit.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

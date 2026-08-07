@@ -1,0 +1,55 @@
+tree beec7b924d21e2c6e42fd92d5b92ce56118538dc
+parent c8271038f6e5794ce16787cf8c63f49de9cec5bf
+author Michael <m.sharpe@project89.org> 1783617117 -0600
+committer Michael <m.sharpe@project89.org> 1783617117 -0600
+
+foundation: KERNEL →159 (+16, gate-verified: lake green, blessed-three, no sorry, rung-clean) + THE W2 FORK IS DECIDED: **INPUT-MAP-BOUND (rank-1)**. The substrate was being fed noise.
+
+W2 DIAGNOSIS = MULTI-CAUSE, rank-1 INPUT-MAP-BOUND (pre-cert two-sided PASS first, deterministic):
+on the SAME substrate, the golden-ratio hash gives held-out concept decode 0.118 ≈ chance (0.125),
+drive cos-gap −0.056; the M-1 similarity-preserving map gives 0.538 (~4.3× chance), cos-gap +0.178.
+Δ = +0.420. SEPARATION APPEARS ONLY WITH THE MEANING-PRESERVING MAP. W2 is (rank-1) an INPUT problem,
+not a substrate problem — meaning was destroyed at the door, before the physics ever ran. This
+retroactively CONFOUNDS a large fraction of the mind-side negatives: they measured a substrate fed noise.
+Subordinate causes: CONTRACTION real but non-fatal (G_emp≈0.05, ~18× compression, at every op point);
+CAPACITY is MEANING-GATED (golden Δacc≈−0.002 — adding DOF to a meaning-blind input does NOTHING, every
+seed; M-1 Δacc=+0.045) — this REFINES GROWTH-HELPS-BUT-DOF-ONLY: capacity only helps once input carries meaning.
+
+MY EDGE-LAW CONJECTURE IS REFUTED. I proposed that criticality (marginal Lyapunov) is the UNIQUE regime
+where a substrate can both bind and separate. S2's math IS sound and yields a real trade-off law
+(λ_bind·G ≈ ‖H_FS‖ via the IFT on the Hessian blocks — binding rate × separation gain ≈ const). But S3
+measured it: separation lives in the ORDERED phase (r≈0.999, 0.61 ≈ 4.9× chance), nearly dies in the
+disordered/glassy phase (λ_min<0 saddle, 0.20), and is monotone-increasing in coupling — the optimum is
+STIFF, not the edge, not 2/π. And G_emp does NOT track λ_min(H_FF). The elegant idea dies on its data.
+
+BIPARTITE (Michael's question): chain CONFIRMED but SHARPENED, and it corrects MY analysis. (i) bipartite
+alone does NOT escape — the cancellation is graph-independent (now kernel-certified). (ii) I claimed a
+non-reciprocal K escapes. WRONG: kuramotoGrad_eq_symPart PROVES −∇H reads only (K_ij+K_ji)/2 even when
+K_ij≠K_ji — the gradient SYMMETRIZES it for you. The escape requires positing θ̇=f directly (no-potential
+via Jacobian asymmetry). BIPARTITENESS IS A RED HERRING; RECIPROCITY IS THE AXIS. (iii) EP breaks
+(non-gradient ⇒ no energy ⇒ no free-energy identity), two-timescale forced + an exceptional-point tax.
+Vortex precedent corrected: that cancellation was A↔B sublattice-exchange under UNIFORM K, broken by
+staggered-but-RECIPROCAL K — a DIFFERENT symmetry; it does not transfer. Verdict: non-reciprocity is a
+WIRE not a KEY (standalone → FLASH-ROUTES-BUT-TRIVIAL), does nothing for W2. HOLD.
+
+MOUTH-AS-LATTICE (Michael's idea): CONFIRMED and MEASURED EXACT. The learned-linear head IS an
+output-oscillator layer with complex couplings c=J·e^{iδ} — isomorphism exact to 2.22e-15 at the logit
+level; logit_a = Re⟨c_a,e^{iθ}⟩ = the local field an output oscillator feels. EP trains it: finiteTempEP's
+closed form matches finite differences to 4.49e-12 (and a constant loss gives EXACTLY zero gradient).
+THE SETTLE IS THE DECODE (Δnl=+0.000): native WTA under lateral inhibition decodes token = winning basin.
+WTA clean-winner condition DERIVED (g·m > h₁h₂) and its three failure modes reproduced. Q3 dissolved: the
+mouth is NEITHER emergent-from-settle NOR a bolted head — it is MORE LATTICE, trained by lattice law.
+HONEST BOUNDARY: only HALF-licensed — the phase-offset δ is OUTSIDE EP (by the cancellation theorem, only
+the symmetric part enters), and the estimator rides GAP-3's open trajectory half, which WTA multi-basin
+SHARPENS. Kernel: BindingContraction.lean + Mouth.lean.
+
+CONTRACTION COROLLARY: free-state-erasure is a CLEAN free composition; but "distinct clamps ⇒ distinct
+fixed points" is REFUTED unconditionally (decoupled-clamp counterexample) — provable only under a named
+non-degeneracy witness. It proves the settle erases FREE-STATE memory; it does NOT prove drive-
+inseparability. The same-value/wrong-object trap was named and avoided.
+
+Rigs built + GATED, not fired: w2_intervention.py, mouth_lattice.py. Referee punches pending (δ-curl
+mis-attribution; the preregs still say "W3 CLOSED"/"W2 the only wall" — must inherit ERRATA E5; a missing
+--confirm-verdict gate on w2_intervention).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,19 @@
+tree 03ce1402b54da1e1101e1ef96b1c73c4a5f7d346
+parent da8e6156b9e482f9418e8e30283c87213063bbc8
+author Michael <m.sharpe@project89.org> 1781977157 -0600
+committer Michael <m.sharpe@project89.org> 1781977157 -0600
+
+STATE: add mandatory ON-START / ON-CLOSE session protocol at the top
+
+The handoff system was self-describing but not self-enforcing: 'STATE is updated
+from last session' held only because it was updated by hand, and the close-out
+lived in one easily-skipped METHODOLOGY line. Add a SESSION PROTOCOL block at the
+very top of STATE.md (first + last thing an agent sees): ON-START = read AGENT.md
++ this file, pick a task; ON-CLOSE = update STATE in place, verify-don't-remember,
+update the ledger, commit. AGENT.md load-order step 1 now points at it.
+
+This is the interim brace until gen_views + CI (P0 #1) make the ledger
+self-regenerating; the block says so explicitly. Launcher ritual: 'read AGENT.md
+to start; run STATE's ON-CLOSE before you stop.'
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

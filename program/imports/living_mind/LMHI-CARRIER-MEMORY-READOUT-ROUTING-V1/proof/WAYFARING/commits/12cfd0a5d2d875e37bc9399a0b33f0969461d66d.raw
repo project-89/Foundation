@@ -1,0 +1,34 @@
+tree 64ca978088bdd767678268792f4853ac6d286932
+parent 3b0a83a79c9177415462784616223eb1dbb3fabb
+author Michael <m.sharpe@project89.org> 1784583643 -0700
+committer Michael <m.sharpe@project89.org> 1784583643 -0700
+
+bestofk: cross-model replication — REPLICATED-REDUNDANT in both cells (LATTICE vs trained CONFOUND-ALONE)
+
+Answers BESTOFK_VERIFIER_2026-07-18.md's own honest gap: that doc's frozen headline (+0.194
+LATTICE vs LOGPROB, CI-backed) was the wrong comparison for "does the lattice add anything beyond
+a trained classifier" — its own decomposition showed the lattice's marginal over a trained
+confound-only classifier was +0.041, never bootstrap-CI'd. This replication fixes the comparison
+to LATTICE+confounds vs TRAINED CONFOUND-ALONE (paired bootstrap, 2000 resamples, 95% CI) and
+applies it identically to run 1's re-analyzed frozen data and a new cell on a second model family.
+
+Two-cell table:
+  run-1 (re-analyzed, Qwen3-0.6B-nothink):  LATTICE 0.597 vs CONFOUND-ALONE 0.556, diff +0.042,
+    CI [-0.056,+0.139] -> REPLICATED-REDUNDANT
+  xmodel (new, Qwen2.5-0.5B-hardarith):     LATTICE 0.486 vs CONFOUND-ALONE 0.528, diff -0.042,
+    CI [-0.111,+0.014] -> REPLICATED-REDUNDANT
+
+Mechanism gate (n_resolvable>=25, decided before any selector stat) passed on the primary cell
+(38 resolvable) — the disclosed SmolLM2-1.7B fallback was never needed. Notably the new cell's
+LATTICE-vs-LOGPROB point estimate (the metric run 1's original headline was built on) is an exact
+tie (+0.000), vs run 1's own +0.194 — the flagship claim does not reproduce cross-model either.
+
+Honest verdict: the resonant verifier's test-time selection utility does not show a CI-backed
+advantage over a trained confound-only classifier in either cell tested. Re-scopes the product
+claim from "beats a trained classifier" to "trained-classifier parity."
+
+Files: docs/analysis/BESTOFK_XMODEL_PREREG_2026-07-20.md (frozen prior commit),
+docs/analysis/BESTOFK_XMODEL_2026-07-20.md, scripts/analysis/bestofk_xmodel.py,
+docs/analysis/bestofk_xmodel_{primary_generations,primary_lattice_feats,results,run.log}.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

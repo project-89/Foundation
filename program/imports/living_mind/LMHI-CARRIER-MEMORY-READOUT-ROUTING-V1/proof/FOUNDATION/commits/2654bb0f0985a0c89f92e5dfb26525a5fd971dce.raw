@@ -1,0 +1,21 @@
+tree 0841c0946653f760bfd47cdc945b3afded939499
+parent 3f5d00f7df37ac3bee287d6f08e413184d78d856
+author Michael <m.sharpe@project89.org> 1781992866 -0600
+committer Michael <m.sharpe@project89.org> 1781992866 -0600
+
+MIGRATION_STRATEGY: triage all 189 LTs into import modes + an ordered Lean queue
+
+docs/MIGRATION_STRATEGY.md — the master plan (companion to the LT_MAP inventory). Classification
+(workflow wf_ad2a1d2b, 8 mappers + synthesis), honest status not registry label:
+
+  ~48 lean (25%, most HARD — Borel/OS/Peter-Weyl/Fenichel, uniqueness IMPORTED) · ~13 numeric-cert
+  (the headline constants: α, G, Koide, m_p/m_e, noise law) · ~96 empirical-script (51% — the bulk,
+  reproduced provenance NOT foundation nodes, many honest negatives) · 1 imported-label (K_BKT) ·
+  ~25 frontier (PDE/cover-selection/PLANNED/speculative neural+chemistry) · 6 refuted (LT-159/160/188/194/214/215).
+
+Key result: only ~10 lean nodes are easy/medium AND ready now — the actionable queue (LT-02, LT-18,
+LT-03, LT-13, LT-71, LT-12, LT-57, LT-04, LT-07, LT-80-extend). The doc gives the full bottom-up
+queue (Bessel/entropy ridge → Clifford/Dirac → finite-group → QFT back-half), the cert/frontier/
+refuted buckets, and the HOW (mode routing + ordering + gen_views gating). STATE updated to point here.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

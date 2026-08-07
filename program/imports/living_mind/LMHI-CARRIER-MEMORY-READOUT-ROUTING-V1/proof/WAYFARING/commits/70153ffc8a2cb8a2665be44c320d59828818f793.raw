@@ -1,0 +1,44 @@
+tree edcc7bf59288387ac20855e636199fa330854dcf
+parent 601fd5ad5d51c7f93f9562ca635064e986ea1017
+author Michael <m.sharpe@project89.org> 1784937491 -0700
+committer Michael <m.sharpe@project89.org> 1784937491 -0700
+
+drive principle + L2 verdict: CARVE-1 (eligibility-gated connection ascent)
+
+Synthesis answering the lead's question — is there a drive that moves the lattice
+through its basins, carving pathways as it processes what it has learned, and are
+we missing L2? Dev tier, no Living-Mind rung, no canon claim.
+
+Core results (re-derived and numerically re-verified this session):
+- Hebbian K-learning IS -dE/dK of the SAME energy; joint (theta,K) descends E_aug
+  and settles no slower than frozen K (692 -> 610 steps, max E_aug rise 9.1e-13).
+- The CLR co-evolving with the phases is a RIEMANNIAN gradient flow of
+  Phi = E + sum g(K), g'(K) = 2K/(r R0(K)), metric diag(I, eta*R0(K)); verified to
+  1.1e-16. Closes the frontier's "least-explored legal corner" (d) in the negative.
+- CO-VANISHING: any dI_H-gated rule (incl. Meta-CLR at L2) has Kdot ~ ||thetadot||^2,
+  so its drive vanishes exactly where the motion does. Learning cannot be the drive.
+- NDS-1's symmetric depletion ascends by ALGEBRA (<dE/dx, xdot> >= 0 identically);
+  its zero direction was forced by kuramotoEnergy_antisym_eq_zero. Ascent buys
+  escape; only oddness buys direction.
+- L2 as specified REPRODUCES settling (Thm 4.1's own proof sketch is the certificate;
+  Def 5.1 makes fixed points the success criterion; Meta-CLR is dI_H-gated). BUT the
+  L1<->L2 loop is a legitimate non-gradient structure at ZERO theorem cost, via the
+  non-adjoint seam and the trajectory-window upward map (breaks LaSalle H1/H2/H3
+  without contradicting any theorem inside either layer). 13 supplied-target sites
+  itemised; 2 of 4 downward channels shown provably inert.
+
+Named drive: psidot_ij = +gamma*g_ij*dE/dpsi_ij - psi_ij/tau_psi, g an endogenous
+bond trace. Fast sector stays exactly -dE/dtheta and EP-legal; psi stays
+antisymmetric so twistedBondEnergy_summand_symm holds. Forfeits exactly one premise:
+FiniteTempEP's Gibbs ensemble. Strictly preferable to breaking reciprocity.
+
+Includes: legal-moves map with exact Lean hypotheses (and the finding that
+Lojasiewicz is ABSENT from the kernel); the replacement metric family (M1 carving
+attribution, M2 novel lawful transitions, M3 stream-vs-limit-cycle, M4
+content-conditioning, M5 closed-loop gain, M6 in-run instrument); the CARVE-1
+experiment with a pre-run falsifiability gate (P1-P4) replacing ">=3 stable basins",
+a 10-arm control battery led by the decisive DESCENT-SIGN control, and pre-written
+expected-negative and six expected-false-positive paragraphs; scheduling
+adjudication (run now in Python, in parallel with GT's v3, do NOT wait for v4).
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

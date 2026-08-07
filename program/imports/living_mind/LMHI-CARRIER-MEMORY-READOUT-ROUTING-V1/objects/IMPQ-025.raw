@@ -1,0 +1,383 @@
+# FOLD HEAD BIAS — root cause, fix, and the first uncontaminated addressing measurement — 2026-07-20
+
+Follows `MEMORY_DISCRIMINATION_2026-07-20.md`, which established the defect
+(the unfold trigger is a query-independent positional attractor on the head of
+the retained store) and named the pass condition (a flat slot profile from
+`scripts/analysis/fold_position_control.py`). This document root-causes it,
+fixes it, and then runs the addressing measurement that the defect had
+invalidated.
+
+All numbers are **[fold]** — real `llama-cli` runs on v12 `model_q3km.gguf`,
+branch `fold-kv`, temp 0, single seed. No numpy model appears in this document.
+
+---
+
+## TL;DR
+
+- **Root cause: an unguarded attention-sink row.** `FOLD_UNFOLD_SINK_GUARD = 4`
+  excludes retained positions 0–3. The sink in this artifact extends past that.
+  **Position 4 — the first row the guard admits — is the scorer's argmax in
+  ~40% of scored steps, with a mean best-cosine of 0.318 / 0.319 / 0.325 under
+  three completely different queries**, against ~0.13 for its neighbours. The
+  whole per-position score vector correlates **0.84–0.98 across different
+  queries**: the ranking is very nearly query-independent.
+- **It was never a "slot 0 preference".** The battery placed fact #1 at tokens
+  2–90, so position 4 lies *inside slot 0's span*. Every fire onto the sink row
+  was scored "on-target" whenever the queried fact happened to be first. That
+  is the entire 0.91-at-slot-0 / 0.00-elsewhere signature.
+- **Fix: raise the guard past the sink** (`LLAMA_FOLD_UNFOLD_SINK_GUARD`, new
+  env, default UNCHANGED at 4). Mean-centring the row keys — the other
+  candidate the prior study named — was implemented and tested and is **not the
+  mechanism**: it lifts every score by a near-constant ~0.06 and leaves the
+  position-4 spike standing (0.298 vs 0.16–0.20 neighbours).
+- **Flat-profile pass condition: PARTIAL PASS on the head bias, FAIL as a
+  retrieval result.** Slot 0's share of all fires falls **62.6% → 3.7%** and
+  its on-target fraction **0.913 → 0.227** (canonical) / **0.939 → 0.303**
+  (reversed). The prereg's position-attractor statistic (slot 0 minus mean of
+  slots 1–7) falls from 0.91/0.94 to 0.20/0.27, i.e. **below the 0.40 bar — the
+  positional attractor no longer fires.** But **all seven other slots remain
+  at exactly 0.000**, and 82.4% of fires now land in distractor padding.
+- **★ CONTENT ADDRESSING: NULL.** With the head bias removed and fact placement
+  randomised, argmax-on-needle is **1.00 when the fact is at the head and 0.00
+  once it is half-way down the context**, on all three arms. Correct-needle
+  fire rate is **0.00/20 (stock), 0.00/20 (guard16), 0.05/20 (guard16+center)**.
+  **The unfold trigger has never been content-addressed on this stack.** The
+  97.1% of `FOLD_ADDRESSING_2026-07-20.md` is reproduced here exactly — and
+  only — at head placement, which is what it always measured.
+- **Shipped defaults unchanged, verified by re-run**, not by inspection: with
+  no env set the new binary reproduces the pre-fix numbers to three decimals
+  (slot 0 on-target 0.913, slot-0 fire share 0.913 / 0.361).
+
+---
+
+## 1. Root cause
+
+### 1.1 The instrument
+
+Prior studies only ever saw `best / mean / sd / second` per scored step — a
+summary. Added `LLAMA_FOLD_UNFOLD_ROWDUMP=<layer>` (pure instrumentation,
+env-gated, no effect on scoring or gating): dumps the per-row best-over-heads
+cosine against true position for every eligible retained row. Fold layers on
+this artifact are 11 / 17 / 23 / 29; layer 11 is reported.
+
+Battery: `build_multi(MULTI_ORDER[:8], 2048, q)` — the same K=8 context as the
+position control. `tau = 0.99` so nothing fires and the scores are observed
+undisturbed. 88–91 scored steps per cell. Spans:
+
+```
+kuramoto 2-90  rosetta 436-486  haber 833-890  younger_dryas 1236-1288
+chandrasekhar 1634-1683  penicillin 2030-2074  landauer 2420-2475  magna_carta 2822-2870
+```
+
+### 1.2 What the scores actually look like
+
+Mean best-cosine per retained position, head of the store, by queried slot
+(uncentred, shipped guard = 4):
+
+| queried slot | pos 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 15 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **0** (kuramoto)    | **0.318** | 0.119 | 0.139 | 0.148 | 0.127 | 0.111 | 0.046 | 0.064 | 0.098 | 0.040 | 0.114 |
+| **3** (younger_dryas) | **0.319** | 0.118 | 0.140 | 0.144 | 0.128 | 0.110 | 0.030 | 0.039 | 0.071 | 0.020 | 0.115 |
+| **7** (magna_carta) | **0.325** | 0.075 | 0.089 | 0.091 | 0.096 | 0.103 | 0.036 | 0.036 | 0.055 | 0.013 | 0.061 |
+
+Position 4 is a **2.3× spike over its immediate neighbours and is invariant to
+the query to within 0.007.** Positions 5–9 form a decaying shoulder, also
+largely query-invariant.
+
+Where the argmax actually lands, counted over ~90 steps:
+
+| queried slot | most frequent argmax positions (count / ~90 steps) |
+|---|---|
+| 0 | **pos 4: 40**, 264: 8, 1527: 4, 2026: 3 |
+| 3 | **pos 4: 33**, 264: 9, 945: 5, 1527: 4 |
+| 7 | **pos 4: 38**, 264: 10, 1527: 4, 410: 2 |
+
+The same single row wins ~40% of all steps under three unrelated questions.
+
+**Query-independence of the whole ranking**: correlating the per-position mean
+score vector (n = 2104 positions) between different queried slots gives
+**r = 0.978 (slot0 vs slot3), 0.836 (slot0 vs slot7), 0.873 (slot3 vs slot7)**.
+The score vector is a property of the store, not of the question.
+
+### 1.3 Naming the mechanism
+
+The guard exists and its comment already states the intent — "attention-sink
+positions carry an anomalous, query-independent key direction that dominates
+cosine without any content routing — exclude them; the E2B reference did not
+need this, the 26B does". **It was simply set one row too low for this
+artifact.** The sink's key direction survives per-head L2 normalization (the
+index normalizes direction, not magnitude, so a query-generic *direction* is
+untouched by it), so it wins the max-over-heads cosine outright.
+
+Position 4 lands inside slot 0's span only because the battery's prompt is
+`"Reference notes:\n" + fact1 + …` — the first fact begins at token 2. **The
+"head-of-store" and "slot 0" descriptions in the prior study coincide by
+construction of the battery.** The mechanism is the sink row, not the slot.
+
+### 1.4 Hypotheses tested and rejected
+
+| hypothesis | verdict | evidence |
+|---|---|---|
+| **Attention-sink rows leak past the guard** | **CONFIRMED** | §1.2; raising the guard removes the effect (§2) |
+| Un-centred key mean (common direction the head rows dominate) | **REJECTED as the mechanism** | mean-centring shifts every score by ~+0.06 and leaves the pos-4 spike intact (0.298 vs 0.16–0.20). It is a real common component, but it is not what creates the head bias. |
+| Position-dependent norm / RoPE residue | **REJECTED** | per-head L2 normalization removes norm; the mean-score-vs-position curve decays smoothly (0.045 → ~0.000 over 1200 tokens) with no structure at fact boundaries — a broad RoPE decay, not the spike |
+| Bin-mass / recency weighting favouring early bins | **REJECTED** | the scorer applies no positional weight; the residual non-sink preference is for the **latest** retained fact (slot 5), the opposite of early-bin favouring |
+| Indexing / off-by-one biasing early rows | **REJECTED** | the index self-test (`unfold_index_selftest`) is rank-1 on self-match; the dumped positions align exactly with `ret_pos` |
+
+---
+
+## 2. The fix
+
+Two changes in `src/llama-kv-cache-fold.{h,cpp}`, **both env-gated, both OFF by
+default**:
+
+1. **`LLAMA_FOLD_UNFOLD_SINK_GUARD=<n>`** — makes the compile-time
+   `FOLD_UNFOLD_SINK_GUARD` constant tunable. Default is the shipped value, 4.
+   This is the fix for the mechanism found. Tested at 8 and 16.
+2. **`LLAMA_FOLD_UNFOLD_CENTER=1`** — mean-centred index: `kc_i =
+   normalize(kr_i − mean_j kr_j)`, mean taken over the scored (non-guarded)
+   rows only, rebuilt when the store grows. This is the *other* candidate the
+   prior study named; it is kept because it is implemented and measured, and
+   reported as **not the mechanism**.
+3. `LLAMA_FOLD_UNFOLD_ROWDUMP=<layer>` — the diagnostic of §1.1.
+
+### 2.1 Why this is env-gated and not a defaulted bug repair
+
+The tasking asked for an explicit argument. The case *for* defaulting it on:
+the guard's own comment says its job is to exclude the sink, and it demonstrably
+fails to do so — that reads as a plain off-by-a-few bug.
+
+The case *against*, which wins:
+
+- **It is measured on one artifact.** Where the sink ends is a property of the
+  model and the chat template. A guard of 16 on a model whose sink ends at 2
+  silently discards 14 rows of real content.
+- **It changes shipped retrieval behaviour materially**, not cosmetically:
+  total fires 968 → 735, distractor share 29.5% → **82.4%**.
+- **It does not make retrieval better.** It removes a spurious win; it does not
+  produce a correct one (§4). Defaulting on would trade a wrong-but-sometimes-
+  accidentally-right trigger for a wrong-and-reliably-wrong one, with no
+  measured downstream benefit to justify the change.
+
+Per the "default to env-gated if there is ANY doubt" standard: **off by
+default.** It should be defaulted on only together with a fix that makes the
+trigger actually address by content, and only after the sink extent is measured
+per-artifact rather than assumed.
+
+### 2.2 Defaults verified unchanged
+
+Not asserted from code inspection — re-measured. With no env set, the new
+binary on the K=8 battery:
+
+```
+NO-ENV slot=0  fires=23  ontgt=0.913  slot0share=0.913
+NO-ENV slot=7  fires=36  ontgt=0.000  slot0share=0.361
+```
+
+Identical to three decimals to the pre-fix study (0.913 / 0.000). Shipped
+behaviour is untouched.
+
+---
+
+## 3. Before / after — the prereg'd pass condition
+
+`scripts/analysis/fold_position_control.py`, **reused verbatim**, 32 cells
+(8 slots × 2 orderings × 2 arms), K=8, `LLAMA_FOLD_UNFOLD_SINK_GUARD=16`.
+
+### 3.1 Slot histogram of all fires
+
+| destination | BEFORE (guard 4, shipped) | AFTER (guard 16) |
+|---|---|---|
+| **slot 0** | **606 / 968 = 62.6%** | **27 / 735 = 3.7%** |
+| slot 1 | 0 | 0 |
+| slot 2 | 0 | 0 |
+| slot 3 | 8 (0.8%) | 8 (1.1%) |
+| slot 4 | 0 | 0 |
+| slot 5 | 68 (7.0%) | 94 (12.8%) |
+| slot 6 | 0 | 0 |
+| slot 7 | 0 | 0 |
+| distractor padding | 286 (29.5%) | **606 (82.4%)** |
+
+### 3.2 On-target fire fraction by queried slot
+
+| ordering | arm | s0 | s1 | s2 | s3 | s4 | s5 | s6 | s7 |
+|---|---|---|---|---|---|---|---|---|---|
+| canonical, BEFORE | z≥3 | **0.913** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| canonical, **AFTER** | z≥3 | **0.227** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| canonical, BEFORE | tau=0.35 | **0.905** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| canonical, **AFTER** | tau=0.35 | **0.333** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reversed, BEFORE | z≥3 | **0.939** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reversed, **AFTER** | z≥3 | **0.303** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reversed, BEFORE | tau=0.35 | **0.917** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reversed, **AFTER** | tau=0.35 | **0.400** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### 3.3 Verdict on the pass condition
+
+**PARTIAL PASS — stated precisely, because the honest reading is not a clean
+pass.**
+
+- The prereg's position-attractor statistic, slot 0 minus mean(slots 1–7),
+  falls from **0.91 / 0.94** to **0.20 / 0.27**, i.e. below the 0.40 bar.
+  **POSITION-ATTRACTOR no longer fires.** The head bias is fixed.
+- The profile is **not flat**. It is *flat at zero* for seven of eight slots,
+  with a residual slot-0 bump. The bump is now small; the zeros are unchanged.
+- The fires did not move to the right facts. They moved to **distractor
+  padding (82.4%)**. Removing the head bias exposed that there was nothing
+  underneath it.
+
+The prior study's expectation — that a flat profile would reveal working
+content addressing — is **not met**. §4 measures that directly.
+
+---
+
+## 4. ★ The first uncontaminated content-addressing measurement
+
+`scripts/analysis/fold_addressing_randomised.py`. Study-A battery preserved
+exactly (same 5 probes, same facts, same 2048-token padding budget, tau 0.52);
+**one thing changed: the fact is placed after a varying fraction of the padding
+instead of always at token 4.** 5 probes × 4 placements × 3 arms = 60 cells.
+
+`argmax_on_needle` = the scorer's top-1 row lay inside the fact's span at least
+once (uses the sub-tau instrument, so it is measurable even when nothing fires).
+
+| arm | placement frac | fired | correct-needle | **argmax-on-needle** | answer correct |
+|---|---|---|---|---|---|
+| stock (shipped) | 0.00 (head) | 0.00 | 0.00 | **1.00** | 0.00 |
+| stock | 0.25 | 0.00 | 0.00 | **0.20** | 0.20 |
+| stock | 0.50 | 0.00 | 0.00 | **0.00** | 0.40 |
+| stock | 0.75 | 0.00 | 0.00 | **0.00** | 0.60 |
+| guard16 | 0.00 (head) | 0.00 | 0.00 | **1.00** | 0.00 |
+| guard16 | 0.25 | 0.00 | 0.00 | **1.00** | 0.20 |
+| guard16 | 0.50 | 0.00 | 0.00 | **0.00** | 0.40 |
+| guard16 | 0.75 | 0.00 | 0.00 | **0.00** | 0.60 |
+| guard16+center | 0.00 (head) | 0.20 | 0.20 | **1.00** | 0.00 |
+| guard16+center | 0.25 | 0.20 | 0.00 | **0.40** | 0.20 |
+| guard16+center | 0.50 | 0.20 | 0.00 | **0.20** | 0.40 |
+| guard16+center | 0.75 | 0.20 | 0.00 | **0.00** | 0.60 |
+
+Pooled over placement (n = 20 per arm):
+
+| arm | fired | correct-needle | argmax-on-needle | answer correct |
+|---|---|---|---|---|
+| stock | 0.00 | **0.00** | 0.30 | 0.30 |
+| guard16 | 0.00 | **0.00** | 0.50 | 0.30 |
+| guard16+center | 0.20 | **0.05** | 0.40 | 0.30 |
+
+### 4.1 Verdict: CONTENT ADDRESSING IS A NULL
+
+**This is the first placement-uncontaminated measurement of content addressing
+on this stack, and it is negative. It is reported as such and must not be
+softened: the unfold trigger has never been content-addressed here.**
+
+- **Argmax-on-needle is a pure function of placement depth, not of the query.**
+  1.00 at the head → 0.00 by half-way, on every arm including both fixes.
+  A content-addressed index would be depth-independent. This is exactly the
+  signature the head bias predicted.
+- **It reproduces `FOLD_ADDRESSING_2026-07-20.md`'s 97.1% and explains it.**
+  That study's cells are the `frac = 0.00` row of this table, where every arm
+  scores 1.00. The 97.1% was the head effect, measured with one placement.
+- **Correct-needle firing is 0/20, 0/20, 1/20.** At tau = 0.52 the single-fact
+  battery essentially never fires at all once the sink row is not there to
+  clear the threshold. The one guard16+center fire that did land on-needle was
+  at head placement.
+- **Answer quality is not evidence of retrieval here and is reported only to
+  rule it in.** It rises monotonically with placement depth (0.00 → 0.60) on
+  *all three arms identically*, including the arms that never fired. That is
+  the fact drifting into the exact window as it is placed later — the model
+  reading it directly, with the fold uninvolved. It tracks placement, not
+  arm, and so carries no information about the trigger.
+
+---
+
+## 5. What this means for every prior fold retrieval claim
+
+**VOID — keyed on the sink row, not on retrieval:**
+
+- **`FOLD_ADDRESSING_2026-07-20.md`'s 97.1% top1-on-needle.** Already
+  withdrawn by the prior study on inference; now withdrawn on direct
+  measurement (§4). It is a head-placement artifact, reproduced at 1.00 and
+  collapsing to 0.00 the moment the fact moves.
+- **The single-fact `z≥3` opt-in recommended in `FOLD_REGIME_TAU_2026-07-20.md`.**
+  Its apparent advantage came from clearing threshold on the sink row in a
+  battery whose fact sat at the head.
+- **All arm-table wrong-fact percentages in `MEMORY_DISCRIMINATION_2026-07-20.md`
+  §2a** (tau 0.40 / tau 0.35 / z≥3 / margin ≥0.01, K=8 and K=16). These are
+  averages over a target sample confounded with slot; the underlying quantity
+  they were ranking does not exist.
+- Any claim of the form "the unfold trigger retrieves the *right* fact".
+
+**SURVIVES — independent of the trigger's addressing:**
+
+- **The entire fold-KV runtime arc.** 1M ctx flat at 45 t/s / 13 GB, O(log T)
+  fold cache, M0–M3 + alloc fix, the 51 t/s chat artifact, the living cache's
+  89.6 ms rehydrate. These are throughput/memory results and never depended on
+  which row the trigger picked.
+- **Index-unfold recovering needle 36/36 to the stock ceiling.** That path is
+  *index*-driven (the caller supplies the row), not trigger-driven. Unaffected.
+- **C3-L halving bulk KL.** A compression result, no trigger involvement.
+- **The `MEMORY_DISCRIMINATION` diagnosis itself** — §1a/§1b of that document,
+  the near-pure cells killing H-TIMING, the slot-follows-position control, and
+  its conclusion that no selection rule can help. All confirmed and sharpened
+  here: the mechanism is the sink row.
+- **Its preserved negatives**: peak-vs-peak NULL, many-small-banks NEGATIVE.
+  Both are [numpy] and stand as recorded.
+- **`fold_position_control.py` as an instrument.** It detected the defect and
+  it detects the fix. Used verbatim here.
+
+**RE-OPENED and now unmeasured:** whether the fold store can be addressed by
+content at all. Every prior positive on that question is void, and the first
+clean measurement (§4) is a null. This is not "the trigger needs tuning" — it
+is that the mechanism has never been demonstrated to exist.
+
+---
+
+## 6. Limits / preserved negatives
+
+- **One artifact (v12 q3km, known-bad), one layer dumped (11), temp 0, single
+  seed.** The sink extent is model- and template-specific; guard = 16 is not a
+  universal constant and is deliberately not defaulted.
+- **Mean-centring is a measured negative as a fix for the head bias**, and is
+  retained in the code only because it is implemented and reported. It removes
+  a real common component but not the spike.
+- **The residual slot-0 bump (0.227–0.400) is not explained.** Guard = 16 does
+  not take it to zero. It may be a longer sink tail, or genuine primacy.
+- **Slot 5 attracted 7.0% → 12.8% of fires** and was the runner-up in the score
+  diagnostic. Slot 5 is the *last* retained fact before the exact window, so
+  this is most likely recency, not content. Not investigated.
+- **Slots 6 and 7 are never scored at all** in the K=8 battery — they fall
+  inside the 256-token exact window and so are not in the retained store. The
+  position control's zeros at those slots are therefore trivially zero and
+  should not be read as retrieval failures.
+- **§4 is n = 5 probes per cell.** The placement trend (1.00 → 0.00) is
+  saturated and consistent across all three arms, but the pooled rates rest on
+  20 cells per arm.
+- Answer quality is reported in §4 only to rule it out as evidence; it is not
+  adjudicated as a retrieval result anywhere.
+
+---
+
+## 7. Next actions
+
+1. **Do not tune the trigger further.** Thresholds, z-scores, margins and
+   peak-vs-peak all operate on a ranking that §1.2 shows is ~query-independent
+   (r = 0.84–0.98 across queries). That is the thing to fix.
+2. **Establish whether the retained keys carry retrievable content signal at
+   all**, offline and before any more llama.cpp work: dump the index and the
+   question's query vector and ask whether *any* scoring rule separates the
+   needle. If not, the defect is on the write side (what gets retained) or in
+   the query frame, not in the scorer.
+3. **Measure the sink extent per artifact** rather than picking a constant, if
+   the guard is ever to be defaulted on.
+4. Re-run study B and the arm table only after (2) returns a positive.
+
+## 8. Files
+
+- `docs/analysis/FOLD_HEAD_BIAS_2026-07-20.md` — this document.
+- `docs/analysis/head_bias_diag_2026-07-20.json` — score-level diagnostic.
+- `docs/analysis/position_control_2026-07-20.json` — **AFTER** (guard 16), 32 cells.
+  The BEFORE cells are the ones tabulated in `MEMORY_DISCRIMINATION_2026-07-20.md` §1b.
+- `docs/analysis/addressing_randomised_2026-07-20.json` — 60 cells, §4.
+- `scripts/analysis/fold_head_bias_diag.py` — the row-dump driver.
+- `scripts/analysis/fold_addressing_randomised.py` — the randomised-placement battery.
+- `scripts/analysis/fold_position_control.py` — reused verbatim, unmodified.
+- llama.cpp branch `fold-kv`: `src/llama-kv-cache-fold.{h,cpp}`.

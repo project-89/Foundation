@@ -1,0 +1,42 @@
+tree f00f00ea500bcd35853f821da99fb3ebdff8f5fa
+parent 62841d3c3b671920802556b8f51761f2c44ac9ea
+author Michael <m.sharpe@project89.org> 1783230845 -0700
+committer Michael <m.sharpe@project89.org> 1783230845 -0700
+
+foundation: ω-RESTORED VEHICLE TEST — NULL-by-CHAOS (the first harmonic-sector test); the reframing's MATH is right, the physics on generic coupling gives spin-glass chaos not a clean limit cycle
+
+The concrete first test of the harmonic-sector reframing (derive+prereg → run → adversarial referee;
+referee reproduced bit-exact, 183s; prereg gate honored — frozen at 62841d3 BEFORE launch). The test
+agent's structured summary failed (schema); recovered from disk + the referee's reproduced audit.
+
+DERIVE (DERIVED-STANDARD, the elegant half): ω IS the harmonic 1-form on Tⁿ (curl-free, div-free,
+NOT exact) — restoring ω literally re-adds the deleted harmonic summand: flow = (−∇H)_gradient +
+ω_harmonic. The in-principle memory object = the graph cycle-space circulation (free-oscillator K₂₄,
+β₁ = 253 = loop-memory capacity); winding n_z≠0 = topological obstruction to pinning = durable without
+a wall, continuous without a ripple. The Floquet-1 marginal mode is the target.
+
+VERDICT: NULL-by-CHAOS (coded PARTIAL only because the frozen null-falsifier expected a DECAY failure,
+M_a≤0.05, but the actual failure is EXPANSION, M_a→1e39; the §7 write-up + referee read it as NULL).
+The cliff does NOT dissolve; the durable-vs-differentiable tension STANDS.
+  • THE ADLER TRANSITION THAT DIDN'T HAPPEN: on the vehicle's DENSE RANDOM-SIGN (spin-glass) W,
+    depinning goes PINNED → CHAOS, SKIPPING the clean phase-locked racetrack. σ_ω=0: M_a≈1e-6 (E1-null
+    bowl). σ_ω=1.5 (predicted racetrack band): M_a≈4e7 (exp(+Lyapunov·N) = chaos). No clean-limit-cycle
+    window between bowl and chaos.
+  • THE SAME-WORD GUARD DID ITS JOB: the near-unit carry-map eigenvalue is a MISLABELED chaotic/
+    expanding mode, not a marginal circulation. Across all 63 cells the two guard prongs (modulus≈1 AND
+    rotational-clean) are MUTUALLY EXCLUSIVE — where modulus is closest to 1 (1.0025) the eigenvector is
+    gradient-contaminated (|cos u_soft|=0.47>0.3) and still expanding. No Floquet-1 mode survives.
+  • CHAOS IS A MEMORY-DESTROYER: sustained positive-Lyapunov velocity (0.16–3.2) forgets FASTER than
+    the ω=0 basin's slow ρ^N — the opposite of the durable memory the reframing promised.
+  • (c) cross/diag = 1e46–1e152/inf in chaotic cells = numerical-overflow garbage (BPTT through a
+    +Lyapunov trajectory), NOT signal; forward-eligibility read cos median 0.029 (NULL).
+
+HONEST STATE: the reframing's MATH is confirmed (ω = harmonic form; cycle space = in-principle memory)
+but the FIRST TEST is a NULL — on generic/frustrated coupling the ω≠0 sector is CHAOTIC, not a clean
+limit cycle, so no durable-continuous harmonic memory forms. OPEN HYPOTHESIS (NOT established, the next
+test): a clean limit cycle needs STRUCTURED/coherent coupling that phase-locks — criticality (edge of
+chaos, the program's own central claim, learned-K-sustained) is the natural candidate, but random-W
+chaos does not test it. Referee punch list: guard prong-3 dimension-confounded (unpassable-as-coded,
+conclusion-unaffected); null-falsifier can't fire on chaos (expansion not decay); rig was untracked.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,14 @@
+tree f5e378fb19d75858eb3221fb373c6e2a1840105a
+parent 33104ed0846c5cf8c2dd8d388475a686b31a7ebd
+author Michael <m.sharpe@project89.org> 1785461464 -0700
+committer Michael <m.sharpe@project89.org> 1785461464 -0700
+
+GATE-1 PREREG: the endogenous engagement gate (frozen, alone and first, code-free)
+
+One provenance cell is put at risk: the engage decision at two_variable.py:70.
+6 fresh disjoint seeds (11..16), N frozen at 432 decisions/arm, 16 enumerated arms,
+three threshold-free substrate-only decision signals, shuffled-decision null,
+insertion-shuffle PATH probe, four verdict conjunctions carried verbatim.
+Budgets pre-committed 25/30/45; GATE-ORACLE-ONLY is the expected negative.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

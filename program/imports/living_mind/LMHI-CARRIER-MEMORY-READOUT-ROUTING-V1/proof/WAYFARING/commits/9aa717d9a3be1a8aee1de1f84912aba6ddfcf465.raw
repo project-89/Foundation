@@ -1,0 +1,58 @@
+tree 161592cd6e1de0cadf3aacf2d4b70bfd020d5be6
+parent 4d16373d843ecd3ebf347a1d0783b4344a3cf06f
+author Michael <m.sharpe@project89.org> 1776527575 -0700
+committer Michael <m.sharpe@project89.org> 1776527575 -0700
+
+apr21 partial run: BKT cycle validated in steady state (160K steps)
+
+apr21 trained on 4x more diverse corpus from apr20's mature checkpoint.
+Completed 160,625 steps of 500K before disk-full at step ~145K
+killed bridge snapshot writes.
+
+Scientific wins (despite early termination):
+
+1. BKT cycle fired 5 times, all triggered by manifold gap (U>0.6968).
+   Zero legacy fallbacks (flash-warmup, capital-collapse, untrained).
+
+2. Cycle cadence regular:
+   - Mean frozen interval: 27,966 steps
+   - Mean backprop window: 1,705 steps
+   - 94.7% of run FROZEN (5.3% in LEARN mode across 5 distinct events)
+
+3. PPL geomean 543 → 245 over 160K steps (55% reduction).
+   Not monotonic but direction consistent. Each backprop cycle
+   followed by PPL drop.
+
+4. First demonstration of multi-cycle BKT gate operation at scale.
+   apr20 was one-shot (enter frozen, stay there). apr21 shows the
+   steady-state behavior: organism alternates between learn and
+   freeze driven by content novelty, not a schedule.
+
+5. Qualitative: register-acquisition jump.
+   apr20: locked to self-help / wellness register regardless of
+       prompt.
+   apr21: multi-register — TinyStories-like for narrative prompts,
+       code-attempt for math prompts, Q&A-ish for conversational.
+   Semantic coupling within a register still missing (math prompts
+   produce symbolic noise; stories are pastiche). That's the scale
+   ceiling — 15M params at this data level.
+
+6. Architecture grew 39→45 heads, 50→52 L1 nodes. Cap unsaturated;
+   8 spawn events across only ~8500 backprop steps (high rate per
+   backprop step).
+
+What killed the run: Flash archive dense JSON format hit disk
+ceiling — exactly the scenario we anticipated pre-launch:
+  step  50K: 1.46 GB
+  step 100K: 2.85 GB
+  step 145K: 4.11 GB
+  step 150K: 0 bytes (write failed)
+  projection 500K: ~12 GB bridge + 130 GB snapshots = 190 GB
+
+Next step: ship binary + sparse Flash format (40-200x savings),
+then relaunch apr22 at 1M-step scale. Full plan in journal entry.
+
+Commit does NOT include the run output directory — that's being
+cleaned up separately.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

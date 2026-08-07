@@ -1,0 +1,12 @@
+tree 352946f0b0f5c36e79577a2b8f399f19cd5f9de5
+parent 54fa7f813e8645e22217d5dac1520c4b5c78be01
+author Michael <m.sharpe@project89.org> 1778562688 -0700
+committer Michael <m.sharpe@project89.org> 1778562688 -0700
+
+feat: train_metal — pass z_at_pos and tilt_at_step to canonical horizon write
+
+write_observed_token_horizon_canonical() now takes z_at_pos and
+tilt_at_step parameters (position-conditional fingerprint augmentation
+for apr-q1 v4 episodic memory).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

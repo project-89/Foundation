@@ -1,0 +1,53 @@
+tree 01171f68314e0ab579905deaf86e39882e57043d
+parent a6904a005c5758bea759c7a1f1c27919129ea239
+author Michael <m.sharpe@project89.org> 1777270077 -0700
+committer Michael <m.sharpe@project89.org> 1777270077 -0700
+
+Phase B v3: sticky resolution flag + sustained-PLV gate
+
+Phase B v2 (031e9bf4) had auto-resolution fire `record_answer` on EVERY
+L1 step where PLV > 0.95. Once the substrate locked to target (which
+happens fast — ~20 steps), every subsequent step satiated pressure
+again, draining the question to zero in ~17 events. v3 fixes this with
+two canon-aligned gates:
+
+═══════════════════════════════════════════════════════
+1. Sustained-PLV requirement
+═══════════════════════════════════════════════════════
+Per DRIVE_SYSTEM.md §8.5 + question_trajectory_persistence.md §4.3:
+the canonical "answer found" signal requires PLV > threshold for
+≥ plv_sustain_steps consecutive L1 steps (default 10). New field
+`plv_above_threshold_steps` increments when PLV > thresh and resets
+to 0 on a step below. Resolution only fires after sustained convergence.
+
+═══════════════════════════════════════════════════════
+2. Sticky `resolved` flag
+═══════════════════════════════════════════════════════
+New `QuestionMemory.resolved: bool` set true by record_answer. The
+auto-resolution path checks `!q.resolved` before firing — so each
+question can only auto-satiate ONCE, regardless of how long the
+substrate stays at the target. This implements the canonical "answer
+event" semantics: a question resolves once, then either persists at
+lower pressure (waiting for related queries to reactivate it) or
+falls below min_pressure via power-law and is pruned by step().
+
+═══════════════════════════════════════════════════════
+What v3 is expected to show
+═══════════════════════════════════════════════════════
+v1 dream probe: foc=6 events, Q dead by snapshot 1, NPD ema 4.99
+v2 dream probe: foc=17 events, Q dead by snapshot 1, NPD ema 4.95
+v3 prediction:  Q persists for thousands of steps with one-shot
+  satiation; trajectory walking observable across multiple snapshots;
+  late snapshots show n>0 in Q[…] block
+
+═══════════════════════════════════════════════════════
+Other v3 changes
+═══════════════════════════════════════════════════════
+- QuestionStackConfig.plv_sustain_steps (u32, default 10)
+- QuestionMemory.plv_above_threshold_steps (u32 counter)
+- QuestionMemory.resolved (bool sticky flag)
+- record_answer sets resolved=true and clears sustain counter
+
+Tests: 291/291 lib green.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

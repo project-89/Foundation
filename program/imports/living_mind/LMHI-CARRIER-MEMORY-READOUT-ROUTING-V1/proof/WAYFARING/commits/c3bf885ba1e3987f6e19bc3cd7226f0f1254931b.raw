@@ -1,0 +1,39 @@
+tree 088a0c456bf907ce5b70c0c18887a4984ba90bf9
+parent 80c119914a515d3c4b2eb9df4d73d9482a45c80d
+author Michael <m.sharpe@project89.org> 1783579133 -0600
+committer Michael <m.sharpe@project89.org> 1783579133 -0600
+
+runtime: THE LATENCY FLATTENS — O(log T) fold-KV measured on a real decode loop + depth-redundancy probe
+
+clr_runtime/fold_kv/ (FoldingLayerCache + Qwen3-0.6B integration + bench,
+5 tests: monoid exactness, popcount bin bound n<=W+log2+1, batch==incremental,
+T<=W bit-exact, log-mass mass-recovery). MEASURED (MPS, all regions synced,
+two-run contention bracket disclosed):
+
+  LATENCY per decoded token, full-KV vs folded:
+    1k: 38.7 / 92.3 ms     4k: 149.3 / 130.0 ms
+    2k: 54.4 / 95.7 ms     8k: 622.8 / 120.0 ms   16k: full-KV OOMs; folded flat
+  Full-KV = super-linear then OOM wall. FOLDED = FLAT (~O(log T); entries
+  262->265 across 1k->8k; cache 31x smaller at 8k). Crossover ~4k-6k;
+  2.5-5.2x faster at 8k (contention bracket), gap widening with T.
+  THE CONSTANT-SPEED-OVER-CONTEXT CLAIM IS NOW MEASURED, not derived.
+
+  QUALITY at this 0th+1st-cumulant floor: SEVERE on the benchmark context
+  (top1-agree 0.12-0.32, KL median 6-10) — but the context is TILED
+  REPETITIVE text (copy-head worst case for mean-pooling, the pre-registered
+  failure mode). The fix is the registered cumulant ladder (C3-L Laplace,
+  C4-Q atoms); the single most important missing measurement is natural
+  non-repetitive text. Prototype constants (unfused Python read) make folded
+  slower <4k — not fundamental.
+
+DEPTH PROBE (cross_layer_coupling): effective layer count ~55% of actual on
+BOTH models (gpt2 6.75/12, Qwen3-0.6B 15.35/28, per-token update-direction
+participation ratio) — real layer-scale geometric redundancy, cross-model.
+Consecutive-update alignment peaks upper-middle, flips negative at the final
+block. HONEST NULL inside it: update-cosine does NOT rank skip-cost (random
+mid-layer equally cheap as most-aligned; block 0 catastrophic) — so the
+decode-speed win needs greedy ablation-DeltaCE, not a cosine merge rule.
+Verdict: depth-folding directionally real, worth a real ablation experiment.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

@@ -1,0 +1,49 @@
+# FACTORIZED SUBSTRATE — PRE-REGISTRATION (frozen BEFORE any statistic)
+
+Date: 2026-07-21. Branch `exp/EXP-LT-217-fable-geometric-transfer`. Foundation FROZEN read-only.
+Substrate primitives imported VERBATIM from `scripts/analysis/lmh_winding.py` (WIND): the twisted-XY
+ring (N=16, J=1, h_anchor=8, native holonomy read `winding()`, `settle()`, drive-write validated at
+d*=1.0, topological hold barrier 1.133 J). Every number pairs to the WINDING_TRAINABILITY floors and
+the TWO_VARIABLE_SUBSTRATE floors.
+
+## Architecture under test
+F independent ring **factors**, each a WIND ring holding m winding sectors (m=3: {-1,0,1}). An **item**
+= a composite code (s_1,...,s_F) ∈ {sectors}^F. A **register** = one F-ring stack holding one composite
+item (each ring settled into its own sector, topologically protected). Writes = per-factor drive pulses
+(d=1.5 > d*=1.0). Reads = per-factor `winding()`. Optional weak inter-factor / inter-register coupling
+g swept from 0: G[f,i] += g·Σ_{f'∈nbr} sin(θ[f,i]−θ[f',i]) (phase-aligning cross-talk that fights
+independent windings). g=0 ⇒ exact factor independence.
+
+## Controls (frozen)
+- **FLAT** additive baseline: single ring of N_tot = F·N sites, m global sectors → holds ONE coordinate,
+  capacity = m independent of F.
+- **SHARED-medium floor** (two-variable analog): store K items sequentially into ONE F-ring register
+  (each write overwrites) → only last survives.
+- **no-write floor**: cold ring winding = 0.
+
+## Pre-registered questions & FROZEN BARS
+- **Q1 MULTIPLICATIVE CAPACITY.** capacity(F,g) ≡ (#representable codes m^F) × mean write→read fidelity
+  over a random sample of ≤200 distinct codes. Decisive figure: log(capacity) vs F.
+  - BAR-MULT: slope of log(capacity) vs F at g=0 ∈ [log m − 0.15, log m] (multiplicative), NOT ≈ F·m
+    (additive). FLAT control slope < 0.15 (flat). 
+  - Coupling sweep at fixed F=3: report g* = smallest g with mean fidelity < 0.5 (where the exponent
+    breaks). Preserve the whole curve.
+- **Q2 SEGREGATED CONSOLIDATION (escape-completion).** prior set = 8 items each in its own segregated
+  register; carve a NEW item into a fresh register, consolidate factor-locally, read all back.
+  - BAR-ESCAPE (at g=0): new persist ≥ 0.5 ∧ prior retained ≥ 6/8. Report the g* where prior-retention
+    falls below 6/8. Pair to two-variable Q3 shared-medium FAILURE.
+- **Q3 COORDINATE-WISE COMPLETION.** cue c of F coordinates; completion organ (ridge trained on the code
+  statistics) recovers the full composite item. Compare factorized (per-factor product features) vs
+  flat-catalogue completion (item-index features) at matched item count K.
+  - BAR-GRACE: factorized full-item recall ≥ flat recall at matched K, and degrades more gracefully
+    (recall-vs-K curve above flat's). Report crossover.
+- **Q4 DISCRIMINATION BY CONSTRUCTION.** wrong-item rate under noisy-cue nearest-neighbor retrieval vs K,
+  factorized vs flat; plus decorrelation metric (mean |cos| between distinct item feature vectors).
+  - BAR-DECORR: factorized mean |cos| < flat; factorized wrong-item rate < flat at matched K.
+- **Q5 ANALOG BOM.** per-bond + per-factor + per-register state budget vs F; live-state budget for the
+  m^F code space; permanent-storage cost for R items.
+
+## Preserved-negatives commitment
+If the exponent dies at F=3 that is THE finding (report as measured, do not soften). Report every g on
+the coupling sweep. No arm dropped. Dev-tier, single-ring numpy motif at N=16, float-precision
+instrument — non-claims stated in the results doc.

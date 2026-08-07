@@ -1,0 +1,17 @@
+tree d3d3ef4637ea3692edcf8ea7ac21392696aee7fd
+parent abe18742fc57c3c14931127c6a70945a2637bc0c
+author Michael <m.sharpe@project89.org> 1784692586 -0700
+committer Michael <m.sharpe@project89.org> 1784692586 -0700
+
+EMERGENT-SU(2): non-abelian sector is PRIMITIVE-REQUIRED (torus obstruction + BCH remainder)
+
+Verdict EMERGENT-ASYMPTOTIC: scalar phase-only Kuramoto (frozen amplitude a==1)
+cannot construct SU(2) as a DEF on kuramotoEnergy. Two independent obstructions:
+(1) topological (PROVEN) -- n phase oscillators = T^n abelian, T^n !~ S^3=SU(2),
+    bracket identically 0; exact SU(2) needs amplitude d.o.f. (Lohe/Stuart-Landau).
+(2) BCH (DERIVED) -- plaquette product w_z = ab - (1/6)ab(a^2+b^2) - (2/9)a^3b^3,
+    nonzero finite remainder; double-split converges only 1/n^2 (n->inf).
+Minimal required primitive = amplitude/matrix d.o.f. (the Lohe SU(2) bond energy
+ROOT_GAUGE named) -- shown irreducible. No EMERGENT-EXACT Lean path.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

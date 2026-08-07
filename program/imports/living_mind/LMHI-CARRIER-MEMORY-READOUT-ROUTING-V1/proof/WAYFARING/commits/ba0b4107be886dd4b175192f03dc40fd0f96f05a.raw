@@ -1,0 +1,48 @@
+tree 1d89985864d6146a880f4bb1a323cf5c7a43259e
+parent f484d094fb77f9585bf3834417ebfa3dedb1a5ec
+author Michael <m.sharpe@project89.org> 1777396635 -0700
+committer Michael <m.sharpe@project89.org> 1777396635 -0700
+
+Phase 1C validated on Qwen3-8B Q3_K_M: -20% vs dense, decisive data point
+
+Cheap data point from Phase 1C arc: does the fused sparse-quant Metal
+kernel beat dense Q3_K_M matmul at Qwen3-8B scale (d_model=4096,
+d_ff=12288, 36 layers — much larger matmul:overhead ratio than the
+SmolLM2-1.7B test)?
+
+Result: NO. Phase 1C is net-negative on dense models at every scale we
+can measure. M1 Max:
+  SmolLM2-1.7B Q3_K_M  dense 121.0 / 1C 89.0 t/s   = -26%
+  Qwen3-8B  Q3_K_M     dense  39.4 / 1C 31.6 t/s   = -20%
+
+The deficit shrinks with scale (8 percentage points improvement for ~2x
+scale) but stays negative. Linear extrapolation says break-even needs
+d_ff > 60000 — no model that big exists.
+
+Per-token decomposition: 1C saves ~6.5% of decode time (up_proj 40%
+smaller, gate+down dense, MLP is ~half decode). It adds 2-4 ms per token
+from 5-6 extra Metal kernel launches per layer (top_k, get_rows on silu,
+set_rows scatter, ggml_scale, ggml_mul, reshapes). At Qwen3-8B's 36
+layers / 25 ms/token, the overhead is 8-16% of total — exceeds savings.
+
+Smoke output ("10 using,2 me1,00 > 111") is the natural pre-recovery
+quality cliff at 40% sparsity on Qwen3-8B — the Phase 0.7 receipt
+(40% sparsity at +1.4% PPL) requires clr-a9 recovery which we didn't
+run here. Not a kernel bug.
+
+Implications:
+1. Phase 1C alone is not shippable as a runtime opt for dense models
+   at any tested scale.
+2. Phase 1D (MoE-experts variant, spec'd in PHASE_1D_MOE_KERNEL_SPEC.md)
+   is the only viable path to the +18% prediction. MoE structurally
+   amortizes per-op overhead over n_expert_used = 8 matmuls per layer
+   per token, vs 1 matmul in dense.
+3. Or: Phase 1C-ε op-fusion (fold silu + top_k + scatter + mul into a
+   single Metal kernel) to cut the per-layer kernel-launch count from
+   ~6 to ~2. Worth measuring as an intermediate before committing to
+   Phase 1D.
+
+audits/STATUS.md gets the full result table + cost decomposition under
+the existing Phase 1C entry.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,23 @@
+tree c92075730ca679817b270654dc1a62f9254832a3
+parent ad6b15e2d0d55e99abc0b4571cd09152f105858e
+author Michael <m.sharpe@project89.org> 1782020502 -0600
+committer Michael <m.sharpe@project89.org> 1782020502 -0600
+
+gen_views: add the RUNG-MONOTONICITY gate (rungs are now Lean-enforced, not convention)
+
+Tools/GenViews.lean now walks each node's constant-dependency graph (getUsedConstantsAsSet,
+pruned at non-Foundation names) and exits 1 on a CROSS-RUNG LEAK -- a node transitively depending
+on a HIGHER-rung node. The escalation grid is no longer honor-system: a lower-rung result silently
+borrowing a higher-rung one turns the gate RED.
+
+- Positive: 20 nodes rung-clean ("gen_views OK ... rung-clean (no cross-rung leaks)").
+- ci/rung_negative_test.sh: meta-test proving the gate BITES -- a rung-0 node re-exporting the
+  rung-2 bravais_rank_bound produces "RUNG LEAK ... (rung 2 > 0)", exit 1. Self-cleaning, mirrors
+  ci/negative_test.sh (the axiom-gate bite test).
+- ARCHITECTURE.md §4 corrected: rung-cleanness is enforced by the gen_views gate, NOT the Lean
+  compiler (an upward import compiles fine -- the kernel has no rung concept). The old "cross-rung
+  leak fails to compile" was an overclaim; it is now true via the gate.
+
+generated/registry.yaml unchanged (the gate adds no nodes). STATE.md + SCAFFOLD_STATUS.md updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

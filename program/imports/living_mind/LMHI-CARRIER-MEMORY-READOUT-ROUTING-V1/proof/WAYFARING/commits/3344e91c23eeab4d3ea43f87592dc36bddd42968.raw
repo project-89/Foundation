@@ -1,0 +1,20 @@
+tree 6d2e0cff19bd1ae4e36c737c4a1d31c255339213
+parent 1cb86d1537f05f2e7e40c6249a948aea833128da
+author Michael <m.sharpe@project89.org> 1784752942 -0700
+committer Michael <m.sharpe@project89.org> 1784752942 -0700
+
+readout-v2: RESULTS (V2-A/B/C) — verdict rules match prereg verbatim
+
+V2-A K-native order read at fine resolution RECOVERS (Wn=8 knative 0.806 vs
+flat 0.360, ΔCI90 [+0.352,+0.534]; replicates Wn=16) — K_CARRIER Q4 CLOSED,
+readout-not-capacity vindicated for the K_succ directed carrier.
+V2-B frame-sector SU(2) order reader NOT READABLE (best log-map/algebraic
+reader 0.381 ≈ S3 ref 0.380 < chance 0.5) — honest negative, NO_ORDER_VEHICLE
+stands for the non-abelian carrier; negative preserved.
+V2-C living-K tail SUSTAINS under seed-paired CI (k=32 living 0.729 vs offcrit
+0.344, paired ΔCI90 [+0.229,+0.531], 8 seeds; λ_min living ~0 vs offcrit 0.500
+= holds medium at the gapless/critical band) — fixes S4's degenerate CI.
+
+Ancestor: prereg commit 1cb86d15 (rules 6/7 clean). Dev-tier, no rung closes.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

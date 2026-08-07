@@ -1,0 +1,21 @@
+tree c5c56d75e9f25501c3218d066a42ecb3c17f5173
+parent a65ddacb21646bd678dcc9023f056d6453a365a8
+author Michael <m.sharpe@project89.org> 1776982692 -0700
+committer Michael <m.sharpe@project89.org> 1776982692 -0700
+
+Launch scripts (apr29/apr30/apr31) + checkpoint pruner
+
+- launch_apr29_alpha01_adaptive_noise05.sh: first run with α_inter=0.1,
+  adaptive k_init, noise_setpoint_frac=0.5 (resumed from apr28 step 80K)
+- launch_apr30_reconsolidation.sh: K_fast-gated reconsol added (broken
+  for L1 — see apr31)
+- launch_apr30_canonical_fresh.sh: fresh-from-scratch with K_fast gate
+  (still broken; superseded by apr31)
+- launch_apr31_canonical_celig.sh: canonical c_elig > τ_PLM gate, fresh
+  seed, all five canonical mechanisms wired in (CLR + Shannon-CLR +
+  α_inter CONSOLIDATE + c_elig reconsolidation + adaptive k_init)
+- checkpoint_pruner.sh: milestone-aware auto-pruner with --watch +
+  --keep N1,N2,... ; patched to handle empty-dir case (|| true) so it
+  doesn't crash on fresh runs under set -euo pipefail
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

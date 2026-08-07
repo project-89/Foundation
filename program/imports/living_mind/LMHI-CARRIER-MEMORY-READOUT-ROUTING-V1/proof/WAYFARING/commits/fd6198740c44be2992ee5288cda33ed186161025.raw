@@ -1,0 +1,18 @@
+tree bf4e1e94077b3fbb47465ecfca5d464c59733138
+parent 41fc4c414525781ae31d14b976e3437b3aeb3827
+author Michael <m.sharpe@project89.org> 1784583753 -0700
+committer Michael <m.sharpe@project89.org> 1784583753 -0700
+
+extreview: sigma-calculus (Alves da Silva, zenodo 20349033) — chain rule = BCH (repackaged, not superior for our BCH/plaquette use); fund. theorem drops path-ordering; fifth-postulate = independence-not-falsity; QM/FEP = identification-not-derivation
+
+Core answer: sigma-calculus correction term IS the standard BCH/Lie-bracket covariant
+correction, correctly named; for our SU(2) BCH/plaquette bookkeeping it is
+repackaged-and-equivalent (polite null), useful only as conceptual corroboration
+(connection=where computation lives; SU(d) word = our Lohe accumulator) plus one foil
+(Cor 7.2 transformer claim vs LMH 4.2 GIT group-word-vs-bilinear boundary). Two located
+errors: eq(13) fundamental theorem drops path-ordering (false for non-commuting omega,
+the paper's own regime; numeric demo); Born-rule factor internal inconsistency. Numerics
+committed (extreview_sigma_calculus_check.py).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

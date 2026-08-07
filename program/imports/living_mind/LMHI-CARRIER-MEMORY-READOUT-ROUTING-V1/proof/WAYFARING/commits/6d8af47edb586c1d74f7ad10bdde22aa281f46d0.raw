@@ -1,0 +1,14 @@
+tree c06c36df7eaf0c358602ecfb58f516ad0bdef9fc
+parent 12271c008ac693d894f111f08c1b98fc66e6c1e9
+author Michael <m.sharpe@project89.org> 1785399087 -0700
+committer Michael <m.sharpe@project89.org> 1785399087 -0700
+
+F3/F4 receipts: state precisely that family A is NOT rejected by the literal forest test (b1 = 6 raw / 1 well-posed, both non-zero)
+
+The rejection rests on E3 (no DIRECTED cycle through >= 3 distinct labels), the absorbing sink at
+(0,0) (which makes clause (iii)'s A3 return statistics unsatisfiable -- strictly worse than an acyclic
+graph), and the per-subsystem winding alphabet of 2 against F4's own bar of >= 4 (dynamics-free).
+Calling it a forest would be an over-claim, and the previous carrier's 2-node/1-edge Z2-mirror forest
+is explicitly NOT what is happening here.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,36 @@
+tree d74ce771c6d30b394c58b976c09e26f228b653ce
+parent 4b42d58e904013e1b140353152b02ac5c7a329d5
+author Michael <m.sharpe@project89.org> 1783355166 -0700
+committer Michael <m.sharpe@project89.org> 1783355166 -0700
+
+engine: THE EP PORT — PARITY-CONFIRMED. Backprop-free certified learning wired into the living lattice (P1 gate PASSED)
+
+Implements foundation/docs/EP_ENGINE_PORT_SPEC_2026-07-05.md: the ±β symmetric nudged-phase window
+between the free settle and the K-update (parallel.rs, +644), the contrastive K-writer against the
+engine's own free-half (the deployed CLR update was already provably EP's free phase), all guards:
+(a) A9′ cold-phase gate · (b) symmetric-mandatory · (c) k_eff reciprocity (config assert + O(E)
+invariant) · (d) coherence gate ported to Rust (new src/coherence_gate.rs: O(E) sign vs
+TAU_PLM=0.30320246 + BFS grounding, skip-and-count) · (e) certified depth N* from the weighted
+Fiedler λ₂ — plus the frozen-ω probe discipline (the probe reads ω=0; the running substrate
+untouched). Config-gated ep_nudged DEFAULT OFF: A/B bit-identical over 40 full step() cycles
+(to_bits exact).
+
+PARITY (src/bin/ep_parity.rs, the frozen §5 gate, exit 0 = PARITY-CONFIRMED):
+  V1 cos(EP contrast, finite-diff gradient) = 0.99987 at β=0.001, rising as β→0 (≥0.99 bar) ·
+  V2 clamped Hessians PD 6/6 · cross-check cos(FD, implicit-adjoint) 0.9996-0.99999 ·
+  V3 descent: EP 4.006→0.281 (−93.0%) ≈ exact (−76.6%, lr-limited) ≫ zeroth-order (flat) ·
+  V4 leak-check: free-equilibrium target-independence max|Δθ| = 0.0 exactly.
+cargo build --release (lib + ep_parity) green; cargo test --lib 444 pass (6 new). Pre-existing
+all-targets bit-rot RED confirmed independent via git-stash; untouched per no-unrelated-refactors.
+
+HONEST DEVIATIONS (documented in-code): the SPEC's §2.6 sign was wrong (ascends cost) — resolved
+against the frozen vehicle ep_toy.py::ep_estimate, parity the arbiter · f32 settle floor ~1e-6
+(f64 tol unreachable; plateau detector added; FD_DELTA=1e-3; cos 0.99987 not 10-digit — meets the
+frozen bar decisively) · coherence gate 100%-skip on the frustrated toy = the documented E1
+sufficient-not-necessary conservatism (PASS⇒PD verified) · Phase-1 scope: route-i phase-space
+targets, no language wiring, no backprop-replacement claim (Branch-4 carry stays named).
+
+~1670 LOC, within the spec's 900-1700 estimate. THE ENGINE NOW COMPLETES THE EQUATION IT WAS
+ALREADY RUNNING HALF OF.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,34 @@
+tree 6e587e930d322ed9d088df64988ddf3b1a94dc3c
+parent 36e2819fcb76649acc2cab6b4f92646f67e0badb
+author Michael <m.sharpe@project89.org> 1783523435 -0600
+committer Michael <m.sharpe@project89.org> 1783523435 -0600
+
+foundation: NPD WORKFLOW ARTIFACTS — the COMPLETE AUDIT (⚠ THREE different observables share the name "NPD" + BOTH scars STILL LIVE in source) + the winding-address rig (smoke: FIRST above-chance in-medium routing signal, 0.31 vs 0.125, with 94% winding survival) + the deep-substrate prereg
+
+NPD_COMPLETE (the reference doc, referee-verified against source): (1) "NPD" = THREE distinct
+observables — NPD_spec (K-Laplacian eigengaps, npd.rs:221) vs NPD_canon (phase coarse-graining,
+canon_metrics.py:291) vs NPD_rec (histogram, anatomy.py) + effective_rank (continuous, uncapped) —
+they can DISAGREE BY INTEGERS on the same substrate: a same-value-wrong-object hazard inside our own
+instrument. (2) ⚠ THE .min(5) CLAMP IS NOT FIXED — IT MOVED (npd.rs:244, still capping;
+effective_rank=182.6 measured where the clamp reported 5; the uncapped fix is default-OFF). (3) ⚠
+τ_PLM=0.7 STILL HARDCODED at canon_metrics.py:293 AND :546 — the decalibration lives only at
+overriding cert call-sites; any new caller silently gets the stale 45.6° cone. (4) capital's
+(1+β·NPD) depth reward = a MODELING CHOICE, β_npd=0.1 unpinned, docstring-only. (5) the empirical
+history verified chronologically (exp134/135, deep-npd-theorem NPD≥2 on 6/7 topologies, apr26
+basin-trapping ×3 with Kramers framing, S1/S2 interventions default-OFF). ENGINEERING PUNCHES
+STANDING: un-clamp by default; fix the τ_PLM source default; certify or demote β_npd.
+
+WINDING-ADDRESS (gate-armed; referee: STANDS UP — imprint verifiably writes ±1, reads from θ only,
+WINDING-DIES genuinely reachable [long-carry decays 1.0→0.25], differential read isolates the imprint
+from equilibrium vortices): smoke shows the FIRST above-chance in-medium routing signal of the
+program — winding arm 0.31 vs chance 0.125 (0.47/0.37/0.33 at R=3/4/6) with 94% winding fidelity
+through the operating carry, while raw-drive sits at chance. ⚠ REFEREE PUNCH (blocking the fire): the
+CONTINUOUS imprint ALSO survived the gentle smoke carry (1.0) — beats_cont may be unwinnable; a
+pre-verdict CARRY-SWEEP must find the window where CONT provably dies while winding survives (or
+report NO-SEPARATION-WINDOW honestly). Fix in flight; verdict NOT fired.
+
+DEEP_SUBSTRATE prereg (frozen; fairness = only NPD varies, G-DEG/G-MEAN/G-OP/G-CRIT guards; quenched-
+vs-grown honestly split): H-MEM (depth = per-tier timescale hierarchy?) + H-ROUTE (depth = address
+space, d′ vs NPD?) — the rig build is the follow-on.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

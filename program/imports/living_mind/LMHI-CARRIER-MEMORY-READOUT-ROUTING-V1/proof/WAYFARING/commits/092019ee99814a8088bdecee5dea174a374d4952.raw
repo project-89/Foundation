@@ -1,0 +1,27 @@
+tree 3776a0d52f0299d85a4813f2afef852f8dc8dae8
+parent fc470a06e3e5e14b713c8c1b3277339b3cd110a3
+author Michael <m.sharpe@project89.org> 1777386554 -0700
+committer Michael <m.sharpe@project89.org> 1777386554 -0700
+
+apr56: H10 control launcher (no Flavor B / GapMonitor / LivingMind)
+
+50K-step control run for causal attribution of apr55's −0.21-nat
+linear-regression trend. Same checkpoint, same corpus, same all the
+substrate flags (CLR + Mech A + Mech A' + K-succ + Hebbian + drives)
+— minus the three new flags introduced today:
+  --flavor-b
+  --gap-monitor
+  --living-mind
+
+If apr56's slope is similar to apr55's: trend is from CLR + Mech A/A',
+not this session's work. apr55 architecture works but doesn't move
+PPL beyond what already existed.
+
+If apr56's slope is flat or upward: −0.21 nats from apr55 is
+attributable to Flavor B + LivingLatticeMind, and the trend
+interpretation of H10 PASSES the architectural claim.
+
+Wall: ~3:45-4:00 (slightly faster than apr55 since no Flavor B SGD
+overhead).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

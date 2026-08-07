@@ -1,0 +1,45 @@
+tree b384b1bb82e1512a4d355dd8b27d05055d3e9d76
+parent cd02d403cd7ce7f78d8bb266d0637b3ddaeb2033
+author Michael <m.sharpe@project89.org> 1776366973 -0700
+committer Michael <m.sharpe@project89.org> 1776366973 -0700
+
+MoE native pipeline + EXP-IT-1 self-distillation + three-branches synthesis
+
+Compression (coherence-lattice-compression/):
+- New clr_optimize/moe.py (400 lines): per-expert selection rate, per-expert
+  conditioned power, physical expert compaction. Handles layer.mlp.experts
+  (OLMoE/Mixtral/Qwen3MoE) and layer.experts (Gemma 4 hybrid).
+- full_pipeline_a100.py: Stage 3c (MoE expert + per-expert channel prune),
+  Stage 11b (expert compaction), Stage 11c (post-LoRA dead-head rezero).
+- 15 pipeline fixes for Gemma 4 26B-A4B: BOS auto-prepend, head_dim from
+  config (not n_head division), runtime dead-head mask removal (destroyed
+  LoRA recovery), MoE detection on layer.experts, eval_loss mm_token_type_ids,
+  LoRA ClippableLinear scope to language_model, try/finally merge_and_unload,
+  compact_hf_model Gemma 4 text_config handling, setsid launch pattern.
+- Flagship result: Gemma 4 26B-A4B base 10.2 GiB Q3_K_M, 51.7 t/s decode /
+  534 t/s prefill on M1 Max, 20.77 B active params.
+
+EXP-IT-1 (instruction-tuned calibration fix):
+- New calibration.py: generate_self_distillation_corpus() with 62-prompt
+  diverse bank. Runs uncompressed IT model on diverse prompts, captures its
+  own (prompt, response) pairs as cal corpus -- guaranteed in-distribution.
+  Preserves special tokens (IT models need <|channel>thought, <turn|>).
+- load_calibration() gains cal_text parameter for caller-injected corpus.
+- full_pipeline_a100.py: --self-distill-cal, --self-distill-samples (150),
+  --self-distill-max-new (256), --self-distill-temperature (0.7) flags.
+  Writes corpus to {output_dir}/self_distill_cal.txt for inspection/reuse.
+- Target: Gemma 4 26B-A4B-it baseline CE 10.5 -> 3-4, post-LoRA PPL <= 20.
+
+Synthesis documents:
+- papers/current/three_branches_synthesis.md: unified view of Living Mind,
+  Optimization, and Physics branches. Same CLR on sparse diamond at BKT
+  criticality; shared constant stack (tau, R_0, fiber multiplier, c_total,
+  coherence capital). One physics, three entry points.
+- papers/publication/geometric_intelligence_transfer/RESEARCH_PLAN.md:
+  execution plan for manifold-matching distillation experiment. Tooling
+  inventory (CRT / kinematics / PLM / fingerprint all production).
+  Hypotheses H1-H5, EXP-GD-1 protocol (Qwen3-8B -> Qwen2.5-0.5B, manifold
+  loss + CE, HellaSwag/ARC eval), fingerprint-format caveat (Flash archive
+  format is canon for resonance only; language fingerprint unresolved).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

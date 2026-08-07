@@ -1,0 +1,33 @@
+tree aca5ad1f3abac66c3e9c1a6bef241faa4bc6fc2b
+parent d37d3dea8bf5b4c23f5213a5741fb6e563ae27bb
+author Michael <m.sharpe@project89.org> 1784369017 -0700
+committer Michael <m.sharpe@project89.org> 1784369017 -0700
+
+veto attribution CLOSED (CLR-a9 implicated) + acceptance cvector fix FAILS
+
+Part A -- completed the attribution triangle. Downloaded a plain static Q3_K_M
+GGUF of the UNMODIFIED gemma-4-26B-A4B-it (mradermacher) as the missing
+"quant + MoE, no CLR" vertex (base safetensors were never retained locally;
+52GB re-download won't fit disk). Ran the veto battery (67 probes, same scorer):
+ZERO veto/self-rejection across all probes; chat-path 23/23 clean, mean 4-gram
+rep 0.004. Only artifact is generic Q3_K_M repetition-degeneracy on raw/fictitious
+input (also seen in dense E2B), categorically not the veto. Triangle:
+v12(CLR+quant+MoE)=veto; E2B(quant+dense)=clean; base-26B(quant+MoE)=clean =>
+CLR-a9 is the sole differentiator, implicated DEFINITIVELY; MoE-router x quant
+exonerated. Deleted the 12GB base GGUF after scoring (re-downloadable; URL in doc).
+
+Part B -- acceptance control-vector on v12, no training. cvector-generator
+(rebuilt to fix a stale-binary SIGSEGV) on 32 matched commit-vs-veto pairs ->
+30-layer PCA direction, applied layers 10-29 at scales -2/1/2/3 vs baseline.
+VETO-BREAK RATE = 0: the flagship confabulation ("Kuramoto-Strogache") persists
+at every strength; whole-set pathology count rises 3->5 with scale (worsens).
+Quality preserved (no systematic degradation). Mechanism: the pathology is a
+CLR-corrupted knowledge/naming subspace, not steerable acceptance dynamics --
+a linear nudge moves which wrong name is emitted but cannot rebuild the correct
+one. Next rung recommended: targeted-CLR (knowledge-protective mask), not
+mixed-precision (quant already exonerated).
+
+Docs: docs/analysis/VETO_ATTRIBUTION_FINAL_2026-07-18.md,
+docs/analysis/ACCEPT_CVECTOR_2026-07-18.md.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

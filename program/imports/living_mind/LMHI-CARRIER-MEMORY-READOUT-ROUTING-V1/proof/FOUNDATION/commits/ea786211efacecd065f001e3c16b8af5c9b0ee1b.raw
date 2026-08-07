@@ -1,0 +1,36 @@
+tree 75e1c60f0d29b8047df4476120ea323d88a353a7
+parent 12e8fb5c158ae433b2a86eb5459bc17cc6fb6dbb
+author Michael <m.sharpe@project89.org> 1783354216 -0700
+committer Michael <m.sharpe@project89.org> 1783354216 -0700
+
+foundation: 2/π DECOMPOSED — the last import's coefficients DERIVED (92→95 nodes): π = the angular integral (lattice-INDEPENDENT, measured), 2 = codim-2 of the U(1) winding (KERNEL); the two remaining imports reduce to ONE geometric fact (d=3)
+
+Referee reproduced numerics BIT-EXACT and gated the Lean; canon status of 2/π deliberately
+UNCHANGED (IMPORTED) pending L1 + the keystone — the honest tier.
+
+THE π (derived-and-quantified): the discrete-vortex reduced log-slope → π, LATTICE-INDEPENDENT
+across square (diamond[001], z=4) / honeycomb (diamond[111], z=3) / triangular (z=6): reduced
+coefficients 3.16023/3.15940/3.16200 (0.08% spread) while RAW slopes span 1.82–5.47 — the
+signature of a continuum angular integral, not a lattice number. The lattice→continuum carry
+K_cont = K·z·a²/(4·A_cell) derived from the nn second-moment (= Thm-greens machinery; Ĝ_diff →
+1/z verified by direct Laplacian inversion). Far-field octave: 3.1437 (0.07% from π). The 2π is
+tied to the in-tree primitive ∮∇θ = 2π (π₁(S¹) = ℤ); referee's honest tier: RE-IMPORTED-then-
+QUANTIFIED (the 1/r profile + area measure are carried inputs; the lattice-independence is the
+genuine upgrade).
+
+THE 2 (kernel-grounded): site-count exponent → 2.00 on all three cross-sections; the deeper
+grounding = CODIM-2 OF THE U(1) WINDING (CodimTwo.lean, finrank ℝ ℂ = 2) — dimension-INDEPENDENT;
+in d=3 it coincides with d−1 (the vortex-line cross-section, paper.tex:751).
+
+NEW KERNEL (VortexMarginality.lean extended, 95 nodes, blessed three ×7 verified):
+vortex_energy_coefficient — (K/2)·2π·∫_a^R r⁻¹ = πK·log(R/a) (the F-form's π now DERIVED in-kernel
+from the profile integral) · two_over_pi_balance — F = (πK−2)log(R/a), zero ∀R iff K = 2/π, the
+COEFFICIENTS now supplied (upgrading the F-form from assumed-shape to derived-shape). (D2 agent
+schema-choked; nodes recovered live from the tree — the standing pattern.)
+
+THE PUNCHLINE: 2/π = (codim-2)/(angular integral). Both coefficients dressing-INVARIANT (the
+condition lives on the renormalized K_R, matching the role-audit). What remains open is NOT the
+number: link L1 (bare↔dressed, HYPOTHESIS) and the SUBSTRATE realizing d=3 (the z=4 keystone).
+**The program's two remaining imports are now ONE geometric fact: d = 3.**
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,14 @@
+tree a2f623c7d8a15ac3fa3a1fb2567efb4124c45349
+parent 053424465bcf69149efaf326ea698eda7f04d0a6
+author Michael <m.sharpe@project89.org> 1784740039 -0700
+committer Michael <m.sharpe@project89.org> 1784740039 -0700
+
+epiplexity-criticality: S^φ has interior peak (P1✓) but NOT at BKT R0 (P2✗); estimator validated by controls (EXP-LT-217)
+
+P1 CONFIRMED 5/5: S^φ(G) non-monotone, interior peak at G≈0.41 (R_drv≈0.375).
+P2 REFUTED: peak R excludes R0=0.3032; R0 crossing (G≈5.8) sits at the S^φ trough.
+Intrinsic R_free flat ≈0.19 — frustrated substrate has no clean BKT sync transition.
+Controls all pass: structured 22.1 >> shuffle 10.9 > noise 2.4 ≈ collapse 2.4.
+Three-way convergence NOT confirmed on this substrate. Negative preserved.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

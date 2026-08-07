@@ -1,0 +1,14 @@
+tree 940b5c618c5fd31ba3fed30031a294dbbdbe865b
+parent 8fead7f0ab1a9170225e3b14f7ad38b9bba31f72
+author Michael <m.sharpe@project89.org> 1784358830 -0700
+committer Michael <m.sharpe@project89.org> 1784358830 -0700
+
+kd-vs-geometry v2: PREREG + script (working-regime gate + metric-transfer arm)
+
+Pre-registration written & committed BEFORE any race statistics. v2 fixes v1's
+INCONCLUSIVE power gate (KD never beat baseline in the OOD/LoRA floor regime) by
+moving to in-distribution eval, and adds the under-tested METRIC-TRANSFER arm:
+distill the teacher's Q/K bilinear form's ACTION (pre-softmax score margins),
+which under shared vocab is true metric transport with M=identity.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

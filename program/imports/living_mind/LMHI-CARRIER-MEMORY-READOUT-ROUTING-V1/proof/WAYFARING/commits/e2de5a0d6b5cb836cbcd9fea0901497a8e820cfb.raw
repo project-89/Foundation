@@ -1,0 +1,20 @@
+tree c8ff8727cf306803a590f1ed70d1ed8b87a46c1e
+parent f2feae7e7347658b292033dba37da8bc36edcdf8
+author Michael <m.sharpe@project89.org> 1784605013 -0700
+committer Michael <m.sharpe@project89.org> 1784605013 -0700
+
+learning-law Lean intake: null-broadcast + GDU precondition AUTHORED (compiled, zero-sorry)
+
+Extends LMH_LEAN_INTAKE_SPEC to the trace-law/FHEP tier. Two nodes authored in the
+out-of-repo lean-staging project (lake build: 8505 jobs green, all axioms = the blessed
+three): (A) NULL-BROADCAST — antisymmetric eligibility + bond-symmetric (global scalar)
+signal => identically zero symmetric update, with the antisymmetry DERIVED from the XY
+torque and a non-vacuity witness for the differenced channel; (C) GDU PRECONDITION —
+transition form I-etaH symmetric via Mathlib second_derivative_symmetric (Clairaut on the
+energy), with the matrix-level triviality trap labelled in-file.
+
+(B) equality-of-factorizations specced (week/project, honest scope named); H-STRUCT
+REJECTED as a theorem (empirical); truncation bound deferred.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

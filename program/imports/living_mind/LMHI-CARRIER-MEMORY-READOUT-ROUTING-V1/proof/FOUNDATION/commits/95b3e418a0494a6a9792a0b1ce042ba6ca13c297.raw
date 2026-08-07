@@ -1,0 +1,24 @@
+tree 931c0c078f1ee67dd8077e9a89ff236e64ff4f84
+parent 59c8a7817e1475b252258df968e975dec0ac90fc
+author Michael <m.sharpe@project89.org> 1785792625 -0700
+committer Michael <m.sharpe@project89.org> 1785792625 -0700
+
+receipts: register the v1.1 design cohort as one present freeze-candidate set
+
+Five artifacts, one causally coherent transaction, all receipted at commit
+59c8a7817e1475b252258df968e975dec0ac90fc:
+
+  preregistration         docs/ROOTS_REPORT_CONFORMANCE_PREREG_V1_1.md
+  roots-registry          program/repositories.json
+  roots-registry-schema   program/schema/repositories.schema.json
+  search-receipt-schema   program/schema/search_receipt.schema.json
+  report-binding-schema   program/schema/report_binding.schema.json
+
+Closes referee finding F4: v1.0's design artifacts were called frozen in prose
+while sitting at status=expected with no SHA-256, byte count, commit or receipt.
+Each entry now carries its receipt_event_id, digest, byte count and commit, so a
+later edit breaks the replay instead of passing unnoticed.
+
+The v1.0 preregistration entry and its receipt are deliberately untouched.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

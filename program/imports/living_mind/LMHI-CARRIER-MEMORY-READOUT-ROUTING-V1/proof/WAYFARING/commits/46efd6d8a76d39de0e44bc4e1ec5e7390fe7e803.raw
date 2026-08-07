@@ -1,0 +1,49 @@
+tree 38f3ed94875a9314f397ba9d52a05b4e8ca8d08a
+parent 5e582f77423ecfaa2ce20ee9b21365870e81a4e7
+author Michael <m.sharpe@project89.org> 1785191504 -0700
+committer Michael <m.sharpe@project89.org> 1785191504 -0700
+
+ASCENT-v1: honest reader scout under a HARD eval cap -- VERDICT FALSE (controls + severance)
+
+CAPPED_NONENUMERATIVE_SEQUENCE_READOUT = False. Blocked by CONTROLS_CLEAN and
+SEVERANCE -- not by the reader. All 12 gates pass; 1,296,000 capped reads with ZERO
+cap violations.
+
+THE HEADLINE REFRAME (pre-stated in the prereg, now measured): the scout's celebrated
+L=3/T=400 = 0.697 cell was a NEAR-EXHAUSTIVE SEARCH. On fresh seeds/geometries the
+capped reader spends 4.29 of L!=6 candidates -- 71.5% of the whole hypothesis space --
+to reach 0.6208. No cap at L=3 can distinguish non-enumerative from enumerative; the
+top conjunction excludes L<=3 by construction (L3-CANNOT-DISCRIMINATE). At L=2 the cap
+is 1 eval and the reader is EXACTLY at chance, as preregistered.
+
+THE PURCHASE CURVE (sec 3.1) -- accuracy/oracle tracks evals/L! at every L:
+  L=6/T=400: 2.2% of L! -> 16% of oracle; 4.2% -> 28%; 59.6% -> 91%
+  L=5/T=400: 9.2% -> 25%;  17.1% -> 46%;  98.4% -> 99%
+So the scout's performance WAS bought with evaluations, and it was never priced.
+
+BUT the pre-written expected negative did NOT occur: accuracy does not fall to chance.
+At L=6 with 4.2% of the space the reader reads 17x chance (0.0236 vs 0.00139) and that
+survives a pairing-destroying null by [+0.018,+0.026]. Also: 2L^3 is NOT sub-enumerative
+anywhere in the grid (2L^3 < L! first holds at L=7) -- a polynomial formula is not a
+non-enumerative budget at small L.
+
+WHY THE VERDICT IS FALSE, adjudicated post-hoc and not explained away:
+ - NOWRITE control above chance in 17/240 cell-tests. Multiplicity accounting: the clause
+   was a conjunction over 240 UNCORRECTED tests, P(holds | perfectly clean) <= 4.6e-2 --
+   MY prereg defect, owned. But the excess SURVIVES the pairing null at 15/16 cells, so
+   it is a real bounded residue (+0.014 at L=4, +0.001 at L=6), unexplained. MAIN clears
+   the leaky floor 10x, which does not rescue the verdict.
+ - SR1_JOINT fails at 2/16 read-positive cells; 1 survives the pairing null, 1 does not.
+   Same residue, same norm-matched-random-direction construction.
+
+CLEAN POSITIVES: U1 control EXACTLY at chance in all 120 tests (max deviation 0);
+G8 proves the maintenance setpoint is bit-identical within a token set, so the
+predecessor's E = 0.02*||a_0|| leak is provably ABSENT; and the three negative controls
+this rig introduces -- reader START POINT, RESTART RNG, SETPOINT -- all fail to collapse
+exactly as preregistered, i.e. the reader's own state smuggles no order. SR1_NORM never
+collapses (0/16): the axis is the channel, the norm is not -- replicated on fresh geometry.
+
+Scope label verbatim: EXTERNAL EXACT-MODEL READER; nothing bears on endogenous readout.
+No lower bound, no complexity claim, no Living-Mind rung. Aborted first-run log preserved.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

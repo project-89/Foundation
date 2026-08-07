@@ -1,0 +1,78 @@
+tree e07c399994b8b49d7bcb8e59fdf097541fc267d7
+parent dc1b3c42e2a35150c4d37c7631ca95741cddfea8
+author Michael <m.sharpe@project89.org> 1777179057 -0700
+committer Michael <m.sharpe@project89.org> 1777179057 -0700
+
+Physics audit: fix 4 HIGH-severity bugs (A9' override, d_int compounding, traj omega-zero, restore OOB)
+
+Comprehensive physics-validation audit (research-quality review of 18
+canonical mechanisms vs theoretical claims) identified 3 HIGH-severity
+bugs that silently corrupted L1 dynamics. Plus a 4th OOB crash bug
+surfaced by the dream-session experiment. All four fixed:
+
+═══════════════════════════════════════════════════════════
+Bug 1 — A9' inline ignores noise_setpoint_frac + topological_noise (HIGH)
+═══════════════════════════════════════════════════════════
+- File: src/parallel.rs a9_step_inline()
+- Issue: NOISE-phase setpoint hardcoded to 0.3 (lines 2765, 2773);
+  topological_noise_enabled never checked.
+- Effect: --noise-setpoint-frac and --topological-noise CLI flags
+  silently dropped on the L1 hot path (the only A9' executor for L1).
+  Every apr-series run since these flags were added has been running
+  with NOISE setpoint = 0.3 instead of operator-configured value
+  (apr44/apr45 specified 0.2). LT-A9'' BKT vortex nucleation never fired.
+- Fix: replace hardcoded 0.3 with cfg.noise_setpoint_frac in NOISE +
+  ANNEAL phases. Add LT-A9'' topological term mirroring A9Controller.
+
+═══════════════════════════════════════════════════════════
+Bug 2 — d_int compounds across L1 substeps (HIGH)
+═══════════════════════════════════════════════════════════
+- File: src/parallel.rs apply_internal_drive()
+- Issue: omega *= alpha_l mutates in place. With --l1-substeps-per-l0 10
+  + sleep-mode alpha_l=0.10, omega → 0.10^10 ≈ 1e-10 over 10 substeps.
+  Recreates the dream-omega bug at every L1/L0 boundary.
+- Effect: every apr44/apr45 run that reached sleep mode has been silently
+  zeroing the L0 drive over each substep window.
+- Fix: snapshot omega into omega_external on notify_external_drive_update;
+  recompute omega = alpha_l × omega_external + alpha_r × d_replay each
+  substep (idempotent). New field: omega_external buffer.
+
+═══════════════════════════════════════════════════════════
+Bug 3 — train_l1_trajectory zeros omega between settle phases (HIGH)
+═══════════════════════════════════════════════════════════
+- File: src/bin/train_metal.rs train_l1_trajectory() lines 1862, 1867
+- Issue: same omega-zero pattern as the dream bug — pure-Kuramoto-no-drive
+  on a connected graph collapses to single sync cluster within T_lock.
+- Effect: every --traj-weight > 0 run silently destroys L1 cluster
+  structure during settle phases of trajectory training.
+- Fix: don't zero omega; let prior drive remain (d_int auto-modulate
+  attenuates naturally if enabled).
+
+═══════════════════════════════════════════════════════════
+Bug 4 — restore_snapshot OOB on growable lattices past initial capacity (CRITICAL)
+═══════════════════════════════════════════════════════════
+- File: src/parallel.rs restore_snapshot()
+- Issue: replaces self.graph with loaded graph wholesale, but doesn't
+  resize coupling.k_slow/k_fast/cache buffers if loaded graph has more
+  edges than the initial allocation (ne_max). apr44 step_037000 had
+  edges=4456 vs initial ne_max=4032 → first l1.step() after resume
+  hit "index out of bounds: the len is 4032 but the index is 4032".
+- Effect: any --resume from a checkpoint past initial allocation
+  capacity panicked. Discovered while iterating on dream-session.
+- Fix: detect graph dimensions at restore and resize all per-edge
+  (k_slow, k_fast, k_succ, c_elig, cos_delta_cache, k_total_cache,
+  k_eff_cache) and per-node (theta_a, theta_b, omega, omega_external,
+  a9_phases, a9_steps, per_node_cos_sum, per_node_k_mean, cluster_id,
+  noise_scale) buffers to the loaded dimensions.
+
+═══════════════════════════════════════════════════════════
+Validation: 282/282 lib tests green. End-to-end dream session against
+apr45/step_040000 ran cleanly post-fixes — no crash, full eval/dream/eval
+protocol completed in 8s. ΔPPL ≈ 0 (+0.18%) confirms apr45's existing
+B_succ + per-head noise bridges don't transmit visible signal at
+inference; apr46 with corrected physics needed before re-testing.
+
+apr44 + apr45 data is now suspect — both ran under broken Bug 1 + Bug 2
+silently. apr46 will be the first run with fully-canonical L1 physics.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,41 @@
+tree be12d3b24dade0425483423d1a45885d4a6a92df
+parent 77bf18a566176e1d017a26d9fb1cf19b95fd0051
+author Michael <m.sharpe@project89.org> 1785440515 -0700
+committer Michael <m.sharpe@project89.org> 1785440515 -0700
+
+ASCENT-T2 CONTRACT v3: D1-D8 fixed, D9/D10 folded in, D11/D12 disclosed
+
+Supersedes ASCENT_T2_CONTRACT_V2_2026-07-30.md in full. Blocking item was
+T2_BLOCKED_CONTRACT_DEFECTS_2026-07-30.md @ f06d342d (defects D1-D12).
+
+The load-bearing changes:
+- D1: forward-value table banned by name (X4 = forward_table/ctx["cand"]) and by
+  class ("no structure whose size grows with L! may exist in the reader"),
+  enforced by a live-object gc census, not declared allocations; explicit
+  charging rule -- a lookup is charged the store's full build cost, unknown
+  build charged L!.
+- D2: N_ep (episode count) and B(L) (per-read evaluation budget) split into two
+  symbols; min(., L!-1) clamps banned; cap_cubic retired (it clamped to L!-1 at
+  L<=5); rho = B/L! <= 1/4 admissibility -> L=4 DROPPED to diagnostic-only.
+- D3: three monotone counters incremented inside the forward kernel and inside
+  the neighbour generator; derived per-read ceilings (Phi1<=L^2; Phi2,Phi3 <=
+  (2B+1)(1+C(L,2))); wall-clock guard; new FACTORIAL-TIME-EXCEEDED token.
+- D4: all three factorial harness objects (manifest generator, O(L!) oracle,
+  compat fixture) fenced in a separate process with own log/counters and
+  zero-IPC assertions.
+- D5: one chance law -- chat = realised identity-pattern frequency of the
+  sealed manifest, used everywhere; exact balance derived, not asserted.
+- D6: precedence re-derived from integrity > budget > validity > signal, total
+  over terminations, every token with an operational trigger.
+- D7: TOST equivalence, delta = 1.5 chance-multiples, CI90 stratified bootstrap
+  calibrated against a randomization null, ALL-MUST-PASS (intersection-union).
+- D8: one operational definition of reader-owned, used by every certificate and
+  every trigger.
+- D9/D10: grid in the contract (live cell L=6/T=400); G-OUT, G-LAZY, G-UNRANK,
+  G-STREAM restored and G-BITEQ restored at cohort-A scope with its
+  attainability argument and an explicit cohort-B exemption.
+
+Execution remains BLOCKED pending a fresh review of v3 by a non-author.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

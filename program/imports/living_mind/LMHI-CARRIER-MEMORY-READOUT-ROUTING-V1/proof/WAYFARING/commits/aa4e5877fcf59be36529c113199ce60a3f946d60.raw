@@ -1,0 +1,48 @@
+tree 0689b8514ff51ddb98d6cc118f153f97eb9c2ade
+parent 22111974abf5ab699db9371316393c1ce8378431
+author Michael <m.sharpe@project89.org> 1778221313 -0700
+committer Michael <m.sharpe@project89.org> 1778221313 -0700
+
+canon: cold-init canonical coevolution launcher + canonical-store diagnostics
+
+scripts/launch_canonical_coevolution_smoke.sh:
+- Cold-init launcher (no --resume) for canonical Living Mind smoke test.
+- Small model: 4L × 8H × 256d × seq=128 (~5M params, ~5-10min for 1K steps).
+- Full canonical stack: --canonical-fingerprint, --multi-horizon-writes,
+  --episodic-eta 0.01, --gap-monitor, --question-drive, --use-spectral-entropy,
+  --bsucc-accumulator, --flavor-b, --living-mind, --bridge-saliency-gate,
+  --bridge-capacity 1000000, --canonical-fp-layer 0 --canonical-fp-head 0.
+
+train_metal.rs:
+- Added per-100-step diagnostic at canonical-store site that logs
+  theta_layers / heads_at_L<layer> / head_theta.len / mean_ih / salient.
+- Surfaces the previous failure mode where (canonical_fp_layer,
+  canonical_fp_head) exceeded alive-slot count in small models.
+
+First smoke (--canonical-fp-layer 3 --canonical-fp-head 4):
+  Bridge: 0 canonical / 0 legacy / 0 total → store path silently rejected
+  (alive-slot 4 doesn't exist in layer 3 of 4-layer model with ~10 alive
+  heads). Diagnostic surfaced this immediately.
+
+Second smoke (--canonical-fp-layer 0 --canonical-fp-head 0):
+  Bridge: 20 canonical / 0 legacy / 20 total
+  Bridge qual: 0.63
+  GapMonitor: 3596 questions seeded, 35K spikes (saturated detection)
+  L1 grew 10 → 13 nodes
+  Mouth state saved (20.99 MB)
+  Flash discrimination: mean cos = 0.9435 (target < 0.85), min 0.71, max 0.997
+  Flash service retrieval: top_sim 0.9965 (3 entries returned, agg_l2 0.91)
+
+Diagnostic: discrimination still poor in small fresh model. L0 head IH
+sustained at 0.91 throughout training, gap_monitor σ_H = 0.001 — extreme
+low entropy variance at this model scale. Substrate states across stores
+are very similar; canonical fingerprints accordingly cluster.
+
+Mechanism is firing correctly; the substrate-variance ceiling at this
+scale is the limiting factor. Recommend either (a) larger model
+(6L × 16H × 256d like apr-q1 v3) for more substrate capacity, (b) longer
+training for more substrate evolution, or (c) controlled-input probing
+(LM-05's 20-SQuAD-questions methodology) to validate discrimination
+on genuinely diverse inputs rather than in-training continuous capture.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

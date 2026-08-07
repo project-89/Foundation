@@ -1,0 +1,45 @@
+tree 4e70e5f0208dd15afb15ce80e9d73a83e561e981
+parent f8b3932d806ddfd06d8192bcd1c39db9d46c31ba
+author Michael <m.sharpe@project89.org> 1785530227 -0700
+committer Michael <m.sharpe@project89.org> 1785530227 -0700
+
+WRITE-GATE-2 SCOUT: the bar is above the FAMILY ceiling, not above S_A's luck; viability is a TARGET property
+
+EXPLORATORY, NON-VERDICT, no prereg, no token, no cell emptied.
+
+1. No construction-time predictor separates viable cells at n=9: 5 of 23 non-degenerate
+   candidates put S_A at an extreme; chance expectation is 5.11. Every permutation p >= 0.09.
+2. The same quantities DO predict which TARGET persists (n=72, within-cell permutation):
+   gradient at theta* RMS p=0.0002, target->nearest-basin distance p=0.0012, post-carve
+   residual p=0.0022. All four survive Bonferroni. The mechanism is target-level.
+3. S_A's 0.750 is half substrate, half enumeration luck. Measured here for the first time:
+   S_A on its HELD-OUT part-swaps (targets 9-16) scores 2/8 = 0.250, the family mean.
+   Pooled over 16 targets S_A is 8/16 = 0.500 -- and U2 ties it exactly. Between-cell
+   heterogeneity is real (p = 0.0030 on 140 targets) but spans 0.000-0.500, not 0.750.
+4. persist_lb >= 0.50 is UNREACHABLE at every block count for the best cell in the family:
+   family pooled 35/140 = 0.250, best true rate 0.500, and a CI90 lower bound on 0.500 is
+   0.273 at 8 blocks and still 0.443 at 128.
+5. A held-out screen ranks (Spearman 0.677, p=0.055) but does not select: at 8 held-out
+   targets its reliability is 0.527, so any threshold that selects REJECTS S_A. ~32
+   held-out targets needed for reliability 0.8.
+
+Mechanism: the binding constraint is certification of the RELEASED state, not distance
+(S_A certifies 6/8 and all 6 persist; others certify 3/8). Certifying AT theta* is neither
+necessary nor sufficient -- U1 certifies 6/8 at theta* and persists 0; S_D/U2 persist 3 each
+without theta* certifying. The object that persists is a nearby carve-created minimum.
+
+Recommends (c) BOTH: Tier-A construction screen + per-cell three-legged GATE-0 whose leg 2
+is a RESOLUTION floor (oracle >= 3/B) not a performance number, leg 3 the stratified null;
+primary bar substrate-relative and paired within cell on the joint statistic; B >= 16 blocks;
+seeds reported but never the CI unit. Notes that legs 2 and 3 are coupled (the stratified
+null only has teeth where the oracle learns) and names it as a structural obstruction.
+
+Calibration protocol: tau_i as fenced literals under byte-identity abort, fitted on cells
+disjoint from the scoring set, a pre-registered vacuity check that would have caught W3
+before the run, and a no-retuning clause that voids scored cells on any tau change.
+
+BURN DISCLOSED: measuring the held-out ceilings burns these 9 cells as SCORING cells for any
+successor whose screen is informed by this document. They become calibration cells.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

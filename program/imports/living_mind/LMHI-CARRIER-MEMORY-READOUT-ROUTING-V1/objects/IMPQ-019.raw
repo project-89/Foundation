@@ -1,0 +1,299 @@
+# BCH, RE-TESTED CORRECTLY — the falsification was buggy; the verdict survives for a different reason
+
+**2026-07-27 · DEVELOPMENT TIER · diagnostic + toolkit verification, no capability claim, no canon claim**
+
+Artifacts (all in this commit):
+- `scripts/analysis/bch_toolkit.py` — verified su(2)/BCH toolkit
+- `scripts/analysis/bch_toolkit_tests.py` + `bch_toolkit_tests.log` — the verification suite, ALL PASS
+- `scripts/analysis/bch_carrier_diagnostics.py` + `.log` + `.json` — the corrected carrier numbers
+
+**No prereg accompanies this document, and that is deliberate.** Steps 1–2 of the assignment (build a
+verified toolkit; recompute diagnostics on existing committed carrier data) are *measurement of an
+algebra*, not an experiment: nothing is fitted, no held-out label supports any predictive claim, no
+reader is scored, and the outcome cannot be dressed as a capability. A prereg
+(`BCH_RETEST_PREREG_2026-07-27.md`) was required only on fork (b) — implementing and scoring the
+BCH-residual reader. **The fork resolved to (a), so that prereg was never written and no reader was run.**
+
+---
+
+## 0. What was untrusted, and why
+
+`RECURSION_AND_UNIFICATION_2026-07-27.md:344-369` declared the BCH-residual reader dead, marked
+**★VERIFIED**, on the strength of three numbers produced by two scratch scripts (`algebra_verify.py`,
+`bch3.py`). Those scripts **were never committed** (`git log --all -- '*algebra_verify*' '*bch3*'` is
+empty), so the claim was unauditable. The scratch was subsequently found to use the wrong su(2) bracket
+factor and an unchecked ordering-sign convention. The same document records, at lines 360-364, that a
+second "theory lens" reached materially different intermediate numbers (second/first 0.852 vs 0.430;
+third/second 0.764 vs 0.435) and that **"the disagreement is recorded, not resolved."**
+
+That disagreement is now resolved. It is resolved *against* the scratch.
+
+---
+
+## 1. The toolkit, and the conventions it had to discover rather than assume
+
+Conventions were **read out of the rig**, not assumed:
+
+- `full_physics_loop._su2(v) = cos(n) I − i sin(n) (v̂·σ)`, `n = |v|` (`full_physics_loop.py:211-219`)
+  ⟹ the generator is **`X = −i (v·σ)`, with NO factor of ½.** The half-angle convention named in the
+  assignment (`X = −i θ (n̂·σ)/2`) is *not* this program's convention; test T1 rejects it explicitly
+  (it misses `_su2` by 1.911 in absolute terms).
+- `combined_repair.su2_U(seq, emb)` left-multiplies (`combined_repair.py:145-150`) ⟹ **the leftmost
+  matrix is the LAST token in time**, so BCH's first argument is the last token. Reading this backwards
+  flips the sign of every antisymmetric term.
+
+Two consequences a buggy implementation gets wrong, both unit-tested:
+
+| trap | correct | naive |
+|---|---|---|
+| bracket factor | `[X_of(a), X_of(b)] = X_of(2 a×b)` | `a×b` — **exactly 2× too small, per bracket depth** |
+| ordering sign | first BCH argument = last token | swapped — order-2 model then fails at O(ε²) not O(ε³) |
+
+The exact answer is always available (SU(2) ≅ unit quaternions, closed-form Rodrigues), so **every**
+truncation is checked against it. High-order BCH coefficients are obtained with no hand-copied constants
+at all: `M(t) = Π exp(t X_i)` is entire with `M(0)=I`, so `Z(t) = M(t) − I` has no constant term and
+`log M(t) = Σ_k (−1)^{k+1} Z(t)^k / k` is exact order-by-order in `t` — the BCH series *by definition*,
+computed by truncated-power-series matrix arithmetic. Its orders 1–4 are then checked against the
+hand-coded closed forms (T6) and its high orders against the exact log at small `t` (T7).
+
+### Test outputs (verbatim, `bch_toolkit_tests.log`, exit 0)
+
+```
+====================================================================================================
+T1  X_of / vec_of / exp  vs the RIG's _su2
+  [PASS] vec_of(X_of(a)) == a: max abs err 0.000e+00
+  [PASS] exp(X_of(a)) == FL._su2(a) up to the rig's own 1e-12 axis regularizer: max abs err 1.246e-12   (=> the rig's generator is X = -i (a.sigma), NO 1/2)
+  [PASS] ...and the residual is EXACTLY the predicted sin(|a|)*1e-12/|a| regularizer artefact: max ratio observed/predicted over 500 draws = 1.3872 (bound sqrt(2)=1.4142: one matrix entry mixes the scalar and vector parts) (_su2 is non-unitary at 1e-12; irrelevant at the 1e-1 scales below, recorded for completeness)
+  [PASS] the /2 convention does NOT reproduce the rig: max abs err of exp(-i(a.sigma)/2) vs _su2 = 1.911  (rejected)
+====================================================================================================
+T2  BRACKET FACTOR  (the first half of the prior bug)
+  [PASS] [X_of(a),X_of(b)] == X_of(2 a x b): max abs err 3.553e-15
+  [PASS] the naive 'a x b' bracket is exactly 2x too small: rel err of naive form = 0.500000000000 (== 1/2 exactly)
+====================================================================================================
+T3  quaternion homomorphism + agreement with the rig's logmap_of
+  [PASS] quat_of(Ua@Ub) == qmul(quat Ua, quat Ub): max abs err 2.220e-16
+  [PASS] exact_log_product == combined_repair.logmap_of(su2 product): max abs err 9.300e-12 at q0=-0.912316, |q_v|=4.09e-01 -- the principal log is ILL-CONDITIONED near q0 = -1 (the log branch point, composed angle -> pi). Amplification of a 1e-16 quaternion perturbation by pi/|q_v| is a PROPERTY OF THE MAP, not a toolkit defect; the two routes agree to 1e-16 in the quaternion itself (previous check).
+====================================================================================================
+T4  BCH TRUNCATION-ERROR SCALING vs the EXACT log  (small-angle, the only regime where it is legal)
+    ||exact - partial_sum(order k)|| must be O(eps^(k+1)); measured log-log slope in the last column
+      eps        err(order 1)  err(order 2)  err(order 3)
+      0.20000    1.860003e-02   6.316952e-04   2.209505e-04
+      0.10000    4.606732e-03   7.402545e-05   1.365069e-05
+      0.05000    1.149015e-03   9.096591e-06   8.507209e-07
+      0.02500    2.870874e-04   1.132160e-06   5.313194e-08
+      0.01250    7.176147e-05   1.413663e-07   3.320152e-09
+  [PASS] order-1 truncation error scales as eps^2: measured slope 2.0040 (expected 2)
+  [PASS] order-2 truncation error scales as eps^3: measured slope 3.0282 (expected 3)
+  [PASS] order-3 truncation error scales as eps^4: measured slope 4.0049 (expected 4)
+====================================================================================================
+T5  ORDERING-SIGN TEST  (the second half of the prior bug)
+  [PASS] order-1 term is symmetric under X<->Y: ||t1(a,b)+t1(b,a)-2(a+b)|| = 0.000e+00
+  [PASS] order-2 term FLIPS SIGN under X<->Y: ||t2(a,b)+t2(b,a)|| = 0.000e+00 with ||t2|| = 1.487e-02
+  [PASS] order-3 term is SYMMETRIC under X<->Y: ||t3(a,b)-t3(b,a)|| = 0.000e+00 with ||t3|| = 5.306e-04
+  [PASS] order-4 term FLIPS SIGN under X<->Y: ||t4(a,b)+t4(b,a)|| = 7.576e-21 with ||t4|| = 1.281e-04
+  [PASS] wrong ordering convention fails at O(eps^2), right one at O(eps^3): err(correct order) = 5.542e-04  vs  err(swapped order) = 2.988e-02  (ratio 53.9x)
+====================================================================================================
+T6  TPS SERIES vs hand-coded closed-form BCH terms (mutual verification, order 1..4)
+  [PASS] TPS c_1 == closed-form order-1 term: max abs err 0.000e+00
+  [PASS] TPS c_2 == closed-form order-2 term: max abs err 1.776e-15
+  [PASS] TPS c_3 == closed-form order-3 term: max abs err 1.421e-14
+  [PASS] TPS c_4 == closed-form order-4 term: max abs err 5.507e-14
+====================================================================================================
+T7  TPS PARTIAL SUMS converge to the EXACT log at small t (checks the HIGH-order coefficients)
+       t      ||exact||    err(N=2)     err(N=4)     err(N=8)     err(N=16)    err(N=20)
+      0.050     0.06621   9.4253e-05   6.9431e-09   9.2062e-15   9.1073e-18   9.1073e-18
+      0.100     0.13232   7.5435e-04   2.2757e-07   4.7141e-12   1.3986e-17   1.3986e-17
+      0.200     0.26383   6.0450e-03   7.9383e-06   2.4209e-09   7.4593e-17   3.8790e-17
+      0.300     0.39368   2.0457e-02   6.7852e-05   9.3526e-08   4.3462e-14   1.1233e-16
+  [PASS] partial sums converge to the exact log for t <= 0.3: see table above
+====================================================================================================
+T8  MULTI-GENERATOR (L=3): order-2 formula == TPS c1 + c2, and the product == the rig's su2_U
+  [PASS] matrix order convention: su2_U(time order) == prod over REVERSED order: max abs err 2.289e-16
+  [PASS] bch2_multi == TPS c1 + c2 for L=3: max abs err 2.220e-16
+====================================================================================================
+TOOLKIT VERIFICATION: ALL PASS
+```
+
+Two incidental findings, recorded because they are true and were not previously written down:
+
+1. **`_su2` is not exactly an exponential.** It divides by `n = |a| + 1e-12`
+   (`full_physics_loop.py:214-215`), so its "axis" has norm `1 − 1e-12/|a|` and the matrix is
+   non-unitary at the 1e-12 level. The deviation from `exp(X_of(a))` is exactly the predicted
+   `1e-12·max(|sin|a||, |cos|a| − sin|a|/|a||)`. Harmless at the 1e-1 scales that matter here.
+2. **The principal log is genuinely ill-conditioned near the branch point** (`q₀ → −1`, composed angle
+   → π): a 1e-16 quaternion perturbation is amplified by `π/|q_v|`. This is a property of the carrier's
+   own representation, not of any implementation. It matters below (§3): the carrier's norm is *hard
+   capped at π*.
+
+---
+
+## 2. The three quantities, recomputed — bug artefact or not
+
+Carrier source is the committed rig itself, read-only: `sequence_reader.build_contexts`,
+`build_manifest` (hash `bff963eaf76ab0db`), `write_a0`, and the erosion loop copied verbatim from
+`sequence_reader.run()` lines 528-529 / 593-597. HELD-OUT family, 6 seeds, L=3, **n = 720 episodes**
+(the prior scratch reported n=2016 on an unstated draw; I state mine).
+
+| quantity | prior scratch | **CORRECTED** | verdict on the prior number |
+|---|---|---|---|
+| `‖X_i‖` (HELD pool, n=48) | 1.584 / 0.393 / 3.109 | **1.5842 / 0.3927 / 3.1089** | **CORRECT** — bracket-independent |
+| `‖X‖+‖Y‖` real pairs (n=168) vs `ln2 = 0.6931` | 3.168 = 4.6× outside | **3.1684 = 4.57× outside; 0.0% of pairs inside** | **CORRECT** — a sum of norms, no bracket enters |
+| `‖2nd term‖` | 0.968 | **1.9360** | **BUG ARTEFACT — exactly 2×** |
+| `‖3rd term‖` | 0.421 | **1.6824** | **BUG ARTEFACT — exactly 4×** (0.4206 = 1.6824/4) |
+| 2nd/1st | 0.430 | **0.8530** | bug artefact; the **theory lens's 0.852 was right** |
+| 3rd/2nd | 0.435 | **0.7515** | bug artefact; the lens's 0.764 was close |
+| `‖a − z₂‖` at L=3, true order given | 3.660 = 2.30×‖a‖ | **4.3406 = 2.73×‖a‖** | prior **understated** the failure |
+| residual `‖a − ΣX‖` | 3.092 | **3.0471** | **CORRECT** — first order only, no bracket |
+| truncation error ÷ residual | 1.18 | **1.425** | prior **understated** the failure |
+
+**The diagnosis is exact, not approximate.** Applying `[a,b] := a×b` instead of `2 a×b` shrinks a
+depth-`k` bracket term by `2^(k−1)`. Dividing the corrected second term by 2 gives **0.9680** — the
+scratch's 0.968. Dividing the corrected third term by 4 gives **0.4206** — the scratch's 0.421. The
+prior scratch's two "term magnitude" numbers are reproduced to four digits by the naive-bracket
+hypothesis. That is the bug, identified positively rather than by elimination.
+
+So: **the Dynkin-radius number was right, the term-ratio numbers were wrong by factors of 2 and 4, and
+the truncation-error numbers were wrong in the direction that flattered the series.** The corrected
+picture is worse than the one that was reported.
+
+Erosion is irrelevant to all of this — the numbers at T=0 and T=400 are the same to three digits
+(`‖a − z₂‖` 4.3411 → 4.3793), and the jitter-free clean algebra matches the jittered write to four
+digits. **This is a property of the algebra at this generator scale, not of the storage medium.**
+
+---
+
+## 3. The question the prior scratch never asked, and it is the decisive one
+
+`ln 2` is Dynkin's **sufficient** condition. Being 4.57× outside it proves nothing whatsoever about
+whether the series converges: su(2)'s actual convergence domain is larger than the Dynkin ball. The
+prior verdict rested on a guarantee that had simply lapsed, plus two ratios that were wrong.
+
+So compute the series itself. Taylor coefficients `c_n` of `log(Π exp(t X_i))` to order 20, on 180 real
+held-out L=3 episodes; the BCH sum is the value at `t = 1`:
+
+```
+      N :           1          2          3          4          6          8         12         16         20
+   mean ||a_exact - S_N||: 2.981e+00  4.279e+00  4.319e+00  4.511e+00  9.201e+00  2.194e+01  2.326e+02  2.792e+03  4.083e+04
+    root test |c_n|^(-1/n) at n=20 (radius of convergence in t; the sum needs t=1):
+        mean 0.9951, median 0.9278, fraction > 1: 0.417
+    SETTLED at N=20     (||a-S_20|| < 0.10||a||): 0.300 of episodes; median rel err 3.780e+00
+    BEST over ALL N<=20 (min_N        < 0.10||a||): 0.311 of episodes; median rel err 0.968
+    episodes where the BEST truncation of ANY order beats the trivial estimator S=0: 0.500
+```
+
+Read that last line twice. **On half the held-out episodes, no truncation of the BCH series at any order
+up to 20 is a better estimate of the carrier than saying "the carrier is zero."** The median best-case
+relative error over all orders is 0.968. The series' estimated radius of convergence in `t` has median
+0.928 — the carrier sits at `t = 1`, *outside it*, for the majority of episodes. Partial sums do not
+merely converge slowly; they blow up by four orders of magnitude by N=20.
+
+Related and independent: the composed carrier norm is **hard capped at π** by the principal log
+(measured mean 1.5888, max 3.0082, and 51.4% of episodes exceed π/2). The BCH sum, when it converges at
+all, converges to *some* logarithm; only when its norm is below π is that the principal one the rig
+actually stores. The write is not a perturbation of anything.
+
+**Where would a perturbative reader be legitimate?** Rescaling every generator by `s`:
+
+| s | ‖a(s)‖ | ‖a−z₂‖/‖a‖ | ‖a−z₂‖/‖a−z₁‖ |
+|---|---|---|---|
+| 1.0000 | 1.5816 | 3.1255 | 1.4058 |
+| 0.5000 | 1.2418 | 0.5193 | 0.6975 |
+| 0.2500 | 0.6739 | 0.1084 | 0.3457 |
+| 0.1250 | 0.3420 | 0.0251 | 0.1698 |
+| 0.0625 | 0.1716 | 0.0062 | 0.0862 |
+
+The order-2 model reaches 10% accuracy at `s ≈ 0.25`. **This program's generators are ~4× too large for
+second-order BCH to mean anything** — a concrete, checkable constant, which is the kind of statement the
+prior verdict should have made and did not.
+
+### The charitable subset
+
+Could a reader survive on the well-behaved episodes? No — and the reason is structural, not statistical.
+**The BCH-residual reader is an order-2 object by construction**: only at second order is the term
+*linear* in the order's sign pattern, which is what makes "subtract the order-free part, least-squares on
+the commutator basis" a reader at all. Asymptotic convergence at order 12 cannot rescue an order-2
+projection. Measured:
+
+| subset | n | ‖a‖ | ‖a−z₂‖ | between-order separation | SNR = sep/err |
+|---|---|---|---|---|---|
+| series **converges** by N=20 | 54 | 1.5575 | 1.3513 (0.87×‖a‖) | 0.8228 | **0.609** |
+| series **diverges** | 126 | 1.5920 | 5.5338 (3.48×‖a‖) | 2.4956 | **0.451** |
+
+On both halves the order-2 truncation error exceeds the distance between the competing orders' own
+predictions. The signal a reader must discriminate is smaller than the error of the model it would use
+to discriminate it.
+
+---
+
+## 4. VERDICT — fork (a): BCH is STILL not viable, now for a sound reason
+
+> **The BCH-residual reader is not viable at this program's generator scale. The prior verdict stands;
+> the prior *reasoning* does not, and the prior constants were wrong by factors of 2 and 4 in the
+> direction that understated the problem.**
+>
+> The sound reason is not "outside the Dynkin ball" (true but vacuous — that bound is only sufficient).
+> It is: **at `t = 1` the BCH series for the actual carriers is outside its own radius of convergence for
+> the majority of held-out episodes (median radius 0.928), and on 50% of them no truncation at any order
+> ≤ 20 beats the trivial estimator `S = 0`. At the order where the reader would actually operate —
+> second — the truncation error is 4.34 (2.73× the carrier norm, 1.43× the residual it is meant to
+> explain, and 2.2× the separation between the competing orders' predictions). Generators would have to
+> be ~4× smaller for second-order BCH to reach 10% accuracy.**
+
+Corrected constants, for the record:
+`‖X_i‖ = 1.5842` · `‖X‖+‖Y‖ = 3.1684` (`4.57 × ln2`, 0% of pairs inside) · `‖1st‖ = 2.2508` ·
+`‖2nd‖ = 1.9360` · `‖3rd‖ = 1.6824` · `2nd/1st = 0.8530` · `3rd/2nd = 0.7515` ·
+`‖a‖ = 1.5888` · `‖a − ΣX‖ = 3.0471` · `‖a − z₂‖ = 4.3406` · `‖a − z₃‖ = 4.4799` ·
+`err₂/residual = 1.425` · perturbative onset `s ≈ 0.25`.
+
+**No reader was implemented and none was run.** Fork (b) was not entered; `BCH_RETEST_PREREG_2026-07-27.md`
+does not exist and should not be created for this line of work.
+
+---
+
+## 5. Item 4 — does the rank argument survive?
+
+> *"the 2nd-order channel is 3 observations vs C(L,2) unknowns (square at L=3)"*
+
+**It survives, unchanged, and it is bracket-independent.** It is pure dimension counting: `dim su(2) = 3`,
+so the carrier is three numbers; the second-order channel carries `C(L,2)` pair coefficients. No
+normalisation constant can alter that. Measured:
+
+| L | unknowns `C(L,2)` | vs 3 observations | order→z₂ map injective | min between-order separation | SNR vs the 4.3406 truncation error |
+|---|---|---|---|---|---|
+| 3 | 3 | **square** | 100% | 1.9701 | 0.454 |
+| 4 | 6 | under-determined | 100% | 0.8517 | 0.196 |
+| 5 | 10 | under-determined | 100% | 0.3800 | 0.088 |
+| 6 | 15 | under-determined | 100% | 0.1617 | 0.037 |
+
+Three refinements the original argument did not have, all of which strengthen it:
+
+1. **"Square" is not "solvable in practice."** The commutator basis `{X_i × X_j}` at L=3 has median
+   condition number 7.36, 90th percentile 37.88, and a measured maximum of **876**. A square system at
+   condition 876 is not a channel; it is a lottery.
+2. **Injectivity was never the binding constraint.** The exact order→second-order-term map is injective
+   in 100% of sampled token sets at *every* L tested, including L=6 where 720 orders map into 3
+   dimensions. Information-theoretic injectivity is cheap; the orders' images are simply crowded
+   together. The binding constraint is the **separation-to-error ratio**, which is below 1 at every L
+   and falls off roughly as `1/L²`.
+3. **The argument was aimed at a series that does not converge anyway.** The prior report offered it as
+   an elegant reason a low-order reader must fail; that reason is correct but subordinate. Even a
+   *perfectly conditioned, exactly determined* second-order channel would be useless here, because the
+   quantity it solves for is contaminated by a truncation error 2.2× larger than the thing being
+   measured. The rank argument dies at L≥4 for its own reason; at L=3 it does not die, and the reader
+   dies there anyway.
+
+---
+
+## 6. Scope — what is NOT claimed
+
+- Not claimed: that no reader can read this carrier. `ASCENT` reads L=3 T=400 held-out at 0.697 vs
+  chance 0.1667 (`RECURSION_AND_UNIFICATION_2026-07-27.md:391`, cited as recorded there, not re-run); that
+  result is untouched by anything above, and its own status as a scout — not proven polynomial — is
+  unchanged by this document.
+- Not claimed: that BCH is useless in this program generally. Everything here is scoped to **this
+  generator scale** (`‖X_i‖ ≈ 1.58`). At `s ≲ 0.25` the second-order model is accurate to 10%; a
+  program that chose smaller generators would face a different question. Whether small generators can
+  carry the same order information at usable SNR is not addressed here.
+- Not claimed: any statement about delay, the reservoir, N2, or `theta_lattice` parity.
+- Verified negatives worth keeping: the prior scratch's Dynkin number and residual norm were right; its
+  term ratios were not; and the "theory lens" it disagreed with was correct where they differed.

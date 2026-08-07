@@ -1,0 +1,24 @@
+tree e801d62daf5ce8b60bd8d63133faec8379c2fd66
+parent 046d277fa9fe1efb2589cc4802355d2afb1c8827
+author Michael <m.sharpe@project89.org> 1785437711 -0700
+committer Michael <m.sharpe@project89.org> 1785437711 -0700
+
+v0.3 AMENDMENT (committed alone and first): seam repairs for review defects 1-4
+
+Logged BEFORE the repairs and BEFORE the re-run, per the standing rule.
+
+Amends PREREG_V03_ADVERSARIAL_SUITE_2026-07-30.md (blob e998ff27c445 at bd47269d):
+attack set 18 -> 22. A19=N2 (self-referential adjudication seal), A20=N9 (repo_registry
+not schema-validated), A21=N12 (decorative pinned_commit), A22=DEFECT 4 probe
+(malformed born_v0_3 row). The suite now checks TWO seals: the frozen prereg blob stays
+byte-identical AND this amendment's fenced verdict line.
+
+Authority: LM_SPINE_V03_REVIEW_2026-07-30.md at 97141647 (NOT-READY, three open seams)
+and V03_RUN_SUMMARY_2026-07-30.md section 1 DEFECT 4 at 046d277f.
+
+Nothing is rescued: the frozen 18/18 SUITE-PASS at 2049780b stays on the record as a
+fact about the 18-attack object. No verdict clause is altered. c01ef9bd untouched.
+No rung changes state; foundation/ read-only.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

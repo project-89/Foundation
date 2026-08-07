@@ -1,0 +1,20 @@
+tree fcb97b12c19572df4a84b255f2f2e1d4d8eb7be1
+parent 597fa9aac1ec841cec0f850cbe559fdafb4590b3
+author Michael <m.sharpe@project89.org> 1785522953 -0700
+committer Michael <m.sharpe@project89.org> 1785522953 -0700
+
+TRUE WRITE GATE rigs: the numpy-only fence + the episode-loop harness
+
+true_write_gate_policies.py -- the STRUCTURAL FENCE. numpy only; four write-gate signals (W1
+completion-split, W2 settle-split, W3 write-value-vs-cost, W4 field-fit-vs-scramble), the two
+constant walls, the corrupted-gate wrapper and the declared SUPPLIED-threshold arm. At delta_fast=0
+every GATE-1 signal is identically zero, so all four are cue-vs-delta_slow constructions.
+
+true_write_gate.py -- the harness. delta_fast starts at zero every stream; the gate is computed
+before any plastic update exists; carve_fast is called ONCE, inside `if engaged:`. stage_selfcheck
+reads the runner's own source and ABORTS unless that is structurally true (the executable form of
+the anti-GATE-1 rule). Ten frozen strings byte-identical to the prereg; the abort was exercised on a
+tampered copy and fired.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

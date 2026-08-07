@@ -1,0 +1,19 @@
+tree 366507576968e5952bc388089c49dbb8c51818bd
+parent 6e975f1a8bfd8db7c605abfad680c48134205fb2
+author Michael <m.sharpe@project89.org> 1781985083 -0600
+committer Michael <m.sharpe@project89.org> 1781985083 -0600
+
+N-CLR-GRAD: bulk Shannon CLR is a gradient flow (clrDrift = −∇_K V)
+
+Proven on the from-scratch von Mises Bessel identity (no axiom in the chain):
+- Rung0_Substrate/CLR.lean — vonMisesPotential V=η[−c·log I₀+K²/r], clrDrift=η[c·R₀−2K/r],
+  and clrDrift_eq_neg_grad_vonMisesPotential : HasDerivAt V (−clrDrift) K.
+  #print axioms = [propext, Classical.choice, Quot.sound], no sorryAx.
+
+This is the one CLR channel with a proven Lyapunov/gradient structure. Honest scope: it does NOT
+make K_BKT=2/π a dynamical output (that value is imported; the bulk flow provably repels from it —
+the R₀′ follow-on N-CLR-REPEL). Not to be conflated with the LT-21 score-identity SGD form.
+
+Records updated: registry.yaml, SCAFFOLD_STATUS.md, STATE.md, docs/MIGRATION_PLAN.md (N-CLR-GRAD → DONE).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

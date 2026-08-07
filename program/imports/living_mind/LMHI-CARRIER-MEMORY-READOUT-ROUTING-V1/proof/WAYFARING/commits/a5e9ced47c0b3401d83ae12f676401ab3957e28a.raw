@@ -1,0 +1,14 @@
+tree dd5ff9aa5bde869db304ca6e01e395a9f2fc1ee4
+parent 1d2bc67218e5ce398dd2b9474e950c57a8ded9fe
+author Michael <m.sharpe@project89.org> 1784580247 -0700
+committer Michael <m.sharpe@project89.org> 1784580247 -0700
+
+bestofk: cross-model replication prereg — LATTICE vs TRAINED CONFOUND-ONLY, paired bootstrap
+
+Frozen before any statistic. Answers run 1's own honest gap (BESTOFK_VERIFIER_2026-07-18.md):
+the +0.194 CI'd headline was LATTICE vs LOGPROB, but the lattice's marginal over a TRAINED
+confound-only classifier was +0.041, unCI'd. This prereg fixes the comparison to LATTICE vs
+CONFOUND-ALONE (paired bootstrap, 95% CI) and applies it to both a re-analysis of run 1's frozen
+artifacts and a new cell: primary Qwen2.5-0.5B-hardarith (same task/difficulty as R3, different
+model family), with a mechanism-gated fallback to SmolLM2-1.7B-easy-arithmetic if the primary's
+k=4 pool yields <25 resolvable problems. Cell choice, gate, seeds, and verdict rule fixed here.

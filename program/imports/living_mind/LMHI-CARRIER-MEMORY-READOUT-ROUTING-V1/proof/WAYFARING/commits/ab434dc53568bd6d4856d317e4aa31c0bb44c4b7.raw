@@ -1,0 +1,101 @@
+tree 5c92a8009c8233fd51076552d128da9f2862f6c4
+parent 8cfb06c7976eeeafb64119241d1e316ca80db888
+author Michael <m.sharpe@project89.org> 1777226571 -0700
+committer Michael <m.sharpe@project89.org> 1777226571 -0700
+
+Mechanisms A + B + spectral entropy telemetry (apr48 canonical revisions)
+
+Per directive "all mechanisms tied to coherence ascent. K-field IS the
+memory. Locked structure should be protected so ascent is monotonic."
+
+═══════════════════════════════════════════════════════════════════
+A — K_slow lock-in protection (parallel.rs CLR step)
+═══════════════════════════════════════════════════════════════════
+Canonical CLR base decay -2ηλK is unconditional, eroding even validated
+K_slow on stable PLM tiers. Reconsolidation has to keep ratcheting it
+back up faster than decay can erode. apr44/45 had transient PLMs that
+NEVER K-cemented because base decay outpaced reconsolidation through
+NOISE phases.
+
+Fix: scale base decay by (1 − strength × p) where
+  p = c_elig⁺ × sigmoid((K_slow − τ_lock) / scale)
+Edges with high K_slow AND positive c_elig get partial protection from
+base decay. Default off; set_k_slow_lock(threshold=0.5, scale=0.1,
+strength=0.9) for canonical operation.
+
+Physical justification: the canonical synaptic-homeostasis principle —
+sleep prunes weak synapses but PROTECTS strong ones. Validated K_slow
+on coherence-ascending edges is structural memory; canonical CLR's
+unconditional decay is a model bug, not a feature.
+
+═══════════════════════════════════════════════════════════════════
+B — NPD_spec EMA replaces cluster_count in capital_with_npd
+═══════════════════════════════════════════════════════════════════
+Periodic Jacobi eigendecomp of K-Laplacian → NPD_spec_v3 → EMA →
+canonical depth observable. CAG and S1 now gate on K-CEMENTED tier
+count instead of transient phase-cluster count. The phase-cluster
+proxy (m = count_clusters from phase histogram) sees momentary
+organization that hasn't crystallized into K_slow; NPD_spec_ema sees
+the actual locked-in hierarchy.
+
+set_use_npd_spec_in_capital(true) + set_npd_spec_refresh(500, 0.2).
+Refresh cost: O(N³) Jacobi ~5-30ms at N=128-500; amortized <2% of
+step cost at default cadence.
+
+═══════════════════════════════════════════════════════════════════
+C — Tier crystallization registry — REJECTED as non-canonical
+═══════════════════════════════════════════════════════════════════
+Originally added a (achieved_max − current) × ln(held_for) penalty
+to capital_with_npd. Drop after physics review:
+  - Capital must be a STATE function (depends only on current K-field)
+  - History-dependent terms in the Lyapunov are non-physical hysteresis
+  - K-field already carries the structural memory; A protects it
+  - If A is doing its job, NPD_spec drops are rare; C is a backstop
+    for a problem that shouldn't exist in canonical operation
+achieved_max + held_for are still tracked for telemetry but no longer
+contribute to capital.
+
+═══════════════════════════════════════════════════════════════════
+Spectral entropy + effective rank — added as TELEMETRY (not Lyapunov)
+═══════════════════════════════════════════════════════════════════
+Added npd::spectral_entropy and npd::effective_rank functions plus
+spectral_entropy_ema field. Initially explored as a replacement for
+NPD_spec in capital — REJECTED after the 500K validation:
+
+  baseline (collapsed): H=4.09 ER=60   ← high entropy from flat noise spectrum
+  canon-full:           H=4.14 ER=63
+  canon-locked (A+B):   H=3.52 ER=34   ← lower entropy = MORE concentrated structure
+
+Spectral entropy measures dimensionality of the eigenspectrum SUPPORT,
+not hierarchical RICHNESS. A flat noise spectrum has high H (no
+concentration); a richly-tiered spectrum has lower H (concentration
+into a few dominant modes). The two are indistinguishable by H alone.
+
+NPD_spec via gap detection IS measuring hierarchy correctly. The
+threshold caveats turn out to be empirically fine (NPD_spec=5 stable
+across canon-locked runs; not silently dropping tiers).
+
+H + effective_rank stay as informative telemetry — they show different
+things — but the canonical Lyapunov uses NPD_spec.
+
+═══════════════════════════════════════════════════════════════════
+500K L1-only validation
+═══════════════════════════════════════════════════════════════════
+                       baseline    canon-full   canon-locked (A+B)
+late_mean clusters:      2.72         7.86         9.92
+final NPD_spec:          1            5            5
+H (telemetry):           4.09         4.14         3.52
+effective_rank:          60           63           34
+CAG accept rate:         51%          58%          56%
+achieved NPD_spec_max:   1            1            5
+
+canon-locked: +26% late mean clusters over canon-full, sustains
+NPD_spec=5, achieves more concentrated K-field structure.
+
+apr48-eligible. Suggest swapping apr47 → apr48 with --hebbian-coh-
+ascent + new --k-slow-lock + --use-npd-spec-capital flags after CLI
+wiring (next commit).
+
+Tests: 289/289 lib green (incl. new npd module tests).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,8 @@
+tree cfe5e3fa6ed82f0b344a8f2bb5579b2b3b684604
+parent bf123af232f410dcaf4ce7b84c7bb52c736fe905
+author Michael <m.sharpe@project89.org> 1783546009 -0600
+committer Michael <m.sharpe@project89.org> 1783546009 -0600
+
+foundation: BINDING-BY-RELAXATION — GATE COMMIT (all 4 referee punches FIXED): joint cores ANCHORED→UNIQUE (n_sol=1, 100% — the old oracle's g>0 was measuring gauge-orbit-ness, a theorem found en route; A3 re-based on the structural free-cycle certificate) · sequential baseline FAIR (seeds one slot per free component, oracle-best order: G2 lift +0.55 real, G1 lift −0.25 — the contrast bites both ways) · CRIT_PEAK demoted reported-only WITH the rigorous reason (T=0 relaxation ≈ scale-invariant in K_int; op-point dependence is MONOTONE dis 1.00/crit 0.775/ord 0.00, not peaked) · CANT-BIND reachable on a REAL config (unit fix: marginal chance = 1/M; fires on G3@ordered). Smoke green, PYTHONHASHSEED-reproducible. THE FRAME-LEVEL VERDICT (~4-8 min) fires against this commit
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,93 @@
+tree 86070b05867a8b296d672d407d129ae9e21e5d21
+parent baeadf528d3e5c4dab67081fb4a2145c475ed21b
+author Michael <m.sharpe@project89.org> 1785621745 -0700
+committer Michael <m.sharpe@project89.org> 1785621745 -0700
+
+CC-1 RUNNER: repair D1-D5 of the FRESH READ-ONLY REVIEW @ baeadf52 -- the pilot no longer advertises a catalogue, and REQUIRED-EVIDENCE item SIX is fail-closed on the results document too. NOT EXECUTED beyond --self-check; NO pilot invocation of any kind.
+
+RUNNER SHA-256 (the bytes the next fresh read-only review must quote):
+  3326ada72fab0ec653fa32d862ea87dc9d9cfc261dd2b2ca0e04e0bfdbb8ee76
+TEMPLATE SHA-256:
+  34f9dfd6393a095094a9b4d299865dccc40cbac6c1d30599a902a5441cbb2d26
+
+The reviewed bytes were 3e2e3763... @ c9b3d129.  That review verified ALL FIVE external blockers
+CLOSED and CONFIRMED all three declared readings, and returned REVIEW-DEFECT on five residues.  This
+edit changes the runner's SHA-256, so the c9b3d129 review is spent by construction -- which is the
+gate working as designed and is precisely why the review made a MAIN-scoped defect block the pilot:
+a receipt is bound to the producing runner's bytes, so any edit after the pilot would cost the burn
+of shift 7207, an advance to 8408, and a further committed amendment.
+
+D1 -- MAJOR, REPAIRED.  `_run_realization`'s `mb_finished_for_catalogue` tested
+`method_b_complete OR (mb_scope_limited AND method_b_declared_scope_complete)`.  The second disjunct
+fires in PILOT, so the pilot artifact advertised `catalogue_A_union_B`, `catalogue_yield` and both
+downstream yields from TWENTY Method-B seeds on a ONE-BATCH ladder, and stamped
+`method_b_incomplete: false` where `CATALOGUE-YIELD` mandates NULL.  That was a FOURTH declared
+reading, improvised in a code comment rather than surfaced for adjudication, and the only one of the
+four moving in the FAVOURABLE direction -- it manufactured a number where the frozen string mandates
+an explicit undefined, and `COST-PILOT, RECOVERY REPLACEMENT` forbids exactly that quotable partial
+number.  REJECTED.  The decision is now the strict `method_b_complete`, factored into
+`catalogue_is_advertisable` so it is testable without a scaffold; the rejected disjuncts are still
+accepted as parameters and deliberately ignored, so the rejection is visible at the call site rather
+than reconstructible from an absence.  Second leg: `method_a_ladder_scope` now names the batches
+actually run beside `method_a_complete` (PILOT runs B4 alone out of the frozen six).  MAIN is
+unaffected -- `mb_scope_limited` is False there, so the deleted disjunct was already dead in MAIN.
+
+D2 -- MAJOR, REPAIRED.  Item SIX is universal ("EVERY count-bearing field of EVERY artifact AND OF
+THE RESULTS DOCUMENT ... including the long-iteration diagnostic column") and was satisfied only per
+realization.  `mode_main` projected six keys out of the per-realization diagnostic record and
+`denominator` was not among them, so three count-bearing fields shipped bare; and
+`assert_required_evidence` was called from exactly one place, so CC1-REQUIRED-EVIDENCE-MISSING never
+ran on `cc1_main_results.json` at all -- the check's surface was one artifact kind while the clause's
+surface is every artifact.  Both closed: the diagnostic column carries its denominator (and a
+set-level one beside it), `CENSUS-BUDGET-EXHAUSTED`'s two bare realization lists carry theirs, the
+stream census carries one, and `assert_aggregate_required_evidence` runs on the results document
+BEFORE it is written, so a defective aggregate never reaches disk.  The new check's own CONTROL
+caught a further instance in my own code -- `PRODUCTION-CAP-BINDS` carried its denominator pair only
+under a component-specific key -- now emitted under the uniform key as well.
+
+D3 -- MINOR, DISCLOSED (not a defect; a contract consequence).  PILOT runs no loop whose trip count
+is DATA-DEPENDENT, but it does run the BOUNDED O(k^2) pairwise-distance loop item THREE mandates,
+with k at most a batch's contract-fixed 1296 continuations.  `project_distance_sidecar_bytes`
+measures the pilot's own B4 sidecar and projects MAIN's total as
+measured_B4 * SUM_over_batches((n_b/1296)^2) * 19 realizations -- ladder factor 2.1227, so a 10 MB
+pilot sidecar projects to roughly 400 MB across MAIN.  The block goes into the PILOT RECEIPT so the
+BUDGET AMENDMENT can carry it, the template's `_how` step 2 tells the operator to quote it, and the
+runner header states that a multi-minute quadratic phase and a double-digit-megabyte sidecar are the
+evidence schedule working, not a hang.
+
+D4 -- MINOR, REPAIRED.  The item-ONE presence check omitted `basin_index` and `sigma_index`; both
+are emitted, so no evidence was lost, but a future edit dropping them would not have been caught.
+The key list is now the frozen list.
+
+D5 -- COSMETIC, REPAIRED.  `_prove_no_production_slice`'s docstring said "27 carried frozen
+strings"; the carry set is 34.  The code iterated FROZEN and was already correct.
+
+NEW SYNTHETIC TESTS, each with a control.  D1 `_self_check_pilot_catalogue_is_null`: the PILOT
+boolean shape yields NULL catalogue, NULL yields and `method_b_incomplete: true` while retaining the
+labelled intermediate and the exact set membership; CONTROL, the MAIN shape still advertises a
+populated catalogue and both yields, so the fix is not a blanket "never advertise".  D2
+`_self_check_aggregate_required_evidence`: a stubbed `cc1_main_results.json` passes all seven
+item-SIX surfaces; the same document written to a TEMPORARY directory and tampered SIX ways there
+(diagnostic-column denominator, CENSUS-BUDGET-EXHAUSTED denominators, an outcome-vector component
+denominator, a cross-party row denominator, a realization's own six-class stamp, an aggregate
+denominator field) aborts CC1-REQUIRED-EVIDENCE-MISSING each time, with the untampered temp copy as
+the control -- the repository is never written to.  D3 `_self_check_sidecar_projection`: the
+projection formula is checked against the frozen ladder (50/100/200/392/1296/1296, factor 2.1227, 19
+realizations) with a zero-measurement control.
+
+`--self-check` exits 0 with 142 ABORT/REFUSED lines: 34/34 frozen strings across 5 pinned documents,
+22/22 retired absent, partition exhaustive over all 56 fenced lines, the full-domain stream proof
+over the new reachable domain, the N1-widened call-graph proof with NO forbidden vendored call
+reachable, B1-B5 with their controls, and D1/D2/D3 with theirs.
+
+No artifact exists anywhere: `docs/analysis/cc1_raw/`, the manifest at the frozen path,
+`cc1_cost_pilot*`, `cc1_main_results*` and `cc1_*r98*` were re-checked absent after every run.  The
+five contract documents and the fresh review are NOT edited; foundation/ is READ-ONLY and was
+neither read nor written nor staged; the untracked files in this checkout are not ours and were
+never touched; no git configuration was changed; only these two files are staged.  LM-R1 stays NOT
+OPENED, E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WRITE-GATE-2's abort is not re-adjudicated, and
+no experimental number of any kind exists or is quoted.
+
+NEXT: one fresh read-only external BUILD review of the bytes hashed above.  Only then the COST PILOT.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,72 @@
+tree c238a46fa1f736111595edc052a5c4c4ca990c32
+parent 556eb4e3d502357ab7b8b21cdf3899b5fd3c7012
+author Michael <m.sharpe@project89.org> 1777084593 -0700
+committer Michael <m.sharpe@project89.org> 1777084593 -0700
+
+Gauge sector integration — alpha-paper canonical (apr36 launched)
+
+Wires the canon-verified gauge sector (frame.rs + gauge_clr.rs) into
+the L1 substrate as an OPTIONAL extension. K-only path (apr-series
+through apr35) preserved bit-for-bit when gauge is None — separate
+code path so existing physics is not damaged.
+
+NEW MODULE: lattice_engine/src/gauge_ext.rs
+- GaugeExtConfig: tunable knobs (CLR/Fiedler/plaq refresh intervals)
+- GaugeExtension: holds FrameField + GaugeField + plaq_bonds +
+  plaq_signs + BondToPlaquette + GaugeCLRState
+- new_identity_with_capacity: pre-allocates to max capacity for
+  growable lattices (no resize needed on spawn)
+- step(): runs gauge_clr_step (three-channel torque) + reortho
+- cos_dressed_at(e, graph): returns (1/3) tr(R_i^T V_ij R_j) per edge
+- mean_cos_dressed / mean_wilson: diagnostics
+- on_edge_spawn / on_node_spawn / maybe_refresh_plaquettes: growth hooks
+
+INTEGRATION INTO HighPerfLattice (parallel.rs):
+- pub gauge: Option<GaugeExtension> field
+- enable_gauge_sector(config): builds GaugeExtension at lattice's
+  max capacity (uses self.n, self.ne)
+- fused_ih_clr_shannon Pass 1: when gauge is Some, cos_d uses
+  cos_dressed instead of bare (theta[j] - theta[i]).cos()
+- step(): after K-physics + reconsolidation, calls gauge.step() with
+  active edges' K_total
+
+INTEGRATION INTO FastLivingLattice (living_step_fast.rs):
+- pub gauge: Option<GaugeExtension> field
+- enable_gauge_sector(config) helper
+- EdgeCache::refresh takes optional gauge handle, uses cos_dressed
+  when present
+- step() (and ParallelLivingLattice::step()) call gauge.step()
+
+CLI: --gauge-sector flag in train_metal
+- TrainArgs.gauge_sector: bool (default false)
+- After L1 construction, if gauge_sector flag set, calls
+  l1.enable_gauge_sector(GaugeExtConfig::default())
+- Prints "[gauge] L1 gauge sector ENABLED" diagnostic
+
+PRESERVED INVARIANTS:
+- 25/25 parallel tests pass (K-only physics unchanged)
+- 3/3 living_step_fast tests pass
+- 255/255 lib tests pass
+- Without --gauge-sector flag, apr-series behavior identical to
+  pre-commit. With flag, gauge dynamics engage on L1.
+
+MVP SCOPE:
+- gauge_clr_step (matter + plaquette + Fiedler torques) only
+- Frame R_i held fixed (no frame_mc_sweep yet — adds in v2)
+- Plaquette enumeration at startup; not yet refreshed on spawn
+  (new edges in spawned regions don't get plaquette torque, but
+  gauge dynamics still operate on the bulk)
+
+apr36 launched (PID 82089) — first run with full canonical post-vortex
+stack: CLR + Shannon-CLR + α_inter + canonical Hebbian K_slow +
+LT-A9'' v2 noise + ALPHA-PAPER GAUGE.
+
+Per the alpha paper, this should produce:
+- K-field becomes BIMODAL (alive bonds at K_bulk = 16/π² ≈ 1.62,
+  dead bonds at vortex cores at K → 0)
+- K_vortex/K_nonvortex < 0.5 (real vortex core suppression)
+- Wilson plaquette mean drops below 3 (gauge confinement engages)
+- NPD_spec=2 sustains (vortex line topology stable in 3D)
+- cos_dressed mean approaches 1.0 on bulk, drops on vortex cores
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

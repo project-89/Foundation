@@ -1,0 +1,24 @@
+tree c34c2c636c42733cc352b1ca808675150c2fa6be
+parent bde566f56a35920df163445a29ff20dac7d84208
+author Michael <m.sharpe@project89.org> 1785190686 -0700
+committer Michael <m.sharpe@project89.org> 1785190686 -0700
+
+prereg AMENDMENT A: ASCENT-v1 repeat-call bound was mis-sized (4*CAP -> 4*(1+C(L,2))*CAP)
+
+The first full run ABORTED exactly as the prereg's enforcement specifies -- but on the
+SECONDARY repeat-call bound (sec 3.4), not on the evaluation cap. The load-bearing
+distinct-evaluation cap held on every read completed. A neighbourhood sweep issues
+C(L,2) calls that are mostly memo HITS, so repeat calls accumulate per sweep while
+distinct calls do not; 4*CAP is below that even for a correct run.
+
+Amends ONE number in a bound whose stated purpose is only to make non-termination
+impossible. Termination proof included: sweeps <= 2*CAP+1, so the new bound provably
+cannot bind on a cap-respecting run. Nothing else is amended -- caps, readers, arms,
+controls, SR-1, predictions and the verdict conjunction are untouched.
+
+Discloses what was observed before the abort (L=2 all seeds, L=3 all seeds, L=4 seeds
+200-202) rather than leaving it to be discovered.
+
+Aborted log preserved: scripts/analysis/ascent_v1_ABORTED_2026-07-27.log
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

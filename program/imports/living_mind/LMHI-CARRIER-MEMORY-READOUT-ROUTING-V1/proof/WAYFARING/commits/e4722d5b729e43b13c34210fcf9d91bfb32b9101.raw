@@ -1,0 +1,15 @@
+tree 69c439f5de26ae1dd546178e9d07d5524ab78de2
+parent 64aa422cd179eada713c0458bf39048bfd441358
+author Michael <m.sharpe@project89.org> 1784607027 -0700
+committer Michael <m.sharpe@project89.org> 1784607027 -0700
+
+learn-from-random SOLVED: legal local law hits BPTT parity (0.903/0.853/0.908) from random init -- the blocker was PRECONDITIONING, not credit assignment
+
+The same exact FHEP gradient that scored 0.322 reaches 0.85-0.91 when passed
+through per-bond adaptive gain (two leaky integrators per bond; no weight
+transport, no global signal).  Trust region REFUTED (50x kcap loosening =>
+bit-identical result; cap never binding).  Readout = secondary limiter
+(+0.08-0.15, 0/3 clear 0.60 alone); fixed-nonlinear-lift mouth REFUTED (inert).
+H-INIT refuted: tutelage dose alpha* = 0, no teacher required.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

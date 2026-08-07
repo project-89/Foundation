@@ -1,0 +1,41 @@
+tree 15dc4b0c01ba8640204974d196f8e89cdf020ccf
+parent 3ec905a4e0305b9820478d5e840e7d07001cd565
+author Michael <m.sharpe@project89.org> 1785438000 -0700
+committer Michael <m.sharpe@project89.org> 1785438000 -0700
+
+v0.3 repair stage 1 (defects 2, 4, doc-falsehood 1): authority schemas + born-row lifecycle
+
+DEFECT 2: schemas/repo_registry.schema.json and schemas/pinned_sources.schema.json now
+exist (both dangling $schema pointers are resolved). Both unevaluatedProperties:false;
+every string field that could hold a host path is pattern-barred from starting with '/',
+which makes the registry's own no_absolute_paths_rule machine-enforceable instead of
+merely asserted. Wiring into main() lands in stage 2 with the validator.
+
+DEFECT 4: row schema gains a required row_lifecycle axis. legacy_v0_2 requires the legacy
+block (every existing rule unchanged); born_v0_3 FORBIDS legacy, REQUIRES born_basis, and
+lets custody start at the row's own value -- but rejects 'receipted', since v0.3 has no
+receipt authority. counts gains rows_legacy_v0_2 (const 101 = row conservation),
+rows_born_v0_3 and evidence_custody_partial_receipted; evidence_custody_receipted stays
+const 0. New optional supporting_identities (identity_full each) so a row can bind the
+instruments and results its artifact depends on without them becoming a link basis.
+
+born_rows.py: the two receipt rows parked in V03_RUN_SUMMARY_2026-07-30.md section 4,
+as DATA (declared as repo_id/commit/path only; blob_oid, sha256 and bytes are bound from
+git by the builder). Verified, not trusted: all 12 identities in section 4 pass the 5-leg
+check and both typed links are schema-clean against #/$defs/link. But their basis.artifact
+was the results JSONs, which is NOT integrity-valid under the existing rule that a link's
+basis artifact must BE the row's own artifact -- so basis is rebound to the row pointer
+and the results JSONs move to supporting_identities, named in each link's reason. The rule
+was not relaxed.
+
+Doc falsehood 1: the registry's eight_char_commit_rule sentence ("v0.3 objects carry no
+abbreviated commits in any identity field") was FALSE. Corrected, and all five surviving
+8-char fields are enumerated by json path in a new carried_forward_partial_identities
+block with authority `none`, why each is not upgraded (four sit in byte-identical carried
+blocks that attack N1 fires on), and which is weakest (target.provenance.thread_source is
+neither verified nor byte-frozen).
+
+No rung changes state; foundation/ read-only; c01ef9bd untouched.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

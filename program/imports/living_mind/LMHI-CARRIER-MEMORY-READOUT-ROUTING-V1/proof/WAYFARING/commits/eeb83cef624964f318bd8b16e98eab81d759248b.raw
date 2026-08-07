@@ -1,0 +1,28 @@
+tree 34e36f2b92fe96380dbd4fc14d36f9f234800a3e
+parent 57d5fbcdf110f21348be72a7216f68c8247873be
+author Michael <m.sharpe@project89.org> 1778562588 -0700
+committer Michael <m.sharpe@project89.org> 1778562588 -0700
+
+scripts: analysis and measurement Python scripts for apr-series + L0/L1 probes
+
+Add analysis and measurement scripts authored across apr64 → apr-q1 v3:
+
+Analysis (apr-series A/B and validation):
+- analyze_apr64_apr65_ab.py, analyze_canonical_drive_revisit.py,
+  analyze_kpatch_validation.py
+- analyze_l0_cold_forward.py, analyze_l0_plm_quality.py
+  (consumers for the new l0_*_probe Rust binaries)
+
+Measurement (substrate/lattice diagnostics):
+- measure_effective_rank.py, measure_k_intra_inter.py,
+  measure_mode_occupancy.py, measure_spectral_tiers.py
+- fingerprint_spectrum_analysis.py
+- projector_sweep_analysis.py, projector_sweep_long_horizon.py
+
+SQuAD task scripts (apr-q1 frozen-CLR arc):
+- eval_squad_qa.py, prep_squad_corpus.py
+
+oracle_ppl_apr82.py: tighten ARM_GEN regex closing-marker lookahead from
+literal "All apr" to "All\\s+\\w" so non-apr suite names parse.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

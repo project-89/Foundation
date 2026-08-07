@@ -1,0 +1,19 @@
+tree 02b878bbc6507c03447d7a96a9c24048a9ded225
+parent e3ab7fc3244f78285392588fb561d6c36119ae16
+author Michael <m.sharpe@project89.org> 1784794905 -0700
+committer Michael <m.sharpe@project89.org> 1784794905 -0700
+
+QUESTION-PRESSURE-R2: adversarial review of the RETIRE — verdict SOUND (not premature)
+
+Skeptic-of-the-negative review. RETIRE removes a mechanism, so checked for a
+strawman. The one obvious untested regime the RETIRE depends on not existing — a
+separable-cost multiplexed task (many cues, scarce shared budget, each cue
+resolvable; cost and resolvability DECOUPLED, unlike V1 timing / V2 interference)
+— was absent from the rig. Built it (reusing frozen substrate + R2 helpers
+verbatim), incl. a concentrated-shock variant tuned to favor reallocation.
+Pressure ties/loses constant in ALL four regimes (V1 timing, V2 interference,
+budget sweep, multi-cue probe). Negative is a substrate property (cheap continuous
+global maintenance dominates on-demand allocation), not two ill-chosen channels.
+Guarantees re-verified biting. Ancestry/verdict-rule clean. Rung 3 excludes pressure.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

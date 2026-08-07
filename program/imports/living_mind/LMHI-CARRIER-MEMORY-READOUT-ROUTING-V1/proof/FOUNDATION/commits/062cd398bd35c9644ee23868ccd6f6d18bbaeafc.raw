@@ -1,0 +1,38 @@
+tree f32a9174d16db94d975a5a6ba82a7300a695b16f
+parent 7d1fcd68fc3d88ec253525cd373db9c899584626
+author Michael <m.sharpe@project89.org> 1783405789 -0700
+committer Michael <m.sharpe@project89.org> 1783405789 -0700
+
+foundation: DG KEY-ENCODER VERDICT = DG-FAILS-INFO-ABSENT (frozen) — even the SUPERVISED upper bound can't separate keys from the L1 fingerprint (d'≈1.0, acc 0.092 < chance, vs ID-ceiling 1.000); the invariant key is NOT recoverable at the L1 readout. My "untrained-not-missing" hunch REFUTED. Relocates the problem UPSTREAM to the L0→L1 wire — where WORLD_I independently localized it
+
+FROZEN TOKEN: DG-FAILS-INFO-ABSENT (winner=LEARNED, 3 seeds, gate 8663310). Anti-cheat A0 PASS.
+  floor d'=0.82/acc=0.016 · DG-PROXY d'=0.90/0.025 · MANIFOLD d'=0.95/0.039 · LEARNED d'=1.00/0.092
+  · ID-ceiling 1.000. A faint gradient exists (LEARNED>MANIFOLD>DG-PROXY>floor) but d' hovers at ~1.0
+  (separation ≈ noise) throughout, and even the supervised LDA upper bound lands acc 0.092 < chance
+  0.125 ≪ the 1.000 achievable with clean keys. The info to build separable cross-context keys is
+  NOT recoverable from the settled L1 substrate fingerprint by ANY encoder, learned or structured.
+
+HONEST SCAR (recorded): my pre-verdict hunch was "untrained not missing" (the DG encoder just needs
+EP-learning). REFUTED — the LEARNED family IS the trained-encoder upper bound and it fails too. This
+is not a training/encoder problem at L1. The handoff (§2 #6) pre-committed the right response to this
+branch: "face the limit squarely — the invariant key is not in the substrate state and the encoder
+needs richer INPUT, not a better map. Don't try a sixth mechanism on a hunch."
+
+THE UPSTREAM RELOCATION (tiered — a MEASURED LEAD, not a rescue): DG-FAILS is scoped to the L1
+READOUT point. WORLD_I (reference_l0_manifold_world_i, 2026-06-20) INDEPENDENTLY MEASURED that the
+invariant paraphrase-stable meaning IS PRESENT in L0's coupling manifold (mean-pooled final hidden,
+sep +0.092) but is DISCARDED by the L0→L1 wire. This verdict's MANIFOLD family tested an *L1* Fiedler
+manifold (downstream of that wire) — NOT L0's manifold — so the actual WORLD_I fix (key on L0's
+coupling-manifold position, BEFORE the settle washes it out) is STILL UNTESTED. Two independent
+investigations now converge on the same cause: the invariant key exists at L0 and is lost in L0→L1
+transit. The problem was never in the router, the medium, or the L1 encoder — it is the L0→L1 wire.
+
+FIVE ROUTING NEGATIVES, final thesis: fixed-K (no mechanism) · resonance (coupling kills frequency) ·
+gauge (coupling kills phase-offset) · flash-raw-fp (L1 fingerprint can't key) · DG-encoder (info absent
+AT L1, even supervised). The substrate is a memory medium; a dedicated overlay routes given clean keys
+(ID-ceiling 1.000, PROVEN); and the clean key must be built on L0's manifold UPSTREAM of the settle,
+not extracted from L1 downstream. NEXT (the one measured, un-refuted lead): key/build the DG separation
+on L0's coupling-manifold position — the WORLD_I highest-leverage fix, still untested. If THAT fails,
+the limit is real and reports as such.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

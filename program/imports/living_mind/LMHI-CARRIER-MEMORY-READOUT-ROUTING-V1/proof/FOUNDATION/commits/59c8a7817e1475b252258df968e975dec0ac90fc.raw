@@ -1,0 +1,48 @@
+tree f378c45ce39ee9a6039616a0fae178d5ba8cf976
+parent e050fe9c45069d883c0b35a24a475e509baa576b
+author Michael <m.sharpe@project89.org> 1785792098 -0700
+committer Michael <m.sharpe@project89.org> 1785792098 -0700
+
+prereg v1.1: close contract-referee F1-F6 (DESIGN ONLY -- no resolver, no checker, no CI)
+
+v1.0 is preserved byte-for-byte with its receipt; this is a versioned descendant.
+
+RETRACTED: v1.0's central claim that two schema conditionals made partial-scope-as-
+total unrepresentable. Reproduced the referee's bypass first-hand -- it validates
+clean against the v1.0 schema at e050fe9c under jsonschema 4.25.1. Pure JSON Schema
+cannot express set equality across instance locations, unique-by-key, or referential
+integrity. The property is delivered by four layers: schema + pinned validator +
+explicit cross-object checks + mandatory fixtures. v1.1 claims no unrepresentability
+the schema cannot support, and says where the schema stops.
+
+F1 search_receipt 1.1.0: ref_domain required; registry_root_ids required; any absence
+   claim requires exit_status 0 (R3); program-wide absence forces complete scope, zero
+   omitted/unavailable, zero results, clean exit (R2); canonical_ref_only forces
+   resolved_is_canonical (R4); complete scope forces empty omitted/unavailable (R5);
+   per-root canonical-correspondence fields required; tool.validator required.
+   Residual: {searched} == registry_root_ids is VO-1, proven open by fixture S_A17.
+F2 repositories 1.1.0: unique-by-key / referential integrity / canonical verification
+   declared as obligations VO-7..VO-13 with fixtures, not as false schema claims.
+F3 toolchain pinned in data (validator_contract, tool.validator, x-validator-
+   obligations, TOOLCHAIN.json): CPython 3.11.7 + jsonschema 4.25.1 Draft202012.
+   Verified foundationctl:558-617 implements no $ref/allOf/if-then/maxItems/minimum.
+   NOT closed: wiring into strict validation and CI is implementation.
+F4 five-artifact freeze-candidate cohort registered present with exact receipts.
+F5 typed root-or-component endpoints; COMPRESSION -> FOUNDATION expressible without
+   widening to WAYFARING. Edge stays pending_import: manifest re-verified absent at
+   WAYFARING@main, present only at codex/nds0-carrier-stream-v1-2 (blob 2ef72681).
+F6 new report_binding.schema.json: sovereign root + blob identity, commit/tree/path,
+   JSON Pointer, explicit raw-lexical-span vs canonical-JSON-value semantics,
+   RFC8785-JCS + SHA-256, renderer/template identity, decidable governed-figure rule
+   (total byte partition for generated; frozen lexical rule for annotated).
+
+28 fixtures + TOOLCHAIN.json under tests/fixtures/roots_registry. Includes the
+referee's exact bypass as a mandatory negative (S_A7B, rejected at three independent
+schema points) and its maximally-compliant repair (S_A17, accepted by schema, caught
+only by VO-1). Thirteen fixtures carry expect=reject with schema_verdict=accept, the
+durable proof of where the schema stops. All registry facts re-derived from git.
+
+foundationctl check --strict: PASS (30 claims, 17 packets, 376 events, 18 organs,
+255 Lean nodes).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

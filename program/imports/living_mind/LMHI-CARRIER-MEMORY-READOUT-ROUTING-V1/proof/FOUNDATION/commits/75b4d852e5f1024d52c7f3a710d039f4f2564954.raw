@@ -1,0 +1,32 @@
+tree da28d7186ff0aed488d2e56eb7b997fce999fbb9
+parent 96916ea6b34ee484a398214895e935c59cf86c92
+author Michael <m.sharpe@project89.org> 1784695551 -0700
+committer Michael <m.sharpe@project89.org> 1784695551 -0700
+
+mother-primitive: flat-ambient oscillator law — Kuramoto IS the U(1) restriction (headline), + the Mathlib gradient dodge
+
+Capstone Lean node installing the general matrix-oscillator (Lohe) bond energy
+on a FLAT ambient space:
+  motherEnergy K R U = −∑_{i,j} K_ij · Re Tr(Uᵢᴴ Rᵢⱼ Uⱼ).
+
+Zero-sorry (blessed-three axioms), 5 theorems:
+- motherEnergy_u1_eq_kuramoto (HEADLINE): at d=1, Uₖ=e^{iφₖ}, R=1, the mother
+  energy = kuramotoEnergy EXACTLY — Kuramoto is the U(1) specialization, not a
+  sibling. Load-bearing kuramotoEnergy + frozen matrixBond_scalar_eq_cos.
+- motherEnergy_bond_symm: reciprocal connection ⇒ EP-legal (matrixBond_reciprocal).
+- bondReTr_hasFDerivAt: the ambient bond is ℝ-linear ⇒ gradient is an ordinary
+  Fréchet fderiv on flat matrix space — the Lie-group Riemannian gradient Mathlib
+  lacks is never invoked (the "Mathlib dodge").
+- tangentProj_tangent / tangentProj_idem: the unit-norm tangent projection
+  P_z g = g − ⟪g,z⟫z is tangent + idempotent — the S³/SU(2) constrained-descent
+  operator.
+
+Target 5 (isometric-embedding lemma: projected flow = intrinsic Lohe flow)
+DEFERRED honestly with precise obstruction (no Riemannian-submanifold gradient
+API in Mathlib at this pin) — not sorry'd.
+
+lake build GREEN (8553 jobs, warm-cache reuse). Lightweight Lean lane: Lean file +
+Foundation.lean import + one docs note; no STATE/registry mutation.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

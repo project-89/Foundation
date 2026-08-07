@@ -1,0 +1,23 @@
+tree 6935028bf10d3927368169f286b02aa1c73564d6
+parent e98e2dc7d7e15c37930c5a919f4cf1aad91841b6
+author Michael <m.sharpe@project89.org> 1785349521 -0700
+committer Michael <m.sharpe@project89.org> 1785349521 -0700
+
+ladder scorecard v0.2: 21 rungs, three statuses each, n/8 bundle floors
+
+E7 (integration with all lower rungs enabled) is 0/12 across the mechanism
+ladder. No integration rung above LM-I1 has ever been attempted with all
+earlier rungs enabled, and LM-I1's own "yes" is the weak sense (mechanisms
+ran; LM-R1 is FAILS-AS-GATED underneath).
+
+Honesty anchors carried explicitly: LM-R1 fails as gated because every write
+in the program is supplied; LM-R7/LM-R8 are ABSENT with development_status
+FAILED (attacked, not unattempted); LM-R3's certified EP learner is at chance
+where it matters (V4-RING-LEARNER-FAIL, 0.200 ~ frozen 0.215 ~ chance) and
+LMH_EP_GAP shows the failure is structural.
+
+n/8 measures evidence completeness, not success: LM-R8 is the best-evidenced
+rung at 7/8 and has standing_positive NONE. E4/E6 are scored on artifact
+existence only and are marked as upper bounds.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

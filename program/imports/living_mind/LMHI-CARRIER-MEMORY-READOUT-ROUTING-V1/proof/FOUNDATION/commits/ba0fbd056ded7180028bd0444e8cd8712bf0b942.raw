@@ -1,0 +1,41 @@
+tree 0885af325e88abfd5320302eac4b381309a11503
+parent 911f6e375a10c03a3217e68e439f4bbd03f6b4fd
+author Michael <m.sharpe@project89.org> 1784444223 -0700
+committer Michael <m.sharpe@project89.org> 1784444223 -0700
+
+LM-HELLO-V2: decisive dev readout — repaired vehicle is VOID-INFEASIBLE + arms COLLAPSE (referee confirmed+extended)
+
+The 3-seed --dev on the repaired (balanced) vehicle, run AFTER the prereg/rig/
+packet commit. Decisive result:
+
+  STATIC TOKEN = VOID-INFEASIBLE ;  ELIG = ELIG-NOT-TRIGGERED
+  teacher 1.000, majority 0.353, pooled 0.387, floor 0.387, reservoir 0.357,
+  K-gradcheck cos@config 0.780 ; BPTT ceiling 0.382 [0.392,0.372].
+  term/elig/frozen_k/shuffle = 0.326 IDENTICALLY, ALL collapsed=True
+  (pred_max 1.000, n_distinct 1, feat_std 0.021) — single-class readout BELOW
+  the 0.353 majority floor.
+
+Reading:
+- Confirms + EXTENDS the referee (docs/REFEREE_LM_HELLO_2026-07-18.md): v1's arm
+  spread was majority-class collapse. On the balanced R1 vehicle the majority
+  crutch is gone (majority 0.353 ~= chance 0.333), yet every EP arm STILL
+  collapses to a single-class readout — identical across arms, including the
+  frozen-K reservoir. The collapse is a substrate/readout property, not a
+  credit-rule property.
+- VOID-INFEASIBLE: even BPTT can't clear majority+MARGIN_FEAS, and ~= the pooled
+  probe (no room over static, R5). BPTT caps ~0.39-0.44 across every substrate
+  size swept: the near-memoryless carried Kuramoto settle (terminal readout)
+  cannot bind even short-range order once the majority shortcut is removed.
+- NEITHER redirect branch obtains: no pairing-dependent static learning
+  (STATIC-CONFIRMED), no non-collapse pairing-independence
+  (STATIC-PAIRING-INDEPENDENT). Eligibility-trace EP is therefore doubly
+  premature; the bottleneck is the SUBSTRATE, not temporal credit. The
+  eligibility x modulator (three-factor) rule stays drafted + machinery-verified
+  but has no feasible/non-collapse vehicle to run on yet.
+
+Prereg S12 filled; packet next_action + STATE thread updated (incl. a REFUTED
+pointer on the v1 STATE entry per referee R7). Development-tier; no frozen token;
+a frozen verdict needs >=5 seeds and separately-assigned fresh referees.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

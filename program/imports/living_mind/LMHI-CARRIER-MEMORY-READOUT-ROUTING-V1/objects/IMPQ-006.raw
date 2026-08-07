@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""CONTENT-ADDRESSED K — ENERGY THEORY verification (CPU, numpy only).
+
+Companion to docs/CONTENT_K_ENERGY_THEORY_2026-07-17.md. Three checks:
+
+  T1  PAIR-LOCAL symmetric content-K  K_ij = g(<x_i,x_j>)  is a GRADIENT FLOW of
+      Phi = -sum_{i<j} G(s_ij) - sum_i <F_i,x_i>,  G' = g   (Lohe / vector-Kuramoto on S^{d-1}).
+      => energy Phi decreases monotonically along the flow. VERIFY numerically.
+
+  T2  ROW-NORMALIZED softmax content-K  K_ij = exp(b s_ij)/Z_i  is NOT a gradient flow:
+      (a) the field Jacobian has a non-vanishing antisymmetric part (Poincare obstruction),
+      (b) no natural pair energy is monotone. VERIFY numerically.
+
+  T3  the ENERGY-LEGAL form (unnormalized symmetric content-K) ROUTES on the router task
+      as well as the row-normalized forms. Runs the router microcosm with an added arm.
+"""
+import json, os
+import numpy as np
+
+rng0 = np.random.default_rng(0)
+
+def normalize(x):
+    return x / (np.linalg.norm(x, axis=1, keepdims=True) + 1e-12)
+
+# ---------------------------------------------------------------------------
+# T1: pair-local symmetric content-K is a gradient flow -> energy descent
+# ---------------------------------------------------------------------------
+def g_exp(s, b):      return np.exp(b * s)          # coupling g(s)
+def G_exp(s, b):      return np.exp(b * s) / b      # potential G, G'=g
+
+def energy_pairlocal(x, F, b):
+    S = x @ x.T
+    iu = np.triu_indices(len(x), k=1)
+    return -G_exp(S[iu], b).sum() - np.sum(F * x)
+
+def step_pairlocal(x, F, b, dt, symmetric=True, normalized=False):
+    """One explicit sphere-gradient step. symmetric+unnormalized = the gradient flow.
+    normalized=True (row-softmax) = the router's actual (non-gradient) form."""
+    S = x @ x.T
+    N = len(x)
+    if normalized:  # row-softmax K (NOT symmetric, NOT pair-local)
+        Z = b * S
+        Z = Z - Z.max(axis=1, keepdims=True)
+        Kraw = np.exp(Z); np.fill_diagonal(Kraw, 0.0)
+        K = Kraw / (Kraw.sum(axis=1, keepdims=True) + 1e-12)
+    else:
+        K = g_exp(S, b); np.fill_diagonal(K, 0.0)
+        if not symmetric:  # artificial asymmetric control
+            K = K * (1.0 + 0.5 * np.sign(np.arange(N)[:, None] - np.arange(N)[None, :]))
+    h = K @ x + F
+    h = h - np.sum(h * x, axis=1, keepdims=True) * x  # tangent projection
+    return normalize(x + dt * h)
+
+def T1_energy_descent(N=24, d=8, b=1.5, dt=0.002, steps=3000, seed=1):
+    rng = np.random.default_rng(seed)
+    x = normalize(rng.standard_normal((N, d)))
+    F = 0.5 * normalize(rng.standard_normal((N, d)))  # static clamp field (breaks O(d) gauge)
+    Es = []
+    for _ in range(steps):
+        Es.append(energy_pairlocal(x, F, b))
+        x = step_pairlocal(x, F, b, dt, symmetric=True, normalized=False)
+    Es = np.array(Es)
+    dE = np.diff(Es)
+    return dict(monotone_decreasing=bool((dE <= 1e-9).all()),
+                max_increase=float(dE.max()), total_drop=float(Es[0] - Es[-1]),
+                n_increases=int((dE > 1e-9).sum()))
+
+# ---------------------------------------------------------------------------
+# T2a: AMBIENT field K@x is NOT a gradient for softmax (antisymmetric Jacobian).
+# NB: the tangent projection is dropped here on purpose -- it is non-symmetric in
+# ambient coords even for a genuine Riemannian gradient flow (round-metric), so it
+# would falsely flag both. The ambient field K(x)@x is grad_x(-sum_{i<j}G(s_ij)) iff
+# K is pair-local symmetric => its ambient Jacobian is EXACTLY symmetric. Poincare:
+# nonzero antisymmetric Jacobian anywhere => the field is not any potential's gradient.
+# ---------------------------------------------------------------------------
+def field_softmax(xflat, N, d, b):
+    x = xflat.reshape(N, d)
+    S = x @ x.T
+    Z = b * S; Z = Z - Z.max(axis=1, keepdims=True)
+    Kraw = np.exp(Z); np.fill_diagonal(Kraw, 0.0)
+    K = Kraw / (Kraw.sum(axis=1, keepdims=True) + 1e-12)
+    return (K @ x).reshape(-1)
+
+def field_pairlocal(xflat, N, d, b):
+    x = xflat.reshape(N, d)
+    S = x @ x.T
+    K = g_exp(S, b); np.fill_diagonal(K, 0.0)
+    return (K @ x).reshape(-1)
+
+def field_rowsym(xflat, N, d, b):
+    """symmetric graph-Laplacian normalization K = D^-1/2 A D^-1/2 (symmetric, routes)."""
+    x = xflat.reshape(N, d)
+    A = np.exp(b * (x @ x.T)); np.fill_diagonal(A, 0.0)
+    dd = A.sum(axis=1)
+    K = A / np.sqrt(np.outer(dd, dd) + 1e-12)
+    return (K @ x).reshape(-1)
+
+def jac_asymmetry(field, N=6, d=4, b=2.0, seed=3, eps=1e-6):
+    rng = np.random.default_rng(seed)
+    x = normalize(rng.standard_normal((N, d))).reshape(-1)
+    n = x.size
+    J = np.zeros((n, n))
+    f0 = field(x, N, d, b)
+    for k in range(n):
+        xp = x.copy(); xp[k] += eps
+        J[:, k] = (field(xp, N, d, b) - f0) / eps
+    A = 0.5 * (J - J.T)   # antisymmetric part
+    # project out sphere-constraint directions (radial) crudely via Frobenius ratio
+    return dict(antisym_fro=float(np.linalg.norm(A)),
+                jac_fro=float(np.linalg.norm(J)),
+                asym_ratio=float(np.linalg.norm(A) / (np.linalg.norm(J) + 1e-12)))
+
+# ---------------------------------------------------------------------------
+# T2b: row-softmax flow has no monotone natural energy (test the pair energy)
+# ---------------------------------------------------------------------------
+def T2_softmax_nonmonotone(N=24, d=8, b=4.0, dt=0.02, steps=400, seed=1):
+    rng = np.random.default_rng(seed)
+    x = normalize(rng.standard_normal((N, d)))
+    F = 0.5 * normalize(rng.standard_normal((N, d)))
+    Es = []
+    for _ in range(steps):
+        Es.append(energy_pairlocal(x, F, b))  # the candidate Lyapunov of the legal form
+        x = step_pairlocal(x, F, b, dt, symmetric=True, normalized=True)
+    Es = np.array(Es); dE = np.diff(Es)
+    return dict(monotone_decreasing=bool((dE <= 1e-9).all()),
+                n_increases=int((dE > 1e-9).sum()), max_increase=float(dE.max()))
+
+# ---------------------------------------------------------------------------
+# T3: the ENERGY-LEGAL form (unnormalized symmetric content-K) routes on the
+#     router task as well as the row-normalized forms.
+# ---------------------------------------------------------------------------
+def T3_router_energy_legal(seeds=(0, 1, 2, 3, 4), n_test=200):
+    import router_test as R
+
+    def simulate_form(x0, F, beta, form):
+        x = x0.copy()
+        for _ in range(R.T_STEPS):
+            A = np.exp(beta * (x @ x.T)) * R.MASK
+            np.fill_diagonal(A, 0.0)
+            if form == "unnorm_sym":
+                K = A
+            elif form == "rowsym":              # D^-1/2 A D^-1/2 (symmetric, energy-approx)
+                dd = A.sum(axis=1)
+                K = A / np.sqrt(np.outer(dd, dd) + 1e-12)
+            elif form == "row_softmax":         # the router's actual arm (non-gradient)
+                K = A / (A.sum(axis=1, keepdims=True) + 1e-12)
+            h = K @ x + F
+            h = h - np.sum(h * x, axis=1, keepdims=True) * x
+            x = R.normalize(x + R.DT * h)
+        return x
+
+    forms = ["unnorm_sym", "rowsym", "row_softmax"]
+    res = {f: [] for f in forms}
+    for seed in seeds:
+        rng, alpha = R.make_world(seed)
+        for form in forms:
+            g = np.random.default_rng(seed + 7)
+            correct = 0
+            for _ in range(n_test):
+                p = g.integers(0, R.M)
+                contents = R.draw_contents(g)
+                x0 = R.rand_unit(g, R.N, R.D)
+                F = R.field(p, alpha, contents)
+                xf = simulate_form(x0, F, beta=6.0, form=form)
+                a = R.readout(xf, contents)
+                correct += int(int(np.argmax(a)) == p)
+            res[form].append(correct / n_test)
+    return {k: {"acc_mean": float(np.mean(v)), "acc_per_seed": v} for k, v in res.items()}
+
+if __name__ == "__main__":
+    out = {}
+    out["T1_pairlocal_gradient_flow"] = {s: T1_energy_descent(seed=s) for s in (1, 2, 3)}
+    out["T2a_softmax_jacobian_asym"]  = jac_asymmetry(field_softmax)
+    out["T2a_pairlocal_jacobian_asym"] = jac_asymmetry(field_pairlocal)
+    out["T2a_rowsym_jacobian_asym"]    = jac_asymmetry(field_rowsym)
+    out["T2b_softmax_pairenergy"]     = {s: T2_softmax_nonmonotone(seed=s) for s in (1, 2, 3)}
+    out["T3_router_energy_legal"]     = T3_router_energy_legal()
+    here = os.path.dirname(os.path.abspath(__file__))
+    json.dump(out, open(os.path.join(here, "content_k_energy_results.json"), "w"), indent=2)
+    print(json.dumps(out, indent=2))

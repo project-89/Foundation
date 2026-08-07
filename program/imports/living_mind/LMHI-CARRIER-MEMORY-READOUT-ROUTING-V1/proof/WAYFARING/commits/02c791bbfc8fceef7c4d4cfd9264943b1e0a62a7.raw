@@ -1,0 +1,29 @@
+tree 894259f7bd2cd71353f72ffa825723d5839da0ab
+parent 661371fb44db83d356870acb4c5438e070b62021
+author Michael <m.sharpe@project89.org> 1784744170 -0700
+committer Michael <m.sharpe@project89.org> 1784744170 -0700
+
+R4 re-scoring: whole self-supervision arc under corrected LS instrument
+
+All probe-dead verdicts re-scored with EOF.battery (certified min-norm LS
+successor decoder on raw free-run states), paired vs shuffle AND same-seed
+NOLEARN, 6 seeds. Prereg frozen before any statistic.
+
+FLIP-READOUT (13 arms): structure was present & readable the whole time
+(succ-legality 0.59-0.85, all >> shuffle) -- the p1w nearest-prototype
+negatives are overturned as 'structure absent'. Includes SELF_PREDICTION_V2
+local 0/3, all NONDEGENERATE masked/cross/gap arms, and RULE_CAPACITY's
+'not learnable into couplings' (ceiling reads 0.752 legality, STRONG 6/6).
+
+FLIP-PASS: 0 arms. Nothing beats untrained. V2 ceiling positive DEMOTED
+(Delta -0.199 below NOLEARN, beats-NL 1/6). Best (masked) arms merely
+PRESERVE untrained structure (Delta ~0, CI spans 0), add nothing.
+
+STANDS: DECORR only -- true erasure (legality 0.208, Delta -0.65, 0/6),
+doubly solid under a valid instrument.
+
+Cross: r(sep,succL)=-0.04 -- collapse does not govern readability; the
+LEARNABLE_NOVELTY / NONDEGENERATE anti-correlations were p1w artifacts.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

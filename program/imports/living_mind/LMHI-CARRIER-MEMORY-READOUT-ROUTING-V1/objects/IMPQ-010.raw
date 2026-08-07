@@ -1,0 +1,194 @@
+# LOHE DYNAMICAL-K FALSIFIER — results — 2026-07-17
+
+Pre-registration: `LOHE_DYNK_PREREG_2026-07-17.md` (thresholds fixed before any
+statistic). Script: `scripts/analysis/lohe_receivability_dynk.py`. Results JSON:
+`lohe_dynk_results.json`. Run log: `lohe_dynk_run.log`. Embedding cache reused
+(no re-embed): `lohe_embeddings_cache.npz`. n = 359 usable generations (one
+SmolLM2-360M gen < 6 spans, dropped — identical to v2/v3 and the quenched run).
+
+## The falsifier
+
+Yesterday's Lohe receivability run (`LOHE_RECEIVABILITY_2026-07-17.md`) found
+**T1 PASS** (lattice receives stream dynamics, real-vs-shuffle AUC 0.99998) but
+**T3 REDUNDANT** (coupled-readout correctness stays redundant with perplexity),
+using **QUENCHED (static) K**. The synthesis under test: static K disables the
+substrate's central mechanism — content-addressed dynamical coupling, the
+attention analog — so the correctness/routing channel is hidden; letting K adapt
+during the drive should OPEN it. **Pre-registered prediction:** under dynamical
+K, T3 flips **COMPLEMENTARY** (combined − confounds gain > 0.05) at ≥1 primary in
+≥1 dynamical variant. **Falsifier clause:** if T3 stays REDUNDANT at both
+primaries under both dynamical variants, the synthesis is WRONG — the redundancy
+is not a fixed-substrate artifact.
+
+Three arms, one lever changed (K-dynamics), everything else held identical to the
+quenched run (same 359 gens, same embedding cache, same N=128 S^767 lattice, same
+ring-k6, μ=2.0, dt=0.05, dwell=15, 200-span cap, SEED=42, same LOO-logistic +
+[mean_nll, n_gen] confound protocol):
+
+- **Q** QUENCHED (control): K_ij ≡ κ=1.0, frozen.
+- **A** SLOW PLASTICITY: canon CLR law (`clr.rs`) on the sphere —
+  `dK = η·C_elig·ΔR − 2ηλ·K`, C_elig = EMA of x_i·x_j, ΔR = R−R_baseline,
+  clipped, bounded [0, 4]. η=0.02, λ=0.05, τ_e=20, τ_b=50, max_dk=0.05.
+- **C** FAST CONTENT-ADDRESSED K: `K_ij = k·κ·softmax_j(β·x_i·x_j)`, β=4,
+  recomputed every step (the attention analog).
+
+## Three-arm verdict table
+
+### T1 STRUCTURE (receivability gate) — PASS in all three arms
+
+| arm | AUC real-vs-shuffled | Wilcoxon align_mean p | verdict |
+|---|---|---|---|
+| Q quenched | 0.99998 | 1.4e-60 | PASS |
+| A slow-plastic | 0.99993 | 1.4e-60 | PASS |
+| C content-addressed | 0.99998 | 1.4e-60 | PASS |
+
+The receivability gate stays wide open under dynamical K — the substrate reads
+stream dynamics in all three regimes, exactly as expected. Making K dynamical does
+not weaken (nor need) the structure channel.
+
+### T2 CAPABILITY — NULL in all three arms (n=5, underpowered as pre-registered)
+
+| arm | rho_raw | rho_resid | verdict |
+|---|---|---|---|
+| Q | 0.300 | −0.300 | NULL |
+| A | 0.100 | −0.700 | NULL (raw fails ≥0.9) |
+| C | 0.300 | −0.300 | NULL |
+
+Receptivity does not order the ladder in any arm. (Arm A's rho_resid touches the
+0.7 residual bar but rho_raw 0.10 fails the ≥0.9 gate; noise at n=5.)
+
+### T3 CORRECTNESS (the crux) — pre-registered primary test: REDUNDANT everywhere
+
+Full lattice-response feature vector (base 10 features + 6 K-observables for
+A/C) vs the [mean_nll, n_gen] confound, LOO-logistic AUC, at the two v3 primaries.
+
+| arm | primary | AUC lattice | AUC conf | AUC comb | gain | verdict |
+|---|---|---|---|---|---|---|
+| **Q** | Qwen2.5-0.5B (44/28) | 0.663 | 0.643 | 0.660 | **+0.017** | REDUNDANT |
+| **Q** | SmolLM2-1.7B (38/34) | 0.656 | 0.594 | 0.643 | **+0.049** | REDUNDANT |
+| **A** | Qwen2.5-0.5B | 0.617 | 0.643 | 0.670 | **+0.027** | REDUNDANT |
+| **A** | SmolLM2-1.7B | 0.666 | 0.594 | 0.635 | **+0.040** | REDUNDANT |
+| **C** | Qwen2.5-0.5B | 0.664 | 0.643 | 0.669 | **+0.026** | REDUNDANT |
+| **C** | SmolLM2-1.7B | 0.662 | 0.594 | 0.642 | **+0.048** | REDUNDANT |
+
+**All six cells fall under the 0.05 complementarity bar.** The quenched arm
+reproduces yesterday's published numbers to the digit (+0.017 / +0.049, T1
+0.99998) — a clean determinism check. Neither dynamical variant lifts the full
+lattice readout above the perplexity ceiling at either adequately-powered primary.
+
+**Per the pre-registered interpretation map, the strict verdict is: SYNTHESIS
+FALSIFIED.** Both dynamical arms stay REDUNDANT at both primaries. The
+correctness-vs-perplexity redundancy is NOT a fixed-substrate artifact; it
+survives making the coupling dynamical, in both the substrate-native slow-
+plasticity and the fast content-addressed (attention-analog) regimes.
+
+### T3 K-observables only (secondary / exploratory) — one surviving lead
+
+Isolating the six K-routing observables (dropping the phase-response features)
+and combining with the confound — the "routing law carries the signal"
+sub-hypothesis, an added breakdown, NOT the pre-registered primary vector:
+
+| arm | primary | AUC K-feats | AUC conf | AUC comb | gain | verdict |
+|---|---|---|---|---|---|---|
+| A | Qwen2.5-0.5B | 0.581 | 0.643 | 0.678 | +0.035 | REDUNDANT |
+| **A** | **SmolLM2-1.7B** | 0.684 | 0.594 | 0.683 | **+0.088** | **COMPLEMENTARY** |
+| C | Qwen2.5-0.5B | 0.554 | 0.643 | 0.654 | +0.011 | REDUNDANT |
+| **C** | **SmolLM2-1.7B** | 0.669 | 0.594 | 0.682 | **+0.087** | **COMPLEMENTARY** |
+
+At the SmolLM2-1.7B primary, the K-routing observables alone clear the 0.05 bar in
+**both** dynamical arms (+0.088, +0.087) — in exactly the channel the synthesis
+named. This is a real but partial signal: it holds at only one of two primaries
+(Qwen2.5 stays redundant), it is not the pre-registered primary feature vector,
+and the full-vector version dilutes it back under the bar (the phase-response
+features bury the K-signal, dropping combined gain from +0.088 to +0.040 at 1.7B
+in arm A). It is a lead, not a rescue of the prediction.
+
+## K-observable findings (why dynamical K barely moved the crux)
+
+| observable | arm A (slow-plastic) | arm C (content-addressed) |
+|---|---|---|
+| k_mean (final) | 0.378 ± 0.323 (from 1.0) | 1.000 ± 0.000 (softmax-fixed) |
+| k_std | 0.0026 | 0.0076 |
+| k_range | 0.013 | 0.055 |
+| k_row_entropy | 1.763 (of ln6=1.792) | 1.792 = ln6 (flat) |
+| k_drift_energy | 0.0014 | 0.0016 |
+| k_align_stream (real / shuf) | 0.725 / 0.675 | 0.824 / 0.872 |
+
+The mechanism-level reason the falsifier came out negative is legible in the
+K-observables:
+
+- **Arm A collapses to a near-uniform, weakened K.** Once the driven lattice
+  synchronizes (R ≈ 0.99 fast), the coherence advantage ΔR ≈ 0, so the canon CLR
+  growth term vanishes and only the L2 decay acts — K shrinks nearly uniformly
+  from 1.0 → 0.38 (k_range 0.013, entropy near ln6). Slow plasticity gated on
+  *global order improvement* has almost nothing to feed on in an already-
+  entrained substrate. The residual K structure does align with the stream more
+  than its shuffle (0.725 vs 0.675), and that thin residual is what carries the
+  lone 1.7B K-only signal — but it is a whisper.
+
+- **Arm C stays near-uniform routing.** On S^767 the ring-neighbour pairwise
+  similarities are close, so softmax(β·x_i·x_j) is nearly flat (entropy = ln6 to
+  machine precision, k_range 0.055). Content-addressed routing had little contrast
+  to address: neighbours look alike, so "attention" over them is diffuse. Notably
+  k_align_stream is *lower* on real than shuffled streams (0.824 vs 0.872) —
+  ordered drive entrains a more uniform K than its scramble.
+
+Both dynamical laws, run honestly at canon-derived (untuned) constants, produced
+only small departures from the quenched substrate — and the crux (full-readout
+correctness vs perplexity) did not move.
+
+## VERDICT — SYNTHESIS FALSIFIED (at the pre-registered bar), one lead survives
+
+- **Pre-registered prediction (full dynamical-K lattice readout flips T3
+  complementary at ≥1 primary in ≥1 variant): DID NOT HOLD.** Both dynamical
+  variants, both primaries, stay REDUNDANT (+0.026 to +0.048, all under 0.05).
+  The falsifier fired: the correctness-vs-perplexity redundancy of the coupled
+  Lohe substrate is **not** an artifact of quenching K. Static-K was a faithful
+  proxy for the crux; the attention analog does not open the correctness channel.
+
+- **One honest surviving lead (secondary, exploratory):** the isolated K-routing
+  observables reach COMPLEMENTARY at the SmolLM2-1.7B primary in **both**
+  dynamical arms (+0.088 / +0.087) — in the exact channel the synthesis named,
+  and reproducible across two independent K-dynamics. Redundant at Qwen2.5 and
+  not the pre-registered vector, so it does not rescue the prediction, but it is
+  the non-null residue worth one more targeted look (the routing law carries a
+  thin, single-primary complementary read that the phase features bury).
+
+- **T1 stays PASS, T2 stays NULL in all arms** — dynamical K changes neither the
+  (already-open) structure gate nor the (already-null, underpowered) capability
+  ordering.
+
+Net: across passive band-profile (v2, v3) and now active coupling at quenched AND
+dynamical K, the correctness-relevant content of a frozen model's embedding
+trajectory comes out redundant with the token distribution. Making the coupling
+dynamical — the attention analog, the "K is DYNAMICAL" canon done honestly — does
+not change that ceiling on these task classes. A geometry/resonance-supervised
+transfer would carry, for correctness, what logit/uncertainty distillation
+already carries. The K-observable 1.7B lead is the one place the synthesis's own
+prediction left a fingerprint; it is thin and single-primary.
+
+## Caveats / deviations
+
+1. **Untuned dynamical-K constants (by design).** Arm A constants are transcribed
+   from canon CLR; arm C β=4 fixed a priori. Both were chosen NOT to hit the
+   target (tuning-to-target forfeits pre-registration). A tuned K-law could
+   plausibly move T3 — but that would be a different, non-falsifying experiment.
+   The honest reading of the K-observables (A collapses, C stays flat) says the
+   substrate had little dynamical contrast to exploit here, not that no tuning
+   exists.
+2. **Arm A's ΔR-gating is inert once entrained.** Because the driven lattice
+   synchronizes fast, the coherence-advantage signal that gates plasticity is
+   ~0 for most of the run; slow plasticity therefore mostly decays K. A
+   plasticity law gated on something other than *global* R (e.g. local edge
+   coherence alone, or driven-vs-free contrast) is the obvious next variant if
+   the 1.7B K-lead is pursued.
+3. **T2 underpowered** (n=5 conditions) — reported as colour, not decision.
+4. **Single lattice seed per stream**; K-feature robustness to seed not swept.
+5. **200-span cap** on the long-CoT conditions (Qwen3-think, SmolLM2-1.7B)
+   compresses their trajectories — same limitation as the quenched run.
+6. **System crash mid-run:** the first launch was killed by a full-system restart
+   after 2 of 5 conditions (no results persisted — the original script wrote JSON
+   only at the end). Per-condition checkpointing (`lohe_dynk_ckpt.json`) was added
+   and the run relaunched from scratch (deterministic seeds → identical
+   trajectory; Q arm reproduces yesterday's published numbers to the digit,
+   confirming no corruption). Completed run: all 5 conditions, 8022s.

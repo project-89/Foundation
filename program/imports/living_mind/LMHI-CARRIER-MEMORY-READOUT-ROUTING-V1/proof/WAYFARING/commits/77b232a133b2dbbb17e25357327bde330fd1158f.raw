@@ -1,0 +1,14 @@
+tree 4e0be244876b5810e04d752d4799292208e48709
+parent 9d1a94ecda911422d3a2a532fe76ba1fb5a3e0c9
+author Michael <m.sharpe@project89.org> 1784826002 -0700
+committer Michael <m.sharpe@project89.org> 1784826002 -0700
+
+R2.1 erratum: corrected severance boolean = True (machine verdict on committed data)
+
+Affirms original prereg SEVERANCE_CONFIRMED=false (over-strict straddle-uniformity clause, un-edited);
+states corrected SR-1 rule (collapse-to-chance + significant baseline drop) and recomputes a machine-
+checkable corrected boolean=True on the already-committed corruption results. Closes the fresh review's
+non-blocking recommendation so severance rests on an assert, not prose. No re-run, no data change.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

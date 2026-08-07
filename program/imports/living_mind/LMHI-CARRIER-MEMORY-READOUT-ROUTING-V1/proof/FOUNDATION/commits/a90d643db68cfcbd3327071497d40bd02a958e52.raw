@@ -1,0 +1,29 @@
+tree 78596a1602403926a926ea8c467eadb6e77808c8
+parent 21614aef4c57c453d155d00a6af936e03a3c7518
+author Michael <m.sharpe@project89.org> 1783367555 -0700
+committer Michael <m.sharpe@project89.org> 1783367555 -0700
+
+foundation: RESONANCE-ROUTING GATE COMMIT — the mechanism EXISTS on the substrate (frac_locked=1.00 at criticality, FTLE=−0.19 at the edge); referee's blocking defect fixed (free-running operator, not the contractive settle); prereg amended+pinned; the verdict fires against this commit
+
+THE REFEREE'S CATCH (blocking, now fixed): the rig injected ω into the T=0 PD-anchored settle — a
+contraction map (FTLE −1.3, frac_locked=0.00 at every scale) that damps oscillation by construction;
+the positive token was unreachable = a pre-doomed grid. FIX: the frequency channel now lives in the
+FREE-RUNNING finite-T noisy-Kuramoto operator (em.grad_H_dense, no anchor; the SAME operator that
+certified the memory edge τ_e=60) — key band carries the address, never anchored; value clamped;
+running phase read directly.
+
+MECHANISM-EXISTENCE EXHIBITED (the pre-gate deliverable, 36-cell sweep):
+  K_int=0.90 (critical) · Ω_SCALE=1.0 · |ω|∈[2.5,3.5] · D=0.3 · window=600
+  → frac_locked = 1.00, FTLE = −0.19: LOCKS AT THE EDGE.
+  The guard is now two-way real: 8 LOCKS+EDGE cells vs 9 genuinely chaotic cells (D=1.0 → FTLE +0.10,
+  correctly VOID) — locking needs resolvable addresses (|ω|≥2.5), low noise (D=0.3), ~600-step window.
+  ARCHITECTURE INSIGHT CONFIRMED IN THE OPERATORS: learning = anchored/equilibrium settle (EP);
+  memory + routing = free-running critical dynamics. The settle computes gradients; the flow computes.
+
+Rig re-plumbed to the free operator (grad/hess/FTLE/locking/controls/A-B-fixed-ω baseline re-measured
+on the SAME operator); readout ω-blindness + 4 both-way tokens untouched; all FROZEN-PENDING → PINNED;
+adjudicator positive gates on locked ∧ non-chaotic at the exhibited conditions. Smoke ALL PASS (28s):
+arnold ✓ recency-fails ✓ phase-sim-fails ✓ channel-off-fails ✓ same-word bit-identical ✓
+MECHANISM-LOCKS ✓. Prereg amendment ⚠-bannered. Projected verdict runtime ~3.4h.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

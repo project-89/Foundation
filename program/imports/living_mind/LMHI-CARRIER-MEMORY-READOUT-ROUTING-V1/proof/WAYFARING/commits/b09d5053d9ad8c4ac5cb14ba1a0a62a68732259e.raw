@@ -1,0 +1,32 @@
+tree ca7356030b16e4b838cf77483521c74cb1ac8bde
+parent c2a1dc51c9db487ec8bd15540e72eb15e00dc34a
+author Michael <m.sharpe@project89.org> 1776380480 -0700
+committer Michael <m.sharpe@project89.org> 1776380480 -0700
+
+Universal model anatomy scanner — single script, multi-axis sweetspot
+
+physics_pruning_threshold.py: added --device-map for multi-GPU models
+(Gemma 4 26B won't fit on one A100).
+
+NEW: scripts/universal_anatomy.py. Takes any HF transformer, runs forward-
+only activation capture, produces:
+  - Per-axis four-method consensus: eligibility elbow, PR degradation,
+    rate×coupling, k-means spectral gap
+  - Axes covered: attention heads, MLP channels, MoE experts, layers
+    (cross-layer d_eff)
+  - Output: anatomy.json, anatomy.md (human report), recipe.sh (launch cmd)
+  - Recipe generator maps consensus fractions to head tier + per-axis
+    pruning fractions and emits a ready-to-run full_pipeline_a100.py call
+
+Physics grounding: same BKT/fiber-bundle framework at every structural
+scale. τ_death = 0.96/√d reported as lower bound (necessary but not
+tight). Consensus of four independent methods gives the tight safe
+fraction.
+
+Motivated by IT pipeline failure: on Gemma 4 26B-A4B-it, Method 2 says
+52% channels safe but Method 3 says 9%. The 6× disagreement is the
+signal — IT models have low-energy-but-high-usage channels that PR-drop
+can't see but rate×coupling does. Safe recipe picks the conservative
+method, not the consensus average.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

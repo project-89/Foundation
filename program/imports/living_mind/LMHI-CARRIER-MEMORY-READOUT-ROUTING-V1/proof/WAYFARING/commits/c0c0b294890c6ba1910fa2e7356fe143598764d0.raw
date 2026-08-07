@@ -1,0 +1,57 @@
+tree 79c8c3eb960b379d335c3edaec8b825ef3cf3b14
+parent a50da1081062c09ad774889442f260124cbd0759
+author Michael <m.sharpe@project89.org> 1785568310 -0700
+committer Michael <m.sharpe@project89.org> 1785568310 -0700
+
+CATALOGUE-CONVERGENCE-1 AMENDMENT 2 (alone, code-free, NOT RUN — repairs 835cafbb by reference)
+
+Compact contract repair folding in the external review of a50da108: four runner-blocking defects
+(E1-E4) plus three precision repairs (P1-P3). Supersedes named clauses of amendment-1 835cafbb by
+clause/line; neither c004771a nor 835cafbb is edited in place.
+
+E1 THE FRESH SIX WERE NOT SIX HAMILTONIANS. Reproduced in numpy 2.3.4 before adopting: pool 77,
+default_rng(890731).choice(77,6,replace=False) -> indices [69,36,70,43,16,15] -> ((4,2),4804)
+((2,4),4804) ((4,2),5905) ((3,1),5905) ((1,4),3603) ((1,4),2402) = FOUR distinct twist pairs, (4,2)
+and (1,4) each twice. CLAIM REPRODUCES. Two further defects exposed: the string subtracts selected
+REALIZATIONS not Hamiltonians (it drew (2,4), an already-scored Hamiltonian), and the count is an
+artifact of an unstated enumeration order. FIX: FRESH-SAMPLE retired; six previously-unused twist
+pairs committed AS DATA with one frozen shift each -- ((1,3),0) ((1,4),1201) ((3,1),2402)
+((3,4),3603) ((4,1),4804) ((4,2),5905), reserve ((4,3),0). Exclusion set verified at source: the
+eight twist pairs ever built in this line (write_gate_2.py:192, superset of the 7 scored + anchor
+family, plus (2,1)) and the (4,4) pilot. Result labelled DESCRIPTIVE FRESH-HAMILTONIAN EVIDENCE
+ONLY; no family-wide rate from any set.
+
+E2 THE FROZEN-STRING CONTRACT WAS IMPOSSIBLE (835cafbb:283-284 kept strings byte-identical that
+contain the retired nested B5 / the retired word SATURATED). Complete replacement fenced strings
+supplied for BUDGET LADDER (six batches, fresh-disjoint B5, 1.6M demoted to a diagnostic),
+CENSUS-NESTING-FAIL (superset clause SCOPED TO B0-B4; B5 gets an emptiness-of-intersection
+assertion) and CENSUS-BUDGET-EXHAUSTED (the "NOT SATURATED for token purposes" clause voided);
+originals retired BY NAME.
+
+E3 PLATEAU COULD COEXIST WITH A DISCOVERY (835cafbb:130 omitted Method B's jitter arm).
+FROZEN-SEARCH-PLATEAU now requires ALL FOUR: (1) every selected AND fresh-Hamiltonian run complete
+on both methods; (2) B5 fresh-disjoint adds nothing; (3) NEITHER Method B arm adds anything, jitter
+included; (4) replicated search-party unions AGREE on identical Hamiltonians. Any new certified
+tuple defeats plateau regardless of which arm found it -- independence changes WEIGHT, never
+ADMISSIBILITY.
+
+E4 TIER-A "TWO INDEPENDENT LEGS" WAS FALSE. nb, n_swaps and len(tgts) all derive from one object,
+pack["basins"] (write_gate_2.py:387-394). The exact earned correction: leg 3 (target count) was
+REDUNDANT, entailed by leg 2 via len(tgts)=min(n_swaps,16); the two survivors are NONREDUNDANT BUT
+STATISTICALLY DEPENDENT, and the independent-corroboration claim is withdrawn.
+
+P1 novel fraction labelled size-normalized, NOT independent of catalogue size. P2 distinctness
+inequality re-oriented: SAME-TUPLE-DISTINCT-STATE is wrapped L2 >= 0.30; < 0.30 is the SAME-STATE
+condition (substrate_search.py:261). P3 path FROZEN = separate gated pilot on ((4,4),6006) then a
+COMMITTED BUDGET AMENDMENT before the main census; MAIN mode refuses without a hash-checked budget
+manifest at a frozen path, no fallback and no override.
+
+Plus the post-amendment frozen-string set, the runner contract (PILOT/MAIN modes, --self-check that
+touches no build_catalog or search), and a voided/superseded clause table.
+
+STILL NOT RUN: no cell built, no catalogue called, no search or relaxation executed. Pilot and main
+census both remain gated on an external BUILD review of a frozen runner. LM-R1 NOT OPENED, E7 0/12,
+WG2's abort not re-adjudicated.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

@@ -1,0 +1,51 @@
+tree dccf6b0fc25b5537a23e9a5c48329c87f7a32dc0
+parent 413d265d65cd15c8033f65f6e1e8ed56e7fc8e0c
+author Michael <m.sharpe@project89.org> 1785190924 -0700
+committer Michael <m.sharpe@project89.org> 1785190924 -0700
+
+synthesis: resonance/fold/self — RESONANCE-FAILS mechanised, sigma_omega squeeze, LIVING_ERODES is an amplitude artifact
+
+Adjudicates the lead's unified picture (memories-as-PLMs reawakened by resonance;
+thought as a re-entrant trajectory; K fast/slow; self as a deep attractor; fold/unfold
+as the memory primitive) against source.
+
+1. RESONANCE-AS-ADDRESSING: already tested (RESONANCE-FAILS, frozen) AND forbidden by a
+   newly named threshold squeeze. Selectivity requires sigma_omega above depinning; basin
+   survival requires it below. Same number. Measured on L=22 K=0.9: lambda_min 0.0729,
+   response gain 1.461, PINNED to machine zero up to 0.5, depins by 0.7; basin-confusion
+   at 0.178 (min inter-basin 0.260) / 0.858 (median 1.253). Independent agreement with the
+   frozen OMEGA_VEHICLE threshold sigma_omega ~ a = 0.25. Key/wire: RETRIEVAL only.
+   0/936 did NOT test resonant co-activation (it tested static phase splices delivered by
+   a contraction anchor) — so it does not falsify it, and it is not the binding constraint.
+   The surviving version of the lead's sentence is CONTENT resonance (cosine 0.999-1.000,
+   untrained), which the engine already computes and throws away (capital-weighted replay).
+
+2. FOLD AS KERNEL: two kernels — mass exactly flat, identity 1/m(a) with m(a) > a/2 in
+   200k/200k draws => power law exponent 1, non-stationary two-time. Clears the exponential
+   trap as a kernel; shipped state is capped at FOLD_BINS_MAX = 24. Wrong purchase anyway:
+   it supplies delay-like structure and zero gain.
+
+3. ★ living_K_step is a PURE SCALAR RESCALE (cos = 1.0 to 1e-16, R0_KBKT cancels, fixed
+   point ||K|| = 1, tau_e 32.8). Re-implementation of k_carrier Q3 with a renormalised arm:
+   frozen 0.769 / living 0.704 / living-renormalised 0.769, exact in 6/6 seeds.
+   LIVING_ERODES is a readout amplitude artifact. We have no forgetting kernel at all.
+
+4. UNFOLD names no fix for the conjugation wall: the direct test is NULL (-0.001,
+   byte-identical 25/25). The fold's failure was a GATE failure (top1 0.971); ours is a
+   RANK failure. Do not import the fix.
+
+5. SELF-AS-DEEP-BASIN: as specified L2 makes thinking harder — Def 5.1 fixed point, Def 5.2
+   depth x width, Pathological Case 2 "Rigidity" ten lines later; replay polishes, does not
+   carve. NOT FOUND anywhere in scope: a self formulated as an invariant / conserved
+   quantity / slow manifold rather than a point.
+
+6. Built/off/absent chain, link by link, file:line — including consolidate() having ZERO
+   production call sites (all callers are #[cfg(test)]).
+
+7. Queue: does not displace NAR-1 Stage A; adds R1 (reactivation crossing, ~2h) and one
+   NAR-1 prereg amendment (pin and report loop gain rather than inheriting living_K_step's
+   ||K||=1 homeostat).
+
+DEV tier. No Living-Mind rung. Read-only on all repos.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

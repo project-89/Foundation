@@ -1,0 +1,26 @@
+tree 7d3f2cfcfa434c8d2accc62f426e1e99f233362c
+parent 9fe60b1a98c0cec0aa3cc470446023920a46bc5b
+author Michael <m.sharpe@project89.org> 1785534229 -0700
+committer Michael <m.sharpe@project89.org> 1785534229 -0700
+
+WRITE-GATE-2 RESULTS: WRITE2-CEILING-SPARSE -- viability 1/40, and the (2,2) family is survivorship-selected
+
+Token WRITE2-CEILING-SPARSE (pre-committed 25%).  40/40 candidates built, Tier-A 2/40, GATE-0 1/40,
+K=5 required.  No endogenous arm scored; no WRITE-GATE-* token emitted; LM-R1 stays NOT OPENED, E7
+stays 0/12, WRITE-ENGAGE stays UNADJUDICATED (not refuted).
+
+The finding, decomposed: 34/40 die on "exactly 8 certified basins", 4/6 more on ">= 32 part-swaps"
+(one of them at 31), 1/2 on GATE-0.  Sharpest result: the five FRESH (2,2) shifts gave 3/4/5/5/4
+basins while the five shifts this line already uses gave 8/8/8/8/8 -- the published cell family is
+survivorship-selected and the prereg's own 1-in-3 expectation inherited that selection.
+
+Confirmed on live data, both declared in advance: GATE-0 legs 2 and 3 are coupled (oracle null
+p=0.6755 at 2/16, p=0.0247 at 4/16); and A1 ALWAYS clears the RELATIVE learning clause on both
+Tier-A cells (rel 1.000 and 0.500), dying only on kept -- the conjunction is the only thing holding
+that bar up.
+
+Path artifacts complete and clean: bytecode audit CLEAN, de-designation NO LEAK (W 0/272 identical,
+A0 128/272 differs), custody fires on A0 through its real path, T1-T5 clean, abort exercised twice.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

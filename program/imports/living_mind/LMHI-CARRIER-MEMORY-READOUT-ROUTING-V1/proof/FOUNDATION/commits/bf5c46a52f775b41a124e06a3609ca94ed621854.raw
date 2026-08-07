@@ -1,0 +1,37 @@
+tree 66e3ffab8916e1fdff43703658a11f9c52b8ba60
+parent c39087d1453fee45a9216d9f005d34549e47c9d0
+author Michael <m.sharpe@project89.org> 1784438298 -0700
+committer Michael <m.sharpe@project89.org> 1784438298 -0700
+
+LM-HELLO: two disclosed rig fixes (D6/D7) + DEVELOPMENT readout (FAIL/pairing-independent, diagnostic)
+
+Calibration surfaced two rig-conditioning bugs (found BEFORE the frozen verdict,
+fixed, disclosed as prereg D6/D7; bars and arms UNCHANGED):
+  D6 the finiteTempEP mouth gradient carries an explicit beta temperature factor;
+     the delta-rule step is set beta-independent (grad/=beta), same for all arms.
+  D7 (load-bearing) the +-beta nudge was double-counted: emt.nudge_force_R folds
+     beta into the force AND the settle applies lam=+-beta, so the effective nudge
+     was ~beta^2 and the nudged equilibrium collapsed onto the free one -> the
+     K-contrast vanished (|dK|=0 EXACTLY). Fixed with a single-beta raw nudge
+     (nudge_force_R_raw); K now moves and the two-settle contrast is non-degenerate.
+
+DEVELOPMENT readout (2 seeds, ungated --dev; NOT a frozen verdict):
+  chance 0.25; teacher 0.999; pooled linear probe 0.573; BPTT feasibility ceiling
+  0.530 (feasible); a fresh oracle probe on the terminal lattice features also
+  reaches 0.53 (information IS in the settled state, not washed out).
+  Arms: full 0.418 [0.313,0.523] > frozen_k 0.338 [0.313,0.363] but == shuffle
+  0.408 [0.313,0.503]  ->  FAIL / PAIRING-INDEPENDENT.
+  Diagnostic: the physics-legal K-learning CAN drive the substrate to the feature
+  ceiling (seed-1 full 0.523 ~= 0.53, beats the readout-only reservoir), but
+  pairing-INdependently (shuffle ties) -> generic feature-conditioning, NOT
+  teacher-content-specific acquisition; and the lattice features (0.53) do not beat
+  the static pooled probe (0.573) here. Points at target-selectivity (temporal
+  credit) + a reservoir-insufficient regime.
+
+Gradchecks: mouth EXACT (cos 1.000000, res 1.6e-11); K-EP contrast
+DERIVED-approximate (cos 0.92 smoke, sign confirmed vs FD, config-dependent gate
+cos>=0.5). Reachability 5/5. Control plane PASS (27 claims, 11 packets).
+No frozen token; fresh referees + >=5 seeds required before any freeze.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

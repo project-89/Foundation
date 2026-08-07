@@ -1,0 +1,165 @@
+# FOLD-ADDRESSING — content-frame vs self-query vs threshold — 2026-07-20
+
+Prereg: `FOLD_ADDRESSING_DESIGN_2026-07-20.md` (frozen before any statistic).
+Follow-on to `RETRIEVAL_SECTOR_FEASIBILITY_2026-07-20.md` gap #1 — the unfold
+trigger fired in **0 / 25** paraphrased-fact cells.
+
+Testbed unchanged: v12 `model_q3km.gguf` (known-bad), fold-kv `llama-cli`
+(b8700-ffd043911), `--fold-kv --fold-exact-window 256 --fold-unfold
+--fold-unfold-span 16`, `--temp 0`, 5 probes × 5 fold depths.
+
+## TL;DR verdict
+
+**The 0/25 was a THRESHOLD miss, not an addressing miss.** The trigger's top-1
+retained row was already **on the needle in ~97% of scored steps in every arm,
+including the shipped baseline** — the fact's own key wins the cosine argmax on
+a paraphrased question. It just never reached the shipped `tau = 0.52`
+(achievable best ≈ 0.44–0.49). Dropping tau to 0.40 recovers **22–25 of the 25
+dead cells** at 93–97% needle precision.
+
+Of the two pre-registered Tier-1 fixes:
+
+- **CONTENT-FRAME: NULL.** Comparing in the unroped frame changed mean best
+  cosine by **−0.001** (0.4433 vs 0.4443) and produced **byte-identical
+  generations in 25/25 cells**. RoPE was never the barrier.
+- **SELF-QUERY: WEAK POSITIVE, addressing-only.** +0.008 mean cosine; on its
+  own it does not clear 0.52 either (0/25), but combined with tau = 0.40 it
+  takes fire rate from 22/25 to **25/25** and rescues the shallow-depth cells
+  the baseline misses.
+
+Neither fix "rescues semantic unfold" by itself. **Threshold does**, and
+self-query is a real but second-order addressing aid on top of it.
+
+## Head-to-head (25 cells per arm, paired on identical prompts)
+
+"fire" = the trigger cleared tau at least once in the cell. "correct-needle" =
+a cleared hit whose row position falls inside the fact span. "precision" =
+fraction of ALL cleared hits landing on the needle. "top1-on-needle" = fraction
+of scored steps whose argmax row was on the needle, **independent of tau**.
+
+| arm | frame | query | tau | fire | correct-needle | precision | mean best cos | top1-on-needle |
+|---|---|---|---|---|---|---|---|---|
+| baseline (shipped) | roped | paraphrase | 0.52 | **0/25** | 0/25 | — | 0.4443 | **0.971** |
+| content | unroped | paraphrase | 0.52 | 0/25 | 0/25 | — | 0.4433 | 0.977 |
+| selfq | roped | +note-to-self | 0.52 | 0/25 | 0/25 | — | 0.4518 | 0.982 |
+| content+selfq | unroped | +note-to-self | 0.52 | 0/25 | 0/25 | — | 0.4518 | 0.985 |
+| **baseline_tau40** | roped | paraphrase | 0.40 | **22/25** | **22/25** | 0.927 | 0.4540 | 0.948 |
+| **content_tau40** | unroped | paraphrase | 0.40 | 22/25 | 22/25 | 0.973 | 0.4557 | 0.980 |
+| **selfq_tau40** | roped | +note-to-self | 0.40 | **25/25** | **25/25** | 0.946 | 0.4687 | 0.961 |
+
+Fire (correct-needle) by fold depth — the distractor-growth axis:
+
+| arm | d=128 | d=512 | d=1024 | d=2048 | d=4096 |
+|---|---|---|---|---|---|
+| all tau=0.52 arms | 0/5 (0) | 0/5 (0) | 0/5 (0) | 0/5 (0) | 0/5 (0) |
+| baseline_tau40 | 2/5 (2) | 5/5 (5) | 5/5 (5) | 5/5 (5) | 5/5 (5) |
+| content_tau40 | 2/5 (2) | 5/5 (5) | 5/5 (5) | 5/5 (5) | 5/5 (5) |
+| selfq_tau40 | **5/5 (5)** | 5/5 (5) | 5/5 (5) | 5/5 (5) | 5/5 (5) |
+
+Against the prereg bars: **SEMANTIC-ADDRESSING-RESCUED fires** (fire ≥ 0.6 and
+correct-needle ≥ 0.4) — but for the tau arms, which were a declared deviation,
+NOT for either pre-registered frame/query fix at the shipped tau. Both
+pre-registered arms are **FAIL / preserved negatives at tau = 0.52**.
+
+## Reading the two fixes
+
+**(1) Content frame — refuted, and the mechanism explains why.** The retained
+store already holds unroped content-frame keys; `unfold_index_sync` ropes them
+only to build the index. Moving both sides (index and query capture) to the
+unroped frame is a genuine frame change — verified active by explicit log lines
+on both sides — yet the score moves by ~0.001 and the top-1 row is unchanged.
+The reason RoPE cancels here: with NEOX rope the surviving cosine between a
+question at pos ~1000 and a fact at pos ~10 is carried almost entirely by the
+LOW-frequency dim pairs, whose rotation angle over that gap is small, while the
+high-frequency pairs are already decorrelated in both frames. Removing rope
+therefore neither adds nor destroys signal. **Position warp is not what
+suppresses paraphrase similarity.**
+
+**(2) Self-query translation — works, and works for an unflattering reason.**
+The model's own note-to-self is often factually WRONG on this known-bad
+artifact — for `kuramoto` it produced *"a mathematical framework used in
+computational chemistry to describe the movement of atoms and molecules"*, and
+`rosetta_stone` / `younger_dryas` degenerated into hyphen-salad. It still
+raised the trigger score and rescued the shallow cells. So the mechanism is
+**surface-form and domain-adjacency**, not correctness: appending any
+encyclopedic-register sentence about the topic moves the query toward the
+stored phrasing. That is a real addressing win and also a warning — it will
+happily raise the score for a confidently wrong reformulation.
+
+**(3) The finding neither hypothesis predicted.** The sub-tau instrument added
+for this run (`unfold subtau` / `PROMPT-TAIL subtau` log lines, printed when
+NOTHING clears tau) shows the shipped baseline already ranks the fact's own row
+first on 97.1% of scored steps at every depth out to 4096. The addressing was
+never broken. `tau = 0.52` was tuned on the **verbatim-codeword** regime, where
+a near-exact query hits ~0.6+; a paraphrase tops out ~0.49. One threshold
+serves two regimes and only the verbatim one is inside it.
+
+## Precision / false-fire cost as distractors grow
+
+False fires (cleared hits landing in the distractor region) at tau = 0.40 are
+**7.3%** (baseline), **2.7%** (content-frame), **5.4%** (self-query). They do
+not grow with depth over 128 → 4096: the deep cells fire 5/5 correct, and the
+only cells that fail to fire at all are the SHALLOWEST (d=128, 2/5) where too
+few rows have been evicted into the retained store to score against. Content
+frame's one measurable benefit is here — it is the most precise of the three
+(0.973) — but it is a precision refinement on an already-working addressing
+path, not the rescue it was proposed as.
+
+## What this does NOT show (honest boundaries)
+
+- **Answer quality is NOT adjudicated by this run.** The keyword-hit metric
+  moved against the firing arms (3.08 → 1.36 mean hits, 16/25 cells worse),
+  but `-n 128` truncates most generations inside the model's thinking preamble,
+  so the metric is dominated by how far into the preamble the cut lands. Cells
+  that did complete look no worse (the d=1024 kuramoto tau-40 cell reproduces
+  "coupled phase oscillators" verbatim from the notes where the baseline cell
+  does not). **Whether correct firing improves the answer is OPEN and needs a
+  longer-budget rerun** — do not read the −1.72 as harm, and do not read the
+  verbatim example as benefit.
+- Absent-claims ("the notes do not contain this") fall 13/25 → 3/25 with
+  firing, which is directionally consistent with grounding, on the same
+  truncation-limited generations.
+- This is an **ADDRESSING** result only. It says nothing about the N2 SPINE H2
+  negative (commit ee495530: the completion organ LOST to cosine at retrieval
+  discrimination). Nothing here revives H2 — if anything it strengthens it, by
+  showing plain cosine addressing was already ~97% correct.
+- One model, one fact per context, single-needle. **Multi-fact interference at
+  a lowered tau is untested and is the obvious next failure mode**: tau = 0.40
+  with k competing facts is exactly the regime the C4-MN top-K fix was written
+  for, and it was not exercised here.
+- `content_selfq` at tau = 0.40 was not run (7 arms × 25 was the budget).
+
+## Remaining gaps toward deployment
+
+1. **Regime-aware tau, not a lower global tau.** 0.40 fixes paraphrase and
+   almost certainly loosens the verbatim regime's precision. The right shape is
+   a per-query-type or adaptive threshold (e.g. tau relative to the score
+   distribution over retained rows this step), not a new constant.
+2. **Answer-quality adjudication** at full generation budget — the open item
+   above. Until then the win is "the right span is now resident", not "the
+   answer is better".
+3. **Multi-fact precision at low tau** (see boundaries).
+4. **Span sizing** — unchanged from the feasibility gap list; ±16 rows is far
+   smaller than a paragraph fact, so even a correct fire re-uploads a fragment.
+5. Unchanged carry-overs: GGUF-path KV persistence, Metal SIGABRT hardening,
+   C3-L no-op.
+
+## Files
+
+- `docs/analysis/FOLD_ADDRESSING_DESIGN_2026-07-20.md` — prereg + bars.
+- `docs/analysis/fold_addressing_2026-07-20.json` — all 175 cells (7 arms × 25),
+  every trigger score line incl. sub-tau, per-cell generations.
+- `scripts/analysis/fold_addressing.py` — driver (imports the feasibility
+  battery from `retrieval_depth.py` so the cells are the same 25).
+- llama.cpp branch `fold-kv`: content-frame addressing behind
+  `LLAMA_FOLD_UNFOLD_CONTENT_FRAME=1` (`src/models/gemma4-iswa.cpp` pre-rope
+  query capture + `src/llama-kv-cache-fold.cpp` unroped index), and the sub-tau
+  score instrument. Both off by default; shipped behaviour unchanged.
+
+### Instrumentation note (affects how the 0/25 was read)
+
+`llama-cli` gates `LLAMA_LOG_INFO` behind `-v`. The feasibility driver did not
+pass `-v`, so its "no `PROMPT-SIDE trigger` log ever appeared" observation was
+partly an artefact of log suppression. Its **0/25 outcome-change** result is
+unaffected and is confirmed here: at the shipped tau nothing fires, in any
+frame, with any query rewriting.

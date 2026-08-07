@@ -1,0 +1,15 @@
+tree 2571987d4094e1b4ab56be14c762c2acddd0f8e1
+parent dc159ce891e10e7efc24c86969777da2ca2f0599
+author Michael <m.sharpe@project89.org> 1784619440 -0700
+committer Michael <m.sharpe@project89.org> 1784619440 -0700
+
+two-variable substrate: gated fast/slow split MOVES the irreducible frontier (Q1-Q5)
+
+Gated fast register: persist 0.75, catalogue kept 8/8, arrival 1.000 -- the exact bar
+0 single-variable cells met. Shared additive split = single-var (max|Delta|=1.8e-15),
+reproduces frontier. Content-dependent (held 0.75 vs no-hold 0.000, first content write).
+Capacity ~1, working-memory decay clean. Consolidation into shared slow medium FAILS,
+rehearsal not load-bearing -> next frontier = segregated (dedicated non-shared) slow store.
+Negatives preserved. Prereg 33ab79b1.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

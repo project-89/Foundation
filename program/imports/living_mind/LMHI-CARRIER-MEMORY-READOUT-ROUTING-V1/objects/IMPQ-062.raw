@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""
+COMPOSITION-REPAIR R2.1 -- carrier-corruption ablation harness (EXP-LT-217, dev tier).
+
+WHY: the composition repair (composition_repair.py @ 91ad94dd) is scientifically accepted
+(advreview eeab5ba4 = SURVIVES-NARROW). GT's one open gap: the decisive severance evidence -- the
+carrier-corruption ablation that proves each decoder reads the PHYSICAL CARRIER, not an ambient
+truth-local -- ran only in /tmp and was never committed. This harness makes that evidence real,
+reproducible, and in-repo, across ALL 6 seeds, both corruption modes, paired CI90, raw per-seed.
+
+It REUSES the committed repair VERBATIM: it imports composition_repair and calls its build_manifests,
+geometry, run_life, WIRING, SEEDS, N_EP, paired_ci, and the decoders read_order_su2 / read_value_by_fact.
+It does NOT modify composition_repair.py. Corruption is injected by rebinding the two module-level
+decoders on the imported module immediately before the FULL arm runs; every other organ + the manifest
+are byte-identical to the committed run.
+
+PASS RULE (carrier-corruption ablation -- severance is PROVEN only if ALL of this holds):
+Run the committed repair's FULL arm over all 6 seeds x 16 episodes (manifest 29d99ddc, reusing
+composition_repair.py's helpers and manifest VERBATIM), under two independent corruption modes:
+  MODE-CARRIER: just before decode, replace the real post-delay SU(2) carrier state a_state AND the
+    coupling matrix K with a corrupted carrier (constant AND randomized variants); the real decode
+    logic then runs UNCHANGED on the corrupted carrier.
+  MODE-CLAMP: force each decoder's output to a constant (order -> (0,1); value -> 0).
+A per-seed output "COLLAPSES TO CHANCE" iff |mean - chance| < 0.10 AND the paired CI90 of the per-seed
+values against the chance constant straddles 0 (lo <= 0 <= hi), with chance = 0.50 for order_ok and
+chance = 1/6 for content_ok. MODE-CARRIER collapses iff BOTH the constant and randomized variants collapse.
+SEVERANCE_CONFIRMED := order_ok collapses to chance AND content_ok collapses to chance, under
+MODE-CARRIER AND under MODE-CLAMP (both decoders, both modes). Report the paired CI90 of the uncorrupted
+FULL baseline minus each corrupted arm (must be a large positive drop) and the raw per-seed values.
+DEFECT / SEVERANCE RE-OPENED := if under carrier corruption ANY output does NOT collapse to chance, an
+ambient truth-local is feeding that decode; the severance is NOT proven and must be reported plainly.
+
+Run: python3 composition_repair_corruption.py
+"""
+import os, sys, json, platform, subprocess
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import composition_repair as CRR   # reuse helpers / manifest / run_life VERBATIM
+
+CHANCE_ORDER = CRR.CHANCE_ORDER    # 0.5
+CHANCE_VAL   = CRR.CHANCE_VAL      # 1/6
+N            = CRR.N
+TOL          = 0.10
+OUT          = os.path.join(HERE, "composition_repair_corruption_results.json")
+
+ORIG_ORDER = CRR.read_order_su2
+ORIG_VALUE = CRR.read_value_by_fact
+
+# -------------------------------------------------------------- corruption installers
+def install_mode_carrier(rng, randomized):
+    """MODE-CARRIER: replace the ACTUAL post-delay carriers (SU(2) state a_state, coupling K) with a
+    corrupted carrier just before decode; the REAL decode logic then runs UNCHANGED on the corruption."""
+    def bad_order(a_state, emb, tokens=(0, 1)):
+        a_bad = rng.standard_normal(3) if randomized else np.ones(3, dtype=float)
+        return ORIG_ORDER(a_bad, emb, tokens=tokens)            # real decode on corrupted carrier
+    def bad_value(K, addr, patterns, rng2, reps=CRR.RECALL_REPS):
+        if randomized:
+            Kb = rng.standard_normal((N, N)); Kb = 0.5 * (Kb + Kb.T)
+        else:
+            Kb = np.ones((N, N), dtype=float)
+        np.fill_diagonal(Kb, 0.0)
+        return ORIG_VALUE(Kb, addr, patterns, rng2, reps=reps)  # real decode on corrupted carrier
+    CRR.read_order_su2 = bad_order
+    CRR.read_value_by_fact = bad_value
+
+def install_mode_clamp():
+    """MODE-CLAMP: force each decoder's OUTPUT to a constant."""
+    def clamp_order(a_state, emb, tokens=(0, 1)):
+        return (0, 1)
+    def clamp_value(K, addr, patterns, rng2, reps=CRR.RECALL_REPS):
+        return 0
+    CRR.read_order_su2 = clamp_order
+    CRR.read_value_by_fact = clamp_value
+
+def restore():
+    CRR.read_order_su2 = ORIG_ORDER
+    CRR.read_value_by_fact = ORIG_VALUE
+
+# -------------------------------------------------------------- run one arm (FULL) over 6x16
+def run_full_arm(M, label):
+    """Per-seed means of order_ok / content_ok / reads_after_seal for the FULL arm."""
+    order_ps, content_ps, reads = [], [], 0
+    for seed in CRR.SEEDS:
+        geo = CRR.geometry(seed)
+        oo, cc = [], []
+        for ep in range(CRR.N_EP):
+            r = CRR.run_life(M[(seed, ep)], "FULL", geo, seed)
+            oo.append(r["order_ok"]); cc.append(r["content_ok"]); reads += r["reads_after_seal"]
+        order_ps.append(float(np.mean(oo))); content_ps.append(float(np.mean(cc)))
+    print(f"  [{label}] order={np.mean(order_ps):.3f} content={np.mean(content_ps):.3f} "
+          f"reads_after_seal={reads}", flush=True)
+    return dict(order_ok=order_ps, content_ok=content_ps, reads_after_seal=reads)
+
+# -------------------------------------------------------------- verdict helpers
+def collapses_to_chance(per_seed, chance):
+    m = float(np.mean(per_seed))
+    c = CRR.paired_ci(per_seed, [chance] * len(per_seed))     # (mean_diff, lo, hi)
+    lo, hi = float(c[1]), float(c[2])
+    collapsed = bool(abs(m - chance) < TOL and lo <= 0.0 <= hi)
+    return collapsed, m, lo, hi
+
+def drop_vs_baseline(baseline_ps, corrupt_ps):
+    c = CRR.paired_ci(baseline_ps, corrupt_ps)               # baseline - corrupt
+    return float(c[0]), float(c[1]), float(c[2])
+
+# -------------------------------------------------------------- main
+def main():
+    print("[R2.1] carrier-corruption ablation -- reuses composition_repair.py VERBATIM", flush=True)
+    M, mhash = CRR.build_manifests(CRR.SEEDS, CRR.N_EP)
+    assert mhash.startswith("29d99ddc"), f"manifest drift! got {mhash[:16]}"
+    print(f"[manifest] hash={mhash[:16]} (matches committed repair)", flush=True)
+
+    # uncorrupted FULL baseline (same process)
+    restore()
+    base = run_full_arm(M, "BASELINE-FULL")
+
+    arms = {}
+    # MODE-CARRIER: constant + randomized variants
+    for variant in ("constant", "randomized"):
+        install_mode_carrier(np.random.default_rng(7777), randomized=(variant == "randomized"))
+        arms[f"carrier-{variant}"] = run_full_arm(M, f"MODE-CARRIER/{variant}")
+        restore()
+    # MODE-CLAMP
+    install_mode_clamp()
+    arms["clamp"] = run_full_arm(M, "MODE-CLAMP")
+    restore()
+
+    # ---- verdicts ----
+    detail = {}
+    for name, a in arms.items():
+        o_col, o_m, o_lo, o_hi = collapses_to_chance(a["order_ok"], CHANCE_ORDER)
+        c_col, c_m, c_lo, c_hi = collapses_to_chance(a["content_ok"], CHANCE_VAL)
+        od0, od1, od2 = drop_vs_baseline(base["order_ok"], a["order_ok"])
+        cd0, cd1, cd2 = drop_vs_baseline(base["content_ok"], a["content_ok"])
+        detail[name] = {
+            "order_ok_mean": o_m, "order_collapses_to_chance": o_col,
+            "order_vs_chance0.5_ci90": [o_lo, o_hi], "order_per_seed": a["order_ok"],
+            "content_ok_mean": c_m, "content_collapses_to_chance": c_col,
+            "content_vs_chance0.167_ci90": [c_lo, c_hi], "content_per_seed": a["content_ok"],
+            "baseline_minus_corrupt_order_ci90": [od0, od1, od2],
+            "baseline_minus_corrupt_content_ci90": [cd0, cd1, cd2],
+            "reads_after_seal": a["reads_after_seal"],
+        }
+
+    carrier_ok = all(detail[f"carrier-{v}"]["order_collapses_to_chance"] and
+                     detail[f"carrier-{v}"]["content_collapses_to_chance"]
+                     for v in ("constant", "randomized"))
+    clamp_ok = (detail["clamp"]["order_collapses_to_chance"] and
+                detail["clamp"]["content_collapses_to_chance"])
+    SEVERANCE_CONFIRMED = bool(carrier_ok and clamp_ok)
+    # DEFECT flag: any carrier-corruption output that did NOT collapse
+    defect = not carrier_ok
+
+    env = {
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "git_sha": subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE,
+                                  capture_output=True, text=True).stdout.strip(),
+        "manifest_hash": mhash,
+        "prereg": "COMPOSITION_REPAIR_R2.1_PREREG_2026-07-23.md (committed ALONE and FIRST, pre-execution)",
+        "reuses": "composition_repair.py @ 91ad94dd (helpers/manifest/run_life VERBATIM, unmodified)",
+    }
+    res = {
+        "SEVERANCE_CONFIRMED": SEVERANCE_CONFIRMED,
+        "severance_re_opened_defect": defect,
+        "mode_carrier_both_variants_collapse": carrier_ok,
+        "mode_clamp_collapse": clamp_ok,
+        "chance": {"order_ok": CHANCE_ORDER, "content_ok": CHANCE_VAL, "tol": TOL},
+        "baseline_full": {"order_ok_mean": float(np.mean(base["order_ok"])),
+                          "content_ok_mean": float(np.mean(base["content_ok"])),
+                          "order_per_seed": base["order_ok"], "content_per_seed": base["content_ok"],
+                          "reads_after_seal": base["reads_after_seal"]},
+        "arms": detail,
+        "environment": env,
+    }
+    json.dump(res, open(OUT, "w"), indent=2, default=float)
+    print("\n=== VERDICT ===", flush=True)
+    print(json.dumps({
+        "SEVERANCE_CONFIRMED": SEVERANCE_CONFIRMED,
+        "severance_re_opened_defect": defect,
+        "mode_carrier_both_variants_collapse": carrier_ok,
+        "mode_clamp_collapse": clamp_ok,
+        "order_means": {k: round(detail[k]["order_ok_mean"], 3) for k in detail},
+        "content_means": {k: round(detail[k]["content_ok_mean"], 3) for k in detail},
+        "baseline": {"order": round(float(np.mean(base["order_ok"])), 3),
+                     "content": round(float(np.mean(base["content_ok"])), 3)},
+    }, indent=1), flush=True)
+    print(f"[env] python={env['python']} numpy={env['numpy']} git={env['git_sha'][:12]}", flush=True)
+    print("DONE", flush=True)
+
+if __name__ == "__main__":
+    main()

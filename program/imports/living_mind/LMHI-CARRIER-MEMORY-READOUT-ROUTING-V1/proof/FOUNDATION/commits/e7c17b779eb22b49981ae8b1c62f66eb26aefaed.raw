@@ -1,0 +1,55 @@
+tree 9bd5975f91a77f1c285ea0d5e3c2d5b503a06a77
+parent 324b0f0c068008c9302621d097428a2246d58935
+author Michael <m.sharpe@project89.org> 1786052158 -0700
+committer Michael <m.sharpe@project89.org> 1786052158 -0700
+
+LM-CORE-RIG: causal cohort RESULT -- full pass, BODY -> development_demonstration
+
+The frozen cohort ran once, no tuning. Seeds 271828 / 3141593 / 6180340
+(disjoint from every burned seed), n = 8, h = 0.01, 1200 steps, 3602 events per
+run exactly as A4 freezes them.
+
+T1 exact float64 descent   PASS -- 0 positive deltas in 3 x 1200 transitions.
+                                  650 / 542 / 618 steps are exactly flat: the
+                                  honest statement remains NON-INCREASING then
+                                  float64-stationary, not strictly descending.
+T2 final ||grad|| <= 1e-8  PASS -- 4.01e-14 / 8.62e-14 / 2.43e-14.
+T3 fresh-process digest    PASS -- trajectory_sha256 reproduced by a fresh
+                                  process via CLI on all three seeds, while
+                                  record_sha256 differs on all three exactly as
+                                  A1 predicts (the nonce is in one and not the
+                                  other).
+T4 six resealed forgeries  PASS -- all six rejected, and all six first pass the
+                                  rig's structural validation, so it is
+                                  recompute-and-compare that catches them and
+                                  not a stale digest. F-c dies in stage 1 as
+                                  required; F-e dies at the first non-Euler
+                                  transition, step 1, as required.
+T5 independent walker      PASS -- 3/3 scoring runs pass, 2400 receipts followed
+                                  per run; the transcribed negative fixture
+                                  FAILS on the grammar (it was given a valid
+                                  nonce on purpose so it could not be dismissed
+                                  on a custody technicality).
+NC dynamics controls       PASS -- ascent violates T1 on 1200/1200 transitions
+                                  per seed; h = 2.5 with the per-instance A7
+                                  assertion (h/h_max = 103.7 / 104.6 / 107.6)
+                                  violates T1 on 620 / 641 / 626.
+
+BODY moves to development_demonstration. independent_validation stays
+not_reviewed, integration_status stays not_integrated, counts_toward_gate stays
+false -- the results review has not happened.
+
+implementation_status deliberately NOT changed: a new vocabulary term would mean
+editing rig.py after the scoring run, and the raw records embed rig.py's exact
+source bytes under A5. A committed record whose embedded source disagrees with
+the tree is worth more damage than a status string is worth. Disclosed in
+known_defects, along with the fact that this transition itself invalidates the
+organ_adapter_registry_sha256 recorded in the results -- unavoidable for any
+post-run transition, since the run necessarily predates the status it
+authorizes.
+
+The re-promotion guard in test_substrate_seam.py now asserts the new tier and
+carries the reason. It demanded a preregistered, causally traced replacement
+experiment; it got one.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

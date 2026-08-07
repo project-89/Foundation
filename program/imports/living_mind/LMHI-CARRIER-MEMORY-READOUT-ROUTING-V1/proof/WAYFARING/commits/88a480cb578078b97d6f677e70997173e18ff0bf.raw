@@ -1,0 +1,15 @@
+tree 9c72193dec0e11f1ec7f216c81c38836373ad06b
+parent a3e5f1ad08c30831b743f816b5ca1cba58e62ccc
+author Michael <m.sharpe@project89.org> 1784570754 -0700
+committer Michael <m.sharpe@project89.org> 1784570754 -0700
+
+targeted-CLR: switch to a2-highgpu-2g spot (A100-80G quota=0), device_map, disk cleanup
+
+Preflight: NVIDIA_A100_80GB quota=0 -> a2-ultragpu-1g unavailable. A100-40G
+(preemptible limit 64) available -> a2-highgpu-2g (2xA100-40G device_map=auto),
+the proven v12 hardware. SPOT-ONLY (on-demand $8/hr busts $40 gate; ALLOW_ONDEMAND
+override). Fix protective KL device placement for sharded lm_head (bind to
+out.logits.device). Per-arm VM disk cleanup (f16/q3km/exported -> GCS then rm).
+Est spot cost ~$21 < $40 gate.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

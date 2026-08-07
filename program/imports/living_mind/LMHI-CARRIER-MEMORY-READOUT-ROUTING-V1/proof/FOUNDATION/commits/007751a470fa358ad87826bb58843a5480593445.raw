@@ -1,0 +1,13 @@
+tree 2b1069058cb803840012cef186c99fee84e3ac32
+parent eecb113923418f986ae961bc53ac90f27ee3634a
+author Michael <m.sharpe@project89.org> 1784495933 -0700
+committer Michael <m.sharpe@project89.org> 1784495933 -0700
+
+lm_hello v4: PRE-CHECK B prereg — the dual frozen-oracle task gate (BindTask,
+weighted mod-sum k-ary binding, matched torus S/R media reused from wave-1)
+
+Freezes the task family (BIND3/BIND4/BIND4-DEEP), substrate (dense-learnable
+BPTT arm + matched structured/random torus media reused from
+binding_by_relaxation.py), the dual-gate procedure and both-way tokens
+(GATE-PASS / GATE-FAIL-INFEASIBLE / GATE-FAIL-RESERVOIR-SUFFICIENT /
+AMBIGUOUS), before any statistic is run. No lm_hello v1/v2/v3 file is edited.

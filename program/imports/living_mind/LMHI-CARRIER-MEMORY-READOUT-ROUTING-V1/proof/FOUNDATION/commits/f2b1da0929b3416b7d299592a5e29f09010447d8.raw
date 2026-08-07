@@ -1,0 +1,30 @@
+tree c9e1baeadf6bf21ffbf17bf354c01e39238ea820
+parent ef9a11d1d253ea88b4ed1d1752827ab766d4ef6b
+author Michael <m.sharpe@project89.org> 1783568797 -0600
+committer Michael <m.sharpe@project89.org> 1783568797 -0600
+
+foundation: KERNEL →128 — THE BINDING ATOM machine-checked + MULTIBAND verdict (both questions NEGATIVE, honestly)
+
+THE BINDING ATOM (+4 nodes, BindingRelaxation.lean; independently gate-verified: lake green 8532 jobs,
+gen_views 128 all-proven⊆allowlist no-sorry rung-clean): the operation every rig performs is now kernel
+math. (i) clamping commutes with the flow — the free sites descend the RESTRICTED energy H_S
+(restrictedEnergy_hasGradientAt); (ii) CONVERGENCE — the clamped flow's ω-limit ⊆ critical set of H_S
+via the existing LaSalle machinery (binding_omegaLimit_subset_critical); (iii) UNIQUENESS on the
+high-coherence branch — CONDITIONAL on a NAMED strict-convexity hypothesis StrictMonoGradOn on the
+aligned basin C, NEVER global (XY is non-convex globally — frustration), no derived value in the binder
+(anti-circularity trivially clean). This is the Lean content of the binding rig's punch-1 fix (anchored
+clamps ⇒ unique answer ⇒ "joint satisfaction" well-defined). Docs: BINDING_ATOM_LEAN + the two scoping
+docs (MULTIBAND_LEAN_OBLIGATIONS: EP-band-agnostic FREE / product-lift CHEAP / cross-band DEEP;
+CAPACITY_GENERATION_MATH: m^D combinatorics + rolling-generation contraction condition, reconciled
+with DEPTH-NEUTRAL — representational ceiling ≠ dynamical storage).
+
+MULTIBAND VERDICT (gate 8cc98f5, both frozen tokens NEGATIVE — clean, pre-cert passed): Q1 CAPACITY =
+BANDS-EQUIVALENT-TO-SITES (knee MB=SB=1.0, ratio 1.00, both interior — co-located bands buy NOTHING
+over the same DOF spent on more sites; and the reported-only sign law AGREES: ρ_median=0.368 < ρ*≈0.49
+⇒ Φ<0 ⇒ predicts BANDS-HURT). Q2 VALUE-TRANSFORM = TRIVIAL-COPY (fid_T=0.82 but fid_id=0.70, margin
+0.12 < 0.25 — the cross-band read is a COPY, not a transform; B3's "unless" does NOT hold on our object
+at this scale — the value-projection analog is NOT delivered by n:m cross-band coupling here). The
+recovered apr66/67 thread gets its fair test and comes back NEGATIVE on both axes — bands are neither a
+capacity win nor the missing value-transform. Honest close; the wall stands.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

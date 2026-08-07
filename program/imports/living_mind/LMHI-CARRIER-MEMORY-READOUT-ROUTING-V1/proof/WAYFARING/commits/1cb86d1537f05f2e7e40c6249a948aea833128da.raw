@@ -1,0 +1,14 @@
+tree 70f42557c34cf91b3dfc832924fa84deccd1710c
+parent 7c0aed67beb7ef5ccc0f4abd1914ae799ff47bfe
+author Michael <m.sharpe@project89.org> 1784752727 -0700
+committer Michael <m.sharpe@project89.org> 1784752727 -0700
+
+readout-v2: PREREG (V2-A/B/C) — frozen bars BEFORE any statistic
+
+Three GT-greenlit v2 readout experiments (rules 6/7): V2-A K-native order
+read at fine resolution (Wn>=8, closes K_CARRIER Q4); V2-B frame-sector SU(2)
+order reader (algebraic non-commutative discriminant); V2-C living-K tail with
+seed-paired CI90 (fixes S4 degenerate-CI). Dev-tier, 6+ seeds, closed-form LS
+decoders (no gradient component), held-out pair splits, shuffled nulls.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,58 @@
+tree dca8f345c5b8a21a2a70c4414bf8ebce774bbd46
+parent 86e348c6a6bbc4d32d6c8b25d94a9c51136ebdc3
+author Michael <m.sharpe@project89.org> 1785535731 -0700
+committer Michael <m.sharpe@project89.org> 1785535731 -0700
+
+WRITE-GATE-2 NON-AUTHOR REVIEW rigs + raw + logs: bit-exact rerun, 8-way abort exercise, 4 attacks
+
+Three reviewer-written rigs, all executed, all outputs committed:
+
+  write_gate_2_review_rerun.py (758.5 s)
+    R1 calibration cell ((3,2),0) rebuilt from scratch: 72/72 margins bit-equal,
+       worst delta 0.0 exactly, labels identical
+    R2 four candidate substrates rebuilt: 01/12/21/34 all exact, including the
+       one-short near-miss cand 21 at 31 part-swaps
+    T  INDEPENDENT runtime trace reading the delta_fast the policy actually
+       RECEIVES (the builder's T1 asserts a local variable and is tautological):
+       every stream's first event is a gate, dfast exactly zero there, 0 carves
+       with no preceding gate, 0 gate-intervals with >1 carve, carves == True
+       decisions (A0 128/272, W1 227/272)
+    R3 full GATE-0 rerun on BOTH Tier-A cells, own leg logic + own null:
+       ALL_MATCH=true on both; cand01 FAIL, cand34 PASS
+    N  own stratified-permutation implementation, own rng, R=10000 and R=20000:
+       cand01 p 0.6867/0.6811 (pub 0.6755), cand34 p 0.0246/0.0257 (pub 0.0247);
+       non-degenerate, verdicts agree
+    A1 de-designation at TWO offsets (+1 and +7): W arms 0/272 both, A0 128/272 both
+    A2 the never-run CORRUPTED control is NOT degenerate (W-vs-C Hamming
+       76/143/85 of 272) -- the barred conjunct was passable in principle
+    A3 calibration leak: no pair intersection, no seed-base intersection,
+       calibration raw contains only the 9 declared cells, and GATE-0 re-run with
+       every tau replaced by 1e9 is BIT-IDENTICAL -- the screen never reads tau
+    A4 the reviewer's own attack: the prereg's SEED CONTINGENCY never ran because
+       the abort fired first. Executed it. Both Tier-A cells give the SAME GATE-0
+       verdict at seeds 51/52/53, spread 0.000000. The finding is seed-invariant.
+    I  GATE-0 uses instrument arms only, statically and dynamically
+
+  write_gate_2_review_abort_exercise.py -- the byte-identity gate exercised 8 ways
+    with tampers the builder did not use: THREE WHITESPACE-ONLY tampers (double
+    space, trailing space, extra space in a TAU line), a numerically-identical tau
+    reformat, two semantic flips, a control, and a NEGATIVE CONTROL that alters
+    prose outside every fenced block and correctly does NOT abort. 8/8 as expected.
+    Every tamper on a COPY; committed documents never written to.
+
+  write_gate_2_review_forensics.py -- arithmetic over already-committed artifacts:
+    tau refits EXACTLY from the committed calibration raw (all three literals,
+    character for character, 212 cues / 35 positives); the nine calibration cells
+    are the COMPLETE set of 8-basin cells this line ever found (5/5 of the (2,2)
+    shifts and 4/4 of the shift-0 twists, nothing left over, from 42 committed
+    prior scans at 5/42 = 11.9%); the Tier-A screen that killed 38/40 is NOT inside
+    the 19-string fence though the runner matches the prereg prose exactly;
+    build_tables:484 is the 6th carve site the results doc's enumeration omits;
+    and the abort HELD (no arms/derived/verdict keys in the raw, no endogenous
+    persist/kept/Grel anywhere).
+
+foundation/ unread, unwritten, unstaged. Shannon files untouched. No rig belonging
+to the builder or to any predecessor was modified.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

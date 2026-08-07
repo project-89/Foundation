@@ -1,0 +1,40 @@
+tree 1cdde7068a2e849548ac6ad13abbd45c177ad934
+parent 159ba64f9aa257180042e38e308d6a786d30d486
+author Michael <m.sharpe@project89.org> 1783572823 -0600
+committer Michael <m.sharpe@project89.org> 1783572823 -0600
+
+papers: THE COUPLED-OSCILLATOR PARADIGM paper + the orthogonal-stack engineering spec
+
+papers/coupled_oscillators/paper.md — the flagship formal paper (verified
+<= GEOMETRIC_STANDING ceiling; no overclaim, no hyperstition language).
+Physics-of-computation account: LayerNorm->sphere, attention write-back as
+Kuramoto/Lohe coupling (structural correspondence, explicitly NOT the ODE),
+RoPE as U(1) connection / inverse-RoPE as parallel transport, coupling
+manifold + Fenichel, PLM torus. THE empirical heart: the ONE parameter-free
+cross-architecture prediction that held — tau_death=0.96/sqrt(d) dead-head
+detection, 95.2-100% precision across FIVE published models (d768-4096),
+zero fitted params (head_pruning/paper.tex:379-383, exact). Load-bearing
+honesty preserved: tau=0.96/sqrt(d) is the ~1sigma random-cosine baseline;
+its BKT-critical-point identity is HYPOTHESIS not proof. Compression results
+labeled single-model throughout; 384x (GPT-2 layer output->logit) vs the
+knife-edge (Gemma4 KV-rows) correctly distinguished as different observables.
+
+ASSEMBLY CAUGHT A CORPUS FABRICATION before it reached the paper: the
+"6 architectures / 9-18x random-init control / Gemma-3-4B" dead-head claim
+in THE_GEOMETRY_OF_INTELLIGENCE:70-72 is NOT in the published head-pruning
+bundle (5 models, no random-init artifact; Gemma-3-4B in-corpus is a
+channel-prune point). The paper uses the true 5-model set. [The internal
+paradigm doc's inflated claim should be corrected separately.]
+
+COMPRESSION_STACK_SPEC_2026-07-08.md — the build-from engineering spec:
+four orthogonal axes (dead-head+CLR-repair / MLP-MoE / KV-geometric /
+quantization) each with operand+interface+measured-ratio+model+shipped-status;
+composition arithmetic measured-vs-projected explicitly separated; the
+complement map (KV=memory, MLP=compute); status table so no projection is
+quoted as a result.
+
+Post-audit fix: coupling-manifold d_eff stated as 1.6-7.5 (CORE_PHYSICS.md:116
+primary) rather than the synthesis doc's 2-19 upper bound.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

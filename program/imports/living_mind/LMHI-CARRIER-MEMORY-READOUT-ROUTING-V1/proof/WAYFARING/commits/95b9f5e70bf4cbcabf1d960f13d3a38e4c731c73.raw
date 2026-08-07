@@ -1,0 +1,42 @@
+tree 4e480f6624cdbfff65dd128fa54baa8c744a1cc3
+parent 3ff735de0c74942c1d5d443d8cf0e26b28b96a7c
+author Michael <m.sharpe@project89.org> 1778693932 -0700
+committer Michael <m.sharpe@project89.org> 1778693932 -0700
+
+LM-25 arc closure: validated within-basin claim, characterized scope
+
+Co-trained apr_q1_v8_lm25 to step_199999 with --back-pressure-enable
+--back-pressure-alpha 0.05 --back-pressure-beta 0.15 active throughout the
+100K SQuAD-transfer phase. Head-to-head vs apr_q1_v6 baseline on n=100
+SQuAD dev examples in force-mode.
+
+Substrate-level differential (persists across training):
+  step 175000: v6 ER=158 / v8 ER=199 (+26%)
+  step 199999: v6 ER=144 / v8 ER=179 (+24%)
+  v8 U-drive 0.61 vs v6 0.93 (BP provides part of the coherence work)
+
+Inference head-to-head (n=100 SQuAD, force-mode, paired):
+  mean gold PPL:  -12.1%   median gold PPL:  -7.9%
+  mean shuf PPL:  -12.2%   median shuf PPL: +10.7%
+  win rate (gold<shuf):  0.460 → 0.450  (unchanged)
+
+Reading: LM-25 shapes within-basin trajectories (median gold favored
++19% over shuf), substrate enriches (+24% ER), but basin selection
+(which examples prefer gold) is upstream and unchanged. Mean PPL drops
+uniformly on both arms (~12%) because heavy-tail outliers dominate the
+mean symmetrically.
+
+LM-25 status: PROPOSED → UNDER_TEST → VALIDATED (within-basin claim).
+Held from full canonical pending LM-24 (basin-selection self-distillation).
+
+Files:
+- LM-25 canon entry: appended 2026-05-13 promotion log
+- LM canon index: status updated
+- journal/theory/2026-05-13-lm25-arc-closure.md: full arc journal
+- scripts/eval_lm25_head_to_head.sh: head-to-head launcher
+- results/lm_25/head_to_head/: v6_baseline + v8_lm25_force_bp_on
+- results/lm_25/lm25_ab_n100_a0.05_b0.15_rerun: n=100 v6 A/B
+  (BP shifts gold PPL distribution down 7%, shuf up 10%; per-q
+  improvement rates tied at 65%/66%)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,50 @@
+tree d5d9d10aef56f7dd65cb8119a4951c46af6cdc73
+parent 8c6a17bc4333d66aa6a468c2d2fbe620442099cf
+author Michael <m.sharpe@project89.org> 1776913465 -0700
+committer Michael <m.sharpe@project89.org> 1776913465 -0700
+
+Progressive ASVD: Level 2 — granular factor+repair interleave
+
+Implements the paradigm-direct gentle-compression pattern: instead of
+factoring all 36 layers' Q+O in one shot (which collapses ρ → C=0 and
+makes Stage 11 clr-a9 unable to ascend), split into N batches and
+interleave clr_repair between each batch.
+
+Three coordinated changes:
+
+1. asvd.materialize_attn_qo(..., layers=[...]): optional list of layer
+   indices to restrict factoring to. Default None = all layers (legacy
+   behavior). When provided, only those layers' q_proj / o_proj are
+   replaced. Enables looped calls on disjoint subsets.
+
+2. channel_prune_a100.clr_repair: fix silent no-op on FactoredLinear.
+   The previous code did `attn.o_proj.weight.requires_grad_(True)` —
+   but after Phase A ASVD, attn.o_proj is FactoredLinear whose .weight
+   is a computed @property, not an nn.Parameter. Optimizer.step() on
+   the non-leaf tensor didn't propagate to the sub-params.
+
+   New helper _factored_or_linear_params() duck-types the module: if
+   it has .down.weight + .up.weight (FactoredLinear), target those;
+   otherwise fall back to .weight (nn.Linear). Also adds 'qproj' to
+   the supported targets string so progressive repair can heal Q as
+   well as O.
+
+3. full_pipeline_a100.py: --asvd-progressive-batches N flag. When
+   N > 0, Stage 8 loops over N equal-size layer batches, calling
+   materialize_attn_qo on each and clr_repair between.
+   --asvd-progressive-repair-steps (default 50) and
+   --asvd-progressive-repair-targets (default oproj+qproj+down) control
+   the repair. No repair after the final batch — Stage 11 clr-a9
+   handles the last heal.
+
+   Launcher set to 6 batches × 50 repair steps on Qwen3-8B (v5 test).
+
+Hypothesis per user: "if we do too much damage at once it shocks the
+system; this is the gentle process." The metastable band holds when
+each compression increment stays small enough for CLR to re-settle.
+v2/v3/v4 all hit the FactoredLinear Casimir-miscalibration wall in
+Stage 11 clr-a9 (0.7-5% heal). Progressive ASVD tests whether gradient-
+based repair on factored sub-params between batches can preserve the
+capital clr-a9 needs to see at the final stage.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

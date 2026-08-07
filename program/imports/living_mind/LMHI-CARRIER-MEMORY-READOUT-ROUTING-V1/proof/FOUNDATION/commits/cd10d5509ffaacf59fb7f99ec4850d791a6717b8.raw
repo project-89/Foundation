@@ -1,0 +1,52 @@
+tree 38896413013b6ec7e20455b20be740473f0ea461
+parent 236f75b74a8b988e10269c830bc31188309f4eb6
+author Michael <m.sharpe@project89.org> 1785802256 -0700
+committer Michael <m.sharpe@project89.org> 1785802256 -0700
+
+design: roots/report conformance v1.2 execution-bound cohort (DESIGN ONLY)
+
+DESIGN ONLY. No resolver, no conformance checker, no CI wiring, no
+foundationctl change, no tests/test_* case. Operations evidence only.
+
+Six frozen constraints, deliberately small:
+1. canonical refs only -- one fully qualified ref per root, no ref-domain
+   enum, no all-refs/branch/worktree modes (no vocabulary for them).
+2. generated reports only -- pinned renderer + typed slot manifest; no
+   annotated prose, no hand-authored spans, no verdict exemptions.
+3. positive controls CAPTURED from real read-only executions; raw
+   stdout/stderr/exit/argv preserved; no count typed by a human or model.
+4. adversaries are deterministic single-fault mutations of named captured
+   controls, produced by code, each recording its one injected fault.
+5. argv, query, filters, resolved objects, outputs, counts and exit status
+   content-bound together (execution_digest, receipt_digest).
+6. report bytes must EQUAL the rendered selected value, byte for byte.
+Plus one lifecycle-receipted freeze manifest binding every design input.
+
+v1.0/v1.1 objects are HISTORICAL NEGATIVE INPUT ONLY. Nothing was copied
+from them; every registry fact was re-derived by executing git in this
+session (17 archived executions).
+
+Mechanically demonstrated in this run (verify.py, 116 checks, 0 failures):
+- 5/5 captured searches independently re-executed: identical exit status,
+  byte-identical stdout, identical derived counts.
+- 21 fixtures (5 controls, 16 single-fault adversaries); all controls
+  accept with zero failing obligations; all adversaries reject on at
+  least one obligation they declared.
+- 17 of 21 documents are schema-accepted; 12 of 16 adversaries are
+  schema-accepted, so the checker obligations are named as the defence
+  rather than the schemas being credited with it.
+- constraint 6: 34/34 governed slots satisfy byte-exact span equality;
+  the span adversary breaks exactly one span.
+- referenced-path integrity: 60 distinct repository-relative paths
+  referenced across 32 cohort objects, 60 resolve, 0 missing.
+- freeze manifest: 36 design inputs bound by path/bytes/sha256/git blob,
+  0 verification failures, 0 unmanifested cohort files.
+
+No schema is credited with unrepresentability beyond closed vocabulary;
+VO-1 (searched set == registry sovereign-root set) remains the decisive
+open checker obligation, with SR_M04 as its committed schema-accepted
+adversary. No lifecycle promotion sought; a genuinely fresh contract
+referee must review this exact cohort first.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

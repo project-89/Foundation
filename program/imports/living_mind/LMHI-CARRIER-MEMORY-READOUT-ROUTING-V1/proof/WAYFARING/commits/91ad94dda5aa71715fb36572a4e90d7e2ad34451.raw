@@ -1,0 +1,15 @@
+tree c5aa64e295fc65f5694d4efdd3d6cff1cecbfb61
+parent ee3d0db0ee6d62cd49a961017ec878d562321639
+author Michael <m.sharpe@project89.org> 1784822598 -0700
+committer Michael <m.sharpe@project89.org> 1784822598 -0700
+
+composition-repair: rig + confirmatory results — supplied-answer defect REMOVED
+
+6 seeds x 16 ep, DELAY=400, manifest 29d99ddc. All 7 terms pass -> COMPOSITION_REPAIRED=True:
+Q0 reads_after_seal=0; Q1 order=1.0>chance; Q2 content=0.859>1/6; Q3 vs PHASE-ONLY(0.51);
+Q4 vs FRAME-ONLY(0.14); Q5 vs MAINT-OFF task(0.38, order collapses to 0.52); Q6 revised 1.0 vs 0.0, dK=+4.46.
+Carrier holds order+value across the eroding delay; GuardedTruth armed, 0 post-seal truth reads.
+Honest caveat: maintenance load-bearing on ORDER only (direction-preserving K erosion -> value norm-covariant).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

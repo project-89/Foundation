@@ -1,0 +1,27 @@
+tree f51de91a6f22c67ed4f786be12b0a2bd2e5fc1fc
+parent b25b917aaf8427bdfd5e96d413383a141261a05a
+author Michael <m.sharpe@project89.org> 1784929818 -0700
+committer Michael <m.sharpe@project89.org> 1784929818 -0700
+
+experiment: NDS1 full-window quench projection — SUSTAINED-RATTLING, J=0
+
+Token PROJECTION-SUSTAINED-CIRCULATION-NOT-ESTABLISHED.
+
+Custody 72/72 (432/432 hashes, max scalar delta 0.0). The projection-label
+change rate does NOT decay: 0.0759 (burn-in) / 0.0852 / 0.0728 / 0.0753 /
+0.0761 per tau_x across Q1..Q4, QUENCHED 0/36 in every window, Q4 paired
+CI90 [0.0405, 0.1154]. But all 278 LIVE changes cross a d_min link, none
+crosses a long link, no trajectory ever visits more than TWO labels, so the
+observed label graph is a forest and the net cycle current is 0 exactly.
+Directedness 0.0216 (45/43 and 93/97).
+
+Split: 6 changers are launch transients (one change, then nothing for the
+rest of the run); the 9 sustainers are exactly the audit's nine "moving"
+trajectories (cells 5, 8, 11 = rho>=4 and tau=512), rattling across one
+separatrix at a flat rate.
+
+Both instruments AGREE there is no itinerancy and no circulation; the
+1-vs-278 gap is reader placement. NDS1-NO-MECHANISM-WINDOW is not
+re-adjudicated and stands.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

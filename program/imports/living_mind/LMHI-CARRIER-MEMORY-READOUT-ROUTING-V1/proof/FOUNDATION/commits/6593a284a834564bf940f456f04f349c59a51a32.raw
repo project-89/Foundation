@@ -1,0 +1,33 @@
+tree c60eeba570dad0cd2f34f29dcb11be3cdecc09d8
+parent 7f92605a7563f50228ab4301febf3ba8df3c5046
+author Michael <m.sharpe@project89.org> 1783147661 -0700
+committer Michael <m.sharpe@project89.org> 1783147661 -0700
+
+foundation: FINITE-TEMPERATURE EP THEOREM kernel-certified (62→65 nodes) — "gradient descent via entropy and free energy" is now a theorem + EP GAP LEDGER banked with Gap-1 decision & K-symmetry audit
+
+VERIFIED (build green 8520 jobs; gen_views gate green, 65 nodes, all 64 proven ⊆ allowlist, no
+sorry, rung-clean; #print axioms on all three theorems = [propext, Classical.choice, Quot.sound]
+— independently re-run):
+
+NEW Foundation/Rung0_Substrate/FiniteTempEP.lean — Gap 2 of the EP program, CLOSED at finite
+ensemble, exact (derivative equalities, no limits):
+  • gibbsTilt_hasDerivAt — the EP engine: (d/dλ)|₀ ⟨A⟩_{u−λL} = −β·Cov_free(A, L)
+    (nudge-response of a thermal average = covariance)
+  • gibbsLossGrad_hasDerivAt — ∂_K⟨L⟩_free = β·Cov_free(L, ∂_K u) — LT-21's score identity
+    with TASK COST in place of I_H, now a kernel node (the single-ensemble face)
+  • finiteTempEP — THE CAPSTONE: ∂_K⟨L⟩_free = −(∂_λ)|₀ ⟨∂_K u⟩_nudged — run the physics twice,
+    difference local thermal averages, get the EXACT loss gradient. Closed by covariance
+    symmetry. Sign convention compiler-verified (nudge = loss-penalizing tilt).
+  Ties: gibbsMeanOf_self = GibbsEntropy's gibbsMean by rfl; Hellmann–Feynman is the λ-face's
+  sibling; zero-T EP (EP_KURAMOTO envelope form) is the β→∞ limit (carried).
+
+NEW docs/EP_GAP_LEDGER_2026-07-03.md — the banked inheritance doc for the backprop-free line:
+the claim-chain; GAP 1 RESOLVED BY DECISION (b) (EP = L1's continual rule; L0 small/frozen —
+recorded durably in STATE) with the K-symmetry AUDIT appended (verdict: symmetric-in-practice-
+but-violable; all 7 deployed writers verified symmetric file:line; 4 named break paths incl.
+the subtle α_inter k_eff-force asymmetry; minimal guard specified — precondition DISCHARGED-
+WITH-OBLIGATION); GAP 2 closed (this commit); GAP 3 carried as named hypothesis E1 with the
+discharge route; GAP 4 (finite-N bias + variance separation) open, in flight; the two
+non-derivation items (empirical keystone; meaning-enters-through-data) kept honest.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

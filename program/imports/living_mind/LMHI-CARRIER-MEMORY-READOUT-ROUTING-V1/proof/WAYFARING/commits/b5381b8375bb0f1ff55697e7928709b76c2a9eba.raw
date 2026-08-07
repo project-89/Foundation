@@ -1,0 +1,48 @@
+tree 25566dbac5f435af13b490666dc9b7353d6ff5d2
+parent 6d03bf6b8066781495b8d48f3cfe5ecec46017a3
+author Michael <m.sharpe@project89.org> 1785446373 -0700
+committer Michael <m.sharpe@project89.org> 1785446373 -0700
+
+ASCENT-T2 v5 self-check: 148 assertions, 0 fail, and rank 13 now HAS a firing fixture
+
+Supersedes t2_contract_v4_selfcheck.py (08389125, 106 assertions).  Carries v4's
+verified sections forward and adds the three things v4's script could not do.
+
+F1 (FATAL in v4) -- section 6 builds a PLANTED TRUE SIGNAL (L=6, 8 tokens, 28
+token sets, position-weighted order-bearing carrier at a pool-constant norm),
+runs a budget-limited ascent reader on it, and MEASURES every gate quantity:
+
+  arm P, live cell   acc 0.02824 = 20.33x chance   CI90 [18.33, 22.58]  N=8640
+  max Phi1 = 36 <= B(6) = 36                       (sub-enumerative, measured)
+  5 controls         G-CI90 all inside [-1.5,+1.5]; joint Sum CI90_hi = 2.08
+  severance          I1/I4/I5 and JOINT destroy the signal; I2 (norm) does NOT
+
+The resulting record adjudicates to T2-READOUT-DEMONSTRATED (rank 13).  The SAME
+record with I1 declared publicly recomputable -- v4's order-freeness clause --
+returns SEVERANCE-FAILS, which is the review's F1 reproduced as an executable
+fact rather than an argument.
+
+F3 -- section 5 runs the committed tracer on six readers, including the
+closure-smuggling reader (v5 charges 720, v4's rule charges 0) and E5's
+surrogate prescreen (v5 charges 1441 > B(6) = 36; v4 charged 1 and would have
+certified it).
+
+F4 -- section 3 compares against the committed per-episode reference: digest
+recomputes, the restart-stream digest is independently regenerated from v1's
+manifest, a faithful replay is bit-equal and a single corrupted episode is not.
+
+Also: F2 (both scored cohorts balanced -> chat = 1/L! exactly; v4's G4 measured
+failing on 95.5%/85.3% of i.i.d. cells, reproduced); F9 (joint control bound
+3.0 < 4*delta, so it can bind); F10 (every NOT-FIRE fixture is that token's own
+FIRE record with ONLY the trigger reverted -- v4's was a constant); F11 (the
+five unmodelled triggers implemented and fixtured, and the R-DESC skip branch
+EXERCISED for the first time: 53/2400 trials enter it, 2400/2400 output-identical).
+
+SELF-CAUGHT-4: the percentile bootstrap OVER-COVERS at p = 1/720, n = 8640 --
+measured 0.9260 +- 0.0059, 4.4 SE above nominal.  v4's symmetric +-0.02 rank-7
+rule would have fired ANALYSIS-UNCALIBRATED on a correct analysis.  Rank 7 now
+fires on UNDER-coverage (with an MC allowance) and on gross over-coverage only.
+
+exit 0, 13.5 s, both outputs byte-reproducible.  DEVELOPMENT tier.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

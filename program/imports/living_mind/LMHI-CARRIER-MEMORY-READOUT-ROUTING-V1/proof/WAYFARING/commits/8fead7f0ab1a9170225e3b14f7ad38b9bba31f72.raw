@@ -1,0 +1,22 @@
+tree dbb0c371259e40b00e7e48ab98c400bc6f7f0294
+parent 13d42d0068599d38cc37de0984f436086b9b0f91
+author Michael <m.sharpe@project89.org> 1784355226 -0700
+committer Michael <m.sharpe@project89.org> 1784355226 -0700
+
+KD vs geometry: THE decisive cell — geometry ties/loses to KD at fixed budget (GIT falsifier fired NEGATIVE)
+
+Four-arm race (SmolLM2-1.7B teacher -> 360M student, LoRA, 200 steps): baseline /
+KD(logit-KL) / KD+geom / geom-only. Geometric aux = attention-pattern KL + relational
+Gram MSE at 3 relative depths (dimension/head/layer-count agnostic; cross-arch).
+
+Held-out CE (2 seeds): base 2.882 | KD 2.940 | KD+geom 2.946 | geom-only 2.968.
+KD+geom == KD (dead tie, both seeds); geom-only LOSES to KD. lr sweep (1e-4/2e-4/5e-4)
+confirms KD+geom==KD is regime-robust and KD degrades OOD held-out CE at all lr (power
+gate INCONCLUSIVE, robust). geom-only tracks perturbation magnitude, never adds capability.
+
+Verdict: the never-fired KD falsifier (RESEARCH_PLAN H4) fired NEGATIVE — geometry adds
+nothing on top of logit-distillation. GIT does NOT reopen; converges with SoT/LOHE
+redundancy. Honest asterisk: KD itself didn't beat baseline here (LoRA/OOD), so this is
+CLOSED-leaning not strong-CLOSED; clean follow-up = a setting where KD beats baseline.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

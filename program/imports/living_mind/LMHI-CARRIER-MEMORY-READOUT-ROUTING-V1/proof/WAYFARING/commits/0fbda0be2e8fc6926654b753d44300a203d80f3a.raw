@@ -1,0 +1,32 @@
+tree 7d35c1d790ccc46d555a2ecc1aa7fe6f958eb9e9
+parent ca4bfcc5bbb2ecb9a0d3dfa0665c18edfb92bc19
+author Michael <m.sharpe@project89.org> 1776637152 -0700
+committer Michael <m.sharpe@project89.org> 1776637152 -0700
+
+Paradigm handoffs, sculpture reframing, 04-17→04-19 journal arc
+
+SCULPTURE_IN_THE_STONE (new): compression IS archaeology, not approximation.
+Trained transformers are overparameterized blocks hosting a low-D coupling
+manifold (5-20 dims); clr-a9 recovery chisels away the marble (exploration
+residue + task-scaffolding) and reveals the sculpture.
+
+PARADIGM_HANDOFF_2026_04_18: v12 Gemma 4 IT landmark — 5.08× WikiText
+improvement over uncompressed baseline. First production-scale confirmation
+that manifold-preserving recovery improves, not degrades.
+
+PARADIGM_HANDOFF_2026_04_19: continuous-CLR v2 shipped. 880 prunes on
+Qwen3-8B cloud run with 0 rollbacks / 0 rejections. Four-axis architecture
+(head + channel + expert + qk_pair) with cross-axis normalization.
+
+Journal arc:
+  2026-04-17  v11 LoRA overfit trap discovered; head PLM anatomy validated
+              on Qwen3-8B (9 clusters, λ₂=1.52, HC(G)=3, v3 signature +0.066)
+  2026-04-18  v12 clr-a9 beyond-baseline; continuous-CLR v1 shipped +
+              stress-validated (37.4% head compression); Qwen3-8B attention-
+              only cloud run
+  2026-04-19  Continuous-CLR v2 machinery + cloud validation (this session)
+
+Also: v12 external eval artifacts (WikiText + chat smoke, JSON + run log +
+cal corpus + KV sidecar) under coherence-lattice-compression/results/.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

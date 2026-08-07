@@ -1,0 +1,334 @@
+# SEQUENCE-RETENTION SPLICE — PREREGISTRATION (2026-07-24)
+
+**Tier: DEVELOPMENT.** No Living-Mind rung, no capability claim, no canon claim, no Lean claim.
+Committed **ALONE and FIRST** (rule 6). The verdict conjunction in §7 is reproduced **VERBATIM** in the
+executing script `scripts/analysis/sequence_retention_splice.py` (rule 7).
+
+---
+
+## 0. THE QUESTION
+
+**Does ANY carrier hold a length-L order across elapsed time in an evolving medium, without being handed
+the order?**
+
+Two pieces exist in this program and have never been joined:
+
+| piece | where | what it shows | what it lacks |
+|---|---|---|---|
+| **WRITE-at-L=3, zero delay** | `scripts/analysis/final_repair.py:483-497` (`single_carrier_write` / `single_carrier_read`, `single_roundtrip`) | an L-token order composes into ONE SU(2) holonomy and decodes back by exhaustive permutation search | **no elapsed time, no evolving medium** — immediate encode/decode |
+| **RETENTION-at-L=2, 400-step eroding delay** | `scripts/analysis/composition_repair.py` (`a_state` erosion loop `:285-294`, `read_order_su2` `:178-189`), tokens `(0,1)` | a supplied two-item order bit survives 400 erosion steps with truth sealed | **L=2 only** — one bit |
+
+Same primitive (SU(2) holonomy on an algebra 3-vector), same module, never spliced. This rig splices them.
+
+**Honest framing of the current status (do not overstate on either side):** two-item DELAYED order memory
+EXISTS. **Multi-item PERSISTENT sequence memory has NOT been demonstrated.** A negative at L=3 is the
+expected and highly valuable outcome — it would establish the capacity boundary of the carrier, which
+nobody currently knows. It will be reported plainly and not softened.
+
+**What this rig does NOT address** (named here so the result cannot be inflated later): it does not
+demonstrate an endogenous destination, a lawful local actuator, or the work to cross a barrier; it does
+not compose "generate → write → retain → read → act"; it tests exactly one link — **retain**.
+
+---
+
+## 1. FROZEN SPEC (independently specified; implemented exactly, not "improved")
+
+- **Grid: L ∈ {2, 3, 4, 5} × delay T ∈ {0, 50, 100, 200, 400}** — all 20 cells, no cell dropped.
+- **ONE persistent EVOLVING carrier per run.** The carrier is the SU(2) algebra 3-vector
+  `a = logmap_of(U)`. During the delay it is subject, per step, to the **verbatim** erosion of
+  `composition_repair.py:286-289`:
+  `a ← a·(1 − SU2_DECAY) + SU2_NOISE·N(0,I₃)`, then (unless the arm ablates it) scale-restoration
+  maintenance `maintain_vec(a, E_su2)` (`composition_repair.py:142-145`), with
+  **SU2_DECAY = 0.02, SU2_NOISE = 0.010, E_FRAC = 0.02 — INHERITED, NOT TUNED.**
+  A static carrier is a non-test; §7 gate **V2** enforces that the medium actually moved.
+- **The decoder receives the TOKEN SET, never the order** — enforced STRUCTURALLY (§3) and verified
+  by PATH, not presence (§4).
+- **chance = 1/L!** — reported per cell.
+- **Truth SEALED IMMEDIATELY after writing** — `composition_repair.GuardedTruth`, imported verbatim.
+- **Carrier-corruption severance at EVERY cell (SR-1)** — §4.
+- **Matched controls: U(1) (commutative), NO-WRITE, NO-MAINTENANCE** — §5.
+- **≥6 seeds** (SEEDS = [0,1,2,3,4,5]), **N_EP = 16** episodes/cell/arm, **paired CI90** over the 6
+  per-seed means via `scaled_loop.paired_ci(a, b, n=10000, seed=0)`, **raw per-seed retained** in JSON.
+- **Manifest pre-materialized and hashed BEFORE any arm runs**, indexed by `(L, seed, ep)` only, therefore
+  **byte-identical across all arms AND all delay cells**. Delay cells are *nested snapshots of one
+  trajectory* (the same noise stream; T=50 is a strict prefix of T=400), so no cell can differ by noise draw.
+
+### Substrate reuse (all READ-ONLY, imported verbatim, not modified)
+`final_repair.token_geometry` (public 10×3 token embedding + per-token logmaps),
+`final_repair.single_carrier_write` (the whole plan as ONE composed holonomy, write jitter `jit=0.02`),
+`final_repair.calibrate_sign` / `final_repair.pair_stat` (held-out-pool sign convention for the non-search
+reader), `combined_repair.su2_U` / `combined_repair.logmap_of`, `full_physics_loop._su2` / `_emb`,
+`composition_repair.GuardedTruth` / `maintain_vec` / `expmap`, `scaled_loop.paired_ci`.
+Token pool for episodes = `final_repair.PLAN_POOL` (0–5); sign-calibration pool = `final_repair.CAL_POOL`
+(6–9), **disjoint** from the episode tokens.
+
+---
+
+## 2. WHAT IS WRITTEN, AND BY WHOM
+
+Per episode the manifest supplies a token set (L distinct tokens from PLAN_POOL) and a **true order**
+(a permutation drawn by the manifest RNG). The true order is the ENCODE INPUT — this rig is a **retention**
+assay, not an endogenous-generation assay, and says so. It is written **once, before the delay**, into the
+carrier, and then sealed. No organ may read it again.
+
+Write: `U = single_carrier_write(true_order, emb, jit=0.02, rng)` ; `a₀ = logmap_of(U)[0]`.
+Seal: `truth.seal()` immediately after `a₀` exists. Every subsequent post-seal read RAISES `TruthLeak`
+and aborts the entire run (gate V0).
+
+---
+
+## 3. STRUCTURAL NO-ORDER-TO-DECODER ENFORCEMENT
+
+This is the defect that voided the earlier rigs (`planning_loop.py:91-98` built its carrier from the true
+order at read time). It is prevented here by construction:
+
+1. **Signature cannot name the order.** Both readers have the exact signature
+   `read(carrier_a, token_set, emb, ...)`. Gate **V1a** asserts, via `inspect.signature`, that no reader
+   parameter name is in `{"order","true_order","o","perm","permutation","first","second","truth","seq"}`.
+2. **The token argument is a `frozenset`** — an unordered container. A `frozenset` cannot express an
+   order. Readers assert `isinstance(token_set, frozenset)` and immediately `sorted(...)` it into a
+   canonical, content-derived list.
+3. **Order-invariance of the container is verified, not assumed.** Gate **V1b** calls each reader on the
+   same carrier with the same token set built from **6 distinct insertion shufflings** and asserts the
+   returned order is IDENTICAL every time. A reader leaking through container iteration order fails here.
+4. **The truth object is not in scope.** The readers are module-level functions that receive only
+   `(carrier_a, frozenset, emb[, logU, sign])`. `emb` is the **public token geometry** — the shared
+   vocabulary, identical for every episode of a seed, and explicitly NOT truth (the same status the value
+   codebook `patterns` holds in `composition_repair.py:26-29`).
+5. **The real proof is severance, not the tripwire** (SR-1, §4).
+
+---
+
+## 4. SEVERANCE (SR-1) — AT EVERY CELL
+
+Severance is proven by **CARRIER-CORRUPTION ABLATION**, never by a tripwire and never by verifying that
+an organ runs. At every cell (L,T), arm `SEVERED` takes the MAIN trajectory, and **immediately before the
+read** replaces the carrier with an independent isotropic random 3-vector of matched norm
+(`corrupt_seed` from the manifest), leaving everything else — token set, decoder, scoring — identical.
+The corruption acts on a COPY so the MAIN trajectory is unaffected.
+
+**If the read does not collapse to 1/L! when the carrier is destroyed, the carrier was not the path, and
+every positive in that cell is VOID** (token `SEVERANCE-FAILS`).
+
+---
+
+## 5. MATCHED CONTROLS
+
+| arm | what changes | preregistered expectation |
+|---|---|---|
+| `MAIN` | nothing | the assay |
+| `SEVERED` | carrier randomised immediately before read | collapses to 1/L! (SR-1) |
+| `U1` | carrier = `Σ emb[t]` over the order (`full_physics_loop.enc_u1` form — **commutative**), identical erosion, identical decoder | **must fail order by algebra**: every permutation yields the identical carrier, so no order information exists to retain; accuracy = 1/L! |
+| `NOWRITE` | carrier initialised to a random 3-vector of norm matched to the *canonical* (sorted-token) holonomy — never written | 1/L! |
+| `NOMAINT` | scale-restoration maintenance off; decay + noise only | signal decays as 0.98^T against a stationary noise floor ⇒ collapse at large T, near-parity at T=0 |
+
+`NOMAINT` is a **reported mechanism control** (`MAINT_LOADBEARING[L,T]`), not a gate.
+
+---
+
+## 6. THE READOUT QUESTION IS SEPARATE FROM THE RETENTION QUESTION
+
+They must not be conflated. The existing L=3 read (`final_repair.py:488-497`) is **O(L!) BRUTE-FORCE
+SEARCH** over candidate permutations. Both are reported, on the same carriers:
+
+- **(i) BRUTE** — `decode_bruteforce`: exhaustive permutation match on the composed logmap. Answers
+  *does the information survive at all?*
+- **(ii) PAIRCOM** — `decode_paircom`: a **non-search O(L²) reader**. For each unordered pair {i,j} it
+  projects the eroded carrier on the commutator axis `cross(logU[i], logU[j])`, applies a sign convention
+  calibrated on the **disjoint held-out pool** CAL_POOL (`final_repair.calibrate_sign`, no episode truth),
+  and aggregates by Copeland score. Answers *does any non-search reader work?*
+
+**If only brute force works, that is a real and reportable finding and will be named
+`READ-REQUIRES-SEARCH`** — the retention result would then stand while the readout remains exponential,
+and this rig will say so explicitly rather than implying a usable memory.
+
+---
+
+## 7. VERDICT CONJUNCTION — VERBATIM
+
+```
+chance(L) := 1.0 / factorial(L)
+CI(a, b)  := scaled_loop.paired_ci(a, b, n=10000, seed=0)   -> (mean_diff, lo90, hi90)
+acc[arm][reader][L,T] := list of 6 per-seed means (16 episodes each)
+
+# ---------- GATES (must ALL hold for ANY cell verdict to count) ----------
+V0_NO_TRUTH_LEAK   := total post-seal GuardedTruth reads over ALL arms, cells, seeds == 0
+V1a_SIGNATURE_CLEAN:= for each reader f, parameter names of f contain none of
+                      {"order","true_order","o","perm","permutation","first","second","truth","seq"}
+V1b_ORDER_INVARIANT:= for each reader, output is IDENTICAL across 6 distinct insertion shufflings
+                      of the same token set, on >= 200 probe carriers
+V2_MEDIUM_EVOLVED  := for every T > 0: mean over MAIN episodes of ||a_T - a_0|| / ||a_0|| >= 0.05
+GATES := V0_NO_TRUTH_LEAK and V1a_SIGNATURE_CLEAN and V1b_ORDER_INVARIANT and V2_MEDIUM_EVOLVED
+
+# ---------- PER-CELL (L,T), reader = BRUTE ----------
+RET[L,T] := CI(acc[MAIN][BRUTE][L,T],    [chance(L)]*6)[1] >  0
+SEV[L,T] := CI(acc[MAIN][BRUTE][L,T],    acc[SEVERED][BRUTE][L,T])[1] > 0
+        and CI(acc[SEVERED][BRUTE][L,T], [chance(L)]*6)[1] <= 0
+U1F[L,T] := CI(acc[U1][BRUTE][L,T],      [chance(L)]*6)[1] <= 0
+NWF[L,T] := CI(acc[NOWRITE][BRUTE][L,T], [chance(L)]*6)[1] <= 0
+CELL_POSITIVE[L,T] := GATES and RET[L,T] and SEV[L,T] and U1F[L,T] and NWF[L,T]
+
+# ---------- CEILINGS ----------
+L_chance(T) := max L in {2,3,4,5} such that CELL_POSITIVE[L',T] holds for every L' <= L  (0 if none)
+L_50(T)     := max L in {2,3,4,5} such that mean acc[MAIN][BRUTE][L',T] >= 0.50 for every L' <= L (0 if none)
+
+# ---------- READOUT (separate; NOT part of the retention verdict) ----------
+NONSEARCH_WORKS[L,T] := CI(acc[MAIN][PAIRCOM][L,T], [chance(L)]*6)[1] > 0
+READ_REQUIRES_SEARCH := exists L >= 3 with CELL_POSITIVE[L,400] and not NONSEARCH_WORKS[L,400]
+
+# ---------- MECHANISM (reported, not a gate) ----------
+MAINT_LOADBEARING[L,T] := CI(acc[MAIN][BRUTE][L,T], acc[NOMAINT][BRUTE][L,T])[1] > 0
+
+# ---------- TOP CONJUNCTION ----------
+MULTI_ITEM_PERSISTENT_SEQUENCE_MEMORY :=
+      GATES
+  and CELL_POSITIVE[2,400]
+  and CELL_POSITIVE[3,400]
+  and CELL_POSITIVE[3,200]
+  and CELL_POSITIVE[3,100]
+```
+
+`MULTI_ITEM_PERSISTENT_SEQUENCE_MEMORY` is TRUE only if a **three**-item order survives the **same
+400-step eroding delay** that the two-item order survived, with severance and both null controls passing,
+at every intermediate delay. It is scoped to: dev tier, this carrier, this erosion law, supplied encode
+input, and (if `READ_REQUIRES_SEARCH`) an exponential readout.
+
+---
+
+## 8. PREREGISTERED CAPACITY CEILING
+
+### 8.1 The information-theoretic statement
+
+- **Bits to store:** `log2(L!)` — L=2: 1.000, L=3: 2.585, L=4: 4.585, L=5: 6.907 bits.
+- **The carrier's actual dimensionality:** the SU(2) algebra is **D = 3 real numbers** (a ball of radius π).
+  This is a *fixed* budget: it does **not** grow with L. That is the reason a ceiling must exist.
+- **The medium's decay rate:** per step `a ← 0.98·a + 0.010·N(0,I₃)` with norm-restoring maintenance, so
+  the effective loop gain γ = (1−0.02)(1+E/‖a‖) ≈ 1 at the maintenance equilibrium (‖a‖ ≈ 0.98‖a₀‖) and
+  the perturbation accumulates as a random walk: **σ_T = 0.010·√T** per component. Adding the write
+  jitter (`jit = 0.02` on each of L tokens): **σ_eff(L,T) = √(0.02²·L + 0.010²·T)**.
+- **Shannon bound on the channel:** `C(T) = (D/2)·log2(1 + ‖a₀‖²/(D·σ_T²))` bits.
+  With measured ‖a₀‖ (§8.2): C(400) = 6.36 b (L=4 geometry) … 7.08 b (L=5 geometry).
+  **`log2(5!) = 6.907 b` exceeds C(400) at the L=4/L=2 geometries and sits at the L=5 margin — the
+  Shannon bound names (L=5, T=400) as the single boundary cell of the grid.**
+
+### 8.2 Measured substrate geometry (frozen substrate only; NO retention outcome measured)
+
+Measured on the frozen `final_repair.token_geometry(seed)` embeddings, seeds 0–5, 16 episodes each
+(96 episodes/L), by the following probe — reproduced here so the numbers are auditable:
+
+```python
+import final_repair as FR, combined_repair as CR, itertools, numpy as np
+for L in (2,3,4,5):
+    for seed in range(6):
+        emb,_ = FR.token_geometry(seed); rng = np.random.default_rng(9100+seed)
+        for ep in range(16):
+            toks  = [int(x) for x in rng.permutation(list(range(6)))[:L]]
+            order = tuple(int(x) for x in rng.permutation(toks))
+            lt    = CR.logmap_of(CR.su2_U(order, emb))[0]                       # ||a0||
+            d     = [np.linalg.norm(CR.logmap_of(CR.su2_U(p, emb))[0]-lt)       # competitor spectrum
+                     for p in itertools.permutations(sorted(toks)) if tuple(p) != order]
+```
+
+| L | mean ‖a₀‖ | mean δ_min (nearest competitor) | min δ_min | mean δ (all competitors) |
+|---|---|---|---|---|
+| 2 | 1.5123 | 1.6585 | 0.1662 | 1.6585 |
+| 3 | 1.6188 | 0.7909 | 0.0432 | 1.7678 |
+| 4 | 1.4650 | 0.4237 | 0.0358 | 1.7278 |
+| 5 | 1.7439 | 0.3205 | 0.0329 | 2.1617 |
+
+δ_min falls roughly as `(L!)^(−1/3)` — L! candidates packing a fixed 3-ball. **That is the capacity
+ceiling mechanism, stated in advance.**
+
+### 8.3 The preregistered predicted accuracy table
+
+Model (stated in advance, approximations named): the decoder errs toward a competitor at algebra distance
+`d` iff the isotropic displacement projects more than `d/2` onto that competitor's direction, so
+
+`acc(L,T) = E_episodes [ Π_competitors ( 1 − Q( d_k / (2·σ_eff(L,T)) ) ) ]`, `Q` = Gaussian tail.
+
+Approximations: independent competitors; isotropic noise (maintenance actually suppresses the radial
+component, so this is **conservative** — a lower bound); write jitter folded in quadrature.
+
+| L | 1/L! | T=0 | T=50 | T=100 | T=200 | T=400 |
+|---|---|---|---|---|---|---|
+| 2 | 0.5000 | 1.000 | 0.995 | 0.989 | 0.978 | **0.960** |
+| 3 | 0.1667 | 0.989 | 0.965 | 0.946 | 0.913 | **0.860** |
+| 4 | 0.0417 | 0.969 | 0.879 | 0.813 | 0.716 | **0.584** |
+| 5 | 0.0083 | 0.943 | 0.835 | 0.745 | 0.605 | **0.413** |
+
+**Predicted ceilings:**
+- `L_chance(T) = 5` at every T — **NO-CEILING-WITHIN-GRID** on the above-chance criterion (chance falls
+  as 1/L! faster than accuracy does).
+- `L_50(0) = L_50(50) = L_50(100) = L_50(200) = 5`; **`L_50(400) = 4`** — the practical ceiling bites at
+  exactly one cell, **(L=5, T=400)**, which is the same cell the independent Shannon bound names.
+- **Model verdict rule:** `MODEL_CONFIRMED[L,T] := |observed − predicted| <= 0.15` (absolute).
+  `MODEL_CONFIRMED_OVERALL := MODEL_CONFIRMED holds in >= 16 of the 20 cells`. Otherwise
+  `MODEL-VIOLATED`, and the fitted ceiling is reported against the prediction as a miss.
+
+---
+
+## 9. PREREGISTERED FAILURE / SUCCESS TOKENS
+
+Named in advance so the result is a **named verdict, not a narrative**. Exactly the tokens below may be
+emitted; no others.
+
+| token | fires when |
+|---|---|
+| `TRUTH-LEAK` | V0 fails ⇒ run ABORTED, nothing reported |
+| `MEDIUM-STATIC` | V2 fails ⇒ the whole run is a **NON-TEST** (a static carrier proves nothing) |
+| `DECODER-LEAK` | V1a or V1b fails ⇒ run VOID |
+| `SEVERANCE-FAILS` | SEV fails at any cell ⇒ every positive in that cell is **VOID** |
+| `CONTROL-LEAK` | U1F or NWF fails at any cell ⇒ that cell **VOID** (a control that succeeds means the assay is decodable without the carrier) |
+| `WRITE-FAILS-AT-L{k}` | cell (k, T=0) is not positive — the **write/read** primitive, not retention, is the limit at k |
+| `RETENTION-FAILS-AT-L{k}` | cell (k, 400) not positive while (k−1, 400) is — retention boundary at k |
+| `CAPACITY-CEILING-AT-L{k}` | `L_chance(400) == k` with k < 5 |
+| `NO-CEILING-WITHIN-GRID` | `L_chance(400) == 5` |
+| `PRACTICAL-CEILING-AT-L{k}` | `L_50(400) == k` (accuracy ≥ 0.5 criterion) |
+| `READ-REQUIRES-SEARCH` | brute force retains but the non-search reader is at chance for some L≥3 at T=400 |
+| `NON-SEARCH-READ-WORKS` | `NONSEARCH_WORKS[L,400]` for every L with `CELL_POSITIVE[L,400]` |
+| `MODEL-CONFIRMED` / `MODEL-VIOLATED` | §8.3 |
+| `MULTI-ITEM-PERSISTENT-SEQUENCE-MEMORY` | the §7 top conjunction is TRUE |
+| `MULTI-ITEM-PERSISTENT-SEQUENCE-MEMORY-NOT-DEMONSTRATED` | the §7 top conjunction is FALSE |
+
+---
+
+## 10. PER-LINK PROVENANCE (SUPPLIED must be EMPTY)
+
+`SUPPLIED` = a value that reaches a downstream organ from truth **after** the seal, or from any oracle the
+organ could not have derived. The write link legitimately consumes the encode input **before** the seal
+(§2) — that is `ENCODE-INPUT`, and it is the only place truth is touched.
+
+| # | link | consumed by | source class | provenance |
+|---|---|---|---|---|
+| 1 | token identities (L tokens) | manifest → episode | `MANIFEST` | pre-materialized, hashed, identical across arms/cells |
+| 2 | token embedding `emb`, `logU` | write, both readers | `PUBLIC-GEOMETRY` | `final_repair.token_geometry(seed)`; identical for every episode of a seed; shared vocabulary, not truth |
+| 3 | true order | **write only, pre-seal** | `ENCODE-INPUT` | `truth.order()` called ONCE, before `truth.seal()` |
+| 4 | carrier `a₀` | delay loop | `CARRIER` | `logmap_of(single_carrier_write(...))` |
+| 5 | erosion noise | delay loop | `MANIFEST` | `erode_seed`; T-cells are nested prefixes of one stream |
+| 6 | maintenance direction | delay loop | `CARRIER` | `maintain_vec` uses the LIVE `a` only (no original accessed) |
+| 7 | decoder input #1 | both readers | `CARRIER` | the eroded `a_T` — the sole path across the delay |
+| 8 | decoder input #2 | both readers | `MANIFEST` | `frozenset(tokens)` — unordered by type (§3) |
+| 9 | PAIRCOM sign convention | non-search reader | `PUBLIC-GEOMETRY` | `calibrate_sign` on CAL_POOL (6–9), **disjoint** from episode tokens (0–5) |
+| 10 | severance corruption | SEVERED arm | `MANIFEST` | `corrupt_seed`; matched norm |
+| 11 | NOWRITE carrier norm | NOWRITE arm | `PUBLIC-GEOMETRY` | norm of the **canonical sorted-token** holonomy, not the true order |
+| 12 | scoring | verdict | `MANIFEST` | true order vs decoded order, compared **after** both exist; scoring is outside every organ |
+| — | **SUPPLIED** | — | — | **(empty)** |
+
+---
+
+## 11. DELIVERABLES
+
+`scripts/analysis/sequence_retention_splice.py` · `scripts/analysis/sequence_retention_splice_results.json`
+(raw per-seed) · `scripts/analysis/sequence_retention_splice_traces.json` ·
+`scripts/analysis/sequence_retention_splice.log` · `docs/analysis/SEQUENCE_RETENTION_SPLICE_2026-07-24.md`.
+
+Ancestry requirement: **this prereg commit touches exactly one file and is a strict ancestor of the
+results commit.** Verified and reported.
+
+---
+
+## 12. RULE-2 NOTE
+
+No gradient-trained component sits in the retention path: composed SU(2) holonomy write, multiplicative
+decay + additive noise erosion, scale-restoration maintenance, and two fixed decoders (exhaustive match;
+commutator-projection Copeland with a held-out-pool sign). Stated.

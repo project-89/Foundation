@@ -1,0 +1,33 @@
+tree 6bd7ce1e5844e782560820b3ded6fcd692fb1be0
+parent 570d6ffe6843e0b38fb8a850d51eaa398ed19643
+author Michael <m.sharpe@project89.org> 1776556289 -0700
+committer Michael <m.sharpe@project89.org> 1776556289 -0700
+
+apr22 background checkpoint pruner (cap disk at ~5.5 GB)
+
+Issue caught at launch: training saves every 5K steps; 1M steps would
+produce 200 checkpoints × 240 MB = ~48 GB. Only ~10 are needed for
+evals. Rest is waste that would bite at larger scales.
+
+Runs during training, polls every 30 min, applies policy:
+  - keep checkpoints at multiples of 50,000 steps (eval milestones)
+  - keep the 3 most recent (resume safety)
+  - delete everything else
+
+Projected apr22 end state:
+  - 20 milestones + 3 rolling = ~23 checkpoints
+  - 23 × 240 MB = 5.5 GB (vs 48 GB without pruning)
+
+The save interval itself could be raised (5K → 50K) by editing
+train_metal.rs:2389 but that changes behavior mid-run; pruning
+accomplishes the same disk outcome without touching the running
+training. Future: make checkpoint interval a CLI flag so runs can
+pick the right cadence up front.
+
+Launch: nohup bash scripts/orchestration/apr22_pruner.sh \
+            > out/apr22_pruner.log 2>&1 &
+
+Exits automatically when apr22 training process dies (does a final
+pass first to catch any checkpoints written near completion).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

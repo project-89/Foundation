@@ -1,0 +1,116 @@
+tree 258f10507690536743c90540368e2f8ff7cc265c
+parent fe4dd95ba989bcb5ce7078660217e0587f85bffd
+author Michael <m.sharpe@project89.org> 1785620156 -0700
+committer Michael <m.sharpe@project89.org> 1785620156 -0700
+
+CC-1 RUNNER: REPAIRED to the RECOVERY AMENDMENT @ fe4dd95b (all ten §7 obligations + N1), with one synthetic test per external blocker -- NOT EXECUTED beyond --self-check, NO pilot invocation of any kind
+
+RUNNER SHA-256 (the bytes the ONE FRESH external BUILD review must quote):
+  3e2e376371785e3e657eec6b2dfca33fac3c2ea9791417722d91a05cfabb1388
+TEMPLATE SHA-256:
+  e0fa985d7e05f9cbe1efb989bee829367af9b9033b09401a50da7be1c9b813fb
+
+The predecessor at 1db121c2 (ba2cd2de...) is REJECTED FOR EXECUTION by `RECOVERY BUILD-REVIEW
+GATE` and its external review is SPENT.  The build-review gate is keyed on this file's own
+SHA-256, so this edit invalidates the prior review by construction -- which is the intended
+strictness, and why the new hash is quoted above.
+
+STATUS, in the only form this chain permits (RECOVERY AMENDMENT §1.3; the blanket "nothing ran"
+claim is RETRACTED and is not restated here).  ENTERED TWICE, THE B4 BATCH STARTED, KILLED AT
+ABOUT TWO MINUTES TWENTY SECONDS, NO ARTIFACT SURVIVED, INTERMEDIATE BYTES UNKNOWN -- that was
+`--pilot` on ((4,4), 6006) before the gate existed, and this commit BURNS it.  On the CC-1 census
+the literal claim still holds: no cell built to completion, no catalogue on any scored or fresh
+realization, no tuple certified, no cost measured, `docs/analysis/cc1_raw/` does not exist and no
+budget manifest exists at the frozen path -- re-checked over the whole worktree for this commit.
+NOTHING in this commit was run beyond `python -m py_compile`, `--self-check` (with its
+`--self-check-exercises` and `--evidence-probe` subprocesses), and refusal paths that exit before
+any scaffold.  NO PILOT INVOCATION OF ANY KIND.
+
+THE TEN OBLIGATIONS OF §7.
+  1  34 frozen strings carried byte-identically, `len(carried) == 34` asserted, and the RECOVERY
+     AMENDMENT added to DOC_PATHS/DOC_COMMITS/DOC_SHA256 as the FIFTH pinned document
+     (61a676db...).  The per-document partition 6/11/7/1/9 is asserted against DOC_CARRY_COUNTS,
+     and `freeze_check` now additionally proves the carry/retired sets EXHAUSTIVELY PARTITION all
+     56 fenced lines of all five documents -- 34 carried + 22 retired, ZERO unaccounted.
+  2  The five newly retired strings are in RETIRED_NEVER_CARRIED (17 -> 22), by (document,
+     prefix) ONLY, loaded from their own source documents at check time and never embedded --
+     including the two prefixes the amendment names verbatim.  Each is verified UNIQUE among its
+     own document's fenced lines and CONFIRMED ABSENT from the carry set.
+  3  CELL_SLOTS re-based to `list(range(19)) + [98]` and asserted at import time; cell_slot 99 is
+     asserted absent from the reachable domain; `mb_stream_seed` aborts CC1-BURNED-STREAM-SLOT on
+     any unreachable slot AND on any seed landing in either BURNED band, the two bands being
+     recomputed from the frozen strides and cross-checked against the amendment's endpoints.
+  4  PILOT = (98, (4,4), 7207, "pilot"), asserted exactly, with the shift proved carried by no
+     scored or fresh realization.  The full-domain proof is re-discharged over the NEW domain:
+     1662880 = 1658880 + 4000, ZERO collisions, range 1000000000000..1019800000199, and ZERO
+     reachable seeds in either burned band.
+  5  `assert_pilot_arm_split` enforces EXACTLY 10 + 10 BEFORE the run and again AFTER it; any
+     other per-arm count or total aborts CC1-PILOT-SCOPE with the pilot INCOMPLETE.  The
+     predecessor asserted only `n_mb > 20`, so 9+10 and 10+0 both passed.
+  6  The advertised catalogue is A UNION B, computed ONLY AFTER Method B, under the frozen keys
+     `method_a_union_INTERMEDIATE` / `method_b_union` / `catalogue_A_union_B` / `catalogue_yield`
+     / `target_operator_yield_on_catalogue_A_union_B` /
+     `composite_screen_counterfactual_catalogue_A_union_B`.  The Method-A-only union survives as
+     an explicitly LABELLED INTERMEDIATE (it indexes Method B's basins and is what plateau clause
+     3 compares against) and is never reported as the catalogue.  Method-B-incomplete gives NULL
+     catalogue and NULL yield beside `method_b_incomplete`, never zero.
+  7  A wall-clock overrun is a COMPLETENESS failure: overrunning units are identified (not merely
+     counted) across Method A, Method B and the diagnostic; the realization is not `complete`, is
+     named in INCOMPLETE, and fails plateau clause 1.  CC1-OVERRUN-NOT-INCOMPLETE aborts if a
+     record carries overruns and still claims completeness.  The cap stays DETECTIVE and the
+     residual exposure is disclosed, not papered over.
+  8  `load_budget_manifest` is the strict CLOSED-schema validator: exactly seven non-underscore
+     keys, duplicate-key detection through a JSON object-pairs hook, NaN/Infinity refused through
+     a `parse_constant` hook rather than the default parser's leniency, positivity and ordering
+     on the three wall clocks, f in [0,1], 64-lowercase-hex bindings, and BOTH provenance
+     bindings (BUDGET AMENDMENT and PILOT RECEIPT, the latter checked for realization ((4,4),
+     7207) at cell_slot 98 and a producing-runner hash equal to the reviewed hash) verified
+     BEFORE any scaffold.  The chain is acyclic: receipt -> amendment -> manifest -> command line.
+  9  The whole §6 REQUIRED-EVIDENCE SCHEDULE is emitted -- Method-B theta records for every seed
+     accepted or not, per-stage representative hashes, full pairwise distance matrices to a
+     per-realization sidecar, the exact A/B/A∩B/A∖B/B∖A/A∪B tuple sets, per-continuation and
+     per-stream provenance, and the universal Hamiltonian denominator on every count-bearing
+     field -- with CC1-REQUIRED-EVIDENCE-MISSING as the fail-closed check.
+  10 Nothing in 1-9 authorizes a run, and none was performed.
+
+N1 (build check #3, non-blocking, now CLOSED): the static call-graph proof walks CLASS-METHOD
+BODIES as well as top-level defs and resolves `obj.method(...)` to every same-named function -- a
+deliberate over-approximation, so the closure can only grow and the proof can only get stricter.
+109 definitions enumerated, 24 inside a class or nested; forbidden vendored calls reachable from
+`mode_self_check`: NONE.
+
+SYNTHETIC TESTS, one per blocker, each with a CONTROL proving it is not dead code.  B1: slot 99
+aborts on both arms (and slot 19, unreachable); CONTROL slot 98 derives 83144 seeds with ZERO in
+either burned band, and the Method-A disjointness is asserted as arithmetic (1201 mod 1000 = 201
+> 64 = the widest combo-offset span), never by touching the burned stream.  B2: a stubbed
+Method-B discovery absent from A reaches the advertised catalogue and shifts the downstream
+yield; CONTROL without it reproduces the Method-A-only catalogue and yields exactly.  B3: 9+10,
+10+11, 10+0, 0+20 and 11+10 all abort while 10+10 is accepted; an overrun makes the run
+INCOMPLETE and plateau unavailable while the CONTROL population plateaus; and the manifest
+refuses extra fields, all three spellings of non-finite, negative and zero budgets, ordering
+violations, f out of range, missing/malformed/mismatched binding SHAs, duplicate keys, four
+illegal amendment paths, a receipt naming the burned realization, and a receipt from a different
+runner -- with a fully-valid acyclic chain ACCEPTED as the control.  B4: nested B2/B3/B4 growth
+makes SEARCH-UNION-GROWS and FROZEN-SEARCH-PLATEAU fire TOGETHER with the frozen joint reading
+emitted (impossible under the retired sentence), while Method-B jitter, B5 and the long-iteration
+diagnostic each defeat plateau on their own clause, and a drift-VOID keeps it unavailable (E1
+regression preserved).  B5: the stubbed artifact carries all six evidence classes; each omitted
+in turn aborts in-process; and the teeth are proved by running `--evidence-probe` on an UNCHANGED
+and a ONE-LINE-TAMPERED copy of this runner in a TEMPORARY directory -- exit 0 versus ABORT
+CC1-REQUIRED-EVIDENCE-MISSING -- never by editing anything in the repository.
+
+`--self-check` exits 0: 34/34 frozen strings across 5 pinned documents, 22/22 retired absent,
+partition exhaustive over 56 fenced lines, 2/2 retired sub-clause literals proven non-executable,
+identity guard verified in both directions, all five documents tamper-exercised, 130 ABORT/
+REFUSED lines, and ZERO real vendored calls in the subprocess exercises.
+
+The five contract documents are NOT edited; `06_intelligence/coherence_lattice/foundation` is
+READ-ONLY and was neither read nor written nor staged; the untracked files in this checkout are
+not ours and were never touched; no git configuration was changed; only these two files are
+staged.  LM-R1 stays NOT OPENED, E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WRITE-GATE-2's abort
+is not re-adjudicated, and no family-wide rate is quoted from any set.
+
+NEXT: ONE FRESH READ-ONLY EXTERNAL BUILD REVIEW of the exact bytes hashed above.  Only then may
+the COST PILOT run.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

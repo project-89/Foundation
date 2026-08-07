@@ -1,0 +1,23 @@
+tree 43981c16f914f3b2127378404862b1af02b27489
+parent 89ea980f21822efbbfb9acef87efa7151594ea37
+author Michael <m.sharpe@project89.org> 1784327881 -0700
+committer Michael <m.sharpe@project89.org> 1784327881 -0700
+
+fold: DYNK-MULTISTABILITY probe — adaptive/gated K does NOT rescue single-ring multistability to >=4
+
+Pre-registered test of whether the C9(w=2) single-ring <=2-4 basin ceiling
+(continue_c9 / substrate_search) is a static-K crutch. Two bounded K-dynamics
+rules (naive Hebbian, content-gated) x 2 etas x 2 K_int, 8 seeds each,
+perturb-and-return stability (disclosed instrument substitute for the
+free-Hessian eigvalsh certificate, which does not apply once K is dynamical).
+
+Result: prediction NOT supported. Best single-ring cell (gated, K_int=0.3)
+reaches 3 certified perturb-stable basins, short of the >=4 bar. Naive
+Hebbian is strictly worse than static K (full homogenization, 0 decoder-clean
+seeds anywhere). A cheap two-ring check under the best combo gave the same 3
+basins, not the static sweep's 7-8 -- disclosed as under-sampled (8 seeds vs
+up to 50), not a ceiling. Multi-ring topology remains the only mechanism in
+this substrate family that has robustly cleared >=4.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

@@ -1,0 +1,62 @@
+tree 2c8c5334e94fbb2cca40665df32a459d1820f4f6
+parent 394025b30acfa7e44ce329fef99ef7dc6b1370bf
+author Michael <m.sharpe@project89.org> 1785574093 -0700
+committer Michael <m.sharpe@project89.org> 1785574093 -0700
+
+CC-1 METHODS AMENDMENT (alone, code-free, NOT RUN -- amends c004771a/835cafbb/c0c0b294 by reference)
+
+Closes the three contract gaps the two internal build checks correctly STOPPED at (D6/E4, D10, E2).
+Committed ALONE, code-free, and BEFORE the code that implements it; no prior contract document is
+edited in place. NOTHING WAS RUN: no cell, no catalogue, no relaxation, no search, no pilot, no
+census. Only pure arithmetic in /tmp (the seed-domain enumerations quoted below).
+
+G1 THE METHOD-B STREAM SEED DERIVATION IS RE-BASED. The two derivations frozen verbatim inside
+c004771a's METHOD B, PERTURB-AND-RELAX string at :278 are NOT jointly injective, and the runner
+correctly refused to repair a frozen string. Recomputed from scratch here: jitter self-collision
+starts at 11 basins/union, NOT 10 (9 -> 0, 10 -> 0, 11 -> 576 seeds lost, 12 -> 1152), confirming
+build-check #2's E4 off-by-one; cross-arm collision is UNCONDITIONAL (the bases differ by exactly
+ten cell-strides); over the full reachable domain the retired pair collapses 1662880 streams to
+117344 distinct seeds. RETIRED BY NAME as sub-clauses (the rest of METHOD B stands and is still
+carried byte-identically). Replaced by a domain-separated mixed-radix positional encoding,
+seed = 1e12 + 1e10*arm + 1e8*cell_slot + 1e4*basin + 1e3*sigma_index + draw, injective BY
+CONSTRUCTION, arms stream-disjoint by the arm field, every field bounded and a capacity breach
+aborting CC1-STREAM-FIELD-OVERFLOW instead of carrying silently. The basin field's structural bound
+is PROVED, not assumed: build_catalog appends at most one basin per continuation
+(steer_integration.py:190-211) and the frozen ladder runs 1296 + 1296 disjoint continuations, so
+|union| <= 2592 < 10000. PROOF OBLIGATION frozen: --self-check enumerates the FULL domain (20 cell
+slots x both arms x basin 0..2591 x sigma x draw) and asserts 1662880 distinct seeds, 0 collisions
+-- run once here as arithmetic before freezing (min 1e12, max 1019900000199, int64-safe, and the
+whole new range disjoint from the retired range 770000..1128137).
+
+G2 MB_UNSTRUCTURED_REJITTER_SIGMA = 1.20 rad (amplitude sigma/4 = 0.30). The prereg binds sigma only
+inside arm (i) and then re-jitters EVERY seed of BOTH arms at sigma/4. Frozen at the LARGEST rung of
+the ladder the contract already names -- no new scale invented (the uniform init's 1.8138 rad sd,
+any mean of the rungs, any fraction of pi are all rejected as inventions) -- and chosen because the
+small rungs make the re-jitter inert, collapsing the two-phase schedule to one relaxation and making
+FROZEN-SEARCH-PLATEAU, the study's NEGATIVE component, EASIER to fire. The freeze is the choice that
+makes the negative verdict HARDEST to obtain. It may never ride in the budget manifest, a flag, an
+env var or a default.
+
+G3 THE PILOT'S FROZEN SCOPE IS RESTORED. The retired 1.6M-iteration long-iteration diagnostic is
+MAIN-ONLY and is NOT run in PILOT, capped or uncapped: the pilot's only product is a cost estimate,
+diagnostic time is not per-continuation B4 cost, and running it first and unbounded in the one mode
+without a wall clock can starve the 20 Method-B seeds. COST-PILOT's "if f = 0 ... INERT" clause is
+an inference FROM the measured f, so the frozen scope is exactly what it needs. Because G2 unfreezes
+the unstructured arm, the 20 seeds' arm composition became a live design freedom and is frozen here
+rather than in code: 10 BASIN-JITTER + 10 UNSTRUCTURED (total unchanged), because an unstructured
+seed is far likelier to run both phases to their caps and a jitter-only pilot under-budgets the
+census.
+
+Plus the six design freezes enumerated (cell_slot assignment elevated from runner convention to
+contract; field capacities; the union ordering the basin index depends on; sigma; the pilot split;
+the pilot's B4 union), a voided/superseded table, and the carry-set delta: 27 -> 30 frozen strings
+(nothing removed), 17 retired fenced lines unchanged, a new category of 2 retired SUB-CLAUSE
+literals, and a 4th pinned contract document. Eight numbered runner obligations, none of which
+authorize a run.
+
+NOT amended: E1 (a drift-void must fire INCOMPLETE), E3 and E5 are CODE defects under the unchanged
+contract; the amendment-1 INCOMPLETE string already names both drift tokens and governs. LM-R1 stays
+NOT OPENED, E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WG2's abort is not re-adjudicated, no
+family-wide rate is quoted. foundation/ never read, written or staged; only this file is staged.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

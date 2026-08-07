@@ -1,0 +1,13 @@
+tree 67c49333e768e16da3c8610a66450206781dc1a2
+parent 204bbf3780f39f6d9b8f53254e5f215d27cb93ad
+author Michael <m.sharpe@project89.org> 1785396951 -0700
+committer Michael <m.sharpe@project89.org> 1785396951 -0700
+
+cross_validation adjudication: record the default-feature config as also 10/10
+
+RUNNER_TRUST only ever measured `--no-default-features`. Measured at 084820db on
+fix/cross-validation-unbreak: plain `cargo test --test cross_validation` is also
+10 passed; 0 failed, so both cargo configurations are reachable and green — the
+"fails to build, both configs" claim is now closed in both directions.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

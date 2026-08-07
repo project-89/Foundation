@@ -1,0 +1,33 @@
+tree 31c29b01b9a279b5261652dca9bfc586df3e6c53
+parent 1c22d7aaa57153bfac3c3e71569219c33cfff8f4
+author Michael <m.sharpe@project89.org> 1783284559 -0700
+committer Michael <m.sharpe@project89.org> 1783284559 -0700
+
+foundation: RG-BRIDGE WAVE — GATE COMMIT (helicity v3 + L1 direct check preregs frozen; identity note banked: PARTIAL-CORRESPONDENCE, not the Kosterlitz flow)
+
+T1 HELICITY V3 (prereg+rig+smoke; verdict armed by this commit): hardened equilibration
+(ordered-start anneal, β-dependent burn, per-cell STATIONARITY GATE that censors unconverged
+cells), fixed analysis (per-L universal-line crossing β*(L) + Weber–Minnhagen log-correction
+extrapolation — the noisy v2 pair-crossing adjudicator retired), dense β grid 0.90-1.50 around the
+lattice edge, L∈{32,48,64,96}, 3 seeds. Tokens: JUMP-AT-EDGE-CONFIRMED / JUMP-ELSEWHERE /
+NO-CLEAN-JUMP. (Agent report choked at schema — 4th occurrence; artifacts recovered from disk.)
+
+T2 L1 DIRECT CHECK (prereg+rig+smoke ALL PASS; armed by this commit): the decisive [H-STIFF]
+experiment — CLR-frozen single-vortex PLM (imprint + per-bond fixed point K_ij=(r/2)cosΔθ·R₀(K_ij)
++ freeze), three named objects on ONE state: [BARE-K] field / [EFF-K_eff] operating mean /
+[RENORM-Υ] measured stiffness; ρ=Υ/K_eff across CONSOLIDATE/ANNEAL/NOISE + frozen-J control.
+Tokens: H-STIFF-VERIFIED-COLD / H-STIFF-VIOLATED / UNRESOLVED. Machinery spot-checks (non-verdict):
+ρ_CONSOLIDATE=0.9933, ρ_ANNEAL=0.9751, ρ_NOISE=0.688 breaks, control 0.057 fully renormalized —
+the estimator sees the physics both directions. Documented deviation: ρ=Υ/K (D cancels; D=0
+diamagnetic-only, conservative). ~2% geometric floor named (dead-core bonds).
+
+T3 RG_BRIDGE_IDENTITY (theory, tiered): VERDICT = PARTIAL-CORRESPONDENCE at the shared imported
+fixed point; DISANALOGY at flow level — CLR/A9′ is NOT the Kosterlitz flow (4 disanalogies: time-vs-
+scale, point-well+drive vs marginal line, forced-constant vs running fugacity, constrained-ascent-
+into-wall vs attraction). The 2/π relevance-flip match is identity-by-import, not independent
+evidence; only the ascent DIRECTION is a genuinely new partial match (SUGGESTED). The 5th
+same-value-wrong-object catch, applied to ourselves. bare=renormalized-at-fixed-point = [H-STIFF]
+restated. L2/T-PD scoped: 7 missing lemmas incl. a corpus catch — H1 global LSI is REFUTED (B6),
+needs a local-basin LSI. What-plays-y left honestly open (3 candidates, none clean).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

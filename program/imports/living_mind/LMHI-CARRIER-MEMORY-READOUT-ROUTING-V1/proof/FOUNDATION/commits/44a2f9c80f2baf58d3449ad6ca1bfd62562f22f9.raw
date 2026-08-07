@@ -1,0 +1,26 @@
+tree 6e5583fa89c0c8954d6fe757fd8caed643280cd8
+parent 4b9dd3ed1073932bb30ee092a911a0dc899cb310
+author Michael <m.sharpe@project89.org> 1781988922 -0600
+committer Michael <m.sharpe@project89.org> 1781988922 -0600
+
+gen_views + CI: the anti-drift machine is live (axiom gate enforced, negative test proven)
+
+Implements STATE P0 #1 — "if it drifts, it doesn't compile":
+- Tools/GenViews.lean — scans the compiled Foundation environment for NodeMeta records, runs
+  Lean.collectAxioms on each node's decl, GATES every `proven` node (axiom basis ⊆
+  AXIOM_ALLOWLIST.txt, no sorryAx → else exit 1), and emits generated/registry.yaml from the build.
+  Runs INTERPRETED (lake env lean --run) — no native mathlib compile needed.
+- generated/registry.yaml — now AUTO-GENERATED (10 nodes, all proven ⊆ allowlist, no sorry);
+  no longer a hand-written placeholder.
+- ci/check.sh — runnable gate bundle: lake build · gen_views axiom gate · generated-is-pure
+  (git diff) · the numeric certs (R0_value, clr_repulsion).
+- ci/negative_test.sh — the meta-test: injects a sorry'd `proven` node, asserts gen_views turns
+  RED, self-cleans. DEMONSTRATED: "GATE FAIL ... axioms = [sorryAx]", exit 1.
+- ci/foundation-ci.yml — wired to the gate scripts (interpreted gen_views); ready to drop into
+  .github/workflows once foundation/ has a remote.
+
+The discipline that was manual (§3 of AGENT.md) is now MACHINE-ENFORCED locally. Adversarial
+verification of the session's nodes (separate workflow) also passed: all faithful, honest-scoped,
+axiom-clean.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

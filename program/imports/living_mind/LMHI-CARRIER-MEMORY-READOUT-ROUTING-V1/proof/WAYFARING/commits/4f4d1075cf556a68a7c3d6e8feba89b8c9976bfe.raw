@@ -1,0 +1,18 @@
+tree 7886fdda36cdc35a3dea2e9e8c7144d74191c0f6
+parent d3597f75c28181e040659b9665b518ddd17463d1
+author Michael <m.sharpe@project89.org> 1783527684 -0600
+committer Michael <m.sharpe@project89.org> 1783527684 -0600
+
+compression: full-model phase-ATLAS plumbing (SKIP_STAGE2, PROMPT_JSON_NAME, repeated-regime prompt)
+
+Opens the coverage campaign: the studied closure was 6/240 KV heads (1.015x
+global); the atlas maps ALL 30 layers x 8 heads in both content regimes so the
+phase law can be designed from data. SKIP_STAGE2=1 makes mapper-only runs;
+PROMPT_JSON_NAME selects the prompt source; repeated_16384.json carries the
+harness's own DEFAULT_PROMPT ("Coherence is not polish...") — the historical
+attractor text, tiled by build_windows into the ordered/repeated regime.
+Two atlas runs launched in parallel (diverse: 12-sample clean split; repeated:
+6 windows), each all-layers, stage-2 skipped.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

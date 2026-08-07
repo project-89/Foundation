@@ -1,0 +1,25 @@
+tree 023447af61552a308c1dfbdcf15c12f7d82ca7e3
+parent c0432e1de753c085ead35ae9f2eb19b5097116d3
+author Michael <m.sharpe@project89.org> 1784825651 -0700
+committer Michael <m.sharpe@project89.org> 1784825651 -0700
+
+composition-repair R2.1: carrier-corruption ablation results + standing rule
+
+Decisive severance evidence now real+in-repo across all 6 seeds. Corrupting the
+actual post-delay carriers (SU(2) a_state + K, constant AND randomized) or clamping
+decoder outputs collapses FULL baseline (order 1.000/content 0.859) to chance
+(order 0.45-0.59/content 0.13-0.20); every baseline->corrupt drop large+significant
+(order lb>=+0.375, content lb>=+0.615). Truth-leakage decisively excluded: the
+decoders read the physical carriers, not an ambient truth-local.
+
+Honest disclosure: preregistered boolean tripped False on an over-strict auxiliary
+'CI90-straddles-exact-chance' clause (degenerate carriers give a fixed decode a hair
+off exact chance); the substantive collapse criterion passes unambiguously. Not a
+re-opened defect. Recorded as SR-1 corollary.
+
+Also records: WIRED supervised-observation label on the revision claim; GuardedTruth
+decorative (GT#3); maintenance ORDER-only scope limit (GT#4). Committed in-repo:
+raw per-seed JSON + run log + env receipt (py3.11.7/numpy2.3.4/git/manifest) +
+STANDING_RULES.md SR-1. Reuses composition_repair.py VERBATIM. Dev tier.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

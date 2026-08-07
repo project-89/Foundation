@@ -1,0 +1,62 @@
+NOTE (rule 2): no gradient-trained component in the composition path -- Hebbian phase memory + fixed living-K flow + scale-restoration + SU(2) holonomy carrier + Hebbian revision. Stated.
+[algebra] ||U_AB-U_BA||=1.5270 > 0 ; expmap-roundtrip=7.5e-13
+[manifest] hash=29d99ddc81ba1e40 (identical world+noise for every arm)
+  [seed0] FULL=0.94 PHASE=0.41 FRAME=0.12 MAINT=0.47 REVIS=0.50 BRIDG=0.69 DELAY=1.00
+  [seed1] FULL=0.81 PHASE=0.34 FRAME=0.12 MAINT=0.50 REVIS=0.50 BRIDG=0.50 DELAY=0.91
+  [seed2] FULL=0.97 PHASE=0.72 FRAME=0.19 MAINT=0.25 REVIS=0.50 BRIDG=0.62 DELAY=1.00
+  [seed3] FULL=0.84 PHASE=0.50 FRAME=0.16 MAINT=0.50 REVIS=0.50 BRIDG=0.38 DELAY=1.00
+  [seed4] FULL=0.72 PHASE=0.25 FRAME=0.16 MAINT=0.34 REVIS=0.47 BRIDG=0.44 DELAY=0.97
+  [seed5] FULL=0.88 PHASE=0.44 FRAME=0.09 MAINT=0.22 REVIS=0.50 BRIDG=0.53 DELAY=1.00
+/Users/parzival/workspace/oneirocom/project89/worktrees/fable-geometric-transfer/06_intelligence/coherence_lattice/coherence-lattice-compression/scripts/analysis/composition_repair.py:391: RuntimeWarning: Mean of empty slice
+  mean = {a: {k: float(np.nanmean(raw[a][k])) for k in raw[a]} for a in ARMS}
+
+MEAN task: {"FULL": 0.859, "PHASE-ONLY": 0.443, "FRAME-ONLY": 0.141, "MAINTENANCE-OFF": 0.38, "REVISION-OFF": 0.495, "BRIDGE-SHUFFLED": 0.526, "DELAY0": 0.979}
+MEAN order_ok: {"FULL": 1.0, "PHASE-ONLY": 0.51, "FRAME-ONLY": 1.0, "MAINTENANCE-OFF": 0.521, "REVISION-OFF": 1.0, "BRIDGE-SHUFFLED": 0.594, "DELAY0": 1.0}
+MEAN content_ok: {"FULL": 0.859, "PHASE-ONLY": 0.859, "FRAME-ONLY": 0.141, "MAINTENANCE-OFF": 0.719, "REVISION-OFF": 0.495, "BRIDGE-SHUFFLED": 0.859, "DELAY0": 0.979}
+TOKENS: {
+ "COMPOSITION_REPAIRED": true,
+ "Q0_zero_post_seal_truth_reads": true,
+ "reads_after_seal_total": 0,
+ "Q1_carrier_holds_order_across_delay": true,
+ "q1_full_order_vs_chance_ci90": [
+  0.5,
+  0.5
+ ],
+ "full_order_ok": 1.0,
+ "Q2_carrier_retrieves_value_by_fact_cue": true,
+ "q2_full_content_vs_chance_ci90": [
+  0.6354166666666667,
+  0.7447916666666666
+ ],
+ "full_content_ok": 0.859375,
+ "Q3_full_beats_phase_only": true,
+ "q3_order_ci90": [
+  0.40625,
+  0.5625
+ ],
+ "phase_only_order_ok": 0.5104166666666666,
+ "Q4_full_beats_frame_only": true,
+ "q4_content_ci90": [
+  0.6614583333333334,
+  0.7708333333333334
+ ],
+ "frame_only_content_ok": 0.140625,
+ "Q5_maintenance_load_bearing_across_delay": true,
+ "q5_task_ci90": [
+  0.375,
+  0.5885416666666666
+ ],
+ "maintenance_off_task": 0.3802083333333333,
+ "full_task": 0.859375,
+ "Q6_revision_rewrites_carrier": true,
+ "q6_revised_ci90": [
+  1.0,
+  1.0
+ ],
+ "revision_off_revised_ok": 0.0,
+ "full_k_delta": 4.463000723899188,
+ "k_rewrote": true,
+ "delay0_order_ok": 1.0,
+ "delay0_content_ok": 0.9791666666666666
+}
+DONE

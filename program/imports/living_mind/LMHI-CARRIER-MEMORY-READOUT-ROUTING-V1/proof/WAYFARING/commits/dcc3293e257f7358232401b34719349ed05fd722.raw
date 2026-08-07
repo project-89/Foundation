@@ -1,0 +1,13 @@
+tree c36441f1bd7dc55c7e4f635d981394291fcfe1eb
+parent 7674838e24db36c54dcf697beb7a823466f5a537
+author Michael <m.sharpe@project89.org> 1784739241 -0700
+committer Michael <m.sharpe@project89.org> 1784739241 -0700
+
+context-inference: PREREG frozen — can the loop INFER which store from the cue alone (task-free store selection)?
+
+Closes the honest gap the continual-loop exposed (store selection was context-gated / told the task).
+Content-addressed cosine selector on store keys + told-oracle/random/shuffled-key controls; N-sweep
+selection-accuracy curve; decorrelation (keying) test. Dev-tier existence, no living-mind claim.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

@@ -1,0 +1,60 @@
+tree de337f20a4f2761e40f669411ab0547f5ce70f80
+parent e75f7cc0dad84c42ed358d43cc22cfadc7ab7b0a
+author Michael <m.sharpe@project89.org> 1785444345 -0700
+committer Michael <m.sharpe@project89.org> 1785444345 -0700
+
+ASCENT-T2 CONTRACT v4: NON-AUTHOR REVIEW -> CONTRACT-DEFECT (F1-F12)
+
+Self-check REPRODUCED: exit 0, 106 assertions, 0 fail, ~13s; stdout and JSON
+byte-identical to the committed blobs; all three §0 blob pins verified.
+E4 recomputed independently (30k draws, fresh seeds): acceptance 0.9176/0.7305,
+P(terminate<=16) > 1-1e-9 per cell. E1 replay hash 60cd42b0... verified against
+meta.manifest_hash read at source. Wilson/Wald recomputed and confirmed.
+
+Six BLOCKING defects, three of them E1/E4-class (a gate that cannot be satisfied
+by any run that could produce the result it gates):
+
+F1 FATAL  sec 10.1's ORDER-FREENESS CERTIFICATE makes rank 13 unreachable.
+          I1 (carrier direction) and I4 (frame) must be byte-recomputable from
+          public columns while rank 9 also requires corrupting them to destroy
+          the signal. Either rank 9 fires or the reader has no order channel and
+          rank 12 does. v1's own SR1_AXIS (:641) exists because direction carries
+          the order.
+F2        G4-DEGEN-AT-CHAT (E15 restoration) vs chat = max(1/L!, f_id, f_rev)
+          (E4): measured 85.3% (L=6) / 95.5% (L=5) failure per cohort-B cell over
+          20000 sealed manifests -> rank 4 before any signal is read.
+F3        E5 NOT CLOSED. sec 4.1's argument-list rule increments ZERO on the
+          reference reader: ascent_v1.py:268 tgt = _target(carrier_a, ctx);
+          :275 def q(i) -- the episode datum arrives via a closure cell. sec 4.3's
+          claim that Phi1 closes the surrogate channel is false. Residual fence
+          Phi3 permits 577/720 (80%) at L=6 and all 120 at L=5, where the space
+          law is already disclosed vacuous.
+F4        G-BITEQ/G-STREAM have no reference artifact: ascent_v1_results.json and
+          ascent_v1_lazy_replay.json are aggregates only, no per-episode outputs,
+          no stream digest.
+F5        "≥ 6 seeds" + no stopping rule + a CI90_lo gate = optional stopping.
+F6        E7 pins module NAMES, not contents; the reader is never blob-pinned.
+
+F7-F12 same-pass/minimal: argv/environ is the one input channel no sec 2-5
+mechanism observes; Phi1 "counts executions" contradicts the Phi1/Phi2 split;
+the E17 joint bound is provably non-firing; the self-check's NOT-FIRE half is a
+constant (mutation-verified: notfire=True changes 0 assertions, while a loosened
+S1 gives 2 fails and a deleted C-SPACE-4 clause gives 1); five sec 12 triggers
+(AUDIT_SEED, CP1 closure hash, C-SPACE-2b count, per-read wall-clock, CP0 reset)
+have no executable representation.
+
+Attacks tried and FAILED (do not re-propose): the chi-square band cannot be
+tuned (preregistered seeds, and a deterministic imbalance falls BELOW the band);
+score-shopping across the three cohorts is closed by rank 11 + CLEAR(A) AND
+CLEAR(B); laundering through the quarantined 3-key record is closed by the
+sealed-manifest recomputation.
+
+Standing and not re-litigated: the self-check itself (a real advance, with
+teeth), E1 arithmetic, E2, E3, E4, E6, E10, E12, E13, E14, E16, the Phi2/Phi3
+ceiling derivation, R-DESC output-identity, and sec 1's scope discipline.
+
+Design recommendation: make BOTH scored cohorts exactly balanced and demote the
+i.i.d. law to a diagnostic -- that deletes F2 and the 12.5x MDE band at once.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

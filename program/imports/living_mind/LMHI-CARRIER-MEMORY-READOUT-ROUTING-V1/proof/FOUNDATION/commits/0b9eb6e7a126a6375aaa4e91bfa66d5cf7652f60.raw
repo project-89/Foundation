@@ -1,0 +1,27 @@
+tree 59a4cc2061e911b2d2b7b51ee8d3ac53ace0e845
+parent 76f44f047545b08d6b1f5552b9b712995c269bca
+author Michael <m.sharpe@project89.org> 1784479310 -0700
+committer Michael <m.sharpe@project89.org> 1784479310 -0700
+
+LM-HELLO-V3: rig + calibration arc (rounds 1-2b, D-V3-10) — anchors FROZEN before any arm
+
+The rig (flux readout + latch substrate + per-window EP + BPTT/reservoir/latch
+probes) and the full disclosed calibration history: round 1 killed the per-site
+flux family (reservoir oracle saturates 0.91-1.00) and found the ring latches
+unwritable (0 flips, MI 0.000, kappa up to 6 — the STEER band-cue negative's
+third confirmation); round 2 amended to the receivability summary family and
+repaired the BPTT arm (all C=3 cells FEASIBLE 0.79-0.99 — the v2 terminal-
+readout wall is BROKEN by reading the flux); round 2b closed truncation T2
+(full-smooth-feature nudge; the theorem covers any smooth nudge cost) and
+deepened the settle to 60 (cos 0.35@40 -> 0.66@60). Latch-ON also fails the
+K-gradcheck pre-cert (0.348) -> ring element dropped by its own gates.
+
+SELECTED verdict cell (frozen): C=3 gappair g=1, T=8, latch OFF, settle 60.
+Anchors: teacher 0.999, majority 0.380, pooled 0.363, floor 0.380, BPTT 0.993
+(feasible), reservoir ORACLE 0.993 (room disclosure: the matched-budget claim
+is the pre-registered question; oracle reported alongside), mouth EP EXACT
+(cos 1.000000), K gradcheck @ config 0.649 (gate >= 0.5 PASSES). No bar,
+floor, margin, seed, or arm definition changed; no arm statistic exists yet.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

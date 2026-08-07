@@ -1,0 +1,49 @@
+tree b28c7c7934fbacb5d10ddbc3ec7a4bb68f919fc3
+parent d0cd5766df29abe006b06a3a7c323245a781444c
+author Michael <m.sharpe@project89.org> 1777355644 -0700
+committer Michael <m.sharpe@project89.org> 1777355644 -0700
+
+flash retrieval port: validation harness + journal + handoff + launchers
+
+bin/flash_retrieval_probe.rs (NEW, ~700 LOC):
+  Standalone validation harness that replicates the Python validation
+  table (journal/20250101_oscillator_triplet_binding_validation.md) in
+  Rust. Synthetic K-class, J-instances-per-class data with controllable
+  α (class-fingerprint overlap). Four experiments:
+    1. Accuracy in well-separated regime (α=0.0): all configs hit 100% R@1
+    2. Accuracy in ambiguous regime (α=0.85): fp_only collapses to 19%
+       R@1; pos_only / fp+pos / fp+pos+tilt all hit 100% — replicates the
+       Python finding that pos rescues fingerprint-only's failure mode
+    3. Throughput at archive size 100: canonical ~4× slower than fp-only
+       (3 cosine sims/entry vs 1) but still 49K queries/sec
+    4. Scale + Fast-vs-Full at 100/1K/5K/10K entries: fast (LSH) holds
+       98.9% same-class top-1 at 10K with 19.7× speedup over full scan
+  Output: stdout table + out/flash_retrieval_probe_results.json.
+
+journal/2026-04-27-flash-retrieval-rust-port-validation.md (NEW):
+  Full port story + LSH addendum + status. Documents the apr53
+  diagnosis, the missing pos/tilt components, the Python canonical
+  reference, the validation table replication, and what's still
+  incomplete (K-patch update during sleep, legacy archive backfill,
+  canon promotion).
+
+SESSION_HANDOFF_2026_04_27_FLASH_PORT.md (NEW, ~14K words):
+  Clean fresh-context handoff covering: load-bearing finding (port +
+  LOO close the math; B_succ contextuality is the remaining structural
+  gap), what's now in main, the validation harness, the diagnosis of
+  why Flavor B can't validate without contextual B_succ on the live
+  trainer, the canonical L1→B_succ mechanism (exp95 LivingLatticeMind),
+  the 3-5 day path to wire it (sub-pieces a-e), reference scripts and
+  required theory canon, live state, resume instructions.
+
+scripts/launch_apr52_novelty_gate_probe.sh (NEW):
+  Novelty-gate validation launcher (validates the manifold-novelty
+  telemetry shipped at af3057dc — SNR_grad + Flash miss + consol rate).
+
+scripts/launch_apr53_flavor_b_validation.sh (NEW):
+  Flavor B validation launcher. Currently points at shadow checkpoint
+  step_170000_no_bridge (hardlinked from step_170000 minus
+  bridge_snapshot.bin) so the bridge starts empty and every stored
+  entry is fully populated under the new retrieval port.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

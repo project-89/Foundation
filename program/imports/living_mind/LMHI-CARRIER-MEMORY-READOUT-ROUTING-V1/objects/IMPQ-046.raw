@@ -1,0 +1,102 @@
+# MECHANISM AUDIT — validated substrate mechanisms × status in the live living-mind loop
+
+**Date:** 2026-07-22 · **EXP-LT-217** · branch `exp/EXP-LT-217-fable-geometric-transfer`
+**Tier:** development / map. This is a bookkeeping doc: every substrate mechanism that has a validated
+result on disk, mapped against whether the *current* closed living-mind loop (minimal → scaled → continual
+→ context-inference) actually USES it, leaves it UNUSED, or DELIBERATELY AVOIDS it (and why). Foundation
+FROZEN read-only. Citations are to files in this repo; where a claim is program-lore not backed by a
+script + numbers on disk, it is tagged **LORE**.
+
+"The live loop" = `scripts/analysis/{minimal_loop,scaled_loop,continual_loop,context_inference}.py`, whose
+organs are: `held_single` (twisted-XY ring winding write→hold→read, `lmh_winding.settle`), `act`/`softmax`,
+`policy_update` (reward-modulated pair-local eligibility), `fit_ls_mouth` (certified LS mouth), segregated
+per-task slow stores, and cosine content-addressed store selection.
+
+## The table
+
+| # | Mechanism | Validated by (evidence) | Status in live loop | Note |
+|---|-----------|-------------------------|---------------------|------|
+| 1 | **Topological winding memory** (write by drive-pulse `d*≈1.0`; hold = topological latch, barrier `1.133 J`, σ*≈0.8; equilibrium read exact / ridge 1.000 holdout) | `WINDING_TRAINABILITY_RESULTS_2026-07-20.md` (Q1 WRITE-BY-DRIVE FIRES d*=1.0; Q2 PROTECTED barrier 1.133 J; Q3 EQUILIBRIUM-READABLE ridge holdout 1.000); `lmh_winding.py` | **USED** — as the fast register's held feature. `held_single(v,k)` writes a sector by a drive pulse and holds it k ticks; the feature `[cos θ, sin θ]` is the loop's working memory. "The settled sector carries the memory" (WINDING_TRAINABILITY L55). | Used as a **static sector bit**: only the *latest* cue's settled winding is read. |
+| 2 | **Path / cycle holonomy = trajectory memory** — "Open path holonomy = a continuous group element (the running sum) = COMPUTATION; closed-loop holonomy = a quantized winding sector = MEMORY" (`LMH_BOND_ALGEBRA` L93-96); non-abelian order storage exists — SU(2) ordered product satisfies bonds exactly, generators fail to commute `‖AB−BA‖=0.73` (N5, L204-206) | `LMH_BOND_ALGEBRA_2026-07-20.md` (§1.2 L73-96; N5 L204-206; central negative L193-195: abelian-group calculator, **no product of two variables**) | **UNUSED** — the loop never accumulates a path or stores a cycle holonomy. Only the latest static sector enters the readout, so **order-dependent tasks fail by construction**. | THEORY NOTE tier. Persistence/occupancy of the cycle latch **NOT proven** (L110-114); connection-transfer is CONJECTURE (L262). |
+| 3 | **sin-channel (current/twist) trace-law learning** — `∂H/∂φ = −K sin D` (the imaginary quadrature); reward-modulated eligibility rides this channel | `BondQuadrature.lean` (`quadrature_channels`, `twist_eq_neg_force`, PROVEN); `QUADRATURE_CONJECTURE_2026-07-20.md` (Im = task learning, L20); gradcheck cos(update, FD grad E[r]) = +1.0 in `scaled_loop.gradcheck` | **USED** — `policy_update` is the reward-modulated sin/current-channel update; certified +1 gradcheck gates every loop run. | The only online learning the loop performs is on the **readout policy**, not the medium. |
+| 4 | **cos-channel (medium/correlation) CLR maintenance** — `−∂H/∂K = cos D` (real quadrature); CLR drift `K̇ = η[c·R₀(K) − 2K/r]`; channels **orthogonal at equilibrium** `⟨cos·sin⟩ ≈ 1.5e-3` | `BondQuadrature.lean` (K-channel `hasDerivAt_bondH_K`, PROVEN); `CLR.lean:33-38` (drift law); `QUADRATURE_CONJECTURE_2026-07-20.md` (T1 orthogonality, ⟨cos·sin⟩=1.5e-3, L185-190) | **UNUSED** in the live loop — the medium coupling K is fixed; no coherence-maintenance update runs concurrently with task learning. (Docs do not wire CLR into `continual_loop`; confirmed by absence.) | The quadrature architecture is *half-installed*: sin-channel used (row 3), cos-channel dormant. |
+| 5 | **Gated register / factorization / segregation** — F=2 factorized binding (W² conjunctions from 2 rings); segregated per-task slow stores escape shared-medium collision | `scaled_loop.py` Q2 (BINDS); `FACTORIZED_SUBSTRATE_2026-07-21.md`, `TWO_VARIABLE_SUBSTRATE_2026-07-21.md`; `continual_loop.py` Q1/Q3 (segregated beats shared/none) | **USED** — factorized register (`held_multi`, `settle_F`) and segregated consolidation are core to scaled + continual loops. | The main positive capability result of the arc. |
+| 6 | **Medium-coupling ONLINE learning** (a self-supervised/online rule that trains the *substrate*, not just the readout) | `R4_FULLRULE_2026-07-22.md`: **FLIP-PASS = 0**, `BEATS_UNTRAINED = False` for every arm; Δ succ-legality vs untrained NOLEARN from **−0.007 to −0.650**; `EPIPLEXITY_ON_FLOW_2026-07-22.md` (training *erodes* the free geometry, L70-72) | **DELIBERATELY AVOIDED** — the loop is reservoir-style *because no online rule beats untrained*. Only an **offline** supervised held-out LS decoder reads the reservoir's structure (READOUT-ONLY). | **The load-bearing avoidance.** Closing offline-LS (0.70) → online-self-supervised is the arc's named open problem (`EPIPLEXITY_ON_FLOW` L99-107). |
+| 7 | **Critical-band (BKT) power-law memory** — power-law (algebraic, marginal) relaxation through the QLRO critical band vs exponential (gapped) in the bulk; canon `R₀(K_BKT)=0.30320246` | `R₀=0.30320246` is a **VALIDATED analytic identity only** (`foundation/certs/R0_value/r0_cert.py`, von Mises `I₁/I₀` at `K_BKT=2/π`). The memory experiment `ep_kuramoto/edge_memory_v2.py` is **LORE/un-run**: v1 verdict was **NULL**, v2 is `--confirm-verdict` gated with **no results JSON and no prereg on disk**. `S^φ peaks at K_BKT` is flagged a **"PREDICTION to verify"** (`EPIPLEXITY_LEAN_INTAKE` L52). | **UNUSED in-loop** — no in-loop power-law memory result exists (the only power-law fits on disk are static-cache KV-age, off-topic). | M1 tests the BKT-memory claim IN THE LOOP for the **first time**; prior in-loop status is null/un-run. |
+| 8 | **Laplacian content-K router** — symmetric-normalized `D^{-1/2} A D^{-1/2}` content-K routing; **1.000 untrained** on the store-selection task; a learned gate adds nothing | **VALIDATED**: `CONTEXT_INFERENCE_2026-07-21.md` L115-117 — *"the analog-native content-K / Laplacian router reduced to the N-key case (row-normalised similarity ⇒ argmax = cosine)"*; sel 0.999–1.000 untrained, learned gate slightly worse (Q4). On real 767-d embeddings the content arm went **flat** (entropy=ln6, `LOHE_DYNK_2026-07-17.md`). | **UNUSED** — the loop selects by **cosine**; in the N-key limit the Laplacian router *is* cosine. | ⚠ **In the N-key limit router≡cosine** → M4 must test the router's *multi-hop diffusion* (denoising over a key graph) under act-time noise; a NEUTRAL verdict (reduces to cosine) is a legitimate outcome. |
+| 9 | **N2 completion organ / steering** — eqEP steering reaches the 0.75 arrival bar (up to **1.000**) for catalogued targets; eqEP beats BPTT on every head | **VALIDATED (steering only)**: `LIVING_MIND_STEERING_2026-07-20.md` (STEER-BAR-MET FIRES, 1.000 at r=0.15). NOT validated: N2-SPINE-EXISTS organ class (1/4, `N2_SPINE_RESULTS`), self-prediction objective (FAIL, `SELF_PREDICTION_2026-07-21.md`). | **UNUSED** (steering-only; no completion organ in the loop). | Out of scope for this build; noted for completeness. |
+| 10 | **LIVING-K MEDIUM** — K is DYNAMICAL: content-addressed `K_ij(t)=g(⟨x_i(t),x_j(t)⟩)` recomputed fresh each step (the exact law that routes 1.000 UNTRAINED, applied as the MEDIUM law), and/or the CLR flow `K̇=η(c·R₀(K)−2K/r)` running as concurrent physics; canon: *criticality is RUNNING-SUSTAINED, learning-independent* | Canon (AGENT.md §2.1: K dynamical; LT-21/38/60/78); `reference_learned_k_sustains_criticality_2026_06_20` (criticality running-sustained, shuffle 59%→23%); CLR.lean drift law | **UNUSED in the live loop** — every current-loop computation fixes K (quenched). Rows 3–4 are the *quenched* quadrature; the medium coupling never evolves during a run. | **The paradigm core.** Every fixed-K result on this table is a **quenched approximation** and is labeled so. M5 is the first in-loop test of living-K. |
+
+## Regime table — the K-dynamics axis (canon: K is DYNAMICAL; fixed-K = quenched approximation)
+
+| Regime | What K is | Where it appears | Criticality | Scope note |
+|--------|-----------|------------------|-------------|------------|
+| **Quenched-K** | fixed for the whole run (pinned at some value) | the entire current live loop (rows 1–5); M1's medium arms | wherever pinned; **drifts** if the state ensemble changes — no restoring physics | every fixed-K computation is a quenched approximation (AGENT.md §2.1) — labeled as such throughout |
+| **Trained-K** | set by offline optimization / epoch training of the couplings | the R4 / epiplexity self-supervised arc | static after training | **This is the regime the R4 "nothing beats untrained" negative lives in.** |
+| **Living-K** | a concurrent DYNAMICAL variable — content-addressed fresh each step and/or CLR-flowed — never fixed, never epoch-trained | **not yet in any loop** — M5 is its first test | canon claim: **RUNNING-SUSTAINED** (learning-independent); the running physics holds the critical band | **Untested by the R4 arc.** |
+
+**Scope relabel (load-bearing).** The R4_FULLRULE central negative — *"nothing beats untrained;"* FLIP-PASS=0,
+`BEATS_UNTRAINED=False`, Δ −0.007…−0.650 — is a **QUENCHED / TRAINED-REGIME** result: every arm there either
+froze K (quenched) or epoch-trained it (trained). It says nothing about a **living** medium whose couplings are
+a concurrent dynamical variable recomputed from the running state. Living-K is **untested by that arc**, and
+FULL_PHYSICS_LOOP v1 is its first test. The R4 negative is therefore *not* evidence against M5; M5 lives on a
+different axis (K-dynamics), and this experiment is preregistered to find out whether that axis buys anything.
+
+## C1 — what the current loop actually learns: the READOUT, not the medium
+
+**The only thing the live loop trains is a readout policy.** `policy_update` moves the softmax action
+weights `W_fast (A×2N)`; `fit_ls_mouth` fits the slow-store readout matrix. **Neither touches the medium's
+bond couplings** (`lmh_winding`'s `J`/`phi` and the ring geometry are fixed for every run). The winding
+*state* θ is written by a drive pulse and held by topology, but the *couplings* that define the medium never
+change during learning. So no result in the arc is evidence of **online medium/bond learning** — that claim
+requires a demonstrated coupling change `ΔK`/`Δφ` that does task work, which the loop never exhibits. This is
+why the R4 negative (row 6) and the reservoir framing are consistent: the medium is a fixed reservoir; the
+learning is all in the readout.
+
+## Carrier-residency synthesis (GT) — where each fact/skill is *hypothesized* to live
+
+The substrate has several distinguishable carriers; the design's working hypothesis for the division of
+labour (to be **measured** in S1, not assumed):
+
+| Carrier | Symbol | Hypothesized role | Timescale |
+|---------|--------|-------------------|-----------|
+| Symmetric medium couplings | `K_sym` | **maintenance** — hold the coherent/critical band (CLR cos-channel) | continuous |
+| Ring winding phase | `θ` (winding) | **context** — the currently-held cue / working memory | fast (per-cue) |
+| Twists / directed couplings | `φ`, `K_succ` | **transitions** — successor / order structure (directed overlay) | task-local |
+| Non-abelian sector | `SU(2)` holonomy | **journeys** — ordered, non-commuting path memory | task-local |
+| Slow segregated stores | LS matrices | **lifelong** repertoire | across episodes |
+| Readout policy | `W_fast` | **action** selection | fast |
+
+S1 (carrier audit) resets each carrier separately and measures which capabilities survive — turning this
+hypothesis into a measured **carrier-residency map**.
+
+## The headline question
+
+> **Whether the skeleton itself can learn without melting its old bones.**
+
+Can a living (dynamical-K) medium acquire new temporal/order structure *concurrently* with maintenance, without
+destroying the topological winding barriers and the segregated repertoire that already hold prior skills? The
+five-stage sequence in `FULL_PHYSICS_LOOP_PREREG_2026-07-22.md` is built to answer exactly this.
+
+## Reading of the map (the honest integration picture)
+
+The current loop is a **reservoir + certified readout + segregation** machine. It uses exactly the mechanisms
+that are cheap and validated: the winding latch as working memory (row 1, static sector only), the
+sin-channel reward-modulated readout update (row 3), and factorized/segregated stores (row 5). It leaves
+**four validated-or-claimed mechanisms on the table**:
+
+- **Trajectory memory** (row 2): only the latest static sector is read, so nothing order-dependent can be
+  represented. The substrate *can* store order (non-abelian SU(2) holonomy) but the loop never accumulates it.
+- **cos-channel medium maintenance** (row 4): the quadrature architecture's second channel is dormant; the
+  medium coupling is frozen and unmaintained under perturbation.
+- **Critical-band power-law memory** (row 7): the BKT-memory claim has never been exercised *in the loop*.
+- **Laplacian router** (row 8): cosine selection is used instead, and it saturates on clean cues.
+
+And it **deliberately avoids** medium-coupling online learning (row 6) — the single most load-bearing design
+choice, forced by the R4 finding that nothing online beats the untrained reservoir.
+
+**FULL_PHYSICS_LOOP v1** (see `FULL_PHYSICS_LOOP_PREREG_2026-07-22.md`) integrates the four *unused* mechanisms
+(rows 2, 4, 7, 8) as separately-ablatable modules M2/M3/M1/M4 and asks, per module, whether it EARNS ITS
+PLACE against an ablation, and whether the four COMPOSE. It does **not** re-open row 6 (online medium
+learning): every representation claim is read with the R4-style held-out LS decoder, never a nearest-prototype
+probe (instrument rule 5).

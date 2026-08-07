@@ -1,0 +1,52 @@
+tree f7bf7de144c2d595acc6e78b9e2f1999b663726a
+parent 881ad17e195ed9a88933303a156d11188e488937
+author Michael <m.sharpe@project89.org> 1777402256 -0700
+committer Michael <m.sharpe@project89.org> 1777402256 -0700
+
+metal_transformer: per-head K_slow init noise (--l0-head-init-noise)
+
+apr58 diagnostic (commit-pending journal) found all 96 L0 heads with
+mean K_slow cosine similarity = 1.0000, std = 0.0000 across 4560
+pairs and per-layer 1.0000. The 96 heads are functionally a single
+head replicated. Every Flash fingerprint identical → every B_succ
+identical → dream-Flash-SGD has nothing to refine → mean_grad_l2 =
+1e-6 (apr59-with-sgd).
+
+Root cause at construction: K_slow initialized uniformly to
+`coupling_scale=1.0` for every (layer, head, edge). All heads start
+in the exact same K-field configuration. Whether the dynamics
+preserve or amplify any small differences from random Q/K projections
+is the open question; the apr58 evidence (cos sim 1.0 after apr51
+training + 3K more steps) suggests dynamics either re-homogenize OR
+the init dominance never gets shaken.
+
+This change adds the symmetry-breaking init knob:
+  MetalTransformerConfig.head_init_noise: f32 (default 0.0 = legacy)
+  MetalTransformerConfig.head_init_seed: u64 (default 42)
+
+When > 0, each head's K_slow at edge e is initialized to
+  coupling_scale * (1 + uniform(-head_init_noise, +head_init_noise))
+with deterministic per-(layer, head) seeding from head_init_seed.
+
+Recommended starting values:
+  0.10 — modest, ~10% per-edge variance, breaks symmetry without
+         dominating training
+  0.30 — strong, heads start in measurably different K-space regions
+
+CLI flags in train_metal:
+  --l0-head-init-noise N
+  --l0-head-init-seed N
+
+Default 0.0 preserves all existing behavior. Effective only on cold
+starts (no --resume) since checkpoint load overwrites K_slow with
+saved values.
+
+Next: cold-start probe with --l0-head-init-noise 0.30 to test whether
+init perturbation survives training or gets re-homogenized by dynamics.
+If survives: ship to fresh long run. If dynamics re-homogenize: deeper
+fix needed (anti-correlation drive across heads, per-head different
+noise/drive_scale, etc.).
+
+Build clean. No new tests (the diagnostic will be the empirical test).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

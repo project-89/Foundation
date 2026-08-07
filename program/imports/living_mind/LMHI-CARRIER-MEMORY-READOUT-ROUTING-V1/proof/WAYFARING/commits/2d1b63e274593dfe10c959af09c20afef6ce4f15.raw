@@ -1,0 +1,12 @@
+tree 25f02bac544e67c4ba0dc85dec3506234e475772
+parent bf233e333e7b442667177db14ace7cef1e6bc4bb
+author Michael <m.sharpe@project89.org> 1771984677 -0800
+committer Michael <m.sharpe@project89.org> 1771984677 -0800
+
+Exp 50: torsion-angle MC for protein folding
+
+Replaces Cartesian Phase 3/4 with dihedral-space MC using 4-way move mix
+(random/directed/block/Langevin). Condition D (torsion + Ramachandran)
+achieves TM=0.104, +53% over Exp 49-C baseline (0.068).
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>

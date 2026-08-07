@@ -1,0 +1,36 @@
+tree 53d2b8820cdd5cf10367c612d4866418e53b9b86
+parent 5affbf951178af5c2eb97a7a375a2a6b64a8dc03
+author Michael <m.sharpe@project89.org> 1785443027 -0700
+committer Michael <m.sharpe@project89.org> 1785443027 -0700
+
+ASCENT-T2 v4 self-check: executable contract verification (106 assertions, 0 fail)
+
+The v3 review (5affbf95) found the new failure class is INTERNAL INCONSISTENCY:
+E1 specified a gate that fails on every possible run; E4 specified a regeneration
+loop with per-attempt acceptance ~1e-102. Both were a ten-line simulation away
+from being caught pre-commit. This script is that simulation, made mandatory.
+
+Sections:
+  (a) simulates the cohort-B manifest law and runs the sealing loop end to end
+      (20000 null draws + 4000 trials per L): acceptance 0.9225 / 0.7331,
+      P(terminate <= J_MAX=16) = 1.0000, and reproduces v3's rule at log10P=-102.1
+  (b) 53 fire fixtures across 13 tokens + not-fire fixtures; 12 gates on both sides
+  (c) enumerates 2^9 x 4 = 2048 termination cases, asserts the returned rank is
+      always the minimum active rank (0 mismatches, all 13 tokens reachable)
+  (d) regenerates v1's manifest from the cited seed law (ascent_v1.py:75,:396-413)
+      -> SHA-256 60cd42b0... byte-identical to the committed ascent_v1_results.json
+  (e) recomputes every numeric table (budgets, rho, Phi ceilings, space law, power)
+  (f) simulates the ASCENT counting law: ceilings non-binding by >= 17x, sweeps<=B
+
+Both output artifacts are BYTE-REPRODUCIBLE (no wall-clock, no absolute path, all
+random streams from frozen constants), so the contract can pin their blobs and a
+reviewer can diff their own run against them.
+
+Two defects in the v4 draft were caught by this script during authoring and are
+disclosed in the contract as SELF-CAUGHT-1 (chat reached 4.5x design chance under
+the i.i.d. cohort-B law) and SELF-CAUGHT-2 (J_MAX=8 gave 2.6e-5, not <1e-8).
+
+DEVELOPMENT tier. Closes no rung, scores no hypothesis, runs no substrate.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

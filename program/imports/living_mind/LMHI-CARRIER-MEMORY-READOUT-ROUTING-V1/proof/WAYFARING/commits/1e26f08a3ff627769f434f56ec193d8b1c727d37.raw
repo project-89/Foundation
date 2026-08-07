@@ -1,0 +1,30 @@
+tree 601a1b15a00580141bfecacfae2a6218c07f6c00
+parent 27e6ababc00f5d4ae3657af66cd3062b47a1091b
+author Michael <m.sharpe@project89.org> 1783542150 -0600
+committer Michael <m.sharpe@project89.org> 1783542150 -0600
+
+compression: QWEN3 PORT COMPLETE — the replication wall is down (verified, zero issues)
+
+Family-adapter seam in the validation harness: detect_model_family +
+ModelFamilyAdapter routing RoPE (Qwen3 pair-call fed twice = mathematically
+identical single-tensor rotation), optional v_norm (Gemma4 has it, Qwen3
+does not), is_full_attention semantics (None == full), family
+eager_attention_forward; qk-norm handled by the module's own attrs pre-RoPE
+exactly as modeling_qwen3.py; GQA/scaling read by reflection. Gemma4 path
+preserved bit-identically by construction (same imports, same single-tensor
+rope, unchanged kernel; public names kept for launcher back-compat).
+
+SMOKE (Qwen3-0.6B, CPU, end-to-end): baseline vs compressed decode ran;
+compression 1.009, top1_agreement 1.0, CE/KL deltas ~1e-7 (2/224 heads at
+g64 over 256 tokens = expected-lossless), susceptibility probe fields
+produced. 25 tests green. Launcher fail-fast import now family-keyed
+(MODEL_FAMILY heuristic + override).
+
+Honest gaps: no end-to-end Gemma4 26B forward re-run (argued by
+construction + suite); Qwen3-8B 4:1 GQA and MoE-class untested locally;
+Qwen3 sliding-window branch unexercised (0.6B is all-full-attention).
+
+Next: Qwen3-8B knife-edge replication run (single A100).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

@@ -1,0 +1,44 @@
+tree 55b0612abf0bd93a4cc7f750e58199a497d7a270
+parent a37c1e9e3cc465eb170b157bb47ede666305b72a
+author Michael <m.sharpe@project89.org> 1785446353 -0700
+committer Michael <m.sharpe@project89.org> 1785446353 -0700
+
+ASCENT-T2 v5: the Phi1 tracer and the cohort-R per-episode reference, in CODE
+
+Closes two v4-review defects that v4 answered in prose only.
+
+F3 (E5 not closed) -- scripts/analysis/t2_phi1_tracer.py.  v4 defined Phi1 by
+ARGUMENT LIST; the review showed that rule increments ZERO on v1's own reader,
+whose scoring function receives the episode target through a closure cell
+(ascent_v1.py:268 -> :275 -> :284).  The tracer charges by REACHABILITY AT THE
+CALL over four channels -- arguments, free/closure cells, bound-instance state,
+module globals -- plus frame-level dataflow propagation, so `t = target[0]`
+(a bare subscript) yields an episode-derived t.  Its own fixtures measure:
+
+  honest reader (arg list)   v5 Phi1 = 720   v4 Phi1 = 720
+  CLOSURE smuggling          v5 Phi1 = 720   v4 Phi1 =   0
+  bound-method smuggling     v5 Phi1 = 720   v4 Phi1 = 720
+  module-global smuggling    v5 Phi1 = 720   v4 Phi1 =   0
+  episode-BLIND enumeration  v5 Phi1 =   0   Phi3 = 720   (not-fire, non-constant)
+  E5's SURROGATE PRESCREEN   v5 Phi1 = 1441 > B(6) = 36    v4 Phi1 = 1 -> CERTIFIED
+
+Two tracer defects found by its own fixtures during drafting and fixed:
+marking None (from `best = None`) taints everything reachable, and propagating
+CANDIDATE-ness by frame cascades until every call is joint.  Both are recorded
+in the module docstring as design rules, not patches.
+
+F4 -- scripts/analysis/t2_cohortR_reference.json (+ its build script).  v4 bound
+G-BITEQ/G-STREAM against a "frozen v1 record" that does not exist:
+ascent_v1_results.json is aggregate-only (six per-seed means per cell).  The
+reference is REGENERATED from v1's pinned code and seeds, and validated against
+the one thing v1 did commit: 144/144 per-cell accuracies reproduce v1's
+committed values EXACTLY (float equality, max abs err 0.000e+00), from the
+byte-identical manifest hash 60cd42b0.  It records per-episode decoded pattern
+RANKS plus evaluation counts for L in {4,5,6} x 6 seeds x 4 delays x 2 budgets,
+and a per-(L,seed) restart-stream digest for G-STREAM.  Accuracies are compared
+and discarded, never written -- cohort R's accuracy may not be quoted.
+
+Both artifacts are byte-reproducible.  DEVELOPMENT tier: no rung, no hypothesis,
+no substrate.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

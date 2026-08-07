@@ -1,0 +1,34 @@
+tree e2b254860915700fc868eb7b0f8bec251a7c682e
+parent e4a4db159231641491c6baf08a96f8f88bb6847c
+author Michael <m.sharpe@project89.org> 1785181523 -0700
+committer Michael <m.sharpe@project89.org> 1785181523 -0700
+
+synthesis: reader wall + archive index — no non-enumerative reader at L>=3; amended SR-1; Gate 0 redesign
+
+Combines today's two tracks at their true scope.
+
+READER: HELDOUT_NONENUMERATIVE_SEQUENCE_READOUT = False. Oracle 0.735 vs chance
+0.1667 at L=3,T=400 held-out; all four non-enumerative readers at chance and below
+the NOWRITE control. Statement about our slate, NOT a lower bound.
+READ-REQUIRES-SEARCH stays retracted.
+
+SR-1 AMENDED: severance requires corrupting every retained invariant, individually
+and jointly. Axis = the channel (15/20); norm not severable (0/20); joint 20/20.
+"Randomise the direction at matched norm" is NOT a severance.
+
+INDEX: 113 branches / 1056 commits / 308 off main; 902 artifacts, 722 with no
+on-main path counterpart; the whole PHY lane (10 claims, 4 packets) is buried;
+12 HARD status contradictions; zero self-declared retractions.
+
+CARVE GATE 0 REDESIGN (design only, not run): the old positive control is
+impossible — a static scalar-gradient energy has E as a strict Lyapunov function
+and cannot contain a heteroclinic cycle for any psi0. Split into 0a detector unit
+test with a non-gradient planted control, 0b static-energy mirror/basin test with
+a zero-kick acyclicity self-check, 0c frozen-budget held-out carrier search with
+circulation (Hodge) replacing cycle-existence.
+
+NEXT: the BCH-residual reader — subtract the order-free sum(X_i), joint
+least-squares over the commutator basis. Square at L=3, rank-deficient at L>=4;
+preregisterable both ways.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,51 @@
+tree 50f6b7ee42cb284d279d546051b0dcd1d1e23737
+parent bcbddcb2f32045b601d7f76e34eb9b3fe630d1b5
+author Michael <m.sharpe@project89.org> 1785441313 -0700
+committer Michael <m.sharpe@project89.org> 1785441313 -0700
+
+ASCENT-T2 CONTRACT v3: NON-AUTHOR REVIEW -> CONTRACT-DEFECT (E1-E18)
+
+Fresh review of ASCENT_T2_CONTRACT_V3_2026-07-30.md @ bcbddcb2 by an instance
+that did not write it. Verdict: CONTRACT-DEFECT. T2 may NOT prereg on v3.
+
+Two clauses make the contract unexecutable regardless of any loophole:
+- E1: cohort A cannot be bit-identical to a frozen v1 record while using fresh
+  seeds and N_ep=1440 -- v1's manifest stream is seeded at ascent_v1.py:400 and
+  consumed at :401 by nep, so G-BITEQ/G-STREAM fail on EVERY run => rank-4
+  SEMANTIC-DRIFT before any signal is examined.
+- E4: the cohort-B balance tolerance (max|count - N_ep/L!| <= max(1, .25*N_ep/L!))
+  is met with probability ~1e-102 at L=6 (all 720 counts in {1,2,3}); the
+  "regenerate before sealing" loop never terminates.
+
+Three would let a run emit T2-READOUT-DEMONSTRATED on excluded evidence:
+- E2: G_arm pools over L and delay, so the REQUIRED live cell (L=6/T=400) may be
+  null and the gate still fires (L=5 at 20x + L=6 at chance => G_P=9.5 >= 7); a
+  control leaking 3.5x at L=5 passes the pooled TOST. v1 required per-cell
+  (:739-740) and universal-over-cells controls (:726) -- an undisclosed weakening.
+- E3: delay cells are the SAME episodes (manifest indexed (L,seed,ep) only, :391;
+  one carrier array evolved through T, :608-663), so the (L,seed,delay)-stratified
+  bootstrap inflates effective N by up to 4x.
+- E5 (new): Phi1 is defined by NAMING two kernels, and Phi3=1168 > 720=6!, so a
+  reader may score all 720 candidates with a cheap episode-dependent surrogate and
+  spend its 36 counted evaluations on the top-36. Every certificate passes.
+
+Further new loopholes: E6 space law numerically vacuous (S1(6)=1120 > 6!=720;
+C-SPACE-2 bounds object SIZE, not COUNT); E7 READER_MODULES is author-chosen so
+both prongs of "reader-owned" agree on the evasion; E8 every audit fires at a
+predictable time (CP1/CP2 cover 1.8% of reads on a published schedule); E9 no
+fence on cross-read DERIVED state (8 tokens => 28 token sets at L=6, and
+G-DISJOINT's "zero fitted parameters" is N_FITTED_PARAMS=0 compared to itself);
+E10 prep is allowlisted on a false claim -- :181 IS the Phi1 kernel, cached
+cross-read; E11 the per-episode record moves E into the reader where v1 kept it
+harness-side (:579-580 vs :663), and severance cannot distinguish a necessary
+channel from a leaked answer.
+
+Verified correct and left standing: the N_ep/B split, the counter placement, the
+quarantine receipts, the G-BITEQ attainability argument's four citations, and all
+recomputed arithmetic (Phi2/Phi3 561/1168, cap_cubic 23/119, total_cap 2304, the
+rho tables, Wilson bounds 15.07/10.37/8.51/6.66, half-widths 0.475/0.193).
+
+One file, code-free. Closes no rung, scores no hypothesis.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

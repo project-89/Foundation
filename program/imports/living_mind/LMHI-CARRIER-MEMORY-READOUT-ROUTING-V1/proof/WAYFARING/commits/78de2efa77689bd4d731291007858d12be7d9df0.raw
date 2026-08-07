@@ -1,0 +1,32 @@
+tree 41a1890225f0d8d98c7a69b4203f3c2c37499a69
+parent d3004e6fd52050d95551252dc8de70c20ddf70ea
+author Michael <m.sharpe@project89.org> 1785350695 -0700
+committer Michael <m.sharpe@project89.org> 1785350695 -0700
+
+v0.2 ladder review: 5 PASS, 1 CONCERN, 1 FAIL (both defects one-line fixes)
+
+Fresh-eyes review of 57d59874 / e98e2dc7 / 6b6ea559 / 4ad5cea0 / d3004e6f
+plus wayfaring 535e85bd. Every claim re-derived from the artifacts and their
+pinned sources; nothing carried over from the stage reports.
+
+Validator has teeth: three injected defects (unresolvable edge target,
+free-form status, absolute path) all caught, exit 1 on the defective copy and
+exit 0 on the committed one; the inverse-pair check caught a fourth defect I
+did not inject. frontier_report.py --check refuses to generate, exit 2.
+
+FAIL: behaviors[*].primary_milestone carries T1..T7 on an unqualified key with
+no LM counterpart -- v0.1 residue, inert (in no schema, validator or report)
+but a live legacy identifier inside the canonical target object.
+
+CONCERN: ascent_decision.source pins ASCENT_COLLISION_ADJUDICATION as the
+origin of the two adjudicated strings. Neither string is in that file, and
+"subfactorial" appears in it zero times. The wording comes from the
+adjudication message; the file is the collision record, not the wording source.
+
+Verified independently at source: the twelve controls at foundation@4c5ffba2
+:93-97 (exact, in order, 0/12 receipted); the 54 experiment_ladder rung ids,
+all open, no `rung` key; symUpdate_broadcast_null read from the pinned blob
+38caa82f with all five cited line numbers exact and both hypotheses
+characterised neither strengthened nor weakened.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

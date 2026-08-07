@@ -1,0 +1,42 @@
+tree 61f82fa58ff6bb74f90c81c7ab95ed3d8f0af6c5
+parent 07a87048f44248586966f370e58b82d1c527a932
+author Michael <m.sharpe@project89.org> 1783632351 -0600
+committer Michael <m.sharpe@project89.org> 1783632351 -0600
+
+foundation: PASSIVE-KERNEL TRIAL built + smoke-green — VERDICT HELD. The referee found ALL THREE NULLS ARE STRAWMEN. Firing it would have handed me the positive result I wanted off rigged controls.
+
+THE RIG (passive_kernel.py, 1534 lines; prereg frozen): four arms behind ONE IDENTICAL EP-trained mouth
+(DOF asserted numerically, 35/36 across arms) on TWO tasks — a common classification task (at ceiling,
+reproducing the confound) and a HEADROOM joint-constraint task where a feedforward map provably cannot
+win. The headroom gate WORKS and is the thing the classification task lacked: g=1.000 genuinely-joint,
+UNIQUE_frac=1.00, greedy-unsolvable, and J_oracle − J_no-settle = 0.950 ⇒ the raw drive CANNOT solve it.
+Pre-cert two-sided PASS; EP gradcheck fd=1.7e-11; all six tokens fire on synthetics; the three damaging
+tokens made easiest by construction (precedence void→settle_inert→physics_decor→lattice_works FIRST;
+ties fire the damaging token).
+
+THE REFEREE RAN THE ARMS AT SCALE AND THE NUMBERS LOOK LIKE A WIN:
+    J0 (architecture) = 0.350 · J1 (no-settle) = 0.033 · J2 (K-shuffle) = 0.308 · J3 (reservoir) = 0.075
+    chance = 0.040  ⇒ adjudicator returns PHYSICS=LATTICE-DOES-WORK, LEARNING=PASSIVE-KERNEL
+**AND THE WIN IS HOLLOW.** Two SERIOUS punches gut both tokens:
+  (1) N2 shuffles a K_base that was NEVER EP-TRAINED (passive_kernel.py:617-624, 831-856 — K_base is
+      i.i.d. random; only train_mouth_ep trains anything). You cannot test "does EP's LEARNING matter"
+      by shuffling an untrained coupling. PASSIVE-KERNEL is therefore VACUOUS, not a finding.
+  (2) N3 carries NO CONSTRAINT BONDS (:635-648, :842-843), so J3≈chance by construction. A reservoir
+      with no constraint energy cannot solve a constraint task. PHYSICS-DECORATIVE cannot fire fairly,
+      and LATTICE-DOES-WORK is won against a handicapped null.
+  (3) MINOR-but-same-class: N1 reads random-init FREE bands, not the drive clamp the prereg specifies —
+      guaranteeing chance. A third strawman.
+
+So J0=0.350 beat three rigged controls. That is NOT evidence the lattice does work. I built the trial to
+convict the program and instead built one that could only acquit it. The referee — instructed that a
+review finding nothing is a FAILED review — caught it.
+
+BLOCKING FIXES before this may fire: (a) EP-train (or CLR-train) K_base so N2 tests LEARNING, not noise;
+(b) give N3 the SAME constraint energy at matched DOF so it can genuinely compete; (c) make N1 read the
+drive clamp per prereg §2. Until then the tokens are hollow and the verdict stays HELD.
+
+Design note, disclosed: the builder had to EXTEND the CSP with a disjunctive (DISJ) bond because the
+linear EQUAL/SHIFT core has g≡0 for unique solutions (the binding rig's own §A amendment discovered this
+— uniqueness forces the oracle gap to zero). Documented in-code as an extension, not as the original CSP.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,19 @@
+tree a4018b4c41f3c5d8167827cc30d834f23ce2395b
+parent c3cab489c90201fbf91f4caabec795c9d49ff111
+author Michael <m.sharpe@project89.org> 1783413937 -0700
+committer Michael <m.sharpe@project89.org> 1783413937 -0700
+
+foundation: L1 STIFFNESS-SCALING — GATE COMMIT (the ≈80% [H-STIFF] link, cheapest 2/π closure). Frozen prediction x_para(L)=C·ln(L/2)/L² over L={12,16,24,32,48,64}; ANCHOR-FREE adjudicator (token from log-log slope p_fit + compensated B-statistic shape, C_PARA never in the token path — referee-verified). Fires against this commit
+
+FROZEN PREDICTION (before the run): x_para(L) = C·ln(L/2)/L², DERIVED-form effective log-log slope
+−1.609 (pure 1/L² → −2.0, const → 0). The vortex-pair log over L² bonds; asymptote 0 (vanishes in the
+thermodynamic limit ⇒ rho_CONSOLIDATE → 1 = the bare↔renormalized gap closing). FROZEN both-way tokens
+(cuts P_MIN=0.80, s_B≥−0.20, B_spread≤0.60): L1-SCALING-CONFIRMED (x_para is PREDICTED not fitted ⇒
+[H-STIFF] closes to DERIVED-form) / L1-SCALING-WRONG-LAW (scales, not ln/L² — report empirical exponent)
+/ L1-NO-SCALING (stays EMPIRICAL-ANCHORED). Smoke: single-size reproduces the L1-lemma 4-digit match;
+multi-size loop runs; anchor-free adjudicator fires on synthetics. Runtime ~2.3-2.75 min.
+INTERPRETATION GUARD (referee, load-bearing): a CONFIRMED closes only the SHAPE (ln/L²) of x_para; the
+coefficient C_PARA stays anchored; do NOT report it as "2/π closed" (the prereg forbids bleeding
+2/π-universality into α-universality). CONFIRMED = shape-consistency, not unique-law proof.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

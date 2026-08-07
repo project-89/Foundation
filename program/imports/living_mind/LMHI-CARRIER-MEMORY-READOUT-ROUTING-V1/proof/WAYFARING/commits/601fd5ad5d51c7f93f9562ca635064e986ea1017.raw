@@ -1,0 +1,61 @@
+tree 6af6847c58e0e6e4bac2b121bda6dfff0fbcc7af
+parent 14fe3f8437e79cdf45950216fef067c01e1fcc2e
+author Michael <m.sharpe@project89.org> 1784937437 -0700
+committer Michael <m.sharpe@project89.org> 1784937437 -0700
+
+sequence-retention splice: order survives 400 eroding steps to L=5 — verdict NOT-DEMONSTRATED (my controls failed)
+
+Prereg 14fe3f84 (ALONE, 1 file) is a strict ancestor of this commit. Verdict
+conjunction VERBATIM in sequence_retention_splice.py::verdict.
+
+BOTH sentences are load-bearing:
+
+(a) A length-L order DOES survive an evolving eroding medium across elapsed time
+without ever being handed to the decoder. RET (accuracy CI90 lower bound above
+1/L!) is TRUE in 20/20 cells. L=3 @ delay 400: 0.875 vs 0.167 chance, margin CI90
+[+0.635,+0.781]. L=5 @ 400: 0.573 vs 0.0083. T=0 column is 0.938-1.000, so the
+write primitive is nowhere the limit — everything lost is lost to elapsed time.
+Carrier drift 0.073-0.213 with norm held (1.5042->1.4953): the medium really
+evolved. Maintenance is load-bearing at every T>0 cell but one (NOMAINT lands at
+chance by T=400). No capacity ceiling inside the grid: L_50(400)=5 where the
+prereg's Shannon bound AND its acc>=0.5 rule both predicted the boundary at
+(L=5,T=400). Predicted-accuracy table confirmed in 19/20 cells (sole miss in the
+favourable direction, as the prereg said the model would err).
+
+(b) The preregistered verdict is MULTI-ITEM-PERSISTENT-SEQUENCE-MEMORY-NOT-
+DEMONSTRATED, because two of my own NULL-CONTROL clauses failed and under the
+conjunction I wrote in advance a failed control voids the cell. Not re-run with
+changed rules. Both failures mechanically diagnosed post-hoc (separate file, not
+part of the verdict):
+  * U1F at L=2: the U(1) carrier is bit-identical across all L! permutations, so
+    the reader always returns sorted(tokens) and the arm's accuracy is EXACTLY the
+    manifest's P(true==sorted) — 0.552083 observed = 0.552083 counted (53/96), to
+    the last digit, at all four L. The clause measured the token draw, not the
+    carrier, and one correlated draw was counted as five tests.
+  * SEV clause 2: the SR-1 corruption matched the live carrier's NORM, and ||a|| is
+    the holonomy angle — order-dependent for L>=3. A norm-free corruption collapses
+    to chance in 19/20 cells vs 12/20 for the norm-matched one. The residual was the
+    norm channel. SR-1 on a holonomy carrier must randomise the conjugacy class,
+    not just the axis. This is the transferable lesson.
+SR-1 clause 1 (MAIN >> SEVERED) passes 20/20 with large margins — the carrier IS
+the path. Gates V0/V1a/V1b/V2 all pass (0 post-seal truth reads; 240 probes x 6
+insertion shufflings, 0 differences).
+
+READ-REQUIRES-SEARCH fires and is stated without softening: at L=2 the non-search
+O(L^2) commutator reader is exactly as good as exhaustive search; at L>=3 it is at
+or below chance. Retention at L>=3 is INFORMATION SURVIVAL, not a usable memory.
+
+Leak found and fixed during the smoke run, before the graded run: summing the U(1)
+carrier in sequence order let float NON-ASSOCIATIVITY leak the true order at ~1e-16,
+and at T=0 the exhaustive reader recovered it (L=4: 0.278 vs 0.042 chance). An
+abelian control is only abelian if the arithmetic is.
+
+Scope: the order is a SUPPLIED encode input (pre-seal) by design — this is a
+retention assay, no endogenous destination, no actuator, no action. Exactly one of
+the five links of "generate -> write -> retain -> read -> act" was tested.
+
+DEVELOPMENT TIER. No Living-Mind rung, no capability claim, no canon/Lean claim.
+Touches only new files; composition_repair.py / final_repair.py / planning_loop.py
+untouched (verified).
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

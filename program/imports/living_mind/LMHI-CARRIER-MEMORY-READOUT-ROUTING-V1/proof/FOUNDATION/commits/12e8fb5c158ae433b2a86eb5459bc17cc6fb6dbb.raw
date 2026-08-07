@@ -1,0 +1,31 @@
+tree d1b302cafdff973b6930300e96c73d18292a41bf
+parent a2dd5483bcbdfc03c019460ff54c0011dbde8bfd
+author Michael <m.sharpe@project89.org> 1783322339 -0700
+committer Michael <m.sharpe@project89.org> 1783322339 -0700
+
+foundation: FAST-CERTIFIED-CONFIRMED — the critical-slowing wall cut (median 2.42×, rank-1 deflation, bias 7-28× under the PROVEN bound) + Rust throughput MEASURED + Pi demo defensible
+
+TRACK A (frozen token FAST-CERTIFIED-CONFIRMED, all 3 gates, 3 seeds):
+  • THE PHYSICAL BASIS MEASURED: criticality is RANK-1 — a single Fiedler soft mode (λ₁ 0.125-0.183,
+    λ₂/λ₁ gap 1.94-3.24×, then smooth bulk). The deflation gain GROWS as the point gets MORE critical
+    (most-critical seed = fastest speedup) — the cost and the cure share the same λ₁.
+  • THE CATCH (ops discipline earning its keep): the naive in-loop deflated-NEWTON step is
+    FAST-BUT-WRONG — measured rel-err 1e2-1e3 with SILENT BASIN HOPS (the periodic energy is not
+    globally quadratic; the 6.7× leap lands in wrong XY basins; trust-caps did NOT fix it). Designed
+    OUT: shipped as post-hoc Richardson extrapolation of plain GD's own convergent soft-mode tail
+    (cannot hop basins) + accept-if-grad-drops + self-heal to brute (provably never worse).
+  • Gates: (i) cos(fast,brute) ≥ 0.999997 AND measured bias 2.5e-4..1.4e-3 ≤ the PROVEN EP_BOUNDS
+    bound (7-28× headroom — CHECKED not assumed); (ii) end-to-end weight trajectories match 1.2-1.3%
+    (<2%), held-out equivalent within the measured noise floor; (iii) MEASURED speedup 2.42/2.83/1.70×
+    tracking the DERIVED λ₂/λ₁. Depth 2412→859. Honest cap: deflation is bounded by the spectral gap
+    (~2-3× here); the ratio is hardware-independent ⇒ transfers to the Pi.
+
+TRACK B (MEASURED, not projected): the Rust engine BUILDS; the real Kuramoto kernel benched
+(kuramoto_throughput_bench.rs, parent repo): 29-47M osc-updates/s single-thread M1, 106M @ N=100k
+with rayon (net LOSS at N=1k — dispatch bound, honest). numpy floor 20-25M = independent cross-check.
+Pi5 PROJECTION (assumptions exposed, ranges): 1k-osc substrate → 10-52 tok/s; 10k → 0.85-4.5 tok/s;
+8GB holds 83-194M oscillators — NOT RAM-bound, settle-depth-bound, and the spectral levers cut the
+wall ~17×. THE DEMO IS DEFENSIBLE: real-time continual learning at demo scale on a Pi 5, with the
+one named remaining measurement = the Pi micro-benchmark itself.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

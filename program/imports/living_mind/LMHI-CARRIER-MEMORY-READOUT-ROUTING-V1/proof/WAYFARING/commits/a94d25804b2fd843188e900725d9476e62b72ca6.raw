@@ -1,0 +1,51 @@
+tree e5ef5fd58c5626628e41c5ae7fe0c34e4216e716
+parent 4851b7646963019daef3b57898ed15e693be2fa5
+author Michael <m.sharpe@project89.org> 1785195240 -0700
+committer Michael <m.sharpe@project89.org> 1785195240 -0700
+
+merge-proposal: living_mind_target + evidence_index (101 rows) + generated frontier report
+
+The merged canonical objects for Foundation import, built from GPT's machine-ledger
+hierarchy seeded with THE THREAD's row-level evidence. PROPOSAL artifacts only —
+nothing written into foundation/program/; Foundation treated as read-only throughout.
+
+VERIFIED AT SOURCE (foundation main = 4c5ffba2, via git show; the on-disk checkout
+b6f6c29 is an ANCESTOR of main, so working-tree reads would have been stale):
+- 30 claims / 16 packets / 361 events (362 files minus .gitkeep) — CONFIRMED
+- 255 Lean nodes, sorry:0 — CONFIRMED, refined: 254 proven + 1 assumed (K_BKT=2/pi)
+- 21 LM claims 2/2/17 proven/empirical/frontier — CONFIRMED
+- 18 organs / 54 rungs / 0 closed (rung = experiment_ladder entry, all "open") — CONFIRMED
+- +66 Lean wave: 4c5ffba2 raised 189->255 touching ONLY generated/; living_mind.json
+  unchanged since 76b67ae8 (2026-07-11) — CONFIRMED at the exact commit
+- cockpit "no unified HEAD" OBSOLETE: 7892e91b and b2ff8111 are both ancestors of main
+- STATE.md stale on claims/packets/Lean; its 18-organ/54-rung line is STILL ACCURATE
+- packets carry `stage`, not `status` (all 16 return None) — schema correction
+- artifact scope: 471 files on branch vs 207 on wayfaring main, 264 branch-only.
+  Thread's 259/55 exact at .md scope; GPT's 264-differing exact; 466/204 off by 5/3.
+
+ASCENT COLLISION: GPT-CORRECT-FOR-SCOUT-ONLY (independently matches d29be19a).
+The capped rig does precompute all L! forward VALUES (ascent_v1.py:195-209) but they
+are a pure function of the sorted token set with no target and no episode truth. The
+objective is computed only inside the cap-enforced q() (:284, raise at :281-282), and
+selection is `min(memo)` at :328 — over QUERIED indices only, never over the table.
+--no-table (:941) runs it tableless; gate G6 asserts bitwise equivalence (240 probes,
+0 bad). Empirically the cap never binds at L=6: mean 30.42 / max 33 of cap 36 of 720,
+frac_at_cap 0.0. GPT's objection is correct for the scout, whose own write-up already
+disclosed it used exactly L! evals at L<=4 (RECURSION_AND_UNIFICATION:404-406).
+
+ARTIFACTS
+- living_mind_target.json — 9 behaviors, language-removal invariant, non-claims,
+  T1-T7 ladder, and the three-ladder crosswalk (M1-M6 and F1-F8 become VIEWS).
+  Crosswalk surfaces real gaps: T1 and T2 have NO roadmap rung; T3/T6/T7 nothing queued.
+- living_mind_evidence_index.json — 101 rows seeded from THREAD §3, every pointer
+  checked: 96 resolved, 0 failed, 5 commit-only, 3 UNVERIFIED. Carries the week's
+  retraction edges (best-of-k, PLANNING_LOOP, --k-succ, LIVING_ERODES, k-succ,
+  READ-REQUIRES-SEARCH, BCH-corrected, and 7 more).
+- frontier_report.py + FRONTIER_REPORT.md — the script IS the report; --check fails
+  on hand-edits. T6 renders with ZERO rows, which is the honest state.
+- IMPORT_PATH.md — 5 file moves, 2 path constants, one ci/check.sh hook, and the
+  revised Thread §6.2 ("regenerate, don't hand-edit").
+
+Tier: DEVELOPMENT. No Living-Mind rung. No canon promotion. Nothing here closes a rung.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

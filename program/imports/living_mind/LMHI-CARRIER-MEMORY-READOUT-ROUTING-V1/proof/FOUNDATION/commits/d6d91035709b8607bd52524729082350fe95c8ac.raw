@@ -1,0 +1,34 @@
+tree 0c388d006ea90f0cc591a42fcdd63dd742d00fdd
+parent d52c4ee6de518c715d9d37ed9ae193074a920ebc
+author Michael <m.sharpe@project89.org> 1784748069 -0700
+committer Michael <m.sharpe@project89.org> 1784748069 -0700
+
+network-composition v2: GT sign+domain hard-stop repair
+
+Descendant of d52c4ee applying GT's two narrow hard stops to the
+network-composition node (Lean + docs only; no STATE/packet mutation).
+
+SIGN (stop 1): networkLoheRHS := -P(Drive) was an ODE-RHS label on the
+UPHILL scaled gradient. Renamed/redefined to the descent VELOCITY
+networkLoheVelocity := +(q_i * su2Proj(star q_i * quatDrive)) = +P(Drive).
+Headlines: t = -2*velocity (network_composition), t = -4*velocity
+(network_composition_mother); physical descent -t = 2*velocity /
+-t = 4*velocity (network_composition_descent, _mother_descent).
+Two-site downhill check (q1=1,q2=i) recorded on the def.
+
+DOMAIN (stop 2): networkLoheRHS_tangent_certified had no unit premise and
+no group conclusion (q_i=0 satisfied it). Added networkLoheVelocity_su2_certified
+(single-site, both memberships, hyp ||q_i||=1) and the SU(2)^N corollary
+network_su2N_certified (all states+connections unit -> config in SU(2)^N,
+connection in SU(2)^{NxN}, velocity tangent per site). Unit hyps load-bearing
+via normSq_one_of_norm_one -> toMatrixC_mem_specialUnitaryGroup; no conjunct
+satisfiable at 0. Bare tangent lemma kept as unconditional building block.
+
+PROSE: NETWORK_COMPOSITION doc updated (SIGN+DOMAIN section, sign table,
+axiom table, grep-test, bottom line); NONABELIAN_REPAIRED stale decl-name
+reference fixed.
+
+Zero sorry; #print axioms = [propext, Classical.choice, Quot.sound] on all
+changed/new theorems. lake build GREEN (8509 jobs).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

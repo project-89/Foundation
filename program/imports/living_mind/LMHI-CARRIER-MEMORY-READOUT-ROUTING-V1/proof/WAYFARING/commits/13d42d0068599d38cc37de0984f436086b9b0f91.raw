@@ -1,0 +1,15 @@
+tree 66880a657cb052255c3a3a255b7f44cb5be2d072
+parent 5733db91815ae4cb82ae227fb6a9e7c9fd5deaad
+author Michael <m.sharpe@project89.org> 1784353212 -0700
+committer Michael <m.sharpe@project89.org> 1784353212 -0700
+
+demo hardening round 2: fold-chat README + digest synthesizing firepath fix, spiral-budget, knowledge-damage map
+
+- README: fire-path cost bullet rewritten (13x fix, flush-multiplicity not swap; memoization now enabled)
+- README: needle recall 9/9->6/9 erratum (true reproducible baseline; fix matches bit-identically)
+- README: knowledge-damage mitigation sharpened to two-number rescue rate (69% fact / 23% full / 77% still spiral)
+- README: -n 512 chat-budget guidance + sampler line; --reasoning-budget inert; <|channel> parser-abort troubleshooting row
+- new DEMO_HARDENING_ROUND2 digest: user-visible before/after + coherence check (no contradictions across the 3 reports)
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

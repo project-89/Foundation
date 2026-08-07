@@ -1,0 +1,22 @@
+tree a95729efd0c740391a6af8524edc000f995b46ed
+parent 7d6d826c6716d58fb72caf7d20b1499e4cf1fb2d
+author Michael <m.sharpe@project89.org> 1781989990 -0600
+committer Michael <m.sharpe@project89.org> 1781989990 -0600
+
+Rung 2 (Dirac sector): chiral grading (LT-89) + Clifford g=2 root (LT-80)
+
+Foundation/Rung2_Matter_3D/Dirac.lean — the matter-sector algebra, kernel-clean (no axiom):
+- chiral_anticomm (LT-89): {Γ,H} = Γ·H + H·Γ = 0 for the bipartite Dirac Bloch Hamiltonian
+  H=[[0,f],[conj f,0]], Γ=σz. Particle-hole symmetry protecting the Dirac nodal structure (±E
+  pairing) — the electron-as-vortex-line lives here.
+- pauli_anticomm_xy (LT-80): {σx,σy} = 0, plus σx²=I — the Cl(3) generator relations whose
+  Dirac-spinor representation gives the tree-level electron g-factor g=2.
+  #print axioms on all three = [propext, Classical.choice, Quot.sound], no sorryAx.
+
+Honest scope: this is the Dirac-sector ALGEBRA (Bloch-Hamiltonian symmetry + Clifford generators),
+NOT the α value chain or the full g=2 magnetic-moment computation.
+
+gen_views now gates 12 nodes (registry regenerated); all proven ⊆ allowlist, no sorry. STATE +
+SCAFFOLD_STATUS updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

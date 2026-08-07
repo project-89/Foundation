@@ -1,0 +1,20 @@
+tree 845a7a5044ccfe5c3cb219c6f95df22b6709299e
+parent ac513d403cb94868ac0a1a9d59b12f2bafe9d079
+author Michael <m.sharpe@project89.org> 1784757114 -0700
+committer Michael <m.sharpe@project89.org> 1784757114 -0700
+
+combined-repair: RESULTS (V2-A operand-driven, V2-B pair-reader/non-comm, V2-C gaplessness)
+
+V2-A OPERAND-DRIVEN: operand-only 0.833 >= full 0.806, full-operand CI90
+straddles 0, UNSEEN-TOKEN dies (lo -0.139) -> query-conditioned, not
+autonomous recall.
+V2-B: calibrated polarity does NOT recover (~0.62 refuted, cal-best 0.509);
+pair-conditioned commutator reader CERTIFIES order (0.996); non-commutativity
+LOAD-BEARING (commuting pair readers die to 0.44).
+V2-C: tail is a GAPLESSNESS effect (mass ΔCI90 [+0.23,+0.53]), NOT living
+(living ΔCI90 [-0.062,0]), no interaction; honest λ1 live≈static.
+
+Verdict rules verbatim from prereg ac513d40 (rule 7). RAW per-seed retained
+(rule for part 3, applied to all). Dev-tier; no rung claim.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,86 @@
+tree 523b1616c6b9474291ce2a46ca6e00694ba7f727
+parent 059a1f01925e9179e3bcbca26ae80f3278dc6990
+author Michael <m.sharpe@project89.org> 1777356721 -0700
+committer Michael <m.sharpe@project89.org> 1777356721 -0700
+
+gap_monitor: GapMonitor on L0 (Living-Lattice → B_succ port, Day 2)
+
+Add the canonical L0-side gap detector that auto-seeds templated
+questions on L1's QuestionStack. After every trainer forward, scan
+token positions for the conjunction
+  (entropy(softmax(logits)) > H_baseline_ema + σ · σ_H)
+  AND (max(softmax(logits)) < τ_conf)
+and seed a question with `b_succ_template = softmax(L0 logits)` at the
+gap. The K_Q → vocab aggregate (Day 1) reads these templates to
+produce contextual B_succ; the Day 4 LivingLatticeMind blend will
+replace `bsucc.get_accumulator()` at the trainer's Flash store site
+with that aggregate, finally closing the apr53 self-aggregation
+degeneracy at the data level (the math-level fix landed in d0cd5766;
+this populates the data the math operates on).
+
+New module `lattice_engine/src/gap_monitor.rs`:
+  - `GapMonitorConfig`: entropy_alpha (EMA blend, default 0.05 ≈ 20-step
+    window), entropy_sigma (spike threshold, default 0.5), max_softmax_
+    threshold (low-conf cutoff, default 0.4), require_flash_miss (off
+    by default — too restrictive during early training), max_seeds_per
+    _scan (cap, default 4), seed_pressure (default 1.0).
+  - `GapMonitor`: maintains running EMA of entropy mean + squared-
+    deviation → σ. Warms up for ≥50 positions before firing seeds.
+    Per-position scan: stable softmax → Shannon entropy → dual-gate
+    check → seed with current L1 θ as target_phase (anchor only;
+    template is the load-bearing payload) and softmax distribution as
+    `b_succ_template`. Flash-miss gate (when enabled) blocks SEEDING
+    only — baseline EMAs continue to update so the detector calibrates
+    regardless of archive state. Cap on `max_seeds_per_scan` keeps
+    pathological forwards (e.g. all-uniform logits at fresh init) from
+    flooding the QuestionStack; spike events still telemetered past
+    the cap.
+  - 6 unit tests (all passing): confident logits don't seed; uniform
+    seeds post-warmup; flash-miss gate blocks seeding but maintains
+    baseline; max-seeds cap is enforced; **integration test** —
+    GapMonitor → QuestionStack → aggregate_token_bias produces a
+    non-trivial bias and distinct-template LOO non-degeneracy holds
+    (closes the apr53 chain end-to-end at unit-test scale); empty
+    inputs are no-ops, no panics on size mismatch.
+
+`lattice_engine/src/lib.rs`:
+  - `pub mod gap_monitor;` after `pub mod bridge;`.
+
+`lattice_engine/src/bin/train_metal.rs`:
+  - New TrainArgs fields: `gap_monitor` (default off), `gap_entropy_
+    sigma` (0.5), `gap_conf_threshold` (0.4), `gap_max_seeds_per_scan`
+    (4), `gap_require_flash_miss` (off).
+  - Five new CLI flags: `--gap-monitor`, `--gap-entropy-sigma N`,
+    `--gap-conf-threshold N`, `--gap-max-seeds-per-scan N`,
+    `--gap-require-flash-miss`.
+  - GapMonitor constructed iff `--gap-monitor` is set (zero overhead
+    otherwise, fully backward compatible).
+  - Scan call wired right after `novelty.update_flash` so the
+    flash_miss signal (`1 − flash_quality > 0.5`) is fresh and the
+    trainer step's logits are still cached.
+  - New telemetry log line every 100 steps:
+    `[gap_monitor] seeded=N spikes=M scanned=K templated_now=T
+     H_base=X σ_H=Y`
+    Lets us watch baseline calibration + spike rate live.
+
+Tests: 332/332 lib tests pass (326 prior + 6 new gap_monitor). Build
+clean for `cargo build --release --features native-metal --bin
+train_metal`.
+
+Composes with the manifold-novelty telemetry from `af3057dc`:
+  - SNR_grad / Flash-miss / consol-rate gate decides WHEN to backprop
+    (manifold extension regime).
+  - GapMonitor decides WHICH positions L0 is currently uncertain about
+    (every forward).
+  - Day 1's K_Q aggregator turns those positions into a vocab-bias
+    vector each store_interval.
+  - Day 4 will wrap the K_Q + phase-momentum aggregates in
+    LivingLatticeMind and replace `bsucc.get_accumulator()` at the
+    Flash store site.
+
+Next ship (Day 3): low-rank phase-momentum projector
+`(n_active × bands) → hidden_d → vocab_size`, with `hidden_d ≈ 32`
+informed by the 2×d_total fiber-bundle insight from
+`UNIFIED_COHERENCE_PARADIGM.md` §4.4. Cuts naive ~25M params to ~3M.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

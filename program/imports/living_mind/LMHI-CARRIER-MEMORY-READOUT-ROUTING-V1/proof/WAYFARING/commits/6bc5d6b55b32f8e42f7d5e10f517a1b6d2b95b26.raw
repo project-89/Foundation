@@ -1,0 +1,26 @@
+tree 51b6aa1b64835cc94d210e9fad39536febb2e5ea
+parent 02c791bbfc8fceef7c4d4cfd9264943b1e0a62a7
+author Michael <m.sharpe@project89.org> 1784747631 -0700
+committer Michael <m.sharpe@project89.org> 1784747631 -0700
+
+R4 relabel: post-hoc + full-rule re-verdict (GT review)
+
+GT found R4 re-scoring is post-hoc dev evidence (prereg+results+report all
+in 02c791bb, none in parent 661371fb) and that its FLIP list used a
+legality-only rule weaker than its own preregistered STRONG-SUCC bar
+(legality>=0.40 AND exact>=0.20, >=4/6 seeds).
+
+Re-verdict under the full rule from the frozen JSON (no recompute):
+EPIPLEXITY/INFONCE_local/NAIVE pass only 3/6 full-rule seeds -> readout
+flips DO NOT FIRE. '13 flips' RETRACTED; correct count under full rule = 10
+(9 readout-flips + 1 V2-ceiling demotion). Unaffected negatives confirmed:
+FLIP-PASS=0 (nothing beats untrained), DECORR STANDS (true erasure),
+V2-ceiling DEMOTED.
+
+- amend R4_RESCORING_2026-07-22.md: correction header + strike-through
+  annotations (original content preserved)
+- add R4_FULLRULE_2026-07-22.md: corrected table, tiered narrative,
+  standing-rule addendum (prereg must be ancestor; verdict rule must match
+  prereg verbatim)
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

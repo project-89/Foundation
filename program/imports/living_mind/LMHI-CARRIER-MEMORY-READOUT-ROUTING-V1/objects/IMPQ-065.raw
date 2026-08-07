@@ -1,0 +1,29 @@
+# STANDING RULES — coherence-lattice-compression (in-repo ledger)
+
+Durable, cross-experiment methodology rules earned by adversarial review. In-repo so readers actually
+consult them (GT: a rule that lives only in ~/.claude memory is not an in-repository record).
+
+---
+
+## SR-1 — Severance is proven by carrier-corruption ablation, not by a tripwire (2026-07-23, EXP-LT-217 R2.1)
+
+> SEVERANCE IS PROVEN BY CARRIER-CORRUPTION ABLATION, NOT BY A TRIPWIRE OR BY VERIFYING THE ORGAN RUNS:
+> to claim a decoder reads a physical carrier and not a supplied answer, corrupt the actual post-delay
+> carrier (and clamp the decoder output) and show the output collapses to chance across all seeds; a
+> GuardedTruth-style tripwire over a copy is decorative if readers never consult it.
+
+**Origin:** the composition repair's `GuardedTruth` tripwire (`composition_repair.py:90-133`) guards a
+private `_store` COPY of truth that no reader ever consults, so `reads_after_seal==0` is satisfied
+*vacuously*. The load-bearing severance guarantee is (a) the reader **signatures** (no decoder receives the
+order tuple / `value_id` / `patterns[value_id]`) and (b) the **carrier-corruption ablation**
+(`composition_repair_corruption.py`): corrupt the real post-delay carriers (SU(2) `a_state` + `K`) or clamp
+the decoder outputs and confirm order collapses 1.000→~0.50 and content 0.859→~0.167 across all 6 seeds.
+If truth were leaking through an ambient local, the output would hold at baseline; collapse to chance is
+the proof it does not.
+
+**Corollary (criterion specification):** the substantive collapse test is `|mean − chance|` small AND a
+large, significant paired drop from the uncorrupted baseline. Do NOT additionally require the corrupted
+per-seed values to be statistically indistinguishable from the *exact* chance point (a "CI90-straddles-0"
+clause) — a degenerate/constant carrier produces a fixed decode with a small deterministic bias off exact
+chance, which is an artifact of the corruption, not truth leakage. Requiring exact-chance indistinguishability
+mis-classifies a genuine collapse as a failure (observed in R2.1: see COMPOSITION_REPAIR_R2.1_2026-07-23.md).

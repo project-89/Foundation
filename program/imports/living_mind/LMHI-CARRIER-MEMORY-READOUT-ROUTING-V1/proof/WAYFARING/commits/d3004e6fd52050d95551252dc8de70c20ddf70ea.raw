@@ -1,0 +1,43 @@
+tree d1c249da7f940c3ed781bde6f90f6d2d617d75b8
+parent 4ad5cea052efea54ceb2bcae7d9ee5798543fdff
+author Michael <m.sharpe@project89.org> 1785350106 -0700
+committer Michael <m.sharpe@project89.org> 1785350106 -0700
+
+ASCENT-T2 lazy reader spec: zero factorial tables, ops+memory accounting
+
+Frontier item 1 (FIRST, blocked by nothing). Serves LM-R2 and the read half
+of LM-R5. A spec, not a result.
+
+Locates the three factorial objects at source: the L! label list and L!-entry
+index map (ascent_v1.py:203, still built by the committed lazy replay at
+ascent_v1_lazy_replay.py:33 -- it removed the geometry V, not the labels), and
+the dense L! x C(L,2) neighbour array (ascent_v1.py:221-234, 126 GB at L=12).
+
+Design: permutations as tuples not indices; transposition neighbours generated
+on demand; Lehmer rank/unrank in the factorial number system so the restart
+stream is untouched and bit-identity with the committed rig is attainable --
+Fisher-Yates is FORBIDDEN because it would destroy the one control separating
+"lazy" from "different". Oracle and balanced draw are STREAMED, and their
+factorial TIME is kept in a separate column: the reader is the claim, the
+baseline is not.
+
+Accounting is total operations and peak memory, not distinct queries.
+Reader peak memory O(L^3) under CAP_QUAD vs Theta(L! * C(L,2)) -- and that
+polynomial bound is conditional on the IMPOSED cap and is not a complexity
+result. READ-REQUIRES-SEARCH stays retracted.
+
+Named outcome, stated first: the lazy version may lose the 17x if the dense
+objects were doing hidden work. That is the PRIMARY finding if it happens, it
+goes in the abstract, and no arm may be re-tuned to recover the signal.
+
+Repaired controls: group-level CONTROLS_CLEAN (60 independence units, BH FDR,
+pairing null preregistered as adjudicator rather than run post hoc, with the
+satisfiability probability computed before the run); NOWRITE-POOLNORM with the
+prediction stated first -- the leak is norm-borne -- plus norm-invariant
+objective arms; severance domain L in {4,5,6} matching the existing
+L3-CANNOT-DISCRIMINATE exclusion, with the counterfactual on v1 disclosed
+(removes one of two failures, retains the other); NEP[4] 120 -> 480; and the
+full amended SR-1 with all three negative controls plus a new I12 arm for the
+lazy reader's own state.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

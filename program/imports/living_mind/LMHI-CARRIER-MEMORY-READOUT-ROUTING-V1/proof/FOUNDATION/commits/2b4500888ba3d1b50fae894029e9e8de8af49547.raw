@@ -1,0 +1,32 @@
+tree a5b7e38a4db9cc207a350be40f85046339a4fbc1
+parent 2a9ba9aa0b8bab129d5787a4dcabd3987c741fdc
+author Michael <m.sharpe@project89.org> 1785779484 -0700
+committer Michael <m.sharpe@project89.org> 1785779484 -0700
+
+OPS-ROOTS-REPORT-CONFORMANCE: freeze candidate v1.0 — contract, roots registry, registry schema, search-receipt schema
+
+DESIGN ONLY. No resolver, no CI wiring, no tests authored here; those follow the contract referee.
+
+Repairs all seven reviewed defects of parked draft ef714ac (which stays parked, unimported except
+for its two files' useful content):
+ 1. dead path: the lmh_vendor manifest does NOT resolve at WAYFARING@main -- verified -- so the
+    consumes edge is NOT declarable; recorded under pending_import with its reason instead.
+ 2. LATTICE-ENGINE (and COMPRESSION) are COMPONENTS of WAYFARING, not roots: both resolve to
+    WAYFARING/.git as git-common-dir; each carries verified_at proving its subpath live at the
+    parent's canonical ref (1032 and 361 entries at WAYFARING@main).
+ 3. schema tightened: root-commit identity, unique IDs, git_ref pattern (rejects .. ~ trailing /
+    .lock), env-NAME-only pattern (a path-shaped value cannot be expressed), referential integrity,
+    closed enums, no additionalProperties anywhere.
+ 4. resolver/checker/tests/CI specified in the contract, deliberately NOT implemented pre-review.
+ 5. count_truth recorded: the generated/compiled registry pipeline is authoritative; source-text
+    grepping is a smoke check. The earlier draft asserted the inverse.
+ 6. every real Git root discovered by common-directory identity; COMPRESSION verified NOT sovereign.
+ 7. resolver contract is strictly read-only and excludes the quarantined command surface.
+
+The search-receipt schema has demonstrated teeth: the 2026-08-02 scar replayed as a receipt
+(one root searched, FOUNDATION omitted, program-wide absence asserted) is REJECTED by schema
+conditional; the same evidence scoped as scope_limited_absence is accepted; absence-with-hits is
+rejected; the clean complete-scope control passes.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

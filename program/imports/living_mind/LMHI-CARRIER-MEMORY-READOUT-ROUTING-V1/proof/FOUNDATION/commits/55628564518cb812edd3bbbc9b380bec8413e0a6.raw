@@ -1,0 +1,20 @@
+tree 95b1adaec0349ec9e1662da2c1ebbd33647ea444
+parent 4dcc1edc7ed252b55057c392334fb7d3e8bbb8c0
+author Michael <m.sharpe@project89.org> 1781985669 -0600
+committer Michael <m.sharpe@project89.org> 1781985669 -0600
+
+N-CLR-REPEL (cert): bulk Shannon CLR repels from the imported K_BKT=2/π
+
+certs/clr_repulsion/repel_cert.py — standalone numpy+scipy cert (no engine dependency; establishes
+foundation/certs/). Verifies the bulk flow K̇=η[R₀−2K/r] has d K̇/dK = +0.143 > 0 at K_BKT=2/π and
+that K_BKT is not a fixed point (drift pushes K up toward a stable bulk well at K≈2.72). So 2/π is
+IMPORTED (Kosterlitz marginality), not a CLR dynamical output — the numeric twin of the LT-214
+refutation and the Lean N-CLR-GRAD gradient-flow node (V''(2/π) < 0: a hilltop).
+
+Also cross-checks the closed form R₀′ = 1 − R₀² − R₀/K against numerical differentiation (agree to
+1.4e-9), de-risking the Lean R₀′ target. The Lean closed-form (needs an IBP development for
+I₁′=I₀−I₁/K) is the next lap.
+
+Records: SCAFFOLD_STATUS.md, STATE.md, docs/MIGRATION_PLAN.md (N-CLR-REPEL repulsion → DONE via cert).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

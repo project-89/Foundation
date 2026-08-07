@@ -1,0 +1,34 @@
+tree 7e3fd6c1473a12dc6b96d0e02ba506395d2f082d
+parent d99f099ab8da27a41631daf1685defd5be8f5c0c
+author Michael <m.sharpe@project89.org> 1783364118 -0700
+committer Michael <m.sharpe@project89.org> 1783364118 -0700
+
+foundation: ROUTING VERDICT = ROUTING-FAILS (frozen §11) — the critical substrate does NOT content-route; converges with SUBSTRATE-NOT-READOUT from the other direction. Fixed-K Kuramoto REMEMBERS but does not ROUTE — the computation gap is real and substrate-level
+
+The 2×2 memory-dissociation verdict (3 seeds, ~2.4h). Anti-cheat A0 PASS; three phases land as
+forced (dis r=0.12 / crit r=0.60 τ_e marginal / ord r=0.92); memory-only ESN succeeds on the memory
+task (0.663) but FAILS routing (0.157) — the task genuinely requires content-routing; attention
+baseline routes it perfectly (1.000).
+
+FROZEN VERDICT: ROUTING-FAILS.
+  • routing task: crit(EP)=0.133 vs ord 0.126 vs dis 0.126 — advantage +0.007 (≈ chance 0.125).
+  • memory task: crit 0.129 vs ord 0.131 vs dis 0.136 — advantage −0.008.
+  • INTERACTION (the routing isolator, memory held constant) = +0.015 ≪ margin 0.225. No
+    routing-specific signal appears at criticality. The critical substrate cannot content-route.
+
+TRIANGULATION (the decisive part): this converges with the winding-readout verdict (9b9b6d9,
+SUBSTRATE-NOT-READOUT) from an independent direction — that one used the RICH readout (windings/PLM/
+Fiedler) and found routing NOT in the representation; this one dissociates memory and finds NO
+routing-specific advantage at criticality. Two instruments, two methods, same answer: **fixed-K
+symmetric-cosine Kuramoto REMEMBERS (certified) but does NOT CONTENT-ROUTE.** (Caveat kept honest:
+the routing rig's absolute readouts are low on both tasks ~0.13-0.16, so the primary evidence is the
+≈0 interaction + the convergence with the rich-readout verdict, not the routing rig's readout alone.)
+
+WHAT IT MEANS: the both-way falsifier fired as ROUTING-FAILS — routing needs a SUBSTRATE-LEVEL
+mechanism (resonance/gauge/vortex/fast-weight-asymmetric), not a decoder and not fixed symmetric
+coupling. This validates the reframe (memory = state on a fixed graph; routing = the graph becoming
+a function of content) and makes the RESONANCE-ROUTING experiment (in flight, staging) the critical
+next test rather than a side-quest: does adding a frequency/content-address channel put routing into
+a substrate that provably lacks it.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

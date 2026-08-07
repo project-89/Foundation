@@ -1,0 +1,30 @@
+tree a887b3dd459522275cd1e31e691854ea21beacda
+parent 32fb1c465fa99a6a94532ee4fc88ec4fa32b1f69
+author Michael <m.sharpe@project89.org> 1780016565 -0700
+committer Michael <m.sharpe@project89.org> 1780016565 -0700
+
+Living Mind: land 2026-05-21→05-28 delta (code + canon + journals + projector regularization)
+
+HEAD had been the 2026-05-21 handoff; a week of Living Mind work lived only
+in the working tree. This lands it as one honest catch-up commit:
+
+- Substrate/canon code shipped 05-22→05-28: equilibrium-aware Mechanism A,
+  consolidation / bsucc-accumulator / projector-online plumbing in train_metal.
+- Projector regularization (this session): phase_momentum.rs::sgd_step_ce gains
+  optional weight_decay + max_norm (decoupled/Frobenius), threaded through
+  living_mind.rs::train_with_token and train_metal.rs; CLI --projector-weight-decay
+  / --projector-max-norm, default 0.0 = exact no-op. The projector was the only
+  unbounded channel learner (master §12.3 investigation). 447/447 lib tests green.
+- Canon: master §12.3 corrected (frozen=no-backprop ruling; finding-#1 "leaky"
+  retraction; substrate marginal-contribution reframe), §12.7 added (L1-reads-L0
+  decision + L0-phase listen-target plan), LM-05 scope correction
+  (discrimination ≠ paraphrase-invariance), plus 05-22→05-26 canon updates.
+- ~50 session journals + journal/ → lattice_engine/journal/ reorg.
+- Experiment scaffolding: projector-regularization launcher + verdict (Experiment A),
+  large-corpus bp-off launcher + verdict, prior bp-off ablation harnesses.
+
+Default-off flags + dead-code scaffold are the isolation layer (monorepo: no branch).
+Excludes (separate work streams, left uncommitted): papers/ (mixes LM theory with
+the General Theory flagship), coherence-lattice-compression/, experiments/, 04_production/.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

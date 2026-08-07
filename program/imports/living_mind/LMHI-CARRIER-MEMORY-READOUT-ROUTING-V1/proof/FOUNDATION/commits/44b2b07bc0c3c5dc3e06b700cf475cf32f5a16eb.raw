@@ -1,0 +1,33 @@
+tree d2fb17116d9890ec4cfa4889c358e63b7549ee1d
+parent 9319f254bf9575c3e6e02b1717ce358e1519297b
+author Michael <m.sharpe@project89.org> 1783317140 -0700
+committer Michael <m.sharpe@project89.org> 1783317140 -0700
+
+foundation: CRITICAL-CARRY VERDICT — AMBIGUOUS_gap_essentially_unchanged (frozen token, seed-flip); holding the vehicle at the edge did NOT decisively close the EP-BPTT carry gap, BUT the sign of the carry mechanism REVERSED — a real finding
+
+The pre-registered EP-vs-BPTT run with the internal substrate held at the QLRO marginal edge
+(K_int=0.90) instead of the deep-basin ω=0 bowl. Ran 17792.7 s (~4.9h — the critical-slowing tax
+we predicted: N*~2000+ rising, BPTT unrolls through all of it).
+
+FROZEN VERDICT: AMBIGUOUS_gap_essentially_unchanged (leave-one-out: AMBIG / A_GAP_CLOSES / AMBIG —
+seed 43 alone would flip to gap-closes). Recorded verbatim, not relabeled.
+  • ratio EP/BPTT at criticality = 0.900 vs deep-basin 0.885 — Δ = +0.015, gap 0.058 vs 0.083;
+    medium_closes_gap_fraction = 0.31 (partial, sub-threshold: ratio_close needs 0.95).
+  • THE REAL FINDING (both corroborations fired): the CARRY MECHANISM SIGN-REVERSED vs deep-basin.
+    Deep-basin: EP carry-delta +0.026 (carry helps EP), BPTT −0.029 (BPTT loses from reset). At
+    criticality: EP carry-penalty GONE (A_corroborated_ep_carry_penalty_gone=TRUE) AND ablation
+    now CLOSES-MORE not less (gap_ablated_crit=−0.086: with the carry reset, EP BEATS BPTT at the
+    edge). I.e. at criticality the recurrent carry stops being EP's liability — the QLRO medium
+    supplies the temporal kernel such that resetting it no longer hurts EP and actively hurts BPTT.
+  • So the branch-4 "EP loses on the carry" deficit is SUBSTRATE-DEPENDENT: it was a property of
+    the deep-basin bowl, and it softens/inverts at the edge — consistent with the medium-beats-
+    mechanisms thesis — but the HEADLINE gap did not clear the frozen close-threshold (0.95 ratio),
+    so the honest token is AMBIGUOUS, not GAP-CLOSES.
+
+HONEST SCOPE (compute-bound): bench-scale, 3 seeds, one grammar, and the critical-slowing cost
+(4.9h) caps the epochs/size — the seed-flip says the effect is real but under-powered at this
+budget. A cleaner read needs the certified-bounded-depth + Fiedler-deflated settle (the operational-
+emulator components) to afford more seeds/epochs at the edge. The mechanism reversal is the
+finding; the magnitude verdict is AMBIGUOUS-pending-more-power.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

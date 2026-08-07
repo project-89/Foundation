@@ -1,0 +1,55 @@
+tree 0570e7f15cfcc926696a08d68728a387e08dbb18
+parent 1e75cd2a32fbeac2807e0f007d8d7f409f2c3f07
+author Michael <m.sharpe@project89.org> 1785399024 -0700
+committer Michael <m.sharpe@project89.org> 1785399024 -0700
+
+ASCENT-T2 contract v2: F7's ten items + amended SR-1. EXECUTION REMAINS BLOCKED.
+
+Specification, not a prereg. Supersedes ASCENT_T2_LAZY_SPEC_2026-07-27 (blob
+e89253692279) for execution purposes. Running it requires a fresh review of THIS
+contract and then its own prereg committed alone and first.
+
+F7's ten items:
+ 1-2 tuples and swaps on demand; no label list, no L!-entry index, no dense
+     L! x C(L,2) neighbour graph in the reader process; neighbour memory O(L).
+ 3   factoradic unranking gives cohort A a BIT-IDENTICAL v1 restart stream at
+     O(L^2) time / O(L) memory. Cohort B (fresh family) may use Fisher-Yates and
+     MAY NOT be called bit-identical to v1 - stated as a sentence-level rule.
+ 4   budget is a formula in L alone, NEP(L) = a*L^3 + b*L^2 + c, never a fraction
+     of L!. Names the v1 defect: NEP[4] = 120 WAS 4! in disguise.
+ 5   the factorial reference implementation is quarantined to a separate process,
+     runs only in a pass/fail compatibility gate at L<=6, and is reported outside
+     reader accounting. Any factorial structure inside the reader reports
+     FACTORIAL-SKELETON-DETECTED and voids everything else.
+ 6   three certificates - allocation, operation counter, peak structural memory -
+     asserted at runtime, not argued in prose.
+ 7   takes the norm-invariant ARM and DECLINES the admissibility argument, because
+     v1's NOWRITE control was matched to sorted-set norm, making norm a known leak
+     path in this rig's own history. Prediction stated first: P-NORMINV collapsing
+     while P does not is a CONTROL-LEAK, not a partial success.
+ 8   five controls: U(1) (summed in a FIXED CANONICAL ORDER - an abelian control is
+     only abelian if the arithmetic is), NOWRITE-POOLNORM (replacing the norm-borne
+     v1 control, prediction stated FIRST), CARRIER-PAIRBREAK, AXIS-SEVERANCE,
+     WRONG-GEOMETRY.
+ 9   familywise randomization + TOST EQUIVALENCE bounds replace "no BH discovery";
+     the 240-uncorrected-test conjunction is retired as the disclosed defect it is.
+     Balanced permutation draw so a degenerate reader scores chance BY CONSTRUCTION,
+     scored against the manifest's OWN P(true == sorted). Every gate reads the CI
+     LOWER BOUND, index 1 - the 67-vs-17 trap named explicitly.
+ 10  frozen outcome precedence, 9 rows, including FACTORIAL-SKELETON-DETECTED,
+     SEMANTIC-DRIFT, CONTROL-LEAK, SEVERANCE-FAILS, FRESH-FAMILY-NONREPLICATION.
+
+AMENDED SR-1: all five medium-surviving invariants enumerated in advance and
+corrupted individually AND jointly. The order-dependent scalar E = 0.02*norm(a_0)
+must be resolved, not described: either derived from a pool-level constant
+(order-independent) or DECLARED part of the carrier and corrupted. Leaving it
+order-dependent and uncorrupted is the v1 defect and is not available.
+
+Section 11 lists what is still open, including the admission that the I1-I5
+completeness claim is the contract's weakest point and should be attacked first -
+SR-1 was amended precisely because an unenumerated invariant leaked last time.
+
+A positive is an external exact-model readout demonstration. It does not make the
+reader an organ and it closes no Foundation rung.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

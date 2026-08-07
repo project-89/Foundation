@@ -1,0 +1,34 @@
+tree e71e731fe70c60162a8a9f0e3f90cc3650f143d5
+parent e9b33aa2a0689f433d5077b98a71e06ea510713b
+author Michael <m.sharpe@project89.org> 1783581662 -0600
+committer Michael <m.sharpe@project89.org> 1783581662 -0600
+
+foundation: ROLLING-EP = VEHICLE-INFEASIBLE-AT-TOY-SCALE (root-caused, §A amendment; verdict correctly NOT fired — Q1=UNRESOLVED is already the right answer, and firing would understate the finding). The vehicle-fix declined to force a pass — the gate was NOT weakened.
+
+THE ROOT CAUSE (a real structural finding, not a failure): at toy scale you CANNOT separate "the
+substrate LEARNED to carry info across time" from "the substrate PASSIVELY carries it for free." An
+UNTRAINED substrate (K0) + θ-carry + a fitted head reads 0.708 at gap=1 (no-carry = 0.475 = chance):
+so (i) learning is NOT NECESSARY at gap=1, and (ii) the learned advantage COLLAPSES by gap=2 (working-
+memory horizon ≈ 1 step at this scale) — there is NO gap where learned-K is both necessary AND
+sufficient. A_bptt therefore certifies passive-carry-READABILITY, not LEARNABILITY.
+
+THE ANTI-CORRELATION (the methodological finding): an INFORMATIVE readout (clears the BPTT gate) and a
+K-FLOW-ISOLATING readout (shuffled-time collapses to baseline) are MUTUALLY EXCLUSIVE on this vehicle.
+Any readout strong enough to clear the gate reads free passive carry (shuffled RISES to 0.60-0.67,
+voiding neutrality); the only passive-carry-immune readout (the emergent codeword decode) is too weak
+(0.48-0.72 < 0.85). Confirmed both routes: A (strengthen emergent decode, parameter-free) UNREACHABLE
+(every variant <0.85); B (fixed head) VOIDS neutrality (shuffled rises with gate-clearance).
+
+THE FOURTH READOUT CONFIRMATION: emergent decode 0.48-0.72 vs fitted head 0.75-0.98 on the SAME settled
+states — the signal is site-discriminative; no equal-weight parameter-free decode reads it. This is the
+SAME readout bottleneck (l0_clr regression / SUBSTRATE-NOT-READOUT / rolling-EP 0.70-vs-0.825), now a
+FOURTH independent confirmation from the temporal-credit direction — and it feeds the READOUT workflow
+directly (wqy5hz684).
+
+THE IMPLIED FIX + ORDERING: the temporal-credit question needs (1) a bigger vehicle where the dependency
+length EXCEEDS the passive-carry horizon (so solving it REQUIRES learned K), AND (2) a readout that can
+read a site-discriminative signal. Both gate on the READOUT. Ordering CONFIRMED: fix the readout FIRST,
+then rebuild the temporal-credit vehicle at a scale where learned-carry is necessary. rolling_ep.py
+verdict-path byte-identical (comment-only edit); rolling_ep_diagnose.py new (read-only reproducer).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

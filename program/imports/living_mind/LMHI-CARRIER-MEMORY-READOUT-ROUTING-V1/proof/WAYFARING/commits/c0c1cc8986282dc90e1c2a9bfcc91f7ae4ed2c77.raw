@@ -1,0 +1,16 @@
+tree 5b6878d1fc1af5046659f0e801eae693fcd66346
+parent 199533842fd13b76ab6be69c465c4b7537eee3bb
+author Michael <m.sharpe@project89.org> 1784388239 -0700
+committer Michael <m.sharpe@project89.org> 1784388239 -0700
+
+targeted-CLR: design + provenance audit + protective corpus (gate: cost PASS, exec blocked on auth+disk)
+
+Designs the knowledge-protective CLR re-repair (loss = recovery_CE + lambda*KL(base||repaired)
+on a long-tail knowledge corpus) to fix the CLR-a9 veto/confabulation pathology
+(VETO_ATTRIBUTION_FINAL + ACCEPT_CVECTOR both point here). v12 pipeline audited:
+fully re-runnable from scripts (no missing pre-repair artifact; base downloaded
+from HF on VM). Protective corpus builder BUILT + VALIDATED (178 base prompts).
+Cost gate PASSES (~$9 spot / ~$26 on-demand, 1xA100-80G, shared-compression 2 lambda arms)
+but execution BLOCKED: gcloud auth expired + local disk 100%% full (5.2GB).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,29 @@
+tree ff4202b5421bc2e030ff4b578d2923030e16b273
+parent 5f21c5c4bb6b0f8521509d2907fb7ec71ca3bcec
+author Michael <m.sharpe@project89.org> 1780198368 -0600
+committer Michael <m.sharpe@project89.org> 1780198368 -0600
+
+docs: canonical axiomatic spine + K_BKT refutation findings
+
+Bring the coherence-first spine (COHERENCE_FIRST_FOUNDATION.md) into the
+foundation repo as the canonical copy, with the 2026-05-30 verified findings
+folded in:
+
+- alpha skeleton reproduced to claimed digits; R0(2/pi)=0.30320246
+  (the 0.2975 in GENERAL_THEORY/LM-23 is a confirmed erratum).
+- z=4 is soft-selected, not forced (maximally-symmetric Dirac coordination;
+  no fully-internal derivation; single-angle clause is the open keystone).
+- K_BKT = 2/pi is an IMPORTED Kosterlitz marginality constant, NOT a CLR
+  dynamical output. "CLR self-tunes to 2/pi" is REFUTED under any single-lambda
+  functional (BKT essential-singularity flatness + wrong-sign cliff +
+  flat-profile seeded-vortex sim). The "1.59/1.64 bracketing 16/pi^2" evidence
+  has no saved artifact (one cherry-picked untargeted run; cited alpha paper
+  contains the numbers nowhere). Every reproducible run overshoots to ~2.1.
+- Consequence: alpha is "137.036 from one imported critical value (2/pi) +
+  the forced lattice skeleton," not "from zero free parameters."
+
+These are checked-not-remembered corrections the rigor layer caught before they
+propagated as theorems. They become typed Lean ledger nodes
+(proven/imported/refuted/frontier) as the migration proceeds.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

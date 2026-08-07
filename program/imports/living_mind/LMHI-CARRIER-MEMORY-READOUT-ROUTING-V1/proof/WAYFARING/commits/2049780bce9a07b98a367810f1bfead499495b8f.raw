@@ -1,0 +1,47 @@
+tree 531f8f0455d8df954665818ff8a2674046f9432b
+parent ebf455d4d662f8f5b75068d9d7630677dab7e40b
+author Michael <m.sharpe@project89.org> 1785398682 -0700
+committer Michael <m.sharpe@project89.org> 1785398682 -0700
+
+v0.3 stage 4: adversarial suite RESULT — SUITE-PASS, 18/18 rejected, F4 reproduced 5/5
+
+Referee repair item 11. Prereg seal verified BYTE-IDENTICAL against the committed
+blob e998ff27c445 at bd47269d before the run; a mismatch would have aborted with
+PREREG-SEAL-BROKEN.
+
+V03_ADVERSARIAL_SUITE_PASS = True   FROZEN OUTCOME = SUITE-PASS
+
+post-fix: v0.3 REJECTS all 18, every rejection naming the mutated object in its
+  output (0 accepted, 0 rejected-but-unnamed).
+pre-fix : the v0.2 validator, reconstructed from PINNED BLOBS into a sandbox so that
+  c01ef9bd is never modified, ACCEPTS all five referee mutations with zero schema and
+  zero integrity errors. F4 reproduces exactly at 5/5.
+
+FOUR ADDITIONAL v0.2 SEAMS FOUND OPEN beyond the referee's five: A07 confirms the
+mutable-filesystem-search finding (architecture source unresolvable -> 54-rung
+validation silently disappears and the validator still exits 0), and A10/A11/A12
+confirm that no blob OID, no SHA-256 and no byte count is bound. Nine open seams
+total.
+
+FOUR PREREGISTERED PREDICTIONS WERE WRONG, recorded as written rather than rescued.
+I predicted v0.2 would accept A06, A13, A14 and A18; it rejected all four. The error
+was mine: I read referee F6's list of seams "the first review did not attack" as a
+claim about what the VALIDATOR accepts. F6 is a statement about the review, not the
+validator. F4, which IS a claim about the validator, reproduced perfectly. The v0.2
+validator does carry row-set, count, duplicate-row and evidence_status-enum checks,
+and they are credited to it rather than claimed as v0.3 innovations.
+
+A13 against v0.2 exited non-zero without naming the duplicated identifier, so it is
+recorded as REJECTED_UNNAMED and is not counted as a clean rejection under the
+prereg's own definition.
+
+Output directory is suite_results/ rather than out/, because the repo's
+06_intelligence/coherence_lattice/.gitignore ignores **/Out/** for Lean build
+directories and that matches out/ case-insensitively on macOS. Renamed rather than
+force-added, so the referee-required outputs are genuinely tracked.
+
+A pass establishes fail-closedness against 18 enumerated attacks. It does NOT
+establish semantic correctness, does not authorise import (repair item 12 unmet),
+closes no rung, and licenses no experiment.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

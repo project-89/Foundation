@@ -1,0 +1,51 @@
+tree a05ff68e8f20380bff140933b3430c16474fcf5a
+parent c5305237fb29b731ad10e5941cd7b355a9ed7e66
+author Michael <m.sharpe@project89.org> 1785438686 -0700
+committer Michael <m.sharpe@project89.org> 1785438686 -0700
+
+F3 at the MEASURED family-B alphabet: OBSERVABLE-DEGENERATE-AT-16, failing W7 alone
+
+Raw receipts for the run of the frozen instrument committed in 11e49076 (strict ancestor of
+this commit). No threshold, clause, token or rule string was changed after any output was seen.
+
+AM1 alphabet, MEASURED not assumed: 2000 random ICs per ring on a seed stream disjoint from
+F4's, 2000/2000 converged and 2000/2000 strict minima on the rigid-mode-quotiented Hessian,
+holonomy label residual 0.0 on both rings. Per-ring certified alphabet = 4 ({-1,0,1,2}) on
+BOTH rings at 4x F4's sampling -> joint |A| = 16. Occupancies 0.0655/0.5275/0.3835/0.0235 and
+0.0825/0.5540/0.3510/0.0125; no fifth label at 4x the ICs.
+
+W1 T, W2 T, W3 T, W4 T, W5 T, W6 T, W7 F.
+
+W5/AM3: |A|^n <= N/10 gives n* = 2 at (4000, 16) -- 256 blocks, 15.6 samples/block. h(8) would
+need N = 4.29e10, a 1.07e7-fold shortfall, so n = 8 is still not estimable at 16 and the move
+to n* is forced, not optional. Re-derived from the design's OWN two references (:377), 200
+draws each, never looking at a chaos plant: A2 = [1.0858, 3.9897], P2 = 1.0858 (equiprobable);
+A2 = [1.5958, 2.7150] (measured-marginal).
+W2/W3 equiprobable: Lorenz h=2.0402 DET=0.2029 lam=0.1893 PASS; Roessler h=1.2468 DET=0.9049
+lam=0.0325 PASS; EXACT period-12 cycle h=0.3962 fails A1+A2+A4 and fires P2; iid h=4.0020 and
+IAAFT h=3.8508 both fail clause (iii) and NEITHER fires P2 -- the both-ends firing that killed
+P2 at |A| = 25 is gone.
+W4/AM2: N_SURR = 199, min attainable rank p = 0.005, ACHIEVED p_DET = p_lambda = 0.005
+(obs DET 0.2029 vs surrogate max 0.1265; obs lambda 0.1893 vs surrogate max 0.0078).
+W6/AM4: under the design's own rule (delay = first autocorrelation zero, FNN dimension) the
+0.95 inversion is GONE: Roessler 0.9049 < 0.95 < period-12 1.0000, Lorenz 0.2029. The design's
+[0.15, 0.95] separates and is the band in force.
+W7 FAILS: under family B's OWN certified basin occupancies, Roessler h(2) = 0.9384 falls below
+the clock-reference floor 1.5958 -> A2 fails and P2 fires, i.e. the ladder would emit
+NAR1-OSCILLATOR for a chaotic flow. Lorenz passes in the same arm.
+
+Coarsening, and it INVERTS the prior gate's advice: under the repaired battery at N = 4000,
+|A| = 16 separates and |A| = 9 and 4 do NOT (Roessler drops below the clock floor as the
+alphabet shrinks). All three separate at N = 40000. Coarsening is not the repair; length is.
+
+Also recorded, not in the token: the delay embedding MANUFACTURES determinism -- DET of white
+noise under a tau=1 sliding window is 0.379/0.677/0.836 at m = 2/4/8 against 0.098/0.096/0.097
+for an independent cloud of identical shape and recurrence rate. A1's lower edge does not
+reject noise under the design's own embedding; the reference-based A1 re-derivation would have
+returned an EMPTY band for that reason, and only the design's literal [0.15, 0.95] separates.
+
+Scores no hypothesis, claims no capability, says nothing about any substrate's physics.
+foundation/ untouched (read-only import path only).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

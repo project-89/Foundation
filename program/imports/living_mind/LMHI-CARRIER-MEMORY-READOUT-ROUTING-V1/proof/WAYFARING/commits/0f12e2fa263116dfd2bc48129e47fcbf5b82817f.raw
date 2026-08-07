@@ -1,0 +1,38 @@
+tree 0d6c2767a950445910284ba70397e06e311b9653
+parent f5eb3ace260b296edca346046668e8c97fb7ffa8
+author Michael <m.sharpe@project89.org> 1785439060 -0700
+committer Michael <m.sharpe@project89.org> 1785439060 -0700
+
+POST-HOC for F3-at-16 (CHANGES NO TOKEN): the W7 failure is a LENGTH step, not a bad label
+
+The committed run emitted OBSERVABLE-DEGENERATE-AT-16 failing W7 alone: under family B's OWN
+certified basin occupancies, Roessler's h(n*=2) = 0.9384 fell below the clock-reference floor
+1.5958 at the design's length N = 4000. The failed clause is NOT rescued and the token is NOT
+touched. This measures only whether that is a property of the LABEL or of the LENGTH, holding
+everything except N fixed.
+
+Measured-marginal labeller, |A| = 16, N in {4000, 10000, 25000, 40000, 40960, 100000}:
+
+  N=  4000  n*=2  A2=[1.5958,2.7150]  h_Roessler=0.9384  W2=False
+  N= 10000  n*=2  A2=[1.5946,2.7490]  h_Roessler=0.9509  W2=False
+  N= 25000  n*=2  A2=[1.5941,2.7603]  h_Roessler=0.9442  W2=False
+  N= 40000  n*=2  A2=[1.5940,2.7629]  h_Roessler=0.9476  W2=False
+  N= 40960  n*=3  A2=[0.7174,2.7471]  h_Roessler=0.7975  W2=True  W3=True
+  N=100000  n*=3  A2=[0.7174,2.7637]  h_Roessler=0.7978  W2=True  W3=True
+
+Roessler's h(2) is FLAT at ~0.94-0.95 across a 10x length range while the clock floor is flat
+at ~1.594: at order 2 a weakly-chaotic phase-coherent attractor is genuinely indistinguishable
+from a period-<=20 clock by block entropy, and no amount of sampling at that order fixes it.
+What fixes it is the ESTIMABILITY STEP: n* = 3 requires |A|^3 = 4096 <= N/10, i.e. N >= 40960
+exactly, and 40960 is exactly where W2 and W3 both turn true.
+
+DISCLOSED: the first pass ran 4000/10000/25000/40000/100000, which straddled 40960 and could
+only report "smallest TESTED passing length = 100000". N = 40960 was ADDED AFTER seeing that
+straddle, as a direct test of the arithmetic prediction, and the whole file was re-run so the
+script and the results match. Diagnostic only.
+
+Consequence for the prereg, stated as arithmetic and not as a rescue: at |A| = 16 the design's
+own N = 4000 is 10.24x short of the length its own clause (iii) needs.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

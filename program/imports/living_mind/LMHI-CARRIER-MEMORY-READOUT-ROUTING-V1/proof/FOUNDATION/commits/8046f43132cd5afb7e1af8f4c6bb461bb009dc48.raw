@@ -1,0 +1,34 @@
+tree 2781eb226643759e7d4ce0777f2e47640e504b92
+parent 007751a470fa358ad87826bb58843a5480593445
+author Michael <m.sharpe@project89.org> 1784498482 -0700
+committer Michael <m.sharpe@project89.org> 1784498482 -0700
+
+LM-HELLO-V3: PRE-CHECK A dev readout — REFEREE-CONFIRMED (drift-tracking readout recovers the K-arms); EXISTENCE-STILL-CLOSED; readout headroom HEADROOM-PARTIAL with a verified mechanism
+
+Referee docs/REFEREE_LM_HELLO_V3_2026-07-18.md diagnosed V3-COLLAPSE as readout-side
+(frozen epoch-0 standardization racing a drifting K), evidenced by an oracle-on-
+drifted-K control (1.000/1.000/0.993). This pre-check tests that diagnosis directly:
+experiments/lm_hello/lm_hello_v3_precheckA.py (NEW file; lm_hello_v3.py untouched,
+imported read-only) reruns the dev K-arms with the ONE change of re-fitting the flux
+feature (mu,sd) every epoch instead of freezing at epoch 0 (TRACK-EPOCH / TRACK-FINAL
+variants; identical update laws/config/seeds otherwise).
+
+Result: REFEREE-CONFIRMED in both variants. full/shuffle/randk all recover from the
+dead 0.350 (pred_max=1.0) fixed point to non-collapsed 0.58-0.70, in-band with
+frozen_k (0.65); frozen_k itself reproduces v3 bit-for-bit (built-in consistency
+check, since zero K-drift makes per-epoch re-fit a no-op). EXISTENCE-STILL-CLOSED:
+full ties frozen_k and does not clearly beat shuffle in either variant -- recovering
+the readout answers "substrate or readout" (readout) without showing K-learning adds
+anything on this vehicle.
+
+Orthogonal cheap check: a mouth_inner sweep on zero-drift frozen_k (v3.train_student
+unmodified) climbs 0.646->0.750 (15->450 inner steps) but stays far off the oracle's
+0.993 -- HEADROOM-PARTIAL, with a mechanism verified two ways (numeric coef check
+against ep_grad_closed_flat; an instrumented real training run showing per-example
+p_y saturating to [0.0008,0.998] by epoch 15 while max|u| runs away >300x
+unregularized) -- benign on static features, catastrophic when features drift under
+stale normalization.
+
+Prereg docs/LM_HELLO_V3_PRECHECKA_2026-07-18.md committed (eecb113) before any arm was
+scored. Results: docs/LM_HELLO_V3_PRECHECKA_RESULTS_2026-07-18.md. Dev tier only (3
+seeds); no frozen token; still needs fresh FATAL-capable referees for any freeze.

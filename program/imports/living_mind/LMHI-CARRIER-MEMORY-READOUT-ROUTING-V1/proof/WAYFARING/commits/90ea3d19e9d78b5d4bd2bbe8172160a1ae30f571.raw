@@ -1,0 +1,12 @@
+tree 6018f9710e42d9ffc0467b1cff21f5f482fee3d6
+parent 465075fa1419433c345ca459aceec140eaf286be
+author Michael <m.sharpe@project89.org> 1784929840 -0700
+committer Michael <m.sharpe@project89.org> 1784929840 -0700
+
+analysis: correct the ancestry line in the full-window projection report
+
+Two unrelated documents landed on this branch from other work while the
+run was in flight. They touch no file this analysis reads or writes; the
+preregistration commit is still a strict ancestor and still alone.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

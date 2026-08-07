@@ -1,0 +1,416 @@
+# THIRD CHANNEL AUDIT — 2026-07-24
+
+**Task class:** recollection audit + synthesis test. **Tier:** dev. **No Living-Mind rung. No canon claim.**
+**Adjudicator:** verified every citation below at source this session. Anything I did not open is marked
+`UNVERIFIED`. Anything absent from the searched scope is marked `NOT FOUND in scope X`.
+
+**The recollection under audit (Michael, verbatim):**
+
+> "I feel like we struggled with this when we were dealing with how to find routing in the substrate (ie in
+> this case how pathways, what goes to what and how). We found the winding trajectories can do computation
+> and store information, and they were separate from the phase and coupling. We found a new common primitive
+> that the abelian and non-abelian were descendants of."
+
+**One-line adjudication.** Three of the four ideas are right and one is a fusion of two different objects.
+The mother primitive is real and proven. A third channel genuinely separate from phase and coupling is real
+and proven. It is **not** the winding number — it is the **connection `φ_ij` / `R_ij`**, and the winding
+number is a *homotopy coordinate of `θ`*, not a channel. The fusion is consequential: it points the work at
+a register that nothing can write, instead of at the one channel in the program that is proven legal,
+proven active, and has **zero dynamics anywhere**.
+
+**And one finding that outranks the recollection.** The frontier document's rejection of frustration is
+**scoped to a static, reciprocal twist — a case that is algebra, not an experiment**. The route it appears
+to close is **OPEN**. §4 states this loudly, and §3 reports a non-gradient phase EOM that has *already run*
+in this program and was never catalogued.
+
+---
+
+## 1. VERDICT TABLE
+
+| # | Sub-claim | Verdict | Evidence (opened this session) | Corrected one-sentence statement |
+|---|---|---|---|---|
+| 1 | Winding is a channel **separate from phase and coupling** | **CONTRADICTED** (as stated); the underlying instinct is **CONFIRMED** on a different object | `scripts/analysis/lmh_winding.py:42-43` — `def winding(th): return int(np.round(np.sum(wrap(th[IP1] - th)) / TWO_PI))` — a pure function of `θ`, no second argument. The integrator `settle` (`:60-67`) advances only `th`; `drift(phi, th, drive)` (`:46-58`) never reads `w`. `FULL_PHYSICS_LOOP_2026-07-22.md:25` calls it "the winding sector **θ**" in its own prose. | Winding is **not a separate variable** — it is the integer homotopy label of the phase field; the genuinely separate third channel is the **bond connection `φ_ij`**, which is a state variable of its own type, distinct from both `θ` and `K`. |
+| 2 | Winding **stores information** | **CONFIRMED, scoped** — with two recalled properties wrong | `scripts/analysis/lmh_winding_results.json` read directly: `Q2/H_LEARN/{eqep,fhep,bptt}/retention = 1.0`; `Q2/H_PHYS/barrier_straight_over_J = 1.1330636369020866`; `Q3/ridge_holdout_acc = 1.0` (3 classes, chance 0.333). Erosion: `FULL_PHYSICS_LOOP_2026-07-22.md:20-26` — **K-quench 1.0→0.4 drops 0.00 on every capability**, but **θ-reset drops RETENTION/WORKINGMEM by 0.75**. | Winding stores **one integer per ring** behind a **1.133 J** barrier, is **immune to a 60 % coupling quench**, and is **destroyed by a θ-reset** — it is K-immune, not θ-immune, and "topologically immune" is a single-kick statement. |
+| 3 | Winding **can do computation** | **CONTRADICTED for winding; CONFIRMED for the connection's path holonomy** | Every `winding(` call site in the worktree, and every `winding`/`topolog` reference in `lattice_engine/src/`, is a read/score/label — **no equation of motion contains `w`** (searched `.py`, `.rs`, `.lean`, `.md` in both trees). `MECHANISM_AUDIT_2026-07-22.md:20`: *"UNUSED — the loop never accumulates a path or stores a cycle holonomy."* The computation result is real but belongs to the *open path*: `LMH_BOND_ALGEBRA_2026-07-20.md:93-96` — *"Open path holonomy = a continuous group element (the running sum) = COMPUTATION; closed-loop holonomy = a quantized winding sector = MEMORY."* | The winding number is a **register, not a processor**; the computation lives in the **open-path holonomy of the connection**, and the record already separates the two in one sentence that the recollection collapsed. |
+| 4 | Winding is **write-stiff**, and how it was ever written | **CONFIRMED at the ceiling** | `lmh_winding_results.json`: `Q1/W_COLD/{eqep,fhep,bptt,random}/success = 0.3333333333333333` — **all four arms exactly at chance, including exact BPTT** with `gradcheck/points/{random_phi,twisted_phi}/cos_FHEP_BPTT = 0.999999999999943 / 0.999999999999926`. `Q1/tokens/WRITE_STIFF_negative = True`, `WRITE_BY_DRIVE = True`, `Q1/W_DRIVE/threshold_d* = 1.0` (curve: 0.0 at d=0.5, 1.0 from d=1.0 up). The write is `lmh_winding.py:56-57` — `g += drive[0] * np.sin(th - drive[1])` with `drive = (d, ideal(wstar))` and `ideal(q) = wrap(TWO_PI*q*np.arange(n)/n)` (`:39-40`). | **No gradient law, including exact BPTT, can write a winding sector**; the only demonstrated write is a **global per-site drive that clamps `θ` to the ideal configuration of the target sector** — i.e. supplying the answer, which the program's own frontier bars from claim arms. |
+| 5 | The **mother primitive exists and is proven** | **CONFIRMED** | `foundation` `main` = `4c5ffba` (`git log --oneline -1 main`, read). `Foundation/Rung0_Substrate/MotherPrimitive.lean:71-73`: `motherEnergy K R U = - ∑ i, ∑ j, K i j * (Matrix.trace ((U i)ᴴ * R i j * U j)).re`. I grepped every `sorry` occurrence in `MotherPrimitive`, `NetworkComposition`, `BridgeRiesz`, `BridgeSU2`, `BridgeLohe`, `BondTwistAlgebra`, `BondQuadrature`, `CycleWinding`, `Cancellation` on `main`: **every hit is inside a comment** (`"no sorry"`, `"NOT sorry'd"`, `"zero-sorry"`). No `sorry` tactic in any of them. **I did not compile** — kernel-cleanliness is read from the files' own `HONEST STATUS` lines, not re-verified. | `H_G = −Σ K_ij Re Tr(Uᵢᴴ Rᵢⱼ Uⱼ)` is on canon `main` at `4c5ffba` with no `sorry` tactic in the arc's nine files. |
+| 6 | **Abelian and non-abelian are descendants of it** | **CONFIRMED — exact for U(1), closed-with-a-named-residual for SU(2)** | Abelian: `MotherPrimitive.lean:87-96` `motherEnergy_u1_eq_kuramoto`, **unconditional** (no hypotheses) at `d=1`, `Uₖ=(e^{iφₖ})`, `R≡1`, against the independently-frozen `kuramotoEnergy`. Non-abelian: `MotherPrimitive.lean:33-48,189-212` defers three bridges — **but that header is STALE**. On the same commit, `BridgeRiesz.lean:49` declares bridge (1) *"CLOSED"*, `BridgeSU2.lean:29` *"Closes ON the upstream iso; zero-sorry"*, `BridgeLohe.lean:78` *"bridge (3) flow-equivalence CLOSED"*, and `NetworkComposition.lean:123` *"proven (kernel-clean, zero sorry) for every declaration"*. The residual, stated in-file at `BridgeLohe.lean:64-77` and `NetworkComposition.lean:123-129`: Mathlib has no `InnerProductSpace ℝ (Matrix (Fin d) (Fin d) ℂ)` at this pin, so on the **matrix** substrate the derivative is an exact first-variation identity (`motherEnergy_update_expansion`), not a `HasGradientAt`; the genuine gradient statements live on the **quaternion** substrate, where SU(2)≅S³ is closed. | Kuramoto is the **exact U(1) restriction** (`d=1`, `R=1`), not a sibling; the Lohe/SU(2) descent is **closed on the quaternion substrate** with one deferred item — a redundant `Matrix`-coordinate restatement blocked on a missing Mathlib instance. |
+
+**Two lens claims I had to correct against the record:**
+
+- The `mother-primitive` lens's note that the main repo's `foundation/` *"does not contain MotherPrimitive.lean"* is a **working-tree artifact**: the checkout is on `lean/root-coupling-2026-07-21`, but `git cat-file -e main:Foundation/Rung0_Substrate/MotherPrimitive.lean` succeeds. The file **is** on canon `main`.
+- The `routing-in-connection` lens's *"SU(2) descent is a NAMED OPEN NODE"* is based on `MotherPrimitive.lean`'s own header, which predates the three bridge files on the same commit. **The bridges are closed;** the surviving deferral is narrower and is stated above.
+
+---
+
+## 2. THE THREE-CHANNEL IDENTIFICATION
+
+### 2a. Is "sites / couplings / connection" ≡ "phase / coupling / winding" a real identification?
+
+**Partly. It is an exact identification on two of three slots and a category error on the third.**
+
+**Real, and exact:**
+
+| mother primitive | U(1) specialization | status |
+|---|---|---|
+| `U_i` (site state) | `e^{iθ_i}` | **EXACT** — `motherEnergy_u1_eq_kuramoto` (unconditional) |
+| `K_ij` (real coupling) | `K_ij` | **EXACT** — same theorem, same symbol |
+| `R_ij` (connection) | `e^{iφ_ij}`, reciprocity `R_ji = R_ijᴴ` ⟺ `φ_ji = −φ_ij` | **EXACT** — `MatrixBond.lean:36-38` `hR`; `GaugeRooting.lean:98-115` `matrixBond_scalar_eq_cos` gives `cos(bondArg Δ θi θj)` with `bondArg Δ θi θj = θi − θj − Δ` |
+
+That third row is the whole of Michael's instinct, and it is right: `R_ij` is a **bond-local, directed, reciprocal object that parallel-transports `U_j` into `U_i`'s frame before the bond measures alignment**. It is a genuinely different type from both `θ` (a site variable) and `K` (a symmetric scalar weight).
+
+The separation is not decorative — it is a **theorem**. `Cancellation.lean:122` `kuramotoEnergy_antisym_eq_zero` proves the antisymmetric part of a coupling **weight** contributes *exactly nothing* to the energy, and `kuramotoGrad_eq_symPart` that it contributes nothing to the gradient. Re-witnessed in `BondTwistAlgebra.lean:79` `twistedWeight_inert`. Meanwhile `BondTwistAlgebra.lean:48` `twistedBondEnergy_channel_split` decomposes the twisted energy into an **even/correlation** channel `(J cos Δ)·cos(θ_i−θ_j)` and an **odd/current** channel `(J sin Δ)·sin(θ_i−θ_j)`, and `:108` `twistedTwist_active` proves the twist is **active**, not merely legal (witness `Δ₀₁ = π/2`, energy −4 vs untwisted −2, fully elaborated in-file).
+
+> **So: a symmetric scalar `K` is, as a matter of proof, an orientation-free object. The connection is the unique home of orientation on a bond. That is a real mathematical identification, not an analogy.**
+
+**The category error:** the third slot is **not** winding. Winding is a `ℤ`-valued *readout of `θ`*, computed as `round(Σ wrap(Δθ)/2π)` (`lmh_winding.py:42-43`). It meets the connection only through the kernel closure `CycleWinding.lean:43` `windingResidual_closure`: `n·ρ_q + Δ = 2πq`, where `Δ` is the connection's **continuous** loop holonomy and `q` is the **matter** sector. They are conjugate, not identical: `Δ` positions the sectors; `q` labels which basin `θ` sits in.
+
+The decisive empirical separation is already in the record. If winding and the connection were the same channel, a connection gradient would move `q`. **It provably does not** — `W_COLD` sits at 0.3333 for eqEP, FHEP *and exact BPTT* (`lmh_winding_results.json`, read). And the inversion matters for design: **the connection is the *soft*, gradient-legal channel with no topological protection; the winding integer is the one with the 1.133 J barrier and no write law.** The recollection assigns the properties of each to the other.
+
+### 2b. When is a connection PURE GAUGE and therefore inert?
+
+Exactly when `φ` is a **coboundary**: `φ_ij = λ_i − λ_j` for some site function `λ`. Then the substitution `θ' = θ − λ` returns the untwisted energy verbatim, because `bondArg` is `θ_i − θ_j − φ_ij` and every bond's argument is unchanged. Equivalently: **every cycle holonomy vanishes**. On a graph with first Betti number `b₁ = 0` (any tree), *every* connection is pure gauge — which is why `LMH_BOND_ALGEBRA_2026-07-20.md` observes that a tree has no frustration and all bonds are simultaneously minimal.
+
+A pure-gauge connection is inert **as a store and as a landscape**: it is a relabelling of `θ`. Note the sharper consequence, which is a live falsifier and not a formality: a *time-varying* coboundary `φ̇_ij = λ̇_i − λ̇_j` is exactly a **per-site drive `λ̇_i`** — which `Cancellation.lean:31-34` already exempts as a legal move and which the frontier already requires as a control arm. **If NDS-2's `φ̇` lives in the coboundary subspace, NDS-2 is its own control arm and a positive result is uninterpretable.** I endorse the `routing-in-connection` lens's F2′ and restate it as mandatory below.
+
+### 2c. Does the N=24 carrier support nontrivial holonomy?
+
+**Yes, overwhelmingly — computed by me this session** from `docs/analysis/NDS0_CARRIER_LOCK_V1_2_CONFIRMED_LOCK_2026-07-23.json → candidate.bank.coupling`:
+
+```
+shape                        (24, 24)
+nonzero off-diagonal entries 552  / 552        ⇒ complete graph K₂₄
+edges  E                     276
+max |K − Kᵀ|                 0.0               ⇒ exactly symmetric
+pure-gauge (coboundary) dim  N − 1  = 23
+cycle-space dim  b₁          E − N + 1 = 253
+```
+
+**253 of 276 connection degrees of freedom (91.7 %) are gauge-physical.** For comparison, `K` supplies 276 *even* numbers and `φ` supplies 276 *odd* ones, orthogonal by parity. A dense graph is the best possible host for a connection channel; the frontier's complaint that the carrier "has no spatial dimension, no local neighbourhood" is, for this purpose, a feature.
+
+**Caveat that must travel with that number:** `b₁ = 253` is *representational* capacity, not dynamical relevance. Nothing here shows any of those 253 directions is excited, useful, or stable. The Hodge diagnostic in §7 is what converts it from a count into evidence.
+
+**Limitation of the cheap rig:** `lmh_winding.py` is a single ring at `N=16`, so `b₁ = 1` — it has exactly **one** gauge-physical loop degree of freedom. It is the right place to test a *law* and the wrong place to test *capacity*.
+
+---
+
+## 3. IS THE THIRD CHANNEL SWITCHED OFF EVERYWHERE?
+
+**Headline: `R_ij = I` in the Rust engine and in the live NDS rig — universally, with no code path to change it. It is `R_ij ≠ I` but STATIC AND RECIPROCAL in the Python scratch rigs. And in exactly one place, buried in an application stack, it is non-reciprocal — which means a non-gradient phase EOM has already been run in this program and was never catalogued.**
+
+### 3a. Rust engine — `R_ij = I`, no exceptions (verified)
+
+Every `θ̇` in `lattice_engine/src/` is a bare `sin(θ_j − θ_i)`:
+
+```
+parallel.rs:3798   drift += k_cache[e] * (read_local[j] - theta_i).sin();
+parallel.rs:3814   drift += k_cache[e] * (read_local[j] - theta_i).sin();
+parallel.rs:3885   drift += k_cache[e] * (read_buf[j]   - theta_i).sin();
+parallel.rs:5213   drift += k_cache[e] * (read_buf[j]   - theta_i).sin();
+parallel.rs:5249   drift += k_cache[e] * (read_buf[j]   - theta_i).sin();
+```
+
+`grep -rn -iE "sakaguchi|phase_lag|phase_offset|twist" lattice_engine/src/*.rs` returns **one** hit — a comment at `parallel.rs:5107` — and nothing in any phase update. The `gauge`/`frame` machinery (`frame.rs`, `gauge_clr.rs`) is real but is **not** minimal coupling: `frame.rs:74-79` `cos_dressed(r_i, v_ij, r_j)` takes no `θ` at all, so it *replaces* `cos(θ_j−θ_i)` in the CLR channel rather than dressing the phase force, and it is default-OFF (`living_step_fast.rs:213` `gauge: None`).
+
+### 3b. The live NDS-1 rig — `R_ij = I` (verified)
+
+`scripts/analysis/nds1_stream_v1_kernel.py:168-175`:
+
+```python
+def phase_rhs(coupling, theta):
+    """Frozen phase velocity ``sum_j K_ij sin(theta_j-theta_i)/N``."""
+    cosine = np.cos(theta); sine = np.sin(theta)
+    return (cosine * (coupling @ sine) - sine * (coupling @ cosine)) / len(theta)
+```
+
+and `:298` `effective = coupling * resource_half` — both factors symmetric. No `φ`, no offset, no twist variable. **The live rig runs a pure gradient flow with the third channel absent.**
+
+> **Correction to the frontier document, found by reading the code.** `SUBSTRATE_FRONTIER_2026-07-24.md:107` (item 31) states the odd routing variable `s_ij = K_ij sin Δ_ij / k*` is *"Computed inside `usage_signal`; destroyed at kernel.py:208 and :224, twice per step"* — *"manufactured and thrown away by the very law that needs it."* **This is inaccurate.** `usage_signal` (`nds1_stream_v1_kernel.py:202-210`) computes `np.maximum(coupling * np.cos(delta), 0.0) / k_star` — the **even** channel only. There is no `sin(delta)` anywhere in the kernel. Since `coupling` is symmetric and `cos` is even, the `0.5*(usage + usage.T)` at `:208` and the matching line at `:225` are **defensive no-ops, not deletions**. The honest statement is *"the odd channel is never computed"*, which is a plainer and equally damning fact. The `routing-in-connection` lens repeated the doc's wording; it does not survive the code.
+
+### 3c. Python scratch rigs — `R_ij ≠ I`, but static and reciprocal (verified)
+
+Four committed frustrated integrators, all read at source:
+
+| rig | connection term | is `φ` nonzero in runs? |
+|---|---|---|
+| `scripts/analysis/lmh_winding.py:51` | `b = th[IP1] - th - phi` | yes — `phi` is the per-edge trainable U(1) connection |
+| `scripts/analysis/lmh_vendor/experiments/n2_strict_minima/steer_integration.py:143-150` | `d = theta[bi] - theta[bj] - dph` | yes — `dph` carries the constraint arithmetic |
+| `scripts/analysis/lmh_bond_numerics.py:62` | `s = eJ * np.sin(theta[ei] - theta[ej] - ep)` | yes |
+| `scripts/analysis/lmh_plaquette_numerics.py` (`relax_xy`) | `J*np.sin(theta[i]-theta[j]-phi)` | yes |
+
+**All four are reciprocal** — every one uses `np.add.at(g, bi, s); np.add.at(g, bj, -s)`, equal and opposite — hence exactly `−∂E/∂θ`. They multiply minima. They cannot circulate.
+
+> **Correction to the frontier document (second).** `SUBSTRATE_FRONTIER_2026-07-24.md:107` *"**NOWHERE.** No gradient node, no flow node in Lean; no `Δ_ij` in any engine phase update"* and `:780-781` *"Three years of frustration language in the program, **zero frustrated integrators**"* are **false as written**. Four exist. The claim is **true when scoped to the Rust engine and the live NDS rig**, and that scoping should be written in — it is still the right alarm, because the *dynamics* claim survives: **no rig anywhere gives `φ` its own update law co-evolving with `θ`.**
+
+### 3d. ★ One place where the connection is NON-RECIPROCAL — and it has already run
+
+`coherence_lattice/theta_lattice.py`, the canonical `ThetaLattice`, carries a full **Sakaguchi phase-lag field inside the phase EOM**:
+
+```
+:384-385   self.phase_lag_field = np.zeros((4, grid, grid))          # default zeros
+:706-707   alpha = self.phase_lag_field[k, i, j]
+           sin_diff = np.sin((self.theta[ni,nj] - self.theta[i,j]) - alpha)
+:765-769   a0, a1, a2, a3 = self.phase_lag_field                     # vectorized path
+```
+
+and `experiments/ai_text_detection/lattice_probe_features.py:139-152` builds it in two modes — `random` → `rng.uniform(-scale, scale, size=(4,g,g))` (four IID directions, **no reciprocity constraint**) and `checkerboard` → `np.stack([alpha, -alpha, alpha, -alpha])`.
+
+**My own measurement** (`scratchpad/adj_jac.py`; drift replicated verbatim from `theta_lattice.py:760-786`, uniform `K`, `ω=0`, `G=6`, Jacobian by central differences — a field is a gradient iff `J = Jᵀ`):
+
+```
+phase_lag_mode = none  (α = 0)              max|J−Jᵀ| / max|J| = 1.44e-10   ← gradient
+phase_lag_mode = random,       scale 0.5                         0.302      ← NOT gradient
+phase_lag_mode = checkerboard, scale 0.5                         0.324      ← NOT gradient
+correctly-reciprocal antisym twist (control)                     1.80e-10   ← gradient
+```
+
+**A genuinely non-gradient phase EOM exists, shipped, in this program.** And it was run: `experiments/ai_text_detection/journal/2026-01-10-gpt2-theta-lattice-probe-raid.md:202-206` records *"With `phase_init=random`, `phase_lag_mode=random`, `phase_lag_scale≈0.5`, `K≈4`"* — AUROC ≈ 0.56, weak.
+
+Four honest qualifications, all of which I checked:
+1. **No committed artifact has nonzero α.** `grep -rl '"probe_phase_lag_mode": "random"' experiments/ai_text_detection/out/` returns **nothing**; every committed config reads `"none"`. The run is **journal-attested only**.
+2. **No circulation observable was ever measured** on it — no cycle current, no `dE/dt`, no Poincaré ratio. It was scored for AUROC on a text-detection task.
+3. It is a 2-D grid substrate, **not the NDS carrier**.
+4. **I could not reproduce the `connection-in-code` lens's reciprocal control (1.48e-10) from its stated construction** — I had to correct a `np.roll` shift direction before the control came in at 1.80e-10. The verdict is unchanged and the lens's headline stands; its control-arm construction as reported does not.
+
+**Fifth observation, mine, flagged as a code-consistency note with `UNVERIFIED` impact:** `theta_lattice.py:694` (`step`) defines `neighbors = [(-1,0), (1,0), (0,-1), (0,1)]`, so direction index 0 is the neighbour at `(i−1, j)`. `theta_lattice.py:760-763` (`step_vectorized`) sets `theta_up = np.roll(theta, -1, axis=0)`, i.e. `theta_up[i,j] = theta[i+1,j]`, so `a0`/`K_field[0]` there attach to `(i+1, j)`. **The two code paths assign direction index 0 to opposite neighbours.** For a direction-symmetric `K_field` and `α ≡ 0` this is harmless; for any direction-asymmetric `K_field` or nonzero `α` the two paths compute different physics. I have **not** established that any published result depends on it — see §7.
+
+---
+
+## 4. ★ THE SCOPE OF THE FRUSTRATION REJECTION
+
+**Verdict: the rejection is scoped to a STATIC, RECIPROCAL twist. In that case it is algebra, not an experiment, and it never needed one. The connection route as a source of non-gradient dynamics is OPEN, has never been tested anywhere in this program, and is the frontier document's own Rung 1.**
+
+### 4a. What was actually rejected
+
+`SUBSTRATE_FRONTIER_2026-07-24.md:221-226` (read verbatim):
+
+> **Frustration / holonomy — REJECTED as a source of circulation.** `twistedBondEnergy` is a scalar energy
+> of φ; every LaSalle hypothesis goes through verbatim. Measured on the real carrier: an antisymmetric twist
+> gives `θ̇ = −∂E/∂θ` to **3.6e-11**, Jacobian asymmetry **1.5e-10**. Frustration multiplies minima. It is a
+> **landscape lever, retained as such** … it is not an engine.
+
+The kernel theorem doing the work is `BondTwistAlgebra.lean:91-97`, read in full:
+
+```lean
+theorem twistedBondEnergy_summand_symm {n : ℕ} (J Δ : Fin n → Fin n → ℝ)
+    (hJ : ∀ i j, J i j = J j i) (hΔ : ∀ i j, Δ i j = - Δ j i) …
+```
+
+**Its hypotheses are exactly `J` symmetric and `Δ` antisymmetric.** Under those two conditions the twisted
+energy is a genuine (Hessian-symmetric) energy, LaSalle applies verbatim, and Łojasiewicz (frontier
+appendix T1) forces finite-length convergence to a single critical point. **That is a derivation. The
+`3.6e-11` number is a numerical restatement of a proven identity, not evidence about the mechanism class.**
+My own reciprocal control in §3d reproduces it (1.80e-10) on a completely unrelated code path.
+
+### 4b. Provenance problem on those two numbers (verified)
+
+`git log --all -S"3.6e-11"` in the compression repo returns only `e55535ea` (SUBSTRATE_FRONTIER) and
+`3648202e` (ROADMAP) among 2026-07 commits; `git grep -l "3.6e-11"` across the 60 most recent revs on all
+branches returns nothing; no JSON under `docs/analysis/` or `scripts/analysis/` contains it. **The `3.6e-11`
+and `1.5e-10` pair has no committed artifact.** The document that cites them also says of its own scout
+(`:783-787`): *"is not a result and must never be cited as one. No prereg, no verdict rule, single seed,
+single start, crude Euler, mirror-confounded, no paired quench."*
+
+For balance: the **SU(2)** companion numbers *are* backed. I opened
+`scripts/analysis/lmh_plaquette_numerics_results.json → P5_legality`:
+`poincare_asym_ratio_legal_(R_ji=R_ij^dag) = 8.538999003950033e-11`,
+`poincare_asym_ratio_broken_(R_ji!=R_ij^dag) = 0.44313805583293586`,
+`energy_descent_n_increases_over_2000_steps = 0`. That artifact's own claim line ends:
+**`"LEARNING the connection is open."`** The program said it at source and then filed the class as rejected.
+
+### 4c. What is actually rejected, and what is OPEN
+
+**REJECTED (and correctly so, by proof):**
+> A **static, reciprocal** bond twist `φ_ji = −φ_ij` inside a reciprocal energy with symmetric `K` yields a
+> gradient flow. It multiplies minima and manufactures saddles. It **cannot** produce sustained motion.
+
+**OPEN — never tested anywhere in this program:**
+1. **A connection with its own endogenous, non-gradient update law co-evolving with `θ`.** Zero rigs. This is the frontier's own §6.2 `FSR-1` design and its §7 Rung 1, filed `OWNED-BUT-UNVALIDATED`, and the roadmap's `φ_ij` row (`LIVING_MIND_ROADMAP_2026-07-24.md:440`): *"**MUST BE BUILT** … Proven legal and proven active in Lean; **zero dynamics anywhere in the program**."*
+2. **A static NON-reciprocal connection `φ_ij ≠ −φ_ji`.** Genuinely non-gradient (my §3d measurement: 0.30–0.32), **already instrumented and already run**, and the circulation observable was never looked at.
+
+### 4d. Required corrections to the two documents (stated loudly)
+
+- **`SUBSTRATE_FRONTIER_2026-07-24.md:221-226`** — the bullet head *"Frustration / holonomy — REJECTED as a source of circulation"* must be rescoped to *"a **static, reciprocal** twist is REJECTED as a source of circulation (by proof, `twistedBondEnergy_summand_symm`); a **dynamical or non-reciprocal** connection is untested and is this document's own Rung 1."* As written, §3b appears to reject the class that §6.2 and §7 are built on. The body already contains the scoping (`§4` row (c) says *"legal but still settles — landscape, not circulation"*); only the headline over-reaches.
+- **`LIVING_MIND_ROADMAP_2026-07-24.md:337`** — the C16 row, *"Frustration / holonomy as a source of circulation | **REJECTED**: an antisymmetric twist gives `θ̇ = −∂E/∂θ` to 3.6e-11. A landscape lever, not an engine"*, is the more damaging of the two, because a capability-ledger row reads as a closed verdict on the mechanism class. It must carry **"static, reciprocal"** in the verdict text, or a future reader will correctly conclude that the program's own next milestone is already dead.
+- **`SUBSTRATE_FRONTIER_2026-07-24.md:107` (items 30/31) and `:780-781`** — see §3b and §3c. Two corrections: "zero frustrated integrators" is false (four exist, all static+reciprocal); "computed and destroyed twice per step" is false (never computed).
+- **`3.6e-11` / `1.5e-10`** — either re-derive and commit an artifact, or demote to **"algebra (`twistedBondEnergy_summand_symm`)"**, which is what they are. Given the program's integrity scar, an uncommitted number cited as a measurement in two documents is exactly the failure mode to close.
+
+---
+
+## 5. THE TRAP — the exact non-gradient condition for `φ`
+
+This is the design constraint for NDS-2 and it must be unambiguous. Stated as an energy balance, which is
+convention-free and does not depend on any particular sign convention for `φ`.
+
+Let the joint flow be `θ̇ = −M_θ ∂E/∂θ` (with `M_θ ≻ 0`) and `φ̇ = f(θ, φ)`. Then
+
+```
+dE/dt  =  ⟨∂E/∂θ, θ̇⟩ + ⟨∂E/∂φ, φ̇⟩  =  −⟨∂E/∂θ, M_θ ∂E/∂θ⟩  +  ⟨∂E/∂φ, φ̇⟩
+                                        └── ≥ 0, the θ dissipation ──┘
+```
+
+**`E` is a strict Lyapunov function — and the flow settles, by LaSalle (`LaSalle.lean:149-159`) overlaid
+with Łojasiewicz on the trigonometric-polynomial energy — unless**
+
+> **⟨ ∂E/∂φ , φ̇ ⟩ > ⟨ ∂E/∂θ , M_θ ∂E/∂θ ⟩ ≥ 0 on a recurrent set of positive time-measure.**
+
+That inequality is the condition. Four corollaries, each a design constraint:
+
+**(T1) Slowness is NOT an escape — this is the trap most likely to be walked into.**
+If `φ̇ = −(1/τ) ∂E/∂φ` for *any* `τ > 0`, then `dE/dt = −‖∂E/∂θ‖²_{M_θ} − (1/τ)‖∂E/∂φ‖² ≤ 0` for every `τ`.
+The joint system is a **Riemannian** gradient flow of the *same* `E` in the metric `diag(M_θ⁻¹, τ·I)`, and
+Łojasiewicz applies verbatim. **A two-timescale split changes nothing about settling.** Making `φ` slow is
+what preserves the fast sector's EP legality; it is **not** what breaks the gradient. Only the **sign**
+does. (`SUBSTRATE_FRONTIER §4` says exactly this and is correct.)
+
+**(T2) A different potential is not automatically an escape.**
+If `φ̇ = −M_φ ∂Ψ/∂φ` for some `Ψ ≠ E`, the `E`-Lyapunov argument fails — but if the *joint* field
+`F = (−M_θ ∂E/∂θ, −M_φ ∂Ψ/∂φ)` is still the gradient of *some* scalar in *some* positive-definite metric,
+Łojasiewicz applies to that scalar and it still settles. The requirement is stronger than "not the same E".
+
+**(T3) The structural form of the condition, and how to test it.**
+Sustained motion requires `F` to **not be a Riemannian gradient of any scalar** — equivalently, the
+Jacobian `DF` must be non-symmetrizable by any positive-definite metric. The program already owns the
+practical instrument: the **Poincaré / Jacobian-asymmetry ratio**, `8.539e-11` (legal) vs `0.44314`
+(reciprocity broken) in `lmh_plaquette_numerics_results.json::P5_legality`. **NDS-2 must report this ratio
+for the joint `(θ, φ)` field, not for `θ` alone.** A rig that reports only the `θ`-block asymmetry will read
+`~1e-11` and prove nothing.
+
+**(T4) Two legal escapes exist, and they are NOT interchangeable — this is the choice nobody has written down.**
+
+| escape | what it breaks | cost |
+|---|---|---|
+| **(i) break reciprocity**: `φ_ij ≠ −φ_ji` | the *object* stops being a connection | Violates `MatrixBond.lean:36-38` `hR : R j i = (R i j)ᴴ` — **you leave the mother primitive's hypothesis class entirely**, and every theorem conditioned on reciprocity (`matrixBond_reciprocal`, `twistedBondEnergy_summand_symm`, the whole EP-legality rail) stops applying. The fast sector is no longer `−∂E/∂θ`. |
+| **(ii) ascend in `φ`**: `⟨∂E/∂φ, φ̇⟩ > 0` | the *law*, not the object | `φ` stays antisymmetric, so `twistedBondEnergy_summand_symm` still holds and **every instantaneous `θ`-step remains exactly `−∂E/∂θ` and EP-legal**. The price is narrower: no global Lyapunov ⇒ no Gibbs measure ⇒ `FiniteTempEP`'s premise does not cover the overlay. |
+
+> **This is the sharpest available design argument, and I could not find it stated anywhere in scope**
+> (searched `docs/analysis/` + `scripts/analysis/` in the compression repo and `main` in `foundation`):
+> **route (ii) is strictly preferable to route (i), because (i) buys non-gradient dynamics by leaving the
+> hypothesis class that licenses everything else the program has proven, while (ii) buys it by changing one
+> sign in a slow variable and keeps the entire Rung-0 rail intact.** You cannot simultaneously claim "this
+> inherits the kernel theorems" and "we broke reciprocity."
+
+**(T5) The instrument the prereg is missing.** The condition in (T1)–(T3) is directly measurable and nobody
+has proposed logging it. **Log `dE/dt`, `⟨∂E/∂φ, φ̇⟩`, and `‖∂E/∂θ‖²_{M_θ}` per step.** If the second never
+exceeds the third on a recurrent set, the rig is settling regardless of what the trajectory plots look like,
+and you will know inside one run instead of after a campaign. Cost: three lines.
+
+---
+
+## 6. WHAT THIS CHANGES
+
+### 6a. Is NDS-2's twist variable literally a dynamical U(1) connection?
+
+**Yes — and this is a genuine reframe, not a relabel.** `φ_ij` is the `d = 1` specialization of the mother
+primitive's `R_ij`: set `R_ij = (e^{iφ_ij})`, `U_k = (e^{iθ_k})`, and `matrixBond_scalar_eq_cos`
+(`GaugeRooting.lean:98-115`) reduces the bond to `cos(θ_i − θ_j − φ_ij)` = `twistedBondEnergy`. The
+reciprocity condition `R_ji = R_ijᴴ` **is** `φ_ji = −φ_ij`. The famous headline
+`motherEnergy_u1_eq_kuramoto` is the `φ ≡ 0` case of this. The `WINDING_TRAINABILITY` prereg already calls
+`φ` *"the discrete U(1) connection"* in those words.
+
+**Is NDS-2 the first rig to switch the third channel on? Precision matters here, and three of the four
+lenses over-claimed it.**
+
+- **First rig where `φ` is PRESENT: no.** `lmh_winding.py`, `steer_integration.py`, `lmh_bond_numerics.py`, `lmh_plaquette_numerics.py` have all been running nonzero `φ` since 2026-07-20 (§3c).
+- **First rig where the phase EOM is non-gradient: no.** `theta_lattice.py`'s Sakaguchi path got there in January 2026, by accident, and nobody noticed (§3d).
+- **First rig where `φ` has its OWN DYNAMICS, co-evolving with `θ`: YES.** That negative I verified independently: no `φ`-update exists in `nds1_stream_v1_kernel.py`, none in `lattice_engine/src/*.rs`, and none in Lean (`LIVING_MIND_ROADMAP:440`, *"zero dynamics anywhere in the program"*).
+
+**Recommended name:** *"NDS-2 — a dynamical U(1) connection on the carrier with a non-gradient (ascent)
+twist law."* Not "adding an asymmetric term." The rename is load-bearing because it inherits four
+kernel-proven theorems for free (`twistedBondEnergy_channel_split`, `twistedTwist_active`,
+`hasDerivAt_bondH_phi`, `twist_eq_neg_force`), makes the mother-primitive lineage explicit, and sharpens the
+falsifiers (pure-gauge, reciprocity, holonomy) into things with standard names and standard tests.
+
+**Caution:** the ledger records **Wilson-holonomy = DEAD / do-not-repropose**. I did not re-read that ruling
+this session and mark it `UNVERIFIED` here; the `mother-primitive` lens reports its scope as *frozen
+transformer weights as a compression basis*, which would not touch a dynamical variable. **Before any
+Wilson-loop *diagnostic* enters the prereg, that ruling must be re-read at source.** Naming the object a
+gauge field is legitimate; reintroducing the retired diagnostic is not, until checked.
+
+### 6b. Does routing belong in the connection?
+
+**Qualified yes, with the qualification doing all the work — and one distinction the record blurs.**
+
+*For:* routing means **selecting a successor**, which is an orientation/order property. `K` is proven
+orientation-free (`kuramotoEnergy_antisym_eq_zero`). The connection is the unique home of the odd channel
+(`twistedBondEnergy_channel_split`) and the only object carrying gauge-invariant loop content
+(`CycleWinding`). On the actual carrier it supplies 253 gauge-physical dof against 23 physical phase dof.
+The channel argument is sound.
+
+*Against:* routing was **never solved in the coupling channel** either — the primitive reaches 1.000
+(`experiments/router_test/router_results.json`, opened: `static_random 0.205±0.015`, `static_optimized
+0.360` after a 24 000-eval ES, `content_clipexp 1.000±0.000`, chance 0.25) but is filed **HARMFUL in-loop**
+(`S5_ROUTER_HARMFUL = TRUE`, `FULL_PHYSICS_LOOP_2026-07-22.md:97`) and failed 0-for-4 when wired.
+
+*The distinction the record blurs:* **circulation ≠ routing.** Non-gradient dynamics buys *sustained
+motion*. Routing additionally requires that motion be **content-conditioned** — the successor must depend on
+what is being held, not merely on the phase of an autonomous cycle. §7's forced-cycle trap is the test that
+separates them, and it should not be treated as a secondary falsifier: **a rig that circulates but is not
+content-conditioned has built an oscillator, not a router**, and would be a plausible-looking dead end.
+
+### 6c. The minimal free version
+
+`scripts/analysis/lmh_winding.py` already integrates `(θ, φ)` with per-edge trainable `φ`, three learning
+arms, and a torch BPTT oracle whose gradcheck reads `0.999999999999943`. The minimal test is **one sign
+change plus three logged scalars**:
+
+1. replace the descent update on `φ` with `φ̇ = +γ ∂Φ/∂φ`, antisymmetrized each half-step;
+2. log `dΦ/dt`, `⟨∂Φ/∂φ, φ̇⟩`, `‖∂Φ/∂θ‖²` (the T5 instrument);
+3. log the **cycle-space fraction** of `φ̇` (the Hodge split, §7 Q1).
+
+Hours, not a campaign. **Its limitation must be stated up front:** the `N=16` ring has `b₁ = 1`. It can
+falsify the *law* (does an ascent sign break settling at all?) and cannot say anything about *capacity*.
+Positive there ⇒ port to the 24-node carrier (`b₁ = 253`).
+
+### 6d. Ranked next moves
+
+Scored on (licensed by our math) × (untested) × (would break the gradient).
+
+| # | move | licensed | untested | breaks gradient | verdict |
+|---|---|---|---|---|---|
+| **1** | **★ ASCENT-SIGN test on the frozen 24-node carrier.** `φ̇ = +γ·(odd quadrature)`, antisymmetrized; joint `(θ,φ)` Poincaré ratio, `dE/dt`, and cycle-space fraction of `φ̇` all reported; controls = `γ=0` (byte-identical null), frozen-random antisymmetric `φ` at matched `‖φ‖`, heterogeneous `ω` at matched dose. | **HIGH** — fast sector stays exactly `−∂E/∂θ` and EP-legal (T4(ii)); `twistedBondEnergy_channel_split` + `twistedTwist_active` + `hasDerivAt_bondH_phi` all apply | **TOTAL** — zero rigs anywhere | **BY CONSTRUCTION**, and verifiable at the Jacobian | **Do this.** Best ratio in the program right now. |
+| **2** | **Cheap ring version of #1** on `lmh_winding.py` (§6c) — one sign, three logs. | HIGH | total | yes | Run **same day, in parallel**; it is a law test only (`b₁=1`). |
+| **3** | **Measure a cycle current on the Jan-2026 Sakaguchi instrument.** `phase_lag_mode=random` is already non-gradient (0.302, my measurement). Add a diagnostic; write no dynamics. | **LOW** for claims — it leaves the mother primitive's hypothesis class (T4(i)) | the observable was never measured | **already broken** | Run as a **free scout that cannot claim anything**. Its value is calibration: it tells you what a non-gradient phase EOM looks like before you build one. |
+| **4** | **Non-gradient write of a winding sector** — apply the ascent overlay to the `W_COLD` protocol. | HIGH | total | yes | Now nearly free: the rig and the law are the same two objects. Answers whether the write-stiff negative is a property of *gradients* or of *the integer*. |
+| **5** | Non-abelian / SU(2) dynamics | — | mostly | **no** — `P5_legality` shows it settles (`8.539e-11`, artifact opened) | Keep exactly where the roadmap has it: a **control that settles**, not a mechanism. |
+
+**Single best experiment: #1, with #2 as the same-day cheap arm and the T5 energy-balance instrument and
+the Hodge split as mandatory reported diagnostics inside both.** It is the only move that is simultaneously
+licensed by the kernel, entirely untested, and non-gradient by construction — and it is the only one that
+does not require leaving the hypothesis class that makes the rest of the program's proofs apply.
+
+**Blocking dependency, not optional:** the frontier's **Gate 0** carrier defect (`C1 = −C0`, `C3 = −C2`;
+*"on this carrier you cannot distinguish a router from a reflection"*) is a **carrier** problem, not a
+connection problem, and #1 on the unrepaired carrier produces an uninterpretable result. I did not re-verify
+the mirror-pair numbers this session — `UNVERIFIED` here, cited from the frontier document.
+
+---
+
+## 7. OPEN QUESTIONS THE RECORD CANNOT ANSWER
+
+| # | Question | Cheapest experiment that answers it |
+|---|---|---|
+| **Q1** | **Does `φ̇` live in the coboundary (pure-gauge) subspace?** If it does, the "third channel" is a per-site drive `λ̇_i` in disguise — a move `Cancellation.lean:31-34` already exempts — and NDS-2 collapses into its own control arm. **NOT FOUND in scope**: no Hodge/coboundary/cycle-space decomposition of a bond 1-cochain anywhere in `docs/analysis/`, `scripts/analysis/`, or `foundation` `main`. | ~10 lines of numpy: build the `276×24` incidence matrix, project `φ̇` onto `im(d)` vs its orthogonal complement, report the cycle-space fraction per step. **Must be in the prereg**, not run afterwards — without it a positive is uninterpretable. |
+| **Q2** | **Does an ascent `φ̇` produce sustained motion, or just `‖φ‖` divergence / a period-locked limit cycle?** The only evidence is a 30-minute unpreregistered scout the frontier itself forbids citing. | Move #1 with a bounded-`φ` arm and the T5 energy-balance logs; `‖φ‖` divergence and label period-locking are both pre-declared FAIL tokens. |
+| **Q3** | **If it circulates, is the itinerancy CONTENT-CONDITIONED (routing) or autonomous (an oscillator)?** This is the difference between a router and a metronome and the record has no instrument for it. | Forced-cycle trap: hold content fixed and vary only the initial phase; if the label sequence is period-locked and content-independent, it is an oscillator. |
+| **Q4** | **Can ANY non-gradient law write a winding sector?** Every gradient law fails at the exact-BPTT ceiling (0.3333). Whether that is a property of *gradients* or of *the integer* is unknown, and the answer decides whether the winding register is usable at all. | Move #4 — the ascent overlay applied to the existing `W_COLD` protocol in `lmh_winding.py`. Hours. |
+| **Q5** | **Do `3.6e-11` and `1.5e-10` have a source?** They are cited as measurements in two documents with no artifact on any branch, from a scout the same document says must never be cited. | Re-run the reciprocal-twist Jacobian on the real carrier and commit the JSON — or demote both to "algebra (`twistedBondEnergy_summand_symm`)", which is what they are. My §3d control reproduces the reciprocal value at 1.80e-10 on an unrelated code path, so the *claim* is right; the *artifact* is missing. |
+| **Q6** | **Does the `theta_lattice.py` direction-convention mismatch between `step()` and `step_vectorized()` affect any published `ai_text_detection` result?** (§3d, observation 5.) | Run one text through both paths with a deliberately direction-asymmetric `K_field` and diff the metrics. Minutes. If they differ, audit which path each committed run used. |
+| **Q7** | **Is `b₁ = 253` dynamically relevant, or merely representational?** The count is mine and is exact; nothing shows any of those directions is excited or stable. | Q1's Hodge projection, run for a few hundred steps: report the *rank* of the cycle-space component actually explored, not just its fraction. |
+| **Q8** | **Does routing require the connection, or merely benefit from it?** The `K`-channel router hits 1.000 offline and is HARMFUL in-loop; no rig has ever compared a connection-router against it in-loop under matched conditions. | Once #1 clears its falsifiers: run the Laplacian content-K router and the connection router as arms of the same loop, matched dose, same readout. Not before — an in-loop comparison of a mechanism that does not yet work is noise. |
+
+---
+
+## PROVENANCE NOTE
+
+Verified by opening this session: `lmh_winding.py`, `lmh_winding_results.json`, `lmh_bond_numerics.py`,
+`lmh_plaquette_numerics_results.json`, `steer_integration.py`, `nds1_stream_v1_kernel.py`,
+`NDS0_CARRIER_LOCK_V1_2_CONFIRMED_LOCK_2026-07-23.json` (graph structure computed by me),
+`SUBSTRATE_FRONTIER_2026-07-24.md`, `LIVING_MIND_ROADMAP_2026-07-24.md`,
+`FULL_PHYSICS_LOOP_2026-07-22.md`, `router_results.json`; `foundation` `main` `4c5ffba` —
+`MotherPrimitive.lean`, `NetworkComposition.lean`, `BridgeRiesz/BridgeSU2/BridgeLohe.lean`,
+`BondTwistAlgebra.lean`, `Cancellation.lean`; `lattice_engine/src/parallel.rs`;
+`coherence_lattice/theta_lattice.py`; `experiments/ai_text_detection/lattice_probe_features.py` and its
+journal. Jacobian measurements in §3d are my own (`scratchpad/adj_jac.py`, drift replicated verbatim from
+`theta_lattice.py:760-786`). **I did not compile the Lean.** Gate-0 mirror-pair numbers are cited from the
+frontier document and marked `UNVERIFIED`. The Wilson-holonomy retirement ruling is marked `UNVERIFIED`.

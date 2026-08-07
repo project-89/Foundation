@@ -1,0 +1,19 @@
+tree fb2fefb27ba8b1a317c32b39eec6799d1d89adf6
+parent 68b2ead599985335b4b3c6f3fc20e572f0b41ba8
+author Michael <m.sharpe@project89.org> 1781998779 -0600
+committer Michael <m.sharpe@project89.org> 1781998779 -0600
+
+Docs sync: AGENT.md navigation (index docs + old-repo map + refined status), STATE header, α cert in CI
+
+- AGENT.md: added the index-doc navigation layer (LT_MAP / MIGRATION_STRATEGY / OPEN_DERIVATIONS /
+  LT_1_20_REVIEW) as the map to consult before grepping; how to navigate the parent corpus
+  (theorem_registry 189 LTs — labels DRIFTED, trust LT_MAP honest_status; experiment_registry 235
+  EXPs = evidence layer; journals = real story); §5 rewritten (gen_views+CI LIVE, Rung-0/2 migrated,
+  corpus triaged); registry.yaml now auto-generated; certs/ exists.
+- STATE.md: header bumped to reflect full mapping/triage + Rung-2.
+- ci/check.sh: α read-out cert added to Gate 4.
+
+All findings + roadmap now reflected across the durable docs. Next: R₀ interval-derivation (kind-A
+flagship) or climb LT-18.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

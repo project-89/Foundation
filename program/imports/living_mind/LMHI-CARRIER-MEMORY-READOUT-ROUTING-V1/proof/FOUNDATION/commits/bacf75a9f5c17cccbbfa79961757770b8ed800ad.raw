@@ -1,0 +1,39 @@
+tree efbcd614d647ceb10af3ae970260ea31cdfa5134
+parent f2b1da0929b3416b7d299592a5e29f09010447d8
+author Michael <m.sharpe@project89.org> 1783571904 -0600
+committer Michael <m.sharpe@project89.org> 1783571904 -0600
+
+foundation: KERNEL →137 — THE GROWTH OPS machine-checked (+9 nodes; referee INDEPENDENTLY reproduced: lake green, blessed-three, no-sorry, rung-clean) + the N-homeostat derivation + the neurogenesis-vs-wall prereg. The living-lattice growth machinery enters the rigorous program for the first time.
+
+G-LEAN (Growth.lean, +9 nodes 128→137, all blessed-three): the three growth theorems, at HONEST tiers.
+(a) SPAWN-IS-DESCENT — the new node's local energy −ΣK_j cos(x−θ_j) collapses to a single shifted
+cosine −R cos(x−x⋆), and the neighbour-consensus phase x⋆=arg ΣK_j e^{iθ_j} (= the engine's θ_new) is
+the GLOBAL argmin (over-delivers vs the asked local-min); FOC ΣK sin=0, curvature R≥0. Nodes:
+localSpawnEnergy_{polar,ge,foc,soc}, exists_consensus_polar. (b) PRUNE-PRESERVES-CRITICALITY — a fully
+decoupled node is an EXACT restriction of the real kuramotoEnergy (landscape+critical set preserved,
+free direction). Nodes: kuramoto_prune_{energy,free}. (c) DIFFERENTIATION (the crown) — the 2-site
+minimal case PROVEN: a discriminator clamped at ψ∈(0,π) coupled to one of two collided nodes moves it
+to x₁⋆=arg(a+b e^{iψ})∈(0,π), STRICT separation (gap 0→x₁⋆) and strictly lowers its energy below the
+collision. Nodes: differentiation_separates, differentiation_energy. General case = NAMED CONDITIONAL
+(arbitrary patterns + Fiedler/overlap discriminator), not overclaimed. Dynamical settling rides the
+standing Flow frontier (CARRIED, as every dynamics capstone). The module header states the
+DEPTH-NEUTRAL caution explicitly: these prove the ops are WELL-POSED, not that growth closes the wall.
+
+G-DERIV (GROWTH_DERIVATIONS): the N-HOMEOSTAT — spawn/prune as a mean-field birth-death dN/dt=B−D;
+under load-coupling (saturation↓N, starvation↑N) the ratio is strictly decreasing ⇒ unique stable
+crossing at N*≈demand scale, with explicit STABLE/RUNAWAY/COLLAPSE inequalities. It is the DEMAND-SET
+INTERIOR topological analogue of the A9 edge-law's BOUNDARY-IMPORT-PINNED K-homeostat — convergence
+CONJECTURE-ours at the same open tier as the K-attractor. Directed spawn = the Fiedler channel
+(redistribute onto bottlenecks). Δseparability/spawn positive IFF the node lands on a collision (the
+1/f_sat demand-driven efficiency over uniform).
+
+G-DESIGN (GROWTH_DIFFERENTIATION_PREREG): the falsifiable rig aimed at the invariance wall (grown-
+encoder PARTIAL). Scored on HELD-OUT generalization (ΔSEP over pairs the spawn rule NEVER saw). Arms:
+fixed / collision-spawn / UNIFORM-growth matched-DOF (the decisive placement-vs-DOF control). Tokens:
+GROWTH-BREAKS-THE-WALL / GROWTH-HELPS-BUT-DOF-ONLY / GROWTH-DEPTH-NEUTRAL / RUNAWAY. Anti-PPL metric
+pre-cert + anti-smuggling. Fires when CPU frees.
+
+Referee: PASS, independently reproduced; punches minor (one cosmetic unused-hyp linter that makes the
+theorem STRONGER; stale-node-count in the two theory docs = reconciliation not defect).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

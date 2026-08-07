@@ -1,0 +1,25 @@
+tree fa3ffecf9a002096771b5c0454b9f734fdb4f8ef
+parent d17cbf1c3ddc53a04c9b1cfd919adbd974143cd9
+author Michael <m.sharpe@project89.org> 1783614061 -0600
+committer Michael <m.sharpe@project89.org> 1783614061 -0600
+
+foundation: KERNEL →143 — THE CANCELLATION LEMMA machine-checked (+6 nodes; independently gate-verified: lake green, gen_views 143, blessed-three, no sorry, rung-clean). The theorem that explains the routing wall is now kernel math.
+
+antisym_dsum_symm_zero: an ANTISYMMETRIC affinity contributes ZERO to any EVEN pair-function double
+sum — "no lattice, no graph structure, no assumption on A beyond antisymmetry." Plus the vector-valued
+form (antisym_dsum_zero, any ℝ-module) and the symPart/antisymPart decomposition. MECHANISM, now a
+theorem: cos(φ_i−φ_j) is EVEN under i↔j, so an antisymmetric weight pairs (i,j) with (j,i) into exact
+cancellation; equivalently −∇H has a symmetric Hessian (Clairaut), so a gradient force is necessarily
+RECIPROCAL and a directed affinity is the gradient of nothing.
+
+THIS IS W1, AND ONLY W1 — the docstring says so plainly: it is about DYNAMICS (what a symmetric
+energy's force can carry). It does NOT touch W2 (info-absence at L1). It kills routing DELEGATED TO A
+GRADIENT SETTLE; it does not kill routing (the escape it forces: a fast NON-GRADIENT overlay on θ̇
+outside ∇H, or a per-site DRIVE, to which a coupling-energy lemma does not apply).
+
+Generality is the win: stated for ANY even pair-function on ANY index type — so it covers the cosine
+energy, the gauge-frustrated cos(θ_i−θ_j−φ_ij) form ONLY where that remains even (φ antisym breaks
+evenness — a scope point the referee must check), and any future even coupling. Landed by the W2
+workflow's bipartite track; the W2 referee's audit is still in flight and may punch.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

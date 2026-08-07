@@ -1,0 +1,70 @@
+tree cad0af7cadd094006928716beac9b45881aebb96
+parent 1c3660cce63a825cc5a188112ccfe809009edcfe
+author Michael <m.sharpe@project89.org> 1777182059 -0700
+committer Michael <m.sharpe@project89.org> 1777182059 -0700
+
+Audit regression tests + 500K L1-only validation surfaces sync-collapse failure mode
+
+Five new lib regression tests in parallel.rs::tests pinning the 5 audit-found
+bugs so they can't silently regress under future refactor:
+
+  test_audit_bug1_inline_a9_honors_noise_setpoint_frac
+    - Builds two lattices with frac={0.1, 0.9}, asserts NOISE-phase
+      noise_scale differs accordingly. Pre-fix both would've been hardcoded
+      to 0.3 and produced identical noise.
+
+  test_audit_bug2_dint_no_substep_compounding
+    - Sets substeps=10 + sleep mode (alpha_l=0.1), asserts omega magnitude
+      ≈ 0.05 (= alpha_l × ext) NOT 1e-10 (= alpha_l^10 × ext, the pre-fix
+      compounding result).
+
+  test_audit_bug4_cag_reject_truncates_graph
+    - Forces CAG-reject conditions, asserts coupling.k_slow.len() ==
+      graph.n_edges (no ghost edges). Pre-fix kept rejected edges with K=0
+      in graph.src/dst.
+
+  test_audit_bug5_restore_resizes_grown_lattice
+    - Builds a small growable lattice, restores a snapshot whose graph
+      exceeds initial buffer capacity. Asserts step() doesn't panic and
+      buffers were resized. Pre-fix crashed with "index out of bounds".
+
+  test_audit_bug4_5_composition_truncate_then_restore
+    - Belt-and-suspenders: after a normal training step sequence, restore
+      a much larger graph and step again. Validates the two graph-mutation
+      paths (CAG-truncate + restore-resize) compose cleanly.
+
+Tests: 287/287 lib green (282 baseline + 5 audit regressions).
+
+═══════════════════════════════════════════════════════
+500K L1-only long-horizon validation — CRITICAL FINDING
+═══════════════════════════════════════════════════════
+
+Ran lock-substrate-{baseline,canon-all} at 500K L1 steps each (~55s on the
+fast harness, what would be ~24h in production). Both modes collapse:
+
+                       Baseline    Canon-All
+  Late mean clusters:     1.39         1.06
+  Final clusters:           1            1
+  Max clusters:            20           22
+  CAG accepts:            269          267
+  CAG rejects:            230          232
+  S2 escape pulses:       n/a           66
+
+Substrate runs healthy for first ~50-100K steps with rich multi-cluster
+activity, then collapses to single-cluster sync and stays there for the
+remaining 400K. Canonical mechanisms (CAG + S1 + S2 + canonical NOISE +
+anti-Hebbian) do not prevent this — S2 fires 66 escape pulses correctly
+but pulse amplitude=0.3 / duration=100 is too weak to break out of the
+fully-synced attractor.
+
+S1 fires 0 times in BOTH modes because once collapsed there are no tiers
+to preserve. The mechanism is gating the wrong window.
+
+apr46 will likely show this same trajectory. We should monitor and decide
+whether to stop early, tune S2 more aggressively, or add a new mechanism
+specifically targeting cross-cluster bridge accumulation.
+
+This is the kind of long-horizon failure the L1-only fast harness exists
+to catch BEFORE we burn 28 hours of GPU on a doomed run.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

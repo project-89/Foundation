@@ -1,0 +1,41 @@
+tree 469b18620ee6c9ca9d7ecf463bf485cf0cb0d131
+parent 12b03d44d08176056c428b141cf90ea8650a95de
+author Michael <m.sharpe@project89.org> 1783191062 -0700
+committer Michael <m.sharpe@project89.org> 1783191062 -0700
+
+foundation: EP VEHICLE VERDICT — branch 4 (EP underperforms): pre-registered NEGATIVE, equilibrium theorem CONFIRMED, deficit CARRY-localized
+
+The pre-registered run (prereg committed before verdict at 4c68470) adjudicated by the FROZEN
+5-branch rule (§8), applied to 3-seed means verbatim — no post-hoc reinterpretation. Result
+JSON committed (deterministic, 9740.8s, seeds 42/43/44).
+
+FROZEN RULE FIRED: branch "4_EP_UNDERPERFORMS", STABLE across all three leave-one-out subsets.
+  • Held-out next-token acc (3-seed): EP 0.637 < BPTT-oracle 0.720 (gap +0.083; per-seed +0.102/
+    +0.085/+0.063, all ≫ 5·sem) ≫ zeroth-order 0.205. Gate V passes (BPTT ≫ 0.35, vehicle
+    informative). The "≫ zeroth-order" half HOLDS decisively; the "EP ≈ BPTT" half is REFUTED.
+  • TRIAGE (prereg §8 branch-4 protocol) cleared BOTH suspects: N* HELD (mid-training re-cert
+    RAISED depth 491→1097 / 1069→2728 / 1521→1798 as the basin softened, and the EP arm ADOPTED
+    it — trunc error stayed <0.001 ≪ 0.05 budget throughout) · β=0.003 clean-continuation (A1).
+  ⇒ per the frozen rule: EP-on-recurrent-vehicle REFUTED at this scale (P=468, this grammar,
+    25 epochs, T=0). A pre-registered negative — recorded, not softened.
+
+BUT the result is precise and theory-consistent:
+  • THE EQUILIBRIUM THEOREM IS CONFIRMED: cos(ĝ_EP_settled, ĝ_implicit) = 1.0 to 10 digits, all
+    3 seeds — EP computes the EXACT equilibrium gradient. Not a gradient-correctness failure.
+  • THE DEFICIT IS CARRY-LOCALIZED (robust): carry ablation (reset state each window) shrinks the
+    gap 0.083 → 0.028. BPTT loses from the reset (−0.029), EP gains (+0.026) — BPTT's edge is exact
+    backprop-through-time on the recurrent carry = the cross-block TEMPORAL CREDIT, which lies
+    OUTSIDE the equilibrium theorem (the QS/adiabatic frontier: settle at fixed clamp holds WITHIN
+    a block; the carry couples BETWEEN blocks). Residual within-block 0.028 ~ O(β²) nudge-bias floor.
+    (The per-epoch cos(ĝ_EP,ĝ_BPTT) probe was seed-inconsistent → reported inconclusive; the carry
+    ablation is the load-bearing mechanism evidence.)
+
+THE TENSION EXPOSED (the sharpened frontier): Gap-1(b) FORCED the recurrent vehicle (symmetric +
+streaming-as-drive ⇒ no exp96 leak), but EP's equilibrium validity is exactly what the
+recurrence's temporal credit falls outside of. Next prereg (a): isolate the recurrence
+(single-block/carry-detached vehicle — predict EP ≈ BPTT). Engine port (adopted-sequence step 3)
+is now GATED on the carry question, NOT a naive "EP matches backprop" bet.
+
+Ledger empirical-keystone item updated with the first datum; STATE current.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

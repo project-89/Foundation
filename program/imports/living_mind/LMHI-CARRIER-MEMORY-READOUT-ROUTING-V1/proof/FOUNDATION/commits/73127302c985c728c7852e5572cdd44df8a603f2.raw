@@ -1,0 +1,41 @@
+tree c8ccdbceb0a67bd78794afb9862717b459731ea0
+parent cd4cc045237a29316f210881c8951a9e282ee05e
+author Michael <m.sharpe@project89.org> 1783287130 -0700
+committer Michael <m.sharpe@project89.org> 1783287130 -0700
+
+foundation: L1+L2 AS THEOREMS ABOUT OUR DYNAMICS — the SCHA mechanism CONFIRMED (CLR is the dresser), the L2 reduced theorem kernel-certified (81→85 nodes), the loop rests ON the wall cold
+
+Independently verified: build green (8526); gen_views OK — 85 nodes, rung-clean; all 8 new
+theorems = blessed three axioms. (All three agent reports degraded at the schema step — work
+recovered from disk per the established pattern.)
+
+A — WHY CLR RENORMALIZES (CLR_SCHA_RENORMALIZATION, token CLR-RENORMALIZES-CONFIRMED
+[EXPLORATORY-DIAGNOSTIC]): the CLR fixed point K=(r/2)cos·R₀(K) IS a self-consistent dressed-
+stiffness (SCHA-class) equation — R₀(K)=⟨cos⟩_vM writes the FLUCTUATION-AVERAGED alignment into
+the coupling. Measured on the frozen-vortex rig (apples-to-apples bond sets): [K_CLR] tracks
+[Υ_SCHA], NOT the bare drive (bare |ratio−1|=0.289 vs SCHA-tracked near-band). A REAL residual
+remains: the SCHA-missed VORTEX half — exactly the correction [H-STIFF] must carry, exactly what
+the legality band supplies. THE ANSWER TO "HOW DOES 2/π ENTER FROM BULK DYNAMICS": not as a CLR
+flow fixed point (refuted) — the bulk CLR does the SPIN-WAVE half of the renormalization (SCHA,
+by construction of its drive), the band walls the VORTEX half at marginality, and the ascent
+presses the dressed coupling against that wall.
+
+B — L2 KERNEL CORE (ProjectedAscent.lean, 4 new nodes): saturated_ascent_tendsto_wall — the 1-D
+reduced L2 theorem: constrained ascent with interior-fixed-point-free drive CONVERGES TO THE WALL
+(network-level stays FRONTIER, titled honestly) · drive_ascent_strictMonoOn · R0_zero +
+hasDerivAt_R0_zero (R₀'(0)=1/2 — the SCHA fixed-point existence machinery: K=c·R₀(K) has a
+positive fixed point iff c>2).
+
+C — L2 NUMERIC PRE-CHECK (L2_PRECHECK, EXPLORATORY-DIAGNOSTIC, 3 seeds): the actual three-
+timescale constrained CLR loop CONVERGES TO THE BOUNDARY in the COLD arm (K_eff → 2/π, wall
+ACTIVE, μ/η > 0) = T-PD-BOUNDARY-CONSISTENT; WARM/NOISE arms rest INTERIOR (μ<0 — consistent:
+the wall binds only where marginality is evaluated, the cold phase — same story as L1's
+LOCAL-THERMALIZED finding and the phase-resolved nesting). Feeds the T-PD prereg pass-band.
+
+THE BRIDGE LEDGER NOW: target span MEASURED (universal jump at the edge, cd4cc04) · L1 mechanism
+CONFIRMED-diagnostic (CLR = the SCHA dresser; vortex correction = the band's job) · L2 reduced
+KERNEL + loop-rests-on-wall measured cold · identity honestly PARTIAL (not the Kosterlitz flow).
+Remaining to full theoremhood: the L1 lemma with the vortex correction term (prereg-grade), the
+network-level T-PD.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

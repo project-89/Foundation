@@ -1,0 +1,31 @@
+tree 9dca337417fa804c4f747d6a3dc83fe59aa8217b
+parent ead902060f438ff95e6f8bac38804d052c51b3b9
+author Michael <m.sharpe@project89.org> 1785531004 -0700
+committer Michael <m.sharpe@project89.org> 1785531004 -0700
+
+WRITE-GATE-2 PREREG (ALONE, FIRST, code-free): relative bar + three-legged GATE-0 + stratified null
+
+The successor to TRUE_WRITE_GATE's WRITE-CEILING-FAIL. Act de-supplied: WRITE-ENGAGE;
+content, designation and the calibrated threshold tau all stay SUPPLIED and the provenance
+table says so.
+
+- Bar is substrate-RELATIVE (rel_persist = persist/persist(A0 ORACLE) in the same cell),
+  derived from the NEVER=0 / ORACLE=1 midpoint plus a 6/8 catalogue-size preservation floor.
+  Nothing in it comes from substrate instance 0's 0.750, which the scout showed sits above
+  the FAMILY ceiling (best true rate 0.500; CI90 lb never reaches 0.50 at any block count).
+- Three-legged per-cell GATE-0, instrument arms only: constants FAIL and oracle clears a
+  RESOLUTION floor (3/16, derived from B=16) and the per-cell STRATIFIED null is non-degenerate.
+  Screen 40 enumerated fresh (twists, shift) candidates, stop at K=5 passes, CEILING-SPARSE
+  abort with the viability rate as the finding.
+- The STRATIFIED (within-stream) null is BARRED, inverting TWG's choice on its own review's
+  evidence (oracle beat the global null by 1.07 and the stratified one by 0.15, failing 6/9).
+- W3 retired on a proof (gain-cost identically 0). W1/W2/W4 with thresholds fitted on the nine
+  BURNED calibration cells, frozen as literals in a separate earlier calibration commit,
+  byte-identity-checked, with a vacuity check and a no-retuning clause.
+- Budgets: ENDOGENOUS 20 / ORACLE-ONLY 36 (the written-out expected negative) / SQUEEZE 12 /
+  CEILING-SPARSE 25 / INDETERMINATE 5 / other aborts 2.
+
+19 frozen strings in fenced blocks; no code, no rig, no result.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

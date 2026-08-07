@@ -1,0 +1,31 @@
+tree 5075960f4a90bf8092fa397782d4c01fa1dc3626
+parent 49c8b7c05d6e7d9be20209a08d6651e127c6f95e
+author Michael <m.sharpe@project89.org> 1777705132 -0700
+committer Michael <m.sharpe@project89.org> 1777705132 -0700
+
+dump_l1_state: bound edge loop by min(graph.n_edges, coupling.k.len())
+
+Pre-existing off-by-bounds bug: graph.n_edges may exceed
+coupling.k_slow.len() when the graph allocates for max edges
+while couplings size to actual active edges. Hit by apr81 v2
+step_115000 (graph.n_edges=6276, coupling len=3992, panic at
+index 3992).
+
+Fix: bound the edge dump loop by both, drop edges past the
+coupling allocation. The dropped edges have no coupling data
+so are irrelevant to spectral / Fiedler analysis.
+
+Surfaced while computing Fiedler trajectory across apr81 v2
+checkpoints. λ₂ trajectory:
+  step  5K: 0.021    L1=DISORDERED
+  step 25K: 0.016
+  step 50K: 0.024
+  step 75K: 0.024
+  step 100K: 0.040
+  step 115K: 0.072   L1=CRITICAL (DISORDERED→CRITICAL)
+
+Spectral signature of the metastable lock-in: λ₂ surges 1.8×
+and d_high (noise ceiling) surges 8× as substrate enters
+CRITICAL regime.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

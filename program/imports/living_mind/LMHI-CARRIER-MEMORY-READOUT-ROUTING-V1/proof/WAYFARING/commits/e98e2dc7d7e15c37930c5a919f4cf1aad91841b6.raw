@@ -1,0 +1,45 @@
+tree ac9bd7cc7a17d8b14b38d1a0b545e45cee9a60b1
+parent 57d59874eded139dcb68c1b43625833935e5b1a9
+author Michael <m.sharpe@project89.org> 1785349019 -0700
+committer Michael <m.sharpe@project89.org> 1785349019 -0700
+
+v0.2 evidence index: 101 typed rows mapped to the live 54-rung namespace
+
+Stage 2 of the canonical ladder rebuild. Re-emits the 101-row staging index
+under the committed evidence_index.schema.json.
+
+* lifecycle = legacy_discovered_unadjudicated on all 101 rows.
+* rung_ids drawn from the ONE live namespace that
+  foundation/program/architecture/living_mind.json actually declares: the 54
+  experiment_ladder rung ids across 18 organs (verified: 54, all `open` at
+  foundation 4c5ffba2). 85/101 rows mapped, 16 explicitly unassigned with a
+  rung_note. 28/54 rungs receive a row; 26 have zero evidence, including all of
+  BINDING, HOMEOSTAT, PI and ANALOG.
+* Every mapping is a recorded judgement: rung_basis quotes the rung predicate it
+  matched, and rung_relation is "bears_on" -- never closes, never receipted.
+  Two structural gaps surfaced by refusing to force a fit: there is NO
+  writability/endogenous-write rung (WINDING_Q1) and NO application-benchmark
+  rung (GIT_FALSIFIER, BESTOFK_V1/XMODEL, LM27).
+* development_status / evidence_status typed and separate, each with a per-row
+  status_basis derived from that row's own verdict token. 0 rows are RECEIPTED
+  or PARTIAL_RECEIPTED anywhere in the file.
+* pointers are exact {repo, commit, path}, repo-relative, branch names demoted
+  to branch_for_human_navigation_only. All 96 non-commit-only paths re-checked
+  with `git cat-file -e <commit>:<path>` IN THEIR OWN REPO and all resolve. The
+  5 commit-only rows are identity: partial with a note (v0.1 recorded no sha).
+* edges: 14 bound object refs with both halves of every inverse pair present
+  (3 inverse halves were missing in v0.1 and are added). The 16 v0.1 edges whose
+  target was prose resolving to no row move to `unbound_retractions` with the
+  source end bound, binding=UNBINDABLE and enforced_by_this_index=false --
+  including the three with a plausible but unnamed target, which were left
+  unbound rather than guessed.
+
+validate.py now treats the v0.2 index as FATAL, checks rung_ids against
+living_mind.json's live 54, checks unbound_retractions and cross-checks every
+declared count against the file. One false positive fixed: the branch-name ban
+no longer fires on file paths containing HEAD/main as a substring, and paths are
+instead required to look like paths rather than bare refs.
+
+TARGET: PASS  INDEX: PASS
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

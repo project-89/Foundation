@@ -1,0 +1,27 @@
+tree 8308268b416cc47b05eeaa5a7844fb322b99d063
+parent 75b4d852e5f1024d52c7f3a710d039f4f2564954
+author Michael <m.sharpe@project89.org> 1784698968 -0700
+committer Michael <m.sharpe@project89.org> 1784698968 -0700
+
+mother-primitive: GT scope amendment — differential (not gradient), generic unit-sphere (not SU(2)), EP-ingredient, three bridges
+
+Reviewer-mandated DESCRIPTION/SCOPE/DOCS amendment (descendant of 75b4d85).
+ALL five theorem statements PRESERVED UNCHANGED — comments/docstrings/NodeMeta
+title strings + docs note only. Build green (cache reused, 8503 jobs); axioms on
+all five = [propext, Classical.choice, Quot.sound] (unchanged).
+
+Applied:
+1. Theorem/lemma/def statements untouched (verified by diff — only prose changed).
+2. "ambient GRADIENT" -> "ambient DIFFERENTIAL" for bondReTr_hasFDerivAt/bondReLin
+   (hasFDerivAt = Fréchet differential, not the gradient vector -> Riesz = bridge 1).
+3. tangentProj described ONLY as generic unit-sphere projection; removed "SU(2)/S³
+   constrained-descent operator" framing (SU(2)/Lohe identification = bridges 2 & 3).
+4. "EP-legal"/"EP-legality" (motherEnergy_bond_symm) -> "reciprocal bond symmetry /
+   EP ingredient" (ingredient of EP-legality, not a proof).
+5. Single deferred "isometric-embedding lemma" -> THREE explicit bridges
+   (Riesz representation; explicit SU(2)≅S³ quaternionic embedding + vector-field
+   invariance; induced-metric equivalence to intrinsic Lohe flow).
+6. HARD SCOPE RULE: generic unit-norm (Frobenius-1) 2×2 matrices NOT identified
+   with SU(2) anywhere (no theorem statement made this identification).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

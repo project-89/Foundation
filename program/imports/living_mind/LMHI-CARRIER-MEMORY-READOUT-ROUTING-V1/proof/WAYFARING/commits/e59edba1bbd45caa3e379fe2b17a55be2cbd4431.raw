@@ -1,0 +1,56 @@
+tree 92d2a55ce7cf15b224a3abeff6ea7755f0c3ed02
+parent 456275b86f58e1e4fc2826fd2e35d1ed482c4abb
+author Michael <m.sharpe@project89.org> 1777165846 -0700
+committer Michael <m.sharpe@project89.org> 1777165846 -0700
+
+Mechanism S1 + S2: substrate-lock — NPD-tier preservation + Kramers escape
+
+S1 — NPD-tier preservation gate (LIVING_MIND_v2 §5.4):
+  - NpdAwareSpawnConfig in fields.rs: { enabled, drop_tolerance }
+  - Composes with CAG: after settle, also count clusters; reject the batch
+    iff clusters_after < clusters_before − drop_tolerance, regardless of ΔC.
+    Rationale: NPD tiers are structural invariants the β_npd weighting in
+    the Lyapunov capital can be talked-around — a large I_φ jump can
+    dominate a -1 NPD penalty within tolerance. S1 says NO: tier collapse
+    is unrecoverable on T_couple timescales.
+  - clusters_before now captured at probation entry; CAG decision evaluates
+    s1_pass alongside cag_pass (BOTH must pass to accept).
+  - Telemetry: S1[rej=N] (subset of CAG rejects).
+  - CLI: --s1-npd-floor [--s1-drop-tolerance N]
+  - count_clusters() helper extracted from capital_with_npd (single source
+    of truth for the NPD proxy).
+
+S2 — Kramers escape pulses on NPD stagnation (LIVING_MIND_v2 §5.4 #4):
+  - NpdEscapeConfig in fields.rs: { enabled, window, drop_tolerance,
+    amplitude, duration, cooldown }
+  - cluster_count_history rolling deque tracked at every L1 step. When
+    range over window ≤ drop_tolerance AND step − last_escape > cooldown,
+    arm a pulse: for `duration` L1 steps, multiply omega by 1 + amp·𝒩(0,1)
+    (multiplicative gaussian — preserves L0 drive direction, adds zero-mean
+    turbulence to phase rates).
+  - Sum-of-12 gaussian approximation for speed (n_active per step).
+  - Hooked between apply_internal_drive and Kuramoto integration so both
+    listen and replay drives carry the perturbation.
+  - Telemetry: S2[esc=N active=Y/N last@step]
+  - CLI: --s2-npd-escape [--s2-window 2000] [--s2-drop-tolerance 1]
+    [--s2-amplitude 0.3] [--s2-duration 100] [--s2-cooldown 5000]
+
+Validation (cluster_lockin_probe lock-substrate-{baseline,s1,s2,both,stress}):
+  Baseline  : late mean 11.6 clusters, var 6.18, S1=0, S2=0
+  S1        : similar to baseline, S1=0  (no tier collapses fired)
+  S2        : similar to baseline, S2=0  (no real stagnation in 30K)
+  both      : similar to baseline, both dormant
+  stress    : aggressive thresholds to force fires
+              S1=29 rej (drop_tol=-1 demands strict growth)
+              S2=59 pulses (window=200, drop_tol=5)
+
+Both mechanisms are correctly DORMANT under healthy substrate evolution
+and fire correctly under pathological conditions — designed as safety
+floors, not active drivers. 282/282 lib tests green (275 + 7 new
+S1/S2 tests).
+
+apr45 launcher: apr44 + --s1-npd-floor + --s2-npd-escape with canonical
+defaults. Designed to be a strict superset of apr44 — should look near-
+identical except in rare cases the lock fires.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

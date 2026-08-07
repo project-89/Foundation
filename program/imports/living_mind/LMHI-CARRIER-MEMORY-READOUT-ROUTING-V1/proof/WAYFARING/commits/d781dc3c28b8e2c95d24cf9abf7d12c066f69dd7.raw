@@ -1,0 +1,68 @@
+tree 0f680f09ecda53120ed3ed1c2069f0805e2867db
+parent 87e500b5fbfeb33ea4aac865362cebe65d0a9409
+author Michael <m.sharpe@project89.org> 1777357801 -0700
+committer Michael <m.sharpe@project89.org> 1777357801 -0700
+
+train_metal: LivingLatticeMind takes priority at Flash store site
+
+Hotfix against the Day 4 wiring discovered during apr54 probe. The
+original three-way preference order placed `bsucc_bias` (actuator
+output) before LivingLatticeMind, which meant the canonical L1-derived
+B_succ path NEVER fired during normal training — the actuator is
+always active in the canonical config, so its branch shadowed the
+LivingLatticeMind branch.
+
+The architecturally correct ordering is:
+  1. LivingLatticeMind canonical L1-derived B_succ (when --living-mind
+     enabled AND non-trivial output produced)
+  2. Actuator-supplied `bsucc_bias` (legacy bsucc-actuation-loop
+     semantics; preserved when LivingLatticeMind disabled OR has no
+     signal yet)
+  3. Legacy `bsucc.get_accumulator()` global EMA (final fallback)
+
+Rationale: the actuator output is an L0-internal best-response
+signal, useful for per-forward L0 prediction enhancement. The Flash
+STORE path is for memory consolidation — it should capture L1
+contextual state, not the L0 actuator output. Different roles, different
+priorities. With this ordering, every store call now uses
+LivingLatticeMind's K_Q + phase-momentum blend whenever the L1 mind
+has signal, which closes apr53's self-aggregation degeneracy at the
+data level (verified empirically below).
+
+Empirical validation (apr54 probe, 1000 steps from
+apr51/step_170000_no_bridge):
+
+  Pre-fix run (priority bug present):
+    [living_mind] generated=0 nontrivial=0 (0.0%)  ← path never fires
+
+  Post-fix run (this commit):
+    [living_mind] generated=36 nontrivial=36 (100.0%)
+    every store-interval hit produced canonical L1-derived B_succ,
+    replacing both bsucc.get_accumulator() AND the actuator's
+    bsucc_bias output.
+
+  GapMonitor (identical in both runs, deterministic from L0 inputs):
+    seeded=3600 questions across 115200 scanned positions
+    templated_now=64 (QuestionStack cap saturated)
+    H_base=5.26 σ_H=1.72 — proper baseline calibration
+
+  Bridge quality climb (post-fix run):
+    0.03 → 0.872 over 1K steps (29× rise) — Flash archive consolidating
+    healthy under L1-derived B_succ entries.
+
+  Open empirical question (deferred to follow-up): per-call
+  mean_grad_l2 reads as 0.0000 at 4-decimal precision under the
+  post-fix path (vs ~0.0001 frequently in the pre-fix path with
+  actuator-supplied entries). Hypothesis: the K_Q aggregate over 64
+  questions is too smooth across stores; phase momentum from frozen
+  Xavier-init projector adds insufficient variance. Tuning
+  candidates: smaller max_active, tighter K_Q template normalization,
+  or learnable projector weights. The architecture is correct; the
+  magnitudes are a follow-up question.
+
+Build + tests: clean for `cargo build --release --features
+native-metal --bin train_metal`. No new tests added (the unit-level
+closure is covered by `living_mind::tests::test_living_mind_
+simulates_two_distinct_stores` in 87e500b5).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

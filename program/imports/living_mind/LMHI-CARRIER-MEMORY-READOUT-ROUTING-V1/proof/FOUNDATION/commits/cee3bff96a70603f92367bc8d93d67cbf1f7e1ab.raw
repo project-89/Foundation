@@ -1,0 +1,36 @@
+tree 52dae76089b6b22f6ad4cb03d178e575817dab38
+parent ef1f165435a9f24fe31118a351b1f58a6800c437
+author Michael <m.sharpe@project89.org> 1783227389 -0700
+committer Michael <m.sharpe@project89.org> 1783227389 -0700
+
+foundation: T>0 BASIN-CREDIT TEST — NULL (no locally-readable resurrection at any T); the tension survived its OWN pre-registered falsifier
+
+Thread 1 of the post-bridge investigation, recovered from disk (the orchestrating workflow failed
+at the agent's reporting step after the 4273 s run; results deterministic + complete; load-bearing
+claim independently spot-checked).
+
+VERDICT: NULL-noresurrect. Finite-T Langevin noise does NOT regularize the discrete basin-flip carry
+credit into a locally-readable smooth gradient at ANY temperature.
+  • Point-estimate mirage: oracle cross/diag rises from ~6e-6 (T=0 E1-null) to 1e-3..1e3 (T>0) — the
+    literal 100x trigger fires — BUT the mean is UN-CONCENTRABLE: cross_snr ≈ 0.9-1.0 FLAT across the
+    T-grid AND across n_noise 128→512 (heavy-tailed pathwise/Kramers variance; point-est thrashes
+    0.365→62 at T=0.32). Per prereg honest-gap #4 (resolved-only), nothing readable is there.
+  • Local free/nudge read (metric c): cos(local, oracle) never >= 0.90 at any T/seed (best 0.606);
+    independent REINFORCE cross agrees (cos ~ 0). T_read = empty.
+  • THE SHARPENING (§5, beyond prereg): NO GOLDILOCKS BARRIER. Hot/shallow → mixes across basins →
+    carry FORGOTTEN → cross folds into equilibrium diagonal → 0. Cold/deep → remembered but flips rare
+    → Kramers-unresolvable. Between → heavy-tailed (near-separatrix ∂_K blow-ups) → snr~1. Hot enough
+    to read = hot enough to forget; cold enough to remember = cold enough to be locked.
+  • ΔH measured = 0.026 (the prereg's single deciding unknown) — BELOW the 0.3 "shallow-barrier rescue"
+    threshold the prereg predicted would FLIP the verdict to RESURRECTS. It did NOT flip. The tension
+    SURVIVED ITS OWN FALSIFIER — a genuine both-way pre-registered test.
+  • EP still descends at T>0 (0.18-0.19 ≈ T=0) — a cross-block-credit null, not a learning failure.
+
+CONSEQUENCE: the discrete-basin route to local temporal credit is CLOSED (not a T-tradeoff; a
+variance law — durable memory lives in large discrete jumps whose gradient never concentrates).
+Together with Thread 2 (SU(2)/skyrmion is energetically stabilized, static topology does not escape),
+BOTH the discrete-basin and static-topology routes are shut — exactly the two negatives motivating
+the HARMONIC_SECTOR reframing (the remaining door = the dynamic oscillatory/harmonic sector, which the
+ω-restored vehicle test now checks). Elimination pointing at the live door.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,35 @@
+tree a39c72b17a81da422c9625b4bddce541a4c8afe7
+parent 8af2d7fa1925ed3da9a55f6f658299469d8ce4a9
+author Michael <m.sharpe@project89.org> 1779328775 -0700
+committer Michael <m.sharpe@project89.org> 1779328775 -0700
+
+journal: v17.x spike-source attribution chain (PM session)
+
+Records the v17.3 (Langevin-fix-only) + v17.4 (LM-31 a9pp_canonical) +
+v17.5 (--flavor-b-kpatch-eta 0, in flight) attribution chain in detail.
+
+Key findings preserved for future debugging:
+- v17.4 spike-pattern data mining: 788 events analyzed
+- Param frequency table (embed 89%, L0.o_bias 82%, L0.ffn_up_w 76%, etc.)
+- Two distinct spike scales (small ~100-200 with uniform top-5;
+  large ~2000-5000 concentrated on L0.o_bias + L4/L5.v_weight + embed)
+- Per-spike state remarkably consistent across all spikes
+  (per_head_noise ~2.4, k_slow ~1.117, k_fast L5H0:0.035)
+- L5H0 identified as the consistently-elevated K_fast head
+- Backward-pass signature of middle-layer attention surge
+
+Hypothesis logged: K-patch reinjection (bridge.retrieve_k_patch every
+25 steps) overwrites L0 K_fast with stored values that don't match
+current substrate state, briefly elevating K_fast at specific (layer,
+head) pairs (notably L5H0). Forward attention under R₀·cos with the
+elevated K_total then produces large V output, which back-propagates
+to L0.o_bias and embed via the chain rule.
+
+Explains why neither noise change (Langevin fix or LM-31) reduced spike
+count: noise was not the trigger.
+
+v17.5 testing this hypothesis at journal write time. Result section
+left pending; the next instance should append v17.5 verdict + next-step
+hypothesis chain.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

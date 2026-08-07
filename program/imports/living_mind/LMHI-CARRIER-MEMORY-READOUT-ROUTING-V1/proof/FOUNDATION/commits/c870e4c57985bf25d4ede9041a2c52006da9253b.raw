@@ -1,0 +1,25 @@
+tree ec6cd0af890ad9cf1523d340b30ecdc59d059e2d
+parent d291602f942922bcacb77a53615ad35a93f015af
+author Michael <m.sharpe@project89.org> 1780268386 -0600
+committer Michael <m.sharpe@project89.org> 1780268386 -0600
+
+Add AGENT.md onboarding + K_bulk FSS experiment spec
+
+AGENT.md: the load-first methodology for new agents — load the spine
+(COHERENCE_FIRST_FOUNDATION.md), surface specifics on demand, verify before
+asserting. Encodes the anti-fabrication discipline as scar tissue (the
+verify-files-exist rule, the proven/empirical/imported/refuted/frontier taxonomy,
+the thermal-vs-Kuramoto and k_eq-vs-k_bulk traps, the known errata). Solves the
+'every agent must load all theory' problem by NOT loading all theory.
+
+EXP_KBULK_FSS_SPEC.md: the Rust finite-size-scaling run that closes the empirical
+half of K_bulk->16/pi^2. Specced against the real genesis.rs harness (which already
+has Kuramoto+Shannon-CLR+Fiedler+vortex+convergence-check and the right CLI). Gap
+is a driver that sweeps L=6-12(+16) x >=8 seeds x r* grid and aggregates per-L
+K_bulk+/-SEM with converged ACTUALLY flipping true — the thing Python couldn't do
+(L>=10 exhausted 100k steps), tractable in Rust. Includes honesty gates and the
+PASS/FAIL falsifier (both outcomes publishable).
+
+All cited paths verified to exist.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

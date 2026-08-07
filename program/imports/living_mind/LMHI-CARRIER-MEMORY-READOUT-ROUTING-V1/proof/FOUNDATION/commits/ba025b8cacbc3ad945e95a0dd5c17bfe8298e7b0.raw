@@ -1,0 +1,11 @@
+tree 1f6f2ddd5acd3fc1f67efc95bd5202a0f3d94cc6
+parent 29fb73f0641ac0c782c59d5ea218e32710302949
+author Michael <m.sharpe@project89.org> 1783703698 -0600
+committer Michael <m.sharpe@project89.org> 1783703698 -0600
+
+foundation: EAR/MOUTH VERDICT = VEHICLE-INFEASIBLE (readout untested; the LAW TRAINS the couplings, gradient-level, stands).
+
+run_verdict implemented + fired (18-cell nested-selection grid, 411s, 3 ears x 2 media x 3 seeds). Informativeness gate FAILED: BPTT ceiling 0.233 < chance 0.250 all 3 seeds -> rolling_ep grammar at A=4/n=40-CUE unlearnable even by backprop. Every cell at chance (decode 0.24-0.31, unigram 0.225); MOUTH/EAR/DEPTH all VOID. Pre-registered outcome (c). CONVERGES with prior ROLLING-EP infeasibility (043ad39) — same vehicle, same wall. The gradient-level 'EP law trains both ear+mouth couplings' result (build+referee: mouth cos 1.0/7e-12, ear cos ~0.88, loss descends) is a MACHINERY property, untouched by vehicle infeasibility. NEXT: fresh learnable-vehicle prereg (A=2 or n>>40), NOT a re-run of this frozen config.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HkShqAcW2QBeJobBDfpBDn

@@ -1,0 +1,86 @@
+# CONTINUAL LOOP — PREREG (frozen BEFORE any statistic)
+
+**Date:** 2026-07-21 · **EXP-LT-217** · branch `exp/EXP-LT-217-fable-geometric-transfer`
+**Tier:** development / scout — a CAPABILITY-EXISTENCE question. **No "living mind" capability claimed.**
+The earned claim is at most: *the closed loop accumulates N distinct tasks via SEGREGATED consolidation,
+beating catastrophic-forgetting controls (no-consolidation / shared-medium), measured with the certified
+learner.* If segregated consolidation fails in the live loop the way shared-medium did, THAT is the
+finding and it names exactly where continual learning breaks.
+
+## Question
+The vehicle already walks (minimal loop, gradcheck +1.0), scales + binds (scaled loop, W=2/4/5, F=2
+factorized binding), and the factorized substrate showed SEGREGATED per-item slow stores escape the
+shared-medium consolidation failure (prior 8/8 kept). This asks the **living** test: does the closed loop
+**ACCUMULATE a repertoire across episodes** — learn task B without forgetting task A — using an offline
+consolidation ("sleep") phase from the fast register into segregated slow stores, vs catastrophic
+forgetting without? This is the behavioral test of `RetentionPlasticity.lean` (kernel-proven: a
+segregated store admits nonzero new encoding at zero displacement of the prior) inside a live loop.
+
+## Design (reuse validated + proven parts VERBATIM)
+- **Organs**: `lmh_winding.py` (twisted-XY ring N=16, drive-write, topological hold) via `scaled_loop.py`
+  (`held_single`, `softmax`, `act`, `policy_update`, `fit_ls_mouth`, `paired_ci`, `block`, `running`,
+  `gradcheck`, `WorldSingle`). Foundation FROZEN read-only. CPU/numpy deterministic.
+- **Tasks**: a sequence of distinct cue→action maps. Shared cue space W=4 sectors, A=4 actions; each
+  task t = a random permutation perm_t: sector→action. Delayed memory k=6 (cue held k ticks across the
+  gap; reactive policy fails by construction). Tasks share cues, differ only in labels — so a SHARED
+  linear readout CANNOT hold two of them (same held feature x → conflicting targets): this is the
+  catastrophic-interference generator.
+- **Fast register**: online softmax policy W_fast (A×2N), reward-modulated eligibility `policy_update`
+  (ALPHA∝1/A), learns the current task in the CLOSED loop.
+- **Consolidation ("sleep")**: offline. Generate replay of the just-learned task = held cue features
+  x=held_single(v,k) labelled by the fast policy's argmax action (distillation from fast→slow). Fit the
+  slow store with the **certified LS mouth** (`fit_ls_mouth`, rule 1 — never ridge).
+  - **SEGREGATED**: slow_store[t] = its own per-task matrix (context-gated readout). BOM linear in N.
+  - **SHARED**: ONE slow matrix, refit on the current task's replay (overwrites priors).
+  - **SHARED+rehearsal**: ONE matrix fit jointly on ALL tasks' replay (conflicting labels collide).
+  - **SEGREGATED+rehearsal**: per-task stores, priors replayed too (tests if rehearsal adds anything).
+- **Retention test** (deterministic, no learning): for a prior task A after the full sequence, present
+  A's held cues, read the SELECTED store (segregated: store A — task-incremental / context-gated;
+  shared: the one store; no-consolidation: W_fast), action-correctness averaged over sectors.
+
+## Pre-registered questions, bars, controls
+- **Q1 ACCUMULATION (primary)**: after learning A then B, retention of A —
+  - BAR: segregated-consolidation retention of A beats the **no-consolidation** control by a material
+    paired margin (CI90 lower bound > 0, and mean margin ≥ 0.25 ≈ one chance-to-optimal task span),
+    ≥6 seeds; ALSO beats **shared-medium** consolidation. AND forward learning of B is not sacrificed:
+    segregated B-accuracy ≥ no-consolidation B-accuracy (paired, CI90 lower ≥ −0.05).
+- **Q2 CAPACITY**: N-task sweep (N=2..8). Report the **repertoire-size curve** = mean retention over all
+  prior tasks vs N, for segregated vs controls. Report N at which segregated mean retention first drops
+  below 0.75 (or "none in range"). Does it track the segregated-store (m^F-style) flat capacity or decay
+  sooner in the live loop?
+- **Q3 CONSOLIDATION MECHANISM**: is offline transfer load-bearing? Ablate it (no-consolidation → priors
+  decay = working memory, not repertoire). Is rehearsal-replay of priors necessary, or does segregation
+  alone suffice? Compare segregated vs segregated+rehearsal (expect ≈equal) and shared vs
+  shared+rehearsal (expect rehearsal does NOT save shared — the collision is fundamental; connects to
+  TWO_VARIABLE "shared-medium replay FAILED").
+- **Q4 LEGALITY + BOM**: pair-local, activity-only, differenced, reward-modulated updates; certified LS
+  mouth for consolidation; no weight transport / no backward sweep / no trajectory store. Analog BOM for
+  the full continual loop (per-bond substrate state + per-task-store cost).
+
+## Controls (every metric paired against ALL of):
+1. **no-consolidation** — fast register only, reused across tasks (catastrophic-forgetting FLOOR).
+2. **shared-medium** consolidation (the two-variable failure mode).
+3. **shared-medium + rehearsal** (does replay save a shared store? predicted NO — collision).
+4. **reward-shuffled null** — fast learning with action→reward broken (matched reward rate); fast never
+   learns → consolidation of garbage → retention at chance. (cleaner null, rule 3.)
+5. **frozen no-learning** — random policy, no updates (chance everywhere).
+6. **interleaved-all-tasks ceiling** — per-task LS on CLEAN labels (best achievable per task).
+
+## Mandatory instrument rules (TRIAGE_BRIEF Part C)
+1. Certified LS mouth (`fit_ls_mouth`), never ridge, for consolidation.
+2. Gradcheck FIRST: the reward-modulated `policy_update` must have cos(update, exact FD gradient of E[r])
+   > 0 — reported FIRST, ABORT loudly if ≤ 0.
+3. NO absolute success bars — every metric paired vs no-learning frozen control AND the reward-shuffled
+   cleaner null, ≥6 seeds, paired margins with CI90.
+4. Report representation/prototype **SEPARATION** alongside error curves: between-task slow-store cosine
+   AND retained-action entropy (guard against collapse-to-one-action — a falling internal error is not
+   evidence of learning).
+
+## Falsification / honest-framing
+- If segregated retention does NOT beat no-consolidation (CI90 lower ≤ 0), the loop does NOT accumulate:
+  segregation fails in the live loop the way shared-medium did — report as THE finding, name where.
+- If retained-action entropy collapses (store outputs one action), retention is an artifact — void.
+- No "living mind" claim regardless of outcome.
+
+Seeds {0..5} (≥6). Config in `continual_loop.py`. Resume-safe checkpointing. Artifacts:
+`continual_loop_results.json`, `continual_loop_run.log`.

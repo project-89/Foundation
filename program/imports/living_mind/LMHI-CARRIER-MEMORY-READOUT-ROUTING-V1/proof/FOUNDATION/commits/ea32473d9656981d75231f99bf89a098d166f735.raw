@@ -1,0 +1,21 @@
+tree 3565ef2c0b5832d0276b150572bb8de77c27cd75
+parent 55628564518cb812edd3bbbc9b380bec8413e0a6
+author Michael <m.sharpe@project89.org> 1781986840 -0600
+committer Michael <m.sharpe@project89.org> 1781986840 -0600
+
+N-CLR-REPEL Lean: R₀′ = 1 − R₀² − R₀/K, proven from scratch via integration-by-parts
+
+Rung0_Substrate/BesselDeriv.lean — completes the analytic side of N-CLR-REPEL, no axiom:
+- hasDerivAt_I1: I₁′(K) = I₀(K) − I₁(K)/K. Proven by differentiating I₁ under the integral
+  (I₁′ = (1/π)∫ e^{K cosθ} cos²θ), then cos²=1−sin² and the integration-by-parts identity
+  ∫ e^{K cosθ} sin²θ = (1/K)∫ e^{K cosθ} cosθ (boundary vanishes: sin 0 = sin π = 0).
+- hasDerivAt_R0: R₀′(K) = 1 − R₀(K)² − R₀(K)/K, by the quotient rule (with I₀′=I₁).
+  #print axioms on both = [propext, Classical.choice, Quot.sound], no sorryAx.
+
+The whole Bessel→CLR→repulsion chain is now axiom-free. The repulsion VALUE at the transcendental
+K_BKT=2/π stays a cert (certs/clr_repulsion, agrees with this R₀′ to 1.4e-9); the analytic identity
+it leans on is now kernel-certified.
+
+Records: registry.yaml, SCAFFOLD_STATUS.md, STATE.md, docs/MIGRATION_PLAN.md.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

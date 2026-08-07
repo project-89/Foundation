@@ -1,0 +1,62 @@
+tree 2284c4cf0e295fabb0467d3d7277ac7b312a7b5f
+parent d0b1fea043b05030592233e7f694f36013907b13
+author Michael <m.sharpe@project89.org> 1778741688 -0700
+committer Michael <m.sharpe@project89.org> 1778741688 -0700
+
+LM-17 per-cluster Flash redesign — diagnosis + handoff
+
+The v6/v8/v9 win-rate ceiling at 0.450 on n=100 SQuAD gold-PPL has been
+diagnosed: the canonical fingerprint samples ONE head (layer=0, head=0
+by default) out of the model's natural 5 PLM clusters. Sampling 1-of-N
+modules from the model's modular state means similar-shaped questions
+collapse onto each other at retrieval, no matter what downstream
+mechanism we add (LM-24 trains the mouth to speak the canonical
+channel's beliefs; if those beliefs are surface-shape rather than
+semantic-content, mouth output stays surface-shape).
+
+Evidence assembled in this commit:
+
+  - journal/theory/2026-05-13-lm24-arc-closure-basin-selection-diagnosis.md
+    Full diagnosis of v6→v8→v9 trajectory; ruled out LM-24 as the fix;
+    identified canonical-fp retrieval as the upstream bottleneck.
+
+  - results/lm_25/head_to_head/v9_step{225000,249999}_force_bp_on.json
+    Interim (50% trained) and final (100% trained) n=100 paired gold-PPL
+    evals. Win-rate 0.460/0.450; substrate recovered to ER 183 (+8% over
+    v8 baseline) but win-rate didn't move.
+
+  - lattice_engine/src/bin/lm17_discrimination_probe.rs
+    Rust binary that computes pairwise cosine similarity of canonical
+    fingerprints across n SQuAD questions. Layer sweep result:
+       L0/H0 (default):  mean=0.43 max=0.98 — 21 pairs cos≥0.9
+       L3/H0:            mean=0.39 max=0.81 — 0 pairs cos≥0.9 (best)
+       L5/H0:            mean=0.39 max=0.89 — 0 pairs cos≥0.9
+       L7/H0:            mean=0.44 max=0.95 — 23 pairs cos≥0.9
+    Mid-layers discriminate; surface and final layers don't. Current
+    default samples one of the worst-discriminating layers.
+
+  - scripts/v9_model_anatomy.py + results/lm_17/anatomy/*.npz
+    Python port of clr_optimize/coupling_graph.py to run directly on
+    Metal weight .bin files (no HF nn.Module wrapper needed). v9
+    anatomy: 5 PLM clusters, k chosen by eigengap, λ₂=0.473. Top reps
+    (L5,H2), (L4,H1), (L2,H1), (L1,H10), (L6,H0). The current
+    canonical-fp source (L0,H0) is not in the top 15 load-bearing heads.
+
+  - lattice_engine/docs/HANDOFF_LM17_PER_CLUSTER_FLASH.md
+    Complete 840-line implementation handoff for the next instance.
+    Covers theory (LT-01/21/22/174/220, the consciousness theory's four
+    criteria, cell-assembly framework), prior journal evidence
+    (2025-12-13 Stage-3 permutation survival, 2025-12-15 fingerprint
+    discriminability identified as bottleneck, 2025-12-19 Riemann
+    retrieval), the architectural choice (conjunctive multi-channel over
+    joint or per-head), data structures (PerClusterFingerprint,
+    AnatomySnapshot, V4 magic bytes pattern), six implementation phases
+    with day estimates, pre-registered pass criteria, falsification
+    conditions, open design questions, and references to every relevant
+    code site.
+
+Designed to be a self-contained handoff: a fresh instance reading
+HANDOFF_LM17_PER_CLUSTER_FLASH.md has everything needed to implement
+LM-17 V4 without conversational context.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,43 @@
+tree 09e0941d5de4194b8006c86278b79c0085c03b8d
+parent 5f0ffe4edb37e6c41854649ad6ca03fd11ad1ac7
+author Michael <m.sharpe@project89.org> 1784936727 -0700
+committer Michael <m.sharpe@project89.org> 1784936727 -0700
+
+prereg: sequence-retention splice — L x delay grid, capacity ceiling, failure tokens
+
+Preregistration ONLY (rule 6: committed ALONE and FIRST). No rig code in this commit.
+
+The question: does ANY carrier hold a length-L order across elapsed time in an
+evolving medium, without being handed the order? We have write-at-L=3 with zero
+delay (final_repair.py:483-497) and retention-at-L=2 across a 400-step eroding
+delay (composition_repair.py). Same primitive, never joined. This preregisters the
+splice.
+
+Frozen spec: L in {2,3,4,5} x delay in {0,50,100,200,400}, all 20 cells; ONE
+persistent evolving SU(2) algebra carrier with erosion knobs INHERITED verbatim
+(SU2_DECAY=0.02, SU2_NOISE=0.010, E_FRAC=0.02, not tuned); decoder receives a
+frozenset token set and never the order (structural + order-invariance path check);
+chance=1/L!; truth sealed immediately after write; carrier-corruption severance
+(SR-1) at EVERY cell; controls U(1)/no-write/no-maintenance; 6 seeds, paired CI90,
+one hashed manifest byte-identical across arms and cells (delay cells are nested
+prefixes of one noise stream).
+
+Preregistered capacity ceiling: 3 real dimensions, log2(L!) bits, delta_min falling
+as (L!)^(-1/3) on the measured frozen geometry; predicted accuracy table given per
+cell; both the Shannon bound and the acc>=0.5 criterion independently name (L=5,
+T=400) as the single boundary cell; L_chance predicted 5 at every delay.
+
+Readout question preregistered as SEPARATE from retention: brute-force O(L!) search
+vs a non-search O(L^2) commutator-projection reader; READ-REQUIRES-SEARCH is a named,
+reportable outcome.
+
+Failure/success tokens named in advance (TRUTH-LEAK, MEDIUM-STATIC, DECODER-LEAK,
+SEVERANCE-FAILS, CONTROL-LEAK, WRITE-FAILS-AT-L{k}, RETENTION-FAILS-AT-L{k},
+CAPACITY-CEILING-AT-L{k}, NO-CEILING-WITHIN-GRID, PRACTICAL-CEILING-AT-L{k},
+READ-REQUIRES-SEARCH, NON-SEARCH-READ-WORKS, MODEL-CONFIRMED/VIOLATED, and the top
+conjunction). Per-link provenance table with SUPPLIED empty.
+
+DEVELOPMENT TIER. No Living-Mind rung, no capability claim, no canon/Lean claim.
+A negative at L=3 is the expected and valuable outcome and will be reported plainly.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

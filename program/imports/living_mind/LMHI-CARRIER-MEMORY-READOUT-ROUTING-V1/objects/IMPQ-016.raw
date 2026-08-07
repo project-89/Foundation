@@ -1,0 +1,199 @@
+# EMERGENT-SU(2) — can the non-abelian sector be DERIVED from scalar Kuramoto oscillators, or is the SU(2)-bond primitive genuinely required?
+
+**Date:** 2026-07-21 · **Tier:** THEORY NOTE (development; not a frozen verdict). Worktree
+`exp/EXP-LT-217-fable-geometric-transfer`. Companion numerics:
+`scripts/analysis/emergent_su2_numerics.py` (numpy + sympy + scipy, CPU, ~2 s, every number below
+reproduced). READ-ONLY foundation cited (verified this session):
+`foundation/docs/ROOT_GAUGE_2026-07-21.md`, `foundation/docs/ROOTING_SWEEP_2026-07-21.md`,
+`foundation/Foundation/Rung0_Substrate/Kuramoto.lean`. Worktree docs cited:
+`LMH_PLAQUETTE_MULTIPLIER_2026-07-20.md`, `LMH_BOND_ALGEBRA_2026-07-20.md`,
+`LMH_SOFT_BISTABLE_2026-07-20.md`.
+
+**Discipline (never round a tier up).** **PROVEN** = standard mathematics (cited) or kernel-certified.
+**DERIVED** = follows by the algebra shown here. **EMPIRICAL** = a number from
+`emergent_su2_numerics.py` this session (machine-precision where the statement is exact). Nothing is
+attributed unread (the INTEGRITY-SCAR rule).
+
+---
+
+## 0. The question and the verdict up front
+
+The rooting sweep left ONE gap gating the entire non-abelian sector (MatrixBond over general `d×d`,
+PlaquetteCurvature's so(3) bracket): a **fixed-SU(2)-connection bond/plaquette energy**
+`H(U) = −∑ Re Tr(Uᵢᴴ Rᵢⱼ Uⱼ)` on `∏ SU(2)` with a matrix-manifold gradient — the non-abelian analog of
+`kuramotoEnergy`. Both NOT-ROOTABLE-YET verdicts share it (`ROOT_GAUGE §Target 2,3`). The deepest
+unification question: **is that a NEW primitive, or can it be CONSTRUCTED as a DEF on top of the existing
+scalar-phase `kuramotoEnergy` — one oscillator law all the way down?**
+
+**VERDICT: EMERGENT-ASYMPTOTIC / PRIMITIVE-REQUIRED.** The non-abelian sector CANNOT be obtained from
+phase-only Kuramoto without a new primitive. It fails at **two independent layers**, either one of which
+is decisive:
+
+1. **Representation layer (topological, PROVEN — the hard obstruction).** The substrate primitive
+   `kuramotoEnergy = −∑ K cos(φᵢ−φⱼ)` is **frozen-amplitude** (`a≡1`, `Kuramoto.lean:7,33`): phases are
+   scalar, each on `S¹`. A cluster of `n` such oscillators has configuration space the `n`-torus `Tⁿ`,
+   an **abelian** group. `SU(2)` is `S³` — simply connected, non-abelian. `Tⁿ ≇ S³` for any `n`
+   (`π₁(Tⁿ)=ℤⁿ`, `π₁(S³)=0`). **No fixed-modulus phase cluster can even cover the `SU(2)` group
+   manifold**, and any composition built from phase addition COMMUTES identically (bracket `≡ 0` — the
+   flat sector `ROOT_GAUGE §Target 3` names). Exact `SU(2)` composition requires the oscillator
+   **amplitudes** to be dynamical (Stuart-Landau / Lohe, `zᵢ∈ℂ` with free modulus) — a degree of freedom
+   phase-only Kuramoto does not have.
+
+2. **Readout layer (BCH, DERIVED — the softer, iteration-removable obstruction).** Even GRANTING the
+   amplitude-carrying (Lohe) substrate, reading the product `a·b` off the group-commutator plaquette is a
+   **BCH expansion with a nonzero finite-size remainder**, `w_z = a·b − ⅙a³b − ⅙ab³ − (2/9)a³b³` (exact
+   symbolic, §3). It is exact only in the `operand→0` / unbounded-iteration limit (double-split converges
+   as `1/n²`, §4). So the *commutator = product* reading is **asymptotic at finite size**, never a finite
+   exact identity.
+
+**Plain answer: NO — we cannot get the non-abelian sector without a new primitive.** The
+fixed-SU(2)-connection bond/plaquette energy is **genuinely required**, and its minimal irreducible
+content is precisely the **amplitude/matrix degree of freedom** (`SU(2)`-valued sites, `zᵢ∈ℂ²`
+free-modulus / Lohe) that phase-only Kuramoto lacks — the same object `ROOT_GAUGE` named. This is not a
+weakness of the construction; it is a theorem about how far "one oscillator law" reaches: **the scalar
+Kuramoto law reaches exactly the abelian (flat / character-lattice) sector and stops at the torus.**
+
+---
+
+## 1. Dimensional accounting (T1) — the crux [PROVEN]
+
+| object | real dims | manifold | group | bracket |
+|---|---|---|---|---|
+| `SU(2)` element | **3** | `S³` (simply connected) | non-abelian | `[Jₓ,Jᵧ]=J_z ≠ 0` |
+| scalar Kuramoto oscillator | **1** | `S¹` | `U(1)` | `0` |
+| `n`-oscillator phase cluster | `n` | `Tⁿ` (n-torus) | abelian `U(1)ⁿ` | **`0`** |
+
+The `SU(2)` parameter count (3) is not the obstruction — a **pair** of oscillators already carries the
+right number of real d.o.f. *if amplitudes count*: `(z₁,z₂)∈ℂ²` is 4 real, the norm constraint
+`|z₁|²+|z₂|²=1` removes 1, leaving `S³=SU(2)` exactly (the Hopf picture `S³→S²`). The obstruction is
+**which** d.o.f. Phase-only means unit modulus `|z₁|=|z₂|=1`: that pins the pair to `T²`, a **2**-torus,
+inside `S³`. `T²` cannot be deformed onto `S³` (different `π₁`). **EMPIRICAL/PROVEN:** the phase-addition
+commutator `(a+b)−(b+a)` on `T²` is identically `[0,0]` — a phase cluster is an abelian calculator whose
+curvature is zero by construction (matches `ROOT_GAUGE §Target 3`: "the whole substrate energy family
+reads phases only through the SCALAR cosine … whose bracket is identically zero").
+
+---
+
+## 2. The spinor-pair construction (T2) — where phase-only breaks [DERIVED + EMPIRICAL]
+
+**Candidate 1 (spinor pair).** Represent `U∈SU(2)` as `U=[[z₁,−z̄₂],[z₂,z̄₁]]`, `|z₁|²+|z₂|²=1`. As a
+**matrix**, `SU(2)` composition `U_A U_B` is exact and closed (it is a group) — that is never in doubt.
+The question is whether a *scalar-phase* pair can BE this spinor.
+
+- **Amplitudes are load-bearing.** Compose `A=Rₓ(0.9)`, `B=Rᵧ(0.7)`; the product spinor has amplitudes
+  `(|z₁|,|z₂|) = (0.859, 0.512) ≠ (1,1)` (EMPIRICAL), with `|z₁|²+|z₂|²=1.000000`. The two moduli **vary
+  across the group**. Composition moves you OFF the unit-modulus set.
+- **The fixed-modulus locus is the abelian maximal torus.** `{|z₁|=|z₂|=const}` in `S³` is the Clifford
+  torus `T²` = the maximal torus `U(1)×U(1)⊂SU(2)`, which is **abelian**. Every genuinely non-abelian
+  (off-torus) element requires `|zᵢ|` to move.
+
+**VERDICT T2 [DERIVED]:** the spinor pair reproduces `SU(2)` composition **exactly iff the amplitudes are
+dynamical** — a Stuart-Landau / Lohe oscillator (`zᵢ∈ℂ`, `|zᵢ|` free), whose energy is the Lohe form
+`−Re Tr(Uᵢᴴ R Uⱼ) = −2Re⟨zᵢ,zⱼ⟩` on the FULL `ℂ²`, **not** `kuramotoEnergy` (which is the same expression
+restricted to `|z|≡1`, i.e. `−∑cos(θᵢ−θⱼ)`). The construction therefore does **not** yield "energy a
+function of `kuramotoEnergy`": the frozen-amplitude cosine is exactly the restriction that kills the
+non-abelian directions. **Phase-only does NOT suffice; amplitude d.o.f. is the minimal addition.**
+
+(Frequency/harmonic mixing does not rescue phase-only: `LMH_BOND_ALGEBRA §2.2.3` proves every
+wave-mixing selection rule produces only INTEGER combinations `∑nₖθₖ` — still inside the abelian
+character lattice `ℤᴷ`. There is no phase-only nonlinearity that leaves the torus.)
+
+---
+
+## 3. The plaquette readout is BCH-asymptotic (T3) — symbolic [DERIVED]
+
+Even on the Lohe substrate, "the commutator loop computes the product" is only a leading-order reading.
+With `A=aJₓ`, `B=bJᵧ`, `W=e^A e^B e^{−A} e^{−B}`, the exact small-angle series of the ẑ-rotation
+component (sympy, through order 6) is
+
+    w_z  =  a·b  −  ⅙ a³b  −  ⅙ ab³  −  (2/9) a³b³        [exact symbolic]
+    w_z − a·b  =  −⅙ ab(a²+b²) − (2/9)a³b³   ≠ 0  at any finite (a,b).
+
+The product `a·b` is the **leading** term (the Lie-bracket coefficient `[aJₓ,bJᵧ]=ab·J_z`, the curvature
+2-form), and the remainder `−⅙ab(a²+b²)` reproduces the `LMH_PLAQUETTE_MULTIPLIER §1.3` fit
+`≈ −(1/6)ab(a²+b²)` **exactly** — now derived in closed form rather than fitted. A nonzero remainder
+survives at every finite operand size: **the plaquette product is NOT an exact finite identity.** This is
+the campaign's "clean to order 4 / `1/n²` error" made precise: it is the intrinsic BCH remainder, not a
+numerical artifact.
+
+---
+
+## 4. Exactness reachable only in the unbounded-depth limit (T4) [EMPIRICAL]
+
+The symmetric double-split `[comm(a/n, b/n)]^{n²}` (accumulated in the abelian ẑ-subgroup) drives the
+remainder to zero — but only as `n→∞`, at cost `n²` mini-loops:
+
+| n | estimate of `a·b` (a=b=0.8, target 0.6400) | rel. error | reduction/doubling |
+|---|---|---|---|
+| 1 | 0.522637 | 1.83e-1 | — |
+| 2 | 0.607217 | 5.12e-2 | 3.58 |
+| 4 | 0.631554 | 1.32e-2 | 3.88 |
+| 8 | 0.637872 | 3.33e-3 | 3.97 |
+| 16 | 0.639467 | 8.33e-4 | 3.99 |
+| 32 | 0.639867 | 2.08e-4 | **4.00** |
+
+Reduction per doubling `→4` ⇒ error `∝ 1/n²`. **Exactness requires unbounded depth (a continuum /
+iteration limit); at any finite cluster size and finite loop count the product carries a residual.** This
+is the concrete meaning of EMERGENT-**ASYMPTOTIC**: the non-abelian product is approached, never attained,
+by a finite construction.
+
+---
+
+## 5. Frustrated-triad chirality is Z₂, not SU(2) (T5) [EMPIRICAL]
+
+**Candidate 2 (frustrated triad / coupled-ring).** A frustrated triangle's ground states are the two
+120° chiral windings; the gauge-invariant order parameter is the chirality sign `χ∈{−1,+1}` (the
+`LMH_SOFT_BISTABLE` register). Sampling 40 random descents yields exactly `{−1,+1}` — a **discrete `ℤ₂`**,
+not a continuous `S³`. Composing `k` such registers gives `ℤ₂ᵏ` (abelian), never non-abelian `SU(2)`.
+Chirality buys a bit of orientation memory, **not** a continuous non-abelian bond variable. The
+frustrated-phase route does not reach the sector either.
+
+---
+
+## 6. Does the construction need anything beyond phase-only Kuramoto? — the map of "one oscillator law"
+
+**Yes, and exactly one thing: the amplitude (matrix) degree of freedom.** The reach of each law:
+
+| law | site d.o.f. | manifold | sector reached | non-abelian? |
+|---|---|---|---|---|
+| scalar Kuramoto (`kuramotoEnergy`, `a≡1`) | phase `θ∈S¹` | `Tⁿ` | abelian / flat / character-lattice `ℤᴷ` | **no** (bracket ≡ 0) |
+| Lohe / Stuart-Landau (`zᵢ∈ℂ`, `|z|` free) | phase **+ amplitude** | `S³`-capable | non-abelian word + curvature | **yes** (at BCH cost, §3–4) |
+
+So "one oscillator law" reaches the **entire abelian substrate** (every settle, coupling, and abelian
+gauge node — all already rooted, `ROOTING_SWEEP §Honest summary`) and stops precisely at the torus. The
+non-abelian sector lies across the amplitude gap. The required primitive is therefore NOT arbitrary new
+machinery: it is the **minimal** lift `U(1)→SU(2)` — matrix-valued sites with a free modulus — carrying
+the Lohe energy `H(U)=−∑Re Tr(Uᵢᴴ Rᵢⱼ Uⱼ)` and a matrix-manifold gradient. This is byte-for-byte the
+primitive `ROOT_GAUGE §"The one gate"` named, now shown to be **irreducible**: it cannot be a DEF on the
+scalar cosine because the scalar cosine IS the frozen-amplitude restriction that annihilates the
+non-abelian directions.
+
+**Lean-rooting consequence (honest, NEGATIVE).** There is no EMERGENT-EXACT rooting path to sketch: a
+`def`-on-`kuramotoEnergy` construction is provably impossible (the torus obstruction, §1–2). The correct
+kernel move is the one the sweep already scoped — introduce the Lohe/`SU(2)` energy as a **new Rung-0
+primitive** with its own `HasGradientAt` (blocked today only by Mathlib lacking a Lie-group Riemannian
+gradient), and root MatrixBond-nonabelian + PlaquetteCurvature through IT, exactly as the abelian nodes
+root through `kuramotoEnergy`. The bracket `[Jₓ,Jᵧ]=J_z` then becomes the DERIVED leading curvature of
+that primitive's plaquette energy (BCH), with the finite-size remainder (§3) an explicit, characterized
+approximation term — not a hidden gap.
+
+---
+
+## 7. Status ledger
+
+| Claim | Tier | Basis |
+|---|---|---|
+| Phase-only `n`-cluster = `Tⁿ` (abelian); composition bracket ≡ 0 | PROVEN | §1; T1 (`(a+b)−(b+a)=0`) |
+| `Tⁿ ≇ S³` (π₁ mismatch) — no fixed-modulus cluster covers `SU(2)` | PROVEN | §1 |
+| Spinor pair = `SU(2)` **iff amplitudes dynamical**; fixed-modulus locus = abelian Clifford torus | DERIVED + EMPIRICAL | §2; T2 (product moduli `(0.859,0.512)≠(1,1)`) |
+| Plaquette product `w_z = ab − ⅙ab(a²+b²) − (2/9)a³b³` (nonzero finite remainder) | DERIVED (exact symbolic) | §3; T3 — matches `LMH_PLAQUETTE §1.3` fit |
+| Double-split converges `∝1/n²`; exact only as `n→∞` | EMPIRICAL | §4; T4 (reduction→4.00) |
+| Frustrated-triad chirality = discrete `ℤ₂`, not `SU(2)` | EMPIRICAL | §5; T5 (`{−1,+1}`) |
+| **VERDICT: EMERGENT-ASYMPTOTIC / PRIMITIVE-REQUIRED**; minimal form = amplitude/matrix d.o.f. (Lohe `SU(2)` energy) | DERIVED (from PROVEN §1–2) | §0, §6 |
+| No EMERGENT-EXACT Lean path; introduce Lohe energy as new Rung-0 primitive, root non-abelian nodes through it | DERIVED | §6 |
+
+## 8. Files
+
+- This note; companion `LMH_PLAQUETTE_MULTIPLIER_2026-07-20.md` (curvature 2-form), `LMH_BOND_ALGEBRA_2026-07-20.md` (flat 1-form / character lattice), `LMH_SOFT_BISTABLE_2026-07-20.md` (chirality register).
+- Numerics `scripts/analysis/emergent_su2_numerics.py` (T1–T5; sympy symbolic + numpy/scipy).
+- READ-ONLY foundation cited (verified this session): `foundation/docs/ROOT_GAUGE_2026-07-21.md`, `foundation/docs/ROOTING_SWEEP_2026-07-21.md`, `foundation/Foundation/Rung0_Substrate/Kuramoto.lean`.

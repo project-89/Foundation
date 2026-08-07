@@ -1,0 +1,62 @@
+tree 161b0263dc902dfc8e94efc1df0587b487f8c609
+parent 6503b0309609b0374491947c9bb6dbbd32a707cd
+author Michael <m.sharpe@project89.org> 1777073649 -0700
+committer Michael <m.sharpe@project89.org> 1777073649 -0700
+
+LT-A9'' v2: cluster-local PAS gating (apr34 falsified, apr35 launched)
+
+apr34 empirically falsified LT-A9'' v1 on the multi-cluster organism.
+Across step 25K → 30K → 35K, the system demonstrated the genesis
+formula's failure mode for a learning lattice approaching BKT from
+below the order parameter:
+
+  K_slow:  0.516 → 0.534 → 0.550   (+0.017/ckpt — slow climb)
+  K_fast:  0.254 → 0.190 → 0.131   (-0.06/ckpt — collapsing)
+  K_total: 0.770 → 0.724 → 0.681   (declining toward K_BKT)
+  PLMs:    16    → 11    → 9       (clusters dissolving)
+  R:       1.007 → 1.001 → 0.980   (now inverted)
+  I_H_L1:  --    → 0.095 → 0.122   (well below R₀ = 0.297)
+
+Diagnosis: I_phase below R₀ → genesis formula returns 0 → topological
+noise off → CLR + tiny Fiedler noise can't sustain the BKT-vicinity
+ordered phase → K_fast collapses → ratchet runs out of fuel before
+K_slow can cross K_BKT → system stranded in disorder.
+
+Root cause: global I_phase descends as multi-cluster forms (Definition
+2.1' L1_STRUCTURAL_PHYSICS — clusters' phasors mutually cancel).
+Genesis was derived for single-cluster melting from order; doesn't
+generalize to multi-cluster organisms approaching BKT from below.
+
+Fix (v2): gate topological noise on per-node *local PAS*
+  R_i = |⟨e^(iθ_j)⟩_{j ∈ N(i) ∪ {i}}|
+
+Cluster-core nodes have high R_i even when global I_phase is low.
+Bridge nodes have low R_i (vector cancellation across clusters).
+Result: noise on cluster cores (helps inner-vortex nucleation) but
+not on bridges (preserves cluster boundaries) — the dual-phase living
+geometry the paradigm seeks.
+
+CHANGES:
+- a9.rs: A9Controller::step_with_local_pas() new entrypoint accepting
+  per_node_local_pas. Original step() preserved for backward compat
+  (forwards local_pas = per_node_ih, v1 behavior).
+- living_step_fast.rs: StepBuffers gains per_node_local_pas field.
+  compute_per_node_metrics() computes R_i per node from theta + graph.
+  Hot path step() and ParallelLivingLattice::step() switched to
+  step_with_local_pas.
+- scripts/launch_apr35_a9_double_prime_v2.sh: launcher with full
+  context block documenting v1 falsification + v2 derivation.
+- papers/current/lattice_theory/a9_double_prime_topological_noise_unification.md:
+  Status updated. New §7 "v1 falsification on multi-cluster organisms;
+  v2 with local PAS" with apr34 trajectory table, diagnosis,
+  root-cause analysis (cancellation mathematics), v2 definition,
+  v1-vs-v2 behavior comparison on cluster-core vs bridge nodes,
+  self-consistency check, implementation reference, empirical
+  predictions for apr35.
+- 255/255 lib tests pass.
+
+apr34 stopped at step ~35K (4 checkpoints saved, sufficient empirical
+evidence for v1 falsification). apr35 launched with LT-A9'' v2 — fresh
+canonical Hebbian seed + cluster-local topological noise gating.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

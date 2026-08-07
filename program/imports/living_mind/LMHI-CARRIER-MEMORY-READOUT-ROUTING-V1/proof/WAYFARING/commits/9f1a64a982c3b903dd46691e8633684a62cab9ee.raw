@@ -1,0 +1,13 @@
+tree 78fd6de1971e381e4641eee8eedf8cc000fbf89e
+parent df9a0adffa781ab47896ef0f8347ec20e45b6ef2
+author Michael <m.sharpe@project89.org> 1785460421 -0700
+committer Michael <m.sharpe@project89.org> 1785460421 -0700
+
+GATE-0 PREREG: the discrimination check for GATE-1 (frozen, alone and first, code-free)
+
+Before GATE-1's endogenous engage-gate can be scored, its bar must be shown able to REJECT.
+Freezes: the bar verbatim (persist>=0.50 AND kept>=6/8 AND arrival>=0.75), the verdict
+conjunction (BOTH constant policies must fail), the reproduction table read from the committed
+two_variable_results.json, the exact-reduction assertions, and the custody audit.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,45 @@
+tree 73fcffa6230a61d44741247274dd94f1d6e7cdde
+parent 90ea3d19e9d78b5d4bd2bbe8172160a1ae30f571
+author Michael <m.sharpe@project89.org> 1784930508 -0700
+committer Michael <m.sharpe@project89.org> 1784930508 -0700
+
+analysis: adversarial review of the NDS1 full-window quench projection
+
+Verdict CONFIRMED-NARROW.  The run is clean and reproducible by a third
+party: I recounted every headline number from the committed npz label
+traces with my own window function (27/69/59/61/62 LIVE, 0 QUENCHED in
+every window, pooled 45/43 and 93/97, 278 d_min / 0 long, max 2 distinct
+labels, 62 capped) and re-executed the custody replay plus the projector
+end-to-end in a fresh process for a transient (idx 2) and a sustainer
+(idx 30) — hashes match, scored metrics byte-identical, 801 projection
+labels bit-identical.
+
+PASS on all seven checks: ancestry/rule 6/rule 7 (prereg alone, first,
+strict ancestor, conjunction byte-identical three ways, binding raises
+before any analysis); answer-free on the PATH (relaxation is pure in
+(K, theta) via batched_phase_rhs; prototypes enter only to name a
+converged endpoint 2.53e-07 away); labelling well-posed and cap-
+insensitive; the quartile table read correctly as persistent and
+correctly decomposed into 6 transients + 9 sustainers that are provably
+the audit's own nine movers; J = 0 exact by topology, not a small number
+called zero; trivial-geometry null conceded by the builder; framing
+holds — NDS1-NO-MECHANISM-WINDOW stands.
+
+Narrowing, on what the clause structure evidences rather than on the
+finding: clause 4 was never a live test (the two d_min links are vertex-
+disjoint theta->-theta mirrors, so short-link traffic is a forest under
+any dynamics — the report's stated 2-label lemma does not establish this,
+since the projector uses the POOLED graph), and clause 3 is analytically
+forced (with rho=0 the quenched orbit IS the projector's own map, so
+0/36 is a consistency check, not a null).  Two independent live slots,
+not four.  Added lead: a label-valued reader cannot distinguish an orbit
+rattling across a separatrix from one smooth orbit whose nearest-
+attractor label alternates; that needs a phase-space diagnostic.
+
+Also flags: custody-gate "no scientific number is reported" is narrated
+in the prereg but not coded in the rig (moot, gate passed); ||P fbar||_2
+is anti-conservative without a sign-flip null if reused on a cyclic
+support graph; the load-bearing cap number is 52/278 change events, not
+0.215% of checkpoints; prereg kernel citation :224 should be :225.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

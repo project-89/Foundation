@@ -1,0 +1,71 @@
+tree 2ba4d6a051a59d87d13fc2ae2ecbb553e958757f
+parent 4cf226dcfe89b9c61986a70583fb31d600525927
+author Michael <m.sharpe@project89.org> 1785570194 -0700
+committer Michael <m.sharpe@project89.org> 1785570194 -0700
+
+CATALOGUE-CONVERGENCE-1 RUNNER + budget-manifest template (FROZEN; NOT EXECUTED beyond --self-check)
+
+The frozen CC-1 runner implementing the closed contract: prereg c004771a + amendment-1 835cafbb +
+amendment-2 c0c0b294, checked CONTRACT-CLOSED at 4cf226dc. Committed separately from every contract
+document, and clearly NOT EXECUTED: nothing here has been run beyond `python -m py_compile` and
+`--self-check`. No cell built, build_catalog never invoked by it, no relaxation, no search, no
+pilot, no census artifact. PILOT and MAIN both remain gated on the external BUILD review.
+
+WHAT IT CARRIES. 27 frozen strings byte-identically (6 from c004771a, 11 from 835cafbb, 10 from
+c0c0b294), each verified against its fenced line in its source document at every startup, aborting
+CC1-FROZEN-STRING-MISMATCH and naming the string. The 17 retired strings/tokens (7 prereg strings +
+4 prereg tokens + 6 amendment-1 strings) are identified by (document, prefix) ONLY -- their text is
+deliberately not embedded -- located in their source documents at check time and asserted ABSENT
+from the carry set.
+
+WHAT IT IMPLEMENTS. Separate PILOT and MAIN modes, MAIN not the default. MAIN refuses to execute
+unless the frozen manifest exists at the contract's frozen path and its SHA-256 equals the hash
+quoted in the committed BUDGET AMENDMENT and passed on the command line; the path is NOT
+CLI-overridable, and a missing / unreadable / non-JSON / key-incomplete / placeholder-carrying /
+hash-mismatched manifest is an unconditional abort with no fallback, default or override. The six
+fresh Hamiltonians are carried AS DATA -- F1 ((1,3),0) F2 ((1,4),1201) F3 ((3,1),2402)
+F4 ((3,4),3603) F5 ((4,1),4804) F6 ((4,2),5905), reserve ((4,3),0) -- with the exclusion arithmetic
+(grid minus the write_gate_2.py:192 eight minus the (4,4) pilot) ASSERTED at run time rather than
+asserted in prose. CELL-HAMILTONIAN-IDENTITY and CERTIFIER-IDENTITY are recomputed at every batch of
+every method in both directions: equal twists at different seed shifts must fingerprint IDENTICALLY
+(the direct re-measurement of the WG2 defect) and different twists must fingerprint DIFFERENTLY. The
+clamped phases folded into the fingerprint come from the deterministic construction, never a search
+output. The six-component OUTCOME VECTOR is implemented on 835cafbb's exact minimum-evidence and
+completeness conditions as amended by E3: FROZEN-SEARCH-PLATEAU needs all four clauses with the
+BASIN-JITTER arm included, and any new certified tuple defeats it from any arm. Every count is
+emitted beside its Hamiltonian denominator (selected 13/7, cap-reaching 7/4 including the anchor,
+fresh 6/6, MAIN 19/13), asserted. CENSUS-NESTING-FAIL is scoped to B0-B4 with an
+emptiness-of-intersection assertion at B5; a superset test at B5 is itself an abort. Per-cell raw
+JSON is written after every batch, checkpoint/resume-safe.
+
+HOW IT STAYS FAITHFUL TO `UNCAPPED CENSUS`. It calls steer_integration.build_catalog and keeps the
+ENTIRE returned list; the production slice is never applied and the module global that carries it is
+never read or assigned -- proved mechanically, counting occurrences outside the quoted contract
+strings, attribute accesses and dynamic accesses, all zero. The per-continuation columns the prereg
+mandates come from three OBSERVATIONAL wrappers around si.relax, si.certify and ss.full_seed, each
+delegating to the original and returning its exact return value, all set and restored in a `finally`
+alongside the module globals -- the write_gate_2.build_substrate:365-377 pattern. No module is
+modified, no file on disk is edited, foundation/ is untouched.
+
+ONE CONTRACT GAP, REPORTED NOT IMPROVISED. `METHOD B, PERTURB-AND-RELAX` binds sigma only inside the
+BASIN-JITTER arm and then asks every seed to be re-jittered at sigma/4, leaving the UNSTRUCTURED
+arm's re-jitter amplitude undefined. The runner refuses to choose a value: MAIN aborts
+CC1-CONTRACT-GAP, and the gap is closable ONLY through the hash-locked manifest field
+method_b_unstructured_rejitter_sigma, i.e. only by a committed amendment -- never by a flag, an
+environment variable or a default. PILOT is unblocked because its 20 Method-B seeds are taken from
+the fully-specified jitter arm.
+
+SELF-CHECK, RUN. 27/27 frozen strings byte-identical; 17/17 retired absent; denominators and fresh
+exclusion asserted; the frozen continuation grid walked arithmetically (stride 1 at all six batches,
+B3 collision-free, 16 base-7 collision pairs at B4 and B5, B5 disjoint from B0-B4); three scaffolds
+built deterministically with ((2,2),0) and ((2,2),1201) fingerprinting IDENTICALLY and ((1,3),0)
+DIFFERENTLY; all six manifest-refusal branches refused and a valid manifest accepted. Separately,
+the byte-identity abort was exercised against a tampered copy of EACH of the three contract
+documents (tampered copies outside the repository) and named the tampered line in each case, and
+MAIN was shown to refuse before building anything. No build_catalog, no relaxation, no search.
+
+LM-R1 stays NOT OPENED, E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WRITE-GATE-2's abort is not
+re-adjudicated, and no family-wide rate is quotable from any set.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

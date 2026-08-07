@@ -1,0 +1,14 @@
+tree f8cfd0e03e51888341f93d665843d4b63ce4c76d
+parent a2349702e5d0469dffe6815cf57ef186fb2dd95f
+author Michael <m.sharpe@project89.org> 1784648618 -0700
+committer Michael <m.sharpe@project89.org> 1784648618 -0700
+
+nondegenerate objective: masking DECOLLAPSES (sep 0.33-0.40 = random-init) but PRIMARY 0/3 local, <=1/3 ceiling on all 7 objectives
+
+gradcheck: adjoint-vs-finite-difference +1.0000 on 8/8 objectives; local rule vs adjoint +0.88..+0.96, frac_pos 1.00.
+Taxonomy: A1 masked = within-timestep pattern completion (transition never needed); A2 cross-factor = block-local
+collapse; A3 gap = distance makes collapse MORE attractive (sep 0.77-0.87 > naive). B_naive ceiling independently
+reproduces V2 (P1 0.286/0.244, 2/3). Decollapse and predictive gain are ANTI-correlated across arms -> next prereg
+is PROBE_VALIDITY (is P1 confounded by separation?), not another objective.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

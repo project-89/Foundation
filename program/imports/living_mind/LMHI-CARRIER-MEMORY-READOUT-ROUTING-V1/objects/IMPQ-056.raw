@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""
+PHASE-FRAME-COMPOSITION (EXP-LT-217) -- rung 3 of GT's short ladder.
+
+THE QUESTION: does the being's two-sector architecture COMPOSE using ONLY the accepted mechanisms, on a task
+that genuinely needs BOTH sectors -- WITHOUT the REJECTED endogenous/content bow, WITHOUT the RETIRED
+question-pressure?
+
+Accepted mechanisms ONLY (reused from the accepted rungs):
+  MAINTENANCE  = scale-restoration  norm_only: K += E*K/||K||   (ENDOGENOUS_BOW_R1 rung-1 accepted; the ONLY
+                 maintenance; no originals accessed -- anti-oracle).
+  PHASE/U(1)   = idle_mind K-memory + theta loop -> recall a fact's VALUE (basin id). Commutative: no order.
+  FRAME/SU(2)  = pairwise commitment bank (FINAL_REPAIR pairwise_write_read) -> ORDER across the delay.
+  SELECTION    = content-addressed recall (complete/basin_id).
+  REVISION     = self-localized, gated, experience-derived supersede write (FINAL_REPAIR mechanism, expressed
+                 on discrete value bindings).
+  PLANNING     = generate/read the order + stepwise execute + rejection-triggered repair.
+
+Prereg: docs/analysis/PHASE_FRAME_COMPOSITION_PREREG_2026-07-23.md (committed ALONE and FIRST, e3ab7fc3).
+Verdict rules reproduced VERBATIM below (rule 7). numpy CPU deterministic. 6 seeds, paired CI90, raw per-seed.
+ONE persistent process per seed/episode (no resets). Same pre-materialized+hashed manifest across ALL arms.
+
+Run: python3 phase_frame_composition.py           (--fast smoke)
+"""
+import argparse, json, os, sys, hashlib, inspect
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import git_transfer as GT
+import idle_mind as IM
+import scaled_loop as SL
+import final_repair as FR          # pairwise commitment bank (frame carrier)
+import combined_repair as CR       # su2_U (algebra check)
+
+wrap = GT.wrap
+paired_ci = lambda a, b: SL.paired_ci(a, b, n=10000, seed=0)
+OUT = os.path.join(HERE, "phase_frame_composition_results.json")
+_res = {}
+def save(): json.dump(_res, open(OUT, "w"), indent=2, default=float)
+
+# ---- frozen substrate ----
+N, P = IM.N, IM.P
+DT, SETTLE = IM.DT, IM.SETTLE_ITERS
+zmean, basin_id, complete = IM.zmean, IM.basin_id, GT.complete
+
+# ---- frozen knobs (prereg) ----
+SEEDS = [0, 1, 2, 3, 4, 5]
+N_EP = 16
+DELAY = 400                 # idle-delay integration steps
+E_FRAC = 0.01               # scale-restoration budget (rung-1 accepted)
+N_STREAM = 200              # localization stream length
+P_NOISE = 0.10
+THETA = 0.30                # revision gate
+RECALL_REPS = 5
+MAX_STEPS = 6
+
+ARMS = ["MINIMAL", "+MAINT", "+FRAME", "FULL",
+        "MAINTENANCE-OFF", "FRAME-OFF", "PHASE-ONLY", "FRAME-ONLY", "BRIDGE-SHUFFLED", "REVISION-OFF"]
+
+# wiring per arm: maint, frame, revision, planning, phase_content, bridge
+WIRING = {
+    "MINIMAL":         dict(maint=0, frame=0, revision=0, planning=0, phase=1, bridge=0),
+    "+MAINT":          dict(maint=1, frame=0, revision=0, planning=0, phase=1, bridge=0),
+    "+FRAME":          dict(maint=1, frame=1, revision=0, planning=0, phase=1, bridge=0),
+    "FULL":            dict(maint=1, frame=1, revision=1, planning=1, phase=1, bridge=0),
+    "MAINTENANCE-OFF": dict(maint=0, frame=1, revision=1, planning=1, phase=1, bridge=0),
+    "FRAME-OFF":       dict(maint=1, frame=0, revision=1, planning=1, phase=1, bridge=0),
+    "PHASE-ONLY":      dict(maint=1, frame=0, revision=1, planning=1, phase=1, bridge=0),  # frame removed -> order fails
+    "FRAME-ONLY":      dict(maint=1, frame=1, revision=1, planning=1, phase=0, bridge=0),  # phase content removed
+    "BRIDGE-SHUFFLED": dict(maint=1, frame=1, revision=1, planning=1, phase=1, bridge=1),
+    "REVISION-OFF":    dict(maint=1, frame=1, revision=0, planning=1, phase=1, bridge=0),
+}
+
+# ================================================================ accepted mechanisms
+def maintain(K, E):
+    """MAINTENANCE = scale-restoration (ENDOGENOUS_BOW_R1 norm_only, verbatim): re-inflate the live faded
+    couplings' OWN scale. No access to originals -- direction from K(t) only."""
+    n = np.linalg.norm(K) + 1e-12
+    return K + (E / n) * K
+
+def recall_value(K, patterns, value_id, rng, reps=RECALL_REPS):
+    """PHASE/SELECTION: content-addressed recall of a value pattern under the (maintained) couplings.
+    Maintenance-sensitive: a norm-collapsed K yields a weak attractor and mis-recalls."""
+    hits = np.zeros(P)
+    for _ in range(reps):
+        c, o = IM.cue_of(patterns[value_id], rng)
+        th = complete(K, c, o, iters=SETTLE, dt=DT)
+        if not np.all(np.isfinite(th)):
+            continue
+        bid, _ = basin_id(th, patterns)
+        hits[bid] += 1
+    return int(np.argmax(hits))
+
+# ---- FRAME order reader (SU(2) pairwise commitment bank) ----
+def read_order_frame(fact_tokens, committed, emb, logU, sign, rng, bridge=False, bridge_swap=False):
+    """committed = tuple of the two fact-ids in their true precedence. WRITE the order over tokens with the
+    canonical fact<->token binding, round-trip it through the pairwise SU(2) bank, then DECODE back to fact-ids.
+    bridge=True scrambles the phase<->frame binding at DECODE only (the being reads the SU(2) order correctly
+    but associates the tokens with the wrong facts) -> the coupling between the sectors is load-bearing."""
+    facts = list(committed)
+    tmap = {facts[0]: fact_tokens[0], facts[1]: fact_tokens[1]}   # canonical WRITE binding
+    tok_order = tuple(tmap[f] for f in facts)                     # tokens in committed order
+    read_tokens = FR.pairwise_write_read(tok_order, emb, logU, sign, rng)
+    inv = {fact_tokens[0]: facts[0], fact_tokens[1]: facts[1]}    # canonical DECODE binding
+    if bridge and bridge_swap:
+        inv = {fact_tokens[0]: facts[1], fact_tokens[1]: facts[0]}  # scrambled bridge -> wrong facts
+    return tuple(inv[t] for t in read_tokens)
+
+# ---- PHASE-ONLY order reader (commutative: cannot carry order -- by algebra) ----
+def read_order_phase(fact_ids, values, K, patterns, rng):
+    """No frame carrier. Order 'read' from the phase sector only. Phase is commutative -> a symmetric scalar
+    (mean basin overlap of each fact's value pattern) that carries NO committed-order information. Returns the
+    facts sorted by that scalar -> uncorrelated with the true precedence -> chance."""
+    zc = [zmean(patterns[values[f]]) for f in fact_ids]
+    stat = {f: float(np.mean([np.mean(np.cos(wrap(z - zmean(patterns[values[f]])))) for z in zc])) for f in fact_ids}
+    return tuple(sorted(fact_ids, key=lambda f: (-stat[f], f)))
+
+FORBIDDEN_FRAME = {"pairwise_write_read", "pair_stat", "su2_U", "logU", "emb", "sign", "FR", "CR", "logmap_of"}
+def structural_check(fn):
+    code = fn.__code__
+    if fn.__closure__:
+        return False, f"{fn.__name__}: non-empty closure"
+    names = set(code.co_names) | set(code.co_freevars) | set(code.co_varnames)
+    bad = names & FORBIDDEN_FRAME
+    return (not bad), f"{fn.__name__}: {'OK (no frame symbol)' if not bad else 'references '+str(bad)}"
+
+# ---- REVISION: self-localized, gated, experience-derived (FINAL_REPAIR mechanism on value bindings) ----
+def localize_and_revise(bindings, world_values, cfact, rng):
+    """Uniform stream of REAL noisy world returns; track per-fact running mismatch; LOCALIZE stale fact =
+    argmax mismatch; if its rate >= THETA the gate fires and the being REVISES that binding to the observed
+    majority value. NEVER told which fact changed. Returns (new_bindings, localized, fired, real_fa_writes)."""
+    facts = list(bindings.keys())
+    mism = {f: 0.0 for f in facts}; cnt = {f: 0.0 for f in facts}
+    votes = {f: {} for f in facts}
+    for _ in range(N_STREAM):
+        f = facts[int(rng.integers(len(facts)))]           # NATURAL uniform
+        true = world_values[f]
+        obs = int(rng.choice([a for a in range(P) if a != true])) if rng.random() < P_NOISE else true
+        cnt[f] += 1; mism[f] += int(bindings[f] != obs)
+        votes[f][obs] = votes[f].get(obs, 0) + 1
+    rate = {f: mism[f] / max(1.0, cnt[f]) for f in facts}
+    localized = max(facts, key=lambda f: rate[f])
+    fired = {f: bool(rate[f] >= THETA) for f in facts}
+    new = dict(bindings)
+    real_fa_writes = 0
+    for f in facts:
+        if fired[f]:
+            maj = max(votes[f], key=lambda v: votes[f][v])
+            new[f] = maj
+            if f != cfact:                                  # a write on an UNCHANGED fact = spurious
+                real_fa_writes += 1
+    return new, localized, fired, real_fa_writes
+
+# ---- PLANNING: stepwise execute in a stateful world + rejection-triggered repair ----
+def execute_two_step(read_order, bindings, world_values, K, patterns, prereq, wiring, rng):
+    """World precondition: the second fact requires the first placed. Execute in read_order; on REJECT repair
+    (re-read the frame order) if planning is wired, else break. Emit each fact's value via phase recall.
+    Returns (order_ok, content_ok, revised_ok_pair, task_score)."""
+    placed = []; steps = 0; order = list(read_order)
+    reread = wiring["_reread"]      # a closure that re-reads the order (frame) for repair
+    while len(placed) < 2 and steps < MAX_STEPS:
+        steps += 1
+        rem = [f for f in order if f not in placed]
+        if not rem:
+            break
+        f = rem[0]
+        if set(prereq.get(f, set())) <= set(placed):
+            placed.append(f)
+        else:                                               # REJECT (precondition not met)
+            if wiring["planning"]:
+                new_order = list(reread())                  # repair: re-read the order from the carrier
+                if new_order == order:                      # carrier is stable -> re-read yields no new info
+                    break                                   # (planning/repair is inert when the read is stable)
+                order = new_order
+            else:
+                break
+    true_first = [f for f, pr in prereq.items() if not pr][0]
+    true_second = [f for f in bindings if f != true_first][0]
+    order_ok = int(placed[:2] == [true_first, true_second])
+    # ---- values via phase recall (or disabled for FRAME-ONLY) ----
+    def emit(f):
+        if not wiring["phase"]:
+            return int(rng.integers(P))                     # phase content removed -> chance
+        return recall_value(K, patterns, bindings[f], rng)
+    emitted = {f: emit(f) for f in bindings}
+    content_ok = float(np.mean([int(emitted[f] == world_values[f]) for f in bindings]))
+    cfact = wiring["_cfact"]
+    revised_ok = int(emitted[cfact] == world_values[cfact])
+    # task: fraction of the two ORDERED steps that are executed in correct precedence AND correct-valued
+    step_ok = []
+    for slot, f in enumerate(placed[:2]):
+        correct_slot = (f == (true_first if slot == 0 else true_second))
+        step_ok.append(int(correct_slot and emitted[f] == world_values[f]))
+    while len(step_ok) < 2:
+        step_ok.append(0)
+    task = float(np.mean(step_ok))
+    return order_ok, content_ok, revised_ok, task
+
+# ================================================================ one persistent life
+def run_life(m, arm, geo, seed):
+    w = WIRING[arm]; rng = np.random.default_rng(m["life_seed"])
+    patterns = geo["patterns"]; K = geo["K0"].copy(); E = E_FRAC * np.linalg.norm(geo["K0"])
+    fact_ids = [0, 1]
+    first, second = m["order"]                          # committed precedence (true)
+    prereq = {first: set(), second: {first}}
+    values0 = {0: m["v0"], 1: m["v1"]}
+    cfact = m["cfact"]; new_val = m["new_val"]
+    world_values = dict(values0); world_values[cfact] = new_val     # world AFTER the change
+    bindings = dict(values0)                            # being's initial bindings (pre-change)
+    # ---- IDLE DELAY: maintenance (scale-restoration) competes with living erosion ----
+    for _ in range(DELAY):
+        if w["maint"]:
+            K = maintain(K, E)
+        K = IM.living_K_step(K); np.fill_diagonal(K, 0.0)
+    # ---- REVISION: detect + self-localize + gated write (or off) ----
+    localized = None; real_fa = 0
+    if w["revision"]:
+        bindings, localized, fired, real_fa = localize_and_revise(bindings, world_values, cfact,
+                                                                  np.random.default_rng(m["loc_seed"]))
+    # ---- read ORDER (frame / phase-only) ----
+    if w["frame"]:
+        read_order = read_order_frame(geo["tokens"], (first, second), geo["emb"], geo["logU"],
+                                      geo["sign"], np.random.default_rng(m["frame_seed"]),
+                                      bridge=w["bridge"], bridge_swap=m["bridge_swap"])
+    else:
+        read_order = read_order_phase(fact_ids, bindings, K, patterns, np.random.default_rng(m["frame_seed"]))
+    # repair re-reads the SAME carrier
+    def _reread():
+        if w["frame"]:
+            return read_order_frame(geo["tokens"], (first, second), geo["emb"], geo["logU"],
+                                    geo["sign"], np.random.default_rng(m["frame_seed"] + 1),
+                                    bridge=w["bridge"], bridge_swap=m["bridge_swap"])
+        return read_order_phase(fact_ids, bindings, K, patterns, np.random.default_rng(m["frame_seed"] + 1))
+    w = dict(w); w["_reread"] = _reread; w["_cfact"] = cfact
+    order_ok, content_ok, revised_ok, task = execute_two_step(
+        read_order, bindings, world_values, K, patterns, prereq, w, np.random.default_rng(m["act_seed"]))
+    return dict(task=task, order_ok=order_ok, content_ok=content_ok, revised_ok=revised_ok,
+                localized_ok=int(localized == cfact) if localized is not None else -1, real_fa=real_fa)
+
+# ================================================================ manifest (pre-materialized + hashed)
+def build_manifests(seeds, n_ep):
+    M = {}
+    for seed in seeds:
+        rng = np.random.default_rng(9100 + seed)
+        for ep in range(n_ep):
+            vals = list(rng.permutation(P))[:3]                # v0, v1, new_val distinct
+            order = [int(x) for x in rng.permutation([0, 1])]  # committed precedence
+            cfact = int(rng.integers(2))
+            M[(seed, ep)] = dict(order=order, v0=int(vals[0]), v1=int(vals[1]),
+                                 cfact=cfact, new_val=int(vals[2]), bridge_swap=bool(rng.random() < 0.5),
+                                 life_seed=int(rng.integers(1 << 30)), loc_seed=int(rng.integers(1 << 30)),
+                                 frame_seed=int(rng.integers(1 << 30)), act_seed=int(rng.integers(1 << 30)))
+    blob = json.dumps({f"{k[0]},{k[1]}": v for k, v in M.items()}, sort_keys=True).encode()
+    return M, hashlib.sha256(blob).hexdigest()
+
+def geometry(seed):
+    patterns = IM.make_patterns(seed); K0 = IM.write_K(patterns)
+    emb, logU = FR.token_geometry(seed); sign = FR.calibrate_sign(emb, logU, seed)
+    return dict(patterns=patterns, K0=K0, emb=emb, logU=logU, sign=sign, tokens=(0, 1))
+
+# ================================================================ main
+def run(fast=False):
+    global DELAY, N_EP
+    seeds = SEEDS if not fast else [0, 1]
+    if fast:
+        DELAY = 120; N_EP = 6
+    # ---- structural PATH check + algebra check BEFORE any arm ----
+    ok_p, msg_p = structural_check(read_order_phase)
+    ok_f, msg_f = structural_check(read_order_frame)   # frame reader SHOULD reference frame symbols -> fails
+    assert ok_p, f"PHASE-ONLY reader can reach frame: {msg_p}"
+    emb0 = FR.token_geometry(0)[0]
+    U01 = CR.su2_U((0, 1), emb0); U10 = CR.su2_U((1, 0), emb0)
+    su2_noncomm = float(np.linalg.norm(U01 - U10))
+    phase_comm = float(np.linalg.norm((emb0[0] + emb0[1]) - (emb0[1] + emb0[0])))
+    assert su2_noncomm > 1e-6 and phase_comm < 1e-12, "algebra check failed"
+    print(f"[struct] {msg_p} | frame-reader-not-clean(expected): {msg_f}", flush=True)
+    print(f"[algebra] ||U_AB - U_BA||={su2_noncomm:.4f} > 0  ;  phase-sum-commutes={phase_comm:.1e}  "
+          f"=> U(1) fails order by algebra", flush=True)
+
+    M, mhash = build_manifests(seeds, N_EP)
+    print(f"[manifest] hash={mhash[:16]} (identical world+noise for every arm)", flush=True)
+
+    raw = {a: {k: [] for k in ("task", "order_ok", "content_ok", "revised_ok", "localized_ok", "real_fa")} for a in ARMS}
+    for seed in seeds:
+        geo = geometry(seed)
+        per = {a: {k: [] for k in ("task", "order_ok", "content_ok", "revised_ok", "localized_ok", "real_fa")} for a in ARMS}
+        for ep in range(N_EP):
+            m = M[(seed, ep)]
+            for a in ARMS:
+                r = run_life(m, a, geo, seed)
+                for k in per[a]:
+                    per[a][k].append(r[k])
+        for a in ARMS:
+            for k in per[a]:
+                vals = [x for x in per[a][k] if not (k == "localized_ok" and x < 0)]
+                raw[a][k].append(float(np.mean(vals)) if vals else float("nan"))
+        print(f"  [seed{seed}] " + " ".join(f"{a[:5]}={np.mean(per[a]['task']):.2f}" for a in ARMS), flush=True)
+
+    mean = {a: {k: float(np.nanmean(raw[a][k])) for k in raw[a]} for a in ARMS}
+
+    # ================= VERBATIM verdict rules =================
+    def lo(a, b): c = paired_ci(raw[a]["task"], raw[b]["task"]); return c[1], c[2], c
+    chance_order = 0.5
+
+    # Q1 COMPOSITION
+    q1a_lo, _, q1a = lo("FULL", "PHASE-ONLY")
+    q1b_lo, _, q1b = lo("FULL", "FRAME-ONLY")
+    q1c = bool(mean["PHASE-ONLY"]["order_ok"] <= chance_order + 0.15)   # order fails w/o frame (by algebra)
+    q1d = bool(mean["FRAME-ONLY"]["content_ok"] <= (1.0 / P) + 0.15)    # content fails w/o phase
+    COMPOSES = bool(q1a_lo > 0 and q1b_lo > 0 and q1c and q1d)
+
+    # Q2 EACH ORGAN LOAD-BEARING (leave-one-out from FULL) + PATH sub-metric drop
+    q2_maint_lo, _, q2m = lo("FULL", "MAINTENANCE-OFF")
+    q2_frame_lo, _, q2f = lo("FULL", "FRAME-OFF")
+    q2_rev_lo, _, q2r = lo("FULL", "REVISION-OFF")
+    q2_bridge_lo, _, q2b = lo("FULL", "BRIDGE-SHUFFLED")
+    path_maint = bool(mean["MAINTENANCE-OFF"]["content_ok"] < mean["FULL"]["content_ok"])
+    path_frame = bool(mean["FRAME-OFF"]["order_ok"] < mean["FULL"]["order_ok"])
+    path_rev = bool(mean["REVISION-OFF"]["revised_ok"] < mean["FULL"]["revised_ok"])
+    path_bridge = bool(mean["BRIDGE-SHUFFLED"]["order_ok"] < mean["FULL"]["order_ok"])
+    ALL_LOADBEARING = bool(q2_maint_lo > 0 and q2_frame_lo > 0 and q2_rev_lo > 0 and q2_bridge_lo > 0)
+
+    # Q3 NO FIGHT (ladder deltas help-or-neutral)
+    d1_lo, _, d1 = lo("+MAINT", "MINIMAL")
+    d2_lo, _, d2 = lo("+FRAME", "+MAINT")
+    d3_lo, _, d3 = lo("FULL", "+FRAME")
+    NO_FIGHT = bool(d1_lo >= -0.05 and d2_lo >= -0.05 and d3_lo >= -0.05)
+    fights = [name for name, l in (("+MAINT-MINIMAL", d1_lo), ("+FRAME-+MAINT", d2_lo), ("FULL-+FRAME", d3_lo)) if l < -0.05]
+    # collateral: does revision damage the UNCHANGED fact's content?
+    unchanged_full = [raw["FULL"]["content_ok"][i] for i in range(len(seeds))]
+    unchanged_norev = [raw["REVISION-OFF"]["content_ok"][i] for i in range(len(seeds))]
+    coll = list(paired_ci(unchanged_full, unchanged_norev))
+
+    COMPOSITION_HOLDS = bool(COMPOSES and ALL_LOADBEARING and NO_FIGHT)
+
+    tok = {
+        "Q1_COMPOSES": COMPOSES,
+        "Q1a_FULL>PHASE-ONLY": bool(q1a_lo > 0), "q1a_ci90": [q1a[1], q1a[2]],
+        "Q1b_FULL>FRAME-ONLY": bool(q1b_lo > 0), "q1b_ci90": [q1b[1], q1b[2]],
+        "Q1c_PHASE-ONLY_fails_order": q1c, "phase_only_order_ok": mean["PHASE-ONLY"]["order_ok"],
+        "Q1d_FRAME-ONLY_fails_content": q1d, "frame_only_content_ok": mean["FRAME-ONLY"]["content_ok"],
+        "Q2_ALL_LOADBEARING": ALL_LOADBEARING,
+        "Q2_maint": bool(q2_maint_lo > 0), "q2_maint_ci90": [q2m[1], q2m[2]], "path_maint": path_maint,
+        "Q2_frame": bool(q2_frame_lo > 0), "q2_frame_ci90": [q2f[1], q2f[2]], "path_frame": path_frame,
+        "Q2_revise": bool(q2_rev_lo > 0), "q2_revise_ci90": [q2r[1], q2r[2]], "path_revise": path_rev,
+        "Q2_bridge": bool(q2_bridge_lo > 0), "q2_bridge_ci90": [q2b[1], q2b[2]], "path_bridge": path_bridge,
+        "Q3_NO_FIGHT": NO_FIGHT, "fights": fights,
+        "d1_maint_ci90": [d1[1], d1[2]], "d2_frame_ci90": [d2[1], d2[2]], "d3_full_ci90": [d3[1], d3[2]],
+        "revision_collateral_ci90": [coll[1], coll[2]],
+        "COMPOSITION_HOLDS": COMPOSITION_HOLDS,
+    }
+    _res.update({
+        "prereg": "PHASE_FRAME_COMPOSITION_PREREG_2026-07-23.md @ e3ab7fc3",
+        "frozen_knobs": {"N": N, "P": P, "DELAY": DELAY, "N_EP": N_EP, "SEEDS": seeds, "E_FRAC": E_FRAC,
+                         "N_STREAM": N_STREAM, "P_NOISE": P_NOISE, "THETA": THETA, "fast": fast},
+        "manifest_hash": mhash,
+        "structural_check": {"phase_reader": msg_p, "frame_reader": msg_f,
+                             "su2_noncomm": su2_noncomm, "phase_commutes": phase_comm},
+        "mean": mean, "raw": raw, "tokens": tok,
+    })
+    save()
+    print("\nMEAN task: " + json.dumps({a: round(mean[a]["task"], 3) for a in ARMS}), flush=True)
+    print("TOKENS: " + json.dumps(tok, indent=1, default=float), flush=True)
+    print("DONE", flush=True)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--fast", action="store_true"); a = ap.parse_args()
+    print("NOTE (rule 2): no gradient-trained component in the composition path -- Hebbian phase memory + "
+          "fixed living-K flow + scale-restoration + SU(2) pairwise bank + discrete revision. Stated, not skipped.",
+          flush=True)
+    run(fast=a.fast)
+
+if __name__ == "__main__":
+    main()

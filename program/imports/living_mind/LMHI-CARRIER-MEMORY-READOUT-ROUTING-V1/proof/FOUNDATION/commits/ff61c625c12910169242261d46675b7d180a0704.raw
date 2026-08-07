@@ -1,0 +1,35 @@
+tree 573eab0fb7426643d6717b78c6484840f113682a
+parent 44b2b07bc0c3c5dc3e06b700cf475cf32f5a16eb
+author Michael <m.sharpe@project89.org> 1783319696 -0700
+committer Michael <m.sharpe@project89.org> 1783319696 -0700
+
+foundation: THE V14 LANGUAGE CAMPAIGN STAGED — master plan + EP-engine port spec + the §12.8 winding readout design (the scale-up program, gated end-to-end)
+
+V14_LANGUAGE_CAMPAIGN: the phased ladder with frozen GO/NO-GO gates between phases — P1 EP-port
+(gate: parity with the certified python vehicle) → P2 the readout (gate: beats the last_phase_delta
+MLP) → P3 the pre-registered SCALING CURVE (binding→composition→recursion→TinyStories→richer; the
+curve IS the deliverable) → P4 the v14 foundational run (EP-native, criticality-held, certified;
+both-way falsifiers incl. the honest fixed-kernel-ceiling outcome). Risk register with named
+tripwires. Fast-settle = the Tier-0 shared build.
+
+EP_ENGINE_PORT_SPEC — THE CENTRAL FINDING (feasibility HIGH): the engine ALREADY CONTAINS most of
+the port. The deployed K-update (parallel.rs:5242, dk_clr = eta·c_elig·delta_ih − decay) IS
+provably the FREE-PHASE-ONLY HALF of EP (EP_KURAMOTO §2.5); the exact nudge force is already wired
+as the canonical drive (:5043); the contrastive readout cos(Δθ) is already cached (:5185); the A9′
+phase flag (:4473) and the weighted Fiedler μ (spectral.rs:465) exist. The port = a settle-to-N*
+loop + the ±β symmetric nudged settles + the contrastive K-writer + 4 guards (A9′ cold-phase gate ·
+symmetric-mandatory · k_eff reciprocity [ledger Appendix A verbatim] · coherence gate + certified
+depth) + a frozen-ω probe window. ~900-1700 LOC concentrated in parallel.rs. Frozen parity gate
+(gradient cos ≥ 0.99, descent ordering, leak cert in Rust); explicitly NOT sold as backprop-
+replacement (Branch-4 temporal carry stays the named frontier); Phase-1 validates on phase-space
+targets to stay OFF the §12.8 readout confound. 8-item gap list dispatched: 5 closed-by-physics,
+5 build items, ω≠0 + off-equilibrium honestly OPEN.
+
+WINDING_READOUT_DESIGN: the chronic killer finally designed from proven theory — feature ladder
+(QLRO slow phase modes [T-MEM: the memory IS here] · PLM fingerprint [LM-05] · winding/circulation
+[cycle space] · Fiedler coordinates), readouts tiered by locality (ridge/EP-native/attention),
+both-way prereg (READOUT-WAS-THE-KILLER / FEATURES-DONT-HELP / PARTIAL) with the memory-control
+dissociation and anti-confound gate. Prototype smoked clean on the real critical substrate; the
+gated verdict grid is the remaining build. Proposed 2026-06-01 — the "never built" era ends here.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

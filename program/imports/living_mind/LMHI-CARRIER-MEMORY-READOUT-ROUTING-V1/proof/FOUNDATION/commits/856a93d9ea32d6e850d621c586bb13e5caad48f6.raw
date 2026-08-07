@@ -1,0 +1,31 @@
+tree df599d8006b78b7fc14414796f7284203ffcaab6
+parent a3922fe07cb17df431ae7e9b990ec25f20902163
+author Michael <m.sharpe@project89.org> 1785964483 -0700
+committer Michael <m.sharpe@project89.org> 1785964483 -0700
+
+renderer + vocabulary repair: derive the build slice, register the diagnostic tier, unstale the README, guard against re-promotion
+
+render_status.py --check was FAILING two ways: (1) it hardcoded 'no-op organ adapters only',
+which silently became false the moment the first adapter landed; (2) my own correction commit
+set a development_status the validator did not know, turning a stale-file failure into a
+RigError crash. Both repaired:
+
+- rig.py registers a THIRD tier, post_hoc_development_diagnostic_unpreregistered, naming exactly
+  what the 2026-08-05 review described (FATAL for the demonstration claim, PASS for the
+  mathematics), and now REQUIRES a diagnostic to disclose the defects barring it from being a
+  demonstration.
+- render_status.py derives the build-slice line FROM THE RECORDS. A generated board must not
+  contain a claim that no record can contradict. It now reads: 17 of 18 adapters no-op; wired:
+  BODY (u1_reciprocal_drift_seam, post_hoc_development_diagnostic_unpreregistered).
+- README no longer says every adapter is a no-op or that the U(1) adapter exposes no step
+  operation; both became false when BODY was wired. It states the tier honestly and points at
+  the correction.
+- test_substrate_seam asserted BODY == development_demonstration, encoding the retracted claim.
+  Converted into a GUARD AGAINST RE-PROMOTION.
+
+60/60 tests OK, rig --self-test PASS, render_status --check CURRENT, foundationctl check
+--strict PASS (413 events). Burned seeds retained as regression fixtures; they may not score
+the replacement experiment.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

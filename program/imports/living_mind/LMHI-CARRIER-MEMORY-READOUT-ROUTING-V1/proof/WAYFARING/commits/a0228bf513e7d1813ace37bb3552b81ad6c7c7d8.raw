@@ -1,0 +1,20 @@
+tree 678780baed7440290e859a97d9d2554cc510efbf
+parent 0085ff14e775322fa342dc1506a2eca0d8f93411
+author Michael <m.sharpe@project89.org> 1784445801 -0700
+committer Michael <m.sharpe@project89.org> 1784445801 -0700
+
+best-of-k verifier: lattice selection beats logprob by +0.194 (bootstrap CI [+0.069,+0.306]) — TEST-TIME UTILITY CONFIRMED
+
+Near-term-utility follow-up to static-vs-lattice: generated k=4 temp=0.8 samples/problem on
+Qwen3-0.6B-nothink-hardarith (the R3 cell with the strongest lattice read, +0.202 CONFIRMED),
+72 problems, pass@4=0.792, 50/72 resolvable (mixed-correctness) pool. LOPO-trained
+lattice+confound selection picks the correct candidate 59.7% of the time vs logprob-reranking's
+40.3% (self-consistency 51.4%, confound-alone 55.6%, random 41.1%) -- clears the frozen
+>0.05-margin-with-positive-CI bar decisively. Confound-alone already captures most of the gap over
+logprob (+0.153, "a trained classifier beats a raw heuristic"); the lattice's nonlinear
+equilibrium read adds a further +0.041 on top. Honest reading: the resonant verifier has real
+test-time selection value on this cell, beating both the standard logprob and self-consistency
+best-of-k baselines, though part of its edge is "any trained per-candidate model" rather than
+lattice-specific.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

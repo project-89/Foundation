@@ -1,0 +1,30 @@
+tree 9e111e3adfb014267abf99205346c4f3ebd77880
+parent ba0b4107be886dd4b175192f03dc40fd0f96f05a
+author Michael <m.sharpe@project89.org> 1777397052 -0700
+committer Michael <m.sharpe@project89.org> 1777397052 -0700
+
+Phase 1D-α calibration: --per-expert flag for MoE models
+
+Bumps llama.cpp submodule for the per-expert GGUF metadata keys.
+
+scripts/calibrate_activation_tau.py: adds --per-expert flag. When set,
+detects whether any layer has an MoE experts ModuleList; if yes, hooks
+each (layer, expert)'s gate_proj separately and accumulates per-expert
+activation distributions driven by the natural router. Computes
+tau[il, ie] as the target_sparsity quantile and k[il, ie] as
+round((1 - target_sparsity) * d_ff_per_expert). Skips per-expert
+calibration cleanly for dense models with a one-line warning.
+
+clr_optimize/sparse_mlp_ref.py: adds calibrate_tau_per_layer_per_expert
+plus a small _find_expert_list helper that probes the standard
+HF MoE attribute names (mlp.experts, mlp.routed_experts, etc.).
+Rare experts that don't accumulate enough samples (< 64) are left
+uncalibrated; runtime maps tau=0 to "dense for this expert".
+
+End-to-end verified on Qwen3-8B (dense): --per-expert correctly
+detects no MoE layers and produces the same per-layer tau/k as before.
+The per-expert path itself is unvalidated against a real MoE model
+locally — Gemma 4 26B-A4B-it would need re-download. The path will
+exercise during Phase 1D-δ benchmarks.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

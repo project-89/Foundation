@@ -1,0 +1,79 @@
+# COMPOSITION-REPAIR R2.1 — PREREG: carrier-corruption ablation (2026-07-23)
+
+**EXP-LT-217, dev tier. Committed ALONE and FIRST, BEFORE any execution. NO rung / capability /
+Lean / canon claim.** Branch `exp/EXP-LT-217-fable-geometric-transfer`; foundation canon untouched, read-only.
+
+## 0. Why this addendum exists — GT's PASS-NARROW closure
+The composition repair (`composition_repair.py` @ `91ad94dd`, prereg @ `ee3d0db0`) is scientifically
+accepted (advreview `eeab5ba4` = SURVIVES-NARROW). GT's ONLY open gap: the decisive severance evidence —
+the **carrier-corruption ablation** that proves each decoder reads the PHYSICAL CARRIER and not an ambient
+truth-local — ran only in `/tmp` and was NEVER committed. Only the reviewer's prose landed (`eeab5ba4`),
+and it may cover just one seed. This addendum makes that evidence **real, reproducible, and in-repo**,
+across all 6 seeds, with a committed harness, raw output, and an environment receipt.
+
+This addendum does NOT re-run the ladder, rebuild the repair, or expand scope. It adds one ablation harness
+and four custody/labeling records.
+
+## 1. The harness (committed here, PRE-EXECUTION)
+`scripts/analysis/composition_repair_corruption.py`. It **reuses the committed repair VERBATIM**: it
+`import composition_repair` and calls its `build_manifests`, `geometry`, `run_life`, `WIRING`, `SEEDS`,
+`N_EP`, `paired_ci`, and the decoders `read_order_su2` / `read_value_by_fact`. It does NOT modify
+`composition_repair.py`. Corruption is injected by rebinding the two module-level decoders on the imported
+module immediately before the FULL arm runs; the manifest and every other organ are byte-identical to the
+committed run (manifest SHA-256 `29d99ddc81ba1e40…`, verified at start).
+
+## 2. Corruption protocol (the two independent modes)
+The FULL arm is run over all 6 seeds × 16 episodes under two independent corruption modes:
+
+- **MODE-CARRIER** — corrupt the ACTUAL post-delay carriers. Just before decode, replace the real
+  post-delay SU(2) carrier state `a_state` AND the coupling matrix `K` with a corrupted carrier — in a
+  **constant** variant (fixed vector / fixed matrix) and a **randomized** variant (fresh random vector /
+  fresh random symmetric matrix). The real decode logic (`read_order_su2`, `read_value_by_fact`) then runs
+  UNCHANGED on the corrupted carrier. If the decode reads the carrier, its output must collapse to chance.
+- **MODE-CLAMP** — clamp each decoder's OUTPUT to a constant: `read_order_su2 → (0,1)`;
+  `read_value_by_fact → 0`.
+
+Under EITHER mode, if the decode were secretly reading a supplied answer (an ambient truth-local:
+`first/second`, `world_values`, `prereq`, `value_id`, `patterns[value_id]`), the corresponding output would
+NOT move. Collapse to chance therefore proves the decode reads the CARRIER, not an ambient truth-local.
+
+## 3. Pass rule (VERBATIM — reproduced byte-identically in the .py, rule 7)
+```
+PASS RULE (carrier-corruption ablation -- severance is PROVEN only if ALL of this holds):
+Run the committed repair's FULL arm over all 6 seeds x 16 episodes (manifest 29d99ddc, reusing
+composition_repair.py's helpers and manifest VERBATIM), under two independent corruption modes:
+  MODE-CARRIER: just before decode, replace the real post-delay SU(2) carrier state a_state AND the
+    coupling matrix K with a corrupted carrier (constant AND randomized variants); the real decode
+    logic then runs UNCHANGED on the corrupted carrier.
+  MODE-CLAMP: force each decoder's output to a constant (order -> (0,1); value -> 0).
+A per-seed output "COLLAPSES TO CHANCE" iff |mean - chance| < 0.10 AND the paired CI90 of the per-seed
+values against the chance constant straddles 0 (lo <= 0 <= hi), with chance = 0.50 for order_ok and
+chance = 1/6 for content_ok. MODE-CARRIER collapses iff BOTH the constant and randomized variants collapse.
+SEVERANCE_CONFIRMED := order_ok collapses to chance AND content_ok collapses to chance, under
+MODE-CARRIER AND under MODE-CLAMP (both decoders, both modes). Report the paired CI90 of the uncorrupted
+FULL baseline minus each corrupted arm (must be a large positive drop) and the raw per-seed values.
+DEFECT / SEVERANCE RE-OPENED := if under carrier corruption ANY output does NOT collapse to chance, an
+ambient truth-local is feeding that decode; the severance is NOT proven and must be reported plainly.
+```
+
+## 4. Statistics & provenance
+- 6 seeds × 16 episodes (SEEDS 0..5, N_EP 16), FULL arm only. Paired CI90 via `scaled_loop.paired_ci`
+  (n=10000, seed=0), the same estimator the repair uses.
+- Uncorrupted FULL baseline computed in the same process for the paired-drop comparison.
+- Raw per-seed values, run log, and an environment receipt (python / numpy versions, git SHA, manifest
+  hash) are all committed in-repo alongside the R2.1 results doc.
+- The harness is committed ALONE and FIRST (this prereg + the .py) BEFORE execution. Rule 6 ancestry:
+  the R2.1 results commit MUST be a child of THIS prereg commit.
+
+## 5. Scope corrections carried into the R2.1 results doc (recorded, NOT re-run)
+- **WIRED label:** revision receives the current true value label through `world_values`
+  (`composition_repair.py:209`) to GENERATE NOISY OBSERVATIONS — a WIRED categorical sensory channel =
+  SUPERVISED observation, NOT autonomous inference.
+- **GT #3 (GuardedTruth decorative):** plain truth remains available to the environment + scorer. The
+  accurate severance statement is: "Only the carriers convey pre-delay information into the agent's
+  decoders."
+- **GT #4 (maintenance scope):** maintenance is causally required for ORDER here; the experiment does NOT
+  cleanly prove value maintenance is unnecessary in general (content is measured AFTER revision; no
+  maintenance×revision factorial). Recorded as an open scope limit.
+
+Fresh review confirms R2.1 after execution. No self-approval.

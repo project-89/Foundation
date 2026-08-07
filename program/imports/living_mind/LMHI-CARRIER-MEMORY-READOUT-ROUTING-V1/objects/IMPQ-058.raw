@@ -1,0 +1,76 @@
+NOTE (rule 2): no gradient-trained component in the composition path -- Hebbian phase memory + fixed living-K flow + scale-restoration + SU(2) pairwise bank + discrete revision. Stated, not skipped.
+[struct] read_order_phase: OK (no frame symbol) | frame-reader-not-clean(expected): read_order_frame: references {'pairwise_write_read', 'logU', 'emb', 'sign', 'FR'}
+[algebra] ||U_AB - U_BA||=1.5270 > 0  ;  phase-sum-commutes=0.0e+00  => U(1) fails order by algebra
+[manifest] hash=e831adf014861714 (identical world+noise for every arm)
+  [seed0] MINIM=0.09 +MAIN=0.25 +FRAM=0.28 FULL=0.62 MAINT=0.34 FRAME=0.56 PHASE=0.56 FRAME=0.22 BRIDG=0.19 REVIS=0.28
+  [seed1] MINIM=0.09 +MAIN=0.19 +FRAM=0.22 FULL=0.28 MAINT=0.12 FRAME=0.22 PHASE=0.22 FRAME=0.19 BRIDG=0.06 REVIS=0.22
+  [seed2] MINIM=0.12 +MAIN=0.16 +FRAM=0.31 FULL=0.53 MAINT=0.38 FRAME=0.25 PHASE=0.25 FRAME=0.22 BRIDG=0.31 REVIS=0.31
+  [seed3] MINIM=0.06 +MAIN=0.09 +FRAM=0.28 FULL=0.47 MAINT=0.47 FRAME=0.28 PHASE=0.28 FRAME=0.16 BRIDG=0.22 REVIS=0.28
+  [seed4] MINIM=0.16 +MAIN=0.25 +FRAM=0.41 FULL=0.88 MAINT=0.62 FRAME=0.59 PHASE=0.59 FRAME=0.12 BRIDG=0.38 REVIS=0.41
+  [seed5] MINIM=0.28 +MAIN=0.28 +FRAM=0.44 FULL=0.84 MAINT=0.81 FRAME=0.53 PHASE=0.53 FRAME=0.19 BRIDG=0.50 REVIS=0.44
+/Users/parzival/workspace/oneirocom/project89/worktrees/fable-geometric-transfer/06_intelligence/coherence_lattice/coherence-lattice-compression/scripts/analysis/phase_frame_composition.py:300: RuntimeWarning: Mean of empty slice
+  mean = {a: {k: float(np.nanmean(raw[a][k])) for k in raw[a]} for a in ARMS}
+
+MEAN task: {"MINIMAL": 0.135, "+MAINT": 0.203, "+FRAME": 0.323, "FULL": 0.604, "MAINTENANCE-OFF": 0.458, "FRAME-OFF": 0.406, "PHASE-ONLY": 0.406, "FRAME-ONLY": 0.182, "BRIDGE-SHUFFLED": 0.276, "REVISION-OFF": 0.323}
+TOKENS: {
+ "Q1_COMPOSES": true,
+ "Q1a_FULL>PHASE-ONLY": true,
+ "q1a_ci90": [
+  0.125,
+  0.265625
+ ],
+ "Q1b_FULL>FRAME-ONLY": true,
+ "q1b_ci90": [
+  0.2760416666666667,
+  0.5729166666666666
+ ],
+ "Q1c_PHASE-ONLY_fails_order": true,
+ "phase_only_order_ok": 0.59375,
+ "Q1d_FRAME-ONLY_fails_content": true,
+ "frame_only_content_ok": 0.18229166666666666,
+ "Q2_ALL_LOADBEARING": true,
+ "Q2_maint": true,
+ "q2_maint_ci90": [
+  0.078125,
+  0.21354166666666666
+ ],
+ "path_maint": true,
+ "Q2_frame": true,
+ "q2_frame_ci90": [
+  0.125,
+  0.265625
+ ],
+ "path_frame": true,
+ "Q2_revise": true,
+ "q2_revise_ci90": [
+  0.1875,
+  0.3697916666666667
+ ],
+ "path_revise": true,
+ "Q2_bridge": true,
+ "q2_bridge_ci90": [
+  0.2604166666666667,
+  0.40625
+ ],
+ "path_bridge": true,
+ "Q3_NO_FIGHT": true,
+ "fights": [],
+ "d1_maint_ci90": [
+  0.03125,
+  0.10416666666666667
+ ],
+ "d2_frame_ci90": [
+  0.07291666666666667,
+  0.16145833333333334
+ ],
+ "d3_full_ci90": [
+  0.1875,
+  0.3697916666666667
+ ],
+ "revision_collateral_ci90": [
+  0.1875,
+  0.3697916666666667
+ ],
+ "COMPOSITION_HOLDS": true
+}
+DONE

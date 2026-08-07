@@ -1,0 +1,40 @@
+tree 103e73f968e0c32a9a2574b8c6a2e220d6a1eccb
+parent cc2df8762eb7a274854e339ce3d26d06874b0dfb
+author Michael <m.sharpe@project89.org> 1783625694 -0600
+committer Michael <m.sharpe@project89.org> 1783625694 -0600
+
+foundation: FROZEN TOKEN — W2-STANDS. Fixing the input map alone does NOT break the separation wall. This CORRECTS my own claim of an hour ago.
+
+THE VERDICT (gate armed, pre-cert two-sided PASS first, scramble controls at floor):
+  intervention (M-1) supervised decode = 0.575  vs chance 0.125   → sup_lift_ok = TRUE
+  scale-robust adj-recovery            = 0.053  vs DG anchor 0.026 → recov_lift_ok = FALSE (margin 0.15 unmet)
+  scramble_recovery 0.0100 · scramble_grown 0.0078 (controls at floor ⇒ the M-1 mechanism is isolated, real)
+  ⇒ FROZEN TOKEN: W2-STANDS
+
+THE SPLIT THE TOKEN EXPOSES (the rig's own words): "a trained probe reads the settled readout (a W3-
+decodability effect) but the settle DESTROYS the unsupervised-clusterable GEOMETRY — the SEPARATION (W2)
+wall stands EVEN THOUGH THE INFO IS LINEARLY PRESENT." So W2 is not "information absent." It is
+"geometry not clusterable." A supervised probe pulls the classes apart at 4.6× chance; nothing unsupervised
+can, because the settle contracts the classes together.
+
+I OVERCLAIMED, AND THE RIG CORRECTED ME. On the diagnosis I said "W2 is an input problem — the substrate
+was fed noise — and this retroactively confounds a large fraction of the mind-side negatives." The first
+half is CONFIRMED (golden 0.118 ≈ chance vs M-1 0.538 AT THE DRIVE). The inference was WRONG: fixing the
+input map is NECESSARY BUT NOT SUFFICIENT. The negatives were run on a meaning-blind input — but repairing
+that does not rescue separation. W2 = INPUT-MAP **AND** CONTRACTION, jointly.
+
+AND THE THEORY PREDICTED THIS BEFORE THE RUN. DRIVE_MAPS derived the design equation: the drive map must
+OVER-SEPARATE concepts ~20× to survive the MEASURED ~18× settle contraction (G_emp≈0.05). M-1 does not
+over-separate 20×, so the contraction eats it. A derived inequality called the outcome of the experiment
+that then falsified my prose. The binding⊥separation trade-off law (|λ_bind|·G ≈ ‖H_FS‖) is doing real
+predictive work.
+
+NEXT (now precisely specified, not guessed): the drive map must clear the contraction budget. Either
+over-separate at injection (~20×), or reduce the contraction (the op-point is already ordered/stiff — and
+S3 showed separation is monotone-increasing in coupling), or key the readout on the SOFT modes the settle
+does not crush (DRIVE-SOFT-ALIGNMENT / CEI-2). The ω channel is CEI-2-automatic but is NOT EP-clean
+(diagonal non-periodic tilt; kuramoto_bddBelow fails) — that tension is now the sharpest open design fork.
+
+Also committed: Cancellation.lean docstring correction (comment-only; gate re-verified).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

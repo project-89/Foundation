@@ -1,0 +1,17 @@
+tree caf96873b11636c55de616552d2d256d620659eb
+parent 18be15f9c7c0472885e0ef4ce13c8ef665753559
+author Michael <m.sharpe@project89.org> 1784742262 -0700
+committer Michael <m.sharpe@project89.org> 1784742262 -0700
+
+learnable-novelty/epiplexity RESULTS: anti-collapse mechanism CONFIRMED, escaping collapse still does not predict
+
+Eq-9 faithful epiplexity S^phi (gradcheck +1.00000, 3/3) HOLDS separation at random-init (0.431, all 6 seeds)
+- provably non-degenerate by construction - but held-out probe is dead/negative (p1w -0.056 vs no-learn).
+InfoNCE_local (LP family) is the only arm moving the separation-invariant probe (p1w +0.074 vs shuffle
+CI[+0.018,+0.133], +0.050 vs no-learn CI[+0.025,+0.073], 4/6) but re-collapses partially (sep 0.534).
+Both-conditions test FAILS: no arm holds separation AND moves the probe. NONDEGENERATE decollapse-vs-gain
+anti-correlation reproduced within one principled family with exact gradients + paired CIs. Estimator
+validated by separate criticality controls (structured 22.1 >> shuffle 10.9 > noise 2.4 ~ collapse 2.4).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

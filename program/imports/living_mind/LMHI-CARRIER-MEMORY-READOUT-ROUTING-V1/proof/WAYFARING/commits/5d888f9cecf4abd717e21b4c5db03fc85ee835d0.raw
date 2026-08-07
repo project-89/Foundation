@@ -1,0 +1,36 @@
+tree d66a94503dbf65dc0b83e1106e06cbd4acb1cf68
+parent b44d97f69c3cef90c9d8205264e14de75dbd9738
+author Michael <m.sharpe@project89.org> 1778561654 -0700
+committer Michael <m.sharpe@project89.org> 1778561654 -0700
+
+test: persistence round-trip integration harness — 10 surfaces audited
+
+Tests catch the "validates in isolation, fails on save/load round-trip"
+failure class that produced the 2026-05-11 canonical_fp incident.
+
+Coverage:
+  ✓ FlashEntry::fingerprint_canonical (regression for bug #1)
+  ✓ FlashEntry::pos
+  ✓ FlashEntry::tilt
+  ✓ FlashEntry::layer_idx / head_idx
+  ✓ FlashEntry::k_patch (u8-quantized, with tolerance)
+  ✓ FlashEntry::b_succ_horizon (documents known limitation — bug #4 needs
+     versioned format)
+  ✓ BridgeSnapshot counters (store/retrieve/inject)
+  ✓ MouthState (30+ fields including projector weights, accumulator,
+     templated questions)
+  ✓ BSuccState (17 fields including KQ/Phase/Amp source projectors,
+     blend_weights, prev_theta/amplitude)
+  ✓ SparseGraph (L1 structural memory)
+  ✓ full_pipeline_canonical_write_save_load_retrieve — end-to-end:
+     create bridge → write 20 canonical entries → save compact snapshot
+     → load via read_from → restore_from_snapshot → retrieve → assert
+     non-trivial top_sim. Would have caught the entire 3-bug stack from
+     today if it had existed.
+
+Remaining gap: private snapshot types in train_metal.rs (TrainingMetricsSnapshot,
+AdaptiveSleepSnapshot, GrowthResumeSnapshot, etc.) not yet covered —
+requires either pub-promotion to lib or in-bin cfg(test) module. Schema
+inventory captured separately as canon doc.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

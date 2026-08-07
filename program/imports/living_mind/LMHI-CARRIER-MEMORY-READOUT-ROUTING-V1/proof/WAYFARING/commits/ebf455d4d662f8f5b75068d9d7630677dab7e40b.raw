@@ -1,0 +1,37 @@
+tree a50f72d93f415737e7cc633da81a6aa223388dca
+parent 17d037484eb773c8751ff2d56c74e4ca7a5eda96
+author Michael <m.sharpe@project89.org> 1785398248 -0700
+committer Michael <m.sharpe@project89.org> 1785398248 -0700
+
+v0.3 stage 3: the 101-row index with typed links and full immutable identities
+
+Referee repair items 3, 5.
+
+101 rows CONSERVED from the pinned v0.2 blob f241c99a; the validator enforces row
+conservation against it, so nothing can be invented or dropped. 85 mapped / 16
+explicitly unassigned preserved, the unassigned now carrying a typed class
+(instrument_infra 11, application_layer 4, architecture_gap_no_write_rung 1) instead
+of prose.
+
+IDENTITIES (F3). 96 of 101 pointers bound to full repo_id + 40-hex commit + path +
+blob_oid + sha256 + bytes, every leg verified by git at build AND at validation. The
+5 that cannot be bound carry authority `none` and an explicit unresolvable_reason:
+GIT_FALSIFIER, QUADRATURE_2PI, A9_NOISE, LANGEVIN_FIX, V17_SPIKE. No abbreviated
+commit survives as an identity; the legacy 8-char value is retained separately as
+legacy_abbrev_commit with no authority.
+
+ADJUDICATION SEAL. sha256 f16bfa6ae89560192010707a265707a3f93dff3cd85f0b810bac058d157e7a4d
+over the 100 sorted canonical link tuples (row_id, target_rung_id, relation,
+polarity, counts_toward_gate, scope). It enforces CUSTODY of a human adjudication,
+not its correctness - declared in the prereg before the suite existed.
+
+ROUTING/LINKAGE RECONCILIATION. Capability-goal routing and architecture-rung linkage
+are independent relations; treating them as equal would have hidden a finding. Five
+rows belong to a capability goal while NO rung predicate can receive them: WINDING_Q1
+(write stiffness) and the four transformer-stack rows. Each divergence must name a
+declared gap, and the reverse direction (links without a goal) is FATAL.
+
+Full validator run on the complete object set: 5/5 layers PASS, 0 rungs closed,
+0 rows receipted, 0 links counting toward a gate.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

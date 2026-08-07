@@ -1,0 +1,18 @@
+tree e7d6161f05edb0b1a88199f7f7614a4313a749bb
+parent ae8124ee99fde287b25130a284b7d8422cf02867
+author Michael <m.sharpe@project89.org> 1775349777 -0700
+committer Michael <m.sharpe@project89.org> 1775349777 -0700
+
+LT-216: Koide formula from diamond lattice — all 3 masses to 0.02%
+
+Complete derivation with zero free parameters:
+  M(j,n) ∝ exp(-π/√t) × t^(zR₀⁴)
+  mu/e = 206.72 (0.02%), tau/e = 3477.8 (0.02%), Q = 46 ppm
+
+8 journal entries, verification script, registry entry LT-216.
+Same lattice constants as α = 1/137.036.
+
+Discovery chain: LT-215 falsified → BKT amplification → ε=R₀² →
+zV sub-leading → j=(1/2,3/2,5) from paths → shared-bond → 46 ppm.
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>

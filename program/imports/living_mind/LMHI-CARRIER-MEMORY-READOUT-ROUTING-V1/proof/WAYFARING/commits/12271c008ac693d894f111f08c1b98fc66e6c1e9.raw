@@ -1,0 +1,54 @@
+tree 07cdc6cd7627e13ef3b06b3c2068bfd7f157fda0
+parent fc3bb6e0068dd76470d6b8e55091159a2ccde6f3
+author Michael <m.sharpe@project89.org> 1785399044 -0700
+committer Michael <m.sharpe@project89.org> 1785399044 -0700
+
+F4 gate RESULT + joint F3/F4 receipts: CARRIER-INELIGIBLE for the substrate-search carrier, CARRIER-ELIGIBLE for the design's own
+
+Run of the frozen instrument committed at 3d67af76 (verified strict ancestor). Two carrier families
+were gated because the record names two different objects and nothing reconciles them.
+
+FAMILY A -- two anchored C9(w=2) rings on one L=22 twisted-XY torus at K_int=0.9, the winning cell of
+foundation/docs/SUBSTRATE_MULTISTABILITY_SEARCH_2026-07-17.md:
+
+  F4 = CARRIER-INELIGIBLE (failing E3). 550 continuations (50 branch-seeded + 500 random ICs), all
+  converged, all strict minima, 396 certified. Joint winding-label graph: V=8, E=13, b1=6, max
+  out-degree 3, and ZERO directed cycles through >= 3 distinct labels in 480 noise kicks up to
+  sigma=pi. gershgorin_all_positive False on every cell, as in the source sweep.
+
+  The decisive numbers are in the post-hoc (separate file, CHANGES NO TOKEN), which removes an
+  artifact of the gate's own labeller (it bucketed states whose three band copies disagreed on the
+  winding number into one 'NC' class per ring; 6 of the 8 nodes contained one). Restricted to the
+  169/173 certified roots where the holonomy IS single-valued:
+    * well-posed per-ring winding alphabet = {0,1}, SIZE 2 -- against F4's own bar of >= 4 and the
+      design's assumed 5. This is a basin-structure fact, independent of any dynamics.
+    * well-posed joint graph: V=4, E=4, b1=1, ZERO directed cycles of length >= 3.
+    * (0,0) is an ABSORBING SINK: no kick at any amplitude including sigma=pi ever left it for
+      another well-posed label (post-hoc 55 self / 0 exits; the gate's independent census 58 self,
+      1 to an ill-posed state, 0 exits). Clause (iii)'s A3 (>= 30 label returns, >= 4 labels each
+      revisited >= 3 times) is therefore unsatisfiable by construction of the escape structure.
+    * Z2-mirror tests all False: this is NOT the previous carrier's mirror-pairing defect, it is a
+      low-multiplicity alphabet with a monotone absorbing flow.
+  Two further findings: the substrate search's 8-vs-7 basin preference for K_int=0.9 does not survive
+  translation into the observable NAR-1 would use (37 decoded-tuple labels collapse onto 8 winding
+  labels at K=0.9, 39 onto 9 at K=0.3); and "each ring alone, seam off" is NOT CONSTRUCTIBLE on this
+  carrier (the halves are coupled through the medium on adjacent torus rows), which independently
+  breaks F10's theorem corner and clause (iv)'s leg ablations here.
+
+FAMILY B -- the two N=12 frustrated Kuramoto rings the NAR-1 design's own section 1.1 specifies:
+
+  F4 = CARRIER-ELIGIBLE, no failing clause. 500 random ICs per ring, all converged and strict minima
+  with the rigid-rotation zero mode quotiented out; 4 certified basins per ring (labels {-1,0,1,2},
+  holonomy residual exactly 0.0, Phi/2pi = 0.35 and 0.29 so psi0 is not pure gauge). Joint escape
+  digraph: V=16, E=48, b1=33, >= 200 directed cycles of length >= 3, max out-degree 6, no Z2-mirror
+  structure. Narrowed honestly: the design claims 5 labels per ring and 500 ICs found 4, with q=2 at
+  only 7/500 and 3/500 of the basin mass -- the bar is met exactly, with no margin.
+
+Joint receipts doc: docs/analysis/NAR1_F3F4_GATES_2026-07-30.md. Bottom line recorded there:
+NAR-1 may NOT proceed to prereg -- not on the carrier named in the task framing (F4 rejects it) and
+not on the observable as written (F3 = OBSERVABLE-DEGENERATE at 7c362a00). The design's own section
+1.1 carrier is the one that survives, and the five specific amendments F3 forces are enumerated with
+numbers attached. foundation/ was touched READ-ONLY throughout; the dirty main checkout was not
+touched; no git security configuration was read or changed.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

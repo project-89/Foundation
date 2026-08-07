@@ -1,0 +1,14 @@
+tree 5f92f8e48264cd3b25de10261b84d60788ca7048
+parent adc2240664f27932bc2d66d829763b96167b26da
+author Michael <m.sharpe@project89.org> 1784770304 -0700
+committer Michael <m.sharpe@project89.org> 1784770304 -0700
+
+revision-loop: GT milestone 3 -- targeted belief REVISION with authority (all Q1-Q5 pass)
+
+Detect staleness (wired comparator, det 0.93 vs 0.00, fa 0.056) -> targeted revision
+(accC 1.00 vs no-revise 0.00) -> no collateral (others 1.00->1.00; global-refit witness
+1.00->0.33) -> authority/no-resurfacing across delay+restart (0.00 vs 1.00) -> clean
+re-revision. revise-in-place and supersede-via-authority both decisive. gradcheck +1.0000.
+Dev-tier, no rung.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

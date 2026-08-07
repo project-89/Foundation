@@ -1,0 +1,32 @@
+tree 1c70046744ee897c5ca2a3cb72b28faaf75b2be7
+parent 4835135d8570f92a60b20f44954e3e8aa7faea9c
+author Michael <m.sharpe@project89.org> 1783575602 -0600
+committer Michael <m.sharpe@project89.org> 1783575602 -0600
+
+foundation: ROLLING-EP PREREG committed (referee READY-TO-BUILD + 4 enhancements folded, no guard weakened) — THE UNIFICATION RIG: EP-learning-over-time = rolling-relaxation generation. The first rig that asks the substrate to LEARN TO SAY THE NEXT WORD.
+
+MECHANISM (two-timescale): each token = a drive/clamp → free sites SETTLE (the kernel binding atom,
+BindingRelaxation.lean) → readout emits → slow K descends the stream-averaged F̄ via the finite-T EP
+contrast (FiniteTempEP, GAP-2 CLOSED). The past lives in STATE (settled θ + slow K), NOT a window —
+temporal credit must flow through the state, not a re-read buffer.
+
+THREE both-way FROZEN questions: Q1 TEMPORAL-CREDIT (the crux — does the slow K learn a sequential
+dependency within-settle-only EP cannot: ROLLING-EP-LEARNS-TIME / TEMPORAL-CREDIT-FAILS / UNRESOLVED)
+· Q2 GENERATION (runs FREE, no teacher-forcing: GENERATES / NO-BETTER-THAN-BASELINE / DEGENERATE-
+COLLAPSE) · Q3 READOUT (emergent-from-settle vs bolted-MLP at matched capacity). FIVE controls:
+within-settle-only (both carriers off) · shuffled-time (decisive — must kill the temporal edge) · BPTT
+ceiling (the residual = the honestly-quantified carry-deficit, NOT a failure) · contraction/stability
+guard · θ-CARRY-ON/CROSS-TIME-K-OFF (the new decomposition arm — splits a win into CREDIT-RIDES-
+STREAM-K vs CREDIT-IS-STATE-PERSISTENCE, so a win points at the STATED novelty not mere persistence).
+Q2 scored on GRAMMAR constraint-satisfaction (exposure-bias-safe), H_collapse=0.05·H_unigram frozen,
+collapse checked FIRST. Held-out temporal generalization scored; anti-PPL metric pre-cert.
+
+HONESTY (load-bearing): the two-timescale theorem T4 is OPEN — this tests the MECHANISM empirically
+BEFORE the theorem. And the strongest PRIOR (EP_VEHICLE_VERDICT BRANCH-4: EP 0.637 < BPTT 0.720,
+carry-localized) leans toward TEMPORAL-CREDIT-FAILS — stated at FULL STRENGTH, Q1 frozen both-way
+anyway, with the three honest reasons it stays open (planted dependency makes the carry necessary;
+stream-averaged K ≠ per-block EP; the discrete basin-selection credit route was never probed by the
+smooth BPTT-vs-EP comparison). Toy-scale (agreement-across-distractors grammar) FIRST; language-scale
+gated behind (V14 Phase-1). Fires after the rig is built + smoke-gated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

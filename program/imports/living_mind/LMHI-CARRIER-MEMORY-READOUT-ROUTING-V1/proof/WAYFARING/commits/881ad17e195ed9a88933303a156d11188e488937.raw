@@ -1,0 +1,34 @@
+tree 5881e26a114acc1969387b32c9ec21e6b3cd9f80
+parent 1a78d9aae70a9a6b83dd444e8d15330a235560c5
+author Michael <m.sharpe@project89.org> 1777400776 -0700
+committer Michael <m.sharpe@project89.org> 1777400776 -0700
+
+Phase 1D-β/γ/δ: MoE-experts fused sparse kernel wire-up complete
+
+Bumps llama.cpp submodule for three commits closing out Phase 1D's
+implementation:
+  385f1d5a4  Phase 1D-β + γ: kernel + ggml op + Metal dispatcher
+  a1e971b94  Phase 1D-δ: build_moe_ffn integration
+
+Phase 1D ships the MoE-experts variant of the Phase 1C fused sparse-
+quant pattern. New ggml op GGML_OP_CLR_MUL_MAT_ID_SPARSE +
+kernel_mul_mv_id_q3_K_f32_sparse combines per-token expert selection
+(mul_mat_id pattern) with per-(token, expert) top-k column selection
+(Phase 1C pattern). build_moe_ffn detects MoE-aamlp-decode and routes
+Q3_K experts through the new op when (a) per-(layer, expert)
+activation_k metadata is loaded, (b) we're on a decode step, and
+(c) the path is the separate gate/up variant.
+
+Regression-tested on dense Qwen3-8B Q3_K_M (M1 Max):
+  dense:           39.7 t/s  (matches pre-1D 39.4 ± 0.48)
+  Phase 1C aamlp:  32.3 t/s  (matches pre-1D 31.6 ± 1.22)
+The MoE path doesn't fire on dense models (clr_has_activation_k_per_
+expert == false) so behavior is unchanged.
+
+Production benchmark on Gemma 4 26B-A4B-it Q3_K_M (the actual +18%
+target) is pending: model not cached locally; would require re-
+downloading the source safetensors (~52 GB), running per-expert
+calibration on 30 layers × 116 experts (multi-hour on MPS), converting
++ quantizing, then benching. That's the next decision point.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

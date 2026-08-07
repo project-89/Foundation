@@ -1,0 +1,43 @@
+tree 93b41f2dc3410d0e59ab6ae11fd0a4431554b2e8
+parent c004771ad63b2b3aefa8b736a95ecebd6418adbe
+author Michael <m.sharpe@project89.org> 1785564916 -0700
+committer Michael <m.sharpe@project89.org> 1785564916 -0700
+
+CATALOGUE-CONVERGENCE-1 DESIGN REVIEW (internal dry-run): DESIGN-DEFECT, 8 fixes, no redesign
+
+Internal adversarial review of the prereg @ c004771a, before GPT's external review. NOTHING RUN.
+
+PASSES (independently re-derived at source, not taken from the prereg): the anti-WG2 physical
+identity guard -- bonds are provably seed-shift-invariant (build_scaffold, site_map_for and
+gen_ring are all RNG-free; UNCON_SEED_BASE reaches only ss.full_seed's theta0 at
+steer_integration.py:193); the uncapping mechanism (build_catalog caps nothing; the 8 named
+caller sites verified line-for-line); the refusal to widen the q-window via bb.M_VALUES (which
+IS in the Hamiltonian at build_scaffold:452); stride=1 at every rung; the monotone-nesting
+argument; every cell-provenance number in the census table (13/13 vs write_gate_2.log) and the
+histogram (re-tallied, exact); the anchor's n_full_catalog=8 disclosure (imagination.py:91 calls
+build_catalog UNSLICED -- the cap really was non-binding there).
+
+DEFECTS -- the two serious ones are the erratum's own error recurring one level down:
+F1 undisclosed SECOND cap: basin_creation.hold_targets truncates at n (=TIER_A_TARGETS=16), inside
+   the very quantity this experiment de-caps. Consequence verified 40/40 in write_gate_2.log:
+   len(tgts) = min(n_swaps,16) exactly, so WG2's Tier-A leg 3 was ENTAILED by leg 2 -- two legs,
+   not three. (Fact about the record; re-adjudicates nothing.)
+F2 denominator counts search parties as cells: the 13 census cells are 7 Hamiltonians, and the 6
+   cap-reaching cells are 3. Also the free unexploited asset: 4 cells share (1,1) and 3 share
+   (2,2), so cross-party B5-union EQUALITY on identical bonds is a zero-cost falsifier stronger
+   than Method B (which shares ss.converge's descent map).
+F3 CENSUS-SATURATES prose over-claims past its unit (value tuples); budgets miscalibrated against
+   the prereg's own read-list (3->8 counts on bit-identical bonds; <=1/3 cross-party overlap).
+F4 B5 may be VACUOUS (converge breaks at grad_tol, so only non-converged continuations can change)
+   while SATURATION requires it; and its cost is unbounded until the non-convergence fraction is
+   piloted.
+F5 Method B's jitter arm is seeded FROM Method A's union -- A-conditioned, not independent.
+F6 the 0.30 threshold is mis-provenanced (steer_integration.py:67 is inert; the operative use is a
+   full-state L2 at substrate_search.py:261, ~22x tighter) and its justification has a units error.
+F7/F8 precision repairs + report the novel-FRACTION, not the raw part-swap count.
+
+Verdict: DESIGN-DEFECT. F1-F4 must fix; all committable as one amendment. No experiment was run,
+no runner written, no cell built, no number exists.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

@@ -1,0 +1,25 @@
+tree 4e6249b1ac0c8ffef429d620ba4641c1cc383bc5
+parent 0d0316aeae1c5c82f6cf6ce97bc9bb6eb1928f67
+author Michael <m.sharpe@project89.org> 1777696417 -0700
+committer Michael <m.sharpe@project89.org> 1777696417 -0700
+
+apr86 launcher: granularity v1 verification on apr51 substrate
+
+5000 additional steps from apr51/step_170000_no_bridge with all
+three new granularity flags ON:
+  --bridge-pos-window-tokens 8
+  --bridge-saliency-gate
+  --bridge-tilt-pad-dim 500
+
+Saves checkpoints so we get a bridge_snapshot.bin to run the
+fingerprint diagnostic against and compare to apr81 v2 step_085000
+baseline (apr81 v2 ran without these flags).
+
+Predicted differences:
+- pos pairwise cos drops below 0.487 (event-scale = more variance)
+- tilt cos sim becomes computable on most pairs (consistent dim)
+- archive larger or comparable (saliency triggers add stores)
+
+Wall: ~1-1.5hr at shared Metal w/ apr81 v2.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

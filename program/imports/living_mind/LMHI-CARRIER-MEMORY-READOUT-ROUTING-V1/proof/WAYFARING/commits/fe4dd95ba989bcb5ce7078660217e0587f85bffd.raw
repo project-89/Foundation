@@ -1,0 +1,112 @@
+tree 6bbdf83bd124d186afcb1606681dbcf0dfd64e77
+parent 77409a9f18f4a908afcc3d98998273a2fc005005
+author Michael <m.sharpe@project89.org> 1785618096 -0700
+committer Michael <m.sharpe@project89.org> 1785618096 -0700
+
+CC-1 RECOVERY AMENDMENT (alone, code-free, NOT RUN): disclose the two pilot entries, BURN ((4,4),6006) and cell_slot 99, resolve plateau semantics
+
+Implements the external (GPT) BUILD review's verdict on `scripts/analysis/catalogue_convergence_1.py`
+@ `1db121c2`, SHA-256 `ba2cd2de49eb38653669c4af3008b3d905cfa273c0abb061cab0a2da424d2fe3` --
+HOLD, executable bytes rejected, science preserved -- as
+`docs/analysis/CATALOGUE_CONVERGENCE_1_RECOVERY_AMENDMENT_2026-08-01.md`, the FIFTH pinned contract
+document.  No prior document is edited in place; ONE file; code-free; committed BEFORE the code that
+implements it.  The review's PASSes (four-document ancestry and hashes, lawful sub-clause retirement,
+injective seed mapping, 10+10 split) are recorded, not re-litigated; its condition on sigma=1.20
+("no new scale introduced") is adopted as binding on the write-up and `METHOD-B UNSTRUCTURED
+RE-JITTER SIGMA` is NOT replaced.
+
+  B1  THE DISCLOSURE, adopted into the contract chain.  The `1db121c2` commit body's DISCLOSURE
+      paragraph is quoted VERBATIM (read via `git show 1db121c2 -s --format=%B`), beside build check
+      #3's whole-worktree artifact-absence confirmations (:63-65, :340-346, :561-565) and a third
+      re-check run for this document.  The blanket "nothing ran" claims carried by the runner header,
+      the METHODS AMENDMENT banner and all three build checks are FALSE as statements about the
+      runner's executable paths and are RETRACTED.  The only permitted form is now: ENTERED TWICE,
+      THE B4 BATCH STARTED, KILLED AT ABOUT TWO MINUTES TWENTY SECONDS, NO ARTIFACT SURVIVED,
+      INTERMEDIATE BYTES UNKNOWN.  Three things are NOT known and are asserted in neither direction:
+      whether both entries reached B4, how long the first ran, how many continuations either
+      consumed.  That is why the remedy is a burn and not an accounting.
+  B2  THE BURN.  `((4,4), 6006)` is retired as the cost-pilot cell and its search stream is burned --
+      both its Method-A stream at `UNCON_SEED_BASE = 424251 + 6006` and its Method-B `cell_slot` 99
+      band.  Slot 99 leaves the reachable domain permanently; its two seed bands
+      (1009900000000-1009925913007 jitter, 1019900000000-1019900000199 unstructured) become
+      unreachable by construction under a new `CC1-BURNED-STREAM-SLOT` abort.  New pilot =
+      `((4,4), 7207)` -- SAME disjoint Hamiltonian, NEXT shift (6006 + 1201, carried by no
+      realization), FRESH stream slot **98**, assigned from the top of the field descending so the
+      scored blocks 0..18 stay free to grow upward (ascending slot 19 rejected: it abuts the fresh
+      block DF-1 deliberately kept the pilot away from).  The new pilot's continuations are EXACTLY
+      disjoint from the burned ones: bases differ by 1201, the rep stride is 1000, and the widest
+      window's combo offsets span [8,72], so composing 1201 needs 201 or -799 and neither is
+      reachable.  `FRESH HAMILTONIANS` names the pair and never a shift, so it is untouched.
+  B3  PLATEAU SEMANTICS -- REDEFINED, name KEPT.  Amendment-2's `FROZEN-SEARCH-PLATEAU` had a
+      four-clause body examining only final independent evidence and a trailing sentence of unbounded
+      scope ("ANY NEW CERTIFIED TUPLE ... any batch"), so B1-B4 growth defeated plateau even when B5
+      and both Method-B arms added nothing.  The replacement scopes admissibility to the FINAL
+      evidence sources, promotes the long-iteration diagnostic to a numbered clause (5) -- the
+      anti-favourable choice, since it makes the study's only negative component harder to obtain --
+      and states that GREW THEN PLATEAUED is an allowed outcome, that `SEARCH-UNION-GROWS` and
+      `FROZEN-SEARCH-PLATEAU` may BOTH fire, and in what exact words the joint result must be read.
+      Renaming to FINAL-BATCH-PLATEAU was considered and REJECTED: the name was never the defect
+      (the string's own meaning sentence already said "final independent batches"), and a rename
+      cascades into four further frozen strings (`OUTCOME VECTOR`, `INCOMPLETE`,
+      `CENSUS-BUDGET-EXHAUSTED`, `METHOD-B UNSTRUCTURED RE-JITTER SIGMA`) purely to change a label.
+      E1 is intact: any drift-void -> INCOMPLETE -> plateau unavailable, now written into clause (1).
+  B4  CATALOGUE-YIELD = A UNION B, COMPUTED AFTER METHOD B.  At source the runner computes
+      `catalogue_yield` and both downstream yields from the Method-A union at `:2412-2435` and only
+      calls `method_b` at `:2455`, so a Method-B discovery was DETECTED (`method_b_minus_a_by_arm`,
+      `:2470`) and OMITTED from the advertised catalogue.  The definition and the artifact keys are
+      frozen; the Method-A union survives as a LABELED INTERMEDIATE because it indexes Method B's
+      jitter basins and is what plateau clause (3) compares against; an incomplete Method B yields
+      NULL, not a number, under the E5 discipline.
+  B5  FAIL-CLOSED CONTROLS COMPLETED.  Pilot = EXACTLY 10 jitter + EXACTLY 10 unstructured, any
+      other total aborting `CC1-PILOT-SCOPE` with the pilot INCOMPLETE and unusable for a budget
+      amendment.  A wall-clock overrun now makes the realization INCOMPLETE and fails plateau clause
+      (1) (`CC1-OVERRUN-NOT-INCOMPLETE`); the cap stays DETECTIVE, since making it preemptive would
+      mean interrupting `ss.converge` mid-descent, which the read-only-modules rule forbids --
+      disclosed rather than papered over.  The manifest schema becomes STRICT AND CLOSED: exactly
+      seven non-underscore keys, underscore keys documentation-only, all cost values finite (the
+      default JSON parser accepts NaN/Infinity -- that hole is named), the wall-clock triple strictly
+      positive and ordered, f in [0,1], and the manifest BINDS by SHA-256 both the committed BUDGET
+      AMENDMENT and the pilot receipt, whose recorded producing-runner SHA must equal the reviewed
+      runner's.  A circularity had to be broken to do it: the chain is now ACYCLIC -- receipt ->
+      amendment -> manifest -> command line, nothing hashing forward.
+  B6  REQUIRED-EVIDENCE SCHEDULE frozen as a six-item checkable list: Method-B theta records
+      (initial + accepted final, every seed, accepted or not), per-stage representative hashes, FULL
+      pairwise distance matrices (over ALL same-tuple certified states, not just cluster survivors,
+      plus the cross-tuple matrix), exact A / B / A INTERSECT B / A MINUS B / B MINUS A / A UNION B
+      as tuple lists, provenance of every new continuation, and a Hamiltonian denominator beside
+      EVERY count-bearing field.  Each gap verified at source and tabulated (`_mb_accept` :1673-1680
+      returns no theta; only a union-level representative hash at :2521; representatives-only matrix
+      at :1352-1373; no B / A-cap-B / A-cup-B anywhere; no denominator on either
+      `target_operator_yield_*` or either `composite_screen_*`).
+
+Carry set 30 -> 34 (6 prereg / 11 amendment-1 / 7 amendment-2 / 1 METHODS AMENDMENT / 9 this
+document).  Retired whole fenced lines 17 -> 22: amendment-2's `COST-PILOT`, `BUDGET MANIFEST AND
+MAIN-MODE REFUSAL` and `FROZEN-SEARCH-PLATEAU`, and the METHODS AMENDMENT's `METHOD-B RNG STREAM
+DERIVATION` and `COST-PILOT SCOPE, CLOSED` (the last two COST-PILOT strings replaced 2 -> 1, so the
+pilot has one contract clause rather than two that can drift apart).  Retired SUB-CLAUSE literals
+unchanged at 2.  Pinned contract documents 4 -> 5.  The carry/retired sets EXHAUSTIVELY PARTITION all
+56 fenced lines of all five contract documents, 0 unaccounted (17+17+10+3+9 = 56; 6+11+7+1+9 = 34
+carried; 11+6+3+2+0 = 22 retired).  Verified mechanically with the `write_gate_2.py:238-241`
+extractor idiom: 9 fenced blocks, 9 fenced lines, each block exactly one non-blank line, all 9
+distinct, NONE byte-identical to any fenced line of any prior document, zero language-tagged fences,
+and all five retired prefixes still uniquely locatable in their own source documents and absent from
+this one.
+
+The runner is REJECTED FOR EXECUTION.  It must be repaired to this contract, committed frozen, and
+pass ONE FRESH read-only external BUILD review of the NEW EXACT BYTES; the `ba2cd2de` review is
+SPENT.  Only then may the COST PILOT run, and MAIN remains gated after that on the pilot receipt and
+the committed BUDGET AMENDMENT.
+
+NOTHING WAS EXECUTED FOR THIS DOCUMENT BEYOND READING FILES AND `git`.  No cell built, no catalogue
+called, no relaxation, no search, no pilot, no census, no script.  Every number here is read at
+source, quoted from a document read in full, or arithmetic shown in the text (the burned bands, the
+new range top 1019800000199, the unchanged 1662880 = 1658880 + 4000 stream counts, the
+base-difference disjointness argument, the partition).  `docs/analysis/cc1_raw/` still does not
+exist and no budget manifest exists at the frozen path.
+`06_intelligence/coherence_lattice/foundation` is READ-ONLY and was neither read nor written nor
+staged.  The untracked shannon-calibration files in this checkout are not ours and were never
+touched.  No git configuration was changed.  Only this one file is staged.  LM-R1 stays NOT OPENED,
+E7 stays 0/12, WRITE-ENGAGE stays SUPPLIED, WRITE-GATE-2's abort is not re-adjudicated, and no
+family-wide rate is quoted from any set.  This amendment authorizes no execution.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

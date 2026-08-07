@@ -1,0 +1,14 @@
+tree cb7e9e67f345ed7cf4213ea30b64a504683bc867
+parent d4cb23c4760496f26c44d9d2d946d497a7d151cb
+author Michael <m.sharpe@project89.org> 1784751087 -0700
+committer Michael <m.sharpe@project89.org> 1784751087 -0700
+
+K-CARRIER: PREREG (write-to-K then read-from-K; verdict rules frozen BEFORE any statistic)
+
+Ancestry d4cb23c4 (FULL_PHYSICS_LOOP S1-S5). Resolves the S1/C1 confusion: S1 quenched a K
+nobody wrote to. This prereg commits the WRITE-TO-K -> READ-FROM-K design (K-native readout
+battery R-K1/R-K2 vs the theta-read control R-K3), Q1-Q4 + verdict rules verbatim, alone and
+first (rules 6/7).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

@@ -1,0 +1,121 @@
+# COMPOSITION-REPAIR — PREREG (2026-07-23)
+
+**EXP-LT-217, dev tier. Committed ALONE and FIRST. NO rung / capability / Lean / canon claim.**
+Branch `exp/EXP-LT-217-fable-geometric-transfer`; foundation canon (main `4c5ffba`) untouched, read-only.
+
+## 0. Why this rig exists — the defect being repaired
+GT REJECTED the original rung-3 composition positive (`phase_frame_composition.py`) as a **supplied-answer
+defect** (SHORT_LADDER_GT_HANDOFF_2026-07-23.md, AUDIT SCAR). The "persistent state" carried NOTHING across
+the idle delay; the true answers were re-injected at readout:
+- `:205` `first, second = m["order"]` → true precedence handed to the frame reader.
+- `:223` `read_order_frame(..., (first, second), ...)` called AFTER the delay → the SU(2) carrier was written
+  and read in the SAME call; the delay only eroded `K`, which the order reader never touches.
+- `:82` `recall_value(K, patterns, value_id, ...)` cued with the pristine `patterns[value_id]` (the answer).
+- `:129` `localize_and_revise(bindings, ...)` rewrote a Python dict, NOT phase/K memory.
+
+This rig removes that defect. It is a **focused repair**, not a re-run of the ladder.
+
+## 1. THE HARD CONTRACT (GT's gate)
+1. **ENCODE BEFORE THE DELAY, FROM TRUTH, ONCE.** The true order is written into an SU(2) holonomy carrier;
+   the two fact→value associations are Hebbian-imprinted into the phase/K memory. This is the only time truth
+   is touched.
+2. **SEAL TRUTH AT THE END OF ENCODING.** After encoding, the true order, the true fact→value bindings, and
+   the pristine answer patterns become INACCESSIBLE to every downstream reader / revision / action. Enforced
+   by a `GuardedTruth` wrapper that RECORDS + RAISES on ANY attribute / accessor / index read after `seal()`.
+   A post-seal read raises `TruthLeak`, which ABORTS the whole run. Armed for ALL arms.
+3. **CARRIER IS THE SOLE PATH ACROSS THE DELAY.** During the idle delay only the physical carriers persist:
+   the SU(2) algebra state `a` and the coupling matrix `K`, subject to living erosion + scale-restoration
+   maintenance. Nothing else survives the delay.
+4. **RETRIEVE FROM CARRIERS ONLY, AFTER THE DELAY.** The order reader reconstructs precedence from the eroded
+   SU(2) carrier state ALONE (brute-force logmap match over the two candidate holonomies), NOT handed
+   `(first, second)`. The value reader is cued BY THE FACT-ADDRESS (part of the query, available pre-seal) and
+   completes to the value from the phase/K attractor ALONE, NOT handed `value_id`, NOT handed
+   `patterns[value_id]`.
+5. **REVISE THE SAME PHYSICAL CARRIER.** Revision detects the changed relation from the noisy world stream and
+   SUPERSEDE-rewrites `K` itself (subtract the currently-*carrier-read* binding, add the observed-majority
+   binding) — not a Python dict. Self-localized, gated, never told which fact changed.
+6. **ACTION SEES ONLY CARRIER OUTPUTS.** The two-step action consumes the reconstructed order + retrieved
+   values, nothing else.
+
+### Public vs sealed (the classification boundary)
+The value CODEBOOK `patterns` (all P candidate value phase-patterns) is the SHARED public vocabulary — it is
+the substrate's set of nameable values, available to every organ. Classifying a settled content field against
+the whole codebook is standard Hopfield readout. The codebook is NOT imprinted into `K` (autoassociative
+codebook basins would swamp the weaker address→content cue); `K` holds ONLY the two bindings. What is SEALED is
+*which* value each fact binds to (`bindings` / `value_id`) and the *specific* pristine answer pattern. No reader
+ever indexes `patterns` by the true `value_id`.
+
+## 2. GuardedTruth tripwire design
+`GuardedTruth(order, bindings, value_patterns)` stores the three truth objects in a private `_store`.
+- Pre-seal: `order()`, `binding(f)`, `value_pattern(f)` return truth (used by ENCODE only).
+- `seal()` flips an irreversible flag.
+- Post-seal: the accessor methods, direct attribute access to `_order/_bindings/_value_patterns` (trapped via
+  `__getattribute__`), and item indexing (`__getitem__`) all call `_guard`, which increments
+  `reads_after_seal`, appends to `violations`, and RAISES `TruthLeak`.
+- `Q0` = (`reads_after_seal` summed over every life of every arm == 0). Any raise aborts the run → no `DONE`.
+
+The being's organs (readers, revision, action) never receive the `GuardedTruth` object; enforcement is
+structural (they cannot name it) AND dynamic (the tripwire). The scorer (experimenter) compares emitted vs true
+outside the being — standard, not a being-side read.
+
+## 3. Task (both sectors genuinely needed)
+Per episode: 2 facts, each bound to one of P=6 values; a committed precedence order between them; a two-step
+action whose 2nd step requires the 1st placed; one fact's value changes in the world (revision target). Order
+needs the SU(2)/frame sector (phase U(1) is commutative → cannot carry order). Value needs the phase/K sector.
+
+## 4. Arms (all one-persistent-process, same manifest, GuardedTruth armed)
+- **FULL** — all organs, carrier-only.
+- **PHASE-ONLY** — SU(2) frame carrier removed → order read from the commutative phase sector → must fail ORDER
+  by U(1) algebra (structural, not a crippled reader).
+- **FRAME-ONLY** — phase content removed → value retrieval at chance.
+- **MAINTENANCE-OFF** — scale-restoration off → carriers erode unchecked across the delay.
+- **REVISION-OFF** — stale binding persists.
+- **BRIDGE-SHUFFLED** — the fact↔token decode binding is scrambled (bridge is load-bearing).
+- **DELAY0 (sanity)** — encode → read immediately (no delay loop) → shows the readers CAN retrieve from a fresh
+  carrier, isolating "carrier holds ACROSS the delay" as the thing DELAY>0 tests.
+
+## 5. Pre-registered questions — CONJUNCTION (VERBATIM; reproduced in the .py, rule 7)
+```
+COMPOSITION_REPAIRED = Q1_carrier_holds_order_across_delay
+                   AND Q2_carrier_retrieves_value_by_fact_cue
+                   AND Q3_full_beats_phase_only
+                   AND Q4_full_beats_frame_only
+                   AND Q5_maintenance_load_bearing_across_delay
+                   AND Q6_revision_rewrites_carrier
+                   AND Q0_zero_post_seal_truth_reads
+```
+Estimators (6 seeds × 16 episodes; per-seed means; paired CI90 via `scaled_loop.paired_ci`, n=10000):
+- **Q1**: FULL `order_ok` vs chance 0.5, paired CI90 lb > 0. Direction: FULL order > chance.
+- **Q2**: FULL `content_ok` vs chance 1/6, paired CI90 lb > 0. Direction: FULL content > chance.
+- **Q3**: (FULL − PHASE-ONLY) `order_ok`, paired CI90 lb > 0. Direction: FULL > PHASE-ONLY.
+- **Q4**: (FULL − FRAME-ONLY) `content_ok`, paired CI90 lb > 0. Direction: FULL > FRAME-ONLY.
+- **Q5**: (FULL − MAINTENANCE-OFF) `task`, paired CI90 lb > 0. Direction: FULL > MAINTENANCE-OFF.
+- **Q6**: (FULL − REVISION-OFF) `revised_ok`, paired CI90 lb > 0 AND FULL `k_delta` > 0 (K physically changed).
+- **Q0**: total `reads_after_seal` == 0 (HARD tripwire; any post-seal read aborts).
+
+If ANY term fails → composition still UNPROVEN; the report states which. An honest negative is the expected,
+safe outcome: retrieval-from-physical-carrier-without-the-answer is genuinely hard and may not survive the
+eroding delay.
+
+## 6. Anticipated honest caveat (pre-stated, not post-hoc)
+Under the accepted `living_K_step` erosion (radial / **direction-preserving** — it shrinks `‖K‖` but keeps
+its direction), phase/K value recall is approximately norm-covariant, so maintenance is expected to be
+load-bearing PRIMARILY on the ORDER channel (the SU(2) carrier erodes with magnitude decay + axis noise; once
+its magnitude collapses toward identity the two-candidate logmap decode goes to chance). Q5 therefore rides
+mainly on order via `task`. This mirrors GT's own narrowing of rung-1 (scale-restoration wins under a
+direction-preserving erosion model). Stated up front.
+
+## 7. Provenance / discipline
+- numpy CPU deterministic; ONE persistent process per (seed, episode) — no resets inside a life.
+- Manifest (world + all noise seeds) pre-materialized and SHA-256 hashed; byte-identical across ALL arms.
+- Frozen knobs (pilot-calibrated on 2 seeds, then FROZEN before the confirmatory run): DELAY=400, E_FRAC=0.02,
+  SU2_DECAY=0.02, SU2_NOISE=0.010, REVISE_W=1.0, THETA=0.30, N_STREAM=200, P_NOISE=0.10, N_EP=16, SEEDS=0..5,
+  ADDR=sites[0:8], CONTENT=sites[8:24].
+- Raw per-seed results emitted to `composition_repair_results.json`. Results doc will carry the per-link
+  provenance table (SUPPLIED column MUST be empty) with file:line pointers proving no reader receives
+  order / value_id / pristine-answer post-seal.
+- Accepted mechanisms reused verbatim: scale-restoration maintenance (ENDOGENOUS_BOW_R1), Hebbian phase memory
+  + living-K flow (idle_mind / git_transfer), SU(2) holonomy carrier (combined_repair / full_physics_loop),
+  self-localized gated revision (final_repair mechanism, expressed as an in-place K supersede).
+
+Fresh adversarial review (GT's exact supplied-answer lens) reviews this next. No self-approval.

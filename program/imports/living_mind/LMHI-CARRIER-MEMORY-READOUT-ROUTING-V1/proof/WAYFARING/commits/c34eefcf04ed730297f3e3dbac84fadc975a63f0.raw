@@ -1,0 +1,27 @@
+tree 431388305af332a6e089228aef832284dc02a8e2
+parent 19c4af2d3771aa42484f57958c42a57196750f48
+author Michael <m.sharpe@project89.org> 1785463007 -0700
+committer Michael <m.sharpe@project89.org> 1785463007 -0700
+
+GATE-1 = GATE-ENDOGENOUS: the engage decision is computable from substrate state alone
+
+The 25% branch fired (prereg expected the 45% negative). All three threshold-free
+endogenous gates cleared the frozen bar on CI90 lower bounds with the engage-decision
+provenance cell EMPTY, and beat their own shuffled nulls paired:
+
+  E3 SETTLE-DISPLACEMENT  persist 0.750 | kept 7.75/8 | arrival 0.969 | eng_cat 0.031
+                          beats shuffle +0.840 (CI90 lb) | 97.7% of the oracle's G
+  E2 RESIDUAL-ENERGY      0.750 | 6.50 | 0.812 | eng_cat 0.188 | +0.718
+  E1 RESIDUAL-ABS         0.750 | 6.00 | 0.750 | eng_cat 0.250 | +0.586  (zero margin)
+
+PATH probe clean: identity-scramble changed 0/432 decisions per policy; the vacuity
+control moved 50-127, so the invariance is real. Custody audit EMPTY on E1/E2/E3 and
+fired on A0 (shown able to detect leakage). Published beta=0.5 rows reproduce to 1e-9.
+Sweep shows a WINDOW, not a squeeze (wall between eng_cat 0.25 and 0.50).
+
+Q1_GATED_ESCAPE is NOT downgraded. Scope unchanged: the target stays SUPPLIED, LM-R7
+stays ABSENT. Six named weaknesses in section 5 - notably sd=0 across all six seeds
+(replicates, not independent measurements), E1's zero margin, and the untested
+cross-target false-engage arm.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

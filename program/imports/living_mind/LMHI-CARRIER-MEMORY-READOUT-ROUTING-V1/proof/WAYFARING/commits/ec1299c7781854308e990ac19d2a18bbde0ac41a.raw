@@ -1,0 +1,47 @@
+tree a329ac0957c89c65a5ceb6c89cf1c12acfb78f61
+parent c3fb8531fd65a3eca708b0bcb7fe2e1dedba7a6c
+author Michael <m.sharpe@project89.org> 1778561633 -0700
+committer Michael <m.sharpe@project89.org> 1778561633 -0700
+
+fix: generate_metal canonical pipeline — restore, write gate, auto-detect (bugs #2 #3 #5)
+
+Three compounding bugs found via Path-2 diagnostic chain rendered the
+canonical LM-05/06/08 retrieval channel inert at inference in every
+generate_metal-based experiment since the binary was introduced:
+
+  Bug #2: bridge_tick gated by `!mouth_active` (generate_metal.rs:1206).
+  When mouth_active=true (any --mouth-state load), bridge writes during
+  inference were skipped entirely. Fix: bridge_tick now fires always,
+  with mouth_active parameter to skip the bsucc-rebuild section while
+  preserving the writes + K-patch reinjection.
+
+  Bug #3: generate_metal never loaded bridge_snapshot.bin at startup.
+  Bridge always started empty regardless of checkpoint state. Fix: added
+  bridge-restore block mirroring train_metal.rs:2898-2922 — load compact
+  snapshot via BridgeSnapshotCompact::read_from, restore via
+  bridge.restore_from_snapshot.
+
+  Bug #5 (silent gating at script layer): consumer scripts (eval_squad_qa.py,
+  Portal /chat, launch_measurement_a) didn't pass --canonical-fingerprint.
+  Fix at code level: auto-detect canonical mode from loaded bridge — if any
+  restored entry has fingerprint_canonical: Some, auto-enable
+  canonical_fingerprint AND flash_plan_enable. Removes the bug class
+  structurally; downstream scripts work correctly without modification.
+
+  In-flight canonical writes during inference (Path B): bridge_tick can
+  now call store_from_l0_canonical when canonical mode is on, so facts
+  in the prompt accumulate canonical entries during generation. Cadence
+  configurable via LM_INFLIGHT_CADENCE env (default 25).
+
+  Saliency gate auto-enable: BridgeConfig.saliency_gate set to true
+  alongside canonical mode so in-flight writes bypass the min_ih_to_store
+  threshold (inference-time IH is typically lower than training peaks).
+
+  Diagnostic instrumentation:
+    - LM_RETRIEVE_DIAG=1 env: per-call top/p99/p90/median/mean/bot similarity
+    - [retrieve_probe] / [theta_probe] logs for tracing pipeline state
+
+Bridge module gains pub fn set_use_canonical_fingerprint for runtime toggle
+(used by auto-detect path).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

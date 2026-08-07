@@ -1,0 +1,15 @@
+tree 4f9cd01636a39b2cf169bb39bdda7a9942d9b7e6
+parent 0598fdc1aadd9a15f9b06d75a06f4aa0d12eaa99
+author Michael <m.sharpe@project89.org> 1784589528 -0700
+committer Michael <m.sharpe@project89.org> 1784589528 -0700
+
+knowledge-loss attribution: v12 defect is artifact-real+deterministic; repro divergence = calibration lottery
+
+- H-A CONFIRMED: local v12 q3km reproduces Kuramoto-Strogache confab verbatim (temp0, sweep params)
+- in-harness PPL anchor: v12=154.38 same GGUF/raw-v1/40chunk harness the sweep used
+  -> sweep arms (346-433) genuinely 2.2-2.8x worse than v12, NOT pure harness effect
+- H-B CONFIRMED (artifact): lambda_0.0 != v12; recipe flags identical, self-distill cal corpus differs
+- H-C: mechanism (unseeded self-distill seeds recovery objective) identified; build-determinism untested
+- recommendation: no stable cloud target; repair vs local v12 GGUF + knowledge-acceptance gate on re-rolls
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

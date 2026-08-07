@@ -1,0 +1,32 @@
+tree f2ab9abe606f71a6e305e85d4276819618391970
+parent 529305259c4d3cd2e7532bb4df24baed9d598ff2
+author Michael <m.sharpe@project89.org> 1783402015 -0700
+committer Michael <m.sharpe@project89.org> 1783402015 -0700
+
+foundation: DG KEY-ENCODER ROUTING — GATE COMMIT (the controlled swap: ONLY the key-encoder varies, the proven Flash wire reused verbatim; tests whether ANY encoder lifts d' off the raw ~1.0 floor and closes the routing gap). Fires against this commit
+
+THE CONTROLLED SWAP: dg_key_encoder.py imports flash_routing as fr and rebinds ONLY fr.fingerprint
+(a call-time wire-global) — ca3_retrieve / run_context_flash / eval_flash_arm / pattern_separation /
+anti-cheat / §11 dissociation all run VERBATIM. Two reference lines already measured and held fixed:
+raw-fp FLOOR (d'≈1.0, acc 0.088 @ L=15, verdict 5293052) and ID CEILING (acc 1.000). This asks where
+DG-encoded keys land between them — the only variable is the encoder.
+
+THREE ENCODER FAMILIES (the candidate missing organ): (a) DG-PROXY [structured, unlearned] —
+expand(random proj M=2048)+relu+k-WTA(5%)+binarize+L2, the textbook dentate-gyrus decorrelation;
+(b) MANIFOLD-KEY [the WORLD_I lead] — projection of e^{iθ} onto the low Fiedler/Laplacian soft modes
+(coupling-manifold position, NOT histogram; mirrors l0_manifold_paraphrase); (c) LEARNED-SEP —
+Fisher-LDA on a DISJOINT labelled probe (anti-triviality: assert_learned_disjoint), the supervised
+UPPER BOUND on whether the invariant info is even present in the substrate state.
+
+ANTI-TRIVIALITY GUARD intact (smoke S2 PASS all 3): every key is a function of θ, never the ground-
+truth ID; intra-key noise>0; collisions exist; key≠one-hot(ID); LEARNED fit is disjoint.
+
+FROZEN both-way tokens: DG-ROUTES (a family lifts d' decisively AND closes the gap through the proven
+wire, memory dissociated — missing organ FOUND, language mechanism complete: medium+learning+
+separation-encoder+wire) / DG-LIFTS-SEPARATION-NOT-ROUTING (d' up, acc doesn't follow) / DG-FAILS-
+INFO-ABSENT (even LEARNED-SEP can't separate cross-context ⇒ the invariant key is NOT in the substrate
+state, the deepest negative ⇒ encoder needs richer input) / DG-PARTIAL. WHICH family wins is the
+finding (structured DG vs manifold-readout vs learned). Smoke non-verdict hint: MANIFOLD posts highest
+acc 0.292 vs floor 0.183. Runtime ~2.33h.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

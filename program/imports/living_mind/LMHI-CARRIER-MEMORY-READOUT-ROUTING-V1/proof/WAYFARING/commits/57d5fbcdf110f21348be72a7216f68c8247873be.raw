@@ -1,0 +1,14 @@
+tree 5fe41d454e853f375b41700451c9e73a1ca7d5ca
+parent 049b636a17b477b28a337a37ef7913cb2d3ab02e
+author Michael <m.sharpe@project89.org> 1778562572 -0700
+committer Michael <m.sharpe@project89.org> 1778562572 -0700
+
+feat: L0 cold-forward and PLM-fingerprint probe binaries
+
+- l0_cold_forward_probe.rs: probe the L0 substrate at construction-time
+  via cold-forward pass (measures θ cos sim, the correct head-differentiation
+  observable, vs K cos sim used in the corrected apr58 finding).
+- l0_plm_fingerprint_probe.rs: per-head L0 PLM fingerprint quality probe
+  (canon LM-05; foundational for K_Q→B_succ retrievability).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

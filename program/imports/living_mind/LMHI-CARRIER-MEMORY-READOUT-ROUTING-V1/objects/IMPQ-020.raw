@@ -1,0 +1,365 @@
+# SEQUENCE-RETENTION SPLICE — RESULTS (2026-07-24)
+
+**Tier: DEVELOPMENT.** No Living-Mind rung, no capability claim, no canon claim, no Lean claim.
+
+Prereg: `docs/analysis/SEQUENCE_RETENTION_SPLICE_PREREG_2026-07-24.md`, committed **ALONE and FIRST**
+@ `14fe3f84` (1 file, 0 code files). Verdict conjunction reproduced VERBATIM in
+`scripts/analysis/sequence_retention_splice.py::verdict` (rule 7).
+
+---
+
+## 1. THE HEADLINE, IN TWO SENTENCES THAT MUST BOTH BE READ
+
+**(a) A length-L order DOES survive an evolving, eroding medium across elapsed time without ever being
+handed to the decoder — for every L in {2,3,4,5} and every delay up to 400 steps.** Retention is above
+chance in **20 of 20 cells**, with margins from 17× to 69× chance; L=3 at delay 400 reads 0.875 against a
+1/3! = 0.167 chance (CI90 on the margin `[+0.635, +0.781]`), and even L=5 at delay 400 reads 0.573 against
+1/120 = 0.0083.
+
+**(b) The preregistered verdict is nevertheless
+`MULTI-ITEM-PERSISTENT-SEQUENCE-MEMORY-NOT-DEMONSTRATED`,** because two of my own **null-control**
+clauses failed, and under the conjunction I wrote in advance a failed control voids the cell. The
+failures have been mechanically diagnosed (§6) and are defects in the controls, not in retention — but I
+am not going to re-run with changed rules and call it a positive. **The claim is not earned until a fresh
+prereg with the two fixes earns it.**
+
+Neither sentence may be quoted without the other.
+
+---
+
+## 2. WHAT WAS JOINED
+
+| piece | prior status | joined here |
+|---|---|---|
+| WRITE-at-L=3, **zero** delay (`final_repair.py:483-497`) | immediate encode/decode, exhaustive candidate search, no elapsed time | the write primitive, `single_carrier_write`, reused verbatim |
+| RETENTION-at-L=2, **400-step eroding** delay (`composition_repair.py:285-294`, `:178-189`) | one supplied order bit survives, truth sealed | the erosion loop + maintenance reused verbatim, knobs inherited **not tuned** (SU2_DECAY=0.02, SU2_NOISE=0.010, E_FRAC=0.02) |
+
+One persistent SU(2) algebra carrier `a ∈ R³` per episode: written once before the delay, sealed, walked
+through one continuous 400-step erosion, and snapshotted/decoded at T ∈ {0,50,100,200,400}.
+Manifest hash `9660ad90678b22cf`, indexed by `(L, seed, ep)` only — **byte-identical across all 5 arms and
+all 5 delay cells**; the delay cells are nested prefixes of one noise stream. 6 seeds × 16 episodes = 96
+episodes per cell per arm; 20 cells; paired CI90 over the 6 per-seed means (`scaled_loop.paired_ci`,
+n=10000, seed=0). Raw per-seed values are in the results JSON.
+
+---
+
+## 3. THE L × DELAY ACCURACY TABLE vs 1/L!
+
+MAIN arm, BRUTE (exhaustive-search) reader. `*` = the cell also satisfied the full preregistered
+`CELL_POSITIVE` conjunction.
+
+| L | chance 1/L! | T=0 | T=50 | T=100 | T=200 | T=400 |
+|---|---|---|---|---|---|---|
+| 2 | 0.5000 | 1.000 | 1.000 | 1.000 | 0.979 | 0.948 |
+| 3 | 0.1667 | 1.000\* | 0.938\* | 0.958 | 0.896\* | **0.875\*** |
+| 4 | 0.0417 | 0.979 | 0.917 | 0.906 | 0.844 | 0.729 |
+| 5 | 0.0083 | 0.938 | 0.854 | 0.812\* | 0.677\* | **0.573\*** |
+
+**`RET[L,T]` (accuracy CI90 lower bound strictly above 1/L!) is TRUE in 20/20 cells.**
+Selected margins: L3_T400 `+0.708 [+0.635, +0.781]`; L2_T400 `+0.448 [+0.396, +0.490]`.
+Per-seed raw at L3_T400: `[1.000, 0.938, 0.812, 0.750, 1.000, 0.750]`; at L5_T400:
+`[0.938, 0.312, 0.500, 0.625, 0.562, 0.500]`.
+
+**The T=0 column isolates write/read from retention** (preregistered disambiguation): 0.938–1.000, so the
+write primitive is not the limit anywhere in the grid. Everything lost between T=0 and T=400 is lost to
+*elapsed time in the medium*, which is the quantity this rig exists to measure.
+
+### The medium really evolved (gate V2)
+Relative carrier drift `‖a_T − a_0‖ / ‖a_0‖`, MAIN arm — required ≥ 0.05 at every T>0:
+
+| L | T=50 | T=100 | T=200 | T=400 |
+|---|---|---|---|---|
+| 2 | 0.078 | 0.109 | 0.161 | 0.213 |
+| 3 | 0.100 | 0.124 | 0.162 | 0.197 |
+| 4 | 0.085 | 0.117 | 0.150 | 0.207 |
+| 5 | 0.073 | 0.088 | 0.123 | 0.197 |
+
+Carrier norm is held near its written value by scale-restoration (L=3: 1.5042 → 1.4953 over 400 steps), so
+the loss is **directional diffusion of a maintained carrier**, not simple fade. This is a real test, not a
+static carrier.
+
+---
+
+## 4. FITTED CAPACITY CEILING vs THE PREREGISTERED PREDICTION
+
+### 4.1 Observed vs the preregistered predicted accuracy table
+Preregistered value in parentheses; the third number is a post-hoc diagnostic recomputing the *same*
+formula on the *realized* competitor spectra (the prereg's table was computed on an independent sample of
+token sets from the identical substrate distribution — a distributional prediction, not fitted to this
+manifest).
+
+| L | T=0 | T=50 | T=100 | T=200 | T=400 |
+|---|---|---|---|---|---|
+| 2 | 1.000 (1.000 / 1.000) | 1.000 (0.995 / 0.995) | 1.000 (0.989 / 0.989) | 0.979 (0.978 / 0.979) | 0.948 (0.960 / 0.964) |
+| 3 | 1.000 (0.989 / 0.992) | 0.938 (0.965 / 0.968) | 0.958 (0.946 / 0.945) | 0.896 (0.913 / 0.908) | 0.875 (0.860 / 0.849) |
+| 4 | 0.979 (0.969 / 0.984) | 0.917 (0.879 / 0.920) | 0.906 (0.813 / 0.865) | 0.844 (0.716 / 0.777) | 0.729 (0.584 / 0.646) |
+| 5 | 0.938 (0.943 / 0.948) | 0.854 (0.835 / 0.834) | 0.812 (0.745 / 0.742) | 0.677 (0.605 / 0.597) | 0.573 (0.413 / 0.399) |
+
+**`MODEL-CONFIRMED`: 19 of 20 cells within the preregistered ±0.15 tolerance.** The single violation is
+**L=5, T=400** (observed 0.573 vs predicted 0.413, error 0.160) — and it is a violation in the *favourable*
+direction, exactly as the prereg said the model would err ("isotropic noise … maintenance actually
+suppresses the radial component, so this is **conservative** — a lower bound"). The carrier is *better*
+than the independent-competitor Gaussian model.
+
+### 4.2 The measured competitor geometry
+Mean nearest-competitor algebra distance δ_min on the realized manifest:
+
+| L | δ_min measured | δ_min in the prereg probe | (L!)^(−1/3) scaling, normalised to L=2 |
+|---|---|---|---|
+| 2 | 1.6215 | 1.6585 | 1.000 (measured 1.000) |
+| 3 | 0.8329 | 0.7909 | 0.693 (measured 0.514) |
+| 4 | 0.5049 | 0.4237 | 0.437 (measured 0.311) |
+| 5 | 0.3081 | 0.3205 | 0.256 (measured 0.190) |
+
+The preregistered mechanism — *L! candidates packing a fixed 3-dimensional ball, so δ_min falls roughly as
+(L!)^(−1/3)* — is **qualitatively right and quantitatively pessimistic-in-exponent**: δ_min falls somewhat
+*faster* than (L!)^(−1/3). The ceiling mechanism named in advance is the one that operates.
+
+### 4.3 The fitted ceilings
+
+| criterion | preregistered prediction | fitted result |
+|---|---|---|
+| `L_chance(T)` (max L with full `CELL_POSITIVE` for all L' ≤ L) | 5 at every T | **0 at every T** — but only because L=2 fails the defective `U1F` clause at every delay (§6.1); the ceiling criterion is destroyed by a control defect, not by the carrier |
+| `L_chance(T)` **using the retention clause `RET` alone** (diagnostic) | — | **5 at every T — exactly the preregistered prediction** |
+| `L_50(T)` (max L with accuracy ≥ 0.50) | 5, 5, 5, 5, **4** | **5, 5, 5, 5, 5** — the one preregistered boundary cell (L=5, T=400) was predicted to drop below 0.50 and did not (0.573) |
+
+**Two independent criteria in the prereg (the Shannon bound `C(400) ≈ 6.4 b < log2(5!) = 6.907 b`, and the
+accuracy ≥ 0.5 rule) both named (L=5, T=400) as the single boundary cell of the grid. The carrier beat
+them both.** `NO-CEILING-WITHIN-GRID` is the honest description of the retention signal:
+**within L ≤ 5 and delay ≤ 400 this carrier has no capacity ceiling.** The ceiling is above the grid, and
+the grid should be extended (L=6,7 and delay 1600, 6400) rather than reported as bounded.
+
+---
+
+## 5. SEVERANCE, CONTROLS, AND READOUT
+
+### 5.1 Severance (SR-1) per cell
+Severed = the MAIN trajectory with the carrier replaced, immediately before the read, by an independent
+random vector (matched norm), on a copy.
+
+| L | chance | T=0 | T=50 | T=100 | T=200 | T=400 |
+|---|---|---|---|---|---|---|
+| 2 | 0.5000 | 0.562 | 0.531 | 0.479 | 0.417 | 0.594 |
+| 3 | 0.1667 | 0.167 | 0.240 | 0.229 | 0.177 | 0.135 |
+| 4 | 0.0417 | 0.062 | 0.062 | 0.104 | 0.125 | 0.094 |
+| 5 | 0.0083 | 0.031 | 0.031 | 0.010 | 0.000 | 0.021 |
+
+**Clause 1 of SR-1 — MAIN strictly beats SEVERED — passes in 20/20 cells with large margins**
+(L3_T400: `+0.740 [+0.677, +0.802]`; L5_T400: `+0.552 [+0.438, +0.677]`). *Destroy the carrier and the
+read is destroyed: the carrier is the path.*
+
+**Clause 2 — SEVERED collapses to chance — passes in only 12/20 cells**, because my corruption preserved
+one order-dependent statistic. Diagnosed in §6.2.
+
+### 5.2 Matched controls
+
+| arm | L=2 | L=3 | L=4 | L=5 | chance |
+|---|---|---|---|---|---|
+| **U(1)** (commutative) | 0.552 | 0.135 | 0.031 | 0.000 | 0.500 / 0.167 / 0.042 / 0.008 |
+| **NO-WRITE** | 0.469–0.490 | 0.104–0.135 | 0.073–0.094 | 0.000–0.010 | as above |
+| **NO-MAINTENANCE** @T=400 | 0.469 | 0.177 | 0.031 | 0.021 | as above |
+
+- **U(1) fails order by algebra, as required — verified structurally, not statistically.** All L!
+  candidate U(1) carriers are asserted **bit-identical** (`spread == 0.0` exactly) before any arm runs; the
+  reader therefore always returns `sorted(tokens)`. See §6.1 for why the *clause* still failed at L=2.
+- **NO-WRITE is at chance** at L=2, 3, 5; slightly above at L=4 (0.073–0.094 vs 0.0417 — 7–9 hits in 96,
+  the same effective draw counted 5 times because the unwritten carrier decodes identically at every delay).
+- **NO-MAINTENANCE collapses**, and maintenance is load-bearing at **every T>0 cell except L2_T50**
+  (L3_T400: MAIN − NOMAINT = `+0.698 [+0.604, +0.781]`; NOMAINT lands at 0.177 vs 0.167 chance). At T=0 it
+  is correctly *not* load-bearing in any cell. **The scale-restoration organ is what makes retention
+  possible**, reproducing the composition_repair result at L=2 and extending it to L=5.
+
+### 5.3 Brute-force vs non-search read — `READ-REQUIRES-SEARCH`
+
+The non-search O(L²) reader (`decode_paircom`: commutator-axis projection + Copeland, sign calibrated on
+the disjoint held-out pool CAL_POOL 6–9):
+
+| L | chance | T=0 | T=50 | T=100 | T=200 | T=400 |
+|---|---|---|---|---|---|---|
+| 2 | 0.5000 | **1.000** | **1.000** | **1.000** | **0.979** | **0.948** |
+| 3 | 0.1667 | 0.125 | 0.135 | 0.156 | 0.125 | 0.115 |
+| 4 | 0.0417 | 0.031 | 0.031 | 0.031 | 0.052 | 0.062 |
+| 5 | 0.0083 | 0.010 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+**At L=2 the non-search reader is exactly as good as exhaustive search — it loses nothing.
+At L ≥ 3 it is at or below chance.** The one apparent exception, L4_T400 (0.0625 vs 0.0417), has a
+bootstrap lower bound of `2.3e-18` — zero to machine precision — and is an artifact of an exactly-zero
+percentile, not a signal.
+
+**Token `READ-REQUIRES-SEARCH` fires.** This is a real and reportable finding and is stated without
+softening: **the information survives, but for L ≥ 3 the only reader that recovers it is O(L!) exhaustive
+search over candidate permutations.** The pair-conditioned commutator statistic that reads a two-element
+carrier perfectly is *confounded by the other tokens* once three or more are composed into one holonomy.
+Retention at L ≥ 3 is therefore demonstrated as *information survival*, **not** as a usable memory: a
+being with this carrier could not read its own three-step plan in polynomial time by this mechanism.
+Finding a polynomial reader is now a named, separate open problem — and it is the *readout* problem, not
+the retention problem.
+
+---
+
+## 6. WHY THE PREREGISTERED VERDICT IS `NOT-DEMONSTRATED` — MECHANICAL DIAGNOSIS
+
+`CELL_POSITIVE` held in 7/20 cells: `L3_T0, L3_T50, L3_T200, L3_T400, L5_T100, L5_T200, L5_T400`.
+The top conjunction required `CELL_POSITIVE` at [2,400], [3,400], [3,200], [3,100]. **It failed on
+[2,400] and [3,100].** All 13 failures come from the two null-control clauses below. Diagnosed post-hoc in
+`scripts/analysis/sequence_retention_splice_posthoc.py` — **NOT preregistered, NOT part of the verdict,
+written to a separate file, and it does not alter a single number above.**
+
+### 6.1 `U1F` at L=2: the clause measured the manifest, not the carrier — CONFIRMED EXACTLY
+
+Because the U(1) carrier is bit-identical across all L! permutations, the reader deterministically returns
+`sorted(tokens)`, so the U(1) arm's accuracy is **identically** the manifest's own
+`P(true order == sorted order)` — a property of the token draw, containing no carrier information at all.
+The diagnostic counts it directly:
+
+| L | manifest P(true==sorted) | observed U(1) accuracy | exact match | identical at every delay | chance |
+|---|---|---|---|---|---|
+| 2 | 0.552083 (53/96) | 0.552083 | **yes** | **yes** | 0.5000 |
+| 3 | 0.135417 (13/96) | 0.135417 | **yes** | **yes** | 0.1667 |
+| 4 | 0.031250 (3/96) | 0.031250 | **yes** | **yes** | 0.0417 |
+| 5 | 0.000000 (0/96) | 0.000000 | **yes** | **yes** | 0.0083 |
+
+The manifest drew 53 of 96 orders equal to sorted order (a fair-coin draw at L=2), so the U(1) arm read
+0.552 > 0.500 and the `U1F` clause failed — **at all five L=2 cells from one single draw**, since the
+number is bit-identical at every delay. This is a **preregistration defect I own**: I wrote a one-sided
+"the control must not exceed chance" test against a null that is *exactly* true, applied it to a
+*deterministic degenerate* readout, and then counted one correlated draw as five independent tests. The
+fix (next prereg) is to score the U(1) arm against `P(true==sorted)` measured on the manifest, or to
+condition the manifest so that `P(true==sorted) = 1/L!` by construction.
+
+### 6.2 `SEV` clause 2: the norm-matched corruption left a residual channel — CONFIRMED
+
+The SR-1 corruption drew a random *direction* but **matched the live carrier's norm** — and `‖a‖` is the
+holonomy angle, which is order-dependent for L ≥ 3. That is a residual order channel surviving the
+"corruption". A norm-free corruption (random direction **and** a norm drawn from the public, unordered set
+of the token set's L! candidate holonomy norms — zero episode-specific information):
+
+| L | chance | T=0 | T=50 | T=100 | T=200 | T=400 |
+|---|---|---|---|---|---|---|
+| 2 | 0.5000 | 0.562 (was 0.562) | 0.479 (0.531) | 0.427 (0.479) | 0.448 (0.417) | 0.500 (0.594) |
+| 3 | 0.1667 | 0.156 (0.167) | 0.104 (0.240) | 0.156 (0.229) | 0.146 (0.177) | 0.198 (0.135) |
+| 4 | 0.0417 | 0.042 (0.062) | 0.031 (0.062) | 0.042 (0.104) | 0.052 (0.125) | 0.052 (0.094) |
+| 5 | 0.0083 | 0.021 (0.031) | 0.000 (0.031) | 0.010 (0.010) | 0.000 (0.000) | 0.000 (0.021) |
+
+**Norm-free severance collapses to chance in 19/20 cells** (the sole exception, L2_T0, is the same 53/96
+manifest bias as §6.1), against 12/20 for the norm-matched corruption used in the verdict. **The residual
+was the norm channel.** The correct SR-1 corruption for a holonomy carrier must randomise the conjugacy
+class as well as the axis. This is a genuine, transferable lesson for every future severance on this
+substrate, and it is the more valuable half of this run.
+
+### 6.3 What is NOT wrong
+`RET` is unaffected by either defect and holds 20/20. Clause 1 of severance (MAIN ≫ SEVERED) is
+unaffected and holds 20/20. Gates V0/V1a/V1b/V2 all pass. **The retention signal is not in question; the
+preregistered *conjunction* is what failed, for reasons that live entirely in the controls.**
+
+---
+
+## 7. GATES
+
+| gate | result |
+|---|---|
+| `V0_NO_TRUTH_LEAK` | **PASS** — 0 post-seal `GuardedTruth` reads across all arms, cells, seeds |
+| `V1a_SIGNATURE_CLEAN` | **PASS** — no reader parameter names an order |
+| `V1b_ORDER_INVARIANT` | **PASS** — 240 probe carriers × 6 distinct insertion shufflings of the same token set, 0 output differences (**path verified, not presence**) |
+| `V2_MEDIUM_EVOLVED` | **PASS** — drift 0.073–0.213, all ≥ 0.05 |
+| algebra | SU(2) `‖U_AB − U_BA‖ = 1.527 > 0`; U(1) candidate spread `= 0.00e+00` **exactly** |
+
+A defect found and fixed *during the smoke run, before the graded run*, recorded because it is exactly the
+kind of path leak this program hunts: summing the U(1) carrier **in sequence order** made floating-point
+**non-associativity** leak the true order at the ~1e-16 level, and at T=0 (no noise) the exhaustive reader
+recovered it, lifting the U(1) "commutative" control above chance (L=4, T=0: 0.278 vs 0.042 chance).
+Canonical (sorted) summation realises the commutativity exactly and the leak vanishes. **An abelian
+control is only abelian if the arithmetic is.**
+
+---
+
+## 8. NAMED TOKENS (only preregistered names, §9 of the prereg)
+
+```
+SEVERANCE-FAILS                    (clause 2, in 8/20 cells -- diagnosed §6.2 as the norm channel)
+CONTROL-LEAK                       (U1F at all 5 L=2 cells + NWF at all 5 L=4 cells -- diagnosed §6.1)
+WRITE-FAILS-AT-L2                  (T=0 cell not CELL_POSITIVE; accuracy there is 1.000 -- control clause, not write)
+WRITE-FAILS-AT-L4                  (T=0 cell not CELL_POSITIVE; accuracy there is 0.979 -- control clause, not write)
+WRITE-FAILS-AT-L5                  (T=0 cell not CELL_POSITIVE; accuracy there is 0.938 -- control clause, not write)
+RETENTION-FAILS-AT-L4              (L3_T400 positive, L4_T400 not -- L4_T400 accuracy is 0.729 vs 0.042 chance;
+                                    the cell fails on NWF/SEV, not on retention)
+CAPACITY-CEILING-AT-L0             (L_chance(400) = 0, destroyed by the L=2 U1F defect)
+PRACTICAL-CEILING-AT-L5            (L_50(400) = 5; preregistered prediction was 4 -- carrier beat the prediction)
+READ-REQUIRES-SEARCH               (the substantive readout finding, §5.3)
+MODEL-CONFIRMED                    (19/20 within +-0.15; sole miss L5_T400, in the favourable direction)
+MULTI-ITEM-PERSISTENT-SEQUENCE-MEMORY-NOT-DEMONSTRATED
+```
+
+**The three `WRITE-FAILS-AT-L{k}` tokens and `RETENTION-FAILS-AT-L4` are literal emissions of the
+preregistered rules and are reported unedited — but their names are actively misleading for this run and
+must not be quoted alone.** Every one of those cells has MAIN accuracy between 0.729 and 1.000 against
+chances of 0.5 to 0.008. They fire because `CELL_POSITIVE` conjoins the defective control clauses. This
+is a further preregistration lesson: **a token whose name asserts a mechanism failure must not be
+computed from a conjunction that includes control-arm clauses.**
+
+---
+
+## 9. PER-LINK PROVENANCE — SUPPLIED IS EMPTY
+
+| # | link | consumed by | source class | verification |
+|---|---|---|---|---|
+| 1 | token identities | episode | `MANIFEST` | hash `9660ad90678b22cf`, indexed by (L,seed,ep) only |
+| 2 | `emb`, `logU` | write + both readers | `PUBLIC-GEOMETRY` | `final_repair.token_geometry(seed)`; identical for every episode of a seed |
+| 3 | true order | **write only, pre-seal** | `ENCODE-INPUT` | `truth.order()` once, then `truth.seal()`; V0 = 0 post-seal reads |
+| 4 | carrier `a₀` | delay loop | `CARRIER` | `logmap_of(single_carrier_write(...))` |
+| 5 | erosion noise | delay loop | `MANIFEST` | `erode_seed`; T-cells nested prefixes of one stream |
+| 6 | maintenance direction | delay loop | `CARRIER` | `maintain_vec` reads only the live `a` |
+| 7 | decoder input #1 | both readers | `CARRIER` | the eroded `a_T` — sole path; SR-1 clause 1 passes 20/20 |
+| 8 | decoder input #2 | both readers | `MANIFEST` | `frozenset` — unordered by type; V1a + V1b pass |
+| 9 | PAIRCOM sign | non-search reader | `PUBLIC-GEOMETRY` | `calibrate_sign` on CAL_POOL 6–9, disjoint from episode tokens 0–5 |
+| 10 | severance corruption | SEVERED | `MANIFEST` | `corrupt_seed`; **norm matched — the §6.2 residual, disclosed** |
+| 11 | NOWRITE carrier norm | NOWRITE | `PUBLIC-GEOMETRY` | canonical sorted-token holonomy, not the true order |
+| 12 | scoring | verdict | `MANIFEST` | harness-side; never passed to any organ |
+| — | **SUPPLIED** | — | — | **(empty)** |
+
+---
+
+## 10. WHAT THIS DOES AND DOES NOT MOVE
+
+**Moves:** the retention link. The question "does ANY carrier hold a length-L order across elapsed time in
+an evolving medium, without being handed the order?" now has a measured answer for L ≤ 5 and delay ≤ 400:
+**yes, with no capacity ceiling inside the grid**, mechanism = scale-restoration maintenance against
+directional diffusion, and the boundary is above the grid rather than inside it.
+
+**Does not move, and must not be read as moving:**
+- The order is a **supplied encode input** (pre-seal), by design. This is a *retention* assay. **No
+  endogenous destination is generated here.**
+- No lawful local actuator, no barrier-crossing work, no action consuming the retained order.
+- Nothing is composed: "generate sequence → write it → retain it → read it → act from it" remains
+  unbuilt. Exactly one of those five links was tested.
+- For L ≥ 3 the readout is exponential (`READ-REQUIRES-SEARCH`), so this is *information survival*, not a
+  usable memory.
+- The preregistered verdict is **NOT-DEMONSTRATED** and the program's status line for multi-item
+  persistent sequence memory should stay as it is until a corrected prereg is run.
+
+## 11. THE NEXT PREREG, PRECISELY
+
+1. **Fix the U(1)/NO-WRITE scoring:** score degenerate-readout controls against the manifest's own
+   `P(true == sorted)`, or condition the manifest so that quantity equals `1/L!` by construction. Do not
+   count one correlated draw as five tests.
+2. **Fix SR-1 on holonomy carriers:** the corruption must randomise the **conjugacy class (norm/angle)** as
+   well as the axis. §6.2 gives the exact form and shows it collapses 19/20.
+3. **Extend the grid** — L ∈ {5,6,7}, delay ∈ {400, 1600, 6400}. The ceiling is above this grid; find it.
+4. **Attack the readout separately**: a polynomial reader for L ≥ 3 from a single composed holonomy is now
+   a named open problem, distinct from retention.
+
+---
+
+## 12. ARTIFACTS
+
+| file | contents |
+|---|---|
+| `docs/analysis/SEQUENCE_RETENTION_SPLICE_PREREG_2026-07-24.md` | prereg (commit `14fe3f84`, ALONE, 1 file) |
+| `scripts/analysis/sequence_retention_splice.py` | the rig; verdict VERBATIM from prereg §7 |
+| `scripts/analysis/sequence_retention_splice_results.json` | all cells, gates, tokens, **raw per-seed** |
+| `scripts/analysis/sequence_retention_splice_traces.json` | per-episode carrier trajectories (drift, norm, per-reader correctness) for seed 0, eps 0–1, every L and arm |
+| `scripts/analysis/sequence_retention_splice.log` | full run log |
+| `scripts/analysis/sequence_retention_splice_posthoc.py` / `_posthoc.json` / `_posthoc.log` | §6 diagnostics — **NOT preregistered, NOT part of the verdict** |
+
+**RULE-2:** no gradient-trained component in the retention path — composed SU(2) holonomy write,
+multiplicative decay + additive noise erosion, scale-restoration maintenance, two fixed decoders.

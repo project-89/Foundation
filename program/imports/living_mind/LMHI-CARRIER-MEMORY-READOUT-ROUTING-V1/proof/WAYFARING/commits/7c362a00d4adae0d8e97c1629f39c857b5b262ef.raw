@@ -1,0 +1,46 @@
+tree 7de1044d0c424c377c988c3bd914a5ec05d10143
+parent e37941b6dd01867b7bad3c3f857a475c89b8ead7
+author Michael <m.sharpe@project89.org> 1785398220 -0700
+committer Michael <m.sharpe@project89.org> 1785398220 -0700
+
+F3 gate RESULT: OBSERVABLE-DEGENERATE at the design's own run geometry (+ post-hoc that corrects V2's reading)
+
+Run of the frozen instrument committed at 3d67af76 (strict ancestor). Token, verbatim from the JSON:
+
+  F3 = OBSERVABLE-DEGENERATE, failing V1 and V2; V3 and V4 pass; S1 (F3-SPEC-DEFECT-N_SURR) fires.
+
+Primary geometry = the design's own: N_LABELS = 4000, |A| = 25 (5 winding labels per ring, product).
+
+  V1 fails on A2 alone: the chaotic plant's h(8) = 0.451973 sits 0.0124 bits BELOW A2's floor
+     0.10*H_max = 0.464386. Roessler is further below (0.353702). A1 and A4 pass for Lorenz.
+  V3 passes -- but ONLY with the surrogate count raised: DET rank p = 0.005 and lambda rank
+     p = 0.005 at N_SURR = 199, against 0.047619 at the design's N_SURR = 20, which is the
+     minimum p that 20 surrogates can express. S1 therefore fires: the design's own p < 0.01
+     IAAFT null is UNATTAINABLE as written and the prereg must set N_SURR >= 199.
+  ARITHMETIC: h(8) is an entropy-rate estimator only if |A|^8 <= N/10, i.e. N >= 1.53e12 at
+     |A| = 25. The design's geometry is short by a factor of 3.8e8. n* (largest estimable block
+     order) = 1 there.
+  REPAIR, measured in the same run: coarsening the joint alphabet is what fixes it. The full
+     battery separates chaos from the limit cycle, from the IAAFT surrogate and from i.i.d. at
+     |A| = 9 and |A| = 4 for every sequence length tested (1000/4000/40000), and never at
+     |A| = 25.
+
+POST-HOC (separate file, CHANGES NO TOKEN, per the standing rules). The committed run's V2 arm was
+contaminated by a defect of MY plant, not of the design: the planted period-12 orbit produced 198
+distinct 8-blocks instead of 12, consistent with float jitter at the labeller's quantile
+boundaries (cos(w(t+12)) != cos(wt) at ~1e-16). Measured on EXACT symbolic clocks at the same
+geometry, P2 fires on every period tested (2,3,6,12,20,25,50,137; h(8) = 0.0000 throughout) --
+so P2 is not blind to a metronome. But P2 ALSO fires on i.i.d. uniform symbols (h(8) = -0.0004,
+8-block uniqueness 1.000), while a sparse aperiodic Markov chain gives h(8) = 0.5244 and passes
+A2. h(8) at this (N, |A|) is therefore NON-MONOTONIC in disorder -- ~0 at maximal order and ~0
+at maximal disorder -- so clause (ii) P2 as specified would emit NAR1-OSCILLATOR for microscopic
+weather. That is the corrected reading of the V2 failure; the token is unchanged.
+
+Disclosed instrument substitutions (each makes a PASS easier, so the FAIL is a fortiori):
+equiprobable quantile labeller (maximal marginal entropy), Rosenstein slope instead of Benettin,
+percentile bootstrap instead of BCa, RQA without FNN embedding at fixed recurrence rate on a
+contiguous 2000-point window. Own defect also disclosed: the gate's P1 helper can return a
+spurious period 1 from three equal trailing samples (it reported 1 for the quasiperiodic plant);
+P1 is a diagnostic and is not in the F3 decision rule, so no token depends on it.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

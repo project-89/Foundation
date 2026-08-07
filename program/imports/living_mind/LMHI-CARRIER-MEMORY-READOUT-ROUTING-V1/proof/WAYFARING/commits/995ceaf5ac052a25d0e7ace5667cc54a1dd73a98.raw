@@ -1,0 +1,39 @@
+tree 095c62b06b21151ab938f720dd4096c96599d4dc
+parent dbcb73243f29e55f83d9990254f91707227f8de2
+author Michael <m.sharpe@project89.org> 1778561682 -0700
+committer Michael <m.sharpe@project89.org> 1778561682 -0700
+
+scripts: AutoMath canonical pretrain + variant A transfer + EXP-103 replication + in-context probe
+
+Four launchers + one probe spanning the day's experimental arc:
+
+  - launch_automath_v2_canonical_100k.sh: cold-start AutoMath pretrain
+    with full canonical stack, 8L×24H model, L1 cap 25K, 1M Flash, mouth
+    co-evolving, LR-schedule fix (canonical defaults). 100K horizon, ~11h
+    wall. Produces the substrate-pretrain checkpoint for the variant A
+    SQuAD transfer experiment.
+
+  - launch_apr_q1_v6_squad_transfer_frozen_l0.sh: variant A — resumes
+    from automath_v2_canonical_100k/step_100000, --freeze-l0, switches
+    corpus to SQuAD, lets Flash/CLR/mouth carry QA learning with zero L0
+    backprop. Tests the canonical "L0=manifold-shape, L1+Flash=facts"
+    claim at production scale for the first time in Rust (pending audit
+    completion — see journal).
+
+  - launch_exp103_fadeout_replication.sh: Python EXP-103 fadeout
+    replication on same AutoMath corpus. Killed early after substrate
+    metrics revealed Copy A regression pattern matching Python (Copy A
+    not Copy B was tested — see journal).
+
+  - eval_apr_q1_v5_l0a9_25k.sh: SQuAD F1 eval at each checkpoint of the
+    cold-init test-drive run.
+
+  - probe_in_context_recall.py: 5-item hand-crafted in-context fact-recall
+    probe. Tests "tell it something in the prompt, ask later" within the
+    AutoMath manifold. Compares L1 ON (mouth_scale=0.3) vs L1 OFF
+    (mouth_scale=0.0). The ONLY consumer of generate_metal that passes
+    --canonical-fingerprint and --flash-plan-enable flags — until code-
+    side auto-detect was shipped (sibling commit), this was the only
+    place where the canonical pipeline could actually fire at inference.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

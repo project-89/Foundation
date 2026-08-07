@@ -1,0 +1,29 @@
+tree 00597fea7305b7875473b9d2d94c6e4311ae66da
+parent cd10d5509ffaacf59fb7f99ec4850d791a6717b8
+author Michael <m.sharpe@project89.org> 1785802935 -0700
+committer Michael <m.sharpe@project89.org> 1785802935 -0700
+
+receipts: v1.2 design cohort registered as one present freeze-candidate set
+
+Seven record-artifact receipts against packet OPS-ROOTS-REPORT-CONFORMANCE-V2
+and session 20260803T234230Z-claude-fable-4f2e7d78, and the packet artifact
+ledger rotated from unreceipted "expected" to receipted "present"
+freeze_candidate entries carrying exact sha256, byte count, commit and
+receipt_event_id.
+
+This closes the v1.0 F4 finding, where the design artifacts were called frozen
+in prose while remaining unreceipted "expected" entries that could drift
+without the lifecycle noticing.
+
+Receipted set: the v1.2 preregistration, the versioned registry, all four v1.2
+schemas, and the freeze manifest. The manifest transitively binds the generator
+modules, the verifier, the capture bundle, the generated report and slot
+manifest, the fixture index and all 21 fixtures by path, byte count, SHA-256
+and Git blob id -- 36 design inputs, verified with zero failures in this run.
+
+The built_candidate software-manifest entry stays "expected": no software
+exists and none is authorized before a fresh contract referee passes this
+exact design cohort.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

@@ -1,0 +1,54 @@
+tree a80d1714e1a10e860d9cdea271e639cae66c818e
+parent 98a129eb818578ec4fd4e8e6c1f32dec07de6064
+author Michael <m.sharpe@project89.org> 1777161476 -0700
+committer Michael <m.sharpe@project89.org> 1777161476 -0700
+
+Living Mind canonical mechanism stack + apr44 d_int + portal upgrade
+
+L1 substrate (lattice_engine/src/):
+  - InternalDriveConfig (fields.rs): continuous stream-of-thought with
+    listen + replay mixer, auto-modulated sleep mode on L0 idle
+  - HighPerfLattice (parallel.rs): d_int infrastructure (replay buffer,
+    snapshot capture, phase-attractor d_replay), Hebbian edge spawning
+    with canonical K_slow=0 init, Coherence-Ascent Gate generalizing
+    LT-01 Prop 2.5 to all K-mutations, anti-Hebbian decay completing
+    LT-21 CLR symmetric branch, K_succ directed trajectory memory,
+    growable SBM constructors, hierarchical SBM topology
+  - train_metal.rs: CLI flags + DRIVE/HEBBIAN/CAG/KSUCC telemetry blocks,
+    L1 substep multiplier (--l1-substeps-per-l0), notify_external_drive
+    wired at omega injection sites
+  - cluster_lockin_probe.rs (new): fast L1-only validation harness
+    (50hr apr-cycle → 30s); probes for k-succ, spawn-gate, NPD spectrum,
+    living-scatter, CAG, anti-Hebbian
+  - predict_lt05.rs (new): LT-05 numerical R_crit / T_couple predictor
+  - dump_l1_state.rs (new): debug tool for L1 anatomy
+  - 5 new d_int unit tests (275/275 lib green)
+
+Portal (lattice_engine/portal/):
+  - backend/app.py: extended _STEP_RE with optional KSUCC/HEBBIAN/CAG/DRIVE
+    capture; /timeseries surfaces 12 new mechanism fields
+  - backend/anatomy.py: omega per-node in /anatomy/scan when checkpoint
+    has it (Layer A live oscillation support, degrades when missing)
+  - frontend/index.html: CANONICAL MECHANISMS dashboard panel (HEBBIAN,
+    CAG, KSUCC, DRIVE cards with live indicators); 3D L1 lattice tab
+    layout-timing fix (rAF deferral + onResize on view-switch); L1
+    thinking visualization (phase-breathing oscillation, per-node
+    activation glow, Hebbian spawn rings, CAG reject flashes,
+    sleep-mode breathing pulse)
+
+Production launchers (scripts/):
+  - launch_apr40 (hierarchical SBM), launch_apr41 (living scatter),
+    launch_apr43 (canonical: anti-Hebbian + CAG), launch_apr44 (FULL
+    canonical: + L1 substeps + d_int)
+
+Misc:
+  - .gitignore: cover audio_deepfake/out, autoresearch[-macos],
+    universal_crs/out (large generated artifacts)
+  - lattice_engine/docs/TRAJECTORY_TRAINING_DESIGN.md: design notes
+  - lattice_engine/data/role_pair_bench.jsonl: role-paraphrase eval bench
+
+Tested in production: apr44 step 19725 with HEBBIAN=788 spawns,
+CAG[acc=110/rej=87] active gating, DRIVE[α_l=1.00 α_r=0.05 sleep=N
+acts=195261]. L1 grew 32→144 nodes via dendrite + Hebbian.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

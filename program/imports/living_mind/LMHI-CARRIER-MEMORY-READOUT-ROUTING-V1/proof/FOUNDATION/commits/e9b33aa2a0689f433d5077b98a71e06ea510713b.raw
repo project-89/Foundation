@@ -1,0 +1,31 @@
+tree 78290e5ca30f8cf2a1994027972344a7c80279e9
+parent 31d108c29afe54ec95b613431cc8565626e3053a
+author Michael <m.sharpe@project89.org> 1783578608 -0600
+committer Michael <m.sharpe@project89.org> 1783578608 -0600
+
+foundation: ROLLING-EP rig BUILT + smoke-clean — VERDICT HELD by its own INFORMATIVENESS GATE (the vehicle cannot yet answer Q1, and the reason is THE READOUT — third independent confirmation)
+
+BUILT (rolling_ep.py, numpy-only, gated): agreement-across-distractors grammar with a planted long-range
+dependency (oracle 1.000 vs unigram 0.500 — the dependency is REAL); two-sided metric pre-cert PASSES
+(positive 1.000 DETECTED, i.i.d. null 0.527 AT-BASELINE); EP symmetric ±β two-phase contrast finite; all
+five arms (full / within-settle-only / shuffled-time / BPTT-ceiling / θ-carry-on-K-off) execute; every
+token + both decomposition sub-reads fire on synthetics; determinism byte-identical across PYTHONHASHSEED.
+Verdict runtime ~1.2 min.
+
+THE BPTT CEILING IS NOW EXACT: the agent finite-difference-checked the reverse pass, FOUND AND FIXED a
+double-counting bug (each K_pq feeds only g_p in the full-matrix forward), post-fix max|analytic−FD| =
+9.5e-9. The honest yardstick is genuinely exact — so what it says can be trusted.
+
+WHY THE VERDICT IS HELD (disclosed, not discovered late): the exact-gradient BPTT ceiling caps at
+~0.5–0.7 on this toy vehicle and does NOT clear the prereg's informativeness gate. If even exact
+backprop-through-time cannot learn the task, then EP-vs-ablation is a comparison of noise, and Q1 would
+freeze UNRESOLVED — a token about our INSTRUMENT, not about temporal credit. ATTRIBUTION (load-bearing):
+the substrate CARRIES the signal (MLP head reads 0.825 at Δ=1) but the emergent codeword-decode reads
+only 0.70 — **THE READOUT IS THE BOTTLENECK**, exactly the prereg §2 / Q3 thesis and the l0_clr −46%
+readout regression. Third independent confirmation, from a new direction.
+
+THE ORDERING INSIGHT: we cannot ask whether the mind can learn ACROSS TIME until it can SAY what it
+knows. The readout blocks the temporal-credit experiment. Vehicle fix comes first; the agent declined to
+tune toward a win and left the numbers honest.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

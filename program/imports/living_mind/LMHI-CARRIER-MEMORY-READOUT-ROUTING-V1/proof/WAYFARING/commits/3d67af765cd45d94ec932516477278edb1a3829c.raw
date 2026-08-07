@@ -1,0 +1,31 @@
+tree 0eb382b617139d0ce10154f28ce682ece7082011
+parent bd47269d43bc775d864634e58b6278151dcf699a
+author Michael <m.sharpe@project89.org> 1785397468 -0700
+committer Michael <m.sharpe@project89.org> 1785397468 -0700
+
+NAR-1 F3/F4 pre-run gates: instruments with FROZEN decision rules, committed before the scored runs
+
+Two pre-run eligibility gates for the amended NAR-1 design (docs/analysis/NAR1_AMENDED_DESIGN_2026-07-27.md).
+Neither scores a hypothesis, so neither carries a prereg; both carry a decision rule frozen in the
+source and emitted verbatim in their JSON, and this commit is a strict ancestor of the results commit.
+
+F3 (nar1_f3_observable_gate.py) -- is the clause-(iii) block-entropy + recurrence discriminator
+structurally degenerate at the design's own run geometry? Plants a limit cycle, a quasiperiodic orbit,
+two chaotic flows, an i.i.d. control, and IAAFT surrogates, and asks whether the observable separates
+them at the design's frozen thresholds. Reports the design's N_SURR=20 rank-p arithmetic separately
+from the observable's power, and carries a repair arm at the largest ESTIMABLE block order.
+
+F4 (nar1_f4_carrier_gate.py) -- can the joint label graph the NAR-1 observable would use CARRY A CYCLE,
+or is it a forest under any dynamics? Gates TWO carrier families, because the record names two objects:
+family A = two anchored C9(w=2) rings on one L=22 twisted-XY torus at K_int=0.9 (the winner of
+foundation/docs/SUBSTRATE_MULTISTABILITY_SEARCH_2026-07-17.md, whose NOT_A_VERDICT and
+gershgorin_all_positive=False caveats are carried), family B = the two N=12 frustrated Kuramoto rings
+the design's own section 1.1 specifies. Certifier logic reused from foundation substrate_search.py;
+foundation/ is touched READ-ONLY (sys.dont_write_bytecode set before import).
+
+Disclosure: both scripts were smoke-run at reduced N before this commit. No threshold, clause, token
+or decision-rule string was changed after any output was seen; the only post-smoke edits were
+additional REPORTING (F3's geometry scan promoted to the full battery, plus an arithmetic-estimability
+block) and an escape-census cost bound in F4 (label representatives instead of phase clusters).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

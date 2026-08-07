@@ -1,0 +1,40 @@
+tree c7a15e2772919f4ac00d8be1731c9bebc3f245b8
+parent b1d1cf68581be7344c42e7d03d25f84cb431c0e9
+author Michael <m.sharpe@project89.org> 1783797709 -0600
+committer Michael <m.sharpe@project89.org> 1783797709 -0600
+
+fold: QUALITY-GATED C3-L Laplace read — fixes non-universality, net-beats floor across 5 dense families + Gemma
+
+The C3-L Laplace read correction (logit += 0.5 s^2 q^T diag(Sigma) q per bin) was
+found non-universal (FOLD_CROSS_ARCH_2026-07-11): its strictly-positive per-bin bias
+COMPOUNDS across every folded layer in a dense model and INFLATES KL where the floor
+read is already near-exact, while helping only the damaged regime + the Gemma hybrid.
+Root cause: the term fires unconditionally, even on bins carrying negligible softmax
+mass (where its curvature contribution to the readout is meaningless additive drift).
+
+Fix: `rung=c3l-gated` (+ `laplace_gate={mass,center,mass+center,mag}`) applies the
+Laplace term only to bins whose PRE-correction softmax share exceeds gate_mass_thresh
+(default 0.01) — O(1)/bin, monoid-compatible, no new stored state. Gate selected by
+sweep: `center`/`mass+center` never inflate but never repair (near-no-ops); `mag`
+never fires; only `mass` both de-inflates the near-exact regime AND repairs the tail.
+thr=0.01 kept (only setting that repairs the worst damaged cell, llama_gqa@2048 6.26->1.76).
+
+Re-validation (KL_median, teacher-forced, W=256):
+  - Near-exact cells (6/6): c3l's +1.7..+2.2 nat inflation cut to <=+0.48 (below floor on 3).
+  - Damaged repaired incl. rescues: llama_gqa@2048 6.26->1.76, llama_mha@1024 11.23->5.85
+    (c3l made that one WORSE, ->17.9).
+  - Gemma hybrid win PRESERVED: gated beats floor at every ctx (4k KL 1.018->0.654, top1 up).
+  - Mean KL over 12 dense cells: floor 2.889, c3l 3.457, gated 2.068 — gated is the only
+    variant that beats floor on average.
+  - 2 residual copy/induction-head misses (qwen3@4096, llama_mha@2048): moments-insufficiency
+    (C4-Q territory), not a gate bug.
+
+Tests: +3 gate tests (exact no-op on near-exact low-mass bin; full term kept on
+dominant high-variance bin; c3l-gated bit-exact at T<=W). 21/21 fold tests green.
+
+Docs: docs/analysis/FOLD_C3L_GATED_2026-07-11.md (pre-registered gate criterion +
+success bar, sweep + threshold tables, revalidation, verdict, caveats).
+Raw: out/fold_c3l_gate_sweep_primary.json, out/fold_cross_arch_gated*.json,
+out/fold_c3l_gated_gemma.json.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

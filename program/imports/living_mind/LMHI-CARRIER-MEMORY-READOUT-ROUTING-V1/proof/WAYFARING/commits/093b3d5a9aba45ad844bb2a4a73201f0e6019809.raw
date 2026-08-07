@@ -1,0 +1,8 @@
+tree 4f94395cd325aeaad9b0dd3cf7f2db47b36f29da
+parent 160ee86d7ab09b211adb56c62012de59ea533f30
+author Michael <m.sharpe@project89.org> 1784622572 -0700
+committer Michael <m.sharpe@project89.org> 1784622572 -0700
+
+sign-audit: H-LOCAL -- trace-law arc CLEAN (FHEP cos 1.0000, trace +1.000000 vs autograd @T=1, +0.344/+0.112 @T=60 all re-run); defect is self_prediction's THIRD FACTOR (raw err substituted for dl/dtheta), not the trace/update sign (identical in both families); swapping in trace-law polarity flips -0.90 -> +0.97; no headline retracted, affected rigs already read FAIL
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

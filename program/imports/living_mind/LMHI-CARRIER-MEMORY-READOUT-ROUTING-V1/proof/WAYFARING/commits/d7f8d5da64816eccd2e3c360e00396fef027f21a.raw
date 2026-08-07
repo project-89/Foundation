@@ -1,0 +1,23 @@
+tree e119aa756f1cdcf85d9f8e091ba6165f24d3877b
+parent d1c62c7424eedfb64a3aa7ad4ef49569666824aa
+author Michael <m.sharpe@project89.org> 1784335225 -0700
+committer Michael <m.sharpe@project89.org> 1784335225 -0700
+
+living cache: fold/unfold as session-spanning agent memory — design + two-session prototype
+
+Reframe the fold/unfold KV stack (built as compression) as AGENTIC MEMORY: constant-cost
+persistence + gist-by-default + exact-recall-on-demand, in one store that survives a session
+boundary. Imports fold_kv (unmodified); adds clr_runtime/living_cache/.
+
+Prototype (Gemma-4-E2B, 28k-token work-log, 12 planted facts, cold save/load):
+- GIST: cold load is LOSSLESS — KL(stock||loaded)=KL(stock||session1)=2.5117 (exact); abs
+  gap is the pre-existing floor fold, not a load artifact.
+- RECALL: 10/12 planted facts verbatim across the save/load boundary (bar >=8/10); 2 misses
+  are thin-margin cross-fact trigger mis-fires, not memory loss.
+- FOOTPRINT: decode state 9.1 MB vs 172 MB raw KV (18.9x); cold rehydrate 90 ms vs 145 s
+  re-prefill (1616x). Retained exact-recall store 165 MB = the honest O(T) tail.
+
+Hard limit named prominently: KV is model-specific, memory does NOT transfer across models;
+the text log is the portable layer. Existing fold_kv tests stay green (24/24).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

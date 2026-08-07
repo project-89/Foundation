@@ -1,0 +1,23 @@
+tree b89a6789c115149f3277708db94fbc04d3fa2b11
+parent 2654bb0f0985a0c89f92e5dfb26525a5fd971dce
+author Michael <m.sharpe@project89.org> 1781996352 -0600
+committer Michael <m.sharpe@project89.org> 1781996352 -0600
+
+OPEN_DERIVATIONS ledger: every gap sorted by what it would take (kind-A vs kind-B)
+
+docs/OPEN_DERIVATIONS.md — the honest "where are we NOT derived" map. Organizes every cert/label/
+conditional/frontier by the distinction that matters:
+  • Kind A (FORMALIZATION gap) — definite values, derivable in Lean via interval arithmetic, no new
+    physics: R₀(2/π), α_BKT=137.032, the ratios, the Bessel roots. R₀ is the flagship (recipe given).
+  • Kind B (PHYSICS gap) — dynamical emergents needing a derivation/dynamic theorem: K_bulk→16/π²
+    (criticality pinning, single-λ REFUTED), the noise-band constants, NPD growth, g-2 Schwinger,
+    Koide/proton inputs. Promotion = research, sometimes refuted.
+  • The two keystones (crystallization, criticality pinning); imported (K_BKT=2/π, z=4, QFT
+    uniqueness theorems); conditional (the ascent law, LaSalle-gated); refuted (record, never migrate).
+α is the microcosm: structure PROVEN / bare value kind-A / ppb-precision kind-B-OPEN.
+
+STATE: R₀-value interval-derivation flagged as the kind-A flagship next task (deserves a focused run
+— it's a ~150-line interval-arithmetic sub-project, the in-Lean numeric certification the
+architecture deferred). Indices + Next-actions updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

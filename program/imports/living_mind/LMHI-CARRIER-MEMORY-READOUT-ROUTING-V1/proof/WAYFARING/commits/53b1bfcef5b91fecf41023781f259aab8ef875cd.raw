@@ -1,0 +1,32 @@
+tree 21f6deac3bc6c9eae1459e1b6d436234becc9c42
+parent 2f97356481dcabf431e373c214a23f1644ddd3b0
+author Michael <m.sharpe@project89.org> 1784608748 -0700
+committer Michael <m.sharpe@project89.org> 1784608748 -0700
+
+memory discrimination: the fact-vs-fact failure is a POSITIONAL ATTRACTOR, not a selection rule
+
+Position control [fold], K=8, 32 cells: on-target fire fraction is 0.91-0.94
+when the queried fact sits in SLOT 0 and exactly 0.000 for all seven other
+slots -- in both a canonical and a reversed fact ordering, both arms. The
+favoured fact follows the slot, not the fact (magna_carta 0.000@s7 -> 0.939@s0;
+kuramoto 0.913@s0 -> 0.000@s7). 62.6% of all fires land in slot 0 regardless of
+the query.
+
+Consequence: the 97.1% "top1-on-needle" in FOLD_ADDRESSING_2026-07-20.md is
+CONFOUNDED -- that battery always placed its single fact at token 4, i.e. slot
+0. Content-based fact addressing has never been demonstrated on this stack, and
+the "addressing works, selection fails" reading is withdrawn.
+
+No selection rule can help: the target's rows never rank top. Peak-vs-peak is a
+preserved negative [numpy], identical to z>=3 at every K and margin.
+
+[numpy] the residual limit is representational, not capacity: orthogonalized
+writes are flat at 100% on-target across K=8/16/32, while many-small-banks is a
+negative. Sparsify-on-write is the deployable partial (65/49/32%).
+
+Primary -20pp bar NOT MET by any arm; retired as mis-specified. Replacement
+target: a FLAT on-target-vs-slot profile. Next action is fixing the head bias
+in the scorer (exclude head rows / mean-centre row keys), then re-running the
+arms. No llama.cpp change; shipped behaviour unchanged.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,457 @@
+# RECOLLECTION AUDIT — 2026-07-24
+
+**What this is.** Michael recalled five things about this program from memory, flagging uncertainty on
+three of them ("May be right or wrong", "At least i thought we did", "which I believe we finally
+found"). Five claim lenses checked each against the committed record; this document adjudicates.
+
+**Bottom line: one claim is broadly right, four are conflations.** Three of the four fuse two or three
+genuinely-real results that never co-occurred in a single rig. Two of them, if acted on, would send work
+in the wrong direction. The single most valuable thing in this document is §3.1.
+
+**Tier.** Development. **No Living-Mind rung is claimed or implied anywhere below.**
+
+**Provenance discipline.** Every citation is marked:
+
+- **[ADJ]** — read at source by the adjudicator during this session (file opened, number or string seen).
+- **[LENS]** — read at source by a claim lens, reported with file:line, **not** independently re-opened
+  by the adjudicator. Treated as reliable but one custody step weaker.
+- **[LEDGER-ONLY]** — exists only in `~/.claude/.../memory/`, not in any committed repository file.
+  `SUBSTRATE_FRONTIER_2026-07-24.md` §8.4 warns these must not be cited at verdict tier; they appear
+  here as **provenance notes, never as evidence**.
+- **[UNVERIFIED]** — asserted by no source I can point to. Used exactly where it applies.
+
+Nothing in this document is cited that was not read by someone in this audit. Where the record does not
+answer a question, this document says **NOT FOUND in the searched scope** and names the scope.
+
+---
+
+## 1. THE VERDICT TABLE
+
+### Claim 1 — "we ditched the mouth when we grafted GPT-2 hidden states onto the living mind and read out from it; we didn't use the transformer with lattices instead of softmax; the transformer became a swappable organ"
+
+| # | sub-claim | verdict | evidence | corrected statement |
+|---|---|---|---|---|
+| 1a | there was a Mouth and it failed | **PARTIAL / CONFLATED** — two Mouths, two *different* failures | engine mouth `MOUTH-INERT`: `wt-fluid-ci-count-repair/docs/HANDOFF_JUDGMENT_2026-07-06.md:720` — *"never above chance, the 0.510 we spent five generations 'explaining' was noise"* **[ADJ]**. Foundation mouth: verdict `VEHICLE-INFEASIBLE`, commit `ba025b8`, BPTT ceiling 0.233 < chance 0.250 **[LENS]** | The **engine** mouth was inert because it read `last_phase_delta = \|Δθ\|`, a phase-blind scalar. The **foundation** mouth was never scored at all — its *task vehicle* died, and `STATE.md` says in terms that this "is not a mouth verdict" **[LENS]**. |
+| 1b | the Mouth was ditched | **CONTRADICTED** | certified LS mouth cleared 3/3 at BPTT parity: 0.886 / 0.886 / 0.906 vs ceiling 0.906 / 0.892 / 0.925, `docs/analysis/LS_MOUTH_LEARNING_2026-07-20.md:1,13,41,46` **[ADJ]**; `MOUTH-3` is a preregistered closure contract and `LM-SEMANTIC-EAR-MOUTH` is `ready_to_fire` in `wt-fluid-ci-count-repair/STATE.md:91,94,190` **[ADJ]** | The Mouth was **repaired, not dropped**, and the repair landed **two days before** the GPT-2 graft. Registered finding: *"the mouth was limiting LEARNING, not only MEASUREMENT"* **[ADJ]**. |
+| 1c | GPT-2 hidden states were grafted on and read out from | **CONFIRMED as an artifact** | `docs/analysis/L0_SCOUT_2026-07-22.md`: frozen GPT-2, `L0_frozen_verified=True` with identical param SHA-256 `6c12f993878ad39b…` before/after (`:20`); SEMANTIC held-out selection **1.000** across 6 seeds vs chance 0.25 (`:34`); round-trip 1.000 (`:41`); language-removal ablation **+0.706 [+0.657,+0.766]** vs shuffled (`:50`) **[ADJ]** | Real, clean, and narrow. Its own header calls it an **"INTERFACE SCOUT"** (`:9`) **[ADJ]**, and `SUBSTRATE_FRONTIER_2026-07-24.md:99` classifies it **SHELF** with *"GT: round-trip + authority NOT accepted"* **[ADJ]**. |
+| 1d | the graft **replaced** the mouth | **NOT FOUND** | searched: all of `coherence-lattice-compression/docs/analysis/` + `scripts/analysis/`, `wt-fluid-ci-count-repair/docs/`, `experiments/`, and `git log --all` in both repos **[LENS]** | No document states or implies causality. Chronology runs the other way (mouth repair 07-20, graft 07-22), and the graft's Q2 leg **is** a mouth — a learned readout from L1 anchor into token space **[LENS]**. |
+| 1e | "we didn't use the transformer with lattices instead of softmax" | **CONTRADICTED** for the engine; **TRUE** for the shipped compression stack | `lattice_engine/docs/canon/LM-27_r0_cos_attention.md` — id LM-27, name *"R₀(K)·cos(Δθ) phase-coherence attention (softmax replacement)"*, status **VALIDATED (PRIMARY level, 2026-05-19)** **[ADJ]**; 37 launcher scripts pass `--attention-kind r0_cos` **[ADJ]**; PPL ratio 1.06 train / 1.018 val **[LENS]** | We **did** build and run lattice-instead-of-softmax attention, at PRIMARY tier, in production launchers. Today it is an **opt-in flag**: `metal_transformer.rs:88` `fn default() -> Self { AttentionKind::Softmax }` **[ADJ]**. The fold-KV / compression line runs stock softmax with the lattice outside. |
+| 1f | the transformer is now a swappable organ, not a continuous substrate | **PARTIAL** — true in the scout rig, false in the engine | scout: frozen + hash-verified, explicit `SUPPLIED / OWNED / WIRED` provenance table **[ADJ]**. Engine: `lattice_engine/src/bridge.rs:5` reinjects retrieved K patches into **L0 `K_fast`**; `--freeze-l0` documented as leaky (`train_metal.rs:1105-1112`, `update_retrieved_entries_lr` hardcoded 0.02, no off-switch) **[LENS]** | Swappability is **demonstrated once, in a shelved scout, against a scout-grade L1** — not a property of the running engine, where L0's K field is written by the substrate. |
+
+### Claim 2 — "we can persist trajectory memory, which we had in non-abelian SU(2) winding traces"
+
+| # | sub-claim | verdict | evidence | corrected statement |
+|---|---|---|---|---|
+| 2a | trajectory memory persists | **CONFLATED** — three results fused, none of which is this | see 2b–2d | No rig accumulates a holonomy **along a trajectory** and reads the **trajectory** back. |
+| 2b | "winding traces" | **CONTRADICTED as SU(2)** | `WINDING_TRAINABILITY_PREREG_2026-07-20.md:19` — *"the **cycle winding number** `q ∈ ℤ`"*; `:33` — *"trainable twists φ (the **discrete U(1) connection**)"* **[ADJ]** | The winding result is **abelian U(1)** and stores **one integer** (`w ∈ {−1,0,+1}`, ~log₂3 bits) — a static sector label, no sequence, no SU(2). Barrier 1.133 J, read 1.000, ridge holdout 1.000 **[ADJ via `SUBSTRATE_FRONTIER:89`]**. |
+| 2c | "non-abelian SU(2)… stored it" | **PARTIAL, at L=2** | `scripts/analysis/composition_repair.py:267` `o = truth.order()` → `:271` `U0 = CR.su2_U(o, emb)`, then a 400-step eroding delay (`a_state = a_state*(1−SU2_DECAY) + SU2_NOISE*noise`) **[ADJ]**; `order_ok` 1.000 FULL vs 0.521 maintenance-off ≈ chance 0.5 **[ADJ via PHASE_FRAME_COMPOSITION:79-82]** | The one **persisted** non-abelian order memory holds the order of **two** items — one bit — and that order is **supplied by the world pre-seal**, not generated by the being. |
+| 2d | it works as a trajectory vehicle | **CONTRADICTED by a committed negative** | `docs/analysis/FULL_PHYSICS_LOOP_2026-07-22.md:44` **`S3_NO_ORDER_VEHICLE` = TRUE**; `:112` — *"Holonomy trajectory memory — SU(2)/K_succ: **PRESENT-BUT-UNREAD**"* **[ADJ]**; `docs/analysis/LIVING_MIND_ROADMAP_2026-07-24.md:326` lists it under **DEAD**: *"C5 — A temporal-write / order vehicle in the medium"* **[ADJ]** | Tested head-to-head against a U(1) control with a frozen held-out decoder, the SU(2) holonomy arm **did not earn**. The carrier records order (rev-cos 0.317 vs U(1) 1.000); **the readout is the gap**. |
+| 2e | the whole-plan single SU(2) carrier | **PARTIAL, scope-corrected** | `final_repair.py:590-596` — `single_carrier_write/read` runs in a **disconnected assay loop**; `:546` `def plan_episode(..., carrier="pairwise", ...)` **[ADJ]** | A whole L=3/4 order **can** be written into one path-ordered SU(2) element and decoded — by brute force over all `L!` candidates, with **no delay and no erosion**. The planning path never uses it. |
+
+### Claim 3 — "we even did plan persistence. We found it CAN plan, and choose plans."
+
+| # | sub-claim | verdict | evidence | corrected statement |
+|---|---|---|---|---|
+| 3a | it can plan | **PARTIAL — real, at a much smaller size than remembered** | `final_repair.py` GT-accepted wording: *"identify and execute an **exact-world** plan through a **pairwise commitment bank**, and repair after rejection within its greedy policy"* **[LEDGER-ONLY, GT adjudication]**; mechanism verified: `:546` pairwise default **[ADJ]**, readiness model fit from 50 reset exploration rollouts in the very world about to be planned in **[LENS]** | It plans **in a world it has just system-identified**, generating one greedy order, committing it, executing it, and repairing on rejection. Milestone 5 was **renamed** to exact-world/pairwise planning. No rung. |
+| 3b | the vivid numbers (order 1.000 at L=5, detect/replan 0.943) | **CONTRADICTED — from a VOIDED rig** | `scripts/analysis/planning_loop.py:89-98`: `true_earlier = i if pos[i] < pos[j] else j` → `built_earlier = … true_earlier` → `pair_stat(i,j,built_earlier,…)` **[ADJ]** — the carrier for every pair is **built from the true order and read back** | PLANNING_LOOP is **answer-conditioned**: a storage round-trip, not planning. Its 0.943 "detection" is the injected noise parameter read back (`eps=0.08`) and its "replan" is a formula with no repair action executed **[LENS]**. **Do not quote these numbers.** |
+| 3c | plan **persistence** | **NOT FOUND as stated** | `grep -n "delay"` over `final_repair.py` and `planning_loop.py` returns nothing relevant **[LENS]**; the only cross-delay carrier holds a world-supplied 2-item order (`composition_repair.py:267`) **[ADJ]** | "Persistent" in the prereg means *"one state for the whole plan"*, **not "survives time"**. No self-generated plan has ever been stored, eroded, and later executed. |
+| 3d | it can **choose** plans | **CONTRADICTED on both readings** | (i) `generate_order` is a single greedy argmax rollout — no candidate set **[LENS]**. (ii) best-of-k: `docs/analysis/BESTOFK_XMODEL_2026-07-20.md:22` **REPLICATED-REDUNDANT**; `:31` +0.042 CI [−0.056,+0.139]; `:32` −0.042 CI [−0.111,+0.014] **[ADJ]** | There is no candidate-plan set and no endogenous scorer. The "+0.194 test-time utility" headline (commit `a0228bf5`) is **DEAD** — it was measured against an **untrained** heuristic; against a trained confound-only baseline the lattice advantage is zero, and the selector needed ground-truth labels from other problems anyway **[ADJ/LENS]**. |
+| 3e | deliberation / choosing organ | **CONTRADICTED** | `docs/analysis/DELIBERATION_R1_MULTISKEPTIC_2026-07-23.md:18` — *"`organ_drift` == `−∂E/∂θ` … finite-diff `max_abs_err 4.9e-11`, cosine 1.0 — i.e. **plain gradient descent**"*, and a textbook driven double well reproduces all three signatures in 16/16 swept cells **[ADJ]** | Scoped survivor: **driven bistable relaxation, not deliberation** — and it selects between two *supplied* patterns, not between plans. |
+
+### Claim 4 — "we were searching for the living-mind equivalent of transformer routing, which I believe we finally found"
+
+| # | sub-claim | verdict | evidence | corrected statement |
+|---|---|---|---|---|
+| 4a | a routing primitive was found | **CONFIRMED (as a primitive, in a toy)** | `experiments/router_test/router_results.json`, read at source: STATIC-random 0.205, STATIC-optimized (24 000-eval ES) 0.360, CONTENT-clipexp **1.000 ± 0.000**, CONTENT-softmax **1.000 ± 0.000**, CONTENT+plasticity 0.904; 5 seeds × 200 held-out trials, chance 0.25 **[ADJ]** | Content-gated, competitively-normalized, recomputed-every-step coupling routes where content-blind static coupling cannot, in a 24-node Lohe toy. **This custody flag can be struck**: `SUBSTRATE_FRONTIER §8.4` listed it as "not verified at source"; it is now verified at source and reproduces the doc's table digit-for-digit **[ADJ]**. |
+| 4b | where the routing power lives | **CONFIRMED, and it is the best result in the arc** | `experiments/router_test/content_k_energy_results.json`, read at source: pair-local exact-gradient → Jacobian asym **2.5e-7**, routes **0.285 ≈ chance**; row-symmetric `D^{-1/2}AD^{-1/2}` → asym **0.0188**, routes **0.999**; row-softmax → asym **0.1125**, routes **1.000** **[ADJ]** | The **exactly-gradient, EP-legal form routes at chance**. Routing power is entirely in the competitive normalization — the energy-illegal part. |
+| 4c | "the living-mind equivalent of transformer routing" | **PARTIAL / OVERSTATED** | absent from `nds1_stream_v1_kernel.py` (frozen K, `phase_rhs` at `:168-174`) **[ADJ]** and from `composition_repair.py` **[LENS]**; `SUBSTRATE_FRONTIER:99`-region table classes the Laplacian content-K router **#17 SHELF** **[ADJ]** | A **primitive** was found. An **organ** was not. It is in no live rig's equations of motion. |
+| 4d | it carries when wired into larger rigs | **CONTRADICTED — 0 for 4** | `foundation/docs/LM_HELLO_V4_RESULTS_2026-07-19.md:36-41` — G4 laplacian **0.218**, G5 **0.233** vs required 0.388, all six `N2GATE-FAIL-INFEASIBLE` **[ADJ]**; `wt-repair-sphere/docs/STEER_INTEGRATION_2026-07-17.md:33` `attn_full` softmax content-attention **0.125**, fails to latch **[ADJ]**; `docs/analysis/LOHE_DYNK_2026-07-17.md:80,110` **SYNTHESIS FALSIFIED**, `k_mean = 1.000 ± 0.000` **[ADJ]**; `docs/analysis/FULL_PHYSICS_LOOP_2026-07-22.md:97` **`S5_ROUTER_HARMFUL` = TRUE** **[ADJ]** | Every time the router was put in a bigger rig's EOM, it failed. (Honesty rider: in v4 the *pair-local* arms G1–G3 failed too, at 0.221–0.242 — the doc localizes that wall to learning the mod-C combination, **not** to the router **[ADJ]**.) |
+| 4e | "months of routing failures ran attention-frozen" | **OVERSTATED; NO retraction was ever issued** | `foundation/STATE.md:244-245` still reads *"Static routing has many negative/VOID results; reciprocity cancellation is formal, but it does not explain every failure mode"* **[LENS]** | Only ROUTING-FAILS genuinely ran static K, and it is **over-determined** (also ~2× over capacity). RESONANCE-FAILS addressed via ω not K; GAUGE-FAILS was phase-offset scrambling; FLASH **routed at 1.000** and failed *upstream* on key separation **[LENS]**. The "earlier negatives were invalidated" framing is **[LEDGER-ONLY]**; committed canon never made that claim. |
+| 4f | the router's preregistration | **PARTIAL — DEV-1 must travel with every citation** | `experiments/router_test/ROUTER_TEST_2026-07-17.md:57-68`: the preregistered task was **discarded after smoke tests showed a static arm winning ≥0.9** and replaced; `:84` calls the replacement *"deliberately engineered so that the only solution is address gating"*; `:52-55` the static ceiling is `1/M` **by construction** **[ADJ]** | Real, honestly disclosed, **but the scored task is not the preregistered task**, the static control's ceiling is structural, and **no independent or adversarial review of `router_test/` exists** **[LENS]**. |
+| 4g | undisclosed detail | **NEW FINDING (adjudicator)** | `router_test.py:106-126` — `K = Kraw / (Kraw.sum(axis=1, keepdims=True) + 1e-12)` sits **outside** the `if softmax:` branch **[ADJ]** | Both "content" arms are row-normalized. The arm labelled `content_clipexp` was **also** row-normalized, so the two content arms are not the independent confirmation the table looks like. The results doc does not say so. |
+
+### Claim 5 — "sin and cos were the frame and phase sector, which became the two halves of our mind, temporal and spatial"
+
+| # | sub-claim | verdict | evidence | corrected statement |
+|---|---|---|---|---|
+| 5a | a cos/sin (even/odd) split of the bond is a real, earlier result | **CONFIRMED** | `LMH_BOND_ALGEBRA_2026-07-20.md §1.4` (cos φ even → correlation channel; sin φ odd → current channel); `QUADRATURE_CONJECTURE_2026-07-20.md` HOLDS-sharpened, `−∂H/∂K = Re B`, `−∂H/∂φ = K·Im B`, T0 residuals ~1e-9, T1 ⟨cos·sin⟩ = 1.5e-3 on 515 840 real bond samples; Lean `BondTwistAlgebra.lean` `twistedBondEnergy_channel_split` proven, no sorry **[LENS]** | Not a generalization from the 2026-07-24 audit — it was derived, preregistered, measured and **kernel-proven four days earlier**. |
+| 5b | "sin **is** the frame sector, cos **is** the phase sector" | **CONFLATED / FALSE as stated** | both channels are functions of `Δ = θ_i−θ_j` and live **entirely inside U(1)**; `BondTwistAlgebra.lean` is scoped to *"purely the scalar/abelian energy dichotomy"* **[LENS]**; `EMERGENT_SU2_2026-07-21.md` verdict **PRIMITIVE-REQUIRED** — no phase-only construction reaches SU(2) **[LENS]** | Two **different** decompositions are being fused: even/odd **channels of one bond** (both abelian) and phase/frame **site sectors** (U(1) vs SU(2)). The odd channel is where the **connection** lives; the frame sector is what that connection becomes under a `U(1)→SU(2)` lift that **provably costs a new primitive**. |
+| 5c | "the two halves of our mind" | **CONFIRMED, in the order/content form** | `PHASE_FRAME_COMPOSITION_2026-07-23.md:69` PHASE-ONLY fails order, `order_ok` 0.594 ≈ chance 0.5; `:70` FRAME-ONLY fails content, `content_ok` 0.182 ≈ chance 0.167; `:82` BRIDGE-SHUFFLED collapses order 1.000 → 0.469 **[ADJ]** | The phase sector holds content and cannot carry order; the frame sector carries order and holds no content; the bridge between them is load-bearing. Adversarial review: **SURVIVES — NARROW** (Q1a and Q2_frame are the same comparison twice, and the frame content floor is by-construction) **[LENS]**. |
+| 5d | "temporal and spatial" | **NOT FOUND (temporal ≈ tolerable shorthand); "spatial" CONTRADICTED** | searched `docs/analysis/*.md` for `temporal` (36 hits inspected), `"phase sector"`/`"frame sector"` (12 hits), `"two halves"` (6 hits across both trees), and the memory ledger **[LENS]**. Contradiction: `SUBSTRATE_FRONTIER §5d` — *"This carrier has **no spatial dimension**, no lattice, no local neighbourhood; it is dense and signed"* **[LENS]** | Say **order**, not temporal; never say **spatial**. Non-commutativity encodes **precedence**, not duration or extent, and the carrier has no geometry to be spatial in. |
+| 5e | the alignment itself | **NEW AND TRUE** | — | The genuinely new content of the recollection is that the two decompositions **agree on the content/order axis**. Nobody had written them side by side. That is worth naming — under the correct labels. |
+
+---
+
+## 2. WHAT IS ACTUALLY TRUE
+
+### 2.1 The mouth / readout path
+
+There were two Mouths and they failed differently. The **engine** mouth — a small MLP driving `B_succ`
+from `last_phase_delta = |Δθ|` — was `MOUTH-INERT`: a phase-blind magnitude scalar that never rose above
+chance, and the 0.510 the program spent five generations explaining was noise. The **foundation** mouth —
+a learned linear readout on settled phase, shown to be algebraically an output-oscillator layer trainable
+by the same EP rule as the substrate — was never scored at all, because its *task vehicle* died first
+(BPTT ceiling 0.233 below chance 0.250, so mouth, ear and depth all went VOID together). The load-bearing
+positive that survived both: the certified EP law genuinely trains mouth and ear couplings at the
+gradient level.
+
+Then, on 2026-07-20, the Mouth was **repaired**. The certified LS mouth reached 0.886 / 0.886 / 0.906 from
+random init against a BPTT ceiling of 0.906 / 0.892 / 0.925 — 3/3 seeds at parity — and the registered
+finding was that the mouth had been limiting **learning**, not merely measurement. `MOUTH-3` is a
+preregistered closure contract today; `LM-SEMANTIC-EAR-MOUTH` is `ready_to_fire`.
+
+Two days later, on 2026-07-22, a **separate** experiment attached a frozen GPT-2 to a scout-grade L1
+through a learned bridge. It is clean work — hash-verified frozen L0, 1.000 held-out selection across six
+seeds, +0.706 over shuffled — and it is explicitly an **interface scout**, currently **shelved** with its
+round-trip and authority legs not accepted. It did not replace the mouth; it *contains* one (its Q2 leg
+reads L1 out into token space). The two lines are independent and the chronology forbids the causal story.
+
+On softmax: the program **did** build lattice attention. LM-27, `R₀(K)·cos(Δθ)`, VALIDATED at PRIMARY
+level on 2026-05-19, PPL ratio 1.06, lower max gradient norm than softmax, used in 37 launcher scripts.
+It is now an opt-in flag with `AttentionKind::Softmax` as the code default, and the shipped compression
+line runs stock softmax with the lattice entirely outside. "We didn't use it" is wrong about history;
+"we aren't using it now" is right about the present.
+
+### 2.2 Trajectory memory
+
+There is no trajectory memory in non-abelian SU(2) winding traces. There are four separate things:
+
+1. **A U(1) winding latch.** One integer per ring (~log₂3 bits), topologically protected (barrier
+   1.133 J), read exactly, holdout 1.000 — and **write-stiff**: no gradient law, including exact BPTT,
+   can place a sector cold. Abelian. Static. No sequence.
+2. **A two-item SU(2) order register that genuinely persists.** Sealed as an algebra state, eroded for
+   400 steps with decay and axis noise, decoded from the eroded state alone at 1.000 against 0.521 with
+   maintenance off. This is the program's only persisted non-abelian order memory, and it holds **one
+   bit of order**, supplied by the world.
+3. **A whole-plan single holonomy that round-trips with no delay.** Real, but brute-forced over `L!`
+   candidates and never on the planning path.
+4. **A direct test of "SU(2) holonomy as an order vehicle in the medium" that FAILED.** Against a U(1)
+   control, with a frozen held-out decoder, no arm earned. `S3_NO_ORDER_VEHICLE = TRUE`, and the roadmap
+   lists it in the DEAD tier as C5.
+
+The important structural fact: the carrier **does** record the journey — reversed-order states are
+geometrically separated (rev-cos 0.317 for SU(2) vs 1.000 for U(1), i.e. U(1) is blind by construction).
+**The readout is the gap.** The honest sentence is *"the mind writes a journey into the non-abelian sector
+but cannot yet read a generalizable journey-script back from it."*
+
+### 2.3 Planning and choosing
+
+The being can, in a world it has just identified by 50 reset exploration rollouts: fit a readiness model,
+**generate** an ordered assembly sequence by greedy forward search (it is never handed the true order),
+commit it to a pairwise SU(2) bank, read it back, execute it step-by-step in a stateful world, and — when
+the world rejects a step — update online and regenerate the suffix, with the update demonstrably
+load-bearing. That is real and it is the accepted scope: *exact-world, pairwise-bank planning with
+in-policy repair*. No rung.
+
+It cannot hold a plan through time (no self-generated plan has ever been stored, eroded and later
+executed). It cannot transfer a plan (zero-shot frozen transfer 0.00). It does not invent goals. And it
+**cannot choose between plans**: `generate_order` emits exactly one greedy order, there is no candidate
+set and no endogenous scorer. The two things that look like choosing are not: best-of-k is a supervised
+logistic classifier over *LLM* samples requiring ground-truth labels from other problems, and its
+headline is retracted; DELIBERATION_R1's "competition" is provably plain gradient descent on a two-well
+Hebbian energy, reproduced end-to-end by a textbook driven double well.
+
+The numbers most likely to be remembered from this arc — order-completion 1.000 at L=5, detection 0.943,
+replan 0.943 — come from the **voided** PLANNING_LOOP rig. They are a storage round-trip, a noise
+parameter read back, and a formula respectively.
+
+### 2.4 The router
+
+What exists is a **coupling law**: `K_ij(t) = A_ij / Z`, `A_ij = exp(β⟨x_i,x_j⟩)`, recomputed every step
+from current node states, untrained, with `Z` either the row sum (softmax) or `√(d_i d_j)` (the
+recommended graph-Laplacian form). In a 24-node Lohe toy with address and content on orthogonal
+subspaces it routes at 1.000 ± 0.000 across 5 seeds where a 24 000-eval ES-optimized static coupling
+reaches 0.360 against chance 0.25.
+
+The best result in the arc is not that number, it is the **energy anatomy**: the exactly-gradient
+pair-local form routes at **chance**; all the routing power sits in the competitive normalization, which
+is precisely the part that is not a gradient (Jacobian asymmetry 0.11 softmax, 0.019 Laplacian, 2.5e-7
+pair-local). That is a genuine structural insight and it is proven, at small scale, in a standalone probe.
+
+What does **not** hold up is "we found the living-mind equivalent of transformer routing." The router is
+in no live rig. It was wired into four larger rigs' equations of motion and produced four negatives. Its
+scored task is not its preregistered task, its static control's ceiling is structural, both content arms
+were row-normalized (undisclosed), and no adversarial review of it exists. Against real transformers the
+analogy is quantitatively loose: the recommended lattice form sits ~20–30× below measured attention-head
+irreversibility, and the per-head correspondence test was null in 2 of 3 models.
+
+**The honest sentence: we found a routing *primitive*, we proved where its power lives, and we then
+failed to make it carry in every rig we put it in.**
+
+### 2.5 sin/cos ↔ frame/phase ↔ order/content
+
+Two decompositions, one axis, one non-trivial lift between them:
+
+- **The bond splits, and the split is forced.** Under the swap ℤ₂ every per-bond drive decomposes uniquely
+  into an **even (cos)** channel — `∂H/∂K`, correlation/content, what CLR and maintenance read — and an
+  **odd (sin)** channel — `∂H/∂φ`, current/order, the only channel a directed scalar *weight* provably
+  cannot reach. Both live entirely inside U(1). Kernel-proven.
+- **The being splits, on the same axis.** The commutative phase (U(1)) carrier holds content and cannot
+  carry order; the non-commutative frame (SU(2)) carrier carries order and holds no content; the bridge
+  between them is load-bearing. Measured, dev tier, prereg-first, adversarial review SURVIVES-NARROW.
+- **The link, at its true length.** The odd channel is where the *connection* deposits directed content;
+  the frame sector is what that connection becomes when the group is lifted `U(1) → SU(2)` — a lift that
+  provably requires a new degree of freedom (free amplitude), not a relabel.
+
+So: the two decompositions **agree on the content/order axis without being the same decomposition**. Say
+"order", not "temporal". Never say "spatial" — the carrier has no spatial dimension at all, and §5d of the
+frontier document exists specifically to stop that class of over-extension.
+
+---
+
+## 3. THE CORRECTIONS THAT MATTER, RANKED
+
+**Ranked by: how likely acting on the recollection is to waste months.**
+
+### 3.1 — "Router" names TWO different objects, and the one that is LIVE is a proven GRADIENT flow
+
+This is the most consequential thing in this audit and no lens flagged it as a single finding.
+
+- `DELIBERATION_R1_PREREG_2026-07-23.md:30` describes the settling flow as *"`organ_drift` — the
+  coupling-mediated synchrony competition that IS the accepted router (content-`K`, **non-gradient**,
+  `θ̇ = -∂E/∂θ` on the Kuramoto energy)"* **[ADJ]**. That parenthesis contradicts itself in nine words.
+- `DELIBERATION_R1_2026-07-23.md:72` repeats the label: *"`organ_drift` coupling-synchrony relaxation
+  (the accepted router, **non-gradient**)"* **[ADJ]**.
+- `DELIBERATION_R1_MULTISKEPTIC_2026-07-23.md:18` measured it: `organ_drift == −∂E/∂θ`, finite-diff
+  `max_abs_err 4.9e-11`, cosine 1.0 — **plain gradient descent** **[ADJ]**.
+- `NDS1_NEGATIVE_AUDIT_2026-07-24.md:193-200` independently re-establishes the same thing on the other
+  live rig **[ADJ]**.
+
+So: **`organ_drift` is live, is in the EOM, and is a gradient flow — and it is labelled "the accepted
+router, non-gradient" in two committed documents.** The content-K router (`K_ij = A_ij/Z`) is the
+non-gradient one, and it is **not live anywhere**. Anyone reading the DELIBERATION docs will conclude the
+program has a non-gradient router running. It does not.
+
+**Action: correct the label in `DELIBERATION_R1_PREREG:30` and `DELIBERATION_R1:72`.** Until then, every
+downstream doc that inherits "the accepted router" inherits a false property.
+
+### 3.2 — Do not quote the PLANNING_LOOP numbers, ever
+
+Order 1.000 at L=3/4/5, detection 0.943, replan 0.943 vs 0.000. All from a rig that builds each pairwise
+carrier from the true answer (`planning_loop.py:89-98`, verified at source), reads the injected noise
+parameter back as "detection", and computes "replan" by formula without executing a repair. If these
+numbers reach a paper, a funder, or a prereg's prior, the program takes an integrity hit it does not need
+to take — the *repaired* result is real and defensible on its own.
+
+### 3.3 — The best-of-k "+0.194 test-time utility CONFIRMED" headline is dead and is still in a commit message
+
+Commit `a0228bf5` carries it in git history. The honest number is +0.042 [−0.056, +0.139] on its own data
+and −0.042 [−0.111, +0.014] on a fresh model; verdict **REPLICATED-REDUNDANT**; and the selector needed
+external answer keys regardless. Any deck or claim that still says "lattice selection beats logprob" is
+citing a retracted result.
+
+### 3.4 — Winding memory is U(1) and holds one integer; it is not a trajectory store
+
+If the roadmap assumes "we already have topological trajectory memory, just wire it in", it is assuming a
+capability that does not exist at any size. Winding gives `3^F` static conjunctive addresses with a
+working set of one; it gives zero path.
+
+### 3.5 — "The transformer is now a swappable organ" is true of one shelved scout, not of the engine
+
+In the engine, `bridge.rs` reinjects K patches into L0's `K_fast` and `--freeze-l0` is documented as
+leaky. Planning language-track work on "L0 is already decoupled" would be planning against the scout, not
+against the running system.
+
+### 3.6 — "Months of routing failures ran attention-frozen" was never retracted in canon, and shouldn't be
+
+Only ROUTING-FAILS ran static K, and it is over-determined by capacity. RESONANCE-, GAUGE- and FLASH-
+FAILS have their own diagnosed mechanisms — and FLASH **routed at 1.000**; it failed on key separation
+upstream. The router toy hands itself orthogonal keys by construction, i.e. it assumes away exactly what
+FLASH failed on. Committed canon's cautious wording is better than the ledger's headline. Leave it.
+
+### 3.7 — Say "order", not "temporal"; never "spatial"
+
+Low cost to fix, high cost if it hardens into a named architecture. "Spatial" is actively contradicted by
+the frontier doc's §5d.
+
+---
+
+## 4. WHAT THIS CHANGES ABOUT THE ROADMAP
+
+### (a) The router is non-gradient. Does that bear on the never-dying stream?
+
+**Answer: yes in principle, no on the evidence collected — and the framing needs three corrections first.**
+
+The theoretical claim is solid. `SUBSTRATE_FRONTIER §4` **[ADJ]** shows the LaSalle capstone needs exactly
+five hypotheses, that H4/H5 are discharged permanently for Kuramoto, and that Łojasiewicz then forces
+finite-length convergence to a single critical point for *any* trigonometric-polynomial bond energy. So
+**no bond energy, however frustrated, can produce sustained motion.** Escape requires breaking H1, H2 or
+H3. The frontier doc's own adjudication names `K⁻` as a **non-gradient overlay on `θ̇`** as the *forced*
+escape (`Cancellation.lean:27-28`, quoted at source in §4) — and the row-normalized content-K router,
+being asymmetric, is exactly an instance of that: the row-wise field `θ̇_i = Σ_j K_ij sin(θ_j−θ_i)` is a
+*different vector field* from `−∇H` once `K_ij ≠ K_ji`, with a generically nonzero per-node residual.
+
+But four things must be said before anyone builds on this:
+
+1. **Non-gradient ≠ non-settling, and the program's own unreported measurement says so.**
+   `content_k_energy_results.json` `T2b_softmax_pairenergy` returned `monotone_decreasing: true,
+   n_increases: 0` in **all three seeds** **[ADJ]**. The theory doc reports T2a and omits T2b entirely.
+   The non-gradient conclusion still stands (Poincaré is decisive; a non-gradient field can carry a
+   Lyapunov function) — but the softmax router **settled** in the only test where anyone looked.
+2. **The router was only ever scored as a settling mechanism.** 150 steps, read the settled state; success
+   *is* convergence to the right fixed point. It has never been scored on cycle current, dwell
+   distributions, or any non-equilibrium observable — and `SUBSTRATE_FRONTIER §6.5` makes steady-state
+   cycle current `J_ab` the primary metric **[LENS]**.
+3. **The program's own recommendation moves it back toward gradient.** `CONTENT_K_ENERGY_THEORY §4.2`
+   recommends `D^{-1/2}AD^{-1/2}` over softmax *specifically to stay near the energy* — asym 0.019 vs
+   0.11 — trading away 6× of the non-gradient character to keep the EP learning rail. If circulation is
+   what you want, the recommended router is at the wrong end of the program's own axis.
+4. **The price is named and it is real.** No energy ⇒ no Gibbs ⇒ **the certified EP learning law does not
+   cover it**. Using the overlay means asserting the RHS form over the energy form — a framework change
+   the frontier doc says must be argued in a prereg, "never smuggled."
+
+**Concrete, non-overstated position: the router's non-gradient-ness is a *candidate* for the escape, not
+evidence of one. The cheapest thing that would settle it is in §5.1 and costs one afternoon.**
+
+### (b) Winding/trajectory memory is validated-but-shelved. What would wiring it in cost and buy?
+
+**Cost — four things, and item 2 is the blocker:**
+
+1. **A carrier with a ring sub-topology**, so a winding sector exists at all (`SUBSTRATE_FRONTIER §6.3`,
+   FSR-1 **[ADJ]**). This is gated on the NDS-0 v2 carrier re-lock, which is needed anyway — the current
+   bank-5 carrier has a mirror defect (`C1 = −C0`, `C3 = −C2`) that makes a router indistinguishable from
+   a reflection **[LENS]**.
+2. **A write organ. There is none.** Winding is `WRITE-STIFF`: *"no gradient law places a sector cold"*
+   — including exact BPTT (all 0.333 = chance) **[ADJ via `SUBSTRATE_FRONTIER:89`]**. The only
+   demonstrated write is a `d* = 1.0` per-site drive pulse, i.e. the steering actuator, which FSR-1
+   explicitly bars from the claim arm. **Wiring winding in without solving the write problem buys a
+   memory nothing can write to.**
+3. Winding-number series in the committed trace stack.
+4. The honest expected outcome, stated in advance by the frontier doc's own §7 Rung 5: *"The modules do
+   not stack. Winding survives… and the itinerancy metric degrades."*
+
+**Buy — smaller than it sounds.** One barrier-protected integer per ring: a slot that survives noise
+levels that erase everything else, useful as a *context label* or *mode latch* rather than a memory.
+Factorized product-of-rings (#14) multiplies that to `3^F` conjunctive states with a log-capacity slope of
+1.0986 = log 3 **[LENS]** — a large static address space with a working set of one. **It buys addresses,
+not paths.** Anyone hoping winding delivers trajectory memory should read §2.2 first.
+
+**Recommendation: do not prioritise wiring winding in for memory. If it goes in, it should go in as the
+barrier-protected *label channel* FSR-1 describes — cheap, and it rides on the carrier re-lock you owe
+anyway.**
+
+### (c) Is the transformer a swappable frozen organ, and does that de-risk the language track?
+
+**Partially, and less than the recollection implies.**
+
+What is genuinely de-risked: the *interface mechanics* now have a working existence proof. Hidden states
+→ learned bridge → L1 cue space, and L1 anchor → learned readout → logit bias, with the L0 parameters
+hash-verified byte-identical before and after all training, and held-out semantic selection at 1.000 with
++0.706 over a shuffled control. That is a real, reproducible interface pattern with an explicit provenance
+table. **The pipe works.**
+
+What is not de-risked, and each of these is load-bearing:
+
+- **The L1 in the scout is not the engine.** The doc calls it a *"scout-grade native-primitive
+  reconstruction"*, not the production Rust engine **[ADJ]**. The demonstration says nothing about
+  attaching GPT-2 to the actual living mind.
+- **Authority was WIRED, not earned.** L1 override 1.000 is labelled as such in the doc itself, and GT did
+  not accept the round-trip or authority legs. The bridge is `SHELF`.
+- **The engine is not decoupled.** `bridge.rs` reinjects K patches into L0's `K_fast`; `--freeze-l0` is
+  leaky by documentation. So "swap the transformer out" is a property of the scout, not of the system.
+- **The scout is explicitly out of scope for FSR-1** (`SUBSTRATE_FRONTIER §6.3`) **[LENS]** — i.e. the
+  frontier plan already treats it as parked, deliberately.
+
+**Concrete: the language track is de-risked at the level of "we know how to build the socket." It is not
+de-risked at the level of "we know the mind can drive it," and the record contains no experiment that
+tested the second thing.** The cheapest test of the second thing is §5.5.
+
+---
+
+## 5. OPEN QUESTIONS THE RECORD CANNOT ANSWER
+
+Each with the cheapest experiment that would answer it. All are dev-tier scouts; none would license a rung.
+
+### 5.1 Does competitive normalization actually produce circulation, or does it just settle faster?
+
+**The record cannot answer this** — the router was scored only on settled-state accuracy, and the one
+energy-monotonicity test that exists (T2b) says the softmax flow *descended* an energy in 3/3 seeds.
+
+**Cheapest experiment (~1 afternoon):** re-run `router_test.py` for 10× the horizon with the readout
+removed, and log the frontier doc's own §6.5 primary metric — steady-state cycle current
+`J_ab = (n_{a→b} − n_{b→a})/T` — plus `‖θ̇‖` at late time, for all four coupling forms (pair-local,
+row-softmax, `D^{-1/2}AD^{-1/2}`, static). No new rig, no new theory. **Pre-register the prediction that
+row-softmax has `J ≠ 0` and pair-local has `J = 0`.** If both go to zero, the non-gradient escape route is
+empirically dead in this form and the roadmap should stop treating it as the answer.
+
+### 5.2 Is there any write law that can place a winding sector?
+
+**The record answers only negatively** — every gradient law tested, including exact BPTT, sits at chance
+0.333; the only demonstrated write is an externally-timed drive pulse.
+
+**Cheapest experiment:** on the existing `lmh_winding.py` ring, test whether the **non-gradient overlay**
+(asymmetric `K⁻` on `θ̇`, the §4(b′) escape) can write a sector where gradient laws cannot. Same rig, same
+readout, one new arm. This is the single highest-information cheap test in the program right now, because
+it tests the escape hatch and the write-stiffness blocker **simultaneously** — a positive would unblock
+both §4(a) and §4(b) of this document.
+
+### 5.3 Can any generalizable decoder read order out of the SU(2) frame sector?
+
+`V2B_FRAME_ORDER_READABLE = FALSE` **[LENS]**; the K_succ carrier's repair was later downgraded to
+operand-driven. The carrier demonstrably records order (rev-cos 0.317 vs U(1) 1.000). Nobody knows whether
+the readout gap is fundamental or a decoder-class problem.
+
+**Cheapest experiment:** hold the existing full-physics-loop traces fixed and sweep decoder class only —
+the certified commutator-axis reader (which already generalizes to unseen *pairs* at 1.000), a linear
+probe on `logmap(U)`, and a 2-layer MLP — all trained on one token set and frozen for a disjoint one.
+Zero new physics; it re-uses committed traces and isolates one variable.
+
+### 5.4 Can the being hold a plan it generated across a delay?
+
+Never tested. The persistence rig holds a **world-supplied 2-item** order; the planning rigs have **no
+delay at all**.
+
+**Cheapest experiment:** insert `composition_repair.py`'s existing erosion loop (decay + axis noise +
+optional maintenance) between `generate_order` and execution in `final_repair.py`, at L=3. Two arms
+(maintenance on/off), one chance line. This is a ~30-line splice of two existing rigs and it converts
+"plan persistence" from a recollection into a measurement.
+
+### 5.5 Can the mind — not a learned bridge — drive a frozen L0?
+
+The scout's authority leg was **WIRED**, and GT did not accept it. So "L1 has authority over L0" is
+currently a wiring statement, not a finding.
+
+**Cheapest experiment:** replace the scout's supplied L1 anchor with the settled state of an existing live
+rig (`composition_repair.py`'s phase/K carrier), keep the bridge and the frozen-L0 hash check exactly as
+they are, and score the same held-out SEMANTIC selection against the same shuffled and one-hot controls.
+Every component already exists; only the source of the anchor changes.
+
+### 5.6 Does the router's advantage survive when address and content are entangled?
+
+The scored task is orthogonal-by-construction and — in the results doc's own words — *"deliberately
+engineered so that the only solution is address gating"*, with the static ceiling `1/M` by design. The
+doc's own "does NOT establish" list names this exact gap **[ADJ]**.
+
+**Cheapest experiment:** re-run `router_test.py` with the address/content split rotated by angle `α`,
+sweeping `α` from 0° (orthogonal, the current task) to 45° (fully entangled), same arms, same seeds. One
+parameter, one sweep. It converts an existence proof into a robustness curve — and it is the follow-up the
+results doc itself recommends.
+
+### 5.7 [UNVERIFIED] Custody: the GT verdicts that void PLANNING_LOOP and rescope FINAL_REPAIR are ledger-only
+
+`LIVING_MIND_ROADMAP_2026-07-24.md` B10 and `SUBSTRATE_FRONTIER §8.4` both state that **no in-repo
+adversarial review doc exists** for these **[LENS]**. The retractions in §1 claim 3 are real and I verified
+their *mechanisms* at source independently (`planning_loop.py:89-98`, `final_repair.py:546`) — but the
+verdicts themselves live outside the repository.
+
+**Cheapest fix (not an experiment):** commit the GT adjudications as a dated review document alongside the
+results docs they correct. Cost: one file. Without it, the repository still reads as though
+`DOES_THE_BEING_PLAN = TRUE` at L=5 with detection 0.943.
+
+---
+
+## 6. SUMMARY OF VERDICTS
+
+| claim | verdict |
+|---|---|
+| 1 — mouth ditched for the GPT-2 graft; no lattice-softmax; transformer now a swappable organ | **CONFLATED** (graft real and clean; mouth never ditched — it was repaired two days earlier; lattice-softmax existed at PRIMARY tier and ran in 37 launchers; swappability true only in the shelved scout) |
+| 2 — trajectory memory persisted in non-abelian SU(2) winding traces | **CONFLATED**, with a committed negative against the fused version (`S3_NO_ORDER_VEHICLE`); winding is U(1) and holds one integer; the persisted SU(2) register holds two items |
+| 3 — plan persistence; it can plan and choose plans | **CONFLATED** — planning CONFIRMED at exact-world/pairwise scope; plan persistence **NOT FOUND**; choosing **CONTRADICTED** (one greedy plan; best-of-k retracted; deliberation = gradient descent) |
+| 4 — we found the living-mind equivalent of transformer routing | **PARTIAL** — a routing *primitive* was found and its energy anatomy proven; it is in no live rig and failed in all four rigs that wired it in |
+| 5 — sin/cos = frame/phase = the two halves of the mind, temporal and spatial | **PARTIAL / CONFLATED** — the even/odd bond split is kernel-proven, the two-sector architecture is measured, but they are two *different* decompositions separated by a lift that costs a new primitive; "temporal" is tolerable shorthand for order, **"spatial" is contradicted** |
+
+**Adjudicator's note.** Michael's instinct in claim 5 contains something genuinely new that no document
+states: the even/odd channel split and the phase/frame sector split **agree on the content/order axis**.
+That alignment is worth naming. It is also the clearest illustration of the pattern in this whole audit —
+the recollections are consistently *directionally right and one lift too short*, fusing a mechanism with
+the property of a neighbouring mechanism that shares its name.

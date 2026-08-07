@@ -1,0 +1,49 @@
+tree f36e576b1ddc758456e5343b43ea881b3094dc8b
+parent 95b71ea691a84925b12026116e8191ade36263bf
+author Michael <m.sharpe@project89.org> 1786052140 -0700
+committer Michael <m.sharpe@project89.org> 1786052140 -0700
+
+LM-CORE-RIG: causal substrate seam -- online stepping, two-stage replay, independent walker
+
+Builds the seam preregistered by SUBSTRATE_SEAM_PREREG_V2.md (@ 00ff9fa), its
+v2.1 amendment (@ 00d2870) and the A4 clarification (@ 0930d6b). Code and tests
+only -- no number from the scoring cohort is in this commit, so the runner
+precedes its own results in ancestry just as the preregistration precedes the
+runner.
+
+What the retracted transcribed seam could not do, and this does:
+
+- adapters/u1_causal_seam.py -- online causal stepping. Each successor state is
+  computed from values that came back out of the state store through a traced
+  read, never from a Python local carried across the step boundary. Frozen A4
+  grammar per run: 1 coupling-init write + 1 initial-state write + N x (1
+  predecessor read + 1 coupling read + 1 successor write parented on exactly
+  those two receipts). The physics is unchanged and is not re-derived:
+  u1_body.runtime_drift, Euler, h = 0.01.
+- adapters/u1_causal_replay.py -- two-stage replay (A3). Stage 1 regenerates the
+  coupling, the initial phase and the stream ids FROM THE SEED and refuses any
+  mismatch with the embedded copies. Stage 2 recomputes every float64
+  transition, energy and gradient from the regenerated inputs, compares
+  value-by-value, and follows the receipts to check each successor really is
+  parented on its immediate predecessor.
+- tests/causal_trace_walker.py -- independent walker (T5). Imports nothing from
+  the rig, the seam or the replay; re-implements the event-log format from
+  scratch so that it can contradict them.
+- adapters/causal_cohort_runner.py -- the cohort runner, with an atomic
+  create-exclusive ownership claim (A2) and the six resealed forgeries (T4).
+  reseal_full() recomputes run identity, event ids, the sequence chain, state
+  lineage, read-from provenance, the state snapshot and both envelope digests,
+  so a forgery that dies on a stale digest cannot be mistaken for a forgery that
+  dies on physics.
+
+rig.py: new substrate/coupling cell carrying the coupling MATRIX and initial
+phase themselves (not digests alone); a separate u1_reciprocal_drift_causal
+backend that emits only the causal grammar; optional per-event process nonce
+identifying the owning process (A2 -- it identifies, it does not enforce); the
+keyed instance derivation moved into one place so the rig and the replay cannot
+drift apart.
+
+The transcribed seam is untouched and stays wired, as the reviewed negative
+boundary and as the walker's negative fixture.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

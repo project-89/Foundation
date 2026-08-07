@@ -1,0 +1,41 @@
+tree d360be113e0c5e5a0792ad1583a262f75faaca71
+parent cddf69c50850a5928bf0d90f4fd2a6b92cf268f1
+author Michael <m.sharpe@project89.org> 1785180955 -0700
+committer Michael <m.sharpe@project89.org> 1785180955 -0700
+
+sequence reader: CLEAN NEGATIVE -- no non-enumerative reader beats chance at L>=3 on held-out geometries
+
+Prereg c5b13da9 (ALONE, 1 file) is a strict ancestor of this commit. Verdict
+conjunction VERBATIM in sequence_reader.py::verdict. All 8 gates pass.
+
+HELDOUT_NONENUMERATIVE_SEQUENCE_READOUT = False -- the pre-stated honest
+negative. L=3, T=400, HELD-OUT seeds AND tokens: O(L!) oracle 0.735 vs chance
+0.1667 (CI90 [+0.514,+0.621]); every one of the four preregistered
+non-enumerative readers at chance (RIDGE_RANK 0.188, PAIRCOM 0.175, PEEL_BIDIR
+0.172, AXIS_SORT 0.146) and all BELOW the NOWRITE control 0.192. The wall is
+between one bit (L=2, solved to the oracle's third decimal) and two.
+
+Two positive deliverables:
+
+ * THE SETPOINT LEAK WAS LOAD-BEARING AND LARGE. The predecessor's order-
+   dependent E=0.02*||a_0||, reused every maintenance step, was worth up to
+   +0.379 absolute oracle accuracy (L=5 T=100: 0.656 leaky vs 0.276 order-free)
+   and severing E alone returns the leaky arm to the order-free level at every
+   cell. 'Only the physical carrier persisted' was false as written.
+
+ * PER-INVARIANT SR-1. Axis / norm(=SU(2) conjugacy class) / setpoint / token
+   set / read-side geometry, individually and jointly. JOINT collapses 20/20 ->
+   SEVERANCE=True. But AXIS-ALONE does NOT collapse at T=0 for L>=4, because at
+   zero delay the norm IS ||logmap(su2_U(order))||. Randomise-direction-at-
+   matched-norm is NOT a severance -- which is exactly what the predecessor did.
+
+Balanced draw works: P(true==sorted) == 1/L! exactly at every L, degenerate
+readers exactly at chance (<1e-12), U(1) exactly at chance. CONTROL-LEAK still
+fired from a different source (NOWRITE +0.022..0.033 at L=3 T>0, HELD family
+only, absent in TRAIN, survives a pairing-destroying null) -- reported, bounded,
+unexplained, and it does not touch the headline.
+
+Oracle reported as INFORMATION-PRESENCE ONLY. READ-REQUIRES-SEARCH RETRACTED.
+Preregistered capacity model 20/20 within tolerance.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

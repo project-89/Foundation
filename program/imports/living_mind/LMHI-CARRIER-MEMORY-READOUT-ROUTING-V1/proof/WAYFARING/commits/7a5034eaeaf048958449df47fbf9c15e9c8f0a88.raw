@@ -1,0 +1,83 @@
+tree 4a3efb825522c736c1e1d40a7529be964c38d190
+parent 8dd3b5e066b4eb755210bb53dd872ec1dd1e5737
+author Michael <m.sharpe@project89.org> 1777403128 -0700
+committer Michael <m.sharpe@project89.org> 1777403128 -0700
+
+session signoff 2026-04-28: handoff + apr60 result + ROADMAP pivot
+
+The session arc:
+  port works architecturally → port doesn't move PPL → dream-Flash-SGD
+  doesn't move PPL → gradient is 1e-6 because entries are homogeneous
+  → entries are homogeneous because L0 heads are identical → L0 heads
+  are identical because we operate above K_BKT → L0 needs the
+  criticality-maintenance machinery the L1 has.
+
+This batch ships:
+
+journal/2026-04-28-apr60-result-bkt-criticality-insight.md
+  apr60 result: cold-start with --l0-head-init-noise 0.30, 3K steps.
+  K_total magnitude differentiation survives (45% spread) but
+  direction cos sim still 0.9938 — dynamics are direction-symmetry-
+  restoring even with substantial init perturbation. Per-layer:
+  seeded layers show 0.992 (slight divergence), spawned layers stay
+  1.0000 (no perturbation pathway).
+
+  Deeper finding: |K_total|/√446 ≈ 2.2 = 3.5× K_BKT. L0 operates
+  well above the critical line — fully synchronized regime where
+  every edge stays cos(Δθ) ≈ 1, CLR drives K up uniformly, heads
+  collapse to one regardless of init. The default coupling_scale=1.0
+  + --l0-k-slow-lock 0.9 actively pulls K supercritical.
+
+  L0 has no A9'-style criticality maintenance (the L1's metastable
+  band, Shannon-CLR Fiedler protection, c_elig gating, weighted
+  Fiedler — none of it ported). The "intelligence lives at the
+  critical line" paradigm thesis hasn't been operationalized for L0.
+
+  Three candidate fixes ranked by paradigm-alignment:
+    1. Lower coupling_scale toward K_BKT (~0.6) + disable K_slow lock
+    2. Spawn-time per-head perturbation (close the leak)
+    3. Anti-correlation CLR penalty (strongest, least clean)
+
+  Recommended apr61 probe: combine #1 + #2.
+
+journal/2026-04-28-session-signoff.md
+  Personal reflection on what came in expecting (Day 1-5 spec ship)
+  vs what happened (architectural correctness ≠ predictive power).
+  Three lessons:
+    - Always measure the substrate before testing the substrate-
+      conditional mechanism. apr58 diagnostic should have been Day 1.
+    - Treat magnitude and direction separately when measuring K-fields.
+    - Be skeptical of "100% nontrivial" as a validation signal — that
+      measures path-fires, not path-does-work.
+  The right ratio is more measurement, less interpretation.
+
+SESSION_HANDOFF_2026_04_28.md
+  Comprehensive next-instance handoff. Read end-to-end before opening
+  other files. ~30 min. Sections:
+    - The single most important finding (head collapse cos sim 1.0000)
+    - The Living-Lattice → B_succ port (Days 1-5 shipped)
+    - The dream H10 experiments (apr57-bincode-bug, apr59-grad-1e-6)
+    - Variance investigation (corpus heterogeneity, A9' falsified)
+    - The L0 head collapse discovery + BKT criticality reframe
+    - The L0 differentiation research direction (six questions)
+    - Recommended next probe (apr61)
+    - All today's commits, live state, required reading, tools shipped
+    - Resume instructions
+
+ROADMAP.md
+  New top section: "NEXT RESEARCH DIRECTION 2026-04-28 (load-bearing
+  pivot)". Documents the head-collapse finding, BKT-criticality
+  insight, and the L0-tightening research direction as the next
+  focused project.
+
+Live state at signoff:
+  - No train_metal processes running. GPU free.
+  - apr58/step_172999: warmed checkpoint, populated bridge in new
+    format, ~119 entries.
+  - apr60/step_002999: cold-start probe checkpoint with init-noise
+    perturbation. Useful diagnostic point.
+  - All other runs were --no-save.
+
+Today's commit total (mine): 25.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

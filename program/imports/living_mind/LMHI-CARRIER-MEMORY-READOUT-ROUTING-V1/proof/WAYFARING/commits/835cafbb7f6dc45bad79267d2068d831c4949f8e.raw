@@ -1,0 +1,31 @@
+tree 08a1b1475db90fdf5665c095822b2b393974665e
+parent b8508eda73ec8cbd961e1609df233fa91942e940
+author Michael <m.sharpe@project89.org> 1785566314 -0700
+committer Michael <m.sharpe@project89.org> 1785566314 -0700
+
+CATALOGUE-CONVERGENCE-1 AMENDMENT (alone, code-free, NOT RUN — amends c004771a by reference)
+
+Amends the prereg @ c004771a; does NOT edit it in place. Folds in the internal design-review
+@ b8508eda (F1-F8) and GPT's external decisions D1/D2 + the nine required amendments A1-A9.
+
+Renamed to a certified-TUPLE DISCOVERY experiment, not a basin census (A4). D1: CENSUS-SATURATES
+REMOVED — a finite search cannot certify saturation; replaced by FROZEN-SEARCH-PLATEAU (negative
+evidence only: every required run completed AND the final independent batches found no new certified
+tuple). A1: single token -> SIX-COMPONENT OUTCOME VECTOR (PRODUCTION-CAP-BINDS,
+SEARCH-PARTIES-DISAGREE, SEARCH-UNION-GROWS, METHOD-B-ADDS, FROZEN-SEARCH-PLATEAU, INCOMPLETE), each
+with an exact minimum-evidence + completeness condition (A9 replaces the 45/30/15/10 priors). A2:
+growth-witness survives incompleteness, absence-of-growth does not. A3: denominator is the physical
+Hamiltonian — 13 realizations = 7 Hamiltonians, cap-reaching set = 7 realizations / 4 Hamiltonians
+INCL anchor (revising F2's 6/3); fresh randomized (twist,shift) sample frozen for any growth-rate.
+D2: cross-party union-equality added first-class, Method B KEPT with its two arms' strengths. A5: the
+vacuous B5 (max_iters 1.6M) replaced by a FRESH-DISJOINT-SEED batch; plateau over final independent
+batches only; nesting caveat stated. A6: target reservation DEFERRED entirely to the successor. A7:
+GATE-0/Tier-A is ONE composite screen (leg 3 entailed by leg 2 via hold_targets n=16, 40/40), its
+GATE-0 leg NOT measured here. A8: cost pilot on a disjoint Hamiltonian ((4,4)). F1/F6/F7/F8: hold_targets
+cap disclosed; dedup L2 threshold re-provenanced to substrate_search.py:261; novel-fraction reported;
+precision repairs. Voided c004771a clauses named by clause/line. Original prereg NOT edited.
+
+NO RUN until a frozen runner passes a short external BUILD review.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

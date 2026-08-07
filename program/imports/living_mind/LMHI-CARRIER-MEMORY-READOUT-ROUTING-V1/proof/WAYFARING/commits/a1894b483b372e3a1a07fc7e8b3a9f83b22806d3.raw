@@ -1,0 +1,38 @@
+tree a82e44e54c0d375d03fb9f5562abb17a866f89f3
+parent 7d98023ace5abe9368cd4d7b066ba36c524f58a4
+author Michael <m.sharpe@project89.org> 1783791210 -0600
+committer Michael <m.sharpe@project89.org> 1783791210 -0600
+
+strategy: NOVELTY MAP — adversarial prior-art audit of the whole pipeline (12 components)
+
+26-agent workflow: enumerate -> per-component prior-art search -> adversarial
+refutation -> synthesis. Honest verdict: strong ENGINEERING program built
+mostly from 2024-2026 prior-art primitives; 4 genuinely defensible novel
+islands, none of them the headline "O(log T) cache" concept.
+
+DEFENSIBLE (file provisionals BEFORE any public disclosure):
+  1. index-triggered unfold — concurrent dual (lossy bin + exact row) store,
+     monoid-inverse subtract-to-unfold/re-add-to-refold. Nobody maintains both
+     representations at once. Nearest: MomentKV (one-way fold).
+  2. fold-aware training — differentiable parallel-fold distillation surrogate,
+     sufficient-statistic key-writing loss, no RL. Nearest: KV-CAT, ForesightKV.
+  3. C3-L cumulant read — 2nd-cumulant bin-LOGIT curvature + EXACT RoPE
+     content-frame conjugation (all prior RoPE-summary methods approximate
+     position). Nearest: Expected Attention (same identity, query-side).
+  4. dead-head skip tau=0.96/sqrt(d) — absolute derived constant + cross-arch
+     transfer. Claim the constant+transfer, NOT the BKT derivation (Alice/noise-
+     floor attackable).
+
+PRIOR-ART-COVERED / do NOT patent: RR rotation (QuaRot/OSCAR/QuIP), activation-
+sparse MLP (CATS feature-match incl. 1.18x), mixed-bit KV (KVTuner/KVQuant).
+The coupled-oscillator lens = strongest PAPER contribution, weakest patent
+(abstract idea). The fold itself = incremental (StreamingLLM+CaM+DGIM+LSM).
+
+Paper positioning: the field bifurcates into retain-everything-retrieval vs
+one-way-lossy-fold; this work is first to sit in BOTH (dual store + inverse).
+
+CRITICAL: prior-art citations (esp. the 2026 arxiv IDs) are agent-sourced and
+MUST be human/counsel-verified before any filing — see integrity discipline.
+Doc: docs/analysis/NOVELTY_MAP_2026-07-11.md.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

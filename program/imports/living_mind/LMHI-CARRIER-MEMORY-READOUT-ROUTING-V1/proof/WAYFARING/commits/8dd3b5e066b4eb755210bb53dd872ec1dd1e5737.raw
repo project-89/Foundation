@@ -1,0 +1,64 @@
+tree 9a7282ae580976c97f5afe2d855c69db46dff49e
+parent 6b0899029cec7b709fd27201546c26cc27dad839
+author Michael <m.sharpe@project89.org> 1777402417 -0700
+committer Michael <m.sharpe@project89.org> 1777402417 -0700
+
+journal+probe: L0 head collapse finding + apr60 mitigation test
+
+apr58 diagnostic: all 96 L0 heads have K_slow / K_fast / K_total
+cosine similarity = 1.0000, std = 0.0000 across 4560 pairs. Per-layer
+1.0000 every layer. Magnitude std = 0.04% of mean. The 96 heads are
+nearly the same vector to 4 decimal places.
+
+This explains the cascade of recent null results:
+  - apr55 ≈ apr56 to 4 dec places: both had collapsed heads, so what
+    gets stored in Flash doesn't matter.
+  - apr59-with-sgd mean_grad_l2 = 1e-6: the 119 archive entries are
+    near-identical because L1 fingerprints driven by identical L0
+    heads are near-identical.
+  - K_Q smoothing diagnosis (Day 5 journal): contributor but not root
+    cause. Identical heads produce identical aggregate K_Q regardless.
+  - Dream-Flash-SGD does nothing: mechanism is correct; there's
+    nothing to refine.
+
+Root cause at construction (metal_transformer.rs::new):
+  for _ in 0..h {
+    lks.push(vec![config.coupling_scale; n_edges]);  // uniform
+    lkf.push(vec![0.0f32; n_edges]);                 // identical
+  }
+  let per_head_noise = vec![vec![0.1f32; h]; nl];    // identical
+
+Every head identical except for random Q/K projection weights. Despite
+those differences, ~50K+3K training steps later heads are still
+1.0000 cos-similar. CLR + K-field dynamics have a symmetry-restoring
+attractor that collapses heads regardless of small per-head Q/K
+differences.
+
+Mitigation shipped (6b089902):
+  --l0-head-init-noise N: per-head K_slow init perturbation. Each
+  head gets coupling_scale * (1 + uniform(-N, +N)) per edge,
+  deterministic per (layer, head). Default 0.0 = legacy uniform.
+
+apr60 probe (this commit): cold-start, 3000 steps with
+--l0-head-init-noise 0.30. After completion, run
+analyze_l0_head_diversity.py on step_2999 checkpoint. Two outcomes:
+  - cos sim < 0.95 → init perturbation survives training → ship to
+    long run.
+  - cos sim → 1.0 → dynamics re-homogenize despite init → need
+    deeper fix (anti-correlation drive, per-head different drive_scale,
+    asymmetric topology, CLR pairwise repulsion penalty).
+
+If apr60 shows survival, the L0-tightening research direction
+(per user 2026-04-28) starts with shipping the long fresh run.
+If apr60 shows collapse, the research direction starts with deeper
+symmetry-breaking mechanisms.
+
+Files:
+  - scripts/analyze_l0_head_diversity.py: parses organism_state.json,
+    computes pairwise cos sim of all (layer, head) K-fields, per-layer
+    breakdown + interpretation
+  - scripts/launch_apr60_head_init_probe.sh: cold-start probe
+  - journal/2026-04-28-l0-head-collapse-finding.md: full write-up
+    + research direction proposal
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

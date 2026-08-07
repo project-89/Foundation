@@ -1,0 +1,32 @@
+tree 61690bebb9b0945e024f5f7e2c2d87ad91b14309
+parent 999525fe123ad4e79fb8f57dd370810e1fec7d67
+author Michael <m.sharpe@project89.org> 1784335433 -0700
+committer Michael <m.sharpe@project89.org> 1784335433 -0700
+
+LM-N2-STEER-INTEGRATION: content-addressed K STEERS the two-ring substrate (arrival 1.000, LATCHES) but only full-state — decodable-band cue fails; PARTIAL organ
+
+THE INTEGRATION TEST composing the multistable substrate (substrate_search
+axisP_2ring_K09, 8 strict-min basins) with content-addressed K (router_test)
+into a transient gated write pulse. From an initial basin, drive toward a cue
+of the target basin's phases via content-addressed coupling active ONLY during
+the pulse (gating answers DYNK_MULTISTABILITY: permanent Hebbian K homogenizes),
+release, relax under the static medium, decode + certify (eigvalsh strict-min +
+decoder margin), identify arrival.
+
+Result (K=0.9, 8 basins x 3 seeds x 56 ordered pairs/arm): full-state content
+write arrival 1.000 and the written state LATCHES; content>static (fair equal-
+energy block push 0.125), content>random (0.06), no-pulse arrival 0 / stay 1.000
+-- the router content-vs-static contrast holds at the write. BUT decodable-band-
+only cue fails to latch (0.125): the 8 basins are carried by the ~424-site medium
+bulk (88% of free DOF), not the 54 decodable band sites; a band cue delivers the
+target to the bands exactly but the unaddressed medium drags the system back on
+release. Steering actuator, not content-recall organ. Softmax-attention write form
+also fails (self-referential); structured per-site delivery is what steers (DEV-1).
+Stable kappa-descent resolves the referee's shallow-minima overshoot risk.
+
+Development probe, NOT a frozen verdict; no token. Needs fresh-context referee.
+Files: docs/STEER_INTEGRATION{,_PREREG}_2026-07-17.md,
+experiments/n2_strict_minima/steer_integration.py + results/log, STATE.md append.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

@@ -1,0 +1,29 @@
+tree b68b31ada67d1633482ed0ae6e0fe5f0df0261b0
+parent 23949d6089e6df89bfbd5b88f96a8c1d4a32dd0d
+author Michael <m.sharpe@project89.org> 1782970924 -0700
+committer Michael <m.sharpe@project89.org> 1782970924 -0700
+
+foundation: migration loop — LT-15 Mode Extraction (fingerprint kernel) + the named Weyl gap (47→50 nodes)
+
+VERIFIED (build green 8515 jobs; gen_views gate green, 50 nodes, all 49 proven ⊆ AXIOM_ALLOWLIST,
+no sorry, rung-clean; #print axioms on all three headline nodes = [propext, Classical.choice,
+Quot.sound] — independently re-run):
+
+NEW Foundation/Rung0_Substrate/ModeMap.lean — the kernel-provable core of LT-15 (corpus
+15_mode_extraction_theorem.md), the PLM fingerprint on finite cluster-phase vectors:
+  • plmFingerprint — Def 2.3(c): c_k(Φ) = (1/(m(m−1))) Σ_{α≠β} exp(ik(Φ_α−Φ_β))
+  • expI_dist_le — chord bound |e^{ikθ}−e^{ikθ'}| ≤ k|θ−θ'| (Thm 3.3's mean-value kernel)
+  • plmFingerprint_lipschitz — Thm 3.3: |c_k(Φ)−c_k(Φ')| ≤ k·2·sup|ΔΦ| (fingerprint stability)
+  • plmFingerprint_phase_shift — Cor 8.2: gauge invariance under global phase rotation
+  • plmFingerprint_perm — Cor 8.3: cluster-relabeling invariance
+
+HONEST SCOPE: Thm 3.2 (frequency Lipschitz) NOT migrated — blocked on Weyl's eigenvalue
+perturbation inequality, ABSENT from mathlib (no Weyl, no Courant–Fischer min-max; verified) —
+a real upstreamable formalization gap, named in the docstring and node record, like LaSalle was.
+Prop 3.1 / Thm 4.1 / Thm 5.2 / Thm 8.1 ride the M_m slow manifold (LT-14 Fenichel frontier) — carried.
+
+Core loop followed: source artifact read in full; honest kernel identified; placed Rung 0; proof
+delegated with verified lemma names (Real.norm_exp_I_mul_ofReal_sub_one_le chord bound,
+Finset.offDiag_card); independently re-verified before commit.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

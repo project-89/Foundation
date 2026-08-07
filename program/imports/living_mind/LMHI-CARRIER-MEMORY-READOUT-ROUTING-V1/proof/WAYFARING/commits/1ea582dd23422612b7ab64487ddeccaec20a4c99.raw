@@ -1,0 +1,24 @@
+tree 1b2a4d7f6226a68de7c2a7fe3d369d6155833016
+parent c839356bf61d0a181f68dad283dbf8d4c0c28925
+author Michael <m.sharpe@project89.org> 1783642337 -0600
+committer Michael <m.sharpe@project89.org> 1783642337 -0600
+
+port: llama.cpp fold design — source-grounded, floor rung needs ZERO graph changes
+
+Design doc for porting the O(log T) geometric-fold KV cache into our custom
+llama.cpp fork, targeting the compressed 26B GGUF. GGUF-verified metadata:
+full-attn layers {5,11,17,23,29}, 2 KV heads x d=512, NO kv sharing (5
+independent fold caches), full rotary via rope_freqs freq-factors, and the
+fork's RR (random-rotation) KV compression active on exactly the base layers.
+
+Architecture: llama_kv_cache_fold as the base child of the iswa wrapper (25
+SWA layers untouched); exact window stays in stock quantized cells; bins =
+~20 reserved trailing cells, host-side f32 moments (~0.4MB); content-frame
+K/V captured pre-RoPE from the graph (sidesteps unroping AND the RR rotation
+— RR commutes with the mean); log(mass) rides the existing KQ mask, so the
+floor rung requires no graph changes; C3-L Laplace via the existing kq_b
+slot (v2, disables FA on 5 layers only). Milestones M0-M5, each shippable,
+~1850 LOC. Known limits v1: single-sequence, no context-shift/state-io.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

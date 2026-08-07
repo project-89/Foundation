@@ -1,0 +1,52 @@
+tree 0fb58ad9e0b6b572230a3d548f07dfb3615368c3
+parent 969d2650be22b8d1d2df49c25f47aa450d6b19c4
+author Michael <m.sharpe@project89.org> 1783625594 -0600
+committer Michael <m.sharpe@project89.org> 1783625594 -0600
+
+foundation: δ IS EP-TRAINABLE — "δ is OUTSIDE EP" is REFUTED. The mind has ONE learning law. + THE EAR (dual isomorphism) + the DERIVED drive-map criterion. Referee: genuine adversarial pass, no errata violations.
+
+THE δ VERDICT (docs/DELTA_QUESTION_2026-07-08.md + delta_ep_check.py; referee verified FOUR independent
+ways incl. re-deriving ∂E/∂δ by hand and reading FiniteTempEP.lean:206 in full): the mouth track's claim
+"the phase-offset δ is OUTSIDE EP by the cancellation theorem" is **REFUTED**. The lemma was MISAPPLIED.
+The decisive distinction, numerically checked: a DIRECTED REAL coupling (antisymmetric weight × even
+pair-function) CANCELS — True; a HERMITIAN δ (a phase INSIDE the cosine) SURVIVES in the energy — True.
+Different sectors. ∂E/∂δ = −J·sin(ψ−θ−δ) is a genuine derivative and finiteTempEP is general in its
+PARAMETER (only hypothesis: differentiability), so EP's covariance identity trains δ exactly as it trains
+J. Null guard passes (constant loss ⇒ exactly zero gradient); the magnitude control passes the same test.
+CONSEQUENCE: the "something else" DISSOLVES. Magnitudes AND phases, mouth AND ear, all by the one rule.
+
+THE EAR (docs/THE_EAR_2026-07-08.md — Michael's idea, formalized): the dual isomorphism is EXACT in
+COUPLING form — a learned input map IS a layer of clamped token-units coupled in by c=J·e^{iδ}, with
+drive_r = Re⟨c_r,x⟩ the term-by-term TRANSPOSE of the mouth's logit_a = Re⟨c_a,e^{iθ}⟩. One lattice, two
+clamped boundaries, one EP law in both directions — "same matter" vindicated at BOTH ends. Its magnitudes
+train by the IDENTICAL blessed node as the mouth (Mouth.lean:92), no new theorem.
+**THE LOAD-BEARING DEPARTURE:** the ENGINE DOES NOT BUILD THIS. organism.rs:272 injects the drive as a
+natural frequency ω — a DIAGONAL, non-periodic velocity tilt (−Σω_iθ_i is multivalued on the torus,
+unbounded below, kuramoto_bddBelow FAILS ⇒ no equilibrium ⇒ EP's Gibbs premise fails). The engine's ear
+is on the WRONG CHANNEL: a drift-prone diagonal bias, not the mouth's coupling dual.
+HONEST CRUX (not hand-waved): a LEARNED ear preserves TASK similarity, not SEMANTIC similarity — they
+coincide only under a similarity-faithful loss (antonym-collision counterexample; in-tree witness =
+GROWN-ENCODER's MEMORIZES-NOT-GENERALIZES). M-1 succeeds by IMPORTING semantics, not learning them.
+
+DRIVE MAPS (docs/DRIVE_MAPS_2026-07-08.md — the rank-1 lever, criterion DERIVED not asserted):
+CO-ENTRAINMENT ISOMETRY. Because the binding atom makes the settle Φ:d↦y*(d) a function of the drive
+alone, the only substrate-meaningful distance on drives is the PULLBACK of the settled-state metric:
+two tokens are similar iff their drives entrain the same locked cluster. Admissible iff meaning→drive→
+settle is an approximate isometry. Arnold-tongue realization: for an ω-driven node G = 1/λ_min(H_FF),
+the exact reciprocal of the binding⊥separation gain. DESIGN EQUATION: the map must over-separate concepts
+~20× to survive the measured 18× settle contraction. Ranked slate: ω/frequency #1 (physically forced,
+CEI-2 automatic) — **but its EP claim is DOWN-TIERED per the referee: ω is a diagonal non-periodic tilt,
+NOT EP-clean** (disclosed); random-projection/JL #2 (the 0.538 floor every map must beat); population
+#3; learned-ear #4; resonance #5; topological #6 REFUTED-BY-DESIGN (destroys the metric — retrodicts the
+frozen WINDING-NO-SEPARATION token).
+
+REFEREE: genuine adversarial pass (independently re-derived ∂E/∂δ, read the Lean, ran the checks). ZERO
+errata violations across all five new docs — the down-tiered language did not resurface. Punches: the ω
+EP-claim down-tier (applied above); Mouth.lean:20-22,:164 still carry the now-refuted "δ outside EP"
+(fix + rebuild queued); citation drift.
+
+Also: w2_intervention.py SAFETY GATE added (a bare invocation could have silently fired the verdict);
+the W3/W2 language in both preregs reconciled to ERRATA E5; Cancellation.lean docstring corrected to
+"reproduces ROUTING-FAILS; silent on RESONANCE-FAILS/GAUGE-FAILS" (comment-only; rebuild in flight).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

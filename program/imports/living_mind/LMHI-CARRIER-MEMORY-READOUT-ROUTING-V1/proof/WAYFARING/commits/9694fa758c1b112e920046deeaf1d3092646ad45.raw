@@ -1,0 +1,44 @@
+tree 44f4107e0585e459a3ada374175a86ca388b847c
+parent d781dc3c28b8e2c95d24cf9abf7d12c066f69dd7
+author Michael <m.sharpe@project89.org> 1777357898 -0700
+committer Michael <m.sharpe@project89.org> 1777357898 -0700
+
+apr54: living-lattice → B_succ port Day 5 validation (launcher + journal)
+
+Ship the apr54 probe launcher + the Day 5 journal entry summarizing
+the 5-day Living-Lattice → B_succ port.
+
+scripts/launch_apr54_living_mind_validation.sh:
+  1K-step probe from apr51/step_170000_no_bridge with the full Day
+  1-4 stack engaged (--gap-monitor --living-mind --flavor-b
+  --bridge-pin --freeze-l0). Pass criteria documented in-script:
+    - GapMonitor seeds > 0 by step 700 (post-warmup) ✓
+    - LivingLatticeMind nontrivial > 0 ✓ (100% in post-fix run)
+    - Flavor B mean_grad_l2 > 1e-5 (apr53 closed at math level) ✓
+
+journal/2026-04-27-living-lattice-bsucc-port-day5.md:
+  Full Day 5 validation write-up. Covers the 5-day port summary, the
+  pre-fix vs post-fix comparison, the four ports composing end-to-end,
+  the open empirical question on per-call gradient magnitudes (small
+  in post-fix because K_Q averages over 64 questions → smooth across
+  stores; pre-fix actuator output varied faster but was
+  architecturally wrong), and the path to H10 (50K sleep step
+  follow-up).
+
+Headlines:
+  - 36/36 = 100% nontrivial LivingLatticeMind generations (vs 0/0 in
+    pre-fix run with priority bug)
+  - 3600 templated questions seeded by GapMonitor
+  - Bridge quality 0.03 → 0.872 over 1K steps (29× rise)
+  - apr53 self-aggregation degeneracy closed at the data level
+  - Open question: K_Q smoothing across stores → small mean_grad_l2.
+    Tuning candidates documented.
+
+What's now real:
+  Phase 1 of `papers/current/hybrid_lm/infinite_context.md` ("memory
+  substrate integration") is no longer read-only. Every Flash entry
+  now carries L1 contextual state (K_Q pressure + phase momentum)
+  instead of the slow global EMA. The Pi-resident always-on Living
+  Mind has its consolidation channel.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

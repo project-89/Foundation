@@ -1,0 +1,17 @@
+tree b227aaff90bb087c9b90b19ba17df4eff8618522
+parent 225f209c72dee72b37e1129c95409759e74692ac
+author Michael <m.sharpe@project89.org> 1784786244 -0700
+committer Michael <m.sharpe@project89.org> 1784786244 -0700
+
+FINAL-REPAIR results (EXP-LT-217): GT's six items resolved — A REVISE=TRUE (learner-state hash-continuous, stale-cue localization EARNED, 0 real spurious writes), B PLAN=TRUE (single SU(2) carrier EARNED, model-update load-bearing vs frozen, single-life transfer EARNED / zero-shot honestly fails)
+
+Item 1 implemented (one LearnerState(Wf,b,rng), hash-verified no reset + reset-control breaks it; real noisy returns through the gate; A1 folded into conjunction; restart renamed separate-process-reload).
+Item 2 localization CAPABILITY EARNED (natural uniform stream, self-identified stale cue, rate 1.00 both mech).
+Item 3 frozen PARTIAL-DAG + pre-materialized manifests (hash a478f1ac), identical across every arm.
+Item 4 hard put-rejected-last DELETED; REPAIR beats MODEL_FROZEN (model update load-bearing); DEFER/RANDOM tie on reach (honest), REPAIR wins on steps; full action traces logged.
+Item 5 single persistent SU(2) carrier EARNED (single roundtrip 1.00 >= pairwise 1.00) — no rename needed.
+Item 6 gradcheck BOTH A and c, reported first.
+Budget: single-life transfer EARNED (online 1.00 vs REACT 0.23); zero-shot frozen 0.00 (honest fail).
+Dev-tier; no Living Mind rung closes.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,17 @@
+tree 4fd9ea5a4eab91e1d9ae19a342de01981a94fd8e
+parent a786f637308c08633d641aaefd40202a58d6bbc2
+author Michael <m.sharpe@project89.org> 1784796375 -0700
+committer Michael <m.sharpe@project89.org> 1784796375 -0700
+
+DELIBERATION-CLAIM-R1: verdict DELIBERATION_GENUINE=TRUE — genuine substrate deliberation, distinguishable from argmax
+
+All six pre-registered controls pass (6 seeds, paired CI90, manifest fe109ad9):
+Q1 both-seeded 1.00 + contested transient 0.37 (lo 0.31) + distinct-from-argmax lo +0.310 (argmax contested=0);
+Q2 follows-evidence-not-oracle: FULL acc 0.958 vs SHUFFLED 0.542, Δ lo +0.333, PATH clean (empty closure, no target symbol);
+Q3 reverses-on-flip 0.875 vs LATCHED 0.333, Δ lo +0.396;
+Q4 settle scales with ambiguity EASY 45 -> HARD 187, Δ lo +107 (argmax settle=0 for both).
+
+HONEST: argmax baseline ties on accuracy (1.00) and reversal (1.00) — the claim rests ENTIRELY on the dynamical signatures (contested transient, endogenous ambiguity-scaled settling, re-settling on flip), NOT on any accuracy edge. Argmax is the equal classifier but not a deliberator. Dev-tier probe of ONE mechanism; SUPPLIED-empty; awaits adversarial review.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

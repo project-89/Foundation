@@ -1,0 +1,56 @@
+tree c5925813956d62a7080d29bd3c6cd6512a785b91
+parent 7c362a00d4adae0d8e97c1629f39c857b5b262ef
+author Michael <m.sharpe@project89.org> 1785398248 -0700
+committer Michael <m.sharpe@project89.org> 1785398248 -0700
+
+v0.3 stage 2: two typed layers, semantic re-adjudication, generated architecture status
+
+Referee repair items 1-4, 9.
+
+TWO LAYERS (F1). The v0.2 claim that LM-R*/LM-I* are the "SOLE LIVE LADDER
+NAMESPACE" is WITHDRAWN. The 54 Foundation rung ids are the sole architecture-rung
+namespace and the only objects that can close; the 21 LM-R*/LM-I* become capability
+GOALS with explicit covers_rung_ids. Substituting a goal id for a rung id is FATAL.
+
+COVERAGE IS A FINDING, both directions. The 21 goals cover 46 of 54 rungs. Eight are
+covered by NO goal (HOMEOSTAT-1/2 operating-point selection, PI-1..3 embedded
+resource, ANALOG-1..3 physical device). Two mechanism goals cover NO rung: LM-R1
+writable carriers and LM-R11 growth, so LM-I8 covers nothing either since its
+coverage is generated as a union. LM-R1 is the sharpest case: the only FAILS-AS-GATED
+goal aggregates nothing Foundation can close. This is F1's two-layer mismatch made
+countable.
+
+RE-ADJUDICATION (F2, F6) of all 95 legacy links, read row-claim against rung
+predicate at the pinned blob, never from organ tags. 95 -> 100 links: 39 DEMOTED off
+the predicate lane, 56 SCOPE-LIMITED, 18 POLARITY-FIXED, 5 ADDED, 0 dropped. Only 51
+remain evidence-bearing (44 tests_predicate + 7 tests_gate_component); the other 49
+are formal_boundary, instrument_invalidator, historical_only, prerequisite,
+design_target or architecture_gap. Every referee-named collision fixed:
+  thermo/BKT criticality vs BODY-1 energy-stationarity - CRITICALITY_ATTR,
+    QUADRATURE_2PI, LEARNED_K_CRIT all demoted to historical_only
+  REPLAY_DEEPENS vs the Gibbs-derivative LEARNING-1 - demoted, and a new
+    formal_boundary link ADDED to ARCHIVE-2 where its content actually lives
+  L0_SCOUT vs binary grammar - demoted (frozen GPT-2, no grammar learned)
+  design rows - LM_SEMANTIC and NAR1 are design_target; LM_SEMANTIC's three real
+    packet gates (EAR-2, SEPARATION-2, MOUTH-3) ADDED from the pinned object's own
+    packet_id field rather than guessed
+  QUADRATURE -> BODY-1 - scope-limited to the bond-gradient component
+counts_toward_gate is false on all 100 links, without exception.
+
+FOUR AXES (F5). development_status / evidence_custody_status / scientific_outcome /
+architecture_status. The 45 legacy INVALID/REFUTED/RETRACTED dispositions move OUT of
+the custody field into scientific_outcome; custody stays
+legacy_discovered_unadjudicated for all 101 rows. architecture_status is GENERATED
+from the pinned object's real state machine (open/complete/void/referee_blocked) and
+hand-authoring it is FATAL. Required DIVERGENCE OBJECT added for T1 DEMONSTRATED vs
+LM-I2 ATTEMPTED, with LM-I2 declared authoritative.
+
+Also surfaced rather than reconciled: four rungs are `open` while their promotion-gate
+TEXT opens with a terminal word (MOUTH-2 VOID, N2-1 VOID, N2-2 FATAL, HOMEOSTAT-1
+SYNTHESIS ONLY). The state machine is the authority; resolving the tension is
+Foundation's.
+
+Seven architecture gaps recorded, including no endogenous-write rung, no capacity
+rung, and no application-benchmark rung.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

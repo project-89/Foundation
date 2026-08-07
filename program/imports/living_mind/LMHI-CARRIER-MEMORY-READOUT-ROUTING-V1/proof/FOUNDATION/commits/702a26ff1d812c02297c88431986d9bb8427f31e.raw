@@ -1,0 +1,39 @@
+tree 15555990dfe54116b9beadbea5a96907262f0dd0
+parent 8b85cd8d47a8c6db8936ce30cad827bd88759c2c
+author Michael <m.sharpe@project89.org> 1783204905 -0700
+committer Michael <m.sharpe@project89.org> 1783204905 -0700
+
+foundation: BRIDGE THEOREM tested — REFUTED as a no-backprop object, with a genuine redirect (temporal credit is a DISCRETE BASIN FLIP, not a smooth holonomy)
+
+derive→synthesize→test→adversarial-referee workflow; referee reproduced bit-for-bit; independent
+re-run confirmed. Layered, honestly labeled:
+
+STANDARD CORE (PASS, cos=1.0): (A) within-block equilibrium gradient = local free/nudge two-phase
+contrast, no backprop (FiniteTempEP, cos=0.99999999). (B) the cross-block gradient IS a path-ordered
+holonomy G_cross = Σ g_bᵀ Φ_b…Φ_{a+1} B_a, Φ = 𝒯exp(−∫H_FF), connection J = −H_FF (minus the E1
+grounded weighted Laplacian). CRITICAL CORRECTION: Φ lives in GL(F,ℝ) tangent-space (Jacobi holonomy),
+NOT the SU(2)/SO(3) frame holonomy the proposal named — same word, different object; the α gating
+answer (U(1), no transfer) is moot because the relevant holonomy isn't the frame one.
+
+CONJECTURE REFUTED (the no-backprop win): the "holonomy" IS the adjoint = BACKPROP — measured
+cos(reverse-costate, forward-Jacobian-transpose) = 1.0 to 4e-16 (the smoking gun; the geometric word
+adds zero computational content). Single-contrast endpoint estimator R=0.00 all seeds (E1 endpoint-
+null: converged fixed points forget their carry-in). Only local+no-backprop regime is range-1 with the
+symmetric single-step Jacobian = ABELIAN scalar eligibility trace, ZERO non-abelian advantage. Range≥2
+order-sensitivity is real (commutator ≈ 0.2, OPERATIVE, gauge no-go bites) but needs the O(N*) reverse
+sweep = backprop-in-disguise. no-backprop guard confirmed EP estimators run 0 reverse-costate steps.
+
+THE REDIRECT (the useful finding): on this deep-basin vehicle the smooth cross-block gradient is
+exponentially negligible (‖Φ‖ ≈ 1e-5, ‖cross‖/‖diag‖ ≈ 6e-6). The behavioral carry deficit
+(EP_VEHICLE_VERDICT 0.083) is a DISCRETE BASIN FLIP — within-basin smooth distance ≈ 0, basin-flip
+distance O(1) rad, flip rate 0.17-0.5 — captured by NO smooth holonomy (EP or backprop). Temporal
+memory here is a π₀-like attractor-SELECTION quantity, not a smooth π₁ path-winding. The topological
+intuition was right in spirit (discrete/robust/topological memory) but the object is the basin label,
+not the holonomy. → temporal credit reframes as a DISCRETE basin-assignment problem.
+
+OPEN (named, non-load-bearing): T>0 nonequilibrium correction (Angle 2 entropy-production term)
+UNTESTED (T=0 makes it identically zero); frame-sector SU(2) holonomy as a separate object unexamined.
+Referee caveats applied to BRIDGE_TEST doc (by-construction zeros vs measurement; vestigial guard leg;
+G_cross≈0 framing; T=0 falsifier is definitional).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

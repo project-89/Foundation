@@ -1,0 +1,23 @@
+tree c6d78a35e7b114ab4e889222fe0ccbe8ca5fa09c
+parent 23f872826b7c1eb80099466a5e790a9c2a5d77e2
+author Michael <m.sharpe@project89.org> 1777399283 -0700
+committer Michael <m.sharpe@project89.org> 1777399283 -0700
+
+apr59: dream H10 launchers (resumes from apr58 warmed bridge)
+
+Re-run of apr57 protocol but resuming from apr58's warmed checkpoint
+(step_172999) where the bridge was populated in the new
+FlashEntryCompact format (post-Day-1 with pos/tilt). Avoids the
+bincode positional incompat that broke apr57.
+
+apr59-no-sgd: pure-L1 dream (control)
+apr59-with-sgd: dream + --dream-flash-sgd-interval 25 (treatment)
+
+Both: 10K dream steps, 16 fixed eval batches, pre/post PPL on the
+same batches. ΔPPL difference between the two = the Flash-SGD-
+during-dream contribution, which is the exact H10 mechanism.
+
+Queued behind apr58 warmup. Run when apr58 saves checkpoint at
+step_172999.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

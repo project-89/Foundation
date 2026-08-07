@@ -1,0 +1,33 @@
+tree 9a344d96fa9d954c4e0016d8f4d6dded00eb697e
+parent 33348718d973d30116ce6c711e6b1e8b665e6a38
+author Michael <m.sharpe@project89.org> 1776370870 -0700
+committer Michael <m.sharpe@project89.org> 1776370870 -0700
+
+calibration: harden self-distill for Gemma 4 multimodal + BatchEncoding
+
+Three fixes discovered while debugging EXP-IT-1 on Gemma 4 26B-A4B-it:
+
+1. Gemma4ForConditionalGeneration requires mm_token_type_ids even on
+   text-only generate() calls. Auto-detect by class name and pass a
+   zeros_like tensor. Previously the exception was silently swallowed
+   into an empty string; 150/150 samples failed.
+
+2. apply_chat_template(return_tensors="pt") returns a BatchEncoding
+   (with .input_ids) on newer transformers versions, not a raw Tensor.
+   torch.zeros_like() on a BatchEncoding throws TypeError. Unwrap via
+   hasattr(encoded, "input_ids").
+
+3. Exception formatting: report type(exc).__name__ + str(exc) instead
+   of str(exc) alone. Gemma4 exceptions were instances of exception
+   classes with empty __str__, producing silent failures. Track
+   first_error and include it in the final RuntimeError message so
+   the operator knows what went wrong without digging through logs.
+
+Also increased debug visibility: print "[Gemma4 mode]" marker when
+mm_token_type_ids is being passed, so the multimodal path is visible
+in the pipeline log.
+
+Validated on clr-gemma4-31b VM: 20/60 self-distill samples complete,
+zero failures, GPU utilization 12-20% (actively generating).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

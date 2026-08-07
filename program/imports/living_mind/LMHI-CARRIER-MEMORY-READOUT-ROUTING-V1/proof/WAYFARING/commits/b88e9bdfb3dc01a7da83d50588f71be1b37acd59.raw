@@ -1,0 +1,23 @@
+tree 5fdb27e45bdf9fa3ac553728eb9dd9bec6f04cf8
+parent 19e270f1af475a5d430b826426b2c4ed5c7322d9
+author Michael <m.sharpe@project89.org> 1784923786 -0700
+committer Michael <m.sharpe@project89.org> 1784923786 -0700
+
+analysis: adversarial audit of the NDS1 no-mechanism negative
+
+Four read-only lenses (reader/decoder, dynamics, custody, next-mechanism). Verdict: the negative is
+REAL and stronger than stated -- both artifact hypotheses refuted (4th-basin diagnostic reads 0 in all
+72; r_on ball is 1e7-1e10x the component union diameter, dwell margin >=5.8x). Three interpretation
+corrections: three regimes not two (27/36 settle, 19 of them onto depletion-displaced continuations of
+their launch memory); off-manifold ejection is geometrically impossible (path 72.7 = 23 intrinsic
+diameters in a compact space) and the movers form a bounded attractor that erases IC memory; the 'one
+raw pre-scoring transition' is a decoder-legal C2->C1 hop with a clean paired control, discarded by
+burn-in -- the failure is of SUSTAINING itinerancy, not initiating it. GT's 'grid extension would not
+answer this' is contradicted by the raw (tau axis unbracketed; T_trav/tau_x=1.0227 at a boundary cell).
+Carrier defect: C1=-C0 and C3=-C2 exactly (Z2 mirrors) -- the locked trio is {A,-A,B} and is not closed
+under the carrier's own symmetry. Kernel confirmed instantaneously gradient with K_eff symmetrised
+every half step. SU(2)-routing proposal rejected (static register, never a force; would reintroduce the
+supplied-answer defect); the odd half of the bond observable is the native alternative.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

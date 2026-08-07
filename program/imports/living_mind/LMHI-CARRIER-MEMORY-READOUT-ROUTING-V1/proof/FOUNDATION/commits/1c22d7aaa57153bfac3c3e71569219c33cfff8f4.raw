@@ -1,0 +1,39 @@
+tree 903278e495cb327f2015c9d566cbe71963044c99
+parent 84426c36decc533797b25744af8e069c83a97008
+author Michael <m.sharpe@project89.org> 1783278219 -0700
+committer Michael <m.sharpe@project89.org> 1783278219 -0700
+
+foundation: RIGOR LOCK — the arc sealed as kernel-verified canon (77→81 nodes, 9 CI certs, CANON_LOCK ledger; referee-audited tier-clean)
+
+Independently verified: build green (8525 jobs); gen_views OK — 81 nodes, all proven ⊆ allowlist,
+no sorry, rung-clean; #print axioms on all four new theorems = [propext, Classical.choice,
+Quot.sound]; full ci/check.sh ALL GATES PASS with 9 certs. Referee reproduced everything;
+label audit: NO EMPIRICAL→PROVEN bleed anywhere; punch list applied (node counts 77→81; the 4
+new nodes added to CANON_LOCK/LT_MAP; tier-wording unified).
+
+NEW KERNEL (VortexMarginality.lean):
+  • vortex_marginality — F(R)=(πK−2)log(R/a): three regimes + K=2/π the UNIQUE marginal coupling.
+    The α paper's part (ii) as a theorem — 2/π's ROLE (universal-jump/marginality condition)
+    kernel-certified; the K=K_eff identification stays [H-STIFF] HYPOTHESIS, stated in the
+    docstring, NOT smuggled (referee-checked).
+  • vortex_free_energy_binding — the confined regime's StrictMono content.
+  • edge_law_pinned — THE COMPOSED EDGE LAW: a KKT point with nonvanishing objective gradient is
+    boundary-pinned with μ > 0 (hf′ CERT-supplied: repel +0.1192η). One kernel statement.
+  • qlro_amplitude — the Gaussian/QLRO amplitude core via ProbabilityTheory.charFun_gaussianReal
+    (mathlib supported it); lattice log-divergence stays DERIVED-paper.
+
+MACHINE ENFORCEMENT (Gate 4 now 9 certs, ALL PASS):
+  • certs/edge_memory_instrument — the G2 bidirectional calibration battery as a standing cert
+    (~9s): unbiased certifies truth-POWER α∈{0.04,0.10,0.25}, rejects all decoys + spin-glass,
+    AND the v1 false-negative is PINNED as a permanent regression (biased drift 0.524>0.25).
+  • certs/edge_verdicts — drift-guard asserting the frozen verdict fields of all 5 committed
+    results JSONs (v1 NULL · v2 CONFIRMED/JUMP-ELSEWHERE + β*(L) · bridge cos=1.0 · basin NULL ·
+    vehicle branch-4): canon can no longer drift from the measured record.
+
+CANON (docs/CANON_LOCK_2026-07-05.md = the one-page locked ledger: every claim → tier → artifact →
+what would change it; self-declares no tier promoted): kernel PROVEN / DERIVED-paper / EMPIRICAL
+cert-enforced / SUGGESTED (the per-L NK jump — v3 pending) / HYPOTHESIS ([H-STIFF], L2/T-PD) /
+IMPORTED (2/π). STATE compacted 350+→182 lines (no load-bearing pointer lost, referee spot-checked);
+LT_MAP refreshed.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

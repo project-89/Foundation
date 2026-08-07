@@ -1,0 +1,34 @@
+tree d20b8d93a1cbe76a791fd4160272fc65bc62ad80
+parent 267615512199c26914fa1268bc8dcc479d7cb276
+author Michael <m.sharpe@project89.org> 1783198732 -0700
+committer Michael <m.sharpe@project89.org> 1783198732 -0700
+
+foundation: temporal-credit proposal — companion inventory integrated (Wilson-scope ruling + engineering head-start + the gauge-match design constraint)
+
+The non-abelian inventory (file:line evidence) refines the banked proposal:
+
+§5.5 WHAT EXISTS TO BUILD ON — engineering head-start, not a theorem one: the Lean kernel holds only
+the non-abelian GENERATOR ALGEBRA (Cl(3)/SU(2) Pauli, LT-80/89, Dirac.lean) — no connection/holonomy;
+frame sector is Rung 3 OPEN. BUT the connection/holonomy machinery EXISTS and is empirically validated
+in the physics sector (LT-36 SO(3) YM, LT-195 SU(2) links + Wilson plaquette 20k-sweep-stable,
+LT-203/204 SO(3) connection) and IMPLEMENTED in the engine (train_metal.rs:664 --gauge-sector, OFF by
+default, physics-not-learning). So repurposing it is a PORT; only the theory is green-field. False
+friend flagged: LT-89's "Berry phase=π" is the ABELIAN U(1) Bloch phase, not the object needed.
+
+§6.1 WILSON-CLOSURE RULING: the closure is scoped to holonomy-as-linear-reparametrization-of-FROZEN-
+weights (all 3 failed variants share it). The compression failure mode ("linear holonomy = lossy
+shadow of a separate nonlinear computation", WILSON_SURGERY_RESULTS.md:167) does NOT transfer — in the
+dynamical role there is no separate nonlinear computation being shadowed; the holonomy is read off the
+actual trajectory. So this role is OUTSIDE the closure. BUT Variant C's deeper lesson transfers as a
+NEW design constraint: a quantity invariant under a transformation the behavior does not respect is the
+wrong credit object → the bridge theorem must PIN THE GAUGE (holonomy covariance matched to the
+readout's dependence, or it credits a direction the loss can't see). Named the failure axis: not
+compression, gauge-mismatch.
+
+§4 Q3 NUANCE: the substrate PRODUCES winding (PROVED, UNIVERSAL_PLM_MANIFOLD Thm 6.3; computed in the
+physics binaries) but the deployed Living-Mind readout DISCARDS it (thin MLP on last_phase_delta). So
+the memory is in the trajectory (not bolted on), but the READOUT must be built — exactly the §12.8
+sub-direction-1 proposed since ~2026-06-01, never implemented; the proposal gives it its first concrete
+job. §7 next-steps updated (bridge theorem must pin the gauge).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

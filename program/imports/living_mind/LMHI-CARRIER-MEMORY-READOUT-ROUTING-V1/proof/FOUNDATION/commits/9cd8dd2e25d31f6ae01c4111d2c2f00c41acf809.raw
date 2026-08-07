@@ -1,0 +1,35 @@
+tree 8f6641b5988e80a5d938cf641d08c5b7911301d8
+parent e2a35ed91f439dd78ce22c53b94a4c58690c5789
+author Michael <m.sharpe@project89.org> 1783189136 -0700
+committer Michael <m.sharpe@project89.org> 1783189136 -0700
+
+foundation: finalization tracks A/C/D — stochastic estimator theorem (cert 9/9), completeness pair, coherence gate
+
+TRACK A (STOCHASTIC_ESTIMATOR_CERT + certs/langevin_estimator, 9/9 PASS exit-0, re-run by
+orchestrator): the Gibbs<->Langevin link PROVEN-PAPER — bias and variance bounds with explicit
+(lambda, t_b, T_a) knobs, composed with FiniteTempEP into the full two-phase EP-gradient error
+budget (optimal-nudge corollary; basin-restricted form). TWO FINDINGS: (1) LT-18 SS7.3's LSI
+constant is FALSE AS A GLOBAL low-noise statement — twisted-state counterexample (barrier
+Delta-E >= K(N cos(2pi/N)-N+2), Freidlin-Wentzell contradiction) + measured violation on the toy
+at T=0.05; repaired via Holley-Stroock (global, honest-weak) + local Bakry-Emery under the
+E1-certified PD Hessian (T-independent rate confirmed <=5% at three temperatures). (2) the toy's
+theta* is METASTABLE — the certified low-T object is the basin gradient, independently matching
+the coherence-gate frame. Disclosed: gates reframed basin-conditioned after run 1 (thresholds
+unchanged; unconditioned columns preserved as the measured local/global split).
+
+TRACK C (ADIABATIC_SPEEDLIMIT + speed_limit_check): descent-per-step lemma PROVEN-PAPER with
+DERIVED constants (sympy-verified; Lambda <= 2P||L||inf/T^2); full SA convergence THEOREM-STATED
++ SKETCH (citation-pinning discipline); hypothesis QS named (piecewise-constant clamps license
+per-token EP; four break modes). Speed limit PROVEN-PAPER for TOTAL sigma-dot:
+|d<L>/dt| <= sqrt(sigma_tot * chi_L) — settles the "which sigma-dot" ambiguity; constant-free
+corollary for sqrt-loss; empirical check clean (the one screen flag proven a single-trajectory
+proxy artifact by pre-committed ensemble probe, ratio 0.204).
+
+TRACK D (experiments/ep_vehicle/coherence_gate.py + tests, all-pass exit-0, re-run): the O(E) E1
+certificate as a runtime module — sound (0 PASS-but-not-PD) and measurably conservative (66.7%
+FAIL-but-PD on frustrated instances, the predicted sufficiency slack); anchor-term support is
+load-bearing (vehicle adds +ANCHOR*cos on free diagonals — the gate must receive it); the
+detached-component test retrodicts the genuine zero mode. Wiring = prereg amendment for the NEXT
+run; the in-flight verdict untouched.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,30 @@
+tree 1526f73913bf174b7846312db2c5e6c48fe26c46
+parent 12cfd0a5d2d875e37bc9399a0b33f0969461d66d
+author Michael <m.sharpe@project89.org> 1784583740 -0700
+committer Michael <m.sharpe@project89.org> 1784583740 -0700
+
+plaquette: NON-ABELIAN HOLONOMY COMPUTES THE PRODUCT of two variable operands (the curvature 2-form) — closes the bond-algebra note's open non-abelian gap
+
+Group-commutator plaquette W=Rx(a)Ry(b)Rx(-a)Ry(-b): z-rotation angle w_z = a*b
+(P1: max abs err 0.0196, rel 7.8% on [-0.5,0.5]^2; SU2==SO3 to 8e-17). Multiplication
+= curvature 2-form = Lie bracket [aJx,bJy]=ab Jz; off-axis corrections BCH-coeff 1/2
+(fit +0.4981/-0.4981), so the z-readout=product is clean to ORDER 4 (~-(1/6)ab(a^2+b^2)).
+
+- Abelian §2.2 NOT violated (no U(1) product; Pontryagin stands) — a new non-abelian
+  sector is added: bilinear = the curvature the flat holonomy lacked.
+- Envelope (P2): 1% to |a|=|b|~0.17, 5% to ~0.39; floor ~(1/6)a^2 set by larger operand.
+  a-split PLATEAUS (kills a-heavy ~1/n, b-heavy survives); the symmetric double-split
+  [comm(a/n,b/n)]^{n^2} converges ~1/n^2 and extends the range (0.17->1.77 at 256 loops).
+- S^2 Gauss-Bonnet (P3): closed geodesic rectangle, holonomy = solid angle = area = a*b;
+  two reads agree to 8e-17; the real-vector S^2 form is native + 4x cleaner than SU(2).
+- Composability (P4): products feed sums, a*b + c end-to-end (0.0067 single / 0.0036 iter).
+- Legality (P5): fixed SU(2) connection bonds H=-sum Re Tr(U_i^dag R_ij U_j), R_ji=R_ij^dag
+  are GRADIENT-LEGAL (0 energy increases; Poincare asym 8.5e-11; broken -> 0.44). Learning
+  the connection is the open problem, same wall as U(1)/CONTENT_K.
+
+Adds the 2-form sector to LMH_BOND_ALGEBRA. Implication ladder: organ ALU is a RING
+calculator at quadratic depth cost; attention-is-curvature (structural, falsifiable);
+GIT boundary widens to "group-words + plaquette-products". Lit: Zanardi-Rasetti
+quant-ph/9904011 (verified). numpy/CPU, ~1.4s, deterministic.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

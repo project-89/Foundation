@@ -1,0 +1,14 @@
+tree 2d49aafe2ef0bb70d3efbdd6e7b99e4928c61ad5
+parent 844736da7f3801c1753785f55d31c126706942b5
+author Michael <m.sharpe@project89.org> 1783751473 -0600
+committer Michael <m.sharpe@project89.org> 1783751473 -0600
+
+foundation: N2 STEERING-ORGAN PREREG v2.1 GATE-COMMIT (FROZEN) — the steering-organ hypothesis meets its rig.
+
+v1 was killed FATAL by an opus FATAL-capable referee (F1: the T=0 quenched substrate has a MEASURED spontaneous basin-transition rate of exactly zero, BASIN_CREDIT_T:138 — v1's 'free basin-transition process' did not exist; G1a could only pass vacuously or VOID). v2 closes F1 with DRIVEN-TRAIN / ACTUATED-TEST (pinned Markov kernel input stream generates transitions; overlay OFF during training kills circularity; test = actuator-only at T=0 with honest ~0 do-nothing floor). Round-2 re-referee: PASS-WITH-PUNCHES; all folded in v2.1 (S1 goal-blind Q1 + T-sampled generator; S2 spine phi_ij offset channel restored — offset-free drive provably could not select codeword basins; S3 wire pinned W: Delta^B -> (g_ij, phi_ij) for every arm+gate; M1-M6 pins incl. 3q=0.217 frozen floor, hold-per-hop cadence, G3 softmin surrogate + eps-pass, N-frozen fully untrained, separated seed streams).
+
+Referee transcripts committed as first-class artifacts (ERRATA E7 action #1 — first time): docs/referee_transcripts/N2_PREREG_REFEREE_2026-07-10.md (both rounds).
+
+Rig (n2_steering.py) refuses --run until this commit is clean. Builder proceeds against THIS frozen text.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

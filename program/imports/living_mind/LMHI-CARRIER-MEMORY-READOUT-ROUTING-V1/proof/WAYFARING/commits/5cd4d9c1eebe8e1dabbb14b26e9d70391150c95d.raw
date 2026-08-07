@@ -1,0 +1,43 @@
+tree c5ef73bf670feae2c812fe4e0a4314b5ce0b7045
+parent f161170a45ce0f0c9c38028b0bf998d3d87e55b7
+author Michael <m.sharpe@project89.org> 1777162866 -0700
+committer Michael <m.sharpe@project89.org> 1777162866 -0700
+
+Compression: apr22-25 multi-arc — Shannon-floor closure, cluster-share, bilinear MLP, v12 regression
+
+apr22 — Shannon floor closure:
+  - Phase 4.6 / 4.7 experiments confirmed Shannon-floor at τ on residual-stream
+    compound compression (clr-a9 + basis refresh + adaptive band + plain-SGD CE
+    all plateau). Casimir gate was marginally helping, not over-restricting.
+
+apr23 — Canonical CLR audit + Phase A end-to-end:
+  - v4-v9 progressive ASVD on Qwen3-8B, validated rank ceiling end-to-end
+  - Three-gap finding: ŵ direction, uniform √d, global Fiedler — fixes in v9
+  - Bug fixes: rank defaults, LoRA/FactoredLinear auto-route, substring targets
+
+apr24 — Cluster-share Q+O + Bilinear MLP:
+  - Axis bug fix in shannon_recovery.py (load-bearing for all prior v7+ work)
+  - ClusterSharedLinearO: per-cluster-share Q+O — Pareto-dominant in isolation
+    (50% save at Δ+0.097 raw) but compound pipeline lands at Δ+0.62
+  - bilinear_mlp.py: shared input basis between W_gate and W_up preserves
+    SiLU(gate)·up nonlinearity. Qwen3-8B rank=2048: 41.7% MLP save at Δ+0.77
+
+apr25 — v12 mechanism regression (LIVE bisect):
+  - 5.08× WikiText pattern fails to reproduce on same model with current code
+  - Same recipe yields PPL 987 vs original v12 PPL 54.27 (18× WORSE vs 5× better)
+  - 21 emergency rollbacks today vs 0 in v12. Mechanism per git diff preserved.
+  - Suspects ranked: recovery target mismatch, Casimir hook, library drift,
+    Stage 11b MoE compaction post-recovery damage.
+  - Cross-family Qwen2.5-7B-Instruct also failed (PPL 9.68 vs 7.25 uncompressed)
+
+Files changed:
+  - CORE_PHYSICS.md, MASTER.md, MODEL_REGISTRY.md, DIMENSIONAL_REDUCTION_ROADMAP.md
+  - clr_optimize/{casimir_basis, cluster_share, continuous_clr, plm_analysis,
+    shannon_recovery}.py + new bilinear_mlp.py
+  - scripts/full_pipeline_a100.py, scripts/cloud/vm_bootstrap.sh
+  - 24 new cloud launchers (phase3-7, cluster-share-qo, bilinear-mlp,
+    v12-reproduce family, mlp-profile, stage4-scaleup, transfer-{01..04})
+  - PARADIGM_HANDOFF_2026_04_25.md, OPTION_B_DESIGN.md
+  - 9 new experiment_*.py / test_*.py / smoke_*.py scripts
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

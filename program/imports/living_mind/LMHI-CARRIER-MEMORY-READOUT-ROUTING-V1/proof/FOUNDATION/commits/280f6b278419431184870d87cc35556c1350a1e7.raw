@@ -1,0 +1,25 @@
+tree 71cd20d61d285ed09cfb75a2c6c7e61cb0b70515
+parent d7c0ab396dd1f9a43507f9d0327f9fbadbc9b97f
+author Michael <m.sharpe@project89.org> 1782275756 -0600
+committer Michael <m.sharpe@project89.org> 1782275756 -0600
+
+foundation: Stage-3 capstone — derive ω-limit invariance from a Flow (remove the hinv assumption)
+
+VERIFIED (gen_views 29 nodes, all proven ⊆ allowlist, no sorry; #print axioms clean;
+build 34s, no timeout): refactor lasalle_gradientFlow_omegaLimit_subset_critical to
+take ϕ : Flow ℝ β (mathlib's bundled flow) instead of a bare function + assumed
+invariance. Now ω-limit invariance is DERIVED via Flow.isInvariant_omegaLimit and
+ϕ 0 = id is free (Flow.map_zero) — the theorem is self-contained, no assumed hinv/hid.
+
+Root cause of the earlier isDefEq "explosion" (diagnosed by bisection): I was passing
+a bare ϕ : ℝ→β→β where Flow.isInvariant_omegaLimit wants a Flow STRUCTURE (its
+signature is IsInvariant ϕ.toFun (omegaLimit f ϕ.toFun s)). Lean looped inferring a
+Flow whose .toFun = my function. Confirmed: bare ϕ times out even at β=ℝ / 200k
+heartbeats; ϕ : Flow typechecks instantly. This is also the correct mathematics —
+ω-limit invariance genuinely requires the flow composition law, which only a real
+Flow carries (a bare function's ω-limit need not be invariant).
+
+Remaining polish: package the coherence gradient flow as a concrete Flow (ODE flow
+construction); the I_φ↔−H capital restatement (editorial); H = Kuramoto energy instance.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

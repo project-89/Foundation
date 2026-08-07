@@ -1,0 +1,59 @@
+tree 39519ab773de2ed213983f0548ef8d632af8f231
+parent 7b0525c4202d78e48fb65a78e7fe4842c2961b6f
+author Michael <m.sharpe@project89.org> 1776649334 -0700
+committer Michael <m.sharpe@project89.org> 1776649334 -0700
+
+Layer compaction: physically pop residual-identity layers, GGUF-safe
+
+Layer-kind pruning zeroes o_proj.weight + mlp.down_proj.weight so the
+layer becomes residual-stream identity. Previously we left these in the
+model as no-op layers (compute cost wasted on matmuls that wrote zero).
+Now we pop them from the decoder ModuleList and decrement
+config.num_hidden_layers, giving real inference speedup per ablated
+layer.
+
+Crucially GGUF-safe: n_layers is a scalar in every model config, so a
+reduced layer stack is just "fewer decoder blocks" to any downstream
+loader. Unlike channel compaction (which creates per-layer variable
+intermediate_size and breaks upstream llama.cpp), layer compaction
+preserves every surviving layer's shape exactly. Save → reload
+round-trips with CE drift = 0.0 exactly on SmolLM2-135M smoke test.
+
+clr_optimize/compaction.py:
+  - `_find_decoder_layer_module_list` walks the model to locate the
+    ModuleList backing info.layer_list (covers LLaMA-family at
+    model.model.layers, GPT-2 at model.transformer.h, and others via
+    recursive search for the ModuleList whose first element is
+    info.layer_list[0]).
+  - `_compact_layers` identifies ablated layers (both o_proj and
+    down_proj all-zero), filters the ModuleList, rebuilds it, updates
+    config.num_hidden_layers / n_layer / n_layers, reindexes survivors'
+    .layer_idx attribute.
+  - `CompactionResult.layers_removed` added; `compact_continuous_clr_
+    pruned_units` runs `_compact_layers` last (after non-layer
+    compactions which depend on original layer indexing).
+
+scripts/compact_continuous_clr_artifact.py:
+  `detect_dead_units` now checks whole-layer ablation FIRST and emits a
+  single `layer` unit when both o_proj and down_proj of the layer are
+  all-zero. Falls back to fine-grained head/channel detection only for
+  partially-ablated layers. Avoids emitting n_heads + d_ff redundant
+  per-layer units when one layer-unit is the cleaner description.
+
+scripts/full_pipeline_a100.py:
+  Records layers_removed count in the continuous-clr-compact stage
+  metadata.
+
+Smoke (SmolLM2-135M, `scripts/smoke_layer_compaction.py`):
+  5 layers ablated (L3, L4, L5, L14, L13), compaction 30→25 layers,
+  params 134.5M→116.8M (1.15×), CE drift 0.0 on compaction, 0.0 on
+  save→reload round-trip. Channel compaction fails this step; layer
+  compaction passes it cleanly.
+
+This closes the "wrap up layer level" story: the axis is measurable
+and rankable, the gate catches unsafe cuts, compaction physically
+reduces the model, and the compacted artifact is HF/GGUF shippable.
+Mixing with other axes in cross-axis runs still waits on the
+normalization rebalance (task #20).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,35 @@
+tree b34a696af574a7935d529d341f01679b782166ea
+parent e3b6973c72b7347d45cd10cfa5322f79a94875a8
+author Michael <m.sharpe@project89.org> 1777312284 -0700
+committer Michael <m.sharpe@project89.org> 1777312284 -0700
+
+audits: refine activation-aware MLP status — Phase 0.5 PPL sweep is the blocker
+
+User pushback identified the right gating question: did Phase 0 show
+quality damage low enough to justify productionizing.
+
+Going back to source: 2026-04-16 journal explicitly queued the
+PPL-vs-tau sweep ("Calibrate tau at a target PPL budget, bisect tau
+vs measured PPL delta on held-out eval") as Next Step #1. The file
+was last touched 17:49 that day. Subsequent priorities (MoE → v12 →
+beyond-baseline → reproduction → layer-skip) pulled focus and the
+sweep was never executed.
+
+Status as of 2026-04-27:
+- Phase 0 mechanism: DONE (sparsity, exact-math, 2x HF/MPS speedup)
+- Phase 0.5 quality validation: NEVER DONE (the missing receipt)
+- Phase 1 Metal kernel: not started
+- Phase 2 predictor: not started
+
+Without Phase 0.5 we can't responsibly decide whether to commit to
+multi-day Metal kernel work. Phase 0.5 is ~1 day, decisive: green-light
+the kernel, or close the path / pivot to predictor approach.
+
+The 13.9% rel logit diff at tau=0.05 measured in Phase 0 is a yellow
+flag, not red — argmax decisions are often robust to that magnitude
+of deviation. PPL is the right metric to disambiguate.
+
+STATUS.md now reflects this: Phase 0.5 sweep is the next move on the
+activation-aware arc, not the Metal kernel.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

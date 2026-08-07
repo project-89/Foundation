@@ -1,0 +1,23 @@
+tree 678c48bb004b2911ef804579733ca8461e14b71f
+parent 076bc1ef5b596487e549fa60159e89b2a4b7bcc3
+author Michael <m.sharpe@project89.org> 1784314252 -0700
+committer Michael <m.sharpe@project89.org> 1784314252 -0700
+
+N2: systematic substrate-config-space search finds >=4 robust basins via product topology
+
+Instead of hand-picking a third single-ring vehicle candidate after C9(w=2) and chain both
+died the same <=2-basin multistability death, this sweeps the substrate config space
+(K_int fine/weak, ring size, winding number, symmetry-breaking anchor, independent-ring
+product topology), reusing continue_c9.py's exact strict-min/decoder-distinctness certifier.
+
+Single-ring axes reconfirm the C9 continuation's own <=2-4 noisy, non-robust ceiling (finer
+K_int resolution reveals non-monotonic spikes plausibly explained by decode-margin threshold
+artifacts near the decoupled limit, not a genuine window). Product topology -- two or three
+independent anchored C9(w=2) rings sharing one torus -- clears the >=4 bar robustly at two
+different couplings (7 basins @ K_int=0.3, 3/4 combos robust; 8 @ K_int=0.9, 7/9 robust).
+Development signal only, same disclosed float-eigvalsh/negative-Gershgorin ceiling as the C9
+continuation; reopens the vehicle-family question toward a multi-ring candidate pending
+fresh-context review and the integrated v3 prereg path.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

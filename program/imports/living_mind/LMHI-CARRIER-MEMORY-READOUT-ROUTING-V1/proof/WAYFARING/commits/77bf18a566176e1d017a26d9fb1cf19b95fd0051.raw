@@ -1,0 +1,25 @@
+tree 754b6d04feca6743687e7f585fc9b29c71235506
+parent f06d342df98acdabc9f499b153b857eb76cfb935
+author Michael <m.sharpe@project89.org> 1785439816 -0700
+committer Michael <m.sharpe@project89.org> 1785439816 -0700
+
+CRITICAL PATH 2026-07-30 (second entry): three tracks landed, one page
+
+v0.3 SUITE-PASS 22/22 (referee-ready, not import-ready) | T2 CONTRACT-DEFECT,
+no prereg written | NAR-1 OBSERVABLE-DEGENERATE-AT-16, NO-GO on a length
+number (N=4000 is 10.24x short of 40960; do NOT coarsen family B).
+
+Nothing on the mechanism ladder is runnable today, and that is not a stall:
+two gates closed with a number attached and the third closed against us.
+
+Waits on the lead: the v0.3 referee handoff plus two standing merge calls
+([C] cross_validation, [P] theta-parity). Waits on GPT: the import review.
+
+Single next action: ASCENT-T2 contract v3 fixing D1-D8 - the only item on
+the list blocked by nobody.
+
+Every headline re-checked by this session rather than taken on report:
+validator re-run (9 layers PASS), suite JSON read direct, F3@16 ancestry
+verified strict, D1 confirmed at ascent_v1.py source.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

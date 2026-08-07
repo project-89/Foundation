@@ -1,0 +1,37 @@
+tree 9945ea37a03c7884d787bb71a6b134c4e23cb831
+parent 43171dfad64183b1814cb5561f496f143a5e7d4b
+author Michael <m.sharpe@project89.org> 1784585785 -0700
+committer Michael <m.sharpe@project89.org> 1784585785 -0700
+
+lean-intake: LMH campaign results → foundation formalization worklist
+
+Turns the new proven-ish LMH results into a concrete post-merge Lean intake
+spec (LMH_LEAN_INTAKE_SPEC_2026-07-20.md) grounded in the FROZEN foundation
+Lean layer (Cancellation/FiniteTempEP/CycleWinding/Kuramoto/Ascent, read-only)
+and the pinned mathlib v4.31.0-rc1 (deps probed directly).
+
+Per-theorem: proposed Lean statement, file placement, VERIFIED Mathlib deps,
+the LOAD-BEARING step (EXTREVIEW discipline: the certified step must be the
+load-bearing one, not the triviality trap), difficulty tier + blockers, and
+what each node buys the program.
+
+Key findings:
+- Mathlib GAP: no proof that PontryaginDual Circle = Z (classification absent) →
+  candidate #1's cheap load-bearing negative is the elementary "no well-defined
+  variable-angle product on U(1)" (Arg #2), NOT the full Pontryagin route.
+- Mathlib GAP: no Riemannian-gradient-on-submanifold API → CONTENT_K sphere form
+  and SU(2) matrix-manifold gradient flow are project-tier; flat/scalar and
+  algebraic-symmetry forms are afternoon/week and land now.
+- #3 (plaquette bilinearity) fully supported (smul_lie/lie_smul + crossProduct);
+  load-bearing = bracket NON-degeneracy (Jz != 0), not bare bilinearity.
+- #2 (data/control separation) extends Cancellation directly; load-bearing =
+  the twist-is-ACTIVE existence lemma, not the EP-legality/reciprocity trap.
+
+Recommended order: #3, #2, #5a, #1a (afternoon, ride the GT merge census),
+then #4 (week), #6.3 (corollary). Frontier/deferred: #1b, sphere/matrix flows,
+BCH bounds, counter-machine.
+
++ 2 DRAFT (not elaborated/compiled) statement files under scripts/analysis/lean_drafts/.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

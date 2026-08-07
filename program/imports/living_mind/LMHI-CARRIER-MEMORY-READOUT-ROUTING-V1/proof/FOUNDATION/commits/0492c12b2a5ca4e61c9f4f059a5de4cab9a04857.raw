@@ -1,0 +1,25 @@
+tree 87bdf13787bcf59df095454fa7d594a013a2eb45
+parent 8046f43132cd5afb7e1af8f4c6bb461bb009dc48
+author Michael <m.sharpe@project89.org> 1784500653 -0700
+committer Michael <m.sharpe@project89.org> 1784500653 -0700
+
+lm_hello v4: PRE-CHECK B dual frozen-oracle task gate — all 3 candidates
+GATE-FAIL-INFEASIBLE, robust to 6.7x data/3x epochs and a ring-embedding fix
+
+BindTask (weighted mod-sum k-ary binding, exact balance + provable genuine-
+jointness) translates the wave-1 BINDING-SURVIVES-RESERVOIR CSP regime into
+an LM-HELLO-style supervised task. Dual gate on BIND3/BIND4/BIND4-DEEP reuses
+lm_hello_v3's substrate/ear/flux/BPTT stack verbatim plus
+binding_by_relaxation's matched structured/random torus media (K_CRIT=0.90)
+as a bonus S-vs-R diagnostic.
+
+Result: BPTT never clears majority+0.15 on any candidate — the opposite
+failure mode from v3 (which was reservoir-sufficient, not infeasible). Two
+disclosed robustness checks (more data/epochs; a group-structured ring ear
+embedding) both fail to rescue feasibility, ruling out under-training and
+wrong-embedding explanations. S-R bonus diagnostic does not reproduce on any
+candidate (both frozen media sit near chance together). Diagnosed (not
+tested) likely bottleneck: the summary-only flux feature family for
+non-terminal windows may discard each scattered fact's value for a
+genuinely-joint arity>=3 label. No candidate recommended as the v4 vehicle;
+dev-tier only, no frozen token.

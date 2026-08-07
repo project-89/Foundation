@@ -1,0 +1,99 @@
+# THE ROUTER TEST — Pre-registration
+
+**Date:** 2026-07-17
+**Status:** Pre-registered BEFORE running statistics.
+
+## Hypothesis under test
+
+The living-mind program spent months failing to find "the routing mechanism in the
+lattice" (ROUTING / RESONANCE / GAUGE / FLASH routing probes all FAILED on the
+frozen-token rig; the standing verdict was *medium = memory, not wire*). Every one of
+those probes ran **static K** — the coupling matrix was frozen, i.e. a transformer with
+its attention pattern nailed down.
+
+**Synthesis:** routing was absent because the probes never let K be **content-addressed**.
+Content-addressed dynamical K — `K_ij(t) = g(<x_i, x_j>)` recomputed from the current node
+states each step — IS the attention analog, and *that* is the router.
+
+**Prediction:** an oscillator lattice with content-addressed K can perform a selective,
+address-based routing task that the **same** lattice with static K — including a
+static K explicitly **optimized** for the task (the strong control) — cannot.
+
+## Task — selective content-addressed delivery (attention microcosm)
+
+Lohe / vector-Kuramoto oscillators, unit vectors on S^{d-1}, `d = 16`.
+
+Node roles (all arms share identical topology and fields):
+- **INPUT** region: `n_in = 8` nodes, driven each step toward the current pattern
+  vector `v_p` with field strength `F_drive`.
+- **M = 4 regions** `R_1..R_4`, each with `n_key = 4` KEY nodes and `n_val = 4` VALUE nodes.
+  Key nodes of region `r` are anchored (weak field `F_key`) toward a fixed random unit
+  vector `κ_r`. Value nodes have **no** field.
+- Patterns are the region keys: `v_p = κ_p`. So driving INPUT with pattern `p` means the
+  input is aligned to region `p`'s key direction.
+
+Total `N = 8 + 4*(4+4) = 40` nodes.
+
+**Why VALUE nodes carry the readout:** value nodes have no anchor, so a region's value
+alignment with `v_p` can ONLY come from the pattern being *delivered* through that region's
+keys — not from a trivial anchor. This forbids the "anchor solves it for free" degenerate.
+
+**Routing readout:** after settling, for each region `r` compute
+`a_r = <mean_{i in VALUE_r} x_i, v_p>`. Predicted region = `argmax_r a_r`.
+Trial is CORRECT if predicted region == `p`.
+Margin = `a_target - max_{r != target} a_r`.
+
+Patterns drawn uniformly over `{1..4}` per trial.
+
+## Arms (identical topology = fully connected minus self; identical fields)
+
+1. **STATIC-random** — `K_ij = w_ij`, `w` fixed random positive (baseline).
+2. **STATIC-optimized** (STRONG CONTROL) — K parameterized by node-**type** block weights
+   (types: input, key, value; per-region blocks distinguishable) and optimized on a
+   training set of trials by an evolution strategy (CMA-lite), generous budget (>=1500
+   evals). This is the best a *content-blind* static wiring can do. If it routes, the
+   synthesis's "static K cannot route" claim FAILS.
+   - Note: input is a single type, so a static block weight `input->key` is necessarily the
+     same for every region — a static wire cannot know which pattern is present. The
+     optimizer still gets full freedom over every type-pair block (incl. per-region key/val
+     couplings and self-region gain), which is the strongest fair static parametrization.
+3. **CONTENT-addressed K** — `K_ij(t) = g(<x_i(t), x_j(t)>)` recomputed every step,
+   NO training. Two g forms reported: (a) clipped-exponential `exp(β s)` zeroed below a
+   similarity floor, row-normalized; (b) softmax-row over `β s`.
+4. **CONTENT + slow plasticity** (if time) — content K plus a slow Hebbian bias term.
+
+## Dynamics
+
+Discrete Lohe step, `dt = 0.1`, `T_steps = 150`:
+```
+h_i = sum_j K_ij x_j + F_drive*v_p*[i in INPUT] + F_key*κ_r*[i in KEY_r]
+g_i = h_i - <h_i, x_i> x_i         # tangent projection
+x_i <- normalize(x_i + dt * g_i)
+```
+
+## Pre-registered success bars
+
+- **CONFIRMED (synthesis holds):** CONTENT-K accuracy > 0.90 AND best STATIC arm
+  accuracy < 0.50.
+- **STATIC-SUFFICES (synthesis falsified):** best STATIC arm accuracy >= 0.50 (report the
+  static number plainly as the headline if it is high).
+- **TASK-FAILURE:** CONTENT-K accuracy < 0.50 (design/task broken; report as such, draw no
+  routing conclusion).
+
+Chance accuracy = 1/M = 0.25.
+
+## Protocol
+
+- 5 seeds. Per seed: 100 training trials (for STATIC-optimized only), 200 held-out test
+  trials (all arms scored on the SAME test trials).
+- Report per-arm mean±std accuracy over seeds, margin distributions, verdict vs bars.
+- Fixed random seeds; topology/patterns regenerated per seed.
+
+## Honest scope (committed in advance)
+
+This is a TOY. It tests one claim: whether content-gated coupling enables selective
+delivery that content-blind static coupling cannot, in a clean minimal oscillator lattice.
+It does NOT establish that the production living-mind engine routes, nor that any particular
+`g` is biologically/physically canonical. A positive result is an existence proof that
+dynamical content-addressed K is a routing primitive static K lacks; a negative/static-
+suffices result directly challenges the synthesis.

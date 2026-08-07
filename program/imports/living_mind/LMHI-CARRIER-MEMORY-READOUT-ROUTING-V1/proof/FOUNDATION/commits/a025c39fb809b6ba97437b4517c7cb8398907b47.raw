@@ -1,0 +1,28 @@
+tree b9a61fcd040d338dbd3d971586dcab5e84cbb642
+parent 6593a284a834564bf940f456f04f349c59a51a32
+author Michael <m.sharpe@project89.org> 1783148835 -0700
+committer Michael <m.sharpe@project89.org> 1783148835 -0700
+
+foundation: KKT stationarity + constrained-Gibbs instantiation — "λ is the legality multiplier" kernel-certified (65→67 nodes)
+
+VERIFIED (build green 8521 jobs; gen_views gate green, 67 nodes, no sorry, rung-clean;
+#print axioms on both = [propext, Classical.choice, Quot.sound] — independently re-run):
+
+NEW Foundation/Rung0_Substrate/KKT.lean — UNIFIED_FUNCTIONAL_CONSTRAINED §4.1's kernel:
+  • kkt_stationarity_1d — 1-D KKT with complementary slackness (∃ μ ≥ 0, μ·g = 0,
+    f′ + μ·g′ = 0), one inequality constraint. Interior via IsLocalMinOn.isLocalMin +
+    deriv_eq_zero; boundary via the posTangentConeAt machinery
+    (IsLocalMinOn.hasFDerivWithinAt_nonneg + one-sided cone membership from slope limits).
+    INEQUALITY-KKT VERIFIED ABSENT FROM MATHLIB at build time (LagrangeMultipliers.lean:24
+    carries the open "Formalize Karush-Kuhn-Tucker" TODO) — upstreamable; joins the queue
+    (Weyl/Courant–Fischer · LaSalle · Flow-from-vector-field · inequality-KKT).
+  • gibbs_kkt_stationarity — the instantiation on the finite constrained-Gibbs problem via
+    gibbsLossGrad_hasDerivAt (FiniteTempEP): at a constrained optimum of expected loss, the
+    legality multiplier exists, is ≥ 0, VANISHES OFF THE BOUNDARY (complementary slackness —
+    exp17's zero-correlation interior regime, now derived), and on the boundary balances the
+    score-identity gradient: β·Cov(L, ∂_K u) + μ·g′ = 0.
+
+With FiniteTempEP + HellmannFeynman + this, the constrained-functional program's G1 is fully
+closed: "λ = legality multiplier" is a theorem, not a design choice.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,33 @@
+tree 857d298d3d3c0322ffc3b09500fd1c2d9ad13eab
+parent 97141647718a53f977075ae24434ed44a54cf827
+author Michael <m.sharpe@project89.org> 1785401132 -0700
+committer Michael <m.sharpe@project89.org> 1785401132 -0700
+
+v0.3 run summary: NOT-READY, NAR-1 blocked on both gates, cross_validation 10/10 — B/C receipts as typed links
+
+One-page record of the 2026-07-30 three-track run, with the B/C receipts recorded HERE rather than
+as v0.3 index rows.
+
+- Track A: v0.3 built, SUITE-PASS 18/18, negative boundary c01ef9bd preserved unrepaired; fresh
+  exact-descendant review verdict NOT-READY (3 open authority seams, 2 material).
+- Track B: F4 CARRIER-INELIGIBLE (task-framing carrier) / CARRIER-ELIGIBLE (design §1.1 carrier);
+  F3 OBSERVABLE-DEGENERATE + F3-SPEC-DEFECT-N_SURR. NAR-1 may not proceed to prereg.
+- Track C: cross_validation unreachable -> 10/10 in both cargo configs; both golden-vector failures
+  adjudicated against the ARTIFACT, no Rust line changed. OPEN-1 named, unfixed.
+- ASCENT-T2 BLOCKED pending contract-v2 review; the 17x signal untouched at its earned scope.
+
+DEFECT 4, found writing §4 and disclosed: the v0.3 row schema cannot express a row born after v0.2
+(`legacy` required, `lifecycle_v0_2` is const "legacy_discovered_unadjudicated", no null on
+`evidence_status_v0_2`), so a 2026-07-30 row would have to claim legacy discovery falsely. That, plus
+the open seams, is why B/C go in this file and not in the index.
+
+Both typed links validate clean against v0_3/schemas/evidence_index.schema.json#/$defs/link and all
+14 identities against common.schema.json#/$defs/identity_full under the locked interpreter
+(CPython 3.11.7, jsonschema 4.25.1) with the unevaluatedProperties self-test first: 0 errors. Every
+identity resolved path-at-commit, blob oid compared, SHA-256 recomputed over blob bytes, bytes
+asserted. Spectral numbers recomputed independently here (I1/I0(2/pi) = 0.3032024616697371;
+arccos^2 ratio 2.5203524833012017 vs D_low ratio 2.5203524833012443; D_high factor 50.357).
+
+foundation/ read-only; no git security configuration touched; the dirty main checkout untouched.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

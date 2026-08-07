@@ -1,0 +1,14 @@
+tree fea60a5eecc651b86d13a3423b0a5bc89b281c4d
+parent e44138082fd873677701188149beefbe8ff8b106
+author Michael <m.sharpe@project89.org> 1785458995 -0700
+committer Michael <m.sharpe@project89.org> 1785458995 -0700
+
+T2 disposition: contract loop closed as structural finding; 17x banked at earned scope; sandbox-only reopening
+
+Lead delegated the call. Five rounds converged (11/12 closed, success token fires, reference 144/144)
+but F3 is a property not a defect: in-process instrumentation cannot certify absence of factorial
+work (7 evading readers at 450x). No v6 ever. Earned standing practice kept: executable self-tests,
+the tracer, the cohort-R reference, the reachable-success-token rule.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

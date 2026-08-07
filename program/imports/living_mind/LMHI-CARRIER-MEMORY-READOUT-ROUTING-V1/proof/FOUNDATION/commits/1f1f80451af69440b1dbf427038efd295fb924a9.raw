@@ -1,0 +1,41 @@
+tree e9364228706c9121128f70298b5defc1c0dbcbdd
+parent 043ad39f4e0798559c54d463b3a9aa9096ce5699
+author Michael <m.sharpe@project89.org> 1783582984 -0600
+committer Michael <m.sharpe@project89.org> 1783582984 -0600
+
+foundation: THE READOUT FORK IS DECIDED — LINEAR-PRESENT-WRONG-MAP (the EASY fork). The mouth is NOT a ceiling: it is a wrong projection. (9 angle-docs + the empirical diagnosis; candidates rig HELD uncommitted pending referee)
+
+THE NUMBERS (readout_diagnosis.py, pre-certified, probes on the SAME settled states):
+  learned LINEAR readout  0.977   ← the info is linearly decodable, and richly so
+  nonlinear MLP           0.977   ← Δ_nl = 0.000: nonlinearity adds NOTHING (H-B nonlinear REFUTED)
+  fixed emergent template 0.508   ← chance. The parameter-free equal-weight decode reads NOTHING
+  deployed MLP head       0.785   ← even our deployed head UNDERPERFORMS a plain learned linear probe
+  order-param (mean field)0.777   ← uniform averaging COSTS 0.20 — the cancellation, quantified
+  per-site                0.977
+  gauge lift on template  +0.019  ← gauge-fixing does NOT rescue it (H-C gauge-twist REFUTED)
+  participation ratio     4.41    ← the discriminating subspace is LOW-dim (~4-5 dirs; H-D high-dim REFUTED)
+  decodability pre-settle 1.000 → post-settle 0.992  ← THE SETTLE DOES NOT DESTROY THE INFO
+
+THE MECHANISM (cancellation confirmed and sharpened): the token signal lives in a LOW-DIMENSIONAL,
+NON-UNIFORM linear subspace of the per-site phases. An EQUAL-WEIGHT readout (uniform template /
+order parameter / mean field) projects onto the uniform direction and CANCELS it. The fix is not more
+capacity, not gauge-fixing, not nonlinearity — it is the RIGHT (non-uniform) linear projection.
+
+INTEGRITY CATCH: the diagnosis CORRECTED a prior misreading of our own — the rolling-EP smoke's
+"emergent 0.125 (below chance)" was an n=8 small-sample artifact, not a coherent gauge twist. The real
+emergent decode sits AT chance (0.508). R6's leading sub-hypothesis (absolute-vs-gauge) is REVISED AWAY
+by its own diagnosis. Confirms LSM/liquid-state theory: a TRAINED LINEAR readout on a recurrent
+substrate suffices (the separation property) — you must train it, not average it.
+
+THE REMAINING QUESTION (now the right one): a learned linear map is not a FORCED physical readout. Can
+the correct projection be DERIVED from the physics (codeword direction / slow-eigenmode basis / matched
+filter on the drive encoding) rather than learned? That is the difference between "we engineered a
+mouth" and "the mind speaks by a law." The candidates rig (readout_candidates.py + prereg, HELD
+uncommitted so its verdict stays gated) tests exactly this against the honest anchors: the learned-linear
+0.977 ceiling and the 0.508 parameter-free floor.
+
+Fourth+fifth confirmations folded in: rolling-EP VEHICLE-INFEASIBLE (emergent 0.48-0.72 vs head
+0.75-0.98, same bottleneck from the temporal-credit direction). Ordering CONFIRMED empirically: readout
+first, then the temporal-credit vehicle at a scale where learned-carry is necessary.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

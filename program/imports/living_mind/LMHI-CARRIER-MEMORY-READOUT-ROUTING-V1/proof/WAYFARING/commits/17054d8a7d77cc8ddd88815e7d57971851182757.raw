@@ -1,0 +1,22 @@
+tree faf04e86ea6819b1678b0abf44e049f16e2dd6dd
+parent db2bc7fe58fb68e197d97726678a53684b53095a
+author Michael <m.sharpe@project89.org> 1784928602 -0700
+committer Michael <m.sharpe@project89.org> 1784928602 -0700
+
+experiment: rig for the NDS1 full-window quench-projection run
+
+Replays the 72-trajectory cohort behind the same hard custody gate as the
+burn-in re-score (GT's rig and the burn-in rig imported read-only), then
+runs the answer-free quench-projection reader at a uniform 0.125 tau_x
+stride over the whole [0, 100 tau_x] run.
+
+Reports: change rate per tau_x by window (burn-in vs Q1..Q4), paired
+LIVE-QUENCHED, Schnakenberg-style cycle current on the observed label
+graph with a bootstrap CI and a paired null, per-link-type change counts,
+distinct-label census, and a cap sensitivity that drops every change with
+a non-converged endpoint. Replication gate against the committed 32
+burn-in checkpoints, plus a batch-composition invariance check.
+
+NDS1-NO-MECHANISM-WINDOW is not re-adjudicated and stands.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

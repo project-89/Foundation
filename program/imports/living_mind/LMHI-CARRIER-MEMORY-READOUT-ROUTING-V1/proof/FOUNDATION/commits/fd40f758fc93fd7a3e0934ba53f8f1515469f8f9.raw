@@ -1,0 +1,25 @@
+tree fd2336a03456d90893c4959176c8d9c65ea9a1c7
+parent 1133db38fd01e86622031005acdc16632a3f4f87
+author Michael <m.sharpe@project89.org> 1784569803 -0700
+committer Michael <m.sharpe@project89.org> 1784569803 -0700
+
+lm_hello v4 RING-PHASE GATE: PHASE-1 THREE-WAY GATE -> RING-GATE-PASS on R1 (the encoding overturns the v4 negative)
+
+Surprise that overturns the prereg's own Claim-3 prediction: with the ring code psi_k = 2pi w_k v_k/C
+delivering operands as GROUP-ALIGNED phases on the banks, BPTT through the trainable content-K N2 settle
+reaches held-out 0.907 (3 seeds: 0.906/0.892/0.925, majority ~0.24, required 0.388) -- where v4's random-
+projection wire capped the IDENTICAL BPTT arm at 0.24. The encoding was hiding the group structure; the
+ring code exposes it. Frozen probes do NOT saturate (orN2 0.35, orWIRE 0.23), so room = +0.557 and learning
+is load-bearing: RING-GATE-PASS, leave-one-seed-out robust, drive fidelity 1.00. Winner R1 frozen; R2/R3
+not run (pre-registered stop-at-first-PASS).
+
+Mechanism probes (localization, 3-seed mean) stand as derived: barycenter (single Kuramoto summing site) =
+0.251 ~ chance and linear ring-feature read (wire/wire_n1decode) = 0.234 ~ chance -- native pairwise
+relaxation and linear reads canNOT add phases (Claims 2/5); accumulator + symmetric twist-ladder = 1.000 --
+bond frustration adds (Claim 4). So a *hand-wired single* summing site fails, but a *learned multi-site*
+content-K settle (32 sites, 60-iter transient) finds the combination -- the honest escape Claim 3 flagged.
+Isolation caveat disclosed (prereg SS4): ring code from ground-truth v_k = perfect-fixed-decoder
+idealization, LICENSED by v4's 0.96-1.00 delivery finding. Phase 2 (certified EP) is the decisive test.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

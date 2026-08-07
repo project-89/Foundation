@@ -1,0 +1,103 @@
+# THE ROUTER TEST — Results
+
+**Date:** 2026-07-17
+**Pre-registration:** `ROUTER_PREREG_2026-07-17.md` (written before stats)
+**Code:** `router_test.py` · **Data:** `router_results.json`, `router_margins.json`
+
+## One-line verdict
+
+**CONFIRMED.** Content-addressed dynamical K routes perfectly (acc 1.00); the same
+lattice with static K — even generously optimized — sits at chance (0.36, chance = 0.25)
+and structurally cannot route. Static K does NOT suffice.
+
+## Per-arm results (5 seeds, 200 held-out test trials/seed, M = 4, chance = 0.25)
+
+| Arm | Accuracy (mean ± std) | Target-margin (mean) | Routes? |
+|---|---|---|---|
+| STATIC-random (baseline) | **0.205 ± 0.015** | −0.283 | no (chance) |
+| STATIC-optimized (strong control, ES ~15 gen) | **0.360 ± 0.075** | −0.288 | no (< 0.50 bar) |
+| CONTENT-K clipped-exp | **1.000 ± 0.000** | +0.629 | **yes** |
+| CONTENT-K softmax-row | **1.000 ± 0.000** | +0.660 | **yes** |
+| CONTENT-K + slow plasticity | **0.904 ± 0.085** | +0.301 | yes (adds noise) |
+
+Static-optimized per-seed: [0.305, 0.465, 0.27, 0.33, 0.43] — never crosses 0.50 on any
+seed, despite training-set fitness maxing at 0.34–0.56. Content clipped-exp/softmax hit a
+perfect 1.000 on every trial of every seed. Margins tell the same story: static arms deliver
+the payload to the WRONG region on average (negative target-margin ≈ −0.28), content arms
+deliver it cleanly to the right region (positive ≈ +0.63–0.66).
+
+## Verdict vs pre-registered bars
+
+- CONFIRMED bar: content-K acc > 0.90 **AND** best static arm acc < 0.50.
+  → content = 1.000 (✓), best static = 0.360 (✓). **Bar met.**
+- STATIC-SUFFICES bar (best static ≥ 0.50): not reached. Synthesis **not** falsified.
+- TASK-FAILURE bar (content < 0.50): not reached.
+
+## The task (what was actually measured)
+
+A minimal attention microcosm on Lohe / vector-Kuramoto oscillators (unit vectors,
+d = 16 = 8 address dims | 8 content dims), N = 40 nodes: 8 QUERY nodes + 4 regions × 4
+SOURCE nodes, fully-connected query↔source topology shared by every arm.
+
+- Each trial presents one **address** `α_p` on the query nodes (address subspace only;
+  the query's content subspace is left free to receive).
+- Four SOURCE banks each hold a fixed address `α_r` and a **fresh random content payload
+  `c_r`** (drawn anew every trial, driven strongly = an addressed memory bank).
+- SUCCESS = after settling, the query's content subspace matches the payload of the
+  address-matched source: `argmax_r <query_content, c_r> == p`.
+
+Because `x_query · x_source ≈ address-similarity` (the query carries ~0 content), a
+pairwise content-addressed coupling `g(<x_i,x_j>)` is automatically gated by the address
+match, so the matched source's payload flows into the query. A static coupling is a fixed
+scalar per node-type pair; the source banks are one type-per-region, so a static
+query↔source_r weight is the same for every presented address — it can pick a *fixed*
+favourite region but can never switch on the address that is actually presented. Hence its
+ceiling is 1/M.
+
+### Design deviation from pre-reg (DEV-1, disclosed)
+
+The pre-reg's first task form anchored each readout region's KEY nodes to its pattern and
+set `v_p = κ_p`. In smoke tests this let a **static** arm win (≥0.9): the key-anchor pinned
+region p's value nodes to the pattern *regardless of the input*, so the classification was
+solved by the anchor, not by routing (the exact "anchor solves it for free" degenerate the
+pre-reg warned against). We replaced it with the **subspace-encoded** task above: address
+gates, content (random, anchor-free, per-trial) is the thing classified — so no region's
+readout is ever pre-aligned to the payload and the only way to score is to actually route.
+The arms, bars, verdict logic, seed/trial protocol are otherwise as pre-registered. The ES
+budget was raised from ">=1500 evals" to 24000 sub-simulations (~15 generations, 240
+candidate matrices) to give the static control a genuinely generous shot; it still failed.
+
+## Interpretation for the living-mind routing thesis
+
+For months the program's ROUTING / RESONANCE / GAUGE / FLASH probes failed on the
+frozen-token rig, yielding the verdict *medium = memory, not wire*. Every one of those
+probes ran **static K**. This toy shows, cleanly and with a strong optimized control, that
+the failure is a property of static K, not of oscillator lattices: the *identical* lattice
+with **content-addressed dynamical K** — coupling recomputed from current node states each
+step, no training — performs perfect selective address-based delivery that no static K
+(optimized or not) can approach. Content-addressed K is exactly the missing router: it is
+the substrate-native form of attention (query·key gating of value transport), and it is
+dynamical-K, the thing the frozen-token rig held fixed.
+
+## Honest scope / caveats (committed in the pre-reg)
+
+- This is a **toy**, deliberately engineered so that the *only* solution is address gating.
+  It is an existence proof, not a claim about the production engine.
+- What it establishes: dynamical content-addressed K is a routing primitive that static K
+  provably lacks in this setting; the routing-probe failures are consistent with "you froze
+  the router," not "lattices can't route."
+- What it does NOT establish: that the production Living Mind engine routes (its coupling is
+  synchrony-plasticity, not this `g`); that this particular `g` is canonical; that routing
+  survives when address and content are entangled rather than orthogonal-by-construction.
+- The subspace orthogonality is a modelling choice that *hands* the pairwise coupling the
+  query·key signal. A stronger follow-up: learn the address/content split rather than wiring
+  it, and test on the engine's native synchrony-plasticity coupling. The plasticity arm
+  (0.90, noisier) is a first hint that adding slow Hebbian memory to content-K neither breaks
+  nor clearly helps routing here.
+
+## Reproduce
+
+```
+.venv/bin/python -c "import experiments.router_test.router_test as R; R.run()"
+```
+(5 seeds × [ES-optimize static + 200-trial eval × 5 arms], ~4 min, CPU, NumPy only.)

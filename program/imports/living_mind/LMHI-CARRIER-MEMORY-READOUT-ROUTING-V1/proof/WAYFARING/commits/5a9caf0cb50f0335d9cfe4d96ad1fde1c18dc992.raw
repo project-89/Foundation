@@ -1,0 +1,15 @@
+tree d51ceb0aee2a777ef167efed0dbd504e655ae959
+parent 6604ad8886aa201e596dc7c19a04d8d6cb961eb9
+author Michael <m.sharpe@project89.org> 1784614493 -0700
+committer Michael <m.sharpe@project89.org> 1784614493 -0700
+
+EXP-LT-217 quadrature: results (all 4 predictions PASS) + Lean spec
+
+Verdict HOLDS/sharpened: CLR and trace law are the Re/Im quadratures of one bond
+phasor B=e^{i(D)}. -dH/dK=Re B=cos D (CLR, free-averaged), -dH/dphi=K Im B=K sin D
+(trace drive via dg/dS = current channel, tied by dH/dphi=-dH/dtheta_i). Corollary
+of LMH_BOND_ALGEBRA 1.4 lifted statics->learning; forced by swap-Z2 symmetry.
+T0 identities <1e-9; T1 <cos*sin>~0 on rig (515k bonds); T2 fS bit-identical to Im B,
+<Re B>=R0(K); T3 blind spots complementary (offset pi/2).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

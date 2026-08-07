@@ -1,0 +1,9 @@
+tree 0e22bfc3ff83f917ad1301b11fb3449ab4229435
+parent 30edcd0d52b76f53fa19df3ace53be79808a1c4d
+author Michael <m.sharpe@project89.org> 1784563100 -0700
+committer Michael <m.sharpe@project89.org> 1784563100 -0700
+
+lm_hello v4: DUAL GATE VERDICT — N2GATE-FAIL-INFEASIBLE across the whole design space (6 configs + 2 licensed n=1200 rescues); Phase 2 correctly did not run; failure LOCALIZED to the combination-learning step (operands ~1.000 decodable at N2's input; the settle cannot learn the k-ary modular sum)
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

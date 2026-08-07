@@ -1,0 +1,33 @@
+tree 27cfa4d870ee13a66c2c0a58fea683a2793962ef
+parent f321918dbbcec03dff8560189bee338589967a7d
+author Michael <m.sharpe@project89.org> 1776982714 -0700
+committer Michael <m.sharpe@project89.org> 1776982714 -0700
+
+Sweep: orphaned session journals + handoffs (sessions 3-7)
+
+Older signoffs and theory journals that were written but never committed:
+
+context/ handoffs:
+- 2026-04-20-full-paradigm-handoff.md
+- 2026-04-20-session3-portal-and-fiedler-handoff.md
+- 2026-04-21-session4-apr26-handoff.md
+
+journal/ signoffs:
+- 2026-04-20-session3-signoff.md (Fiedler bug fix + Portal v0.4)
+- 2026-04-21-session4-signoff.md (apr26 emergence story)
+- 2026-04-22-session-signoff.md (Shannon floor + transfer arc closed)
+- 2026-04-23-session-signoff.md (Phase A end-to-end on Qwen3-8B)
+
+journal/theory/ technical records:
+- 2026-04-20-fiedler-active-subgraph-fix.md (compute_fiedler bug)
+- 2026-04-20-trajectory-training-experiments.md (L1 traj DEAD END)
+- 2026-04-21-npd-basin-trapping-bloom-doom-discovery.md
+- 2026-04-21-session5-weighted-fiedler-fix.md
+
+Lattice-side narrative record. Compression-side journals
+(2026-04-21-phase3-4-compound-findings.md,
+2026-04-22-transfer-experiments-and-shannon-floor.md,
+2026-04-23-canonical-clr-audit-and-three-gaps.md) intentionally
+deferred — they belong with the compression-side commit chain.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

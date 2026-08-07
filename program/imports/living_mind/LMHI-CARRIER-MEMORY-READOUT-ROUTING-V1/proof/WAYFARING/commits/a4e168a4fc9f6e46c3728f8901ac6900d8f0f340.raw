@@ -1,0 +1,26 @@
+tree 2cd00a9785dd6ecc7a36f1236e9b13335b7edbb4
+parent 91e6456c715bc2cbbcfb0bbcac3036b0f1a8a005
+author Michael <m.sharpe@project89.org> 1783623667 -0600
+committer Michael <m.sharpe@project89.org> 1783623667 -0600
+
+replication: THE KNIFE-EDGE DOES NOT TRANSFER — Gemma's hard six decode clean on Qwen3-8B
+
+v3 (TTL-cut, 10 easy samples) + v4 (the six hard samples, completed):
+0/16 top1 flips on Qwen3-8B under the analog policy vs Gemma's 77% damage
+rate — including all four clean knife-edge cases {10,13,19,59}. The
+knife-edge is a property of the (model, policy, context) triple, not the
+text. Probe again shows response-without-capture (max_sym_kl 1.4-11.4,
+zero endpoint flips) — detection-impossibility stands.
+
+HONEST CONFOUND (in the doc + paper): dose cannot be matched across the
+architectures — Gemma's policy covered the entire growing cache component,
+Qwen3's analog touches 6/288 heads. This kills "universally fragile text,"
+NOT "Qwen3 has no knife-edges." Reciprocal experiment (raise Qwen3 dose to
+damage, test those samples on Gemma) is the open follow-up.
+
+Knife-edge paper §5.1 updated with the cross-model paragraph.
+v3 scoping lesson recorded: probe stage doubles per-sample cost (~46 min);
+bypass does not apply to it.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

@@ -1,0 +1,28 @@
+tree 2ecb07e46541a3a7c7b1bc787ff8cf6937a69b35
+parent da2e97488ff7ea5fca6f95de875d535789dee600
+author Michael <m.sharpe@project89.org> 1783378132 -0700
+committer Michael <m.sharpe@project89.org> 1783378132 -0700
+
+gravity: forward/analytic rigor investigation on the gravity prefactor + full paper rewrite
+
+paper.tex rewritten (310 insertions/228 deletions) as a complete, self-contained
+write-up of the gravity sector alongside a five-workflow investigation into whether
+the prefactor f = (z/R0) cos_eff^2 n_DW^d in alpha_G is forward-derivable or search-found:
+
+- PREFACTOR_FIRST_PRINCIPLES.md: per-factor derivation status synthesis
+- FORWARD_CALC_RESULTS.md / FORWARD_CALC_L12_RESULTS.md: forward MC + character-graph
+  passes (angular factor pinned to spin-2 TT contraction 4/15; 1/R0 measurably absent
+  from the forward correlator)
+- CHARACTER_SERIES_DERIVATION.md: analytic character-series reconciliation, landing
+  the prefactor at DERIVED_AS_CONVENTION
+- HEXAGON_VP_RESULTS.md: the alpha-session's forced hexagon route tested and
+  falsified for gravity (41 orders off; structural argument for why)
+- GRAVITY_RIGOR_INVESTIGATION_HANDOFF.md: master record tying the five workflows
+  together and localizing the remaining open frontier (one-alpha-per-walk)
+- scripts/{forward,forward_L12,character_series,hexagon}/: all computation scripts
+  and run outputs backing the above (pycache build artifacts excluded)
+- journal/theory/2026-05-29-gravity-prefactor-rigor-investigation.md: session journal
+
+Tracked LaTeX build artifacts (paper.aux/.log/.out/.pdf) updated to match.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

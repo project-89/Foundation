@@ -1,0 +1,310 @@
+# LMH — THE COMPUTATIONAL ALGEBRA OF FRUSTRATED BONDS: the substrate computes in its connection, not its sites
+
+**Date:** 2026-07-20 · **Tier:** THEORY NOTE (development; not a frozen verdict). Worktree
+`exp/EXP-LT-217-fable-geometric-transfer`. Companion numerics:
+`scripts/analysis/lmh_bond_numerics.py` (+ `lmh_bond_numerics_results.json`), numpy/CPU,
+reproduces every number below. Design corollary: `LMH_SOFT_BISTABLE_2026-07-20.md`.
+
+**What this develops.** The ring-gate discovery
+(`foundation/docs/LM_HELLO_V4_RINGGATE_{PREREG,RESULTS}_2026-07-20.md`, READ-ONLY) found that a
+Kuramoto site-coupling computes the circular MEAN of its operand phases (phasor addition /
+barycenter), while the ONE mechanism that ADDS phases — realizing the task's group operation — is
+BOND FRUSTRATION: a twisted-bond ladder / accumulator carrying each operand as an antisymmetric bond
+twist (empirically `oracle_ladder`/`oracle_twistsettle` **1.000** vs `oracle_barycenter` **0.251**,
+`RESULTS §1.1`). This note turns that into a small rigorous framework: **the substrate's arithmetic
+lives in its bonds (connection / holonomy), not its site states**, and works out exactly what that
+connection can and cannot compute.
+
+**Discipline (never round a tier up).** **PROVEN** = kernel-certified in the frozen Lean layer (cited
+`file:decl`) or standard mathematics (cited). **DERIVED** = follows by algebra shown here. **EMPIRICAL**
+= a number from `lmh_bond_numerics.py` this session (machine-precision where the statement is exact).
+**IMPORTED** = literature/standard result, named. **CONJECTURE / FRONTIER** = open, named. Every
+foundation citation was read this session; nothing is attributed unread (the INTEGRITY-SCAR rule).
+
+---
+
+## 0. The three sharpest results up front
+
+1. **The connection is where directed computation hides from the Cancellation wall — DERIVED + PROVEN +
+   EMPIRICAL.** A twisted bond is a discrete U(1) connection. An antisymmetric *coupling weight* dies
+   in the energy (`Cancellation.antisym_dsum_symm_zero`, PROVEN), but an antisymmetric *twist inside
+   the cosine* gives a fully SYMMETRIC (reciprocal, EP-legal) energy that survives and carries directed
+   content — because the twist couples the substrate's *current* channel `sin(θ_i−θ_j)`, which an
+   antisymmetric scalar weight provably cannot reach. (N0: weight energy/force `1.7e-16 / 0`; twist
+   energy `20.6`, per-edge swap-asymmetry `0`.) *This is the reconciliation the discovery demanded: the
+   bond-program lives in exactly the part of the coupling the routing wall annihilates — the opposite
+   channel.*
+
+2. **Bonds compute EXACTLY the ℤ-linear holonomy algebra — the continuous homomorphisms
+   `U(1)^K → U(1)` — and variable products are outside it, not by weakness but by group theory —
+   PROVEN (Pontryagin) + DERIVED + EMPIRICAL.** A fixed connection realizes every integer combination
+   `Σ_k n_k ψ_k (mod 2π)` and nothing else (N4a exact to `1.1e-12`; multiply-by-constant exact; the
+   Z_C sum decodes `1.000`, N1). A product of two *variable* phase values (`ψ_1·ψ_2`, e.g. the hardened
+   `w·v` with both varying) is **not even a well-defined map on the U(1) elements** (N4d) and the best
+   fixed linear holonomy scores chance on it (N4c). This is the computable-operations boundary, and it
+   is decisive either way the math landed: **it landed OUTSIDE.**
+
+3. **A nonlocal holonomy is read by a LOCAL two-endpoint measurement, once you anchor — DERIVED +
+   EMPIRICAL.** The accumulator's answer is the endpoint phase difference `θ_end − θ_start = Σφ` (N6,
+   err `8e-12`); the anchor that makes this local is the *same* pinned reference that fixes the EP
+   gauge (E1) and supplies the decoder origin. Nonlocality lives in the wiring (the connection), never
+   in the readout.
+
+---
+
+## 1. The holonomy view — a twisted bond is a discrete U(1) connection
+
+### 1.1 Setup (native to the substrate)
+
+Write each site's state as `z_i = e^{iθ_i} ∈ U(1)`. Assign to each directed edge `(i→j)` a group
+element `U_ij = e^{iφ_ij} ∈ U(1)` with `U_ji = U_ij^{-1}`, i.e. `φ_ji = −φ_ij` — an **antisymmetric
+twist**. The gauge-covariant bond and its energy are
+
+    bond_ij = Re( z̄_i U_ij z_j ) = cos(θ_i − θ_j − φ_ij),   H = −Σ_edges J_ij cos(θ_i − θ_j − φ_ij).
+
+This is exactly the frustrated-XY / lattice-gauge energy the ring-gate prereg names (`PREREG §2 Claim 4`,
+"antisymmetric twist `Δ_ij=−Δ_ji` … a genuine SYMMETRIC energy"). `φ` is a **discrete U(1) connection**;
+`θ` is the matter field.
+
+**Gauge invariance [DERIVED].** Under a local rotation `θ_i → θ_i + λ_i`, `φ_ij → φ_ij + (λ_i − λ_j)`,
+every bond is invariant. Site phases are gauge coordinates (not physical); the physical content is
+gauge-invariant. (N6: joint-gauge bond-energy invariance `0.0` to machine precision.)
+
+### 1.2 Path holonomy = the accumulator; cycle holonomy = the latch — one object
+
+Along a path `P = (i_0 → … → i_m)` the accumulated connection is the **holonomy**
+`Hol(P) = Σ_{edges∈P} φ`. For an open path this is gauge-covariant (transforms by the endpoint
+gauges `λ_{i_0}, λ_{i_m}`); for a **closed loop** the `λ` telescope and `Hol(loop) = Σ_loop φ` is
+**gauge-invariant** (N6: closed-loop holonomy invariance `6.7e-16`) — the discrete Wilson loop.
+
+- **The ring-gate accumulator computes in the U(1) holonomy of a PATH.** A feed-forward twisted ladder
+  with `a_0` pinned to `ψ_1` and bond `(a_k,a_{k-1})` twisted by `ψ_{k+1}` has each bond satisfied at
+  `θ_{a_k} = θ_{a_{k-1}} + ψ_{k+1}` (a tree has no frustration, so all bonds are simultaneously the
+  global minimum), giving terminal phase `θ_end = Σ_k ψ_k = φ_y`. **DERIVED + EMPIRICAL:** N1 relaxes
+  the twisted-XY energy from scratch and hits `Σψ_k` to `2.9e-12` rad, decoding
+  `y=(Σ_k w_k v_k) mod C` at **1.000** on all `C^K=125` operand tuples — reproducing `oracle_ladder`
+  from first principles.
+- **The CSP binding lattice stores in the U(1) holonomy of CYCLES.** On a cycle the ground branch sits
+  at a uniform residual `ρ_q`, and the **closure equation** `n·ρ_q + Δ = 2π q` (the total bond-drop
+  plus the total twist `Δ` equals `2π` times the winding number) is **PROVEN**:
+  `CycleWinding.windingResidual_closure` (kernel-checked, no sorry). The stored datum is *which winding
+  sector* `q ∈ ℤ` — the quantized, gauge-invariant loop holonomy.
+
+**Same object, path vs cycle.** Open path holonomy = a continuous group element (the running sum) =
+COMPUTATION; closed-loop holonomy = a quantized winding sector = MEMORY. Identify a path's two ends
+into a loop and its accumulated sum becomes a winding class. Arithmetic and storage are the two faces
+of the connection's holonomy.
+
+### 1.3 What the frozen Lean layer already formalizes (verified `file:decl`)
+
+| Piece of the holonomy picture | Lean node (Rung 0, `.proven`, kernel-checked) | Status |
+|---|---|---|
+| Holonomy **quantization** (loop drop + twist = `2πq`) | `CycleWinding.windingResidual_closure` | PROVEN |
+| Uniform residual is a **critical point** (settle rests there) | `CycleWinding.cycleVertexGradient_uniform` | PROVEN |
+| Winding sectors are a **finite, enumerable set of stable branches** (C9(w=2): `{-1,0,1,2}`, and positive-curvature ⟺ in that list) | `c9StrictBranches_card` (=4), `c9Principal_cos_pos_iff_mem` | PROVEN |
+| Each sector is an **isolated positive-definite basin** | `anchoredUniformCycleHessian_posDef` | PROVEN |
+| **Isolation barrier** ≥ `m·r²/2` around a sector | `isolationBarrier_of_quadraticLower` | PROVEN |
+| **Only the symmetric part** of a coupling *weight* acts (directed weight → 0 energy & force) | `Cancellation.{kuramotoEnergy_eq_symPart, kuramotoGrad_eq_symPart}` | PROVEN |
+
+So the program's own kernel already proves: holonomy quantization, the finite stable-sector set,
+positive-definite isolated basins, and the barrier. **Honest scope (the Lean files' own note,
+`CycleWinding` lines 16–22):** these are constraint-subsystem implications; *full-torus persistence,
+decoder margins, and basin occupancy are NOT proven* there. What the kernel does NOT yet formalize and
+this note supplies by algebra+numerics: that the *path* holonomy computes the operand sum (N1), the
+computable-operations boundary (§2), and the local-readout statement (§3).
+
+### 1.4 The reconciliation with the Cancellation wall (the centerpiece)
+
+The routing wall says an antisymmetric (directed, `query≠key`) coupling is inert:
+`Cancellation.kuramotoGrad_eq_symPart` (PROVEN) — the force depends only on the symmetric part
+`K⁺_ij=(K_ij+K_ji)/2`; the antisymmetric part cancels identically, on any graph. How can a *directed*
+computation (accumulation has a direction) then live inside a reciprocal energy?
+
+**Resolve by expanding the twisted bond [DERIVED]:**
+
+    −cos(θ_i−θ_j−φ_ij) = −cos(θ_i−θ_j)·cos(φ_ij)  −  sin(θ_i−θ_j)·sin(φ_ij).
+
+- `cos(φ_ij)` is **even** under `i↔j` (φ antisym, cos even) → a symmetric weight on the **correlation**
+  channel `cos(θ_i−θ_j)`. Survives.
+- `sin(φ_ij)` is **odd** under `i↔j` → an antisymmetric weight, but it multiplies the **current**
+  channel `sin(θ_i−θ_j)`, which is *also* odd. Odd × odd = **even** → survives.
+
+The Cancellation lemma kills an antisymmetric weight on the *correlation* channel (odd × even = odd → 0,
+N0 energy `1.7e-16`, force `0`). The connection instead deposits its directed content on the *current*
+channel via `sin(φ_ij)` — the one channel a directed scalar weight cannot reach. **The twisted-bond
+energy is fully reciprocal (symmetric, EP-legal, N0 swap-asymmetry `0`) yet stores directed
+arithmetic.** The bond-program hides from the routing wall by living in the orthogonal (current)
+channel. *This is why "arithmetic in the bonds" is not in tension with "directed couplings are inert":
+they are different objects — a weight vs a connection — coupling to orthogonal parities of the pair
+state.*
+
+---
+
+## 2. What bonds can compute — the ℤ-linear holonomy boundary
+
+### 2.1 The exact answer
+
+**Theorem (bond-computable = the character lattice).** Fix a connection `φ` on a graph, drive some
+sites to input phases `ψ_1,…,ψ_K`, relax, and read a phase (difference). The maps from the U(1) inputs
+to the U(1) readout realizable this way are **exactly the continuous group homomorphisms**
+`U(1)^K → U(1)`, i.e. `(z_1,…,z_K) ↦ Π_k z_k^{n_k}`, `n_k ∈ ℤ` — equivalently
+`Σ_k n_k ψ_k (mod 2π)`, the **character lattice `ℤ^K`** (Pontryagin duality; **IMPORTED/PROVEN**,
+standard harmonic analysis). The integer `n_k` is the signed number of times the read-out path
+traverses input `k`'s twisted bond; reverse traversal gives `−ψ_k` (twist sign), repeated traversal or
+twist-scaling gives `m·ψ_k`.
+
+Consequences, each verified:
+
+| operation | in the algebra? | mechanism | EMPIRICAL |
+|---|---|---|---|
+| **sum** `Σ_k ψ_k` (the gate) | YES | forward ladder | N1 decode **1.000**, err `2.9e-12` |
+| **subtraction / inverse** `ψ_i − ψ_j` | YES | reverse traversal (twist sign) | N4a max err `1.1e-12` |
+| **general integer combo** `Σ_k n_k ψ_k` | YES | winding coefficients `n_k` | N4a max err `1.1e-12` |
+| **multiply by a fixed constant** `w·ψ` | YES | twist scaling (`z↦z^w`, a homomorphism) | N4b decode **1.000** |
+| **product of two variable phases** `ψ_1·ψ_2` | **NO** | — (see §2.2) | N4c best linear **0.36** (= the `v=0` stratum only), N4d not well-defined |
+
+**Multiplication by a constant is free precisely because the constant is baked into the connection at
+wire time** — this is why BindTask's `w_k v_k` works (`w_k` fixed, folded into `ψ_k = 2π w_k v_k/C`).
+The prereg's hardening (D-RING-1: draw `w_k` per trial) makes `w_k v_k` a product of two *variable*
+inputs, which §2.2 shows is outside — exactly the prereg's own reason that "a fixed accumulator cannot
+precompute it."
+
+### 2.2 Why variable products are outside — three independent arguments
+
+1. **Not a homomorphism (PROVEN, Pontryagin).** The only continuous maps `U(1)^K→U(1)` are the
+   ℤ-linear ones (§2.1). `(ψ_1,ψ_2) ↦ ψ_1·ψ_2` is bilinear, not linear, hence not among them.
+2. **Not even well-defined on the group (DERIVED + EMPIRICAL).** `ψ_1·ψ_2 (mod 2π)` depends on the
+   ℝ-*lift* of `ψ_1`: replacing `ψ_1 → ψ_1 + 2π` (the SAME element `e^{iψ_1}`) changes the product by
+   `2π·ψ_2`, not a multiple of `2π` for non-integer `ψ_2`. So "multiply the angles" is not a function
+   of the U(1) elements at all. (N4d: `welldefined = False`.) On the circle, "multiply the phasors" =
+   "add the angles" — there is no operation that multiplies two variable angles.
+3. **Frequency mixing / harmonics stays ℤ-linear (DERIVED).** A triadic 3-wave coupling
+   `−cos(θ_i−θ_j−θ_k)` adds a third phase (`θ_i*=θ_j+θ_k`); harmonic generation gives `mθ` (integer
+   multiple). All nonlinear phase-mixing selection rules produce **integer** combinations
+   `Σ n_k θ_k` (sum/difference frequencies = photon-number bookkeeping) — still inside `ℤ^K`. Even the
+   degree-K phasor cross-products the prereg's Claim 3 discusses encode `e^{i(ψ_j+ψ_k)}` — a **sum** in
+   the exponent, never a product of angle values. So *no* order of wave-mixing escapes the character
+   lattice.
+
+**Robustness of the wall.** Even letting the connection be a *linear* function of other inputs (a
+linearly-steered twist), the output stays linear in the inputs; a bilinear output requires a mechanism
+that MULTIPLIES two variable inputs to *form the twist* — itself outside the connection's linear
+algebra. So the boundary is not an artifact of fixed wiring; it is the group's own arithmetic. **This
+is the central result, and it is a clean negative: the frustrated-bond substrate is an abelian-group
+calculator (sums, differences, integer scalings mod C), not a ring calculator (no multiplication of
+two variable operands).**
+
+### 2.3 Non-abelian generalization (Lohe / matrix oscillators) — DERIVED + EMPIRICAL
+
+Lift `U(1) → SU(d)` (the Lohe matrix model; the CONTENT_K note already lifts scalar Kuramoto to the
+sphere, `CONTENT_K §1.1`). Oscillators `U_i ∈ SU(d)`, twisted bond
+`−Re Tr(U_i^† G_ij U_j)` with `G_ij ∈ SU(d)`, `G_ji = G_ij^†` (symmetric energy — same swap argument as
+scalar). The path holonomy is now the **ordered product** `Hol(P) = G_{i_{m-1}i_m}···G_{i_0 i_1}` — a
+**word in the non-abelian group** (order matters). N5 (SU(2), K=4): the ordered product satisfies every
+bond exactly (`max|E+2| = 0`), Riemannian GD from a random start converges to it (`1.6e-15`), and the
+generators fail to commute (`‖AB−BA‖ = 0.73`). **What it buys:** non-commutative, order-sensitive
+accumulation — genuine *sequence* binding (the substrate could hold "A then B" ≠ "B then A"). **What it
+does NOT buy:** it still computes a group WORD (composition), never a bilinear product of two variable
+scalars. The boundary generalizes: *bonds compute the group operation of whatever gauge group sits on
+them — abelian sum for U(1), matrix word for SU(d) — and nothing outside that group's own operation.*
+
+---
+
+## 3. The readout problem — a nonlocal holonomy read locally
+
+Holonomy is gauge-invariant (loop) but **nonlocal** — a property of an extended path/loop. What LOCAL
+observable extracts it?
+
+**Statement [DERIVED + EMPIRICAL].** At the settled fixed point of an open twisted path, every bond
+sits at its preferred drop `θ_{i_{k}} − θ_{i_{k-1}} = φ`, so the accumulated drop equals the holonomy
+and is exposed as the **two-endpoint phase difference** `θ_end − θ_start = Hol(P)`. This is *local at
+the two ends*: the connection has already transported the information to the endpoint; the readout
+touches only two sites, never the interior path. (N6: endpoint-difference vs path-holonomy err
+`8.3e-12`.) The prereg's own observation — "a single site at `θ*=Σψ_k` makes the label linearly
+readable, `score_c = cos(θ*−2πc/C)`" (`PREREG Claim 5`) — is this statement: once holonomy is deposited
+at one site, the decode is local and linear.
+
+**The anchor is one operation wearing three hats [DERIVED].** A path holonomy is only gauge-*covariant*
+until an endpoint is fixed; a loop's is invariant but its *representative* phase needs an origin.
+Pinning one reference site simultaneously (i) fixes the readout origin (decoder reference), (ii) removes
+the global-rotation zero mode that makes EP's non-degeneracy hypothesis E1 fail (`CONTENT_K §2 gauge`,
+the "clamp inputs" remedy), and (iii) breaks the U(1) degeneracy that otherwise lets a directed drive
+"slide between labels crossing no separatrix" (the steering-vehicle failure,
+`SUBSTRATE_MULTISTABILITY_SCOUT §1.7`). **Anchor = decoder origin = E1 fix = separatrix — the same
+pinned site.** Readout locality is not free; it is bought by the anchor, and the anchor is exactly what
+the learning law and the memory both already require.
+
+---
+
+## 4. Implications
+
+### 4.1 For the organ — the Cancellation lemma is a data/control SEPARATION theorem (CONJECTURE, sharp)
+
+Read together, §1.4 and the router results split the organ cleanly in two:
+
+- **The connection** (twists, a symmetric energy, EP-legal — `CONTENT_K §1` PROVEN pair-local gradient
+  flow) = the **DATA / operations** of a bond-program: what each bond computes (the character `n_k`,
+  the twist `ψ_k`). It survives the Cancellation wall (§1.4).
+- **The router** (content-K competition; row-softmax is NOT a gradient flow, the symmetric-normalized
+  `D^{-1/2}AD^{-1/2}` is the EP-nearest router — `CONTENT_K §3–4` PROVEN Poincaré + recommendation) =
+  the **CONTROL FLOW**: which bonds/paths carry current = which integer combination `Σ n_k ψ_k` runs.
+
+So **content-addressed K is an instruction pointer over a bond-program**: the K-competition (the
+Laplacian normalization) selects the next edge; the connection on that edge supplies the operation. And
+the Cancellation lemma is not merely a wall — it is a **separation theorem**: because a directed
+selection cannot live in the (reciprocal) energy, control MUST be a non-gradient overlay on `θ̇` outside
+`∇H`, on a separate timescale (`Cancellation` scope note, lines 30–34, "the escape it FORCES … a
+two-timescale split as a theorem, not a design choice"). *The organ = a bond-program (symmetric
+connection = the ALU) + an instruction pointer (non-gradient router = the sequencer).* This matches the
+DYNK campaign's "routing = competition = non-gradient; the Laplacian is the organ's router" without new
+assumptions.
+
+### 4.2 For GIT — transfer the connection, not the site states (CONJECTURE, falsifiable)
+
+If competence lives in the bonds, then transferring a competence = transferring the **connection**
+(twists / holonomies = the program) and the **path-selection** (router), NOT the instantaneous site
+phases (gauge-dependent coordinates the settle relaxes away). This sharpens "geometry is the medium"
+(the SOT_v2 encoding result: trajectory geometry legible and embedder-invariant `20.5×`): holonomy is
+gauge-invariant, so it is exactly the basis-independent invariant an embedder-agnostic transfer should
+carry — the connection is the geometry; the site phases are the coordinates.
+
+**The sharp, falsifiable prediction.** A competence is transfer-eligible to the resonance substrate
+**iff it is expressible as a group-word holonomy** (§2): compositional / group-structured / sequence
+binding transfer (they are ℤ-linear-holonomy-shaped, or SU(d)-word-shaped); genuinely **bilinear**
+competences — multiplicative gating of two *variable* activations, of which transformer attention
+`QKᵀ` is the canonical example — do **NOT** transfer without a non-holonomic mechanism (§2.2). Predict:
+GIT succeeds on the group-structured fraction of a transformer's computation and stalls exactly on the
+multiplicative fraction. This also reframes the ring-gate's own split verdict: the mod-C *sum* is a
+valid bond-program (`oracle_ladder` 1.000 → representable → transfer-eligible); the failure was the
+*certified learner reaching* it, not representability (`RESULTS`: "the broken leg is … the certified
+LEARNING reaching the feasible solution"). **Predicted transfer route: install the connection directly
+(distill the bond-program / twists) rather than gradient-descend the couplings** — the connection is
+the transferable invariant; the couplings are a coordinate the learner struggles through.
+
+---
+
+## 5. Status ledger
+
+| Claim | Tier | Basis |
+|---|---|---|
+| Twisted bond = discrete U(1) connection; gauge-invariant loop holonomy | DERIVED + EMPIRICAL | §1.1–1.2; N6 (`6.7e-16`) |
+| Holonomy quantization `n·ρ_q+Δ=2πq`; finite stable sectors; isolated basins; barrier | PROVEN (kernel) | `CycleWinding.{windingResidual_closure, c9StrictBranches_card, c9Principal_cos_pos_iff_mem, anchoredUniformCycleHessian_posDef, isolationBarrier_of_quadraticLower}` |
+| Antisym WEIGHT inert; antisym TWIST survives via the current channel | PROVEN + DERIVED + EMPIRICAL | `Cancellation.kuramotoGrad_eq_symPart`; §1.4; N0 |
+| Path holonomy = phase sum = accumulator output (`oracle_ladder`) | DERIVED + EMPIRICAL | §1.2; N1 (decode 1.000, err `2.9e-12`) |
+| Kuramoto site = circular mean ≠ sum (`oracle_barycenter`) | DERIVED + EMPIRICAL | `PREREG Claim 2`; N2 (mean err `1.6e-13`; decode 0.216≈chance) |
+| Linear readout can't add phases (`oracle_wire`) | DERIVED + EMPIRICAL | `PREREG Claim 5`; N3 (wire 0.20, summed-site 1.00) |
+| **Bond-computable = character lattice ℤ^K = homs U(1)^K→U(1)**; sums/diffs/const-mult IN | PROVEN (Pontryagin) + EMPIRICAL | §2.1; N4a/b (err `1.1e-12`, decode 1.000) |
+| **Variable products OUT** (not homs, not well-defined on U(1), mixing stays ℤ-linear) | PROVEN + DERIVED + EMPIRICAL | §2.2; N4c/d |
+| Non-abelian (Lohe SU(d)) ladder = ordered group word; order matters | DERIVED + EMPIRICAL | §2.3; N5 (`1.6e-15`, `‖AB−BA‖=0.73`) |
+| Nonlocal holonomy read locally at two anchored endpoints; anchor = decoder = E1 fix | DERIVED + EMPIRICAL | §3; N6 (`8e-12`) |
+| Organ = bond-program (connection) + instruction pointer (router); Cancellation = separation theorem | CONJECTURE (sharp) | §4.1; `CONTENT_K §3–4`, `Cancellation` scope |
+| GIT: transfer connection not states; transferable ⟺ group-word-expressible | CONJECTURE (falsifiable) | §4.2 |
+
+## 6. Files
+
+- This note; design corollary `docs/analysis/LMH_SOFT_BISTABLE_2026-07-20.md`.
+- Numerics `scripts/analysis/lmh_bond_numerics.py`, results `..._results.json` (N0–N6, P1–P3).
+- READ-ONLY foundation cited (verified this session): `foundation/docs/LM_HELLO_V4_RINGGATE_PREREG_2026-07-20.md`,
+  `..._RESULTS_2026-07-20.md`; `foundation/Foundation/Rung0_Substrate/CycleWinding.lean`,
+  `.../Cancellation.lean`; `foundation/docs/CONTENT_K_ENERGY_THEORY_2026-07-17.md`;
+  `foundation/docs/SUBSTRATE_MULTISTABILITY_{SCOUT,SEARCH}_2026-07-17.md`.

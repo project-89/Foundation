@@ -1,0 +1,31 @@
+tree 713c8e066b341c7838f008458110b7be3e623f63
+parent 40d3a9a9e267914aa212aebf213efeb3bd4f8d96
+author Michael <m.sharpe@project89.org> 1784564972 -0700
+committer Michael <m.sharpe@project89.org> 1784564972 -0700
+
+lm_hello v4 RING-PHASE GATE: prereg + rig (BEFORE statistics) — put the group structure in the WIRE
+
+The maximally paradigm-native hypothesis: BindTask's label (sum w_k v_k) mod C is a CIRCLE-GROUP
+operation and a phase oscillator's state is an element of that same group. Ring-code fact k's bank to
+psi_k = 2pi w_k v_k / C so the label is the phase SUM sum psi_k (mod 2pi); IF the substrate's own phase
+arithmetic performs the sum, nothing needs to LEARN the combination.
+
+The heart is the SUMMING-MECHANISM DERIVATION (prereg SS2): a per-site drive delivers ONE phase (Claim 1,
+delivery already won by v4); Kuramoto mean-field ADDS PHASORS -> circular MEAN, NOT the phase sum
+(Claim 2); content-K gating stays a phasor DIFFERENCE, cannot synthesize the phasor PRODUCT e^{i sum psi}
+(Claim 3, predicts BPTT infeasible); a linear read on per-fact [cos,sin] has no product terms (Claim 5,
+predicts oracle_wire ~ chance). The ONE mechanism that adds is bond FRUSTRATION -- a twisted-bond ladder /
+sequential accumulator (Claim 4) -- a FIXED wire with NOTHING learned. The circle group's operation
+(phasor multiplication) is NOT Kuramoto's (phasor addition).
+
+Three-way gate (leg a BPTT ceiling / leg b frozen-random-N2 / leg c linear ring-feature read) + four
+frozen mechanism probes (wire_n1decode, barycenter, ladder, twistsettle) that name the broken leg.
+SATURATED (frozen probe clears feasibility) -> harden once (variable per-trial weights) + re-gate;
+PASS -> Phase 2 (certified EP arms, v4 machinery verbatim on the ring psi); INFEASIBLE -> encoding
+hypothesis dies with the broken leg named. Dev tier, scout thread, no frozen token.
+
+Smoke PASS: parity 1e-16, mouth exact, accumulator phase err 9e-16 (oracle 1.000), twist-ladder err 2e-11
+(oracle 1.000), leg-c linear ring read 0.195 ~ chance 0.200 (Claim 5 already confirmed at smoke scale).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

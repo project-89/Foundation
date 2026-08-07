@@ -1,0 +1,26 @@
+tree 7b1b29936f6cedc54a1587b87dc995ed1b68f747
+parent 34c141cda07af9fbb6c333bdcc378b3bd7471808
+author Michael <m.sharpe@project89.org> 1784687557 -0700
+committer Michael <m.sharpe@project89.org> 1784687557 -0700
+
+lean: root coupling/learning-law nodes to Kuramoto primitives (root-coupling)
+
+Target 1 — RetentionPlasticity ROOTED: new CouplingRoot section instantiates the
+abstract retention–plasticity impossibility at V := the Kuramoto coupling space
+EuclideanSpace ℝ (Fin n × Fin n). Bridge kuramotoEnergy_eq_neg_inner (proof unfolds
+kuramotoEnergy) shows the coherence energy IS a Frobenius readout of the coupling
+against a configuration's cosine-code; retention_forces_zero_plasticity_kuramoto
+states the impossibility purely in kuramotoEnergy. Abstract SharedVariable section
+kept in full (general theorem retained; rooted result is a corollary of it).
+
+Target 2 — NullBroadcast rooting STRENGTHENED from def-level to force-level:
+broadcast_kuramotoGrad_null proves a bond-symmetric-gated antisymmetric-trace update
+exerts ZERO kuramotoGrad, via kuramotoGrad_eq_symPart (rooted in kuramotoGrad) +
+symUpdate_broadcast_null. traceLaw_globalScalar_kuramotoGrad_null threads the DERIVED
+eligibility antisymmetry into the substrate force statement.
+
+lake build Foundation GREEN (8552 jobs), zero sorries; #print axioms = blessed-3 on
+all new/changed theorems. Lightweight Lean lane: Lean files + Foundation.lean import
++ docs/ROOT_COUPLING_2026-07-21.md. No STATE/packet/event/claim/rung mutation.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

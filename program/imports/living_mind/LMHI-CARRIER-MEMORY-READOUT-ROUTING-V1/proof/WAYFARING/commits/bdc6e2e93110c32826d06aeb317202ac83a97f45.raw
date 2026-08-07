@@ -1,0 +1,58 @@
+tree c3671776877de9ac3e0ddb2ec048d392daeaa332
+parent 5c2400fdca320010d3b2b99028157febfaeea816
+author Michael <m.sharpe@project89.org> 1785526394 -0700
+committer Michael <m.sharpe@project89.org> 1785526394 -0700
+
+ACTIVATION-R2 NON-AUTHOR REVIEW: CONFIRMED-NARROW (bit-exact rerun + 6 committed attack rigs)
+
+Token ACTIVATION-INDETERMINATE stands. Full physics rebuild of U0_ANCHOR + U2 from
+scratch reproduces the scoring tables, the raw decision matrices and every per-cell
+outcome BIT-EXACTLY (max dev 0.0). An independent re-derivation written from the prereg
+prose (not the runner) matches all 108 cells to 0.0 and recomputes the same token.
+Anchor-repro vs gate1_endogenous_results.json: max dev 0.0. n_eff = 5 confirmed;
+within-substrate seed range is exactly 0.0000 on every arm and metric.
+
+RULE 1 (name the act) VERIFIED: carve_fast at activation_r2.py:190 inside build_ctx(),
+called from main():865 before every stage and before any policy exists; ACTIVATE bites
+at :401/:404/:412-413 in score_block(). The act claimed is the act performed.
+
+Nulls recomputed at R=10,000 with independent rng bases: all six BEATS verdicts survive
+(E1 novstrat max cell p = 3e-4). Byte-identity abort exercised with a reviewer tamper
+that is SAME-LENGTH and on a different frozen string (TOK_CONFIRMED) -- fires.
+
+NEW EVIDENCE THE RUN DID NOT HAVE:
+- CARVE-SWAP CAUSAL INVARIANCE (reviewer's own, and NOT analytically forced):
+  D_swapped[k,:] == D_orig[sigma(k),:] holds 0/384 violations on E1/E2/E3 while
+  19-39% of decisions actually move. This is the causal test the identity-scramble
+  could not be.
+- WHOLE-MODULE BYTECODE AUDIT: executed subset references numpy only, no import
+  opcodes, no dangerous names.
+- STATISTICAL RECONSTRUCTION: target identity recovers at top-1 1.000 (E1, margins,
+  U2) / 0.594 (E1, decisions, all substrates) vs chance 0.125 -- exactly as prereg
+  section 10(iv) pre-declared, and not a leak.
+
+FINDINGS (none fatal):
+- R1 MATERIAL: PATH-EMPTY as WORDED ("transitively contains no ... object") is FALSE at
+  unbounded depth. Concrete 6-hop path exhibited:
+  vars(gate1_policies)['np']._pytesttester.sys.modules[...] reaches 63 substantive
+  identity objects. The runner's depth-3 cutoff does the work and the results doc
+  discloses it; the PREREG wording is the defect. Nothing rests on it (token is the
+  residual) but a future positive would have. Replacements supplied and both pass.
+- R2: results doc section 7 quotes max|arrival_cat-(1-eng_c)| = 0.0469 on U1; the
+  committed JSON and the recomputation both say 0.125 on U4, and its cause is a BASELINE
+  arrival failure (A2_NEVER arrival_cat 0.875 at eng_c 0), not carve survival.
+- R3: E1's clause-3 pass fails under 4 of 5 leave-one-out drops (U2 .2688 / U3 .2678 /
+  U4 .2729 / U5 .2640), not the 2 transpose drops the doc reports; the fragility is
+  generic, not a non-independence artifact.
+- R4: the distractor-class inversion holds on 4 of 5 fresh substrates + anchor, not 5
+  (on U1 the best catalogue rejector is E1, not E3).
+- R5: the stratified-null competence is downstream of the SUPPLIED carve.
+- R6: the builder's report claim "git log cbbce1c0..HEAD = exactly those three" is false
+  (seven; four are a sibling workstream). Prereg-first is unaffected.
+
+Artifacts committed with this review: rerun comparison + log + raw, independent audit +
+log, 10k permutation outputs + log, attack code + outputs + log, bytecode audit,
+path-finder output, reviewer abort transcript.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

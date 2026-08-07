@@ -1,0 +1,31 @@
+tree 02bffdb92bd2dc5d720caebe90a5d79b9890cab8
+parent 77011adc64b51aaa90d5a9c121c5c022d585ba9c
+author Michael <m.sharpe@project89.org> 1785524676 -0700
+committer Michael <m.sharpe@project89.org> 1785524676 -0700
+
+ACTIVATION-R2 runner + pre-prereg rig-viability pilots
+
+Strict descendant of the prereg cbbce1c0. Carries the 8 frozen strings
+verbatim with a byte-identity abort (exercised separately, next commit).
+
+Runner: mixed 16-cue stream (8 catalogue + 8 novel, 7 mismatched
+distractors) over 6 substrate instances x 3 organ seeds. n_eff = the 5
+fresh substrates; seeds averaged within substrate first. All physical
+outcomes precomputed into lookup tables by the wall arms so the 2000-draw
+permutation nulls are exact, not approximate.
+
+RULE 1: the plastic WRITE (TV.carve_fast) executes at activation_r2.py:190
+under an explicit marker, before any policy is instantiated. The act at
+risk is ACTIVATE, which bites at activation_r2.py:401/404/412-413 in
+score_block(). WRITE and ROUTE are SUPPLIED.
+
+Pilots measured rig viability only (basin/target counts, bond identity) --
+no decision, no arm, no outcome. They established that seed-shift alone
+gives new basins but bit-identical bonds, and that ring-twist variation
+gives both.
+
+Imported never modified: gate1_policies, gate0_discrimination,
+two_variable, basin_creation, n2_spine, imagination, steer_integration.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

@@ -1,0 +1,34 @@
+tree 2f933ed6230cbd7366940a4e949c2ef13d8e4b78
+parent 156bae3623926d16507d13dba15480bd662bc12e
+author Michael <m.sharpe@project89.org> 1784574806 -0700
+committer Michael <m.sharpe@project89.org> 1784574806 -0700
+
+lm_hello v4 RING-PHASE GATE: VERDICT — encoding WINS feasibility (first PASS in the arc), the certified-LEARNER leg is the new wall (results doc + STATE + D-RING-2 arms)
+
+THE RESULT. The paradigm-native ring code psi_k = 2pi w_k v_k/C on the N2 banks makes BindTask's
+(Sum w_k v_k) mod C combination BPTT-FEASIBLE at held-out 0.907 (3 seeds, majority 0.238, room +0.557,
+LOO-robust) where v4's random-projection wire capped the IDENTICAL BPTT arm at 0.24 -- RING-GATE-PASS, the
+FIRST feasibility PASS in the whole LM-HELLO arc, and reservoir-insufficient (frozen 0.35, wire 0.23). The
+encoding was hiding the group structure; the ring code exposes it. This overturns the v4
+combination-unlearnable wall AND this prereg's own Claim-3.
+
+But the certified-EP existence proof does NOT go through. Phase 2 at the frozen config = V4-GRADCHECK-FAIL
+(pre-registered; cos 0.457/0.434 < 0.5), localized to pure settle UNDER-CONVERGENCE (strong h2=4 drive;
+gradcheck cos -> 1.000 at n=600, EP EXACT at equilibrium). The single disclosed deviation D-RING-2
+(n_settle 60->400, committed before re-run stats; gradcheck now PASSES 0.961/0.985) gives
+V4-RING-LEARNER-FAIL: full 0.200 ~ frozen 0.215 ~ shuffle 0.215 ~ chance. Budget-localization pilot: even
+at 5x trust region + 2x epochs the EP-moved couplings read only 0.389 by a strong oracle (baseline 0.350),
+far short of BPTT 0.907 -- a substantive gap between the certified EP flow (+ ridge mouth) and
+exact-gradient BPTT, not a simple budget artifact.
+
+Mechanism probes confirm the summing-mechanism derivation (prereg SS2): a single Kuramoto summing site =
+circular MEAN not sum (barycenter 0.251 ~ chance, Claim 2); a linear ring-feature read cannot add phases
+(wire 0.234 ~ chance, Claim 5); only bond FRUSTRATION adds (accumulator + twist-ladder 1.000, Claim 4 -- a
+FIXED wire). Operands 1.00 decodable through the real N1 (delivery won). NET: the ring encoding WINS the
+feasibility + reservoir-insufficiency legs and the equilibrium EP identity is exact-at-convergence; the
+broken leg MOVES to the certified LEARNER reaching the feasible solution. Dev-tier scout; no frozen token;
+fresh FATAL-capable referee + production packet required before any freeze. Idealization disclosed (ring
+wire from ground-truth v_k = perfect-fixed-decoder, licensed by v4's 0.96-1.00 delivery).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

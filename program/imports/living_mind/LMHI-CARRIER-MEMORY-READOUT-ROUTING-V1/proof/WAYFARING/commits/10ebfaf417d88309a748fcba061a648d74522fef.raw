@@ -1,0 +1,26 @@
+tree d36a6a779bab34718ca3d680d6d11a3bedb4a628
+parent 156f2c1fa0304caff6d90c6a79b173a9873adfbb
+author Michael <m.sharpe@project89.org> 1780106353 -0700
+committer Michael <m.sharpe@project89.org> 1780106353 -0700
+
+Living Mind §12.7: L0-grounding experiment scaffolding (launcher + verdict + held-out + eval passthrough)
+
+- launch_l0_grounding_listen_2026-05-29.sh: 4 arms (A ω-only / A2 token-additive /
+  B l0_hidden / D l0_hidden_shuffle placebo) × 3 seeds × 10K continual on SQuAD
+  (in-domain, so L0 geometry is meaningful), dense save-interval grid, eval at
+  {3,5,7,10}K with per-arm GROUNDING_EVAL_FLAGS so the eval grounds L1 to match
+  training. β=0.15 locked (pre-flight smoke: 0 spikes, PPL 1.3×base at β=0.30;
+  0.15 keeps β_q+β_listen≈β_max). Full pre-registration in the header.
+- verdict_l0_grounding_listen.py: paired log-domain GAP* = mean_p[nll(L0_only)−
+  nll(L0_mouth)]; NON-CIRCULAR step selection (min control L0_mouth PPL, blind to B);
+  ΔG=median(B)−median(A2); NOISE from seed-spread + D placebo; gates HELPS_STRONG/
+  WEAK/INERT/HURTS/DESTABILIZE; L0_only cross-arm sanity gate.
+- make_squad_held_out.py: 100 official SQuAD-dev → eval schema (58/100 ≤2-word
+  answers → first_token_rank co-metric per refuters).
+- eval_generation.py: GROUNDING_EVAL_FLAGS env passthrough (per-arm listen flags
+  appended to generate_metal; L0_only ignores them — gate preserved).
+
+Pipeline smoke-validated end-to-end (grounding flags reach generate_metal; JSON
+structure matches the verdict harness).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

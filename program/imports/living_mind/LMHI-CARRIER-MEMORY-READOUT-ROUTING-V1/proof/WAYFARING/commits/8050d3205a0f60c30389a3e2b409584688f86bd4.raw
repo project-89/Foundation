@@ -1,0 +1,15 @@
+tree 9c551fe160d7cb933137f65a89640b753050ad59
+parent 01b794e0262694a26ef04ba42a58e6a1cf44fe6e
+author Michael <m.sharpe@project89.org> 1785530197 -0700
+committer Michael <m.sharpe@project89.org> 1785530197 -0700
+
+WRITE-GATE-2 SCOUT rigs (exploratory, non-verdict): 6 analysis passes over already-committed cells
+
+Pass 0 repro (rebuild == committed substrate, both rigs), pass 1 predictor computation
+(25 cell-level candidates, tiers A/B/C), pass 2 join to committed outcomes + multiplicity
+null, pass 3 the held-out-target protocol test, pass 4 substrate-vs-target decomposition,
+pass 5 design arithmetic. No prereg, no token, no arm scored, no provenance cell touched.
+Committed rigs imported read-only; steer_integration globals set and restored.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

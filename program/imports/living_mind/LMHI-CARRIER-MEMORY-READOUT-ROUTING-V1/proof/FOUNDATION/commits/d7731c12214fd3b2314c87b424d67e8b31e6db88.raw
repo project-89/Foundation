@@ -1,0 +1,29 @@
+tree ad50c12b3ddcdccac62dd4bc230bdb6e00f88d41
+parent 4915563fc6cdf8860e9b94acf844036f0212ed80
+author Michael <m.sharpe@project89.org> 1783145629 -0700
+committer Michael <m.sharpe@project89.org> 1783145629 -0700
+
+foundation: R₀ strict monotonicity + Hellmann–Feynman kernel — 58→62 nodes (T5/T1 prerequisites PROVEN)
+
+VERIFIED (build green 8519 jobs; gen_views gate green, 62 nodes, all 61 proven ⊆ allowlist, no
+sorry, rung-clean; #print axioms on R0_deriv_pos / R0_strictMonoOn / gibbsFree_hasDerivAt =
+[propext, Classical.choice, Quot.sound] — checked by me AND independently by the adversarial
+referee, which also confirmed the registry diff is exactly the 4 claimed decls):
+
+NEW Foundation/Rung0_Substrate/R0Monotone.lean — χ = dR₀/dK > 0 for K > 0 (R0_deriv_pos), via
+the variance route: the von Mises variance integral ∫e^{K cos θ}(cos θ − R₀)² > 0 (I1_pos-style
+split at 3π/4) equals π·I₀²·R₀′ through the integral-form quotient rule, and HasDerivAt.unique
+transfers positivity to the certified 1 − R₀² − R₀/K expression. Packaged as R0_strictMonoOn
+(Set.Ici 0). Consequence: a* = R₀⁻¹(r) (T5) and ∇I_φ ≠ 0 on band boundaries (unified-functional
+MFCQ premise H5) are now kernel-backed.
+
+NEW Foundation/Rung0_Substrate/HellmannFeynman.lean — gibbsFree_hasDerivAt: for K-parametrized
+observables, dF/dK = −⟨∂_K u⟩_Gibbs (finite ensemble; hβ : β ≠ 0 is genuinely necessary — under
+Lean's 1/0 = 0 the β = 0 statement is FALSE, noted in-file) + gibbsFree_linear_hasDerivAt
+corollary. The T1 kernel: "slow K-flow descends the averaged free energy" is now a theorem.
+
+Note: the two lake-build deprecation warnings (continuous_finset_sum, Kuramoto.lean:43) are
+pre-existing, not introduced here. Known debt: third verbatim copy of the private dominated-
+convergence block (upstream-able dedup).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

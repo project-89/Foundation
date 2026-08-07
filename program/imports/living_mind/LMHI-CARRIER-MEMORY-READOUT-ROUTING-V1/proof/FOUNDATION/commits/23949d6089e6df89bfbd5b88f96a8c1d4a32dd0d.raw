@@ -1,0 +1,29 @@
+tree 5bde095dc963a83b4126eb28b8c8c76b7060a695
+parent dc22bec084ddcee05a685d2839c98e510755c763
+author Michael <m.sharpe@project89.org> 1782315487 -0600
+committer Michael <m.sharpe@project89.org> 1782315487 -0600
+
+foundation: migration loop — LT-18 Gibbs Entropy Bridge (classical core, finite ensemble) (42→47 nodes)
+
+VERIFIED (build + gen_views gate green, 47 nodes, all 46 proven ⊆ AXIOM_ALLOWLIST, no sorry,
+rung-clean; #print axioms on the headline nodes = [propext, Classical.choice, Quot.sound] — re-run):
+
+NEW Foundation/Rung0_Substrate/GibbsEntropy.lean — the kernel-provable classical-thermodynamics core
+of LT-18 (corpus 18_entropy_bridge_theorem.md Thm 4.1), on a FINITE Gibbs ensemble (u : ι → ℝ,
+ρ_β(i) ∝ exp(β·u i)):
+  • gibbsMean_hasDerivAt — the FLUCTUATION IDENTITY d⟨u⟩/dβ = Var_β[u] (exponential-family
+    first→second-moment law; the engine of the entropy bridge)
+  • gibbsVar_nonneg — Var ≥ 0 via discrete Cauchy–Schwarz (sum_mul_sq_le_sq_mul_sq)
+  • gibbsMean_monotone — expected coherence ⟨u⟩_β monotone ↑ in β (order rises as temperature falls; Thm 4.2)
+  • gibbsEntropy_hasDerivAt — Thm 4.1 identity dS_G/dβ = −β·Var_β  (S_G = ln Z − β⟨u⟩)
+  • gibbsEntropy_antitoneOn — Thm 4.1: entropy ANTITONE on β ≥ 0 (dS_G/dβ = −β·Var ≤ 0)
+
+HONEST SCOPE: migrated the finite-ensemble identities (proven). Carried-not-migrated (corpus physics):
+the continuum T^N measure version, §6 heat-capacity/susceptibility bounds, §7 KL/log-Sobolev
+non-equilibrium extension. (LT-02's Lyapunov core dH/dt≤0 is already in via gradientFlow_descent.)
+
+Core loop followed: read the source artifact (not the abstract), identified honest content, placed at
+Rung 0 (no deps), verified at lean mode. Proof delegated with full strategy; independently re-verified
+(build, gen_views, #print axioms) before commit.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

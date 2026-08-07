@@ -1,0 +1,33 @@
+tree a0994d2b04cb0843efe2450c6ae3612540950267
+parent 9b9b6d9e7d1c59c5bb67993a7e05ed79aaff6626
+author Michael <m.sharpe@project89.org> 1783363998 -0700
+committer Michael <m.sharpe@project89.org> 1783363998 -0700
+
+foundation: z=4 KEYSTONE VERDICT — FAIL (frozen): capital-maximization form REFUTED (Ĉ monotone-INCREASING in z, no interior optimum; bcc/z=8 tops); the constrained-ascent form is now the named live hypothesis (untested); structural z=4 untouched
+
+The full frozen grid (2304 cells, 16 seeds, geometry-blind D* bisection, both panels/tiers/legs,
+gate commit b2b156b, pre-flight PASS 3/3). Verdict verbatim, NOT relabeled.
+
+FROZEN: FAIL. Conjecture S local form (z=4 maximizes capital Ĉ=I_φ·ρ) REFUTED §4.5.
+  • P1 top=bcc(z=8): Δ=−0.1257/σ=0.0011 primary, −0.2211 secondary (~100σ outside).
+    P2 top=antiprism(z=6): Δ=−0.0707. mean Ĉ monotone: srs 0.024 < diamond 0.089 < sc 0.167 < bcc 0.311.
+  • THE SHAPE (reported-only active-set diagnostic, pre-committed): sign(∂Ĉ/∂z)=+1 EVERYWHERE —
+    Ĉ monotone-increasing, NO interior maximum. The maximizer is z→∞, never z=4.
+
+HONEST LAYERING (no round-up, no rationalization):
+  (1) REFUTED decisively: z=4 as an interior optimum of the capital functional. Dead.
+  (2) UNTOUCHED: structural z=4 (z≥d+1 + saturation + codim-2 + simplex, kernel Rung 2).
+  (3) UNTESTED, now the live hypothesis: z=4 as the ACTIVE-CONSTRAINT boundary (Z4_CONSTRAINED_ASCENT,
+      banked BEFORE this run). Its premise IS the monotone-Ĉ measured here (objective increases with z
+      ⇒ z=4 cannot be interior ⇒ must be where a constraint binds). Prereg §4.5 pre-committed that a
+      FAIL makes the alternative form MORE decisive — the pre-registered reading, not post-hoc. ZB
+      z-consistency SUGGESTS it (z=3 infeasible/z=4 binds/z=5,6 slack) but is EXPLORATORY, not a verdict.
+  (4) LIVE ALTERNATIVE NULL kept honest: no dynamical selection at all (only the structural floor) —
+      the FAIL is consistent with this too. Constrained-ascent is leading, not proven.
+
+CANON_LOCK E4: capital-max form REFUTED; constrained-ascent form NAMED-LIVE-UNTESTED. Next keystone =
+a NEW prereg testing the active-set signature (constraint tight + multiplier>0 at the crystallized
+state), not the capital maximum. The 2/π "2=d−1" dependence on d=3 is untouched (never a capital
+claim). Doc: Z4_KEYSTONE_VERDICT_2026-07-06.md.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

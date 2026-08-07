@@ -1,0 +1,11 @@
+tree 65158b2473d6958f08bc449b08572bd3f5150c70
+parent bbf3f3837d74af4405d33d899940d0e91ffe1197
+author Michael <m.sharpe@project89.org> 1783702395 -0600
+committer Michael <m.sharpe@project89.org> 1783702395 -0600
+
+foundation: EAR/MOUTH TRAINING RIG gate-commit (referee PASS-WITH-PUNCHES; punches folded pre-fire).
+
+The first all-stages-fixed readout pipeline: learned ear (soft-Zeeman, NOT hard clamp) -> deep settle (d>=60 per STILL-RISING) -> learned-linear mouth ([cos,sin,r], NOT last_phase_delta) -> vocab, EP-trained by the two-settle contrast. CENTRAL CHECK PASSED: mouth gradcheck exact (cos 1.0, 7e-12); ear gradcheck approximate (cos ~0.88 at training depth, stable sign flip across all 12 cells = convention correction not fudge); expected_loss descends 0.5015->0.4354. THE LAW GENUINELY TRAINS BOTH COUPLINGS. Held both-way: at smoke the trained arm TIES/LOSES controls + informativeness gate fails -> null emphatically reachable, NOT pre-doomed. §9 pre-registers 3 outcomes: MOUTH-TRAINS (readout win) / MOUTH-INERT-AGAIN (real negative) / VEHICLE-INFEASIBLE (task too hard at n). Verdict fires against this commit.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HkShqAcW2QBeJobBDfpBDn

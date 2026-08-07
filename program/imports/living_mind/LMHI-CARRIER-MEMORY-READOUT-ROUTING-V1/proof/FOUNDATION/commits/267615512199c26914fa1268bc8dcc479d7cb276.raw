@@ -1,0 +1,33 @@
+tree 96e877692367e240d19d937774b4c377b9fe06bf
+parent f50230851cf6dd652f2d17d62916cde365954267
+author Michael <m.sharpe@project89.org> 1783198542 -0700
+committer Michael <m.sharpe@project89.org> 1783198542 -0700
+
+foundation: temporal-credit proposal §5 RESOLVED — the α precedent does NOT transfer (α value is U(1)/von-Mises, a counter); the non-abelian object exists separately + is corroborated
+
+Kernel-level winding audit (file:line evidence) answers the gating question:
+
+(i) The α VALUE runs through the ABELIAN U(1)/von-Mises sector, kernel-certified: 1/R₀⁴→118 uses
+    R₀ = I₁/I₀ (Bessel.lean:27, R0Interval.lean:332, bessel_ratios_cert.py:11-15, paper.tex:167);
+    the "remembering" object is the integer vortex winding n∈ℤ from π₁(S¹)=ℤ (paper.tex:451,523,555)
+    — commuting integer charges ⇒ an ORDER-INSENSITIVE COUNTER, the too-weak kind.
+(ii) CORRECTION (two-R₀ trap sprung): 0.30320246 is the VON MISES (U(1)) value at 2/π, NOT an SO(3)
+    value; the record does NOT establish SO(3) a₁/a₀ ≈ 0.3032 at 2/π (evaluated only at K=0.97,2.28).
+    The "SO(3) rotor thread (R₀=0.3032)" framing conflated the two R₀'s — the exact trap the cert
+    (bessel_ratios_cert.py:9-16) was built to catch. (A third "a₁", a Zeeman spectral-flow quantity
+    at paper.tex:506, is a further glyph collision.)
+(iii) TRANSFER VERDICT: same-word, NOT same-object. The non-abelian object DOES exist — frame/Dirac
+    sector: π₁(SO(3))=ℤ₂ frame holonomy (paper.tex:1428), SU(2) transport U_ijk (:497), WZW face
+    holonomy W_012=V_01·V_12·V_20 (wzw journal:160) — but it is SEPARATE: not wired into the α value
+    (triggered by the abelian winding, yields only spin-½/g=2), cross-sector dynamics deferred/tree-
+    decoupled (paper.tex:443,574), unproven for any dynamical role.
+(iv) ENCOURAGING corroboration: the corpus independently assigns order-sensitivity to the right place
+    — abelian = history-independent, non-abelian = hysteresis/multiple-attractors
+    (2026-02-16-abelian-nonabelian journal:30-33). The proposal's core physics (non-abelian holonomy =
+    order-recording) is corroborated; the BRIDGE THEOREM (§7.2) is what's missing.
+
+NET: the SU(2)/SO(3) temporal-credit variable must be FOUNDED FRESH (frame-sector object + own
+theorem), not inherited — the α precedent gives vocabulary + an existence proof, not a head start.
+(§6.1 Wilson-closure scope + full frame-sector status: companion inventory pending.)
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

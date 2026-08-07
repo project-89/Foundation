@@ -1,0 +1,25 @@
+tree 00948e9a7e15b681d6fcb9c2cdbadb6d856b4db5
+parent 71437a6ff838cca8e8cf030240116e4a024256e6
+author Michael <m.sharpe@project89.org> 1784606280 -0700
+committer Michael <m.sharpe@project89.org> 1784606280 -0700
+
+regime-aware tau RESULTS: z>=3 is a single-fact WIN (answer 11/15 vs 9/15 shipped, precision 0.897) but multi-fact graceful-degradation hypothesis is FALSIFIED
+
+Study A (5 probes x 3 depths, -rea off, -n 640 -- closes the answer-quality
+gap): shipped tau=0.52 fires 0/15; tau=0.40 and every regime rule reach 10/15
+correct-needle (the 5 d=128 cells cannot fire at all). Only the regime arms
+improve the ANSWER: 11/15 correct vs 9/15 for shipped and for tau=0.40, with
+absent-claims 4 vs 5. z>=3 does it at 0.897 precision; margin/ratio at their
+calibrated bounds fire on nearly every step at <0.5 precision.
+
+Study B (K=2/4/8/16 cross-domain facts, real tokenizer offsets): at K>=8 EVERY
+firing arm sends the majority of fires to the WRONG fact (tau40 79%/62%,
+tau35 62%/54%, z3 61%/55%). The relative rule does NOT degrade more gracefully
+-- prereg bar REGIME-BEATS-CONSTANT not met, REGIME-NULL fires. Mechanism: the
+distractor bulk sets mean and sd, so a z-score separates fact-from-padding
+(which cosine already did) and not target-fact-from-other-fact.
+
+Recommendation: keep default OFF; opt-in z/3.0/floor-0.25 for single-needle
+paraphrase retrieval only.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

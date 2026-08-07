@@ -1,0 +1,8 @@
+tree 7015e3001a62fc96342683710afe2db229530db0
+parent cc45cd0510f66dd9eca94ee42b895fb8bb960b9b
+author Michael <m.sharpe@project89.org> 1784623075 -0700
+committer Michael <m.sharpe@project89.org> 1784623075 -0700
+
+self-prediction v2: rule now DESCENDS (gradcheck +0.967/+0.971/+0.967 vs -0.90) -- corrected naive arm still fails PRIMARY 0/3 and collapses (sep 0.35->0.85); decorr floor decollapses (0.12-0.14) but buys no prediction; CEILING SWEEP OVERTURNS the structural claim: exact BPTT reaches PRIMARY 2/3 at lr=0.005/P=50 => target IS learnable, rule_capacity's 1/3 was a budget artifact of one grid cell
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

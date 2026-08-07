@@ -1,0 +1,23 @@
+tree f2f6bc6e407936f0f05ff3a1bfccb194381414e7
+parent e35b21e797bf6b041cff99cc41f975d779e76ab6
+author Michael <m.sharpe@project89.org> 1784586129 -0700
+committer Michael <m.sharpe@project89.org> 1784586129 -0700
+
+LMH EP-gap: E0/E1/E2 core — VERDICT H-STRUCT (stay-at-solution WALKS AWAY)
+
+E0: BPTT reproduces ring gate (0.906/0.892/0.925 @ n60); an equilibrium
+solution EXISTS (BPTT@n400 0.867); the n60 solution is transient-borne
+(oracle read 0.917->0.42 as settle 60->400, 3 seeds).
+E1 (sharpest): init the certified flow AT the BPTT solution -> WALK-AWAY at
+both depths; at the gradcheck-clean n=400 the strong-oracle coupling read falls
+0.825->0.500 under a FAITHFUL gradient. Strong mouth (mouth_inner 450) does not
+rescue (ridge stuck 0.25; walk-off if anything faster).
+E2: faithfulness ~1.0 along the trajectory, EP-vs-BPTT direction cos ~0
+(orthogonal) -> different objective minimizer, not a barrier.
+Verdict: STRUCTURAL. Certified EQUILIBRIUM contrast is the wrong law for a
+transient-borne competence; needs a finite-horizon/non-equilibrium extension +
+a richer-than-ridge readout. GIT-redundancy conjecture holds (equilibrium-
+readable != competence-bearing). Dev-tier; awaits foundation import + referees.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

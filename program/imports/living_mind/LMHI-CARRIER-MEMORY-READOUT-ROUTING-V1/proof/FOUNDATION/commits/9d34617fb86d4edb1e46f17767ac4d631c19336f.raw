@@ -1,0 +1,30 @@
+tree e5faa8ddba5eb7b2b76a0110b0108c7550fb7ac4
+parent a1c44e30fccd5b97f28a2b3f157f08604ec7612c
+author Michael <m.sharpe@project89.org> 1783381327 -0700
+committer Michael <m.sharpe@project89.org> 1783381327 -0700
+
+foundation: RESONANCE-ROUTING VERDICT = RESONANCE-FAILS (frozen) — no routing signal (freq−baseline=−0.004, interaction=−0.001); AND the mechanism diagnostic: LOCKING COLLAPSED IN-TASK (lock 1.00 exhibited pre-gate → 0.08 in-grid at the same nominal point) while the DISORDERED arm locks 0.38-0.62 — THE COUPLING FIGHTS THE ADDRESS
+
+FROZEN TOKEN: RESONANCE-FAILS (3 seeds, thresholds pinned at the exhibited locking point, gate a90d643).
+  freq crit=0.134 vs fixed-ω baseline crit=0.138 (Δ=−0.004, margin 0.15); interaction=−0.001;
+  FTLE_crit=−0.196 (non-chaotic, guard clean); all arms ≈ chance.
+
+THE DIAGNOSTIC THAT OUTRANKS THE TOKEN: frac_locked at criticality = 0.12/0.12/0.00 in the verdict
+grid vs 1.00 in the pre-gate mechanism-existence sweep at the same nominal operating point — locking
+did NOT survive the actual task dynamics. And the systematic: the DISORDERED arm locks MORE
+(0.38-0.62, where coupling is weak and each oscillator trivially follows its own ω) while the
+CRITICAL arm locks least (0.00-0.12, where collective coherence is strong). THE PHYSICS: strong
+coupling pulls oscillators off their assigned frequencies toward collective modes — frequency
+identity and collective coherence COMPETE. The address needs weak coupling; the binding/transport
+needs strong coupling; resonance routing dies in the squeeze. Not chaos (FTLE clean), not the
+readout (ω-blindness verified), not capacity (addresses were resolvable): the mechanism conflict is
+fundamental to frequency-division addressing on a coupled critical substrate.
+
+CONSEQUENCE (per the pre-registered ranked bench, 21614ae): STATIC GAUGE fires next — and this
+failure mode specifically STRENGTHENS it: the static Hermitian twist K⊙e^{iA} does not rely on
+sustained frequency identity at all (time-independent offsets, interference-based selection,
+equilibrium dynamics — the coupling cannot fight an address that lives in the coupling itself).
+Fast-weight remains the fallback. The pre-gate/in-grid locking discrepancy is pinned as a named
+follow-up (sweep-vs-task config diff) but does NOT unfreeze the token.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

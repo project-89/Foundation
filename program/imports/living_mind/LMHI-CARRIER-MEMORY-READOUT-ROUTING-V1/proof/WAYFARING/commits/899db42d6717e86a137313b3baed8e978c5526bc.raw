@@ -1,0 +1,97 @@
+tree 62f9089c8b35c09c7c6d4b0f850e783f42c3e8ed
+parent 1025360208c6ae4ac8b18887c13d0f388bc7e4bd
+author Michael <m.sharpe@project89.org> 1779319145 -0700
+committer Michael <m.sharpe@project89.org> 1779319145 -0700
+
+canonical-stack milestone: LM-26..LM-31 + parallel.rs Langevin sum-rule fix
+
+Six new LM canon entries shipped across the 2026-05-19 and 2026-05-20
+sessions, completing the canonical operating path for L0 attention +
+substrate dynamics. Every load-bearing operation now matches its canonical
+theoretical derivation:
+
+  - LM-26: question-resolution Flash write semantics
+  - LM-27 VALIDATED: R₀(K)·cos(Δθ) forward attention (LT-R0-ATTN main result)
+  - LM-28 VALIDATED: L0 canonical reconsolidation (LM-03 ported to L0
+          per-(layer, head, edge) K-field structure)
+  - LM-29 VALIDATED (PASS_PRIMARY): canonical vMF backward kernel
+          (LT-R0-ATTN §11 — 10× PPL improvement vs softmax-shaped bwd at
+          qk_residual_scale=1.0; no-op vs softmax at qk=0 production config
+          per retrospective)
+  - LM-30 PROPOSED: supercritical K with full canonical stack
+  - LM-31 PROPOSED (MECHANISM_VALIDATED): canonical NOISE-phase alignment
+          for L0 per-head A9, citing LT-03 §2.4 frozen-L0 (D = D_low +
+          D_topology), ported to v17.x's R₀·cos+qk=0 effectively-frozen
+          L0 attention regime per LM-29 retrospective. INDETERMINATE verdict
+          on small-scale harness (no spikes triggered to compare against);
+          mechanism check passed (31% noise reduction, 5.6% PPL improvement,
+          counter-signal analyzed and benign).
+
+Independent bug fix shipped in same batch: parallel.rs:5252 Langevin
+sum-rule violation (D_topology was being added to noise_scale = sqrt(2·D_A9')
+post-sqrt instead of to D pre-sqrt per LT-A9'' v2 §2.2). The L0 per-head
+path (a9.rs) always did this correctly; only the L1 substrate path had
+the bug. Fixed by refactoring a9_step_inline to compute d_a9' + d_topology
+first, then sqrt once. May independently improve L1 substrate behavior
+that was attributed to other mechanisms in 2026-04 / 2026-05 journals.
+
+New canonical onboarding doc: lattice_engine/docs/LIVING_MIND_MASTER_HANDOFF.md
+captures paradigm, validated mechanisms, codebase landmarks, methodology,
+common failure modes (§10), open architectural questions (§12). Three new
+hard-earned-lesson entries added across the two sessions:
+  §10.1 canonical-config-vs-lib-defaults trap (LM-29 retrospective)
+  §10.2 activation-gate-vs-feature-active confusion (LM-28 gate fix)
+  §10.3 diagnostic-running-after-mutation trap (spike probe pre-clip fix)
+  §10.4 canonical-frame-by-regime distinction (refined, three regimes:
+        frozen-L0 / live-L1 multi-cluster / cold-init pre-vortex; LM-31
+        empirically tests the L0 vs L1 distinction)
+  §10.5 Langevin-sum-rule additive-in-D-not-σ rule (parallel.rs fix)
+
+Per-session handoffs:
+  HANDOFF_2026-05-19.md, HANDOFF_2026-05-20.md (AM), HANDOFF_2026-05-20-PM.md
+  HANDOFF_TEMPLATE.md (template for future session handoffs)
+
+Code surgery in lattice_engine/src/:
+  - a9.rs: A9Config::a9pp_canonical field; NOISE/ANNEAL branches priority
+           a9pp_canonical > canonical_noise_phase > legacy interpolation
+  - parallel.rs: a9_step_inline refactored to compute d_total in D-space,
+                 apply d_to_noise_scale once; a9pp_canonical propagated to
+                 L1 substrate path
+  - metal_transformer.rs: AttentionBwdKind enum (Softmax/Vmf), vMF backward
+                          dispatch, consolidate_l0_k_fields canonical c_elig
+                          gate, DeferredUpdate.name for spike-source labels,
+                          pre-clip per-param L2 capture before global_grad_clip
+  - l0_clr.rs: eligibility() getter exposing c_elig EMA for LM-28
+  - bin/train_metal.rs: --attention-bwd-kind, --l0-clr, --a9pp-canonical
+                         flags; L0 CLR call moved outside if-effectively-frozen
+                         branch; LM-28 reconsolidation now reads c_elig from
+                         l0_clr_state.eligibility() and passes as canonical gate
+  - bin/lm_26..29, lm_31: new experiment binaries (~500 LOC each)
+  - bin/{cluster_lockin_probe, eval_*, generate_metal, train}.rs: a9pp_canonical
+                                                                   field added
+                                                                   to all initializers
+
+Papers:
+  - papers/current/lattice_theory/r0_attention_unification.md: LT-R0-ATTN
+                                                               full paper, with
+                                                               §11 vMF backward
+                                                               derivation
+                                                               (Theorem 11.1)
+
+Launchers:
+  - launch_lm_27_r0_attention.sh, launch_lm_29_vmf_backward.sh,
+    launch_lm_31_canonical_noise.sh: head-to-head experiment drivers
+  - launch_spike_diagnostic.sh: focused 2K-step run with labeled spike probe
+  - launch_v17_canonical_e2e.sh: production launcher with full canonical stack
+
+Tests: 447/447 lib tests PASS post-surgery (verified twice; two pre-existing
+order-dependent flakes documented for future fix). All three lm_XX binaries
+(lm_27, lm_29, lm_31) build clean with native-metal.
+
+Next: v17.3 launch (per HANDOFF_2026-05-20-PM.md §"Open work") = v17.2
+config + parallel.rs Langevin sum-rule fix only (no --a9pp-canonical) for
+clean attribution of which fix moves production spike behavior. If spikes
+drop with Langevin alone → LM-31 noise surgery unnecessary; if spikes
+persist → v17.4 with --a9pp-canonical.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

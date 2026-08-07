@@ -1,0 +1,18 @@
+tree 88c70cc0b4cdd79ebf8c3ba4344b9fdf0800f5e7
+parent f977bd9f400d6f2a967b1025c1364faac30f8915
+author Michael <m.sharpe@project89.org> 1784588462 -0700
+committer Michael <m.sharpe@project89.org> 1784588462 -0700
+
+LMH EP-gap: E2 trace + log-potential ADDENDUM (gradcheck PASS 0.94/0.87, floor from random)
+
+E2 trajectory: faithfulness ~1.0, EP-vs-BPTT direction cos ~0 (orthogonal) =>
+different-objective-minimizer, not a barrier. Post-prereg log-potential arm
+(EXTREVIEW P-5 bridge, G(s)=log(s+1+c)): EP-legal, gradcheck PASSES at n=400
+(cos_S 0.940 cos_a 0.868); from random init stays at reservoir floor (oracle
+~0.30) => the 1/s conditioning does not rescue H-OPT. Consistent with H-STRUCT
+(equilibrium-energy change does not recover a transient-borne competence).
+Machine crashed mid-campaign; runs resumed from checkpoints, sweep trimmed to
+decisive cells (disclosed). Verdict unchanged: H-STRUCT.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

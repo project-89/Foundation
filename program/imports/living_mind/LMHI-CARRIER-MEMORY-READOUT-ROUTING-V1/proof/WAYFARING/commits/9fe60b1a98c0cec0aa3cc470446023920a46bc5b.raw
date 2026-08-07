@@ -1,0 +1,18 @@
+tree bb959479ae70902a9573195bfa6f45af314b11af
+parent 84bc18eb54845dcd167e58243787c710a556b3f1
+author Michael <m.sharpe@project89.org> 1785534043 -0700
+committer Michael <m.sharpe@project89.org> 1785534043 -0700
+
+WRITE-GATE-2 PATH artifacts after the abort: bytecode CLEAN, de-designation NO LEAK, T1-T5 clean
+
+Produced without violating the abort: NO endogenous arm is scored anywhere -- persist, kept, Grel
+and rel_persist are not computed for W1/W2/W4 and do not exist in the raw.  De-designation is run
+DECISIONS-ONLY.  Bytecode audit 30 callables, 0 import opcodes, 0 foreign globals, numpy the only
+module in the fence's namespace.  Depth-4 reachability: W all-zero, A0 fires.  Custody audit fires
+on A0 through A0's REAL decision path (real (bool,) argument, hit on the bound attribute).
+De-designation: W1/W2/W4 bit-identical 0/272, A0 differs 128/272.  Identity scramble 0/48 (declared
+a consistency check, not evidence).  W4 flagged CONTENT-BLIND.  T1 102/102 stream-starts at exactly
+zero, T2 800 carves == 800 True decisions, T3 0 ordering violations.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

@@ -1,0 +1,43 @@
+tree 0048cee99755d273709919456b6111a2f0a71b6a
+parent 38e52a8787665f9996eefd6df2e6c7950f22c1c8
+author Michael <m.sharpe@project89.org> 1785437905 -0700
+committer Michael <m.sharpe@project89.org> 1785437905 -0700
+
+ASCENT-T2 contract v2 fresh review: CONTRACT-DEFECT (8 blocking). T2 STILL BLOCKED.
+
+Independent review of fc3bb6e0, read in full against referee F7 (lines 224-263), the
+superseded lazy spec, and ascent_v1.py at source.
+
+Three fatal defects, all the same shape: v2 polices the three objects F7 named and
+leaves the v1 rig's largest factorial object outside the fence.
+
+ D1 forward_table (ascent_v1.py:195-208) precomputes ALL L! forward-model values into
+    ctx["cand"], use_table=True is the DEFAULT (:167,:491,:944), and its own docstring
+    declares the object harness-owned. It is not a label list, not an L!-entry index,
+    not the neighbour graph -- so F7.1's ban list misses it, and the ownership-scoped
+    certificates cannot see it. A run could emit T2-READOUT-DEMONSTRATED on a reader
+    that queried a precomputed factorial table.
+ D2 Sec 4 constrains the wrong quantity: NEP is the EPISODE COUNT (:75, :396-398), not
+    a budget. The real caps (cap_quad etc, :81-83; total_cap :90) are undeclared, while
+    cert 2 points at Sec 4. Read as a budget, the carried floor NEP[4]>=480 licenses
+    480 evaluations over 4!=24 orders = 20x enumeration.
+ D3 Factorial TIME is undetectable: all three detectors are size/allocation based, and
+    a streaming permutations generator has O(L) resident memory. "may enumerate
+    permutations | never" has no certificate behind it.
+
+Plus 5 more blocking: quarantine declared not auditable and covering only the oracle,
+not the balanced-manifest generator F7 named (D4); "P(true==sorted) exactly 1/L!"
+contradicts Fisher-Yates, Sec 2's table, and Sec 4 (D5); READER-BUDGET-EXCEEDED ranks
+BELOW three signal tokens and the "no lower row" rule then suppresses it, plus 2
+untokened outcomes and 3 untriggered ones (D6); delta unbound, group statistic
+undefined, familywise-vs-TOST composition unstated (D7); "reader-owned" undefined and
+at odds with Sec 5's residence trigger, memo/visited-starts/manifest unbounded (D8).
+
+G-BITEQ verdict: bit-equivalence is ATTAINABLE, not impossible -- itertools.permutations
+is lexicographic (:226) and rrng.integers(len(pats)) (:319) draws the same stream under
+math.factorial(L). But it is scoped to the restart stream only, and the lazy spec's
+per-read output gate G-BITEQ (plus G-LAZY, G-UNRANK, G-STREAM) was dropped with nothing
+replacing it.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

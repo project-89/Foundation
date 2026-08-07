@@ -1,0 +1,22 @@
+tree aa43b81c954a8c78f00d3555704f1f506839cd85
+parent 4c68470d2bbc149b21b46c4b14321a6ecea1f760
+author Michael <m.sharpe@project89.org> 1783180891 -0700
+committer Michael <m.sharpe@project89.org> 1783180891 -0700
+
+foundation: E1 DISCHARGED (state half) — coherence IS the PD certificate; Lean-FULL, 71→74 nodes
+
+VERIFIED (build green 8523; gate green 74 nodes; #print axioms on grounded_quadform_posDef +
+kuramoto_coherent_critical_strict = blessed three — independently re-run):
+
+NEW GroundedLaplacian.lean: grounded_quadform_posDef (reachability PROVED via ReflTransGen —
+full, no partial) · kuramotoLine_secondDeriv (2nd directional derivative of the ACTUAL certified
+kuramotoEnergy = Σ K_ij cos(Δθ)(x_i−x_j)² — the grounded-Laplacian Hessian identity with zero
+matrix plumbing) · capstone kuramoto_coherent_critical_strict: coherent weights + grounded
+components ⇒ slope 0 AND second-deriv > 0 along every admissible line at a clamped critical
+point. THE TIE: τ* = R₀(K_BKT) = 0.3032 ⇒ τ*-coherent bonds have cos ≥ 0.3032 > 0 with margin —
+E1's condition IS the PLM-coherence condition; an O(E) per-instance certificate (bond signs +
+boundary-touching). HONEST RESIDUALS (doc §4-5): trajectory half (reaching a coherent critical
+point) OPEN by name; Morse packaging paper-level; condition sufficient-not-necessary; needs
+K_ij > 0 on F-incident bonds. Ledger Gap 3 flipped: state half DISCHARGED, trajectory half open.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

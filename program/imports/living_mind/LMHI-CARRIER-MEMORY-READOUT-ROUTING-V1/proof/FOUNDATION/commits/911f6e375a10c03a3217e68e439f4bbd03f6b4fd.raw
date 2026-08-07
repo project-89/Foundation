@@ -1,0 +1,46 @@
+tree ed9327470e33f6f496f5201334fa78588f2011f9
+parent 886f1d182c0e15929883cde561aa8cdfd3a49747
+author Michael <m.sharpe@project89.org> 1784443539 -0700
+committer Michael <m.sharpe@project89.org> 1784443539 -0700
+
+LM-HELLO-V2: repair the vehicle + re-run the static rung (prereg frozen BEFORE stats)
+
+Driven by the v1 fresh-context referee (docs/REFEREE_LM_HELLO_2026-07-18.md),
+which reproduced every v1 number bit-exactly but REFUTED the interpretation:
+v1's Task(seed=0) carries a 53% majority class scored against chance=1/M=0.25;
+every arm collapsed the readout to (near) one class; the "PAIRING-INDEPENDENT"
+diagnosis was majority-class collapse, and the BPTT feasibility gate was fooled
+by the imbalance (0.53 = the majority rate). Eligibility-trace EP is therefore
+PREMATURE. New ordering: repair the vehicle (R1-R7), re-run the SAME static
+(terminal-contrast) EP rung, hold eligibility conditional behind it.
+
+NEW files only (v1 files untouched -- a referee is reviewing them):
+  docs/LM_HELLO_V2_PREREG_2026-07-18.md  -- cites the referee; static rung
+      decisive, eligibility conditional; R1-R7 implemented and disclosed.
+  experiments/lm_hello/lm_hello_v2.py    -- balanced non-symmetric LUT (uniform
+      label marginal, order load-bearing); constant-bag "tailpair" task; majority
+      floor + control; feat_std/pred-histogram collapse guard (R3); imbalance-proof
+      feasibility gate (R4); floor=max(majority,pooled) (R2/R5); K-modulator
+      gradcheck AT config (R6); static-first adjudicator + conditional elig branch;
+      the eligibility-trace EP rule (DERIVED-not-certified) drafted + gated.
+  program/packets/LM-HELLO-V2.json (scout, pre-referee; respects the active-WIP cap)
+      + packet-created decision event.
+
+Machinery (smoke): reachability 7/7, mouth gradcheck EXACT (cos 1.000000),
+K-modulator gradcheck pass, eligibility self-tests pass (order-sensitivity /
+reduction / symmetry).
+
+FROZEN calibration anchors (dev config, mechanism, pre-stats; prereg S7):
+  chance 0.333, majority 0.353, teacher 1.000, pooled 0.387, floor 0.387,
+  BPTT ceiling 0.392, reservoir 0.357, K-gradcheck cos@config 0.780.
+  -> BPTT 0.392 < majority+0.15=0.503 AND ~= pooled 0.387: the repaired
+  (balanced) vehicle is VOID-INFEASIBLE -- once v1's majority-class crutch is
+  removed, the near-memoryless carried Kuramoto settle cannot bind even
+  short-range order past the balanced floor (BPTT caps ~0.39-0.44 across every
+  substrate size swept). This is the pre-registered deepest correction to v1.
+
+Prereg + rig + packet committed BEFORE the dev arm statistics. Development-tier
+only; a frozen verdict needs >=5 seeds and separately-assigned fresh referees.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

@@ -1,0 +1,23 @@
+tree 33b86b23ac9b518524416e74aa64ca326aa1688b
+parent a517e744aceb8638f2878a95467ef21702b988a7
+author Michael <m.sharpe@project89.org> 1784704197 -0700
+committer Michael <m.sharpe@project89.org> 1784704197 -0700
+
+bridge-su2 (2): explicit unit-quaternions ≅ SU(2) ≅ S³ + vector-field invariance
+
+Upstream Mathlib-PR-ready node (Foundation/Upstream/QuaternionSU2.lean, imports only
+Mathlib): explicit ℝ-algebra rep toMatrixℂ : ℍ →ₐ[ℝ] Matrix(Fin 2)(Fin 2)ℂ; unit
+quaternion → GENUINE specialUnitaryGroup (unitary ∧ det=1); bundled group iso
+unitaryMulEquivSpecialUnitaryGroup : unitary ℍ ≃* SU(2) (Sp(1)≅SU(2)), surjectivity
+via the 2×2 SU(2) normal form star M = M⁻¹ = adjugate M. Fills a genuine Mathlib gap.
+
+Bridge (Foundation/Rung0_Substrate/BridgeSU2.lean): vector-field invariance —
+tangentProj (mother-primitive generic unit-sphere projection) is equivariant under any
+linear isometry, instantiated at Quaternion.linearIsometryEquivTuple (ℍ≅ℝ⁴, unit
+sphere=S³). Upgrades the GENERIC projection to the SU(2)-specific one via the genuine iso.
+
+Closes mother-primitive bridge (2). Zero sorry; blessed-3 axioms; lake build GREEN
+(cache reuse). Bridges (1) Riesz + (3) induced-metric remain open.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

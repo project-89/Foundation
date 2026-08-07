@@ -1,0 +1,37 @@
+tree ce959ae1a9b7e7fdd93b7b892f1e4875ceb73a71
+parent 5173161202b979590794bafaa5c0fbdd5d59e265
+author Michael <m.sharpe@project89.org> 1784581739 -0700
+committer Michael <m.sharpe@project89.org> 1784581739 -0700
+
+bond algebra: the substrate computes in its CONNECTION, not its sites
+
+Theory note developing the ring-gate discovery (frustration = arithmetic):
+- holonomy view: twisted bond = discrete U(1) connection; path holonomy =
+  accumulator (the sum), cycle holonomy = winding latch (the memory); same
+  object. Ties to the frozen Lean layer (CycleWinding closure/branches/barrier,
+  Cancellation only-symmetric-part), all verified file:decl.
+- the reconciliation with the Cancellation wall: an antisym WEIGHT dies, an
+  antisym TWIST survives via the current channel sin(theta_i-theta_j) — the
+  bond-program lives in exactly the channel the routing wall annihilates.
+- COMPUTABLE-OPERATIONS BOUNDARY: bonds compute EXACTLY the Z-linear holonomy
+  algebra = continuous homomorphisms U(1)^K->U(1) = character lattice Z^K
+  (sums/diffs/const-mult IN, exact to 1e-12). Variable products are OUTSIDE by
+  Pontryagin duality (not homomorphisms; not even well-defined on U(1)); wave
+  mixing stays Z-linear. Non-abelian (SU(2) Lohe) = ordered group WORDS.
+- local two-endpoint readout of a nonlocal holonomy; anchor = decoder = E1 fix.
+- implications: Cancellation as a data/control SEPARATION theorem (organ =
+  bond-program + instruction-pointer router); GIT prediction transferable <=>
+  group-word-expressible.
+
+Design corollary (soft bistable): winding latches are write-stiff (topological
+barrier, verified local-drive-fails); the drive-writable register is a
+FRUSTRATED-TRIANGLE CHIRALITY cell — native (pure bonds), gauge-invariant bit
+(bond-twist sign), local energetic barrier 0.5J (mountain-pass verified),
+writable at d*~1.9J, survives medium at K_int=0.3. Spec: k-triangle bank
+(product topology) + two-tier K (bridge <= 0.4J).
+
+Numerics scripts/analysis/lmh_bond_numerics.py (N0-N6, P1-P3), all verified
+to machine precision where exact. Docs under docs/analysis/LMH_*.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

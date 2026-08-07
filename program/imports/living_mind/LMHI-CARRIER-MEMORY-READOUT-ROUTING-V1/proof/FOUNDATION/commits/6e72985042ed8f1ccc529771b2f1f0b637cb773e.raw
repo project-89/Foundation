@@ -1,0 +1,38 @@
+tree 575edcc9074ea594adee67dcb591c4e8aa33f395
+parent a025c39fb809b6ba97437b4517c7cb8398907b47
+author Michael <m.sharpe@project89.org> 1783150512 -0700
+committer Michael <m.sharpe@project89.org> 1783150512 -0700
+
+foundation: Gap-4 bounds DERIVED+MEASURED (N=3 indicted on-instance, arm ordering pre-registered) + Shannon-information survey (3 corpus errors found)
+
+Referee-verified (both tracks ACCEPT; ep_bounds.py re-run bit-exact in isolation; punch list
+applied: column relabel free∪+β, adverse-direction rounding fixed, zo settle-count note,
+shannon_checks.py preserved in-tree, citation-line corrections).
+
+docs/EP_BOUNDS_2026-07-03.md + experiments/ep_kuramoto/ep_bounds.{py,json} — EP GAP 4:
+  • Finite-settling bias |EP_N − EP_∞| ≤ C·e^{−μτN} (DERIVED-LOCAL, E1 named): fitted rates match
+    the clamped-Hessian prediction to 0.4–2.5% (R²≥0.999997); discovery: the SOFTER ±β nudged
+    Hessian sets the symmetric rate. ON THIS INSTANCE: N=3 truncation-dominated (412× bias floor,
+    22% magnitude, 0.79× descent — weak not dead); certification N≈240–480; one-sided nudging
+    with unconverged free phase DESTROYED ⇒ symmetric nudging mandatory for truncated rigs.
+  • Variance separation: 1/√P alignment law confirmed to 0.3% (P=175); matched-norm descent
+    EP/exact = 1.0000 vs zo/exact ≈ 0.06; 300-update arms exact −79.6% / EP −90.3% / zo −7.1%.
+    EXP-NATIVE-TEACHER ordering PRE-REGISTERED with separation factor √(πP/2).
+
+docs/SHANNON_INFORMATION_SURVEY_2026-07-03.md + experiments/shannon_checks.py — the information
+face mapped:
+  • vM channel capacity = LT-64: C(β) = −log I₀ + β·R₀ (re-verified to 6.7e-16); the full ridge
+    (LT-64/65/67/68) is algebra on the CERTIFIED I₀/I₁/Iₙ/R₀ tree — Tier-1 migration shortlist ready
+  • Shannon-CLR lineage SETTLED: the S_ij=(v₂ᵢ−v₂ⱼ)² term is LT-174 Fiedler perturbation, NOT
+    Shannon-derived — "Shannon" is an inherited name (LT-64 network-capacity diagnosis)
+  • Free-energy synthesis: capacity = log 2π − S_G^vM = zpe − β(1−R₀); Var_vM(cos)=χ exactly (so
+    the fluctuation identity and susceptibility_eq are one theorem on the circle); dC/dβ = βχ > 0
+  • THREE CORPUS ERRORS FOUND (errata to propagate): LT-64 Cor 2.2 β→∞ limit WRONG (capacity
+    diverges ½log(2πβ)−½; the corpus's own LT-78:873-875 has the right asymptote); registry
+    "7/7 tests" for LT-64 is drift (stored artifact: 4/7, limits test FAILED); LT-78 Cor 9.2
+    ("CLR maximizes η·C_channel − λK²", labeled DERIVED) is FALSE — dC/dK = K·χ not R₀, and
+    argmax 1.0937 ≠ CLR K* 2.1725: capacity is NOT the CLR objective (the certified V is).
+
+EP_GAP_LEDGER: Gap 4 flipped to DERIVED+MEASURED with the referee's on-instance scoping carried.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

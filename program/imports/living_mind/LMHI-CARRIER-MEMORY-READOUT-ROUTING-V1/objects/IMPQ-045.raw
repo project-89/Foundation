@@ -1,0 +1,777 @@
+# LIVING-MIND ROADMAP — three questions, answered honestly (2026-07-24)
+
+Synthesis document. **Development tier. No Living-Mind rung is claimed, no canon claim, no Lean claim.**
+Nothing in GT's rigs or evidence was modified; every source below was read at source by this synthesis
+or by a named read-only lens whose report is reproduced only where it could be re-verified here.
+
+It answers exactly three questions, in order:
+
+1. **What can our substrate now verifiably DO?**
+2. **What are we working on NOW?**
+3. **What is next to get it into a thinking, living mind that uses a transformer to ingest language and
+   to speak?**
+
+---
+
+## §0 — THE ONE HARD FACT THAT FRAMES EVERY ANSWER
+
+Every rig this program has ever run integrates a **gradient flow**.
+
+- `DELIBERATION_R1_MULTISKEPTIC_2026-07-23.md` measured the accepted "router" organ's drift as exactly
+  `−∂E/∂θ` (finite-difference `max_abs_err` **4.9e-11**, cosine 1.0).
+- NDS-1's kernel is `−∂E/∂θ` with `K_eff = K∘x` **symmetrised twice per step** (`nds1_stream_v1_kernel.py:208, :224`,
+  as recorded in `NDS1_PROJECTION_FULLWINDOW_PREREG_2026-07-24.md` §4 and `SUBSTRATE_FRONTIER_2026-07-24.md` §4).
+- Our own Lean (`Foundation.Rung0.network_composition_descent`, `NetworkComposition.lean:615-622` at canon
+  `main = 4c5ffba`) proves the **non-abelian** Lohe velocity is *also* constrained gradient descent under
+  symmetric `K` and reciprocal connection. Going non-abelian does not buy non-settling dynamics.
+- Overlaying Łojasiewicz (IMPORTED-STANDARD): a gradient flow of a real-analytic energy on a compact
+  manifold has finite-length trajectories converging to a **single** critical point. The Kuramoto/twisted-XY
+  energy is a trigonometric polynomial on `T^N`.
+
+**A gradient flow on a compact manifold settles. The substrate has never sustained non-settling activity,
+and that is the single missing ingredient for "thought that does not die."** Settling was never a bug to
+be tuned away; it was forced before the first seed was drawn.
+
+The frontier document's verdict, which this roadmap adopts: **the lever is breaking the gradient
+structure — non-reciprocity in a slow variable — not adding a sector.** Frustration is *rejected* as a
+source of circulation (an antisymmetric twist still gives `θ̇ = −∂E/∂θ` to 3.6e-11, Jacobian asymmetry
+1.5e-10; it is a landscape lever). Heterogeneous `ω` is *legal* but supplies a **fixed** direction, so it
+is a mandatory control arm, not a mechanism.
+
+---
+
+# (1) WHAT IT CAN VERIFIABLY DO
+
+## 1.1 Tier definitions
+
+| tier | meaning |
+|---|---|
+| **A** | Preregistered result that passed a **named, committed, independent skeptical pass** (adversarial review / evidence referee / multi-skeptic). |
+| **B** | Real committed evidence, prereg-clean, **no in-repo independent adversarial pass**. |
+| **C** | Retracted, falsified, retired, or scarred. |
+| **U** | Cannot be verified against any committed document. Do not quote at the tier of the 2026-07 verdicts. |
+
+**Tier A holds 8 entries.** Of those: **4 are positive capability claims** (A1, A2, A3, A6), **2 are hard
+negatives** (A4 — a downgrade of a former positive; A5 — the NDS-1 no-mechanism window), **1 is mixed**
+(A7 — the primary claim FAILED, a narrow secondary survived), and **1 is a block of Lean theorems** (A8)
+that are overwhelmingly **limits**, not capabilities.
+
+---
+
+## 1.2 TIER A — survived adversarial review
+
+### A1 · Persistent composition of accepted organs across an eroding 400-step delay — POSITIVE
+
+**Claim, final post-narrowing scoped form.** At development tier, in one persistent process across a
+400-step eroding idle delay: committed pair-order is held by an SU(2) holonomy carrier and reconstructed
+from the eroded algebra state alone (`order_ok` **1.000**; maintenance-off **0.521** ≈ chance 0.5);
+fact→value is retrieved by a fact-address cue from the phase/K attractor (`content_ok` **0.859** vs chance
+0.167; frame-only 0.141); and a changed binding is relearned by in-place Hebbian rewrite of K
+(`revised_ok` **1.000** vs revision-off **0.000**, `Δ‖K‖ = +4.46`).
+
+**Evidence.** `docs/analysis/COMPOSITION_REPAIR_2026-07-23.md` @ `91ad94dd`; prereg @ `ee3d0db0`
+(committed ALONE and FIRST); rig `scripts/analysis/composition_repair.py`; 6 seeds × 16 episodes,
+manifest SHA `29d99ddc81ba1e40…` byte-identical across all arms.
+
+**Review survived.** `COMPOSITION_REPAIR_ADVREVIEW_2026-07-23.md` @ `eeab5ba4` — **SURVIVES-NARROW**, run
+with GT's supplied-answer lens, including independent probes that forced each carrier decode to a constant.
+
+**Scope labels.** Dev tier · numpy/CPU · N=24-scale toy world · **the revision channel is WIRED/supervised**
+(the organ is fed the true value label to generate noisy observations — supervised majority-vote relearning,
+not autonomous change detection) · maintenance is load-bearing on the **ORDER channel only** (the results
+doc states this itself: MAINTENANCE-OFF `content_ok` is still 0.719, because the accepted erosion is radial
+and direction-preserving).
+
+**Does NOT establish.** Autonomous change detection; that maintenance is necessary for the value channel;
+that the being sustains activity; any Living-Mind rung; anything about the Rust engine. `Q0
+reads_after_seal == 0` is **vacuously true** — the `GuardedTruth` tripwire guards a private copy no reader
+consults (author-disclosed and review-confirmed).
+
+### A2 · Carrier severance proven by corruption ablation — POSITIVE (and a standing method)
+
+**Claim, final.** Only the physical carriers convey pre-delay information into the agent's decoders.
+Corrupting the actual post-delay SU(2) `a_state` / `K`, or clamping decoder outputs, collapses both
+channels from baseline (1.000 / 0.859) to chance (order 0.448–0.594; content 0.135–0.203) across all 6
+seeds and all three corruption modes, with every baseline→corrupt paired drop significant (order CI90
+lower bound ≥ +0.375, content ≥ +0.615).
+
+**Evidence.** `COMPOSITION_REPAIR_R2.1_2026-07-23.md` @ `8b19ac4d`; prereg + harness
+`composition_repair_corruption.py` @ `c0432e1d` (pre-execution ancestor).
+
+**Review survived.** `COMPOSITION_REPAIR_R2.1_ADVREVIEW_2026-07-23.md` @ `9d1a94ec` — **R2.1 CONFIRMED**,
+and it adjudicated the author's prereg-boolean override as **HONEST reinterpretation, not a rescue**.
+
+**The scar carried inside the entry.** The *preregistered* boolean `SEVERANCE_CONFIRMED` is committed as
+**false** and was left un-edited; it failed an over-strict "CI90 straddles exact chance" clause that tests
+*uniformity* — a property neither hypothesis under test predicts. Closure rests on the machine-recomputed
+erratum `COMPOSITION_REPAIR_R2.1_ERRATUM_2026-07-23.md` @ `77b232a1`.
+
+**Durable methodological product.** `docs/analysis/STANDING_RULES.md` **SR-1**: *severance is proven by
+carrier-corruption ablation, not by a tripwire* — with the corollary that the test is `|mean − chance| < 0.10`
+**AND** a large significant paired drop, never exact-chance indistinguishability.
+
+**Does NOT establish.** That the world-observation channel is unsupervised; anything outside this rig.
+
+### A3 · Non-commutativity is the certified carrier of order, and the pair reader generalises — POSITIVE
+
+**Claim, final.** `R1_PAIR_AUTONOMOUS_UNSEEN = TRUE` — the commutator-axis SU(2) reader reads the order bit
+at **1.000 on unordered pairs it never saw in either order**, with its single global sign bit frozen on a
+**disjoint** calibration pair set, matching the exact-template analytic oracle (unseen − oracle CI90 = [0, 0]).
+`R1_NONCOMM_CERTIFIED = TRUE` — in a **genuinely** commuting control (shared-axis embeddings AND shared-axis
+jitter) the same reader dies to **0.500**.
+
+**Evidence.** `TWO_REPAIRS_2026-07-22.md` @ `e840857a`; prereg @ `39a5b47a` (ALONE/FIRST); raw per-sample
+predictions retained.
+
+**Review survived.** This rig *is* the execution of two GT-specified repairs; its sibling repair (R2)
+**failed** in the same commit, so the discipline demonstrably bites. Independently re-exercised at source
+by the composition-repair adversarial review.
+
+**Scope.** Dev tier · 6 seeds, Wn=8 · **the SU(2) bank is an ORGAN, never a force** — written, maintained
+and read, and it appears in no velocity equation anywhere in the program.
+
+**Does NOT establish.** That the non-abelian sector supplies a *direction* (it never has — see §3
+blockers); that order is read in a running engine.
+
+### A4 · The accepted router is a driven bistable relaxation, NOT deliberation — SCARRED (a downgrade)
+
+**Claim, final (quote this wording, not the headline it replaced).** The accepted phase-competition router
+is a **driven bistable relaxation** (`θ̇ = −∂E/∂θ` on a Hebbian two-basin Kuramoto energy; `organ_drift`
+== plain gradient descent to 4.9e-11). Under revealed evidence it shows real dynamics a zero-dynamics
+scorer cannot make: a per-episode contested transient (0.370), settle time scaling with candidate
+proximity (EASY ≈45 → HARD ≈187 steps), and re-settling under a persistent evidence flip (0.875 vs latched
+0.333); SHUFFLED → chance (0.958 → 0.542) confirms the drift is evidence-driven, not oracle-read. **These
+are the signatures of driven bistable relaxation, not of deliberation; the process is decision-equivalent-
+at-best and decision-INFERIOR under noise.**
+
+**Evidence + review.** `DELIBERATION_R1_MULTISKEPTIC_2026-07-23.md` @ `0c32cf32` (4 independent lenses) —
+**FATAL to the deliberation claim, SURVIVES-NARROW as a relaxation claim**; prereg `a786f637` (ALONE/FIRST)
+→ results `a53904cc`.
+
+**Scope.** The 187-step HARD settle is a **censoring-inflated floor** (6/24 HARD episodes never settle); the
+strong magnitudes are EASY-carried; the no-oracle guarantee rests on the behavioural SHUFFLED control (the
+symbol-scan is decorative).
+
+**Does NOT establish.** Deliberation, choosing, evidence integration, or any accuracy edge. A textbook
+driven scalar double well reproduces all three signatures in 16/16 swept cells.
+
+### A5 · NDS-1: symmetric satisfied-bond depletion does NOT sustain memory-to-memory itinerancy — HARD NEGATIVE
+
+**Claim, final post-rescore.** Token `NDS1-NO-MECHANISM-WINDOW`. On the frozen NDS-0 v1.2 three-memory
+carrier, over ρ∈{2,4,8,16} × τ∈{128,256,512} × 3 starts, symmetric satisfied-bond depletion produced
+**zero** decoded memory-to-memory transitions in the scored window `[10,100)·τ_x`; **36/36** quenched
+controls settled; `K` byte-identical in all 72 trajectories; **27/36** LIVE trajectories are
+machine-precision fixed points. In the discarded burn-in window it initiated **exactly one** decoder-legal
+hop (paired mean 0.0278, bootstrap CI90 [0.0000, 0.0833], exact sign test p = 1.0) — token
+`BURNIN-INITIATION-NOT-ESTABLISHED`, **n = 1**. **Sustainment failed in all 36; initiation is not
+established as a general capability.**
+
+**Evidence.** `NDS1_FINITE_AUTONOMOUS_MEMORY_ITINERANCY_V1_EVIDENCE_REVIEW_2026-07-23.md` (**PASS — clean
+negative**; the adjudicator reconstructed all 12 frozen construction cells and matched raw + mechanism lock
+byte-for-byte); `NDS1_NEGATIVE_AUDIT_2026-07-24.md` @ `b88e9bdf`; `NDS1_BURNIN_RESCORE_2026-07-24.md` @
+`6a06fa9f` (custody gate 72/72, 432/432 SHA-256 digests identical, max abs delta over 360 recomputed
+scalars = **0.0**).
+
+**Review survived.** Two independent passes — an evidence referee, then a four-lens adversarial audit that
+**tried and failed to kill the negative**: fourth-basin blindness REFUTED (`unlocked_diagnostic_steps == 0`
+in all 72); reader-too-tight REFUTED decisively (`R_ON = d_min/4`; the capture ball is 7×10⁷–1.4×10¹⁰ times
+the intrinsic extent of the object it reads; `P(d ≤ r_on) = 0` over 200k random samples; minimum dwell
+margin 5.8×).
+
+**Corrections the audit forced (now part of the claim).** "Two regimes" is three — **19 trajectories are
+settled but UNLABELLED**, i.e. *the memory moved and the reader was keyed to where it used to be*; the label
+is lost exactly where deformation crosses `R_OFF = 0.14311`. "Ejection into off-manifold wandering" is
+geometrically impossible (path length 72.709 = 23 intrinsic diameters in a compact space ⇒ confined and
+recirculating). In cells 5, 8, 11 (ρ≥4, τ=512) the depletion **creates a bounded recurrent attracting set
+off the memory manifold**, speed 3.3e-3–1.1e-2, that erases initial-condition memory.
+
+**Does NOT establish.** That autonomous memory itinerancy is impossible in general. The `τ > 512 at ρ = 2`
+corner is **unbracketed** (frontier Rung 2).
+
+**Standing custody defect, still open.** `nds1_stream_v1_adjudicator.py:27-31` imports the **same** kernel
+and scorer as the runner. It is a custody/determinism replay, **not** an independent physics check
+(`SUBSTRATE_FRONTIER_2026-07-24.md` §8.1). Reword before a hostile reviewer finds it.
+
+### A6 · NDS-0: one engineered, numerically stable ≥3-basin carrier witness — POSITIVE (with a load-bearing defect)
+
+**Claim, final.** Under the frozen NDS-0 v1.2 construction and dual-step numerical contract, bank 5 was the
+first tested bank to expose ≥3 stable basins; four were resolved with identical primary/half-step
+partitions, all passed 8/8 paired return probes, and the first three passed 24/24 fresh confirmations with
+unchanged coupling bytes (SHA `4e0a00ba…9cbe2c`). Minimum component separation ≈ `0.42934`; maximum locked
+union diameter ≈ `1.4842e-9`.
+
+**Evidence + review.** `NDS0_CARRIER_LOCK_V1_2_EVIDENCE_REFEREE_2026-07-23.md` — **PASS**.
+
+**Scope, from the referee itself.** It "does not establish carrier prevalence, autonomous switching, a
+never-dying stream, learning, thought, consciousness, or a Living-Mind rung."
+
+**The defect found later, now load-bearing.** The carrier is two patterns and their two **exact** mirrors
+(`C1 = −C0`, `C3 = −C2`, residuals 2.9e-12 / 1.3e-12 rad), and the locked trio is not closed under the
+carrier's own symmetry. **On this carrier you cannot distinguish a router from a reflection.** Worse, the
+lock criterion certifies **asymptotic stability** — the exact property NDS-1 then tried to demonstrate the
+absence of on the same object; and `K` is built by Hebbian outer-product superposition, i.e. a Hopfield
+retrieval-phase filter. Census: exactly **4** fixed points partitioning the 24-torus into quarters
+(0.280/0.273/0.225/0.222), **zero spurious states, zero glassiness** (`SUBSTRATE_FRONTIER` §5b/§5c/§8.2).
+
+### A7 · Endogenous rehearsal: content reconstruction FAILS; scale restoration is all that is needed — MIXED
+
+**Claim, final, twice narrowed.** `ENDOGENOUS_BOW_PASS = FALSE`. Endogenous **content** reconstruction from
+a single live settled state does not maintain memory — it ties passive decay (0.366 vs 0.375) and is
+crushed by the content-free norm-only rescale (**0.657** = the external-life-support oracle ceiling), while
+corrupting the shared multi-pattern direction. Endogenous **scale** restoration succeeds at the ceiling.
+GT's further narrowing: *single-state rank-1 content replay is inferior to radial scale restoration **under
+this direction-preserving erosion model***.
+
+**Evidence + review.** Results @ `f32b8c88`, prereg @ `0add5401` (ALONE/FIRST); `ENDOGENOUS_BOW_R1_ADVREVIEW_2026-07-23.md`
+@ `c2d60cb5` — **bank the FALSE verdict as-is, no rerun**, with the reviewer's own multi-basin probe
+scoring *worse* than passive. GT narrowing recorded in the audit scar of `SHORT_LADDER_GT_HANDOFF_2026-07-23.md`
+@ `59b79c86`.
+
+**Does NOT establish.** That low-rank/subspace endogenous reconstruction fails (untested). The SWAP
+"+0.944 content-causal" co-headline is near-tautological (WIRED content-injecting cue + rank-1 Hebbian
+write) and must not be quoted as a positive.
+
+### A8 · What the Lean kernel actually proves (canon `main = 4c5ffba`) — THEOREMS, MOSTLY LIMITS
+
+All `kind: proven`, `sorry: false`, axiom basis ⊆ {propext, Classical.choice, Quot.sound}.
+
+- `kuramotoGrad_eq_symPart` — the force `−∇H` depends **only** on the symmetric part of `K`; the directed
+  part cancels identically, on any graph. *Directed association cannot act inside the energy.*
+- `kuramotoGrad_antisym_eq_zero` — a purely antisymmetric coupling exerts zero force.
+- `lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow` + `kuramoto_continuous` + `kuramoto_bddBelow`
+  — gradient flow with `H` bounded below ⇒ ω-limit ⊆ {∇H = 0}; for Kuramoto the continuity and
+  bounded-below hypotheses are discharged **automatically and permanently** (`H ≥ −Σ|K_ij|` for any real K).
+  Only the `Flow` construction remains frontier.
+- `network_composition` / `network_composition_descent` — for symmetric `K`, reciprocal `r`, unit `q`: the
+  unique constrained (induced-metric) gradient of the actual network energy **is** the Lohe velocity ×(−2).
+- `twistedTwist_active` — an antisymmetric **twist** is non-inert on the current channel inside a reciprocal
+  energy. Proven legal AND proven active — and it has **no dynamics anywhere**: no gradient node, no flow
+  node, no `Δ_ij` in any engine phase update.
+- `traceLaw_globalScalar_kuramotoGrad_null` / `broadcast_kuramotoGrad_null` — a globally-scalar-gated
+  eligibility trace exerts **identically zero** Kuramoto force. A dopamine-style global reward signal cannot
+  train this substrate — proven, and independently measured in TRACE_LAW.
+- `EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad` — **CONDITIONAL**: for an exactly
+  reciprocal decoded runtime matrix, runtime drift equals `−kuramotoGrad` at `K_Lean = K_runtime/2`.
+  Sparse/f32/time-step conformance remains open.
+- **Program status.** Of the Living-Mind claims, exactly **two** are PROVEN (`LM-BODY-RECIPROCAL`,
+  `LM-EP-LOCAL-LEARNING`), two are EMPIRICAL, and **all the rest — thought-continuous, world-action-loop,
+  temporal-credit, routing-directional, ear/mouth semantic, language-continual — are FRONTIER with an open
+  next obligation.** `foundation/STATE.md:277` lists `LM-SEMANTIC-EAR-MOUTH` as `ready_to_fire`: prereg
+  versions and fixtures exist on disk, **no results document exists. It has never run.**
+
+> **Provenance note.** The `foundation/` working tree on disk is checked out at `b6f6c29`
+> (`lean/root-coupling-2026-07-21`), **21 commits behind canon `main = 4c5ffba`**. `NetworkComposition.lean`
+> and the bridge files exist only at `4c5ffba`. The Rung-0 files cited above (Kuramoto, LaSalle, Cancellation,
+> BondTwistAlgebra, CLR) are unchanged between the two commits.
+
+---
+
+## 1.3 THE QUOTABLE PARAGRAPH
+
+> **It is a memory and retrieval substrate that is reliably good at holding things and reliably bad at
+> going anywhere.** Under independent adversarial review it has been shown, at development tier on small
+> numpy rigs, to hold a committed pair-order in an SU(2) holonomy carrier and a fact→value association in
+> its couplings across a 400-step eroding delay, and to read both back **from the physical carriers alone**
+> — with severance proven by corrupting those carriers and watching the outputs collapse to chance, not by
+> a tripwire. Below that, with real committed evidence but no independent skeptical pass, it selects the
+> right memory store from a cue at 0.998–1.000 up to N=16 untrained, accumulates 8 tasks with zero
+> forgetting in segregated stores, stores log-3-exponentially many states in factorised topological
+> registers, and can be steered to any state it already holds. Everything it cannot do is equally well
+> established. **It cannot be led somewhere new** — novel-and-intended composition is 0 for 936, and every
+> transiently-opened basin evaporates. Its accepted "deliberation" organ was measured to be plain gradient
+> descent to 4.9e-11 and is decision-*inferior* under noise. No online rule trains its medium better than
+> leaving the medium untrained. **And no mechanism yet found makes it produce a thought that does not die**:
+> the one preregistered attempt produced zero sustained memory-to-memory transitions in 36 runs and a single
+> hop in a discarded burn-in window, n = 1. The reason is structural and now provable rather than empirical
+> — every law the program runs is a gradient flow of a real-analytic energy on a compact manifold, and our
+> own Lean kernel proves the non-abelian version is too. **Such a flow must settle.**
+
+**Do not claim:** a living mind, thought, deliberation, autonomy, consciousness, any closed Living-Mind
+rung, or that any of this has been demonstrated in the production Rust engine. Nothing here has left
+development tier.
+
+---
+
+## 1.4 TIER B — measured, prereg-clean, but no in-repo independent adversarial pass
+
+Listed compactly because none of it may be quoted at Tier-A weight.
+
+| # | Capability as measured | Key numbers | The honest limit |
+|---|---|---|---|
+| B1 | K is a bona-fide memory carrier, read K-natively (`K_CARRIER` @ `7c0aed67`) | functional recall 0.755, structural 0.731 vs chance 0.167; θ-snapshot **blind** at 0.144; `K_SURVIVES_THETA_RESET` 0.727 | `LIVING_ERODES = TRUE`: a free-running living-K flow washes the imprint out with no rehearsal. Order-via-`K_succ` **failed its bar** |
+| B2 | Task-free content selection from a cue's context signature (`CONTEXT_INFERENCE` @ `fa5456e9`) | 0.998–1.000 through N=16; +0.827 over the shuffled-key null; a learned gate is *worse* | The context signature is an **explicit field the cue carries** — selection *given* a context signal, not the emergence of one |
+| B3 | Continual accumulation without forgetting via segregated stores (`CONTINUAL_LOOP` @ `7674838e`) | retention 1.000 flat through N=8; controls at the 0.250 floor; rehearsal adds 0.000 | Segregated ⇒ ceiling by construction; storage **linear in repertoire**; no capacity stress test |
+| B4 | Multiplicative (factorised) capacity (`FACTORIZED_SUBSTRATE` @ `552c28fd`) | log-capacity slope **1.0986 = log 3** exactly; flat control 8e-17 | Working set is **one item at a time**; exponent breaks at inter-factor coupling ≈0.3–0.4 J |
+| B5 | Gated two-variable fast/slow register escapes the stability–plasticity frontier (`TWO_VARIABLE` @ `bf941102`) | persist 0.75 ∧ catalogue 8/8 ∧ arrival 1.000 — the bar **zero** single-variable cells met | The escape is **gating in time, not space**; capacity ≈ 1; needs an external per-retrieval gate |
+| B6 | Steering / drive-write actuator (`LIVING_MIND_STEERING` @ `71437a6f`) | arrival **1.000** to a catalogued target from a cue carrying 26% of state | **Catalogued targets only.** Its falsifier `IMAGINATION` @ `2c6765a4`: novel-and-intended **0/936** |
+| B7 | Winding / topological memory (`WINDING_TRAINABILITY` @ `479eaeb0`) | barrier **1.133 J**; hold 1.000; ridge holdout 1.000 | **WRITE-STIFF**: no connection-gradient law — *including exact BPTT* — can write a sector (all 0.333) |
+| B8 | Causal, trajectory-free eligibility-trace learning (`TRACE_LAW` @ `af68f245`) | G2 HOLD 3/3 seeds on 34% gradient alignment | Scalar/broadcast channel is exactly, analytically **null**; learn-from-random still fails; trains the **readout only** |
+| B9 | L0↔L1 bridge mechanics (`L0_SCOUT` @ `b54cc3d5`) | frozen GPT-2 SHA-verified identical pre/post; held-out semantic selection **1.000**; SEMANTIC vs shuffled-L0 **+0.706**, vs one-hot **+0.733**; ARBITRARY control at chance | Explicitly an **interface scout**; L1 is a scout-grade numpy reconstruction, not the Rust engine. Q4 authority ordering is **WIRED, not emergent**. GT did not accept the round-trip + authority legs |
+| B10 | In-place belief revision + multi-step planning in a language-free loop (`FINAL_REPAIR`, `PLANNING_LOOP`) | `DOES_THE_BEING_REVISE = TRUE`; `DOES_THE_BEING_PLAN = TRUE` (reach 1.00 vs REACT/SCRAM ≤0.30) | Zero-shot transfer = 0.00. **All GT verdicts on these live only in the `~/.claude` ledger** — no in-repo adversarial review doc exists |
+| B11 | Content-addressed dynamical K routes; static K structurally cannot (`experiments/router_test/`) | content-K 1.000 ± 0.000 untrained; ES-optimized static 0.360 | No adversarial review; disclosed prereg deviation. Later work: routing power lives in the **competitive normalisation**, and the router is **HARMFUL in-loop** |
+| B12 | Epiplexity `S^φ` as an estimator (`EPIPLEXITY_ON_FLOW` @ `661371fb`) | gradcheck +1.00000 | Validated as an *estimator*, **failed as an objective** |
+| B13 | Carrier-residency map of the live loop (`FULL_PHYSICS_LOOP` @ `d4cb23c4`) | retention in slow stores + winding θ; working memory in θ | Its sharpest number was later rescoped by B1; `COMPOSE_STACK` was **not asserted** |
+| B14 | Fold-KV O(log T) runtime cache | engineering-real; flat 13.2 GB RSS to 1M ctx, flat decode supported **through 524k** | **A different system** — a transformer KV cache, not the oscillator substrate |
+
+---
+
+## 1.5 TIER C — what is DEAD (knowing this is part of knowing what is real)
+
+| # | Claim | Fate |
+|---|---|---|
+| C1 | "Persistent phase/frame composition" (the original rung-3 positive) | **FATAL — supplied-answer defect.** The true order was read from the manifest (`phase_frame_composition.py:205`) and handed to the reader *after* the delay loop (`:223`); `recall_value` was handed the correct `value_id` and cued with the pristine pattern (`:82`); revision rewrote a Python dict (`:129`). The prior advreview verified the SU(2) round-trip worked and **mistook that for the answer not being supplied.** Scar at `SHORT_LADDER_GT_HANDOFF_2026-07-23.md` @ `59b79c86`. Repaired → A1/A2 |
+| C2 | "Genuine language-free deliberation, distinguishable from argmax" | **FATAL as a deliberation claim**; a textbook driven double well reproduces all three signatures in 16/16 cells |
+| C3 | "Gapless / massless memory at the k=32 retention tail" | **VOID** — the whole effect was cue identity parked in the Laplacian's conserved uniform mode (RAW +0.41 → zero-mean +0.010). A smaller real advantage survives at k ≤ 16 |
+| C4 | Autonomous K-native order read | **OPERAND-DRIVEN**; dies on unseen tokens; polarity recovery REFUTED |
+| C5 | A temporal-write / order vehicle in the medium | `S3_NO_ORDER_VEHICLE` fires — SU(2)-holonomy, `K_succ`-directed and living-K arms all fail to beat the U(1) control |
+| C6 | Dynamical K rescues basin multiplicity / transfers | **FALSIFIED**: multiplicity is topological, not K-dynamical |
+| C7 | Selective plasticity can write a new basin without erasing the catalogue | **REFUTED for the entire pair-local class**: `FRONTIER-DISJOINT`, **0 cells** meet the bar |
+| C8 | Content-bow replay | **HARMFUL** (0.366 vs passive 0.375) |
+| C9 | Online medium-coupling learning beats untrained | **FALSIFIED under the full preregistered rule**: `BEATS_UNTRAINED = False` for every arm. The original re-scoring was **not preregistered at all** (prereg, rig, log, results in one commit) |
+| C10 | Epiplexity peaks at our BKT coupling | **P2 REFUTED** — the BKT band coincides with the `S^φ` **trough** |
+| C11 | Criticality maintenance as an earned mechanism | **Attribution RETRACTED.** *"No criticality mechanism is earned."* And `K_BKT = 2/π` / `PAS ≈ 0.76` **do not transfer** to a 24-site dense signed graph |
+| C12 | Question-pressure "retired across four constructions" | **Downgraded twice**; the "four constructions" rests materially on an **uncommitted scratch probe now lost** |
+| C13 | Fold-KV content addressing | **NULL** — the "unfold trigger" was an unguarded attention-sink row; position 4 is argmax in ~40% of scored steps under three completely different queries, per-position score vectors correlating **0.84–0.98 across queries** |
+| C14 | `K_succ` directed-overlay efficacy | **VOID** — `k_total_with_succ` (`fields.rs:213`) had **zero call sites**; every historical `--k-succ` run trained a buffer nothing read. Fixed later via a `k_eff_cache` fold |
+| C15 | WORLD_I meaning-invariance (L0 manifold) | **REFUTED**: the +0.092 was shared-token overlap; synonym-mode 0.000 |
+| C16 | Frustration / holonomy as a source of circulation | **REJECTED**: an antisymmetric twist gives `θ̇ = −∂E/∂θ` to 3.6e-11. A landscape lever, not an engine |
+| C17 | "≥3 stable basins" as a carrier-search criterion | **INVALIDATED as a criterion**, not merely as a mechanism (see A6). The NDS-1 negative was co-determined at carrier-selection time |
+| C18 | Transition count as an itinerancy metric | **RETIRED as a metric.** Gradient + noise satisfies detailed balance ⇒ reversible Markov chain ⇒ zero cycle current, yet produces up to **535 transitions/run**. Transition counts cannot distinguish a router from a thermometer. This retroactively weakens every prior positive in the itinerancy family |
+
+## 1.6 U — UNVERIFIED (do not quote at 2026-07 verdict tier)
+
+`LT-38 / LT-60 / LT-78` as K-dynamics theorems (no verdict doc located); "learned K-placement sustains
+criticality, shuffle 59%→23%" (handoff-doc tier only, no prereg, no adversarial review, results declared
+regenerable-and-deleted); the `K_succ` dead-code **fix** (no committed doc located — so K_succ efficacy
+claims remain VOID); the 1M-context fold headline; the apr36/apr37 gauge-sector run outcomes (launchers
+exist, no results artifact); the question-pressure 4-regime probe and the deliberation double-well strawman
+rig (recorded as living in scratch dirs and **LOST** — they survive only as review prose).
+
+**Custody meta-defect.** The campaign's most consequential corrections — GT's FATAL on the milestone board,
+the AUTONOMY_REPAIR narrowing, the COMBINED_REPAIR corrections — exist **only in the `~/.claude` memory
+ledger**. The only GT adjudications committed in-repo are the audit scar in `SHORT_LADDER_GT_HANDOFF` and
+`R4_FULLRULE`. Any claim resting on a memory-only GT verdict is Tier B at best.
+
+---
+
+# (2) WHAT WE ARE WORKING ON NOW
+
+## 2.1 In flight — the NDS-1 quench-projection full-window read
+
+**Prereg:** `docs/analysis/NDS1_PROJECTION_FULLWINDOW_PREREG_2026-07-24.md`, committed **alone and first**
+(`db2bc7fe`); the rig verifies at run time that the prereg commit touched exactly one file and is a strict
+ancestor of the results commit. An adversarial review is attached to the run.
+
+**What it is.** A **second instrument** over the **same committed physics**. It does not overturn, revise
+or re-adjudicate `NDS1-NO-MECHANISM-WINDOW`, which stands.
+
+**Why it exists.** The burn-in re-score's *exploratory* quench-projection reader saw **13/36 LIVE vs 0/36
+QUENCHED** trajectories change bare-K basin — **27 changes total**, every one crossing a `d_min` link, none
+crossing a long link — where the frozen proximity reader saw exactly **1 of those 27**. That is a
+measurement-level confirmation of the audit's reader diagnosis.
+
+**The single open question.** *Do the projection-label changes CONTINUE into the scored window
+`[10,100)·τ_x`, and if they do, are they DIRECTED CIRCULATION or UNBIASED RATTLING?* **The primary question
+is SUSTAINMENT, not EXISTENCE.**
+
+**Verdict conjunction, verbatim and compiled byte-identically into the script:**
+
+```
+PROJECTION_SUSTAINED = custody_gate_72_of_72 AND (LIVE projection-label change rate in the FINAL quartile of the scored window > 0) AND (paired LIVE-minus-QUENCHED final-quartile rate, CI90 lower bound > 0) AND (net cycle current |J| CI90 lower bound > 0).
+```
+
+801 checkpoints per trajectory at uniform stride 0.125 τ_x, 57,672 relaxations; custody gate re-verifies all
+432 committed digests first and reports no scientific number if it fails; the **cycle current** `J` is the
+decisive clause, defined by projection onto the cycle space of the observed label graph — **if the observed
+graph is a forest, `J ≡ 0` exactly, by topology.**
+
+**The honest expected negative, pre-written in the prereg:**
+
+> *The projection changes are a launch transient that decays to zero, and/or unbiased rattling on the two
+> `d_min` links with no net cycle current — in which case both instruments agree the system settles, and
+> the difference between 1 and 27 is a statement about reader placement, not about itinerancy.*
+
+Three committed reasons to expect exactly that: the law is gradient; the carrier was selected not to
+circulate; and the burn-in counts already look balanced (2→1: 11 vs 1→2: 9; 0→3: 5 vs 3→0: 2 — a forest,
+`J = 0` by topology). One committed reason it might not be: the bounded recurrent attractor in cells 5, 8,
+11, where 9 of the 13 burn-in changers live. **Even then, sustained rattling with `J = 0` is not
+itinerancy.**
+
+## 2.2 The immediate gate — carrier repair (Gate 0), which blocks NDS-2
+
+**NDS-2** (anti-Hebbian odd-bond twist; primary metric = steady-state cycle current) is **specified but
+GATED**. Two structural reasons, both already committed:
+
+1. **The carrier is defective for this question.** `C1 = −C0` and `C3 = −C2` exactly; memory 0's nearest
+   neighbour is the *excluded* mirror at exactly `d_min`; the locked trio is not closed under the carrier's
+   own symmetry. **On this carrier you cannot distinguish a router from a reflection** — and a read-only
+   scout's dominant transition was `0 ↔ 1`, the mirror pair.
+2. **The search criterion selects against the phenomenon.** "≥3 stable basins" certifies asymptotic
+   stability by relaxing to machine precision, over a Hebbian outer-product construction — a Hopfield
+   retrieval-phase filter.
+
+**Gate 0 = NDS-0 v2 under the §5e replacement criterion:** ≥3 **quench-projection-distinguishable**
+attractors of the bare flow, a disorder scale placed at the measured marginal-stability point, selection
+scored on **slow-mode softness** (`σ_ω ≈ λ_min(Hess E) ≈ 0.03`) rather than basin depth, no exact `θ→−θ`
+mirror relation among locked components, and factorised structure. Cost: days — the search machinery
+exists, only the score changes.
+
+## 2.3 Open debt being carried, not hidden
+
+- **§8.1 reword.** The NDS-1 "independent adjudicator" imports the runner's kernel and scorer. Call it
+  "independent custody/determinism replay". An afternoon's work; still outstanding.
+- **Instrument swap.** Quench-projection labelling becomes the **primary** reader; the proximity reader is
+  retained as a comparator only; every step gets a **positive** label (an uncatalogued attractor catalogues
+  a new one); every transition is Z₂-mirror-tagged; full traces committed.
+- **Metric swap.** Cycle current `J_ab = (n_{a→b} − n_{b→a})/T` replaces transition count everywhere.
+
+---
+
+# (3) THE PATH TO A LIVING MIND WITH A LANGUAGE ORGAN
+
+## 3.1 The minimal loop
+
+### State variables
+
+| symbol | role | status |
+|---|---|---|
+| `θ ∈ T^N` | fast phases — the carrier of "now"; **the only fast variable** | **BUILT** |
+| `x_ij` (sym) | bond resource — escape / de-trapping (even channel) | **BUILT, scoped**: not inert, but **falsified as a direction source** |
+| `φ_ij` (**antisym**) | bond twist — **the direction source (odd channel)** | **MUST BE BUILT** — `OWNED-BUT-UNVALIDATED`. Proven legal and proven active in Lean; **zero dynamics anywhere in the program** |
+| `K_ij` (sym) | medium coupling — fact→value memory carrier | **BUILT** (K-native reads 0.755 / 0.731 vs θ-snapshot 0.144) |
+| `a_state ∈ su(2)` | commitment bank — order / sequence carrier | **BUILT as carrier + reader only; never a force** |
+| segregated slow stores | lifelong repertoire | **BUILT** as numpy side-matrices, not as a field |
+| `W_ro` | readout; never touches the medium | **BUILT**, and it is the recurring limiter |
+
+### Equations of motion
+
+```
+FAST (strictly −∂E/∂θ, therefore strictly EP-legal):
+  θ̇_i = −∂E/∂θ_i
+  E(θ; x, φ, K) = −(1/2N) Σ_ij K_ij x_ij cos(θ_i − θ_j − φ_ij)        [twistedBondEnergy form]
+
+SLOW-EVEN (frozen NDS-1 law, symmetric by construction):
+  u_ij = max(K_ij cos(θ_i−θ_j), 0)/k*, symmetrised
+  ẋ_ij = (1/τ_x)[ 1/(1 + ρ u_ij) − x_ij ]
+
+SLOW-ODD (THE NEW TERM; the ASCENT sign is the entire claim):
+  s_ij = K_ij sin(θ_j − θ_i − φ_ij)/k*        ← antisym in bond, odd under θ→−θ
+  φ̇_ij = −(γ/τ_φ) · s_ij · (1 − x_ij)         ← φ climbs the energy
+  φ antisymmetrised every half step
+
+SLOW-K (memory; a separately-adjudicated arm):
+  Hebbian imprint / in-place supersede + CLR living-K flow + scale restoration
+```
+
+**Two design facts make this the defensible form rather than an adventure, and both are load-bearing:**
+
+1. With `φ` antisymmetric the fast law is **exactly** `−∂E/∂θ` of the twisted energy (verified 3.6e-11 on
+   the real carrier). **All the non-reciprocity lives in a slow variable**, so every instantaneous θ-step
+   stays EP-legal and every Rung-0 lemma survives. Class A (heterogeneous ω, Sakaguchi α, non-reciprocal
+   RHS) forfeits the EP learning rail outright; **Class B pays nothing.**
+2. `γ = 0` reproduces the frozen carrier byte-identically, so the existing 72 NDS-1 trajectories are the
+   null arm for free.
+
+**A pruning identity, free and already verified** (`Σ_j s_ij = −(N/k*)·θ̇_i` to 1.1e-15): the site-level
+contraction of the odd bond quadrature **is the phase velocity itself**. So the odd information is only new
+**at the bond level**; any *on-site* slow variable driven by it is a low-pass filter of velocity, i.e.
+inertia, i.e. it settles. **The cheaper per-site version of this idea is dead on arrival.**
+
+### What must be built — nine items, no padding
+
+1. `φ` and its ascent law — the direction source.
+2. A repaired carrier (NDS-0 v2 under the §5e criterion).
+3. Cycle-current instrumentation + always-positive labelling + committed traces.
+4. **A concurrent scheduler.** Every organ validated to date runs in *phases* (encode → seal → delay →
+   read). A living mind runs them *while the stream runs*. **Nothing in the program has ever done this.**
+5. An unlabelled surprise gate (autonomous change detection).
+6. A fitted certified nonlinear readout (`R-LIFT` refuted the fixed-basis version: the mouth's problem is
+   its **fit**, not its basis).
+7. Native slow stores (currently numpy).
+8. A speak gate (`IDLE_MIND` gives sparse selective emission, but the salience function is **WIRED** and
+   `EMISSIONS_RESPONSIVE = FALSE`).
+9. A learning law for the twist channel — the OVERLAY LEARNING LAW.
+
+## 3.2 Where the language organ actually is today
+
+This must be stated before any dependency graph, because the honest state is worse than the ledger's
+shorthand suggests.
+
+- **There are two working language artifacts and they are connected neither to each other nor to the
+  lattice.** (a) The fold-KV llama.cpp runtime is real, built and runnable — and it is a **KV-cache
+  engineering result on a different system**, which the frontier map files as `SHELF w.r.t. the oscillator
+  substrate`. Its content-addressing claim is **Tier C / NULL**. (b) `L0_SCOUT` is a ~71-second toy: frozen
+  GPT-2 (SHA-verified identical pre/post), a learned bridge, **4 word categories**, 400 examples, against a
+  scout-grade numpy L1 with WIRED organs and a WIRED authority ordering — which the report says itself.
+- **There is no validated path from lattice state to text.** The only full L0↔L1 speaking loop that has
+  ever existed is the Rust organism (`lattice_engine/src/organism.rs`: L0 forward → `B_succ` logit bias →
+  L1 step → Flash bridge; the bias write is `logits[t*vocab + v] += bsucc_bias[v]`, and the ear is
+  `encode_token_drive` written into `l1.omega`). **`lattice_engine/target/` is empty — nothing is built;
+  last engine commit 2026-07-06.**
+- **The engine's mouth and ear are the wrong objects, and this is documented in-tree.**
+  `lattice_engine/docs/PHYSICS_GAP_REVIEW_2026-06-24.md`: the Mouth is `bias = MLP(‖Δθ‖-normalised |Δθ|)`
+  with **frozen random weights** — *"Meaning capacity: NONE … the Mouth is a spec-absent bolt-on."* The
+  matching verdict in `foundation/docs/HANDOFF_JUDGMENT_2026-07-06.md`: **MOUTH-INERT** — *"the deployed
+  mouth read at d≈0 off a hash — was never above chance."* The engine's `ω` is not a natural frequency at
+  all; it is the exogenous per-token drive channel, and the input map is a golden-ratio hash of token id,
+  **falsified as a semantic map**.
+- **Two 2026-07-20 updates that matter, in both directions.** `LS_MOUTH_LEARNING_2026-07-20.md`: FHEP +
+  Adam + a **certified least-squares mouth** reaches 0.886 / 0.886 / 0.906 against a paired BPTT ceiling of
+  0.906 / 0.892 / 0.925, fully legal end to end — **the mouth was limiting *learning*, not just
+  measurement**, which means historical `ridge_acc` numbers in that family under-read competence. But
+  `foundation/docs/LM_HELLO_V4_RINGGATE_RESULTS_2026-07-20.md`: ring-phase encoding makes the task
+  BPTT-feasible (**0.907** vs majority 0.238 — overturning the "combination-is-unlearnable" wall), and yet
+  with a gradcheck-faithful gradient the **certified EP arms score 0.200 ≈ frozen 0.215 ≈ shuffle 0.215 ≈
+  chance** → `V4-RING-LEARNER-FAIL`. **The certified learner at its registered budget does not acquire the
+  task.**
+- **The OVERLAY LEARNING LAW is a named open problem, not a gap.** `Cancellation.lean` proves the
+  antisymmetric part cancels from both energy and force, and `FiniteTempEP` presupposes a Gibbs state over
+  a scalar energy — so *an EP-analog certificate for a directed successor coupling does not exist by
+  construction*. Also recorded there, and load-bearing: `k_total_with_succ` (`fields.rs:213`) **had zero
+  call sites** — actuation was DISCONNECTED, not deaf; every historical `--k-succ` efficacy claim is VOID.
+
+**Consequence for the roadmap: "the lattice speaks" has never been run, so there is nothing to review.**
+Every mouth that has been in a live loop was proven inert or meaning-blind; every mouth proven trainable
+was trained on a vehicle whose own BPTT ceiling was at or below chance, or (V4-RINGGATE) failed to acquire
+a learnable task at the registered budget.
+
+## 3.3 Dependency graph, and the parallel-vs-serial adjudication
+
+```
+carrier repair (Gate 0) ─┐
+instrument swap ─────────┼──> M1 stream exists ──> M2 stream selects ──> M6 direction is learned
+                         │         │                                          ↑
+                         │         └──> M3 organs run under the stream        │
+                         │                     ↑                     OVERLAY LEARNING LAW
+readout binder (B5) ─────┴─────────────────────┤                     (blocks ONLY M6)
+                                               │
+M4 autonomous surprise gate ───────────────────┘   [independent — buildable NOW on the settling rig]
+
+L0 seam interface half ──────────> M5 seam is not decorative
+   [independent of M1]                    ↑
+                                   capability half needs M1 + M2
+```
+
+### **VERDICT: PARALLEL, but asymmetric — the stream is the critical path and the language seam is a de-risking track under a hard, written scope cap.**
+
+Six reasons, in order of force:
+
+1. **"You can't test the seam without the stream" is empirically false at the interface level, and we
+   already ran the test.** `L0_SCOUT` attached a hash-verified-frozen GPT-2 to a *settling* scout-grade L1
+   and got held-out selection 1.000, with both ablations at chance and the ARBITRARY-category control at
+   chance. That is a non-vacuous result on a settling substrate.
+2. **A settling substrate supports exactly the one-shot maps** — encode→settle→decode association,
+   severance discipline, authority ordering, round-trip. All testable today.
+3. **It does not support, and actively misleads on, anything whose claim is "what it said was determined by
+   what it was thinking."** On a settling substrate the state at speak time is a function of the last input
+   alone. A seam that looks correct there is the supplied-answer defect one abstraction up — the exact class
+   that was FATAL'd in `phase_frame_composition.py:205/223/82/129`.
+4. **Building the seam early is protective, not premature.** It forces SR-1 (carrier-corruption ablation,
+   not tripwires) into the interface *before* there is anything precious to defend. The composition repair
+   only got severance right on the second attempt, after a FATAL.
+5. **There is a genuine dependency running the other way: the seam supplies the stream's semantics.** A
+   24-node carrier wandering between four unlabelled fixed points has nothing to think *about*. The seam's
+   held-out-vocabulary category task is the cheapest content-bearing cue source in the program.
+6. **The cap must be a rule, not an intention**, because the seam is far more legible and far more likely
+   to consume effort:
+
+> **WRITTEN CAP.** The language-seam track may claim **interface mechanics and ablations only**. No
+> capability claim mentioning continuation, turn-taking, inner monologue, thinking-before-speaking, or
+> revision-while-speaking may be made against a settling substrate. The fold-KV runtime is **removed from
+> the critical path entirely** — it is a different system and a product.
+
+Two scheduling facts worth stating explicitly:
+
+- **The hardest open problem is not on the path to the first four milestones.** The OVERLAY LEARNING LAW
+  blocks **M6 only**. M1–M5 all run on a *designed* direction law. Do not front-load it.
+- **M4 is fully parallel and buildable today**, on the existing settling composition-repair rig. It removes
+  the last SUPPLIED link from the autonomy claim.
+
+### The twelve shelved mechanisms — needed now / later / not needed
+
+| verdict | mechanisms |
+|---|---|
+| **NEEDED NOW** | quench-projection labelling (**the primary reader** — it saw 27 changes where the frozen reader saw 1); factorized product-of-rings (**promote to Gate 0** — it is the *fix* for the carrier defect); two-variable gated fast/slow (`(x, φ)` **is** the split); epiplexity `S^φ` **as an instrument only** (never as an objective) |
+| **NEEDED LATER** | segregated slow stores (re-expressed natively — the `F` factors *are* the segregation); trace-law eligibility (readout only; error must arrive differenced across the bond); winding/topological memory (durable store, but WRITE-STIFF); steering actuator (as the **write** organ and a positive control — never inside an itinerancy claim arm) |
+| **NOT NEEDED** | Laplacian content-K router (≡ cosine in the N-key limit; HARMFUL in-loop); non-abelian mother-primitive dynamics (needed as a **control** that settles, not as a mechanism); fold-KV runtime (different system) |
+
+## 3.4 Hard blockers, ranked
+
+**B1 — The non-settling stream (the gradient problem).** *Blocks: everything.* Settling is **forced, not
+incidental**; this retro-explains NDS-1's 27/36 machine-precision fixed points and `organ_drift == −∂E/∂θ`
+as *one* fact, not two. *Unblock:* Class B — fast sector exactly `−∂E/∂θ`, non-reciprocity in a slow
+variable whose own update is **not** `−∂E/∂(slow)`. *Size:* one full campaign (prereg + rig + the 10-arm
+control battery A–J) — the scale of NDS-1.
+
+**B2 — Carrier-selection defect (Gate 0).** *Blocks: B1's interpretability, absolutely.* See §2.2.
+*Size:* days.
+
+**B3 — The metric was never right (detailed balance).** *Blocks: the interpretation of every itinerancy
+result, retroactively.* *Unblock:* cycle current as primary — the noise arm then scores zero analytically.
+*Size:* days.
+
+**B4 — The OVERLAY LEARNING LAW.** *Blocks: M6 only — but M6 is what separates "a physical process with a
+fixed itinerary" from "a mind".* Structurally outside certified EP **by construction**. Two escapes, both
+open: (a) relocation — the steering-organ hypothesis, N2 as a second EP-legal oscillator net whose output
+is a *wire*, learning by self-supervised next-basin prediction; status is four dead vehicles, one
+feasibility PASS from changing the *encoding* (ring-phase, BPTT 0.907), then the certified learner failing
+to reach it (0.200 ≈ frozen 0.215); (b) Class-B slow-variable relocation — buys EP-legality for θ but
+leaves φ's own law uncertifiable for the same reason. Two real positives live on the **symmetric** channel
+only (`LEARN_FROM_RANDOM` at BPTT parity, `TRACE_LAW` G2 HOLD 3/3). *Size:* months; may need a new theorem.
+
+**B5 — The readout binder (structure-present / readout-limited).** *Blocks: M3 and M5 — every content claim
+passes through a readout.* Four independent instances (`S3_NO_ORDER_VEHICLE`, R4, LM-HELLO, taskgate).
+*Unblock:* a **fitted** certified nonlinear readout — `R-LIFT` refuted the fixed-nonlinear-basis version,
+so the target is the fit, and preconditioning is the demonstrated lever (`LS_MOUTH_LEARNING` is the
+existence proof that a better mouth changes the **learning**, not just the measurement). *Size:* weeks;
+live lead.
+
+**B6 — Autonomous change detection.** *Blocks: the revision leg of any autonomy claim.* Revision currently
+reads a WIRED supervised categorical channel. Respect the standing negative: self-prediction FAILED as an
+objective. *Size:* medium.
+
+**B7 — Composition / stacking.** `COMPOSE_STACK` is **not asserted** — the modules do not stack (there is
+no `COMPOSE_FIGHT` either). A1 proves three organs compose across a delay in one persistent state, at small
+scale, with a supervised revision channel. *Size:* this is the M3/Rung-5 job.
+
+**B8 — Custody / provenance debt.** §1.6 above, plus the still-outstanding adjudicator reword. *Size:* an
+afternoon for the reword; the rest is irreversible and must be **labelled**, not repaired.
+
+**B9 — Novelty.** Steering is a *retrieval* organ: 1.000 to any catalogued state, **0/936** for
+novel-and-intended compositions, every adiabatically-opened basin evaporating on restoration. *The being
+can be reminded, not led.* Later; not on the minimal path.
+
+## 3.5 Falsifiable milestones
+
+### M1 — THE STREAM EXISTS. *(the single highest-value next experiment)*
+
+**Claim.** On a repaired carrier, a slow antisymmetric bond twist driven **up** the energy by the bond's own
+odd quadrature produces a bounded, sustained, memory-to-memory stream with **cycle current `J`
+significantly greater than the dose-matched noise arm**.
+
+**Entry gates.** (i) NDS-0 v2 yields ≥4 quench-distinguishable non-mirror attractors with soft slow modes —
+*gate falsifier: no bank in the search space satisfies the criterion simultaneously, i.e. multiplicity
+requires frustration requires stiff minima, and the whole Class-B design has no host*; (ii) the instrument
+swap (quench-projection primary, cycle current, committed traces).
+
+**Falsifiers.** `J` indistinguishable from arm B (dose-matched noise); arm G (`ω` / Sakaguchi `α` at matched
+dose) reproduces it → "generic symmetry breaking suffices"; arm E(ii) (frozen-random antisymmetric `φ` at
+matched `‖φ‖`) reproduces it → accumulation is not load-bearing; the forced-cycle trap fires (period-locked
+labels, degenerate dwell) → it is an oscillator, and this token takes precedence over every scientific
+token; `‖φ‖` diverges; arm H (router-only, ρ=0) itinerates → the "router" is just another escape mechanism.
+
+**Pre-written expected negative.** *"The twist produces a fixed low-order cycle between a memory and its
+mirror, or a cycle whose statistics a frozen-random antisymmetric twist matches at the same dose. Symmetry
+breaking permits motion but does not select a successor; a period-2 orbit is an oscillator, not a thought
+stream."*
+
+### M2 — THE STREAM SELECTS.
+
+**Claim.** The successor is determined by accumulated endogenous history — `H(next|cur)` significantly
+below the occupancy-matched Markov null, **and** the successor distribution changes reproducibly when the
+being's own recent history is manipulated (never when a target is supplied).
+
+**Falsifiers.** Successor entropy at the null; successor statistics unmoved by history manipulation; a
+**dynamical-but-non-selective control** (the generalisation of the multiskeptic's driven double well)
+reproduces the conjunction. **That control must be registered INSIDE the conjunction** — that is the precise
+lesson of the deliberation FATAL, where the sole discriminating clause beat only a zero-dynamics strawman.
+
+**Pre-written expected negative.** *"The stream moves and the successor is set by the landscape's local
+geometry (shortest link first), not by accumulated history; history manipulation shifts occupancy but not
+the conditional. Motion without selection."*
+
+### M3 — ORGANS RUN UNDER THE STREAM.
+
+**Claim.** The SU(2) order carrier, K fact→value memory, in-place revision and scale-restoration maintenance
+run **concurrently** with a live stream, in one persistent state, with severance proven by carrier-corruption
+ablation under the corrected SR-1 rule.
+
+**Falsifiers.** The organs work only when the stream is quiesced (wiring them collapses `J`, or `J` collapses
+recall); corruption does not collapse the readout to chance; the concurrent working set does not exceed one
+item.
+
+**Pre-written expected negative.** *"The concurrent working set is 1 — the measured `FAST_CAPACITY ≈ 1` and
+the non-stacking of `FULL_PHYSICS_LOOP`'s modules both predict it. The organs and the stream time-share the
+same phase variable, and wiring them together costs `J` more than it buys recall."*
+
+### M4 — THE BEING NOTICES IT IS WRONG WITHOUT BEING TOLD. *(parallel; buildable now)*
+
+**Claim.** An unlabelled prediction-error signal over the being's own carrier state gates revision within a
+stated margin of the WIRED-supervised revision.
+
+**Falsifiers.** Unlabelled detection at chance; false-alarm rate above the pre-stated bound; it works only
+when the observation stream carries labels.
+
+**Pre-written expected negative.** *"Unlabelled surprise tracks input novelty, not binding staleness; it
+fires on every new observation and gates revision no better than a fixed schedule. Self-prediction already
+FAILED as an objective once."*
+
+### M5 — THE LANGUAGE SEAM IS NOT DECORATIVE. *(track 2, under the written cap)*
+
+**Claim.** With L0 frozen and hash-verified, the being's utterance is changed by the state of the **running
+stream** in a way that neither a matched L0-only control nor a **settled-substrate** control reproduces.
+
+**Falsifiers.** L0-alone matches; shuffling the L1 state leaves the utterance distribution unchanged; the
+contribution vanishes under the hardened confound battery.
+
+**Pre-written expected negative.** *"The L1 contribution is legible but perplexity-redundant: whatever the
+lattice adds, the frozen L0 already predicts. This is the exact failure mode of the entire
+receivability/GIT arc, which has now landed three times."*
+
+### M6 — THE DIRECTION IS LEARNED, NOT DESIGNED.
+
+**Claim.** A local, physically-realisable update on the twist channel makes the stream's successor
+statistics track a self-supervised next-basin prediction target, and the trained stream beats the untrained
+stream on held-out sequence prediction.
+
+**Falsifier.** No such rule beats the untrained stream.
+
+**Pre-written expected negative.** *"`BEATS_UNTRAINED = False`, as `R4_FULLRULE` already reports for every
+arm in the quenched and trained regimes; the untrained geometry supplies for free what the self-supervised
+loop erodes."*
+
+---
+
+## 3.6 THE HONEST RISK STATEMENT
+
+**The most likely way this program fails: it goes on proving, with rising rigor, that each candidate
+mechanism is *not* the missing one — while the integrated system is never built, and "living mind" recedes
+at exactly the rate the mechanism inventory grows.**
+
+The structural evidence is already on the page and is not rhetorical. The currently-live rig runs **2
+mechanisms out of a minimal full set of 14**; no rig in the program's history has ever run more than about
+six at once; **twelve validated mechanisms sit on the shelf**; and the one quantity the frontier question
+actually needs (`s_ij`) is manufactured and deleted twice per step by the very law that needs it. The audit
+names the mode in its own words — *"the thermometer becoming the project"* — and the frontier map names its
+shape: **four order-carriers built, zero order-forces.** The validation rate vastly exceeds the integration
+rate, and that ratio is the signature of selection pressure on defensible verdicts rather than on a running
+system.
+
+**Earliest signal, and it is a countable one.** After M1, if the count of *validated-but-shelved* mechanisms
+goes **up** rather than down, the program is in the failure mode **regardless of whether M1 passed**. Track
+that number as a first-class metric alongside `J`.
+
+**Second signal.** M1 passes and M2 fails — motion without selection. That would be the **second independent
+instance** of "we have the dynamics but not the kind" (the first being the deliberation rung, where all three
+signatures were reproduced by a textbook driven double well). Two instances should trigger re-examination of
+whether this substrate class can select at all, rather than a third mechanism.
+
+**Third signal, track 2.** If M5's contribution disappears under the hardened confound battery, that is the
+**fourth** independent redundancy verdict. At four, the honest move is to stop claiming L1 adds capability
+and reframe L1 as a persistence/memory organ — which is exactly where the fold and living-cache results
+already are.
+
+**The secondary risk, and it is not small.** The substrate may be the wrong computational class for
+language, on two independent formalisations that converge: attention's `QKᵀ` is bilinear and therefore
+outside the abelian character-lattice the substrate can compute (products of variable phases are out
+**group-theoretically**, not by mechanism weakness); and attention is universally deep in the irreversible
+regime while the certified sector is EP-legal. If that is true, then even a perfect stream leaves L1 as a
+slow annotation layer on L0 — and the early signal for it is precisely M5's confound battery. **The
+counter-lead, which is real and should be protected: the group operation lives in bond twists, not site
+states — the same object M1 is about to make dynamical for the first time.**
+
+---
+
+*Development tier. No Living-Mind rung, no canon claim, no Lean claim. Every capability above is stated in
+its post-narrowing scoped form; unverifiable statuses are enumerated in §1.6 and are used as premises
+nowhere. Honest negatives are preserved verbatim, including those that cost the program its headlines.*

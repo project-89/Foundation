@@ -1,0 +1,32 @@
+tree 318b6714b24744f950cd6b88d857db12c99ab649
+parent 43ed3013fa8a80f01e2f62f0673950b2cdacbdef
+author Michael <m.sharpe@project89.org> 1784624960 -0700
+committer Michael <m.sharpe@project89.org> 1784624960 -0700
+
+fast/slow scaling: escape survives scale only in a CLOSING window; span=4; gate composes with addressing
+
+Q1 (frozen grid): ESCAPE_DIES_AT_SCALE fires -- but the post-hoc fine beta grid
+shows this is a GRID artefact. The escape band MOVES DOWN and NARROWS with N:
+[0.50,0.80] at 1x (peak 0.875) -> [0.35,0.40] at 2x (peak 0.625). Lower edge
+~N^-1/2, upper edge ~N^-1, so the band is CLOSING (predicted closed by 4x).
+Mechanism: a bounded overlay on all 2N bonds is an N-proportional edit.
+
+The escape decomposes: catalogue protection is EXACTLY scale-free (8/8, 12/12,
+14/14 kept; arrival pinned to the no-write ceiling at every N); only novel
+carving drifts.
+
+Q2: R gated registers on one medium are BIT-IDENTICALLY independent (never
+summed) -- R=8 per-register pattern equals the single-register result exactly.
+SHARED-sum collapses 0/R. The medium imposes no span limit.
+
+Q3: SPAN = 4. Cue-gated arrival EQUALS oracle-gated exactly up to R=4 --
+the 14.7% steering cue supplies the gate with no oracle, closing TWO_VARIABLE's
+open qualification.
+
+Q4/Q5: PARAMS_DRIFT (trim precision +/-23% -> +/-7% per doubling); the analog
+budget hits a MATCHING/TRIM wall before a storage wall.
+
+Negatives preserved; seed-bridge anomaly disclosed and traced (fresh-process
+re-verification reproduces all reported cells exactly).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

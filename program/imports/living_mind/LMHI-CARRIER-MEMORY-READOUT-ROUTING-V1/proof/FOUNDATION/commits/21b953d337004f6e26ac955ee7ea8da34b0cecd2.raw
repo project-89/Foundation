@@ -1,0 +1,14 @@
+tree a4d1e5c846ca11c6726c01e2ed4afd3dda949a28
+parent 40fd293bf6a2bace7f9f34dec554c2e9b635577c
+author Michael <m.sharpe@project89.org> 1784501180 -0700
+committer Michael <m.sharpe@project89.org> 1784501180 -0700
+
+lm_hello v4 taskgate round 2: EVENT-LOCKED feature variant prereg — does
+reading per-site phase at each fact's own window (+ terminal) open the
+middle regime between round-1 starvation and v3-round-1 saturation?
+
+Freezes the feature-family dial (locked_set = fact_pos u {terminal} vs
+{terminal} only), the 2x2 mini-ablation (BIND3/BIND4 x event_locked/
+summary_only) + BIND4-DEEP-event_locked extension, and the reused (not
+re-derived) round-1 dual-gate bars/adjudicator, before any statistic runs.
+No lm_hello v1/v2/v3/v4-round-1 file is edited.

@@ -1,0 +1,15 @@
+tree d8792faa79affef8d48a86cbd4d4914879eb26c0
+parent 8598a8117c8b5f2a6e6ede4c611d04312f602a4a
+author Michael <m.sharpe@project89.org> 1784789001 -0700
+committer Michael <m.sharpe@project89.org> 1784789001 -0700
+
+EXP-LT-217: BOW-DRIVE Lean intake scoping spec (bowed maintenance + trajectory-drive)
+
+Scoping spec (not a proof): theorem-vs-empirical partition for BOW_TENSION_2026-07-22.
+Candidate A (striking-interference/bowing-preservation) = sibling extension of frozen
+RetentionPlasticity; Candidate B (remainder-Lyapunov closure) rides frozen LaSalle,
+SU(2) geodesic-log is the Mathlib/kernel gap; Candidate C likely trivial. All recall/
+steering/closure numbers + wired-drive effectiveness = must-not-formalize (H-STRUCT).
+Authoring waits for GT review + canon base. No Lean touched.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

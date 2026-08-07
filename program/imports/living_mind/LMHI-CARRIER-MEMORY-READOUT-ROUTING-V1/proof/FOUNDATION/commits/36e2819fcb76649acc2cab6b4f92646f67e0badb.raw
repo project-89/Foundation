@@ -1,0 +1,25 @@
+tree 714af9df80eb11f7e1fe33af5a6878ed3a148604
+parent 0cae979d60ac2ef5b2bd1fddc6ae54f566d996e4
+author Michael <m.sharpe@project89.org> 1783523435 -0600
+committer Michael <m.sharpe@project89.org> 1783523435 -0600
+
+foundation: KERNEL +10 → 111 (joint pass, INDEPENDENTLY VERIFIED: lake green 8529 jobs, gen_views 111 all-proven⊆allowlist no-sorry rung-clean, blessed three). Two families land: McBryanSpencer (the FIRST fragment of BKT machine-checked) + NestedDepth (NPD formalized — matching the REAL instrument)
+
+McBryanSpencer.lean (5 nodes, item-4 Link C upper half): the complex-translation no-LRO bound for the
+finite-volume cosine-XY — shift_re (Re cos(θ+iφ)=cosθ·coshφ), shift_modulus, bond_bound, pointwise
+(the core inequality), two_point_bound (finite-volume, honestly CONDITIONAL on the named Cauchy
+contour-shift hypothesis — the edge_law_pinned cert-fact pattern). Native cosine-XY scope, K free (no
+2/π anywhere), a DISTINCT family from VortexMarginality (adds the decay MECHANISM qlro_amplitude's
+docstring deferred). Referee independently verified all 5 pre-commit; I re-verified build+gate+the 2
+heaviest axioms post-merge.
+
+NestedDepth.lean (5 nodes, NPD as a kernel object): splits_iff_not_connected · not_splits_of_coherent
+(the τ-coherent graph does not split — ties NPD=1 to the coherence-gate/GroundedLaplacian certificate)
+· exists_incoherent_bond_of_splits · splits_mono (τ-monotonicity) · npd_eq_zero_of_lt_two + termination
+/bounds. SAME-OBJECT DISCIPLINE HELD: formalizes what compute_NPD_canon ACTUALLY computes (the
+connected-component recursive coarse-graining), explicitly REFUSING the idealized spectral-bipartition
+cousin; the PAS gate + coarsening functor deferred as honest bounds. ⚠ SCOPE (referee punch, standing):
+this formalizes NPD_canon; the routing/memory depth thesis is about NPD_spec; the spec↔canon
+equivalence is UNPROVEN — no downstream doc may quote "NPD is formalized" without the qualifier.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

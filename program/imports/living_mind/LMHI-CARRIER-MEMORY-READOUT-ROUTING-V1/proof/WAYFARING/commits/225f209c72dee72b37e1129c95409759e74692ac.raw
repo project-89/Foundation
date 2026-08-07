@@ -1,0 +1,19 @@
+tree 2f72bce0245a408b27682b99c46a9c6c5d66f0ba
+parent b33e76fcc4a2e840e887c93bd52c3cb53907d2cf
+author Michael <m.sharpe@project89.org> 1784784535 -0700
+committer Michael <m.sharpe@project89.org> 1784784535 -0700
+
+BOW-AND-TENSION results: BOTH idle-mind repairs land positive
+
+PART A (bowing): BOWED retention 0.657 > PASSIVE 0.375 (CI90 [+0.213,+0.361]),
+> STRIKE 0.287. Mechanism diagnosed: passive keeps direction (dir_sim 1.0) but
+collapses scale (0.072); strike restores scale but shatters direction (0.264);
+bowing keeps BOTH (dir 1.0, scale 0.395). idle_mind Q1 negative was strike-specific.
+
+PART B (open trajectories): persistent remainder-proportional SU(2)-holonomy drive
+flips both idle-mind nulls -- STEERS basin visits (Q3b NULL -> [+0.116,+0.452]),
+COMPLETES 6/6 vs 0/6 drift, CONTENT-RESPONSIVE emission (Q4b NULL -> [+0.75,+1.0]),
+and DISCHARGES on closure (rem 0.422->0.004). Persistence supplies the coupling a
+transient kick could not.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

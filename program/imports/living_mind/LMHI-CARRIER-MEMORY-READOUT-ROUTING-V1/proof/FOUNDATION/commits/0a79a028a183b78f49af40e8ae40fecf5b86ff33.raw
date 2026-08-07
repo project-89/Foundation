@@ -1,0 +1,30 @@
+tree 98b9b0383d31f14915e78ed179e534f08f5fdc6f
+parent f0ba6bebce31c98a145d81f3931f813c82cfb23a
+author Michael <m.sharpe@project89.org> 1783151609 -0700
+committer Michael <m.sharpe@project89.org> 1783151609 -0700
+
+foundation: σ̇ entropy-production instrument — the T4 gap instrument built, validated, 5/5 verdicts PASS
+
+The instrument the program never had (LEARNING_THERMODYNAMICS §3 T4: "no instrument measures
+the physical entropy-production rate"). Sekimoto stochastic energetics on Langevin phase
+dynamics, Stratonovich midpoint convention, referee-validated physics + this completion pass:
+
+  • Itô-control SIGN BUG fixed (referee-caught): σ̇_ito = +⟨|∇U|²⟩/T (drift term; the
+    Stratonovich midpoint adds the Itô correction that cancels it at equilibrium by parts) —
+    derivation in the docstring, erratum recorded; measured +1.7405 vs +1.7270 analytic
+  • 5/5 PASS (exit 0, in-tree run 376.7s, task-identity to ep_toy bit-exact): V1 equilibrium
+    σ̇ = 0 within 1SE · V2 first-law closure |ΔU+Q| with O(dt) slopes 1.01/1.01/1.00 ·
+    V3 quench dS_med within ±2.4SE of analytic · V4 Jarzynski 4.9578±0.0157 vs 4.9579 ·
+    V5 Itô control +0.23–0.78% vs corrected prediction (2% gate, honestly justified in-code)
+  • T4 scoping [EXPLORATORY, labeled]: EP learning survives Langevin settling to T=0.1, fails
+    at T=0.3; efficiency η = −ΔL/Q monotone 0.148→0.024 in T
+  • Bonus honest fix: equilibrium noise floor is SE ≈ 1.1/(√n·τ) — 1/τ not 1/√τ (the Q
+    fluctuation at fixed λ is the bounded boundary term −ΔU; analytic cross-check 1.109)
+  • docs/SIGMA_DOT_INSTRUMENT: spec + validation tables + what the real T4 theorem needs
+    (log-Sobolev route bounds the KL-dissipation side; this supplies the measurable σ̇_med;
+    named missing: Ṡ_sys estimator, the T4 statement, toy→engine bridge)
+
+Not wired into ci/check.sh (377s; an instrument, not a substrate invariant — same policy as
+t5_verification).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

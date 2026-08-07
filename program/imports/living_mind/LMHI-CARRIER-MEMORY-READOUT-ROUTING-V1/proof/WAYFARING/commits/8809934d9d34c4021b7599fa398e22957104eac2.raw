@@ -1,0 +1,50 @@
+tree d8aa02346a0bd6577e85866fc37d63379030552e
+parent b68b9cded774c34bb3155fe89546db624721cd38
+author Michael <m.sharpe@project89.org> 1779346837 -0700
+committer Michael <m.sharpe@project89.org> 1779346837 -0700
+
+v17.8 spike-source diagnostic: aux losses off
+
+v17.7 (K_succ trajectory memory disabled, --k-succ-eta 0) ran 5000 steps
+and delivered:
+  - Final spike count 394/5000 = 7.88% (BEST of all variants so far;
+    ~34% reduction vs v17.4's ~12%)
+  - BUT max grad_norm 1,706,078 (1.7 MILLION; largest of entire v17.x
+    chain) at one step. Second largest 584K, third 70K.
+  - Pattern shift: L0.o_weight frequency dropped to 18% (was 43% in
+    v17.6, similar in v17.2/4). L2.q_weight prominence rose.
+  - Same damper-not-trigger pattern as v17.5: disabling stability
+    mechanism reduces count but allows catastrophic isolated spikes.
+
+K_succ is a partial damper (and partial contributor to spike count),
+not the dominant trigger.
+
+Archived: lattice_engine/out/v17_7_no_ksucc_step004999_archived/
+
+Summary of v17.x attribution chain so far (4 candidates ruled out as
+dominant):
+  v17.4 baseline:   ~12.0% spike rate
+  v17.5 K-patch:    ~11.0%, magnitude 3-6× worse (damper)
+  v17.6 B_succ:     ~9.72% (-19%, partial contributor)
+  v17.7 K_succ:     ~7.88% (-34%, partial damper, 1.7M max spike)
+
+None of the K-pathway mechanisms (K-patch, K_succ) is the trigger; all
+are stability dampers. B_succ accumulator is a partial contributor but
+not dominant.
+
+v17.8 = v17.4 + --loss-gamma 0 + --entropy-floor 0 tests the strongest
+remaining non-K hypothesis: auxiliary losses (L_coh + L_ent) inject
+gradient at intermediate layers. Would directly explain the L4/L5.v/q
++ L3.q + L2.q middle-layer pattern that K-pathway ablations cannot
+reach. dlogits_l2 stability constraint does NOT rule this out because
+aux losses bypass the unembed/dlogits path.
+
+Single config delta vs v17.4: --loss-gamma 0 (was 0.05) +
+--entropy-floor 0 (was 1.0). All K-pathway mechanisms re-enabled.
+
+Pre-registered v17.8 success: spike rate < 1% past step 2000 = aux
+losses ARE the source. Failure: ≥ 5% → trigger is deeper substrate
+mechanism. v17.9 = ALL ablations stacked to confirm "no single trigger"
+hypothesis.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

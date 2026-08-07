@@ -1,0 +1,36 @@
+tree 8be9d89cea883b163fc7c9fb25a4e0034bd5ce2e
+parent 81852d00cb81b3d88b766a9e79413e87ebb8bc06
+author Michael <m.sharpe@project89.org> 1785564264 -0700
+committer Michael <m.sharpe@project89.org> 1785564264 -0700
+
+CATALOGUE-CONVERGENCE-1 PREREG (alone, code-free, NOT RUN — execution gated on external review)
+
+The census/convergence study the WG2 erratum demands, before any physics axis is varied again.
+Three measurements kept separate and never merged: Q1 does the certified-basin census SATURATE
+on a byte-identical Hamiltonian as search budget rises; Q2 does the 8-entry cap hide basins on
+the cells that "have 8"; Q3 (stated, not the focus) how WG2's viability sparsity decomposes into
+catalogue vs target-operator vs GATE-0 yield — the GATE-0 leg explicitly NOT measured here.
+
+Frozen: 13 census cells (anchor ((2,2),0) + the 6 cap-reaching WG2 cells + 6 sub-cap controls);
+CELL-HAMILTONIAN-IDENTITY SHA-256 guard exercised in BOTH directions (identical across stages and
+seed shifts, different across twists) — the anti-WG2 assertion; the uncapped census (the
+[: KEEP_BASINS] slice lives in the callers, not in build_catalog, and is simply not applied);
+value-tuple dedup + a within-tuple max-phase state-distance test at 0.30; a nested 6-rung budget
+ladder B0..B5 (reps 2/4/8, q-window {-2..2}/{-3..3}/{-4..4}, iters 400k/1.6M) with stride=1 and
+monotonicity asserted; SATURATION = zero new tuples in each of the final two stages; METHOD B =
+perturb-and-relax basin hopping on the same certifier; disjoint even/odd target reservation.
+
+Tokens + budgets: METHOD-DISAGREE 30 / CENSUS-GROWS 45 (the expected outcome) / CENSUS-SATURATES
+15 / CONVERGENCE-INDETERMINATE 10. Expected-negative written out: the anchor's committed members
+vector [21,1,1,1,1,1,1,1] is singleton-dominated, so the census is expected to keep growing —
+which would make every basin count in this line a search artifact. Disclosed against it:
+imagination_results.json records n_full_catalog = n_kept_by_n2 = 8 on the anchor, i.e. the cap was
+exactly non-binding there.
+
+NOT tested and deferred to stage 8: varying actual bonds/topology for physical scarcity. No write
+gate, no theta*, no organ, no arm, no endogenous claim; LM-R1 stays NOT OPENED, E7 stays 0/12;
+WRITE-GATE-2's abort is not re-adjudicated. Section 14 names the two attacks the author considers
+strongest against this design.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

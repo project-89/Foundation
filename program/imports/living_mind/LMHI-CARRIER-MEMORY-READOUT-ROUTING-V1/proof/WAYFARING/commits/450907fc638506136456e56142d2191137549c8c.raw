@@ -1,0 +1,13 @@
+tree 0241addba761ef91daf94457658317df8a903b2a
+parent 78de2efa77689bd4d731291007858d12be7d9df0
+author Michael <m.sharpe@project89.org> 1785350854 -0700
+committer Michael <m.sharpe@project89.org> 1785350854 -0700
+
+ladder v0.2: close both review defects — behaviors T-labels mapped to live rungs (9x), ascent source split into collision_record+wording_source, validator OSError guard
+
+Per LADDER_V02_REVIEW_2026-07-29 (78de2efa): check-2 FAIL and check-6 CONCERN closed; check-1
+sub-concern (PermissionError probe crash) guarded. Validator caught the first attempt's own
+wording_source.repo as branch-like — teeth confirmed in production; fixed to repo id.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

@@ -1,0 +1,25 @@
+tree ebc186246a2e8f87d167269178549a6168b6ce49
+parent b4b77ce76b57eebaef1204b8385274355bcf1750
+author Michael <m.sharpe@project89.org> 1785179827 -0700
+committer Michael <m.sharpe@project89.org> 1785179827 -0700
+
+prereg: sequence READER -- non-enumerative readout on held-out token geometries
+
+Committed ALONE and FIRST (rule 6). Verdict conjunction in sec 9 is reproduced
+VERBATIM in scripts/analysis/sequence_reader.py.
+
+Corrects the five defects of the sequence-retention splice (601fd5ad):
+ 1. maintenance-setpoint leak E=0.02*||a_0|| (order-dependent, reused every
+    maintenance step) -- MAIN now uses an order-free public setpoint; LEGACY_E
+    keeps the leak, DECLARES E part of the carrier, and severs it.
+ 2. SR-1 now corrupts EVERY retained invariant (axis, norm=conjugacy class,
+    setpoint, token set, read-side geometry) individually and jointly.
+ 3. balanced permutation-pattern draw: a fixed-pattern reader scores EXACTLY
+    1/L! by construction; two degenerate readers gated at chance.
+ 4. exhaustive search is an ORACLE ONLY -- excluded from the reader slate.
+ 5. six readers, four non-enumerative, evaluated on HELD-OUT seeds AND tokens.
+
+READ-REQUIRES-SEARCH is RETRACTED: one failing O(L^2) reader is not a lower
+bound over polynomial readers.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

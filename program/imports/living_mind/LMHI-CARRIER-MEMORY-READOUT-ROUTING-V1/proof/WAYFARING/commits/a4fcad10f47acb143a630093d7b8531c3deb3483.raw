@@ -1,0 +1,29 @@
+tree 82f5607191e7753602766fc7c8634d1c5c270cda
+parent 2a2fc9d687c7ae92d7633e2224817363df913235
+author Michael <m.sharpe@project89.org> 1778562813 -0700
+committer Michael <m.sharpe@project89.org> 1778562813 -0700
+
+papers: platonic_rotation publication paper (skip large embedding cache)
+
+Add papers/publication/platonic_rotation/ — REVTeX paper, scripts, data,
+figures, PDF. Companion / predecessor work to COHERENCE_THEORY_OF_CONSCIOUSNESS.
+
+Included:
+- paper.tex (REVTeX manuscript), paper.pdf, paper.bbl, references.bib
+- README.md, INDEX.md, NOTICE, Makefile, sync_to_standalone.sh
+- scripts/ (14 reproduction scripts: 01_compute_embeddings.py through
+  11_platonic_score.py + crt.py + plot_all.py + reproduce_all.py)
+- data/ (JSON results: headline_2x2, dimensional_collapse, encoder_zoo,
+  anchor_scaling, domain_holdout, negative_control, narrowing_dstar,
+  capability_convergence, pas_floor_ablation, platonic_score)
+- figures/ (PNG plots)
+- embeddings/{corpus.jsonl,domains.json,README.md} (2000-text corpus +
+  domain layout — sufficient to reproduce all embeddings)
+
+EXCLUDED: 7 × .npy embedding caches (119 MB total) — these are
+reproducible from corpus.jsonl per embeddings/README.md. Run e.g.
+`python3 scripts/01_compute_embeddings.py --encoder openai/text-embedding-3-large`
+to regenerate. Skipping the raw embeddings keeps the repo lean without
+losing reproducibility.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

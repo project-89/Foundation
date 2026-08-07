@@ -1,0 +1,51 @@
+tree d8216c8a4352c8098b94e246de036fc78e582010
+parent c34eefcf04ed730297f3e3dbac84fadc975a63f0
+author Michael <m.sharpe@project89.org> 1785464520 -0700
+committer Michael <m.sharpe@project89.org> 1785464520 -0700
+
+GATE-1 NON-AUTHOR REVIEW: CONFIRMED-NARROW (bit-exact rerun; three new checks narrow the claim)
+
+Executed, not read. Full pipeline re-run from the committed files in an isolated process (870 s,
+output redirected): ZERO diffs across 16 arms x 6 seeds x 6 fields, same token GATE-ENDOGENOUS,
+REPRO all-delta-0.0, PATH probe reproduced 0/432 per policy. The byte-identity abort was
+independently exercised on a tampered prereg copy (0.75 -> 0.7) and fired. Ancestry, alone-and-first,
+code-free all verified. Foundation and every imported rig untouched.
+
+Three checks the run did not have, all narrowing:
+
+1. THE BAR IS 2-D, NOT 3-D. On every r=0.15 arm kept == 8*(1-eng_c) and arrival == 1-eng_c EXACTLY,
+   so "persist>=0.50 AND kept>=6/8 AND arrival>=0.75" is exactly "persist>=0.50 AND eng_c<=0.25".
+   Clauses 2 and 3 are one statistic; the design's dropped clause 4 was the same statistic again.
+   E1 is not a marginal pass but a tie (margin exactly 0.000 in the only clause that exists).
+
+2. THE NULL RESOLVES ONE BIT. Recomputed at 10 000 permutations: the global null gives p = 1e-4 for
+   all three arms -- STRONGER than the prereg's 6-draw CI90 could show. But a stratified null
+   (permute within novel slots and within catalogue slots) leaves G BIT-IDENTICAL in 10000/10000
+   draws, p = 1.000. The entire +0.840 margin is the single statement "engagement is concentrated on
+   the matching cue rather than spread over the block".
+
+3. THE MISSING CROSS-TARGET ARM, RUN. E3's false-engage against a MISMATCHED NOVEL target's cue is
+   0.339 -- 10.9x its catalogue rate (0.031) and against an oracle at 0.000. E1 0.268, E2 0.250.
+   The gate is largely a CATALOGUE-REJECTOR; target-specific matching is measured weak. No clause in
+   the prereg or the design has a term this failure mode can move, so the token still stands, but the
+   arm ordering inverts and "97.7% of the oracle" does not survive.
+
+Provenance attacked directly. The structural fence HOLDS (numpy-only module; five array/int args; no
+record, tuple, index or pack passed, closed over or reachable). But the custody audit is blind to
+VALUE COPIES of theta* (demonstrated with a positive control: object-ref fires 'self.rec', value-copy
+and closure-value-copy both return []), and the identity-scramble PATH probe is ANALYTICALLY FORCED
+to 0/432 -- I verified the theta arrays and carves it feeds the decision are bit-identical to the
+reference on all six seeds. Both are corroboration, not fences; the prereg says so, the results doc
+overstates them. The decision signal DOES reconstruct the held target at 8-10x chance (E1 48/48 on
+novel ranking) -- necessarily, since delta_fast is a declared input -- so the prereg's "no target
+identity reachable" prose should read "no identity LABEL supplied; identity must be INFERRED".
+
+Also recorded: the prereg silently narrowed the adjudicated design's 16-cue mixed stream (8 catalogue
++ 8 novel) to 1 novel + 8 catalogue and dropped clause 4; legal, but undeclared, and it is exactly
+what hid finding 3.
+
+Token GATE-ENDOGENOUS correctly emitted; GATE-ORACLE-ONLY did not fire, so no Q1_GATED_ESCAPE
+downgrade applies. Eight specific write-up edits proposed in section 8; none require a re-run.
+Receipt-grade: yes.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

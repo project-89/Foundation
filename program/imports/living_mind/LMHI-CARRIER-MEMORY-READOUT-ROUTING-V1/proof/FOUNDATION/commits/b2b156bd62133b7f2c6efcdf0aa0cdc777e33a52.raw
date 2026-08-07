@@ -1,0 +1,27 @@
+tree e978b14a7d7c66ff130c7ce045c60aa9cc55ea43
+parent ea786211efacecd065f001e3c16b8af5c9b0ee1b
+author Michael <m.sharpe@project89.org> 1783354287 -0700
+committer Michael <m.sharpe@project89.org> 1783354287 -0700
+
+foundation: z=4 KEYSTONE FREEZE — THE GATE COMMIT (amendments discharged, pre-flight PASS 3/3; the run is armed by this commit)
+
+BLOCKER A DISCHARGED: tau_PLM = 0.30320246 = R0(2/pi) pinned at the compute_NPD_canon/compute_rho
+call sites (overriding the stale canon numpy default 0.7 the freeze-gate caught); tau_PAS = 0.5 +
+beta_npd = 0.1 frozen explicitly; all three added to the §4.6 diff-check.
+BLOCKER B DISCHARGED: competitor coordinates locked with cited sources into
+competitor_coordinates.json — diamond z=4 EXACT vs Diamond.lean:21-25 (kernel cross-check) · sc/bcc
+textbook · z=3 srs/(10,3)-a cleanly sourced + verified bipartite (BFS to N=1000, 0 odd cycles) ·
+hyperhoneycomb DROPPED-with-report (exact isotropic bonds not open-sourceable; srs substituted per
+the gate's drop-clause) · P2 z=5/6 stars geometric-provenance documented.
+PRECISION FIXES applied (uniform signed-gap wording · secondary-carries-blind-weight
+operationalized · pre-flight refinements). Reported-only diagnostic columns added (K_bulk = 16/pi^2
+= 1.62114; SCHA R0(K_bulk) = 0.62468).
+PRE-FLIGHT §4.7: **PASS 3/3, overall_pass = true** — (i) signed B_fb* in [0.0307, 0.1910] vs SLEM
+dust 6e-13 (the repair works, no new degeneracy); (ii) Q tier-invariant ~1e-13, C_per_site contrast
+0.422 (intensive, size-stable); (iii) I_phi non-monotone in z on both panels (the raw-I_phi
+monotone-cheat is dead). Leg-1 static-K reproduces prereg §2.2.2 EXACTLY (0.1340/0.1667/0.1910;
+srs 0.0893).
+The 2026-06-20 blocked-run artifact untouched; amendments below the marked FREEZE LINE; the frozen
+body not reshaped. The keystone run fires against THIS commit.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

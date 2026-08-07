@@ -1,0 +1,26 @@
+tree 4a21cccf40f60c2857550ff150877c59086bdb55
+parent aa7e593916fbd68541b394f02ed0b6982108b1a4
+author Michael <m.sharpe@project89.org> 1782016410 -0600
+committer Michael <m.sharpe@project89.org> 1782016410 -0600
+
+Architecture: Foundation is the public repo -- papers migrate in (rung-native, gated on proof)
+
+Revises ARCHITECTURE.md §5 (and adds papers/ to the §4 tree) per the decision that the Foundation
+is the intended PUBLIC repository while the parent corpus stays private (messy/huge/commercial).
+
+The paper-migration discipline (same anti-drift rules as every node):
+- rung-native: one clean paper per rung (foundation/papers/RungN_*), not one per LT -- ~5 papers
+  consolidate ~200 messy LTs.
+- gated on proof: a rung paper is written only when its Lean/cert spine is substantial, and cites
+  the node/cert IDs backing each claim -- so the exposition layer can never preempt the verification
+  layer (Lean-first stays enforced by construction).
+- mined not imported: old papers are a quarry; pull surviving intuition/figures/valid prose, drop
+  overclaims and private-code references; rewrite to honest standard, claim-status labeled.
+- Foundation = source of truth; private draft archived/superseded (no diverging copies).
+- two layers, one repo: spine = Lean + standalone certs (independently checkable, §3a holds);
+  exposition = these papers, grounded in the spine, not a verification dependency.
+
+Practical stance recorded in STATE: Lean-first, papers DEFERRED until rungs mature (avoid a parallel
+paper track that distracts from the core Lean work).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,101 @@
+tree fa87bcdca49ceadba896093c1b480efd7e3bfbb3
+parent ed510e4de721cfc0991e1c074a03a2c92741dab0
+author Michael <m.sharpe@project89.org> 1785622239 -0700
+committer Michael <m.sharpe@project89.org> 1785622239 -0700
+
+CC-1 DELTA REVIEW of the D1-D5 repair @ ed510e4d -- VERDICT: CLEARED-FOR-COST-PILOT, bound to runner SHA-256 3326ada7. D1/D2/D4/D5 repaired, D3 discharged, nothing regressed across 512 lines of change.
+
+CLEARED BYTES (blob == worktree == claimed, verified):
+  runner    3326ada72fab0ec653fa32d862ea87dc9d9cfc261dd2b2ca0e04e0bfdbb8ee76
+  template  34f9dfd6393a095094a9b4d299865dccc40cbac6c1d30599a902a5441cbb2d26
+
+The clearance is a verdict about THESE EXACT BYTES.  Any edit voids it, and because the receipt
+records producing_runner_sha256 and MAIN refuses unless it equals the reviewed SHA, an edit made
+AFTER the pilot would cost the burn of shift 7207, an advance to 8408, and a further committed
+amendment.  Run the pilot on these bytes or on none.  I confirmed the gate enforces its own
+spending: --pilot quoting the PREDECESSOR SHA 3e2e3763 now REFUSES CC1-BUILD-REVIEW-GATE.
+
+CUSTODY: a NEW file, CC1_FRESH_REVIEW_DELTA_2026-08-01.md, not an appended section.  The baeadf52
+review is a sealed verdict about 3e2e3763; this chain's method is that a later document governs BY
+REFERENCE and never edits its predecessor in place.  Appending CLEARED to a document whose header
+reads REVIEW-DEFECT would put two verdicts in one file, and since the gate is keyed on bytes, one
+review document per byte-set keeps the correspondence 1:1.  CC1_FRESH_REVIEW_2026-08-01.md is NOT
+edited by this commit.
+
+THE DIFF.  ed510e4d touches only the runner (+512/-16) and the template (+5/-2).  I read all 641
+diff lines; every hunk maps to a named fix.  I grepped the diff for every invariant the prior review
+established -- FROZEN, RETIRED_NEVER_CARRIED, DOC_SHA256, DOC_CARRY_COUNTS, CELL_SLOTS, BURNED_*,
+PILOT, BATCHES, mb_stream_seed, build_review_gate, load_budget_manifest, freeze_check,
+MANIFEST_REQUIRED_KEYS, plateau's c1..c5, assert_pilot_arm_split, _ran_to_completion -- and the only
+hits are incidental matches inside new test code.  NO frozen string, no burn constant, no gate, no
+manifest clause and no plateau clause changed.  The template's seven required keys and every value
+constraint are untouched.
+
+D1 REPAIRED.  The decision is now catalogue_is_advertisable, which ACCEPTS the two rejected
+parameters and deliberately IGNORES them, so the rejected reading is legible at the call site rather
+than reconstructible from an absence.  I re-derived it from mode_pilot's own spec dict: PILOT ->
+NULL catalogue, NULL catalogue_yield, NULL both downstream yields, method_b_incomplete TRUE; MAIN
+with a completed Method B -> populated (the control is preserved, so the fix is not a blanket "never
+advertise"); MAIN with Method B unfinished -> NULL.  The rejected disjuncts are INERT over all eight
+boolean combinations.  The pilot still KEEPS method_a_union_INTERMEDIATE and exact_set_membership,
+so a forbidden number was removed without removing evidence.  Second leg: method_a_ladder_scope
+names the batches actually run, and the receipt carries it plus a positive record of the three NULL
+fields, so the D1 property is auditable from the receipt alone.
+
+D2 REPAIRED.  assert_aggregate_required_evidence runs BEFORE os.makedirs/json.dump, so a defective
+aggregate never reaches disk.  I did not trust the runner's stub: I mirrored mode_main's out-dict
+expression-for-expression over the synthetic population and ran the aggregate report on the REAL key
+expressions -- all seven surfaces present.  The runner's own test tampers six of the seven; it never
+tampers void_cells_denominator, SO I TAMPERED THAT ONE MYSELF and it aborts
+CC1-REQUIRED-EVIDENCE-MISSING.  All seven have teeth.  The self-caught PRODUCTION-CAP-BINDS addition
+is sound on three counts: non-lossy (added beside, not instead of, the component-specific keys), the
+correct denominator for a witness drawn from the cap-reaching set, and computed after void exclusion
+with the pre-void figure retained.
+
+D3 DISCHARGED, with one refinement.  Exact rational arithmetic: SUM (n_b/1296)^2 = 891349/419904 =
+2.1227447226, round 4 = 2.1227, x 19 realizations, 10 MB -> 403.32 MB.  Algebra correct, ladder
+derived from BATCHES not literals, receipt carries the block, template step 2 tells the operator to
+quote it, ordering verified (the sidecar exists when getsize runs).  The model is corroborated by the
+one committed data point in the record: the anchor's members [21,1,...] gives 21/50, and 50/1296 is
+exactly the linear scaling the quadratic model assumes.  REFINEMENT: the docstring's "upper-ish"
+premise is true (B0..B3's certified sets are subsets of B4's) but justifies a ceiling of 6.0 x B4 per
+realization, not 2.1227.  So 2.1227 is a CENTRAL ESTIMATE and the rigorous ceiling is 2.83x higher --
+the BUDGET AMENDMENT should provision roughly 3x the projected figure.
+
+D4/D5 REPAIRED.  The item-ONE key list is now the frozen list, basin_index and sigma_index included.
+The docstring reads 34.
+
+ONE NON-BLOCKING OBSERVATION, with the criterion stated rather than asserted.
+distance_sidecar_footprint carries n_main_realizations: 19 without its Hamiltonian count 13.  I am
+NOT blocking on it, and the reason is the same receipt-binding criterion applied in both directions:
+the prior review blocked a MAIN-scoped defect because it WOULD FORCE a runner edit before MAIN, and
+that criterion cuts the other way here -- MAIN never regenerates the receipt, it only verifies its
+hash, realization, cell_slot and producing-runner SHA, so this can be corrected at any later edit
+without ever forcing one.  It cannot move a verdict, it is not a false number, and it is a disk
+multiplier rather than a claim about the census.  Recorded with a recommendation to fold it in at the
+next edit, and flagged as a legitimate call to overrule me on if strict letter compliance is wanted
+now -- knowing it costs a fresh review of a new SHA.
+
+NOTHING REGRESSED across 512 changed lines.  My own extractor, re-run: 56 = 34 + 22 + 0, per-document
+17/17/10/3/9 and 6/11/7/1/9, every carried string unique to its own document, every retired prefix
+uniquely locatable across all five -- IDENTICAL to the c9b3d129 result.  My own AST closure, re-run:
+the module grew to 141 definitions and the closure to 96 functions, FORBIDDEN reachable NONE, the
+vendored reference set byte-for-byte unchanged.  My own raising sentinels, re-run: --self-check
+completed with ZERO forbidden vendored calls and exactly 4 permitted scaffold builds, so the three
+new tests added no path to compute.  Blockers 1-5 re-verified; the three declared readings are
+unchanged and stand CONFIRMED.  --self-check exit 0 in 3.1 s with [18][19][20] added.
+
+NO RUN.  git status after all delta checks is byte-identical to the pre-check snapshot.  No cc1_raw,
+no manifest, no receipt, no realization artifact, no sidecar anywhere; no --pilot or --main
+invocation recorded in any repository log.  Executed only py_compile, --self-check twice (plain and
+under sentinels, with its subprocess entries), five refusal paths that abort before any scaffold, and
+four read-only scripts in /tmp.
+
+foundation/ is READ-ONLY and was neither read nor written nor staged; the untracked files are not
+ours and were never touched; no git configuration was changed; only this document is staged.
+
+NEXT: self-check FIRST (it discharges the full-domain proof obligation, which mode_pilot does not
+re-discharge), then the pilot on these exact bytes.  The operator sequence, the four expected
+artifacts and the five post-run checks are in section 9.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

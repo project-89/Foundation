@@ -1,0 +1,15 @@
+tree 3d5f19265783068f5ab5227f3140490ee9c81a12
+parent 49090f3937a49a5af5f3c8be15c39ea545045ed0
+author Michael <m.sharpe@project89.org> 1783410707 -0700
+committer Michael <m.sharpe@project89.org> 1783410707 -0700
+
+foundation: 2/π doc — CORRECTION (same-value/wrong-object catch #8, surfaced by Michael): the "2" is codim-2 (dimension-INDEPENDENT, kernel), NOT d−1; 2/π does NOT reduce to d=3 and does NOT depend on z=4. Retract the "SELECTION = d=3/z=4" row; the only open link is L1/[H-STIFF] (bare-vs-dressed stiffness)
+
+The row conflated codim-2 (=2 in every d, CodimTwo.lean, the physics-carrying object) with d_⊥=d−1
+(=2 only in d=3). Discriminator = d=2: 2D XY HAS the universal jump 2/π; there codim-2=2 (correct),
+d−1=1 (wrong). So 2/π is dimension- and coordination-INDEPENDENT (it IS the universal Nelson-
+Kosterlitz jump). 2/π and z=4 are SIBLINGS not parent/child; in α they multiply as orthogonal inputs
+α=R₀(2/π)^z (base=coherence value 2/π, exponent=coordination z=4). 2/π closes independently of the
+z=4 keystone; its only open dependency is L1/[H-STIFF].
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

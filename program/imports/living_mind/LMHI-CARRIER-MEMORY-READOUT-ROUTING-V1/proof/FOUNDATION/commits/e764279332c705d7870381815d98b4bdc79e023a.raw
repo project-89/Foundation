@@ -1,0 +1,26 @@
+tree 925b11a024aed7605722fab136d932cffa3598a6
+parent bf4a195ea57055edc382b880969ba9560120fe4b
+author Michael <m.sharpe@project89.org> 1784737591 -0700
+committer Michael <m.sharpe@project89.org> 1784737591 -0700
+
+repair-su2-lohe: close GT defects 1 & 2 (genuine SU(2) transport + independent su(2) Lohe RHS)
+
+Defect 1 (BridgeSU2 + QuaternionSU2): route invariance through the GENUINE
+Quaternion.toMatrixℂ (image in Matrix.specialUnitaryGroup), not ℍ≅ℝ⁴.
+- frobReInner_toMatrixℂ: metric-doubling lemma ⟪toMatrixℂ p, toMatrixℂ q⟫_F = 2·⟪p,q⟫
+- toMatrixℂ_conjTranspose / toMatrixℂ_trace: the *-hom + trace facts it rests on
+- toMatrixℂ_tangentProj: genuine SU(2) vector-field invariance via the homogeneous
+  Frobenius tangent projection; ×2 conformal factor carried explicitly (radius-√2 sphere)
+- old linearIsometryEquivTuple theorems rescoped GENERIC in node titles
+
+Defect 2 (BridgeLohe): independent su(2) Lohe RHS, no −tangentProj definition.
+- su2Proj (𝔰𝔲(2) projection) proven skew-Hermitian + traceless under toMatrixℂ
+- loheRHS z g := −(z·su2Proj(star z·g)) defined from group + Lie-algebra structure
+- loheRHS_eq_neg_tangentProj: genuine quaternion-algebra identity (not unfolding)
+- lohe_rhs_eq_induced_metric_gradient: independent RHS = −(unique induced-metric grad)
+- loheVelocity / induced_metric_lohe_flow_eq rescoped GENERIC
+
+lake build GREEN (8558 jobs), zero sorries; #print axioms = blessed-3 on all repaired theorems.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

@@ -1,0 +1,838 @@
+# RESONANCE, FOLD, AND THE SELF — adjudicating the lead's unified picture — 2026-07-27
+
+**Tier: DEV.** No Living-Mind rung claimed. Nothing here is a verdict token; the frozen verdicts
+cited are other documents' and are named as such. Three lenses (resonance-addressing, fold-kernel,
+PLM/self/K-fast-slow) reported; this document is the synthesis, and every load-bearing claim below
+was re-verified at source by the synthesizer, at the file and line given. Where I could not verify,
+I say **NOT FOUND in scope X** rather than reconstruct.
+
+**My own scratch (DEV, uncommitted, not a foundation artifact):**
+`scratchpad/synth_checks.py` (erosion class, fold schedule, σ_ω depinning),
+`scratchpad/erode_amplitude.py` (the `LIVING_ERODES` re-test, §2.4).
+Both under
+`/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice/9d10b756-0e4b-4c63-828c-66af61a5ab97/scratchpad/`.
+
+**The lead's picture, restated as five claims so each can be adjudicated separately:**
+
+1. Memories are PLMs that persist by power-law decay and are **reawakened by resonance**.
+2. Thought is a standing-wave artifact: residual vibrations re-trigger latent patterns, which push
+   the trajectory around.
+3. Incoming sensory signal is integrated into the same substrate; **K fast/slow is the integration
+   mechanism**.
+4. "Who am I" becomes a **major attractor** — the self as a deep basin.
+5. The compression work's **fold/unfold** (ongoing geometric summarisation) may be the right memory
+   primitive.
+
+Short version of the verdicts: (1) half right — reactivation is right, the *frequency* channel is
+dead and power-law persistence is the wrong mechanism; (2) right about the loop, and the loop's
+failure to close is now localisable to one line of code; (3) right in structure, but the object is
+built and has never run; (4) **backwards** — as specified it is a request for more settling; (5) the
+fold is a genuinely good memory *schedule* and the wrong purchase for the current blocker, but it
+exposed that **we do not currently have a memory kernel at all**.
+
+---
+
+## 1. THE VERDICT ON RESONANCE-AS-ADDRESSING
+
+### 1.1 Headline
+
+> **Frequency-selective reactivation is (i) ALREADY TESTED as routing and FROZEN NEGATIVE, and
+> (iii) FORBIDDEN as addressing on this substrate by a threshold squeeze — with one honest residue
+> that is (ii): it was never tested in the lead's actual framing (cue-triggered reawakening of a
+> dormant pattern), and that framing is not covered by the frozen verdict. The squeeze applies to
+> the residue too.**
+
+The rig is `foundation/experiments/ep_kuramoto/resonance_routing.py`; the prereg is
+`foundation/docs/RESONANCE_ROUTING_PREREG_2026-07-06.md`; results
+`foundation/experiments/ep_kuramoto/resonance_routing_results.json` — read raw by me:
+
+```
+"mode": "verdict"            "TOKEN": "RESONANCE-FAILS"       runtime_seconds: 12213.1
+chance 0.125    attention_ceiling 1.0    memory_only 0.152
+freq_crit 0.13367   fixed_omega_baseline_crit 0.13767   freq_minus_baseline −0.0040
+freq_ord  0.13683   freq_dis 0.13733     interaction −0.00117
+ftle_crit −0.19622  (non-chaotic — the chaos guard PASSED, so this is not a chaos void)
+frac_locked_crit 0.08333
+```
+
+The prereg is verbatim the lead's hypothesis. `RESONANCE_ROUTING_PREREG_2026-07-06.md:75-76`:
+*"substrate-native candidate: **FREQUENCY / RESONANCE routing.** Encode the KEY in a natural
+frequency `ω`, the VALUE in phase. Frequency-matched oscillators phase-lock (Arnold tongue …)"*, and
+`:159-163` lifts the pair primitive to a memory by assigning each key class a distinct natural
+frequency so only the matching trace lies inside the query's Arnold tongue.
+
+**The primitive itself is real** — this is not a case of a broken mechanism.
+`resonance_arnold_demo_results.json` (`ALL_PASS`, a pre-freeze numeric spot check, read raw):
+matched pair `plv 1.0`, inside-tongue `φ* measured 0.6435011088` vs `predicted 0.6435011088`,
+outside-tongue drift `1.2516` vs Adler prediction `1.2490`, tongue boundary `Δω_c = 1.025` vs
+`2K = 1.000`, and 3-oscillator routing `plv matched 0.9934` vs `mismatched 0.0860`. **Arnold-tongue
+selection works. It does not survive contact with a memory medium.**
+
+### 1.2 Why it fails — three reasons, in order of depth
+
+**(a) The medium absorbs the address.** Per-arm `frac_locked` (seeds 101/102/103) from the JSON:
+critical **0.125 / 0.125 / 0.000**, disordered 0.625 / 0.500 / 0.375, ordered 0.125 / 0.500 / 0.125.
+The exhibited pre-gate locking point at the same nominal parameters recorded `frac_locked ≥ 0.5`.
+Smoking gun in the same file: `mean_abs_key_freq_median` at the critical arm =
+**0.417 / 1.122 / 0.656** while the injected addresses were `|ω| ∈ [2.5, 3.5]`
+(`resonance_routing.py:156-158`). The coupled medium dragged the addressed oscillators down to
+12–45 % of their commanded frequency. **The arm that remembers is the arm that cannot hold an
+address; the arm that locks (disordered, K=0.3) is the arm with no memory.**
+
+**(b) The address set was unresolvable by its own criterion.** `_make_addresses`
+(`resonance_routing.py:167-179`) lays `N_KEY_CLASSES = 24` (`routing_check.py:69`) addresses as
+`linspace(2.5, 3.5, 12)` ± permuted. I recomputed the spacing directly: **minimum pairwise gap =
+0.0909** (= 1.0/11, independent of the permutation seed). Adler half-width at the critical arm
+(`K_CRIT = 0.90`, `routing_check.py:84`) is `2K = 1.8`. **Every same-sign address pair sits ~19.8×
+inside its neighbour's tongue.** The band was narrowed to `[2.5,3.5]` to dodge a chaos ceiling
+(`resonance_routing.py:156-157` comments); that dodge destroyed resolvability.
+
+**(c) ★ The stored trace carries no frequency tag — this is the deep one.** `_omega_vector`
+(`:260-264`) sets `om[KEY_IDX] = OMEGA_KEY[k]·OMEGA_SCALE` and **zero everywhere else**. The
+100-site internal reservoir where the trace actually lives is an `ω = 0` medium. A phase
+configuration in an `ω = 0` medium has no natural frequency to be matched *against*: the query's
+tongue has nothing frequency-labelled to select *between*, so it can only entrain the whole medium
+or none of it. **Our memories are phase configurations, not frequency-labelled populations. Writing
+an address into a *drive* does not label a *trace*.**
+
+### 1.3 ★ The σ_ω squeeze — the threshold, derived and measured
+
+If you try to fix (c) by giving the *stored* population heterogeneous natural frequencies, you hit a
+two-sided constraint that is one number.
+
+**Derivation.** Kuramoto coupling depends only on phase differences, so a *uniform* ω is removed
+exactly by `θ → θ − ωt`: uniform ω is pure gauge and carries zero information — which is precisely
+why the record's "ω is a control, not a mechanism" is correct. *Heterogeneous* ω cannot be
+transformed away. Linearising about a stored minimum `θ*`: `L(θ*) δθ = Δω` with `L = Hess H(θ*)`, so
+`δθ = L⁺Δω` and `E‖δθ‖² = σ_ω² Σ_k λ_k⁻²` — soft-mode dominated. The basin survives, shifted, until
+the required bond current exceeds what the couplings can supply; then it depins into a running
+state.
+
+**★MINE (`scratchpad/synth_checks.py`, DEV scratch, one seed, L=22 XY torus = 484 sites, K=0.9 —
+the same geometry as the certified N2 substrate; uniform ground state):**
+
+| quantity | measured |
+|---|---|
+| `λ_min` (grounded Hessian) | **0.07291** (λ_max 7.2000) |
+| linear-response gain `δθ_rms / σ_ω` (20 draws) | **1.4609** |
+| `‖θ̇‖_rms` under `θ̇ = ω − ∇H`, 20 000 steps, dt=0.01 | σ_ω ≤ 0.5 → **0.000000 (PINNED, machine zero)**; 0.7 → 0.0753; 1.0 → 0.3098; 2.0 → 1.338; 3.0 → 2.418 |
+
+Cross-checking against the substrate's own certified basin geometry —
+`IMAGINATION_2026-07-20.md:32` reports the 8 certified basins have **min pairwise phase distance
+0.260**, median 1.253 (read at source) — gives:
+
+> **σ_ω at which the ω-induced shift equals the MIN inter-basin distance = 0.260/1.461 = 0.178.**
+> **σ_ω at which it equals the MEDIAN = 0.858.**
+> **σ_ω at which the substrate depins entirely = between 0.5 and 0.7.**
+
+**Two scope flags, both against my own number.** (i) This is a *uniform-state* Hessian on a clean
+torus; the actually-certified multi-basin cells are much softer —
+`wt-bridge-su2/docs/REFEREE_SUBSTRATE_PROBES_2026-07-17.md:97-98` gives two-ring
+`lambda_min_range = [0.001, 0.0056]` (K=0.3) and `[0.0042, 0.0138]` (K=0.9), i.e. **5–17× softer at
+K=0.9** than my 0.0729, so their response gain is larger and their ceiling *lower*. (ii) It is one
+seed and one geometry.
+
+**Independent confirmation from a frozen artifact.** `foundation/docs/OMEGA_VEHICLE_TEST_2026-07-04.md`
+(VERDICT: PARTIAL; 63 cells, 3 seeds × 3 anchors × 7 σ_ω): at `:132-136`, with onsite anchor
+`a = 0.25`, the PINNED count is 9/9 cells at σ_ω ∈ {0, 0.1, 0.25}, **1/9 at 0.5, 0/9 at 1.0 and
+above** (`:80-82`), and the doc names the cause: *"A sharp threshold at σ_ω ≈ a = 0.25 (the
+single-oscillator Adler unpinning)"*. Its headline is `:38-39`: *"the depinning goes **PINNED →
+CHAOS, skipping the clean racetrack**"*.
+
+> **★ THE SQUEEZE. For the frequency channel to SELECT, σ_ω must be large enough that the medium
+> cannot absorb the address into a static shift — i.e. above the depinning threshold. For the stored
+> basins to SURVIVE, σ_ω must stay below it. These are the same number. Selectivity begins exactly
+> where the basins end.**
+
+That is not a tuning problem, and it is the same statement as commit `9d34617`'s own summary of the
+verdict ("the coupling fights the address"): the rig measured the trade-off, nobody had named it.
+**Two independent measurements — mine and OMEGA_VEHICLE's — put the memory-safe ceiling on σ_ω at
+O(0.1–0.5) on this class of substrate.**
+
+### 1.4 ★ A live consequence for the production engine (flagged, not adjudicated)
+
+`lattice_engine/src/encoding.rs:20-23` (read):
+
+```rust
+pub fn token_to_phase(token_id: u32) -> f32 {
+    let frac = (token_id as f32 * PHI) % 1.0;
+    frac * TAU                      // a PHASE in [0, 2π)
+}
+```
+
+`organism.rs:267-273` (read, verbatim comment included):
+
+```rust
+let drive = encode_token_drive(token_ids, l1_n_active, self.config.l1_bands);
+// Drive injection: set L1 natural frequencies from token phases.
+// The HighPerfLattice omega field is the drive target.
+for i in 0..inject_len { self.l1.omega[i] = drive[i]; }
+```
+
+and the integrator consumes `omega[i]` as a **frequency** (`parallel.rs:3791` etc.: `let mut drift =
+omega[i]; … theta_i + drift*dt`). So the live organism path writes a low-discrepancy **phase** into
+the **natural-frequency** slot. The spread of a uniform `[0,2π)` variable is `2π/√12 = 1.8138`
+rad/step — **~3× the depinning threshold and ~10× the basin-confusion threshold measured above.**
+
+Two honest qualifications: the engine graph is not the L=22 torus, so this is a cross-substrate
+extrapolation; and the alternative writer (`parallel.rs:2728`, `self.omega[i] = alpha_l *
+self.omega_external[i]`) *overwrites* it — but that path only runs behind `--internal-drive`
+(`train_metal.rs:1459` default `false`, `:1829`, `:3862`), so in the default organism path the hash
+stands. `encoding.rs:70` describes the object honestly as *"a semantically-blind golden-ratio hash of
+token IDs"*. **Candidate latent defect: L1's phase basins may be continuously scrambled by the token
+drive. It deserves its own probe; it is not adjudicated here.**
+
+### 1.5 ★ KEY OR WIRE — addressing only, or generation too?
+
+**Addressing only. Say it plainly.** Arnold-tongue entrainment *selects* a population that already
+has the matching ω. There is no term in `φ̇ = Δω − 2K sin φ` that creates an attractor. Resonant
+addressing is a **read** primitive.
+
+**The compositional escape hatch, assessed at full strength and then bounded.** Two co-active
+frequencies genuinely produce new spectral content — a beat at `ω₁ − ω₂` present in neither parent.
+That is the strongest form of the generation claim and it is not silly. But on *our* substrate the
+memory and the readout are **static phase configurations**, so a beat is a transient, not a basin.
+And the program has already measured what happens to transiently-available novel states:
+`IMAGINATION_2026-07-20.md:65-66` — **DEFORM-OPENS YES** (1–9 novel certified tuples per ladder),
+**DEFORM-PERSISTS NO (0/16 real ladders)**; `:104` *"Novel minima exist only while the …"* couplings
+are deformed. Even granting beats their full generative power, the substrate cannot keep what they
+open.
+
+### 1.6 ★ Was resonant co-activation the mechanism behind 0-for-936? — **NO. Verified.**
+
+This correction matters and it is in the lens's favour. I read the rig
+(`coherence-lattice-compression/scripts/analysis/imagination.py`). Composition was neither
+coupling-strength routing nor resonant co-activation:
+
+```python
+def compose_partswap(pack, X, Y):           # :108-118  — a spatial SPLICE
+    th = X["theta"].copy(); th[Bsites] = Y["theta"][Bsites]; th[lower] = Y["theta"][lower]; return th
+def compose_blend(X, Y, a=0.5):             # :121-123  — a CIRCULAR MEAN
+    return np.angle((1-a)*np.exp(1j*X["theta"]) + a*np.exp(1j*Y["theta"]))
+```
+
+Both produce a **static per-site phase vector**, delivered by `steer()`
+(`foundation/experiments/n2_strict_minima/steer_integration.py:251-272`), whose own docstring calls
+it a *"Transient content-addressed write pulse … then release + relax"* implemented as
+`g = g + kappa*np.sin(theta - p)` inside a step whose Lipschitz bound folds in κ so that it is a
+**STABLE contraction**.
+
+> **So: 0/936 does NOT falsify resonant composition. It never tested it.** The lens is right and I
+> confirm it at source.
+>
+> **But 0/936 is not the binding constraint either.** The binding constraints are (1)
+> `RESONANCE-FAILS` — the frequency channel does not carry even *retrieval* here; (2) the σ_ω
+> squeeze of §1.3; and (3) `DEFORM-PERSISTS 0/16` — collapse-to-catalogue is a property of
+> *relaxation onto a fixed landscape*, not of the cue format. Change the cue to a frequency and the
+> landscape is still the landscape.
+
+One further note against my own interest: `steer()` is a contraction to a fixed point — structurally
+the operator the resonance prereg's own amendment identified as damping ω and forbidding limit
+cycles (`resonance_routing.py:219`: the anchored map was *"a CONTRACTION map (FTLE ~ −1.3 at every
+OMEGA_SCALE)"*). **Resonance cannot even be expressed on the composition rig's actuator as built.**
+Any resonant-composition test needs the free-running operator — a new rig, not a flag.
+
+### 1.7 Is this the program's first candidate KEY?
+
+**As frequency: no.** As frequency it is a wire that the medium cuts, and the σ_ω price of making
+the wire audible is the basins themselves.
+
+**But the lead's sentence survives with one word changed, and that version has a measured 1.000.**
+The mechanism he is describing — *signals coming in trigger the stored patterns they resemble* — is
+**content resonance**, i.e. selection by overlap with the current state, and this program has
+already measured that selector working untrained:
+`CONTEXT_INFERENCE_2026-07-21.md:35-48` (read raw) — untrained cosine content-addressing selects the
+correct segregated store at **0.999 (correlated ρ=0.5) / 1.000 (decorrelated)** vs a random-selection
+floor of 0.127 and a shuffled-key null beaten by **+0.827 [+0.764, +0.889]** (8 seeds, CI90);
+`CAN_INFER` fires in both regimes.
+
+Meanwhile the engine's actual reactivation channel is **content-blind**:
+`parallel.rs:2546-2578` `compute_d_replay` chooses its target snapshot by **capital-weighted
+sampling** (`weighted_replay_index`, `π_k ∝ C_k`, `:2582-2598`) or **seeded uniform random**
+(`:2559-2566`), and the current state θ enters *only* through the pull `d[i] = β·sin(snap[i] −
+θ[i])`. **The memory that reawakens is chosen by its own quality or by chance, never by resonance
+with the present thought.**
+
+> **Stated at exactly its true scope: resonance-as-addressing is not a key. Content-similarity
+> addressing is a *measured working selector* (0.999–1.000, untrained, one rig, off-loop) that has
+> never been wired into any reactivation path. That is a candidate key-shaped component, and it is
+> not yet a key, because a selector is not a destination: it can only reach states already stored.
+> The destination problem is untouched by all of this.**
+
+---
+
+## 2. THE FOLD AS KERNEL
+
+### 2.1 The schedule, from the code
+
+`llama.cpp/src/llama-fold-state.h:149-193` (`evict_oldest`, read in full). Each evicted token becomes
+a level-0 bin (`mass=1`, `sum_k`, `sum_v`, `sum_pos`) pushed at the young end; then
+`while (bins.size() >= 2 && bins[back].level == bins[back-1].level) merge`, where `merge`
+(`:66-80`) is **elementwise addition** with `level += 1`. That is a binary counter: after M
+evictions the bin sizes oldest→newest are exactly the set bits of M descending, and
+`n_bins = popcount(M)`. **★MINE: verified by direct port for M ∈ {1,2,3,7,8,100,255,256,1000,4095,4096}
+— exact match** (`synth_checks.py`).
+
+The read (`llama-kv-cache-fold.cpp:694-701`): each bin is uploaded as one ordinary cache cell
+carrying `mean_k = sum_k/mass`, `mean_v = sum_v/mass`, roped at the fractional `rep_pos =
+sum_pos/mass`; the mask adds `+log(mass)` (`:369`, `:953`: `bin_log_mass[b] = logf(mass)`).
+
+### 2.2 There are TWO kernels, and neither is exponential
+
+Because `mass` is exact and enters as `+log mass`, a bin contributes `mass·exp(q·mean_k/√d)` — a
+first-order (Jensen) estimator of `Σ_i exp(q·k_i)`. Therefore:
+
+| kernel | what it weights | w(age) |
+|---|---|---|
+| **aggregate / mass** | total attention mass attributable to age-`a` tokens | **w ≡ 1. Exactly flat, forever.** The fold never forgets *magnitude*. |
+| **linear-response / identity** | `∂(read)/∂k(t−a)` = `1/mass` of the containing bin | **w(a) = 1/m(a)** with `m(a) = Θ(a)` → **power law, exponent 1** |
+
+**★MINE (`synth_checks.py`), on the ported schedule:**
+- `m(a) > a/2` in **200 000 / 200 000** random `(M, a)` draws — **zero violations**. Hard lower bound.
+- Mean `log2(m/a)` ∈ [0.887, 1.038] across `a ∈ {1, 16, 256, 4096, 65536}` — geometric mean
+  `m ≈ 2a`; the distribution of `m/a` is scale-invariant.
+- Take the exponent as **1** from the `m = Θ(a)` bound, not from a log-log fit — the staircase
+  structure contaminates fits.
+
+**★ The fold is NOT a convolution kernel.** The profile is violently non-stationary in absolute
+time. At `M = 999 999` (12 bins) the youngest folded token sits in a bin of mass **1**; at
+`M = 786 432 = 0b11000…` there are only **two** bins (524288, 262144) and **every age from 1 to
+262 144 sits in one bin of mass 262 144** — `w = 3.8e−06` uniformly, including the token folded one
+step ago (both verified in `synth_checks.py`). Right after a big merge the fold's recent-past
+resolution collapses by five orders of magnitude and then recovers.
+
+> **Class: piecewise-constant hierarchical, envelope a power law of exponent exactly 1 (`w ~ 1/a`,
+> log-divergent ⇒ no finite memory timescale), and a two-time kernel `w(t,s)` — a time-varying
+> filter clocked by the token counter, not `w(t−s)`.**
+
+### 2.3 The realizability adjudication — three answers, do not collapse them
+
+**(a) Is the response kernel a finite sum of exponentials?** **No.** `w(a) ~ 1/a` has no rational
+Laplace transform. It clears the exponential-realizability trap *as a kernel*.
+
+**(b) Does the state grow?** **Yes in the mathematics, NO as shipped.** `n_bins = popcount(M) ≤
+log₂T + 1` is unbounded, so no fixed-dimension ODE realizes it for all time — **but**
+`llama-kv-cache-fold.h:59`: `static constexpr uint32_t FOLD_BINS_MAX = 24; // popcount bound:
+supports 2^24 folded tokens`. The shipped runtime is a finite ≤24-level filter. Anyone arguing "the
+fold's state grows without bound, therefore it escapes" is describing the paper fold, not this code.
+
+**(c) Does it therefore escape?** **Necessary-not-sufficient, and it is the wrong purchase for the
+current blocker.** Three reasons, descending:
+
+1. **The fold supplies no gain.** `RECURSION_AND_UNIFICATION_2026-07-27.md:126-127` (read):
+   *"Round-trip time is necessary and not sufficient; gain is necessary and not sufficient. **You
+   need both.**"* The fold's read is a deliberately *unbiased* estimator of stock attention;
+   averaging is a contraction and `mass` only restores the gain stock already had. **The fold is
+   exactly the half of the recipe we already have and none of the half we don't.**
+2. Non-realizability removes an obstruction; it does not prove non-settling. (The heat equation is
+   infinite-dimensional and settles.)
+3. **The escape half is no longer the wall.** The same doc records that the delay rig *did* escape
+   and produced a two-hemisphere clock with zero content-conditioning; the gap it localises is
+   **what the loop transmits**. A heavier kernel does not address that.
+
+**★ The one place the fold IS on target — and it is not the trap.**
+`RECURSION_AND_UNIFICATION_2026-07-27.md:139-143` names a real constraint: *"a **window**-based seam
+must grow with the slow timescale or the delay escape dies with it (`win_crit.py`: `Γ_crit`
+saturates in `τ₂` provided `w/τ₂` is held fixed)"*. The fold's structure is exactly `w/τ = const` —
+resolution ∝ age is the unique schedule that holds window/timescale fixed at *every* timescale
+simultaneously, at O(log T) state. And where a discrete delay transmits **one snapshot**
+`x(t−τ_d)`, a fold transmits **~log T moment summaries at geometrically spaced ages**. If the wall
+is that the loop transmits nothing content-dependent, *that* is the argument worth making. **Stated
+as a hypothesis; no evidence.**
+
+### 2.4 ★ OUR OWN EROSION LAW — it is not a memory kernel, and `LIVING_ERODES` is an artifact
+
+`coherence-lattice-compression/scripts/analysis/k_carrier.py:245-251` (verbatim):
+
+```python
+def living_K_step(K, dt=0.05, eta=0.3, r=1.0):
+    Kn = np.linalg.norm(K) + 1e-12
+    c = 2.0 / (r * R0_KBKT)                    # fixed point at |K|~R0 band (canon 0.30320246)
+    return K + dt * eta * (c * R0_KBKT * (K / Kn) - 2.0 * K / r)
+```
+
+`c·R0_KBKT = (2/(r·R0))·R0 = 2/r` — **`R0_KBKT` cancels identically.** The map is
+`K + dt·η·(2/r)(K/‖K‖ − K)`: a pure radial rescale.
+
+**★MINE (`synth_checks.py`), 64×64 symmetric K:**
+- `cos(K_400, K_0) = 0.9999999999999999`, `1 − cos = 1.11e−16`; elementwise ratio spread **1.56e−16**.
+  **The stored imprint direction is preserved to machine precision. No content is eroded — ever.**
+- Fixed point `‖K‖ = 1.000000000` from starts {0.05, 0.30, 0.30320246, 1.0, 5.0, 50.0}. **The
+  docstring and `K_CARRIER_2026-07-22.md:68` ("CLR homeostasis toward the `R₀(K_BKT)=0.30320246`
+  band") do not match the code**; the fixed point is `r = 1.0`. Flagged as a doc/code mismatch, not
+  adjudicated as to which was intended.
+- `d‖K‖/dstep = 2ηdt(1 − ‖K‖)`: predicted −0.030000000 at ‖K‖=2, measured −0.030000000.
+  Closed form `‖K‖_t = 1 + (‖K‖₀−1)·0.97^t`, `τ_e = 32.8` steps.
+
+> **Class: dimension exactly ONE, pure exponential — the maximally finitely-realizable kernel there
+> is. And it is not a forgetting kernel at all: it is a scalar amplitude homeostat.** On the fold's
+> taxonomy it is neither of the fold's two kernels; it is a third thing (global gain relaxation)
+> that leaves both mass-structure and identity untouched.
+
+**★ NEW RESULT — `LIVING_ERODES` is an amplitude artifact of the readout.** `K_CARRIER_2026-07-22.md:68-73`
+reports recall 0.755 → 0.681 after τ=40 living steps (Δ CI90 [−0.116, −0.037]) and concludes the flow
+*"gently washes out"* the imprint. Given exact direction preservation that cannot be structural
+forgetting: with `‖ΔK‖_F = 13.9` (`K_CARRIER_2026-07-22.md:22`) the trajectory is 13.9 → 4.81 at
+t=40, a 2.9× drop in *global coupling amplitude*, while `rk2_functional` (`k_carrier.py:75-82`)
+decodes by settling a completion under K with **fixed `ITERS=400`, `DT=0.15`** (`:56-57`) — i.e.
+scale-sensitive by construction.
+
+I re-implemented the Q3 living arm at its own constants (N=24, P=6, CUE_FRAC=0.4, CUE_SIGMA=0.25,
+ITERS=400, DT=0.15, τ=40, `GT.hebb_J` / `GT.complete` imported verbatim from `git_transfer.py`) and
+added the one arm the original lacks — **renormalise the eroded K back to `‖K₀‖` before the probe**
+(`scratchpad/erode_amplitude.py`, 6 seeds × 3 reps × 6 patterns):
+
+```
+seed0: ||K0||=12.36 ||K40||=4.360 cos=1.000000000000  frozen=0.778 living=0.778 renorm=0.778
+seed1: ||K0||=13.61 ||K40||=4.730 cos=1.000000000000  frozen=0.889 living=0.722 renorm=0.889
+seed2: ||K0||=13.72 ||K40||=4.761 cos=1.000000000000  frozen=0.667 living=0.667 renorm=0.667
+seed3: ||K0||=14.21 ||K40||=4.906 cos=1.000000000000  frozen=0.889 living=0.722 renorm=0.889
+seed4: ||K0||=13.94 ||K40||=4.826 cos=1.000000000000  frozen=0.667 living=0.611 renorm=0.667
+seed5: ||K0||=13.02 ||K40||=4.554 cos=1.000000000000  frozen=0.722 living=0.722 renorm=0.722
+MEANS  frozen=0.769   living=0.704   living_renormalised=0.769   (chance 0.167)
+```
+
+**Renormalisation recovers the frozen accuracy exactly, in 6/6 seeds.** My reimplementation
+reproduces the original's effect size (Δ = −0.065 here vs −0.074 there) and then annihilates it with
+one scalar. **Scope: this is a re-implementation at matched constants, not a re-run of the original
+rig — the original should re-run its own Q3 with the renormalised arm to make it a correction of
+record. But the algebra (`cos = 1.0` to 1e-16) means the outcome is not in serious doubt.**
+
+### 2.5 Is our erosion law a design defect? — Yes, in two distinct ways
+
+1. **We do not have a memory kernel.** The only decay laws in the stack are `−2ηλK` in the CLR
+   (`clr.rs:4`) and this scalar homeostat. Neither forgets *structure*. The power-law that does
+   exist in the engine decays **question age**, not memories: `parallel.rs:107` `α_q(t) = (age+1)^(−γ)`,
+   γ=0.7 from Exp 80, consumed in `effective_strength_calc` (`:123-127`).
+2. **A gain homeostat in a loop is a gain *controller*.** `living_K_step` pins `‖K‖ → 1` regardless
+   of content. In any seam whose loop gain `Γ` depends on `‖K‖`, this law *pins Γ at a constant* —
+   which given §2.3's "you need gain **and** delay" is a load-bearing design fact, not a detail. It
+   could equally enable the escape (if it pins `Γ > 1`) or kill it (if `Γ < 1`), and nobody has
+   checked which. **This is the single most actionable line in this section.**
+
+---
+
+## 3. UNFOLD AND THE CONJUGATION WALL
+
+### 3.1 What makes unfold work: nothing was thrown away
+
+`llama-fold-state.h:91-99` and `:152-164` (read): when `retain` is set, **every** evicted token's
+exact content-frame `k`, `v` (f16) and `pos` (f32) are copied to `ret_k`/`ret_v`/`ret_pos` before the
+fold. The header says it outright: *"Additive host-side copy — bins are unchanged."*
+
+Confirmed by the footprint: `LIVING_CACHE_PROTOTYPE_2026-07-17.md` §C reports the retained store at
+**165.0 MB vs 172.2 MB raw full KV** — the side-channel is **96% of the uncompressed history**, and
+the doc names it *"the O(T) recall tax"*.
+
+**The fold's invertibility is therefore zero.** What the additive monoid buys is exact *removal*:
+`unfold_bin_adjust` (`llama-kv-cache-fold.cpp:908-933`) subtracts a row from its bin with `sign=−1`,
+legal only because the retained copy supplies the element to subtract. **Group structure gives clean
+surgery, not recovery.**
+
+### 3.2 Does the fold keep a FRAME/index that our SU(2) write discards? — Yes, and the experiment came back NULL
+
+The runtime has exactly the architecture one would hope for: content stored **pre-RoPE and pre-RR**,
+`pos` stored beside it, the frame re-applied at read (`host_rope_row` then `host_rr_row`, `:897-899`),
+RR quotiented by cosine invariance (`:1938`: *"RR is orthogonal so cosine is invariant"*), and an
+env-gated **de-conjugated** matching mode (`LLAMA_FOLD_UNFOLD_CONTENT_FRAME`, `:1633-1645`) whose
+stated purpose is to remove the relative RoPE rotation between a late question and an early fact.
+
+`FOLD_ADDRESSING_2026-07-20.md:22-23` measured it head-to-head, 25 cells paired on identical prompts:
+
+> **CONTENT-FRAME: NULL.** Unroped-frame comparison changed mean best cosine by **−0.001**
+> (0.4433 vs 0.4443) and produced **byte-identical generations in 25/25 cells. RoPE was never the
+> barrier.**
+
+What *did* move was the threshold: τ 0.52 → 0.40 recovers 22/25 (`:47-49`), and `top1-on-needle =
+0.971` even in the failing baseline (`:42`) — **the ranking was already right and the absolute gate
+was wrong.**
+
+### 3.3 Honest transfer verdict
+
+**Unfold does NOT name a fix for our conjugation wall.** The one direct test of de-conjugation on
+this stack is null. Scope it in both directions:
+
+- **Against the transfer:** RoPE is abelian, position-parameterised, and near-identity in its
+  low-frequency subspaces — a *weak* conjugation. Its null does not refute the SU(2) case, where the
+  established result is that de-conjugated bits read **1.0000 at L=3,4,5** while raw pairwise bits
+  sit at chance (0.5139/0.5111/0.5004). Those are different animals.
+- **Against re-using its numbers:** `CAPABILITY_REGISTRY_2026-07-24.md:140` (CAP-036) is explicit —
+  *"★ **Content-addressing was NEVER demonstrated**; the first uncontaminated measurement is
+  **NULL** … Do not carry fold-KV results into substrate claims."* The `FOLD_ADDRESSING` *absolute*
+  numbers are downstream of that contamination. **My inference (labelled as inference): the −0.001
+  content-frame result is the more robust part of that document, because it is a paired A/B on
+  identical prompts, so a shared sink-row bias cancels in the difference. The absolute 0.44 cosines
+  and the τ=0.40 recovery do not survive CAP-036; the paired null plausibly does.**
+
+**★ And the sharpest structural difference, which decides the transfer:** the fold's failure was a
+**gate** failure (rank was right at 0.971, threshold was wrong). Ours is a **rank** failure (raw bits
+at chance). *They are not the same wall.* A relative/z-scored gate — the runtime has one already,
+`unfold_hit::z()/margin()/ratio()`, `llama-kv-cache-fold.h:186-190` — fixes a threshold problem and
+does nothing for a rank problem. **Do not import it as a fix for the reading wall.**
+
+**What does transfer, smaller and different:** *store the frame label beside the content and
+re-apply it at read.* In the fold that costs O(d) per row (the whole retained KV); **in our setting
+it is one group element per site — a running gauge register — and the established
+"de-conjugated bits read 1.0000" says the reader wants exactly that.** The fold does not prove this;
+it is an existence proof that the architecture is implementable and cheap when the frame is a label
+rather than a re-encoding.
+
+---
+
+## 4. THE SELF-AS-DEEP-BASIN PROBLEM
+
+### 4.1 Replay polishes; it does not carve. This is algebra.
+
+`DRIVE_PRINCIPLE_AND_L2_2026-07-24.md` §2 (read at source) settles it:
+
+- **RESULT 1** (`:145-153`): with `E = −Σ K_ij cos Δ_ij`, `∂E/∂K_ij = −cos Δ_ij`, so Hebbian
+  `K̇ = η cos Δ` **is** `−η ∂E/∂K` identically; with decay, the joint `(θ, K)` field is the exact
+  flat-metric gradient flow of `E_aug = E + (λ/2)ΣK²`. Measured: max per-step **rise** of `E_aug` =
+  **+9.095e−13** (roundoff), and learning made settling **12 % faster**.
+- **RESULT 2** (`:185-192`): the CLR itself, at **any** timescale ratio, is a Riemannian gradient
+  flow of `Φ = E + Σg(K)`; verified against `clrDrift` to **1.110e−16**, cross-partial ratio
+  0.319290 vs `η·R₀(K)` 0.319290 exactly. **Slowness is not an escape.**
+- **RESULT 3, CO-VANISHING** (`:243-252`): `I_H = −H/H_max` ⟹ `Ṁ ∝ ΔI_H ∝ ‖θ̇‖²`, so any
+  `ΔI_H`-gated rule — *including `l2_self.md`'s Meta-CLR* — has the phase-settled state as an
+  **exact fixed point of the joint system by construction**. *"A coherence-gated rule can never be a
+  source of motion; it can only be a consequence of one."*
+
+The mechanism sentence the lead's question needs: learning fires only while coherence is rising,
+i.e. only while the state is falling into a basin; the update strengthens the bonds satisfied there;
+**that deepens the basin currently being fallen into** — and the decay compounds it, since unvisited
+bonds decay, the landscape sparsifies, and *there are fewer places to go*.
+
+### 4.2 Would L2's self-concept mechanism as specified make thinking harder? — **Yes. Plainly yes.**
+
+Three independent confirmations, one of them the paper's own.
+
+1. **The paper indicts itself.** `papers/current/hybrid_lm/l2_self.md` — `Definition 5.1` (`:513`)
+   defines a self-concept as a **stable fixed point** `dΨ*/dt = 0`, `Re λ_max(J) < 0`;
+   `Definition 5.2` (`:587-589`) defines identity stability as
+   `min over PLMs of (basin_depth × basin_width)`; and ten lines later, `:597`, **"Pathological
+   Cases … 2. Rigidity: One extremely deep PLM. Unable to adapt or grow. Stuck."** *The asymptote of
+   the specified learning rule is the pathology named on the same page, and nothing in the
+   mathematics distinguishes "healthy moderately deep" from "rigid" — only the prose does.* And
+   `Theorem 4.1` (`:350-354`) proves Meta-Coherence Ascent by *"Kuramoto dynamics on a lattice with
+   bounded noise is gradient descent on H"* — **L2's success criterion IS settling.**
+2. **An internal inconsistency worth flagging to the lead.** §5.2.3 "Narrative PLMs" claims these
+   *"encode trajectory structure, not just position"* (`:549`). But `Definition 5.1` requires a
+   fixed point. **A fixed point stores a position; it cannot store a trajectory.** The one PLM class
+   that would carry the lead's "stream" is definitionally excluded by the definition it is filed
+   under.
+3. **Measured on our own carrier.** `SUBSTRATE_FRONTIER_2026-07-24.md:384-394` (read): the NDS-0
+   carrier is a phasor Hopfield matrix; 600 random starts → **exactly 4 fixed points, basin
+   fractions 0.280 / 0.273 / 0.225 / 0.222, zero spurious states, zero glassiness**; §5c's verdict —
+   *"Does 'find a carrier with ≥3 stable basins' structurally select AGAINST itinerancy? — **YES.
+   Plainly yes**"*, and *"the NDS-1 negative was co-determined at carrier-selection time, before any
+   mechanism was chosen"* (`:413`). Four deep basins partition the whole torus into quarters; there
+   is nowhere to go that is not inside one.
+
+> **"Self = deepest attractor" is, in this framework, a proposal to build the largest possible hole
+> and then ask the system to climb out of it.** The failure is not philosophical: a Lyapunov-descending
+> law + a depth-increasing learning rule + a success criterion that *is* depth leaves no degree of
+> freedom for motion.
+
+### 4.3 Is there an archive formulation of a self that is NOT a deep basin?
+
+**Three partial candidates, all in `DRIVE_PRINCIPLE_AND_L2_2026-07-24.md`, none complete:**
+
+1. **Self as a slow field that watches and biases, and ASCENDS.** §3.4 (`:401-410`): CARVE-1's
+   `(ψ, g, m)` — an antisymmetric bond connection plus low-pass traces of what each bond has been
+   doing — *"is a minimal L2 … It differs from `l2_self.md`'s L2 in exactly one character: **it
+   ascends**."* Crucially it **does not co-vanish**: at `θ̇ = 0` the bond quadrature `Σσ²` is
+   generically nonzero. That is the one property every "carve as it learns" design must have.
+2. **Self as a property of a LOOP rather than a state.** §3.2 (`:303-333`): the L1↔L2 loop is
+   non-gradient because L2 descends `H⁽²⁾` while `⟨∂E₁/∂Ψ, Ψ̇⟩` has no forced sign; the loop admits a
+   joint Lyapunov function **iff** the inter-layer maps are weight-tied, and nothing ties them.
+   Further, `l2_self.md`'s upward map is a trajectory-*window* functional (`TrajectoryBuffer(window=3600)`),
+   so the joint state is `(Θ_{[t−τ,t]}, Ψ)` — **a delay system**, breaking LaSalle's flow-group
+   hypothesis structurally. **This is the same escape as the established GAIN+DELAY result arriving
+   from a completely different direction, and it is the strongest thing in the paper.** Caveat the
+   paper inflicts on itself: the escape term is `O(1/τ₂)` — though
+   `RECURSION_AND_UNIFICATION_2026-07-27.md:132-143` corrects even that, showing `τ` cancels under a
+   τ-weighted candidate function and relocating the objection to *window scaling*.
+3. **Self as a deficit functional rather than a target point.** §3.3 (`:396-400`): define a question
+   by a *local deficit computable from state alone* rather than a target `u*_Q`. Honest: this is
+   NDS-1's satisfied-bond depletion — **already run, escape but no direction**.
+
+**NOT FOUND**, having searched `foundation/docs/` (233 files), `papers/current/`, and the full
+`coherence-lattice-compression/docs/analysis/` tree: **any document formulating the self as an
+invariant of the trajectory distribution, a conserved quantity, or a slow manifold rather than a
+point in state space.** ("Witness" in `foundation/` occurs only as a Lean proof-witness — a glyph
+collision. `l2_self.md` §6's witness is itself a fixed point, and
+`lattice_engine/docs/PHYSICS_GAP_REVIEW_2026-06-24.md:114` records *"L2 self-observation (no code
+exists)"*.)
+
+> **The gap is nameable and unclaimed: nobody in this corpus has written down a self that is not a
+> point.** That is a *design* opening, not a result, and it is the most interesting thing the lead's
+> question exposed.
+
+---
+
+## 5. THE BUILT / BUILT-BUT-OFF / ABSENT CHAIN
+
+The lead's loop, link by link. Every row verified at the cited file:line this session unless marked.
+
+| # | Link | Status | Evidence |
+|---|---|---|---|
+| 1 | Incoming signal enters the substrate | **BUILT + LIVE** — but as a meaning-blind hash written into ω | `organism.rs:267-273`; `encoding.rs:20-49` |
+| 1b | …carrying semantic structure | **BUILT, NO CALLERS** | `encoding.rs:95` (`encode_l0_phase_drive`), `:307` (`DistributedDriveEncoder`) |
+| 2 | Self-feedback: the thought stream re-entering as its own input | **BUILT, DEFAULT-OFF, INFERENCE-ONLY** — GapMonitor behind `--gap-monitor`, `generate_metal.rs:291` default `false`, called `:2126`; 10 mentions in `train_metal.rs` | `gap_monitor.rs`; `generate_metal.rs:171,291,471,2126` |
+| 2b | ★ …and even when on, it supplies no destination | **STRUCTURAL** — `gap_monitor.rs:23`: the seeded question's **`target_phase = current L1 theta`**. The one endogenous question organ points at where the system already is | `gap_monitor.rs:23` (read verbatim) |
+| 3 | Resonant reactivation of latent stored patterns | **SPLIT.** Flash content-addressed retrieval: **BUILT + WIRED**, keyed on an L0 hidden coordinate, with the fingerprint key *"at chance for retrieval"* and the payload reaching output only as a KL distillation target (RELAYED from `PHYSICS_GAP_REVIEW_2026-06-24.md:76-84`, not re-opened by me). Lattice-side replay: **BUILT, DEFAULT-OFF, AND NOT RESONANT** — capital-weighted or uniform-random | `parallel.rs:2546-2598` (read); `fields.rs:886` `enabled: false` |
+| 3b | Partial-cue pattern completion to *held* states | **BUILT + MEASURED** — minimal winning cue = 54-site band + clamp + ~11 medium sites = **2.6 % of medium bulk, 14.7 % of state**; best cell **1.000** (the full-write ceiling) | `LIVING_MIND_STEERING_2026-07-20.md:18-25,43-47` |
+| 4 | Reactivated patterns push the trajectory | **BUILT, MOSTLY GATED** — `InternalDriveConfig::default()` has `enabled: false`, `alpha_wander: 0.0`, `alpha_question: 0.0`; reachable only behind `--internal-drive` (`train_metal.rs:1459` default false, `:3862`) | `fields.rs:886-889`; `train_metal.rs:3848-3862` |
+| 5 | Trajectory writes back into the medium (fast K) | **BUILT + LIVE — and it is a second descent** | `clr.rs:4,14-17`; `DRIVE_PRINCIPLE_AND_L2 §2.1-2.2` |
+| 6 | Some of it consolidates into slow K | **BUILT, `rate: 0.0`, AND NO PRODUCTION CALL SITE** | `fields.rs:315-368` (rule), `:1109` `rate: 0.0, // DISABLED by default`; `:170` `k_slow: vec![0.0; n_edges]` |
+| 6b | ★ …verified: every call site is a unit test | `grep -rn "\.consolidate(\|consolidate_l0_k_fields\|consolidate_bridge_pin" --include="*.rs" src/` returns definitions plus `fields.rs:1220-1477` (inside `#[cfg(test)]`, opens `:1155`) and `metal_transformer.rs:4471-4631` (inside `#[cfg(all(test, feature="native-metal"))]`, opens `:4326`). **No CLI flag, no config plumbing, no binary caller.** | run this session |
+| 6c | …and where consolidation *was* measured, it failed | `TWO_VARIABLE_SUBSTRATE_2026-07-21.md:27-28`: **`CONSOLIDATION_SURVIVES` NO** (both arms); **`REHEARSAL_LOAD_BEARING` NO** — *"interleaved replay did not rescue consolidation — it erased both novel and catalogue"* | read at source |
+| 7 | Consolidated structure shapes where the trajectory goes next | **PARTIALLY ABSENT** — `k_total = clamp(k_slow + k_fast)` is a static additive bias with no content selection (`fields.rs:201`); the loop that would close it (L2 self-observation) has **no code** | `fields.rs:201`; `PHYSICS_GAP_REVIEW_2026-06-24.md:114` (RELAYED) |
+
+**Reading of the inventory.** *Every link of the lead's chain exists somewhere in this codebase.*
+But link 1 carries no meaning, link 2 is off by default **and points at the present state**, link 3's
+lattice-side reactivation is a lottery, link 5 deepens the basin it is already in, link 6 has never
+run outside a unit test, and link 7 has no code. **The chain has never been closed end to end, and
+three of its links need a design decision, not a config flag.**
+
+**Cross-cutting law from the record, which constrains any repair:** `STREAM_INTEGRATION_2026-07-22.md:46-60`
+— *"The NOVELTY drive's STRIKE rehearsal fights BOWED maintenance — and everything else K-touching"*;
+bow-alone retention 0.657, bow + concurrent drives 0.412 (a tie with passive decay), strike 0.287.
+**Any cue-triggered reactivation must be delivered as a bow (weighted, continuous, low-β), not a
+strike, or it will reproduce a known harm.**
+
+**Scopes searched and found empty** (recorded so they are not re-searched): no self-as-invariant /
+conserved-quantity / slow-manifold formulation in `foundation/docs`, `papers/current`, or
+`coherence-lattice-compression/docs/analysis`; no production caller for `consolidate*`,
+`encode_l0_phase_drive`, or `DistributedDriveEncoder` in `lattice_engine/src`; no similarity-based
+selection anywhere in the L1 replay path; no power-law decay on any memory store (only on question
+age).
+
+---
+
+## 6. THE CORRECTED PICTURE FOR THE LEAD
+
+### What survives, intact
+
+**The loop is the right object.** Your instinct that thinking is a trajectory sustained by
+re-entry — the stream feeding back and re-triggering the substrate — is the same structure the
+formal work arrived at independently, from two directions: the L1↔L2 loop is provably not a gradient
+flow when the inter-layer maps are untied *and* it is a delay system because the upward map reads a
+trajectory window, and separately the one licensed escape from settling that anyone has demonstrated
+is **gain + delay** together. You and the theorem are pointing at the same thing. The reason this is
+worth saying loudly: almost every *other* mechanism this program has tried turned out, on inspection,
+to be another way of falling downhill. The loop is not.
+
+**Reactivation is real and worth building.** A cue that reaches into stored structure and brings a
+pattern back is not speculative here: partial-cue pattern completion to already-held states works at
+**1.000** with a cue covering **14.7 %** of the state, and untrained cosine content-addressing picks
+the right store at **0.999–1.000**. Both are measured.
+
+**Fast/slow integration is the right shape.** Sensory input arriving on a fast timescale, some of it
+settling into a slow one, is exactly the two-store architecture; and the one experiment that escaped
+the stability–plasticity frontier at all did it with a gated fast register over a slow store.
+
+### What has to change
+
+**Power-law persistence → barriers.** The attribution to power-law decay at criticality is retracted
+at source. `edge_memory_v2_results.json` (read raw): at **β = 2/π = 0.63662** every seed is labelled
+**BULK**, not POWER-MARGINAL; the algebraic-memory labels only appear at β ≥ 1.12, i.e. *deep in the
+ordered phase*, not at the BKT band. What actually holds a memory in this program is a **topological
+barrier** — the winding register with threshold `d* = 1.0` and barrier `1.1331 J`
+(`lmh_winding_results.json`, read raw; and note its own caveats: the barrier is a 401-point straight
+interpolation, i.e. an *upper bound* on the true escape barrier, and the σ-curve is a **single-kick**
+Langevin retention, so retention under *sustained* forcing was never measured). Memory is held by a
+**wall**, not by a slow forgetting law. In fact — see below — **we have no forgetting law at all.**
+
+**Resonance → content resonance.** The frequency version was pre-registered, run for 3.4 hours, and
+returned `RESONANCE-FAILS`. And now we know *why*, which is more useful than the negative: for a
+frequency address to be audible over the coupling it has to be strong enough to unpin the medium,
+and the moment it is that strong it drags the stored basins apart. Selectivity begins exactly where
+the basins end — **one threshold, both directions, roughly σ_ω ≈ 0.2–0.5 on our substrates.**
+But the *sentence* is right if "resonance" means overlap with the current state rather than
+frequency match. The engine even computes the right quantity already: `compute_d_replay` evaluates
+`sin(snap − θ)` per node and then throws the information away, choosing which memory to reawaken by
+**capital weight or a coin flip**.
+
+**Standing wave → the loop that does not close.** A standing wave is a *settled* object: an
+undriven, unchanging pattern. That is the failure mode, not the mechanism. The loop's failure to
+close is localisable to code: the one organ that generates an endogenous question sets its
+`target_phase = current L1 theta` (`gap_monitor.rs:23`) — the system asks itself to go where it
+already is. That is the destination problem, visible as a line rather than as a verdict.
+
+**"Replay carves the self" → replay polishes it.** Under the learning rule we actually implement,
+Hebbian coupling update *is* gradient descent on the same energy the phases descend, at any timescale
+ratio, verified to 1.1e-16. Learning does not slow settling — it made it **12 % faster**. Every
+reactivation deepens the basin the system is already falling into, and the decay erases the bonds it
+did not visit, so the landscape gets *simpler* over time. Repeatedly rehearsing "who am I" under this
+rule does not sculpt an identity; it excavates a pit and removes the alternatives. The paper knows
+this in prose — it lists "one extremely deep PLM. Unable to adapt or grow. Stuck" as a pathology,
+ten lines after defining identity stability as the very quantity its own rule maximises.
+
+**A self that is not a point.** The most interesting thing your question exposed is what nobody in
+this corpus has written down: a self formulated as an *invariant of the trajectory* — a conserved
+quantity, a slow manifold, a statistic that stays put while the state keeps moving — instead of a
+place the state goes and stops. Every existing formulation is a fixed point, and every fixed point
+is a hole. The nearest thing we have is CARVE-1's slow bond-connection field, whose one distinguishing
+property is that it **ascends** and does not co-vanish when the phases settle.
+
+**And one thing to simply take back.** Our "memory erodes over time" result is an artifact. The
+living-K flow is algebraically a **pure scalar rescale** — it preserves the stored direction to one
+part in 10¹⁶ and merely shrinks the coupling amplitude from ~13.9 to ~4.8, while the readout settles
+for a fixed number of steps and so under-converges at the smaller scale. Renormalise the coupling
+before reading and recall returns exactly to its pre-erosion value, in every seed I ran. **Our
+substrate does not forget. It has no forgetting mechanism at all — which is precisely the hole the
+fold's schedule is shaped to fill.**
+
+---
+
+## 7. REVISED QUEUE
+
+**The standing queue** (from `RECURSION_AND_UNIFICATION_2026-07-27.md:712-727`, read): 1′ Sakaguchi
+α circulation pre-check on `theta_lattice.py` (1 h); 1 NAR-1 Stage A, the (λ, τ_d) 2×2; 2 ASCENT
+prereg (which already **re-pointed** away from the BCH-residual reader — that reader is falsified
+before running); 3 Gate 0a graph-detector unit test.
+
+### 7.1 Does resonance-as-addressing displace anything? — **No.**
+
+It is not a rival to NAR-1: NAR-1 is about *motion*, resonance is about *retrieval*, and §1.5
+establishes resonance can only ever be a read primitive. It displaces nothing and it should not be
+built into anything. What it earns is a **cheap terminal test** so it stops being re-proposed
+(§7.3), and one **immediate free correction**: any future reactivation organ should select by
+**overlap with the current state**, not by capital or by chance — the selector is measured at
+0.999–1.000 and costs no σ_ω.
+
+### 7.2 Does the fold change NAR-1's seam design? — **Not Stage A. Possibly Stage B.**
+
+NAR-1's seam (`RECURSION_AND_UNIFICATION_2026-07-27.md:535-556`) transmits `y(θ²(t − τ_d))` — a
+**pure discrete delay**, one snapshot. Three consequences:
+
+1. **NAR-1 already sits outside the exponential-kernel trap.** A pure delay is not
+   finite-dimensionally realizable. The fold adds nothing there.
+2. **Do NOT put the fold in Stage A.** The whole value of the 2×2 is attributing an escape to λ
+   versus τ_d; a third structural knob confounds exactly that.
+3. **The fold is the natural Stage B knob**, and the argument is specific: a fold seam replaces one
+   snapshot with ~log T moment summaries at geometrically spaced ages, at fixed `w/τ`, which is
+   precisely the window scaling `win_crit.py` says a window-based seam needs. **If Stage A's escape
+   turns out again to be content-blind, that is the variable to turn — because it is the only one on
+   the table that changes *what the loop transmits* rather than whether it moves.**
+4. **★ And the fold changes NAR-1's design in one way that is not optional:** §2.4 shows our
+   "eroding trace" law is a **scalar gain homeostat with fixed point ‖K‖ = 1**. If any seam's loop
+   gain Γ depends on ‖K‖, that law silently pins Γ — and gain is half the escape condition. **Pin
+   and report Γ explicitly in the NAR-1 prereg rather than inheriting it from `living_K_step`.**
+   This is a one-line prereg amendment and it prevents a whole class of uninterpretable result.
+
+### 7.3 Revised ranking
+
+| rank | item | change | why |
+|---|---|---|---|
+| **1′** | Sakaguchi α circulation pre-check (1 h) | **unchanged** | Nothing here touches it; it remains the cheapest embarrassment insurance in the program |
+| **1** | **NAR-1 Stage A, the (λ, τ_d) 2×2** | **unchanged as the drive-lane #1**, with the one prereg amendment in §7.2.4 (pin and report Γ) | My synthesis does not displace it and does not want to |
+| **1.5** | **R1 — the reactivation crossing test (§7.4)** | **NEW; the memory lane's #1** | ~2 h, reuses existing rigs, terminally closes or opens the lead's headline question, and gives the *only* pre-registered comparison of frequency-resonance against content-resonance |
+| **2** | ASCENT prereg | **unchanged** | Different track, no shared code |
+| **2.5** | **Re-run `k_carrier.py` Q3 with the renormalised arm** | **NEW, ~20 min** | Makes §2.4 a correction of record rather than a synthesizer's re-implementation; `LIVING_ERODES` currently sits in the ledger as a substrate property and it is a readout artifact |
+| **3** | Gate 0a graph-detector unit test | **unchanged** | — |
+| — | de-conjugating reader | **demoted, not killed** | The one direct test on the fold stack is NULL (§3.2). Our wall is a *rank* failure and the fold's was a *gate* failure — do not import the fix. The transferable piece is the cheap one: a per-site gauge register, one group element, re-applied at read |
+| — | N2 revival | **conditionally re-scoped** | §4.2.3 is the reason to be careful: the carrier was selected *for* ≥3 stable basins, which selects *against* itinerancy. Reviving N2 on the same carrier re-buys the co-determined negative |
+| — | destination generation | **unchanged as the deepest open item, now with a code anchor** | `gap_monitor.rs:23` is where "the system has no destination" is a line of source rather than a verdict. Any assault on the destination problem should start by changing what that line computes |
+
+### 7.4 ★ THE SINGLE NEXT EXPERIMENT — R1, the reactivation crossing
+
+**Honest framing first:** if only one thing runs, run the Sakaguchi pre-check and then NAR-1 Stage A;
+they already hold the slot and my work does not displace them. **R1 is the single next experiment
+that this synthesis adds**, it is the cheapest decisive test on the table, and it is the one that
+answers the question the lead actually asked.
+
+**Substrate:** the certified 8-basin two-anchored-ring L=22 cell
+(`foundation/experiments/n2_strict_minima/substrate_search.py` + `continue_c9.py`'s existing strict-minimum
+certificate), K_int = 0.9. **Cost:** ~2 h. **No new physics, no new rig.**
+
+**Three arms, one sweep, one plot.**
+
+- **(A) CATALOGUE SURVIVAL.** For σ_ω ∈ {0, 0.02, 0.05, 0.1, 0.17, 0.3, 0.5, 0.7, 1.0, 2.0}, draw
+  `ω ~ N(0, σ_ω²)` once per seed; how many of the 8 basins remain **distinct certified strict
+  minima**?
+- **(B) FREQUENCY SELECTIVITY.** Assign each basin its own ω as an address (its sites get that ω);
+  query at `ω_k`; does basin k re-form above the 1/8 floor?
+- **(C) CONTENT SELECTIVITY — the control that makes this worth running even when A/B both fail.**
+  At σ_ω = 0, select the reactivation target by **cosine overlap with the current (partially cued)
+  state** and deliver it as a **bow** (`β ≤ 0.3`, continuous — per `STREAM_INTEGRATION`'s
+  strike-harm finding), rather than by capital weight or uniformly. Same cue budget, same certificate.
+
+**Pre-registered bars, fixed before the run:**
+
+1. **RESONANCE-ADDRESSES:** fires iff ∃σ_ω with **A ≥ 7/8 AND B ≥ 0.5**.
+2. **CONTENT-ADDRESSES:** fires iff arm C's correct-basin rate exceeds the capital-weighted and
+   uniform-random selectors by **≥ 0.30 paired**, at A = 8/8 (σ_ω = 0 cannot disturb the catalogue,
+   so this is a clean margin test).
+3. **POLISH-NOT-CARVE (free rider, one extra column):** with Hebbian K-update on during arm C,
+   does the reactivated basin's depth increase and the *number of distinct certified minima*
+   decrease? If yes, §4.1's algebra is confirmed dynamically for the first time.
+
+**My falsifiable prediction, on the numbers in §1.3:** bar 1 does **not** fire — A collapses by
+σ_ω ≈ 0.17 and B does not lift until σ_ω ≳ 0.7, with **no overlap**. Bar 2 **does** fire.
+
+**What each outcome buys.** Bar 1 firing would *overturn* my §1.3 squeeze and hand the program a
+measured operating window for frequency addressing — a genuine surprise, and the reason to run it
+rather than assume. Bar 1 failing closes resonance-as-frequency permanently, with a crossing plot
+instead of an argument. Bar 2 firing converts the lead's "signals trigger the PLMs they resemble"
+from intuition into a substrate-level measured mechanism — and bar 3 tells us, in the same run,
+whether that mechanism makes the system more stuck.
+
+---
+
+## 8. WHAT WOULD EMBARRASS US
+
+1. **★ We re-propose frequency resonance in three months.** It has now been pre-registered once,
+   run once (3.4 h, 3 seeds), and frozen once as `RESONANCE-FAILS` — and it *still* arrived this
+   week as a fresh idea, because the verdict lives in a file nobody re-reads and the *reason* was
+   never written down. §1.3 is that reason. If it comes back a third time, this document failed.
+2. **We cite `LIVING_ERODES` as a substrate property.** It is in the ledger as memory decay. It is a
+   readout scale artifact (§2.4), and the correcting arm takes twenty minutes. Every day it stays
+   uncorrected is a day someone can build a rehearsal mechanism to fix a problem that does not exist.
+3. **★ We build a beautiful reactivation organ that deepens the hole.** Content-similarity replay is
+   the most attractive recommendation in this document and it is *also* a descent-deepening
+   operation unless the selection is inverted (fire where the thought is *falling apart*, not where
+   it is already satisfied). Bar 3 of R1 exists precisely so we find that out for £0.
+4. **The engine has been running σ_ω ≈ 1.8 rad/step into L1's natural-frequency slot the whole
+   time.** If §1.4's extrapolation is even order-correct, a large fraction of the Living-Mind
+   marginality results were taken on a substrate whose phase basins were being continuously
+   scrambled by a semantically-blind token hash. Nobody has checked. The check is one probe.
+5. **We keep quoting the fold as content-addressable memory.** `CAP-036` already says
+   *"Content-addressing was NEVER demonstrated; the first uncontaminated measurement is NULL"*, and
+   `CAP-063` flags that the "36/36 needle" figure in `MEMORY.md` belongs to a *Python prototype*, not
+   the runtime, whose own README has since been erratum'd. Three rigs, three numbers, one sentence in
+   the ledger.
+6. **We conflate the fold's gate failure with our rank failure.** They look identical in a summary
+   ("retrieval didn't fire") and they have opposite fixes. §3.3 exists to stop that import.
+7. **We build the self as the deepest basin because it is the most natural thing to build**, and
+   discover in six months that we constructed `l2_self.md`'s own Pathological Case 2 on purpose,
+   with a theorem certifying it.
+8. **We treat `consolidate()` as "just turn it on."** It has *no production call site anywhere* — no
+   flag, no plumbing, no binary caller — so the cost is writing and validating a call path for a
+   monotone ratchet that converges by construction, in a program where the only rig that measured
+   consolidation returned `CONSOLIDATION_SURVIVES = NO`.
+9. **We forget that every positive in this document is a *retrieval* positive.** 1.000 steering,
+   0.999–1.000 content selection, 14.7 % cue completion — all of them reach states already held. The
+   destination problem is exactly as open as it was before this synthesis, and nothing here is
+   evidence against that.
+
+---
+
+## PROVENANCE
+
+**Read at source this session** (absolute paths):
+
+- `/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/ep_kuramoto/resonance_routing.py`, `resonance_routing_results.json`, `resonance_arnold_demo_results.json`, `routing_check.py`, `edge_memory_v2_results.json`
+- `…/foundation/docs/RESONANCE_ROUTING_PREREG_2026-07-06.md`, `OMEGA_VEHICLE_TEST_2026-07-04.md`
+- `…/foundation/experiments/n2_strict_minima/steer_integration.py`
+- `…/coherence_lattice/lattice_engine/src/{encoding.rs, organism.rs, parallel.rs, fields.rs, gap_monitor.rs, metal_transformer.rs, bin/train_metal.rs, bin/generate_metal.rs}`
+- `…/coherence_lattice/papers/current/hybrid_lm/l2_self.md`
+- `…/coherence_lattice/llama.cpp/src/{llama-fold-state.h, llama-kv-cache-fold.h, llama-kv-cache-fold.cpp}`
+- `/Users/parzival/workspace/oneirocom/project89/worktrees/fable-geometric-transfer/06_intelligence/coherence_lattice/coherence-lattice-compression/docs/analysis/{RECURSION_AND_UNIFICATION_2026-07-27.md, DRIVE_PRINCIPLE_AND_L2_2026-07-24.md, IMAGINATION_2026-07-20.md, FOLD_ADDRESSING_2026-07-20.md, K_CARRIER_2026-07-22.md, TWO_VARIABLE_SUBSTRATE_2026-07-21.md, STREAM_INTEGRATION_2026-07-22.md, CONTEXT_INFERENCE_2026-07-21.md, SUBSTRATE_FRONTIER_2026-07-24.md, LIVING_MIND_STEERING_2026-07-20.md, CAPABILITY_REGISTRY_2026-07-24.md, LIVING_CACHE_PROTOTYPE_2026-07-17.md}`
+- `…/coherence-lattice-compression/scripts/analysis/{k_carrier.py, imagination.py, git_transfer.py, lmh_winding.py, lmh_winding_results.json}`
+- `/Users/parzival/workspace/oneirocom/project89/wt-bridge-su2/docs/REFEREE_SUBSTRATE_PROBES_2026-07-17.md`
+
+**RELAYED, not re-opened by me** (lens-reported, flagged in place): `lattice_engine/docs/PHYSICS_GAP_REVIEW_2026-06-24.md` (rows 3 and 7 of §5); `journal/theory/2026-03-04-lt195-…`; `papers/study/resonance_analogy.md`; commit messages `9d34617` / `a90d643`.
+
+**★MINE, DEV scratch, uncommitted:** `scratchpad/synth_checks.py`, `scratchpad/erode_amplitude.py`.

@@ -1,0 +1,30 @@
+tree 916e124937f2249d497bda7d0944832643e7311f
+parent 3f4aedf768f877a881c083ccf71d10266ac1ec8f
+author Michael <m.sharpe@project89.org> 1783634359 -0600
+committer Michael <m.sharpe@project89.org> 1783634359 -0600
+
+foundation: PASSIVE-KERNEL — THE THREE STRAWMEN FIXED (§A amendment disclosed). The nulls can now beat us, and at smoke scale THEY DO.
+
+FIX 1 (was: PASSIVE-KERNEL vacuous): K_base is now genuinely EP-TRAINED on the headroom task before the
+arms run (train_medium_ep, finiteTempEP two-phase symmetric ±β contrast, :996). It reports
+‖K_trained − K_init‖ and the loss trajectory so a NON-IMPROVING medium is VISIBLE, not hidden — if EP
+cannot train this medium, the rig says so. N2 now shuffles a TRAINED coupling, so it finally tests
+whether LEARNING matters rather than whether noise is noise.
+FIX 2 (was: PHYSICS-DECORATIVE unfireable, LATTICE-DOES-WORK unearned): N3 now carries the SAME
+constraint bonds at matched DOF, differing ONLY in the medium (generic random reservoir, spectral radius
+swept). It is a genuine competitor. AT SMOKE SCALE IT ALREADY BEATS US: N0=0.200 vs N3=0.500.
+FIX 3: N1 reads the DRIVE CLAMP per prereg §2, and the void-gate is now provably non-vacuous — on a
+drive-solvable task (G0) N1 scores 1.000 and the gate VOIDS; on the joint task (G2) N1=0.100, leaving
+real headroom. MINOR: matched-capacity asserts now compute ACTUAL per-arm parameter counts (36/36/36/36)
+instead of comparing hardcoded constants — the assert can now genuinely fail.
+
+Smoke PASS (7.0s), determinism bit-identical, both gate-refusal paths verified. Verdict ~12 min.
+
+WHY THIS MATTERS: before the fix the rig returned LATTICE-DOES-WORK + PASSIVE-KERNEL off three rigged
+controls (J0=0.350 vs no-settle 0.033 / shuffle 0.308 / reservoir 0.075). It passed its own smoke, its
+own two-sided pre-cert, its own EP gradcheck (1.7e-11), and its own six-token self-test. It failed only a
+referee instructed that a review finding nothing is a FAILED review. Adversarial SCORING is not
+adversarial CONTROLS — a token cannot fire against you when its opponent has been hobbled. The verdict
+fires against this commit, and the smoke says the honest answer may be PHYSICS-DECORATIVE.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

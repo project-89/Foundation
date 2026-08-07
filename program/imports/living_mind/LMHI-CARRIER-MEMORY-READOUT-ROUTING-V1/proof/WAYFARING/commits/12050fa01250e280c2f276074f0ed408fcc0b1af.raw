@@ -1,0 +1,53 @@
+tree bc914b73cfedf348b0def2bfdece8b3df95e8d60
+parent fd8d7d75819da8d521764f5ebd814bb0f397305a
+author Michael <m.sharpe@project89.org> 1779374908 -0700
+committer Michael <m.sharpe@project89.org> 1779374908 -0700
+
+v17.10 LR-schedule regression fix (THE ROOT CAUSE)
+
+Per user reframe ("we never had these spikes in Python, but we had the
+spikes before R₀·cos") + journal review of
+journal/theory/2026-05-09-l0-corruption-l1-compensation.md
+§"2026-05-10 midday — ACTUAL ROOT CAUSE — LR schedule regression":
+
+The 2026-05-10 journal documents:
+  - The spike pattern was diagnosed as deterministic LR-schedule
+    regression: cosine_end_step was scaling to max_steps, holding LR
+    at ~99% of base through step ~5000 even on 25K+ runs.
+  - The fix was CLI flags --lr-warmup-steps and --lr-cosine-end-step
+    as ABSOLUTE step counts.
+  - The canonical clean configuration:
+      --lr-warmup-steps 250        (absolute warmup)
+      --lr-cosine-end-step 5000    (absolute cosine end)
+  - Validated by first clean 25K cold-init run: NPD held=50, no spikes.
+
+v17.x SILENTLY REGRESSED this fix. All v17 launchers set:
+  --lr-cosine-end-step 500000   (= --steps, recreating pre-fix bug)
+
+At step 2425 with cosine_end=500000:
+  progress = (2425-250)/(500000-250) = 0.00435
+  LR = 99.99% of base_lr (essentially peak)
+
+This recreates the cold-init Q/K-drift-vs-lattice-adaptation race that
+the May 10 fix was supposed to address. Marginal-K heads (L0H3 etc.
+visible in every v17.x probe at K_slow ≈ 1.117) cross bistability
+separatrices → attention softmax flips one-hot → forward activation
+explodes → backward gradient explodes. THE EXACT v17.2-9 spike pattern.
+
+The v17.4-9 attribution chain (parallel.rs Langevin, LM-31, K-patch,
+B_succ, K_succ, aux losses, stacked) was chasing symptoms downstream of
+the LR regression. Each ablation produced modest spike reduction (7-34%)
+because each removed some pressure from the over-fast Q/K drift, but no
+ablation isolated the trigger because the trigger was upstream.
+
+v17.10 = v17.4 + --lr-cosine-end-step 5000 (single launcher-line change,
+the May 10 canonical-clean value). Single config delta vs v17.4.
+--steps reduced to 5000 for diagnostic; if spike rate < 0.5% sustained
+through step 5000, LR regression is CONFIRMED as the spike source and
+the v17.x attribution chain closes definitively.
+
+All v17.x interventions (LM-31, parallel.rs Langevin fix, LM-29 vMF
+backward) stand as orthogonal canon work. They are correct in their own
+right but were not the spike trigger.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

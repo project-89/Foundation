@@ -1,0 +1,32 @@
+tree 380fd87bd8df242c4ca97d825773085d0c935f56
+parent e30f55cae693b5091ef179f73d24a780a3eb6b36
+author Michael <m.sharpe@project89.org> 1784934088 -0700
+committer Michael <m.sharpe@project89.org> 1784934088 -0700
+
+analysis: third-channel audit — the connection, not the winding, is the separate channel
+
+Adjudicates Michael's recollection (winding computes + stores, separate from
+phase and coupling; a mother primitive the abelian and non-abelian descend from)
+against the record, and adjudicates four lens reports against each other.
+
+Headline findings:
+- The separate third channel is the bond connection phi_ij / R_ij, not the
+  winding number. Winding is a pure function of theta (lmh_winding.py:42-43),
+  enters no equation of motion anywhere, and no gradient law including exact
+  BPTT can write it (W_COLD = 0.3333 on all four arms).
+- The mother primitive is confirmed on canon main 4c5ffba; the U(1) descent is
+  exact and unconditional; the SU(2) bridges are closed (MotherPrimitive.lean's
+  deferral header is stale) modulo one missing Mathlib instance.
+- R_ij = I universally in the Rust engine and the live NDS-1 rig; nonzero but
+  static and reciprocal in four Python rigs; non-reciprocal (hence genuinely
+  non-gradient, measured 0.30-0.32 Jacobian asymmetry) in the shipped
+  ThetaLattice Sakaguchi path, which ran in Jan 2026 and was never catalogued.
+- The frustration rejection is scoped to a STATIC RECIPROCAL twist and is
+  algebra (twistedBondEnergy_summand_symm), not an experiment. The connection
+  route is OPEN. SUBSTRATE_FRONTIER:221 and ROADMAP C16 need rescoping.
+- The exact trap: phi_dot = -(1/tau) dE/dphi is a Riemannian gradient flow of
+  the same E for every tau, so slowness is not an escape; only the sign is.
+
+Dev tier, no Living-Mind rung, no canon claim.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

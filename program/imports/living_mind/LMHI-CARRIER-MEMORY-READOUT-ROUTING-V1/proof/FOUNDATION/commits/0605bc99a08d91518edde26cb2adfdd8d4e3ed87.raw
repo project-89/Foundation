@@ -1,0 +1,28 @@
+tree 884b1481d9ec5dbfee7804d53d81888103eb7c43
+parent 1409b4472310cdbc72317a179fac9352ad980d2c
+author Michael <m.sharpe@project89.org> 1785957720 -0700
+committer Michael <m.sharpe@project89.org> 1785957720 -0700
+
+CORRECTION: retract prereg-first and causal-trace claims; relabel BODY cohort post-hoc diagnostic
+
+Fresh review FATAL for the claimed preregistered causally-traced demonstration; PASS for the
+mathematics. Scar 14ce251/1409b447 preserved unchanged.
+
+R1 prereg-first VIOLATED -- verified by git ancestry: prereg, runner and results all first appear
+   in 14ce251. The runner's contrary assertion is false.
+R2 NOT causally traced -- zero state_read, zero data_parents; fully resealed fabricated
+   trajectories pass validation; record not self-contained.
+R3 'strictly descends' INACCURATE -- recomputed: 518/508/631 exactly-flat steps of 1200 each,
+   zero increasing. Correct: non-increasing then float64-stationary.
+R4 the reported LEASE COLLISION DID NOT OCCUR -- session history shows one builder session,
+   sequential and lawfully scoped. Withdrawn. The real hazard: two processes directed at ONE
+   session ID, which custody cannot detect. Failure mode named: over-confession.
+
+Survives: sign convention, factor-of-two, Lipschitz bound, step condition, exact replay of all
+five runs, zero positive energy steps, both negative controls failing as required.
+
+BODY -> post_hoc_development_diagnostic_unpreregistered; independent_validation not_reviewed,
+integration_status not_integrated, counts_toward_gate false.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

@@ -1,0 +1,17 @@
+tree 004995cc3d0db66c8a807feba9f76c7d7b32ddd0
+parent dcc3293e257f7358232401b34719349ed05fd722
+author Michael <m.sharpe@project89.org> 1784739611 -0700
+committer Michael <m.sharpe@project89.org> 1784739611 -0700
+
+context-inference: the loop SELECTS the right store from the cue alone (task-free), N=16, e2e=oracle
+
+Cosine content-addressing on online store keys infers the correct segregated store at 0.998-1.000 vs
+random floor (1/N, +0.87) and shuffled-key null (+0.83), CI90-clean, 8 seeds; end-to-end = told-oracle
+ceiling. Untrained similarity suffices (learned LS gate adds nothing, Q4). N is NOT the wall (N*=None
+through 16); the wall is cue-read fidelity x key separation: under act-time noise selection breaks at
+eta~2-4 and the break TRACKS separation (decorrelated most robust) -> clean selection is a keying
+property. Cosine selector = pure similarity, no gradcheck (stated); learned-gate gradcheck +1.0000.
+Dev-tier existence, no living-mind claim.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

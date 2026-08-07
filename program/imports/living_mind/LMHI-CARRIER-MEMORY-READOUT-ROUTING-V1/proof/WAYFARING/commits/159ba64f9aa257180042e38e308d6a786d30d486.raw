@@ -1,0 +1,23 @@
+tree f21af77cf6237e2aad957b3a53855566a129e7de
+parent c8f11a18ff65d2b2bf802847e9c2fab271eea77d
+author Michael <m.sharpe@project89.org> 1783565876 -0600
+committer Michael <m.sharpe@project89.org> 1783565876 -0600
+
+paper: four figures generated + Fig3 g-sweep citation corrected
+
+papers/knife_edge/figures/: fig1 (probe ROC, AUC G3=0.588/G4=0.617 exact),
+fig2 (response-vs-damage scatter, Spearman 0.036; s9 kl16.2/resp0.003,
+s5 resp9.3 — the deep-capture decorrelation), fig3 (granularity flatness:
+resistant-6 CE flat ~8 nats across g4..g1024, controls 1.9-2.5), fig4
+(60,480-chart phase atlas heatmap, diverse vs repeated). make_figures.py
+regenerates all four from data JSONs; every point traced to an opened
+artifact.
+
+Citation fix: paper cited the g-sweep as 20260707_145* — that batch never
+produced sweep results (provision.log only); the real data is
+20260707_042541 (gsweep_{head}_g{g} policies, reproducing the paper's stated
+numbers exactly). Corrected both the figure-recipe line and the appendix
+provenance table.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

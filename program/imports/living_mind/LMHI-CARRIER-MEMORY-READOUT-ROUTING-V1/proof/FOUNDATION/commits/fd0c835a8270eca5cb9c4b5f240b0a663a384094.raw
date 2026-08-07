@@ -1,0 +1,8 @@
+tree 25097d94c6009cf26dfbbf726aeebf0975aae274
+parent 13fc637463e837a83a7c4c7aa608d39617b699e8
+author Michael <m.sharpe@project89.org> 1783531627 -0600
+committer Michael <m.sharpe@project89.org> 1783531627 -0600
+
+foundation: HELICITY V4 — the v3-repro blocker FIXED (gate commit): the leg was passing-by-refusing (4 sizes fed to a 5-param fit guarded at MIN_FIT_L=5 → auto NO-CONVERGENCE); redesigned as a PROFILED CONSISTENCY CHECK that genuinely recovers the known answer — β_c=1.1090 (exact), g_∞=0.6676 (linear, = v3's published number) / 0.649 (free WM-form, no 2/π snap). Production 5-free-param channel UNTOUCHED (g_∞ free on the L=256 ladder; stress-tested unbiased at realistic noise). Smoke ALL PASS. The jump-certification verdict fires against this commit (~5-6h)
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

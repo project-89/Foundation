@@ -1,0 +1,35 @@
+tree 71f764209683931ac69b9150ee47470ef62ea750
+parent 17259fe4c01ac42e4227223f7e8ff68ab92ac40e
+author Michael <m.sharpe@project89.org> 1785954115 -0700
+committer Michael <m.sharpe@project89.org> 1785954115 -0700
+
+lm_core: SUBSTRATE (BODY) finite-step seam -- DEVELOPMENT LANE, builder-run, unreviewed
+
+Wires the verified u1_body reciprocal drift into the BODY organ (the
+architecture's substrate organ; there is no organ named SUBSTRATE) behind
+body_backend=u1_reciprocal_drift, in isolated-unit mode, plus a deterministic
+finite-step integrator.
+
+- adapters/u1_substrate_seam.py: step rule is exactly u1_body.runtime_drift
+  (Foundation runtimeKuramotoDriftAt = -kuramotoGrad under K_energy=K_runtime/2),
+  never re-derived. Explicit step size + step count, Foundation's
+  kuramotoGrad_lipschitz constant computed per run (L = sqrt2 * sum_{i!=j}|K_r|)
+  with h_max = 1/L, fail-closed on non-finite state, mixed dtypes, bad steps,
+  and steps above the bound unless an explicit control flag is passed.
+- rig.py: substrate/plan and substrate/step state keys owned by BODY on C0,
+  seeded coupling + initial phase from keyed streams, one traced event per step
+  carrying energy, gradient norm, and phase. Registry now permits exactly one
+  transition (BODY -> u1_reciprocal_drift_seam / development_demonstration);
+  independent_validation, integration_status, counts_toward_gate, formal_nodes,
+  and empirical_artifacts stay pinned, and cross-organ read grants stay refused.
+- dev/: preregistration written before any number, runner, and raw results.
+  3 seeds x 1200 descent steps: 0 monotonicity violations (max increase 0.0),
+  final gradient norms 1.5e-13 / 5.1e-13 / 4.8e-14, all bit-reproducible in a
+  fresh process. Both negative controls violate monotonicity as required
+  (ascent 1200/1200 from step 1; 100x-oversize step 109/200).
+
+This is at most a development-lane demonstration. Nothing is validated,
+integrated, or credited. STATUS.md and README.md are owned by another lane and
+are now stale; both are recorded as known defects.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

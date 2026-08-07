@@ -1,0 +1,21 @@
+tree f3c4fff2c77ee2d281fa99f21d81bfb384536f33
+parent ff146528b9bbd78cde9b7d4b749052c795a340a0
+author Michael <m.sharpe@project89.org> 1785460157 -0700
+committer Michael <m.sharpe@project89.org> 1785460157 -0700
+
+next-leverage adjudication: PICK = GATE-1 (endogenous engagement gate), step 0 = GATE-0 discrimination check
+
+DESTINATION-1 rejected (pre-refuted: steer K0.9 needs 2+3 published at 1.000; IMAGINATION
+best_partswap_intended_rate 0.0, NOVEL_REACHABLE false). Lens-1's DEST-2 redesign rejected as
+pre-answered: dynk two_ring_check already ran the gated K-rule on the L=22 two-ring cell, and
+TWO_VARIABLE measured Q1_GATED_ESCAPE (persist 0.750, kept 8/8, arrival 1.000, novel-addr 0.625,
+FAST_CONTENT_DEPENDENT YES) on the exact STEER substrate. R1 and NAR-1 deferred with amendments;
+the three cheap wiring shots are ledger corrections, not tests.
+
+The seam: two_variable.py:70 'b = bonds0 if mode == "gated" else bonds_eff(...)' - the gate is a
+caller-chosen string, and at beta=0.5 SHARED and GATED are the same carve differing only in the
+retention column. The program's one stability-plasticity escape and one content-dependent write
+rest on an experimenter-held switch. GATE-1 tests whether that switch can be computed from
+substrate state alone. Expected negative pre-written: GATE-ORACLE-ONLY (45%).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

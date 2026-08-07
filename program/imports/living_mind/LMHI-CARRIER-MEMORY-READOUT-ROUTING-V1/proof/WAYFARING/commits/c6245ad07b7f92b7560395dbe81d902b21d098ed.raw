@@ -1,0 +1,48 @@
+tree 60df516dfb5946e55ad0eff7014514b8fb154fea
+parent bdc6e2e93110c32826d06aeb317202ac83a97f45
+author Michael <m.sharpe@project89.org> 1785526456 -0700
+committer Michael <m.sharpe@project89.org> 1785526456 -0700
+
+TRUE WRITE GATE NON-AUTHOR REVIEW: CONFIRMED-NARROW (bit-exact rerun + independent-path ceiling + the excluded 4th cell)
+
+Verification by execution, with artifacts (standing rule 2).
+
+CONFIRMED
+- Full independent rerun of the COMMITTED rig, all 9 cells, every stage: 14487 leaf
+  values compared, 0 diffs, max numeric delta 0.0, same token WRITE-CEILING-FAIL.
+- The ceiling recomputed on the ORIGINAL two_variable path (never touches the harness):
+  0 -> 0.750, 3333 -> 0.250, 8888 -> 0.125, block-for-block identical to A0's rows.
+- NAME-THE-ACT verified by runtime tracing of the committed rig (carve_fast wrapped in
+  memory): 7 policies, T1-T5 all pass -- delta_fast exactly zero at every stream's first
+  decision, no carve before the first engaged decision, carves == engaged decisions.
+  carve_fast executes ONLY at true_write_gate.py:302 inside `if engaged:` at 301.
+- Byte-identity ABORT exercised on 5 reviewer-chosen cases (incl. whitespace-only and a
+  deleted rule): all as expected.
+- Selection rule NOT gerrymandered: 12-shift scan reproduced from scratch, identical to
+  the prereg's disclosed table; qualifying = [0,3333,8888,9999]; first three = the cells.
+- Amendment 1 CANNOT have caused the abort: A0's per-block persist is the direct
+  carve-and-score persist, invariant to stream composition.
+
+NARROWED
+- "persist=0.75 is a property of substrate instance 0" is stronger than the evidence:
+  substrate-effect permutation null p=0.058 (n=3), p=0.095 (n=4). The reviewer ran the
+  qualifying cell the prereg excluded (9999): 0.375 -- also fails, 3 of 4 cells fail.
+- The prereg's "no theta* reachable from the decision" is literally false: arg0 carries
+  124/484 phases of theta* bit-identically (the cue). The true claim -- the DESIGNATION
+  is unreachable -- verified by execution (de-designation: W decisions bit-identical,
+  A0's differ in 8) rather than by the id-audit.
+
+NULLS at 10,000 permutations (S1-S4 never existed; the run aborted before stage_arms)
+- The prereg BARS the GLOBAL shuffle, which is nearly free to beat (A0 margin +1.07,
+  p<=1e-4 in 9/9); the STRATIFIED shuffle it relegated to a diagnostic has the teeth
+  (margin +0.15, ns in 6/9 even for a perfect oracle). Bar the stratified one next time.
+
+Not fatal: CI pseudo-replication (made the abort harder, not easier), a BAR-string
+conditional/unconditional ambiguity that never bit, a half-synthetic custody-audit demo,
+no committed delta_fast state dumps.
+
+Foundation untouched; shannon files untouched; no committed rig modified; no git config
+changed.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

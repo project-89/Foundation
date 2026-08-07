@@ -1,0 +1,25 @@
+tree be83656ad3d72b91f303d8f1c1b2c647343a1c2b
+parent acbcb1872a97608d8a1abb4c966fac087fef9ba4
+author Michael <m.sharpe@project89.org> 1782976907 -0700
+committer Michael <m.sharpe@project89.org> 1782976907 -0700
+
+foundation: fix stale LaSalle-status docstrings (Ascent/Capital) — adversarial flag from Living Mind session
+
+An external adversarial review read Capital.lean:21 / Ascent.lean:17's "LaSalle... not yet in
+mathlib / gated on upstreaming LaSalle" and correctly asked whether kuramoto_converges_to_PLMs
+is "unconditional" or "certified modulo LaSalle". KERNEL ANSWER (re-verified fresh this session):
+the entire chain lasalle_const_on_omegaLimit → ..._of_bddBelow → kuramoto_lasalle →
+kuramoto_converges_to_PLMs has axiom basis exactly [propext, Classical.choice, Quot.sound] —
+no sorryAx, no custom axiom; ZERO `axiom` declarations exist in the Foundation tree (only
+kind-assumed node: the K_BKT=2/π import). LaSalle was never an assumption: mathlib lacks it, so
+it was PROVEN in-tree (LaSalle.lean) — "upstreamable" = a contribution TO mathlib.
+
+The docstrings were STALE (written before the arc completed) and would mislead any reader the
+same way. Fixed both: Ascent.lean now records stages (i)+(ii) DONE (Kuramoto/LaSalle/
+KuramotoFlowGlobal, unconditional energy form) with (iii) the I_φ↔−H CAPITAL bridge the honest
+remaining frontier; Capital.lean now states the capital headline is gated on the bridge +
+composite-ρ machinery + amplitude/drive sectors — NOT on LaSalle.
+
+Build green (8517 jobs); gen_views gate green (58 nodes, registry unchanged).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

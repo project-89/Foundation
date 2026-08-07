@@ -1,0 +1,38 @@
+tree 1cc6ad02c0befc89ef2836773feff01a2e9ea463
+parent 4acc3f1e3f59e6c6901c7aeb07199a42f5574352
+author Michael <m.sharpe@project89.org> 1780285439 -0600
+committer Michael <m.sharpe@project89.org> 1780285439 -0600
+
+Founding doc set: VISION + METHODOLOGY + STATE + AGENT wiring
+
+Establishes the Foundation as a consolidation program with a self-describing
+onboarding/tracking system, replacing the parent program's session-handoff +
+global-handoff ritual.
+
+- VISION.md: the endeavour (derive physics from one primitive, prove every step)
+  held at full ambition AND honest gap. Explicitly retires "zero free parameters"
+  -> "one imported critical value (2/pi) + selected geometry (z=4)"; frames the
+  grand-synthesis docs' PROVED/zero-param claims as parent-program claims awaiting
+  re-verification, not Foundation truth.
+- docs/METHODOLOGY.md: the operating manual. The 6-step core loop, the four
+  validation modes (Lean / numeric cert / reproduced run / imported label),
+  ledger-as-backlog (tasks derived from rigor state, not authored), the anti-drift
+  discipline as scar tissue.
+- STATE.md: the single live tracker (replaces per-session capsules + global handoff).
+  Seeded with this session's verified state + ranked next actions.
+- AGENT.md: load order rewired -> STATE.md is step 1; the handoff is "STATE.md is
+  current."
+
+All four passed an adversarial citation-integrity + overclaim review. Must-fixes
+applied and re-verified: (1) GHOST CITATION corrected -- the 0.2975 erratum is NOT
+in GENERAL_THEORY.md (which is correct); repointed to the files that actually hold
+it (RESTRUCTURED_FOUNDATIONS_v3.md, r0_attention_unification.md,
+theorem_registry.yaml). (2) mathlib rev 6c11bb9->d568c8c in SCAFFOLD_STATUS.
+(3) Diamond.lean stale "do NOT treat as green" header -> verified-green status.
+(4) lt191 r* 5.8927 -> verbatim 5.892721. (5) VISION headline overclaim caveated
+at point-of-assertion. Build re-confirmed green after edits.
+
+The ghost citation was one I created THIS session in the anti-drift docs themselves
+-- caught only by the review's grep. Logged as the program's lived failure mode.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

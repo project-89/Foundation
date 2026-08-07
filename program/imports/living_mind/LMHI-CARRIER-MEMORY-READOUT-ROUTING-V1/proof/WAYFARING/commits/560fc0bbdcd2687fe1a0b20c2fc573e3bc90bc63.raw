@@ -1,0 +1,51 @@
+tree 12c101cd31dbad925b219bc6e79eb2d5d6406fbf
+parent 071358d430536a73e070ee75eec3f84854aa0dff
+author Michael <m.sharpe@project89.org> 1785572470 -0700
+committer Michael <m.sharpe@project89.org> 1785572470 -0700
+
+CC-1 RUNNER: fix D1-D10 of the internal BUILD CHECK (NOT EXECUTED beyond --self-check)
+
+Fixes the ten defects named by `docs/analysis/CC1_RUNNER_BUILD_CHECK_2026-07-31.md` @ 071358d4
+against the frozen contract (prereg c004771a + amendment-1 835cafbb + amendment-2 c0c0b294, all
+three unchanged and now PINNED BY SHA-256 in the runner).  Two files only: the runner and the
+budget-manifest template.
+
+STILL NOT EXECUTED.  Nothing was run beyond `python -m py_compile`, the extended `--self-check`,
+the refusal paths of `--main` (which exit before any scaffold is built), and tampered-copy /
+temp-file abort exercises.  No census, no catalogue call, no relaxation, no search, no pilot.
+`docs/analysis/cc1_raw/` still does not exist and no budget manifest exists at the frozen path.
+
+  D1  a budget-exhausted batch no longer discards what it certified: the partial batch's certified
+      continuations are folded into the union under INCOMPLETE-BATCH and are admissible
+      SEARCH-UNION-GROWS witnesses (completeness precondition NONE), while the batch still satisfies
+      no completeness precondition.  batch_union_entries / fold_batch_into_union.
+  D2  drift VOIDs the affected cell and the run CONTINUES; voids are excluded from every count and
+      every denominator and are reported in the results' first table.  The two direction-(ii)
+      construction assertions get their own whole-run token CC1-PHYSICAL-AXIS-FAIL.
+  D3  the BUDGET LADDER's long-iteration diagnostic column is implemented (retired c004771a B5
+      recomputed on B4's non-converged continuations at 1.6M iters), emitted even when vacuous; not
+      a rung, but its new tuples defeat plateau under E3's admissibility rule (declared).
+  D4  the three contract documents are pinned by SHA-256 and the path flags are accepted under
+      --self-check ONLY; PILOT and MAIN refuse an override and refuse unpinned bytes.
+  D5  B0-reproduces-production is asserted over EVERY module global build_catalog reads, enumerated
+      from source, and the knob table is emitted; b0_is_production_call is stamped only on pass.
+  D6  STOPPED (contract-underdetermined): namespacing the Method-B seed derivation would re-base a
+      formula the frozen prereg string fixes verbatim.  Implemented verbatim, declared as a second
+      CONTRACT GAP, and a stream-collision census is computed and emitted per run.
+  D7  every resume re-verifies CELL-HAMILTONIAN-IDENTITY and CERTIFIER-IDENTITY before any
+      checkpointed datum is used, contributes its identity rows, and refuses a stale artifact.
+  D8  union members = distinct (combo, seed_seed) continuations, not the nested-rung sum.
+  D9  the union ordering is re-derived from build_catalog:212 instead of the VOIDED prereg §8.
+  D10 STOPPED in part: every design parameter is removed from the manifest (which now carries only
+      the four pilot-measured cost values, and refuses any design key), but the Method-B unstructured
+      re-jitter sigma is not derivable from the contract, so it stays unset and MAIN refuses until a
+      committed METHODS AMENDMENT freezes it in the runner.
+  N1/N2 retired-count print; union-monotonicity asserted.
+
+--self-check extended to cover D1 (stubbed build_catalog, BudgetExhausted mid-batch, tuples survive
+into the OUTCOME VECTOR), D4 (tampered copy refused by the hash pin and by the byte-identity gate),
+D5 (all production knobs), D6 (colliding stream pairs enumerated; jitter-only injectivity below 10
+basins), D7 (stale/mismatched/matching checkpoints).  It passes and still invokes NO build_catalog,
+NO relaxation and NO search.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

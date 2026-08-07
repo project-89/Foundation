@@ -1,0 +1,36 @@
+tree bdd6333eb4b14ffdd27f729113bf23f89417f02b
+parent 46efd6d8a76d39de0e44bc4e1ec5e7390fe7e803
+author Michael <m.sharpe@project89.org> 1785191882 -0700
+committer Michael <m.sharpe@project89.org> 1785191882 -0700
+
+SAKAGUCHI assay RESULTS: CIRCULATION-NULL on all three arms (pre-written expectation)
+
+Executed docs/analysis/SAKAGUCHI_ASSAY_PREREG_2026-07-27.md (committed alone at
+bde566f5, an ancestor of this commit) on the repaired engine
+fix/theta-lattice-edge-parity @ 34cca546, step_vectorized only.
+
+Omega (signed loop-winding rate, 24 fundamental cycles, N=12, T=2000, 8 seeds):
+  ARM-ZERO  -1.04e-05  CI90 [-7.29e-05, +4.95e-05]   omega_rigid +0.0019
+  ARM-SYM   -1.04e-05  CI90 [-8.85e-05, +7.03e-05]   omega_rigid -0.3125
+  ARM-ANTI  -2.08e-05  CI90 [-9.64e-05, +5.21e-05]   omega_rigid -0.0031
+dt/2 refinement verdict-stable; gamma=0.60 robustness reported (not in verdict).
+
+The rigid-rotation removal is the informative line: ARM-SYM drifts uniformly at
+-0.31 rad/time yet shows zero circulation, and V8 confirms every winding number
+is integer-identical under theta+c. A uniform rotation is not circulation.
+
+Power: 24k-41k gross winding transitions per seed with no net direction; the
+8-seed CI90 bounds any directed drift below ~1.3e-4 of gross activity. Not a
+frozen observable, and not a blow-up: max|theta_dot| <= 1.000 < 10K everywhere.
+
+R1 gate: ARM-ANTI drift equals -grad H to 7.7e-11, confirming both the analytic
+null (gradient flow + isotropic noise => detailed balance) and that the alpha
+half-edge pairing matches what the repaired engine integrates.
+
+Discloses two defects in my own frozen plan (V5 and V7's ratio clause are scaled
+by Omega and so are vacuous at Omega~0) rather than reinterpreting them; neither
+changes a token, since V1 and V2 fail decisively and independently.
+
+Also archives the pre-fix bug demonstration script.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

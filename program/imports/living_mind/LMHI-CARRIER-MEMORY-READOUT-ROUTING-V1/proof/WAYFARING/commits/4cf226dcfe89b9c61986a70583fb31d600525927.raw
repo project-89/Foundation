@@ -1,0 +1,65 @@
+tree 8c3e93c99a59ac038809efd6984b29a8f6cd3b0f
+parent c0c0b294890c6ba1910fa2e7356fe143598764d0
+author Michael <m.sharpe@project89.org> 1785569233 -0700
+committer Michael <m.sharpe@project89.org> 1785569233 -0700
+
+CATALOGUE-CONVERGENCE-1 AMENDMENT-2 CHECK: CONTRACT-CLOSED (alone, code-free, NOT RUN)
+
+Internal check of c0c0b294 against the four runner-blocking defects (E1-E4) and three precision
+repairs (P1-P3) from the external review of a50da108, plus a walk of the surviving union of
+c004771a + 835cafbb + c0c0b294 for contradictions.
+
+CUSTODY PASS: one file 258 insertions, zero language-tagged fences, no foundation/ path, no
+untracked shannon-calibration file staged; prereg blob bc8ff195, amendment-1 blob f12eb692 and
+check blob d007c2c4 all byte-identical at HEAD to their originating commits (priors not edited in
+place).
+
+E1 PASS. The seed-890731 collision was reproduced INDEPENDENTLY here (numpy 2.3.4, pool 77,
+indices [69,36,70,43,16,15], pair-major draw = FOUR distinct twist pairs, (4,2) and (1,4) each
+twice), together with both further defects: the string subtracted selected REALIZATIONS not
+Hamiltonians (it drew (2,4), scored as census cell 12), and the count is a traversal artifact
+(shift-major 5, permutation 6, same seed). The exclusion set was re-derived from the record, not
+copied: the WG2 eight at write_gate_2.py:192 is a strict superset of the 7 scored Hamiltonians and
+contains the anchor family, and grid minus eight minus the (4,4) pilot leaves exactly seven unused
+pairs, so all six committed fresh pairs are genuinely previously-unused with (4,3) as reserve. The
+physical axis was verified at source: write_gate_2.py:366 sets RING_DEFS from the twist (Hamiltonian)
+and :367 sets UNCON_SEED_BASE from the shift (search seed).
+
+E2 PASS. The impossibility is real and re-verified; the three replacements are complete, internally
+consistent, and knob-for-knob compatible with the retained B5 string. Side effect checked: the only
+two "12-hour" occurrences in the stack both sit inside retired strings, so no hard-coded budget
+survives in the operative contract.
+
+E3 PASS. Exactly four clauses, jitter arm included, admissibility separated from weight; the new
+scope is a strict superset of the old and contradicts no surviving component.
+
+E4 PASS. Re-verified at source that nb (:389), n_swaps (:390-392) and tgts (:393) all derive from
+pack["basins"]; len(tgts)=min(n_swaps,16) via basin_creation.py:151-164 stop at :156. The wording
+names leg 3 as the redundant/entailed one and calls the two survivors nonredundant but statistically
+DEPENDENT, withdrawing independent corroboration.
+
+P1 PASS (size-normalized, not independent). P2 PASS -- orientation matches substrate_search.py:261
+where "<" places a state INTO a cluster, so >= 0.30 is SAME-TUPLE-DISTINCT-STATE. P3 PASS -- the
+separate-pilot + committed-budget-amendment path is frozen with no alternative, and MAIN refuses on
+a hash-checked manifest with no fallback or override.
+
+VERDICT CONTRACT-CLOSED (runner may be built). Eight residuals recorded, none requiring a guess.
+The load-bearing one, R1: c004771a:107 fingerprints the clamped phases "of the cell's first
+certified state" while 835cafbb:294 says they come from the deterministic construction and the
+--self-check may not call build_catalog. Verified at source that these agree: full_seed sets the
+clamped sites to bb.codeword(0) (substrate_search.py:124) and converge zeroes their gradient
+(:151, :164), so theta[clamp_idx] is relaxation-invariant and --self-check is executable as
+specified. Also recorded: the unretired old-plateau sentence at 835cafbb:186-188 (governed by
+precedence), the manifest path wording ("repository root" of a non-repository directory; resolution
+forced, recommend quoting the full path in the BUDGET AMENDMENT), the stride assertion no longer
+made at B5, the tamper exercise not naming amendment-2, --self-check needing three scaffolds not two
+to exercise both fingerprint directions, 835cafbb:310's orphan FRESH-SAMPLE name, and Method B's
+scope over the fresh six (forced by plateau clause 1 and the new CENSUS-BUDGET-EXHAUSTED). Derived
+denominator for the budget amendment: MAIN = 19 realizations / 13 Hamiltonians, pilot 1/1 separate.
+
+NOT RUN: no cell built, no catalogue called, no search or relaxation, no pilot. The only execution
+was the numpy enumeration reproduction. Pilot and main census both remain gated on the external
+BUILD review. LM-R1 NOT OPENED, E7 0/12, WG2's abort not re-adjudicated.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

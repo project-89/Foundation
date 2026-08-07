@@ -1,0 +1,9 @@
+tree a764fe50fd826432efea60b9710a6c019ad14c5d
+parent 3debe3d2d48e45801809d9e12861beb492fe4de2
+author Michael <m.sharpe@project89.org> 1784511137 -0700
+committer Michael <m.sharpe@project89.org> 1784511137 -0700
+
+lm_hello v4: phase-1 gate — ALL SIX configs N2GATE-FAIL-INFEASIBLE at n_train=260 (bptt 0.218-0.242 vs required 0.388; train_acc 0.40-0.60 = the pre-registered overfit signature) + the licensed rescue path (--rescue: G3/G5, the two largest gaps, at n_train=1200)
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

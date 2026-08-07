@@ -1,0 +1,42 @@
+tree 0a7126b0d841e4a8070f24a792e24ed82971f255
+parent d7731c12214fd3b2314c87b424d67e8b31e6db88
+author Michael <m.sharpe@project89.org> 1783145689 -0700
+committer Michael <m.sharpe@project89.org> 1783145689 -0700
+
+foundation: constrained unified functional (existence-critical result CERT-ENFORCED) + Kuramoto-EP staged + spine A_φ erratum
+
+UNIFIED CONSTRAINED FUNCTIONAL (docs/UNIFIED_FUNCTIONAL_CONSTRAINED_2026-07-02.md, DRAFT/design):
+  min E_pred s.t. legality band (de-calibrated Kramers D_low, D_high = πK/2 exact at τ*) + vortex
+  wall + resource cost; λ = the legality MULTIPLIER (complementary slackness — exp17's null
+  DERIVED as the interior-regime prediction; scalarized fixed-λ refuted); A9′ state machine
+  = bang-bang primal-dual (Consolidate = primal descent, Noise = dual burst, Anneal = multiplier
+  decay); LT-154 explained (dual ascent reshapes landscape vs exponential Kramers escape);
+  T-PD convergence theorem STATED with hypotheses H1-H6 (the new mathematics, honest citations
+  flagged for pinning). NEW EXISTENCE-CRITICAL RESULT, now CERT-ENFORCED
+  (certs/annealed_extinction, wired into ci/check.sh — 7 certs total): the annealed R₀² drive
+  has NO positive fixed point below r_min = 8.2023 (min at K = 1.894), so at the emergent
+  r* = 6.92 annealed flow kills coupling — the coherence-legality constraint is what makes the
+  learning substrate EXIST; PLM-conditioned wells 2.1725/2.7242 + repulsion slope +0.1428
+  reproduce the spine/repel-cert numbers exactly.
+
+KURAMOTO EQUILIBRIUM PROPAGATION (docs/EP_KURAMOTO_2026-07-02.md + experiments/ep_kuramoto/):
+  theorem proven paper-level on the certified energy (envelope theorem; gauge zero-mode handled
+  by clamping — verified numerically: unclamped Hessian eig −1.4e-15 along 1, clamped min-eigs
+  strictly positive); EP update = CONTRASTIVE cos-Hebbian (∂H/∂K_ij = −cos Δθ); CLR identified
+  as the FREE-PHASE-ONLY half with the coherence-ascent sign; LT-21 score identity with task
+  cost = finite-temperature EP. TOY (numpy, deterministic, referee-reproduced bit-identically):
+  gradient matching cos-sim → 1.000000000 as β → 0; EP training descends −92.7% (random-sign
+  control flat; exact-gradient floor −99.4%); the missing NUDGED SETTLING PHASE now exists in
+  miniature. Dec-18 rule honest downgrade RECORDED (greedy zeroth-order proposal descent — NOT
+  EP, ≤1 bit/probe). Engine-scale EP = FRONTIER with 8-item gap list.
+
+SPINE ERRATA (docs/COHERENCE_FIRST_FOUNDATION.md §3): A_φ fixed to the exact gradient weighting
+a_i·a_j (a_j-only was a metric-rescaled variant; vacuous at a≡1, Lean unaffected); A_a status
+note added (law REPLACED at derivation level + rescue verdict: decorative where tested).
+
+Referee (adversarial, all five tracks GO): every artifact re-run — cert exit-0, toy bit-identical,
+scipy numbers exact; punch list fully applied incl. retrodiction reframing, LT-21 full canon form
+restored, exp17 double-claiming cross-referenced as non-exclusive. STATE.md current (62 nodes,
+7 certs).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,35 @@
+tree d7820d13679d21e1f6b6fc1bf9d68ba0d9e3a74b
+parent 6e4924004481a57c9f76e247bf7a4badb813577a
+author Michael <m.sharpe@project89.org> 1783269364 -0700
+committer Michael <m.sharpe@project89.org> 1783269364 -0700
+
+foundation: EDGE-MEMORY V2 gate commit (prereg frozen, 5 hard guards, bidirectional calibration PROVEN both ways) + L1 STIFFNESS SCOPING (H-STIFF holds ~1% cold, fails O(1) hot) + Edge Law §9 cross-ref
+
+V2 GATE COMMIT (this commit arms the verdict; rig refuses --run until prereg is committed clean —
+demonstrated). Opus-built, smoke ALL-PASS deterministic:
+  • G2 bidirectional calibration as a HARD pre-verdict gate: the UNBIASED ÷(N−t) + log-lag-split
+    estimator certifies ground-truth POWER at α∈{0.04..0.25} with accurate recovery (0.040/0.073/
+    0.101/0.164/0.246) — while the OLD biased estimator reproduces the referee's false-negative on
+    shallow QLRO exponents (α=0.04 → drift 0.52): the swap justified by demonstration. Decoys
+    (exp, stretched-exp, log-corrected, crossover) + the spin-glass control all REJECTED — no
+    false positive; FIT_MAX_FRAC=0.10 caps the unbiased tail-variance danger.
+  • G3 helicity: K-reduced β·Υ̃ at L∈{32,48,64,96}, Weber–Minnhagen multi-size crossing vs the
+    universal line β·Υ̃=2/π; tokens JUMP-AT-2PI-CONFIRMED / JUMP-ELSEWHERE / NO-CLEAN-JUMP.
+  • G1 fresh seeds {101,102,103}; the v1 debiased re-read recorded strictly as HYPOTHESIS.
+  • G4 annealed init + β-dependent burn; G5 the MARGINAL-UNCERTIFIED token.
+  v1 rig + prereg byte-untouched. Projected ~75 min. Launch: python3 -u edge_memory_v2.py --run
+  --confirm-verdict (detached).
+
+L1_STIFFNESS_SCOPING_2026-07-05.md (the deeper link, scoped): [H-STIFF] holds to ~1% in the COLD
+phase — spin-wave dressing x_sw = D/(4K): CONSOLIDATE 0, ANNEAL 0.006, NOISE 0.19 (fails O(1) hot);
+vortex-pair screening at a frozen isolated vortex ~3e-3; bare 1.12 → 2/π reconciled via
+K_R^sw = β − 1/4 + screening (leading order). THE COLD-PHASE STORY IS CONSISTENT ACROSS THE ARC:
+marginality evaluated where EP measures (phase-resolved nesting). Pivotal untested gap NAMED:
+band-selective NOISE keeping local bonds cold is EMPIRICAL/DESIGN. Cheap pre-registerable check
+spec'd (helicity on a small CLR-frozen vortex state vs bare K_eff, 3 arms, 4 guards). L1 lemma
+statement delivered; [H-STIFF] stays HYPOTHESIS.
+
+EDGE_LAW_PINNING §9: cross-reference to paper.tex:763 (the α paper contains the argument
+informally; [H-STIFF] = the shared open link L1).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

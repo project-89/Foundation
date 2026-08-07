@@ -1,0 +1,41 @@
+tree 98235e5b4789a0f198c3f43fc57d98f9650142d6
+parent 0ecd526e1e37ff8e1d77bdae81c2391d4a6f758c
+author Michael <m.sharpe@project89.org> 1777259159 -0700
+committer Michael <m.sharpe@project89.org> 1777259159 -0700
+
+Drive system first-principles derivation paper (draft v1)
+
+Full mathematically rigorous derivation of the L1 internal drive system
+that the apr-series has been running with phenomenological mixing. The
+Rust impl uses ω = α_l·ω_ext + α_r·ω_replay (replacement of ω); the
+canonical Python impl in coherence_lattice/language/internal_drive.py
+uses d_int = β·sin(θ_PLM − θ) (additive phase-attractor toward stored
+PLMs). The latter was empirically validated (100% trajectory completion,
+100% legality at β=0.3) but never derived from first principles.
+
+Paper structure:
+- Substrate review (Kuramoto-CLR, K_slow/K_fast, A9' phases, LT-01 capital)
+- Drive force derived three independent ways (von Mises gradient,
+  coherence ascent on capital, Lyapunov flow at PLM) — all converge on
+  d_int = β·sin(θ_PLM − θ)
+- New Theorem L (Legality): β < β_max(K, R₀) preserves ΔI_H ≥ 0
+- New Theorem C (Composition): drives compose additively in drift, not
+  by replacement of ω; legality bound becomes Σ w_α·β_α < β_max
+- Four sub-drives (listen, replay, wander, question) each derived
+- Mode controller with state-dependent weights + Theorem-C ceiling
+- Sleep dynamics + SLEEP as fourth A9' phase
+- Flavor B L1→L0 bridge derivation
+- 12 numbered testable hypotheses with quantitative predictions
+- Implementation roadmap (Phase A through D + Flavor B)
+
+92 displayed equations, 64KB / 1564 lines / ~8500 words.
+
+Citation map: LT-01, LT-03, LT-04, LT-07, LT-08, LT-21, LT-22, LT-58,
+LT-174, plus resonance model paper, audit doc, four reference Python
+modules, three Rust modules.
+
+This paper is the foundation document for Phase A implementation —
+porting d_int = β·sin(θ_PLM − θ) into Rust with DriveLegalityStats and
+A9' SLEEP state.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

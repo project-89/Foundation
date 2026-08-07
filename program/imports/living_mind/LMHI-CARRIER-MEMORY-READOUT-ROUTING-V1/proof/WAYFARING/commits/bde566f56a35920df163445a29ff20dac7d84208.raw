@@ -1,0 +1,28 @@
+tree bc13a03220a90f8eee63af4a03506d44ce1ff716
+parent 841897e7f803dfdc1404dacc4012a64d98a07112
+author Michael <m.sharpe@project89.org> 1785190464 -0700
+committer Michael <m.sharpe@project89.org> 1785190464 -0700
+
+prereg: SAKAGUCHI assay -- does nonreciprocal phase-lag produce bounded directed circulation on the REPAIRED ThetaLattice?
+
+Committed ALONE and FIRST: no runner script, no statistic, no result exists yet.
+
+Three arms on a 12x12 torus (ARM-ZERO / ARM-SYM alpha_ij=alpha_ji / ARM-ANTI
+alpha_ji=-alpha_ij at matched per-edge magnitude), primary observable = signed
+loop-winding rate Omega over the 24 fundamental cycles. Winding depends on theta
+only through neighbour differences, so rigid rotation contributes exactly zero by
+construction (and is measured separately as omega_rigid); dt-refinement and an
+8-gate verdict conjunction are frozen verbatim in the file.
+
+Notes the terminology inversion up front: in this engine's convention the
+syntactically reciprocal choice (alpha_ij=alpha_ji) is the NON-gradient one and
+the syntactically nonreciprocal choice (alpha_ji=-alpha_ij) is EXACTLY gradient
+flow of a frustrated-XY energy -- so ARM-ANTI is an analytically guaranteed null
+and a CIRCULATION-EARNED there is pre-committed to read as RIG FAULT, not
+discovery. Pre-written expectation: CIRCULATION-NULL on all three arms.
+
+Runs on fix/theta-lattice-edge-parity @ 34cca546 (wayfaring worktree), which
+repaired the scalar/vectorized edge-orientation disagreement that made all prior
+directed phase-lag results uninterpretable.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

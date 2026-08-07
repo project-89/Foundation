@@ -1,0 +1,24 @@
+tree e60fbb1e83f649fbcb30fff3167dad5b33e4abeb
+parent 4226f9b517226e52b35a3dcf629658e6af1e0748
+author Michael <m.sharpe@project89.org> 1783358246 -0700
+committer Michael <m.sharpe@project89.org> 1783358246 -0700
+
+foundation: WINDING-READOUT VERDICT — routing: SUBSTRATE-NOT-READOUT (the §12.8 hypothesis REFUTED for routing); memory: PARTIAL (features double the MLP but miss the frozen margin); EP under-extracts on memory (the branch-4 whisper reproduced)
+
+The frozen §5 grid, 3 seeds, 2983s. TOKENS as fired:
+  • ROUTING = SUBSTRATE-NOT-READOUT: best structured readout 0.155 vs flat-MLP 0.119 (Δ_kill=+0.036
+    ≪ the 0.15 margin; witness gate FAIL). The winding/PLM/Fiedler features do NOT rescue routing —
+    the routing information is NOT IN THE REPRESENTATION. The chronic killer for computation is the
+    SUBSTRATE, not the readout. The comfortable "just build a better readout" story is dead for
+    routing; the computation gap is real and lives below the readout.
+  • MEMORY_CTRL = PARTIAL: best-struct 0.252 vs MLP 0.122 — the theory-designed features DOUBLE the
+    baseline (Δ_kill=+0.128, witness PASS) but miss the frozen 0.15 margin. The §12.8 readout story
+    is half-right: for MEMORY the flat MLP was genuinely discarding signal the features recover.
+  • The whisper reproduced: ridge ≫ EP on memory (+0.116 — EP under-extracts, the readout-learner
+    gap), ridge ≈ EP on routing. Dissociation CONSISTENT.
+NET: the F1-plateau autopsy splits — memory was partly a readout problem (features help), routing/
+computation is a SUBSTRATE-REPRESENTATION problem (nothing reads out what isn't written in). All
+weight now on the routing verdict (in flight): if the critical substrate cannot content-route even
+with the best readout, the computation frontier needs a substrate-level mechanism, not a decoder.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,33 @@
+tree 2330975d9af418677e746525ce30c38a07e58fe6
+parent 4d6cae40d48d0d9ff95a605774ecd70d9a83bf2e
+author Michael <m.sharpe@project89.org> 1780105611 -0700
+committer Michael <m.sharpe@project89.org> 1780105611 -0700
+
+Living Mind §12.7: corrected build for the L0-grounding experiment (eval grounding + placebo + dense grid)
+
+Three fixes a 3-refuter adversarial design pass caught BEFORE GPU spend — each
+would have silently invalidated the experiment:
+
+1. EVAL WAS BLIND TO THE TREATMENT (the fatal one). generate_metal
+   --score-continuation drove L1 with encode_token_drive only, so an L0-grounded
+   arm trained a mouth on L0-grounded L1 but was SCORED on token-driven L1 — a
+   train/eval mismatch biasing to a false null. Fix: plumb --beta-listen /
+   --listen-target-source / --l0-listen-proj-seed into generate_metal and
+   RESTRUCTURE the score loop to forward → grounded listen drive → step → mouth,
+   so eval grounds L1 with the SAME source the arm trained under.
+2. PLACEBO ARM DIDN'T EXIST. l0_hidden_shuffle fell through to the token control
+   (silent). Fix: encode_l0_phase_drive_shuffled (shared projection via new
+   l0_position_phases helper; deterministic Fisher–Yates permutes position↔meaning
+   alignment, preserves phase marginal) — arm D, the STRONG-verdict control.
+   Wired in both train_metal and generate_metal dispatch.
+3. DENSE GRID UNREACHABLE (checkpoint cadence hardcoded 5000). Fix: --save-interval
+   (default 5000 = no-op) for pre-overfit dense sampling — kills the prior arc's
+   circular peak-anchored verdict.
+
+Build clean (lib + train_metal + generate_metal); 451/451 lib tests; grounded
+eval-path smoke runs clean (valid score JSON, no panic). All default-off. Remaining
+before the run: SQuAD held-out builder, pre-flight β-stability smoke, launcher +
+verdict (design locked by workflow wf_544c39c2; pending architect sign-off on the
+pre-registration).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

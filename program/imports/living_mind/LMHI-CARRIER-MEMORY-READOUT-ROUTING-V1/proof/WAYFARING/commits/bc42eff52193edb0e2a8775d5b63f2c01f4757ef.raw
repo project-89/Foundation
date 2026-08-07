@@ -1,0 +1,16 @@
+tree 4bbd8b02a0ad2136033cdb98441c5bec490b53af
+parent 6bc6b9f9bde9433a6f5cfe9e8bee0eb497056e49
+author Michael <m.sharpe@project89.org> 1784590744 -0700
+committer Michael <m.sharpe@project89.org> 1784590744 -0700
+
+EXP-LT-217 FHEP: finite-horizon EP derivation + prereg (frozen gates) BEFORE any statistic
+
+Derives a stored-trajectory backward-adjoint EP-class contrast targeting the T-step settle map
+(not the T-inf fixed point). Substrate settle = gradient descent on energy Phi -> transition
+Jacobian I-eta*H symmetric = GDU primitive-function precondition; equilibrium EP relies on the
+'steady state maintained' clause the transient-borne competence violates. Proves the finite-horizon
+contrast equals truncated BPTT (GDU, Ernoult 2019); prices it (temporal non-locality: stored
+trajectory + backward sweep). Frozen gates: G1 gradcheck vs truncated-BPTT cos>=0.9; G2 primary
+STAY-AT-SOLUTION hold>=0.75 vs equilibrium 0.825->0.500; G3 learn-from-random.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

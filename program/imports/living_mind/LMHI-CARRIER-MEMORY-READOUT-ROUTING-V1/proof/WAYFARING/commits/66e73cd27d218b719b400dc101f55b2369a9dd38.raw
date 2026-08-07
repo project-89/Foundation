@@ -1,0 +1,45 @@
+tree 0227e389e4fde12fa1fb16b1747cc173a725117f
+parent 2f53f7b2ebfa65b964b3c21ed21d16f5dccfd18b
+author Michael <m.sharpe@project89.org> 1785439240 -0700
+committer Michael <m.sharpe@project89.org> 1785439240 -0700
+
+NAR1_F3_AT16: OBSERVABLE-DEGENERATE-AT-16 — six of seven clauses pass, NO-GO on a length number
+
+Results document for the F3 re-run at family B's measured alphabet, executing the four
+amendments the F3/F4 gate document demanded of itself.
+
+TOKEN: OBSERVABLE-DEGENERATE-AT-16, failing W7 alone.
+
+AM1 alphabet MEASURED, not assumed: 4 certified winding labels per ring on both rings at 2000
+ICs/ring on a disjoint seed stream, holonomy residual 0.0, no fifth label at 4x F4's sampling
+-> |A| = 16. Planted cycle rebuilt as an exactly tiled float trajectory: 12 distinct 8-blocks
+for a period-12 orbit, against the prior run's jitter-contaminated 198.
+AM2: N_SURR = 199, min attainable p = 0.005, ACHIEVED p_DET = p_lambda = 0.005 (the floor).
+AM3: n* = 2 is estimable at (4000, 16) (256 blocks, 15.6/block); h(8) needs N = 4.29e10, a
+1.07e7-fold shortfall, so n = 8 remains unreachable at 16. Band re-derived from the design's
+OWN two references (:377) without ever looking at a chaos plant: [1.0858, 3.9897] equiprobable
+= [0.271, 0.997] x H_max, against the design's fixed [0.10, 0.80] -- wrong at BOTH edges here.
+AM4: the 0.95 inversion is GONE under the design's own embedding (:376). Roessler 0.9049 <
+0.95 < period-12 1.0000, Lorenz 0.2029; the design's literal band separates and is in force.
+Disclosed against interest: the embedding MANUFACTURES determinism on noise (white noise at
+tau=1 scores DET 0.379/0.677/0.836 at m=2/4/8 vs 0.098/0.096/0.097 for an independent cloud),
+so A1's lower edge rejects nothing and the reference-based A1 re-derivation would have returned
+an EMPTY band.
+
+W7, the failure: under family B's OWN certified basin occupancies, Roessler's h(2) = 0.9384
+falls below the clock floor 1.5958 -> the ladder emits NAR1-OSCILLATOR for a chaotic flow.
+Post-hoc (changes no token): that is a LENGTH step, not a bad label -- h(2) is flat at
+0.938-0.951 over a 10x length range, and W2/W3 both turn true at N = 40960, exactly where
+|A|^3 = 4096 <= N/10 lifts the estimable order to 3. The design's N = 4000 is 10.24x short.
+
+Coarsening INVERTS the prior gate's advice: at N = 4000 the repaired battery separates at
+|A| = 16 and does NOT at |A| = 9 or 4. Do not coarsen family B; lengthen the run.
+
+Prereg plain verdict: NO-GO as specified, with two named repairs either of which suffices
+(N >= 40960, or drop A2 and carry clause (iii) on A1/A3/A4, chosen before the run).
+
+Scores no hypothesis, claims no capability, says nothing about any substrate's physics.
+SUPPLIED is empty; provenance states exactly which line ranges were read.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

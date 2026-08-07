@@ -1,0 +1,30 @@
+tree 18aebee59856fc0f3c5970e71aff59765715721f
+parent d8b6631874567938bc86f88e8180e9e03b1cfce7
+author Michael <m.sharpe@project89.org> 1784611152 -0700
+committer Michael <m.sharpe@project89.org> 1784611152 -0700
+
+fold head-bias: root cause = unguarded attention-sink row; content addressing is a NULL
+
+Root-causes the positional attractor from MEMORY_DISCRIMINATION_2026-07-20.md to
+a single unguarded attention-sink row at position 4 (argmax in ~40% of steps,
+identical under three unrelated queries; whole score vector correlates 0.84-0.98
+across queries). "Slot 0" and "head of store" coincided only because the battery
+placed fact #1 at token 2.
+
+Fix (env-gated in llama.cpp, default off): raise the sink guard. Slot 0's share
+of fires 62.6% -> 3.7%, on-target 0.913 -> 0.227 / 0.939 -> 0.303. The prereg
+position-attractor statistic falls 0.91/0.94 -> 0.20/0.27, below the 0.40 bar.
+Mean-centring — the other named candidate — is a measured negative.
+
+The profile does not become flat-and-useful: the other seven slots stay at
+exactly 0.000 and 82.4% of fires move to distractor padding. The first
+placement-uncontaminated addressing measurement (randomised fact placement, 60
+cells) is NEGATIVE: argmax-on-needle is 1.00 at head placement and 0.00 by
+half-way on all three arms; correct-needle 0/20, 0/20, 1/20. The 97.1% of
+FOLD_ADDRESSING_2026-07-20.md is reproduced exactly and only at head placement.
+
+The unfold trigger has never been content-addressed on this stack. Prior
+retrieval claims triaged void vs surviving in §5; the runtime/throughput arc and
+index-unfold (36/36) survive untouched.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

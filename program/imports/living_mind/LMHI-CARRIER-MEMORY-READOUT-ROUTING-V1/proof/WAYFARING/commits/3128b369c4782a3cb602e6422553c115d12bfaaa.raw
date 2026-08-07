@@ -1,0 +1,53 @@
+tree bc0fde9205e6603214325374b442302f36530aef
+parent b936171f087851b37d9b2eb53d6547e75c6794d9
+author Michael <m.sharpe@project89.org> 1777350080 -0700
+committer Michael <m.sharpe@project89.org> 1777350080 -0700
+
+PHASE_1B_KERNEL_SPEC.md — top-k path for actual decode speedup
+
+Closes the activation-aware MLP arc with a concrete spec for the
+production kernel work. Phase 1A foundation is shipped (commit
+3ec020d0c in fork): metadata + loader + masked-multiply build hook.
+End-to-end correctness verified on SmolLM2-135M.
+
+Phase 1A measured cost: ~10% SLOWER than baseline. Mask ops add
+overhead without reducing matmul work. As expected — this is correct-
+but-not-faster. Decode 290 t/s → 253 t/s on SmolLM2-135M.
+
+Phase 1B converts the masked-dense path to a smaller-dense path via
+ggml_top_k + ggml_get_rows on the up_proj and down_proj weights:
+
+  gate matmul: full d_model × d_ff   (unchanged, must compute gate first)
+  top_k(silu(gate), k):              cheap argsort
+  up_proj_subset = get_rows(up_proj, top_k_idx):   k of d_ff weight rows
+  up_active = up_proj_subset @ x:    SMALLER matmul (k × d_model)
+  ... silu_subset * up_active ...
+  down_proj_subset = get_rows(down_proj, top_k_idx)
+  y = down_proj_subset @ hidden:     SMALLER matmul (k × d_model)
+
+At k = 0.6 × d_ff (40% sparsity): saves 27% of MLP compute → predicted
+1.18× decode speedup on Gemma 4 26B-A4B-it Q3_K_M (49 t/s → ~58 t/s).
+
+No new Metal kernel needed. ggml_argsort, ggml_top_k, ggml_get_rows
+on quantized tensors all have existing Metal implementations. The work
+is graph engineering: refactor build_ffn to compute gate first, top-k,
+gather, then smaller matmul.
+
+Implementation phases (5-8 days total):
+  α: metadata pipeline for k (float tau alone is insufficient — need
+     fixed k for static graph). Add <arch>.clr.activation_k uint32 array.
+  β: build_ffn graph rewrite for n_tokens=1 decode path. Prefill stays
+     dense.
+  γ: bench on v12 GGUF Q3_K_M.
+  δ: profile + optimize get_rows cost vs matmul savings.
+
+Pre-test prediction: 1.15-1.20× decode at 40% sparsity. If <1.10×,
+get_rows on quantized has hidden overhead and we need to dig in.
+
+Why now: Phase 0.5/0.6/0.7 already proved the QUALITY safety (40%
+sparsity at +1.4% PPL on Qwen3-8B, +6.4% on SmolLM2-360M with recovery).
+Phase 1A proved the METADATA + GRAPH HOOK works end-to-end. Phase 1B
+is the third leg: convert validated quality into actual speedup. Without
+it, we have a foundation but no shippable runtime improvement.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

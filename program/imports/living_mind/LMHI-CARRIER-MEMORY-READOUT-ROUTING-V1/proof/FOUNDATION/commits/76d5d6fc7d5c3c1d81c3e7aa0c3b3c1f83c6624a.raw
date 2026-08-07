@@ -1,0 +1,38 @@
+tree 6d8fc0eb9df55a8336dc0f0b6be5eb8d13b5e7b2
+parent 01b1cc0eb8568eecc64e0122807186fc37140a5d
+author Michael <m.sharpe@project89.org> 1782283794 -0600
+committer Michael <m.sharpe@project89.org> 1782283794 -0600
+
+foundation: ascent-law arc hardened + fired on real Kuramoto energy (29→39 nodes)
+
+VERIFIED (build + gen_views gate green, 39 nodes, all 38 proven ⊆ AXIOM_ALLOWLIST,
+no sorry, rung-clean; #print axioms = [propext, Classical.choice, Quot.sound] on the
+new headline nodes):
+
+Stage 4 — abstract hardening (LaSalle.lean):
+  • flow_gradientVelocity — Stage-1 rate −‖∇H‖² propagated to EVERY t via the flow group law
+  • gradientFlow_antitone
+  • lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow — convergence DERIVED from
+    descent + BddBelow (the assumed hc hypothesis removed)
+
+Stage 5 — Kuramoto instantiation (NEW Kuramoto.lean): kuramotoEnergy = −∑ K_ij cos(φ_i−φ_j)
+on EuclideanSpace ℝ (Fin n):
+  • kuramoto_continuous, kuramoto_bddBelow (H ≥ −∑|K|, makes the capstone's hbdd automatic)
+  • kuramoto_hasGradientAt (∇H via HasFDerivAt chain + Riesz toDual(eᵢ)=projᵢ; sign cross-checked
+    vs corpus LT-02 …pure_math.md:109)
+  • kuramoto_gradientFlow_descent (dH/dt ≤ 0 on the REAL energy — genuine LT-02 Prop 3.1)
+  • kuramoto_lasalle — the ascent law for the real Kuramoto system: hH/hgrad/hbdd discharged,
+    only hflow (a genuine Flow) remains
+
+Stage 6 — Flow analytic core (NEW KuramotoFlow.lean):
+  • kuramoto_field_lipschitz — the field −∇H is globally Lipschitz
+  • kuramoto_integralCurve_unique — DETERMINISM (ODE_solution_unique_univ)
+
+FRONTIER (honestly open, STATE Next #1): global EXISTENCE of the flow on a normed space
+(no mathlib constructor) + group-law/joint-continuity packaging into Flow. With it,
+kuramoto_lasalle becomes unconditional.
+
+Finding (4-agent research wf_62ac20dc-c55, citations verified): canon gradient sign correct;
+the abstract arc was sound/non-vacuous; mathlib has NO Flow-from-vector-field constructor.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

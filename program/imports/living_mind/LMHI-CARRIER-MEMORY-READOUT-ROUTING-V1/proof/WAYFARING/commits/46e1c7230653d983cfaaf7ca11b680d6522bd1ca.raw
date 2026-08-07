@@ -1,0 +1,41 @@
+tree 5b98fa3ebbfd856a6ba1c41e111d97397d99c658
+parent 899db42d6717e86a137313b3baed8e978c5526bc
+author Michael <m.sharpe@project89.org> 1779319509 -0700
+committer Michael <m.sharpe@project89.org> 1779319509 -0700
+
+v17.3 attribution variant: Langevin-fix-only + L0 grad-dist telemetry
+
+Per user attribution strategy (HANDOFF_2026-05-20-PM.md §"Open work" +
+in-session decision): v17.3 launches with v17.2's exact config + the
+parallel.rs Langevin sum-rule fix (already in 899db42d) + new per-step
+L0 gradient-distribution telemetry. Does NOT include --a9pp-canonical
+(LM-31's L0 noise-regime change). This isolates whether the math-bug
+fix alone changes v17.2's 7% L0.o_weight spike rate.
+
+If v17.3 spike rate drops vs v17.2 → Langevin fix alone is sufficient;
+LM-31's noise-regime change is unnecessary (saves a load-bearing canon
+modification).
+
+If v17.3 spike rate stays near v17.2's 7% → launch v17.4 with
+--a9pp-canonical added (now with clean attribution).
+
+New telemetry: --grad-dist-interval N (default 0 = off). When > 0, emits
+a [grad_dist L0] line every N steps listing the top-5 pre-clip per-param
+L2 for L0-prefixed gradients. Fires unconditionally (unlike the spike
+probe which only fires on grad_norm > threshold). Gives the gradient
+distribution across non-spike steps too — distinguishes "spikes are
+rarer" from "spikes are smaller". Used by v17.3 launcher with N=25
+(matches existing PPL telemetry cadence).
+
+Telemetry implementation: metal_transformer.rs:apply_deferred_updates
+emits the line after the pre_clip_l2s capture (which already exists from
+the AM session's spike-probe fix) and before the spike-skip branch. Cost:
+zero additional GPU dispatches (reuses pre_clip_l2s); ~one eprintln line
+every N steps.
+
+Launcher: scripts/launch_v17_3_langevin_only.sh. Same flags as
+launch_v17_canonical_e2e.sh (v17.1) plus --grad-dist-interval 25, output
+dir changed to v17_3_langevin_only/. Documents the attribution rationale
++ falsification triggers in the header.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,24 @@
+tree f5332f0c88cdbb611b626e7aee665002eadcf147
+parent b8ac89565e72120b7bd858001ffe1756f1a42b7e
+author Michael <m.sharpe@project89.org> 1784592380 -0700
+committer Michael <m.sharpe@project89.org> 1784592380 -0700
+
+EXP-LT-217 FHEP: rig + results — finite-horizon EP HOLDS the transient competence (3-seed) that equilibrium EP destroyed; random-init open (PARTIAL)
+
+G1 gradcheck: FHEP est == autograd truncated-BPTT, cos=1.0000 (S and a) at taught solution AND
+random init -> the stored-trajectory backward-adjoint contrast IS truncated-BPTT, realised by
+pair-local activity-only autograd-free two-state contrasts (derivation (a) confirmed).
+
+G2 PRIMARY stay-at-solution (T=60, 150 ep, 3 seeds): HOLD all three (oracle 0.917->0.903,
+0.886->0.894, 0.917->0.925; max drop 0.014) vs the certified EQUILIBRIUM law's WALK-AWAY
+(0.825->0.500 / 0.917->0.622). The law change abolishes the walk-off.
+
+G3 learn-from-random (seed 0): does-not-learn (oracle 0.32, bar 0.6) -> holds but does not
+optimise from random in-budget.
+
+Verdict PARTIAL (prereg SS6): a correct finite-horizon EP-class law STABILIZES the transient-borne
+competence the equilibrium law provably destroys; price paid = temporal non-locality (stored
+transient + backward sweep); random-init learning + ridge readout remain open. Sign-flag fix in
+delta_T disclosed (cos flipped -1->+1; magnitude/direction exact throughout).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

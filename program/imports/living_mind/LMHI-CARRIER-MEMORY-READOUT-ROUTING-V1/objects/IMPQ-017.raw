@@ -1,0 +1,126 @@
+# FULL-PHYSICS LOOP v1 — RESULTS
+
+**Date:** 2026-07-22 · **EXP-LT-217** · branch `exp/EXP-LT-217-fable-geometric-transfer`
+**Prereg (ancestor, committed BEFORE any statistic):** `FULL_PHYSICS_LOOP_PREREG_2026-07-22.md` @ commit
+`8663a372` (rules 6/7 clean). Script `scripts/analysis/full_physics_loop.py`; artifacts
+`full_physics_loop_results.json`, `full_physics_loop.log`. Dev-tier, 6 seeds, numpy/CPU deterministic. Foundation
+FROZEN. **No "living mind" claim.** Gradcheck FIRST: reward-modulated `policy_update` cos(update, FD grad E[r])
+= **+1.0000** (pass); all S3 encoders + every decoder are closed-form/non-gradient (rule 2).
+
+Headline question: *whether the skeleton itself can learn without melting its old bones.*
+
+## Per-stage verdicts (tokens verbatim from the prereg)
+
+### S1 — CARRIER AUDIT → the carrier-residency map (clean, decisive)
+Trained segregated continual loop (Nt=4), reset each carrier separately, measured 3 capabilities with a
+frozen decoder / deterministic read. Drop = baseline − after-reset (paired CI90, 6 seeds).
+
+| Capability (base) | readout | slow_stores | theta (θ) | K (coupling) | phi (φ) |
+|---|---|---|---|---|---|
+| **RETENTION** (1.00) | ELSEWHERE 0.00 | **HERE 0.75** | **HERE 0.75** | ELSEWHERE 0.00 | HERE 0.42 [0.13,0.71] |
+| **WORKINGMEM** (1.00) | ELSEWHERE | ELSEWHERE | **HERE 0.75** | ELSEWHERE 0.00 | ELSEWHERE 0.17 |
+| **SELECTION** (0.92) | ELSEWHERE | **HERE 0.67** | ELSEWHERE | ELSEWHERE | ELSEWHERE |
+
+**Map:** RETENTION lives in the **slow stores** (lifelong) + the **winding sector θ** (context); WORKINGMEM
+lives in **θ** alone; SELECTION lives in the **slow stores**. **The single sharpest result: quenching the
+medium coupling K (1.0 → 0.4) erases *nothing*** (drop 0.00 on every capability) — the topological winding
+sector survives a 60 % coupling quench. **This empirically confirms C1**: the learned facts reside in the
+readout stores and the sector *state*, **not** in the medium *couplings*. The medium is fixed infrastructure;
+the memory is topological + in the stores. (Readout reset also erases nothing for retention — the slow stores,
+not the fast policy, hold the repertoire.)
+
+### S3 — TEMPORAL-WRITE VEHICLE (centerpiece) → `S3_NO_ORDER_VEHICLE` fires, with a load-bearing dissociation
+Ordered-cue task, **fixed multiset** (target(i,j)≠target(j,i)), frozen held-out-order LS decoder (C2).
+
+| Arm | order-acc (chance .25) | rev-cos ↓=order-recorded | order-bit (chance .5) | vs U(1) CI90 | EARNS |
+|---|---|---|---|---|---|
+| U(1)-twist (control) | 0.219 | **1.000** | 0.271 | — | — |
+| SU(2)-holonomy | 0.193 | **0.317** | 0.380 | [−0.18, 0.13] | No |
+| K_succ-directed | 0.224 | **0.174** | 0.495 | [−0.21, 0.21] | No |
+| living-K (M5) | 0.302 | 0.721 | 0.448 | [−0.12, 0.28] | No |
+
+- **`S3_U1_FAILS_BY_ALGEBRA` = TRUE** — U(1) accumulation is order-blind (rev-cos 1.000, order-split 0.000),
+  verified as the negative control (C3 confirmed in-loop).
+- **`S3_ARM_EARNS[·]` = FALSE for all three candidates**; **`S3_NO_ORDER_VEHICLE` = TRUE** under the
+  preregistered ORDER-ACC bar (frozen held-out decoder, margin ≥ 0.25 over chance + CI90 > 0 vs U(1)).
+- **The dissociation (the real content):** the decoder-free separation shows **K_succ (rev-cos 0.174) and
+  SU(2) (0.317) DO record order in the state geometry** — reversed-order states are well-separated, unlike the
+  U(1) control's identical (1.000) states. But a frozen held-out linear decoder cannot recover a *generalizable
+  action* from that order (order-bit ≈ chance). **Order is written into the non-abelian / directed carriers but
+  is not linearly-globally readable** — the arc's recurring *structure-present / readout-limited* motif (cf.
+  R4). Verdict: the carriers **can** hold order; the loop lacks a readout that generalizes it. That is the
+  named next step, not a carrier failure.
+
+### S2 — COS-CONCURRENT (CLR maintenance) → `S2_MAINT_NEUTRAL`, barrier-SAFE
+Winding hold under per-tick noise σ, CLR homeostatic coupling flow ON vs OFF.
+
+| σ | MAINT | NONE | Δ CI90 |
+|---|---|---|---|
+| 0.0 | 1.00 | 1.00 | [0,0] |
+| 0.5 | 0.96 | 0.92 | [0.00, 0.13] |
+| 0.8 | 0.42 | 0.42 | [0,0] |
+| 1.0 | 0.08 | 0.08 | [0,0] |
+
+- **`S2_MAINT_HARMFUL` = FALSE** — the prereg'd risk (maintenance melts the winding barrier) **does not
+  materialize**; clean-state survival is untouched (σ=0 → 1.00 both). Maintenance is barrier-safe.
+- **`S2_MAINT_EARNS` = FALSE / `S2_MAINT_NEUTRAL` = TRUE** — only a tiny non-significant bump at σ=0.5 (CI90
+  lower = 0). The topological barrier already carries retention to σ*≈0.7; past that both collapse together, so
+  homeostatic coupling maintenance has no room to add value here.
+
+### S4 — CRITICAL MEMORY (2D L=12 medium) → power-law NOT task-relevant; **living-K sustains the tail**
+Frozen identity decoder, retained readable bits about the held cue vs delay k∈{1..32}.
+
+| regime | retention(k=1→32) | prefers power-law? |
+|---|---|---|
+| quenched_critical | 1.0,1.0,1.0,1.0,0.88,0.75 | No (AIC) |
+| quenched_offcritical | 0.83,1.0,1.0,0.99,0.71,**0.33** | No |
+| living-K | 1.0,1.0,1.0,0.97,0.88,**0.72** | No |
+
+- **`S4_POWERLAW_INLOOP` = FALSE** — neither regime's *task-relevant* retention prefers a power-law over
+  exponential by AIC. Consistent with the audit finding that in-loop power-law memory was un-run/NULL, and with
+  the caution that *power-law correlation ≠ usable memory*. The decay-law answer **in the loop is: not cleanly
+  power-law for readable bits.**
+- **`S4_LIVINGK_SUSTAINS` = TRUE** — the living medium holds a **markedly longer usable tail**: at k=32,
+  living-K retention **0.72** tracks the critical control (0.75) and **more than doubles** the off-critical
+  (gapped) quench (0.33). Michael's prereg'd prediction — *living-K sustains criticality's benefit where a
+  quenched medium drifts off it* — **fires for the task-relevant tail** (in the mean). **Caveat (honest):** this
+  token is a mean-difference with a 0.05 margin, **not** a seed-paired CI (the CI call was degenerate); the
+  effect is large and visible across the mean curve but is not CI-certified — a limitation to close in v2.
+
+### S5 — ROUTER (Laplacian diffusion vs cosine, at η∈{2,3,4}) → `S5_ROUTER_HARMFUL`
+| η | cosine | router | Δ CI90 |
+|---|---|---|---|
+| 2 | 0.787 | 0.733 | [−0.064, −0.044] |
+| 3 | 0.514 | 0.484 | [−0.037, −0.023] |
+| 4 | 0.360 | 0.351 | [−0.015, −0.001] |
+
+- **`S5_ROUTER_HARMFUL` = TRUE** — multi-hop diffusion consensus over the key graph is **strictly worse** than
+  single-hop cosine at every noise level. Confirms the audit's N-key-limit caveat (router≡cosine) plus the
+  observation that diffusion *smears* rather than denoises here. **Cosine wins; the router is not warranted.**
+
+## Composition verdict
+The modules **do not stack** — most do not individually earn their place, so there is no joint all-on win to
+claim (`COMPOSE_STACK` not asserted). Equally there is **no `COMPOSE_FIGHT`**: the one positive (living-K's
+retention-tail, S4) and the one safe-neutral (CLR maintenance, S2) do not drag any other capability down.
+Net: at dev-tier, exactly **one** unused mechanism changed a loop capability — **living-K** (longer usable
+memory tail vs quenched-offcritical) — and it fights nothing.
+
+## Honest integration-map update (per mechanism)
+| Mechanism | Verdict this experiment |
+|---|---|
+| **Living-K medium (M5)** | **EARNS** (scoped) — sustains a longer task-relevant memory tail than off-critical quench (S4); the only mechanism that moved a capability. Not CI-certified (limitation). |
+| Holonomy trajectory memory — SU(2) / K_succ | **PRESENT-BUT-UNREAD** — records order in state geometry (rev-cos 0.17–0.32 vs U(1) 1.00) but no frozen-decoder-generalizable readout → `S3_NO_ORDER_VEHICLE`. Carrier works; readout is the gap. |
+| U(1) accumulation for order | **INSUFFICIENT BY ALGEBRA** (verified control). |
+| cos-channel CLR maintenance (M3) | **NEUTRAL + barrier-safe** — no help, no harm, does not melt the barrier. |
+| Critical-band power-law memory (M1) | **NOT task-relevant in-loop** — `S4_POWERLAW_INLOOP` False; decay is not cleanly power-law for readable bits. |
+| Laplacian diffusion router (M4) | **HARMFUL** vs cosine at η 2–4. |
+| Medium *coupling* as memory carrier | **NOT load-bearing** — K-quench erases nothing (S1); memory is topological (θ) + in the slow stores. Confirms C1. |
+
+## Answer to the headline question
+*Can the skeleton learn without melting its old bones?* — **The old bones do not melt** (S1: memory is
+topological + store-borne, robust to K-quench, readout reset, and CLR maintenance; S2: maintenance is
+barrier-safe). **But the skeleton did not yet learn a genuinely new (temporal/order) bone**: the order carriers
+record order physically (S3) yet the loop has no readout that generalizes it, and the living medium's gain is a
+longer memory *tail* (S4), not a new representational capability. **v2 targets:** an order-readout that
+generalizes across held-out pairs (the S3 gap), and a seed-paired-CI, larger-lattice re-test of the living-K
+tail-sustain (the S4 limitation).

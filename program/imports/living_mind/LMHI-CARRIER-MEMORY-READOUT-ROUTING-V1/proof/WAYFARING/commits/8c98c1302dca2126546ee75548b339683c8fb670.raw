@@ -1,0 +1,33 @@
+tree cb541d44260e4faadfccc97031cc752a5a404361
+parent 54a8636f41b0fe6b4faa1768135643c7316e5d5f
+author Michael <m.sharpe@project89.org> 1784614659 -0700
+committer Michael <m.sharpe@project89.org> 1784614659 -0700
+
+TAIL-ANCHOR results: waterbed REFUTED+REVERSED; pinned-cal lambda=0 is the fix
+
+3 arms, ONE byte-identical pinned self-distill cal (baseline CE 3.3169 on every
+arm), size-matched 62-prompt anchors, eval battery held out, scored in BOTH
+reasoning modes.
+
+  PPL:       C 47.35  <  A 61.84  <<  B 204.30
+  recall:    C 18/20  =  A 18/20   >   B 12/20
+  flagship:  C COMMIT =  A COMMIT  !=  B CONFABULATED
+
+WATERBED REFUTED AND REVERSED: tail-anchoring the KL term did not protect the
+tail -- it was worse on every axis and manufactured the v12 pathology class
+('Kuramoto-Kuramoto-Strogatz-Watanabe'), which the bulk-anchored arm avoided.
+Deficit is identical reasoning-ON and -OFF => genuine weight-level damage, not
+a reasoning-spiral artifact.
+
+DECISIVE CONTROL: the pinned-cal lambda=0 arm is the BEST build of the three
+(PPL 47.35, below the frozen HF anchor 54.27; 18/20; committed). So arm A's
+good result came from PINNING THE CALIBRATION LOTTERY, not from the anchor --
+every form of the protective KL term only cost quality. Recommendation:
+ship pinned-cal + lambda=0; drop the protective term as formulated.
+
+Hand-read flagship transcripts override the automated scorer, which ranked the
+confabulating arm as 'cleaner' (known compound-name blind spot).
+
+All VMs verified NOT_FOUND. Spend ~$30-33 of the $40 gate (3 spot preemptions).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

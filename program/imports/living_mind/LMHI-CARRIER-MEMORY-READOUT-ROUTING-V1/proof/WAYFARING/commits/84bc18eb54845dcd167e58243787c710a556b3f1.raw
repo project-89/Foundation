@@ -1,0 +1,18 @@
+tree 73560819d827b0431c44785bad442af6d9fc08a4
+parent 70dc229a8b50ad057ea6e28bc4ae981cf968e612
+author Michael <m.sharpe@project89.org> 1785534043 -0700
+committer Michael <m.sharpe@project89.org> 1785534043 -0700
+
+WRITE-GATE-2 RUNNER + raw + log + the byte-identity ABORT exercised TWICE: WRITE2-CEILING-SPARSE
+
+Executed in prereg order: 19 frozen strings + 3 TAU literals byte-identity-checked (both aborts
+exercised on tampered copies, one character each, control passes) -> T4/T5 source scan (carve_fast
+inside `if engaged:` at write_gate_2.py:571, enclosing if at :570) -> calibration/scoring
+intersection empty -> WRITE2-REPRO-FAIL control matches the published beta=0.5 rows to 0.0 on all
+8 fields -> screen all 40 enumerated candidates.
+
+RESULT: Tier-A 2/40, GATE-0 1/40.  K = 5 required, so WRITE2-CEILING-SPARSE fired; NO endogenous
+arm was scored and no token from the primary set is emitted.  The viability rate IS the finding.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

@@ -1,0 +1,31 @@
+tree 70e8653d119cd8703a13c088db0d4fc2e0741c5f
+parent 9f1a64a982c3b903dd46691e8633684a62cab9ee
+author Michael <m.sharpe@project89.org> 1785461074 -0700
+committer Michael <m.sharpe@project89.org> 1785461074 -0700
+
+GATE-0 = VALID: the GATE-1 bar rejects both constant policies; beta=0.5 rows reproduce to the digit
+
+REPRO: published beta=0.5 GATED and SHARED rows rerun through the same imported code path,
+every field delta EXACTLY 0.0 incl d*=0.2907496494327998 (17 sig digits). 83.98s vs published
+83.39s. REPRO-FAIL not fired.
+
+DISCRIMINATION: read-mode string replaced by a per-cue decision policy (72 decisions/arm),
+harness proven to reduce EXACTLY to the published rig at the constants.
+  A0 ORACLE  persist 0.750 kept 8.00 arrival 1.000  -> clears (as designed; provenance SUPPLIED)
+  A1 ALWAYS  persist 0.750 kept 0.00 arrival 0.000  -> FAILS clauses 2,3 (margins -6.00, -0.750)
+  A2 NEVER   persist 0.000 kept 8.00 arrival 1.000  -> FAILS clause 1 (margin -0.500)
+Both constants fail the conjunction -> GATE-0-VALID, GATE-1 may proceed.
+
+Custody audit fires on A0 (arg0, self.tgt_record) and is clean on A1/A2 -- the instrument is
+shown able to detect leakage before it is trusted reporting EMPTY.
+
+For the GATE-1 prereg: the window is novel true-engage >= 0.50 with catalogue false-engage
+<= 0.25 (>= 0.25 separation); no single clause discriminates (A1 clears clause 1, A2 clears
+clauses 2-3), so the conjunction is load-bearing; clause 4 is near-implied by clauses 2-3 and
+clause 5 (shuffled null) is the independent hurdle.
+
+Prereg GATE0_DISCRIMINATION_PREREG_2026-07-31.md committed alone and first at 9f1a64a9;
+verdict conjunction carried verbatim in the runner with a byte-identity abort (exercised).
+No hypothesis scored. Foundation and two_variable.py untouched.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

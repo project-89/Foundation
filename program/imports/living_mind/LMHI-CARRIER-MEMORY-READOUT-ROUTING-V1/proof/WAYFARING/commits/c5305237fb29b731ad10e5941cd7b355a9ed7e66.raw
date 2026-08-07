@@ -1,0 +1,48 @@
+tree f5a37a0cb646b23d511c1491ebfcf69ecafacbe8
+parent 66f5aa339390c53e02c7cb5c918bb4f794d3e2b7
+author Michael <m.sharpe@project89.org> 1785438451 -0700
+committer Michael <m.sharpe@project89.org> 1785438451 -0700
+
+v0.3 repair stage 2 (defects 1, 3, 4): seal anchored outside the object; registry binding
+
+DEFECT 1 -- the adjudication seal is no longer self-referential. adjudication.py (blob
+4bb8b7cbb440, the byte-identical table the fresh reviewer read -- pinned, not rewritten)
+and born_rows.py are entered in pinned_sources.json as full immutable identities. The
+validator reads them with git cat-file, re-verifies blob/path-at-commit/sha256/bytes,
+AST-GATES them (a pinned data table containing an import, def, class, comprehension, or
+any call other than dict() is a refusal, not a warning), evaluates them in an isolated
+namespace, and requires the 102 canonical link tuples derived from the PINNED BLOBS to
+equal the index's, plus the seal to equal the hash of the pinned-derived tuples. Editing a
+relation/polarity/scope/gate flag and recomputing the in-object seal now FAILS with
+ADJUDICATION TABLE DRIFT / ADJUDICATION SEAL NOT ANCHORED. Verified live: the anchor fired
+on this branch when born_rows.py was edited without re-pinning.
+
+What it still does NOT do, unchanged from the original prereg section 4: it enforces
+CUSTODY, not correctness. A wrong human call, committed and pinned, remains wrong.
+
+DEFECT 3 -- repos[*].pinned_commit is load-bearing. New reported layer requires the
+architecture-authority repo's pinned_commit to equal
+pinned_sources.architecture_authority.commit, and any other repo's pinned_commit to be a
+commit some pinned source of that repo uses. Mismatch is FATAL.
+
+DEFECT 2 wiring -- repo_registry.json and pinned_sources.json are now schema-validated in
+main(), first, before anything trusts them.
+
+DEFECT 4 -- the three born rows enter the index (104 rows: 101 legacy_v0_2 + 3 born_v0_3).
+Row conservation is STRENGTHENED, not relaxed: all 101 v0.2 ids must survive AND any id
+that is not one of them must be declared born_v0_3. Born rows' capability-goal routing is
+GENERATED (the mechanism goals covering the rungs their own links target), never
+hand-authored. A born row claiming custody `receipted` is rejected.
+
+Doc falsehood 1 (machine side) -- new allowlist layer: every abbreviated commit surviving
+in either object must be declared in the registry's carried_forward_partial_identities
+block, must match its declared value, and must resolve to the declared 40-hex oid; any
+other dict carrying a non-40-hex `commit` is an error. The five known ones pass; nothing
+else may appear silently.
+
+Counts now: 104 rows, 87 mapped / 17 unassigned, 102 typed links, 99 full identities / 5
+none, 30/54 rungs touched, 0 links toward a gate, 0 rows receipted, 0 rungs closed.
+validate_v0_3.py: all 8 layers PASS.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

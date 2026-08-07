@@ -1,0 +1,20 @@
+tree 7722acef612138c60f9ce3c84515dc78465275b9
+parent 2e1a112ed99e4ad5aefa036c24229ff4880f4c16
+author Michael <m.sharpe@project89.org> 1784615140 -0700
+committer Michael <m.sharpe@project89.org> 1784615140 -0700
+
+VERDICT NO MECHANISM: quadrature does NOT derive K_BKT=2/pi (all hooks REJECTED)
+
+Adversarial test of H-QUAD-BKT. All four hooks + the Delta->K sharpening rejected.
+Key negatives (preserved):
+- N1: zero channel-balance roots for K>0 (structure has NO balance point at all).
+- N2: rig <|cos|>=0.70, 10% off 2/pi; 2/pi is the uniform/disordered-phase value only.
+- N3: 8/100 pi-quantity x program-constant pairs within 5% -> promiscuous, hit=weak evidence.
+- N4 sharpening: 'both channels open' has no threshold-free reading; functionals give
+  K*=1.36..2.42 (2.1-3.8x too large), none at 2/pi. R0=1/sqrt3 decoy is a cubic identity.
+- The only 2/pi 'hit' (R1=R0(K_BKT) root) is a definitional tautology.
+Prior-art wall: vortex free energy essential singularity => all derivatives vanish at 2/pi,
+so no analytic local condition can pin it; quadrature identity is analytic+local => foreclosed.
+K_BKT=2/pi stays IMPORTED (.assumed). Would have been 5th same-value/wrong-object trap.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

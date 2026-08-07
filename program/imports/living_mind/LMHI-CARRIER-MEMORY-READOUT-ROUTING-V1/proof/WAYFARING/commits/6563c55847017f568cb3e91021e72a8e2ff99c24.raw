@@ -1,0 +1,72 @@
+tree bf8d3b8641c578ad78e3323b0eb52aa0dae56dc9
+parent 5da51f2b3f46a31b59ab6feb9beedc582b529298
+author Michael <m.sharpe@project89.org> 1776902966 -0700
+committer Michael <m.sharpe@project89.org> 1776902966 -0700
+
+L1 structure-preserving CONSOLIDATE + Metal kernel parallel reduction
+
+Physics (sessions 4-6):
+- A9Config.consolidate_d_frac default 0.15 → 1.0 (canon per Cor 6.6'.1).
+  Below D_low the Gibbs measure concentrates on single-cluster sync,
+  destroying multi-cluster states formed during NOISE. The old default
+  ran CONSOLIDATE 85% below the metastable floor for 57% of every A9'
+  cycle. Two regression tests enforce D = D_low exactly.
+- spectral.rs: weighted Fiedler (canon L_K per LT-174 §2.3). Shannon
+  CLR now defends K-weighted bridges, not graph topology.
+  compute_weighted + compute_weighted_with_ema + compute_fiedler_weighted
+  with active-subgraph filter and Gershgorin-safe shifted power iter.
+- parallel.rs: LT-08 §v3 structure-preserving CONSOLIDATE.
+  HighPerfLattice gains alpha_inter, cluster_id, k_eff_cache.
+  During CONSOLIDATE/ANNEAL, inter-cluster edge weights in the Kuramoto
+  drift are scaled by alpha_inter; NOISE bypasses per canon. K-field
+  itself is unchanged — only the effective coupling for phase dynamics.
+  Mechanism: intra-cluster settling dominates → cos(Δθ_intra) → 1 →
+  CLR reinforces K_intra; inter-cluster settling weakened → diffuse
+  cos(Δθ_inter) → CLR can't rebuild K_inter against decay → K_intra/
+  K_inter diverges past R_crit → NPD_spec rises. Default α=1.0 (off).
+  7 new unit tests (21/21 parallel:: tests pass).
+- refresh_cluster_assignment: 72-bin phase histogram + peak detect +
+  nearest-peak assignment. Refresh every cluster_refresh_interval
+  (default 100 steps, aligned with spectral_interval).
+- Prop 2.5 spawn-acceptance gate and L1_physics_probe binary (3-arm
+  A/B/C: naked / shannon / consol) validate mechanism end-to-end.
+  30K probe at α=0.3 on growable N=400: K̄ decay halved (−19% vs
+  −42% Shannon), λ₂ preserved 40% better, PLMs 16 vs 6. 100K probe
+  confirmed Shannon reaches CLR equilibrium plateau ~K̄=0.36; consol
+  plateaus higher.
+
+Engineering integration:
+- train_metal.rs: --alpha-inter and --consolidate-d-frac CLI flags;
+  wired enable_structure_preserving_consolidate after L1 construction.
+  Removed hardcoded consolidate_d_frac=0.15 at L0 and L1 A9Config sites
+  (both had drifted past the session 4 fix to the A9Config default).
+
+Metal kernel speedup (session 7):
+- shaders.metal: softmax_forward/backward and layer_norm_forward/backward
+  rewritten with parallel threadgroup reduction (256-thread pattern from
+  cross_entropy_fwd_bwd). Was one-thread-per-row serial loops over T
+  (softmax) or C (LN); now tree-reduce max/sum in shared memory then
+  parallel normalize. Zero algorithmic change; same fp32 numerics.
+- ops.rs: dispatch grids updated to (256, rows, 1) × (256, 1, 1) for
+  softmax_inplace, softmax_bwd, batched_softmax, batched_softmax_bwd,
+  layer_norm, layer_norm_bwd_dx. layer_norm_param_grad unchanged (it's
+  a reduction over rows, not within a row).
+
+Empirical: apr28 training resumed from step_030000 with all four fixes
+active runs at 3.4-3.5 it/s vs pre-swap 2.7 it/s on M1 Max — 26%
+speedup, 470K remaining steps cut from ~49 hrs to ~38 hrs. Physics
+signals identical across the swap (PPL, IH, U-gate regime all match).
+
+apr28 hit NPD_spec = 2 at step 30K with spread +0.617, 9 PLMs,
+λ₂ 3.336, K̄ 0.912 — first observation of sustained NPD=2 in this
+codebase. apr26 (broken CONSOLIDATE) hit NPD=2 transiently at step
+95K; apr27 (broken CONSOLIDATE + weighted Fiedler but no α_inter)
+never reached it.
+
+L1_STRUCTURAL_PHYSICS.md: canonical reference consolidating the
+PLM/NPD/noise/Fiedler/BKT chain with session-5/6 corrections.
+
+246/246 lib tests pass including 7 new α_inter tests. Backward compat
+preserved: α_inter default 1.0 is exact no-op.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

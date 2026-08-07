@@ -1,0 +1,23 @@
+tree 864fdf882bc1a24de0c1d158c2b67048e98fe685
+parent c22cd3a070f8e42ac1fc0325e778730b3d5a4803
+author Michael <m.sharpe@project89.org> 1782199640 -0600
+committer Michael <m.sharpe@project89.org> 1782199640 -0600
+
+foundation: Theorem-L arc Stage 1 — gradient-flow Lyapunov descent (genuine ascent core)
+
+VERIFIED (#print axioms gradientFlow_hasDerivAt/gradientFlow_descent = [propext,
+Classical.choice, Quot.sound]; gen_views: 26 nodes, gates pass): new Ascent.lean with
+
+  gradientFlow_hasDerivAt : φ̇=−∇H ⇒ HasDerivAt (H∘φ) (−‖∇H‖²) t   (rate identity)
+  gradientFlow_descent    : φ̇=−∇H ⇒ deriv (H∘φ) t ≤ 0            (Lyapunov descent)
+
+on any real Hilbert space (HasGradientAt + HasFDerivAt.comp_hasDerivAt + toDual,
+⟪g,−g⟫=−‖g‖²). This is the GENUINE, kernel-certified content of "energy descends /
+coherence ascends" (LT-02 Prop 3.1 / Thm 6.1) — the honest replacement for the
+canon's circular Theorem 7.1, which merely ASSUMED dC/dt≥0 (A10.2; see prior commit
+c22cd3a). Registry 24→26 (node_gradientFlow_rate, node_gradientFlow_descent, rung 0).
+
+NEXT (Stage 2): LaSalle invariance principle on mathlib Dynamics/OmegaLimit+Flow+
+PicardLindelof (convergence to {∇H=0} = phase-locked modes); then Stage 3, I_φ↔−H.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

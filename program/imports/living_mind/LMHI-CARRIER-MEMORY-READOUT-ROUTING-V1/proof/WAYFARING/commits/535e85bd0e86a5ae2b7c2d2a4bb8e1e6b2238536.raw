@@ -1,0 +1,31 @@
+tree 4cb41fbf94454d4ee1c157163e8fa7c6f87aa84a
+parent c7994a7d97401b1edf470a715c70121e02382bc7
+author Michael <m.sharpe@project89.org> 1785350186 -0700
+committer Michael <m.sharpe@project89.org> 1785350186 -0700
+
+Thread §4: frontier relabelled to the LM-R/LM-I namespace, v0.2 dual status
+
+One live ladder namespace: LM-R0..LM-R11 (mechanism) + LM-I1..LM-I9
+(integration). T1-T7, F1-F8 and roadmap M1-M6 are DEPRECATED AS IDENTIFIERS
+and survive as crosswalk rows; the F* labels stay in §4 only because the
+running work is named that way.
+
+Ladder objects v0.2 carry three separately typed status fields
+(development/evidence/rung), read conjunctively; free-form status is demoted
+to progress_label and carries no authority. 54 rungs open, 0 closed,
+0 rows receipted.
+
+Corrects one live drift: F2 said "QUEUED, explicitly NOT next". It is now
+frontier order 1, FIRST, blocked by nothing, starting FROM the live 17x
+signal -- with the earned/unearned strings carried verbatim so neither can be
+re-litigated by paraphrase. The Rust parity defect is relabelled AUDIT
+QUARANTINE and blocks nothing.
+
+Adds the scorecard headline: bundle element E7 is 0/12 across the mechanism
+ladder, no integration rung above LM-I1 has been attempted with all earlier
+rungs enabled, and LM-R8 is the best-evidenced rung at 7/8 with
+standing_positive NONE.
+
+238 lines, under the 350 cap. Touches no other file.
+
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,13 @@
+tree 7baf6b49b156772e0115a54af238f9713eda55af
+parent c27beadc17ebe9138d1142b96ab425e4d2bcab27
+author Michael <m.sharpe@project89.org> 1786044004 -0700
+committer Michael <m.sharpe@project89.org> 1786044004 -0700
+
+PREREG v2.1 AMENDMENT ONLY: trajectory_sha256 determinism target, atomic ownership claim, two-stage replay from seed, frozen trace grammar (1200r+1200r+1200w), source-byte binding, F-e as non-Euler with stated epistemic limit, per-instance unstable bound
+
+Corrects the three v2 mechanical contradictions (nonce vs T3 reproducibility; replay trusting
+embedded inputs let seed-swap pass; T5 count left no room for coupling reads). v2 document
+unchanged. T1 zero tolerance, fresh seeds, physics, bounds, controls all unchanged.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

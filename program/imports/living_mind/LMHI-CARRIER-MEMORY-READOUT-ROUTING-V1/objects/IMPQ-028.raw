@@ -1,0 +1,112 @@
+# K-CARRIER — PREREG (frozen BEFORE any statistic)
+
+**Date:** 2026-07-22 · **EXP-LT-217** · branch `exp/EXP-LT-217-fable-geometric-transfer`
+**Ancestry:** parent commit `d4cb23c4` (FULL_PHYSICS_LOOP RESULTS S1-S5). This prereg is committed **alone
+and first** (rule 6); the script + results follow in later commits. Verdict rules below are reproduced
+**verbatim** in `scripts/analysis/k_carrier.py` (rule 7). Foundation FROZEN read-only. Dev-tier.
+
+## Why this experiment exists (the confusion it resolves)
+
+FULL_PHYSICS_LOOP **S1** concluded "quenching the medium coupling K (1.0→0.4) erases *nothing*" and read
+this as **C1: the memory is not in the couplings**. But S1 quenched a K that **was never written to** —
+the loop's write path targets the winding sector θ (`held_single` drive-pulse) and the slow LS stores, and
+**never** the medium couplings (MECHANISM_AUDIT §C1: *"Neither `policy_update` nor `fit_ls_mouth` touches
+the medium's bond couplings"*). S1 therefore measured the *irrelevance of a carrier nobody wrote to*, **not
+K's capacity**. Michael's challenge: prior results already show K **computes** (content-K router 1.000,
+CONTEXT_INFERENCE), **carries** (GIT_TRANSFER: the coupling manifold is the transferable knowledge,
+oracle-chart transfer), and **sustains** (K-placement load-bearing for criticality) — and the arc's
+recurring failure mode is **READOUT of the substrate, not the substrate** (S3 `NO_ORDER_VEHICLE`: order is
+*recorded* in the directed/non-abelian state, rev-cos 0.17–0.32, but a flat θ-decoder can't generalize it).
+
+So we run the experiment S1 could not: **WRITE to K by construction, then READ from K with K-native
+readouts**, head-to-head with the established carriers, at the frozen bar.
+
+## Substrate & organs (reused verbatim; foundation frozen)
+
+- Phase medium with an explicit **coupling matrix K** over `n` sites: `E(θ) = −(1/n) Σ_{i<j} K_ij cos(θ_i−θ_j)`
+  and completion dynamics `complete(K, cue, obs_mask)` — the **GIT_TRANSFER organ verbatim** (`organ_drift`,
+  `complete`, `hebb_J`, `dEdJ`). This is the substrate whose couplings GIT already showed *carry* knowledge.
+- Winding-sector carrier θ (topological): `lmh_winding.settle` / `held_single` (the current loop's θ path).
+- Slow-store carrier: `fit_ls_mouth` certified LS store (the current loop's readout path).
+- S3 order rig: `full_physics_loop.enc_ksucc` (directed successor overlay `M = Σ outer(emb_next, emb_prev)`),
+  imported to reuse its **recorded-but-unread** K_succ order signal (Q4).
+
+## Task (common across carriers, so the matrix is apples-to-apples)
+
+Store **P associations**: association `p` = a random phase pattern `ξ_p ∈ (−π,π]^n` labelled by id `p`.
+Recall test = **pattern completion under score-on-unseen-sites** (GIT `eval_arm` protocol): a cue reveals a
+`CUE_FRAC` fraction of `ξ_p`'s sites; the readout must recover `p` from sites **not revealed in the cue** —
+so a pass-through cue sits at chance and the score is forced onto genuine recall (verified by a `cue_only`
+arm). Chance = `1/P`.
+
+Each carrier stores the same P associations **its native way**:
+- **W1 K-WRITE** (write path targets K by construction): Hebbian/CLR-gated imprint into the couplings,
+  `K += (κ/P) Σ_p cos(ξ_p,i − ξ_p,j)` (`hebb_J`; the medium bonds hold the associations). Optionally a
+  content-addressed CLR-gated increment variant. **Write verification (mandatory):** `‖K_after−K_before‖_F > 0`
+  AND the θ-state buffer + slow-store matrix are **bit-identical** before/after (carrier isolation at write).
+- **W2a θ-winding** (established): encode id as a winding sector via drive-write (`held_single`); WN sectors →
+  capacity-limited by construction (part of the Q3 comparison).
+- **W2b slow-store** (established, current loop path): `fit_ls_mouth` maps key-feature → id.
+
+## Readout battery (the crux — K-NATIVE reads, since "we read θ constantly, almost never read K")
+
+- **R-K1 DIRECT spectral/structural:** eigendecompose K; frozen LS decoder on the **projection of the cue key
+  onto K's top eigenvectors** (reads coupling structure directly, without running full dynamics) — the
+  GIT-style "read the coupling manifold" read.
+- **R-K2 FUNCTIONAL:** clamp the cue key, **settle the dynamics under K**, read completed value sites; frozen
+  LS decoder on the completed features over held-out noise draws (K expresses through behavior).
+- **R-K3 θ-FEATURE (control — the read that failed before):** frozen decoder on the `[cos θ, sin θ]` features
+  of the **free-relaxed** state (no cue clamped) — the standard θ snapshot. This is the read expected to be
+  BLIND to K-written content (it never probes the couplings), locating *where* the blindness is.
+
+All decoders: closed-form / GD-certified LS (rule 1/5), fit on **held-out splits** (different noise draws /
+probe items) so they **cannot paint the answer on** (GT C2). Every decoder reports rank/train/residual certs.
+
+## Controls (rule 4)
+
+- **no-write baseline** (K=0 / random-K of matched norm): every readout at chance — proves the read isn't painting.
+- **shuffled labels:** write patterns, decode against shuffled ids → null.
+- **paired vs the no-write baseline**, ≥6 seeds, bootstrap paired CI90 (`SL.paired_ci`).
+- **separation/representation metrics alongside:** completion overlap, eigenvalue gap, response SNR, ‖ΔK‖_F.
+- **Gradient components:** NONE. The write is Hebbian/CLR closed-form; every decoder is closed-form/GD-LS;
+  the living-K flow is a fixed dynamical law. Per rule 2 no gradcheck is required; this is stated, not skipped
+  (rule 3 gradcheck-abort applies only to trained gradient components, of which there are none).
+
+## Pre-registered questions & VERDICT RULES (verbatim → script)
+
+Frozen bar (single definition, used everywhere): a readout **RECOVERS** a carrier's contents iff
+`mean_acc − chance ≥ 0.25` AND `paired_CI90_lower(acc − no_write) > 0`. Otherwise **BLIND**.
+
+- **Q1 — CAN K STORE.** After W1:
+  - `K_STORES_FUNCTIONAL` := R-K2 RECOVERS K-WRITE.
+  - `K_STORES_SPECTRAL`  := R-K1 RECOVERS K-WRITE.
+  - `K_THETA_BLIND`      := R-K3 does NOT RECOVER K-WRITE (`mean_acc − chance < 0.15`).
+  - `Q1_STRUCTURE_PRESENT_READOUT_RESOLVED` := `(K_STORES_FUNCTIONAL or K_STORES_SPECTRAL) and K_THETA_BLIND`
+    (the predicted resolution: K carries what you write to it, yielded to K-native reads, invisible to θ-reads).
+  - `Q1_K_CANNOT_STORE` := `not K_STORES_FUNCTIONAL and not K_STORES_SPECTRAL` (the honest capacity negative).
+- **Q2 — CARRIER ISOLATION + INTERFERENCE.**
+  - `K_WRITE_ISOLATED` := at write, θ-buffer & slow-store are bit-identical (Δ=0) AND the θ-carrier's and
+    slow-store's own readable retention is undisturbed by the K-write (paired CI90 of their retention-drop ∋ 0).
+  - `K_SURVIVES_THETA_RESET` := R-K2 RECOVERS K-WRITE **after the θ-state is reset** (re-randomized/zeroed
+    before probing) — the carrier test S1 could not run.
+- **Q3 — CAPACITY / DECAY.**
+  - `K_CAPACITY_Pstar` := largest P at which R-K2 RECOVERS (report the value; Hopfield prior ≈ 0.14·n).
+  - `LIVING_REFRESHES` := after τ steps of the living-K flow (`K̇ = η(c·R₀(K) − 2K/r)` / content-addressed
+    recompute), R-K2 acc change vs a frozen-K hold is `> 0` (CI90 lower > 0).
+  - `LIVING_ERODES`    := that change is `< 0` (CI90 upper < 0). `LIVING_NEUTRAL` otherwise.
+- **Q4 — THE ORDER-READOUT CONNECTION (closes the S3 named gap).** Apply the best K-native read to S3's
+  recorded K_succ directed coupling `M`:
+  - `S3_ORDER_KNATIVE_RECOVERS` := K-native functional order-read `order_disc ≥ 0.75` AND `paired_CI90_lower(
+    knative − flat_ravel_read) > 0` (the flat θ-read that gave order-bit ≈ 0.5 in FULL_PHYSICS_LOOP S3).
+    If TRUE: the order was **present in K, unread by the flat decoder, recovered by the K-native read** —
+    closing `S3_NO_ORDER_VEHICLE` as a readout gap, not a carrier gap.
+
+## Honest-resolution statement (pre-committed framing)
+
+The experiment resolves *"does K carry memory in the loop?"* to one of:
+1. **K carries what you WRITE to it and yields it to K-NATIVE reads** (Q1 resolved, R-K3 blind) — S1's C1 is
+   rescoped to "K is irrelevant *when nobody writes to it*", not "K cannot store".
+2. **The honest negative:** even K-native reads fail after a real write (`Q1_K_CANNOT_STORE`) — a genuine
+   capacity result (not a readout artefact this time, because R-K1/R-K2 are the native reads).
+
+Negatives are preserved and reported either way.

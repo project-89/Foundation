@@ -1,0 +1,134 @@
+# CONTINUAL LOOP — the closed loop ACCUMULATES a repertoire via segregated consolidation
+
+**Date:** 2026-07-21 · **EXP-LT-217** · branch `exp/EXP-LT-217-fable-geometric-transfer`
+**Tier:** development / scout — a capability-EXISTENCE result. **No "living mind" capability claimed.**
+Prereg (frozen BEFORE any statistic): `CONTINUAL_LOOP_PREREG_2026-07-21.md`.
+Rig `scripts/analysis/continual_loop.py` · results `continual_loop_results.json` · log
+`continual_loop_run.log`. Organs reused VERBATIM from `scaled_loop.py` (→ `lmh_winding.py`, foundation
+FROZEN read-only): `held_single`, `softmax/act/policy_update`, **certified** `fit_ls_mouth`, `gradcheck`,
+`paired_ci`. CPU/numpy deterministic, ~19 s total. 6 seeds.
+
+## GRADCHECK FIRST (rule 2/3)
+```
+GRADCHECK single(W=4) cos = +1.0000   pass = True
+```
+The reward-modulated, pair-local `policy_update` aligns exactly with the finite-difference gradient of
+E[r] under the softmax policy. Learning is a legal ascent; not aborted.
+
+## THE EARNED CLAIM
+**The closed loop accumulates ≥8 distinct tasks via SEGREGATED consolidation with zero forgetting, while
+both no-consolidation and shared-medium controls catastrophically forget.** This is the behavioral
+confirmation of `RetentionPlasticity.lean` in a live loop: a segregated slow store admits the new task at
+**zero displacement of the prior**. NOT a "living mind" claim.
+
+Setup: shared cue space W=4 sectors, A=4 actions; each task = a random sector→action permutation; delay
+k=6 (reactive policy fails by construction). Shared cues + conflicting labels ⇒ a single linear readout
+*cannot* hold two tasks — the catastrophic-interference generator. Each task is learned ONLINE in the
+closed loop (softmax RL), then an offline "sleep" distills the fast policy into a slow store via the
+certified LS mouth.
+
+---
+
+## Q1 — ACCUMULATION (A then B): does segregated consolidation preserve A?  **YES**
+
+Retention of task A measured AFTER learning task B (chance = 0.250). Separation column = mean action
+entropy of the store's outputs (ln 4 = 1.386 ⇒ all 4 actions live; collapse guard, rule 4).
+
+| arm | retention of A | forward B | action-entropy(A) | reading |
+|---|---|---|---|---|
+| **segregated consolidation** | **1.000** | 1.000 | **1.386** (=ln4, no collapse) | full retention |
+| interleaved ceiling (clean labels) | 1.000 | 1.000 | 1.386 | achievable bound |
+| no-consolidation (fast only) | 0.250 | 1.000 | 1.386 | **catastrophic floor** |
+| shared-medium consolidation | 0.250 | 1.000 | 1.386 | overwrite floor |
+| shared-medium + rehearsal | 0.583 | 0.667 | 1.040 | partial, collides |
+| reward-shuffled null | 0.292 | 0.250 | 0.902 | ≈chance (learns nothing) |
+| frozen (no-learning) | ~0.29 | 0.250 | 0.982 | ≈chance |
+
+**Paired margins (segregated retention-of-A minus control), 6 seeds, CI90:**
+
+| vs control | mean margin | CI90 | bar (>0.25 ∧ CI90 lo>0) |
+|---|---|---|---|
+| no-consolidation | **+0.750** | [+0.667, +0.833] | ✅ |
+| shared-medium | **+0.750** | [+0.667, +0.833] | ✅ |
+| shared + rehearsal | +0.417 | [+0.333, +0.500] | ✅ |
+| reward-shuffled null | +0.708 | [+0.458, +0.958] | ✅ |
+| frozen | +0.708 | [+0.542, +0.833] | ✅ |
+| **forward B: seg − none** | +0.000 | [0.000, 0.000] | ✅ not sacrificed |
+
+**Q1_ACCUMULATES fires.** Segregated retention beats every control by a material, CI-clean margin; forward
+learning of B is fully intact (identical to no-consolidation); no action-collapse (entropy = ln 4).
+
+## Q2 — CAPACITY: repertoire-size curve (mean retention over ALL prior tasks vs N)
+
+| N tasks | segregated | no-consolidation | shared | ceiling | seg store-cos |
+|---|---|---|---|---|---|
+| 2 | **1.000** | 0.625 | 0.625 | 1.000 | 0.005 |
+| 3 | **1.000** | 0.528 | 0.528 | 1.000 | −0.052 |
+| 4 | **1.000** | 0.438 | 0.438 | 1.000 | 0.054 |
+| 5 | **1.000** | 0.400 | 0.400 | 1.000 | 0.082 |
+| 6 | **1.000** | 0.354 | 0.354 | 1.000 | 0.076 |
+| 8 | **1.000** | 0.354 | 0.354 | 1.000 | 0.041 |
+
+Segregated retention is **flat at 1.000 through N=8** (no capacity break in range) — it tracks the
+segregated-store (m^F-style) prediction: per-task stores are independent by construction, so the
+repertoire does not interfere. The `store-cos ≈ 0` column shows the consolidated per-task stores are
+mutually near-orthogonal (distinct mappings, not a collapsed shared vector). The no-consolidation /
+shared controls trace the **catastrophic-forgetting curve**, decaying toward chance (0.354 ≈ retain-only-
+the-last-task-well as N grows). Capacity is bounded only by the storage budget (linear in N, Q4), not by
+interference within the tested range.
+
+## Q3 — MECHANISM: is consolidation load-bearing? is rehearsal necessary?  (N=4)
+
+| arm | mean retention |
+|---|---|
+| segregated | 1.000 |
+| segregated + rehearsal | 1.000 |
+| shared + rehearsal | 0.542 |
+| shared | 0.438 |
+| no-consolidation | 0.438 |
+
+| margin | mean | CI90 | verdict |
+|---|---|---|---|
+| seg − no-consolidation | +0.562 | [+0.469, +0.656] | consolidation is **load-bearing** |
+| seg − seg+rehearsal | 0.000 | [0.000, 0.000] | rehearsal **not needed** — segregation alone suffices |
+| shared+reh − shared | +0.104 | [+0.042, +0.167] | rehearsal barely helps a shared store |
+| seg − shared+rehearsal | +0.458 | [+0.406, +0.500] | rehearsal does **NOT** save the shared medium |
+
+**Consolidation is load-bearing** (ablating it → priors decay to the working-memory floor 0.438).
+**Segregation alone suffices — rehearsal adds nothing** (seg = seg+rehearsal, exactly). And **rehearsal
+does not rescue the shared medium**: joint replay of conflicting maps onto one readout averages to 0.542,
+far below segregated 1.000. This reproduces, in the live loop, the TWO_VARIABLE verdict that shared-medium
+replay FAILED while segregated stores worked — the collision is fundamental (same held cue → conflicting
+targets cannot coexist in one linear map), and no amount of replay dissolves it.
+
+## Q4 — LEGALITY + BOM
+- **Fast update** `policy_update`: ΔW[k,j] = α(r−b)(1[k=a]−p_k)x_j — pair-local (pre x_j, post
+  (onehot−p)_k), reward MODULATES, activity-only, differenced, **no weight transport**.
+- **Consolidation**: certified LS mouth `fit_ls_mouth` (one-vs-rest squared error, standardized, local
+  GD on replay) — **never ridge** (rule 1); **no backward sweep** across the loop.
+- **No trajectory store**: the fast register holds only the current held cue feature; replay is
+  regenerated from the fast policy at sleep, not a stored episode buffer.
+- **BOM**: per-task substrate = one N=16 ring (16 bonds, 2N=32 live readout scalars); fast policy
+  A·2N = 128 params (eligibility computed per-step, not stored); slow store **segregated** = A·2N per
+  task ⇒ **R·A·2N linear in R** (the segregation price). Shared store is constant in R but cannot hold
+  conflicting maps (the interference floor). Repertoire of R tasks from storage **linear in R**.
+
+---
+
+## Verdict
+**ACCUMULATE, not overwrite.** With an offline segregated-consolidation ("sleep") phase, the closed loop
+learns each new task without displacing priors — retention flat at 1.000 through N=8 tasks — while the
+no-consolidation and shared-medium controls catastrophically forget (decay to chance), the reward-shuffled
+and frozen nulls sit at chance, and forward learning is never sacrificed. Consolidation is load-bearing;
+segregation alone suffices (rehearsal unnecessary and, into a shared medium, insufficient). Gradcheck
++1.0; the certified LS mouth and pair-local reward-modulated update keep every step legal; storage is
+linear in the repertoire size.
+
+**Scope / honesty.** (1) Store selection at retention is context-gated (task-incremental): the segregated
+store IS the context gate — that is the kernel's premise, not a cheat, but the loop is not yet solving
+task-free context INFERENCE (external context is assumed). (2) The per-task mapping here is linearly
+separable, so segregated = ceiling exactly (1.000); the live-loop contribution demonstrated is that
+online RL learning + distillation consolidation transfer faithfully and forward learning is intact — not
+a hard-capacity stress test. (3) Capacity break was not reached within N≤8; capacity is bounded by the
+(linear) storage budget, not by interference. (4) Development tier: existence/capability of accumulation,
+**no "living mind" claim**.

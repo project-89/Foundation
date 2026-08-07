@@ -1,0 +1,14 @@
+tree 2442f6bc3d77138f35410b412c8fdec2b85253a2
+parent d5b0fd1dc6958c872d88313cc1aeb242d1160a13
+author Michael <m.sharpe@project89.org> 1785719595 -0700
+committer Michael <m.sharpe@project89.org> 1785719595 -0700
+
+thread+roots.sh: correct the node-count rule (generated registry pipeline is truth, NOT source grepping) and demote the ROOTS section to a provisional mirror pending Foundation's program/repositories.json
+
+External review: 'registered-node truth comes from the generated/compiled registry pipeline, not
+source-text counting.' My earlier rule inverted this. The real failure was reading a STALE CHECKOUT,
+not reading a generated file. roots.sh marked STOPGAP (it hardcodes paths, which the Foundation
+registry forbids).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

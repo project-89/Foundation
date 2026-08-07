@@ -1,0 +1,41 @@
+tree 96eaebfd488a70c2b2541aa2e9f95758aa70a249
+parent 083891255ffcb1db38956e16f7a8127ea0b6eb99
+author Michael <m.sharpe@project89.org> 1785443027 -0700
+committer Michael <m.sharpe@project89.org> 1785443027 -0700
+
+ASCENT-T2 CONTRACT v4: E1-E18 fixed, and the contract is now EXECUTABLE
+
+Supersedes ASCENT_T2_CONTRACT_V3_2026-07-30.md (bcbddcb2) in full. The blocking
+item is the non-author review ASCENT_T2_CONTRACT_V3_REVIEW_2026-07-30.md @ 5affbf95
+(E1-E18). D1-D12 (f06d342d) remain binding and are carried.
+
+Valid ONLY alongside a passing self-check at blob 2e436931 (committed one back).
+
+The two fatal ones, fixed BY DESIGN:
+  E1  THREE cohorts. R = exact v1 replay (seed law 9100+seed*131+L*7717, NEP[6]=720,
+      v1's consumption order) carries G-BITEQ/G-STREAM as a DIAGNOSTIC fixture and
+      never enters a signal gate. A (balanced, primary) and B (i.i.d., replication)
+      use fresh seeds and N_ep=1440 and are EXPLICITLY EXEMPT. Rank 4 fires on a
+      replay failure and never on a scored-cohort non-identity.
+  E4  Sealing rule re-derived from the actual multinomial: Pearson chi-square band
+      + max-deviation + a trivial-pattern clause that bounds chat <= 1.5/L! by
+      construction. J_MAX=16. Measured: P(terminate) > 1 - 1e-9 at both scored L.
+
+Also: Phi1 redefined SEMANTICALLY (E5, kills the surrogate prescreen); space law
+re-derived from legitimate reader state, both bounds < L! at the live cell (E6);
+READER_MODULES by execution (E7); sealed AUDIT_SEED + always-on hooks (E8); X8 +
+closure hash + derived-state provenance charging + cell reset (E9); prep split so
+the allowlist statement is true, refn is harness-only (E10); E stays HARNESS-side
+as v1 keeps it, record schema exactly 3 keys, invariants split RECEIVED vs
+MEDIUM-ONLY so severance is asymmetric (E11); rank-keyed memo (E12); primary gate
+cell frozen on all 5 coordinates + rank 11 for the converse (E13); three untokened
+failures tokened (E14); G2/G4/G8 restored (E15); PRIOR_SEEDS extended (E16); joint
+control bound (E17); Phi1 = executions (E18). Per-cell + pooled gates and an
+episode-clustered bootstrap (E2, E3).
+
+Also corrected: v3's power arithmetic was Wald, labelled Wilson. Both now printed.
+
+Status: T2 BLOCKED -- CONTRACT v4 AWAITING FRESH REVIEW. Nothing runnable today.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

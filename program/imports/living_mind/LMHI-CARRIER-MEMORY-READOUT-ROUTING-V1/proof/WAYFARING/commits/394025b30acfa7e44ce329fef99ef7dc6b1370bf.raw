@@ -1,0 +1,40 @@
+tree a21530d8bd24738b1be1c0263a1d7b174602eefb
+parent 560fc0bbdcd2687fe1a0b20c2fc573e3bc90bc63
+author Michael <m.sharpe@project89.org> 1785573381 -0700
+committer Michael <m.sharpe@project89.org> 1785573381 -0700
+
+CC-1 RUNNER BUILD CHECK #2 on the FIXED runner (internal, ALONE, code-free): BUILD-DEFECT, 5 numbered
+
+Re-checks `scripts/analysis/catalogue_convergence_1.py` + the manifest template @ 560fc0bb against the
+unchanged contract (c004771a + 835cafbb + c0c0b294) and verifies each of D1-D10 of
+CC1_RUNNER_BUILD_CHECK_2026-07-31.md @ 071358d4.  NOT EXECUTED beyond py_compile, --self-check,
+refusal-path invocations of --main/--pilot, tampered-copy exercises and /tmp arithmetic.  No census,
+no catalogue call, no relaxation, no search, no pilot.  docs/analysis/cc1_raw/ still does not exist.
+
+  D1 D3 D4 D5 D7 D8 D9 + D10's manifest half  FIXED, not narrowed, each verified adversarially.
+      D1 confirmed in the exact named scenario (deadline mid-batch in B5 on the LAST required cell):
+      the growth witness survives flagged INCOMPLETE-BATCH *and* plateau correctly becomes unavailable.
+  D6 and D10's design-parameter half  STOPPED CORRECTLY (contract-underdetermined, disclosed,
+      measured, MAIN refuses).  Both STOPs re-derived independently and upheld.
+  D2  the VOID mechanism is right; its INCOMPLETE interaction is inverted -> E1.
+
+FIVE NEW DEFECTS:
+  E1 CRITICAL  a drift-VOIDed cell fires NO INCOMPLETE and leaves FROZEN-SEARCH-PLATEAU available --
+      constructed and run: PLATEAU True / INCOMPLETE False on 18/12 with one CENSUS-HAMILTONIAN-DRIFT.
+      The frozen amendment-1 INCOMPLETE string NAMES both drift tokens, and the later document governs.
+  E2  PILOT now runs the 1.6M-iter long-iteration diagnostic, uncapped and before the 20 Method-B
+      seeds, beyond COST-PILOT's frozen "B4 plus 20 Method-B seeds" scope and undeclared.
+  E3  the AST proof that --self-check cannot reach build_catalog no longer holds statically (the D1
+      exercise assigns si.build_catalog); replaced dynamically -- zero real vendored calls measured.
+  E4  D6's disclosure is off by one (collisions start at 11 basins, not 10) and its headline case is
+      an arm the study never runs; cross-arm collisions are UNCONDITIONAL (288 at 1 basin/union).
+  E5  an incomplete B0 records uncapped_B0_count = 0 rather than null.
+
+Verified twice, with independent extractors: 27/27 frozen strings byte-identical and uniquely
+attributed; the carry/retired sets now EXHAUSTIVELY PARTITION all 44 fenced lines (0 unaccounted);
+the three pinned SHA-256s equal the committed blobs at their commits; the 11096->9304-seed Method-B
+collision census reproduced from scratch.
+
+foundation/ never read, written or staged.  Only this file is staged.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,23 @@
+tree da96528c749822e6f97afc3d2a7d3be64e51649e
+parent a48e846c41ddbd06dcbad286e6def89f7d501826
+author Michael <m.sharpe@project89.org> 1784588741 -0700
+committer Michael <m.sharpe@project89.org> 1784588741 -0700
+
+targeted-CLR: Phase-4 adjudication — NULL result, no lambda passes the dual gate
+
+Ran the 3-arm knowledge-protective CLR sweep (lambda in {0.0, 0.5, 2.0})
+through the frozen quality (WikiText-2 PPL) + knowledge (veto battery) gate
+from TARGETED_CLR_DESIGN_2026-07-18.md. Verdict: no lambda clears both gates.
+Flagship Kuramoto probe is NOT fixed monotonically by lambda -- lambda=2.0
+(strongest protection) confabulates the closest analog to v12's original
+"Kuramoto-Strogache" pathology of any arm, while lambda=0.0 (no protection)
+answers cleanly. The lambda=0.0 control also does not cleanly reproduce
+v12's documented veto pathology at all, undermining the sweep's baseline.
+Generalization sub-question is unanswerable: both in-corpus and
+out-of-corpus veto rates sit at the measurement floor in every arm.
+Confirmed clr-targeted-repro VM already torn down (no action taken by this
+session); local auto-delete watcher was found dead mid-session but VM was
+under its TTL so deletion was not self-authorized at that point.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

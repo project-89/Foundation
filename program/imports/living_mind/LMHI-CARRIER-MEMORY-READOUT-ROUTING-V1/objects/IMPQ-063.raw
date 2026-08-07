@@ -1,0 +1,165 @@
+{
+  "SEVERANCE_CONFIRMED": false,
+  "severance_re_opened_defect": true,
+  "mode_carrier_both_variants_collapse": false,
+  "mode_clamp_collapse": false,
+  "chance": {
+    "order_ok": 0.5,
+    "content_ok": 0.16666666666666666,
+    "tol": 0.1
+  },
+  "baseline_full": {
+    "order_ok_mean": 1.0,
+    "content_ok_mean": 0.859375,
+    "order_per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "content_per_seed": [
+      0.9375,
+      0.8125,
+      0.96875,
+      0.84375,
+      0.71875,
+      0.875
+    ],
+    "reads_after_seal": 0
+  },
+  "arms": {
+    "carrier-constant": {
+      "order_ok_mean": 0.4479166666666667,
+      "order_collapses_to_chance": true,
+      "order_vs_chance0.5_ci90": [
+        -0.13541666666666666,
+        0.020833333333333332
+      ],
+      "order_per_seed": [
+        0.5625,
+        0.375,
+        0.25,
+        0.4375,
+        0.5625,
+        0.5
+      ],
+      "content_ok_mean": 0.13541666666666666,
+      "content_collapses_to_chance": false,
+      "content_vs_chance0.167_ci90": [
+        -0.05729166666666666,
+        -0.010416666666666657
+      ],
+      "content_per_seed": [
+        0.15625,
+        0.15625,
+        0.15625,
+        0.0625,
+        0.15625,
+        0.125
+      ],
+      "baseline_minus_corrupt_order_ci90": [
+        0.5520833333333334,
+        0.4791666666666667,
+        0.6354166666666666
+      ],
+      "baseline_minus_corrupt_content_ci90": [
+        0.7239583333333334,
+        0.6614583333333334,
+        0.78125
+      ],
+      "reads_after_seal": 0
+    },
+    "carrier-randomized": {
+      "order_ok_mean": 0.59375,
+      "order_collapses_to_chance": false,
+      "order_vs_chance0.5_ci90": [
+        0.0625,
+        0.125
+      ],
+      "order_per_seed": [
+        0.6875,
+        0.5625,
+        0.625,
+        0.5625,
+        0.5625,
+        0.5625
+      ],
+      "content_ok_mean": 0.203125,
+      "content_collapses_to_chance": true,
+      "content_vs_chance0.167_ci90": [
+        -0.005208333333333324,
+        0.06250000000000001
+      ],
+      "content_per_seed": [
+        0.21875,
+        0.21875,
+        0.21875,
+        0.21875,
+        0.09375,
+        0.25
+      ],
+      "baseline_minus_corrupt_order_ci90": [
+        0.40625,
+        0.375,
+        0.4375
+      ],
+      "baseline_minus_corrupt_content_ci90": [
+        0.65625,
+        0.6197916666666666,
+        0.6979166666666666
+      ],
+      "reads_after_seal": 0
+    },
+    "clamp": {
+      "order_ok_mean": 0.46875,
+      "order_collapses_to_chance": true,
+      "order_vs_chance0.5_ci90": [
+        -0.11458333333333333,
+        0.041666666666666664
+      ],
+      "order_per_seed": [
+        0.4375,
+        0.625,
+        0.25,
+        0.5625,
+        0.4375,
+        0.5
+      ],
+      "content_ok_mean": 0.1875,
+      "content_collapses_to_chance": false,
+      "content_vs_chance0.167_ci90": [
+        9.25185853854297e-18,
+        0.04166666666666668
+      ],
+      "content_per_seed": [
+        0.25,
+        0.1875,
+        0.15625,
+        0.15625,
+        0.1875,
+        0.1875
+      ],
+      "baseline_minus_corrupt_order_ci90": [
+        0.53125,
+        0.4583333333333333,
+        0.6145833333333334
+      ],
+      "baseline_minus_corrupt_content_ci90": [
+        0.671875,
+        0.6145833333333334,
+        0.7291666666666666
+      ],
+      "reads_after_seal": 0
+    }
+  },
+  "environment": {
+    "python": "3.11.7",
+    "numpy": "2.3.4",
+    "git_sha": "c0432e1de753c085ead35ae9f2eb19b5097116d3",
+    "manifest_hash": "29d99ddc81ba1e40aacf4bff42a50e5f7c6253142d3b23b4fb087594c23175e9",
+    "prereg": "COMPOSITION_REPAIR_R2.1_PREREG_2026-07-23.md (committed ALONE and FIRST, pre-execution)",
+    "reuses": "composition_repair.py @ 91ad94dd (helpers/manifest/run_life VERBATIM, unmodified)"
+  }
+}

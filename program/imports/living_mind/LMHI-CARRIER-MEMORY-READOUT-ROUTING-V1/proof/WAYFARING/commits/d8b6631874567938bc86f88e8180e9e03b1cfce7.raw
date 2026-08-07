@@ -1,0 +1,16 @@
+tree 07bfc6b7d505fb65d159aab5faef6ebbd882e375
+parent 7abfc612ad8c6977b2bee9c02e1bb6593145a7f0
+author Michael <m.sharpe@project89.org> 1784611041 -0700
+committer Michael <m.sharpe@project89.org> 1784611041 -0700
+
+BASIN CREATION: the plasticity rule OVERWRITES the landscape -- persistence and retention are mutually exclusive
+
+Pair-local PHASE plasticity (medium bonds only, legality: differenced across the bond, NULL-BROADCAST
+satisfied) applied at a held novel configuration DOES yield minima surviving K-restoration (hold 2/8,
+deform-learn-restore 6/16, vs the 0/16 no-plasticity floor) -- but destroys all 8 catalogued basins in
+every run (steering arrival 1.000 -> 0.000), and the NO-HOLD control carves at a HIGHER rate (5/8).
+Cap sweep: persistence first becomes non-zero at exactly the cap where catalogue survival hits zero.
+HEBB magnitude rule cannot relocate a minimum at all (0.000 at every cap).
+Verdict: BASIN-PERSISTS NO, NO-CATASTROPHE NO, CONTROL-INERT NO. Frontier moves to SELECTIVITY.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

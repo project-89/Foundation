@@ -1,0 +1,24 @@
+tree 9ec4dc639ebbcd92f2bc62fefffb21f3c6c8b613
+parent 1d54c34c7b79bc29fc496f3b4d21d8009ddea916
+author Michael <m.sharpe@project89.org> 1784751476 -0700
+committer Michael <m.sharpe@project89.org> 1784751476 -0700
+
+K-CARRIER: RESULTS -- K carries what you WRITE to it, yielded to K-NATIVE reads (S1/C1 rescoped)
+
+Write-to-K then read-from-K, 6 seeds, frozen decoders (C2), foundation frozen. Verdict rules
+verbatim from prereg 1d54c34c.
+
+Q1 K CAN STORE: R-K2 functional 0.755 RECOVERS, R-K1 structural 0.731 RECOVERS, R-K3 theta-snapshot
+   0.144 BLIND (chance 0.167) -> STRUCTURE_PRESENT_READOUT_RESOLVED. Write verified dK_frob=13.9,
+   theta+store bit-identical.
+Q2 K_WRITE_ISOLATED (store 1.0->1.0, drop CI [0,0]); K_SURVIVES_THETA_RESET (0.727 vs nw 0.176,
+   identical to no-reset -> memory rides couplings not state) -- the carrier test S1 could not run.
+Q3 capacity to load 0.67 (Pstar=16, graceful); LIVING_ERODES (0.755->0.681, CI [-0.116,-0.037]):
+   free-running living flow without rehearsal washes the imprint toward the R0 band.
+Q4 S3 order gap: K-native antisym+action read 0.667 vs flat 0.542 -- directional, NOT CI-certified
+   (4-pair resolution); named v2 step. Negative preserved.
+
+Rescopes S1's C1: 'K-quench erases nothing' was about a K nobody wrote to, not K's capacity.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

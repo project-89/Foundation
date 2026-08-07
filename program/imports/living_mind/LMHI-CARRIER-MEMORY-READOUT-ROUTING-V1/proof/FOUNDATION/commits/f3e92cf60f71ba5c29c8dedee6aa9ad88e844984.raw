@@ -1,0 +1,20 @@
+tree ff71193e0ccbcd2b0e39961c38b69c870f408329
+parent 01c2534578407bbf5027a51815bce0d880f9fdcf
+author Michael <m.sharpe@project89.org> 1782007102 -0600
+committer Michael <m.sharpe@project89.org> 1782007102 -0600
+
+Rung-2: prove Bravais rank bound z>=d+1 and diamond floor z>=4 (LT-85/LT-82), kernel-certified
+
+Foundation/Rung2_Matter_3D/BravaisBound.lean -- two real theorems, build green (31s), axiom
+basis = [propext, Classical.choice, Quot.sound], no sorryAx (verified via gen_views, 14 nodes):
+- bravais_rank_bound: bipartite NN bonds spanning R^d implies z >= d+1 (LT-85 Thm 2.1), via
+  finrank_vectorSpan_range_add_one_le (z points give only z-1 independent differences).
+- diamond_z_ge_four: the d=3 instance, z >= 4 (LT-82 Thm 3.1).
+
+HONEST SCOPE: this is the proven FLOOR (z cannot be less than d+1), NOT z = exactly d+1 --
+the min-coordination SELECTION stays FRONTIER (the open complexity free energy F = E - T*S).
+Converts the z=4 keystone from soft-selected / hand-fed to z>=4 proven.
+
+generated/registry.yaml regenerated (12 -> 14 nodes). STATE.md and SCAFFOLD_STATUS.md updated.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

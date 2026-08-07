@@ -1,0 +1,50 @@
+tree 11fa36c7fe9e4633a92ef139cf1c8e800df344bf
+parent b66fcd1e888e56a10b4e910fc66617c6763ffed6
+author Michael <m.sharpe@project89.org> 1776918323 -0700
+committer Michael <m.sharpe@project89.org> 1776918323 -0700
+
+Canonical Shannon-CLR for progressive between-batch repair
+
+Audit found the compression 'CLR' path running a half-implementation of
+LT-174: weighted Fiedler and Casimir projection are canon-correct, but
+the Fiedler-based structural correction was a MULTIPLICATIVE gate, not
+the canonical ADDITIVE structural push η·I_φ·S_ij. And
+channel_prune_a100.clr_repair (used for --interleaved-repair and
+progressive between-batch) had no CLR machinery at all — just Adam on
+task CE.
+
+Three changes to bring us to canon:
+
+1. shannon_recovery.py: added structural_push_mode='additive' option.
+   Implements LT-174 Thm 4.1 canonical form:
+     g_adjusted = g − λ·I_φ·(f_h − ⟨f⟩)·(w_h/|w_h|)·|g_h|
+   where f_h is per-head Fiedler sensitivity and the mean-subtraction
+   enforces budget conservation. At bridges (f_h > ⟨f⟩), the push
+   strengthens |w_h| along its current direction — the weight analog
+   of 'K flows from bulk to bridges' in canon. Default stays
+   'multiplicative' for backward compat with v12 Gemma 4 IT.
+
+2. shannon_recovery.py: added v2_ema_alpha per LT-174 §8.3. On Fiedler
+   rebuild, sign-align new v₂ vs previous and blend (1−α)·prev + α·new.
+   Kills the v₂↔K limit-cycle oscillation the session-5 L1 fix
+   identified. Default 0 (legacy hard-swap); canonical value 0.1.
+
+3. full_pipeline_a100.py: new --asvd-progressive-repair-mode flag.
+   'task-ce' (default) = legacy Adam on loss (channel_prune_a100::clr_repair).
+   'shannon-clr' = canonical path: build_recovery_context each batch
+   (coupling graph + Casimir bases + A9' states), then shannon_recovery
+   with structural_push_mode='additive', v2_ema_alpha=0.1,
+   recovery_band_size=6 (8B memory-safe), sgd_momentum optimizer,
+   targets expanded to match FactoredLinear substring rule
+   (o_proj/q_proj/down_proj/...).
+
+Hypothesis per paradigm: the multiplicative gate defends bridges by
+freezing them (no update); canonical additive push defends by actively
+strengthening them via self-scaling. Progressive ASVD batch-by-batch
+damages bridge edges as it factors — canonical push should actively
+re-strengthen, preserving ρ across batches where task-CE recovery
+cannot.
+
+Launcher swapped to shannon-clr mode for v7 test.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

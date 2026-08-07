@@ -1,0 +1,27 @@
+tree 1d58dae07e8a099dcad231028bb8c6078369b02e
+parent fd40f758fc93fd7a3e0934ba53f8f1515469f8f9
+author Michael <m.sharpe@project89.org> 1784570124 -0700
+committer Michael <m.sharpe@project89.org> 1784570124 -0700
+
+lm_hello v4 RING-PHASE GATE: PHASE-2 at frozen config = V4-GRADCHECK-FAIL (pre-registered) + D-RING-2 settle-depth re-gate deviation (BEFORE re-run stats)
+
+Phase 2's R6 K-gradcheck AT the frozen R1 config (n2_settle=60) FAILED both families (cos_S 0.457,
+cos_a 0.434 < 0.5) -> V4-GRADCHECK-FAIL, arms did not run (prereg SS8, exactly as pre-committed). This
+token stands as the Phase-2-at-n60 outcome; no bar changed.
+
+Committed localization (disclosed, non-gating; scratch diagnostic, numbers verbatim, the v4 SS3 precedent):
+the failure is settle UNDER-CONVERGENCE, not an EP-law failure. At R1 the strong h2=4 ring drive leaves the
+n=60 settle far from equilibrium (max|dtheta vs n=600| = 2.68 rad), violating FiniteTempEP's Gibbs premise.
+The gradcheck cos is a pure function of settle depth: n=60 -> 0.457/0.434; n=150 -> 0.477/0.256;
+n=300 -> 0.834/0.845 (PASS); n=600 -> 1.000/1.000 (EP EXACT at equilibrium, as FiniteTempEP proves). At
+weaker drive h2=1.5, n=60 already gives 0.553/0.477. So the certified EP contrast IS the true loss gradient
+once the settle converges; the frozen n=60 simply did not reach it.
+
+D-RING-2 (prereg SS12, committed BEFORE re-run stats): re-run Phase 2 on the SAME R1 config with the ONE
+change n2_settle 60->400, gradcheck re-gated to PASS FIRST at n=400, SS7 arm bars UNCHANGED. Because this is
+an instrument-change-after-a-gate-fired, the re-run is development-tier/exploratory: it cannot self-supply a
+frozen verdict and needs the standing fresh referee + production packet before any freeze. Rig: --n2settle
+override writes a separate _deep{N}.json so the n=60 fail record is preserved.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

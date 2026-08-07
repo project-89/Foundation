@@ -1,0 +1,176 @@
+# FULL-PHYSICS LOOP v1 — PREREG (frozen BEFORE any statistic)
+
+**Date:** 2026-07-22 · **EXP-LT-217** · branch `exp/EXP-LT-217-fable-geometric-transfer`
+**Tier:** development / scout. **No "living mind" capability is claimed.** Each stage earns at most a scoped
+capability-existence statement, or a clean negative that names where integration breaks. Foundation FROZEN
+read-only. Companion audit: `MECHANISM_AUDIT_2026-07-22.md` (regime table + carrier synthesis).
+
+## Headline question
+**Whether the skeleton itself can learn without melting its old bones** — can a *living* (dynamical-K) medium
+acquire new temporal/order structure concurrently with maintenance, without destroying the winding barriers
+and segregated repertoire that already hold prior skills?
+
+## Three standing corrections built into every verdict
+- **C1 (readout ≠ medium):** the current loop learns a *readout policy* only; the medium bond couplings never
+  change. Any "online medium/bond learning" verdict requires a demonstrated coupling change `ΔK`/`Δφ` doing
+  task work.
+- **C2 (frozen decoder):** an R4-style *supervised* LS decoder can learn an item→successor table from readable
+  identity and thus "paint on" a succession answer. Every succession / order claim here uses a **FROZEN
+  decoder** — fit on cue-identity only, or on a **disjoint (held-out) set of order-pairs** — so the encoder
+  state, not the decoder, must expose the structure. Decoders are closed-form min-norm LS (`np.linalg.lstsq`,
+  NO ridge), certified (rank / train-acc / residual), each with a label-permuted shuffle null (instrument
+  rule 5; no nearest-prototype probes).
+- **C3 (U(1) commutes):** U(1) winding accumulation commutes; an order task with a **fixed cue multiset**
+  defeats it by algebra. The U(1) arm is therefore the *negative control* (must sit at chance on the order
+  split), not a candidate.
+
+## Regime axis (canon: K is DYNAMICAL; fixed-K = quenched approximation)
+quenched-K (fixed) · trained-K (offline-optimized — the regime of the R4 "nothing beats untrained" negative) ·
+**living-K** (concurrent dynamical variable, content-addressed and/or CLR-flowed — untested by the R4 arc; this
+experiment is its first test). **living-K on/off is the single most important ablation in the design.**
+
+## Instrument rules (TRIAGE_BRIEF Part C + standing rules), applied to every stage
+1. Certified LS mouth / closed-form LS decoders, never ridge.
+2. Gradcheck FIRST for any reward-modulated update reused (`scaled_loop.gradcheck`, cos(update, FD grad E[r]) > 0), printed FIRST, ABORT if ≤ 0.
+3. NO absolute success bars — every metric paired vs a frozen/shuffled null AND the relevant ablation, ≥6 seeds, paired margins with CI90.
+4. Report SEPARATION (between-representation cosine / entropy) alongside every accuracy; a falling internal error is not evidence.
+5. Representation claims use R4-style **held-out / frozen** LS decoders only; no nearest-prototype probes.
+6. This prereg is committed as an ancestor **before** any results artifact (separate commits; GT audits ancestry).
+7. The verdict rules in the script match this prereg **verbatim**.
+
+Priority if budget forces a cut: **S1 > S3 > S2 > S4 > S5.**
+
+---
+
+## S1 — CARRIER AUDIT (cheap, decisive, first)
+**Question:** on the already-trained continual/context loop, where does each learned capability actually
+*reside*? Reset each carrier separately and see what survives.
+
+**Design:** train the segregated continual loop (organs verbatim from `continual_loop.py`) on `Nt` tasks
+(shared W=4 cues, permuted labels, delay k=6) → carriers: `readout` (fast policy `W_fast`), `slow_stores`
+(segregated LS matrices), `theta` (held winding phase state), `K` (medium symmetric couplings, `lmh_winding.J`
+scale), `phi` (twists). Capabilities measured with a **frozen decoder / deterministic read**:
+- **RETENTION** — read a prior task's cue→action from its slow store.
+- **WORKINGMEM** — decode the held cue value after delay k from θ (frozen identity LS decoder).
+- **SELECTION** — pick the correct store from the cue context (cosine content-address, `context_inference`).
+
+**Reset operators:** `readout`→re-randomize `W_fast`; `slow_stores`→zero the LS matrices; `theta`→re-settle
+from θ=0 (context wiped); `K`→perturb the medium coupling scale by a fixed factor (quench to a different band);
+`phi`→zero the twists. Baseline = no reset; floor = reset everything.
+
+**Pre-registered verdict tokens (per capability × carrier):**
+- `S1_RESIDES[cap,carrier] = HERE` ⇔ resetting `carrier` drops `cap` by a paired margin CI90-lower > 0 **and**
+  mean drop ≥ 0.25 vs no-reset baseline, ≥6 seeds.
+- `S1_RESIDES[cap,carrier] = ELSEWHERE` ⇔ CI90 of the drop includes 0 (capability survives the reset).
+- Deliverable artifact: the **carrier-residency map** (capability × carrier table of HERE/ELSEWHERE + margins).
+**Honest framing:** the map is the finding regardless of shape. If a capability survives *every* single-carrier
+reset, report it as **distributed / redundant** (names a robustness, not a failure).
+
+---
+
+## S2 — COS-CONCURRENT (CLR maintenance on the existing loop; behavioral learner unchanged)
+**Question:** does adding CLR cos-channel maintenance to the winding medium help under noise, or does it
+**damage the winding barriers** (equilibrium orthogonality does NOT guarantee transient non-interference)?
+
+**Design:** the winding write→hold→read (organs from `lmh_winding`/`scaled_loop.noisy_survival`) under injected
+per-tick Langevin noise σ, with a concurrent maintenance update `MAINT` on the medium vs `NONE`. `MAINT` = a
+CLR-style homeostatic step nudging the medium coupling toward the R₀-consistent band and renormalizing the
+carrier amplitude each tick (behavioral policy untouched). Measure, ON vs OFF, across σ:
+- **WINDING-SURVIVAL** — fraction still reading the written sector after k noisy ticks (barrier integrity).
+- **TASK-RETENTION** — frozen-decoder cue→action accuracy after the noisy hold.
+- **CLEAN-CONTROL** — the same at σ=0 (does maintenance harm a quiescent medium?).
+
+**Pre-registered verdict tokens (BOTH outcomes registered):**
+- `S2_MAINT_EARNS` ⇔ TASK-RETENTION(MAINT) − TASK-RETENTION(NONE) has CI90-lower > 0 at the σ where NONE
+  degrades, **and** CLEAN-CONTROL(MAINT) ≥ CLEAN-CONTROL(NONE) − 0.05 (no clean-state harm), ≥6 seeds.
+- `S2_MAINT_HARMFUL` ⇔ WINDING-SURVIVAL(MAINT) − WINDING-SURVIVAL(NONE) has CI90-upper < 0 at any σ (incl.
+  σ=0) — maintenance melts the barrier.
+- `S2_MAINT_NEUTRAL` ⇔ neither fires.
+
+---
+
+## S3 — THE DECISIVE TEMPORAL-WRITE VEHICLE (centerpiece)
+**Question:** which carrier can hold **order** when the cue multiset is fixed? A deterministic task over turns
+where the correct action depends on cue ORDER (A→B vs B→A), multiset {A,B} identical, so any commutative
+accumulation is provably insufficient (C3).
+
+**Task:** ordered cue pairs over `W` cues; target action = `order_perm[(i,j)]` with `order_perm[(i,j)] ≠
+order_perm[(j,i)]`. Reversed-order pairs are the decisive contrast. **Frozen decoder (C2):** the LS decoder is
+fit on a **disjoint** subset of ordered pairs (train-orders) and tested on held-out order-pairs; a commutative
+encoder yields identical states for a held-out pair's two orders → chance on the ORDER split even with a
+trained decoder.
+
+**Four arms (encoder producing a state; then the frozen decoder reads the action):**
+- **(a) LIVING-K (M5)** — symmetric content-addressed `K_ij(t)=g(⟨x_i(t),x_j(t)⟩)` as concurrent medium
+  dynamics; the medium is driven through the ordered cue sequence (order enters via the evolving state, even
+  with symmetric K).
+- **(b) U(1)-TWIST** — abelian winding/phase accumulation. **Negative control** — must fail the order split by
+  algebra (verify empirically).
+- **(c) K_succ-DIRECTED** — a directed/antisymmetric successor overlay writing A→B asymmetrically.
+- **(d) SU(2)-HOLONOMY** — a non-abelian per-register state; each cue applies a rotation `U_cue`; order is the
+  non-commuting product `U_B·U_A ≠ U_A·U_B`.
+
+**Primary metric:** ORDER-ACC = frozen-decoder action accuracy on held-out ordered pairs (chance = 1/A).
+Report the ORDER-SPLIT gap = accuracy discriminating (i,j) from (j,i) on held-out pairs. Separation reported.
+
+**Pre-registered verdict tokens (per arm):**
+- `S3_ARM_EARNS[arm]` ⇔ ORDER-ACC(arm) beats the U(1) negative control by paired CI90-lower > 0 **and** mean
+  margin over chance ≥ 0.25, ≥6 seeds, with the frozen decoder.
+- `S3_U1_FAILS_BY_ALGEBRA` ⇔ U(1)-TWIST ORDER-SPLIT ≤ chance + 0.05 (CI90) — verified insufficiency.
+- `S3_LIVINGK_EARNS` and `S3_SU2_EARNS` are the two headline sub-tokens (living-K and the non-abelian sector
+  each earning or failing their place).
+- If NO arm beats the U(1) control, `S3_NO_ORDER_VEHICLE` — the loop cannot write order; report as THE finding.
+
+---
+
+## S4 — CRITICAL MEMORY (after S3; 2D finite medium, NOT the 1D ring)
+**Question:** does a *living* medium sustain a critical, power-law, **task-relevant** memory tail where a
+quenched medium drifts off it? Power-law correlation ≠ usable memory — the verdict is about task-relevant bits.
+
+**Design:** a modest 2D lattice (L×L, L∈{8,12,16}) medium; write a cue pattern, hold k ticks, and measure with a
+**frozen** identity decoder the **retained readable bits** about the held cue vs delay k. Fit `retention(k)` to
+power-law vs exponential (report ΔAIC / R²). Arms: `quenched_critical` (K pinned near the critical band),
+`quenched_offcritical` (gapped control), `living_K` (content-addressed + CLR-flowed). Track a criticality
+metric (spectral gap / order parameter) across the run.
+
+**Pre-registered verdict tokens:**
+- `S4_POWERLAW_INLOOP` ⇔ for `quenched_critical`, power-law fit beats exponential (ΔAIC in favour) on the
+  task-relevant retention(k), while `quenched_offcritical` is exponential — ≥6 seeds.
+- `S4_LIVINGK_SUSTAINS` ⇔ living_K holds the criticality metric within band across the run while
+  `quenched_offcritical` (and a drifted-quenched control) leave it (paired CI90 > 0 on the in-band fraction),
+  AND living_K's task-relevant tail is heavier than the drifted quenched control.
+- `S4_NULL` ⇔ neither fires (power-law is not task-relevant here) — report honestly; prior in-loop status was
+  null/un-run.
+
+---
+
+## S5 — ROUTER LAST (only at the measured cue-noise boundary)
+**Question:** does the Laplacian multi-hop diffusion router buy a noise margin over cosine at η≈2–4 (the
+`CONTEXT_INFERENCE` q6 break region), where cosine starts to fail? Below that boundary cosine saturates and the
+router cannot earn its complexity.
+
+**Design:** store selection at act-time cue-read noise η∈{2,3,4} (keys from `context_inference`). Router =
+symmetric-normalized `D^{-1/2}AD^{-1/2}` diffusion over the key graph (T hops), routing by consensus; compared
+to single-hop cosine. Selection accuracy, paired.
+
+**Pre-registered verdict tokens:**
+- `S5_ROUTER_EARNS` ⇔ selection(router) − selection(cosine) CI90-lower > 0 at some η in {2,3,4}, ≥6 seeds.
+- `S5_ROUTER_NEUTRAL` ⇔ CI90 includes 0 everywhere (router reduces to cosine in the N-key limit — a legitimate,
+  pre-registered outcome consistent with `CONTEXT_INFERENCE` "learned gate adds nothing").
+- `S5_ROUTER_HARMFUL` ⇔ CI90-upper < 0 anywhere.
+
+---
+
+## Composition verdict (across executed stages)
+- `COMPOSE_STACK` ⇔ the all-on arm (living-K medium + maintenance + order vehicle + router at η) matches or
+  beats every leave-one-out on the joint capability score, no module dragging another below its solo value.
+- `COMPOSE_FIGHT` ⇔ any module, added to the others, drops a capability the ablation held (CI90-upper < 0).
+- Report the **honest integration-map update**: per mechanism EARNS-ITS-PLACE / NEUTRAL / HARMFUL, and whether
+  living-K changes the loop's capabilities vs quenched.
+
+## Falsification / honesty
+- Every stage registers its negative token; a null is reported as the finding, not buried.
+- No "living mind" claim regardless of outcome. Preserve all negatives.
+- Seeds ≥6. Resume-safe checkpointing. Local numpy/CPU deterministic. Artifacts:
+  `scripts/analysis/full_physics_loop.py`, `full_physics_loop_results.json`, `full_physics_loop.log`,
+  `docs/analysis/FULL_PHYSICS_LOOP_2026-07-22.md`.

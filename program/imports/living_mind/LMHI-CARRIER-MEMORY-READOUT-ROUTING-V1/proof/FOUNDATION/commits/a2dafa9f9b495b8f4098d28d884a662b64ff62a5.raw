@@ -1,0 +1,28 @@
+tree 88e324e631c4e58092e6dcaafb81454a480ec39d
+parent 2479b567741ddb82b9806e68930c4f27a33450d3
+author Michael <m.sharpe@project89.org> 1783390074 -0700
+committer Michael <m.sharpe@project89.org> 1783390074 -0700
+
+foundation: STATIC-GAUGE ROUTING — GATE COMMIT (toy: MECHANISM LIVE — gauge-configured retrieval works, A≡0 reproduces ROUTING-FAILS analytically, margin decays ~1/√(R−1) = the classical capacity curve corroborated at mechanism level); smoke ALL PASS; the verdict fires against this commit
+
+THE TOY (the key deliverable): R=2 → 1.000 (perfect retrieval), R=3 → 0.764, decaying to the
+single-readout edge at R=8 (+0.099) — the selectivity window EXISTS (not GAUGE-DEAD-AT-TOY); the
+decay law IS the classical phasor capacity (α_c≈0.038, ROUTING_SCOUT_I0SOFTMAX corroborated).
+The sharp lattice question: does the distributed 225-site ridge readout extend the selector to R=8.
+
+THE MECHANISM (one new physics function): grad_theta_gauge — the Hermitian twist cos(Δθ)→cos(Δθ−A),
+A_ij = α(i)−α(j) pure-gauge from the key address; reduces to the untwisted force in the shifted
+frame (2 matvecs, same cost); ADDR_SCALE=0 ⇒ bit-identical to the committed fixed-K baseline (the
+A≡0 control IS the direct numerical A/B vs all prior routing runs). Energy-monotone certificate
+replaces the FTLE guard (chaos impossible by construction — gradient flow); readout-blindness
+(permute-address → features bit-identical) verified; phase certificate clean.
+
+DESIGN TENSION surfaced+resolved (prereg §3.3): capacity (R≤α_c·N) vs task-validity (R≥6 for the
+anti-cheat) conflict at N=100 — resolved per S3's own arithmetic by GROWING N (task VERBATIM R=8,
+N_INT=225, floor(0.038·225)=8 compliant); R=6 the pre-committed escalation.
+
+Frozen tokens: GAUGE-ROUTES-AT-CRITICALITY / GAUGE-ROUTES-FLAT (legitimate — equilibrium
+interference isn't criticality-dependent) / GAUGE-FAILS / GAUGE-PARTIAL / MEMORY-CONFOUND /
+GAUGE-ENERGY-VOID. Runtime ~0.74h.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

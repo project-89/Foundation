@@ -1,0 +1,24 @@
+tree 688ab0c3797d66e27b656500fbb0288f1b0a2ce7
+parent 346898b5b7db9766135850ad03505e4e180e0ee8
+author Michael <m.sharpe@project89.org> 1777342010 -0700
+committer Michael <m.sharpe@project89.org> 1777342010 -0700
+
+Activation-aware MLP Phase 1A: calibration script + llama.cpp submodule bump
+
+calibrate_activation_tau.py: writes runtime_hooks.json coherence.activation_tau
+from sparse_mlp_ref.calibrate_tau_per_layer. Pairs with the GGUF writer in
+llama.cpp/convert_hf_to_gguf.py.
+
+End-to-end pipeline now:
+  1. python3 scripts/calibrate_activation_tau.py --model X --output X --target-sparsity 0.4
+     -> writes runtime_hooks.json with per-layer tau values
+  2. python3 llama.cpp/convert_hf_to_gguf.py X --outfile X.gguf
+     -> emits <arch>.clr.activation_tau metadata (writer log confirms)
+  3. ./build/bin/llama-cli -m X.gguf ...
+     -> loader logs "CLR: activation-aware MLP tau loaded for N/L layers"
+     -> build_ffn applies the mask via existing ggml ops
+
+llama.cpp submodule advanced to 3ec020d0c (activation-aware MLP build hook
++ loader + GGUF writer).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

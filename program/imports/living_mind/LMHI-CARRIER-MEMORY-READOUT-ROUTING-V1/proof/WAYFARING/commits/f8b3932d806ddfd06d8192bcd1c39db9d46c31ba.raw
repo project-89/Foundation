@@ -1,0 +1,14 @@
+tree b6075762cf2d50ba1b5395a73b70ab046d4f8bd6
+parent 8050d3205a0f60c30389a3e2b409584688f86bd4
+author Michael <m.sharpe@project89.org> 1785530207 -0700
+committer Michael <m.sharpe@project89.org> 1785530207 -0700
+
+WRITE-GATE-2 SCOUT raw: per-cell/per-target JSON + every screen output, all 6 passes
+
+Includes the two numbers that did not exist before today: the held-out part-swap
+(targets 9-16) beta=0.5 oracle ceilings for all 9 cells, and the pooled 140-target
+family rate 35/140 = 0.250. REPRO_OK = true, 9/9 block vectors bit-identical to
+true_write_gate_review_ceiling.json and activation_r2_results.json.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

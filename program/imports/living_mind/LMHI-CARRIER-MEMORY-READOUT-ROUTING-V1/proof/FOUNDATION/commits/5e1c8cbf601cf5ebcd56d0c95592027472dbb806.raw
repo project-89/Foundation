@@ -1,0 +1,8 @@
+tree ae02024378918fab2d3ef75fb91d98945ba08ca1
+parent fd0c835a8270eca5cb9c4b5f240b0a663a384094
+author Michael <m.sharpe@project89.org> 1783531683 -0600
+committer Michael <m.sharpe@project89.org> 1783531683 -0600
+
+foundation: grown_encoder — crash fix (None-tolerant seed aggregation; results JSON written BEFORE the summary print so a cosmetic crash can never lose the seeds again; guarded formats). The adjudicator/physics untouched. Re-firing the verdict against this commit.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,17 @@
+tree b5a4839d7fc1e777f629a583ee144a467668b7f6
+parent 44a2f9c80f2baf58d3449ad6ca1bfd62562f22f9
+author Michael <m.sharpe@project89.org> 1781989134 -0600
+committer Michael <m.sharpe@project89.org> 1781989134 -0600
+
+STATE: compact to ~140 lines; record gen_views/CI live + verification results + roadmap
+
+- Anti-drift machine LIVE recorded (gen_views axiom gate + negative test demonstrated).
+- Rung-0/1 substrate consolidated into one tight "what's proven, no axiom" block (was 7 dated bullets).
+- Honest-scope correction per the verification critic: the Lean ANALYTIC chain is axiom-free; the
+  repulsion SIGN at 2/π is cert-verified (numeric), NOT a kernel theorem — corrected the headline.
+- Adversarial verification (wf_595fd645): all nodes faithful/honest/axiom-clean; minor notes addressed.
+- Roadmap re-ranked: #1 host CI on a remote; then climb the rungs (N-LT82-ZBOUND, Rung-2 Dirac/g=2,
+  Theorem-L frontier, gauge sector); extend the gate to numeric/empirical certs; kbulk FSS; errata tail.
+- ON-CLOSE protocol now says `bash ci/check.sh` (the gate is real).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
