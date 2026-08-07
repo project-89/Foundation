@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-07T22:18:34.470187Z",
+  "branch": "codex/lm-canonical-reconciliation-2026-08-06",
+  "commit": "d119a62379ccc758c0f54bacb886e0affec24f88",
+  "content_sha256": "f454d1ab32baff9f77b0dd2341535bcaa4b61790d3a8f148247eea80691038fb",
+  "id": "20260807T221834Z-LM-CORE-RIG-handoff-f454d1ab32ba",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Resume Living Mind work from LIVING_MIND.md and the generated status using LM-CORE-RIG; build the next canonical mechanism adapter or focused experiment against this ledger rather than rediscovering history.",
+      "Reconcile remaining historical artifacts in prioritized mechanism tranches, not as a blind bulk pass; require a distinct review before any imported record gains validation, integration, or rung credit."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260807T201331Z-codex-sol-dd022ee5",
+    "status": "complete",
+    "summary": "Completed creditless Foundation-native reconciliation of carrier, memory, readout, routing, and composition history. Exact reviewed candidate promoted at d119a62379ccc758c0f54bacb886e0affec24f88: 57 evidence records from 67 imported source objects; thirteen routing experiments separated; router duplicate mechanism and K chance-floor errors corrected; original composition FATAL isolated from narrower repairs; all 255 Lean declarations mapped. No claim, packet, capability, integration, or rung credit was granted and all 54 rungs remain open.",
+    "validation": [
+      "Two independent read-only reconciliation/formal-map audits PASS with no substantive findings.",
+      "Postcommit foundationctl check --strict PASS: 30 claims, 19 packets, 432 events, 18 organs, 255 Lean nodes.",
+      "Postcommit foundationctl render --check PASS; generated-view determinism test PASS.",
+      "Five focused formal-map and chronology tests PASS; central ledger byte-identical to reviewed candidate SHA-256 f088f3cd3c9f7f9a24828be7f72c5410ac23393ee25ad539a1878e8b916459e3."
+    ]
+  },
+  "schema_version": 1
+}
