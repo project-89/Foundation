@@ -1,0 +1,31 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-07T01:32:09.964720Z",
+  "branch": "codex/lm-canonical-reconciliation-2026-08-06",
+  "commit": "c72e760ca94af2337bc3a570739c425b871e8728",
+  "content_sha256": "be00042d31392650e5d67c885ff55dfaa1deb740a3b7ff98ce4e2195062e3f01",
+  "id": "20260807T013209Z-LM-CORE-RIG-handoff-be00042d3139",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Reconcile historical phase, K, winding, SU2, routing, learning, closed-loop, and retention cohorts into typed creditless records; choose the exact RETENTION carrier only after that review; then run one prereg-first focused adapter experiment. No claim, rung, capability, integration, or production promotion follows from this handoff."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260807T002800Z-codex-sol-f22e4805",
+    "status": "complete",
+    "summary": "Established the canonical Living Mind doorway, all-ref audit, creditless evidence ledger, exact Git-object validator, generated 18-organ/54-rung status, 449-file inventory, and CI drift gates. Preserved positives, negatives, voids, retractions, and independent-review boundaries without scientific promotion.",
+    "validation": [
+      "candidate c72e760ca94af2337bc3a570739c425b871e8728 tree 9f5c54956e49f8f9ffdc387a327a62ac0747062c clean",
+      "foundationctl strict PASS: 30 claims, 19 packets, 429 events, 18 organs, 255 Lean nodes",
+      "Living Mind focused mutation suite PASS: 13 tests in 116.478s",
+      "lm_core deterministic suite PASS: 97 tests in 7.133s",
+      "four-view rendered-handoff integration PASS: 1 test in 140.890s",
+      "foundationctl render --check PASS; lm_core render_status --check PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
