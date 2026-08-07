@@ -25,6 +25,8 @@ LOADER.exec_module(CTL)
 
 
 class ProgramValidationTests(unittest.TestCase):
+    _living_mind_import_cache = None
+
     def test_committed_program_is_strictly_valid(self):
         errors, warnings, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
@@ -90,15 +92,25 @@ class ProgramValidationTests(unittest.TestCase):
     def _living_mind_fixture(self):
         claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)
         self.assertEqual(claim_errors, [])
+        imports = type(self)._living_mind_import_cache
+        if imports is None:
+            events, event_errors = CTL.load_records(CTL.EVENTS_DIR)
+            self.assertEqual(event_errors, [])
+            import_errors, imports = CTL.living_mind_import_validation_errors(
+                CTL.read_json(CTL.LM_IMPORT_SCHEMA_PATH), events
+            )
+            self.assertEqual(import_errors, [])
+            type(self)._living_mind_import_cache = imports
         return (
             CTL.read_json(CTL.LM_EVIDENCE_PATH),
             CTL.read_json(CTL.LM_EVIDENCE_SCHEMA_PATH),
             CTL.read_json(CTL.ARCH_PATH),
             claims,
+            imports,
         )
 
     def _living_mind_errors(self, mutate, *, tracked_dev_extra=None):
-        evidence, schema, architecture, claims = self._living_mind_fixture()
+        evidence, schema, architecture, claims, imports = self._living_mind_fixture()
         mutate(evidence)
         real_run_git = CTL.run_git
 
@@ -122,7 +134,7 @@ class ProgramValidationTests(unittest.TestCase):
             mock.patch.object(CTL, "commit_is_ancestor", return_value=True),
         ):
             return CTL.living_mind_evidence_validation_errors(
-                evidence, schema, architecture, claims
+                evidence, schema, architecture, claims, imports
             )
 
     def test_living_mind_source_object_requires_exact_committed_blob(self):
@@ -774,7 +786,7 @@ class ProgramValidationTests(unittest.TestCase):
                 self.assertTrue(any(expected in error for error in errors), errors)
 
     def test_living_mind_ledger_derives_git_causal_witness_order(self):
-        evidence, schema, architecture, claims = self._living_mind_fixture()
+        evidence, schema, architecture, claims, imports = self._living_mind_fixture()
         record = evidence["records"][5]
         prereg = next(
             source for source in record["source_objects"]
@@ -788,14 +800,14 @@ class ProgramValidationTests(unittest.TestCase):
             CTL, "living_mind_source_object_errors", return_value=[]
         ):
             errors = CTL.living_mind_evidence_validation_errors(
-                evidence, schema, architecture, claims
+                evidence, schema, architecture, claims, imports
             )
         self.assertTrue(
             any("chronology must equal Git-derived" in error for error in errors),
             errors,
         )
 
-        evidence, schema, architecture, claims = self._living_mind_fixture()
+        evidence, schema, architecture, claims, imports = self._living_mind_fixture()
         record = evidence["records"][5]
         implementation = next(
             source for source in record["source_objects"]
@@ -810,7 +822,7 @@ class ProgramValidationTests(unittest.TestCase):
             CTL, "living_mind_source_object_errors", return_value=[]
         ):
             errors = CTL.living_mind_evidence_validation_errors(
-                evidence, schema, architecture, claims
+                evidence, schema, architecture, claims, imports
             )
         self.assertTrue(
             any("independent review must strictly follow result" in error for error in errors),
@@ -902,21 +914,21 @@ class ProgramValidationTests(unittest.TestCase):
         )
 
     def test_living_mind_chronology_vocabulary_is_closed(self):
-        evidence, schema, architecture, claims = self._living_mind_fixture()
+        evidence, schema, architecture, claims, imports = self._living_mind_fixture()
         chronology = (
             schema["properties"]["records"]["items"]["properties"]["chronology"]["enum"]
         )
         self.assertEqual(set(chronology), CTL.LM_EVIDENCE_CHRONOLOGY_TYPES)
         chronology.append("claimed_preregistered")
         errors = CTL.living_mind_evidence_validation_errors(
-            evidence, schema, architecture, claims
+            evidence, schema, architecture, claims, imports
         )
         self.assertTrue(
             any("chronology vocabulary drifts" in error for error in errors), errors
         )
 
     def test_living_mind_semantic_checks_fail_closed_after_schema_errors(self):
-        _, schema, architecture, claims = self._living_mind_fixture()
+        _, schema, architecture, claims, imports = self._living_mind_fixture()
         malformed = {
             "schema_version": 1,
             "id": "LM-EVIDENCE-V1",
@@ -925,7 +937,7 @@ class ProgramValidationTests(unittest.TestCase):
             "records": [{"id": {"not": "a string"}, "mapping": "not-an-object"}],
         }
         errors = CTL.living_mind_evidence_validation_errors(
-            malformed, schema, architecture, claims
+            malformed, schema, architecture, claims, imports
         )
         self.assertTrue(errors)
         self.assertTrue(any("schema" in error for error in errors), errors)
