@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "id": "LM-EVIDENCE-V1",
+  "authority": "creditless_reconciliation_only_no_claim_packet_capability_or_rung_credit",
+  "architecture_binding": {
+    "commit": "85cabaf51f8e3403708476425629c214a7a2c1d8",
+    "path": "program/architecture/living_mind.json",
+    "git_blob_oid": "b58d752cabd814add187fc45d2c06a008cc4a099",
+    "sha256": "19762f8f4c655ec931e9823bf7ffdd89b89b981d46cc48dfea5c3599a6e418d9",
+    "bytes": 245384
+  },
+  "records": [
+    {
+      "id": "LMEV-0001",
+      "title": "Foundation all-ref Living Mind reconciliation scope",
+      "statement": "A read-only all-ref census found substantial Living Mind evidence outside main and established the need for one canonical, creditless evidence spine.",
+      "kind": "reconciliation_audit",
+      "disposition": "mixed",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [],
+        "rung_ids": [],
+        "unassigned_reason": "Program-wide reconciliation inventory, not evidence for one mechanism or rung."
+      },
+      "claim_ids": [],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "85cabaf51f8e3403708476425629c214a7a2c1d8",
+          "path": "program/events/20260807T002639Z-LM-CORE-RIG-handoff-baffc2d7da88.json",
+          "git_blob_oid": "e02b4bf3b294d68f8551f7f742a3086cfe1d233a",
+          "sha256": "26150d47b87a8dbdf9f9975d4182fc938fdd08428b5cc5a0aae4562ae9fc6261",
+          "bytes": 1258,
+          "role": "audit_scope_handoff"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0fc76bebfde18a5737e490ccb88a298c9b27eacb",
+          "path": "experiments/lm_core/audit/manifest.json",
+          "git_blob_oid": "c39894c005dde33f89ef40d58b5ceb6f1fa2ffcf",
+          "sha256": "2c88a162d1d5b6a72bc4336c00fd8a41cca390f0b3c333228d6aa77f1ab071d8",
+          "bytes": 3372,
+          "role": "audit_manifest"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0fc76bebfde18a5737e490ccb88a298c9b27eacb",
+          "path": "experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md",
+          "git_blob_oid": "ea2b822f8ade20f74c454e266951a14e298230c8",
+          "sha256": "61f38e8261b6dcc827f6ac2f9001fbf226cf2a640d5a9c528265825503b16a2b",
+          "bytes": 10944,
+          "role": "audit_report"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0fc76bebfde18a5737e490ccb88a298c9b27eacb",
+          "path": "experiments/lm_core/audit/all-refs.tsv",
+          "git_blob_oid": "661097ce536ce6581c74014d1fe08585268cfc10",
+          "sha256": "580e7834151d5c93e1e9bba05f5d9e871f074f1691893130ae0dfba7880c4ab3",
+          "bytes": 22125,
+          "role": "audit_inventory"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0fc76bebfde18a5737e490ccb88a298c9b27eacb",
+          "path": "experiments/lm_core/audit/allref-index-objects.tsv",
+          "git_blob_oid": "900e5fc3aaaf6970acff1cbdc343a0b14a56a68b",
+          "sha256": "fc640923a3fae54a0e5ca58dcdcf2e0c89d6958a68997a30bd7ce186edc50fba",
+          "bytes": 224751,
+          "role": "audit_inventory"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0fc76bebfde18a5737e490ccb88a298c9b27eacb",
+          "path": "experiments/lm_core/audit/living-mind-rungs.tsv",
+          "git_blob_oid": "81be85efad8693cea9be562fda750b669b94e664",
+          "sha256": "850dd4dd38189264f3b2aaa0da9fe12993c05ccf37674eb37a64155056a879b2",
+          "bytes": 9366,
+          "role": "audit_inventory"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0fc76bebfde18a5737e490ccb88a298c9b27eacb",
+          "path": "experiments/lm_core/audit/dangling-commit-details.tsv",
+          "git_blob_oid": "83c3dc7181b30cadad381cbf2448e2d79d40bc07",
+          "sha256": "a22f2c9f4565cf6673fc8d14da56032fcea0666086ff4c3cf4fc7b15c2a40f4e",
+          "bytes": 1020,
+          "role": "audit_inventory"
+        }
+      ],
+      "relations": [],
+      "limitations": [
+        "This binds the durable reconciliation handoff and the imported audit snapshot; it does not itself adjudicate any discovered row.",
+        "Discovery does not adjudicate, integrate, or promote any historical result."
+      ]
+    },
+    {
+      "id": "LMEV-0002",
+      "title": "Abandoned evidence-ledger v2 contract cohort",
+      "statement": "The large lm_core evidence-ledger v2 design, schema, and probe are preserved as an inert failed contract generation and are superseded by this smaller central creditless ledger.",
+      "kind": "protocol",
+      "disposition": "void",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "reviewed_fatal",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [],
+        "rung_ids": [],
+        "unassigned_reason": "Abandoned rig-ledger contract, not mechanism or rung evidence."
+      },
+      "claim_ids": [],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "a33c8af26a924cfcdd50da0387308c44b9602acf",
+          "path": "experiments/lm_core/EVIDENCE_LEDGER_V2_DESIGN.md",
+          "git_blob_oid": "1fd15fd60112e03baf040232577f73c9dc4d218a",
+          "sha256": "36b81e243a0a3d1d615fed5d1834cf142e1d45580122b0d323950001cbb16706",
+          "bytes": 29145,
+          "role": "abandoned_design"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "a33c8af26a924cfcdd50da0387308c44b9602acf",
+          "path": "experiments/lm_core/evidence_ledger_v2.schema.json",
+          "git_blob_oid": "5af33a37a3660d05034f467221c01840f8b63f34",
+          "sha256": "94b569b2dc418f53c2f65a9cd442fb171ff2f167fd5c33982c15499dbeedc35a",
+          "bytes": 67336,
+          "role": "abandoned_design"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "a33c8af26a924cfcdd50da0387308c44b9602acf",
+          "path": "experiments/lm_core/design_probe_ledger_v2.py",
+          "git_blob_oid": "8c941d97849ea9bddb6bdaca1296b9e81f8ad68f",
+          "sha256": "219a52e4f3252ce86d2fc4654a4aaeda144b8c365c3f7eb2994be7da40cd5ec4",
+          "bytes": 31365,
+          "role": "design_probe"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0fc76bebfde18a5737e490ccb88a298c9b27eacb",
+          "path": "experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md",
+          "git_blob_oid": "ea2b822f8ade20f74c454e266951a14e298230c8",
+          "sha256": "61f38e8261b6dcc827f6ac2f9001fbf226cf2a640d5a9c528265825503b16a2b",
+          "bytes": 10944,
+          "role": "independent_review"
+        }
+      ],
+      "relations": [],
+      "limitations": [
+        "The cohort was design-only and was never activated as Foundation program authority.",
+        "Its FATAL review prevents adoption; preservation grants no mechanism, review, integration, or rung credit."
+      ]
+    },
+    {
+      "id": "LMEV-0003",
+      "title": "Retracted transcribed BODY diagnostic",
+      "statement": "The first U(1) substrate-seam run moved the equation correctly in a post-hoc diagnostic, but its preregistration and runner landed with the results and its trajectory was transcribed rather than causally witnessed.",
+      "kind": "empirical_result",
+      "disposition": "retracted",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": ["BODY"],
+        "rung_ids": ["BODY-1"],
+        "unassigned_reason": ""
+      },
+      "claim_ids": ["LM-BODY-RECIPROCAL"],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "14ce2517690cf22bb37eca5c8071a0ba09e434e7",
+          "path": "experiments/lm_core/dev/SUBSTRATE_SEAM_PREREG.md",
+          "git_blob_oid": "d71278f813c401957c61be2315a03b5563465bf2",
+          "sha256": "0aa467934ec2cbee4ace96fc06532317b86a325efcba827409538029865f5306",
+          "bytes": 8269,
+          "role": "preregistration"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "14ce2517690cf22bb37eca5c8071a0ba09e434e7",
+          "path": "experiments/lm_core/dev/run_substrate_seam.py",
+          "git_blob_oid": "713ef13008ed34a6e5b5f75bfb92e6ce7a07ff09",
+          "sha256": "f28cf2658366051ec1798d0ef724ccd52fb54f204a43b5050f3d58e845de0033",
+          "bytes": 10254,
+          "role": "runner"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "14ce2517690cf22bb37eca5c8071a0ba09e434e7",
+          "path": "experiments/lm_core/dev/substrate_seam_results.json",
+          "git_blob_oid": "d482930515159f3d8f41bb36379c02829e144b57",
+          "sha256": "a09eef17ed008c548a0372acd36ea434d1f439e707bd60189855d8878ba34b92",
+          "bytes": 709656,
+          "role": "result"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0605bc99a08d91518edde26cb2adfdd8d4e3ed87",
+          "path": "experiments/lm_core/dev/SUBSTRATE_SEAM_CORRECTION_2026-08-05.md",
+          "git_blob_oid": "49525d03c7bc52f90418832ea1507c789db6ce97",
+          "sha256": "c5b53e03f4b046e8a32696b205a3ae30a8ed63c27972a5a631cf5b782a4b30c9",
+          "bytes": 5326,
+          "role": "correction"
+        }
+      ],
+      "relations": [],
+      "limitations": [
+        "This record preserves a retraction and cannot be used as development, review, integration, or rung evidence.",
+        "The later causally traced cohort is a distinct result and does not rehabilitate this run."
+      ]
+    },
+    {
+      "id": "LMEV-0004",
+      "title": "Immutable execution-manifest separation protocol",
+      "statement": "The lm_core chassis separates immutable execution identity from mutable scientific status so later review cannot invalidate source bindings embedded in historical records.",
+      "kind": "protocol",
+      "disposition": "positive",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [],
+        "rung_ids": [],
+        "unassigned_reason": "Rig provenance protocol, not evidence for an architecture mechanism or rung."
+      },
+      "claim_ids": [],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "5a61980fb079141adcd0390f1834933fb47995a2",
+          "path": "experiments/lm_core/dev/CHASSIS_MANIFEST_SEPARATION.md",
+          "git_blob_oid": "052a997a3b450d225f64a3b252871d14533bc743",
+          "sha256": "9f05257dec78bb93d2c3d54136aa97d2c3270872daf87ae70cac5d5c3d6f0fbc",
+          "bytes": 7520,
+          "role": "chassis_protocol"
+        }
+      ],
+      "relations": [],
+      "limitations": [
+        "A protocol description is not evidence that a mechanism works.",
+        "This record grants no integration credit to BODY or any other organ."
+      ]
+    },
+    {
+      "id": "LMEV-0005",
+      "title": "RETENTION v1 preregistration held before execution",
+      "statement": "A carrier-agnostic retention experiment was preregistered, then deliberately held pending reconciliation of prior carrier evidence; it has not run.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": ["RETENTION"],
+        "rung_ids": ["RETENTION-1"],
+        "unassigned_reason": ""
+      },
+      "claim_ids": ["LM-RETENTION-CRITICAL"],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "ff08f5b2fc0b89390dbef717827e8d1405e142ba",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1.md",
+          "git_blob_oid": "b15b12b3689d3e9bb8744a72d033763d793b9e5a",
+          "sha256": "3ff27010cce8a23d7980f468e9bd2cbb7b2d069d01ac86277fb465d54f5b4af0",
+          "bytes": 7002,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [],
+      "limitations": [
+        "No carrier, reader, maintenance law, cohort, or result has been admitted by this preregistration.",
+        "Execution remains paused until historical retention, winding, K, and non-abelian evidence is mapped and reviewed."
+      ]
+    },
+    {
+      "id": "LMEV-0006",
+      "title": "Causally traced reciprocal U(1) BODY development result",
+      "statement": "On the frozen three-seed cohort, the causal float64 U(1) seam recorded non-increasing Kuramoto energy, near-zero final gradients, deterministic trajectory replay, complete parented traces, and rejection of six resealed forgery classes.",
+      "kind": "empirical_result",
+      "disposition": "positive",
+      "states": {
+        "demonstrated": "development_demonstration",
+        "reviewed": "reviewed_with_narrowing",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": ["BODY"],
+        "rung_ids": ["BODY-1"],
+        "unassigned_reason": ""
+      },
+      "claim_ids": ["LM-BODY-RECIPROCAL"],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "85cabaf51f8e3403708476425629c214a7a2c1d8",
+          "path": "program/claims/LM-BODY-RECIPROCAL.json",
+          "git_blob_oid": "2261df0612404f52a94633cbc81d8aa182035d28",
+          "sha256": "d1d87b694fd4e38dc867d69b73e2534dc6531a17252d81c81445c31ef90e4d94",
+          "bytes": 2072,
+          "role": "formal_claim"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "00ff9fa6abac3d50f360c61dd997b6e926fd9d30",
+          "path": "experiments/lm_core/dev/SUBSTRATE_SEAM_PREREG_V2.md",
+          "git_blob_oid": "cc10ed8c6e4882a51a46499f98d999cd9d43b2c8",
+          "sha256": "bb2590cf1b68fdcd9b893dc64da2b4c60cfc508d4064d68b74b2cfc94da5aa4d",
+          "bytes": 5769,
+          "role": "preregistration"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "00d2870d5d9b3413b779dd60cfbaaae419b7843c",
+          "path": "experiments/lm_core/dev/SUBSTRATE_SEAM_PREREG_V2_1_AMENDMENT.md",
+          "git_blob_oid": "393042f898700ce35a3620ba8d2b116de3523439",
+          "sha256": "694a5c9484706f7b6d44b1e538bb66685f63001cc4c89cf133dcec4a28b59007",
+          "bytes": 4056,
+          "role": "preregistration_amendment"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "0930d6b04e06abf14e6f8a9a9f3f64b54f403af6",
+          "path": "experiments/lm_core/dev/SUBSTRATE_SEAM_PREREG_V2_2_A4_CLARIFICATION.md",
+          "git_blob_oid": "64409a6a7ebe785e2fc246fc36e934bb6499c1c8",
+          "sha256": "5311da8e0ae24ec12980aaadd064e6d84af5d14dc0b0e4915a8679172e6a08fa",
+          "bytes": 685,
+          "role": "preregistration_amendment"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "324b0f0c068008c9302621d097428a2246d58935",
+          "path": "experiments/lm_core/adapters/u1_causal_seam.py",
+          "git_blob_oid": "8bb05132d6bfdd96ddd356d3aa01fbc81843dc97",
+          "sha256": "a9c43c6f1a010da7dd936d2ecd9e33512550b32bd50e70d703e5a7522956db2f",
+          "bytes": 17965,
+          "role": "implementation"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "324b0f0c068008c9302621d097428a2246d58935",
+          "path": "experiments/lm_core/adapters/u1_causal_replay.py",
+          "git_blob_oid": "8a69483866f54d6ce95b0224965db5ba44d4f38d",
+          "sha256": "cd4df08f75b3b73d337aabd184197a501a5257fd379958112607d9c174c3e443",
+          "bytes": 16711,
+          "role": "replay_validator"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_results.json",
+          "git_blob_oid": "fab74ca83988b0b56cc69d55a51bbbb867a2bc1f",
+          "sha256": "87a79916649632e598aff14abe762733d90acd732c09156e12476e5e0bd32163",
+          "bytes": 26034,
+          "role": "result"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/control_ascend_seed_271828.json",
+          "git_blob_oid": "0ddf3a8521c5a51a5b237bba98f1a89735419ad3",
+          "sha256": "a3ffcec60550364ca34fe2817a5810c5778830017ad4e8bf2a7632825b9099a3",
+          "bytes": 804922,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/control_ascend_seed_3141593.json",
+          "git_blob_oid": "b400b6c6f97096c7629bdaec2fb8bc70986fcbdd",
+          "sha256": "25cfc2b2888fb2865b7c13886bf72fe0368b084684fc206006b85e68c813243a",
+          "bytes": 805555,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/control_ascend_seed_6180340.json",
+          "git_blob_oid": "ffd4e62dff72d41a600e77cb6749e87580d48830",
+          "sha256": "ffece83135ba9f7fad2d8695f783936150b7724debdae1647735faab61f2a9c5",
+          "bytes": 808264,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/control_unstable_seed_271828.json",
+          "git_blob_oid": "0c03f2a21fff50be4d78c3c4af536bf519ffa164",
+          "sha256": "752d38cf93542b48c3a9b86580bc8efbc2d23eb0bd75f6937a5fbe777336a6b0",
+          "bytes": 797857,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/control_unstable_seed_3141593.json",
+          "git_blob_oid": "eea9d58263e3f70aa4238ada31b34d5fe4a0bcdf",
+          "sha256": "6a3b8faa80340094c6f6a3bb51538d4cf686635f18bf3d2491b93c19358ea8e2",
+          "bytes": 799130,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/control_unstable_seed_6180340.json",
+          "git_blob_oid": "16c1987634b5e8a5fd292b3977a28bea7247d242",
+          "sha256": "34295e3bfab7d3a01d486e45c222596b24e6d13e1f94f663a80a9f4c9950431d",
+          "bytes": 800257,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/negative_fixture_transcribed_seed_1729.json",
+          "git_blob_oid": "d72dca2791589ffa7d4f3ebed7294a53c30ed866",
+          "sha256": "80e7eec5fac51e5c6f11cabb18482e01c5ad95ff0f7a2406324646c87aa6a091",
+          "bytes": 1220120,
+          "role": "negative_control"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/scoring_seed_271828.json",
+          "git_blob_oid": "066e9bfd3ce522bfba41fc150113a73a16f09828",
+          "sha256": "76d046922ebc567e3a23a36065685a561d14665c0cd400d5ba9d806a25b1f933",
+          "bytes": 6614645,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/scoring_seed_3141593.json",
+          "git_blob_oid": "0633e0966b736df663949843270819dc4e01610e",
+          "sha256": "ac64e77c834337d345e3204e1208e31f42ee536a2a1144324a7b4044a1d80457",
+          "bytes": 6606823,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e7c17b779eb22b49981ae8b1c62f66eb26aefaed",
+          "path": "experiments/lm_core/dev/substrate_seam_v2_raw/scoring_seed_6180340.json",
+          "git_blob_oid": "927992af9326f4852df94043d84677ae05db2c7b",
+          "sha256": "7cfbc6c73a3e08839b68b9ca84bf8e9c078b41c5d6349b1308d36b135c6a5822",
+          "bytes": 6648299,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "8cf17b8d6e9632316d04bcf5a1b8a1aa11178b20",
+          "path": "experiments/lm_core/dev/SUBSTRATE_SEAM_V2_RESULTS_REVIEW.md",
+          "git_blob_oid": "7e1268871e9e6e3e4f19413862fa58eb22f75812",
+          "sha256": "c442c817af42ab460084a603244c6d7dd374e62d94e9dfd500cb753faad7a2f6",
+          "bytes": 2492,
+          "role": "independent_review"
+        }
+      ],
+      "relations": [
+        {"type": "corrects", "target": "LMEV-0003"}
+      ],
+      "limitations": [
+        "Development-tier consistency result only; it grants no BODY rung or claim credit.",
+        "Two scoring seeds were blind and seed 271828 was construction-exposed.",
+        "Replay cannot distinguish a valid online run from an exact offline reenactment of the same map.",
+        "Only reciprocal U(1), one n=8 instance family, one step size, and no useful task were exercised.",
+        "No other organ or architecture interface was integrated."
+      ]
+    }
+  ]
+}

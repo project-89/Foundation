@@ -50,7 +50,9 @@ lake env lean --run Tools/GenViews.lean
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 ./foundationctl check --strict
 ./foundationctl render --check
+"$CERT_PYTHON" experiments/lm_core/render_status.py --check
 "$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
+"$CERT_PYTHON" -m unittest discover -s experiments/lm_core/tests -p 'test_*.py'
 
 echo "== Gate 3.6: quarantined N2 strict-minimum instrument regressions =="
 # This is a schema-v1 self-test, not C9 feasibility evidence. Its three executable
@@ -59,7 +61,13 @@ echo "== Gate 3.6: quarantined N2 strict-minimum instrument regressions =="
 "$CERT_PYTHON" certs/n2_strict_minima/test_checker.py
 
 echo "== Gate 7: generated/ is a pure function of the build + program records =="
-git diff --exit-code generated/registry.yaml generated/program_status.md generated/program_graph.json \
+git diff --exit-code \
+  generated/registry.yaml \
+  generated/program_status.md \
+  generated/program_graph.json \
+  generated/living_mind_status.md \
+  generated/living_mind_inventory.json \
+  experiments/lm_core/STATUS.md \
   || { echo "FAIL: generated views are stale — run gen_views and './foundationctl render', then commit"; exit 1; }
 
 echo "== Gate 4: numeric/empirical certs (standalone; no engine dependency) =="

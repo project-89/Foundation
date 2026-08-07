@@ -26,7 +26,9 @@ class ProgramValidationTests(unittest.TestCase):
         errors, warnings, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
-        self.assertEqual(len(context["proof_decls"]), 189)
+        # Never freeze yesterday's generated node count into the test suite.  The
+        # registry is the compiled authority and this assertion follows it.
+        self.assertEqual(context["proof_decls"], CTL.parse_proof_registry())
         self.assertGreaterEqual(len(context["claims"]), 25)
         self.assertGreaterEqual(len(context["architecture"]["organs"]), 18)
 
@@ -37,10 +39,258 @@ class ProgramValidationTests(unittest.TestCase):
         status_b = CTL.generated_status(context)
         graph_a = CTL.stable_json(CTL.generated_graph(context))
         graph_b = CTL.stable_json(CTL.generated_graph(context))
+        living_status_a = CTL.generated_living_mind_status(context)
+        living_status_b = CTL.generated_living_mind_status(context)
+        living_inventory = CTL.living_mind_inventory(context)
+        living_inventory_a = CTL.stable_json(living_inventory)
+        living_inventory_b = CTL.stable_json(CTL.living_mind_inventory(context))
         self.assertEqual(status_a, status_b)
         self.assertEqual(graph_a, graph_b)
+        self.assertEqual(living_status_a, living_status_b)
+        self.assertEqual(living_inventory_a, living_inventory_b)
         self.assertEqual(status_a, CTL.GENERATED_STATUS.read_text(encoding="utf-8"))
         self.assertEqual(graph_a, CTL.GENERATED_GRAPH.read_text(encoding="utf-8"))
+        self.assertEqual(
+            living_status_a, CTL.GENERATED_LM_STATUS.read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            living_inventory_a, CTL.GENERATED_LM_INVENTORY.read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            len(living_inventory["proof_declarations"]), len(context["proof_decls"])
+        )
+        self.assertTrue(
+            all(item["cited"] for item in living_inventory["tracked_lm_core_dev_artifacts"])
+        )
+        self.assertFalse(
+            [item for item in living_inventory["files"] if item.get("missing")]
+        )
+
+    def _living_mind_fixture(self):
+        claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)
+        self.assertEqual(claim_errors, [])
+        return (
+            CTL.read_json(CTL.LM_EVIDENCE_PATH),
+            CTL.read_json(CTL.LM_EVIDENCE_SCHEMA_PATH),
+            CTL.read_json(CTL.ARCH_PATH),
+            claims,
+        )
+
+    def _living_mind_errors(self, mutate, *, tracked_dev_extra=None):
+        evidence, schema, architecture, claims = self._living_mind_fixture()
+        mutate(evidence)
+        real_run_git = CTL.run_git
+
+        def run_git_with_extra(*args, **kwargs):
+            value = real_run_git(*args, **kwargs)
+            if args == ("ls-files", "experiments/lm_core/dev") and tracked_dev_extra:
+                lines = [line for line in value.splitlines() if line]
+                lines.extend(tracked_dev_extra)
+                return "\n".join(lines)
+            if args == ("ls-files",) and tracked_dev_extra:
+                lines = [line for line in value.splitlines() if line]
+                lines.extend(tracked_dev_extra)
+                return "\n".join(lines)
+            return value
+
+        # Semantic mutations do not need to re-hash every immutable source object;
+        # source-object identity has a separate test below.
+        with (
+            mock.patch.object(CTL, "living_mind_source_object_errors", return_value=[]),
+            mock.patch.object(CTL, "run_git", side_effect=run_git_with_extra),
+            mock.patch.object(CTL, "commit_is_ancestor", return_value=True),
+        ):
+            return CTL.living_mind_evidence_validation_errors(
+                evidence, schema, architecture, claims
+            )
+
+    def test_living_mind_source_object_requires_exact_committed_blob(self):
+        evidence = CTL.read_json(CTL.LM_EVIDENCE_PATH)
+        source = copy.deepcopy(evidence["records"][0]["source_objects"][1])
+
+        tree_source = copy.deepcopy(source)
+        tree_source["path"] = "experiments/lm_core/audit"
+        errors = CTL.living_mind_source_object_errors(tree_source, "source")
+        self.assertTrue(any("expected 'blob'" in error for error in errors), errors)
+
+        wrong_hash = copy.deepcopy(source)
+        wrong_hash["sha256"] = "0" * 64
+        errors = CTL.living_mind_source_object_errors(wrong_hash, "source")
+        self.assertTrue(any("SHA-256/byte count" in error for error in errors), errors)
+
+        wrong_oid = copy.deepcopy(source)
+        wrong_oid["git_blob_oid"] = "0" * 40
+        errors = CTL.living_mind_source_object_errors(wrong_oid, "source")
+        self.assertTrue(any("git_blob_oid" in error for error in errors), errors)
+
+        escaped = copy.deepcopy(source)
+        escaped["path"] = "../outside.md"
+        errors = CTL.living_mind_source_object_errors(escaped, "source")
+        self.assertTrue(any("normalized and repository-relative" in error for error in errors), errors)
+
+        nonancestor = copy.deepcopy(source)
+        nonancestor["commit"] = "19f151f1fd743aad6904515b578b59190f1c9ae4"
+        errors = CTL.living_mind_source_object_errors(nonancestor, "source")
+        self.assertTrue(any("not in HEAD ancestry" in error for error in errors), errors)
+
+    def test_living_mind_ledger_rejects_unmapped_or_misowned_evidence(self):
+        mutations = {
+            "unknown organ": (
+                lambda value: value["records"][4]["mapping"]["organ_ids"].append("UNKNOWN"),
+                "unknown organ ids",
+            ),
+            "unknown rung": (
+                lambda value: value["records"][4]["mapping"]["rung_ids"].append("UNKNOWN-1"),
+                "unknown rung ids",
+            ),
+            "rung without owner": (
+                lambda value: value["records"][4]["mapping"].update(rung_ids=["BODY-1"]),
+                "is not mapped with owner organ BODY",
+            ),
+            "unknown claim": (
+                lambda value: value["records"][4]["claim_ids"].append("LM-UNKNOWN-CLAIM"),
+                "unknown claim ids",
+            ),
+            "wrong owner claim": (
+                lambda value: value["records"][4].update(claim_ids=["LM-BODY-RECIPROCAL"]),
+                "claim ids must exactly match mapped organ ownership",
+            ),
+            "mapping plus reason": (
+                lambda value: value["records"][4]["mapping"].update(
+                    unassigned_reason="a narrative escape hatch"
+                ),
+                "mapping or an explicit unassigned reason, never both",
+            ),
+        }
+        for label, (mutate, expected) in mutations.items():
+            with self.subTest(label=label):
+                errors = self._living_mind_errors(mutate)
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_living_mind_ledger_rejects_relations_duplicates_and_credit(self):
+        def cycle(value):
+            value["records"][2]["relations"].append(
+                {"type": "supports", "target": "LMEV-0006"}
+            )
+
+        def duplicate_record(value):
+            value["records"].append(copy.deepcopy(value["records"][-1]))
+
+        def duplicate_source(value):
+            value["records"][0]["source_objects"].append(
+                copy.deepcopy(value["records"][0]["source_objects"][0])
+            )
+
+        mutations = {
+            "unknown relation": (
+                lambda value: value["records"][0]["relations"].append(
+                    {"type": "supports", "target": "LMEV-9999"}
+                ),
+                "unknown target LMEV-9999",
+            ),
+            "self relation": (
+                lambda value: value["records"][0]["relations"].append(
+                    {"type": "supports", "target": "LMEV-0001"}
+                ),
+                "self-relation is forbidden",
+            ),
+            "relation cycle": (cycle, "Living Mind evidence relation dependency cycle"),
+            "duplicate record": (duplicate_record, "duplicate evidence record ids"),
+            "duplicate source": (duplicate_source, "duplicate source object"),
+            "credit promotion": (
+                lambda value: value["records"][0]["credit"].update(rung=True),
+                "schema const must be False",
+            ),
+        }
+        for label, (mutate, expected) in mutations.items():
+            with self.subTest(label=label):
+                errors = self._living_mind_errors(mutate)
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_living_mind_ledger_rejects_status_promotion_and_missing_basis(self):
+        def reviewed_without_review(value):
+            value["records"][4]["states"]["reviewed"] = "reviewed_pass"
+
+        def demonstration_without_basis(value):
+            record = value["records"][4]
+            record["kind"] = "empirical_result"
+            record["states"]["demonstrated"] = "development_demonstration"
+
+        mutations = {
+            "protocol promoted": (
+                lambda value: value["records"][4]["states"].update(
+                    demonstrated="development_demonstration"
+                ),
+                "protocol/audit records cannot be demonstrated",
+            ),
+            "independent validation": (
+                lambda value: value["records"][4]["states"].update(
+                    independently_validated="independently_validated"
+                ),
+                "schema const must be 'not_independently_validated'",
+            ),
+            "integration": (
+                lambda value: value["records"][4]["states"].update(integrated="integrated"),
+                "schema const must be 'not_integrated'",
+            ),
+            "review without source": (
+                reviewed_without_review,
+                "documentary review state requires an independent_review source",
+            ),
+            "demonstration without runner/result": (
+                demonstration_without_basis,
+                "development demonstration requires preregistration",
+            ),
+            "retraction without correction": (
+                lambda value: value["records"][4].update(disposition="retracted"),
+                "retracted disposition requires correction/retraction evidence",
+            ),
+        }
+        for label, (mutate, expected) in mutations.items():
+            with self.subTest(label=label):
+                errors = self._living_mind_errors(mutate)
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_living_mind_ledger_rejects_uncited_dev_artifact_and_blank_prose(self):
+        errors = self._living_mind_errors(
+            lambda value: None,
+            tracked_dev_extra=["experiments/lm_core/dev/uncited_future_result.json"],
+        )
+        self.assertTrue(any("lack evidence records" in error for error in errors), errors)
+        for field, mutate in {
+            "title": lambda value: value["records"][0].update(title=" \t "),
+            "statement": lambda value: value["records"][0].update(statement="\n  "),
+            "limitations": lambda value: value["records"][0]["limitations"].append("   "),
+        }.items():
+            with self.subTest(field=field):
+                errors = self._living_mind_errors(mutate)
+                self.assertTrue(any("non-whitespace text" in error for error in errors), errors)
+
+    def test_json_loader_rejects_duplicate_keys_and_malformed_input(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+            duplicate = tmp / "duplicate.json"
+            duplicate.write_text('{"records": [], "records": []}\n', encoding="utf-8")
+            malformed = tmp / "malformed.json"
+            malformed.write_text('{"records": [}\n', encoding="utf-8")
+            for path in (duplicate, malformed):
+                with self.subTest(path=path.name), self.assertRaises(CTL.ProgramError):
+                    CTL.read_json(path)
+
+    def test_ci_enforces_living_mind_views_and_local_rig_checks(self):
+        script = (ROOT / "ci/check.sh").read_text(encoding="utf-8")
+        self.assertRegex(script, r"experiments/lm_core/render_status\.py[^\n]*--check")
+        self.assertRegex(script, r"unittest[^\n]*experiments/lm_core")
+        for path in (
+            "generated/registry.yaml",
+            "generated/program_status.md",
+            "generated/program_graph.json",
+            "generated/living_mind_status.md",
+            "generated/living_mind_inventory.json",
+            "experiments/lm_core/STATUS.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn(path, script)
 
     def test_write_scope_collision_is_prefix_aware(self):
         self.assertTrue(CTL.scopes_overlap("program", "program/claims"))

@@ -58,8 +58,9 @@ integration; integration is not a closed rung. These states remain separate.
 
 - Every Living Mind artifact names an existing architecture organ/rung or is
   explicitly unassigned.
-- Every evidence edge is typed (`supports`, `refutes`, `limits`,
-  `instrument_only`, or `supersedes`) and content-bound to exact bytes.
+- Every evidence edge is typed (`supports`, `contradicts`, `refutes`, `limits`,
+  `instrument_only`, `corrects`, `supersedes`, or `retracts`) and content-bound
+  to exact bytes.
 - Negative results, retractions, instrument defects, and narrowing reviews are
   first-class evidence and may not be deleted by a later positive result.
 - Status boards are generated. Human documents link to them and do not mirror

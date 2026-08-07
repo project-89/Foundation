@@ -41,12 +41,20 @@ CLAIM_SCHEMA_PATH = PROGRAM / "schema" / "claim.schema.json"
 PACKET_SCHEMA_PATH = PROGRAM / "schema" / "packet.schema.json"
 EVENT_SCHEMA_PATH = PROGRAM / "schema" / "event.schema.json"
 ARCH_SCHEMA_PATH = PROGRAM / "schema" / "architecture.schema.json"
+LM_EVIDENCE_PATH = PROGRAM / "living_mind" / "evidence.json"
+LM_EVIDENCE_SCHEMA_PATH = PROGRAM / "schema" / "living_mind_evidence.schema.json"
 PROOF_REGISTRY = ROOT / "generated" / "registry.yaml"
 GENERATED_STATUS = ROOT / "generated" / "program_status.md"
 GENERATED_GRAPH = ROOT / "generated" / "program_graph.json"
+GENERATED_LM_STATUS = ROOT / "generated" / "living_mind_status.md"
+GENERATED_LM_INVENTORY = ROOT / "generated" / "living_mind_inventory.json"
 ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40,64}$")
+LM_EVIDENCE_RELATION_TYPES = {
+    "supports", "contradicts", "refutes", "limits", "instrument_only",
+    "corrects", "supersedes", "retracts",
+}
 
 # Exact cutover for the committed-referee-report invariant. Earlier immutable
 # referee events predate report-first commits; event time alone cannot be used
@@ -537,6 +545,15 @@ def parent_mine_root() -> Path:
     return primary_worktree_root().parent
 
 
+def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
 def read_json(path: Path) -> Any:
     try:
         label = str(path.relative_to(ROOT))
@@ -544,10 +561,10 @@ def read_json(path: Path) -> Any:
         label = str(path)
     try:
         with path.open(encoding="utf-8") as handle:
-            return json.load(handle)
+            return json.load(handle, object_pairs_hook=reject_duplicate_json_keys)
     except FileNotFoundError as exc:
         raise ProgramError(f"missing required file: {label}") from exc
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, ValueError) as exc:
         raise ProgramError(f"invalid JSON in {label}: {exc}") from exc
 
 
@@ -710,6 +727,70 @@ def committed_blob_metadata(commit: str, path_text: str) -> tuple[str, int] | No
     if content is None:
         return None
     return hashlib.sha256(content).hexdigest(), len(content)
+
+
+def committed_tree_blob_inventory(
+    commit: str, path_texts: Iterable[str]
+) -> dict[str, tuple[str, str, int]]:
+    """Batch exact Git blob identities as path -> (oid, sha256, bytes)."""
+    wanted = set(path_texts)
+    if not wanted or not commit_exists(commit):
+        return {}
+    tree = subprocess.run(
+        ["git", "ls-tree", "-r", "-l", "-z", commit],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    if tree.returncode:
+        return {}
+    path_rows: dict[str, tuple[str, int]] = {}
+    for raw_entry in tree.stdout.split(b"\0"):
+        if not raw_entry or b"\t" not in raw_entry:
+            continue
+        metadata, raw_path = raw_entry.split(b"\t", 1)
+        parts = metadata.decode("ascii", errors="replace").split()
+        path_text = raw_path.decode("utf-8", errors="surrogateescape")
+        if len(parts) != 4 or parts[1] != "blob" or path_text not in wanted:
+            continue
+        try:
+            path_rows[path_text] = (parts[2], int(parts[3]))
+        except ValueError:
+            continue
+    oids = sorted({oid for oid, _ in path_rows.values()})
+    if not oids:
+        return {}
+    cat = subprocess.run(
+        ["git", "cat-file", "--batch"],
+        cwd=ROOT,
+        input=("\n".join(oids) + "\n").encode("ascii"),
+        capture_output=True,
+        check=False,
+    )
+    if cat.returncode:
+        return {}
+    digests: dict[str, tuple[str, int]] = {}
+    offset = 0
+    try:
+        for expected_oid in oids:
+            header_end = cat.stdout.index(b"\n", offset)
+            header = cat.stdout[offset:header_end].decode("ascii").split()
+            if len(header) != 3 or header[0] != expected_oid or header[1] != "blob":
+                return {}
+            size = int(header[2])
+            start = header_end + 1
+            content = cat.stdout[start:start + size]
+            if len(content) != size or cat.stdout[start + size:start + size + 1] != b"\n":
+                return {}
+            digests[expected_oid] = (hashlib.sha256(content).hexdigest(), size)
+            offset = start + size + 1
+    except (ValueError, IndexError):
+        return {}
+    return {
+        path_text: (oid, digests[oid][0], size)
+        for path_text, (oid, size) in path_rows.items()
+        if oid in digests and digests[oid][1] == size
+    }
 
 
 def committed_json_path(
@@ -2941,6 +3022,309 @@ def architecture_validation_errors(
     return sorted(set(errors))
 
 
+def living_mind_source_object_errors(source: Any, label: str) -> list[str]:
+    """Verify that one evidence pointer names immutable bytes in this Git object store."""
+    errors: list[str] = []
+    if not isinstance(source, dict):
+        return [f"{label}: source object must be an object"]
+    commit = source.get("commit")
+    path_text = source.get("path")
+    if source.get("repository", "FOUNDATION") != "FOUNDATION":
+        errors.append(f"{label}: only FOUNDATION objects are admissible in v1")
+    if not isinstance(path_text, str) or not path_text:
+        return errors + [f"{label}: source path must be a nonempty string"]
+    pure_path = PurePosixPath(path_text)
+    if pure_path.is_absolute() or ".." in pure_path.parts or str(pure_path) != path_text:
+        errors.append(f"{label}: source path must be normalized and repository-relative")
+    if not isinstance(commit, str) or not commit_exists(commit):
+        return errors + [f"{label}: source commit does not exist: {commit}"]
+    head_commit = run_git("rev-parse", "HEAD")
+    if not commit_is_ancestor(commit, head_commit):
+        errors.append(
+            f"{label}: source commit is not in HEAD ancestry; import an on-branch snapshot first"
+        )
+    object_type = run_git("cat-file", "-t", f"{commit}:{path_text}", check=False)
+    if object_type != "blob":
+        errors.append(f"{label}: source object type is {object_type!r}, expected 'blob'")
+    metadata = committed_blob_metadata(commit, path_text)
+    if metadata is None:
+        return errors + [f"{label}: source path is not a blob at commit {commit}: {path_text}"]
+    if metadata != (source.get("sha256"), source.get("bytes")):
+        errors.append(f"{label}: SHA-256/byte count does not identify the committed blob")
+    blob_oid = run_git("rev-parse", f"{commit}:{path_text}", check=False)
+    if blob_oid != source.get("git_blob_oid"):
+        errors.append(f"{label}: git_blob_oid does not identify the committed blob")
+    return errors
+
+
+def living_mind_evidence_validation_errors(
+    evidence: dict[str, Any],
+    schema: dict[str, Any],
+    architecture: dict[str, Any],
+    claims: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Validate the creditless Living Mind reconciliation spine.
+
+    This ledger is an index, never a promotion surface. Cross-object properties
+    live here because the repository's dependency-free JSON-Schema subset cannot
+    express referential integrity or inspect Git objects.
+    """
+    label = str(LM_EVIDENCE_PATH.relative_to(ROOT))
+    errors = schema_errors(evidence, schema, label)
+    if errors or not isinstance(evidence, dict):
+        return sorted(set(errors))
+    relation_enum = (
+        schema.get("properties", {}).get("records", {}).get("items", {})
+        .get("properties", {}).get("relations", {}).get("items", {})
+        .get("properties", {}).get("type", {}).get("enum", [])
+    )
+    if set(relation_enum) != LM_EVIDENCE_RELATION_TYPES:
+        errors.append("living_mind evidence relation vocabulary drifts from foundationctl")
+    tracked_paths = set(run_git("ls-files", check=False).splitlines())
+
+    architecture_binding = evidence.get("architecture_binding", {})
+    binding_source = dict(architecture_binding) if isinstance(architecture_binding, dict) else {}
+    binding_source["repository"] = "FOUNDATION"
+    errors.extend(living_mind_source_object_errors(binding_source, f"{label}.architecture_binding"))
+    if ARCH_PATH.is_file() and isinstance(architecture_binding, dict):
+        live_metadata = (sha256_file(ARCH_PATH), ARCH_PATH.stat().st_size)
+        if live_metadata != (
+            architecture_binding.get("sha256"), architecture_binding.get("bytes")
+        ):
+            errors.append(f"{label}: architecture binding is stale relative to the live authority")
+
+    organs = {
+        organ.get("id"): organ
+        for organ in architecture.get("organs", [])
+        if isinstance(organ, dict) and isinstance(organ.get("id"), str)
+    }
+    rung_owner = {
+        rung.get("id"): organ_id
+        for organ_id, organ in organs.items()
+        for rung in organ.get("experiment_ladder", [])
+        if isinstance(rung, dict) and isinstance(rung.get("id"), str)
+    }
+    records = evidence.get("records", [])
+    if not isinstance(records, list):
+        return sorted(set(errors))
+    record_ids = [record.get("id") for record in records if isinstance(record, dict)]
+    if record_ids != sorted(record_ids):
+        errors.append(f"{label}: records must be sorted by id")
+    if len(record_ids) != len(set(record_ids)):
+        errors.append(f"{label}: duplicate evidence record ids")
+    known_record_ids = set(record_ids)
+    relation_edges: dict[str, list[str]] = {record_id: [] for record_id in record_ids}
+    cited_paths: set[str] = set()
+
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            continue
+        record_label = f"{label}.records[{index}]"
+        mapping = record.get("mapping", {})
+        organ_ids = mapping.get("organ_ids", []) if isinstance(mapping, dict) else []
+        rung_ids = mapping.get("rung_ids", []) if isinstance(mapping, dict) else []
+        reason = mapping.get("unassigned_reason", "") if isinstance(mapping, dict) else ""
+        assigned = bool(organ_ids or rung_ids)
+        has_reason = isinstance(reason, str) and bool(reason.strip())
+        if assigned == has_reason:
+            errors.append(
+                f"{record_label}: provide organ/rung mapping or an explicit unassigned reason, never both"
+            )
+        unknown_organs = sorted(set(organ_ids) - set(organs))
+        if unknown_organs:
+            errors.append(f"{record_label}: unknown organ ids {unknown_organs}")
+        unknown_rungs = sorted(set(rung_ids) - set(rung_owner))
+        if unknown_rungs:
+            errors.append(f"{record_label}: unknown rung ids {unknown_rungs}")
+        for rung_id in rung_ids:
+            owner = rung_owner.get(rung_id)
+            if owner and owner not in organ_ids:
+                errors.append(f"{record_label}: rung {rung_id} is not mapped with owner organ {owner}")
+        unknown_claims = sorted(set(record.get("claim_ids", [])) - set(claims))
+        if unknown_claims:
+            errors.append(f"{record_label}: unknown claim ids {unknown_claims}")
+        expected_claims = {organs[organ_id]["claim_id"] for organ_id in organ_ids if organ_id in organs}
+        if assigned and set(record.get("claim_ids", [])) != expected_claims:
+            errors.append(
+                f"{record_label}: claim ids must exactly match mapped organ ownership; "
+                f"expected={sorted(expected_claims)}"
+            )
+        for field in ("title", "statement"):
+            if not str(record.get(field, "")).strip():
+                errors.append(f"{record_label}: {field} must contain non-whitespace text")
+        if any(not str(item).strip() for item in record.get("limitations", [])):
+            errors.append(f"{record_label}: limitations must contain non-whitespace text")
+
+        sources = record.get("source_objects", [])
+        source_keys: list[tuple[Any, Any]] = []
+        source_roles: set[str] = set()
+        source_commits_by_role: dict[str, list[str]] = {}
+        for source_index, source in enumerate(sources if isinstance(sources, list) else []):
+            errors.extend(
+                living_mind_source_object_errors(
+                    source, f"{record_label}.source_objects[{source_index}]"
+                )
+            )
+            if isinstance(source, dict):
+                source_keys.append((source.get("commit"), source.get("path")))
+                if isinstance(source.get("path"), str):
+                    cited_paths.add(source["path"])
+                if isinstance(source.get("role"), str):
+                    source_roles.add(source["role"])
+                    source_commits_by_role.setdefault(source["role"], []).append(source.get("commit"))
+                if source.get("path") not in tracked_paths:
+                    errors.append(
+                        f"{record_label}.source_objects[{source_index}]: source is not tracked at HEAD"
+                    )
+        if len(source_keys) != len(set(source_keys)):
+            errors.append(f"{record_label}: duplicate source object")
+        result_commits = source_commits_by_role.get("result", [])
+        prereg_commits = (
+            source_commits_by_role.get("preregistration", [])
+            + source_commits_by_role.get("preregistration_amendment", [])
+        )
+        if record.get("disposition") not in {"void", "retracted"}:
+            for prereg_commit in prereg_commits:
+                for result_commit in result_commits:
+                    if (
+                        prereg_commit == result_commit
+                        or not commit_is_ancestor(prereg_commit, result_commit)
+                    ):
+                        errors.append(
+                            f"{record_label}: preregistration must strictly precede result in Git ancestry"
+                        )
+            for review_commit in source_commits_by_role.get("independent_review", []):
+                for result_commit in result_commits:
+                    if (
+                        review_commit == result_commit
+                        or not commit_is_ancestor(result_commit, review_commit)
+                    ):
+                        errors.append(
+                            f"{record_label}: independent review must strictly follow result in Git ancestry"
+                        )
+
+        for relation_index, relation in enumerate(record.get("relations", [])):
+            if not isinstance(relation, dict):
+                continue
+            target = relation.get("target")
+            if target not in known_record_ids:
+                errors.append(f"{record_label}.relations[{relation_index}]: unknown target {target}")
+            if target == record.get("id"):
+                errors.append(f"{record_label}.relations[{relation_index}]: self-relation is forbidden")
+            if isinstance(target, str):
+                relation_edges.setdefault(record.get("id"), []).append(target)
+        credit = record.get("credit", {})
+        if isinstance(credit, dict) and any(
+            credit.get(field) is not False for field in ("claim", "packet", "capability", "rung")
+        ):
+            errors.append(f"{record_label}: evidence reconciliation may not grant credit")
+        states = record.get("states", {})
+        if isinstance(states, dict):
+            if (
+                record.get("kind") in {"protocol", "reconciliation_audit"}
+                and states.get("demonstrated") != "not_demonstrated"
+            ):
+                errors.append(f"{record_label}: protocol/audit records cannot be demonstrated")
+            if (
+                states.get("reviewed") != "not_reviewed"
+                and "independent_review" not in source_roles
+            ):
+                errors.append(
+                    f"{record_label}: documentary review state requires an independent_review source"
+                )
+            if states.get("independently_validated") != "not_independently_validated":
+                errors.append(f"{record_label}: v1 cannot grant independent validation")
+            if states.get("integrated") != "not_integrated":
+                errors.append(f"{record_label}: v1 cannot grant integration")
+            if states.get("demonstrated") == "development_demonstration":
+                if record.get("kind") != "empirical_result":
+                    errors.append(
+                        f"{record_label}: only empirical_result may be a development demonstration"
+                    )
+                required_role_sets = (
+                    {"preregistration"},
+                    {"implementation", "runner"},
+                    {"result"},
+                )
+                if any(not (roles & source_roles) for roles in required_role_sets):
+                    errors.append(
+                        f"{record_label}: development demonstration requires preregistration, "
+                        "implementation/runner, and result sources"
+                    )
+        if (
+            record.get("disposition") == "retracted"
+            and not ({"correction", "retraction"} & source_roles)
+        ):
+            errors.append(f"{record_label}: retracted disposition requires correction/retraction evidence")
+    errors.extend(detect_cycle(relation_edges, "Living Mind evidence relation"))
+
+    tracked_dev = {
+        path
+        for path in run_git("ls-files", "experiments/lm_core/dev", check=False).splitlines()
+        if path
+    }
+    uncited_dev = sorted(tracked_dev - cited_paths)
+    if uncited_dev:
+        errors.append(
+            f"{label}: tracked lm_core development artifacts lack evidence records {uncited_dev}"
+        )
+    all_sources = [
+        source
+        for record in records
+        for source in record.get("source_objects", [])
+        if isinstance(source, dict)
+    ]
+    head_commit = run_git("rev-parse", "HEAD")
+    for path_text in sorted(tracked_dev):
+        metadata = committed_blob_metadata(head_commit, path_text)
+        blob_oid = run_git("rev-parse", f"{head_commit}:{path_text}", check=False)
+        if metadata is None or not any(
+            source.get("path") == path_text
+            and source.get("sha256") == metadata[0]
+            and source.get("bytes") == metadata[1]
+            and source.get("git_blob_oid") == blob_oid
+            for source in all_sources
+        ):
+            errors.append(
+                f"{label}: tracked lm_core development artifact lacks exact current-HEAD blob coverage: {path_text}"
+            )
+
+    for record_index, record in enumerate(records):
+        sources = record.get("source_objects", [])
+        manifests = [source for source in sources if source.get("role") == "audit_manifest"]
+        if not manifests:
+            continue
+        record_label = f"{label}.records[{record_index}]"
+        if len(manifests) != 1:
+            errors.append(f"{record_label}: exactly one audit_manifest source is required")
+            continue
+        manifest_source = manifests[0]
+        try:
+            manifest = json.loads(
+                run_git(
+                    "show",
+                    f"{manifest_source['commit']}:{manifest_source['path']}",
+                ),
+                object_pairs_hook=reject_duplicate_json_keys,
+            )
+        except (ProgramError, json.JSONDecodeError, ValueError, TypeError, KeyError) as exc:
+            errors.append(f"{record_label}: audit manifest cannot be parsed: {exc}")
+            continue
+        declared = {
+            (item.get("path"), item.get("sha256"), item.get("bytes"))
+            for item in manifest.get("files", [])
+            if isinstance(item, dict)
+        }
+        bound = {
+            (source.get("path"), source.get("sha256"), source.get("bytes"))
+            for source in sources
+            if source.get("role") in {"audit_report", "audit_inventory"}
+        }
+        if declared != bound:
+            errors.append(f"{record_label}: audit manifest file set/digests differ from bound audit sources")
+    return sorted(set(errors))
+
+
 def validate_program(
     strict: bool = False,
     *,
@@ -3703,6 +4087,11 @@ def validate_program(
     errors.extend(architecture_validation_errors(
         architecture, claims, packets, arch_schema, events=events
     ))
+    living_mind_evidence = read_json(LM_EVIDENCE_PATH)
+    living_mind_evidence_schema = read_json(LM_EVIDENCE_SCHEMA_PATH)
+    errors.extend(living_mind_evidence_validation_errors(
+        living_mind_evidence, living_mind_evidence_schema, architecture, claims
+    ))
 
     active_stages = set(policy.get("active_stages", []))
     active_packets = [p for p in packets.values() if p.get("stage") in active_stages]
@@ -3724,6 +4113,7 @@ def validate_program(
         "packets": packets,
         "events": events,
         "architecture": architecture,
+        "living_mind_evidence": living_mind_evidence,
         "proof_decls": proof_decls,
     }
     return sorted(set(errors)), sorted(set(warnings)), context
@@ -3801,6 +4191,10 @@ def status_mark(value: str) -> str:
         "refuted": "REFUTED",
         "frontier": "FRONTIER",
     }.get(value, value.upper())
+
+
+def markdown_cell(value: Any) -> str:
+    return str(value).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
 
 
 def generated_status(context: dict[str, Any]) -> str:
@@ -3884,13 +4278,353 @@ def generated_status(context: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def generated_program_view_contents(
+def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
+    """Build the machine map for the Living Mind program from existing authorities."""
+    evidence = context["living_mind_evidence"]
+    records = evidence["records"]
+    architecture = context["architecture"]
+    claims = {
+        claim_id: claim
+        for claim_id, claim in context["claims"].items()
+        if claim.get("lane") == "living_mind"
+    }
+    packets = {
+        packet_id: packet
+        for packet_id, packet in context["packets"].items()
+        if packet.get("lane") == "living_mind"
+    }
+    events = {
+        event_id: event
+        for event_id, event in context["events"].items()
+        if event.get("packet") in packets
+    }
+    cited_by_path: dict[str, list[str]] = {}
+    for record in records:
+        for source in record["source_objects"]:
+            cited_by_path.setdefault(source["path"], []).append(record["id"])
+
+    organ_records = {
+        organ["id"]: sorted(
+            record["id"]
+            for record in records
+            if organ["id"] in record["mapping"]["organ_ids"]
+        )
+        for organ in architecture["organs"]
+    }
+    rung_records = {
+        rung["id"]: sorted(
+            record["id"]
+            for record in records
+            if rung["id"] in record["mapping"]["rung_ids"]
+        )
+        for organ in architecture["organs"]
+        for rung in organ["experiment_ladder"]
+    }
+    living_decls: dict[str, list[str]] = {}
+    for claim_id, claim in claims.items():
+        for decl in claim.get("formalization", {}).get("lean_decls", []):
+            living_decls.setdefault(decl, []).append(claim_id)
+
+    categories: dict[str, set[str]] = {}
+    tracked_at_head = set(run_git("ls-files", check=False).splitlines())
+    head_commit = run_git("rev-parse", "HEAD")
+
+    def categorize(path_text: str, category: str) -> None:
+        categories.setdefault(path_text, set()).add(category)
+
+    for path_text in (
+        "LIVING_MIND.md",
+        "foundationctl",
+        str(ARCH_PATH.relative_to(ROOT)),
+        str(LM_EVIDENCE_PATH.relative_to(ROOT)),
+        str(LM_EVIDENCE_SCHEMA_PATH.relative_to(ROOT)),
+        str(PROOF_REGISTRY.relative_to(ROOT)),
+    ):
+        categorize(path_text, "authority")
+    for path_text in (
+        str(GENERATED_LM_STATUS.relative_to(ROOT)),
+        str(GENERATED_LM_INVENTORY.relative_to(ROOT)),
+    ):
+        categorize(path_text, "generated_output")
+    for claim in claims.values():
+        categorize(claim["_path"], "claim")
+        for artifact in claim.get("evidence", []):
+            if isinstance(artifact, dict) and isinstance(artifact.get("path"), str):
+                categorize(artifact["path"], "formal_or_certificate_source")
+    for packet in packets.values():
+        categorize(packet["_path"], "packet")
+    for event in events.values():
+        categorize(event["_path"], "event")
+    for path_text in run_git("ls-files", "experiments/lm_core", check=False).splitlines():
+        if path_text:
+            categorize(path_text, "lm_core")
+    for path_text in run_git("ls-files", "Foundation", "Foundation.lean", check=False).splitlines():
+        if path_text.endswith(".lean"):
+            categorize(path_text, "lean_source")
+    for source_path in cited_by_path:
+        categorize(source_path, "evidence_source")
+    for path_text in tracked_at_head:
+        if (
+            path_text.startswith("docs/LIVING_MIND")
+            or path_text.startswith("docs/living_mind_paper/")
+            or path_text.startswith("program/recovery/LIVING_MIND")
+        ):
+            categorize(path_text, "documentation")
+
+    event_identity_by_path = {
+        event["_path"]: {
+            "event_id": event_id,
+            "content_sha256": event["content_sha256"],
+        }
+        for event_id, event in events.items()
+    }
+    tree_blobs = committed_tree_blob_inventory(head_commit, categories)
+    file_inventory = []
+    for path_text in sorted(categories):
+        item: dict[str, Any] = {
+            "path": path_text,
+            "categories": sorted(categories[path_text]),
+            "ledger_record_ids": sorted(cited_by_path.get(path_text, [])),
+            "tracked_at_head": path_text in tracked_at_head,
+        }
+        if path_text in event_identity_by_path:
+            item.pop("tracked_at_head", None)
+            item["content_identity"] = "validated_content_addressed_event"
+            item.update(event_identity_by_path[path_text])
+        elif path_text in {
+            str(GENERATED_LM_STATUS.relative_to(ROOT)),
+            str(GENERATED_LM_INVENTORY.relative_to(ROOT)),
+        }:
+            item["content_identity"] = "self_generated_not_self_hashed"
+        elif path_text in tree_blobs:
+            blob_oid, digest, size = tree_blobs[path_text]
+            item["git_blob_oid"] = blob_oid
+            item["sha256"] = digest
+            item["bytes"] = size
+        elif path_text in tracked_at_head:
+            item["content_identity"] = "tracked_non_blob_or_missing_at_head"
+        else:
+            item["content_identity"] = "candidate_pending_commit"
+        file_inventory.append(item)
+
+    tracked_dev = run_git("ls-files", "experiments/lm_core/dev", check=False).splitlines()
+    return {
+        "schema_version": 1,
+        "authority": "generated_from_program_authorities_and_creditless_evidence",
+        "architecture": {
+            "id": architecture["id"],
+            "version": architecture["version"],
+            "path": str(ARCH_PATH.relative_to(ROOT)),
+            "organs": [
+                {
+                    "id": organ["id"],
+                    "name": organ["name"],
+                    "claim_id": organ["claim_id"],
+                    "evidence_record_ids": organ_records[organ["id"]],
+                    "rungs": [
+                        {
+                            "id": rung["id"],
+                            "architecture_status": rung["status"],
+                            "evidence_record_ids": rung_records[rung["id"]],
+                        }
+                        for rung in organ["experiment_ladder"]
+                    ],
+                }
+                for organ in architecture["organs"]
+            ],
+        },
+        "evidence": {
+            "path": str(LM_EVIDENCE_PATH.relative_to(ROOT)),
+            "record_count": len(records),
+            "record_ids": [record["id"] for record in records],
+            "unassigned_record_ids": [
+                record["id"] for record in records if record["mapping"]["unassigned_reason"]
+            ],
+            "disposition_counts": {
+                disposition: sum(record["disposition"] == disposition for record in records)
+                for disposition in ("positive", "negative", "mixed", "void", "retracted")
+            },
+            "credit_totals": {
+                field: sum(bool(record["credit"][field]) for record in records)
+                for field in ("claim", "packet", "capability", "rung")
+            },
+            "source_objects": [
+                {
+                    "record_id": record["id"],
+                    "repository": source["repository"],
+                    "commit": source["commit"],
+                    "path": source["path"],
+                    "git_blob_oid": source["git_blob_oid"],
+                    "sha256": source["sha256"],
+                    "bytes": source["bytes"],
+                    "role": source["role"],
+                }
+                for record in records
+                for source in record["source_objects"]
+            ],
+        },
+        "claims": [
+            {
+                "id": claim_id,
+                "path": claim["_path"],
+                "status": claim["status"],
+                "lean_decls": claim.get("formalization", {}).get("lean_decls", []),
+            }
+            for claim_id, claim in sorted(claims.items())
+        ],
+        "packets": [
+            {"id": packet_id, "path": packet["_path"], "stage": packet["stage"]}
+            for packet_id, packet in sorted(packets.items())
+        ],
+        "events": [
+            {"id": event_id, "path": event["_path"], "kind": event["kind"]}
+            for event_id, event in sorted(events.items())
+        ],
+        "proof_declarations": [
+            {
+                "decl": decl,
+                "kind": kind,
+                "living_mind_claim_ids": sorted(living_decls.get(decl, [])),
+                "classification": (
+                    "living_mind_claim_basis" if decl in living_decls
+                    else "unclassified_for_living_mind"
+                ),
+            }
+            for decl, kind in sorted(context["proof_decls"].items())
+        ],
+        "tracked_lm_core_dev_artifacts": [
+            {
+                "path": path_text,
+                "ledger_record_ids": sorted(cited_by_path.get(path_text, [])),
+                "cited": path_text in cited_by_path,
+            }
+            for path_text in tracked_dev
+            if path_text
+        ],
+        "files": file_inventory,
+    }
+
+
+def generated_living_mind_status(context: dict[str, Any]) -> str:
+    """Render status solely from the evidence axes, never organ.state prose."""
+    evidence = context["living_mind_evidence"]
+    records = evidence["records"]
+    architecture = context["architecture"]
+    lines = [
+        "# Living Mind Status (generated)",
+        "",
+        "Do not edit. Generated by `./foundationctl render` from the architecture, "
+        "claims, packets, events, Lean registry, and the creditless evidence ledger.",
+        "",
+        "**This view grants no claim, packet, capability, integration, or rung credit.**",
+        "",
+        f"- Architecture: `{architecture['id']}` version `{architecture['version']}`",
+        f"- Organs: **{len(architecture['organs'])}**",
+        f"- Rungs: **{sum(len(o['experiment_ladder']) for o in architecture['organs'])}**",
+        f"- Evidence records: **{len(records)}**",
+        f"- Kernel declarations inventoried: **{len(context['proof_decls'])}**",
+        "",
+        "## Organ evidence map",
+        "",
+        "| organ | authoritative claim status | direct Lean declarations | positive/mixed evidence | negative evidence | void evidence | retracted evidence | rungs with mapped evidence |",
+        "|---|---|---:|---|---|---|---|---|",
+    ]
+    for organ in architecture["organs"]:
+        mapped = [record for record in records if organ["id"] in record["mapping"]["organ_ids"]]
+        def record_summary(record: dict[str, Any]) -> str:
+            states = record["states"]
+            return (
+                f"`{record['id']}` ({states['demonstrated']}; {states['reviewed']}; "
+                f"{states['independently_validated']}; {states['integrated']})"
+            )
+
+        by_disposition = {
+            disposition: [
+                record_summary(record) for record in mapped
+                if record["disposition"] == disposition
+            ]
+            for disposition in ("positive", "mixed", "negative", "void", "retracted")
+        }
+        mapped_rungs = sorted({
+            rung_id for record in mapped for rung_id in record["mapping"]["rung_ids"]
+        })
+        claim = context["claims"].get(organ["claim_id"], {})
+        lines.append(
+            f"| `{organ['id']}` | {claim.get('status', 'missing')} | "
+            f"{len(claim.get('formalization', {}).get('lean_decls', []))} | "
+            f"{', '.join(by_disposition['positive'] + by_disposition['mixed']) or '—'} | "
+            f"{', '.join(by_disposition['negative']) or '—'} | "
+            f"{', '.join(by_disposition['void']) or '—'} | "
+            f"{', '.join(by_disposition['retracted']) or '—'} | "
+            f"{', '.join(f'`{item}`' for item in mapped_rungs) or '—'} |"
+        )
+    lines += [
+        "",
+        "## Architecture rungs (authoritative status)",
+        "",
+        "| rung | organ | status | packet | mapped evidence |",
+        "|---|---|---|---|---|",
+    ]
+    for organ in architecture["organs"]:
+        for rung in organ["experiment_ladder"]:
+            mapped_ids = [
+                record["id"] for record in records
+                if rung["id"] in record["mapping"]["rung_ids"]
+            ]
+            packet_label = f"`{rung['packet_id']}`" if rung["packet_id"] else "—"
+            lines.append(
+                f"| `{rung['id']}` | `{organ['id']}` | {rung['status']} | "
+                f"{packet_label} | "
+                f"{', '.join(f'`{item}`' for item in mapped_ids) or '—'} |"
+            )
+    lines += [
+        "",
+        "## Evidence records",
+        "",
+        "| record | disposition | mapping | demonstrated | documentary review | independent validation | integrated | sources |",
+        "|---|---|---|---|---|---|---|---:|",
+    ]
+    for record in records:
+        mapping = record["mapping"]
+        mapped = ", ".join(mapping["organ_ids"] + mapping["rung_ids"])
+        if not mapped:
+            mapped = f"unassigned: {markdown_cell(mapping['unassigned_reason'])}"
+        lines.append(
+            f"| `{record['id']}` {markdown_cell(record['title'])} | "
+            f"{record['disposition']} | {mapped} | "
+            f"{record['states']['demonstrated']} | {record['states']['reviewed']} | "
+            f"{record['states']['independently_validated']} | "
+            f"{record['states']['integrated']} | {len(record['source_objects'])} |"
+        )
+    lines += [
+        "",
+        "## Interpretation boundary",
+        "",
+        "- Architecture rung status remains owned by `program/architecture/living_mind.json`.",
+        "- The ledger preserves positives, negatives, mixed results, voids, and retractions without promotion.",
+        "- `generated/living_mind_inventory.json` is the complete generated file/object map.",
+        "- New tracked files under `experiments/lm_core/dev/` fail strict validation until cited by an exact evidence record.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def generated_living_mind_view_contents(
     context: dict[str, Any],
 ) -> tuple[tuple[Path, str], tuple[Path, str]]:
     return (
+        (GENERATED_LM_STATUS, generated_living_mind_status(context)),
+        (GENERATED_LM_INVENTORY, stable_json(living_mind_inventory(context))),
+    )
+
+
+def generated_program_view_contents(
+    context: dict[str, Any],
+) -> tuple[tuple[Path, str], ...]:
+    return (
         (GENERATED_STATUS, generated_status(context)),
         (GENERATED_GRAPH, stable_json(generated_graph(context))),
-    )
+    ) + generated_living_mind_view_contents(context)
 
 
 def cmd_check(args: argparse.Namespace) -> int:
@@ -3919,7 +4653,11 @@ def cmd_render(args: argparse.Namespace) -> int:
         for error in errors:
             print(f"FAIL: {error}")
         return 1
-    expected = generated_program_view_contents(context)
+    expected = (
+        generated_living_mind_view_contents(context)
+        if args.living_mind_only
+        else generated_program_view_contents(context)
+    )
     if args.check:
         stale = []
         for path, content in expected:
@@ -4448,7 +5186,12 @@ def cmd_handoff(args: argparse.Namespace) -> int:
         render_generated = bool(getattr(args, "render_generated", False))
         generated_paths = tuple(
             str(path.relative_to(ROOT))
-            for path in (GENERATED_STATUS, GENERATED_GRAPH)
+            for path in (
+                GENERATED_STATUS,
+                GENERATED_GRAPH,
+                GENERATED_LM_STATUS,
+                GENERATED_LM_INVENTORY,
+            )
         )
         session_path, session = authorize_session(
             home,
@@ -5270,6 +6013,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     render = sub.add_parser("render", help="render deterministic generated program views")
     render.add_argument("--check", action="store_true", help="fail if generated views differ")
+    render.add_argument(
+        "--living-mind-only",
+        action="store_true",
+        help="render/check only the Living Mind status and inventory views",
+    )
     render.set_defaults(func=cmd_render)
 
     status = sub.add_parser("status", help="show the current program dashboard")

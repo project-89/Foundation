@@ -1,15 +1,17 @@
 # Living Mind core rig status
 
-> GENERATED from `mechanisms.json`; do not edit by hand.
+> IMPLEMENTATION-ONLY compatibility view generated from `mechanisms.json`; do not edit.
+> Canonical scientific status is `../../generated/living_mind_status.md`.
+> The rig-local review field cannot self-grant review and does not override the central ledger.
 > Every row is development-only and counts toward no gate.
 
 Architecture: `LM-ARCH-V3` `3.5.1-scout-profile-semantic-seal`; SHA-256 `19762f8f4c655ec931e9823bf7ffdd89b89b981d46cc48dfea5c3599a6e418d9`; 18 organs.
-Mechanism evidence ledger: **0 imported records** (schema v1 is fail-closed and empty).
+Local immutable execution-ledger records: **0** (not the program evidence authority).
 
 | Organ | Flag | Rungs | Implementation | Development | Independent | Integration |
 |---|---|---|---|---|---|---|
 | WORLD | `organ.world` | WORLD-1, WORLD-2 | noop_scaffold | not_imported | not_reviewed | not_integrated |
-| BODY | `organ.body` | BODY-1, BODY-2, BODY-3 | u1_reciprocal_drift_seam | post_hoc_development_diagnostic_unpreregistered | not_reviewed | not_integrated |
+| BODY | `organ.body` | BODY-1, BODY-2, BODY-3 | u1_reciprocal_drift_seam | development_demonstration | not_reviewed | not_integrated |
 | LEARNING | `organ.learning` | LEARNING-1, LEARNING-2, LEARNING-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 | EAR | `organ.ear` | EAR-1, EAR-2, EAR-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 | BINDING | `organ.binding` | BINDING-1, BINDING-2, BINDING-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
@@ -27,5 +29,5 @@ Mechanism evidence ledger: **0 imported records** (schema v1 is fail-closed and 
 | PI | `organ.pi` | PI-1, PI-2, PI-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 | ANALOG | `organ.analog` | ANALOG-1, ANALOG-2, ANALOG-3 | noop_scaffold | not_imported | not_reviewed | not_integrated |
 
-Current build slice: deterministic harness; 17 of 18 organ adapters still no-op; wired: BODY (u1_reciprocal_drift_seam, post_hoc_development_diagnostic_unpreregistered).
-Historical evidence remains in Foundation/Wayfaring and is not silently promoted; its content-bound typed import requires a reviewed evidence-ledger v2.
+Current build slice: deterministic harness; 17 of 18 organ adapters still no-op; wired: BODY (u1_reciprocal_drift_seam, development_demonstration).
+Program evidence, reviews, negatives, and retractions are recorded only in `program/living_mind/evidence.json`; this compatibility view never promotes them.

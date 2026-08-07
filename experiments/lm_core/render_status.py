@@ -53,12 +53,15 @@ def render() -> str:
     lines = [
         "# Living Mind core rig status",
         "",
-        "> GENERATED from `mechanisms.json`; do not edit by hand.",
+        "> IMPLEMENTATION-ONLY compatibility view generated from `mechanisms.json`; do not edit.",
+        "> Canonical scientific status is `../../generated/living_mind_status.md`.",
+        "> The rig-local review field cannot self-grant review and does not override the central ledger.",
         "> Every row is development-only and counts toward no gate.",
         "",
         f"Architecture: `{identity['id']}` `{identity['version']}`; "
         f"SHA-256 `{identity['sha256']}`; {len(records)} organs.",
-        "Mechanism evidence ledger: **0 imported records** (schema v1 is fail-closed and empty).",
+        f"Local immutable execution-ledger records: **{len(evidence_ledger.get('records', []))}** "
+        "(not the program evidence authority).",
         "",
         "| Organ | Flag | Rungs | Implementation | Development | Independent | Integration |",
         "|---|---|---|---|---|---|---|",
@@ -80,8 +83,8 @@ def render() -> str:
         [
             "",
             build_slice_line(records),
-            "Historical evidence remains in Foundation/Wayfaring and is not silently promoted; "
-            "its content-bound typed import requires a reviewed evidence-ledger v2.",
+            "Program evidence, reviews, negatives, and retractions are recorded only in "
+            "`program/living_mind/evidence.json`; this compatibility view never promotes them.",
             "",
         ]
     )

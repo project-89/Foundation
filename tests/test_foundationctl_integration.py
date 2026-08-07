@@ -47,10 +47,61 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             repo / "program/schema",
             dirs_exist_ok=True,
         )
+        # This historical fixture predates the two Living Mind generated views.
+        # Extend only its test-local OPS write boundary so the handoff command can
+        # prove that all four destinations are leased atomically.
+        control_packet_path = repo / "program/packets/OPS-CONTROL-PLANE.json"
+        control_packet = json.loads(control_packet_path.read_text(encoding="utf-8"))
+        for generated_path in (
+            "generated/living_mind_status.md",
+            "generated/living_mind_inventory.json",
+        ):
+            if generated_path not in control_packet["write_scope"]:
+                control_packet["write_scope"].append(generated_path)
+        control_packet_path.write_text(
+            json.dumps(control_packet, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
         run(repo, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
         run(repo, "git", "config", "user.name", "Foundation Test", expect=0)
         run(repo, "git", "add", "-A", expect=0)
         run(repo, "git", "commit", "--allow-empty", "-m", "second-round fixture", expect=0)
+        # The control-plane fixture intentionally keeps its historical packet/event
+        # state, but current foundationctl also requires the canonical Living Mind
+        # ledger.  Bind an empty, creditless ledger to the fixture's immutable
+        # architecture object rather than copying evidence from a foreign ancestry.
+        fixture_commit = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
+        architecture_path = repo / "program/architecture/living_mind.json"
+        architecture_bytes = architecture_path.read_bytes()
+        architecture_blob = run(
+            repo,
+            "git", "rev-parse", f"{fixture_commit}:program/architecture/living_mind.json",
+            expect=0,
+        ).stdout.strip()
+        evidence = {
+            "schema_version": 1,
+            "id": "LM-EVIDENCE-V1",
+            "authority": "creditless_reconciliation_only_no_claim_packet_capability_or_rung_credit",
+            "architecture_binding": {
+                "commit": fixture_commit,
+                "path": "program/architecture/living_mind.json",
+                "git_blob_oid": architecture_blob,
+                "sha256": hashlib.sha256(architecture_bytes).hexdigest(),
+                "bytes": len(architecture_bytes),
+            },
+            "records": [],
+        }
+        evidence_path = repo / "program/living_mind/evidence.json"
+        evidence_path.parent.mkdir(parents=True, exist_ok=True)
+        evidence_path.write_text(
+            json.dumps(evidence, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        run(repo, "git", "add", str(evidence_path.relative_to(repo)), expect=0)
+        run(repo, "git", "commit", "-m", "fixture: bind empty Living Mind ledger", expect=0)
+        run(repo, "./foundationctl", "render", expect=0)
+        run(repo, "git", "add", "generated", expect=0)
+        run(repo, "git", "commit", "-m", "fixture: render current views", expect=0)
         run(repo, "./foundationctl", "check", "--strict", expect=0)
         return repo
 
@@ -120,8 +171,12 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             repo = self.clone_fixture(Path(tmp_text), "rendered-handoff")
             status_path = repo / "generated/program_status.md"
             graph_path = repo / "generated/program_graph.json"
+            lm_status_path = repo / "generated/living_mind_status.md"
+            lm_inventory_path = repo / "generated/living_mind_inventory.json"
             original_status = status_path.read_text(encoding="utf-8")
             original_graph = graph_path.read_text(encoding="utf-8")
+            original_lm_status = lm_status_path.read_text(encoding="utf-8")
+            original_lm_inventory = lm_inventory_path.read_text(encoding="utf-8")
             initial_event_count = len(list((repo / "program/events").glob("*.json")))
 
             partial_start = run(
@@ -132,6 +187,8 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "--mode", "write",
                 "--path", "foundationctl",
                 "--path", "generated/program_status.md",
+                "--path", "generated/program_graph.json",
+                "--path", "generated/living_mind_status.md",
                 expect=0,
             )
             partial_session = partial_start.stdout.splitlines()[0]
@@ -139,15 +196,19 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 repo,
                 "./foundationctl", "handoff",
                 "--session", partial_session, "--status", "complete",
-                "--summary", "missing graph lease must fail closed",
+                "--summary", "missing Living Mind inventory lease must fail closed",
                 "--render-generated",
             )
             self.assertEqual(blocked.returncode, 2)
-            self.assertIn("generated/program_graph.json", blocked.stderr)
+            self.assertIn("generated/living_mind_inventory.json", blocked.stderr)
             self.assertEqual(
                 len(list((repo / "program/events").glob("*.json"))),
                 initial_event_count,
             )
+            self.assertEqual(status_path.read_text(encoding="utf-8"), original_status)
+            self.assertEqual(graph_path.read_text(encoding="utf-8"), original_graph)
+            self.assertEqual(lm_status_path.read_text(encoding="utf-8"), original_lm_status)
+            self.assertEqual(lm_inventory_path.read_text(encoding="utf-8"), original_lm_inventory)
             active = json.loads(
                 run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
             )
@@ -162,6 +223,8 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             )
             self.assertEqual(status_path.read_text(encoding="utf-8"), original_status)
             self.assertEqual(graph_path.read_text(encoding="utf-8"), original_graph)
+            self.assertEqual(lm_status_path.read_text(encoding="utf-8"), original_lm_status)
+            self.assertEqual(lm_inventory_path.read_text(encoding="utf-8"), original_lm_inventory)
             ordinary_event = ordinary.stdout.strip()
             run(repo, "git", "add", ordinary_event, expect=0)
             run(repo, "git", "commit", "-m", "fixture: ordinary handoff", expect=0)
@@ -174,6 +237,8 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "--mode", "write",
                 "--path", "generated/program_status.md",
                 "--path", "generated/program_graph.json",
+                "--path", "generated/living_mind_status.md",
+                "--path", "generated/living_mind_inventory.json",
                 expect=0,
             )
             rendered_session = rendered_start.stdout.splitlines()[0]
@@ -194,6 +259,14 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 status_path.read_text(encoding="utf-8"),
             )
             run(repo, "./foundationctl", "render", "--check", expect=0)
+            self.assertEqual(
+                lm_status_path.read_text(encoding="utf-8"),
+                original_lm_status,
+            )
+            self.assertEqual(
+                lm_inventory_path.read_text(encoding="utf-8"),
+                original_lm_inventory,
+            )
             active = json.loads(
                 run(repo, "./foundationctl", "sessions", "--json", expect=0).stdout
             )
