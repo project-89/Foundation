@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-08T22:45:05.420635Z",
+  "branch": "fable/retention-carrier-2026-08-07",
+  "commit": "b7fd5d60d004b285c66315b4a2f7f11f5e052f07",
+  "content_sha256": "74b0cb5aa8c5da799118de7fd426b26aac2eb596263fdedb93818846bb61bd99",
+  "id": "20260808T224505Z-LM-CORE-RIG-handoff-74b0cb5aa8c5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Diff check of v1.2 only, then BUILD the retention/carrier seam to v1 + v1.1 + v1.2 -- no parameter remains for the builder to choose. Standard is the substrate seam's: causal read-parented records, two-stage replay regenerating from seed, resealed forgeries must fail, independent walker not importing seam helpers. Fresh seeds 1618033/2718281/1414213, D=200 primary with the 50/200/800 sweep. Then WIRE routing/readout as the next tranche, which also owns the deferred SU(2) sequence arm."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260808T223817Z-claude-fable-6ea4fab6",
+    "status": "complete",
+    "summary": "v1.2 executable amendment landed (artifact 23a43c66 + paired creditless LMEV-0059); all four generated views rerendered; strict PASS. The five HOLD gaps are frozen: (1) six-class task, chance 0.167, reader gets a VALUE-INDEPENDENT CUE plus K -- stated plainly since historical K reads were K-plus-cue -- with a cue-only control at chance, R-FUNCTIONAL primary carrying the verdict, R-DIRECT secondary with a DECODER-SPLIT flag, and the theta arm tested one-sided binomial H0 p<=0.167 at alpha=0.01 with rejection VOIDING the run; (2) write budget gains unordered-pair DOF counting, a target-independent mask drawn before the target, 1e-12 touch tolerance, and amplitude caps, because 20% of entries can still encode an answer in real-valued amplitudes; (3) maintenance is now an exact equation with eta, cadence, event grammar and data parents; (4) ablation adopts the precedent's whole-mask dose with a quantitative collapse bar below 0.35, one-cell retained as descriptive only; (5) the sequence arm is downgraded to a K-order contamination check with SU(2) sequence reading deferred to WIRE. Two precommitted outcomes adopted: STATIC_K_RETENTION and ACTIVE_K_RETENTION. Custody: the f50c58f scar is disclosed in both the amendment and LMEV-0059 and left unrewritten; my earlier '434 events' was stale by one.",
+    "validation": []
+  },
+  "schema_version": 1
+}
