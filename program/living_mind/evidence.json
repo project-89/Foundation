@@ -5170,6 +5170,67 @@
         "DECLARED VOCABULARY SUBSTITUTION: the relation enum has no 'amends' or 'refines' term; 'supports' is used for the LMEV-0005 edge. The amendment does not correct, refute or supersede v1 -- v1 is unchanged and still governs.",
         "CHRONOLOGY: the validator derives this from Git and returns not_applicable for a design amendment with no result to precede. That derived value governs; the author-asserted value was overruled."
       ]
+    },
+    {
+      "id": "LMEV-0059",
+      "title": "RETENTION v1.2 executable amendment freezes the five open execution parameters",
+      "statement": "The diff check passed the K carrier as scientific direction but held runner construction because task/reader, write budget, maintenance equation, ablation dose and sequence arm were unfrozen. This amendment freezes each exactly, states plainly that the reader receives a value-independent cue plus K rather than K alone, adds an amplitude budget because sparsity alone can still encode an answer, downgrades the sequence arm to a contamination check and defers SU(2) sequence reading to WIRE, and precommits two honest outcomes so a static-store positive cannot be mislabelled as failure. No experiment has run.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "23a43c66b644003fe80c9eb9fa38d07b7b640df6",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_2_EXECUTABLE_AMENDMENT.md",
+          "git_blob_oid": "edbf9826a084edfa111b520bf71197c76ce87007",
+          "sha256": "6167e895f30b56c73fdb3925c3aaf37bc5fc4a2952c6a7453bc1603e88a04095",
+          "bytes": 6901,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [
+        {
+          "type": "supports",
+          "target": "LMEV-0058"
+        },
+        {
+          "type": "corrects",
+          "target": "LMEV-0058"
+        }
+      ],
+      "limitations": [
+        "Design parameters only; no experiment has run and no cited record gains credit.",
+        "Corrects LMEV-0058 on two points: v1.1's write bound was necessary but not sufficient (amplitude budget added), and v1.1 left maintenance 'frozen at build' contrary to v1's promise that v1.1 would pin it.",
+        "DISCLOSED SCAR: commit f50c58f is not artifact-only as its message states -- it also carries a provisional schema-invalid LMEV-0058 that entered via the Git index; child 07c98f2 repairs it and both are preserved unrewritten.",
+        "The complete SU(2) sequence arm is NOT defined here; what remains is a K-order contamination check and is labelled as not a sequence demonstration.",
+        "DECLARED VOCABULARY SUBSTITUTION: the relation enum has no 'amends'/'refines'; 'supports' plus 'corrects' carry the LMEV-0058 edge."
+      ]
     }
   ]
 }
