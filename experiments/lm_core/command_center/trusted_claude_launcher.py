@@ -29,6 +29,24 @@ TOOLS = (
     "mcp__foundation_living_mind__patch_apply",
     "mcp__foundation_living_mind__work_release",
 )
+MCP_ENVIRONMENT = frozenset({
+    "FOUNDATION_SESSION_ID",
+    "FOUNDATION_WORK_ID",
+    "FOUNDATION_CONTEXT_SHA256",
+    "PARALLAX_EXECUTION_ID",
+    "FOUNDATION_ROOT",
+    "FOUNDATION_MCP_PYTHON_SHA256",
+    "FOUNDATION_MCP_LAUNCHER_SHA256",
+    "FOUNDATION_MCP_SERVER_SHA256",
+    "FOUNDATION_CONTROL_SHA256",
+    "FOUNDATION_MCP_LOCK_SHA256",
+    "FOUNDATION_GIT_BIN",
+    "FOUNDATION_GIT_SHA256",
+    "FOUNDATION_RG_BIN",
+    "FOUNDATION_RG_SHA256",
+    "FOUNDATION_WORKER_MODEL",
+    "FOUNDATION_WORKER_EFFORT",
+})
 
 
 def required(name: str) -> str:
@@ -123,24 +141,6 @@ def main() -> int:
     }:
         raise SystemExit("trusted Claude config must contain exactly one Foundation MCP server")
     server = config_value["mcpServers"]["foundation_living_mind"]
-    expected_environment = {
-        "FOUNDATION_SESSION_ID",
-        "FOUNDATION_WORK_ID",
-        "FOUNDATION_CONTEXT_SHA256",
-        "PARALLAX_EXECUTION_ID",
-        "FOUNDATION_ROOT",
-        "FOUNDATION_MCP_PYTHON_SHA256",
-        "FOUNDATION_MCP_LAUNCHER_SHA256",
-        "FOUNDATION_MCP_SERVER_SHA256",
-        "FOUNDATION_CONTROL_SHA256",
-        "FOUNDATION_MCP_LOCK_SHA256",
-        "FOUNDATION_GIT_BIN",
-        "FOUNDATION_GIT_SHA256",
-        "FOUNDATION_RG_BIN",
-        "FOUNDATION_RG_SHA256",
-        "FOUNDATION_WORKER_MODEL",
-        "FOUNDATION_WORKER_EFFORT",
-    }
     if (
         not isinstance(server, dict)
         or set(server) != {"type", "command", "args", "env"}
@@ -153,7 +153,7 @@ def main() -> int:
         or not isinstance(server["args"][1], str)
         or not Path(server["args"][1]).is_absolute()
         or not isinstance(server.get("env"), dict)
-        or set(server["env"]) != expected_environment
+        or set(server["env"]) != MCP_ENVIRONMENT
     ):
         raise SystemExit("trusted Claude config has an unexpected server or environment shape")
     pinned_file(

@@ -9,6 +9,7 @@ import subprocess
 import shutil
 import sys
 import tempfile
+import tomllib
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
@@ -1404,6 +1405,7 @@ class ProgramValidationTests(unittest.TestCase):
         codex_config = (
             ROOT / "experiments/lm_core/command_center/client-config.example.toml"
         ).read_text(encoding="utf-8")
+        codex_value = tomllib.loads(codex_config)
         self.assertIn('default_tools_approval_mode = "writes"', codex_config)
         for tool in manifest["tools"]:
             self.assertIn(f'"{tool}"', codex_config)
@@ -1424,11 +1426,19 @@ class ProgramValidationTests(unittest.TestCase):
         ):
             self.assertIn(binding, codex_config)
 
-        trusted_mcp_source = (
+        trusted_mcp_path = (
             ROOT / "experiments/lm_core/command_center/trusted_launcher.py"
-        ).read_text(encoding="utf-8")
-        self.assertIn('"FOUNDATION_WORKER_MODEL"', trusted_mcp_source)
-        self.assertIn('"FOUNDATION_WORKER_EFFORT"', trusted_mcp_source)
+        )
+        trusted_mcp_source = trusted_mcp_path.read_text(encoding="utf-8")
+        trusted_mcp_loader = importlib.machinery.SourceFileLoader(
+            "foundation_trusted_mcp_launcher", str(trusted_mcp_path)
+        )
+        trusted_mcp_spec = importlib.util.spec_from_loader(
+            trusted_mcp_loader.name, trusted_mcp_loader
+        )
+        self.assertIsNotNone(trusted_mcp_spec)
+        trusted_mcp = importlib.util.module_from_spec(trusted_mcp_spec)
+        trusted_mcp_loader.exec_module(trusted_mcp)
         self.assertIn("os.execve", trusted_mcp_source)
 
         claude_launcher_path = (
@@ -1451,6 +1461,19 @@ class ProgramValidationTests(unittest.TestCase):
             {name.removeprefix("mcp__foundation_living_mind__") for name in claude_launcher.TOOLS},
             set(manifest["tools"]),
         )
+        claude_config = json.loads((
+            ROOT / "experiments/lm_core/command_center/claude-client-config.example.json"
+        ).read_text(encoding="utf-8"))
+        codex_environment = set(
+            codex_value["mcp_servers"]["foundation_living_mind"]["env"]
+        )
+        claude_environment = set(
+            claude_config["mcpServers"]["foundation_living_mind"]["env"]
+        )
+        self.assertEqual(set(manifest["launch_environment"]), codex_environment)
+        self.assertEqual(codex_environment, claude_environment)
+        self.assertEqual(claude_environment, set(trusted_mcp.FORWARDED_ENVIRONMENT))
+        self.assertEqual(claude_environment, set(claude_launcher.MCP_ENVIRONMENT))
 
         with tempfile.TemporaryDirectory() as tmp:
             fence_root = Path(tmp).resolve()

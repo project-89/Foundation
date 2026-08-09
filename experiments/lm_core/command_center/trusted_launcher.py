@@ -16,6 +16,24 @@ import sys
 
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+FORWARDED_ENVIRONMENT = (
+    "FOUNDATION_SESSION_ID",
+    "FOUNDATION_WORK_ID",
+    "FOUNDATION_CONTEXT_SHA256",
+    "PARALLAX_EXECUTION_ID",
+    "FOUNDATION_ROOT",
+    "FOUNDATION_MCP_PYTHON_SHA256",
+    "FOUNDATION_MCP_LAUNCHER_SHA256",
+    "FOUNDATION_MCP_SERVER_SHA256",
+    "FOUNDATION_CONTROL_SHA256",
+    "FOUNDATION_MCP_LOCK_SHA256",
+    "FOUNDATION_GIT_BIN",
+    "FOUNDATION_GIT_SHA256",
+    "FOUNDATION_RG_BIN",
+    "FOUNDATION_RG_SHA256",
+    "FOUNDATION_WORKER_MODEL",
+    "FOUNDATION_WORKER_EFFORT",
+)
 
 
 def required(name: str) -> str:
@@ -73,25 +91,7 @@ def main() -> int:
     verify(lock, "FOUNDATION_MCP_LOCK_SHA256")
     verify(git, "FOUNDATION_GIT_SHA256")
     verify(rg, "FOUNDATION_RG_SHA256")
-    forwarded = (
-        "FOUNDATION_SESSION_ID",
-        "FOUNDATION_WORK_ID",
-        "FOUNDATION_CONTEXT_SHA256",
-        "PARALLAX_EXECUTION_ID",
-        "FOUNDATION_ROOT",
-        "FOUNDATION_MCP_PYTHON_SHA256",
-        "FOUNDATION_MCP_LAUNCHER_SHA256",
-        "FOUNDATION_MCP_SERVER_SHA256",
-        "FOUNDATION_CONTROL_SHA256",
-        "FOUNDATION_MCP_LOCK_SHA256",
-        "FOUNDATION_GIT_BIN",
-        "FOUNDATION_GIT_SHA256",
-        "FOUNDATION_RG_BIN",
-        "FOUNDATION_RG_SHA256",
-        "FOUNDATION_WORKER_MODEL",
-        "FOUNDATION_WORKER_EFFORT",
-    )
-    child_environment = {name: required(name) for name in forwarded}
+    child_environment = {name: required(name) for name in FORWARDED_ENVIRONMENT}
     model = child_environment["FOUNDATION_WORKER_MODEL"]
     effort = child_environment["FOUNDATION_WORKER_EFFORT"]
     if len(model.encode("utf-8")) > 128 or any(ord(character) < 33 for character in model):

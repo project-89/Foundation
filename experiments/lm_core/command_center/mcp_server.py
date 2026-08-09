@@ -33,6 +33,24 @@ TOOL_NAMES = (
     "patch_apply",
     "work_release",
 )
+REQUIRED_LAUNCH_ENVIRONMENT = frozenset({
+    "FOUNDATION_SESSION_ID",
+    "FOUNDATION_WORK_ID",
+    "FOUNDATION_CONTEXT_SHA256",
+    "PARALLAX_EXECUTION_ID",
+    "FOUNDATION_ROOT",
+    "FOUNDATION_MCP_PYTHON_SHA256",
+    "FOUNDATION_MCP_LAUNCHER_SHA256",
+    "FOUNDATION_MCP_SERVER_SHA256",
+    "FOUNDATION_CONTROL_SHA256",
+    "FOUNDATION_MCP_LOCK_SHA256",
+    "FOUNDATION_GIT_BIN",
+    "FOUNDATION_GIT_SHA256",
+    "FOUNDATION_RG_BIN",
+    "FOUNDATION_RG_SHA256",
+    "FOUNDATION_WORKER_MODEL",
+    "FOUNDATION_WORKER_EFFORT",
+})
 SERVER_INSTRUCTIONS = """\
 Foundation is the sole command center and court of record for this worker.
 Call foundation_status first. Call work_claim before any tool that requires a
@@ -287,23 +305,7 @@ def build_server() -> Any:
 
 def static_manifest() -> dict[str, Any]:
     load_control_plane()
-    expected = {
-        "FOUNDATION_SESSION_ID",
-        "FOUNDATION_WORK_ID",
-        "FOUNDATION_CONTEXT_SHA256",
-        "PARALLAX_EXECUTION_ID",
-        "FOUNDATION_MCP_SERVER_SHA256",
-        "FOUNDATION_CONTROL_SHA256",
-        "FOUNDATION_MCP_LOCK_SHA256",
-        "FOUNDATION_MCP_PYTHON_SHA256",
-        "FOUNDATION_MCP_LAUNCHER_SHA256",
-        "FOUNDATION_GIT_BIN",
-        "FOUNDATION_GIT_SHA256",
-        "FOUNDATION_RG_BIN",
-        "FOUNDATION_RG_SHA256",
-        "FOUNDATION_WORKER_MODEL",
-        "FOUNDATION_WORKER_EFFORT",
-    }
+    expected = set(REQUIRED_LAUNCH_ENVIRONMENT)
     source = Path(__file__).read_text(encoding="utf-8")
     if any(name not in source for name in expected):
         raise RuntimeError("MCP immutable launch bindings drifted")
@@ -383,6 +385,7 @@ def static_manifest() -> dict[str, Any]:
         "foundationctl_sha256": hashlib.sha256(FOUNDATIONCTL_PATH.read_bytes()).hexdigest(),
         "expected_mcp_version": EXPECTED_MCP_VERSION,
         "tools": list(TOOL_NAMES),
+        "launch_environment": sorted(REQUIRED_LAUNCH_ENVIRONMENT),
         "tools_annotated": True,
         "server_instructions_sha256": hashlib.sha256(
             SERVER_INSTRUCTIONS.encode("utf-8")
