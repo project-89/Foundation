@@ -1863,6 +1863,11 @@
       "id": "20260808T224505Z-LM-CORE-RIG-handoff-74b0cb5aa8c5",
       "kind": "handoff",
       "path": "program/events/20260808T224505Z-LM-CORE-RIG-handoff-74b0cb5aa8c5.json"
+    },
+    {
+      "id": "20260809T003841Z-LM-CORE-RIG-handoff-5a6710ad2095",
+      "kind": "handoff",
+      "path": "program/events/20260809T003841Z-LM-CORE-RIG-handoff-5a6710ad2095.json"
     }
   ],
   "evidence": {
@@ -6009,14 +6014,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 5402,
+      "bytes": 6853,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "fc0ffb8d860378d64f9d64177e84b78cbf7875a3",
+      "git_blob_oid": "b90eb54bab67c7b119385839fccd2f696502d209",
       "ledger_record_ids": [],
       "path": "LIVING_MIND.md",
-      "sha256": "f55788c086f6d32a40ff4e3987568fa5f53c363f9f83008d8885f2a36f75fd03",
+      "sha256": "47025fcc6ebf7894c987536b47d1e24133c2a3ff0d215c837e538f53160f7282",
       "tracked_at_head": true
     },
     {
@@ -8264,6 +8269,72 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 2560,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "1ac9a9db5def26fc67055b90be5f47e18e27bc34",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/README.md",
+      "sha256": "b039f5cbf8920413ace1a77b2c7a1576dc88fa8e624163b5867707c026ad60a9",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 57,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "1b09c84b5d9873904c9596dada4d2157b388245f",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/__init__.py",
+      "sha256": "6c1d3a1fc7550d6e1b1a592c03fd9cd71ce28692f1883a63342a8a26b49e6214",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 562,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "001908b11dc22a583d06d9cdcaf0bc1c41399fe6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/claude-client-config.example.json",
+      "sha256": "e4658f07357767a20cb77e92c1e6615c4b57d32eeb03bc00e724e90fa893dd13",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 676,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "968489fe3c8155a4b98f61684f46fccc52c78784",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/client-config.example.toml",
+      "sha256": "26ad5793c1829630dc934dda113c04605f325fd9a37b2b3962eff75928419f0f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 10400,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "c8ac9f1eaead5d1967fe88a7ab305afb568326f7",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/mcp_server.py",
+      "sha256": "ef11fe05ca3443e0a85ea693b30e7a3c2ee745294d76b69e138393f1fad1a5a9",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 86,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "c5392063c02b5fa114bc606677fbac6019f17683",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/requirements-mcp.txt",
+      "sha256": "3693b5f6a19bd5614ff0df62511540e1bff034423854b40c13521f2e36c1d3b0",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 31365,
       "categories": [
         "evidence_source",
@@ -8950,14 +9021,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 376496,
+      "bytes": 456593,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "ba9165e49c176e42fabb5a66e4bc7d5d60cee537",
+      "git_blob_oid": "63962a577375ab3bfd495ed068cdecd50affc9c1",
       "ledger_record_ids": [],
       "path": "foundationctl",
-      "sha256": "64a0dc3fac4f992b7828a01b193eff0fd7b12500dd0788fca5541070929e5a73",
+      "sha256": "0aa2c959b34e5c62383155e85835ee54c024988b8a8135fff4af3734dfa844d1",
       "tracked_at_head": true
     },
     {
@@ -11531,6 +11602,16 @@
       "event_id": "20260808T224505Z-LM-CORE-RIG-handoff-74b0cb5aa8c5",
       "ledger_record_ids": [],
       "path": "program/events/20260808T224505Z-LM-CORE-RIG-handoff-74b0cb5aa8c5.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "5a6710ad20958b62ae237b9a6b7d783460887b7979122903ceaa4f74496dd9be",
+      "event_id": "20260809T003841Z-LM-CORE-RIG-handoff-5a6710ad2095",
+      "ledger_record_ids": [],
+      "path": "program/events/20260809T003841Z-LM-CORE-RIG-handoff-5a6710ad2095.json"
     },
     {
       "bytes": 1050005,
@@ -37200,14 +37281,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 240504,
+      "bytes": 243734,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "97fb6a46e479f062446ce8233b437ae4e11dba41",
+      "git_blob_oid": "a49d49d4afd56dedbdfe35ca81e426274b29bce4",
       "ledger_record_ids": [],
       "path": "program/living_mind/evidence.json",
-      "sha256": "ff2c1349270fb894d9bf8d48c16fcc80b9ef1542914ea80c240193df5f61491f",
+      "sha256": "013a66136ca0446a8dc47486b7b6529e40547aab8c25cc2902465e724f072352",
       "tracked_at_head": true
     },
     {
@@ -37412,25 +37493,25 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 133103,
+      "bytes": 141520,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "f0132d0523be2d3a99896201fbf43bd6fcbe5d4a",
+      "git_blob_oid": "5fa20d907ae6e4112c851fe913703b11aaa735f9",
       "ledger_record_ids": [],
       "path": "tests/test_foundationctl.py",
-      "sha256": "5b20291fc6769f82b0b71a91904965c86c57bb11806b744eefe5a201439107ab",
+      "sha256": "bfb833069311a77e276e073a8dadd4f5cdf1d4c927835859f9669619a2b6bbee",
       "tracked_at_head": true
     },
     {
-      "bytes": 78123,
+      "bytes": 79178,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "a61d39ff4d0f423abc939af87a15d97e64c87dbf",
+      "git_blob_oid": "47c598aac7180a2ee009f2042b5877552a74323e",
       "ledger_record_ids": [],
       "path": "tests/test_foundationctl_integration.py",
-      "sha256": "58f7c7c08880eb9596289f9f721a7fbe7dfe93ac6c204a5faa5d27eac981ccff",
+      "sha256": "83020f9dac67d9eaed57baeafda044f41776e85cd20ce314c8120546f1da0edb",
       "tracked_at_head": true
     }
   ],
