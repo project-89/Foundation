@@ -1277,6 +1277,26 @@ class ProgramValidationTests(unittest.TestCase):
                 CTL,
                 "committed_living_mind_work_record",
                 side_effect=lambda commit, _work_id: (
+                    cross_packet_work if commit == candidate_commit else work
+                    if commit == submission["commit"] else None
+                ),
+            ):
+                reviewed_cross_packet_errors = (
+                    CTL.living_mind_work_referee_binding_errors(
+                        review, events, context["living_mind_work_registry"]
+                    )
+                )
+            self.assertTrue(
+                any(
+                    "reviewed work record crosses packet authority" in error
+                    for error in reviewed_cross_packet_errors
+                ),
+                reviewed_cross_packet_errors,
+            )
+            with mock.patch.object(
+                CTL,
+                "committed_living_mind_work_record",
+                side_effect=lambda commit, _work_id: (
                     work if commit == candidate_commit else cross_packet_work
                     if commit == submission["commit"] else None
                 ),
