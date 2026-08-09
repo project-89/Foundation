@@ -1503,11 +1503,23 @@ class ProgramValidationTests(unittest.TestCase):
         with mock.patch.object(
             CTL, "committed_file_bytes", return_value=None
         ), mock.patch.object(
-            CTL, "committed_packet_record", return_value=None
+            CTL, "committed_packet_record", side_effect=[None, historical]
         ), mock.patch.object(
             CTL, "event_intro_commit", return_value="3" * 40
         ), mock.patch.object(
             CTL, "run_git", return_value="3" * 40
+        ):
+            resolved = CTL.packet_record_for_event_role(event, current)
+        self.assertIsNone(resolved)
+
+        with mock.patch.object(
+            CTL, "committed_file_bytes", return_value=None
+        ), mock.patch.object(
+            CTL, "committed_packet_record", return_value=None
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value=None
+        ), mock.patch.object(
+            CTL, "run_git", return_value="1" * 40
         ):
             resolved = CTL.packet_record_for_event_role(event, current)
         self.assertIsNone(resolved)
@@ -1547,6 +1559,17 @@ class ProgramValidationTests(unittest.TestCase):
             self.assertIsNone(
                 CTL.committed_packet_record("1" * 40, "LM-CORE-RIG")
             )
+        malformed_roles = (
+            b'{"id":"LM-CORE-RIG","roles":[]}',
+            b'{"id":"LM-CORE-RIG","roles":{"adjudicator":7}}',
+        )
+        for malformed in malformed_roles:
+            with self.subTest(malformed=malformed), mock.patch.object(
+                CTL, "committed_file_bytes", return_value=malformed
+            ):
+                self.assertIsNone(
+                    CTL.committed_packet_record("1" * 40, "LM-CORE-RIG")
+                )
 
     def test_living_mind_work_adjudication_rejects_verdict_drift_and_self_adjudication(self):
         context, _submission, review = self._work_adjudication_fixture()
