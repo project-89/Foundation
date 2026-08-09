@@ -1507,10 +1507,46 @@ class ProgramValidationTests(unittest.TestCase):
         ), mock.patch.object(
             CTL, "event_intro_commit", return_value="3" * 40
         ), mock.patch.object(
-            CTL, "run_git", return_value="2" * 40
+            CTL, "run_git", return_value="3" * 40
         ):
             resolved = CTL.packet_record_for_event_role(event, current)
         self.assertIsNone(resolved)
+
+        creation = dict(event)
+        creation.update(
+            kind="decision",
+            payload={"action": "packet-created", "stage": "scout"},
+        )
+        with mock.patch.object(
+            CTL, "committed_file_bytes", return_value=None
+        ), mock.patch.object(
+            CTL, "committed_packet_record", side_effect=[None, historical]
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="3" * 40
+        ), mock.patch.object(
+            CTL, "run_git", return_value="3" * 40
+        ):
+            resolved = CTL.packet_record_for_event_role(creation, current)
+        self.assertEqual(resolved, historical)
+
+    def test_historical_packet_authority_rejects_duplicate_keys_or_wrong_identity(self):
+        duplicate_roles = (
+            b'{"id":"LM-CORE-RIG","roles":{"adjudicator":"honest"},'
+            b'"roles":{"adjudicator":"attacker"}}'
+        )
+        with mock.patch.object(
+            CTL, "committed_file_bytes", return_value=duplicate_roles
+        ):
+            self.assertIsNone(
+                CTL.committed_packet_record("1" * 40, "LM-CORE-RIG")
+            )
+        wrong_identity = b'{"id":"OTHER","roles":{"adjudicator":"attacker"}}'
+        with mock.patch.object(
+            CTL, "committed_file_bytes", return_value=wrong_identity
+        ):
+            self.assertIsNone(
+                CTL.committed_packet_record("1" * 40, "LM-CORE-RIG")
+            )
 
     def test_living_mind_work_adjudication_rejects_verdict_drift_and_self_adjudication(self):
         context, _submission, review = self._work_adjudication_fixture()

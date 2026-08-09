@@ -1441,10 +1441,23 @@ def committed_packet_record(commit: str, packet_id: str) -> dict[str, Any] | Non
     if content is None:
         return None
     try:
-        record = json.loads(content.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError):
+        record = json.loads(
+            content.decode("utf-8"), object_pairs_hook=reject_duplicate_json_keys
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
         return None
-    return record if isinstance(record, dict) else None
+    roles = record.get("roles") if isinstance(record, dict) else None
+    if (
+        not isinstance(record, dict)
+        or record.get("id") != packet_id
+        or not isinstance(roles, dict)
+        or any(
+            not isinstance(role, str) or not isinstance(actor, str)
+            for role, actor in roles.items()
+        )
+    ):
+        return None
+    return record
 
 
 def packet_record_for_event_role(
@@ -1475,6 +1488,12 @@ def packet_record_for_event_role(
     if isinstance(introduction, str):
         if event.get("payload", {}).get("legacy_import") is True:
             return committed_packet_record(introduction, packet_id)
+        is_packet_creation = (
+            event.get("kind") == "decision"
+            and event.get("payload", {}).get("action") == "packet-created"
+        )
+        if not is_packet_creation:
+            return None
         additions = run_git(
             "log", introduction, "--no-renames", "--diff-filter=A", "--format=%H",
             "--", packet_path_text, check=False,
@@ -1488,6 +1507,8 @@ def packet_record_for_event_role(
     if (
         introduction is None
         and isinstance(current_packet, dict)
+        and event.get("kind") == "decision"
+        and event.get("payload", {}).get("action") == "packet-created"
         and event_commit == run_git("rev-parse", "HEAD")
         and committed_file_bytes(event_commit, packet_path_text) is None
     ):
