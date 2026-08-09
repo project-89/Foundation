@@ -5,16 +5,21 @@
 > rig, generated views, and all-ref audit; do not reconstruct status from this
 > README.
 
-*A machine-checked, drift-proof derivation chain for the Coherence Lattice program —
-one substrate (oscillators + plastic coupling), one law (coherence ascent), and an
-escalation grid from which physics (EM, matter/α, the strong sector, gravity) is meant
-to crystallize. This repository is the **certified record**: every claim is either a
-real Lean proof, an honest axiom, or an empirical/numeric result with a self-contained
-reproduction — and the Lean compiler enforces that the labels stay true.*
+*A machine-checked, drift-resistant derivation chain for the Coherence Lattice
+program—one substrate (oscillators + plastic coupling), one law (coherence ascent),
+and an escalation grid from which physics (EM, matter/α, the strong sector, gravity)
+is meant to crystallize. Lean is the court for formal nodes and their axiom basis.
+Validated architecture, evidence, claim, packet, and event records govern non-formal
+program authority; standalone certificates and empirical artifacts carry only their
+declared scope. CI checks that these layers remain distinct and mutually consistent.*
 
-**Status: early scaffold.** The pipeline is proven end-to-end on a seed node; the bulk of
-the ~200-theorem ladder is not yet imported. See `SCAFFOLD_STATUS.md` for the exact,
-compiler-confirmed state. Nothing here is "done" that the build does not certify.
+**Current status is generated, not narrated here.** Read
+[`LIVING_MIND.md`](LIVING_MIND.md) for the canonical program doorway,
+[`generated/registry.yaml`](generated/registry.yaml) for compiled formal status,
+and [`generated/program_status.md`](generated/program_status.md) plus
+[`generated/living_mind_status.md`](generated/living_mind_status.md) for current
+machine-rendered views. Counts and completion claims in prose are non-authoritative;
+nothing is "done" that the build and validated program records do not certify.
 
 ---
 
@@ -32,8 +37,10 @@ never hand-edited. **If it drifts, it doesn't compile.**
 
 ## The anti-drift invariant
 
-- The **Lean project is the single source of truth.** `generated/` (registry, dependency
-  graph, ledger) is a pure function of the build; CI regenerates it and fails on any diff.
+- For the **formal node registry and dependency graph**, the compiled Lean project is
+  the source of truth. For program authority, validated architecture, evidence, claim,
+  packet, and immutable event records are the sources of truth. `generated/` contains
+  disposable views of those sources; CI regenerates them and fails on any diff.
 - A dependency is a **typed Lean reference** — deleting/renaming a node breaks every
   dependent's compile. "X cites Y but Y was never established" becomes a *compile error*.
 - Every node is tagged **proven / assumed / empirical / numeric / frontier**, and CI uses

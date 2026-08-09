@@ -56,6 +56,137 @@ Codex remains the trusted coordinator until an external boundary can remove its
 ambient native tools. Claude workers may enter only through the fixed MCP-only
 launcher. Provider session memory is never authority.
 
+## Purpose and boundaries
+
+The north star is the machine-readable `north_star` and capability ladder in
+[`program/architecture/living_mind.json`](program/architecture/living_mind.json).
+Do not copy that vision into a second prose specification: this doorway explains
+how to work on it, while the architecture record defines what is being built.
+
+Foundation is the court, not the eventual organism or product runtime. It keeps
+the mathematical spine, reproducible certificates, experiment custody, review
+history, and capability accounting together so that a result cannot gain scope
+merely by being repeated in prose. Three separations are load-bearing:
+
+- a Lean theorem proves its statement under its explicit premises; it does not
+  establish that a physical implementation satisfies those premises;
+- a development demonstration is not independent validation, integration, or
+  rung closure; and
+- Parallax, MCP clients, and provider sessions may schedule or perform bounded
+  work, but only Foundation records can grant authority or credit.
+
+## Where everything lives
+
+| Location | Role and authority boundary |
+|---|---|
+| [`program/architecture/living_mind.json`](program/architecture/living_mind.json) | North star, organs, interfaces, clocks, dependencies, ablations, and capability rungs. |
+| [`Foundation/`](Foundation/) and [`generated/registry.yaml`](generated/registry.yaml) | Lean source and the compiled formal registry. The generated registry, not prose or source-file counting, determines formal status. |
+| [`certs/`](certs/) | Standalone numeric and empirical certificates that rederive bounded claims from pinned inputs. |
+| [`experiments/lm_core/`](experiments/lm_core/) | The deterministic modular development rig, preregistrations, raw development artifacts, controls, and local compatibility instruments. |
+| [`program/living_mind/evidence.json`](program/living_mind/evidence.json) | Content-addressed evidence-to-architecture edges, including negative, correcting, superseding, and retracting evidence. |
+| [`program/living_mind/work_registry.json`](program/living_mind/work_registry.json) | Registered questions, dependencies, scopes, stop conditions, concurrency class, and command profiles. |
+| [`program/claims/`](program/claims/), [`program/packets/`](program/packets/), and [`program/events/`](program/events/) | Exact claims, lifecycle authority, immutable receipts, reviews, decisions, transitions, and handoffs. See [`program/README.md`](program/README.md). |
+| [`program/imports/living_mind/`](program/imports/living_mind/) | Non-promoting custody for exact historical or external Git objects. |
+| [`program/repositories.json`](program/repositories.json) | Sovereign Git roots and component identities. A checkout path or missed local search is not repository identity. |
+| [`generated/living_mind_status.md`](generated/living_mind_status.md) and [`generated/living_mind_inventory.json`](generated/living_mind_inventory.json) | Disposable current views generated from machine truth; never edit them directly. |
+| [`foundationctl`](foundationctl) and [`ci/check.sh`](ci/check.sh) | The command surface and full anti-drift gate. |
+
+## Rigor and credit ladder
+
+There are several independent axes, not one master status. The formal registry's
+node kinds (`proven`, `assumed`, `numeric`, `empirical`, and `frontier`) describe
+how a Lean declaration is classified. Evidence records separately preserve
+source role, disposition, chronology, review, independent validation,
+integration, and architecture mapping. Neither system silently upgrades the
+other.
+
+Rigor families:
+
+| Mode | What earns it | What it does not earn |
+|---|---|---|
+| Lean `proven` | Kernel-checked declaration, no `sorry`, transitive axioms within the allowlist. | Runtime truth, empirical fit, or applicability outside its premises. |
+| Lean `assumed` / imported premise | An explicit named premise preserved in the compiled dependency graph. | The status `proven`, even when many proved theorems depend on it. |
+| Numeric certificate | A standalone deterministic rederivation with pinned inputs and machine-checked tolerances. | A theorem or an empirical universality claim. |
+| Lean `numeric` / `empirical` | A compiled formal node explicitly delegated to a named external certificate or empirical premise. | Kernel proof of the external computation or observation. |
+| Empirical result/certificate | At the strongest admission tier: preregistered scope, pinned implementation and environment, raw results, controls, and reproducible statistics. Historical diagnostics remain honestly below this bar. | Generality beyond the sampled regime or formal proof. |
+| Historical import | Exact root, commit, path, blob, and chronology custody. | Evidence acceptance or capability credit merely because bytes were imported. |
+| Frontier, refutation, or limitation | An explicit open claim or falsifier, or evidence that narrows/rejects another claim. | Positive capability credit; negative evidence remains first-class and cannot be erased by a later success. |
+
+The following is the **target acceptance path when applicable**, not a monotone
+scalar. A candidate may stop, fail review, be narrowed, corrected, superseded,
+or retracted, and those edges remain in the record. Formal proofs and numeric
+certificates do not necessarily traverse experiment-specific execution steps.
+
+1. **Registered question:** dependencies, scope, stop rule, and authority are in
+   the work registry. No scientific result exists yet.
+2. **Preregistered protocol:** the immutable protocol is a strict Git ancestor
+   of implementation-specific results. It grants no positive result by itself.
+3. **Development diagnostic or demonstration:** diagnostics guide design;
+   demonstrations additionally satisfy their frozen controls. Both remain
+   development-tier.
+4. **Review:** a distinct actor attacks the exact candidate, provenance, and
+   interpretation. A documentary review is not an independent replication.
+5. **Independent validation:** fresh execution or derivation reproduces the
+   load-bearing claim under the declared independence contract.
+6. **Integration:** the mechanism composes with its declared neighbours and
+   survives load-bearing ablations. An isolated positive is not integration.
+7. **Rung closure:** an adjudicated record binds the exact accepted evidence,
+   claim, architecture rung, and lifecycle decision. Only this layer grants
+   capability credit.
+
+[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) is legacy background for the wider
+program, not the current Living Mind operating procedure. This doorway and the
+[`command-center contract`](experiments/lm_core/command_center/README.md) are
+the operational entry points; machine records remain authoritative over every
+prose view.
+
+## One experiment from question to promotion
+
+This is the target Phase-2 pipeline. The currently executable worker path stops
+at a creditless `submitted`, `paused`, or `blocked` release; candidate sealing,
+confined scientific execution, review, adjudication, and promotion are not yet
+available through the worker MCP.
+
+1. **Coordinator registration.** Search the central evidence and all-ref audit,
+   then register one question, its dependencies, scopes, concurrency class,
+   falsifier, and stop conditions. Duplicate work is a registry error, not a
+   chat-discovery problem.
+2. **Claim and context.** The trusted coordinator opens a scoped Foundation
+   session and injects its immutable `FOUNDATION_SESSION_ID`; the constrained
+   worker claims one ready question on that existing session and receives a
+   content-addressed context bundle. In strict worker mode it uses only the
+   seven MCP tools documented in
+   [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md);
+   it receives no ambient shell or filesystem authority.
+3. **Preregister, then build.** Scientific protocols land alone before their
+   runner or result. Formal work states the exact theorem and axiom budget before
+   proof search. No criterion is tuned after seeing a scoring result.
+4. **Confined execution and raw custody.** A trusted executor runs only a
+   registered, content-bound command in its reviewed environment and publishes
+   immutable raw outputs and receipts. This surface is still pending during the
+   stabilization freeze; workers cannot run scientific commands through MCP v1.
+5. **Submission, not self-acceptance.** The worker releases the claim as
+   `submitted`, `paused`, or `blocked`. It cannot mark itself complete, write
+   evidence credit, adjudicate, or promote a packet.
+6. **Fresh review and adjudication (pending Phase 2).** A role-separated reviewer
+   may return FATAL. A trusted adjudicator decides the exact sealed submission;
+   rejected and narrowing evidence stays linked rather than disappearing. Until
+   this separately reviewed surface lands, a submission cannot satisfy a
+   dependency or receive credit.
+7. **Place at the rigor it earned (pending adjudication).** The accepted output
+   becomes a Lean node, a standalone certificate, a frozen empirical artifact, or an explicit
+   frontier/refutation. Integration and rung closure are separately tested and
+   recorded.
+8. **Regenerate and gate.** Render views from records, run
+   [`ci/check.sh`](ci/check.sh), and merge only the exact tested descendant.
+
+For recovery, inspect journaled command-center operations with
+`foundationctl lm-operation-list`; only a trusted coordinator may use
+`foundationctl lm-operation-reconcile`. Never infer ownership from a quiet
+terminal or clean worktree: consult `foundationctl sessions` and the active
+claim. The complete provider-neutral session and lifecycle protocol lives in
+[`program/README.md`](program/README.md).
+
 ## Read in this order
 
 1. **Vision and mechanism topology:**
