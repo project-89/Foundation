@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-09T22:43:23.757396Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "3225797bce06733af65caf7f7140b81ddf148ed0",
+  "content_sha256": "9fd8d290cccf5416ec4b58f22a1d169fd539a4f3ae497d05b542fffa8e43ecf1",
+  "id": "20260809T224323Z-LM-CORE-RIG-handoff-9fd8d290cccf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260809T224303Z-LM-CORE-RIG-decision-105f8618c079.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260809T224141Z-fresh-lm-core-evidence-adjudicator-1bc02cfc",
+    "status": "complete",
+    "summary": "LMWORK-0001 is complete under the fresh exact PASS review, and its sole paused dependent LMEXP-0001 is now ready. This adjudication is creditless and performed no science, experiment execution, packet transition, claim or rung credit, or other mutation.",
+    "validation": []
+  },
+  "schema_version": 1
+}

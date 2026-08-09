@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-09T22:43:03.458422Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "3225797bce06733af65caf7f7140b81ddf148ed0",
+  "content_sha256": "105f8618c0797e297ec2af7433879261c0a4e3cf71171d9a2ed8e6c5192e0e57",
+  "id": "20260809T224303Z-LM-CORE-RIG-decision-105f8618c079",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [
+      "LMEXP-0001"
+    ],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh exact PASS review accepted; complete the creditless command-center work and activate its sole paused dependent.",
+    "review_event_content_sha256": "148dce2aa1fa28ef818c17b9609429557f3a70c32e875193e5720d9fe04607d0",
+    "review_event_id": "20260809T223318Z-LM-CORE-RIG-referee-148dce2aa1fa",
+    "reviewed_commit": "ff8a296f72d941b7ee5e7fbac235648618217af9",
+    "reviewed_tree": "37c75740358dfe031157579daf467c6b3aede40d",
+    "role": "adjudicator",
+    "session": "20260809T224141Z-fresh-lm-core-evidence-adjudicator-1bc02cfc",
+    "submission_event_id": "20260809T084131Z-LM-CORE-RIG-decision-7acb994017fc",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0001"
+  },
+  "schema_version": 1
+}
