@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T21:12:36.156877Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "2eadcde26a6e0e72793ed38ec0c792def34cf835",
+  "content_sha256": "2c3d6ea5e0e69255b3cf9ea92a66ac5141c52129ebbff4d13e1e68cb3a972c02",
+  "id": "20260809T211236Z-LM-CORE-RIG-handoff-2c3d6ea5e0e6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json",
+      " M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commission a new fresh software referee on the exact clean rendered descendant; only PASS may release LMEXP-0001."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260809T211058Z-codex-sol-f2030aa3",
+    "status": "complete",
+    "summary": "Regenerated all four deterministic program/Living Mind views after the packet-authority repair and its handoff. No source, registry, queue, or science mutation.",
+    "validation": [
+      "foundationctl render completed successfully from exact HEAD 2eadcde after strict-green repair ce50386."
+    ]
+  },
+  "schema_version": 1
+}
