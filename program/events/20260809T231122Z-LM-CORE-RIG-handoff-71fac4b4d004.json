@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T23:11:22.822732Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "b7ca4ee692803a2398d8cdef2e3734945a4d82ac",
+  "content_sha256": "71fac4b4d0047c8c0356d0340716d82449d58e1e8876ca8d54d7853bb7f41f1a",
+  "id": "20260809T231122Z-LM-CORE-RIG-handoff-71fac4b4d004",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "The assigned builder may now claim LMEXP-0001 and, within one lease, commit claim transaction, prereg-only v1.4, source-bound LMEV-0061/work binding, and handoff. No runner or scoring seed before contract PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260809T230929Z-codex-sol-8f86fc1c",
+    "status": "complete",
+    "summary": "Narrowed LMEXP-0001 custody to include its paired Living Mind evidence row and the four deterministic views, preventing a prereg-only commit from stranding the spine before its source-bound ledger row lands. No scientific scope or outcome changed.",
+    "validation": [
+      "Registry JSON valid; strict PASS 30 claims/19 packets/456 events/18 organs/255 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
