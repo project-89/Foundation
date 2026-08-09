@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T08:41:31.683878Z",
+  "branch": "codex/lm-command-center-mvp-2026-08-08",
+  "commit": "f1dd7955886de1df449c882f68e7834faa3bd824",
+  "content_sha256": "7acb994017fc27f0c66fbb74f1d976314a7a7b6c4a23f0336bec114d5e0d200c",
+  "id": "20260809T084131Z-LM-CORE-RIG-decision-7acb994017fc",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "f1dd7955886de1df449c882f68e7834faa3bd824",
+    "claim_id": "20260809T083943Z-LMWORK-0001-30d67349",
+    "context_sha256": "9169877bad4580e414e47e9df774a036bcffaadfd3c652aa780f3b6c29ab9d10",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "cc-f1dd795-lmwork-0001",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "scout",
+    "session": "20260809T050216Z-codex-sol-10c7365c",
+    "summary": "Submitted exact f1dd795/tree bd4fc98; diff 6df944e; strict/views green; real seven-tool MCP integration 536.783s exit 0, immutable receipt SHA 673bb86f; independent MCP and security reviews PASS. Boundary is trusted coordinator/process confinement, not hostile same-UID or OS isolation; research remains paused.",
+    "work_id": "LMWORK-0001",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
