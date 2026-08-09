@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-09T00:38:41.150270Z",
+  "branch": "fable/retention-carrier-2026-08-07",
+  "commit": "b5fea167daf1426f750552ea26b199abff1baeed",
+  "content_sha256": "5a6710ad20958b62ae237b9a6b7d783460887b7979122903ceaa4f74496dd9be",
+  "id": "20260809T003841Z-LM-CORE-RIG-handoff-5a6710ad2095",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Diff check of v1.3 only, then BUILD -- no parameter remains for the builder to choose. Seam standard is the substrate seam's: causal read-parented records, two-stage replay regenerating from seed, resealed forgeries must fail, independent walker not importing seam helpers. Seeds 1618033/2718281/1414213, D=200 primary with the 50/200/800 sweep, write budget and amplitude caps from v1.2 section 2. After the results review, the two follow-ons are ACTIVE_K_RETENTION (its own prereg, local maintenance law, real stressor) and the WIRE routing/readout tranche which also owns the deferred SU(2) sequence arm."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260809T002928Z-claude-fable-834fcb1f",
+    "status": "complete",
+    "summary": "v1.3 STATIC amendment landed (artifact c2280eeb + paired creditless LMEV-0060) and all four generated views rerendered in the same session. Three mechanism defects corrected: (1) the six-class task was invented -- M_VALUES=5 carries five codewords and no hold_targets extension exists; the historical evidence used P=6 random phase patterns over N=24 sites, which is where chance 1/6 comes from, now frozen with 120 trials per seed and 360 pooled; (2) the cue was NOT value-independent -- it carried partial target coordinates and the real safeguard was scoring unseen sites, now frozen as 8 revealed of 24 with scoring on the 16 unseen and a runtime assertion that no decoder touches a revealed site; (3) MAINTENANCE REMOVED -- reading pristine K_sealed is a no-op under current BODY dynamics and a hidden answer-bearing backup under any eroding dynamics, undeclared as a data parent, which is the defect class that voided the rung-3 composition result. This run is STATIC_K_RETENTION; ACTIVE_K_RETENTION is deferred to a separate preregistration requiring a real K-changing stressor and a LOCAL law that never reads a pristine target-bearing copy. Statistics frozen exactly: settle tolerance 1e-10 with a 5000-iteration cap, NON_CONVERGED excluded and >5% voiding the run; primary bar pooled >=0.50 AND one-sided binomial rejecting p<=0.167 at alpha=0.01; controls must FAIL to reject at the same alpha; corruption must reject p>=0.35; no interim looks. Five outcome tokens precommitted.",
+    "validation": []
+  },
+  "schema_version": 1
+}
