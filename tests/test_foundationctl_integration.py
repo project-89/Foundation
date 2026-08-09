@@ -1631,10 +1631,26 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             run(repo, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
             run(repo, "git", "config", "user.name", "Foundation Test", expect=0)
             run(repo, "git", "add", "foundationctl", "program/living_mind", "experiments/lm_core/command_center", expect=0)
-            run(repo, "git", "commit", "-m", "fixture: command center candidate", expect=0)
+            run(
+                repo,
+                "git",
+                "commit",
+                "--allow-empty",
+                "-m",
+                "fixture: command center candidate",
+                expect=0,
+            )
             run(repo, "./foundationctl", "render", "--living-mind-only", expect=0)
             run(repo, "git", "add", "generated", expect=0)
-            run(repo, "git", "commit", "-m", "fixture: current living mind views", expect=0)
+            run(
+                repo,
+                "git",
+                "commit",
+                "--allow-empty",
+                "-m",
+                "fixture: current living mind views",
+                expect=0,
+            )
             run(repo, "./foundationctl", "check", "--strict", expect=0)
 
             registry = json.loads(
