@@ -1923,6 +1923,11 @@
       "id": "20260809T213214Z-LM-CORE-RIG-handoff-fa58bba417de",
       "kind": "handoff",
       "path": "program/events/20260809T213214Z-LM-CORE-RIG-handoff-fa58bba417de.json"
+    },
+    {
+      "id": "20260809T215840Z-LM-CORE-RIG-handoff-e12e3e02acf9",
+      "kind": "handoff",
+      "path": "program/events/20260809T215840Z-LM-CORE-RIG-handoff-e12e3e02acf9.json"
     }
   ],
   "evidence": {
@@ -9120,14 +9125,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 515837,
+      "bytes": 516827,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "afa2d98f11144f033d1f8f0f1ddbc918d246ece0",
+      "git_blob_oid": "1e82dd15108821ea2b1b8a2798b9ebf5a0c08c9e",
       "ledger_record_ids": [],
       "path": "foundationctl",
-      "sha256": "c9a7eb0bb9c891ba5e6c80be4747609e7f3c37eb3b3a48abd760ef90ee5cb794",
+      "sha256": "fc5e5150e48eaf19d0563cc23392ef0794190a96bc848c0c19df2214cc97d8a2",
       "tracked_at_head": true
     },
     {
@@ -11821,6 +11826,16 @@
       "event_id": "20260809T213214Z-LM-CORE-RIG-handoff-fa58bba417de",
       "ledger_record_ids": [],
       "path": "program/events/20260809T213214Z-LM-CORE-RIG-handoff-fa58bba417de.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "e12e3e02acf997075cb61e744ac615d80751cb7f7dfc82667ac5be983265fdae",
+      "event_id": "20260809T215840Z-LM-CORE-RIG-handoff-e12e3e02acf9",
+      "ledger_record_ids": [],
+      "path": "program/events/20260809T215840Z-LM-CORE-RIG-handoff-e12e3e02acf9.json"
     },
     {
       "bytes": 1050005,
@@ -37724,14 +37739,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 177476,
+      "bytes": 179209,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "af3521918872da008d3be5761efb7dfcee207181",
+      "git_blob_oid": "4703fcafbe5e724b34d1d7aa6cb652341e6a77aa",
       "ledger_record_ids": [],
       "path": "tests/test_foundationctl.py",
-      "sha256": "232bd4074f37d248dbf06022ff415a456b5844914cef7688fa3a52697e64fd5a",
+      "sha256": "a7997cc97bf2f2927b6b9a76f7df43f4d2e3af00a3458f2f930742012b067529",
       "tracked_at_head": true
     },
     {
