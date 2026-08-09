@@ -1,4 +1,5 @@
 import copy
+import fcntl
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -1156,6 +1157,15 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(CTL.living_mind_broker_reserved_path(
             "experiments/lm_core/adapters/body.py"
         ))
+        self.assertTrue(CTL.living_mind_worker_reserved_path(
+            "program/living_mind/evidence.json"
+        ))
+        self.assertTrue(CTL.living_mind_worker_reserved_path(
+            "program/events/example.json"
+        ))
+        self.assertFalse(CTL.living_mind_worker_reserved_path(
+            "experiments/lm_core/adapters/body.py"
+        ))
 
     def test_living_mind_paths_reject_parent_symlinks_and_case_aliases(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1242,6 +1252,8 @@ class ProgramValidationTests(unittest.TestCase):
                 "branch": "codex/test",
                 "role": "scout",
                 "actor": "codex-sol",
+                "status": "active",
+                "expires_at": "2099-01-01T00:00:00Z",
                 "write_scope": ["scope"],
                 "role_scope_exact": False,
             }
@@ -1275,6 +1287,78 @@ class ProgramValidationTests(unittest.TestCase):
                 self.assertEqual(first.read_text(encoding="utf-8"), "after\n")
                 self.assertEqual(second.read_text(encoding="utf-8"), "created\n")
 
+                guarded_plan = CTL.recovery_write_plan(
+                    home,
+                    ((first, "guarded\n"), (second, "guarded\n")),
+                    {"guarded": True},
+                )
+                guarded = CTL.begin_idempotent_operation(
+                    home,
+                    "worker-session",
+                    "lm-release",
+                    "recovery-authority",
+                    {"request": "guarded"},
+                    claim_id="claim",
+                    packet="LM-CORE-RIG",
+                    recovery=guarded_plan,
+                )
+                recovery_session["status"] = "complete"
+                with self.assertRaisesRegex(CTL.ProgramError, "remain active"):
+                    CTL.reconcile_living_mind_operation(
+                        home, guarded.stem, "worker-session", "roll-forward"
+                    )
+                recovery_session["status"] = "active"
+                recovery_session["expires_at"] = "2000-01-01T00:00:00Z"
+                with self.assertRaisesRegex(CTL.ProgramError, "unexpired"):
+                    CTL.reconcile_living_mind_operation(
+                        home, guarded.stem, "worker-session", "roll-forward"
+                    )
+                recovery_session["expires_at"] = "2099-01-01T00:00:00Z"
+                other = {
+                    "id": "successor",
+                    "mode": "write",
+                    "worktree": str(root),
+                    "write_scope": ["scope"],
+                }
+                with mock.patch.object(CTL, "active_sessions", return_value=[other]):
+                    with self.assertRaisesRegex(CTL.ProgramError, "active writer"):
+                        CTL.reconcile_living_mind_operation(
+                            home, guarded.stem, "worker-session", "roll-forward"
+                        )
+                recovered = CTL.reconcile_living_mind_operation(
+                    home, guarded.stem, "worker-session", "roll-back"
+                )
+                self.assertEqual(recovered["state"], "failed")
+
+                uncertain_plan = CTL.recovery_write_plan(
+                    home,
+                    ((first, "uncertain\n"), (second, "uncertain\n")),
+                    {"recovered": True},
+                )
+                uncertain = CTL.begin_idempotent_operation(
+                    home,
+                    "worker-session",
+                    "lm-release",
+                    "recovery-required",
+                    {"request": "three"},
+                    claim_id="claim",
+                    packet="LM-CORE-RIG",
+                    recovery=uncertain_plan,
+                )
+                CTL.atomic_write(first, "uncertain\n")
+                CTL.mark_idempotent_operation_recovery_required(
+                    uncertain, "simulated incomplete rollback"
+                )
+                uncertain_record = CTL.read_json(uncertain)
+                self.assertEqual(uncertain_record["state"], "running")
+                self.assertTrue(uncertain_record["recovery_required"])
+                recovered = CTL.reconcile_living_mind_operation(
+                    home, uncertain.stem, "worker-session", "roll-forward"
+                )
+                self.assertEqual(recovered["state"], "complete")
+                self.assertEqual(first.read_text(encoding="utf-8"), "uncertain\n")
+                self.assertEqual(second.read_text(encoding="utf-8"), "uncertain\n")
+
                 rollback_plan = CTL.recovery_write_plan(
                     home,
                     ((first, "newer\n"), (second, "changed\n")),
@@ -1296,8 +1380,8 @@ class ProgramValidationTests(unittest.TestCase):
                     home, rollback.stem, "worker-session", "roll-back"
                 )
                 self.assertEqual(recovered["state"], "failed")
-                self.assertEqual(first.read_text(encoding="utf-8"), "after\n")
-                self.assertEqual(second.read_text(encoding="utf-8"), "created\n")
+                self.assertEqual(first.read_text(encoding="utf-8"), "uncertain\n")
+                self.assertEqual(second.read_text(encoding="utf-8"), "uncertain\n")
 
     def test_living_mind_mcp_surface_has_no_identity_arguments(self):
         server = ROOT / "experiments/lm_core/command_center/mcp_server.py"
@@ -1331,6 +1415,12 @@ class ProgramValidationTests(unittest.TestCase):
             "FOUNDATION_MCP_SERVER_SHA256",
             "FOUNDATION_CONTROL_SHA256",
             "FOUNDATION_MCP_LOCK_SHA256",
+            "FOUNDATION_GIT_BIN",
+            "FOUNDATION_GIT_SHA256",
+            "FOUNDATION_RG_BIN",
+            "FOUNDATION_RG_SHA256",
+            "FOUNDATION_WORKER_MODEL",
+            "FOUNDATION_WORKER_EFFORT",
         ):
             self.assertIn(binding, codex_config)
 
@@ -1348,10 +1438,32 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertIn('"--print"', claude_source)
         self.assertIn('"--tools", ""', claude_source)
         self.assertIn('"--no-session-persistence"', claude_source)
+        self.assertIn('"--model", model', claude_source)
+        self.assertIn('"--effort", effort', claude_source)
         self.assertEqual(
             {name.removeprefix("mcp__foundation_living_mind__") for name in claude_launcher.TOOLS},
             set(manifest["tools"]),
         )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fence_root = Path(tmp).resolve()
+            fence_root.chmod(0o700)
+            descriptor = claude_launcher.acquire_execution_fence(
+                str(fence_root), "one-execution"
+            )
+            try:
+                with self.assertRaisesRegex(SystemExit, "already owned"):
+                    claude_launcher.acquire_execution_fence(
+                        str(fence_root), "one-execution"
+                    )
+            finally:
+                fcntl.flock(descriptor, fcntl.LOCK_UN)
+                os.close(descriptor)
+            replacement = claude_launcher.acquire_execution_fence(
+                str(fence_root), "one-execution"
+            )
+            fcntl.flock(replacement, fcntl.LOCK_UN)
+            os.close(replacement)
 
         runtime_lock = (
             ROOT / "experiments/lm_core/command_center/requirements-mcp.lock"

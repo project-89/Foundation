@@ -42,6 +42,19 @@ def verify(path: Path, environment_name: str) -> None:
         )
 
 
+def canonical_executable(path_text: str, label: str) -> Path:
+    path = Path(path_text)
+    if (
+        not path.is_absolute()
+        or path.is_symlink()
+        or path.resolve() != path
+        or not path.is_file()
+        or not os.access(path, os.X_OK)
+    ):
+        raise SystemExit(f"{label} must be one absolute canonical executable")
+    return path
+
+
 def main() -> int:
     if not sys.flags.isolated:
         raise SystemExit("trusted launcher requires Python isolated mode (-I)")
@@ -52,12 +65,44 @@ def main() -> int:
     server = root / "experiments/lm_core/command_center/mcp_server.py"
     control = root / "foundationctl"
     lock = root / "experiments/lm_core/command_center/requirements-mcp.lock"
+    git = canonical_executable(required("FOUNDATION_GIT_BIN"), "FOUNDATION_GIT_BIN")
+    rg = canonical_executable(required("FOUNDATION_RG_BIN"), "FOUNDATION_RG_BIN")
     verify(Path(sys.executable).resolve(), "FOUNDATION_MCP_PYTHON_SHA256")
     verify(server, "FOUNDATION_MCP_SERVER_SHA256")
     verify(control, "FOUNDATION_CONTROL_SHA256")
     verify(lock, "FOUNDATION_MCP_LOCK_SHA256")
+    verify(git, "FOUNDATION_GIT_SHA256")
+    verify(rg, "FOUNDATION_RG_SHA256")
+    forwarded = (
+        "FOUNDATION_SESSION_ID",
+        "FOUNDATION_WORK_ID",
+        "FOUNDATION_CONTEXT_SHA256",
+        "PARALLAX_EXECUTION_ID",
+        "FOUNDATION_ROOT",
+        "FOUNDATION_MCP_PYTHON_SHA256",
+        "FOUNDATION_MCP_LAUNCHER_SHA256",
+        "FOUNDATION_MCP_SERVER_SHA256",
+        "FOUNDATION_CONTROL_SHA256",
+        "FOUNDATION_MCP_LOCK_SHA256",
+        "FOUNDATION_GIT_BIN",
+        "FOUNDATION_GIT_SHA256",
+        "FOUNDATION_RG_BIN",
+        "FOUNDATION_RG_SHA256",
+    )
+    child_environment = {name: required(name) for name in forwarded}
+    child_environment.update({
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONUTF8": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+    })
+    if os.environ.get("TMPDIR"):
+        child_environment["TMPDIR"] = os.environ["TMPDIR"]
     os.chdir(root)
-    os.execv(sys.executable, [sys.executable, "-I", str(server)])
+    os.execve(sys.executable, [sys.executable, "-I", str(server)], child_environment)
     return 127
 
 

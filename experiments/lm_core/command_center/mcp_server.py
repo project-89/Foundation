@@ -46,6 +46,30 @@ Release the claim when the bounded task is complete or blocked.
 
 
 def verify_launch_hashes() -> None:
+    forbidden_ambient = {
+        "FOUNDATION_CLAIM_ID",
+        "FOUNDATION_COORD_HOME",
+        "GIT_CONFIG",
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "RIPGREP_CONFIG_PATH",
+    }
+    present = sorted(name for name in forbidden_ambient if os.environ.get(name))
+    if present:
+        raise RuntimeError(f"forbidden ambient worker environment: {present}")
+    tool_paths: dict[str, Path] = {}
+    for prefix in ("FOUNDATION_GIT", "FOUNDATION_RG"):
+        raw = required_environment(f"{prefix}_BIN")
+        path = Path(raw)
+        if (
+            not path.is_absolute()
+            or path.is_symlink()
+            or path.resolve() != path
+            or not path.is_file()
+            or not os.access(path, os.X_OK)
+        ):
+            raise RuntimeError(f"{prefix}_BIN must be one canonical executable")
+        tool_paths[f"{prefix}_SHA256"] = path
     bindings = {
         "FOUNDATION_MCP_PYTHON_SHA256": Path(sys.executable).resolve(),
         "FOUNDATION_MCP_LAUNCHER_SHA256": (
@@ -54,6 +78,7 @@ def verify_launch_hashes() -> None:
         "FOUNDATION_MCP_SERVER_SHA256": Path(__file__),
         "FOUNDATION_CONTROL_SHA256": FOUNDATIONCTL_PATH,
         "FOUNDATION_MCP_LOCK_SHA256": ROOT / "experiments/lm_core/command_center/requirements-mcp.lock",
+        **tool_paths,
     }
     for environment_name, path in bindings.items():
         expected = required_environment(environment_name)
@@ -61,9 +86,7 @@ def verify_launch_hashes() -> None:
             raise RuntimeError(f"malformed immutable launch binding {environment_name}")
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != expected:
-            raise RuntimeError(
-                f"immutable launch binding drifted for {path.relative_to(ROOT)}"
-            )
+            raise RuntimeError(f"immutable launch binding drifted for {path}")
 
 
 def load_control_plane() -> Any:
@@ -86,8 +109,15 @@ class ServerState:
         self.work_id = required_environment("FOUNDATION_WORK_ID")
         self.context_sha256 = required_environment("FOUNDATION_CONTEXT_SHA256")
         self.execution_id = required_environment("PARALLAX_EXECUTION_ID")
-        self.claim_id = os.environ.get("FOUNDATION_CLAIM_ID", "")
+        self.worker_model = required_environment("FOUNDATION_WORKER_MODEL")
+        self.worker_effort = required_environment("FOUNDATION_WORKER_EFFORT")
+        self.claim_id = ""
         self.context = self.control.validated_living_mind_command_context()
+        _, session = self.control.find_session(
+            self.control.coord_home(), self.session_id
+        )
+        if session.get("model") != self.worker_model:
+            raise RuntimeError("launch model differs from the Foundation session")
         self.bundle = self.control.living_mind_work_context(self.work_id, self.context)
         if self.bundle["context_sha256"] != self.context_sha256:
             raise RuntimeError("launch context receipt differs from current Foundation authority")
@@ -154,6 +184,8 @@ def build_server() -> Any:
             "context_sha256": state.context_sha256,
             "session_id": state.session_id,
             "claim_id": state.claim_id or None,
+            "worker_model": state.worker_model,
+            "worker_effort": state.worker_effort,
             "unfinished_operations": [
                 path.name
                 for path in state.control.running_claim_operations(
@@ -265,6 +297,12 @@ def static_manifest() -> dict[str, Any]:
         "FOUNDATION_MCP_LOCK_SHA256",
         "FOUNDATION_MCP_PYTHON_SHA256",
         "FOUNDATION_MCP_LAUNCHER_SHA256",
+        "FOUNDATION_GIT_BIN",
+        "FOUNDATION_GIT_SHA256",
+        "FOUNDATION_RG_BIN",
+        "FOUNDATION_RG_SHA256",
+        "FOUNDATION_WORKER_MODEL",
+        "FOUNDATION_WORKER_EFFORT",
     }
     source = Path(__file__).read_text(encoding="utf-8")
     if any(name not in source for name in expected):

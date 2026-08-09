@@ -1672,6 +1672,10 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             execution_id = "integration-exec-A"
             mcp_python = os.environ.get("FOUNDATION_MCP_PYTHON")
             if mcp_python:
+                git_bin = Path(shutil.which("git") or "").resolve()
+                rg_bin = Path(shutil.which("rg") or "").resolve()
+                self.assertTrue(git_bin.is_file())
+                self.assertTrue(rg_bin.is_file())
                 handshake_env = dict(os.environ)
                 handshake_env.update({
                     "FOUNDATION_MCP_PYTHON": mcp_python,
@@ -1693,6 +1697,12 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                     "FOUNDATION_MCP_LOCK_SHA256": sha256_file(
                         repo / "experiments/lm_core/command_center/requirements-mcp.lock"
                     ),
+                    "FOUNDATION_GIT_BIN": str(git_bin),
+                    "FOUNDATION_GIT_SHA256": sha256_file(git_bin),
+                    "FOUNDATION_RG_BIN": str(rg_bin),
+                    "FOUNDATION_RG_SHA256": sha256_file(rg_bin),
+                    "FOUNDATION_WORKER_MODEL": "broker-integration-fixture",
+                    "FOUNDATION_WORKER_EFFORT": "high",
                 })
                 handshake = subprocess.run(
                     [

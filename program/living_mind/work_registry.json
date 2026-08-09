@@ -121,7 +121,8 @@
         "generated/living_mind_inventory.json",
         "generated/living_mind_status.md",
         "program/events",
-        "program/living_mind",
+        "program/living_mind/work_registry.json",
+        "program/living_mind/work_registry.schema.json",
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
@@ -203,7 +204,6 @@
       "write_scope": [
         "experiments/lm_core",
         "program/events",
-        "program/living_mind/evidence.json",
         "program/living_mind/work_registry.json"
       ]
     }

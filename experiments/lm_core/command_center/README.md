@@ -72,11 +72,27 @@ PTY and supply one task prompt on standard input, but must not append or
 override arguments. Each new execution reconstructs context from Foundation;
 no hidden conversation state survives between workers.
 
+The Claude launcher also requires an absolute current-user-owned mode-0700
+`FOUNDATION_EXECUTION_FENCE_DIR`. It holds a nonblocking OS file lock derived
+from `PARALLAX_EXECUTION_ID` until the one-shot worker exits, so launching the
+same private config twice fails before either process receives a prompt. Set
+`FOUNDATION_CLAUDE_MODEL` and `FOUNDATION_CLAUDE_EFFORT` explicitly; both are
+fixed on the Claude argv rather than inherited from a moving client default.
+The private MCP config repeats those exact model/effort values, pins canonical
+Git and ripgrep executables by SHA-256, and the MCP launcher forwards only its
+fixed environment allowlist. Git global/system configuration is disabled,
+ripgrep is always invoked with `--no-config`, and ambient coordination-home,
+claim, Git-worktree, and search-configuration overrides are rejected.
+
 Every mutation writes a pre/postimage recovery journal before publication.
-Interrupted operations fail closed. A distinct trusted coordinator can inspect
-them with `foundationctl lm-operation-list` and deterministically roll them
-forward or back, under the interrupted operation's original session lease, with
+Interrupted or incompletely rolled-back operations remain in a recoverable
+running state. A trusted coordinator process can inspect them with
+`foundationctl lm-operation-list` and deterministically roll them forward or
+back using the interrupted operation's recorded session lease identity with
 `foundationctl lm-operation-reconcile`; workers receive no reconciliation tool.
+The external launcher and operator—not the worker—attest who is exercising that
+recorded recovery authority. Recovery is refused once that original lease is
+closed or expired, or while another writer overlaps its worktree or paths.
 
 Create the optional MCP runtime from `requirements-mcp.lock`, not the shorter
 authoring input file. The lock pins every resolved distribution artifact by

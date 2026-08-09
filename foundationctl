@@ -477,6 +477,20 @@ class ProgramError(RuntimeError):
     pass
 
 
+class RecoveryRequiredError(ProgramError):
+    """A journaled publish may have escaped its preimage/postimage boundary."""
+
+
+def git_executable() -> str:
+    """Use the launch-pinned Git binary inside a worker, PATH otherwise."""
+    return os.environ.get("FOUNDATION_GIT_BIN", "git")
+
+
+def rg_executable() -> str:
+    """Use the launch-pinned ripgrep binary inside a worker, PATH otherwise."""
+    return os.environ.get("FOUNDATION_RG_BIN", "rg")
+
+
 def utc_now() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
@@ -491,7 +505,7 @@ def parse_time(value: str) -> dt.datetime:
 
 def run_git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
     proc = subprocess.run(
-        ["git", *args], cwd=cwd, text=True, capture_output=True, check=False
+        [git_executable(), *args], cwd=cwd, text=True, capture_output=True, check=False
     )
     if check and proc.returncode:
         raise ProgramError(proc.stderr.strip() or proc.stdout.strip())
@@ -502,7 +516,7 @@ def commit_exists(commit: str, cwd: Path = ROOT) -> bool:
     if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
         return False
     proc = subprocess.run(
-        ["git", "cat-file", "-e", f"{commit}^{{commit}}"],
+        [git_executable(), "cat-file", "-e", f"{commit}^{{commit}}"],
         cwd=cwd,
         text=True,
         capture_output=True,
@@ -523,7 +537,7 @@ def commit_is_ancestor(ancestor: str, descendant: str) -> bool:
     if not commit_exists(ancestor) or not commit_exists(descendant):
         return False
     proc = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", ancestor, descendant],
+        [git_executable(), "merge-base", "--is-ancestor", ancestor, descendant],
         cwd=ROOT,
         text=True,
         capture_output=True,
@@ -728,7 +742,7 @@ def atomic_write_group(entries: Iterable[tuple[Path, str]]) -> None:
             except BaseException as rollback_exc:
                 rollback_errors.append(f"{path}: {rollback_exc}")
         if rollback_errors:
-            raise ProgramError(
+            raise RecoveryRequiredError(
                 "atomic write group failed and rollback was incomplete: "
                 + "; ".join(rollback_errors)
             ) from exc
@@ -751,7 +765,7 @@ def committed_file_bytes(commit: str, path_text: str) -> bytes | None:
     if not commit_exists(commit):
         return None
     proc = subprocess.run(
-        ["git", "show", f"{commit}:{path_text}"],
+        [git_executable(), "show", f"{commit}:{path_text}"],
         cwd=ROOT,
         capture_output=True,
         check=False,
@@ -778,7 +792,7 @@ def committed_tree_blob_inventory(
     if not wanted or not commit_exists(commit):
         return {}
     tree = subprocess.run(
-        ["git", "ls-tree", "-r", "-l", "-z", commit],
+        [git_executable(), "ls-tree", "-r", "-l", "-z", commit],
         cwd=ROOT,
         capture_output=True,
         check=False,
@@ -802,7 +816,7 @@ def committed_tree_blob_inventory(
     if not oids:
         return {}
     cat = subprocess.run(
-        ["git", "cat-file", "--batch"],
+        [git_executable(), "cat-file", "--batch"],
         cwd=ROOT,
         input=("\n".join(oids) + "\n").encode("ascii"),
         capture_output=True,
@@ -875,7 +889,7 @@ def git_object_bytes(repo: Path, oid: str, expected_type: str | None = None) -> 
             f"Git object {oid} has type {object_type!r}, expected {expected_type!r}"
         )
     proc = subprocess.run(
-        ["git", "cat-file", object_type, oid], cwd=repo, capture_output=True, check=False
+        [git_executable(), "cat-file", object_type, oid], cwd=repo, capture_output=True, check=False
     )
     if proc.returncode:
         raise ProgramError(proc.stderr.decode("utf-8", errors="replace").strip())
@@ -3629,7 +3643,7 @@ def living_mind_import_validation_errors(
                 f"extra={sorted(set(actual_paths) - set(expected_paths))}"
             )
         head_tree_proc = subprocess.run(
-            ["git", "ls-tree", "-r", "-z", head, "--", str(stray.relative_to(ROOT))],
+            [git_executable(), "ls-tree", "-r", "-z", head, "--", str(stray.relative_to(ROOT))],
             cwd=ROOT,
             capture_output=True,
             check=False,
@@ -5801,6 +5815,8 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
         str(LM_EVIDENCE_PATH.relative_to(ROOT)),
         str(LM_EVIDENCE_SCHEMA_PATH.relative_to(ROOT)),
         str(LM_IMPORT_SCHEMA_PATH.relative_to(ROOT)),
+        str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
+        str(LM_WORK_REGISTRY_SCHEMA_PATH.relative_to(ROOT)),
         str(PROOF_REGISTRY.relative_to(ROOT)),
     ):
         categorize(path_text, "authority")
@@ -6503,7 +6519,7 @@ def session_changed_paths(session: dict[str, Any]) -> set[str]:
     if not commit_exists(base):
         raise ProgramError(f"session base_commit does not exist: {base}")
     ancestor = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", base, "HEAD"],
+        [git_executable(), "merge-base", "--is-ancestor", base, "HEAD"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -6548,9 +6564,9 @@ def working_tree_fingerprint() -> str:
     for revision in ("HEAD", "HEAD^{tree}"):
         digest.update(run_git("rev-parse", revision).encode("ascii") + b"\0")
     for command in (
-        ["git", "status", "--porcelain=v1", "-z"],
-        ["git", "diff", "--binary", "--no-ext-diff"],
-        ["git", "diff", "--cached", "--binary", "--no-ext-diff"],
+        [git_executable(), "status", "--porcelain=v1", "-z"],
+        [git_executable(), "diff", "--binary", "--no-ext-diff"],
+        [git_executable(), "diff", "--cached", "--binary", "--no-ext-diff"],
     ):
         proc = subprocess.run(command, cwd=ROOT, capture_output=True, check=True)
         digest.update(len(proc.stdout).to_bytes(8, "big"))
@@ -7221,12 +7237,27 @@ def reconcile_living_mind_operation(
             "recovery must use the interrupted operation's original session lease"
         )
     _, recovery_session = find_session(home, coordinator_session_id)
+    if recovery_session.get("status") != "active":
+        raise ProgramError("recovery requires the original session to remain active")
+    if parse_time(recovery_session["expires_at"]) <= utc_now():
+        raise ProgramError("recovery requires an unexpired original session lease")
     if recovery_session.get("packet") != packet:
         raise ProgramError("recovery session packet differs from the operation journal")
     if recovery_session.get("mode") != "write":
         raise ProgramError("recovery requires the original write session")
     if Path(recovery_session.get("worktree", "")).resolve() != ROOT.resolve():
         raise ProgramError("recovery session belongs to a different worktree")
+    for other in active_sessions(home, expire=False):
+        if other.get("id") == coordinator_session_id or other.get("mode") != "write":
+            continue
+        if Path(other.get("worktree", "")).resolve() == ROOT.resolve() or any(
+            scopes_overlap(required_path, other_scope)
+            for required_path in repository_paths
+            for other_scope in other.get("write_scope", [])
+        ):
+            raise ProgramError(
+                f"recovery conflicts with active writer {other.get('id')}"
+            )
     branch = run_git("branch", "--show-current") or "DETACHED"
     if recovery_session.get("branch") != branch:
         raise ProgramError("recovery session branch differs from the interrupted operation")
@@ -7322,6 +7353,16 @@ def finish_idempotent_operation(
         record["response"] = response
     if error:
         record["error"] = error[:4096]
+    atomic_write(path, stable_json(record))
+
+
+def mark_idempotent_operation_recovery_required(path: Path, error: str) -> None:
+    """Keep an uncertain journal recoverable instead of falsely closing it."""
+    record = read_json(path)
+    if record.get("state") != "running":
+        raise ProgramError("idempotency operation state drifted before recovery mark")
+    record["recovery_required"] = True
+    record["recovery_error"] = error[:4096]
     atomic_write(path, stable_json(record))
 
 
@@ -7428,6 +7469,9 @@ def claim_living_mind_work(
         )
         try:
             atomic_write_group(writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation_path, str(exc))
+            raise
         except BaseException as exc:
             finish_idempotent_operation(operation_path, state="failed", error=str(exc))
             raise
@@ -7555,6 +7599,9 @@ def register_living_mind_work(
         )
         try:
             atomic_write_group(publish_writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation_path, str(exc))
+            raise
         except BaseException as exc:
             finish_idempotent_operation(operation_path, state="failed", error=str(exc))
             raise
@@ -7763,6 +7810,9 @@ def release_living_mind_work(
         )
         try:
             atomic_write_group(publish_writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation_path, str(exc))
+            raise
         except BaseException as exc:
             finish_idempotent_operation(operation_path, state="failed", error=str(exc))
             raise
@@ -7888,7 +7938,7 @@ def living_mind_source_search(
     try:
         proc = subprocess.run(
             [
-                "rg", "--fixed-strings", "--line-number", "--column", "--no-heading",
+                rg_executable(), "--no-config", "--fixed-strings", "--line-number", "--column", "--no-heading",
                 "--color", "never", "--max-count", "5", "--max-filesize", "1M",
                 "--", query, *search_paths,
             ],
@@ -7974,6 +8024,17 @@ def living_mind_broker_reserved_path(path_text: str) -> bool:
     )
 
 
+def living_mind_worker_reserved_path(path_text: str) -> bool:
+    """Return true for court, lifecycle, generated, or executable authority."""
+    path_text = checked_living_mind_scope(path_text)
+    return (
+        path_text.startswith("program/events/")
+        or path_text.startswith("program/living_mind/")
+        or path_text.startswith("generated/")
+        or living_mind_broker_reserved_path(path_text)
+    )
+
+
 def preview_living_mind_patch(
     patch_text: str, originals: dict[str, str | None]
 ) -> dict[str, str]:
@@ -7986,7 +8047,7 @@ def preview_living_mind_patch(
             if content is not None:
                 target.write_text(content, encoding="utf-8")
         applied = subprocess.run(
-            ["git", "apply", "--recount", "--whitespace=error-all", "-"],
+            [git_executable(), "apply", "--recount", "--whitespace=error-all", "-"],
             cwd=preview_root,
             input=patch_text,
             text=True,
@@ -8040,20 +8101,13 @@ def apply_living_mind_patch(
         targets = patch_target_paths(patch_text)
         if set(preimages) != set(targets):
             raise ProgramError("patch preimage map must exactly cover every target")
-        reserved_exact = {
-            str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
-            str(LM_WORK_REGISTRY_SCHEMA_PATH.relative_to(ROOT)),
-        }
         reserved = [
             path for path in targets
-            if path in reserved_exact
-            or path.startswith("program/events/")
-            or path.startswith("generated/")
-            or living_mind_broker_reserved_path(path)
+            if living_mind_worker_reserved_path(path)
         ]
         if reserved:
             raise ProgramError(
-                "patch broker cannot edit lifecycle, generated, registry, or "
+                "patch broker cannot edit lifecycle, evidence-ledger, generated, registry, or "
                 f"self-hosting control paths: {reserved}"
             )
         for path_text in targets:
@@ -8085,7 +8139,7 @@ def apply_living_mind_patch(
             for path_text in targets
         }
         check = subprocess.run(
-            ["git", "apply", "--check", "--recount", "--whitespace=error-all", "-"],
+            [git_executable(), "apply", "--check", "--recount", "--whitespace=error-all", "-"],
             cwd=ROOT,
             input=patch_text,
             text=True,
@@ -8124,7 +8178,7 @@ def apply_living_mind_patch(
         )
         try:
             applied = subprocess.run(
-                ["git", "apply", "--recount", "--whitespace=error-all", "-"],
+                [git_executable(), "apply", "--recount", "--whitespace=error-all", "-"],
                 cwd=ROOT,
                 input=patch_text,
                 text=True,
@@ -8160,9 +8214,9 @@ def apply_living_mind_patch(
             error = str(exc)
             if rollback_errors:
                 error += "; rollback errors: " + "; ".join(rollback_errors)
+                mark_idempotent_operation_recovery_required(operation_path, error)
+                raise RecoveryRequiredError(error) from exc
             finish_idempotent_operation(operation_path, state="failed", error=error)
-            if rollback_errors:
-                raise ProgramError(error) from exc
             raise
         finish_idempotent_operation(operation_path, state="complete", response=response)
         return response
@@ -8953,7 +9007,7 @@ def cmd_capture_living_mind_import(args: argparse.Namespace) -> int:
                             f"{repository_id}: observed ref does not resolve: {observed_ref}"
                         )
                     proc = subprocess.run(
-                        ["git", "merge-base", "--is-ancestor", commit, tip],
+                        [git_executable(), "merge-base", "--is-ancestor", commit, tip],
                         cwd=repo,
                         capture_output=True,
                         check=False,
@@ -9246,7 +9300,7 @@ def cmd_import(args: argparse.Namespace) -> int:
     git_root = Path(run_git("rev-parse", "--show-toplevel", cwd=parent)).resolve()
     git_rel = str(source.relative_to(git_root))
     tracked_proc = subprocess.run(
-        ["git", "ls-files", "--error-unmatch", "--", git_rel],
+        [git_executable(), "ls-files", "--error-unmatch", "--", git_rel],
         cwd=git_root,
         text=True,
         capture_output=True,
