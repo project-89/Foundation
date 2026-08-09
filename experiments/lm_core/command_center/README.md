@@ -35,6 +35,22 @@ review/adjudication action must accept the exact committed submission before a
 dependency is satisfied. The v1 MCP surface deliberately exposes neither that
 adjudication nor lifecycle promotion.
 
+The first trusted Phase-2 seam is intentionally smaller than a general
+scientific runner. A fresh packet-assigned reviewer may bind an existing
+`record-referee` event to one exact submitted work item with `--work` and
+`--submission-event`. A distinct packet adjudicator may then use
+`lm-work-adjudicate` to move only that submission to `complete` after an exact
+`PASS`, or to `blocked` after an exact `FATAL`. Completion remains creditless.
+The adjudicator may explicitly activate a named paused dependent only when all
+of its registered dependencies are complete. Candidate drift, an uncommitted or
+stale review, self-review, and submitter/reviewer/adjudicator identity reuse all
+fail closed.
+
+These are trusted coordinator CLI operations, not worker MCP tools. The MCP
+surface remains the same seven tools, and `lm-run` remains disabled. Scientific
+execution, result adjudication, evidence admission, and promotion still require
+their own later reviewed seam.
+
 The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
 command execution is disabled in this MVP: exact argv was insufficient because
 worker-patchable Python could turn a nominally read-only check into arbitrary

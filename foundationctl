@@ -1445,6 +1445,30 @@ def committed_packet_record(commit: str, packet_id: str) -> dict[str, Any] | Non
     return record if isinstance(record, dict) else None
 
 
+def committed_living_mind_work_record(
+    commit: str, work_id: str
+) -> dict[str, Any] | None:
+    """Load one exact work item from the registry blob at ``commit``."""
+    path_text = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    content = committed_file_bytes(commit, path_text)
+    if content is None:
+        return None
+    try:
+        registry = json.loads(
+            content.decode("utf-8"), object_pairs_hook=reject_duplicate_json_keys
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return None
+    if not isinstance(registry, dict):
+        return None
+    rows = [
+        row
+        for row in registry.get("work_items", [])
+        if isinstance(row, dict) and row.get("id") == work_id
+    ]
+    return rows[0] if len(rows) == 1 else None
+
+
 @functools.lru_cache(maxsize=None)
 def packet_artifact_initial_records_at(
     packet_id: str, anchor_commit: str, revision: str
@@ -4752,6 +4776,313 @@ def living_mind_work_registry_validation_errors(
     return sorted(set(errors))
 
 
+def living_mind_work_record_sha256(work: dict[str, Any]) -> str:
+    return hashlib.sha256(stable_json(work).encode("utf-8")).hexdigest()
+
+
+def living_mind_work_referee_binding_errors(
+    event: dict[str, Any],
+    events: dict[str, dict[str, Any]],
+    registry: dict[str, Any],
+) -> list[str]:
+    """Validate the optional exact-work binding on one referee event."""
+    payload = event.get("payload", {})
+    if event.get("kind") != "referee" or not isinstance(payload, dict):
+        return []
+    required = {
+        "work_id",
+        "submission_event_id",
+        "submission_event_content_sha256",
+        "work_record_sha256",
+        "credit",
+    }
+    trigger_fields = required - {"credit"}
+    present = trigger_fields.intersection(payload)
+    if not present:
+        return []
+    label = event.get("_path", event.get("id", "referee event"))
+    errors: list[str] = []
+    missing = required - set(payload)
+    if missing:
+        return [f"{label}: work-bound referee lacks fields {sorted(missing)}"]
+    if payload.get("credit") is not False:
+        errors.append(f"{label}: work review must be creditless")
+    if payload.get("verdict") not in {"PASS", "FATAL"}:
+        errors.append(f"{label}: work review verdict must be exactly PASS or FATAL")
+    if payload.get("review_kind") not in {"software", "built_rig"}:
+        errors.append(f"{label}: work review kind must be software or built_rig")
+    if payload.get("role") != "built_rig_referee":
+        errors.append(f"{label}: work review requires the built_rig_referee role")
+
+    work_id = payload.get("work_id")
+    work = living_mind_work_index(registry).get(work_id)
+    if work is None:
+        errors.append(f"{label}: work review names unknown work item {work_id!r}")
+        return errors
+    if work.get("packet_id") != event.get("packet"):
+        errors.append(f"{label}: work review crosses packet authority")
+
+    reviewed_commit = payload.get("reviewed_commit")
+    if event.get("commit") != reviewed_commit:
+        errors.append(f"{label}: work review event commit differs from reviewed commit")
+    committed_work = (
+        committed_living_mind_work_record(reviewed_commit, work_id)
+        if isinstance(reviewed_commit, str)
+        else None
+    )
+    if committed_work is None:
+        errors.append(
+            f"{label}: reviewed commit lacks exactly one bound work record {work_id!r}"
+        )
+    else:
+        if committed_work.get("queue_state") != "submitted":
+            errors.append(f"{label}: reviewed work candidate is not submitted")
+        if living_mind_work_record_sha256(committed_work) != payload.get(
+            "work_record_sha256"
+        ):
+            errors.append(f"{label}: reviewed work-record digest mismatch")
+        if payload.get("question_key") != committed_work.get("question_key"):
+            errors.append(f"{label}: reviewed work question key mismatch")
+        if payload.get("protocol_evidence_id") != committed_work.get(
+            "protocol_evidence_id"
+        ):
+            errors.append(f"{label}: reviewed work protocol binding mismatch")
+    if isinstance(reviewed_commit, str) and commit_exists(reviewed_commit):
+        if payload.get("reviewed_tree") != run_git(
+            "rev-parse", f"{reviewed_commit}^{{tree}}"
+        ):
+            errors.append(f"{label}: reviewed work tree mismatch")
+        registry_bytes = committed_file_bytes(
+            reviewed_commit, str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+        )
+        if (
+            registry_bytes is None
+            or hashlib.sha256(registry_bytes).hexdigest()
+            != payload.get("work_registry_sha256")
+        ):
+            errors.append(f"{label}: reviewed work registry digest mismatch")
+    report_metadata = committed_blob_metadata(
+        reviewed_commit, payload.get("report", "")
+    ) if isinstance(reviewed_commit, str) else None
+    if report_metadata is None or report_metadata[1] != payload.get("bytes"):
+        errors.append(f"{label}: reviewed report byte count mismatch")
+
+    candidate_packet = (
+        committed_packet_record(reviewed_commit, event.get("packet", ""))
+        if isinstance(reviewed_commit, str)
+        else None
+    )
+    if candidate_packet is None or candidate_packet.get("roles", {}).get(
+        payload.get("role")
+    ) != event.get("actor"):
+        errors.append(f"{label}: reviewer role was not assigned at the reviewed commit")
+
+    submission_id = payload.get("submission_event_id")
+    submission = events.get(submission_id)
+    if submission is None:
+        errors.append(f"{label}: work review names unknown submission event {submission_id!r}")
+        return errors
+    submission_payload = submission.get("payload", {})
+    if (
+        submission.get("kind") != "decision"
+        or submission.get("packet") != event.get("packet")
+        or not isinstance(submission_payload, dict)
+        or submission_payload.get("decision") != "submit_living_mind_work"
+        or submission_payload.get("work_id") != work_id
+        or submission_payload.get("queue_state") != "submitted"
+        or submission_payload.get("credit") is not False
+    ):
+        errors.append(f"{label}: bound event is not the exact creditless work submission")
+    if submission.get("content_sha256") != payload.get(
+        "submission_event_content_sha256"
+    ):
+        errors.append(f"{label}: submission event content digest mismatch")
+    submission_intro = event_intro_commit(submission)
+    if (
+        submission_intro is None
+        or not isinstance(reviewed_commit, str)
+        or not commit_is_ancestor(submission_intro, reviewed_commit)
+    ):
+        errors.append(f"{label}: submission event is absent from reviewed ancestry")
+    if payload.get("submission_intro_commit") != submission_intro:
+        errors.append(f"{label}: submission introduction binding mismatch")
+    if payload.get("submission_authority_commit") != submission_payload.get(
+        "authority_commit"
+    ):
+        errors.append(f"{label}: submission authority binding mismatch")
+    if payload.get("submission_context_sha256") != submission_payload.get(
+        "context_sha256"
+    ):
+        errors.append(f"{label}: submission context binding mismatch")
+    if submission.get("actor") == event.get("actor"):
+        errors.append(f"{label}: submitter and reviewer must be different actors")
+    if candidate_packet is not None:
+        submission_role = submission_payload.get("role")
+        if submission_role not in set(committed_work.get("claim_roles", []) if committed_work else []):
+            errors.append(f"{label}: submission role is not authorized by the work item")
+        if candidate_packet.get("roles", {}).get(submission_role) != submission.get("actor"):
+            errors.append(f"{label}: submitter role was not assigned at the reviewed commit")
+    return errors
+
+
+def living_mind_work_adjudication_binding_errors(
+    event: dict[str, Any],
+    events: dict[str, dict[str, Any]],
+    registry: dict[str, Any],
+) -> list[str]:
+    """Validate a trusted, creditless work queue adjudication receipt."""
+    payload = event.get("payload", {})
+    if (
+        event.get("kind") != "decision"
+        or not isinstance(payload, dict)
+        or payload.get("decision") != "adjudicate_living_mind_work"
+    ):
+        return []
+    label = event.get("_path", event.get("id", "decision event"))
+    required = {
+        "session", "role", "decision", "work_id", "submission_event_id",
+        "review_event_id", "review_event_content_sha256", "reviewed_commit",
+        "previous_queue_state", "queue_state", "verdict", "reason",
+        "activated_dependents", "credit",
+    }
+    missing = required - set(payload)
+    if missing:
+        return [f"{label}: work adjudication lacks fields {sorted(missing)}"]
+    errors: list[str] = []
+    if payload.get("role") != "adjudicator":
+        errors.append(f"{label}: work adjudication requires the adjudicator role")
+    if payload.get("credit") is not False:
+        errors.append(f"{label}: work adjudication must be creditless")
+    expected_target = {"PASS": "complete", "FATAL": "blocked"}.get(
+        payload.get("verdict")
+    )
+    if (
+        payload.get("previous_queue_state") != "submitted"
+        or expected_target is None
+        or payload.get("queue_state") != expected_target
+    ):
+        errors.append(f"{label}: adjudication verdict and queue transition disagree")
+    if not isinstance(payload.get("reason"), str) or not payload["reason"].strip():
+        errors.append(f"{label}: work adjudication requires a nonblank reason")
+    work_id = payload.get("work_id")
+    work = living_mind_work_index(registry).get(work_id)
+    if work is None or work.get("packet_id") != event.get("packet"):
+        errors.append(f"{label}: adjudication names unknown or cross-packet work")
+
+    reviewed_commit = payload.get("reviewed_commit")
+    adjudication_commit = event.get("commit")
+    if (
+        not isinstance(reviewed_commit, str)
+        or not isinstance(adjudication_commit, str)
+        or not commit_is_ancestor(reviewed_commit, adjudication_commit)
+    ):
+        errors.append(f"{label}: reviewed candidate is not ancestral to adjudication")
+    elif any(
+        path and not path.startswith("program/events/")
+        for path in run_git(
+            "diff", "--name-only", f"{reviewed_commit}..{adjudication_commit}",
+            check=False,
+        ).splitlines()
+    ):
+        errors.append(f"{label}: reviewed candidate drifted before adjudication")
+    candidate_packet = (
+        committed_packet_record(adjudication_commit, event.get("packet", ""))
+        if isinstance(adjudication_commit, str)
+        else None
+    )
+    if candidate_packet is None or candidate_packet.get("roles", {}).get(
+        "adjudicator"
+    ) != event.get("actor"):
+        errors.append(f"{label}: adjudicator was not assigned at the adjudication commit")
+    reviewed_work = (
+        committed_living_mind_work_record(reviewed_commit, work_id)
+        if isinstance(reviewed_commit, str) and isinstance(work_id, str)
+        else None
+    )
+    adjudication_work = (
+        committed_living_mind_work_record(adjudication_commit, work_id)
+        if isinstance(adjudication_commit, str) and isinstance(work_id, str)
+        else None
+    )
+    if (
+        reviewed_work is None
+        or adjudication_work is None
+        or reviewed_work.get("queue_state") != "submitted"
+        or adjudication_work.get("queue_state") != "submitted"
+        or living_mind_work_record_sha256(reviewed_work)
+        != living_mind_work_record_sha256(adjudication_work)
+    ):
+        errors.append(f"{label}: adjudication candidate was not a submitted work item")
+
+    review_id = payload.get("review_event_id")
+    review = events.get(review_id)
+    review_payload = review.get("payload", {}) if review else {}
+    if (
+        review is None
+        or review.get("kind") != "referee"
+        or review.get("packet") != event.get("packet")
+        or review_payload.get("work_id") != work_id
+        or review_payload.get("submission_event_id") != payload.get("submission_event_id")
+        or review_payload.get("reviewed_commit") != reviewed_commit
+        or review_payload.get("verdict") != payload.get("verdict")
+    ):
+        errors.append(f"{label}: adjudication does not consume the exact work review")
+    else:
+        if review.get("content_sha256") != payload.get("review_event_content_sha256"):
+            errors.append(f"{label}: work review content digest mismatch")
+        if review.get("actor") == event.get("actor"):
+            errors.append(f"{label}: reviewer and adjudicator must be different actors")
+        review_intro = event_intro_commit(review)
+        if review_intro != adjudication_commit:
+            errors.append(
+                f"{label}: adjudication must consume a review introduced by its exact HEAD"
+            )
+        work_reviews = [
+            candidate
+            for candidate in events.values()
+            if candidate.get("kind") == "referee"
+            and candidate.get("packet") == event.get("packet")
+            and candidate.get("payload", {}).get("work_id") == work_id
+            and candidate.get("payload", {}).get("submission_event_id")
+            == payload.get("submission_event_id")
+        ]
+        latest_review = latest_git_introduced_event(
+            work_reviews, ancestor_of=adjudication_commit
+        )
+        if latest_review is None or latest_review.get("id") != review_id:
+            errors.append(f"{label}: adjudication does not consume the latest causal review")
+
+    submission = events.get(payload.get("submission_event_id"))
+    if submission is None or submission.get("actor") == event.get("actor"):
+        errors.append(f"{label}: submitter and adjudicator must be different actors")
+
+    activated = payload.get("activated_dependents")
+    if not isinstance(activated, list) or len(activated) != len(set(activated)):
+        errors.append(f"{label}: activated dependents must be a unique list")
+    else:
+        if expected_target != "complete" and activated:
+            errors.append(f"{label}: blocked work cannot activate dependents")
+        work_index = living_mind_work_index(registry)
+        for dependent_id in activated:
+            dependent = work_index.get(dependent_id)
+            if dependent is None or work_id not in dependent.get("depends_on", []):
+                errors.append(
+                    f"{label}: activated item {dependent_id!r} is not a direct dependent"
+                )
+    return errors
+
+
+def living_mind_work_lifecycle_validation_errors(
+    events: dict[str, dict[str, Any]],
+    registry: dict[str, Any],
+) -> list[str]:
+    errors: list[str] = []
+    for event in events.values():
+        errors.extend(living_mind_work_referee_binding_errors(event, events, registry))
+        errors.extend(living_mind_work_adjudication_binding_errors(event, events, registry))
+    return sorted(set(errors))
+
+
 def validate_program(
     strict: bool = False,
     *,
@@ -5562,6 +5893,10 @@ def validate_program(
         packets,
         living_mind_evidence,
         proof_decls,
+    ))
+    errors.extend(living_mind_work_lifecycle_validation_errors(
+        events,
+        living_mind_work_registry,
     ))
 
     active_stages = set(policy.get("active_stages", []))
@@ -7563,6 +7898,19 @@ def register_living_mind_work(
         event_errors = schema_errors(
             event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
         )
+        validation_event = {
+            **event,
+            "_path": str(event_path.relative_to(ROOT)),
+        }
+        prospective_events = dict(context["events"])
+        prospective_events[event["id"]] = validation_event
+        event_errors.extend(
+            living_mind_work_adjudication_binding_errors(
+                validation_event,
+                prospective_events,
+                prospective,
+            )
+        )
         if event_errors:
             raise ProgramError("work registration event is invalid: " + " | ".join(event_errors))
         closed_claim = dict(claim)
@@ -7774,6 +8122,19 @@ def release_living_mind_work(
         )
         event_errors = schema_errors(
             event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
+        )
+        validation_event = {
+            **event,
+            "_path": str(event_path.relative_to(ROOT)),
+        }
+        prospective_events = dict(context["events"])
+        prospective_events[event["id"]] = validation_event
+        event_errors.extend(
+            living_mind_work_adjudication_binding_errors(
+                validation_event,
+                prospective_events,
+                prospective,
+            )
         )
         if event_errors:
             raise ProgramError("work release event is invalid: " + " | ".join(event_errors))
@@ -9405,7 +9766,71 @@ def cmd_referee(args: argparse.Namespace) -> int:
         raise ProgramError(
             f"referee report is not a blob in reviewed commit {reviewed_commit}: {display}"
         )
-    report_sha256, _ = report_metadata
+    report_sha256, report_bytes = report_metadata
+    work = None
+    submission_event = None
+    submission_intro = None
+    work_id = getattr(args, "work", None)
+    submission_event_id = getattr(args, "submission_event", None)
+    if bool(work_id) != bool(submission_event_id):
+        raise ProgramError("work-bound review requires both --work and --submission-event")
+    if work_id:
+        if args.verdict not in {"PASS", "FATAL"}:
+            raise ProgramError("work-bound review verdict must be exactly PASS or FATAL")
+        work = living_mind_work_index(
+            context["living_mind_work_registry"]
+        ).get(work_id)
+        if work is None:
+            raise ProgramError(f"unknown Living Mind work item {work_id}")
+        if work.get("packet_id") != args.packet:
+            raise ProgramError("work-bound review packet differs from the work item")
+        if work.get("queue_state") != "submitted":
+            raise ProgramError(
+                f"work-bound review requires submitted work, found {work.get('queue_state')}"
+            )
+        submission_event = context["events"].get(submission_event_id)
+        submission_payload = (
+            submission_event.get("payload", {})
+            if isinstance(submission_event, dict)
+            else {}
+        )
+        if (
+            not submission_event
+            or submission_event.get("kind") != "decision"
+            or submission_event.get("packet") != args.packet
+            or submission_payload.get("decision") != "submit_living_mind_work"
+            or submission_payload.get("work_id") != work_id
+            or submission_payload.get("queue_state") != "submitted"
+            or submission_payload.get("credit") is not False
+        ):
+            raise ProgramError("invalid submitted-work event for work-bound review")
+        submission_intro = event_intro_commit(submission_event)
+        if submission_intro is None or not commit_is_ancestor(
+            submission_intro, reviewed_commit
+        ):
+            raise ProgramError(
+                "submitted-work event is not committed in the reviewed candidate ancestry"
+            )
+        submissions = [
+            event for event in context["events"].values()
+            if event.get("kind") == "decision"
+            and event.get("packet") == args.packet
+            and event.get("payload", {}).get("decision")
+            == "submit_living_mind_work"
+            and event.get("payload", {}).get("work_id") == work_id
+        ]
+        latest_submission = latest_git_introduced_event(
+            submissions, ancestor_of=reviewed_commit
+        )
+        if (
+            latest_submission is None
+            or latest_submission.get("id") != submission_event_id
+        ):
+            raise ProgramError("named submission is not the latest causal work submission")
+        if args.review_kind not in {"software", "built_rig"}:
+            raise ProgramError(
+                "work-bound review kind must be software or built_rig"
+            )
     receipt_ids = list(dict.fromkeys(args.artifact_receipt or []))
     punch_receipts = list(dict.fromkeys(args.punch_closure_receipt or []))
     for receipt_id in receipt_ids + punch_receipts:
@@ -9437,13 +9862,22 @@ def cmd_referee(args: argparse.Namespace) -> int:
             )
     home = coord_home()
     with bus_lock(home):
+        allowed_review_roles = {
+            "built_rig": {"built_rig_referee"},
+            "software": {"built_rig_referee"},
+        }.get(args.review_kind, {"referee", "built_rig_referee", "adjudicator", "auditor"})
         _, session = authorize_session(
             home,
             args.session,
             args.packet,
-            {"referee", "built_rig_referee", "adjudicator", "auditor"},
+            allowed_review_roles if work_id else {
+                "referee", "built_rig_referee", "adjudicator", "auditor"
+            },
             required_paths=[display],
         )
+        if work_id and submission_event is not None:
+            if submission_event.get("actor") == session.get("actor"):
+                raise ProgramError("work submitter cannot review its own submission")
         dirty_candidate_paths = sorted(
             candidate_path
             for candidate_path in working_tree_changed_paths()
@@ -9454,25 +9888,288 @@ def cmd_referee(args: argparse.Namespace) -> int:
                 "referee candidate has uncommitted non-event paths: "
                 f"{dirty_candidate_paths}; commit the exact candidate before review"
             )
+        payload = {
+            "session": session["id"],
+            "role": session["role"],
+            "review_kind": args.review_kind,
+            "verdict": args.verdict,
+            "report": display,
+            "sha256": report_sha256,
+            "bytes": report_bytes,
+            "summary": args.summary,
+            "reviewed_commit": reviewed_commit,
+            "artifact_receipt_ids": receipt_ids,
+            "punch_closure_receipt_ids": punch_receipts,
+            "independence": args.independence,
+        }
+        if work is not None and submission_event is not None:
+            payload.update({
+                "work_id": work["id"],
+                "question_key": work["question_key"],
+                "submission_event_id": submission_event["id"],
+                "submission_event_content_sha256": submission_event[
+                    "content_sha256"
+                ],
+                "submission_intro_commit": submission_intro,
+                "submission_authority_commit": submission_event["payload"].get(
+                    "authority_commit"
+                ),
+                "submission_context_sha256": submission_event["payload"].get(
+                    "context_sha256"
+                ),
+                "reviewed_tree": run_git("rev-parse", f"{reviewed_commit}^{{tree}}"),
+                "work_registry_sha256": sha256_file(LM_WORK_REGISTRY_PATH),
+                "work_record_sha256": living_mind_work_record_sha256(work),
+                "protocol_evidence_id": work.get("protocol_evidence_id"),
+                "credit": False,
+            })
         event_path = durable_event(
             args.packet,
             session["actor"],
             "referee",
+            payload,
+        )
+    print(event_path.relative_to(ROOT))
+    return 0
+
+
+def packet_role_at_commit(
+    packet_id: str, role: str, actor: str, commit: str
+) -> bool:
+    """Verify a role assignment from immutable packet bytes at one commit."""
+    path_text = f"program/packets/{safe_name(packet_id)}.json"
+    raw = committed_file_bytes(commit, path_text)
+    if raw is None:
+        return False
+    try:
+        packet = json.loads(raw, object_pairs_hook=reject_duplicate_json_keys)
+    except (json.JSONDecodeError, ValueError):
+        return False
+    return packet.get("roles", {}).get(role) == actor
+
+
+def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
+    """Disposition one exact submitted work item from a committed fresh review."""
+    context = validated_living_mind_command_context()
+    registry = context["living_mind_work_registry"]
+    work = living_mind_work_index(registry).get(args.work)
+    if work is None:
+        raise ProgramError(f"unknown Living Mind work item {args.work}")
+    if not isinstance(args.reason, str) or not args.reason.strip():
+        raise ProgramError("work adjudication requires a nonblank reason")
+    if len(args.reason.encode("utf-8")) > 8192:
+        raise ProgramError("work adjudication reason exceeds 8192 UTF-8 bytes")
+    if len(args.activate_dependent) != len(set(args.activate_dependent)):
+        raise ProgramError("activated dependent work ids must be unique")
+    home = coord_home()
+    request = {
+        "work_id": work["id"],
+        "review_event": args.review_event,
+        "to": args.to,
+        "activate_dependents": sorted(set(args.activate_dependent)),
+        "reason": args.reason.strip(),
+    }
+    prior = existing_idempotent_response(
+        home, args.session, "lm-work-adjudicate", args.idempotency_key, request
+    )
+    if prior is not None:
+        print(stable_json(prior), end="")
+        return 0
+    if work.get("queue_state") != "submitted":
+        raise ProgramError(
+            f"work adjudication requires submitted work, found {work.get('queue_state')}"
+        )
+    review = context["events"].get(args.review_event)
+    payload = review.get("payload", {}) if isinstance(review, dict) else {}
+    expected_verdict = {"complete": "PASS", "blocked": "FATAL"}[args.to]
+    if (
+        not review
+        or review.get("kind") != "referee"
+        or review.get("packet") != work.get("packet_id")
+        or payload.get("work_id") != work["id"]
+        or payload.get("question_key") != work["question_key"]
+        or payload.get("verdict") != expected_verdict
+        or payload.get("credit") is not False
+        or payload.get("review_kind") not in {"software", "built_rig"}
+    ):
+        raise ProgramError(
+            f"work adjudication requires an exact {expected_verdict} work-bound review"
+        )
+    submission = context["events"].get(payload.get("submission_event_id"))
+    submission_payload = (
+        submission.get("payload", {}) if isinstance(submission, dict) else {}
+    )
+    if (
+        not submission
+        or submission.get("kind") != "decision"
+        or submission.get("packet") != work.get("packet_id")
+        or submission_payload.get("decision") != "submit_living_mind_work"
+        or submission_payload.get("work_id") != work["id"]
+        or submission_payload.get("queue_state") != "submitted"
+        or submission_payload.get("credit") is not False
+    ):
+        raise ProgramError("work review does not bind the exact submitted-work event")
+    reviewed_commit = payload.get("reviewed_commit")
+    reviewed_tree = payload.get("reviewed_tree")
+    head = run_git("rev-parse", "HEAD")
+    if (
+        not isinstance(reviewed_commit, str)
+        or not commit_is_ancestor(reviewed_commit, head)
+        or reviewed_tree != run_git("rev-parse", f"{reviewed_commit}^{{tree}}")
+    ):
+        raise ProgramError("work review candidate identity is malformed or not ancestral")
+    review_intro = event_intro_commit(review)
+    if review_intro != head:
+        raise ProgramError(
+            "work adjudication must run at the exact commit that introduced the review"
+        )
+    later_paths = run_git(
+        "diff", "--name-only", f"{reviewed_commit}..{head}", check=False
+    ).splitlines()
+    drift = sorted(path for path in later_paths if not path.startswith("program/events/"))
+    if drift:
+        raise ProgramError(f"reviewed work candidate drifted after review: {drift}")
+    work_reviews = [
+        event for event in context["events"].values()
+        if event.get("kind") == "referee"
+        and event.get("packet") == work.get("packet_id")
+        and event.get("payload", {}).get("work_id") == work["id"]
+        and event.get("payload", {}).get("submission_event_id")
+        == payload.get("submission_event_id")
+    ]
+    latest = latest_git_introduced_event(work_reviews, ancestor_of=head)
+    if latest is None or latest.get("id") != review.get("id"):
+        raise ProgramError("named work review is not the latest causal review")
+    review_role = payload.get("role")
+    if not packet_role_at_commit(
+        work["packet_id"], review_role, review.get("actor"), review.get("commit")
+    ):
+        raise ProgramError("reviewer role was not assigned at the review-bound commit")
+    if run_git("status", "--porcelain"):
+        raise ProgramError("work adjudication requires a clean worktree")
+
+    with bus_lock(home):
+        prior = existing_idempotent_response(
+            home, args.session, "lm-work-adjudicate", args.idempotency_key, request
+        )
+        if prior is not None:
+            print(stable_json(prior), end="")
+            return 0
+        _, session = authorize_session(
+            home,
+            args.session,
+            work["packet_id"],
+            {"adjudicator"},
+            required_paths=(
+                str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
+                "program/events",
+            ),
+            require_write=True,
+        )
+        if session.get("actor") in {review.get("actor"), submission.get("actor")}:
+            raise ProgramError("adjudicator must be distinct from submitter and reviewer")
+        prospective = copy.deepcopy(registry)
+        prospective_index = living_mind_work_index(prospective)
+        prospective_index[work["id"]]["queue_state"] = args.to
+        activated: list[str] = []
+        if args.activate_dependent and args.to != "complete":
+            raise ProgramError("dependents may be activated only after complete adjudication")
+        for dependent_id in args.activate_dependent:
+            dependent = prospective_index.get(dependent_id)
+            if dependent is None:
+                raise ProgramError(f"unknown dependent work item {dependent_id}")
+            if dependent.get("queue_state") != "paused":
+                raise ProgramError(
+                    f"dependent {dependent_id} is {dependent.get('queue_state')}, not paused"
+                )
+            if work["id"] not in dependent.get("depends_on", []):
+                raise ProgramError(f"{dependent_id} does not depend on {work['id']}")
+            incomplete = [
+                dep for dep in dependent.get("depends_on", [])
+                if prospective_index.get(dep, {}).get("queue_state") != "complete"
+            ]
+            if incomplete:
+                raise ProgramError(
+                    f"dependent {dependent_id} still has incomplete dependencies {incomplete}"
+                )
+            dependent["queue_state"] = "ready"
+            activated.append(dependent_id)
+        registry_errors = living_mind_work_registry_validation_errors(
+            prospective,
+            read_json(LM_WORK_REGISTRY_SCHEMA_PATH),
+            context["architecture"],
+            context["claims"],
+            context["packets"],
+            context["living_mind_evidence"],
+            context["proof_decls"],
+        )
+        if registry_errors:
+            raise ProgramError(
+                "work adjudication would invalidate the registry: "
+                + " | ".join(registry_errors[:12])
+            )
+        event_path, event = build_durable_event(
+            work["packet_id"],
+            session["actor"],
+            "decision",
             {
                 "session": session["id"],
                 "role": session["role"],
-                "review_kind": args.review_kind,
-                "verdict": args.verdict,
-                "report": display,
-                "sha256": report_sha256,
-                "summary": args.summary,
+                "decision": "adjudicate_living_mind_work",
+                "work_id": work["id"],
+                "review_event_id": review["id"],
+                "review_event_content_sha256": review["content_sha256"],
+                "submission_event_id": payload["submission_event_id"],
                 "reviewed_commit": reviewed_commit,
-                "artifact_receipt_ids": receipt_ids,
-                "punch_closure_receipt_ids": punch_receipts,
-                "independence": args.independence,
+                "reviewed_tree": reviewed_tree,
+                "verdict": expected_verdict,
+                "previous_queue_state": "submitted",
+                "queue_state": args.to,
+                "activated_dependents": activated,
+                "reason": args.reason.strip(),
+                "credit": False,
             },
         )
-    print(event_path.relative_to(ROOT))
+        event_errors = schema_errors(
+            event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
+        )
+        if event_errors:
+            raise ProgramError(
+                "work adjudication event is invalid: " + " | ".join(event_errors)
+            )
+        response = {
+            "work_id": work["id"],
+            "queue_state": args.to,
+            "review_event_id": review["id"],
+            "event_id": event["id"],
+            "event_path": str(event_path.relative_to(ROOT)),
+            "activated_dependents": activated,
+            "credit": False,
+        }
+        writes = (
+            (LM_WORK_REGISTRY_PATH, stable_json(prospective)),
+            (event_path, stable_json(event)),
+        )
+        recovery = recovery_write_plan(home, writes, response)
+        operation = begin_idempotent_operation(
+            home,
+            args.session,
+            "lm-work-adjudicate",
+            args.idempotency_key,
+            request,
+            packet=work["packet_id"],
+            recovery=recovery,
+        )
+        try:
+            atomic_write_group(writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation, str(exc))
+            raise
+        except BaseException as exc:
+            finish_idempotent_operation(operation, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation, state="complete", response=response)
+    print(stable_json(response), end="")
     return 0
 
 
@@ -10106,6 +10803,14 @@ def build_parser() -> argparse.ArgumentParser:
     referee.add_argument("--summary", required=True)
     referee.add_argument("--reviewed-commit")
     referee.add_argument(
+        "--work",
+        help="bind this review to one submitted Living Mind work item",
+    )
+    referee.add_argument(
+        "--submission-event",
+        help="exact committed submit_living_mind_work event reviewed with --work",
+    )
+    referee.add_argument(
         "--artifact-receipt",
         action="append",
         default=[],
@@ -10119,6 +10824,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     referee.add_argument("--independence", default="fresh-context procedural separation; not an independent scientific replication")
     referee.set_defaults(func=cmd_referee)
+
+    lm_adjudicate = sub.add_parser(
+        "lm-work-adjudicate",
+        help="trusted exact-review disposition of one submitted Living Mind work item",
+    )
+    lm_adjudicate.add_argument("--work", required=True)
+    lm_adjudicate.add_argument("--session", required=True)
+    lm_adjudicate.add_argument("--review-event", required=True)
+    lm_adjudicate.add_argument("--to", required=True, choices=["complete", "blocked"])
+    lm_adjudicate.add_argument(
+        "--activate-dependent",
+        action="append",
+        default=[],
+        help="explicit paused dependent to move to ready after complete adjudication",
+    )
+    lm_adjudicate.add_argument("--reason", required=True)
+    lm_adjudicate.add_argument("--idempotency-key", required=True)
+    lm_adjudicate.set_defaults(func=cmd_lm_work_adjudicate)
 
     transition = sub.add_parser("transition", help="perform a policy-checked packet stage transition")
     transition.add_argument("--packet", required=True)

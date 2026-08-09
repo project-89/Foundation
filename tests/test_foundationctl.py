@@ -28,6 +28,7 @@ LOADER.exec_module(CTL)
 
 class ProgramValidationTests(unittest.TestCase):
     _living_mind_import_cache = None
+    _living_mind_command_context_cache = None
 
     def test_committed_program_is_strictly_valid(self):
         errors, warnings, context = CTL.validate_program(strict=True)
@@ -1044,6 +1045,15 @@ class ProgramValidationTests(unittest.TestCase):
             registry, schema, architecture, claims, packets, evidence, proof_decls
         )
 
+    def _living_mind_command_context_fixture(self):
+        context = type(self)._living_mind_command_context_cache
+        if context is None:
+            errors, warnings, context = CTL.validate_program(strict=True)
+            self.assertEqual(errors, [])
+            self.assertEqual(warnings, [])
+            type(self)._living_mind_command_context_cache = context
+        return copy.deepcopy(context)
+
     def test_living_mind_work_registry_rejects_duplicate_or_unbound_questions(self):
         mutations = {
             "duplicate question": (
@@ -1103,6 +1113,321 @@ class ProgramValidationTests(unittest.TestCase):
             with self.subTest(label=label):
                 errors = self._living_mind_work_errors(mutate)
                 self.assertTrue(any(expected in error for error in errors), errors)
+
+    def _work_adjudication_fixture(self):
+        context = self._living_mind_command_context_fixture()
+        submission = next(
+            event for event in context["events"].values()
+            if event.get("payload", {}).get("decision") == "submit_living_mind_work"
+            and event.get("payload", {}).get("work_id") == "LMWORK-0001"
+        )
+        reviewed = "1" * 40
+        review = {
+            "schema_version": 1,
+            "id": "review-work-1",
+            "kind": "referee",
+            "packet": "LM-CORE-RIG",
+            "actor": "fresh-lm-core-software-referee",
+            "at": "2026-08-09T20:00:00Z",
+            "commit": reviewed,
+            "branch": "codex/test",
+            "content_sha256": "2" * 64,
+            "_path": "program/events/review-work-1.json",
+            "payload": {
+                "session": "review-session",
+                "role": "built_rig_referee",
+                "review_kind": "software",
+                "verdict": "PASS",
+                "work_id": "LMWORK-0001",
+                "question_key": "CONTROL:FOUNDATION_COMMAND_CENTER:MVP_V1",
+                "submission_event_id": submission["id"],
+                "submission_event_content_sha256": submission["content_sha256"],
+                "submission_intro_commit": "0" * 40,
+                "submission_authority_commit": submission["payload"].get(
+                    "authority_commit"
+                ),
+                "submission_context_sha256": submission["payload"].get(
+                    "context_sha256"
+                ),
+                "reviewed_commit": reviewed,
+                "reviewed_tree": "3" * 40,
+                "work_registry_sha256": "4" * 64,
+                "work_record_sha256": CTL.living_mind_work_record_sha256(
+                    CTL.living_mind_work_index(
+                        context["living_mind_work_registry"]
+                    )["LMWORK-0001"]
+                ),
+                "protocol_evidence_id": "not_applicable",
+                "report": "README.md",
+                "sha256": "a" * 64,
+                "bytes": 100,
+                "credit": False,
+            },
+        }
+        context["events"][review["id"]] = review
+        return context, submission, review
+
+    def test_living_mind_work_lifecycle_accepts_candidate_then_review_commit_only(self):
+        context, submission, review = self._work_adjudication_fixture()
+        candidate_commit = review["payload"]["reviewed_commit"]
+        review_intro_commit = "5" * 40
+        packet = copy.deepcopy(context["packets"]["LM-CORE-RIG"])
+        work = copy.deepcopy(
+            CTL.living_mind_work_index(context["living_mind_work_registry"])[
+                "LMWORK-0001"
+            ]
+        )
+        decision = {
+            "schema_version": 1,
+            "id": "adjudicate-work-1",
+            "kind": "decision",
+            "packet": "LM-CORE-RIG",
+            "actor": "fresh-lm-core-evidence-adjudicator",
+            "at": "2026-08-09T20:01:00Z",
+            "commit": review_intro_commit,
+            "branch": "codex/test",
+            "content_sha256": "6" * 64,
+            "_path": "program/events/adjudicate-work-1.json",
+            "payload": {
+                "session": "adjudicator-session",
+                "role": "adjudicator",
+                "decision": "adjudicate_living_mind_work",
+                "work_id": "LMWORK-0001",
+                "submission_event_id": submission["id"],
+                "review_event_id": review["id"],
+                "review_event_content_sha256": review["content_sha256"],
+                "reviewed_commit": candidate_commit,
+                "previous_queue_state": "submitted",
+                "queue_state": "complete",
+                "verdict": "PASS",
+                "reason": "fresh exact review passed",
+                "activated_dependents": ["LMEXP-0001"],
+                "credit": False,
+            },
+        }
+        events = dict(context["events"])
+        events[decision["id"]] = decision
+
+        def intro(event):
+            if event.get("id") == submission["id"]:
+                return "0" * 40
+            if event.get("id") == review["id"]:
+                return review_intro_commit
+            return None
+
+        with mock.patch.object(
+            CTL, "committed_living_mind_work_record", return_value=work
+        ), mock.patch.object(
+            CTL, "committed_packet_record", return_value=packet
+        ), mock.patch.object(
+            CTL, "event_intro_commit", side_effect=intro
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL, "committed_blob_metadata", return_value=("a" * 64, 100)
+        ):
+            self.assertEqual(
+                CTL.living_mind_work_referee_binding_errors(
+                    review, events, context["living_mind_work_registry"]
+                ),
+                [],
+            )
+            self.assertEqual(
+                CTL.living_mind_work_adjudication_binding_errors(
+                    decision, events, context["living_mind_work_registry"]
+                ),
+                [],
+            )
+            decision["commit"] = "7" * 40
+            errors = CTL.living_mind_work_adjudication_binding_errors(
+                decision, events, context["living_mind_work_registry"]
+            )
+        self.assertTrue(
+            any("exact HEAD" in error for error in errors),
+            errors,
+        )
+
+    def test_living_mind_work_review_binds_latest_submission_and_stays_creditless(self):
+        context = self._living_mind_command_context_fixture()
+        submission = next(
+            event for event in context["events"].values()
+            if event.get("payload", {}).get("decision") == "submit_living_mind_work"
+            and event.get("payload", {}).get("work_id") == "LMWORK-0001"
+        )
+        captured = {}
+
+        def fake_event(packet, actor, kind, payload):
+            captured.update(
+                {"packet": packet, "actor": actor, "kind": kind, "payload": payload}
+            )
+            return ROOT / "program/events/fake-work-review.json"
+
+        args = SimpleNamespace(
+            packet="LM-CORE-RIG",
+            session="review-session",
+            review_kind="software",
+            verdict="PASS",
+            report=str(ROOT / "README.md"),
+            summary="exact command-center review",
+            reviewed_commit=CTL.run_git("rev-parse", "HEAD"),
+            work="LMWORK-0001",
+            submission_event=submission["id"],
+            artifact_receipt=[],
+            punch_closure_receipt=[],
+            independence="fresh actor",
+        )
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            CTL, "validate_program", return_value=([], [], context)
+        ), mock.patch.object(
+            CTL,
+            "authorize_session",
+            return_value=(
+                Path(tmp) / "session.json",
+                {
+                    "id": "review-session",
+                    "actor": "fresh-lm-core-software-referee",
+                    "role": "built_rig_referee",
+                },
+            ),
+        ), mock.patch.object(
+            CTL, "working_tree_changed_paths", return_value=set()
+        ), mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp)
+        ), mock.patch.object(
+            CTL, "durable_event", side_effect=fake_event
+        ), redirect_stdout(StringIO()):
+            self.assertEqual(CTL.cmd_referee(args), 0)
+        self.assertEqual(captured["payload"]["work_id"], "LMWORK-0001")
+        self.assertEqual(
+            captured["payload"]["submission_event_id"], submission["id"]
+        )
+        self.assertEqual(captured["payload"]["reviewed_commit"], args.reviewed_commit)
+        self.assertRegex(captured["payload"]["sha256"], r"^[0-9a-f]{64}$")
+        self.assertGreater(captured["payload"]["bytes"], 0)
+        self.assertFalse(captured["payload"]["credit"])
+
+    def test_living_mind_work_adjudication_activates_only_explicit_ready_dependency(self):
+        context, submission, review = self._work_adjudication_fixture()
+        args = SimpleNamespace(
+            work="LMWORK-0001",
+            session="adjudicator-session",
+            review_event=review["id"],
+            to="complete",
+            activate_dependent=["LMEXP-0001"],
+            reason="exact software review passed",
+            idempotency_key="adjudicate-one",
+        )
+        captured = {}
+
+        def fake_git(*parts, **_kwargs):
+            if parts[:2] == ("rev-parse", "HEAD"):
+                return "5" * 40
+            if parts[:2] == ("rev-parse", f"{review['payload']['reviewed_commit']}^{{tree}}"):
+                return review["payload"]["reviewed_tree"]
+            if parts and parts[0] == "diff":
+                return "program/events/review-work-1.json"
+            if parts[:2] == ("status", "--porcelain"):
+                return ""
+            if parts[:2] == ("branch", "--show-current"):
+                return "codex/test"
+            raise AssertionError(parts)
+
+        def capture_writes(writes):
+            rows = list(writes)
+            captured["registry"] = json.loads(rows[0][1])
+            captured["event"] = json.loads(rows[1][1])
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="5" * 40
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL, "latest_git_introduced_event", return_value=review
+        ), mock.patch.object(
+            CTL, "packet_role_at_commit", return_value=True
+        ), mock.patch.object(
+            CTL, "run_git", side_effect=fake_git
+        ), mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp)
+        ), mock.patch.object(
+            CTL,
+            "authorize_session",
+            return_value=(
+                Path(tmp) / "session.json",
+                {
+                    "id": "adjudicator-session",
+                    "actor": "fresh-lm-core-evidence-adjudicator",
+                    "role": "adjudicator",
+                },
+            ),
+        ), mock.patch.object(
+            CTL, "atomic_write_group", side_effect=capture_writes
+        ), mock.patch.object(
+            CTL, "living_mind_work_adjudication_binding_errors", return_value=[]
+        ), redirect_stdout(StringIO()):
+            self.assertEqual(CTL.cmd_lm_work_adjudicate(args), 0)
+        index = CTL.living_mind_work_index(captured["registry"])
+        self.assertEqual(index["LMWORK-0001"]["queue_state"], "complete")
+        self.assertEqual(index["LMEXP-0001"]["queue_state"], "ready")
+        self.assertEqual(captured["event"]["payload"]["verdict"], "PASS")
+        self.assertFalse(captured["event"]["payload"]["credit"])
+
+    def test_living_mind_work_adjudication_rejects_verdict_drift_and_self_adjudication(self):
+        context, _submission, review = self._work_adjudication_fixture()
+        args = SimpleNamespace(
+            work="LMWORK-0001",
+            session="adjudicator-session",
+            review_event=review["id"],
+            to="blocked",
+            activate_dependent=[],
+            reason="must match fatal",
+            idempotency_key="adjudicate-two",
+        )
+        with mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), self.assertRaisesRegex(CTL.ProgramError, "exact FATAL"):
+            CTL.cmd_lm_work_adjudicate(args)
+
+        args.to = "complete"
+        review["payload"]["verdict"] = "PASS"
+        with mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="5" * 40
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL, "latest_git_introduced_event", return_value=review
+        ), mock.patch.object(
+            CTL, "packet_role_at_commit", return_value=True
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "5" * 40 if parts[:2] == ("rev-parse", "HEAD")
+                else review["payload"]["reviewed_tree"]
+                if parts and parts[0] == "rev-parse"
+                else "program/events/review-work-1.json"
+                if parts and parts[0] == "diff"
+                else ""
+            ),
+        ), mock.patch.object(
+            CTL, "coord_home", return_value=Path(tempfile.mkdtemp())
+        ), mock.patch.object(
+            CTL,
+            "authorize_session",
+            return_value=(
+                Path("session.json"),
+                {
+                    "id": "adjudicator-session",
+                    "actor": review["actor"],
+                    "role": "adjudicator",
+                },
+            ),
+        ), self.assertRaisesRegex(CTL.ProgramError, "distinct from submitter and reviewer"):
+            CTL.cmd_lm_work_adjudicate(args)
 
     def test_living_mind_context_is_deterministic_and_carries_corrections(self):
         errors, warnings, context = CTL.validate_program(strict=True)
