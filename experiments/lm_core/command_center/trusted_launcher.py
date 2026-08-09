@@ -88,8 +88,16 @@ def main() -> int:
         "FOUNDATION_GIT_SHA256",
         "FOUNDATION_RG_BIN",
         "FOUNDATION_RG_SHA256",
+        "FOUNDATION_WORKER_MODEL",
+        "FOUNDATION_WORKER_EFFORT",
     )
     child_environment = {name: required(name) for name in forwarded}
+    model = child_environment["FOUNDATION_WORKER_MODEL"]
+    effort = child_environment["FOUNDATION_WORKER_EFFORT"]
+    if len(model.encode("utf-8")) > 128 or any(ord(character) < 33 for character in model):
+        raise SystemExit("FOUNDATION_WORKER_MODEL is invalid")
+    if effort not in {"low", "medium", "high", "xhigh", "max"}:
+        raise SystemExit("FOUNDATION_WORKER_EFFORT is invalid")
     child_environment.update({
         "PATH": "/usr/bin:/bin",
         "LANG": "C",

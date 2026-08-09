@@ -1424,6 +1424,13 @@ class ProgramValidationTests(unittest.TestCase):
         ):
             self.assertIn(binding, codex_config)
 
+        trusted_mcp_source = (
+            ROOT / "experiments/lm_core/command_center/trusted_launcher.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn('"FOUNDATION_WORKER_MODEL"', trusted_mcp_source)
+        self.assertIn('"FOUNDATION_WORKER_EFFORT"', trusted_mcp_source)
+        self.assertIn("os.execve", trusted_mcp_source)
+
         claude_launcher_path = (
             ROOT / "experiments/lm_core/command_center/trusted_claude_launcher.py"
         )
