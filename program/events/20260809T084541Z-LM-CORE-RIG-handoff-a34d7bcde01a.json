@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T08:45:41.906372Z",
+  "branch": "codex/lm-command-center-mvp-2026-08-08",
+  "commit": "9b35094abe77607996a489f39aeecaeab41ee11c",
+  "content_sha256": "a34d7bcde01a3abb8fc937c25b16ea22703aa9ba1da4e1372fc2996b4378ef2e",
+  "id": "20260809T084541Z-LM-CORE-RIG-handoff-a34d7bcde01a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh coordinator must adjudicate submitted LMWORK-0001, then separately build the OS-confined scientific executor and independent review/adjudication surfaces before unpausing LMEXP-0001. Parallax dispatch and recall embeddings remain later adapters; neither may grant authority. Do not start science before those Phase-2 gates."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260809T050216Z-codex-sol-10c7365c",
+    "status": "complete",
+    "summary": "Foundation command-center Phase 1 built and submitted. Exact code candidate f1dd795/tree bd4fc98; base-to-candidate diff SHA 6df944e. Strict and views PASS. Real seven-tool MCP integration PASS in 536.783s with immutable receipt /tmp/foundation-lm-command-center-f1dd795-mcp-integration-20260808.log, 609 bytes, mode 0444, SHA 673bb86f. Independent MCP and security reviews PASS with no findings inside the declared trusted-coordinator process boundary. LMWORK-0001 claimed from context SHA 9169877 and released submitted via decision 7acb994. Research remained paused.",
+    "validation": [
+      "PROGRAM CHECK PASS 30/19/438/18/255; PROGRAM VIEWS CURRENT; MCP integration TEST_EXIT=0; independent static MCP PASS; independent security PASS."
+    ]
+  },
+  "schema_version": 1
+}
