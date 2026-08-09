@@ -1220,7 +1220,7 @@ class ProgramValidationTests(unittest.TestCase):
         events[decision["id"]] = decision
 
         def intro(event):
-            if event.get("id") == submission["id"]:
+            if event.get("payload", {}).get("decision") == "submit_living_mind_work":
                 return "0" * 40
             if event.get("id") == review["id"]:
                 return review_intro_commit
@@ -1270,6 +1270,45 @@ class ProgramValidationTests(unittest.TestCase):
                     for error in authority_errors
                 ),
                 authority_errors,
+            )
+            cross_packet_work = copy.deepcopy(work)
+            cross_packet_work["packet_id"] = "OTHER-PACKET"
+            with mock.patch.object(
+                CTL,
+                "committed_living_mind_work_record",
+                side_effect=lambda commit, _work_id: (
+                    work if commit == candidate_commit else cross_packet_work
+                    if commit == submission["commit"] else None
+                ),
+            ):
+                cross_packet_errors = CTL.living_mind_work_referee_binding_errors(
+                    review, events, context["living_mind_work_registry"]
+                )
+            self.assertTrue(
+                any(
+                    "submission work record crosses packet authority" in error
+                    for error in cross_packet_errors
+                ),
+                cross_packet_errors,
+            )
+            newer_submission = copy.deepcopy(submission)
+            newer_submission.update(
+                id="newer-work-submission",
+                at="2026-08-09T23:59:59Z",
+                content_sha256="f" * 64,
+                _path="program/events/newer-work-submission.json",
+            )
+            events_with_newer = dict(events)
+            events_with_newer[newer_submission["id"]] = newer_submission
+            stale_errors = CTL.living_mind_work_referee_binding_errors(
+                review, events_with_newer, context["living_mind_work_registry"]
+            )
+            self.assertTrue(
+                any(
+                    "does not bind the latest causal submission" in error
+                    for error in stale_errors
+                ),
+                stale_errors,
             )
             self.assertEqual(
                 CTL.living_mind_work_adjudication_binding_errors(

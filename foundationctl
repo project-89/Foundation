@@ -4972,6 +4972,8 @@ def living_mind_work_referee_binding_errors(
             f"{label}: reviewed commit lacks exactly one bound work record {work_id!r}"
         )
     else:
+        if committed_work.get("packet_id") != event.get("packet"):
+            errors.append(f"{label}: reviewed work record crosses packet authority")
         if committed_work.get("queue_state") != "submitted":
             errors.append(f"{label}: reviewed work candidate is not submitted")
         if living_mind_work_record_sha256(committed_work) != payload.get(
@@ -5051,6 +5053,20 @@ def living_mind_work_referee_binding_errors(
         "context_sha256"
     ):
         errors.append(f"{label}: submission context binding mismatch")
+    submissions = [
+        candidate
+        for candidate in events.values()
+        if candidate.get("kind") == "decision"
+        and candidate.get("packet") == event.get("packet")
+        and candidate.get("payload", {}).get("decision")
+        == "submit_living_mind_work"
+        and candidate.get("payload", {}).get("work_id") == work_id
+    ]
+    latest_submission = latest_git_introduced_event(
+        submissions, ancestor_of=reviewed_commit
+    ) if isinstance(reviewed_commit, str) else None
+    if latest_submission is None or latest_submission.get("id") != submission_id:
+        errors.append(f"{label}: work review does not bind the latest causal submission")
     if submission.get("actor") == event.get("actor"):
         errors.append(f"{label}: submitter and reviewer must be different actors")
     submission_work = None
@@ -5058,6 +5074,8 @@ def living_mind_work_referee_binding_errors(
     if isinstance(submission_commit, str):
         submission_work = committed_living_mind_work_record(submission_commit, work_id)
     if submission_work is not None:
+        if submission_work.get("packet_id") != submission.get("packet"):
+            errors.append(f"{label}: submission work record crosses packet authority")
         submission_role = submission_payload.get("role")
         if submission_role not in set(submission_work.get("claim_roles", [])):
             errors.append(f"{label}: submission role is not authorized by the work item")
