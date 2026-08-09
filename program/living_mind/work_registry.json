@@ -60,12 +60,16 @@
   "work_items": [
     {
       "allowed_claims": [
-        "A provider-neutral local command center can issue exact context receipts, prevent duplicate work claims, constrain source mutation to a lease, and run only registered commands."
+        "A provider-neutral local command center can issue exact context receipts, prevent duplicate work claims, constrain source mutation to a lease, and keep worker command execution fail-closed."
       ],
       "allowed_command_ids": [
         "LM-CHECK-STRICT",
         "LM-CORE-UNIT",
         "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator",
+        "scout"
       ],
       "concurrency_group": "infrastructure",
       "conflicts_with": [],
@@ -127,6 +131,9 @@
         "At development tier, bounded target-independent writes to K can or cannot retain and retrieve unseen-site associations through the frozen delay under the v1.3 protocol."
       ],
       "allowed_command_ids": [],
+      "claim_roles": [
+        "builder"
+      ],
       "concurrency_group": "experiment",
       "conflicts_with": [],
       "depends_on": [
@@ -196,7 +203,8 @@
       "write_scope": [
         "experiments/lm_core",
         "program/events",
-        "program/living_mind/evidence.json"
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
       ]
     }
   ]

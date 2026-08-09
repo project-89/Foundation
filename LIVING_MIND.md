@@ -32,8 +32,29 @@ never decide truth, status, credit, or permission.
 The local stdio MCP facade is documented at
 [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
 Its first version brokers bounded reads, literal search, text patches, and
-registered read-only checks. Scientific runners and promotion remain disabled
-until a separate execution/review layer passes adversarial review.
+a journaled, creditless work submission. Worker command execution is disabled:
+running mutable worktree Python was rejected as an authority escape. A worker
+can submit work but cannot mark it complete. Validation and scientific runners,
+review, adjudication, and promotion remain disabled until separate trusted
+surfaces pass adversarial review.
+
+## Stabilization freeze
+
+Living Mind research is paused while the multi-agent operating spine is sealed.
+No new experiment or formalization should start from prose memory, a provider
+session, or a side repository. The current stabilization order is:
+
+1. seal the seven-tool worker MCP broker and its trusted Claude launcher;
+2. add distinct review/adjudication and OS-confined execution surfaces;
+3. generate one queue and capability board from registered work and evidence;
+4. add embeddings only as recall candidates whose source objects are resolved
+   through Foundation; and
+5. resume parallel exploration from registered questions, with convergence
+   lanes promoting only reviewed artifacts into evidence, certificates, or Lean.
+
+Codex remains the trusted coordinator until an external boundary can remove its
+ambient native tools. Claude workers may enter only through the fixed MCP-only
+launcher. Provider session memory is never authority.
 
 ## Read in this order
 

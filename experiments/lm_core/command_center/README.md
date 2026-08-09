@@ -11,8 +11,8 @@ The MVP has five jobs:
    declarations, claims, scopes, stop rules, and allowed commands;
 3. permit only one live claim for a `question_key`, on top of an existing
    Foundation session and lease;
-4. broker bounded source reads, literal searches, text patches, and registered
-   read-only commands; and
+4. broker bounded source reads, literal searches, and text patches while
+   keeping all command execution disabled; and
 5. present the same operations to Codex and Claude through local stdio MCP.
 
 The MCP process receives identity through immutable environment variables. Its
@@ -24,21 +24,64 @@ FOUNDATION_SESSION_ID
 FOUNDATION_WORK_ID
 FOUNDATION_CONTEXT_SHA256
 PARALLAX_EXECUTION_ID
-FOUNDATION_PYTHON
 ```
 
 One MCP process belongs to one worker. Parallax may schedule processes and PTYs,
 but it does not become scientific authority. Durable claims, evidence, reviews,
 and promotion still pass through Foundation.
 
-The MCP runtime and scientific certificate interpreter are separate bindings.
-The former supplies the optional MCP SDK; `FOUNDATION_PYTHON` names the pinned
-Foundation certificate interpreter. Registered `{foundation_python}` commands
-resolve only to that path, and its exact executable hash enters every receipt.
+Worker completion means `submitted`, never `complete`. A distinct trusted
+review/adjudication action must accept the exact committed submission before a
+dependency is satisfied. The v1 MCP surface deliberately exposes neither that
+adjudication nor lifecycle promotion.
+
+The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
+command execution is disabled in this MVP: exact argv was insufficient because
+worker-patchable Python could turn a nominally read-only check into arbitrary
+code. Commands remain preregistered as future supervisor inputs, but no MCP tool
+can execute them until an OS-confined runner receives its own review.
+
+The executable broker closure is self-hosting-sensitive. Worker patches are
+therefore forbidden from changing `foundationctl` or anything under this
+directory. Install `trusted_launcher.py` outside every worker-writable tree,
+make that installed copy and the MCP runtime read-only, invoke it with Python
+`-I`, and bind the exact server, control-plane, and lockfile digests in the
+private launch environment. Direct self-hosting changes belong to a trusted
+coordinator lane and require a fresh broker restart and review.
 
 Direct file and shell tools must be denied by the agent launcher when strict
 command-center mode is enabled. The MCP facade cannot stop a process that still
 has ambient filesystem or shell authority.
+
+The Codex example allowlists the exact seven-tool surface and uses `writes`
+approval mode. The MCP server also publishes explicit read/write annotations,
+runs its static surface check on every startup, and tells workers the claim-first
+and no-credit rules through server instructions. These are client guardrails,
+not a replacement for launcher confinement.
+
+Claude Code 2.1.222 can form a one-shot application-level MCP-only worker with
+`--print --bare --tools "" --disable-slash-commands --no-chrome --strict-mcp-config`,
+the one generated MCP config, an exact seven-tool `--allowedTools` list,
+`--permission-mode dontAsk`, and no session persistence. Codex CLI currently
+has no equivalent built-in tool allowlist; until an external OS boundary is
+tested, Codex remains a trusted coordinator, not an unprivileged sweep worker.
+`trusted_claude_launcher.py` fixes that exact Claude argv and authenticates the
+Claude executable plus the one private MCP config. Install it beside the MCP
+launcher in the read-only trusted-launcher directory; Parallax may attach its
+PTY and supply one task prompt on standard input, but must not append or
+override arguments. Each new execution reconstructs context from Foundation;
+no hidden conversation state survives between workers.
+
+Every mutation writes a pre/postimage recovery journal before publication.
+Interrupted operations fail closed. A distinct trusted coordinator can inspect
+them with `foundationctl lm-operation-list` and deterministically roll them
+forward or back, under the interrupted operation's original session lease, with
+`foundationctl lm-operation-reconcile`; workers receive no reconciliation tool.
+
+Create the optional MCP runtime from `requirements-mcp.lock`, not the shorter
+authoring input file. The lock pins every resolved distribution artifact by
+SHA-256. Keep that runtime outside the Foundation authority tree and make it
+read-only to worker processes after installation.
 
 `client-config.example.toml` is the Codex stdio shape;
 `claude-client-config.example.json` is the equivalent Claude project-local
@@ -54,9 +97,11 @@ session, context, claim, or execution identifiers.
   --work LMWORK-0001 \
   --session "$FOUNDATION_SESSION_ID" \
   --context-sha256 "$FOUNDATION_CONTEXT_SHA256" \
+  --execution-id "$PARALLAX_EXECUTION_ID" \
   --idempotency-key "$PARALLAX_EXECUTION_ID:claim"
 ```
 
-Only registered read-only commands are executable in v1. Scientific runners
-remain disabled until execution receipts, crash safety, and output publication
-receive a separate design and review.
+Registered command profiles are context only in v1. They are not executable by
+workers. Scientific and validation runners remain disabled until OS confinement,
+execution receipts, crash safety, and output publication receive a separate
+design and review.

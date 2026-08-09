@@ -1149,6 +1149,13 @@ class ProgramValidationTests(unittest.TestCase):
         for patch in attacks:
             with self.subTest(patch=patch[:80]), self.assertRaises(CTL.ProgramError):
                 CTL.patch_target_paths(patch)
+        self.assertTrue(CTL.living_mind_broker_reserved_path("foundationctl"))
+        self.assertTrue(CTL.living_mind_broker_reserved_path(
+            "experiments/lm_core/command_center/mcp_server.py"
+        ))
+        self.assertFalse(CTL.living_mind_broker_reserved_path(
+            "experiments/lm_core/adapters/body.py"
+        ))
 
     def test_living_mind_paths_reject_parent_symlinks_and_case_aliases(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1182,6 +1189,116 @@ class ProgramValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(CTL.ProgramError, "content-address"):
                 CTL.verified_work_context_file(home, digest)
 
+    def test_living_mind_legacy_closed_claim_does_not_reopen_unbound_authority(self):
+        legacy = {
+            "schema_version": 1,
+            "id": "legacy-claim",
+            "work_id": "LMWORK-0001",
+            "question_key": "legacy-question",
+            "session_id": "legacy-session",
+            "actor": "legacy-actor",
+            "provider": "legacy-provider",
+            "model": "legacy-model",
+            "packet": "LM-CORE-RIG",
+            "concurrency_group": "legacy-group",
+            "authority_commit": "0" * 40,
+            "authority_tree": "1" * 40,
+            "registry_sha256": "2" * 64,
+            "context_sha256": "3" * 64,
+            "idempotency_key": "legacy-key",
+            "started_at": "2026-01-01T00:00:00Z",
+            "expires_at": "2026-01-01T01:00:00Z",
+            "status": "complete",
+        }
+        self.assertEqual(
+            CTL.validate_work_claim(legacy, Path("legacy.json"))["status"],
+            "complete",
+        )
+        legacy["status"] = "active"
+        with self.assertRaisesRegex(CTL.ProgramError, "lacks execution binding"):
+            CTL.validate_work_claim(legacy, Path("legacy.json"))
+
+    def test_living_mind_interrupted_publish_has_idempotent_trusted_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root = base / "repo"
+            home = base / "coord"
+            (root / "scope").mkdir(parents=True)
+            (root / "program/packets").mkdir(parents=True)
+            packet_path = root / "program/packets/LM-CORE-RIG.json"
+            packet_path.write_text(
+                json.dumps({"roles": {"scout": "codex-sol"}}), encoding="utf-8"
+            )
+            home.mkdir()
+            first = root / "scope/first.txt"
+            second = root / "scope/second.txt"
+            first.write_text("before\n", encoding="utf-8")
+            response = {"queue_state": "submitted"}
+            recovery_session = {
+                "id": "worker-session",
+                "packet": "LM-CORE-RIG",
+                "mode": "write",
+                "worktree": str(root),
+                "branch": "codex/test",
+                "role": "scout",
+                "actor": "codex-sol",
+                "write_scope": ["scope"],
+                "role_scope_exact": False,
+            }
+            with mock.patch.object(CTL, "ROOT", root), mock.patch.object(
+                CTL, "find_session", return_value=(home / "session.json", recovery_session)
+            ), mock.patch.object(
+                CTL, "packet_path", return_value=packet_path
+            ), mock.patch.object(
+                CTL, "run_git", return_value="codex/test"
+            ), mock.patch.object(CTL, "ensure_session_changes_covered"):
+                plan = CTL.recovery_write_plan(
+                    home,
+                    ((first, "after\n"), (second, "created\n")),
+                    response,
+                )
+                operation = CTL.begin_idempotent_operation(
+                    home,
+                    "worker-session",
+                    "lm-release",
+                    "recovery-forward",
+                    {"request": "one"},
+                    claim_id="claim",
+                    packet="LM-CORE-RIG",
+                    recovery=plan,
+                )
+                CTL.atomic_write(first, "after\n")
+                recovered = CTL.reconcile_living_mind_operation(
+                    home, operation.stem, "worker-session", "roll-forward"
+                )
+                self.assertEqual(recovered["state"], "complete")
+                self.assertEqual(first.read_text(encoding="utf-8"), "after\n")
+                self.assertEqual(second.read_text(encoding="utf-8"), "created\n")
+
+                rollback_plan = CTL.recovery_write_plan(
+                    home,
+                    ((first, "newer\n"), (second, "changed\n")),
+                    {"unused": True},
+                )
+                rollback = CTL.begin_idempotent_operation(
+                    home,
+                    "worker-session",
+                    "lm-patch",
+                    "recovery-back",
+                    {"request": "two"},
+                    claim_id="claim",
+                    packet="LM-CORE-RIG",
+                    recovery=rollback_plan,
+                )
+                CTL.atomic_write(first, "newer\n")
+                CTL.atomic_write(second, "changed\n")
+                recovered = CTL.reconcile_living_mind_operation(
+                    home, rollback.stem, "worker-session", "roll-back"
+                )
+                self.assertEqual(recovered["state"], "failed")
+                self.assertEqual(first.read_text(encoding="utf-8"), "after\n")
+                self.assertEqual(second.read_text(encoding="utf-8"), "created\n")
+
     def test_living_mind_mcp_surface_has_no_identity_arguments(self):
         server = ROOT / "experiments/lm_core/command_center/mcp_server.py"
         result = subprocess.run(
@@ -1195,6 +1312,55 @@ class ProgramValidationTests(unittest.TestCase):
         manifest = json.loads(result.stdout)
         self.assertFalse(manifest["identity_arguments_exposed"])
         self.assertFalse(manifest["scientific_execution_enabled"])
+        self.assertFalse(manifest["command_execution_enabled"])
+        self.assertTrue(manifest["tools_annotated"])
+        self.assertEqual(len(manifest["tools"]), 7)
+        self.assertRegex(manifest["server_instructions_sha256"], r"^[0-9a-f]{64}$")
+
+        codex_config = (
+            ROOT / "experiments/lm_core/command_center/client-config.example.toml"
+        ).read_text(encoding="utf-8")
+        self.assertIn('default_tools_approval_mode = "writes"', codex_config)
+        for tool in manifest["tools"]:
+            self.assertIn(f'"{tool}"', codex_config)
+        self.assertNotIn('"work_register"', codex_config)
+        self.assertIn("foundation_mcp_launcher.py", codex_config)
+        for binding in (
+            "FOUNDATION_MCP_PYTHON_SHA256",
+            "FOUNDATION_MCP_LAUNCHER_SHA256",
+            "FOUNDATION_MCP_SERVER_SHA256",
+            "FOUNDATION_CONTROL_SHA256",
+            "FOUNDATION_MCP_LOCK_SHA256",
+        ):
+            self.assertIn(binding, codex_config)
+
+        claude_launcher_path = (
+            ROOT / "experiments/lm_core/command_center/trusted_claude_launcher.py"
+        )
+        claude_loader = importlib.machinery.SourceFileLoader(
+            "foundation_trusted_claude_launcher", str(claude_launcher_path)
+        )
+        claude_spec = importlib.util.spec_from_loader(claude_loader.name, claude_loader)
+        self.assertIsNotNone(claude_spec)
+        claude_launcher = importlib.util.module_from_spec(claude_spec)
+        claude_loader.exec_module(claude_launcher)
+        claude_source = claude_launcher_path.read_text(encoding="utf-8")
+        self.assertIn('"--print"', claude_source)
+        self.assertIn('"--tools", ""', claude_source)
+        self.assertIn('"--no-session-persistence"', claude_source)
+        self.assertEqual(
+            {name.removeprefix("mcp__foundation_living_mind__") for name in claude_launcher.TOOLS},
+            set(manifest["tools"]),
+        )
+
+        runtime_lock = (
+            ROOT / "experiments/lm_core/command_center/requirements-mcp.lock"
+        ).read_text(encoding="utf-8")
+        self.assertIn("mcp==2.0.0", runtime_lock)
+        self.assertIn(
+            "sha256:1cb4c75d2d2c7b8c1d756355e5d82a39f2822cc7f13e22a2051d7ca3592349d6",
+            runtime_lock,
+        )
 
     def test_packet_write_scope_is_narrowing_only(self):
         allowed = ["program", "generated/program_*", "foundationctl"]

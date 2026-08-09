@@ -3,12 +3,17 @@ import hashlib
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 # These adversarial integration tests were authored and accepted against this
 # exact program-ledger state.  The executable, policy, and schemas under test
@@ -1602,6 +1607,119 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 expect=0,
             )
             self.assertIn("program/events/", ordinary_handoff.stdout)
+
+    def test_living_mind_mcp_binds_execution_and_submits_journaled_queue_update(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            parent = Path(tmp_text)
+            repo = parent / "lm-broker"
+            run(parent, "git", "clone", "--shared", str(ROOT), str(repo), expect=0)
+            run(repo, "git", "checkout", "-B", "codex/lm-broker-fixture", expect=0)
+            shutil.copy2(ROOT / "foundationctl", repo / "foundationctl")
+            shutil.copy2(
+                ROOT / "program/living_mind/work_registry.json",
+                repo / "program/living_mind/work_registry.json",
+            )
+            shutil.copy2(
+                ROOT / "program/living_mind/work_registry.schema.json",
+                repo / "program/living_mind/work_registry.schema.json",
+            )
+            shutil.copytree(
+                ROOT / "experiments/lm_core/command_center",
+                repo / "experiments/lm_core/command_center",
+                dirs_exist_ok=True,
+            )
+            run(repo, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
+            run(repo, "git", "config", "user.name", "Foundation Test", expect=0)
+            run(repo, "git", "add", "foundationctl", "program/living_mind", "experiments/lm_core/command_center", expect=0)
+            run(repo, "git", "commit", "-m", "fixture: command center candidate", expect=0)
+            run(repo, "./foundationctl", "render", "--living-mind-only", expect=0)
+            run(repo, "git", "add", "generated", expect=0)
+            run(repo, "git", "commit", "-m", "fixture: current living mind views", expect=0)
+            run(repo, "./foundationctl", "check", "--strict", expect=0)
+
+            registry = json.loads(
+                (repo / "program/living_mind/work_registry.json").read_text(encoding="utf-8")
+            )
+            work = next(row for row in registry["work_items"] if row["id"] == "LMWORK-0001")
+            start_args = [
+                "./foundationctl", "session-start",
+                "--actor", "codex-sol", "--provider", "openai",
+                "--model", "broker-integration-fixture",
+                "--packet", "LM-CORE-RIG", "--role", "scout", "--mode", "write",
+            ]
+            for path in work["write_scope"]:
+                start_args.extend(("--path", path))
+            session_id = run(repo, *start_args, expect=0).stdout.splitlines()[0]
+            context = json.loads(
+                run(repo, "./foundationctl", "lm-context", "--work", "LMWORK-0001", expect=0).stdout
+            )
+            execution_id = "integration-exec-A"
+            mcp_python = os.environ.get("FOUNDATION_MCP_PYTHON")
+            if mcp_python:
+                handshake_env = dict(os.environ)
+                handshake_env.update({
+                    "FOUNDATION_MCP_PYTHON": mcp_python,
+                    "FOUNDATION_SESSION_ID": session_id,
+                    "FOUNDATION_WORK_ID": "LMWORK-0001",
+                    "FOUNDATION_CONTEXT_SHA256": context["context_sha256"],
+                    "PARALLAX_EXECUTION_ID": execution_id,
+                    "FOUNDATION_ROOT": str(repo.resolve()),
+                    "FOUNDATION_MCP_PYTHON_SHA256": sha256_file(
+                        Path(mcp_python).resolve()
+                    ),
+                    "FOUNDATION_MCP_LAUNCHER_SHA256": sha256_file(
+                        repo / "experiments/lm_core/command_center/trusted_launcher.py"
+                    ),
+                    "FOUNDATION_MCP_SERVER_SHA256": sha256_file(
+                        repo / "experiments/lm_core/command_center/mcp_server.py"
+                    ),
+                    "FOUNDATION_CONTROL_SHA256": sha256_file(repo / "foundationctl"),
+                    "FOUNDATION_MCP_LOCK_SHA256": sha256_file(
+                        repo / "experiments/lm_core/command_center/requirements-mcp.lock"
+                    ),
+                })
+                handshake = subprocess.run(
+                    [
+                        mcp_python,
+                        "experiments/lm_core/command_center/handshake_test.py",
+                        "experiments/lm_core/command_center/trusted_launcher.py",
+                        "--exercise-broker",
+                    ],
+                    cwd=repo,
+                    env=handshake_env,
+                    text=True,
+                    capture_output=True,
+                    check=False,
+                    timeout=240,
+                )
+                self.assertEqual(
+                    handshake.returncode, 0, handshake.stdout + handshake.stderr
+                )
+                handshake_result = json.loads(handshake.stdout)
+                self.assertTrue(handshake_result["instructions_present"])
+                self.assertTrue(handshake_result["status_call_passed"])
+                self.assertEqual(len(handshake_result["tools"]), 7)
+                broker = handshake_result["broker"]
+                self.assertEqual(broker["claim"]["execution_id"], execution_id)
+                self.assertGreaterEqual(broker["search"]["match_count"], 1)
+                self.assertEqual(
+                    broker["patch"]["targets"], ["experiments/lm_core/README.md"]
+                )
+                released = broker["release"]
+            else:
+                self.skipTest("FOUNDATION_MCP_PYTHON is required for the MCP broker integration")
+            self.assertEqual(released["queue_state"], "submitted")
+            self.assertTrue(released["restart_required"])
+            updated_registry = json.loads(
+                (repo / "program/living_mind/work_registry.json").read_text(encoding="utf-8")
+            )
+            updated_work = next(
+                row for row in updated_registry["work_items"] if row["id"] == "LMWORK-0001"
+            )
+            self.assertEqual(updated_work["queue_state"], "submitted")
+            event = json.loads((repo / released["event_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(event["payload"]["execution_id"], execution_id)
+            self.assertFalse(event["payload"]["credit"])
 
 
 if __name__ == "__main__":
