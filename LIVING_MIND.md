@@ -5,6 +5,36 @@ contains no hand-maintained status, counts, verdicts, or capability claims.
 Those belong to the machine records below. If another document disagrees with
 them, the machine record wins and the prose is stale.
 
+## Command center
+
+Research is intentionally paused while the provider-neutral command-center MVP
+is stabilized. Durable questions, dependencies, scopes, stop conditions, and
+registered commands live in
+[`program/living_mind/work_registry.json`](program/living_mind/work_registry.json).
+Live ownership remains in the existing Foundation coordination bus and never
+becomes scientific evidence.
+
+Workers begin here, not by sweeping the filesystem from memory:
+
+```bash
+./foundationctl lm-work-list --json
+./foundationctl lm-work-show --work LMWORK-0001 --json
+./foundationctl lm-context --work LMWORK-0001 --expect-head "$(git rev-parse HEAD)" --json
+```
+
+The content-addressed context includes the whole architecture census, focused
+evidence plus bidirectional correction/retraction closure, exact claims,
+unlinked formal context with its real zero-credit mapping, mechanism defects,
+packet boundaries, and registered commands. Parallax may schedule workers;
+Foundation remains the sole authority. Embeddings may later help recall but can
+never decide truth, status, credit, or permission.
+
+The local stdio MCP facade is documented at
+[`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
+Its first version brokers bounded reads, literal search, text patches, and
+registered read-only checks. Scientific runners and promotion remain disabled
+until a separate execution/review layer passes adversarial review.
+
 ## Read in this order
 
 1. **Vision and mechanism topology:**

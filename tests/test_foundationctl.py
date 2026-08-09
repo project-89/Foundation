@@ -1018,6 +1018,132 @@ class ProgramValidationTests(unittest.TestCase):
         with self.assertRaises(CTL.ProgramError):
             CTL.checked_scope("program/./claims")
 
+    def _living_mind_work_fixture(self):
+        claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)
+        packets, packet_errors = CTL.load_records(CTL.PACKETS_DIR)
+        self.assertEqual(claim_errors, [])
+        self.assertEqual(packet_errors, [])
+        return (
+            CTL.read_json(CTL.LM_WORK_REGISTRY_PATH),
+            CTL.read_json(CTL.LM_WORK_REGISTRY_SCHEMA_PATH),
+            CTL.read_json(CTL.ARCH_PATH),
+            claims,
+            packets,
+            CTL.read_json(CTL.LM_EVIDENCE_PATH),
+            CTL.parse_proof_registry(),
+        )
+
+    def _living_mind_work_errors(self, mutate):
+        registry, schema, architecture, claims, packets, evidence, proof_decls = (
+            self._living_mind_work_fixture()
+        )
+        mutate(registry)
+        return CTL.living_mind_work_registry_validation_errors(
+            registry, schema, architecture, claims, packets, evidence, proof_decls
+        )
+
+    def test_living_mind_work_registry_rejects_duplicate_or_unbound_questions(self):
+        mutations = {
+            "duplicate question": (
+                lambda value: value["work_items"][1].update(
+                    question_key=value["work_items"][0]["question_key"]
+                ),
+                "question_key values must be globally unique",
+            ),
+            "unknown evidence": (
+                lambda value: value["work_items"][1]["focus"]["evidence_ids"].append(
+                    "LMEV-9999"
+                ),
+                "unknown evidence",
+            ),
+            "unknown formal declaration": (
+                lambda value: value["work_items"][1]["focus"]["formal_context"].append(
+                    {
+                        "declaration": "Foundation.Does.Not.Exist",
+                        "relation": "explicit_unlinked_context",
+                        "justification": "adversarial fixture",
+                    }
+                ),
+                "unknown Lean declarations",
+            ),
+            "write scope escape": (
+                lambda value: value["work_items"][0]["write_scope"].append("Foundation"),
+                "escapes packet",
+            ),
+            "ready with incomplete dependency": (
+                lambda value: value["work_items"][1].update(queue_state="ready"),
+                "ready work has incomplete dependencies",
+            ),
+            "dependency cycle": (
+                lambda value: value["work_items"][0]["depends_on"].append("LMEXP-0001"),
+                "Living Mind work dependency dependency cycle",
+            ),
+        }
+        for label, (mutate, expected) in mutations.items():
+            with self.subTest(label=label):
+                errors = self._living_mind_work_errors(mutate)
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_living_mind_context_is_deterministic_and_carries_corrections(self):
+        errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+        first = CTL.living_mind_work_context("LMEXP-0001", context)
+        second = CTL.living_mind_work_context("LMEXP-0001", context)
+        self.assertEqual(first, second)
+        payload = dict(first)
+        digest = payload.pop("context_sha256")
+        self.assertEqual(
+            digest,
+            hashlib.sha256(CTL.stable_json(payload).encode("utf-8")).hexdigest(),
+        )
+        focused_ids = {row["id"] for row in first["focus_evidence"]}
+        self.assertTrue({"LMEV-0046", "LMEV-0058", "LMEV-0059", "LMEV-0060"} <= focused_ids)
+        encoded = CTL.stable_json(first)
+        self.assertNotIn(str(ROOT), encoded)
+        self.assertNotIn("generated_at", encoded)
+        for row in first["formal_context"]:
+            self.assertEqual(row["selection"]["relation"], "explicit_unlinked_context")
+            self.assertFalse(any(row["formal_map"]["credit"].values()))
+
+    def test_living_mind_patch_parser_fails_closed(self):
+        valid = """diff --git a/experiments/lm_core/README.md b/experiments/lm_core/README.md
+--- a/experiments/lm_core/README.md
++++ b/experiments/lm_core/README.md
+@@ -1 +1 @@
+-old
++new
+"""
+        self.assertEqual(
+            CTL.patch_target_paths(valid), ["experiments/lm_core/README.md"]
+        )
+        attacks = (
+            valid.replace("experiments/lm_core/README.md", "../outside"),
+            valid + "GIT binary patch\n",
+            valid.replace(
+                "diff --git a/experiments/lm_core/README.md b/experiments/lm_core/README.md",
+                "diff --git a/experiments/lm_core/README.md b/foundationctl",
+            ),
+            valid + "rename from experiments/lm_core/README.md\n",
+        )
+        for patch in attacks:
+            with self.subTest(patch=patch[:80]), self.assertRaises(CTL.ProgramError):
+                CTL.patch_target_paths(patch)
+
+    def test_living_mind_mcp_surface_has_no_identity_arguments(self):
+        server = ROOT / "experiments/lm_core/command_center/mcp_server.py"
+        result = subprocess.run(
+            [sys.executable, str(server), "--self-check"],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        manifest = json.loads(result.stdout)
+        self.assertFalse(manifest["identity_arguments_exposed"])
+        self.assertFalse(manifest["scientific_execution_enabled"])
+
     def test_packet_write_scope_is_narrowing_only(self):
         allowed = ["program", "generated/program_*", "foundationctl"]
         self.assertTrue(CTL.packet_scope_allows("program/claims", allowed))

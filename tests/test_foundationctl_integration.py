@@ -97,8 +97,38 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             json.dumps(evidence, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
+        shutil.copy2(
+            ROOT / "program/living_mind/work_registry.schema.json",
+            repo / "program/living_mind/work_registry.schema.json",
+        )
+        work_registry_path = repo / "program/living_mind/work_registry.json"
+        work_registry_path.write_text(
+            json.dumps(
+                {
+                    "$schema": "work_registry.schema.json",
+                    "schema_version": 1,
+                    "id": "LM-WORK-REGISTRY",
+                    "max_active_claims": 1,
+                    "concurrency_limits": {"infrastructure": 1},
+                    "commands": [],
+                    "work_items": [],
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         run(repo, "git", "add", str(evidence_path.relative_to(repo)), expect=0)
-        run(repo, "git", "commit", "-m", "fixture: bind empty Living Mind ledger", expect=0)
+        run(repo, "git", "add", str(work_registry_path.relative_to(repo)), expect=0)
+        run(
+            repo,
+            "git",
+            "add",
+            "program/living_mind/work_registry.schema.json",
+            expect=0,
+        )
+        run(repo, "git", "commit", "-m", "fixture: bind empty Living Mind ledgers", expect=0)
         run(repo, "./foundationctl", "render", expect=0)
         run(repo, "git", "add", "generated", expect=0)
         run(repo, "git", "commit", "-m", "fixture: render current views", expect=0)

@@ -1,0 +1,200 @@
+{
+  "$schema": "work_registry.schema.json",
+  "commands": [
+    {
+      "argv": [
+        "{foundation_python}",
+        "foundationctl",
+        "check",
+        "--strict"
+      ],
+      "cwd": "FOUNDATION_ROOT",
+      "id": "LM-CHECK-STRICT",
+      "mutation": "read_only",
+      "timeout_seconds": 180,
+      "title": "Validate the complete Foundation program registry"
+    },
+    {
+      "argv": [
+        "{foundation_python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/lm_core/tests",
+        "-v"
+      ],
+      "cwd": "FOUNDATION_ROOT",
+      "id": "LM-CORE-UNIT",
+      "mutation": "read_only",
+      "timeout_seconds": 300,
+      "title": "Run the deterministic Living Mind core unit suite"
+    },
+    {
+      "argv": [
+        "{foundation_python}",
+        "foundationctl",
+        "render",
+        "--check",
+        "--living-mind-only"
+      ],
+      "cwd": "FOUNDATION_ROOT",
+      "id": "LM-VIEWS-CHECK",
+      "mutation": "read_only",
+      "timeout_seconds": 180,
+      "title": "Check the generated Living Mind authority views"
+    }
+  ],
+  "concurrency_limits": {
+    "experiment": 2,
+    "formalization": 2,
+    "infrastructure": 1,
+    "review": 2
+  },
+  "id": "LM-WORK-REGISTRY",
+  "max_active_claims": 8,
+  "schema_version": 1,
+  "work_items": [
+    {
+      "allowed_claims": [
+        "A provider-neutral local command center can issue exact context receipts, prevent duplicate work claims, constrain source mutation to a lease, and run only registered commands."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The command center grants scientific, capability, rung, or theorem credit.",
+        "The MCP facade is an operating-system security boundary.",
+        "Embeddings or prose summaries are authority."
+      ],
+      "handoff_requirements": [
+        "Bind the exact candidate commit, tree, registry digest, and focused test receipt.",
+        "Disclose every direct-file or direct-shell escape still available to a worker.",
+        "Leave research work paused until a fresh adversarial software review passes."
+      ],
+      "id": "LMWORK-0001",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:FOUNDATION_COMMAND_CENTER:MVP_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "AGENT.md",
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated",
+        "program",
+        "tests"
+      ],
+      "stop_conditions": [
+        "Any mutation can escape the active Foundation session lease or the work item's write scope.",
+        "Two active claims can share a question_key.",
+        "A context receipt can omit mapped negative, corrective, limiting, or retracting evidence.",
+        "An unregistered command or caller-supplied actor identity can reach execution."
+      ],
+      "title": "Foundation command-center and MCP MVP",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "At development tier, bounded target-independent writes to K can or cannot retain and retrieve unseen-site associations through the frozen delay under the v1.3 protocol."
+      ],
+      "allowed_command_ids": [],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-RETENTION-CRITICAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0046",
+          "LMEV-0058",
+          "LMEV-0059",
+          "LMEV-0060"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.retention_forces_zero_plasticity",
+            "justification": "A proven limitation on lossless retention and single-variable plasticity; supplied as unlinked mathematical context, not as experiment or rung credit.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.retention_forces_zero_plasticity_kuramoto",
+            "justification": "The Kuramoto-rooted form of the same limitation; the formal declaration map grants no declaration-specific Living Mind rung binding.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ]
+      },
+      "forbidden_claims": [
+        "The result establishes active maintenance, SU(2) sequence memory, integration, independent validation, or a Living Mind rung.",
+        "The cue is value-independent unless the frozen unseen-site control establishes that fact.",
+        "A positive result may overwrite the earlier blind-readout, sparse-write, supplied-answer, or chronology scars."
+      ],
+      "handoff_requirements": [
+        "Retain the preregistration and every amendment as immutable ancestry.",
+        "Bind raw records, deterministic seeds, exact implementation bytes, controls, failures, and status separately.",
+        "Request an independent result review before changing any evidence state."
+      ],
+      "id": "LMEXP-0001",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "LMEV-0060",
+      "question_key": "RETENTION:STATIC_K:BOUNDED_WRITE_DELAY_READ:V1_3",
+      "queue_state": "paused",
+      "read_scope": [
+        "Foundation/Rung0_Substrate",
+        "experiments/lm_core",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json"
+      ],
+      "stop_conditions": [
+        "The command-center MVP has not passed fresh adversarial review.",
+        "The builder changes the frozen task, cue, write budget, controls, seeds, or stopping rules.",
+        "Any reader obtains target-bearing truth outside K plus the declared cue.",
+        "The run begins before its exact implementation and command are registered."
+      ],
+      "title": "RETENTION v1.3 static K write-delay-read",
+      "work_type": "experiment",
+      "write_scope": [
+        "experiments/lm_core",
+        "program/events",
+        "program/living_mind/evidence.json"
+      ]
+    }
+  ]
+}
