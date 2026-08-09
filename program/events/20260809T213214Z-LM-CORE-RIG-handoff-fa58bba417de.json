@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T21:32:14.445526Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "ed1d46e3459da30b47509991cca0bb5668a614da",
+  "content_sha256": "fa58bba417de333c93b532c14c5e034c8c8c88d741106c45044463304c1ea4e6",
+  "id": "20260809T213214Z-LM-CORE-RIG-handoff-fa58bba417de",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh read-only referee must mutation-probe the repaired tests against the exact pre-fix fallbacks. On PASS, author the official candidate-bound software report and proceed through work adjudication; do not run RETENTION before LMEXP-0001 is ready."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260809T212738Z-codex-sol-4c94f90a",
+    "status": "complete",
+    "summary": "Repaired only the fresh-referee regression-coverage gap: ordinary committed and prospective non-creation events cannot borrow packet authority, and malformed historical role maps are rejected. Production foundationctl bytes are unchanged.",
+    "validation": [
+      "2 direct authority regressions PASS in 0.001s; 8 focused lifecycle tests PASS in 70.838s; diff-check clean; strict PASS 30 claims/19 packets/447 events/18 organs/255 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
