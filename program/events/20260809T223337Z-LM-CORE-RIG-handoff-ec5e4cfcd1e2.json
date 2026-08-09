@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-09T22:33:37.344541Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "ff8a296f72d941b7ee5e7fbac235648618217af9",
+  "content_sha256": "ec5e4cfcd1e2bcb25ed2c46e308fdb9a99e8ce480d971ec30efabac119102ef9",
+  "id": "20260809T223337Z-LM-CORE-RIG-handoff-ec5e4cfcd1e2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260809T223318Z-LM-CORE-RIG-referee-148dce2aa1fa.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "The separately assigned adjudicator may consume only referee event 20260809T223318Z-LM-CORE-RIG-referee-148dce2aa1fa under the exact work-adjudication gate; do not run RETENTION before lawful activation."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260809T222746Z-fresh-lm-core-software-referee-bf3ed9f1",
+    "status": "complete",
+    "summary": "Official fresh software PASS recorded for exact LMWORK-0001 report commit ff8a296f72d941b7ee5e7fbac235648618217af9; no adjudication, render, full CI, or science action performed.",
+    "validation": [
+      "In-memory single-guard mutant failed the target assertion; untouched target lifecycle test PASS; strict PASS 30/19/450/18/255; seven-tool MCP sanity PASS; lm-run rejected with exit 2; report SHA-256 82304edc2568c3324cc2f912259613e9e40ab64ec3b2f270ba5d733cb0499d98, 12999 bytes."
+    ]
+  },
+  "schema_version": 1
+}
