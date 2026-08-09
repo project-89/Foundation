@@ -1171,12 +1171,23 @@ class ProgramValidationTests(unittest.TestCase):
         context, submission, review = self._work_adjudication_fixture()
         candidate_commit = review["payload"]["reviewed_commit"]
         review_intro_commit = "5" * 40
+        decision_intro_commit = "6" * 40
         packet = copy.deepcopy(context["packets"]["LM-CORE-RIG"])
         work = copy.deepcopy(
             CTL.living_mind_work_index(context["living_mind_work_registry"])[
                 "LMWORK-0001"
             ]
         )
+        pre_registry = copy.deepcopy(context["living_mind_work_registry"])
+        post_registry, transition_errors = (
+            CTL.prospective_living_mind_work_adjudication(
+                pre_registry,
+                "LMWORK-0001",
+                "complete",
+                ["LMEXP-0001"],
+            )
+        )
+        self.assertEqual(transition_errors, [])
         decision = {
             "schema_version": 1,
             "id": "adjudicate-work-1",
@@ -1213,10 +1224,21 @@ class ProgramValidationTests(unittest.TestCase):
                 return "0" * 40
             if event.get("id") == review["id"]:
                 return review_intro_commit
+            if event.get("id") == decision["id"]:
+                return decision_intro_commit
+            return None
+
+        def committed_registry(commit):
+            if commit == review_intro_commit:
+                return pre_registry
+            if commit == decision_intro_commit:
+                return post_registry
             return None
 
         with mock.patch.object(
             CTL, "committed_living_mind_work_record", return_value=work
+        ), mock.patch.object(
+            CTL, "committed_living_mind_work_registry", side_effect=committed_registry
         ), mock.patch.object(
             CTL, "committed_packet_record", return_value=packet
         ), mock.patch.object(
@@ -1232,15 +1254,51 @@ class ProgramValidationTests(unittest.TestCase):
                 ),
                 [],
             )
+            with mock.patch.object(
+                CTL,
+                "committed_living_mind_work_record",
+                side_effect=lambda commit, _work_id: (
+                    work if commit == candidate_commit else None
+                ),
+            ):
+                authority_errors = CTL.living_mind_work_referee_binding_errors(
+                    review, events, context["living_mind_work_registry"]
+                )
+            self.assertTrue(
+                any(
+                    "submission work record is absent from historical authority" in error
+                    for error in authority_errors
+                ),
+                authority_errors,
+            )
             self.assertEqual(
                 CTL.living_mind_work_adjudication_binding_errors(
                     decision, events, context["living_mind_work_registry"]
                 ),
                 [],
             )
+            wrong_post = copy.deepcopy(post_registry)
+            CTL.living_mind_work_index(wrong_post)["LMEXP-0001"][
+                "queue_state"
+            ] = "paused"
+            with mock.patch.object(
+                CTL,
+                "committed_living_mind_work_registry",
+                side_effect=lambda commit: (
+                    pre_registry if commit == review_intro_commit else wrong_post
+                    if commit == decision_intro_commit else None
+                ),
+            ):
+                mismatch_errors = CTL.living_mind_work_adjudication_binding_errors(
+                    decision, events, post_registry
+                )
+            self.assertTrue(
+                any("exact declared adjudication transition" in error for error in mismatch_errors),
+                mismatch_errors,
+            )
             decision["commit"] = "7" * 40
             errors = CTL.living_mind_work_adjudication_binding_errors(
-                decision, events, context["living_mind_work_registry"]
+                decision, events, post_registry
             )
         self.assertTrue(
             any("exact HEAD" in error for error in errors),
@@ -1352,6 +1410,8 @@ class ProgramValidationTests(unittest.TestCase):
         ), mock.patch.object(
             CTL, "coord_home", return_value=Path(tmp)
         ), mock.patch.object(
+            CTL, "load_records", return_value=(context["events"], [])
+        ), mock.patch.object(
             CTL,
             "authorize_session",
             return_value=(
@@ -1373,6 +1433,84 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(index["LMEXP-0001"]["queue_state"], "ready")
         self.assertEqual(captured["event"]["payload"]["verdict"], "PASS")
         self.assertFalse(captured["event"]["payload"]["credit"])
+
+    def test_living_mind_work_adjudication_rechecks_head_inside_lock(self):
+        context, _submission, review = self._work_adjudication_fixture()
+        args = SimpleNamespace(
+            work="LMWORK-0001",
+            session="adjudicator-session",
+            review_event=review["id"],
+            to="complete",
+            activate_dependent=["LMEXP-0001"],
+            reason="exact software review passed",
+            idempotency_key="adjudicate-race",
+        )
+        head_reads = iter(["5" * 40, "6" * 40])
+
+        def fake_git(*parts, **_kwargs):
+            if parts[:2] == ("rev-parse", "HEAD"):
+                return next(head_reads)
+            if parts and parts[0] == "rev-parse":
+                return review["payload"]["reviewed_tree"]
+            if parts and parts[0] == "diff":
+                return "program/events/review-work-1.json"
+            if parts[:2] == ("status", "--porcelain"):
+                return ""
+            raise AssertionError(parts)
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="5" * 40
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL, "latest_git_introduced_event", return_value=review
+        ), mock.patch.object(
+            CTL, "packet_role_at_commit", return_value=True
+        ), mock.patch.object(
+            CTL, "run_git", side_effect=fake_git
+        ), mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp)
+        ), mock.patch.object(
+            CTL, "atomic_write_group"
+        ) as write_group, self.assertRaisesRegex(
+            CTL.ProgramError, "HEAD changed after work-adjudication preflight"
+        ):
+            CTL.cmd_lm_work_adjudicate(args)
+        write_group.assert_not_called()
+
+    def test_event_role_authority_uses_historical_packet_not_current_roles(self):
+        event = {
+            "packet": "LM-CORE-RIG",
+            "commit": "1" * 40,
+            "_path": "program/events/historical-role.json",
+        }
+        historical = {"roles": {"built_rig_referee": "old-referee"}}
+        current = {"roles": {"built_rig_referee": "new-referee"}}
+        with mock.patch.object(
+            CTL, "committed_file_bytes", return_value=b"{}"
+        ), mock.patch.object(
+            CTL, "committed_packet_record", return_value=historical
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="2" * 40
+        ):
+            resolved = CTL.packet_record_for_event_role(event, current)
+        self.assertEqual(
+            resolved["roles"]["built_rig_referee"], "old-referee"
+        )
+
+        with mock.patch.object(
+            CTL, "committed_file_bytes", return_value=None
+        ), mock.patch.object(
+            CTL, "committed_packet_record", return_value=None
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="3" * 40
+        ), mock.patch.object(
+            CTL, "run_git", return_value="2" * 40
+        ):
+            resolved = CTL.packet_record_for_event_role(event, current)
+        self.assertIsNone(resolved)
 
     def test_living_mind_work_adjudication_rejects_verdict_drift_and_self_adjudication(self):
         context, _submission, review = self._work_adjudication_fixture()
@@ -1415,6 +1553,8 @@ class ProgramValidationTests(unittest.TestCase):
             ),
         ), mock.patch.object(
             CTL, "coord_home", return_value=Path(tempfile.mkdtemp())
+        ), mock.patch.object(
+            CTL, "load_records", return_value=(context["events"], [])
         ), mock.patch.object(
             CTL,
             "authorize_session",

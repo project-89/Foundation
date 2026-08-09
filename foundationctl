@@ -512,6 +512,7 @@ def run_git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
     return proc.stdout.strip()
 
 
+@functools.lru_cache(maxsize=None)
 def commit_exists(commit: str, cwd: Path = ROOT) -> bool:
     if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
         return False
@@ -760,6 +761,7 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+@functools.lru_cache(maxsize=None)
 def committed_file_bytes(commit: str, path_text: str) -> bytes | None:
     """Return exact file bytes from one commit, or None when it is not a blob."""
     if not commit_exists(commit):
@@ -1445,10 +1447,56 @@ def committed_packet_record(commit: str, packet_id: str) -> dict[str, Any] | Non
     return record if isinstance(record, dict) else None
 
 
-def committed_living_mind_work_record(
-    commit: str, work_id: str
+def packet_record_for_event_role(
+    event: dict[str, Any], current_packet: dict[str, Any] | None = None
 ) -> dict[str, Any] | None:
-    """Load one exact work item from the registry blob at ``commit``."""
+    """Resolve role authority from the event's immutable historical transaction.
+
+    Normal events bind the packet snapshot at ``event.commit``. Exact
+    allowlisted legacy imports bind authority at their own introduction because
+    their ``commit`` names the imported evidence. Only packet creation may
+    otherwise first contain the packet at the event's introduction commit. A
+    still-uncommitted packet-creation transaction may use its prospective packet
+    override; ordinary events never gain authority from later roles.
+    """
+    packet_id = event.get("packet")
+    event_commit = event.get("commit")
+    if isinstance(packet_id, str) and isinstance(event_commit, str):
+        packet_path_text = f"program/packets/{safe_name(packet_id)}.json"
+        packet_bytes = committed_file_bytes(event_commit, packet_path_text)
+        record = committed_packet_record(event_commit, packet_id)
+        if record is not None:
+            return record
+        if packet_bytes is not None:
+            return None
+    else:
+        return None
+    introduction = event_intro_commit(event)
+    if isinstance(introduction, str):
+        if event.get("payload", {}).get("legacy_import") is True:
+            return committed_packet_record(introduction, packet_id)
+        additions = run_git(
+            "log", introduction, "--no-renames", "--diff-filter=A", "--format=%H",
+            "--", packet_path_text, check=False,
+        ).splitlines()
+        packet_introduction = additions[-1] if additions else None
+        if packet_introduction != introduction:
+            return None
+        record = committed_packet_record(introduction, packet_id)
+        if record is not None:
+            return record
+    if (
+        introduction is None
+        and isinstance(current_packet, dict)
+        and event_commit == run_git("rev-parse", "HEAD")
+        and committed_file_bytes(event_commit, packet_path_text) is None
+    ):
+        return current_packet
+    return None
+
+
+def committed_living_mind_work_registry(commit: str) -> dict[str, Any] | None:
+    """Load the exact Living Mind work registry blob at ``commit``."""
     path_text = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
     content = committed_file_bytes(commit, path_text)
     if content is None:
@@ -1459,7 +1507,15 @@ def committed_living_mind_work_record(
         )
     except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
         return None
-    if not isinstance(registry, dict):
+    return registry if isinstance(registry, dict) else None
+
+
+def committed_living_mind_work_record(
+    commit: str, work_id: str
+) -> dict[str, Any] | None:
+    """Load one exact work item from the registry blob at ``commit``."""
+    registry = committed_living_mind_work_registry(commit)
+    if registry is None:
         return None
     rows = [
         row
@@ -4780,6 +4836,66 @@ def living_mind_work_record_sha256(work: dict[str, Any]) -> str:
     return hashlib.sha256(stable_json(work).encode("utf-8")).hexdigest()
 
 
+def prospective_living_mind_work_adjudication(
+    registry: dict[str, Any],
+    work_id: str,
+    queue_state: str,
+    activated_dependents: list[str],
+) -> tuple[dict[str, Any], list[str]]:
+    """Replay the only registry mutation one adjudication may perform."""
+    prospective = copy.deepcopy(registry)
+    errors: list[str] = []
+    if queue_state not in {"complete", "blocked"}:
+        errors.append(f"invalid adjudication target {queue_state!r}")
+        return prospective, errors
+    if not all(isinstance(item, str) and item for item in activated_dependents):
+        errors.append("activated dependent work ids must be nonblank strings")
+        return prospective, errors
+    if len(activated_dependents) != len(set(activated_dependents)):
+        errors.append("activated dependent work ids must be unique")
+        return prospective, errors
+    work_index = living_mind_work_index(prospective)
+    work = work_index.get(work_id)
+    if work is None:
+        errors.append(f"unknown work item {work_id!r}")
+        return prospective, errors
+    if work.get("queue_state") != "submitted":
+        errors.append(
+            f"work {work_id} is {work.get('queue_state')}, expected submitted"
+        )
+        return prospective, errors
+    if activated_dependents and queue_state != "complete":
+        errors.append("blocked work cannot activate dependents")
+        return prospective, errors
+
+    work["queue_state"] = queue_state
+    for dependent_id in activated_dependents:
+        dependent = work_index.get(dependent_id)
+        if dependent is None:
+            errors.append(f"unknown dependent work item {dependent_id!r}")
+            continue
+        if dependent.get("queue_state") != "paused":
+            errors.append(
+                f"dependent {dependent_id} is {dependent.get('queue_state')}, not paused"
+            )
+            continue
+        if work_id not in dependent.get("depends_on", []):
+            errors.append(f"{dependent_id} does not depend on {work_id}")
+            continue
+        incomplete = [
+            dependency
+            for dependency in dependent.get("depends_on", [])
+            if work_index.get(dependency, {}).get("queue_state") != "complete"
+        ]
+        if incomplete:
+            errors.append(
+                f"dependent {dependent_id} still has incomplete dependencies {incomplete}"
+            )
+            continue
+        dependent["queue_state"] = "ready"
+    return prospective, errors
+
+
 def living_mind_work_referee_binding_errors(
     event: dict[str, Any],
     events: dict[str, dict[str, Any]],
@@ -4916,12 +5032,23 @@ def living_mind_work_referee_binding_errors(
         errors.append(f"{label}: submission context binding mismatch")
     if submission.get("actor") == event.get("actor"):
         errors.append(f"{label}: submitter and reviewer must be different actors")
-    if candidate_packet is not None:
+    submission_work = None
+    submission_commit = submission.get("commit")
+    if isinstance(submission_commit, str):
+        submission_work = committed_living_mind_work_record(submission_commit, work_id)
+    if submission_work is not None:
         submission_role = submission_payload.get("role")
-        if submission_role not in set(committed_work.get("claim_roles", []) if committed_work else []):
+        if submission_role not in set(submission_work.get("claim_roles", [])):
             errors.append(f"{label}: submission role is not authorized by the work item")
-        if candidate_packet.get("roles", {}).get(submission_role) != submission.get("actor"):
-            errors.append(f"{label}: submitter role was not assigned at the reviewed commit")
+        submission_packet = packet_record_for_event_role(submission)
+        if (
+            submission_packet is None
+            or submission_packet.get("roles", {}).get(submission_role)
+            != submission.get("actor")
+        ):
+            errors.append(f"{label}: submitter role was not assigned at submission time")
+    else:
+        errors.append(f"{label}: submission work record is absent from historical authority")
     return errors
 
 
@@ -4965,9 +5092,6 @@ def living_mind_work_adjudication_binding_errors(
     if not isinstance(payload.get("reason"), str) or not payload["reason"].strip():
         errors.append(f"{label}: work adjudication requires a nonblank reason")
     work_id = payload.get("work_id")
-    work = living_mind_work_index(registry).get(work_id)
-    if work is None or work.get("packet_id") != event.get("packet"):
-        errors.append(f"{label}: adjudication names unknown or cross-packet work")
 
     reviewed_commit = payload.get("reviewed_commit")
     adjudication_commit = event.get("commit")
@@ -5057,17 +5181,51 @@ def living_mind_work_adjudication_binding_errors(
         errors.append(f"{label}: submitter and adjudicator must be different actors")
 
     activated = payload.get("activated_dependents")
-    if not isinstance(activated, list) or len(activated) != len(set(activated)):
+    if (
+        not isinstance(activated, list)
+        or not all(isinstance(item, str) and item for item in activated)
+        or len(activated) != len(set(activated))
+    ):
         errors.append(f"{label}: activated dependents must be a unique list")
     else:
-        if expected_target != "complete" and activated:
-            errors.append(f"{label}: blocked work cannot activate dependents")
-        work_index = living_mind_work_index(registry)
-        for dependent_id in activated:
-            dependent = work_index.get(dependent_id)
-            if dependent is None or work_id not in dependent.get("depends_on", []):
+        pre_registry = (
+            committed_living_mind_work_registry(adjudication_commit)
+            if isinstance(adjudication_commit, str)
+            else None
+        )
+        introduction = event_intro_commit(event)
+        post_registry = (
+            committed_living_mind_work_registry(introduction)
+            if isinstance(introduction, str)
+            else registry
+        )
+        if pre_registry is None:
+            errors.append(f"{label}: adjudication pre-state registry is absent")
+        elif post_registry is None:
+            errors.append(f"{label}: adjudication introduction registry is absent")
+        elif not isinstance(work_id, str) or expected_target is None:
+            errors.append(f"{label}: adjudication transition cannot be replayed")
+        else:
+            pre_work = living_mind_work_index(pre_registry).get(work_id)
+            if pre_work is None or pre_work.get("packet_id") != event.get("packet"):
                 errors.append(
-                    f"{label}: activated item {dependent_id!r} is not a direct dependent"
+                    f"{label}: adjudication names unknown or cross-packet work"
+                )
+            expected_registry, transition_errors = (
+                prospective_living_mind_work_adjudication(
+                    pre_registry, work_id, expected_target, activated
+                )
+            )
+            errors.extend(
+                f"{label}: registry transition: {error}"
+                for error in transition_errors
+            )
+            if not transition_errors and stable_json(expected_registry) != stable_json(
+                post_registry
+            ):
+                errors.append(
+                    f"{label}: introduction registry does not equal the exact "
+                    "declared adjudication transition"
                 )
     return errors
 
@@ -5488,8 +5646,16 @@ def validate_program(
                         )
                     if role not in policy.get("transition_roles", {}).get(key, []):
                         errors.append(f"{label}: history[{index}] event role {role} cannot perform {key}")
-                    if roles.get(role) != event.get("actor"):
-                        errors.append(f"{label}: history[{index}] event actor is not assigned role {role}")
+                    event_packet = packet_record_for_event_role(event, packet)
+                    if (
+                        event_packet is None
+                        or event_packet.get("roles", {}).get(role)
+                        != event.get("actor")
+                    ):
+                        errors.append(
+                            f"{label}: history[{index}] event actor is not historically "
+                            f"assigned role {role}"
+                        )
                     evidence_spec = policy.get("transition_evidence", {}).get(key)
                     if evidence_spec:
                         evidence_id = payload.get("evidence_event_id")
@@ -5708,10 +5874,15 @@ def validate_program(
         elif not isinstance(payload.get("session"), str):
             errors.append(f"{label}: every non-legacy event requires a bound session id")
         payload_role = payload.get("role") if isinstance(payload, dict) else None
-        event_packet = packets.get(event.get("packet"), {})
-        if payload_role and event_packet.get("roles", {}).get(payload_role) != event.get("actor"):
+        current_event_packet = packets.get(event.get("packet"), {})
+        event_packet = packet_record_for_event_role(event, current_event_packet)
+        if payload_role and (
+            event_packet is None
+            or event_packet.get("roles", {}).get(payload_role) != event.get("actor")
+        ):
             errors.append(
-                f"{label}: event actor {event.get('actor')} is not assigned packet role {payload_role}"
+                f"{label}: event actor {event.get('actor')} was not historically assigned "
+                f"packet role {payload_role}"
             )
         if event.get("kind") == "referee" and isinstance(payload, dict):
             reviewed = payload.get("reviewed_commit")
@@ -9961,12 +10132,13 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
         raise ProgramError("work adjudication reason exceeds 8192 UTF-8 bytes")
     if len(args.activate_dependent) != len(set(args.activate_dependent)):
         raise ProgramError("activated dependent work ids must be unique")
+    requested_activations = sorted(args.activate_dependent)
     home = coord_home()
     request = {
         "work_id": work["id"],
         "review_event": args.review_event,
         "to": args.to,
-        "activate_dependents": sorted(set(args.activate_dependent)),
+        "activate_dependents": requested_activations,
         "reason": args.reason.strip(),
     }
     prior = existing_idempotent_response(
@@ -10047,6 +10219,9 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
         raise ProgramError("reviewer role was not assigned at the review-bound commit")
     if run_git("status", "--porcelain"):
         raise ProgramError("work adjudication requires a clean worktree")
+    preflight_registry_sha256 = sha256_file(LM_WORK_REGISTRY_PATH)
+    preflight_review_content_sha256 = review.get("content_sha256")
+    preflight_submission_content_sha256 = submission.get("content_sha256")
 
     with bus_lock(home):
         prior = existing_idempotent_response(
@@ -10055,6 +10230,58 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
         if prior is not None:
             print(stable_json(prior), end="")
             return 0
+        if run_git("rev-parse", "HEAD") != head:
+            raise ProgramError("HEAD changed after work-adjudication preflight")
+        if run_git("status", "--porcelain"):
+            raise ProgramError("worktree changed after work-adjudication preflight")
+        if sha256_file(LM_WORK_REGISTRY_PATH) != preflight_registry_sha256:
+            raise ProgramError("work registry changed after work-adjudication preflight")
+        fresh_registry = read_json(LM_WORK_REGISTRY_PATH)
+        if stable_json(fresh_registry) != stable_json(registry):
+            raise ProgramError("work registry semantics changed after preflight")
+        fresh_events, fresh_event_errors = load_records(EVENTS_DIR)
+        if fresh_event_errors:
+            raise ProgramError(
+                "event registry changed after work-adjudication preflight: "
+                + " | ".join(fresh_event_errors[:12])
+            )
+        fresh_review = fresh_events.get(args.review_event)
+        fresh_submission = fresh_events.get(payload.get("submission_event_id"))
+        if (
+            fresh_review is None
+            or fresh_review.get("content_sha256") != preflight_review_content_sha256
+            or fresh_review.get("_path") != review.get("_path")
+            or fresh_submission is None
+            or fresh_submission.get("content_sha256")
+            != preflight_submission_content_sha256
+            or fresh_submission.get("_path") != submission.get("_path")
+        ):
+            raise ProgramError(
+                "review or submission event changed after work-adjudication preflight"
+            )
+        if event_intro_commit(fresh_review) != head:
+            raise ProgramError(
+                "work review is no longer introduced by the exact adjudication HEAD"
+            )
+        fresh_reviews = [
+            event
+            for event in fresh_events.values()
+            if event.get("kind") == "referee"
+            and event.get("packet") == work.get("packet_id")
+            and event.get("payload", {}).get("work_id") == work["id"]
+            and event.get("payload", {}).get("submission_event_id")
+            == payload.get("submission_event_id")
+        ]
+        fresh_latest = latest_git_introduced_event(fresh_reviews, ancestor_of=head)
+        if fresh_latest is None or fresh_latest.get("id") != fresh_review.get("id"):
+            raise ProgramError("work review ceased to be the latest causal review")
+        if not packet_role_at_commit(
+            work["packet_id"],
+            fresh_review.get("payload", {}).get("role"),
+            fresh_review.get("actor"),
+            fresh_review.get("commit"),
+        ):
+            raise ProgramError("historical reviewer authority changed after preflight")
         _, session = authorize_session(
             home,
             args.session,
@@ -10066,34 +10293,25 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
             ),
             require_write=True,
         )
-        if session.get("actor") in {review.get("actor"), submission.get("actor")}:
+        if session.get("actor") in {
+            fresh_review.get("actor"), fresh_submission.get("actor")
+        }:
             raise ProgramError("adjudicator must be distinct from submitter and reviewer")
-        prospective = copy.deepcopy(registry)
-        prospective_index = living_mind_work_index(prospective)
-        prospective_index[work["id"]]["queue_state"] = args.to
-        activated: list[str] = []
-        if args.activate_dependent and args.to != "complete":
-            raise ProgramError("dependents may be activated only after complete adjudication")
-        for dependent_id in args.activate_dependent:
-            dependent = prospective_index.get(dependent_id)
-            if dependent is None:
-                raise ProgramError(f"unknown dependent work item {dependent_id}")
-            if dependent.get("queue_state") != "paused":
-                raise ProgramError(
-                    f"dependent {dependent_id} is {dependent.get('queue_state')}, not paused"
-                )
-            if work["id"] not in dependent.get("depends_on", []):
-                raise ProgramError(f"{dependent_id} does not depend on {work['id']}")
-            incomplete = [
-                dep for dep in dependent.get("depends_on", [])
-                if prospective_index.get(dep, {}).get("queue_state") != "complete"
-            ]
-            if incomplete:
-                raise ProgramError(
-                    f"dependent {dependent_id} still has incomplete dependencies {incomplete}"
-                )
-            dependent["queue_state"] = "ready"
-            activated.append(dependent_id)
+        fresh_work = living_mind_work_index(fresh_registry).get(work["id"])
+        if fresh_work is None or fresh_work.get("packet_id") != work.get("packet_id"):
+            raise ProgramError("work identity changed after work-adjudication preflight")
+        prospective, transition_errors = prospective_living_mind_work_adjudication(
+            fresh_registry,
+            work["id"],
+            args.to,
+            requested_activations,
+        )
+        if transition_errors:
+            raise ProgramError(
+                "work adjudication transition is invalid: "
+                + " | ".join(transition_errors)
+            )
+        activated = requested_activations
         registry_errors = living_mind_work_registry_validation_errors(
             prospective,
             read_json(LM_WORK_REGISTRY_SCHEMA_PATH),
@@ -10116,9 +10334,9 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
                 "session": session["id"],
                 "role": session["role"],
                 "decision": "adjudicate_living_mind_work",
-                "work_id": work["id"],
-                "review_event_id": review["id"],
-                "review_event_content_sha256": review["content_sha256"],
+                "work_id": fresh_work["id"],
+                "review_event_id": fresh_review["id"],
+                "review_event_content_sha256": fresh_review["content_sha256"],
                 "submission_event_id": payload["submission_event_id"],
                 "reviewed_commit": reviewed_commit,
                 "reviewed_tree": reviewed_tree,
@@ -10138,9 +10356,9 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
                 "work adjudication event is invalid: " + " | ".join(event_errors)
             )
         response = {
-            "work_id": work["id"],
+            "work_id": fresh_work["id"],
             "queue_state": args.to,
-            "review_event_id": review["id"],
+            "review_event_id": fresh_review["id"],
             "event_id": event["id"],
             "event_path": str(event_path.relative_to(ROOT)),
             "activated_dependents": activated,
