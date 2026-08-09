@@ -1888,6 +1888,16 @@
       "id": "20260809T100742Z-LM-CORE-RIG-handoff-55fb4e78a813",
       "kind": "handoff",
       "path": "program/events/20260809T100742Z-LM-CORE-RIG-handoff-55fb4e78a813.json"
+    },
+    {
+      "id": "20260809T162523Z-LM-CORE-RIG-handoff-3fddb4ae05d0",
+      "kind": "handoff",
+      "path": "program/events/20260809T162523Z-LM-CORE-RIG-handoff-3fddb4ae05d0.json"
+    },
+    {
+      "id": "20260809T162734Z-LM-CORE-RIG-handoff-38e593dd5090",
+      "kind": "handoff",
+      "path": "program/events/20260809T162734Z-LM-CORE-RIG-handoff-38e593dd5090.json"
     }
   ],
   "evidence": {
@@ -6034,14 +6044,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 8005,
+      "bytes": 17769,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "bee194e2fde73d85d38808030417eda9b3c70403",
+      "git_blob_oid": "c6f08ffe9c2133d66b76b5fdca852d73ce303ab9",
       "ledger_record_ids": [],
       "path": "LIVING_MIND.md",
-      "sha256": "522d179b4e72aa0f57380b91b753d1f323263b652fe0ee153d792f98f452a8c5",
+      "sha256": "c3d818766f154c5657333a5936a611eae5e06cb7efc5ef68ae918f706d76b4f1",
       "tracked_at_head": true
     },
     {
@@ -11716,6 +11726,26 @@
       "event_id": "20260809T100742Z-LM-CORE-RIG-handoff-55fb4e78a813",
       "ledger_record_ids": [],
       "path": "program/events/20260809T100742Z-LM-CORE-RIG-handoff-55fb4e78a813.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "3fddb4ae05d0f9d058ceaf6e0b757055ba86581833761001da971e468f6aa978",
+      "event_id": "20260809T162523Z-LM-CORE-RIG-handoff-3fddb4ae05d0",
+      "ledger_record_ids": [],
+      "path": "program/events/20260809T162523Z-LM-CORE-RIG-handoff-3fddb4ae05d0.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "38e593dd50905fa21dc3cd65458990cdefffbae5240e93b3f3aa244cf359acfa",
+      "event_id": "20260809T162734Z-LM-CORE-RIG-handoff-38e593dd5090",
+      "ledger_record_ids": [],
+      "path": "program/events/20260809T162734Z-LM-CORE-RIG-handoff-38e593dd5090.json"
     },
     {
       "bytes": 1050005,

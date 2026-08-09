@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T16:27:34.697033Z",
+  "branch": "codex/lm-command-center-doorway-2026-08-09",
+  "commit": "4481de1802f6a94c8f20fc82dfa6877ce3fc7012",
+  "content_sha256": "38e593dd50905fa21dc3cd65458990cdefffbae5240e93b3f3aa244cf359acfa",
+  "id": "20260809T162734Z-LM-CORE-RIG-handoff-38e593dd5090",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "None for this render-only session."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260809T162727Z-codex-sol-e2b08bb3",
+    "status": "complete",
+    "summary": "Refreshed all four deterministic program views after the committed Living Mind doorway handoff; no source, experiment, claim, or scientific state changed.",
+    "validation": [
+      "Doorway exact precommit strict and render checks passed; fresh independent documentation review PASS; render-only session is closing atomically with its own event and generated views."
+    ]
+  },
+  "schema_version": 1
+}
