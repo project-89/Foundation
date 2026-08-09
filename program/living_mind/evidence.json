@@ -5231,6 +5231,67 @@
         "The complete SU(2) sequence arm is NOT defined here; what remains is a K-order contamination check and is labelled as not a sequence demonstration.",
         "DECLARED VOCABULARY SUBSTITUTION: the relation enum has no 'amends'/'refines'; 'supports' plus 'corrects' carry the LMEV-0058 edge."
       ]
+    },
+    {
+      "id": "LMEV-0060",
+      "title": "RETENTION v1.3 narrows the experiment to STATIC_K_RETENTION and removes a supplied-answer channel",
+      "statement": "The v1.2 design carried three mechanism defects: it invented a six-class extension of a five-codeword alphabet where the historical evidence used six random phase patterns over twenty-four sites; it claimed a value-independent cue where the historical cue carried partial target coordinates and the real safeguard was scoring unseen sites; and its maintenance rule read a pristine sealed copy of K, which is a no-op under current BODY dynamics and, under any eroding dynamics, a hidden backup that rewrites the answer into the carrier without being declared a data parent. v1.3 corrects the task and the cue, removes maintenance from this experiment entirely, defers active maintenance to a separate preregistration requiring a local law that never reads a pristine target-bearing copy, and freezes the remaining statistics and stopping rules. No experiment has run.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "c2280eeb55b3452a969efd104d1b34b8fcef709a",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_3_STATIC_AMENDMENT.md",
+          "git_blob_oid": "e094a988c57d7b93d5c9e24300d5628d4d72f453",
+          "sha256": "c42f97c0604b6cdb8608249b99007120f2871497798a0f6edeb3e72937754639",
+          "bytes": 5941,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [
+        {
+          "type": "corrects",
+          "target": "LMEV-0059"
+        },
+        {
+          "type": "limits",
+          "target": "LMEV-0058"
+        }
+      ],
+      "limitations": [
+        "Design only; no experiment has run and no cited record gains credit.",
+        "CORRECTS v1.2 on three mechanism points: the six-class task did not exist, the cue was not value-independent, and the maintenance rule read a pristine sealed K.",
+        "The removed maintenance rule was a SUPPLIED-ANSWER CHANNEL under eroding dynamics and a no-op under current ones; ACTIVE_K_RETENTION is deferred to a separate preregistration and is NOT an outcome of this experiment.",
+        "The K-order arm remains a contamination check, not a sequence demonstration; SU(2) sequence reading stays deferred to WIRE.",
+        "DECLARED VOCABULARY SUBSTITUTION: the relation enum has no 'amends'/'refines'; 'corrects' and 'limits' carry the edges to LMEV-0059 and LMEV-0058."
+      ]
     }
   ]
 }
