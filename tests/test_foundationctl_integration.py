@@ -47,6 +47,14 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
         )
         shutil.copy2(ROOT / "foundationctl", repo / "foundationctl")
         shutil.copy2(ROOT / "program/policy.json", repo / "program/policy.json")
+        # Current foundationctl treats the sovereign-root identities as part of
+        # every control-plane replay.  This fixture intentionally preserves the
+        # historical packet/event graph, but it must overlay the current roots
+        # registry alongside the current executable, policy, and schemas.
+        shutil.copy2(
+            ROOT / "program/repositories.json",
+            repo / "program/repositories.json",
+        )
         shutil.copytree(
             ROOT / "program/schema",
             repo / "program/schema",
