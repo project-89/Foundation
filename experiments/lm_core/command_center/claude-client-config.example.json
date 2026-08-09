@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "foundation_living_mind": {
+      "type": "stdio",
+      "command": "/ABSOLUTE/MCP_RUNTIME/bin/python",
+      "args": [
+        "/ABSOLUTE/FOUNDATION/experiments/lm_core/command_center/mcp_server.py"
+      ],
+      "env": {
+        "FOUNDATION_SESSION_ID": "ONE_SESSION_ID",
+        "FOUNDATION_WORK_ID": "ONE_WORK_ID",
+        "FOUNDATION_CONTEXT_SHA256": "ONE_CONTEXT_RECEIPT",
+        "PARALLAX_EXECUTION_ID": "ONE_PARALLAX_EXECUTION_ID",
+        "FOUNDATION_PYTHON": "/ABSOLUTE/COHERENCE_LATTICE/.venv/bin/python"
+      }
+    }
+  }
+}

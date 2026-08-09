@@ -24,15 +24,26 @@ FOUNDATION_SESSION_ID
 FOUNDATION_WORK_ID
 FOUNDATION_CONTEXT_SHA256
 PARALLAX_EXECUTION_ID
+FOUNDATION_PYTHON
 ```
 
 One MCP process belongs to one worker. Parallax may schedule processes and PTYs,
 but it does not become scientific authority. Durable claims, evidence, reviews,
 and promotion still pass through Foundation.
 
+The MCP runtime and scientific certificate interpreter are separate bindings.
+The former supplies the optional MCP SDK; `FOUNDATION_PYTHON` names the pinned
+Foundation certificate interpreter. Registered `{foundation_python}` commands
+resolve only to that path, and its exact executable hash enters every receipt.
+
 Direct file and shell tools must be denied by the agent launcher when strict
 command-center mode is enabled. The MCP facade cannot stop a process that still
 has ambient filesystem or shell authority.
+
+`client-config.example.toml` is the Codex stdio shape;
+`claude-client-config.example.json` is the equivalent Claude project-local
+shape. Generate one private launch profile per worker. Do not commit live
+session, context, claim, or execution identifiers.
 
 ## CLI pilot
 

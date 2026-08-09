@@ -9,8 +9,10 @@ packet, work item, authority commit, or context receipt.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import importlib.machinery
+import importlib.metadata
 import json
 import os
 from pathlib import Path
@@ -19,6 +21,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 FOUNDATIONCTL_PATH = ROOT / "foundationctl"
+EXPECTED_MCP_VERSION = "2.0.0"
 
 
 def load_control_plane() -> Any:
@@ -41,6 +44,7 @@ class ServerState:
         self.work_id = required_environment("FOUNDATION_WORK_ID")
         self.context_sha256 = required_environment("FOUNDATION_CONTEXT_SHA256")
         self.execution_id = required_environment("PARALLAX_EXECUTION_ID")
+        self.foundation_python = required_environment("FOUNDATION_PYTHON")
         self.claim_id = os.environ.get("FOUNDATION_CLAIM_ID", "")
         self.context = self.control.validated_living_mind_command_context()
         self.bundle = self.control.living_mind_work_context(self.work_id, self.context)
@@ -60,14 +64,19 @@ class ServerState:
 
 def build_server() -> Any:
     try:
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server import MCPServer
     except ImportError as exc:
         raise RuntimeError(
             "the optional MCP runtime is unavailable; install it outside the Foundation authority tree"
         ) from exc
+    actual_mcp_version = importlib.metadata.version("mcp")
+    if actual_mcp_version != EXPECTED_MCP_VERSION:
+        raise RuntimeError(
+            f"MCP runtime drifted: expected {EXPECTED_MCP_VERSION}, found {actual_mcp_version}"
+        )
 
     state = ServerState()
-    mcp = FastMCP("foundation-living-mind")
+    mcp = MCPServer("foundation-living-mind", version="1")
 
     @mcp.tool()
     def foundation_status() -> dict[str, Any]:
@@ -97,6 +106,20 @@ def build_server() -> Any:
             state.scoped_key(idempotency_key),
         )
         state.claim_id = response["id"]
+        return response
+
+    @mcp.tool()
+    def work_register(record: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
+        """Register one validated, creditless work item under this packet authority."""
+        response = state.control.register_living_mind_work(
+            state.context,
+            state.require_claim(),
+            state.session_id,
+            state.context_sha256,
+            record,
+            state.scoped_key(idempotency_key),
+        )
+        state.claim_id = ""
         return response
 
     @mcp.tool()
@@ -134,7 +157,9 @@ def build_server() -> Any:
         )
 
     @mcp.tool()
-    def patch_apply(patch: str, idempotency_key: str) -> dict[str, Any]:
+    def patch_apply(
+        patch: str, preimages: dict[str, str], idempotency_key: str
+    ) -> dict[str, Any]:
         """Apply one bounded text-only patch through the active claim and lease."""
         return state.control.apply_living_mind_patch(
             state.context,
@@ -142,6 +167,7 @@ def build_server() -> Any:
             state.session_id,
             state.context_sha256,
             patch,
+            preimages,
             state.scoped_key(idempotency_key),
         )
 
@@ -155,6 +181,7 @@ def build_server() -> Any:
             state.context_sha256,
             command_id,
             state.scoped_key(idempotency_key),
+            python_executable=state.foundation_python,
         )
 
     @mcp.tool()
@@ -175,25 +202,72 @@ def build_server() -> Any:
 
 
 def self_check() -> int:
-    control = load_control_plane()
+    load_control_plane()
     expected = {
         "FOUNDATION_SESSION_ID",
         "FOUNDATION_WORK_ID",
         "FOUNDATION_CONTEXT_SHA256",
         "PARALLAX_EXECUTION_ID",
+        "FOUNDATION_PYTHON",
     }
     source = Path(__file__).read_text(encoding="utf-8")
     if any(name not in source for name in expected):
         raise RuntimeError("MCP immutable launch bindings drifted")
-    if "actor" in {
-        "path", "handle", "query", "patch", "command_id", "status", "summary", "idempotency_key"
-    }:
-        raise RuntimeError("caller-controlled identity entered the MCP surface")
+    tree = ast.parse(source)
+    tool_arguments: dict[str, list[str]] = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        is_tool = any(
+            isinstance(decorator, ast.Call)
+            and isinstance(decorator.func, ast.Attribute)
+            and decorator.func.attr == "tool"
+            for decorator in node.decorator_list
+        )
+        if is_tool:
+            if node.args.vararg is not None or node.args.kwarg is not None:
+                raise RuntimeError(f"MCP tool {node.name} exposes variadic arguments")
+            tool_arguments[node.name] = [
+                argument.arg
+                for argument in (
+                    *node.args.posonlyargs,
+                    *node.args.args,
+                    *node.args.kwonlyargs,
+                )
+            ]
+    expected_arguments = {
+        "foundation_status": [],
+        "experiment_context": [],
+        "work_claim": ["idempotency_key"],
+        "work_register": ["record", "idempotency_key"],
+        "source_read": ["path", "handle", "start_line", "end_line"],
+        "source_search": ["query", "path", "max_results"],
+        "patch_apply": ["patch", "preimages", "idempotency_key"],
+        "command_run": ["command_id", "idempotency_key"],
+        "work_release": ["status", "summary", "idempotency_key"],
+    }
+    if tool_arguments != expected_arguments:
+        raise RuntimeError(
+            f"MCP tool surface drifted: expected={expected_arguments} actual={tool_arguments}"
+        )
+    forbidden_identity_arguments = {
+        "actor", "provider", "model", "packet", "session", "session_id", "work_id",
+        "authority_commit", "authority_tree", "context_sha256", "claim_id", "root", "cwd", "argv",
+    }
+    exposed = {
+        f"{tool}.{argument}"
+        for tool, arguments in tool_arguments.items()
+        for argument in arguments
+        if argument in forbidden_identity_arguments
+    }
+    if exposed:
+        raise RuntimeError(f"caller-controlled identity entered the MCP surface: {sorted(exposed)}")
     manifest = {
         "server_source_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
         "foundationctl_sha256": hashlib.sha256(FOUNDATIONCTL_PATH.read_bytes()).hexdigest(),
+        "expected_mcp_version": EXPECTED_MCP_VERSION,
         "tools": [
-            "foundation_status", "experiment_context", "work_claim", "source_read",
+            "foundation_status", "experiment_context", "work_claim", "work_register", "source_read",
             "source_search", "patch_apply", "command_run", "work_release",
         ],
         "scientific_execution_enabled": False,

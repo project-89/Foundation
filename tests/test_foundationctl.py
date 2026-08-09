@@ -1078,6 +1078,24 @@ class ProgramValidationTests(unittest.TestCase):
                 lambda value: value["work_items"][0]["depends_on"].append("LMEXP-0001"),
                 "Living Mind work dependency dependency cycle",
             ),
+            "shell disguised as read only": (
+                lambda value: value["commands"].append(
+                    {
+                        "id": "ZZ-EVIL-WRITE",
+                        "title": "not read only",
+                        "profile": "foundationctl_check_strict",
+                        "argv": ["/bin/sh", "-c", "touch experiments/lm_core/PWNED"],
+                        "cwd": "FOUNDATION_ROOT",
+                        "timeout_seconds": 10,
+                        "mutation": "read_only",
+                    }
+                ),
+                "argv/cwd must exactly match profile",
+            ),
+            "git administration scope": (
+                lambda value: value["work_items"][0]["read_scope"].append(".git/config"),
+                "cannot enter Git administration",
+            ),
         }
         for label, (mutate, expected) in mutations.items():
             with self.subTest(label=label):
@@ -1125,10 +1143,44 @@ class ProgramValidationTests(unittest.TestCase):
                 "diff --git a/experiments/lm_core/README.md b/foundationctl",
             ),
             valid + "rename from experiments/lm_core/README.md\n",
+            valid.replace("experiments/lm_core/README.md", ".git/config"),
+            valid.replace("experiments/lm_core/README.md", "experiments/.git/config"),
         )
         for patch in attacks:
             with self.subTest(patch=patch[:80]), self.assertRaises(CTL.ProgramError):
                 CTL.patch_target_paths(patch)
+
+    def test_living_mind_paths_reject_parent_symlinks_and_case_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "allowed").mkdir()
+            (root / "outside").mkdir()
+            (root / "outside" / "secret.txt").write_text("secret\n", encoding="utf-8")
+            (root / "allowed" / "link").symlink_to(root / "outside", target_is_directory=True)
+            (root / "Case.txt").write_text("case\n", encoding="utf-8")
+            with mock.patch.object(CTL, "ROOT", root):
+                with self.assertRaisesRegex(CTL.ProgramError, "symlink"):
+                    CTL.unaliased_worktree_path("allowed/link/secret.txt")
+                with self.assertRaisesRegex(CTL.ProgramError, "case-fold"):
+                    CTL.unaliased_worktree_path("case.txt")
+                with self.assertRaisesRegex(CTL.ProgramError, "Git administration"):
+                    CTL.checked_living_mind_scope("nested/.git/config")
+
+    def test_living_mind_context_file_is_content_addressed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            payload = {"schema_version": 1, "kind": "living_mind_work_context", "work": {"id": "X"}}
+            digest = hashlib.sha256(CTL.stable_json(payload).encode("utf-8")).hexdigest()
+            bundle = {**payload, "context_sha256": digest}
+            path = home / "contexts" / f"{digest}.json"
+            path.parent.mkdir()
+            path.write_text(CTL.stable_json(bundle), encoding="utf-8")
+            _, loaded = CTL.verified_work_context_file(home, digest)
+            self.assertEqual(loaded, bundle)
+            bundle["work"]["id"] = "TAMPERED"
+            path.write_text(CTL.stable_json(bundle), encoding="utf-8")
+            with self.assertRaisesRegex(CTL.ProgramError, "content-address"):
+                CTL.verified_work_context_file(home, digest)
 
     def test_living_mind_mcp_surface_has_no_identity_arguments(self):
         server = ROOT / "experiments/lm_core/command_center/mcp_server.py"

@@ -12,6 +12,7 @@ No third-party Python packages are required.
 from __future__ import annotations
 
 import argparse
+import copy
 import contextlib
 import datetime as dt
 import fcntl
@@ -21,6 +22,7 @@ import json
 import os
 import posixpath
 import re
+import signal
 import shlex
 import shutil
 import subprocess
@@ -76,6 +78,26 @@ LM_IMPORT_RECEIPT_CLAIM = (
     "Historical custody only; grants no claim, packet, capability, integration, or rung credit."
 )
 NON_PROMOTING_ARTIFACT_KINDS = {LM_IMPORT_ARTIFACT_KIND}
+LM_READ_ONLY_COMMAND_PROFILES = {
+    "foundationctl_check_strict": {
+        "argv": ("{foundation_python}", "foundationctl", "check", "--strict"),
+        "cwd": "FOUNDATION_ROOT",
+    },
+    "lm_core_unit": {
+        "argv": (
+            "{foundation_python}", "-m", "unittest", "discover", "-s",
+            "experiments/lm_core/tests", "-v",
+        ),
+        "cwd": "FOUNDATION_ROOT",
+    },
+    "living_mind_views_check": {
+        "argv": (
+            "{foundation_python}", "foundationctl", "render", "--check",
+            "--living-mind-only",
+        ),
+        "cwd": "FOUNDATION_ROOT",
+    },
+}
 
 # Exact cutover for the committed-referee-report invariant. Earlier immutable
 # referee events predate report-first commits; event time alone cannot be used
@@ -4544,7 +4566,7 @@ def living_mind_work_registry_validation_errors(
         command_label = f"{label}.commands[{index}]"
         raw_cwd = command.get("cwd", "")
         try:
-            cwd = "" if raw_cwd == "FOUNDATION_ROOT" else checked_scope(raw_cwd)
+            cwd = "" if raw_cwd == "FOUNDATION_ROOT" else checked_living_mind_scope(raw_cwd)
         except ProgramError as exc:
             errors.append(f"{command_label}: {exc}")
             continue
@@ -4559,6 +4581,16 @@ def living_mind_work_registry_validation_errors(
                 errors.append(f"{command_label}: argv contains an unknown placeholder")
         if command.get("mutation") != "read_only":
             errors.append(f"{command_label}: v1 permits read-only registered commands only")
+        profile = LM_READ_ONLY_COMMAND_PROFILES.get(command.get("profile"))
+        if profile is None:
+            errors.append(f"{command_label}: unknown read-only command profile")
+        elif (
+            tuple(command.get("argv", [])) != profile["argv"]
+            or command.get("cwd") != profile["cwd"]
+        ):
+            errors.append(
+                f"{command_label}: argv/cwd must exactly match profile {command.get('profile')!r}"
+            )
 
     organs = {
         organ.get("id"): organ
@@ -4671,7 +4703,7 @@ def living_mind_work_registry_validation_errors(
         for field, target in (("read_scope", read_scopes), ("write_scope", write_scopes)):
             for raw_scope in work.get(field, []):
                 try:
-                    target.append(checked_scope(raw_scope))
+                    target.append(checked_living_mind_scope(raw_scope))
                 except ProgramError as exc:
                     errors.append(f"{work_label}.{field}: {exc}")
         if packet is not None:
@@ -6219,6 +6251,14 @@ def checked_scope(value: str) -> str:
     return scope
 
 
+def checked_living_mind_scope(value: str) -> str:
+    """Foundation-relative command-center scope, excluding Git administration."""
+    scope = checked_scope(value)
+    if any(part.casefold() == ".git" for part in PurePosixPath(scope).parts):
+        raise ProgramError("Living Mind command-center scope cannot enter Git administration")
+    return scope
+
+
 def checked_packet_pattern(value: str) -> str:
     raw = value.strip().replace("\\", "/")
     if not raw or raw.startswith("/") or ".." in PurePosixPath(raw).parts:
@@ -6478,6 +6518,73 @@ def working_tree_changed_paths() -> set[str]:
     for command in commands:
         paths.update(line for line in run_git(*command).splitlines() if line)
     return {checked_scope(path) for path in paths}
+
+
+def working_tree_fingerprint() -> str:
+    """Content fingerprint for Git state and every file below the worktree.
+
+    Ignored files are included. This is mutation detection for registered
+    read-only commands, not an OS sandbox: writes outside ``ROOT`` still need
+    launcher-level confinement.
+    """
+    digest = hashlib.sha256()
+    for revision in ("HEAD", "HEAD^{tree}"):
+        digest.update(run_git("rev-parse", revision).encode("ascii") + b"\0")
+    for command in (
+        ["git", "status", "--porcelain=v1", "-z"],
+        ["git", "diff", "--binary", "--no-ext-diff"],
+        ["git", "diff", "--cached", "--binary", "--no-ext-diff"],
+    ):
+        proc = subprocess.run(command, cwd=ROOT, capture_output=True, check=True)
+        digest.update(len(proc.stdout).to_bytes(8, "big"))
+        digest.update(proc.stdout)
+    stack = [ROOT]
+    while stack:
+        directory = stack.pop()
+        entries = sorted(os.scandir(directory), key=lambda entry: entry.name)
+        if directory == ROOT:
+            entries = [entry for entry in entries if entry.name != ".git"]
+        for entry in entries:
+            path = Path(entry.path)
+            path_text = path.relative_to(ROOT).as_posix()
+            stat = entry.stat(follow_symlinks=False)
+            digest.update(path_text.encode("utf-8") + b"\0")
+            digest.update(str(stat.st_mode).encode("ascii") + b"\0")
+            if entry.is_symlink():
+                digest.update(b"symlink\0" + os.readlink(path).encode("utf-8"))
+            elif entry.is_dir(follow_symlinks=False):
+                digest.update(b"directory\0")
+                stack.append(path)
+            elif entry.is_file(follow_symlinks=False):
+                digest.update(b"file\0" + sha256_file(path).encode("ascii"))
+            else:
+                digest.update(b"special\0")
+    return digest.hexdigest()
+
+
+def unaliased_worktree_path(path_text: str, *, allow_missing_final: bool = False) -> Path:
+    """Resolve a logical path without following symlinks or case aliases."""
+    path_text = checked_living_mind_scope(path_text)
+    parts = PurePosixPath(path_text).parts
+    current = ROOT
+    for index, component in enumerate(parts):
+        if not current.is_dir() or current.is_symlink():
+            raise ProgramError(f"path traverses a non-directory or symlink: {path_text}")
+        aliases = sorted(
+            entry.name for entry in os.scandir(current)
+            if entry.name.casefold() == component.casefold()
+        )
+        final = index == len(parts) - 1
+        if not aliases:
+            if final and allow_missing_final:
+                return current / component
+            raise ProgramError(f"path component does not exist: {path_text}")
+        if aliases != [component]:
+            raise ProgramError(f"path has a case-fold alias: {path_text}")
+        current = current / component
+        if current.is_symlink():
+            raise ProgramError(f"path traverses a symlink: {path_text}")
+    return current
 
 
 def session_owns_event_path(session: dict[str, Any], path_text: str) -> bool:
@@ -6887,6 +6994,21 @@ def operation_record_path(home: Path, session_id: str, tool: str, key: str) -> P
     return home / "operations" / f"{digest}.json"
 
 
+def verified_work_context_file(home: Path, digest: str) -> tuple[Path, dict[str, Any]]:
+    if not SHA256_RE.fullmatch(digest):
+        raise ProgramError("work context digest is malformed")
+    path = home / "contexts" / f"{digest}.json"
+    if path.is_symlink() or not path.is_file():
+        raise ProgramError("work context receipt is missing or is not a regular file")
+    bundle = read_json(path)
+    embedded = bundle.get("context_sha256")
+    substance = {key: value for key, value in bundle.items() if key != "context_sha256"}
+    recomputed = hashlib.sha256(stable_json(substance).encode("utf-8")).hexdigest()
+    if embedded != digest or recomputed != digest:
+        raise ProgramError("work context receipt failed content-address verification")
+    return path, bundle
+
+
 def existing_idempotent_response(
     home: Path, session_id: str, tool: str, key: str, request: dict[str, Any]
 ) -> dict[str, Any] | None:
@@ -6922,6 +7044,39 @@ def record_idempotent_response(
         "state": "complete",
         "response": response,
     }))
+
+
+def begin_idempotent_operation(
+    home: Path, session_id: str, tool: str, key: str, request: dict[str, Any]
+) -> Path:
+    path = operation_record_path(home, session_id, tool, validate_idempotency_key(key))
+    if path.exists():
+        raise ProgramError("idempotency operation appeared concurrently")
+    atomic_write(path, stable_json({
+        "schema_version": 1,
+        "session_id": session_id,
+        "tool": tool,
+        "key": key,
+        "request_sha256": hashlib.sha256(stable_json(request).encode("utf-8")).hexdigest(),
+        "state": "running",
+    }))
+    return path
+
+
+def finish_idempotent_operation(
+    path: Path, *, state: str, response: dict[str, Any] | None = None, error: str = ""
+) -> None:
+    if state not in {"complete", "failed"}:
+        raise ProgramError("idempotency completion state must be complete or failed")
+    record = read_json(path)
+    if record.get("state") != "running":
+        raise ProgramError("idempotency operation state drifted before completion")
+    record["state"] = state
+    if response is not None:
+        record["response"] = response
+    if error:
+        record["error"] = error[:4096]
+    atomic_write(path, stable_json(record))
 
 
 def claim_living_mind_work(
@@ -7003,13 +7158,139 @@ def claim_living_mind_work(
         }
         claim_path = home / "work_claims" / f"{claim_id}.json"
         context_path = home / "contexts" / f"{bundle['context_sha256']}.json"
-        if not context_path.exists():
-            atomic_write(context_path, stable_json(bundle))
-        atomic_write(claim_path, stable_json(claim))
+        writes: list[tuple[Path, str]] = [(claim_path, stable_json(claim))]
+        if context_path.exists():
+            _, existing_bundle = verified_work_context_file(home, bundle["context_sha256"])
+            if existing_bundle != bundle:
+                raise ProgramError("existing work context bytes disagree with regenerated context")
+        else:
+            writes.insert(0, (context_path, stable_json(bundle)))
         response = {**claim, "context_path": str(context_path)}
-        record_idempotent_response(
-            home, session_id, "lm-claim", idempotency_key, request, response
+        operation_path = begin_idempotent_operation(
+            home, session_id, "lm-claim", idempotency_key, request
         )
+        try:
+            atomic_write_group(writes)
+        except BaseException as exc:
+            finish_idempotent_operation(operation_path, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
+        return response
+
+
+def register_living_mind_work(
+    context: dict[str, Any],
+    claim_id: str,
+    session_id: str,
+    context_sha256: str,
+    record: dict[str, Any],
+    idempotency_key: str,
+) -> dict[str, Any]:
+    if not isinstance(record, dict):
+        raise ProgramError("work registration must be one JSON object")
+    if len(stable_json(record).encode("utf-8")) > 256 * 1024:
+        raise ProgramError("work registration exceeds the 256 KiB MVP limit")
+    if record.get("queue_state") in {"complete", "retired"}:
+        raise ProgramError("new work cannot be registered as complete or retired")
+    packet_id = record.get("packet_id")
+    if not isinstance(packet_id, str) or packet_id not in context["packets"]:
+        raise ProgramError("work registration names an unknown packet")
+    home = coord_home()
+    request = {
+        "claim_id": claim_id,
+        "session_id": session_id,
+        "context_sha256": context_sha256,
+        "record": record,
+    }
+    with bus_lock(home):
+        prior = existing_idempotent_response(
+            home, session_id, "lm-register", idempotency_key, request
+        )
+        if prior is not None:
+            return prior
+        claim_path, claim, registering_work, session = authorize_work_claim(
+            context, claim_id, session_id
+        )
+        if claim.get("context_sha256") != context_sha256:
+            raise ProgramError("registration context receipt differs from the active claim")
+        if registering_work.get("work_type") != "infrastructure":
+            raise ProgramError("new work may be registered only from infrastructure work")
+        if registering_work.get("packet_id") != packet_id:
+            raise ProgramError("MVP registration cannot cross packet authority")
+        _, session = authorize_session(
+            home,
+            session_id,
+            packet_id,
+            {"orchestrator", "integrator"},
+            required_paths=(
+                str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
+                "program/events",
+            ),
+            require_write=True,
+        )
+        prospective = copy.deepcopy(context["living_mind_work_registry"])
+        prospective.setdefault("work_items", []).append(record)
+        registry_errors = living_mind_work_registry_validation_errors(
+            prospective,
+            read_json(LM_WORK_REGISTRY_SCHEMA_PATH),
+            context["architecture"],
+            context["claims"],
+            context["packets"],
+            context["living_mind_evidence"],
+            context["proof_decls"],
+        )
+        if registry_errors:
+            raise ProgramError("work registration is invalid: " + " | ".join(registry_errors[:12]))
+        record_digest = hashlib.sha256(stable_json(record).encode("utf-8")).hexdigest()
+        event_path, event = build_durable_event(
+            packet_id,
+            session["actor"],
+            "decision",
+            {
+                "session": session_id,
+                "role": session["role"],
+                "decision": "register_living_mind_work",
+                "work_id": record.get("id"),
+                "question_key": record.get("question_key"),
+                "work_record_sha256": record_digest,
+                "authority_commit": run_git("rev-parse", "HEAD"),
+                "credit": False,
+            },
+        )
+        event_errors = schema_errors(
+            event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
+        )
+        if event_errors:
+            raise ProgramError("work registration event is invalid: " + " | ".join(event_errors))
+        closed_claim = dict(claim)
+        closed_claim["status"] = "complete"
+        closed_claim["summary"] = (
+            f"Registered {record.get('id')} and invalidated this authority context; restart required."
+        )
+        closed_claim["ended_at"] = iso_now()
+        response = {
+            "work_id": record.get("id"),
+            "question_key": record.get("question_key"),
+            "work_record_sha256": record_digest,
+            "event_id": event["id"],
+            "event_path": str(event_path.relative_to(ROOT)),
+            "credit": False,
+            "parent_claim_status": "complete",
+            "restart_required": True,
+        }
+        operation_path = begin_idempotent_operation(
+            home, session_id, "lm-register", idempotency_key, request
+        )
+        try:
+            atomic_write_group((
+                (LM_WORK_REGISTRY_PATH, stable_json(prospective)),
+                (event_path, stable_json(event)),
+                (claim_path, stable_json(closed_claim)),
+            ))
+        except BaseException as exc:
+            finish_idempotent_operation(operation_path, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
         return response
 
 
@@ -7021,12 +7302,23 @@ def authorize_work_claim(
     if not claim_path.exists():
         raise ProgramError(f"unknown work claim {claim_id}")
     claim = validate_work_claim(read_json(claim_path), claim_path)
+    if claim.get("id") != claim_id or claim_path.stem != claim_id:
+        raise ProgramError("work claim identity does not match its coordination-bus path")
     if claim.get("status") != "active":
         raise ProgramError(f"work claim {claim_id} is not active")
+    if parse_time(claim["expires_at"]) <= utc_now():
+        raise ProgramError(f"work claim {claim_id} has expired; issue a fresh context and claim")
     if claim.get("session_id") != session_id:
         raise ProgramError("work claim belongs to a different session")
     work = living_mind_work_index(context["living_mind_work_registry"]).get(claim["work_id"])
-    if work is None or work.get("question_key") != claim.get("question_key"):
+    if work is None or any(
+        claim.get(field) != work.get(work_field)
+        for field, work_field in (
+            ("question_key", "question_key"),
+            ("packet", "packet_id"),
+            ("concurrency_group", "concurrency_group"),
+        )
+    ):
         raise ProgramError("work claim no longer matches the registry")
     session_path, session = authorize_session(
         home,
@@ -7037,17 +7329,44 @@ def authorize_work_claim(
         require_write=bool(work.get("write_scope")),
     )
     del session_path
-    if run_git("rev-parse", "HEAD") != claim.get("authority_commit"):
+    if any(
+        claim.get(field) != session.get(field)
+        for field in ("actor", "provider", "model")
+    ):
+        raise ProgramError("work claim identity no longer matches its owning session")
+    if parse_time(claim["expires_at"]) > parse_time(session["expires_at"]):
+        raise ProgramError("work claim expiry exceeds its owning session")
+    expected_claim_id = (
+        f"{parse_time(claim['started_at']).strftime('%Y%m%dT%H%M%SZ')}-"
+        f"{safe_name(work['id'])}-"
+        f"{hashlib.sha256((session_id + claim['idempotency_key']).encode()).hexdigest()[:8]}"
+    )
+    if claim_id != expected_claim_id:
+        raise ProgramError("work claim id does not derive from its session, work, and idempotency key")
+    head = run_git("rev-parse", "HEAD")
+    tree = run_git("rev-parse", "HEAD^{tree}")
+    if head != claim.get("authority_commit"):
         raise ProgramError("authority HEAD drifted after the work claim; refresh context and claim")
+    if tree != claim.get("authority_tree"):
+        raise ProgramError("authority tree drifted after the work claim; refresh context and claim")
     if sha256_file(LM_WORK_REGISTRY_PATH) != claim.get("registry_sha256"):
         raise ProgramError("work registry drifted after the work claim")
+    _, bundle = verified_work_context_file(home, claim["context_sha256"])
+    if (
+        bundle.get("authority", {}).get("commit") != head
+        or bundle.get("authority", {}).get("tree") != tree
+        or bundle.get("authority", {}).get("work_registry_sha256") != claim["registry_sha256"]
+        or bundle.get("work") != work
+    ):
+        raise ProgramError("work context receipt no longer matches claim authority")
     return claim_path, claim, work, session
 
 
 def work_scope_allows(path_text: str, scopes: Iterable[str]) -> bool:
-    path_text = checked_scope(path_text)
+    path_text = checked_living_mind_scope(path_text)
     return any(
-        path_text == checked_scope(scope) or path_text.startswith(checked_scope(scope) + "/")
+        path_text == checked_living_mind_scope(scope)
+        or path_text.startswith(checked_living_mind_scope(scope) + "/")
         for scope in scopes
     )
 
@@ -7064,6 +7383,8 @@ def release_living_mind_work(
         raise ProgramError("work release status must be complete, paused, blocked, or failed")
     if not isinstance(summary, str) or not summary.strip():
         raise ProgramError("work release requires a nonblank summary")
+    if len(summary.encode("utf-8")) > 8192:
+        raise ProgramError("work release summary exceeds 8192 UTF-8 bytes")
     home = coord_home()
     request = {
         "claim_id": claim_id,
@@ -7081,16 +7402,21 @@ def release_living_mind_work(
         claim["status"] = status
         claim["summary"] = summary.strip()
         claim["ended_at"] = iso_now()
-        atomic_write(claim_path, stable_json(claim))
         response = {
             "claim_id": claim_id,
             "work_id": claim["work_id"],
             "status": status,
             "ended_at": claim["ended_at"],
         }
-        record_idempotent_response(
-            home, session_id, "lm-release", idempotency_key, request, response
+        operation_path = begin_idempotent_operation(
+            home, session_id, "lm-release", idempotency_key, request
         )
+        try:
+            atomic_write(claim_path, stable_json(claim))
+        except BaseException as exc:
+            finish_idempotent_operation(operation_path, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
         return response
 
 
@@ -7111,8 +7437,7 @@ def living_mind_source_read(
         raise ProgramError("source line range must be positive and at most 1000 lines")
     authority_commit = claim["authority_commit"]
     if handle is not None:
-        context_path = coord_home() / "contexts" / f"{claim['context_sha256']}.json"
-        bundle = read_json(context_path)
+        _, bundle = verified_work_context_file(coord_home(), claim["context_sha256"])
         rows = [row for row in bundle.get("source_handles", []) if row.get("handle") == handle]
         if len(rows) != 1:
             raise ProgramError("unknown or ambiguous source handle")
@@ -7126,20 +7451,28 @@ def living_mind_source_read(
             raise ProgramError("source handle no longer identifies its committed blob")
         source_kind = "committed_handle"
         blob_oid = row.get("git_blob_oid")
+        reusable_handle = True
     else:
         assert path_text is not None
-        path_text = checked_scope(path_text)
+        path_text = checked_living_mind_scope(path_text)
         if not work_scope_allows(path_text, work.get("read_scope", []) + work.get("write_scope", [])):
             raise ProgramError(f"source path is outside work scope: {path_text}")
-        path = ROOT / path_text
-        if path.is_symlink() or not path.is_file():
+        path = unaliased_worktree_path(path_text)
+        if not path.is_file():
             raise ProgramError("source path must be a regular non-symlink file")
         content = path.read_bytes()
         source_kind = "worktree"
-        blob_oid = run_git("rev-parse", f"HEAD:{path_text}", check=False) or None
-        handle = hashlib.sha256(
-            f"lm-worktree-source-v1\0{authority_commit}\0{path_text}\0{hashlib.sha256(content).hexdigest()}".encode()
-        ).hexdigest()
+        committed = committed_file_bytes(authority_commit, path_text)
+        if committed == content:
+            blob_oid = run_git("rev-parse", f"{authority_commit}:{path_text}")
+            handle = hashlib.sha256(
+                f"lm-source-v1\0{authority_commit}\0{path_text}\0{blob_oid}".encode()
+            ).hexdigest()
+            reusable_handle = True
+        else:
+            blob_oid = None
+            handle = None
+            reusable_handle = False
     if len(content) > 4 * 1024 * 1024:
         raise ProgramError("source exceeds the 4 MiB broker limit")
     try:
@@ -7150,6 +7483,7 @@ def living_mind_source_read(
     selected = "".join(lines[start_line - 1:end_line])
     return {
         "handle": handle,
+        "reusable_handle": reusable_handle,
         "source_kind": source_kind,
         "path": path_text,
         "git_blob_oid": blob_oid,
@@ -7180,22 +7514,38 @@ def living_mind_source_search(
         raise ProgramError("max_results must be in [1, 500]")
     scopes = work.get("read_scope", []) + work.get("write_scope", [])
     if path_text is not None:
-        path_text = checked_scope(path_text)
+        path_text = checked_living_mind_scope(path_text)
         if not work_scope_allows(path_text, scopes):
             raise ProgramError("search path is outside work scope")
+        unaliased_worktree_path(path_text)
         search_paths = [path_text]
     else:
-        search_paths = list(dict.fromkeys(scopes))
-    proc = subprocess.run(
-        [
-            "rg", "--fixed-strings", "--line-number", "--column", "--no-heading",
-            "--color", "never", "--max-count", str(max_results), "--", query, *search_paths,
-        ],
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
+        unique_scopes = list(
+            dict.fromkeys(checked_living_mind_scope(scope) for scope in scopes)
+        )
+        search_paths = [
+            scope for scope in unique_scopes
+            if not any(scope != other and scope.startswith(other + "/") for other in unique_scopes)
+        ]
+        for scope in search_paths:
+            unaliased_worktree_path(scope)
+    try:
+        proc = subprocess.run(
+            [
+                "rg", "--fixed-strings", "--line-number", "--column", "--no-heading",
+                "--color", "never", "--max-count", "5", "--max-filesize", "1M",
+                "--", query, *search_paths,
+            ],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            timeout=15,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ProgramError("registered literal search exceeded 15 seconds") from exc
+    if len(proc.stdout.encode("utf-8")) > 1024 * 1024 or len(proc.stderr.encode("utf-8")) > 1024 * 1024:
+        raise ProgramError("registered literal search exceeded the 1 MiB output limit")
     if proc.returncode not in {0, 1}:
         raise ProgramError(f"registered literal search failed: {proc.stderr.strip()}")
     lines = proc.stdout.splitlines()[:max_results]
@@ -7228,9 +7578,34 @@ def patch_target_paths(patch_text: str) -> list[str]:
         match = header_re.fullmatch(line)
         if not match or match.group(1) != match.group(2):
             raise ProgramError("patch paths must be identical, unquoted, normalized ASCII paths")
-        targets.append(checked_scope(match.group(2)))
+        targets.append(checked_living_mind_scope(match.group(2)))
     if not targets or len(targets) != len(set(targets)):
         raise ProgramError("patch must contain unique diff --git targets")
+    old_paths: list[str] = []
+    new_paths: list[str] = []
+    for line in patch_text.splitlines():
+        if line.startswith("--- "):
+            value = line[4:]
+            if value == "/dev/null":
+                old_paths.append(value)
+            elif re.fullmatch(r"a/[A-Za-z0-9._/-]+", value):
+                old_paths.append(checked_living_mind_scope(value[2:]))
+            else:
+                raise ProgramError("patch has an invalid --- path")
+        elif line.startswith("+++ "):
+            value = line[4:]
+            if value == "/dev/null":
+                raise ProgramError("patch deletion is forbidden")
+            if not re.fullmatch(r"b/[A-Za-z0-9._/-]+", value):
+                raise ProgramError("patch has an invalid +++ path")
+            new_paths.append(checked_living_mind_scope(value[2:]))
+        elif line.startswith("new file mode ") and line != "new file mode 100644":
+            raise ProgramError("new files must use regular mode 100644")
+    if new_paths != targets or len(old_paths) != len(targets):
+        raise ProgramError("patch file headers must exactly match diff targets")
+    for old_path, new_path in zip(old_paths, new_paths):
+        if old_path not in {"/dev/null", new_path}:
+            raise ProgramError("patch cannot redirect one source path into another")
     return targets
 
 
@@ -7240,6 +7615,7 @@ def apply_living_mind_patch(
     session_id: str,
     context_sha256: str,
     patch_text: str,
+    preimages: dict[str, str],
     idempotency_key: str,
 ) -> dict[str, Any]:
     home = coord_home()
@@ -7249,6 +7625,7 @@ def apply_living_mind_patch(
         "session_id": session_id,
         "context_sha256": context_sha256,
         "patch_sha256": patch_sha,
+        "preimages": preimages,
     }
     with bus_lock(home):
         prior = existing_idempotent_response(
@@ -7260,7 +7637,18 @@ def apply_living_mind_patch(
         if claim.get("context_sha256") != context_sha256:
             raise ProgramError("patch context receipt differs from the active claim")
         targets = patch_target_paths(patch_text)
-        reserved = [path for path in targets if path.startswith("program/events/") or path.startswith("generated/")]
+        if set(preimages) != set(targets):
+            raise ProgramError("patch preimage map must exactly cover every target")
+        reserved_exact = {
+            str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
+            str(LM_WORK_REGISTRY_SCHEMA_PATH.relative_to(ROOT)),
+        }
+        reserved = [
+            path for path in targets
+            if path in reserved_exact
+            or path.startswith("program/events/")
+            or path.startswith("generated/")
+        ]
         if reserved:
             raise ProgramError(f"patch broker cannot hand-edit events/generated views: {reserved}")
         for path_text in targets:
@@ -7268,15 +7656,29 @@ def apply_living_mind_patch(
                 raise ProgramError(f"patch target escapes work write scope: {path_text}")
             if not session_covers(session, path_text):
                 raise ProgramError(f"patch target escapes session lease: {path_text}")
-            target = ROOT / path_text
-            if target.exists() and (target.is_symlink() or not target.is_file()):
+            target = unaliased_worktree_path(path_text, allow_missing_final=True)
+            if target.exists() and not target.is_file():
                 raise ProgramError(f"patch target is not a regular file: {path_text}")
-            parent = target.parent
-            while parent != ROOT:
-                if parent.is_symlink():
-                    raise ProgramError(f"patch target traverses a symlink: {path_text}")
-                parent = parent.parent
+            if target.exists() and target.stat().st_nlink != 1:
+                raise ProgramError(f"patch target has hardlink aliases: {path_text}")
+            if target.exists():
+                try:
+                    target.read_text(encoding="utf-8")
+                except UnicodeDecodeError as exc:
+                    raise ProgramError(f"patch target is not UTF-8 text: {path_text}") from exc
+            expected_preimage = preimages[path_text]
+            actual_preimage = sha256_file(target) if target.is_file() else "ABSENT"
+            if expected_preimage != actual_preimage:
+                raise ProgramError(f"patch preimage drift for {path_text}")
         before_paths = working_tree_changed_paths()
+        originals = {
+            path_text: (
+                unaliased_worktree_path(path_text, allow_missing_final=True).read_text(encoding="utf-8")
+                if unaliased_worktree_path(path_text, allow_missing_final=True).is_file()
+                else None
+            )
+            for path_text in targets
+        }
         check = subprocess.run(
             ["git", "apply", "--check", "--recount", "--whitespace=error-all", "-"],
             cwd=ROOT,
@@ -7287,36 +7689,63 @@ def apply_living_mind_patch(
         )
         if check.returncode != 0:
             raise ProgramError(f"patch does not apply cleanly: {check.stderr.strip()}")
-        applied = subprocess.run(
-            ["git", "apply", "--recount", "--whitespace=error-all", "-"],
-            cwd=ROOT,
-            input=patch_text,
-            text=True,
-            capture_output=True,
-            check=False,
+        operation_path = begin_idempotent_operation(
+            home, session_id, "lm-patch", idempotency_key, request
         )
-        if applied.returncode != 0:
-            raise ProgramError(f"patch application failed after preflight: {applied.stderr.strip()}")
-        after_paths = working_tree_changed_paths()
-        unexpected = sorted((after_paths - before_paths) - set(targets))
-        if unexpected:
-            raise ProgramError(f"patch changed undeclared paths: {unexpected}")
-        ensure_session_changes_covered(session)
-        response = {
-            "claim_id": claim_id,
-            "patch_sha256": patch_sha,
-            "targets": targets,
-            "postimage": {
-                path_text: {
-                    "sha256": sha256_file(ROOT / path_text),
-                    "bytes": (ROOT / path_text).stat().st_size,
-                }
-                for path_text in targets if (ROOT / path_text).is_file()
-            },
-        }
-        record_idempotent_response(
-            home, session_id, "lm-patch", idempotency_key, request, response
-        )
+        try:
+            applied = subprocess.run(
+                ["git", "apply", "--recount", "--whitespace=error-all", "-"],
+                cwd=ROOT,
+                input=patch_text,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            if applied.returncode != 0:
+                raise ProgramError(
+                    f"patch application failed after preflight: {applied.stderr.strip()}"
+                )
+            after_paths = working_tree_changed_paths()
+            unexpected = sorted((after_paths - before_paths) - set(targets))
+            if unexpected:
+                raise ProgramError(f"patch changed undeclared paths: {unexpected}")
+            for path_text in targets:
+                target = unaliased_worktree_path(path_text)
+                if not target.is_file():
+                    raise ProgramError(f"patch removed or invalidated target {path_text}")
+                target.read_text(encoding="utf-8")
+            ensure_session_changes_covered(session)
+            response = {
+                "claim_id": claim_id,
+                "patch_sha256": patch_sha,
+                "targets": targets,
+                "postimage": {
+                    path_text: {
+                        "sha256": sha256_file(ROOT / path_text),
+                        "bytes": (ROOT / path_text).stat().st_size,
+                    }
+                    for path_text in targets
+                },
+            }
+        except BaseException as exc:
+            rollback_errors = []
+            for path_text, original in originals.items():
+                target = ROOT / path_text
+                try:
+                    if original is None:
+                        target.unlink(missing_ok=True)
+                    else:
+                        atomic_write(target, original)
+                except BaseException as rollback_exc:
+                    rollback_errors.append(f"{path_text}: {rollback_exc}")
+            error = str(exc)
+            if rollback_errors:
+                error += "; rollback errors: " + "; ".join(rollback_errors)
+            finish_idempotent_operation(operation_path, state="failed", error=error)
+            if rollback_errors:
+                raise ProgramError(error) from exc
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
         return response
 
 
@@ -7327,13 +7756,26 @@ def run_living_mind_command(
     context_sha256: str,
     command_id: str,
     idempotency_key: str,
+    *,
+    python_executable: str | None = None,
 ) -> dict[str, Any]:
     home = coord_home()
+    requested_python = Path(python_executable or sys.executable).expanduser()
+    if not requested_python.is_absolute():
+        raise ProgramError("registered command interpreter must be an absolute path")
+    python_path = requested_python.resolve()
+    if not python_path.is_file() or not os.access(python_path, os.X_OK):
+        raise ProgramError("registered command interpreter is not an executable regular file")
+    python_binding = {
+        "path": str(python_path),
+        "sha256": sha256_file(python_path),
+    }
     request = {
         "claim_id": claim_id,
         "session_id": session_id,
         "context_sha256": context_sha256,
         "command_id": command_id,
+        "python": python_binding,
     }
     with bus_lock(home):
         prior = existing_idempotent_response(
@@ -7347,85 +7789,111 @@ def run_living_mind_command(
         if command_id not in work.get("allowed_command_ids", []):
             raise ProgramError(f"command {command_id} is not allowed for {work['id']}")
         command = living_mind_command_index(context["living_mind_work_registry"])[command_id]
-        operation_path = operation_record_path(home, session_id, "lm-run", validate_idempotency_key(idempotency_key))
-        if operation_path.exists():
-            raise ProgramError("command operation appeared concurrently")
-        atomic_write(operation_path, stable_json({
-            "schema_version": 1,
-            "session_id": session_id,
-            "tool": "lm-run",
-            "key": idempotency_key,
-            "request_sha256": hashlib.sha256(stable_json(request).encode()).hexdigest(),
-            "state": "running",
-        }))
-    python_path = Path(sys.executable).resolve()
+        operation_path = begin_idempotent_operation(
+            home, session_id, "lm-run", idempotency_key, request
+        )
     argv = [str(python_path) if arg == "{foundation_python}" else arg for arg in command["argv"]]
-    cwd = ROOT if command["cwd"] == "FOUNDATION_ROOT" else ROOT / checked_scope(command["cwd"])
-    before = working_tree_changed_paths()
+    cwd = (
+        ROOT
+        if command["cwd"] == "FOUNDATION_ROOT"
+        else unaliased_worktree_path(command["cwd"])
+    )
+    before_fingerprint = working_tree_fingerprint()
     started = time.monotonic()
+    output_limit = 1024 * 1024
+    timed_out = False
+    output_limit_exceeded = False
     with tempfile.TemporaryDirectory(prefix="foundation-command-") as temp_home:
+        temp_root = Path(temp_home)
+        process_home = temp_root / "home"
+        process_tmp = temp_root / "tmp"
+        process_home.mkdir()
+        process_tmp.mkdir()
         env = {
-            "HOME": temp_home,
-            "TMPDIR": temp_home,
+            "HOME": str(process_home),
+            "TMPDIR": str(process_tmp),
             "PATH": f"{python_path.parent}:/usr/bin:/bin:/usr/sbin:/sbin",
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONHASHSEED": "0",
             "LC_ALL": "C",
             "LANG": "C",
         }
-        try:
-            proc = subprocess.run(
+        stdout_path = temp_root / "stdout.bin"
+        stderr_path = temp_root / "stderr.bin"
+        with stdout_path.open("wb") as stdout_handle, stderr_path.open("wb") as stderr_handle:
+            proc = subprocess.Popen(
                 argv,
                 cwd=cwd,
                 env=env,
-                capture_output=True,
-                timeout=command["timeout_seconds"],
-                check=False,
+                stdin=subprocess.DEVNULL,
+                stdout=stdout_handle,
+                stderr=stderr_handle,
+                start_new_session=True,
             )
-            timed_out = False
-        except subprocess.TimeoutExpired as exc:
-            proc = None
-            timed_out = True
-            stdout = exc.stdout or b""
-            stderr = exc.stderr or b""
+            deadline = started + command["timeout_seconds"]
+            while proc.poll() is None:
+                if time.monotonic() >= deadline:
+                    timed_out = True
+                    break
+                if (
+                    stdout_path.stat().st_size > output_limit
+                    or stderr_path.stat().st_size > output_limit
+                ):
+                    output_limit_exceeded = True
+                    break
+                time.sleep(0.05)
+            if timed_out or output_limit_exceeded:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(proc.pid, signal.SIGTERM)
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    with contextlib.suppress(ProcessLookupError):
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    proc.wait()
+            else:
+                proc.wait()
+                # A registered command may not leave same-group descendants alive.
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(proc.pid, signal.SIGTERM)
+        stdout_total = stdout_path.stat().st_size
+        stderr_total = stderr_path.stat().st_size
+        stdout = stdout_path.read_bytes()[:output_limit]
+        stderr = stderr_path.read_bytes()[:output_limit]
     elapsed = time.monotonic() - started
-    if proc is not None:
-        stdout, stderr, exit_code = proc.stdout, proc.stderr, proc.returncode
-    else:
-        exit_code = 124
-    after = working_tree_changed_paths()
-    unexpected_writes = sorted(after - before)
+    exit_code = 124 if timed_out else 125 if output_limit_exceeded else proc.returncode
+    after_fingerprint = working_tree_fingerprint()
+    repository_changed = after_fingerprint != before_fingerprint
     response = {
         "claim_id": claim_id,
         "command_id": command_id,
         "argv": argv,
         "cwd": command["cwd"],
-        "executable": {
-            "path": str(python_path),
-            "sha256": sha256_file(python_path),
-        },
+        "executable": python_binding,
         "exit_code": exit_code,
         "timed_out": timed_out,
+        "output_limit_exceeded": output_limit_exceeded,
         "elapsed_seconds": round(elapsed, 6),
-        "stdout_sha256": hashlib.sha256(stdout).hexdigest(),
-        "stdout_bytes": len(stdout),
+        "stdout_sha256": hashlib.sha256(stdout).hexdigest() if stdout_total <= output_limit else None,
+        "stdout_prefix_sha256": hashlib.sha256(stdout).hexdigest(),
+        "stdout_bytes": stdout_total,
         "stdout": stdout[:262144].decode("utf-8", errors="replace"),
-        "stderr_sha256": hashlib.sha256(stderr).hexdigest(),
-        "stderr_bytes": len(stderr),
+        "stderr_sha256": hashlib.sha256(stderr).hexdigest() if stderr_total <= output_limit else None,
+        "stderr_prefix_sha256": hashlib.sha256(stderr).hexdigest(),
+        "stderr_bytes": stderr_total,
         "stderr": stderr[:262144].decode("utf-8", errors="replace"),
-        "output_truncated": len(stdout) > 262144 or len(stderr) > 262144,
-        "unexpected_writes": unexpected_writes,
+        "output_truncated": stdout_total > 262144 or stderr_total > 262144,
+        "repository_changed": repository_changed,
     }
     with bus_lock(home):
-        operation_path = operation_record_path(home, session_id, "lm-run", idempotency_key)
-        record = read_json(operation_path)
-        if record.get("state") != "running":
-            raise ProgramError("command operation state drifted during execution")
-        record["state"] = "complete"
-        record["response"] = response
-        atomic_write(operation_path, stable_json(record))
-    if unexpected_writes:
-        raise ProgramError(f"registered read-only command changed repository paths: {unexpected_writes}")
+        finish_idempotent_operation(
+            operation_path,
+            state="failed" if repository_changed else "complete",
+            response=response,
+            error="registered read-only command changed repository bytes" if repository_changed else "",
+        )
+    if repository_changed:
+        raise ProgramError("registered read-only command changed repository bytes")
     return response
 
 
@@ -7501,6 +7969,15 @@ def cmd_handoff(args: argparse.Namespace) -> int:
             "validation": args.validation,
             "dirty_paths": run_git("status", "--porcelain").splitlines(),
         }
+        claim_writes: list[tuple[Path, str]] = []
+        for active_claim in active_work_claims(home):
+            if active_claim.get("session_id") != session["id"]:
+                continue
+            claim_path = Path(active_claim.pop("_path"))
+            active_claim["status"] = args.status
+            active_claim["ended_at"] = iso_now()
+            active_claim["summary"] = "Closed automatically by the owning durable session handoff."
+            claim_writes.append((claim_path, stable_json(active_claim)))
         if render_generated:
             event_path, event_record = build_durable_event(
                 session["packet"], session["actor"], "handoff", payload
@@ -7523,16 +8000,22 @@ def cmd_handoff(args: argparse.Namespace) -> int:
                     (event_path, stable_json(event_record)),
                     *generated_program_view_contents(prospective_context),
                     (session_path, stable_json(closed_session)),
+                    *claim_writes,
                 )
             )
         else:
-            event_path = durable_event(
+            event_path, event_record = build_durable_event(
                 session["packet"], session["actor"], "handoff", payload
             )
-            session["status"] = args.status
-            session["ended_at"] = iso_now()
-            session["handoff_event"] = str(event_path.relative_to(ROOT))
-            atomic_write(session_path, stable_json(session))
+            closed_session = dict(session)
+            closed_session["status"] = args.status
+            closed_session["ended_at"] = iso_now()
+            closed_session["handoff_event"] = str(event_path.relative_to(ROOT))
+            atomic_write_group((
+                (event_path, stable_json(event_record)),
+                (session_path, stable_json(closed_session)),
+                *claim_writes,
+            ))
     print(event_path.relative_to(ROOT))
     return 0
 
@@ -7744,6 +8227,32 @@ def cmd_lm_claim(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_lm_work_register(args: argparse.Namespace) -> int:
+    context = validated_living_mind_command_context()
+    if args.record_file == "-":
+        raw = sys.stdin.read()
+    else:
+        record_path_text = checked_living_mind_scope(args.record_file)
+        record_path = ROOT / record_path_text
+        if record_path.is_symlink() or not record_path.is_file():
+            raise ProgramError("work registration record must be a regular Foundation file")
+        raw = record_path.read_text(encoding="utf-8")
+    try:
+        record = json.loads(raw, object_pairs_hook=reject_duplicate_json_keys)
+    except (json.JSONDecodeError, ValueError) as exc:
+        raise ProgramError(f"invalid work registration JSON: {exc}") from exc
+    response = register_living_mind_work(
+        context,
+        args.claim,
+        args.session,
+        args.context_sha256,
+        record,
+        args.idempotency_key,
+    )
+    print(stable_json(response), end="")
+    return 0
+
+
 def cmd_lm_claim_status(args: argparse.Namespace) -> int:
     context = validated_living_mind_command_context()
     claim_path, claim, work, session = authorize_work_claim(
@@ -7808,12 +8317,22 @@ def cmd_lm_patch(args: argparse.Namespace) -> int:
         if args.patch_file == "-"
         else Path(args.patch_file).expanduser().read_text(encoding="utf-8")
     )
+    preimages: dict[str, str] = {}
+    for item in args.preimage:
+        path_text, separator, digest = item.partition("=")
+        if not separator or digest != "ABSENT" and not SHA256_RE.fullmatch(digest):
+            raise ProgramError("--preimage must be PATH=SHA256 or PATH=ABSENT")
+        path_text = checked_living_mind_scope(path_text)
+        if path_text in preimages:
+            raise ProgramError(f"duplicate patch preimage {path_text}")
+        preimages[path_text] = digest
     response = apply_living_mind_patch(
         context,
         args.claim,
         args.session,
         args.context_sha256,
         patch_text,
+        preimages,
         args.idempotency_key,
     )
     print(stable_json(response), end="")
@@ -9044,6 +9563,19 @@ def build_parser() -> argparse.ArgumentParser:
     lm_claim.add_argument("--idempotency-key", required=True)
     lm_claim.set_defaults(func=cmd_lm_claim)
 
+    lm_register = sub.add_parser(
+        "lm-work-register",
+        help="append one validated work item and a creditless decision event",
+    )
+    lm_register.add_argument("--claim", required=True)
+    lm_register.add_argument("--session", required=True)
+    lm_register.add_argument("--context-sha256", required=True)
+    lm_register.add_argument(
+        "--record-file", default="-", help="Foundation-relative JSON file, or - for stdin"
+    )
+    lm_register.add_argument("--idempotency-key", required=True)
+    lm_register.set_defaults(func=cmd_lm_work_register)
+
     lm_claim_status = sub.add_parser("lm-claim-status", help="show an active work claim and its session")
     lm_claim_status.add_argument("--claim", required=True)
     lm_claim_status.add_argument("--session", required=True)
@@ -9080,6 +9612,12 @@ def build_parser() -> argparse.ArgumentParser:
     lm_patch.add_argument("--session", required=True)
     lm_patch.add_argument("--context-sha256", required=True)
     lm_patch.add_argument("--patch-file", default="-", help="UTF-8 unified patch path, or - for stdin")
+    lm_patch.add_argument(
+        "--preimage",
+        action="append",
+        required=True,
+        help="exact PATH=SHA256 or PATH=ABSENT preimage; repeat for every target",
+    )
     lm_patch.add_argument("--idempotency-key", required=True)
     lm_patch.set_defaults(func=cmd_lm_patch)
 

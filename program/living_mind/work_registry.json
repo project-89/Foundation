@@ -11,6 +11,7 @@
       "cwd": "FOUNDATION_ROOT",
       "id": "LM-CHECK-STRICT",
       "mutation": "read_only",
+      "profile": "foundationctl_check_strict",
       "timeout_seconds": 180,
       "title": "Validate the complete Foundation program registry"
     },
@@ -27,6 +28,7 @@
       "cwd": "FOUNDATION_ROOT",
       "id": "LM-CORE-UNIT",
       "mutation": "read_only",
+      "profile": "lm_core_unit",
       "timeout_seconds": 300,
       "title": "Run the deterministic Living Mind core unit suite"
     },
@@ -41,6 +43,7 @@
       "cwd": "FOUNDATION_ROOT",
       "id": "LM-VIEWS-CHECK",
       "mutation": "read_only",
+      "profile": "living_mind_views_check",
       "timeout_seconds": 180,
       "title": "Check the generated Living Mind authority views"
     }
