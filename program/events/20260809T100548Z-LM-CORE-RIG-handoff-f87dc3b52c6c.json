@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T10:05:48.969271Z",
+  "branch": "codex/lm-command-center-mvp-2026-08-08",
+  "commit": "a05f06efd426d47e77fb6c9f17a91935048cedf6",
+  "content_sha256": "f87dc3b52c6c239c4d4ffa84be9542991e0bb9ba6bbb243ef7db2bde6682c6b5",
+  "id": "20260809T100548Z-LM-CORE-RIG-handoff-f87dc3b52c6c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "A separately leased render-only session must refresh all generated views, then run one fresh exact full CI; advance main only on ALL GATES PASS. Research remains paused."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260809T100028Z-codex-sol-f63053a4",
+    "status": "complete",
+    "summary": "Full-CI diagnostic on 031b592 reached 65/65 unit tests green, then exposed two integration fixture failures before production assertions: historical clone_fixture omitted newly required program/repositories.json. Diagnostic log sealed 43011 bytes mode 0444 SHA dc3eb57c. Narrow repair a05f06e overlays the current roots registry alongside current foundationctl, policy, and schemas. Exact two regressions now PASS in 190.935s.",
+    "validation": [
+      "Two named causal integration regressions PASS; git diff --check PASS; no production control semantics changed."
+    ]
+  },
+  "schema_version": 1
+}
