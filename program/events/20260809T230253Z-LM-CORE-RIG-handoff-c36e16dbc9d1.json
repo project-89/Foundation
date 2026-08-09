@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-09T23:02:53.388887Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "ace59b8060aca45ba85a90c90fa931db1c2156b6",
+  "content_sha256": "c36e16dbc9d1622724b48d74532532a3adc43fc36fd81ab7b42e7a98b0ea784a",
+  "id": "20260809T230253Z-LM-CORE-RIG-handoff-c36e16dbc9d1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "The newly assigned builder may claim LMEXP-0001, capture exact context, and author the v1.4 amendment alone. No runner, pilot, or scoring-seed execution until a fresh contract review passes."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260809T230101Z-codex-sol-46999735",
+    "status": "complete",
+    "summary": "Transferred only the LM-CORE-RIG builder role from archived Fable custody to the dedicated codex-retention-builder-v1-4 actor and replaced the stale import-bridge next action with the released RETENTION v1.4 prereg-only sequence. Historical author identity is unchanged.",
+    "validation": [
+      "Packet JSON valid; strict PASS 30 claims/19 packets/455 events/18 organs/255 Lean nodes; no experiment, evidence, claim, rung, or packet-stage mutation."
+    ]
+  },
+  "schema_version": 1
+}
