@@ -159,7 +159,8 @@
           "LMEV-0051",
           "LMEV-0058",
           "LMEV-0059",
-          "LMEV-0060"
+          "LMEV-0060",
+          "LMEV-0061"
         ],
         "id": "RETENTION",
         "name": "Task-relevant retention",
@@ -174,7 +175,8 @@
               "LMEV-0047",
               "LMEV-0058",
               "LMEV-0059",
-              "LMEV-0060"
+              "LMEV-0060",
+              "LMEV-0061"
             ],
             "id": "RETENTION-1"
           },
@@ -1968,6 +1970,11 @@
       "id": "20260809T231122Z-LM-CORE-RIG-handoff-71fac4b4d004",
       "kind": "handoff",
       "path": "program/events/20260809T231122Z-LM-CORE-RIG-handoff-71fac4b4d004.json"
+    },
+    {
+      "id": "20260809T233038Z-LM-CORE-RIG-handoff-da99faf41e27",
+      "kind": "handoff",
+      "path": "program/events/20260809T233038Z-LM-CORE-RIG-handoff-da99faf41e27.json"
     }
   ],
   "evidence": {
@@ -1978,14 +1985,14 @@
       "rung": 0
     },
     "disposition_counts": {
-      "mixed": 29,
+      "mixed": 30,
       "negative": 15,
       "positive": 9,
       "retracted": 3,
       "void": 4
     },
     "path": "program/living_mind/evidence.json",
-    "record_count": 60,
+    "record_count": 61,
     "record_ids": [
       "LMEV-0001",
       "LMEV-0002",
@@ -2046,7 +2053,8 @@
       "LMEV-0057",
       "LMEV-0058",
       "LMEV-0059",
-      "LMEV-0060"
+      "LMEV-0060",
+      "LMEV-0061"
     ],
     "source_objects": [
       {
@@ -5301,6 +5309,17 @@
         "repository": "FOUNDATION",
         "role": "preregistration",
         "sha256": "c42f97c0604b6cdb8608249b99007120f2871497798a0f6edeb3e72937754639"
+      },
+      {
+        "bytes": 16060,
+        "commit": "92f24840c4b87d629575da5ac398723c257e6da8",
+        "git_blob_oid": "f5c5789474249a7da6624d859d92dba64413cf47",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_4_EXECUTABLE_CLOSURE.md",
+        "record_id": "LMEV-0061",
+        "repository": "FOUNDATION",
+        "role": "preregistration",
+        "sha256": "f5fdf7c5ea627d4ffefbee98a53ffb80481c27b1175ab90cfbcc28ea611c0dab"
       }
     ],
     "unassigned_record_ids": [
@@ -8571,6 +8590,20 @@
       ],
       "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_3_STATIC_AMENDMENT.md",
       "sha256": "c42f97c0604b6cdb8608249b99007120f2871497798a0f6edeb3e72937754639",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 16060,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "f5c5789474249a7da6624d859d92dba64413cf47",
+      "ledger_record_ids": [
+        "LMEV-0061"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_4_EXECUTABLE_CLOSURE.md",
+      "sha256": "f5fdf7c5ea627d4ffefbee98a53ffb80481c27b1175ab90cfbcc28ea611c0dab",
       "tracked_at_head": true
     },
     {
@@ -11967,6 +12000,16 @@
       "event_id": "20260809T231122Z-LM-CORE-RIG-handoff-71fac4b4d004",
       "ledger_record_ids": [],
       "path": "program/events/20260809T231122Z-LM-CORE-RIG-handoff-71fac4b4d004.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "da99faf41e27a1ef311411f3d50a181f6edd8b251beea9f181bc06df33632588",
+      "event_id": "20260809T233038Z-LM-CORE-RIG-handoff-da99faf41e27",
+      "ledger_record_ids": [],
+      "path": "program/events/20260809T233038Z-LM-CORE-RIG-handoff-da99faf41e27.json"
     },
     {
       "bytes": 1050005,
@@ -37636,25 +37679,25 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 243734,
+      "bytes": 247706,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "a49d49d4afd56dedbdfe35ca81e426274b29bce4",
+      "git_blob_oid": "949f61cb911ac8d4dd482fa0bfda8c2f7526ed3b",
       "ledger_record_ids": [],
       "path": "program/living_mind/evidence.json",
-      "sha256": "013a66136ca0446a8dc47486b7b6529e40547aab8c25cc2902465e724f072352",
+      "sha256": "a174620c6195e78ae3d379780451338df6d748b6ae140ff920b45da981eb0a23",
       "tracked_at_head": true
     },
     {
-      "bytes": 7527,
+      "bytes": 7550,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "a929e7b1bee7d695360aeb608001ce9838376d67",
+      "git_blob_oid": "f9047349f4a8c3f7b321fc8752d732253e37827e",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "44011100d817216631b56c031db6c1c17e7feec7eefb31c81c1a0844a28df1e2",
+      "sha256": "7fdf9589914c2859b4852f8d48d724c0e757b8dce5490962bba357af28623aef",
       "tracked_at_head": true
     },
     {
@@ -39624,6 +39667,13 @@
         "LMEV-0060"
       ],
       "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_3_STATIC_AMENDMENT.md"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0061"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_4_EXECUTABLE_CLOSURE.md"
     },
     {
       "cited": true,
