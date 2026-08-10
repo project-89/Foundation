@@ -1054,6 +1054,32 @@ class ProgramValidationTests(unittest.TestCase):
             type(self)._living_mind_command_context_cache = context
         return copy.deepcopy(context)
 
+    def _submitted_living_mind_work_context_fixture(self):
+        """Build the historical submitted-state fixture these lifecycle tests need.
+
+        The canonical registry legitimately advances over time.  Lifecycle unit
+        tests must construct their own pre-adjudication state instead of
+        inheriting whatever state LMWORK-0001 has reached at current HEAD.
+        """
+        context = self._living_mind_command_context_fixture()
+        work_index = CTL.living_mind_work_index(
+            context["living_mind_work_registry"]
+        )
+        work_index["LMWORK-0001"]["queue_state"] = "submitted"
+        work_index["LMEXP-0001"]["queue_state"] = "paused"
+        return context
+
+    def _contextual_work_registry_reader(self, context):
+        """Read the synthetic registry while preserving all other real fixtures."""
+        original_read_json = CTL.read_json
+
+        def read(path):
+            if Path(path) == CTL.LM_WORK_REGISTRY_PATH:
+                return copy.deepcopy(context["living_mind_work_registry"])
+            return original_read_json(path)
+
+        return read
+
     def test_living_mind_work_registry_rejects_duplicate_or_unbound_questions(self):
         mutations = {
             "duplicate question": (
@@ -1308,7 +1334,7 @@ class ProgramValidationTests(unittest.TestCase):
             trusted_executor.validate_request_shape(request)
 
     def _work_adjudication_fixture(self):
-        context = self._living_mind_command_context_fixture()
+        context = self._submitted_living_mind_work_context_fixture()
         submission = next(
             event for event in context["events"].values()
             if event.get("payload", {}).get("decision") == "submit_living_mind_work"
@@ -1558,7 +1584,7 @@ class ProgramValidationTests(unittest.TestCase):
         )
 
     def test_living_mind_work_review_binds_latest_submission_and_stays_creditless(self):
-        context = self._living_mind_command_context_fixture()
+        context = self._submitted_living_mind_work_context_fixture()
         submission = next(
             event for event in context["events"].values()
             if event.get("payload", {}).get("decision") == "submit_living_mind_work"
@@ -1665,6 +1691,10 @@ class ProgramValidationTests(unittest.TestCase):
             CTL, "load_records", return_value=(context["events"], [])
         ), mock.patch.object(
             CTL,
+            "read_json",
+            side_effect=self._contextual_work_registry_reader(context),
+        ), mock.patch.object(
+            CTL,
             "authorize_session",
             return_value=(
                 Path(tmp) / "session.json",
@@ -1676,6 +1706,8 @@ class ProgramValidationTests(unittest.TestCase):
             ),
         ), mock.patch.object(
             CTL, "atomic_write_group", side_effect=capture_writes
+        ), mock.patch.object(
+            CTL, "living_mind_work_registry_validation_errors", return_value=[]
         ), mock.patch.object(
             CTL, "living_mind_work_adjudication_binding_errors", return_value=[]
         ), redirect_stdout(StringIO()):
@@ -1866,6 +1898,10 @@ class ProgramValidationTests(unittest.TestCase):
             CTL, "coord_home", return_value=Path(tempfile.mkdtemp())
         ), mock.patch.object(
             CTL, "load_records", return_value=(context["events"], [])
+        ), mock.patch.object(
+            CTL,
+            "read_json",
+            side_effect=self._contextual_work_registry_reader(context),
         ), mock.patch.object(
             CTL,
             "authorize_session",
