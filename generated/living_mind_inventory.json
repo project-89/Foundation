@@ -1994,6 +1994,11 @@
       "id": "20260810T034634Z-LM-CORE-RIG-handoff-413155645ad9",
       "kind": "handoff",
       "path": "program/events/20260810T034634Z-LM-CORE-RIG-handoff-413155645ad9.json"
+    },
+    {
+      "id": "20260810T080703Z-LM-CORE-RIG-handoff-6862d5e8ec78",
+      "kind": "handoff",
+      "path": "program/events/20260810T080703Z-LM-CORE-RIG-handoff-6862d5e8ec78.json"
     }
   ],
   "evidence": {
@@ -12924,6 +12929,16 @@
       "event_id": "20260810T034634Z-LM-CORE-RIG-handoff-413155645ad9",
       "ledger_record_ids": [],
       "path": "program/events/20260810T034634Z-LM-CORE-RIG-handoff-413155645ad9.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "6862d5e8ec781183df65bc6e520a3c62e8be98af52a28ce3c098ba33160ab747",
+      "event_id": "20260810T080703Z-LM-CORE-RIG-handoff-6862d5e8ec78",
+      "ledger_record_ids": [],
+      "path": "program/events/20260810T080703Z-LM-CORE-RIG-handoff-6862d5e8ec78.json"
     },
     {
       "bytes": 1050005,
@@ -38593,25 +38608,25 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 268771,
+      "bytes": 279615,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "ba449bbde1bbda329944bc781e2f4d72a5fda5c9",
+      "git_blob_oid": "0e10032fe6f478ac1e0117bc3d1ae37de77b4c2d",
       "ledger_record_ids": [],
       "path": "program/living_mind/evidence.json",
-      "sha256": "a07e62ad87550e588f6faf305a8c29944e144fbae1f3f8e57e319d532fe0bbb0",
+      "sha256": "7e4c579ceff314d11af99371312bc8b6641366d5eab126894e5c760eb3e4948f",
       "tracked_at_head": true
     },
     {
-      "bytes": 7632,
+      "bytes": 7750,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "e026251e0500a6558c7eeb47c0bab919043c8c81",
+      "git_blob_oid": "a475b3f88d1e0773b2cae757a91edc6129e13d0f",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "57787e513cca35e834da94b9fcb96fbf600896007a971418f0478b681cb578eb",
+      "sha256": "ffcd07ec9cb123627cb2eb220dbc2e43e540e7d002fa2321ff3119505c8e3fa2",
       "tracked_at_head": true
     },
     {
