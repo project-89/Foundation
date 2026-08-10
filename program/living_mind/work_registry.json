@@ -885,6 +885,71 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A content-bound intake surface can preserve user-supplied observations, hypotheses, experiment ideas, and formalization proposals as typed, creditless, non-authorizing records without launching or validating them."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "An intake record is scientific evidence, an accepted design, a verified fact, a claim transition, or permission to execute work.",
+        "The recorder may silently convert an idea into a runnable work item, mutate a claim or rung, or infer authority from persuasive prose.",
+        "A mapping to an organ, rung, claim, theorem, or prior result establishes that the incoming statement is true."
+      ],
+      "handoff_requirements": [
+        "Deliver an append-only typed intake registry and schema with authority=user_supplied_unadjudicated, credit=false, and action_authorized=false structurally fixed.",
+        "Add a narrow lm-intake-record command and MCP tool that only content-binds, atomizes, maps, and queues; it must expose no run, claim, evidence, review, or promotion surface.",
+        "Test duplicate detection, contradiction flags, source-span binding, absolute-path rejection, missing-byte rejection, supplied-answer risk capture, and attempted credit or action escalation.",
+        "Record conversion to executable work only by a later distinct registrar event; preserve the original intake bytes and every declined or superseded atom."
+      ],
+      "id": "LMWORK-0011",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:INTAKE_RECORDER_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Any intake path can grant credit, launch a command, create an experiment result, adjudicate, promote, or mutate claim state.",
+        "Source bytes, byte count, SHA-256, provenance label, and source spans are not retained or cannot be replayed.",
+        "The schema cannot distinguish observation, hypothesis, design proposal, formalization proposal, control, risk, duplicate, contradiction, and explicit negative scope.",
+        "The implementation permits action_authorized or credit to become true, or converts intake to work without a separate registrar decision."
+      ],
+      "title": "Creditless Living Mind intake recorder",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/intake",
+        "foundationctl",
+        "program/events",
+        "program/living_mind/intake.json",
+        "program/living_mind/intake.schema.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
     }
   ]
 }
