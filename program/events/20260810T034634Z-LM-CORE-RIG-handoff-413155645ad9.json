@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-10T03:46:34.081981Z",
+  "branch": "codex/lm-retention-phase2-2026-08-09",
+  "commit": "6c0c310e7a8b1cb323821fa482fee03d7fb696e4",
+  "content_sha256": "413155645ad916afb3c29a4addd4557ce3fe1e91c35250e0874611a21dcf933d",
+  "id": "20260810T034634Z-LM-CORE-RIG-handoff-413155645ad9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Preregister one focused RETENTION write-read localization experiment before any active maintenance, SU(2), sequence, or integration work: distinguish write failure from reader-class failure using zero-delay and D=200 checkpoints, convergence-rate diagnostics, direct and oracle instrumentation, fresh seeds, and no scientific parameter tuning."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260809T235430Z-codex-retention-builder-v1-4-f3ce0c40",
+    "status": "complete",
+    "summary": "RETENTION v1.7 ran exactly one sealed three-seed causal cohort. Qualification and built review passed; all three 6262-event records replayed and walked cleanly. Frozen outcome INCONCLUSIVE_NONCONVERGENCE: every functional arm nonconverged on 119-120 of 120 trials per seed; direct K read was 66/360 and theta 59/360 against descriptive chance 60/360. Two fresh read-only result reviews passed custody, receipt accuracy, and outcome classification. LMEV-0065 and LMEV-0066 record the qualified rig and void inconclusive result with no credit.",
+    "validation": [
+      "./foundationctl render --check PASS; ./foundationctl check --strict PASS at 30 claims / 19 packets / 458 events / 18 organs / 255 Lean nodes; lm_core tests 162/162 PASS before sealed scoring; two independent read-only result reviews PASS"
+    ]
+  },
+  "schema_version": 1
+}
