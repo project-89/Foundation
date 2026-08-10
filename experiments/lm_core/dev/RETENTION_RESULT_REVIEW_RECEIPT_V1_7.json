@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "lm_core_retention_result_review_receipt_v1_7",
+  "authority": "documentary_result_review_only_no_independent_validation_or_credit",
+  "reviewer": {
+    "actor": "codex-retention-v1-7-results-referee",
+    "session_id": "20260810T-retention-v1-7-results-referee-7ce843e",
+    "task_path": "/root/retention_result_record_plan",
+    "fresh_context": true,
+    "independent_of_builder": true,
+    "science_execution_count": 0
+  },
+  "reviewed_result": {
+    "commit": "7ce843e4462398f5ea8f3e6de6104cde813f937b",
+    "tree": "ee4c585dcb0a8acb7cf90c0c70f404b410f5b05f",
+    "path": "experiments/lm_core/dev/RETENTION_RESULT_RECEIPT_V1_7.json",
+    "git_blob_oid": "6a19cd19c822c4f83944a184b903ebec5d7e6684",
+    "bytes": 5682,
+    "sha256": "93c102fbe3e6be809b9e6122c72594847532c236552bfd0174f94acb1198c7e9"
+  },
+  "sealed_cohort": {
+    "cohort_id": "c3f7dc9d20083f7b826df36486d8add09a03c0b5ca9a1bce968f5c6961bf3091",
+    "claim_sha256": "bcff455f169f266a57fa64fe0672931e6ccbb6f0db189485d2c4acb22473cc60",
+    "terminal_sha256": "b29b32683c0f15f257c3688bd13ed149a5cc11951d72124bfbe87484a770945e",
+    "payload_sha256": "9225a9eed2974585a545102f26d059484d25da2ac766d0812e04e06675ac3f9c",
+    "sealed_output_inventory_sha256": "2b57013660b25b2ee9e3cc8bee90b27b4640f05612ede4b3237384a3d7ef01d9",
+    "claim_count": 1,
+    "completed_terminal_count": 1,
+    "seed_consumption_count": 3,
+    "sealed_file_count": 50,
+    "seed_record_count": 3,
+    "events_per_seed": 6262,
+    "replay_pass_count": 3,
+    "trace_walker_pass_count": 3
+  },
+  "verdict": "PASS",
+  "required_outcome_token": "INCONCLUSIVE_NONCONVERGENCE",
+  "findings": [],
+  "punches": [],
+  "basis": [
+    "The committed result receipt exactly matches the sealed terminal, payload, seed summaries and aggregate counts.",
+    "All fifty sealed output files match the terminal inventory; files are mode 0444 and directories are mode 0555.",
+    "All three 6262-event records have accepted numeric replay receipts and passing semantic trace-walker receipts.",
+    "RUN_INVALID, READ_NOT_CARRIER_NATIVE and READ_NOT_CONTENT_SPECIFIC are false.",
+    "Every functional arm has 119 or 120 nonconverged trials per seed, so the frozen first-match threshold of at least seven on any seed requires INCONCLUSIVE_NONCONVERGENCE."
+  ],
+  "scope": {
+    "result_custody_passed": true,
+    "receipt_accuracy_passed": true,
+    "outcome_classification_passed": true,
+    "static_k_retention_established": false,
+    "static_k_nonretention_established": false,
+    "independent_replication": false,
+    "integration": false,
+    "claim_credit": false,
+    "packet_credit": false,
+    "capability_credit": false,
+    "rung_credit": false
+  }
+}
