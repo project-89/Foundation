@@ -129,7 +129,7 @@
     },
     {
       "allowed_claims": [
-        "At development tier, bounded target-independent writes to K can or cannot retain and retrieve unseen-site associations through the frozen delay under the v1.4 protocol."
+        "At development tier, bounded target-independent writes to K can or cannot retain and retrieve unseen-site associations through the frozen delay under the jointly governing v1.4 plus v1.5 protocol."
       ],
       "allowed_command_ids": [],
       "claim_roles": [
@@ -149,7 +149,8 @@
           "LMEV-0058",
           "LMEV-0059",
           "LMEV-0060",
-          "LMEV-0061"
+          "LMEV-0061",
+          "LMEV-0062"
         ],
         "formal_context": [
           {
@@ -183,8 +184,8 @@
       "id": "LMEXP-0001",
       "packet_id": "LM-CORE-RIG",
       "priority": "P0",
-      "protocol_evidence_id": "LMEV-0061",
-      "question_key": "RETENTION:STATIC_K:BOUNDED_WRITE_DELAY_READ:V1_4",
+      "protocol_evidence_id": "LMEV-0062",
+      "question_key": "RETENTION:STATIC_K:BOUNDED_WRITE_DELAY_READ:V1_5",
       "queue_state": "ready",
       "read_scope": [
         "Foundation/Rung0_Substrate",
@@ -200,7 +201,7 @@
         "Any reader obtains target-bearing truth outside K plus the declared cue.",
         "The run begins before its exact implementation and command are registered."
       ],
-      "title": "RETENTION v1.4 static K write-delay-read",
+      "title": "RETENTION v1.4+v1.5 static K write-delay-read",
       "work_type": "experiment",
       "write_scope": [
         "experiments/lm_core",

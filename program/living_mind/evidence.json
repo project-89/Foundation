@@ -5355,6 +5355,63 @@
         "v1 through v1.3 remain byte-preserved ancestry. v1.4 supersedes only their unresolved execution clauses and preserves the earlier blind-readout, sparse-write, supplied-answer and chronology scars.",
         "Replay can prove deterministic transition consistency and semantic parentage but cannot distinguish an exact offline reenactment from genuinely online execution; session and process custody own that A6 residual."
       ]
+    },
+    {
+      "id": "LMEV-0062",
+      "title": "RETENTION v1.5 repairs the proposal, masking, identity and writer-reader causal seams",
+      "statement": "The fresh v1.4 contract review found four executable causal defects before any runner or scoring-seed use: the common write dose depended on undeclared inputs, the theta control applied an unseen mask it did not read, decoder identity had no preceding write, and one long-lived RETENTION component could retain the truth bank from write time into read time. v1.5 preserves every scientific bar while moving unscaled proposals to RETENTION and common scaling to BODY with complete parents, making every reader emit a full vector for WORLD-side masking, sealing a component registry before use, and requiring one-shot writer plus fresh stateless reader processes. It also freezes exact random calls and the complete object/event grammar. This is design only; no implementation or scientific number exists.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "f5a60907714ae47df06576e2b7ddf3f2b4d6cfc3",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_5_CAUSAL_REPAIR.md",
+          "git_blob_oid": "3cc1d4587f1ef369f85a0778f67c54030f234ba0",
+          "sha256": "a4bd3b5615b4e66debed319cc0ecd6a0e43489c52ac2364c1e02c52802179275",
+          "bytes": 9699,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [
+        {
+          "type": "corrects",
+          "target": "LMEV-0061"
+        }
+      ],
+      "limitations": [
+        "Design only: no runner, implementation, fixture, pilot, scoring-seed execution, result, or scientific number exists.",
+        "v1.5 changes no seed, cohort, arm, threshold, outcome token, write budget, delay, reader equation, or scientific ceiling; it repairs only causal and executable closure.",
+        "The trusted coordinator remains reviewed instrumentation rather than a hostile-code sandbox; writer-reader process separation closes mechanism cache flow but does not claim OS-level isolation.",
+        "The wrong-content arm shares the scalar dose selected from both proposals, so it is equal-dose and geometrically wrong-content but not claimed independent of the dose-selection procedure.",
+        "Scope remains bounded sparse STATIC K associative storage through a witnessed BODY delay; active maintenance, working memory, SU(2)/sequence memory, integration, independent validation, capability, claim, packet and rung credit remain excluded."
+      ]
     }
   ]
 }
