@@ -2084,6 +2084,16 @@
       "id": "20260810T233533Z-LM-CORE-RIG-handoff-3bf04c9a1bd6",
       "kind": "handoff",
       "path": "program/events/20260810T233533Z-LM-CORE-RIG-handoff-3bf04c9a1bd6.json"
+    },
+    {
+      "id": "20260810T234501Z-LM-CORE-RIG-referee-e4c3bbae15ea",
+      "kind": "referee",
+      "path": "program/events/20260810T234501Z-LM-CORE-RIG-referee-e4c3bbae15ea.json"
+    },
+    {
+      "id": "20260810T234522Z-LM-CORE-RIG-handoff-240a0d0de59e",
+      "kind": "handoff",
+      "path": "program/events/20260810T234522Z-LM-CORE-RIG-handoff-240a0d0de59e.json"
     }
   ],
   "evidence": {
@@ -9067,6 +9077,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 3706,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "e8de49fe46ca01b54651d0ff96ede113369da6e0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/EXECUTOR_CANARY_V1_7_SOFTWARE_REFEREE_2026-08-10.md",
+      "sha256": "5d0ba9ad7694e82a225c7fb15591ec9930b0a99faa631e01772220b80dae4423",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 12999,
       "categories": [
         "lm_core"
@@ -13349,6 +13370,26 @@
       "event_id": "20260810T233533Z-LM-CORE-RIG-handoff-3bf04c9a1bd6",
       "ledger_record_ids": [],
       "path": "program/events/20260810T233533Z-LM-CORE-RIG-handoff-3bf04c9a1bd6.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "e4c3bbae15eacb21cde817e58b3e457d4a87d9e4e18d973da698bb3fe2add7a3",
+      "event_id": "20260810T234501Z-LM-CORE-RIG-referee-e4c3bbae15ea",
+      "ledger_record_ids": [],
+      "path": "program/events/20260810T234501Z-LM-CORE-RIG-referee-e4c3bbae15ea.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "240a0d0de59e61c0a7638983f61c62bcb99bfa8d7e631faf8bed3b21add630e4",
+      "event_id": "20260810T234522Z-LM-CORE-RIG-handoff-240a0d0de59e",
+      "ledger_record_ids": [],
+      "path": "program/events/20260810T234522Z-LM-CORE-RIG-handoff-240a0d0de59e.json"
     },
     {
       "bytes": 1050005,

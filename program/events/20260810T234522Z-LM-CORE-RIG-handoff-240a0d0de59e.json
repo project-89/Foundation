@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-10T23:45:22.177025Z",
+  "branch": "codex/lm-command-center-phase4-2026-08-10",
+  "commit": "a36187ba24d120af29d904719c906163e718e60e",
+  "content_sha256": "240a0d0de59e61c0a7638983f61c62bcb99bfa8d7e631faf8bed3b21add630e4",
+  "id": "20260810T234522Z-LM-CORE-RIG-handoff-240a0d0de59e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct assigned adjudicator may close LMWORK-0009 against referee event 20260810T234501Z-LM-CORE-RIG-referee-e4c3bbae15ea; no scientific or rung credit follows."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260810T234049Z-fresh-lm-core-software-referee-69b1dc47",
+    "status": "complete",
+    "summary": "Fresh independent software audit of LMWORK-0009 executor canary v1.7: PASS, no findings, exact candidate and receipt hashes bound; trusted-host and creditless scope preserved.",
+    "validation": [
+      "Report SHA-256 5d0ba9ad7694e82a225c7fb15591ec9930b0a99faa631e01772220b80dae4423, 3706 bytes; no science or canary rerun performed."
+    ]
+  },
+  "schema_version": 1
+}
