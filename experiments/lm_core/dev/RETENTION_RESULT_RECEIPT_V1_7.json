@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "kind": "lm_core_retention_result_receipt_v1_7",
+  "authority": "development_only_no_claim_packet_capability_rung_or_integration_credit",
+  "cohort_id": "c3f7dc9d20083f7b826df36486d8add09a03c0b5ca9a1bce968f5c6961bf3091",
+  "outcome_token": "INCONCLUSIVE_NONCONVERGENCE",
+  "interpretation": "The frozen functional reader did not converge often enough to adjudicate bounded static K retention. This result establishes neither retention nor non-retention.",
+  "execution": {
+    "head": "f6d4f8cd05ad59d99564c50ac7d08ce87a26f724",
+    "tree": "7c98f1801c721e11a99cf35dd6185ffc956d32e9",
+    "source_commit": "65fae107d9a4c8d7f5f13452688b993193fb1e0a",
+    "qualification_commit": "1d821e406c7e575798156a86238703d0dec7b44b",
+    "scientific_protocol_commits": [
+      "92f24840c4b87d629575da5ac398723c257e6da8",
+      "f5a60907714ae47df06576e2b7ddf3f2b4d6cfc3",
+      "e01629adb5c3971f779afe137d0e8afe9d329c26"
+    ],
+    "scoring_seeds": [
+      1618033,
+      2718281,
+      1414213
+    ],
+    "scoring_run_count": 1,
+    "phase": "completed"
+  },
+  "sealed_objects": {
+    "claim": {
+      "storage": "git-common-dir/foundation-consumptions/scientific-cohorts",
+      "filename": "c3f7dc9d20083f7b826df36486d8add09a03c0b5ca9a1bce968f5c6961bf3091.claim.json",
+      "bytes": 1041,
+      "mode": "0444",
+      "sha256": "bcff455f169f266a57fa64fe0672931e6ccbb6f0db189485d2c4acb22473cc60"
+    },
+    "terminal": {
+      "storage": "git-common-dir/foundation-consumptions/scientific-cohorts",
+      "filename": "c3f7dc9d20083f7b826df36486d8add09a03c0b5ca9a1bce968f5c6961bf3091.terminal.json",
+      "bytes": 8511,
+      "mode": "0444",
+      "sha256": "b29b32683c0f15f257c3688bd13ed149a5cc11951d72124bfbe87484a770945e"
+    },
+    "payload": {
+      "storage": "/private/tmp/foundation-retention-v17-scoring-c3f7dc9d",
+      "path": "cohort_payload.json",
+      "bytes": 11741,
+      "mode": "0444",
+      "sha256": "9225a9eed2974585a545102f26d059484d25da2ac766d0812e04e06675ac3f9c"
+    },
+    "sealed_output_inventory": {
+      "file_count": 50,
+      "file_mode": "0444",
+      "directory_mode": "0555",
+      "sha256": "2b57013660b25b2ee9e3cc8bee90b27b4640f05612ede4b3237384a3d7ef01d9"
+    },
+    "seed_consumptions": [
+      {
+        "ordinal": 0,
+        "bytes": 505,
+        "mode": "0444",
+        "sha256": "44f1e5c0878ff30ac6f3a5b933b106da4da53473c414f0d03322fdaaa595097c"
+      },
+      {
+        "ordinal": 1,
+        "bytes": 505,
+        "mode": "0444",
+        "sha256": "b43ef220fc5458c85479510b3fbf6aa50f4f544196794616e5c8e29e9839f0cd"
+      },
+      {
+        "ordinal": 2,
+        "bytes": 505,
+        "mode": "0444",
+        "sha256": "c537a225e93e10a4ba47ea1cba9f1d7b93d706b7118635f0d8ea966fdb2b60f1"
+      }
+    ]
+  },
+  "causal_checks": {
+    "seed_record_count": 3,
+    "events_per_seed": 6262,
+    "replay_pass_count": 3,
+    "trace_walker_pass_count": 3,
+    "reader_processes_per_seed": 600,
+    "writer_processes_per_seed": 2,
+    "read_receipts_consumed_per_seed": 4492,
+    "structural_valid": true
+  },
+  "seed_summaries": {
+    "1414213": {
+      "correct_functional": {"successes": 0, "nonconverged": 120, "trials": 120},
+      "correct_direct": {"successes": 26, "nonconverged": 0, "trials": 120},
+      "no_write_functional": {"successes": 0, "nonconverged": 120, "trials": 120},
+      "theta_snapshot": {"successes": 20, "nonconverged": 0, "trials": 120},
+      "wrong_content_functional": {"successes": 0, "nonconverged": 120, "trials": 120}
+    },
+    "1618033": {
+      "correct_functional": {"successes": 0, "nonconverged": 119, "trials": 120},
+      "correct_direct": {"successes": 19, "nonconverged": 0, "trials": 120},
+      "no_write_functional": {"successes": 0, "nonconverged": 119, "trials": 120},
+      "theta_snapshot": {"successes": 18, "nonconverged": 0, "trials": 120},
+      "wrong_content_functional": {"successes": 0, "nonconverged": 119, "trials": 120}
+    },
+    "2718281": {
+      "correct_functional": {"successes": 0, "nonconverged": 120, "trials": 120},
+      "correct_direct": {"successes": 21, "nonconverged": 0, "trials": 120},
+      "no_write_functional": {"successes": 0, "nonconverged": 120, "trials": 120},
+      "theta_snapshot": {"successes": 21, "nonconverged": 0, "trials": 120},
+      "wrong_content_functional": {"successes": 0, "nonconverged": 120, "trials": 120}
+    }
+  },
+  "aggregate_descriptive_counts": {
+    "correct_functional": {"successes": 0, "nonconverged": 359, "trials": 360},
+    "correct_direct": {"successes": 66, "nonconverged": 0, "trials": 360},
+    "no_write_functional": {"successes": 0, "nonconverged": 359, "trials": 360},
+    "theta_snapshot": {"successes": 59, "nonconverged": 0, "trials": 360},
+    "wrong_content_functional": {"successes": 0, "nonconverged": 359, "trials": 360}
+  },
+  "precedence": {
+    "run_invalid": false,
+    "read_not_carrier_native": false,
+    "read_not_content_specific": false,
+    "inconclusive_nonconvergence": true,
+    "first_matching_token": "INCONCLUSIVE_NONCONVERGENCE",
+    "reason": "Each functional arm has at least 119 nonconverged trials on every seed; the frozen threshold is at least 7 on any seed. Earlier structural, carrier-native and content-specificity tokens are false."
+  },
+  "ceiling": {
+    "static_k_retention_established": false,
+    "static_k_nonretention_established": false,
+    "active_retention": false,
+    "working_memory": false,
+    "sequence_or_plan_memory": false,
+    "integrated_living_mind": false,
+    "independently_validated": false,
+    "claim_credit": false,
+    "packet_credit": false,
+    "capability_credit": false,
+    "rung_credit": false,
+    "integration_credit": false
+  }
+}
