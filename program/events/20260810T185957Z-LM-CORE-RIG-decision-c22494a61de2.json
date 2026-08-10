@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T18:59:57.970462Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "1f4d27017e9ce1c3ef2f5f769f26356eebad5f79",
+  "content_sha256": "c22494a61de200dc70f1812ebdc8d6ec2655888364ffd924b2f3442b3fd980d5",
+  "id": "20260810T185957Z-LM-CORE-RIG-decision-c22494a61de2",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "1f4d27017e9ce1c3ef2f5f769f26356eebad5f79",
+    "claim_id": "20260810T185553Z-LMWORK-0008-88e0be43",
+    "context_sha256": "e770d3b159f4585c15fc47e372b7145d02f1eca88f08b10b2ecc4b952fe3877f",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-v1-6-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "No child was launched. The command center sealed creditless pending request 89feba6461460691b92aa429f0164d444f981059f5ed0a8bfefd33c1562839a9, then a fresh static reviewer reproduced two fail-open supervisor defects before execution: Docker inspect rc=125 can be misread as resource absence during cleanup, and an immediate output-helper exit can evade the archive byte cap. Preserve the request as non-executed provenance; require a v1.7 successor with explicit inspect tri-state, post-exit size enforcement, and realistic helper lifecycle tests.",
+    "work_id": "LMWORK-0008",
+    "worker_status": "blocked"
+  },
+  "schema_version": 1
+}

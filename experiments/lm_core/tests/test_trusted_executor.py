@@ -244,7 +244,8 @@ class DockerProjectionTests(unittest.TestCase):
                 expected_user = "0:0"
                 self.assertEqual(argv[argv.index("--user") + 1], expected_user)
             output_argv = executor.build_input_helper_argv(
-                Path("/trusted/docker"), collector, input_volume,
+                Path("/trusted/docker"), collector,
+                executor.deterministic_resource_names(fixture.request)[1],
                 mode="archive", target="/output",
             )
             self.assertEqual(
@@ -384,16 +385,23 @@ class ReceiptTests(unittest.TestCase):
 
 
 class _ImmediateProcess:
-    def __init__(self, returncode: int = 0):
+    def __init__(self, returncode: int | None = 0, stderr_bytes: bytes = b""):
         self.returncode = returncode
+        self.stderr = io.BytesIO(stderr_bytes)
+        self.wait_called = False
+        self.kill_called = False
 
-    def poll(self) -> int:
+    def poll(self) -> int | None:
         return self.returncode
 
     def wait(self, timeout: float | None = None) -> int:
+        self.wait_called = True
+        if self.returncode is None:
+            raise subprocess.TimeoutExpired("fake", timeout)
         return self.returncode
 
     def kill(self) -> None:
+        self.kill_called = True
         self.returncode = -9
 
 
@@ -406,7 +414,25 @@ class _FakeDocker(executor.DockerCLI):
         self.containers: set[str] = set()
         self.running_containers: set[str] = set()
         self.volumes: set[str] = set()
+        self.volume_bytes: dict[str, bytes] = {}
+        self.volume_owners: dict[str, str] = {}
+        self.container_mounts: dict[str, set[str]] = {}
         self.starts = 0
+
+    @staticmethod
+    def _mount_sources(arguments) -> set[str]:
+        sources: set[str] = set()
+        for index, token in enumerate(arguments[:-1]):
+            if token != "--mount":
+                continue
+            fields = dict(
+                field.split("=", 1)
+                for field in arguments[index + 1].split(",")
+                if "=" in field
+            )
+            if fields.get("type") == "volume" and "source" in fields:
+                sources.add(fields["source"])
+        return sources
 
     def run(self, arguments, *, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE):
         arguments = list(arguments)
@@ -416,27 +442,47 @@ class _FakeDocker(executor.DockerCLI):
             inspected = arguments[-1]
             output = (inspected + "\n").encode()
         elif arguments[:2] == ["volume", "create"]:
-            self.volumes.add(arguments[-1])
-            output = (arguments[-1] + "\n").encode()
+            name = arguments[-1]
+            self.volumes.add(name)
+            self.volume_bytes.setdefault(name, b"")
+            options = next(
+                arguments[index + 1][2:]
+                for index, token in enumerate(arguments[:-1])
+                if token == "--opt" and arguments[index + 1].startswith("o=")
+            )
+            parsed_options = dict(
+                field.split("=", 1) for field in options.split(",") if "=" in field
+            )
+            self.volume_owners[name] = (
+                f"{parsed_options.get('uid')}:{parsed_options.get('gid')}"
+            )
+            output = (name + "\n").encode()
         elif arguments and arguments[0] == "run":
             name = arguments[arguments.index("--name") + 1]
             self.containers.add(name)
+            mounts = self._mount_sources(arguments)
+            self.container_mounts[name] = mounts
             if "--detach" in arguments:
                 self.running_containers.add(name)
-            if "-c" in arguments:
-                output = make_tar([
-                    (
-                        "experiments/lm_core/fixture.py",
-                        b"print('fixture')\n",
-                        "file",
-                    )
-                ])
+            elif "-x" in arguments:
+                if len(mounts) != 1:
+                    status = 1
+                else:
+                    self.volume_bytes[next(iter(mounts))] = self.last_input_archive
+            elif "-c" in arguments:
+                if len(mounts) != 1:
+                    status = 1
+                else:
+                    output = self.volume_bytes[next(iter(mounts))]
         elif arguments and arguments[0] == "create":
-            self.containers.add(arguments[arguments.index("--name") + 1])
+            name = arguments[arguments.index("--name") + 1]
+            self.containers.add(name)
+            self.container_mounts[name] = self._mount_sources(arguments)
             output = b"container-id\n"
         elif arguments[:2] == ["container", "inspect"]:
             if arguments[-1] not in self.containers:
                 status = 1
+                error = f"Error: No such container: {arguments[-1]}\n".encode()
             elif "{{.State.ExitCode}}" in arguments:
                 output = b"0\n"
             elif "{{.State.Status}}" in arguments:
@@ -503,12 +549,40 @@ class _FakeDocker(executor.DockerCLI):
                 output = json.dumps(inspection).encode() + b"\n"
         elif arguments[:2] == ["volume", "inspect"]:
             status = 0 if arguments[-1] in self.volumes else 1
+            if status:
+                error = f"Error: No such volume: {arguments[-1]}\n".encode()
         elif arguments[:2] == ["container", "rm"]:
-            self.containers.discard(arguments[-1])
-            self.running_containers.discard(arguments[-1])
+            name = arguments[-1]
+            if name not in self.containers:
+                status = 1
+                error = f"Error: No such container: {name}\n".encode()
+            else:
+                self.containers.remove(name)
+                self.running_containers.discard(name)
+                self.container_mounts.pop(name, None)
+        elif arguments[:2] == ["container", "kill"]:
+            name = arguments[-1]
+            if name not in self.containers:
+                status = 1
+                error = f"Error: No such container: {name}\n".encode()
+            else:
+                self.running_containers.discard(name)
         elif arguments[:2] == ["volume", "rm"]:
-            self.volumes.discard(arguments[-1])
-        result = subprocess.CompletedProcess(arguments, status, output, b"fake error" if status else b"")
+            name = arguments[-1]
+            if name not in self.volumes:
+                status = 1
+                error = f"Error: No such volume: {name}\n".encode()
+            elif any(name in mounts for mounts in self.container_mounts.values()):
+                status = 1
+                error = f"volume {name} is in use\n".encode()
+            else:
+                self.volumes.remove(name)
+                self.volume_bytes.pop(name, None)
+                self.volume_owners.pop(name, None)
+        result = subprocess.CompletedProcess(
+            arguments, status, output,
+            error if status and "error" in locals() else (b"fake error" if status else b""),
+        )
         if check and status:
             raise executor.ExecutorError("fake docker failure")
         return result
@@ -520,14 +594,323 @@ class _FakeDocker(executor.DockerCLI):
     def popen(self, arguments, *, stdout, stderr):
         if arguments[:2] == ["start", "--attach"]:
             self.starts += 1
+            container = arguments[-1]
+            output_volumes = [
+                volume for volume in self.container_mounts.get(container, set())
+                if volume and not volume.endswith("-input")
+            ]
+            if len(output_volumes) == 1:
+                self.volume_bytes[output_volumes[0]] = self.archive
             stdout.write(b"child stdout\n")
             stderr.write(b"child stderr\n")
-        elif arguments and arguments[0] in {"cp", "run"}:
-            stdout.write(self.archive)
+        elif arguments and arguments[0] == "run":
+            name = arguments[arguments.index("--name") + 1]
+            self.containers.add(name)
+            mounts = self._mount_sources(arguments)
+            self.container_mounts[name] = mounts
+            helper_error = b""
+            helper_status = 0
+            if any("target=/output" in token for token in arguments):
+                source = next(iter(mounts)) if len(mounts) == 1 else ""
+                if (
+                    not source
+                    or arguments[arguments.index("--user") + 1]
+                    != self.volume_owners.get(source)
+                ):
+                    helper_error = b"permission denied\n"
+                    helper_status = 1
+                if (
+                    len(mounts) != 1
+                    or next(iter(mounts)) not in self.volumes
+                    or not any(
+                        keeper in self.running_containers
+                        and next(iter(mounts)) in self.container_mounts.get(keeper, set())
+                        for keeper in self.containers
+                        if keeper.endswith("-keeper")
+                    )
+                ):
+                    helper_error = b"output volume is not held by the keeper\n"
+                    helper_status = 1
+            if helper_status == 0 and len(mounts) == 1:
+                stdout.write(self.volume_bytes.get(next(iter(mounts)), b""))
+            return _ImmediateProcess(helper_status, helper_error)
         return _ImmediateProcess()
 
 
+class _InspectFailureDocker(_FakeDocker):
+    def run(self, arguments, *, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE):
+        if list(arguments)[:2] in (["container", "inspect"], ["volume", "inspect"]):
+            return subprocess.CompletedProcess(arguments, 125, b"", b"daemon unavailable\n")
+        return super().run(arguments, check=check, stdout=stdout, stderr=stderr)
+
+
+class _KeeperDiesAfterChildDocker(_FakeDocker):
+    def popen(self, arguments, *, stdout, stderr):
+        process = super().popen(arguments, stdout=stdout, stderr=stderr)
+        if list(arguments)[:2] == ["start", "--attach"]:
+            _input, _collector, keeper = executor.deterministic_input_resource_names(
+                self.request
+            )
+            self.running_containers.discard(keeper)
+        return process
+
+
+class _HelperStderrFloodDocker(_FakeDocker):
+    def popen(self, arguments, *, stdout, stderr):
+        process = super().popen(arguments, stdout=stdout, stderr=stderr)
+        if arguments and arguments[0] == "run" and any(
+            "target=/output" in token for token in arguments
+        ):
+            return _ImmediateProcess(
+                process.returncode,
+                b"x" * (executor.HELPER_LOG_LIMIT_BYTES + 12345),
+            )
+        return process
+
+
+class _PrelaunchFailureDocker(_FakeDocker):
+    def __init__(self, binary: Path, request: dict, archive: bytes):
+        super().__init__(binary, request, archive)
+        self.fail_keeper_inspect_once = False
+
+    def run_input(self, arguments, input_bytes):
+        super().run_input(arguments, input_bytes)
+        self.fail_keeper_inspect_once = True
+        raise executor.ExecutorError("injected input extractor failure")
+
+    def run(self, arguments, *, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE):
+        arguments = list(arguments)
+        if (
+            self.fail_keeper_inspect_once
+            and arguments[:2] == ["container", "inspect"]
+            and arguments[-1].endswith("-keeper")
+        ):
+            self.fail_keeper_inspect_once = False
+            return subprocess.CompletedProcess(
+                arguments, 125, b"", b"injected daemon inspection failure\n"
+            )
+        return super().run(arguments, check=check, stdout=stdout, stderr=stderr)
+
+
 class SupervisorMockTests(unittest.TestCase):
+    def test_cleanup_never_treats_unknown_inspection_failure_as_absence(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _InspectFailureDocker(docker_path, fixture.request, b"")
+            container, volume = executor.deterministic_resource_names(fixture.request)
+            input_volume, collector, keeper = executor.deterministic_input_resource_names(
+                fixture.request
+            )
+            fake.containers.update({container, collector, keeper})
+            fake.volumes.update({volume, input_volume})
+            supervisor.docker = fake
+            cleanup = supervisor._cleanup(
+                container, volume, input_volume, collector, keeper
+            )
+            self.assertEqual(len(cleanup["errors"]), 5)
+            self.assertFalse(cleanup["container_removed"])
+            self.assertFalse(cleanup["collector_removed"])
+            self.assertFalse(cleanup["keeper_removed"])
+            self.assertFalse(cleanup["volume_removed"])
+            self.assertFalse(cleanup["input_volume_removed"])
+            self.assertEqual(fake.containers, {container, collector, keeper})
+            self.assertEqual(fake.volumes, {volume, input_volume})
+
+    def test_output_archive_checks_size_after_immediate_helper_exit(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            oversized = b"x" * (16 * 1024 * 1024 + 2)
+            fake = _FakeDocker(docker_path, fixture.request, oversized)
+            volume = "foundation-lm-" + "a" * 24
+            keeper = "foundation-lm-" + "a" * 24 + "-keeper"
+            fake.containers.add(keeper)
+            fake.running_containers.add(keeper)
+            fake.container_mounts[keeper] = {volume}
+            fake.volumes.add(volume)
+            fake.volume_bytes[volume] = oversized
+            fake.volume_owners[volume] = executor.NON_ROOT_USER
+            supervisor.docker = fake
+            with self.assertRaisesRegex(executor.OutputViolation, "byte budget"):
+                supervisor._copy_output_archive(
+                    volume,
+                    "foundation-lm-" + "a" * 24 + "-collector",
+                    keeper,
+                    base / "output.tar",
+                    1,
+                )
+
+    def test_full_run_rejects_final_burst_archive_and_cleans_every_resource(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            valid_tar = make_tar([("result.json", b'{"result":true}\n', "file")])
+            fake = _FakeDocker(
+                docker_path, fixture.request,
+                valid_tar + b"\0" * (16 * 1024 * 1024 + 2048),
+            )
+            supervisor.docker = fake
+            receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIn("byte budget", receipt["error"])
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+            self.assertFalse(receipt["credit"])
+
+    def test_helper_stderr_is_capped_in_failed_sealed_receipt(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _HelperStderrFloodDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIn("stderr byte limit", receipt["error"])
+            diagnostic = receipt["output_helper_stderr"]
+            self.assertTrue(diagnostic["present"])
+            self.assertEqual(diagnostic["bytes"], executor.HELPER_LOG_LIMIT_BYTES)
+            self.assertEqual(
+                diagnostic["observed_bytes"],
+                executor.HELPER_LOG_LIMIT_BYTES + 12345,
+            )
+            self.assertTrue(diagnostic["truncated"])
+            self.assertEqual(
+                diagnostic["full_sha256"],
+                executor.sha256_bytes(
+                    b"x" * (executor.HELPER_LOG_LIMIT_BYTES + 12345)
+                ),
+            )
+            run_dir = storage / executor.sha256_bytes(b"execution-one")
+            self.assertEqual(
+                (run_dir / diagnostic["path"]).stat().st_size,
+                executor.HELPER_LOG_LIMIT_BYTES,
+            )
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_keeper_loss_after_child_exit_cannot_seal_complete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _KeeperDiesAfterChildDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIn("keeper stopped", receipt["error"])
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_prelaunch_cleanup_failure_keeps_recoverable_journal(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _PrelaunchFailureDocker(docker_path, fixture.request, b"")
+            supervisor.docker = fake
+            with self.assertRaisesRegex(executor.ExecutorError, "requiring explicit recover"):
+                supervisor.execute(fixture.bytes)
+            run_dir = storage / executor.sha256_bytes(b"execution-one")
+            self.assertTrue((run_dir / "journal.json").is_file())
+            self.assertEqual(
+                json.loads((run_dir / "journal.json").read_text())["state"],
+                "prelaunch_cleanup_failed",
+            )
+            with self.assertRaisesRegex(executor.ExecutorError, "positively proved"):
+                supervisor.recover(fixture.bytes)
+            self.assertFalse(run_dir.exists())
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
     def test_complete_run_is_sealed_and_idempotent_without_a_second_child(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
