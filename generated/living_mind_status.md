@@ -138,7 +138,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMRUNG-PI-1` | rung | `PI` | needs_scoping | — |
 | `LMRUNG-PI-2` | rung | `PI` | needs_scoping | — |
 | `LMRUNG-PI-3` | rung | `PI` | needs_scoping | — |
-| `LMRUNG-RETENTION-1` | rung | `RETENTION` | work_complete_no_slot_credit | `LMEXP-0001` |
+| `LMRUNG-RETENTION-1` | rung | `RETENTION` | ready | `LMEXP-0001`, `LMWORK-0012` |
 | `LMRUNG-RETENTION-2` | rung | `RETENTION` | needs_scoping | — |
 | `LMRUNG-RETENTION-3` | rung | `RETENTION` | needs_scoping | — |
 | `LMRUNG-SEPARATION-1` | rung | `SEPARATION` | needs_scoping | — |
@@ -167,7 +167,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMADAPTER-MOUTH` | adapter | `MOUTH` | needs_scoping | — |
 | `LMADAPTER-N2` | adapter | `N2` | needs_scoping | — |
 | `LMADAPTER-PI` | adapter | `PI` | needs_scoping | — |
-| `LMADAPTER-RETENTION` | adapter | `RETENTION` | work_complete_no_slot_credit | `LMEXP-0001` |
+| `LMADAPTER-RETENTION` | adapter | `RETENTION` | ready | `LMEXP-0001`, `LMWORK-0012` |
 | `LMADAPTER-SEPARATION` | adapter | `SEPARATION` | needs_scoping | — |
 | `LMADAPTER-TEMPORAL` | adapter | `TEMPORAL` | needs_scoping | — |
 | `LMADAPTER-THOUGHT` | adapter | `THOUGHT` | needs_scoping | — |
@@ -176,7 +176,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 
 ### Current deterministic launch candidates
 
-- `LMFORMAL-0001`, `LMFORMAL-0002`
+- `LMWORK-0012`, `LMFORMAL-0001`, `LMFORMAL-0002`
 
 ## Evidence records
 

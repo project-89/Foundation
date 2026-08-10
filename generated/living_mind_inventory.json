@@ -2069,6 +2069,11 @@
       "id": "20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac",
       "kind": "decision",
       "path": "program/events/20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac.json"
+    },
+    {
+      "id": "20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b",
+      "kind": "decision",
+      "path": "program/events/20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b.json"
     }
   ],
   "evidence": {
@@ -13293,6 +13298,16 @@
       "event_id": "20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac",
       "ledger_record_ids": [],
       "path": "program/events/20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "48a6e8778a2ba5a7e4ab62fc5c9d23c693f2747718677295ba947bedb38a0f1d",
+      "event_id": "20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b",
+      "ledger_record_ids": [],
+      "path": "program/events/20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b.json"
     },
     {
       "bytes": 1050005,
@@ -38973,14 +38988,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 48597,
+      "bytes": 53270,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "e4dd2d11a2fe9ffe5872540c325e86fc20b2c4fd",
+      "git_blob_oid": "05e3cfaa9d850162d861ccf970faa70bc34190d9",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "9d6c31598f217893b2c223cd54332790bce6a03ac6e826b05f65452fe7bdd95c",
+      "sha256": "024302a3c4bfcfd753879fdb986adedf4b8629f04871cb9850fb7413cabd9b8f",
       "tracked_at_head": true
     },
     {
@@ -41280,7 +41295,7 @@
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "3d978746ac795f6aa0d24226fcd6aecd1b6d9410e7e4478ae2c8a5a39d391fd4",
+    "projection_sha256": "42bc4956542f2c3a9fbdb849eaf82182368c2bcbb048c049a5d8940dab5e0246",
     "scheduler": {
       "active_work_ids": [
         "LMWORK-0009"
@@ -41293,10 +41308,25 @@
             "./foundationctl",
             "lm-context",
             "--work",
+            "LMWORK-0012",
+            "--json"
+          ],
+          "context_command_sha256": "044347c05049811496ba8a90889ec07359cbc4b63795a61d8a06b836102192ca",
+          "dependency_state": "satisfied",
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "resource_class": "design",
+          "work_id": "LMWORK-0012"
+        },
+        {
+          "context_command": [
+            "./foundationctl",
+            "lm-context",
+            "--work",
             "LMFORMAL-0001",
             "--json"
           ],
-          "context_command_sha256": "5ea9b1329c3ea8c459919e26b68ee8a03c37020e3a862790f9219c52c22c1668",
+          "context_command_sha256": "d7153eb750e0181ad3b68cc9762f83b56c8f0e1d0c869ecd1283d5a0c9c17d1a",
           "dependency_state": "satisfied",
           "priority": "P1",
           "provider_class": "formalization",
@@ -41311,7 +41341,7 @@
             "LMFORMAL-0002",
             "--json"
           ],
-          "context_command_sha256": "253f69c4808d24b9de5c390bd5275acc2bf68357828ea0fc902eafbfd8e1f7c5",
+          "context_command_sha256": "6f0a3c1c6d0b725da043ef3d6d6bf61bc368e79004ae9d07d5a6fc021024aeed",
           "dependency_state": "satisfied",
           "priority": "P1",
           "provider_class": "formalization",
@@ -41324,8 +41354,8 @@
           "experiment": {
             "active": 0,
             "capacity": 2,
-            "planned": 0,
-            "remaining": 2
+            "planned": 1,
+            "remaining": 1
           },
           "formalization": {
             "active": 0,
@@ -41349,15 +41379,15 @@
         "global": {
           "active": 1,
           "capacity": 8,
-          "planned": 2,
-          "remaining": 5
+          "planned": 3,
+          "remaining": 4
         },
         "resource_classes": {
           "design": {
             "active_units": 0,
             "capacity": 4,
-            "planned_units": 0,
-            "remaining_units": 4
+            "planned_units": 1,
+            "remaining_units": 3
           },
           "experiment_heavy": {
             "active_units": 0,
@@ -41403,8 +41433,8 @@
           }
         }
       },
-      "plan_sha256": "ea9faeb9a4295100ac5c5cadb5bcb6826e3c255a1edf66ff426ba9148c5c2935",
-      "registry_sha256": "59cae4eaa0271c040248083fc75f5ad863d6e5d62a057dfa8d065b66b188b28f",
+      "plan_sha256": "5e1644b130466cd1acc5325ebca3cecf7982771631af9deca683c4f3d78bcdcf",
+      "registry_sha256": "90b66afe671ae02f665341b5d8aed78a61427fa6334d9c8cd6344ca41b821dcb",
       "schema_version": 1,
       "work": [
         {
@@ -41616,10 +41646,25 @@
           ],
           "resource_class": "infrastructure",
           "work_id": "LMWORK-0011"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "experiment",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "ready",
+          "readiness": "ready",
+          "readiness_reasons": [
+            "all_registered_scheduler_gates_satisfied"
+          ],
+          "resource_class": "design",
+          "work_id": "LMWORK-0012"
         }
       ]
     },
-    "scheduler_plan_sha256": "ea9faeb9a4295100ac5c5cadb5bcb6826e3c255a1edf66ff426ba9148c5c2935",
+    "scheduler_plan_sha256": "5e1644b130466cd1acc5325ebca3cecf7982771631af9deca683c4f3d78bcdcf",
     "schema_version": 1,
     "slots": [
       {
@@ -42890,7 +42935,8 @@
           "LMEV-0068"
         ],
         "linked_work_ids": [
-          "LMEXP-0001"
+          "LMEXP-0001",
+          "LMWORK-0012"
         ],
         "mechanism_context": {
           "counts_toward_gate": false,
@@ -42901,9 +42947,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "RETENTION",
-        "readiness": "work_complete_no_slot_credit",
+        "readiness": "ready",
         "readiness_reasons": [
-          "concrete_work_is_complete_but_slots_cannot_close_rungs_or_integration"
+          "at_least_one_concrete_work_item_is_scheduler_ready"
         ],
         "slot_kind": "rung",
         "target_id": "RETENTION-1"
@@ -43965,7 +44011,8 @@
           "LMEV-0068"
         ],
         "linked_work_ids": [
-          "LMEXP-0001"
+          "LMEXP-0001",
+          "LMWORK-0012"
         ],
         "mechanism_context": {
           "counts_toward_gate": false,
@@ -43976,9 +44023,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "RETENTION",
-        "readiness": "work_complete_no_slot_credit",
+        "readiness": "ready",
         "readiness_reasons": [
-          "concrete_work_is_complete_but_slots_cannot_close_rungs_or_integration"
+          "at_least_one_concrete_work_item_is_scheduler_ready"
         ],
         "slot_kind": "adapter",
         "target_id": "RETENTION"
