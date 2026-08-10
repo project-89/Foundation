@@ -5467,6 +5467,108 @@
         "This amendment freezes one previously omitted parameter only: direction=descend with allow_unstable_step=false and the existing Foundation-bound runtime drift.",
         "All scientific bars and the bounded static-store-only ceiling remain governed by v1.4 plus v1.5 without change."
       ]
+    },
+    {
+      "id": "LMEV-0064",
+      "title": "RETENTION v1.4-v1.6 causal static-K rig implementation is frozen before scoring",
+      "statement": "The preregistered static-K experiment now has a causal coordinator, isolated one-shot writer and fresh-process readers, exact keyed inputs, append-only state provenance, an execution-manifest generator, an independently repeated numeric replay, an independent semantic trace walker, all mandatory forgery attacks, and a one-shot three-seed cohort gate. The committed implementation contains no scientific result. The scoring seeds remain untouched and the runner remains mechanically blocked until a committed manifest, burned-seed qualification PASS, and distinct fresh built-software review form its exact M-to-Q-to-R ancestry.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+          "path": "experiments/lm_core/adapters/retention_manifest.py",
+          "git_blob_oid": "b599c5e35533d6148e8e66921e3a5e64d2c7172f",
+          "sha256": "926fcb9061bdc456f50203ee15f866a306546a7a5f7c9e7de3c755c75b7e566e",
+          "bytes": 22746,
+          "role": "implementation"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+          "path": "experiments/lm_core/adapters/retention_causal_seam.py",
+          "git_blob_oid": "13533cea9c6c6b0d8c62e88f24998ddee12a38b4",
+          "sha256": "b95d07d82a87a16f70fd58e0e7bd1f5757814ecc709ce03ed4dd10ee1f9323f7",
+          "bytes": 27537,
+          "role": "implementation"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+          "path": "experiments/lm_core/adapters/retention_causal_replay.py",
+          "git_blob_oid": "c1baf0bc1fe06d2d321ea2eeaf5add552772c154",
+          "sha256": "9d635ab581c66a8229e8575b880acc06fc9e883153e448fa6b3d7bc11962bded",
+          "bytes": 56224,
+          "role": "replay_validator"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+          "path": "experiments/lm_core/tests/retention_trace_walker.py",
+          "git_blob_oid": "bdeb4614914193a7796b751f36f9fcbe4d5b02b9",
+          "sha256": "1db4d54e84f15d81cfd9c256b9c723fb62d3d3e3a00969ea35d541f304ee6b33",
+          "bytes": 46955,
+          "role": "replay_validator"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+          "path": "experiments/lm_core/adapters/retention_qualification.py",
+          "git_blob_oid": "4720e49e064b1770214fa05f7c1aa3ce24feac08",
+          "sha256": "405fa048632e1a06e9d669f8cefb9e1133ea5e8b2f8713ea678637fe71ea05a1",
+          "bytes": 25933,
+          "role": "negative_control"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+          "path": "experiments/lm_core/adapters/retention_cohort_runner.py",
+          "git_blob_oid": "0c00f2d5dcecb6354a3aed19968eb31fed13bd0a",
+          "sha256": "8052ab9d9eabfe92d875b965e9028dd6360a6ad920b7fe94af0f162321efe19e",
+          "bytes": 39137,
+          "role": "runner"
+        }
+      ],
+      "relations": [
+        {
+          "type": "supports",
+          "target": "LMEV-0063"
+        }
+      ],
+      "limitations": [
+        "Implementation only: no scoring seed, scientific result, independent validation, integration, claim, packet, capability or rung credit exists.",
+        "The writer-reader boundary is trusted-process isolation, not hostile-code or OS-level sandboxing.",
+        "Numeric replay proves exact transition consistency and recorded parentage but cannot distinguish an online execution from an exact offline reenactment of the same frozen map.",
+        "The burned-seed build fixture and its attack outputs were regenerable temporary qualification material and were removed after the 19 mandatory attacks passed; the durable qualification receipt is a later M-to-Q gate object.",
+        "Scope remains bounded sparse STATIC K associative storage through one D=200 BODY delay; active maintenance, working memory, SU(2), sequence or plan memory, and Living Mind integration remain excluded."
+      ]
     }
   ]
 }

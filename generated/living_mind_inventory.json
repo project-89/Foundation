@@ -160,7 +160,10 @@
           "LMEV-0058",
           "LMEV-0059",
           "LMEV-0060",
-          "LMEV-0061"
+          "LMEV-0061",
+          "LMEV-0062",
+          "LMEV-0063",
+          "LMEV-0064"
         ],
         "id": "RETENTION",
         "name": "Task-relevant retention",
@@ -176,7 +179,10 @@
               "LMEV-0058",
               "LMEV-0059",
               "LMEV-0060",
-              "LMEV-0061"
+              "LMEV-0061",
+              "LMEV-0062",
+              "LMEV-0063",
+              "LMEV-0064"
             ],
             "id": "RETENTION-1"
           },
@@ -1985,14 +1991,14 @@
       "rung": 0
     },
     "disposition_counts": {
-      "mixed": 30,
+      "mixed": 33,
       "negative": 15,
       "positive": 9,
       "retracted": 3,
       "void": 4
     },
     "path": "program/living_mind/evidence.json",
-    "record_count": 61,
+    "record_count": 64,
     "record_ids": [
       "LMEV-0001",
       "LMEV-0002",
@@ -2054,7 +2060,10 @@
       "LMEV-0058",
       "LMEV-0059",
       "LMEV-0060",
-      "LMEV-0061"
+      "LMEV-0061",
+      "LMEV-0062",
+      "LMEV-0063",
+      "LMEV-0064"
     ],
     "source_objects": [
       {
@@ -5320,6 +5329,94 @@
         "repository": "FOUNDATION",
         "role": "preregistration",
         "sha256": "f5fdf7c5ea627d4ffefbee98a53ffb80481c27b1175ab90cfbcc28ea611c0dab"
+      },
+      {
+        "bytes": 9699,
+        "commit": "f5a60907714ae47df06576e2b7ddf3f2b4d6cfc3",
+        "git_blob_oid": "3cc1d4587f1ef369f85a0778f67c54030f234ba0",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_5_CAUSAL_REPAIR.md",
+        "record_id": "LMEV-0062",
+        "repository": "FOUNDATION",
+        "role": "preregistration",
+        "sha256": "a4bd3b5615b4e66debed319cc0ecd6a0e43489c52ac2364c1e02c52802179275"
+      },
+      {
+        "bytes": 1317,
+        "commit": "e01629adb5c3971f779afe137d0e8afe9d329c26",
+        "git_blob_oid": "83dc2861529c7695beb27d66e4cbc522807db44d",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_6_BODY_DIRECTION.md",
+        "record_id": "LMEV-0063",
+        "repository": "FOUNDATION",
+        "role": "preregistration",
+        "sha256": "4d54e8976d430bd671beb240bfde7fe052db9da96b77eaffff41f8e70300230b"
+      },
+      {
+        "bytes": 22746,
+        "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+        "git_blob_oid": "b599c5e35533d6148e8e66921e3a5e64d2c7172f",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_manifest.py",
+        "record_id": "LMEV-0064",
+        "repository": "FOUNDATION",
+        "role": "implementation",
+        "sha256": "926fcb9061bdc456f50203ee15f866a306546a7a5f7c9e7de3c755c75b7e566e"
+      },
+      {
+        "bytes": 27537,
+        "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+        "git_blob_oid": "13533cea9c6c6b0d8c62e88f24998ddee12a38b4",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_causal_seam.py",
+        "record_id": "LMEV-0064",
+        "repository": "FOUNDATION",
+        "role": "implementation",
+        "sha256": "b95d07d82a87a16f70fd58e0e7bd1f5757814ecc709ce03ed4dd10ee1f9323f7"
+      },
+      {
+        "bytes": 56224,
+        "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+        "git_blob_oid": "c1baf0bc1fe06d2d321ea2eeaf5add552772c154",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_causal_replay.py",
+        "record_id": "LMEV-0064",
+        "repository": "FOUNDATION",
+        "role": "replay_validator",
+        "sha256": "9d635ab581c66a8229e8575b880acc06fc9e883153e448fa6b3d7bc11962bded"
+      },
+      {
+        "bytes": 46955,
+        "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+        "git_blob_oid": "bdeb4614914193a7796b751f36f9fcbe4d5b02b9",
+        "import_binding": null,
+        "path": "experiments/lm_core/tests/retention_trace_walker.py",
+        "record_id": "LMEV-0064",
+        "repository": "FOUNDATION",
+        "role": "replay_validator",
+        "sha256": "1db4d54e84f15d81cfd9c256b9c723fb62d3d3e3a00969ea35d541f304ee6b33"
+      },
+      {
+        "bytes": 25933,
+        "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+        "git_blob_oid": "4720e49e064b1770214fa05f7c1aa3ce24feac08",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_qualification.py",
+        "record_id": "LMEV-0064",
+        "repository": "FOUNDATION",
+        "role": "negative_control",
+        "sha256": "405fa048632e1a06e9d669f8cefb9e1133ea5e8b2f8713ea678637fe71ea05a1"
+      },
+      {
+        "bytes": 39137,
+        "commit": "f7a8d537d7f0ee8d3273368d0e978db26e507780",
+        "git_blob_oid": "0c00f2d5dcecb6354a3aed19968eb31fed13bd0a",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_cohort_runner.py",
+        "record_id": "LMEV-0064",
+        "repository": "FOUNDATION",
+        "role": "runner",
+        "sha256": "8052ab9d9eabfe92d875b965e9028dd6360a6ad920b7fe94af0f162321efe19e"
       }
     ],
     "unassigned_record_ids": [
@@ -8242,6 +8339,120 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 56224,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "c1baf0bc1fe06d2d321ea2eeaf5add552772c154",
+      "ledger_record_ids": [
+        "LMEV-0064"
+      ],
+      "path": "experiments/lm_core/adapters/retention_causal_replay.py",
+      "sha256": "9d635ab581c66a8229e8575b880acc06fc9e883153e448fa6b3d7bc11962bded",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 27537,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "13533cea9c6c6b0d8c62e88f24998ddee12a38b4",
+      "ledger_record_ids": [
+        "LMEV-0064"
+      ],
+      "path": "experiments/lm_core/adapters/retention_causal_seam.py",
+      "sha256": "b95d07d82a87a16f70fd58e0e7bd1f5757814ecc709ce03ed4dd10ee1f9323f7",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 39137,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "0c00f2d5dcecb6354a3aed19968eb31fed13bd0a",
+      "ledger_record_ids": [
+        "LMEV-0064"
+      ],
+      "path": "experiments/lm_core/adapters/retention_cohort_runner.py",
+      "sha256": "8052ab9d9eabfe92d875b965e9028dd6360a6ad920b7fe94af0f162321efe19e",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 15154,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "cb95610d88fbd92f1e7e1aba5ff73c3b42d03bae",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/adapters/retention_inputs.py",
+      "sha256": "bf5875f5d37ea624ab93edfa1467042b6df313701103a66b087d92abad06239f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 22746,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "b599c5e35533d6148e8e66921e3a5e64d2c7172f",
+      "ledger_record_ids": [
+        "LMEV-0064"
+      ],
+      "path": "experiments/lm_core/adapters/retention_manifest.py",
+      "sha256": "926fcb9061bdc456f50203ee15f866a306546a7a5f7c9e7de3c755c75b7e566e",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 25933,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "4720e49e064b1770214fa05f7c1aa3ce24feac08",
+      "ledger_record_ids": [
+        "LMEV-0064"
+      ],
+      "path": "experiments/lm_core/adapters/retention_qualification.py",
+      "sha256": "405fa048632e1a06e9d669f8cefb9e1133ea5e8b2f8713ea678637fe71ea05a1",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 7919,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "8b4826f9a5c2e53df2ad8568d9a89b477c48c4c0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/adapters/retention_reader.py",
+      "sha256": "8ab181f701b22af575eaba17b91df21ce9d8a2c66d053a2c5641b80d48ab0427",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 17615,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "441de8c4e12d16219423834ec56de4e85a463815",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/adapters/retention_trace.py",
+      "sha256": "6064b9127035d94dc944d68267af2bfffbdff1320753c0e01beef4fc7a2c1b94",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 5243,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "c1a53a2eef2fed3e73ea9cc41114d364e03b78f6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/adapters/retention_writer.py",
+      "sha256": "ba23d2184728e9094d4363bc1240da15204365a4f49ea3ce51285bf8974b7c9a",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 15247,
       "categories": [
         "lm_core"
@@ -8604,6 +8815,34 @@
       ],
       "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_4_EXECUTABLE_CLOSURE.md",
       "sha256": "f5fdf7c5ea627d4ffefbee98a53ffb80481c27b1175ab90cfbcc28ea611c0dab",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 9699,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "3cc1d4587f1ef369f85a0778f67c54030f234ba0",
+      "ledger_record_ids": [
+        "LMEV-0062"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_5_CAUSAL_REPAIR.md",
+      "sha256": "a4bd3b5615b4e66debed319cc0ecd6a0e43489c52ac2364c1e02c52802179275",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1317,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "83dc2861529c7695beb27d66e4cbc522807db44d",
+      "ledger_record_ids": [
+        "LMEV-0063"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_6_BODY_DIRECTION.md",
+      "sha256": "4d54e8976d430bd671beb240bfde7fe052db9da96b77eaffff41f8e70300230b",
       "tracked_at_head": true
     },
     {
@@ -9052,6 +9291,20 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 46955,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "bdeb4614914193a7796b751f36f9fcbe4d5b02b9",
+      "ledger_record_ids": [
+        "LMEV-0064"
+      ],
+      "path": "experiments/lm_core/tests/retention_trace_walker.py",
+      "sha256": "1db4d54e84f15d81cfd9c256b9c723fb62d3d3e3a00969ea35d541f304ee6b33",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 18796,
       "categories": [
         "lm_core"
@@ -9071,6 +9324,72 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/tests/test_execution_manifest.py",
       "sha256": "660551f6b4571dae703400b48cef5dc4bf4e140e1f9d07329f1b098214d8ffb3",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 7221,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "e8d1ba8d7e12d3b2c2eee5f1d506dc699eec780a",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_causal_replay.py",
+      "sha256": "8157c74db2cc23c124aa8a2912144efdc1cb0b6d80613918e0c4f3cfd5ac00b9",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 9750,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "ba0313695dc16843e97b921dad7cc44eac14cf9f",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_cohort_runner.py",
+      "sha256": "2274be1391ccd78682f081f878b2f664a0525741d1af85c297f6a3d20de6124d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 10911,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "ada75283ccb416c31f5f99a20354d96a40e6913a",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_manifest.py",
+      "sha256": "647411cbaf59ff3be305e65576522fff2908b75c2b552ab6dad01b52589a391a",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 17246,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "928d7f0198fad0b83aa0b369c7815bf4c5267d43",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_processes.py",
+      "sha256": "c564981d1ed1d555fdcd4dd63c6f31007e7e402c72d45c71cf201c141a048052",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 5046,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "a9ae966fe3340d6b9614c7e591fd3903652a9f0c",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_qualification.py",
+      "sha256": "a099ecb5339a4fedbbd34161d23b5cd67f0200eb057b785c232542342310ad93",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 24290,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "690e0443f0cef88a0ddc7bef6c09442a4d6f91df",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_trace_walker.py",
+      "sha256": "4423a33781c70ff5e0753c0563743c2697e67f205ff3679c87f36ec14afec4b2",
       "tracked_at_head": true
     },
     {
@@ -37679,25 +37998,25 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 247706,
+      "bytes": 253332,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "949f61cb911ac8d4dd482fa0bfda8c2f7526ed3b",
+      "git_blob_oid": "482b3052d5c62b65042778595934cfdc01cec391",
       "ledger_record_ids": [],
       "path": "program/living_mind/evidence.json",
-      "sha256": "a174620c6195e78ae3d379780451338df6d748b6ae140ff920b45da981eb0a23",
+      "sha256": "6b251ac8b6bf3bfbc7460b14f1ff0db47a377720da4db2e37477632d2a215ab2",
       "tracked_at_head": true
     },
     {
-      "bytes": 7550,
+      "bytes": 7632,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "f9047349f4a8c3f7b321fc8752d732253e37827e",
+      "git_blob_oid": "e026251e0500a6558c7eeb47c0bab919043c8c81",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "7fdf9589914c2859b4852f8d48d724c0e757b8dce5490962bba357af28623aef",
+      "sha256": "57787e513cca35e834da94b9fcb96fbf600896007a971418f0478b681cb578eb",
       "tracked_at_head": true
     },
     {
@@ -39674,6 +39993,20 @@
         "LMEV-0061"
       ],
       "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_4_EXECUTABLE_CLOSURE.md"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0062"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_5_CAUSAL_REPAIR.md"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0063"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_6_BODY_DIRECTION.md"
     },
     {
       "cited": true,
