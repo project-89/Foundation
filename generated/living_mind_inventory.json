@@ -2074,6 +2074,11 @@
       "id": "20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b",
       "kind": "decision",
       "path": "program/events/20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b.json"
+    },
+    {
+      "id": "20260810T233027Z-LM-CORE-RIG-decision-67cb1cf71c26",
+      "kind": "decision",
+      "path": "program/events/20260810T233027Z-LM-CORE-RIG-decision-67cb1cf71c26.json"
     }
   ],
   "evidence": {
@@ -13308,6 +13313,16 @@
       "event_id": "20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b",
       "ledger_record_ids": [],
       "path": "program/events/20260810T232131Z-LM-CORE-RIG-decision-48a6e8778a2b.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "67cb1cf71c266f7de7135580284c9dd7e9e2f9c2b4c9d67d9d3ff72cbff1eb3c",
+      "event_id": "20260810T233027Z-LM-CORE-RIG-decision-67cb1cf71c26",
+      "ledger_record_ids": [],
+      "path": "program/events/20260810T233027Z-LM-CORE-RIG-decision-67cb1cf71c26.json"
     },
     {
       "bytes": 1050005,
@@ -38988,14 +39003,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 53270,
+      "bytes": 58365,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "05e3cfaa9d850162d861ccf970faa70bc34190d9",
+      "git_blob_oid": "811e59a2285bc211493b323dc141bb06f774c028",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "024302a3c4bfcfd753879fdb986adedf4b8629f04871cb9850fb7413cabd9b8f",
+      "sha256": "99553ac9e99af8ba1e6255ff6e0e6683c4b3c193d97de07cc1503a904a749075",
       "tracked_at_head": true
     },
     {
@@ -41290,12 +41305,12 @@
     "authority": "derived_non_claimable_projection_no_credit",
     "counts": {
       "adapter_slots": 18,
-      "needs_scoping": 68,
+      "needs_scoping": 66,
       "rung_slots": 54,
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "42bc4956542f2c3a9fbdb849eaf82182368c2bcbb048c049a5d8940dab5e0246",
+    "projection_sha256": "298a8bb0e25eb3ceccda8b6cbc1052e017098e6f7f26c3ac0710cb95ca033627",
     "scheduler": {
       "active_work_ids": [
         "LMWORK-0009"
@@ -41311,7 +41326,7 @@
             "LMWORK-0012",
             "--json"
           ],
-          "context_command_sha256": "044347c05049811496ba8a90889ec07359cbc4b63795a61d8a06b836102192ca",
+          "context_command_sha256": "2eeaa1a328b4fdf79692341310b347d49b60628a5722111b4d04497d5665795a",
           "dependency_state": "satisfied",
           "priority": "P0",
           "provider_class": "infrastructure",
@@ -41323,10 +41338,25 @@
             "./foundationctl",
             "lm-context",
             "--work",
+            "LMWORK-0013",
+            "--json"
+          ],
+          "context_command_sha256": "893596edecd26051d313659da2ca69fd30ef30cecb24225ceaa2a02620c60db5",
+          "dependency_state": "satisfied",
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "resource_class": "design",
+          "work_id": "LMWORK-0013"
+        },
+        {
+          "context_command": [
+            "./foundationctl",
+            "lm-context",
+            "--work",
             "LMFORMAL-0001",
             "--json"
           ],
-          "context_command_sha256": "d7153eb750e0181ad3b68cc9762f83b56c8f0e1d0c869ecd1283d5a0c9c17d1a",
+          "context_command_sha256": "45100bdee5abd62a831cc1cd8f45fae6a1bc6d78a71fa5b9f66101b61e1ccc9c",
           "dependency_state": "satisfied",
           "priority": "P1",
           "provider_class": "formalization",
@@ -41341,7 +41371,7 @@
             "LMFORMAL-0002",
             "--json"
           ],
-          "context_command_sha256": "6f0a3c1c6d0b725da043ef3d6d6bf61bc368e79004ae9d07d5a6fc021024aeed",
+          "context_command_sha256": "551457222e392df95bc726e98b75b341e2f5d2485fc07864a67cce9bcd9d26f6",
           "dependency_state": "satisfied",
           "priority": "P1",
           "provider_class": "formalization",
@@ -41354,8 +41384,8 @@
           "experiment": {
             "active": 0,
             "capacity": 2,
-            "planned": 1,
-            "remaining": 1
+            "planned": 2,
+            "remaining": 0
           },
           "formalization": {
             "active": 0,
@@ -41379,15 +41409,15 @@
         "global": {
           "active": 1,
           "capacity": 8,
-          "planned": 3,
-          "remaining": 4
+          "planned": 4,
+          "remaining": 3
         },
         "resource_classes": {
           "design": {
             "active_units": 0,
             "capacity": 4,
-            "planned_units": 1,
-            "remaining_units": 3
+            "planned_units": 2,
+            "remaining_units": 2
           },
           "experiment_heavy": {
             "active_units": 0,
@@ -41433,8 +41463,8 @@
           }
         }
       },
-      "plan_sha256": "5e1644b130466cd1acc5325ebca3cecf7982771631af9deca683c4f3d78bcdcf",
-      "registry_sha256": "90b66afe671ae02f665341b5d8aed78a61427fa6334d9c8cd6344ca41b821dcb",
+      "plan_sha256": "4c26a3e7c2a5d82981cf058f24a7550527e18881e4fcaa315efc8dc770e6a114",
+      "registry_sha256": "564577595f57034df8ba92c95103ff0ddfa105ae119691105fc1442eb9cf8509",
       "schema_version": 1,
       "work": [
         {
@@ -41661,10 +41691,25 @@
           ],
           "resource_class": "design",
           "work_id": "LMWORK-0012"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "experiment",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "ready",
+          "readiness": "ready",
+          "readiness_reasons": [
+            "all_registered_scheduler_gates_satisfied"
+          ],
+          "resource_class": "design",
+          "work_id": "LMWORK-0013"
         }
       ]
     },
-    "scheduler_plan_sha256": "5e1644b130466cd1acc5325ebca3cecf7982771631af9deca683c4f3d78bcdcf",
+    "scheduler_plan_sha256": "4c26a3e7c2a5d82981cf058f24a7550527e18881e4fcaa315efc8dc770e6a114",
     "schema_version": 1,
     "slots": [
       {
@@ -43336,7 +43381,9 @@
         "linked_evidence_ids": [
           "LMEV-0007"
         ],
-        "linked_work_ids": [],
+        "linked_work_ids": [
+          "LMWORK-0013"
+        ],
         "mechanism_context": {
           "counts_toward_gate": false,
           "development_status": "not_imported",
@@ -43344,13 +43391,11 @@
           "independent_validation": "not_reviewed",
           "integration_status": "not_integrated"
         },
-        "needs_scoping_reasons": [
-          "no_concrete_work_item_targets_this_slot"
-        ],
+        "needs_scoping_reasons": [],
         "organ_id": "WIRE",
-        "readiness": "needs_scoping",
+        "readiness": "ready",
         "readiness_reasons": [
-          "no_concrete_work_item_targets_this_slot"
+          "at_least_one_concrete_work_item_is_scheduler_ready"
         ],
         "slot_kind": "rung",
         "target_id": "WIRE-1"
@@ -44197,7 +44242,9 @@
           "LMEV-0056",
           "LMEV-0057"
         ],
-        "linked_work_ids": [],
+        "linked_work_ids": [
+          "LMWORK-0013"
+        ],
         "mechanism_context": {
           "counts_toward_gate": false,
           "development_status": "not_imported",
@@ -44205,13 +44252,11 @@
           "independent_validation": "not_reviewed",
           "integration_status": "not_integrated"
         },
-        "needs_scoping_reasons": [
-          "no_concrete_work_item_targets_this_slot"
-        ],
+        "needs_scoping_reasons": [],
         "organ_id": "WIRE",
-        "readiness": "needs_scoping",
+        "readiness": "ready",
         "readiness_reasons": [
-          "no_concrete_work_item_targets_this_slot"
+          "at_least_one_concrete_work_item_is_scheduler_ready"
         ],
         "slot_kind": "adapter",
         "target_id": "WIRE"
