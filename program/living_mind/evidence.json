@@ -5786,6 +5786,227 @@
         "The result review validates custody, receipt accuracy and outcome classification; it is not an independent rerun or scientific replication.",
         "No claim, packet, capability, rung or integration credit is granted."
       ]
+    },
+    {
+      "id": "LMEV-0067",
+      "title": "RETENTION write/read localization rig is frozen, qualified, and built-reviewed before scoring",
+      "statement": "RETENTION-WRITE-READ-LOCALIZE-1 froze a fresh three-seed, zero-delay diagnostic that first tests whether the bounded sparse Hebbian write creates a cue-conditional energy signal in K, then tests the existing direct and functional readers only if that signal exists. The manifest binds the implementation, runner, runtime, protocol and exact command; burned-seed qualification passed its synthetic reader controls and custody attacks; and a distinct fresh built review returned PASS with no findings. This record closes only the pre-run gate and contains no scoring result.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "reviewed_pass",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "e3b2b980aaedb766343d07ea78f0514fc2058c18",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_PREREG.md",
+          "git_blob_oid": "b0fd8898347b9c42785a2eebaaa1dfcb32390273",
+          "sha256": "4f04fce82d1a9e7de0f87c167e5fdd1bb017944235eef516e1ea365e5f540150",
+          "bytes": 8094,
+          "role": "preregistration"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "c2c61cb1e57e968c37e8dc00e73cb675e71bebde",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_V1_1_AMENDMENT.md",
+          "git_blob_oid": "b5a76c89f7e4b931fa4cdcfe05327ff03dec2842",
+          "sha256": "26694f2b83a0e1e4cfc9af3d97fea8dbef707bd05f5bed1aba7b76eee545dca9",
+          "bytes": 3009,
+          "role": "preregistration_amendment"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+          "path": "experiments/lm_core/adapters/retention_write_read_localize.py",
+          "git_blob_oid": "549337b49680cab32b82f3f7895a52424026544b",
+          "sha256": "8e39cef065606e80369beefe0c467cb6a63421955f5946c0ae0e9caf33961052",
+          "bytes": 30095,
+          "role": "implementation"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+          "path": "experiments/lm_core/adapters/retention_write_read_localize_runner.py",
+          "git_blob_oid": "9f5429fdba46c33a943271413f1b21d4174d379b",
+          "sha256": "d599e3a7f7b03690721fdbd63cd3e5aa24c1a2f67fd25ca6dff8da1956368edc",
+          "bytes": 29121,
+          "role": "runner"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "9ef0b09063ce4bf426a227d1122be97b5a849079",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_MANIFEST.json",
+          "git_blob_oid": "58e99e2a8e7c30bb8886b0bdb864b8ed7d0a453a",
+          "sha256": "4b3df03648e67b30bf4e370f0b16b83fed2f99ccac80f3d4321bb198de69e122",
+          "bytes": 6045,
+          "role": "chassis_protocol"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "b5b7d38fe2eedcde9d60e7505918faf98f72bcf7",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_QUALIFICATION.json",
+          "git_blob_oid": "24ad254c0103b77cb87411b55349d844c8266217",
+          "sha256": "885fea1d8e3c024009f85559b9706e61a5bfff85ae8ee02dba44357bb2915899",
+          "bytes": 1824,
+          "role": "negative_control"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "c6ac64352b3908a3ebd1c204390cf9883ad737f6",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_BUILT_REVIEW.json",
+          "git_blob_oid": "2be4be77729705eaf18529dd63fafb2f51d64643",
+          "sha256": "1e42cdcfdf1a64c19c8ad12a26b8a8218de0f2c8e4e773c01b8900e4481eacc8",
+          "bytes": 1024,
+          "role": "independent_review"
+        }
+      ],
+      "relations": [
+        {
+          "type": "supports",
+          "target": "LMEV-0066"
+        }
+      ],
+      "limitations": [
+        "Pre-run protocol evidence only; qualification seed 86028121 is burned and no scoring result is interpreted in this record.",
+        "The energy oracle is truth-separated diagnostic instrumentation, not a lawful reader or capability.",
+        "Scope is one bounded sparse static-K write, six-pattern task and two existing reader classes; delay, maintenance, active K, working memory, SU(2), sequence, routing, language and integration remain excluded.",
+        "The built review is static review, not independent scientific replication or rung credit."
+      ]
+    },
+    {
+      "id": "LMEV-0068",
+      "title": "Bounded sparse Hebbian K write produces no preregistered content-specific energy signal",
+      "statement": "RETENTION-WRITE-READ-LOCALIZE-1 executed exactly once on fresh seeds 32452843, 49979687 and 67867967 after qualification and built review. Synthetic reader controls passed and every retained seed replay passed, but the correct-K energy oracle scored 21, 9 and 20 of 120, respectively, while matched K0 scored 21, 8 and 20 and wrong-content Kw scored 19, 9 and 20. The write-signal bar therefore failed on every seed and first-match precedence requires WRITE_SIGNAL_ABSENT. This localizes the v1.7 inconclusive result upstream of its nonconvergent functional reader for this exact write geometry: the frozen write did not form a recognizable content-specific cue-conditional energy basin.",
+      "kind": "empirical_result",
+      "disposition": "negative",
+      "chronology": "witnessed",
+      "states": {
+        "demonstrated": "development_demonstration",
+        "reviewed": "reviewed_pass",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "e3b2b980aaedb766343d07ea78f0514fc2058c18",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_PREREG.md",
+          "git_blob_oid": "b0fd8898347b9c42785a2eebaaa1dfcb32390273",
+          "sha256": "4f04fce82d1a9e7de0f87c167e5fdd1bb017944235eef516e1ea365e5f540150",
+          "bytes": 8094,
+          "role": "preregistration"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "c2c61cb1e57e968c37e8dc00e73cb675e71bebde",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_V1_1_AMENDMENT.md",
+          "git_blob_oid": "b5a76c89f7e4b931fa4cdcfe05327ff03dec2842",
+          "sha256": "26694f2b83a0e1e4cfc9af3d97fea8dbef707bd05f5bed1aba7b76eee545dca9",
+          "bytes": 3009,
+          "role": "preregistration_amendment"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+          "path": "experiments/lm_core/adapters/retention_write_read_localize.py",
+          "git_blob_oid": "549337b49680cab32b82f3f7895a52424026544b",
+          "sha256": "8e39cef065606e80369beefe0c467cb6a63421955f5946c0ae0e9caf33961052",
+          "bytes": 30095,
+          "role": "implementation"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+          "path": "experiments/lm_core/adapters/retention_write_read_localize_runner.py",
+          "git_blob_oid": "9f5429fdba46c33a943271413f1b21d4174d379b",
+          "sha256": "d599e3a7f7b03690721fdbd63cd3e5aa24c1a2f67fd25ca6dff8da1956368edc",
+          "bytes": 29121,
+          "role": "runner"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "24e1b9d1992ad9600fb5879a793fbff971a90f06",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT.json",
+          "git_blob_oid": "1d3b66e8e3c9f7058359a0a246de7f9c453976af",
+          "sha256": "1ea05878185a621da004ef94f12c7e843fc9312accfad45a62299add650553e2",
+          "bytes": 4078,
+          "role": "result"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "bac9a2067b8b0325cbf4d75fcfab0f94b6686d74",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT_REVIEW.json",
+          "git_blob_oid": "e26e9f8f390c9bbf49617c393565c018ecb2f4e2",
+          "sha256": "d64ec6f5036826c485b6332e8ee5a9072ba6f07c910772f6295c2ebb64f33ec4",
+          "bytes": 1266,
+          "role": "independent_review"
+        }
+      ],
+      "relations": [
+        {
+          "type": "supports",
+          "target": "LMEV-0067"
+        },
+        {
+          "type": "limits",
+          "target": "LMEV-0066"
+        },
+        {
+          "type": "limits",
+          "target": "LMEV-0046"
+        }
+      ],
+      "limitations": [
+        "WRITE_SIGNAL_ABSENT is limited to the frozen target-independent 55-pair averaged Hebbian amplitude write, dose bounds, six-pattern task and energy oracle; it is not a theorem that K or associative memory cannot work.",
+        "The correct-K mean margins moved slightly relative to controls but the preregistered classification counts remained near chance and failed the frozen bar; no post-hoc margin claim is granted.",
+        "Functional readers again mostly failed to converge, but that downstream defect is non-decisive because first-match precedence stopped at absent write signal.",
+        "There is no delay, K erosion, maintenance, rehearsal, active plasticity, working memory, SU(2), holonomy, sequence, routing, language, action or full Living Mind integration in this diagnostic.",
+        "The result review independently checks custody, sealed inventory and outcome precedence; it is not an independent rerun or scientific replication.",
+        "No claim, packet, capability, rung, integration or independent-validation credit is granted."
+      ]
     }
   ]
 }

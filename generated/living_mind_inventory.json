@@ -165,7 +165,9 @@
           "LMEV-0063",
           "LMEV-0064",
           "LMEV-0065",
-          "LMEV-0066"
+          "LMEV-0066",
+          "LMEV-0067",
+          "LMEV-0068"
         ],
         "id": "RETENTION",
         "name": "Task-relevant retention",
@@ -186,7 +188,9 @@
               "LMEV-0063",
               "LMEV-0064",
               "LMEV-0065",
-              "LMEV-0066"
+              "LMEV-0066",
+              "LMEV-0067",
+              "LMEV-0068"
             ],
             "id": "RETENTION-1"
           },
@@ -2000,14 +2004,14 @@
       "rung": 0
     },
     "disposition_counts": {
-      "mixed": 34,
-      "negative": 15,
+      "mixed": 35,
+      "negative": 16,
       "positive": 9,
       "retracted": 3,
       "void": 5
     },
     "path": "program/living_mind/evidence.json",
-    "record_count": 66,
+    "record_count": 68,
     "record_ids": [
       "LMEV-0001",
       "LMEV-0002",
@@ -2074,7 +2078,9 @@
       "LMEV-0063",
       "LMEV-0064",
       "LMEV-0065",
-      "LMEV-0066"
+      "LMEV-0066",
+      "LMEV-0067",
+      "LMEV-0068"
     ],
     "source_objects": [
       {
@@ -5571,6 +5577,149 @@
         "repository": "FOUNDATION",
         "role": "independent_review",
         "sha256": "173a6de1ebd8645442614216a63e8efe295ddf3c35812d326b3ff98a188a18e1"
+      },
+      {
+        "bytes": 8094,
+        "commit": "e3b2b980aaedb766343d07ea78f0514fc2058c18",
+        "git_blob_oid": "b0fd8898347b9c42785a2eebaaa1dfcb32390273",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_PREREG.md",
+        "record_id": "LMEV-0067",
+        "repository": "FOUNDATION",
+        "role": "preregistration",
+        "sha256": "4f04fce82d1a9e7de0f87c167e5fdd1bb017944235eef516e1ea365e5f540150"
+      },
+      {
+        "bytes": 3009,
+        "commit": "c2c61cb1e57e968c37e8dc00e73cb675e71bebde",
+        "git_blob_oid": "b5a76c89f7e4b931fa4cdcfe05327ff03dec2842",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_V1_1_AMENDMENT.md",
+        "record_id": "LMEV-0067",
+        "repository": "FOUNDATION",
+        "role": "preregistration_amendment",
+        "sha256": "26694f2b83a0e1e4cfc9af3d97fea8dbef707bd05f5bed1aba7b76eee545dca9"
+      },
+      {
+        "bytes": 30095,
+        "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+        "git_blob_oid": "549337b49680cab32b82f3f7895a52424026544b",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_write_read_localize.py",
+        "record_id": "LMEV-0067",
+        "repository": "FOUNDATION",
+        "role": "implementation",
+        "sha256": "8e39cef065606e80369beefe0c467cb6a63421955f5946c0ae0e9caf33961052"
+      },
+      {
+        "bytes": 29121,
+        "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+        "git_blob_oid": "9f5429fdba46c33a943271413f1b21d4174d379b",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_write_read_localize_runner.py",
+        "record_id": "LMEV-0067",
+        "repository": "FOUNDATION",
+        "role": "runner",
+        "sha256": "d599e3a7f7b03690721fdbd63cd3e5aa24c1a2f67fd25ca6dff8da1956368edc"
+      },
+      {
+        "bytes": 6045,
+        "commit": "9ef0b09063ce4bf426a227d1122be97b5a849079",
+        "git_blob_oid": "58e99e2a8e7c30bb8886b0bdb864b8ed7d0a453a",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_MANIFEST.json",
+        "record_id": "LMEV-0067",
+        "repository": "FOUNDATION",
+        "role": "chassis_protocol",
+        "sha256": "4b3df03648e67b30bf4e370f0b16b83fed2f99ccac80f3d4321bb198de69e122"
+      },
+      {
+        "bytes": 1824,
+        "commit": "b5b7d38fe2eedcde9d60e7505918faf98f72bcf7",
+        "git_blob_oid": "24ad254c0103b77cb87411b55349d844c8266217",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_QUALIFICATION.json",
+        "record_id": "LMEV-0067",
+        "repository": "FOUNDATION",
+        "role": "negative_control",
+        "sha256": "885fea1d8e3c024009f85559b9706e61a5bfff85ae8ee02dba44357bb2915899"
+      },
+      {
+        "bytes": 1024,
+        "commit": "c6ac64352b3908a3ebd1c204390cf9883ad737f6",
+        "git_blob_oid": "2be4be77729705eaf18529dd63fafb2f51d64643",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_BUILT_REVIEW.json",
+        "record_id": "LMEV-0067",
+        "repository": "FOUNDATION",
+        "role": "independent_review",
+        "sha256": "1e42cdcfdf1a64c19c8ad12a26b8a8218de0f2c8e4e773c01b8900e4481eacc8"
+      },
+      {
+        "bytes": 8094,
+        "commit": "e3b2b980aaedb766343d07ea78f0514fc2058c18",
+        "git_blob_oid": "b0fd8898347b9c42785a2eebaaa1dfcb32390273",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_PREREG.md",
+        "record_id": "LMEV-0068",
+        "repository": "FOUNDATION",
+        "role": "preregistration",
+        "sha256": "4f04fce82d1a9e7de0f87c167e5fdd1bb017944235eef516e1ea365e5f540150"
+      },
+      {
+        "bytes": 3009,
+        "commit": "c2c61cb1e57e968c37e8dc00e73cb675e71bebde",
+        "git_blob_oid": "b5a76c89f7e4b931fa4cdcfe05327ff03dec2842",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_V1_1_AMENDMENT.md",
+        "record_id": "LMEV-0068",
+        "repository": "FOUNDATION",
+        "role": "preregistration_amendment",
+        "sha256": "26694f2b83a0e1e4cfc9af3d97fea8dbef707bd05f5bed1aba7b76eee545dca9"
+      },
+      {
+        "bytes": 30095,
+        "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+        "git_blob_oid": "549337b49680cab32b82f3f7895a52424026544b",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_write_read_localize.py",
+        "record_id": "LMEV-0068",
+        "repository": "FOUNDATION",
+        "role": "implementation",
+        "sha256": "8e39cef065606e80369beefe0c467cb6a63421955f5946c0ae0e9caf33961052"
+      },
+      {
+        "bytes": 29121,
+        "commit": "f33f93b6ff2b72dc1e63284e7e23a6679e2f0cbe",
+        "git_blob_oid": "9f5429fdba46c33a943271413f1b21d4174d379b",
+        "import_binding": null,
+        "path": "experiments/lm_core/adapters/retention_write_read_localize_runner.py",
+        "record_id": "LMEV-0068",
+        "repository": "FOUNDATION",
+        "role": "runner",
+        "sha256": "d599e3a7f7b03690721fdbd63cd3e5aa24c1a2f67fd25ca6dff8da1956368edc"
+      },
+      {
+        "bytes": 4078,
+        "commit": "24e1b9d1992ad9600fb5879a793fbff971a90f06",
+        "git_blob_oid": "1d3b66e8e3c9f7058359a0a246de7f9c453976af",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT.json",
+        "record_id": "LMEV-0068",
+        "repository": "FOUNDATION",
+        "role": "result",
+        "sha256": "1ea05878185a621da004ef94f12c7e843fc9312accfad45a62299add650553e2"
+      },
+      {
+        "bytes": 1266,
+        "commit": "bac9a2067b8b0325cbf4d75fcfab0f94b6686d74",
+        "git_blob_oid": "e26e9f8f390c9bbf49617c393565c018ecb2f4e2",
+        "import_binding": null,
+        "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT_REVIEW.json",
+        "record_id": "LMEV-0068",
+        "repository": "FOUNDATION",
+        "role": "independent_review",
+        "sha256": "d64ec6f5036826c485b6332e8ee5a9072ba6f07c910772f6295c2ebb64f33ec4"
       }
     ],
     "unassigned_record_ids": [
@@ -8597,6 +8746,36 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 30095,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "549337b49680cab32b82f3f7895a52424026544b",
+      "ledger_record_ids": [
+        "LMEV-0067",
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/adapters/retention_write_read_localize.py",
+      "sha256": "8e39cef065606e80369beefe0c467cb6a63421955f5946c0ae0e9caf33961052",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 29121,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "9f5429fdba46c33a943271413f1b21d4174d379b",
+      "ledger_record_ids": [
+        "LMEV-0067",
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/adapters/retention_write_read_localize_runner.py",
+      "sha256": "d599e3a7f7b03690721fdbd63cd3e5aa24c1a2f67fd25ca6dff8da1956368edc",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 5243,
       "categories": [
         "lm_core"
@@ -9127,6 +9306,106 @@
       ],
       "path": "experiments/lm_core/dev/RETENTION_RESULT_REVIEW_RECEIPT_V1_7.json",
       "sha256": "173a6de1ebd8645442614216a63e8efe295ddf3c35812d326b3ff98a188a18e1",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1024,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "2be4be77729705eaf18529dd63fafb2f51d64643",
+      "ledger_record_ids": [
+        "LMEV-0067"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_BUILT_REVIEW.json",
+      "sha256": "1e42cdcfdf1a64c19c8ad12a26b8a8218de0f2c8e4e773c01b8900e4481eacc8",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 6045,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "58e99e2a8e7c30bb8886b0bdb864b8ed7d0a453a",
+      "ledger_record_ids": [
+        "LMEV-0067"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_MANIFEST.json",
+      "sha256": "4b3df03648e67b30bf4e370f0b16b83fed2f99ccac80f3d4321bb198de69e122",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 8094,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "b0fd8898347b9c42785a2eebaaa1dfcb32390273",
+      "ledger_record_ids": [
+        "LMEV-0067",
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_PREREG.md",
+      "sha256": "4f04fce82d1a9e7de0f87c167e5fdd1bb017944235eef516e1ea365e5f540150",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1824,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "24ad254c0103b77cb87411b55349d844c8266217",
+      "ledger_record_ids": [
+        "LMEV-0067"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_QUALIFICATION.json",
+      "sha256": "885fea1d8e3c024009f85559b9706e61a5bfff85ae8ee02dba44357bb2915899",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 4078,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "1d3b66e8e3c9f7058359a0a246de7f9c453976af",
+      "ledger_record_ids": [
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT.json",
+      "sha256": "1ea05878185a621da004ef94f12c7e843fc9312accfad45a62299add650553e2",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1266,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "e26e9f8f390c9bbf49617c393565c018ecb2f4e2",
+      "ledger_record_ids": [
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT_REVIEW.json",
+      "sha256": "d64ec6f5036826c485b6332e8ee5a9072ba6f07c910772f6295c2ebb64f33ec4",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 3009,
+      "categories": [
+        "evidence_source",
+        "lm_core"
+      ],
+      "git_blob_oid": "b5a76c89f7e4b931fa4cdcfe05327ff03dec2842",
+      "ledger_record_ids": [
+        "LMEV-0067",
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_V1_1_AMENDMENT.md",
+      "sha256": "26694f2b83a0e1e4cfc9af3d97fea8dbef707bd05f5bed1aba7b76eee545dca9",
       "tracked_at_head": true
     },
     {
@@ -9674,6 +9953,28 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/tests/test_retention_trace_walker.py",
       "sha256": "4423a33781c70ff5e0753c0563743c2697e67f205ff3679c87f36ec14afec4b2",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 7856,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "0a5b928be6edf1b6ecfd6bd4f59532bc8d8c9704",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_write_read_localize.py",
+      "sha256": "11c4230811ebfeb9a3afd34b99314c9bdc550901413cb78efcbf878e5372e20d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 5874,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "41597a0c871a1a613fc1e747e4df247a6172c567",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_retention_write_read_localize_runner.py",
+      "sha256": "3a3bafcd1ff8f062b18a53d7d972f8791804c28b4babcd5b96fd54bbd3403bcf",
       "tracked_at_head": true
     },
     {
@@ -40367,6 +40668,57 @@
         "LMEV-0066"
       ],
       "path": "experiments/lm_core/dev/RETENTION_RESULT_REVIEW_RECEIPT_V1_7.json"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0067"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_BUILT_REVIEW.json"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0067"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_MANIFEST.json"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0067",
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_PREREG.md"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0067"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_QUALIFICATION.json"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT.json"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT_REVIEW.json"
+    },
+    {
+      "cited": true,
+      "ledger_record_ids": [
+        "LMEV-0067",
+        "LMEV-0068"
+      ],
+      "path": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_V1_1_AMENDMENT.md"
     },
     {
       "cited": true,
