@@ -5412,6 +5412,61 @@
         "The wrong-content arm shares the scalar dose selected from both proposals, so it is equal-dose and geometrically wrong-content but not claimed independent of the dose-selection procedure.",
         "Scope remains bounded sparse STATIC K associative storage through a witnessed BODY delay; active maintenance, working memory, SU(2)/sequence memory, integration, independent validation, capability, claim, packet and rung credit remain excluded."
       ]
+    },
+    {
+      "id": "LMEV-0063",
+      "title": "RETENTION v1.6 freezes the downhill BODY map before implementation",
+      "statement": "The v1.5 diff review passed the proposal, masking, component-identity, writer-reader process and RNG repairs, then found that v1.4 fixed the Euler step size without fixing its direction. v1.6 closes the sole remaining builder choice by requiring the existing Foundation-bound U(1) runtime drift in descend direction, with unstable-step override false and the exact v1.4 step size. No other design clause changes and no implementation or scientific number exists.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "e01629adb5c3971f779afe137d0e8afe9d329c26",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_6_BODY_DIRECTION.md",
+          "git_blob_oid": "83dc2861529c7695beb27d66e4cbc522807db44d",
+          "sha256": "4d54e8976d430bd671beb240bfde7fe052db9da96b77eaffff41f8e70300230b",
+          "bytes": 1317,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [
+        {
+          "type": "corrects",
+          "target": "LMEV-0062"
+        }
+      ],
+      "limitations": [
+        "Design only: no runner, implementation, fixture, pilot, scoring-seed execution, result, or scientific number exists.",
+        "This amendment freezes one previously omitted parameter only: direction=descend with allow_unstable_step=false and the existing Foundation-bound runtime drift.",
+        "All scientific bars and the bounded static-store-only ceiling remain governed by v1.4 plus v1.5 without change."
+      ]
     }
   ]
 }
