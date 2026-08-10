@@ -1044,6 +1044,94 @@
         "program/imports/living_mind/LMHI-PAS-INSTRUMENT-V1",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "For an explicitly defined finite undirected weighted Laplacian and an explicitly differentiable normalized simple Fiedler eigenbranch, the derivative under one edge-weight perturbation is the squared endpoint difference with the file's frozen counting convention.",
+        "A separately stated bounded rescue step preserves the declared positive-integrity condition only under its explicit quantitative perturbation premise; centered redistribution remains budget-neutral by the existing theorem."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-HOMEOSTAT-MULTIPHASE"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.fiedler_sum_zero",
+            "justification": "Proves only budget neutrality of a centered structural update; it does not prove the update is an eigenvalue derivative or preserves connectivity.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.grounded_quadform_posDef",
+            "justification": "Provides an existing positive quadratic-form integrity pattern, not a theorem about the ungrounded Laplacian's Fiedler eigenvalue.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "HOMEOSTAT"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The derivative theorem covers repeated eigenvalues, directed or nonsymmetric Laplacians, or establishes differentiable eigenbranch existence unless those facts are proved.",
+        "Budget neutrality alone implies that algebraic connectivity increases or remains positive.",
+        "A positive first derivative alone proves finite-step connectivity preservation without a step-size or perturbation bound.",
+        "This work proves the empirical rescue controller, Shannon pruning, a full homeostat, or any Living Mind rung."
+      ],
+      "handoff_requirements": [
+        "Freeze the Laplacian, edge orientation, ordered-versus-unordered sum, eigenvalue index, normalization, simplicity, and perturbation conventions in theorem statements and module prose.",
+        "Separate the edge-derivative theorem, the existing centered-budget identity, and the finite-step integrity lemma so no one result borrows another's conclusion.",
+        "Compile the file directly, report #print axioms for every new theorem, and mutation-check simplicity, normalization, edge-factor, and perturbation-bound premises.",
+        "Add honest NodeMeta records but leave Foundation.lean and generated/registry.yaml integration to a distinct convergence step; report multiplicity and Mathlib gaps as open, and grant no claim, adapter, controller, or rung credit."
+      ],
+      "id": "LMFORMAL-0002",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-HOMEOSTAT",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:FIEDLER:SIMPLE_EIGENVALUE_EDGE_INTEGRITY:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/ChannelCapacity.lean",
+        "Foundation/Rung0_Substrate/Fiedler.lean",
+        "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+        "docs/COHERENCE_FIRST_FOUNDATION.md",
+        "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-HOMEOSTAT-MULTIPHASE.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The simple-eigenvalue hypothesis is unused, eigenvalue ordering or edge double-counting is ambiguous, or the proof assumes the derivative formula it claims to derive.",
+        "Multiplicity is encountered and silently discarded rather than excluded in the theorem or represented by an honest set-valued or directional statement.",
+        "The integrity conclusion is obtained by assuming that same conclusion, or by treating first-order positivity as a finite-step bound.",
+        "A required Weyl, min-max, or eigenbranch theorem is absent from Mathlib; record the exact frontier instead of adding an axiom or weakening the headline.",
+        "Any theorem requires sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "target_slots": [
+        "LMADAPTER-HOMEOSTAT"
+      ],
+      "title": "Fiedler simple-eigenvalue edge derivative and integrity bridge",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
