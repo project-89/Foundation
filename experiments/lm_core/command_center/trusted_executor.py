@@ -29,7 +29,6 @@ import stat
 import subprocess
 import sys
 import tarfile
-import tempfile
 import time
 from typing import Any, BinaryIO, Callable, Mapping, Sequence
 
@@ -47,6 +46,9 @@ REGISTRY_PATH = "program/living_mind/work_registry.json"
 NON_ROOT_USER = "65532:65532"
 DEFAULT_LOG_LIMIT_BYTES = 16 * 1024 * 1024
 MAX_REQUEST_BYTES = 16 * 1024 * 1024
+INPUT_HELPER_IMAGE_ID = (
+    "sha256:4b3c705bafc50e801b1c69e6a17a3ac51bec2391ec1201498e963cb929f3ffd0"
+)
 
 REQUEST_KEYS = frozenset({
     "schema_version", "request_id", "request_sha256", "idempotency_key",
@@ -529,22 +531,37 @@ def build_input_volume_create_argv(
     ]
 
 
-def build_input_collector_argv(
+def build_input_helper_argv(
     docker_binary: Path,
-    request: Mapping[str, Any],
     collector_name: str,
     input_volume_name: str,
+    *,
+    mode: str,
 ) -> list[str]:
+    if mode not in {"extract", "archive"}:
+        raise PreflightError("unknown input helper mode")
+    mount = f"type=volume,source={input_volume_name},target=/foundation"
+    if mode == "archive":
+        mount += ",readonly"
     argv = [
-        str(docker_binary), "create", "--name", collector_name,
-        "--network", "none", "--cap-drop", "ALL",
+        str(docker_binary), "run", "--name", collector_name,
+        "--pull", "never", "--network", "none", "--read-only",
+        "--cap-drop", "ALL",
         "--security-opt", "no-new-privileges=true",
         "--pids-limit", "8", "--memory", "67108864",
         "--memory-swap", "67108864", "--cpus", "0.25",
-        "--mount", f"type=volume,source={input_volume_name},target=/foundation",
-        "--entrypoint", request["command"]["argv"][0],
-        request["command"]["image_digest"],
+        "--mount", mount, "--log-driver", "none",
+        "--entrypoint", "/bin/tar",
     ]
+    if mode == "extract":
+        argv.append("--interactive")
+    argv.extend([
+        INPUT_HELPER_IMAGE_ID,
+        "-x" if mode == "extract" else "-c",
+        "-C", "/foundation",
+    ])
+    if mode == "archive":
+        argv.append(".")
     joined = "\0".join(argv)
     if (
         "type=bind" in joined
@@ -555,6 +572,52 @@ def build_input_collector_argv(
     ):
         raise PreflightError("input collector exposes an undeclared authority surface")
     return argv
+
+
+def build_input_archive(
+    root: Path, request: Mapping[str, Any], *, git_binary: Path | None = None
+) -> bytes:
+    stream = io.BytesIO()
+    commit = request["authority"]["commit"]
+    with tarfile.open(fileobj=stream, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+        for binding in request["command"]["input_bindings"]:
+            data = git_blob_bytes(root, commit, binding, git_binary=git_binary)
+            member = tarfile.TarInfo(binding["path"])
+            member.size = len(data)
+            member.mode = 0o444
+            member.uid = member.gid = 0
+            member.uname = member.gname = ""
+            member.mtime = 0
+            archive.addfile(member, io.BytesIO(data))
+    return stream.getvalue()
+
+
+def verify_input_archive(archive_bytes: bytes, request: Mapping[str, Any]) -> None:
+    expected = {
+        binding["path"]: (binding["bytes"], binding["sha256"])
+        for binding in request["command"]["input_bindings"]
+    }
+    maximum = sum(size for size, _digest in expected.values()) + 16 * 1024 * 1024
+    if len(archive_bytes) > maximum:
+        raise PreflightError("input verification archive exceeds its finite budget")
+    actual: dict[str, tuple[int, str]] = {}
+    try:
+        with tarfile.open(fileobj=io.BytesIO(archive_bytes), mode="r:*") as archive:
+            for member in archive:
+                path = _normal_tar_path(member.name)
+                if path is None or member.isdir():
+                    continue
+                if not member.isfile() or path in actual:
+                    raise PreflightError("input verification archive has an unsafe member")
+                stream = archive.extractfile(member)
+                if stream is None:
+                    raise PreflightError("input verification archive member is unreadable")
+                data = stream.read()
+                actual[path] = (len(data), sha256_bytes(data))
+    except (tarfile.TarError, OSError) as exc:
+        raise PreflightError(f"input verification archive is invalid: {exc}") from exc
+    if actual != expected:
+        raise PreflightError("populated input volume differs from the registered Git blobs")
 
 
 def build_docker_create_argv(
@@ -938,6 +1001,20 @@ class DockerCLI:
             raise ExecutorError(f"docker {' '.join(arguments[:3])} failed: {error.strip()}")
         return completed
 
+    def run_input(
+        self, arguments: Sequence[str], input_bytes: bytes
+    ) -> subprocess.CompletedProcess[bytes]:
+        completed = subprocess.run(
+            [str(self.binary), *arguments], input=input_bytes,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+        )
+        if completed.returncode != 0:
+            raise ExecutorError(
+                f"docker {' '.join(arguments[:3])} failed: "
+                f"{completed.stderr.decode('utf-8', 'replace').strip()}"
+            )
+        return completed
+
     def popen(
         self, arguments: Sequence[str], *, stdout: BinaryIO, stderr: BinaryIO
     ) -> subprocess.Popen[bytes]:
@@ -1128,6 +1205,7 @@ class TrustedExecutor:
                 "host_bind_mounts": 0, "docker_socket": False, "devices": [],
                 "input_volume_read_only": True, "output_volume": True,
                 "tmpfs_noexec": True,
+                "input_helper_image_id": INPUT_HELPER_IMAGE_ID,
                 "docker_binary": str(self.docker_binary),
                 "docker_binary_sha256": self.docker_sha256,
                 "git_binary": str(self.git_binary),
@@ -1223,30 +1301,40 @@ class TrustedExecutor:
                 ]).stdout.decode().strip()
                 if image != request["command"]["image_digest"]:
                     raise PreflightError("local Docker image ID differs from the immutable digest")
+                helper_image = self.docker.run([
+                    "image", "inspect", "--format", "{{.Id}}",
+                    INPUT_HELPER_IMAGE_ID,
+                ]).stdout.decode().strip()
+                if helper_image != INPUT_HELPER_IMAGE_ID:
+                    raise PreflightError("local input-helper image differs from its frozen ID")
                 self.docker.run(build_volume_create_argv(
                     self.docker_binary, request, volume,
                 )[1:])
                 self.docker.run(build_input_volume_create_argv(
                     self.docker_binary, request, input_volume,
                 )[1:])
-                with tempfile.TemporaryDirectory(prefix="foundation-lm-input-") as temporary:
-                    staging = Path(temporary) / "foundation"
-                    materialize_inputs(
-                        self.foundation_root, request, staging,
-                        git_binary=self.git_binary,
-                    )
-                    collector_argv = build_input_collector_argv(
-                        self.docker_binary, request, collector, input_volume,
-                    )
-                    self.docker.run(collector_argv[1:])
-                    self.docker.run([
-                        "cp", f"{staging}/.", f"{collector}:/foundation",
-                    ])
-                    removed = self.docker.run(
-                        ["container", "rm", "--force", collector], check=False,
-                    )
-                    if removed.returncode != 0:
-                        raise PreflightError("input collector could not be removed before launch")
+                input_archive = build_input_archive(
+                    self.foundation_root, request, git_binary=self.git_binary,
+                )
+                extract_argv = build_input_helper_argv(
+                    self.docker_binary, collector, input_volume, mode="extract",
+                )
+                self.docker.run_input(extract_argv[1:], input_archive)
+                removed = self.docker.run(
+                    ["container", "rm", collector], check=False,
+                )
+                if removed.returncode != 0:
+                    raise PreflightError("input extractor could not be removed")
+                archive_argv = build_input_helper_argv(
+                    self.docker_binary, collector, input_volume, mode="archive",
+                )
+                verified_archive = self.docker.run(archive_argv[1:]).stdout
+                removed = self.docker.run(
+                    ["container", "rm", collector], check=False,
+                )
+                if removed.returncode != 0:
+                    raise PreflightError("input verifier could not be removed")
+                verify_input_archive(verified_archive, request)
                 self.docker.run(create_argv[1:])
                 raw_inspection = self.docker.run(["container", "inspect", container]).stdout
                 try:

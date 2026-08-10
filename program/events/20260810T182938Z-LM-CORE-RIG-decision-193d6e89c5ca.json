@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T18:29:38.658587Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "2a0ec35216c252add7d7055b6b2e25a5f07d8e29",
+  "content_sha256": "193d6e89c5ca17db9d489ba02666b0f4463cd3925ac01f28fd5fbaf1a24c3924",
+  "id": "20260810T182938Z-LM-CORE-RIG-decision-193d6e89c5ca",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "2a0ec35216c252add7d7055b6b2e25a5f07d8e29",
+    "claim_id": "20260810T182631Z-LMWORK-0005-d5143459",
+    "context_sha256": "6709f5ddd2720af47a982a6d9fe5d09f1ab814502e6541a471a19e316d4c9265",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-v1-3-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "The confined child started but could not read its registered input because docker cp into a stopped collector does not populate a tmpfs-backed named volume. Receipt fecde02b1845824e11ff84a591bf1452b4243632dc95cd614e5a087280a40f91 binds exit 2, exact stderr, zero outputs, complete four-resource cleanup, and credit false. Require a v1.4 successor that streams a deterministic archive through a pinned no-network helper into the input volume, verifies that archive before final launch, and mounts it read-only.",
+    "work_id": "LMWORK-0005",
+    "worker_status": "failed"
+  },
+  "schema_version": 1
+}

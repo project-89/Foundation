@@ -226,6 +226,29 @@ class AuthorityAndMaterializationTests(unittest.TestCase):
 
 
 class DockerProjectionTests(unittest.TestCase):
+    def test_input_helper_is_pinned_confined_and_volume_is_reverified(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = RequestFixture(Path(temporary))
+            input_volume, collector = executor.deterministic_input_resource_names(
+                fixture.request
+            )
+            for mode in ("extract", "archive"):
+                argv = executor.build_input_helper_argv(
+                    Path("/trusted/docker"), collector, input_volume, mode=mode
+                )
+                joined = "\0".join(argv)
+                self.assertIn(executor.INPUT_HELPER_IMAGE_ID, argv)
+                self.assertIn("--network\0none", joined)
+                self.assertIn("--read-only", argv)
+                self.assertNotIn("type=bind", joined)
+            archive = executor.build_input_archive(fixture.root, fixture.request)
+            executor.verify_input_archive(archive, fixture.request)
+            wrong = make_tar([
+                ("experiments/lm_core/fixture.py", b"wrong\n", "file")
+            ])
+            with self.assertRaisesRegex(executor.PreflightError, "differs"):
+                executor.verify_input_archive(wrong, fixture.request)
+
     def test_environment_is_order_independent_but_duplicate_and_drift_fail(self) -> None:
         self.assertEqual(
             executor.exact_docker_environment(["PATH=/bin", "LANG=C"]),
@@ -373,10 +396,21 @@ class _FakeDocker(executor.DockerCLI):
         output = b""
         status = 0
         if arguments[:2] == ["image", "inspect"]:
-            output = (self.image + "\n").encode()
+            inspected = arguments[-1]
+            output = (inspected + "\n").encode()
         elif arguments[:2] == ["volume", "create"]:
             self.volumes.add(arguments[-1])
             output = (arguments[-1] + "\n").encode()
+        elif arguments and arguments[0] == "run":
+            self.containers.add(arguments[arguments.index("--name") + 1])
+            if "-c" in arguments:
+                output = make_tar([
+                    (
+                        "experiments/lm_core/fixture.py",
+                        b"print('fixture')\n",
+                        "file",
+                    )
+                ])
         elif arguments and arguments[0] == "create":
             self.containers.add(arguments[arguments.index("--name") + 1])
             output = b"container-id\n"
@@ -453,6 +487,10 @@ class _FakeDocker(executor.DockerCLI):
         if check and status:
             raise executor.ExecutorError("fake docker failure")
         return result
+
+    def run_input(self, arguments, input_bytes):
+        self.last_input_archive = input_bytes
+        return self.run(arguments)
 
     def popen(self, arguments, *, stdout, stderr):
         if arguments[:2] == ["start", "--attach"]:
