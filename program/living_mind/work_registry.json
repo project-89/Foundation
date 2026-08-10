@@ -169,13 +169,13 @@
         "program",
         "tests"
       ],
+      "resource_class": "infrastructure",
       "stop_conditions": [
         "Any mutation can escape the active Foundation session lease or the work item's write scope.",
         "Two active claims can share a question_key.",
         "A context receipt can omit mapped negative, corrective, limiting, or retracting evidence.",
         "An unregistered command or caller-supplied actor identity can reach execution."
       ],
-      "resource_class": "infrastructure",
       "title": "Foundation command-center and MCP MVP",
       "work_type": "infrastructure",
       "write_scope": [
@@ -253,6 +253,7 @@
       ],
       "id": "LMEXP-0001",
       "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-RETENTION-1",
       "priority": "P0",
       "protocol_evidence_id": "LMEV-0063",
       "question_key": "RETENTION:STATIC_K:BOUNDED_WRITE_DELAY_READ:V1_6",
@@ -265,18 +266,17 @@
         "program/claims",
         "program/living_mind/evidence.json"
       ],
+      "resource_class": "experiment_heavy",
       "stop_conditions": [
         "The command-center MVP has not passed fresh adversarial review.",
         "The builder changes the frozen task, cue, write budget, controls, seeds, or stopping rules.",
         "Any reader obtains target-bearing truth outside K plus the declared cue.",
         "The run begins before its exact implementation and command are registered."
       ],
-      "resource_class": "experiment_heavy",
       "target_slots": [
         "LMADAPTER-RETENTION",
         "LMRUNG-RETENTION-1"
       ],
-      "primary_target_slot": "LMRUNG-RETENTION-1",
       "title": "RETENTION v1.4-v1.6 static K write-delay-read",
       "work_type": "experiment",
       "write_scope": [
@@ -328,7 +328,7 @@
       "priority": "P0",
       "protocol_evidence_id": "not_applicable",
       "question_key": "CONTROL:TRUSTED_EXECUTOR:CANARY_V1",
-      "queue_state": "ready",
+      "queue_state": "blocked",
       "read_scope": [
         "LIVING_MIND.md",
         "experiments/lm_core/command_center",

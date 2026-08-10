@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T18:00:15.884645Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "0c9174c878140c109ed9385f9036599c965999c8",
+  "content_sha256": "760f9fcacd033ed787732e55578b9c7f1494ef1afbc6eaf66ec959ef2fc1f83b",
+  "id": "20260810T180015Z-LM-CORE-RIG-decision-760f9fcacd03",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "0c9174c878140c109ed9385f9036599c965999c8",
+    "claim_id": "20260810T175351Z-LMWORK-0002-0152a8fb",
+    "context_sha256": "ea6ec9f038f5ddf177de1de96ed0a8cca7cf0f982b30dc3d4d6a77e642adff82",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "Pre-child Docker inspection rejected Config.Env because the supervisor compared environment list order instead of unique exact key/value equality. Docker created but did not start the child; cleanup removed the container and output volume; no raw result or scientific evidence exists. Preserve request 1986055ba0cb7a90d537e1479855686a094c2b093ea6651d2792752b4b1ca826 as a failed creditless canary attempt and require a versioned successor.",
+    "work_id": "LMWORK-0002",
+    "worker_status": "failed"
+  },
+  "schema_version": 1
+}
