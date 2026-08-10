@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-10T23:57:56.706330Z",
+  "branch": "codex/lm-executor-v17-adjudication-2026-08-10",
+  "commit": "a36187ba24d120af29d904719c906163e718e60e",
+  "content_sha256": "29c7be8c26a528dc6cb467391082a372990ed0e0337807ff17482b93f1249ef6",
+  "id": "20260810T235756Z-LM-CORE-RIG-decision-29c7be8c26a5",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh software referee PASS closes only the trusted executor confinement canary v1.7. The result remains creditless and grants no scientific, mechanism, integration, organ, or rung status.",
+    "review_event_content_sha256": "e4c3bbae15eacb21cde817e58b3e457d4a87d9e4e18d973da698bb3fe2add7a3",
+    "review_event_id": "20260810T234501Z-LM-CORE-RIG-referee-e4c3bbae15ea",
+    "reviewed_commit": "a9538206e6f71a3bb01850c9604297977d191313",
+    "reviewed_tree": "54d4ec172a977e45948136ec8b91975ba199c63d",
+    "role": "adjudicator",
+    "session": "20260810T235612Z-fresh-lm-core-evidence-adjudicator-9a66c84b",
+    "submission_event_id": "20260810T205419Z-LM-CORE-RIG-decision-38947bba0251",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0009"
+  },
+  "schema_version": 1
+}
