@@ -87,6 +87,14 @@ class OutputViolation(ExecutorError):
     """The child emitted output outside its registered finite contract."""
 
 
+class LogCollectionError(ExecutorError):
+    """A log-custody failure that preserves whether the child flooded output."""
+
+    def __init__(self, message: str, *, flooded: bool):
+        super().__init__(message)
+        self.flooded = flooded
+
+
 def _reject_duplicate_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -994,6 +1002,32 @@ def verify_receipt_shape(receipt: Mapping[str, Any]) -> None:
         raise ExecutorError("run receipt lacks an output inventory")
 
 
+def verify_receipt_request_binding(
+    receipt: Mapping[str, Any], request: Mapping[str, Any]
+) -> None:
+    """Bind a self-consistent receipt to this exact verified request."""
+    expected_command = {
+        "id": request["command"]["id"],
+        "command_record_sha256": request["command"]["command_record_sha256"],
+        "image_digest": request["command"]["image_digest"],
+        "argv": request["command"]["argv"],
+    }
+    expected = {
+        "request_id": request["request_id"],
+        "request_sha256": request["request_sha256"],
+        "idempotency_key": request["idempotency_key"],
+        "authority": request["authority"],
+        "identity": request["identity"],
+        "command": expected_command,
+    }
+    for key, value in expected.items():
+        if receipt.get(key) != value:
+            raise ExecutorError(
+                "idempotency key was reused for a different request "
+                f"(stored receipt field {key})"
+            )
+
+
 def _write_new(path: Path, data: bytes, mode: int = 0o444) -> None:
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     if hasattr(os, "O_NOFOLLOW"):
@@ -1254,18 +1288,22 @@ class TrustedExecutor:
                     process.wait(timeout=10)
             stdout.flush()
             stderr.flush()
-            os.fsync(stdout.fileno())
-            os.fsync(stderr.fileno())
             stdout_size = os.fstat(stdout.fileno()).st_size
             stderr_size = os.fstat(stderr.fileno()).st_size
             if stdout_size > DEFAULT_LOG_LIMIT_BYTES:
                 flooded = True
                 os.ftruncate(stdout.fileno(), DEFAULT_LOG_LIMIT_BYTES)
-                os.fsync(stdout.fileno())
             if stderr_size > DEFAULT_LOG_LIMIT_BYTES:
                 flooded = True
                 os.ftruncate(stderr.fileno(), DEFAULT_LOG_LIMIT_BYTES)
+            try:
+                os.fsync(stdout.fileno())
                 os.fsync(stderr.fileno())
+            except OSError as exc:
+                raise LogCollectionError(
+                    f"failed to durably retain bounded child logs: {exc}",
+                    flooded=flooded,
+                ) from exc
         if self._container_state(keeper) != "running":
             raise ExecutorError("volume keeper stopped before child collection")
         return timed_out, flooded
@@ -1592,8 +1630,7 @@ class TrustedExecutor:
             if receipt_path.is_file():
                 receipt = strict_json(receipt_path.read_bytes(), "stored receipt")
                 verify_receipt_shape(receipt)
-                if receipt["request_sha256"] != request["request_sha256"]:
-                    raise ExecutorError("idempotency key was reused for a different request")
+                verify_receipt_request_binding(receipt, request)
                 seal_tree(run_dir)
                 return receipt
 
@@ -1840,7 +1877,8 @@ class TrustedExecutor:
                     error += "; " + "; ".join(cleanup["errors"])
                 receipt = self._new_receipt(
                     request, started_at=started_at or utc_now(), ended_at=utc_now(),
-                    state="failed", exit_status=None, timed_out=False, flooded=False,
+                    state="failed", exit_status=None, timed_out=False,
+                    flooded=(exc.flooded if isinstance(exc, LogCollectionError) else False),
                     stdout_path=stdout_path, stderr_path=stderr_path,
                     output_inventory=[], cleanup=cleanup, error=error,
                     recovered=False, create_argv=create_argv,
@@ -1905,8 +1943,7 @@ class TrustedExecutor:
         if receipt_path.is_file():
             receipt = strict_json(receipt_path.read_bytes(), "stored receipt")
             verify_receipt_shape(receipt)
-            if receipt["request_sha256"] != request["request_sha256"]:
-                raise ExecutorError("idempotency key was reused for a different request")
+            verify_receipt_request_binding(receipt, request)
             prior_cleanup = receipt.get("cleanup")
             if (
                 not isinstance(prior_cleanup, dict)
@@ -1953,12 +1990,37 @@ class TrustedExecutor:
             )
         if journal.get("state") == "postlaunch_cleanup_failed":
             pending = journal.get("pending_receipt")
-            if not isinstance(pending, dict):
-                raise ExecutorError("cleanup-recovery journal lacks its pending receipt")
-            verify_receipt_shape(pending)
-            cleanup = self._cleanup(
-                container, volume, input_volume, collector, keeper
-            )
+            pending_error: str | None = None
+            try:
+                if not isinstance(pending, dict):
+                    raise ExecutorError(
+                        "cleanup-recovery journal lacks its pending receipt"
+                    )
+                verify_receipt_shape(pending)
+                verify_receipt_request_binding(pending, request)
+                if pending.get("state") != "failed":
+                    raise ExecutorError(
+                        "a cleanup-recovery pending receipt must be failed"
+                    )
+            except BaseException as exc:
+                pending_error = f"{type(exc).__name__}: {exc}"
+            finally:
+                cleanup = self._cleanup(
+                    container, volume, input_volume, collector, keeper
+                )
+            if pending_error:
+                journal = dict(journal)
+                journal.update({
+                    "state": "postlaunch_receipt_failed",
+                    "cleanup": cleanup,
+                    "error": f"pending receipt could not be trusted: {pending_error}",
+                    "updated_at": utc_now(),
+                })
+                _atomic_journal(run_dir / "journal.json", journal)
+                raise ExecutorError(
+                    "pending receipt was invalid; resources were cleaned or their "
+                    "remaining custody was retained in the journal"
+                )
             if cleanup["errors"]:
                 journal = dict(journal)
                 journal.update({

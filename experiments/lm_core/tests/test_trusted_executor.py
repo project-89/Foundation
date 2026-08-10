@@ -782,6 +782,59 @@ def prepare_interrupted_run(
     return run_dir
 
 
+def install_pending_receipt(
+    supervisor: executor.TrustedExecutor,
+    request: dict,
+    run_dir: Path,
+    *,
+    state: str = "failed",
+) -> dict:
+    """Install a digest-valid pending receipt into an interrupted journal."""
+    stdout_path = run_dir / "stdout.bin"
+    stderr_path = run_dir / "stderr.bin"
+    stdout_path.touch(exist_ok=True)
+    stderr_path.touch(exist_ok=True)
+    container, volume = executor.deterministic_resource_names(request)
+    input_volume, _collector, _keeper = executor.deterministic_input_resource_names(
+        request
+    )
+    receipt = supervisor._new_receipt(
+        request,
+        started_at=executor.utc_now(),
+        ended_at=executor.utc_now(),
+        state=state,
+        exit_status=0 if state == "complete" else None,
+        timed_out=False,
+        flooded=False,
+        stdout_path=stdout_path,
+        stderr_path=stderr_path,
+        output_inventory=[],
+        cleanup={
+            "attempted": True,
+            "container_removed": True,
+            "collector_removed": True,
+            "keeper_removed": True,
+            "volume_removed": False,
+            "input_volume_removed": True,
+            "errors": ["injected pending cleanup failure"],
+        },
+        error=None if state == "complete" else "interrupted",
+        recovered=False,
+        create_argv=executor.build_docker_create_argv(
+            supervisor.docker_binary, request, container, volume, input_volume
+        ),
+    )
+    journal_path = run_dir / "journal.json"
+    journal = json.loads(journal_path.read_text())
+    journal.update({
+        "state": "postlaunch_cleanup_failed",
+        "pending_receipt": receipt,
+        "updated_at": executor.utc_now(),
+    })
+    executor._atomic_journal(journal_path, journal)
+    return receipt
+
+
 class SupervisorMockTests(unittest.TestCase):
     def test_cleanup_never_treats_unknown_inspection_failure_as_absence(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -1234,6 +1287,55 @@ class SupervisorMockTests(unittest.TestCase):
             self.assertFalse(fake.containers)
             self.assertFalse(fake.volumes)
 
+    def test_oversized_logs_are_truncated_before_a_failing_fsync(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FinalLogBurstDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            real_fsync = executor.os.fsync
+            failed = False
+
+            def fail_first_post_child_fsync(descriptor):
+                nonlocal failed
+                if fake.starts and not failed:
+                    failed = True
+                    self.assertLessEqual(os.fstat(descriptor).st_size, 64)
+                    raise OSError("injected bounded-log fsync failure")
+                return real_fsync(descriptor)
+
+            with mock.patch.object(
+                executor, "DEFAULT_LOG_LIMIT_BYTES", 64
+            ), mock.patch.object(
+                executor.os, "fsync", side_effect=fail_first_post_child_fsync
+            ):
+                receipt = supervisor.execute(fixture.bytes)
+            self.assertTrue(failed)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertTrue(receipt["output_flooded"])
+            self.assertIn("bounded-log fsync failure", receipt["error"])
+            self.assertLessEqual(receipt["stdout"]["bytes"], 64)
+            self.assertLessEqual(receipt["stderr"]["bytes"], 64)
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
     def test_interrupted_recovery_cleans_before_retrying_receipt_construction(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
@@ -1347,6 +1449,85 @@ class SupervisorMockTests(unittest.TestCase):
             self.assertFalse(recovered["cleanup"]["errors"])
             self.assertFalse(fake.containers)
             self.assertFalse(fake.volumes)
+
+    def test_invalid_pending_receipt_cannot_skip_cleanup(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(docker_path, fixture.request, b"")
+            run_dir = prepare_interrupted_run(supervisor, fake, fixture, storage)
+            journal_path = run_dir / "journal.json"
+            journal = json.loads(journal_path.read_text())
+            journal["state"] = "postlaunch_cleanup_failed"
+            journal["updated_at"] = executor.utc_now()
+            executor._atomic_journal(journal_path, journal)
+            with self.assertRaisesRegex(executor.ExecutorError, "pending receipt was invalid"):
+                supervisor.recover(fixture.bytes)
+            self.assertFalse((run_dir / "receipt.json").exists())
+            self.assertEqual(
+                json.loads(journal_path.read_text())["state"],
+                "postlaunch_receipt_failed",
+            )
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_foreign_or_complete_pending_receipt_cannot_be_sealed(self) -> None:
+        for kind in ("foreign", "complete"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temporary:
+                base = Path(temporary).resolve()
+                fixture = RequestFixture(base)
+                docker_path = base / "docker"
+                docker_path.write_bytes(b"fake docker executable\n")
+                docker_path.chmod(0o700)
+                storage = base / "storage"
+                storage.mkdir(mode=0o700)
+                git_binary = executor._default_git_binary()
+                supervisor = executor.TrustedExecutor(
+                    foundation_root=fixture.root, storage_root=storage,
+                    docker_binary=docker_path,
+                    docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                    git_binary=git_binary,
+                    git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                    expected_context_sha256=fixture.context,
+                )
+                fake = _FakeDocker(docker_path, fixture.request, b"")
+                run_dir = prepare_interrupted_run(supervisor, fake, fixture, storage)
+                pending_request = fixture.request
+                pending_state = "complete" if kind == "complete" else "failed"
+                if kind == "foreign":
+                    pending_request = copy.deepcopy(fixture.request)
+                    pending_request["identity"]["execution_id"] = "foreign-execution"
+                    digest = executor.request_digest(pending_request)
+                    pending_request["request_id"] = digest
+                    pending_request["request_sha256"] = digest
+                install_pending_receipt(
+                    supervisor, pending_request, run_dir, state=pending_state
+                )
+                with self.assertRaisesRegex(
+                    executor.ExecutorError, "pending receipt was invalid"
+                ):
+                    supervisor.recover(fixture.bytes)
+                self.assertFalse((run_dir / "receipt.json").exists())
+                self.assertEqual(
+                    json.loads((run_dir / "journal.json").read_text())["state"],
+                    "postlaunch_receipt_failed",
+                )
+                self.assertFalse(fake.containers)
+                self.assertFalse(fake.volumes)
 
     def test_recover_rejects_same_idempotency_key_for_different_request(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
