@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-10T23:52:34.020050Z",
+  "branch": "codex/lm-command-center-phase4-2026-08-10",
+  "commit": "cc8c6188e7728371d3d01bdbd699a095146f7bf3",
+  "content_sha256": "644f96c158362df7d2f63d40270e1c700e176a5dd0e3fca50675c91167676694",
+  "id": "20260810T235234Z-LM-CORE-RIG-handoff-644f96c15836",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Start a fresh adjudicator session on a side branch at a36187b, record the exact review-bound decision there, then ancestry-merge it into the command-center branch."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260810T235029Z-fresh-lm-core-evidence-adjudicator-cd741960",
+    "status": "failed",
+    "summary": "No adjudication occurred: chronology gate rejected the attempt because HEAD was past the exact review-introduction commit.",
+    "validation": [
+      "Registry and work item were not mutated; LMWORK-0009 remains submitted."
+    ]
+  },
+  "schema_version": 1
+}
