@@ -1222,6 +1222,102 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "This preregistration can specify a fresh L=3 held-out-geometry test of whether an exact quaternionic, cue-conditioned autoregressive reader extracts above-chance order information from a supplied SU(2) relational carrier without factorial label or neighbor structures."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0009",
+          "LMEV-0048",
+          "LMEV-0049",
+          "LMEV-0052"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.no_single_secondOrder_reader_6_to_3",
+            "justification": "Rules out injective one-observation real-linear recovery in a six-to-three dimension surrogate; it leaves cue-conditioned, nonlinear, autoregressive, and multi-observation readers open.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.bracket_smul_smul",
+            "justification": "Provides the bilinear scaling law for the non-abelian bracket channel, not a concrete reader or storage theorem.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.plaquette_so3",
+            "justification": "Provides a rooted nonzero plaquette-curvature witness, not evidence that the proposed carrier stores or exposes sequence order.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "WIRE"
+        ],
+        "rung_ids": [
+          "WIRE-1"
+        ]
+      },
+      "forbidden_claims": [
+        "A positive reader result establishes that the substrate learned, stored, retained, routed, planned, or acted on the sequence.",
+        "The reader is subfactorial if it constructs or scans an L! label table, permutation index, dense permutation graph, or equivalent precomputed search object.",
+        "The theorem-level rank surrogate proves the proposed nonlinear reader succeeds or is optimal.",
+        "Encoder injectivity, order-present diagnostics, or a truth-conditioned decoder count as held-out sequence readout."
+      ],
+      "handoff_requirements": [
+        "Freeze exact quaternion conventions, multiplication order, carrier construction, legitimate cue inputs, L=3 held-out geometry split, fresh seeds, chance floor, score, and computational budget before implementation.",
+        "Forbid inference-time order arguments and factorial label, index, candidate, or graph objects; require an instrumented complexity census covering preprocessing and inference.",
+        "Specify U(1), carrier-corruption, shuffled-order, no-write, truth-severance, and planted-reader controls with absolute verdict precedence.",
+        "Deliver only a preregistration and diff evidence. No runner, execution, result, storage claim, integration, or rung credit belongs to this work item."
+      ],
+      "id": "LMWORK-0013",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "WIRE:SU2:AUTOREGRESSIVE_RELATIONAL_READER:PREREG_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/SU2ReadoutRank.lean",
+        "Foundation/Rung0_Substrate/BondTwistAlgebra.lean",
+        "Foundation/Rung0_Substrate/PlaquetteCurvature.lean",
+        "experiments/lm_core",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Inference receives the true order, a permutation index, an answer-conditioned candidate list, an order-specific fit, or any pristine carrier state unavailable to the agent.",
+        "The implementation constructs an L! object, performs unbounded candidate search, or hides factorial work in preprocessing, training labels, or a dense neighbor graph.",
+        "The U(1) arm, carrier-corruption arm, shuffled-order arm, or no-write arm retains the claimed order signal, or the exact positive-control reader cannot recover its planted signal.",
+        "A runner, geometry pilot, seed, result, or threshold tuning exists before the preregistration is committed alone and independently reviewed."
+      ],
+      "target_slots": [
+        "LMADAPTER-WIRE",
+        "LMRUNG-WIRE-1"
+      ],
+      "title": "Design exact SU(2) autoregressive relational-reader preregistration",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/SU2_AUTOREGRESSIVE_RELATIONAL_READER_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
