@@ -18,6 +18,7 @@ import datetime as dt
 import fcntl
 import functools
 import hashlib
+import importlib.util
 import json
 import os
 import posixpath
@@ -29,7 +30,6 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
-
 
 ROOT = Path(__file__).resolve().parent
 PROGRAM = ROOT / "program"
@@ -46,6 +46,27 @@ LM_EVIDENCE_PATH = PROGRAM / "living_mind" / "evidence.json"
 LM_EVIDENCE_SCHEMA_PATH = PROGRAM / "schema" / "living_mind_evidence.schema.json"
 LM_WORK_REGISTRY_PATH = PROGRAM / "living_mind" / "work_registry.json"
 LM_WORK_REGISTRY_SCHEMA_PATH = PROGRAM / "living_mind" / "work_registry.schema.json"
+LM_MECHANISMS_PATH = ROOT / "experiments" / "lm_core" / "mechanisms.json"
+LM_WORK_SLOTS_PATH = (
+    ROOT / "experiments" / "lm_core" / "command_center" / "work_slots.py"
+)
+
+
+def _load_work_slots_module() -> Any:
+    spec = importlib.util.spec_from_file_location(
+        "foundation_living_mind_work_slots", LM_WORK_SLOTS_PATH
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load the Living Mind work-slot projection")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_WORK_SLOTS_MODULE = _load_work_slots_module()
+WorkSlotError = _WORK_SLOTS_MODULE.WorkSlotError
+build_scheduler_plan = _WORK_SLOTS_MODULE.build_scheduler_plan
+build_work_slots = _WORK_SLOTS_MODULE.build_work_slots
 LM_IMPORT_ROOT = PROGRAM / "imports" / "living_mind"
 LM_IMPORT_SCHEMA_PATH = PROGRAM / "schema" / "living_mind_import.schema.json"
 REPOSITORIES_PATH = PROGRAM / "repositories.json"
@@ -95,6 +116,14 @@ LM_READ_ONLY_COMMAND_PROFILES = {
         ),
         "cwd": "FOUNDATION_ROOT",
     },
+}
+LM_EXECUTION_ENVIRONMENT = {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONHASHSEED": "0",
+    "PYTHONNOUSERSITE": "1",
+    "TZ": "UTC",
 }
 
 # Exact cutover for the committed-referee-report invariant. Earlier immutable
@@ -626,6 +655,20 @@ def read_json(path: Path) -> Any:
 
 def stable_json(value: Any) -> str:
     return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def canonical_compact_json_bytes(value: Any) -> bytes:
+    """Canonical transport bytes for sealed machine-to-machine requests."""
+    return (
+        json.dumps(
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        )
+        + "\n"
+    ).encode("utf-8")
 
 
 def schema_errors(value: Any, schema: dict[str, Any], label: str) -> list[str]:
@@ -4664,6 +4707,19 @@ def living_mind_work_registry_validation_errors(
             or not 1 <= limit <= 32
         ):
             errors.append(f"{label}: invalid concurrency limit {group!r}={limit!r}")
+    resource_limits = registry.get("resource_limits", {})
+    for resource_class, limit in (
+        resource_limits.items() if isinstance(resource_limits, dict) else []
+    ):
+        if (
+            not re.fullmatch(r"[a-z][a-z0-9_-]+", str(resource_class))
+            or not isinstance(limit, int)
+            or isinstance(limit, bool)
+            or not 1 <= limit <= 64
+        ):
+            errors.append(
+                f"{label}: invalid resource limit {resource_class!r}={limit!r}"
+            )
 
     commands = registry.get("commands", [])
     command_ids = [row.get("id") for row in commands if isinstance(row, dict)]
@@ -4686,24 +4742,108 @@ def living_mind_work_registry_validation_errors(
         if not (ROOT / cwd).is_dir():
             errors.append(f"{command_label}: cwd is not a directory")
         timeout = command.get("timeout_seconds")
-        if not isinstance(timeout, int) or isinstance(timeout, bool) or not 1 <= timeout <= 3600:
-            errors.append(f"{command_label}: timeout_seconds must be in [1, 3600]")
-        for arg in command.get("argv", []):
-            unknown = set(re.findall(r"\{[^{}]+\}", str(arg))) - {"{foundation_python}"}
-            if unknown or ("{" in str(arg) or "}" in str(arg)) and str(arg) != "{foundation_python}":
-                errors.append(f"{command_label}: argv contains an unknown placeholder")
-        if command.get("mutation") != "read_only":
-            errors.append(f"{command_label}: v1 permits read-only registered commands only")
-        profile = LM_READ_ONLY_COMMAND_PROFILES.get(command.get("profile"))
-        if profile is None:
-            errors.append(f"{command_label}: unknown read-only command profile")
-        elif (
-            tuple(command.get("argv", [])) != profile["argv"]
-            or command.get("cwd") != profile["cwd"]
-        ):
-            errors.append(
-                f"{command_label}: argv/cwd must exactly match profile {command.get('profile')!r}"
-            )
+        profile_name = command.get("profile")
+        profile = LM_READ_ONLY_COMMAND_PROFILES.get(profile_name)
+        if profile is not None:
+            if not isinstance(timeout, int) or isinstance(timeout, bool) or not 1 <= timeout <= 3600:
+                errors.append(f"{command_label}: timeout_seconds must be in [1, 3600]")
+            for arg in command.get("argv", []):
+                unknown = set(re.findall(r"\{[^{}]+\}", str(arg))) - {"{foundation_python}"}
+                if unknown or ("{" in str(arg) or "}" in str(arg)) and str(arg) != "{foundation_python}":
+                    errors.append(f"{command_label}: argv contains an unknown placeholder")
+            if command.get("mutation") != "read_only":
+                errors.append(f"{command_label}: read-only profiles require mutation=read_only")
+            if command.get("execution") is not None:
+                errors.append(f"{command_label}: legacy read-only profiles cannot be executed")
+            if (
+                tuple(command.get("argv", [])) != profile["argv"]
+                or command.get("cwd") != profile["cwd"]
+            ):
+                errors.append(
+                    f"{command_label}: argv/cwd must exactly match profile {profile_name!r}"
+                )
+            continue
+        if profile_name != "registered_science":
+            errors.append(f"{command_label}: unknown command profile")
+            continue
+        execution = command.get("execution")
+        if not isinstance(execution, dict):
+            errors.append(f"{command_label}: registered_science requires an execution contract")
+            continue
+        if command.get("mutation") != "isolated_output_only":
+            errors.append(f"{command_label}: registered_science requires isolated_output_only")
+        if command.get("cwd") != "FOUNDATION_ROOT":
+            errors.append(f"{command_label}: registered science authority cwd must be FOUNDATION_ROOT")
+        if command.get("argv") != execution.get("argv"):
+            errors.append(f"{command_label}: authority argv and execution argv differ")
+        if timeout != execution.get("timeout_seconds"):
+            errors.append(f"{command_label}: authority and execution timeouts differ")
+        if not isinstance(timeout, int) or isinstance(timeout, bool) or not 1 <= timeout <= 14400:
+            errors.append(f"{command_label}: execution timeout_seconds must be in [1, 14400]")
+        argv = execution.get("argv", [])
+        if not isinstance(argv, list) or len(argv) < 2:
+            errors.append(f"{command_label}: execution argv must contain an executable and argument")
+        else:
+            executable = PurePosixPath(str(argv[0])).name.casefold()
+            if executable in {"sh", "bash", "dash", "zsh", "fish", "env"}:
+                errors.append(f"{command_label}: shell or env dispatch is forbidden")
+            for arg in argv:
+                if (
+                    not isinstance(arg, str)
+                    or not arg
+                    or "\x00" in arg
+                    or "\n" in arg
+                    or "\r" in arg
+                    or "{" in arg
+                    or "}" in arg
+                ):
+                    errors.append(f"{command_label}: execution argv contains unsafe text")
+                if arg in {"-c", "--eval", "-e"}:
+                    errors.append(f"{command_label}: inline code execution is forbidden")
+                if arg.startswith("/") and not (
+                    arg == "/foundation"
+                    or arg.startswith("/foundation/")
+                    or arg == "/output"
+                    or arg.startswith("/output/")
+                    or arg.startswith("/usr/")
+                ):
+                    errors.append(f"{command_label}: argv names an undeclared absolute path")
+        if execution.get("environment") != LM_EXECUTION_ENVIRONMENT:
+            errors.append(f"{command_label}: execution environment is not the frozen environment")
+        if execution.get("stdin") != "empty" or execution.get("network") != "none":
+            errors.append(f"{command_label}: execution must have empty stdin and no network")
+        resources = execution.get("resources", {})
+        if isinstance(resources, dict) and resources.get("max_file_bytes", 0):
+            errors.append(f"{command_label}: resource contract contains an output field")
+        input_paths = execution.get("input_paths", [])
+        for path_text in input_paths if isinstance(input_paths, list) else []:
+            try:
+                checked_path = checked_living_mind_scope(path_text)
+                authority_blob_binding(checked_path, run_git("rev-parse", "HEAD"))
+            except ProgramError as exc:
+                errors.append(f"{command_label}.input_paths: {exc}")
+        output_contract = execution.get("output_contract", {})
+        required_paths = (
+            output_contract.get("required_paths", [])
+            if isinstance(output_contract, dict) else []
+        )
+        for output_path in required_paths if isinstance(required_paths, list) else []:
+            output = PurePosixPath(str(output_path))
+            if (
+                output.is_absolute()
+                or not output.parts
+                or any(part in {"", ".", ".."} for part in output.parts)
+            ):
+                errors.append(f"{command_label}: unsafe required output path {output_path!r}")
+        if isinstance(output_contract, dict):
+            max_file = output_contract.get("max_file_bytes")
+            max_total = output_contract.get("max_total_bytes")
+            if (
+                isinstance(max_file, int)
+                and isinstance(max_total, int)
+                and max_file > max_total
+            ):
+                errors.append(f"{command_label}: max_file_bytes exceeds max_total_bytes")
 
     organs = {
         organ.get("id"): organ
@@ -4715,6 +4855,10 @@ def living_mind_work_registry_validation_errors(
         for organ_id, organ in organs.items()
         for rung in organ.get("experiment_ladder", [])
         if isinstance(rung, dict) and isinstance(rung.get("id"), str)
+    }
+    valid_target_slots = {
+        *(f"LMRUNG-{rung_id}" for rung_id in rung_owner),
+        *(f"LMADAPTER-{organ_id}" for organ_id in organs),
     }
     evidence_ids = {
         row.get("id") for row in evidence.get("records", [])
@@ -4753,6 +4897,9 @@ def living_mind_work_registry_validation_errors(
         group = work.get("concurrency_group")
         if group not in limits:
             errors.append(f"{work_label}: unknown concurrency_group {group!r}")
+        resource_class = work.get("resource_class")
+        if resource_class is not None and resource_class not in resource_limits:
+            errors.append(f"{work_label}: unknown resource_class {resource_class!r}")
         dependencies = work.get("depends_on", [])
         conflicts = work.get("conflicts_with", [])
         unknown_dependencies = sorted(set(dependencies) - set(work_index))
@@ -4774,6 +4921,19 @@ def living_mind_work_registry_validation_errors(
             ]
             if incomplete:
                 errors.append(f"{work_label}: ready work has incomplete dependencies {incomplete}")
+
+        target_slots = work.get("target_slots", [])
+        primary_target = work.get("primary_target_slot")
+        unknown_targets = sorted(set(target_slots) - valid_target_slots)
+        if unknown_targets:
+            errors.append(f"{work_label}: unknown target slots {unknown_targets}")
+        if primary_target is not None and primary_target not in target_slots:
+            errors.append(f"{work_label}: primary target slot is not in target_slots")
+        if work.get("work_type") in {"experiment", "formalization"} and work.get(
+            "queue_state"
+        ) not in {"complete", "retired"}:
+            if not target_slots or not primary_target:
+                errors.append(f"{work_label}: active research requires target_slots and a primary target")
 
         focus = work.get("focus", {})
         organ_ids = focus.get("organ_ids", []) if isinstance(focus, dict) else []
@@ -4850,6 +5010,16 @@ def living_mind_work_registry_validation_errors(
                 errors.append(f"{work_label}: {field} contains blank text")
 
     errors.extend(detect_cycle(dependency_graph, "Living Mind work dependency"))
+    if not errors:
+        try:
+            build_work_slots(
+                architecture,
+                read_json(LM_MECHANISMS_PATH),
+                evidence,
+                registry,
+            )
+        except (WorkSlotError, ProgramError) as exc:
+            errors.append(f"{label}: work-slot projection failed: {exc}")
     return sorted(set(errors))
 
 
@@ -6301,6 +6471,15 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
     evidence = context["living_mind_evidence"]
     records = evidence["records"]
     architecture = context["architecture"]
+    work_frontier = build_work_slots(
+        architecture,
+        read_json(LM_MECHANISMS_PATH),
+        evidence,
+        context["living_mind_work_registry"],
+    )
+    work_frontier["scheduler"] = build_scheduler_plan(
+        context["living_mind_work_registry"]
+    )
     claims = {
         claim_id: claim
         for claim_id, claim in context["claims"].items()
@@ -6362,6 +6541,7 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
         str(LM_IMPORT_SCHEMA_PATH.relative_to(ROOT)),
         str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
         str(LM_WORK_REGISTRY_SCHEMA_PATH.relative_to(ROOT)),
+        str(LM_MECHANISMS_PATH.relative_to(ROOT)),
         str(PROOF_REGISTRY.relative_to(ROOT)),
     ):
         categorize(path_text, "authority")
@@ -6466,6 +6646,7 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
                 for organ in architecture["organs"]
             ],
         },
+        "work_frontier": work_frontier,
         "evidence": {
             "path": str(LM_EVIDENCE_PATH.relative_to(ROOT)),
             "record_count": len(records),
@@ -6555,6 +6736,15 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
     evidence = context["living_mind_evidence"]
     records = evidence["records"]
     architecture = context["architecture"]
+    work_frontier = build_work_slots(
+        architecture,
+        read_json(LM_MECHANISMS_PATH),
+        evidence,
+        context["living_mind_work_registry"],
+    )
+    work_frontier["scheduler"] = build_scheduler_plan(
+        context["living_mind_work_registry"]
+    )
     lines = [
         "# Living Mind Status (generated)",
         "",
@@ -6567,6 +6757,10 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
         f"- Organs: **{len(architecture['organs'])}**",
         f"- Rungs: **{sum(len(o['experiment_ladder']) for o in architecture['organs'])}**",
         f"- Evidence records: **{len(records)}**",
+        f"- Work frontier slots: **{work_frontier['counts']['total_slots']}** "
+        f"({work_frontier['counts']['rung_slots']} rung + "
+        f"{work_frontier['counts']['adapter_slots']} adapter)",
+        f"- Slots needing scoped work: **{work_frontier['counts']['needs_scoping']}**",
         f"- Historical import bundles: **{len(context.get('living_mind_imports', {}))}** "
         "(custody only; never promotion evidence)",
         f"- Kernel declarations inventoried: **{len(context['proof_decls'])}**",
@@ -6624,6 +6818,32 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
                 f"{packet_label} | "
                 f"{', '.join(f'`{item}`' for item in mapped_ids) or '—'} |"
             )
+    lines += [
+        "",
+        "## Work frontier and scheduler projection",
+        "",
+        "These slots are a non-claimable map. Work completion does not close an "
+        "architecture rung or mark an adapter integrated.",
+        "",
+        "| slot | kind | organ | readiness | linked work |",
+        "|---|---|---|---|---|",
+    ]
+    for slot in work_frontier["slots"]:
+        lines.append(
+            f"| `{slot['id']}` | {slot['slot_kind']} | `{slot['organ_id']}` | "
+            f"{slot['readiness']} | "
+            f"{', '.join(f'`{item}`' for item in slot['linked_work_ids']) or '—'} |"
+        )
+    candidates = work_frontier["scheduler"]["launch_candidates"]
+    lines += [
+        "",
+        "### Current deterministic launch candidates",
+        "",
+        (
+            "- " + ", ".join(f"`{row['work_id']}`" for row in candidates)
+            if candidates else "- None. Empty slots require a concrete scoped work record."
+        ),
+    ]
     lines += [
         "",
         "## Evidence records",
@@ -7401,6 +7621,19 @@ def living_mind_work_context(
         row for row in mechanisms.get("mechanisms", [])
         if isinstance(row, dict) and row.get("organ_id") in focus_organs
     ]
+    work_projection = build_work_slots(
+        context["architecture"],
+        mechanisms,
+        context["living_mind_evidence"],
+        registry,
+    )
+    work_projection["scheduler"] = build_scheduler_plan(registry)
+    focused_work_slots = [
+        slot
+        for slot in work_projection["slots"]
+        if work_id in slot.get("linked_work_ids", [])
+        or slot.get("id") in work.get("target_slots", [])
+    ]
     architecture = context["architecture"]
     focus_architecture = {
         "organs": [
@@ -7418,6 +7651,9 @@ def living_mind_work_context(
         "LIVING_MIND.md",
         "experiments/lm_core/mechanisms.json",
         "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/PHASE3_EXECUTION_SCHEDULING_CONTRACT_2026-08-10.md",
+        "experiments/lm_core/command_center/trusted_executor.py",
+        "experiments/lm_core/command_center/work_slots.py",
         "experiments/lm_core/command_center/requirements-mcp.lock",
         "experiments/lm_core/command_center/trusted_claude_launcher.py",
         "experiments/lm_core/command_center/trusted_launcher.py",
@@ -7478,6 +7714,14 @@ def living_mind_work_context(
             "live_claims_are_ephemeral": True,
             "command_execution_enabled": False,
             "scientific_execution_enabled": False,
+            "registered_run_request_enabled": any(
+                isinstance(row, dict)
+                and row.get("id") in work.get("allowed_command_ids", [])
+                and isinstance(row.get("execution"), dict)
+                and row["execution"].get("enabled") is True
+                for row in registry.get("commands", [])
+            ),
+            "registered_runs_require_trusted_supervisor": True,
             "promotion_requires_separate_lifecycle": True,
         },
         "work": work,
@@ -7488,6 +7732,8 @@ def living_mind_work_context(
                 "work_type": row.get("work_type"),
                 "queue_state": row.get("queue_state"),
                 "priority": row.get("priority"),
+                "resource_class": row.get("resource_class", row.get("concurrency_group")),
+                "target_slots": row.get("target_slots", []),
                 "depends_on": row.get("depends_on", []),
                 "conflicts_with": row.get("conflicts_with", []),
             }
@@ -7501,6 +7747,11 @@ def living_mind_work_context(
         "focus_evidence": focus_evidence,
         "formal_context": formal_context,
         "mechanism_context": mechanism_rows,
+        "work_frontier": {
+            "counts": work_projection["counts"],
+            "focused_slots": focused_work_slots,
+            "scheduler": work_projection["scheduler"],
+        },
         "registered_commands": [
             living_mind_command_index(registry)[command_id]
             for command_id in work.get("allowed_command_ids", [])
@@ -8804,19 +9055,147 @@ def run_living_mind_command(
     *,
     python_executable: str | None = None,
 ) -> dict[str, Any]:
-    del (
-        context,
-        claim_id,
-        session_id,
-        execution_id,
-        context_sha256,
-        command_id,
-        idempotency_key,
-        python_executable,
+    del python_executable
+    if working_tree_changed_paths():
+        raise ProgramError("registered run requests require a clean Foundation worktree")
+    home = coord_home()
+    claim_path, claim, work, session = authorize_work_claim(
+        context, claim_id, session_id, execution_id
     )
-    raise ProgramError(
-        "worker command execution is disabled until an OS-confined supervisor is reviewed"
+    del claim_path
+    if claim.get("context_sha256") != context_sha256:
+        raise ProgramError("run request context differs from the active work claim")
+    if command_id not in work.get("allowed_command_ids", []):
+        raise ProgramError(f"command {command_id!r} is outside this work item's allowlist")
+    command = living_mind_command_index(context["living_mind_work_registry"]).get(
+        command_id
     )
+    if command is None:
+        raise ProgramError(f"unknown registered command {command_id!r}")
+    execution = command.get("execution")
+    if (
+        command.get("profile") != "registered_science"
+        or command.get("mutation") != "isolated_output_only"
+        or not isinstance(execution, dict)
+        or execution.get("enabled") is not True
+    ):
+        raise ProgramError(
+            "registered command is context-only and has no reviewed execution contract"
+        )
+    head = run_git("rev-parse", "HEAD")
+    tree = run_git("rev-parse", "HEAD^{tree}")
+    if head != claim.get("authority_commit") or tree != claim.get("authority_tree"):
+        raise ProgramError("run request authority drifted after claim authorization")
+    input_bindings = []
+    for path_text in execution.get("input_paths", []):
+        binding = authority_blob_binding(path_text, head)
+        input_bindings.append({
+            key: binding[key]
+            for key in ("path", "git_blob_oid", "sha256", "bytes")
+        })
+    input_bindings.sort(key=lambda row: row["path"])
+    idempotency_key = validate_idempotency_key(idempotency_key)
+    request_substance: dict[str, Any] = {
+        "schema_version": 1,
+        "idempotency_key": idempotency_key,
+        "authority": {
+            "commit": head,
+            "tree": tree,
+            "registry_sha256": claim["registry_sha256"],
+            "context_sha256": context_sha256,
+        },
+        "identity": {
+            "actor": session["actor"],
+            "provider": session["provider"],
+            "model": session["model"],
+            "session_id": session_id,
+            "work_id": work["id"],
+            "claim_id": claim_id,
+            "execution_id": execution_id,
+            "packet": work["packet_id"],
+        },
+        "command": {
+            "id": command_id,
+            "class": execution["class"],
+            "backend": execution["backend"],
+            "image_digest": execution["image_digest"],
+            "command_record_sha256": hashlib.sha256(
+                canonical_compact_json_bytes(command)
+            ).hexdigest(),
+            "argv": execution["argv"],
+            "cwd": execution["cwd"],
+            "environment": execution["environment"],
+            "stdin": execution["stdin"],
+            "network": execution["network"],
+            "timeout_seconds": execution["timeout_seconds"],
+            "resources": execution["resources"],
+            "input_bindings": input_bindings,
+            "output_contract": execution["output_contract"],
+        },
+        "credit": False,
+    }
+    request_sha256 = hashlib.sha256(
+        canonical_compact_json_bytes(request_substance)
+    ).hexdigest()
+    request_id = request_sha256
+    sealed_request = {
+        **request_substance,
+        "request_id": request_id,
+        "request_sha256": request_sha256,
+    }
+    request_path = home / "run_requests" / f"{request_id}.json"
+    response = {
+        "request_id": request_id,
+        "request_sha256": request_sha256,
+        "request_handle": f"run_requests/{request_id}.json",
+        "state": "pending",
+        "trusted_supervisor_required": True,
+        "credit": False,
+    }
+    operation_request = {
+        "claim_id": claim_id,
+        "context_sha256": context_sha256,
+        "command_id": command_id,
+        "sealed_request_sha256": request_sha256,
+    }
+    with bus_lock(home):
+        prior = existing_idempotent_response(
+            home, session_id, "lm-run", idempotency_key, operation_request
+        )
+        if prior is not None:
+            if not request_path.is_file() or read_json(request_path) != sealed_request:
+                raise ProgramError("idempotent run request receipt is missing or drifted")
+            return prior
+        if request_path.exists():
+            if request_path.is_symlink() or not request_path.is_file():
+                raise ProgramError("run request path is not one regular file")
+            if read_json(request_path) != sealed_request:
+                raise ProgramError("content-addressed run request collision")
+        publish_writes = ((
+            request_path,
+            canonical_compact_json_bytes(sealed_request).decode("utf-8"),
+        ),)
+        recovery = recovery_write_plan(home, publish_writes, response)
+        operation_path = begin_idempotent_operation(
+            home,
+            session_id,
+            "lm-run",
+            idempotency_key,
+            operation_request,
+            claim_id=claim_id,
+            packet=work["packet_id"],
+            recovery=recovery,
+        )
+        try:
+            atomic_write_group(publish_writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation_path, str(exc))
+            raise
+        except BaseException as exc:
+            finish_idempotent_operation(operation_path, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
+        return response
 
 def event_content_sha256(event: dict[str, Any]) -> str:
     core = {key: value for key, value in event.items() if key not in {"id", "content_sha256", "_path"}}
@@ -9100,6 +9479,34 @@ def cmd_lm_work_list(args: argparse.Namespace) -> int:
                 f"{row['id']} {row['priority']} {row['queue_state']} {row['work_type']} "
                 f"owner={owner} {row['title']}"
             )
+    return 0
+
+
+def cmd_lm_schedule(args: argparse.Namespace) -> int:
+    """Emit a deterministic scheduling projection; never launch a worker."""
+    context = validated_living_mind_command_context()
+    registry = context["living_mind_work_registry"]
+    active_ids = sorted({
+        claim["work_id"]
+        for claim in active_work_claims(coord_home())
+        if claim.get("work_id") in living_mind_work_index(registry)
+    })
+    try:
+        plan = build_scheduler_plan(registry, active_work_ids=active_ids)
+    except WorkSlotError as exc:
+        raise ProgramError(f"Living Mind scheduler projection failed: {exc}") from exc
+    if args.json:
+        print(stable_json(plan), end="")
+    else:
+        print(f"plan_sha256={plan['plan_sha256']}")
+        for candidate in plan["launch_candidates"]:
+            print(
+                f"{candidate['work_id']} priority={candidate['priority']} "
+                f"provider_class={candidate['provider_class']} "
+                f"resource_class={candidate['resource_class']}"
+            )
+        if not plan["launch_candidates"]:
+            print("no launch candidates")
     return 0
 
 
@@ -10897,6 +11304,13 @@ def build_parser() -> argparse.ArgumentParser:
     lm_list.add_argument("--json", action="store_true")
     lm_list.set_defaults(func=cmd_lm_work_list)
 
+    lm_schedule = sub.add_parser(
+        "lm-schedule",
+        help="emit the deterministic provider-neutral launch projection",
+    )
+    lm_schedule.add_argument("--json", action="store_true")
+    lm_schedule.set_defaults(func=cmd_lm_schedule)
+
     lm_show = sub.add_parser("lm-work-show", help="show one registered Living Mind work item")
     lm_show.add_argument("--work", required=True)
     lm_show.add_argument("--json", action="store_true")
@@ -10998,7 +11412,10 @@ def build_parser() -> argparse.ArgumentParser:
     lm_patch.add_argument("--idempotency-key", required=True)
     lm_patch.set_defaults(func=cmd_lm_patch)
 
-    lm_run = sub.add_parser("lm-run", help="fail closed: worker command execution is disabled")
+    lm_run = sub.add_parser(
+        "lm-run",
+        help="seal one exact registered run request for the trusted supervisor",
+    )
     lm_run.add_argument("--claim", required=True)
     lm_run.add_argument("--session", required=True)
     lm_run.add_argument("--execution-id", required=True)

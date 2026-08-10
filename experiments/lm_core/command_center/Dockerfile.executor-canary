@@ -1,0 +1,7 @@
+FROM rust:1.85-alpine@sha256:4333721398de61f53ccbe53b0b855bcc4bb49e55828e8f652d7a8ac33dd0c118 AS build
+COPY executor_canary.rs /src/executor_canary.rs
+RUN rustc -C opt-level=s -C strip=symbols -C target-feature=+crt-static \
+    -o /lm-executor-canary /src/executor_canary.rs
+
+FROM scratch
+COPY --from=build /lm-executor-canary /lm-executor-canary

@@ -1732,7 +1732,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 handshake_result = json.loads(handshake.stdout)
                 self.assertTrue(handshake_result["instructions_present"])
                 self.assertTrue(handshake_result["status_call_passed"])
-                self.assertEqual(len(handshake_result["tools"]), 7)
+                self.assertEqual(len(handshake_result["tools"]), 8)
                 broker = handshake_result["broker"]
                 self.assertEqual(broker["claim"]["execution_id"], execution_id)
                 self.assertGreaterEqual(broker["search"]["match_count"], 1)

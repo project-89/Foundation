@@ -19,6 +19,7 @@ EXPECTED_TOOLS = [
     "experiment_context",
     "foundation_status",
     "patch_apply",
+    "registered_run",
     "source_read",
     "source_search",
     "work_claim",

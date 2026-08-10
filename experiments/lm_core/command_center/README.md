@@ -46,10 +46,12 @@ of its registered dependencies are complete. Candidate drift, an uncommitted or
 stale review, self-review, and submitter/reviewer/adjudicator identity reuse all
 fail closed.
 
-These are trusted coordinator CLI operations, not worker MCP tools. The MCP
-surface remains the same seven tools, and `lm-run` remains disabled. Scientific
-execution, result adjudication, evidence admission, and promotion still require
-their own later reviewed seam.
+These are trusted coordinator CLI operations, not worker MCP tools. Phase 3
+adds an eighth worker tool, `registered_run(command_id, idempotency_key)`. It
+can only seal an exact committed execution request; it cannot launch a host
+process. The separately installed trusted supervisor consumes that request in
+a confined child container and emits a creditless receipt. Result
+adjudication, evidence admission, and promotion remain separate reviewed seams.
 
 The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
 command execution is disabled in this MVP: exact argv was insufficient because
@@ -69,7 +71,7 @@ Direct file and shell tools must be denied by the agent launcher when strict
 command-center mode is enabled. The MCP facade cannot stop a process that still
 has ambient filesystem or shell authority.
 
-The Codex example allowlists the exact seven-tool surface and uses `writes`
+The Codex example allowlists the exact eight-tool surface and uses `writes`
 approval mode. The MCP server also publishes explicit read/write annotations,
 runs its static surface check on every startup, and tells workers the claim-first
 and no-credit rules through server instructions. These are client guardrails,
@@ -77,7 +79,7 @@ not a replacement for launcher confinement.
 
 Claude Code 2.1.222 can form a one-shot application-level MCP-only worker with
 `--print --bare --tools "" --disable-slash-commands --no-chrome --strict-mcp-config`,
-the one generated MCP config, an exact seven-tool `--allowedTools` list,
+the one generated MCP config, an exact eight-tool `--allowedTools` list,
 `--permission-mode dontAsk`, and no session persistence. Codex CLI currently
 has no equivalent built-in tool allowlist; until an external OS boundary is
 tested, Codex remains a trusted coordinator, not an unprivileged sweep worker.
@@ -133,7 +135,8 @@ session, context, claim, or execution identifiers.
   --idempotency-key "$PARALLAX_EXECUTION_ID:claim"
 ```
 
-Registered command profiles are context only in v1. They are not executable by
-workers. Scientific and validation runners remain disabled until OS confinement,
-execution receipts, crash safety, and output publication receive a separate
-design and review.
+Legacy registered command profiles remain context-only. An executable command
+must carry a complete `registered_science` contract; workers may request it but
+cannot alter its image, argv, inputs, environment, limits, or outputs. The
+trusted supervisor, its receipts, crash safety, and output inventory are the
+execution boundary. Every receipt remains scientific-credit false.

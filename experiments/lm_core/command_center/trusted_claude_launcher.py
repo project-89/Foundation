@@ -27,6 +27,7 @@ TOOLS = (
     "mcp__foundation_living_mind__source_read",
     "mcp__foundation_living_mind__source_search",
     "mcp__foundation_living_mind__patch_apply",
+    "mcp__foundation_living_mind__registered_run",
     "mcp__foundation_living_mind__work_release",
 )
 MCP_ENVIRONMENT = frozenset({

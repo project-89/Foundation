@@ -1,0 +1,661 @@
+"""Deterministic Living Mind work-slot and scheduler projections.
+
+The projection is intentionally creditless.  Architecture and mechanism
+records describe the map; only concrete work-registry fields determine whether
+work can launch.  In particular, prose, evidence dispositions, rung status and
+adapter status never make work ready.
+"""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence
+
+
+class WorkSlotError(ValueError):
+    """Raised when a source record cannot support a total projection."""
+
+
+PRIORITY_ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
+QUEUE_STATES = {"ready", "submitted", "paused", "blocked", "complete", "retired"}
+TERMINAL_STATES = {"complete", "retired"}
+EXPECTED_RUNG_SLOTS = 54
+EXPECTED_ADAPTER_SLOTS = 18
+
+
+def canonical_json_bytes(value: Any) -> bytes:
+    """Return the canonical JSON representation used by projection digests."""
+
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def _digest(value: Any) -> str:
+    return hashlib.sha256(canonical_json_bytes(value)).hexdigest()
+
+
+def _records_by_id(records: Iterable[Mapping[str, Any]], label: str) -> dict[str, dict[str, Any]]:
+    result: dict[str, dict[str, Any]] = {}
+    for raw in records:
+        if not isinstance(raw, Mapping):
+            raise WorkSlotError(f"{label} entry is not an object")
+        identifier = raw.get("id")
+        if not isinstance(identifier, str) or not identifier:
+            raise WorkSlotError(f"{label} entry has no nonempty id")
+        if identifier in result:
+            raise WorkSlotError(f"duplicate {label} id: {identifier}")
+        result[identifier] = dict(raw)
+    return result
+
+
+def _mechanisms_by_organ(mechanisms: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    result: dict[str, dict[str, Any]] = {}
+    for raw in mechanisms.get("mechanisms", []):
+        if not isinstance(raw, Mapping):
+            raise WorkSlotError("mechanism entry is not an object")
+        organ_id = raw.get("organ_id")
+        if not isinstance(organ_id, str) or not organ_id:
+            raise WorkSlotError("mechanism entry has no nonempty organ_id")
+        if organ_id in result:
+            raise WorkSlotError(f"duplicate mechanism organ_id: {organ_id}")
+        result[organ_id] = dict(raw)
+    return result
+
+
+def _validate_work_registry(registry: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    work = _records_by_id(registry.get("work_items", []), "work")
+    known = set(work)
+    question_keys: set[str] = set()
+    for work_id, item in work.items():
+        state = item.get("queue_state")
+        if state not in QUEUE_STATES:
+            raise WorkSlotError(f"{work_id}: unknown queue_state {state!r}")
+        priority = item.get("priority")
+        if priority not in PRIORITY_ORDER:
+            raise WorkSlotError(f"{work_id}: unknown priority {priority!r}")
+        question_key = item.get("question_key")
+        if not isinstance(question_key, str) or not question_key:
+            raise WorkSlotError(f"{work_id}: missing question_key")
+        if state not in TERMINAL_STATES and question_key in question_keys:
+            raise WorkSlotError(f"duplicate live question_key: {question_key}")
+        if state not in TERMINAL_STATES:
+            question_keys.add(question_key)
+        for field in ("depends_on", "conflicts_with"):
+            values = item.get(field, [])
+            if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                raise WorkSlotError(f"{work_id}: {field} must be a string list")
+            unknown = sorted(set(values) - known)
+            if unknown:
+                raise WorkSlotError(f"{work_id}: unknown {field}: {unknown}")
+            if work_id in values:
+                raise WorkSlotError(f"{work_id}: cannot name itself in {field}")
+        group = item.get("concurrency_group")
+        if not isinstance(group, str) or not group:
+            raise WorkSlotError(f"{work_id}: missing concurrency_group")
+    return work
+
+
+def _positive_limits(raw: Mapping[str, Any], label: str) -> dict[str, int]:
+    result: dict[str, int] = {}
+    for key, value in raw.items():
+        if not isinstance(key, str) or not key:
+            raise WorkSlotError(f"{label} has an invalid key")
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise WorkSlotError(f"{label}.{key} must be a positive integer")
+        result[key] = value
+    return result
+
+
+def _conflict_pairs(work: Mapping[str, Mapping[str, Any]]) -> set[frozenset[str]]:
+    pairs: set[frozenset[str]] = set()
+    for work_id, item in work.items():
+        for other in item.get("conflicts_with", []):
+            pairs.add(frozenset((work_id, other)))
+    return pairs
+
+
+def _items_conflict(left: str, right: str, pairs: set[frozenset[str]]) -> bool:
+    return left != right and frozenset((left, right)) in pairs
+
+
+def _resource_class(item: Mapping[str, Any]) -> str:
+    value = item.get("resource_class", item.get("concurrency_group"))
+    if not isinstance(value, str) or not value:
+        raise WorkSlotError("resource_class must be a nonempty string when present")
+    return value
+
+
+def _provider_class(item: Mapping[str, Any]) -> str:
+    # The registered work type is a provider-neutral class.  A future registry
+    # may override it explicitly; launch credentials and provider secrets never
+    # enter this projection.
+    value = item.get("work_type")
+    if not isinstance(value, str) or not value:
+        raise WorkSlotError("work_type must be a nonempty string")
+    return value
+
+
+def build_scheduler_plan(
+    work_registry: Mapping[str, Any],
+    *,
+    active_work_ids: Sequence[str] = (),
+    resource_limits: Mapping[str, int] | None = None,
+) -> dict[str, Any]:
+    """Build a deterministic, non-dispatching scheduler plan.
+
+    ``submitted`` work is always active.  ``active_work_ids`` lets the trusted
+    coordinator project already-launched work whose durable queue transition
+    has not yet landed.  Only ``queue_state == \"ready\"`` can yield a launch
+    candidate, and only a ``complete`` dependency satisfies a hard work edge.
+    """
+
+    work = _validate_work_registry(work_registry)
+    concurrency_limits = _positive_limits(
+        work_registry.get("concurrency_limits", {}), "concurrency_limits"
+    )
+    configured_resource_limits = (
+        work_registry.get("resource_limits", {}) if resource_limits is None else resource_limits
+    )
+    resource_caps = _positive_limits(configured_resource_limits, "resource_limits")
+    max_active = work_registry.get("max_active_claims")
+    if not isinstance(max_active, int) or isinstance(max_active, bool) or max_active <= 0:
+        raise WorkSlotError("max_active_claims must be a positive integer")
+
+    explicit_active = set(active_work_ids)
+    unknown_active = sorted(explicit_active - set(work))
+    if unknown_active:
+        raise WorkSlotError(f"unknown active work ids: {unknown_active}")
+    invalid_active = sorted(
+        work_id for work_id in explicit_active if work[work_id]["queue_state"] in TERMINAL_STATES
+    )
+    if invalid_active:
+        raise WorkSlotError(f"terminal work cannot be active: {invalid_active}")
+    active = {
+        work_id for work_id, item in work.items() if item["queue_state"] == "submitted"
+    } | explicit_active
+    if len(active) > max_active:
+        raise WorkSlotError("current active work exceeds max_active_claims")
+
+    group_active: Counter[str] = Counter()
+    resource_active: Counter[str] = Counter()
+    for work_id in active:
+        item = work[work_id]
+        group = item["concurrency_group"]
+        group_active[group] += 1
+        resource_active[_resource_class(item)] += 1
+    for group, count in group_active.items():
+        if group not in concurrency_limits:
+            raise WorkSlotError(f"active work uses unbounded concurrency group: {group}")
+        if count > concurrency_limits[group]:
+            raise WorkSlotError(f"active work exceeds concurrency limit for {group}")
+    for resource_class, count in resource_active.items():
+        if resource_class in resource_caps and count > resource_caps[resource_class]:
+            raise WorkSlotError(f"active work exceeds resource limit for {resource_class}")
+
+    conflicts = _conflict_pairs(work)
+    active_conflict = [
+        (left, right)
+        for index, left in enumerate(sorted(active))
+        for right in sorted(active)[index + 1 :]
+        if _items_conflict(left, right, conflicts)
+    ]
+    if active_conflict:
+        raise WorkSlotError(f"active work contains conflicts: {active_conflict}")
+
+    evaluations: dict[str, dict[str, Any]] = {}
+    candidates: list[str] = []
+    for work_id in sorted(work):
+        item = work[work_id]
+        dependencies = list(item.get("depends_on", []))
+        incomplete = sorted(
+            dependency for dependency in dependencies if work[dependency]["queue_state"] != "complete"
+        )
+        active_conflicts = sorted(
+            other for other in active if _items_conflict(work_id, other, conflicts)
+        )
+        evaluation = {
+            "work_id": work_id,
+            "queue_state": item["queue_state"],
+            "priority": item["priority"],
+            "provider_class": _provider_class(item),
+            "resource_class": _resource_class(item),
+            "concurrency_group": item["concurrency_group"],
+            "dependency_state": "satisfied" if not incomplete else "incomplete",
+            "incomplete_dependency_ids": incomplete,
+            "active_conflict_ids": active_conflicts,
+            "readiness": item["queue_state"],
+            "readiness_reasons": [],
+        }
+        if work_id in active:
+            evaluation["readiness"] = "active"
+            evaluation["readiness_reasons"] = ["registered_or_explicitly_active"]
+        elif item["queue_state"] == "ready" and incomplete:
+            evaluation["readiness"] = "blocked_dependencies"
+            evaluation["readiness_reasons"] = ["dependencies_must_be_complete"]
+        elif item["queue_state"] == "ready" and active_conflicts:
+            evaluation["readiness"] = "blocked_conflict"
+            evaluation["readiness_reasons"] = ["conflicts_with_active_work"]
+        elif item["queue_state"] == "ready":
+            candidates.append(work_id)
+        elif item["queue_state"] in {"paused", "blocked"}:
+            evaluation["readiness_reasons"] = [f"queue_state_{item['queue_state']}"]
+        elif item["queue_state"] == "complete":
+            evaluation["readiness_reasons"] = ["work_complete_no_slot_or_scientific_credit"]
+        elif item["queue_state"] == "retired":
+            evaluation["readiness_reasons"] = ["work_retired"]
+        evaluations[work_id] = evaluation
+
+    candidates.sort(key=lambda work_id: (PRIORITY_ORDER[work[work_id]["priority"]], work_id))
+    selected: list[str] = []
+    group_planned: Counter[str] = Counter()
+    resource_planned: Counter[str] = Counter()
+    for work_id in candidates:
+        item = work[work_id]
+        evaluation = evaluations[work_id]
+        group = item["concurrency_group"]
+        resource_class = _resource_class(item)
+        units = 1
+        planned_conflicts = sorted(
+            other for other in selected if _items_conflict(work_id, other, conflicts)
+        )
+        reason: str | None = None
+        if planned_conflicts:
+            reason = "conflicts_with_planned_work"
+        elif len(active) + len(selected) >= max_active:
+            reason = "global_concurrency_limit"
+        elif group not in concurrency_limits:
+            reason = "unregistered_concurrency_group"
+        elif group_active[group] + group_planned[group] >= concurrency_limits[group]:
+            reason = "concurrency_group_limit"
+        elif (
+            resource_class in resource_caps
+            and resource_active[resource_class] + resource_planned[resource_class] + units
+            > resource_caps[resource_class]
+        ):
+            reason = "resource_class_limit"
+        if reason is not None:
+            evaluation["readiness"] = (
+                "queued_conflict" if reason == "conflicts_with_planned_work" else "queued_capacity"
+            )
+            evaluation["readiness_reasons"] = [reason]
+            if planned_conflicts:
+                evaluation["planned_conflict_ids"] = planned_conflicts
+            continue
+        selected.append(work_id)
+        group_planned[group] += 1
+        resource_planned[resource_class] += units
+        evaluation["readiness"] = "ready"
+        evaluation["readiness_reasons"] = ["all_registered_scheduler_gates_satisfied"]
+
+    registry_sha256 = _digest(work_registry)
+    launch_candidates = []
+    for work_id in selected:
+        item = work[work_id]
+        argv = ["./foundationctl", "lm-context", "--work", work_id, "--json"]
+        command_binding = {
+            "argv": argv,
+            "registry_sha256": registry_sha256,
+            "work_id": work_id,
+        }
+        launch_candidates.append(
+            {
+                "work_id": work_id,
+                "provider_class": _provider_class(item),
+                "resource_class": _resource_class(item),
+                "priority": item["priority"],
+                "dependency_state": "satisfied",
+                "context_command": argv,
+                "context_command_sha256": _digest(command_binding),
+            }
+        )
+
+    all_groups = sorted(set(concurrency_limits) | set(group_active) | set(group_planned))
+    group_occupancy = {
+        group: {
+            "capacity": concurrency_limits.get(group),
+            "active": group_active[group],
+            "planned": group_planned[group],
+            "remaining": (
+                concurrency_limits[group] - group_active[group] - group_planned[group]
+                if group in concurrency_limits
+                else None
+            ),
+        }
+        for group in all_groups
+    }
+    all_resources = sorted(
+        set(resource_caps)
+        | set(resource_active)
+        | set(resource_planned)
+        | {_resource_class(item) for item in work.values()}
+    )
+    resource_occupancy = {
+        resource_class: {
+            "capacity": resource_caps.get(resource_class),
+            "active_units": resource_active[resource_class],
+            "planned_units": resource_planned[resource_class],
+            "remaining_units": (
+                resource_caps[resource_class]
+                - resource_active[resource_class]
+                - resource_planned[resource_class]
+                if resource_class in resource_caps
+                else None
+            ),
+        }
+        for resource_class in all_resources
+    }
+    payload = {
+        "schema_version": 1,
+        "id": "LM-SCHEDULER-PLAN",
+        "authority": "projection_only_no_dispatch_no_credit",
+        "registry_sha256": registry_sha256,
+        "active_work_ids": sorted(active),
+        "launch_candidates": launch_candidates,
+        "work": [evaluations[work_id] for work_id in sorted(evaluations)],
+        "occupancy": {
+            "global": {
+                "capacity": max_active,
+                "active": len(active),
+                "planned": len(selected),
+                "remaining": max_active - len(active) - len(selected),
+            },
+            "concurrency_groups": group_occupancy,
+            "resource_classes": resource_occupancy,
+        },
+    }
+    payload["plan_sha256"] = _digest(payload)
+    return payload
+
+
+def _slot_readiness(
+    linked_work_ids: Sequence[str], evaluations: Mapping[str, Mapping[str, Any]]
+) -> tuple[str, list[str]]:
+    if not linked_work_ids:
+        return "needs_scoping", ["no_concrete_work_item_targets_this_slot"]
+    live_ids = [
+        work_id
+        for work_id in linked_work_ids
+        if evaluations[work_id]["queue_state"] != "retired"
+    ]
+    if not live_ids:
+        return "needs_scoping", ["only_retired_work_items_target_this_slot"]
+    states = {evaluations[work_id]["readiness"] for work_id in live_ids}
+    if "ready" in states:
+        return "ready", ["at_least_one_concrete_work_item_is_scheduler_ready"]
+    if "active" in states:
+        return "active", ["at_least_one_concrete_work_item_is_active"]
+    if states & {"queued_capacity", "queued_conflict"}:
+        return "queued", ["registered_work_is_ready_but_not_in_current_launch_set"]
+    if states & {"blocked", "blocked_dependencies", "blocked_conflict"}:
+        return "blocked", ["registered_work_is_blocked_by_machine_state"]
+    if "paused" in states:
+        return "paused", ["registered_work_is_paused"]
+    if states == {"complete"}:
+        return "work_complete_no_slot_credit", [
+            "concrete_work_is_complete_but_slots_cannot_close_rungs_or_integration"
+        ]
+    return "scoped_not_ready", ["concrete_work_exists_but_no_registered_item_is_ready"]
+
+
+def build_work_slots(
+    architecture: Mapping[str, Any],
+    mechanisms: Mapping[str, Any],
+    evidence: Mapping[str, Any],
+    work_registry: Mapping[str, Any],
+    *,
+    active_work_ids: Sequence[str] = (),
+    resource_limits: Mapping[str, int] | None = None,
+) -> dict[str, Any]:
+    """Derive the complete non-claimable rung and adapter inventory."""
+
+    organs = _records_by_id(architecture.get("organs", []), "organ")
+    mechanism_by_organ = _mechanisms_by_organ(mechanisms)
+    if set(organs) != set(mechanism_by_organ):
+        raise WorkSlotError(
+            "architecture/mechanism organ mismatch: "
+            f"architecture_only={sorted(set(organs) - set(mechanism_by_organ))}, "
+            f"mechanism_only={sorted(set(mechanism_by_organ) - set(organs))}"
+        )
+
+    rung_by_id: dict[str, dict[str, Any]] = {}
+    rung_organ: dict[str, str] = {}
+    for organ_id, organ in organs.items():
+        ladder = organ.get("experiment_ladder", [])
+        local_rungs = _records_by_id(ladder, f"{organ_id} rung")
+        for rung_id, rung in local_rungs.items():
+            if rung_id in rung_by_id:
+                raise WorkSlotError(f"duplicate architecture rung id: {rung_id}")
+            rung_by_id[rung_id] = rung
+            rung_organ[rung_id] = organ_id
+        registered_rungs = mechanism_by_organ[organ_id].get("rung_ids", [])
+        if set(registered_rungs) != set(local_rungs) or len(registered_rungs) != len(
+            set(registered_rungs)
+        ):
+            raise WorkSlotError(f"{organ_id}: mechanism rung_ids do not match architecture")
+        architecture_dependencies = organ.get("depends_on", [])
+        mechanism_dependencies = mechanism_by_organ[organ_id].get("depends_on", [])
+        if set(architecture_dependencies) != set(mechanism_dependencies):
+            raise WorkSlotError(f"{organ_id}: mechanism dependencies do not match architecture")
+        unknown_dependencies = sorted(set(architecture_dependencies) - set(organs))
+        if unknown_dependencies:
+            raise WorkSlotError(f"{organ_id}: unknown architecture dependencies {unknown_dependencies}")
+
+    work = _validate_work_registry(work_registry)
+    valid_slot_ids = {
+        *(f"LMRUNG-{rung_id}" for rung_id in rung_by_id),
+        *(f"LMADAPTER-{organ_id}" for organ_id in organs),
+    }
+    work_by_rung: dict[str, list[str]] = defaultdict(list)
+    work_by_organ: dict[str, list[str]] = defaultdict(list)
+    for work_id, item in work.items():
+        focus = item.get("focus", {})
+        rung_ids = focus.get("rung_ids", [])
+        organ_ids = focus.get("organ_ids", [])
+        unknown_rungs = sorted(set(rung_ids) - set(rung_by_id))
+        unknown_organs = sorted(set(organ_ids) - set(organs))
+        if unknown_rungs or unknown_organs:
+            raise WorkSlotError(
+                f"{work_id}: unknown slot targets rungs={unknown_rungs}, organs={unknown_organs}"
+            )
+        if "target_slots" in item:
+            target_slots = item.get("target_slots")
+            if not isinstance(target_slots, list) or any(
+                not isinstance(slot_id, str) for slot_id in target_slots
+            ):
+                raise WorkSlotError(f"{work_id}: target_slots must be a string list")
+            if len(target_slots) != len(set(target_slots)):
+                raise WorkSlotError(f"{work_id}: target_slots must be unique")
+            unknown_slots = sorted(set(target_slots) - valid_slot_ids)
+            if unknown_slots:
+                raise WorkSlotError(f"{work_id}: unknown target_slots {unknown_slots}")
+            primary = item.get("primary_target_slot")
+            if primary is not None and primary not in target_slots:
+                raise WorkSlotError(f"{work_id}: primary_target_slot is not in target_slots")
+        elif item.get("work_type") in {"experiment", "formalization"} and item.get(
+            "queue_state"
+        ) not in TERMINAL_STATES:
+            raise WorkSlotError(f"{work_id}: live research has no explicit target_slots")
+        else:
+            # The two pre-Phase-3 completed records predate target_slots.  Their
+            # focus is retained as historical linkage only; no live work may
+            # acquire readiness through this fallback.
+            target_slots = [
+                *(f"LMRUNG-{rung_id}" for rung_id in rung_ids),
+                *(f"LMADAPTER-{organ_id}" for organ_id in organ_ids),
+            ]
+        for slot_id in set(target_slots):
+            if slot_id.startswith("LMRUNG-"):
+                work_by_rung[slot_id.removeprefix("LMRUNG-")].append(work_id)
+            elif slot_id.startswith("LMADAPTER-"):
+                work_by_organ[slot_id.removeprefix("LMADAPTER-")].append(work_id)
+
+    evidence_by_rung: dict[str, list[str]] = defaultdict(list)
+    evidence_by_organ: dict[str, list[str]] = defaultdict(list)
+    evidence_records = _records_by_id(evidence.get("records", []), "evidence")
+    for evidence_id, record in evidence_records.items():
+        mapping = record.get("mapping", {})
+        mapped_rungs = mapping.get("rung_ids", [])
+        mapped_organs = mapping.get("organ_ids", [])
+        unknown_rungs = sorted(set(mapped_rungs) - set(rung_by_id))
+        unknown_organs = sorted(set(mapped_organs) - set(organs))
+        if unknown_rungs or unknown_organs:
+            raise WorkSlotError(
+                f"{evidence_id}: unknown evidence mappings rungs={unknown_rungs}, "
+                f"organs={unknown_organs}"
+            )
+        for rung_id in set(mapped_rungs):
+            evidence_by_rung[rung_id].append(evidence_id)
+        for organ_id in set(mapped_organs):
+            evidence_by_organ[organ_id].append(evidence_id)
+
+    scheduler = build_scheduler_plan(
+        work_registry,
+        active_work_ids=active_work_ids,
+        resource_limits=resource_limits,
+    )
+    evaluations = {entry["work_id"]: entry for entry in scheduler["work"]}
+    slots: list[dict[str, Any]] = []
+    for rung_id in sorted(rung_by_id):
+        organ_id = rung_organ[rung_id]
+        rung = rung_by_id[rung_id]
+        mechanism = mechanism_by_organ[organ_id]
+        linked_work = sorted(work_by_rung[rung_id])
+        readiness, reasons = _slot_readiness(linked_work, evaluations)
+        slots.append(
+            {
+                "id": f"LMRUNG-{rung_id}",
+                "slot_kind": "rung",
+                "claimable": False,
+                "target_id": rung_id,
+                "organ_id": organ_id,
+                "architecture_status": rung.get("status"),
+                "architecture_evidence_class": rung.get("evidence_class"),
+                "mechanism_context": {
+                    "implementation_status": mechanism.get("implementation_status"),
+                    "development_status": mechanism.get("development_status"),
+                    "independent_validation": mechanism.get("independent_validation"),
+                    "integration_status": mechanism.get("integration_status"),
+                    "counts_toward_gate": mechanism.get("counts_toward_gate"),
+                },
+                "dependency_context": {
+                    "adapter_slot_ids": [
+                        f"LMADAPTER-{dependency}"
+                        for dependency in sorted(organs[organ_id].get("depends_on", []))
+                    ],
+                    "semantics": "context_only_not_scheduler_dependency",
+                },
+                "linked_work_ids": linked_work,
+                "linked_evidence_ids": sorted(evidence_by_rung[rung_id]),
+                "readiness": readiness,
+                "needs_scoping_reasons": reasons if readiness == "needs_scoping" else [],
+                "readiness_reasons": reasons,
+            }
+        )
+    for organ_id in sorted(organs):
+        mechanism = mechanism_by_organ[organ_id]
+        linked_work = sorted(work_by_organ[organ_id])
+        readiness, reasons = _slot_readiness(linked_work, evaluations)
+        slots.append(
+            {
+                "id": f"LMADAPTER-{organ_id}",
+                "slot_kind": "adapter",
+                "claimable": False,
+                "target_id": organ_id,
+                "organ_id": organ_id,
+                "feature_flag": mechanism.get("feature_flag"),
+                "mechanism_context": {
+                    "implementation_status": mechanism.get("implementation_status"),
+                    "development_status": mechanism.get("development_status"),
+                    "independent_validation": mechanism.get("independent_validation"),
+                    "integration_status": mechanism.get("integration_status"),
+                    "counts_toward_gate": mechanism.get("counts_toward_gate"),
+                },
+                "dependency_context": {
+                    "organ_ids": sorted(organs[organ_id].get("depends_on", [])),
+                    "adapter_slot_ids": [
+                        f"LMADAPTER-{dependency}"
+                        for dependency in sorted(organs[organ_id].get("depends_on", []))
+                    ],
+                    "semantics": "context_only_not_scheduler_dependency",
+                },
+                "linked_work_ids": linked_work,
+                "linked_evidence_ids": sorted(evidence_by_organ[organ_id]),
+                "readiness": readiness,
+                "needs_scoping_reasons": reasons if readiness == "needs_scoping" else [],
+                "readiness_reasons": reasons,
+            }
+        )
+
+    rung_count = sum(slot["slot_kind"] == "rung" for slot in slots)
+    adapter_count = sum(slot["slot_kind"] == "adapter" for slot in slots)
+    if rung_count != EXPECTED_RUNG_SLOTS or adapter_count != EXPECTED_ADAPTER_SLOTS:
+        raise WorkSlotError(
+            "Phase-3 slot cardinality drift: "
+            f"expected {EXPECTED_RUNG_SLOTS}/{EXPECTED_ADAPTER_SLOTS}, "
+            f"observed {rung_count}/{adapter_count}"
+        )
+    payload = {
+        "schema_version": 1,
+        "id": "LM-WORK-SLOTS",
+        "authority": "derived_non_claimable_projection_no_credit",
+        "source_ids": {
+            "architecture": architecture.get("id"),
+            "mechanisms": mechanisms.get("kind"),
+            "evidence": evidence.get("id"),
+            "work_registry": work_registry.get("id"),
+        },
+        "counts": {
+            "rung_slots": rung_count,
+            "adapter_slots": adapter_count,
+            "total_slots": len(slots),
+            "needs_scoping": sum(slot["readiness"] == "needs_scoping" for slot in slots),
+        },
+        "scheduler_plan_sha256": scheduler["plan_sha256"],
+        "slots": slots,
+    }
+    payload["projection_sha256"] = _digest(payload)
+    return payload
+
+
+def load_work_slots(
+    foundation_root: str | Path,
+    *,
+    active_work_ids: Sequence[str] = (),
+    resource_limits: Mapping[str, int] | None = None,
+) -> dict[str, Any]:
+    """Load canonical Foundation inputs and derive their slot projection."""
+
+    root = Path(foundation_root)
+
+    def load(relative: str) -> dict[str, Any]:
+        with (root / relative).open("r", encoding="utf-8") as handle:
+            value = json.load(handle)
+        if not isinstance(value, dict):
+            raise WorkSlotError(f"{relative} is not a JSON object")
+        return value
+
+    return build_work_slots(
+        load("program/architecture/living_mind.json"),
+        load("experiments/lm_core/mechanisms.json"),
+        load("program/living_mind/evidence.json"),
+        load("program/living_mind/work_registry.json"),
+        active_work_ids=active_work_ids,
+        resource_limits=resource_limits,
+    )
+
+
+__all__ = [
+    "WorkSlotError",
+    "build_scheduler_plan",
+    "build_work_slots",
+    "canonical_json_bytes",
+    "load_work_slots",
+]

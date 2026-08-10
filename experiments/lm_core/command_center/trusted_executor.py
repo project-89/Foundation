@@ -1,0 +1,1361 @@
+#!/usr/bin/env python3
+"""Trusted, creditless Docker supervisor for registered Living Mind runs.
+
+This module is deliberately independent of the worker-facing MCP process.  It
+accepts one canonical request whose command was already selected by Foundation,
+re-derives that command from the committed registry, materialises only exact Git
+blobs, and runs an immutable image behind a deny-by-default Docker boundary.
+
+The supervisor is a custody mechanism, not scientific authority.  A successful
+receipt always carries ``credit: false`` and cannot admit evidence, close a rung,
+or mark an adapter integrated.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import datetime as dt
+import fcntl
+import hashlib
+import io
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from typing import Any, BinaryIO, Callable, Mapping, Sequence
+
+
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+IMAGE_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+OID_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+ENVIRONMENT_NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]{0,63}$")
+RESOURCE_NAME_RE = re.compile(r"^foundation-lm-[0-9a-f]{24}(?:-collector)?$")
+FORBIDDEN_EXECUTABLES = frozenset({"sh", "bash", "dash", "zsh", "ash", "fish"})
+FORBIDDEN_CODE_ARGUMENTS = frozenset({"-c", "--eval"})
+REGISTRY_PATH = "program/living_mind/work_registry.json"
+NON_ROOT_USER = "65532:65532"
+DEFAULT_LOG_LIMIT_BYTES = 16 * 1024 * 1024
+MAX_REQUEST_BYTES = 16 * 1024 * 1024
+
+REQUEST_KEYS = frozenset({
+    "schema_version", "request_id", "request_sha256", "idempotency_key",
+    "authority", "identity", "command", "credit",
+})
+AUTHORITY_KEYS = frozenset({"commit", "tree", "registry_sha256", "context_sha256"})
+IDENTITY_KEYS = frozenset({
+    "actor", "provider", "model", "session_id", "work_id", "claim_id",
+    "execution_id", "packet",
+})
+COMMAND_KEYS = frozenset({
+    "id", "command_record_sha256", "class", "backend", "image_digest",
+    "argv", "cwd", "environment", "stdin", "network", "timeout_seconds",
+    "resources", "input_bindings", "output_contract",
+})
+RESOURCE_KEYS = frozenset({"cpus", "memory_bytes", "pids"})
+INPUT_KEYS = frozenset({"path", "git_blob_oid", "sha256", "bytes"})
+OUTPUT_CONTRACT_KEYS = frozenset({
+    "required_paths", "allow_extra", "max_files", "max_total_bytes",
+    "max_file_bytes",
+})
+
+
+class ExecutorError(RuntimeError):
+    """Base class for trusted-executor failures."""
+
+
+class PreflightError(ExecutorError):
+    """Authority or request failure that must occur before child launch."""
+
+
+class OutputViolation(ExecutorError):
+    """The child emitted output outside its registered finite contract."""
+
+
+def _reject_duplicate_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise PreflightError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite(token: str) -> None:
+    raise PreflightError(f"non-finite JSON number is forbidden: {token}")
+
+
+def canonical_bytes(value: Any) -> bytes:
+    try:
+        rendered = json.dumps(
+            value, ensure_ascii=False, allow_nan=False, sort_keys=True,
+            separators=(",", ":"),
+        )
+    except (TypeError, ValueError) as exc:
+        raise PreflightError(f"value is not canonical JSON: {exc}") from exc
+    return rendered.encode("utf-8") + b"\n"
+
+
+def strict_json(data: bytes, label: str = "JSON") -> Any:
+    if len(data) > MAX_REQUEST_BYTES:
+        raise PreflightError(f"{label} exceeds {MAX_REQUEST_BYTES} bytes")
+    try:
+        value = json.loads(
+            data.decode("utf-8"), object_pairs_hook=_reject_duplicate_pairs,
+            parse_constant=_reject_nonfinite,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise PreflightError(f"invalid {label}: {exc}") from exc
+    if canonical_bytes(value) != data:
+        raise PreflightError(f"{label} is not canonical JSON with one terminal newline")
+    return value
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _exact_keys(value: Any, expected: frozenset[str], label: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise PreflightError(f"{label} must be an object")
+    actual = set(value)
+    if actual != expected:
+        raise PreflightError(
+            f"{label} keys differ: missing={sorted(expected - actual)}, "
+            f"extra={sorted(actual - expected)}"
+        )
+    return value
+
+
+def _plain_string(value: Any, label: str, *, max_bytes: int = 512) -> str:
+    if (
+        not isinstance(value, str)
+        or not value
+        or len(value.encode("utf-8")) > max_bytes
+        or any(ord(character) < 32 or ord(character) == 127 for character in value)
+    ):
+        raise PreflightError(f"{label} must contain 1..{max_bytes} printable UTF-8 bytes")
+    return value
+
+
+def _sha256(value: Any, label: str) -> str:
+    if not isinstance(value, str) or not SHA256_RE.fullmatch(value):
+        raise PreflightError(f"{label} must be one lowercase SHA-256 digest")
+    return value
+
+
+def _git_oid(value: Any, label: str) -> str:
+    if not isinstance(value, str) or not OID_RE.fullmatch(value):
+        raise PreflightError(f"{label} must be one lowercase Git object ID")
+    return value
+
+
+def _positive_int(value: Any, label: str, lower: int, upper: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or not lower <= value <= upper:
+        raise PreflightError(f"{label} must be an integer in [{lower}, {upper}]")
+    return value
+
+
+def _safe_relative_path(value: Any, label: str) -> str:
+    text = _plain_string(value, label, max_bytes=1024)
+    path = PurePosixPath(text)
+    if (
+        path.is_absolute()
+        or text != path.as_posix()
+        or text in {".", ".."}
+        or any(part in {"", ".", ".."} for part in path.parts)
+        or path.parts[0] == ".git"
+        or any("\\" in part for part in path.parts)
+    ):
+        raise PreflightError(f"{label} is not a normalized Foundation-relative path")
+    return text
+
+
+def request_substance(request: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        key: value for key, value in request.items()
+        if key not in {"request_id", "request_sha256"}
+    }
+
+
+def request_digest(request: Mapping[str, Any]) -> str:
+    return sha256_bytes(canonical_bytes(request_substance(request)))
+
+
+def _validate_output_contract(value: Any) -> dict[str, Any]:
+    contract = _exact_keys(value, OUTPUT_CONTRACT_KEYS, "command.output_contract")
+    required = contract["required_paths"]
+    if not isinstance(required, list):
+        raise PreflightError("output_contract.required_paths must be an array")
+    normalized = [
+        _safe_relative_path(item, f"output_contract.required_paths[{index}]")
+        for index, item in enumerate(required)
+    ]
+    if len(normalized) != len(set(normalized)):
+        raise PreflightError("output_contract.required_paths contains duplicates")
+    for left in normalized:
+        for right in normalized:
+            if left != right and PurePosixPath(left) in PurePosixPath(right).parents:
+                raise PreflightError("required output paths contain a file/descendant collision")
+    if not isinstance(contract["allow_extra"], bool):
+        raise PreflightError("output_contract.allow_extra must be boolean")
+    max_files = _positive_int(contract["max_files"], "output_contract.max_files", 1, 100_000)
+    max_total = _positive_int(
+        contract["max_total_bytes"], "output_contract.max_total_bytes", 1,
+        1_099_511_627_776,
+    )
+    max_file = _positive_int(
+        contract["max_file_bytes"], "output_contract.max_file_bytes", 1,
+        1_099_511_627_776,
+    )
+    if len(normalized) > max_files:
+        raise PreflightError("required output paths exceed max_files")
+    if max_file > max_total:
+        raise PreflightError("max_file_bytes cannot exceed max_total_bytes")
+    return contract
+
+
+def validate_request_shape(request: Any) -> dict[str, Any]:
+    request = _exact_keys(request, REQUEST_KEYS, "request")
+    if request["schema_version"] != 1:
+        raise PreflightError("request.schema_version must equal 1")
+    if request["credit"] is not False:
+        raise PreflightError("registered execution requests must carry credit:false")
+    _plain_string(request["idempotency_key"], "request.idempotency_key", max_bytes=256)
+
+    authority = _exact_keys(request["authority"], AUTHORITY_KEYS, "request.authority")
+    _git_oid(authority["commit"], "authority.commit")
+    _git_oid(authority["tree"], "authority.tree")
+    _sha256(authority["registry_sha256"], "authority.registry_sha256")
+    _sha256(authority["context_sha256"], "authority.context_sha256")
+
+    identity = _exact_keys(request["identity"], IDENTITY_KEYS, "request.identity")
+    for key in sorted(IDENTITY_KEYS):
+        _plain_string(identity[key], f"identity.{key}", max_bytes=256)
+
+    command = _exact_keys(request["command"], COMMAND_KEYS, "request.command")
+    _plain_string(command["id"], "command.id", max_bytes=128)
+    _sha256(command["command_record_sha256"], "command.command_record_sha256")
+    if command["class"] != "scientific_creditless":
+        raise PreflightError("command.class must be scientific_creditless")
+    if command["backend"] != "docker_desktop_v1":
+        raise PreflightError("command.backend must be docker_desktop_v1")
+    if not isinstance(command["image_digest"], str) or not IMAGE_RE.fullmatch(
+        command["image_digest"]
+    ):
+        raise PreflightError("command.image_digest must be sha256:<64 lowercase hex>")
+    argv = command["argv"]
+    if not isinstance(argv, list) or len(argv) < 2:
+        raise PreflightError("command.argv must contain an executable and at least one argument")
+    for index, item in enumerate(argv):
+        _plain_string(item, f"command.argv[{index}]", max_bytes=4096)
+    executable = PurePosixPath(argv[0])
+    if not executable.is_absolute() or executable.name in FORBIDDEN_EXECUTABLES:
+        raise PreflightError("command executable must be an absolute non-shell path")
+    if any(argument in FORBIDDEN_CODE_ARGUMENTS for argument in argv[1:]):
+        raise PreflightError("command argv contains a forbidden code-string switch")
+    if command["cwd"] != "/foundation":
+        raise PreflightError("command.cwd must equal /foundation")
+    environment = command["environment"]
+    if not isinstance(environment, dict):
+        raise PreflightError("command.environment must be an object")
+    for key, value in environment.items():
+        if not isinstance(key, str) or not ENVIRONMENT_NAME_RE.fullmatch(key):
+            raise PreflightError(f"invalid environment name: {key!r}")
+        _plain_string(value, f"command.environment.{key}", max_bytes=4096)
+    expected_environment = {
+        "LANG": "C", "LC_ALL": "C", "PYTHONHASHSEED": "0",
+        "PYTHONNOUSERSITE": "1", "TZ": "UTC",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    }
+    if environment != expected_environment:
+        raise PreflightError("command.environment differs from the frozen allowlist")
+    if command["stdin"] != "empty" or command["network"] != "none":
+        raise PreflightError("command must freeze empty stdin and network none")
+    _positive_int(command["timeout_seconds"], "command.timeout_seconds", 1, 14_400)
+
+    resources = _exact_keys(command["resources"], RESOURCE_KEYS, "command.resources")
+    cpus = resources["cpus"]
+    if (
+        isinstance(cpus, bool)
+        or not isinstance(cpus, (int, float))
+        or not math.isfinite(cpus)
+        or not 0 < cpus <= 16
+    ):
+        raise PreflightError("resources.cpus must be finite and in (0, 16]")
+    _positive_int(resources["memory_bytes"], "resources.memory_bytes", 67_108_864, 68_719_476_736)
+    _positive_int(resources["pids"], "resources.pids", 8, 4096)
+
+    bindings = command["input_bindings"]
+    if not isinstance(bindings, list) or not bindings:
+        raise PreflightError("command.input_bindings must be a nonempty array")
+    paths: list[str] = []
+    for index, value in enumerate(bindings):
+        binding = _exact_keys(value, INPUT_KEYS, f"input_bindings[{index}]")
+        paths.append(_safe_relative_path(binding["path"], f"input_bindings[{index}].path"))
+        if not isinstance(binding["git_blob_oid"], str) or not OID_RE.fullmatch(
+            binding["git_blob_oid"]
+        ):
+            raise PreflightError(f"input_bindings[{index}].git_blob_oid is malformed")
+        _sha256(binding["sha256"], f"input_bindings[{index}].sha256")
+        _positive_int(binding["bytes"], f"input_bindings[{index}].bytes", 0, 1 << 40)
+    if len(paths) != len(set(paths)):
+        raise PreflightError("command.input_bindings contains duplicate paths")
+    _validate_output_contract(command["output_contract"])
+
+    digest = request_digest(request)
+    if request["request_id"] != digest or request["request_sha256"] != digest:
+        raise PreflightError("request_id and request_sha256 must equal the substance digest")
+    return request
+
+
+def _default_git_binary() -> Path:
+    located = shutil.which("git")
+    if not located:
+        raise PreflightError("Git executable is unavailable")
+    return Path(located).resolve()
+
+
+def _run_git(
+    root: Path, *arguments: str, input_bytes: bytes | None = None,
+    git_binary: Path | None = None,
+) -> bytes:
+    binary = git_binary or _default_git_binary()
+    environment = {
+        "PATH": f"{binary.parent}:/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+    completed = subprocess.run(
+        [
+            str(binary), "-c", "core.quotePath=false", "-c", "core.fsmonitor=false",
+            "-c", "core.hooksPath=/dev/null", "-c", "core.attributesFile=/dev/null",
+            *arguments,
+        ], cwd=root, env=environment,
+        input=input_bytes, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise PreflightError(
+            f"git {' '.join(arguments)} failed: "
+            f"{completed.stderr.decode('utf-8', 'replace').strip()}"
+        )
+    return completed.stdout
+
+
+def _registry_command(root: Path, request: Mapping[str, Any]) -> dict[str, Any]:
+    registry_path = root / REGISTRY_PATH
+    if registry_path.is_symlink() or not registry_path.is_file():
+        raise PreflightError("committed work registry is unavailable or aliased")
+    registry_bytes = registry_path.read_bytes()
+    if sha256_bytes(registry_bytes) != request["authority"]["registry_sha256"]:
+        raise PreflightError("work registry digest drifted")
+    try:
+        registry = json.loads(
+            registry_bytes.decode("utf-8"), object_pairs_hook=_reject_duplicate_pairs,
+            parse_constant=_reject_nonfinite,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise PreflightError(f"work registry is invalid JSON: {exc}") from exc
+    matches = [item for item in registry.get("commands", []) if item.get("id") == request["command"]["id"]]
+    if len(matches) != 1:
+        raise PreflightError("request command does not identify exactly one registry record")
+    record = matches[0]
+    if sha256_bytes(canonical_bytes(record)) != request["command"]["command_record_sha256"]:
+        raise PreflightError("command record digest drifted")
+    execution = record.get("execution")
+    if not isinstance(execution, dict) or execution.get("enabled") is not True:
+        raise PreflightError("registry command is not execution-enabled")
+    projection = {
+        "class": execution.get("class"), "backend": execution.get("backend"),
+        "image_digest": execution.get("image_digest"), "argv": execution.get("argv"),
+        "cwd": execution.get("cwd"), "environment": execution.get("environment"),
+        "stdin": execution.get("stdin"), "network": execution.get("network"),
+        "timeout_seconds": execution.get("timeout_seconds"),
+        "resources": execution.get("resources"),
+        "output_contract": execution.get("output_contract"),
+    }
+    for key, expected in projection.items():
+        if request["command"][key] != expected:
+            raise PreflightError(f"request command.{key} differs from its registry record")
+    if [item["path"] for item in request["command"]["input_bindings"]] != execution.get("input_paths"):
+        raise PreflightError("input binding paths differ from the registered input_paths")
+    return record
+
+
+def verify_request(
+    root: Path,
+    request_or_bytes: Mapping[str, Any] | bytes,
+    *,
+    expected_context_sha256: str | None = None,
+    authority_checker: Callable[[Mapping[str, Any]], None] | None = None,
+    git_binary: Path | None = None,
+) -> dict[str, Any]:
+    """Validate canonical request bytes, live Git authority, registry, and blobs."""
+    root = Path(root)
+    if not root.is_absolute() or root.is_symlink() or root.resolve() != root or not root.is_dir():
+        raise PreflightError("Foundation root must be one absolute canonical directory")
+    if isinstance(request_or_bytes, bytes):
+        request = strict_json(request_or_bytes, "run request")
+    else:
+        request = dict(request_or_bytes)
+    validate_request_shape(request)
+    status = _run_git(
+        root, "status", "--porcelain=v1", "-z", "--untracked-files=all",
+        git_binary=git_binary,
+    )
+    if status:
+        raise PreflightError("Foundation authority tree is dirty")
+    commit = _run_git(root, "rev-parse", "HEAD", git_binary=git_binary).decode().strip()
+    tree = _run_git(root, "rev-parse", "HEAD^{tree}", git_binary=git_binary).decode().strip()
+    if commit != request["authority"]["commit"] or tree != request["authority"]["tree"]:
+        raise PreflightError("Foundation HEAD or tree differs from the request authority")
+    if expected_context_sha256 is not None:
+        _sha256(expected_context_sha256, "expected context digest")
+        if request["authority"]["context_sha256"] != expected_context_sha256:
+            raise PreflightError("request context differs from the trusted launch binding")
+    _registry_command(root, request)
+    for binding in request["command"]["input_bindings"]:
+        git_blob_bytes(root, commit, binding, git_binary=git_binary)
+    if authority_checker is not None:
+        authority_checker(request)
+    return request
+
+
+def git_blob_bytes(
+    root: Path, commit: str, binding: Mapping[str, Any], *,
+    git_binary: Path | None = None,
+) -> bytes:
+    """Return one exact regular Git blob after tree and byte identity checks."""
+    path = _safe_relative_path(binding["path"], "input binding path")
+    listing = _run_git(root, "ls-tree", "-z", commit, "--", path, git_binary=git_binary)
+    entries = [entry for entry in listing.split(b"\0") if entry]
+    if len(entries) != 1:
+        raise PreflightError(f"input path is absent or ambiguous at authority commit: {path}")
+    try:
+        metadata, listed_path = entries[0].split(b"\t", 1)
+        mode, object_type, oid = metadata.decode("ascii").split(" ")
+        path_value = listed_path.decode("utf-8")
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise PreflightError(f"cannot parse Git tree entry for {path}") from exc
+    if path_value != path or mode not in {"100644", "100755"} or object_type != "blob":
+        raise PreflightError(f"input path is not one exact regular Git blob: {path}")
+    if oid != binding["git_blob_oid"]:
+        raise PreflightError(f"input Git blob OID drifted: {path}")
+    data = _run_git(root, "cat-file", "blob", oid, git_binary=git_binary)
+    if len(data) != binding["bytes"] or sha256_bytes(data) != binding["sha256"]:
+        raise PreflightError(f"input Git blob bytes drifted: {path}")
+    return data
+
+
+def materialize_inputs(
+    root: Path, request: Mapping[str, Any], destination: Path, *,
+    git_binary: Path | None = None,
+) -> None:
+    destination.mkdir(mode=0o700, parents=False, exist_ok=False)
+    commit = request["authority"]["commit"]
+    for binding in request["command"]["input_bindings"]:
+        data = git_blob_bytes(root, commit, binding, git_binary=git_binary)
+        target = destination / binding["path"]
+        target.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+        descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
+        try:
+            with os.fdopen(descriptor, "wb", closefd=False) as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+        finally:
+            os.close(descriptor)
+        os.chmod(target, 0o444)
+    for directory, directories, _files in os.walk(destination, topdown=False):
+        for name in directories:
+            os.chmod(Path(directory) / name, 0o555)
+    os.chmod(destination, 0o555)
+
+
+def deterministic_resource_names(request: Mapping[str, Any]) -> tuple[str, str]:
+    suffix = sha256_bytes(request["idempotency_key"].encode("utf-8"))[:24]
+    name = f"foundation-lm-{suffix}"
+    return name, name
+
+
+def _tmpfs_bytes(request: Mapping[str, Any]) -> int:
+    memory = request["command"]["resources"]["memory_bytes"]
+    return max(16 * 1024 * 1024, min(256 * 1024 * 1024, memory // 8))
+
+
+def build_volume_create_argv(
+    docker_binary: Path, request: Mapping[str, Any], volume_name: str
+) -> list[str]:
+    max_bytes = request["command"]["output_contract"]["max_total_bytes"]
+    # A daemon-side tmpfs-backed named volume supplies both a byte ceiling and
+    # non-root ownership without a host bind mount.
+    options = f"size={max_bytes},uid=65532,gid=65532,mode=0700"
+    return [
+        str(docker_binary), "volume", "create", "--driver", "local",
+        "--opt", "type=tmpfs", "--opt", "device=tmpfs", "--opt", f"o={options}",
+        volume_name,
+    ]
+
+
+def build_docker_create_argv(
+    docker_binary: Path,
+    request: Mapping[str, Any],
+    container_name: str,
+    volume_name: str,
+) -> list[str]:
+    command = request["command"]
+    resources = command["resources"]
+    argv = [
+        str(docker_binary), "create", "--name", container_name,
+        "--network", "none", "--read-only", "--user", NON_ROOT_USER,
+        "--cap-drop", "ALL", "--security-opt", "no-new-privileges=true",
+        "--pids-limit", str(resources["pids"]), "--memory", str(resources["memory_bytes"]),
+        "--memory-swap", str(resources["memory_bytes"]), "--cpus", str(resources["cpus"]),
+        "--workdir", command["cwd"],
+        "--tmpfs", f"/tmp:rw,noexec,nosuid,nodev,size={_tmpfs_bytes(request)}",
+        "--mount", f"type=volume,source={volume_name},target=/output",
+        "--log-driver", "local", "--log-opt", f"max-size={DEFAULT_LOG_LIMIT_BYTES}",
+        "--log-opt", "max-file=1", "--entrypoint", command["argv"][0],
+    ]
+    for name in sorted(command["environment"]):
+        argv.extend(["--env", f"{name}={command['environment'][name]}"])
+    argv.append(command["image_digest"])
+    argv.extend(command["argv"][1:])
+    inspect_docker_create_argv(argv, docker_binary, request, container_name, volume_name)
+    return argv
+
+
+def inspect_docker_create_argv(
+    argv: Sequence[str], docker_binary: Path, request: Mapping[str, Any],
+    container_name: str, volume_name: str,
+) -> None:
+    """Fail closed if future edits weaken the reviewed Docker projection."""
+    if not argv or argv[0] != str(docker_binary) or argv[1:2] != ["create"]:
+        raise PreflightError("Docker create argv has an unexpected executable or verb")
+    required_tokens = {
+        "--network", "none", "--read-only", "--user", NON_ROOT_USER,
+        "--cap-drop", "ALL", "--security-opt", "no-new-privileges=true",
+        "--pids-limit", "--memory", "--memory-swap", "--cpus", "--workdir",
+        "--tmpfs", "--mount", "--entrypoint",
+    }
+    if not required_tokens.issubset(set(argv)):
+        raise PreflightError("Docker create argv lost a mandatory containment token")
+    forbidden = {"--privileged", "--device", "--volume", "-v", "--network=host"}
+    if any(token in forbidden for token in argv):
+        raise PreflightError("Docker create argv contains a forbidden authority surface")
+    joined = "\0".join(argv)
+    if "/var/run/docker.sock" in joined or "type=bind" in joined or "source=/" in joined:
+        raise PreflightError("Docker create argv exposes a host bind, root, or Docker socket")
+    expected_mount = f"type=volume,source={volume_name},target=/output"
+    mounts = [argv[index + 1] for index, token in enumerate(argv[:-1]) if token == "--mount"]
+    if mounts != [expected_mount]:
+        raise PreflightError("Docker child must have exactly one isolated output volume")
+    if argv.count("--name") != 1 or argv[argv.index("--name") + 1] != container_name:
+        raise PreflightError("Docker child name differs from deterministic custody")
+    if argv[-len(request["command"]["argv"]) :] != [
+        request["command"]["image_digest"], *request["command"]["argv"][1:]
+    ]:
+        raise PreflightError("Docker image or command suffix drifted")
+
+
+def inspect_created_container(
+    inspection: Any,
+    request: Mapping[str, Any],
+    container_name: str,
+    volume_name: str,
+) -> None:
+    """Verify Docker interpreted the containment argv exactly as intended."""
+    if not isinstance(inspection, list) or len(inspection) != 1 or not isinstance(inspection[0], dict):
+        raise PreflightError("Docker container inspection has an unexpected shape")
+    item = inspection[0]
+    config = item.get("Config")
+    host = item.get("HostConfig")
+    mounts = item.get("Mounts")
+    if not isinstance(config, dict) or not isinstance(host, dict) or not isinstance(mounts, list):
+        raise PreflightError("Docker container inspection lacks Config, HostConfig, or Mounts")
+    command = request["command"]
+    expected_environment = [
+        f"{key}={command['environment'][key]}" for key in sorted(command["environment"])
+    ]
+    entrypoint = config.get("Entrypoint")
+    if entrypoint != [command["argv"][0]] or config.get("Cmd") != command["argv"][1:]:
+        raise PreflightError("Docker interpreted a different executable or argv")
+    if config.get("Image") != command["image_digest"]:
+        raise PreflightError("Docker interpreted a different image")
+    if config.get("WorkingDir") != command["cwd"] or config.get("User") != NON_ROOT_USER:
+        raise PreflightError("Docker interpreted a different cwd or user")
+    if config.get("Env") != expected_environment:
+        raise PreflightError("Docker image contributed undeclared environment variables")
+    if config.get("OpenStdin") is not False or config.get("AttachStdin") is not False:
+        raise PreflightError("Docker child has a live standard-input surface")
+    resources = command["resources"]
+    required_host_values = {
+        "NetworkMode": "none", "ReadonlyRootfs": True, "Privileged": False,
+        "PidsLimit": resources["pids"], "Memory": resources["memory_bytes"],
+        "MemorySwap": resources["memory_bytes"],
+    }
+    for key, expected in required_host_values.items():
+        if host.get(key) != expected:
+            raise PreflightError(f"Docker interpreted a different HostConfig.{key}")
+    expected_nano_cpus = int(float(resources["cpus"]) * 1_000_000_000)
+    if host.get("NanoCpus") != expected_nano_cpus:
+        raise PreflightError("Docker interpreted a different CPU limit")
+    if host.get("CapDrop") != ["ALL"]:
+        raise PreflightError("Docker did not drop exactly all capabilities")
+    if "no-new-privileges=true" not in (host.get("SecurityOpt") or []):
+        raise PreflightError("Docker did not enable no-new-privileges")
+    if host.get("Binds") not in (None, []) or host.get("Devices") not in (None, []):
+        raise PreflightError("Docker inspection exposes a host bind or device")
+    tmpfs = host.get("Tmpfs")
+    if not isinstance(tmpfs, dict) or set(tmpfs) != {"/tmp"}:
+        raise PreflightError("Docker child must have exactly one bounded temporary filesystem")
+    tmpfs_options = tmpfs["/tmp"]
+    if not all(token in tmpfs_options for token in ("noexec", "nosuid", "nodev", "size=")):
+        raise PreflightError("Docker temporary filesystem lost a containment option")
+    if len(mounts) != 1:
+        raise PreflightError("Docker child must expose exactly one mounted output volume")
+    mount = mounts[0]
+    if not isinstance(mount, dict) or not (
+        mount.get("Type") == "volume"
+        and mount.get("Name") == volume_name
+        and mount.get("Destination") == "/output"
+        and mount.get("RW") is True
+    ):
+        raise PreflightError("Docker output mount differs from the isolated named volume")
+    if item.get("Name") not in {container_name, f"/{container_name}"}:
+        raise PreflightError("Docker inspected a different deterministic container")
+
+
+def _normal_tar_path(name: str) -> str | None:
+    while name.startswith("./"):
+        name = name[2:]
+    name = name.rstrip("/")
+    if not name or name == ".":
+        return None
+    return _safe_relative_path(name, "output archive path")
+
+
+def extract_validated_output_tar(
+    archive_path: Path,
+    destination: Path,
+    contract: Mapping[str, Any],
+) -> list[dict[str, Any]]:
+    """Validate an untrusted Docker archive before materialising regular files."""
+    _validate_output_contract(contract)
+    destination.mkdir(mode=0o700, parents=False, exist_ok=False)
+    files: list[tuple[str, tarfile.TarInfo]] = []
+    directories: set[str] = set()
+    seen: set[str] = set()
+    total = 0
+    try:
+        archive = tarfile.open(archive_path, mode="r:*")
+    except (tarfile.TarError, OSError) as exc:
+        raise OutputViolation(f"output archive is invalid: {exc}") from exc
+    with archive:
+        for member in archive:
+            path = _normal_tar_path(member.name)
+            if path is None:
+                continue
+            if path in seen:
+                raise OutputViolation(f"duplicate output archive path: {path}")
+            seen.add(path)
+            if member.isdir():
+                directories.add(path)
+                continue
+            sparse = bool(getattr(member, "sparse", None)) or any(
+                key.startswith("GNU.sparse") for key in member.pax_headers
+            )
+            if not member.isfile() or member.islnk() or member.issym() or sparse:
+                raise OutputViolation(f"output is not one nonsparse regular file: {path}")
+            if member.size > contract["max_file_bytes"]:
+                raise OutputViolation(f"output exceeds max_file_bytes: {path}")
+            total += member.size
+            if total > contract["max_total_bytes"]:
+                raise OutputViolation("output exceeds max_total_bytes")
+            files.append((path, member))
+        if len(files) > contract["max_files"]:
+            raise OutputViolation("output exceeds max_files")
+        file_paths = {path for path, _member in files}
+        required = set(contract["required_paths"])
+        missing = sorted(required - file_paths)
+        if missing:
+            raise OutputViolation(f"required output paths are absent: {missing}")
+        if not contract["allow_extra"]:
+            extra = sorted(file_paths - required)
+            if extra:
+                raise OutputViolation(f"undeclared output paths are present: {extra}")
+            implicit_directories = {
+                parent.as_posix()
+                for file_path in file_paths
+                for parent in PurePosixPath(file_path).parents
+                if parent.as_posix() != "."
+            }
+            orphan_directories = sorted(directories - implicit_directories)
+            if orphan_directories:
+                raise OutputViolation(
+                    f"undeclared empty output directories are present: {orphan_directories}"
+                )
+
+        inventory: list[dict[str, Any]] = []
+        for path, member in sorted(files):
+            source = archive.extractfile(member)
+            if source is None:
+                raise OutputViolation(f"cannot read regular output: {path}")
+            target = destination / path
+            target.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+            descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
+            digest = hashlib.sha256()
+            copied = 0
+            try:
+                with os.fdopen(descriptor, "wb", closefd=False) as output:
+                    while True:
+                        chunk = source.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        copied += len(chunk)
+                        if copied > member.size:
+                            raise OutputViolation(f"archive expanded beyond declared size: {path}")
+                        digest.update(chunk)
+                        output.write(chunk)
+                    output.flush()
+                    os.fsync(output.fileno())
+            finally:
+                os.close(descriptor)
+                source.close()
+            if copied != member.size:
+                raise OutputViolation(f"archive output was truncated: {path}")
+            os.chmod(target, 0o444)
+            metadata = target.stat(follow_symlinks=False)
+            if metadata.st_nlink != 1 or not stat.S_ISREG(metadata.st_mode):
+                raise OutputViolation(f"materialized output is aliased or special: {path}")
+            if metadata.st_size and metadata.st_blocks * 512 < metadata.st_size:
+                raise OutputViolation(f"materialized output is sparse: {path}")
+            inventory.append({
+                "path": path, "bytes": copied, "sha256": digest.hexdigest(), "mode": "0444",
+            })
+    return inventory
+
+
+def seal_tree(root: Path) -> None:
+    for directory, directories, files in os.walk(root, topdown=False, followlinks=False):
+        base = Path(directory)
+        for name in files:
+            path = base / name
+            metadata = path.lstat()
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+                raise ExecutorError(f"cannot seal non-regular or aliased run byte: {path}")
+            os.chmod(path, 0o444, follow_symlinks=False)
+        for name in directories:
+            path = base / name
+            if path.is_symlink():
+                raise ExecutorError(f"cannot seal aliased run directory: {path}")
+            os.chmod(path, 0o555)
+    os.chmod(root, 0o555)
+
+
+def _receipt_digest(receipt: Mapping[str, Any]) -> str:
+    substance = {
+        key: value for key, value in receipt.items()
+        if key not in {"receipt_id", "receipt_sha256"}
+    }
+    return sha256_bytes(canonical_bytes(substance))
+
+
+def finalize_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
+    digest = _receipt_digest(receipt)
+    receipt["receipt_id"] = digest
+    receipt["receipt_sha256"] = digest
+    verify_receipt_shape(receipt)
+    return receipt
+
+
+def verify_receipt_shape(receipt: Mapping[str, Any]) -> None:
+    if receipt.get("schema_version") != 1 or receipt.get("kind") != "living_mind_creditless_run":
+        raise ExecutorError("run receipt has an unknown schema or kind")
+    if receipt.get("credit") is not False:
+        raise ExecutorError("run receipt attempts to grant scientific credit")
+    digest = _receipt_digest(receipt)
+    if receipt.get("receipt_id") != digest or receipt.get("receipt_sha256") != digest:
+        raise ExecutorError("run receipt digest is invalid")
+    if receipt.get("state") not in {"complete", "failed"}:
+        raise ExecutorError("run receipt state is invalid")
+    if not isinstance(receipt.get("output_inventory"), list):
+        raise ExecutorError("run receipt lacks an output inventory")
+
+
+def _write_new(path: Path, data: bytes, mode: int = 0o444) -> None:
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    descriptor = os.open(path, flags, mode)
+    try:
+        with os.fdopen(descriptor, "wb", closefd=False) as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+    finally:
+        os.close(descriptor)
+    os.chmod(path, mode)
+
+
+def _atomic_journal(path: Path, value: Mapping[str, Any]) -> None:
+    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    _write_new(temporary, canonical_bytes(value), 0o600)
+    os.replace(temporary, path)
+    with contextlib.suppress(OSError):
+        descriptor = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+
+
+def utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
+class DockerCLI:
+    def __init__(self, binary: Path):
+        self.binary = binary
+
+    def run(
+        self, arguments: Sequence[str], *, check: bool = True,
+        stdout: int | BinaryIO = subprocess.PIPE, stderr: int | BinaryIO = subprocess.PIPE,
+    ) -> subprocess.CompletedProcess[bytes]:
+        completed = subprocess.run(
+            [str(self.binary), *arguments], stdin=subprocess.DEVNULL,
+            stdout=stdout, stderr=stderr, check=False,
+        )
+        if check and completed.returncode != 0:
+            error = completed.stderr.decode("utf-8", "replace") if isinstance(completed.stderr, bytes) else ""
+            raise ExecutorError(f"docker {' '.join(arguments[:3])} failed: {error.strip()}")
+        return completed
+
+    def popen(
+        self, arguments: Sequence[str], *, stdout: BinaryIO, stderr: BinaryIO
+    ) -> subprocess.Popen[bytes]:
+        return subprocess.Popen(
+            [str(self.binary), *arguments], stdin=subprocess.DEVNULL,
+            stdout=stdout, stderr=stderr,
+        )
+
+
+def verify_trusted_executable(path: Path, expected_sha256: str, label: str) -> None:
+    _sha256(expected_sha256, f"{label} digest")
+    if (
+        not path.is_absolute() or path.is_symlink() or path.resolve() != path
+        or not path.is_file() or not os.access(path, os.X_OK)
+    ):
+        raise PreflightError(f"{label} must be one absolute canonical executable")
+    if sha256_bytes(path.read_bytes()) != expected_sha256:
+        raise PreflightError(f"{label} digest drifted")
+
+
+def verify_docker_binary(path: Path, expected_sha256: str) -> None:
+    verify_trusted_executable(path, expected_sha256, "Docker binary")
+
+
+class TrustedExecutor:
+    """One trusted supervisor instance rooted in coordinator-owned storage."""
+
+    def __init__(
+        self, *, foundation_root: Path, storage_root: Path, docker_binary: Path,
+        docker_sha256: str, git_binary: Path, git_sha256: str,
+        expected_context_sha256: str,
+    ):
+        self.foundation_root = Path(foundation_root)
+        self.storage_root = Path(storage_root)
+        self.docker_binary = Path(docker_binary)
+        self.docker_sha256 = docker_sha256
+        self.git_binary = Path(git_binary)
+        self.git_sha256 = git_sha256
+        self.expected_context_sha256 = expected_context_sha256
+        self.docker = DockerCLI(self.docker_binary)
+
+    def _preflight_storage(self) -> None:
+        if (
+            not self.storage_root.is_absolute() or self.storage_root.is_symlink()
+            or not self.storage_root.is_dir() or self.storage_root.resolve() != self.storage_root
+        ):
+            raise PreflightError("run storage must be one existing canonical directory")
+        metadata = self.storage_root.stat()
+        if metadata.st_uid != os.getuid() or stat.S_IMODE(metadata.st_mode) & 0o077:
+            raise PreflightError("run storage must be current-user-owned and private")
+
+    def _resource_exists(self, kind: str, name: str) -> bool:
+        completed = self.docker.run([kind, "inspect", name], check=False)
+        return completed.returncode == 0
+
+    def _container_state(self, name: str) -> str | None:
+        completed = self.docker.run(
+            ["container", "inspect", "--format", "{{.State.Status}}", name], check=False,
+        )
+        if completed.returncode != 0:
+            return None
+        return completed.stdout.decode("utf-8", "replace").strip()
+
+    def _cleanup(self, container: str, volume: str) -> dict[str, Any]:
+        result = {"attempted": True, "container_removed": False, "volume_removed": False, "errors": []}
+        if self._resource_exists("container", container):
+            completed = self.docker.run(["container", "rm", "--force", container], check=False)
+            result["container_removed"] = completed.returncode == 0
+            if completed.returncode:
+                result["errors"].append("container removal failed")
+        else:
+            result["container_removed"] = True
+        if self._resource_exists("volume", volume):
+            completed = self.docker.run(["volume", "rm", "--force", volume], check=False)
+            result["volume_removed"] = completed.returncode == 0
+            if completed.returncode:
+                result["errors"].append("volume removal failed")
+        else:
+            result["volume_removed"] = True
+        return result
+
+    def _wait_attached(
+        self, container: str, stdout_path: Path, stderr_path: Path,
+        timeout_seconds: int,
+    ) -> tuple[bool, bool]:
+        with stdout_path.open("wb") as stdout, stderr_path.open("wb") as stderr:
+            process = self.docker.popen(["start", "--attach", container], stdout=stdout, stderr=stderr)
+            deadline = time.monotonic() + timeout_seconds
+            timed_out = False
+            flooded = False
+            while process.poll() is None:
+                if time.monotonic() >= deadline:
+                    timed_out = True
+                    self.docker.run(["container", "kill", container], check=False)
+                    break
+                stdout.flush()
+                stderr.flush()
+                if stdout.tell() > DEFAULT_LOG_LIMIT_BYTES or stderr.tell() > DEFAULT_LOG_LIMIT_BYTES:
+                    flooded = True
+                    self.docker.run(["container", "kill", container], check=False)
+                    break
+                time.sleep(0.05)
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=10)
+            stdout.flush()
+            stderr.flush()
+            os.fsync(stdout.fileno())
+            os.fsync(stderr.fileno())
+        return timed_out, flooded
+
+    def _copy_output_archive(self, container: str, path: Path, max_bytes: int) -> None:
+        with path.open("wb") as output:
+            process = self.docker.popen(
+                ["cp", f"{container}:/output/.", "-"], stdout=output,
+                stderr=subprocess.DEVNULL,  # type: ignore[arg-type]
+            )
+            deadline = time.monotonic() + 120
+            while process.poll() is None:
+                output.flush()
+                if output.tell() > max_bytes + 16 * 1024 * 1024:
+                    process.kill()
+                    process.wait(timeout=10)
+                    raise OutputViolation("Docker output archive exceeds its declared byte budget")
+                if time.monotonic() > deadline:
+                    process.kill()
+                    process.wait(timeout=10)
+                    raise OutputViolation("Docker output archive collection timed out")
+                time.sleep(0.05)
+            output.flush()
+            os.fsync(output.fileno())
+            if process.returncode != 0:
+                raise OutputViolation("Docker could not archive the isolated output volume")
+
+    def _new_receipt(
+        self, request: Mapping[str, Any], *, started_at: str, ended_at: str,
+        state: str, exit_status: int | None, timed_out: bool, flooded: bool,
+        stdout_path: Path, stderr_path: Path, output_inventory: list[dict[str, Any]],
+        cleanup: Mapping[str, Any], error: str | None, recovered: bool,
+        create_argv: Sequence[str],
+    ) -> dict[str, Any]:
+        stdout_bytes = stdout_path.read_bytes() if stdout_path.exists() else b""
+        stderr_bytes = stderr_path.read_bytes() if stderr_path.exists() else b""
+        receipt = {
+            "schema_version": 1, "kind": "living_mind_creditless_run",
+            "receipt_id": "", "receipt_sha256": "",
+            "request_id": request["request_id"],
+            "request_sha256": request["request_sha256"],
+            "idempotency_key": request["idempotency_key"],
+            "authority": request["authority"], "identity": request["identity"],
+            "command": {
+                "id": request["command"]["id"],
+                "command_record_sha256": request["command"]["command_record_sha256"],
+                "image_digest": request["command"]["image_digest"],
+                "argv": request["command"]["argv"],
+            },
+            "containment": {
+                "backend": "docker_desktop_v1", "network": "none",
+                "read_only_root": True, "non_root_user": NON_ROOT_USER,
+                "capabilities_dropped": "ALL", "no_new_privileges": True,
+                "host_bind_mounts": 0, "docker_socket": False, "devices": [],
+                "output_volume": True, "tmpfs_noexec": True,
+                "docker_binary": str(self.docker_binary),
+                "docker_binary_sha256": self.docker_sha256,
+                "git_binary": str(self.git_binary),
+                "git_binary_sha256": self.git_sha256,
+                "create_argv_sha256": sha256_bytes(canonical_bytes(list(create_argv))),
+            },
+            "started_at": started_at, "ended_at": ended_at,
+            "state": state, "exit_status": exit_status, "timed_out": timed_out,
+            "output_flooded": flooded, "recovered": recovered,
+            "stdout": {"path": "stdout.bin", "bytes": len(stdout_bytes), "sha256": sha256_bytes(stdout_bytes)},
+            "stderr": {"path": "stderr.bin", "bytes": len(stderr_bytes), "sha256": sha256_bytes(stderr_bytes)},
+            "output_inventory": output_inventory, "cleanup": dict(cleanup),
+            "error": error, "credit": False,
+        }
+        return finalize_receipt(receipt)
+
+    def execute(self, request_bytes: bytes) -> dict[str, Any]:
+        self._preflight_storage()
+        verify_docker_binary(self.docker_binary, self.docker_sha256)
+        verify_trusted_executable(self.git_binary, self.git_sha256, "Git binary")
+        request = verify_request(
+            self.foundation_root, request_bytes,
+            expected_context_sha256=self.expected_context_sha256,
+            git_binary=self.git_binary,
+        )
+        container, volume = deterministic_resource_names(request)
+        run_key = sha256_bytes(request["idempotency_key"].encode("utf-8"))
+        run_dir = self.storage_root / run_key
+        locks = self.storage_root / ".locks"
+        locks.mkdir(mode=0o700, exist_ok=True)
+        lock_path = locks / f"{run_key}.lock"
+        descriptor = os.open(lock_path, os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            try:
+                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise ExecutorError("the idempotent execution is already owned") from exc
+            receipt_path = run_dir / "receipt.json"
+            if receipt_path.is_file():
+                receipt = strict_json(receipt_path.read_bytes(), "stored receipt")
+                verify_receipt_shape(receipt)
+                if receipt["request_sha256"] != request["request_sha256"]:
+                    raise ExecutorError("idempotency key was reused for a different request")
+                return receipt
+
+            if run_dir.exists():
+                journal_path = run_dir / "journal.json"
+                if not journal_path.is_file():
+                    raise ExecutorError("incomplete run directory lacks its operation journal")
+                journal = strict_json(journal_path.read_bytes(), "operation journal")
+                if journal.get("request_sha256") != request["request_sha256"]:
+                    raise ExecutorError("idempotency key was reused for a different request")
+                raise ExecutorError(
+                    "interrupted execution requires explicit recover(); it will never consume the cohort twice"
+                )
+
+            if self._resource_exists("container", container) or self._resource_exists("volume", volume):
+                raise PreflightError(
+                    "deterministic Docker resources already exist without their operation journal"
+                )
+
+            run_dir.mkdir(mode=0o700)
+            _write_new(run_dir / "request.json", request_bytes, 0o444)
+            journal_path = run_dir / "journal.json"
+            journal = {
+                "schema_version": 1, "request_sha256": request["request_sha256"],
+                "container": container, "volume": volume, "child_started": False,
+                "state": "preparing", "updated_at": utc_now(),
+            }
+            _atomic_journal(journal_path, journal)
+
+            stdout_path = run_dir / "stdout.bin"
+            stderr_path = run_dir / "stderr.bin"
+            output_dir = run_dir / "outputs"
+            archive_path = run_dir / "output.tar"
+            started_at = ""
+            create_argv = build_docker_create_argv(
+                self.docker_binary, request, container, volume,
+            )
+            child_started = False
+            try:
+                image = self.docker.run([
+                    "image", "inspect", "--format", "{{.Id}}",
+                    request["command"]["image_digest"],
+                ]).stdout.decode().strip()
+                if image != request["command"]["image_digest"]:
+                    raise PreflightError("local Docker image ID differs from the immutable digest")
+                self.docker.run(build_volume_create_argv(
+                    self.docker_binary, request, volume,
+                )[1:])
+                self.docker.run(create_argv[1:])
+                raw_inspection = self.docker.run(["container", "inspect", container]).stdout
+                try:
+                    inspection = json.loads(
+                        raw_inspection.decode("utf-8"),
+                        object_pairs_hook=_reject_duplicate_pairs,
+                        parse_constant=_reject_nonfinite,
+                    )
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    raise PreflightError(f"Docker returned invalid container inspection JSON: {exc}") from exc
+                inspect_created_container(inspection, request, container, volume)
+                with tempfile.TemporaryDirectory(prefix="foundation-lm-input-") as temporary:
+                    staging = Path(temporary) / "foundation"
+                    materialize_inputs(
+                        self.foundation_root, request, staging,
+                        git_binary=self.git_binary,
+                    )
+                    self.docker.run(["cp", str(staging), f"{container}:/"])
+                journal.update({"state": "child_created", "updated_at": utc_now()})
+                _atomic_journal(journal_path, journal)
+
+                started_at = utc_now()
+                child_started = True
+                journal.update({"state": "running", "child_started": True, "started_at": started_at, "updated_at": started_at})
+                _atomic_journal(journal_path, journal)
+                timed_out, flooded = self._wait_attached(
+                    container, stdout_path, stderr_path,
+                    request["command"]["timeout_seconds"],
+                )
+                inspected = self.docker.run([
+                    "container", "inspect", "--format", "{{.State.ExitCode}}", container,
+                ])
+                try:
+                    exit_status = int(inspected.stdout.decode().strip())
+                except ValueError as exc:
+                    raise ExecutorError("Docker returned a malformed child exit status") from exc
+                output_inventory: list[dict[str, Any]] = []
+                error: str | None = None
+                if not timed_out and not flooded:
+                    try:
+                        self._copy_output_archive(
+                            container, archive_path,
+                            request["command"]["output_contract"]["max_total_bytes"],
+                        )
+                        output_inventory = extract_validated_output_tar(
+                            archive_path, output_dir, request["command"]["output_contract"],
+                        )
+                    except OutputViolation as exc:
+                        error = str(exc)
+                if timed_out:
+                    error = "child exceeded its registered timeout"
+                if flooded:
+                    error = "child exceeded its stdout/stderr byte limit"
+                if exit_status != 0 and error is None:
+                    error = f"child exited with status {exit_status}"
+                state = "complete" if error is None else "failed"
+                ended_at = utc_now()
+                expected_cleanup = {
+                    "attempted": True, "container_removed": True,
+                    "volume_removed": True, "errors": [],
+                }
+                provisional = self._new_receipt(
+                    request, started_at=started_at, ended_at=ended_at, state=state,
+                    exit_status=exit_status, timed_out=timed_out, flooded=flooded,
+                    stdout_path=stdout_path, stderr_path=stderr_path,
+                    output_inventory=output_inventory, cleanup=expected_cleanup,
+                    error=error, recovered=False, create_argv=create_argv,
+                )
+                verify_receipt_shape(provisional)  # verify before resource removal
+                cleanup = self._cleanup(container, volume)
+                if cleanup["errors"]:
+                    state = "failed"
+                    error = (error + "; " if error else "") + "; ".join(cleanup["errors"])
+                receipt = self._new_receipt(
+                    request, started_at=started_at, ended_at=ended_at, state=state,
+                    exit_status=exit_status, timed_out=timed_out, flooded=flooded,
+                    stdout_path=stdout_path, stderr_path=stderr_path,
+                    output_inventory=output_inventory, cleanup=cleanup,
+                    error=error, recovered=False, create_argv=create_argv,
+                )
+                _write_new(receipt_path, canonical_bytes(receipt), 0o444)
+                journal.update({"state": "sealed", "receipt_sha256": receipt["receipt_sha256"], "updated_at": utc_now()})
+                _atomic_journal(journal_path, journal)
+                archive_path.unlink(missing_ok=True)
+                seal_tree(run_dir)
+                return receipt
+            except BaseException as exc:
+                if not child_started:
+                    self._cleanup(container, volume)
+                    # No child ran: leave no receipt and no false execution fact.
+                    shutil.rmtree(run_dir)
+                    raise
+                # A post-launch failure is itself a durable run outcome.  Never
+                # retry the cohort merely because the supervisor or Docker seam
+                # failed while collecting it.
+                with contextlib.suppress(BaseException):
+                    if self._container_state(container) == "running":
+                        self.docker.run(["container", "kill", container], check=False)
+                stdout_path.touch(exist_ok=True)
+                stderr_path.touch(exist_ok=True)
+                archive_path.unlink(missing_ok=True)
+                if output_dir.exists():
+                    shutil.rmtree(output_dir)
+                error = f"trusted supervisor failure after child launch: {type(exc).__name__}: {exc}"
+                expected_cleanup = {
+                    "attempted": True, "container_removed": True,
+                    "volume_removed": True, "errors": [],
+                }
+                provisional = self._new_receipt(
+                    request, started_at=started_at or utc_now(), ended_at=utc_now(),
+                    state="failed", exit_status=None, timed_out=False, flooded=False,
+                    stdout_path=stdout_path, stderr_path=stderr_path,
+                    output_inventory=[], cleanup=expected_cleanup, error=error,
+                    recovered=False, create_argv=create_argv,
+                )
+                verify_receipt_shape(provisional)
+                cleanup = self._cleanup(container, volume)
+                if cleanup["errors"]:
+                    error += "; " + "; ".join(cleanup["errors"])
+                receipt = self._new_receipt(
+                    request, started_at=started_at or utc_now(), ended_at=utc_now(),
+                    state="failed", exit_status=None, timed_out=False, flooded=False,
+                    stdout_path=stdout_path, stderr_path=stderr_path,
+                    output_inventory=[], cleanup=cleanup, error=error,
+                    recovered=False, create_argv=create_argv,
+                )
+                _write_new(receipt_path, canonical_bytes(receipt), 0o444)
+                seal_tree(run_dir)
+                return receipt
+        finally:
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+            os.close(descriptor)
+
+    def recover(self, request_bytes: bytes) -> dict[str, Any]:
+        """Acquire the same idempotency fence as execute before recovery."""
+        self._preflight_storage()
+        request = validate_request_shape(strict_json(request_bytes, "run request"))
+        run_key = sha256_bytes(request["idempotency_key"].encode("utf-8"))
+        locks = self.storage_root / ".locks"
+        locks.mkdir(mode=0o700, exist_ok=True)
+        descriptor = os.open(locks / f"{run_key}.lock", os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            try:
+                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise ExecutorError("the idempotent execution is already owned") from exc
+            return self._recover_unlocked(request_bytes)
+        finally:
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+            os.close(descriptor)
+
+    def _recover_unlocked(self, request_bytes: bytes) -> dict[str, Any]:
+        """Fail closed after a supervisor crash without consuming the cohort twice.
+
+        An exited child can be collected by a future extension.  The conservative
+        v1 recovery kills any live child, removes named resources, and emits a
+        creditless failed receipt.  It never re-launches the command.
+        """
+        self._preflight_storage()
+        verify_docker_binary(self.docker_binary, self.docker_sha256)
+        verify_trusted_executable(self.git_binary, self.git_sha256, "Git binary")
+        request = verify_request(
+            self.foundation_root, request_bytes,
+            expected_context_sha256=self.expected_context_sha256,
+            git_binary=self.git_binary,
+        )
+        container, volume = deterministic_resource_names(request)
+        run_key = sha256_bytes(request["idempotency_key"].encode("utf-8"))
+        run_dir = self.storage_root / run_key
+        receipt_path = run_dir / "receipt.json"
+        if receipt_path.is_file():
+            receipt = strict_json(receipt_path.read_bytes(), "stored receipt")
+            verify_receipt_shape(receipt)
+            return receipt
+        journal = strict_json((run_dir / "journal.json").read_bytes(), "operation journal")
+        if journal.get("request_sha256") != request["request_sha256"]:
+            raise ExecutorError("recovery request differs from the interrupted operation")
+        if not journal.get("child_started"):
+            cleanup = self._cleanup(container, volume)
+            raise ExecutorError(
+                f"pre-launch operation was rolled back without a run receipt: {cleanup}"
+            )
+        state = self._container_state(container)
+        if state == "running":
+            self.docker.run(["container", "kill", container], check=False)
+        stdout_path = run_dir / "stdout.bin"
+        stderr_path = run_dir / "stderr.bin"
+        stdout_path.touch(exist_ok=True)
+        stderr_path.touch(exist_ok=True)
+        create_argv = build_docker_create_argv(
+            self.docker_binary, request, container, volume,
+        )
+        expected_cleanup = {
+            "attempted": True, "container_removed": True,
+            "volume_removed": True, "errors": [],
+        }
+        provisional = self._new_receipt(
+            request, started_at=journal.get("started_at", journal["updated_at"]),
+            ended_at=utc_now(), state="failed", exit_status=None,
+            timed_out=False, flooded=False, stdout_path=stdout_path,
+            stderr_path=stderr_path, output_inventory=[], cleanup=expected_cleanup,
+            error="trusted supervisor was interrupted after child launch",
+            recovered=True, create_argv=create_argv,
+        )
+        verify_receipt_shape(provisional)
+        cleanup = self._cleanup(container, volume)
+        receipt = self._new_receipt(
+            request, started_at=journal.get("started_at", journal["updated_at"]),
+            ended_at=utc_now(), state="failed", exit_status=None,
+            timed_out=False, flooded=False, stdout_path=stdout_path,
+            stderr_path=stderr_path, output_inventory=[], cleanup=cleanup,
+            error="trusted supervisor was interrupted after child launch",
+            recovered=True, create_argv=create_argv,
+        )
+        _write_new(receipt_path, canonical_bytes(receipt), 0o444)
+        seal_tree(run_dir)
+        return receipt
+
+
+def _required_environment(name: str) -> str:
+    value = os.environ.get(name, "")
+    if not value:
+        raise SystemExit(f"missing trusted executor binding {name}")
+    return value
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="run one canonical Foundation request")
+    parser.add_argument("request", help="canonical request JSON path")
+    parser.add_argument("--recover", action="store_true", help="fail-close an interrupted child")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    if not sys.flags.isolated:
+        raise SystemExit("trusted executor requires Python isolated mode (-I)")
+    arguments = build_parser().parse_args(argv)
+    request_path = Path(arguments.request)
+    if not request_path.is_absolute() or request_path.is_symlink() or not request_path.is_file():
+        raise SystemExit("request must be one absolute regular non-symlink file")
+    executor_path = Path(__file__).resolve()
+    expected_executor = _required_environment("FOUNDATION_TRUSTED_EXECUTOR_SHA256")
+    if sha256_bytes(executor_path.read_bytes()) != expected_executor:
+        raise SystemExit("trusted executor source digest drifted")
+    executor = TrustedExecutor(
+        foundation_root=Path(_required_environment("FOUNDATION_ROOT")),
+        storage_root=Path(_required_environment("FOUNDATION_RUN_STORAGE")),
+        docker_binary=Path(_required_environment("FOUNDATION_DOCKER_BIN")),
+        docker_sha256=_required_environment("FOUNDATION_DOCKER_SHA256"),
+        git_binary=Path(_required_environment("FOUNDATION_GIT_BIN")),
+        git_sha256=_required_environment("FOUNDATION_GIT_SHA256"),
+        expected_context_sha256=_required_environment("FOUNDATION_CONTEXT_SHA256"),
+    )
+    try:
+        receipt = executor.recover(request_path.read_bytes()) if arguments.recover else executor.execute(
+            request_path.read_bytes()
+        )
+    except ExecutorError as exc:
+        raise SystemExit(str(exc)) from exc
+    sys.stdout.buffer.write(canonical_bytes(receipt))
+    return 0 if receipt["state"] == "complete" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

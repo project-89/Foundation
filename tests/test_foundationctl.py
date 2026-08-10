@@ -1083,7 +1083,14 @@ class ProgramValidationTests(unittest.TestCase):
                 "escapes packet",
             ),
             "ready with incomplete dependency": (
-                lambda value: value["work_items"][1].update(queue_state="ready"),
+                lambda value: (
+                    value["work_items"][0].update(queue_state="submitted"),
+                    value["work_items"][1].update(
+                        queue_state="ready",
+                        target_slots=["LMRUNG-RETENTION-1"],
+                        primary_target_slot="LMRUNG-RETENTION-1",
+                    ),
+                ),
                 "ready work has incomplete dependencies",
             ),
             "dependency cycle": (
@@ -1113,6 +1120,192 @@ class ProgramValidationTests(unittest.TestCase):
             with self.subTest(label=label):
                 errors = self._living_mind_work_errors(mutate)
                 self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_registered_science_command_contract_rejects_escape_surfaces(self):
+        def command_fixture():
+            return {
+                "id": "ZZ-SCIENCE-CANARY",
+                "title": "confined science canary",
+                "profile": "registered_science",
+                "argv": ["/usr/local/bin/python", "/foundation/Foundation.lean"],
+                "cwd": "FOUNDATION_ROOT",
+                "timeout_seconds": 60,
+                "mutation": "isolated_output_only",
+                "execution": {
+                    "enabled": True,
+                    "class": "scientific_creditless",
+                    "backend": "docker_desktop_v1",
+                    "image_digest": "sha256:" + "a" * 64,
+                    "argv": ["/usr/local/bin/python", "/foundation/Foundation.lean"],
+                    "cwd": "/foundation",
+                    "environment": dict(CTL.LM_EXECUTION_ENVIRONMENT),
+                    "stdin": "empty",
+                    "network": "none",
+                    "timeout_seconds": 60,
+                    "resources": {
+                        "cpus": 1.0,
+                        "memory_bytes": 134217728,
+                        "pids": 32,
+                    },
+                    "input_paths": ["Foundation.lean"],
+                    "output_contract": {
+                        "required_paths": ["result.json"],
+                        "allow_extra": False,
+                        "max_files": 2,
+                        "max_total_bytes": 4096,
+                        "max_file_bytes": 4096,
+                    },
+                },
+            }
+
+        attacks = {
+            "shell": (
+                lambda row: row["execution"].update(
+                    argv=["/bin/sh", "-c", "touch /foundation/PWNED"]
+                ),
+                "shell or env dispatch is forbidden",
+            ),
+            "host path": (
+                lambda row: row["execution"].update(
+                    argv=["/usr/local/bin/python", "/private/tmp/host-secret"]
+                ),
+                "undeclared absolute path",
+            ),
+            "output escape": (
+                lambda row: row["execution"]["output_contract"].update(
+                    required_paths=["../escape"]
+                ),
+                "unsafe required output path",
+            ),
+            "uncommitted input": (
+                lambda row: row["execution"].update(
+                    input_paths=["experiments/lm_core/does-not-exist.py"]
+                ),
+                "authority input is not a regular file",
+            ),
+            "authority drift": (
+                lambda row: row.update(argv=["/usr/bin/false", "different"]),
+                "authority argv and execution argv differ",
+            ),
+        }
+        for label, (attack, expected) in attacks.items():
+            def mutate(registry, attack=attack):
+                row = command_fixture()
+                attack(row)
+                registry["commands"].append(row)
+
+            with self.subTest(label=label):
+                errors = self._living_mind_work_errors(mutate)
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_registered_run_seals_request_without_executing(self):
+        context = {
+            "living_mind_work_registry": CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
+        }
+        work = copy.deepcopy(
+            CTL.living_mind_work_index(context["living_mind_work_registry"])[
+                "LMWORK-0001"
+            ]
+        )
+        command = {
+            "id": "LM-SCIENCE-CANARY",
+            "profile": "registered_science",
+            "mutation": "isolated_output_only",
+            "execution": {
+                "enabled": True,
+                "class": "scientific_creditless",
+                "backend": "docker_desktop_v1",
+                "image_digest": "sha256:" + "b" * 64,
+                "argv": ["/usr/local/bin/python", "/foundation/canary.py"],
+                "cwd": "/foundation",
+                "environment": dict(CTL.LM_EXECUTION_ENVIRONMENT),
+                "stdin": "empty",
+                "network": "none",
+                "timeout_seconds": 60,
+                "resources": {"cpus": 1.0, "memory_bytes": 134217728, "pids": 32},
+                "input_paths": ["experiments/lm_core/canary.py"],
+                "output_contract": {
+                    "required_paths": ["result.json"],
+                    "allow_extra": False,
+                    "max_files": 1,
+                    "max_total_bytes": 4096,
+                    "max_file_bytes": 4096,
+                },
+            },
+        }
+        work["allowed_command_ids"] = [command["id"]]
+        context["living_mind_work_registry"]["commands"].append(command)
+        context["living_mind_work_registry"]["work_items"][0] = work
+        claim = {
+            "context_sha256": "c" * 64,
+            "authority_commit": "1" * 40,
+            "authority_tree": "2" * 40,
+            "registry_sha256": "3" * 64,
+        }
+        session = {
+            "actor": "worker",
+            "provider": "test",
+            "model": "test-model",
+        }
+        binding = {
+            "path": "experiments/lm_core/canary.py",
+            "git_blob_oid": "4" * 40,
+            "sha256": "5" * 64,
+            "bytes": 100,
+            "handle": "6" * 64,
+        }
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp)
+        ), mock.patch.object(
+            CTL, "working_tree_changed_paths", return_value=set()
+        ), mock.patch.object(
+            CTL, "authorize_work_claim", return_value=(Path("claim"), claim, work, session)
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "1" * 40 if parts == ("rev-parse", "HEAD") else "2" * 40
+            ),
+        ), mock.patch.object(
+            CTL, "authority_blob_binding", return_value=binding
+        ):
+            first = CTL.run_living_mind_command(
+                context,
+                "claim-1",
+                "session-1",
+                "execution-1",
+                "c" * 64,
+                command["id"],
+                "request-1",
+            )
+            second = CTL.run_living_mind_command(
+                context,
+                "claim-1",
+                "session-1",
+                "execution-1",
+                "c" * 64,
+                command["id"],
+                "request-1",
+            )
+            self.assertEqual(first, second)
+            self.assertFalse(first["credit"])
+            request = CTL.read_json(
+                Path(tmp) / "run_requests" / f"{first['request_id']}.json"
+            )
+            substance = {
+                key: value
+                for key, value in request.items()
+                if key not in {"request_id", "request_sha256"}
+            }
+            self.assertEqual(
+                request["request_sha256"],
+                hashlib.sha256(CTL.canonical_compact_json_bytes(substance)).hexdigest(),
+            )
+            self.assertFalse(request["credit"])
+            self.assertNotIn(str(ROOT), CTL.stable_json(request))
+            from experiments.lm_core.command_center import trusted_executor
+
+            trusted_executor.validate_request_shape(request)
 
     def _work_adjudication_fixture(self):
         context = self._living_mind_command_context_fixture()
@@ -1981,8 +2174,9 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(manifest["identity_arguments_exposed"])
         self.assertFalse(manifest["scientific_execution_enabled"])
         self.assertFalse(manifest["command_execution_enabled"])
+        self.assertTrue(manifest["registered_run_request_enabled"])
         self.assertTrue(manifest["tools_annotated"])
-        self.assertEqual(len(manifest["tools"]), 7)
+        self.assertEqual(len(manifest["tools"]), 8)
         self.assertRegex(manifest["server_instructions_sha256"], r"^[0-9a-f]{64}$")
 
         codex_config = (

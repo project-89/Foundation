@@ -56,6 +56,16 @@
   },
   "id": "LM-WORK-REGISTRY",
   "max_active_claims": 8,
+  "resource_limits": {
+    "design": 4,
+    "experiment_heavy": 1,
+    "experiment_light": 4,
+    "formalization": 2,
+    "hardware": 1,
+    "infrastructure": 1,
+    "integration": 1,
+    "review": 2
+  },
   "schema_version": 1,
   "work_items": [
     {
@@ -112,6 +122,7 @@
         "A context receipt can omit mapped negative, corrective, limiting, or retracting evidence.",
         "An unregistered command or caller-supplied actor identity can reach execution."
       ],
+      "resource_class": "infrastructure",
       "title": "Foundation command-center and MCP MVP",
       "work_type": "infrastructure",
       "write_scope": [
@@ -207,6 +218,12 @@
         "Any reader obtains target-bearing truth outside K plus the declared cue.",
         "The run begins before its exact implementation and command are registered."
       ],
+      "resource_class": "experiment_heavy",
+      "target_slots": [
+        "LMADAPTER-RETENTION",
+        "LMRUNG-RETENTION-1"
+      ],
+      "primary_target_slot": "LMRUNG-RETENTION-1",
       "title": "RETENTION v1.4-v1.6 static K write-delay-read",
       "work_type": "experiment",
       "write_scope": [

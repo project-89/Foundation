@@ -1,0 +1,19 @@
+{
+  "authority": "build_provenance_only_no_scientific_credit",
+  "base_image_digest": "sha256:4333721398de61f53ccbe53b0b855bcc4bb49e55828e8f652d7a8ac33dd0c118",
+  "build_network": "none",
+  "docker_binary_sha256": "e147f4acb94cbf488947cb5ad2cacff9b4853b1ce5160d98f6590ce0f0524245",
+  "docker_engine": "27.5.1-linux-arm64",
+  "dockerfile": {
+    "path": "experiments/lm_core/command_center/Dockerfile.executor-canary",
+    "sha256": "8af1ab6a17da527660991cc03a2f7ff8c29fd9416cda35c25d14ed116df1922d"
+  },
+  "image_digest": "sha256:3908efe155a50ddf144a8dde50463d2f913632c9b581aa7d026968a1cd9a8fd1",
+  "platform": "linux/arm64",
+  "schema_version": 1,
+  "source": {
+    "path": "experiments/lm_core/command_center/executor_canary.rs",
+    "sha256": "b2ae39df217218c867bc4726161cc683bb307bdd079092e813f5f802c96a3d82"
+  },
+  "tag_is_authority": false
+}
