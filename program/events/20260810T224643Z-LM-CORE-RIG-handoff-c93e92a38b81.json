@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T22:46:43.866714Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "166b8b2b6caa31a828d62e7b9aa377b710ca5beb",
+  "content_sha256": "c93e92a38b810658baf3bc90c21a8f5bd80333ecea7d900d6369181e6aa0d592",
+  "id": "20260810T224643Z-LM-CORE-RIG-handoff-c93e92a38b81",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Continue only on the phase-4 branch, where the exact Lean paths are now authorized. Register bounded work and intake through the standing steward."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "status": "complete",
+    "summary": "Closed the phase-3 command-center session at its exact lease boundary. The later three mini-Lean files were preserved on codex/lm-command-center-phase4-2026-08-10 and restored out of this abandoned branch before handoff; no theorem was discarded.",
+    "validation": [
+      "The five formerly out-of-scope surfaces are byte-identical to the session base; generated views were rerendered after the restoration."
+    ]
+  },
+  "schema_version": 1
+}
