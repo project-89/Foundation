@@ -31,12 +31,14 @@ never decide truth, status, credit, or permission.
 
 The local stdio MCP facade is documented at
 [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
-Its first version brokers bounded reads, literal search, text patches, and
-a journaled, creditless work submission. Worker command execution is disabled:
-running mutable worktree Python was rejected as an authority escape. A worker
-can submit work but cannot mark it complete. Validation and scientific runners,
-review, adjudication, and promotion remain disabled until separate trusted
-surfaces pass adversarial review.
+Its eight tools broker bounded reads, literal search, text patches, a
+journaled creditless work submission, and `registered_run`, which can seal but
+cannot execute one exact registered command. Execution belongs to the separate
+trusted Docker supervisor: it accepts only the sealed request, rechecks the
+authority tree and input blobs, applies the reviewed confinement projection,
+and emits an immutable, explicitly creditless receipt. A worker cannot choose
+argv, image, paths, environment, limits, or outputs and cannot mark itself
+complete. Fresh review and adjudication remain separate from execution.
 
 ## Stabilization freeze
 
@@ -44,9 +46,11 @@ Living Mind research is paused while the multi-agent operating spine is sealed.
 No new experiment or formalization should start from prose memory, a provider
 session, or a side repository. The current stabilization order is:
 
-1. seal the seven-tool worker MCP broker and its trusted Claude launcher;
-2. add distinct review/adjudication and OS-confined execution surfaces;
-3. generate one queue and capability board from registered work and evidence;
+1. exercise and independently review the eight-tool broker and confined
+   executor canary;
+2. preserve distinct submission, review, adjudication, and evidence-admission
+   surfaces;
+3. operate the generated queue and 54-rung/18-adapter capability board;
 4. add embeddings only as recall candidates whose source objects are resolved
    through Foundation; and
 5. resume parallel exploration from registered questions, with convergence
@@ -142,10 +146,11 @@ prose view.
 
 ## One experiment from question to promotion
 
-This is the target Phase-2 pipeline. The currently executable worker path stops
-at a creditless `submitted`, `paused`, or `blocked` release; candidate sealing,
-confined scientific execution, review, adjudication, and promotion are not yet
-available through the worker MCP.
+This is the operating pipeline. The worker path stops at a creditless
+`submitted`, `paused`, or `blocked` release. It may ask that one registered
+command be sealed, but the separately installed trusted supervisor alone may
+execute it. Review and adjudication are trusted coordinator operations and are
+never worker self-service; promotion remains a distinct lifecycle decision.
 
 1. **Coordinator registration.** Search the central evidence and all-ref audit,
    then register one question, its dependencies, scopes, concurrency class,
@@ -155,7 +160,7 @@ available through the worker MCP.
    session and injects its immutable `FOUNDATION_SESSION_ID`; the constrained
    worker claims one ready question on that existing session and receives a
    content-addressed context bundle. In strict worker mode it uses only the
-   seven MCP tools documented in
+   eight MCP tools documented in
    [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md);
    it receives no ambient shell or filesystem authority.
 3. **Preregister, then build.** Scientific protocols land alone before their
@@ -163,12 +168,12 @@ available through the worker MCP.
    proof search. No criterion is tuned after seeing a scoring result.
 4. **Confined execution and raw custody.** A trusted executor runs only a
    registered, content-bound command in its reviewed environment and publishes
-   immutable raw outputs and receipts. This surface is still pending during the
-   stabilization freeze; workers cannot run scientific commands through MCP v1.
+   immutable raw outputs and receipts. `registered_run` only seals the request;
+   it never launches the child. Every receipt says `scientific_credit: false`.
 5. **Submission, not self-acceptance.** The worker releases the claim as
    `submitted`, `paused`, or `blocked`. It cannot mark itself complete, write
    evidence credit, adjudicate, or promote a packet.
-6. **Fresh review and adjudication (pending Phase 2).** A role-separated reviewer
+6. **Fresh review and adjudication.** A role-separated reviewer
    may return FATAL. A trusted adjudicator decides the exact sealed submission;
    rejected and narrowing evidence stays linked rather than disappearing. Until
    this separately reviewed surface lands, a submission cannot satisfy a
@@ -176,7 +181,8 @@ available through the worker MCP.
 7. **Place at the rigor it earned (pending adjudication).** The accepted output
    becomes a Lean node, a standalone certificate, a frozen empirical artifact, or an explicit
    frontier/refutation. Integration and rung closure are separately tested and
-   recorded.
+   recorded. Evidence admission and packet promotion remain separately scoped;
+   completion of a work item is not capability credit.
 8. **Regenerate and gate.** Render views from records, run
    [`ci/check.sh`](ci/check.sh), and merge only the exact tested descendant.
 
@@ -276,6 +282,8 @@ integration; integration is not a closed rung. These states remain separate.
 ./foundationctl check --strict
 ./foundationctl status
 ./foundationctl next --lane living_mind
+./foundationctl lm-work-list --json
+./foundationctl lm-schedule --json
 ./foundationctl render --check
 ```
 

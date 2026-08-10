@@ -34,6 +34,59 @@
     },
     {
       "argv": [
+        "/usr/local/bin/lm-executor-canary",
+        "/foundation/experiments/lm_core/command_center/executor_canary_input.txt",
+        "/output/result.json"
+      ],
+      "cwd": "FOUNDATION_ROOT",
+      "execution": {
+        "argv": [
+          "/usr/local/bin/lm-executor-canary",
+          "/foundation/experiments/lm_core/command_center/executor_canary_input.txt",
+          "/output/result.json"
+        ],
+        "backend": "docker_desktop_v1",
+        "class": "scientific_creditless",
+        "cwd": "/foundation",
+        "enabled": true,
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "PYTHONHASHSEED": "0",
+          "PYTHONNOUSERSITE": "1",
+          "TZ": "UTC"
+        },
+        "image_digest": "sha256:9032d83a9a9b7d2d458cbaa9d37dc22416edc9b59dd81ec900abc27aa96f5794",
+        "input_paths": [
+          "experiments/lm_core/command_center/executor_canary_input.txt"
+        ],
+        "network": "none",
+        "output_contract": {
+          "allow_extra": false,
+          "max_file_bytes": 4096,
+          "max_files": 1,
+          "max_total_bytes": 4096,
+          "required_paths": [
+            "result.json"
+          ]
+        },
+        "resources": {
+          "cpus": 0.5,
+          "memory_bytes": 67108864,
+          "pids": 16
+        },
+        "stdin": "empty",
+        "timeout_seconds": 30
+      },
+      "id": "LM-EXECUTOR-CANARY",
+      "mutation": "isolated_output_only",
+      "profile": "registered_science",
+      "timeout_seconds": 30,
+      "title": "Exercise the confined executor without scientific credit"
+    },
+    {
+      "argv": [
         "{foundation_python}",
         "foundationctl",
         "render",
@@ -235,6 +288,71 @@
         "program/events",
         "program/living_mind/evidence.json",
         "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "The trusted registered-command pipeline can confine one deterministic canary and produce an immutable creditless receipt."
+      ],
+      "allowed_command_ids": [
+        "LM-EXECUTOR-CANARY"
+      ],
+      "claim_roles": [
+        "integrator",
+        "scout"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A canary receipt is scientific evidence or Living Mind capability credit.",
+        "The child boundary resists a hostile host, Docker daemon, kernel, or administrator.",
+        "Passing this work item authorizes any non-canary scientific command."
+      ],
+      "handoff_requirements": [
+        "Bind the exact request, image, executor, Docker and Git executable digests.",
+        "Preserve stdout, stderr, result bytes, containment projection, cleanup result, and credit false.",
+        "Require a fresh software review before registering the first scientific experiment command."
+      ],
+      "id": "LMWORK-0002",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:TRUSTED_EXECUTOR:CANARY_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The request exposes caller-controlled argv, image, paths, environment, timeout, limits, or identity.",
+        "The child can write Foundation, read a host sentinel, use the network, emit undeclared output, or survive cleanup.",
+        "A receipt is missing, mutable, non-idempotent, or carries any scientific credit."
+      ],
+      "title": "Trusted executor confinement canary",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
       ]
     }
   ]

@@ -11,8 +11,9 @@ The MVP has five jobs:
    declarations, claims, scopes, stop rules, and allowed commands;
 3. permit only one live claim for a `question_key`, on top of an existing
    Foundation session and lease;
-4. broker bounded source reads, literal searches, and text patches while
-   keeping all command execution disabled; and
+4. broker bounded source reads, literal searches, text patches, and sealing of
+   one exact registered-run request while keeping child execution outside the
+   worker process; and
 5. present the same operations to Codex and Claude through local stdio MCP.
 
 The MCP process receives identity through immutable environment variables. Its
@@ -54,10 +55,15 @@ a confined child container and emits a creditless receipt. Result
 adjudication, evidence admission, and promotion remain separate reviewed seams.
 
 The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
-command execution is disabled in this MVP: exact argv was insufficient because
+command execution remains disabled: exact argv was insufficient because
 worker-patchable Python could turn a nominally read-only check into arbitrary
-code. Commands remain preregistered as future supervisor inputs, but no MCP tool
-can execute them until an OS-confined runner receives its own review.
+code. `registered_run` therefore produces only a canonical request. The
+separately installed `trusted_executor.py` revalidates the clean authority tree,
+registered command, image, inputs, environment, resource bounds, and output
+contract before starting a Docker child with no network, a read-only root,
+dropped capabilities, a non-root identity, and a quota-backed output volume.
+Its raw outputs and receipt are stored outside the worker-writable tree and are
+always scientific-credit false.
 
 The executable broker closure is self-hosting-sensitive. Worker patches are
 therefore forbidden from changing `foundationctl` or anything under this
@@ -140,3 +146,15 @@ must carry a complete `registered_science` contract; workers may request it but
 cannot alter its image, argv, inputs, environment, limits, or outputs. The
 trusted supervisor, its receipts, crash safety, and output inventory are the
 execution boundary. Every receipt remains scientific-credit false.
+
+The deterministic scheduler is projection-only:
+
+```bash
+./foundationctl lm-schedule --json
+```
+
+It reads registered dependencies, conflicts, concurrency groups, and resource
+limits and proposes eligible work IDs. It does not create a worker, claim work,
+execute a command, or grant credit. Parallax or another orchestrator may consume
+that plan, but each worker still enters through `lm-claim` and the exact context
+digest, and Foundation remains the sole authority.

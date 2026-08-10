@@ -4,4 +4,4 @@ RUN rustc -C opt-level=s -C strip=symbols -C target-feature=+crt-static \
     -o /lm-executor-canary /src/executor_canary.rs
 
 FROM scratch
-COPY --from=build /lm-executor-canary /lm-executor-canary
+COPY --from=build /lm-executor-canary /usr/local/bin/lm-executor-canary
