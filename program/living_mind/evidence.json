@@ -5569,6 +5569,223 @@
         "The burned-seed build fixture and its attack outputs were regenerable temporary qualification material and were removed after the 19 mandatory attacks passed; the durable qualification receipt is a later M-to-Q gate object.",
         "Scope remains bounded sparse STATIC K associative storage through one D=200 BODY delay; active maintenance, working memory, SU(2), sequence or plan memory, and Living Mind integration remain excluded."
       ]
+    },
+    {
+      "id": "LMEV-0065",
+      "title": "RETENTION v1.7 qualification and built review close the one-shot scoring gate",
+      "statement": "The v1.4-v1.6 static-K rig was hardened at its one-shot execution boundary, frozen in a new manifest, and qualified only on burned seed 1729. Nineteen fixture checks covering all eighteen mandatory clauses passed; the synthetic control passed; no scoring seed executed; and a distinct fresh static reviewer returned PASS with no findings. This record closes only the pre-run implementation gate and contains no scientific result.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "reviewed_pass",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "59d79408f087ce7041f6ffbf1e6f9d35e36d63f3",
+          "path": "experiments/lm_core/dev/RETENTION_EXECUTION_MANIFEST_V1_6.json",
+          "git_blob_oid": "3758d58ad8159a5b7d5663954a3007933e653a10",
+          "sha256": "4e72db4cb28bbda7c2d9d151346f91439b16cab9a136a00475c782f5ac96b419",
+          "bytes": 5133,
+          "role": "chassis_protocol"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "cdcb80219dda4c3373c9755faa083d95b2428b00",
+          "path": "experiments/lm_core/dev/RETENTION_QUALIFICATION_RECEIPT_V1_6.json",
+          "git_blob_oid": "bfdd654ca9789d8de898b6ae71e86a6a10cde9c8",
+          "sha256": "43e4359d2c490f27ec8b6c7420168334081450e98ef72d195c73eb925c1c4e2f",
+          "bytes": 833,
+          "role": "negative_control"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "65fae107d9a4c8d7f5f13452688b993193fb1e0a",
+          "path": "experiments/lm_core/dev/RETENTION_EXECUTION_MANIFEST_V1_7.json",
+          "git_blob_oid": "ecab82e531c02659de6e6726a8e33f4549fc9217",
+          "sha256": "9a0a57978e461b63c035d003e8520e2761ec31a7815bb21d67cb22002c524b91",
+          "bytes": 5133,
+          "role": "chassis_protocol"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "1d821e406c7e575798156a86238703d0dec7b44b",
+          "path": "experiments/lm_core/dev/RETENTION_QUALIFICATION_EVIDENCE_V1_7.json",
+          "git_blob_oid": "88daefff57d086dc5e25b1de467ef276268a96bf",
+          "sha256": "c84985d37b49dc0501bca2586ca5739b09a815ad151cd37bf8ca3a422f67efbf",
+          "bytes": 17806,
+          "role": "negative_control"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "1d821e406c7e575798156a86238703d0dec7b44b",
+          "path": "experiments/lm_core/dev/RETENTION_QUALIFICATION_FIXTURE_V1_7.json.gz",
+          "git_blob_oid": "436723a3b6669d8b73d987b5cc43c9e31d5efbe8",
+          "sha256": "e13774c02042cbf7ca85400c06eea64e67beb55784bf74485a82bd97179c2d81",
+          "bytes": 2313233,
+          "role": "raw_record"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "1d821e406c7e575798156a86238703d0dec7b44b",
+          "path": "experiments/lm_core/dev/RETENTION_QUALIFICATION_RECEIPT_V1_7.json",
+          "git_blob_oid": "e91b154f4b1f60731acfffbe658a25a894d55b37",
+          "sha256": "b8a9e69c79b810d8db71302e224948579aedfa2deddc6449826135cedfffb0a3",
+          "bytes": 1790,
+          "role": "negative_control"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f6d4f8cd05ad59d99564c50ac7d08ce87a26f724",
+          "path": "experiments/lm_core/dev/RETENTION_BUILT_REVIEW_RECEIPT_V1_7.json",
+          "git_blob_oid": "63a2d58ef01c6e2f41c028a2c20fbab1e4dcf9ba",
+          "sha256": "7f2c52c3723af2fec246638365ff289fc87fc40990129b19df18acb109211094",
+          "bytes": 1581,
+          "role": "independent_review"
+        }
+      ],
+      "relations": [
+        {
+          "type": "corrects",
+          "target": "LMEV-0064"
+        }
+      ],
+      "limitations": [
+        "Pre-run implementation evidence only: seed 1729 was burned as a qualification fixture and no scoring seed or scientific result entered this cohort.",
+        "The built review is a static implementation review, not an independent scientific replication or a validation of static K retention.",
+        "The trusted-process boundary excludes hostile interpreter introspection, root control, debugger injection and monkeypatching; it is not an OS sandbox.",
+        "No claim, packet, capability, rung or integration credit follows from qualification."
+      ]
+    },
+    {
+      "id": "LMEV-0066",
+      "title": "RETENTION v1.7 causal static-K cohort is inconclusive because the functional reader does not converge",
+      "statement": "The preregistered three-seed static-K cohort executed exactly once. Each seed produced a 6262-event causal record; all numeric replays and semantic trace walkers passed; the fifty-file output and global terminal were sealed read-only. The frozen functional reader nevertheless failed to converge on 359 of 360 trials in each functional arm, requiring INCONCLUSIVE_NONCONVERGENCE by first-match precedence. The direct K reader scored 66 of 360 and the theta snapshot 59 of 360 against descriptive chance 60 of 360. The court witnessed the experiment, but the experiment establishes neither static K retention nor static K non-retention.",
+      "kind": "empirical_result",
+      "disposition": "void",
+      "chronology": "witnessed",
+      "states": {
+        "demonstrated": "development_demonstration",
+        "reviewed": "reviewed_pass",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "92f24840c4b87d629575da5ac398723c257e6da8",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_4_EXECUTABLE_CLOSURE.md",
+          "git_blob_oid": "f5c5789474249a7da6624d859d92dba64413cf47",
+          "sha256": "f5fdf7c5ea627d4ffefbee98a53ffb80481c27b1175ab90cfbcc28ea611c0dab",
+          "bytes": 16060,
+          "role": "preregistration"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "f5a60907714ae47df06576e2b7ddf3f2b4d6cfc3",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_5_CAUSAL_REPAIR.md",
+          "git_blob_oid": "3cc1d4587f1ef369f85a0778f67c54030f234ba0",
+          "sha256": "a4bd3b5615b4e66debed319cc0ecd6a0e43489c52ac2364c1e02c52802179275",
+          "bytes": 9699,
+          "role": "preregistration_amendment"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "e01629adb5c3971f779afe137d0e8afe9d329c26",
+          "path": "experiments/lm_core/dev/RETENTION_PREREG_V1_6_BODY_DIRECTION.md",
+          "git_blob_oid": "83dc2861529c7695beb27d66e4cbc522807db44d",
+          "sha256": "4d54e8976d430bd671beb240bfde7fe052db9da96b77eaffff41f8e70300230b",
+          "bytes": 1317,
+          "role": "preregistration_amendment"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "9e018ada5f08466d5a568f48f848e9ac5b722584",
+          "path": "experiments/lm_core/adapters/retention_cohort_runner.py",
+          "git_blob_oid": "133a67acbda2468b5811ce2e39a4d22b16627fbe",
+          "sha256": "763af155063a5e072bfc5e7b28f9b65bc3aeb9424d1edfb81e886c18e7684973",
+          "bytes": 66843,
+          "role": "runner"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "7ce843e4462398f5ea8f3e6de6104cde813f937b",
+          "path": "experiments/lm_core/dev/RETENTION_RESULT_RECEIPT_V1_7.json",
+          "git_blob_oid": "6a19cd19c822c4f83944a184b903ebec5d7e6684",
+          "sha256": "93c102fbe3e6be809b9e6122c72594847532c236552bfd0174f94acb1198c7e9",
+          "bytes": 5682,
+          "role": "result"
+        },
+        {
+          "repository": "FOUNDATION",
+          "commit": "37ea7faa6606da7ba2a847f264599ee918abea03",
+          "path": "experiments/lm_core/dev/RETENTION_RESULT_REVIEW_RECEIPT_V1_7.json",
+          "git_blob_oid": "476904f7a57f9e2cb7f2478f7436d5fb6cbe2e5f",
+          "sha256": "173a6de1ebd8645442614216a63e8efe295ddf3c35812d326b3ff98a188a18e1",
+          "bytes": 2718,
+          "role": "independent_review"
+        }
+      ],
+      "relations": [
+        {
+          "type": "supports",
+          "target": "LMEV-0065"
+        },
+        {
+          "type": "limits",
+          "target": "LMEV-0046"
+        }
+      ],
+      "limitations": [
+        "INCONCLUSIVE_NONCONVERGENCE is a total preregistered outcome, not evidence that K retains and not evidence that K fails to retain.",
+        "The direct K and theta counts are descriptive only because first-match precedence stops interpretation at functional-reader nonconvergence.",
+        "K is static throughout this experiment; the D=200 BODY trajectory evolves phase under K but neither erodes nor maintains K. Active retention and maintenance remain untested.",
+        "This experiment tests one bounded sparse associative write and reader family only; it does not test working memory, winding, SU(2), sequence or plan storage, language, or an integrated Living Mind.",
+        "The result review validates custody, receipt accuracy and outcome classification; it is not an independent rerun or scientific replication.",
+        "No claim, packet, capability, rung or integration credit is granted."
+      ]
     }
   ]
 }
