@@ -229,7 +229,7 @@ class DockerProjectionTests(unittest.TestCase):
     def test_input_helper_is_pinned_confined_and_volume_is_reverified(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             fixture = RequestFixture(Path(temporary))
-            input_volume, collector = executor.deterministic_input_resource_names(
+            input_volume, collector, keeper = executor.deterministic_input_resource_names(
                 fixture.request
             )
             for mode in ("extract", "archive"):
@@ -248,6 +248,12 @@ class DockerProjectionTests(unittest.TestCase):
             ])
             with self.assertRaisesRegex(executor.PreflightError, "differs"):
                 executor.verify_input_archive(wrong, fixture.request)
+            keeper_argv = executor.build_volume_keeper_argv(
+                Path("/trusted/docker"), keeper, input_volume,
+                executor.deterministic_resource_names(fixture.request)[1],
+            )
+            self.assertIn("--detach", keeper_argv)
+            self.assertNotIn("type=bind", "\0".join(keeper_argv))
 
     def test_environment_is_order_independent_but_duplicate_and_drift_fail(self) -> None:
         self.assertEqual(
@@ -269,7 +275,7 @@ class DockerProjectionTests(unittest.TestCase):
             fixture = RequestFixture(Path(temporary))
             docker = Path("/trusted/docker")
             container, volume = executor.deterministic_resource_names(fixture.request)
-            input_volume, _collector = executor.deterministic_input_resource_names(
+            input_volume, _collector, _keeper = executor.deterministic_input_resource_names(
                 fixture.request
             )
             argv = executor.build_docker_create_argv(
@@ -291,7 +297,7 @@ class DockerProjectionTests(unittest.TestCase):
             fixture = RequestFixture(Path(temporary))
             docker = Path("/trusted/docker")
             container, volume = executor.deterministic_resource_names(fixture.request)
-            input_volume, _collector = executor.deterministic_input_resource_names(
+            input_volume, _collector, _keeper = executor.deterministic_input_resource_names(
                 fixture.request
             )
             argv = executor.build_docker_create_argv(
@@ -388,6 +394,7 @@ class _FakeDocker(executor.DockerCLI):
         self.image = request["command"]["image_digest"]
         self.archive = archive
         self.containers: set[str] = set()
+        self.running_containers: set[str] = set()
         self.volumes: set[str] = set()
         self.starts = 0
 
@@ -402,7 +409,10 @@ class _FakeDocker(executor.DockerCLI):
             self.volumes.add(arguments[-1])
             output = (arguments[-1] + "\n").encode()
         elif arguments and arguments[0] == "run":
-            self.containers.add(arguments[arguments.index("--name") + 1])
+            name = arguments[arguments.index("--name") + 1]
+            self.containers.add(name)
+            if "--detach" in arguments:
+                self.running_containers.add(name)
             if "-c" in arguments:
                 output = make_tar([
                     (
@@ -420,11 +430,15 @@ class _FakeDocker(executor.DockerCLI):
             elif "{{.State.ExitCode}}" in arguments:
                 output = b"0\n"
             elif "{{.State.Status}}" in arguments:
-                output = b"exited\n"
+                output = (
+                    b"running\n"
+                    if arguments[-1] in self.running_containers
+                    else b"exited\n"
+                )
             else:
                 name = arguments[-1]
                 _container, volume = executor.deterministic_resource_names(self.request)
-                input_volume, _collector = executor.deterministic_input_resource_names(
+                input_volume, _collector, _keeper = executor.deterministic_input_resource_names(
                     self.request
                 )
                 command = self.request["command"]
@@ -481,6 +495,7 @@ class _FakeDocker(executor.DockerCLI):
             status = 0 if arguments[-1] in self.volumes else 1
         elif arguments[:2] == ["container", "rm"]:
             self.containers.discard(arguments[-1])
+            self.running_containers.discard(arguments[-1])
         elif arguments[:2] == ["volume", "rm"]:
             self.volumes.discard(arguments[-1])
         result = subprocess.CompletedProcess(arguments, status, output, b"fake error" if status else b"")
@@ -497,7 +512,7 @@ class _FakeDocker(executor.DockerCLI):
             self.starts += 1
             stdout.write(b"child stdout\n")
             stderr.write(b"child stderr\n")
-        elif arguments and arguments[0] == "cp":
+        elif arguments and arguments[0] in {"cp", "run"}:
             stdout.write(self.archive)
         return _ImmediateProcess()
 

@@ -594,7 +594,7 @@
       "priority": "P0",
       "protocol_evidence_id": "not_applicable",
       "question_key": "CONTROL:TRUSTED_EXECUTOR:CANARY_V1_4",
-      "queue_state": "ready",
+      "queue_state": "blocked",
       "read_scope": [
         "LIVING_MIND.md",
         "experiments/lm_core/command_center",
@@ -611,6 +611,74 @@
         "A receipt is missing, mutable, non-idempotent, or carries any scientific credit."
       ],
       "title": "Trusted executor confinement canary v1.4",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "The v1.5 trusted registered-command pipeline can confine one deterministic canary and produce an immutable creditless receipt."
+      ],
+      "allowed_command_ids": [
+        "LM-EXECUTOR-CANARY"
+      ],
+      "claim_roles": [
+        "integrator",
+        "scout"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A canary receipt is scientific evidence or Living Mind capability credit.",
+        "The child boundary resists a hostile host, Docker daemon, kernel, or administrator.",
+        "Passing this work item authorizes any non-canary scientific command."
+      ],
+      "handoff_requirements": [
+        "Bind the exact request, command image, input-helper image, v1.5 executor, Docker and Git executable digests.",
+        "Preserve all blocked predecessor attempts, stdout, stderr, result bytes, confinement projection, cleanup result, and credit false.",
+        "Require a fresh software review before the first scientific experiment command."
+      ],
+      "id": "LMWORK-0007",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:TRUSTED_EXECUTOR:CANARY_V1_5",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The request exposes caller-controlled argv, image, paths, environment, timeout, limits, or identity.",
+        "The pinned inert keeper does not hold both finite tmpfs volumes continuously through extraction, input verification, final child execution, and output collection.",
+        "The input helper is unpinned, networked, privileged, host-mounted, or its populated archive differs from the exact registered Git blobs.",
+        "The final child does not receive exactly one verified read-only input volume and one quota-backed writable output volume.",
+        "The child can write Foundation, read a host sentinel, use the network, emit undeclared output, or survive cleanup.",
+        "A receipt is missing, mutable, non-idempotent, or carries any scientific credit."
+      ],
+      "title": "Trusted executor confinement canary v1.5",
       "work_type": "infrastructure",
       "write_scope": [
         "LIVING_MIND.md",

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T18:39:32.564685Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "5fd43ff96c234df461926aaaae910e751506d68a",
+  "content_sha256": "c07bccac0d8b4365585c367c455eab4d2f2700016c6cc51bef287ee9ea790eb8",
+  "id": "20260810T183932Z-LM-CORE-RIG-decision-c07bccac0d8b",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "5fd43ff96c234df461926aaaae910e751506d68a",
+    "claim_id": "20260810T183618Z-LMWORK-0006-ffd5b845",
+    "context_sha256": "c2a750ea168ea9b0cb04797d500d50f2795593746b21c5c8e664565b498a23c3",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-v1-4-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "Pre-child verification rejected the input volume because Docker unmounts and discards a tmpfs local-driver volume when its last container exits. No scientific child started and no receipt was emitted. Request 089a046658835fd680f889db06ecfe586248589da51ad4ed8a840fc6af276b87 remains a failed creditless attempt. An independent read-only diagnostic confirmed that one pinned inert keeper holding the mount preserves the exact Git blob; require a v1.5 successor that keeps both finite tmpfs volumes mounted through input verification, child execution, and output collection, then removes every resource.",
+    "work_id": "LMWORK-0006",
+    "worker_status": "failed"
+  },
+  "schema_version": 1
+}

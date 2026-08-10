@@ -38,7 +38,7 @@ IMAGE_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 OID_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 ENVIRONMENT_NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]{0,63}$")
 RESOURCE_NAME_RE = re.compile(
-    r"^foundation-lm-[0-9a-f]{24}(?:-(?:collector|input))?$"
+    r"^foundation-lm-[0-9a-f]{24}(?:-(?:collector|input|keeper))?$"
 )
 FORBIDDEN_EXECUTABLES = frozenset({"sh", "bash", "dash", "zsh", "ash", "fish"})
 FORBIDDEN_CODE_ARGUMENTS = frozenset({"-c", "--eval"})
@@ -491,10 +491,12 @@ def deterministic_resource_names(request: Mapping[str, Any]) -> tuple[str, str]:
     return name, name
 
 
-def deterministic_input_resource_names(request: Mapping[str, Any]) -> tuple[str, str]:
+def deterministic_input_resource_names(
+    request: Mapping[str, Any]
+) -> tuple[str, str, str]:
     suffix = sha256_bytes(request["idempotency_key"].encode("utf-8"))[:24]
     base = f"foundation-lm-{suffix}"
-    return f"{base}-input", f"{base}-collector"
+    return f"{base}-input", f"{base}-collector", f"{base}-keeper"
 
 
 def _tmpfs_bytes(request: Mapping[str, Any]) -> int:
@@ -537,10 +539,15 @@ def build_input_helper_argv(
     input_volume_name: str,
     *,
     mode: str,
+    target: str = "/foundation",
 ) -> list[str]:
     if mode not in {"extract", "archive"}:
         raise PreflightError("unknown input helper mode")
-    mount = f"type=volume,source={input_volume_name},target=/foundation"
+    if target not in {"/foundation", "/output"} or (
+        mode == "extract" and target != "/foundation"
+    ):
+        raise PreflightError("input helper target is outside its frozen surface")
+    mount = f"type=volume,source={input_volume_name},target={target}"
     if mode == "archive":
         mount += ",readonly"
     argv = [
@@ -558,7 +565,7 @@ def build_input_helper_argv(
     argv.extend([
         INPUT_HELPER_IMAGE_ID,
         "-x" if mode == "extract" else "-c",
-        "-C", "/foundation",
+        "-C", target,
     ])
     if mode == "archive":
         argv.append(".")
@@ -571,6 +578,36 @@ def build_input_helper_argv(
         or argv.count("--mount") != 1
     ):
         raise PreflightError("input collector exposes an undeclared authority surface")
+    return argv
+
+
+def build_volume_keeper_argv(
+    docker_binary: Path,
+    keeper_name: str,
+    input_volume_name: str,
+    output_volume_name: str,
+) -> list[str]:
+    argv = [
+        str(docker_binary), "run", "--detach", "--name", keeper_name,
+        "--pull", "never", "--network", "none", "--read-only",
+        "--user", "0:0", "--cap-drop", "ALL",
+        "--security-opt", "no-new-privileges=true",
+        "--pids-limit", "8", "--memory", "67108864",
+        "--memory-swap", "67108864", "--cpus", "0.25",
+        "--mount", f"type=volume,source={input_volume_name},target=/foundation",
+        "--mount", f"type=volume,source={output_volume_name},target=/output",
+        "--log-driver", "none", "--entrypoint", "/bin/sleep",
+        INPUT_HELPER_IMAGE_ID, "14400",
+    ]
+    joined = "\0".join(argv)
+    if (
+        "type=bind" in joined
+        or "/var/run/docker.sock" in joined
+        or "--privileged" in argv
+        or "--device" in argv
+        or argv.count("--mount") != 2
+    ):
+        raise PreflightError("volume keeper exposes an undeclared authority surface")
     return argv
 
 
@@ -1079,12 +1116,14 @@ class TrustedExecutor:
         return completed.stdout.decode("utf-8", "replace").strip()
 
     def _cleanup(
-        self, container: str, volume: str, input_volume: str, collector: str
+        self, container: str, volume: str, input_volume: str, collector: str,
+        keeper: str,
     ) -> dict[str, Any]:
         result = {
             "attempted": True,
             "container_removed": False,
             "collector_removed": False,
+            "keeper_removed": False,
             "volume_removed": False,
             "input_volume_removed": False,
             "errors": [],
@@ -1103,6 +1142,13 @@ class TrustedExecutor:
                 result["errors"].append("input collector removal failed")
         else:
             result["collector_removed"] = True
+        if self._resource_exists("container", keeper):
+            completed = self.docker.run(["container", "rm", "--force", keeper], check=False)
+            result["keeper_removed"] = completed.returncode == 0
+            if completed.returncode:
+                result["errors"].append("volume keeper removal failed")
+        else:
+            result["keeper_removed"] = True
         if self._resource_exists("volume", volume):
             completed = self.docker.run(["volume", "rm", "--force", volume], check=False)
             result["volume_removed"] = completed.returncode == 0
@@ -1153,10 +1199,15 @@ class TrustedExecutor:
             os.fsync(stderr.fileno())
         return timed_out, flooded
 
-    def _copy_output_archive(self, container: str, path: Path, max_bytes: int) -> None:
+    def _copy_output_archive(
+        self, volume: str, collector: str, path: Path, max_bytes: int
+    ) -> None:
+        archive_argv = build_input_helper_argv(
+            self.docker_binary, collector, volume, mode="archive", target="/output",
+        )
         with path.open("wb") as output:
             process = self.docker.popen(
-                ["cp", f"{container}:/output/.", "-"], stdout=output,
+                archive_argv[1:], stdout=output,
                 stderr=subprocess.DEVNULL,  # type: ignore[arg-type]
             )
             deadline = time.monotonic() + 120
@@ -1175,6 +1226,11 @@ class TrustedExecutor:
             os.fsync(output.fileno())
             if process.returncode != 0:
                 raise OutputViolation("Docker could not archive the isolated output volume")
+        removed = self.docker.run(
+            ["container", "rm", collector], check=False,
+        )
+        if removed.returncode != 0:
+            raise OutputViolation("output archive helper could not be removed")
 
     def _new_receipt(
         self, request: Mapping[str, Any], *, started_at: str, ended_at: str,
@@ -1204,7 +1260,7 @@ class TrustedExecutor:
                 "capabilities_dropped": "ALL", "no_new_privileges": True,
                 "host_bind_mounts": 0, "docker_socket": False, "devices": [],
                 "input_volume_read_only": True, "output_volume": True,
-                "tmpfs_noexec": True,
+                "tmpfs_keeper": True, "tmpfs_noexec": True,
                 "input_helper_image_id": INPUT_HELPER_IMAGE_ID,
                 "docker_binary": str(self.docker_binary),
                 "docker_binary_sha256": self.docker_sha256,
@@ -1232,7 +1288,7 @@ class TrustedExecutor:
             git_binary=self.git_binary,
         )
         container, volume = deterministic_resource_names(request)
-        input_volume, collector = deterministic_input_resource_names(request)
+        input_volume, collector, keeper = deterministic_input_resource_names(request)
         run_key = sha256_bytes(request["idempotency_key"].encode("utf-8"))
         run_dir = self.storage_root / run_key
         locks = self.storage_root / ".locks"
@@ -1266,6 +1322,7 @@ class TrustedExecutor:
             if any((
                 self._resource_exists("container", container),
                 self._resource_exists("container", collector),
+                self._resource_exists("container", keeper),
                 self._resource_exists("volume", volume),
                 self._resource_exists("volume", input_volume),
             )):
@@ -1280,6 +1337,7 @@ class TrustedExecutor:
                 "schema_version": 1, "request_sha256": request["request_sha256"],
                 "container": container, "volume": volume,
                 "input_volume": input_volume, "collector": collector,
+                "keeper": keeper,
                 "child_started": False,
                 "state": "preparing", "updated_at": utc_now(),
             }
@@ -1313,6 +1371,12 @@ class TrustedExecutor:
                 self.docker.run(build_input_volume_create_argv(
                     self.docker_binary, request, input_volume,
                 )[1:])
+                keeper_argv = build_volume_keeper_argv(
+                    self.docker_binary, keeper, input_volume, volume,
+                )
+                self.docker.run(keeper_argv[1:])
+                if self._container_state(keeper) != "running":
+                    raise PreflightError("volume keeper did not remain running")
                 input_archive = build_input_archive(
                     self.foundation_root, request, git_binary=self.git_binary,
                 )
@@ -1371,7 +1435,7 @@ class TrustedExecutor:
                 if not timed_out and not flooded:
                     try:
                         self._copy_output_archive(
-                            container, archive_path,
+                            volume, collector, archive_path,
                             request["command"]["output_contract"]["max_total_bytes"],
                         )
                         output_inventory = extract_validated_output_tar(
@@ -1389,7 +1453,8 @@ class TrustedExecutor:
                 ended_at = utc_now()
                 expected_cleanup = {
                     "attempted": True, "container_removed": True,
-                    "collector_removed": True, "volume_removed": True,
+                    "collector_removed": True, "keeper_removed": True,
+                    "volume_removed": True,
                     "input_volume_removed": True, "errors": [],
                 }
                 provisional = self._new_receipt(
@@ -1400,7 +1465,9 @@ class TrustedExecutor:
                     error=error, recovered=False, create_argv=create_argv,
                 )
                 verify_receipt_shape(provisional)  # verify before resource removal
-                cleanup = self._cleanup(container, volume, input_volume, collector)
+                cleanup = self._cleanup(
+                    container, volume, input_volume, collector, keeper
+                )
                 if cleanup["errors"]:
                     state = "failed"
                     error = (error + "; " if error else "") + "; ".join(cleanup["errors"])
@@ -1419,7 +1486,7 @@ class TrustedExecutor:
                 return receipt
             except BaseException as exc:
                 if not child_started:
-                    self._cleanup(container, volume, input_volume, collector)
+                    self._cleanup(container, volume, input_volume, collector, keeper)
                     # No child ran: leave no receipt and no false execution fact.
                     shutil.rmtree(run_dir)
                     raise
@@ -1437,7 +1504,8 @@ class TrustedExecutor:
                 error = f"trusted supervisor failure after child launch: {type(exc).__name__}: {exc}"
                 expected_cleanup = {
                     "attempted": True, "container_removed": True,
-                    "collector_removed": True, "volume_removed": True,
+                    "collector_removed": True, "keeper_removed": True,
+                    "volume_removed": True,
                     "input_volume_removed": True, "errors": [],
                 }
                 provisional = self._new_receipt(
@@ -1448,7 +1516,9 @@ class TrustedExecutor:
                     recovered=False, create_argv=create_argv,
                 )
                 verify_receipt_shape(provisional)
-                cleanup = self._cleanup(container, volume, input_volume, collector)
+                cleanup = self._cleanup(
+                    container, volume, input_volume, collector, keeper
+                )
                 if cleanup["errors"]:
                     error += "; " + "; ".join(cleanup["errors"])
                 receipt = self._new_receipt(
@@ -1499,7 +1569,7 @@ class TrustedExecutor:
             git_binary=self.git_binary,
         )
         container, volume = deterministic_resource_names(request)
-        input_volume, collector = deterministic_input_resource_names(request)
+        input_volume, collector, keeper = deterministic_input_resource_names(request)
         run_key = sha256_bytes(request["idempotency_key"].encode("utf-8"))
         run_dir = self.storage_root / run_key
         receipt_path = run_dir / "receipt.json"
@@ -1511,7 +1581,9 @@ class TrustedExecutor:
         if journal.get("request_sha256") != request["request_sha256"]:
             raise ExecutorError("recovery request differs from the interrupted operation")
         if not journal.get("child_started"):
-            cleanup = self._cleanup(container, volume, input_volume, collector)
+            cleanup = self._cleanup(
+                container, volume, input_volume, collector, keeper
+            )
             raise ExecutorError(
                 f"pre-launch operation was rolled back without a run receipt: {cleanup}"
             )
@@ -1527,7 +1599,8 @@ class TrustedExecutor:
         )
         expected_cleanup = {
             "attempted": True, "container_removed": True,
-            "collector_removed": True, "volume_removed": True,
+            "collector_removed": True, "keeper_removed": True,
+            "volume_removed": True,
             "input_volume_removed": True, "errors": [],
         }
         provisional = self._new_receipt(
@@ -1539,7 +1612,7 @@ class TrustedExecutor:
             recovered=True, create_argv=create_argv,
         )
         verify_receipt_shape(provisional)
-        cleanup = self._cleanup(container, volume, input_volume, collector)
+        cleanup = self._cleanup(container, volume, input_volume, collector, keeper)
         receipt = self._new_receipt(
             request, started_at=journal.get("started_at", journal["updated_at"]),
             ended_at=utc_now(), state="failed", exit_status=None,
