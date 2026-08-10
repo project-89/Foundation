@@ -12,6 +12,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 
 from experiments.lm_core.command_center import trusted_executor as executor
 
@@ -692,6 +693,21 @@ class _PrelaunchFailureDocker(_FakeDocker):
         return super().run(arguments, check=check, stdout=stdout, stderr=stderr)
 
 
+class _LiveOutputHelperDocker(_FakeDocker):
+    def __init__(self, binary: Path, request: dict, archive: bytes):
+        super().__init__(binary, request, archive)
+        self.live_helper: _ImmediateProcess | None = None
+
+    def popen(self, arguments, *, stdout, stderr):
+        process = super().popen(arguments, stdout=stdout, stderr=stderr)
+        if arguments and arguments[0] == "run" and any(
+            "target=/output" in token for token in arguments
+        ):
+            self.live_helper = _ImmediateProcess(None, process.stderr.read())
+            return self.live_helper
+        return process
+
+
 class SupervisorMockTests(unittest.TestCase):
     def test_cleanup_never_treats_unknown_inspection_failure_as_absence(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -908,6 +924,88 @@ class SupervisorMockTests(unittest.TestCase):
             with self.assertRaisesRegex(executor.ExecutorError, "positively proved"):
                 supervisor.recover(fixture.bytes)
             self.assertFalse(run_dir.exists())
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_partial_helper_metadata_failure_cannot_skip_cleanup(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            original_atomic_journal = executor._atomic_journal
+
+            def partial_metadata(path, value):
+                if path.name == "output-helper.stderr.json":
+                    path.write_bytes(b"{")
+                    raise OSError("injected metadata fsync failure")
+                return original_atomic_journal(path, value)
+
+            with mock.patch.object(
+                executor, "_atomic_journal", side_effect=partial_metadata
+            ):
+                receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIn("stderr capture failed", receipt["error"])
+            self.assertIn(
+                "metadata unavailable",
+                receipt["output_helper_stderr"]["capture_error"],
+            )
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_thread_start_failure_reaps_helper_and_cleans_resources(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _LiveOutputHelperDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            with mock.patch.object(
+                executor.threading.Thread,
+                "start",
+                side_effect=OSError("injected thread-start failure"),
+            ):
+                receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIn("thread-start failure", receipt["error"])
+            self.assertIsNotNone(fake.live_helper)
+            assert fake.live_helper is not None
+            self.assertTrue(fake.live_helper.kill_called)
+            self.assertTrue(fake.live_helper.wait_called)
             self.assertFalse(fake.containers)
             self.assertFalse(fake.volumes)
 

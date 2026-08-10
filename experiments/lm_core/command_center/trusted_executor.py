@@ -1177,7 +1177,6 @@ class TrustedExecutor:
             completed = self.docker.run(
                 [kind, "rm", "--force", name], check=False
             )
-            result[result_key] = completed.returncode == 0
             if completed.returncode:
                 rendered = b"".join(
                     value for value in (completed.stdout, completed.stderr)
@@ -1186,6 +1185,19 @@ class TrustedExecutor:
                 result["errors"].append(
                     f"{label} removal failed: exit={completed.returncode} "
                     f"output={rendered[:2048].strip()!r}"
+                )
+                return
+            try:
+                still_present = self._resource_exists(kind, name)
+            except ExecutorError as exc:
+                result["errors"].append(
+                    f"{label} post-removal inspection failed: {exc}"
+                )
+                return
+            result[result_key] = not still_present
+            if still_present:
+                result["errors"].append(
+                    f"{label} remained present after Docker reported successful removal"
                 )
 
         remove("container", container, "container_removed", "container")
@@ -1281,85 +1293,95 @@ class TrustedExecutor:
                     os.fsync(diagnostic.fileno())
             except BaseException as exc:
                 capture["error"] = f"{type(exc).__name__}: {exc}"
-            finally:
-                metadata = {
-                    "schema_version": 1,
-                    "observed_bytes": capture["bytes"],
-                    "full_sha256": capture["sha256"].hexdigest(),
-                    "truncated": capture["truncated"],
-                    "capture_error": capture["error"],
-                }
+        collection_error: BaseException | None = None
+        reader: threading.Thread | None = None
+        process: subprocess.Popen[bytes] | None = None
+        try:
+            with path.open("wb") as output:
+                process = self.docker.popen(
+                    archive_argv[1:], stdout=output,
+                    stderr=subprocess.PIPE,
+                )
+                if process.stderr is None:
+                    process.kill()
+                    process.wait(timeout=10)
+                    raise OutputViolation("Docker output helper lacks a bounded stderr pipe")
+                reader = threading.Thread(
+                    target=drain_helper_stderr,
+                    args=(process.stderr,),
+                    name="foundation-lm-output-helper-stderr",
+                    daemon=True,
+                )
+                reader_started = False
                 try:
-                    _write_new(
-                        helper_stderr_meta_path,
-                        canonical_bytes(metadata),
-                        0o600,
-                    )
-                except BaseException as exc:
-                    suffix = f"metadata {type(exc).__name__}: {exc}"
-                    capture["error"] = (
-                        f"{capture['error']}; {suffix}"
-                        if capture["error"] else suffix
-                    )
-
-        with path.open("wb") as output:
-            process = self.docker.popen(
-                archive_argv[1:], stdout=output,
-                stderr=subprocess.PIPE,
-            )
-            if process.stderr is None:
-                process.kill()
-                process.wait(timeout=10)
-                raise OutputViolation("Docker output helper lacks a bounded stderr pipe")
-            reader = threading.Thread(
-                target=drain_helper_stderr,
-                args=(process.stderr,),
-                name="foundation-lm-output-helper-stderr",
-                daemon=True,
-            )
-            reader.start()
-            deadline = time.monotonic() + 120
-            try:
-                while process.poll() is None:
+                    reader.start()
+                    reader_started = True
+                    deadline = time.monotonic() + 120
+                    while process.poll() is None:
+                        output.flush()
+                        if output.tell() > max_bytes + 16 * 1024 * 1024:
+                            process.kill()
+                            raise OutputViolation(
+                                "Docker output archive exceeds its declared byte budget"
+                            )
+                        if capture["bytes"] > HELPER_LOG_LIMIT_BYTES:
+                            process.kill()
+                            raise OutputViolation(
+                                "Docker output helper exceeded its stderr byte limit"
+                            )
+                        if capture["error"]:
+                            process.kill()
+                            raise OutputViolation(
+                                "Docker output helper stderr capture failed"
+                            )
+                        if self._container_state(keeper) != "running":
+                            process.kill()
+                            raise OutputViolation(
+                                "volume keeper stopped during output collection"
+                            )
+                        if time.monotonic() > deadline:
+                            process.kill()
+                            raise OutputViolation("Docker output archive collection timed out")
+                        time.sleep(0.05)
+                finally:
+                    if process.poll() is None:
+                        process.kill()
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait(timeout=10)
+                    if reader_started:
+                        reader.join(timeout=10)
+                    else:
+                        process.stderr.close()
+                    if reader_started and reader.is_alive():
+                        process.stderr.close()
+                        reader.join(timeout=10)
                     output.flush()
-                    if output.tell() > max_bytes + 16 * 1024 * 1024:
-                        process.kill()
-                        raise OutputViolation(
-                            "Docker output archive exceeds its declared byte budget"
-                        )
-                    if capture["bytes"] > HELPER_LOG_LIMIT_BYTES:
-                        process.kill()
-                        raise OutputViolation(
-                            "Docker output helper exceeded its stderr byte limit"
-                        )
-                    if capture["error"]:
-                        process.kill()
-                        raise OutputViolation(
-                            "Docker output helper stderr capture failed"
-                        )
-                    if self._container_state(keeper) != "running":
-                        process.kill()
-                        raise OutputViolation(
-                            "volume keeper stopped during output collection"
-                        )
-                    if time.monotonic() > deadline:
-                        process.kill()
-                        raise OutputViolation("Docker output archive collection timed out")
-                    time.sleep(0.05)
-            finally:
-                if process.poll() is None:
-                    process.kill()
-                try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait(timeout=10)
-                reader.join(timeout=10)
-                if reader.is_alive():
-                    process.stderr.close()
-                    reader.join(timeout=10)
-                output.flush()
-                os.fsync(output.fileno())
+                    os.fsync(output.fileno())
+        except BaseException as exc:
+            collection_error = exc
+        metadata = {
+            "schema_version": 1,
+            "observed_bytes": capture["bytes"],
+            "full_sha256": capture["sha256"].hexdigest(),
+            "truncated": capture["truncated"],
+            "capture_error": capture["error"],
+        }
+        try:
+            _atomic_journal(helper_stderr_meta_path, metadata)
+        except BaseException as exc:
+            helper_stderr_meta_path.with_name(
+                f".{helper_stderr_meta_path.name}.{os.getpid()}.tmp"
+            ).unlink(missing_ok=True)
+            suffix = f"metadata {type(exc).__name__}: {exc}"
+            capture["error"] = (
+                f"{capture['error']}; {suffix}" if capture["error"] else suffix
+            )
+        if collection_error is not None:
+            raise collection_error
+        assert reader is not None and process is not None
         if reader.is_alive() or capture["error"]:
             raise OutputViolation(
                 f"Docker output helper stderr capture failed: {capture['error']!r}"
@@ -1404,20 +1426,58 @@ class TrustedExecutor:
         stderr_bytes = stderr_path.read_bytes() if stderr_path.exists() else b""
         helper_stderr_path = stdout_path.with_name("output-helper.stderr")
         helper_stderr_meta_path = stdout_path.with_name("output-helper.stderr.json")
-        helper_stderr_bytes = (
-            helper_stderr_path.read_bytes() if helper_stderr_path.exists() else b""
-        )
-        helper_stderr_metadata = (
-            strict_json(helper_stderr_meta_path.read_bytes(), "output helper stderr metadata")
-            if helper_stderr_meta_path.exists()
-            else {
-                "schema_version": 1,
-                "observed_bytes": 0,
-                "full_sha256": sha256_bytes(b""),
-                "truncated": False,
-                "capture_error": None,
-            }
-        )
+        helper_stderr_bytes = b""
+        helper_metadata_error: str | None = None
+        if helper_stderr_path.exists():
+            try:
+                with helper_stderr_path.open("rb") as stream:
+                    helper_stderr_bytes = stream.read(HELPER_LOG_LIMIT_BYTES + 1)
+                if len(helper_stderr_bytes) > HELPER_LOG_LIMIT_BYTES:
+                    helper_stderr_bytes = helper_stderr_bytes[:HELPER_LOG_LIMIT_BYTES]
+                    helper_metadata_error = "retained helper stderr exceeded its hard cap"
+            except OSError as exc:
+                helper_metadata_error = f"helper stderr unreadable: {exc}"
+        helper_stderr_metadata: dict[str, Any] = {
+            "schema_version": 1,
+            "observed_bytes": len(helper_stderr_bytes),
+            "full_sha256": sha256_bytes(helper_stderr_bytes),
+            "truncated": False,
+            "capture_error": helper_metadata_error,
+        }
+        if helper_stderr_meta_path.exists():
+            try:
+                if helper_stderr_meta_path.stat().st_size > 64 * 1024:
+                    raise ExecutorError("helper stderr metadata exceeds 65536 bytes")
+                candidate = strict_json(
+                    helper_stderr_meta_path.read_bytes(),
+                    "output helper stderr metadata",
+                )
+                if not isinstance(candidate, dict):
+                    raise ExecutorError("helper stderr metadata is not an object")
+                if set(candidate) != {
+                    "schema_version", "observed_bytes", "full_sha256",
+                    "truncated", "capture_error",
+                }:
+                    raise ExecutorError("helper stderr metadata keys drifted")
+                if (
+                    candidate.get("schema_version") != 1
+                    or isinstance(candidate.get("observed_bytes"), bool)
+                    or not isinstance(candidate.get("observed_bytes"), int)
+                    or candidate["observed_bytes"] < 0
+                    or not isinstance(candidate.get("full_sha256"), str)
+                    or not SHA256_RE.fullmatch(candidate["full_sha256"])
+                    or not isinstance(candidate.get("truncated"), bool)
+                    or not (
+                        candidate.get("capture_error") is None
+                        or isinstance(candidate.get("capture_error"), str)
+                    )
+                ):
+                    raise ExecutorError("helper stderr metadata values are invalid")
+                helper_stderr_metadata = candidate
+            except (ExecutorError, OSError, KeyError, TypeError, ValueError) as exc:
+                helper_stderr_metadata["capture_error"] = (
+                    f"helper stderr metadata unavailable: {type(exc).__name__}: {exc}"
+                )
         receipt = {
             "schema_version": 1, "kind": "living_mind_creditless_run",
             "receipt_id": "", "receipt_sha256": "",
@@ -1646,17 +1706,28 @@ class TrustedExecutor:
                     "volume_removed": True,
                     "input_volume_removed": True, "errors": [],
                 }
-                provisional = self._new_receipt(
-                    request, started_at=started_at, ended_at=ended_at, state=state,
-                    exit_status=exit_status, timed_out=timed_out, flooded=flooded,
-                    stdout_path=stdout_path, stderr_path=stderr_path,
-                    output_inventory=output_inventory, cleanup=expected_cleanup,
-                    error=error, recovered=False, create_argv=create_argv,
-                )
-                verify_receipt_shape(provisional)  # verify before resource removal
-                cleanup = self._cleanup(
-                    container, volume, input_volume, collector, keeper
-                )
+                provisional_error: str | None = None
+                try:
+                    provisional = self._new_receipt(
+                        request, started_at=started_at, ended_at=ended_at, state=state,
+                        exit_status=exit_status, timed_out=timed_out, flooded=flooded,
+                        stdout_path=stdout_path, stderr_path=stderr_path,
+                        output_inventory=output_inventory, cleanup=expected_cleanup,
+                        error=error, recovered=False, create_argv=create_argv,
+                    )
+                    verify_receipt_shape(provisional)
+                except BaseException as exc:
+                    provisional_error = (
+                        f"receipt construction failed before cleanup: "
+                        f"{type(exc).__name__}: {exc}"
+                    )
+                finally:
+                    cleanup = self._cleanup(
+                        container, volume, input_volume, collector, keeper
+                    )
+                if provisional_error:
+                    state = "failed"
+                    error = (error + "; " if error else "") + provisional_error
                 if cleanup["errors"]:
                     state = "failed"
                     error = (error + "; " if error else "") + "; ".join(cleanup["errors"])
@@ -1706,20 +1777,6 @@ class TrustedExecutor:
                 if output_dir.exists():
                     shutil.rmtree(output_dir)
                 error = f"trusted supervisor failure after child launch: {type(exc).__name__}: {exc}"
-                expected_cleanup = {
-                    "attempted": True, "container_removed": True,
-                    "collector_removed": True, "keeper_removed": True,
-                    "volume_removed": True,
-                    "input_volume_removed": True, "errors": [],
-                }
-                provisional = self._new_receipt(
-                    request, started_at=started_at or utc_now(), ended_at=utc_now(),
-                    state="failed", exit_status=None, timed_out=False, flooded=False,
-                    stdout_path=stdout_path, stderr_path=stderr_path,
-                    output_inventory=[], cleanup=expected_cleanup, error=error,
-                    recovered=False, create_argv=create_argv,
-                )
-                verify_receipt_shape(provisional)
                 cleanup = self._cleanup(
                     container, volume, input_volume, collector, keeper
                 )
