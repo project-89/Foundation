@@ -421,6 +421,14 @@ class _FakeDocker(executor.DockerCLI):
                         "NanoCpus": int(command["resources"]["cpus"] * 1_000_000_000),
                         "CapDrop": ["ALL"], "SecurityOpt": ["no-new-privileges=true"],
                         "Binds": None, "Devices": [],
+                        "LogConfig": {
+                            "Type": "local",
+                            "Config": {
+                                "compress": "false",
+                                "max-file": "1",
+                                "max-size": str(executor.DEFAULT_LOG_LIMIT_BYTES),
+                            },
+                        },
                         "Tmpfs": {"/tmp": "rw,noexec,nosuid,nodev,size=16777216"},
                     },
                     "Mounts": [

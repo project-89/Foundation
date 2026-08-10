@@ -577,7 +577,8 @@ def build_docker_create_argv(
         "--mount", f"type=volume,source={input_volume_name},target=/foundation,readonly",
         "--mount", f"type=volume,source={volume_name},target=/output",
         "--log-driver", "local", "--log-opt", f"max-size={DEFAULT_LOG_LIMIT_BYTES}",
-        "--log-opt", "max-file=1", "--entrypoint", command["argv"][0],
+        "--log-opt", "max-file=1", "--log-opt", "compress=false",
+        "--entrypoint", command["argv"][0],
     ]
     for name in sorted(command["environment"]):
         argv.extend(["--env", f"{name}={command['environment'][name]}"])
@@ -692,6 +693,15 @@ def inspect_created_container(
         raise PreflightError("Docker did not enable no-new-privileges")
     if host.get("Binds") not in (None, []) or host.get("Devices") not in (None, []):
         raise PreflightError("Docker inspection exposes a host bind or device")
+    if host.get("LogConfig") != {
+        "Type": "local",
+        "Config": {
+            "compress": "false",
+            "max-file": "1",
+            "max-size": str(DEFAULT_LOG_LIMIT_BYTES),
+        },
+    }:
+        raise PreflightError("Docker logging limits differ from the reviewed projection")
     tmpfs = host.get("Tmpfs")
     if not isinstance(tmpfs, dict) or set(tmpfs) != {"/tmp"}:
         raise PreflightError("Docker child must have exactly one bounded temporary filesystem")

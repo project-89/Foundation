@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T18:22:34.906839Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "47b6f831a97133654301c69a9be0852032fd6c31",
+  "content_sha256": "78267354dda0aa3a2ee016ee1edf73538968eba92016b02849e35fbf0601d43f",
+  "id": "20260810T182234Z-LM-CORE-RIG-decision-78267354dda0",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "47b6f831a97133654301c69a9be0852032fd6c31",
+    "claim_id": "20260810T182023Z-LMWORK-0004-9caad71d",
+    "context_sha256": "97d4256d7c8051958a91240bac12ce6e65cb84027fcb96fc2b95863d3818711f",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-v1-2-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "Docker refused to initialize the final child logging driver because compression defaults on while max-file is one. Receipt fb2253df725f27e0ac9de3cc2e9ab3c1158feaf436bbc962dc50f61339ed9c14 binds exit 128, empty stdout, exact stderr, zero outputs, complete container/collector/input/output cleanup, and credit false. Require a v1.3 successor with compress=false frozen in the inspected Docker argv.",
+    "work_id": "LMWORK-0004",
+    "worker_status": "failed"
+  },
+  "schema_version": 1
+}
