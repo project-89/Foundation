@@ -2064,6 +2064,11 @@
       "id": "20260810T230545Z-LM-CORE-RIG-decision-51808b6c6d35",
       "kind": "decision",
       "path": "program/events/20260810T230545Z-LM-CORE-RIG-decision-51808b6c6d35.json"
+    },
+    {
+      "id": "20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac",
+      "kind": "decision",
+      "path": "program/events/20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac.json"
     }
   ],
   "evidence": {
@@ -13278,6 +13283,16 @@
       "event_id": "20260810T230545Z-LM-CORE-RIG-decision-51808b6c6d35",
       "ledger_record_ids": [],
       "path": "program/events/20260810T230545Z-LM-CORE-RIG-decision-51808b6c6d35.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "b22a1526caac1f08bd5e0d5d3037deea3a14b7946454dac6cf7fdb563e8a76ba",
+      "event_id": "20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac",
+      "ledger_record_ids": [],
+      "path": "program/events/20260810T231224Z-LM-CORE-RIG-decision-b22a1526caac.json"
     },
     {
       "bytes": 1050005,
@@ -38958,14 +38973,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 43540,
+      "bytes": 48597,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "54c93c72f101330a06e4dca51fff7be4b5990d26",
+      "git_blob_oid": "e4dd2d11a2fe9ffe5872540c325e86fc20b2c4fd",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "3d76da1f204f0f39730e4191cd47b7a5b8ea04b368e1a3ad6776a650d3a0291a",
+      "sha256": "9d6c31598f217893b2c223cd54332790bce6a03ac6e826b05f65452fe7bdd95c",
       "tracked_at_head": true
     },
     {
@@ -41260,12 +41275,12 @@
     "authority": "derived_non_claimable_projection_no_credit",
     "counts": {
       "adapter_slots": 18,
-      "needs_scoping": 69,
+      "needs_scoping": 68,
       "rung_slots": 54,
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "ef2b027f442fe3a104c063480f8e8664ab560deca0db1cceeae20db8576c2934",
+    "projection_sha256": "3d978746ac795f6aa0d24226fcd6aecd1b6d9410e7e4478ae2c8a5a39d391fd4",
     "scheduler": {
       "active_work_ids": [
         "LMWORK-0009"
@@ -41281,12 +41296,27 @@
             "LMFORMAL-0001",
             "--json"
           ],
-          "context_command_sha256": "2be000f52f2ac8c33dd38c1eeac26feae4dde555dc758434d569baca0ccd2e1f",
+          "context_command_sha256": "5ea9b1329c3ea8c459919e26b68ee8a03c37020e3a862790f9219c52c22c1668",
           "dependency_state": "satisfied",
           "priority": "P1",
           "provider_class": "formalization",
           "resource_class": "formalization",
           "work_id": "LMFORMAL-0001"
+        },
+        {
+          "context_command": [
+            "./foundationctl",
+            "lm-context",
+            "--work",
+            "LMFORMAL-0002",
+            "--json"
+          ],
+          "context_command_sha256": "253f69c4808d24b9de5c390bd5275acc2bf68357828ea0fc902eafbfd8e1f7c5",
+          "dependency_state": "satisfied",
+          "priority": "P1",
+          "provider_class": "formalization",
+          "resource_class": "formalization",
+          "work_id": "LMFORMAL-0002"
         }
       ],
       "occupancy": {
@@ -41300,8 +41330,8 @@
           "formalization": {
             "active": 0,
             "capacity": 2,
-            "planned": 1,
-            "remaining": 1
+            "planned": 2,
+            "remaining": 0
           },
           "infrastructure": {
             "active": 1,
@@ -41319,8 +41349,8 @@
         "global": {
           "active": 1,
           "capacity": 8,
-          "planned": 1,
-          "remaining": 6
+          "planned": 2,
+          "remaining": 5
         },
         "resource_classes": {
           "design": {
@@ -41344,8 +41374,8 @@
           "formalization": {
             "active_units": 0,
             "capacity": 2,
-            "planned_units": 1,
-            "remaining_units": 1
+            "planned_units": 2,
+            "remaining_units": 0
           },
           "hardware": {
             "active_units": 0,
@@ -41373,8 +41403,8 @@
           }
         }
       },
-      "plan_sha256": "a34cecd7fdda6d20e84cfcb9bed12b13d42d47007a2d58ecf561ffbaf489353f",
-      "registry_sha256": "6be8293dfa094c6adfd1ac88638120a98ed78614c0d92b2e6597d8e6753b38b4",
+      "plan_sha256": "ea9faeb9a4295100ac5c5cadb5bcb6826e3c255a1edf66ff426ba9148c5c2935",
+      "registry_sha256": "59cae4eaa0271c040248083fc75f5ad863d6e5d62a057dfa8d065b66b188b28f",
       "schema_version": 1,
       "work": [
         {
@@ -41406,6 +41436,21 @@
           ],
           "resource_class": "formalization",
           "work_id": "LMFORMAL-0001"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "formalization",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P1",
+          "provider_class": "formalization",
+          "queue_state": "ready",
+          "readiness": "ready",
+          "readiness_reasons": [
+            "all_registered_scheduler_gates_satisfied"
+          ],
+          "resource_class": "formalization",
+          "work_id": "LMFORMAL-0002"
         },
         {
           "active_conflict_ids": [],
@@ -41574,7 +41619,7 @@
         }
       ]
     },
-    "scheduler_plan_sha256": "a34cecd7fdda6d20e84cfcb9bed12b13d42d47007a2d58ecf561ffbaf489353f",
+    "scheduler_plan_sha256": "ea9faeb9a4295100ac5c5cadb5bcb6826e3c255a1edf66ff426ba9148c5c2935",
     "schema_version": 1,
     "slots": [
       {
@@ -43652,7 +43697,9 @@
         "feature_flag": "organ.homeostat",
         "id": "LMADAPTER-HOMEOSTAT",
         "linked_evidence_ids": [],
-        "linked_work_ids": [],
+        "linked_work_ids": [
+          "LMFORMAL-0002"
+        ],
         "mechanism_context": {
           "counts_toward_gate": false,
           "development_status": "not_imported",
@@ -43660,13 +43707,11 @@
           "independent_validation": "not_reviewed",
           "integration_status": "not_integrated"
         },
-        "needs_scoping_reasons": [
-          "no_concrete_work_item_targets_this_slot"
-        ],
+        "needs_scoping_reasons": [],
         "organ_id": "HOMEOSTAT",
-        "readiness": "needs_scoping",
+        "readiness": "ready",
         "readiness_reasons": [
-          "no_concrete_work_item_targets_this_slot"
+          "at_least_one_concrete_work_item_is_scheduler_ready"
         ],
         "slot_kind": "adapter",
         "target_id": "HOMEOSTAT"
