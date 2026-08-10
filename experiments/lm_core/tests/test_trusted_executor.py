@@ -708,6 +708,80 @@ class _LiveOutputHelperDocker(_FakeDocker):
         return process
 
 
+class _FailOnceOutputVolumeRemovalDocker(_FakeDocker):
+    def __init__(self, binary: Path, request: dict, archive: bytes):
+        super().__init__(binary, request, archive)
+        self.failed_output_removal = False
+
+    def run(self, arguments, *, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE):
+        arguments = list(arguments)
+        _container, output_volume = executor.deterministic_resource_names(self.request)
+        if (
+            not self.failed_output_removal
+            and arguments[:2] == ["volume", "rm"]
+            and arguments[-1] == output_volume
+        ):
+            self.failed_output_removal = True
+            return subprocess.CompletedProcess(
+                arguments, 1, b"", b"injected output-volume removal failure\n"
+            )
+        return super().run(arguments, check=check, stdout=stdout, stderr=stderr)
+
+
+class _FinalLogBurstDocker(_FakeDocker):
+    def popen(self, arguments, *, stdout, stderr):
+        process = super().popen(arguments, stdout=stdout, stderr=stderr)
+        if list(arguments)[:2] == ["start", "--attach"]:
+            stdout.write(b"s" * 257)
+            stderr.write(b"e" * 193)
+        return process
+
+
+def prepare_interrupted_run(
+    supervisor: executor.TrustedExecutor,
+    fake: _FakeDocker,
+    fixture: RequestFixture,
+    storage: Path,
+) -> Path:
+    """Materialize the durable state left by a crash after child launch."""
+    container, volume = executor.deterministic_resource_names(fixture.request)
+    input_volume, collector, keeper = executor.deterministic_input_resource_names(
+        fixture.request
+    )
+    run_dir = storage / executor.sha256_bytes(b"execution-one")
+    run_dir.mkdir(mode=0o700)
+    executor._write_new(run_dir / "request.json", fixture.bytes, 0o444)
+    now = executor.utc_now()
+    executor._atomic_journal(run_dir / "journal.json", {
+        "schema_version": 1,
+        "request_sha256": fixture.request["request_sha256"],
+        "container": container,
+        "volume": volume,
+        "input_volume": input_volume,
+        "collector": collector,
+        "keeper": keeper,
+        "child_started": True,
+        "state": "running",
+        "started_at": now,
+        "updated_at": now,
+    })
+    fake.containers.update({container, collector, keeper})
+    fake.running_containers.update({container, keeper})
+    fake.volumes.update({volume, input_volume})
+    fake.volume_bytes.update({volume: b"", input_volume: b""})
+    fake.volume_owners.update({
+        volume: executor.NON_ROOT_USER,
+        input_volume: "0:0",
+    })
+    fake.container_mounts.update({
+        container: {volume, input_volume},
+        collector: {input_volume},
+        keeper: {volume, input_volume},
+    })
+    supervisor.docker = fake
+    return run_dir
+
+
 class SupervisorMockTests(unittest.TestCase):
     def test_cleanup_never_treats_unknown_inspection_failure_as_absence(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -1008,6 +1082,304 @@ class SupervisorMockTests(unittest.TestCase):
             self.assertTrue(fake.live_helper.wait_called)
             self.assertFalse(fake.containers)
             self.assertFalse(fake.volumes)
+
+    def test_thread_constructor_failure_reaps_helper_and_cleans_resources(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _LiveOutputHelperDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            with mock.patch.object(
+                executor.threading,
+                "Thread",
+                side_effect=OSError("injected thread-constructor failure"),
+            ):
+                receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIn("thread-constructor failure", receipt["error"])
+            self.assertIsNotNone(fake.live_helper)
+            assert fake.live_helper is not None
+            self.assertTrue(fake.live_helper.kill_called)
+            self.assertTrue(fake.live_helper.wait_called)
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_missing_helper_metadata_is_disclosed_in_failed_receipt(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            original_atomic_journal = executor._atomic_journal
+
+            def missing_metadata(path, value):
+                if path.name == "output-helper.stderr.json":
+                    raise OSError("injected absent metadata failure")
+                return original_atomic_journal(path, value)
+
+            with mock.patch.object(
+                executor, "_atomic_journal", side_effect=missing_metadata
+            ):
+                receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIn("metadata OSError", receipt["error"])
+            self.assertIn(
+                "metadata absent",
+                receipt["output_helper_stderr"]["capture_error"],
+            )
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_cleanup_failure_requires_recovery_before_receipt_is_sealed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FailOnceOutputVolumeRemovalDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            with self.assertRaisesRegex(executor.ExecutorError, "explicit recover"):
+                supervisor.execute(fixture.bytes)
+            run_dir = storage / executor.sha256_bytes(b"execution-one")
+            self.assertFalse((run_dir / "receipt.json").exists())
+            self.assertEqual(
+                json.loads((run_dir / "journal.json").read_text())["state"],
+                "postlaunch_cleanup_failed",
+            )
+            recovered = supervisor.recover(fixture.bytes)
+            self.assertEqual(recovered["state"], "failed")
+            self.assertTrue(recovered["recovered"])
+            self.assertFalse(recovered["cleanup"]["errors"])
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_immediate_final_log_burst_is_failed_and_retained_bounded(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FinalLogBurstDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            with mock.patch.object(executor, "DEFAULT_LOG_LIMIT_BYTES", 64):
+                receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertTrue(receipt["output_flooded"])
+            self.assertEqual(receipt["stdout"]["bytes"], 64)
+            self.assertEqual(receipt["stderr"]["bytes"], 64)
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_interrupted_recovery_cleans_before_retrying_receipt_construction(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(docker_path, fixture.request, b"")
+            run_dir = prepare_interrupted_run(supervisor, fake, fixture, storage)
+            original_new_receipt = supervisor._new_receipt
+            calls = 0
+
+            def fail_once(*args, **kwargs):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    raise OSError("injected first receipt read failure")
+                return original_new_receipt(*args, **kwargs)
+
+            with mock.patch.object(supervisor, "_new_receipt", side_effect=fail_once):
+                recovered = supervisor.recover(fixture.bytes)
+            self.assertEqual(calls, 2)
+            self.assertEqual(recovered["state"], "failed")
+            self.assertTrue(recovered["recovered"])
+            self.assertIn("first receipt read failure", recovered["error"])
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+            self.assertEqual(
+                json.loads((run_dir / "journal.json").read_text())["state"],
+                "sealed",
+            )
+
+    def test_interrupted_recovery_retains_journal_if_receipt_cannot_be_built(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(docker_path, fixture.request, b"")
+            run_dir = prepare_interrupted_run(supervisor, fake, fixture, storage)
+            with mock.patch.object(
+                supervisor,
+                "_new_receipt",
+                side_effect=OSError("injected persistent receipt failure"),
+            ), self.assertRaisesRegex(executor.ExecutorError, "could not seal"):
+                supervisor.recover(fixture.bytes)
+            self.assertFalse((run_dir / "receipt.json").exists())
+            self.assertEqual(
+                json.loads((run_dir / "journal.json").read_text())["state"],
+                "postlaunch_receipt_failed",
+            )
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_interrupted_recovery_cleanup_failure_requires_second_recover(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FailOnceOutputVolumeRemovalDocker(
+                docker_path, fixture.request, b""
+            )
+            run_dir = prepare_interrupted_run(supervisor, fake, fixture, storage)
+            with self.assertRaisesRegex(executor.ExecutorError, "resource absence"):
+                supervisor.recover(fixture.bytes)
+            self.assertFalse((run_dir / "receipt.json").exists())
+            self.assertEqual(
+                json.loads((run_dir / "journal.json").read_text())["state"],
+                "postlaunch_cleanup_failed",
+            )
+            self.assertTrue(fake.volumes)
+            recovered = supervisor.recover(fixture.bytes)
+            self.assertEqual(recovered["state"], "failed")
+            self.assertTrue(recovered["recovered"])
+            self.assertFalse(recovered["cleanup"]["errors"])
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
+    def test_recover_rejects_same_idempotency_key_for_different_request(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            original = supervisor.execute(fixture.bytes)
+            changed = copy.deepcopy(fixture.request)
+            changed["identity"]["execution_id"] = "different-execution"
+            digest = executor.request_digest(changed)
+            changed["request_id"] = changed["request_sha256"] = digest
+            with self.assertRaisesRegex(executor.ExecutorError, "different request"):
+                supervisor.recover(executor.canonical_bytes(changed))
+            self.assertEqual(fake.starts, 1)
+            self.assertEqual(original["request_sha256"], fixture.request["request_sha256"])
 
     def test_complete_run_is_sealed_and_idempotent_without_a_second_child(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

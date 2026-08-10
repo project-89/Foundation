@@ -1256,6 +1256,16 @@ class TrustedExecutor:
             stderr.flush()
             os.fsync(stdout.fileno())
             os.fsync(stderr.fileno())
+            stdout_size = os.fstat(stdout.fileno()).st_size
+            stderr_size = os.fstat(stderr.fileno()).st_size
+            if stdout_size > DEFAULT_LOG_LIMIT_BYTES:
+                flooded = True
+                os.ftruncate(stdout.fileno(), DEFAULT_LOG_LIMIT_BYTES)
+                os.fsync(stdout.fileno())
+            if stderr_size > DEFAULT_LOG_LIMIT_BYTES:
+                flooded = True
+                os.ftruncate(stderr.fileno(), DEFAULT_LOG_LIMIT_BYTES)
+                os.fsync(stderr.fileno())
         if self._container_state(keeper) != "running":
             raise ExecutorError("volume keeper stopped before child collection")
         return timed_out, flooded
@@ -1302,18 +1312,18 @@ class TrustedExecutor:
                     archive_argv[1:], stdout=output,
                     stderr=subprocess.PIPE,
                 )
-                if process.stderr is None:
-                    process.kill()
-                    process.wait(timeout=10)
-                    raise OutputViolation("Docker output helper lacks a bounded stderr pipe")
-                reader = threading.Thread(
-                    target=drain_helper_stderr,
-                    args=(process.stderr,),
-                    name="foundation-lm-output-helper-stderr",
-                    daemon=True,
-                )
                 reader_started = False
                 try:
+                    if process.stderr is None:
+                        raise OutputViolation(
+                            "Docker output helper lacks a bounded stderr pipe"
+                        )
+                    reader = threading.Thread(
+                        target=drain_helper_stderr,
+                        args=(process.stderr,),
+                        name="foundation-lm-output-helper-stderr",
+                        daemon=True,
+                    )
                     reader.start()
                     reader_started = True
                     deadline = time.monotonic() + 120
@@ -1351,11 +1361,16 @@ class TrustedExecutor:
                     except subprocess.TimeoutExpired:
                         process.kill()
                         process.wait(timeout=10)
-                    if reader_started:
+                    if reader_started and reader is not None:
                         reader.join(timeout=10)
-                    else:
+                    elif process.stderr is not None:
                         process.stderr.close()
-                    if reader_started and reader.is_alive():
+                    if (
+                        reader_started
+                        and reader is not None
+                        and reader.is_alive()
+                        and process.stderr is not None
+                    ):
                         process.stderr.close()
                         reader.join(timeout=10)
                     output.flush()
@@ -1442,7 +1457,14 @@ class TrustedExecutor:
             "observed_bytes": len(helper_stderr_bytes),
             "full_sha256": sha256_bytes(helper_stderr_bytes),
             "truncated": False,
-            "capture_error": helper_metadata_error,
+            "capture_error": (
+                helper_metadata_error
+                or (
+                    "helper stderr metadata absent; full observation is unverified"
+                    if helper_stderr_path.exists() and not helper_stderr_meta_path.exists()
+                    else None
+                )
+            ),
         }
         if helper_stderr_meta_path.exists():
             try:
@@ -1473,6 +1495,25 @@ class TrustedExecutor:
                     )
                 ):
                     raise ExecutorError("helper stderr metadata values are invalid")
+                retained_sha256 = sha256_bytes(helper_stderr_bytes)
+                if candidate["observed_bytes"] < len(helper_stderr_bytes):
+                    raise ExecutorError(
+                        "helper stderr metadata reports fewer bytes than were retained"
+                    )
+                if not candidate["truncated"] and (
+                    candidate["observed_bytes"] != len(helper_stderr_bytes)
+                    or candidate["full_sha256"] != retained_sha256
+                ):
+                    raise ExecutorError(
+                        "complete helper stderr metadata differs from retained bytes"
+                    )
+                if candidate["truncated"] and (
+                    candidate["observed_bytes"] <= len(helper_stderr_bytes)
+                    or len(helper_stderr_bytes) != HELPER_LOG_LIMIT_BYTES
+                ):
+                    raise ExecutorError(
+                        "truncated helper stderr metadata is internally inconsistent"
+                    )
                 helper_stderr_metadata = candidate
             except (ExecutorError, OSError, KeyError, TypeError, ValueError) as exc:
                 helper_stderr_metadata["capture_error"] = (
@@ -1553,6 +1594,7 @@ class TrustedExecutor:
                 verify_receipt_shape(receipt)
                 if receipt["request_sha256"] != request["request_sha256"]:
                     raise ExecutorError("idempotency key was reused for a different request")
+                seal_tree(run_dir)
                 return receipt
 
             if run_dir.exists():
@@ -1738,7 +1780,19 @@ class TrustedExecutor:
                     output_inventory=output_inventory, cleanup=cleanup,
                     error=error, recovered=False, create_argv=create_argv,
                 )
-                _write_new(receipt_path, canonical_bytes(receipt), 0o444)
+                if cleanup["errors"]:
+                    journal.update({
+                        "state": "postlaunch_cleanup_failed",
+                        "pending_receipt": receipt,
+                        "cleanup": cleanup,
+                        "updated_at": utc_now(),
+                    })
+                    _atomic_journal(journal_path, journal)
+                    raise ExecutorError(
+                        "post-launch cleanup requires explicit recover(): "
+                        f"{cleanup['errors']}"
+                    )
+                _atomic_journal(receipt_path, receipt)
                 journal.update({"state": "sealed", "receipt_sha256": receipt["receipt_sha256"], "updated_at": utc_now()})
                 _atomic_journal(journal_path, journal)
                 archive_path.unlink(missing_ok=True)
@@ -1765,6 +1819,8 @@ class TrustedExecutor:
                         "pre-launch failure left custody resources requiring explicit "
                         f"recover(): {cleanup['errors']}"
                     ) from exc
+                if journal.get("state") == "postlaunch_cleanup_failed":
+                    raise
                 # A post-launch failure is itself a durable run outcome.  Never
                 # retry the cohort merely because the supervisor or Docker seam
                 # failed while collecting it.
@@ -1789,7 +1845,19 @@ class TrustedExecutor:
                     output_inventory=[], cleanup=cleanup, error=error,
                     recovered=False, create_argv=create_argv,
                 )
-                _write_new(receipt_path, canonical_bytes(receipt), 0o444)
+                if cleanup["errors"]:
+                    journal.update({
+                        "state": "postlaunch_cleanup_failed",
+                        "pending_receipt": receipt,
+                        "cleanup": cleanup,
+                        "updated_at": utc_now(),
+                    })
+                    _atomic_journal(journal_path, journal)
+                    raise ExecutorError(
+                        "post-launch cleanup requires explicit recover(): "
+                        f"{cleanup['errors']}"
+                    ) from exc
+                _atomic_journal(receipt_path, receipt)
                 seal_tree(run_dir)
                 return receipt
         finally:
@@ -1837,6 +1905,28 @@ class TrustedExecutor:
         if receipt_path.is_file():
             receipt = strict_json(receipt_path.read_bytes(), "stored receipt")
             verify_receipt_shape(receipt)
+            if receipt["request_sha256"] != request["request_sha256"]:
+                raise ExecutorError("idempotency key was reused for a different request")
+            prior_cleanup = receipt.get("cleanup")
+            if (
+                not isinstance(prior_cleanup, dict)
+                or prior_cleanup.get("errors")
+                or not all(
+                    prior_cleanup.get(key) is True
+                    for key in (
+                        "attempted", "container_removed", "collector_removed",
+                        "keeper_removed", "volume_removed", "input_volume_removed",
+                    )
+                )
+            ):
+                cleanup = self._cleanup(
+                    container, volume, input_volume, collector, keeper
+                )
+                if cleanup["errors"]:
+                    raise ExecutorError(
+                        f"sealed failed cleanup still requires recovery: {cleanup}"
+                    )
+            seal_tree(run_dir)
             return receipt
         journal = strict_json((run_dir / "journal.json").read_bytes(), "operation journal")
         if journal.get("request_sha256") != request["request_sha256"]:
@@ -1861,13 +1951,52 @@ class TrustedExecutor:
                 "pre-launch operation was rolled back without a run receipt; "
                 "all resource absences were positively proved"
             )
-        state = self._container_state(container)
-        if state == "running":
-            self.docker.run(["container", "kill", container], check=False)
+        if journal.get("state") == "postlaunch_cleanup_failed":
+            pending = journal.get("pending_receipt")
+            if not isinstance(pending, dict):
+                raise ExecutorError("cleanup-recovery journal lacks its pending receipt")
+            verify_receipt_shape(pending)
+            cleanup = self._cleanup(
+                container, volume, input_volume, collector, keeper
+            )
+            if cleanup["errors"]:
+                journal = dict(journal)
+                journal.update({
+                    "cleanup": cleanup,
+                    "updated_at": utc_now(),
+                })
+                _atomic_journal(run_dir / "journal.json", journal)
+                raise ExecutorError(
+                    f"post-launch cleanup still requires recovery: {cleanup}"
+                )
+            recovered_receipt = dict(pending)
+            recovered_receipt["receipt_id"] = ""
+            recovered_receipt["receipt_sha256"] = ""
+            recovered_receipt["cleanup"] = cleanup
+            recovered_receipt["recovered"] = True
+            recovered_receipt["ended_at"] = utc_now()
+            prior_error = recovered_receipt.get("error")
+            recovered_receipt["error"] = (
+                f"{prior_error}; cleanup recovered under the idempotency fence"
+                if isinstance(prior_error, str) and prior_error
+                else "cleanup recovered under the idempotency fence"
+            )
+            recovered_receipt = finalize_receipt(recovered_receipt)
+            _atomic_journal(receipt_path, recovered_receipt)
+            journal = dict(journal)
+            journal.update({
+                "state": "sealed",
+                "receipt_sha256": recovered_receipt["receipt_sha256"],
+                "cleanup": cleanup,
+                "updated_at": utc_now(),
+            })
+            journal.pop("pending_receipt", None)
+            _atomic_journal(run_dir / "journal.json", journal)
+            (run_dir / "output.tar").unlink(missing_ok=True)
+            seal_tree(run_dir)
+            return recovered_receipt
         stdout_path = run_dir / "stdout.bin"
         stderr_path = run_dir / "stderr.bin"
-        stdout_path.touch(exist_ok=True)
-        stderr_path.touch(exist_ok=True)
         create_argv = build_docker_create_argv(
             self.docker_binary, request, container, volume, input_volume,
         )
@@ -1877,25 +2006,88 @@ class TrustedExecutor:
             "volume_removed": True,
             "input_volume_removed": True, "errors": [],
         }
-        provisional = self._new_receipt(
-            request, started_at=journal.get("started_at", journal["updated_at"]),
-            ended_at=utc_now(), state="failed", exit_status=None,
-            timed_out=False, flooded=False, stdout_path=stdout_path,
-            stderr_path=stderr_path, output_inventory=[], cleanup=expected_cleanup,
-            error="trusted supervisor was interrupted after child launch",
-            recovered=True, create_argv=create_argv,
-        )
-        verify_receipt_shape(provisional)
-        cleanup = self._cleanup(container, volume, input_volume, collector, keeper)
-        receipt = self._new_receipt(
-            request, started_at=journal.get("started_at", journal["updated_at"]),
-            ended_at=utc_now(), state="failed", exit_status=None,
-            timed_out=False, flooded=False, stdout_path=stdout_path,
-            stderr_path=stderr_path, output_inventory=[], cleanup=cleanup,
-            error="trusted supervisor was interrupted after child launch",
-            recovered=True, create_argv=create_argv,
-        )
-        _write_new(receipt_path, canonical_bytes(receipt), 0o444)
+        receipt_error: str | None = None
+        try:
+            state = self._container_state(container)
+            if state == "running":
+                killed = self.docker.run(
+                    ["container", "kill", container], check=False
+                )
+                if killed.returncode != 0:
+                    raise ExecutorError(
+                        "Docker could not stop the interrupted child before recovery"
+                    )
+            stdout_path.touch(exist_ok=True)
+            stderr_path.touch(exist_ok=True)
+            provisional = self._new_receipt(
+                request, started_at=journal.get("started_at", journal["updated_at"]),
+                ended_at=utc_now(), state="failed", exit_status=None,
+                timed_out=False, flooded=False, stdout_path=stdout_path,
+                stderr_path=stderr_path, output_inventory=[], cleanup=expected_cleanup,
+                error="trusted supervisor was interrupted after child launch",
+                recovered=True, create_argv=create_argv,
+            )
+            verify_receipt_shape(provisional)
+        except BaseException as exc:
+            receipt_error = (
+                "recovery preparation failed before cleanup: "
+                f"{type(exc).__name__}: {exc}"
+            )
+        finally:
+            cleanup = self._cleanup(
+                container, volume, input_volume, collector, keeper
+            )
+        error = "trusted supervisor was interrupted after child launch"
+        if receipt_error:
+            error += "; " + receipt_error
+        if cleanup["errors"]:
+            error += "; " + "; ".join(cleanup["errors"])
+        try:
+            receipt = self._new_receipt(
+                request, started_at=journal.get("started_at", journal["updated_at"]),
+                ended_at=utc_now(), state="failed", exit_status=None,
+                timed_out=False, flooded=False, stdout_path=stdout_path,
+                stderr_path=stderr_path, output_inventory=[], cleanup=cleanup,
+                error=error, recovered=True, create_argv=create_argv,
+            )
+            verify_receipt_shape(receipt)
+        except BaseException as exc:
+            journal = dict(journal)
+            journal.update({
+                "state": "postlaunch_receipt_failed",
+                "cleanup": cleanup,
+                "error": (
+                    f"{error}; receipt construction failed after recovery cleanup: "
+                    f"{type(exc).__name__}: {exc}"
+                ),
+                "updated_at": utc_now(),
+            })
+            _atomic_journal(run_dir / "journal.json", journal)
+            raise ExecutorError(
+                "recovery cleaned the interrupted run but could not seal its failed receipt"
+            ) from exc
+        if cleanup["errors"]:
+            journal = dict(journal)
+            journal.update({
+                "state": "postlaunch_cleanup_failed",
+                "pending_receipt": receipt,
+                "cleanup": cleanup,
+                "updated_at": utc_now(),
+            })
+            _atomic_journal(run_dir / "journal.json", journal)
+            raise ExecutorError(
+                f"post-launch recovery still cannot prove resource absence: {cleanup}"
+            )
+        _atomic_journal(receipt_path, receipt)
+        journal = dict(journal)
+        journal.update({
+            "state": "sealed",
+            "receipt_sha256": receipt["receipt_sha256"],
+            "cleanup": cleanup,
+            "updated_at": utc_now(),
+        })
+        _atomic_journal(run_dir / "journal.json", journal)
+        (run_dir / "output.tar").unlink(missing_ok=True)
         seal_tree(run_dir)
         return receipt
 
