@@ -246,13 +246,17 @@ class DockerProjectionTests(unittest.TestCase):
             fixture = RequestFixture(Path(temporary))
             docker = Path("/trusted/docker")
             container, volume = executor.deterministic_resource_names(fixture.request)
+            input_volume, _collector = executor.deterministic_input_resource_names(
+                fixture.request
+            )
             argv = executor.build_docker_create_argv(
-                docker, fixture.request, container, volume,
+                docker, fixture.request, container, volume, input_volume,
             )
             joined = "\0".join(argv)
             for expected in (
                 "--network\0none", "--read-only", "--user\0" + executor.NON_ROOT_USER,
                 "--cap-drop\0ALL", "no-new-privileges=true", "noexec",
+                f"type=volume,source={input_volume},target=/foundation,readonly",
                 f"type=volume,source={volume},target=/output",
             ):
                 self.assertIn(expected, joined)
@@ -264,10 +268,17 @@ class DockerProjectionTests(unittest.TestCase):
             fixture = RequestFixture(Path(temporary))
             docker = Path("/trusted/docker")
             container, volume = executor.deterministic_resource_names(fixture.request)
-            argv = executor.build_docker_create_argv(docker, fixture.request, container, volume)
+            input_volume, _collector = executor.deterministic_input_resource_names(
+                fixture.request
+            )
+            argv = executor.build_docker_create_argv(
+                docker, fixture.request, container, volume, input_volume
+            )
             argv[argv.index("--mount") + 1] = "type=bind,source=/,target=/host"
             with self.assertRaisesRegex(executor.PreflightError, "host bind"):
-                executor.inspect_docker_create_argv(argv, docker, fixture.request, container, volume)
+                executor.inspect_docker_create_argv(
+                    argv, docker, fixture.request, container, volume, input_volume
+                )
 
 
 class OutputValidationTests(unittest.TestCase):
@@ -353,8 +364,8 @@ class _FakeDocker(executor.DockerCLI):
         self.request = request
         self.image = request["command"]["image_digest"]
         self.archive = archive
-        self.container = False
-        self.volume = False
+        self.containers: set[str] = set()
+        self.volumes: set[str] = set()
         self.starts = 0
 
     def run(self, arguments, *, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE):
@@ -364,13 +375,13 @@ class _FakeDocker(executor.DockerCLI):
         if arguments[:2] == ["image", "inspect"]:
             output = (self.image + "\n").encode()
         elif arguments[:2] == ["volume", "create"]:
-            self.volume = True
+            self.volumes.add(arguments[-1])
             output = (arguments[-1] + "\n").encode()
         elif arguments and arguments[0] == "create":
-            self.container = True
+            self.containers.add(arguments[arguments.index("--name") + 1])
             output = b"container-id\n"
         elif arguments[:2] == ["container", "inspect"]:
-            if not self.container:
+            if arguments[-1] not in self.containers:
                 status = 1
             elif "{{.State.ExitCode}}" in arguments:
                 output = b"0\n"
@@ -379,6 +390,9 @@ class _FakeDocker(executor.DockerCLI):
             else:
                 name = arguments[-1]
                 _container, volume = executor.deterministic_resource_names(self.request)
+                input_volume, _collector = executor.deterministic_input_resource_names(
+                    self.request
+                )
                 command = self.request["command"]
                 inspection = [{
                     "Name": "/" + name,
@@ -409,18 +423,24 @@ class _FakeDocker(executor.DockerCLI):
                         "Binds": None, "Devices": [],
                         "Tmpfs": {"/tmp": "rw,noexec,nosuid,nodev,size=16777216"},
                     },
-                    "Mounts": [{
-                        "Type": "volume", "Name": volume,
-                        "Destination": "/output", "RW": True,
-                    }],
+                    "Mounts": [
+                        {
+                            "Type": "volume", "Name": input_volume,
+                            "Destination": "/foundation", "RW": False,
+                        },
+                        {
+                            "Type": "volume", "Name": volume,
+                            "Destination": "/output", "RW": True,
+                        },
+                    ],
                 }]
                 output = json.dumps(inspection).encode() + b"\n"
         elif arguments[:2] == ["volume", "inspect"]:
-            status = 0 if self.volume else 1
+            status = 0 if arguments[-1] in self.volumes else 1
         elif arguments[:2] == ["container", "rm"]:
-            self.container = False
+            self.containers.discard(arguments[-1])
         elif arguments[:2] == ["volume", "rm"]:
-            self.volume = False
+            self.volumes.discard(arguments[-1])
         result = subprocess.CompletedProcess(arguments, status, output, b"fake error" if status else b"")
         if check and status:
             raise executor.ExecutorError("fake docker failure")
@@ -471,8 +491,8 @@ class SupervisorMockTests(unittest.TestCase):
             run_dir = storage / run_key
             self.assertEqual(run_dir.stat().st_mode & 0o777, 0o555)
             self.assertEqual((run_dir / "receipt.json").stat().st_mode & 0o777, 0o444)
-            self.assertFalse(fake.container)
-            self.assertFalse(fake.volume)
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
 
 
 if __name__ == "__main__":

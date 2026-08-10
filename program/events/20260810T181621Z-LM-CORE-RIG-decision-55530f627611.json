@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T18:16:21.435631Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "95f0cf467afb059cb53fe4849fc07493fc39c971",
+  "content_sha256": "55530f627611e156ae637798d47dd676168cf87504fdf47771ac530f674153ce",
+  "id": "20260810T181621Z-LM-CORE-RIG-decision-55530f627611",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "95f0cf467afb059cb53fe4849fc07493fc39c971",
+    "claim_id": "20260810T180747Z-LMWORK-0003-31054092",
+    "context_sha256": "1963d6b7bb33ceeab7d172e40dba74eb8f9de8105a35c5ffc493a31ee5e1431e",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-v1-1-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "Pre-child materialization failed because Docker correctly forbids copying Foundation inputs into a container whose root filesystem is already read-only. The child was never started; cleanup removed the main container and quota output volume; no result or scientific evidence exists. Preserve request c5ea8b6abdda5d2da66d414f1f463d99eb68a76cf4e63db1bd65cd77aa1ff9f5 as a failed creditless canary and require a v1.2 successor with a separately populated input volume mounted read-only.",
+    "work_id": "LMWORK-0003",
+    "worker_status": "failed"
+  },
+  "schema_version": 1
+}

@@ -38,7 +38,9 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 IMAGE_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 OID_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 ENVIRONMENT_NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]{0,63}$")
-RESOURCE_NAME_RE = re.compile(r"^foundation-lm-[0-9a-f]{24}(?:-collector)?$")
+RESOURCE_NAME_RE = re.compile(
+    r"^foundation-lm-[0-9a-f]{24}(?:-(?:collector|input))?$"
+)
 FORBIDDEN_EXECUTABLES = frozenset({"sh", "bash", "dash", "zsh", "ash", "fish"})
 FORBIDDEN_CODE_ARGUMENTS = frozenset({"-c", "--eval"})
 REGISTRY_PATH = "program/living_mind/work_registry.json"
@@ -487,6 +489,12 @@ def deterministic_resource_names(request: Mapping[str, Any]) -> tuple[str, str]:
     return name, name
 
 
+def deterministic_input_resource_names(request: Mapping[str, Any]) -> tuple[str, str]:
+    suffix = sha256_bytes(request["idempotency_key"].encode("utf-8"))[:24]
+    base = f"foundation-lm-{suffix}"
+    return f"{base}-input", f"{base}-collector"
+
+
 def _tmpfs_bytes(request: Mapping[str, Any]) -> int:
     memory = request["command"]["resources"]["memory_bytes"]
     return max(16 * 1024 * 1024, min(256 * 1024 * 1024, memory // 8))
@@ -506,11 +514,55 @@ def build_volume_create_argv(
     ]
 
 
+def build_input_volume_create_argv(
+    docker_binary: Path, request: Mapping[str, Any], volume_name: str
+) -> list[str]:
+    payload_bytes = sum(
+        binding["bytes"] for binding in request["command"]["input_bindings"]
+    )
+    max_bytes = max(16 * 1024 * 1024, payload_bytes * 4 + 1024 * 1024)
+    options = f"size={max_bytes},uid=0,gid=0,mode=0755"
+    return [
+        str(docker_binary), "volume", "create", "--driver", "local",
+        "--opt", "type=tmpfs", "--opt", "device=tmpfs", "--opt", f"o={options}",
+        volume_name,
+    ]
+
+
+def build_input_collector_argv(
+    docker_binary: Path,
+    request: Mapping[str, Any],
+    collector_name: str,
+    input_volume_name: str,
+) -> list[str]:
+    argv = [
+        str(docker_binary), "create", "--name", collector_name,
+        "--network", "none", "--cap-drop", "ALL",
+        "--security-opt", "no-new-privileges=true",
+        "--pids-limit", "8", "--memory", "67108864",
+        "--memory-swap", "67108864", "--cpus", "0.25",
+        "--mount", f"type=volume,source={input_volume_name},target=/foundation",
+        "--entrypoint", request["command"]["argv"][0],
+        request["command"]["image_digest"],
+    ]
+    joined = "\0".join(argv)
+    if (
+        "type=bind" in joined
+        or "/var/run/docker.sock" in joined
+        or "--privileged" in argv
+        or "--device" in argv
+        or argv.count("--mount") != 1
+    ):
+        raise PreflightError("input collector exposes an undeclared authority surface")
+    return argv
+
+
 def build_docker_create_argv(
     docker_binary: Path,
     request: Mapping[str, Any],
     container_name: str,
     volume_name: str,
+    input_volume_name: str,
 ) -> list[str]:
     command = request["command"]
     resources = command["resources"]
@@ -522,6 +574,7 @@ def build_docker_create_argv(
         "--memory-swap", str(resources["memory_bytes"]), "--cpus", str(resources["cpus"]),
         "--workdir", command["cwd"],
         "--tmpfs", f"/tmp:rw,noexec,nosuid,nodev,size={_tmpfs_bytes(request)}",
+        "--mount", f"type=volume,source={input_volume_name},target=/foundation,readonly",
         "--mount", f"type=volume,source={volume_name},target=/output",
         "--log-driver", "local", "--log-opt", f"max-size={DEFAULT_LOG_LIMIT_BYTES}",
         "--log-opt", "max-file=1", "--entrypoint", command["argv"][0],
@@ -530,13 +583,16 @@ def build_docker_create_argv(
         argv.extend(["--env", f"{name}={command['environment'][name]}"])
     argv.append(command["image_digest"])
     argv.extend(command["argv"][1:])
-    inspect_docker_create_argv(argv, docker_binary, request, container_name, volume_name)
+    inspect_docker_create_argv(
+        argv, docker_binary, request, container_name, volume_name,
+        input_volume_name,
+    )
     return argv
 
 
 def inspect_docker_create_argv(
     argv: Sequence[str], docker_binary: Path, request: Mapping[str, Any],
-    container_name: str, volume_name: str,
+    container_name: str, volume_name: str, input_volume_name: str,
 ) -> None:
     """Fail closed if future edits weaken the reviewed Docker projection."""
     if not argv or argv[0] != str(docker_binary) or argv[1:2] != ["create"]:
@@ -556,9 +612,14 @@ def inspect_docker_create_argv(
     if "/var/run/docker.sock" in joined or "type=bind" in joined or "source=/" in joined:
         raise PreflightError("Docker create argv exposes a host bind, root, or Docker socket")
     expected_mount = f"type=volume,source={volume_name},target=/output"
+    expected_input_mount = (
+        f"type=volume,source={input_volume_name},target=/foundation,readonly"
+    )
     mounts = [argv[index + 1] for index, token in enumerate(argv[:-1]) if token == "--mount"]
-    if mounts != [expected_mount]:
-        raise PreflightError("Docker child must have exactly one isolated output volume")
+    if mounts != [expected_input_mount, expected_mount]:
+        raise PreflightError(
+            "Docker child must have one read-only input and one isolated output volume"
+        )
     if argv.count("--name") != 1 or argv[argv.index("--name") + 1] != container_name:
         raise PreflightError("Docker child name differs from deterministic custody")
     if argv[-len(request["command"]["argv"]) :] != [
@@ -589,6 +650,7 @@ def inspect_created_container(
     request: Mapping[str, Any],
     container_name: str,
     volume_name: str,
+    input_volume_name: str,
 ) -> None:
     """Verify Docker interpreted the containment argv exactly as intended."""
     if not isinstance(inspection, list) or len(inspection) != 1 or not isinstance(inspection[0], dict):
@@ -636,14 +698,25 @@ def inspect_created_container(
     tmpfs_options = tmpfs["/tmp"]
     if not all(token in tmpfs_options for token in ("noexec", "nosuid", "nodev", "size=")):
         raise PreflightError("Docker temporary filesystem lost a containment option")
-    if len(mounts) != 1:
-        raise PreflightError("Docker child must expose exactly one mounted output volume")
-    mount = mounts[0]
-    if not isinstance(mount, dict) or not (
-        mount.get("Type") == "volume"
-        and mount.get("Name") == volume_name
-        and mount.get("Destination") == "/output"
-        and mount.get("RW") is True
+    mount_by_destination = {
+        mount.get("Destination"): mount
+        for mount in mounts
+        if isinstance(mount, dict) and isinstance(mount.get("Destination"), str)
+    }
+    if len(mounts) != 2 or set(mount_by_destination) != {"/foundation", "/output"}:
+        raise PreflightError("Docker child gained an undeclared mount")
+    input_mount = mount_by_destination["/foundation"]
+    output_mount = mount_by_destination["/output"]
+    if not (
+        input_mount.get("Type") == "volume"
+        and input_mount.get("Name") == input_volume_name
+        and input_mount.get("RW") is False
+    ):
+        raise PreflightError("Docker input mount is not the declared read-only volume")
+    if not (
+        output_mount.get("Type") == "volume"
+        and output_mount.get("Name") == volume_name
+        and output_mount.get("RW") is True
     ):
         raise PreflightError("Docker output mount differs from the isolated named volume")
     if item.get("Name") not in {container_name, f"/{container_name}"}:
@@ -918,8 +991,17 @@ class TrustedExecutor:
             return None
         return completed.stdout.decode("utf-8", "replace").strip()
 
-    def _cleanup(self, container: str, volume: str) -> dict[str, Any]:
-        result = {"attempted": True, "container_removed": False, "volume_removed": False, "errors": []}
+    def _cleanup(
+        self, container: str, volume: str, input_volume: str, collector: str
+    ) -> dict[str, Any]:
+        result = {
+            "attempted": True,
+            "container_removed": False,
+            "collector_removed": False,
+            "volume_removed": False,
+            "input_volume_removed": False,
+            "errors": [],
+        }
         if self._resource_exists("container", container):
             completed = self.docker.run(["container", "rm", "--force", container], check=False)
             result["container_removed"] = completed.returncode == 0
@@ -927,6 +1009,13 @@ class TrustedExecutor:
                 result["errors"].append("container removal failed")
         else:
             result["container_removed"] = True
+        if self._resource_exists("container", collector):
+            completed = self.docker.run(["container", "rm", "--force", collector], check=False)
+            result["collector_removed"] = completed.returncode == 0
+            if completed.returncode:
+                result["errors"].append("input collector removal failed")
+        else:
+            result["collector_removed"] = True
         if self._resource_exists("volume", volume):
             completed = self.docker.run(["volume", "rm", "--force", volume], check=False)
             result["volume_removed"] = completed.returncode == 0
@@ -934,6 +1023,15 @@ class TrustedExecutor:
                 result["errors"].append("volume removal failed")
         else:
             result["volume_removed"] = True
+        if self._resource_exists("volume", input_volume):
+            completed = self.docker.run(
+                ["volume", "rm", "--force", input_volume], check=False
+            )
+            result["input_volume_removed"] = completed.returncode == 0
+            if completed.returncode:
+                result["errors"].append("input volume removal failed")
+        else:
+            result["input_volume_removed"] = True
         return result
 
     def _wait_attached(
@@ -1018,7 +1116,8 @@ class TrustedExecutor:
                 "read_only_root": True, "non_root_user": NON_ROOT_USER,
                 "capabilities_dropped": "ALL", "no_new_privileges": True,
                 "host_bind_mounts": 0, "docker_socket": False, "devices": [],
-                "output_volume": True, "tmpfs_noexec": True,
+                "input_volume_read_only": True, "output_volume": True,
+                "tmpfs_noexec": True,
                 "docker_binary": str(self.docker_binary),
                 "docker_binary_sha256": self.docker_sha256,
                 "git_binary": str(self.git_binary),
@@ -1045,6 +1144,7 @@ class TrustedExecutor:
             git_binary=self.git_binary,
         )
         container, volume = deterministic_resource_names(request)
+        input_volume, collector = deterministic_input_resource_names(request)
         run_key = sha256_bytes(request["idempotency_key"].encode("utf-8"))
         run_dir = self.storage_root / run_key
         locks = self.storage_root / ".locks"
@@ -1075,7 +1175,12 @@ class TrustedExecutor:
                     "interrupted execution requires explicit recover(); it will never consume the cohort twice"
                 )
 
-            if self._resource_exists("container", container) or self._resource_exists("volume", volume):
+            if any((
+                self._resource_exists("container", container),
+                self._resource_exists("container", collector),
+                self._resource_exists("volume", volume),
+                self._resource_exists("volume", input_volume),
+            )):
                 raise PreflightError(
                     "deterministic Docker resources already exist without their operation journal"
                 )
@@ -1085,7 +1190,9 @@ class TrustedExecutor:
             journal_path = run_dir / "journal.json"
             journal = {
                 "schema_version": 1, "request_sha256": request["request_sha256"],
-                "container": container, "volume": volume, "child_started": False,
+                "container": container, "volume": volume,
+                "input_volume": input_volume, "collector": collector,
+                "child_started": False,
                 "state": "preparing", "updated_at": utc_now(),
             }
             _atomic_journal(journal_path, journal)
@@ -1096,7 +1203,7 @@ class TrustedExecutor:
             archive_path = run_dir / "output.tar"
             started_at = ""
             create_argv = build_docker_create_argv(
-                self.docker_binary, request, container, volume,
+                self.docker_binary, request, container, volume, input_volume,
             )
             child_started = False
             try:
@@ -1109,6 +1216,27 @@ class TrustedExecutor:
                 self.docker.run(build_volume_create_argv(
                     self.docker_binary, request, volume,
                 )[1:])
+                self.docker.run(build_input_volume_create_argv(
+                    self.docker_binary, request, input_volume,
+                )[1:])
+                with tempfile.TemporaryDirectory(prefix="foundation-lm-input-") as temporary:
+                    staging = Path(temporary) / "foundation"
+                    materialize_inputs(
+                        self.foundation_root, request, staging,
+                        git_binary=self.git_binary,
+                    )
+                    collector_argv = build_input_collector_argv(
+                        self.docker_binary, request, collector, input_volume,
+                    )
+                    self.docker.run(collector_argv[1:])
+                    self.docker.run([
+                        "cp", f"{staging}/.", f"{collector}:/foundation",
+                    ])
+                    removed = self.docker.run(
+                        ["container", "rm", "--force", collector], check=False,
+                    )
+                    if removed.returncode != 0:
+                        raise PreflightError("input collector could not be removed before launch")
                 self.docker.run(create_argv[1:])
                 raw_inspection = self.docker.run(["container", "inspect", container]).stdout
                 try:
@@ -1119,14 +1247,9 @@ class TrustedExecutor:
                     )
                 except (UnicodeDecodeError, json.JSONDecodeError) as exc:
                     raise PreflightError(f"Docker returned invalid container inspection JSON: {exc}") from exc
-                inspect_created_container(inspection, request, container, volume)
-                with tempfile.TemporaryDirectory(prefix="foundation-lm-input-") as temporary:
-                    staging = Path(temporary) / "foundation"
-                    materialize_inputs(
-                        self.foundation_root, request, staging,
-                        git_binary=self.git_binary,
-                    )
-                    self.docker.run(["cp", str(staging), f"{container}:/"])
+                inspect_created_container(
+                    inspection, request, container, volume, input_volume,
+                )
                 journal.update({"state": "child_created", "updated_at": utc_now()})
                 _atomic_journal(journal_path, journal)
 
@@ -1168,7 +1291,8 @@ class TrustedExecutor:
                 ended_at = utc_now()
                 expected_cleanup = {
                     "attempted": True, "container_removed": True,
-                    "volume_removed": True, "errors": [],
+                    "collector_removed": True, "volume_removed": True,
+                    "input_volume_removed": True, "errors": [],
                 }
                 provisional = self._new_receipt(
                     request, started_at=started_at, ended_at=ended_at, state=state,
@@ -1178,7 +1302,7 @@ class TrustedExecutor:
                     error=error, recovered=False, create_argv=create_argv,
                 )
                 verify_receipt_shape(provisional)  # verify before resource removal
-                cleanup = self._cleanup(container, volume)
+                cleanup = self._cleanup(container, volume, input_volume, collector)
                 if cleanup["errors"]:
                     state = "failed"
                     error = (error + "; " if error else "") + "; ".join(cleanup["errors"])
@@ -1197,7 +1321,7 @@ class TrustedExecutor:
                 return receipt
             except BaseException as exc:
                 if not child_started:
-                    self._cleanup(container, volume)
+                    self._cleanup(container, volume, input_volume, collector)
                     # No child ran: leave no receipt and no false execution fact.
                     shutil.rmtree(run_dir)
                     raise
@@ -1215,7 +1339,8 @@ class TrustedExecutor:
                 error = f"trusted supervisor failure after child launch: {type(exc).__name__}: {exc}"
                 expected_cleanup = {
                     "attempted": True, "container_removed": True,
-                    "volume_removed": True, "errors": [],
+                    "collector_removed": True, "volume_removed": True,
+                    "input_volume_removed": True, "errors": [],
                 }
                 provisional = self._new_receipt(
                     request, started_at=started_at or utc_now(), ended_at=utc_now(),
@@ -1225,7 +1350,7 @@ class TrustedExecutor:
                     recovered=False, create_argv=create_argv,
                 )
                 verify_receipt_shape(provisional)
-                cleanup = self._cleanup(container, volume)
+                cleanup = self._cleanup(container, volume, input_volume, collector)
                 if cleanup["errors"]:
                     error += "; " + "; ".join(cleanup["errors"])
                 receipt = self._new_receipt(
@@ -1276,6 +1401,7 @@ class TrustedExecutor:
             git_binary=self.git_binary,
         )
         container, volume = deterministic_resource_names(request)
+        input_volume, collector = deterministic_input_resource_names(request)
         run_key = sha256_bytes(request["idempotency_key"].encode("utf-8"))
         run_dir = self.storage_root / run_key
         receipt_path = run_dir / "receipt.json"
@@ -1287,7 +1413,7 @@ class TrustedExecutor:
         if journal.get("request_sha256") != request["request_sha256"]:
             raise ExecutorError("recovery request differs from the interrupted operation")
         if not journal.get("child_started"):
-            cleanup = self._cleanup(container, volume)
+            cleanup = self._cleanup(container, volume, input_volume, collector)
             raise ExecutorError(
                 f"pre-launch operation was rolled back without a run receipt: {cleanup}"
             )
@@ -1299,11 +1425,12 @@ class TrustedExecutor:
         stdout_path.touch(exist_ok=True)
         stderr_path.touch(exist_ok=True)
         create_argv = build_docker_create_argv(
-            self.docker_binary, request, container, volume,
+            self.docker_binary, request, container, volume, input_volume,
         )
         expected_cleanup = {
             "attempted": True, "container_removed": True,
-            "volume_removed": True, "errors": [],
+            "collector_removed": True, "volume_removed": True,
+            "input_volume_removed": True, "errors": [],
         }
         provisional = self._new_receipt(
             request, started_at=journal.get("started_at", journal["updated_at"]),
@@ -1314,7 +1441,7 @@ class TrustedExecutor:
             recovered=True, create_argv=create_argv,
         )
         verify_receipt_shape(provisional)
-        cleanup = self._cleanup(container, volume)
+        cleanup = self._cleanup(container, volume, input_volume, collector)
         receipt = self._new_receipt(
             request, started_at=journal.get("started_at", journal["updated_at"]),
             ended_at=utc_now(), state="failed", exit_status=None,
