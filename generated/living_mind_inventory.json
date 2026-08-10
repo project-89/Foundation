@@ -2039,6 +2039,11 @@
       "id": "20260810T205419Z-LM-CORE-RIG-decision-38947bba0251",
       "kind": "decision",
       "path": "program/events/20260810T205419Z-LM-CORE-RIG-decision-38947bba0251.json"
+    },
+    {
+      "id": "20260810T221936Z-LM-CORE-RIG-decision-dd70e9588061",
+      "kind": "decision",
+      "path": "program/events/20260810T221936Z-LM-CORE-RIG-decision-dd70e9588061.json"
     }
   ],
   "evidence": {
@@ -13203,6 +13208,16 @@
       "event_id": "20260810T205419Z-LM-CORE-RIG-decision-38947bba0251",
       "ledger_record_ids": [],
       "path": "program/events/20260810T205419Z-LM-CORE-RIG-decision-38947bba0251.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "dd70e9588061a76ab7a6d44489face01c51cb395654d1974cb26c1ba61e692b7",
+      "event_id": "20260810T221936Z-LM-CORE-RIG-decision-dd70e9588061",
+      "ledger_record_ids": [],
+      "path": "program/events/20260810T221936Z-LM-CORE-RIG-decision-dd70e9588061.json"
     },
     {
       "bytes": 1050005,
@@ -41190,7 +41205,7 @@
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "946f5b4628689d4c1522d15ccfe7cbc2a100c34230831338cc9a8b3f7c19aabd",
+    "projection_sha256": "32a7c1e19a83d93b8be880c9fe5178bd323d8ab84bb7ff7d78e3e6980c549d30",
     "scheduler": {
       "active_work_ids": [
         "LMWORK-0009"
@@ -41282,8 +41297,8 @@
           }
         }
       },
-      "plan_sha256": "1007ef513b38288bc5c01be75f8f7e16e7b13c2a24d5c10fcbf6c10f54685f25",
-      "registry_sha256": "a6c003b3a5b9634ee5666de7af8de37e9142e4e7b105365fbf45554be3144b5e",
+      "plan_sha256": "0cf88baa137e34e0d613522b0969f9eee8fecc226508f0da515483c6a66c41f4",
+      "registry_sha256": "c9ca542571dad06dd7158b84caefeee2a71fb8a8bb3d9b9e90ba4528e79bbaf2",
       "schema_version": 1,
       "work": [
         {
@@ -41435,10 +41450,25 @@
           ],
           "resource_class": "infrastructure",
           "work_id": "LMWORK-0009"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "infrastructure",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "ready",
+          "readiness": "queued_capacity",
+          "readiness_reasons": [
+            "concurrency_group_limit"
+          ],
+          "resource_class": "infrastructure",
+          "work_id": "LMWORK-0010"
         }
       ]
     },
-    "scheduler_plan_sha256": "1007ef513b38288bc5c01be75f8f7e16e7b13c2a24d5c10fcbf6c10f54685f25",
+    "scheduler_plan_sha256": "0cf88baa137e34e0d613522b0969f9eee8fecc226508f0da515483c6a66c41f4",
     "schema_version": 1,
     "slots": [
       {

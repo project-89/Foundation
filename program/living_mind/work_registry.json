@@ -828,6 +828,63 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "One explicitly program-lead-authorized Living Mind work record can be appended through foundationctl after full registry validation, with no scientific or rung credit."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Registration proves, executes, reviews, validates, integrates, or promotes the registered work.",
+        "A registrar may invent authority, cross packet boundaries, bypass the schema, or register complete or retired work."
+      ],
+      "handoff_requirements": [
+        "Register exactly one program-lead-authorized record per claim using foundationctl lm-work-register.",
+        "Preserve the generated decision event, credit false, and the command's mandatory authority-context restart.",
+        "Leave this standing registrar ready so future fresh sessions can repeat the same validated path."
+      ],
+      "id": "LMWORK-0010",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND_WORK_REGISTRY:STANDING_STEWARD_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/living_mind",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The proposed record was not explicitly authorized by the program lead.",
+        "The proposed record duplicates a question key, crosses packet authority, names an unknown focus object, or fails any registry validator.",
+        "The proposed record grants completion, scientific evidence, integration, promotion, or rung credit at registration.",
+        "The proposed record permits an unfrozen command, unbounded scope, hidden dependency, or identity supplied by a worker."
+      ],
+      "title": "Standing Living Mind work-registry steward",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
