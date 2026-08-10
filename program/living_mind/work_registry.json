@@ -950,6 +950,100 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Given an exact content-bound import of compute_I_phase and explicit domain and normalization premises, the deployed amplitude-weighted PAS formula is equal to the corresponding normalized cosine/Kuramoto primitive under the theorem's stated coupling convention."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.kuramotoEnergy_eq_bondH_sum",
+            "justification": "Roots the cosine bond term to the certified Kuramoto energy; it does not define the deployed PAS instrument.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.quadrature_channels",
+            "justification": "Identifies the exact cosine medium channel and its amplitude asymmetry; it does not identify the global amplitude-weighted PAS normalization.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.capital_both_required",
+            "justification": "Shows where the abstract phase-alignment factor enters coherence capital while leaving its PAS instantiation explicitly open.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The instrument formula is identified from memory, prose, or a lookalike rather than the exact imported source bytes.",
+        "This work proves coherence-capital ascent, NPD correctness, empirical validity, a Living Mind capability, or any rung closure.",
+        "An amplitude-weighted PAS identity may erase diagonal, ordered-pair, active-set, clipping, threshold, zero-denominator, or normalization conventions."
+      ],
+      "handoff_requirements": [
+        "Bind the supported import receipt and immutable source identity for compute_I_phase; quote the exact formula and every branch or convention consumed.",
+        "Deliver one narrow Lean file whose definitions expose amplitudes, denominator, diagonal convention, ordered-pair convention, coupling construction, and all positivity or nonzero premises in the type.",
+        "Compile the file directly, report #print axioms for every new theorem, mutation-check normalization and amplitude premises, and report any Mathlib gap without adding an axiom.",
+        "Add honest NodeMeta records but leave Foundation.lean and generated/registry.yaml integration to a distinct convergence step; grant no claim, adapter, or rung credit."
+      ],
+      "id": "LMFORMAL-0001",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:PAS:INSTRUMENT_PRIMITIVE_INSTANTIATION:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BondQuadrature.lean",
+        "Foundation/Rung0_Substrate/Capital.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "certs/z4_capital",
+        "docs/COHERENCE_FIRST_FOUNDATION.md",
+        "docs/EXP_Z4_EMERGENCE_SPEC.md",
+        "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/imports/living_mind"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The canonical MINE source for compute_I_phase cannot be bound by repository commit, path, blob, SHA-256, and byte count before theorem design.",
+        "The imported implementation contains a branch, threshold, clipping rule, active-set rule, or normalization convention not represented exactly in the proposed Lean definition.",
+        "The proof succeeds only by defining PAS as the desired Kuramoto expression instead of deriving the imported formula's identity.",
+        "Any theorem requires sorry, an unapproved axiom, or an unstated positivity or nonzero-denominator premise."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "PAS instrument-to-Kuramoto primitive instantiation",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+        "program/events",
+        "program/imports/living_mind/LMHI-PAS-INSTRUMENT-V1",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
