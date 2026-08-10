@@ -226,6 +226,21 @@ class AuthorityAndMaterializationTests(unittest.TestCase):
 
 
 class DockerProjectionTests(unittest.TestCase):
+    def test_environment_is_order_independent_but_duplicate_and_drift_fail(self) -> None:
+        self.assertEqual(
+            executor.exact_docker_environment(["PATH=/bin", "LANG=C"]),
+            {"LANG": "C", "PATH": "/bin"},
+        )
+        for candidate, pattern in (
+            (["LANG=C", "LANG=en_US"], "duplicate"),
+            (["LANG"], "malformed"),
+            ("LANG=C", "unexpected shape"),
+        ):
+            with self.subTest(candidate=candidate), self.assertRaisesRegex(
+                executor.PreflightError, pattern
+            ):
+                executor.exact_docker_environment(candidate)
+
     def test_projection_has_no_host_authority_surface(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             fixture = RequestFixture(Path(temporary))
@@ -371,7 +386,17 @@ class _FakeDocker(executor.DockerCLI):
                         "Entrypoint": [command["argv"][0]], "Cmd": command["argv"][1:],
                         "Image": command["image_digest"], "WorkingDir": command["cwd"],
                         "User": executor.NON_ROOT_USER,
-                        "Env": [f"{key}={command['environment'][key]}" for key in sorted(command["environment"])],
+                        # Docker preserves image-defined key position when an
+                        # explicit --env value overrides it.  Order is not an
+                        # authority property; unique exact key/value equality is.
+                        "Env": [
+                            f"PATH={command['environment']['PATH']}",
+                            *[
+                                f"{key}={command['environment'][key]}"
+                                for key in sorted(command["environment"])
+                                if key != "PATH"
+                            ],
+                        ],
                         "OpenStdin": False, "AttachStdin": False,
                     },
                     "HostConfig": {

@@ -567,6 +567,23 @@ def inspect_docker_create_argv(
         raise PreflightError("Docker image or command suffix drifted")
 
 
+def exact_docker_environment(raw_environment: Any) -> dict[str, str]:
+    """Parse Config.Env as an unordered, duplicate-free exact mapping."""
+    if not isinstance(raw_environment, list):
+        raise PreflightError("Docker container environment has an unexpected shape")
+    actual_environment: dict[str, str] = {}
+    for index, binding in enumerate(raw_environment):
+        if not isinstance(binding, str) or "=" not in binding:
+            raise PreflightError(
+                f"Docker container environment binding {index} is malformed"
+            )
+        key, value = binding.split("=", 1)
+        if key in actual_environment:
+            raise PreflightError("Docker container environment contains duplicate keys")
+        actual_environment[key] = value
+    return actual_environment
+
+
 def inspect_created_container(
     inspection: Any,
     request: Mapping[str, Any],
@@ -583,9 +600,7 @@ def inspect_created_container(
     if not isinstance(config, dict) or not isinstance(host, dict) or not isinstance(mounts, list):
         raise PreflightError("Docker container inspection lacks Config, HostConfig, or Mounts")
     command = request["command"]
-    expected_environment = [
-        f"{key}={command['environment'][key]}" for key in sorted(command["environment"])
-    ]
+    actual_environment = exact_docker_environment(config.get("Env"))
     entrypoint = config.get("Entrypoint")
     if entrypoint != [command["argv"][0]] or config.get("Cmd") != command["argv"][1:]:
         raise PreflightError("Docker interpreted a different executable or argv")
@@ -593,7 +608,7 @@ def inspect_created_container(
         raise PreflightError("Docker interpreted a different image")
     if config.get("WorkingDir") != command["cwd"] or config.get("User") != NON_ROOT_USER:
         raise PreflightError("Docker interpreted a different cwd or user")
-    if config.get("Env") != expected_environment:
+    if actual_environment != command["environment"]:
         raise PreflightError("Docker image contributed undeclared environment variables")
     if config.get("OpenStdin") is not False or config.get("AttachStdin") is not False:
         raise PreflightError("Docker child has a live standard-input surface")

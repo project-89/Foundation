@@ -354,6 +354,72 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "The corrected trusted registered-command pipeline can confine one deterministic canary and produce an immutable creditless receipt."
+      ],
+      "allowed_command_ids": [
+        "LM-EXECUTOR-CANARY"
+      ],
+      "claim_roles": [
+        "integrator",
+        "scout"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A canary receipt is scientific evidence or Living Mind capability credit.",
+        "The child boundary resists a hostile host, Docker daemon, kernel, or administrator.",
+        "Passing this work item authorizes any non-canary scientific command."
+      ],
+      "handoff_requirements": [
+        "Bind the exact request, image, corrected executor, Docker and Git executable digests.",
+        "Preserve stdout, stderr, result bytes, containment projection, cleanup result, and credit false.",
+        "Bind the blocked LMWORK-0002 attempt and require a fresh software review before the first scientific experiment command."
+      ],
+      "id": "LMWORK-0003",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:TRUSTED_EXECUTOR:CANARY_V1_1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The request exposes caller-controlled argv, image, paths, environment, timeout, limits, or identity.",
+        "Docker environment comparison accepts a missing, extra, duplicate, malformed, or value-drifted binding.",
+        "The child can write Foundation, read a host sentinel, use the network, emit undeclared output, or survive cleanup.",
+        "A receipt is missing, mutable, non-idempotent, or carries any scientific credit."
+      ],
+      "title": "Trusted executor confinement canary v1.1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
     }
   ]
 }
