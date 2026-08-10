@@ -1132,6 +1132,96 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "This preregistration can specify a fresh zero-delay test of whether a bounded target-independent local write forms a disjoint key-to-value association in K that is readable from K plus a value-independent key cue on held-out sites."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMEXP-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-RETENTION-CRITICAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0046",
+          "LMEV-0058",
+          "LMEV-0059",
+          "LMEV-0068"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.cue_conditioned_linear_addressing",
+            "justification": "Proves exact linear readout for an already-written orthonormal cue bank; it does not prove the bounded K writer, physical localization, or robustness.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.orthonormal_address_capacity_le_finrank",
+            "justification": "Bounds exact orthogonal address count, not learned associative-memory capacity or the proposed experiment.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ]
+      },
+      "forbidden_claims": [
+        "A positive zero-delay localization result establishes delayed retention, active maintenance, criticality, sequence memory, routing, integration, or a Living Mind rung.",
+        "The key cue is value-independent unless a cue-only arm stays at the frozen chance floor and the key/value coordinates are disjoint by construction.",
+        "Sparse support alone bounds information; amplitude, Frobenius norm, maximum entry, mask timing, and touched unordered-pair degrees of freedom may be omitted.",
+        "The historical 0.755 or 0.731 values may be reused as new evidence, tuned against, or treated as the outcome of this protocol."
+      ],
+      "handoff_requirements": [
+        "Freeze a synthetic task with disjoint key/value coordinates, a value-independent cue, held-out scoring sites, deterministic fresh seeds, exact chance floor, and no delay.",
+        "Freeze the target-independent mask before the target and cap touched unordered-pair degrees of freedom, write Frobenius norm, and maximum entry amplitude.",
+        "Specify planted-carrier, cue-only, theta-only, no-write, shuffled-pairing, whole-carrier corruption, and supplied-answer controls with absolute verdict precedence.",
+        "Deliver only a preregistration and diff evidence. No runner, execution, result, evidence transition, integration, or rung credit belongs to this work item."
+      ],
+      "id": "LMWORK-0012",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-RETENTION",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "RETENTION:K:DISJOINT_KEY_WRITE_READ_LOCALIZATION:PREREG_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/AddressedBank.lean",
+        "experiments/lm_core",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-RETENTION-CRITICAL.json",
+        "program/living_mind/evidence.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any target label, value pattern, pristine answer state, or post-write truth enters the cue, reader, mask selection, negative arms, or scoring-time agent inputs.",
+        "The writer touches overlapping key/value coordinates, chooses its support after seeing the target, or exceeds a preregistered support or amplitude budget.",
+        "The planted-carrier positive control cannot be read, the cue-only or theta-only arm rises above its frozen null, or whole-carrier corruption does not collapse the primary read.",
+        "A runner, seed, pilot, or result exists before the preregistration is committed alone and independently reviewed."
+      ],
+      "target_slots": [
+        "LMADAPTER-RETENTION",
+        "LMRUNG-RETENTION-1"
+      ],
+      "title": "Design disjoint-key K write/read localization preregistration",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/K_WRITE_READ_LOCALIZATION_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
