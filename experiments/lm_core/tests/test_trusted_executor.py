@@ -241,6 +241,16 @@ class DockerProjectionTests(unittest.TestCase):
                 self.assertIn("--network\0none", joined)
                 self.assertIn("--read-only", argv)
                 self.assertNotIn("type=bind", joined)
+                expected_user = "0:0"
+                self.assertEqual(argv[argv.index("--user") + 1], expected_user)
+            output_argv = executor.build_input_helper_argv(
+                Path("/trusted/docker"), collector, input_volume,
+                mode="archive", target="/output",
+            )
+            self.assertEqual(
+                output_argv[output_argv.index("--user") + 1],
+                executor.NON_ROOT_USER,
+            )
             archive = executor.build_input_archive(fixture.root, fixture.request)
             executor.verify_input_archive(archive, fixture.request)
             wrong = make_tar([

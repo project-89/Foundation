@@ -553,6 +553,7 @@ def build_input_helper_argv(
     argv = [
         str(docker_binary), "run", "--name", collector_name,
         "--pull", "never", "--network", "none", "--read-only",
+        "--user", NON_ROOT_USER if target == "/output" else "0:0",
         "--cap-drop", "ALL",
         "--security-opt", "no-new-privileges=true",
         "--pids-limit", "8", "--memory", "67108864",
@@ -1205,10 +1206,11 @@ class TrustedExecutor:
         archive_argv = build_input_helper_argv(
             self.docker_binary, collector, volume, mode="archive", target="/output",
         )
-        with path.open("wb") as output:
+        helper_stderr_path = path.with_name("output-helper.stderr")
+        with path.open("wb") as output, helper_stderr_path.open("wb") as helper_stderr:
             process = self.docker.popen(
                 archive_argv[1:], stdout=output,
-                stderr=subprocess.DEVNULL,  # type: ignore[arg-type]
+                stderr=helper_stderr,
             )
             deadline = time.monotonic() + 120
             while process.poll() is None:
@@ -1216,16 +1218,26 @@ class TrustedExecutor:
                 if output.tell() > max_bytes + 16 * 1024 * 1024:
                     process.kill()
                     process.wait(timeout=10)
+                    helper_stderr_path.unlink(missing_ok=True)
                     raise OutputViolation("Docker output archive exceeds its declared byte budget")
                 if time.monotonic() > deadline:
                     process.kill()
                     process.wait(timeout=10)
+                    helper_stderr_path.unlink(missing_ok=True)
                     raise OutputViolation("Docker output archive collection timed out")
                 time.sleep(0.05)
             output.flush()
             os.fsync(output.fileno())
-            if process.returncode != 0:
-                raise OutputViolation("Docker could not archive the isolated output volume")
+            helper_stderr.flush()
+            os.fsync(helper_stderr.fileno())
+        helper_error = helper_stderr_path.read_bytes()
+        helper_stderr_path.unlink()
+        if process.returncode != 0:
+            rendered = helper_error[:2048].decode("utf-8", "replace").strip()
+            raise OutputViolation(
+                "Docker could not archive the isolated output volume; "
+                f"stderr_sha256={sha256_bytes(helper_error)} stderr={rendered!r}"
+            )
         removed = self.docker.run(
             ["container", "rm", collector], check=False,
         )

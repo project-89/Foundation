@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T18:48:28.142038Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "2685b2a59c85417e7a9282117ead8ca33a695ce6",
+  "content_sha256": "924a52dd4d2faf95479e564258a31a21dc6ee5118285cc4dd047c39518b4b6c0",
+  "id": "20260810T184828Z-LM-CORE-RIG-decision-924a52dd4d2f",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "2685b2a59c85417e7a9282117ead8ca33a695ce6",
+    "claim_id": "20260810T184551Z-LMWORK-0007-aee41d4c",
+    "context_sha256": "07f59afac86fa4f802c3ff18d4629821ef6f5f641b2cc278b948880ea51ddf98",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-v1-5-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "The final child completed with exit 0 under the full confinement boundary, but output custody failed because the capability-dropped helper ran as root while the quota volume is mode 0700 and owned by uid 65532. Receipt 9f9e66714448ea6d73df6b203e7470228325be4077a6c6b9f06bf7f0a83a3e2e binds exact empty child logs, exit 0, failed collection, complete five-resource cleanup, and credit false. A separate diagnostic reproduced the permission failure and showed the frozen 65532:65532 helper identity reads the volume. Require a v1.6 successor; do not reuse this cohort.",
+    "work_id": "LMWORK-0007",
+    "worker_status": "failed"
+  },
+  "schema_version": 1
+}
