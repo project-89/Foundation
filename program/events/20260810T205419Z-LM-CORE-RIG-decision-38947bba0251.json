@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-10T20:54:19.612103Z",
+  "branch": "codex/lm-command-center-phase3-2026-08-10",
+  "commit": "9be4e1540589e0db584fd212c389aaa420ad9c17",
+  "content_sha256": "38947bba0251c02a33229737d312684f7931826ef34bdd866499ca7456e643a4",
+  "id": "20260810T205419Z-LM-CORE-RIG-decision-38947bba0251",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "9be4e1540589e0db584fd212c389aaa420ad9c17",
+    "claim_id": "20260810T204839Z-LMWORK-0009-b158c79a",
+    "context_sha256": "c32f1c0f5fd255625b850952ad38fcbe4e20075b8604a4dfe6f139a1f1909807",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "phase3-executor-canary-v1-7-20260810",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260810T170212Z-codex-sol-272f8589",
+    "summary": "Creditless trusted-executor v1.7 canary PASS at 9be4e1540589e0db584fd212c389aaa420ad9c17. Receipt id 63c89e62b5dcf02de4154a6092e87a76c32c2d0687e9dbbb1f1f3a545089e276; sealed receipt file SHA-256 1080c37a21f4e023077809a39065aebffcf145bba149b9b23cd8addb7cb2e555 at run-storage-v1/d5a2330e41fff71fc5205121025aa3c592923ac67d0648169c4faabe50b90d19/receipt.json. Exactly one result.json, 167 bytes, SHA-256 dced4070870a7688aab362d4da6cdeb7c4760aed5295c853bf7d7d930dc318ac, matched all six expected true canary predicates. Exit 0; no timeout/flood/error; cleanup removed child, collector, keeper, input/output volumes with zero errors. Exact request replay returned the same receipt without mutating it or launching a second child. Scientific credit remains false.",
+    "work_id": "LMWORK-0009",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
