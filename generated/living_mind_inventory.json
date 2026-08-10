@@ -6538,14 +6538,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 17769,
+      "bytes": 18263,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "c6f08ffe9c2133d66b76b5fdca852d73ce303ab9",
+      "git_blob_oid": "32622ea3e89f6dc2d840f8be45c3253d3f1ab824",
       "ledger_record_ids": [],
       "path": "LIVING_MIND.md",
-      "sha256": "c3d818766f154c5657333a5936a611eae5e06cb7efc5ef68ae918f706d76b4f1",
+      "sha256": "cbb9e501a4909e06201eb09266baecbfdd14158171042f79c37e8785f0206a4d",
       "tracked_at_head": true
     },
     {
@@ -8938,6 +8938,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 362,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "bc6392b1d8e76ab84fac3fd14db6c42bebf4a957",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/Dockerfile.executor-canary",
+      "sha256": "fea820de118b23fe6df098cde7fb14cc9b73eb54f06dadd2eb66d6712706f081",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 12999,
       "categories": [
         "lm_core"
@@ -8949,14 +8960,25 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 7571,
+      "bytes": 8051,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "114225a22b1572fc0d13a699a3d9d77af71edaa6",
+      "git_blob_oid": "2253a0e87f5d0cbd218f82c739e19ad206c03ed6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/PHASE3_EXECUTION_SCHEDULING_CONTRACT_2026-08-10.md",
+      "sha256": "84b0f3e7f8083b46b144a5bb6b9b93c9f5983af206f3a530217ee7fe63018ffa",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 8744,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "47a45d7b38a84580b9186221ab5c769c5a8d7b7d",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/command_center/README.md",
-      "sha256": "340be2dbd3b0727191d5fdc84998629eb12da28e2b27189d682677fa31d0b197",
+      "sha256": "31c320a65e4ef99c7b7004c287c6f89fd486a58ba6d22cd1e576398b493d69b6",
       "tracked_at_head": true
     },
     {
@@ -8982,36 +9004,69 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 1525,
+      "bytes": 1545,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "d7f1b001ba8aa1bdfbb54283f25ed4497ce1a0e9",
+      "git_blob_oid": "fb46db465d7160ce973b7b7020ee7b67b7fe9ef9",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/command_center/client-config.example.toml",
-      "sha256": "f8338476ebf7fab6df924318e5d19d4604e6d3e0714b4aeb4f2718c206466f62",
+      "sha256": "b845dc4a37848b42299ee386cb3e473050d3e4c5f9218169e81ed19cc8e96bef",
       "tracked_at_head": true
     },
     {
-      "bytes": 6264,
+      "bytes": 1829,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "3a57c902ee9ed2048bd905dba7715c7fe557d603",
+      "git_blob_oid": "9113231314c8dab403680b5cd7d823077e3924da",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/executor_canary.rs",
+      "sha256": "b2ae39df217218c867bc4726161cc683bb307bdd079092e813f5f802c96a3d82",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 848,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "ba912ac19ed8847b3beda0909940201ea56aff6e",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/executor_canary_image.json",
+      "sha256": "ae0d1642ae208bebe17d2151001c3475db65be1de2f1cee3378c39bab85df7c2",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 33,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "3c0c4ac03b577ecceaec0c943b0e0eca76bb14ec",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/executor_canary_input.txt",
+      "sha256": "1b2a4300f7684d64eafdec597b3704173327d426e91d737ca7a3d0ca23ac2b43",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 6286,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "5a5996404ad20997ef7bc90d98d65053bdfc9fd6",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/command_center/handshake_test.py",
-      "sha256": "3eb245544e229eb6757b657389c99e7b5c72463e39d0b6d34c72338a455da800",
+      "sha256": "4327ce2d843e86d91f4f2f0531827d7c3eabbe9ab6e046823a6e0f3901a9ce0d",
       "tracked_at_head": true
     },
     {
-      "bytes": 15196,
+      "bytes": 16101,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "6b6c87b63d0ee0308ccb84672e5964863327149c",
+      "git_blob_oid": "7fa95dd9ded76ed4c0ee3104b81a6d475bca7bf7",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/command_center/mcp_server.py",
-      "sha256": "b2090ffea4f3c324abb6e20f3942d75a73ca1cb92b91d1c9e6855197ae4a2dfc",
+      "sha256": "17de1f96fd8db6f3f82b106d913d9dfd2d2d35f430d815373e0e7065fd747f4d",
       "tracked_at_head": true
     },
     {
@@ -9037,14 +9092,25 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 8415,
+      "bytes": 8466,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "fe6d6fb8a209ad668e447308371e0fe0463e3868",
+      "git_blob_oid": "45e91d4cacca68912a7f9ba4cafa23798c127dfc",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/command_center/trusted_claude_launcher.py",
-      "sha256": "6a22f427fe4f6b428b1821f3c992ecb983b0da65e721aff5677b43055d2b8025",
+      "sha256": "a07eb7376c81fc032b6756b2cad16ebcbe1c0f1553a20fa1c5b081ae0a9f6ad1",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 64119,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "3f51371ee381502e6a6b4c931e0f8ab6a22b9b7e",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/trusted_executor.py",
+      "sha256": "b5095e19b7c4224368782c09d23e9c2977df94b3ce861764151fd79569846054",
       "tracked_at_head": true
     },
     {
@@ -9056,6 +9122,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/command_center/trusted_launcher.py",
       "sha256": "006dc4d1f9513dfa7c99d81e45d2e5277b2bbce816c783416f685e96e068e133",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 28771,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "2cf2497db224b7b9af1c9fc121467d408ef704cc",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/command_center/work_slots.py",
+      "sha256": "77b19b0ed6b1ab5c5e8208b37f1b6baaa5712462ca00b1495cdc208a3bbf327e",
       "tracked_at_head": true
     },
     {
@@ -9729,6 +9806,7 @@
     {
       "bytes": 17991,
       "categories": [
+        "authority",
         "lm_core"
       ],
       "git_blob_oid": "82ad24a81422d3274bd8bc0566af74fac82e8c62",
@@ -10005,6 +10083,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 21317,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "cfb546f2daf88a76180c87a998163fea9b248f40",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_trusted_executor.py",
+      "sha256": "890916db346f89f1877190d4cc5af29db0f5a03b6e3f99d7075c1ddbba274e15",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 8833,
       "categories": [
         "lm_core"
@@ -10013,6 +10102,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/tests/test_u1_body.py",
       "sha256": "269c419b83e6711c5334c9b5c9e07f472ca4569671b46f36aaa9e94b03ef28f5",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 17092,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "0ed2942901a37f1bb0e83f08cce21e841a112779",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/tests/test_work_slots.py",
+      "sha256": "4b87b0070015ac4027c357d8ebc8ad6db36b49b1b52afc6f855d6afa5ffa2ad4",
       "tracked_at_head": true
     },
     {
@@ -10118,14 +10218,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 516827,
+      "bytes": 535099,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "1e82dd15108821ea2b1b8a2798b9ebf5a0c08c9e",
+      "git_blob_oid": "d4cdb853d4a584de46402a6fcfdbf478eb200d26",
       "ledger_record_ids": [],
       "path": "foundationctl",
-      "sha256": "fc5e5150e48eaf19d0563cc23392ef0794190a96bc848c0c19df2214cc97d8a2",
+      "sha256": "bf8808796644c86ec900086bf3d9aa5a7d606ff7bb4f4adabe21476b73df2ac7",
       "tracked_at_head": true
     },
     {
@@ -38619,25 +38719,25 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 7750,
+      "bytes": 12373,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "a475b3f88d1e0773b2cae757a91edc6129e13d0f",
+      "git_blob_oid": "7eb991a9d1b93ef780d52736966df97cc5582739",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "ffcd07ec9cb123627cb2eb220dbc2e43e540e7d002fa2321ff3119505c8e3fa2",
+      "sha256": "e9dbd9f9cdaf11f6a57b2deec9bda400d3f33a670e6e72e6509488863c5258d3",
       "tracked_at_head": true
     },
     {
-      "bytes": 5848,
+      "bytes": 10009,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "0b17d412305ad6a0cff5dd5503b7a50bcf3c5bf9",
+      "git_blob_oid": "9584e77f49020988ddb4cc3d96634b03c89bb34c",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.schema.json",
-      "sha256": "8f4aa03a527c7d342e6674fc79b0b8771dfbc965320aa559d5a911e7b1a518b5",
+      "sha256": "41726c3d30377a41b28ef1905dc0f6482ef25dcf08acad8f08556cd529ff21a0",
       "tracked_at_head": true
     },
     {
@@ -38842,14 +38942,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 180049,
+      "bytes": 187795,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "ce497b6a17cbce53ac5f2dc64b2624cdef10f7fe",
+      "git_blob_oid": "bbb35e9a9dc7fccb4029fea4008823654323b29f",
       "ledger_record_ids": [],
       "path": "tests/test_foundationctl.py",
-      "sha256": "0f96ab3ca0e8d57d39bb2ec307f4f5139d6017c5260b1b0c6d736de0351ccf2c",
+      "sha256": "f330b63c03cbb1379097c8f303043992216767db461773e427ba68b07f7e862f",
       "tracked_at_head": true
     },
     {
@@ -38857,10 +38957,10 @@
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "5d5febad75f2af5a406e9633ccdfac746fe38a4a",
+      "git_blob_oid": "1e0b1fdc8029202aa1e31091fae5f97bca952620",
       "ledger_record_ids": [],
       "path": "tests/test_foundationctl_integration.py",
-      "sha256": "45fc93eeb0a1cd14b9c9dde14cfca086de8052916877a7cfab208d48e2aa4a0b",
+      "sha256": "1b0f6beb054e6ae1f680b7a33ebaab9f522213bc2bc18858191ec426f29bc205",
       "tracked_at_head": true
     }
   ],
@@ -40868,5 +40968,2758 @@
       ],
       "path": "experiments/lm_core/dev/substrate_seam_v2_results.json"
     }
-  ]
+  ],
+  "work_frontier": {
+    "authority": "derived_non_claimable_projection_no_credit",
+    "counts": {
+      "adapter_slots": 18,
+      "needs_scoping": 70,
+      "rung_slots": 54,
+      "total_slots": 72
+    },
+    "id": "LM-WORK-SLOTS",
+    "projection_sha256": "53ee82df9a93bb84fdd316c148a423979f0d9b67faf60b1298a9f4e1b528982a",
+    "scheduler": {
+      "active_work_ids": [],
+      "authority": "projection_only_no_dispatch_no_credit",
+      "id": "LM-SCHEDULER-PLAN",
+      "launch_candidates": [
+        {
+          "context_command": [
+            "./foundationctl",
+            "lm-context",
+            "--work",
+            "LMWORK-0002",
+            "--json"
+          ],
+          "context_command_sha256": "fe852402b5f1ad86b9d577ab1de3b11c1ea60355af683fd95e8867679932c393",
+          "dependency_state": "satisfied",
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "resource_class": "infrastructure",
+          "work_id": "LMWORK-0002"
+        }
+      ],
+      "occupancy": {
+        "concurrency_groups": {
+          "experiment": {
+            "active": 0,
+            "capacity": 2,
+            "planned": 0,
+            "remaining": 2
+          },
+          "formalization": {
+            "active": 0,
+            "capacity": 2,
+            "planned": 0,
+            "remaining": 2
+          },
+          "infrastructure": {
+            "active": 0,
+            "capacity": 1,
+            "planned": 1,
+            "remaining": 0
+          },
+          "review": {
+            "active": 0,
+            "capacity": 2,
+            "planned": 0,
+            "remaining": 2
+          }
+        },
+        "global": {
+          "active": 0,
+          "capacity": 8,
+          "planned": 1,
+          "remaining": 7
+        },
+        "resource_classes": {
+          "design": {
+            "active_units": 0,
+            "capacity": 4,
+            "planned_units": 0,
+            "remaining_units": 4
+          },
+          "experiment_heavy": {
+            "active_units": 0,
+            "capacity": 1,
+            "planned_units": 0,
+            "remaining_units": 1
+          },
+          "experiment_light": {
+            "active_units": 0,
+            "capacity": 4,
+            "planned_units": 0,
+            "remaining_units": 4
+          },
+          "formalization": {
+            "active_units": 0,
+            "capacity": 2,
+            "planned_units": 0,
+            "remaining_units": 2
+          },
+          "hardware": {
+            "active_units": 0,
+            "capacity": 1,
+            "planned_units": 0,
+            "remaining_units": 1
+          },
+          "infrastructure": {
+            "active_units": 0,
+            "capacity": 1,
+            "planned_units": 1,
+            "remaining_units": 0
+          },
+          "integration": {
+            "active_units": 0,
+            "capacity": 1,
+            "planned_units": 0,
+            "remaining_units": 1
+          },
+          "review": {
+            "active_units": 0,
+            "capacity": 2,
+            "planned_units": 0,
+            "remaining_units": 2
+          }
+        }
+      },
+      "plan_sha256": "fc72ebd489820b69d1496c82a7ff2dd9f6d9148f2764f6d9a23baaa8ade0f1c4",
+      "registry_sha256": "a2523c01e7b0209ec2147bab42348f32b048edb1711eda19636a7522246448e4",
+      "schema_version": 1,
+      "work": [
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "experiment",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P0",
+          "provider_class": "experiment",
+          "queue_state": "complete",
+          "readiness": "complete",
+          "readiness_reasons": [
+            "work_complete_no_slot_or_scientific_credit"
+          ],
+          "resource_class": "experiment_heavy",
+          "work_id": "LMEXP-0001"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "infrastructure",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "complete",
+          "readiness": "complete",
+          "readiness_reasons": [
+            "work_complete_no_slot_or_scientific_credit"
+          ],
+          "resource_class": "infrastructure",
+          "work_id": "LMWORK-0001"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "infrastructure",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "ready",
+          "readiness": "ready",
+          "readiness_reasons": [
+            "all_registered_scheduler_gates_satisfied"
+          ],
+          "resource_class": "infrastructure",
+          "work_id": "LMWORK-0002"
+        }
+      ]
+    },
+    "scheduler_plan_sha256": "fc72ebd489820b69d1496c82a7ff2dd9f6d9148f2764f6d9a23baaa8ade0f1c4",
+    "schema_version": 1,
+    "slots": [
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-THOUGHT",
+            "LMADAPTER-WORLD"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-AGENCY-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "AGENCY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "AGENCY-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-THOUGHT",
+            "LMADAPTER-WORLD"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-AGENCY-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "AGENCY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "AGENCY-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-THOUGHT",
+            "LMADAPTER-WORLD"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-AGENCY-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "AGENCY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "AGENCY-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-ANALOG-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ANALOG",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "ANALOG-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-ANALOG-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ANALOG",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "ANALOG-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-ANALOG-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ANALOG",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "ANALOG-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-EAR",
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-ARCHIVE-1",
+        "linked_evidence_ids": [
+          "LMEV-0052",
+          "LMEV-0053"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ARCHIVE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "ARCHIVE-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-EAR",
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-ARCHIVE-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ARCHIVE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "ARCHIVE-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-EAR",
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-ARCHIVE-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ARCHIVE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "ARCHIVE-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-BINDING-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BINDING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "BINDING-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-BINDING-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BINDING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "BINDING-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-BINDING-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BINDING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "BINDING-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-BODY-1",
+        "linked_evidence_ids": [
+          "LMEV-0003",
+          "LMEV-0006",
+          "LMEV-0048"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "development_demonstration",
+          "implementation_status": "u1_reciprocal_drift_seam",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BODY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "BODY-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-BODY-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "development_demonstration",
+          "implementation_status": "u1_reciprocal_drift_seam",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BODY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "BODY-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-BODY-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "development_demonstration",
+          "implementation_status": "u1_reciprocal_drift_seam",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BODY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "BODY-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-EAR-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "EAR",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "EAR-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-EAR-2",
+        "linked_evidence_ids": [
+          "LMEV-0036"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "EAR",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "EAR-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-EAR-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "EAR",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "EAR-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-HOMEOSTAT-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "HOMEOSTAT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "HOMEOSTAT-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-HOMEOSTAT-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "HOMEOSTAT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "HOMEOSTAT-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-HOMEOSTAT-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "HOMEOSTAT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "HOMEOSTAT-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-EAR",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-LANGUAGE-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LANGUAGE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "LANGUAGE-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-EAR",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-LANGUAGE-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LANGUAGE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "LANGUAGE-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-EAR",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-LANGUAGE-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LANGUAGE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "LANGUAGE-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-LEARNING-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LEARNING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "LEARNING-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-LEARNING-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LEARNING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "LEARNING-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-LEARNING-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LEARNING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "LEARNING-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-MOUTH-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "MOUTH",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "MOUTH-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-MOUTH-2",
+        "linked_evidence_ids": [
+          "LMEV-0035",
+          "LMEV-0052"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "MOUTH",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "MOUTH-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-MOUTH-3",
+        "linked_evidence_ids": [
+          "LMEV-0036"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "MOUTH",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "MOUTH-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-WIRE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-N2-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "N2",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "N2-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-WIRE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-N2-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "N2",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "N2-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-WIRE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-N2-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "N2",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "N2-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-WIRE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-N2-4",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "N2",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "N2-4"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LANGUAGE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-PI-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "PI",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "PI-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LANGUAGE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-PI-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "PI",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "PI-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LANGUAGE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-PI-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "PI",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "PI-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-RETENTION-1",
+        "linked_evidence_ids": [
+          "LMEV-0005",
+          "LMEV-0013",
+          "LMEV-0014",
+          "LMEV-0046",
+          "LMEV-0047",
+          "LMEV-0058",
+          "LMEV-0059",
+          "LMEV-0060",
+          "LMEV-0061",
+          "LMEV-0062",
+          "LMEV-0063",
+          "LMEV-0064",
+          "LMEV-0065",
+          "LMEV-0066",
+          "LMEV-0067",
+          "LMEV-0068"
+        ],
+        "linked_work_ids": [
+          "LMEXP-0001"
+        ],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [],
+        "organ_id": "RETENTION",
+        "readiness": "work_complete_no_slot_credit",
+        "readiness_reasons": [
+          "concrete_work_is_complete_but_slots_cannot_close_rungs_or_integration"
+        ],
+        "slot_kind": "rung",
+        "target_id": "RETENTION-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-RETENTION-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "RETENTION",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "RETENTION-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-RETENTION-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "RETENTION",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "RETENTION-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-SEPARATION-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "SEPARATION",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "SEPARATION-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-SEPARATION-2",
+        "linked_evidence_ids": [
+          "LMEV-0036"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "SEPARATION",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "SEPARATION-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-SEPARATION-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "SEPARATION",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "SEPARATION-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-RETENTION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-TEMPORAL-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "TEMPORAL",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "TEMPORAL-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-RETENTION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-TEMPORAL-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "TEMPORAL",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "TEMPORAL-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-RETENTION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-TEMPORAL-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "TEMPORAL",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "TEMPORAL-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-BINDING",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-THOUGHT-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "THOUGHT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "THOUGHT-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-BINDING",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-THOUGHT-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "THOUGHT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "THOUGHT-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-BINDING",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-THOUGHT-3",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "THOUGHT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "THOUGHT-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-WIRE-1",
+        "linked_evidence_ids": [
+          "LMEV-0007"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "WIRE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "WIRE-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-WIRE-2",
+        "linked_evidence_ids": [
+          "LMEV-0045",
+          "LMEV-0054"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "WIRE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "WIRE-2"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-WIRE-3",
+        "linked_evidence_ids": [
+          "LMEV-0054"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "WIRE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "WIRE-3"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-WORLD-1",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "WORLD",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "WORLD-1"
+      },
+      {
+        "architecture_evidence_class": "synthesis_only",
+        "architecture_status": "open",
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "id": "LMRUNG-WORLD-2",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "WORLD",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "rung",
+        "target_id": "WORLD-2"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-THOUGHT",
+            "LMADAPTER-WORLD"
+          ],
+          "organ_ids": [
+            "ARCHIVE",
+            "HOMEOSTAT",
+            "MOUTH",
+            "THOUGHT",
+            "WORLD"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.agency",
+        "id": "LMADAPTER-AGENCY",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "AGENCY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "AGENCY"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH"
+          ],
+          "organ_ids": [
+            "BODY",
+            "EAR",
+            "MOUTH"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.analog",
+        "id": "LMADAPTER-ANALOG",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ANALOG",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "ANALOG"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-EAR",
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "organ_ids": [
+            "EAR",
+            "LEARNING",
+            "SEPARATION",
+            "TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.archive",
+        "id": "LMADAPTER-ARCHIVE",
+        "linked_evidence_ids": [
+          "LMEV-0012",
+          "LMEV-0015",
+          "LMEV-0024",
+          "LMEV-0043",
+          "LMEV-0052",
+          "LMEV-0053"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "ARCHIVE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "ARCHIVE"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "organ_ids": [
+            "BODY",
+            "EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.binding",
+        "id": "LMADAPTER-BINDING",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BINDING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "BINDING"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [],
+          "organ_ids": [],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.body",
+        "id": "LMADAPTER-BODY",
+        "linked_evidence_ids": [
+          "LMEV-0003",
+          "LMEV-0006",
+          "LMEV-0009",
+          "LMEV-0010",
+          "LMEV-0011",
+          "LMEV-0017",
+          "LMEV-0029",
+          "LMEV-0031",
+          "LMEV-0032",
+          "LMEV-0037",
+          "LMEV-0038",
+          "LMEV-0039",
+          "LMEV-0043",
+          "LMEV-0048"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "development_demonstration",
+          "implementation_status": "u1_reciprocal_drift_seam",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "BODY",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "BODY"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "organ_ids": [
+            "BODY",
+            "LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.ear",
+        "id": "LMADAPTER-EAR",
+        "linked_evidence_ids": [
+          "LMEV-0035",
+          "LMEV-0036"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "EAR",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "EAR"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-SEPARATION"
+          ],
+          "organ_ids": [
+            "BINDING",
+            "BODY",
+            "RETENTION",
+            "SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.homeostat",
+        "id": "LMADAPTER-HOMEOSTAT",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "HOMEOSTAT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "HOMEOSTAT"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-EAR",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "organ_ids": [
+            "BINDING",
+            "EAR",
+            "HOMEOSTAT",
+            "MOUTH",
+            "N2",
+            "SEPARATION",
+            "TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.language",
+        "id": "LMADAPTER-LANGUAGE",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LANGUAGE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "LANGUAGE"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "organ_ids": [
+            "BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.learning",
+        "id": "LMADAPTER-LEARNING",
+        "linked_evidence_ids": [
+          "LMEV-0008",
+          "LMEV-0040"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "LEARNING",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "LEARNING"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-LEARNING"
+          ],
+          "organ_ids": [
+            "BODY",
+            "LEARNING"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.mouth",
+        "id": "LMADAPTER-MOUTH",
+        "linked_evidence_ids": [
+          "LMEV-0010",
+          "LMEV-0017",
+          "LMEV-0032",
+          "LMEV-0033",
+          "LMEV-0034",
+          "LMEV-0035",
+          "LMEV-0036",
+          "LMEV-0043",
+          "LMEV-0052"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "MOUTH",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "MOUTH"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BINDING",
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-SEPARATION",
+            "LMADAPTER-WIRE"
+          ],
+          "organ_ids": [
+            "BINDING",
+            "BODY",
+            "EAR",
+            "MOUTH",
+            "SEPARATION",
+            "WIRE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.n2",
+        "id": "LMADAPTER-N2",
+        "linked_evidence_ids": [
+          "LMEV-0011",
+          "LMEV-0037",
+          "LMEV-0038",
+          "LMEV-0039"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "N2",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "N2"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LANGUAGE"
+          ],
+          "organ_ids": [
+            "LANGUAGE"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.pi",
+        "id": "LMADAPTER-PI",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "PI",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "PI"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY"
+          ],
+          "organ_ids": [
+            "BODY"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.retention",
+        "id": "LMADAPTER-RETENTION",
+        "linked_evidence_ids": [
+          "LMEV-0005",
+          "LMEV-0012",
+          "LMEV-0013",
+          "LMEV-0014",
+          "LMEV-0015",
+          "LMEV-0016",
+          "LMEV-0039",
+          "LMEV-0041",
+          "LMEV-0043",
+          "LMEV-0046",
+          "LMEV-0047",
+          "LMEV-0048",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0058",
+          "LMEV-0059",
+          "LMEV-0060",
+          "LMEV-0061",
+          "LMEV-0062",
+          "LMEV-0063",
+          "LMEV-0064",
+          "LMEV-0065",
+          "LMEV-0066",
+          "LMEV-0067",
+          "LMEV-0068"
+        ],
+        "linked_work_ids": [
+          "LMEXP-0001"
+        ],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [],
+        "organ_id": "RETENTION",
+        "readiness": "work_complete_no_slot_credit",
+        "readiness_reasons": [
+          "concrete_work_is_complete_but_slots_cannot_close_rungs_or_integration"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "RETENTION"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-EAR"
+          ],
+          "organ_ids": [
+            "BODY",
+            "EAR"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.separation",
+        "id": "LMADAPTER-SEPARATION",
+        "linked_evidence_ids": [
+          "LMEV-0025",
+          "LMEV-0026",
+          "LMEV-0027",
+          "LMEV-0028",
+          "LMEV-0029",
+          "LMEV-0030",
+          "LMEV-0031",
+          "LMEV-0036"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "SEPARATION",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "SEPARATION"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-LEARNING",
+            "LMADAPTER-RETENTION"
+          ],
+          "organ_ids": [
+            "LEARNING",
+            "RETENTION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.temporal",
+        "id": "LMADAPTER-TEMPORAL",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "TEMPORAL",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "TEMPORAL"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-ARCHIVE",
+            "LMADAPTER-BINDING",
+            "LMADAPTER-HOMEOSTAT",
+            "LMADAPTER-MOUTH",
+            "LMADAPTER-N2",
+            "LMADAPTER-RETENTION",
+            "LMADAPTER-TEMPORAL"
+          ],
+          "organ_ids": [
+            "ARCHIVE",
+            "BINDING",
+            "HOMEOSTAT",
+            "MOUTH",
+            "N2",
+            "RETENTION",
+            "TEMPORAL"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.thought",
+        "id": "LMADAPTER-THOUGHT",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "THOUGHT",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "THOUGHT"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [
+            "LMADAPTER-BODY",
+            "LMADAPTER-SEPARATION"
+          ],
+          "organ_ids": [
+            "BODY",
+            "SEPARATION"
+          ],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.wire",
+        "id": "LMADAPTER-WIRE",
+        "linked_evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0008",
+          "LMEV-0016",
+          "LMEV-0018",
+          "LMEV-0019",
+          "LMEV-0020",
+          "LMEV-0021",
+          "LMEV-0022",
+          "LMEV-0023",
+          "LMEV-0024",
+          "LMEV-0025",
+          "LMEV-0026",
+          "LMEV-0027",
+          "LMEV-0028",
+          "LMEV-0040",
+          "LMEV-0042",
+          "LMEV-0043",
+          "LMEV-0045",
+          "LMEV-0047",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0053",
+          "LMEV-0054",
+          "LMEV-0056",
+          "LMEV-0057"
+        ],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "WIRE",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "WIRE"
+      },
+      {
+        "claimable": false,
+        "dependency_context": {
+          "adapter_slot_ids": [],
+          "organ_ids": [],
+          "semantics": "context_only_not_scheduler_dependency"
+        },
+        "feature_flag": "organ.world",
+        "id": "LMADAPTER-WORLD",
+        "linked_evidence_ids": [],
+        "linked_work_ids": [],
+        "mechanism_context": {
+          "counts_toward_gate": false,
+          "development_status": "not_imported",
+          "implementation_status": "noop_scaffold",
+          "independent_validation": "not_reviewed",
+          "integration_status": "not_integrated"
+        },
+        "needs_scoping_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "organ_id": "WORLD",
+        "readiness": "needs_scoping",
+        "readiness_reasons": [
+          "no_concrete_work_item_targets_this_slot"
+        ],
+        "slot_kind": "adapter",
+        "target_id": "WORLD"
+      }
+    ],
+    "source_ids": {
+      "architecture": "LM-ARCH-V3",
+      "evidence": "LM-EVIDENCE-V1",
+      "mechanisms": "organ_adapter_registry",
+      "work_registry": "LM-WORK-REGISTRY"
+    }
+  }
 }
