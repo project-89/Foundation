@@ -138,6 +138,16 @@ certificates do not necessarily traverse experiment-specific execution steps.
    claim, architecture rung, and lifecycle decision. Only this layer grants
    capability credit.
 
+## Active mathematical and experimental frontier
+
+The durable design queue for the unified living system lives at
+[`experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md`](experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md).
+It separates observables, objectives, constraints, currents, ports, and budgets;
+records the still-open PAS/NPD/Shannon/Fiedler/CLR/vortex/directed-flow bridges;
+and defines the small-file contract for parallel Lean exploration. It is a
+design queue, never a status ledger. Registered work, compiled Lean, evidence,
+and lifecycle records remain the only sources of authority.
+
 [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) is legacy background for the wider
 program, not the current Living Mind operating procedure. This doorway and the
 [`command-center contract`](experiments/lm_core/command_center/README.md) are
