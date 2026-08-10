@@ -386,8 +386,14 @@ class ReceiptTests(unittest.TestCase):
 
 
 class _ImmediateProcess:
-    def __init__(self, returncode: int | None = 0, stderr_bytes: bytes = b""):
+    def __init__(
+        self,
+        returncode: int | None = 0,
+        stderr_bytes: bytes = b"",
+        stdout_bytes: bytes = b"",
+    ):
         self.returncode = returncode
+        self.stdout = io.BytesIO(stdout_bytes)
         self.stderr = io.BytesIO(stderr_bytes)
         self.wait_called = False
         self.kill_called = False
@@ -414,9 +420,11 @@ class _FakeDocker(executor.DockerCLI):
         self.archive = archive
         self.containers: set[str] = set()
         self.running_containers: set[str] = set()
+        self.started_containers: set[str] = set()
         self.volumes: set[str] = set()
         self.volume_bytes: dict[str, bytes] = {}
         self.volume_owners: dict[str, str] = {}
+        self.volume_options: dict[str, dict[str, str]] = {}
         self.container_mounts: dict[str, set[str]] = {}
         self.starts = 0
 
@@ -446,11 +454,15 @@ class _FakeDocker(executor.DockerCLI):
             name = arguments[-1]
             self.volumes.add(name)
             self.volume_bytes.setdefault(name, b"")
-            options = next(
-                arguments[index + 1][2:]
+            raw_options = [
+                arguments[index + 1]
                 for index, token in enumerate(arguments[:-1])
-                if token == "--opt" and arguments[index + 1].startswith("o=")
+                if token == "--opt"
+            ]
+            self.volume_options[name] = dict(
+                option.split("=", 1) for option in raw_options
             )
+            options = self.volume_options[name]["o"]
             parsed_options = dict(
                 field.split("=", 1) for field in options.split(",") if "=" in field
             )
@@ -484,6 +496,20 @@ class _FakeDocker(executor.DockerCLI):
             if arguments[-1] not in self.containers:
                 status = 1
                 error = f"Error: No such container: {arguments[-1]}\n".encode()
+            elif any(
+                token == "{{.State.Status}}\t{{.State.StartedAt}}\t{{.State.ExitCode}}"
+                for token in arguments
+            ):
+                name = arguments[-1]
+                status_text = (
+                    "running" if name in self.running_containers else "exited"
+                )
+                started_at = (
+                    "2026-08-10T00:00:00.000000000Z"
+                    if name in self.started_containers
+                    else "0001-01-01T00:00:00Z"
+                )
+                output = f"{status_text}\t{started_at}\t0\n".encode()
             elif "{{.State.ExitCode}}" in arguments:
                 output = b"0\n"
             elif "{{.State.Status}}" in arguments:
@@ -552,6 +578,13 @@ class _FakeDocker(executor.DockerCLI):
             status = 0 if arguments[-1] in self.volumes else 1
             if status:
                 error = f"Error: No such volume: {arguments[-1]}\n".encode()
+            else:
+                name = arguments[-1]
+                output = json.dumps([{
+                    "Name": name,
+                    "Driver": "local",
+                    "Options": self.volume_options.get(name, {}),
+                }]).encode() + b"\n"
         elif arguments[:2] == ["container", "rm"]:
             name = arguments[-1]
             if name not in self.containers:
@@ -560,6 +593,7 @@ class _FakeDocker(executor.DockerCLI):
             else:
                 self.containers.remove(name)
                 self.running_containers.discard(name)
+                self.started_containers.discard(name)
                 self.container_mounts.pop(name, None)
         elif arguments[:2] == ["container", "kill"]:
             name = arguments[-1]
@@ -580,6 +614,7 @@ class _FakeDocker(executor.DockerCLI):
                 self.volumes.remove(name)
                 self.volume_bytes.pop(name, None)
                 self.volume_owners.pop(name, None)
+                self.volume_options.pop(name, None)
         result = subprocess.CompletedProcess(
             arguments, status, output,
             error if status and "error" in locals() else (b"fake error" if status else b""),
@@ -596,14 +631,19 @@ class _FakeDocker(executor.DockerCLI):
         if arguments[:2] == ["start", "--attach"]:
             self.starts += 1
             container = arguments[-1]
+            self.started_containers.add(container)
             output_volumes = [
                 volume for volume in self.container_mounts.get(container, set())
                 if volume and not volume.endswith("-input")
             ]
             if len(output_volumes) == 1:
                 self.volume_bytes[output_volumes[0]] = self.archive
-            stdout.write(b"child stdout\n")
-            stderr.write(b"child stderr\n")
+            child_stdout = b"child stdout\n"
+            child_stderr = b"child stderr\n"
+            if stdout == subprocess.PIPE and stderr == subprocess.PIPE:
+                return _ImmediateProcess(0, child_stderr, child_stdout)
+            stdout.write(child_stdout)
+            stderr.write(child_stderr)
         elif arguments and arguments[0] == "run":
             name = arguments[arguments.index("--name") + 1]
             self.containers.add(name)
@@ -632,9 +672,12 @@ class _FakeDocker(executor.DockerCLI):
                 ):
                     helper_error = b"output volume is not held by the keeper\n"
                     helper_status = 1
+            helper_stdout = b""
             if helper_status == 0 and len(mounts) == 1:
-                stdout.write(self.volume_bytes.get(next(iter(mounts)), b""))
-            return _ImmediateProcess(helper_status, helper_error)
+                helper_stdout = self.volume_bytes.get(next(iter(mounts)), b"")
+                if stdout != subprocess.PIPE:
+                    stdout.write(helper_stdout)
+            return _ImmediateProcess(helper_status, helper_error, helper_stdout)
         return _ImmediateProcess()
 
 
@@ -665,6 +708,7 @@ class _HelperStderrFloodDocker(_FakeDocker):
             return _ImmediateProcess(
                 process.returncode,
                 b"x" * (executor.HELPER_LOG_LIMIT_BYTES + 12345),
+                process.stdout.read(),
             )
         return process
 
@@ -704,6 +748,7 @@ class _LiveOutputHelperDocker(_FakeDocker):
             "target=/output" in token for token in arguments
         ):
             self.live_helper = _ImmediateProcess(None, process.stderr.read())
+            self.live_helper.stdout = io.BytesIO(process.stdout.read())
             return self.live_helper
         return process
 
@@ -732,9 +777,39 @@ class _FinalLogBurstDocker(_FakeDocker):
     def popen(self, arguments, *, stdout, stderr):
         process = super().popen(arguments, stdout=stdout, stderr=stderr)
         if list(arguments)[:2] == ["start", "--attach"]:
-            stdout.write(b"s" * 257)
-            stderr.write(b"e" * 193)
+            if stdout == subprocess.PIPE and stderr == subprocess.PIPE:
+                process.stdout = io.BytesIO(process.stdout.read() + b"s" * 257)
+                process.stderr = io.BytesIO(process.stderr.read() + b"e" * 193)
+            else:
+                stdout.write(b"s" * 257)
+                stderr.write(b"e" * 193)
         return process
+
+
+class _AttachFailureDocker(_FakeDocker):
+    def popen(self, arguments, *, stdout, stderr):
+        if list(arguments)[:2] == ["start", "--attach"]:
+            self.starts += 1
+            return _ImmediateProcess(125, b"injected Docker attach failure\n")
+        return super().popen(arguments, stdout=stdout, stderr=stderr)
+
+
+class _SubstitutedVolumeDocker(_FakeDocker):
+    def __init__(self, binary: Path, request: dict, archive: bytes):
+        super().__init__(binary, request, archive)
+        self.substituted = False
+
+    def run(self, arguments, *, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE):
+        result = super().run(
+            arguments, check=check, stdout=stdout, stderr=stderr
+        )
+        arguments = list(arguments)
+        if arguments[:2] == ["volume", "create"] and not self.substituted:
+            self.substituted = True
+            self.volume_options[arguments[-1]] = {
+                "type": "none", "device": "/host", "o": "bind"
+            }
+        return result
 
 
 def prepare_interrupted_run(
@@ -836,6 +911,51 @@ def install_pending_receipt(
 
 
 class SupervisorMockTests(unittest.TestCase):
+    def test_first_journal_failure_rolls_back_and_does_not_wedge_idempotency(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(
+                docker_path, fixture.request,
+                make_tar([("result.json", b'{"result":true}\n', "file")]),
+            )
+            supervisor.docker = fake
+            original_atomic_journal = executor._atomic_journal
+            failed = False
+
+            def fail_first_journal(path, value):
+                nonlocal failed
+                if path.name == "journal.json" and not failed:
+                    failed = True
+                    raise OSError("injected first-journal failure")
+                return original_atomic_journal(path, value)
+
+            with mock.patch.object(
+                executor, "_atomic_journal", side_effect=fail_first_journal
+            ), self.assertRaisesRegex(OSError, "first-journal failure"):
+                supervisor.execute(fixture.bytes)
+            run_dir = storage / executor.sha256_bytes(b"execution-one")
+            self.assertFalse(run_dir.exists())
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+            receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "complete")
+            self.assertEqual(fake.starts, 1)
+
     def test_cleanup_never_treats_unknown_inspection_failure_as_absence(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
@@ -874,6 +994,32 @@ class SupervisorMockTests(unittest.TestCase):
             self.assertEqual(fake.containers, {container, collector, keeper})
             self.assertEqual(fake.volumes, {volume, input_volume})
 
+    def test_idempotent_volume_substitution_is_rejected_before_child(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _SubstitutedVolumeDocker(docker_path, fixture.request, b"")
+            supervisor.docker = fake
+            with self.assertRaisesRegex(executor.PreflightError, "tmpfs/owner"):
+                supervisor.execute(fixture.bytes)
+            self.assertEqual(fake.starts, 0)
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
     def test_output_archive_checks_size_after_immediate_helper_exit(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
@@ -911,6 +1057,10 @@ class SupervisorMockTests(unittest.TestCase):
                     base / "output.tar",
                     1,
                 )
+            self.assertLessEqual(
+                (base / "output.tar").stat().st_size,
+                1 + 16 * 1024 * 1024 + 1,
+            )
 
     def test_full_run_rejects_final_burst_archive_and_cleans_every_resource(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -1020,6 +1170,70 @@ class SupervisorMockTests(unittest.TestCase):
             self.assertFalse(fake.containers)
             self.assertFalse(fake.volumes)
 
+    def test_attach_failure_without_proven_start_cannot_seal_complete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            empty_contract = {
+                "required_paths": [],
+                "allow_extra": False,
+                "max_files": 1,
+                "max_total_bytes": 4096,
+                "max_file_bytes": 4096,
+            }
+            fixture.execution["output_contract"] = empty_contract
+            fixture.command_record["execution"] = fixture.execution
+            registry_path = fixture.root / executor.REGISTRY_PATH
+            registry = json.loads(registry_path.read_text())
+            registry["commands"] = [fixture.command_record]
+            registry_path.write_bytes(executor.canonical_bytes(registry))
+            git(fixture.root, "add", executor.REGISTRY_PATH)
+            git(fixture.root, "commit", "-qm", "allow empty-output attack fixture")
+            fixture.request["authority"].update({
+                "commit": git(fixture.root, "rev-parse", "HEAD"),
+                "tree": git(fixture.root, "rev-parse", "HEAD^{tree}"),
+                "registry_sha256": executor.sha256_bytes(registry_path.read_bytes()),
+            })
+            fixture.request["command"].update({
+                "command_record_sha256": executor.sha256_bytes(
+                    executor.canonical_bytes(fixture.command_record)
+                ),
+                "output_contract": empty_contract,
+            })
+            digest = executor.request_digest(fixture.request)
+            fixture.request["request_id"] = digest
+            fixture.request["request_sha256"] = digest
+
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _AttachFailureDocker(
+                docker_path, fixture.request, make_tar([])
+            )
+            _container, output_volume = executor.deterministic_resource_names(
+                fixture.request
+            )
+            fake.volume_bytes[output_volume] = make_tar([])
+            supervisor.docker = fake
+            receipt = supervisor.execute(fixture.bytes)
+            self.assertEqual(receipt["state"], "failed")
+            self.assertIsNone(receipt["exit_status"])
+            self.assertIn("could not prove that the child ever started", receipt["error"])
+            self.assertFalse(receipt["credit"])
+            self.assertFalse(fake.containers)
+            self.assertFalse(fake.volumes)
+
     def test_prelaunch_cleanup_failure_keeps_recoverable_journal(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
@@ -1090,7 +1304,7 @@ class SupervisorMockTests(unittest.TestCase):
             ):
                 receipt = supervisor.execute(fixture.bytes)
             self.assertEqual(receipt["state"], "failed")
-            self.assertIn("stderr capture failed", receipt["error"])
+            self.assertIn("output helper capture failed", receipt["error"])
             self.assertIn(
                 "metadata unavailable",
                 receipt["output_helper_stderr"]["capture_error"],
@@ -1121,10 +1335,18 @@ class SupervisorMockTests(unittest.TestCase):
                 make_tar([("result.json", b'{"result":true}\n', "file")]),
             )
             supervisor.docker = fake
+            original_start = executor.threading.Thread.start
+
+            def fail_helper_start(thread):
+                if thread.name.startswith("foundation-lm-output-helper-"):
+                    raise OSError("injected thread-start failure")
+                return original_start(thread)
+
             with mock.patch.object(
                 executor.threading.Thread,
                 "start",
-                side_effect=OSError("injected thread-start failure"),
+                autospec=True,
+                side_effect=fail_helper_start,
             ):
                 receipt = supervisor.execute(fixture.bytes)
             self.assertEqual(receipt["state"], "failed")
@@ -1159,10 +1381,19 @@ class SupervisorMockTests(unittest.TestCase):
                 make_tar([("result.json", b'{"result":true}\n', "file")]),
             )
             supervisor.docker = fake
+            original_thread = executor.threading.Thread
+
+            def fail_helper_constructor(*args, **kwargs):
+                if str(kwargs.get("name", "")).startswith(
+                    "foundation-lm-output-helper-"
+                ):
+                    raise OSError("injected thread-constructor failure")
+                return original_thread(*args, **kwargs)
+
             with mock.patch.object(
                 executor.threading,
                 "Thread",
-                side_effect=OSError("injected thread-constructor failure"),
+                side_effect=fail_helper_constructor,
             ):
                 receipt = supervisor.execute(fixture.bytes)
             self.assertEqual(receipt["state"], "failed")
@@ -1284,6 +1515,18 @@ class SupervisorMockTests(unittest.TestCase):
             self.assertTrue(receipt["output_flooded"])
             self.assertEqual(receipt["stdout"]["bytes"], 64)
             self.assertEqual(receipt["stderr"]["bytes"], 64)
+            self.assertEqual(receipt["stdout"]["observed_bytes"], 270)
+            self.assertEqual(receipt["stderr"]["observed_bytes"], 206)
+            self.assertTrue(receipt["stdout"]["truncated"])
+            self.assertTrue(receipt["stderr"]["truncated"])
+            self.assertEqual(
+                receipt["stdout"]["full_sha256"],
+                executor.sha256_bytes(b"child stdout\n" + b"s" * 257),
+            )
+            self.assertEqual(
+                receipt["stderr"]["full_sha256"],
+                executor.sha256_bytes(b"child stderr\n" + b"e" * 193),
+            )
             self.assertFalse(fake.containers)
             self.assertFalse(fake.volumes)
 

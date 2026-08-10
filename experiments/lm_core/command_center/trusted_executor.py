@@ -138,6 +138,18 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _read_bounded_file(path: Path, limit: int, label: str) -> bytes:
+    """Read at most one finite artifact, rejecting recovery-time file growth."""
+    try:
+        with path.open("rb") as handle:
+            data = handle.read(limit + 1)
+    except OSError as exc:
+        raise ExecutorError(f"could not read {label}: {exc}") from exc
+    if len(data) > limit:
+        raise ExecutorError(f"{label} exceeds its {limit}-byte retention limit")
+    return data
+
+
 def _exact_keys(value: Any, expected: frozenset[str], label: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise PreflightError(f"{label} must be an object")
@@ -1185,6 +1197,91 @@ class TrustedExecutor:
             f"proof: exit={completed.returncode} output={output[:2048].strip()!r}"
         )
 
+    def _child_terminal_result(self, name: str) -> int:
+        """Prove the child started and reached Docker's terminal exited state."""
+        completed = self.docker.run([
+            "container", "inspect", "--format",
+            "{{.State.Status}}\t{{.State.StartedAt}}\t{{.State.ExitCode}}",
+            name,
+        ], check=False)
+        if completed.returncode != 0:
+            output = b"".join(
+                value for value in (completed.stdout, completed.stderr)
+                if isinstance(value, bytes)
+            ).decode("utf-8", "replace")
+            raise ExecutorError(
+                "Docker could not prove the child terminal state: "
+                f"exit={completed.returncode} output={output[:2048].strip()!r}"
+            )
+        try:
+            rendered = completed.stdout.decode("utf-8").rstrip("\r\n")
+        except UnicodeDecodeError as exc:
+            raise ExecutorError("Docker child terminal state was not UTF-8") from exc
+        fields = rendered.split("\t")
+        if len(fields) != 3:
+            raise ExecutorError("Docker child terminal state had an ambiguous shape")
+        status, started_at, exit_text = fields
+        if status != "exited":
+            raise ExecutorError(
+                f"Docker child did not reach the exact exited state: {status!r}"
+            )
+        if not started_at or started_at.startswith("0001-01-01T00:00:00"):
+            raise ExecutorError("Docker could not prove that the child ever started")
+        try:
+            exit_status = int(exit_text)
+        except ValueError as exc:
+            raise ExecutorError("Docker child exit status was malformed") from exc
+        if not 0 <= exit_status <= 255:
+            raise ExecutorError("Docker child exit status was outside the byte range")
+        return exit_status
+
+    def _verify_tmpfs_volume(
+        self,
+        request: Mapping[str, Any],
+        name: str,
+        *,
+        input_volume: bool,
+    ) -> None:
+        """Reject idempotent-create substitution with a non-tmpfs volume."""
+        completed = self.docker.run(["volume", "inspect", name], check=False)
+        if completed.returncode != 0:
+            raise PreflightError(f"Docker could not inspect newly created volume {name}")
+        try:
+            inspected = json.loads(
+                completed.stdout.decode("utf-8"),
+                object_pairs_hook=_reject_duplicate_pairs,
+                parse_constant=_reject_nonfinite,
+            )
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise PreflightError("Docker returned invalid volume inspection JSON") from exc
+        if not isinstance(inspected, list) or len(inspected) != 1:
+            raise PreflightError("Docker volume inspection had an ambiguous shape")
+        record = inspected[0]
+        if not isinstance(record, dict):
+            raise PreflightError("Docker volume inspection record is not an object")
+        if input_volume:
+            payload_bytes = sum(
+                binding["bytes"] for binding in request["command"]["input_bindings"]
+            )
+            size = max(16 * 1024 * 1024, payload_bytes * 4 + 1024 * 1024)
+            option_text = f"size={size},uid=0,gid=0,mode=0755"
+        else:
+            size = request["command"]["output_contract"]["max_total_bytes"]
+            option_text = f"size={size},uid=65532,gid=65532,mode=0700"
+        expected_options = {
+            "type": "tmpfs",
+            "device": "tmpfs",
+            "o": option_text,
+        }
+        if (
+            record.get("Name") != name
+            or record.get("Driver") != "local"
+            or record.get("Options") != expected_options
+        ):
+            raise PreflightError(
+                "newly created volume differs from the exact tmpfs/owner contract"
+            )
+
     def _cleanup(
         self, container: str, volume: str, input_volume: str, collector: str,
         keeper: str,
@@ -1244,69 +1341,160 @@ class TrustedExecutor:
     def _wait_attached(
         self, container: str, stdout_path: Path, stderr_path: Path,
         timeout_seconds: int, keeper: str,
-    ) -> tuple[bool, bool]:
-        with stdout_path.open("wb") as stdout, stderr_path.open("wb") as stderr:
-            process = self.docker.popen(["start", "--attach", container], stdout=stdout, stderr=stderr)
+    ) -> tuple[bool, bool, int]:
+        captures: dict[str, dict[str, Any]] = {
+            "stdout": {
+                "observed_bytes": 0,
+                "sha256": hashlib.sha256(),
+                "retained": bytearray(),
+                "truncated": False,
+                "error": None,
+            },
+            "stderr": {
+                "observed_bytes": 0,
+                "sha256": hashlib.sha256(),
+                "retained": bytearray(),
+                "truncated": False,
+                "error": None,
+            },
+        }
+
+        def drain(stream: BinaryIO, capture: dict[str, Any]) -> None:
+            try:
+                while True:
+                    chunk = stream.read(64 * 1024)
+                    if not chunk:
+                        break
+                    capture["observed_bytes"] += len(chunk)
+                    capture["sha256"].update(chunk)
+                    remaining = max(
+                        0, DEFAULT_LOG_LIMIT_BYTES - len(capture["retained"])
+                    )
+                    if remaining:
+                        capture["retained"].extend(chunk[:remaining])
+                    if len(chunk) > remaining:
+                        capture["truncated"] = True
+            except BaseException as exc:
+                capture["error"] = f"{type(exc).__name__}: {exc}"
+
+        process = self.docker.popen(
+            ["start", "--attach", container],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        threads: list[threading.Thread] = []
+        started_threads: list[threading.Thread] = []
+        timed_out = False
+        flooded = False
+        operation_error: BaseException | None = None
+        try:
+            if process.stdout is None or process.stderr is None:
+                raise ExecutorError("Docker attach lacks bounded stdout/stderr pipes")
+            threads = [
+                threading.Thread(
+                    target=drain,
+                    args=(process.stdout, captures["stdout"]),
+                    name="foundation-lm-child-stdout",
+                    daemon=True,
+                ),
+                threading.Thread(
+                    target=drain,
+                    args=(process.stderr, captures["stderr"]),
+                    name="foundation-lm-child-stderr",
+                    daemon=True,
+                ),
+            ]
+            for thread in threads:
+                thread.start()
+                started_threads.append(thread)
             deadline = time.monotonic() + timeout_seconds
             next_keeper_check = 0.0
-            timed_out = False
-            flooded = False
+            while process.poll() is None:
+                now = time.monotonic()
+                if now >= next_keeper_check:
+                    if self._container_state(keeper) != "running":
+                        raise ExecutorError(
+                            "volume keeper stopped while the child was running"
+                        )
+                    next_keeper_check = now + 1.0
+                if now >= deadline:
+                    timed_out = True
+                    self.docker.run(["container", "kill", container], check=False)
+                    break
+                if any(
+                    capture["observed_bytes"] > DEFAULT_LOG_LIMIT_BYTES
+                    for capture in captures.values()
+                ):
+                    flooded = True
+                    self.docker.run(["container", "kill", container], check=False)
+                    break
+                if any(capture["error"] for capture in captures.values()):
+                    raise ExecutorError("bounded child-log capture failed")
+                time.sleep(0.05)
+        except BaseException as exc:
+            operation_error = exc
+            self.docker.run(["container", "kill", container], check=False)
+        finally:
+            if process.poll() is None:
+                process.kill()
             try:
-                while process.poll() is None:
-                    now = time.monotonic()
-                    if now >= next_keeper_check:
-                        if self._container_state(keeper) != "running":
-                            self.docker.run(["container", "kill", container], check=False)
-                            raise ExecutorError(
-                                "volume keeper stopped while the child was running"
-                            )
-                        next_keeper_check = now + 1.0
-                    if now >= deadline:
-                        timed_out = True
-                        self.docker.run(["container", "kill", container], check=False)
-                        break
-                    stdout.flush()
-                    stderr.flush()
-                    if (
-                        stdout.tell() > DEFAULT_LOG_LIMIT_BYTES
-                        or stderr.tell() > DEFAULT_LOG_LIMIT_BYTES
-                    ):
-                        flooded = True
-                        self.docker.run(["container", "kill", container], check=False)
-                        break
-                    time.sleep(0.05)
-            except BaseException:
-                self.docker.run(["container", "kill", container], check=False)
-                if process.poll() is None:
-                    process.kill()
-                raise
-            finally:
-                try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait(timeout=10)
-            stdout.flush()
-            stderr.flush()
-            stdout_size = os.fstat(stdout.fileno()).st_size
-            stderr_size = os.fstat(stderr.fileno()).st_size
-            if stdout_size > DEFAULT_LOG_LIMIT_BYTES:
-                flooded = True
-                os.ftruncate(stdout.fileno(), DEFAULT_LOG_LIMIT_BYTES)
-            if stderr_size > DEFAULT_LOG_LIMIT_BYTES:
-                flooded = True
-                os.ftruncate(stderr.fileno(), DEFAULT_LOG_LIMIT_BYTES)
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=10)
+            for index, stream in enumerate((process.stdout, process.stderr)):
+                thread = threads[index] if index < len(threads) else None
+                if thread is not None and thread in started_threads:
+                    thread.join(timeout=10)
+                    if thread.is_alive() and stream is not None:
+                        stream.close()
+                        thread.join(timeout=10)
+                elif stream is not None:
+                    stream.close()
+            flooded = flooded or any(
+                capture["truncated"]
+                or capture["observed_bytes"] > DEFAULT_LOG_LIMIT_BYTES
+                for capture in captures.values()
+            )
+
+        persistence_errors: list[str] = []
+        for label, path in (("stdout", stdout_path), ("stderr", stderr_path)):
+            capture = captures[label]
             try:
-                os.fsync(stdout.fileno())
-                os.fsync(stderr.fileno())
-            except OSError as exc:
-                raise LogCollectionError(
-                    f"failed to durably retain bounded child logs: {exc}",
-                    flooded=flooded,
-                ) from exc
+                _write_new(path, bytes(capture["retained"]), 0o600)
+                _atomic_journal(path.with_name(f"{path.name}.json"), {
+                    "schema_version": 1,
+                    "observed_bytes": capture["observed_bytes"],
+                    "full_sha256": capture["sha256"].hexdigest(),
+                    "truncated": capture["truncated"],
+                    "capture_error": capture["error"],
+                })
+            except BaseException as exc:
+                persistence_errors.append(f"{label}: {type(exc).__name__}: {exc}")
+        if operation_error is not None or persistence_errors:
+            details = []
+            if operation_error is not None:
+                details.append(
+                    f"{type(operation_error).__name__}: {operation_error}"
+                )
+            details.extend(persistence_errors)
+            raise LogCollectionError(
+                "bounded child-log collection failed: " + "; ".join(details),
+                flooded=flooded,
+            ) from operation_error
         if self._container_state(keeper) != "running":
             raise ExecutorError("volume keeper stopped before child collection")
-        return timed_out, flooded
+        exit_status = self._child_terminal_result(container)
+        if (
+            not timed_out
+            and not flooded
+            and process.returncode != exit_status
+        ):
+            raise ExecutorError(
+                "Docker attach status disagreed with the proven child exit status: "
+                f"attach={process.returncode} child={exit_status}"
+            )
+        return timed_out, flooded, exit_status
 
     def _copy_output_archive(
         self, volume: str, collector: str, keeper: str, path: Path, max_bytes: int
@@ -1316,7 +1504,14 @@ class TrustedExecutor:
         )
         helper_stderr_path = path.with_name("output-helper.stderr")
         helper_stderr_meta_path = path.with_name("output-helper.stderr.json")
+        archive_limit = max_bytes + 16 * 1024 * 1024
         capture: dict[str, Any] = {
+            "bytes": 0,
+            "sha256": hashlib.sha256(),
+            "truncated": False,
+            "error": None,
+        }
+        archive_capture: dict[str, Any] = {
             "bytes": 0,
             "sha256": hashlib.sha256(),
             "truncated": False,
@@ -1325,7 +1520,7 @@ class TrustedExecutor:
 
         def drain_helper_stderr(stream: BinaryIO) -> None:
             try:
-                with helper_stderr_path.open("wb") as diagnostic:
+                with helper_stderr_path.open("xb") as diagnostic:
                     while True:
                         chunk = stream.read(64 * 1024)
                         if not chunk:
@@ -1341,78 +1536,104 @@ class TrustedExecutor:
                     os.fsync(diagnostic.fileno())
             except BaseException as exc:
                 capture["error"] = f"{type(exc).__name__}: {exc}"
+
+        def drain_archive(stream: BinaryIO) -> None:
+            try:
+                with path.open("xb") as output:
+                    while True:
+                        chunk = stream.read(64 * 1024)
+                        if not chunk:
+                            break
+                        archive_capture["bytes"] += len(chunk)
+                        archive_capture["sha256"].update(chunk)
+                        remaining = max(0, archive_limit + 1 - output.tell())
+                        if remaining:
+                            output.write(chunk[:remaining])
+                        if len(chunk) > remaining:
+                            archive_capture["truncated"] = True
+                    output.flush()
+                    os.fsync(output.fileno())
+            except BaseException as exc:
+                archive_capture["error"] = f"{type(exc).__name__}: {exc}"
+
         collection_error: BaseException | None = None
-        reader: threading.Thread | None = None
+        readers: list[threading.Thread] = []
+        started_readers: list[threading.Thread] = []
         process: subprocess.Popen[bytes] | None = None
         try:
-            with path.open("wb") as output:
-                process = self.docker.popen(
-                    archive_argv[1:], stdout=output,
-                    stderr=subprocess.PIPE,
-                )
-                reader_started = False
-                try:
-                    if process.stderr is None:
-                        raise OutputViolation(
-                            "Docker output helper lacks a bounded stderr pipe"
-                        )
-                    reader = threading.Thread(
+            process = self.docker.popen(
+                archive_argv[1:],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            try:
+                if process.stdout is None or process.stderr is None:
+                    raise OutputViolation(
+                        "Docker output helper lacks bounded stdout/stderr pipes"
+                    )
+                readers = [
+                    threading.Thread(
+                        target=drain_archive,
+                        args=(process.stdout,),
+                        name="foundation-lm-output-helper-archive",
+                        daemon=True,
+                    ),
+                    threading.Thread(
                         target=drain_helper_stderr,
                         args=(process.stderr,),
                         name="foundation-lm-output-helper-stderr",
                         daemon=True,
-                    )
+                    ),
+                ]
+                for reader in readers:
                     reader.start()
-                    reader_started = True
-                    deadline = time.monotonic() + 120
-                    while process.poll() is None:
-                        output.flush()
-                        if output.tell() > max_bytes + 16 * 1024 * 1024:
-                            process.kill()
-                            raise OutputViolation(
-                                "Docker output archive exceeds its declared byte budget"
-                            )
-                        if capture["bytes"] > HELPER_LOG_LIMIT_BYTES:
-                            process.kill()
-                            raise OutputViolation(
-                                "Docker output helper exceeded its stderr byte limit"
-                            )
-                        if capture["error"]:
-                            process.kill()
-                            raise OutputViolation(
-                                "Docker output helper stderr capture failed"
-                            )
-                        if self._container_state(keeper) != "running":
-                            process.kill()
-                            raise OutputViolation(
-                                "volume keeper stopped during output collection"
-                            )
-                        if time.monotonic() > deadline:
-                            process.kill()
-                            raise OutputViolation("Docker output archive collection timed out")
-                        time.sleep(0.05)
-                finally:
-                    if process.poll() is None:
-                        process.kill()
-                    try:
-                        process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait(timeout=10)
-                    if reader_started and reader is not None:
-                        reader.join(timeout=10)
-                    elif process.stderr is not None:
-                        process.stderr.close()
+                    started_readers.append(reader)
+                deadline = time.monotonic() + 120
+                while process.poll() is None:
                     if (
-                        reader_started
-                        and reader is not None
-                        and reader.is_alive()
-                        and process.stderr is not None
+                        archive_capture["bytes"] > archive_limit
+                        or archive_capture["truncated"]
                     ):
-                        process.stderr.close()
+                        process.kill()
+                        raise OutputViolation(
+                            "Docker output archive exceeds its declared byte budget"
+                        )
+                    if capture["bytes"] > HELPER_LOG_LIMIT_BYTES:
+                        process.kill()
+                        raise OutputViolation(
+                            "Docker output helper exceeded its stderr byte limit"
+                        )
+                    if capture["error"] or archive_capture["error"]:
+                        process.kill()
+                        raise OutputViolation("Docker output helper capture failed")
+                    if self._container_state(keeper) != "running":
+                        process.kill()
+                        raise OutputViolation(
+                            "volume keeper stopped during output collection"
+                        )
+                    if time.monotonic() > deadline:
+                        process.kill()
+                        raise OutputViolation(
+                            "Docker output archive collection timed out"
+                        )
+                    time.sleep(0.05)
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=10)
+                for index, stream in enumerate((process.stdout, process.stderr)):
+                    reader = readers[index] if index < len(readers) else None
+                    if reader is not None and reader in started_readers:
                         reader.join(timeout=10)
-                    output.flush()
-                    os.fsync(output.fileno())
+                        if reader.is_alive() and stream is not None:
+                            stream.close()
+                            reader.join(timeout=10)
+                    elif stream is not None:
+                        stream.close()
         except BaseException as exc:
             collection_error = exc
         metadata = {
@@ -1434,19 +1655,27 @@ class TrustedExecutor:
             )
         if collection_error is not None:
             raise collection_error
-        assert reader is not None and process is not None
-        if reader.is_alive() or capture["error"]:
+        assert process is not None
+        if any(reader.is_alive() for reader in readers):
+            raise OutputViolation("Docker output helper pipe reader did not terminate")
+        if capture["error"] or archive_capture["error"]:
             raise OutputViolation(
-                f"Docker output helper stderr capture failed: {capture['error']!r}"
+                "Docker output helper capture failed: "
+                f"archive={archive_capture['error']!r} stderr={capture['error']!r}"
             )
         if self._container_state(keeper) != "running":
             raise OutputViolation("volume keeper stopped before output collection completed")
-        archive_limit = max_bytes + 16 * 1024 * 1024
-        if path.stat().st_size > archive_limit:
+        if (
+            archive_capture["bytes"] > archive_limit
+            or archive_capture["truncated"]
+            or path.stat().st_size > archive_limit
+        ):
             raise OutputViolation("Docker output archive exceeds its declared byte budget")
         if capture["bytes"] > HELPER_LOG_LIMIT_BYTES or capture["truncated"]:
             raise OutputViolation("Docker output helper exceeded its stderr byte limit")
-        helper_error = helper_stderr_path.read_bytes()
+        helper_error = _read_bounded_file(
+            helper_stderr_path, HELPER_LOG_LIMIT_BYTES, "output-helper stderr"
+        )
         if process.returncode != 0:
             rendered = helper_error[:2048].decode("utf-8", "replace").strip()
             raise OutputViolation(
@@ -1475,8 +1704,88 @@ class TrustedExecutor:
         cleanup: Mapping[str, Any], error: str | None, recovered: bool,
         create_argv: Sequence[str],
     ) -> dict[str, Any]:
-        stdout_bytes = stdout_path.read_bytes() if stdout_path.exists() else b""
-        stderr_bytes = stderr_path.read_bytes() if stderr_path.exists() else b""
+        stdout_bytes = (
+            _read_bounded_file(stdout_path, DEFAULT_LOG_LIMIT_BYTES, "child stdout")
+            if stdout_path.exists()
+            else b""
+        )
+        stderr_bytes = (
+            _read_bounded_file(stderr_path, DEFAULT_LOG_LIMIT_BYTES, "child stderr")
+            if stderr_path.exists()
+            else b""
+        )
+
+        def child_log_descriptor(path: Path, retained: bytes) -> dict[str, Any]:
+            metadata_path = path.with_name(f"{path.name}.json")
+            metadata: dict[str, Any] = {
+                "schema_version": 1,
+                "observed_bytes": len(retained),
+                "full_sha256": sha256_bytes(retained),
+                "truncated": False,
+                "capture_error": (
+                    "child-log metadata absent; full observation is unverified"
+                    if path.exists() and not metadata_path.exists()
+                    else None
+                ),
+            }
+            if metadata_path.exists():
+                try:
+                    if metadata_path.stat().st_size > 64 * 1024:
+                        raise ExecutorError("child-log metadata exceeds 65536 bytes")
+                    candidate = strict_json(
+                        metadata_path.read_bytes(), "child-log metadata"
+                    )
+                    if not isinstance(candidate, dict) or set(candidate) != {
+                        "schema_version", "observed_bytes", "full_sha256",
+                        "truncated", "capture_error",
+                    }:
+                        raise ExecutorError("child-log metadata keys drifted")
+                    if (
+                        candidate.get("schema_version") != 1
+                        or isinstance(candidate.get("observed_bytes"), bool)
+                        or not isinstance(candidate.get("observed_bytes"), int)
+                        or candidate["observed_bytes"] < len(retained)
+                        or not isinstance(candidate.get("full_sha256"), str)
+                        or not SHA256_RE.fullmatch(candidate["full_sha256"])
+                        or not isinstance(candidate.get("truncated"), bool)
+                        or not (
+                            candidate.get("capture_error") is None
+                            or isinstance(candidate.get("capture_error"), str)
+                        )
+                    ):
+                        raise ExecutorError("child-log metadata values are invalid")
+                    if not candidate["truncated"] and (
+                        candidate["observed_bytes"] != len(retained)
+                        or candidate["full_sha256"] != sha256_bytes(retained)
+                    ):
+                        raise ExecutorError(
+                            "complete child-log metadata differs from retained bytes"
+                        )
+                    if candidate["truncated"] and (
+                        candidate["observed_bytes"] <= len(retained)
+                        or len(retained) != DEFAULT_LOG_LIMIT_BYTES
+                    ):
+                        raise ExecutorError(
+                            "truncated child-log metadata is internally inconsistent"
+                        )
+                    metadata = candidate
+                except (ExecutorError, OSError, KeyError, TypeError, ValueError) as exc:
+                    metadata["capture_error"] = (
+                        "child-log metadata unavailable: "
+                        f"{type(exc).__name__}: {exc}"
+                    )
+            return {
+                "path": path.name,
+                "bytes": len(retained),
+                "sha256": sha256_bytes(retained),
+                "observed_bytes": metadata["observed_bytes"],
+                "full_sha256": metadata["full_sha256"],
+                "truncated": metadata["truncated"],
+                "capture_error": metadata["capture_error"],
+            }
+
+        stdout_descriptor = child_log_descriptor(stdout_path, stdout_bytes)
+        stderr_descriptor = child_log_descriptor(stderr_path, stderr_bytes)
         helper_stderr_path = stdout_path.with_name("output-helper.stderr")
         helper_stderr_meta_path = stdout_path.with_name("output-helper.stderr.json")
         helper_stderr_bytes = b""
@@ -1587,8 +1896,8 @@ class TrustedExecutor:
             "started_at": started_at, "ended_at": ended_at,
             "state": state, "exit_status": exit_status, "timed_out": timed_out,
             "output_flooded": flooded, "recovered": recovered,
-            "stdout": {"path": "stdout.bin", "bytes": len(stdout_bytes), "sha256": sha256_bytes(stdout_bytes)},
-            "stderr": {"path": "stderr.bin", "bytes": len(stderr_bytes), "sha256": sha256_bytes(stderr_bytes)},
+            "stdout": stdout_descriptor,
+            "stderr": stderr_descriptor,
             "output_helper_stderr": {
                 "path": "output-helper.stderr",
                 "present": helper_stderr_path.exists(),
@@ -1656,8 +1965,6 @@ class TrustedExecutor:
                     "deterministic Docker resources already exist without their operation journal"
                 )
 
-            run_dir.mkdir(mode=0o700)
-            _write_new(run_dir / "request.json", request_bytes, 0o444)
             journal_path = run_dir / "journal.json"
             journal = {
                 "schema_version": 1, "request_sha256": request["request_sha256"],
@@ -1667,7 +1974,19 @@ class TrustedExecutor:
                 "child_started": False,
                 "state": "preparing", "updated_at": utc_now(),
             }
-            _atomic_journal(journal_path, journal)
+            created_run_dir = False
+            try:
+                run_dir.mkdir(mode=0o700)
+                created_run_dir = True
+                _write_new(run_dir / "request.json", request_bytes, 0o444)
+                _atomic_journal(journal_path, journal)
+            except BaseException:
+                cleanup = self._cleanup(
+                    container, volume, input_volume, collector, keeper
+                )
+                if created_run_dir and not cleanup["errors"]:
+                    shutil.rmtree(run_dir, ignore_errors=False)
+                raise
 
             stdout_path = run_dir / "stdout.bin"
             stderr_path = run_dir / "stderr.bin"
@@ -1694,9 +2013,15 @@ class TrustedExecutor:
                 self.docker.run(build_volume_create_argv(
                     self.docker_binary, request, volume,
                 )[1:])
+                self._verify_tmpfs_volume(
+                    request, volume, input_volume=False
+                )
                 self.docker.run(build_input_volume_create_argv(
                     self.docker_binary, request, input_volume,
                 )[1:])
+                self._verify_tmpfs_volume(
+                    request, input_volume, input_volume=True
+                )
                 keeper_argv = build_volume_keeper_argv(
                     self.docker_binary, keeper, input_volume, volume,
                 )
@@ -1747,17 +2072,10 @@ class TrustedExecutor:
                 child_started = True
                 journal.update({"state": "running", "child_started": True, "started_at": started_at, "updated_at": started_at})
                 _atomic_journal(journal_path, journal)
-                timed_out, flooded = self._wait_attached(
+                timed_out, flooded, exit_status = self._wait_attached(
                     container, stdout_path, stderr_path,
                     request["command"]["timeout_seconds"], keeper,
                 )
-                inspected = self.docker.run([
-                    "container", "inspect", "--format", "{{.State.ExitCode}}", container,
-                ])
-                try:
-                    exit_status = int(inspected.stdout.decode().strip())
-                except ValueError as exc:
-                    raise ExecutorError("Docker returned a malformed child exit status") from exc
                 output_inventory: list[dict[str, Any]] = []
                 error: str | None = None
                 if not timed_out and not flooded:
@@ -1965,7 +2283,37 @@ class TrustedExecutor:
                     )
             seal_tree(run_dir)
             return receipt
-        journal = strict_json((run_dir / "journal.json").read_bytes(), "operation journal")
+        journal_path = run_dir / "journal.json"
+        if not journal_path.is_file():
+            stored_request_path = run_dir / "request.json"
+            if not stored_request_path.is_file():
+                raise ExecutorError(
+                    "journal-less run directory also lacks its exact stored request"
+                )
+            stored_request = strict_json(
+                stored_request_path.read_bytes(), "stored interrupted request"
+            )
+            if (
+                not isinstance(stored_request, dict)
+                or stored_request.get("request_sha256") != request["request_sha256"]
+                or canonical_bytes(stored_request) != request_bytes
+            ):
+                raise ExecutorError(
+                    "journal-less run directory belongs to a different request"
+                )
+            cleanup = self._cleanup(
+                container, volume, input_volume, collector, keeper
+            )
+            if cleanup["errors"]:
+                raise ExecutorError(
+                    "journal-less pre-launch recovery cannot prove resource absence: "
+                    f"{cleanup}"
+                )
+            shutil.rmtree(run_dir)
+            raise ExecutorError(
+                "journal-less pre-launch operation was rolled back; no child ran"
+            )
+        journal = strict_json(journal_path.read_bytes(), "operation journal")
         if journal.get("request_sha256") != request["request_sha256"]:
             raise ExecutorError("recovery request differs from the interrupted operation")
         if not journal.get("child_started"):
