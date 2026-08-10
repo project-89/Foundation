@@ -15,8 +15,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import json
 import os
+import re
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -61,7 +64,11 @@ RECORD_KIND = "lm_core_retention_static_k_v1_6_record"
 AUTHORITY = "development_only_no_claim_rung_or_integration_credit"
 ROOT = Path(__file__).resolve().parents[3]
 LM_CORE = Path(__file__).resolve().parents[1]
-SCORING_SEEDS = frozenset({1618033, 2718281, 1414213})
+BURNED_QUALIFICATION_SEED = 1729
+EXECUTION_GRANT_KIND = "lm_core_retention_scoring_execution_grant_v1_7"
+GLOBAL_TERMINAL_KIND = "lm_core_retention_global_terminal_v1_7"
+CONSUMPTION_KIND = "lm_core_retention_seed_consumption_v1_7"
+HEX_OBJECT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 ORGAN_CLOCKS = {
     "BODY": frozenset({"C0", "C2", "C4"}),
     "RETENTION": frozenset({"C2", "C4"}),
@@ -258,20 +265,377 @@ def _matrix_rows(value: Any) -> list[list[float]]:
     return [[float(item) for item in row] for row in matrix.tolist()]
 
 
-def build_seed_record(
+def _exact_keys(value: Any, expected: set[str], label: str) -> dict[str, Any]:
+    if not isinstance(value, dict) or set(value) != expected:
+        raise RetentionSeamError(f"{label} has an unexpected shape")
+    return value
+
+
+def _read_capability(descriptor: int) -> bytes:
+    if type(descriptor) is not int or descriptor < 3:
+        raise RetentionSeamError("authorization descriptor is invalid")
+    chunks: list[bytes] = []
+    try:
+        while True:
+            chunk = os.read(descriptor, 64)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            if sum(map(len, chunks)) > 32:
+                raise RetentionSeamError("authorization capability has the wrong length")
+    except OSError as error:
+        raise RetentionSeamError("authorization capability could not be read") from error
+    finally:
+        try:
+            os.close(descriptor)
+        except OSError:
+            pass
+    capability = b"".join(chunks)
+    if len(capability) != 32:
+        raise RetentionSeamError("authorization capability has the wrong length")
+    return capability
+
+
+def _authorize_scoring_execution_core(
+    *,
+    grant_path: Path,
+    authorization_fd: int,
+    manifest_path: Path,
+    output_path: Path,
+    process_nonce: str,
+) -> dict[str, Any]:
+    """Consume one runner-issued ordinal before any scientific input is made.
+
+    This is a same-host trusted-process custody boundary, not protection from a
+    hostile same-UID debugger.  The capability is inherited over an anonymous
+    descriptor and is never placed in argv, the environment, or a receipt.
+    """
+
+    grant_raw = grant_path.read_bytes()
+    grant = _strict_json_line(grant_raw, "execution grant")
+    _exact_keys(
+        grant,
+        {
+            "schema_version",
+            "kind",
+            "authority",
+            "purpose",
+            "seed",
+            "ordinal",
+            "process_nonce",
+            "issuer_pid",
+            "head",
+            "tree",
+            "source_cohort_sha256",
+            "cohort_id",
+            "manifest_sha256",
+            "manifest_path",
+            "qualification_receipt_path",
+            "qualification_evidence_path",
+            "qualification_fixture_path",
+            "built_review_receipt_path",
+            "global_claim_path",
+            "global_claim_sha256",
+            "output_path",
+            "capability_root_sha256",
+            "grant_hmac_sha256",
+        },
+        "execution grant",
+    )
+    if (
+        grant["schema_version"] != 1
+        or grant["kind"] != EXECUTION_GRANT_KIND
+        or grant["authority"] != "single_seed_execution_only_no_credit"
+        or grant["purpose"] != "scoring"
+        or type(grant["seed"]) is not int
+        or grant["seed"] < 0
+        or type(grant["ordinal"]) is not int
+        or not 0 <= grant["ordinal"] < 3
+        or grant["process_nonce"] != process_nonce
+        or type(grant["issuer_pid"]) is not int
+        or grant["issuer_pid"] != os.getppid()
+        or any(
+            not isinstance(grant[key], str) or HEX64.fullmatch(grant[key]) is None
+            for key in (
+                "source_cohort_sha256",
+                "cohort_id",
+                "manifest_sha256",
+                "global_claim_sha256",
+                "capability_root_sha256",
+                "grant_hmac_sha256",
+            )
+        )
+        or any(
+            not isinstance(grant[key], str) or HEX_OBJECT.fullmatch(grant[key]) is None
+            for key in ("head", "tree")
+        )
+        or any(
+            not isinstance(grant[key], str) or not grant[key]
+            for key in (
+                "manifest_path",
+                "qualification_receipt_path",
+                "qualification_evidence_path",
+                "qualification_fixture_path",
+                "built_review_receipt_path",
+                "global_claim_path",
+                "output_path",
+            )
+        )
+    ):
+        raise RetentionSeamError("execution grant identity is invalid")
+    capability = _read_capability(authorization_fd)
+    if sha256_bytes(capability) != grant["capability_root_sha256"]:
+        raise RetentionSeamError("execution capability does not match its grant")
+    grant_substance = dict(grant)
+    asserted_hmac = grant_substance.pop("grant_hmac_sha256")
+    if not hmac.compare_digest(
+        asserted_hmac,
+        hmac.new(capability, canonical_bytes(grant_substance), hashlib.sha256).hexdigest(),
+    ):
+        raise RetentionSeamError("execution grant was not issued by the cohort claimant")
+    if output_path.resolve(strict=False) != Path(grant["output_path"]):
+        raise RetentionSeamError("execution grant output path mismatch")
+    if Path(grant["manifest_path"]) != manifest_path.resolve():
+        raise RetentionSeamError("execution grant manifest path mismatch")
+    if sha256_bytes(manifest_path.read_bytes()) != grant["manifest_sha256"]:
+        raise RetentionSeamError("execution grant manifest mismatch")
+
+    # Re-run the exact official gate in this child.  A caller-authored grant is
+    # therefore insufficient: the exact clean R→Q→M ancestry and all committed
+    # qualification evidence must independently validate before seed use.
+    from . import retention_cohort_runner as official
+
+    gate = official._validate_execution_gate(
+        Path(grant["manifest_path"]),
+        Path(grant["qualification_receipt_path"]),
+        Path(grant["qualification_evidence_path"]),
+        Path(grant["qualification_fixture_path"]),
+        Path(grant["built_review_receipt_path"]),
+    )
+    if (
+        gate.head != grant["head"]
+        or gate.tree != grant["tree"]
+        or gate.manifest_identity["sha256"] != grant["manifest_sha256"]
+        or sha256_bytes(canonical_bytes(gate.manifest["sources"]))
+        != grant["source_cohort_sha256"]
+        or official.SCORING_SEEDS[grant["ordinal"]] != grant["seed"]
+        or official.scientific_cohort_id() != grant["cohort_id"]
+    ):
+        raise RetentionSeamError("execution grant disagrees with the official frozen gate")
+    head = gate.head
+    tree = gate.tree
+
+    claim_path = Path(grant["global_claim_path"])
+    if (
+        claim_path != official._global_claim_path()
+        or not claim_path.is_absolute()
+        or claim_path.is_symlink()
+    ):
+        raise RetentionSeamError("global claim path is not canonical")
+    claim_raw = claim_path.read_bytes()
+    if sha256_bytes(claim_raw) != grant["global_claim_sha256"]:
+        raise RetentionSeamError("global claim changed before seed consumption")
+    claim = _strict_json_line(claim_raw, "global claim")
+    if (
+        claim.get("kind") != official.GLOBAL_CLAIM_KIND
+        or claim.get("phase") != "claimed_incomplete"
+        or claim.get("default_outcome_token") != "RUN_INVALID"
+        or claim.get("cohort_id") != grant["cohort_id"]
+        or claim.get("head") != head
+        or claim.get("tree") != tree
+        or claim.get("output_directory") != str(output_path.parents[1])
+        or claim.get("capability_root_sha256") != grant["capability_root_sha256"]
+        or claim.get("scoring_seed_tuple_sha256")
+        != sha256_bytes(canonical_bytes(official.SCORING_SEEDS))
+    ):
+        raise RetentionSeamError("global claim does not authorize this execution")
+
+    consumption_path = claim_path.with_name(
+        f"{grant['cohort_id']}.seed-{grant['ordinal']}.consumed.json"
+    )
+    consumption = {
+        "schema_version": 1,
+        "kind": CONSUMPTION_KIND,
+        "authority": "single_seed_execution_only_no_credit",
+        "cohort_id": grant["cohort_id"],
+        "ordinal": grant["ordinal"],
+        "seed": grant["seed"],
+        "grant_sha256": sha256_bytes(grant_raw),
+        "capability_root_sha256": grant["capability_root_sha256"],
+        "process_nonce": process_nonce,
+        "consumer_pid": os.getpid(),
+    }
+    raw = canonical_bytes(consumption) + b"\n"
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        descriptor = os.open(consumption_path, flags, 0o444)
+    except OSError as error:
+        raise RetentionSeamError("seed ordinal was already consumed or cannot be claimed") from error
+    with os.fdopen(descriptor, "wb") as handle:
+        os.fchmod(handle.fileno(), 0o444)
+        handle.write(raw)
+        handle.flush()
+        os.fsync(handle.fileno())
+    consumption_mode = consumption_path.stat(follow_symlinks=False).st_mode
+    if (
+        not stat.S_ISREG(consumption_mode)
+        or stat.S_IMODE(consumption_mode) != 0o444
+    ):
+        raise RetentionSeamError("seed consumption receipt is not a regular file")
+    return {
+        "seed": grant["seed"],
+        "ordinal": grant["ordinal"],
+        "process_nonce": process_nonce,
+        "manifest_path": manifest_path.resolve(),
+        "grant_path": grant_path.resolve(),
+        "grant_sha256": sha256_bytes(grant_raw),
+        "consumption_path": consumption_path,
+        "consumption_sha256": sha256_bytes(raw),
+        "cohort_id": grant["cohort_id"],
+        "capability_root_sha256": grant["capability_root_sha256"],
+    }
+
+
+def _make_execution_authorization_boundary():
+    """Create an opaque, identity-bound, single-use authorization boundary.
+
+    Ordinary callers can invoke the validating issuer, but cannot construct or
+    register its lexical token type.  Hostile interpreter introspection or
+    monkeypatching remains explicitly outside the trusted-process boundary.
+    """
+
+    constructor_token = object()
+    issued: dict[int, tuple[object, dict[str, Any]]] = {}
+
+    class Authorization:
+        __slots__ = ("_seed",)
+
+        def __new__(cls, token: object, seed: int):
+            if token is not constructor_token:
+                raise TypeError("execution authorization is not constructible")
+            instance = object.__new__(cls)
+            instance._seed = seed
+            return instance
+
+        @property
+        def seed(self) -> int:
+            return self._seed
+
+    def authorize(**kwargs: Any) -> object:
+        issuance = _authorize_scoring_execution_core(**kwargs)
+        authorization = Authorization(constructor_token, issuance["seed"])
+        issued[id(authorization)] = (authorization, issuance)
+        return authorization
+
+    def consume(
+        authorization: object,
+        *,
+        root_seed: int,
+        process_nonce: str,
+        manifest_path: Path,
+    ) -> None:
+        registered = issued.pop(id(authorization), None)
+        if registered is None or registered[0] is not authorization:
+            raise RetentionSeamError(
+                "execution authorization was not issued by this process or was already consumed"
+            )
+        issuance = registered[1]
+        if (
+            issuance["seed"] != root_seed
+            or issuance["process_nonce"] != process_nonce
+            or issuance["manifest_path"] != manifest_path.resolve()
+            or issuance["ordinal"] not in range(3)
+            or not issuance["grant_path"].is_absolute()
+            or issuance["grant_path"].is_symlink()
+            or not issuance["consumption_path"].is_absolute()
+            or issuance["consumption_path"].is_symlink()
+        ):
+            raise RetentionSeamError("execution authorization identity mismatch")
+
+        try:
+            grant_raw = issuance["grant_path"].read_bytes()
+            consumption_raw = issuance["consumption_path"].read_bytes()
+            grant_mode = issuance["grant_path"].stat(follow_symlinks=False).st_mode
+            consumption_mode = issuance["consumption_path"].stat(
+                follow_symlinks=False
+            ).st_mode
+        except OSError as error:
+            raise RetentionSeamError(
+                "execution authorization receipts are unavailable"
+            ) from error
+        if (
+            not stat.S_ISREG(grant_mode)
+            or not stat.S_ISREG(consumption_mode)
+            or stat.S_IMODE(consumption_mode) != 0o444
+            or sha256_bytes(grant_raw) != issuance["grant_sha256"]
+            or sha256_bytes(consumption_raw) != issuance["consumption_sha256"]
+        ):
+            raise RetentionSeamError("execution authorization receipt identity mismatch")
+        grant = _strict_json_line(grant_raw, "execution grant")
+        consumption = _strict_json_line(consumption_raw, "seed consumption receipt")
+        if (
+            grant.get("kind") != EXECUTION_GRANT_KIND
+            or grant.get("purpose") != "scoring"
+            or grant.get("seed") != root_seed
+            or grant.get("ordinal") != issuance["ordinal"]
+            or grant.get("process_nonce") != process_nonce
+            or grant.get("cohort_id") != issuance["cohort_id"]
+            or grant.get("capability_root_sha256")
+            != issuance["capability_root_sha256"]
+            or Path(grant.get("manifest_path", "")) != issuance["manifest_path"]
+            or Path(grant.get("global_claim_path", "")).with_name(
+                f"{issuance['cohort_id']}.seed-{issuance['ordinal']}.consumed.json"
+            )
+            != issuance["consumption_path"]
+            or consumption
+            != {
+                "schema_version": 1,
+                "kind": CONSUMPTION_KIND,
+                "authority": "single_seed_execution_only_no_credit",
+                "cohort_id": issuance["cohort_id"],
+                "ordinal": issuance["ordinal"],
+                "seed": root_seed,
+                "grant_sha256": issuance["grant_sha256"],
+                "capability_root_sha256": issuance["capability_root_sha256"],
+                "process_nonce": process_nonce,
+                "consumer_pid": os.getpid(),
+            }
+        ):
+            raise RetentionSeamError("execution authorization receipts disagree")
+
+    return authorize, consume
+
+
+(
+    _authorize_scoring_execution,
+    _consume_execution_authorization,
+) = _make_execution_authorization_boundary()
+
+
+def _build_seed_record(
     *,
     root_seed: int,
     process_nonce: str,
     manifest_path: Path,
     require_committed_manifest: bool = True,
+    execution_authorization: object | None = None,
 ) -> dict[str, Any]:
     """Build one exact 120-trial seed record.  No optional or pilot mode exists."""
 
     if type(root_seed) is not int or root_seed < 0:
         raise RetentionSeamError("root seed must be a non-negative integer")
-    if root_seed in SCORING_SEEDS and not require_committed_manifest:
-        raise RetentionSeamError(
-            "a scoring seed cannot run through the uncommitted-fixture path"
+    if root_seed != BURNED_QUALIFICATION_SEED:
+        if execution_authorization is None:
+            raise RetentionSeamError(
+                "non-qualification seeds require a consumed runner authorization"
+            )
+        _consume_execution_authorization(
+            execution_authorization,
+            root_seed=root_seed,
+            process_nonce=process_nonce,
+            manifest_path=manifest_path,
         )
     if type(process_nonce) is not str or HEX64.fullmatch(process_nonce) is None:
         raise RetentionSeamError("process nonce must be a lowercase SHA-256 digest")
@@ -702,25 +1066,48 @@ def build_seed_record(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--process-nonce", required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--qualification-fixture", action="store_true")
+    mode.add_argument("--execution-grant", type=Path)
+    parser.add_argument("--authorization-fd", type=int)
     parser.add_argument("--allow-uncommitted-fixture-manifest", action="store_true")
     args = parser.parse_args(argv)
     if args.output.exists():
         raise RetentionSeamError("output path must be absent")
-    record = build_seed_record(
-        root_seed=args.seed,
+    authorization = None
+    if args.qualification_fixture:
+        if args.authorization_fd is not None:
+            raise RetentionSeamError("qualification fixture cannot receive a scoring capability")
+        root_seed = BURNED_QUALIFICATION_SEED
+    else:
+        if args.authorization_fd is None:
+            raise RetentionSeamError("scoring execution requires an inherited capability")
+        if args.allow_uncommitted_fixture_manifest:
+            raise RetentionSeamError("scoring execution requires the exact committed manifest")
+        authorization = _authorize_scoring_execution(
+            grant_path=args.execution_grant,
+            authorization_fd=args.authorization_fd,
+            manifest_path=args.manifest,
+            output_path=args.output,
+            process_nonce=args.process_nonce,
+        )
+        root_seed = authorization.seed
+    record = _build_seed_record(
+        root_seed=root_seed,
         process_nonce=args.process_nonce,
         manifest_path=args.manifest,
         require_committed_manifest=not args.allow_uncommitted_fixture_manifest,
+        execution_authorization=authorization,
     )
     raw = canonical_bytes(record) + b"\n"
     # Exclusive creation: a partial record is never overwritten or resumed.
     descriptor = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
     try:
         with os.fdopen(descriptor, "wb") as handle:
+            os.fchmod(handle.fileno(), 0o444)
             handle.write(raw)
             handle.flush()
             os.fsync(handle.fileno())

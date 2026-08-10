@@ -13,9 +13,11 @@ from __future__ import annotations
 import argparse
 import ast
 import copy
+import gzip
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -499,6 +501,10 @@ def _static_attacks(manifest: Mapping[str, Any]) -> list[dict[str, Any]]:
             "control_passed": reader_control["passed"],
             "mutant_rejected": not forbidden["passed"],
             "passed": reader_control["passed"] and not forbidden["passed"],
+            "control_source_bytes": len(reader.encode("utf-8")),
+            "control_source_sha256": _sha(reader.encode("utf-8")),
+            "mutated_source_bytes": len((reader + "\nimport retention_writer\n").encode("utf-8")),
+            "mutated_source_sha256": _sha((reader + "\nimport retention_writer\n").encode("utf-8")),
             "detail": forbidden,
         },
         {
@@ -509,6 +515,10 @@ def _static_attacks(manifest: Mapping[str, Any]) -> list[dict[str, Any]]:
             "control_passed": rng_control["passed"],
             "mutant_rejected": not rng_attack["passed"],
             "passed": rng_control["passed"] and not rng_attack["passed"],
+            "control_source_bytes": len(inputs.encode("utf-8")),
+            "control_source_sha256": _sha(inputs.encode("utf-8")),
+            "mutated_source_bytes": len(changed.encode("utf-8")),
+            "mutated_source_sha256": _sha(changed.encode("utf-8")),
             "detail": rng_attack,
         },
     ]
@@ -533,6 +543,7 @@ def qualify(record_path: Path, manifest_path: Path, *, require_committed_manifes
         mutant = copy.deepcopy(record)
         spec.mutate(mutant)
         reseal_record(mutant, recompute_run_id=spec.recompute_run_id)
+        mutant_raw = canonical_bytes(mutant) + b"\n"
         structural = coordinator_structural_verdict(mutant)
         replay = two_stage_replay(mutant, manifest_path, require_committed_manifest=require_committed_manifest)
         walked = walker.inspect_bytes(canonical_bytes(mutant) + b"\n")
@@ -545,6 +556,9 @@ def qualify(record_path: Path, manifest_path: Path, *, require_committed_manifes
                 "attack_id": spec.attack_id,
                 "clause": spec.clause,
                 "description": spec.description,
+                "mutant_bytes": len(mutant_raw),
+                "mutant_sha256": _sha(mutant_raw),
+                "mutant_record_sha256": mutant["record_sha256"],
                 "structural_preflight": structural,
                 "replay": replay,
                 "walker": walked,
@@ -553,10 +567,22 @@ def qualify(record_path: Path, manifest_path: Path, *, require_committed_manifes
         )
     attacks.extend(_static_attacks(manifest))
     passed = control_passed and len(attacks) == 19 and all(item["passed"] for item in attacks)
+    attack_inventory = [
+        {
+            "attack_id": item["attack_id"],
+            "clause": item["clause"],
+            "passed": item["passed"],
+            "detail_sha256": _sha(canonical_bytes(item)),
+        }
+        for item in attacks
+    ]
     return {
         "qualification_id": QUALIFICATION_ID,
         "passed": passed,
         "burned_seed": BURNED_SEED,
+        "scoring_seed_execution_count": 0,
+        "record_bytes": len(raw),
+        "record_file_sha256": _sha(raw),
         "record_sha256": record["record_sha256"],
         "control": {
             "passed": control_passed,
@@ -566,6 +592,13 @@ def qualify(record_path: Path, manifest_path: Path, *, require_committed_manifes
         },
         "mandatory_clause_count": 18,
         "executed_attack_count": len(attacks),
+        "attack_inventory": attack_inventory,
+        "attack_inventory_sha256": _sha(canonical_bytes(attack_inventory)),
+        "control_sha256": _sha(canonical_bytes({
+            "coordinator_structural": control_structure,
+            "independent_replay": control_replay,
+            "independent_walker": control_walker,
+        })),
         "attacks": attacks,
     }
 
@@ -574,12 +607,32 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", type=Path)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--evidence-output", type=Path)
+    parser.add_argument("--fixture-gzip-output", type=Path)
     parser.add_argument("--allow-uncommitted-fixture-manifest", action="store_true")
     args = parser.parse_args(argv)
     try:
         verdict = qualify(args.record, args.manifest, require_committed_manifest=not args.allow_uncommitted_fixture_manifest)
     except (OSError, QualificationError) as error:
         verdict = {"qualification_id": QUALIFICATION_ID, "passed": False, "reason": str(error)}
+    if verdict.get("passed") is True:
+        for path, raw in (
+            (
+                args.evidence_output,
+                canonical_bytes(verdict) + b"\n",
+            ),
+            (
+                args.fixture_gzip_output,
+                gzip.compress(args.record.read_bytes(), compresslevel=9, mtime=0),
+            ),
+        ):
+            if path is None:
+                continue
+            descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
+            with os.fdopen(descriptor, "wb") as handle:
+                handle.write(raw)
+                handle.flush()
+                os.fsync(handle.fileno())
     print(json.dumps(verdict, allow_nan=False, indent=2, sort_keys=True))
     return 0 if verdict["passed"] else 1
 
