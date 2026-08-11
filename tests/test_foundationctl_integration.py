@@ -1700,18 +1700,19 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             registry = json.loads(
                 (repo / "program/living_mind/work_registry.json").read_text(encoding="utf-8")
             )
-            work = next(row for row in registry["work_items"] if row["id"] == "LMWORK-0001")
+            work_id = "LMWORK-0015"
+            work = next(row for row in registry["work_items"] if row["id"] == work_id)
             start_args = [
                 "./foundationctl", "session-start",
                 "--actor", "codex-sol", "--provider", "openai",
                 "--model", "broker-integration-fixture",
-                "--packet", "LM-CORE-RIG", "--role", "scout", "--mode", "write",
+                "--packet", "LM-CORE-RIG", "--role", "integrator", "--mode", "write",
             ]
             for path in work["write_scope"]:
                 start_args.extend(("--path", path))
             session_id = run(repo, *start_args, expect=0).stdout.splitlines()[0]
             context = json.loads(
-                run(repo, "./foundationctl", "lm-context", "--work", "LMWORK-0001", expect=0).stdout
+                run(repo, "./foundationctl", "lm-context", "--work", work_id, expect=0).stdout
             )
             execution_id = "integration-exec-A"
             mcp_python = os.environ.get("FOUNDATION_MCP_PYTHON")
@@ -1724,7 +1725,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 handshake_env.update({
                     "FOUNDATION_MCP_PYTHON": mcp_python,
                     "FOUNDATION_SESSION_ID": session_id,
-                    "FOUNDATION_WORK_ID": "LMWORK-0001",
+                    "FOUNDATION_WORK_ID": work_id,
                     "FOUNDATION_CONTEXT_SHA256": context["context_sha256"],
                     "PARALLAX_EXECUTION_ID": execution_id,
                     "FOUNDATION_ROOT": str(repo.resolve()),
@@ -1779,7 +1780,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 self.assertIs(broker["intake"]["execution_authorized"], False)
                 self.assertGreaterEqual(broker["search"]["match_count"], 1)
                 self.assertEqual(
-                    broker["patch"]["targets"], ["experiments/lm_core/README.md"]
+                    broker["patch"]["targets"], ["LIVING_MIND.md"]
                 )
                 released = broker["release"]
             else:
@@ -1790,7 +1791,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 (repo / "program/living_mind/work_registry.json").read_text(encoding="utf-8")
             )
             updated_work = next(
-                row for row in updated_registry["work_items"] if row["id"] == "LMWORK-0001"
+                row for row in updated_registry["work_items"] if row["id"] == work_id
             )
             self.assertEqual(updated_work["queue_state"], "submitted")
             event = json.loads((repo / released["event_path"]).read_text(encoding="utf-8"))
@@ -1801,7 +1802,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             )
             intake_record = intake_registry["records"][-1]
             self.assertEqual(intake_record["id"], broker["intake"]["record_id"])
-            self.assertEqual(intake_record["recorded_by"]["work_id"], "LMWORK-0001")
+            self.assertEqual(intake_record["recorded_by"]["work_id"], work_id)
             self.assertFalse(intake_record["credit"])
 
 

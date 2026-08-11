@@ -88,7 +88,7 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                 if claim_result.is_error:
                     raise RuntimeError("work_claim failed across MCP")
                 claim = structured_result(claim_result)
-                path_text = "experiments/lm_core/README.md"
+                path_text = "LIVING_MIND.md"
                 read_result = await session.call_tool(
                     "source_read",
                     {"path": path_text, "start_line": 1, "end_line": 1000},
