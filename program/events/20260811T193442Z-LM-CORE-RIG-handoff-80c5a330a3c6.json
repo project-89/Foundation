@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T19:34:42.013609Z",
+  "branch": "codex/lm-k-write-read-prereg-v1-2026-08-11",
+  "commit": "254def78930ac89b7dbb002cfae5fadc58b1a978",
+  "content_sha256": "80c5a330a3c6b24b283d6f4800acc76a857feba7e06f9b5090ce1045227b1f43",
+  "id": "20260811T193442Z-LM-CORE-RIG-handoff-80c5a330a3c6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Record a fresh work-bound review event at the new exact HEAD, commit it, and adjudicate immediately before any further commit."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T193346Z-fresh-lm-core-evidence-adjudicator-171b828f",
+    "status": "paused",
+    "summary": "Adjudication correctly failed closed because HEAD had advanced beyond the exact review-introduction commit via the referee handoff. No registry mutation occurred.",
+    "validation": [
+      "Control-plane exact-commit guard fired; tree otherwise clean and no science."
+    ]
+  },
+  "schema_version": 1
+}
