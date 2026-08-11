@@ -217,6 +217,228 @@
         "The pass sentence and expected changed relationship must not enter observations, cues, memory, or decoder inputs.",
         "Transfer items, controls, stopping rules, and scoring thresholds must be frozen before scoring episodes."
       ]
+    },
+    {
+      "action_authorized": false,
+      "atoms": [
+        {
+          "id": "LMINTAKE-0002-A01",
+          "kind": "negative_scope",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "EAR",
+              "LANGUAGE",
+              "MOUTH",
+              "N2"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6349,
+              "byte_start": 0,
+              "sha256": "66de9ce491eec01fd39894adf1d71a5c36d660d518b0ca1548d3dd5556b121ba"
+            }
+          ],
+          "text": "The preserved sources do not establish autonomous symbol emergence, NPD semantics, language, consciousness, a new physical law, or behavioral removability of a frozen language model."
+        },
+        {
+          "id": "LMINTAKE-0002-A02",
+          "kind": "design_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "BINDING",
+              "SEPARATION",
+              "WIRE",
+              "WORLD"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6349,
+              "byte_start": 0,
+              "sha256": "66de9ce491eec01fd39894adf1d71a5c36d660d518b0ca1548d3dd5556b121ba"
+            }
+          ],
+          "text": "A grounded symbol is proposed as a stable abstraction over relevant physical states plus a causal return path that selects or produces an appropriate reachable transformation; a label-only decoder is insufficient."
+        },
+        {
+          "id": "LMINTAKE-0002-A03",
+          "kind": "formalization_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "BINDING",
+              "LANGUAGE",
+              "SEPARATION",
+              "WIRE",
+              "WORLD"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6349,
+              "byte_start": 0,
+              "sha256": "66de9ce491eec01fd39894adf1d71a5c36d660d518b0ca1548d3dd5556b121ba"
+            }
+          ],
+          "text": "Define a generic conditional grounded-symbol contract covering physical-state equivalence, abstraction invariance, reachability-conditioned action, ordered composition, revision noninterference, and invariance under replacement of the surface-language map."
+        },
+        {
+          "id": "LMINTAKE-0002-A04",
+          "kind": "design_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "BINDING",
+              "LEARNING",
+              "RETENTION",
+              "SEPARATION",
+              "WIRE",
+              "WORLD"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6349,
+              "byte_start": 0,
+              "sha256": "66de9ce491eec01fd39894adf1d71a5c36d660d518b0ca1548d3dd5556b121ba"
+            }
+          ],
+          "text": "Design a minimal causal grounded-symbol loop testing invariance, discrimination, retention, causal use, revision, unseen composition, and physical-carrier dependence, with correct world action rather than sentence emission as the primary outcome."
+        },
+        {
+          "id": "LMINTAKE-0002-A05",
+          "kind": "design_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "EAR",
+              "LANGUAGE",
+              "MOUTH",
+              "THOUGHT"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6349,
+              "byte_start": 0,
+              "sha256": "66de9ce491eec01fd39894adf1d71a5c36d660d518b0ca1548d3dd5556b121ba"
+            }
+          ],
+          "text": "Hold the learned substrate and grounded bridge fixed while swapping competent frozen language interfaces; behavior and grounded memory should persist even when wording changes."
+        },
+        {
+          "id": "LMINTAKE-0002-A06",
+          "kind": "risk",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "EAR",
+              "LANGUAGE",
+              "LEARNING",
+              "MOUTH",
+              "WIRE",
+              "WORLD"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6349,
+              "byte_start": 0,
+              "sha256": "66de9ce491eec01fd39894adf1d71a5c36d660d518b0ca1548d3dd5556b121ba"
+            }
+          ],
+          "text": "Required attacks include supplied-symbol leakage, overwrite-only cycle consistency, ground-truth-defined abstractions, language-model task solving, enumerated-plan leakage, supervised relabeling, decorative substrate, and impossible states hidden by a total action map."
+        }
+      ],
+      "authority": "user_supplied_unadjudicated",
+      "credit": false,
+      "execution_authorized": false,
+      "id": "LMINTAKE-0002",
+      "recorded_at": "2026-08-11T06:07:18.124635Z",
+      "recorded_by": {
+        "actor": "codex-sol",
+        "claim_id": "20260811T055954Z-LMWORK-0010-ee751ca4",
+        "execution_id": "controller-convergence-20260811",
+        "session": "20260811T055913Z-codex-sol-83b67937",
+        "work_id": "LMWORK-0010"
+      },
+      "source": {
+        "bytes": 6349,
+        "commit": "7feb8ec74f82466a211f7d0d0b317e9aa2c99cba",
+        "git_blob_oid": "0992149c73cb94c8f66107eadbfd065dae442762",
+        "path": "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "provenance_label": "user_supplied",
+        "repository": "FOUNDATION",
+        "sha256": "66de9ce491eec01fd39894adf1d71a5c36d660d518b0ca1548d3dd5556b121ba",
+        "tree": "d9ea027f37e83c81abfe04e111614dd5668618e2"
+      },
+      "status": "queued_for_human_scoping",
+      "summary": "A grounded-symbol proposal defines symbols as invariant physical distinctions with a causal return path into action, keeps language as a removable EAR/MOUTH surface, and separates formal contract, causal-loop, and model-swap tests without claiming current realization.",
+      "supplied_answer_risks": [
+        "A frozen language model may solve the task independently and make portability vacuous.",
+        "Ground-truth labels, target symbols, enumerated plans, or post-outcome truth may leak the answer into abstraction, action, revision, or composition.",
+        "Physical-carrier corruption must collapse grounded behavior or the substrate is decorative."
+      ]
     }
   ],
   "schema_version": 1
