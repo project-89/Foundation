@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T22:18:40.054079Z",
+  "branch": "codex/lmformal-restricted-flow-v1-2026-08-11",
+  "commit": "462e0ab8289ad4625b84ef2ab0a8be79de569cfe",
+  "content_sha256": "d6b1fbea4e0b4985a03971600fc268ca315f9babbc000438fed5dcb0c5cb744d",
+  "id": "20260811T221840Z-LM-CORE-RIG-handoff-d6b1fbea4e0b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Adjudicate from the exact review-introduction commit 462e0ab on a distinct branch; preserve this reviewer handoff history separately."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T221735Z-fresh-lm-core-software-referee-691e407d",
+    "status": "complete",
+    "summary": "Fresh software review PASS for LMFORMAL-0004: exact finite-Euclidean restricted-flow candidate compiles with blessed axioms; load-bearing mutations and negative coupling checked; no omega-limit existence, point convergence, basin, WTA, integration, or credit.",
+    "validation": [
+      "direct Lean PASS; source SHA d28476b9...; report SHA 87ecf2d6...; work-bound referee event d2e3a3d9..."
+    ]
+  },
+  "schema_version": 1
+}
