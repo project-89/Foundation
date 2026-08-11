@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T23:29:29.493638Z",
+  "branch": "codex/lmformal-restricted-flow-v2-correction-2026-08-11",
+  "commit": "1a3a1cfcdd42bf32428986017853fca8565ef6f8",
+  "content_sha256": "f257d50336170d257d58f932cd71f338541e24f23b58d5df09b00739e308c545",
+  "id": "20260811T232929Z-LM-CORE-RIG-handoff-f257d5033617",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T232923Z-LM-CORE-RIG-decision-78ef0a98318f.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge exact successor history into canonical main, then integrate only the source import and three NodeMeta through a convergence commit and fresh generated-view checks."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T232910Z-fresh-lm-core-evidence-adjudicator-971d2036",
+    "status": "complete",
+    "summary": "Adjudicated LMFORMAL-0006 complete from exact work-bound PASS. Credit remains false; no dependent activation or integration occurred.",
+    "validation": [
+      "Review event 20260811T232833Z-LM-CORE-RIG-referee-08c0b8f04bad; decision event 20260811T232923Z-LM-CORE-RIG-decision-78ef0a98318f."
+    ]
+  },
+  "schema_version": 1
+}
