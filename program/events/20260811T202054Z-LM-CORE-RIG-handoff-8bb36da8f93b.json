@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T20:20:54.691514Z",
+  "branch": "codex/lm-su2-adjudicate-v1-2026-08-11",
+  "commit": "ff2b709bee0de0f745ef48822ad568bb78cc8f4f",
+  "content_sha256": "8bb36da8f93b397e4cef94d197855d7aa4e72b93366195ef667df44e66bf9de2",
+  "id": "20260811T202054Z-LM-CORE-RIG-handoff-8bb36da8f93b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Merge this adjudication history with the preserved referee-handoff branch, then merge true history to canonical main and rerender."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T202033Z-fresh-lm-core-evidence-adjudicator-e4b2a58c",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0013 complete using exact work-bound PASS event 20260811T201946Z-LM-CORE-RIG-referee-d00f94a0e978. Credit remains false.",
+    "validation": [
+      "Queue state complete; no dependent activation and no science."
+    ]
+  },
+  "schema_version": 1
+}
