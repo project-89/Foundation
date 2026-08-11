@@ -2099,6 +2099,95 @@
         "program/living_mind/work_registry.json",
         "tests/test_foundationctl.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned creditless repair can bind a formal declaration to exactly one selected candidate module, reject request filename/substance aliases and already-registered theorem substitution, and require the trusted executor to consume only a broker-published request from clean symbolic local main."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder",
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A repaired seal or checker result is a theorem, proof receipt, scientific result, accepted formalization, evidence, integration, rung closure, or promotion authority.",
+        "A hand-built request, feature branch, detached HEAD, stale local main, dirty tree, assume-unchanged path, or skip-worktree path may reach scientific execution.",
+        "Reachability through an imported module, namespace resemblance, source-text grep, or caller-supplied provenance proves that a candidate source defines a declaration.",
+        "The repair proves remote freshness, hostile-host resistance, scientific validity, or permission to run any unregistered command."
+      ],
+      "handoff_requirements": [
+        "Reset only the disposable integration fixture to ready and symbolic main; require the exact MCP 2.0 runtime integration after the live predecessor is blocked.",
+        "Bind request lookup identity before response, and bind each declaration to exactly one selected candidate source using Lean defining-module information with adversarial imported-theorem and registered-theorem tests.",
+        "Mirror symbolic-main, local-main, clean-tree, and hidden-index checks in the trusted executor and require exact bytes at the coordination bus run-request path so hand-built requests cannot execute.",
+        "Keep live Lean execution disabled until a separately pinned Lean/Mathlib checker image exists; regenerate views, run the full non-science gates, and obtain a genuinely fresh software review before main integration."
+      ],
+      "id": "LMWORK-0021",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:FORMAL_SEAL_EXECUTOR_BOUNDARY_V2",
+      "queue_state": "ready",
+      "read_scope": [
+        "AGENT.md",
+        "AXIOM_ALLOWLIST.txt",
+        "LIVING_MIND.md",
+        "ci/check.sh",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/formalization",
+        "experiments/lm_core/reconciliation/formal_map",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "generated",
+        "program/events",
+        "program/living_mind",
+        "tests"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The real pinned-runtime MCP integration fails while production LMWORK-0015 remains blocked.",
+        "A valid formal request stored under a different digest identity is accepted, or a transitively imported or previously registered theorem is attributed to a candidate source.",
+        "The trusted executor accepts an off-main, detached, stale-main, hidden-index, or non-broker-published request.",
+        "Any repair grants formal, scientific, evidence, integration, rung, or promotion credit."
+      ],
+      "title": "Repair formal-candidate provenance and trusted launch authority",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center/PHASE3_EXECUTION_SCHEDULING_CONTRACT_2026-08-10.md",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/command_center/trusted_executor.py",
+        "experiments/lm_core/formalization/formal_candidate_checker.py",
+        "experiments/lm_core/tests/test_formal_candidate.py",
+        "experiments/lm_core/tests/test_trusted_executor.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/formal_candidates.json",
+        "program/living_mind/formal_candidates.schema.json",
+        "program/living_mind/work_registry.json",
+        "program/living_mind/work_registry.schema.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
     }
   ]
 }
