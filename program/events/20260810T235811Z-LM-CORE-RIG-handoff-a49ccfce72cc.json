@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-10T23:58:11.560732Z",
+  "branch": "codex/lm-executor-v17-adjudication-2026-08-10",
+  "commit": "d19983451b992a94e5af03c718af654eb40adcbc",
+  "content_sha256": "a49ccfce72cc86bcdcbffce3408864ede642a822b62d25573120c5d52a91c513",
+  "id": "20260810T235811Z-LM-CORE-RIG-handoff-a49ccfce72cc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "An integrator may ancestry-merge this exact adjudication branch into command-center phase 4, preserving the separate reviewer handoff and mistimed-attempt scar."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260810T235612Z-fresh-lm-core-evidence-adjudicator-9a66c84b",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0009 complete against exact fresh software-referee PASS event. Executor canary v1.7 is closed as creditless infrastructure only.",
+    "validation": [
+      "Queue moved submitted to complete; credit false; no dependent activated; no scientific, mechanism, organ, integration, or rung state changed."
+    ]
+  },
+  "schema_version": 1
+}
