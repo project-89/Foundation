@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T04:17:20.198194Z",
+  "branch": "codex/lm-intake-adjudication-2026-08-11",
+  "commit": "2a0b5c6e0c52bb92506f28fa2c65316d9495a731",
+  "content_sha256": "5f3516519aadfaab27d70b2d96e89fd2461033fa38b3bb3efa1024879428fb10",
+  "id": "20260811T041720Z-LM-CORE-RIG-handoff-5f3516519aad",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Human/orchestrator may separately scope LMINTAKE-0001 atoms into registered work; this adjudication grants no evidence, execution, action, claim, rung, or promotion authority.",
+      "LMWORK-0015 and all scientific work remain separate and were not activated or mutated."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T041607Z-fresh-lm-core-evidence-adjudicator-192487ef",
+    "status": "complete",
+    "summary": "Independently adjudicated LMWORK-0014 complete from the exact official PASS review. The transition is creditless, activates no dependent work, and preserves the submitted candidate, referee report/event, reviewer handoff, and adjudication as causal ancestry.",
+    "validation": [
+      "./foundationctl check --strict PASS after the two-parent ancestry merge: 30 claims, 19 packets, 494 events, 18 organs, 263 Lean nodes.",
+      "Official referee event 20260811T041108Z-LM-CORE-RIG-referee-a30593fc5da6 binds PASS, no punch receipts, exact submission 20260811T031813Z-LM-CORE-RIG-decision-e0e52f79eac4, reviewed commit b22c3bf23fb7fc8630bd371186108b380b2c4574, and distinct authorized roles.",
+      "Adjudication event 20260811T041622Z-LM-CORE-RIG-decision-b595fc496e2d transitions only LMWORK-0014 submitted to complete, credit=false, activated_dependents=[]; generated views rendered."
+    ]
+  },
+  "schema_version": 1
+}
