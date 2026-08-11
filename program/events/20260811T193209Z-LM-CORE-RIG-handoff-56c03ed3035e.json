@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-11T19:32:09.547900Z",
+  "branch": "codex/lm-k-write-read-prereg-v1-2026-08-11",
+  "commit": "715ebfc8236fde03b0de96109a9256324c08711c",
+  "content_sha256": "56c03ed3035ed31f8ff0b0ffabe85dce17de8efc056f0acfb0d8d307a11956af",
+  "id": "20260811T193209Z-LM-CORE-RIG-handoff-56c03ed3035e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Fresh assigned built-rig/software referee verifies the report and exact candidate descendant, records the work-bound FATAL event, then the evidence adjudicator blocks v1 pending v1.1."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260811T193027Z-fresh-lm-core-contract-referee-91164c9b",
+    "status": "complete",
+    "summary": "Independent preregistration review report committed at 715ebfc with FATAL narrow verdict. Control-plane work adjudication requires a work-bound software review event, so no review event or adjudication was emitted under the contract-referee role.",
+    "validation": [
+      "Report SHA-256 a3a5944c3e7da21a85d403784e55e6d19cb3641df646b8a6211d958adf175156; candidate algebra independently rederived; no science or seed materialization."
+    ]
+  },
+  "schema_version": 1
+}
