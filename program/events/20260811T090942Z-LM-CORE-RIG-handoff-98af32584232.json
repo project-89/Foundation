@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T09:09:42.646406Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "cc985be1b35b2f34c380ee026b20162e79a1c3ca",
+  "content_sha256": "98af32584232d6a878baae5c618e86e91396a237c9d7ab3c398f9866f317838e",
+  "id": "20260811T090942Z-LM-CORE-RIG-handoff-98af32584232",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T090935Z-LM-CORE-RIG-referee-a5c8c7644e77.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit this referee event and handoff together, then adjudicate at that exact introduction commit before any other commit or render."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T090921Z-fresh-lm-core-software-referee-84290a8e",
+    "status": "complete",
+    "summary": "Final exact-tree PASS event created for immediate adjudication; no submitted-work byte changed.",
+    "validation": [
+      "Independent PASS remains 13/13 with exact byte identity to reviewed checker."
+    ]
+  },
+  "schema_version": 1
+}
