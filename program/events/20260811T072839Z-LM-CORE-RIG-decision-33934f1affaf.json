@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T07:28:39.486756Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "16eaaeb8ca44f14e040b07ef64814445f46dffdc",
+  "content_sha256": "33934f1affafa154ae537cec37518263abb689428d646d7247fe308c81cacbd8",
+  "id": "20260811T072839Z-LM-CORE-RIG-decision-33934f1affaf",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Fresh software review FATAL: submitted-state MCP fixture, request filename/substance alias, and candidate declaration provenance are blocking. Preserve v1 and repair in a versioned successor with no credit.",
+    "review_event_content_sha256": "29fc1ea7ea833a65f7fecfad132ce09cb9274619d21c6417bc3971f9fc9c8f54",
+    "review_event_id": "20260811T072806Z-LM-CORE-RIG-referee-29fc1ea7ea83",
+    "reviewed_commit": "8cb47a78950325b8d6615a26ad5cb48861c04446",
+    "reviewed_tree": "ca4a2ad6b9f195a3af9c3c5b74c8a543648be8a5",
+    "role": "adjudicator",
+    "session": "20260811T072827Z-fresh-lm-core-evidence-adjudicator-8fa0312f",
+    "submission_event_id": "20260811T065715Z-LM-CORE-RIG-decision-f3464ff96331",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0015"
+  },
+  "schema_version": 1
+}
