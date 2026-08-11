@@ -712,6 +712,143 @@ def _registry_command(root: Path, request: Mapping[str, Any]) -> dict[str, Any]:
     return record
 
 
+def _verify_clean_symbolic_main(
+    root: Path, *, git_binary: Path | None = None,
+) -> tuple[str, str]:
+    """Return exact HEAD/tree only for a clean, ordinary local ``main``.
+
+    Porcelain status deliberately does not report the two index flags that can
+    hide worktree drift.  Inspect them separately so ``assume-unchanged`` and
+    ``skip-worktree`` cannot turn a dirty scientific authority into a clean
+    looking one.
+    """
+    status = _run_git(
+        root, "status", "--porcelain=v1", "-z", "--untracked-files=all",
+        git_binary=git_binary,
+    )
+    if status:
+        raise PreflightError("Foundation authority tree is dirty")
+
+    try:
+        symbolic_head = _run_git(
+            root, "symbolic-ref", "--quiet", "HEAD", git_binary=git_binary,
+        ).decode("utf-8").strip()
+    except (PreflightError, UnicodeDecodeError) as exc:
+        raise PreflightError(
+            "Foundation scientific authority must have symbolic HEAD refs/heads/main"
+        ) from exc
+    if symbolic_head != "refs/heads/main":
+        raise PreflightError(
+            "Foundation scientific authority must have symbolic HEAD refs/heads/main"
+        )
+
+    head = _run_git(root, "rev-parse", "HEAD", git_binary=git_binary).decode().strip()
+    try:
+        local_main = _run_git(
+            root, "rev-parse", "--verify", "refs/heads/main^{commit}",
+            git_binary=git_binary,
+        ).decode("ascii").strip()
+    except (PreflightError, UnicodeDecodeError) as exc:
+        raise PreflightError("Foundation local main ref is unavailable") from exc
+    if local_main != head:
+        raise PreflightError("Foundation local main ref differs from HEAD")
+
+    index_rows = _run_git(root, "ls-files", "-v", "-z", git_binary=git_binary)
+    for row in (item for item in index_rows.split(b"\0") if item):
+        if len(row) < 3 or row[1:2] != b" ":
+            raise PreflightError("Foundation index flag census is malformed")
+        tag = chr(row[0])
+        if tag in {"S", "s"}:
+            raise PreflightError("Foundation index contains skip-worktree entries")
+        if tag.islower():
+            raise PreflightError("Foundation index contains assume-unchanged entries")
+
+    tree = _run_git(root, "rev-parse", "HEAD^{tree}", git_binary=git_binary).decode().strip()
+    return head, tree
+
+
+def coordination_bus_request_path(
+    root: Path, request_sha256: str, *, git_binary: Path | None = None,
+) -> Path:
+    """Derive the sole executable request path from Git common-directory identity."""
+    _sha256(request_sha256, "coordination bus request digest")
+    try:
+        raw = _run_git(
+            root, "rev-parse", "--path-format=absolute", "--git-common-dir",
+            git_binary=git_binary,
+        ).decode("utf-8").strip()
+    except UnicodeDecodeError as exc:
+        raise PreflightError("Git common directory is not UTF-8") from exc
+    common = Path(raw)
+    if not common.is_absolute():
+        raise PreflightError("Git common directory is not absolute")
+    try:
+        resolved_common = common.resolve(strict=True)
+    except OSError as exc:
+        raise PreflightError(f"Git common directory cannot be resolved: {exc}") from exc
+    if common != resolved_common or common.is_symlink() or not common.is_dir():
+        raise PreflightError("Git common directory is aliased or not a directory")
+    bus = common / "foundation-coordination-v1"
+    requests = bus / "run_requests"
+    for directory, label in ((bus, "coordination bus"), (requests, "run-request directory")):
+        if (
+            directory.is_symlink() or not directory.is_dir()
+            or directory.resolve() != directory
+        ):
+            raise PreflightError(f"{label} is unavailable or aliased")
+    return requests / f"{request_sha256}.json"
+
+
+def _verify_broker_request_bytes(
+    root: Path, request: Mapping[str, Any], expected_bytes: bytes, *,
+    git_binary: Path | None = None,
+) -> None:
+    """Require the broker-published content-addressed object, byte for byte."""
+    path = coordination_bus_request_path(
+        root, request["request_sha256"], git_binary=git_binary,
+    )
+    if path.is_symlink():
+        raise PreflightError("broker run request is missing, aliased, or not a regular file")
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        path_before = path.lstat()
+        descriptor = os.open(path, flags)
+        opened_before = os.fstat(descriptor)
+        if _stable_file_identity(path_before) != _stable_file_identity(opened_before):
+            raise PreflightError("broker run request changed before it could be opened")
+        if not stat.S_ISREG(opened_before.st_mode) or opened_before.st_size > MAX_REQUEST_BYTES:
+            raise PreflightError("broker run request is not one bounded regular file")
+        if opened_before.st_nlink != 1:
+            raise PreflightError("broker run request is not one single-link file")
+        with os.fdopen(descriptor, "rb", closefd=False) as handle:
+            observed = handle.read(MAX_REQUEST_BYTES + 1)
+        opened_after = os.fstat(descriptor)
+        path_after = path.lstat()
+    except OSError as exc:
+        raise PreflightError(f"broker run request cannot be read: {exc}") from exc
+    finally:
+        if "descriptor" in locals():
+            os.close(descriptor)
+    if (
+        _stable_file_identity(opened_before) != _stable_file_identity(opened_after)
+        or _stable_file_identity(opened_after) != _stable_file_identity(path_after)
+    ):
+        raise PreflightError("broker run request changed while being read")
+    if opened_after.st_nlink != 1 or len(observed) > MAX_REQUEST_BYTES:
+        raise PreflightError("broker run request is not one bounded single-link file")
+    if observed != expected_bytes:
+        raise PreflightError("broker run request bytes differ from the supplied request")
+
+
+def _stable_file_identity(metadata: os.stat_result) -> tuple[int, ...]:
+    """Fields which must not change across a request-object read (atime excluded)."""
+    return (
+        metadata.st_dev, metadata.st_ino, metadata.st_mode, metadata.st_nlink,
+        metadata.st_uid, metadata.st_gid, metadata.st_size,
+        metadata.st_mtime_ns, metadata.st_ctime_ns,
+    )
+
+
 def verify_request(
     root: Path,
     request_or_bytes: Mapping[str, Any] | bytes,
@@ -726,17 +863,12 @@ def verify_request(
         raise PreflightError("Foundation root must be one absolute canonical directory")
     if isinstance(request_or_bytes, bytes):
         request = strict_json(request_or_bytes, "run request")
+        request_bytes = request_or_bytes
     else:
         request = dict(request_or_bytes)
+        request_bytes = canonical_bytes(request)
     validate_request_shape(request)
-    status = _run_git(
-        root, "status", "--porcelain=v1", "-z", "--untracked-files=all",
-        git_binary=git_binary,
-    )
-    if status:
-        raise PreflightError("Foundation authority tree is dirty")
-    commit = _run_git(root, "rev-parse", "HEAD", git_binary=git_binary).decode().strip()
-    tree = _run_git(root, "rev-parse", "HEAD^{tree}", git_binary=git_binary).decode().strip()
+    commit, tree = _verify_clean_symbolic_main(root, git_binary=git_binary)
     if commit != request["authority"]["commit"] or tree != request["authority"]["tree"]:
         raise PreflightError("Foundation HEAD or tree differs from the request authority")
     if expected_context_sha256 is not None:
@@ -746,6 +878,9 @@ def verify_request(
     _registry_command(root, request)
     for binding in request["command"]["input_bindings"]:
         git_blob_bytes(root, commit, binding, git_binary=git_binary)
+    _verify_broker_request_bytes(
+        root, request, request_bytes, git_binary=git_binary,
+    )
     if authority_checker is not None:
         authority_checker(request)
     return request

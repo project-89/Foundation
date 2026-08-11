@@ -8,6 +8,8 @@ import importlib.machinery
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -23,6 +25,15 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 assert SPEC is not None
 CTL = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(CTL)
+
+CHECKER_LOADER = importlib.machinery.SourceFileLoader(
+    "foundation_formal_candidate_checker_test",
+    str(ROOT / "experiments/lm_core/formalization/formal_candidate_checker.py"),
+)
+CHECKER_SPEC = importlib.util.spec_from_loader(CHECKER_LOADER.name, CHECKER_LOADER)
+assert CHECKER_SPEC is not None
+CHECKER = importlib.util.module_from_spec(CHECKER_SPEC)
+CHECKER_LOADER.exec_module(CHECKER)
 
 
 def binding(path: str, marker: str) -> dict[str, object]:
@@ -61,7 +72,7 @@ def request_fixture() -> dict[str, object]:
         },
         "profile": {
             "id": "LM-FORMAL-LEAN-V1",
-            "version": 1,
+            "version": 2,
             "checker_kind": "lean4_mathlib_candidate",
             "checker_image_status": "not_installed",
             "checker_image_digest": None,
@@ -206,6 +217,80 @@ class FormalReceiptTests(unittest.TestCase):
                 executor.verify_formal_receipt_request_binding(forged, request)
 
 
+class FormalCheckerOwnershipTests(unittest.TestCase):
+    @staticmethod
+    def _completed(stdout: bytes = b"", stderr: bytes = b"") -> subprocess.CompletedProcess[bytes]:
+        return subprocess.CompletedProcess([], 0, stdout=stdout, stderr=stderr)
+
+    def _run_checker(
+        self, request: dict[str, object], declaration_output: bytes
+    ) -> tuple[Path, tempfile.TemporaryDirectory[str]]:
+        temporary = tempfile.TemporaryDirectory()
+        root = Path(temporary.name)
+        manifest = root / "request.json"
+        output = root / "result.json"
+        manifest.write_bytes(CHECKER.canonical_bytes(request))
+        completed = [self._completed(), self._completed(declaration_output)]
+        argv = [
+            "formal_candidate_checker.py",
+            "--candidate-manifest", str(manifest),
+            "--output", str(output),
+        ]
+        with mock.patch.object(CHECKER, "bounded_run", side_effect=completed), mock.patch.object(
+            sys, "argv", argv
+        ):
+            try:
+                CHECKER.main()
+            except BaseException:
+                temporary.cleanup()
+                raise
+        return output, temporary
+
+    def test_checker_records_exact_lean_defining_module_and_source(self) -> None:
+        request = request_fixture()
+        declaration = request["candidate"]["declarations"][0]
+        module = "Foundation.Rung0_Substrate.Candidate"
+        probe = (
+            f"{CHECKER.DEFINING_MODULE_SENTINEL} {declaration} {module}\n"
+            f"'{declaration}' depends on axioms: []\n"
+        ).encode("utf-8")
+        output, temporary = self._run_checker(request, probe)
+        try:
+            result = json.loads(output.read_text(encoding="utf-8"))
+        finally:
+            temporary.cleanup()
+        diagnostic = result["declaration_diagnostics"][0]
+        self.assertEqual(diagnostic["defining_module"], module)
+        self.assertEqual(
+            diagnostic["source_path"],
+            "Foundation/Rung0_Substrate/Candidate.lean",
+        )
+
+    def test_checker_rejects_transitively_imported_declaration(self) -> None:
+        request = request_fixture()
+        request["candidate"]["declarations"] = ["Nat.add_comm"]
+        probe = (
+            f"{CHECKER.DEFINING_MODULE_SENTINEL} Nat.add_comm Init.Prelude\n"
+            "'Nat.add_comm' depends on axioms: []\n"
+        ).encode("utf-8")
+        with self.assertRaisesRegex(SystemExit, "defined by unselected module"):
+            self._run_checker(request, probe)
+
+    def test_checker_rejects_old_profile(self) -> None:
+        request = request_fixture()
+        request["profile"]["version"] = 1
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = root / "request.json"
+            manifest.write_bytes(CHECKER.canonical_bytes(request))
+            with mock.patch.object(sys, "argv", [
+                "formal_candidate_checker.py",
+                "--candidate-manifest", str(manifest),
+                "--output", str(root / "result.json"),
+            ]), self.assertRaisesRegex(SystemExit, "profile v2"):
+                CHECKER.main()
+
+
 class FoundationSealTests(unittest.TestCase):
     def test_seal_is_idempotent_disabled_and_status_is_creditless(self) -> None:
         request_profile = json.loads(
@@ -250,7 +335,9 @@ class FoundationSealTests(unittest.TestCase):
             CTL, "formal_candidate_profile", return_value=(request_profile, profile)
         ), mock.patch.object(
             CTL, "authority_blob_binding", side_effect=fake_binding
-        ):
+        ), mock.patch.object(
+            CTL, "parse_proof_registry", return_value={}
+        ) as proof_registry:
             first = CTL.seal_living_mind_formal_candidate(
                 {}, "claim-one", "session-one", "execution-one", "c" * 64,
                 ["experiments/lm_core/formalization/formal_candidate_fixture.lean"],
@@ -269,6 +356,37 @@ class FoundationSealTests(unittest.TestCase):
             self.assertFalse(status["receipt_available"])
             self.assertFalse(status["credit"])
             self.assertFalse(status["promotion"])
+
+            request_path = (
+                Path(temporary) / "formal_requests" / f"{first['request_id']}.json"
+            )
+            alias_id = "f" * 64 if first["request_id"] != "f" * 64 else "e" * 64
+            alias_path = Path(temporary) / "formal_requests" / f"{alias_id}.json"
+            alias_path.write_bytes(request_path.read_bytes())
+            with self.assertRaisesRegex(CTL.ProgramError, "filename identity"):
+                CTL.living_mind_formal_candidate_status(
+                    {}, "claim-one", "session-one", "execution-one", alias_id
+                )
+
+            proof_registry.return_value = {
+                "FormalCandidateFixture.zero_eq_zero": "theorem"
+            }
+            with self.assertRaisesRegex(CTL.ProgramError, "absent from the proof registry"):
+                CTL.seal_living_mind_formal_candidate(
+                    {}, "claim-one", "session-one", "execution-one", "c" * 64,
+                    ["experiments/lm_core/formalization/formal_candidate_fixture.lean"],
+                    ["FormalCandidateFixture.zero_eq_zero"], "registered-declaration",
+                )
+
+            proof_registry.return_value = {}
+            work["read_scope"] = ["experiments/lm_core/formalization"]
+            work["write_scope"] = ["Foundation"]
+            with self.assertRaisesRegex(CTL.ProgramError, "outside work scope"):
+                CTL.seal_living_mind_formal_candidate(
+                    {}, "claim-one", "session-one", "execution-one", "c" * 64,
+                    ["experiments/lm_core/formalization/formal_candidate_fixture.lean"],
+                    ["FormalCandidateFixture.fresh_declaration"], "read-only-source",
+                )
 
 
 if __name__ == "__main__":

@@ -71,16 +71,18 @@ output bounds. The second retrieves only a request-bound validated receipt or
 the explicit `checker_image_not_installed` state. No independently built and
 reviewed Lean+Mathlib checker image is installed, so formal execution, theorem
 status, credit, and promotion all fail closed. The future checker entry point
-compiles the sources and separately runs `#check` plus `#print axioms` for each
-named declaration against the bound allowlist; the worker never runs it.
+must bind each named declaration to exactly one selected candidate's defining
+Lean module before running `#check` plus `#print axioms` against the bound
+allowlist; reachability through an import is not candidate provenance. The
+worker never runs it.
 
 The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
 command execution remains disabled: exact argv was insufficient because
 worker-patchable Python could turn a nominally read-only check into arbitrary
 code. `registered_run` therefore produces only a canonical request. The
-separately installed `trusted_executor.py` revalidates the clean authority tree,
-registered command, image, inputs, environment, resource bounds, and output
-contract before starting a Docker child with no network, a read-only root,
+separately installed `trusted_executor.py` revalidates the broker-published
+request, clean symbolic local `main`, registered command, image, inputs,
+environment, resource bounds, and output contract before starting a Docker child with no network, a read-only root,
 dropped capabilities, a non-root identity, and a quota-backed output volume.
 Its raw outputs and receipt are stored outside the worker-writable tree and are
 always scientific-credit false.

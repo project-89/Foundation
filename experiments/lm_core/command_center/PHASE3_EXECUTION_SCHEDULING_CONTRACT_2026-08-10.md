@@ -146,8 +146,9 @@ open.
 
 The implementation is not complete until tests prove all of the following:
 
-- the MCP surface is exactly eight tools and exposes no identity or command
-  construction arguments;
+- the MCP surface equals its versioned static manifest and exposes no identity
+  or command-construction arguments (the Phase 3 surface was eight tools; later
+  reviewed extensions are governed by the current doorway and manifest);
 - malformed, stale, dirty, unauthorized and non-idempotent run requests fail;
 - an adversarial container cannot write Foundation or `/etc`, read a host
   sentinel, use DNS/TCP, exceed limits, or publish undeclared output;

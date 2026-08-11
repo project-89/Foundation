@@ -59,7 +59,7 @@ class RequestFixture:
     def __init__(self, directory: Path):
         self.root = directory.resolve() / "foundation"
         self.root.mkdir()
-        git(self.root, "init", "-q")
+        git(self.root, "init", "-q", "-b", "main")
         git(self.root, "config", "user.email", "test@example.invalid")
         git(self.root, "config", "user.name", "Trusted Executor Test")
         source = self.root / "experiments/lm_core/fixture.py"
@@ -141,6 +141,28 @@ class RequestFixture:
         digest = executor.request_digest(self.request)
         self.request["request_id"] = digest
         self.request["request_sha256"] = digest
+        self.publish()
+
+    def publish(self, request: dict | None = None) -> Path:
+        candidate = self.request if request is None else request
+        common = Path(git(
+            self.root, "rev-parse", "--path-format=absolute", "--git-common-dir"
+        ))
+        directory = common / "foundation-coordination-v1" / "run_requests"
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / f"{candidate['request_sha256']}.json"
+        path.write_bytes(executor.canonical_bytes(candidate))
+        return path
+
+    @property
+    def bus_request_path(self) -> Path:
+        common = Path(git(
+            self.root, "rev-parse", "--path-format=absolute", "--git-common-dir"
+        ))
+        return (
+            common / "foundation-coordination-v1" / "run_requests"
+            / f"{self.request['request_sha256']}.json"
+        )
 
     @property
     def bytes(self) -> bytes:
@@ -224,6 +246,89 @@ class AuthorityAndMaterializationTests(unittest.TestCase):
             forged["request_id"] = forged["request_sha256"] = digest
             with self.assertRaisesRegex(executor.PreflightError, "registry record"):
                 executor.verify_request(fixture.root, executor.canonical_bytes(forged))
+
+    def test_only_clean_symbolic_main_without_hidden_index_flags_is_authority(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = RequestFixture(Path(temporary))
+            source = "experiments/lm_core/fixture.py"
+
+            git(fixture.root, "switch", "-q", "-c", "feature-alias")
+            with self.assertRaisesRegex(executor.PreflightError, "symbolic HEAD refs/heads/main"):
+                executor.verify_request(fixture.root, fixture.bytes)
+            git(fixture.root, "switch", "-q", "main")
+
+            git(fixture.root, "checkout", "-q", "--detach")
+            with self.assertRaisesRegex(executor.PreflightError, "symbolic HEAD refs/heads/main"):
+                executor.verify_request(fixture.root, fixture.bytes)
+            git(fixture.root, "switch", "-q", "main")
+
+            git(fixture.root, "update-index", "--assume-unchanged", source)
+            with self.assertRaisesRegex(executor.PreflightError, "assume-unchanged"):
+                executor.verify_request(fixture.root, fixture.bytes)
+            git(fixture.root, "update-index", "--no-assume-unchanged", source)
+
+            git(fixture.root, "update-index", "--skip-worktree", source)
+            with self.assertRaisesRegex(executor.PreflightError, "skip-worktree"):
+                executor.verify_request(fixture.root, fixture.bytes)
+            git(fixture.root, "update-index", "--no-skip-worktree", source)
+
+            original_run_git = executor._run_git
+
+            def drift_local_main(root, *arguments, **kwargs):
+                if arguments == (
+                    "rev-parse", "--verify", "refs/heads/main^{commit}",
+                ):
+                    return b"0" * 40 + b"\n"
+                return original_run_git(root, *arguments, **kwargs)
+
+            with mock.patch.object(
+                executor, "_run_git", side_effect=drift_local_main
+            ), self.assertRaisesRegex(executor.PreflightError, "local main ref differs"):
+                executor.verify_request(fixture.root, fixture.bytes)
+
+    def test_request_must_be_the_exact_content_addressed_broker_object(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = RequestFixture(Path(temporary))
+            expected = fixture.bus_request_path.read_bytes()
+            fixture.bus_request_path.unlink()
+            with self.assertRaisesRegex(executor.PreflightError, "broker run request"):
+                executor.verify_request(fixture.root, fixture.bytes)
+
+            fixture.bus_request_path.write_bytes(expected + b" ")
+            with self.assertRaisesRegex(executor.PreflightError, "bytes differ"):
+                executor.verify_request(fixture.root, fixture.bytes)
+
+            fixture.bus_request_path.unlink()
+            target = fixture.bus_request_path.with_suffix(".target")
+            target.write_bytes(expected)
+            fixture.bus_request_path.symlink_to(target)
+            with self.assertRaisesRegex(executor.PreflightError, "missing, aliased"):
+                executor.verify_request(fixture.root, fixture.bytes)
+
+    def test_broker_object_rejects_hardlinks_and_read_time_identity_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = RequestFixture(Path(temporary))
+            second_name = fixture.bus_request_path.with_suffix(".hardlink")
+            os.link(fixture.bus_request_path, second_name)
+            with self.assertRaisesRegex(executor.PreflightError, "single-link"):
+                executor.verify_request(fixture.root, fixture.bytes)
+            second_name.unlink()
+
+            original_identity = executor._stable_file_identity
+            calls = 0
+
+            def inject_post_read_drift(metadata):
+                nonlocal calls
+                calls += 1
+                identity = original_identity(metadata)
+                if calls == 3:
+                    return (*identity[:-1], identity[-1] + 1)
+                return identity
+
+            with mock.patch.object(
+                executor, "_stable_file_identity", side_effect=inject_post_read_drift
+            ), self.assertRaisesRegex(executor.PreflightError, "changed while being read"):
+                executor.verify_request(fixture.root, fixture.bytes)
 
 
 class DockerProjectionTests(unittest.TestCase):
@@ -911,6 +1016,39 @@ def install_pending_receipt(
 
 
 class SupervisorMockTests(unittest.TestCase):
+    def test_programmatic_execute_and_recover_require_the_broker_object(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            fixture = RequestFixture(base)
+            docker_path = base / "docker"
+            docker_path.write_bytes(b"fake docker executable\n")
+            docker_path.chmod(0o700)
+            storage = base / "storage"
+            storage.mkdir(mode=0o700)
+            git_binary = executor._default_git_binary()
+            supervisor = executor.TrustedExecutor(
+                foundation_root=fixture.root, storage_root=storage,
+                docker_binary=docker_path,
+                docker_sha256=executor.sha256_bytes(docker_path.read_bytes()),
+                git_binary=git_binary,
+                git_sha256=executor.sha256_bytes(git_binary.read_bytes()),
+                expected_context_sha256=fixture.context,
+            )
+            fake = _FakeDocker(docker_path, fixture.request, b"")
+            supervisor.docker = fake
+
+            fixture.bus_request_path.unlink()
+            with self.assertRaisesRegex(executor.PreflightError, "broker run request"):
+                supervisor.execute(fixture.bytes)
+            self.assertEqual(fake.starts, 0)
+
+            fixture.publish()
+            prepare_interrupted_run(supervisor, fake, fixture, storage)
+            fixture.bus_request_path.unlink()
+            with self.assertRaisesRegex(executor.PreflightError, "broker run request"):
+                supervisor.recover(fixture.bytes)
+            self.assertEqual(fake.starts, 0)
+
     def test_first_journal_failure_rolls_back_and_does_not_wedge_idempotency(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
@@ -1203,6 +1341,7 @@ class SupervisorMockTests(unittest.TestCase):
             digest = executor.request_digest(fixture.request)
             fixture.request["request_id"] = digest
             fixture.request["request_sha256"] = digest
+            fixture.publish()
 
             docker_path = base / "docker"
             docker_path.write_bytes(b"fake docker executable\n")
@@ -1800,6 +1939,7 @@ class SupervisorMockTests(unittest.TestCase):
             changed["identity"]["execution_id"] = "different-execution"
             digest = executor.request_digest(changed)
             changed["request_id"] = changed["request_sha256"] = digest
+            fixture.publish(changed)
             with self.assertRaisesRegex(executor.ExecutorError, "different request"):
                 supervisor.recover(executor.canonical_bytes(changed))
             self.assertEqual(fake.starts, 1)

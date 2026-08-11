@@ -201,7 +201,7 @@ never worker self-service; promotion remains a distinct lifecycle decision.
    runner or result. Formal work states the exact theorem and axiom budget before
    proof search. No criterion is tuned after seeing a scoring result.
 4. **Confined execution and raw custody.** A trusted executor runs only a
-   registered, content-bound command in its reviewed environment and publishes
+   broker-published, registered, content-bound command in its reviewed environment and publishes
    immutable raw outputs and receipts. A scientific request can be sealed only
    from a clean symbolic `refs/heads/main` whose local tip equals `HEAD`; Git
    `assume-unchanged` and `skip-worktree` promises are forbidden, and the

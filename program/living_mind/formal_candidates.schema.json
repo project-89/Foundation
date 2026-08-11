@@ -37,7 +37,7 @@
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^LM-FORMAL-[A-Z0-9-]+$" },
-          "version": { "type": "integer", "minimum": 1 },
+          "version": { "const": 2 },
           "checker_kind": { "const": "lean4_mathlib_candidate" },
           "checker_image_status": { "const": "not_installed" },
           "checker_image_digest": { "type": "null" },

@@ -11266,7 +11266,7 @@ def seal_living_mind_formal_candidate(
     registry, profile = formal_candidate_profile()
     prefixes = profile["candidate_prefixes"]
     normalized_paths: list[str] = []
-    scopes = [*work.get("read_scope", []), *living_mind_worker_write_scope(work)]
+    scopes = living_mind_worker_write_scope(work)
     for raw_path in candidate_paths:
         path_text = checked_living_mind_scope(raw_path)
         if (
@@ -11292,6 +11292,12 @@ def seal_living_mind_formal_candidate(
     declarations = sorted(declarations)
     if len(declarations) != len(set(declarations)):
         raise ProgramError("formal declarations must be unique")
+    registered_declarations = sorted(set(declarations) & set(parse_proof_registry()))
+    if registered_declarations:
+        raise ProgramError(
+            "formal candidates must introduce declarations absent from the proof registry: "
+            + ", ".join(registered_declarations)
+        )
 
     def compact_binding(path_text: str) -> dict[str, Any]:
         binding = authority_blob_binding(path_text, head)
@@ -11442,6 +11448,13 @@ def living_mind_formal_candidate_status(
         trusted_executor.validate_formal_request_shape(request)
     except Exception as exc:
         raise ProgramError(f"formal request validation failed: {exc}") from exc
+    if (
+        request.get("request_id") != request_id
+        or request.get("request_sha256") != request_id
+    ):
+        raise ProgramError(
+            "formal request filename identity differs from its bound request identity"
+        )
     identity = request["identity"]
     if (
         identity.get("claim_id") != claim_id

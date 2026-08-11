@@ -1657,7 +1657,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             parent = Path(tmp_text)
             repo = parent / "lm-broker"
             run(parent, "git", "clone", "--shared", str(ROOT), str(repo), expect=0)
-            run(repo, "git", "checkout", "-B", "codex/lm-broker-fixture", expect=0)
+            run(repo, "git", "checkout", "-B", "main", expect=0)
             shutil.copy2(ROOT / "foundationctl", repo / "foundationctl")
             shutil.copy2(
                 ROOT / "program/living_mind/work_registry.json",
@@ -1690,6 +1690,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             fixture_work = next(
                 row for row in fixture_registry["work_items"] if row["id"] == "LMWORK-0015"
             )
+            fixture_work["queue_state"] = "ready"
             fixture_work["allowed_command_ids"] = sorted({
                 *fixture_work["allowed_command_ids"],
                 "LM-EXECUTOR-CANARY",
@@ -1732,6 +1733,8 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "--actor", "codex-sol", "--provider", "openai",
                 "--model", "broker-integration-fixture",
                 "--packet", "LM-CORE-RIG", "--role", "integrator", "--mode", "write",
+                "--allow-main", "--recovery-note",
+                "isolated disposable fixture exercises the clean-main launch gate",
             ]
             for path in work["write_scope"]:
                 start_args.extend(("--path", path))

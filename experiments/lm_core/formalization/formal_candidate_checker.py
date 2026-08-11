@@ -20,6 +20,7 @@ import tempfile
 
 
 DECLARATION_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_'.]*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
+DEFINING_MODULE_SENTINEL = "FOUNDATION_DEFINING_MODULE"
 
 
 def canonical_bytes(value: object) -> bytes:
@@ -83,6 +84,21 @@ def declaration_axioms(output: bytes, declaration: str) -> list[str]:
     return sorted({item.strip() for item in match.group(1).split(",") if item.strip()})
 
 
+def declaration_defining_module(output: bytes, declaration: str) -> str:
+    """Parse only the module identity emitted by Lean.findModuleOf?."""
+    text = output.decode("utf-8", errors="strict")
+    matches = re.findall(
+        rf"{DEFINING_MODULE_SENTINEL}\s+{re.escape(declaration)}\s+"
+        r"([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)",
+        text,
+    )
+    if len(matches) != 1:
+        raise SystemExit(
+            f"Lean emitted {len(matches)} defining-module identities for {declaration}"
+        )
+    return matches[0]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--candidate-manifest", required=True, type=Path)
@@ -92,6 +108,8 @@ def main() -> int:
     request = json.loads(request_bytes.decode("utf-8"))
     if canonical_bytes(request) != request_bytes:
         raise SystemExit("candidate request is not canonical JSON")
+    if request.get("profile", {}).get("version") != 2:
+        raise SystemExit("candidate request does not bind formal checker profile v2")
     candidates = [checked_candidate(row["path"]) for row in request["candidate"]["sources"]]
     declarations = request["candidate"]["declarations"]
     if not declarations or any(not DECLARATION_RE.fullmatch(item) for item in declarations):
@@ -121,11 +139,33 @@ def main() -> int:
 
     allowlist = parse_axiom_allowlist(Path("AXIOM_ALLOWLIST.txt"))
     declaration_diagnostics: list[dict[str, object]] = []
-    imports = "\n".join(f"import {lean_module(path)}" for path in candidates)
+    imports = "\n".join([
+        "import Lean",
+        *(f"import {lean_module(path)}" for path in candidates),
+    ])
+    selected_modules: dict[str, str] = {}
+    for candidate in candidates:
+        module_name = lean_module(candidate)
+        if module_name in selected_modules:
+            raise SystemExit(f"multiple candidate sources map to Lean module {module_name}")
+        selected_modules[module_name] = candidate
+    module_probe = f'''\
+open Lean Elab Command
+
+elab "#foundation_defining_module " n:ident : command => do
+  match ← Lean.findModuleOf? n.getId with
+  | some moduleName =>
+      logInfo m!"{DEFINING_MODULE_SENTINEL} {{n.getId}} {{moduleName}}"
+  | none => throwError "Lean.findModuleOf? found no defining module for {{n.getId}}"
+'''
     output_parent = args.output.resolve().parent
     output_parent.mkdir(parents=True, exist_ok=True)
     for declaration in declarations:
-        probe_text = f"{imports}\n\n#check {declaration}\n#print axioms {declaration}\n"
+        probe_text = (
+            f"{imports}\n\n{module_probe}\n"
+            f"#foundation_defining_module {declaration}\n"
+            f"#check {declaration}\n#print axioms {declaration}\n"
+        )
         with tempfile.NamedTemporaryFile(
             mode="w",
             encoding="utf-8",
@@ -148,6 +188,13 @@ def main() -> int:
         if completed.returncode != 0 or b"uses 'sorry'" in combined:
             raise SystemExit(f"Lean declaration check failed for {declaration}")
         axioms = declaration_axioms(combined, declaration)
+        defining_module = declaration_defining_module(combined, declaration)
+        source_path = selected_modules.get(defining_module)
+        if source_path is None:
+            raise SystemExit(
+                f"Lean declaration {declaration} is defined by unselected module "
+                f"{defining_module}"
+            )
         forbidden_axioms = sorted(set(axioms) - allowlist)
         if forbidden_axioms or "sorryAx" in axioms:
             raise SystemExit(
@@ -155,6 +202,8 @@ def main() -> int:
             )
         declaration_diagnostics.append({
             "declaration": declaration,
+            "source_path": source_path,
+            "defining_module": defining_module,
             "axioms": axioms,
             "stdout_sha256": hashlib.sha256(completed.stdout).hexdigest(),
             "stderr_sha256": hashlib.sha256(completed.stderr).hexdigest(),
