@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T09:08:00.966496Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "08bb20d76bce63de6bdcdfcea074ef20947a0641",
+  "content_sha256": "c47fc6b90362869a93c56f5cd04286f4bb3a3f3fde8ed60096875057c66f70a9",
+  "id": "20260811T090800Z-LM-CORE-RIG-handoff-c47fc6b90362",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start a fresh adjudicator session whose explicit lease includes program/events and retry against the same exact review event."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T090736Z-fresh-lm-core-evidence-adjudicator-16a03d6d",
+    "status": "paused",
+    "summary": "No adjudication occurred: session scope omitted program/events, and the command failed closed.",
+    "validation": [
+      "Scope check rejected before mutation."
+    ]
+  },
+  "schema_version": 1
+}
