@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T21:45:15.881770Z",
+  "branch": "codex/lm-os-boundary-v1-2026-08-11",
+  "commit": "8e660523c3f7256bda85b2635da31a8d0c4c7ed3",
+  "content_sha256": "7e75f7f1b3e9a19a2d5e2711263ffc3a471dc336573ac4262ceba249ac669683",
+  "id": "20260811T214515Z-LM-CORE-RIG-decision-7e75f7f1b3e9",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "8e660523c3f7256bda85b2635da31a8d0c4c7ed3",
+    "claim_id": "20260811T212035Z-LMWORK-0023-a09aff95",
+    "context_sha256": "7c86a064d2d886a7a04f8523b1c7214b78e07e5ae7371ded6379f812d7dc83b1",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "exec-lmwork-0023-design-20260811-v2",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260811T211949Z-codex-sol-2e2014d4",
+    "summary": "Authored design-only external-worker boundary v1 cohort; focused tests 21/21 PASS, but fresh hostile review FATAL. Blocking defects: Git object-format mismatch; incomplete job-identity binding; 15-vs-19 canary mismatch; non-strict raw JSON and bool/int ambiguity; descriptor numbers without object identity; process-local replay and incomplete all-state crash semantics. No host account, root file, service, PF rule, credential, Docker worker, boundary canary, science, evidence, or credit.",
+    "work_id": "LMWORK-0023",
+    "worker_status": "blocked"
+  },
+  "schema_version": 1
+}
