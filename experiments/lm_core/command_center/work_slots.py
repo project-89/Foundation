@@ -133,6 +133,27 @@ def _resource_class(item: Mapping[str, Any]) -> str:
     return value
 
 
+def _manual_only_work_ids(
+    registry: Mapping[str, Any], work: Mapping[str, Mapping[str, Any]]
+) -> set[str]:
+    """Return ready work that may be claimed explicitly but never auto-suggested."""
+
+    policy = registry.get("scheduler_policy", {})
+    if not isinstance(policy, Mapping) or set(policy) - {"manual_only_work_ids"}:
+        raise WorkSlotError("scheduler_policy may contain only manual_only_work_ids")
+    values = policy.get("manual_only_work_ids", [])
+    if (
+        not isinstance(values, list)
+        or any(not isinstance(value, str) or not value for value in values)
+        or values != sorted(set(values))
+    ):
+        raise WorkSlotError("scheduler_policy.manual_only_work_ids must be sorted and unique")
+    unknown = sorted(set(values) - set(work))
+    if unknown:
+        raise WorkSlotError(f"scheduler_policy names unknown work ids: {unknown}")
+    return set(values)
+
+
 def _provider_class(item: Mapping[str, Any]) -> str:
     # The registered work type is a provider-neutral class.  A future registry
     # may override it explicitly; launch credentials and provider secrets never
@@ -158,6 +179,7 @@ def build_scheduler_plan(
     """
 
     work = _validate_work_registry(work_registry)
+    manual_only = _manual_only_work_ids(work_registry, work)
     concurrency_limits = _positive_limits(
         work_registry.get("concurrency_limits", {}), "concurrency_limits"
     )
@@ -243,6 +265,9 @@ def build_scheduler_plan(
         elif item["queue_state"] == "ready" and active_conflicts:
             evaluation["readiness"] = "blocked_conflict"
             evaluation["readiness_reasons"] = ["conflicts_with_active_work"]
+        elif item["queue_state"] == "ready" and work_id in manual_only:
+            evaluation["readiness"] = "manual_only"
+            evaluation["readiness_reasons"] = ["manual_claim_only"]
         elif item["queue_state"] == "ready":
             candidates.append(work_id)
         elif item["queue_state"] in {"paused", "blocked"}:

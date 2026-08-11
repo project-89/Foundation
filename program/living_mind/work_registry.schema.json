@@ -26,6 +26,18 @@
       "type": "object",
       "additionalProperties": { "type": "integer" }
     },
+    "scheduler_policy": {
+      "type": "object",
+      "required": ["manual_only_work_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "manual_only_work_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^LM(?:EXP|FORMAL|WORK)-[0-9]{4}$" }
+        }
+      }
+    },
     "commands": {
       "type": "array",
       "items": {

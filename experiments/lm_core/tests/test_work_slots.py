@@ -68,7 +68,17 @@ class WorkSlotProjectionTests(unittest.TestCase):
         self.assertTrue(all(slot["claimable"] is False for slot in projection["slots"]))
 
     def test_completed_work_is_linked_without_closing_a_rung_or_adapter(self) -> None:
-        slots = {slot["id"]: slot for slot in load_work_slots(ROOT)["slots"]}
+        registry = deepcopy(self.registry)
+        registry["work_items"] = [
+            work
+            for work in registry["work_items"]
+            if work["id"] in {"LMWORK-0001", "LMEXP-0001"}
+        ]
+        registry.pop("scheduler_policy", None)
+        projection = build_work_slots(
+            self.architecture, self.mechanisms, self.evidence, registry
+        )
+        slots = {slot["id"]: slot for slot in projection["slots"]}
         for slot_id in ("LMRUNG-RETENTION-1", "LMADAPTER-RETENTION"):
             slot = slots[slot_id]
             self.assertEqual(slot["linked_work_ids"], ["LMEXP-0001"])
@@ -95,7 +105,10 @@ class WorkSlotProjectionTests(unittest.TestCase):
                 "mapping": {"organ_ids": ["WORLD"], "rung_ids": ["WORLD-1"]},
             }
         )
-        projection = build_work_slots(architecture, self.mechanisms, evidence, self.registry)
+        registry = deepcopy(self.registry)
+        registry["work_items"] = []
+        registry.pop("scheduler_policy", None)
+        projection = build_work_slots(architecture, self.mechanisms, evidence, registry)
         slots = {slot["id"]: slot for slot in projection["slots"]}
         self.assertEqual(slots["LMRUNG-WORLD-1"]["readiness"], "needs_scoping")
         self.assertEqual(slots["LMRUNG-WORLD-1"]["linked_evidence_ids"], ["LMEV-9999"])
@@ -205,6 +218,7 @@ class WorkSlotProjectionTests(unittest.TestCase):
         evidence["records"] = []
         registry = deepcopy(self.registry)
         registry["work_items"] = []
+        registry.pop("scheduler_policy", None)
         with self.assertRaisesRegex(WorkSlotError, "slot cardinality drift"):
             build_work_slots(architecture, mechanisms, evidence, registry)
 
@@ -364,6 +378,40 @@ class SchedulerProjectionTests(unittest.TestCase):
         states = {entry["work_id"]: entry for entry in plan["work"]}
         self.assertEqual(states["LMWORK-0002"]["readiness_reasons"], ["global_concurrency_limit"])
         self.assertNotIn("dispatch", plan)
+
+    def test_manual_only_work_is_claimable_but_never_auto_suggested(self) -> None:
+        registry = self.scheduler_registry()
+        registry["scheduler_policy"] = {
+            "manual_only_work_ids": ["LMWORK-0003"]
+        }
+        plan = build_scheduler_plan(registry)
+        self.assertNotIn(
+            "LMWORK-0003",
+            [entry["work_id"] for entry in plan["launch_candidates"]],
+        )
+        state = {entry["work_id"]: entry for entry in plan["work"]}["LMWORK-0003"]
+        self.assertEqual(state["readiness"], "manual_only")
+        self.assertEqual(state["readiness_reasons"], ["manual_claim_only"])
+
+        active = build_scheduler_plan(registry, active_work_ids=["LMWORK-0003"])
+        active_state = {entry["work_id"]: entry for entry in active["work"]}[
+            "LMWORK-0003"
+        ]
+        self.assertEqual(active_state["readiness"], "active")
+
+    def test_manual_only_policy_rejects_unknown_or_unsorted_ids(self) -> None:
+        registry = self.scheduler_registry()
+        registry["scheduler_policy"] = {
+            "manual_only_work_ids": ["LMWORK-9999"]
+        }
+        with self.assertRaisesRegex(WorkSlotError, "unknown work ids"):
+            build_scheduler_plan(registry)
+
+        registry["scheduler_policy"] = {
+            "manual_only_work_ids": ["LMWORK-0003", "LMWORK-0002"]
+        }
+        with self.assertRaisesRegex(WorkSlotError, "sorted and unique"):
+            build_scheduler_plan(registry)
 
     def test_scheduler_output_is_deterministic_and_contains_no_work_claim_prose(self) -> None:
         registry = self.scheduler_registry()
