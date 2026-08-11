@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T07:28:11.553359Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "8cb47a78950325b8d6615a26ad5cb48861c04446",
+  "content_sha256": "108d568f7834f8df3f8dbe43a70c55ee34743d4cc2804cf3e0d47df696edf2f7",
+  "id": "20260811T072811Z-LM-CORE-RIG-handoff-108d568f7834",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T072806Z-LM-CORE-RIG-referee-29fc1ea7ea83.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit both bytes together, then a distinct adjudicator may block LMWORK-0015 at the exact review-introduction HEAD."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T072753Z-fresh-lm-core-software-referee-be3541b5",
+    "status": "complete",
+    "summary": "FATAL referee event 20260811T072806Z-LM-CORE-RIG-referee-29fc1ea7ea83 and this handoff are ready for one atomic lifecycle commit.",
+    "validation": [
+      "Exact report and submitted work bound; no credit."
+    ]
+  },
+  "schema_version": 1
+}
