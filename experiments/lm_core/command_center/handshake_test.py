@@ -157,13 +157,15 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                 release_result = await session.call_tool(
                     "work_release",
                     {
-                        "status": "complete",
+                        "status": "paused",
                         "summary": "MCP transport exercised the bounded broker",
                         "idempotency_key": "mcp-handshake-release",
                     },
                 )
                 if release_result.is_error:
-                    raise RuntimeError("work_release failed across MCP")
+                    raise RuntimeError(
+                        f"work_release failed across MCP: {release_result.content!r}"
+                    )
                 report["broker"] = {
                     "claim": claim,
                     "read": read,

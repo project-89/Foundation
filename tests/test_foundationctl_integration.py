@@ -1785,7 +1785,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 released = broker["release"]
             else:
                 self.skipTest("FOUNDATION_MCP_PYTHON is required for the MCP broker integration")
-            self.assertEqual(released["queue_state"], "submitted")
+            self.assertEqual(released["queue_state"], "paused")
             self.assertTrue(released["restart_required"])
             updated_registry = json.loads(
                 (repo / "program/living_mind/work_registry.json").read_text(encoding="utf-8")
@@ -1793,7 +1793,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             updated_work = next(
                 row for row in updated_registry["work_items"] if row["id"] == work_id
             )
-            self.assertEqual(updated_work["queue_state"], "submitted")
+            self.assertEqual(updated_work["queue_state"], "paused")
             event = json.loads((repo / released["event_path"]).read_text(encoding="utf-8"))
             self.assertEqual(event["payload"]["execution_id"], execution_id)
             self.assertFalse(event["payload"]["credit"])
