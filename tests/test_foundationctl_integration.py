@@ -47,6 +47,21 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
         )
         shutil.copy2(ROOT / "foundationctl", repo / "foundationctl")
         shutil.copy2(ROOT / "program/policy.json", repo / "program/policy.json")
+        # Current foundationctl imports the deterministic Living Mind work-slot
+        # projection at process start.  The historical fixture predates that
+        # module, so overlay the executable's exact dependency rather than
+        # accidentally testing a half-installed control plane.
+        command_center = repo / "experiments/lm_core/command_center"
+        command_center.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(
+            ROOT / "experiments/lm_core/command_center/work_slots.py",
+            command_center / "work_slots.py",
+        )
+        (repo / "experiments/lm_core").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(
+            ROOT / "experiments/lm_core/mechanisms.json",
+            repo / "experiments/lm_core/mechanisms.json",
+        )
         # Current foundationctl treats the sovereign-root identities as part of
         # every control-plane replay.  This fixture intentionally preserves the
         # historical packet/event graph, but it must overlay the current roots
@@ -114,6 +129,24 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             ROOT / "program/living_mind/work_registry.schema.json",
             repo / "program/living_mind/work_registry.schema.json",
         )
+        shutil.copy2(
+            ROOT / "program/living_mind/intake.schema.json",
+            repo / "program/living_mind/intake.schema.json",
+        )
+        (repo / "program/living_mind/intake.json").write_text(
+            json.dumps(
+                {
+                    "$schema": "intake.schema.json",
+                    "schema_version": 1,
+                    "id": "LM-INTAKE-REGISTRY",
+                    "records": [],
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         work_registry_path = repo / "program/living_mind/work_registry.json"
         work_registry_path.write_text(
             json.dumps(
@@ -123,6 +156,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                     "id": "LM-WORK-REGISTRY",
                     "max_active_claims": 1,
                     "concurrency_limits": {"infrastructure": 1},
+                    "resource_limits": {"infrastructure": 1},
                     "commands": [],
                     "work_items": [],
                 },
@@ -1732,9 +1766,15 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 handshake_result = json.loads(handshake.stdout)
                 self.assertTrue(handshake_result["instructions_present"])
                 self.assertTrue(handshake_result["status_call_passed"])
-                self.assertEqual(len(handshake_result["tools"]), 8)
+                self.assertEqual(len(handshake_result["tools"]), 9)
                 broker = handshake_result["broker"]
                 self.assertEqual(broker["claim"]["execution_id"], execution_id)
+                self.assertEqual(
+                    broker["intake"]["authority"], "user_supplied_unadjudicated"
+                )
+                self.assertIs(broker["intake"]["credit"], False)
+                self.assertIs(broker["intake"]["action_authorized"], False)
+                self.assertIs(broker["intake"]["execution_authorized"], False)
                 self.assertGreaterEqual(broker["search"]["match_count"], 1)
                 self.assertEqual(
                     broker["patch"]["targets"], ["experiments/lm_core/README.md"]
@@ -1754,6 +1794,13 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             event = json.loads((repo / released["event_path"]).read_text(encoding="utf-8"))
             self.assertEqual(event["payload"]["execution_id"], execution_id)
             self.assertFalse(event["payload"]["credit"])
+            intake_registry = json.loads(
+                (repo / "program/living_mind/intake.json").read_text(encoding="utf-8")
+            )
+            intake_record = intake_registry["records"][-1]
+            self.assertEqual(intake_record["id"], broker["intake"]["record_id"])
+            self.assertEqual(intake_record["recorded_by"]["work_id"], "LMWORK-0001")
+            self.assertFalse(intake_record["credit"])
 
 
 if __name__ == "__main__":

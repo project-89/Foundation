@@ -96,6 +96,38 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                 if read_result.is_error:
                     raise RuntimeError("source_read failed across MCP")
                 read = structured_result(read_result)
+                source_bytes = str(read["content"]).encode("utf-8")
+                intake_result = await session.call_tool(
+                    "intake_record",
+                    {
+                        "proposal": {
+                            "source_path": path_text,
+                            "provenance_label": "agent_observation",
+                            "summary": "Real MCP transport intake fixture.",
+                            "atoms": [{
+                                "kind": "observation",
+                                "text": "The real MCP intake tool was exercised through stdio.",
+                                "source_spans": [{
+                                    "byte_start": 0,
+                                    "byte_end": min(64, len(source_bytes)),
+                                }],
+                                "mapping_suggestions": {
+                                    "organ_ids": [],
+                                    "rung_ids": [],
+                                    "claim_ids": [],
+                                    "formal_declarations": [],
+                                    "work_ids": [os.environ["FOUNDATION_WORK_ID"]],
+                                },
+                                "relations": {"duplicate_of": [], "contradicts": []},
+                            }],
+                            "supplied_answer_risks": [],
+                        },
+                        "idempotency_key": "mcp-handshake-intake",
+                    },
+                )
+                if intake_result.is_error:
+                    raise RuntimeError("intake_record failed across MCP")
+                intake = structured_result(intake_result)
                 search_result = await session.call_tool(
                     "source_search",
                     {"query": "Living Mind", "path": path_text, "max_results": 20},
@@ -135,6 +167,7 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                 report["broker"] = {
                     "claim": claim,
                     "read": read,
+                    "intake": intake,
                     "search": search,
                     "patch": structured_result(patch_result),
                     "release": structured_result(release_result),

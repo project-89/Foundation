@@ -5107,8 +5107,8 @@ def living_mind_intake_event_binding_errors(
                 errors.append(f"{event_label}: intake decision {field} mismatch")
         if event.get("actor") != recorder.get("actor"):
             errors.append(f"{event_label}: intake decision actor mismatch")
-        if payload.get("role") not in {"author", "integrator"}:
-            errors.append(f"{event_label}: intake decision role is not an intake recorder role")
+        if work is not None and payload.get("role") not in set(work.get("claim_roles", [])):
+            errors.append(f"{event_label}: intake decision role was not claimable for its work")
         if not isinstance(payload.get("context_sha256"), str) or not SHA256_RE.fullmatch(
             payload.get("context_sha256", "")
         ):
@@ -9551,7 +9551,7 @@ def build_living_mind_intake_record(
         source_path, work.get("read_scope", []) + work.get("write_scope", [])
     ):
         raise ProgramError("intake source is outside the registered work scope")
-    if source_path in set(LM_BROKER_RELEASE_PATHS):
+    if source_path in set(LM_BROKER_OWNED_PATHS):
         raise ProgramError("intake source cannot be a broker-owned registry or event path")
     source_binding = authority_blob_binding(source_path, claim["authority_commit"])
     source_bytes = committed_file_bytes(claim["authority_commit"], source_path)
@@ -9705,24 +9705,34 @@ def record_living_mind_intake(
         del claim_path
         if claim.get("context_sha256") != context_sha256:
             raise ProgramError("intake context receipt differs from the active claim")
-        if (
-            work.get("id") != "LMWORK-0014"
-            or work.get("question_key") != "CONTROL:LIVING_MIND:INTAKE_RECORDER_V2"
-            or work.get("work_type") != "infrastructure"
-        ):
-            raise ProgramError("this generation permits intake only through LMWORK-0014")
         _, session = authorize_session(
             home,
             session_id,
             work["packet_id"],
-            {"author", "integrator"},
-            required_paths=(
-                str(LM_INTAKE_PATH.relative_to(ROOT)),
-                "program/events",
-            ),
+            set(work.get("claim_roles", [])),
             require_write=True,
         )
-        prospective = copy.deepcopy(context["living_mind_intake"])
+        live_registry = read_json(LM_INTAKE_PATH)
+        live_errors = living_mind_intake_validation_errors(
+            live_registry,
+            read_json(LM_INTAKE_SCHEMA_PATH),
+            context["architecture"],
+            context["claims"],
+            context["proof_decls"],
+            context["living_mind_work_registry"],
+        )
+        live_events, live_event_errors = load_records(EVENTS_DIR)
+        live_errors.extend(live_event_errors)
+        live_errors.extend(living_mind_intake_event_binding_errors(
+            live_events,
+            live_registry,
+            context["living_mind_work_registry"],
+        ))
+        if live_errors:
+            raise ProgramError(
+                "live intake predecessor is invalid: " + " | ".join(sorted(set(live_errors))[:16])
+            )
+        prospective = copy.deepcopy(live_registry)
         record = build_living_mind_intake_record(
             proposal,
             registry=prospective,
@@ -9770,6 +9780,17 @@ def record_living_mind_intake(
         event_errors = schema_errors(
             event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
         )
+        validation_event = {
+            **event,
+            "_path": str(event_path.relative_to(ROOT)),
+        }
+        prospective_events = dict(live_events)
+        prospective_events[event["id"]] = validation_event
+        event_errors.extend(living_mind_intake_event_binding_errors(
+            prospective_events,
+            prospective,
+            context["living_mind_work_registry"],
+        ))
         if event_errors:
             raise ProgramError("intake decision event is invalid: " + " | ".join(event_errors))
         response = {

@@ -171,6 +171,13 @@ UTF-8 Foundation blob:
 The broker emits `authority=user_supplied_unadjudicated`, `credit=false`,
 `action_authorized=false`, and `execution_authorized=false`. A later human
 registrar must create separate work before anyone may act on an atom.
+The recorder is a durable broker capability of every active Living Mind work
+claim, not a privilege of the completed task that implemented it. It may bind
+only a committed source already inside that work item's declared read/write
+scope. The broker reloads and validates the live intake ledger and its receipts
+under the shared lock before deriving the next ID, so two calls from one frozen
+worker context append rather than replace one another. Broker registries and
+event paths are never admissible as proposal sources.
 
 Legacy registered command profiles remain context-only. An executable command
 must carry a complete `registered_science` contract; workers may request it but

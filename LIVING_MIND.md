@@ -161,6 +161,11 @@ broker derives their source commit/tree/blob, span hashes, recorder identity,
 and immutable zero-credit ceiling. The Nursery Growth Gate proposal is the
 first acceptance case for that seam; its source remains an unadjudicated design
 proposal until a human deliberately scopes separate work.
+Any active Living Mind work claim may use this durable broker for a committed
+source already inside its own declared scope; it is not tied to the completed
+implementation task. Each append rereads the live ledger and receipt set under
+the shared lock before allocating an ID. Intake therefore remains available to
+future workers without letting an old launch context overwrite a newer idea.
 
 [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) is legacy background for the wider
 program, not the current Living Mind operating procedure. This doorway and the
