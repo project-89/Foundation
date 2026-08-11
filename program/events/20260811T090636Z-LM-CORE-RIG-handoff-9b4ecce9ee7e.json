@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T09:06:36.857933Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "5fdcd1faa47b9258f0d33f24621faf042059dee0",
+  "content_sha256": "9b4ecce9ee7ecb6c3fcf6054c203167d49f8e57d64faf99ab22507b5672c6ff9",
+  "id": "20260811T090636Z-LM-CORE-RIG-handoff-9b4ecce9ee7e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Re-bind a fresh software PASS to the exact current tree, commit only event objects, then start a fresh adjudicator before any render."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T090549Z-fresh-lm-core-evidence-adjudicator-aa7ec2be",
+    "status": "paused",
+    "summary": "Adjudication stopped because post-review generated view changes caused exact candidate drift; no transition occurred.",
+    "validation": [
+      "lm-work-adjudicate failed closed on generated file drift."
+    ]
+  },
+  "schema_version": 1
+}
