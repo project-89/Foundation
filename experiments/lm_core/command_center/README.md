@@ -84,8 +84,11 @@ the resolved Lean executable directly with that candidate tree first in the
 effective `LEAN_PATH`, and never lets `lake env` reorder the final import path.
 A checker-owned nonce command then uses `Lean.findModuleOf?`, `Lean.findOLean`,
 and `Lean.collectAxioms` to bind each declaration to one selected module, the
-exact physical `.olean`, and the allowlisted axiom basis. It does not trust a
-candidate-shadowable `#print axioms` command. Real pinned-toolchain tests cover
+exact physical `.olean`, and a counted allowlisted axiom basis; an unparseable
+name fails rather than disappearing. It does not trust a candidate-shadowable
+`#print axioms` command. Child diagnostics are streamed under their byte caps,
+and the final result bytes are bounded before publication. Real
+pinned-toolchain tests cover
 multiple selected modules, a transitively imported declaration, a stale
 same-named `.olean`, and a candidate that redefines the ordinary axiom-printing
 command. These are checker-design tests, not theorem or scientific credit. The

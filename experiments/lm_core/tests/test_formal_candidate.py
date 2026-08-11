@@ -273,12 +273,13 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
         request = request_fixture()
         declaration = request["candidate"]["declarations"][0]
         module = "Foundation.Rung0_Substrate.Candidate"
-        _, module_sentinel, olean_sentinel, _, axiom_end = CHECKER.probe_tokens(
-            self.PROBE_NONCE
-        )
+        (
+            _, module_sentinel, olean_sentinel, _, axiom_count, axiom_end
+        ) = CHECKER.probe_tokens(self.PROBE_NONCE)
         probe = (
             f"{module_sentinel} {declaration} {module}\n"
             f"{olean_sentinel} {declaration} __OLEAN_PATH__\n"
+            f"{axiom_count} {declaration} 0\n"
             f"{axiom_end} {declaration}\n"
         ).encode("utf-8")
         output, temporary = self._run_checker(request, probe)
@@ -298,12 +299,13 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
     def test_checker_rejects_transitively_imported_declaration(self) -> None:
         request = request_fixture()
         request["candidate"]["declarations"] = ["Nat.add_comm"]
-        _, module_sentinel, olean_sentinel, _, axiom_end = CHECKER.probe_tokens(
-            self.PROBE_NONCE
-        )
+        (
+            _, module_sentinel, olean_sentinel, _, axiom_count, axiom_end
+        ) = CHECKER.probe_tokens(self.PROBE_NONCE)
         probe = (
             f"{module_sentinel} Nat.add_comm Init.Prelude\n"
             f"{olean_sentinel} Nat.add_comm __OLEAN_PATH__\n"
+            f"{axiom_count} Nat.add_comm 0\n"
             f"{axiom_end} Nat.add_comm\n"
         ).encode("utf-8")
         with self.assertRaisesRegex(SystemExit, "defined by unselected module"):
@@ -326,6 +328,18 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
     def test_checker_rejects_candidate_path_without_a_lean_module_name(self) -> None:
         with self.assertRaisesRegex(ValueError, "qualified Lean module"):
             CHECKER.lean_module("Foundation/not-a-module.lean")
+
+    def test_bounded_run_stops_diagnostic_flood(self) -> None:
+        with self.assertRaisesRegex(SystemExit, "diagnostic output exceeded"):
+            CHECKER.bounded_run(
+                [
+                    sys.executable,
+                    "-c",
+                    "import sys;sys.stdout.buffer.write(b'x'*4097)",
+                ],
+                stdout_limit=4096,
+                stderr_limit=4096,
+            )
 
     def test_real_lean_multisource_provenance_and_imported_negative(self) -> None:
         lake = shutil.which("lake")
@@ -439,9 +453,9 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
                 candidate_source.write_text(
                     """import Lean
 open Lean Elab Command
+axiom «hidden-axiom» : False
 namespace Foundation.ShadowCandidate
-axiom hidden : False
-theorem bad : False := hidden
+theorem bad : False := «hidden-axiom»
 theorem good : True := True.intro
 end Foundation.ShadowCandidate
 elab \"#print \" \"axioms \" n:ident : command =>
@@ -526,10 +540,27 @@ end Foundation.ShadowCandidate
                     return_value=(shadowed_env, lean),
                 ), mock.patch.object(
                     sys, "argv", rejected_argv
-                ), self.assertRaisesRegex(SystemExit, "uses forbidden axioms"):
+                ), self.assertRaisesRegex(SystemExit, "unparseable trusted axioms"):
                     CHECKER.main()
         finally:
             os.chdir(old_cwd)
+
+    def test_checker_bounds_final_result_bytes(self) -> None:
+        request = request_fixture()
+        request["profile"]["max_output_bytes"] = len(b"mock-olean")
+        declaration = request["candidate"]["declarations"][0]
+        module = "Foundation.Rung0_Substrate.Candidate"
+        (
+            _, module_sentinel, olean_sentinel, _, axiom_count, axiom_end
+        ) = CHECKER.probe_tokens(self.PROBE_NONCE)
+        probe = (
+            f"{module_sentinel} {declaration} {module}\n"
+            f"{olean_sentinel} {declaration} __OLEAN_PATH__\n"
+            f"{axiom_count} {declaration} 0\n"
+            f"{axiom_end} {declaration}\n"
+        ).encode("utf-8")
+        with self.assertRaisesRegex(SystemExit, "result exceeded"):
+            self._run_checker(request, probe)
 
 
 class FoundationSealTests(unittest.TestCase):

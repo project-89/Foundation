@@ -16,6 +16,8 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import secrets
+import selectors
+import signal
 import stat
 import subprocess
 import sys
@@ -74,17 +76,54 @@ def bounded_run(
     stderr_limit: int,
     env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[bytes]:
-    completed = subprocess.run(
+    process = subprocess.Popen(
         argv,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        check=False,
         env=env,
+        start_new_session=True,
     )
-    if len(completed.stdout) > stdout_limit or len(completed.stderr) > stderr_limit:
-        raise SystemExit("Lean diagnostic output exceeded the sealed request bounds")
-    return completed
+    assert process.stdout is not None
+    assert process.stderr is not None
+    streams = selectors.DefaultSelector()
+    stdout = bytearray()
+    stderr = bytearray()
+    streams.register(process.stdout, selectors.EVENT_READ, (stdout, stdout_limit))
+    streams.register(process.stderr, selectors.EVENT_READ, (stderr, stderr_limit))
+    try:
+        while streams.get_map():
+            for key, _ in streams.select(timeout=0.1):
+                buffer, limit = key.data
+                chunk = os.read(
+                    key.fileobj.fileno(),
+                    min(65536, max(1, limit - len(buffer) + 1)),
+                )
+                if not chunk:
+                    streams.unregister(key.fileobj)
+                    key.fileobj.close()
+                    continue
+                buffer.extend(chunk)
+                if len(buffer) > limit:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    process.wait()
+                    raise SystemExit(
+                        "Lean diagnostic output exceeded the sealed request bounds"
+                    )
+        return subprocess.CompletedProcess(
+            argv,
+            process.wait(),
+            stdout=bytes(stdout),
+            stderr=bytes(stderr),
+        )
+    finally:
+        streams.close()
+        for pipe in (process.stdout, process.stderr):
+            if not pipe.closed:
+                pipe.close()
 
 
 def lake_base_environment(
@@ -138,7 +177,7 @@ def lake_base_environment(
     return clean_env, lean_binary
 
 
-def probe_tokens(nonce: str) -> tuple[str, str, str, str, str]:
+def probe_tokens(nonce: str) -> tuple[str, str, str, str, str, str]:
     if not re.fullmatch(r"[0-9a-f]{32}", nonce):
         raise ValueError("formal probe nonce is malformed")
     return (
@@ -146,6 +185,7 @@ def probe_tokens(nonce: str) -> tuple[str, str, str, str, str]:
         f"FOUNDATION_MODULE_{nonce}",
         f"FOUNDATION_OLEAN_{nonce}",
         f"FOUNDATION_AXIOM_{nonce}",
+        f"FOUNDATION_AXIOM_COUNT_{nonce}",
         f"FOUNDATION_AXIOMS_END_{nonce}",
     )
 
@@ -154,6 +194,7 @@ def declaration_axioms(
     output: bytes,
     declaration: str,
     axiom_sentinel: str,
+    count_sentinel: str,
     end_sentinel: str,
 ) -> list[str]:
     text = output.decode("utf-8", errors="strict")
@@ -165,12 +206,23 @@ def declaration_axioms(
         raise SystemExit(
             f"Lean emitted {len(endings)} trusted axiom terminators for {declaration}"
         )
+    counts = re.findall(
+        rf"{re.escape(count_sentinel)}\s+{re.escape(declaration)}\s+([0-9]+)(?:\s|$)",
+        text,
+    )
+    if len(counts) != 1:
+        raise SystemExit(
+            f"Lean emitted {len(counts)} trusted axiom counts for {declaration}"
+        )
     axioms = re.findall(
-        rf"{re.escape(axiom_sentinel)}\s+{re.escape(declaration)}\s+({NAME_RE_TEXT})",
+        rf"{re.escape(axiom_sentinel)}\s+{re.escape(declaration)}\s+"
+        rf"({NAME_RE_TEXT})(?:\s|$)",
         text,
     )
     if len(axioms) != len(set(axioms)):
         raise SystemExit(f"Lean emitted duplicate trusted axioms for {declaration}")
+    if int(counts[0]) != len(axioms):
+        raise SystemExit(f"Lean emitted unparseable trusted axioms for {declaration}")
     return sorted(axioms)
 
 
@@ -252,6 +304,7 @@ def main() -> int:
         module_sentinel,
         olean_sentinel,
         axiom_sentinel,
+        axiom_count_sentinel,
         axiom_end_sentinel,
     ) = probe_tokens(probe_nonce)
     module_probe = f'''\
@@ -266,6 +319,7 @@ elab "{probe_command} " n:ident : command => do
       logInfo m!"{olean_sentinel} {{declName}} {{oleanPath}}"
   | none => throwError "Lean.findModuleOf? found no defining module for {{n.getId}}"
   let axiomNames ← Lean.collectAxioms declName
+  logInfo m!"{axiom_count_sentinel} {{declName}} {{axiomNames.size}}"
   for axiomName in axiomNames do
     logInfo m!"{axiom_sentinel} {{declName}} {{axiomName}}"
   logInfo m!"{axiom_end_sentinel} {{declName}}"
@@ -355,7 +409,11 @@ elab "{probe_command} " n:ident : command => do
             if completed.returncode != 0 or b"uses 'sorry'" in combined:
                 raise SystemExit(f"Lean declaration check failed for {declaration}")
             axioms = declaration_axioms(
-                combined, declaration, axiom_sentinel, axiom_end_sentinel
+                combined,
+                declaration,
+                axiom_sentinel,
+                axiom_count_sentinel,
+                axiom_end_sentinel,
             )
             defining_module = declaration_defining_module(
                 combined, declaration, module_sentinel
@@ -433,7 +491,10 @@ elab "{probe_command} " n:ident : command => do
         "promotion": False,
         "theorem_status_granted": False,
     }
-    args.output.write_bytes(canonical_bytes(result))
+    result_bytes = canonical_bytes(result)
+    if len(result_bytes) > output_limit:
+        raise SystemExit("formal checker result exceeded the sealed output bound")
+    args.output.write_bytes(result_bytes)
     return 0
 
 
