@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import copy
 import contextlib
+import contextvars
 import datetime as dt
 import fcntl
 import functools
@@ -520,6 +521,22 @@ class RecoveryRequiredError(ProgramError):
     """A journaled publish may have escaped its preimage/postimage boundary."""
 
 
+_VALIDATION_HEAD: contextvars.ContextVar[str | None] = contextvars.ContextVar(
+    "foundation_validation_head", default=None
+)
+_VALIDATION_COMMIT_TYPES: contextvars.ContextVar[dict[str, str] | None] = (
+    contextvars.ContextVar("foundation_validation_commit_types", default=None)
+)
+_VALIDATION_COMMIT_PARENTS: contextvars.ContextVar[
+    dict[str, tuple[str, ...]] | None
+] = contextvars.ContextVar("foundation_validation_commit_parents", default=None)
+
+
+def validation_head() -> str:
+    """Return the immutable HEAD snapshot for one validation, live HEAD otherwise."""
+    return _VALIDATION_HEAD.get() or run_git("rev-parse", "HEAD")
+
+
 def git_executable() -> str:
     """Use the launch-pinned Git binary inside a worker, PATH otherwise."""
     return os.environ.get("FOUNDATION_GIT_BIN", "git")
@@ -552,17 +569,29 @@ def run_git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
 
 
 @functools.lru_cache(maxsize=None)
-def commit_exists(commit: str, cwd: Path = ROOT) -> bool:
-    if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
-        return False
+def _commit_exists_from_git(root_text: str, git_binary: str, commit: str) -> bool:
     proc = subprocess.run(
-        [git_executable(), "cat-file", "-e", f"{commit}^{{commit}}"],
-        cwd=cwd,
+        [git_binary, "cat-file", "-e", f"{commit}^{{commit}}"],
+        cwd=Path(root_text),
         text=True,
         capture_output=True,
         check=False,
     )
     return proc.returncode == 0
+
+
+def commit_exists(commit: str, cwd: Path = ROOT) -> bool:
+    if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
+        return False
+    root = cwd.resolve()
+    snapshot = _VALIDATION_COMMIT_TYPES.get()
+    parents = _VALIDATION_COMMIT_PARENTS.get()
+    if snapshot is not None and root == ROOT.resolve():
+        if commit in snapshot:
+            return snapshot[commit] == "commit"
+        if parents is not None and commit in parents:
+            return True
+    return _commit_exists_from_git(str(root), git_executable(), commit)
 
 
 def commit_time(commit: str, cwd: Path = ROOT) -> dt.datetime:
@@ -572,18 +601,137 @@ def commit_time(commit: str, cwd: Path = ROOT) -> dt.datetime:
 
 
 @functools.lru_cache(maxsize=None)
-def commit_is_ancestor(ancestor: str, descendant: str) -> bool:
-    """Return whether two immutable commits have the required causal order."""
+def _commit_is_ancestor_from_git(
+    root_text: str, git_binary: str, ancestor: str, descendant: str
+) -> bool:
     if not commit_exists(ancestor) or not commit_exists(descendant):
         return False
     proc = subprocess.run(
-        [git_executable(), "merge-base", "--is-ancestor", ancestor, descendant],
-        cwd=ROOT,
+        [git_binary, "merge-base", "--is-ancestor", ancestor, descendant],
+        cwd=Path(root_text),
         text=True,
         capture_output=True,
         check=False,
     )
     return proc.returncode == 0
+
+
+def commit_is_ancestor(ancestor: str, descendant: str) -> bool:
+    """Return whether two immutable commits have the required causal order."""
+    if (
+        not isinstance(ancestor, str)
+        or not isinstance(descendant, str)
+        or not COMMIT_RE.fullmatch(ancestor)
+        or not COMMIT_RE.fullmatch(descendant)
+    ):
+        return False
+    types = _VALIDATION_COMMIT_TYPES.get()
+    parents = _VALIDATION_COMMIT_PARENTS.get()
+    if types is not None and parents is not None:
+        if ancestor in types and types[ancestor] != "commit":
+            return False
+        if descendant in types and types[descendant] != "commit":
+            return False
+        if ancestor == descendant and (
+            types.get(ancestor) == "commit" or ancestor in parents
+        ):
+            return True
+        if descendant in parents and (ancestor in parents or types.get(ancestor) == "commit"):
+            pending = [descendant]
+            seen: set[str] = set()
+            while pending:
+                commit = pending.pop()
+                if commit == ancestor:
+                    return True
+                if commit in seen:
+                    continue
+                seen.add(commit)
+                pending.extend(parents.get(commit, ()))
+            return False
+    root_text = str(ROOT.resolve())
+    return _commit_is_ancestor_from_git(
+        root_text, git_executable(), ancestor, descendant
+    )
+
+
+# Preserve the explicit cache-reset seam used by isolated repository tests.
+commit_exists.cache_clear = _commit_exists_from_git.cache_clear  # type: ignore[attr-defined]
+commit_is_ancestor.cache_clear = _commit_is_ancestor_from_git.cache_clear  # type: ignore[attr-defined]
+
+
+def validation_commit_graph(
+    head: str,
+    packet_overrides: dict[str, dict[str, Any]] | None = None,
+    event_overrides: dict[str, dict[str, Any]] | None = None,
+) -> tuple[dict[str, str], dict[str, tuple[str, ...]]]:
+    """Read all validation-relevant commit types and ancestry in two Git calls."""
+    candidates = {head, ARTIFACT_STATE_ANCHOR_COMMIT}
+    commit_bytes_re = re.compile(rb"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])")
+    for path in PROGRAM.rglob("*.json"):
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            raw = path.read_bytes()
+        except OSError as exc:
+            raise ProgramError(f"cannot read validation commit source {path}: {exc}") from exc
+        candidates.update(match.decode("ascii") for match in commit_bytes_re.findall(raw))
+    for overrides in (packet_overrides or {}, event_overrides or {}):
+        raw = stable_json(overrides).encode("utf-8")
+        candidates.update(match.decode("ascii") for match in commit_bytes_re.findall(raw))
+    ordered = sorted(candidates)
+    batch = subprocess.run(
+        [git_executable(), "cat-file", "--batch-check"],
+        cwd=ROOT,
+        input=("\n".join(ordered) + "\n").encode("ascii"),
+        capture_output=True,
+        check=False,
+    )
+    if batch.returncode:
+        raise ProgramError(
+            "cannot build validation commit-type snapshot: "
+            + batch.stderr.decode("utf-8", errors="replace").strip()[:1024]
+        )
+    lines = batch.stdout.decode("ascii", errors="strict").splitlines()
+    if len(lines) != len(ordered):
+        raise ProgramError("validation commit-type snapshot has the wrong row count")
+    types: dict[str, str] = {}
+    for requested, line in zip(ordered, lines):
+        parts = line.split()
+        if len(parts) == 2 and parts == [requested, "missing"]:
+            types[requested] = "missing"
+        elif (
+            len(parts) == 3
+            and re.fullmatch(r"[0-9a-f]{40,64}", parts[0])
+            and parts[2].isdigit()
+        ):
+            types[requested] = parts[1]
+        else:
+            raise ProgramError("validation commit-type snapshot is malformed")
+    commits = sorted(oid for oid, kind in types.items() if kind == "commit")
+    if not commits:
+        raise ProgramError("validation commit graph contains no commits")
+    graph = subprocess.run(
+        [git_executable(), "rev-list", "--parents", "--stdin"],
+        cwd=ROOT,
+        input=("\n".join(commits) + "\n").encode("ascii"),
+        capture_output=True,
+        check=False,
+    )
+    if graph.returncode:
+        raise ProgramError(
+            "cannot build validation commit graph: "
+            + graph.stderr.decode("utf-8", errors="replace").strip()[:1024]
+        )
+    parents: dict[str, tuple[str, ...]] = {}
+    for raw_line in graph.stdout.decode("ascii", errors="strict").splitlines():
+        row = raw_line.split()
+        if not row or any(not COMMIT_RE.fullmatch(value) for value in row):
+            raise ProgramError("validation commit graph is malformed")
+        parents[row[0]] = tuple(row[1:])
+    for commit in commits:
+        if commit not in parents:
+            raise ProgramError(f"validation commit graph omitted {commit}")
+    return types, parents
 
 
 @functools.lru_cache(maxsize=None)
@@ -659,7 +807,7 @@ def event_path_intro_commit(path_text: str) -> str | None:
         or path.suffix != ".json"
     ):
         return None
-    return event_intro_index_at(run_git("rev-parse", "HEAD")).get(path.as_posix())
+    return event_intro_index_at(validation_head()).get(path.as_posix())
 
 
 def event_intro_commit(event: dict[str, Any]) -> str | None:
@@ -866,6 +1014,9 @@ def sha256_file(path: Path) -> str:
 
 
 _COMMITTED_FILE_BYTES_PRELOAD: dict[tuple[str, str, str], bytes | None] = {}
+_COMMITTED_OBJECT_PRELOAD: dict[
+    tuple[str, str, str], tuple[str, str, bytes] | None
+] = {}
 
 
 def committed_file_preload_key(commit: str, path_text: str) -> tuple[str, str, str]:
@@ -899,11 +1050,11 @@ def committed_file_bytes(commit: str, path_text: str) -> bytes | None:
     )
 
 
-def parse_git_cat_file_batch(
+def parse_git_cat_file_batch_objects(
     specs: list[str], output: bytes
-) -> list[bytes | None]:
+) -> list[tuple[str, str, bytes] | None]:
     """Parse exact ordered ``git cat-file --batch`` output, failing closed."""
-    values: list[bytes | None] = []
+    values: list[tuple[str, str, bytes] | None] = []
     offset = 0
     for spec in specs:
         try:
@@ -932,10 +1083,20 @@ def parse_git_cat_file_batch(
             raise ProgramError("git cat-file batch response has truncated object bytes")
         content = output[offset:end]
         offset = end + 1
-        values.append(content if parts[1] == "blob" else None)
+        values.append((parts[0], parts[1], content))
     if offset != len(output):
         raise ProgramError("git cat-file batch response has trailing unbound bytes")
     return values
+
+
+def parse_git_cat_file_batch(
+    specs: list[str], output: bytes
+) -> list[bytes | None]:
+    """Compatibility projection: return bytes only for blob objects."""
+    return [
+        row[2] if row is not None and row[1] == "blob" else None
+        for row in parse_git_cat_file_batch_objects(specs, output)
+    ]
 
 
 def preload_event_introduction_bytes(
@@ -967,23 +1128,136 @@ def preload_event_introduction_bytes(
     if proc.returncode:
         error = proc.stderr.decode("utf-8", errors="replace").strip()[:1024]
         for commit, path_text in pairs:
-            _COMMITTED_FILE_BYTES_PRELOAD[
-                committed_file_preload_key(commit, path_text)
-            ] = None
+            key = committed_file_preload_key(commit, path_text)
+            _COMMITTED_FILE_BYTES_PRELOAD[key] = None
+            _COMMITTED_OBJECT_PRELOAD[key] = None
         return [f"event introduction batch read failed: {error or 'git cat-file error'}"]
     try:
-        values = parse_git_cat_file_batch(specs, proc.stdout)
+        objects = parse_git_cat_file_batch_objects(specs, proc.stdout)
     except ProgramError as exc:
         for commit, path_text in pairs:
-            _COMMITTED_FILE_BYTES_PRELOAD[
-                committed_file_preload_key(commit, path_text)
-            ] = None
+            key = committed_file_preload_key(commit, path_text)
+            _COMMITTED_FILE_BYTES_PRELOAD[key] = None
+            _COMMITTED_OBJECT_PRELOAD[key] = None
         return [f"event introduction batch read failed closed: {exc}"]
-    for (commit, path_text), content in zip(pairs, values):
-        _COMMITTED_FILE_BYTES_PRELOAD[
-            committed_file_preload_key(commit, path_text)
-        ] = content
+    for (commit, path_text), object_row in zip(pairs, objects):
+        key = committed_file_preload_key(commit, path_text)
+        _COMMITTED_OBJECT_PRELOAD[key] = object_row
+        _COMMITTED_FILE_BYTES_PRELOAD[key] = (
+            object_row[2]
+            if object_row is not None and object_row[1] == "blob"
+            else None
+        )
     return []
+
+
+def preload_committed_object_pairs(
+    pairs: Iterable[tuple[str, str]], *, label: str
+) -> list[str]:
+    """Preload exact immutable objects for a bounded validator cohort."""
+    ordered = sorted(set(pairs))
+    pending = [
+        pair
+        for pair in ordered
+        if committed_file_preload_key(pair[0], pair[1])
+        not in _COMMITTED_OBJECT_PRELOAD
+    ]
+    if not pending:
+        return []
+    specs = [f"{commit}:{path_text}" for commit, path_text in pending]
+    proc = subprocess.run(
+        [git_executable(), "cat-file", "--batch"],
+        cwd=ROOT,
+        input=("\n".join(specs) + "\n").encode("ascii"),
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode:
+        error = proc.stderr.decode("utf-8", errors="replace").strip()[:1024]
+        return [f"{label} batch read failed: {error or 'git cat-file error'}"]
+    try:
+        objects = parse_git_cat_file_batch_objects(specs, proc.stdout)
+    except ProgramError as exc:
+        return [f"{label} batch read failed closed: {exc}"]
+    for (commit, path_text), object_row in zip(pending, objects):
+        key = committed_file_preload_key(commit, path_text)
+        _COMMITTED_OBJECT_PRELOAD[key] = object_row
+        _COMMITTED_FILE_BYTES_PRELOAD[key] = (
+            object_row[2]
+            if object_row is not None and object_row[1] == "blob"
+            else None
+        )
+    return []
+
+
+def preload_living_mind_evidence_objects(evidence: Any) -> list[str]:
+    pairs: list[tuple[str, str]] = []
+    if isinstance(evidence, dict):
+        for record in evidence.get("records", []):
+            if not isinstance(record, dict):
+                continue
+            for source in record.get("source_objects", []):
+                if not isinstance(source, dict):
+                    continue
+                commit = source.get("commit")
+                path_text = source.get("path")
+                if (
+                    isinstance(commit, str)
+                    and COMMIT_RE.fullmatch(commit)
+                    and isinstance(path_text, str)
+                    and path_text
+                ):
+                    pairs.append((commit, path_text))
+    return preload_committed_object_pairs(
+        pairs, label="Living Mind evidence source-object"
+    )
+
+
+def preload_validation_event_objects(
+    events: Iterable[dict[str, Any]], revision: str
+) -> list[str]:
+    """Preload packet, artifact, and work-registry blobs events causally use."""
+    intro_index = event_intro_index_at(revision)
+    pairs: list[tuple[str, str]] = []
+    registry_path = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        commit = event.get("commit")
+        packet_id = event.get("packet")
+        path_text = event.get("_path")
+        intro = intro_index.get(path_text) if isinstance(path_text, str) else None
+        if isinstance(packet_id, str) and packet_id:
+            packet_path = f"program/packets/{safe_name(packet_id)}.json"
+            if isinstance(commit, str) and COMMIT_RE.fullmatch(commit):
+                pairs.append((commit, packet_path))
+            if isinstance(intro, str):
+                pairs.append((intro, packet_path))
+        payload = event.get("payload", {})
+        if isinstance(payload, dict):
+            artifact_path = payload.get("path")
+            if (
+                event.get("kind") == "artifact"
+                and isinstance(commit, str)
+                and COMMIT_RE.fullmatch(commit)
+                and isinstance(artifact_path, str)
+                and artifact_path
+            ):
+                pairs.append((commit, artifact_path))
+            decision = payload.get("decision")
+            if "work_id" in payload or (
+                isinstance(decision, str)
+                and decision.startswith(
+                    ("register_living_mind", "submit_living_mind", "adjudicate_living_mind")
+                )
+            ):
+                if isinstance(commit, str) and COMMIT_RE.fullmatch(commit):
+                    pairs.append((commit, registry_path))
+                if isinstance(intro, str):
+                    pairs.append((intro, registry_path))
+    return preload_committed_object_pairs(
+        pairs, label="event causal-object"
+    )
 
 
 def committed_blob_metadata(commit: str, path_text: str) -> tuple[str, int] | None:
@@ -1720,7 +1994,7 @@ def packet_record_for_event_role(
         and isinstance(current_packet, dict)
         and event.get("kind") == "decision"
         and event.get("payload", {}).get("action") == "packet-created"
-        and event_commit == run_git("rev-parse", "HEAD")
+        and event_commit == validation_head()
         and committed_file_bytes(event_commit, packet_path_text) is None
     ):
         return current_packet
@@ -1837,7 +2111,7 @@ def review_bound_artifact_rotation(
     gate_roles = set(spec.get("gate_roles", []))
     kinds = set(spec.get("kinds", []))
     reviewed_set = set(reviewed_receipts)
-    causal_commit = candidate_commit or run_git("rev-parse", "HEAD")
+    causal_commit = candidate_commit or validation_head()
     reviewed_intro_commits: set[str] = set()
     for receipt_id in reviewed_receipts:
         artifact = index.get(receipt_id)
@@ -2118,7 +2392,7 @@ def artifact_status_replay_errors(
 ) -> list[str]:
     """Replay every receipt artifact from a committed, immutable baseline."""
     packet_id = packet.get("id", "")
-    revision = run_git("rev-parse", "HEAD")
+    revision = validation_head()
     initial_records = packet_artifact_initial_records_at(
         packet_id, ARTIFACT_STATE_ANCHOR_COMMIT, revision
     )
@@ -3858,7 +4132,7 @@ def living_mind_import_validation_errors(
     if not LM_IMPORT_ROOT.exists():
         return sorted(set(errors)), imports
     tracked_paths = set(run_git("ls-files", check=False).splitlines())
-    head = run_git("rev-parse", "HEAD")
+    head = validation_head()
     root_children = sorted(LM_IMPORT_ROOT.iterdir(), key=lambda path: path.name)
     for stray in root_children:
         if not stray.is_dir() or stray.is_symlink():
@@ -4425,20 +4699,30 @@ def living_mind_source_object_errors(source: Any, label: str) -> list[str]:
         errors.append(f"{label}: source path must be normalized and repository-relative")
     if not isinstance(commit, str) or not commit_exists(commit):
         return errors + [f"{label}: source commit does not exist: {commit}"]
-    head_commit = run_git("rev-parse", "HEAD")
+    head_commit = validation_head()
     if not commit_is_ancestor(commit, head_commit):
         errors.append(
             f"{label}: source commit is not in HEAD ancestry; import an on-branch snapshot first"
         )
-    object_type = run_git("cat-file", "-t", f"{commit}:{path_text}", check=False)
+    object_key = committed_file_preload_key(commit, path_text)
+    object_row = _COMMITTED_OBJECT_PRELOAD.get(object_key)
+    if object_key not in _COMMITTED_OBJECT_PRELOAD:
+        object_type = run_git("cat-file", "-t", f"{commit}:{path_text}", check=False)
+        metadata = committed_blob_metadata(commit, path_text)
+        blob_oid = run_git("rev-parse", f"{commit}:{path_text}", check=False)
+    elif object_row is None:
+        object_type = ""
+        metadata = None
+        blob_oid = ""
+    else:
+        blob_oid, object_type, content = object_row
+        metadata = (hashlib.sha256(content).hexdigest(), len(content))
     if object_type != "blob":
         errors.append(f"{label}: source object type is {object_type!r}, expected 'blob'")
-    metadata = committed_blob_metadata(commit, path_text)
     if metadata is None:
         return errors + [f"{label}: source path is not a blob at commit {commit}: {path_text}"]
     if metadata != (source.get("sha256"), source.get("bytes")):
         errors.append(f"{label}: SHA-256/byte count does not identify the committed blob")
-    blob_oid = run_git("rev-parse", f"{commit}:{path_text}", check=False)
     if blob_oid != source.get("git_blob_oid"):
         errors.append(f"{label}: git_blob_oid does not identify the committed blob")
     return errors
@@ -4781,7 +5065,7 @@ def living_mind_evidence_validation_errors(
         for source in record.get("source_objects", [])
         if isinstance(source, dict)
     ]
-    head_commit = run_git("rev-parse", "HEAD")
+    head_commit = validation_head()
     for path_text in sorted(tracked_dev):
         metadata = committed_blob_metadata(head_commit, path_text)
         blob_oid = run_git("rev-parse", f"{head_commit}:{path_text}", check=False)
@@ -4987,7 +5271,7 @@ def living_mind_work_registry_validation_errors(
         for path_text in input_paths if isinstance(input_paths, list) else []:
             try:
                 checked_path = checked_living_mind_scope(path_text)
-                authority_blob_binding(checked_path, run_git("rev-parse", "HEAD"))
+                authority_blob_binding(checked_path, validation_head())
             except ProgramError as exc:
                 errors.append(f"{command_label}.input_paths: {exc}")
         output_contract = execution.get("output_contract", {})
@@ -5613,7 +5897,7 @@ def living_mind_work_lifecycle_validation_errors(
     return sorted(set(errors))
 
 
-def validate_program(
+def _validate_program_impl(
     strict: bool = False,
     *,
     packet_overrides: dict[str, dict[str, Any]] | None = None,
@@ -5639,8 +5923,11 @@ def validate_program(
     errors.extend(event_load_errors)
     errors.extend(
         preload_event_introduction_bytes(
-            events.values(), run_git("rev-parse", "HEAD")
+            events.values(), validation_head()
         )
+    )
+    errors.extend(
+        preload_validation_event_objects(events.values(), validation_head())
     )
     proof_decls = parse_proof_registry()
 
@@ -5752,7 +6039,7 @@ def validate_program(
     if not commit_exists(ARTIFACT_STATE_ANCHOR_COMMIT):
         errors.append("compiled artifact status baseline commit does not exist")
     elif not commit_is_ancestor(
-        ARTIFACT_STATE_ANCHOR_COMMIT, run_git("rev-parse", "HEAD")
+        ARTIFACT_STATE_ANCHOR_COMMIT, validation_head()
     ):
         errors.append("artifact status baseline is not an ancestor of current HEAD")
 
@@ -6424,6 +6711,7 @@ def validate_program(
     errors.extend(import_errors)
     living_mind_evidence = read_json(LM_EVIDENCE_PATH)
     living_mind_evidence_schema = read_json(LM_EVIDENCE_SCHEMA_PATH)
+    errors.extend(preload_living_mind_evidence_objects(living_mind_evidence))
     errors.extend(living_mind_evidence_validation_errors(
         living_mind_evidence,
         living_mind_evidence_schema,
@@ -6473,6 +6761,39 @@ def validate_program(
         "proof_decls": proof_decls,
     }
     return sorted(set(errors)), sorted(set(warnings)), context
+
+
+def validate_program(
+    strict: bool = False,
+    *,
+    packet_overrides: dict[str, dict[str, Any]] | None = None,
+    event_overrides: dict[str, dict[str, Any]] | None = None,
+    live_transition_ids: set[str] | None = None,
+) -> tuple[list[str], list[str], dict[str, Any]]:
+    """Validate one immutable HEAD snapshot and reject a concurrent HEAD move."""
+    head = run_git("rev-parse", "HEAD")
+    commit_types, commit_parents = validation_commit_graph(
+        head,
+        packet_overrides=packet_overrides,
+        event_overrides=event_overrides,
+    )
+    head_token = _VALIDATION_HEAD.set(head)
+    types_token = _VALIDATION_COMMIT_TYPES.set(commit_types)
+    parents_token = _VALIDATION_COMMIT_PARENTS.set(commit_parents)
+    try:
+        errors, warnings, context = _validate_program_impl(
+            strict,
+            packet_overrides=packet_overrides,
+            event_overrides=event_overrides,
+            live_transition_ids=live_transition_ids,
+        )
+        if run_git("rev-parse", "HEAD") != head:
+            errors.append("HEAD changed while the program registry was being validated")
+        return sorted(set(errors)), warnings, context
+    finally:
+        _VALIDATION_COMMIT_PARENTS.reset(parents_token)
+        _VALIDATION_COMMIT_TYPES.reset(types_token)
+        _VALIDATION_HEAD.reset(head_token)
 
 
 def clean_record(record: dict[str, Any]) -> dict[str, Any]:

@@ -3928,6 +3928,118 @@ class ProgramValidationTests(unittest.TestCase):
         ):
             self.assertIsNone(CTL.committed_file_bytes(commit, path_text))
 
+    def test_validation_commit_graph_matches_git_and_marks_missing_candidates(self):
+        head = CTL.run_git("rev-parse", "HEAD")
+        row = CTL.run_git("rev-list", "--parents", "-n", "1", head).split()
+        self.assertGreaterEqual(len(row), 2)
+        parent = row[1]
+        missing = "f" * 40
+        types, parents = CTL.validation_commit_graph(
+            head,
+            event_overrides={"probe": {"commit": missing}},
+        )
+        self.assertEqual(types[head], "commit")
+        self.assertEqual(types[missing], "missing")
+        type_token = CTL._VALIDATION_COMMIT_TYPES.set(types)
+        parent_token = CTL._VALIDATION_COMMIT_PARENTS.set(parents)
+        try:
+            self.assertTrue(CTL.commit_exists(head))
+            self.assertFalse(CTL.commit_exists(missing))
+            self.assertTrue(CTL.commit_is_ancestor(parent, head))
+            self.assertFalse(CTL.commit_is_ancestor(head, parent))
+        finally:
+            CTL._VALIDATION_COMMIT_PARENTS.reset(parent_token)
+            CTL._VALIDATION_COMMIT_TYPES.reset(type_token)
+
+    def test_validation_snapshot_rejects_a_concurrent_head_move(self):
+        first = "1" * 40
+        second = "2" * 40
+        context = {"sentinel": True}
+        with (
+            mock.patch.object(CTL, "run_git", side_effect=[first, second]),
+            mock.patch.object(
+                CTL,
+                "validation_commit_graph",
+                return_value=({first: "commit"}, {first: ()}),
+            ),
+            mock.patch.object(
+                CTL,
+                "_validate_program_impl",
+                return_value=([], [], context),
+            ),
+        ):
+            errors, warnings, actual = CTL.validate_program(strict=True)
+        self.assertEqual(warnings, [])
+        self.assertIs(actual, context)
+        self.assertIn(
+            "HEAD changed while the program registry was being validated", errors
+        )
+        self.assertIsNone(CTL._VALIDATION_HEAD.get())
+
+    def test_evidence_source_preload_preserves_identity_checks_without_git_fallback(self):
+        evidence = CTL.read_json(CTL.LM_EVIDENCE_PATH)
+        source = next(
+            source
+            for record in evidence["records"]
+            for source in record.get("source_objects", [])
+            if source.get("repository", "FOUNDATION") == "FOUNDATION"
+        )
+        CTL._COMMITTED_FILE_BYTES_PRELOAD.clear()
+        CTL._COMMITTED_OBJECT_PRELOAD.clear()
+        self.assertEqual(CTL.preload_living_mind_evidence_objects(evidence), [])
+        key = CTL.committed_file_preload_key(source["commit"], source["path"])
+        self.assertIn(key, CTL._COMMITTED_OBJECT_PRELOAD)
+        with (
+            mock.patch.object(CTL, "commit_exists", return_value=True),
+            mock.patch.object(CTL, "commit_is_ancestor", return_value=True),
+            mock.patch.object(
+                CTL, "run_git", side_effect=AssertionError("unexpected Git fallback")
+            ),
+            mock.patch.object(CTL, "validation_head", return_value=source["commit"]),
+        ):
+            self.assertEqual(CTL.living_mind_source_object_errors(source, "source"), [])
+            tampered = dict(source)
+            tampered["sha256"] = "0" * 64
+            errors = CTL.living_mind_source_object_errors(tampered, "source")
+        self.assertTrue(any("SHA-256/byte count" in error for error in errors), errors)
+
+    def test_event_causal_object_preload_binds_historical_packet_bytes(self):
+        events, load_errors = CTL.load_records(CTL.EVENTS_DIR)
+        self.assertEqual(load_errors, [])
+        head = CTL.run_git("rev-parse", "HEAD")
+        event = next(
+            row
+            for row in events.values()
+            if isinstance(row.get("commit"), str)
+            and isinstance(row.get("packet"), str)
+            and subprocess.run(
+                [
+                    CTL.git_executable(),
+                    "cat-file",
+                    "-e",
+                    f"{row['commit']}:program/packets/{CTL.safe_name(row['packet'])}.json",
+                ],
+                cwd=ROOT,
+                capture_output=True,
+                check=False,
+            ).returncode
+            == 0
+        )
+        CTL._COMMITTED_FILE_BYTES_PRELOAD.clear()
+        CTL._COMMITTED_OBJECT_PRELOAD.clear()
+        self.assertEqual(CTL.preload_validation_event_objects([event], head), [])
+        packet_path = f"program/packets/{CTL.safe_name(event['packet'])}.json"
+        key = CTL.committed_file_preload_key(event["commit"], packet_path)
+        self.assertIn(key, CTL._COMMITTED_OBJECT_PRELOAD)
+        with mock.patch.object(
+            CTL,
+            "_committed_file_bytes_from_git",
+            side_effect=AssertionError("preloaded packet must not fall back"),
+        ):
+            self.assertIsNotNone(
+                CTL.committed_file_bytes(event["commit"], packet_path)
+            )
+
     def test_same_commit_review_order_is_deterministic_and_bounded(self):
         transition = {
             "id": "review-m",
