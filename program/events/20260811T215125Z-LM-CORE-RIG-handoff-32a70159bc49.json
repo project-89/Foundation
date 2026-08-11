@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T21:51:25.586072Z",
+  "branch": "codex/lm-k-localization-v1-1-2026-08-11",
+  "commit": "95e5a94218ae0f9cf3ba6ca8e44d04c1b7e7569f",
+  "content_sha256": "32a70159bc4992affcd5988a21033acf3b4edb3152521a7710f3cdde44626c75",
+  "id": "20260811T215125Z-LM-CORE-RIG-handoff-32a70159bc49",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct assigned adjudicator may mark LMWORK-0012 complete only if the exact review-introduction HEAD and role-separation predicates remain satisfied; otherwise stop without transition."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T214950Z-fresh-lm-core-software-referee-4aba2e39",
+    "status": "complete",
+    "summary": "Fresh software referee independently verified and recorded a creditless PASS for exact submitted LMWORK-0012 K write/read localization v1.1 design. No experiment, seed, result, evidence transition, integration, capability, or rung credit occurred.",
+    "validation": [
+      "Protocol SHA-256 8547818daae7a4e45eb3af11df1e06c127836e4c18ec1eb77a97ed1aa35ef021; 31,878 bytes; 584 lines.",
+      "Review report SHA-256 a90472d3a6afc493fdd036de535812c60eb4cbaa07a9fdc52d02923e1649762a; 2,570 bytes; PASS.",
+      "Post-review foundationctl check --strict PASS: 30 claims, 19 packets, 583 events, 18 organs, 272 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
