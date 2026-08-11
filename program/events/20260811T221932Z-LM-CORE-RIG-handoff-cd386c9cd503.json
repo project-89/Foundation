@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T22:19:32.657173Z",
+  "branch": "codex/lmformal-restricted-flow-adjudication-2026-08-11",
+  "commit": "ca024ef7ac444930340595693ea5e6d7200e0751",
+  "content_sha256": "cd386c9cd503fd14374d3f3d8bba57aaa5c6b502dff2f5387f89b786e62adbd8",
+  "id": "20260811T221932Z-LM-CORE-RIG-handoff-cd386c9cd503",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Merge adjudication and reviewer-handoff histories, integrate the two reviewed NodeMeta entries additively, compile Foundation.lean, rerender registry/views, and strict-check main."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T221912Z-fresh-lm-core-evidence-adjudicator-3711a8f7",
+    "status": "complete",
+    "summary": "Adjudicated LMFORMAL-0004 complete from exact fresh PASS review; zero credit; Foundation.lean and generated-registry convergence remain separate.",
+    "validation": [
+      "lm-work-adjudicate complete, activated_dependents=[]; exact review intro HEAD; credit=false."
+    ]
+  },
+  "schema_version": 1
+}
