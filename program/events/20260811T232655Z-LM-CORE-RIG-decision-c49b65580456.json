@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T23:26:55.210768Z",
+  "branch": "codex/lm-grounded-symbol-prereg-v1-2026-08-11",
+  "commit": "aaf7cec471938c6cdd5a2dc4cd675625a57ec0aa",
+  "content_sha256": "c49b65580456f15d5b907f956dd3ba69ca6bc2b8fea602acceba618103755e3c",
+  "id": "20260811T232655Z-LM-CORE-RIG-decision-c49b65580456",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Fresh review proved that the shared-parameter N2/N4 controls do not induce the asserted iid Binomial(32,1/2) null; construction is barred until a versioned exact-null-law amendment passes.",
+    "review_event_content_sha256": "1c04e414ede321e91ed48b92605631e66f565e0347269ee7c19eb57e0c29dd4c",
+    "review_event_id": "20260811T232553Z-LM-CORE-RIG-referee-1c04e414ede3",
+    "reviewed_commit": "e210aa87b424ec0d0a6edc2ab79ced57dcbaf4d5",
+    "reviewed_tree": "98f5515fdd5e9c4cc5497dd7e1708db7680b965b",
+    "role": "adjudicator",
+    "session": "20260811T232640Z-fresh-lm-core-evidence-adjudicator-5f3dbe68",
+    "submission_event_id": "20260811T231050Z-LM-CORE-RIG-decision-369c5f4257bb",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0024"
+  },
+  "schema_version": 1
+}
