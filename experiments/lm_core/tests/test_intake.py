@@ -102,8 +102,10 @@ class LivingMindIntakeTests(unittest.TestCase):
     def test_builder_derives_identity_source_spans_and_zero_credit(self) -> None:
         record = self.build_record()
         source = (ROOT / SOURCE_PATH).read_bytes()
-        self.assertEqual(record["id"], "LMINTAKE-0001")
-        self.assertEqual(record["atoms"][0]["id"], "LMINTAKE-0001-A01")
+        next_number = len(self.context["living_mind_intake"]["records"]) + 1
+        expected_id = f"LMINTAKE-{next_number:04d}"
+        self.assertEqual(record["id"], expected_id)
+        self.assertEqual(record["atoms"][0]["id"], f"{expected_id}-A01")
         self.assertEqual(record["authority"], "user_supplied_unadjudicated")
         self.assertIs(record["credit"], False)
         self.assertIs(record["action_authorized"], False)
@@ -167,7 +169,7 @@ class LivingMindIntakeTests(unittest.TestCase):
         registry = copy.deepcopy(self.context["living_mind_intake"])
         registry["records"].append(record)
         self.assertTrue(any("requires duplicate_of" in error for error in self.validate(registry)))
-        record["atoms"][0]["relations"]["duplicate_of"] = ["LMINTAKE-0002"]
+        record["atoms"][0]["relations"]["duplicate_of"] = [record["id"]]
         errors = self.validate(registry)
         self.assertTrue(any("earlier intake id" in error for error in errors), errors)
 
@@ -204,19 +206,20 @@ class LivingMindIntakeTests(unittest.TestCase):
             "payload": payload,
             "_path": "program/events/intake-event.json",
         }
+        events = dict(self.context["events"])
+        events[event["id"]] = event
         with mock.patch.object(CTL, "event_intro_commit", return_value=None):
             self.assertEqual(
                 CTL.living_mind_intake_event_binding_errors(
-                    {"intake-event": event}, registry, self.context["living_mind_work_registry"]
+                    events, registry, self.context["living_mind_work_registry"]
                 ),
                 [],
             )
             payload["credit"] = True
             errors = CTL.living_mind_intake_event_binding_errors(
-                {"intake-event": event}, registry, self.context["living_mind_work_registry"]
+                events, registry, self.context["living_mind_work_registry"]
             )
             self.assertTrue(any("credit mismatch" in error for error in errors), errors)
-            self.assertTrue(any("payload fields" not in error for error in errors))
 
     def test_broker_publishes_only_registry_and_event_and_keeps_claim_active(self) -> None:
         claim, session = self.identities()
