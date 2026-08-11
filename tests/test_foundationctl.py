@@ -9,6 +9,7 @@ import subprocess
 import shutil
 import sys
 import tempfile
+import time
 import tomllib
 import unittest
 from contextlib import redirect_stdout
@@ -1021,6 +1022,138 @@ class ProgramValidationTests(unittest.TestCase):
         with self.assertRaises(CTL.ProgramError):
             CTL.checked_scope("program/./claims")
 
+    def test_bus_lock_is_bounded_and_holder_is_diagnostic_only(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            lock_path = home / ".lock"
+            lock_path.touch()
+            existing_holder = {
+                "schema_version": 1,
+                "diagnostic_only": True,
+                "nonce": "held-by-test",
+                "pid": 4242,
+                "operation": "holder",
+                "acquired_at": "2026-08-10T00:00:00Z",
+                "worktree": "/diagnostic/only",
+            }
+            (home / ".lock-holder.json").write_text(
+                CTL.stable_json(existing_holder), encoding="utf-8"
+            )
+            with lock_path.open("a+", encoding="utf-8") as held:
+                fcntl.flock(held.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                started = time.monotonic()
+                with self.assertRaisesRegex(
+                    CTL.ProgramError, "bounded wait.*diagnostic_holder"
+                ):
+                    with CTL.bus_lock(
+                        home,
+                        timeout_seconds=0.02,
+                        poll_seconds=0.002,
+                        operation="contender",
+                    ):
+                        self.fail("contended lock unexpectedly acquired")
+                self.assertLess(time.monotonic() - started, 0.5)
+                self.assertEqual(
+                    CTL.read_json(home / ".lock-holder.json"), existing_holder
+                )
+                fcntl.flock(held.fileno(), fcntl.LOCK_UN)
+            with CTL.bus_lock(
+                home,
+                timeout_seconds=0.1,
+                poll_seconds=0.002,
+                operation="winner",
+            ):
+                holder = CTL.read_json(home / ".lock-holder.json")
+                self.assertTrue(holder["diagnostic_only"])
+                self.assertEqual(holder["operation"], "winner")
+                self.assertEqual(holder["pid"], os.getpid())
+            self.assertFalse((home / ".lock-holder.json").exists())
+
+    def test_worker_write_scope_removes_only_exact_broker_paths(self):
+        work = {
+            "write_scope": [
+                "experiments/lm_core/protocols/example.md",
+                "program/events",
+                "program/living_mind/work_registry.json",
+            ]
+        }
+        self.assertEqual(
+            CTL.living_mind_worker_write_scope(work),
+            ["experiments/lm_core/protocols/example.md"],
+        )
+
+    def test_disjoint_worker_source_leases_coexist_and_overlap_rejects(self):
+        packet = {
+            "write_scope": ["*"],
+            "roles": {"author": "worker"},
+            "role_write_scope": {},
+        }
+        context = {
+            "packets": {"LM-TEST": packet},
+            "policy": {"roles": ["author"], "role_scoped_write_roles": []},
+        }
+        first_work = {
+            "write_scope": [
+                "experiments/lm_core/a",
+                *CTL.LM_BROKER_RELEASE_PATHS,
+            ]
+        }
+        second_work = {
+            "write_scope": [
+                "experiments/lm_core/b",
+                *CTL.LM_BROKER_RELEASE_PATHS,
+            ]
+        }
+
+        def args(paths):
+            return SimpleNamespace(
+                actor="worker",
+                provider="other",
+                model="test",
+                packet="LM-TEST",
+                role="author",
+                mode="write",
+                path=paths,
+                ttl_hours=1.0,
+                allow_main=False,
+                allow_dirty=False,
+                recovery_note="",
+            )
+
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+            home = tmp / "coord"
+            roots = [tmp / name for name in ("one", "two", "three")]
+            for root in roots:
+                root.mkdir()
+            with mock.patch.object(
+                CTL, "validate_program", return_value=([], [], context)
+            ), mock.patch.object(
+                CTL, "coord_home", return_value=home
+            ), mock.patch.object(
+                CTL,
+                "run_git",
+                side_effect=lambda *parts, **_kwargs: (
+                    "" if parts[:2] == ("status", "--porcelain")
+                    else "codex/test" if parts[:2] == ("branch", "--show-current")
+                    else "1" * 40 if parts[:2] == ("rev-parse", "HEAD")
+                    else ""
+                ),
+            ), redirect_stdout(StringIO()):
+                with mock.patch.object(CTL, "ROOT", roots[0]):
+                    CTL.cmd_session_start(
+                        args(CTL.living_mind_worker_write_scope(first_work))
+                    )
+                with mock.patch.object(CTL, "ROOT", roots[1]):
+                    CTL.cmd_session_start(
+                        args(CTL.living_mind_worker_write_scope(second_work))
+                    )
+                self.assertEqual(len(CTL.active_sessions(home)), 2)
+                with mock.patch.object(CTL, "ROOT", roots[2]), self.assertRaisesRegex(
+                    CTL.ProgramError, "write-scope collision"
+                ):
+                    CTL.cmd_session_start(args(["experiments/lm_core/a/child"]))
+
     def _living_mind_work_fixture(self):
         claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)
         packets, packet_errors = CTL.load_records(CTL.PACKETS_DIR)
@@ -1079,6 +1212,378 @@ class ProgramValidationTests(unittest.TestCase):
             return original_read_json(path)
 
         return read
+
+    def test_lm_claim_binds_worker_scope_and_atomically_enforces_resource_limit(self):
+        registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
+        work = CTL.living_mind_work_index(registry)["LMWORK-0012"]
+        registry["resource_limits"][work["resource_class"]] = 1
+        context = {"living_mind_work_registry": registry}
+        bundle = {
+            "authority": {
+                "commit": "1" * 40,
+                "tree": "2" * 40,
+                "work_registry_sha256": "3" * 64,
+            },
+            "work": work,
+            "worker_write_scope": CTL.living_mind_worker_write_scope(work),
+            "broker_release_scope": list(CTL.LM_BROKER_RELEASE_PATHS),
+            "context_sha256": "4" * 64,
+        }
+        observed_required_paths = []
+
+        def authorize(_home, session_id, _packet, _roles, **kwargs):
+            observed_required_paths.append(tuple(kwargs["required_paths"]))
+            return Path("session.json"), {
+                "id": session_id,
+                "actor": "worker",
+                "provider": "test",
+                "model": "test-model",
+                "expires_at": "2099-01-01T00:00:00Z",
+            }
+
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL, "living_mind_work_context", return_value=bundle
+        ), mock.patch.object(
+            CTL, "authorize_session", side_effect=authorize
+        ):
+            claimed = CTL.claim_living_mind_work(
+                context,
+                work["id"],
+                "session-one",
+                bundle["context_sha256"],
+                "execution-one",
+                "claim-one",
+            )
+            self.assertEqual(claimed["resource_class"], work["resource_class"])
+            self.assertEqual(
+                claimed["worker_write_scope"],
+                CTL.living_mind_worker_write_scope(work),
+            )
+            self.assertEqual(
+                observed_required_paths[0],
+                tuple(CTL.living_mind_worker_write_scope(work)),
+            )
+            with self.assertRaisesRegex(CTL.ProgramError, "resource class design is full"):
+                CTL.claim_living_mind_work(
+                    context,
+                    work["id"],
+                    "session-two",
+                    bundle["context_sha256"],
+                    "execution-two",
+                    "claim-two",
+                )
+            claim_path = Path(tmp_text) / "work_claims" / f"{claimed['id']}.json"
+            tampered = CTL.read_json(claim_path)
+            tampered["resource_class"] = "formalization"
+            with self.assertRaisesRegex(CTL.ProgramError, "binding drifted"):
+                CTL.validate_active_work_claim_bindings([tampered], registry)
+            del tampered["resource_class"]
+            with self.assertRaisesRegex(CTL.ProgramError, "lacks resource/scope binding"):
+                CTL.validate_work_claim(tampered, claim_path)
+
+    def test_handoff_accepts_only_exact_completed_broker_release_postimage(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            root = Path(tmp_text) / "repo"
+            home = Path(tmp_text) / "coord"
+            registry_path = root / "program/living_mind/work_registry.json"
+            event_path = root / "program/events/release.json"
+            registry_path.parent.mkdir(parents=True)
+            event_path.parent.mkdir(parents=True)
+            registry_path.write_text('{"state":"submitted"}\n', encoding="utf-8")
+            event = {
+                "schema_version": 1,
+                "id": "release",
+                "kind": "decision",
+                "packet": "LM-CORE-RIG",
+                "actor": "worker",
+                "at": "2026-08-10T00:00:00Z",
+                "commit": "1" * 40,
+                "branch": "codex/test",
+                "payload": {"session": "session-one"},
+            }
+            event["content_sha256"] = CTL.event_content_sha256(event)
+            event_path.write_text(CTL.stable_json(event), encoding="utf-8")
+            operation = {
+                "schema_version": 1,
+                "session_id": "session-one",
+                "tool": "lm-release",
+                "state": "complete",
+                "response": {"event_path": "program/events/release.json"},
+                "recovery": {
+                    "mode": "publish_group",
+                    "writes": [
+                        {
+                            "root": "repository",
+                            "path": "program/living_mind/work_registry.json",
+                            "postimage_sha256": hashlib.sha256(
+                                registry_path.read_bytes()
+                            ).hexdigest(),
+                        },
+                        {
+                            "root": "repository",
+                            "path": "program/events/release.json",
+                            "postimage_sha256": hashlib.sha256(
+                                event_path.read_bytes()
+                            ).hexdigest(),
+                        },
+                    ],
+                },
+            }
+            operations = home / "operations"
+            operations.mkdir(parents=True)
+            (operations / ("a" * 64 + ".json")).write_text(
+                CTL.stable_json(operation), encoding="utf-8"
+            )
+            session = {"id": "session-one", "packet": "LM-CORE-RIG"}
+            with mock.patch.object(CTL, "ROOT", root), mock.patch.object(
+                CTL, "LM_WORK_REGISTRY_PATH", registry_path
+            ):
+                self.assertTrue(
+                    CTL.session_owns_broker_release_path(
+                        session,
+                        "program/living_mind/work_registry.json",
+                        home=home,
+                    )
+                )
+                registry_path.write_text('{"state":"tampered"}\n', encoding="utf-8")
+                self.assertFalse(
+                    CTL.session_owns_broker_release_path(
+                        session,
+                        "program/living_mind/work_registry.json",
+                        home=home,
+                    )
+                )
+                self.assertFalse(
+                    CTL.session_owns_broker_release_path(
+                        session, "foundationctl", home=home
+                    )
+                )
+
+    def test_release_brokers_journal_paths_for_source_only_worker_session(self):
+        context = self._living_mind_command_context_fixture()
+        work = CTL.living_mind_work_index(context["living_mind_work_registry"])[
+            "LMWORK-0012"
+        ]
+        work["queue_state"] = "ready"
+        claim = {
+            "id": "claim-one",
+            "work_id": work["id"],
+            "context_sha256": "a" * 64,
+        }
+        session = {
+            "id": "session-one",
+            "actor": "worker",
+            "role": "author",
+            "write_scope": CTL.living_mind_worker_write_scope(work),
+        }
+        self.assertFalse(
+            any(
+                CTL.session_covers(session, path)
+                for path in CTL.LM_BROKER_RELEASE_PATHS
+            )
+        )
+        captured = {}
+
+        def fake_event(packet, actor, kind, payload):
+            event = {
+                "schema_version": 1,
+                "id": "release-event",
+                "kind": kind,
+                "packet": packet,
+                "actor": actor,
+                "at": "2026-08-10T00:00:00Z",
+                "commit": "1" * 40,
+                "branch": "codex/test",
+                "payload": payload,
+            }
+            event["content_sha256"] = CTL.event_content_sha256(event)
+            return ROOT / "program/events/release-event.json", event
+
+        def capture_write_group(writes):
+            captured["writes"] = list(writes)
+
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL,
+            "authorize_work_claim",
+            return_value=(Path(tmp_text) / "claim.json", claim, work, session),
+        ), mock.patch.object(
+            CTL, "living_mind_work_registry_validation_errors", return_value=[]
+        ), mock.patch.object(
+            CTL, "build_durable_event", side_effect=fake_event
+        ), mock.patch.object(
+            CTL, "schema_errors", return_value=[]
+        ), mock.patch.object(
+            CTL, "living_mind_work_adjudication_binding_errors", return_value=[]
+        ), mock.patch.object(
+            CTL, "run_git", return_value="1" * 40
+        ), mock.patch.object(
+            CTL, "atomic_write_group", side_effect=capture_write_group
+        ):
+            response = CTL.release_living_mind_work(
+                context,
+                claim["id"],
+                session["id"],
+                "execution-one",
+                "complete",
+                "source work complete",
+                "release-one",
+            )
+        self.assertEqual(response["queue_state"], "submitted")
+        repository_paths = {
+            str(path.relative_to(ROOT))
+            for path, _content in captured["writes"]
+            if path.is_relative_to(ROOT)
+        }
+        self.assertEqual(
+            repository_paths,
+            {
+                "program/living_mind/work_registry.json",
+                "program/events/release-event.json",
+            },
+        )
+
+    def test_batch_registration_is_bounded_atomic_and_emits_per_record_receipts(self):
+        registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
+        registrar = CTL.living_mind_work_index(registry)["LMWORK-0010"]
+        template = copy.deepcopy(
+            CTL.living_mind_work_index(registry)["LMWORK-0012"]
+        )
+        records = []
+        for suffix in (91, 92):
+            record = copy.deepcopy(template)
+            record["id"] = f"LMWORK-{suffix:04d}"
+            record["question_key"] = f"CONTROL:BATCH:{suffix}"
+            record["title"] = f"batch fixture {suffix}"
+            records.append(record)
+        context = {
+            "living_mind_work_registry": registry,
+            "architecture": {},
+            "claims": {},
+            "packets": {"LM-CORE-RIG": {}},
+            "living_mind_evidence": {},
+            "proof_decls": {},
+            "events": {},
+        }
+        claim = {"context_sha256": "a" * 64}
+        session = {"actor": "integrator", "role": "integrator"}
+        captured = {}
+        event_number = iter((1, 2))
+
+        def fake_event(packet, actor, kind, payload):
+            number = next(event_number)
+            event = {
+                "schema_version": 1,
+                "id": f"batch-event-{number}",
+                "kind": kind,
+                "packet": packet,
+                "actor": actor,
+                "at": f"2026-08-10T00:00:0{number}Z",
+                "commit": "1" * 40,
+                "branch": "codex/test",
+                "payload": payload,
+            }
+            event["content_sha256"] = CTL.event_content_sha256(event)
+            return ROOT / f"program/events/batch-event-{number}.json", event
+
+        def validate_registry(prospective, *_args):
+            captured["prospective"] = prospective
+            return []
+
+        def capture_write_group(writes):
+            captured["writes"] = list(writes)
+
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL,
+            "authorize_work_claim",
+            return_value=(Path(tmp_text) / "claim.json", claim, registrar, session),
+        ), mock.patch.object(
+            CTL, "authorize_session", return_value=(Path("session.json"), session)
+        ), mock.patch.object(
+            CTL,
+            "living_mind_work_registry_validation_errors",
+            side_effect=validate_registry,
+        ) as registry_validation, mock.patch.object(
+            CTL, "build_durable_event", side_effect=fake_event
+        ), mock.patch.object(
+            CTL, "schema_errors", return_value=[]
+        ), mock.patch.object(
+            CTL, "living_mind_work_adjudication_binding_errors", return_value=[]
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: "1" * 40,
+        ), mock.patch.object(
+            CTL, "atomic_write_group", side_effect=capture_write_group
+        ):
+            response = CTL.register_living_mind_work_batch(
+                context,
+                "claim-one",
+                "session-one",
+                "execution-one",
+                "a" * 64,
+                records,
+                "batch-one",
+            )
+        self.assertEqual(registry_validation.call_count, 1)
+        self.assertEqual(response["registered_count"], 2)
+        self.assertTrue(response["restart_required"])
+        self.assertEqual(response["parent_claim_status"], "complete")
+        self.assertEqual(
+            [row["work_id"] for row in response["records"]],
+            ["LMWORK-0091", "LMWORK-0092"],
+        )
+        for receipt, record in zip(response["records"], records):
+            self.assertEqual(
+                receipt["work_record_sha256"],
+                hashlib.sha256(CTL.stable_json(record).encode("utf-8")).hexdigest(),
+            )
+        prospective_ids = {
+            row["id"] for row in captured["prospective"]["work_items"]
+        }
+        self.assertTrue({"LMWORK-0091", "LMWORK-0092"} <= prospective_ids)
+        self.assertEqual(len(captured["writes"]), 4)
+
+        with self.assertRaisesRegex(CTL.ProgramError, "exceeds 16 records"):
+            CTL.register_living_mind_work_batch(
+                context,
+                "claim",
+                "session",
+                "execution",
+                "a" * 64,
+                [copy.deepcopy(records[0]) for _ in range(17)],
+                "too-many",
+            )
+
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL,
+            "authorize_work_claim",
+            return_value=(Path(tmp_text) / "claim.json", claim, registrar, session),
+        ), mock.patch.object(
+            CTL, "authorize_session", return_value=(Path("session.json"), session)
+        ), mock.patch.object(
+            CTL,
+            "living_mind_work_registry_validation_errors",
+            return_value=["synthetic prospective failure"],
+        ), mock.patch.object(CTL, "atomic_write_group") as write_group:
+            with self.assertRaisesRegex(CTL.ProgramError, "prospective failure"):
+                CTL.register_living_mind_work_batch(
+                    context,
+                    "claim-two",
+                    "session-two",
+                    "execution-two",
+                    "a" * 64,
+                    records,
+                    "batch-invalid",
+                )
+        write_group.assert_not_called()
 
     def test_living_mind_work_registry_rejects_duplicate_or_unbound_questions(self):
         mutations = {
@@ -3273,18 +3778,33 @@ class ProgramValidationTests(unittest.TestCase):
             if args == ("rev-parse", "HEAD"):
                 return next(heads)
             if args[:2] == ("log", head_one):
-                return intro_one
+                return f"{intro_one}\n\n{path}\n"
             if args[:2] == ("log", head_two):
-                return intro_two
+                return f"{intro_two}\n\n{path}\n"
             raise AssertionError(args)
 
         CTL.event_path_intro_commit_at.cache_clear()
+        CTL.event_intro_index_at.cache_clear()
         try:
             with mock.patch.object(CTL, "run_git", side_effect=fake_git):
                 self.assertEqual(CTL.event_path_intro_commit(path), intro_one)
                 self.assertEqual(CTL.event_path_intro_commit(path), intro_two)
         finally:
             CTL.event_path_intro_commit_at.cache_clear()
+            CTL.event_intro_index_at.cache_clear()
+
+    def test_event_intro_single_pass_index_matches_per_path_oldest_addition(self):
+        head = CTL.run_git("rev-parse", "HEAD")
+        event_paths = CTL.run_git("ls-files", "program/events/*.json").splitlines()
+        self.assertGreaterEqual(len(event_paths), 3)
+        sample = [event_paths[0], event_paths[len(event_paths) // 2], event_paths[-1]]
+        CTL.event_intro_index_at.cache_clear()
+        index = CTL.event_intro_index_at(head)
+        for path in sample:
+            with self.subTest(path=path):
+                self.assertEqual(
+                    index.get(path), CTL.event_path_intro_commit_at(path, head)
+                )
 
     def test_same_commit_review_order_is_deterministic_and_bounded(self):
         transition = {
