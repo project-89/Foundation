@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T21:19:32.813730Z",
+  "branch": "codex/lm-os-boundary-v1-2026-08-11",
+  "commit": "a4eb8e30e497172ace30da9aa406e698f0c6bbd4",
+  "content_sha256": "a41ddb6a73744275526cc459c798b351df9224a5f975f4422bdc427fe2d0f3ce",
+  "id": "20260811T211932Z-LM-CORE-RIG-handoff-a41ddb6a7374",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Restart from the same clean authority with a lease covering the exact registered write scope."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T211853Z-codex-sol-685c9932",
+    "status": "failed",
+    "summary": "Session lease omitted part of the registered LMWORK-0023 write scope and claim failed closed before any file mutation; no work claim, design bytes, host mutation, or science.",
+    "validation": [
+      "lm-claim rejected missing LIVING_MIND.md; git worktree otherwise clean"
+    ]
+  },
+  "schema_version": 1
+}

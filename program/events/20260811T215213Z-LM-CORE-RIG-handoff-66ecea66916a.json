@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T21:52:13.302723Z",
+  "branch": "codex/lm-grounded-symbol-contract-v1-2026-08-11",
+  "commit": "e478623b98c08e8c4d12b4c5941651675e2db214",
+  "content_sha256": "66ecea66916a4c6d4896242ca3f04a55564a6e106d1845a07c746872b052b53e",
+  "id": "20260811T215213Z-LM-CORE-RIG-handoff-66ecea66916a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Start a fresh distinct adjudicator session from exact review-event introduction commit 11021933eab62b7b3bbe42a83b3b65a9f857a8e6 and replay the same creditless complete disposition; preserve this failed session as a custody scar."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T215145Z-fresh-lm-core-evidence-adjudicator-679462ea",
+    "status": "failed",
+    "summary": "No adjudication occurred. Control plane correctly rejected execution because HEAD e478623 was one reviewer-handoff commit after exact review-event introduction commit 1102193.",
+    "validation": [
+      "lm-work-adjudicate failed closed before registry or adjudication-event mutation."
+    ]
+  },
+  "schema_version": 1
+}

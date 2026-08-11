@@ -70,6 +70,16 @@ same-UID process. Full scientific execution therefore remains frozen until a
 separately tested OS-enforced worker boundary exists, in addition to the clean
 `main` requirement above.
 
+The versioned first-generation boundary threat model and pure lifecycle
+validator are in
+[`EXTERNAL_WORKER_OS_BOUNDARY_V1.md`](EXTERNAL_WORKER_OS_BOUNDARY_V1.md) and
+[`external_worker_boundary.py`](external_worker_boundary.py). They compare an
+exact-host macOS canary, a preferred near-term Docker worker, and a future
+micro-VM; keep provider credentials behind a bounded gateway; require a kernel
+peer identity, one live job per UID/epoch, descriptor closure, revocation, and
+crash cleanup; and grant no execution or credit. They are design artifacts,
+not an installed or passed OS boundary.
+
 The eleven-tool surface also exposes
 `formal_candidate_seal(candidate_paths, declarations, idempotency_key)` and
 `formal_candidate_check(request_id)`. The first content-binds committed Lean

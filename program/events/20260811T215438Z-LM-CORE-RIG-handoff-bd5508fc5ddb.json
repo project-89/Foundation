@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T21:54:38.771465Z",
+  "branch": "codex/lmformal-restricted-flow-register-2026-08-11",
+  "commit": "9eef67f504d93e22e0884ca20f3e6316e99ef07a",
+  "content_sha256": "bd5508fc5ddb74d0c1732a99daf4a94f4d01be9636147c69a4ca3df95d663534",
+  "id": "20260811T215438Z-LM-CORE-RIG-handoff-bd5508fc5ddb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A fresh Lean author may claim LMFORMAL-0004 and implement only RestrictedKuramotoFlow.lean under its exact scope."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T215350Z-codex-sol-769a12c7",
+    "status": "complete",
+    "summary": "Registered exactly one creditless formalization work item LMFORMAL-0004 for global restricted Kuramoto flow and critical-set omega-limit inclusion; no theorem, build, experiment, integration, or claim credit was produced.",
+    "validation": [
+      "lm-work-register accepted a1c40670...; prospective registry validation passed."
+    ]
+  },
+  "schema_version": 1
+}

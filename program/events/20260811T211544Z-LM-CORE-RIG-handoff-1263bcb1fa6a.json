@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T21:15:44.168281Z",
+  "branch": "codex/lm-grounded-symbol-contract-v1-2026-08-11",
+  "commit": "dda8cfa9f8a3f4143036497f417928a89e67c614",
+  "content_sha256": "1263bcb1fa6ae981bcde2aacb2f8844234343491036fbefd0212b1b0ed705bde",
+  "id": "20260811T211544Z-LM-CORE-RIG-handoff-1263bcb1fa6a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct fresh work-bound software referee must review exact submitted descendant dda8cfa and bind a PASS or FATAL before adjudication; dependent language experiments remain paused."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T202553Z-codex-sol-471a678a",
+    "status": "complete",
+    "summary": "Grounded-symbol conditional contract v1 committed at f3fb064; exact artifact SHA-256 5efc2639eb3048211387cd6781cff53bc2620713219187f9cd892a5653f63341; final fresh hostile precommit review PASS after three repair generations; work submitted creditless; no formal proof, experiment, evidence, integration, or rung credit.",
+    "validation": [
+      "exact source binding replay; whitespace and structural checks; foundationctl check --strict PASS 30/19/581/18/272"
+    ]
+  },
+  "schema_version": 1
+}
