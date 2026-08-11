@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T01:35:32.759570Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "aae708b167765c2a66c70ea69104b38b7d2088c1",
+  "content_sha256": "28c748fd0d6287c0eb04f5987d288c238d6d0be4b03c554d1813009859807044",
+  "id": "20260811T013532Z-LM-CORE-RIG-decision-28c748fd0d62",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "aae708b167765c2a66c70ea69104b38b7d2088c1",
+    "claim_id": "20260811T013352Z-LMWORK-0011-0e20539c",
+    "context_sha256": "4ed9cd6b9d9a2901c5918d3de2e720a5b9c9a09fcded31ae1aa837171646892c",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "codex-controls-intake-block-v2",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260811T011503Z-codex-sol-54ab0c4b",
+    "summary": "V1 contract is under-scoped: it requires an MCP intake tool but omits the command-center MCP server, manifest, launcher, and handshake paths from its immutable write scope. No executable intake behavior was added. Preserve V1 as blocked and register a correctly scoped versioned successor.",
+    "work_id": "LMWORK-0011",
+    "worker_status": "blocked"
+  },
+  "schema_version": 1
+}
