@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T20:20:46.746940Z",
+  "branch": "codex/lm-su2-adjudicate-v1-2026-08-11",
+  "commit": "75f039512cf589ae627f123b708742e46df71591",
+  "content_sha256": "8ff2d2485032d0667ff0bb3e34b8e98b8ad969edd0c3d551ae967b906e39af06",
+  "id": "20260811T202046Z-LM-CORE-RIG-decision-8ff2d2485032",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Exact submitted SU(2) relational-reader design and fresh hostile review PASS. Completion freezes a build-eligible preregistration only; no implementation, execution, storage, routing, evidence, rung, integration, or capability credit.",
+    "review_event_content_sha256": "d00f94a0e978457d1762f851e3f13fd40ba88f4b75c54ed8e7b3822d9c25bb30",
+    "review_event_id": "20260811T201946Z-LM-CORE-RIG-referee-d00f94a0e978",
+    "reviewed_commit": "9cd8e82c15632efbcd27639da4594d62a245d7db",
+    "reviewed_tree": "5890c6dbefafecb279ce55d0d660ee073f7c775d",
+    "role": "adjudicator",
+    "session": "20260811T202033Z-fresh-lm-core-evidence-adjudicator-e4b2a58c",
+    "submission_event_id": "20260811T201317Z-LM-CORE-RIG-decision-fe545ca182f2",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0013"
+  },
+  "schema_version": 1
+}
