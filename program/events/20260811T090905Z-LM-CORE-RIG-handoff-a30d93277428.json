@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T09:09:05.960497Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "ab1d9ec41a2f4b5147afc3ddcff7551f01047cd6",
+  "content_sha256": "a30d93277428714eaf95c686cb4fd7e4eef2c3d4a44e2779d0493bf3ba87cae4",
+  "id": "20260811T090905Z-LM-CORE-RIG-handoff-a30d93277428",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Introduce one final exact-tree review event and its reviewer handoff in the same commit; then start the adjudicator at that exact commit and transition immediately."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T090819Z-fresh-lm-core-evidence-adjudicator-4063eb08",
+    "status": "paused",
+    "summary": "No adjudication occurred: the command correctly required HEAD to be the review-event introduction commit.",
+    "validation": [
+      "Chronology check rejected before mutation."
+    ]
+  },
+  "schema_version": 1
+}
