@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T19:23:50.074080Z",
+  "branch": "codex/lm-k-write-read-prereg-v1-2026-08-11",
+  "commit": "4d2e7f814773befedacfd5b47739fb01c2ca5a33",
+  "content_sha256": "48914cd58cd71cb1f1315257e6f0d4571c10bd09e32e72ff24294c5bb98a7e02",
+  "id": "20260811T192350Z-LM-CORE-RIG-handoff-48914cd58cd7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Commission a fresh preregistration referee on exact descendant 4d2e7f8 before any seed manifest or executable cohort."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T185837Z-codex-sol-5316348b",
+    "status": "complete",
+    "summary": "K write/read localization v1 preregistration committed alone at 7126412 and submitted without credit. Exact disjoint key/value geometry, bounded local reciprocal write, causal reader isolation, controls, fresh seed derivation, and absolute verdict precedence are frozen; no runner or result exists.",
+    "validation": [
+      "Independent design review PASS; SHA-256 3e30ca3040077e326941e83ac955a8e7ed548974a942da8ab504a86c1959c87d; 21004 bytes; foundationctl check --strict PASS."
+    ]
+  },
+  "schema_version": 1
+}
