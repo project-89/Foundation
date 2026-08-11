@@ -1,0 +1,23 @@
+tree bdc8050947afb37d491a2005e834bee4d1800ba1
+parent 50ddf16b97086579e07b71baa79c84bb62da6d52
+author Michael <m.sharpe@project89.org> 1784350621 -0700
+committer Michael <m.sharpe@project89.org> 1784350621 -0700
+
+spiral mitigation: sampler sweep finds token-budget is the lever, not sampler shape
+
+7-config x 12-prompt (84-run) llama-cli sweep on the v12 GGUF (--fold-kv on
+throughout) shows repeat-penalty/presence-frequency-penalty/DRY do not touch
+the Kuramoto self-doubt spiral from KNOWLEDGE_DAMAGE_AUDIT_2026-07-17 -- it
+re-phrases each attempt rather than repeating literal n-grams, and at -n 220
+every spiral-triggering prompt in every config exhausts its budget still
+inside the thinking block (0/56 reach an answer). Supplementary -n 700 runs
+(baseline and mitigated) both resolve the Kuramoto spiral into a correct
+answer, isolating generation budget as the actual fix. --reasoning-budget is
+confirmed inert on this checkpoint (custom bracket-tag thinking format, not
+the <think> tag the flag's parser recognizes). Also surfaces a separate,
+sampler-independent llama-cli crash (uncaught parser exception on a
+malformed <|channel> tag) specific to the Kuramoto prompt, flagged as a
+runtime bug rather than mitigated here.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

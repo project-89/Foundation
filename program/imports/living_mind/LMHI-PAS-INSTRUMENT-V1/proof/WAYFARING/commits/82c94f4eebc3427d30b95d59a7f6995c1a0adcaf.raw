@@ -1,0 +1,16 @@
+tree 1dadff85db0176e0bee1d8af41f4d33a7ea7d778
+parent 7adb905c886bbe0a3367bf4f5a0e9e89955574b6
+author Michael <m.sharpe@project89.org> 1767160614 -0800
+committer Michael <m.sharpe@project89.org> 1767160614 -0800
+
+Add single-player solo mode for Reality Protocol
+
+- New solo-engine.ts for local-only gameplay without server
+- SoloGameUI with enemy tracking, hand display, attack buttons
+- Automatic threat phase progression
+- Mission briefing start screen
+- Accessible via /solo.html
+
+🤖 Generated with [Claude Code](https://claude.ai/code)
+
+Co-Authored-By: Claude <noreply@anthropic.com>

@@ -1,0 +1,25 @@
+tree 325177268e4b99598f208990751a7d574c38614b
+parent c3bf885ba1e3987f6e19bc3cd7226f0f1254931b
+author Michael <m.sharpe@project89.org> 1783580904 -0600
+committer Michael <m.sharpe@project89.org> 1783580904 -0600
+
+runtime: HYBRID FOLD VERIFIED on Gemma4-E2B — 2.15x at 8k, damage collapses to a tail
+
+The 26B feasibility test: fold ONLY the full-attention layers of the hybrid
+(7 of 35; KV sharing means 3 fold caches govern the entire growth component),
+sliding layers stock. Stock exact prefill + unrope-harvest into fold caches
+(conjugate rotation; 'proportional' partial rotary folds into inv_freq —
+fold_cache unmodified). Sanity: T<window reproduces full attention (KL 0.0000).
+
+MEASURED (natural text, MPS-synced, watchdog peak RSS 1.7 GiB):
+  ctx 1k/2k/4k/8k full-KV 85.8/96.8/114.1/186.0 ms vs folded 98.6/115.7/112.9/86.5 ms
+  crossover ~4k, 2.15x at 8k, folded flat (+1 entry per doubling).
+  QUALITY: KL median 0.00-1.02 (vs Qwen tiled worst case 6.3-9.6) — hybrid +
+  natural text collapses damage to a TAIL (p90 4-15); non-monotone across
+  contexts = passage-dependence (knife-edge), not a depth trend.
+
+Implication: PyTorch feasibility for the compressed 26B demonstrated; the
+llama.cpp port of the fold is now justified engineering.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

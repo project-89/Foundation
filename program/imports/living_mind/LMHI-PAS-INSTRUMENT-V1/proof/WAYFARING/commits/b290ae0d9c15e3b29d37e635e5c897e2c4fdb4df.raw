@@ -1,0 +1,10 @@
+tree b3e11c908384e45021c022aa49fc0e785a0f7463
+parent 1f9fba13436aa3f67220998af91826e2aec883f4
+author Michael <m.sharpe@project89.org> 1778562392 -0700
+committer Michael <m.sharpe@project89.org> 1778562392 -0700
+
+compression: checkpoint geometric kv runtime and probes
+
+Capture the geometric KV compression workstream: policy-map compiler updates, CE/logit validation harness, cloud launchers, bundle/closure analysis probes, Rust runtime compression hooks, optimizer tests, and geometric-KV docs/journals.
+
+Validation: git diff --cached --check; .venv/bin/python -m pytest coherence-lattice-compression/clr_optimize/tests; cargo check --manifest-path coherence-lattice-compression/clr_runtime_rs/Cargo.toml.

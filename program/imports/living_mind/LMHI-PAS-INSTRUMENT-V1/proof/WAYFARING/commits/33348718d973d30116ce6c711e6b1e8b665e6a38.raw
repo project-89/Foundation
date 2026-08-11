@@ -1,0 +1,39 @@
+tree d2d73eb49577e4a0b6e873f3a0cd0197d1b4a4d8
+parent cb179dca51be892bfa3b55c59f44d2ad5d56f74b
+author Michael <m.sharpe@project89.org> 1776369245 -0700
+committer Michael <m.sharpe@project89.org> 1776369245 -0700
+
+Shannon-CLR pre-LoRA interleave flag + design doc
+
+Wires clr_optimize.clr_repair.clr_repair() (true Shannon-CLR ascent, gradient-
+free finite-diff) as optional Stage 10.7 immediately before LoRA fine-tune in
+full_pipeline_a100.py. Tests user's hypothesis that CLR (linear-response
+recovery) + LoRA (nonlinear residual) beats LoRA alone.
+
+New flags:
+  --shannon-clr-pre-lora       default OFF (expensive on >8B)
+  --shannon-clr-steps          default 3
+  --shannon-clr-radius         default -1 (all layers; 0 = pruned-only)
+
+Passes skip_heads from anatomy.tiers and pruned_layers from channel-prune
+results to Shannon-CLR. Records per-stage recovery percentage and wall time.
+
+Design doc at journal/theory/2026-04-16-clr-lora-interleave-design.md:
+- Disambiguates the three "repair" mechanisms that share names:
+  (a) clr_optimize/clr_repair.py = true Shannon-CLR ascent
+  (b) channel_prune_a100.py:clr_repair = misnamed backprop Adam
+  (c) lora_finetune = primary production recovery
+- Notes multi-GPU getattr bug was already fixed 2026-04-08 (subagent report
+  was stale)
+- Notes finite-diff Shannon-CLR scales as 2*n_heads*n_layers forward passes
+  per step (~55 hr/10 steps on Gemma 4 26B) — not viable at scale without
+  algorithmic change
+- Three candidate implementations of the interleave:
+  (A) CLR-first, LoRA-after (this commit)
+  (B) Shannon-weighted backprop = autodiff gradients * Fiedler weighting
+      (production-viable at any scale; next implementation)
+  (C) Merge-and-restart fully interleaved (most faithful; research-grade)
+- Validation target: Qwen3-8B at 20% channel prune, compare LoRA-only vs
+  CLR+LoRA, success if final Δ reduction >= 0.01 CE units
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

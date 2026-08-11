@@ -1,0 +1,78 @@
+tree a54441f653105084ab2d8d332f77904c0584b9d2
+parent 9a1747422def8b672ef2916fb90b6722d7bf5140
+author Michael <m.sharpe@project89.org> 1779386282 -0700
+committer Michael <m.sharpe@project89.org> 1779386282 -0700
+
+HANDOFF_2026-05-21: v17.x spike chain closed + substrate-oscillation finding + journal reorg task
+
+End-of-session handoff for the 2026-05-20 / 2026-05-21 v17.x spike-source
+attribution chain. Top-of-file points the next agent at
+LIVING_MIND_MASTER_HANDOFF.md first (per protocol).
+
+Captures the four substantive findings of the session:
+
+1. Spike chain CLOSED (13 variants): three-factor model (scale causes
+   susceptibility; v17 mechanisms 10× mitigate; --grad-spike-skip-threshold
+   100 catches remainder). The "spike pattern" was the signature of
+   caught events, not pathology. Codebase healthy (tripwire reproduces
+   May 10 known-clean bit-similar).
+
+2. SUBSTRATE-OSCILLATION FINDING (the priority V2 question): two
+   interventions (v17.8 aux-off, v17.10 LR fix) independently produce
+   unprecedented L1 CRITICAL with NPD 4+ but substrate oscillates across
+   CRITICAL/DISORDERED boundary ~every 25-50 steps. NPD sustained 3-4
+   throughout (vs v9-era 1-1.2). What stabilizes the substrate on the
+   CRITICAL side is the priority open V2 research question.
+
+3. ARCHITECTURAL REFRAME: v17.x has never trained "8L×48H" — that's the
+   spawn ceiling. v17.10 ended with 17 alive heads (4.4% of 384 capacity).
+   Heads spawn dynamically via Hebbian. Layer count is fixed (no layer
+   spawn). Head death via kill_head() IS wired but the BKT-derived
+   threshold formula at train_metal.rs:3911 uses --embed-dim not
+   --head-dim, giving 7× more permissive value than canonical
+   (0.06 vs 0.42). Death rarely fires; pruning effectively off.
+
+4. CORPUS-COHERENCE FAILURE MODES (named for the record):
+   - The May 10 journal contained the LR-regression answer; v17.x
+     launchers silently regressed the fix; 8 hours of attribution
+     re-discovered it
+   - The first-draft closure document had an internal "modest" vs
+     "10× stabilization" contradiction; corrected in 9a174742
+   Both are high-similarity-conflicting-claims failures — the exact
+   pattern a corpus-coherence pipeline would catch.
+
+Next-instance task list (in priority order):
+
+1. JOURNAL REORG (user-requested housekeeping): LM-experiment journals
+   currently at journal/theory/ and journal/ should move to
+   lattice_engine/journal/ (they're lattice_engine-subproject specific,
+   not general repo journals). Concrete grep filter provided in handoff.
+
+2. Decide next experiment direction across three concrete levers:
+   (a) Fix BKT death-threshold formula (cheap, ~30 min) — change
+       0.96/sqrt(embed_dim) to 0.96/sqrt(head_dim) AND verify the metric
+       being thresholded matches canonical formulation
+   (b) Characterize the substrate oscillation (medium, ~1-2 days code +
+       run) — per-step instrumentation through v17.10 config to identify
+       which of four candidates drives the CRITICAL ↔ DISORDERED flips
+   (c) Implement layer spawning (large effort, novel mechanism) — was
+       envisioned in LIVING_MIND_V2.md but not built
+
+3. Production-stack recipe documented with load-bearing defenses
+   (--grad-spike-skip-threshold 100 + --lr-cosine-end-step 5000 +
+   --lr-warmup-steps 250).
+
+Comprehensive pointers section lists all relevant docs:
+- For v17.x spike work: journal + canon entries + master §10.7
+- For canonical noise / R₀ / BKT: LT-A9'' v2 + LT-03 + LT-07 + LT-12 +
+  LT-R0-ATTN + bessel.rs
+- For substrate organization: V2 doc + THE_LIVING_MIND + L1_STRUCTURAL_PHYSICS
+  + LM-23 + LT-04 (NPD)
+- For architecture (spawn/death): train_metal.rs + growth.rs +
+  metal_transformer.rs + V2 §4.1
+
+All v17.x outputs archived under lattice_engine/out/v17_*_archived/;
+preserve v17.10 (substrate-oscillation evidence) and v17.12 (DIVERGED
+diagnostic) and tripwire (May 10 reproduction) for next instance.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

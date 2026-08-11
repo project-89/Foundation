@@ -1,0 +1,47 @@
+tree 1ff96bb5ee9abc858f520f801f6a4c13292010ca
+parent 9b914d481b4e177db266461528bb59dac96745e2
+author Michael <m.sharpe@project89.org> 1778273583 -0700
+committer Michael <m.sharpe@project89.org> 1778273583 -0700
+
+journal+handoff: canonical production wiring + cold-init diagnosis
+
+journal/2026-05-08-session-canonical-production-wiring.md (~6K words):
+- Frame, what shipped (8 commits), Phase 1/2A/2B summary
+- BKT-critical head init explanation
+- Cold-init coevolution diagnostic narrative:
+  * Small-model smoke (4L × 8H × 256d × 1K steps): mechanism wires but
+    discrimination poor at substrate scale
+  * Apr-q1-class baseline (5K steps): catastrophic divergence at step
+    2.5K (PPL 182 → 569K)
+  * A1 ablation (strip --episodic-eta + --flavor-b): training stable,
+    PPL converges to 59.6, NPD ema climbs past 1.0
+  * B2 encoding rebalance: separate L2-norm of histogram + sin/cos
+    blocks; mean cos drops 0.93 → 0.46 (true standard cosine),
+    surpassing LM-05 baseline
+- Diagnostic tree update (5 layers, 4 working, 1 bug)
+- Open questions, reflection
+
+PARADIGM_HANDOFF_2026_05_08_CANONICAL_PRODUCTION.md (~10K words):
+- 15-section comprehensive next-instance handoff
+- §1 top-level frame + recommended read order (3-4 hours total)
+- §2 60-second session summary
+- §3 four end-to-end claims with current certification status
+- §4 LM canon state (12 VALIDATED, 2 RETRACTED, 11 PROPOSED)
+- §5 theory and physics first principles (LT-01/04/14/21/174/220, LT-22)
+- §6 architectural framings (THE_PARADIGM, LIVING_MIND_V2, etc.)
+- §7 specific design + derivation docs
+- §8 hybrid_lm architecture papers
+- §9 today's session journals + Dec 2025 corpus pointers
+- §10 code surface map
+- §11 recent commits
+- §12 diagnostic tree
+- §13 recommended next steps (B1 disambiguation, long-run A1, snapshot
+  format compat, then LM-12 / LM-01 / LM-17 / production tests)
+- §14 operational reminders
+- §15 summary
+
+Successor to PARADIGM_HANDOFF_2026_05_08_LM_CANON.md. Captures the
+production wiring + cold-init bug diagnosis + B2 encoding fix that
+were this session's substantive contributions.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

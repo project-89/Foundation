@@ -1,0 +1,12 @@
+tree b1233db036c67e3de0e12ffd0acfb10a59172ecb
+parent 1855aa514fa37ba3da9d58016f9beef04fafb231
+author Michael <m.sharpe@project89.org> 1780117066 -0700
+committer Michael <m.sharpe@project89.org> 1780117066 -0700
+
+§12.7 launcher: --steps 110001 so step_110000 (the 10K endpoint) is actually saved
+
+The loop ends at args.steps-1, so --steps 110000 saved step_109999 (not 110000) and
+the per-arm prune then deleted that real endpoint — losing the 10K eval point. --steps
+110001 makes step_110000 the final save, aligning the eval grid + prune keep-list.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

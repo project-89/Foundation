@@ -1,0 +1,61 @@
+tree cc15253b200cdfa34038c40cbca443d0552daa41
+parent 7ffd47243427572a99bbcdf6f6f32cb48d6c0903
+author Michael <m.sharpe@project89.org> 1778807952 -0700
+committer Michael <m.sharpe@project89.org> 1778807952 -0700
+
+LM-17 V4 discrimination probe — architectural validation PASS
+
+Pre-Phase-5 empirical check on v9 step_249999 (n=100 SQuAD dev):
+does V4 per-cluster conjunctive retrieval actually discriminate
+where V3 single-head failed (mean off-diag 0.4324)?
+
+Result: Product aggregator (the physically-motivated default per
+cell-assembly framework) achieves **mean off-diag = 0.0227** —
+PASS the 0.25 pre-registered target by 11× margin. Only 1 of 4,950
+pairs has Product score ≥ 0.25 (max 0.2567); zero pairs ≥ 0.40.
+
+Aggregator sweep:
+| Aggregator    | Mean   | Pairs ≥ 0.25 | Pairs ≥ 0.40 | Verdict   |
+|---------------|--------|--------------|--------------|-----------|
+| Product       | 0.0227 |            1 |            0 | PASS      |
+| Mean          | 0.4790 |        4,946 |        4,166 | FAIL      |
+| Top3of5       | 0.6029 |        4,950 |        4,916 | FAIL      |
+
+Compare to V3 baseline (L0, H0): 0.4324 mean, 21 pairs ≥ 0.9.
+
+The empirical separation Product ⨠ Mean ⨠ Top3of5 confirms the
+physical prediction: a non-discriminating cluster (like (L4, H1) at
+0.72 individual mean off-diag) multiplies ~uniformly across all pairs
+under Product → falls out of the RANKING by construction. Under Mean,
+its 0.72 raises every pair's score uniformly without helping
+discrimination. Under Top3of5, the same cluster dominates the top-3
+filter and drowns out discriminating ones.
+
+This is the cell-assembly conjunctive-memory form working as the
+handoff §5.2 predicted. No empirical weighting needed — Product
+naturally handles the (L4, H1) noise mode through its multiplicative
+structure.
+
+Methodology note: the user's caution against discrimination-weighted
+aggregation ("That tells me we don't yet understand the underlying
+mechanism") is empirically vindicated. Product (physically motivated)
+beats Mean/TopMOfK (empirically tuned alternatives) by 20×+ on this
+measurement.
+
+Changes:
+- lattice_engine/src/bin/lm17_v4_discrimination_probe.rs (new):
+  V4 analog of lm17_discrimination_probe, sweeps Product / Mean /
+  Top3of5 aggregators across n=100 SQuAD pairs, reports off-diag
+  distribution + top confusables. Uses Bridge::build_query_per_cluster
+  + aggregate_cluster_sims.
+- lattice_engine/src/bridge.rs: pub(crate) → pub on
+  aggregate_cluster_sims (bin compilation unit needs access).
+- results/lm_17/ablation/v4_discrimination_probe_2026_05_14.md (new):
+  full result writeup + implications.
+
+Phase 5 (rebuild v9 archive into V4) and Phase 6 (gold-PPL win-rate)
+are now justified with stronger conviction — the encoding's
+discriminative power is empirically confirmed BEFORE the rebuild
+investment.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

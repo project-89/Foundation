@@ -1,0 +1,15 @@
+tree 3fc70fef556f1f09c4902151cc6b46c95ced8314
+parent 4f1ac04b32e19007694cd7db628ee4fe8b80cb77
+author Michael <m.sharpe@project89.org> 1782253222 -0600
+committer Michael <m.sharpe@project89.org> 1782253222 -0600
+
+Restore the handoff chain: add HANDOFF_2026-06-23 + master §1 pointer
+
+The 3-day §12.8→WordMind-ladder arc never got a fresh per-session handoff (latest was
+06-20, which predates it), so master→current-HANDOFF→ladder was missing its current link.
+Adds HANDOFF_2026-06-23.md (the session delta: WORLD_I → redesigned-B null → key-side
+works → R1 memory works-per-style but cross-distribution validity gate FAILS, NOT closed;
+R2 queued) and a §1 quickstart pointer in the general handoff to the latest handoff + the
+ladder, so a fresh agent lands on the current frontier.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,37 @@
+tree f227e6aed92d5edad377d3e8d94b429218e1f040
+parent a5eea7c90700742214f41cbf90803ef2e494c550
+author Michael <m.sharpe@project89.org> 1777706027 -0700
+committer Michael <m.sharpe@project89.org> 1777706027 -0700
+
+bloom_doom: outlier rejection + TRANSITION state + live-log cross-check
+
+The bloom/doom panel was reporting STAGNANT for apr81 v2 because
+checkpoint step 115000's signature_spread was 0.0 — but the substrate
+was actually mid-regime-transition (DISORDERED→CRITICAL) and the peak
+detector inside _signature_spread had momentarily failed. The single
+anomalous reading dragged the EMA from ~0.9 → 0.54, falsely triggering
+STAGNANT classification.
+
+Three fixes:
+
+1) Rolling-window outlier rejection on raw spread series. For each
+   point, compute median + MAD over a 5-point neighborhood EXCLUDING
+   that point. Reject points falling > 5×MAD below median; replace
+   with neighborhood median for EMA. Raw values still preserved in
+   c_series for transparency.
+
+2) New TRANSITION state. When outliers are detected AND live log
+   shows healthy substrate (NPD ema >= 3, L1 not DEAD), state is
+   reclassified from STAGNANT/DOOM/DESCENDING to TRANSITION. bloom_score
+   gets 0.4 instead of doom_score 0.3.
+
+3) Live-log telemetry cross-check. Pulls last NPD ema, IH_L1, L1
+   state from the run's log file as authoritative runtime truth
+   when the cached anatomy is suspect. New response fields:
+   transition_outliers, transition_signal, live_npd_ema,
+   live_ih_l1, live_l1_state.
+
+Verified on apr81 v2 step 115000 outlier: state STAGNANT→TRANSITION,
+bloom 0.0→0.4, doom 0.3→0.0, smoothed c at 115K 0.538→0.891.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

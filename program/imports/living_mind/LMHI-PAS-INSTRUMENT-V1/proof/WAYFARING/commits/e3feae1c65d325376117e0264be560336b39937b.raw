@@ -1,0 +1,29 @@
+tree c2533fd7e5b1479b495b732eee46148d24168c17
+parent c9677cbe0f669f002bc2fe37b48ca6c0bd724e9f
+author Michael <m.sharpe@project89.org> 1778210254 -0700
+committer Michael <m.sharpe@project89.org> 1778210254 -0700
+
+canon: LM-05 canonical fingerprint wired into train_metal.rs (Phase 1D)
+
+Adds --canonical-fingerprint, --canonical-fp-layer, --canonical-fp-head
+CLI flags. When canonical mode is on:
+- Bridge store path uses store_from_l0_canonical with per-head L0 theta
+  extracted from MetalTrainer::last_theta() at the chosen (layer, head).
+- All three retrieve sites (main retrieval, dream Flash-SGD,
+  per-entry update) branch through retrieve_bsucc_canonical_with_indices.
+- Theta_capture is already enabled in train_metal.rs:3751.
+
+Default (layer, head) = (5, 9) per LM-05 validation on apr-q1-class
+architecture; configurable via CLI.
+
+Cross-mode invariant: a run is fully one mode for its lifetime.
+Resuming an apr-q1 v3 checkpoint in canonical mode means retrieval
+finds 0 entries until canonical-mode stores populate the archive.
+Fresh canonical-mode runs from cold init are the canonical use case.
+
+Default --canonical-fingerprint = false preserves apr-q1 v3 behavior
+exactly for benchmarking.
+
+Build clean; no test regressions.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

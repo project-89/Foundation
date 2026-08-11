@@ -1,0 +1,34 @@
+tree ee2de2d4aa393f5a5c86a7fbbe794bac58999b47
+parent 3fce73333ccd6c2e5f63e5075a660e609be90173
+author Michael <m.sharpe@project89.org> 1778214126 -0700
+committer Michael <m.sharpe@project89.org> 1778214126 -0700
+
+canon: Phase 2A — multi-horizon writes during training (LM-08 production)
+
+bridge.rs:
+- Bridge::write_observed_token_horizon_canonical: canonical-mode
+  multi-horizon write. Routes through canonical fingerprint
+  (per-head L0 theta + E2 encoding) for entry selection. Same §8.2
+  fan-out as write_observed_token_horizon — increments
+  b_succ_horizon[Δ-1][x_{t+Δ}] += eta · λ^Δ for Δ ∈ {1..H} with per-band
+  L2 decay + max-norm clamp + horizon[0] mirror back to legacy b_succ.
+
+train_metal.rs:
+- New CLI flags:
+  * --multi-horizon-writes (bool, default false)
+  * --write-horizon-h (default 5)
+  * --write-horizon-lambda (default 0.7)
+- Episodic-write site (gated on --episodic-eta > 0) now branches:
+  * multi-horizon + canonical: write_observed_token_horizon_canonical
+  * multi-horizon + legacy: write_observed_token_horizon (existing)
+  * single-horizon: write_observed_token (legacy default)
+- Captures `tokens[pos+1 .. pos+1+H]` (clamped to seq_len) as the
+  observed-future-token horizon.
+
+Combined with Phase 1 (canonical fingerprint), the storage path is now
+canonical-aware on both the entry-creation side (store_from_l0_canonical)
+and the per-position write side (write_observed_token_horizon_canonical).
+
+Phase 2B: FlashPlanExecutor in generate_metal.rs inference (next).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

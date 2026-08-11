@@ -1,0 +1,17 @@
+tree 9f20cb95f7a04f9379200f4d80fab648aa098495
+parent 3604f414d0aac354829d3a7f92c81f0eab4339aa
+author Michael <m.sharpe@project89.org> 1775350337 -0700
+committer Michael <m.sharpe@project89.org> 1775350337 -0700
+
+Paper package: Koide formula from diamond lattice geometry
+
+- paper.tex: PRL-format manuscript, complete derivation
+- scripts/koide_verification.py: reproduces all numbers
+- scripts/make_figures.py: publication figures
+- figures/koide_mass_ratios.pdf: mass formula + 3 generations
+- figures/koide_convergence.pdf: progressive correction convergence
+
+mu/e = 206.72 (0.02%), tau/e = 3477.8 (0.02%), Q = 46 ppm.
+Zero free parameters. Same lattice constants as α = 1/137.
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>

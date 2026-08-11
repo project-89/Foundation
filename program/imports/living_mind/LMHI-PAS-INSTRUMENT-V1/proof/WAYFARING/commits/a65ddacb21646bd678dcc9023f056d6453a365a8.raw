@@ -1,0 +1,33 @@
+tree 2fd6bb7e45daa90816d5e732b08be60c04fd91a3
+parent c6580a82da7b32ef43b047b7eaf7c027a6e5fafc
+author Michael <m.sharpe@project89.org> 1776982678 -0700
+committer Michael <m.sharpe@project89.org> 1776982678 -0700
+
+Portal v0.5: Vibes Dashboard + multi-run operator console
+
+Single-file FastAPI backend + ~7000-line frontend at http://127.0.0.1:8089
+
+Backend (lattice_engine/portal/backend/):
+- app.py: 45+ endpoints (/anatomy/scan, /anatomy/health, /runs, /fleet,
+  /compare, /log/tail, /bloom_doom, /export/session, /signal/...)
+- anatomy.py: checkpoint scanner with L1 spectral analysis (NPD_spec via
+  scipy.sparse.linalg.eigsh on weighted L_K), per-layer head W_O SVD,
+  PLM peak detection, K-distribution, Bloom/Doom Kramers state
+- run_index.py: discovery + caching of training run directories
+
+Frontend (lattice_engine/portal/frontend/):
+- index.html: tabbed views — Dashboard, Fleet, Compare, Anatomy, Probe,
+  Library (22 preset probes), Lattice3D, Vibes
+- Vibes Dashboard (Tron aesthetic): central polar phase histogram from
+  theta_smooth with PLM peak markers + coherence vector + A9' phase ring
+  (cyan/amber/violet for CONSOLIDATE/NOISE/ANNEAL); L_K eigenvalue
+  spectrum bars (left); K-distribution histogram with K_BKT marker
+  (right); hero I_φ readout; U(t) gauge with FREEZE=0.554 / UNFREEZE=
+  0.697 markers; full-width I_φ oscilloscope; foot strips for K_slow,
+  K_fast, PLM, NPD, λ₂, spread, K_intra/K_inter, head/edge/event counts
+
+Protects against drift: Vibes was rebuilt 4× this session — final
+iteration replaced decorative SVG core with real telemetry after the
+"is that a legit visualization?" check.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

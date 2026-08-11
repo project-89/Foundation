@@ -1,0 +1,31 @@
+tree 9cc8b5c91668015ce03974a198503dd423193243
+parent cd2830a9b1f27b2380ac0fd3b6d1c2aef6e4f4d4
+author Michael <m.sharpe@project89.org> 1776905414 -0700
+committer Michael <m.sharpe@project89.org> 1776905414 -0700
+
+Fix pipeline recovery targets for FactoredLinear: substring match
+
+Bug C: After Phase A ASVD, Q/O projections are FactoredLinear modules
+whose parameters are named o_proj.down.weight and o_proj.up.weight
+(nn.Linear sub-modules). The computed o_proj.weight @property is not
+an nn.Parameter, so named_parameters() yields the .down/.up forms.
+
+The recovery target list 'o_proj.weight,q_proj.weight,...' used
+substring-in-name matching ('t in name'), and 'o_proj.weight' is NOT a
+substring of 'o_proj.down.weight' — the separator is '.down.' not '.'.
+Result: recovery matched ZERO factored Q/O params on 35 of 36 layers
+and only touched unfactored MLP weights, healing 2.66% of the +0.583
+ASVD damage.
+
+Fix: drop the '.weight' suffix so targets match any param under the
+named projection. 'o_proj' matches o_proj.weight, o_proj.down.weight,
+o_proj.up.weight. Checked against false positives — 'o_proj' is not a
+substring of 'down_proj' or 'up_proj' (the 'o' in down/up_proj is
+followed by 'wn_'/'p_', not '_proj').
+
+Also bump recovery-cycles 1→3 and steps-per-cycle 120→140 to match
+v12 Gemma 4 IT's successful recipe (3×140=420 steps healed +1.67 Δ).
+At v12's healing rate (~0.004 Δ/step), 420 steps should heal most of
+the current +0.583 raw ASVD damage.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

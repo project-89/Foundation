@@ -1,0 +1,22 @@
+tree db0213184faf68943ce2e8519aaca7aef96fb090
+parent 72e2dca3d2b772f91ffcf57acfb32bc1c1f0817d
+author Michael <m.sharpe@project89.org> 1784364149 -0700
+committer Michael <m.sharpe@project89.org> 1784364149 -0700
+
+kd-vs-geometry v2 RESULTS: gate FAILS (mechanism=overfit), METRIC arm TIES KD -> shadow verdict extends to the pre-softmax metric
+
+Part 1 (gate): pure logit-KD beats baseline in NO tested regime (LoRA/full-FT x
+3 sizes x 4 lrs x OOD/in-dist x 200-800 steps). Teacher IS much stronger (CE 2.66
+vs 3.09/3.27), not 'nothing to distill' -- instrumented probe shows the mechanism:
+KD overfits sampled chunks (train CE -0.24) while held-out CE stays above baseline.
+
+Part 2 (5-arm race, gate-failed/exploratory, v1-matched regime):
+baseline 3.091 | KD 3.141 | KD+geom 3.149 | KD+METRIC 3.146 | metric-only 3.130.
+KD+metric - KD = +0.0053 (within delta=0.02, sign-consistent both seeds) = TIE.
+The under-tested metric-transfer arm (matching the teacher Q/K bilinear form's
+action = pre-softmax score margins) does NOT beat KD, does NOT reopen GIT. The
+pre-registered 'ties -> shadow verdict extends to the metric itself': the metric
+is also carried by the logits. Under shared vocab true metric transport reduces
+to this (Procrustes M=identity); cross-tokenizer transport unrun.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

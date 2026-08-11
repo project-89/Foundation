@@ -1,0 +1,27 @@
+tree f021396edb84aa5089a1119161d5d70327ebdd13
+parent ca0663b5d44d3db44671ba0dc1301de6334804ed
+author Michael <m.sharpe@project89.org> 1775415326 -0700
+committer Michael <m.sharpe@project89.org> 1775415326 -0700
+
+feat: full three-channel gauge CLR + product coupling K0*cos_dphi*cos_dr
+
+gauge_clr.rs rewritten with complete D9 physics:
+- Matter torque: K × skew(V^T R_i R_j^T) / 3
+- Plaquette torque: β_g × Σ_p skew(V^T staple^T) / 3
+- Structural torque: I_dressed × Fiedler sensitivity × matter direction
+- Budget conservation: S_gauge = τ_s - ⟨τ_s⟩ (zero-mean)
+- BondToPlaquette lookup table for staple computation
+- EMA-smoothed Fiedler eigenvector
+- GaugeCLRState for persistent state across calls
+
+proton_mass.rs updated:
+- Product coupling K = K0 × max(0, cos_dphi × cos_dr)
+- K0 = 8.0 (D9 default frame coupling strength)
+- Full gauge CLR called every 5 sweeps with Fiedler recompute every 250
+
+Result at L=8: cos_dressed=0.89, M_dressed/M_bare=1.89, Wilson=0.15
+K_bulk overshoots to 2.0 (needs Fiedler phase-coupling for BKT pinning)
+
+Still needed: integrate ShannonCLR for phase K-field to pin at 16/π²
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>

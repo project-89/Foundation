@@ -1,0 +1,23 @@
+tree 620c416e8bd0b4ab78900e637925e525f7f46843
+parent 280a1ad30c105a7b8f6ea1e131056afea5e99ee8
+author Michael <m.sharpe@project89.org> 1783542042 -0600
+committer Michael <m.sharpe@project89.org> 1783542042 -0600
+
+compression: knife-edge paper — all 5 audit findings fixed, citation-clean
+
+Post-audit fixes verified against true sources: s5 trueKL corrected (4.7,
+response 9.3/6.4 — the auditor caught a response-vs-damage conflation);
+stale atlas-status claim corrected (atlas FINALIZED, 60,480 charts;
+compression stage UNRUN — conclusion unchanged, evidence now true);
+carrier-layer scoping of the 1-2% CRITICAL band (L5 6.8% pulled out as
+contrast); References section added with [CITATION TO VERIFY] markers on
+every entry not pinnable with certainty (no fabricated venues); executable
+figure recipes added to all four captions.
+
+Status: draft is citation-clean per the adversarial audit + fixes. Remaining
+before circulation: generate the four figures from their recipes, resolve
+the [CITATION TO VERIFY] markers, and (ideally) the Qwen3 replication run
+for the cross-model paragraph.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

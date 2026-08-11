@@ -1,0 +1,38 @@
+tree 486385c85b1aff387453007232db4570178255df
+parent ad4073b8c6516e8079d2733fa8902524d02bd538
+parent 8421384f20a0eecc95fe882114236ab5ce7e44a4
+author Michael <m.sharpe@project89.org> 1777323898 -0700
+committer Michael <m.sharpe@project89.org> 1777323898 -0700
+
+Merge branch 'mechanism-a-prime-bridge-pin' — bridge-bond BKT-pin (canonical, validated)
+
+Mechanism A' is the canonical, zero-free-parameter physics-derived solution
+to bridge-bond death. Pins K_slow on high-Fiedler-sensitivity edges at
+K_BKT = 2/π via linear restoring force from quadratic free-energy expansion
+near the BKT RG fixed point.
+
+What's included:
+- consolidate_bridge_pin() method on CouplingField (fields.rs, +331 lines, 6 new tests)
+- Call-site wiring in HighPerfLattice::step() (parallel.rs)
+- --bridge-pin CLI flag in train_metal.rs (default OFF)
+- Telemetry: [bridge_pin] step=N n=K mean_force=F K_inter=X every 1000 steps
+
+Validation (apr51, 22,400 frozen+pinned steps from apr49 step_150000):
+- K_inter converges to K_BKT in 5 consolidation ticks (~1000 steps)
+- Bidirectional restoring force confirmed in production
+- ~975K cumulative pin updates, zero errors, zero S2 escape pulses
+- Steady-state oscillation amplitude ~5% around K_BKT
+- L1 substrate grew 393 -> 482 nodes during pinned operation
+- NPD held registered for first time (held=20 sustained)
+- PPL parity with backprop-on apr49 at 2x throughput
+
+Zero free parameters introduced:
+- K_BKT = 2/pi is canonical (LT-220, da1_kbulk_bkt_theorem.md)
+- All rates (eta_R, delta_max, k_slow_max) reused from Mechanism A
+- Bridge classification via mean-subtracted Fiedler sensitivity (LT-174)
+- Linear restoring force from BKT RG fixed-point quadratic expansion
+
+See journal/2026-04-27-backprop-fadeout-validated-and-bridge-pin-canonical.md
+for full derivation, validation data, and the inverted-paradigm framing.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

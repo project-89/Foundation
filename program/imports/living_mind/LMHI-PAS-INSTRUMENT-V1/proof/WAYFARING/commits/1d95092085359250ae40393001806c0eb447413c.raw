@@ -1,0 +1,23 @@
+tree 28051c1f3a4b900f08376cb6e62a3924d7afebee
+parent 306a099c426e0f3023f1e35929fe4d0961fdff7a
+author Michael <m.sharpe@project89.org> 1773760368 -0600
+committer Michael <m.sharpe@project89.org> 1773760368 -0600
+
+Add SU(2) gauge transport for PLM-to-token actuation bridge
+
+EXP-95-GAUGE experiments implementing gauge-dressed coherence capital
+framework (LT-197) for language token prediction:
+
+- gauge_actuator.py: Basic SU(2) quaternion transport V⊗q⊗V†
+- non_oracle_gauge.py: K-weighted source selection (no oracle access)
+- Multi-step actuation: 74.5% top-128 accuracy on 5-step plans
+
+Results:
+- Non-oracle (post-hoc): 73% coverage, +25.5 pts over L0 baseline
+- Joint training: 78% final (85% peak), mean rank 100.5 (6x better)
+- Multi-step: 74.5% per step, mean rank 524 (4.7x improvement)
+
+Addresses Phase C milestone: "L0 selector follows the plan over
+multiple generated steps" from living_mind_master_plan.md
+
+Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>

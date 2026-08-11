@@ -1,0 +1,26 @@
+tree c849d25b6831c0e309eb4f04e4adaf68b4cde289
+parent 562ff4e30302050b47437601972e4414b39021cc
+author Michael <m.sharpe@project89.org> 1775432231 -0700
+committer Michael <m.sharpe@project89.org> 1775432231 -0700
+
+CLR: Fixed converter to preserve head_dims, use per-layer arrays correctly
+
+Key findings from deep dive:
+1. Gemma4 load_tensors (line 4301) already uses per-layer n_head(i)
+2. hparams.n_embd_head_k_full is overridden by GGUF key_length (line 466)
+3. Per-layer arrays with uniform values [8,8,...] work perfectly
+4. Even ONE layer with n_head=4 causes garbled output
+5. All tensor shapes load correctly — no crashes, no mismatches
+6. The garbled output is from the runtime computation, not loading
+
+The converter now correctly:
+- Only sets reduced head counts for actually restructured layers
+- Preserves original key_length/value_length (does not adjust head_dim)
+
+Remaining mystery: WHY does a single layer with different n_head
+produce garbled output when all tensor shapes are verified correct?
+The gemma4-iswa graph builder uses per-layer hparams.n_head(il)
+everywhere. Need to trace the actual ggml graph execution to find
+the numerical divergence.
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>

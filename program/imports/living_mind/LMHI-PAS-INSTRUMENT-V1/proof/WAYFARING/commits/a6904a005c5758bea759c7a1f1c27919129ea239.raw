@@ -1,0 +1,98 @@
+tree 70b119b7702eb8dd6f602e7902fdef28d81d1bfc
+parent 031e9bf498568b7e10e3ed65d0ffd27a40289eb6
+author Michael <m.sharpe@project89.org> 1777269175 -0700
+committer Michael <m.sharpe@project89.org> 1777269175 -0700
+
+DRIVE_SYSTEM.md v2: persistence canon + deferred-generation loop
+
+Major canon expansion incorporating two papers and one validated
+architectural mechanism that v1 missed:
+
+═══════════════════════════════════════════════════════
+§4.4 expansion — question_trajectory_persistence.md
+═══════════════════════════════════════════════════════
+v1 framed d_q as just another phase-attractor drive ("Phase B,
+deferred"). v2 elevates it to THE primary drive mechanism per the
+user's reframe and the persistence paper:
+
+§4.4.1 Two-channel persistence
+  - Channel 1: phase-attractor force d_q = β_q · α_q · sin(θ_q* − θ)
+  - Channel 2: K-trace landscape deformation
+    K_eff(e) = K_base(e) + Σ_q strength_q · K_trace_q(e)
+  These compose; together they are the "memory of what isn't yet known"
+
+§4.4.2 Activation dynamics — POWER-LAW ONLY
+  α_q(t) = (1 + age)^(−0.7), Exp 80 validated
+  v1 also had exponential pressure_decay = 0.97/step (double-decay).
+  CANON: power-law only. Pressure changes only on resolution, reactivation,
+  or cascade events.
+
+§4.4.3 Resolution: explicit answer events
+  Per Python canon: pressure *= max(0, min(1, 1 − tanh(max(0, ΔI_H))))
+  Auto-fired in dream when PLV(θ, θ_q*) > 0.95 (the canonical "answer
+  found" signal of the deferred-generation loop)
+
+§4.4.4 Question cascades (parent-child spawning)
+§4.4.5 Reactivation (similarity-match boost)
+§4.4.6 Question-driven neurogenesis (long-horizon, deferred)
+§4.4.7 LT-22 derivation (5/5 + 6/6 gates, dE↔question_drop
+  correlation −0.9995 over 33,595 rows)
+§4.4.8 Always legal (LT-22, validated 0 escapes in Phase B v1 probe)
+§4.4.9 Empirical validation table (Phase B v1: PLV 0.000→0.996)
+§4.4.10 Implementation status — what's shipped (Phase B v1, v2) and
+  what's deferred (cascades, reactivation auto-fire, neurogenesis,
+  GapMonitor, multi-step, Flavor B)
+
+═══════════════════════════════════════════════════════
+§4.5 NEW — Multi-step successor horizons (trajectory_intelligence.md)
+═══════════════════════════════════════════════════════
+{B^(Δ)_succ}_{Δ=1..H} families with horizon weighting λ^Δ. Question
+cascades populate Δ+1 slots. Phase B v1 implements only Δ=1.
+
+§4.6 Updated summary table now includes persistence column for d_q.
+
+═══════════════════════════════════════════════════════
+§8 NEW — The Deferred-Generation Loop (validated mechanism)
+═══════════════════════════════════════════════════════
+Synthesis from exp_active_generation_derivation.md +
+exp_kq_bsucc_bridge_derivation.md + living_mind_master_plan.md +
+reasoning_runtime.md + LIVING_MIND_V2 §5.7. The complete L0↔L1
+thinking loop:
+
+  L0 confused (U(t) > U_FREEZE = 0.5536, BKT-derived hysteretic)
+  → L0 yields (w_ℓ → 0)
+  → Question pushed onto L1's QuestionStack with target+K_trace+pressure
+  → L1 thinks under d_q (Theorem-C composition with d_K + d_r + d_w)
+  → L1 finds answer (5-condition composite: PLV>0.95 sustained,
+       I_φ^L1 monotone rising, Flash match, ΔC≥0 fraction>0.99,
+       ‖K_Q‖→0)
+  → record_answer fires, pressure satiates
+  → Answer flows back via Flash (K-patch + B_succ injection)
+  → L0 resumes with K-patch-shifted attention + B_succ logit bias
+
+§8.1 Architecture (full step-by-step ASCII diagram)
+§8.2 The U(t) confusion signal — 5 components defined
+§8.3 Handoff protocol — bidirectional state crossing
+§8.4 L1's job during thinking — sleep-mode weights, Theorem-C bound
+§8.5 Resolution composite signal — 5 conditions
+§8.6 Empirical validation table (8 mechanisms with sources + numbers)
+§8.7 What's currently shipped vs canonical — explicit status grid
+
+═══════════════════════════════════════════════════════
+References expanded
+═══════════════════════════════════════════════════════
+Added 6 new canonical sources flagged "load-bearing" with section
+mapping: question_trajectory_persistence (§4.4),
+trajectory_intelligence (§4.5), exp_active_generation_derivation (§8),
+exp_kq_bsucc_bridge_derivation, living_mind_master_plan,
+reasoning_runtime.
+
+═══════════════════════════════════════════════════════
+Section renumbering
+═══════════════════════════════════════════════════════
+§4.5 (Summary table) → §4.6 (after new §4.5 multi-step section)
+§8 (Hypotheses) → §9
+§9 (Roadmap) → §10
+§10 (References) → §11
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

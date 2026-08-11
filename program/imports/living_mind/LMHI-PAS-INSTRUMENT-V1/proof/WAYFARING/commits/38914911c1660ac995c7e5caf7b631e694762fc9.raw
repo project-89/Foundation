@@ -1,0 +1,36 @@
+tree 8083a4d4680420b14455f2dd0060cb8f55f8107b
+parent e7de4e6acfd4da7f134b3fc0e04e7a26f6646407
+author Michael <m.sharpe@project89.org> 1778631961 -0700
+committer Michael <m.sharpe@project89.org> 1778631961 -0700
+
+launchers+canon: v7 amplified levers + LM-24 self-distillation proposal
+
+Two artifacts from the 2026-05-12 PM session's amplification discussion:
+
+1. scripts/launch_apr_q1_v7_amplified.sh — relaunch of v6 variant A with
+   four hyperparameter changes targeting the canonical-channel
+   bottlenecks identified in v6's training logs:
+
+     bsucc-accumulator-max-norm    20 → 100   (was saturated at bn=20.000)
+     projector-online-eta          1e-2 → 3e-2  (3× faster mouth adaptation)
+     episodic-update-every         5 → 1       (per-step canonical writes)
+     episodic-eta                  0.01 → 0.03 (3× stronger per-write bias)
+
+   Expected: 30-50% PPL descent vs v6's 14%. Same 7-8h wall.
+
+2. lattice_engine/docs/canon/LM-24_canonical_retrieve_self_distillation.md
+   — new PROPOSED mechanism. Use the canonical retrieve's aggregated
+   b_succ as a soft target for the mouth projector's loss, with KL
+   divergence to the mouth's prediction. The substrate teaches itself:
+   stored Flash entries become training signal for the mouth's backprop
+   loop. This is the first proposed LM mechanism where the canonical
+   channel directly shapes gradient optimization (every prior mechanism
+   treats canonical state as read-only from the backprop perspective).
+
+   Composes with all VALIDATED mechanisms in the stack. Implementation
+   sketched in the entry; estimated ~½ day for core + ½ day for
+   validation experiment.
+
+00_LM_INDEX.md updated to include LM-24 under "Living Mind integration".
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

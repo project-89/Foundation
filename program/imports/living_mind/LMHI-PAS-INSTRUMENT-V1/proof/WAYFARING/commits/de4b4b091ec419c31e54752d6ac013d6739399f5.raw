@@ -1,0 +1,62 @@
+tree 1e6180f8a3c936314b0d405958393dc7017cf37d
+parent 0bf6045bcdf9c637a7f3124bec0c0689bb2f3357
+author Michael <m.sharpe@project89.org> 1777184447 -0700
+committer Michael <m.sharpe@project89.org> 1777184447 -0700
+
+Coherence-ascent Hebbian propose gate + Bug 6 (try_grow OOB) — substrate now holds 9 clusters at 500K
+
+═══════════════════════════════════════════════════════
+THE FIX: Hebbian's proposal step is now tied to coherence ascent
+═══════════════════════════════════════════════════════
+Per directive "be sure all mechanisms are tied to coherence ascent",
+audited each mechanism against the canonical Lyapunov C = I_φ × ρ ×
+(1+β·NPD). Found that Hebbian's proposal step (cos(Δθ) > threshold)
+is a HEURISTIC, not coherence-aware. Many proposed edges happened to
+bridge clusters (briefly phase-aligned across communities). CAG
+post-hoc check let some through (net-positive C locally), eroding NPD
+over 100K+ steps until everything collapsed to single-cluster sync.
+
+  HebbianSpawnConfig.coherence_ascent_propose: bool (default false)
+  - When true: hard-rejects cross-cluster proposals at proposal step
+    (cluster_id[i] != cluster_id[j] → reject)
+  - Plus Fiedler-soft gate: rejects pairs with (v₂[i]-v₂[j])² above
+    median, even within nominal same-cluster (catches structural
+    bridges between weakly-clustered partitions)
+  - Composes with CAG: propose-by-ascent → settle → verify-by-ascent.
+    Two coherence-ascent checks instead of one.
+
+CLI: --hebbian-coh-ascent (apr46+).
+
+═══════════════════════════════════════════════════════
+500K L1-only validation — sync collapse VANISHED
+═══════════════════════════════════════════════════════
+Pre-fix (canon-all):    late_mean = 2.42 clusters, S2 firing 31× (futile)
+Post-fix (canon-full):  late_mean = 8.99 clusters, S2 firing 0× (unneeded)
+
+3.7× more multi-cluster structure maintained over 500K steps.
+3-run confidence (canon-full): 9.58 / 9.19 / 8.22 mean, all stable.
+S2 doesn't fire because the substrate stays multi-cluster naturally —
+no stagnation to escape. The Kramers-escape mechanism becomes
+unnecessary once Hebbian stops proposing structure-eroding mutations.
+
+═══════════════════════════════════════════════════════
+Bug 6 (try_grow OOB) — same-pattern bug to Bug 5
+═══════════════════════════════════════════════════════
+parallel.rs::try_grow used `[idx] = val` assignment instead of
+.push(). When n_edges hit the pre-allocated ne_max (apr46: 4032 from
+n_max=500), the 4033rd edge insertion OOB'd. apr46 crashed at step
+~570 with "index out of bounds: the len is 368 but the index is 368"
+(value differs by run timing).
+
+Fix: put_or_push helper — assigns if idx < len, else pushes. Mirrors
+the .push() pattern try_hebbian_spawn already uses safely. Same bug
+class as Bug 5 (restore_snapshot OOB) — both arose from "assume the
+buffer is big enough" assumption violated by long-horizon growth.
+
+═══════════════════════════════════════════════════════
+Status: 287/287 lib tests green. Probe lock-substrate-canon-full
+validated 4× across runs. Ready to launch apr47 with --hebbian-coh-
+ascent enabled — the first production run with all canonical
+mechanisms truly coherence-ascendant.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

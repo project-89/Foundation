@@ -1,0 +1,52 @@
+tree a718d4351e376e3c5eccd17ed78c6541d02a07ae
+parent 43462ad7f15fafe8704f9b333567e3f50c49bca2
+author Michael <m.sharpe@project89.org> 1777386472 -0700
+committer Michael <m.sharpe@project89.org> 1777386472 -0700
+
+journal: apr55 H10 result — trend passes 4×, literal pre/post fails
+
+Empirical write-up of the 50K-step H10 validation run.
+
+Headline numbers:
+  - Linear regression of L over 50K steps: ΔL = −0.21 nats
+    (PPL trend 198 → 161, −18.7%), n=1997 — passes H10's −0.05
+    threshold by 4×.
+  - Literal H10 spec (5K-window pre vs post): ΔL = +0.044, FAILS.
+    Post-period landed on a noise peak (window 9: PPL 246.8 vs
+    window 8: 187.7).
+  - Best 5K window (window 8): mean PPL 187.7, beats apr54 baseline
+    (199.0) by 5.7%.
+  - Min PPL anywhere in run: 4.20 at step 217300 (single batch).
+  - Window-to-window range: 187.7 to 335.3 — 1.79× ratio. Variance
+    dwarfs the 5% H10 threshold.
+
+The substrate is finding lower-PPL regions. The mechanism is wired
+correctly (apr54 confirmed 100% nontrivial generations). What we
+don't know yet:
+  1. Whether the −0.21 nats is from this session's Flavor B +
+     LivingLatticeMind work, or from CLR + Mech A/A' alone running
+     for 50K steps. Need a control run.
+  2. What drives the per-window variance. We've been hand-waving
+     "A9' phase cycling" but A9' has 280-step cycles and a 5K window
+     contains ~18 cycles — should average out unless cycle amplitude
+     is huge AND coherent across windows. Probably some combination
+     of corpus content variance, Hebbian spawns, cluster reassignments,
+     and L0 K_slow consolidation. Worth actually measuring.
+
+Journal proposes:
+  - apr56 control run: same flags as apr55 minus --flavor-b
+    --gap-monitor --living-mind. If apr56's regression slope is
+    similar to apr55's, the trend is NOT from this session's work.
+  - Variance decomposition investigation: per-step JSONL telemetry,
+    autocorrelation, cross-correlation with discrete events
+    (Hebbian spawn, CAG accept, A9' phase boundary, cluster refresh,
+    K_slow consolidation tick), and two control runs (fixed-corpus
+    + frozen-L1) to localize the dominant variance source.
+
+Honest verdict for "does it work":
+  - Architecture: yes (apr54).
+  - Trend over 50K: yes (slope = −0.21 nats, 4× threshold).
+  - Literal pre/post H10: no (post-window landed on peak).
+  - Causal attribution: unknown until apr56 control completes.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

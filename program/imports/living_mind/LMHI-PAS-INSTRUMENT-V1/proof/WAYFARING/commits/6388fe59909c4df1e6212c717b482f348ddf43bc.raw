@@ -1,0 +1,38 @@
+tree d970b34d097a288ac53f8aed54251ab618bed2d7
+parent b5d7cc5e4e897f922143a1cd3cbff44e3846ec15
+author Michael <m.sharpe@project89.org> 1782284522 -0600
+committer Michael <m.sharpe@project89.org> 1782284522 -0600
+
+R1 invariance arc: redirect → entity-anchored memory; WORLD_I meaning-invariance refuted; substrate-builds-invariance NULL (confounded)
+
+Resolves the §12.8 readout-frontier → WordMind R1 (meaning-keyed memory) arc to a unified
+conclusion: there is no synonym-level meaning-invariance anywhere in the frozen-L0 +
+token-hash-drive + living-L1 stack. Two headline "positives" appeared and both were caught
+by pre-registered controls.
+
+R1 (memory key):
+- Cross-distribution gate (spec §8): diverse multi-style whitening basis FAILS held-out style C
+  (whiten(A∪B)→C = 0.316 vs 0.898 ceiling, no λ rescues) → fitted-linear whitening is
+  structurally style-bound. PATH-a falsified.
+- Pathway workflow (R1_INVARIANCE_PATHWAY_MAP): 30-agent fan-out → A1 (distributional/entity) family.
+- A1 entity-anchored key WORKS fit-free (spec §9): entity_pool(≤16) = 0.788@2000 / 0.870@1000 on
+  held-out C, beats lexical match (0.535) → contextualized, not string-match. SW underperforms.
+- Non-verbatim gate (spec §10): the key RIDES the verbatim entity token (0.856 match → 0.000 on
+  non-verbatim). R1 deliverable = SCOPED entity-anchored / shared-token episodic memory (style-robust).
+
+WORLD_I correction (spec §11/§11.1, master §12.8):
+- Strong-claim corpus (synonym-disjoint paraphrases): L0 mean-pool cos-gap = −0.006 (none) vs a
+  paraphrase-trained model's +0.039. WORLD_I's "meaning is in L0's manifold" was shared-token overlap.
+- Fairness control caught the over-claim: synonym retrieval top-1 is 0.000 even for all-MiniLM →
+  measure cos-gap, not top-1.
+
+Substrate-learns-invariance (spec EXP_SUBSTRATE_LEARNS_INVARIANCE §4.2):
+- Built train_metal --l1-sig-dump (persist the discarded train_l1_trajectory settled-θ + basin +
+  criticality). M0/M2 held-out phase cos-gap +0.24 LOOKED like a strong substrate win — but the
+  SCRAMBLED control (+0.27 ≈ M0) proved it is adjacency-carryover (a→b driven with no reset), not
+  meaning. NULL — measurement INVALID without an L1-reset; "not shown," not "refuted."
+
+Code: --style C generator + r1_dump_reps --emit-tokens (per-token H + 108-head θ) + train_metal
+--l1-sig-dump; 7 analysis/generator scripts. Large dumps left in gitignored out/ (regenerable).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

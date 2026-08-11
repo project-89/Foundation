@@ -1,0 +1,6 @@
+tree 9456b5a305fd7d617a8fbfea0b8f393d9356ade3
+parent 38c7aab26c497f4e34cdad3b79b95d473061b7e9
+author Michael <m.sharpe@project89.org> 1783754719 -0600
+committer Michael <m.sharpe@project89.org> 1783754719 -0600
+
+fold-kv: alloc-fix ladder report — flat 13.2 GB RSS + flat 44.5-46 t/s decode 2k->1M ctx, fold cache fixed at 3072 cells; swa_full diagnosis; 1M rung clean (268 cells, 12 bins)

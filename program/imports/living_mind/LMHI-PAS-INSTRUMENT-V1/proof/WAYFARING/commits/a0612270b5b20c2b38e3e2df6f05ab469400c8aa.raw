@@ -1,0 +1,28 @@
+tree 0f27c29ba91b77f77fe3ab68856d59760973de07
+parent 3fdfc1ddd935a6ef824c3baadbfef769501e40ba
+author Michael <m.sharpe@project89.org> 1785526920 -0700
+committer Michael <m.sharpe@project89.org> 1785526920 -0700
+
+THREAD: GATE-1's two successors ran and neither opened LM-R1 -- ZERO cells emptied
+
+Two new rows (104 carried), both non-adjudications:
+- ACTIVATION-R2 = ACTIVATION-INDETERMINATE (defined 15% residual). Clause 1
+  persist >= 0.50 was unreachable BY THE ORACLE on 4 of 5 fresh substrates.
+  Earned at n_eff = 5 substrates: catalogue rejection reproduces; the arm
+  ordering INVERTS between distractor classes; E1 clears clause 3 by +0.011 and
+  fails 4 of 5 leave-one-out drops. Act de-supplied = ACTIVATE only.
+- TRUE WRITE GATE = WRITE-CEILING-FAIL (pre-registered abort). W1-W4 never ran;
+  all four tokens UNDETERMINED, not FALSE; act de-supplied = NONE.
+
+TWO_VARIABLE row scoped IN PLACE (not retracted): persist 0.75 is instance 0;
+0.250 / 0.125 / 0.375 on three further qualifying cells.
+
+Frontier (4) rewritten: theta* is NOT attackable; designation is analytically
+unavailable at delta_fast = 0 and sits upstream of it; re-earn checklist (a)-(g)
+with the two-sided GATE-0 first.
+
+E7 stays 0/12 and now says so explicitly: both reviews ARE receipts under rule 2,
+and a receipt-grade review is not an integration test.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

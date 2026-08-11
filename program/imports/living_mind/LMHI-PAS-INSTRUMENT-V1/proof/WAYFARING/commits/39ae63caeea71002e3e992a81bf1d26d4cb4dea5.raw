@@ -1,0 +1,16 @@
+tree cabf08b7fa8ef2608106adb5a7a32d6e02ec6947
+parent de4b4b091ec419c31e54752d6ac013d6739399f5
+author Michael <m.sharpe@project89.org> 1777184532 -0700
+committer Michael <m.sharpe@project89.org> 1777184532 -0700
+
+apr47 launcher: full coherence-ascent (apr46 + Hebbian propose gate)
+
+scripts/launch_apr47_coherence_ascent_full.sh: apr46 config + the new
+--hebbian-coh-ascent flag (apr46+ Hebbian propose gate). With this
+enabled, Hebbian's proposal step hard-rejects cross-cluster pairs at
+proposal time, complementing CAG's post-hoc verify check.
+
+L1-only 500K validation showed this single change keeps the substrate
+at ~9 clusters mean (vs canon-all's collapse to 2.4). apr47 is the
+first production run where every L1 mechanism is canonically tied to
+coherence ascent.

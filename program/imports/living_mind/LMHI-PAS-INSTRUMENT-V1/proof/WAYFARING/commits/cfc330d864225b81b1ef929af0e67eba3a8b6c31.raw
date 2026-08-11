@@ -1,0 +1,40 @@
+tree bb7969f77a80ec71a922eca5d82c8d8c9e55e568
+parent 37990323da4b5080b6d94973870c0eda215107b6
+author Michael <m.sharpe@project89.org> 1777270249 -0700
+committer Michael <m.sharpe@project89.org> 1777270249 -0700
+
+Session handoff doc — 2026-04-26 drive system arc
+
+Captures the full arc of today's work for fresh-context resume:
+
+- Bug 9 fix in apr-series (rebuild_row_ptr OOB)
+- L0 K_slow lock-in (Mechanism A on per-head)
+- DRIVE_SYSTEM.md derivation paper (v1 + v2 expansion)
+- Phase A v1 + v2 (canonical replay drive, composition fix)
+- Phase B v1 + v2 + v3 (question drive: power-law decay, K-trace channel,
+  sustained-PLV resolution gate)
+- Persistence canon expansion (question_trajectory_persistence,
+  trajectory_intelligence)
+- Deferred-generation loop synthesis (DRIVE_SYSTEM.md §8)
+
+Contents:
+- Where to start (read order)
+- Current substrate state (apr49 healthy, step 105K of 500K)
+- Drive system canonical theory summary
+- What's shipped vs what's deferred (priority-ordered)
+- Coherence holes (4 known issues with resolution paths)
+- Key files (source + canon + Python references + probes)
+- Live background processes
+- Key design decisions made this session (6 load-bearing)
+- Resume instructions
+- Today's commit log
+
+Architectural directive captured:
+- Question drive is the PRIMARY drive (not replay)
+- Two-channel persistence (force + K-trace)
+- Power-law-only decay
+- Composite resolution signal
+- Native observables only (no embedding-derived geometry)
+- Theorem C additive composition is the load-bearing fix
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

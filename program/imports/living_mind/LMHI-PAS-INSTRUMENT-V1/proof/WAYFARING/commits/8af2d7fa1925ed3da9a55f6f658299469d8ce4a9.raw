@@ -1,0 +1,46 @@
+tree 4182bd5b693f698458e41d128c20195399bebff7
+parent b6f7e609adf0b0ecd150261124db58ca74f48e1e
+author Michael <m.sharpe@project89.org> 1779328673 -0700
+committer Michael <m.sharpe@project89.org> 1779328673 -0700
+
+v17.5 spike-source diagnostic: --flavor-b-kpatch-eta 0
+
+v17.4 spike-pattern analysis (788 events from the archived training.log)
+identified the leading non-noise hypothesis: K-patch reinjection
+(bridge.retrieve_k_patch every 25 steps) is producing the L0.o_bias +
+L4/L5.v_weight spike pattern.
+
+Evidence supporting the hypothesis:
+  - dlogits_l2 stable at 0.0296-0.0305 across spikes → not output-end
+  - per_head_noise reduced to ~2.4 (LM-31 surgery working) → not the
+    noise itself triggering spikes
+  - k_slow_top3 = L0H3:1.117, L0H0:1.117, L1H3:1.112 (LM-28 ratchet)
+  - k_fast_top3 consistently L5H0:0.035 (head with elevated K_fast)
+  - Large spikes concentrated on L0.o_bias + L4/L5.v_weight + embed +
+    L0.ffn_up_w + L0.ffn_down_w (middle-layer V-grad backward pattern)
+
+Param frequency across spike top-5: embed 89%, L0.o_bias 82%,
+L0.ffn_up_w 76%, L0.o_weight 35%, L1.ffn_down_w 25%, etc.
+
+Interpretation: middle-layer attention head L5H0 occasionally enters a
+forward-pass attention surge under R₀·cos·V. K-patch reinjection
+(bridge.retrieve_k_patch every 25 steps) overwrites L0 K_fast with
+stored values that don't match the current substrate state, briefly
+producing the elevated K_fast that triggers the surge.
+
+v17.5 = v17.4 + --flavor-b-kpatch-eta 0 (disables K-patch SGD update path).
+Run length: 5000 steps (diagnostic; v17.4 reached steady-state spike rate
+by step 2000).
+
+Pre-registered v17.5 success criterion: spike rate < 1% past step 2000 →
+K-patch reinjection CONFIRMED as the source. Design v17.6 with K-patch
+retained but with a different gate/clamp.
+
+v17.5 failure: spike rate ≥ 5% past step 2000 → K-patch is NOT the source.
+Move to next candidate ablation (K_succ, B_succ accumulator, episodic, or
+auxiliary losses).
+
+Launcher diff vs v17.4: only --steps (500000→5000) and --flavor-b-kpatch-eta
+(1e-4→0). All other flags identical for clean attribution.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

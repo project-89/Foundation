@@ -1,0 +1,40 @@
+tree e3061283989aa96aca013f4c09c44ace4f4bfc83
+parent 7139d9dc145476f5d195b40606dcdee633c8bd2d
+author Michael <m.sharpe@project89.org> 1777064528 -0700
+committer Michael <m.sharpe@project89.org> 1777064528 -0700
+
+L0 head-lattice anatomy: PLM/NPD/K_intra-K_inter on heads-as-nodes
+
+Adds explicit cluster-structure measurement on the L0 transformer's head
+population per layer, mirroring the L1 PLM/NPD/R measurements. Treats
+heads as nodes in a head-lattice whose bond strengths are the head-head
+cosine similarities (already computed as cos_mat in _scan_l0_transformer).
+
+Per LT-14 (Universal PLM Manifold): the same dimensional-collapse
+physics that produces L1 cluster manifolds also produces L0 head
+clusters. The dead-head paper measured d_eff=5 on GPT-2 layer 11
+(12 heads), implying ~5 head clusters. Until now we tracked d_eff
+(implicit) but not the explicit cluster count, NPD tier count, or
+K_intra/K_inter contrast.
+
+CHANGES:
+- _l0_head_lattice_anatomy(cos_mat, alive_idx, k_slow_stats):
+  - Restricts cosine matrix to alive heads only
+  - Eigendecomposes (numpy eigh on small N≈16 matrix)
+  - PLM count via participation ratio of |eigenvalues|
+  - NPD via tier-gap detection (consecutive eigenvalue ratios > 2.0)
+  - Cluster assignments via k-means on top-k eigenvectors
+    (Ng-Jordan-Weiss spectral clustering form)
+  - K_intra = mean cos within clusters; K_inter = mean cos between
+  - R ratio K_intra/K_inter as L0 analog of L1's spectral R
+- _scan_l0_transformer per-layer loop now adds head_lattice field
+- _ANATOMY_SCAN_VERSION 3 → 4 to invalidate cached scans
+
+Validated on apr32 step_120000: detector correctly reports L0 heads
+as still-orthogonal (PLM=n_alive, NPD=1, K_intra≈0, K_inter≈0.005).
+Early-organism heads haven't specialized into clusters yet — the
+measurement matches the head_sync_mean_cos ≈ 0.0006 we already see.
+The detector will register increasing structure as L0 heads
+specialize through training.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

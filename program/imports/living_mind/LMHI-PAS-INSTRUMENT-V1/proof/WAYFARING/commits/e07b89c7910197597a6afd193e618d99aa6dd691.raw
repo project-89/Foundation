@@ -1,0 +1,30 @@
+tree 68df68d992c88db5e0c6befcd9c7be3182705a73
+parent 2d750e900afda970a4c1f38066f9df8dc3dd7192
+author Michael <m.sharpe@project89.org> 1783442902 -0700
+committer Michael <m.sharpe@project89.org> 1783442902 -0700
+
+compression: GATE VERDICT — variant-disagreement DEAD, ±β susceptibility is the instrument
+
+Final measurement of the knife-edge arc (run 20260707_160635, --log-topk,
+clean 12 = hard6 + 6 controls). Token IDs decisive: on ALL SIX knife-edges
+the three variants (variance-split f1, second-fiber f2, partition-offset
+jitter) emit the IDENTICAL wrong token —
+  s10 528³ · s13 1074³ · s19 4346³ · s23 236751³ · s30 1852³ · s59 496³.
+Gate rate 0/6 (missed all six); controls 6/6 correct (0 FP, 0 TP).
+
+The basin is not "near a boundary" — it is ONE DOMINANT WRONG ATTRACTOR
+capturing perturbations from every direction to the same point. Both cheap
+gates are now measured dead: confidence/margin (blind, confidently wrong,
+2x) and variant-disagreement (direction-diversity is zero at the attractor).
+The surviving instrument is the ±β SUSCEPTIBILITY probe — magnitude not
+direction: |response| is maximal for knife-edges (CE Δ 2.6-16.7), ~0 for
+controls, orthogonal to the collapse that kills the variant vote. Same
+two-point EP instrument as the learning gradient and the contrast
+measurement: two-point beats one-point a THIRD time.
+
+Artifact updated (system section + principle 4). ±β runtime probe is the
+pre-registered next build. Arc closed: repair falsified 7-fold, cheap gates
+falsified, correct instrument identified — all measured, all committed.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

@@ -1,0 +1,50 @@
+tree 460fd63af2a4efdda96831d87e18045a2d6f2289
+parent 5e90e6aad78250d903cfed3aed80eaed33d126b7
+author Michael <m.sharpe@project89.org> 1776448348 -0700
+committer Michael <m.sharpe@project89.org> 1776448348 -0700
+
+Phase 1.e.3: apply BKT-derived U thresholds + record in central canon
+
+Two-line constant swap in train_metal.rs:
+  U_FREEZE   = 0.5536  (was 0.62 empirical)
+  U_UNFREEZE = 0.6968  (was 0.78 empirical, caused apr19 stuck-frozen)
+
+Both values derived from R_0(K) at canon BKT points:
+  1 - R_0(K=1)    = 1 - I_1(1)/I_0(1)     = 0.5536  (string tension σ<1)
+  1 - R_0(K_BKT)  = 1 - I_1(2/π)/I_0(2/π) = 0.6968  (topological order)
+
+Zero free parameters. Full derivation already committed in 21b243d7.
+
+Central canon records updated so the new derived constants sit in
+the same tables as tau_death, R_0, alpha, G, and PAS:
+
+  papers/current/UNIFIED_COHERENCE_PARADIGM.md §5
+    + U_FREEZE and U_UNFREEZE as [DERIVED] entries
+  lattice_engine/docs/UNIFIED_COHERENCE_PARADIGM.md §5
+    + same (crate-local copy)
+  papers/current/lattice_theory/u_threshold_bkt_derivation.md
+    + full derivation (copy of the crate doc) so the research repo has
+      the canonical theorem-form record alongside LT-* theorems
+  lattice_engine/docs/README.md
+    + pointers to U_THRESHOLD_DERIVATION.md, U_AS_GATE_DESIGN.md,
+      SCOPE_LIMITED_BACKPROP_DESIGN.md in the top-level doc index
+
+Journal entry:
+  journal/theory/2026-04-17-bkt-derivation-of-u-thresholds.md
+    Captures the insight hierarchically — pruning vs freeze-gate
+    analogy, why U (not I_phase) is the correct observable, why
+    engineering_spec §8.3 failed with the right formula on the wrong
+    quantity, and the full empirical chain apr17 → apr20.
+
+apr20_u_bkt_gate launched 2026-04-17 10:45 PDT with:
+  ./target/release/train_metal --steps 50000 --vocab-size 50257 \
+      --lr 0.0002 --u-unfreeze --resume out/apr15_flash_freeze/step_010000 \
+      --corpus out/automath_corpus.txt --out-dir out/apr20_u_bkt_gate
+
+Eval criterion: Δ at step 49999 within ±0.02 of apr17 baseline (-0.139).
+If Δ comes in within noise, the freeze gate ships as a physics-grounded
+mechanism — the L1-steered backprop hypothesis moves from
+"empirically supported signal" (apr17) to "physically derived control
+law" (apr20).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

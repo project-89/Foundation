@@ -1,0 +1,27 @@
+tree de6873903eac1b5cb70720136aba9fe7b721bd15
+parent 6388fe59909c4df1e6212c717b482f348ddf43bc
+author Michael <m.sharpe@project89.org> 1782973986 -0700
+committer Michael <m.sharpe@project89.org> 1782973986 -0700
+
+registry: honesty pass — 14 HONEST-STATUS notes + LT-06 label downgrade (foundation errata backlog)
+
+VERIFIED (yaml.safe_load parses post-edit; 189 entries intact; diff reviewed line-by-line;
+every note cites its authority — foundation/docs/LT_1_20_REVIEW.md or the foundation Lean file):
+
+Executes foundation STATE Next-action "Registry-drift / errata honesty pass":
+  • LT-01, LT-04, LT-05, LT-07, LT-12, LT-13, LT-14, LT-16, LT-17, LT-20: HONEST-STATUS notes
+    added (labels preserved) — each names the specific conditionality the PROVED tag rounds over,
+    per LT_1_20_REVIEW's citation-verified table
+  • LT-06: claim_label PROVED → EMPIRICALLY_SUPPORTED (numerical sweep, corrected 100× noise bug,
+    transient clusters — frankly empirical per the review)
+  • LT-01: note records the canon Thm 7.1 CIRCULARITY finding + the foundation's kernel-certified
+    replacement (Ascent/LaSalle/KuramotoFlowGlobal, unconditional on Kuramoto)
+  • LT-80, LT-89: notes record the core identities are now kernel-proven in foundation/Dirac.lean
+  • LT-82: note corrects the "Diamond selection PROVED" overclaim — structural floor proven
+    (BravaisBound.lean), DYNAMICAL selection remains OPEN (keystone)
+  • LT-214: verified already downgraded to HYPOTHESIS (2026-06-20) — no edit needed
+  • ERRATUM SWEEP (0.2975/0.297485): ZERO hits — the R₀ erratum never leaked into this registry
+    (a NULL result, recorded; the one "0.297" at line 1947 is LT-97's C_v, a distinct quantity,
+    deliberately untouched)
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

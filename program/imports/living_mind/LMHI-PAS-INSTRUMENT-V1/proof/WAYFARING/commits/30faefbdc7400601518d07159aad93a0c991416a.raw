@@ -1,0 +1,19 @@
+tree 20d433da9ab939d9e8eb6f17dbe590be501e9a78
+parent 2e6553c6f0e88ae2a8224709cabd3990dacaa403
+author Michael <m.sharpe@project89.org> 1784418186 -0700
+committer Michael <m.sharpe@project89.org> 1784418186 -0700
+
+fold-kv multi-needle gap: diagnose two mechanisms, fix one, characterize the other as a residual limit
+
+Instrumented the one clean fold-caused loss from FOLD_TASK_BATTERY_2026-07-18
+(16384_k3: stock recovers a fact both fold and fold+unfold lose). Found and
+fixed a real top-1-trigger eviction-churn defect (llama.cpp fold-kv commit
+786ec590a: top-K concurrent unfold spans, cap 64->192), verified via debug
+trace. That fix does not clear the multi-needle exact-match gate: a second,
+dominant defect (the unfold trigger's one-step-delayed timing structurally
+cannot inform the first tokens generated right after a question) stays
+unfixed and is present even at k=1 (zero needle competition). Reported as a
+characterized C4-scope limit rather than a closed gap, per the disclosed-
+deviation discipline already used in the parent battery report.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

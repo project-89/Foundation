@@ -1,0 +1,48 @@
+tree dba825ed6ebd80545e81292c9561668430223d84
+parent ff9348f91706b1f56b6e8775c77267e34ebb68dc
+author Michael <m.sharpe@project89.org> 1777694256 -0700
+committer Michael <m.sharpe@project89.org> 1777694256 -0700
+
+Flash storage granularity v1: local-window pos + saliency gate +
+tilt dim fix (Items 1/2/3 of 2026-05-01 plan)
+
+Three opt-in additions to shift Flash archive storage from
+episode-scale to event-scale. Motivated by bridge_fingerprint_diagnostic
+finding (pos discriminates at episode granularity, but apr84
+memory recall suggests fact-scale recall needs event-granularity).
+All behavior is opt-in via CLI flags; defaults unchanged for
+backward compat.
+
+Item 1 — local-window pos:
+  metal_transformer.rs caches per-row hidden state buffer plus B/T
+  dims; new accessor last_final_out_window(k_tokens) averages over
+  the LAST K positions of each batch element. Flag:
+  --bridge-pos-window-tokens N (default 0 = legacy whole-context).
+  Hippocampal place-cell analog.
+
+Item 2 — saliency gate:
+  bridge.rs adds BridgeConfig.saliency_gate. store_from_l0_full
+  grows a salient: bool parameter; when salient AND saliency_gate,
+  I_H threshold is bypassed. train_metal.rs tracks GapMonitor
+  n_spike_events delta between successive store calls; salient =
+  true when counter increments. Flag: --bridge-saliency-gate
+  (default off). Hippocampal-LTP analog.
+
+Item 3 — tilt dim fix:
+  bridge.rs adds BridgeConfig.tilt_pad_dim. When > 0, pads tilt at
+  storage time and re-normalizes so entries from different
+  L1-active-count moments have comparable cosine sim. Flag:
+  --bridge-tilt-pad-dim N (recommended: L1 grow-max e.g. 500).
+  Fixes dim-drift surfaced by bridge_fingerprint_diagnostic
+  (only 3 of 3381 entries had matching tilt dim).
+
+DEFERRED to follow-up:
+- Coherence-capital-derivative gate (dC/dt > 0 using full
+  C = I_phase × ρ × (1+β·NPD) per LT-21). User's note:
+  "Flash archive needs full CLR, which include the rho side
+  not just phase alignment." Needs ρ accessor + delta tracker.
+- Two-timescale K_fast/K_slow analog on entries: consolidation
+  state, decay for unrevisited Fast, promotion to Slow on
+  repeated successful retrievals. ~200 more lines.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

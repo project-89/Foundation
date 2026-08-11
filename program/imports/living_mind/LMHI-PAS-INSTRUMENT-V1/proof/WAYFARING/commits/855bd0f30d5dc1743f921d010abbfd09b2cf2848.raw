@@ -1,0 +1,24 @@
+tree 60eb9debcc1dfbb614848834412513fb0caf960a
+parent eeb83cef624964f318bd8b16e98eab81d759248b
+author Michael <m.sharpe@project89.org> 1778562603 -0700
+committer Michael <m.sharpe@project89.org> 1778562603 -0700
+
+launchers: apr61 → apr_q1 v5 + Measurement A + drive/kpatch revisit launchers
+
+Add 32 untracked launcher scripts covering the full apr-series and
+follow-up experiments:
+
+- apr61 (canonical L0 diff) → apr63 (omega_c)
+- apr64/65 TinyStories A/B + apr66 b3 + apr67 L1 multiband
+- apr68 mom_scale, apr69 projector_online + apr69b zero-input control
+- apr70 all_positions, apr72 theta_sincos
+- apr73 b_succ accumulator, apr74 direct_logit_bias, apr75 kq_disabled,
+  apr76 cloze_eval, apr77 mouth
+- apr80 substrate evolution, apr81 AutoMath evolution, apr82 mouth experiments
+- apr_q1 frozen-CLR v1 + v2 parity + v3 + v4 episodic + v5 L0-A9 test
+- apr81 v2 mouth warmup + Measurement A
+- 2026-05-06 canonical drive revisit + K-patch validation
+- multi_seed_ensemble_5k + multi_seed_ensemble_l0a9_5k
+- test_reproducibility_500
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,31 @@
+tree 6b02ae303f5e9451e13108cc3e77827408e997c2
+parent 3ef23d7cdaa2ed3906166c1e7d163db4a197cd1d
+author Michael <m.sharpe@project89.org> 1777180547 -0700
+committer Michael <m.sharpe@project89.org> 1777180547 -0700
+
+Bug 4 fix (CAG reject ghost edges) + apr46 canonical-physics launcher
+
+Bug 4 (MEDIUM) — CAG reject left phantom edges in graph topology:
+  - Previously zeroed K but left graph.src/dst/n_edges entries grown.
+  - Effect on long runs: Hebbian's duplicate-edge HashSet inflated with
+    ghosts (fewer real spawns), graph.degree() drifted, anatomy displays
+    showed unbacked edges. Spectral was unaffected (K-weighted) but
+    every graph-topology reader was polluted.
+  - Fix: in REJECT branch, truncate graph.src/dst, coupling.k_slow/k_fast/
+    k_succ, c_elig, all per-edge caches back to n_edges_before. Rebuild
+    row_ptr to reflect truncated edge set.
+
+apr46 launcher (scripts/launch_apr46_canonical_physics.sh):
+  - First production run with truly canonical L1 dynamics.
+  - All 5 audit-found bugs fixed (Bug 1 noise_setpoint override, Bug 2
+    d_int substep compounding, Bug 3 traj omega-zero, Bug 4 CAG ghost
+    edges, Bug 5 restore OOB).
+  - Adds --canonical-noise: NOISE phase D = D_high (canonical per LT-08
+    + apr29 mech search). Validated +14% mean clusters / -13% variance
+    on L1 fast harness.
+  - All apr45 mechanisms preserved (S1+S2 + d_int + CAG + anti-Hebbian
+    + L1 substeps + Hebbian + K_succ + reconsolidation).
+
+Tests: 282/282 lib green (10 consecutive runs, no flakes).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

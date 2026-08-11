@@ -1,0 +1,54 @@
+tree b531ae2185b43d38be00477b2c4124cfc02f6fb4
+parent 57ba594350479a3bdf17676827575621ac2f521e
+author Michael <m.sharpe@project89.org> 1778807419 -0700
+committer Michael <m.sharpe@project89.org> 1778807419 -0700
+
+LM-17 Phase 3: per-cluster canonical write path
+
+Bridge::store_from_l0_canonical_per_cluster — new sibling method that
+takes the full per-(layer, head) theta tensor + per_head_ih grid and
+populates V4 fingerprint_per_cluster blocks using
+self.current_anatomy().cluster_reps. Each PerClusterFingerprint carries
+(cluster_id, rep_layer, rep_head, fp_block, i_phase_local). Dead reps
+are silently skipped; entries with at least one alive rep still get
+stored (conjunctive retrieval in Phase 4 will handle missing clusters
+neutrally). For backward-compat with V3 retrievers, fingerprint_canonical
+is also populated from cluster 0's fp_block.
+
+Returns false (no-op) when anatomy is not attached — caller falls
+back to legacy store_from_l0_canonical.
+
+tilt_block per cluster left as None in v1: per-position |i_h[t+1] -
+i_h[t-1]| history isn't exposed by MetalTrainer. Phase 4 retrieve
+handles missing tilt gracefully.
+
+Caller wiring:
+- train_metal.rs: canonical-store block branches on
+  bridge.current_anatomy().is_some(). V4 path passes the full theta
+  tensor + per_head_ih; legacy path extracts a single (layer, head)
+  slice as before.
+- generate_metal.rs: bridge_tick gains per_head_ih parameter; same
+  branching pattern. In-flight inference writes go through V4 when
+  anatomy is set.
+
+Phase 3 horizon-write per-cluster routing deferred to Phase 4: it
+requires conjunctive retrieve (the per-cluster query aggregator),
+which is Phase 4 core work. V4-written entries are reachable from
+existing single-fp horizon-write via the backward-compat
+fingerprint_canonical we populate from cluster 0.
+
+Tests:
+- 6 new bridge unit tests:
+  - per_cluster_write_requires_anatomy (None anatomy → no store)
+  - per_cluster_write_populates_v4_fields (full V4 shape)
+  - per_cluster_write_skips_dead_reps (dead rep → cluster dropped)
+  - per_cluster_write_no_alive_reps_no_store (all dead → no store)
+  - per_cluster_write_quality_gate_blocks_low_ih (i_h gate)
+  - per_cluster_write_legacy_horizon_routing_finds_v4_entry
+    (backward-compat: V4 entry findable via legacy fp routing)
+- 425/425 lib tests pass (under --no-fail-fast; one pre-existing
+  intermittent failure unrelated to this change)
+- 16/16 persistence + 3 anatomy + 4 lm25 + 3 lm24 all pass
+- Bins compile clean
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

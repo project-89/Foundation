@@ -1,0 +1,50 @@
+tree 739d324848ef2abe9202bea88566d4d7720f86ff
+parent 881c3e74811d2e197973576d10dfdac836ac5d8a
+author Michael <m.sharpe@project89.org> 1777399221 -0700
+committer Michael <m.sharpe@project89.org> 1777399221 -0700
+
+journal: apr56 ≈ apr55, apr57 invalidated by bincode incompat
+
+apr56 (50K control, no new ports) vs apr55 (50K, full Day 1-4 stack):
+indistinguishable to 4 decimal places on every metric. Linear slope
+−0.2075 vs −0.2088. Per-window means agree to within 0.01 nats
+across all 10 windows. The Day 1-4 ports add ZERO measurable PPL
+benefit during normal training. The −0.21 nats/50K trend is from
+CLR + Mech A/A' + Hebbian (already shipped pre-today).
+
+This isn't a bug. Both runs fire Flavor B SGD on every retrieve;
+they differ only in WHAT GETS STORED in entries (L1-derived blend
+vs actuator output). The store-source choice doesn't translate to
+a PPL difference at this scale — the new ports' utility, if any,
+must materialize during sleep windows.
+
+apr57 dream H10 A/B was designed to test exactly that. Both runs
+returned ΔPPL ≈ 0 — but the with-sgd run reported sgd_fires=0:
+
+  [resume] compact snapshot read failed: bincode deserialize failed:
+           io error: unexpected end of file. Falling back to JSON.
+
+ROOT CAUSE: FlashEntryCompact got new pos/tilt fields with
+#[serde(default)] in d0cd5766. That works for JSON (field-name
+based) but NOT for bincode (positional byte layout). apr51's
+bincode payload misaligns when read with the new struct.
+
+The JSON fallback looks for bridge_snapshot.json (doesn't exist in
+apr51 checkpoint) → bridge ends up empty. Both apr57 runs operated
+on empty bridge → SGD had nothing to update.
+
+apr58 warmup (3K steps with --living-mind) launched to populate the
+bridge in the new format from scratch. Once apr58 saves a checkpoint,
+apr59-dream-with-sgd and apr59-dream-no-sgd will re-run the dream
+H10 A/B against a populated new-format bridge.
+
+Open ship: versioned bincode dispatch on
+BridgeSnapshotCompact.version field (the field exists already). Bump
+version to 2 for post-Day-1 format with pos/tilt. ~30 LOC. Tracked
+as separate ship; not blocking apr59.
+
+Falsification updates:
+  - "New ports add cumulative PPL lift in normal training" → FALSIFIED
+  - "Dream-Flash-SGD adds post-dream lift" → UNTESTED (apr59 retest)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

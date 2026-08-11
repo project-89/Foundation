@@ -1,0 +1,80 @@
+tree 31fe42e4f97fdf3b3fd7f3380d280e592f6588d1
+parent 1622a895053399132a9256989e0e72cf1a66e99b
+author Michael <m.sharpe@project89.org> 1777355612 -0700
+committer Michael <m.sharpe@project89.org> 1777355612 -0700
+
+flash: canonical fp+pos+tilt retrieval, pos-LSH, Flavor B leave-one-out
+
+Port the canonical factorized Flash retrieval (fingerprint + pos + tilt)
+from coherence_lattice/transformer/flash_protocol.py to Rust. The Rust
+side previously stored only fingerprint, which silently degenerated
+retrieval to "any topologically similar entry" in the ambiguous regime
+(α=0.85: 19% R@1 vs 100% with full triplet) — the apr53 Flavor B
+self-aggregation degeneracy.
+
+flash.rs:
+  - FlashEntry adds `pos` (L0 z = post-final-LN hidden mean) and `tilt`
+    (L1 |Δθ|) with serde-default for backward compat
+  - CompositeWeights with canonical defaults fp=1, pos=5, tilt=1
+    (mind-controller journal 2025-12-26)
+  - FlashArchive::retrieve_with_composite for full-scan canonical retrieval
+  - PosLSHIndex: 12-plane → 256-bucket random-projection LSH on pos vectors
+    + 1-bit Hamming neighbours; ≈20× speedup at 99% same-class recall up
+    to 10K entries (validated in flash_retrieval_probe.rs harness)
+  - FlashArchive::store rewritten for stable indices (overwrite-in-place
+    eviction) so LSH bucket invariants hold across archive lifetime
+  - retrieve_with_composite_fast routes through LSH; identical-result-to-
+    full-scan when LSH unpopulated
+
+bridge.rs:
+  - store_from_l0_full(z_raw, tilt_raw, …) — L2-normalizes internally;
+    legacy store_from_l0 is now a thin wrapper passing None
+  - retrieve_bsucc_with_indices_full routes to LSH-fast path when query
+    has pos; falls back to fingerprint-only otherwise
+  - flavor_b_bsucc_sgd rewritten with leave-one-out target (per-entry
+    target excludes that entry's own contribution from the I_H-weighted
+    aggregate). Closes apr53's self-aggregation degeneracy at the math
+    level: with K activated entries, target_i ≠ p_entry_i whenever the
+    other K-1 entries' B_succ aren't all identical to entry i. Canonical-
+    target path via external_target_logits also wired for future L1-
+    mediated SGD.
+
+metal_transformer.rs:
+  - last_final_out_mean_cache populated each forward pass with mean of
+    post-final-LN hidden state over batch×seq → embed_dim
+  - last_final_out_mean() accessor — canonical L0 z source per
+    flash_protocol.py::build_flash_entry
+
+parallel.rs:
+  - theta_prev snapshot at start of every step()
+  - last_phase_delta() returns |wrap(θ_curr − θ_prev)| per active node —
+    canonical L1 tilt source per flash_protocol.py::compute_amp_tilt
+  - predicted_phases_one_step() (deterministic Euler projection — kept
+    for future canonical-target Flavor B SGD)
+
+train_metal.rs:
+  - --flash-fp-weight (1.0), --flash-pos-weight (5.0),
+    --flash-tilt-weight (1.0) CLI flags
+  - store site (~step%25) calls store_from_l0_full with
+    trainer.last_final_out_mean() (z) and l1.last_phase_delta() (tilt)
+  - retrieve site uses retrieve_bsucc_with_indices_full with composite
+    weights
+  - Flavor B SGD passes external_target_logits=None so leave-one-out
+    fires; telemetry: [flavor_b] step=N mode=loo entries_updated=K
+    n_active=M mean_grad_l2=X bridge_q_post=Y
+
+checkpoint.rs:
+  - one FlashEntry construction site updated for new pos/tilt fields
+
+Tests: 19/19 flash::tests pass (5 new LSH, 4 new composite scoring,
+2 new helpers); 7/7 bridge::tests::test_flavor_b_* pass (4 existing +
+3 new: external_target_produces_nonzero_grad,
+external_target_mismatched_vocab_is_no_op,
+leave_one_out_produces_nonzero_grad).
+
+Closes the math half of the apr53 Flavor B issue. The data half (B_succ
+must be context-specific, not the global EMA bsucc.get_accumulator())
+is the next ship: per-Flash-entry contextual B_succ generated from L1's
+state at store time (the exp95 LivingLatticeMind mechanism).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

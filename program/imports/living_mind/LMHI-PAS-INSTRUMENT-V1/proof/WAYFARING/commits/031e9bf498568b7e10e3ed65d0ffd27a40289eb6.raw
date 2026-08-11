@@ -1,0 +1,97 @@
+tree 42c7b6d48b5c2ebdeaedba826b41b5b59612019e
+parent b6719fa21aa369a1f171f4bf2808bb24dac0f465
+author Michael <m.sharpe@project89.org> 1777268799 -0700
+committer Michael <m.sharpe@project89.org> 1777268799 -0700
+
+Phase B v2: power-law-only decay + answer satiation + K-trace landscape
+
+Per question_trajectory_persistence.md + trajectory_intelligence.md
+canon, three canonical fixes to Phase B v1 (b6719fa2):
+
+═══════════════════════════════════════════════════════
+(a) Power-law-only decay (no exponential)
+═══════════════════════════════════════════════════════
+question_trajectory_persistence.md §4.1:
+  "Influence decays as ~t^(−0.7), not exponentially.
+   Power-law tail suggests long memory."
+
+v1 had exponential `pressure_decay = 0.97/step` AND power-law α_q —
+double decay killed the question at step 227 of the dream probe (only
+6 focus events in 20K steps). v2 removes pressure_decay; the only
+decay is `α_q(t) = (age + 1)^(−γ)` applied as effective_strength =
+pressure × α_q(age). Question persists for tens of thousands of steps
+with the long-tail behavior the canon predicts.
+
+═══════════════════════════════════════════════════════
+(b) Answer-event satiation (canonical Python)
+═══════════════════════════════════════════════════════
+v1 invented a non-canonical "cumulative ΔI_H > threshold → kick"
+mechanism that fired every ~50 steps and killed questions fast.
+v2 drops it; satiation is now ONLY via explicit `record_answer(qid,
+dI_H)` per Python canon:
+  pressure *= max(0, min(1, 1 − tanh(max(0, dI_H))))
+
+Auto-resolution path: when post-step PLV(θ, target) > plv_resolve_
+threshold (default 0.95, the deferred-generation loop's "answer found"
+signal per question_trajectory_persistence.md §4.3), the dream loop
+fires record_answer with the current ΔI_H. Real L0-side answer events
+(Phase B v3) will fire it too.
+
+═══════════════════════════════════════════════════════
+(c) K-trace landscape deformation
+═══════════════════════════════════════════════════════
+question_trajectory_persistence.md §1.2 "Direct K-trace (Structural)":
+  K_effective = K_base + Σ_q (activation_q · K_trace_q)
+
+Questions don't just pull (sin attractor) — they DEFORM the coupling
+landscape so that any trajectory near the question's origin gets
+biased toward it via gravity-well dynamics. This is the deeper
+persistence channel.
+
+Implementation:
+- New `QuestionKTrace = HashMap<u32, f32>` (sparse per-edge ΔK)
+- New `seed_question_with_k_trace(target_phase, k_trace, pressure)` API
+- New `aggregated_q_k_trace: Vec<f32>` per-step buffer (sized to ne_max)
+- apply_question_drive aggregates: for each active question with
+  non-empty K_trace, add `effective_strength × dk` per edge entry
+- K_eff loop adds `aggregated_q_k_trace[e]` to k_eff_cache[e] each step,
+  clamped to [k_min, k_max] to preserve canonical bounds
+
+═══════════════════════════════════════════════════════
+Other v2 changes
+═══════════════════════════════════════════════════════
+- QuestionStackConfig: dropped pressure_decay, resolution_threshold,
+  resolution_kick. Added reactivation_boost (0.5), plv_resolve_threshold
+  (0.95).
+- QuestionMemory: dropped cumulative_d_ih. Added k_trace, n_answered.
+- QuestionStack::reactivate(qid) — boost pressure on similarity match
+  per question_trajectory_persistence.md §2.2 (exposed but not yet
+  auto-fired; caller responsible).
+- QuestionStack::iter_effective_strength() — for K-trace aggregation
+  and similarity scans.
+- HighPerfLattice::record_answer(qid, dI_H) public API.
+- HighPerfLattice::seed_question_with_k_trace public API.
+- effective_strength_calc() helper for sample_focus + step pruning +
+  drive amplitude — all use the same formula.
+- CLI: --question-pressure-decay flag now no-op (deprecated, kept for
+  backward compat with v1 launchers).
+
+═══════════════════════════════════════════════════════
+What this enables (validated by deferred-generation canon agent)
+═══════════════════════════════════════════════════════
+The deferred-generation loop (exp_active_generation_derivation.md +
+LIVING_MIND_V2 §5.7):
+
+  L0 confused (U(t) > U_FREEZE=0.5536) → L0 yields (w_ℓ → 0)
+    → L1 takes question, runs trajectory under d_q
+    → L1 finds answer (PLV > 0.95 + ΔC ≥ 0 + Flash match)
+    → record_answer fires, pressure satiates
+    → answer flows back via Flash (K-patch + B_succ)
+    → L0 resumes (w_ℓ rises) with answer informing next-token
+
+Phase B v2 implements the L1-side question machinery. The L0 side
+(GapMonitor + U(t) gating + Flash bridge) is Phase C/Flavor B work.
+
+Tests: 291/291 lib green.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

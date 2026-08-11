@@ -1,0 +1,23 @@
+tree 849ca066140833b51c36e6dab45627092878748f
+parent 0fbda0be2e8fc6926654b753d44300a203d80f3a
+author Michael <m.sharpe@project89.org> 1776642189 -0700
+committer Michael <m.sharpe@project89.org> 1776642189 -0700
+
+V3 launcher: folds attention+MLP recovery targets + mean_replace
+
+Root cause of v2 ceiling probe's early stop at 10% bf16: recovery_targets
+was attention-only while ~80% of pruned units are MLP channels. Gate could
+not find legal descent because MLP capacity damage had no recovery path.
+
+V3 fix bundle:
+  - recovery_targets += down_proj, gate_proj, up_proj (MLP)
+  - --continuous-clr-prune-op mean_replace (bias absorption, channel axis)
+  - max-consec-rejections 20 → 25 (wider gate exploration at ceiling)
+  - 8h wall-clock cap (cost fuse)
+
+Autonomous: spawns per-run watcher that pulls results + tears down VM on
+pipeline exit.
+
+Expected: 20-35% bf16 reduction vs v2's 10%, at Δ < +0.30 CE.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

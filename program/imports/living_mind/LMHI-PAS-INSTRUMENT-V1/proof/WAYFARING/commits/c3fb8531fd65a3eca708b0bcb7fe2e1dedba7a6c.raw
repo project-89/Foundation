@@ -1,0 +1,27 @@
+tree ff628e849d96bac02550128caadfdf4dcf8753f0
+parent 1e6abc40f95c6775b30861a4f84c411591586ea2
+author Michael <m.sharpe@project89.org> 1778561615 -0700
+committer Michael <m.sharpe@project89.org> 1778561615 -0700
+
+fix: FlashEntryCompact preserves canonical_fp across save/load — bug #1
+
+Bridge compact-snapshot format silently dropped `fingerprint_canonical` on
+every checkpoint save/load between 2026-04-18 and 2026-05-11. Caused the
+entire LM-05/06/08 canonical retrieval channel to be functionally inert on
+any resumed checkpoint. Confirmed by inspection of FlashEntryCompact (no
+field) and FlashEntryCompact::to_entry hardcoding `fingerprint_canonical:
+None`.
+
+Fix: add `fingerprint_canonical: Option<Vec<f32>>` field with
+`#[serde(default)]` for backward compat. from_entry/to_entry carry it
+through. Two regression tests added:
+  test_compact_roundtrip_preserves_canonical_fingerprint
+  test_compact_roundtrip_legacy_canonical_none
+
+LM-08 b_succ_horizon: same bug class noted in code comments, attempted
+matching fix, reverted due to bincode positional encoding breaking
+backward compat with checkpoints from in-flight pretrain. Documented as
+known limitation requiring versioned format. See journal entry for full
+diagnostic chain.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

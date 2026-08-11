@@ -1,0 +1,26 @@
+tree fefe954b19f119e7ad542f01b148702eaf7fee3e
+parent c932f95bffef8ecbe300d192f1ffb4634826114d
+author Michael <m.sharpe@project89.org> 1780223428 -0600
+committer Michael <m.sharpe@project89.org> 1780223428 -0600
+
+R0(K_BKT) erratum: CODE FIX (a9.rs + parallel.rs A9″ gates compute r0_fast, never hardcode) + doc sweep
+
+Done in the post-L0-grounding-run rebuild window (per the queued plan; GPU was free, no run to
+contaminate). The two LOAD-BEARING A9″ topological-noise gates now COMPUTE the canonical
+constant: a9.rs → r0_fast(FRAC_2_PI), parallel.rs → r0_f64(FRAC_2_PI) (= 0.303202), never
+hardcoded — so it can't drift again. Cosmetic L1[STATE] dashboard const (train_metal.rs)
+corrected to 0.303202. Build clean, 451 lib tests pass.
+
+Doc sweep: master §4 + LM-23 scar notes flipped QUEUED→DONE; r0_attention_unification (LT
+canon, τ_PLM definition ×2) and 00_CANONICAL_QUANTITIES corrected 0.2975→0.303202. (LM-22:386
+left as a historical promotion-log entry.)
+
+r0_fast was always correct (bessel tests). The ~1-2% A9″ threshold shift is expected
+immaterial; full LM-23 re-validation under 0.303202 advisable-but-deferred (mechanism math
+unchanged, only the gate threshold moved ~2%).
+
+Also adds scripts/reanalyze_l0_grounding.py (corrected metric for the §12.7 run: common-base
+GAP, direct L0_mouth comparison, rank-gain, drift/floor audit — bypasses the trigger-happy
+live DESTABILIZE gate).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

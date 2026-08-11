@@ -1,0 +1,29 @@
+tree 5a4d5f6f5762c83d6c50bb0e3f0085ff0e41b58a
+parent fad32492e44a56270a78865438f539abe1faba6e
+author Michael <m.sharpe@project89.org> 1776984308 -0700
+committer Michael <m.sharpe@project89.org> 1776984308 -0700
+
+Dashboard polish: paradigm-themed boot/Vibes + chart range fixes
+
+Boot screen (loading overlay):
+- Edge codes: CASPER/MELCHIOR/BALTHASAR → L0 SPARSE-Z=4 / L1 KURAMOTO /
+  A9' METASTABLE
+- Boot lines: MAGI/Casper/Melchior/Balthasar → L0 DIAMOND LATTICE /
+  L1 KURAMOTO FIELD / COHERENCE CAPITAL LYAPUNOV ASCENT / LIVING MIND ONLINE
+
+Vibes Row 1 (3 observable panels):
+- CASPER → PHASE / I_φ COHERENCE (LT-01)
+- MELCHIOR → FIELD / K̄ COUPLING (LT-21)
+- BALTHASAR → STRUCTURE / λ₂ FIEDLER GAP (LT-174)
+
+Visual aesthetic preserved (rings, scan, CRT, neon palette). Only
+character-name labels replaced with paradigm physics observables.
+
+Dashboard chart range fixes (foot strips):
+- U(t): yMin 0.3 → 0.5 (line was pinned at top with empty space below;
+  FREEZE=0.554/UNFREEZE=0.697 still visible inside [0.5,1.0])
+- L1 GROWTH: added yMin:0 (percentile-padding produced impossible
+  "−2 active nodes" floor)
+- I_H_L1: yMin 0.3 → 0 (hardcoded floor hid actual data range ~0.05-0.15)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

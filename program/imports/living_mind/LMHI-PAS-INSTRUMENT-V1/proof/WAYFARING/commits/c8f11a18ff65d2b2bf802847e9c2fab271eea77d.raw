@@ -1,0 +1,32 @@
+tree 769afce898f784303562cbc5785a02b3156464c7
+parent 1e26f08a3ff627769f434f56ec193d8b1c727d37
+author Michael <m.sharpe@project89.org> 1783565533 -0600
+committer Michael <m.sharpe@project89.org> 1783565533 -0600
+
+harness: exact-layer patch BYPASS (~10x cheaper on full-attention models) + within_summary_entropy sink
+
+Two improvements found necessary/valuable by the in-flight Qwen3-8B run:
+
+1. BYPASS: the decode patch now wraps a layer ONLY if it has a compressed
+   head (or a phase_alloc_sink needs whole-model accounting); all-exact
+   layers run the model's stock attention kernel — identical output, no
+   per-head Python path. The Qwen3-8B analog run 20260708_215649 wrapped 36
+   layers for the 4 that mattered (~23 min/sample, ~$85 run). With bypass:
+   4 wrapped layers. Verified on Qwen3-0.6B CPU: bypass ON vs --no-patch-bypass
+   agree to 1.7e-8 (fp32 rounding). --no-patch-bypass restores old behavior
+   for strict reproduction. Gemma4 hybrid runs already wrapped few layers so
+   this is neutral there; it is a ~10x win on all-full-attention models
+   (Qwen3/Llama/Mistral) — exactly the cross-model replication targets.
+
+2. within_summary_entropy: the s5-signature field (S5_SIGNATURE_2026-07-08.md).
+   Normalized softmax entropy over MERGED entries only, per query head — sees
+   the within-summary routing fine structure that summary_attention_mass
+   (saturated at 1.0 at long context) cannot. Emitted in every
+   susceptibility_probe block (scalar + per-head). Verified populated (2.33
+   nats) on the Qwen3-0.6B smoke. The next probe run can test whether it is
+   s5's a-priori signature at ~zero added cost.
+
+25 tests green; py_compile clean.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

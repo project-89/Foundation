@@ -1,0 +1,63 @@
+tree 067b23c14e2415816d97e73927b94146afca9761
+parent 2266c26aaa33125306fc7696e29f245d0db638ab
+author Michael <m.sharpe@project89.org> 1778815983 -0700
+committer Michael <m.sharpe@project89.org> 1778815983 -0700
+
+LM-17 Phase 6 Option B: soft-decay rebuild — still FAIL, basin selection ≠ retrieval
+
+Tested Phase 6 Option B from the FAIL writeup: rebuild with richer b_succ
+payload (soft-decay across 8 answer tokens, λ=0.7) instead of one-hot
+at the first answer BPE token. This addresses Option A's confound where
+the V4 archive's naive one-hot b_succ couldn't aggregate to anything
+useful.
+
+Result: V4 win rate = 0.460 — IDENTICAL to V3 baseline 0.460, on the
+same 100 SQuAD questions. Paired analysis:
+  both arms win:  46
+  both arms lose: 54
+  V3 lost → V4 wins:  0
+  V3 won → V4 loses:  0
+  net swing:          0
+
+Zero per-question outcome change. Not a single question swung in either
+direction. Yet PPLs DID shift (mean gold V3→V4 +9%, mean shuf +4%) — the
+V4 retrieve IS firing, just producing direction-neutral perturbations.
+
+## What this tells us
+
+The basin-selection bottleneck is NOT at retrieval routing. The
+discrimination probe shows V4 picks different entries (mean off-diag
+0.43 → 0.02). The retrieval-correctness probe shows V4 routes correctly
+(top-1 0.99 self-retrieval). Both are confirmed working in isolation.
+
+But on gold-PPL with the trained mouth attached, the V4 retrieval's
+aggregated b_succ bias does not shift the mouth's gold-vs-shuf
+preference on ANY of the 100 test questions. The bottleneck for basin
+selection IS NOT at retrieval — it's downstream, in either:
+- The bridge-to-mouth bias pipeline (flash-plan-apply-scale may be too
+  small relative to mouth output magnitude)
+- The mouth's own learned projection dominating over bias contributions
+- The architecture not actually using retrieval to drive gold-vs-shuf
+  decisions on this benchmark
+
+## What does and doesn't survive
+
+PASSES (architectural validation):
+- V4 schema, anatomy compute, per-cluster write, conjunctive retrieve
+- Discrimination probe (19× improvement)
+- Retrieval correctness (top-1 0.99)
+- Rebuild produces valid V4 archives (one-hot AND soft-decay both work)
+
+REFUTED (under this test design):
+- The LM-24 closure journal's claim that fixing retrieval routing fixes
+  win-rate. Retrieval routing is fixed; win-rate doesn't move.
+
+## Three options documented in PHASE6_OPTION_B_VERDICT.md
+
+1. Cheapest test: re-run with flash-plan-apply-scale 50× to test
+   whether bias magnitude is the actual lever
+2. Full v10 co-train with V4 active throughout (~10 hr)
+3. Accept negative result; promote LM-17 as architecturally validated
+   but with the win-rate prescription RETRACTED
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

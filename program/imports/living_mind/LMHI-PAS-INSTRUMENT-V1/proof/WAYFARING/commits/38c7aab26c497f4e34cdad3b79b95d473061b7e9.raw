@@ -1,0 +1,29 @@
+tree 1f59c01a6930c2f513b18142c4a84b969fc28085
+parent d151e2726f4435907b2f4f27423a744a28f9672e
+author Michael <m.sharpe@project89.org> 1783751367 -0600
+committer Michael <m.sharpe@project89.org> 1783751367 -0600
+
+unfold: ATTENTION-MASS TRIGGER REFUTED (pre-registered) — the index fallback is the design
+
+Does a needle query throw attention mass at the bin containing the needle?
+NO — not as routing. The needle bin gets 3-5x uniform mass, but the signal
+is QUERY-INDEPENDENT: control queries fire it equally (false-fire ~100% at
+D=800-1600 where every head rank-1s the bin under BOTH queries), and the
+one anomaly (D=12800, several heads 5/5 vs 1/5) was killed by a mismatched
+needle-shaped query that fires the same bin — it's a recency/log-mass +
+"look-far-back" prior, not content routing. No (layer,head) anywhere passes
+the pre-registered fire>=50% + false-fire<20% gate. Not even PARTIAL.
+
+Positive control validates the instrumentation AND names the target: a
+needle INSIDE the exact window draws 0.994-0.999 mass on its exact rows
+(5/5 verbatim retrieval) — that near-1.0 exact-row signature is what the
+unfold must restore, and the trigger that finds the right span must be a
+HOST-SIDE KEY INDEX (ANN over evicted exact keys, re-upload exact spans).
+Bin mean keys cannot substitute for that index — that is precisely what
+this measurement killed. (E2B hybrid, 7 layers x 8 heads instrumented,
+35+5 runs; additive record_hook + per-bin [pos_lo,pos_hi] spans; 8/8 fold
+tests still green. Deviations disclosed: D=6400/12800 chunked-prefill
+rerun after watchdog trip; supplement labeled post-hoc.)
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

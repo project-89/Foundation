@@ -1,0 +1,41 @@
+tree 5b5d1e2df0dcd42aa596e46abf0dd92b152cac57
+parent f990872ad4ff6c58ffa7c998adc3ebb9a8837f85
+author Michael <m.sharpe@project89.org> 1779380070 -0700
+committer Michael <m.sharpe@project89.org> 1779380070 -0700
+
+v17.12 scale-up isolation: v9-era stack at 8L×48H architecture
+
+Tripwire (canonical_coevolution_a9pp.sh) at 6L×16H produced ZERO spike
+events in 5K steps with bit-similar reproduction of May 10 known-clean
+baseline:
+
+  Final stat    | May 10 | Tripwire (today)
+  --------------|--------|------------------
+  Train PPL     | 58.0   | 58.0 (exact)
+  Final LHD     | +0.291 | +0.290
+  NPD held      | 9      | 10
+  L1 nodes      | 57     | 57 (exact)
+  Spike events  | 0      | 0
+
+Codebase confirmed healthy. v17.x spike pattern is purely v17-stack
+composition vs v9-era stack composition.
+
+Two distinguishing factors between tripwire-clean and v17-spike-prone:
+  (1) Architecture scale: 6L × 16H → 8L × 48H (3× more heads, 1.33× layers)
+  (2) Mechanism stack: v9-era basics → v17-era full canonical (LM-27/28/29/31,
+      hebbian-spawn, sbm-grow, LM-25 back-pressure, l0-clr, canonical-noise)
+
+v17.12 isolates (1). Single config delta vs tripwire:
+  --max-layers 6  → --max-layers 8
+  --max-heads 16  → --max-heads 48
+Same v9-era mechanism stack: softmax attention default, no LM-28 ratchet,
+no LM-31 a9pp_canonical, no Hebbian spawn, no SBM grow, no back-pressure.
+
+Pre-registered success: zero spikes through 5K steps → SCALE ALONE IS
+NOT THE ISSUE; v17 mechanism stack additions are the trigger. Failure:
+spike events fire → scale is a factor; v9-era stack doesn't fit at 8L×48H.
+
+This replaces the failed tear-down approach (v17.4-11 toggling individual
+mechanisms off the v17 stack) with a clean build-up from v9-era baseline.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

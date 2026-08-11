@@ -1,0 +1,82 @@
+tree 60391810cc80ce132aad0d0534b4997263e031d8
+parent 344e8bf33b20ec2a7f6b5b2ca4833b3a0da8e684
+author Michael <m.sharpe@project89.org> 1777355954 -0700
+committer Michael <m.sharpe@project89.org> 1777355954 -0700
+
+parallel: K_Q → vocab projector (Living-Lattice → B_succ port, Day 1)
+
+Add the canonical K_Q → vocab bias mechanism from
+`exp95_living_lattice_bsucc.py::LivingLatticeMind` to QuestionStack.
+This is Day 1 of the 5-day port that closes apr53's Flavor B
+self-aggregation degeneracy at the data level — the math-level fix
+(leave-one-out target in `flavor_b_bsucc_sgd`) shipped in d0cd5766
+produces grad ≈ 0 because the trainer stores `bsucc.get_accumulator()`
+(a slow-moving global EMA) into every Flash entry, so all entries are
+near-identical and LOO target ≈ each entry's own contribution.
+
+The fix is to make B_succ context-specific at store time, derived from
+L1's actual prediction state. Per the canonical mechanism:
+  B_succ = w_kq · kq_pressure + w_mom · phase_momentum + w_amp · amp_grad
+The Python `LivingLatticeMind` blends all three; this commit ports the
+K_Q channel — the foundation that GapMonitor (Day 2) will populate
+organically from L0's confused positions.
+
+QuestionMemory:
+  - New `b_succ_template: Option<Vec<f32>>` field. Vocab-size logit-bias
+    vector representing the contextual answer distribution this question
+    seeks. None for legacy/test seeds (trajectory probes that don't need
+    a vocab hint); Some when the question carries an answer.
+
+QuestionStack:
+  - `add_with_k_trace_and_template(target_phase, k_trace, b_succ_template,
+    pressure, created_step) -> u32`: canonical seed with full triplet.
+    `add` and `add_with_k_trace` route through this with `None` template
+    for backward compat.
+  - `aggregate_token_bias(vocab_size, current_step) -> Vec<f32>`: the
+    canonical projector. Returns
+    `Σ_q effective_strength(q) · b_succ_template_q`. Handles
+    length-mismatched templates safely (positions beyond template length
+    contribute zero; positions beyond vocab_size are dropped).
+  - `n_templated() -> usize`: count of active questions carrying a
+    populated template — the trainer's gate for "use K_Q aggregate vs
+    fall back to bsucc.get_accumulator()".
+
+HighPerfLattice:
+  - `seed_question_with_template(target_phase, k_trace, b_succ_template,
+    pressure) -> u32`: lattice-level seeder for GapMonitor (Day 2) and
+    test paths.
+  - `aggregate_kq_token_bias(vocab_size) -> Vec<f32>`: lattice-level
+    accessor. Day 4's `LivingLatticeMind` blend wraps this with the
+    phase-momentum channel and replaces `bsucc.get_accumulator()` at
+    the trainer's Flash store site.
+  - `n_templated_questions() -> usize`: gate accessor.
+
+Tests (5 new, all passing in `parallel::tests::`):
+  - `test_kq_aggregate_two_distinct_templates`: disjoint-support templates
+    aggregate without cross-contamination, weighted by effective strength.
+  - `test_kq_aggregate_skips_questions_without_template`: legacy seeds
+    don't contribute (backward compat preserved).
+  - `test_kq_aggregate_empty_stack_returns_zeros`: graceful no-op when
+    no questions are active.
+  - `test_kq_aggregate_handles_length_mismatch`: template longer or
+    shorter than vocab_size doesn't panic (drop / zero-pad respectively).
+  - `test_kq_aggregate_supports_loo_nondegeneracy`: **the load-bearing
+    apr53 fix at the data level** — two questions with disjoint
+    templates produce a leave-one-out aggregate that differs from each
+    template, which is the sufficient condition for `flavor_b_bsucc_sgd`'s
+    LOO target to generate non-zero gradients per entry.
+
+Full lib test suite: 326/326 pass (5 new + 321 existing, zero regressions).
+
+Next ship (Day 2): GapMonitor on L0 — auto-seed questions with
+b_succ_template populated from L0's distribution at high-entropy
+positions. Reuses the manifold-novelty telemetry from `af3057dc`.
+
+References:
+  - DRIVE_SYSTEM.md §4.4 (question drive, two-channel persistence)
+  - DRIVE_SYSTEM.md §7 (Flavor B mechanism)
+  - papers/current/hybrid_lm/architecture/exp_kq_bsucc_bridge_derivation.md
+  - experiments/coherence_head/exp95/95_living_lattice_bsucc.py
+  - SESSION_HANDOFF_2026_04_27_FLASH_PORT.md §5 (5-day port plan)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

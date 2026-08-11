@@ -1,0 +1,13 @@
+tree 3fa787c3642131e7f206cdb23b47eec5341d37c6
+parent da139c03422835168c44601bb562d43c216891bb
+author Michael <m.sharpe@project89.org> 1767150479 -0800
+committer Michael <m.sharpe@project89.org> 1767150479 -0800
+
+Fix PlayerState import and add checkpoint files to gitignore
+
+- Add 06_intelligence/coherence_lattice/out/ and *.pt to .gitignore
+- Remove large checkpoint files from tracking
+
+🤖 Generated with [Claude Code](https://claude.ai/code)
+
+Co-Authored-By: Claude <noreply@anthropic.com>

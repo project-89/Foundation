@@ -1,0 +1,52 @@
+tree 5c9c6100f49513cd2c27af2938390e55af4e489a
+parent c5c6c65dc0523be231b664ca2d7e5d8d5eb244f2
+author Michael <m.sharpe@project89.org> 1777013992 -0700
+committer Michael <m.sharpe@project89.org> 1777013992 -0700
+
+Canonical Hebbian K_slow init at spawn (apr32 fix)
+
+K_slow at edge spawn (and seed lattice) now initializes to 0, with all
+coupling capacity in K_fast = k_init. K_total at spawn unchanged. Only
+the slow/fast decomposition is corrected.
+
+WHY (LT-181 §6.7-§6.8):
+K_slow represents validated, persistent Hebbian coupling. Validation
+requires phase-coherence observation. At spawn, no observation has
+occurred, so K_slow = 0 is the canonical Hebbian initial condition.
+
+apr31 ran 90K steps with K_slow init = k_init ("fossil baseline") and
+the c_elig-gated reconsolidation. Result: 337,622 reconsolidation
+firings yet K_slow_mean declined monotonically 1.014 → 0.817 because:
+- New edges spawned at adaptive K̄ which itself was decreasing
+- Mean dragged down by fresh-edge entrants
+- Per-edge K_fast = K_total - K_slow was generically negative under
+  CLR equilibration (Lemma 3.1)
+- consolidate() K_fast > 0 guard skipped the very edges reconsolidation
+  should target
+
+PPL trace showed visible "dive" events — brief BKT phase-transition
+attempts where local K crossed K_BKT, then noise pulled it back. With
+fossil init these crossings could not crystallize into permanent
+structure. With Hebbian init: every successful BKT crossing ratchets
+K_slow on participating edges, building the dual-phase living geometry
+(ordered intra-cluster K above K_BKT, disordered bridges below).
+
+CHANGES:
+- fields.rs::CouplingField::uniform: K_slow init = 0, K_fast init = k_init
+- parallel.rs spawn site: same swap on each new edge (e_fwd and e_rev)
+- 14 unit tests updated/added (including new test_canonical_hebbian_init)
+  + test_consolidate_skips_negative_k_fast rebuilt to construct K_fast<0
+    via the new Hebbian path (ratchet K_slow up first, then push K_fast
+    negative)
+- 255/255 tests pass
+- LT-181 paper updated:
+  * §6.7 apr31 results documenting the K_slow_mean decline anomaly
+  * §6.8 the canonical Hebbian spawn init derivation (zero free params)
+  * §8.1 new diagnostic metrics under Hebbian init
+  * Title and Status updated to reflect both corrections
+
+apr32 launched (PID 72459) with canonical Hebbian init + canonical
+c_elig gate + canonical α_inter CONSOLIDATE. First fully Hebbian-clean
+run of the codebase.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

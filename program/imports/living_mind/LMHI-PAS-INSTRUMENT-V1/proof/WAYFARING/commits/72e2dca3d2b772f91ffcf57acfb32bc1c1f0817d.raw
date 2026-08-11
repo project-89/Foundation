@@ -1,0 +1,37 @@
+tree 769c4e9ddf6364cbc3bcc3774a57ded751986bf8
+parent 6e34b3604304cdf0d6510d2954f52f14eae59f5e
+author Michael <m.sharpe@project89.org> 1784362092 -0700
+committer Michael <m.sharpe@project89.org> 1784362092 -0700
+
+fold: E2B quant-attribution battery — Q3_K_M alone does NOT reproduce v12's veto/self-rejection pathology
+
+Cheap analog of the CLR-repair-vs-quantization split for the v12 (26B-A4B
+CLR-a9 + Q3_K_M) knowledge-damage audit: converted the uncompressed
+google/gemma-4-E2B-it to f16 and Q3_K_M GGUFs via the same toolchain,
+reran the knowledge-damage battery (37 raw-completion + 23 chat probes)
+on both.
+
+Verdict: QUANT-IS-NOT-SUFFICIENT for the two most severe v12 symptoms.
+E2B-Q3KM's long-tail knowledge recall is essentially intact (26/37 vs
+25/37 keyword-hit, most deltas are keyword-matching false negatives on
+inspection) and shows ZERO veto/self-rejection spiral instances (the
+"Kuramoto-Sakaguchi? No." x12 pattern) across all 60 probes in both arms,
+including the deliberately fictitious/obscure LOOP category. Quantization
+alone DOES measurably raise generic repetition-loop tendency (4x mean
+4-gram repetition rate) and produces a handful of correct-content
+repetition loops (berry_phase, anderson_loc, emc2) plus one clear factual
+regression (defenestration) -- a real but modest degrader, not the vehicle
+for v12's worst symptoms.
+
+Localization implication: the veto pathology is not explained by Q3_K_M
+quantization in general -- it implicates CLR-repair and/or an MoE-router
+quantization interaction specific to the 26B-A4B architecture. E2B (dense)
+is not a valid PyTorch-accessible vehicle for the veto-repair experiment
+since it never exhibits the phenomenon.
+
+Also lands fold_task_battery.py (Part B: fold/unfold/stock task-
+preservation battery over multi-needle, aggregation, order, and 2-hop
+reasoning tasks) with its prereg -- battery run in progress, report to
+follow separately.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

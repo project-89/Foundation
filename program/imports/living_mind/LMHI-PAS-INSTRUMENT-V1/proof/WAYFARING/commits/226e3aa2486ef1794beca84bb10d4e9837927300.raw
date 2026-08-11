@@ -1,0 +1,34 @@
+tree 6923e1828d3dd9432af8f3bbc5414eaac4ec0421
+parent 3c3ad6d10a49e2279b170fe0980d93c38c6dc204
+author Michael <m.sharpe@project89.org> 1783541250 -0600
+committer Michael <m.sharpe@project89.org> 1783541250 -0600
+
+compression: wave partials — CONE-NARROWING MEASURED (power-law α=0.85), s5 dossier, knife-edge paper DRAFT-UNVERIFIED
+
+Session limit interrupted the wave mid-flight; committing the verified
+partials plus the unverified draft (clearly marked):
+
+- CONE-NARROWING [MEASURED, verified]: contrast mass decays as a POWER LAW in
+  row age — pooled α=0.853 (R²=0.930; exponential fit R²=0.300 rejected).
+  Per-layer: L5 α=0.414 (transport head attends old+broad), L17 α=0.836,
+  L23 α=0.918 (recency-steep). 35.8% of contrast mass within age≤512.
+  This is the measured version of "compression grows with context": tail
+  mass per octave vanishes as ~T^(1-α)=T^0.15, directly calibrating the
+  monoid-fold octave schedule. Caveat honest in doc: one decode position per
+  sample conflates age with content.
+- S5 DOSSIER [verified; entropy question NOT disk-decidable]: s5 is a 37x/14x
+  probe-response outlier in BOTH runs yet mid-pack in true damage; its
+  per-beta profile is non-monotone (uniform: responds ONLY at β=0.5).
+  The a-priori signature needs one new sink field (within_summary_entropy,
+  ~4 lines, zero extra forwards) — queued for the next harness touch.
+- KNIFE-EDGE PAPER papers/knife_edge/paper.md: full draft with
+  limitations-first framing. **DRAFT-UNVERIFIED — its adversarial citation
+  audit died on the session limit; do NOT circulate until the verifier
+  passes** (resume wf_26031f27-6fb).
+
+Killed by limit (all resumable with cached completions after reset):
+calibration + fold-error analyses (wf_f2ec79ec-43a), Qwen3 port
+(wf_4985949b-0bb), sparse-MLP kernel (wf_c91c21d7-c49).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

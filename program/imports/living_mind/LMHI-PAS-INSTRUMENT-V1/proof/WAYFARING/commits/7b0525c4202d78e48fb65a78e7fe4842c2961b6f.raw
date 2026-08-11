@@ -1,0 +1,59 @@
+tree 3989fdf8dfd15ec8bad827ea9671d04c673b3f8d
+parent 38c30f56727784d1b5c84522cfed04b3c76493ec
+author Michael <m.sharpe@project89.org> 1776648928 -0700
+committer Michael <m.sharpe@project89.org> 1776648928 -0700
+
+Layer axis for continuous-CLR v2: whole-layer residual-identity collapse
+
+Adds "layer" as the 5th unit kind (alongside head/channel/expert/qk_pair).
+A layer prune zeroes o_proj.weight AND mlp.down_proj.weight, making the
+layer collapse to residual-stream identity regardless of what attn/mlp
+compute internally. Motivation: the joint cross-layer d_eff measurement
+on trained transformers is tiny (GPT-2: 1.6/12, Qwen3-8B: 3.8/36,
+SmolLM2-135M: 1.14/30 measured locally) — layers are highly redundant
+in their joint residual contribution, so the axis should have real
+depth under the physics-legal gate.
+
+Pieces:
+- `_measure_layer_contributions` hooks each decoder layer's forward to
+  capture mean ||Δr||_2 per token. Cached + refreshed on rebase like
+  channel power.
+- `_rank_layers` emits one PrunableUnit per non-pruned layer; cost =
+  mean ||Δr||, cheaper layers ranked first. Matches single-ablation
+  probe ordering (L13/L14 cheapest on SmolLM2).
+- `_prune_layer` / `_restore_layer` / dispatcher entries in
+  `_prune_unit` and `_restore_unit`.
+- `_reapply_prune_masks` re-zeroes o_proj + down_proj for layer-kind
+  prunes after every micro-CLR step.
+- `continuous_clr_compress` pre-computes layer_mag_cache when "layer"
+  is in prune_units, passes through to rank_prunable_units, refreshes
+  on rebase.
+
+Secondary bug fix (affects all axes): on a gate reject, the rejected
+batch's micro-CLR ran several gradient steps that can nudge weights of
+previously-accepted pruned units away from zero/mean state. Restore
+alone only reverts the current batch. Now also calls
+`_reapply_prune_masks(model, info, pruned)` after restore, re-enforcing
+the full accumulated mask set. Caught by layer-axis smoke asserting
+"L3 down_proj leaked" after a trailing reject.
+
+Validation (SmolLM2-135M, CPU):
+  Mixed run (head+channel+layer, 20 iters, batch=2):
+    40 prunes accepted, dist = {channel: 39, head: 1, layer: 0}
+    — cross-axis (rank+1)/n/param_count favors high-n axes; channels
+    crowd out layers in mixed mode. Use layer-only for pure probe.
+  Layer-only run (12 iters, batch=1, micro-steps=10):
+    5 layer ablations: L3, L4, L5, L14, L13 (the cheapest-||Δr|| tier)
+    6 rejected on gate (L6, L7, L12, L17, L8, L1)
+    stopped at 3 consecutive rejections — physical ceiling
+    Δ CE +0.54 on full eval
+
+Known cross-axis bias to revisit: `(rank+1)/n / param_count` penalizes
+axes with few candidates (layers: n=30) vs axes with many (channels:
+n=46080). Layer rank-0 cost > channel rank-0 cost purely from n-ratio.
+Fix is either (a) drop percentile normalization when n differs wildly,
+(b) per-axis multiplier, or (c) normalize by a shared raw-cost scale.
+Deferred — layer-only probe mode works today via
+`--continuous-clr-units layer`.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

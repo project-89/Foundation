@@ -1,0 +1,43 @@
+tree 6105d39c0c32cd6c19741370c423304ab5761d97
+parent ebbf1fb225d2538ac72ad3dc37ae74b1153c2e98
+author Michael <m.sharpe@project89.org> 1778210070 -0700
+committer Michael <m.sharpe@project89.org> 1778210070 -0700
+
+canon: LM-05 canonical fingerprint storage + Bridge methods (Phase 1A-C)
+
+Backward-compatible introduction of the canonical (per-head L0 + E2)
+fingerprint path validated by LM-05.
+
+flash.rs:
+- FlashEntry.fingerprint_canonical: Option<Vec<f32>> field with
+  #[serde(default)] for backward-compat with apr-q1 v3 snapshots.
+- compute_canonical_fingerprint(head_theta, seq_len) -> Vec<f32>:
+  E2 encoding (64-bin cos(Δθ) histogram + 2*seq_len per-position sin/cos),
+  L2-normalized. Output dim = 64 + 2*seq_len.
+- canonical_fp_cosine helper for similarity comparison.
+
+bridge.rs:
+- BridgeConfig.use_canonical_fingerprint: bool flag (default false).
+- Bridge::store_from_l0_canonical(head_theta, seq_len, ...): canonical
+  store path. Populates fingerprint_canonical, leaves legacy fingerprint
+  zeroed.
+- Bridge::retrieve_bsucc_canonical_with_indices(head_theta, seq_len):
+  linear scan over canonical-fingerprint entries with i_h-weighted
+  aggregation. Cross-mode invariant: legacy entries are skipped.
+- Bridge::retrieve_bsucc_horizon_canonical_with_indices: same shape for
+  multi-horizon path (LM-08 composition).
+
+4 new tests in bridge.rs (all PASS):
+- empty archive returns None
+- store/retrieve roundtrip (top-1 cosine 1.0)
+- canonical store leaves legacy fingerprint zero, populates canonical
+- canonical retrieval ignores legacy entries (cross-mode separation)
+
+Updated 17 FlashEntry construction sites to include fingerprint_canonical: None.
+
+Build: 414/414 lib tests pass (4 new). Production code compiles.
+
+This is the storage-layer fix for LM-05's known divergence. Wiring into
+train_metal.rs follows in next commit (Phase 1D).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

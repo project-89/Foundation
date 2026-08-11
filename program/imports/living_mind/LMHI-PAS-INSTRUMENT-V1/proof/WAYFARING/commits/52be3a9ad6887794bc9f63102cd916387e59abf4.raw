@@ -1,0 +1,34 @@
+tree 8d2c36dae4f78082a8e12a86b860fe033477ce1a
+parent 818a0e1789c19057f1da6065e63b4522db97388f
+author Michael <m.sharpe@project89.org> 1777391943 -0700
+committer Michael <m.sharpe@project89.org> 1777391943 -0700
+
+Phase 1D opened: spec for MoE-experts variant of the fused sparse kernel
+
+Phase 1C (commit 818a0e17) shipped the fused sparse-quant Metal kernel for
+the dense FFN path (build_ffn). The original Phase 1B prediction of +18%
+decode on Gemma 4 26B-A4B-it Q3_K_M requires the same pattern extended to
+the MoE expert path (build_moe_ffn) — that's Phase 1D.
+
+PHASE_1D_MOE_KERNEL_SPEC.md drafts the design:
+- New ggml op GGML_OP_CLR_MUL_MAT_ID_SPARSE combining MoE expert
+  selection (mul_mat_id pattern) with per-(token, expert) top-k column
+  selection (Phase 1C pattern).
+- New Metal kernel kernel_mul_mv_id_q3_K_f32_sparse mirroring
+  kernel_mul_mv_id<T> + Phase 1C's per-row column-lookup logic.
+- Per-(layer, expert) activation_k metadata, since each expert in a
+  Gemma 4 26B-A4B-it MoE layer has its own activation distribution
+  (30 layers x 116 experts = 3480 (tau, k) pairs). Backwards-compatible
+  loader: existing per-layer 1D arrays still work for dense models.
+- Routes Q3_K MoE experts through the new op in build_moe_ffn.
+
+Estimated scope: 1-2 days of focused Metal work (4 sub-phases:
+α metadata, β kernel, γ wire-up, δ integration + bench).
+
+Acceptance: ≥+10% decode on Gemma 4 26B-A4B-it Q3_K_M (target +18%);
+held-out PPL bump matching Phase 0.7 receipt (40% sparsity at <+5%).
+
+audits/STATUS.md gets a note under the Phase 1C entry pointing at the
+new spec + the open tasks (10-13 in the live task list).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

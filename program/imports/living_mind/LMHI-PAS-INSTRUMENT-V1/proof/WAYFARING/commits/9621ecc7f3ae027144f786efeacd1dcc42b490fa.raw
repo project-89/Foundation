@@ -1,0 +1,41 @@
+tree 4c3a725f2192492770f2593cf10bfe4aecc14401
+parent eb6c162bf0cedb58e9a70238f63e67bef8cd6208
+author Michael <m.sharpe@project89.org> 1777067075 -0700
+committer Michael <m.sharpe@project89.org> 1777067075 -0700
+
+Notes panel → side tab; pin core hypothesis on dashboard
+
+Moves the full notes editor out of the dashboard into a dedicated NOTES
+tab in the sidebar nav. Dashboard now shows a compact pinned HYPOTHESIS
+card (extracted from notes) instead of the full panel.
+
+Pinned hypothesis extraction (priority order):
+1. Content under first '## Hypothesis' heading
+2. Content under first '## Goal' or '## TL;DR' heading
+3. First substantive paragraph after frontmatter (skips title/italics/hr)
+
+This means the launcher-auto-seeded notes naturally produce a good
+pinned hypothesis (the launcher's first descriptive sentence, e.g.
+"apr34 — first run with canonical LT-A9'' topological noise") without
+requiring the operator to add explicit hypothesis markers. They can
+optionally add `## Hypothesis` for a curated pin.
+
+UX:
+- Compact card on dashboard (max-height 120px, scrollable)
+- "OPEN NOTES →" button on hypothesis card → switches to NOTES tab
+- Whole hypothesis card is clickable → also switches to NOTES tab
+- NOTES tab has full editor (32-row textarea, large display area)
+- NOTES tab has FORMAT help panel explaining the pin convention
+- Cmd-S/Ctrl-S still saves while editing
+
+CHANGES:
+- Sidebar nav: NOTES tab added between ANATOMY and L1 LATTICE
+- Dashboard: NOTES panel replaced with HYPOTHESIS card (slim, pinned)
+- New section: data-view="notes" with full editor + format help
+- JS: extractPinnedHypothesis() implements the 3-tier extraction
+- JS: renderPinnedHypothesis() updates the dashboard card
+- JS: loadRunNotes() now also renders the pinned card
+- View dispatch: loadRunNotes called when entering NOTES tab
+- CSS: hypothesis-card styling (amber accent on title), notes-tab-panel
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

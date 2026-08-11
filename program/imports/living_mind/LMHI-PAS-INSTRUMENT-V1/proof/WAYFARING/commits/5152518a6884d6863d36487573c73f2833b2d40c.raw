@@ -1,0 +1,15 @@
+tree cc80380bfea19a8ea3a591fba2f236617a788873
+parent 74b1d9e5d7edabcb20f911697ebcc824698732d0
+author Michael <m.sharpe@project89.org> 1784427495 -0700
+committer Michael <m.sharpe@project89.org> 1784427495 -0700
+
+static-vs-lattice: LATTICE-NECESSARY on all 3 R3 hard cells; SOT redundancy NOT regime-bound
+
+Answers R3's named follow-up: static embedding geometry (SOT v2 band-profile, plus a cruder
+raw-trajectory-stats control) fails the hardened bar on all 3 hard-arithmetic cells where the
+equilibrium lattice cleanly reads correctness (+0.062/+0.202/+0.064 CONFIRMED, reproduced exactly).
+The lattice's nonlinear equilibrium readout is not substitutable by either static family tried.
+Band-profile also fails on all 3 hard cells (same as the nine-month easy-regime verdict) -> the
+SOT redundancy closure is not regime-bound; it holds under genuine task-difficulty uncertainty too.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

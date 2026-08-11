@@ -1,0 +1,69 @@
+tree e27df66b0ac5c77a7eb6094c1c2d91013f52b3e6
+parent 9aa717d9a3be1a8aee1de1f84912aba6ddfcf465
+author Michael <m.sharpe@project89.org> 1776550038 -0700
+committer Michael <m.sharpe@project89.org> 1776550038 -0700
+
+Track A: compact Flash archive format (46× on real apr20 data)
+
+Replaces dense JSON bridge snapshots with bincode-serialized sparse
+top-K int8 B_succ representation. Solves the storage crisis that
+killed apr21 at step ~145K (dense JSON grew 1.5 GB → 4 GB at that
+rate; 500K-step projection was 190 GB, exceeding available disk).
+
+Empirical scan (2026-04-17) of apr20 bridge snapshot: top-500
+components capture 99.7% of B_succ L2 energy, top-1000 captures
+99.79%. At top-K=1000 the reconstruction preserves the organism's
+gate-relevant quantities within sampling noise.
+
+Format
+------
+SparseBias (flash.rs):
+  - indices: Vec<u32>           (top-K positions in vocab)
+  - values: Vec<i8>             (quantized, scale * 127)
+  - scale: f32                  (max_abs / 127)
+  Per-entry: K*(4+1) + 8 bytes ≈ 5K bytes at K=1000,
+  vs 50257 * 4 = 201,028 bytes dense. ~40x per-entry shrink.
+
+FlashEntryCompact: fingerprint (full f32, 256 B) + SparseBias +
+optional k_patch (still dense, small).
+
+BridgeSnapshotCompact: bincode-serializable, magic-prefixed binary
+format (b"LM_BR_V2" header distinguishes from legacy JSON).
+
+Integration
+-----------
+train_metal.rs, eval_metal_matrix.rs:
+  - Save writes .bin (bincode + sparse top-K, K=1000)
+  - Load tries .bin first, falls back to .json for old checkpoints
+  - Generate endpoint unaffected (doesn't restore bridge)
+
+Empirical validation
+--------------------
+Synthetic test (tests/compact_bridge_roundtrip.rs):
+  - 200 entries, 50K vocab, 450-signal sparse per entry
+  - JSON: 151 MB → bincode: 1.06 MB = 142x shrink
+  - L2 energy preserved: min 99.88% across all entries
+  - Top-50 token overlap: avg 98.6%, min 94%
+
+Real apr20 data (1.46 GB JSON → 31.5 MB binary):
+  - 46.3x compression on actual archive (1980 + 10000 entries)
+  - L2 energy preserved: 99.5-100% across sampled entries
+  - Eval Δ difference vs dense JSON baseline: 0.0034
+    (well within 0.02 no-regression tolerance; within batch-
+    sampling noise between 8×8 and 32×8 evaluations)
+
+Projected impact on apr22 1M-step run:
+  Dense JSON: ~24 GB bridge at step 1M, plus 33 × ~2 GB = 66 GB
+              checkpoint weights → ~90 GB. Exceeds the 60 GB we had
+              when apr21 crashed.
+  Compact:    ~500 MB bridge at step 1M, same checkpoint weights
+              → ~67 GB with plenty of headroom.
+
+Backward compatibility
+----------------------
+- Legacy .json snapshots still readable. Old checkpoints can
+  resume into the new binary.
+- New checkpoints only write .bin (don't pay JSON serialization
+  cost twice).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

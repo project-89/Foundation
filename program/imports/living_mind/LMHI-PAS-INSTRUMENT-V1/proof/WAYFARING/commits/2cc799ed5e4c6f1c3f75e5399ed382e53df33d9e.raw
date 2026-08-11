@@ -1,0 +1,25 @@
+tree 395e7010374d2e03c5ad4820ce6f6786c199447d
+parent 1cdc210e6e56bbf4af9bb5d78afd39112fbc38f2
+author Michael <m.sharpe@project89.org> 1780347635 -0600
+committer Michael <m.sharpe@project89.org> 1780347635 -0600
+
+§12.7 RESOLVED: GENUINE_INERT — L0-grounding refuted (finding #2 dead); bottleneck is the READOUT
+
+Variant-ii (l0_phase = L0's faithful canonical-head phases) is INERT, faintly negative:
+control-step common-base ΔG(B−A2)=−0.024 (noise .049, B>A2 1/3 seeds), per-arm −0.008,
+rank −69; B ≤ matched placebo D; sign flips across seeds. Combined with variant-i's
+INERT (random-proj), this closes the adjudication's "lossy projection" escape hatch:
+grounding L1 in L0 geometry by ANY encoding does not raise the substrate's task
+contribution. Token-blind input is NOT why the substrate is marginal — finding #2 refuted
+on its best-case in-domain corpus (3 seeds × 4 metrics, R0-corrected binary).
+
+REFRAME (the program's real open problem): marginality is in the MECHANISM OF INFLUENCE =
+the readout/channel L1→behavior, NOT the substrate (alive/critical/computes — settled) and
+NOT its input (settled here). Floor effect corroborates: the mouth net-HURTS on held-out
+across all 4 arms regardless of grounding. A 2-layer MLP on a phase-delta is too thin to
+transmit a rich substrate's PLM/winding/holonomy into logits. §12.8 next frontier: richer
+readout; mouth input = L1 semantics not token-ω; paraphrase-invariant Flash key.
+
+Re-analysis: scripts/reanalyze_l0_grounding.py out/l0_grounding_phase_2026-05-31.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

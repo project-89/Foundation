@@ -1,0 +1,33 @@
+tree 442c9fcf749542aa3ce488e65f9015cf7529ee21
+parent add6b5c2464748298dbb49316a9803828a8ca4b7
+author Michael <m.sharpe@project89.org> 1776414166 -0700
+committer Michael <m.sharpe@project89.org> 1776414166 -0700
+
+Scanner fix: handle DeltaNet/MoE-only layouts (Qwen3.6-35B-A3B case)
+
+Bugs found while scanning Qwen3.6-35B-A3B (hybrid Gated DeltaNet +
+Gated Attention, 10/40 layers use standard attention, rest DeltaNet):
+
+1. four_method_consensus() early-returned on empty distribution with
+   only {"error", "consensus"}, missing unanimous_safe and method_*
+   fields. Downstream scan_channels/scan_heads crashed on KeyError.
+   Fix: return complete result dict with zeros + error flag; callers
+   check "error" or "n_components" before using numeric fields.
+
+2. scan_channels() assumed every model has layer.mlp.{gate,down}_proj.
+   Qwen3.6's DeltaNet layers don't follow this layout. Fix: detect
+   empty features dict, return graceful "applicable: false" result
+   so experts/layers axes can still run.
+
+Key measurements captured before the crash:
+
+- Qwen3.6-35B-A3B: %ordered = 4.4% (very low — fragile to compression)
+- Between Gemma 4 E4B (2.7%, catastrophic) and Gemma 4 26B-A4B-it (10%)
+- Predicted Δ_CE at 20% channel prune = +0.574 (high)
+- Compression recipe for this model should be ultra_safe: head 5%,
+  channel 3-5%, expert 10-15%, self-distill cal
+
+VM clr-gemma4-31b has been deleted per user instruction after pulling
+the scan log to local out/qwen36_35b_a3b_anatomy/run.log (gitignored).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

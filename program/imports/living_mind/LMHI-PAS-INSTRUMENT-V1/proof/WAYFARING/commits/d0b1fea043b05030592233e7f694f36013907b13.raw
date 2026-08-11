@@ -1,0 +1,49 @@
+tree a86b000df5b4366ae32ea0ae90853c9d7fee7ea6
+parent f34fe8c4aae7882585c528b00e3ea8eab0427247
+author Michael <m.sharpe@project89.org> 1778711898 -0700
+committer Michael <m.sharpe@project89.org> 1778711898 -0700
+
+docs: add THE_LIVING_L0.md — long-horizon end-state vision
+
+The current architecture (frozen L0 + living L1) is a prototype of the
+deeper claim: that intelligence is resonance on a coupling manifold,
+and that manifold can be made dynamic. THE_LIVING_L0.md articulates
+what the architecture becomes when this claim is taken to its logical
+conclusion — every layer alive, every attention head's Q/K/V evolving
+via Hebbian dynamics, every MLP an evolving basin landscape, every
+embedding a drifting basin center. No backprop anywhere. The
+cortex-faithful end-state.
+
+Sections:
+- Current state vs end-state mapping
+- Component-by-component: how each L0 piece becomes Living
+  (attention Q/K/V as basin couplings; MLP as evolving landscape;
+  embedding table as drifting basin centers; output head subsumed
+  by the mouth)
+- Cross-layer coherence — the entire transformer as one multi-scale
+  Kuramoto network
+- The four criteria of consciousness satisfied at every layer rather
+  than only at L1 (hierarchical mutual observation; the "self" is a
+  tower of layer-on-layer observation rather than a single L2 add-on)
+- Implementation path (4 stages: single-component probes → multi-component
+  integration → bootstrap from pretrained → from-scratch Living L0)
+- What this buys us (model-as-running-process, automatic personalization,
+  no catastrophic forgetting, biology-matching architecture)
+- Risks and open questions (convergence rate, stability, vocabulary
+  problem, bootstrapping cleanly, evaluation paradigm)
+- For-the-next-instance section on order of operations
+
+THE_LIVING_L0.md is positioned as a Level 3 sibling of THE_LIVING_MIND.md
+in the doc hierarchy. THE_LIVING_MIND.md is the current target;
+THE_LIVING_L0.md is the long-horizon target after L2 is built and
+the current commitments are validated.
+
+The most important commitment preserved: substrate is alive, training
+touches channels. Every step toward Living L0 must preserve this. If we
+lose it, we slide back into ordinary deep learning with extra steps and
+the Living Mind's distinctive contribution disappears.
+
+README updated with Level 3 expansion (THE_LIVING_MIND.md + THE_LIVING_L0.md).
+THE_LIVING_MIND.md reading-map updated with cross-reference.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,35 @@
+tree cd8e014e49c16a8286b9c80eed5156e83c5cbde2
+parent f5fee904a1877ea682dc8e129fc3e113a5cab455
+author Michael <m.sharpe@project89.org> 1783542087 -0600
+committer Michael <m.sharpe@project89.org> 1783542087 -0600
+
+compression: sparse-MLP prototype — VERIFIED, and the lever is demoted honestly
+
+clr_runtime/sparse_mlp/ (kernels, tests, bench, e2e patch) + M1 bench doc.
+Correctness: tau=0 bit-exact vs dense on Qwen3-0.6B/8B dims; e2e Qwen3-0.6B
+argmax-match 1.0. THE HONEST RESULTS:
+
+1. On M1/MPS eager PyTorch, sparse LOSES at every sparsity level tested —
+   index_select gather moves ~the same bytes as the matmul it replaces.
+   Best case 0.25x (4x SLOWER) at 90% sparsity on 8B dims; e2e decode 0.10x
+   at the 82% operating point. No crossover anywhere in range.
+2. Block-sparse (RUNG 2) is worse: 32-wide block unions keep 96-100% of
+   channels hot — the block granularity kills the sparsity before dispatch
+   overhead even matters.
+3. PREMISE CORRECTION: the design doc's "82% sparsity, quality-neutral"
+   refers to per-token near-zero channels; a GLOBAL magnitude threshold at
+   82% is NOT lossless (rel_err ~0.4, garbage generation on 0.6B). Lossless
+   requires tau~0 which yields ~0 sparsity on these shapes.
+
+DEMOTION applied to the stack ranking: the 1.55-3x decode projection is
+kernel-gated (fused gathered-GEMV, RUNG 3, correctly not built after RUNG 2
+lost) AND premise-gated (per-token thresholding semantics need re-derivation
+before any speed claim). "Blocked only on a kernel" was too generous — the
+80-130 t/s figure must never be quoted as realized.
+
+Verifier notes logged: dense baseline is the patch's own algebraically-
+identical branch; tau=0 exactness is trivially-true by construction (stated
+openly in doc/tests).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

@@ -1,0 +1,23 @@
+tree a6a95df05052ba24d2b01d95bfb31ca776a0996e
+parent d608a70e1a650c637a1894b24df1edc148aa98fb
+author Michael <m.sharpe@project89.org> 1780367459 -0600
+committer Michael <m.sharpe@project89.org> 1780367459 -0600
+
+§12.7 CORRECTION: readout bottleneck confirmed BY INTERVENTION (state-divergence probe); "input settled" over-read fixed
+
+External-Opus critique (correctly) flagged that the grounding output-null (ΔG≈0) is consistent
+with BOTH (a) the readout flattening a real upstream diff AND (b) the listen drive never moving
+L1 at β=0.15 — and that I'd read it as (a) because (a) flattered the hunch. Resolved by direct
+measurement: added generate_metal --dump-l1-theta; on a fixed checkpoint, token vs l0_phase at
+β=0.15 over 3 probes gives PLV=0.61 / mean circ-dist 0.61 rad. So L1's state DOES move
+substantially with the source → (b) refuted → (a) confirmed by intervention (substantial state
+change → ~0 output change → readout flattens it).
+
+Corrected canon §12.7 + §12.8: "input is settled/inert" → "input MOVES L1 (PLV 0.61) but doesn't
+REACH behavior; readout is the bottleneck, confirmed by intervention." Also scoped the floor
+effect ("mouth net-hurts full stop" was wrong — it HELPED on the §12.3 fictional corpus 3K→10K
+before overfitting; reconciled claim: readout binds marginal/asymptotic contribution AND overfits
+past ~10K). Methodology scar added: an output null does NOT localize a bottleneck — measure the
+upstream intermediate. β=0.30 downgraded from gate to optional strengthening (states already moved).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

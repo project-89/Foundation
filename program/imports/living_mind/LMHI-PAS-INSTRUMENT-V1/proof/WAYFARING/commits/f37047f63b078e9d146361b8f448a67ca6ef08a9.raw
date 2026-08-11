@@ -1,0 +1,22 @@
+tree 40cc7b9ef9b4a87b6f25f9b03dfd89e2692a0b3c
+parent 902f837ccaa079ad203cfe4c2cc9aec40a0f318a
+author Michael <m.sharpe@project89.org> 1783376561 -0700
+committer Michael <m.sharpe@project89.org> 1783376561 -0700
+
+bench: physics VALIDATION REVIEW + END-TO-END PROGRAM (guide v3.2 audited — 41 verified findings, 0 refuted; program v2 after 3-lens adversarial critique) + errata banner in guide
+
+- VALIDATION_REVIEW_2026-07-06.md: 47-agent adversarial audit of bench_hardware_guide_v2.md (v3.2)
+  against theory corpus, foundation/ Lean, and all 32 bench calc/sim scripts+JSONs. Theory numbers
+  CONFIRMED (K*=2.1044, death 47.25 deg, K_bulk=16/pi^2, pump 954.269 MHz, R0 erratum-clean).
+  Build-breakers found: Sec 9.1 alive-gate freeze / missing eta / beat-sign conjugation;
+  Sec 1.3-vs-2.2 register contradiction (2442.6 vs 610.65 Hz); MCP3204 over-spec; cal not re-lock safe.
+  Tier-3 gaps: comb kills static coupling pattern; no RF drive-strength calc (30-8000x shortfall vs
+  coil-era numbers); k=2pi/h never derived from array structure factor. Gate-design + force-metrology
+  + doc-hygiene findings itemized with fixes.
+- PROGRAM_END_TO_END_2026-07-06.md: full program (Theory/Sims/Firmware/Guide-v3.3/Papers/Experiments),
+  Tier-2 gate redesigned as pre-registered coincidence, DP1 drive-viability fork wk 2, sensor bring-up
+  from month 1, OSF-timestamped blinded Tier-3 prereg, public-lexicon rules, release engineering.
+- Guide v3.2: prominent VALIDATION ERRATA banner (do-not-build list + safe-now list) pending v3.3.
+- Completes the oscillator_bench_* guide move from papers/current/lattice_theory/ into bench/guides/.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

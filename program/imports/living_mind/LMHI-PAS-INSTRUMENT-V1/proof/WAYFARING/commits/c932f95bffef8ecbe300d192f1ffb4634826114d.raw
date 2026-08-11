@@ -1,0 +1,22 @@
+tree 103d4af5488f8b7764d77ca17bb3a305939d8b9f
+parent 27dff684d5dcbdf5dd32d23aefeabfa6e3afc45d
+author Michael <m.sharpe@project89.org> 1780122201 -0700
+committer Michael <m.sharpe@project89.org> 1780122201 -0700
+
+canon ERRATUM: R0(K_BKT) = 0.303202, not 0.297485 (doc correction; code fix queued)
+
+α/gravity session flagged a discrepancy; verified here. r0_fast is CORRECT
+(I1(2/pi)/I0(2/pi) = 0.303202, scipy + hand-trace + bessel tests). The long-printed
+"0.297485" is WRONG — it is I1/I0 at K=0.6234 (~2% below 2/pi), an early miscalc frozen
+into a literal. The α derivation is UNAFFECTED (uses 0.3032: R0^4=1/118.32 ~ 1/(2*sqrt e)).
+
+Corrected master §4 (boxed value + §4.1 table + LT-220 claim + glossary, with a §4 erratum
+scar note) and LM-23 (the Φ-gate R0 + open-items). Flagged the two LOAD-BEARING code sites
+that still hardcode 0.297485 — a9.rs:325 (A9″ noise gate R0_BKT) and parallel.rs:5301
+(L1 A9″ r0_bkt) — a ~1-2% systematic error in the topological-noise threshold.
+
+QUEUED for after the in-flight L0-grounding run (must not rebuild mid-run): replace the two
+hardcodes with r0_fast(FRAC_2_PI) (compute, never hardcode), rebuild, LM-23 A9″ sanity
+re-check, and sweep remaining docs (00_CANONICAL_QUANTITIES, LM-22, r0_attention_unification).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

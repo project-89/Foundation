@@ -1,0 +1,90 @@
+tree 7236024772bc2f356f58bfb1e3cf91f134d6a1bb
+parent b3205ee4dec8580c67d45ca79e6631b7eb5b7e3e
+author Michael <m.sharpe@project89.org> 1777261099 -0700
+committer Michael <m.sharpe@project89.org> 1777261099 -0700
+
+Phase A v1: capital-gated canonical replay drive + DriveLegalityStats
+
+Implements the first ship of DRIVE_SYSTEM.md Phase A: replaces uniform
+random snapshot replay with the canonical capital-weighted phase-attractor
+form d_r = β·sin(θ_PLM − θ) where θ_PLM is sampled from buffer with
+π_k ∝ C_k. Snapshots are gated on a coherence-capital threshold so
+low-capital noise stays out of the buffer — fixing the empirical failure
+where dream-probe filled its buffer with its own oscillation noise and
+drove itself in circles.
+
+═══════════════════════════════════════════════════════
+Changes (parallel.rs)
+═══════════════════════════════════════════════════════
+- New fields: replay_capital_buffer (parallel to replay_buffer),
+  canonical_drive (gate), replay_capital_threshold (snapshot gate),
+  replay_beta (canonical β=0.3 default), legality_window/_ascending/
+  _total/_have_baseline/_last_i_h (DriveLegalityStats per DRIVE_SYSTEM
+  §H2).
+- set_canonical_drive() / canonical_drive_enabled() / replay_beta()
+  public API — toggles the canonical path and clears legacy buffer.
+- legality_stats() / reset_legality_stats() / set_legality_window()
+  public API for ascent-fraction telemetry.
+- update_legality_stats(): called from step() each L1 iteration to
+  measure ΔI_H and bump the ascending counter when ≥0.
+- capture_replay_snapshot(): now gates on capital ≥ threshold when
+  canonical_drive is on; pushes the capital alongside the snapshot.
+- compute_d_replay(): canonical mode uses capital-weighted sampling
+  via weighted_replay_index() and replay_beta as the amplitude.
+  Legacy uniform path preserved for backward compat with apr-series.
+- weighted_replay_index(): π_k ∝ C_k via cumulative-distribution
+  inverse-transform. Falls back to uniform on degenerate sum.
+
+═══════════════════════════════════════════════════════
+Changes (train_metal.rs)
+═══════════════════════════════════════════════════════
+- TrainArgs: drive_canonical (bool), replay_capital_threshold (f32,
+  default 0.05), replay_beta (f32, default 0.3), legality_window
+  (u32, default 1000).
+- CLI: --drive-canonical, --replay-capital-threshold,
+  --replay-beta, --legality-window.
+- Wired into l1.set_canonical_drive() right after enable_internal_drive.
+- Dream-session logs the drive mode (canonical vs legacy) at start,
+  resets legality stats at start, prints legality+replay-buffer summary
+  at end:
+    legality: 950/1000 ascending (95.0% — H2: ≥95% iff β<β_max)
+    replay:   buffer=12 snapshots used in 200000 replay events
+
+═══════════════════════════════════════════════════════
+What this DOES test
+═══════════════════════════════════════════════════════
+- H1 (T_lock ≤ 50 steps under canonical drive)
+- H2 (legality fraction ≥ 0.95 at β=0.3) ← directly via DriveLegalityStats
+- H3 (NPD ema sustained ≥ 4.0 in dream window)
+- H6 (capital-weighted vs uniform — by toggling --drive-canonical)
+- H9 (mode-controller weight enforcement — partial: replay weight is
+  the only sub-drive currently capital-gated)
+
+═══════════════════════════════════════════════════════
+What this does NOT yet test (deferred)
+═══════════════════════════════════════════════════════
+- H4 (composition theorem) — needs multiple sub-drives running
+- H5 (listen-drive coherence dependence) — listen still uses legacy ω-replacement
+- H7 (wander on/off-manifold) — wander not implemented in Rust
+- H8 (question-drive monotonicity) — question stack not implemented
+- H10 (Flavor B) — bridge not implemented
+- H11/H12 (reconsolidation gate / SLEEP A9' phase) — separate work
+
+═══════════════════════════════════════════════════════
+Validation pending
+═══════════════════════════════════════════════════════
+Dream probe scripts/dream_probe_canonical_drive_step35k.sh launched on
+the same step_035000 checkpoint as the prior two probes. Comparison:
+
+  Legacy d_int (α_l=0.1, α_r=0.8): NPD ema 1.20 → 2.97, 5 escapes, ΔPPL≈0
+  Pure L1 (no d_int):              NPD ema 1.20 → 4.88, 0 escapes, ΔPPL≈0
+  Phase A canonical (this commit): pending — predicting ≥4.0 + 0 escapes
+
+If canonical matches pure-L1 trajectory, Theorem L + canonical drive
+form are validated. If it falls short, the buffer-side fix is necessary
+but not sufficient and we need the §3.6 composition fix (additive in
+drift) too.
+
+Tests: 291/291 lib green (3 consecutive runs).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

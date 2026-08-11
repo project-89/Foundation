@@ -1,0 +1,18 @@
+tree fec7c73b5f38348701232272151e55656a8bbb43
+parent e4c43db94897d0106532e03d4027f19193e24416
+author Michael <m.sharpe@project89.org> 1783757226 -0600
+committer Michael <m.sharpe@project89.org> 1783757226 -0600
+
+unfold: INDEX-TRIGGERED UNFOLD RECOVERS NEEDLE 36/36 to stock ceiling — the fallback works
+
+Host-side cosine index over retained evicted exact keys (rope match space, tau=0.52,
+broadcast +/-16 span). Lifts folded-depth exact retrieval 0/36 -> 36/36 at distances
+400-12800, matching the E2B stock full-KV ceiling everywhere. Control (no-needle): KL
+vs stock -0.11 nats (net positive), 0.4% benign spurious fire rate. Latency: O(M)
+brute-force index 1-5 ms/call (ANN fixes the scaling); bounded ~40 ms re-upload.
+
+- fold_cache: retain_evicted host store + unfold/refold with monoid bin-subtract
+  (exact roundtrip); fixed a nondeterministic MPS non-contiguous transfer corruption.
+- unfold.py: EvictedKeyIndex + UnfoldController (broadcast to position-aligned caches).
+- tests: 14/14 green (6 new incl. full-unfold==full-attention exactness).
+- docs: UNFOLD_PROTOTYPE_2026-07-11.md pre-registered protocol + all results.

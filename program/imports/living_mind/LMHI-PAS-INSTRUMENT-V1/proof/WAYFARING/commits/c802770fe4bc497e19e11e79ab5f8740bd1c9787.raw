@@ -1,0 +1,34 @@
+tree 7141166676771296d014b087ba592a672d824932
+parent 53ab02aab318e494926b8833a520e3246e4c9555
+author Michael <m.sharpe@project89.org> 1776412486 -0700
+committer Michael <m.sharpe@project89.org> 1776412486 -0700
+
+Journal: EXP-IT-1 success — Gemma 4 26B-A4B-it ships
+
+First working IT artifact from our pipeline. Three prior attempts
+(v7 WikiText cal, v8 OpenOrca cal, v9 aggressive recipe) all produced
+garbled output. v10 succeeds via:
+
+1. Self-distillation calibration (fixes baseline CE catastrophe)
+2. K_eff-guided recipe sizing (anatomy scanner predicted Δ before launch)
+3. Ultra-safe head tier + 5% channels + 7% experts + no QK
+4. GPU Lloyd-Max fix (unblocked KV calibration)
+5. gguf-py patches synced (enabled GGUF export)
+
+Results:
+- Δ CE: +0.187 on self-distill held-out eval (140× better than v9)
+- Size: 11.67 GiB Q3_K_M (4.21 BPW)
+- Decode: 44.83 t/s (llama-bench) / 38.27 t/s (real generation)
+- Prefill: 484 t/s batched / 106 t/s single-stream
+- Memory: 18 GB on M1 Max GPU (11.95 model + 5.42 context + 0.8 compute)
+- Chat: coherent <|channel>thought reasoning traces verified on
+  general-knowledge query
+
+Validates the K_eff damage predictor (25% absolute prediction error on
+4th-model test — useful, needs tightening via more cal models).
+
+Invocation note: Gemma 4 uses custom Jinja chat template — requires
+--jinja flag with llama-completion/llama-cli. Default template parser
+throws "this custom template is not supported".
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

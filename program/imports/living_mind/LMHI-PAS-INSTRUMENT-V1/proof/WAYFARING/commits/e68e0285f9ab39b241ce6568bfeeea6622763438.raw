@@ -1,0 +1,79 @@
+tree 39ac6080bcac80a683d85d2d5507a8284e51539a
+parent c19c743fece4c7efee67a0b7ec73ea276679ce71
+author Michael <m.sharpe@project89.org> 1778452222 -0700
+committer Michael <m.sharpe@project89.org> 1778452222 -0700
+
+canon: cold-init LR-schedule regression fix — first clean 25K cold-init (NPD held=50)
+
+Closes the cold-init divergence story. Across multiple days of diagnosis the
+spike at step ~2425 was attributed to A9'', L0 A9' wiring, BKT-critical init,
+spike-skip insufficiency, K-fast runaway, and bistable marginal heads. All
+of those were wrong. The actual root cause was a generic LR-schedule
+hyperparameter coupling.
+
+Root cause. `lr_schedule` at `bin/train_metal.rs:1716-1726` scaled BOTH
+warmup (`max_steps * 0.05`) AND cosine decay endpoint (`max_steps`) to total
+training horizon. With `--steps 25000`, warmup ran to step 1250 and cosine
+decay then took 23750 more steps to reach min_lr — so LR stayed at ~99% of
+base through step ~5000. The corresponding 5K canonical config has LR at
+~57% of base by step 2425 (deep into cosine decay). The extra LR headroom
+in 25K runs lets Q/K projections drift faster than the lattice can adapt,
+attention crosses a bistable threshold around step 2425, softmax flips
+one-hot, forward activation explodes, backward gradient explodes.
+
+Diagnostic path. Tripwire test: `launch_canonical_coevolution_a9pp.sh`
+(May 8 known-clean launcher) reproduces clean trajectory with today's
+binary (PPL=86.4 at step 2425 vs May 8's 85.2). Source code is fine.
+Ablation 1: canonical + only `--l0-a9` → clean. Ablation 2: canonical +
+only `--steps 25000` → spike fires at step 2425 with PPL=3319.4. Isolated.
+
+Fix. Two CLI flags, defaults preserve legacy behavior:
+
+  --lr-warmup-steps N      Absolute warmup count. Default 0 = max_steps * 0.05.
+  --lr-cosine-end-step N   Absolute step at which cosine decay reaches min_lr.
+                           Default 0 = max_steps.
+
+`lr_schedule` rewritten to use cosine_end_step and add explicit
+`step >= cosine_end_step => min_lr` branch. Call site at line ~4964 passes
+cosine_end_step instead of args.steps.
+
+Canonical defaults for any cold-init run >= 5K horizon:
+
+  --lr-warmup-steps 250
+  --lr-cosine-end-step 5000
+
+This reproduces the canonical-clean 5K LR trajectory in the first 5000 steps
+and then holds at min_lr (0.1 * base_lr) for the remainder.
+
+Launcher `scripts/launch_apr_q1_v5_l0a9_25k.sh` updated to use the new flags
+and drop `--l0-a9` and `--grad-spike-skip-threshold 100` (both confirmed
+innocent in the ablation arc).
+
+Validation. First clean 25K cold-init in this codebase:
+
+  Step  | PPL  | NPD held | ER  | L1 nodes | L0 alive | IH
+  ----- | ---- | -------- | --- | -------- | -------- | -----
+   5K   | 66.3 |    10    |  23 |    57    |    26    | 0.917
+  10K   | 59.8 |    20    |  60 |    84    |    31    | 0.334
+  15K   | 67.5 |    30    |  87 |   114    |    33    | 0.239
+  20K   | 43.8 |    40    | 114 |   141    |    36    | 0.231
+  25K   | 62.4 |    50    | 136 |   163    |    38    | 0.239
+
+NPD held = 50 is the deepest sustained spectral hierarchy this codebase has
+produced. Previous max was 12 (yesterday's corrupted-L0 run). ER = 136 at 25K
+is comparable to apr-q1 v3 at 700K — much earlier in training.
+
+This commit also bundles the integration-work .rs files that lib.rs already
+referenced but were never committed (l0_clr.rs, q_template.rs, mouth_state.rs,
+and modifications to a9, clr, living_mind, parallel, phase_momentum, spectral,
+metal_transformer). The combined state compiles, passes the canonical 5K
+tripwire test, and produces the validated 25K clean trajectory.
+
+Files of record. Journal:
+`journal/theory/2026-05-09-l0-corruption-l1-compensation.md` (full diagnostic
+arc + 2026-05-10 closure). Validation:
+`lattice_engine/out/apr_q1_v5_l0a9_25k/` (25K checkpoints). Tripwire:
+`scripts/launch_canonical_coevolution_a9pp.sh` (5K canonical, must always
+pass after any future change).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

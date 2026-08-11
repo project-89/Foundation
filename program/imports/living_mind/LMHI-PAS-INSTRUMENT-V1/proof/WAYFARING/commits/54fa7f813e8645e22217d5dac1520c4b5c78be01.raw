@@ -1,0 +1,21 @@
+tree 9ee928b05ce5170590e152c0c199933a0b985eec
+parent 5c947cf9120e8f0b0ce58e1aa64a4ce46dca9521
+author Michael <m.sharpe@project89.org> 1778562677 -0700
+committer Michael <m.sharpe@project89.org> 1778562677 -0700
+
+feat: portal mouth.bin sidecar support — Phase 1.f.1 talkable substrate
+
+Wire mouth.bin sidecar into portal so the L1 → L0 logit bias routes
+through LivingLatticeMind (projector + accumulator + K_Q channel)
+instead of legacy BSuccSteering.
+
+backend/app.py: ChatRequest adds mouth_state ("auto" | path | "off") +
+mouth_scale (default 0.3 calibrated for apr81 v2 step_499999 tuned mouth,
+accumulator norm ~5; old EXP-103 0.75 was for canonical-warmup norm ~0.5).
+_resolve_mouth_state() handles auto-discovery of <ckpt>/mouth.bin.
+
+frontend/index.html: MOUTH toggle + scale input in header, tooltip explains
+operating regime + warmup pointer, probe ID line + result meta show
+MOUTH×scale and d_s norm trajectory sparkline when mouth_active.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

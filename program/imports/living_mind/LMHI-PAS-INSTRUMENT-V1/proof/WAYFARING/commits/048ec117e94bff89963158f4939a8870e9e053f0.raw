@@ -1,0 +1,18 @@
+tree 12b81ad5a28aa6f1f9497e7b3490d611b84b71b9
+parent b09d5053d9ad8c4ac5cb14ba1a0a62a68732259e
+author Michael <m.sharpe@project89.org> 1776380506 -0700
+committer Michael <m.sharpe@project89.org> 1776380506 -0700
+
+Race fix + U(t) 3-of-5 observability — paper §5.7 sync + journal
+
+- Syncs LIVING_MIND_V2 §5.7 implementation-status table in the paper
+  copy to match the crate doc: composite U(t) now "3-of-5 instrumented
+  (log-only)" with the exact logged fields enumerated.
+- Adds today's journal entry documenting the apr16 v2 spawn_imminent
+  rollback, the minimal 50-step post-spawn lockout, the 3-of-5 U(t)
+  composite formula (f_phase · f_flash · f_cdot), and the race-fix
+  validation criteria pending from the apr17_race_fix_smoke run.
+
+Code changes (train_metal.rs + crate doc) landed in c2a1dc51.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

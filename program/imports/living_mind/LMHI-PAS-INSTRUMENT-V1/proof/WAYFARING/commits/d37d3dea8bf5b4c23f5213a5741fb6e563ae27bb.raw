@@ -1,0 +1,42 @@
+tree 17f4a6931a6a998c4c7d5a234b7826a4750485a1
+parent 70c0421c5943542189d397b34ff3fa340eb10dfb
+author Michael <m.sharpe@project89.org> 1784365327 -0700
+committer Michael <m.sharpe@project89.org> 1784365327 -0700
+
+fold: task-preservation battery (multi-needle, aggregation, order, 2-hop) on v12 -- floor-limited, but one clean fold-caused loss + a fold-favors-order signal
+
+Ran the pre-registered fold/fold+unfold/stock battery over v12
+(model_q3km.gguf) at 4k/8k/16k context: multi-needle (k=3,5), counting,
+listing, comparative, chronological order, and 2-hop reasoning-over-
+folded-facts, all scored via teacher-forced argmax against seeded ground
+truth (63 cells, 0 errors).
+
+Headline: v12's own stock-arm ceiling is near-floor for most families
+(counting, listing, order, most of multi_needle and reasoning_2hop) --
+this limits what can be attributed to folding specifically, exactly the
+risk flagged in the prereg. Within that limit:
+  - multi_needle/16384_k3: one clean instance where stock recovers a fact
+    (exact=1) that BOTH fold and fold+unfold lose (exact=0) -- a real,
+    floor-independent fold-caused loss, and evidence multi-needle recall
+    (not just single-needle) is where the fold mechanism still has a gap.
+  - order: stock scores 0/24 prefix-match at every length while both fold
+    arms get consistent partial credit (6-19/24) -- suggestive that coarse
+    chronological structure may survive folding's moment-bins better than
+    dense KV does for this checkpoint (n=1/cell, flagged as fragile,
+    not settled).
+  - reasoning_2hop and comparative show length/arm interactions that
+    cannot be cleanly separated from v12's own context-length decay with
+    n=1 per cell.
+
+Disclosed deviations: n_inst=1 per cell (time budget), E2B clean-model
+cross-check NOT run (the necessary next step given the floor-effect
+above), k=10 multi-needle dropped as pre-flagged.
+
+Also documents a real bug found in this fork's standalone llama-tokenize
+CLI (disagrees with both the source HF tokenizer and pip
+llama-cpp-python on the same GGUF's vocab, segfaults deterministically on
+some long-prose/em-dash inputs); fold_task_battery.py works around it via
+in-process llama_cpp.Llama(vocab_only=True) tokenization reconciled
+against llama-fold-bench's own token count via an oversized-prefill probe.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

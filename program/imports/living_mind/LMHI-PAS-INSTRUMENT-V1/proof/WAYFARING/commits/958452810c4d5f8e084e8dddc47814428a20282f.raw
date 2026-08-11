@@ -1,0 +1,50 @@
+tree 1406a93d901c93c996c8db89edd50314147c1e16
+parent d7e03ca2a7032b210b05761876626923f9df2a21
+author Michael <m.sharpe@project89.org> 1778618180 -0700
+committer Michael <m.sharpe@project89.org> 1778618180 -0700
+
+feat: inference-time canonical write path — closes the LM-08 mechanism end-to-end
+
+generate_metal now supports a one-shot prompt-warmup phase that writes
+per-position canonical Flash entries from the prompt before generation
+begins. With --inference-canonical-write-h H > 0 (default 0 = off):
+
+  - Run a single forward pass over the full prompt to populate theta and
+    per-position L0 outputs
+  - For each prompt position p (1 ≤ p < prompt_len - H):
+      observed_horizon = prompt_tokens[p+1 .. p+1+H]
+      head_theta       = trainer.last_theta()[layer][head]
+      z_at_pos         = trainer.last_final_out_at_pos(0, p)
+      tilt_at_step     = l1.last_phase_delta()
+      bridge.write_observed_token_horizon_canonical(...)
+  - Logs `[inference-canonical-write] prompt warmup: positions_written=N`
+
+This is the canonical LM-08 multi-horizon write protocol applied at
+inference time — the same write that fires per-position during training.
+It populates the bridge with fact-binding entries derived from the
+prompt, so retrievals at the question position can find the fact-position
+fingerprint and inject its observed-next-tokens b_succ.
+
+Mechanism is now end-to-end complete:
+  - Persistence: bug #1 (canonical_fp), bug #3 (bridge restore),
+    bug #4 (b_succ_horizon versioned format) all fixed
+  - Inference: bridge_tick write, auto-detect canonical (bug #2/#5),
+    inference-time canonical write (this commit)
+
+Also: flash_plan_apply_scale is now actually applied to the plan_bias
+before adding to live_bias (was previously documented-but-not-applied
+per FlashPlanExecutor::aggregate's comment that callers must multiply).
+
+Probe script updated to pass --inference-canonical-write-h 5 +
+--flash-plan-retrieve-cooldown 1 + threshold 0.0 so the in-context path
+is exercised cleanly.
+
+Status: tested against step_100000 (broken-fp pretrain). Mechanism fires
+(32 prompt-position writes), plans inject, apply_scale visibly shifts
+outputs. But fact recall still fails because the L0 wasn't Q/A-trained —
+question-position fingerprint doesn't align with answer-position
+fingerprint without Q/A-format training. Variant A SQuAD transfer
+(PID 61656, running) provides exactly this training; its checkpoint
+will be the first proper test of the canonical claim end-to-end.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

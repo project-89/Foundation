@@ -1,0 +1,27 @@
+tree 718ce737337379039ea1c2b7cbd213c6a8b0f3b3
+parent ab434dc53568bd6d4856d317e4aa31c0bb44c4b7
+author Michael <m.sharpe@project89.org> 1777227098 -0700
+committer Michael <m.sharpe@project89.org> 1777227098 -0700
+
+apr48 launcher: canonical ascent locked (A + B production wiring)
+
+train_metal CLI:
+  --k-slow-lock STRENGTH (Mechanism A, default 0)
+  --k-slow-lock-threshold T (default 0.5)
+  --k-slow-lock-scale S (default 0.1)
+  --use-npd-spec-capital (Mechanism B, default off)
+  --npd-spec-refresh-interval N (default 500)
+  --npd-spec-ema-alpha A (default 0.2)
+
+Telemetry block added when --use-npd-spec-capital is on:
+  NPD[ema=X.XX max=X.X held=N H=X.XX ER=X]
+
+scripts/launch_apr48_canonical_ascent_locked.sh: apr47 config + the new
+flags at recommended canonical defaults (--k-slow-lock 0.9, NPD refresh
+500). Should produce stable PPL trajectory + sustained NPD_spec growth.
+
+apr47 status check before swap: PPL bouncing 100-800 across step
+20K-43K. Not converging. The earlier "PPL=100 at step 24K" was a local
+low in an unstable trajectory, not a steady-state. The K-field is
+flapping (no protection from base decay), and CAG is gating on phase-
+cluster proxy (not K-cemented depth). apr48 should fix both.

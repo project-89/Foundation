@@ -1,0 +1,28 @@
+tree 060057c991365d8b3b375e7f3431dcd0328afd40
+parent c802770fe4bc497e19e11e79ab5f8740bd1c9787
+author Michael <m.sharpe@project89.org> 1776412779 -0700
+committer Michael <m.sharpe@project89.org> 1776412779 -0700
+
+Overnight orchestration: apr18 → eval → validate → apr19 → eval → summary
+
+scripts/orchestration/apr18_then_apr19.sh
+
+Polls apr18 (pid 73863) every 60s. When apr18 exits:
+  1. Verifies clean completion (looks for "Final LCS:" banner)
+  2. Runs eval_metal_matrix on all 8 apr18 checkpoints
+  3. Extracts Δ at step 49999 and compares to baseline -0.13
+  4. ABORTS without launching apr19 if Δ regression detected
+  5. Otherwise launches apr19 with --u-unfreeze (Phase 1.e.2)
+  6. Polls apr19, runs evals, runs analyzer
+  7. Prints side-by-side freeze stats + Δ trajectory
+     (apr17 vs apr18 vs apr19)
+
+Risk-isolated: if Phase 1.e.1 regressed, apr19 is never launched,
+saving ~3.5h of compute and giving a clear stopping point for
+investigation.
+
+Output: out/orchestration.log
+Launch: nohup ./scripts/orchestration/apr18_then_apr19.sh \
+            > out/orchestration.log 2>&1 &
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

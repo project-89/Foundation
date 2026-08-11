@@ -1,0 +1,22 @@
+tree 5f63a3640ce20a32d56cf5bf314b7e1f7ef1ad38
+parent 5adadb7c4a85f0205129befe9f1034c059f2221d
+author Michael <m.sharpe@project89.org> 1777474695 -0700
+committer Michael <m.sharpe@project89.org> 1777474695 -0700
+
+STATUS: Phase 1D acceptance not met (-2.9% flat on Gemma 4 26B-A4B-it)
+
+Documents the production benchmark result + cost decomposition in the
+Tier 1 #2 entry.
+
+Phase 1D infrastructure is complete and correct (kernel + dispatcher +
+build_moe_ffn integration handling both separate and merged gate_up_exps
+paths). The Gemma 4 26B-A4B-it Q3_K_M benchmark shows -2.9% (within
+noise) — the +18% prediction is unrealizable at moe_intermediate_size=
+704 per expert because the matmul savings are eaten by per-op overhead.
+
+Documents three forward paths if the kernel arc gets revisited:
+- Fuse silu+top_k+scatter+mul into a single Metal kernel
+- Target larger moe_intermediate_size (where matmul-saved fraction grows)
+- Add sparse down_proj (~doubles saving to ~10%)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

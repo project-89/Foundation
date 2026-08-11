@@ -1,0 +1,39 @@
+tree f50554be7b4d5e8abc35713f69a0daa23139b1a7
+parent 5a4eb6a822f079bd252930d3e7a829e21fa016b5
+author Michael <m.sharpe@project89.org> 1777309686 -0700
+committer Michael <m.sharpe@project89.org> 1777309686 -0700
+
+Production pipeline: Stage 0c auto-Phase-3 profile + head_cluster capture + launchers
+
+Pipeline integration of paradigm-correct compression + cloud launcher
+fleet for the v12 + Compound + Deeper experiments.
+
+full_pipeline_a100.py changes:
+- Stage 0c: auto-Phase-3 profile via joint attn SVD (computes per-weight
+  rank ceilings before pruning, fed to Phase A ASVD)
+- Head cluster capture in Stage 12 export: cluster_heads_per_layer ->
+  runtime_hooks.json["coherence"]["head_clusters"]
+- Auto-flag --auto-phase3-profile to enable Stage 0c at run time
+
+experiment_transfer_03_train.py: trainer for the Path-A geometric
+intelligence transfer experiment (now consolidated as research negative;
+see geometric_intelligence_transfer/GIT_NEGATIVES_HANDOFF.md).
+
+test_head_cluster_sidecar.py: end-to-end test of the GGUF metadata
+sidecar plumbing. Snapshots SmolLM2-135M, computes head clusters via
+plm_analysis.cluster_heads_per_layer, writes runtime_hooks.json,
+converts to GGUF via convert_hf_to_gguf.py, loads with llama-cli, and
+verifies "CLR: PLM head clusters loaded" log message. Validated 30/30
+layers on test fixture.
+
+Cloud launchers (the experimental record of the past two days):
+- launch_compound_v12_phaseA_gemma4_26b{,_v2,_v3,_v4}.sh: four iterations
+  of Compound v12 + Phase A ASVD on Gemma 4 26B-A4B-it. v3 added
+  down_proj recovery target; all four eventually closed as the recovery
+  primitive cannot heal Phase A ASVD damage on factored Q+O.
+- launch_v12_deeper_gemma4_26b.sh: today's v12-deeper run. Head-aggressive
+  + 0.15 channel + 0.15 MoE expert + 0.15 MoE channel-in-expert. Result:
+  PPL 76.44 held-out vs v12-original 54.27 - 1.41x WORSE. Healing
+  ceiling hit. v12-original stays production. Detailed in journal.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

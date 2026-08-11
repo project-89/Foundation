@@ -1,0 +1,55 @@
+tree a86e2aaca30319b8b0957728dce716cfb379bb6a
+parent 026ca31b03b7c06cd213e846bea4d4751eef0288
+author Michael <m.sharpe@project89.org> 1776578218 -0700
+committer Michael <m.sharpe@project89.org> 1776578218 -0700
+
+Frozen-path optimization: PPL computed at log cadence only (~2× speedup)
+
+Diagnosed inefficiency in the frozen-mode training step:
+  - Pass 1: inference(tokens = batch[0]) → use only per_head_ih, discard logits
+  - Pass 2: inference(batch[0]) → redundant, same tokens
+  - Pass 3: inference(batch[1]) → second sample for PPL scoring
+Plus a 50K-vocab CPU softmax loop per token × 127 tokens × 2 samples =
+~12.8M exp ops per frozen step.
+
+Key observation: the frozen gate predicates (manifold_gap,
+novel_territory, capital_collapsed, untrained_heads) all read
+U / flash / capital / spawn_step — NONE read the loss. Loss is purely
+logged/displayed via PPL. Log cadence is every 25 steps.
+
+Fix
+---
+- Always run pass 1 on tokens (still needed for per_head_ih).
+- Compute PPL only on log steps (step % 25 == 0 or final step).
+- On log steps, reuse pass-1 logits for sample 0 scoring; run ONE
+  additional forward for sample 1. 2 forwards total on log steps.
+- Between log steps, reuse `last_frozen_loss` for sleep.update()
+  and the per-step logger. sleep's EMA effectively updates at the
+  same 25-step cadence it was logging at anyway.
+
+Throughput
+----------
+Before: 3 forwards + softmax every frozen step
+  ≈ 110 ms/step at 10-pass/sec measured rate
+After:
+  - non-log step (24/25): 1 forward ≈ 33 ms/step
+  - log step (1/25): 2 forwards + softmax ≈ 76 ms/step
+  - average: (24×33 + 76) / 25 ≈ 35 ms/step
+  ~3× fewer forwards average
+
+Expected wall-clock: ~1.5-2× overall frozen-path speedup (other
+costs like L1 step, bridge tick, A9' cycling are unchanged and
+become the next bottleneck).
+
+Gate semantics
+--------------
+No predicate reads loss → no behavioral change. loss_filtered EMA
+receives the cached value between log steps, which is mathematically
+equivalent to skipping EMA ticks. best_loss_during_learn is only
+updated in LEARN mode, unaffected.
+
+apr22 (PID 59997) continues on the old binary — no restart mid-run
+to preserve the apr21-matched-seed determinism data. apr23+ will
+use this path.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

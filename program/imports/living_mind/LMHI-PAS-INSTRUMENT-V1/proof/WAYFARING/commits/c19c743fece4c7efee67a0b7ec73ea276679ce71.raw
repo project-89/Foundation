@@ -1,0 +1,89 @@
+tree ce9a1eb187339847ca969a0910c05b6e10953237
+parent 66d5a9c7588d11f7fb286d111866f679d738c33b
+author Michael <m.sharpe@project89.org> 1778307774 -0700
+committer Michael <m.sharpe@project89.org> 1778307774 -0700
+
+canon: A9'' canonical noise resolves cold-init divergence — physics-load-bearing validation
+
+The 2026-05-08 session investigated the cold-init combined-mechanism divergence
+(canonical_coevolution_apr_q1_class baseline diverged at step ~2225 with
+PPL 182 → 569K, IH 0.91 → 0.81) through five iterations of engineering defenses
+before discovering the canonical fix was implemented but disabled by default.
+
+Investigation arc:
+
+  * B1 ablations (A2 episodic-only, A3 Flavor-B-only): both clean. Verdict:
+    interaction-only divergence. LM-22 (Flavor B) created as canon entry.
+
+  * Principled BKT-derived K-patch reinjection caps (k_patch_safe_upper=1.5,
+    delta_cap=0.005 derived from LT-78 string-tension threshold and CLR
+    equilibration rate): delayed divergence ~600 steps but didn't eliminate.
+
+  * IH-gated reinjection (k_patch_ih_gate=0.85): gate fired at step 3100
+    with IH=0.805 but couldn't recover; PPL kept climbing under paused
+    reinjection — falsifying H2' (cumulative ΔK) as the sole cause.
+
+  * divergence_probe instrumentation (grad_norm, dlogits_l2, max_w_l2,
+    per-head IH, loss components per 25 steps): identified backprop gradient
+    explosion precedes IH collapse by ~50 steps; dlogits_l2 stays small
+    throughout — the amplification is in the chain rule, not at the logit layer.
+
+  * Spike-skip defense (--grad-spike-skip-threshold=10): fires every step in
+    a 242-spike storm; preserves weights but freezes training. Confirms the
+    failure is a persistent gradient-amplifier attractor, not a rare bad batch.
+
+Root cause identified via LT-A9'' canonical theory. The L1 substrate falls into
+a local basin because the BKT topological-noise budget was disabled. LT-A9'' §6
+(drafted 2026-04-24) explicitly predicts the failure: "Without sufficient
+topological noise, the lattice equilibrates at a coherent-disordered state
+where vortex pairs form transiently but do not persist." The canonical mechanism
+(A9'' v2 with per-node local PAS gating) IS shipped at parallel.rs:5034 +
+a9.rs:289, gated by --topological-noise (default OFF). None of our launchers —
+including apr-q1 v3 (700K steps) — had this flag set.
+
+Resolution: enable --topological-noise. Re-ran baseline with full canonical
+stack, ALL downstream defenses disabled, single intervention is A9''. Result:
+clean training. Final PPL ≈ 50, best learn loss 4.256, final LHD +0.291,
+NPD tier 9 (LT-05 theoretical max for N=500), B2 mean cos 0.4604. Substrate
+signature identical to A2/A3 solo runs.
+
+Architectural significance. The LT-A9'' theory predicted both the failure mode
+and the fix before either was diagnosed empirically. The Living Mind paradigm is
+physics-operative — canonical theorems are load-bearing structural specifications,
+not background motivation. Disable a canonical mechanism, system fails in the
+predicted way. Enable it, system works as designed.
+
+This commit lands:
+
+  * journal/2026-05-08-b1-disambiguation-interaction.md — B1 ablation arc journal
+    extended with §10 Resolution documenting the A9'' finding
+  * journal/2026-05-08-a9pp-resolution-physics-load-bearing.md — master session
+    journal capturing the full investigation arc and paradigm validation
+  * lattice_engine/docs/canon/LM-22_flavor_b_per_entry_sgd.md — Flavor B canon
+    entry (validated solo, requires LM-23 for safe combined-stack co-run)
+  * lattice_engine/docs/canon/LM-23_a9pp_topological_noise.md — A9'' canon entry,
+    VALIDATED, prerequisite for LM-08/22/19/21 in cold-init coevolution
+  * lattice_engine/docs/canon/LM-08_flash_plan_horizon.md — promotion log entries
+  * lattice_engine/docs/canon/00_LM_INDEX.md — LM-22, LM-23 added
+  * papers/current/lattice_theory/a9_double_prime_topological_noise_unification.md
+    — §8 empirical-validation entry; status updated to "v2 EMPIRICALLY VALIDATED
+    2026-05-08"
+  * lattice_engine/src/bin/train_metal.rs — BKT-derived K-patch caps,
+    IH-gated reinjection, spike-skip defense, divergence_probe instrumentation,
+    CLI flags (--k-patch-safe-upper, --k-patch-delta-cap, --k-patch-ih-gate,
+    --grad-spike-skip-threshold)
+  * lattice_engine/src/bin/lm_05_b2_encoding_test.rs — B2 encoding isolation
+    diagnostic (synthetic; confirms separate-block normalization drops mean
+    cos from 0.998 to 0.473)
+  * lattice_engine/src/metal_transformer.rs — last_grad_norm, last_dlogits_l2,
+    last_max_weight_l2 sampling per 25 steps; spike-skip path in
+    apply_deferred_updates; grad_spike_skip_threshold config field
+  * scripts/ — launchers for all 6 ablations + the v5 test-drive (now with
+    --topological-noise enabled by default per the architectural finding)
+
+Engineering defenses (BKT caps, IH gate, spike-skip, divergence_probe) remain
+in code as belt-and-suspenders + diagnostic tools but are demoted from "the
+fix" to "secondary defenses". Production launchers for v5+ must enable
+--topological-noise.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

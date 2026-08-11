@@ -1,0 +1,12 @@
+tree 870a80b96f8f6213417fa2964c7565eb21984b18
+parent 704de82d209b903847680b0375ce56fa3c032ebb
+author Michael <m.sharpe@project89.org> 1784334012 -0700
+committer Michael <m.sharpe@project89.org> 1784334012 -0700
+
+attention-thermo: real transformers live 3-5x DEEPER in the irreversible regime than the toy router (T1 universal, median asym 0.38-0.58) — irreversibility is load-bearing (T3 2/3) but NOT an induction-head signature (T2 null 2/3)
+
+Score-asymmetry functional on same [0,1] scale as router-test jac_asymmetry.
+gpt2/SmolLM2-135M/Qwen2.5-0.5B, CPU. Custom attention-interface capture of
+pre-softmax QK scores; validated (induction heads match gpt2 L5H1/L5H5/L7H10).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,70 @@
+tree d32efb1f35ade40e0364e0625b79fb9968c9deb8
+parent 3b8b6127d77997c4123f351e99c56568ff089eef
+author Michael <m.sharpe@project89.org> 1778820135 -0700
+committer Michael <m.sharpe@project89.org> 1778820135 -0700
+
+LM-17 Phase 6 canonical n=100: ALL configurations 0.45-0.46 — prescription refuted
+
+After the n=30 V4 thresh=0.05 = 0.667 result, ran the full canonical n=100
+matrix to confirm. Results unambiguous: all five n=100 configurations
+sit at 0.45-0.46, within ±0.01 noise.
+
+| Arm                              | scale | threshold | n=100 win rate |
+|----------------------------------|-------|-----------|----------------|
+| V3 baseline                      |   5   |    0.5    |     0.460      |
+| V3 thresh=0.05 (control)         |   5   |    0.05   |     0.460      |
+| V4 one-hot                       |   5   |    0.5    |     0.450      |
+| V4 soft-decay                    |   5   |    0.5    |     0.460      |
+| V4 soft-decay thresh=0.05        |   5   |    0.05   |     0.450      |
+
+V4 thresh=0.05 on n=100 actually has median_shuf (47,986) slightly
+*below* median_gold (49,473) — the threshold-lowering made things
+marginally WORSE on the median, not better.
+
+## What the n=30 PASS really was
+
+The earlier n=30 V4 thresh=0.05 = 0.667 result was small-sample shuffled-
+control noise. The eval's shuffled control depends on eval_set size
+(different RNG draws over different ranges). The first 30 SQuAD dev
+questions' shuffled controls happened to have very-high-PPL answers,
+making any bridge bias appear to shift outcomes. n=100 with canonical
+controls shows this was not a real effect.
+
+## Final LM-17 status
+
+VALIDATED (mechanism layer):
+- All architectural probes pass: schema, anatomy, write, retrieve
+- Discrimination 19× better than V3 (0.43 → 0.02 mean off-diag)
+- Retrieval correctness 0.99 top-1 self-retrieval
+- Rebuild produces valid V4 archives at production scale
+
+REFUTED (prescriptive):
+- V4 conjunctive retrieve does NOT improve gold-PPL win-rate on
+  canonical n=100 evaluation
+- Threshold and scale levers don't help at n=100 either (small-n
+  effects were sampling artifacts)
+- The basin-selection bottleneck lives downstream of retrieval
+  routing — likely in the bridge → mouth bias magnitude relationship
+  or the mouth's reliance on bias vs its own learned projection
+
+## Engineering additions in this commit
+
+- `--flash-plan-retrieve-threshold` flag added to eval_gold_answer_ppl.py
+  for testing the threshold lever; plumbs through to generate_metal
+- Five new result JSONs covering V3/V4 × default/thresh-0.05 × n=30/n=100
+- Updated PHASE6_FINAL_VERDICT.md with canonical matrix and honest
+  recommendation: promote LM-17 mechanism to VALIDATED, retract the
+  prescriptive claim, note v10 co-train as the only honest test of
+  the full prescription
+
+## Next step (if continuing)
+
+v10 co-train: train v10 from v9 base with V4 active throughout 50K
+SQuAD-transfer steps. The only way to test whether the mouth's
+preference structure can develop AROUND V4 routing rather than
+around V3 routing. ~10 hr compute.
+
+Otherwise: LM-17 infrastructure is shipped and validated. Available
+for any future work that needs per-cluster fingerprinting.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

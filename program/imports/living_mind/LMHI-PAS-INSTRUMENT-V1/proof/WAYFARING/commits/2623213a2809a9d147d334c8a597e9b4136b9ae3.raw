@@ -1,0 +1,34 @@
+tree 8d718d291f6593c31b1ae59770e4abe9429b75de
+parent fc3121f3e066f32659ea20e99b7595cef6d21b78
+author Michael <m.sharpe@project89.org> 1775413457 -0700
+committer Michael <m.sharpe@project89.org> 1775413457 -0700
+
+feat(lattice_engine): add frame sector for proton mass measurement
+
+Three new modules for the SO(3) frame + SU(2) gauge sector:
+
+frame.rs (470 lines):
+  - FrameField: per-node SO(3) rotation matrices
+  - GaugeField: per-edge SU(2) gauge links
+  - cos_dressed: (1/3)tr(R_i^T V_ij R_j)
+  - rodrigues: axis-angle → rotation matrix
+  - frame_mc_sweep: Metropolis for frames with gauge energy
+  - gauge_mc_sweep: Metropolis for gauge links
+
+gauge_clr.rs (180 lines):
+  - GaugeCLRConfig: learning rate, coupling, structural feedback
+  - gauge_clr_step: matter torque + Fiedler structural push
+  - Drives gauge links toward coherence capital maximum
+
+topology.rs (270 lines):
+  - skyrmion_charge_bare: π₃ topological charge from frame field
+  - skyrmion_charge_dressed: gauge-dressed variant
+  - wilson_plaquette_mean: confinement diagnostic
+  - enumerate_hex_plaquettes: hexagonal plaquette finder on diamond
+
+All tests pass (12/12). Follows existing patterns:
+SoA layout, Config/State pairs, Serde derives.
+
+Enables proton mass measurement at L=24 on Metal backend.
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>

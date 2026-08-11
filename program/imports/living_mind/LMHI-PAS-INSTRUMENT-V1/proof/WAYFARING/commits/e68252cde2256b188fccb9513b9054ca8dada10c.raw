@@ -1,0 +1,58 @@
+tree 7537e30a5a2b1cbda91fe64ae07f8617a0d1349d
+parent 44eed8cf92410abb3bc175e48d88ea71e699cc1c
+author Michael <m.sharpe@project89.org> 1776552386 -0700
+committer Michael <m.sharpe@project89.org> 1776552386 -0700
+
+Two more compression wins: u16 sparse indices + u8 k_patch (2.4× further)
+
+Track A Part 3: close the remaining slack in the compact Flash format.
+Combined with prior commits, total compression on real apr20 data is
+121.6× (1458 MB → 12 MB).
+
+Per-entry breakdown BEFORE / AFTER this commit (approx):
+  Archive entry (had 5100 B):
+    fingerprint:   68 B  (unchanged)
+    b_succ index:  K * 4 B → K * 2 B  (u16 is enough for vocab ≤ 65535)
+    b_succ value:  K * 1 B  (unchanged)
+    meta+header:   ~20 B
+    total:         5100 → 3100 B (1.65×)
+
+  K-patch entry (had 1888 B, dominated by the 446-element k_patch):
+    k_patch:       446 * 4 B → 446 * 1 B + 8 B scale/offset  (3.93×)
+    total:         1888 → 572 B (3.30×)
+
+Total on apr20 (1980 archive + 10K k_patch):
+  Before: 29.2 MB  (49.9× vs JSON)
+  After:  12.0 MB  (121.6× vs JSON)
+
+u16 b_succ indices (SparseBias):
+  Vocab size 50,257 fits in u16 (max 65,535). Guard added: from_dense()
+  asserts dense.len() <= u16::MAX with a clear message pointing at the
+  bridge format version bump required for larger vocabs.
+  size_bytes() updated to reflect new index size.
+
+u8 k_patch quantization (CompactKPatch):
+  Empirical scan of apr20 k_patch entries: all 446-element vectors have
+  values in [0.6, 1.2] — tight range, not sparse. Per-entry
+  offset + scale (f32 + f32) + u8[N] captures the range with ~1% RMS
+  precision at a fixed resolution. For apr20 the max absolute
+  reconstruction error is < 1e-5 (below printf precision at 5dp).
+
+Empirical eval on apr20 checkpoint:
+  Δ with full compression stack: -0.1297
+  Δ reference (dense JSON):      -0.1312
+  |Δ - Δ_ref|: 0.0015 (well within ±0.02 tolerance, and smaller than
+                      batch-sampling noise observed between 8- and 32-
+                      batch evaluations of the same state)
+
+Retrieval-quality checks (tests/compact_bridge_roundtrip.rs):
+  Fingerprint cos worst drop:  0.000022
+  K-patch max rel error:       0.00000  (exact within float precision)
+  Top-50 B_succ overlap:       98.6% avg, 94.0% min
+
+Projected at 1M-step apr22 scale:
+  Bridge snapshot projected size: ~200 MB (vs ~24 GB dense JSON, 120×)
+  1M-entry Flash archive size: ~6 GB (vs ~720 GB dense, 120×)
+  Fits comfortably on any M1 / Pi / phone.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

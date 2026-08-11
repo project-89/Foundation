@@ -1,0 +1,40 @@
+tree c38ac2388db8158cfdb9480c2a561c8ce5a55270
+parent bf4a17a7173e8eb2e5dc5a485ab6f87797380962
+author Michael <m.sharpe@project89.org> 1779381326 -0700
+committer Michael <m.sharpe@project89.org> 1779381326 -0700
+
+v17.13: 8L×48H + spike-skip + bkt-init-floor (marginal-K defense test)
+
+v17.12 (v9-era stack at 8L×48H, no defenses) DIVERGED catastrophically
+to PPL 1,610,910,848 between step 2000-3000. Spike-skip was OFF (legacy
+default in tripwire launcher) so bad gradients went through unchecked
+and corrupted weights.
+
+This overturned the v17.4-11 mechanism-attribution chain finding:
+the 8L×48H scale is fundamentally spike-prone REGARDLESS of mechanism
+stack. The v17 mechanisms (LM-27/28/29/31, etc.) ablations were probing
+downstream effects of an architectural scaling issue, not the trigger.
+
+May 10 journal §"ROOT CAUSE FOUND — BKT-critical head init produces
+bistable marginal heads" hypothesis becomes load-bearing again:
+  - At 6L×16H = 96 heads, ~3-5 heads sit in K_BKT × [1.0, ~1.1] margin
+  - At 8L×48H = 384 heads, ~12-15 heads sit in the marginal band
+  - Bistable heads fail under training drift; c_elig < τ_PLM so Hebbian
+    never updates them; they stay stuck at init forever
+
+v17.13 tests two defenses on the 8L×48H scale:
+  + --grad-spike-skip-threshold 100  (catch spike events)
+  + --bkt-init-floor-factor 1.3      (start heads at K_BKT × 1.3 = 0.827,
+                                       above bistable margin)
+
+Single config delta vs v17.12. Everything else identical: v9-era
+mechanism stack at 8L × 48H.
+
+Pre-registered success: zero spikes (or caught events with stable PPL)
+→ marginal-K + spike-skip defenses recover 8L×48H scale. Failure:
+divergence > PPL 10000 → deeper architectural instability.
+
+Archived v17.12: lattice_engine/out/v17_12_tripwire_8L48H_step0_DIVERGED/
+v17.12 final state at kill: PPL 1.6 BILLION at step ~2500.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

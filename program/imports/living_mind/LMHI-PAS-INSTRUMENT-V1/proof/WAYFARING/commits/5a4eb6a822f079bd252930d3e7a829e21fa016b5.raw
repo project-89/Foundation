@@ -1,0 +1,35 @@
+tree 507cc9869245265a8d2129a2b6c675c7003ae938
+parent 5610f65f06d71cea59b0e8bb2e802e5d4fb58409
+author Michael <m.sharpe@project89.org> 1777309663 -0700
+committer Michael <m.sharpe@project89.org> 1777309663 -0700
+
+GIT v3-v8 specs + negatives + research scripts (consolidation)
+
+Geometric Intelligence Transfer cross-architecture experiments. Eight
+versions tested (v1-v8), all NEUTRAL or LOSS on the cross-arch transfer
+task. Consolidated as research negative for the GIT paper.
+
+Specs:
+- V4_KV_CRT_SPEC.md: K+V matching with CRT (Procrustes) alignment, 5-arm
+- V5_KV_PCA_CRT_SPEC.md: K+V with PCA-reduced CRT
+- V6_ATTN_OUTPUT_PCA_CRT_SPEC.md: gauge-invariant attn_output matching
+- PARADIGM_GROUNDING_AND_V8_PLAN.md: kinematic-invariant transfer on
+  d_eff coupling manifold (paradigm-correct framing)
+- GIT_NEGATIVES_HANDOFF.md: full negative-results record across v3-v8
+
+Scripts:
+- path_a_v{3..8}_*.py: implementations of each variant
+- experiment_transfer_path_a_pretrained.py: pretrained-student scaffold
+- run_geometric_transfer_*.sh: cloud + local runners
+
+Reading: anatomy can be matched (head structure, K/V activations) but
+the resulting student does not pick up teacher's intelligence at the
+7M HF-dense scale. Anatomy != intelligence at this scale. The paradigm
+view (universal text manifold + per-model gauge) suggests cross-arch
+transfer is a harder problem than match-then-recover; it may require
+training-time intervention, not post-hoc geometric alignment.
+
+Paper draft direction: present GIT as a careful negative-result paper
+documenting what doesn't work and why, rather than over-claiming.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,61 @@
+tree 957b762d6b92201eee4371c1be3d0f39b884d74a
+parent a56541df374c25771b9bbda053773854ae6aa48f
+author Michael <m.sharpe@project89.org> 1776701508 -0700
+committer Michael <m.sharpe@project89.org> 1776701508 -0700
+
+2026-04-20 session: v3 shipping + layer axis + frame-sector inquiry
+
+Handoff document (PARADIGM_HANDOFF_2026_04_20.md): comprehensive load
+for next instance. Reading order tier 1-7, engineering state, open
+questions, v4 plan, verification commands, caveats.
+
+Journal entry (2026-04-20-v3-shipped-frame-sector-inquiry.md): detailed
+record of session experiments with numbers.
+
+Registry updates:
+  MODEL_REGISTRY: Qwen3-8B v2 ceiling + v3 continuous-CLR entries
+    with shipping specs (3.84 GiB / 40.6 t/s for v3, Δ CE breakdown)
+  MASTER: recent highlights updated with v3 + layer axis + Fisher
+    question close; code map updated with compaction.py module and all
+    smokes/probes/experiments from the session
+  CORE_PHYSICS: new section 9e covering v3 validation, layer axis +
+    compaction, Fisher-vs-SVD negative result
+
+Experiment scripts (6 new, session-produced):
+  probe_layer_ceiling_smol.py          escalating-recovery probe
+  experiment_layer_merge_smol.py       pair-merge vs diffuse CLR
+  experiment_residual_bottleneck_smol.py   SVD-basis compression floor
+  experiment_frame_sector_prediction.py    LT-58 SO(d) extrapolation
+  experiment_fisher_rank_per_boundary.py   Fisher/SVD/vMF/BKT observables
+  experiment_fisher_basis_compression.py   Fisher vs SVD — negative result
+
+Key findings this session (summary):
+  1. V3 Qwen3-8B shipped at 3.84 GiB / 40.6 t/s with HALF the Δ CE per
+     prune vs v2 ceiling. Beyond-baseline CE sustained for 500+ prunes
+     before CUDA OOM at iter 137.
+  2. Layer axis integrated as 5th continuous-CLR dimension. Smoke
+     validates CE drift = 0.00 exactly on compaction + save/reload.
+     Layer compaction is GGUF-safe (unlike channel compaction).
+  3. SmolLM2 layer physical ceiling: 6 of 30 layers (20%) at Δ+0.35 CE
+     under escalating recovery. Sandwich structure confirmed.
+  4. Pair-merge via targeted MSE absorption: Δ +0.03. Diffuse CLR
+     on same ablation: Δ −0.18 (beyond-baseline). Diffuse wins cleanly.
+  5. Fisher basis is WRONG for compression. At k=256 on SmolLM2 L16:
+     SVD Δ +0.05 (preserved), Fisher Δ +5.46 (catastrophic). Fisher
+     measures loss curvature, not information content.
+  6. SO(d) extension of LT-58's l*(K) = √(2K) gives astronomical
+     numbers at d=576. Residual isn't in an SO(d) irrep. Wrong
+     observable; sufficient-rank predictor remains open.
+
+Commits from this session (already landed):
+  7b0525c4  Layer axis for continuous-CLR v2 + reapply-after-reject fix
+  a56541df  Layer compaction GGUF-safe + round-trip test
+
+Next actions (v4 target):
+  1. Cross-axis z-score rebalance
+  2. SGD-momentum recovery optimizer (OOM fix)
+  3. v4 launcher with all 5 axes + compaction
+  4. Expected: 15-25% bf16, 3-8 layers removed, 2.8-3.2 GiB / 50+ t/s
+     beating v5 sequential on both metrics
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

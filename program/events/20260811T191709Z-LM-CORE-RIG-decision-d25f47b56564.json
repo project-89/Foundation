@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T19:17:09.006994Z",
+  "branch": "codex/lmformal-pas-v1-2026-08-11",
+  "commit": "aee6b05289ad11987736df0dcfb4a15a110501ac",
+  "content_sha256": "d25f47b565644cc2294de75c85504d987f484c88dd998a877509fc80349175ee",
+  "id": "20260811T191709Z-LM-CORE-RIG-decision-d25f47b56564",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "aee6b05289ad11987736df0dcfb4a15a110501ac",
+    "claim_id": "20260811T191654Z-LMFORMAL-0001-24629dd2",
+    "context_sha256": "f531ae462f9ac08955ebb357f13b09dbd0f5a856c1544f5762acb8dc8f13a3cc",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "exec-lmformal-0001-submit2-20260811",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260811T191626Z-codex-sol-46a63658",
+    "summary": "Submitted exact PAS formal candidate eb252218, independently compiled and reviewed PASS-WITH-PUNCHES. The only hard punch is supported source-import custody before convergence; no claim, rung, adapter, or capability credit.",
+    "work_id": "LMFORMAL-0001",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}

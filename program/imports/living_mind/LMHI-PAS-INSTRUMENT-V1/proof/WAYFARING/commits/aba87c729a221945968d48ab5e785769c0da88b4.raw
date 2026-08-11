@@ -1,0 +1,20 @@
+tree 3ecfee1f83c09ae50e064f19ba22a2928e16671c
+parent df5bea94eda33514682622c5d710e5ca682c9e27
+author Michael <m.sharpe@project89.org> 1778562558 -0700
+committer Michael <m.sharpe@project89.org> 1778562558 -0700
+
+journal: session journal entries 2026-04-28 → 2026-05-07
+
+Add 16 new journal entries + 1 correction-update covering the apr-series
+arc (apr64/65 tinystories A/B, apr66/67 multiband, apr69 projector-online,
+apr77/78 mouth validation milestone, apr-q1 frozen-CLR pivot, apr81 v2,
+apr-q1 v3 mechanism diagnosis) and session signoffs from 2026-04-30 PM
+through 2026-05-07.
+
+Correction to 2026-04-28-l0-head-collapse-finding.md: notes that the
+"96 heads functionally identical" diagnosis used K cos sim instead of
+θ cos sim — heads ARE functionally differentiated when measured on
+settled phase. apr61 L0-tightening intervention was motivated by the
+wrong-observable diagnosis and isn't needed.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

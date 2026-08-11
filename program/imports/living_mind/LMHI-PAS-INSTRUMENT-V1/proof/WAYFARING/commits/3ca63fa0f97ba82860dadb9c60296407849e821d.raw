@@ -1,0 +1,46 @@
+tree 27db3c5c67132937b819b5959ec52a650374a6d4
+parent af3057dc7146ff73e97ee4b347840a6a7bfea214
+author Michael <m.sharpe@project89.org> 1777324603 -0700
+committer Michael <m.sharpe@project89.org> 1777324800 -0700
+
+Flavor B: per-Flash-entry B_succ SGD during sleep windows
+
+Implements §7.2 of papers/drive_system_derivation/DRIVE_SYSTEM.md — the
+canonical L1→L0 reactive channel. During sleep windows (sleep.frozen ==
+true), each Flash entry retrieved by L1's current state runs a small
+SGD step on its B_succ logit-bias toward an L1-target distribution,
+restricted to the entry's existing sparse top-K support.
+
+Mechanism (Eq 7.1):
+  B_succ^(f)(t+1) = B_succ^(f) − η_B · ∇ KL(p_L0 ‖ p_L1-target)
+
+bridge.rs additions:
+- FlavorBStats telemetry struct
+- Bridge::flavor_b_bsucc_sgd: per-entry KL gradient, support-clamped
+- Bridge::apply_k_patch_update_during_sleep: STUB (TODO §7.2 b)
+- softmax_in_place private helper
+- 4 new tests (disabled-when-unfrozen, top-K preservation,
+  KL decrease, eta=0 no-op)
+
+train_metal.rs wiring:
+- TrainArgs: flavor_b (bool, default off), flavor_b_eta (default 1e-4)
+- CLI: --flavor-b, --flavor-b-eta
+- Call site: after Flash retrieval (existing block, line ~4070), gated
+  on args.flavor_b && sleep.frozen && step >= 500. Reuses the
+  retrieve_bsucc_with_indices index_weights for SGD; calls the
+  K-patch stub immediately after.
+- Per-step telemetry: [flavor_b] step=N entries_updated=K
+  mean_grad_l2=X.XX bridge_q_post=Y.YY
+
+L1-target derivation (TODO-marked): currently uses softmax of the
+I_H-weighted aggregate of activated entries' B_succ vectors as the
+consensus prediction. A fuller derivation runs an L1 substep under
+d_q + re-fingerprints, but that requires substantial new infra. The
+proxy is in the right direction (push toward retrieval consensus)
+without blocking on L1-substep machinery.
+
+Build: cargo build --release --features native-metal --bin train_metal
+exits 0. All 293 existing lib tests still pass; 4 new bridge tests
+green.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,35 @@
+tree c6c7b1b0c42c51c8b4c77735e80e786b215fc1f8
+parent cb924be3fb450caeb11d75d545753b47e2e3a1b8
+author Michael <m.sharpe@project89.org> 1776982662 -0700
+committer Michael <m.sharpe@project89.org> 1776982662 -0700
+
+Canonical c_elig-gated reconsolidation (apr31 fix)
+
+CouplingField::consolidate now gates on c_elig > τ_PLM (canonical Hebbian
+per LT-21) instead of K_fast > threshold (apr30 heuristic that excluded
+L1 edges where K_fast typically negative under CLR equilibration).
+
+- Ratchet K_slow toward K_total when K_total > K_slow; skip when K_fast<=0
+- Composes orthogonally with Shannon-CLR: bridges (low c_elig) skipped here
+  and protected per-step by Shannon; intra-cluster (high c_elig) get K_slow
+  locked in → K_intra/K_inter diverges past R_crit → NPD_spec sustains
+- 8 unit tests rewritten for new (c_elig, rate, tau_plm, ...) signature
+- 3 integration tests updated; K_total preservation invariant tested
+- 260/260 tests pass
+
+Other lattice_engine changes wired in:
+- a9.rs: noise_setpoint_frac field on A9Config (default 0.3, configurable)
+- train_metal.rs: CLI flags --alpha-inter, --consolidate-d-frac,
+  --noise-setpoint-frac, --adaptive-k-init, --k-init-floor, plus
+  --consolidation-{rate,threshold,delta-max,k-slow-max,interval};
+  consolidation-threshold default 0.1 → 0.3 (canon τ_PLM)
+- metal_transformer.rs: L0 K_slow/K_fast accessors + consolidate hook
+  (L0 keeps K_fast > threshold gate — works there because L0 attention
+  drives K_fast positive)
+- bin/train.rs, eval_metal_matrix.rs, generate_metal.rs, l1_stress.rs:
+  A9Config struct literal updates for new field
+
+L1_STRUCTURAL_PHYSICS.md §1.3.1 added documenting the canonical gate
+with full derivation, predictions, and session 8 finding.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

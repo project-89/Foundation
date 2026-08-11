@@ -1,0 +1,29 @@
+tree 2c6e7c50f5693c29eb7b087c9b05cfb1cb953e13
+parent d9814dc2b4a52bd7a0208bd87404b09b66a54f87
+author Michael <m.sharpe@project89.org> 1776440033 -0700
+committer Michael <m.sharpe@project89.org> 1776440033 -0700
+
+Model registry: track every model the pipeline has touched
+
+Single source of truth for model measurements, artifacts, and findings.
+Summary table: arch, total/active params, %ordered, artifact sizes, Δ CE,
+decode speeds, status. Per-model entries for detailed context: recipes
+used, known failure modes, scanner quirks, pipeline quirks.
+
+Covers 14 models so far across 4 categories:
+- Production artifacts (v5 base, v10 IT, Qwen3-8B)
+- Measurement-only / scanned (Qwen3.6-35B-A3B, Gemma 4 E4B, Gemma 3 4B)
+- Earlier milestones (Gemma 4 31B, Qwen3-Coder-30B REAP, REAP 21B-it)
+- τ_death calibration set (gpt2, smollm2, openllama-7b, qwen2.5-0.5b)
+
+Includes K_eff damage predictor calibration table showing the law has
+held within <2% prediction error on 4 validated models, with Qwen3.6
+as the 5th prediction target.
+
+Contribution protocol at the bottom: scan first, register entry, update
+when artifact ships or pipeline fails.
+
+Addresses user ask: "maybe we need a model registry where we register
+models we have looked at, log artifacts and findings."
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

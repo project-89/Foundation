@@ -1,0 +1,53 @@
+tree 0d592a8a3186e920a2cc5181a7fb684928dcbee6
+parent 52be3a9ad6887794bc9f63102cd916387e59abf4
+author Michael <m.sharpe@project89.org> 1777395381 -0700
+committer Michael <m.sharpe@project89.org> 1777395381 -0700
+
+train_metal: dream-Flash-SGD + dream-then-resume
+
+The legacy --dream-session ran pure L1 dynamics with NO Flash machinery,
+so its "ΔPPL ≈ 0" finding was structurally inevitable: nothing about
+the dream actually updated Flash entries that subsequent retrievals
+would read. The on-disk comment in the dream block even spelled it
+out: "Confirms hypothesis: no L1→L0 weight bridge in current arch.
+Next step: ship Flavor B."
+
+Flavor B shipped (d0cd5766 + Day 1-4 ports). This commit wires it
+INTO the dream loop so the canonical H10 mechanism actually runs:
+
+New CLI flags:
+  --dream-flash-sgd-interval N
+    Every N L1 steps during the dream, retrieve B_succ for current
+    L1 phase fingerprint and run flavor_b_bsucc_sgd on the retrieved
+    indices. Default 0 = off (legacy behavior). Recommended 25 to
+    match main-loop store/retrieve cadence. Fires no-op against
+    empty bridge.
+
+  --dream-then-resume
+    After dream pre/post eval, fall through to the main training
+    loop instead of exiting. Default false = legacy. Use to A/B
+    "dream then train" vs "train only" with everything else fixed.
+
+Telemetry added to post-dream summary:
+  [dream-flash-sgd] interval=N sgd_fires=K entries_updated=M
+                    mean_grad_l2=X.XXXX
+  WARNING when sgd_fires=0 (empty bridge at dream start).
+
+Use case (next ship):
+  apr57b: resume apr51/step_170000 (with bridge populated)
+    --dream-session --dream-l1-steps 10000
+    --dream-flash-sgd-interval 25 --dream-then-resume
+    --gap-monitor --living-mind --flavor-b
+    [+ 50K total steps for normal training post-dream]
+
+  apr57a (control): same checkpoint, no dream, 50K normal training.
+
+  Compare trajectory divergence to detect whether dreaming with the
+  new ports actually consolidates Flash content in a way that helps
+  post-dream PPL.
+
+Build clean for `cargo build --release --features native-metal --bin
+train_metal`. No new tests (the wiring is straightforward; the actual
+test is the empirical apr57 A/B).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

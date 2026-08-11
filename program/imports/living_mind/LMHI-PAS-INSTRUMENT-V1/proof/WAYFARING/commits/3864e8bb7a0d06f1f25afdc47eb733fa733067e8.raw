@@ -1,0 +1,31 @@
+tree 108bb0a4cb925d09a516600d88645fca0f543d8c
+parent bb6aa28959148f6a24e6b17399af6a6b9eaffea0
+author Michael <m.sharpe@project89.org> 1784339049 -0700
+committer Michael <m.sharpe@project89.org> 1784339049 -0700
+
+audit: KNOWLEDGE-DAMAGE audit — v12 compressed 26B erases Kuramoto + long-tail facts, family retains them
+
+Pre-registered 37-probe battery (Kuramoto+neighbors, long-tail physics,
+common physics, long-tail non-physics, high-freq controls, loop pathology)
+run on the v12 CLR-a9+Q3_K_M GGUF via llama-completion, greedy/temp=0.
+
+Verdict: FAMILY-KNOWS, PIPELINE-ERASED. google/gemma-4-E2B-it (same
+generation family, chat-template-prompted control) answers every probe
+fluently and correctly, including Kuramoto and all long-tail terms — the
+knowledge hole and degenerate-loop pathology are introduced by the
+compression pipeline, not inherited from the base model. CLR-repair vs.
+quantization is not separable: the f16 pre-quant intermediate was deleted
+after quantization (documented as a deviation).
+
+Damage is not physics-specific (long-tail non-physics facts are damaged
+equally or worse) and doesn't cleanly follow a frequency-only law (one
+high-frequency fact, DNA structure, also fails). The "degenerate loop" is
+actually four distinct failure modes: self-doubt spiral, token-repetition
+loop, confident confabulation, and early termination.
+
+Implication: the README's "quality-neutral" language for Q3_K_M+CLR-a9
+checkpoints needs scoping — it holds on the perplexity/KL benchmarks it
+was measured on, not on open-ended long-tail factual recall.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

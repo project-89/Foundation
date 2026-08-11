@@ -1,0 +1,37 @@
+tree 862cdc729f727b43c5f0ab000b6e722df9bdef93
+parent d1e2686fdd8b165886a54c1173bdff7009ae75cf
+author Michael <m.sharpe@project89.org> 1778214427 -0700
+committer Michael <m.sharpe@project89.org> 1778214427 -0700
+
+canon: Phase 2B — FlashPlanExecutor wired into generate_metal inference
+
+generate_metal.rs:
+- New CLI flags:
+  * --canonical-fingerprint, --canonical-fp-layer, --canonical-fp-head
+    (LM-05 canonical retrieval routing; matches train_metal flags)
+  * --flash-plan-enable, --flash-plan-max-active, --flash-plan-retrieve-cooldown,
+    --flash-plan-retrieve-threshold (LM-08 FlashPlanExecutor controls)
+
+Wiring into inference loop:
+- Bridge constructed with use_canonical_fingerprint = args.canonical_fingerprint.
+- theta_capture forced on in canonical mode so per-head L0 theta available.
+- Optional FlashPlanExecutor instantiated when --flash-plan-enable.
+- Per generation step (before inference call):
+  * Maybe-retrieve into the executor when cooldown elapsed AND active set
+    not saturated. Routes through retrieve_bsucc_horizon_canonical_with_indices
+    (canonical mode) or retrieve_bsucc_horizon_with_indices (legacy).
+  * Inject plans whose top_sim ≥ retrieve_threshold.
+  * executor.step() — aggregate per-plan b_succ_horizon[age], advance ages,
+    retire expired plans.
+  * Sum aggregate into existing live_bias (additive composition,
+    Theorem C / LM-13b).
+
+Smoke-tested: generate_metal --canonical-fingerprint --flash-plan-enable
+runs cleanly. Both flags activate (verified via stderr telemetry).
+Generation produces output (Bridge has only legacy entries from apr-q1 v3
+so no canonical plans yet retrieved — confirms cross-mode separation).
+
+Phase 1 + Phase 2A + Phase 2B = full canonical Living Mind storage and
+inference wiring. Ready for cold-init coevolution test.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

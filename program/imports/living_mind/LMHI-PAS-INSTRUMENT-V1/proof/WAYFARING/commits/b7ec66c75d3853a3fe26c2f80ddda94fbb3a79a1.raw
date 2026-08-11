@@ -1,0 +1,45 @@
+tree fbb32662eb771d0e3ed0789abca8e9d87264ac12
+parent 048ec117e94bff89963158f4939a8870e9e053f0
+author Michael <m.sharpe@project89.org> 1776380919 -0700
+committer Michael <m.sharpe@project89.org> 1776380919 -0700
+
+U(t) full 5-of-5: add question pressure + cross-lattice eligibility signals
+
+Extends the L1-steered backprop observability composite from 3-of-5 to
+5-of-5 per LIVING_MIND_V2 §5.2. Log-only; freeze/growth predicates
+still read flash_quality + capital as before.
+
+Signal 4 — persistent question pressure (bsucc.rs):
+  BSuccSteering gains `last_kq_pressure_mean`, populated in generate()
+  as the mean of the raw (pre-normalization) per-node pressure
+  p_i = 1 / (K_i · coh_i + 0.1). Exposed via getter.
+  train_metal.rs tracks a 140-step (one A9' cycle, LT-07) running mean
+  with self-calibrating baseline = running max. f_question is high
+  when pressure is NOT persisting near its observed max.
+
+Signal 5 — cross-lattice eligibility (bridge.rs):
+  Bridge::retrieve_bsucc_with_indices now returns the top fingerprint
+  similarity score as a third tuple value. Both callers in
+  train_metal.rs updated. f_bridge_cos = clamp(top_sim, 0, 1). The
+  top-sim is a practical proxy for §5.2's cos(θ_L1, θ_L0) across the
+  bridge: each archived fingerprint came from a prior L0 state, so
+  cosine against the best match measures L1's alignment with L0
+  geometry the organism has seen before.
+
+Composite:
+  U_3/5 = 1 - f_phase · f_flash · f_cdot           (legacy, still logged)
+  U_5/5 = 1 - f_phase · f_flash · f_cdot · f_question · f_bridge_cos
+
+Logged per step as `U=` and `U5=`. Checkpoint JSONL gains u_confusion_full,
+u_f_question, u_f_bridge_cos, u_kq_press_raw, u_kq_press_max_seen,
+u_bridge_top_sim.
+
+The apr17_race_fix_smoke run is NOT restarted; it continues with the
+3-of-5 binary (primary mission: race-fix validation). 5-of-5 data will
+come from the next run, after race fix verification.
+
+LIVING_MIND_V2 §5.7 status table updated in both crate copy and paper
+copy. Journal addendum documents the extension and the post-apr17
+correlation analysis / rewiring plan.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,25 @@
+tree 5ba1b4c2712bba2278a6de734390af3da63e0cbf
+parent 30faefbdc7400601518d07159aad93a0c991416a
+author Michael <m.sharpe@project89.org> 1784426626 -0700
+committer Michael <m.sharpe@project89.org> 1784426626 -0700
+
+lohe R3: BAND-vs-MODEL — the R2 non-equilibrium channel is NEITHER (MIXED/FRAGILE)
+
+New mid-band cells (sot_v3_hard.py): Qwen2.5-0.5B/Qwen3-nothink/Qwen3-think hard
+arithmetic (acc .403/.444/.458) + SmolLM2-1.7B logic (acc .361, different task).
+R2 receiver protocol imported unchanged (E+H60+F, 3 seeds, hardened confound).
+
+Frozen decisive rule (driven clears bar WHILE its E control FAILS) met by ZERO cells:
+- 3 Qwen arithmetic cells: equilibrium control E itself CONFIRMED at hardened bar
+  (E hard +0.062/+0.202/+0.064) -> CONTAMINATED, driven positives VOID. The drive
+  adds nothing over equilibrium; the stream geometry reads correctness at equilibrium.
+- SmolLM2-1.7B-logic: E clean-FAILS (+0.043) but driven arms fail too (H60 -0.003,
+  F +0.040) -> channel ABSENT. R2's 1.7B channel does NOT survive the task change
+  (logic confound-alone AUC 0.931 = no residual).
+
+Reframe: the correctness read is EQUILIBRIUM stream-legibility gated by the perplexity
+confound (weak confound + resolvable band -> read available, but E captures it), not a
+non-equilibrium channel. R2's headline preserved as honestly narrow (one model x task).
+Named follow-up: does the read beat a static embedding-geometry baseline (no lattice)?
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

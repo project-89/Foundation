@@ -1,0 +1,17 @@
+tree e0e99bf16493d8451768dc9d53f2e7363993a1a1
+parent d5298a763c528d6ba0dc9f31eaec786e8a65d31c
+author Michael <m.sharpe@project89.org> 1780244622 -0600
+committer Michael <m.sharpe@project89.org> 1780244622 -0600
+
+§12.7 variant-ii (l0_phase) follow-up: matched placebo + launcher + parametrized verdict
+
+Adjudication (wf_84758b9c) judged the variant-i INERT a likely FALSE NULL: its 256→1
+random-projection encoding is a lossy shadow indistinguishable from the placebo by
+construction. Variant-ii tests the FAITHFUL encoding — L0's actual canonical-fingerprint
+head phases (encode_phase_seq_drive, already present). Adds encode_phase_seq_drive_shuffled
+(matched l0_phase placebo) + l0_phase_shuffle dispatch in train_metal/generate_metal.
+Launcher l0_grounding_phase_2026-05-31 (A/A2/B=l0_phase/D=l0_phase_shuffle, 3 seeds,
+corrected R0 binary). Verdict + reanalyze scripts parametrized to take a run dir.
+451 lib tests pass; both new paths smoke-clean.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

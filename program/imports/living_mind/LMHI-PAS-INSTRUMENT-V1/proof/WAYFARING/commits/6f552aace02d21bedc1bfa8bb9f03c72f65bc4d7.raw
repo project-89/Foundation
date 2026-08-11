@@ -1,0 +1,58 @@
+tree 71bcdeddc65eab2cee4b26e55cd4181ad4a62f1c
+parent a486423dc8ae000a26e1d438fd0f1006b0226703
+author Michael <m.sharpe@project89.org> 1777678378 -0700
+committer Michael <m.sharpe@project89.org> 1777678378 -0700
+
+apr85 Flash ablation + apr84 memory recall null result
+
+apr85 (Diagnostic B): same setup as apr83 with all three Flash
+weights set to 0 (--flash-fp/pos/tilt-weight 0). Result is outcome
+(b) from the launcher's pre-registered table:
+
+  ARM B PPL:       21.74 → 19.08  (-12.2%, MORE predictable)
+  ARM B distinct-2: 0.577 → 0.555  (-3.8%, slightly less varied)
+  ARM B max 4-gram: 10.3 → 10.7    (+3.9%, slightly more repetition)
+
+Removing Flash makes ARM B MORE concentrated, not less. Flash was
+contributing modest predictability AND modest variety, but neither
+substantially. The diversity ceiling at apr51 saturation lives in
+K_Q + projector + accumulator, NOT Flash. Flash retrieval naturally
+finds entries similar to current state (fingerprint matching), so
+it reinforces dominant attractors rather than pulling away.
+
+apr84 memory recall test (5 trials × [Fact] [Distractor] [Probe]
+with fact pushed past L0's 128-token window): both arms fail to
+recall the expected token in all completed trials. Neither L0-only
+nor L0+L1 produces the fact-specific token. Outcome (c): no
+incidental memory recall without task-specific training. The L1
+substrate may encode the fact in continuous state, but the mouth's
+projector has no learned mapping from gap-state to fact-token. This
+validates Phase 1.g (question externalization + teacher loop) as
+the necessary mechanism — capacity exists in the substrate but
+needs supervised training to project onto specific tokens.
+
+Architectural picture after apr82-85 + apr84:
+  - L1 contributes meaningful trajectory motion (apr82, validated)
+  - L1's contribution beats L0 on oracle PPL by 50-67% (apr82, 83, 85)
+  - But: long-horizon generation cycles through finite attractor set
+    (apr83, diversity drops from 0.829 to 0.577 at distinct-2)
+  - Flash isn't the bottleneck (apr85, ablation shows minimal change)
+  - Substrate's NPD ~5 saturation IS the bottleneck
+  - No incidental memory recall (apr84, both arms fail)
+
+Path forward unchanged: get apr81 v2 to saturation on AutoMath,
+re-run apr82/83/84/85 measurements there. If richer corpus produces
+richer attractors AND broader vocab usage AND incidental memory,
+the architectural claim is fully validated. Otherwise we know
+exactly which mechanisms need work.
+
+Files:
+  journal/2026-05-01-apr82-l1-divergence-milestone.md  — added
+                                                          apr85 +
+                                                          apr84
+                                                          sections
+  scripts/launch_apr85_flash_ablation.sh                — Flash
+                                                          ablation
+                                                          launcher
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

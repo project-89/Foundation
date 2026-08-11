@@ -1,0 +1,41 @@
+tree 027737c232cf86a6a0f3ee2baeef5d1c81b06655
+parent 46e1c7230653d983cfaaf7ca11b680d6522bd1ca
+author Michael <m.sharpe@project89.org> 1779323963 -0700
+committer Michael <m.sharpe@project89.org> 1779323963 -0700
+
+v17.4 launch: --a9pp-canonical attribution variant + LM-31 v17.3 result logged
+
+v17.3 ran 7900/500K steps before being killed and delivered a NEGATIVE result
+on the parallel.rs Langevin-fix-alone hypothesis:
+
+  Spike rate:    862 skips / 7889 steps = ~10.9% (vs v17.2 baseline ~7%)
+  Spike source:  L0.o_weight (v17.2) → L0.o_bias (v17.3) — shifted but persistent
+  per_head_noise: unchanged at 4.0-4.4 on top heads (expected — parallel.rs
+                  Langevin fix targets L1 substrate noise path, not L0 per-head
+                  A9 which was always correct in a9.rs)
+
+The parallel.rs Langevin sum-rule fix shipped in 899db42d is mathematically
+unambiguous and stays in canon, but it is NOT the lever that reduces the
+v17.x L0 spike pattern. v17.3 killed at step 7900, archived to:
+  lattice_engine/out/v17_3_langevin_only_step005000_archived/
+
+v17.4 launched 17:37:31 PDT as the second attribution variant: v17.3 config
++ --a9pp-canonical (LM-31 surgery active on L0 per-head A9 controllers, NOISE
+phase D = d_low + d_topology per LT-03 §2.4 frozen-L0 prescription).
+
+Single config delta vs v17.3: --a9pp-canonical flag.
+
+Pre-registered v17.4 success criterion: spike rate < 0.5% sustained past
+step 5000 = LM-31 VALIDATED at production scale (PROPOSED → VALIDATED).
+
+Pre-registered v17.4 failure criterion: spike rate > 5% past step 5000 =
+LM-31 does not fix L0 spike pattern; escalate to non-noise spike sources
+(Kuramoto integration backward at 50 substeps × 8 layers, K-patch reinjection
+feedback loop, B_succ accumulator SGD, auxiliary loss gradient pathways).
+
+ETA to first attribution check: ~30-60 min wall.
+
+LM-31 canon entry updated with both v17.3 (negative) and v17.4 (under-test)
+result rows in the promotion log.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
