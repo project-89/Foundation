@@ -1,6 +1,223 @@
 {
   "$schema": "intake.schema.json",
-  "schema_version": 1,
   "id": "LM-INTAKE-REGISTRY",
-  "records": []
+  "records": [
+    {
+      "action_authorized": false,
+      "atoms": [
+        {
+          "id": "LMINTAKE-0001-A01",
+          "kind": "negative_scope",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "LEARNING",
+              "RETENTION",
+              "TEMPORAL",
+              "THOUGHT"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6631,
+              "byte_start": 0,
+              "sha256": "6f1c8966b38961224f150c2c4238eec619d6a772c43a9de9e04e04aef711bc82"
+            }
+          ],
+          "text": "Growth has been demonstrated only in fragments; an integrated growing Living Mind has not yet been established."
+        },
+        {
+          "id": "LMINTAKE-0001-A02",
+          "kind": "design_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "ARCHIVE",
+              "LEARNING",
+              "RETENTION",
+              "TEMPORAL",
+              "THOUGHT"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6631,
+              "byte_start": 0,
+              "sha256": "6f1c8966b38961224f150c2c4238eec619d6a772c43a9de9e04e04aef711bc82"
+            }
+          ],
+          "text": "Use a seven-step growth ladder: adaptation, learning, retention, cumulative growth, revision, transfer, and self-directed growth; the first four are the minimum careful threshold for saying the organism can grow."
+        },
+        {
+          "id": "LMINTAKE-0001-A03",
+          "kind": "design_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "LEARNING",
+              "RETENTION",
+              "TEMPORAL",
+              "WORLD"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6631,
+              "byte_start": 0,
+              "sha256": "6f1c8966b38961224f150c2c4238eec619d6a772c43a9de9e04e04aef711bc82"
+            }
+          ],
+          "text": "The Nursery Growth Gate starts from one frozen naive mind, learns distinctions through action and consequences, survives save/termination/restart, learns a second set without destroying the first, selectively revises one changed relationship, and transfers old plus new learning to a novel recombination."
+        },
+        {
+          "id": "LMINTAKE-0001-A04",
+          "kind": "control",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "LEARNING",
+              "RETENTION",
+              "TEMPORAL",
+              "WORLD"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6631,
+              "byte_start": 0,
+              "sha256": "6f1c8966b38961224f150c2c4238eec619d6a772c43a9de9e04e04aef711bc82"
+            }
+          ],
+          "text": "Required controls include frozen plasticity, memory reset, shuffled outcome, disabled external lookup, answer-leak corruption, relevant-carrier ablation, disabled maintenance, restart from the pre-learning checkpoint, independent replay, and independent review."
+        },
+        {
+          "id": "LMINTAKE-0001-A05",
+          "kind": "design_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "EAR",
+              "LANGUAGE",
+              "MOUTH"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6631,
+              "byte_start": 0,
+              "sha256": "6f1c8966b38961224f150c2c4238eec619d6a772c43a9de9e04e04aef711bc82"
+            }
+          ],
+          "text": "Attach a frozen language model as a removable ear and mouth only after cumulative nonverbal growth works; train mappings between language observations and the organism own state without initially changing language-model weights."
+        },
+        {
+          "id": "LMINTAKE-0001-A06",
+          "kind": "risk",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [
+              "AGENCY",
+              "WORLD"
+            ],
+            "rung_ids": [],
+            "work_ids": [
+              "LMWORK-0014"
+            ]
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 6631,
+              "byte_start": 0,
+              "sha256": "6f1c8966b38961224f150c2c4238eec619d6a772c43a9de9e04e04aef711bc82"
+            }
+          ],
+          "text": "After the gate, deploy only as a shadow apprentice with no initial action authority; bounded tools must be earned through Hermes while Foundation remains the research court and Psyche preserves person-scoped continuity and consent."
+        }
+      ],
+      "authority": "user_supplied_unadjudicated",
+      "credit": false,
+      "execution_authorized": false,
+      "id": "LMINTAKE-0001",
+      "recorded_at": "2026-08-11T03:16:36.059537Z",
+      "recorded_by": {
+        "actor": "codex-sol",
+        "claim_id": "20260811T031536Z-LMWORK-0014-6937202b",
+        "execution_id": "nursery-intake-acceptance-20260811",
+        "session": "20260811T024758Z-codex-sol-09eb422e",
+        "work_id": "LMWORK-0014"
+      },
+      "source": {
+        "bytes": 6631,
+        "commit": "6ffeebb22b5c4ade17baad60ee7b44a35d2a5cc8",
+        "git_blob_oid": "189314c9d7702d297245ea86adad22121247527d",
+        "path": "experiments/lm_core/intake/NURSERY_GROWTH_GATE_PROPOSAL_2026-08-10.md",
+        "provenance_label": "user_supplied",
+        "repository": "FOUNDATION",
+        "sha256": "6f1c8966b38961224f150c2c4238eec619d6a772c43a9de9e04e04aef711bc82",
+        "tree": "1f4d174466058b0b59949ce018e142294cef88bc"
+      },
+      "status": "queued_for_human_scoping",
+      "summary": "A proposed Nursery Growth Gate defines the first honest threshold for an integrated Living Mind that can grow: one persistent organism must acquire, retain, combine, revise, and transfer experience under causal controls before language or action authority is attached.",
+      "supplied_answer_risks": [
+        "External lookup, pristine answers, and answer-bearing scorer state must be unavailable to the organism and its learner.",
+        "The pass sentence and expected changed relationship must not enter observations, cues, memory, or decoder inputs.",
+        "Transfer items, controls, stopping rules, and scoring thresholds must be frozen before scoring episodes."
+      ]
+    }
+  ],
+  "schema_version": 1
 }
