@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-11T07:53:09.860757Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "25497ecee40c55968abab2d8acdc89cdc4e29162",
+  "content_sha256": "4fea71884aaf9aea2bb86dd0c39ecabf96af082efc77045ed53b4514d813fc0c",
+  "id": "20260811T075309Z-LM-CORE-RIG-decision-4fea71884aaf",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "25497ecee40c55968abab2d8acdc89cdc4e29162",
+    "claim_id": "20260811T075254Z-LMWORK-0021-35ebe962",
+    "context_sha256": "d89aa86774b0ba9618b76237357fb9d4f50ae3e305053f516b6f9d093d1e7351",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "block-formal-executor-repair-v2-20260811",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "builder",
+    "session": "20260811T073142Z-codex-retention-builder-v1-4-c2531c01",
+    "summary": "Focused and full tests passed, but fresh adversarial review found two remaining blockers: pathname presence is not broker authorship against a same-UID writer, and the real Lean provenance probe cannot import newly compiled candidate modules because no sealed olean tree is produced. Preserve all passing defenses; successor must add worker-unavailable attestation and real multi-source olean execution.",
+    "work_id": "LMWORK-0021",
+    "worker_status": "blocked"
+  },
+  "schema_version": 1
+}
