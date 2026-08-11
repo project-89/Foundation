@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T21:15:16.849067Z",
+  "branch": "codex/lm-grounded-symbol-contract-v1-2026-08-11",
+  "commit": "64b7d683d57dea23ec5a66f6d8e62eec18515c74",
+  "content_sha256": "e67262177e8a56afd00cddedb183302b2323e0206672e74984a6a0fa14714163",
+  "id": "20260811T211516Z-LM-CORE-RIG-decision-e67262177e8a",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "64b7d683d57dea23ec5a66f6d8e62eec18515c74",
+    "claim_id": "20260811T202633Z-LMWORK-0017-807b3f8d",
+    "context_sha256": "306cc31b59f331b837d0417e04584290e84d29514658e324f232d10d7956e659",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "exec-lmwork-0017-20260811",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260811T202553Z-codex-sol-471a678a",
+    "summary": "Authored grounded-symbol conditional contract v1 only; exact SHA-256 5efc2639eb3048211387cd6781cff53bc2620713219187f9cd892a5653f63341, 59153 bytes, 1224 lines; three hostile precommit review generations closed supplied-answer, enumerative-composition, post-hoc-equivalence, revision-locality, effect-order, and surface-provenance defects; final fresh review PASS; no Lean theorem, runner, seed, experiment, evidence, integration, rung, or capability credit.",
+    "work_id": "LMWORK-0017",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
