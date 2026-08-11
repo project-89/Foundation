@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T20:17:40.806419Z",
+  "branch": "codex/lm-nursery-prereg-v1-2026-08-11",
+  "commit": "098de1a2da9c802c92f143ab16598ccf3f44e898",
+  "content_sha256": "52a039aea521b466ee9a9b2d7a1119e27a828386879351ba19854c88d3528ae7",
+  "id": "20260811T201740Z-LM-CORE-RIG-handoff-52a039aea521",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T201700Z-LM-CORE-RIG-handoff-41732aed9ea2.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Use a distinct clean worktree at exact review-introduction commit 098de1a2... for a fresh adjudicator session; then preserve and merge the handoff-event branch."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T201712Z-fresh-lm-core-evidence-adjudicator-dcbae038",
+    "status": "failed",
+    "summary": "Adjudication did not run: the exact-review command requires a clean worktree, while the closed referee handoff event was intentionally uncommitted to avoid advancing HEAD. No registry or adjudication event mutation occurred.",
+    "validation": [
+      "lm-work-adjudicate stopped before mutation with clean-worktree error."
+    ]
+  },
+  "schema_version": 1
+}
