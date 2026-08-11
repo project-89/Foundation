@@ -38,8 +38,8 @@ never decide truth, status, credit, or permission.
 
 The local stdio MCP facade is documented at
 [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
-Its eight tools broker bounded reads, literal search, text patches, a
-journaled creditless work submission, and `registered_run`, which can seal but
+Its nine tools broker bounded reads, literal search, text patches, source-bound
+creditless intake, a journaled creditless work submission, and `registered_run`, which can seal but
 cannot execute one exact registered command. Execution belongs to the separate
 trusted Docker supervisor: it accepts only the sealed request, rechecks the
 authority tree and input blobs, applies the reviewed confinement projection,
@@ -53,7 +53,7 @@ Living Mind research is paused while the multi-agent operating spine is sealed.
 No new experiment or formalization should start from prose memory, a provider
 session, or a side repository. The current stabilization order is:
 
-1. exercise and independently review the eight-tool broker and confined
+1. exercise and independently review the nine-tool broker and confined
    executor canary;
 2. preserve distinct submission, review, adjudication, and evidence-admission
    surfaces;
@@ -155,6 +155,13 @@ and defines the small-file contract for parallel Lean exploration. It is a
 design queue, never a status ledger. Registered work, compiled Lean, evidence,
 and lifecycle records remain the only sources of authority.
 
+Ideas that must be preserved without becoming work or evidence live in
+[`program/living_mind/intake.json`](program/living_mind/intake.json). The
+broker derives their source commit/tree/blob, span hashes, recorder identity,
+and immutable zero-credit ceiling. The Nursery Growth Gate proposal is the
+first acceptance case for that seam; its source remains an unadjudicated design
+proposal until a human deliberately scopes separate work.
+
 [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) is legacy background for the wider
 program, not the current Living Mind operating procedure. This doorway and the
 [`command-center contract`](experiments/lm_core/command_center/README.md) are
@@ -169,7 +176,9 @@ command be sealed, but the separately installed trusted supervisor alone may
 execute it. Review and adjudication are trusted coordinator operations and are
 never worker self-service; promotion remains a distinct lifecycle decision.
 
-1. **Coordinator registration.** Search the central evidence and all-ref audit,
+1. **Intake or coordinator registration.** “Capture this” appends a creditless,
+   source-bound intake record and stops. “Register this research question” is a
+   separate human decision. Before registration, search the central evidence and all-ref audit,
    then register one question, its dependencies, scopes, concurrency class,
    falsifier, and stop conditions. Duplicate work is a registry error, not a
    chat-discovery problem.
@@ -177,7 +186,7 @@ never worker self-service; promotion remains a distinct lifecycle decision.
    session and injects its immutable `FOUNDATION_SESSION_ID`; the constrained
    worker claims one ready question on that existing session and receives a
    content-addressed context bundle. In strict worker mode it uses only the
-   eight MCP tools documented in
+   nine MCP tools documented in
    [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md);
    it receives no ambient shell or filesystem authority.
 3. **Preregister, then build.** Scientific protocols land alone before their

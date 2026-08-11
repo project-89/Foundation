@@ -24,6 +24,7 @@ TOOLS = (
     "mcp__foundation_living_mind__foundation_status",
     "mcp__foundation_living_mind__experiment_context",
     "mcp__foundation_living_mind__work_claim",
+    "mcp__foundation_living_mind__intake_record",
     "mcp__foundation_living_mind__source_read",
     "mcp__foundation_living_mind__source_search",
     "mcp__foundation_living_mind__patch_apply",

@@ -18,6 +18,7 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 EXPECTED_TOOLS = [
     "experiment_context",
     "foundation_status",
+    "intake_record",
     "patch_apply",
     "registered_run",
     "source_read",

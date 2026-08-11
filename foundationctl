@@ -48,6 +48,8 @@ LM_EVIDENCE_PATH = PROGRAM / "living_mind" / "evidence.json"
 LM_EVIDENCE_SCHEMA_PATH = PROGRAM / "schema" / "living_mind_evidence.schema.json"
 LM_WORK_REGISTRY_PATH = PROGRAM / "living_mind" / "work_registry.json"
 LM_WORK_REGISTRY_SCHEMA_PATH = PROGRAM / "living_mind" / "work_registry.schema.json"
+LM_INTAKE_PATH = PROGRAM / "living_mind" / "intake.json"
+LM_INTAKE_SCHEMA_PATH = PROGRAM / "living_mind" / "intake.schema.json"
 LM_MECHANISMS_PATH = ROOT / "experiments" / "lm_core" / "mechanisms.json"
 LM_WORK_SLOTS_PATH = (
     ROOT / "experiments" / "lm_core" / "command_center" / "work_slots.py"
@@ -134,8 +136,18 @@ LM_BROKER_RELEASE_PATHS = (
     "program/events",
     "program/living_mind/work_registry.json",
 )
+LM_BROKER_INTAKE_PATH = "program/living_mind/intake.json"
+LM_BROKER_OWNED_PATHS = (*LM_BROKER_RELEASE_PATHS, LM_BROKER_INTAKE_PATH)
 LM_WORK_REGISTER_BATCH_MAX_RECORDS = 16
 LM_WORK_REGISTER_BATCH_MAX_BYTES = 1024 * 1024
+LM_INTAKE_PROPOSAL_MAX_BYTES = 512 * 1024
+LM_INTAKE_ATOM_KINDS = {
+    "observation", "hypothesis", "design_proposal", "formalization_proposal",
+    "control", "risk", "duplicate", "contradiction", "negative_scope",
+}
+LM_INTAKE_PROVENANCE_LABELS = {
+    "user_supplied", "agent_observation", "external_source", "historical_import",
+}
 
 # Exact cutover for the committed-referee-report invariant. Earlier immutable
 # referee events predate report-first commits; event time alone cannot be used
@@ -872,6 +884,10 @@ def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
             raise ValueError(f"duplicate JSON key {key!r}")
         result[key] = value
     return result
+
+
+def reject_non_finite_json(value: str) -> Any:
+    raise ValueError(f"non-finite JSON number {value!r}")
 
 
 def read_json(path: Path) -> Any:
@@ -4768,6 +4784,365 @@ def living_mind_source_object_errors(source: Any, label: str) -> list[str]:
     return errors
 
 
+def living_mind_intake_validation_errors(
+    registry: Any,
+    schema: dict[str, Any],
+    architecture: dict[str, Any],
+    claims: dict[str, dict[str, Any]],
+    proof_decls: dict[str, str],
+    work_registry: dict[str, Any],
+) -> list[str]:
+    """Validate the creditless intake ledger and every immutable source span.
+
+    Intake is deliberately not evidence.  This validator binds what was said,
+    who recorded it, and where it may belong while structurally refusing every
+    credit, execution, or action-authority bit.
+    """
+    label = str(LM_INTAKE_PATH.relative_to(ROOT))
+    errors = schema_errors(registry, schema, label)
+    if not isinstance(registry, dict):
+        return sorted(set(errors))
+    expected_root = {"$schema", "schema_version", "id", "records"}
+    if set(registry) != expected_root:
+        errors.append(
+            f"{label}: registry fields differ: missing={sorted(expected_root - set(registry))} "
+            f"extra={sorted(set(registry) - expected_root)}"
+        )
+    if (
+        registry.get("$schema") != "intake.schema.json"
+        or registry.get("schema_version") != 1
+        or registry.get("id") != "LM-INTAKE-REGISTRY"
+    ):
+        errors.append(f"{label}: registry identity/version is not the frozen v1 contract")
+    records = registry.get("records")
+    if not isinstance(records, list):
+        return sorted(set(errors + [f"{label}: records must be an array"]))
+
+    organ_ids = {
+        row.get("id") for row in architecture.get("organs", [])
+        if isinstance(row, dict) and isinstance(row.get("id"), str)
+    }
+    rung_ids = {
+        rung.get("id")
+        for organ in architecture.get("organs", []) if isinstance(organ, dict)
+        for rung in organ.get("experiment_ladder", []) if isinstance(rung, dict)
+        if isinstance(rung.get("id"), str)
+    }
+    rung_owner = {
+        rung.get("id"): organ.get("id")
+        for organ in architecture.get("organs", []) if isinstance(organ, dict)
+        for rung in organ.get("experiment_ladder", []) if isinstance(rung, dict)
+        if isinstance(rung.get("id"), str) and isinstance(organ.get("id"), str)
+    }
+    work_ids = set(living_mind_work_index(work_registry))
+    known_relation_ids: set[str] = set()
+    observed_record_ids: list[str] = []
+    previous_time: dt.datetime | None = None
+    record_fields = {
+        "id", "recorded_at", "recorded_by", "source", "authority", "credit",
+        "action_authorized", "execution_authorized", "status", "summary", "atoms",
+        "supplied_answer_risks",
+    }
+    atom_fields = {
+        "id", "kind", "text", "source_spans", "mapping_suggestions", "relations",
+    }
+    mapping_fields = {
+        "organ_ids", "rung_ids", "claim_ids", "formal_declarations", "work_ids",
+    }
+    relation_fields = {"duplicate_of", "contradicts"}
+    source_fields = {
+        "repository", "commit", "tree", "path", "git_blob_oid", "sha256", "bytes",
+        "provenance_label",
+    }
+    recorder_fields = {"actor", "session", "work_id", "claim_id", "execution_id"}
+
+    for record_index, record in enumerate(records):
+        record_label = f"{label}.records[{record_index}]"
+        expected_id = f"LMINTAKE-{record_index + 1:04d}"
+        if not isinstance(record, dict):
+            errors.append(f"{record_label}: record must be an object")
+            continue
+        if set(record) != record_fields:
+            errors.append(f"{record_label}: record fields differ from the frozen contract")
+        record_id = record.get("id")
+        observed_record_ids.append(record_id)
+        if record_id != expected_id:
+            errors.append(f"{record_label}: id must be the sequential value {expected_id}")
+        try:
+            recorded_at = parse_time(record.get("recorded_at", ""))
+            if previous_time is not None and recorded_at < previous_time:
+                errors.append(f"{record_label}: recorded_at moves backwards")
+            previous_time = recorded_at
+        except (TypeError, ValueError):
+            errors.append(f"{record_label}: recorded_at is not an RFC3339 date-time")
+        recorder = record.get("recorded_by")
+        if not isinstance(recorder, dict) or set(recorder) != recorder_fields:
+            errors.append(f"{record_label}: recorded_by fields differ from the frozen contract")
+        else:
+            for field in recorder_fields:
+                if not isinstance(recorder.get(field), str) or not recorder[field].strip():
+                    errors.append(f"{record_label}: recorded_by.{field} must be nonblank")
+            if recorder.get("work_id") not in work_ids:
+                errors.append(f"{record_label}: recorded_by.work_id is not registered")
+        if (
+            record.get("authority") != "user_supplied_unadjudicated"
+            or record.get("credit") is not False
+            or record.get("action_authorized") is not False
+            or record.get("execution_authorized") is not False
+            or record.get("status") != "queued_for_human_scoping"
+        ):
+            errors.append(f"{record_label}: intake authority or promotion ceiling was altered")
+        summary = record.get("summary")
+        if not isinstance(summary, str) or not summary.strip() or len(summary.encode("utf-8")) > 32768:
+            errors.append(f"{record_label}: summary must contain 1..32768 UTF-8 bytes")
+        risks = record.get("supplied_answer_risks")
+        if not isinstance(risks, list):
+            errors.append(f"{record_label}: supplied_answer_risks must be a unique array")
+        else:
+            if any(
+                not isinstance(item, str) or not item.strip() or len(item.encode("utf-8")) > 4096
+                for item in risks
+            ):
+                errors.append(f"{record_label}: supplied_answer_risks contains invalid text")
+            elif risks != sorted(set(risks)):
+                errors.append(f"{record_label}: supplied_answer_risks must be sorted and unique")
+
+        source = record.get("source")
+        source_bytes: bytes | None = None
+        if not isinstance(source, dict) or set(source) != source_fields:
+            errors.append(f"{record_label}: source fields differ from the frozen contract")
+        else:
+            if source.get("repository") != "FOUNDATION":
+                errors.append(f"{record_label}: intake v1 accepts only FOUNDATION source bytes")
+            if source.get("provenance_label") not in LM_INTAKE_PROVENANCE_LABELS:
+                errors.append(f"{record_label}: invalid provenance_label")
+            commit = source.get("commit")
+            if isinstance(commit, str) and commit_exists(commit):
+                expected_tree = run_git("rev-parse", f"{commit}^{{tree}}", check=False)
+                if source.get("tree") != expected_tree:
+                    errors.append(f"{record_label}: source tree does not match source commit")
+                source_bytes = committed_file_bytes(commit, str(source.get("path", "")))
+                if source_bytes is not None:
+                    if not 1 <= len(source_bytes) <= 4 * 1024 * 1024:
+                        errors.append(f"{record_label}: source must contain 1..4194304 bytes")
+                    try:
+                        source_bytes.decode("utf-8", errors="strict")
+                    except UnicodeDecodeError:
+                        errors.append(f"{record_label}: source must be UTF-8 text")
+            errors.extend(living_mind_source_object_errors(source, f"{record_label}.source"))
+
+        atoms = record.get("atoms")
+        if not isinstance(atoms, list) or not 1 <= len(atoms) <= 99:
+            errors.append(f"{record_label}: atoms must contain 1..99 entries")
+            atoms = []
+        atom_ids: list[Any] = []
+        for atom_index, atom in enumerate(atoms):
+            atom_label = f"{record_label}.atoms[{atom_index}]"
+            expected_atom_id = f"{expected_id}-A{atom_index + 1:02d}"
+            if not isinstance(atom, dict):
+                errors.append(f"{atom_label}: atom must be an object")
+                continue
+            if set(atom) != atom_fields:
+                errors.append(f"{atom_label}: atom fields differ from the frozen contract")
+            atom_id = atom.get("id")
+            atom_ids.append(atom_id)
+            if atom_id != expected_atom_id:
+                errors.append(f"{atom_label}: id must be the sequential value {expected_atom_id}")
+            if atom.get("kind") not in LM_INTAKE_ATOM_KINDS:
+                errors.append(f"{atom_label}: invalid atom kind")
+            text = atom.get("text")
+            if not isinstance(text, str) or not text.strip() or len(text.encode("utf-8")) > 16384:
+                errors.append(f"{atom_label}: text must contain 1..16384 UTF-8 bytes")
+            spans = atom.get("source_spans")
+            span_keys: list[tuple[int, int]] = []
+            if not isinstance(spans, list) or not spans:
+                errors.append(f"{atom_label}: source_spans must be nonempty")
+                spans = []
+            for span_index, span in enumerate(spans):
+                span_label = f"{atom_label}.source_spans[{span_index}]"
+                if not isinstance(span, dict) or set(span) != {"byte_start", "byte_end", "sha256"}:
+                    errors.append(f"{span_label}: malformed source span")
+                    continue
+                start, end = span.get("byte_start"), span.get("byte_end")
+                if (
+                    not isinstance(start, int) or isinstance(start, bool)
+                    or not isinstance(end, int) or isinstance(end, bool)
+                    or start < 0 or end <= start
+                    or source_bytes is None or end > len(source_bytes)
+                ):
+                    errors.append(f"{span_label}: byte bounds do not select committed source bytes")
+                    continue
+                span_keys.append((start, end))
+                if hashlib.sha256(source_bytes[start:end]).hexdigest() != span.get("sha256"):
+                    errors.append(f"{span_label}: span SHA-256 does not match committed source bytes")
+            if span_keys != sorted(set(span_keys)):
+                errors.append(f"{atom_label}: source spans must be sorted and unique")
+
+            mapping = atom.get("mapping_suggestions")
+            if not isinstance(mapping, dict) or set(mapping) != mapping_fields:
+                errors.append(f"{atom_label}: mapping_suggestions fields differ")
+            else:
+                allowed_by_field = {
+                    "organ_ids": organ_ids,
+                    "rung_ids": rung_ids,
+                    "claim_ids": set(claims),
+                    "formal_declarations": set(proof_decls),
+                    "work_ids": work_ids,
+                }
+                for field, allowed in allowed_by_field.items():
+                    values = mapping.get(field)
+                    if not isinstance(values, list) or values != sorted(set(values)):
+                        errors.append(f"{atom_label}: mapping {field} must be sorted and unique")
+                    elif any(not isinstance(value, str) or value not in allowed for value in values):
+                        errors.append(f"{atom_label}: mapping {field} contains an unknown id")
+                mapped_organs = set(mapping.get("organ_ids", []))
+                missing_owners = sorted({
+                    rung_owner[rung_id]
+                    for rung_id in mapping.get("rung_ids", [])
+                    if rung_id in rung_owner and rung_owner[rung_id] not in mapped_organs
+                })
+                if missing_owners:
+                    errors.append(
+                        f"{atom_label}: mapped rungs require their owning organs {missing_owners}"
+                    )
+
+            relations = atom.get("relations")
+            if not isinstance(relations, dict) or set(relations) != relation_fields:
+                errors.append(f"{atom_label}: relations fields differ")
+            else:
+                for field in relation_fields:
+                    values = relations.get(field)
+                    if not isinstance(values, list) or values != sorted(set(values)):
+                        errors.append(f"{atom_label}: relation {field} must be sorted and unique")
+                    elif any(value not in known_relation_ids for value in values):
+                        errors.append(f"{atom_label}: relation {field} must reference an earlier intake id")
+                if atom.get("kind") == "duplicate" and not relations.get("duplicate_of"):
+                    errors.append(f"{atom_label}: duplicate atom requires duplicate_of")
+                if atom.get("kind") == "contradiction" and not relations.get("contradicts"):
+                    errors.append(f"{atom_label}: contradiction atom requires contradicts")
+            if isinstance(atom_id, str):
+                known_relation_ids.add(atom_id)
+        if (
+            any(not isinstance(atom_id, str) for atom_id in atom_ids)
+            or atom_ids != sorted(atom_ids)
+            or len(atom_ids) != len(set(atom_ids))
+        ):
+            errors.append(f"{record_label}: atom ids must be sorted and unique")
+        if isinstance(record_id, str):
+            known_relation_ids.add(record_id)
+
+    if (
+        any(not isinstance(record_id, str) for record_id in observed_record_ids)
+        or observed_record_ids != sorted(observed_record_ids)
+        or len(observed_record_ids) != len(set(observed_record_ids))
+    ):
+        errors.append(f"{label}: record ids must be sorted and unique")
+    return sorted(set(errors))
+
+
+def living_mind_intake_event_binding_errors(
+    events: dict[str, dict[str, Any]],
+    registry: dict[str, Any],
+    work_registry: dict[str, Any],
+) -> list[str]:
+    """Require one immutable, creditless decision receipt per intake record."""
+    errors: list[str] = []
+    records = {
+        row.get("id"): row
+        for row in registry.get("records", [])
+        if isinstance(row, dict) and isinstance(row.get("id"), str)
+    }
+    work_index = living_mind_work_index(work_registry)
+    bound: dict[str, list[dict[str, Any]]] = {record_id: [] for record_id in records}
+    required_payload = {
+        "session", "role", "decision", "record_id", "record_sha256", "work_id",
+        "claim_id", "execution_id", "context_sha256", "authority_commit",
+        "authority_tree", "source_path", "source_git_blob_oid", "source_sha256",
+        "source_bytes", "credit", "action_authorized", "execution_authorized",
+    }
+    for event in events.values():
+        payload = event.get("payload", {})
+        if (
+            event.get("kind") != "decision"
+            or not isinstance(payload, dict)
+            or payload.get("decision") != "record_living_mind_intake"
+        ):
+            continue
+        event_label = event.get("_path", event.get("id", "intake decision"))
+        if set(payload) != required_payload:
+            errors.append(f"{event_label}: intake decision payload fields differ")
+        record_id = payload.get("record_id")
+        record = records.get(record_id)
+        if record is None:
+            errors.append(f"{event_label}: intake decision names unknown record {record_id!r}")
+            continue
+        bound[record_id].append(event)
+        recorder = record.get("recorded_by", {})
+        source = record.get("source", {})
+        work = work_index.get(recorder.get("work_id"))
+        if work is None:
+            errors.append(f"{event_label}: intake recorder work is absent")
+        elif event.get("packet") != work.get("packet_id"):
+            errors.append(f"{event_label}: intake decision crosses packet authority")
+        expected = {
+            "session": recorder.get("session"),
+            "decision": "record_living_mind_intake",
+            "record_id": record_id,
+            "record_sha256": record_sha256(record),
+            "work_id": recorder.get("work_id"),
+            "claim_id": recorder.get("claim_id"),
+            "execution_id": recorder.get("execution_id"),
+            "authority_commit": source.get("commit"),
+            "authority_tree": source.get("tree"),
+            "source_path": source.get("path"),
+            "source_git_blob_oid": source.get("git_blob_oid"),
+            "source_sha256": source.get("sha256"),
+            "source_bytes": source.get("bytes"),
+            "credit": False,
+            "action_authorized": False,
+            "execution_authorized": False,
+        }
+        for field, expected_value in expected.items():
+            if payload.get(field) != expected_value:
+                errors.append(f"{event_label}: intake decision {field} mismatch")
+        if event.get("actor") != recorder.get("actor"):
+            errors.append(f"{event_label}: intake decision actor mismatch")
+        if payload.get("role") not in {"author", "integrator"}:
+            errors.append(f"{event_label}: intake decision role is not an intake recorder role")
+        if not isinstance(payload.get("context_sha256"), str) or not SHA256_RE.fullmatch(
+            payload.get("context_sha256", "")
+        ):
+            errors.append(f"{event_label}: intake decision context digest is malformed")
+        intro_commit = event_intro_commit(event)
+        if intro_commit is not None:
+            intake_bytes = committed_file_bytes(
+                intro_commit, str(LM_INTAKE_PATH.relative_to(ROOT))
+            )
+            try:
+                intro_registry = (
+                    json.loads(
+                        intake_bytes.decode("utf-8"),
+                        object_pairs_hook=reject_duplicate_json_keys,
+                    )
+                    if intake_bytes is not None else None
+                )
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+                intro_registry = None
+            intro_records = {
+                row.get("id"): row
+                for row in intro_registry.get("records", [])
+                if isinstance(row, dict) and isinstance(row.get("id"), str)
+            } if isinstance(intro_registry, dict) else {}
+            if record_sha256(intro_records.get(record_id)) != payload.get("record_sha256"):
+                errors.append(f"{event_label}: intake record was absent or different at event introduction")
+    for record_id, record_events in bound.items():
+        if len(record_events) != 1:
+            errors.append(
+                f"{LM_INTAKE_PATH.relative_to(ROOT)}: {record_id} requires exactly one intake decision event"
+            )
+    return sorted(set(errors))
+
+
 def living_mind_evidence_validation_errors(
     evidence: dict[str, Any],
     schema: dict[str, Any],
@@ -6772,6 +7147,21 @@ def _validate_program_impl(
         living_mind_evidence,
         proof_decls,
     ))
+    living_mind_intake = read_json(LM_INTAKE_PATH)
+    living_mind_intake_schema = read_json(LM_INTAKE_SCHEMA_PATH)
+    errors.extend(living_mind_intake_validation_errors(
+        living_mind_intake,
+        living_mind_intake_schema,
+        architecture,
+        claims,
+        proof_decls,
+        living_mind_work_registry,
+    ))
+    errors.extend(living_mind_intake_event_binding_errors(
+        events,
+        living_mind_intake,
+        living_mind_work_registry,
+    ))
     errors.extend(living_mind_work_lifecycle_validation_errors(
         events,
         living_mind_work_registry,
@@ -6800,6 +7190,7 @@ def _validate_program_impl(
         "living_mind_evidence": living_mind_evidence,
         "living_mind_imports": living_mind_imports,
         "living_mind_work_registry": living_mind_work_registry,
+        "living_mind_intake": living_mind_intake,
         "proof_decls": proof_decls,
     }
     return sorted(set(errors)), sorted(set(warnings)), context
@@ -6872,6 +7263,9 @@ def generated_graph(context: dict[str, Any]) -> dict[str, Any]:
             for pid, packet in sorted(packets.items())
         ],
         "event_count": len(context["events"]),
+        "living_mind_intake_record_count": len(
+            context.get("living_mind_intake", {}).get("records", [])
+        ),
         "architecture": {
             "id": architecture["id"],
             "version": architecture["version"],
@@ -7001,6 +7395,7 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
     """Build the machine map for the Living Mind program from existing authorities."""
     evidence = context["living_mind_evidence"]
     records = evidence["records"]
+    intake_records = context["living_mind_intake"]["records"]
     architecture = context["architecture"]
     work_frontier = build_work_slots(
         architecture,
@@ -7072,6 +7467,8 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
         str(LM_IMPORT_SCHEMA_PATH.relative_to(ROOT)),
         str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
         str(LM_WORK_REGISTRY_SCHEMA_PATH.relative_to(ROOT)),
+        str(LM_INTAKE_PATH.relative_to(ROOT)),
+        str(LM_INTAKE_SCHEMA_PATH.relative_to(ROOT)),
         str(LM_MECHANISMS_PATH.relative_to(ROOT)),
         str(PROOF_REGISTRY.relative_to(ROOT)),
     ):
@@ -7098,6 +7495,8 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
             categorize(path_text, "lean_source")
     for source_path in cited_by_path:
         categorize(source_path, "evidence_source")
+    for intake_record in intake_records:
+        categorize(intake_record["source"]["path"], "unadjudicated_intake_source")
     for bundle in context.get("living_mind_imports", {}).values():
         categorize(bundle["manifest_path"], "historical_import_manifest")
         for item in bundle["manifest"].get("payload_inventory", []):
@@ -7178,6 +7577,19 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
             ],
         },
         "work_frontier": work_frontier,
+        "intake": {
+            "path": str(LM_INTAKE_PATH.relative_to(ROOT)),
+            "authority": "user_supplied_unadjudicated",
+            "record_count": len(intake_records),
+            "record_ids": [record["id"] for record in intake_records],
+            "credit_total": sum(bool(record["credit"]) for record in intake_records),
+            "action_authorized_total": sum(
+                bool(record["action_authorized"]) for record in intake_records
+            ),
+            "execution_authorized_total": sum(
+                bool(record["execution_authorized"]) for record in intake_records
+            ),
+        },
         "evidence": {
             "path": str(LM_EVIDENCE_PATH.relative_to(ROOT)),
             "record_count": len(records),
@@ -7288,6 +7700,8 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
         f"- Organs: **{len(architecture['organs'])}**",
         f"- Rungs: **{sum(len(o['experiment_ladder']) for o in architecture['organs'])}**",
         f"- Evidence records: **{len(records)}**",
+        f"- Unadjudicated intake records: **{len(context['living_mind_intake']['records'])}** "
+        "(creditless; no action or execution authority)",
         f"- Work frontier slots: **{work_frontier['counts']['total_slots']}** "
         f"({work_frontier['counts']['rung_slots']} rung + "
         f"{work_frontier['counts']['adapter_slots']} adapter)",
@@ -7696,11 +8110,11 @@ def living_mind_worker_write_scope(work: dict[str, Any]) -> list[str]:
     """Project a worker's source lease from the immutable historical scope.
 
     Work records continue to name the journal destinations required for a
-    brokered release.  Those two exact paths are owned by the broker, not by a
+    brokered mutation.  Those exact paths are owned by the broker, not by a
     worker session, and are removed without rewriting historical records.
     """
     scopes = [checked_living_mind_scope(value) for value in work.get("write_scope", [])]
-    broker_paths = set(LM_BROKER_RELEASE_PATHS)
+    broker_paths = set(LM_BROKER_OWNED_PATHS)
     return [scope for scope in scopes if scope not in broker_paths]
 
 
@@ -8055,15 +8469,18 @@ def session_owns_event_path(session: dict[str, Any], path_text: str) -> bool:
 def session_owns_broker_release_path(
     session: dict[str, Any], path_text: str, *, home: Path | None = None
 ) -> bool:
-    """Recognize only an exact, completed broker release postimage.
+    """Recognize only an exact, completed broker-owned postimage.
 
     This does not expand the worker lease.  It lets the later session handoff
-    account for the registry byte written by ``lm-release`` when that byte and
-    its paired session-owned event are both bound in the completed operation
-    journal and still match the worktree exactly.
+    account for a registry byte written by a named broker operation when that
+    byte and its paired session-owned event are both bound in the completed
+    operation journal and still match the worktree exactly.
     """
-    registry_path = LM_BROKER_RELEASE_PATHS[1]
-    if path_text != registry_path:
+    tool_targets = {
+        "lm-release": LM_BROKER_RELEASE_PATHS[1],
+        "lm-intake-record": LM_BROKER_INTAKE_PATH,
+    }
+    if path_text not in set(tool_targets.values()):
         return False
     home = coord_home() if home is None else home
     operations = home / "operations"
@@ -8079,9 +8496,12 @@ def session_owns_broker_release_path(
         if (
             operation.get("schema_version") != 1
             or operation.get("session_id") != session.get("id")
-            or operation.get("tool") != "lm-release"
+            or operation.get("tool") not in tool_targets
             or operation.get("state") != "complete"
         ):
+            continue
+        registry_path = tool_targets[operation["tool"]]
+        if path_text != registry_path:
             continue
         response = operation.get("response", {})
         event_path = response.get("event_path") if isinstance(response, dict) else None
@@ -8360,6 +8780,8 @@ def living_mind_work_context(
         "foundationctl",
         "generated/registry.yaml",
         "program/architecture/living_mind.json",
+        "program/living_mind/intake.json",
+        "program/living_mind/intake.schema.json",
         "program/living_mind/evidence.json",
         "program/living_mind/work_registry.json",
         "program/living_mind/work_registry.schema.json",
@@ -8425,7 +8847,24 @@ def living_mind_work_context(
         },
         "worker_write_scope": living_mind_worker_write_scope(work),
         "broker_release_scope": list(LM_BROKER_RELEASE_PATHS),
+        "broker_intake_scope": [LM_BROKER_INTAKE_PATH, "program/events"],
         "work": work,
+        "unadjudicated_intake_census": [
+            {
+                "id": row.get("id"),
+                "status": row.get("status"),
+                "authority": row.get("authority"),
+                "credit": row.get("credit"),
+                "action_authorized": row.get("action_authorized"),
+                "summary": row.get("summary"),
+                "atom_ids": [
+                    atom.get("id") for atom in row.get("atoms", [])
+                    if isinstance(atom, dict)
+                ],
+            }
+            for row in context["living_mind_intake"].get("records", [])
+            if isinstance(row, dict)
+        ],
         "available_work_census": [
             {
                 "id": row.get("id"),
@@ -8825,15 +9264,17 @@ def reconcile_living_mind_operation(
     if packet_record.get("roles", {}).get(role) != recovery_session.get("actor"):
         raise ProgramError("recovery session role assignment is no longer current")
     broker_release_paths: set[str] = set()
-    if (
-        record.get("tool") == "lm-release"
-        and LM_BROKER_RELEASE_PATHS[1] in repository_paths
-    ):
+    broker_target_by_tool = {
+        "lm-release": LM_BROKER_RELEASE_PATHS[1],
+        "lm-intake-record": LM_BROKER_INTAKE_PATH,
+    }
+    broker_target = broker_target_by_tool.get(record.get("tool"))
+    if broker_target is not None and broker_target in repository_paths:
         response = recovery.get("response", {})
         event_path = response.get("event_path") if isinstance(response, dict) else None
         if isinstance(event_path, str):
             broker_release_paths = {
-                LM_BROKER_RELEASE_PATHS[1],
+                broker_target,
                 event_path,
             }
         if set(repository_paths) != broker_release_paths:
@@ -9059,6 +9500,304 @@ def claim_living_mind_work(
         )
         try:
             atomic_write_group(writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation_path, str(exc))
+            raise
+        except BaseException as exc:
+            finish_idempotent_operation(operation_path, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
+        return response
+
+
+def build_living_mind_intake_record(
+    proposal: Any,
+    *,
+    registry: dict[str, Any],
+    work: dict[str, Any],
+    claim: dict[str, Any],
+    session: dict[str, Any],
+) -> dict[str, Any]:
+    """Turn the caller's narrow proposal into a broker-owned durable record."""
+    proposal_fields = {
+        "source_path", "provenance_label", "summary", "atoms", "supplied_answer_risks",
+    }
+    atom_fields = {"kind", "text", "source_spans", "mapping_suggestions", "relations"}
+    mapping_fields = {
+        "organ_ids", "rung_ids", "claim_ids", "formal_declarations", "work_ids",
+    }
+    relation_fields = {"duplicate_of", "contradicts"}
+    if not isinstance(proposal, dict) or set(proposal) != proposal_fields:
+        raise ProgramError(
+            "intake proposal fields must be exactly source_path, provenance_label, summary, "
+            "atoms, and supplied_answer_risks"
+        )
+    try:
+        proposal_size = len(canonical_compact_json_bytes(proposal))
+    except (TypeError, ValueError) as exc:
+        raise ProgramError(f"intake proposal is not finite canonical JSON: {exc}") from exc
+    if proposal_size > LM_INTAKE_PROPOSAL_MAX_BYTES:
+        raise ProgramError(
+            f"intake proposal exceeds {LM_INTAKE_PROPOSAL_MAX_BYTES} canonical bytes"
+        )
+    if proposal.get("provenance_label") not in LM_INTAKE_PROVENANCE_LABELS:
+        raise ProgramError("intake proposal has an unsupported provenance_label")
+    source_path = checked_living_mind_scope(str(proposal.get("source_path", "")))
+    if not work_scope_allows(
+        source_path, work.get("read_scope", []) + work.get("write_scope", [])
+    ):
+        raise ProgramError("intake source is outside the registered work scope")
+    if source_path in set(LM_BROKER_RELEASE_PATHS):
+        raise ProgramError("intake source cannot be a broker-owned registry or event path")
+    source_binding = authority_blob_binding(source_path, claim["authority_commit"])
+    source_bytes = committed_file_bytes(claim["authority_commit"], source_path)
+    if source_bytes is None:
+        raise ProgramError("intake source is not a committed authority blob")
+    if not 1 <= len(source_bytes) <= 4 * 1024 * 1024:
+        raise ProgramError("intake source must contain 1..4194304 bytes")
+    try:
+        source_bytes.decode("utf-8", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise ProgramError("intake source must be UTF-8 text") from exc
+    summary = proposal.get("summary")
+    if not isinstance(summary, str) or not summary.strip() or len(summary.encode("utf-8")) > 32768:
+        raise ProgramError("intake summary must contain 1..32768 UTF-8 bytes")
+    risks = proposal.get("supplied_answer_risks")
+    if (
+        not isinstance(risks, list)
+        or any(not isinstance(item, str) or not item.strip() for item in risks)
+        or risks != sorted(set(risks))
+    ):
+        raise ProgramError("supplied_answer_risks must be sorted, unique, nonblank strings")
+    if any(len(item.encode("utf-8")) > 4096 for item in risks):
+        raise ProgramError("one supplied-answer risk exceeds 4096 UTF-8 bytes")
+    atoms = proposal.get("atoms")
+    if not isinstance(atoms, list) or not 1 <= len(atoms) <= 99:
+        raise ProgramError("intake proposal must contain 1..99 atoms")
+
+    record_id = f"LMINTAKE-{len(registry.get('records', [])) + 1:04d}"
+    durable_atoms: list[dict[str, Any]] = []
+    for index, atom in enumerate(atoms):
+        if not isinstance(atom, dict) or set(atom) != atom_fields:
+            raise ProgramError(f"intake atom {index + 1} fields differ from the narrow proposal contract")
+        if atom.get("kind") not in LM_INTAKE_ATOM_KINDS:
+            raise ProgramError(f"intake atom {index + 1} has an unsupported kind")
+        text = atom.get("text")
+        if not isinstance(text, str) or not text.strip() or len(text.encode("utf-8")) > 16384:
+            raise ProgramError(f"intake atom {index + 1} text must contain 1..16384 UTF-8 bytes")
+        raw_spans = atom.get("source_spans")
+        if not isinstance(raw_spans, list) or not raw_spans:
+            raise ProgramError(f"intake atom {index + 1} requires a source span")
+        spans: list[dict[str, Any]] = []
+        span_keys: list[tuple[int, int]] = []
+        for span_index, span in enumerate(raw_spans):
+            if not isinstance(span, dict) or set(span) != {"byte_start", "byte_end"}:
+                raise ProgramError(
+                    f"intake atom {index + 1} span {span_index + 1} may contain only byte_start/byte_end"
+                )
+            start, end = span.get("byte_start"), span.get("byte_end")
+            if (
+                not isinstance(start, int) or isinstance(start, bool)
+                or not isinstance(end, int) or isinstance(end, bool)
+                or start < 0 or end <= start or end > len(source_bytes)
+            ):
+                raise ProgramError(f"intake atom {index + 1} span {span_index + 1} is out of bounds")
+            span_keys.append((start, end))
+            spans.append({
+                "byte_start": start,
+                "byte_end": end,
+                "sha256": hashlib.sha256(source_bytes[start:end]).hexdigest(),
+            })
+        if span_keys != sorted(set(span_keys)):
+            raise ProgramError(f"intake atom {index + 1} spans must be sorted and unique")
+        mapping = atom.get("mapping_suggestions")
+        if not isinstance(mapping, dict) or set(mapping) != mapping_fields:
+            raise ProgramError(f"intake atom {index + 1} mapping fields differ")
+        relations = atom.get("relations")
+        if not isinstance(relations, dict) or set(relations) != relation_fields:
+            raise ProgramError(f"intake atom {index + 1} relation fields differ")
+        for field in mapping_fields:
+            values = mapping.get(field)
+            if (
+                not isinstance(values, list)
+                or any(not isinstance(value, str) or not value for value in values)
+                or values != sorted(set(values))
+            ):
+                raise ProgramError(f"intake atom {index + 1} mapping {field} must be sorted and unique")
+        for field in relation_fields:
+            values = relations.get(field)
+            if (
+                not isinstance(values, list)
+                or any(not isinstance(value, str) or not value for value in values)
+                or values != sorted(set(values))
+            ):
+                raise ProgramError(f"intake atom {index + 1} relation {field} must be sorted and unique")
+        durable_atoms.append({
+            "id": f"{record_id}-A{index + 1:02d}",
+            "kind": atom["kind"],
+            "text": text.strip(),
+            "source_spans": spans,
+            "mapping_suggestions": copy.deepcopy(mapping),
+            "relations": copy.deepcopy(relations),
+        })
+    return {
+        "id": record_id,
+        "recorded_at": iso_now(),
+        "recorded_by": {
+            "actor": session["actor"],
+            "session": session["id"],
+            "work_id": work["id"],
+            "claim_id": claim["id"],
+            "execution_id": claim["execution_id"],
+        },
+        "source": {
+            "repository": "FOUNDATION",
+            "commit": claim["authority_commit"],
+            "tree": claim["authority_tree"],
+            "path": source_path,
+            "git_blob_oid": source_binding["git_blob_oid"],
+            "sha256": source_binding["sha256"],
+            "bytes": source_binding["bytes"],
+            "provenance_label": proposal["provenance_label"],
+        },
+        "authority": "user_supplied_unadjudicated",
+        "credit": False,
+        "action_authorized": False,
+        "execution_authorized": False,
+        "status": "queued_for_human_scoping",
+        "summary": summary.strip(),
+        "atoms": durable_atoms,
+        "supplied_answer_risks": list(risks),
+    }
+
+
+def record_living_mind_intake(
+    context: dict[str, Any],
+    claim_id: str,
+    session_id: str,
+    execution_id: str,
+    context_sha256: str,
+    proposal: dict[str, Any],
+    idempotency_key: str,
+) -> dict[str, Any]:
+    """Atomically append one creditless intake record and its decision receipt."""
+    home = coord_home()
+    request = {
+        "claim_id": claim_id,
+        "session_id": session_id,
+        "execution_id": execution_id,
+        "context_sha256": context_sha256,
+        "proposal": proposal,
+    }
+    with bus_lock(home):
+        prior = existing_idempotent_response(
+            home, session_id, "lm-intake-record", idempotency_key, request
+        )
+        if prior is not None:
+            return prior
+        claim_path, claim, work, session = authorize_work_claim(
+            context, claim_id, session_id, execution_id
+        )
+        del claim_path
+        if claim.get("context_sha256") != context_sha256:
+            raise ProgramError("intake context receipt differs from the active claim")
+        if (
+            work.get("id") != "LMWORK-0014"
+            or work.get("question_key") != "CONTROL:LIVING_MIND:INTAKE_RECORDER_V2"
+            or work.get("work_type") != "infrastructure"
+        ):
+            raise ProgramError("this generation permits intake only through LMWORK-0014")
+        _, session = authorize_session(
+            home,
+            session_id,
+            work["packet_id"],
+            {"author", "integrator"},
+            required_paths=(
+                str(LM_INTAKE_PATH.relative_to(ROOT)),
+                "program/events",
+            ),
+            require_write=True,
+        )
+        prospective = copy.deepcopy(context["living_mind_intake"])
+        record = build_living_mind_intake_record(
+            proposal,
+            registry=prospective,
+            work=work,
+            claim=claim,
+            session=session,
+        )
+        prospective.setdefault("records", []).append(record)
+        intake_errors = living_mind_intake_validation_errors(
+            prospective,
+            read_json(LM_INTAKE_SCHEMA_PATH),
+            context["architecture"],
+            context["claims"],
+            context["proof_decls"],
+            context["living_mind_work_registry"],
+        )
+        if intake_errors:
+            raise ProgramError("intake record is invalid: " + " | ".join(intake_errors[:16]))
+        source = record["source"]
+        event_path, event = build_durable_event(
+            work["packet_id"],
+            session["actor"],
+            "decision",
+            {
+                "session": session_id,
+                "role": session["role"],
+                "decision": "record_living_mind_intake",
+                "record_id": record["id"],
+                "record_sha256": record_sha256(record),
+                "work_id": work["id"],
+                "claim_id": claim_id,
+                "execution_id": execution_id,
+                "context_sha256": context_sha256,
+                "authority_commit": claim["authority_commit"],
+                "authority_tree": claim["authority_tree"],
+                "source_path": source["path"],
+                "source_git_blob_oid": source["git_blob_oid"],
+                "source_sha256": source["sha256"],
+                "source_bytes": source["bytes"],
+                "credit": False,
+                "action_authorized": False,
+                "execution_authorized": False,
+            },
+        )
+        event_errors = schema_errors(
+            event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
+        )
+        if event_errors:
+            raise ProgramError("intake decision event is invalid: " + " | ".join(event_errors))
+        response = {
+            "record_id": record["id"],
+            "record_sha256": record_sha256(record),
+            "atom_ids": [atom["id"] for atom in record["atoms"]],
+            "event_id": event["id"],
+            "event_path": str(event_path.relative_to(ROOT)),
+            "authority": record["authority"],
+            "credit": False,
+            "action_authorized": False,
+            "execution_authorized": False,
+            "status": record["status"],
+            "claim_status": "active",
+        }
+        publish_writes = (
+            (LM_INTAKE_PATH, stable_json(prospective)),
+            (event_path, stable_json(event)),
+        )
+        recovery = recovery_write_plan(home, publish_writes, response)
+        operation_path = begin_idempotent_operation(
+            home,
+            session_id,
+            "lm-intake-record",
+            idempotency_key,
+            request,
+            claim_id=claim_id,
+            packet=work["packet_id"],
+            recovery=recovery,
+        )
+        try:
+            atomic_write_group(publish_writes)
         except RecoveryRequiredError as exc:
             mark_idempotent_operation_recovery_required(operation_path, str(exc))
             raise
@@ -9462,6 +10201,7 @@ def authorize_work_claim(
         or bundle.get("work") != work
         or bundle.get("worker_write_scope") != expected_worker_write_scope
         or bundle.get("broker_release_scope") != list(LM_BROKER_RELEASE_PATHS)
+        or bundle.get("broker_intake_scope") != [LM_BROKER_INTAKE_PATH, "program/events"]
     ):
         raise ProgramError("work context receipt no longer matches claim authority")
     unfinished = running_claim_operations(home, claim_id)
@@ -10657,6 +11397,45 @@ def cmd_lm_claim(args: argparse.Namespace) -> int:
         args.session,
         args.context_sha256,
         args.execution_id,
+        args.idempotency_key,
+    )
+    print(stable_json(response), end="")
+    return 0
+
+
+def cmd_lm_intake_record(args: argparse.Namespace) -> int:
+    context = validated_living_mind_command_context()
+    if args.proposal_file == "-":
+        stream = getattr(sys.stdin, "buffer", sys.stdin)
+        raw_value = stream.read(LM_INTAKE_PROPOSAL_MAX_BYTES + 1)
+        raw_bytes = raw_value.encode("utf-8") if isinstance(raw_value, str) else raw_value
+    else:
+        proposal_path_text = checked_living_mind_scope(args.proposal_file)
+        proposal_path = ROOT / proposal_path_text
+        if proposal_path.is_symlink() or not proposal_path.is_file():
+            raise ProgramError("intake proposal must be a regular Foundation file")
+        if proposal_path.stat().st_size > LM_INTAKE_PROPOSAL_MAX_BYTES:
+            raise ProgramError(
+                f"intake proposal exceeds {LM_INTAKE_PROPOSAL_MAX_BYTES} bytes"
+            )
+        raw_bytes = proposal_path.read_bytes()
+    if len(raw_bytes) > LM_INTAKE_PROPOSAL_MAX_BYTES:
+        raise ProgramError(f"intake proposal exceeds {LM_INTAKE_PROPOSAL_MAX_BYTES} bytes")
+    try:
+        proposal = json.loads(
+            raw_bytes.decode("utf-8"),
+            object_pairs_hook=reject_duplicate_json_keys,
+            parse_constant=reject_non_finite_json,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        raise ProgramError(f"invalid intake proposal JSON: {exc}") from exc
+    response = record_living_mind_intake(
+        context,
+        args.claim,
+        args.session,
+        args.execution_id,
+        args.context_sha256,
+        proposal,
         args.idempotency_key,
     )
     print(stable_json(response), end="")
@@ -12487,6 +13266,20 @@ def build_parser() -> argparse.ArgumentParser:
     lm_claim.add_argument("--execution-id", required=True)
     lm_claim.add_argument("--idempotency-key", required=True)
     lm_claim.set_defaults(func=cmd_lm_claim)
+
+    lm_intake = sub.add_parser(
+        "lm-intake-record",
+        help="append one creditless, source-bound Living Mind intake proposal",
+    )
+    lm_intake.add_argument("--claim", required=True)
+    lm_intake.add_argument("--session", required=True)
+    lm_intake.add_argument("--execution-id", required=True)
+    lm_intake.add_argument("--context-sha256", required=True)
+    lm_intake.add_argument(
+        "--proposal-file", default="-", help="Foundation-relative JSON file, or - for stdin"
+    )
+    lm_intake.add_argument("--idempotency-key", required=True)
+    lm_intake.set_defaults(func=cmd_lm_intake_record)
 
     lm_register = sub.add_parser(
         "lm-work-register",
