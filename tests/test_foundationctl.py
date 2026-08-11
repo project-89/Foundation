@@ -1886,18 +1886,16 @@ class ProgramValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
             CTL, "coord_home", return_value=Path(tmp)
         ), mock.patch.object(
-            CTL, "working_tree_changed_paths", return_value=set()
-        ), mock.patch.object(
             CTL, "authorize_work_claim", return_value=(Path("claim"), claim, work, session)
         ), mock.patch.object(
             CTL,
-            "run_git",
-            side_effect=lambda *parts, **_kwargs: (
-                "1" * 40 if parts == ("rev-parse", "HEAD") else "2" * 40
-            ),
-        ), mock.patch.object(
+            "require_clean_main_science_authority",
+            return_value=("1" * 40, "2" * 40),
+        ) as main_gate, mock.patch.object(
             CTL, "authority_blob_binding", return_value=binding
-        ):
+        ), mock.patch.object(
+            CTL, "atomic_write_group", wraps=CTL.atomic_write_group
+        ) as write_group:
             first = CTL.run_living_mind_command(
                 context,
                 "claim-1",
@@ -1935,6 +1933,93 @@ class ProgramValidationTests(unittest.TestCase):
             from experiments.lm_core.command_center import trusted_executor
 
             trusted_executor.validate_request_shape(request)
+            self.assertEqual(main_gate.call_count, 4)
+            self.assertEqual(write_group.call_count, 1)
+
+            main_gate.side_effect = [
+                ("1" * 40, "2" * 40),
+                ("7" * 40, "8" * 40),
+            ]
+            with self.assertRaisesRegex(
+                CTL.ProgramError, "authority drifted before request publication"
+            ):
+                CTL.run_living_mind_command(
+                    context,
+                    "claim-1",
+                    "session-1",
+                    "execution-1",
+                    "c" * 64,
+                    command["id"],
+                    "request-drift",
+                )
+            self.assertEqual(write_group.call_count, 1)
+
+    def test_clean_main_science_authority_rejects_partial_views(self):
+        with mock.patch.object(
+            CTL,
+            "working_tree_index_promise_paths",
+            return_value={"program/living_mind/work_registry.json"},
+        ), self.assertRaisesRegex(CTL.ProgramError, "index promises"):
+            CTL.require_clean_main_science_authority()
+
+        with mock.patch.object(
+            CTL, "working_tree_index_promise_paths", return_value=set()
+        ), mock.patch.object(
+            CTL, "working_tree_changed_paths", return_value={"dirty.txt"}
+        ), self.assertRaisesRegex(CTL.ProgramError, "clean Foundation worktree"):
+            CTL.require_clean_main_science_authority()
+
+        cases = {
+            "feature_alias": (
+                "refs/heads/codex/feature", "1" * 40, "1" * 40,
+                "symbolic refs/heads/main",
+            ),
+            "detached": ("", "1" * 40, "1" * 40, "symbolic refs/heads/main"),
+            "stale_main": (
+                "refs/heads/main", "1" * 40, "2" * 40,
+                "differs from the local main tip",
+            ),
+            "missing_main": (
+                "refs/heads/main", "1" * 40, "",
+                "differs from the local main tip",
+            ),
+        }
+        for label, (symbolic, head, main_tip, expected) in cases.items():
+            def fake_git(*parts, **_kwargs):
+                values = {
+                    ("symbolic-ref", "--quiet", "HEAD"): symbolic,
+                    ("rev-parse", "HEAD"): head,
+                    ("rev-parse", "--verify", "refs/heads/main"): main_tip,
+                    ("rev-parse", "HEAD^{tree}"): "3" * 40,
+                }
+                return values[parts]
+
+            with self.subTest(label=label), mock.patch.object(
+                CTL, "working_tree_index_promise_paths", return_value=set()
+            ), mock.patch.object(
+                CTL, "working_tree_changed_paths", return_value=set()
+            ), mock.patch.object(CTL, "run_git", side_effect=fake_git), self.assertRaisesRegex(
+                CTL.ProgramError, expected
+            ):
+                CTL.require_clean_main_science_authority()
+
+        def clean_git(*parts, **_kwargs):
+            return {
+                ("symbolic-ref", "--quiet", "HEAD"): "refs/heads/main",
+                ("rev-parse", "HEAD"): "1" * 40,
+                ("rev-parse", "--verify", "refs/heads/main"): "1" * 40,
+                ("rev-parse", "HEAD^{tree}"): "2" * 40,
+            }[parts]
+
+        with mock.patch.object(
+            CTL, "working_tree_index_promise_paths", return_value=set()
+        ), mock.patch.object(
+            CTL, "working_tree_changed_paths", return_value=set()
+        ), mock.patch.object(CTL, "run_git", side_effect=clean_git):
+            self.assertEqual(
+                CTL.require_clean_main_science_authority(),
+                ("1" * 40, "2" * 40),
+            )
 
     def _work_adjudication_fixture(self):
         context = self._submitted_living_mind_work_context_fixture()

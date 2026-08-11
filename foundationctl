@@ -8451,6 +8451,69 @@ def working_tree_changed_paths() -> set[str]:
     return {checked_scope(path) for path in paths}
 
 
+def working_tree_index_promise_paths() -> set[str]:
+    """Return tracked paths hidden behind Git index promises.
+
+    ``assume-unchanged`` and ``skip-worktree`` can make status and diff report a
+    clean tree while bytes below the worktree differ from ``HEAD``.  Scientific
+    launch authority therefore rejects either promise instead of treating the
+    index as a witness of cleanliness.
+    """
+    proc = subprocess.run(
+        [git_executable(), "ls-files", "-v", "-z"],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode:
+        raise ProgramError(
+            proc.stderr.decode("utf-8", errors="replace").strip()
+            or "cannot inspect Git index promises"
+        )
+    hidden: set[str] = set()
+    for entry in proc.stdout.split(b"\0"):
+        if not entry:
+            continue
+        if len(entry) < 3 or entry[1:2] != b" ":
+            raise ProgramError("cannot parse Git index promise inventory")
+        tag = chr(entry[0])
+        if tag == "S" or tag.islower():
+            hidden.add(checked_scope(entry[2:].decode("utf-8")))
+    return hidden
+
+
+def require_clean_main_science_authority() -> tuple[str, str]:
+    """Return the exact clean local-main authority for a scientific request.
+
+    Design, source inspection, formal-candidate sealing, and read-only checks
+    remain branch-capable.  This gate belongs only at the registered-science
+    request boundary; it deliberately makes no network or remote-freshness
+    claim.
+    """
+    promised_paths = working_tree_index_promise_paths()
+    if promised_paths:
+        raise ProgramError(
+            "registered scientific run requests reject assume-unchanged or "
+            "skip-worktree index promises: " + ", ".join(sorted(promised_paths))
+        )
+    if working_tree_changed_paths():
+        raise ProgramError(
+            "registered scientific run requests require a clean Foundation worktree"
+        )
+    symbolic_head = run_git("symbolic-ref", "--quiet", "HEAD", check=False)
+    if symbolic_head != "refs/heads/main":
+        raise ProgramError(
+            "registered scientific run requests require symbolic refs/heads/main"
+        )
+    head = run_git("rev-parse", "HEAD")
+    main_tip = run_git("rev-parse", "--verify", "refs/heads/main", check=False)
+    if not main_tip or head != main_tip:
+        raise ProgramError(
+            "registered scientific run authority differs from the local main tip"
+        )
+    return head, run_git("rev-parse", "HEAD^{tree}")
+
+
 def working_tree_fingerprint() -> str:
     """Content fingerprint for Git state and every file below the worktree.
 
@@ -8933,6 +8996,7 @@ def living_mind_work_context(
                 and row["execution"].get("enabled") is True
                 for row in registry.get("commands", [])
             ),
+            "registered_runs_require_clean_main": True,
             "registered_runs_require_trusted_supervisor": True,
             "promotion_requires_separate_lifecycle": True,
         },
@@ -11018,8 +11082,6 @@ def run_living_mind_command(
     python_executable: str | None = None,
 ) -> dict[str, Any]:
     del python_executable
-    if working_tree_changed_paths():
-        raise ProgramError("registered run requests require a clean Foundation worktree")
     home = coord_home()
     claim_path, claim, work, session = authorize_work_claim(
         context, claim_id, session_id, execution_id
@@ -11044,8 +11106,7 @@ def run_living_mind_command(
         raise ProgramError(
             "registered command is context-only and has no reviewed execution contract"
         )
-    head = run_git("rev-parse", "HEAD")
-    tree = run_git("rev-parse", "HEAD^{tree}")
+    head, tree = require_clean_main_science_authority()
     if head != claim.get("authority_commit") or tree != claim.get("authority_tree"):
         raise ProgramError("run request authority drifted after claim authorization")
     input_bindings = []
@@ -11123,6 +11184,11 @@ def run_living_mind_command(
         "sealed_request_sha256": request_sha256,
     }
     with bus_lock(home):
+        locked_head, locked_tree = require_clean_main_science_authority()
+        if (locked_head, locked_tree) != (head, tree):
+            raise ProgramError(
+                "registered scientific run authority drifted before request publication"
+            )
         prior = existing_idempotent_response(
             home, session_id, "lm-run", idempotency_key, operation_request
         )

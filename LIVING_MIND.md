@@ -14,9 +14,11 @@ It is an implementation brief, not a second ledger: Psyche may preserve
 person-scoped meaning, Hermes may coordinate attempts, and Foundation alone
 owns research identity, review, credit, and integration truth.
 
-Research is intentionally paused while the provider-neutral command-center MVP
-is stabilized. Durable questions, dependencies, scopes, stop conditions, and
-registered commands live in
+Full scientific execution remains paused until the exact tested control-plane
+descendant is fast-forwarded to a clean symbolic `main`. Registered design,
+preregistration, review, and formal-candidate work may continue on scoped
+feature branches; they grant no experimental launch authority. Durable
+questions, dependencies, scopes, stop conditions, and registered commands live in
 [`program/living_mind/work_registry.json`](program/living_mind/work_registry.json).
 Live ownership remains in the existing Foundation coordination bus and never
 becomes scientific evidence.
@@ -48,11 +50,11 @@ and emits an immutable, explicitly creditless receipt. A worker cannot choose
 argv, image, paths, environment, limits, or outputs and cannot mark itself
 complete. Fresh review and adjudication remain separate from execution.
 
-## Stabilization freeze
+## Scientific launch freeze
 
-Living Mind research is paused while the multi-agent operating spine is sealed.
-No new experiment or formalization should start from prose memory, a provider
-session, or a side repository. The current stabilization order is:
+No full Living Mind experiment may start from prose memory, a provider session,
+a side repository, a feature branch, or a detached commit. The current
+stabilization order is:
 
 1. exercise and independently review the eleven-tool broker and confined
    executor canary;
@@ -200,8 +202,12 @@ never worker self-service; promotion remains a distinct lifecycle decision.
    proof search. No criterion is tuned after seeing a scoring result.
 4. **Confined execution and raw custody.** A trusted executor runs only a
    registered, content-bound command in its reviewed environment and publishes
-   immutable raw outputs and receipts. `registered_run` only seals the request;
-   it never launches the child. Every receipt says `scientific_credit: false`.
+   immutable raw outputs and receipts. A scientific request can be sealed only
+   from a clean symbolic `refs/heads/main` whose local tip equals `HEAD`; Git
+   `assume-unchanged` and `skip-worktree` promises are forbidden, and the
+   broker rechecks that authority immediately before publication.
+   `registered_run` only seals the request; it never launches the child. Every
+   receipt says `scientific_credit: false`.
 5. **Submission, not self-acceptance.** The worker releases the claim as
    `submitted`, `paused`, or `blocked`. It cannot mark itself complete, write
    evidence credit, adjudicate, or promote a packet.
@@ -307,6 +313,9 @@ integration; integration is not a closed rung. These states remain separate.
   from one checkout is never absence from Foundation.
 - New experiments begin only after checking the central ledger and all-ref
   audit for prior work on the same mechanism.
+- Full scientific execution begins only from the exact reviewed descendant
+  fast-forwarded to clean local `main`. Design, preregistration, formal
+  candidates, and read-only validation remain branch-capable and creditless.
 
 ## Working commands
 

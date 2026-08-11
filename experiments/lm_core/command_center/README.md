@@ -56,6 +56,12 @@ can only seal an exact committed execution request; it cannot launch a host
 process. The separately installed trusted supervisor consumes that request in
 a confined child container and emits a creditless receipt. Result
 adjudication, evidence admission, and promotion remain separate reviewed seams.
+Scientific request sealing additionally requires a clean symbolic
+`refs/heads/main` whose local tip is exactly `HEAD`; hidden
+`assume-unchanged`/`skip-worktree` index promises are rejected, and the broker
+repeats that check under its coordination lock before publication. Branch-side design,
+preregistration, formal-candidate sealing, source inspection, and read-only
+validation remain available and grant no execution authority.
 
 The eleven-tool surface also exposes
 `formal_candidate_seal(candidate_paths, declarations, idempotency_key)` and
@@ -97,7 +103,8 @@ runs its static surface check on every startup, and tells workers the claim-firs
 and no-credit rules through server instructions. These are client guardrails,
 not a replacement for launcher confinement.
 
-Claude Code 2.1.222 can form a one-shot application-level MCP-only worker with
+An exactly pinned Claude Code binary exposing the reviewed flags can form a
+one-shot application-level MCP-only worker with
 `--print --bare --tools "" --disable-slash-commands --no-chrome --strict-mcp-config`,
 the one generated MCP config, an exact eleven-tool `--allowedTools` list,
 `--permission-mode dontAsk`, and no session persistence. Codex CLI currently

@@ -242,8 +242,22 @@ class LivingMindIntakeTests(unittest.TestCase):
             self.context["living_mind_work_registry"]
         )["LMWORK-0012"]
         captured: list[list[tuple[Path, str]]] = []
+        # Freeze a one-record fixture. The live append-only intake ledger may
+        # grow after this test is authored; inheriting its current tail would
+        # turn a production append into a stale numeric expectation here.
         live_registry = copy.deepcopy(self.context["living_mind_intake"])
-        live_events = copy.deepcopy(self.context["events"])
+        live_registry["records"] = live_registry["records"][:1]
+        fixture_record_ids = {row["id"] for row in live_registry["records"]}
+        live_events = {
+            event_id: copy.deepcopy(event)
+            for event_id, event in self.context["events"].items()
+            if not (
+                event.get("payload", {}).get("decision")
+                == "record_living_mind_intake"
+                and event.get("payload", {}).get("record_id")
+                not in fixture_record_ids
+            )
+        }
         event_number = 0
         real_read_json = CTL.read_json
         real_load_records = CTL.load_records
