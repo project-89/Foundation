@@ -38,9 +38,10 @@ never decide truth, status, credit, or permission.
 
 The local stdio MCP facade is documented at
 [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
-Its nine tools broker bounded reads, literal search, text patches, source-bound
-creditless intake, a journaled creditless work submission, and `registered_run`, which can seal but
-cannot execute one exact registered command. Execution belongs to the separate
+Its eleven tools broker bounded reads, literal search, text patches,
+source-bound creditless intake, a journaled creditless work submission,
+`registered_run`, and a creditless formal-candidate seal/receipt lookup. They
+can seal but cannot execute either a registered command or Lean. Execution belongs to the separate
 trusted Docker supervisor: it accepts only the sealed request, rechecks the
 authority tree and input blobs, applies the reviewed confinement projection,
 and emits an immutable, explicitly creditless receipt. A worker cannot choose
@@ -53,7 +54,7 @@ Living Mind research is paused while the multi-agent operating spine is sealed.
 No new experiment or formalization should start from prose memory, a provider
 session, or a side repository. The current stabilization order is:
 
-1. exercise and independently review the nine-tool broker and confined
+1. exercise and independently review the eleven-tool broker and confined
    executor canary;
 2. preserve distinct submission, review, adjudication, and evidence-admission
    surfaces;
@@ -191,7 +192,7 @@ never worker self-service; promotion remains a distinct lifecycle decision.
    session and injects its immutable `FOUNDATION_SESSION_ID`; the constrained
    worker claims one ready question on that existing session and receives a
    content-addressed context bundle. In strict worker mode it uses only the
-   nine MCP tools documented in
+   eleven MCP tools documented in
    [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md);
    it receives no ambient shell or filesystem authority.
 3. **Preregister, then build.** Scientific protocols land alone before their

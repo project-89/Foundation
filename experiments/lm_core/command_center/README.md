@@ -48,7 +48,7 @@ stale review, self-review, and submitter/reviewer/adjudicator identity reuse all
 fail closed.
 
 These are trusted coordinator CLI operations, not worker MCP tools. Phase 3
-added `registered_run(command_id, idempotency_key)`. The ninth tool,
+added `registered_run(command_id, idempotency_key)`. The intake tool,
 `intake_record(proposal, idempotency_key)`, can only append a typed proposal
 whose source commit, tree, blob, byte spans, recorder identity, and zero-credit
 ceiling are derived by the broker. It creates neither evidence nor work. `registered_run`
@@ -56,6 +56,17 @@ can only seal an exact committed execution request; it cannot launch a host
 process. The separately installed trusted supervisor consumes that request in
 a confined child container and emits a creditless receipt. Result
 adjudication, evidence admission, and promotion remain separate reviewed seams.
+
+The eleven-tool surface also exposes
+`formal_candidate_seal(candidate_paths, declarations, idempotency_key)` and
+`formal_candidate_check(request_id)`. The first content-binds committed Lean
+sources, declarations, authority, checker source, toolchain inputs, argv, and
+output bounds. The second retrieves only a request-bound validated receipt or
+the explicit `checker_image_not_installed` state. No independently built and
+reviewed Lean+Mathlib checker image is installed, so formal execution, theorem
+status, credit, and promotion all fail closed. The future checker entry point
+compiles the sources and separately runs `#check` plus `#print axioms` for each
+named declaration against the bound allowlist; the worker never runs it.
 
 The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
 command execution remains disabled: exact argv was insufficient because
@@ -80,7 +91,7 @@ Direct file and shell tools must be denied by the agent launcher when strict
 command-center mode is enabled. The MCP facade cannot stop a process that still
 has ambient filesystem or shell authority.
 
-The Codex example allowlists the exact nine-tool surface and uses `writes`
+The Codex example allowlists the exact eleven-tool surface and uses `writes`
 approval mode. The MCP server also publishes explicit read/write annotations,
 runs its static surface check on every startup, and tells workers the claim-first
 and no-credit rules through server instructions. These are client guardrails,
@@ -88,7 +99,7 @@ not a replacement for launcher confinement.
 
 Claude Code 2.1.222 can form a one-shot application-level MCP-only worker with
 `--print --bare --tools "" --disable-slash-commands --no-chrome --strict-mcp-config`,
-the one generated MCP config, an exact nine-tool `--allowedTools` list,
+the one generated MCP config, an exact eleven-tool `--allowedTools` list,
 `--permission-mode dontAsk`, and no session persistence. Codex CLI currently
 has no equivalent built-in tool allowlist; until an external OS boundary is
 tested, Codex remains a trusted coordinator, not an unprivileged sweep worker.
@@ -125,6 +136,13 @@ Create the optional MCP runtime from `requirements-mcp.lock`, not the shorter
 authoring input file. The lock pins every resolved distribution artifact by
 SHA-256. Keep that runtime outside the Foundation authority tree and make it
 read-only to worker processes after installation.
+
+Current residual: launch validation binds the interpreter, lockfile, launcher,
+server, control plane, Git, and ripgrep bytes, but it does not yet independently
+manifest every installed `site-packages` file. The dedicated runtime must be
+installed exactly from the hash-locked file and made immutable. Until an
+installed-runtime manifest is independently reviewed, this is a deployment
+trust assumption rather than a complete transitive runtime attestation.
 
 `client-config.example.toml` is the Codex stdio shape;
 `claude-client-config.example.json` is the equivalent Claude project-local

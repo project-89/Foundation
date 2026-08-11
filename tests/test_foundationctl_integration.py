@@ -1667,14 +1667,39 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 ROOT / "program/living_mind/work_registry.schema.json",
                 repo / "program/living_mind/work_registry.schema.json",
             )
+            shutil.copy2(
+                ROOT / "program/living_mind/formal_candidates.json",
+                repo / "program/living_mind/formal_candidates.json",
+            )
+            shutil.copy2(
+                ROOT / "program/living_mind/formal_candidates.schema.json",
+                repo / "program/living_mind/formal_candidates.schema.json",
+            )
             shutil.copytree(
                 ROOT / "experiments/lm_core/command_center",
                 repo / "experiments/lm_core/command_center",
                 dirs_exist_ok=True,
             )
+            shutil.copytree(
+                ROOT / "experiments/lm_core/formalization",
+                repo / "experiments/lm_core/formalization",
+                dirs_exist_ok=True,
+            )
+            registry_path = repo / "program/living_mind/work_registry.json"
+            fixture_registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            fixture_work = next(
+                row for row in fixture_registry["work_items"] if row["id"] == "LMWORK-0015"
+            )
+            fixture_work["allowed_command_ids"] = sorted({
+                *fixture_work["allowed_command_ids"],
+                "LM-EXECUTOR-CANARY",
+            })
+            registry_path.write_text(
+                json.dumps(fixture_registry, indent=2) + "\n", encoding="utf-8"
+            )
             run(repo, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
             run(repo, "git", "config", "user.name", "Foundation Test", expect=0)
-            run(repo, "git", "add", "foundationctl", "program/living_mind", "experiments/lm_core/command_center", expect=0)
+            run(repo, "git", "add", "foundationctl", "program/living_mind", "experiments/lm_core/command_center", "experiments/lm_core/formalization", expect=0)
             run(
                 repo,
                 "git",
@@ -1769,7 +1794,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 handshake_result = json.loads(handshake.stdout)
                 self.assertTrue(handshake_result["instructions_present"])
                 self.assertTrue(handshake_result["status_call_passed"])
-                self.assertEqual(len(handshake_result["tools"]), 9)
+                self.assertEqual(len(handshake_result["tools"]), 11)
                 broker = handshake_result["broker"]
                 self.assertEqual(broker["claim"]["execution_id"], execution_id)
                 self.assertEqual(
@@ -1778,6 +1803,24 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 self.assertIs(broker["intake"]["credit"], False)
                 self.assertIs(broker["intake"]["action_authorized"], False)
                 self.assertIs(broker["intake"]["execution_authorized"], False)
+                self.assertEqual(broker["registered_run"]["state"], "pending")
+                self.assertIs(broker["registered_run"]["execution_authorized"], False)
+                self.assertIs(broker["registered_run"]["credit"], False)
+                self.assertIs(broker["registered_run"]["promotion"], False)
+                self.assertIs(
+                    broker["registered_run"]["trusted_supervisor_required"], True
+                )
+                self.assertEqual(
+                    broker["formal_seal"]["state"], "checker_image_not_installed"
+                )
+                self.assertIs(broker["formal_seal"]["execution_authorized"], False)
+                self.assertIs(broker["formal_seal"]["credit"], False)
+                self.assertIs(broker["formal_seal"]["theorem_status_granted"], False)
+                self.assertEqual(
+                    broker["formal_check"]["state"], "checker_image_not_installed"
+                )
+                self.assertIs(broker["formal_check"]["receipt_available"], False)
+                self.assertIs(broker["formal_check"]["credit"], False)
                 self.assertGreaterEqual(broker["search"]["match_count"], 1)
                 self.assertEqual(
                     broker["patch"]["targets"], ["LIVING_MIND.md"]

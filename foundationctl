@@ -50,6 +50,10 @@ LM_WORK_REGISTRY_PATH = PROGRAM / "living_mind" / "work_registry.json"
 LM_WORK_REGISTRY_SCHEMA_PATH = PROGRAM / "living_mind" / "work_registry.schema.json"
 LM_INTAKE_PATH = PROGRAM / "living_mind" / "intake.json"
 LM_INTAKE_SCHEMA_PATH = PROGRAM / "living_mind" / "intake.schema.json"
+LM_FORMAL_CANDIDATES_PATH = PROGRAM / "living_mind" / "formal_candidates.json"
+LM_FORMAL_CANDIDATES_SCHEMA_PATH = (
+    PROGRAM / "living_mind" / "formal_candidates.schema.json"
+)
 LM_MECHANISMS_PATH = ROOT / "experiments" / "lm_core" / "mechanisms.json"
 LM_WORK_SLOTS_PATH = (
     ROOT / "experiments" / "lm_core" / "command_center" / "work_slots.py"
@@ -71,6 +75,18 @@ _WORK_SLOTS_MODULE = _load_work_slots_module()
 WorkSlotError = _WORK_SLOTS_MODULE.WorkSlotError
 build_scheduler_plan = _WORK_SLOTS_MODULE.build_scheduler_plan
 build_work_slots = _WORK_SLOTS_MODULE.build_work_slots
+
+
+def _load_trusted_executor_module() -> Any:
+    path = ROOT / "experiments/lm_core/command_center/trusted_executor.py"
+    spec = importlib.util.spec_from_file_location(
+        "foundation_living_mind_trusted_executor", path
+    )
+    if spec is None or spec.loader is None:
+        raise ProgramError("cannot load the trusted executor receipt validator")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 LM_IMPORT_ROOT = PROGRAM / "imports" / "living_mind"
 LM_IMPORT_SCHEMA_PATH = PROGRAM / "schema" / "living_mind_import.schema.json"
 REPOSITORIES_PATH = PROGRAM / "repositories.json"
@@ -148,6 +164,7 @@ LM_INTAKE_ATOM_KINDS = {
 LM_INTAKE_PROVENANCE_LABELS = {
     "user_supplied", "agent_observation", "external_source", "historical_import",
 }
+LM_FORMAL_PROFILE_ID = "LM-FORMAL-LEAN-V1"
 
 # Exact cutover for the committed-referee-report invariant. Earlier immutable
 # referee events predate report-first commits; event time alone cannot be used
@@ -5143,6 +5160,63 @@ def living_mind_intake_event_binding_errors(
     return sorted(set(errors))
 
 
+def living_mind_formal_candidate_validation_errors(
+    registry: Any, schema: dict[str, Any]
+) -> list[str]:
+    """Validate the non-promoting formal checker profile registry."""
+    label = str(LM_FORMAL_CANDIDATES_PATH.relative_to(ROOT))
+    errors = schema_errors(registry, schema, label)
+    if not isinstance(registry, dict):
+        return sorted(set(errors))
+    expected_root = {"$schema", "schema_version", "id", "profiles"}
+    if set(registry) != expected_root:
+        errors.append(f"{label}: formal registry fields differ from the v1 contract")
+    if (
+        registry.get("$schema") != "formal_candidates.schema.json"
+        or registry.get("schema_version") != 1
+        or registry.get("id") != "LM-FORMAL-CANDIDATE-REGISTRY"
+    ):
+        errors.append(f"{label}: formal registry identity/version is invalid")
+    profiles = registry.get("profiles")
+    if not isinstance(profiles, list):
+        return sorted(set(errors + [f"{label}: profiles must be an array"]))
+    ids = [row.get("id") for row in profiles if isinstance(row, dict)]
+    if ids != sorted(ids) or len(ids) != len(set(ids)):
+        errors.append(f"{label}: profile ids must be sorted and unique")
+    if ids != [LM_FORMAL_PROFILE_ID]:
+        errors.append(f"{label}: v1 must expose exactly profile {LM_FORMAL_PROFILE_ID}")
+    for index, profile in enumerate(profiles):
+        if not isinstance(profile, dict):
+            continue
+        row_label = f"{label}.profiles[{index}]"
+        if (
+            profile.get("checker_image_status") != "not_installed"
+            or profile.get("checker_image_digest") is not None
+        ):
+            errors.append(f"{row_label}: unreviewed checker image must remain uninstalled")
+        if profile.get("credit") is not False or profile.get("promotion") is not False:
+            errors.append(f"{row_label}: formal checker profile attempts credit or promotion")
+        paths = [
+            profile.get("checker_source_path"),
+            *profile.get("toolchain_input_paths", []),
+        ]
+        for path_text in paths:
+            try:
+                authority_blob_binding(path_text, validation_head())
+            except (ProgramError, TypeError) as exc:
+                errors.append(f"{row_label}: invalid committed checker input {path_text!r}: {exc}")
+        prefixes = profile.get("candidate_prefixes", [])
+        for prefix in prefixes if isinstance(prefixes, list) else []:
+            if (
+                not isinstance(prefix, str)
+                or not prefix.endswith("/")
+                or prefix.startswith("/")
+                or ".." in PurePosixPath(prefix).parts
+            ):
+                errors.append(f"{row_label}: unsafe candidate prefix {prefix!r}")
+    return sorted(set(errors))
+
+
 def living_mind_evidence_validation_errors(
     evidence: dict[str, Any],
     schema: dict[str, Any],
@@ -7147,6 +7221,14 @@ def _validate_program_impl(
         living_mind_evidence,
         proof_decls,
     ))
+    living_mind_formal_candidates = read_json(LM_FORMAL_CANDIDATES_PATH)
+    living_mind_formal_candidates_schema = read_json(
+        LM_FORMAL_CANDIDATES_SCHEMA_PATH
+    )
+    errors.extend(living_mind_formal_candidate_validation_errors(
+        living_mind_formal_candidates,
+        living_mind_formal_candidates_schema,
+    ))
     living_mind_intake = read_json(LM_INTAKE_PATH)
     living_mind_intake_schema = read_json(LM_INTAKE_SCHEMA_PATH)
     errors.extend(living_mind_intake_validation_errors(
@@ -7469,6 +7551,8 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
         str(LM_WORK_REGISTRY_SCHEMA_PATH.relative_to(ROOT)),
         str(LM_INTAKE_PATH.relative_to(ROOT)),
         str(LM_INTAKE_SCHEMA_PATH.relative_to(ROOT)),
+        str(LM_FORMAL_CANDIDATES_PATH.relative_to(ROOT)),
+        str(LM_FORMAL_CANDIDATES_SCHEMA_PATH.relative_to(ROOT)),
         str(LM_MECHANISMS_PATH.relative_to(ROOT)),
         str(PROOF_REGISTRY.relative_to(ROOT)),
     ):
@@ -8780,6 +8864,7 @@ def living_mind_work_context(
         "experiments/lm_core/command_center/requirements-mcp.lock",
         "experiments/lm_core/command_center/trusted_claude_launcher.py",
         "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/formalization/formal_candidate_checker.py",
         "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
         "foundationctl",
         "generated/registry.yaml",
@@ -8787,6 +8872,8 @@ def living_mind_work_context(
         "program/living_mind/intake.json",
         "program/living_mind/intake.schema.json",
         "program/living_mind/evidence.json",
+        "program/living_mind/formal_candidates.json",
+        "program/living_mind/formal_candidates.schema.json",
         "program/living_mind/work_registry.json",
         "program/living_mind/work_registry.schema.json",
         f"program/packets/{work['packet_id']}.json",
@@ -11025,7 +11112,9 @@ def run_living_mind_command(
         "request_handle": f"run_requests/{request_id}.json",
         "state": "pending",
         "trusted_supervisor_required": True,
+        "execution_authorized": False,
         "credit": False,
+        "promotion": False,
     }
     operation_request = {
         "claim_id": claim_id,
@@ -11071,6 +11160,261 @@ def run_living_mind_command(
             raise
         finish_idempotent_operation(operation_path, state="complete", response=response)
         return response
+
+
+def formal_candidate_profile() -> tuple[dict[str, Any], dict[str, Any]]:
+    registry = read_json(LM_FORMAL_CANDIDATES_PATH)
+    matches = [
+        row for row in registry.get("profiles", [])
+        if isinstance(row, dict) and row.get("id") == LM_FORMAL_PROFILE_ID
+    ]
+    if len(matches) != 1:
+        raise ProgramError(f"formal candidate profile {LM_FORMAL_PROFILE_ID} is unavailable")
+    return registry, matches[0]
+
+
+def seal_living_mind_formal_candidate(
+    context: dict[str, Any],
+    claim_id: str,
+    session_id: str,
+    execution_id: str,
+    context_sha256: str,
+    candidate_paths: list[str],
+    declarations: list[str],
+    idempotency_key: str,
+) -> dict[str, Any]:
+    """Seal committed Lean candidate bytes without executing or promoting them."""
+    if working_tree_changed_paths():
+        raise ProgramError("formal candidate sealing requires a clean Foundation worktree")
+    _, claim, work, session = authorize_work_claim(
+        context, claim_id, session_id, execution_id
+    )
+    if claim.get("context_sha256") != context_sha256:
+        raise ProgramError("formal candidate context differs from the active claim")
+    head = run_git("rev-parse", "HEAD")
+    tree = run_git("rev-parse", "HEAD^{tree}")
+    if head != claim.get("authority_commit") or tree != claim.get("authority_tree"):
+        raise ProgramError("formal candidate authority drifted after claim authorization")
+    if not isinstance(candidate_paths, list) or not candidate_paths:
+        raise ProgramError("formal candidate paths must be a nonempty array")
+    registry, profile = formal_candidate_profile()
+    prefixes = profile["candidate_prefixes"]
+    normalized_paths: list[str] = []
+    scopes = [*work.get("read_scope", []), *living_mind_worker_write_scope(work)]
+    for raw_path in candidate_paths:
+        path_text = checked_living_mind_scope(raw_path)
+        if (
+            not path_text.endswith(profile["candidate_suffix"])
+            or not any(path_text.startswith(prefix) for prefix in prefixes)
+        ):
+            raise ProgramError(f"formal candidate path is outside the checker profile: {path_text}")
+        if not work_scope_allows(path_text, scopes):
+            raise ProgramError(f"formal candidate path is outside work scope: {path_text}")
+        normalized_paths.append(path_text)
+    normalized_paths = sorted(normalized_paths)
+    if len(normalized_paths) != len(set(normalized_paths)):
+        raise ProgramError("formal candidate paths must be unique")
+    declaration_re = re.compile(
+        r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$"
+    )
+    if (
+        not isinstance(declarations, list)
+        or not declarations
+        or any(not isinstance(item, str) or not declaration_re.fullmatch(item) for item in declarations)
+    ):
+        raise ProgramError("formal declarations must be nonempty qualified Lean names")
+    declarations = sorted(declarations)
+    if len(declarations) != len(set(declarations)):
+        raise ProgramError("formal declarations must be unique")
+
+    def compact_binding(path_text: str) -> dict[str, Any]:
+        binding = authority_blob_binding(path_text, head)
+        return {
+            key: binding[key]
+            for key in ("path", "git_blob_oid", "sha256", "bytes")
+        }
+
+    candidate_bindings = [compact_binding(path) for path in normalized_paths]
+    checker_binding = compact_binding(profile["checker_source_path"])
+    toolchain_bindings = sorted(
+        (compact_binding(path) for path in profile["toolchain_input_paths"]),
+        key=lambda row: row["path"],
+    )
+    registry_bytes = LM_FORMAL_CANDIDATES_PATH.read_bytes()
+    profile_sha256 = hashlib.sha256(canonical_compact_json_bytes(profile)).hexdigest()
+    idempotency_key = validate_idempotency_key(idempotency_key)
+    substance = {
+        "schema_version": 1,
+        "kind": "living_mind_creditless_formal_check_request",
+        "idempotency_key": idempotency_key,
+        "authority": {
+            "commit": head,
+            "tree": tree,
+            "work_registry_sha256": claim["registry_sha256"],
+            "formal_registry_sha256": hashlib.sha256(registry_bytes).hexdigest(),
+            "profile_sha256": profile_sha256,
+            "context_sha256": context_sha256,
+        },
+        "identity": {
+            "actor": session["actor"],
+            "provider": session["provider"],
+            "model": session["model"],
+            "session_id": session_id,
+            "work_id": work["id"],
+            "claim_id": claim_id,
+            "execution_id": execution_id,
+            "packet": work["packet_id"],
+        },
+        "profile": {
+            "id": profile["id"],
+            "version": profile["version"],
+            "checker_kind": profile["checker_kind"],
+            "checker_image_status": profile["checker_image_status"],
+            "checker_image_digest": profile["checker_image_digest"],
+            "disabled_reason": profile["disabled_reason"],
+            "checker_source": checker_binding,
+            "toolchain_inputs": toolchain_bindings,
+            "argv_template": profile["argv_template"],
+            "required_output_paths": profile["required_output_paths"],
+            "timeout_seconds": profile["timeout_seconds"],
+            "max_stdout_bytes": profile["max_stdout_bytes"],
+            "max_stderr_bytes": profile["max_stderr_bytes"],
+            "max_output_bytes": profile["max_output_bytes"],
+            "credit": False,
+            "promotion": False,
+        },
+        "candidate": {
+            "sources": candidate_bindings,
+            "declarations": declarations,
+        },
+        "execution_authorized": False,
+        "credit": False,
+        "promotion": False,
+        "theorem_status_granted": False,
+    }
+    request_sha256 = hashlib.sha256(canonical_compact_json_bytes(substance)).hexdigest()
+    request = {
+        **substance,
+        "request_id": request_sha256,
+        "request_sha256": request_sha256,
+    }
+    trusted_executor = _load_trusted_executor_module()
+    trusted_executor.validate_formal_request_shape(request)
+    home = coord_home()
+    request_path = home / "formal_requests" / f"{request_sha256}.json"
+    response = {
+        "request_id": request_sha256,
+        "request_sha256": request_sha256,
+        "request_handle": f"formal_requests/{request_sha256}.json",
+        "state": "checker_image_not_installed",
+        "checker_image_status": "not_installed",
+        "disabled_reason": profile["disabled_reason"],
+        "execution_authorized": False,
+        "credit": False,
+        "promotion": False,
+        "theorem_status_granted": False,
+    }
+    operation_request = {
+        "claim_id": claim_id,
+        "context_sha256": context_sha256,
+        "formal_request_sha256": request_sha256,
+    }
+    with bus_lock(home):
+        prior = existing_idempotent_response(
+            home, session_id, "lm-formal-seal", idempotency_key, operation_request
+        )
+        if prior is not None:
+            if not request_path.is_file() or read_json(request_path) != request:
+                raise ProgramError("idempotent formal request is missing or drifted")
+            return prior
+        publish_writes = ((
+            request_path, canonical_compact_json_bytes(request).decode("utf-8")
+        ),)
+        recovery = recovery_write_plan(home, publish_writes, response)
+        operation_path = begin_idempotent_operation(
+            home,
+            session_id,
+            "lm-formal-seal",
+            idempotency_key,
+            operation_request,
+            claim_id=claim_id,
+            packet=work["packet_id"],
+            recovery=recovery,
+        )
+        try:
+            atomic_write_group(publish_writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation_path, str(exc))
+            raise
+        except BaseException as exc:
+            finish_idempotent_operation(operation_path, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
+        return response
+
+
+def living_mind_formal_candidate_status(
+    context: dict[str, Any],
+    claim_id: str,
+    session_id: str,
+    execution_id: str,
+    request_id: str,
+) -> dict[str, Any]:
+    """Return only a validated receipt or the explicit disabled checker state."""
+    _, _claim, work, _session = authorize_work_claim(
+        context, claim_id, session_id, execution_id
+    )
+    if not isinstance(request_id, str) or not SHA256_RE.fullmatch(request_id):
+        raise ProgramError("formal request id must be one SHA-256 digest")
+    home = coord_home()
+    request_path = home / "formal_requests" / f"{request_id}.json"
+    if request_path.is_symlink() or not request_path.is_file():
+        raise ProgramError("formal request is unavailable")
+    request = read_json(request_path)
+    trusted_executor = _load_trusted_executor_module()
+    try:
+        trusted_executor.validate_formal_request_shape(request)
+    except Exception as exc:
+        raise ProgramError(f"formal request validation failed: {exc}") from exc
+    identity = request["identity"]
+    if (
+        identity.get("claim_id") != claim_id
+        or identity.get("session_id") != session_id
+        or identity.get("execution_id") != execution_id
+        or identity.get("work_id") != work["id"]
+    ):
+        raise ProgramError("formal request belongs to a different worker authority")
+    receipt_path = home / "formal_receipts" / f"{request_id}.json"
+    if not receipt_path.exists():
+        return {
+            "request_id": request_id,
+            "state": "checker_image_not_installed",
+            "checker_image_status": request["profile"]["checker_image_status"],
+            "disabled_reason": request["profile"]["disabled_reason"],
+            "execution_authorized": False,
+            "receipt_available": False,
+            "credit": False,
+            "promotion": False,
+            "theorem_status_granted": False,
+        }
+    if receipt_path.is_symlink() or not receipt_path.is_file():
+        raise ProgramError("formal receipt path is not one regular file")
+    receipt = read_json(receipt_path)
+    try:
+        trusted_executor.verify_formal_receipt_request_binding(receipt, request)
+    except Exception as exc:
+        raise ProgramError(f"formal receipt validation failed: {exc}") from exc
+    return {
+        "request_id": request_id,
+        "state": receipt["state"],
+        "check_passed": receipt["check_passed"],
+        "receipt_id": receipt["receipt_id"],
+        "receipt_sha256": receipt["receipt_sha256"],
+        "receipt_available": True,
+        "credit": False,
+        "promotion": False,
+        "theorem_status_granted": False,
+    }
 
 def event_content_sha256(event: dict[str, Any]) -> str:
     core = {key: value for key, value in event.items() if key not in {"id", "content_sha256", "_path"}}
@@ -11686,6 +12030,35 @@ def cmd_lm_run(args: argparse.Namespace) -> int:
         args.context_sha256,
         args.command_id,
         args.idempotency_key,
+    )
+    print(stable_json(response), end="")
+    return 0
+
+
+def cmd_lm_formal_seal(args: argparse.Namespace) -> int:
+    context = validated_living_mind_command_context()
+    response = seal_living_mind_formal_candidate(
+        context,
+        args.claim,
+        args.session,
+        args.execution_id,
+        args.context_sha256,
+        args.candidate,
+        args.declaration,
+        args.idempotency_key,
+    )
+    print(stable_json(response), end="")
+    return 0
+
+
+def cmd_lm_formal_check(args: argparse.Namespace) -> int:
+    context = validated_living_mind_command_context()
+    response = living_mind_formal_candidate_status(
+        context,
+        args.claim,
+        args.session,
+        args.execution_id,
+        args.request_id,
     )
     print(stable_json(response), end="")
     return 0
@@ -13426,6 +13799,29 @@ def build_parser() -> argparse.ArgumentParser:
     lm_run.add_argument("--command-id", required=True)
     lm_run.add_argument("--idempotency-key", required=True)
     lm_run.set_defaults(func=cmd_lm_run)
+
+    lm_formal_seal = sub.add_parser(
+        "lm-formal-seal",
+        help="seal exact committed Lean candidate bytes without executing or promoting",
+    )
+    lm_formal_seal.add_argument("--claim", required=True)
+    lm_formal_seal.add_argument("--session", required=True)
+    lm_formal_seal.add_argument("--execution-id", required=True)
+    lm_formal_seal.add_argument("--context-sha256", required=True)
+    lm_formal_seal.add_argument("--candidate", action="append", required=True)
+    lm_formal_seal.add_argument("--declaration", action="append", required=True)
+    lm_formal_seal.add_argument("--idempotency-key", required=True)
+    lm_formal_seal.set_defaults(func=cmd_lm_formal_seal)
+
+    lm_formal_check = sub.add_parser(
+        "lm-formal-check",
+        help="retrieve and verify a formal-candidate checker receipt or disabled state",
+    )
+    lm_formal_check.add_argument("--claim", required=True)
+    lm_formal_check.add_argument("--session", required=True)
+    lm_formal_check.add_argument("--execution-id", required=True)
+    lm_formal_check.add_argument("--request-id", required=True)
+    lm_formal_check.set_defaults(func=cmd_lm_formal_check)
 
     artifact = sub.add_parser("record-artifact", help="hash an artifact and write an immutable receipt event")
     artifact.add_argument("--packet", required=True)

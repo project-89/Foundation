@@ -17,6 +17,8 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 
 EXPECTED_TOOLS = [
     "experiment_context",
+    "formal_candidate_check",
+    "formal_candidate_seal",
     "foundation_status",
     "intake_record",
     "patch_apply",
@@ -88,6 +90,38 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                 if claim_result.is_error:
                     raise RuntimeError("work_claim failed across MCP")
                 claim = structured_result(claim_result)
+                run_result = await session.call_tool(
+                    "registered_run",
+                    {
+                        "command_id": "LM-EXECUTOR-CANARY",
+                        "idempotency_key": "mcp-handshake-run",
+                    },
+                )
+                if run_result.is_error:
+                    raise RuntimeError("registered_run failed across MCP")
+                registered_run = structured_result(run_result)
+                formal_seal_result = await session.call_tool(
+                    "formal_candidate_seal",
+                    {
+                        "candidate_paths": [
+                            "experiments/lm_core/formalization/formal_candidate_fixture.lean"
+                        ],
+                        "declarations": [
+                            "FormalCandidateFixture.zero_eq_zero"
+                        ],
+                        "idempotency_key": "mcp-handshake-formal-seal",
+                    },
+                )
+                if formal_seal_result.is_error:
+                    raise RuntimeError("formal_candidate_seal failed across MCP")
+                formal_seal = structured_result(formal_seal_result)
+                formal_check_result = await session.call_tool(
+                    "formal_candidate_check",
+                    {"request_id": formal_seal["request_id"]},
+                )
+                if formal_check_result.is_error:
+                    raise RuntimeError("formal_candidate_check failed across MCP")
+                formal_check = structured_result(formal_check_result)
                 path_text = "LIVING_MIND.md"
                 read_result = await session.call_tool(
                     "source_read",
@@ -168,6 +202,9 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                     )
                 report["broker"] = {
                     "claim": claim,
+                    "registered_run": registered_run,
+                    "formal_seal": formal_seal,
+                    "formal_check": formal_check,
                     "read": read,
                     "intake": intake,
                     "search": search,

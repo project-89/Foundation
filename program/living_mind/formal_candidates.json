@@ -1,0 +1,45 @@
+{
+  "$schema": "formal_candidates.schema.json",
+  "id": "LM-FORMAL-CANDIDATE-REGISTRY",
+  "profiles": [
+    {
+      "argv_template": [
+        "/usr/local/bin/python3",
+        "/foundation/experiments/lm_core/formalization/formal_candidate_checker.py",
+        "--candidate-manifest",
+        "/foundation/formal-candidate-request.json",
+        "--output",
+        "/output/formal-check.json"
+      ],
+      "candidate_prefixes": [
+        "Foundation/",
+        "experiments/lm_core/formalization/"
+      ],
+      "candidate_suffix": ".lean",
+      "checker_image_digest": null,
+      "checker_image_status": "not_installed",
+      "checker_kind": "lean4_mathlib_candidate",
+      "checker_source_path": "experiments/lm_core/formalization/formal_candidate_checker.py",
+      "credit": false,
+      "disabled_reason": "No independently built and reviewed Lean 4.31.0-rc1 plus Mathlib checker image is installed. Sealing and receipt verification are available; execution fails closed.",
+      "id": "LM-FORMAL-LEAN-V1",
+      "max_output_bytes": 1048576,
+      "max_stderr_bytes": 1048576,
+      "max_stdout_bytes": 1048576,
+      "promotion": false,
+      "required_output_paths": [
+        "formal-check.json"
+      ],
+      "timeout_seconds": 600,
+      "toolchain_input_paths": [
+        "AXIOM_ALLOWLIST.txt",
+        "Foundation.lean",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain"
+      ],
+      "version": 1
+    }
+  ],
+  "schema_version": 1
+}

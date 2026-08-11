@@ -217,6 +217,300 @@ def request_digest(request: Mapping[str, Any]) -> str:
     return sha256_bytes(canonical_bytes(request_substance(request)))
 
 
+FORMAL_REQUEST_KIND = "living_mind_creditless_formal_check_request"
+FORMAL_RECEIPT_KIND = "living_mind_creditless_formal_check_receipt"
+
+
+def formal_request_substance(request: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        key: value for key, value in request.items()
+        if key not in {"request_id", "request_sha256"}
+    }
+
+
+def formal_request_digest(request: Mapping[str, Any]) -> str:
+    return sha256_bytes(canonical_bytes(formal_request_substance(request)))
+
+
+def validate_formal_request_shape(request: Any) -> dict[str, Any]:
+    """Validate one sealed, non-executing formal-candidate request.
+
+    The first registry generation deliberately has no checker image.  This
+    validator therefore authenticates the future execution contract while
+    structurally forbidding execution, theorem status, promotion, or credit.
+    """
+    required = {
+        "schema_version", "kind", "request_id", "request_sha256",
+        "idempotency_key", "authority", "identity", "profile", "candidate",
+        "execution_authorized", "credit", "promotion", "theorem_status_granted",
+    }
+    request = _exact_keys(request, frozenset(required), "formal request")
+    if request["schema_version"] != 1 or request["kind"] != FORMAL_REQUEST_KIND:
+        raise PreflightError("formal request has an unknown schema or kind")
+    if any(request[key] is not False for key in (
+        "execution_authorized", "credit", "promotion", "theorem_status_granted"
+    )):
+        raise PreflightError("formal request attempts execution, credit, promotion, or theorem status")
+    _plain_string(request["idempotency_key"], "formal request idempotency key", max_bytes=256)
+
+    authority = _exact_keys(request["authority"], frozenset({
+        "commit", "tree", "work_registry_sha256", "formal_registry_sha256",
+        "profile_sha256", "context_sha256",
+    }), "formal request authority")
+    _git_oid(authority["commit"], "formal authority commit")
+    _git_oid(authority["tree"], "formal authority tree")
+    for key in (
+        "work_registry_sha256", "formal_registry_sha256", "profile_sha256",
+        "context_sha256",
+    ):
+        _sha256(authority[key], f"formal authority {key}")
+
+    identity = _exact_keys(request["identity"], IDENTITY_KEYS, "formal request identity")
+    for key in sorted(IDENTITY_KEYS):
+        _plain_string(identity[key], f"formal identity.{key}", max_bytes=256)
+
+    profile = _exact_keys(request["profile"], frozenset({
+        "id", "version", "checker_kind", "checker_image_status",
+        "checker_image_digest", "disabled_reason", "checker_source",
+        "toolchain_inputs", "argv_template", "required_output_paths",
+        "timeout_seconds", "max_stdout_bytes", "max_stderr_bytes",
+        "max_output_bytes", "credit", "promotion",
+    }), "formal request profile")
+    _plain_string(profile["id"], "formal profile id", max_bytes=128)
+    _positive_int(profile["version"], "formal profile version", 1, 1_000_000)
+    if profile["checker_kind"] != "lean4_mathlib_candidate":
+        raise PreflightError("formal checker kind is not Lean 4 + Mathlib")
+    if (
+        profile["checker_image_status"] != "not_installed"
+        or profile["checker_image_digest"] is not None
+    ):
+        raise PreflightError("this formal-request generation must fail closed without an image")
+    _plain_string(profile["disabled_reason"], "formal checker disabled reason", max_bytes=4096)
+    for label in ("checker_source",):
+        binding = _exact_keys(profile[label], INPUT_KEYS, f"formal profile {label}")
+        _safe_relative_path(binding["path"], f"formal profile {label}.path")
+        _git_oid(binding["git_blob_oid"], f"formal profile {label}.git_blob_oid")
+        _sha256(binding["sha256"], f"formal profile {label}.sha256")
+        _positive_int(binding["bytes"], f"formal profile {label}.bytes", 1, 1 << 30)
+    toolchain = profile["toolchain_inputs"]
+    if not isinstance(toolchain, list) or not toolchain:
+        raise PreflightError("formal profile toolchain_inputs must be nonempty")
+    toolchain_paths: list[str] = []
+    for index, value in enumerate(toolchain):
+        binding = _exact_keys(value, INPUT_KEYS, f"formal toolchain_inputs[{index}]")
+        toolchain_paths.append(_safe_relative_path(
+            binding["path"], f"formal toolchain_inputs[{index}].path"
+        ))
+        _git_oid(binding["git_blob_oid"], f"formal toolchain_inputs[{index}].git_blob_oid")
+        _sha256(binding["sha256"], f"formal toolchain_inputs[{index}].sha256")
+        _positive_int(binding["bytes"], f"formal toolchain_inputs[{index}].bytes", 1, 1 << 30)
+    if toolchain_paths != sorted(set(toolchain_paths)):
+        raise PreflightError("formal toolchain input paths must be sorted and unique")
+    argv = profile["argv_template"]
+    if not isinstance(argv, list) or len(argv) < 2 or any(
+        not isinstance(item, str) or not item for item in argv
+    ):
+        raise PreflightError("formal checker argv template is malformed")
+    outputs = profile["required_output_paths"]
+    if not isinstance(outputs, list) or not outputs:
+        raise PreflightError("formal checker required outputs must be nonempty")
+    normalized_outputs = [
+        _safe_relative_path(item, f"formal required output[{index}]")
+        for index, item in enumerate(outputs)
+    ]
+    if normalized_outputs != sorted(set(normalized_outputs)):
+        raise PreflightError("formal required output paths must be sorted and unique")
+    _positive_int(profile["timeout_seconds"], "formal timeout", 1, 3600)
+    for key, maximum in (
+        ("max_stdout_bytes", 16_777_216),
+        ("max_stderr_bytes", 16_777_216),
+        ("max_output_bytes", 67_108_864),
+    ):
+        _positive_int(profile[key], f"formal {key}", 1, maximum)
+    if profile["credit"] is not False or profile["promotion"] is not False:
+        raise PreflightError("formal profile attempts credit or promotion")
+
+    candidate = _exact_keys(
+        request["candidate"], frozenset({"sources", "declarations"}),
+        "formal request candidate",
+    )
+    sources = candidate["sources"]
+    if not isinstance(sources, list) or not sources:
+        raise PreflightError("formal candidate sources must be nonempty")
+    source_paths: list[str] = []
+    for index, value in enumerate(sources):
+        binding = _exact_keys(value, INPUT_KEYS, f"formal candidate.sources[{index}]")
+        path = _safe_relative_path(binding["path"], f"formal candidate.sources[{index}].path")
+        if not path.endswith(".lean"):
+            raise PreflightError("formal candidate source is not a Lean file")
+        source_paths.append(path)
+        _git_oid(binding["git_blob_oid"], f"formal candidate.sources[{index}].git_blob_oid")
+        _sha256(binding["sha256"], f"formal candidate.sources[{index}].sha256")
+        _positive_int(binding["bytes"], f"formal candidate.sources[{index}].bytes", 1, 1 << 30)
+    if source_paths != sorted(set(source_paths)):
+        raise PreflightError("formal candidate source paths must be sorted and unique")
+    declarations = candidate["declarations"]
+    declaration_re = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
+    if (
+        not isinstance(declarations, list)
+        or not declarations
+        or declarations != sorted(set(declarations))
+        or any(not isinstance(item, str) or not declaration_re.fullmatch(item) for item in declarations)
+    ):
+        raise PreflightError("formal candidate declarations must be sorted unique qualified names")
+    digest = formal_request_digest(request)
+    if request["request_id"] != digest or request["request_sha256"] != digest:
+        raise PreflightError("formal request digest is invalid")
+    return request
+
+
+def formal_receipt_substance(receipt: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        key: value for key, value in receipt.items()
+        if key not in {"receipt_id", "receipt_sha256"}
+    }
+
+
+def formal_receipt_digest(receipt: Mapping[str, Any]) -> str:
+    return sha256_bytes(canonical_bytes(formal_receipt_substance(receipt)))
+
+
+def finalize_formal_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
+    digest = formal_receipt_digest(receipt)
+    receipt["receipt_id"] = receipt["receipt_sha256"] = digest
+    verify_formal_receipt_shape(receipt)
+    return receipt
+
+
+def verify_formal_receipt_shape(receipt: Mapping[str, Any]) -> None:
+    expected_keys = frozenset({
+        "schema_version", "kind", "receipt_id", "receipt_sha256",
+        "request_id", "request_sha256", "authority", "identity",
+        "profile_sha256", "checker_image_digest", "toolchain_inputs_sha256",
+        "candidate_sha256", "state", "check_passed", "exit_status",
+        "timed_out", "output_flooded", "stdout", "stderr",
+        "output_inventory", "error", "credit", "promotion",
+        "theorem_status_granted",
+    })
+    if not isinstance(receipt, Mapping) or set(receipt) != expected_keys:
+        raise ExecutorError("formal receipt fields differ from the exact contract")
+    if receipt.get("schema_version") != 1 or receipt.get("kind") != FORMAL_RECEIPT_KIND:
+        raise ExecutorError("formal receipt has an unknown schema or kind")
+    if any(receipt.get(key) is not False for key in (
+        "credit", "promotion", "theorem_status_granted"
+    )):
+        raise ExecutorError("formal receipt attempts credit, promotion, or theorem status")
+    if receipt.get("state") not in {"complete", "failed"}:
+        raise ExecutorError("formal receipt state is invalid")
+    if not isinstance(receipt.get("check_passed"), bool):
+        raise ExecutorError("formal receipt check_passed is not boolean")
+    if receipt.get("state") == "complete" and receipt.get("check_passed") is not True:
+        raise ExecutorError("complete formal receipt must carry check_passed:true")
+    if receipt.get("check_passed") and (
+        receipt.get("exit_status") != 0
+        or receipt.get("timed_out") is not False
+        or receipt.get("output_flooded") is not False
+    ):
+        raise ExecutorError("passing formal receipt has a failed execution condition")
+    exit_status = receipt.get("exit_status")
+    if exit_status is not None and (
+        isinstance(exit_status, bool) or not isinstance(exit_status, int)
+        or not 0 <= exit_status <= 255
+    ):
+        raise ExecutorError("formal receipt exit status is malformed")
+    if not isinstance(receipt.get("timed_out"), bool) or not isinstance(
+        receipt.get("output_flooded"), bool
+    ):
+        raise ExecutorError("formal receipt timeout/flood fields are malformed")
+    for stream_name in ("stdout", "stderr"):
+        stream = receipt.get(stream_name)
+        stream_keys = {
+            "observed_bytes", "retained_bytes", "full_sha256",
+            "retained_sha256", "truncated",
+        }
+        if not isinstance(stream, Mapping) or set(stream) != stream_keys:
+            raise ExecutorError(f"formal receipt {stream_name} metadata is malformed")
+        for key in ("observed_bytes", "retained_bytes"):
+            value = stream.get(key)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ExecutorError(f"formal receipt {stream_name}.{key} is malformed")
+        if stream["retained_bytes"] > stream["observed_bytes"]:
+            raise ExecutorError(f"formal receipt {stream_name} retained impossible bytes")
+        _sha256(stream["full_sha256"], f"formal receipt {stream_name}.full_sha256")
+        _sha256(
+            stream["retained_sha256"],
+            f"formal receipt {stream_name}.retained_sha256",
+        )
+        if not isinstance(stream["truncated"], bool):
+            raise ExecutorError(f"formal receipt {stream_name}.truncated is malformed")
+    inventory = receipt.get("output_inventory")
+    if not isinstance(inventory, list):
+        raise ExecutorError("formal receipt lacks an output inventory")
+    paths: list[str] = []
+    for index, item in enumerate(inventory):
+        if not isinstance(item, Mapping) or set(item) != {"path", "sha256", "bytes"}:
+            raise ExecutorError(f"formal receipt output_inventory[{index}] is malformed")
+        paths.append(_safe_relative_path(item["path"], f"formal receipt output[{index}].path"))
+        _sha256(item["sha256"], f"formal receipt output[{index}].sha256")
+        _positive_int(item["bytes"], f"formal receipt output[{index}].bytes", 0, 1 << 40)
+    if paths != sorted(set(paths)):
+        raise ExecutorError("formal receipt output paths must be sorted and unique")
+    if receipt.get("checker_image_digest") is not None:
+        image = receipt["checker_image_digest"]
+        if not isinstance(image, str) or not IMAGE_RE.fullmatch(image):
+            raise ExecutorError("formal receipt checker image digest is malformed")
+    if not isinstance(receipt.get("error"), str):
+        raise ExecutorError("formal receipt error must be text")
+    for key in ("request_id", "request_sha256", "profile_sha256", "candidate_sha256"):
+        _sha256(receipt.get(key), f"formal receipt {key}")
+    _sha256(receipt.get("toolchain_inputs_sha256"), "formal receipt toolchain_inputs_sha256")
+    if not isinstance(receipt.get("authority"), Mapping) or not isinstance(
+        receipt.get("identity"), Mapping
+    ):
+        raise ExecutorError("formal receipt authority or identity is malformed")
+    digest = formal_receipt_digest(receipt)
+    if receipt.get("receipt_id") != digest or receipt.get("receipt_sha256") != digest:
+        raise ExecutorError("formal receipt digest is invalid")
+
+
+def verify_formal_receipt_request_binding(
+    receipt: Mapping[str, Any], request: Mapping[str, Any]
+) -> None:
+    validate_formal_request_shape(request)
+    verify_formal_receipt_shape(receipt)
+    expected_candidate_sha = sha256_bytes(canonical_bytes(request["candidate"]))
+    expected = {
+        "request_id": request["request_id"],
+        "request_sha256": request["request_sha256"],
+        "profile_sha256": request["authority"]["profile_sha256"],
+        "candidate_sha256": expected_candidate_sha,
+        "authority": request["authority"],
+        "identity": request["identity"],
+        "checker_image_digest": request["profile"]["checker_image_digest"],
+        "toolchain_inputs_sha256": sha256_bytes(canonical_bytes(
+            request["profile"]["toolchain_inputs"]
+        )),
+    }
+    for key, value in expected.items():
+        if receipt.get(key) != value:
+            raise ExecutorError(f"formal receipt differs from request field {key}")
+    if receipt.get("check_passed") and request["profile"]["checker_image_status"] != "installed":
+        raise ExecutorError("formal receipt for an uninstalled checker cannot pass")
+    stdout = receipt["stdout"]
+    stderr = receipt["stderr"]
+    if stdout["retained_bytes"] > request["profile"]["max_stdout_bytes"]:
+        raise ExecutorError("formal receipt stdout exceeds its bound")
+    if stderr["retained_bytes"] > request["profile"]["max_stderr_bytes"]:
+        raise ExecutorError("formal receipt stderr exceeds its bound")
+    total_output = sum(item["bytes"] for item in receipt["output_inventory"])
+    if total_output > request["profile"]["max_output_bytes"]:
+        raise ExecutorError("formal receipt output inventory exceeds its bound")
+    if receipt.get("check_passed") and [
+        item["path"] for item in receipt["output_inventory"]
+    ] != request["profile"]["required_output_paths"]:
+        raise ExecutorError("passing formal receipt output set differs from its contract")
+
+
 def _validate_output_contract(value: Any) -> dict[str, Any]:
     contract = _exact_keys(value, OUTPUT_CONTRACT_KEYS, "command.output_contract")
     required = contract["required_paths"]

@@ -1,0 +1,275 @@
+"""Adversarial tests for the creditless formal-candidate seal."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+from experiments.lm_core.command_center import trusted_executor as executor
+
+
+ROOT = Path(__file__).resolve().parents[3]
+LOADER = importlib.machinery.SourceFileLoader(
+    "foundationctl_formal_candidate_test", str(ROOT / "foundationctl")
+)
+SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
+assert SPEC is not None
+CTL = importlib.util.module_from_spec(SPEC)
+LOADER.exec_module(CTL)
+
+
+def binding(path: str, marker: str) -> dict[str, object]:
+    return {
+        "path": path,
+        "git_blob_oid": marker * 40,
+        "sha256": marker * 64,
+        "bytes": 10,
+    }
+
+
+def request_fixture() -> dict[str, object]:
+    request: dict[str, object] = {
+        "schema_version": 1,
+        "kind": executor.FORMAL_REQUEST_KIND,
+        "request_id": "",
+        "request_sha256": "",
+        "idempotency_key": "formal-one",
+        "authority": {
+            "commit": "1" * 40,
+            "tree": "2" * 40,
+            "work_registry_sha256": "3" * 64,
+            "formal_registry_sha256": "4" * 64,
+            "profile_sha256": "5" * 64,
+            "context_sha256": "6" * 64,
+        },
+        "identity": {
+            "actor": "worker",
+            "provider": "test",
+            "model": "test-model",
+            "session_id": "session-one",
+            "work_id": "LMFORMAL-0001",
+            "claim_id": "claim-one",
+            "execution_id": "execution-one",
+            "packet": "LM-CORE-RIG",
+        },
+        "profile": {
+            "id": "LM-FORMAL-LEAN-V1",
+            "version": 1,
+            "checker_kind": "lean4_mathlib_candidate",
+            "checker_image_status": "not_installed",
+            "checker_image_digest": None,
+            "disabled_reason": "reviewed checker image is not installed",
+            "checker_source": binding(
+                "experiments/lm_core/formalization/formal_candidate_checker.py", "7"
+            ),
+            "toolchain_inputs": [
+                binding("AXIOM_ALLOWLIST.txt", "8"),
+                binding("lean-toolchain", "9"),
+            ],
+            "argv_template": [
+                "/usr/local/bin/python3", "/foundation/checker.py"
+            ],
+            "required_output_paths": ["formal-check.json"],
+            "timeout_seconds": 60,
+            "max_stdout_bytes": 1024,
+            "max_stderr_bytes": 1024,
+            "max_output_bytes": 4096,
+            "credit": False,
+            "promotion": False,
+        },
+        "candidate": {
+            "sources": [binding("Foundation/Rung0_Substrate/Candidate.lean", "a")],
+            "declarations": ["Foundation.Rung0_Substrate.candidate_theorem"],
+        },
+        "execution_authorized": False,
+        "credit": False,
+        "promotion": False,
+        "theorem_status_granted": False,
+    }
+    digest = executor.formal_request_digest(request)
+    request["request_id"] = request["request_sha256"] = digest
+    return request
+
+
+def failed_receipt(request: dict[str, object]) -> dict[str, object]:
+    empty = hashlib.sha256(b"").hexdigest()
+    receipt: dict[str, object] = {
+        "schema_version": 1,
+        "kind": executor.FORMAL_RECEIPT_KIND,
+        "receipt_id": "",
+        "receipt_sha256": "",
+        "request_id": request["request_id"],
+        "request_sha256": request["request_sha256"],
+        "authority": request["authority"],
+        "identity": request["identity"],
+        "profile_sha256": request["authority"]["profile_sha256"],
+        "checker_image_digest": None,
+        "toolchain_inputs_sha256": executor.sha256_bytes(
+            executor.canonical_bytes(request["profile"]["toolchain_inputs"])
+        ),
+        "candidate_sha256": executor.sha256_bytes(
+            executor.canonical_bytes(request["candidate"])
+        ),
+        "state": "failed",
+        "check_passed": False,
+        "exit_status": None,
+        "timed_out": False,
+        "output_flooded": False,
+        "stdout": {
+            "observed_bytes": 0,
+            "retained_bytes": 0,
+            "full_sha256": empty,
+            "retained_sha256": empty,
+            "truncated": False,
+        },
+        "stderr": {
+            "observed_bytes": 0,
+            "retained_bytes": 0,
+            "full_sha256": empty,
+            "retained_sha256": empty,
+            "truncated": False,
+        },
+        "output_inventory": [],
+        "error": "checker image is not installed",
+        "credit": False,
+        "promotion": False,
+        "theorem_status_granted": False,
+    }
+    return executor.finalize_formal_receipt(receipt)
+
+
+class FormalRequestTests(unittest.TestCase):
+    def test_request_is_content_bound_and_escalation_fails(self) -> None:
+        request = request_fixture()
+        executor.validate_formal_request_shape(request)
+        for key in ("execution_authorized", "credit", "promotion", "theorem_status_granted"):
+            forged = copy.deepcopy(request)
+            forged[key] = True
+            digest = executor.formal_request_digest(forged)
+            forged["request_id"] = forged["request_sha256"] = digest
+            with self.subTest(key=key), self.assertRaises(executor.PreflightError):
+                executor.validate_formal_request_shape(forged)
+
+    def test_source_toolchain_and_digest_drift_fail(self) -> None:
+        for mutate in (
+            lambda row: row["candidate"]["sources"][0].update(sha256="0" * 64),
+            lambda row: row["profile"]["toolchain_inputs"].reverse(),
+            lambda row: row["candidate"].update(declarations=[]),
+        ):
+            forged = copy.deepcopy(request_fixture())
+            mutate(forged)
+            with self.assertRaises(executor.PreflightError):
+                executor.validate_formal_request_shape(forged)
+
+
+class FormalReceiptTests(unittest.TestCase):
+    def test_failed_uninstalled_receipt_is_exact_and_bound(self) -> None:
+        request = request_fixture()
+        receipt = failed_receipt(request)
+        executor.verify_formal_receipt_request_binding(receipt, request)
+        self.assertFalse(receipt["credit"])
+        self.assertFalse(receipt["promotion"])
+        self.assertFalse(receipt["theorem_status_granted"])
+
+    def test_extra_field_forged_success_and_flood_fail(self) -> None:
+        request = request_fixture()
+        attacks = []
+        extra = copy.deepcopy(failed_receipt(request))
+        extra["scientific_credit"] = False
+        attacks.append(extra)
+        success = copy.deepcopy(failed_receipt(request))
+        success.update(state="complete", check_passed=True, exit_status=0, error="")
+        success = executor.finalize_formal_receipt({
+            key: value for key, value in success.items()
+            if key not in {"receipt_id", "receipt_sha256"}
+        })
+        attacks.append(success)
+        flood = copy.deepcopy(failed_receipt(request))
+        flood["stdout"]["observed_bytes"] = 4096
+        flood["stdout"]["retained_bytes"] = 4096
+        flood = executor.finalize_formal_receipt({
+            key: value for key, value in flood.items()
+            if key not in {"receipt_id", "receipt_sha256"}
+        })
+        attacks.append(flood)
+        for index, forged in enumerate(attacks):
+            with self.subTest(index=index), self.assertRaises(
+                (executor.ExecutorError, executor.PreflightError)
+            ):
+                executor.verify_formal_receipt_request_binding(forged, request)
+
+
+class FoundationSealTests(unittest.TestCase):
+    def test_seal_is_idempotent_disabled_and_status_is_creditless(self) -> None:
+        request_profile = json.loads(
+            (ROOT / "program/living_mind/formal_candidates.json").read_text(encoding="utf-8")
+        )
+        profile = request_profile["profiles"][0]
+        work = {
+            "id": "LMWORK-0015",
+            "packet_id": "LM-CORE-RIG",
+            "read_scope": ["experiments/lm_core/formalization"],
+            "write_scope": ["experiments/lm_core/formalization"],
+        }
+        claim = {
+            "context_sha256": "c" * 64,
+            "authority_commit": "1" * 40,
+            "authority_tree": "2" * 40,
+            "registry_sha256": "3" * 64,
+        }
+        session = {"actor": "worker", "provider": "test", "model": "test-model"}
+
+        def fake_binding(path: str, _head: str) -> dict[str, object]:
+            marker = hashlib.sha256(path.encode()).hexdigest()
+            return {
+                "path": path,
+                "git_blob_oid": marker[:40],
+                "sha256": marker,
+                "bytes": 10,
+                "handle": marker,
+            }
+
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.object(
+            CTL, "coord_home", return_value=Path(temporary)
+        ), mock.patch.object(
+            CTL, "working_tree_changed_paths", return_value=set()
+        ), mock.patch.object(
+            CTL, "authorize_work_claim", return_value=(Path("claim"), claim, work, session)
+        ), mock.patch.object(
+            CTL, "run_git", side_effect=lambda *parts, **_kwargs: (
+                "1" * 40 if parts == ("rev-parse", "HEAD") else "2" * 40
+            )
+        ), mock.patch.object(
+            CTL, "formal_candidate_profile", return_value=(request_profile, profile)
+        ), mock.patch.object(
+            CTL, "authority_blob_binding", side_effect=fake_binding
+        ):
+            first = CTL.seal_living_mind_formal_candidate(
+                {}, "claim-one", "session-one", "execution-one", "c" * 64,
+                ["experiments/lm_core/formalization/formal_candidate_fixture.lean"],
+                ["FormalCandidateFixture.zero_eq_zero"], "seal-one",
+            )
+            second = CTL.seal_living_mind_formal_candidate(
+                {}, "claim-one", "session-one", "execution-one", "c" * 64,
+                ["experiments/lm_core/formalization/formal_candidate_fixture.lean"],
+                ["FormalCandidateFixture.zero_eq_zero"], "seal-one",
+            )
+            self.assertEqual(first, second)
+            self.assertEqual(first["state"], "checker_image_not_installed")
+            status = CTL.living_mind_formal_candidate_status(
+                {}, "claim-one", "session-one", "execution-one", first["request_id"]
+            )
+            self.assertFalse(status["receipt_available"])
+            self.assertFalse(status["credit"])
+            self.assertFalse(status["promotion"])
+
+
+if __name__ == "__main__":
+    unittest.main()

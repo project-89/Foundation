@@ -2814,8 +2814,10 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(manifest["scientific_execution_enabled"])
         self.assertFalse(manifest["command_execution_enabled"])
         self.assertTrue(manifest["registered_run_request_enabled"])
+        self.assertTrue(manifest["formal_candidate_seal_enabled"])
+        self.assertFalse(manifest["formal_candidate_execution_enabled"])
         self.assertTrue(manifest["tools_annotated"])
-        self.assertEqual(len(manifest["tools"]), 9)
+        self.assertEqual(len(manifest["tools"]), 11)
         self.assertRegex(manifest["server_instructions_sha256"], r"^[0-9a-f]{64}$")
 
         codex_config = (

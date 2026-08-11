@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/living-mind-formal-candidates.schema.json",
+  "title": "Creditless Living Mind formal-candidate checker profiles",
+  "type": "object",
+  "required": ["$schema", "schema_version", "id", "profiles"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "const": "formal_candidates.schema.json" },
+    "schema_version": { "const": 1 },
+    "id": { "const": "LM-FORMAL-CANDIDATE-REGISTRY" },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "checker_kind",
+          "checker_image_status",
+          "checker_image_digest",
+          "disabled_reason",
+          "candidate_prefixes",
+          "candidate_suffix",
+          "checker_source_path",
+          "toolchain_input_paths",
+          "argv_template",
+          "required_output_paths",
+          "timeout_seconds",
+          "max_stdout_bytes",
+          "max_stderr_bytes",
+          "max_output_bytes",
+          "credit",
+          "promotion"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^LM-FORMAL-[A-Z0-9-]+$" },
+          "version": { "type": "integer", "minimum": 1 },
+          "checker_kind": { "const": "lean4_mathlib_candidate" },
+          "checker_image_status": { "const": "not_installed" },
+          "checker_image_digest": { "type": "null" },
+          "disabled_reason": { "type": "string", "minLength": 1 },
+          "candidate_prefixes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "candidate_suffix": { "const": ".lean" },
+          "checker_source_path": { "type": "string", "minLength": 1 },
+          "toolchain_input_paths": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "argv_template": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "required_output_paths": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+          "max_stdout_bytes": { "type": "integer", "minimum": 1, "maximum": 16777216 },
+          "max_stderr_bytes": { "type": "integer", "minimum": 1, "maximum": 16777216 },
+          "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 67108864 },
+          "credit": { "const": false },
+          "promotion": { "const": false }
+        }
+      }
+    }
+  }
+}
