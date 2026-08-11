@@ -11265,6 +11265,9 @@ def seal_living_mind_formal_candidate(
         raise ProgramError("formal candidate paths must be a nonempty array")
     registry, profile = formal_candidate_profile()
     prefixes = profile["candidate_prefixes"]
+    module_re = re.compile(
+        r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$"
+    )
     normalized_paths: list[str] = []
     scopes = living_mind_worker_write_scope(work)
     for raw_path in candidate_paths:
@@ -11274,6 +11277,11 @@ def seal_living_mind_formal_candidate(
             or not any(path_text.startswith(prefix) for prefix in prefixes)
         ):
             raise ProgramError(f"formal candidate path is outside the checker profile: {path_text}")
+        module_name = path_text.removesuffix(profile["candidate_suffix"]).replace("/", ".")
+        if not module_re.fullmatch(module_name):
+            raise ProgramError(
+                f"formal candidate path does not map to a qualified Lean module: {path_text}"
+            )
         if not work_scope_allows(path_text, scopes):
             raise ProgramError(f"formal candidate path is outside work scope: {path_text}")
         normalized_paths.append(path_text)

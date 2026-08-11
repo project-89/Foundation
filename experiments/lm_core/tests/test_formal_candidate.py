@@ -290,6 +290,10 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
             ]), self.assertRaisesRegex(SystemExit, "profile v2"):
                 CHECKER.main()
 
+    def test_checker_rejects_candidate_path_without_a_lean_module_name(self) -> None:
+        with self.assertRaisesRegex(ValueError, "qualified Lean module"):
+            CHECKER.lean_module("Foundation/not-a-module.lean")
+
 
 class FoundationSealTests(unittest.TestCase):
     def test_seal_is_idempotent_disabled_and_status_is_creditless(self) -> None:
@@ -386,6 +390,14 @@ class FoundationSealTests(unittest.TestCase):
                     {}, "claim-one", "session-one", "execution-one", "c" * 64,
                     ["experiments/lm_core/formalization/formal_candidate_fixture.lean"],
                     ["FormalCandidateFixture.fresh_declaration"], "read-only-source",
+                )
+
+            work["write_scope"] = ["Foundation"]
+            with self.assertRaisesRegex(CTL.ProgramError, "qualified Lean module"):
+                CTL.seal_living_mind_formal_candidate(
+                    {}, "claim-one", "session-one", "execution-one", "c" * 64,
+                    ["Foundation/not-a-module.lean"],
+                    ["FormalCandidateFixture.fresh_declaration"], "bad-module-path",
                 )
 
 

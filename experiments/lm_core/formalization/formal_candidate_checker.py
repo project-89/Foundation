@@ -20,6 +20,7 @@ import tempfile
 
 
 DECLARATION_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_'.]*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
+MODULE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$")
 DEFINING_MODULE_SENTINEL = "FOUNDATION_DEFINING_MODULE"
 
 
@@ -48,7 +49,10 @@ def checked_candidate(value: str) -> str:
 
 def lean_module(path_text: str) -> str:
     """Return the module name for one already-validated project-relative source."""
-    return path_text.removesuffix(".lean").replace("/", ".")
+    module = path_text.removesuffix(".lean").replace("/", ".")
+    if not MODULE_RE.fullmatch(module):
+        raise ValueError(f"candidate path does not map to a qualified Lean module: {path_text}")
+    return module
 
 
 def parse_axiom_allowlist(path: Path) -> set[str]:
