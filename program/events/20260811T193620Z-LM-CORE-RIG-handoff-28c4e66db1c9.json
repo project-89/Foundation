@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T19:36:20.096871Z",
+  "branch": "codex/lm-k-write-read-prereg-v1-2026-08-11",
+  "commit": "373e35ab2d83f239aa98ed9f5d8d3bbcd174a730",
+  "content_sha256": "28c4e66db1c908ffbbfdbfa23f894d40a9b92fc70852d9d6fe70d450ada669da",
+  "id": "20260811T193620Z-LM-CORE-RIG-handoff-28c4e66db1c9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T193613Z-LM-CORE-RIG-decision-0c2af6e04a85.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Register and author v1.1 amendment only after preserving the FATAL findings; no seeds, runner, or science before fresh review."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T193600Z-fresh-lm-core-evidence-adjudicator-96f11a55",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0012 blocked on the exact work-bound FATAL review. No credit; v1 remains preserved as a useful but non-executable design ancestor.",
+    "validation": [
+      "Exact review-introduction guard passed; adjudication event 20260811T193613Z-LM-CORE-RIG-decision-0c2af6e04a85 generated."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T19:36:13.227529Z",
+  "branch": "codex/lm-k-write-read-prereg-v1-2026-08-11",
+  "commit": "373e35ab2d83f239aa98ed9f5d8d3bbcd174a730",
+  "content_sha256": "0c2af6e04a85e7cf0905e136f6517ebd255d1f071dc0f2387f15ed90e9c74f35",
+  "id": "20260811T193613Z-LM-CORE-RIG-decision-0c2af6e04a85",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Official FATAL: v1 algebra is sound but hostile truth severance, pre-read counterfactual, binary64 semantics, and verdict dependency require an immutable v1.1 amendment before any seed or runner.",
+    "review_event_content_sha256": "0101fa7bd573512562db82f4bfc0659dbde77f9f55808952f20a92633a3f661b",
+    "review_event_id": "20260811T193515Z-LM-CORE-RIG-referee-0101fa7bd573",
+    "reviewed_commit": "bfe30cc6c8949967ca9cdee2b66474279597f41f",
+    "reviewed_tree": "1defa5e3218b753feafe5fe238a755aab28d1d5a",
+    "role": "adjudicator",
+    "session": "20260811T193600Z-fresh-lm-core-evidence-adjudicator-96f11a55",
+    "submission_event_id": "20260811T192304Z-LM-CORE-RIG-decision-36723204317c",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0012"
+  },
+  "schema_version": 1
+}
