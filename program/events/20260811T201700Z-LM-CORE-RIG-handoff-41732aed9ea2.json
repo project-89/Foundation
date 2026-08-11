@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T20:17:00.782005Z",
+  "branch": "codex/lm-nursery-prereg-v1-2026-08-11",
+  "commit": "098de1a2da9c802c92f143ab16598ccf3f44e898",
+  "content_sha256": "41732aed9ea27c1b64a88e08fedd4cae49df3bacf07cd05039f3145cd7e2f224",
+  "id": "20260811T201700Z-LM-CORE-RIG-handoff-41732aed9ea2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Fresh assigned adjudicator must adjudicate LMWORK-0016 complete at the exact review-introduction HEAD before any intervening commit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T201618Z-fresh-lm-core-software-referee-cb24ba6a",
+    "status": "complete",
+    "summary": "Bound the exact submitted Nursery Growth Gate v1 design to work-bound software PASS event 20260811T201632Z-LM-CORE-RIG-referee-37a1d378324b at commit 098de1a2da9c802c92f143ab16598ccf3f44e898. No science or credit.",
+    "validation": [
+      "Review report SHA cc1d7176...; protocol SHA 47fdc0b4...; submission event d698440bd71e; actor separation enforced."
+    ]
+  },
+  "schema_version": 1
+}
