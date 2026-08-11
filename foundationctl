@@ -8838,6 +8838,53 @@ def living_mind_context_evidence(
     return [clean_record(index[record_id]) for record_id in sorted(selected) if record_id in index]
 
 
+def living_mind_packet_context(
+    packet: dict[str, Any], registry: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Project lifecycle data without turning stale packet prose into a command.
+
+    A packet's ``next_action`` is historical lifecycle data.  Work authority is
+    the selected work-registry row plus its registered commands.  Emitting the
+    packet prose verbatim beside those live fields can give a worker two
+    contradictory imperatives after the registry advances, so the bundle binds
+    the field by digest and reports referenced work states without carrying its
+    executable-looking text.
+    """
+    projected = clean_record(packet)
+    next_action = projected.pop("next_action", "")
+    if not isinstance(next_action, str):
+        raise ProgramError("packet next_action must be a string")
+    encoded = next_action.encode("utf-8")
+    work_index = living_mind_work_index(registry)
+    referenced_ids = sorted(set(re.findall(
+        r"\b(?:LMEXP|LMWORK|LMFORMAL)-\d{4}\b", next_action
+    )))
+    referenced_states = {
+        work_id: work_index[work_id].get("queue_state", "unknown")
+        if work_id in work_index else "unregistered"
+        for work_id in referenced_ids
+    }
+    stale_ids = sorted(
+        work_id for work_id, state in referenced_states.items()
+        if state == "complete"
+    )
+    return projected, {
+        "authority": "historical_packet_field_only",
+        "executable": False,
+        "source_path": packet.get("_path"),
+        "source_field": "next_action",
+        "sha256": hashlib.sha256(encoded).hexdigest(),
+        "bytes": len(encoded),
+        "referenced_work_states": referenced_states,
+        "status": (
+            "stale_completed_work_reference"
+            if stale_ids else "historical_non_executable"
+        ),
+        "stale_completed_work_ids": stale_ids,
+        "current_authority": "work_and_registered_commands",
+    }
+
+
 def living_mind_work_context(
     work_id: str, context: dict[str, Any]
 ) -> dict[str, Any]:
@@ -8848,6 +8895,9 @@ def living_mind_work_context(
         raise ProgramError(f"unknown Living Mind work item {work_id}")
     head_before = run_git("rev-parse", "HEAD")
     tree = run_git("rev-parse", "HEAD^{tree}")
+    packet_context, packet_next_action = living_mind_packet_context(
+        context["packets"][work["packet_id"]], registry
+    )
     focus_evidence = living_mind_context_evidence(work, context["living_mind_evidence"])
     evidence_census = [
         {
@@ -9034,7 +9084,8 @@ def living_mind_work_context(
             }
             for row in registry.get("work_items", []) if isinstance(row, dict)
         ],
-        "packet": clean_record(context["packets"][work["packet_id"]]),
+        "packet": packet_context,
+        "packet_next_action": packet_next_action,
         "architecture": architecture,
         "focus_architecture": focus_architecture,
         "claims": focus_claims,

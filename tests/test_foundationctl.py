@@ -2622,6 +2622,21 @@ class ProgramValidationTests(unittest.TestCase):
         encoded = CTL.stable_json(first)
         self.assertNotIn(str(ROOT), encoded)
         self.assertNotIn("generated_at", encoded)
+        self.assertNotIn("next_action", first["packet"])
+        self.assertFalse(first["packet_next_action"]["executable"])
+        self.assertEqual(
+            first["packet_next_action"]["status"],
+            "stale_completed_work_reference",
+        )
+        self.assertEqual(
+            first["packet_next_action"]["referenced_work_states"]["LMEXP-0001"],
+            "complete",
+        )
+        self.assertEqual(
+            first["packet_next_action"]["stale_completed_work_ids"],
+            ["LMEXP-0001"],
+        )
+        self.assertNotIn("Claim ready work item LMEXP-0001", encoded)
         for row in first["formal_context"]:
             self.assertEqual(row["selection"]["relation"], "explicit_unlinked_context")
             self.assertFalse(any(row["formal_map"]["credit"].values()))

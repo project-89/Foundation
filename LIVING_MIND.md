@@ -41,6 +41,11 @@ packet boundaries, and registered commands. Parallax may schedule workers;
 Foundation remains the sole authority. Embeddings may later help recall but can
 never decide truth, status, credit, or permission.
 
+The selected work-registry row and its registered commands are the only live
+worker instructions. A packet's `next_action` is lifecycle history, not worker
+authority: context bundles omit its prose, bind it by digest, and report any
+referenced work states so a completed task cannot be revived by a stale sentence.
+
 The local stdio MCP facade is documented at
 [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
 Its eleven tools broker bounded reads, literal search, text patches,
