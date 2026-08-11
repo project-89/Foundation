@@ -9551,7 +9551,10 @@ def build_living_mind_intake_record(
         source_path, work.get("read_scope", []) + work.get("write_scope", [])
     ):
         raise ProgramError("intake source is outside the registered work scope")
-    if source_path in set(LM_BROKER_OWNED_PATHS):
+    if any(
+        source_path == owned_path or source_path.startswith(f"{owned_path}/")
+        for owned_path in LM_BROKER_OWNED_PATHS
+    ):
         raise ProgramError("intake source cannot be a broker-owned registry or event path")
     source_binding = authority_blob_binding(source_path, claim["authority_commit"])
     source_bytes = committed_file_bytes(claim["authority_commit"], source_path)

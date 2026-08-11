@@ -160,6 +160,11 @@ class LivingMindIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(CTL.ProgramError, "broker-owned"):
             self.build_record(candidate)
 
+        event_source = next((ROOT / "program/events").glob("*.json"))
+        candidate = proposal(source_path=str(event_source.relative_to(ROOT)))
+        with self.assertRaisesRegex(CTL.ProgramError, "broker-owned"):
+            self.build_record(candidate)
+
         record = self.build_record(
             proposal(mapping={
                 "organ_ids": ["NOT-AN-ORGAN"],
