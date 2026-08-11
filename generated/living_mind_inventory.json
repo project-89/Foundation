@@ -2229,6 +2229,11 @@
       "id": "20260811T070039Z-LM-CORE-RIG-handoff-beead046a7c0",
       "kind": "handoff",
       "path": "program/events/20260811T070039Z-LM-CORE-RIG-handoff-beead046a7c0.json"
+    },
+    {
+      "id": "20260811T072121Z-LM-CORE-RIG-decision-59f4f5379249",
+      "kind": "decision",
+      "path": "program/events/20260811T072121Z-LM-CORE-RIG-decision-59f4f5379249.json"
     }
   ],
   "evidence": {
@@ -13863,6 +13868,16 @@
       "event_id": "20260811T070039Z-LM-CORE-RIG-handoff-beead046a7c0",
       "ledger_record_ids": [],
       "path": "program/events/20260811T070039Z-LM-CORE-RIG-handoff-beead046a7c0.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "59f4f5379249cdb9ded5de091270f7175aa4ec778e5310a6d4c4a6c720ac7cf8",
+      "event_id": "20260811T072121Z-LM-CORE-RIG-decision-59f4f5379249",
+      "ledger_record_ids": [],
+      "path": "program/events/20260811T072121Z-LM-CORE-RIG-decision-59f4f5379249.json"
     },
     {
       "bytes": 1050005,
@@ -41906,7 +41921,7 @@
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "72f63a79d2ae8a9283220afba23b7f30decd38bb04e359b0e2e2952a34c5b706",
+    "projection_sha256": "6881c70c989495d1152320b5dc744172dae553fd7e3f43a9e24e2764ebe29654",
     "scheduler": {
       "active_work_ids": [
         "LMWORK-0015"
@@ -41922,7 +41937,7 @@
             "LMWORK-0012",
             "--json"
           ],
-          "context_command_sha256": "e78b5d9ebef7a078ecd1a6310678a68017c471254fb0dec25eea98b8550b5ccd",
+          "context_command_sha256": "fdb8b01df66669da5010a1c99f434bb85d2e2852f7394e1f9375232c16a8dbcd",
           "dependency_state": "satisfied",
           "priority": "P0",
           "provider_class": "infrastructure",
@@ -41937,7 +41952,7 @@
             "LMWORK-0013",
             "--json"
           ],
-          "context_command_sha256": "4dcb61be4ea7cfad928cc68fa4d02b284d8995725e6dd41d400af3ec41e5ee99",
+          "context_command_sha256": "3eb320e18e8eefd01289921974ffcbd54aa5d38b71bd133b1bb4933c77d447a2",
           "dependency_state": "satisfied",
           "priority": "P0",
           "provider_class": "infrastructure",
@@ -41952,7 +41967,7 @@
             "LMWORK-0016",
             "--json"
           ],
-          "context_command_sha256": "70c0c674aaf43829dd29dedb119a73dc3b90a3598422fc170a625293c10377d7",
+          "context_command_sha256": "a5aae0bdd554a681062c014ea0d29631f8813593dc9e50601bbbaf7f7549d067",
           "dependency_state": "satisfied",
           "priority": "P0",
           "provider_class": "infrastructure",
@@ -41967,7 +41982,7 @@
             "LMFORMAL-0001",
             "--json"
           ],
-          "context_command_sha256": "60ae76dabcef0dcc75a383cd50af90bc1c0a040820c564d3b21544cd7917d305",
+          "context_command_sha256": "77bceb2b8f2e76784fe704cb10c59e1535012676d8504026894442842ddf331d",
           "dependency_state": "satisfied",
           "priority": "P1",
           "provider_class": "formalization",
@@ -41982,7 +41997,7 @@
             "LMFORMAL-0002",
             "--json"
           ],
-          "context_command_sha256": "d6c990a98474cd881231270360a0f71ae52e904b9a1df2628904f693c0ef00e4",
+          "context_command_sha256": "604488fb06be77863d7e2fccea80b4d83a38f6462a27c84cdb5f732e5b9ad95d",
           "dependency_state": "satisfied",
           "priority": "P1",
           "provider_class": "formalization",
@@ -42074,8 +42089,8 @@
           }
         }
       },
-      "plan_sha256": "f3ed08754db81d4e229f2681cad1dc2bd1d62f21a1b5cebf1fe8fc2eeb1b054f",
-      "registry_sha256": "b3c79480e5ff0ab6f517ee17cf74d43ac9994fbbd8128c883f9034cbdef2b6cc",
+      "plan_sha256": "32ef02736ccdcb14dafb94007a741274be8d558864f4fcdf9b001aff68addfe2",
+      "registry_sha256": "f15393b7f876229498d8c3b16fe16ead316307945022fd6439655792d87ea611",
       "schema_version": 1,
       "work": [
         {
@@ -42434,17 +42449,17 @@
           "incomplete_dependency_ids": [],
           "priority": "P0",
           "provider_class": "infrastructure",
-          "queue_state": "ready",
-          "readiness": "queued_capacity",
+          "queue_state": "blocked",
+          "readiness": "blocked",
           "readiness_reasons": [
-            "concurrency_group_limit"
+            "queue_state_blocked"
           ],
           "resource_class": "infrastructure",
           "work_id": "LMWORK-0020"
         }
       ]
     },
-    "scheduler_plan_sha256": "f3ed08754db81d4e229f2681cad1dc2bd1d62f21a1b5cebf1fe8fc2eeb1b054f",
+    "scheduler_plan_sha256": "32ef02736ccdcb14dafb94007a741274be8d558864f4fcdf9b001aff68addfe2",
     "schema_version": 1,
     "slots": [
       {
