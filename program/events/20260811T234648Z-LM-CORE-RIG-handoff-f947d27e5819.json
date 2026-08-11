@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T23:46:48.778922Z",
+  "branch": "codex/lmformal-grounded-symbol-v1-2026-08-11",
+  "commit": "fbd80246e861c4f3fd852921f09ef2782cbee0ea",
+  "content_sha256": "f947d27e5819703cbe25d9a4bc6d35fec3ead043f14eef79c13667352319dc23",
+  "id": "20260811T234648Z-LM-CORE-RIG-handoff-f947d27e5819",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct trusted adjudicator may adjudicate LMFORMAL-0005 complete from PASS event 20260811T234622Z-LM-CORE-RIG-referee-b7144443ae5d; Foundation.lean and generated-registry integration remain separate convergence work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T234515Z-fresh-lm-core-software-referee-8ef741e5",
+    "status": "complete",
+    "summary": "Fresh software review PASS for LMFORMAL-0005: exact one-file generic grounded-symbol contract, five headlines and five NodeMeta, direct compile within blessed axioms, twelve weakening mutations rejected, no current-system realization or capability credit.",
+    "validation": [
+      "Report SHA-256 0cd3d9b73fc094cff322700ded5a850acf9607c0d5c03d0be4ea2a047894d538; source SHA-256 4260d36dd39b9c5a9c4af00700b050a2beb0e6654f9cb43e0276fe94002cbe4e; reviewed report commit c56ddb85268ab306d5ba93c5e4566abd8c847990; PASS event content SHA-256 b7144443ae5d4eea692351262a21927dae818f8ca3324fc5cfd58b0287cbc9b7."
+    ]
+  },
+  "schema_version": 1
+}
