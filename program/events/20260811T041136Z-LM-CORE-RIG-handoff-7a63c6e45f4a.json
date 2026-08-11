@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T04:11:36.303323Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "a565b6a11aabe360a2f239fb7e8793d44131eeaa",
+  "content_sha256": "7a63c6e45f4a9f940bc5b8d149130187228b0a940875f50a3425c2bd907a258e",
+  "id": "20260811T041136Z-LM-CORE-RIG-handoff-7a63c6e45f4a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct authorized adjudicator may independently adjudicate LMWORK-0014 using submission event 20260811T031813Z-LM-CORE-RIG-decision-e0e52f79eac4 and referee event 20260811T041108Z-LM-CORE-RIG-referee-a30593fc5da6.",
+      "Keep LMINTAKE-0001 creditless and queued for human scoping; any conversion into work requires a separate registered lifecycle."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T040939Z-fresh-lm-core-software-referee-ff3b1ab9",
+    "status": "complete",
+    "summary": "Official built-software review PASS recorded for the creditless Living Mind intake seam. The report preserves the FATAL at f2a0838, closure at 17ee20c, and exact final candidate b2be475; no implementation, adjudication, evidence, execution, or promotion mutation occurred.",
+    "validation": [
+      "./foundationctl check --strict PASS at the report/event candidate.",
+      "./foundationctl render --check was current at reviewed HEAD b2be475.",
+      "Focused intake unit suite PASS 6/6; nine-tool MCP static manifest PASS; broker-owned path boundary attacks PASS."
+    ]
+  },
+  "schema_version": 1
+}
