@@ -1,0 +1,28 @@
+{
+  "authority": "capture_request_only_non_promoting_no_credit",
+  "bundle_id": "LMHI-PAS-INSTRUMENT-V1",
+  "causal_witnesses": [],
+  "id": "LM-HISTORICAL-IMPORT-REQUEST-PAS-INSTRUMENT-V1",
+  "packet_id": "LM-CORE-RIG",
+  "purpose": "Preserve the exact deployed compute_I_phase source bytes used by the PAS-to-Kuramoto formal bridge.",
+  "schema_version": 1,
+  "scope_limitations": [
+    "This bundle is verbatim source custody only and grants no claim, packet, capability, integration, transition, review, or rung credit.",
+    "The imported source defines a deployed numerical instrument; the Lean bridge is conditional on its explicit domain and normalization conventions and does not validate empirical PAS use.",
+    "Only the single named source blob is captured. No surrounding Python dependency closure, runtime environment, result cohort, or replay claim is included."
+  ],
+  "sources": [
+    {
+      "commit": "a6cdaa1f1bcdd1a4594b67ca41963e502e216a7c",
+      "expected_blob_oid": "5a5297e4f3c4ae2fbb17df6a27a6ce17e8a03e3b",
+      "expected_bytes": 19577,
+      "expected_sha256": "d8866e4620ebb6bf6f553c6988695e0cb1bd735aa20647e16ccd5ce3bf51ce88",
+      "id": "IMPQ-001",
+      "intended_role": "implementation",
+      "observed_ref": "refs/heads/main",
+      "path": "06_intelligence/coherence_lattice/coherence_lattice/metrics/canon_metrics.py",
+      "repository": "WAYFARING",
+      "why": "Exact committed source containing compute_I_phase, independently matched to the formula formalized by LMFORMAL-0001."
+    }
+  ]
+}
