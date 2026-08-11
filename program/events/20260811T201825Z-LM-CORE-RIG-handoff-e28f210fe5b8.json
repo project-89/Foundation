@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T20:18:25.895710Z",
+  "branch": "codex/lm-nursery-adjudicate-v1-2026-08-11",
+  "commit": "6d585761ffd9ccfb883637e9bac60cf69ee5811f",
+  "content_sha256": "e28f210fe5b83827677f7855e990aa003a15e94e609b1aab7baf970c3509bcb1",
+  "id": "20260811T201825Z-LM-CORE-RIG-handoff-e28f210fe5b8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Merge this adjudication history with the preserved referee-handoff branch, then merge true history to canonical main and rerender."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T201800Z-fresh-lm-core-evidence-adjudicator-2f966f99",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0016 complete at exact review-introduction ancestry using work-bound PASS event 20260811T201632Z-LM-CORE-RIG-referee-37a1d378324b. Credit remains false.",
+    "validation": [
+      "Queue state complete; decision event 20260811T201812Z-LM-CORE-RIG-decision-37ced999df21; no dependent activation and no science."
+    ]
+  },
+  "schema_version": 1
+}
