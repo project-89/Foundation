@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T07:24:54.880099Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "7a0f67968d57bef3fc21a58146be3349dfa6e221",
+  "content_sha256": "432e4df7aad9dd896dae1eb2b7e8a99a63495471b5eb1b786c2ffa3c194a7804",
+  "id": "20260811T072454Z-LM-CORE-RIG-handoff-432e4df7aad9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Issue a fresh current-HEAD referee event, commit it, then adjudicate immediately before any intervening commit."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T072407Z-fresh-lm-core-evidence-adjudicator-622833ed",
+    "status": "paused",
+    "summary": "No adjudication occurred: the replay rule correctly rejected a review event after an intervening handoff commit.",
+    "validation": [
+      "No work registry or review disposition mutation."
+    ]
+  },
+  "schema_version": 1
+}
