@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T19:51:50.863575Z",
+  "branch": "codex/lmformal-nonreciprocal-v1-2026-08-11",
+  "commit": "76b87affeec423f61d5dcff34353a66dd0eb812a",
+  "content_sha256": "85315594ff1e882e38a487f28cc19f655aa5f484d2680202354466a4d4ed39d3",
+  "id": "20260811T195150Z-LM-CORE-RIG-handoff-85315594ff1e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh software referee should inspect commit f9321ec, run blessed-axiom and hostile mutation checks, then adjudicate LMFORMAL-0003 without granting capability credit."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T194535Z-codex-sol-b5c7c292",
+    "status": "complete",
+    "summary": "Submitted NonreciprocalFlow.lean: exact finite direct field plus global C2 scalar-potential obstruction from explicit zero-phase mixed partials. Direct Lean compile and scope audit pass; no aggregate import or science.",
+    "validation": [
+      "candidate f9321ec; SHA-256 2815bf298417d29a9a7b4f91b374658604bea2bab4c73ff8d5775c512020dcb6; direct warm Lean PASS"
+    ]
+  },
+  "schema_version": 1
+}
