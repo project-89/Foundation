@@ -8114,7 +8114,11 @@ def living_mind_worker_write_scope(work: dict[str, Any]) -> list[str]:
     worker session, and are removed without rewriting historical records.
     """
     scopes = [checked_living_mind_scope(value) for value in work.get("write_scope", [])]
-    broker_paths = set(LM_BROKER_OWNED_PATHS)
+    # Intake remains in the session lease so the broker can publish it, while
+    # living_mind_worker_reserved_path() independently forbids worker patches
+    # anywhere under program/living_mind.  Release paths are removed because
+    # every work item carries them solely for queue/event publication.
+    broker_paths = set(LM_BROKER_RELEASE_PATHS)
     return [scope for scope in scopes if scope not in broker_paths]
 
 

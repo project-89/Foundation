@@ -1080,7 +1080,10 @@ class ProgramValidationTests(unittest.TestCase):
         }
         self.assertEqual(
             CTL.living_mind_worker_write_scope(work),
-            ["experiments/lm_core/protocols/example.md"],
+            [
+                "experiments/lm_core/protocols/example.md",
+                "program/living_mind/intake.json",
+            ],
         )
 
     def test_disjoint_worker_source_leases_coexist_and_overlap_rejects(self):
