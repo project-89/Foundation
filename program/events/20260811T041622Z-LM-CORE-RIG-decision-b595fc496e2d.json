@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T04:16:22.162282Z",
+  "branch": "codex/lm-intake-adjudication-2026-08-11",
+  "commit": "a565b6a11aabe360a2f239fb7e8793d44131eeaa",
+  "content_sha256": "b595fc496e2d948f05d2f1bf80b059da70caacbf015d7f2e22f30e9cf36aee20",
+  "id": "20260811T041622Z-LM-CORE-RIG-decision-b595fc496e2d",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Exact creditless PASS review independently verified: submission, work record, report bytes, reviewed tree, reviewer authority, causal ancestry, and no-punch verdict all bind; no dependent work is activated.",
+    "review_event_content_sha256": "a30593fc5da65baa1e0678be14b29772c94f772f0800245e06157cc32ad59830",
+    "review_event_id": "20260811T041108Z-LM-CORE-RIG-referee-a30593fc5da6",
+    "reviewed_commit": "b22c3bf23fb7fc8630bd371186108b380b2c4574",
+    "reviewed_tree": "919742d26b2f9359f81f04d800078f98fa977108",
+    "role": "adjudicator",
+    "session": "20260811T041607Z-fresh-lm-core-evidence-adjudicator-192487ef",
+    "submission_event_id": "20260811T031813Z-LM-CORE-RIG-decision-e0e52f79eac4",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0014"
+  },
+  "schema_version": 1
+}
