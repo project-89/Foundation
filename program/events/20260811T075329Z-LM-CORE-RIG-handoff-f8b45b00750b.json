@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-11T07:53:29.401406Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "7f8ab4e6907c2f51b1019652b58adaddbbc93f4b",
+  "content_sha256": "f8b45b00750b81c1b019178342a92748141e538a04727b68afe4bd4c8b52fa82",
+  "id": "20260811T075329Z-LM-CORE-RIG-handoff-f8b45b00750b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Register one final successor with launcher/MCP attestation scope and a real sealed multi-source olean provenance test; re-review before main."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260811T073142Z-codex-retention-builder-v1-4-c2531c01",
+    "status": "blocked",
+    "summary": "LMWORK-0021 is blocked without credit. It closed the original formal alias/provenance shape and executor branch/index/path checks, but real probes exposed missing worker-unavailable broker authorship and missing candidate olean importability.",
+    "validation": [
+      "Strict PASS; foundationctl 95/95; exact MCP 1/1; lm_core 260/260; fresh adversarial FATAL retained."
+    ]
+  },
+  "schema_version": 1
+}
