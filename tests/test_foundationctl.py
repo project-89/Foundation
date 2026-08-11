@@ -3838,6 +3838,30 @@ class ProgramValidationTests(unittest.TestCase):
                 with self.assertRaises(CTL.ProgramError):
                     CTL.parse_git_cat_file_batch([spec], output)
 
+    def test_committed_object_preload_preserves_unicode_paths_with_nul_protocol(self):
+        head = CTL.run_git("rev-parse", "HEAD")
+        path_text = "docs/café.md"
+        key = CTL.committed_file_preload_key(head, path_text)
+        CTL._COMMITTED_FILE_BYTES_PRELOAD.pop(key, None)
+        CTL._COMMITTED_OBJECT_PRELOAD.pop(key, None)
+        self.assertEqual(
+            CTL.preload_committed_object_pairs(
+                [(head, path_text)], label="Unicode-path probe"
+            ),
+            [],
+        )
+        self.assertIn(key, CTL._COMMITTED_OBJECT_PRELOAD)
+        self.assertIsNone(CTL._COMMITTED_OBJECT_PRELOAD[key])
+
+    def test_validation_history_queries_are_revision_bound(self):
+        revision = "a" * 40
+        with (
+            mock.patch.object(CTL, "validation_head", return_value=revision),
+            mock.patch.object(CTL, "run_git", return_value="") as run_mock,
+        ):
+            self.assertIsNone(CTL.packet_intro_commit("program/packets/PROBE.json"))
+        self.assertEqual(run_mock.call_args.args[:2], ("log", revision))
+
     def test_event_introduction_batch_preload_matches_git_and_preserves_tamper_detection(self):
         events, load_errors = CTL.load_records(CTL.EVENTS_DIR)
         self.assertEqual(load_errors, [])
@@ -3933,7 +3957,7 @@ class ProgramValidationTests(unittest.TestCase):
         row = CTL.run_git("rev-list", "--parents", "-n", "1", head).split()
         self.assertGreaterEqual(len(row), 2)
         parent = row[1]
-        missing = "f" * 40
+        missing = "f" * 64
         types, parents = CTL.validation_commit_graph(
             head,
             event_overrides={"probe": {"commit": missing}},
@@ -3947,9 +3971,29 @@ class ProgramValidationTests(unittest.TestCase):
             self.assertFalse(CTL.commit_exists(missing))
             self.assertTrue(CTL.commit_is_ancestor(parent, head))
             self.assertFalse(CTL.commit_is_ancestor(head, parent))
+            with mock.patch.object(
+                CTL,
+                "_commit_exists_from_git",
+                side_effect=AssertionError("snapshot must fail closed"),
+            ):
+                self.assertFalse(CTL.commit_exists("e" * 40))
         finally:
             CTL._VALIDATION_COMMIT_PARENTS.reset(parent_token)
             CTL._VALIDATION_COMMIT_TYPES.reset(type_token)
+
+    def test_validation_commit_graph_reads_escaped_semantic_commit_values(self):
+        head = CTL.run_git("rev-parse", "HEAD")
+        candidate = "f" * 64
+        with tempfile.TemporaryDirectory() as temp_dir:
+            program = Path(temp_dir)
+            (program / "escaped.json").write_text(
+                '{"commit":"' + ("\\u0066" * 64) + '"}\n',
+                encoding="utf-8",
+            )
+            with mock.patch.object(CTL, "PROGRAM", program):
+                types, _parents = CTL.validation_commit_graph(head)
+        self.assertIn(candidate, types)
+        self.assertEqual(types[candidate], "missing")
 
     def test_validation_snapshot_rejects_a_concurrent_head_move(self):
         first = "1" * 40

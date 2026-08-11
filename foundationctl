@@ -537,6 +537,11 @@ def validation_head() -> str:
     return _VALIDATION_HEAD.get() or run_git("rev-parse", "HEAD")
 
 
+def validation_git_log(*args: str, check: bool = False) -> str:
+    """Run a history query against the immutable validation revision."""
+    return run_git("log", validation_head(), *args, check=check)
+
+
 def git_executable() -> str:
     """Use the launch-pinned Git binary inside a worker, PATH otherwise."""
     return os.environ.get("FOUNDATION_GIT_BIN", "git")
@@ -591,6 +596,10 @@ def commit_exists(commit: str, cwd: Path = ROOT) -> bool:
             return snapshot[commit] == "commit"
         if parents is not None and commit in parents:
             return True
+        # A validation snapshot is a closed world.  Falling back to live Git
+        # here would let an unindexed object (or an ABA ref movement) escape
+        # the immutable validation boundary.
+        return False
     return _commit_exists_from_git(str(root), git_executable(), commit)
 
 
@@ -628,6 +637,10 @@ def commit_is_ancestor(ancestor: str, descendant: str) -> bool:
     types = _VALIDATION_COMMIT_TYPES.get()
     parents = _VALIDATION_COMMIT_PARENTS.get()
     if types is not None and parents is not None:
+        if ancestor not in types and ancestor not in parents:
+            return False
+        if descendant not in types and descendant not in parents:
+            return False
         if ancestor in types and types[ancestor] != "commit":
             return False
         if descendant in types and types[descendant] != "commit":
@@ -666,18 +679,31 @@ def validation_commit_graph(
 ) -> tuple[dict[str, str], dict[str, tuple[str, ...]]]:
     """Read all validation-relevant commit types and ancestry in two Git calls."""
     candidates = {head, ARTIFACT_STATE_ANCHOR_COMMIT}
-    commit_bytes_re = re.compile(rb"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])")
+
+    def collect_candidates(value: Any) -> None:
+        if isinstance(value, str):
+            if COMMIT_RE.fullmatch(value):
+                candidates.add(value)
+            return
+        if isinstance(value, list):
+            for item in value:
+                collect_candidates(item)
+            return
+        if isinstance(value, dict):
+            for key, item in value.items():
+                collect_candidates(key)
+                collect_candidates(item)
+
     for path in PROGRAM.rglob("*.json"):
         if path.is_symlink() or not path.is_file():
             continue
         try:
-            raw = path.read_bytes()
+            value = read_json(path)
         except OSError as exc:
             raise ProgramError(f"cannot read validation commit source {path}: {exc}") from exc
-        candidates.update(match.decode("ascii") for match in commit_bytes_re.findall(raw))
+        collect_candidates(value)
     for overrides in (packet_overrides or {}, event_overrides or {}):
-        raw = stable_json(overrides).encode("utf-8")
-        candidates.update(match.decode("ascii") for match in commit_bytes_re.findall(raw))
+        collect_candidates(overrides)
     ordered = sorted(candidates)
     batch = subprocess.run(
         [git_executable(), "cat-file", "--batch-check"],
@@ -1051,22 +1077,24 @@ def committed_file_bytes(commit: str, path_text: str) -> bytes | None:
 
 
 def parse_git_cat_file_batch_objects(
-    specs: list[str], output: bytes
+    specs: list[str], output: bytes, *, delimiter: bytes = b"\n"
 ) -> list[tuple[str, str, bytes] | None]:
     """Parse exact ordered ``git cat-file --batch`` output, failing closed."""
+    if delimiter not in {b"\n", b"\0"}:
+        raise ProgramError("git cat-file batch delimiter is unsupported")
     values: list[tuple[str, str, bytes] | None] = []
     offset = 0
     for spec in specs:
         try:
-            header_end = output.index(b"\n", offset)
+            header_end = output.index(delimiter, offset)
         except ValueError as exc:
             raise ProgramError("git cat-file batch response has a truncated header") from exc
         raw_header = output[offset:header_end]
         try:
-            header = raw_header.decode("ascii")
+            header = raw_header.decode("utf-8", errors="strict")
         except UnicodeDecodeError as exc:
-            raise ProgramError("git cat-file batch response has a non-ASCII header") from exc
-        offset = header_end + 1
+            raise ProgramError("git cat-file batch response has a non-UTF-8 header") from exc
+        offset = header_end + len(delimiter)
         if header == f"{spec} missing":
             values.append(None)
             continue
@@ -1079,10 +1107,10 @@ def parse_git_cat_file_batch_objects(
             raise ProgramError("git cat-file batch response has a malformed object header")
         size = int(parts[2])
         end = offset + size
-        if end > len(output) or output[end:end + 1] != b"\n":
+        if end > len(output) or output[end:end + len(delimiter)] != delimiter:
             raise ProgramError("git cat-file batch response has truncated object bytes")
         content = output[offset:end]
-        offset = end + 1
+        offset = end + len(delimiter)
         values.append((parts[0], parts[1], content))
     if offset != len(output):
         raise ProgramError("git cat-file batch response has trailing unbound bytes")
@@ -1090,12 +1118,14 @@ def parse_git_cat_file_batch_objects(
 
 
 def parse_git_cat_file_batch(
-    specs: list[str], output: bytes
+    specs: list[str], output: bytes, *, delimiter: bytes = b"\n"
 ) -> list[bytes | None]:
     """Compatibility projection: return bytes only for blob objects."""
     return [
         row[2] if row is not None and row[1] == "blob" else None
-        for row in parse_git_cat_file_batch_objects(specs, output)
+        for row in parse_git_cat_file_batch_objects(
+            specs, output, delimiter=delimiter
+        )
     ]
 
 
@@ -1119,9 +1149,9 @@ def preload_event_introduction_bytes(
         return []
     specs = [f"{commit}:{path_text}" for commit, path_text in pairs]
     proc = subprocess.run(
-        [git_executable(), "cat-file", "--batch"],
+        [git_executable(), "cat-file", "--batch", "-Z"],
         cwd=ROOT,
-        input=("\n".join(specs) + "\n").encode("ascii"),
+        input=("\0".join(specs) + "\0").encode("utf-8", errors="strict"),
         capture_output=True,
         check=False,
     )
@@ -1133,7 +1163,9 @@ def preload_event_introduction_bytes(
             _COMMITTED_OBJECT_PRELOAD[key] = None
         return [f"event introduction batch read failed: {error or 'git cat-file error'}"]
     try:
-        objects = parse_git_cat_file_batch_objects(specs, proc.stdout)
+        objects = parse_git_cat_file_batch_objects(
+            specs, proc.stdout, delimiter=b"\0"
+        )
     except ProgramError as exc:
         for commit, path_text in pairs:
             key = committed_file_preload_key(commit, path_text)
@@ -1165,10 +1197,16 @@ def preload_committed_object_pairs(
     if not pending:
         return []
     specs = [f"{commit}:{path_text}" for commit, path_text in pending]
+    if any("\0" in spec for spec in specs):
+        for commit, path_text in pending:
+            key = committed_file_preload_key(commit, path_text)
+            _COMMITTED_OBJECT_PRELOAD[key] = None
+            _COMMITTED_FILE_BYTES_PRELOAD[key] = None
+        return [f"{label} batch read rejected a NUL-delimited object path"]
     proc = subprocess.run(
-        [git_executable(), "cat-file", "--batch"],
+        [git_executable(), "cat-file", "--batch", "-Z"],
         cwd=ROOT,
-        input=("\n".join(specs) + "\n").encode("ascii"),
+        input=("\0".join(specs) + "\0").encode("utf-8", errors="strict"),
         capture_output=True,
         check=False,
     )
@@ -1176,7 +1214,9 @@ def preload_committed_object_pairs(
         error = proc.stderr.decode("utf-8", errors="replace").strip()[:1024]
         return [f"{label} batch read failed: {error or 'git cat-file error'}"]
     try:
-        objects = parse_git_cat_file_batch_objects(specs, proc.stdout)
+        objects = parse_git_cat_file_batch_objects(
+            specs, proc.stdout, delimiter=b"\0"
+        )
     except ProgramError as exc:
         return [f"{label} batch read failed closed: {exc}"]
     for (commit, path_text), object_row in zip(pending, objects):
@@ -1738,8 +1778,8 @@ def enforcement_applies(at: str, commit: str, policy: dict[str, Any]) -> bool:
 
 
 def packet_intro_commit(path_text: str) -> str | None:
-    commits = run_git(
-        "log", "--diff-filter=A", "--format=%H", "--", path_text, check=False
+    commits = validation_git_log(
+        "--diff-filter=A", "--format=%H", "--", path_text, check=False
     ).splitlines()
     return commits[-1] if commits else None
 
@@ -4910,8 +4950,9 @@ def living_mind_evidence_validation_errors(
                                 errors.append(
                                     f"{record_label}.source_objects[{source_index}]: ledger role differs from frozen import role"
                                 )
-                            intro_commits = run_git(
-                                "log", "--diff-filter=A", "--format=%H", "--", source.get("path", ""),
+                            intro_commits = validation_git_log(
+                                "--diff-filter=A",
+                                "--format=%H", "--", source.get("path", ""),
                                 check=False,
                             ).splitlines()
                             if not intro_commits or source.get("commit") != intro_commits[-1]:
@@ -6657,8 +6698,9 @@ def _validate_program_impl(
 
     committed_event_paths = {
         line.strip()
-        for line in run_git(
-            "log", "--no-renames", "--diff-filter=A", "--name-only", "--pretty=format:", "--", "program/events",
+        for line in validation_git_log(
+            "--no-renames", "--diff-filter=A",
+            "--name-only", "--pretty=format:", "--", "program/events",
             check=False,
         ).splitlines()
         if line.strip().startswith("program/events/") and line.strip().endswith(".json")
