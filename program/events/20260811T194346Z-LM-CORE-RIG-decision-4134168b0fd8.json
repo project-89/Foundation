@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T19:43:46.566915Z",
+  "branch": "codex/lmformal-fiedler-v1-2026-08-11",
+  "commit": "a5c4a26690d6a42819bb3ff4d31badcefd1b92eb",
+  "content_sha256": "4134168b0fd84d4a5cfc84b636b67d954217486dff2a419996c12c7d1269ebbe",
+  "id": "20260811T194346Z-LM-CORE-RIG-decision-4134168b0fd8",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "a5c4a26690d6a42819bb3ff4d31badcefd1b92eb",
+    "claim_id": "20260811T184156Z-LMFORMAL-0002-2bebd9dc",
+    "context_sha256": "17aa1b12cc4eb38a8e6ddf51d15372b83501c2ccdaa2782a2a4b2c98e9deb8fe",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "exec-lmformal-0002-20260811",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260811T184141Z-codex-sol-7944e962",
+    "summary": "Authored a narrow Fiedler edge-integrity formal candidate; repaired the specialization so simple-eigenspace uniqueness is load-bearing; warm direct Lean compilation and mutation checks pass; no science or aggregate integration performed.",
+    "work_id": "LMFORMAL-0002",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
