@@ -2464,6 +2464,290 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Under explicit generic premises, the grounded-symbol abstraction descends to physical equivalence classes and the reachable return map is invariant on those classes.",
+        "Under explicit prefix-fold, effect-level order-witness, exact revision-support, and fixed-core surface premises, ordered composition remains distinct, protected classes remain unchanged, and competent frozen surface replacement preserves core behavior."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0017"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BINDING-JOINT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-LANGUAGE-CONTINUAL",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-SEPARATION-SEMANTIC",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [
+          "BINDING",
+          "LANGUAGE",
+          "LEARNING",
+          "SEPARATION",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The generic Lean contract proves that the current substrate realizes grounding, semantics, causal return, composition, revision, language portability, or agency.",
+        "The theorem families establish computability, learnability, locality, asymptotic efficiency, stochastic behavior, ontology revision, or any empirical success probability.",
+        "Typing a constructor, update, receipt, or epoch field proves real content custody, chronological separation, evaluator exclusion, or hostile-process confinement.",
+        "Compilation or review grants claim, evidence, adapter, integration, capability, packet, or Living Mind rung credit."
+      ],
+      "handoff_requirements": [
+        "Deliver exactly one new Lean source file implementing the generic deterministic contract types and the five conditional consequence theorem families C1 through C5; leave Foundation.lean and generated-registry integration to the convergence owner.",
+        "Compile the exact candidate, report print-axioms output for every registered headline, and mutation-check partiality, equivalence discrimination, effect-level order, proper revision support, and fixed-core surface dependencies.",
+        "Keep constructor receipts, cryptographic custody, learnability, computability, efficiency, stochastic extensions, and every current-system realization outside the theorem surface.",
+        "Before registration, amend LM-CORE-RIG write scope by a separate exact packet commit adding only Foundation/Rung0_Substrate/GroundedSymbolContract.lean; grant no claim, evidence, integration, capability, or rung credit."
+      ],
+      "id": "LMFORMAL-0005",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:GROUNDED_SYMBOL:CONDITIONAL_CONSEQUENCES:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/CharacterLattice.lean",
+        "Foundation/Rung0_Substrate/NetworkComposition.lean",
+        "Foundation/Rung0_Substrate/NullBroadcast.lean",
+        "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "Any headline assumes its own conclusion, totalizes the partial return map with an arbitrary default, or hides a current-system realization inside a generic premise.",
+        "The equivalence relation lacks load-bearing abstraction and discrimination witnesses, or the order theorem distinguishes only action names rather than world, public-sensor, or private-consequence effects.",
+        "Revision support may be empty or universal, its protected complement is unused, or surface transparency permits the physical core or learned bridge to change across the swap.",
+        "Any theorem requires sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "target_slots": [
+        "LMADAPTER-BINDING",
+        "LMADAPTER-LANGUAGE",
+        "LMADAPTER-LEARNING",
+        "LMADAPTER-SEPARATION",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Formalize the generic grounded-symbol conditional consequences",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/GroundedSymbolContract.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A preregistration can freeze a minimal language-free causal grounded-symbol test that separately adjudicates physical abstraction invariance, action-relevant discrimination, carrier-dependent world intervention, and typed refusal on unreachable carrier-history pairs."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0017"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-BINDING-JOINT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-SEPARATION-SEMANTIC",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0018",
+          "LMEV-0026",
+          "LMEV-0028",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "BINDING",
+          "LEARNING",
+          "SEPARATION",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Writing or reviewing the preregistration demonstrates a grounded symbol, autonomous emergence, semantic understanding, causal agency, or any Living Mind rung.",
+        "A target label, desired action, answer-conditioned plan, evaluator value, future suffix, pristine carrier, lookup table, or scorer-facing proxy may enter the organism or construction path.",
+        "Decoder accuracy, cycle consistency, carrier-code overwrite, action-name distinction, or a planted instrument arm is sufficient evidence of grounded causal use.",
+        "This minimal core establishes retention, revision, ordered composition, language, removable surfaces, integration, independent validation, or capability credit."
+      ],
+      "handoff_requirements": [
+        "Deliver exactly one versioned preregistration and no runner, seed execution, pilot, result, model download, or implementation.",
+        "Freeze at least two action-relevant physical equivalence classes with distinct nuisance representatives, at least two externally different reachable action consequences, one explicitly unreachable carrier-history pair, the carrier and public-history construction path, held-out splits, metrics, chance floors, and absolute verdict precedence.",
+        "Freeze no-return, action-substitution, carrier-corruption, public-observation-only, frozen-random bridge, shuffled-consequence/history, evaluator/future-suffix substitution, equal-capacity ungrounded-latent, supplied-answer rejection, matched-nuisance corruption, and a creditless planted-carrier positive instrument arm.",
+        "State separate narrow earned sentences for invariance, discrimination, carrier-dependent causal use, and partial refusal; require a new built implementation work item and registered confined command after fresh preregistration review."
+      ],
+      "id": "LMWORK-0024",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "LANGUAGE:GROUNDED_SYMBOL:MINIMAL_CAUSAL_CORE_PREREG:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "experiments/lm_core/rig.py",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json",
+        "program/living_mind/intake.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The organism, bridge, reader, policy, or construction path receives a target symbol, desired action, evaluator value, future suffix, answer-conditioned plan, pristine carrier, or recoverable proxy after an episode begins.",
+        "Decoder accuracy, cycle consistency, code overwrite, action naming, or a language surface can satisfy the primary outcome without the live physical carrier causing the preregistered external world transformation.",
+        "The equivalence relation is fitted from model outputs or hidden labels, nuisance and action-relevant contrasts are collapsed, an unreachable case is totalized, or any required control cannot win.",
+        "Any runner, command, seed, pilot, result, threshold tuning, retention, revision, ordered-composition, language, integration, capability, or rung claim enters this preregistration-only work item."
+      ],
+      "target_slots": [
+        "LMADAPTER-AGENCY",
+        "LMADAPTER-BINDING",
+        "LMADAPTER-LEARNING",
+        "LMADAPTER-SEPARATION",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Design the minimal causal grounded-symbol core preregistration v1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned design-only v1.2 successor can preserve the passed v1.1 scientific algebra and scope while making its executable contract exactly representable by the current Foundation command registry and trusted executor."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0012"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-RETENTION-CRITICAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0046",
+          "LMEV-0058",
+          "LMEV-0059",
+          "LMEV-0068"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.cue_conditioned_linear_addressing",
+            "justification": "Proves exact linear readout for an already-written orthonormal cue bank; it does not prove the bounded K writer, physical localization, hostile execution boundary, or robustness.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.orthonormal_address_capacity_le_finrank",
+            "justification": "Bounds exact orthogonal address count, not learned associative-memory capacity or the proposed zero-delay construction.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ]
+      },
+      "forbidden_claims": [
+        "This amendment builds, qualifies, executes, validates, or integrates a K mechanism, or establishes delayed retention, active maintenance, criticality, sequence memory, routing, capacity, autonomy, a Living Mind rung, or any scientific result.",
+        "The v1.1 task algebra, dimensions, codebooks, support, gain, exact rational or binary64 words, reader arithmetic, controls, seed derivation, verdict precedence, or scientific scope may be changed under an execution-compatibility repair.",
+        "Foundation's command-ID grammar, six-variable execution environment, trusted-executor confinement, clean-main gate, or external-worker launch freeze may be weakened to fit the predecessor protocol.",
+        "A verdict-bearing N2 theta-only auxiliary may remain dependent on builder-selected request, executable, command, result, trace, receipt, or capsule semantics."
+      ],
+      "handoff_requirements": [
+        "Preserve K_WRITE_READ_LOCALIZATION_V1.md and its passed review byte-for-byte; introduce one self-contained v1.2 successor and a mechanical semantic-diff inventory limited to the three named execution-contract repairs.",
+        "Freeze the exact six-key environment LANG=C, LC_ALL=C, PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin, PYTHONHASHSEED=0, PYTHONNOUSERSITE=1, and TZ=UTC without changing the trusted executor.",
+        "Freeze schema-valid command identities using only uppercase ASCII letters, digits, and hyphens, with the lowercase request digest transformed by one explicitly specified uppercase-prefix operation; retain content-addressed request paths and forbid semantic labels in path or command ID.",
+        "Give N2 a recursively closed K-free request schema, a distinct statically linked executable and exact argv/command namespace, exact result and operation-trace schemas with event count and ordering, the six-field child receipt join, and the same reviewed hostile-capsule and executor-custody boundary while preserving its auxiliary no-credit status.",
+        "Obtain a genuinely fresh diff-focused contract review before registering LMWORK-0026 or materializing any seed, runner, executable, image, command cohort, qualification, or result."
+      ],
+      "id": "LMWORK-0025",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-RETENTION",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "RETENTION:K:DISJOINT_KEY_WRITE_READ_LOCALIZATION:EXECUTION_COMPATIBILITY_V1_2",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/AddressedBank.lean",
+        "experiments/lm_core/command_center/trusted_executor.py",
+        "experiments/lm_core/protocols/K_WRITE_READ_LOCALIZATION_V1.md",
+        "experiments/lm_core/reviews/K_WRITE_READ_LOCALIZATION_V1_REVIEW_2026-08-11.md",
+        "experiments/lm_core/tests/test_trusted_executor.py",
+        "foundationctl",
+        "program/living_mind/work_registry.json",
+        "program/living_mind/work_registry.schema.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The current clean symbolic main no longer contains the exact passed v1.1 protocol at SHA-256 8547818daae7a4e45eb3af11df1e06c127836e4c18ec1eb77a97ed1aa35ef021 or the exact fresh review bound to it.",
+        "The proposed v1.2 does anything beyond resolving the four-versus-six environment conflict, the unrepresentable command-ID grammar, and the incomplete N2 execution contract.",
+        "N2 can consume K, truth, target, value label, seed, schedule, scorer, pristine state, or any ambient answer-bearing input, or can contribute positive reader comparability or mechanism credit.",
+        "Any numeric seed, request cohort, runner, executable, OCI image, registered-science command, qualification output, scoring output, evidence transition, adapter change, or rung claim is created or executed.",
+        "The amendment or its review relaxes a fail-closed court boundary instead of making the instrument conform to it."
+      ],
+      "target_slots": [
+        "LMADAPTER-RETENTION",
+        "LMRUNG-RETENTION-1"
+      ],
+      "title": "Repair K write/read localization execution contract v1.2",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/K_WRITE_READ_LOCALIZATION_V1_2.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
