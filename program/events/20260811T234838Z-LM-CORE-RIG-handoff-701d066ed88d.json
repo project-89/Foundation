@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T23:48:38.234015Z",
+  "branch": "codex/lmformal-grounded-symbol-adjudicate-2026-08-11",
+  "commit": "fbd80246e861c4f3fd852921f09ef2782cbee0ea",
+  "content_sha256": "701d066ed88d7c4aff787a52cc7531c2a9bf00e4e503f474f1acd03b79772863",
+  "id": "20260811T234838Z-LM-CORE-RIG-handoff-701d066ed88d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T234826Z-LM-CORE-RIG-decision-d78f4ccd0bc1.json"
+    ],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Convergence owner may preserve both branch histories, merge the completed candidate, and separately integrate the five NodeMeta only after packet scope is explicit."
+    ],
+    "provider": "other",
+    "role": "adjudicator",
+    "session": "20260811T234812Z-fresh-lm-core-evidence-adjudicator-c4055459",
+    "status": "complete",
+    "summary": "Adjudicated LMFORMAL-0005 complete, creditless, from the exact review-introduction commit after fresh software PASS.",
+    "validation": [
+      "queue_state=complete; review event bound; no source or integration mutation."
+    ]
+  },
+  "schema_version": 1
+}
