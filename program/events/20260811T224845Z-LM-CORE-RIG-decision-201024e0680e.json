@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T22:48:45.887420Z",
+  "branch": "codex/lm-k-localization-v13-2026-08-11",
+  "commit": "99fd8eedf75141cba7457983980dbb7a0153b4e9",
+  "content_sha256": "201024e0680ea025d6d78f340bcb1e3b1402e4b2c5915180ee8962a367aa2a97",
+  "id": "20260811T224845Z-LM-CORE-RIG-decision-201024e0680e",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "99fd8eedf75141cba7457983980dbb7a0153b4e9",
+    "claim_id": "20260811T224632Z-LMWORK-0026-1d7223d6",
+    "context_sha256": "1f09126ffa15d19a52338e2c32c0ef032f23ea2f7a2f3eb6ba31282420a856b0",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "LM-K-LOCALIZATION-V13-DESIGN-20260811",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260811T224603Z-codex-sol-b458c434",
+    "summary": "Authored v1.3 design-only repair. It changes exactly two v1.2 E3 surfaces: freezes the per-operation signed-zero pattern (40 +0, 24 -0 products; +0 additions/scores) and gives every N2 failure family one exact inherited token with deterministic precedence. No executable or science artifact exists.",
+    "work_id": "LMWORK-0026",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}

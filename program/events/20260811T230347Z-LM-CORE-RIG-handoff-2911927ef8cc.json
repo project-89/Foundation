@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T23:03:47.538299Z",
+  "branch": "codex/lm-k-localization-v13-2026-08-11",
+  "commit": "61a997d10eeb378d99f39c29becafdc55cdaf692",
+  "content_sha256": "2911927ef8cc2435ad590a7695c931b38bf957bb144a03ba13186671f8881a51",
+  "id": "20260811T230347Z-LM-CORE-RIG-handoff-2911927ef8cc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T230341Z-LM-CORE-RIG-decision-8fe7ceee4cde.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge the complete v1.3 history to canonical main. Register construction only as a new separately scoped work item after convergence."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T230326Z-fresh-lm-core-evidence-adjudicator-da71153b",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0026 complete from exact work-bound PASS; credit remains false and no construction dependent was activated.",
+    "validation": [
+      "Review event 20260811T230250Z-LM-CORE-RIG-referee-b6b710520790; adjudication event 20260811T230341Z-LM-CORE-RIG-decision-8fe7ceee4cde."
+    ]
+  },
+  "schema_version": 1
+}

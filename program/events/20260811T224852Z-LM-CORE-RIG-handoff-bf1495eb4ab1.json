@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T22:48:52.449203Z",
+  "branch": "codex/lm-k-localization-v13-2026-08-11",
+  "commit": "99fd8eedf75141cba7457983980dbb7a0153b4e9",
+  "content_sha256": "bf1495eb4ab1f85cca69dedbc0162078918d69bee771b1554dc7828daf8fc3ab",
+  "id": "20260811T224852Z-LM-CORE-RIG-handoff-bf1495eb4ab1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? experiments/lm_core/protocols/K_WRITE_READ_LOCALIZATION_V1_3.md",
+      "?? program/events/20260811T224845Z-LM-CORE-RIG-decision-201024e0680e.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commission a genuinely fresh diff-focused contract review. On PASS only, adjudicate complete and register LMWORK-0027 for construction."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T224603Z-codex-sol-b458c434",
+    "status": "complete",
+    "summary": "LMWORK-0026 v1.3 design authored and submitted. Artifact SHA-256 6bac691299d776e7f926ff4f953d14314c357777a2e766a7035ab382a6a8fdf7, 6,711 bytes / 131 lines. Two-row semantic diff only; zero science or credit.",
+    "validation": [
+      "foundationctl check --strict PASS; predecessors untouched; exact signed-zero formula and total failure mapping stated; no request, seed, runner, executable, image, command, qualification, or result."
+    ]
+  },
+  "schema_version": 1
+}

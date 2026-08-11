@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T23:03:41.877005Z",
+  "branch": "codex/lm-k-localization-v13-2026-08-11",
+  "commit": "61a997d10eeb378d99f39c29becafdc55cdaf692",
+  "content_sha256": "8fe7ceee4cdee23aaae4799b3c51cdaf9a1bd0cb3db203976ea1260a338e153a",
+  "id": "20260811T230341Z-LM-CORE-RIG-decision-8fe7ceee4cde",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh work-bound software PASS verified the two authorized v1.3 repairs and no executable or scientific delta; construction remains separately gated.",
+    "review_event_content_sha256": "b6b710520790f75f2b3960c5a8abd6882913d80a2eb102d97ee3a48579ab1503",
+    "review_event_id": "20260811T230250Z-LM-CORE-RIG-referee-b6b710520790",
+    "reviewed_commit": "5d6db9284453ce26897159ad9c64b04ec9ce5989",
+    "reviewed_tree": "f7013a2c1a6303d5629dc44993fec79d6764d45d",
+    "role": "adjudicator",
+    "session": "20260811T230326Z-fresh-lm-core-evidence-adjudicator-da71153b",
+    "submission_event_id": "20260811T224845Z-LM-CORE-RIG-decision-201024e0680e",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0026"
+  },
+  "schema_version": 1
+}
