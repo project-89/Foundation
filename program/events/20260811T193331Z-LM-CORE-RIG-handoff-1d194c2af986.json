@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T19:33:31.049788Z",
+  "branch": "codex/lm-k-write-read-prereg-v1-2026-08-11",
+  "commit": "9f60ea7cb7f4c3ef0606e35d89901a63b363039a",
+  "content_sha256": "1d194c2af9864f9a672b3d22ee830e5ed40f4c7fa7158bf47c7fe5e502532d37",
+  "id": "20260811T193331Z-LM-CORE-RIG-handoff-1d194c2af986",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Evidence adjudicator moves LMWORK-0012 to blocked; author opens a versioned v1.1 amendment with no seed materialization or runner."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T193225Z-fresh-lm-core-software-referee-e9785ebd",
+    "status": "complete",
+    "summary": "Official work-bound software review recorded FATAL for K write/read prereg v1. Algebra and localization concept survive; execution is barred pending a versioned v1.1 hostile-severance/numerical-contract amendment.",
+    "validation": [
+      "Review event 20260811T193246Z-LM-CORE-RIG-referee-163fd09e47e1 committed; strict PASS; no science."
+    ]
+  },
+  "schema_version": 1
+}
