@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T21:15:59.273672Z",
+  "branch": "codex/lm-k-localization-v1-1-2026-08-11",
+  "commit": "64b7d683d57dea23ec5a66f6d8e62eec18515c74",
+  "content_sha256": "67adb28571a892218fd5557af07e88846b07a6e2fdcac08917e3eff3e1428715",
+  "id": "20260811T211559Z-LM-CORE-RIG-decision-67adb28571a8",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "64b7d683d57dea23ec5a66f6d8e62eec18515c74",
+    "claim_id": "20260811T202741Z-LMWORK-0012-cd77a1ac",
+    "context_sha256": "7d74ea9ab3ae0301a9e59fa47e8f08a0a8c28183c69c321fc132f97c61d6c245",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "exec-lmwork-0012-20260811-v11",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260811T202714Z-codex-sol-b715bce4",
+    "summary": "Authored repaired K write/read localization preregistration only; exact SHA-256 8547818daae7a4e45eb3af11df1e06c127836e4c18ec1eb77a97ed1aa35ef021, 31878 bytes, 584 lines; fresh hostile precommit review PASS after closing prior and new receipt, wire, floating-point, control, and verdict defects; no runner, seed, pilot, result, evidence, integration, rung, or capability credit.",
+    "work_id": "LMWORK-0012",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
