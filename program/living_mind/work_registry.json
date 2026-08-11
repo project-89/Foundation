@@ -2272,6 +2272,91 @@
         "program/living_mind/work_registry.json",
         "tests/test_foundationctl.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A design-only, creditless boundary can specify and canary separate OS principals, a peer-authenticated broker, court-owned authority storage, one-job epochs, revocation, and fail-closed crash behavior without launching science or granting capability credit.",
+        "A passing macOS host canary would establish containment only for its exact OS build, account graph, pinned binaries, sandbox, gateway, broker, and attack matrix; it would not automatically authorize full science."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder",
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A same-UID pathname, wrapper, symlink, chmod, advisory lock, second account alone, Docker container alone, or prose promise proves broker authorship or hostile-worker isolation.",
+        "This work authorizes privileged host mutation, installs a service account or daemon, launches a scientific experiment, validates a mechanism, or grants evidence, integration, rung, or capability credit.",
+        "The worker may receive a real provider credential, unrestricted network, a generic CONNECT proxy, repository or bus access, Docker access, or caller-controlled identity.",
+        "A design or unprivileged canary closes the boundary before a separately approved privileged installation and fresh adversarial review of the installed system."
+      ],
+      "handoff_requirements": [
+        "Deliver a versioned threat model comparing a dedicated non-staff macOS service UID plus root-owned launchd, Seatbelt, and PF controls against an ephemeral Docker worker and future micro-VM, with the macOS path explicitly limited to an exact-host creditless canary.",
+        "Specify a fixed peer-authenticated broker and relay, court-owned bus and executor custody, one active job per UID and epoch, immutable runtime bindings, nonce replay protection, live-claim revalidation, revocation, descriptor closure, and crash-safe fail-closed cleanup.",
+        "Keep real provider credentials behind a trusted bounded LLM gateway; give the worker only a one-job dummy token, no direct DNS or network, and no generic proxy surface.",
+        "Define filesystem, descriptor, execution, network, peer-UID, gateway, replay, stale-claim, cross-worker, double-fork, crash, reboot, drift, and revocation canaries; execute only unprivileged design checks unless the program lead separately approves privileged installation.",
+        "Keep full science frozen until an installed candidate passes a genuinely fresh hostile software and custody review; grant no scientific or rung credit."
+      ],
+      "id": "LMWORK-0023",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:EXTERNAL_WORKER_OS_CUSTODY_BOUNDARY_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "AGENT.md",
+        "LIVING_MIND.md",
+        "docs/HERMES_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "program/living_mind",
+        "tests"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The selected design cannot prevent a hostile worker from traversing the Foundation repository, Git common directory, coordination bus, executor storage, Docker socket, or unrestricted host shell outside the fixed broker surface.",
+        "Peer identity, request freshness, exactly one live job per UID and epoch, single-use authority, credential isolation, revocation, crash cleanup, or private storage ownership cannot be checked mechanically.",
+        "Implementation would require a privileged host mutation, provider-key provisioning, service bootstrap, firewall change, or account creation without explicit contemporaneous program-lead approval.",
+        "Any canary would expose real provider secrets, mutate the scientific repository, run science, or weaken the existing trusted-executor confinement.",
+        "A deprecated or host-specific sandbox is treated as portable proof, or OS, binary, profile, proxy, broker, relay, account, or network-policy drift does not force requalification."
+      ],
+      "title": "Design and canary an OS-enforced external-worker custody boundary",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "docs/HERMES_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center/EXTERNAL_WORKER_OS_BOUNDARY_V1.md",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/command_center/external_worker_boundary.py",
+        "experiments/lm_core/tests/test_external_worker_boundary.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
     }
   ]
 }
