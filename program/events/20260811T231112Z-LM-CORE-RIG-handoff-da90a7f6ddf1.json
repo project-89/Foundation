@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T23:11:12.240238Z",
+  "branch": "codex/lm-grounded-symbol-prereg-v1-2026-08-11",
+  "commit": "919447a413a3e1fe3548fbf2e3dc0b6e7cd2fb4b",
+  "content_sha256": "da90a7f6ddf1c5cdc70503d22ac48bb36f13c5130a68b3a3eb8b98953440d9e2",
+  "id": "20260811T231112Z-LM-CORE-RIG-handoff-da90a7f6ddf1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commission a genuinely fresh FATAL-capable preregistration referee on LMWORK-0024 and submission event 20260811T231050Z-LM-CORE-RIG-decision-369c5f4257bb. A PASS may authorize only a separately registered construction item."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T230814Z-codex-sol-d3200edc",
+    "status": "complete",
+    "summary": "Authored and submitted exactly one preregistration-only minimal causal grounded-symbol core. Artifact SHA-256 ea3e531cbae81c91d70e85bc6dd10042be6903fc68692ebe6a87fd7b16d62f41; no implementation or execution exists.",
+    "validation": [
+      "One-file source commit 766374735727731ebf2830287d29e3e52bb6ac49; exact /tmp draft byte-identical; strict check PASS after submission."
+    ]
+  },
+  "schema_version": 1
+}
