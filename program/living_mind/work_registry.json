@@ -1833,6 +1833,110 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A preregistration can hold one substrate state and learned grounded bridge fixed while swapping competent frozen language interfaces, then test whether grounded action and intention persist while wording is allowed to change."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0017"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-BINDING-JOINT",
+          "LM-EAR-SEMANTIC",
+          "LM-LANGUAGE-CONTINUAL",
+          "LM-MOUTH-LEARNED",
+          "LM-RETENTION-CRITICAL",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-THOUGHT-CONTINUOUS",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0026",
+          "LMEV-0035",
+          "LMEV-0036",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "BINDING",
+          "EAR",
+          "LANGUAGE",
+          "MOUTH",
+          "RETENTION",
+          "THOUGHT",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Writing or reviewing the preregistration proves that L0 is removable, that the current bridge is grounded, or that language is not used internally.",
+        "Behavioral agreement may be scored from wording, hidden-state similarity, teacher logits, or a language model solving the task independently.",
+        "Fine-tuning either language interface, rewriting substrate memory, refitting the bridge per model, or changing prompts per verdict counts as a model swap.",
+        "A pass grants language, consciousness, autonomy, integration, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Deliver exactly one versioned preregistration; do not download, attach, tune, or run a model.",
+        "Freeze both model identities and digests, tokenizer and prompt contracts, bridge and substrate digests, language-off baseline, action-grounded primary outcome, wording-secondary outcome, seeds, budgets, and verdict precedence.",
+        "Prove by receipts that only the language-interface bytes change between arms and that neither interface receives scorer state, pristine answers, or a task path unavailable to the substrate.",
+        "State explicitly that stable behavior under a swap is a surface-portability result only, not evidence that the underlying grounded bridge was learned or semantically sufficient."
+      ],
+      "id": "LMWORK-0019",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-LANGUAGE",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "LANGUAGE:SURFACE_INTERFACE:MODEL_SWAP_PREREG_V1",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json",
+        "program/living_mind/intake.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The two language interfaces are not independently competent on the frozen input/output contract before attachment.",
+        "Substrate state, learned bridge bytes, action budget, world state, prompts, or scoring rules drift across the swap.",
+        "Language-off, bridge-shuffle, model-only, wording-paraphrase, hidden-answer, and carrier-corruption controls cannot each win.",
+        "Any runner, model choice informed by pilot outcomes, seed, result, or threshold tuning exists before the preregistration is committed alone and independently reviewed."
+      ],
+      "target_slots": [
+        "LMADAPTER-AGENCY",
+        "LMADAPTER-BINDING",
+        "LMADAPTER-EAR",
+        "LMADAPTER-LANGUAGE",
+        "LMADAPTER-MOUTH",
+        "LMADAPTER-RETENTION",
+        "LMADAPTER-THOUGHT",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Design the fixed-substrate language-interface model-swap preregistration v1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/LANGUAGE_SURFACE_MODEL_SWAP_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
