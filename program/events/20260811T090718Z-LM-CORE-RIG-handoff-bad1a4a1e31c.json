@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T09:07:18.736332Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "8baf6a5616834dbf9ac9166b91c72d0f59051321",
+  "content_sha256": "bad1a4a1e31c545d079456f59d3326c4f8060067fc60022372cdf616ba47bc0f",
+  "id": "20260811T090718Z-LM-CORE-RIG-handoff-bad1a4a1e31c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T090713Z-LM-CORE-RIG-referee-866bb61c3f29.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit only the referee and handoff events, then adjudicate before rendering generated views."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T090655Z-fresh-lm-core-software-referee-5c0be9c7",
+    "status": "complete",
+    "summary": "Rebound PASS to the exact current reviewed tree; no checker, test, report, or submitted-work byte changed.",
+    "validation": [
+      "Exact reviewed tree includes prior PASS report and generated bookkeeping; checker content remains 772178d."
+    ]
+  },
+  "schema_version": 1
+}
